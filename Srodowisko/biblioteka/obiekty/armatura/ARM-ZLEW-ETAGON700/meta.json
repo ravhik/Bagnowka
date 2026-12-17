@@ -1,0 +1,66 @@
+{
+ "id": "ARM-ZLEW-ETAGON700",
+ "nazwa": "Zlewozmywak podblatowy BLANCO ETAGON 700-U",
+ "kat": "armatura",
+ "producent": "BLANCO",
+ "model": "ETAGON 700-U Silgranit",
+ "wym": [
+  730,
+  460,
+  220
+ ],
+ "wer": "producent",
+ "zrodlo": [
+  "https://www.tradingdepot.co.uk/media/wysiwyg/tech-sheets/blanco_527078_spec_sheet.pdf (karta BLANCO: komora 700 × 400, wycięcie 700 × 400 R20, szafka ≥ 80)",
+  "source.thenbs.com (obrys 730 × 460)"
+ ],
+ "ifc": [
+  "IfcSanitaryTerminal",
+  "SINK"
+ ],
+ "mont": "blat",
+ "odst": {
+  "szafka_min": 800,
+  "wyciecie": [
+   700,
+   400
+  ]
+ },
+ "uzyt": [
+  [
+   -400,
+   -900,
+   0,
+   400,
+   230,
+   700
+  ]
+ ],
+ "serw": [
+  [
+   -400,
+   -800,
+   -800,
+   400,
+   230,
+   0
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "K DN50"
+  }
+ ],
+ "uwagi": "z = 0 na wierzchu blatu; spód komory −220 (blat 20 + komora 200).",
+ "gabaryt_bryly": [
+  730.0,
+  460.0,
+  220.0
+ ],
+ "trojkaty": 1092,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

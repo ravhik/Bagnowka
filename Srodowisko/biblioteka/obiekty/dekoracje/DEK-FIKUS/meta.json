@@ -1,0 +1,52 @@
+{
+ "id": "DEK-FIKUS",
+ "nazwa": "Fikus dębolistny w donicy, h 180",
+ "kat": "dekoracje",
+ "producent": "—",
+ "model": "—",
+ "wym": [
+  800,
+  800,
+  1800
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "życzenie inwestora ([S] 03)"
+ ],
+ "ifc": [
+  "IfcFurnishingElement",
+  null
+ ],
+ "mont": "wolny",
+ "uzyt": [
+  [
+   -700,
+   -250,
+   0,
+   -400,
+   250,
+   800
+  ]
+ ],
+ "serw": [
+  [
+   -400,
+   -700,
+   0,
+   400,
+   -400,
+   1800
+  ]
+ ],
+ "gabaryt_bryly": [
+  800.0,
+  800.0,
+  1800.0
+ ],
+ "trojkaty": 3228,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

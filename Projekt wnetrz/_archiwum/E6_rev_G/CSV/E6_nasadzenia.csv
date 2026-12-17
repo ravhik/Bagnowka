@@ -1,0 +1,597 @@
+﻿Lp.;Kod;Nr / odmiana;Roślina;Rabata;x [m];y [m]
+1;D3;G1;grab pospolity kolumnowy 'Frans Fontaine';zachodnia przy garażu i tarasie;-4,26;-10,40
+2;D3;G2;grab pospolity kolumnowy 'Frans Fontaine';zachodnia przy garażu i tarasie;-4,25;-12,10
+3;D3;G3;grab pospolity kolumnowy 'Frans Fontaine';zachodnia przy garażu i tarasie;-4,25;-13,80
+4;D3;G4;grab pospolity kolumnowy 'Frans Fontaine';zachodnia przy garażu i tarasie;-4,24;-15,50
+5;D3;G5;grab pospolity kolumnowy 'Frans Fontaine';zachodnia przy garażu i tarasie;-4,24;-17,20
+6;D3;G6;grab pospolity kolumnowy 'Frans Fontaine';zachodnia przy garażu i tarasie;-4,23;-18,90
+7;D1;B1;brzoza himalajska 'Doorenbos';gaj — ściana zach.;-3,05;-26,25
+8;D1;B2;brzoza himalajska 'Doorenbos';gaj — ściana płd.;-3,05;-30,13
+9;D1;B3;brzoza himalajska 'Doorenbos';gaj — ściana płd.;1,70;-30,20
+10;D4;A1;świdośliwa olcholistna 'Obelisk';dziedziniec;8,95;-0,90
+11;D6;A2;świdośliwa Lamarcka;pod świdośliwą Lamarcka;17,00;-0,30
+12;D3;F1;grab pospolity kolumnowy 'Frans Fontaine';wyspa przy furtce;7,95;6,25
+13;D3;F2;grab pospolity kolumnowy 'Frans Fontaine';frontowa przy ogrodzeniu;14,35;6,25
+14;D3;F3;grab pospolity kolumnowy 'Frans Fontaine';frontowa przy ogrodzeniu;21,30;6,25
+15;K4;;kosodrzewina 'Mops';zachodnia przy garażu i tarasie;-4,93;-1,65
+16;K4;;kosodrzewina 'Mops';zachodnia przy garażu i tarasie;-4,23;-1,50
+17;K4;;kosodrzewina 'Mops';zachodnia przy garażu i tarasie;-4,89;0,00
+18;KR2;;hortensja krzewiasta 'Strong Annabelle';zachodnia przy garażu i tarasie;-4,53;-2,90
+19;KR2;;hortensja krzewiasta 'Strong Annabelle';zachodnia przy garażu i tarasie;-4,53;-3,95
+20;KR2;;hortensja krzewiasta 'Strong Annabelle';zachodnia przy garażu i tarasie;-4,52;-5,00
+21;KR2;;hortensja krzewiasta 'Strong Annabelle';zachodnia przy garażu i tarasie;-4,52;-6,25
+22;KR2;;hortensja krzewiasta 'Strong Annabelle';zachodnia przy garażu i tarasie;-4,52;-7,30
+23;KR2;;hortensja krzewiasta 'Strong Annabelle';zachodnia przy garażu i tarasie;-4,51;-8,35
+24;K3;;kosodrzewina 'Pumilio';zachodnia poszerzona;-4,37;-20,95
+25;K3;;kosodrzewina 'Pumilio';zachodnia poszerzona;-3,37;-21,15
+26;KR2;;hortensja krzewiasta 'Strong Annabelle';zachodnia poszerzona;-3,57;-22,30
+27;KR2;;hortensja krzewiasta 'Strong Annabelle';zachodnia poszerzona;-3,72;-23,30
+28;KR2;;hortensja krzewiasta 'Strong Annabelle';zachodnia poszerzona;-3,51;-24,20
+29;T2;;miskant chiński 'Kleine Silberspinne';zachodnia poszerzona;-4,70;-22,05
+30;T2;;miskant chiński 'Kleine Silberspinne';zachodnia poszerzona;-4,77;-23,00
+31;T2;;miskant chiński 'Kleine Silberspinne';zachodnia poszerzona;-4,66;-23,95
+32;K4;;kosodrzewina 'Mops';południowa;4,70;-30,79
+33;K4;;kosodrzewina 'Mops';południowa;5,48;-30,67
+34;T2;;miskant chiński 'Kleine Silberspinne';południowa;6,25;-30,63
+35;T2;;miskant chiński 'Kleine Silberspinne';południowa;7,20;-30,70
+36;T2;;miskant chiński 'Kleine Silberspinne';południowa;6,70;-30,01
+37;KR1;;hortensja bukietowa 'Limelight';południowa;9,20;-30,52
+38;KR1;;hortensja bukietowa 'Limelight';południowa;10,45;-30,52
+39;KR1;;hortensja bukietowa 'Limelight';południowa;11,70;-30,52
+40;K4;;kosodrzewina 'Mops';południowa;12,70;-30,74
+41;K4;;kosodrzewina 'Mops';południowa;12,72;-29,94
+42;KR1;;hortensja bukietowa 'Limelight';wschodnia;21,48;4,15
+43;KR1;;hortensja bukietowa 'Limelight';wschodnia;21,48;2,90
+44;KR1;;hortensja bukietowa 'Limelight';wschodnia;21,49;1,65
+45;K3;;kosodrzewina 'Pumilio';wschodnia;21,60;-0,75
+46;K3;;kosodrzewina 'Pumilio';wschodnia;21,55;-2,05
+47;T2;;miskant chiński 'Kleine Silberspinne';wschodnia;21,81;-4,25
+48;T2;;miskant chiński 'Kleine Silberspinne';wschodnia;21,82;-5,20
+49;T2;;miskant chiński 'Kleine Silberspinne';wschodnia;21,82;-6,15
+50;KR2;;hortensja krzewiasta 'Strong Annabelle';wschodnia;21,58;-7,35
+51;KR2;;hortensja krzewiasta 'Strong Annabelle';wschodnia;21,58;-8,40
+52;KR2;;hortensja krzewiasta 'Strong Annabelle';wschodnia;21,59;-9,45
+53;K4;;kosodrzewina 'Mops';wschodnia;21,89;-10,50
+54;K4;;kosodrzewina 'Mops';wschodnia;21,34;-10,75
+55;T2;;miskant chiński 'Kleine Silberspinne';wschodnia;21,85;-11,65
+56;T2;;miskant chiński 'Kleine Silberspinne';wschodnia;21,85;-12,55
+57;T2;;miskant chiński 'Kleine Silberspinne';wschodnia;21,85;-13,45
+58;KR2;;hortensja krzewiasta 'Strong Annabelle';wschodnia;21,61;-14,45
+59;KR2;;hortensja krzewiasta 'Strong Annabelle';wschodnia;21,61;-15,45
+60;KR2;;hortensja krzewiasta 'Strong Annabelle';wschodnia;21,62;-16,45
+61;K4;;kosodrzewina 'Mops';wschodnia;21,95;-17,25
+62;K4;;kosodrzewina 'Mops';wschodnia;21,32;-17,40
+63;KR1;;hortensja bukietowa 'Limelight';frontowa przy ogrodzeniu;15,95;6,35
+64;KR1;;hortensja bukietowa 'Limelight';frontowa przy ogrodzeniu;17,30;6,35
+65;KR3;;lilak Meyera 'Palibin';aleja wsch.;12,03;0,18
+66;KR3;;lilak Meyera 'Palibin';aleja wsch.;12,95;0,18
+67;KR2;;hortensja krzewiasta 'Strong Annabelle';aleja wsch.;12,75;1,55
+68;KR2;;hortensja krzewiasta 'Strong Annabelle';aleja wsch.;12,75;2,60
+69;KR2;;hortensja krzewiasta 'Strong Annabelle';aleja wsch.;12,75;3,65
+70;KR2;;hortensja krzewiasta 'Strong Annabelle';aleja wsch.;12,75;4,70
+71;K4;;kosodrzewina 'Mops';aleja wsch.;12,33;5,85
+72;K4;;kosodrzewina 'Mops';aleja wsch.;12,33;6,70
+73;K4;;kosodrzewina 'Mops';aleja wsch.;13,00;6,30
+74;KR2;;hortensja krzewiasta 'Strong Annabelle';wyspa przy furtce;8,88;2,65
+75;KR2;;hortensja krzewiasta 'Strong Annabelle';wyspa przy furtce;8,88;3,70
+76;KR2;;hortensja krzewiasta 'Strong Annabelle';wyspa przy furtce;8,88;4,75
+77;K4;;kosodrzewina 'Mops';wyspa przy furtce;9,02;5,85
+78;K4;;kosodrzewina 'Mops';wyspa przy furtce;9,02;6,70
+79;KR4;;lilak Meyera 'Palibin' szczepiony na pniu 1,0 m;przed oknem kuchni;0,45;-12,25
+80;K4;;kosodrzewina 'Mops';przed oknem kuchni;0,25;-10,95
+81;O1;Duke;borówka wysoka (3 odmiany);borówki;21,68;-19,74
+82;O1;Bluecrop;borówka wysoka (3 odmiany);borówki;21,68;-20,84
+83;O1;Chandler;borówka wysoka (3 odmiany);borówki;21,69;-21,94
+84;O1;Bluecrop;borówka wysoka (3 odmiany);borówki;21,69;-23,04
+85;O1;Duke;borówka wysoka (3 odmiany);borówki;21,70;-24,14
+86;T7;;ostnica mocna 'Pony Tails';gaj — ściana zach.;-3,45;-25,61
+87;T7;;ostnica mocna 'Pony Tails';gaj — ściana zach.;-3,07;-25,61
+88;T7;;ostnica mocna 'Pony Tails';gaj — ściana zach.;-3,64;-25,28
+89;T7;;ostnica mocna 'Pony Tails';gaj — ściana zach.;-3,26;-25,28
+90;T7;;ostnica mocna 'Pony Tails';gaj — ściana zach.;-2,88;-25,28
+91;T7;;ostnica mocna 'Pony Tails';gaj — ściana zach.;-3,83;-24,95
+92;T7;;ostnica mocna 'Pony Tails';gaj — ściana zach.;-3,45;-24,95
+93;T7;;ostnica mocna 'Pony Tails';gaj — ściana zach.;-3,07;-24,95
+94;T7;;ostnica mocna 'Pony Tails';gaj — ściana płd.;-2,29;-30,30
+95;T7;;ostnica mocna 'Pony Tails';gaj — ściana płd.;-1,91;-30,30
+96;T7;;ostnica mocna 'Pony Tails';gaj — ściana płd.;-1,53;-30,30
+97;T7;;ostnica mocna 'Pony Tails';gaj — ściana płd.;-1,15;-30,30
+98;T7;;ostnica mocna 'Pony Tails';gaj — ściana płd.;-0,77;-30,30
+99;T7;;ostnica mocna 'Pony Tails';gaj — ściana płd.;-0,39;-30,30
+100;T7;;ostnica mocna 'Pony Tails';gaj — ściana płd.;-0,01;-30,30
+101;T7;;ostnica mocna 'Pony Tails';gaj — ściana płd.;-2,10;-29,97
+102;T7;;ostnica mocna 'Pony Tails';gaj — ściana płd.;-1,72;-29,97
+103;T7;;ostnica mocna 'Pony Tails';gaj — ściana płd.;-1,34;-29,97
+104;T7;;ostnica mocna 'Pony Tails';gaj — ściana płd.;-0,96;-29,97
+105;T7;;ostnica mocna 'Pony Tails';gaj — ściana płd.;-0,58;-29,97
+106;T7;;ostnica mocna 'Pony Tails';gaj — ściana płd.;-0,20;-29,97
+107;B2;;szałwia omszona 'Caradonna';gaj — ściana płd.;0,34;-30,42
+108;B2;;szałwia omszona 'Caradonna';gaj — ściana płd.;0,72;-30,42
+109;B2;;szałwia omszona 'Caradonna';gaj — ściana płd.;1,10;-30,42
+110;B2;;szałwia omszona 'Caradonna';gaj — ściana płd.;0,15;-30,09
+111;B2;;szałwia omszona 'Caradonna';gaj — ściana płd.;0,53;-30,09
+112;B2;;szałwia omszona 'Caradonna';gaj — ściana płd.;0,91;-30,09
+113;B2;;szałwia omszona 'Caradonna';gaj — ściana płd.;2,40;-30,31
+114;B2;;szałwia omszona 'Caradonna';gaj — ściana płd.;2,78;-30,31
+115;B2;;szałwia omszona 'Caradonna';gaj — ściana płd.;2,59;-29,98
+116;T7;;ostnica mocna 'Pony Tails';gaj — ściana płd.;3,16;-30,42
+117;T7;;ostnica mocna 'Pony Tails';gaj — ściana płd.;3,54;-30,42
+118;T7;;ostnica mocna 'Pony Tails';gaj — ściana płd.;2,97;-30,09
+119;T6;;sesleria jesienna;gaj — ściana zach.;-3,62;-29,42
+120;T6;;sesleria jesienna;gaj — ściana zach.;-3,20;-29,42
+121;T6;;sesleria jesienna;gaj — ściana zach.;-3,83;-29,06
+122;T6;;sesleria jesienna;gaj — ściana zach.;-3,41;-29,06
+123;T6;;sesleria jesienna;gaj — ściana zach.;-2,99;-29,06
+124;T6;;sesleria jesienna;gaj — ściana zach.;-3,62;-28,70
+125;T6;;sesleria jesienna;gaj — ściana zach.;-3,20;-28,70
+126;T6;;sesleria jesienna;gaj — ściana zach.;-3,83;-28,33
+127;T6;;sesleria jesienna;gaj — ściana zach.;-3,41;-28,33
+128;T6;;sesleria jesienna;gaj — ściana zach.;-2,99;-28,33
+129;T6;;sesleria jesienna;gaj — ściana zach.;-3,62;-27,97
+130;T6;;sesleria jesienna;gaj — ściana zach.;-3,20;-27,97
+131;T6;;sesleria jesienna;gaj — ściana zach.;-3,83;-27,60
+132;T6;;sesleria jesienna;gaj — ściana zach.;-3,41;-27,60
+133;T6;;sesleria jesienna;gaj — ściana zach.;-3,62;-27,24
+134;T6;;sesleria jesienna;gaj — ściana zach.;-3,20;-27,24
+135;T6;;sesleria jesienna;gaj — ściana zach.;-3,83;-26,88
+136;T6;;sesleria jesienna;gaj — ściana zach.;-3,41;-26,88
+137;T6;;sesleria jesienna;gaj — ściana zach.;-2,99;-26,88
+138;T6;;sesleria jesienna;gaj — ściana zach.;-3,62;-26,51
+139;T6;;sesleria jesienna;gaj — ściana zach.;-3,83;-26,15
+140;T6;;sesleria jesienna;gaj — ściana zach.;-3,62;-25,79
+141;T6;;sesleria jesienna;gaj — ściana płd.;-3,81;-30,85
+142;T6;;sesleria jesienna;gaj — ściana płd.;-3,39;-30,85
+143;T6;;sesleria jesienna;gaj — ściana płd.;-2,97;-30,85
+144;T6;;sesleria jesienna;gaj — ściana płd.;-2,55;-30,85
+145;T6;;sesleria jesienna;gaj — ściana płd.;-2,13;-30,85
+146;T6;;sesleria jesienna;gaj — ściana płd.;-1,71;-30,85
+147;T6;;sesleria jesienna;gaj — ściana płd.;-1,29;-30,85
+148;T6;;sesleria jesienna;gaj — ściana płd.;-0,87;-30,85
+149;T6;;sesleria jesienna;gaj — ściana płd.;-0,45;-30,85
+150;T6;;sesleria jesienna;gaj — ściana płd.;-0,03;-30,85
+151;T6;;sesleria jesienna;gaj — ściana płd.;0,39;-30,85
+152;T6;;sesleria jesienna;gaj — ściana płd.;0,81;-30,85
+153;T6;;sesleria jesienna;gaj — ściana płd.;1,23;-30,85
+154;T6;;sesleria jesienna;gaj — ściana płd.;1,65;-30,85
+155;T6;;sesleria jesienna;gaj — ściana płd.;2,07;-30,85
+156;T6;;sesleria jesienna;gaj — ściana płd.;2,49;-30,85
+157;T6;;sesleria jesienna;gaj — ściana płd.;2,91;-30,85
+158;T6;;sesleria jesienna;gaj — ściana płd.;3,33;-30,85
+159;T6;;sesleria jesienna;gaj — ściana płd.;-3,60;-30,48
+160;T6;;sesleria jesienna;gaj — ściana płd.;-3,81;-30,12
+161;B2;;szałwia omszona 'Caradonna';południowa;7,82;-30,57
+162;B2;;szałwia omszona 'Caradonna';południowa;8,20;-30,57
+163;B2;;szałwia omszona 'Caradonna';południowa;8,01;-30,24
+164;B2;;szałwia omszona 'Caradonna';południowa;8,39;-30,24
+165;B2;;szałwia omszona 'Caradonna';południowa;7,82;-29,91
+166;B2;;szałwia omszona 'Caradonna';południowa;8,20;-29,91
+167;B2;;szałwia omszona 'Caradonna';południowa;8,58;-29,91
+168;B2;;szałwia omszona 'Caradonna';południowa;7,63;-29,58
+169;B2;;szałwia omszona 'Caradonna';południowa;8,01;-29,58
+170;B2;;szałwia omszona 'Caradonna';południowa;8,39;-29,58
+171;B2;;szałwia omszona 'Caradonna';południowa;8,77;-29,58
+172;B2;;szałwia omszona 'Caradonna';południowa;9,15;-29,58
+173;B2;;szałwia omszona 'Caradonna';południowa;9,53;-29,58
+174;B2;;szałwia omszona 'Caradonna';południowa;9,91;-29,58
+175;B2;;szałwia omszona 'Caradonna';południowa;10,29;-29,58
+176;B2;;szałwia omszona 'Caradonna';południowa;11,55;-29,57
+177;B2;;szałwia omszona 'Caradonna';południowa;11,93;-29,57
+178;T6;;sesleria jesienna;południowa;7,58;-30,33
+179;T6;;sesleria jesienna;południowa;6,11;-29,97
+180;T6;;sesleria jesienna;południowa;7,37;-29,97
+181;T6;;sesleria jesienna;południowa;9,89;-29,97
+182;T6;;sesleria jesienna;południowa;11,15;-29,97
+183;T6;;sesleria jesienna;południowa;5,90;-29,61
+184;T6;;sesleria jesienna;południowa;6,32;-29,61
+185;T6;;sesleria jesienna;południowa;7,16;-29,61
+186;T6;;sesleria jesienna;południowa;10,94;-29,61
+187;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,91;-20,22
+188;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,49;-20,22
+189;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,07;-20,22
+190;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-5,12;-19,85
+191;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,70;-19,85
+192;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,28;-19,85
+193;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,91;-19,49
+194;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,49;-19,49
+195;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,07;-19,49
+196;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-5,12;-19,12
+197;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,91;-18,76
+198;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-5,12;-18,40
+199;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,70;-18,40
+200;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,91;-18,03
+201;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,49;-18,03
+202;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,07;-18,03
+203;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-5,12;-17,67
+204;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,70;-17,67
+205;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,91;-17,31
+206;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-5,12;-16,94
+207;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,91;-16,58
+208;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,49;-16,58
+209;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,07;-16,58
+210;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-5,12;-16,21
+211;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,70;-16,21
+212;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,28;-16,21
+213;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,91;-15,85
+214;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-5,12;-15,49
+215;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,91;-15,12
+216;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-5,12;-14,76
+217;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,70;-14,76
+218;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,28;-14,76
+219;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,91;-14,40
+220;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,49;-14,40
+221;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,07;-14,40
+222;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-5,12;-14,03
+223;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,91;-13,67
+224;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-5,12;-13,31
+225;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,70;-13,31
+226;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,91;-12,94
+227;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,49;-12,94
+228;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,07;-12,94
+229;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-5,12;-12,58
+230;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,70;-12,58
+231;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,91;-12,21
+232;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-5,12;-11,85
+233;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,91;-11,49
+234;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,49;-11,49
+235;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,07;-11,49
+236;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-5,12;-11,12
+237;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,70;-11,12
+238;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,28;-11,12
+239;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,91;-10,76
+240;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-5,12;-10,40
+241;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,91;-10,03
+242;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-5,12;-9,67
+243;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,70;-9,67
+244;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,28;-9,67
+245;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,91;-9,30
+246;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,49;-9,30
+247;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-5,12;-8,94
+248;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,07;-7,85
+249;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-5,12;-6,76
+250;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,91;-5,67
+251;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-5,12;-5,30
+252;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-5,12;-4,58
+253;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-5,12;-2,39
+254;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,49;-2,03
+255;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-5,12;-0,94
+256;T6;;sesleria jesienna;zachodnia przy garażu i tarasie;-4,91;-0,57
+257;T6;;sesleria jesienna;zachodnia poszerzona;-4,78;-24,56
+258;T6;;sesleria jesienna;zachodnia poszerzona;-4,36;-24,56
+259;T6;;sesleria jesienna;zachodnia poszerzona;-4,99;-23,46
+260;T6;;sesleria jesienna;zachodnia poszerzona;-4,57;-23,46
+261;T6;;sesleria jesienna;zachodnia poszerzona;-2,89;-23,46
+262;T6;;sesleria jesienna;zachodnia poszerzona;-4,15;-22,74
+263;T6;;sesleria jesienna;zachodnia poszerzona;-2,89;-22,74
+264;T6;;sesleria jesienna;zachodnia poszerzona;-2,89;-22,01
+265;T6;;sesleria jesienna;zachodnia poszerzona;-4,36;-21,65
+266;T6;;sesleria jesienna;zachodnia poszerzona;-3,94;-21,65
+267;T6;;sesleria jesienna;zachodnia poszerzona;-4,99;-21,28
+268;T6;;sesleria jesienna;zachodnia poszerzona;-4,99;-20,55
+269;T6;;sesleria jesienna;zachodnia poszerzona;-3,73;-20,55
+270;T6;;sesleria jesienna;zachodnia poszerzona;-2,89;-20,55
+271;T5;;śmiałek darniowy 'Goldtau';wschodnia;22,16;-2,57
+272;T5;;śmiałek darniowy 'Goldtau';wschodnia;22,16;-1,79
+273;T5;;śmiałek darniowy 'Goldtau';wschodnia;21,03;-1,40
+274;T5;;śmiałek darniowy 'Goldtau';wschodnia;21,48;-1,40
+275;T5;;śmiałek darniowy 'Goldtau';wschodnia;21,93;-1,40
+276;T5;;śmiałek darniowy 'Goldtau';wschodnia;22,16;-0,23
+277;T5;;śmiałek darniowy 'Goldtau';wschodnia;21,03;0,16
+278;T5;;śmiałek darniowy 'Goldtau';wschodnia;21,48;0,16
+279;T5;;śmiałek darniowy 'Goldtau';wschodnia;21,93;0,16
+280;T5;;śmiałek darniowy 'Goldtau';wschodnia;21,26;0,55
+281;T5;;śmiałek darniowy 'Goldtau';wschodnia;21,71;0,55
+282;T5;;śmiałek darniowy 'Goldtau';wschodnia;22,16;0,55
+283;T5;;śmiałek darniowy 'Goldtau';wschodnia;21,03;0,94
+284;T5;;śmiałek darniowy 'Goldtau';wschodnia;21,48;0,94
+285;T5;;śmiałek darniowy 'Goldtau';wschodnia;21,93;0,94
+286;T5;;śmiałek darniowy 'Goldtau';wschodnia;22,16;1,33
+287;T5;;śmiałek darniowy 'Goldtau';wschodnia;22,16;2,11
+288;T5;;śmiałek darniowy 'Goldtau';wschodnia;22,16;3,67
+289;T5;;śmiałek darniowy 'Goldtau';wschodnia;22,16;4,45
+290;T5;;śmiałek darniowy 'Goldtau';wschodnia;21,03;4,84
+291;T5;;śmiałek darniowy 'Goldtau';wschodnia;21,93;4,84
+292;T5;;śmiałek darniowy 'Goldtau';wschodnia;21,26;5,23
+293;T5;;śmiałek darniowy 'Goldtau';wschodnia;21,71;5,23
+294;T5;;śmiałek darniowy 'Goldtau';wschodnia;22,16;5,23
+295;B1;;kocimiętka Faassena 'Walker's Low';wschodnia;21,14;-18,91
+296;B1;;kocimiętka Faassena 'Walker's Low';wschodnia;21,59;-18,91
+297;B1;;kocimiętka Faassena 'Walker's Low';wschodnia;22,04;-18,91
+298;B1;;kocimiętka Faassena 'Walker's Low';wschodnia;21,36;-18,52
+299;B1;;kocimiętka Faassena 'Walker's Low';wschodnia;21,81;-18,52
+300;B1;;kocimiętka Faassena 'Walker's Low';wschodnia;22,26;-18,52
+301;B1;;kocimiętka Faassena 'Walker's Low';wschodnia;21,14;-18,13
+302;B1;;kocimiętka Faassena 'Walker's Low';wschodnia;21,59;-18,13
+303;B1;;kocimiętka Faassena 'Walker's Low';wschodnia;22,04;-18,13
+304;T6;;sesleria jesienna;wschodnia;21,76;-17,73
+305;T6;;sesleria jesienna;wschodnia;21,13;-15,91
+306;T6;;sesleria jesienna;wschodnia;22,18;-14,82
+307;T6;;sesleria jesienna;wschodnia;22,18;-14,09
+308;T6;;sesleria jesienna;wschodnia;21,13;-13,73
+309;T6;;sesleria jesienna;wschodnia;21,34;-13,37
+310;T6;;sesleria jesienna;wschodnia;21,13;-13,00
+311;T6;;sesleria jesienna;wschodnia;21,55;-13,00
+312;T6;;sesleria jesienna;wschodnia;21,34;-12,64
+313;T6;;sesleria jesienna;wschodnia;21,13;-12,28
+314;T6;;sesleria jesienna;wschodnia;21,34;-11,91
+315;T6;;sesleria jesienna;wschodnia;21,13;-11,55
+316;T6;;sesleria jesienna;wschodnia;22,18;-11,18
+317;T6;;sesleria jesienna;wschodnia;21,13;-10,09
+318;T6;;sesleria jesienna;wschodnia;22,18;-9,00
+319;T6;;sesleria jesienna;wschodnia;21,13;-7,91
+320;T6;;sesleria jesienna;wschodnia;22,18;-6,82
+321;T6;;sesleria jesienna;wschodnia;21,13;-6,46
+322;T6;;sesleria jesienna;wschodnia;21,13;-5,73
+323;T6;;sesleria jesienna;wschodnia;21,55;-5,73
+324;T6;;sesleria jesienna;wschodnia;21,34;-5,36
+325;T6;;sesleria jesienna;wschodnia;21,13;-5,00
+326;T6;;sesleria jesienna;wschodnia;21,34;-4,64
+327;T6;;sesleria jesienna;wschodnia;22,18;-4,64
+328;T6;;sesleria jesienna;wschodnia;21,13;-4,27
+329;T6;;sesleria jesienna;wschodnia;21,34;-3,91
+330;T6;;sesleria jesienna;wschodnia;22,18;-3,91
+331;T6;;sesleria jesienna;wschodnia;21,13;-3,55
+332;T6;;sesleria jesienna;wschodnia;21,55;-3,55
+333;T6;;sesleria jesienna;wschodnia;21,97;-3,55
+334;T6;;sesleria jesienna;wschodnia;21,34;-3,18
+335;T6;;sesleria jesienna;wschodnia;21,76;-3,18
+336;T6;;sesleria jesienna;wschodnia;22,18;-3,18
+337;T6;;sesleria jesienna;wschodnia;21,13;-2,82
+338;T6;;sesleria jesienna;wschodnia;21,55;-2,82
+339;T6;;sesleria jesienna;wschodnia;21,97;-2,82
+340;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;13,74;5,61
+341;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;14,19;5,61
+342;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;14,64;5,61
+343;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;15,09;5,61
+344;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;15,54;5,61
+345;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;15,99;5,61
+346;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;16,44;5,61
+347;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;16,89;5,61
+348;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;17,34;5,61
+349;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;17,79;5,61
+350;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;18,24;5,61
+351;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;18,69;5,61
+352;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;19,14;5,61
+353;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;19,59;5,61
+354;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;20,04;5,61
+355;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;20,49;5,61
+356;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;20,94;5,61
+357;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;21,39;5,61
+358;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;21,84;5,61
+359;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;15,31;6,00
+360;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;16,66;6,00
+361;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;18,01;6,00
+362;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;18,46;6,00
+363;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;18,91;6,00
+364;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;19,36;6,00
+365;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;19,81;6,00
+366;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;20,26;6,00
+367;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;20,71;6,00
+368;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;22,06;6,00
+369;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;13,74;6,39
+370;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;15,09;6,39
+371;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;18,24;6,39
+372;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;18,69;6,39
+373;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;19,14;6,39
+374;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;19,59;6,39
+375;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;20,04;6,39
+376;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;20,49;6,39
+377;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;13,96;6,78
+378;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;14,86;6,78
+379;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;15,31;6,78
+380;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;16,66;6,78
+381;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;18,01;6,78
+382;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;18,46;6,78
+383;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;18,91;6,78
+384;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;19,36;6,78
+385;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;19,81;6,78
+386;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;20,26;6,78
+387;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;20,71;6,78
+388;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;21,61;6,78
+389;T5;;śmiałek darniowy 'Goldtau';frontowa przy ogrodzeniu;22,06;6,78
+390;T5;;śmiałek darniowy 'Goldtau';aleja wsch.;11,80;0,93
+391;T5;;śmiałek darniowy 'Goldtau';aleja wsch.;11,80;1,71
+392;T5;;śmiałek darniowy 'Goldtau';aleja wsch.;12,03;2,10
+393;T5;;śmiałek darniowy 'Goldtau';aleja wsch.;11,80;2,49
+394;T5;;śmiałek darniowy 'Goldtau';aleja wsch.;12,03;2,88
+395;T5;;śmiałek darniowy 'Goldtau';aleja wsch.;11,80;3,27
+396;T5;;śmiałek darniowy 'Goldtau';aleja wsch.;12,03;3,66
+397;T5;;śmiałek darniowy 'Goldtau';aleja wsch.;11,80;4,05
+398;T5;;śmiałek darniowy 'Goldtau';aleja wsch.;12,03;4,44
+399;T5;;śmiałek darniowy 'Goldtau';aleja wsch.;12,03;5,22
+400;T5;;śmiałek darniowy 'Goldtau';aleja wsch.;12,76;5,48
+401;T5;;śmiałek darniowy 'Goldtau';aleja wsch.;13,21;5,48
+402;T5;;śmiałek darniowy 'Goldtau';aleja wsch.;12,76;7,04
+403;T5;;śmiałek darniowy 'Goldtau';aleja wsch.;13,21;7,04
+404;T5;;śmiałek darniowy 'Goldtau';wyspa przy furtce;9,55;2,09
+405;T5;;śmiałek darniowy 'Goldtau';wyspa przy furtce;9,55;2,87
+406;T5;;śmiałek darniowy 'Goldtau';wyspa przy furtce;9,55;3,65
+407;T5;;śmiałek darniowy 'Goldtau';wyspa przy furtce;9,55;4,43
+408;T5;;śmiałek darniowy 'Goldtau';wyspa przy furtce;9,55;5,21
+409;T5;;śmiałek darniowy 'Goldtau';wyspa przy furtce;8,48;5,79
+410;T5;;śmiałek darniowy 'Goldtau';wyspa przy furtce;8,48;6,57
+411;T5;;śmiałek darniowy 'Goldtau';dziedziniec;8,33;-1,86
+412;T5;;śmiałek darniowy 'Goldtau';dziedziniec;8,78;-1,86
+413;T5;;śmiałek darniowy 'Goldtau';dziedziniec;9,23;-1,86
+414;T5;;śmiałek darniowy 'Goldtau';dziedziniec;8,56;-1,47
+415;T5;;śmiałek darniowy 'Goldtau';dziedziniec;8,33;-1,08
+416;T5;;śmiałek darniowy 'Goldtau';dziedziniec;8,33;-0,30
+417;T5;;śmiałek darniowy 'Goldtau';dziedziniec;8,78;-0,30
+418;T5;;śmiałek darniowy 'Goldtau';dziedziniec;9,23;-0,30
+419;T5;;śmiałek darniowy 'Goldtau';dziedziniec;8,56;0,09
+420;T5;;śmiałek darniowy 'Goldtau';dziedziniec;9,01;0,09
+421;T5;;śmiałek darniowy 'Goldtau';dziedziniec;9,46;0,09
+422;T5;;śmiałek darniowy 'Goldtau';pod świdośliwą Lamarcka;16,06;-1,25
+423;T5;;śmiałek darniowy 'Goldtau';pod świdośliwą Lamarcka;16,51;-1,25
+424;T5;;śmiałek darniowy 'Goldtau';pod świdośliwą Lamarcka;16,96;-1,25
+425;T5;;śmiałek darniowy 'Goldtau';pod świdośliwą Lamarcka;17,41;-1,25
+426;T5;;śmiałek darniowy 'Goldtau';pod świdośliwą Lamarcka;17,86;-1,25
+427;T5;;śmiałek darniowy 'Goldtau';pod świdośliwą Lamarcka;16,29;-0,86
+428;T5;;śmiałek darniowy 'Goldtau';pod świdośliwą Lamarcka;16,74;-0,86
+429;T5;;śmiałek darniowy 'Goldtau';pod świdośliwą Lamarcka;17,19;-0,86
+430;T5;;śmiałek darniowy 'Goldtau';pod świdośliwą Lamarcka;17,64;-0,86
+431;T5;;śmiałek darniowy 'Goldtau';pod świdośliwą Lamarcka;16,06;-0,47
+432;T5;;śmiałek darniowy 'Goldtau';pod świdośliwą Lamarcka;17,86;-0,47
+433;T5;;śmiałek darniowy 'Goldtau';pod świdośliwą Lamarcka;16,29;-0,08
+434;T5;;śmiałek darniowy 'Goldtau';pod świdośliwą Lamarcka;17,64;-0,08
+435;T5;;śmiałek darniowy 'Goldtau';pod świdośliwą Lamarcka;16,06;0,31
+436;T5;;śmiałek darniowy 'Goldtau';pod świdośliwą Lamarcka;16,51;0,31
+437;T5;;śmiałek darniowy 'Goldtau';pod świdośliwą Lamarcka;16,96;0,31
+438;T5;;śmiałek darniowy 'Goldtau';pod świdośliwą Lamarcka;17,41;0,31
+439;T5;;śmiałek darniowy 'Goldtau';pod świdośliwą Lamarcka;17,86;0,31
+440;T5;;śmiałek darniowy 'Goldtau';pod świdośliwą Lamarcka;16,29;0,70
+441;T5;;śmiałek darniowy 'Goldtau';pod świdośliwą Lamarcka;16,74;0,70
+442;T5;;śmiałek darniowy 'Goldtau';pod świdośliwą Lamarcka;17,19;0,70
+443;T5;;śmiałek darniowy 'Goldtau';pod świdośliwą Lamarcka;17,64;0,70
+444;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;7,36;2,06
+445;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;7,72;2,06
+446;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;8,08;2,06
+447;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;7,54;2,37
+448;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;7,90;2,37
+449;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;7,36;2,68
+450;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;7,72;2,68
+451;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;8,08;2,68
+452;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;7,54;2,99
+453;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;7,90;2,99
+454;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;7,36;3,30
+455;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;7,72;3,30
+456;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;8,08;3,30
+457;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;7,54;3,61
+458;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;7,90;3,61
+459;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;7,36;3,93
+460;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;7,72;3,93
+461;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;8,08;3,93
+462;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;7,54;4,24
+463;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;7,90;4,24
+464;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;7,36;4,55
+465;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;7,72;4,55
+466;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;8,08;4,55
+467;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;7,54;4,86
+468;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;7,90;4,86
+469;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;7,36;5,17
+470;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;7,72;5,17
+471;L1;;lawenda wąskolistna 'Hidcote';wyspa przy furtce;8,08;5,17
+472;L1;;lawenda wąskolistna 'Hidcote';przed oknem kuchni;0,96;-11,89
+473;L1;;lawenda wąskolistna 'Hidcote';przed oknem kuchni;1,32;-11,89
+474;L1;;lawenda wąskolistna 'Hidcote';przed oknem kuchni;1,14;-11,58
+475;L1;;lawenda wąskolistna 'Hidcote';przed oknem kuchni;0,96;-11,27
+476;L1;;lawenda wąskolistna 'Hidcote';przed oknem kuchni;1,32;-11,27
+477;L1;;lawenda wąskolistna 'Hidcote';przed oknem kuchni;1,14;-10,96
+478;L1;;lawenda wąskolistna 'Hidcote';przed oknem kuchni;0,96;-10,65
+479;L1;;lawenda wąskolistna 'Hidcote';przed oknem kuchni;1,32;-10,65
+480;H1;;zioła: tymianek, szałwia, oregano, cząber;przed oknem kuchni;-0,13;-13,09
+481;H1;;zioła: tymianek, szałwia, oregano, cząber;przed oknem kuchni;0,32;-13,09
+482;H1;;zioła: tymianek, szałwia, oregano, cząber;przed oknem kuchni;0,77;-13,09
+483;H1;;zioła: tymianek, szałwia, oregano, cząber;przed oknem kuchni;1,22;-13,09
+484;H1;;zioła: tymianek, szałwia, oregano, cząber;przed oknem kuchni;0,10;-12,70
+485;H1;;zioła: tymianek, szałwia, oregano, cząber;przed oknem kuchni;0,55;-12,70
+486;H1;;zioła: tymianek, szałwia, oregano, cząber;przed oknem kuchni;1,00;-12,70
+487;H1;;zioła: tymianek, szałwia, oregano, cząber;przed oknem kuchni;-0,13;-12,31
+488;H1;;zioła: tymianek, szałwia, oregano, cząber;przed oknem kuchni;0,77;-12,31
+489;H1;;zioła: tymianek, szałwia, oregano, cząber;przed oknem kuchni;1,22;-12,31
+490;H1;;zioła: tymianek, szałwia, oregano, cząber;przed oknem kuchni;0,10;-11,92
+491;H1;;zioła: tymianek, szałwia, oregano, cząber;przed oknem kuchni;0,55;-11,92
+492;H1;;zioła: tymianek, szałwia, oregano, cząber;przed oknem kuchni;0,32;-11,53
+493;O2;;malina jesienna 'Polka';maliny;16,90;-25,35
+494;O2;;malina jesienna 'Polka';maliny;17,40;-25,35
+495;O2;;malina jesienna 'Polka';maliny;17,90;-25,35
+496;O2;;malina jesienna 'Polka';maliny;18,40;-25,35
+497;O2;;malina jesienna 'Polka';maliny;18,90;-25,35
+498;O2;;malina jesienna 'Polka';maliny;19,40;-25,35
+499;O2;;malina jesienna 'Polka';maliny;19,90;-25,35
+500;O2;;malina jesienna 'Polka';maliny;20,40;-25,35
+501;O2;;malina jesienna 'Polka';maliny;20,90;-25,35
+502;O2;;malina jesienna 'Polka';maliny;21,40;-25,35
+503;O2;;malina jesienna 'Polka';maliny;21,90;-25,35
+504;O3;Albion;truskawka (3 odmiany);skrzynia na truskawki;13,82;-32,02
+505;O3;Albion;truskawka (3 odmiany);skrzynia na truskawki;13,82;-31,69
+506;O3;Albion;truskawka (3 odmiany);skrzynia na truskawki;13,82;-31,36
+507;O3;Senga Sengana;truskawka (3 odmiany);skrzynia na truskawki;13,82;-31,03
+508;O3;Senga Sengana;truskawka (3 odmiany);skrzynia na truskawki;13,82;-30,70
+509;O3;Senga Sengana;truskawka (3 odmiany);skrzynia na truskawki;13,82;-30,37
+510;O3;Honeoye;truskawka (3 odmiany);skrzynia na truskawki;13,82;-30,04
+511;O3;Honeoye;truskawka (3 odmiany);skrzynia na truskawki;13,82;-29,71
+512;O3;Honeoye;truskawka (3 odmiany);skrzynia na truskawki;13,82;-29,38
+513;O3;Albion;truskawka (3 odmiany);skrzynia na truskawki;14,18;-32,02
+514;O3;Albion;truskawka (3 odmiany);skrzynia na truskawki;14,18;-31,69
+515;O3;Albion;truskawka (3 odmiany);skrzynia na truskawki;14,18;-31,36
+516;O3;Senga Sengana;truskawka (3 odmiany);skrzynia na truskawki;14,18;-31,03
+517;O3;Senga Sengana;truskawka (3 odmiany);skrzynia na truskawki;14,18;-30,70
+518;O3;Senga Sengana;truskawka (3 odmiany);skrzynia na truskawki;14,18;-30,37
+519;O3;Honeoye;truskawka (3 odmiany);skrzynia na truskawki;14,18;-30,04
+520;O3;Honeoye;truskawka (3 odmiany);skrzynia na truskawki;14,18;-29,71
+521;O3;Honeoye;truskawka (3 odmiany);skrzynia na truskawki;14,18;-29,38
+522;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-4,74;-25,01
+523;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-4,74;-25,34
+524;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-4,73;-25,67
+525;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-4,73;-26,00
+526;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-4,73;-26,33
+527;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-4,73;-26,66
+528;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-4,73;-26,99
+529;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-4,73;-27,32
+530;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-4,73;-27,65
+531;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-4,73;-27,98
+532;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-4,73;-28,31
+533;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-4,73;-28,64
+534;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-4,72;-28,97
+535;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-4,72;-29,30
+536;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-4,72;-29,63
+537;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-4,72;-29,96
+538;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-4,72;-30,29
+539;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-4,72;-30,62
+540;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-4,72;-30,95
+541;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-4,72;-31,28
+542;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-4,72;-31,61
+543;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-4,52;-31,75
+544;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-4,19;-31,75
+545;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-3,86;-31,75
+546;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-3,53;-31,75
+547;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-3,20;-31,75
+548;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-2,87;-31,75
+549;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-2,54;-31,75
+550;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-2,21;-31,75
+551;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-1,88;-31,75
+552;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-1,55;-31,75
+553;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-1,22;-31,75
+554;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-0,89;-31,75
+555;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-0,56;-31,75
+556;Z1;;świerk pospolity (żywopłot formowany);żywopłot;-0,23;-31,75
+557;Z1;;świerk pospolity (żywopłot formowany);żywopłot;0,10;-31,75
+558;Z1;;świerk pospolity (żywopłot formowany);żywopłot;0,43;-31,75
+559;Z1;;świerk pospolity (żywopłot formowany);żywopłot;0,76;-31,75
+560;Z1;;świerk pospolity (żywopłot formowany);żywopłot;1,09;-31,75
+561;Z1;;świerk pospolity (żywopłot formowany);żywopłot;1,42;-31,75
+562;Z1;;świerk pospolity (żywopłot formowany);żywopłot;1,75;-31,75
+563;Z1;;świerk pospolity (żywopłot formowany);żywopłot;2,08;-31,75
+564;Z1;;świerk pospolity (żywopłot formowany);żywopłot;2,41;-31,76
+565;Z1;;świerk pospolity (żywopłot formowany);żywopłot;2,74;-31,76
+566;Z1;;świerk pospolity (żywopłot formowany);żywopłot;3,07;-31,76
+567;Z1;;świerk pospolity (żywopłot formowany);żywopłot;3,40;-31,76
+568;Z1;;świerk pospolity (żywopłot formowany);żywopłot;3,73;-31,76
+569;Z1;;świerk pospolity (żywopłot formowany);żywopłot;4,06;-31,76
+570;Z1;;świerk pospolity (żywopłot formowany);żywopłot;4,39;-31,76
+571;Z1;;świerk pospolity (żywopłot formowany);żywopłot;4,72;-31,76
+572;Z1;;świerk pospolity (żywopłot formowany);żywopłot;5,05;-31,76
+573;Z1;;świerk pospolity (żywopłot formowany);żywopłot;5,38;-31,76
+574;Z1;;świerk pospolity (żywopłot formowany);żywopłot;5,71;-31,76
+575;Z1;;świerk pospolity (żywopłot formowany);żywopłot;6,04;-31,76
+576;Z1;;świerk pospolity (żywopłot formowany);żywopłot;6,37;-31,76
+577;Z1;;świerk pospolity (żywopłot formowany);żywopłot;6,70;-31,76
+578;Z1;;świerk pospolity (żywopłot formowany);żywopłot;7,03;-31,76
+579;Z1;;świerk pospolity (żywopłot formowany);żywopłot;7,36;-31,76
+580;Z1;;świerk pospolity (żywopłot formowany);żywopłot;7,69;-31,76
+581;Z1;;świerk pospolity (żywopłot formowany);żywopłot;8,02;-31,76
+582;Z1;;świerk pospolity (żywopłot formowany);żywopłot;8,35;-31,76
+583;Z1;;świerk pospolity (żywopłot formowany);żywopłot;8,68;-31,76
+584;Z1;;świerk pospolity (żywopłot formowany);żywopłot;9,01;-31,76
+585;Z1;;świerk pospolity (żywopłot formowany);żywopłot;9,34;-31,76
+586;Z1;;świerk pospolity (żywopłot formowany);żywopłot;9,67;-31,76
+587;Z1;;świerk pospolity (żywopłot formowany);żywopłot;10,00;-31,76
+588;Z1;;świerk pospolity (żywopłot formowany);żywopłot;10,33;-31,77
+589;Z1;;świerk pospolity (żywopłot formowany);żywopłot;10,66;-31,77
+590;Z1;;świerk pospolity (żywopłot formowany);żywopłot;10,99;-31,77
+591;Z1;;świerk pospolity (żywopłot formowany);żywopłot;11,32;-31,77
+592;Z1;;świerk pospolity (żywopłot formowany);żywopłot;11,65;-31,77
+593;Z1;;świerk pospolity (żywopłot formowany);żywopłot;11,98;-31,77
+594;Z1;;świerk pospolity (żywopłot formowany);żywopłot;12,31;-31,77
+595;Z1;;świerk pospolity (żywopłot formowany);żywopłot;12,64;-31,77
+596;Z1;;świerk pospolity (żywopłot formowany);żywopłot;12,97;-31,77

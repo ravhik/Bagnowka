@@ -1,0 +1,57 @@
+{
+ "id": "ARM-SORT-FLEXON80",
+ "nazwa": "Sortownik odpadów BLANCO FLEXON II Low 80/3 (30 + 19 + 16 l)",
+ "kat": "armatura",
+ "producent": "BLANCO",
+ "model": "FLEXON II Low 80/3",
+ "wym": [
+  762,
+  400,
+  330
+ ],
+ "wer": "handlowe",
+ "zrodlo": [
+  "mediaexpert.pl — FLEXON II 80/3: 30 + 19 + 16 l",
+  "digitec.ch — FLEXON II Low 80/3, 65 l: szafka 80 cm, 762/768 × 330 × 400 mm"
+ ],
+ "ifc": [
+  "IfcFurniture",
+  "USERDEFINED"
+ ],
+ "mont": "wolny",
+ "odst": {
+  "szafka": 800
+ },
+ "uzyt": [
+  [
+   -381,
+   -700,
+   0,
+   381,
+   -200,
+   700
+  ]
+ ],
+ "serw": [
+  [
+   -381,
+   -700,
+   0,
+   381,
+   200,
+   700
+  ]
+ ],
+ "uwagi": "Wkład do szuflady 80 cm. Wysokość 33 cm mieści się pod syfonem płaskim.",
+ "gabaryt_bryly": [
+  762.0,
+  400.0,
+  330.0
+ ],
+ "trojkaty": 2508,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

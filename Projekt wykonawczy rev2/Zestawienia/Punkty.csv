@@ -1,0 +1,407 @@
+﻿ID;Warstwa;Pom.;Opis;h [cm];X [mm];Y [mm];Rozdz.;Sterowanie / adres;Obwód;Kabel;Typ;Od;L [m];Gr. LED;Status;Uwagi;Funkcja TS (S/P);Rewizja;Do potwierdzenia przez inwestora
+K1;E-OSW-PUNKTY;1.01;Oprawa sufitowa główna wiatrołapu 230 V;sufit;10350.0;-6030.0;RPral;IO1.DO01;RPral-Q01;C001;YDYp 3×1,5;RPral;8;—;zmiana;—;;;
+K2;E-OSW-PUNKTY;1.01;Taśma LED CCT 2700–4000 K w zabudowie, ≈3 m, ≤45 W;zabudowa;11120.0;-5420.0;RPral;PWM2.CH1-2;RPral-Q02;C002;YDYp 3×2,5 (24 V DC);RPral;7;A;zmiana;—;;;
+K3;E-OSW-PUNKTY;1.01;"LED szafy wnękowej; zasilacz 24 V 30 W w górnej blendzie szafy, kontaktron drzwi";mebel;8150.0;-5190.0;RPral;stałe (kontaktron 24 V);RPral-Q01;C003;YDYp 3×1,5;RPral;11;B;zmiana;"Szafa wg W01 (ściana zachodnia 1.01); przewód wyprowadzić w górnej części szafy, zapas 1,5 m";;;
+KN-P1;E-OSW-PUNKTY;1.01;"Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K; zasilanie z wyjścia DO [rev2]";30;10411.0;-6044.0;RPral;IO1.DO03;RPral-Q01;C349;YDYp 3×1,5;RPral;7;—;zmiana;—;;rev2;
+K4a;E-OSW-PUNKTY;1.02;Oprawa sufitowa korytarza, grupa K4 (1/3), home-run;sufit;10774.0;-9120.0;RPral;IO1.DO02;RPral-Q01;C007;YDYp 3×1,5;RPral;6;—;zmiana;—;;;
+K4b;E-OSW-PUNKTY;1.02;Oprawa sufitowa korytarza, grupa K4 (2/3);sufit;12724.0;-9127.0;RPral;IO1.DO02;RPral-Q01;C346;YDYp 3×1,5;K4a;3;—;zmiana;Mostek od K4a;;;
+K4c;E-OSW-PUNKTY;1.02;Oprawa sufitowa korytarza, grupa K4 (3/3);sufit;14680.0;-9140.0;RPral;IO1.DO02;RPral-Q01;C008;YDYp 3×1,5;K4b;3;—;zmiana;Mostek od K4b;;;
+KN-P2;E-OSW-PUNKTY;1.02;"Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K; zasilanie z wyjścia DO [rev2]";30;13900.0;-8219.0;RPral;IO1.DO04;RPral-Q01;C352;YDYp 3×1,5;RPral;5;—;zmiana;—;;rev2;
+Pr1b;E-OSW-PUNKTY;1.03;Oprawa sufitowa pralni (1/2), home-run;sufit;12895.0;-7344.0;RPral;IO1.DO05;RPral-Q01;C013;YDYp 3×1,5;RPral;5;—;zmiana;—;;;
+Pr1a;E-OSW-PUNKTY;1.03;Oprawa sufitowa pralni (2/2);sufit;12940.0;-5511.0;RPral;IO1.DO05;RPral-Q01;C353;YDYp 3×1,5;Pr1b;3;—;zmiana;Mostek od Pr1b;;;
+G1;E-OSW-PUNKTY;1.04;Oprawa główna gabinetu / pokoju gościnnego;sufit;15400.0;-5680.0;RPral;IO1.DO06;RPral-Q01;C023;YDYp 3×1,5;RPral;10;—;zmiana;—;;;
+G2;E-OSW-PUNKTY;1.04;"LED szafy; zasilacz 24 V 30 W w górnej blendzie, kontaktron";mebel;14030.0;-4030.0;RPral;stałe (kontaktron 24 V);RPral-Q01;C024;YDYp 3×1,5;RPral;10;B;zmiana;—;;;
+G3a;E-OSW-PUNKTY;1.04;"Taśma LED w karniszu nad oknem północnym, mono 2700 K, ≈1,6 m; zasilanie punktu G3 (grupa A z LZ1) [rev2]";karnisz;14600.0;-3950.0;RPral;PWM2.CH5;RPral-Q02;C452;YDYp 3×2,5 (24 V DC);RPral;11;A;nowy [rev2];"G3 = G3a + G3b, łącznie ≈2,9 m, ≤30 W; zasilacz 24 V 60 W w LZ1 (nowy); mostek 24 V do G3b";;rev2;
+G3b;E-OSW-PUNKTY;1.04;Taśma LED w karniszu nad oknem wschodnim, mono 2700 K, ≈1,3 m (mostek 24 V od G3a) [rev2];karnisz;17450.0;-4300.0;RPral;PWM2.CH5;RPral-Q02;C453;YDYp 2×2,5 (24 V, mostek);G3a;7;A;nowy [rev2];Mostek 24 V między oknami;;rev2;
+LN01;E-OSW-PUNKTY;1.04;"Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K, przy łóżku; zasilanie z wyjścia DO [rev2]";25;16355.0;-6421.0;RPral;IO1.DO07;RPral-Q01;C387;YDYp 3×1,5;RPral;9;—;zmiana;"h 25–30 cm wg łóżka (U11); zasilacz 24 V usunięty [rev2]";;rev2;tak
+Ł1;E-OSW-PUNKTY;1.05;Oprawy sufitowe łazienki IP44;sufit;16500.0;-9170.0;RPral;IO2.DO01;RPral-Q03;C031;YDYp 3×1,5;RPral;9;—;zmiana;—;;;
+Ł2;E-OSW-PUNKTY;1.05;"LED nad lustrem 230 V (zasilacz w lustrze); mata W1 na osobnym wyjściu IO2.DO10 [rev2]";200 (puszka za lustrem);16221.0;-7823.0;RPral;IO2.DO02;RPral-Q03;C343;YDYp 4×1,5;RPral;8;B;zmiana;Do puszki za lustrem YDYp 4×1,5 (L-LED, L-mata, N, PE) [rev2];;rev2;
+Ł3;E-OSW-PUNKTY;1.05;Taśma LED CCT nocna w zabudowie, ≈2 m, ≤30 W, IP65;zabudowa;15710.0;-10820.0;RPral;PWM1.CH1-2;RPral-Q02;C033;YDYp 3×2,5 (24 V DC);RPral;10;A;zmiana;—;;;
+Ga1;E-OSW-PUNKTY;1.06;"LED szaf garderoby; zasilacz 24 V 60 W w górnej blendzie, kontaktrony";mebel;15910.0;-11220.0;RPral;stałe (kontaktrony 24 V);RPral-Q03;C041;YDYp 3×1,5;RPral;11;B;zmiana;—;;;
+Ga2;E-OSW-PUNKTY;1.06;LED zabudowy przeciwległej (z zasilacza Ga1);mebel;15910.0;-13250.0;RPral;stałe (kontaktrony 24 V);RPral-Q03;C042;YDYp 2×1,5 (24 V lokalnie);Ga1;3;B;zmiana;—;;;
+Ga3;E-OSW-PUNKTY;1.06;Oprawa sufitowa garderoby;sufit;16637.0;-12327.0;RPral;IO2.DO03;RPral-Q03;C354;YDYp 3×1,5;RPral;13;—;zmiana;—;;;
+SM1;E-OSW-PUNKTY;1.07;Oprawa główna sypialni, ściemniana (TE);sufit;15160.0;-14780.0;RPral;DIM1.O1 (SW1 ← IO2.DO09);RPral-Q03;C044;YDYp 3×1,5;RPral;14;—;zmiana;—;;;
+SM2;E-OSW-PUNKTY;1.07;Kinkiet przy łóżku (strona garderoby);75;17560.0;-13975.0;RPral;IO2.DO04;RPral-Q03;C045;YDYp 3×1,5;RPral;15;—;zmiana;—;;;
+SM3;E-OSW-PUNKTY;1.07;Kinkiet przy łóżku (strona okna);75;17560.0;-16490.0;RPral;IO2.DO05;RPral-Q03;C046;YDYp 3×1,5;RPral;18;—;zmiana;—;;;
+SM4;E-OSW-PUNKTY;1.07;Taśma LED CCT we wnęce sufitu, ≈4 m, ≤60 W;wnęka sufitu;13820.0;-17230.0;RPral;PWM2.CH3-4;RPral-Q02;C047;YDYp 3×2,5 (24 V DC);RPral;15;A;zmiana;—;;;
+SM5;E-OSW-PUNKTY;1.07;"Taśma LED nocna w blendzie przypodłogowej, 2700 K, stały poziom; zasilacz 24 V 20 W w zabudowie 1.06 (rewizja)";przy posadzce;14238.0;-10127.0;RPral;IO2.DO06;RPral-Q03;C351;YDYp 3×1,5;RPral;7;B;zmiana;—;;;
+LN02;E-OSW-PUNKTY;1.07;"Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K, przy łóżku; zasilanie z wyjścia DO [rev2]";25;15655.0;-16130.0;RPral;IO2.DO07;RPral-Q03;C389;YDYp 3×1,5;RPral;15;—;zmiana;"h 25–30 cm wg łóżka (U11); zasilacz 24 V usunięty [rev2]";;rev2;tak
+WC1;E-OSW-PUNKTY;1.08;Oprawa sufitowa WC;sufit;12460.0;-10840.0;RPral;IO2.DO08;RPral-Q03;C060;YDYp 3×1,5;RPral;6;—;zmiana;—;;;
+WC2;E-OSW-PUNKTY;1.08;Taśma LED CCT nocna w zabudowie, ≈1,5 m, ≤25 W;zabudowa;13270.0;-11460.0;RPral;PWM1.CH3-4;RPral-Q02;C061;YDYp 3×2,5 (24 V DC);RPral;8;A;zmiana;—;;;
+S1a;E-OSW-PUNKTY;1.09;Oprawa strefy wypoczynku, ściemniana, grupa S1 (1/2), home-run;sufit;10000.0;-14250.0;R-AUT;DIM1.O1 (SW1 ← IO1.DO07);RA-Q01;C065;YDYp 3×1,5;R-AUT;21;—;zmiana;—;;;
+S1b;E-OSW-PUNKTY;1.09;Oprawa strefy wypoczynku, grupa S1 (2/2);sufit;11170.0;-16230.0;R-AUT;DIM1.O1;RA-Q01;C066;YDYp 3×1,5;S1a;5;—;zmiana;Mostek od S1a;;;
+S2;E-OSW-PUNKTY;1.09;Oprawy strefy RTV, ściemniane;sufit;12550.0;-14720.0;R-AUT;DIM1.O2 (SW2 ← IO1.DO08);RA-Q01;C067;YDYp 3×1,5;R-AUT;25;—;zmiana;—;;;
+S3;E-OSW-PUNKTY;1.09;"Taśma LED CCT we wnęce sufitu salonu, ≈6 m, ≤90 W; zasilanie z LZ-S";wnęka sufitu;12430.0;-16980.0;R-AUT;PWM2.CH1-2 → LZ-S;RA-Q01;C068;YDYp 3×2,5 (24 V DC z LZ-S);LZ-S;6;C;zmiana;—;;;
+S4;E-OSW-PUNKTY;1.09;"Pionowy odcinek LED w zabudowie salonu, ≈2,5 m, ≤25 W; zasilanie z LZ-S";zabudowa;13321.0;-13205.0;R-AUT;PWM2.CH3 → LZ-S;RA-Q01;C347;YDYp 2×1,5 (24 V DC z LZ-S);LZ-S;6;C;zmiana;—;;;
+J1;E-OSW-PUNKTY;1.10;Lampa wisząca nad stołem, ściemniana (TE), zaczep sufitowy ≥10 kg;sufit;7928.0;-11490.0;R-AUT;DIM2.O1 (SW1 ← IO1.DO09);RA-Q01;C078;YDYp 3×1,5;R-AUT;16;—;zmiana;—;;;
+J2;E-OSW-PUNKTY;1.10;"LED stopni CCT, 15 stopni × 0,8 m, ≤120 W; zasilanie z LZ-J";stopnie;6300.0;-9210.0;R-AUT;PWM1.CH1-2 → LZ-J;RA-Q01;C079;YDYp 3×2,5 (24 V DC z LZ-J);LZ-J;3;C;zmiana;—;;;
+J3;E-OSW-PUNKTY;1.10;Taśma LED od strony tarasu, mono 3000 K, ≈4 m, ≤40 W;zabudowa;8665.0;-13125.0;R-AUT;PWM1.CH3;RA-Q03;C350;YDYp 3×2,5 (24 V DC);R-AUT;19;A;zmiana;—;;;
+Ku1c;E-OSW-PUNKTY;1.11;Oprawa główna kuchni (1/3), home-run;sufit;2965.0;-10291.0;R-AUT;IO1.DO01;RA-Q02;C087;YDYp 3×1,5;R-AUT;9;—;zmiana;—;;;
+Ku1b;E-OSW-PUNKTY;1.11;Oprawa kuchni przy blacie zachodnim (2/3);sufit;2940.0;-11236.0;R-AUT;IO1.DO01;RA-Q02;C345;YDYp 3×1,5;Ku1c;2;—;zmiana;Mostek od Ku1c;;;
+Ku1a;E-OSW-PUNKTY;1.11;Oprawa kuchni przy blacie zachodnim (3/3);sufit;2947.0;-12535.0;R-AUT;IO1.DO01;RA-Q02;C344;YDYp 3×1,5;Ku1b;3;—;zmiana;Mostek od Ku1b;;;
+Ku2;E-OSW-PUNKTY;1.11;Oprawy nad półwyspem;sufit;5070.0;-11980.0;R-AUT;IO1.DO02;RA-Q02;C088;YDYp 3×1,5;R-AUT;13;—;zmiana;—;;;
+Ku3;E-OSW-PUNKTY;1.11;Taśma LED CCT podszafkowa w profilu, ≈3,5 m, ≤50 W;pod szafkami;5471.0;-12993.0;R-AUT;PWM1.CH4-5;RA-Q03;C089;YDYp 3×2,5 (24 V DC);R-AUT;15;A;zmiana;—;;;
+Śl1;E-OSW-PUNKTY;1.12;Oprawa sufitowa śluzy;sufit;8010.0;-7060.0;R-AUT;IO1.DO03;RA-Q02;C102;YDYp 3×1,5;R-AUT;13;—;zmiana;—;;;
+Śl2;E-OSW-PUNKTY;1.12;"LED zabudowy śluzy; zasilacz 24 V 30 W w szafie, kontaktron";mebel;6900.0;-8080.0;R-AUT;stałe (kontaktron 24 V);RA-Q02;C103;YDYp 3×1,5;R-AUT;11;B;zmiana;—;;;
+Sp1;E-OSW-PUNKTY;1.13;Oprawa sufitowa spiżarni;sufit;5090.0;-7820.0;R-AUT;IO1.DO04;RA-Q02;C107;YDYp 3×1,5;R-AUT;8;—;zmiana;—;;;
+Sp2a;E-OSW-PUNKTY;1.13;"LED blatu pomocniczego; zasilacz 24 V 40 W w szafce spiżarni";pod szafkami;5840.0;-7250.0;R-AUT;IO1.DO06;RA-Q02;C108;YDYp 3×1,5;R-AUT;10;B;zmiana;—;;;
+Sp2b;E-OSW-PUNKTY;1.13;Drugi odcinek LED spiżarni (z zasilacza Sp2a);zabudowa;4130.0;-7312.0;R-AUT;IO1.DO06;RA-Q02;C348;YDYp 2×1,5 (24 V lokalnie);Sp2a;3;B;zmiana;—;;;
+PG1;E-OSW-PUNKTY;1.14;Oprawa hermetyczna IP65 pomieszczenia technicznego;sufit;1620.0;-8050.0;R-AUT;IO1.DO05;RA-Q02;C113;YDYp 3×1,5;R-AUT;5;—;zmiana;—;;;
+Gr1a;E-OSW-PUNKTY;1.15;Oprawa liniowa IP65 garażu, stanowiska (1/2), home-run;sufit;1760.0;-2060.0;RG;IO1.DO01;RG-Q38;C122;YDYp 3×1,5;RG;9;—;zmiana;—;;;
+Gr1b;E-OSW-PUNKTY;1.15;Oprawa liniowa IP65 garażu, stanowiska (2/2);sufit;5350.0;-2060.0;RG;IO1.DO01;RG-Q38;C123;YDYp 3×1,5;Gr1a;5;—;zmiana;Mostek od Gr1a;;;
+Gr2a;E-OSW-PUNKTY;1.15;Oprawa liniowa IP65 garażu, robocza (1/2), home-run;sufit;1750.0;-4860.0;RG;IO1.DO02;RG-Q38;C124;YDYp 3×1,5;RG;6;—;zmiana;—;;;
+Gr2b;E-OSW-PUNKTY;1.15;Oprawa liniowa IP65 garażu, robocza (2/2);sufit;5350.0;-4860.0;RG;IO1.DO02;RG-Q38;C125;YDYp 3×1,5;Gr2a;5;—;zmiana;Mostek od Gr2a;;;
+K6a;E-OSW-PUNKTY;2.01;Oprawa holu piętra (1/3), home-run;sufit;4578.0;-9440.0;RP1;IO1.DO01;RP1-Q01;C137;YDYp 3×1,5;RP1;9;—;zmiana;—;;;
+K6b;E-OSW-PUNKTY;2.01;Oprawa holu piętra (2/3);sufit;10521.0;-9463.0;RP1;IO1.DO01;RP1-Q01;C365;YDYp 3×1,5;K6a;8;—;zmiana;Mostek od K6a;;;
+K6c;E-OSW-PUNKTY;2.01;Oprawa holu piętra (3/3);sufit;12373.0;-9447.0;RP1;IO1.DO01;RP1-Q01;C138;YDYp 3×1,5;K6b;3;—;zmiana;Mostek od K6b;;;
+KN1a;E-OSW-PUNKTY;2.01;"Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K; zasilanie z wyjścia DO [rev2]";30;5193.0;-8593.0;RP1;IO1.DO02;RP1-Q01;C366;YDYp 3×1,5;RP1;9;—;zmiana;—;;rev2;
+KN1b;E-OSW-PUNKTY;2.01;"Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K; zasilanie z wyjścia DO [rev2]";30;6704.0;-10812.0;RP1;IO1.DO02;RP1-Q01;C368;YDYp 3×1,5;KN1a;5;—;zmiana;Mostek od KN1a;;rev2;
+KN2a;E-OSW-PUNKTY;2.01;"Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K; zasilanie z wyjścia DO [rev2]";30;11689.0;-8579.0;RP1;IO1.DO03;RP1-Q01;C367;YDYp 3×1,5;RP1;10;—;zmiana;—;;rev2;
+KN2b;E-OSW-PUNKTY;2.01;"Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K; zasilanie z wyjścia DO [rev2]";30;10107.0;-10812.0;RP1;IO1.DO03;RP1-Q01;C369;YDYp 3×1,5;KN2a;6;—;zmiana;Mostek od KN2a;;rev2;
+P02.1;E-OSW-PUNKTY;2.02;Oprawa główna pokoju 2.02;sufit;4980.0;-7194.0;RP1;IO1.DO04;RP1-Q01;C144;YDYp 3×1,5;RP1;11;—;zmiana;—;;;
+P2;E-OSW-PUNKTY;2.02;"LED w szafie; zasilacz 24 V 30 W w szafie, czujnik otwarcia meblowy";mebel;5450.0;-8070.0;RP1;stałe (czujnik meblowy);RP1-Q01;C145;YDYp 3×1,5;RP1;10;B;zmiana;—;;;
+P2.02.2;E-OSW-PUNKTY;2.02;Taśma LED wzdłuż ściany, mono 3000 K, ≈3,5 m, ≤35 W;zabudowa;3032.0;-4724.0;RP1;PWM1.CH3;RP1-Q02;C355;YDYp 3×2,5 (24 V DC);RP1;16;A;zmiana;—;;;
+LN03;E-OSW-PUNKTY;2.02;"Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K, przy łóżku; zasilanie z wyjścia DO [rev2]";25;5735.0;-6015.0;RP1;IO1.DO05;RP1-Q01;C391;YDYp 3×1,5;RP1;11;—;zmiana;"h 25–30 cm wg łóżka (U11); zasilacz 24 V usunięty [rev2]";;rev2;tak
+ŁP2.03.02;E-OSW-PUNKTY;2.03;Oprawa główna łazienki IP44 (1/3), home-run;sufit;10498.0;-5950.0;RP1;IO1.DO06;RP1-Q01;C150;YDYp 3×1,5;RP1;12;—;zmiana;—;;;
+ŁP2.03.03;E-OSW-PUNKTY;2.03;Oprawa ogólna łazienki IP44 (2/3);sufit;8799.0;-5970.0;RP1;IO1.DO06;RP1-Q01;C362;YDYp 3×1,5;ŁP2.03.02;3;—;zmiana;Mostek;;;
+ŁP2.03.01;E-OSW-PUNKTY;2.03;Oprawa ogólna łazienki IP44 (3/3);sufit;10531.0;-7298.0;RP1;IO1.DO06;RP1-Q01;C363;YDYp 3×1,5;ŁP2.03.03;5;—;zmiana;Mostek;;;
+ŁP2.03.04;E-OSW-PUNKTY;2.03;"LED nad lustrem 230 V; mata W13 na osobnym wyjściu IO1.DO10 [rev2]";200 (puszka za lustrem);7885.0;-5068.0;RP1;IO1.DO07;RP1-Q01;C361;YDYp 4×1,5;RP1;10;B;zmiana;Do puszki za lustrem YDYp 4×1,5 (L-LED, L-mata, N, PE) [rev2];;rev2;
+ŁP2.03.05;E-OSW-PUNKTY;2.03;Taśma LED CCT nocna w zabudowie, ≈2 m, ≤30 W, IP65;zabudowa;7904.0;-4728.0;RP1;PWM1.CH1-2;RP1-Q02;C152;YDYp 3×2,5 (24 V DC);RP1;11;A;zmiana;—;;;
+ŁP2.03.06;E-OSW-PUNKTY;2.03;"Odcinek LED przy zabudowie, stały poziom; zasilacz 24 V 30 W w szafce łazienki (rewizja)";zabudowa;11431.0;-8101.0;RP1;IO1.DO08;RP1-Q01;C364;YDYp 3×1,5;RP1;11;B;zmiana;—;;;
+Sa1;E-OSW-PUNKTY;2.03;"LED pod ławką sauny IP67, ≤90 °C; zasilacz 24 V poza kabiną; w kabinie przewód silikonowy";pod ławką;8150.0;-7910.0;RP1;IO1.DO09;RP1-Q01;C153;YDYp 3×1,5;RP1;7;B;zmiana;Załączanie razem z pracą sterownika sauny (SA-FB);;;
+P3;E-OSW-PUNKTY;2.04;Oprawa główna pokoju 2.04;sufit;14557.0;-7295.0;RP1;IO2.DO01;RP1-Q03;C164;YDYp 3×1,5;RP1;15;—;zmiana;—;;;
+P4;E-OSW-PUNKTY;2.04;"LED w szafie; zasilacz 24 V 30 W, czujnik meblowy";mebel;13700.0;-8520.0;RP1;stałe (czujnik meblowy);RP1-Q03;C165;YDYp 3×1,5;RP1;13;B;zmiana;—;;;
+P2.04.2;E-OSW-PUNKTY;2.04;Taśma LED wzdłuż ściany, mono 3000 K, ≈3,5 m, ≤35 W;zabudowa;12522.0;-4701.0;RP1;PWM2.CH1;RP1-Q02;C356;YDYp 3×2,5 (24 V DC);RP1;16;A;zmiana;—;;;
+LN04;E-OSW-PUNKTY;2.04;"Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K, przy łóżku; zasilanie z wyjścia DO [rev2]";25;12755.0;-6025.0;RP1;IO2.DO02;RP1-Q03;C393;YDYp 3×1,5;RP1;14;—;zmiana;"h 25–30 cm wg łóżka (U11); zasilacz 24 V usunięty [rev2]";;rev2;tak
+P5;E-OSW-PUNKTY;2.05;Oprawa główna pokoju 2.05;sufit;15701.0;-9569.0;RP1;IO2.DO03;RP1-Q03;C170;YDYp 3×1,5;RP1;14;—;zmiana;—;;;
+P6;E-OSW-PUNKTY;2.05;"LED w szafie; zasilacz 24 V 30 W, czujnik meblowy";mebel;15740.0;-8420.0;RP1;stałe (czujnik meblowy);RP1-Q03;C171;YDYp 3×1,5;RP1;15;B;zmiana;—;;;
+LN05;E-OSW-PUNKTY;2.05;"Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K, przy łóżku; zasilanie z wyjścia DO [rev2]";25;14055.0;-12616.0;RP1;IO2.DO04;RP1-Q03;C395;YDYp 3×1,5;RP1;11;—;zmiana;"h 25–30 cm wg łóżka (U11); zasilacz 24 V usunięty [rev2]";;rev2;tak
+Si1a;E-OSW-PUNKTY;2.06;Oprawa główna siłowni (1/2), home-run;sufit;12477.0;-14556.0;RP1;IO2.DO05;RP1-Q03;C176;YDYp 3×1,5;RP1;12;—;zmiana;—;;;
+Si1b;E-OSW-PUNKTY;2.06;Oprawa główna siłowni (2/2);sufit;15500.0;-14600.0;RP1;IO2.DO05;RP1-Q03;C177;YDYp 3×1,5;Si1a;5;—;zmiana;Mostek od Si1a;;;
+Si2a;E-OSW-PUNKTY;2.06;"LED strefy ćwiczeń, mono, 3 odcinki ≈8 m, ≤80 W; zasilanie w punkcie środkowym";zabudowa;10600.0;-16990.0;RP1;PWM2.CH2;RP1-Q02;C178;YDYp 3×2,5 (24 V DC);RP1;13;A;zmiana;—;;;
+Si2b;E-OSW-PUNKTY;2.06;Boczny odcinek LED siłowni (mostek 24 V od Si2a);zabudowa;10248.0;-15943.0;RP1;PWM2.CH2;RP1-Q02;C357;YDYp 2×2,5 (24 V, mostek);Si2a;3;A;zmiana;—;;;
+Si2c;E-OSW-PUNKTY;2.06;Boczny odcinek LED siłowni (mostek 24 V od Si2a);zabudowa;16617.0;-15875.0;RP1;PWM2.CH2;RP1-Q02;C358;YDYp 2×2,5 (24 V, mostek);Si2a;10;A;zmiana;—;;;
+PG2b;E-OSW-PUNKTY;2.07;Oprawa magazynku pod skosem (1/3), home-run;sufit;6179.0;-11807.0;RP1;IO2.DO06;RP1-Q03;C185;YDYp 3×1,5;RP1;6;—;zmiana;—;;;
+PG2a;E-OSW-PUNKTY;2.07;Oprawa magazynku (2/3);sufit;4171.0;-11807.0;RP1;IO2.DO06;RP1-Q03;C359;YDYp 3×1,5;PG2b;3;—;zmiana;Mostek;;;
+PG2c;E-OSW-PUNKTY;2.07;Oprawa magazynku (3/3);sufit;8034.0;-11832.0;RP1;IO2.DO06;RP1-Q03;C360;YDYp 3×1,5;PG2b;3;—;zmiana;Mostek;;;
+KL1;E-OSW-STEROWANIE;1.01;Stacja 2-klaw.: k1 K1 (długie: scena Wyjście), k2 K2;105;11245.0;-4930.0;RPral;"k1→IO1.DI01; k2→PWM2.IN1";— (SELV 24 V z PS24);C005;U/UTP Cat.6;RPral;7;—;zmiana;—;;;
+KL2;E-OSW-STEROWANIE;1.02;Stacja 2-klaw.: k1 K4, k2 KN-P2 ręcznie;105;15080.0;-9870.0;RPral;"k1→IO1.DI02; k2→IO1.DI03";— (SELV 24 V z PS24);C011;U/UTP Cat.6;RPral;8;—;zmiana;—;;;
+KL3;E-OSW-STEROWANIE;1.04;Stacja 4-klaw. przy wejściu: k1 G1, k2 N1+N2 ↑, k3 N1+N2 ↓, k4 LED karnisza G3 [rev2];105;15100.0;-7340.0;RPral;"k1→IO1.DI04; k2→IO3.DI01; k3→IO3.DI02; k4→PWM2.IN6";— (SELV 24 V z PS24);C025;U/UTP Cat.6;RPral;7;—;zmiana;—;;rev2;
+KL4;E-OSW-STEROWANIE;1.04;Stacja 2-klaw. przy sofie: k1 G1, k2 LED karnisza G3 [rev2];70;17431.0;-5809.0;RPral;"k1→IO1.DI05; k2→PWM2.IN7";— (SELV 24 V z PS24);C028;U/UTP Cat.6;RPral;11;—;zmiana;—;;rev2;tak
+KL5;E-OSW-STEROWANIE;1.05;Stacja 3-klaw.: k1 Ł1, k2 lustro: krótko LED Ł2, długo mata W1 (30 min), k3 Ł3 / tryb dzień-noc-ręczny [rev2];105;15630.0;-9430.0;RPral;"k1→IO2.DI01; k2→IO2.DI02; k3→PWM1.IN1";— (SELV 24 V z PS24);C040;U/UTP Cat.6;RPral;8;—;zmiana;—;;rev2;
+KL6;E-OSW-STEROWANIE;1.07;Stacja 2-klaw. przy łóżku (garderoba): k1 SM2, k2 scena Dobranoc;70;17620.0;-13730.0;RPral;"k1→IO2.DI03; k2→IO2.DI04 + IO3.DI05 + PWM2.IN3";— (SELV 24 V z PS24);C049;U/UTP Cat.6;RPral;15;—;zmiana;—;;;tak
+KL7;E-OSW-STEROWANIE;1.07;Stacja 2-klaw. przy łóżku (okno): k1 SM3, k2 scena Dobranoc;70;17620.0;-16870.0;RPral;"k1→IO2.DI05; k2→IO2.DI06 + IO3.DI06 + PWM2.IN4";— (SELV 24 V z PS24);C051;U/UTP Cat.6;RPral;19;—;zmiana;—;;;tak
+KL8;E-OSW-STEROWANIE;1.07;Stacja 4-klaw. przy wejściu: k1 SM1, k2 SM4, k3 N3+N4 otwórz, k4 N3+N4 zamknij;105;15150.0;-10040.0;RPral;"k1→IO2.DI07; k2→PWM2.IN2; k3→IO3.DI07; k4→IO3.DI08";— (SELV 24 V z PS24);C056;U/UTP Cat.6;RPral;8;—;zmiana;—;;;
+KL9;E-OSW-STEROWANIE;1.08;Stacja 2-klaw.: k1 WC1, k2 WC2;105;12360.0;-10040.0;RPral;"k1→IO2.DI08; k2→PWM1.IN2";— (SELV 24 V z PS24);C063;U/UTP Cat.6;RPral;5;—;zmiana;—;;;
+KL10;E-OSW-STEROWANIE;1.10;Stacja 2-klaw. przy schodach: k1 J1, k2 J2 schody;105;11505.0;-10100.0;R-AUT;"k1→IO1.DI01; k2→PWM1.IN1";— (SELV 24 V z PS24);C082;U/UTP Cat.6;R-AUT;18;—;zmiana;—;;;
+KL11;E-OSW-STEROWANIE;1.10;Stacja 4-klaw. przy tarasie: k1 J1, k2 J3, k3 N7+N8 otwórz, k4 N7+N8 zamknij;105;8790.0;-13150.0;R-AUT;"k1→IO1.DI02; k2→PWM1.IN2; k3→IO2.DI01; k4→IO2.DI02";— (SELV 24 V z PS24);C083;U/UTP Cat.6;R-AUT;18;—;zmiana;—;;;
+KL24;E-OSW-STEROWANIE;1.09;Stacja 6-klaw. salonu (3×2) obok PN3: k1 S1, k2 S2, k3 S3, k4 S4, k5 N5+N6 otwórz, k6 N5+N6 zamknij;105;13410.0;-13100.0;R-AUT;"k1→IO1.DI03; k2→IO1.DI04; k3→PWM2.IN1; k4→PWM2.IN2; k5→IO2.DI03; k6→IO2.DI04";— (SELV 24 V z PS24);C416;U/UTP Cat.6;R-AUT;24;—;nowy;—;;;
+KL25;E-OSW-STEROWANIE;1.11;Stacja 3-klaw. kuchni przy wejściu (obok PN4): k1 Ku1, k2 Ku2, k3 Ku3;105;5710.0;-8700.0;R-AUT;"k1→IO1.DI05; k2→IO1.DI06; k3→PWM1.IN3";— (SELV 24 V z PS24);C417;U/UTP Cat.6;R-AUT;10;—;nowy;—;;;
+KL12;E-OSW-STEROWANIE;1.12;Przycisk 1-klaw.: impuls bramy garażowej W11;105;8050.0;-6460.0;RG;k1→IO1.DI01;— (SELV 24 V z PS24);C105;U/UTP Cat.6;RG;11;—;zmiana;—;;;
+KL13;E-OSW-STEROWANIE;1.15;Stacja 2-klaw.: k1 Gr1, k2 Gr2;105;7480.0;-5860.0;RG;"k1→IO1.DI02; k2→IO1.DI03";— (SELV 24 V z PS24);C126;U/UTP Cat.6;RG;11;—;zmiana;—;;;
+KL14;E-OSW-STEROWANIE;2.07;Przycisk 1-klaw.: PG2;105;5155.0;-11048.0;RP1;k1→IO2.DI01;— (SELV 24 V z PS24);C141;U/UTP Cat.6;RP1;6;—;zmiana;—;;;
+KL15;E-OSW-STEROWANIE;2.01;Stacja 2-klaw.: k1 K6, k2 KN1+KN2 ręcznie;105;3958.0;-8695.0;RP1;"k1→IO1.DI01; k2→IO1.DI02";— (SELV 24 V z PS24);C142;U/UTP Cat.6;RP1;10;—;zmiana;—;;;
+KL16;E-OSW-STEROWANIE;2.02;Stacja 2-klaw. przy łóżku: k1 P02.1, k2 P2.02.2;70;7569.0;-6394.0;RP1;"k1→IO1.DI03; k2→PWM1.IN1";— (SELV 24 V z PS24);C148;U/UTP Cat.6;RP1;9;—;zmiana;—;;;tak
+KL17;E-OSW-STEROWANIE;2.02;Stacja 2-klaw. przy wejściu: k1 P02.1, k2 P2.02.2;105;5115.0;-8189.0;RP1;"k1→IO1.DI04; k2→PWM1.IN2";— (SELV 24 V z PS24);C149;U/UTP Cat.6;RP1;9;—;zmiana;—;;;
+KL18;E-OSW-STEROWANIE;2.03;Stacja 4-klaw.: k1 ŁP-main, k2 lustro: krótko LED ŁP2.03.04, długo mata W13 (30 min), k3 ŁP2.03.05 / tryb, k4 ŁP2.03.06 [rev2];105;11071.0;-8170.0;RP1;"k1→IO1.DI05; k2→IO1.DI06; k3→PWM1.IN3; k4→IO1.DI07";— (SELV 24 V z PS24);C160;U/UTP Cat.6;RP1;10;—;zmiana;—;;rev2;
+KL19;E-OSW-STEROWANIE;2.04;Stacja 2-klaw. przy łóżku: k1 P3, k2 P2.04.2;70;12388.0;-6452.0;RP1;"k1→IO2.DI02; k2→PWM2.IN1";— (SELV 24 V z PS24);C168;U/UTP Cat.6;RP1;13;—;zmiana;—;;;tak
+KL20;E-OSW-STEROWANIE;2.04;Stacja 2-klaw. przy wejściu: k1 P3, k2 P2.04.2;105;13366.0;-8143.0;RP1;"k1→IO2.DI03; k2→PWM2.IN2";— (SELV 24 V z PS24);C169;U/UTP Cat.6;RP1;12;—;zmiana;—;;;
+KL21;E-OSW-STEROWANIE;2.05;Przycisk 1-klaw. przy łóżku: P5;70;13600.0;-11220.0;RP1;k1→IO2.DI04;— (SELV 24 V z PS24);C174;U/UTP Cat.6;RP1;9;—;zmiana;—;;;tak
+KL22;E-OSW-STEROWANIE;2.05;Przycisk 1-klaw. przy wejściu: P5;105;13600.0;-10060.0;RP1;k1→IO2.DI05;— (SELV 24 V z PS24);C175;U/UTP Cat.6;RP1;10;—;zmiana;—;;;
+KL23;E-OSW-STEROWANIE;2.06;Stacja 3-klaw.: k1 Si1, k2 Si2, k3 PDLC W18;105;11770.0;-10970.0;RP1;"k1→IO2.DI06; k2→PWM2.IN3; k3→IO2.DI07";— (SELV 24 V z PS24);C182;U/UTP Cat.6;RP1;7;—;zmiana;—;;;
+MW1;E-OSW-STEROWANIE;1.01;Czujnik obecności mmWave/HF 24 V DC, wyjście NO, regulacja zasięgu i progu jasności, puszka sufitowa Ø60 → K1/K2 dzień-noc;sufit;10350.0;-6940.0;RPral;IO1.DI06 + PWM2.IN5;— (SELV 24 V z PS24);C004;U/UTP Cat.6;RPral;6;—;zmiana;—;;;
+CZ1;E-OSW-STEROWANIE;1.03;Czujnik obecności PIR/HF 24 V DC, wyjście NO → Pr1;sufit;12944.0;-6579.0;RPral;IO1.DI07;— (SELV 24 V z PS24);C014;U/UTP Cat.6;RPral;6;—;zmiana;—;;;
+PNO01;E-OSW-STEROWANIE;1.04;Czujnik ruchu przypodłogowy 12–24 V, wąskie pole, wyjście NO → LN01;20;16300.0;-6466.0;RPral;IO1.DI08;— (SELV 24 V z PS24);C386;U/UTP Cat.6;RPral;9;—;zmiana;—;;;
+CZ2;E-OSW-STEROWANIE;1.06;Czujnik obecności PIR/HF 24 V DC, wyjście NO → Ga3;sufit;15870.0;-12240.0;RPral;IO2.DI09;— (SELV 24 V z PS24);C043;U/UTP Cat.6;RPral;12;—;zmiana;—;;;
+MW3;E-OSW-STEROWANIE;1.05;Czujnik obecności mmWave/HF 24 V DC, wyjście NO, regulacja zasięgu i progu jasności, puszka sufitowa Ø60 → Ł1/Ł3 dzień-noc;sufit;16200.0;-8760.0;RPral;IO2.DI10 + PWM1.IN3;— (SELV 24 V z PS24);C034;U/UTP Cat.6;RPral;8;—;zmiana;—;;;
+MW4;E-OSW-STEROWANIE;1.08;Czujnik obecności mmWave/HF 24 V DC, wyjście NO, regulacja zasięgu i progu jasności, puszka sufitowa Ø60 → WC1/WC2 dzień-noc;sufit;12200.0;-10420.0;RPral;IO2.DI11 + PWM1.IN4;— (SELV 24 V z PS24);C062;U/UTP Cat.6;RPral;6;—;zmiana;—;;;
+PIR08;E-OSW-STEROWANIE;1.07;PIR kierunkowy (nie-alarmowy) przejścia sypialni 24 V, NO → SM5;sufit;14797.0;-12891.0;RPral;IO2.DI12;— (SELV 24 V z PS24);C385;U/UTP Cat.6;RPral;11;—;zmiana;—;;;
+PNO02;E-OSW-STEROWANIE;1.07;Czujnik ruchu przypodłogowy 12–24 V, wąskie pole, wyjście NO → LN02;20;15600.0;-16175.0;RPral;IO2.DI13;— (SELV 24 V z PS24);C388;U/UTP Cat.6;RPral;15;—;zmiana;—;;;
+MW5;E-OSW-STEROWANIE;1.10;Czujnik obecności mmWave/HF 24 V DC, wyjście NO, regulacja zasięgu i progu jasności, puszka sufitowa Ø60 → J2 schody dzień-noc;sufit;10870.0;-9490.0;R-AUT;IO1.DI07 + PWM1.IN4;— (SELV 24 V z PS24);C080;U/UTP Cat.6;R-AUT;17;—;zmiana;—;;;
+CZ3;E-OSW-STEROWANIE;1.12;Czujnik obecności PIR/HF 24 V DC, wyjście NO → Śl1;sufit;8090.0;-6620.0;R-AUT;IO1.DI08;— (SELV 24 V z PS24);C104;U/UTP Cat.6;R-AUT;13;—;zmiana;—;;;
+CZ4;E-OSW-STEROWANIE;1.13;Czujnik obecności PIR/HF 24 V DC, wyjście NO → Sp1, Sp2;sufit;5200.0;-8390.0;R-AUT;IO1.DI09;— (SELV 24 V z PS24);C109;U/UTP Cat.6;R-AUT;9;—;zmiana;—;;;
+CZ5;E-OSW-STEROWANIE;1.14;Czujnik obecności PIR/HF 24 V DC, wyjście NO → PG1;sufit;2010.0;-7530.0;R-AUT;IO1.DI10;— (SELV 24 V z PS24);C114;U/UTP Cat.6;R-AUT;5;—;zmiana;—;;;
+MW7;E-OSW-STEROWANIE;2.03;Czujnik obecności mmWave/HF 24 V DC, wyjście NO, regulacja zasięgu i progu jasności, puszka sufitowa Ø60 → ŁP-main/ŁP2.03.05 dzień-noc;sufit;9440.0;-6490.0;RP1;IO1.DI08 + PWM1.IN4;— (SELV 24 V z PS24);C154;U/UTP Cat.6;RP1;10;—;zmiana;—;;;
+PNO03;E-OSW-STEROWANIE;2.02;Czujnik ruchu przypodłogowy 12–24 V, wąskie pole, wyjście NO → LN03;20;5680.0;-6060.0;RP1;IO1.DI09;— (SELV 24 V z PS24);C390;U/UTP Cat.6;RP1;11;—;zmiana;—;;;
+CZ6;E-OSW-STEROWANIE;2.07;Czujnik obecności PIR/HF 24 V DC, wyjście NO → PG2;sufit;4650.0;-11580.0;RP1;IO2.DI08;— (SELV 24 V z PS24);C186;U/UTP Cat.6;RP1;7;—;zmiana;—;;;
+PNO04;E-OSW-STEROWANIE;2.04;Czujnik ruchu przypodłogowy 12–24 V, wąskie pole, wyjście NO → LN04;20;12700.0;-6070.0;RP1;IO2.DI09;— (SELV 24 V z PS24);C392;U/UTP Cat.6;RP1;13;—;zmiana;—;;;
+PNO05;E-OSW-STEROWANIE;2.05;Czujnik ruchu przypodłogowy 12–24 V, wąskie pole, wyjście NO → LN05;20;14000.0;-12661.0;RP1;IO2.DI10;— (SELV 24 V z PS24);C394;U/UTP Cat.6;RP1;11;—;zmiana;—;;;
+GN1;E-GNIAZDA;1.01;Gniazdo 2P+Z 16 A, gospodarcze;30;11490.0;-6600.0;RPral;—;RPral-Q04;C006;YDYp 3×2,5;RPral;5;—;bez zmian;—;;;
+GN2;E-GNIAZDA;1.02;Gniazdo 2P+Z, korytarz (odkurzacz);30;11880.0;-8590.0;RPral;—;RPral-Q04;C012;YDYp 3×2,5;RPral;3;—;bez zmian;—;;;
+GN60;E-GNIAZDA;1.02;Gniazdo 2P+Z przy wyjściu z 1.04;30;14019.0;-8135.0;RPral;—;RPral-Q04;C380;YDYp 3×2,5;RPral;5;—;zmiana;—;;;
+PN1;E-GNIAZDA;1.05;Tablet PoE 8–10″ w puszce głębokiej 2×Ø60 (rezerwa 230 V w drugiej komorze, zaślepiona);145;15630.0;-9690.0;RPral;—;RPral-Q03;C037 C038;YDYp 3×1,5;RPral;8;—;zmiana;"Zasilanie podstawowe PoE (SW-A); 230 V tylko rezerwa, separacja przegrodą puszki";;;
+PN2;E-GNIAZDA;1.07;Tablet PoE 8–10″ w puszce głębokiej (rezerwa 230 V);145;15450.0;-11090.0;RPral;—;RPral-Q03;C053 C054;YDYp 3×1,5;RPral;10;—;zmiana;—;;;
+GN3;E-GNIAZDA;1.03;Pralka, gniazdo 2P+Z 16 A, obwód wydzielony;90;11685.0;-5260.0;RPral;—;RPral-Q05;C016;YDYp 3×2,5;RPral;6;—;bez zmian;Szyna B2: zrzut przy wyspie;;;
+GN4;E-GNIAZDA;1.03;Suszarka, gniazdo 2P+Z 16 A, obwód wydzielony;90;11685.0;-5850.0;RPral;—;RPral-Q06;C017;YDYp 3×2,5;RPral;6;—;bez zmian;Szyna B2: zrzut przy wyspie;;;
+GN5;E-GNIAZDA;1.03;Ładowarka odkurzacza pionowego w szafie;120;11685.0;-7100.0;RPral;—;RPral-Q07;C018;YDYp 3×2,5;RPral;4;—;bez zmian;—;;;
+GN6;E-GNIAZDA;1.03;Gniazdo podwójne nad blatem pralni;110;13580.0;-5345.0;RPral;—;RPral-Q07;C019;YDYp 3×2,5;RPral;7;—;zmiana;—;;;tak
+GN54;E-GNIAZDA;1.03;Gniazdo 2P+Z przy zabudowie pralni;30;13553.0;-7507.0;RPral;—;RPral-Q07;C374;YDYp 3×2,5;RPral;5;—;zmiana;—;;;tak
+GN7;E-GNIAZDA;1.04;Biurko: 4 × 2P+Z (ramka 4×);30;16550.0;-3790.0;RPral;—;RPral-Q08;C026;YDYp 3×2,5;RPral;13;—;bez zmian;—;;;tak
+GN8;E-GNIAZDA;1.04;Sofa / łóżko: 2P+Z + USB-C PD 45 W;75;17413.0;-5680.0;RPral;—;RPral-Q08;C027;YDYp 3×2,5;RPral;11;—;zmiana;—;;;
+GN51;E-GNIAZDA;1.04;Podwójne gniazdo przy RTV 1.04;30;14035.0;-6312.0;RPral;—;RPral-Q08;C371;YDYp 3×2,5;GN53;4;—;zmiana;Pętla od GN53;;;tak
+GN52;E-GNIAZDA;1.04;Podwójne gniazdo, ściana zachodnia 1.04;30;14035.0;-3978.0;RPral;—;RPral-Q08;C372;YDYp 3×2,5;GN51;4;—;zmiana;Pętla od GN51;;;
+GN53;E-GNIAZDA;1.04;Podwójne gniazdo przy wejściu 1.04;30;15227.0;-7225.0;RPral;—;RPral-Q08;C373;YDYp 3×2,5;RPral;7;—;zmiana;—;;;
+GN9;E-GNIAZDA;1.05;Dwa gniazda 2P+Z w szafce umywalkowej (strefa 3, IP44);50;15897.0;-7777.0;RPral;—;RPral-Q10;C035;YDYp 3×2,5;RPral;7;—;zmiana;—;;;
+GN50;E-GNIAZDA;1.05;Podwójne gniazdo IP44 przy zabudowie umywalkowej;110;17447.0;-7738.0;RPral;—;RPral-Q10;C370;YDYp 3×2,5;RPral;9;—;zmiana;≥ 60 cm od krawędzi wanny/prysznica (poza strefą 2);;;tak
+GN10;E-GNIAZDA;1.07;Nocne: 2 × 2P+Z + USB-C PD (strona garderoby);75;17620.0;-14020.0;RPral;—;RPral-Q11;C048;YDYp 3×2,5;RPral;16;—;bez zmian;—;;;
+GN11;E-GNIAZDA;1.07;Nocne: 2 × 2P+Z + USB-C PD (strona okna);75;17620.0;-16510.0;RPral;—;RPral-Q11;C050;YDYp 3×2,5;RPral;18;—;bez zmian;—;;;
+GN57;E-GNIAZDA;1.07;Podwójne gniazdo, ściana zachodnia sypialni;30;13752.0;-13895.0;RPral;—;RPral-Q11;C377;YDYp 3×2,5;RPral;11;—;zmiana;—;;;
+GN58;E-GNIAZDA;1.07;Podwójne gniazdo, ściana zachodnia sypialni (południe);30;13740.0;-16841.0;RPral;—;RPral-Q11;C378;YDYp 3×2,5;GN57;5;—;zmiana;Pętla od GN57;;;
+GN12;E-GNIAZDA;1.07;RTV: 3 × 2P+Z (ramka 3×) za ekranem;120;13680.0;-15250.0;RPral;—;RPral-Q12;C052;YDYp 3×2,5;RPral;12;—;zmiana;"Za ekranem; RJ45 LAN02 i przepust HD01 w tej samej osi";;;tak
+GN55;E-GNIAZDA;1.06;Gniazdo 2P+Z w garderobie;30;16539.0;-11299.0;RPral;—;RPral-Q13;C375;YDYp 3×2,5;RPral;11;—;zmiana;—;;;
+GN56;E-GNIAZDA;1.06;Drugie gniazdo w garderobie (żelazko parowe);110;16560.0;-13251.0;RPral;—;RPral-Q13;C376;YDYp 3×2,5;GN55;3;—;zmiana;Pętla od GN55;;;
+GN13;E-GNIAZDA;1.08;Gniazdo IP44 przy szafce WC (szczoteczka, golarka);110;13250.0;-11600.0;RPral;—;RPral-Q13;C064;YDYp 3×2,5;RPral;8;—;zmiana;—;;;
+GN14;E-GNIAZDA;1.09;RTV: 4 × 2P+Z (ramka 4×) w szafce RTV;30;13410.0;-14670.0;R-AUT;—;RA-Q04;C069;YDYp 3×2,5;R-AUT;25;—;zmiana;—;;;tak
+GN15;E-GNIAZDA;1.09;RTV: 2 × 2P+Z za ekranem;120;13410.0;-15350.0;R-AUT;—;RA-Q04;C070;YDYp 3×2,5;GN14;2;—;zmiana;Pętla od GN14;;;tak
+PN3;E-GNIAZDA;1.09;Tablet PoE 10″ (rezerwa 230 V), obok KL24;145;13410.0;-13380.0;R-AUT;—;RA-Q01;C072 C073;YDYp 3×1,5;R-AUT;24;—;zmiana;—;;;
+GN16;E-GNIAZDA;1.09;Gniazda przy sofie: 2 × 2P+Z;30;9395.0;-13467.0;R-AUT;—;RA-Q05;C071;YDYp 3×2,5;R-AUT;19;—;zmiana;—;;;tak
+GN59;E-GNIAZDA;1.09;Gniazda przy sofie (południe): 2 × 2P+Z;30;9395.0;-16700.0;R-AUT;—;RA-Q05;C379;YDYp 3×2,5;GN16;5;—;zmiana;Pętla od GN16;;;tak
+GN17;E-GNIAZDA;1.10;Baza robota sprzątającego pod schodami;15;6760.0;-8580.0;R-AUT;—;RA-Q05;C081;YDYp 3×2,5;R-AUT;11;—;zmiana;—;;;
+HA1;E-GNIAZDA;1.10;Tablet główny HA PoE 10–13″ (rezerwa 230 V z RA-Q01);145;11505.0;-10500.0;R-AUT;—;RA-Q01;C084 C448;U/UTP Cat.6;RACK;17;—;zmiana;—;;;
+PN4;E-GNIAZDA;1.11;Tablet PoE 8–10″ (rezerwa 230 V), obok KL25;145;5710.0;-8990.0;R-AUT;—;RA-Q02;C099 C100;YDYp 3×1,5;R-AUT;10;—;zmiana;—;;;
+GN18;E-GNIAZDA;1.11;Lodówka, gniazdo 2P+Z za zabudową, obwód krytyczny B1;50;4570.0;-9000.0;R-AUT;—;RA-Q07;C090;YDYp 3×2,5;R-AUT;9;—;zmiana;—;;;tak
+GN19;E-GNIAZDA;1.11;Zmywarka, gniazdo w szafce sąsiedniej;50;2650.0;-10650.0;R-AUT;—;RA-Q23;C091;YDYp 3×2,5;R-AUT;8;—;zmiana;—;;;tak
+GN20;E-GNIAZDA;1.11;Filtr wody / szuflady pod zlewem;50;2650.0;-11200.0;R-AUT;—;RA-Q25;C092;YDYp 3×2,5;R-AUT;9;—;zmiana;—;;;
+GN21;E-GNIAZDA;1.11;Piekarnik, gniazdo 2P+Z 16 A w szafce;50;2650.0;-12920.0;R-AUT;—;RA-Q22;C094;YDYp 3×2,5;R-AUT;11;—;zmiana;—;;;tak
+GN22;E-GNIAZDA;1.11;"Okap, gniazdo za blendą; zasilanie przez stycznik K-OK (blokada kominka)";200;2650.0;-12330.0;R-AUT;"K-OK (cewka 24 V przez TK01 NC); stan → IO1.DI12";RA-Q25;C095;YDYp 3×1,5;R-AUT;10;—;zmiana;—;;;tak
+GN23;E-GNIAZDA;1.11;Blat: 2 × 2P+Z (pierwszy obwód blatowy);110;2650.0;-11820.0;R-AUT;—;RA-Q09;C096;YDYp 3×2,5;R-AUT;10;—;zmiana;—;;;tak
+GN24;E-GNIAZDA;1.11;Blat: 2 × 2P+Z (drugi obwód blatowy);110;3170.0;-9000.0;R-AUT;—;RA-Q24;C097;YDYp 3×2,5;R-AUT;7;—;zmiana;—;;;tak
+GN25;E-GNIAZDA;1.11;Podwójne gniazdo w zabudowie (półwysep);90;4879.0;-13006.0;R-AUT;—;RA-Q24;C098;YDYp 3×2,5;R-AUT;14;—;zmiana;—;;;tak
+GN26;E-GNIAZDA;1.12;Gniazdo gospodarcze w zabudowie śluzy;30;9310.0;-8280.0;R-AUT;—;RA-Q28;C106;YDYp 3×2,5;R-AUT;13;—;zmiana;—;;;tak
+GN27;E-GNIAZDA;1.13;Zamrażarka / druga lodówka, obwód krytyczny B1;50;3740.0;-7870.0;R-AUT;—;RA-Q08;C110;YDYp 3×2,5;R-AUT;6;—;zmiana;—;;;tak
+GN28;E-GNIAZDA;1.13;Blat A: airfryer, 2 × 2P+Z;110;6290.0;-7510.0;R-AUT;—;RA-Q26;C111;YDYp 3×2,5;R-AUT;10;—;zmiana;—;;;tak
+GN29;E-GNIAZDA;1.13;Blat B: mikrofala + robot, 2 × 2P+Z;110;6290.0;-8150.0;R-AUT;—;RA-Q27;C112;YDYp 3×2,5;R-AUT;10;—;zmiana;—;;;tak
+GN30;E-GNIAZDA;1.14;Pompka cyrkulacji CWU, gniazdo sterowane IO2.DO09;120;2240.0;-7040.0;R-AUT;IO2.DO09;RA-Q11;C118;YDYp 3×2,5;R-AUT;5;—;zmiana;—;;;
+GN31;E-GNIAZDA;1.14;Zmiękczacz wody: 2 × 2P+Z;120;1870.0;-7040.0;R-AUT;—;RA-Q11;C119;YDYp 3×2,5;R-AUT;5;—;zmiana;—;;;
+GN32;E-GNIAZDA;1.14;Gniazdo serwisowe 2P+Z;110;155.0;-8500.0;R-AUT;—;RA-Q12;C121;YDYp 3×2,5;R-AUT;5;—;zmiana;Przeniesione spod RACK — pod obudową SATEL [rev2];;rev2;
+GN33;E-GNIAZDA;1.15;Gniazda garażu IP44: 2 × 2P+Z (lewa);110;140.0;-6070.0;RG;—;RG-Q16;C135;YDYp 3×2,5;RG;4;—;zmiana;—;;;
+GN34;E-GNIAZDA;1.15;Gniazda garażu IP44: 2 × 2P+Z (prawa);110;7600.0;-3190.0;RG;—;RG-Q16;C136;YDYp 3×2,5;GN33;13;—;zmiana;Pętla od GN33;;;
+GN48;E-GNIAZDA;1.10;Gniazdo tarasowe IP55 z klapką (P4) = TAR na E01;60;8710.0;-13635.0;RG;—;RG-Q08;C195;YKY 3×2,5;RG;21;—;zmiana;—;;;
+GN35;E-GNIAZDA;2.01;Baza robota sprzątającego (piętro);15;11060.0;-10775.0;RP1;—;RP1-Q04;C143;YDYp 3×2,5;RP1;7;—;zmiana;—;;;
+GN63;E-GNIAZDA;2.01;Podwójne gniazdo holu (strona 2.07);30;3669.0;-10675.0;RP1;—;RP1-Q04;C400;YDYp 3×2,5;GN35;10;—;zmiana;Pętla od GN35;;;
+GN64;E-GNIAZDA;2.01;Podwójne gniazdo holu (strona 2.02);30;3672.0;-8650.0;RP1;—;RP1-Q04;C401;YDYp 3×2,5;GN63;3;—;zmiana;Pętla od GN63;;;
+GN47;E-GNIAZDA;2.07;Odkurzacz pionowy (ładowarka);120;6430.0;-10960.0;RP1;—;RP1-Q04;C192;YDYp 3×2,5;RP1;5;—;zmiana;—;;;
+GN49;E-GNIAZDA;2.07;Gniazdo serwisowe przy RP1 / AHU;110;7688.0;-12915.0;RP1;—;RP1-Q04;C197;YDYp 3×2,5;RP1;5;—;zmiana;—;;;
+GN65;E-GNIAZDA;2.07;Gniazdo serwisowe magazynku (zachód);30;4636.0;-12802.0;RP1;—;RP1-Q04;C402;YDYp 3×2,5;GN49;5;—;zmiana;Pętla od GN49;;;
+GN36;E-GNIAZDA;2.02;Biurko: 4 × 2P+Z;30;2790.0;-6020.0;RP1;—;RP1-Q05;C146;YDYp 3×2,5;RP1;14;—;zmiana;—;;;tak
+GN37;E-GNIAZDA;2.02;Nocne: 2 × 2P+Z + USB-C PD;75;7650.0;-6260.0;RP1;—;RP1-Q05;C147;YDYp 3×2,5;RP1;9;—;zmiana;—;;;
+GN62;E-GNIAZDA;2.02;Podwójne przy wejściu;30;3672.0;-8206.0;RP1;—;RP1-Q05;C399;YDYp 3×2,5;GN36;5;—;zmiana;Pętla od GN36;;;
+GN73;E-GNIAZDA;2.02;Podwójne, ściana północna;30;4834.0;-4712.0;RP1;—;RP1-Q05;C410;YDYp 3×2,5;GN62;7;—;zmiana;Pętla od GN62;;;
+GN38;E-GNIAZDA;2.03;Podwójne w zabudowie umywalkowej IP44;50;7830.0;-6260.0;RP1;—;RP1-Q06;C155;YDYp 3×2,5;RP1;8;—;zmiana;—;;;tak
+GN61;E-GNIAZDA;2.03;Podwójne IP44, ściana zachodnia łazienki;110;7890.0;-4949.0;RP1;—;RP1-Q06;C398;YDYp 3×2,5;GN38;3;—;zmiana;"Poza strefą 2; pętla od GN38";;;
+GN39;E-GNIAZDA;2.04;Biurko: 4 × 2P+Z;30;17470.0;-6200.0;RP1;—;RP1-Q07;C166;YDYp 3×2,5;RP1;19;—;zmiana;—;;;tak
+GN40;E-GNIAZDA;2.04;Nocne: 2 × 2P+Z + USB-C PD;75;12340.0;-6300.0;RP1;—;RP1-Q07;C167;YDYp 3×2,5;RP1;13;—;zmiana;—;;;
+GN70;E-GNIAZDA;2.04;Podwójne przy zabudowie (wschód);30;17211.0;-7948.0;RP1;—;RP1-Q07;C407;YDYp 3×2,5;GN39;3;—;zmiana;Pętla od GN39;;;tak
+GN72;E-GNIAZDA;2.04;Podwójne, ściana północna;30;15059.0;-4696.0;RP1;—;RP1-Q07;C409;YDYp 3×2,5;GN40;6;—;zmiana;Pętla od GN40;;;
+GN41;E-GNIAZDA;2.05;Biurko: 4 × 2P+Z;30;17470.0;-10850.0;RP1;—;RP1-Q08;C172;YDYp 3×2,5;RP1;14;—;zmiana;—;;;tak
+GN42;E-GNIAZDA;2.05;Nocne: 2 × 2P+Z + USB-C PD;75;13600.0;-10950.0;RP1;—;RP1-Q08;C173;YDYp 3×2,5;RP1;9;—;zmiana;—;;;
+GN69;E-GNIAZDA;2.05;Podwójne przy łóżku (południe);30;15937.0;-12596.0;RP1;—;RP1-Q08;C406;YDYp 3×2,5;GN42;6;—;zmiana;Pętla od GN42;;;tak
+GN71;E-GNIAZDA;2.05;Podwójne, ściana północna;30;14739.0;-8990.0;RP1;—;RP1-Q08;C408;YDYp 3×2,5;GN41;7;—;zmiana;Pętla od GN41;;;
+GN44;E-GNIAZDA;2.06;RTV: 2 × 2P+Z (pierwszy zestaw);120;16706.0;-13266.0;RP1;—;RP1-Q09;C180;YDYp 3×2,5;RP1;15;—;zmiana;—;;;tak
+GN66;E-GNIAZDA;2.06;RTV: 2 × 2P+Z (drugi zestaw);30;16717.0;-16120.0;RP1;—;RP1-Q09;C403;YDYp 3×2,5;GN44;4;—;zmiana;Pętla od GN44;;;tak
+GN67;E-GNIAZDA;2.06;Podwójne naprzeciw RTV;30;10200.0;-13120.0;RP1;—;RP1-Q09;C404;YDYp 3×2,5;RP1;7;—;zmiana;—;;;tak
+GN68;E-GNIAZDA;2.06;Podwójne naprzeciw RTV (południe);30;10150.0;-16506.0;RP1;—;RP1-Q09;C405;YDYp 3×2,5;GN67;5;—;zmiana;Pętla od GN67;;;tak
+GN45;E-GNIAZDA;2.06;Baza robota (rezerwa), przy wejściu do siłowni;15;11150.0;-10970.0;RP1;—;RP1-Q09;C181;YDYp 3×2,5;RP1;6;—;zmiana;—;;;
+GN43;E-GNIAZDA;2.06;Bieżnia: gniazdo 2P+Z 16 A, obwód wydzielony B2;30;13000.0;-17130.0;RP1;—;RP1-Q14;C179;YDYp 3×2,5;RP1;15;—;zmiana;—;;;
+GN46;E-GNIAZDA;2.07;Rekuperator AHU, gniazdo 2P+Z (B1);120;2910.0;-10970.0;RP1;—;RP1-Q10;C191;YDYp 3×2,5;RP1;9;—;zmiana;—;;;
+GZ01;E-GNIAZDA;elew. N;Gniazdo elewacyjne IP55 z klapką, przy Dz1 (serwis, odkurzacz);60;10500.0;300.0;RG;—;RG-Q14;C442;YKY 3×2,5;RG;23;—;nowy;—;;;
+GZ02;E-GNIAZDA;elew. E;Gniazdo elewacyjne IP55, przy AC-Z (serwis klimatyzacji);60;17950.0;-10500.0;RG;—;RG-Q14;C443;YKY 3×2,5;GZ01;23;—;nowy;Pętla od GZ01 w bruździe elewacji/strefie cokołu;;;
+GZ03;E-GNIAZDA;elew. W;Gniazdo elewacyjne IP55 przy kuchni (grill);60;-150.0;-12000.0;RG;—;RG-Q14;C444;YKY 3×2,5;RG;11;—;nowy;—;;;
+GZ04;E-GNIAZDA;elew. S;Gniazdo elewacyjne IP55 przy salonie (ogród);60;15000.0;-17900.0;RG;—;RG-Q14;C445;YKY 3×2,5;GZ03;26;—;nowy;Pętla od GZ03;;;
+W4;E-SILA;1.11;Płyta indukcyjna 3F 7,4 kW, puszka przyłączeniowa;60;2650.0;-12570.0;R-AUT;—;RA-Q21;C093;YDYp 5×4;R-AUT;11;—;zmiana;—;;;
+W5;E-SILA;1.14;Pompa ciepła — sprężarka 3F (B1, EPS), ≤ 6 kW el.;120;3480.0;-7390.0;RG;—;RG-Q31;C116;YDY 5×4;RG;6;—;zmiana;"Wyłącznik serwisowy 4P przy jednostce; soft-start wymagany";;;
+W6;E-SILA;1.14;Grzałka szczytowa PC / zasobnika 3F 6–9 kW (N, poza EPS);120;3480.0;-7720.0;RG;EVU + zrzut K-ZN2 ← RG/IO2.DO08 [rev2];RG-Q05;C117;YDY 5×2,5;RG;7;—;zmiana;—;;rev2;
+PC-AUT;E-SILA;1.14;Automatyka PC + pompy obiegowe + LS01 (B1);120;3360.0;-7390.0;R-AUT;—;RA-Q10;C335;YDYp 3×2,5;R-AUT;6;—;zmiana;—;;;
+W7;E-SILA;1.14;Zawór główny wody z napędem 12 V DC (2 krańcówki) — w zestawie wodomierzowym przyłącza wody, wnęka w narożniku płd.-wsch. [rev2];130;2250.0;-9300.0;SATEL;"SATEL OUT1/OUT2; krańcówki → R-AUT IO2.DI07/DI08 i SATEL Z49";SATEL-OUT1 (bateria SATEL);C120;YTKSY 3×2×0,8;SATEL;4;—;zmiana;"Przyłącze wody przeniesione ze ściany zachodniej (między R-AUT a SATEL) do wnęki w narożniku płd.-wsch.; zamyka się sprzętowo: ZA01–ZA08 → SATEL → OUT; działa bez HA i bez sieci";;rev2;
+W8;E-SILA;1.15;Wallbox 11 kW 3F, OCPP 1.6J lokalnie, RDC-DD 6 mA;120;145.0;-4460.0;RG;DLB z LM01: I(EV) ≤ 0,9×32 A − I(reszta) + W8-EN ← RG/IO2.DO06 [rev2];RG-Q03;C127 C302;YDY 5×6;RG;6;—;zmiana;—;;rev2;
+W9;E-SILA;1.15;Wallbox 2 — rezerwa: peszel Ø50 + pilot + Cat.6 w peszlu Ø25, puszka;120;7500.0;-4172.0;RG;—;RG-Q04 (rezerwa, bez aparatu);C128 C303;Peszel Ø50 + pilot (kabel 5×6 w przyszłości);RG;13;—;zmiana;Miejsce 4P+RCD typ B w RG-E zarezerwowane;;;
+W10;E-SILA;1.15;Falownik hybrydowy 3F + BESS LFP 15–20 kWh;150;4130.0;-6515.0;RG;"Modbus → GW-RG; EPS-STATUS/SOC-LOW/ALARM → RG IO2.DI01–03";RG-Q19 / RG-Q22;C129 C130 C131 C132 C342 C304;YDY 5×10;RG;4;—;zmiana;"Y skorygowane z −6630 (lico ściany); x 3880–4380 z odstępami 300 mm wg DTR (E15.1) [rev2]";;rev2;
+W11;E-SILA;1.15;Napęd bramy garażowej 230 V (sufit, oś prowadnicy);sufit;3300.0;-2550.0;RG;"impuls RG/IO1.DO09; stan W11-S → IO1.DI05; KL12";RG-Q39;C133 C422;YDYp 3×2,5;RG;10;—;zmiana;—;;;
+W12;E-SILA;1.15;Gniazdo 3F CEE 16 A 5P IP44;110;141.0;-5420.0;RG;—;RG-Q15;C134;YDYp 5×2,5;RG;5;—;zmiana;—;;;
+AGR;E-SILA;elew. N;Gniazdo wejściowe agregatu CEE 32 A 5P IP67 (męskie), kontrolka;120;1500.0;150.0;RG;obecność napięcia → RG/IO1.DI09;RG-Q21;C420;YKY 5×6;RG;12;—;nowy;—;;;tak
+W14;E-SILA;2.03;Grzejnik elektryczny łazienki 600 W (B2), termostat własny;30;7840.0;-6910.0;RP1;zezwolenie RP1/IO2.DO08;RP1-Q13;C161;YDYp 3×2,5;RP1;8;—;zmiana;—;;;
+W15;E-SILA;2.03;Piec sauny 9 kW 3F (N, zrzut przy wyspie: brak zasilania z EPS);40 (puszka przy kabinie, strona zimna);8030.0;-7170.0;RP1;zrzut K-ZN1 (w RG-E na RG-Q02) ← RG/IO2.DO07 [rev2];RP1-Q21;C162;"YDY 5×4; w kabinie SiHF 5×4";RP1;7;—;zmiana;"Sekcja N RP1 zasilana z RG-Q02 (szyna N); bez wznowienia po zaniku";;rev2;
+W16;E-SILA;2.03;"Sterownik sauny; SA-FB styk pracy → RP1 IO2.DI11";160;9600.0;-7340.0;RP1;—;RP1-Q21;C163 C336;Peszel Ø32 + przewód producenta;W15;3;—;zmiana;—;;;
+W18;E-SILA;2.07;Transformator PDLC 230/48–65 V AC (folia O9 w 2.06 = N9);150;8340.0;-12990.0;RP1;"RP1/IO2.DO07; KL23.k3";RP1-Q03;C193 C184;YDYp 3×1,5;RP1;5;—;zmiana;—;;;
+W19;E-SILA;1.10;Pergola P4 (= PER na E01): puszka IP65 3F;250 (pod belką pergoli);6610.0;-13630.0;RG;—;RG-Q07;C194;YKY 5×2,5;RG;19;—;zmiana;—;;;
+W1;E-SILA;1.05;Mata antyparowa za lustrem — zasilana z puszki lustra Ł2;200 (z puszki lustra);16594.0;-7636.0;RPral;IO2.DO10 (osobne wyjście) [rev2];RPral-Q03;—;—;—;—;—;zmiana;Zasilanie z puszki lustra: żyła L-mata w C343 YDYp 4×1,5 [rev2];;rev2;
+W13;E-SILA;2.03;Mata antyparowa za lustrem — z puszki lustra ŁP2.03.04;200 (z puszki lustra);7830.0;-5700.0;RP1;IO1.DO10 (osobne wyjście) [rev2];RP1-Q01;—;—;—;—;—;zmiana;Zasilanie z puszki lustra: żyła L-mata w C361 YDYp 4×1,5 [rev2];;rev2;
+W20;E-SILA;1.14;RACK: UPS online 2 kVA (wejście z RG-Q35);szafa;715.0;-7140.0;RG;—;RG-Q35;C196;YDYp 3×2,5;RG;3;—;zmiana;—;;;
+SAT-AC;E-SILA;1.14;Zasilanie obudowy SATEL (transformator 40 VA + akumulator 17 Ah);szafa;730.0;-7760.0;RG;—;RG-Q36;C341;YDYp 3×1,5;RG;4;—;zmiana;—;;;
+PS24-RG;E-SILA;1.14;Zasilacz 24 V DC 10 A + DC-UPS + akumulator 7 Ah (RG-A);RG;;;RG;—;RG-Q37;—;—;—;—;—;zmiana;"Wewnątrz obudowy RG-A; C338 zbędny";;;
+PS24-RA;E-SILA;1.14;Zasilacz 24 V DC 10 A + DC-UPS + akumulator 7 Ah (R-AUT);R-AUT;;;R-AUT;—;RA-Q13;—;—;—;—;—;nowy;—;;;
+PS24-RPral;E-SILA;1.03;Zasilacz 24 V DC 10 A + DC-UPS + akumulator 7 Ah;RPral;;;RPral;—;RPral-Q16;—;—;—;—;—;zmiana;C339 zbędny (wewnątrz obudowy);;;
+PS24-RP1;E-SILA;2.07;Zasilacz 24 V DC 10 A + DC-UPS + akumulator 7 Ah;RP1;;;RP1;—;RP1-Q11;—;—;—;—;—;zmiana;C340 zbędny (wewnątrz obudowy);;;
+AC-Z;E-SILA;elew. E;Jednostka zewn. multi-split (B2), wspornik, wyłącznik serwisowy IP65;50;18300.0;-10400.0;RPral;—;RPral-Q14;C328;YKY 3×2,5;RPral;14;—;zmiana;Przeniesione z RG do RPral (krótszy kabel);;;
+W2;E-SILA;1.07;Jedn. wewn. klimatyzacji (przejście sypialni): puszka + peszel Ø32 do AC-Z (Cu + 4G1,5 + skropliny);230;14596.0;-10069.0;RPral;—;z AC-Z;C057;H07RN-F 4G1,5 od AC-Z + rury Cu w otulinie;AC-Z;6;—;zmiana;—;;;
+W3;E-SILA;1.10;Jedn. wewn. klimatyzacji 1.10: jw.;230;11540.0;-10984.0;RPral;—;z AC-Z;C075;H07RN-F 4G1,5 od AC-Z + rury Cu w otulinie;AC-Z;10;—;zmiana;—;;;
+W17;E-SILA;2.06;Jedn. wewn. klimatyzacji siłowni: jw.;230;13420.0;-11600.0;RPral;—;z AC-Z;C183;H07RN-F 4G1,5 od AC-Z + rury Cu w otulinie;AC-Z;8;—;zmiana;—;;;
+JAC;E-SILA;teren;Rezerwa jacuzzi: kabel YKY 5×4 w rurze Ø75, zakończony w skrzynce IP65 z wyłącznikiem 4P;60;9000.0;-24000.0;RG;zrzut K-ZN3 ← RG/IO2.DO09 [rev2];RG-Q06;C320;YKY 5×4;RG;33;—;zmiana;—;;rev2;
+ZRZUT-RPral;E-SILA;1.03;Linia ZRZUT 24 V (fail-safe) RG → RPral: cewka K-B2 + wejście IO3.DI11;RPral;12170.0;-8140.0;RG;RG/IO2.DO01 → K-B2 RPral • także PMS 22 kW st. 7 (praca sieciowa) [rev2];—;C447;YTKSY 2×2×0,8;RG;18;—;nowy;—;;rev2;
+ZRZUT-RP1;E-SILA;2.07;Linia ZRZUT 24 V (fail-safe) RG → RP1: cewka K-B2 + wejście IO2.DI13;RP1;7970.0;-11250.0;RG;RG/IO2.DO01 → K-B2 RP1 • także PMS 22 kW st. 7 (praca sieciowa) [rev2];—;C190;YTKSY 2×2×0,8;RG;20;—;zmiana;—;;rev2;
+N1;E-NAPEDY;1.04;Żaluzja fasadowa okno wschodnie, napęd 230 V;nadproże;17605.0;-4730.0;RPral;IO3.DO01 ZAŁ / DO02 KIER;RPral-Q09;C029;YDYp 4×1,5;RPral;13;—;zmiana;"WIATR → podnieś i blokuj; przycisk KL3.k2/k3; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s";;;
+N2;E-NAPEDY;1.04;Żaluzja fasadowa okno północne, napęd 230 V;nadproże;15660.0;-3800.0;RPral;IO3.DO03 ZAŁ / DO04 KIER;RPral-Q09;C030;YDYp 4×1,5;RPral;12;—;zmiana;"WIATR → podnieś i blokuj; przycisk KL3.k2/k3; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s";;;
+N3;E-NAPEDY;1.07;Żaluzja fasadowa okno sypialni, 230 V;nadproże;16180.0;-17260.0;RPral;IO3.DO05 ZAŁ / DO06 KIER;RPral-Q09;C058;YDYp 4×1,5;RPral;18;—;zmiana;"WIATR → podnieś i blokuj; przycisk KL8.k3/k4; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s";;;
+N4;E-NAPEDY;1.07;Karnisz elektryczny sypialni, 230 V;nadproże;14373.0;-17256.0;RPral;IO3.DO07 ZAŁ / DO08 KIER;RPral-Q09;C059;YDYp 4×1,5;RPral;16;—;zmiana;"karnisz; przycisk KL8.k3/k4; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s";;;
+N5;E-NAPEDY;1.09;Żaluzja fasadowa przeszklenie salonu, 230 V;nadproże;12880.0;-17260.0;R-AUT;IO2.DO01 ZAŁ / DO02 KIER;RA-Q06;C076;YDYp 4×1,5;R-AUT;28;—;zmiana;"WIATR → podnieś i blokuj; przycisk KL24.k5/k6; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s";;;
+N6;E-NAPEDY;1.09;Karnisz elektryczny salonu, 230 V;nadproże;10030.0;-17060.0;R-AUT;IO2.DO03 ZAŁ / DO04 KIER;RA-Q06;C077;YDYp 4×1,5;R-AUT;25;—;zmiana;"karnisz; przycisk KL24.k5/k6; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s";;;
+N7;E-NAPEDY;1.10;Żaluzja fasadowa przeszklenie jadalni, 230 V;nadproże;8750.0;-13140.0;R-AUT;IO2.DO05 ZAŁ / DO06 KIER;RA-Q06;C085;YDYp 4×1,5;R-AUT;19;—;zmiana;"WIATR → podnieś i blokuj; przycisk KL11.k3/k4; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s";;;
+N8;E-NAPEDY;1.10;Karnisz elektryczny jadalni (wnęka), 230 V;nadproże;5830.0;-13080.0;R-AUT;IO2.DO07 ZAŁ / DO08 KIER;RA-Q06;C086;YDYp 4×1,5;R-AUT;15;—;zmiana;"karnisz; przycisk KL11.k3/k4; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s";;;
+N9;E-NAPEDY;2.06;Folia PDLC w glifie O9 (mleczna po wyłączeniu, przezierna po załączeniu);glif;12860.0;-17135.0;RP1;RP1/IO2.DO07 → W18;RP1-Q03;—;—;—;—;—;bez zmian;"Zasilanie C184 z W18; KL23.k3";;;
+KD02;E-NAPEDY;1.01;Zamek motoryczny Dz1 12 V + przepust drzwiowy;105 (przepust w ościeżnicy);9300.0;-4760.0;SATEL;kontroler wejścia (SATEL ACCO-KLCDR lub czytnik SIP) w 1.14;— (12 V z zasilacza buforowego SATEL);C293;YTKSY 5×2×0,8;SATEL;16;—;zmiana;—;;;
+KD01;E-NAPEDY;1.01;Czytnik RFID/PIN przy Dz1 (zintegrowany z domofonem FT-W);120;11200.0;-4580.0;SATEL;Wiegand → kontroler w 1.14;—;C292;U/UTP Cat.6;SATEL;18;—;zmiana;—;;;
+TS01;E-HVAC;1.01;Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS02.Z5 (1.01 + 1.02) [rev2];150;11245.0;-5230.0;LS02;→ LS02 strefa Z5 (sterujący);— (24 V z LS);C423;YTKSY 2×2×0,8;LS02;6;—;nowy;Czujnik podłogowy TP01 → wejście NTC termostatu;S;rev2;
+TS02;E-HVAC;1.02;Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — POMIAROWY (1.02) [rev2];150;15080.0;-9570.0;LS02;"→ LS02 wejście czujnika niesterującego; jeśli listwa nie obsługuje — GW-RPral (Modbus / 1-Wire)";— (24 V z LS);C424;YTKSY 2×2×0,8;LS02;8;—;nowy;—;P;rev2;
+TS03;E-HVAC;1.03;Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS02.Z6 (1.03) [rev2];150;13580.0;-6600.0;LS02;→ LS02 strefa Z6 (sterujący);— (24 V z LS);C425;YTKSY 2×2×0,8;LS02;6;—;nowy;Czujnik podłogowy TP07 → wejście NTC [rev2];S;rev2;
+TS04;E-HVAC;1.04;Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS02.Z1 (1.04) [rev2];150;15100.0;-7040.0;LS02;→ LS02 strefa Z1 (sterujący);— (24 V z LS);C426;YTKSY 2×2×0,8;LS02;7;—;nowy;—;S;rev2;
+TS05;E-HVAC;1.05;Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS02.Z2 (1.05) [rev2];150;15630.0;-10150.0;LS02;→ LS02 strefa Z2 (sterujący);— (24 V z LS);C039;YTKSY 2×2×0,8;LS02;10;—;zmiana;Czujnik podłogowy TP02 → wejście NTC termostatu;S;rev2;
+TS06;E-HVAC;1.07;Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS02.Z3 (1.07 + 1.06) [rev2];150;15450.0;-11510.0;LS02;→ LS02 strefa Z3 (sterujący);— (24 V z LS);C055;YTKSY 2×2×0,8;LS02;11;—;zmiana;—;S;rev2;
+TS07;E-HVAC;1.08;Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS02.Z4 (1.08) [rev2];150;12360.0;-9740.0;LS02;→ LS02 strefa Z4 (sterujący);— (24 V z LS);C427;YTKSY 2×2×0,8;LS02;5;—;nowy;Czujnik podłogowy TP03 → wejście NTC termostatu;S;rev2;
+TS08;E-HVAC;1.09;Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS01.Z1 (1.09) [rev2];150;13410.0;-13850.0;LS01;→ LS01 strefa Z1 (sterujący);— (24 V z LS);C074;YTKSY 2×2×0,8;LS01;24;—;zmiana;—;S;rev2;
+TS09;E-HVAC;1.10;Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS01.Z2 (1.10) [rev2];150;11505.0;-10300.0;LS01;→ LS01 strefa Z2 (sterujący);— (24 V z LS);C428;YTKSY 2×2×0,8;LS01;18;—;nowy;Czujnik podłogowy TP04 → wejście NTC termostatu;S;rev2;
+TS10;E-HVAC;1.11;Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS01.Z3 (1.11) [rev2];150;6160.0;-8990.0;LS01;→ LS01 strefa Z3 (sterujący);— (24 V z LS);C101;YTKSY 2×2×0,8;LS01;10;—;zmiana;Czujnik podłogowy TP05 → wejście NTC termostatu;S;rev2;
+TS11;E-HVAC;2.01;Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — POMIAROWY (2.01) [rev2];150;6500.0;-10800.0;LS03;"→ LS03 wejście czujnika niesterującego; jeśli listwa nie obsługuje — GW-RP1 (Modbus / 1-Wire)";— (24 V z LS);C429;YTKSY 2×2×0,8;LS03;7;—;nowy;—;P;rev2;
+TS12;E-HVAC;2.02;Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z1 (2.02) [rev2];150;4944.0;-8212.0;LS03;→ LS03 strefa Z1 (sterujący);— (24 V z LS);C287;YTKSY 2×2×0,8;LS03;12;—;zmiana;—;S;rev2;
+TS13;E-HVAC;2.03;Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z2 (2.03) [rev2];150;10851.0;-8170.0;LS03;→ LS03 strefa Z2 (sterujący);— (24 V z LS);C159;YTKSY 2×2×0,8;LS03;9;—;zmiana;Czujnik podłogowy TP06 → wejście NTC termostatu;S;rev2;
+TS14;E-HVAC;2.04;Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z3 (2.04) [rev2];150;13449.0;-7797.0;LS03;→ LS03 strefa Z3 (sterujący);— (24 V z LS);C288;YTKSY 2×2×0,8;LS03;12;—;zmiana;—;S;rev2;
+TS15;E-HVAC;2.05;Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z4 (2.05) [rev2];150;13884.0;-10288.0;LS03;→ LS03 strefa Z4 (sterujący);— (24 V z LS);C289;YTKSY 2×2×0,8;LS03;10;—;zmiana;—;S;rev2;
+TS16;E-HVAC;2.06;Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z5 (2.06) [rev2];150;11673.0;-11241.0;LS03;→ LS03 strefa Z5 (sterujący);— (24 V z LS);C411;YTKSY 2×2×0,8;LS03;6;—;zmiana;—;S;rev2;
+TP01;E-HVAC;1.01;Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny;posadzka;10530.0;-6320.0;TS01;→ TS01 wejście FS;—;—;—;—;—;—;zmiana;"Rurka Ø16 od puszki TS01 do pętli; C277–C282 usunięte";;;
+TP02;E-HVAC;1.05;Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny;posadzka;16340.0;-9500.0;TS05;→ TS05 wejście FS;—;—;—;—;—;—;zmiana;"Rurka Ø16 od puszki TS05 do pętli; C277–C282 usunięte";;;
+TP03;E-HVAC;1.08;Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny;posadzka;12300.0;-11030.0;TS07;→ TS07 wejście FS;—;—;—;—;—;—;zmiana;"Rurka Ø16 od puszki TS07 do pętli; C277–C282 usunięte";;;
+TP04;E-HVAC;1.10;Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny;posadzka;10700.0;-11630.0;TS09;→ TS09 wejście FS;—;—;—;—;—;—;zmiana;"Rurka Ø16 od puszki TS09 do pętli; C277–C282 usunięte";;;
+TP05;E-HVAC;1.11;Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny;posadzka;4010.0;-11170.0;TS10;→ TS10 wejście FS;—;—;—;—;—;—;zmiana;"Rurka Ø16 od puszki TS10 do pętli; C277–C282 usunięte";;;
+TP06;E-HVAC;2.03;Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny;posadzka;9950.0;-6220.0;TS13;→ TS13 wejście FS;—;—;—;—;—;—;zmiana;"Rurka Ø16 od puszki TS13 do pętli; C277–C282 usunięte";;;
+TP07;E-HVAC;1.03;Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny [rev2];posadzka;12650.0;-6350.0;TS03;→ TS03 wejście FS;—;—;—;—;—;—;nowy [rev2];Rurka Ø16 od puszki TS03 do pętli pralni;;rev2;
+LS01;E-HVAC;1.14;Listwa strefowa 230/24 V (8 stref, siłowniki NO 24 V) przy rozdzielaczu CO01;szafka CO;2810.0;-7050.0;R-AUT;"Modbus/API → GW-RA; ECO ← RA lokalnie; zapotrzebowanie → C432 do PC";RA-Q10;C297;YDYp 3×1,5;R-AUT;3;—;nowy;"Działa samodzielnie: termostat → listwa → siłownik; HA tylko nastawy/ECO • rozsunięte LS01/CO01 na ścianie północnej 1.14 — położenie rozdzielacza wg IS do potwierdzenia (U2) [rev2]";;rev2;
+LS02;E-HVAC;1.03;Listwa strefowa 230/24 V (8 stref, siłowniki NO 24 V) przy rozdzielaczu CO02;szafka CO;11830.0;-7380.0;RPral;Modbus → GW-RPral (C430);RPral-Q15;C298;YDYp 3×1,5;RPral;3;—;nowy;"Działa samodzielnie: termostat → listwa → siłownik; HA tylko nastawy/ECO";;rev2;
+LS03;E-HVAC;2.07;Listwa strefowa 230/24 V (8 stref, siłowniki NO 24 V) przy rozdzielaczu CO03;szafka CO;9080.0;-11790.0;RP1;Modbus → GW-RP1 (C431);RP1-Q12;C299;YDYp 3×1,5;RP1;5;—;nowy;"Działa samodzielnie: termostat → listwa → siłownik; HA tylko nastawy/ECO";;rev2;
+CO01;E-HVAC;1.14;Rozdzielacz CO podłogówki, siłowniki NO 24 V na każdej pętli strefy;szafka CO;2400.0;-7085.0;LS01;siłowniki ← LS01;—;—;—;—;—;—;zmiana;Wiązka siłowników w szafce (przewody fabryczne siłowników) • rozsunięte LS01/CO01 na ścianie północnej 1.14 — położenie rozdzielacza wg IS do potwierdzenia (U2) [rev2];;rev2;
+CO02;E-HVAC;1.03;Rozdzielacz CO podłogówki, siłowniki NO 24 V na każdej pętli strefy;szafka CO;11830.0;-7720.0;LS02;siłowniki ← LS02;—;—;—;—;—;—;zmiana;Wiązka siłowników w szafce (przewody fabryczne siłowników);;;
+CO03;E-HVAC;2.07;Rozdzielacz CO podłogówki, siłowniki NO 24 V na każdej pętli strefy;szafka CO;9080.0;-12090.0;LS03;siłowniki ← LS03;—;—;—;—;—;—;zmiana;Wiązka siłowników w szafce (przewody fabryczne siłowników);;;
+C430;E-HVAC;1.03;Magistrala RS-485 LS02 ↔ GW-RPral;—;11830.0;-7720.0;RPral;GW-RPral;—;C430;U/UTP Cat.6;RPral;3;—;nowy;—;;;
+C431;E-HVAC;2.07;Magistrala RS-485 LS03 ↔ GW-RP1;—;9080.0;-12090.0;RP1;GW-RP1;—;C431;U/UTP Cat.6;RP1;5;—;nowy;—;;;
+HV01;E-HVAC;1.14;Pompa ciepła: Modbus RTU + SG-Ready (2 styki) + EVU + zapotrzebowanie CO;przy urządzeniu;3360.0;-7290.0;R-AUT;"GW-RA (RS-485); SG1/SG2/EVU ← RG/IO2.DO03–05";—;C300 C418 C432;U/UTP Cat.6;R-AUT;6;—;zmiana;—;;;
+HV02;E-HVAC;2.07;Rekuperator AHU: Modbus RTU + wejście STOP (pożar/kominek);przy urządzeniu;3280.0;-11600.0;RP1;"GW-RP1 (RS-485); STOP ← SATEL OUT5 (C433)";—;C301 C433;U/UTP Cat.6;RP1;8;—;zmiana;—;;;
+TH01;E-HVAC;1.03;Czujnik RH/T Modbus RTU 24 V;150;13580.0;-6830.0;RPral;GW-RPral (RS-485);—;C283;U/UTP Cat.6;RPral;6;—;zmiana;—;;;
+TH02;E-HVAC;1.07;Czujnik CO₂/RH/T (NDIR) Modbus RTU 24 V;150;14650.0;-13560.0;RPral;GW-RPral (RS-485);—;C284;U/UTP Cat.6;RPral;12;—;zmiana;—;;;
+TH03;E-HVAC;1.09;Czujnik CO₂/RH/T (NDIR) Modbus RTU 24 V;150;13410.0;-12950.0;R-AUT;GW-R-AUT (RS-485);—;C285;U/UTP Cat.6;R-AUT;23;—;zmiana;—;;;
+TH04;E-HVAC;2.06;Czujnik CO₂/RH/T (NDIR) Modbus RTU 24 V;150;13210.0;-11330.0;RP1;GW-RP1 (RS-485);—;C286;U/UTP Cat.6;RP1;9;—;zmiana;—;;;
+TK01;E-HVAC;1.09;Termostat bimetaliczny NC 24 V przy czopuchu kominka (próg 60 °C): rozwiera cewkę K-OK okapu;20 cm nad czopuchem, w osłonie;13250.0;-11930.0;R-AUT;"w szereg z cewką K-OK; stan → IO1.DI11";— (24 V PS24-RA);C296;SiHF 2×1,0 w peszlu stalowym;R-AUT;22;—;zmiana;—;;;
+K-OK;E-HVAC;1.14;Stycznik okapu 20 A, cewka 24 V DC (w R-AUT);R-AUT;430.0;-7780.0;R-AUT;styk pomocniczy → IO1.DI12;RA-Q25;—;—;—;—;—;nowy;—;;;
+KT01;E-SATEL;1.01;Kontaktron, drzwi Dz1.;glif;10760.0;-4760.0;SATEL;Z01;— (SATEL);C236;YTKSY 2×2×0,5;SATEL;17;—;bez zmian;—;;;
+KT02;E-SATEL;1.03;Kontaktron, okno północne.;glif;12940.0;-4770.0;SATEL;Z02;— (SATEL);C237;YTKSY 2×2×0,5;SATEL;20;—;bez zmian;—;;;
+KT03;E-SATEL;1.04;Kontaktron, okno północne.;glif;14920.0;-3540.0;SATEL;Z03;— (SATEL);C238;YTKSY 2×2×0,5;SATEL;24;—;bez zmian;—;;;
+KT04;E-SATEL;1.04;Kontaktron, okno wschodnie.;glif;17760.0;-5200.0;SATEL;Z04;— (SATEL);C239;YTKSY 2×2×0,5;SATEL;25;—;bez zmian;—;;;
+KT05;E-SATEL;1.05;Kontaktron, okno łazienki.;glif;17760.0;-8670.0;SATEL;Z05;— (SATEL);C240;YTKSY 2×2×0,5;SATEL;23;—;bez zmian;—;;;
+KT06;E-SATEL;1.06;Kontaktron, okno garderoby.;glif;17760.0;-12240.0;SATEL;Z06;— (SATEL);C241;YTKSY 2×2×0,5;SATEL;27;—;bez zmian;—;;;
+KT07;E-SATEL;1.07;Kontaktron, okno sypialni.;glif;15340.0;-17450.0;SATEL;Z07;— (SATEL);C242;YTKSY 2×2×0,5;SATEL;30;—;bez zmian;—;;;
+KT08;E-SATEL;1.09;Kontaktron, okno salonu.;glif;11370.0;-17450.0;SATEL;Z08;— (SATEL);C243;YTKSY 2×2×0,5;SATEL;26;—;bez zmian;—;;;
+KT09;E-SATEL;1.10;Kontaktron, przeszklenie tarasowe.;glif;7240.0;-13340.0;SATEL;Z09;— (SATEL);C244;YTKSY 2×2×0,5;SATEL;16;—;bez zmian;—;;;
+KT10;E-SATEL;1.11;Kontaktron, okno kuchni zachodnie.;glif;2430.0;-10970.0;SATEL;Z10;— (SATEL);C245;YTKSY 2×2×0,5;SATEL;8;—;bez zmian;—;;;
+KT11;E-SATEL;1.11;Kontaktron, okno kuchni południowe.;glif;3800.0;-13400.0;SATEL;Z11;— (SATEL);C246;YTKSY 2×2×0,5;SATEL;13;—;bez zmian;—;;;
+KT13;E-SATEL;1.15;Kontaktron, okno garażu.;glif;-80.0;-3060.0;SATEL;Z13;— (SATEL);C248;YTKSY 2×2×0,5;SATEL;9;—;bez zmian;—;;;
+KT14;E-SATEL;1.12;Kontaktron, przejście garaż/dom.;glif;7750.0;-5510.0;SATEL;Z14;— (SATEL);C249;YTKSY 2×2×0,5;SATEL;13;—;bez zmian;—;;;
+KT15;E-SATEL;2.02;Kontaktron, okno ścienne.;glif;2590.0;-7410.0;SATEL;Z15;— (SATEL);C250;YTKSY 2×2×0,5;SATEL;11;—;bez zmian;—;;;
+KT16;E-SATEL;2.04;Kontaktron, okno ścienne.;glif;17750.0;-7390.0;SATEL;Z16;— (SATEL);C251;YTKSY 2×2×0,5;SATEL;28;—;bez zmian;—;;;
+KT17;E-SATEL;2.05;Kontaktron, okno ścienne.;glif;17750.0;-9450.0;SATEL;Z17;— (SATEL);C252;YTKSY 2×2×0,5;SATEL;28;—;bez zmian;—;;;
+OKD01;E-SATEL;2.03;Kontakt okna dachowego O10, zobacz widok dachu A03 na E07.;glif dachu;9105.0;-5445.0;SATEL;Z18;— (SATEL);C253;YTKSY 2×2×0,5;SATEL;21;—;bez zmian;—;;;
+OKD02;E-SATEL;2.03;Kontakt okna dachowego O10, zobacz widok dachu A03 na E07.;glif dachu;11145.0;-5445.0;SATEL;Z19;— (SATEL);C254;YTKSY 2×2×0,5;SATEL;23;—;bez zmian;—;;;
+OKD04;E-SATEL;2.06;Kontakt okna dachowego O10, zobacz widok dachu A03 na E07.;glif dachu;16195.0;-14190.0;SATEL;Z20;— (SATEL);C256;YTKSY 2×2×0,5;SATEL;31;—;bez zmian;"OKD03 usunięty przez inwestora; przy wymianie stolarki O10 dodać Z50";;;
+BR01;E-SATEL;1.15;Niezależna krańcówka bramy garażowej, pełne zamknięcie.;prowadnica;540.0;-570.0;SATEL;Z21;— (SATEL);C257;YTKSY 4×2×0,5;SATEL;11;—;bez zmian;"Para BR01+BR02 jednym kablem; Z21 = zamknięta, Z51 = otwarta (2 wejścia INT-E)";;;
+BR02;E-SATEL;1.15;Niezależna krańcówka bramy garażowej, pełne otwarcie.;prowadnica;5900.0;-570.0;SATEL;Z51;— (SATEL);C257;YTKSY 4×2×0,5;SATEL;17;—;zmiana;—;;;
+PIR01;E-SATEL;1.01;Czujka alarmowa PIR/dualna. Zweryfikować pole detekcji.;240;11250.0;-6490.0;SATEL;Z22;— (SATEL);C258;YTDY 6×0,5;SATEL;16;—;bez zmian;—;;;
+PIR02;E-SATEL;1.02;Mini PIR alarmowy wpuszczany w sufit. Pole ruchu w poprzek wyjścia z 1.04.;sufit;14614.0;-8922.0;SATEL;Z23;— (SATEL);C259;YTDY 6×0,5;SATEL;20;—;bez zmian;—;;;
+PIR03;E-SATEL;1.09;Czujka alarmowa PIR/dualna. Zweryfikować pole detekcji.;240;10150.0;-13670.0;SATEL;Z24;— (SATEL);C260;YTDY 6×0,5;SATEL;20;—;bez zmian;—;;;
+PIR04;E-SATEL;1.10;Czujka alarmowa PIR/dualna. Zweryfikować pole detekcji.;240;10050.0;-10120.0;SATEL;Z25;— (SATEL);C261;YTDY 6×0,5;SATEL;16;—;bez zmian;—;;;
+PIR05;E-SATEL;1.15;Czujka alarmowa PIR/dualna. Zweryfikować pole detekcji.;240;7150.0;-6030.0;SATEL;Z26;— (SATEL);C262;YTDY 6×0,5;SATEL;12;—;bez zmian;—;;;
+PIR06;E-SATEL;2.01;Mini PIR alarmowy wpuszczany w sufit. Zachodni odcinek holu.;sufit;5550.0;-9450.0;SATEL;Z27;— (SATEL);C263;YTDY 6×0,5;SATEL;13;—;bez zmian;—;;;
+PIR07;E-SATEL;2.01;Mini PIR alarmowy wpuszczany, wschodni odcinek holu. Niezależne wejście SATEL.;sufit;11170.0;-9480.0;SATEL;Z45;— (SATEL);C384;YTDY 6×0,5;SATEL;20;—;bez zmian;—;;;
+DET01;E-SATEL;1.15;Czujka ciepła (klasa A2) w garażu, sufit, ≥ 50 cm od ścian;sufit;3200.0;-3630.0;SATEL;Z28;— (SATEL);C264;YTDY 6×0,5;SATEL;10;—;bez zmian;"Czujka 4-przewodowa z pamięcią alarmu; linia pożarowa 24 h";;;
+DET02;E-SATEL;1.14;Czujka dymu optyczna, pom. techniczne, sufit;sufit;1720.0;-7770.0;SATEL;Z29;— (SATEL);C265;YTDY 6×0,5;SATEL;4;—;bez zmian;"Czujka 4-przewodowa z pamięcią alarmu; linia pożarowa 24 h";;;
+DET03;E-SATEL;1.13;Czujka ciepła, spiżarnia, sufit;sufit;4990.0;-7910.0;SATEL;Z30;— (SATEL);C266;YTDY 6×0,5;SATEL;8;—;bez zmian;"Czujka 4-przewodowa z pamięcią alarmu; linia pożarowa 24 h";;;
+DET04;E-SATEL;1.11;Czujka ciepła (A2R) w kuchni, ≥ 1,5 m od płyty, sufit;sufit;4410.0;-10200.0;SATEL;Z31;— (SATEL);C267;YTDY 6×0,5;SATEL;10;—;bez zmian;"Czujka 4-przewodowa z pamięcią alarmu; linia pożarowa 24 h";;;
+DET05;E-SATEL;2.01;Czujka dymu optyczna, hol piętra, sufit;sufit;8280.0;-10150.0;SATEL;Z32;— (SATEL);C268;YTDY 6×0,5;SATEL;17;—;bez zmian;"Czujka 4-przewodowa z pamięcią alarmu; linia pożarowa 24 h";;;
+DET06;E-SATEL;1.09;Czujka dymu + CO przy strefie kominka, sufit ≥ 1,5 m od paleniska;sufit;11600.0;-13690.0;SATEL;Z33;— (SATEL);C269;YTDY 6×0,5;SATEL;22;—;bez zmian;"Czujka 4-przewodowa z pamięcią alarmu; linia pożarowa 24 h";;;
+DET07;E-SATEL;1.02;"Czujka dymu optyczna 4-przewodowa z pamięcią alarmu — korytarz 1.02; uzasadnienie: droga ewakuacyjna strefy sypialnej parteru (dojście do 1.04, 1.05, 1.07) [rev2]";sufit;12700.0;-9127.0;SATEL;Z47;— (SATEL);C438;YTDY 6×0,5;SATEL;18;—;nowy;"Do potwierdzenia przez inwestora (F); linia pożarowa 24 h Z47";;rev2;tak
+DET08;E-SATEL;2.07;"Czujka ciepła klasy A2 4-przewodowa — magazynek / serwis 2.07; uzasadnienie: urządzenia AHU, RP1, transformator PDLC i wzmacniacz audio w pomieszczeniu bez stałego pobytu (czujka ciepła — mniej fałszywych alarmów od kurzu) [rev2]";sufit;7000.0;-11800.0;SATEL;Z48;— (SATEL);C439;YTDY 6×0,5;SATEL;14;—;nowy;"Do potwierdzenia przez inwestora (F); linia pożarowa 24 h Z48";;rev2;tak
+ZA01;E-SATEL;1.03;"Czujnik zalania, pralka; sygnał do odcięcia wody.";posadzka;12200.0;-5410.0;SATEL;Z34;— (SATEL);C270;YTDY 6×0,5;SATEL;18;—;bez zmian;Zalanie → SATEL → W7 zamknięcie (sprzętowo);;;
+ZA02;E-SATEL;1.05;"Czujnik zalania, umywalka; sygnał do odcięcia wody.";posadzka;16900.0;-8210.0;SATEL;Z35;— (SATEL);C271;YTDY 6×0,5;SATEL;22;—;bez zmian;Zalanie → SATEL → W7 zamknięcie (sprzętowo);;;
+ZA03;E-SATEL;1.08;"Czujnik zalania, umywalka; sygnał do odcięcia wody.";posadzka;13000.0;-11430.0;SATEL;Z36;— (SATEL);C272;YTDY 6×0,5;SATEL;21;—;bez zmian;Zalanie → SATEL → W7 zamknięcie (sprzętowo);;;
+ZA04;E-SATEL;1.10;"Czujnik zalania, pod schodami; sygnał do odcięcia wody.";posadzka;7400.0;-8870.0;SATEL;Z37;— (SATEL);C273;YTDY 6×0,5;SATEL;11;—;bez zmian;Zalanie → SATEL → W7 zamknięcie (sprzętowo);;;
+ZA05;E-SATEL;1.11;"Czujnik zalania, pod zlewem; sygnał do odcięcia wody.";posadzka;2960.0;-11200.0;SATEL;Z38;— (SATEL);C274;YTDY 6×0,5;SATEL;9;—;bez zmian;Zalanie → SATEL → W7 zamknięcie (sprzętowo);;;
+ZA06;E-SATEL;1.14;"Czujnik zalania, technologia wody; sygnał do odcięcia wody.";posadzka;3160.0;-7980.0;SATEL;Z39;— (SATEL);C275;YTDY 6×0,5;SATEL;6;—;bez zmian;Zalanie → SATEL → W7 zamknięcie (sprzętowo);;;
+ZA07;E-SATEL;2.03;"Czujnik zalania, szafka umywalkowa; sygnał do odcięcia wody.";posadzka;8100.0;-6240.0;SATEL;Z40;— (SATEL);C276;YTDY 6×0,5;SATEL;18;—;bez zmian;Zalanie → SATEL → W7 zamknięcie (sprzętowo);;;
+MAN01;E-SATEL;1.01;Manipulator w szafie wejściowej.;150;8240.0;-5300.0;SATEL;magistrala KPD;— (SATEL);C290;YTKSY 2×2×0,8;SATEL;14;—;zmiana;INT-KSG2R w szafie 1.01;;;
+MAN02;E-SATEL;1.14;Manipulator serwisowy.;150;155.0;-8215.0;SATEL;magistrala KPD;— (SATEL);C291;YTKSY 2×2×0,8;SATEL;3;—;zmiana;Manipulator serwisowy w 1.14 — między R-AUT a SATEL, h 150 [rev2];;rev2;
+SY01;E-SATEL;1.15;Sygnalizator zewnętrzny. Lokalizacja do uzgodnienia.;elewacja;7890.0;-700.0;SATEL;OUT1/OUT2;— (SATEL);C294;YTDY 6×0,5;SATEL;19;—;zmiana;SP-4003 na elewacji N nad bramą garażową;;;
+SY02;E-SATEL;2.01;Sygnalizator wewnętrzny. Lokalizacja do uzgodnienia.;sufit;5820.0;-10780.0;SATEL;OUT3;— (SATEL);C295;YTDY 6×0,5;SATEL;15;—;zmiana;Sygnalizator wewn. SPW-220 w holu 2.01;;;
+SAT01;E-SATEL;1.14;"Centrala INTEGRA 64 Plus z akumulatorem 17 Ah; integracja z HA wyłącznie przez ETHM-1 Plus (C305, LAN, VLAN 30); INT-RS Plus nie stosuje się [rev2]";szafa;730.0;-7760.0;SATEL;centrala;— (SATEL);C305;U/UTP Cat.6;RACK;4;—;zmiana;"Jeden wariant integracji: ETHM-1 Plus; C306 usunięty";;rev2;
+SAT-ORS;E-SATEL;1.14;INT-ORS: wyjścia przekaźnikowe SATEL → wejścia rozdzielnic (PIR-LOG, ZRZUT alarm, STOP AHU);szafa;730.0;-7760.0;SATEL;"OUT4 → RPral IO1.DI09 (PIR02); OUT6 → RP1 IO1.DI10/11 (PIR06/07); OUT5 → HV02 STOP";—;C396 C397;YTKSY 4×2×0,8;SATEL;2;—;zmiana;—;;;
+AP01;E-LAN;1.10;Punkt dostępowy Wi-Fi PoE, jadalnia.;sufit;10640.0;-11100.0;RACK;"SW-A PoE+; VLAN 10/20/30/50 (trunk)";—;C198;U/UTP Cat.6;RACK;17;—;bez zmian;—;;;
+AP02;E-LAN;1.02;Punkt dostępowy Wi-Fi PoE, korytarz.;sufit;14230.0;-8960.0;RACK;"SW-A PoE+; VLAN 10/20/30/50 (trunk)";—;C199;U/UTP Cat.6;RACK;18;—;bez zmian;—;;;
+AP03;E-LAN;2.01;Punkt dostępowy Wi-Fi PoE, hol piętra.;sufit;9000.0;-10120.0;RACK;"SW-A PoE+; VLAN 10/20/30/50 (trunk)";—;C200;U/UTP Cat.6;RACK;18;—;bez zmian;—;;;
+AP04;E-LAN;1.10;Punkt dostępowy Wi-Fi PoE, elewacja południowa nad P4.;elewacja;7720.0;-13610.0;RACK;"SW-A PoE+ + SPD-ETH; VLAN 10/20/30/50 (trunk)";—;C201;U/UTP Cat.6 PE żel;RACK;16;—;zmiana;—;;;
+ZB01;E-LAN;1.10;Koordynator Zigbee/Thread PoE obok AP01.;sufit;11080.0;-11100.0;RACK;"SW-A PoE; VLAN 30";—;C202;U/UTP Cat.6;RACK;17;—;bez zmian;—;;;
+LAN01;E-LAN;1.04;Biurko, dwa niezależne porty.;30;16200.0;-3790.0;RACK;"SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)";—;C203 C204;U/UTP Cat.6;RACK;26;—;bez zmian;—;;;tak
+LAN02;E-LAN;1.07;RTV, dwa niezależne porty.;30;13680.0;-15000.0;RACK;"SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)";—;C205 C206;U/UTP Cat.6;RACK;25;—;bez zmian;—;;;tak
+LAN03;E-LAN;1.09;RTV, dwa niezależne porty.;30;13410.0;-15000.0;RACK;"SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)";—;C208 C209;U/UTP Cat.6;RACK;24;—;bez zmian;—;;;tak
+LAN04;E-LAN;2.02;Biurko, dwa niezależne porty.;30;2790.0;-5840.0;RACK;"SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)";—;C211 C212;U/UTP Cat.6;RACK;12;—;bez zmian;—;;;tak
+LAN05;E-LAN;2.04;Biurko, dwa niezależne porty.;30;17470.0;-6420.0;RACK;"SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)";—;C213 C214;U/UTP Cat.6;RACK;28;—;bez zmian;—;;;tak
+LAN06;E-LAN;2.05;Biurko, dwa niezależne porty.;30;17470.0;-10990.0;RACK;"SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)";—;C215 C216;U/UTP Cat.6;RACK;28;—;bez zmian;—;;;tak
+LAN07;E-LAN;2.06;RTV, dwa niezależne porty.;30;13648.0;-17052.0;RACK;"SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)";—;C217 C218;U/UTP Cat.6;RACK;31;—;bez zmian;—;;;tak
+LAN08;E-LAN;1.04;Dwa niezależne porty RJ45 przy nowej lokalizacji RTV.;30;14035.0;-5644.0;RACK;"SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)";—;C381 C382;U/UTP Cat.6;RACK;22;—;bez zmian;—;;;tak
+HD01;E-LAN;1.07;Przepust HDMI między ekranem a szafką RTV.;120 / 30 (ekran / szafka);13710.0;-15370.0;lokalnie;przepust ekran ↔ szafka RTV;—;C207;Peszel Ø50 z pilotem;HD01;3;—;zmiana;—;;;
+HD02;E-LAN;1.09;Przepust HDMI między ekranem a szafką RTV.;120 / 30 (ekran / szafka);13440.0;-15370.0;lokalnie;przepust ekran ↔ szafka RTV;—;C210;Peszel Ø50 z pilotem;HD02;3;—;zmiana;—;;;
+HD03;E-LAN;2.06;Przepust HDMI między ekranem a szafką RTV.;120 / 30 (ekran / szafka);13678.0;-16820.0;lokalnie;przepust ekran ↔ szafka RTV;—;C219;Peszel Ø50 z pilotem;HD03;3;—;zmiana;—;;;
+HD04;E-LAN;1.04;Lokalny przepust HDMI między ekranem i szafką w 1.04.;120 / 30;14024.0;-5878.0;lokalnie;przepust ekran ↔ szafka RTV;—;C383;Peszel Ø50 z pilotem;HD04;3;—;zmiana;—;;;
+CAM01;E-LAN;1.15;Kamera IP PoE, podjazd i brama.;280 (pod okapem);50.0;220.0;RACK;"SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu)";—;C220;U/UTP Cat.6 PE żel;RACK;13;—;zmiana;"ONVIF Profile S/T → NVR w RACK; zapis lokalny";;;
+CAM02;E-LAN;1.04;Kamera IP PoE, strefa wejścia.;280 (pod okapem);17820.0;-3400.0;RACK;"SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu)";—;C221;U/UTP Cat.6 PE żel;RACK;29;—;zmiana;"ONVIF Profile S/T → NVR w RACK; zapis lokalny";;;
+CAM03;E-LAN;1.05;Kamera IP PoE, bok wschodni.;280 (pod okapem);17910.0;-9970.0;RACK;"SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu)";—;C222;U/UTP Cat.6 PE żel;RACK;24;—;zmiana;"ONVIF Profile S/T → NVR w RACK; zapis lokalny";;;
+CAM04;E-LAN;1.07;Kamera IP PoE, ogród południowy.;280 (pod okapem);17910.0;-17660.0;RACK;"SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu)";—;C223;U/UTP Cat.6 PE żel;RACK;33;—;zmiana;"ONVIF Profile S/T → NVR w RACK; zapis lokalny";;;
+CAM05;E-LAN;1.09;Kamera IP PoE, taras i ogród.;280 (pod okapem);9030.0;-17660.0;RACK;"SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu)";—;C224;U/UTP Cat.6 PE żel;RACK;22;—;zmiana;"ONVIF Profile S/T → NVR w RACK; zapis lokalny";;;
+CAM06;E-LAN;1.14;Kamera IP PoE, dojście zachodnie.;280 (pod okapem);-210.0;-9550.0;RACK;"SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu)";—;C225;U/UTP Cat.6 PE żel;RACK;4;—;zmiana;"ONVIF Profile S/T → NVR w RACK; zapis lokalny";;;
+CAM07;E-LAN;1.15;Kamera IP PoE, wnętrze garażu.;sufit;7270.0;-750.0;RACK;"SW-A PoE; VLAN 40";—;C226;U/UTP Cat.6;RACK;20;—;zmiana;—;;;
+FT;E-LAN;teren;Stacja bramowa IP SIP PoE w słupku furtki;140;9000.0;11600.0;RACK;"SW-A PoE+ + SPD-ETH po obu stronach; VLAN 40 + SIP";—;C309;U/UTP Cat.6 PE żel;RACK;37;—;zmiana;Przekaźnik furtki 12 V, zasilanie zamka z FT-Z;;;
+ISP01;E-LAN;1.14;Wejście światłowodu z granicy działki do ONT w RACK.;przepust;830.0;-9130.0;RACK;ONT → router/firewall;—;C307;HDPE Ø40 z pilotem / światłowód;RACK;3;—;zmiana;"HDPE Ø40 + światłowód operatora; przepust szczelny";;;
+UP-RPral;E-LAN;1.03;Uplinki switcha DIN RPral;RPral;12170.0;-8140.0;RACK;"SW-DIN-RPral port 7 → SW-A, port 8 → SW-B (RSTP); VLAN 10/30";—;C021 C022;U/UTP Cat.6;RACK;17;—;zmiana;—;;;
+UP-RP1;E-LAN;2.07;Uplinki switcha DIN RP1;RP1;7970.0;-11250.0;RACK;"SW-DIN-RP1 → SW-A / SW-B (RSTP); VLAN 10/30";—;C189 C437;U/UTP Cat.6;RACK;18;—;nowy;—;;;
+UP-RG;E-LAN;1.15;Uplinki switcha DIN RG (RG-A);RG;900.0;-6550.0;RACK;"SW-DIN-RG → SW-A / SW-B (RSTP); VLAN 10/30";—;C440 C441;U/UTP Cat.6;RACK;6;—;nowy;—;;;
+AU01;E-LAN;1.11;Głośnik, strefa 1, lewy.;sufit (głośnik wpuszczany Ø200, puszka akustyczna);3710.0;-10350.0;AUDIO-1.14;wzmacniacz strefowy AUDIO-1.14;—;C227;OFC 2×1,5;AUDIO-1.14;8;—;bez zmian;—;;;
+AU02;E-LAN;1.11;Głośnik, strefa 1, prawy.;sufit (głośnik wpuszczany Ø200, puszka akustyczna);3910.0;-12560.0;AUDIO-1.14;wzmacniacz strefowy AUDIO-1.14;—;C228;OFC 2×1,5;AUDIO-1.14;11;—;bez zmian;—;;;
+AU03;E-LAN;1.05;Głośnik, strefa 2, sufit.;sufit (głośnik wpuszczany Ø200, puszka akustyczna);17110.0;-9090.0;AUDIO-1.14;wzmacniacz strefowy AUDIO-1.14;—;C229;OFC 2×1,5;AUDIO-1.14;22;—;bez zmian;—;;;
+AU04;E-LAN;1.10;Głośnik, strefa 3, taras L.;elewacja 250 (pod okapem);6180.0;-13630.0;AUDIO-1.14;wzmacniacz strefowy AUDIO-1.14;—;C230;OFC 2×1,5;AUDIO-1.14;15;—;bez zmian;—;;;
+AU05;E-LAN;1.10;Głośnik, strefa 3, taras P.;elewacja 250 (pod okapem);8410.0;-13630.0;AUDIO-1.14;wzmacniacz strefowy AUDIO-1.14;—;C231;OFC 2×1,5;AUDIO-1.14;18;—;bez zmian;—;;;
+AU06;E-LAN;2.03;Głośnik, strefa 4, łazienka.;sufit (głośnik wpuszczany Ø200, puszka akustyczna);9610.0;-5870.0;AUDIO-2.07;wzmacniacz strefowy AUDIO-2.07;—;C232;OFC 2×1,5;AUDIO-2.07;11;—;bez zmian;—;;;
+AU07;E-LAN;2.03;Głośnik, strefa 4, sauna.;sufit sauny — głośnik ≥ 120 °C;8490.0;-7600.0;AUDIO-2.07;wzmacniacz strefowy AUDIO-2.07;—;C233;OFC 2×1,5;AUDIO-2.07;8;—;bez zmian;—;;;
+AU08;E-LAN;2.06;Głośnik, strefa 5, lewy.;sufit (głośnik wpuszczany Ø200, puszka akustyczna);11300.0;-15150.0;AUDIO-2.07;wzmacniacz strefowy AUDIO-2.07;—;C234;OFC 2×1,5;AUDIO-2.07;11;—;bez zmian;—;;;
+AU09;E-LAN;2.06;Głośnik, strefa 5, prawy.;sufit (głośnik wpuszczany Ø200, puszka akustyczna);16200.0;-15000.0;AUDIO-2.07;wzmacniacz strefowy AUDIO-2.07;—;C235;OFC 2×1,5;AUDIO-2.07;17;—;bez zmian;—;;;
+ZK;E-TEREN;teren;Złącze kablowo-pomiarowe ZK (OSD) na granicy, licznik OSD;teren;-1500.0;12000.0;RG;—;WLZ;C308;YKY 5×16 w rurze Ø110;RG;28;—;zmiana;"Moc 22 kW (32 A), zabezpieczenie przedlicznikowe 32 A gG wg warunków OSD; WLZ YKY 5×16 Cu [rev2]";;rev2;
+FO;E-TEREN;teren;Studnia/miejsce wejścia światłowodu operatora (kabel C307 — patrz ISP01);teren;-1000.0;12000.0;RACK;—;—;—;—;—;—;—;zmiana;"Położenie robocze wg E01; wytyczyć na Z01 przed wykopem";;;
+BW;E-TEREN;teren;Brama wjazdowa przesuwna, napęd 230 V z fotokomórkami;teren;3500.0;11000.0;RG;"impuls RG/IO1.DO10; stan BW-S → IO1.DI04; FT → otwarcie przez RG";RG-Q40;C312 C313;YKY 3×2,5;RG;27;—;zmiana;"Położenie robocze wg E01; wytyczyć na Z01 przed wykopem";;;
+BW-S;E-TEREN;teren;Krańcówka stanu bramy (w napędzie BW);teren;3500.0;11000.0;RG;IO1.DI04 (C313 wspólny z BW);—;—;—;—;—;—;zmiana;"Położenie robocze wg E01; wytyczyć na Z01 przed wykopem";;;
+FT-Z;E-TEREN;teren;Zasilacz furtki 12 V (zamek elektromagnetyczny) w słupku;teren;9000.0;11500.0;RG;zwolnienie zamka: przekaźnik FT (PoE) lub RG/IO1.DO11;RG-Q41;C310 C434;YKY 3×1,5;RG;34;—;zmiana;"Położenie robocze wg E01; wytyczyć na Z01 przed wykopem";;;
+LIST;E-TEREN;teren;Styk wrzutnika listów (SATEL Z46);teren;9500.0;11500.0;SATEL;SATEL Z46;—;C311;U/UTP Cat.6 PE żel;SATEL;36;—;zmiana;"Położenie robocze wg E01; wytyczyć na Z01 przed wykopem";;;
+SZ;E-TEREN;teren;Sonda poziomu szamba 4–20 mA / 0–10 V (przetwornik 24 V);teren;21000.0;3000.0;RG;IO1.DI06 (próg 80 %) + AI przez GW-RG;—;C314;U/UTP Cat.6 PE żel;RG;38;—;zmiana;"Położenie robocze wg E01; wytyczyć na Z01 przed wykopem";;;
+SZ-R;E-TEREN;teren;Rezerwa przyszłej pompowni: kabel w skrzynce IP65;teren;21000.0;2500.0;RG;—;RG-Q11;C315;YKY 3×2,5;RG;38;—;zmiana;"Położenie robocze wg E01; wytyczyć na Z01 przed wykopem";;;
+DZ-P;E-TEREN;teren;Pompa zatapialna w zbiorniku deszczówki, 230 V;teren;-4000.0;-16000.0;RG;"zezwolenie RG/IO3.DO10; suchobieg sprzętowo (pływak w pompie) • zrzut PMS st. 3 [rev2]";RG-Q10;C316;YKY 3×2,5;RG;21;—;zmiana;"Położenie robocze wg E01; wytyczyć na Z01 przed wykopem";;rev2;
+DZ-S;E-TEREN;teren;Pływak poziomu deszczówki (NO, 24 V);teren;-4000.0;-16000.0;RG;IO1.DI07 (minimum → DOL);—;C317;U/UTP Cat.6 PE żel;RG;21;—;zmiana;"Położenie robocze wg E01; wytyczyć na Z01 przed wykopem";;;
+NAW;E-TEREN;teren;Studzienka zaworów nawadniania 8 sekcji 24 V AC;teren;-3000.0;-19000.0;RG;RG/IO3.DO01–DO08 (przez TR-NAW 24 V AC);RG-Q18;C318;YKY 12×1,5;RG;23;—;zmiana;"Położenie robocze wg E01; wytyczyć na Z01 przed wykopem";;;
+GRUNT;E-TEREN;teren;Czujnik opadu/wilgotności gruntu (styk NC);teren;-3000.0;-21000.0;RG;IO1.DI08 (blokada nawadniania sprzętowo w ESPHome RG);—;C319;U/UTP Cat.6 PE żel;RG;25;—;zmiana;"Położenie robocze wg E01; wytyczyć na Z01 przed wykopem";;;
+ROB;E-TEREN;teren;Stacja robota koszącego, gniazdo IP55 w skrzynce;teren;-2000.0;-22000.0;RG;—;RG-Q09;C321;YKY 3×2,5;RG;25;—;zmiana;"Położenie robocze wg E01; wytyczyć na Z01 przed wykopem";;;
+OG1;E-TEREN;teren;Oświetlenie podjazdu/dojścia: 6 słupków LED 230 V IP65 (pętla);teren;1500.0;3000.0;RG;IO1.DO03 (zmierzch z WS01 + harmonogram lokalny);RG-Q42;C322;YKY 3×2,5;RG;16;—;zmiana;"Położenie robocze wg E01; wytyczyć na Z01 przed wykopem";;;
+OG2;E-TEREN;teren;Oświetlenie rabat/tarasu: 8 opraw LED IP67 230 V;teren;7500.0;-16000.0;RG;IO1.DO05 • zrzut PMS st. 3 [rev2];RG-Q12;C323;YKY 3×2,5;RG;22;—;zmiana;"Położenie robocze wg E01; wytyczyć na Z01 przed wykopem";;rev2;
+OG3;E-TEREN;teren;Iluminacja drzew: 6 reflektorów IP67 230 V;teren;12000.0;-24000.0;RG;IO1.DO06 • zrzut PMS st. 3 [rev2];RG-Q12;C324;YKY 3×2,5;RG;37;—;zmiana;"Położenie robocze wg E01; wytyczyć na Z01 przed wykopem";;rev2;
+EL;E-TEREN;teren;Kinkiety elewacji 6 szt. IP54 230 V (wejście, garaż, taras, ogród);teren;10500.0;300.0;RG;IO1.DO04;RG-Q42;C325;YKY 3×1,5;RG;23;—;zmiana;"Położenie robocze wg E01; wytyczyć na Z01 przed wykopem";;;
+ŚW1;E-TEREN;teren;Gniazdo świąteczne frontowe IP55 h 250 cm (pod okapem);teren;9000.0;300.0;RG;IO1.DO07 • zrzut PMS st. 3 [rev2];RG-Q13;C326;YKY 3×2,5;RG;21;—;zmiana;"Położenie robocze wg E01; wytyczyć na Z01 przed wykopem";;rev2;
+ŚW2;E-TEREN;teren;Gniazdo świąteczne ogrodowe IP55 w słupku;teren;14000.0;-21000.0;RG;IO1.DO07 • zrzut PMS st. 3 [rev2];RG-Q13;C327;YKY 3×2,5;RG;36;—;zmiana;"Położenie robocze wg E01; wytyczyć na Z01 przed wykopem";;rev2;
+UZIOM;E-TEREN;teren;Uziom fundamentowy otokowy FeZn 30×4 + 4 złącza kontrolne;teren;0.0;0.0;GSU;—;—;C333;FeZn Ø10 / LgY 25;GSU;13;—;zmiana;"Rezystancja ≤ 10 Ω; połączenie z LPS wg PN-EN 62305";;;
+DOL;E-TEREN;teren;Elektrozawór dolewki wody do deszczówki 24 V AC (NC) w 1.14 — na odgałęzieniu ogrodowym za W7, wnęka w narożniku płd.-wsch. [rev2];teren;2250.0;-8950.0;RG;IO3.DO09;RG-Q18;C334;YDYp 3×1,5;RG;8;—;zmiana;"Położenie robocze wg E01; wytyczyć na Z01 przed wykopem";;rev2;
+WS01;E-DACH;dach;Stacja pogodowa RS-485 (wiatr, deszcz, T, RH, lux) na maszcie h ≥ 1,5 m nad kalenicą, w strefie ochronnej LPS;dach;8000.0;-9000.0;R-AUT;GW-RA (Modbus RTU, 24 V z PS24-RA);—;C329;U/UTP Cat.6 PE żel;R-AUT;23;—;zmiana;—;;;
+WS02;E-DACH;dach;Anemometr progowy + czujnik deszczu z wyjściem przekaźnikowym NO (niezależny od WS01);dach;8000.0;-9000.0;R-AUT;WIATR → R-AUT IO2.DI05 i RPral/IO3.DI09 (C436);—;C435 C436;U/UTP Cat.6 PE żel;R-AUT;23;—;nowy;—;;;
+ANT2;E-DACH;dach;Router LTE/5G zewnętrzny PoE na maszcie (rezerwa WAN, failover);dach;8000.0;-9000.0;RACK;"SW-A PoE + SPD-ETH; VLAN WAN2";—;C330;U/UTP Cat.6 PE żel;RACK;22;—;zmiana;—;;;
+RS-D2;E-DACH;dach;Kabel grzejny rynien/wpustów dachu garażu 30 W/m, ≈ 20 m;dach;4000.0;-500.0;RG;"IO1.DO08 (T < +3 °C i opad z WS01; termostat oblodzeniowy sprzętowo) • zrzut PMS st. 3 [rev2]";RG-Q17;C331;YDYp 3×1,5;RG;24;—;zmiana;—;;rev2;
+PV-DC;E-DACH;dach;Pole PV 12–15 kWp, 3 łańcuchy (D1 S/E/W), H1Z2Z2-K 6 mm², przepust dachowy, SPD DC przy falowniku;dach;10000.0;-8000.0;W10;—;—;C332;H1Z2Z2-K 2×(1×6) / łańcuch;W10;24;—;zmiana;"Odstęp separacyjny s od LPS; oznakowanie PSP; wyłącznik ppoż. DC zgodnie z uzgodnieniem rzeczoznawcy";;;
+LPS;E-DACH;dach;Instalacja odgromowa klasy III: zwody na kalenicy, 6 przewodów odprowadzających, złącza kontrolne h 50 cm;dach;9000.0;-9000.0;GSU;—;—;—;—;—;—;—;nowy;"Projekt LPS wg PN-EN 62305-3; SPD T1+T2 w RG; SPD-ETH na kablach zewnętrznych";;;
+WM;E-HVAC;1.14;Wodomierz główny z nadajnikiem impulsów — zestaw wodomierzowy przyłącza wody, wnęka w narożniku płd.-wsch. [rev2];55;2250.0;-9000.0;RG;IO3.DI01;— (SELV 24 V z PS24);C454;YTKSY 2×2×0,8;RG;12;—;nowy;"Nadajnik impulsów wg typu wodomierza dostawcy wody; kabel do RG-A, moduł IO3";;rev2;
+ZA08;E-SATEL;1.14;"Czujnik zalania, przyłącze wody i kolektor sond; sygnał do odcięcia wody.";posadzka;2000.0;-9250.0;SATEL;Z41;— (SATEL);C455;YTDY 6×0,5;SATEL;7;—;nowy;Zalanie → SATEL → W7 zamknięcie (sprzętowo);;rev2;

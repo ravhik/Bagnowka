@@ -1,0 +1,53 @@
+{
+ "id": "MEB-KRZ-JENNA",
+ "nazwa": "Krzesło obrotowe Kave Home Jenna",
+ "kat": "meble",
+ "producent": "Kave Home",
+ "model": "Jenna",
+ "wym": [
+  500,
+  620,
+  860
+ ],
+ "wer": "producent",
+ "zrodlo": [
+  "https://gr.kavehome.com/gr/en/p/jenna-mustard-swivel-chair-with-steel-legs-with-black-finish (50 × 62 × 86, siedzisko h 48)"
+ ],
+ "ifc": [
+  "IfcFurniture",
+  "CHAIR"
+ ],
+ "mont": "wolny",
+ "uzyt": [
+  [
+   -300,
+   -350,
+   0,
+   300,
+   750,
+   1400
+  ]
+ ],
+ "serw": [
+  [
+   -250,
+   -610,
+   0,
+   250,
+   -310,
+   860
+  ]
+ ],
+ "uwagi": "Front (nogi siedzącego) w −y. Odsunięcie przy wstawaniu: 75 cm za krawędź blatu. Model do przymiarki (alternatywa Lepukka Alison).",
+ "gabaryt_bryly": [
+  500.0,
+  620.0,
+  860.0
+ ],
+ "trojkaty": 7284,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

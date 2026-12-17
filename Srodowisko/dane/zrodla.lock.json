@@ -1,0 +1,34 @@
+{
+ "PB": {
+  "plik": "PB_BAGNOWKA_26_08_2026.pdf",
+  "sha256": "a21b8f768e9e593517cfefcfa1583a076c4e857f431ad7cbe78a4c04e8706437"
+ },
+ "PWK": {
+  "plik": "PW konstrukcji.pdf",
+  "sha256": "29f444c76dfe0113998e4633e6692e53dfa56c0ef7846d084f20b681dac53616"
+ },
+ "K01": {
+  "plik": "Projekt sanitarny/_generator/podklady/K01.dxf",
+  "sha256": "1a0282b149a4273ffb896ac37870a55bd33636f3eac0e0837d2e0e4f0cccc493"
+ },
+ "REV2": {
+  "plik": "Projekt wykonawczy rev2/_generator/spec_rev2.json",
+  "sha256": "d7d907d2bde9d052dc33462a6e7f50b411b4e5038dfbabfc917db6bbb6693a26"
+ },
+ "IS": {
+  "plik": "Projekt sanitarny/_generator/inst.json",
+  "sha256": "13d257ea937a2dc4beccce95e516222adb9aa316190cb93b1258981b4fab1af0"
+ },
+ "E4": {
+  "plik": "Projekt wnetrz/_generator/e4c.py",
+  "sha256": "ba50bcdda9e31b441dcd7b4157c463a8eefd520bd9f2ea3abe2beba021818012"
+ },
+ "E5": {
+  "plik": "Projekt wnetrz/_generator/e5.py",
+  "sha256": "bf723b83ce57093df9f38b4cbdee7894ae42a626735a761dce17a64f70e7f421"
+ },
+ "E5C": {
+  "plik": "Projekt wnetrz/_generator/e5c.py",
+  "sha256": "d5a10d4c1d5ac41a66d7a4590ff54061102c484290ddf6b491f8701d20c3def9"
+ }
+}

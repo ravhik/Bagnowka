@@ -1,0 +1,365 @@
+# r-aut-io2.yaml — WYGENEROWANE z Srodowisko/dane (narzedzia/automatyka.py). Nie edytować ręcznie: zmienić dane i wygenerować ponownie.
+# R-AUT/IO2: żaluzje i karnisze N5–N8, pompka CWU, odczyt W7 i UPS
+# Sprzęt: boneIO ESP 32x10A, płytka v0.7; mapa zacisków i paczki z boneio-32x10_switches_v0_7.yaml (packages-v2.1.0). Wersję płytki sprawdzić na dostarczonym urządzeniu.
+substitutions:
+  name: r-aut-io2
+  friendly_name: R-AUT IO2
+  serial_prefix: esp
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  on_boot:
+    - priority: 1001
+      then:
+        - lambda: |-
+            gpio_reset_pin((gpio_num_t)14);
+            gpio_reset_pin((gpio_num_t)15);
+
+esp32:
+  board: nodemcu-32s
+  framework:
+    type: esp-idf
+
+ethernet:
+  id: eth
+  type: LAN8720
+  mdc_pin: GPIO23
+  mdio_pin: GPIO18
+  clk:
+    pin: GPIO0
+    mode: CLK_EXT_IN
+  phy_addr: 1
+  power_pin: GPIO16
+
+packages:
+  boneio:
+    url: https://github.com/boneIO-eu/esphome
+    ref: packages-v2.1.0
+    files:
+      - packages/devices/buzzer.yaml
+      - packages/devices/serial_no.yaml
+      - packages/devices_v0_7/display.yaml
+      - packages/devices_v0_7/i2c.yaml
+      - packages/devices_v0_7-v0_9/ina219.yaml
+      - packages/devices_v0_7-v0_9/lm75b.yaml
+      - packages/devices_v0_7-v0_9/pcf.yaml
+      - packages/boards/output/out01_02.yaml
+      - packages/boards/output/out03_04.yaml
+      - packages/boards/output/out05_06.yaml
+      - packages/boards/output/out07_08.yaml
+      - packages/boards/output/out09_10.yaml
+
+logger:
+api:
+  reboot_timeout: 0s                        # sterowanie lokalne działa bez Home Assistant i bez sieci
+  encryption:
+    key: !secret api_key_io2
+ota:
+  - platform: esphome
+    password: !secret ota_io2
+time:
+  - platform: homeassistant
+    id: czas
+    timezone: Europe/Warsaw
+
+globals:
+  - id: wiatr_blokada
+    type: bool
+    restore_value: no
+    initial_value: "false"
+
+switch:
+  - platform: output                       # DO01
+    id: n5_zal
+    output: out_01
+    restore_mode: ALWAYS_OFF
+    internal: true
+  - platform: output                       # DO02: styk przełączny GÓRA (0) / DÓŁ (1) — oba kierunki naraz są niemożliwe sprzętowo
+    id: n5_kier
+    output: out_02
+    restore_mode: ALWAYS_OFF
+    internal: true
+  - platform: output                       # DO03
+    id: n6_zal
+    output: out_03
+    restore_mode: ALWAYS_OFF
+    internal: true
+  - platform: output                       # DO04: styk przełączny GÓRA (0) / DÓŁ (1) — oba kierunki naraz są niemożliwe sprzętowo
+    id: n6_kier
+    output: out_04
+    restore_mode: ALWAYS_OFF
+    internal: true
+  - platform: output                       # DO05
+    id: n7_zal
+    output: out_05
+    restore_mode: ALWAYS_OFF
+    internal: true
+  - platform: output                       # DO06: styk przełączny GÓRA (0) / DÓŁ (1) — oba kierunki naraz są niemożliwe sprzętowo
+    id: n7_kier
+    output: out_06
+    restore_mode: ALWAYS_OFF
+    internal: true
+  - platform: output                       # DO07
+    id: n8_zal
+    output: out_07
+    restore_mode: ALWAYS_OFF
+    internal: true
+  - platform: output                       # DO08: styk przełączny GÓRA (0) / DÓŁ (1) — oba kierunki naraz są niemożliwe sprzętowo
+    id: n8_kier
+    output: out_08
+    restore_mode: ALWAYS_OFF
+    internal: true
+  - platform: output                       # DO09
+    name: "GN30 — pompka cyrkulacji CWU"
+    id: gn30
+    output: out_09
+    restore_mode: ALWAYS_OFF
+
+cover:
+  - platform: time_based                   # Żaluzja fasadowa przeszklenie salonu, 230 V; RA-Q06, C076
+    name: "N5 — Żaluzja fasadowa przeszklenie salonu"
+    id: n5
+    device_class: blind
+    open_duration: 60s                       # czas z rev2 — zmierzyć przy uruchomieniu
+    close_duration: 60s
+    has_built_in_endstop: true
+    open_action:
+      - switch.turn_off: n5_zal
+      - delay: 300ms
+      - switch.turn_off: n5_kier
+      - delay: 300ms
+      - switch.turn_on: n5_zal
+    close_action:
+      - if:
+          condition:
+            lambda: return !id(wiatr_blokada);
+          then:
+            - switch.turn_off: n5_zal
+            - delay: 300ms
+            - switch.turn_on: n5_kier
+            - delay: 300ms
+            - switch.turn_on: n5_zal
+          else:
+            - cover.stop: n5
+    stop_action:
+      - switch.turn_off: n5_zal
+  - platform: time_based                   # Karnisz elektryczny salonu, 230 V; RA-Q06, C077
+    name: "N6 — Karnisz elektryczny salonu"
+    id: n6
+    device_class: curtain
+    open_duration: 60s                       # czas z rev2 — zmierzyć przy uruchomieniu
+    close_duration: 60s
+    has_built_in_endstop: true
+    open_action:
+      - switch.turn_off: n6_zal
+      - delay: 300ms
+      - switch.turn_off: n6_kier
+      - delay: 300ms
+      - switch.turn_on: n6_zal
+    close_action:
+      - switch.turn_off: n6_zal
+      - delay: 300ms
+      - switch.turn_on: n6_kier
+      - delay: 300ms
+      - switch.turn_on: n6_zal
+    stop_action:
+      - switch.turn_off: n6_zal
+  - platform: time_based                   # Żaluzja fasadowa przeszklenie jadalni, 230 V; RA-Q06, C085
+    name: "N7 — Żaluzja fasadowa przeszklenie jadalni"
+    id: n7
+    device_class: blind
+    open_duration: 60s                       # czas z rev2 — zmierzyć przy uruchomieniu
+    close_duration: 60s
+    has_built_in_endstop: true
+    open_action:
+      - switch.turn_off: n7_zal
+      - delay: 300ms
+      - switch.turn_off: n7_kier
+      - delay: 300ms
+      - switch.turn_on: n7_zal
+    close_action:
+      - if:
+          condition:
+            lambda: return !id(wiatr_blokada);
+          then:
+            - switch.turn_off: n7_zal
+            - delay: 300ms
+            - switch.turn_on: n7_kier
+            - delay: 300ms
+            - switch.turn_on: n7_zal
+          else:
+            - cover.stop: n7
+    stop_action:
+      - switch.turn_off: n7_zal
+  - platform: time_based                   # Karnisz elektryczny jadalni, napęd nad filarem między półwyspem a oknem, 230 V; RA-Q06, C086
+    name: "N8 — Karnisz elektryczny jadalni"
+    id: n8
+    device_class: curtain
+    open_duration: 60s                       # czas z rev2 — zmierzyć przy uruchomieniu
+    close_duration: 60s
+    has_built_in_endstop: true
+    open_action:
+      - switch.turn_off: n8_zal
+      - delay: 300ms
+      - switch.turn_off: n8_kier
+      - delay: 300ms
+      - switch.turn_on: n8_zal
+    close_action:
+      - switch.turn_off: n8_zal
+      - delay: 300ms
+      - switch.turn_on: n8_kier
+      - delay: 300ms
+      - switch.turn_on: n8_zal
+    stop_action:
+      - switch.turn_off: n8_zal
+
+binary_sensor:
+  - platform: gpio
+    name: "KL11.k3 — N7 + N8 otwórz, w ruchu: stop"
+    id: kl11_k3
+    pin:
+      pcf8574: pcf_inputs_1to14
+      number: 0
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    on_press:
+      - if:
+          condition:
+            lambda: return id(n7).current_operation != esphome::cover::COVER_OPERATION_IDLE;
+          then:
+            - cover.stop: n7
+          else:
+            - cover.open: n7
+      - if:
+          condition:
+            lambda: return id(n8).current_operation != esphome::cover::COVER_OPERATION_IDLE;
+          then:
+            - cover.stop: n8
+          else:
+            - cover.open: n8
+  - platform: gpio
+    name: "KL11.k4 — N7 + N8 zamknij, w ruchu: stop"
+    id: kl11_k4
+    pin:
+      pcf8574: pcf_inputs_1to14
+      number: 1
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    on_press:
+      - if:
+          condition:
+            lambda: return id(n7).current_operation != esphome::cover::COVER_OPERATION_IDLE;
+          then:
+            - cover.stop: n7
+          else:
+            - cover.close: n7
+      - if:
+          condition:
+            lambda: return id(n8).current_operation != esphome::cover::COVER_OPERATION_IDLE;
+          then:
+            - cover.stop: n8
+          else:
+            - cover.close: n8
+  - platform: gpio
+    name: "KL24.k5 — N5 + N6 otwórz, w ruchu: stop"
+    id: kl24_k5
+    pin:
+      pcf8574: pcf_inputs_1to14
+      number: 2
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    on_press:
+      - if:
+          condition:
+            lambda: return id(n5).current_operation != esphome::cover::COVER_OPERATION_IDLE;
+          then:
+            - cover.stop: n5
+          else:
+            - cover.open: n5
+      - if:
+          condition:
+            lambda: return id(n6).current_operation != esphome::cover::COVER_OPERATION_IDLE;
+          then:
+            - cover.stop: n6
+          else:
+            - cover.open: n6
+  - platform: gpio
+    name: "KL24.k6 — N5 + N6 zamknij, w ruchu: stop"
+    id: kl24_k6
+    pin:
+      pcf8574: pcf_inputs_1to14
+      number: 3
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    on_press:
+      - if:
+          condition:
+            lambda: return id(n5).current_operation != esphome::cover::COVER_OPERATION_IDLE;
+          then:
+            - cover.stop: n5
+          else:
+            - cover.close: n5
+      - if:
+          condition:
+            lambda: return id(n6).current_operation != esphome::cover::COVER_OPERATION_IDLE;
+          then:
+            - cover.stop: n6
+          else:
+            - cover.close: n6
+  - platform: gpio
+    name: "WIATR — WS02"
+    id: wiatr
+    pin:
+      pcf8574: pcf_inputs_1to14
+      number: 4
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 1s, delayed_off: 15min]
+    device_class: safety
+    on_press:
+      - lambda: id(wiatr_blokada) = true;
+      - cover.open: n5
+      - cover.open: n7
+    on_release:
+      - lambda: id(wiatr_blokada) = false;
+  - platform: gpio
+    name: "UPS-OK"
+    id: ups_ok
+    pin:
+      pcf8574: pcf_inputs_1to14
+      number: 5
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+  - platform: gpio
+    name: "W7 — zawór wody zamknięty"
+    id: w7_zamkniety
+    pin:
+      pcf8574: pcf_inputs_1to14
+      number: 6
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+  - platform: gpio
+    name: "W7 — zawór wody otwarty"
+    id: w7_otwarty
+    pin:
+      pcf8574: pcf_inputs_1to14
+      number: 8
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+# Odcięcie wody po zalaniu wykonuje SATEL sprzętowo; tu tylko odczyt położenia zaworu.

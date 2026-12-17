@@ -1,0 +1,52 @@
+{
+ "id": "MEB-FOTEL-OBR",
+ "nazwa": "Fotel obrotowy tapicerowany",
+ "kat": "meble",
+ "producent": "—",
+ "model": "nie wybrany",
+ "wym": [
+  760,
+  780,
+  800
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "typowy gabaryt fotela obrotowego 72–80 cm; w W01 narysowany symbol Ø60 — za mały"
+ ],
+ "ifc": [
+  "IfcFurniture",
+  "CHAIR"
+ ],
+ "mont": "wolny",
+ "uzyt": [
+  [
+   -380,
+   -900,
+   0,
+   380,
+   -390,
+   1300
+  ]
+ ],
+ "serw": [
+  [
+   -380,
+   -690,
+   0,
+   380,
+   -390,
+   800
+  ]
+ ],
+ "gabaryt_bryly": [
+  760.0,
+  780.0,
+  800.0
+ ],
+ "trojkaty": 7188,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

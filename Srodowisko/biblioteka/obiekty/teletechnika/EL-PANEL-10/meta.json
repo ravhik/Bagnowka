@@ -1,0 +1,60 @@
+{
+ "id": "EL-PANEL-10",
+ "nazwa": "Panel dotykowy PoE 10″",
+ "kat": "teletechnika",
+ "producent": "—",
+ "model": "nie wybrany",
+ "wym": [
+  260,
+  25,
+  175
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "rev2 PN3/PN4/HA1"
+ ],
+ "ifc": [
+  "IfcController",
+  "PROGRAMMABLE"
+ ],
+ "mont": "puszka",
+ "uzyt": [
+  [
+   -300,
+   -700,
+   -200,
+   300,
+   0,
+   300
+  ]
+ ],
+ "serw": [
+  [
+   -150,
+   -600,
+   -120,
+   150,
+   0,
+   120
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "Cat.6 PoE"
+  },
+  {
+   "typ": "230V rezerwa"
+  }
+ ],
+ "gabaryt_bryly": [
+  260.0,
+  25.0,
+  175.0
+ ],
+ "trojkaty": 600,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

@@ -1,0 +1,32 @@
+﻿Ankieta;Obrazy (word/media);Treść;Ocena;Wniosek
+A2;image1, image14, image5;Umywalki WC 1.08: podblatowa / meblowa / zintegrowana;TAK;WC: prostokątna podblatowa lub zintegrowana
+A2;image9, image17, image19, image4;Umywalki: nablatowa, wpuszczana, wisząca, wolnostojąca;NIE;wykluczone we wszystkich łazienkach
+A2;image6, image7, image23, image15;Kształty: okrągła, owalna, zaoblona, asymetryczna (WC);NIE;WC: tylko prostokątna (1.05/2.03 dopuszczają owalną/zaobloną)
+A2;image10;Kształt prostokątny;TAK;
+A2;image16, image25;Armatura: stal szczotkowana, grafit szczotkowany;TAK (x);"pozostałe wykończenia bez oceny; chrom/czarny wykluczone tekstem A3"
+A2;image32, image30;Osprzęt: ramki wielokrotne jasne, Simon 55;TAK;Simon 55 Line, jasnoszary mat / kaszmir
+A2;image31, image27, image34;Osprzęt: retro porcelana, kolorowe ramki;NIE;
+A2;image38, image45;Listwy: prosta biała, cokół licowany z płytką;TAK;"Vox Espumo; koszt listew ukrytych w E3"
+A2;image40, image50, image41;Listwy: profilowana, aluminiowa ciemna, wysoka MDF;NIE;
+A2;image47, image46;Karnisze: gotowa listwa maskująca z LED, szczelina w suficie;TAK;maskownica systemowa (nie GK) przy szynie
+A2;image55, image35, image51;Karnisze: sztukateria, szyna natynkowa, karnisz drążkowy;NIE;
+A2;image42, image53, image54, image28;Drzwi: ramiakowe gładkie, gładkie, fornir, ukryte;TAK;wys. 200 cm
+A2;image52, image49;Drzwi: kasetonowe ramiakowe, frezowane;NIE;wyjątek: garderoba 1.06 kasetowe [M]
+A2;image18, image21;Drzwi stalowe/szklane;TAK tylko wiatrołap;
+A2;image26, image20, image48, image24;Uchwyty: krawędziowe, podcięcie, montowane, tip-on (górne);TAK;krawędziowe rysują się (czarne) — w E3 jasny profil
+A2;image22, image29, image33;Uchwyty: frezowane, zintegrowane, listwa korytkowa;NIE;
+A3;image93, image100, image96, image98, image63;Drewno: dąb naturalny jasny, spokojne usłojenie;V (TAK);dopasowanie do okien Woodec Turner Oak
+A3;image66–71, image75, image16, image21;Drewno: ciemne, szare, rustykalne, orzech;bez V;wykluczone kierunkowo
+A3;image5, image9 (grupy 1-6-5, 8-7-9);Kamień/konglomerat: jasny, ciepły, bez wyraźnych żył;V (TAK);Technistone Noble Ivory White / Emperador Beige
+A3;image1, image15, image48, image40 i in.;Kamień: wyraźne żyły, ciemny, kolorowy;bez V;
+A3;image26, image46;Metal: czarny, stal szczotkowana;„x” (K17);"stal — armatura; czarny — akcenty"
+A3;image78–97;Palety kolorów ścian;brak oceny;ściany jednolicie ciepła biel ≈ NCS S 1502-Y50R
+A3;image62, image74, image27, image34, image36, image43;"Łazienka rodziców: umywalka zintegrowana, dąb + jasne płytki, szafka lustrzana z LED; nisza z boku";inspiracja;image36: szafka stojąca i bateria podtynkowa — NIE
+A3;image2;Szkic podziału szafek kuchni (inwestor);wytyczna;"60|40|60|80 zlew|60 zmyw.|60 indukcja|60; płn.: lodówka 80, cargo 30, drzwi ukryte do spiżarni; półwysep 3 × 80 szuflady"
+A3;image49, image45, image64;Kącik kawowy z LED w rogu kuchni;inspiracja;K20
+A3;image72;Drobne płytki nad blatem (dużo fug);NIE;nad blatem duży format / konglomerat
+A3;image42, image14, image59, image3, image13, image58, image55;"Kuchnia: dąb + kremowe fronty; obecna kuchnia inwestorów";inspiracja;image59: zaokrąglona wyspa — NIE
+A3;image95, image65, image80, image11;WC: obecne WC, płytki Soloss Power Pearl (wycofane), tapeta z LED;inspiracja;szukać zamiennika płytek ciepło-beżowych
+A3;image76, image56, image77, image47;"Salon: jasne beże, zasłony; tapeta winylowa strukturalna (zmywalna)";inspiracja;tapety białe/jasnobeżowe, struktura lnu
+A3;image57 / image10;Ściana TV: płyta prostokątna za TV (średnio) / płyta z LED góra-dół (lepiej);porównanie;K26
+A3;image73, image52;Łazienka piętra pod skosem — tonacja jak parter;inspiracja;wanna wolnostojąca z image52 — NIE

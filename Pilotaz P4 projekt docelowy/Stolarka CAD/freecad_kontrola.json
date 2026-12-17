@@ -1,0 +1,324 @@
+{
+ "freecad": "1.1.4",
+ "ciagi": [
+  {
+   "ciag": "KA",
+   "plyt": 63,
+   "objetosc_dm3": 259.254,
+   "step_bryl": 63,
+   "step_objetosc_dm3": 259.254,
+   "przenikanie": [],
+   "obrobka": [
+    [
+     "KA-1",
+     "bok L",
+     "plecy HDF",
+     "nut 8 × 9"
+    ],
+    [
+     "KA-1",
+     "bok P",
+     "plecy HDF",
+     "nut 8 × 9"
+    ],
+    [
+     "KA-1",
+     "dno",
+     "plecy HDF",
+     "nut 8 × 9"
+    ],
+    [
+     "KA-2",
+     "bok L",
+     "plecy HDF",
+     "nut 8 × 9"
+    ],
+    [
+     "KA-2",
+     "bok P",
+     "plecy HDF",
+     "nut 8 × 9"
+    ],
+    [
+     "KA-2",
+     "dno",
+     "plecy HDF",
+     "nut 8 × 9"
+    ],
+    [
+     "KA-3",
+     "bok L",
+     "plecy HDF",
+     "nut 8 × 9"
+    ],
+    [
+     "KA-3",
+     "bok P",
+     "plecy HDF",
+     "nut 8 × 9"
+    ],
+    [
+     "KA-3",
+     "dno",
+     "plecy HDF",
+     "nut 8 × 9"
+    ]
+   ]
+  },
+  {
+   "ciag": "KD",
+   "plyt": 17,
+   "objetosc_dm3": 45.6,
+   "step_bryl": 17,
+   "step_objetosc_dm3": 45.6,
+   "przenikanie": [],
+   "obrobka": [
+    [
+     "KD-1",
+     "bok L",
+     "plecy HDF",
+     "nut 8 × 9"
+    ],
+    [
+     "KD-1",
+     "bok P",
+     "plecy HDF",
+     "nut 8 × 9"
+    ],
+    [
+     "KD-1",
+     "dno",
+     "plecy HDF",
+     "nut 8 × 9"
+    ]
+   ]
+  },
+  {
+   "ciag": "KK",
+   "plyt": 23,
+   "objetosc_dm3": 100.555,
+   "step_bryl": 23,
+   "step_objetosc_dm3": 100.555,
+   "przenikanie": [],
+   "obrobka": [
+    [
+     "KK-1",
+     "bok L",
+     "plecy HDF",
+     "nut 8 × 9"
+    ],
+    [
+     "KK-1",
+     "bok P",
+     "plecy HDF",
+     "nut 8 × 9"
+    ],
+    [
+     "KK-2",
+     "bok L",
+     "plecy HDF",
+     "nut 8 × 9"
+    ],
+    [
+     "KK-2",
+     "bok P",
+     "plecy HDF",
+     "nut 8 × 9"
+    ]
+   ]
+  },
+  {
+   "ciag": "KB",
+   "plyt": 49,
+   "objetosc_dm3": 468.524,
+   "step_bryl": 49,
+   "step_objetosc_dm3": 468.524,
+   "przenikanie": [],
+   "obrobka": [
+    [
+     "KB-4",
+     "bok L (widoczny)",
+     "plecy HDF",
+     "nut 8 × 9"
+    ],
+    [
+     "KB-4",
+     "bok P",
+     "plecy HDF",
+     "nut 8 × 9"
+    ]
+   ]
+  },
+  {
+   "ciag": "ZS",
+   "plyt": 49,
+   "objetosc_dm3": 256.358,
+   "step_bryl": 49,
+   "step_objetosc_dm3": 256.358,
+   "przenikanie": [],
+   "obrobka": [
+    [
+     "ZS-0",
+     "panel stały (osprzęt)",
+     "front — dno frezu",
+     "frez 20 × 11 w jednej płycie"
+    ],
+    [
+     "ZS-0",
+     "front — część nad frezem",
+     "front — dno frezu",
+     "frez 20 × 11 w jednej płycie"
+    ],
+    [
+     "ZS-3",
+     "front — dno frezu",
+     "front",
+     "frez 20 × 11 w jednej płycie"
+    ],
+    [
+     "ZS-1",
+     "front",
+     "front — dno frezu",
+     "frez 20 × 11 w jednej płycie"
+    ],
+    [
+     "ZS-1",
+     "front — część nad frezem",
+     "front — dno frezu",
+     "frez 20 × 11 w jednej płycie"
+    ],
+    [
+     "ZS-4",
+     "front",
+     "front — dno frezu",
+     "frez 20 × 11 w jednej płycie"
+    ],
+    [
+     "ZS-4",
+     "front — część nad frezem",
+     "front — dno frezu",
+     "frez 20 × 11 w jednej płycie"
+    ]
+   ]
+  },
+  {
+   "ciag": "KC",
+   "plyt": 50,
+   "objetosc_dm3": 259.529,
+   "step_bryl": 50,
+   "step_objetosc_dm3": 259.529,
+   "przenikanie": [],
+   "obrobka": [
+    [
+     "KC-1",
+     "bok L",
+     "plecy HDF",
+     "nut 8 × 9"
+    ],
+    [
+     "KC-1",
+     "bok P",
+     "plecy HDF",
+     "nut 8 × 9"
+    ],
+    [
+     "KC-1",
+     "dno",
+     "plecy HDF",
+     "nut 8 × 9"
+    ],
+    [
+     "KC-2",
+     "bok L",
+     "plecy HDF",
+     "nut 8 × 9"
+    ],
+    [
+     "KC-2",
+     "bok P",
+     "plecy HDF",
+     "nut 8 × 9"
+    ],
+    [
+     "KC-2",
+     "dno",
+     "plecy HDF",
+     "nut 8 × 9"
+    ],
+    [
+     "KC-3",
+     "bok L",
+     "plecy HDF",
+     "nut 8 × 9"
+    ],
+    [
+     "KC-3",
+     "bok P",
+     "plecy HDF",
+     "nut 8 × 9"
+    ],
+    [
+     "KC-3",
+     "dno",
+     "plecy HDF",
+     "nut 8 × 9"
+    ]
+   ]
+  },
+  {
+   "ciag": "KS",
+   "plyt": 18,
+   "objetosc_dm3": 34.557,
+   "step_bryl": 18,
+   "step_objetosc_dm3": 34.557,
+   "przenikanie": [],
+   "obrobka": [
+    [
+     "KS-1",
+     "bok L",
+     "plecy HDF",
+     "nut 8 × 9"
+    ],
+    [
+     "KS-1",
+     "bok P",
+     "plecy HDF",
+     "nut 8 × 9"
+    ],
+    [
+     "KS-1",
+     "dno",
+     "plecy HDF",
+     "nut 8 × 9"
+    ]
+   ]
+  },
+  {
+   "ciag": "PW",
+   "plyt": 27,
+   "objetosc_dm3": 189.334,
+   "step_bryl": 27,
+   "step_objetosc_dm3": 189.334,
+   "przenikanie": [],
+   "obrobka": []
+  },
+  {
+   "ciag": "PN",
+   "plyt": 8,
+   "objetosc_dm3": 64.861,
+   "step_bryl": 8,
+   "step_objetosc_dm3": 64.861,
+   "przenikanie": [],
+   "obrobka": []
+  },
+  {
+   "ciag": "PE",
+   "plyt": 4,
+   "objetosc_dm3": 29.08,
+   "step_bryl": 4,
+   "step_objetosc_dm3": 29.08,
+   "przenikanie": [],
+   "obrobka": []
+  }
+ ]
+}

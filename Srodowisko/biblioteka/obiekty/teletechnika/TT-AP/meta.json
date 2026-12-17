@@ -1,0 +1,57 @@
+{
+ "id": "TT-AP",
+ "nazwa": "Punkt dostępowy Wi-Fi PoE",
+ "kat": "teletechnika",
+ "producent": "Ubiquiti",
+ "model": "U7 (wg rev2)",
+ "wym": [
+  206,
+  206,
+  46
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "rev2 AP01 — gabaryt klasy U7 Pro, do potwierdzenia z kartą"
+ ],
+ "ifc": [
+  "IfcCommunicationsAppliance",
+  "NETWORKAPPLIANCE"
+ ],
+ "mont": "sufit",
+ "uzyt": [
+  [
+   -500,
+   -500,
+   -300,
+   500,
+   500,
+   -40
+  ]
+ ],
+ "serw": [
+  [
+   -200,
+   -200,
+   -300,
+   200,
+   200,
+   0
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "Cat.6 PoE+"
+  }
+ ],
+ "gabaryt_bryly": [
+  206.0,
+  206.0,
+  46.0
+ ],
+ "trojkaty": 320,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "id": "DEK-ZAPASY",
+ "nazwa": "Zapasy na półce spiżarni",
+ "zmienny": true,
+ "kat": "dekoracje",
+ "producent": "—",
+ "model": "aranżacja",
+ "wym": [
+  540,
+  300,
+  260
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "aranżacja"
+ ],
+ "ifc": [
+  "IfcFurniture",
+  "USERDEFINED"
+ ],
+ "mont": "scienny",
+ "uzyt": [
+  [
+   -270,
+   -500,
+   0,
+   270,
+   0,
+   360
+  ]
+ ],
+ "serw": [
+  [
+   -270,
+   -500,
+   0,
+   270,
+   0,
+   360
+  ]
+ ],
+ "gabaryt_bryly": [
+  439.0,
+  194.2,
+  175.0
+ ],
+ "trojkaty": 5760,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

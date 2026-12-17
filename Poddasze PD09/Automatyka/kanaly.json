@@ -1,0 +1,434 @@
+[
+ [
+  "IO1.DO01",
+  "K6",
+  "SW → dm1_1",
+  "light.rp1_dm1_1",
+  "stan po restarcie WYŁ",
+  "rp1-io1.yaml"
+ ],
+ [
+  "IO1.DO02",
+  "KN1",
+  "DO",
+  "switch.rp1_io1_r1_02",
+  "stan po restarcie WYŁ",
+  "rp1-io1.yaml"
+ ],
+ [
+  "IO1.DO03",
+  "KN2",
+  "DO",
+  "switch.rp1_io1_r1_03",
+  "stan po restarcie WYŁ",
+  "rp1-io1.yaml"
+ ],
+ [
+  "IO1.DO04",
+  "P02.1",
+  "SW → dm1_2",
+  "light.rp1_dm1_2",
+  "stan po restarcie WYŁ",
+  "rp1-io1.yaml"
+ ],
+ [
+  "IO1.DO05",
+  "LN03",
+  "DO",
+  "switch.rp1_io1_r1_05",
+  "stan po restarcie WYŁ",
+  "rp1-io1.yaml"
+ ],
+ [
+  "IO1.DO06",
+  "ŁP-main",
+  "SW → dm3_1",
+  "light.rp1_dm3_1",
+  "stan po restarcie WYŁ",
+  "rp1-io1.yaml"
+ ],
+ [
+  "IO1.DO07",
+  "ŁP2.03.04",
+  "DO",
+  "switch.rp1_io1_r1_07",
+  "stan po restarcie WYŁ",
+  "rp1-io1.yaml"
+ ],
+ [
+  "IO1.DO08",
+  "ŁP2.03.06",
+  "DO",
+  "switch.rp1_io1_r1_08",
+  "stan po restarcie WYŁ",
+  "rp1-io1.yaml"
+ ],
+ [
+  "IO1.DO09",
+  "Sa1",
+  "DO",
+  "switch.rp1_io1_r1_09",
+  "stan po restarcie WYŁ",
+  "rp1-io1.yaml"
+ ],
+ [
+  "IO1.DO10",
+  "W13",
+  "DO",
+  "switch.rp1_io1_r1_10",
+  "stan po restarcie WYŁ",
+  "rp1-io1.yaml"
+ ],
+ [
+  "IO1.DI01",
+  "KL15.1",
+  "1",
+  "binary_sensor.rp1_io1_in01",
+  "DI • adres DO w obrębie modułu",
+  "rp1-io1.yaml"
+ ],
+ [
+  "IO1.DI02",
+  "KL15.2",
+  "2 3",
+  "binary_sensor.rp1_io1_in02",
+  "DI • adres DO w obrębie modułu",
+  "rp1-io1.yaml"
+ ],
+ [
+  "IO1.DI03",
+  "KL16.1",
+  "4",
+  "binary_sensor.rp1_io1_in03",
+  "DI • adres DO w obrębie modułu",
+  "rp1-io1.yaml"
+ ],
+ [
+  "IO1.DI04",
+  "KL17.1",
+  "4",
+  "binary_sensor.rp1_io1_in04",
+  "DI • adres DO w obrębie modułu",
+  "rp1-io1.yaml"
+ ],
+ [
+  "IO1.DI05",
+  "KL18.1",
+  "6",
+  "binary_sensor.rp1_io1_in05",
+  "DI • adres DO w obrębie modułu",
+  "rp1-io1.yaml"
+ ],
+ [
+  "IO1.DI06",
+  "KL18.2",
+  "lustro",
+  "binary_sensor.rp1_io1_in06",
+  "DI • adres DO w obrębie modułu",
+  "rp1-io1.yaml"
+ ],
+ [
+  "IO1.DI07",
+  "KL18.4",
+  "8",
+  "binary_sensor.rp1_io1_in07",
+  "DI • adres DO w obrębie modułu",
+  "rp1-io1.yaml"
+ ],
+ [
+  "IO1.DI08",
+  "MW7",
+  "dzien",
+  "binary_sensor.rp1_io1_in08",
+  "DI • adres DO w obrębie modułu",
+  "rp1-io1.yaml"
+ ],
+ [
+  "IO1.DI09",
+  "PNO03",
+  "5",
+  "binary_sensor.rp1_io1_in09",
+  "DI • adres DO w obrębie modułu",
+  "rp1-io1.yaml"
+ ],
+ [
+  "IO1.DI10",
+  "PIR06",
+  "2 3",
+  "binary_sensor.rp1_io1_in10",
+  "DI • adres DO w obrębie modułu",
+  "rp1-io1.yaml"
+ ],
+ [
+  "IO1.DI11",
+  "PIR07",
+  "2 3",
+  "binary_sensor.rp1_io1_in11",
+  "DI • adres DO w obrębie modułu",
+  "rp1-io1.yaml"
+ ],
+ [
+  "IO2.DO01",
+  "P3",
+  "SW → dm2_1",
+  "light.rp1_dm2_1",
+  "stan po restarcie WYŁ",
+  "rp1-io2.yaml"
+ ],
+ [
+  "IO2.DO02",
+  "LN04",
+  "DO",
+  "switch.rp1_io2_r2_02",
+  "stan po restarcie WYŁ",
+  "rp1-io2.yaml"
+ ],
+ [
+  "IO2.DO03",
+  "P5",
+  "SW → dm2_2",
+  "light.rp1_dm2_2",
+  "stan po restarcie WYŁ",
+  "rp1-io2.yaml"
+ ],
+ [
+  "IO2.DO04",
+  "LN05",
+  "DO",
+  "switch.rp1_io2_r2_04",
+  "stan po restarcie WYŁ",
+  "rp1-io2.yaml"
+ ],
+ [
+  "IO2.DO05",
+  "Si1",
+  "DO",
+  "switch.rp1_io2_r2_05",
+  "stan po restarcie WYŁ",
+  "rp1-io2.yaml"
+ ],
+ [
+  "IO2.DO06",
+  "PG2",
+  "DO",
+  "switch.rp1_io2_r2_06",
+  "stan po restarcie WYŁ",
+  "rp1-io2.yaml"
+ ],
+ [
+  "IO2.DO07",
+  "W18",
+  "DO",
+  "switch.rp1_io2_r2_07",
+  "stan po restarcie WYŁ",
+  "rp1-io2.yaml"
+ ],
+ [
+  "IO2.DO08",
+  "W14",
+  "DO",
+  "switch.rp1_io2_r2_08",
+  "stan po restarcie WYŁ",
+  "rp1-io2.yaml"
+ ],
+ [
+  "IO2.DI01",
+  "KL14",
+  "6",
+  "binary_sensor.rp1_io2_in01",
+  "DI • adres DO w obrębie modułu",
+  "rp1-io2.yaml"
+ ],
+ [
+  "IO2.DI02",
+  "KL19.1",
+  "1",
+  "binary_sensor.rp1_io2_in02",
+  "DI • adres DO w obrębie modułu",
+  "rp1-io2.yaml"
+ ],
+ [
+  "IO2.DI03",
+  "KL20.1",
+  "1",
+  "binary_sensor.rp1_io2_in03",
+  "DI • adres DO w obrębie modułu",
+  "rp1-io2.yaml"
+ ],
+ [
+  "IO2.DI04",
+  "KL21",
+  "3",
+  "binary_sensor.rp1_io2_in04",
+  "DI • adres DO w obrębie modułu",
+  "rp1-io2.yaml"
+ ],
+ [
+  "IO2.DI05",
+  "KL22",
+  "3",
+  "binary_sensor.rp1_io2_in05",
+  "DI • adres DO w obrębie modułu",
+  "rp1-io2.yaml"
+ ],
+ [
+  "IO2.DI06",
+  "KL23.1",
+  "5",
+  "binary_sensor.rp1_io2_in06",
+  "DI • adres DO w obrębie modułu",
+  "rp1-io2.yaml"
+ ],
+ [
+  "IO2.DI07",
+  "KL23.3",
+  "7",
+  "binary_sensor.rp1_io2_in07",
+  "DI • adres DO w obrębie modułu",
+  "rp1-io2.yaml"
+ ],
+ [
+  "IO2.DI08",
+  "CZ6",
+  "6",
+  "binary_sensor.rp1_io2_in08",
+  "DI • adres DO w obrębie modułu",
+  "rp1-io2.yaml"
+ ],
+ [
+  "IO2.DI09",
+  "PNO04",
+  "2",
+  "binary_sensor.rp1_io2_in09",
+  "DI • adres DO w obrębie modułu",
+  "rp1-io2.yaml"
+ ],
+ [
+  "IO2.DI10",
+  "PNO05",
+  "4",
+  "binary_sensor.rp1_io2_in10",
+  "DI • adres DO w obrębie modułu",
+  "rp1-io2.yaml"
+ ],
+ [
+  "IO2.DI11",
+  "W16",
+  "odczyt",
+  "binary_sensor.rp1_io2_in11",
+  "DI • adres DO w obrębie modułu",
+  "rp1-io2.yaml"
+ ],
+ [
+  "IO2.DI12",
+  "UPS-OK",
+  "odczyt",
+  "binary_sensor.rp1_io2_in12",
+  "DI • adres DO w obrębie modułu",
+  "rp1-io2.yaml"
+ ],
+ [
+  "IO2.DI13",
+  "ZRZUT-RP1",
+  "odczyt",
+  "binary_sensor.rp1_io2_in13",
+  "DI • adres DO w obrębie modułu",
+  "rp1-io2.yaml"
+ ],
+ [
+  "IO2.DI16",
+  "CZ-PD6",
+  "odczyt",
+  "binary_sensor.rp1_io2_in16",
+  "DI • adres DO w obrębie modułu",
+  "rp1-io2.yaml"
+ ],
+ [
+  "PWM1.CH1-2",
+  "ŁP2.03.05",
+  "PWM",
+  "light.rp1_pwm1_led1",
+  "24 V",
+  "rp1-pwm1.yaml"
+ ],
+ [
+  "PWM1.CH3",
+  "P2.02.2",
+  "PWM",
+  "light.rp1_pwm1_led3",
+  "24 V",
+  "rp1-pwm1.yaml"
+ ],
+ [
+  "PWM1.IN1",
+  "KL16.2",
+  "CH3",
+  "binary_sensor.rp1_pwm1_in1",
+  "przycisk / styk",
+  "rp1-pwm1.yaml"
+ ],
+ [
+  "PWM1.IN2",
+  "KL17.2",
+  "CH3",
+  "binary_sensor.rp1_pwm1_in2",
+  "przycisk / styk",
+  "rp1-pwm1.yaml"
+ ],
+ [
+  "PWM1.IN3",
+  "KL18.3",
+  "CH1",
+  "binary_sensor.rp1_pwm1_in3",
+  "przycisk / styk",
+  "rp1-pwm1.yaml"
+ ],
+ [
+  "PWM1.IN4",
+  "MW7",
+  "CH1",
+  "binary_sensor.rp1_pwm1_in4",
+  "przycisk / styk",
+  "rp1-pwm1.yaml"
+ ],
+ [
+  "PWM2.CH1",
+  "P2.04.2",
+  "PWM",
+  "light.rp1_pwm2_led1",
+  "24 V",
+  "rp1-pwm2.yaml"
+ ],
+ [
+  "PWM2.CH2",
+  "Si2",
+  "PWM",
+  "light.rp1_pwm2_led2",
+  "24 V",
+  "rp1-pwm2.yaml"
+ ],
+ [
+  "PWM2.IN1",
+  "KL19.2",
+  "CH1",
+  "binary_sensor.rp1_pwm2_in1",
+  "przycisk / styk",
+  "rp1-pwm2.yaml"
+ ],
+ [
+  "PWM2.IN2",
+  "KL20.2",
+  "CH1",
+  "binary_sensor.rp1_pwm2_in2",
+  "przycisk / styk",
+  "rp1-pwm2.yaml"
+ ],
+ [
+  "PWM2.IN3",
+  "KL23.2",
+  "CH2",
+  "binary_sensor.rp1_pwm2_in3",
+  "przycisk / styk",
+  "rp1-pwm2.yaml"
+ ]
+]

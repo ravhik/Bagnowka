@@ -1,0 +1,8 @@
+# Nakładka P — przyszłość: po zdjęciu drzwi, przegrody, półek i odcinka cokołu moduł ZS-4 staje się wnęką na legowisko. Nic więcej się nie zmienia.
+opis: "P — przyszłe miejsce psa"
+stan: {ZS-4: {pies: 1}}
+wyposazenie:
+  usun: [U-L0, U-L1, U-P0]
+  dodaj:
+    - {id: D-LEGOWISKO, typ: MEB-LEGOWISKO-100, pom: "1.10", xy: [8452, -9140], rot: 0, z: 12, nr: "19", w: [ZS], zrodlo: "P4 §8"}
+    - {id: D-MISKI, typ: MEB-MISKI-PIES, pom: "1.10", xy: [11520, -11420], rot: 270, nr: "20", zrodlo: "P4 §8: przy ścianie WC, 2,4 m od legowiska, poza przejściami"}

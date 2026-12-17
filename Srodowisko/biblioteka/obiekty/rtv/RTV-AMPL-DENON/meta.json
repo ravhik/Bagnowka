@@ -1,0 +1,72 @@
+{
+ "id": "RTV-AMPL-DENON",
+ "nazwa": "Amplituner stereo Denon DRA-900H",
+ "kat": "rtv",
+ "producent": "Denon",
+ "model": "DRA-900H",
+ "wym": [
+  434,
+  339,
+  151
+ ],
+ "wer": "producent",
+ "zrodlo": [
+  "https://www.denon.com/en/nl-nl/product/av-receivers/dra-900h/DRA900H.html (434 × 339 × 151 mm)"
+ ],
+ "ifc": [
+  "IfcAudioVisualAppliance",
+  "RECEIVER"
+ ],
+ "mont": "wolny",
+ "odst": {
+  "tyl": 60,
+  "bok": 50,
+  "gora": 50
+ },
+ "uzyt": [
+  [
+   -217,
+   -600,
+   0,
+   217,
+   -170,
+   151
+  ]
+ ],
+ "serw": [
+  [
+   -267,
+   -230,
+   0,
+   267,
+   230,
+   201
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "230V"
+  },
+  {
+   "typ": "LAN"
+  },
+  {
+   "typ": "HDMI"
+  },
+  {
+   "typ": "głośniki 2 × 2"
+  }
+ ],
+ "uwagi": "Odstępy przyjęte (DTR bez wartości liczbowych w dostępnych źródłach) — wtyki z tyłu ok. 60 mm.",
+ "gabaryt_bryly": [
+  434.0,
+  339.0,
+  151.0
+ ],
+ "trojkaty": 1988,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

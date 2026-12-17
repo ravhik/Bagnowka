@@ -1,0 +1,52 @@
+{
+ "id": "DEK-KUBKI",
+ "nazwa": "Filiżanki na tacy",
+ "kat": "dekoracje",
+ "producent": "—",
+ "model": "aranżacja",
+ "wym": [
+  230,
+  150,
+  95
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "aranżacja"
+ ],
+ "ifc": [
+  "IfcFurniture",
+  "USERDEFINED"
+ ],
+ "mont": "wolny",
+ "uzyt": [
+  [
+   -115,
+   -200,
+   0,
+   115,
+   75,
+   200
+  ]
+ ],
+ "serw": [
+  [
+   -115,
+   -200,
+   0,
+   115,
+   75,
+   200
+  ]
+ ],
+ "gabaryt_bryly": [
+  230.0,
+  150.0,
+  95.0
+ ],
+ "trojkaty": 2672,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

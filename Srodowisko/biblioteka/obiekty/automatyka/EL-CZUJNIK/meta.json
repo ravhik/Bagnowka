@@ -1,0 +1,60 @@
+{
+ "id": "EL-CZUJNIK",
+ "nazwa": "Czujnik T / RH / CO₂ w puszce Ø60",
+ "kat": "automatyka",
+ "producent": "—",
+ "model": "nie wybrany",
+ "wym": [
+  90,
+  15,
+  90
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "rev2 TSxx / THxx"
+ ],
+ "ifc": [
+  "IfcSensor",
+  "TEMPERATURESENSOR"
+ ],
+ "mont": "puszka",
+ "odst": {
+  "zrodlo_ciepla": 500
+ },
+ "uzyt": [
+  [
+   -250,
+   -300,
+   -250,
+   250,
+   -12,
+   250
+  ]
+ ],
+ "serw": [
+  [
+   -100,
+   -600,
+   -100,
+   100,
+   0,
+   100
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "24 V / Modbus"
+  }
+ ],
+ "gabaryt_bryly": [
+  90.0,
+  15.0,
+  90.0
+ ],
+ "trojkaty": 1248,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

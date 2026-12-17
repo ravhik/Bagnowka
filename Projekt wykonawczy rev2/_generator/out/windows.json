@@ -1,0 +1,672 @@
+{
+ "E02": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E02.dxf",
+  "print": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E02_print.dxf",
+  "pages": [
+   [
+    [
+     -2250.0,
+     -19100.0
+    ],
+    [
+     27450.0,
+     1900.0
+    ]
+   ],
+   [
+    [
+     29450.0,
+     -19100.0
+    ],
+    [
+     59150.0,
+     1900.0
+    ]
+   ]
+  ],
+  "paper": "A2",
+  "scale": 50
+ },
+ "E03": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E03.dxf",
+  "print": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E03_print.dxf",
+  "pages": [
+   [
+    [
+     -2050.0,
+     -19100.0
+    ],
+    [
+     27650.0,
+     1900.0
+    ]
+   ],
+   [
+    [
+     29650.0,
+     -19100.0
+    ],
+    [
+     59350.0,
+     1900.0
+    ]
+   ]
+  ],
+  "paper": "A2",
+  "scale": 50
+ },
+ "E04": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E04.dxf",
+  "print": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E04_print.dxf",
+  "pages": [
+   [
+    [
+     -2250.0,
+     -19100.0
+    ],
+    [
+     27450.0,
+     1900.0
+    ]
+   ],
+   [
+    [
+     29450.0,
+     -19100.0
+    ],
+    [
+     59150.0,
+     1900.0
+    ]
+   ]
+  ],
+  "paper": "A2",
+  "scale": 50
+ },
+ "E05": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E05.dxf",
+  "print": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E05_print.dxf",
+  "pages": [
+   [
+    [
+     -2050.0,
+     -19100.0
+    ],
+    [
+     27650.0,
+     1900.0
+    ]
+   ],
+   [
+    [
+     29650.0,
+     -19100.0
+    ],
+    [
+     59350.0,
+     1900.0
+    ]
+   ]
+  ],
+  "paper": "A2",
+  "scale": 50
+ },
+ "E06": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E06.dxf",
+  "print": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E06_print.dxf",
+  "pages": [
+   [
+    [
+     -2250.0,
+     -19100.0
+    ],
+    [
+     27450.0,
+     1900.0
+    ]
+   ],
+   [
+    [
+     29450.0,
+     -19100.0
+    ],
+    [
+     59150.0,
+     1900.0
+    ]
+   ]
+  ],
+  "paper": "A2",
+  "scale": 50
+ },
+ "E07": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E07.dxf",
+  "print": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E07_print.dxf",
+  "pages": [
+   [
+    [
+     -2050.0,
+     -19100.0
+    ],
+    [
+     27650.0,
+     1900.0
+    ]
+   ],
+   [
+    [
+     29650.0,
+     -19100.0
+    ],
+    [
+     59350.0,
+     1900.0
+    ]
+   ]
+  ],
+  "paper": "A2",
+  "scale": 50
+ },
+ "E10.1": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E10.1.dxf",
+  "window": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    420.0,
+    297.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 1
+ },
+ "E10.2": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E10.2.dxf",
+  "window": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    420.0,
+    297.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 1
+ },
+ "E10.3": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E10.3.dxf",
+  "window": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    420.0,
+    297.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 1
+ },
+ "E10.4": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E10.4.dxf",
+  "window": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    420.0,
+    297.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 1
+ },
+ "E11.1": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E11.1.dxf",
+  "window": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    420.0,
+    297.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 1
+ },
+ "E11.2": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E11.2.dxf",
+  "window": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    420.0,
+    297.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 1
+ },
+ "E11.3": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E11.3.dxf",
+  "window": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    420.0,
+    297.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 1
+ },
+ "E11.4": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E11.4.dxf",
+  "window": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    420.0,
+    297.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 1
+ },
+ "E12.1": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.1.dxf",
+  "window": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    420.0,
+    297.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 1
+ },
+ "E12.2": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.2.dxf",
+  "window": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    420.0,
+    297.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 1
+ },
+ "E12.3": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.3.dxf",
+  "window": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    420.0,
+    297.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 1
+ },
+ "E12.4": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.4.dxf",
+  "window": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    420.0,
+    297.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 1
+ },
+ "E12.5": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.5.dxf",
+  "window": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    420.0,
+    297.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 1
+ },
+ "E12.6": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.6.dxf",
+  "window": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    420.0,
+    297.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 1
+ },
+ "E12.7": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.7.dxf",
+  "window": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    420.0,
+    297.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 1
+ },
+ "E12.8": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.8.dxf",
+  "window": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    420.0,
+    297.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 1
+ },
+ "E12.9": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.9.dxf",
+  "window": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    420.0,
+    297.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 1
+ },
+ "E12.10": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.10.dxf",
+  "window": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    420.0,
+    297.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 1
+ },
+ "E12.11": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.11.dxf",
+  "window": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    420.0,
+    297.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 1
+ },
+ "E14.4": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E14.4.dxf",
+  "window": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    420.0,
+    297.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 1
+ },
+ "E14.5": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E14.5.dxf",
+  "window": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    420.0,
+    297.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 1
+ },
+ "E15.1": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E15.1.dxf",
+  "window": [
+   [
+    -1200.0,
+    -16040.0
+   ],
+   [
+    15620.0,
+    -4160.0
+   ]
+  ],
+  "paper": "A1",
+  "scale": 20
+ },
+ "E15.2": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E15.2.dxf",
+  "window": [
+   [
+    -1200.0,
+    -16040.0
+   ],
+   [
+    15620.0,
+    -4160.0
+   ]
+  ],
+  "paper": "A1",
+  "scale": 20
+ },
+ "E08": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E08.dxf",
+  "pages": [
+   [
+    [
+     -3400.0,
+     -31600.0
+    ],
+    [
+     56000.0,
+     10400.0
+    ]
+   ],
+   [
+    [
+     60000.0,
+     -31600.0
+    ],
+    [
+     119400.0,
+     10400.0
+    ]
+   ],
+   [
+    [
+     123400.0,
+     -31600.0
+    ],
+    [
+     182800.0,
+     10400.0
+    ]
+   ]
+  ],
+  "paper": "A2",
+  "scale": 100
+ },
+ "E01": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E01.dxf",
+  "window": [
+   [
+    -12000.0,
+    -32500.0
+   ],
+   [
+    77100.0,
+    30500.0
+   ]
+  ],
+  "paper": "A2",
+  "scale": 150
+ },
+ "E07.2": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E07.2.dxf",
+  "window": [
+   [
+    -2600.0,
+    -20200.0
+   ],
+   [
+    39400.0,
+    9500.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 100
+ },
+ "E13.1": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E13.1.dxf",
+  "window": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    420.0,
+    297.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 1
+ },
+ "E13.2": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E13.2.dxf",
+  "window": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    420.0,
+    297.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 1
+ },
+ "K00": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\K00.dxf",
+  "window": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    420.0,
+    297.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 1
+ },
+ "E14.1": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E14.1.dxf",
+  "window": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    420.0,
+    297.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 1
+ },
+ "E14.2": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E14.2.dxf",
+  "window": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    420.0,
+    297.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 1
+ },
+ "E14.3": {
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E14.3.dxf",
+  "window": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    420.0,
+    297.0
+   ]
+  ],
+  "paper": "A3",
+  "scale": 1
+ }
+}

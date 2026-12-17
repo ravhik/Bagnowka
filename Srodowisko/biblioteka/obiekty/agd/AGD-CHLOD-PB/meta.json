@@ -1,0 +1,62 @@
+{
+ "id": "AGD-CHLOD-PB",
+ "nazwa": "Chłodziarka podblatowa 55 × 59 × 85",
+ "kat": "agd",
+ "producent": "—",
+ "model": "nie wybrany (klasa 85 × 55 × 58)",
+ "wym": [
+  550,
+  590,
+  850
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "typowy gabaryt wolnostojących chłodziarek podblatowych 85 × 55 × 58 cm"
+ ],
+ "ifc": [
+  "IfcElectricAppliance",
+  "REFRIGERATOR"
+ ],
+ "mont": "scienny",
+ "odst": {
+  "tyl": 20,
+  "bok": 10,
+  "gora": 30
+ },
+ "uzyt": [
+  [
+   -275,
+   -1290,
+   0,
+   275,
+   -590,
+   850
+  ]
+ ],
+ "serw": [
+  [
+   -285,
+   -1290,
+   0,
+   285,
+   0,
+   880
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "230V 10 A"
+  }
+ ],
+ "gabaryt_bryly": [
+  550.0,
+  590.0,
+  850.0
+ ],
+ "trojkaty": 1776,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

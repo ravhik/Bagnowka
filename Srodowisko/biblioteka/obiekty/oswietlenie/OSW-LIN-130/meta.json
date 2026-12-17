@@ -1,0 +1,63 @@
+{
+ "id": "OSW-LIN-130",
+ "nazwa": "Lampa wisząca liniowa 130 cm",
+ "kat": "oswietlenie",
+ "producent": "—",
+ "model": "nie wybrany",
+ "wym": [
+  1300,
+  60,
+  60
+ ],
+ "wer": "projekt",
+ "zrodlo": [
+  "P2, wariant W1"
+ ],
+ "ifc": [
+  "IfcLightFixture",
+  "USERDEFINED"
+ ],
+ "mont": "wolny",
+ "uzyt": [
+  [
+   -650,
+   -150,
+   -600,
+   650,
+   150,
+   0
+  ]
+ ],
+ "serw": [
+  [
+   -650,
+   -300,
+   -300,
+   650,
+   300,
+   60
+  ]
+ ],
+ "foto": {
+  "lm": 2100,
+  "kat": 90,
+  "cct": 3000,
+  "cri": 90
+ },
+ "przyl": [
+  {
+   "typ": "230V"
+  }
+ ],
+ "gabaryt_bryly": [
+  1300.0,
+  60.0,
+  60.0
+ ],
+ "trojkaty": 600,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "id": "EL-ROZDZ-RAUT",
+ "nazwa": "Rozdzielnica R-AUT 1100 × 1450 × 250, 2 pola × 24 mod.",
+ "kat": "rozdzielnice",
+ "producent": "—",
+ "model": "wg E14 rev2",
+ "wym": [
+  1100,
+  250,
+  1450
+ ],
+ "wer": "projekt",
+ "zrodlo": [
+  "PW rev2, arkusz E14; boards[R-AUT]"
+ ],
+ "ifc": [
+  "IfcElectricDistributionBoard",
+  "DISTRIBUTIONBOARD"
+ ],
+ "mont": "scienny",
+ "odst": {
+  "dno_od_posadzki": 400
+ },
+ "uzyt": [
+  [
+   -550,
+   -950,
+   0,
+   550,
+   -250,
+   1450
+  ]
+ ],
+ "serw": [
+  [
+   -550,
+   -1250,
+   -400,
+   550,
+   0,
+   1600
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "400V"
+  }
+ ],
+ "uwagi": "Przestrzeń obsługi przed rozdzielnicą ≥ 1,0 m (przyjęte z rev2).",
+ "gabaryt_bryly": [
+  1100.0,
+  250.0,
+  1450.0
+ ],
+ "trojkaty": 2940,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

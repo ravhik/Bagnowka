@@ -1,0 +1,3380 @@
+{
+ "dane": {
+  "rewizja": "PD09",
+  "data": "2026-12-16",
+  "meble": {
+   "H03": [
+    1,
+    "siedzisko",
+    2800,
+    -10060,
+    570,
+    1150,
+    430,
+    "E",
+    "Siedzisko z pełną zdejmowaną osłoną i rezerwą kanału",
+    3100
+   ],
+   "H07": [
+    1,
+    "oslona",
+    3135,
+    -8900,
+    235,
+    310,
+    450,
+    "E",
+    "Powrót przy SP12a",
+    490
+   ],
+   "H04": [
+    1,
+    "balustrada",
+    5722,
+    -9630,
+    4187,
+    50,
+    1100,
+    "S",
+    "Pionowa stal i pochwyt dębowy",
+    5400
+   ],
+   "H05": [
+    1,
+    "zamkniecie",
+    9910,
+    -9578,
+    50,
+    1000,
+    1100,
+    "W",
+    "Powrót balustrady od holu",
+    1500
+   ],
+   "D01": [
+    2,
+    "sen",
+    5500,
+    -6180,
+    2090,
+    1480,
+    920,
+    "E",
+    "TARVA 202.499.43 • materac 140 × 200 i stelaż",
+    1850
+   ],
+   "D02": [
+    2,
+    "szafa",
+    5360,
+    -8295,
+    2200,
+    620,
+    2370,
+    "N",
+    "Garderoba i szuflady",
+    7400
+   ],
+   "D03": [
+    2,
+    "biurko",
+    2800,
+    -6800,
+    740,
+    1630,
+    740,
+    "E",
+    "Pracownia rysunku",
+    1850
+   ],
+   "D04": [
+    2,
+    "powrot",
+    3540,
+    -5170,
+    1630,
+    520,
+    740,
+    "S",
+    "Papier i pastele • 4 szuflady",
+    4200
+   ],
+   "D05": [
+    2,
+    "naroznik",
+    2800,
+    -5170,
+    740,
+    520,
+    740,
+    "S",
+    "Łącznik L pod skosem",
+    480
+   ],
+   "D07": [
+    2,
+    "noc",
+    7240,
+    -6560,
+    350,
+    360,
+    450,
+    "W",
+    "Szafka nocna",
+    490
+   ],
+   "D08": [
+    2,
+    "fotel",
+    3690,
+    -6370,
+    570,
+    570,
+    920,
+    "W",
+    "Fotel obrotowy",
+    850
+   ],
+   "D09": [
+    2,
+    "dywan",
+    4420,
+    -7300,
+    2300,
+    1280,
+    12,
+    "S",
+    "Tkanie • glina",
+    750
+   ],
+   "C01": [
+    4,
+    "sen",
+    12360,
+    -6180,
+    2090,
+    1480,
+    920,
+    "W",
+    "TARVA 202.499.43 • materac 140 × 200 i stelaż",
+    1850
+   ],
+   "C02": [
+    4,
+    "szafa",
+    13720,
+    -8740,
+    1680,
+    620,
+    2370,
+    "N",
+    "Wnęka • trzy pola",
+    5900
+   ],
+   "C03": [
+    4,
+    "biurko",
+    16720,
+    -6800,
+    740,
+    1700,
+    740,
+    "W",
+    "Pracownia konstrukcji",
+    1850
+   ],
+   "C04": [
+    4,
+    "powrot",
+    14900,
+    -5100,
+    1820,
+    450,
+    740,
+    "S",
+    "Płytkie szuflady modeli pod ciągłym skosem",
+    4850
+   ],
+   "C05": [
+    4,
+    "naroznik",
+    16720,
+    -5100,
+    740,
+    450,
+    740,
+    "S",
+    "Łącznik L pod skosem",
+    480
+   ],
+   "C07": [
+    4,
+    "noc",
+    12350,
+    -6560,
+    350,
+    360,
+    450,
+    "E",
+    "Szafka nocna",
+    490
+   ],
+   "C08": [
+    4,
+    "fotel",
+    16050,
+    -6400,
+    570,
+    570,
+    920,
+    "E",
+    "Fotel obrotowy",
+    850
+   ],
+   "C09": [
+    4,
+    "dywan",
+    13300,
+    -7650,
+    2400,
+    1600,
+    12,
+    "S",
+    "Tkanie • szałwia",
+    750
+   ],
+   "M01": [
+    5,
+    "sen",
+    13705,
+    -12630,
+    2090,
+    1480,
+    920,
+    "W",
+    "TARVA • dłuższy bok przy SP07 i zagłówek przy SP06",
+    1850
+   ],
+   "M02": [
+    5,
+    "szafa",
+    15640,
+    -8850,
+    1770,
+    620,
+    2320,
+    "S",
+    "Garderoba we wnęce",
+    6100
+   ],
+   "M04": [
+    5,
+    "biurko",
+    16740,
+    -11890,
+    720,
+    1670,
+    740,
+    "W",
+    "Prosty dębowy blat • szuflady przy południowym końcu",
+    null
+   ],
+   "M06": [
+    5,
+    "gk",
+    16710,
+    -12682,
+    765,
+    477,
+    0,
+    "N",
+    "Lico narożne • przesunięcie tylko po akceptacji WK",
+    null
+   ],
+   "M08": [
+    5,
+    "fotel",
+    16060,
+    -11070,
+    570,
+    570,
+    920,
+    "E",
+    "Fotel obrotowy",
+    850
+   ],
+   "M09": [
+    5,
+    "dywan",
+    13990,
+    -11065,
+    1970,
+    1290,
+    12,
+    "S",
+    "Tkanie • błękit",
+    490
+   ],
+   "A01": [
+    3,
+    "sauna",
+    7860,
+    -8250,
+    2100,
+    1300,
+    2140,
+    "N",
+    "Sauna olchowa z wentylowaną opaską",
+    26000
+   ],
+   "A02": [
+    3,
+    "stelaz",
+    8700,
+    -4819,
+    820,
+    200,
+    880,
+    "S",
+    "Stelaż niski 820 • czoło serwisowe",
+    null
+   ],
+   "WC3": [
+    3,
+    "wc",
+    8925,
+    -5359,
+    370,
+    540,
+    420,
+    "S",
+    "WC pod O10a",
+    1500
+   ],
+   "W1": [
+    3,
+    "wanna",
+    9850,
+    -5990,
+    1700,
+    870,
+    600,
+    "S",
+    "B • RAVAK Freedom Wall II Tec • CC71C00000",
+    null
+   ],
+   "U3": [
+    3,
+    "umywalka",
+    7820,
+    -6900,
+    535,
+    2250,
+    870,
+    "E",
+    "Wisząca zabudowa od sauny do kolanka",
+    9200
+   ],
+   "A06": [
+    3,
+    "zrzut",
+    11675,
+    -7060,
+    470,
+    600,
+    2080,
+    "W",
+    "Słupek ręcznikowy z wrzutem od środka łazienki",
+    5400
+   ],
+   "A14": [
+    3,
+    "przegroda",
+    11650,
+    -7260,
+    500,
+    190,
+    2100,
+    "W",
+    "Wykończona gresem wnęka przy natrysku",
+    1400
+   ],
+   "N2": [
+    3,
+    "prysznic",
+    11140,
+    -8280,
+    1000,
+    1000,
+    2140,
+    "W",
+    "Szkło składane do środka",
+    7500
+   ],
+   "A09": [
+    3,
+    "lustro",
+    7816,
+    -6720,
+    35,
+    840,
+    830,
+    "E",
+    "Lustro zaokrąglone od 1050",
+    1700
+   ],
+   "A11": [
+    3,
+    "grzejnik",
+    12060,
+    -6340,
+    80,
+    500,
+    1200,
+    "W",
+    "W14 • grzejnik między wanną i zsypem",
+    1200
+   ],
+   "A12": [
+    3,
+    "polka",
+    9850,
+    -5120,
+    1700,
+    501,
+    600,
+    "S",
+    "Niska przedścianka techniczna równo z rantem",
+    null
+   ],
+   "T01": [
+    6,
+    "bieg",
+    12925,
+    -16700,
+    730,
+    1630,
+    1380,
+    "S",
+    "Domyos T520B • kierunek południe",
+    null
+   ],
+   "T03": [
+    6,
+    "hantle",
+    10160,
+    -15910,
+    450,
+    1540,
+    952,
+    "E",
+    "Hantle i kettle przy zachodnim skosie",
+    null
+   ],
+   "T06": [
+    6,
+    "pingpong",
+    9510,
+    -11570,
+    1520,
+    600,
+    1725,
+    "S",
+    "TTT 130.2 • złożony bez siatki",
+    null
+   ],
+   "T07": [
+    6,
+    "skrzynia",
+    9480,
+    -12220,
+    500,
+    600,
+    400,
+    "E",
+    "Skrzynia • pozycja spoczynkowa",
+    null
+   ],
+   "T08": [
+    6,
+    "grpark",
+    10670,
+    -16150,
+    130,
+    2000,
+    390,
+    "N",
+    "Corength 2 m Ø28 • pozycja spoczynkowa",
+    null
+   ],
+   "T12": [
+    6,
+    "b500",
+    11680,
+    -14790,
+    350,
+    1300,
+    500,
+    "N",
+    "Bench 500 składana • ławka ruchoma",
+    null
+   ],
+   "T14": [
+    6,
+    "regal",
+    10155,
+    -13800,
+    300,
+    1440,
+    740,
+    "E",
+    "Woda i ręczniki od strony stołu",
+    null
+   ],
+   "T15": [
+    6,
+    "ekran",
+    13200,
+    -17155,
+    980,
+    90,
+    1830,
+    "N",
+    "TV 43″ na uchwycie • na wschód od O9",
+    null
+   ],
+   "T16": [
+    6,
+    "lustro",
+    13700,
+    -12880,
+    1600,
+    38,
+    1950,
+    "S",
+    "Lustro 1600 × 1830 z osłoną na czas gry",
+    null
+   ],
+   "VAC": [
+    7,
+    "odkurzacz",
+    5380,
+    -11230,
+    260,
+    270,
+    1210,
+    "S",
+    "Stacja piętra • GN47",
+    1500
+   ],
+   "H09": [
+    1,
+    "oslona",
+    3135,
+    -10778,
+    235,
+    708,
+    450,
+    "E",
+    "Dąb gładki • zdejmowany panel i peperomia",
+    null
+   ],
+   "M07": [
+    5,
+    "noc",
+    13700,
+    -11130,
+    350,
+    380,
+    450,
+    "E",
+    "Przy zachodnim wezgłowiu",
+    null
+   ],
+   "A15": [
+    3,
+    "roslina",
+    11770,
+    -5660,
+    300,
+    300,
+    590,
+    "W",
+    "Kalatea kompaktowa • donica Ø220",
+    null
+   ],
+   "G03": [
+    7,
+    "otwarte",
+    4200,
+    -13000,
+    4650,
+    450,
+    735,
+    "N",
+    "6 pól • 18 poziomów • regulacja 32",
+    null
+   ],
+   "T05": [
+    6,
+    "futbol",
+    15470,
+    -16940,
+    1210,
+    950,
+    800,
+    "N",
+    "Garlando F-1 • drążki teleskopowe",
+    null
+   ],
+   "T17": [
+    6,
+    "gk",
+    13020,
+    -12842,
+    425,
+    1895,
+    0,
+    "N",
+    "Osłona pionu • niezależne podparcie W17 do uzgodnienia",
+    null
+   ],
+   "T20": [
+    6,
+    "talerze",
+    10165,
+    -17060,
+    450,
+    1020,
+    560,
+    "E",
+    "Talerze, maty i rollery pod skosem",
+    null
+   ],
+   "T04": [
+    6,
+    "gorilla",
+    11245,
+    -16735,
+    560,
+    1200,
+    1950,
+    "N",
+    "Gorilla Sports 2974 • wyciąg górny i dolny, siedzisko na północ",
+    null
+   ]
+  },
+  "strefy": {
+   "2": [
+    4900,
+    -7160,
+    6480,
+    -6240
+   ],
+   "4": [
+    13300,
+    -7230,
+    15300,
+    -6230
+   ],
+   "5": [
+    14100,
+    -10650,
+    15500,
+    -9700
+   ],
+   "7": [
+    7350,
+    -12100,
+    8590,
+    -11200
+   ],
+   "3": [
+    10000,
+    -7020,
+    11000,
+    -6020
+   ],
+   "1": [
+    5870,
+    -10750,
+    9860,
+    -9690
+   ],
+   "6": [
+    13500,
+    -15100,
+    15300,
+    -13050
+   ]
+  },
+  "zrodla": {
+   "orbitrek": "https://rent.decathlon.pl/l/5fb54461-e978-4879-80ba-0e2a25ac3531",
+   "futbol": "https://www.garlando.com/products/the-games/indoor-games/football-tables/f-1/",
+   "pingpong": "https://www.decathlon.pl/p/stol-do-tenisa-stolowego-ttt-130-2-indoor-kompaktowy-z-siatka/342265/c5m8750295",
+   "sen": "https://www.ikea.com/pl/pl/p/tarva-rama-lozka-sosna-20249943/",
+   "bieg": "https://www.decathlon.pl/p/bieznia-do-biegania-domyos-t520b-13-km-h/160872/m8529877",
+   "wanna": "https://www.ravak.pl/pl/p.wanna-freedom-wall-ii-tec-z-otworem-do-montazu-zestawu-przelewowo-napelniajacego/CC71C00000",
+   "sauna": "https://www.harvia.com/en/products/HSWE600400/the-wall-sw60e-60-kw-steel",
+   "wannaA": "https://tomsan.pl/polysan-krysta-wanna-prostokatna-180x70x39cm-bialy-72906-p-25084.html",
+   "gorilla": "https://www.gorillasports.pl/wyciag-atlas-treningowy-do-sciany,3,4590,2974",
+   "b500": "https://www.decathlon.pl/p/lawka-do-treningu-silowego-domyos-bench-500-skladana/367264/c1m8948872",
+   "grpark": "https://www.decathlon.pl/p/gryf-do-treningu-silowego-corength-2-m-28-mm/9291/m8289900"
+  },
+  "paleta": {
+   "granat": 294458,
+   "terakota": "a95937",
+   "mosiadz": "bc9360",
+   "mech": 477961,
+   "guma": "484d50",
+   "zielony": "466f65",
+   "antracyt": "22272b",
+   "tynk": "ece5dc",
+   "len": "ece6dc",
+   "kaszmir": "c9bdac",
+   "biel": "f6f5f2",
+   "grafit": 383939,
+   "metal": 555351,
+   "kamien": "d9cdbc",
+   "dab": "c59f77",
+   "olcha": "e9c597",
+   "parkiet": "c7af92",
+   "akcent1": "b19e80",
+   "akcent2": "b97662",
+   "akcent3": "d0bc9b",
+   "akcent4": 829382,
+   "akcent5": "758fa3",
+   "akcent6": 475053,
+   "akcent7": 898780,
+   "glina": "aa714c",
+   "ekran": "20303a",
+   "szyba": "e5eff3",
+   "szklo": "e0ecef",
+   "lustro": "e1e0db",
+   "swiatlo": "fff2dc",
+   "korek": "c99e7e"
+  },
+  "technika": {
+   "RP1": [
+    7350,
+    -11197,
+    3480,
+    8450,
+    -10947,
+    4780
+   ],
+   "CO03": [
+    9165,
+    -12420,
+    3580,
+    9275,
+    -11320,
+    4280
+   ],
+   "AHU": [
+    3200,
+    -11715,
+    3430,
+    3770,
+    -10990,
+    4280
+   ],
+   "SN": [
+    3460,
+    -12260,
+    3430,
+    3960,
+    -11860,
+    3730
+   ],
+   "SW": [
+    3450,
+    -12920,
+    3430,
+    3950,
+    -12520,
+    3730
+   ]
+  },
+  "kanaly": {
+   "OKAP": [
+    [
+     2910,
+     -12270,
+     3010
+    ],
+    [
+     2910,
+     -12270,
+     3700
+    ],
+    [
+     2910,
+     -10265,
+     3700
+    ],
+    [
+     2910,
+     -10265,
+     7500
+    ]
+   ],
+   "WYRZ": [
+    [
+     3380,
+     -11120,
+     4300
+    ],
+    [
+     2950,
+     -11120,
+     4450
+    ],
+    [
+     2950,
+     -10640,
+     4450
+    ],
+    [
+     2950,
+     -10640,
+     7550
+    ]
+   ],
+   "CZERP": [
+    [
+     2300,
+     -12000,
+     4150
+    ],
+    [
+     3110,
+     -12000,
+     4150
+    ],
+    [
+     3200,
+     -11420,
+     4150
+    ]
+   ]
+  },
+  "szyny": {
+   "P02.1": [
+    2,
+    3870,
+    6870,
+    -7050,
+    4050,
+    6700,
+    5400
+   ],
+   "P3": [
+    4,
+    13200,
+    16200,
+    -7090,
+    13410,
+    15950,
+    14650
+   ],
+   "P5": [
+    5,
+    13900,
+    16400,
+    -9700,
+    14100,
+    16100,
+    15100
+   ]
+  },
+  "wysuw": {
+   "D04": 420,
+   "C04": 350,
+   "A06": 600
+  },
+  "osie": {
+   "K6a": [
+    4000,
+    -9800
+   ],
+   "K6b": [
+    5800,
+    -9800
+   ],
+   "K6c": [
+    7600,
+    -9800
+   ],
+   "K6d": [
+    9400,
+    -9800
+   ],
+   "K6e": [
+    11200,
+    -9800
+   ],
+   "K6f": [
+    13000,
+    -9800
+   ],
+   "GN88": [
+    3830,
+    -10797,
+    770
+   ],
+   "GN35": [
+    10000,
+    -10797,
+    150
+   ],
+   "GN42": [
+    13655,
+    -11000,
+    895
+   ],
+   "GN69": [
+    17475,
+    -11610,
+    920
+   ],
+   "GN38": [
+    7815,
+    -6820,
+    975
+   ],
+   "W13": [
+    7815,
+    -6300,
+    1450
+   ],
+   "W14": [
+    12165,
+    -6090,
+    440
+   ],
+   "ŁP2.03.04": [
+    7846,
+    -6300,
+    1465
+   ],
+   "ŁP2.03.05": [
+    8090,
+    -6300,
+    298
+   ],
+   "ŁP2.03.06": [
+    11730,
+    -6760,
+    1304
+   ],
+   "ŁP2.03.07": [
+    10610,
+    -5028,
+    987
+   ],
+   "ŁP2.03.03": [
+    10560,
+    -7060
+   ],
+   "ŁP2.03.02": [
+    11600,
+    -7030
+   ],
+   "ŁP2.03.01": [
+    10560,
+    -7690
+   ],
+   "ŁP2.03.08": [
+    11640,
+    -7690
+   ],
+   "MW7": [
+    10075,
+    -7240
+   ],
+   "AU06": [
+    10155,
+    -7980
+   ],
+   "AU07": [
+    8460,
+    -7600,
+    2020
+   ],
+   "PG2a": [
+    5210,
+    -11420
+   ],
+   "PG2b": [
+    6670,
+    -11420
+   ],
+   "PG2c": [
+    8080,
+    -11650
+   ],
+   "Si1a": [
+    12710,
+    -11920,
+    2650
+   ],
+   "Si1b": [
+    14050,
+    -15000,
+    2650
+   ],
+   "Si1c": [
+    12850,
+    -15500,
+    2650
+   ],
+   "Si2a": [
+    10410,
+    -13760,
+    98
+   ],
+   "Si2b": [
+    10570,
+    -15490,
+    122
+   ],
+   "Si2c": [
+    10410,
+    -12930,
+    98
+   ],
+   "AU08": [
+    13160,
+    -15800
+   ],
+   "AU09": [
+    13740,
+    -15800
+   ],
+   "GN43": [
+    13900,
+    -17155,
+    300
+   ],
+   "GN44": [
+    13350,
+    -17155,
+    1450
+   ],
+   "GN66": [
+    14440,
+    -17155,
+    300
+   ],
+   "LAN07": [
+    13530,
+    -17155,
+    1450
+   ],
+   "HD03": [
+    13950,
+    -17155,
+    1450
+   ],
+   "GN45": [
+    9425,
+    -11930,
+    300
+   ],
+   "TH04": [
+    11440,
+    -10947,
+    1500
+   ],
+   "TS16": [
+    11260,
+    -10947,
+    1500
+   ],
+   "W17": [
+    14085,
+    -12832,
+    2240
+   ],
+   "KT15": [
+    2670,
+    -7410,
+    2130
+   ],
+   "KT16": [
+    17610,
+    -7390,
+    2130
+   ],
+   "KT17": [
+    17610,
+    -9450,
+    2130
+   ],
+   "N9": [
+    12840,
+    -17200,
+    2070
+   ],
+   "GN65": [
+    4550,
+    -13035,
+    782
+   ],
+   "GN49": [
+    6870,
+    -10947,
+    850
+   ],
+   "W18": [
+    8850,
+    -10947,
+    1160
+   ],
+   "GN68": [
+    10125,
+    -16280,
+    800
+   ],
+   "GN67": [
+    10125,
+    -13760,
+    907
+   ],
+   "GN71": [
+    15200,
+    -8898,
+    300
+   ],
+   "CZ6": [
+    4650,
+    -11580
+   ],
+   "KL21": [
+    13655,
+    -11300,
+    745
+   ],
+   "TS14": [
+    13550,
+    -8068,
+    1500
+   ],
+   "PS24-RP1": [
+    7500,
+    -11010,
+    1050
+   ],
+   "UP-RP1": [
+    8300,
+    -11010,
+    1050
+   ],
+   "ZRZUT-RP1": [
+    7750,
+    -11010,
+    1100
+   ],
+   "CZ-PD6": [
+    12835,
+    -13150,
+    2650
+   ],
+   "P2.04.2": [
+    15700,
+    -5065,
+    93
+   ],
+   "P2.02.2": [
+    4330,
+    -5135,
+    93
+   ],
+   "HV02": [
+    3770,
+    -11170,
+    925
+   ],
+   "AP03": [
+    8680,
+    -9910
+   ],
+   "DET05": [
+    8140,
+    -9850
+   ]
+  },
+  "zsyp": {
+   "os": [
+    11920,
+    -6760
+   ],
+   "srednica": 300,
+   "kosz": [
+    11700,
+    -7050,
+    12300,
+    -6400
+   ],
+   "schowek": [
+    11700,
+    -6300,
+    12300,
+    -5700
+   ],
+   "odstep_wanna_min": 500
+  },
+  "gra": {
+   "tyl_biezni": [
+    12425.0,
+    -15070.0,
+    14155.0,
+    -13070.0
+   ],
+   "gryf_z_obsluga": [
+    11570,
+    -14300,
+    14770,
+    -13700
+   ]
+  },
+  "hol": {
+   "rezerwa": [
+    2850,
+    -10016,
+    50,
+    3280,
+    -8954,
+    212
+   ]
+  },
+  "umywalka": {
+   "moduly": [
+    1200,
+    470,
+    580
+   ],
+   "wysuw": 400
+  },
+  "pomin_okna": [
+   "O10c"
+  ],
+  "pomin_punkty": [
+   "OKD03",
+   "K7",
+   "P02.3a",
+   "P02.3b",
+   "P2.04.3a",
+   "P2.04.3b",
+   "P2.05.3a",
+   "P2.05.3b",
+   "ŁP2.03.07"
+  ],
+  "wariantA": {
+   "W1": [
+    3,
+    "wanna",
+    9750,
+    -6020,
+    1800,
+    700,
+    570,
+    "S",
+    "A • Polysan 72906",
+    null
+   ],
+   "A12": [
+    3,
+    "polka",
+    9750,
+    -5320,
+    1800,
+    701,
+    570,
+    "S",
+    "Pomost do wysokości rantu",
+    null
+   ]
+  },
+  "sufity_lokalne": {
+   "6": [
+    12645,
+    -17155,
+    14255,
+    -10947,
+    2650
+   ],
+   "7": [
+    5325,
+    -11270,
+    5675,
+    -10947,
+    1640
+   ]
+  },
+  "wentylacja": {
+   "N-2.02": [
+    4850,
+    -7610
+   ],
+   "N-2.04": [
+    15100,
+    -7610
+   ],
+   "N-2.05": [
+    15500,
+    -9130
+   ],
+   "N-2.06": [
+    13450,
+    -14830
+   ],
+   "W-2.03": [
+    11060,
+    -7410
+   ],
+   "W-2.07": [
+    5500,
+    -11110
+   ]
+  },
+  "szyny_sala": {
+   "Si1a": [
+    12710,
+    -12420,
+    -11420,
+    2
+   ],
+   "Si1b": [
+    14050,
+    -16500,
+    -13500,
+    6
+   ],
+   "Si1c": [
+    12850,
+    -16500,
+    -14500,
+    4
+   ]
+  },
+  "gra_T06": [
+   12080,
+   -15382.5,
+   14820,
+   -13857.5
+  ],
+  "slup": [
+   16840,
+   -12335
+  ],
+  "tryby": {
+   "Bieg": {
+    "T12": [
+     6,
+     "bpark",
+     15270,
+     -15910,
+     1400,
+     350,
+     190,
+     "E",
+     "Bench 500 składana • ławka ruchoma",
+     null
+    ]
+   },
+   "Gra": {
+    "T05": [
+     6,
+     "futbol",
+     13700,
+     -14625,
+     1210,
+     950,
+     800,
+     "N",
+     "Garlando F-1 • drążki teleskopowe",
+     null
+    ],
+    "T12": [
+     6,
+     "bpark",
+     15270,
+     -15910,
+     1400,
+     350,
+     190,
+     "E",
+     "Bench 500 składana • ławka ruchoma",
+     null
+    ]
+   },
+   "Tenis": {
+    "T01": [
+     6,
+     "foldrun",
+     12925,
+     -16700,
+     730,
+     980,
+     1460,
+     "S",
+     "Domyos T520B • kierunek południe",
+     null
+    ],
+    "T12": [
+     6,
+     "bpark",
+     15270,
+     -15910,
+     1400,
+     350,
+     190,
+     "E",
+     "Bench 500 składana • ławka ruchoma",
+     null
+    ],
+    "T06": [
+     6,
+     "tenis",
+     12080,
+     -15382.5,
+     2740,
+     1525,
+     915,
+     "E",
+     "TTT 130.2 • rozłożony",
+     null
+    ]
+   },
+   "Gryf": {
+    "T12": [
+     6,
+     "bpark",
+     15270,
+     -15910,
+     1400,
+     350,
+     190,
+     "E",
+     "Bench 500 składana • ławka ruchoma",
+     null
+    ],
+    "T08": [
+     6,
+     "wolny",
+     12170,
+     -14200,
+     2000,
+     400,
+     400,
+     "E",
+     "Corength 2 m Ø28 • pozycja spoczynkowa",
+     null
+    ]
+   }
+  }
+ },
+ "punkty": {
+  "K6a": [
+   1,
+   "L",
+   4000,
+   -9800,
+   2500,
+   "IO1.DO01 → DM1.1",
+   "RP1-Q01",
+   "C137",
+   "Hol • oś K6, punkt 1 z 6"
+  ],
+  "K6b": [
+   1,
+   "L",
+   5800,
+   -9800,
+   2500,
+   "IO1.DO01 → DM1.1",
+   "RP1-Q01",
+   "C365",
+   "Hol • oś K6, punkt 2 z 6"
+  ],
+  "K6c": [
+   1,
+   "L",
+   7600,
+   -9800,
+   2500,
+   "IO1.DO01 → DM1.1",
+   "RP1-Q01",
+   "C138",
+   "Hol • oś K6, punkt 3 z 6"
+  ],
+  "KN1a": [
+   1,
+   "L",
+   5193,
+   -8593,
+   300,
+   "IO1.DO02",
+   "RP1-Q01",
+   "C366",
+   "Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K; zasilanie z wyjścia DO [rev2]"
+  ],
+  "KN1b": [
+   1,
+   "L",
+   6704,
+   -10812,
+   300,
+   "IO1.DO02",
+   "RP1-Q01",
+   "C368",
+   "Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K; zasilanie z wyjścia DO [rev2]"
+  ],
+  "KN2a": [
+   1,
+   "L",
+   11689,
+   -8579,
+   300,
+   "IO1.DO03",
+   "RP1-Q01",
+   "C367",
+   "Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K; zasilanie z wyjścia DO [rev2]"
+  ],
+  "KN2b": [
+   1,
+   "L",
+   10090,
+   -10797,
+   300,
+   "IO1.DO03",
+   "RP1-Q01",
+   "C369",
+   "Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K; zasilanie z wyjścia DO [rev2]"
+  ],
+  "P2": [
+   2,
+   "L",
+   5600,
+   -8220,
+   2120,
+   "stałe (czujnik meblowy)",
+   "RP1-Q01",
+   "C145",
+   "Szafa • kontaktron lokalny i zasilacz 30 W"
+  ],
+  "P2.02.2": [
+   2,
+   "L",
+   4330,
+   -5135,
+   93,
+   "PWM1.CH3",
+   "RP1-Q02",
+   "C355",
+   "Akcent w meblu • długość wg PD09"
+  ],
+  "LN03": [
+   2,
+   "L",
+   7665,
+   -6810,
+   250,
+   "IO1.DO05",
+   "RP1-Q01",
+   "C391",
+   "Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K, przy łóżku; zasilanie z wyjścia DO [rev2]"
+  ],
+  "ŁP2.03.02": [
+   3,
+   "L",
+   11600,
+   -7030,
+   2500,
+   "IO1.DO06 → DM3.1",
+   "RP1-Q01",
+   "C150",
+   "Oprawa główna łazienki IP44 (1/3), home-run"
+  ],
+  "ŁP2.03.03": [
+   3,
+   "L",
+   10560,
+   -7060,
+   2500,
+   "IO1.DO06 → DM3.1",
+   "RP1-Q01",
+   "C362",
+   "Oprawa ogólna łazienki IP44 (2/3)"
+  ],
+  "ŁP2.03.01": [
+   3,
+   "L",
+   10560,
+   -7690,
+   2500,
+   "IO1.DO06 → DM3.1",
+   "RP1-Q01",
+   "C363",
+   "Oprawa ogólna łazienki IP44 (3/3)"
+  ],
+  "ŁP2.03.04": [
+   3,
+   "L",
+   7846,
+   -6300,
+   1465,
+   "IO1.DO07",
+   "RP1-Q01",
+   "C361",
+   "LED nad lustrem 230 V; mata W13 na osobnym wyjściu IO1.DO10 [rev2]"
+  ],
+  "ŁP2.03.05": [
+   3,
+   "L",
+   8090,
+   -6300,
+   298,
+   "PWM1.CH1-2",
+   "RP1-Q02",
+   "C152",
+   "Taśma LED CCT nocna w zabudowie, ≈2 m, ≤30 W, IP65"
+  ],
+  "ŁP2.03.06": [
+   3,
+   "L",
+   11730,
+   -6760,
+   1304,
+   "IO1.DO08",
+   "RP1-Q01",
+   "C364",
+   "Odcinek LED przy zabudowie, stały poziom; zasilacz 24 V 30 W w szafce łazienki (rewizja)"
+  ],
+  "Sa1": [
+   3,
+   "L",
+   8620,
+   -7650,
+   817,
+   "IO1.DO09",
+   "RP1-Q01",
+   "C153",
+   "LED pod ławką sauny IP67, ≤90 °C; zasilacz 24 V poza kabiną; w kabinie przewód silikonowy"
+  ],
+  "P4": [
+   4,
+   "L",
+   14300,
+   -8600,
+   2220,
+   "stałe (czujnik meblowy)",
+   "RP1-Q03",
+   "C165",
+   "Szafa • kontaktron lokalny i zasilacz 30 W"
+  ],
+  "P2.04.2": [
+   4,
+   "L",
+   15700,
+   -5065,
+   93,
+   "PWM2.CH1",
+   "RP1-Q02",
+   "C356",
+   "Akcent w meblu • długość wg PD09"
+  ],
+  "LN04": [
+   4,
+   "L",
+   12315,
+   -6810,
+   250,
+   "IO2.DO02",
+   "RP1-Q03",
+   "C393",
+   "Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K, przy łóżku; zasilanie z wyjścia DO [rev2]"
+  ],
+  "P6": [
+   5,
+   "L",
+   15900,
+   -8420,
+   2110,
+   "stałe (czujnik meblowy)",
+   "RP1-Q03",
+   "C171",
+   "Szafa • kontaktron lokalny i zasilacz 30 W"
+  ],
+  "LN05": [
+   5,
+   "L",
+   13655,
+   -10320,
+   250,
+   "IO2.DO04",
+   "RP1-Q03",
+   "C395",
+   "Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K, przy łóżku; zasilanie z wyjścia DO [rev2]"
+  ],
+  "Si1a": [
+   6,
+   "L",
+   12710,
+   -11920,
+   2650,
+   "IO2.DO05",
+   "RP1-Q03",
+   "C176",
+   "SLV 1F • 2 × GU10 7 W"
+  ],
+  "Si1b": [
+   6,
+   "L",
+   14050,
+   -15000,
+   2650,
+   "IO2.DO05",
+   "RP1-Q03",
+   "C177",
+   "SLV 1F • 6 × GU10 7 W"
+  ],
+  "Si2a": [
+   6,
+   "L",
+   10410,
+   -13760,
+   98,
+   "PWM2.CH2",
+   "RP1-Q02",
+   "C178",
+   "Akcent w meblu • długość wg PD09"
+  ],
+  "Si2b": [
+   6,
+   "L",
+   10570,
+   -15490,
+   122,
+   "PWM2.CH2",
+   "RP1-Q02",
+   "C357",
+   "Akcent w meblu • długość wg PD09"
+  ],
+  "Si2c": [
+   6,
+   "L",
+   10410,
+   -12930,
+   98,
+   "PWM2.CH2",
+   "RP1-Q02",
+   "C358",
+   "Akcent w meblu • długość wg PD09"
+  ],
+  "PG2b": [
+   7,
+   "L",
+   6670,
+   -11420,
+   1735,
+   "IO2.DO06",
+   "RP1-Q03",
+   "C185",
+   "Oprawa magazynku pod skosem (1/3), home-run"
+  ],
+  "PG2a": [
+   7,
+   "L",
+   5210,
+   -11420,
+   1735,
+   "IO2.DO06",
+   "RP1-Q03",
+   "C359",
+   "Oprawa magazynku (2/3)"
+  ],
+  "PG2c": [
+   7,
+   "L",
+   8080,
+   -11650,
+   1603,
+   "IO2.DO06",
+   "RP1-Q03",
+   "C360",
+   "Oprawa magazynku (3/3)"
+  ],
+  "KL14": [
+   7,
+   "K",
+   5240,
+   -10947,
+   1050,
+   "k1→IO2.DI01",
+   "— (SELV 24 V z PS24)",
+   "C141",
+   "Przycisk 1-klaw.: PG2"
+  ],
+  "KL15": [
+   1,
+   "K",
+   3930,
+   -8574,
+   1050,
+   "k1→IO1.DI01; k2→IO1.DI02",
+   "— (SELV 24 V z PS24)",
+   "C142",
+   "Stacja 2-klaw.: k1 K6, k2 KN1+KN2 ręcznie"
+  ],
+  "KL16": [
+   2,
+   "K",
+   7665,
+   -6310,
+   700,
+   "k1→IO1.DI03; k2→PWM1.IN1",
+   "— (SELV 24 V z PS24)",
+   "C148",
+   "Stacja 2-klaw. przy łóżku: k1 P02.1, k2 P2.02.2"
+  ],
+  "KL17": [
+   2,
+   "K",
+   5220,
+   -8304,
+   1050,
+   "k1→IO1.DI04; k2→PWM1.IN2",
+   "— (SELV 24 V z PS24)",
+   "C149",
+   "Stacja 2-klaw. • szyna i akcent"
+  ],
+  "KL18": [
+   3,
+   "K",
+   11200,
+   -8574,
+   1050,
+   "k1→IO1.DI05; k2→IO1.DI06; k3→PWM1.IN3; k4→IO1.DI07",
+   "— (SELV 24 V z PS24)",
+   "C160",
+   "Stacja 4-klaw.: k1 ŁP-main, k2 lustro: krótko LED ŁP2.03.04, długo mata W13 (30 min), k3 ŁP2.03.05 / tryb, k4 ŁP2.03.06 [rev2]"
+  ],
+  "KL19": [
+   4,
+   "K",
+   12315,
+   -6360,
+   700,
+   "k1→IO2.DI02; k2→PWM2.IN1",
+   "— (SELV 24 V z PS24)",
+   "C168",
+   "Stacja 2-klaw. przy łóżku: k1 P3, k2 P2.04.2"
+  ],
+  "KL20": [
+   4,
+   "K",
+   13550,
+   -8068,
+   1050,
+   "k1→IO2.DI03; k2→PWM2.IN2",
+   "— (SELV 24 V z PS24)",
+   "C169",
+   "Stacja 2-klaw. • szyna i akcent"
+  ],
+  "KL21": [
+   5,
+   "K",
+   13655,
+   -11300,
+   745,
+   "k1→IO2.DI04",
+   "— (SELV 24 V z PS24)",
+   "C174",
+   "Przycisk 1-klaw. przy łóżku: P5"
+  ],
+  "KL22": [
+   5,
+   "K",
+   13655,
+   -10100,
+   1050,
+   "k1→IO2.DI05",
+   "— (SELV 24 V z PS24)",
+   "C175",
+   "Stacja 1-klaw. • szyna"
+  ],
+  "KL23": [
+   6,
+   "K",
+   11700,
+   -10947,
+   1050,
+   "k1→IO2.DI06; k2→PWM2.IN3; k3→IO2.DI07",
+   "— (SELV 24 V z PS24)",
+   "C182",
+   "Stacja 3-klaw.: k1 Si1, k2 Si2, k3 PDLC W18"
+  ],
+  "MW7": [
+   3,
+   "K",
+   10075,
+   -7240,
+   2500,
+   "IO1.DI08 + PWM1.IN4",
+   "— (SELV 24 V z PS24)",
+   "C154",
+   "Czujnik obecności mmWave/HF 24 V DC, wyjście NO, regulacja zasięgu i progu jasności, puszka sufitowa Ø60 → ŁP-main/ŁP2.03.05 dzień-noc"
+  ],
+  "PNO03": [
+   2,
+   "K",
+   7665,
+   -7030,
+   200,
+   "IO1.DI09",
+   "— (SELV 24 V z PS24)",
+   "C390",
+   "Czujnik ruchu przypodłogowy 12–24 V, wąskie pole, wyjście NO → LN03"
+  ],
+  "CZ6": [
+   7,
+   "K",
+   4650,
+   -11580,
+   1643,
+   "IO2.DI08",
+   "— (SELV 24 V z PS24)",
+   "C186",
+   "Czujnik obecności PIR/HF 24 V DC, wyjście NO → PG2"
+  ],
+  "PNO04": [
+   4,
+   "K",
+   12315,
+   -7030,
+   200,
+   "IO2.DI09",
+   "— (SELV 24 V z PS24)",
+   "C392",
+   "Czujnik ruchu przypodłogowy 12–24 V, wąskie pole, wyjście NO → LN04"
+  ],
+  "PNO05": [
+   5,
+   "K",
+   13655,
+   -10120,
+   200,
+   "IO2.DI10",
+   "— (SELV 24 V z PS24)",
+   "C394",
+   "Czujnik ruchu przypodłogowy 12–24 V, wąskie pole, wyjście NO → LN05"
+  ],
+  "GN35": [
+   1,
+   "G",
+   10000,
+   -10797,
+   150,
+   "—",
+   "RP1-Q04",
+   "C143",
+   "Rezerwa w holu poza siedziskiem • bez robota"
+  ],
+  "GN63": [
+   1,
+   "G",
+   4080,
+   -10797,
+   300,
+   "—",
+   "RP1-Q04",
+   "C400",
+   "Podwójne gniazdo holu (strona 2.07)"
+  ],
+  "GN64": [
+   1,
+   "G",
+   3600,
+   -8574,
+   300,
+   "—",
+   "RP1-Q04",
+   "C401",
+   "Podwójne gniazdo holu (strona 2.02)"
+  ],
+  "GN47": [
+   7,
+   "G",
+   5780,
+   -10947,
+   1200,
+   "—",
+   "RP1-Q04",
+   "C192",
+   "Odkurzacz pionowy (ładowarka)"
+  ],
+  "GN49": [
+   7,
+   "G",
+   6870,
+   -10947,
+   850,
+   "—",
+   "RP1-Q04",
+   "C197",
+   "Gniazdo serwisowe przy RP1 / AHU"
+  ],
+  "GN65": [
+   7,
+   "G",
+   4550,
+   -13035,
+   782,
+   "—",
+   "RP1-Q04",
+   "C402",
+   "Gniazdo serwisowe magazynku (zachód)"
+  ],
+  "GN36": [
+   2,
+   "G",
+   2785,
+   -6040,
+   920,
+   "—",
+   "RP1-Q05",
+   "C146",
+   "Biurko: 4 × 2P+Z"
+  ],
+  "GN37": [
+   2,
+   "G",
+   7665,
+   -6150,
+   915,
+   "—",
+   "RP1-Q05",
+   "C147",
+   "Nocne: 2 × 2P+Z + USB-C PD"
+  ],
+  "GN62": [
+   2,
+   "G",
+   3790,
+   -8304,
+   300,
+   "—",
+   "RP1-Q05",
+   "C399",
+   "Podwójne przy wejściu"
+  ],
+  "GN73": [
+   2,
+   "G",
+   5210,
+   -4619,
+   970,
+   "—",
+   "RP1-Q05",
+   "C410",
+   "Podwójne, ściana północna"
+  ],
+  "GN38": [
+   3,
+   "G",
+   7815,
+   -6820,
+   975,
+   "—",
+   "RP1-Q06",
+   "C155",
+   "Podwójne w zabudowie umywalkowej IP44"
+  ],
+  "GN61": [
+   3,
+   "G",
+   7815,
+   -5470,
+   1040,
+   "—",
+   "RP1-Q06",
+   "C398",
+   "Podwójne IP44, ściana zachodnia łazienki"
+  ],
+  "GN39": [
+   4,
+   "G",
+   17475,
+   -6030,
+   920,
+   "—",
+   "RP1-Q07",
+   "C166",
+   "Biurko: 4 × 2P+Z"
+  ],
+  "GN40": [
+   4,
+   "G",
+   12315,
+   -6150,
+   915,
+   "—",
+   "RP1-Q07",
+   "C167",
+   "Nocne: 2 × 2P+Z + USB-C PD"
+  ],
+  "GN70": [
+   4,
+   "G",
+   15810,
+   -8070,
+   300,
+   "—",
+   "RP1-Q07",
+   "C407",
+   "Podwójne przy zabudowie (wschód)"
+  ],
+  "GN72": [
+   4,
+   "G",
+   16240,
+   -4619,
+   945,
+   "—",
+   "RP1-Q07",
+   "C409",
+   "Podwójne, ściana północna"
+  ],
+  "GN41": [
+   5,
+   "G",
+   17475,
+   -10890,
+   920,
+   "—",
+   "RP1-Q08",
+   "C172",
+   "Biurko: 4 × 2P+Z"
+  ],
+  "GN42": [
+   5,
+   "G",
+   13655,
+   -11000,
+   895,
+   "—",
+   "RP1-Q08",
+   "C173",
+   "Nocne: 2 × 2P+Z + USB-C PD"
+  ],
+  "GN69": [
+   5,
+   "G",
+   17475,
+   -11610,
+   920,
+   "—",
+   "RP1-Q08",
+   "C406",
+   "Przy szufladach • na ścianie wschodniej"
+  ],
+  "GN71": [
+   5,
+   "G",
+   15200,
+   -8898,
+   300,
+   "—",
+   "RP1-Q08",
+   "C408",
+   "Podwójne, ściana północna"
+  ],
+  "GN44": [
+   6,
+   "G",
+   13350,
+   -17155,
+   1450,
+   "—",
+   "RP1-Q09",
+   "C180",
+   "RTV: 2 × 2P+Z (pierwszy zestaw)"
+  ],
+  "GN66": [
+   6,
+   "G",
+   14440,
+   -17155,
+   300,
+   "—",
+   "RP1-Q09",
+   "C403",
+   "RTV: 2 × 2P+Z (drugi zestaw)"
+  ],
+  "GN67": [
+   6,
+   "G",
+   10125,
+   -13760,
+   907,
+   "—",
+   "RP1-Q09",
+   "C404",
+   "Podwójne naprzeciw RTV"
+  ],
+  "GN68": [
+   6,
+   "G",
+   10125,
+   -16280,
+   800,
+   "—",
+   "RP1-Q09",
+   "C405",
+   "Podwójne naprzeciw RTV (południe)"
+  ],
+  "GN45": [
+   6,
+   "G",
+   9425,
+   -11930,
+   300,
+   "—",
+   "RP1-Q09",
+   "C181",
+   "Baza robota (rezerwa), przy wejściu do siłowni"
+  ],
+  "GN43": [
+   6,
+   "G",
+   13900,
+   -17155,
+   300,
+   "—",
+   "RP1-Q14",
+   "C179",
+   "Bieżnia: gniazdo 2P+Z 16 A, obwód wydzielony B2"
+  ],
+  "GN46": [
+   7,
+   "G",
+   4050,
+   -10947,
+   1120,
+   "—",
+   "RP1-Q10",
+   "C191",
+   "Rekuperator AHU, gniazdo 2P+Z (B1)"
+  ],
+  "W14": [
+   3,
+   "G",
+   12165,
+   -6090,
+   440,
+   "zezwolenie RP1/IO2.DO08",
+   "RP1-Q13",
+   "C161",
+   "Grzejnik elektryczny łazienki 600 W (B2), termostat własny"
+  ],
+  "W15": [
+   3,
+   "G",
+   8040,
+   -6950,
+   400,
+   "zrzut K-ZN1 (w RG-E na RG-Q02) ← RG/IO2.DO07 [rev2]",
+   "RP1-Q21",
+   "C162",
+   "SW60E • 6 kW • Q21 do korekty"
+  ],
+  "W16": [
+   3,
+   "G",
+   9840,
+   -6950,
+   1600,
+   "SA-FB → IO2.DI11",
+   "RP1-Q21",
+   "C163 C336",
+   "Sterownik sauny; SA-FB styk pracy → RP1 IO2.DI11"
+  ],
+  "W18": [
+   7,
+   "G",
+   8850,
+   -10947,
+   1160,
+   "RP1/IO2.DO07; KL23.k3",
+   "RP1-Q03",
+   "C193",
+   "PDLC • serwis na ścianie północnej"
+  ],
+  "W13": [
+   3,
+   "G",
+   7815,
+   -6300,
+   1450,
+   "IO1.DO10 (osobne wyjście) [rev2]",
+   "RP1-Q01",
+   "C361",
+   "Mata antyparowa za lustrem — z puszki lustra ŁP2.03.04"
+  ],
+  "PS24-RP1": [
+   7,
+   "T",
+   7500,
+   -11010,
+   1050,
+   "—",
+   "RP1-Q11",
+   "PD6-PS",
+   "Zasilacz 24 V DC 10 A + DC-UPS + akumulator 7 Ah"
+  ],
+  "W17": [
+   6,
+   "G",
+   14085,
+   -12832,
+   2240,
+   "—",
+   "z AC-Z",
+   "C183",
+   "Daikin FTXF25F • SP07 • przyłącze i zgodność AC-Z do zatwierdzenia"
+  ],
+  "ZRZUT-RP1": [
+   7,
+   "T",
+   7750,
+   -11010,
+   1100,
+   "RG/IO2.DO01 → K-B2 RP1 • także PMS 22 kW st. 7 (praca sieciowa) [rev2]",
+   "—",
+   "C190",
+   "Linia ZRZUT 24 V (fail-safe) RG → RP1: cewka K-B2 + wejście IO2.DI13"
+  ],
+  "N9": [
+   6,
+   "T",
+   12840,
+   -17200,
+   2070,
+   "RP1/IO2.DO07 → W18",
+   "RP1-Q03",
+   "C184",
+   "Folia PDLC w glifie O9 (mleczna po wyłączeniu, przezierna po załączeniu)"
+  ],
+  "TS11": [
+   1,
+   "K",
+   6350,
+   -10797,
+   1500,
+   "→ LS03 wejście czujnika niesterującego; jeśli listwa nie obsługuje — GW-RP1 (Modbus / 1-Wire)",
+   "— (24 V z LS)",
+   "C429",
+   "Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — POMIAROWY (2.01) [rev2]"
+  ],
+  "TS12": [
+   2,
+   "K",
+   5300,
+   -8304,
+   1500,
+   "→ LS03 strefa Z1 (sterujący)",
+   "— (24 V z LS)",
+   "C287",
+   "Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z1 (2.02) [rev2]"
+  ],
+  "TS13": [
+   3,
+   "K",
+   10010,
+   -8304,
+   1500,
+   "→ LS03 strefa Z2 (sterujący)",
+   "— (24 V z LS)",
+   "C159",
+   "Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z2 (2.03) [rev2]"
+  ],
+  "TS14": [
+   4,
+   "K",
+   13550,
+   -8068,
+   1500,
+   "→ LS03 strefa Z3 (sterujący)",
+   "— (24 V z LS)",
+   "C288",
+   "Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z3 (2.04) [rev2]"
+  ],
+  "TS15": [
+   5,
+   "K",
+   13655,
+   -10250,
+   1500,
+   "→ LS03 strefa Z4 (sterujący)",
+   "— (24 V z LS)",
+   "C289",
+   "Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z4 (2.05) [rev2]"
+  ],
+  "TS16": [
+   6,
+   "K",
+   11260,
+   -10947,
+   1500,
+   "→ LS03 strefa Z5 (sterujący)",
+   "— (24 V z LS)",
+   "C411",
+   "Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z5 (2.06) [rev2]"
+  ],
+  "TP06": [
+   3,
+   "K",
+   10500,
+   -6400,
+   -12,
+   "→ TS13 wejście FS",
+   "—",
+   "PD6-NTC",
+   "Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny"
+  ],
+  "LS03": [
+   7,
+   "T",
+   9180,
+   -11790,
+   830,
+   "Modbus → GW-RP1 (C431)",
+   "RP1-Q12",
+   "C299",
+   "Listwa strefowa 230/24 V (8 stref, siłowniki NO 24 V) przy rozdzielaczu CO03"
+  ],
+  "CO03": [
+   7,
+   "T",
+   9180,
+   -12090,
+   610,
+   "siłowniki ← LS03",
+   "—",
+   "PD6-CO",
+   "Rozdzielacz CO podłogówki, siłowniki NO 24 V na każdej pętli strefy"
+  ],
+  "C431": [
+   7,
+   "T",
+   9180,
+   -12230,
+   560,
+   "GW-RP1",
+   "—",
+   "C431",
+   "Magistrala RS-485 LS03 ↔ GW-RP1"
+  ],
+  "HV02": [
+   7,
+   "T",
+   3770,
+   -11170,
+   925,
+   "GW-RP1 (RS-485); STOP ← SATEL OUT5 (C433)",
+   "—",
+   "C301 C433",
+   "Rekuperator AHU: Modbus RTU + wejście STOP (pożar/kominek)"
+  ],
+  "TH04": [
+   6,
+   "K",
+   11440,
+   -10947,
+   1500,
+   "GW-RP1 (RS-485)",
+   "—",
+   "C286",
+   "Czujnik CO₂/RH/T (NDIR) Modbus RTU 24 V"
+  ],
+  "KT15": [
+   2,
+   "T",
+   2670,
+   -7410,
+   2130,
+   "Z15",
+   "— (SATEL)",
+   "C250",
+   "Kontaktron O8 • górny profil"
+  ],
+  "KT16": [
+   4,
+   "T",
+   17610,
+   -7390,
+   2130,
+   "Z16",
+   "— (SATEL)",
+   "C251",
+   "Kontaktron O8 • górny profil"
+  ],
+  "KT17": [
+   5,
+   "T",
+   17610,
+   -9450,
+   2130,
+   "Z17",
+   "— (SATEL)",
+   "C252",
+   "Kontaktron O8 • górny profil"
+  ],
+  "OKD01": [
+   3,
+   "T",
+   8750,
+   -5313,
+   2009,
+   "Z18",
+   "— (SATEL)",
+   "C253",
+   "Kontakt okna dachowego O10, zobacz widok dachu A03 na E07."
+  ],
+  "OKD02": [
+   3,
+   "T",
+   10785,
+   -5313,
+   2009,
+   "Z19",
+   "— (SATEL)",
+   "C254",
+   "Kontakt okna dachowego O10, zobacz widok dachu A03 na E07."
+  ],
+  "OKD04": [
+   6,
+   "T",
+   16213,
+   -14579,
+   1945,
+   "Z20",
+   "— (SATEL)",
+   "C256",
+   "Kontakt okna dachowego O10, zobacz widok dachu A03 na E07."
+  ],
+  "PIR06": [
+   1,
+   "T",
+   5370,
+   -9310,
+   2500,
+   "Z27 → INT-ORS • IO1.DI10",
+   "— (SATEL)",
+   "C263",
+   "Mini PIR alarmowy wpuszczany w sufit. Zachodni odcinek holu."
+  ],
+  "PIR07": [
+   1,
+   "T",
+   11600,
+   -9130,
+   2500,
+   "Z45 → INT-ORS • IO1.DI11",
+   "— (SATEL)",
+   "C384",
+   "Mini PIR alarmowy wpuszczany, wschodni odcinek holu. Niezależne wejście SATEL."
+  ],
+  "DET05": [
+   1,
+   "T",
+   8140,
+   -9850,
+   2500,
+   "Z32",
+   "— (SATEL)",
+   "C268",
+   "Czujka dymu optyczna, hol piętra, sufit"
+  ],
+  "DET08": [
+   7,
+   "T",
+   7000,
+   -11800,
+   1516,
+   "Z48",
+   "— (SATEL)",
+   "C439",
+   "Czujka ciepła klasy A2 4-przewodowa — magazynek / serwis 2.07; uzasadnienie: urządzenia AHU, RP1, transformator PDLC i wzmacniacz audio w pomieszczeniu bez stałego pobytu (czujka ciepła — mniej fałszywych alarmów od kurzu) [rev2]"
+  ],
+  "ZA07": [
+   3,
+   "T",
+   8150,
+   -6250,
+   10,
+   "Z40",
+   "— (SATEL)",
+   "C276",
+   "Czujnik zalania, szafka umywalkowa; sygnał do odcięcia wody."
+  ],
+  "SY02": [
+   1,
+   "T",
+   5820,
+   -10780,
+   2105,
+   "OUT3",
+   "— (SATEL)",
+   "C295",
+   "Sygnalizator wewnętrzny. Lokalizacja do uzgodnienia."
+  ],
+  "AP03": [
+   1,
+   "T",
+   8680,
+   -9910,
+   2500,
+   "SW-A PoE+; VLAN 10/20/30/50 (trunk)",
+   "—",
+   "C200",
+   "Punkt dostępowy Wi-Fi PoE, hol piętra."
+  ],
+  "LAN04": [
+   2,
+   "T",
+   2785,
+   -6360,
+   920,
+   "SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)",
+   "—",
+   "C211 C212",
+   "Biurko, dwa niezależne porty."
+  ],
+  "LAN05": [
+   4,
+   "T",
+   17475,
+   -6360,
+   920,
+   "SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)",
+   "—",
+   "C213 C214",
+   "Biurko, dwa niezależne porty."
+  ],
+  "LAN06": [
+   5,
+   "T",
+   17475,
+   -11200,
+   920,
+   "SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)",
+   "—",
+   "C215 C216",
+   "Biurko, dwa niezależne porty."
+  ],
+  "LAN07": [
+   6,
+   "T",
+   13530,
+   -17155,
+   1450,
+   "SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)",
+   "—",
+   "C217 C218",
+   "RTV, dwa niezależne porty."
+  ],
+  "HD03": [
+   6,
+   "G",
+   13950,
+   -17155,
+   1450,
+   "przepust ekran ↔ szafka RTV",
+   "—",
+   "C219",
+   "Przepust TV do wylotu serwisowego przy GN66"
+  ],
+  "UP-RP1": [
+   7,
+   "T",
+   8300,
+   -11010,
+   1050,
+   "SW-DIN-RP1 → SW-A / SW-B (RSTP); VLAN 10/30",
+   "—",
+   "C189 C437",
+   "Uplinki switcha DIN RP1"
+  ],
+  "AU06": [
+   3,
+   "T",
+   10155,
+   -7980,
+   2500,
+   "wzmacniacz strefowy AUDIO-2.07",
+   "—",
+   "C232",
+   "Głośnik, strefa 4, łazienka."
+  ],
+  "AU07": [
+   3,
+   "T",
+   8460,
+   -7600,
+   2020,
+   "wzmacniacz strefowy AUDIO-2.07",
+   "—",
+   "C233",
+   "Głośnik, strefa 4, sauna."
+  ],
+  "AU08": [
+   6,
+   "T",
+   13160,
+   -15800,
+   2650,
+   "wzmacniacz strefowy AUDIO-2.07",
+   "—",
+   "C234",
+   "Głośnik, strefa 5, lewy."
+  ],
+  "AU09": [
+   6,
+   "T",
+   13740,
+   -15800,
+   2650,
+   "wzmacniacz strefowy AUDIO-2.07",
+   "—",
+   "C235",
+   "Głośnik, strefa 5, prawy."
+  ],
+  "K6d": [
+   1,
+   "L",
+   9400,
+   -9800,
+   2500,
+   "IO1.DO01 → DM1.1",
+   "RP1-Q01",
+   "PD2-K6d",
+   "Hol • oś K6, punkt 4 z 6"
+  ],
+  "K6e": [
+   1,
+   "L",
+   11200,
+   -9800,
+   2500,
+   "IO1.DO01 → DM1.1",
+   "RP1-Q01",
+   "PD2-K6e",
+   "Hol • oś K6, punkt 5 z 6"
+  ],
+  "K6f": [
+   1,
+   "L",
+   13000,
+   -9800,
+   2500,
+   "IO1.DO01 → DM1.1",
+   "RP1-Q01",
+   "PD2-K6f",
+   "Hol • oś K6, punkt 6 z 6"
+  ],
+  "P02.1a": [
+   2,
+   "L",
+   4005,
+   -7050,
+   2500,
+   "IO1.DO04 → DM1.2",
+   "RP1-Q01",
+   "C144",
+   "SLV PURI • GU10 TE 3000 K • a"
+  ],
+  "P02.1b": [
+   2,
+   "L",
+   4551,
+   -7050,
+   2500,
+   "IO1.DO04 → DM1.2",
+   "RP1-Q01",
+   "C144",
+   "SLV PURI • GU10 TE 3000 K • b"
+  ],
+  "ŁP2.03.08": [
+   3,
+   "L",
+   11640,
+   -7690,
+   2500,
+   "IO1.DO06 → DM3.1",
+   "RP1-Q01",
+   "PD2-ŁP2.03.08",
+   "downlight 60°"
+  ],
+  "P3a": [
+   4,
+   "L",
+   13335,
+   -7090,
+   2500,
+   "IO2.DO01 → DM2.1",
+   "RP1-Q03",
+   "C164",
+   "SLV PURI • GU10 TE 3000 K • a"
+  ],
+  "P3b": [
+   4,
+   "L",
+   13881,
+   -7090,
+   2500,
+   "IO2.DO01 → DM2.1",
+   "RP1-Q03",
+   "C164",
+   "SLV PURI • GU10 TE 3000 K • b"
+  ],
+  "P5a": [
+   5,
+   "L",
+   14035,
+   -9700,
+   2500,
+   "IO2.DO03 → DM2.2",
+   "RP1-Q03",
+   "C170",
+   "SLV PURI • GU10 TE 3000 K • a"
+  ],
+  "P5b": [
+   5,
+   "L",
+   14481,
+   -9700,
+   2500,
+   "IO2.DO03 → DM2.2",
+   "RP1-Q03",
+   "C170",
+   "SLV PURI • GU10 TE 3000 K • b"
+  ],
+  "Si1c": [
+   6,
+   "L",
+   12850,
+   -15500,
+   2650,
+   "IO2.DO05",
+   "RP1-Q03",
+   "PD2-Si1c",
+   "SLV 1F • 4 × GU10 7 W"
+  ],
+  "GN88": [
+   1,
+   "G",
+   3830,
+   -10797,
+   770,
+   "stałe",
+   "RP1-Q04",
+   "PD2-GN88",
+   "Czytanie"
+  ],
+  "GN87": [
+   7,
+   "G",
+   5640,
+   -10947,
+   1050,
+   "stałe",
+   "RP1-Q04",
+   "C192",
+   "Druga pozycja w zestawie GN47 • bez dodatkowej trasy"
+  ],
+  "PN5": [
+   3,
+   "K",
+   9940,
+   -8574,
+   1450,
+   "SW-A port otwarty",
+   "PoE",
+   "PD2-PN5",
+   "Panel PoE po suchej stronie"
+  ],
+  "CZ-PD6": [
+   6,
+   "K",
+   12835,
+   -13150,
+   2650,
+   "IO2.DI16",
+   "PS24 • rezerwa",
+   "PD2-CZ-PD6",
+   "Obecność trening"
+  ],
+  "P02.1c": [
+   2,
+   "L",
+   5097,
+   -7050,
+   2500,
+   "IO1.DO04 → DM1.2",
+   "RP1-Q01",
+   "C144",
+   "SLV PURI • GU10 TE 3000 K • c"
+  ],
+  "P3c": [
+   4,
+   "L",
+   14427,
+   -7090,
+   2500,
+   "IO2.DO01 → DM2.1",
+   "RP1-Q03",
+   "C164",
+   "SLV PURI • GU10 TE 3000 K • c"
+  ],
+  "P5c": [
+   5,
+   "L",
+   14927,
+   -9700,
+   2500,
+   "IO2.DO03 → DM2.2",
+   "RP1-Q03",
+   "C170",
+   "SLV PURI • GU10 TE 3000 K • c"
+  ],
+  "P02.1d": [
+   2,
+   "L",
+   5643,
+   -7050,
+   2500,
+   "IO1.DO04 → DM1.2",
+   "RP1-Q01",
+   "C144",
+   "SLV PURI • GU10 TE 3000 K • d"
+  ],
+  "P02.1e": [
+   2,
+   "L",
+   6189,
+   -7050,
+   2500,
+   "IO1.DO04 → DM1.2",
+   "RP1-Q01",
+   "C144",
+   "SLV PURI • GU10 TE 3000 K • e"
+  ],
+  "P02.1f": [
+   2,
+   "L",
+   6735,
+   -7050,
+   2500,
+   "IO1.DO04 → DM1.2",
+   "RP1-Q01",
+   "C144",
+   "SLV PURI • GU10 TE 3000 K • f"
+  ],
+  "P3d": [
+   4,
+   "L",
+   14973,
+   -7090,
+   2500,
+   "IO2.DO01 → DM2.1",
+   "RP1-Q03",
+   "C164",
+   "SLV PURI • GU10 TE 3000 K • d"
+  ],
+  "P3e": [
+   4,
+   "L",
+   15519,
+   -7090,
+   2500,
+   "IO2.DO01 → DM2.1",
+   "RP1-Q03",
+   "C164",
+   "SLV PURI • GU10 TE 3000 K • e"
+  ],
+  "P3f": [
+   4,
+   "L",
+   16065,
+   -7090,
+   2500,
+   "IO2.DO01 → DM2.1",
+   "RP1-Q03",
+   "C164",
+   "SLV PURI • GU10 TE 3000 K • f"
+  ],
+  "P5d": [
+   5,
+   "L",
+   15373,
+   -9700,
+   2500,
+   "IO2.DO03 → DM2.2",
+   "RP1-Q03",
+   "C170",
+   "SLV PURI • GU10 TE 3000 K • d"
+  ],
+  "P5e": [
+   5,
+   "L",
+   15819,
+   -9700,
+   2500,
+   "IO2.DO03 → DM2.2",
+   "RP1-Q03",
+   "C170",
+   "SLV PURI • GU10 TE 3000 K • e"
+  ],
+  "P5f": [
+   5,
+   "L",
+   16265,
+   -9700,
+   2500,
+   "IO2.DO03 → DM2.2",
+   "RP1-Q03",
+   "C170",
+   "SLV PURI • GU10 TE 3000 K • f"
+  ]
+ },
+ "wentylacja": {
+  "N-2.02": {
+   "pom": "2.02",
+   "rodzaj": "nawiew",
+   "q": 40,
+   "rury": 2,
+   "typ": "Ø90 okrągła w poddaszu",
+   "xy": [
+    4850,
+    -7610
+   ]
+  },
+  "N-2.04": {
+   "pom": "2.04",
+   "rodzaj": "nawiew",
+   "q": 40,
+   "rury": 2,
+   "typ": "Ø90 okrągła w poddaszu",
+   "xy": [
+    15100,
+    -7610
+   ]
+  },
+  "N-2.05": {
+   "pom": "2.05",
+   "rodzaj": "nawiew",
+   "q": 40,
+   "rury": 2,
+   "typ": "Ø90 okrągła w poddaszu",
+   "xy": [
+    15500,
+    -9130
+   ]
+  },
+  "N-2.06": {
+   "pom": "2.06",
+   "rodzaj": "nawiew",
+   "q": 60,
+   "rury": 2,
+   "typ": "Ø90 okrągła w poddaszu",
+   "xy": [
+    13450,
+    -14830
+   ]
+  },
+  "W-2.03": {
+   "pom": "2.03",
+   "rodzaj": "wywiew",
+   "q": 50,
+   "rury": 2,
+   "typ": "Ø90 okrągła w poddaszu",
+   "xy": [
+    11060,
+    -7410
+   ]
+  },
+  "W-2.03S": {
+   "pom": "2.03S",
+   "rodzaj": "wywiew",
+   "q": 30,
+   "rury": 1,
+   "typ": "Ø90 okrągła w poddaszu",
+   "xy": [
+    8700,
+    -8145
+   ]
+  },
+  "W-2.07": {
+   "pom": "2.07",
+   "rodzaj": "wywiew",
+   "q": 30,
+   "rury": 1,
+   "typ": "Ø90 okrągła w poddaszu",
+   "xy": [
+    5500,
+    -11110
+   ]
+  }
+ },
+ "oprawy": {
+  "K6a": [
+   1100,
+   13.8,
+   "3000 K",
+   "≥ 90",
+   "IP20"
+  ],
+  "K6b": [
+   1100,
+   13.8,
+   "3000 K",
+   "≥ 90",
+   "IP20"
+  ],
+  "K6c": [
+   1100,
+   13.8,
+   "3000 K",
+   "≥ 90",
+   "IP20"
+  ],
+  "K6d": [
+   1100,
+   13.8,
+   "3000 K",
+   "≥ 90",
+   "IP20"
+  ],
+  "K6e": [
+   1100,
+   13.8,
+   "3000 K",
+   "≥ 90",
+   "IP20"
+  ],
+  "K6f": [
+   1100,
+   13.8,
+   "3000 K",
+   "≥ 90",
+   "IP20"
+  ],
+  "P02.1a": [
+   620,
+   7,
+   "3000 K",
+   "≥ 90",
+   "IP20"
+  ],
+  "P02.1b": [
+   620,
+   7,
+   "3000 K",
+   "≥ 90",
+   "IP20"
+  ],
+  "ŁP2.03.03": [
+   1200,
+   15.0,
+   "3000 K",
+   "≥ 90",
+   "IP44"
+  ],
+  "ŁP2.03.02": [
+   1200,
+   15.0,
+   "3000 K",
+   "≥ 90",
+   "IP44"
+  ],
+  "ŁP2.03.01": [
+   1200,
+   15.0,
+   "3000 K",
+   "≥ 90",
+   "IP44"
+  ],
+  "ŁP2.03.08": [
+   800,
+   10.0,
+   "3000 K",
+   "≥ 90",
+   "IP65"
+  ],
+  "ŁP2.03.04": [
+   1320,
+   13.2,
+   "3000 K",
+   "≥ 90",
+   "IP44"
+  ],
+  "P3a": [
+   620,
+   7,
+   "3000 K",
+   "≥ 90",
+   "IP20"
+  ],
+  "P3b": [
+   620,
+   7,
+   "3000 K",
+   "≥ 90",
+   "IP20"
+  ],
+  "P5a": [
+   620,
+   7,
+   "3000 K",
+   "≥ 90",
+   "IP20"
+  ],
+  "P5b": [
+   620,
+   7,
+   "3000 K",
+   "≥ 90",
+   "IP20"
+  ],
+  "Si1a": [
+   1240,
+   14,
+   "3000 K",
+   "≥ 90",
+   "IP20"
+  ],
+  "Si1b": [
+   3720,
+   42,
+   "3000 K",
+   "≥ 90",
+   "IP20"
+  ],
+  "Si1c": [
+   2480,
+   28,
+   "3000 K",
+   "≥ 90",
+   "IP20"
+  ],
+  "PG2a": [
+   600,
+   7.5,
+   "4000 K",
+   "≥ 80",
+   "IP20"
+  ],
+  "PG2b": [
+   600,
+   7.5,
+   "4000 K",
+   "≥ 80",
+   "IP20"
+  ],
+  "PG2c": [
+   600,
+   7.5,
+   "4000 K",
+   "≥ 80",
+   "IP20"
+  ],
+  "P02.1c": [
+   620,
+   7,
+   "3000 K",
+   "≥ 90",
+   "IP20"
+  ],
+  "P3c": [
+   620,
+   7,
+   "3000 K",
+   "≥ 90",
+   "IP20"
+  ],
+  "P5c": [
+   620,
+   7,
+   "3000 K",
+   "≥ 90",
+   "IP20"
+  ],
+  "P02.1d": [
+   620,
+   7,
+   "3000 K",
+   "≥ 90",
+   "IP20"
+  ],
+  "P02.1e": [
+   620,
+   7,
+   "3000 K",
+   "≥ 90",
+   "IP20"
+  ],
+  "P02.1f": [
+   620,
+   7,
+   "3000 K",
+   "≥ 90",
+   "IP20"
+  ],
+  "P3d": [
+   620,
+   7,
+   "3000 K",
+   "≥ 90",
+   "IP20"
+  ],
+  "P3e": [
+   620,
+   7,
+   "3000 K",
+   "≥ 90",
+   "IP20"
+  ],
+  "P3f": [
+   620,
+   7,
+   "3000 K",
+   "≥ 90",
+   "IP20"
+  ],
+  "P5d": [
+   620,
+   7,
+   "3000 K",
+   "≥ 90",
+   "IP20"
+  ],
+  "P5e": [
+   620,
+   7,
+   "3000 K",
+   "≥ 90",
+   "IP20"
+  ],
+  "P5f": [
+   620,
+   7,
+   "3000 K",
+   "≥ 90",
+   "IP20"
+  ]
+ }
+}

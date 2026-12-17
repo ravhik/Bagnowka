@@ -1,0 +1,65 @@
+{
+ "id": "AGD-LOD-HAIER-3D70",
+ "nazwa": "Lodówka Haier 70 cm, jedne drzwi chłodziarki + 2 szuflady, wolnostojąca",
+ "kat": "agd",
+ "producent": "Haier",
+ "model": "HTW7720DNGB (czarne szkło) (referencja) — MODEL ZASTĘPCZY do potwierdzenia z tabliczką urządzenia",
+ "wym": [
+  700,
+  675,
+  2006
+ ],
+ "wer": "producent",
+ "zrodlo": [
+  "Haier, instrukcja PL HTW7720DNGB / DNGW, s. 4 i 32: W1 700, D1 600 (korpus), W3 1198,5 (z drzwiami otwartymi), D3 1322, D4 = 100 od ściany; > 10 cm nad i wokół; drzwi odwracalne",
+  "alza.cz HTW7720DNGW: 200,6 × 70 × 67,5 cm"
+ ],
+ "ifc": [
+  "IfcElectricAppliance",
+  "FRIDGE_FREEZER"
+ ],
+ "mont": "scienny",
+ "odst": {
+  "tyl": 100,
+  "bok": 100,
+  "gora": 100
+ },
+ "uzyt": [
+  [
+   -350,
+   -1575,
+   0,
+   350,
+   -675,
+   2006
+  ]
+ ],
+ "serw": [
+  [
+   -450,
+   -1575,
+   0,
+   450,
+   0,
+   2106
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "230V 10 A",
+   "opis": "obwód krytyczny B1"
+  }
+ ],
+ "uwagi": "Ankieta: lodówka Haier 70, czarne szkło; zlecenie P2: jednoskrzydłowe drzwi — tym cechom odpowiada HTW7720DNGB. Podział frontów (drzwi od +84) i położenie zawiasu przyjęte ze zdjęć — zmierzyć. Producent: „nie jest przeznaczone do zabudowy” — wnęka bez frontów na urządzeniu, 10 cm luzu z każdej strony.",
+ "gabaryt_bryly": [
+  700.0,
+  675.0,
+  2006.0
+ ],
+ "trojkaty": 3648,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

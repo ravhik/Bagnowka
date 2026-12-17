@@ -1,0 +1,918 @@
+[
+ {
+  "code": "K00",
+  "title": "Legenda symboli i zasady oznaczeń",
+  "name": "K00_Legenda_symboli_i_zasady_oznaczen",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 1,
+  "pages": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     420.0,
+     297.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\K00.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\K00.dxf"
+ },
+ {
+  "code": "E01",
+  "title": "Plan terenu — instalacje zewnętrzne i doziemne",
+  "name": "E01_Plan_terenu_instalacje_zewnetrzne_i_doziemne",
+  "paper": "A2",
+  "paper_name": "ISO A2 (420.00 x 594.00 MM)",
+  "scale": 150,
+  "pages": [
+   [
+    [
+     -12000.0,
+     -32500.0
+    ],
+    [
+     77100.0,
+     30500.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E01.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E01.dxf"
+ },
+ {
+  "code": "E02",
+  "title": "Rzut parteru — oświetlenie i sterowanie",
+  "name": "E02_Rzut_parteru_oswietlenie_i_sterowanie",
+  "paper": "A2",
+  "paper_name": "ISO A2 (420.00 x 594.00 MM)",
+  "scale": 50,
+  "pages": [
+   [
+    [
+     -2250.0,
+     -19100.0
+    ],
+    [
+     27450.0,
+     1900.0
+    ]
+   ],
+   [
+    [
+     29450.0,
+     -19100.0
+    ],
+    [
+     59150.0,
+     1900.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E02.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E02_print.dxf"
+ },
+ {
+  "code": "E03",
+  "title": "Rzut piętra — oświetlenie i sterowanie",
+  "name": "E03_Rzut_pietra_oswietlenie_i_sterowanie",
+  "paper": "A2",
+  "paper_name": "ISO A2 (420.00 x 594.00 MM)",
+  "scale": 50,
+  "pages": [
+   [
+    [
+     -2050.0,
+     -19100.0
+    ],
+    [
+     27650.0,
+     1900.0
+    ]
+   ],
+   [
+    [
+     29650.0,
+     -19100.0
+    ],
+    [
+     59350.0,
+     1900.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E03.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E03_print.dxf"
+ },
+ {
+  "code": "E04",
+  "title": "Rzut parteru — gniazda, odbiory siłowe, napędy",
+  "name": "E04_Rzut_parteru_gniazda_odbiory_silowe_napedy",
+  "paper": "A2",
+  "paper_name": "ISO A2 (420.00 x 594.00 MM)",
+  "scale": 50,
+  "pages": [
+   [
+    [
+     -2250.0,
+     -19100.0
+    ],
+    [
+     27450.0,
+     1900.0
+    ]
+   ],
+   [
+    [
+     29450.0,
+     -19100.0
+    ],
+    [
+     59150.0,
+     1900.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E04.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E04_print.dxf"
+ },
+ {
+  "code": "E05",
+  "title": "Rzut piętra — gniazda, odbiory siłowe, napędy",
+  "name": "E05_Rzut_pietra_gniazda_odbiory_silowe_napedy",
+  "paper": "A2",
+  "paper_name": "ISO A2 (420.00 x 594.00 MM)",
+  "scale": 50,
+  "pages": [
+   [
+    [
+     -2050.0,
+     -19100.0
+    ],
+    [
+     27650.0,
+     1900.0
+    ]
+   ],
+   [
+    [
+     29650.0,
+     -19100.0
+    ],
+    [
+     59350.0,
+     1900.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E05.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E05_print.dxf"
+ },
+ {
+  "code": "E06",
+  "title": "Rzut parteru — teletechnika, SATEL, HVAC",
+  "name": "E06_Rzut_parteru_teletechnika_SATEL_HVAC",
+  "paper": "A2",
+  "paper_name": "ISO A2 (420.00 x 594.00 MM)",
+  "scale": 50,
+  "pages": [
+   [
+    [
+     -2250.0,
+     -19100.0
+    ],
+    [
+     27450.0,
+     1900.0
+    ]
+   ],
+   [
+    [
+     29450.0,
+     -19100.0
+    ],
+    [
+     59150.0,
+     1900.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E06.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E06_print.dxf"
+ },
+ {
+  "code": "E07",
+  "title": "Rzut piętra — teletechnika, SATEL, HVAC",
+  "name": "E07_Rzut_pietra_teletechnika_SATEL_HVAC",
+  "paper": "A2",
+  "paper_name": "ISO A2 (420.00 x 594.00 MM)",
+  "scale": 50,
+  "pages": [
+   [
+    [
+     -2050.0,
+     -19100.0
+    ],
+    [
+     27650.0,
+     1900.0
+    ]
+   ],
+   [
+    [
+     29650.0,
+     -19100.0
+    ],
+    [
+     59350.0,
+     1900.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E07.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E07_print.dxf"
+ },
+ {
+  "code": "E07.2",
+  "title": "Rzut dachu — PV, LPS, maszt, ogrzewanie rynien",
+  "name": "E07-2_Rzut_dachu_PV_LPS_maszt_ogrzewanie_rynien",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 100,
+  "pages": [
+   [
+    [
+     -2600.0,
+     -20200.0
+    ],
+    [
+     39400.0,
+     9500.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E07.2.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E07.2.dxf"
+ },
+ {
+  "code": "E08",
+  "title": "Trasy kablowe, pion i przepusty; karty pomieszczeń",
+  "name": "E08_Trasy_kablowe_pion_i_przepusty_karty_pomieszczen",
+  "paper": "A2",
+  "paper_name": "ISO A2 (420.00 x 594.00 MM)",
+  "scale": 100,
+  "pages": [
+   [
+    [
+     -3400.0,
+     -31600.0
+    ],
+    [
+     56000.0,
+     10400.0
+    ]
+   ],
+   [
+    [
+     60000.0,
+     -31600.0
+    ],
+    [
+     119400.0,
+     10400.0
+    ]
+   ],
+   [
+    [
+     123400.0,
+     -31600.0
+    ],
+    [
+     182800.0,
+     10400.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E08.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E08.dxf"
+ },
+ {
+  "code": "E10.1",
+  "title": "Schemat strukturalny zasilania budynku",
+  "name": "E10-1_Schemat_strukturalny_zasilania_budynku",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 1,
+  "pages": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     420.0,
+     297.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E10.1.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E10.1.dxf"
+ },
+ {
+  "code": "E10.2",
+  "title": "Schemat zasadniczy RG-E — zasilanie, pomiar i źródła",
+  "name": "E10-2_Schemat_zasadniczy_RG_E_zasilanie_pomiar_i_zrodla",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 1,
+  "pages": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     420.0,
+     297.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E10.2.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E10.2.dxf"
+ },
+ {
+  "code": "E10.3",
+  "title": "Schemat zasadniczy RG-E — odpływy szyny N (RG-Q01…Q18)",
+  "name": "E10-3_Schemat_zasadniczy_RG_E_odplywy_szyny_N_RG_Q01_Q18",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 1,
+  "pages": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     420.0,
+     297.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E10.3.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E10.3.dxf"
+ },
+ {
+  "code": "E10.4",
+  "title": "Schemat zasadniczy RG-E — odpływy szyny B1 (RG-Q31…Q42)",
+  "name": "E10-4_Schemat_zasadniczy_RG_E_odplywy_szyny_B1_RG_Q31_Q42",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 1,
+  "pages": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     420.0,
+     297.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E10.4.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E10.4.dxf"
+ },
+ {
+  "code": "E11.1",
+  "title": "Schemat zasadniczy rozdzielnicy R-AUT (1.14) — sekcja B1",
+  "name": "E11-1_Schemat_zasadniczy_rozdzielnicy_R_AUT_1_14_sekcja_B1",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 1,
+  "pages": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     420.0,
+     297.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E11.1.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E11.1.dxf"
+ },
+ {
+  "code": "E11.2",
+  "title": "Schemat zasadniczy rozdzielnicy R-AUT (1.14) — sekcja N",
+  "name": "E11-2_Schemat_zasadniczy_rozdzielnicy_R_AUT_1_14_sekcja_N",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 1,
+  "pages": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     420.0,
+     297.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E11.2.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E11.2.dxf"
+ },
+ {
+  "code": "E11.3",
+  "title": "Schemat zasadniczy rozdzielnicy RPral (1.03)",
+  "name": "E11-3_Schemat_zasadniczy_rozdzielnicy_RPral_1_03",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 1,
+  "pages": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     420.0,
+     297.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E11.3.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E11.3.dxf"
+ },
+ {
+  "code": "E11.4",
+  "title": "Schemat zasadniczy rozdzielnicy RP1 (2.07)",
+  "name": "E11-4_Schemat_zasadniczy_rozdzielnicy_RP1_2_07",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 1,
+  "pages": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     420.0,
+     297.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E11.4.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E11.4.dxf"
+ },
+ {
+  "code": "E12.1",
+  "title": "Automatyka — połączenia typowe (1/2)",
+  "name": "E12-1_Automatyka_polaczenia_typowe_1_2",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 1,
+  "pages": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     420.0,
+     297.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.1.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.1.dxf"
+ },
+ {
+  "code": "E12.2",
+  "title": "Automatyka — połączenia typowe (2/2): bezpieczeństwo L0, zrzuty N, światła nocne, lustro",
+  "name": "E12-2_Automatyka_polaczenia_typowe_2_2_bezpieczenstwo_L0_zrzuty_N_swiatla_no",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 1,
+  "pages": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     420.0,
+     297.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.2.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.2.dxf"
+ },
+ {
+  "code": "E12.3",
+  "title": "Schemat zacisków RG-A — IO1, IO2",
+  "name": "E12-3_Schemat_zaciskow_RG_A_IO1_IO2",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 1,
+  "pages": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     420.0,
+     297.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.3.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.3.dxf"
+ },
+ {
+  "code": "E12.4",
+  "title": "Schemat zacisków RG-A — IO3, GW",
+  "name": "E12-4_Schemat_zaciskow_RG_A_IO3_GW",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 1,
+  "pages": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     420.0,
+     297.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.4.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.4.dxf"
+ },
+ {
+  "code": "E12.5",
+  "title": "Schemat zacisków R-AUT — IO1, IO2",
+  "name": "E12-5_Schemat_zaciskow_R_AUT_IO1_IO2",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 1,
+  "pages": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     420.0,
+     297.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.5.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.5.dxf"
+ },
+ {
+  "code": "E12.6",
+  "title": "Schemat zacisków R-AUT — PWM, DIM, GW",
+  "name": "E12-6_Schemat_zaciskow_R_AUT_PWM_DIM_GW",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 1,
+  "pages": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     420.0,
+     297.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.6.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.6.dxf"
+ },
+ {
+  "code": "E12.7",
+  "title": "Schemat zacisków RPral — IO1, IO2",
+  "name": "E12-7_Schemat_zaciskow_RPral_IO1_IO2",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 1,
+  "pages": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     420.0,
+     297.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.7.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.7.dxf"
+ },
+ {
+  "code": "E12.8",
+  "title": "Schemat zacisków RPral — IO3, PWM",
+  "name": "E12-8_Schemat_zaciskow_RPral_IO3_PWM",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 1,
+  "pages": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     420.0,
+     297.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.8.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.8.dxf"
+ },
+ {
+  "code": "E12.9",
+  "title": "Schemat zacisków RPral — DIM, GW",
+  "name": "E12-9_Schemat_zaciskow_RPral_DIM_GW",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 1,
+  "pages": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     420.0,
+     297.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.9.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.9.dxf"
+ },
+ {
+  "code": "E12.10",
+  "title": "Schemat zacisków RP1 — IO1, IO2",
+  "name": "E12-10_Schemat_zaciskow_RP1_IO1_IO2",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 1,
+  "pages": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     420.0,
+     297.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.10.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.10.dxf"
+ },
+ {
+  "code": "E12.11",
+  "title": "Schemat zacisków RP1 — PWM, GW",
+  "name": "E12-11_Schemat_zaciskow_RP1_PWM_GW",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 1,
+  "pages": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     420.0,
+     297.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.11.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E12.11.dxf"
+ },
+ {
+  "code": "E13.1",
+  "title": "Sieć LAN / PoE — schemat strukturalny i RACK",
+  "name": "E13-1_Siec_LAN_PoE_schemat_strukturalny_i_RACK",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 1,
+  "pages": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     420.0,
+     297.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E13.1.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E13.1.dxf"
+ },
+ {
+  "code": "E13.2",
+  "title": "System alarmowy SATEL — schemat blokowy i przydział linii",
+  "name": "E13-2_System_alarmowy_SATEL_schemat_blokowy_i_przydzial_linii",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 1,
+  "pages": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     420.0,
+     297.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E13.2.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E13.2.dxf"
+ },
+ {
+  "code": "E14.1",
+  "title": "Widok rozdzielnicy RG-E (garaż 1.15) — rozmieszczenie aparatów",
+  "name": "E14-1_Widok_rozdzielnicy_RG_E_garaz_1_15_rozmieszczenie_aparatow",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 1,
+  "pages": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     420.0,
+     297.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E14.1.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E14.1.dxf"
+ },
+ {
+  "code": "E14.2",
+  "title": "Widok rozdzielnicy RG-A (garaż 1.15) — automatyka",
+  "name": "E14-2_Widok_rozdzielnicy_RG_A_garaz_1_15_automatyka",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 1,
+  "pages": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     420.0,
+     297.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E14.2.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E14.2.dxf"
+ },
+ {
+  "code": "E14.3",
+  "title": "Widok rozdzielnicy R-AUT (1.14) — sekcje B1 i N",
+  "name": "E14-3_Widok_rozdzielnicy_R_AUT_1_14_sekcje_B1_i_N",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 1,
+  "pages": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     420.0,
+     297.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E14.3.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E14.3.dxf"
+ },
+ {
+  "code": "E14.4",
+  "title": "Widok rozdzielnicy RPral (1.03)",
+  "name": "E14-4_Widok_rozdzielnicy_RPral_1_03",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 1,
+  "pages": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     420.0,
+     297.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E14.4.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E14.4.dxf"
+ },
+ {
+  "code": "E14.5",
+  "title": "Widok rozdzielnicy RP1 (2.07)",
+  "name": "E14-5_Widok_rozdzielnicy_RP1_2_07",
+  "paper": "A3",
+  "paper_name": "ISO A3 (297.00 x 420.00 MM)",
+  "scale": 1,
+  "pages": [
+   [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     420.0,
+     297.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E14.5.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E14.5.dxf"
+ },
+ {
+  "code": "E15.1",
+  "title": "Pom. 1.14 i ściana garażu — rzut 1:20 + elewacje ścian, wariant 1 (rev1)",
+  "name": "E15-1_Pom_1_14_i_sciana_garazu_rzut_1_20_elewacje_scian_wariant_1_rev1",
+  "paper": "A1",
+  "paper_name": "ISO A1 (594.00 x 841.00 MM)",
+  "scale": 20,
+  "pages": [
+   [
+    [
+     -1200.0,
+     -16040.0
+    ],
+    [
+     15620.0,
+     -4160.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E15.1.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E15.1.dxf"
+ },
+ {
+  "code": "E15.2",
+  "title": "Pom. 1.14 i ściana garażu — rzut 1:20 + elewacje ścian, wariant 2 (koordynacja)",
+  "name": "E15-2_Pom_1_14_i_sciana_garazu_rzut_1_20_elewacje_scian_wariant_2_koordynacj",
+  "paper": "A1",
+  "paper_name": "ISO A1 (594.00 x 841.00 MM)",
+  "scale": 20,
+  "pages": [
+   [
+    [
+     -1200.0,
+     -16040.0
+    ],
+    [
+     15620.0,
+     -4160.0
+    ]
+   ]
+  ],
+  "dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E15.2.dxf",
+  "plot_dxf": "C:\\Projects\\Bagnowka\\Projekt wykonawczy rev2\\_generator\\out\\E15.2.dxf"
+ }
+]

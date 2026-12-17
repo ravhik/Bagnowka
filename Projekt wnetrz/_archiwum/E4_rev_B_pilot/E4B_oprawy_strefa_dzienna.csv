@@ -1,0 +1,23 @@
+﻿ID;Pom.;Rodzaj;x / odcinki [mm];Strumień;Rozsył;Barwa;CRI;Obwód / sterowanie;Względem rev2;Położenie — z czego wynika
+Ku1d;1.11;DL;(3000, -9607);900 lm;36;3000 K;≥ 95, R9 > 50;IO1.DO01 (Ku1);nowa (4. oprawa linii blatu);"Linia blatu x 3,00; rytm 0,80 m od osi zlewu — nad narożnikiem roboczym przy słupkach"
+Ku1c;1.11;DL;(3000, -10407);900 lm;36;3000 K;≥ 95, R9 > 50;IO1.DO01 (Ku1);przesunięta 0,12 m (rytm);"Linia blatu; nad kącikiem kawowym"
+Ku1b;1.11;DL;(3000, -11207);900 lm;36;3000 K;≥ 95, R9 > 50;IO1.DO01 (Ku1);przesunięta 0,06 m (oś zlewu);"Linia blatu; dokładnie w osi zlewu (oś odniesienia rytmu)"
+Ku1a;1.11;DL;(3000, -12007);900 lm;36;3000 K;≥ 95, R9 > 50;IO1.DO01 (Ku1);przesunięta 0,53 m — w rev2 nad kominem okapu;"Linia blatu; nad strefą przygotowania (zmywarka), 0,55 m od osi okapu — płyta ma światło okapu"
+Ku2;1.11;PEN;((5058, -11180), (5058, -12780));2600 lm;—;3000 K;≥ 90;IO1.DO02 (Ku2);bez zmian (Δ 1 cm);"Lampa liniowa 160 cm w osi półwyspu, środek w połowie długości (−11,98), po 0,40 m od końców; spód 80 cm nad blatem (+1,71)"
+Ku3;1.11;LED;[((3261, -9700), (3261, -13150)), ((4558, -10800), (4558, -13150))];300 lm/m;—;2700 K;≥ 90;PWM1.CH4-5 (A);zmiana: cokół zamiast podszafkowej (brak szafek wiszących);LED w cokole ciągu zach. i półwyspu od strony przejścia — światło nocne, podświetlona posadzka przejścia
+Ku4a;1.11;DL;(4200, -10070);800 lm;60;3000 K;≥ 90;nowy DIM z rezerwy R-AUT (oś komunikacji);nowa;"Oś komunikacji y −10,07, rytm 1,50 m; 0,46 m przed frontami piekarnika i lodówki; w jednej linii z wywiewem 1.11 (x 4,20)"
+Ku4b;1.11;DL;(5700, -10070);800 lm;60;3000 K;≥ 90;jw.;nowa;Oś komunikacji, rytm 1,50 m — przy wejściu z płn. i końcu półwyspu
+J1;1.10;PEN;((7200, -11530), (8700, -11530));1500 lm + 700 lm ↑;—;2700 → 1800 K (dim-to-warm);≥ 95;DIM2.O1 (J1);przesunięta 4,6 cm do środka stołu;"Lampa liniowa 150 cm w środku stołu, końce w osiach skrajnych krzeseł (7,20 / 8,70); spód 75 cm nad blatem (+1,50); 30 % w górę na sufit"
+J2;1.10;STEP;((5900, -9078), (9800, -9078));120 lm/m;—;2700 K;≥ 90;PWM1.CH1-2 (C);bez zmian;LED pod noskami 15 stopni (rev2)
+J3;1.10;LED;[((5600, -13190), (8780, -13190))];600 lm/m;—;2700 K;≥ 90;PWM1.CH3 (A);"długość 4 → 3,2 m; 2700 K zamiast 3000 K";LED w pasie GK z karniszem (D1) nad przeszkleniem HS: świecąca zasłona — brak efektu czarnego lustra
+J4a;1.10;DL;(7200, -10070);800 lm;60;3000 K;≥ 90;nowy DIM (oś komunikacji, z Ku4);nowa;"Oś komunikacji; x = oś krzesła zach. (7,20) — symetrycznie do osi stołu"
+J4b;1.10;DL;(8700, -10070);800 lm;60;3000 K;≥ 90;jw.;nowa;"Oś komunikacji; x = oś krzesła wsch. (8,70); między J4a i J4b nawiew 1.10 w osi stołu"
+J4c;1.10;DL;(10200, -10070);800 lm;60;3000 K;≥ 90;jw.;nowa;Oś komunikacji, rytm 1,50 m — 0,32 m za pierwszym stopniem: oświetla wejście na schody
+J4d;1.10;DL;(10945, -12305);800 lm;60;3000 K;≥ 90;jw.;nowa;"Przejście jadalnia–salon: x = środek między końcem stołu rozłożonego (10,35) a ścianą WC (11,54); y = połowa między krawędzią stołu (−12,03) a linią salonu (−12,58)"
+S1a;1.09;DL;(11250, -15060);600 lm;24;2700 → 1800 K (dim-to-warm);≥ 95;DIM1.O1 (S1);przesunięta 1,4 m — w rev2 nad oparciem sofy;"Nad środkiem stolika kawowego, na osi TV; 0,9 m od głów na szezlongu"
+S1b;1.09;SP;(12490, -12900);500 lm;20;2700 K;≥ 95;DIM1.O1 (S1);przesunięta 3,4 m — w rev2 nad szezlongiem;"Oś kominka (11,52…13,46); 0,29 m od lica — światło ślizgowe na okładzinie"
+S2a;1.09;DL;(12300, -13760);900 lm;36;2700 → 1800 K (dim-to-warm);≥ 95;DIM1.O2 (S2);rev2: 1 punkt S2 → para;"x: połowa odstępu stolik–szafka RTV; y: oś TV + 1,30 = linia boku szafki RTV; 0,62 m od głowy w fotelu"
+S2b;1.09;DL;(12300, -16360);900 lm;36;2700 → 1800 K (dim-to-warm);≥ 95;DIM1.O2 (S2);nowa (para S2);Symetrycznie: oś TV − 1,30 = linia drugiego boku szafki
+S3a;1.09;LED;[((9380, -13250), (9380, -17000))];700 lm/m;—;1800–4000 K (CCT);≥ 90;PWM2.CH1-2 (C);S3 ≈6 m → 2 sekcje 3,75 + 4,2 m;Szczelina wall-grazing przy ścianie zach. nad sofą (D1-W): światło na ścianie za siedzącymi, nie na głowach
+S3b;1.09;LED;[((9280, -17150), (13460, -17150))];700 lm/m;—;1800–4000 K (CCT);≥ 90;2 kanały z rezerwy PWM2 (WE);osobna sekcja (scena Film);LED w pasie GK z karniszem nad przeszkleniem płd. (D1): świecąca zasłona wieczorem
+S4;1.09;LED;[((13420, -14400), (13420, -15720))];300 lm/m;—;CCT (Film: 6500 K 10 %);≥ 90;PWM2.CH3 (C);zmiana: za ekranem zamiast pionu w narożu;Podświetlenie tła za ekranem (bias light) — zmniejsza kontrast i zmęczenie oczu przy filmie

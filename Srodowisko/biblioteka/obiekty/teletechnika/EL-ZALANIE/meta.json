@@ -1,0 +1,57 @@
+{
+ "id": "EL-ZALANIE",
+ "nazwa": "Czujnik zalania",
+ "kat": "teletechnika",
+ "producent": "—",
+ "model": "wg projektu SSWiN",
+ "wym": [
+  60,
+  60,
+  25
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "rev2 ZAxx"
+ ],
+ "ifc": [
+  "IfcSensor",
+  "MOISTURESENSOR"
+ ],
+ "mont": "wolny",
+ "uzyt": [
+  [
+   -100,
+   -100,
+   0,
+   100,
+   100,
+   50
+  ]
+ ],
+ "serw": [
+  [
+   -100,
+   -400,
+   0,
+   100,
+   100,
+   300
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "12 V"
+  }
+ ],
+ "gabaryt_bryly": [
+  60.0,
+  60.0,
+  25.0
+ ],
+ "trojkaty": 352,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

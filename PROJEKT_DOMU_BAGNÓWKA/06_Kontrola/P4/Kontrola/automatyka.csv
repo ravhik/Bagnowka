@@ -1,0 +1,186 @@
+﻿Element;Sprawdzenie;Stan;Wynik
+KL10 k1;adres IO1.DI01;w module: KL10.k1;OK
+KL10 k2;adres PWM1.IN1;w module: KL10.k2;OK
+KL11 k1;adres IO1.DI02;w module: KL11.k1;OK
+KL11 k2;adres PWM1.IN2;w module: KL11.k2;OK
+KL11 k3;adres IO2.DI01;w module: KL11.k3;OK
+KL11 k4;adres IO2.DI02;w module: KL11.k4;OK
+KL24 k1;adres IO1.DI03;w module: KL24.k1;OK
+KL24 k2;adres IO1.DI04;w module: KL24.k2;OK
+KL24 k3;adres PWM2.IN1;w module: KL24.k3;OK
+KL24 k4;adres PWM2.IN2;w module: KL24.k4;OK
+KL24 k5;adres IO2.DI03;w module: KL24.k5;OK
+KL24 k6;adres IO2.DI04;w module: KL24.k6;OK
+KL25 k1;adres IO1.DI05;w module: KL25.k1 + KL26.k1;OK
+KL25 k2;adres PWM1.IN3;w module: KL25.k2;OK
+KL25 k3;adres PWM1.IN5;w module: KL25.k3;OK
+KL25 k4;adres IO1.DI06;w module: KL25.k4 + KL26.k2;OK
+KL25 k4;adres PWM1.IN6;w module: KL25.k4 + KL26.k2;OK
+MW5;adres IO1.DI07;w module: MW5;OK
+MW5;adres PWM1.IN4;w module: MW5;OK
+CZ4;adres IO1.DI09;w module: CZ4;OK
+GN22;adres IO1.DI12;w module: K-OK;OK
+TK01;adres IO1.DI11;w module: TK01;OK
+KL26 k1;adres IO1.DI05;w module: KL25.k1 + KL26.k1;OK
+KL26 k2;adres IO1.DI06;w module: KL25.k4 + KL26.k2;OK
+KL26 k2;adres PWM1.IN6;w module: KL25.k4 + KL26.k2;OK
+N5;wyjścia DO01/DO02;;OK
+N6;wyjścia DO03/DO04;;OK
+N7;wyjścia DO05/DO06;;OK
+N8;wyjścia DO07/DO08;;OK
+Ku1e;tor IO1.DO01 (Ku1);Ku1;OK
+Ku1e;obwód RA-Q02 obejmuje Ku1;Oświetlenie 1.11–1.14: Ku1, Śl1, Sp1, Sp2, PG1, HA1 (rezerwa);OK
+Ku1d;tor IO1.DO01 (Ku1);Ku1;OK
+Ku1d;obwód RA-Q02 obejmuje Ku1;Oświetlenie 1.11–1.14: Ku1, Śl1, Sp1, Sp2, PG1, HA1 (rezerwa);OK
+Ku1c;tor IO1.DO01 (Ku1);Ku1;OK
+Ku1c;obwód RA-Q02 obejmuje Ku1;Oświetlenie 1.11–1.14: Ku1, Śl1, Sp1, Sp2, PG1, HA1 (rezerwa);OK
+Ku1b;tor IO1.DO01 (Ku1);Ku1;OK
+Ku1b;obwód RA-Q02 obejmuje Ku1;Oświetlenie 1.11–1.14: Ku1, Śl1, Sp1, Sp2, PG1, HA1 (rezerwa);OK
+Ku1a;tor IO1.DO01 (Ku1);Ku1;OK
+Ku1a;obwód RA-Q02 obejmuje Ku1;Oświetlenie 1.11–1.14: Ku1, Śl1, Sp1, Sp2, PG1, HA1 (rezerwa);OK
+Ku2;tor PWM1.CH6 (Ku2);Ku2;OK
+Ku2;obwód RA-Q03 obejmuje Ku2;LZ2 — zasilacz LED 24 V grupy A, 150 W (J3, Ku2, Ku3, Ku6) w przedziale R-AUT;OK
+Ku4a;tor IO1.DO13 (Ku4);Ku4;OK
+Ku4a;obwód RA-Q01 obejmuje Ku4;Oświetlenie 1.09–1.11: S1, S2, J1, Ku4, J4, LZ-S (S3, S4), LZ-J (J2), PN3 (rezerwa), HA1-R;OK
+Ku4b;tor IO1.DO13 (Ku4);Ku4;OK
+Ku4b;obwód RA-Q01 obejmuje Ku4;Oświetlenie 1.09–1.11: S1, S2, J1, Ku4, J4, LZ-S (S3, S4), LZ-J (J2), PN3 (rezerwa), HA1-R;OK
+J1;tor DIM2.O1 (J1);J1;OK
+J1;obwód RA-Q01 obejmuje J1;Oświetlenie 1.09–1.11: S1, S2, J1, Ku4, J4, LZ-S (S3, S4), LZ-J (J2), PN3 (rezerwa), HA1-R;OK
+J4a;tor DIM3.O1 (J4);J4;OK
+J4a;obwód RA-Q01 obejmuje J4;Oświetlenie 1.09–1.11: S1, S2, J1, Ku4, J4, LZ-S (S3, S4), LZ-J (J2), PN3 (rezerwa), HA1-R;OK
+J4b;tor DIM3.O1 (J4);J4;OK
+J4b;obwód RA-Q01 obejmuje J4;Oświetlenie 1.09–1.11: S1, S2, J1, Ku4, J4, LZ-S (S3, S4), LZ-J (J2), PN3 (rezerwa), HA1-R;OK
+J4c;tor DIM3.O1 (J4);J4;OK
+J4c;obwód RA-Q01 obejmuje J4;Oświetlenie 1.09–1.11: S1, S2, J1, Ku4, J4, LZ-S (S3, S4), LZ-J (J2), PN3 (rezerwa), HA1-R;OK
+J4d;tor DIM3.O1 (J4);J4;OK
+J4d;obwód RA-Q01 obejmuje J4;Oświetlenie 1.09–1.11: S1, S2, J1, Ku4, J4, LZ-S (S3, S4), LZ-J (J2), PN3 (rezerwa), HA1-R;OK
+S1a;tor DIM1.O1 (S1);S1;OK
+S1a;obwód RA-Q01 obejmuje S1;Oświetlenie 1.09–1.11: S1, S2, J1, Ku4, J4, LZ-S (S3, S4), LZ-J (J2), PN3 (rezerwa), HA1-R;OK
+S1b;tor DIM1.O1 (S1);S1;OK
+S1b;obwód RA-Q01 obejmuje S1;Oświetlenie 1.09–1.11: S1, S2, J1, Ku4, J4, LZ-S (S3, S4), LZ-J (J2), PN3 (rezerwa), HA1-R;OK
+S2a;tor DIM1.O2 (S2);S2;OK
+S2a;obwód RA-Q01 obejmuje S2;Oświetlenie 1.09–1.11: S1, S2, J1, Ku4, J4, LZ-S (S3, S4), LZ-J (J2), PN3 (rezerwa), HA1-R;OK
+S2b;tor DIM1.O2 (S2);S2;OK
+S2b;obwód RA-Q01 obejmuje S2;Oświetlenie 1.09–1.11: S1, S2, J1, Ku4, J4, LZ-S (S3, S4), LZ-J (J2), PN3 (rezerwa), HA1-R;OK
+Sp1;tor IO1.DO04 (Sp1);Sp1;OK
+Sp1;obwód RA-Q02 obejmuje Sp1;Oświetlenie 1.11–1.14: Ku1, Śl1, Sp1, Sp2, PG1, HA1 (rezerwa);OK
+Ku3;tor PWM1.CH4-5 (A);Ku3;OK
+Ku3;obwód RA-Q03 obejmuje Ku3;LZ2 — zasilacz LED 24 V grupy A, 150 W (J3, Ku2, Ku3, Ku6) w przedziale R-AUT;OK
+J2;tor PWM1.CH1-2 (C);J2 → LZ-J;OK
+J2;obwód RA-Q01 obejmuje J2;Oświetlenie 1.09–1.11: S1, S2, J1, Ku4, J4, LZ-S (S3, S4), LZ-J (J2), PN3 (rezerwa), HA1-R;OK
+J3;tor PWM1.CH3 (A);J3;OK
+J3;obwód RA-Q03 obejmuje J3;LZ2 — zasilacz LED 24 V grupy A, 150 W (J3, Ku2, Ku3, Ku6) w przedziale R-AUT;OK
+S3;tor PWM2.CH1-2 (C);S3 → LZ-S;OK
+S3;regulacja barwy: 2 kanały;PWM2.CH1-2 (C);OK
+S3;obwód RA-Q01 obejmuje S3;Oświetlenie 1.09–1.11: S1, S2, J1, Ku4, J4, LZ-S (S3, S4), LZ-J (J2), PN3 (rezerwa), HA1-R;OK
+S4;tor PWM2.CH3-4 (C);S4 → LZ-S;OK
+S4;regulacja barwy: 2 kanały;PWM2.CH3-4 (C);OK
+S4;obwód RA-Q01 obejmuje S4;Oświetlenie 1.09–1.11: S1, S2, J1, Ku4, J4, LZ-S (S3, S4), LZ-J (J2), PN3 (rezerwa), HA1-R;OK
+Sp2a;tor IO1.DO06;Sp2;OK
+Sp2a;obwód RA-Q02 obejmuje Sp2;Oświetlenie 1.11–1.14: Ku1, Śl1, Sp1, Sp2, PG1, HA1 (rezerwa);OK
+Sp2b;tor IO1.DO06;Sp2;OK
+Sp2b;obwód RA-Q02 obejmuje Sp2;Oświetlenie 1.11–1.14: Ku1, Śl1, Sp1, Sp2, PG1, HA1 (rezerwa);OK
+Ku6;tor PWM1.CH7 (A);Ku6;OK
+Ku6;obwód RA-Q03 obejmuje Ku6;LZ2 — zasilacz LED 24 V grupy A, 150 W (J3, Ku2, Ku3, Ku6) w przedziale R-AUT;OK
+GN14;obwód RA-Q04 obejmuje punkt;Gniazda RTV salonu GN14, GN15;OK
+GN15;obwód RA-Q04 obejmuje punkt;Gniazda RTV salonu GN14, GN15;OK
+GN16;obwód RA-Q05 obejmuje punkt;"Gniazda salonu GN16, GN59; stacja robota GN17, odkurzacz GN82";OK
+GN59;obwód RA-Q05 obejmuje punkt;"Gniazda salonu GN16, GN59; stacja robota GN17, odkurzacz GN82";OK
+GN17;obwód RA-Q05 obejmuje punkt;"Gniazda salonu GN16, GN59; stacja robota GN17, odkurzacz GN82";OK
+GN18;obwód RA-Q07 obejmuje punkt;Lodówka GN18;OK
+GN19;obwód RA-Q23 obejmuje punkt;Zmywarka GN19;OK
+GN20;obwód RA-Q25 obejmuje punkt;Okap GN22 i wentylator dachowy (przez K-OK) + GN20;OK
+GN21;obwód RA-Q22 obejmuje punkt;Piekarnik GN21;OK
+GN22;obwód RA-Q25 obejmuje punkt;Okap GN22 i wentylator dachowy (przez K-OK) + GN20;OK
+GN23;obwód RA-Q09 obejmuje punkt;Blat kuchni GN23 + GN80;OK
+GN24;obwód RA-Q24 obejmuje punkt;Kącik kawowy GN24;OK
+GN25;obwód RA-Q29 obejmuje punkt;Półwysep GN25 + GN81;OK
+GN27;obwód RA-Q08 obejmuje punkt;Chłodziarka w spiżarni GN27;OK
+GN28;obwód RA-Q26 obejmuje punkt;Spiżarnia A: AirFryer GN28 + rezerwa GN83;OK
+GN29;obwód RA-Q27 obejmuje punkt;Spiżarnia B: mikrofalówka i robot GN29;OK
+W4;obwód RA-Q21 obejmuje punkt;Płyta indukcyjna W4;OK
+GN80;obwód RA-Q09 obejmuje punkt;Blat kuchni GN23 + GN80;OK
+GN81;obwód RA-Q29 obejmuje punkt;Półwysep GN25 + GN81;OK
+GN82;obwód RA-Q05 obejmuje punkt;"Gniazda salonu GN16, GN59; stacja robota GN17, odkurzacz GN82";OK
+GN83;obwód RA-Q26 obejmuje punkt;Spiżarnia A: AirFryer GN28 + rezerwa GN83;OK
+Pełne (Goście / sprzątanie) / IO1.DO01;przekaźnik: tylko 0 albo 100 %;[1.0];OK
+Pełne (Goście / sprzątanie) / PWM1.CH6;jeden poziom na kanał;[1.0];OK
+Pełne (Goście / sprzątanie) / IO1.DO13;przekaźnik: tylko 0 albo 100 %;[1.0];OK
+Pełne (Goście / sprzątanie) / DIM2.O1;jeden poziom na kanał;[1.0];OK
+Pełne (Goście / sprzątanie) / DIM3.O1;jeden poziom na kanał;[1.0];OK
+Pełne (Goście / sprzątanie) / DIM1.O1;jeden poziom na kanał;[1.0];OK
+Pełne (Goście / sprzątanie) / DIM1.O2;jeden poziom na kanał;[1.0];OK
+Pełne (Goście / sprzątanie) / IO1.DO04;przekaźnik: tylko 0 albo 100 %;[1.0];OK
+Pełne (Goście / sprzątanie) / PWM1.CH4-5;jeden poziom na kanał;[1.0];OK
+Pełne (Goście / sprzątanie) / PWM1.CH1-2;jeden poziom na kanał;[1.0];OK
+Pełne (Goście / sprzątanie) / PWM1.CH3;jeden poziom na kanał;[1.0];OK
+Pełne (Goście / sprzątanie) / PWM2.CH1-2;jeden poziom na kanał;[1.0];OK
+Pełne (Goście / sprzątanie) / PWM2.CH3-4;jeden poziom na kanał;[1.0];OK
+Pełne (Goście / sprzątanie) / IO1.DO06;przekaźnik: tylko 0 albo 100 %;[1.0];OK
+Pełne (Goście / sprzątanie) / PWM1.CH7;jeden poziom na kanał;[1.0];OK
+Gotowanie / IO1.DO01;przekaźnik: tylko 0 albo 100 %;[1];OK
+Gotowanie / PWM1.CH6;jeden poziom na kanał;[1];OK
+Gotowanie / IO1.DO13;przekaźnik: tylko 0 albo 100 %;[1];OK
+Gotowanie / DIM2.O1;jeden poziom na kanał;[0.3];OK
+Gotowanie / DIM3.O1;jeden poziom na kanał;[0.6];OK
+Gotowanie / DIM1.O1;jeden poziom na kanał;[0];OK
+Gotowanie / DIM1.O2;jeden poziom na kanał;[0];OK
+Gotowanie / IO1.DO04;przekaźnik: tylko 0 albo 100 %;[1.0];OK
+Gotowanie / PWM1.CH4-5;jeden poziom na kanał;[0];OK
+Gotowanie / PWM1.CH1-2;jeden poziom na kanał;[0.3];OK
+Gotowanie / PWM1.CH3;jeden poziom na kanał;[0.4];OK
+Gotowanie / PWM2.CH1-2;jeden poziom na kanał;[0.3];OK
+Gotowanie / PWM2.CH3-4;jeden poziom na kanał;[0];OK
+Gotowanie / IO1.DO06;przekaźnik: tylko 0 albo 100 %;[1.0];OK
+Gotowanie / PWM1.CH7;jeden poziom na kanał;[1];OK
+Kolacja / IO1.DO01;przekaźnik: tylko 0 albo 100 %;[0];OK
+Kolacja / PWM1.CH6;jeden poziom na kanał;[0.2];OK
+Kolacja / IO1.DO13;przekaźnik: tylko 0 albo 100 %;[0];OK
+Kolacja / DIM2.O1;jeden poziom na kanał;[0.6];OK
+Kolacja / DIM3.O1;jeden poziom na kanał;[0];OK
+Kolacja / DIM1.O1;jeden poziom na kanał;[0.35];OK
+Kolacja / DIM1.O2;jeden poziom na kanał;[0];OK
+Kolacja / IO1.DO04;przekaźnik: tylko 0 albo 100 %;[1.0];OK
+Kolacja / PWM1.CH4-5;jeden poziom na kanał;[0.3];OK
+Kolacja / PWM1.CH1-2;jeden poziom na kanał;[0.3];OK
+Kolacja / PWM1.CH3;jeden poziom na kanał;[0.4];OK
+Kolacja / PWM2.CH1-2;jeden poziom na kanał;[0.4];OK
+Kolacja / PWM2.CH3-4;jeden poziom na kanał;[0.3];OK
+Kolacja / IO1.DO06;przekaźnik: tylko 0 albo 100 %;[1.0];OK
+Kolacja / PWM1.CH7;jeden poziom na kanał;[0.4];OK
+Film / IO1.DO01;przekaźnik: tylko 0 albo 100 %;[0];OK
+Film / PWM1.CH6;jeden poziom na kanał;[0];OK
+Film / IO1.DO13;przekaźnik: tylko 0 albo 100 %;[0];OK
+Film / DIM2.O1;jeden poziom na kanał;[0];OK
+Film / DIM3.O1;jeden poziom na kanał;[0];OK
+Film / DIM1.O1;jeden poziom na kanał;[0];OK
+Film / DIM1.O2;jeden poziom na kanał;[0];OK
+Film / IO1.DO04;przekaźnik: tylko 0 albo 100 %;[1.0];OK
+Film / PWM1.CH4-5;jeden poziom na kanał;[0.1];OK
+Film / PWM1.CH1-2;jeden poziom na kanał;[0.1];OK
+Film / PWM1.CH3;jeden poziom na kanał;[0];OK
+Film / PWM2.CH1-2;jeden poziom na kanał;[0];OK
+Film / PWM2.CH3-4;jeden poziom na kanał;[0.1];OK
+Film / IO1.DO06;przekaźnik: tylko 0 albo 100 %;[1.0];OK
+Film / PWM1.CH7;jeden poziom na kanał;[0];OK
+Noc / IO1.DO01;przekaźnik: tylko 0 albo 100 %;[0];OK
+Noc / PWM1.CH6;jeden poziom na kanał;[0];OK
+Noc / IO1.DO13;przekaźnik: tylko 0 albo 100 %;[0];OK
+Noc / DIM2.O1;jeden poziom na kanał;[0];OK
+Noc / DIM3.O1;jeden poziom na kanał;[0];OK
+Noc / DIM1.O1;jeden poziom na kanał;[0];OK
+Noc / DIM1.O2;jeden poziom na kanał;[0];OK
+Noc / IO1.DO04;przekaźnik: tylko 0 albo 100 %;[1.0];OK
+Noc / PWM1.CH4-5;jeden poziom na kanał;[0.3];OK
+Noc / PWM1.CH1-2;jeden poziom na kanał;[0.1];OK
+Noc / PWM1.CH3;jeden poziom na kanał;[0];OK
+Noc / PWM2.CH1-2;jeden poziom na kanał;[0];OK
+Noc / PWM2.CH3-4;jeden poziom na kanał;[0];OK
+Noc / IO1.DO06;przekaźnik: tylko 0 albo 100 %;[1.0];OK
+Noc / PWM1.CH7;jeden poziom na kanał;[0];OK
+IO1.DO01;prąd wyjścia ≤ 10 A;0.22 A;OK
+IO1.DO13;prąd wyjścia ≤ 10 A;0.08 A;OK
+IO1.DO04;prąd wyjścia ≤ 10 A;0.08 A;OK
+RA-Q01;zabezpieczenie ≤ prąd styku 10 A;B10;OK
+RA-Q02;zabezpieczenie ≤ prąd styku 10 A;B10;OK
+RA-Q06;zabezpieczenie ≤ prąd styku 10 A;B10;OK

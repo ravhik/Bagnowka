@@ -1,0 +1,16 @@
+﻿Pom.;Nazwa;Pow. m2;Liczba opraw;ΣΦ lm;Cel E_m lx;E_avg analit. lx;Ocena (NIE zastępuje DIALux)
+1.01;Wiatrołap;9.05;6;5010;150;239;"OK (analitycznie; wymaga DIALux IES)"
+1.02;Komunikacja;6.78;4;3200;100;204;"OK (analitycznie; wymaga DIALux IES)"
+1.03;Pralnia;6.84;2;3200;300;202;DO WERYFIKACJI w DIALux (wspomóc zadaniowo)
+1.04;Pokój (gabinet);13.47;7;6580;500;234;DO WERYFIKACJI w DIALux (wspomóc zadaniowo)
+1.05;Łazienka;6.92;6;6000;300;375;"OK (analitycznie; wymaga DIALux IES)"
+1.06;Garderoba;4.57;4;3200;200;302;"OK (analitycznie; wymaga DIALux IES)"
+1.07;Sypialnia;21.73;10;8240;150;182;"OK (analitycznie; wymaga DIALux IES)"
+1.08;WC;2.95;3;3000;200;439;"OK (analitycznie; wymaga DIALux IES)"
+1.09;Salon;19.84;6;4200;200;102;DO WERYFIKACJI w DIALux (wspomóc zadaniowo)
+1.10;Jadalnia i komunikacja;24.52;7;5520;250;108;DO WERYFIKACJI w DIALux (wspomóc zadaniowo)
+1.11;Kuchnia;15.35;10;9500;400;297;DO WERYFIKACJI w DIALux (wspomóc zadaniowo)
+1.12;Garderoba (śluza);5.46;2;2600;200;206;"OK (analitycznie; wymaga DIALux IES)"
+1.13;Spiżarnia;4.78;3;2800;200;253;"OK (analitycznie; wymaga DIALux IES)"
+1.14;Pom. techniczne;7.83;1;2500;200;138;DO WERYFIKACJI w DIALux (wspomóc zadaniowo)
+1.15;Garaż;49.02;5;16800;150;165;"OK (analitycznie; wymaga DIALux IES)"

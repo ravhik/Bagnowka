@@ -1,0 +1,52 @@
+{
+ "id": "DEK-WITRYNA-S",
+ "nazwa": "Szkło i porcelana w smukłej witrynie",
+ "kat": "dekoracje",
+ "producent": "—",
+ "model": "aranżacja",
+ "wym": [
+  850,
+  165,
+  1200
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "aranżacja"
+ ],
+ "ifc": [
+  "IfcFurniture",
+  "USERDEFINED"
+ ],
+ "mont": "scienny",
+ "uzyt": [
+  [
+   -425,
+   -365,
+   0,
+   425,
+   0,
+   1300
+  ]
+ ],
+ "serw": [
+  [
+   -425,
+   -365,
+   0,
+   425,
+   0,
+   1300
+  ]
+ ],
+ "gabaryt_bryly": [
+  850.0,
+  165.0,
+  1200.0
+ ],
+ "trojkaty": 9456,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

@@ -1,0 +1,14 @@
+# Środowisko projektowe Bagnówka — Python 3.13 (systemowy). Instalacja: uv pip install --native-tls --python .venv/Scripts/python.exe -r requirements.txt
+ezdxf==1.4.5                  # DXF: arkusze, biblioteka 2D, kontrola rysunków
+ifcopenshell==0.9.0.post1     # IFC4: budowa, walidacja, geometria
+ifctester==0.9.0              # wymagania IDS
+shapely==2.2.0                # geometria 2D
+numpy==2.5.5
+PyYAML==6.0.4                 # dane nadrzędne
+pymupdf==2.2                  # podgląd i składanie PDF
+openpyxl==3.1.5               # zestawienia XLSX
+pillow==13.0.0                # szerokości napisów, ocena renderów
+trimesh==5.2.5                # siatki, GLB, przekroje
+matplotlib==3.11.2            # izolinie natężenia (izoluksy)
+mcp==1.30.0                   # klient testowy MCP (serwer Blender wymaga < 2)
+pytest==9.2.0                 # wymagany przez ifcopenshell.validate (reguły EXPRESS)

@@ -1,0 +1,59 @@
+{
+ "id": "AGD-EKSPRES-SOLIS",
+ "nazwa": "Ekspres kolbowy Solis Barista Perfetta Plus",
+ "kat": "agd",
+ "producent": "Solis",
+ "model": "Typ 1170",
+ "wym": [
+  187,
+  372,
+  321
+ ],
+ "wer": "handlowe",
+ "zrodlo": [
+  "karta Solis (worldshop.eu/1759408): B × T × H 18,7 × 37,2 × 32,1 cm",
+  "galaxus.ch — te same wartości"
+ ],
+ "ifc": [
+  "IfcElectricAppliance",
+  "VENDINGMACHINE"
+ ],
+ "mont": "blat",
+ "uzyt": [
+  [
+   -200,
+   -600,
+   0,
+   200,
+   0,
+   500
+  ]
+ ],
+ "serw": [
+  [
+   -200,
+   -600,
+   0,
+   200,
+   0,
+   600
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "230V 10 A"
+  }
+ ],
+ "uwagi": "Zbiornik wody wyjmowany do góry — wolne ≥ 25 cm nad urządzeniem.",
+ "gabaryt_bryly": [
+  187.0,
+  372.0,
+  321.0
+ ],
+ "trojkaty": 3464,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

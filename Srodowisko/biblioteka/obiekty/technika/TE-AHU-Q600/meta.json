@@ -1,0 +1,67 @@
+{
+ "id": "TE-AHU-Q600",
+ "nazwa": "Centrala wentylacyjna Zehnder ComfoAir Q600",
+ "kat": "technika",
+ "producent": "Zehnder",
+ "model": "ComfoAir Q600",
+ "wym": [
+  725,
+  570,
+  850
+ ],
+ "wer": "producent",
+ "zrodlo": [
+  "zehnder — karta Q600 (La 725 × P 570 × H 850), króćce Ø180"
+ ],
+ "ifc": [
+  "IfcUnitaryEquipment",
+  "AIRHANDLER"
+ ],
+ "mont": "scienny",
+ "odst": {
+  "front": 600
+ },
+ "uzyt": [
+  [
+   -362,
+   -870,
+   0,
+   362,
+   -570,
+   850
+  ]
+ ],
+ "serw": [
+  [
+   -363,
+   -1170,
+   0,
+   363,
+   0,
+   1200
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "4 × Ø180"
+  },
+  {
+   "typ": "230V"
+  },
+  {
+   "typ": "skropliny"
+  }
+ ],
+ "uwagi": "PW IS przyjął rzut 570 × 440 — do korekty przy rewizji PW IS.",
+ "gabaryt_bryly": [
+  725.0,
+  570.0,
+  850.0
+ ],
+ "trojkaty": 1764,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

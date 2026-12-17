@@ -1,0 +1,52 @@
+{
+ "id": "DEK-MISA",
+ "nazwa": "Misa drewniana",
+ "kat": "dekoracje",
+ "producent": "—",
+ "model": "—",
+ "wym": [
+  320,
+  320,
+  90
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "wizualizacja"
+ ],
+ "ifc": [
+  "IfcFurnishingElement",
+  null
+ ],
+ "mont": "wolny",
+ "uzyt": [
+  [
+   -200,
+   -200,
+   0,
+   200,
+   200,
+   200
+  ]
+ ],
+ "serw": [
+  [
+   -200,
+   -400,
+   0,
+   200,
+   -200,
+   200
+  ]
+ ],
+ "gabaryt_bryly": [
+  320.0,
+  320.0,
+  90.0
+ ],
+ "trojkaty": 672,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

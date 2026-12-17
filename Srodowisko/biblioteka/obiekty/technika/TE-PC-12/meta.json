@@ -1,0 +1,66 @@
+{
+ "id": "TE-PC-12",
+ "nazwa": "Pompa ciepła gruntowa 12 kW",
+ "kat": "technika",
+ "producent": "—",
+ "model": "nie wybrany",
+ "wym": [
+  600,
+  620,
+  1500
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "PW IS plant.py 620 × 600"
+ ],
+ "ifc": [
+  "IfcUnitaryEquipment",
+  "USERDEFINED"
+ ],
+ "mont": "scienny",
+ "odst": {
+  "front": 800
+ },
+ "uzyt": [
+  [
+   -300,
+   -920,
+   0,
+   300,
+   -620,
+   1500
+  ]
+ ],
+ "serw": [
+  [
+   -300,
+   -1420,
+   0,
+   300,
+   0,
+   1900
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "400V"
+  },
+  {
+   "typ": "dolne źródło DN32"
+  },
+  {
+   "typ": "CO DN28"
+  }
+ ],
+ "gabaryt_bryly": [
+  600.0,
+  620.0,
+  1500.0
+ ],
+ "trojkaty": 1788,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

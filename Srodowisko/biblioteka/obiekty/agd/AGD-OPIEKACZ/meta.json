@@ -1,0 +1,57 @@
+{
+ "id": "AGD-OPIEKACZ",
+ "nazwa": "Opiekacz 2-komorowy",
+ "kat": "agd",
+ "producent": "—",
+ "model": "posiadany / do wyboru",
+ "wym": [
+  290,
+  170,
+  191
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "typowy gabaryt"
+ ],
+ "ifc": [
+  "IfcElectricAppliance",
+  "USERDEFINED"
+ ],
+ "mont": "blat",
+ "uzyt": [
+  [
+   -145,
+   -370,
+   0,
+   145,
+   0,
+   291
+  ]
+ ],
+ "serw": [
+  [
+   -145,
+   -370,
+   0,
+   145,
+   0,
+   291
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "230V 1,0 kW"
+  }
+ ],
+ "gabaryt_bryly": [
+  290.0,
+  170.0,
+  190.5
+ ],
+ "trojkaty": 1212,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "id": "TE-KN-160",
+ "nazwa": "Nawiew kompensacyjny okapu Ø160 z przepustnicą, talerz ścienny",
+ "kat": "technika",
+ "producent": "—",
+ "model": "nie wybrany",
+ "wym": [
+  210,
+  45,
+  210
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "PW IS wyd. 0 rozdz. 9.6: Ø160 z przepustnicą otwieraną sygnałem okapu"
+ ],
+ "ifc": [
+  "IfcAirTerminal",
+  "DIFFUSER"
+ ],
+ "mont": "scienny",
+ "uzyt": [
+  [
+   -200,
+   -400,
+   -200,
+   200,
+   -45,
+   200
+  ]
+ ],
+ "serw": [
+  [
+   -200,
+   -600,
+   -200,
+   200,
+   0,
+   200
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "Ø160 przez ścianę"
+  },
+  {
+   "typ": "siłownik 230 V"
+  }
+ ],
+ "gabaryt_bryly": [
+  210.0,
+  45.0,
+  210.0
+ ],
+ "trojkaty": 832,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

@@ -1,0 +1,43 @@
+﻿Kontrola;Kondygnacja;Arkusz (R/V);Element;Wynik;Błąd
+przejście P01: kuchnia: ciąg zach. ↔ półwysep;0;R;;1.17 m (min 1.10);0
+przejście P02: kuchnia: zabudowa wysoka ↔ półwysep;0;R;;1.20 m (min 1.10);0
+przejście P03: jadalnia: stół ↔ bieg schodów (płn.);0;R;;1.45 m (min 0.90);0
+przejście P04: jadalnia: stół ↔ przeszklenie HS (płd.);0;R;;1.31 m (min 0.90);0
+przejście P05: jadalnia: stół ↔ hokery półwyspu;0;R;;1.05 m (min 0.90);0
+przejście P06: jadalnia: stół rozłożony ↔ ściana WC 1.08;0;R;;1.24 m (min 0.90);0
+przejście P07: salon: wejście między sofą a kominkiem;0;R;;2.06 m (min 0.90);0
+przejście P08: salon: sofa ↔ stolik (dostęp);0;R;;0.52 m (min 0.40);0
+przejście P09: sypialnia: przejście szafa ↔ ściana 1.05/1.06;0;R;;1.24 m (min 0.90);0
+przejście P10: sypialnia: bok łóżka płn. ↔ ściana garderoby;0;R;;0.77 m (min 0.75);0
+przejście P11: sypialnia: bok łóżka płd. ↔ okno;0;R;;1.26 m (min 0.90);0
+przejście P12: sypialnia: stopy łóżka ↔ ściana TV;0;R;;1.75 m (min 0.90);0
+przejście P13: 1.05: przed WC (do ściany wsch.);0;R;;1.29 m (min 0.60);0
+przejście P14: 1.05: przed umywalkami;0;R;;1.14 m (min 0.90);0
+przejście P15: 1.08: przed WC;0;R;;1.04 m (min 0.60);0
+przejście P16: 1.12: przejście między zabudowami;0;R;;0.83 m (min 0.75);0
+przejście P17: 1.03: przejście (pralka/kosz ↔ zlew/CO02);0;R;;1.23 m (min 0.90);0
+przejście P18: 1.04: krzesło ↔ sofa;0;R;;1.27 m (min 0.90);0
+przejście P19: 2.03: wejście między sauną a kabiną;1;R;;1.25 m (min 0.90);0
+przejście P20: 2.01: szafa ↔ skrzydło drzwi 2.03;1;R;;0.96 m (min 0.90);0
+przejście P21: 2.02: biurko ↔ szafa;1;R;;1.74 m (min 0.90);0
+wysokość nad meblem D02 (szafa 2,2);1;R;D02;min 2.50 m ≥ 2.35;0
+wysokość nad meblem C02 (szafa 2,2);1;R;C02;min 2.50 m ≥ 2.35;0
+wysokość nad meblem M02 (szafa 2,2);1;R;M02;min 2.50 m ≥ 2.35;0
+wysokość nad meblem A01 (sauna 210 × 150);1;R;A01;min 2.48 m ≥ 2.10;0
+wysokość nad meblem A07 (kabina 100 × 100);1;R;A07;min 2.50 m ≥ 2.15;0
+wysokość nad meblem H01 (szafa na pościel 1,7);1;R;H01;min 2.04 m ≥ 2.00;0
+wysokość nad meblem H03 (regał);1;R;H03;min 2.07 m ≥ 1.95;0
+wysokość nad meblem T01 (bieżnia);1;R;T01;min 2.24 m ≥ 1.50;0
+wysokość nad meblem T02 (orbitrek);1;R;T02;min 2.36 m ≥ 1.75;0
+wysokość nad meblem T03 (brama);1;R;T03;min 2.65 m ≥ 2.30;0
+wysokość nad meblem T05 (ping-pong złożony);1;R;T05;min 1.69 m ≥ 1.60;0
+strefa użytkowa: przed umywalką 2.03;1;R;;min 2.02 m ≥ 2.00;0
+strefa użytkowa: przed WC 2.03;1;R;;min 2.18 m ≥ 2.00;0
+strefa użytkowa: wejście do wanny 2.03;1;R;;min 1.67 m ≥ 1.60;0
+strefa użytkowa: drzwi sauny — łuk skrzydła;1;R;;min 2.11 m ≥ 1.95;0
+strefa użytkowa: bieżnia — użytkownik;1;R;;min 2.24 m ≥ 2.20;0
+strefa użytkowa: orbitrek — użytkownik;1;R;;min 2.36 m ≥ 2.30;0
+strefa użytkowa: brama do ćwiczeń;1;R;;min 2.65 m ≥ 2.35;0
+strefa użytkowa: piłkarzyki — gracze;1;R;;min 1.92 m ≥ 1.90;0
+wysokość nad meblem T06 (ping-pong w kieszeni);1;V;T06;min 1.69 m ≥ 1.60;0
+wysokość nad meblem T10 (RP1 nowa);1;V;T10;min 1.92 m ≥ 1.75;0

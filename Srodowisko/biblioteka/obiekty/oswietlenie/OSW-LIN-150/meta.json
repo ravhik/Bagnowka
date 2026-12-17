@@ -1,0 +1,64 @@
+{
+ "id": "OSW-LIN-150",
+ "nazwa": "Lampa wisząca liniowa 150 cm, góra/dół, dim-to-warm",
+ "kat": "oswietlenie",
+ "producent": "—",
+ "model": "nie wybrany",
+ "wym": [
+  1500,
+  60,
+  60
+ ],
+ "wer": "projekt",
+ "zrodlo": [
+  "E4B J1"
+ ],
+ "ifc": [
+  "IfcLightFixture",
+  "USERDEFINED"
+ ],
+ "mont": "wolny",
+ "uzyt": [
+  [
+   -750,
+   -150,
+   -600,
+   750,
+   150,
+   0
+  ]
+ ],
+ "serw": [
+  [
+   -750,
+   -300,
+   -300,
+   750,
+   300,
+   60
+  ]
+ ],
+ "foto": {
+  "lm": 1500,
+  "gora": 700,
+  "kat": 90,
+  "cct": 2700,
+  "cri": 95
+ },
+ "przyl": [
+  {
+   "typ": "230V"
+  }
+ ],
+ "gabaryt_bryly": [
+  1500.0,
+  60.0,
+  60.0
+ ],
+ "trojkaty": 600,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

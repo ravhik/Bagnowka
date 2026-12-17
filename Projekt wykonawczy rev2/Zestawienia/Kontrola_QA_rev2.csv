@@ -1,0 +1,14 @@
+﻿Kontrola;Sprawdzonych elementów;Niezgodności
+CSV ↔ dane rev2 (pole po polu);941;0
+Rzuty E02–E07: punkty, atrybuty, wykaz (str. 2), uwagi;361;0
+Schematy E10.3–E11.4: faza, zabezpieczenie, przewód, opis;82;0
+E12: przypisania wejść/wyjść (kanał + pełny opis);241;0
+E14: obwody i opisy odbiorów w tabelach aparatów;86;0
+E08 karty pomieszczeń, E01 tabela terenu, K00 legenda;464;0
+Wszystkie teksty arkuszy: brak ucięć wielokropkiem;15700;0
+Opis (tab. 7.1, 7.2, 7.6): pełne teksty;918;0
+"F: elementy wstrzymane oznaczone (rysunki „?”, wykazy, CSV, schematy); KL24/KL25 bez zmian";60;0
+PMS: wyjścia, kable i aparaty stopni 1–8, przypisanie wierszy bilansu, fazy RG-Q35/RA-Q10, progi na arkuszach i w opisie, zapotrzebowanie niesterowane ≤ 32 A;62;0
+D4: wydruk rzutów — pióra czarne/szare, kolor tylko rev2, teksty ≥ 2,5 mm;4792;0
+
+Kontrola;Element;Niezgodność

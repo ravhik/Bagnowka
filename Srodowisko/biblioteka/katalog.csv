@@ -1,0 +1,95 @@
+﻿ID;Kategoria;Nazwa;Producent;Model;Szer.;Gł.;Wys.;Weryfikacja wymiarów;Źródło;Montaż;Strefy użytkowe;Strefy serwisowe;Klasa IFC
+AGD-LOD-HAIER-FD70;agd;Lodówka Haier FD 70 Series 5 (French door), wolnostojąca;Haier;HFR5719E… (FD 70 Series 5);700;675;1900;producent;https://www.haier-europe.com/en_GB/multi-door-fridge-freezers/34005046/hfr5719ewmp-uk/ (W×D×H 700 × 675 × 1900);scienny;1;1;IfcElectricAppliance/FRIDGE_FREEZER
+AGD-PIEK-60;agd;Piekarnik do zabudowy 60 z pirolizą;Bosch;HBA372EB3 (referencja);594;568;595;producent;https://media3.bosch-home.com/Documents/specsheet/pl-PL/HBA372EB3.pdf (urządzenie 595 × 594 × 548, nisza 585–595 × 560–568 × 550);zabudowa;1;1;IfcElectricAppliance/ELECTRICCOOKER
+AGD-PLYTA-60;agd;Płyta indukcyjna 60, 4 pola;Bosch;PUE611BB5E (referencja);592;522;57;producent;https://media3.bosch-home.com/Documents/25511604_spec_EN_PUE611BB5E.pdf (592 × 522 × 51, wycięcie 560 × 490–500, blat ≥ 16 mm);blat;1;1;IfcElectricAppliance/FREESTANDINGELECTRICHEATER
+AGD-ZMYW-60;agd;Zmywarka 60 w pełni zintegrowana;Bosch;SMV46KX05E (referencja);598;550;815;producent;https://media3.bosch-home.com/Documents/specsheet/pl-PL/SMV46KX05E.pdf (815 × 598 × 550, nisza 815–875 × 600 × 550);zabudowa;1;1;IfcElectricAppliance/DISHWASHER
+AGD-OKAP-60;agd;Okap przyścienny 60, silnik zewnętrzny, komin do stropu;—;nie wybrany;600;480;1240;referencyjne;"E5 poz. 07; D5 PW IS (silnik zewnętrzny, kanał Ø150)";scienny;1;1;IfcAirTerminal/GRILLE
+AGD-CHLOD-60;agd;Chłodziarka bez zamrażalnika 60, wolnostojąca;—;nie wybrany (klasa 186 × 60 × 65);600;650;1860;referencyjne;"E5 poz. 31; typowy gabaryt klasy 186 × 60 × 65 cm (np. Bosch KSV36 / KGV36)";scienny;1;1;IfcElectricAppliance/REFRIGERATOR
+AGD-EKSPRES-SOLIS;agd;Ekspres kolbowy Solis Barista Perfetta Plus;Solis;Typ 1170;187;372;321;handlowe;"karta Solis (worldshop.eu/1759408): B × T × H 18,7 × 37,2 × 32,1 cm; galaxus.ch — te same wartości";blat;1;1;IfcElectricAppliance/VENDINGMACHINE
+AGD-MIKRO;agd;Kuchenka mikrofalowa wolnostojąca;—;posiadana przez inwestora;490;380;290;referencyjne;typowy gabaryt 20–23 l;blat;1;1;IfcElectricAppliance/MICROWAVE
+AGD-AIRFRYER;agd;AirFryer;—;posiadany przez inwestora;290;370;320;referencyjne;typowy gabaryt 5–6 l;blat;1;1;IfcElectricAppliance/USERDEFINED
+AGD-ROBOT;agd;Robot planetarny;—;posiadany przez inwestora;230;370;360;referencyjne;typowy gabaryt 4,8 l;blat;1;1;IfcElectricAppliance/USERDEFINED
+AGD-CZAJNIK;agd;Czajnik elektryczny;—;posiadany przez inwestora;220;160;250;referencyjne;typowy gabaryt 1,7 l;blat;1;1;IfcElectricAppliance/USERDEFINED
+ARM-ZLEW-ETAGON700;armatura;Zlewozmywak podblatowy BLANCO ETAGON 700-U;BLANCO;ETAGON 700-U Silgranit;730;460;220;producent;"https://www.tradingdepot.co.uk/media/wysiwyg/tech-sheets/blanco_527078_spec_sheet.pdf (karta BLANCO: komora 700 × 400, wycięcie 700 × 400 R20, szafka ≥ 80); source.thenbs.com (obrys 730 × 460)";blat;1;1;IfcSanitaryTerminal/SINK
+ARM-BAT-CATRIS-SF;armatura;Bateria BLANCO CATRIS-S Flexo Filter;BLANCO;CATRIS-S Flexo Filter 526706 / 526707;60;260;480;handlowe;"https://blanco.de/armaturen/catris/blancocatris-sflexofilter_186.720/526706 (wysięg 187, wylewka 157); euro.com.pl 526707 (wysokość 480, otwór Ø35)";blat;1;1;IfcValve/FAUCET
+ARM-FILTR-MORION;armatura;Filtr RO Aquaphor Morion DWM-101S;Aquaphor;Morion DWM-101S / RO-101S;190;371;420;producent;"https://aquaphor.com/en-lt/under-sink-filters (19 × 37,1 × 42 cm); masterhaus.bg (19 × 37,1 × 42 cm)";wolny;1;1;IfcFilter/WATERFILTER
+ARM-ZAWOR-KATOWY;armatura;Zawór kątowy 1/2″ × 3/8″;—;typowy;50;75;60;referencyjne;typowy gabaryt;puszka;1;1;IfcValve/STOPCOCK
+ARM-PODEJSCIE-K50;armatura;Podejście kanalizacyjne DN50;—;PP HT 50;60;60;60;referencyjne;PN-EN 1451-1 — DN50;puszka;1;1;IfcPipeFitting/CONNECTOR
+MEB-STOL-200;meble;Stół dębowy 200 × 100 rozkładany do 340;—;nie wybrany;2000;1000;750;projekt;E2 Z22 (decyzja inwestora 2026-12-10);wolny;1;1;IfcFurniture/TABLE
+MEB-KRZ-JENNA;meble;Krzesło obrotowe Kave Home Jenna;Kave Home;Jenna;500;620;860;producent;https://gr.kavehome.com/gr/en/p/jenna-mustard-swivel-chair-with-steel-legs-with-black-finish (50 × 62 × 86, siedzisko h 48);wolny;1;1;IfcFurniture/CHAIR
+MEB-HOKER-65;meble;Hoker tapicerowany, siedzisko h 65;—;nie wybrany;430;450;880;referencyjne;"W01 W110-02 (43 × 43); siedzisko 25–30 cm pod blatem +0,91";wolny;1;1;IfcFurniture/CHAIR
+MEB-SOFA-L-300;meble;Sofa modułowa głęboka 300 × 105 z szezlongiem 170;—;nie wybrany (układ v1);3000;1700;850;projekt;E2 Z21 (zaakceptowane 2026-12-10);scienny;1;1;IfcFurniture/SOFA
+MEB-STOLIK-120;meble;Stolik kawowy 120 × 70;—;nie wybrany;1200;700;400;projekt;E2 Z21;wolny;1;1;IfcFurniture/TABLE
+MEB-FOTEL-OBR;meble;Fotel obrotowy tapicerowany;—;nie wybrany;760;780;800;referencyjne;"typowy gabaryt fotela obrotowego 72–80 cm; w W01 narysowany symbol Ø60 — za mały";wolny;1;1;IfcFurniture/CHAIR
+MEB-RTV-245;meble;Szafka RTV na nóżkach 245 × 45 × 45, 4 fronty;na wymiar;projekt;2450;450;450;projekt;E5 poz. 86, głębokość zwiększona 36 → 45 (Denon DRA-900H gł. 339 + wtyki);scienny;1;1;IfcFurniture/TECHNICALCABINET
+MEB-ZAB-TV;meble;Zabudowa ściany TV Ś8, płyta dąb, LED góra–dół;na wymiar;projekt;2450;80;1650;projekt;E5 poz. 88, detal D2 (E4-11);scienny;1;1;IfcCovering/CLADDING
+MEB-REGAL-SP;meble;Regał spiżarni 68 × 40, 6 półek;na wymiar;projekt;680;400;2170;projekt;E5 poz. 32;scienny;1;1;IfcFurniture/SHELF
+RTV-TV98;rtv;Telewizor 98″;Samsung;QE98Q80C (referencja);2181;48;1244;producent;samsung.com/pl — „Kupno dużego telewizora”: Q80C 98″ bez podstawy 2180,6 × 1243,9 × 48,4 mm, VESA 600 × 400;scienny;1;1;IfcAudioVisualAppliance/DISPLAY
+RTV-AMPL-DENON;rtv;Amplituner stereo Denon DRA-900H;Denon;DRA-900H;434;339;151;producent;https://www.denon.com/en/nl-nl/product/av-receivers/dra-900h/DRA900H.html (434 × 339 × 151 mm);wolny;1;1;IfcAudioVisualAppliance/RECEIVER
+RTV-KOLUMNA;rtv;Kolumna głośnikowa wolnostojąca;—;nie wybrany;220;330;1000;referencyjne;"typowy gabaryt; rezerwa 35 × 35 wg E2";wolny;1;1;IfcAudioVisualAppliance/SPEAKER
+OSW-DL-36;oswietlenie;Downlight wpuszczany 36°, dark-light, Ø75;—;nie wybrany;83;83;95;referencyjne;E4B (zaakceptowany standard);sufit;1;1;IfcLightFixture/DIRECTIONSOURCE
+OSW-DL-60;oswietlenie;Downlight wpuszczany 60°, dark-light, Ø75;—;nie wybrany;83;83;95;referencyjne;E4B;sufit;1;1;IfcLightFixture/POINTSOURCE
+OSW-DL-24;oswietlenie;Downlight wpuszczany 24°, dim-to-warm, Ø75;—;nie wybrany;83;83;95;referencyjne;E4B;sufit;1;1;IfcLightFixture/DIRECTIONSOURCE
+OSW-SPOT-20;oswietlenie;Spot wpuszczany kierunkowy 20°;—;nie wybrany;83;83;110;referencyjne;E4B;sufit;1;1;IfcLightFixture/DIRECTIONSOURCE
+OSW-LIN-160;oswietlenie;Lampa wisząca liniowa 160 cm;—;nie wybrany;1600;60;60;projekt;E4B Ku2;wolny;1;1;IfcLightFixture/USERDEFINED
+OSW-LIN-150;oswietlenie;Lampa wisząca liniowa 150 cm, góra/dół, dim-to-warm;—;nie wybrany;1500;60;60;projekt;E4B J1;wolny;1;1;IfcLightFixture/USERDEFINED
+OSW-NAT-56;oswietlenie;Oprawa natynkowa liniowa 56 cm;—;nie wybrany;560;80;60;referencyjne;E4B Sp1;sufit;1;1;IfcLightFixture/USERDEFINED
+OSW-LAMPA-PODL;oswietlenie;Lampa podłogowa do czytania;—;nie wybrany;320;320;1500;referencyjne;E4B (gniazdo GN59 sterowane);wolny;1;1;IfcLamp/LED
+EL-GN1;elektryka;Gniazdo 2P+Z pojedyncze, Simon 55 Line;Kontakt-Simon;Simon 55 Line;90;12;90;producent;kontakt-simon.com.pl — ramka 1-krotna Simon 55: 90 × 90 × 7,5 mm;puszka;1;1;IfcOutlet/POWEROUTLET
+EL-GN2;elektryka;Gniazdo 2 × 2P+Z w ramce podwójnej, Simon 55 Line;Kontakt-Simon;Simon 55 Line;161;12;90;producent;kontakt-simon.com.pl — ramka 2-krotna: 161 × 90 × 7,5 mm;puszka;1;1;IfcOutlet/POWEROUTLET
+EL-GN4;elektryka;Gniazda 4 × 2P+Z w ramce 4-krotnej, Simon 55 Line;Kontakt-Simon;Simon 55 Line;303;12;90;producent;rozstaw modułów 71 mm wg ramki 2-krotnej (161 − 90);puszka;1;1;IfcOutlet/POWEROUTLET
+EL-LAN2;teletechnika;Gniazdo 2 × RJ45 kat. 6;Kontakt-Simon;Simon 55 Line;90;12;90;producent;jak EL-GN1;puszka;1;1;IfcOutlet/DATAOUTLET
+EL-KL;elektryka;Stacja przycisków monostabilnych 24 V SELV;Kontakt-Simon;Simon 55 Line;90;12;90;producent;jak EL-GN1;puszka;1;1;IfcSwitchingDevice/MOMENTARYSWITCH
+EL-PANEL-10;teletechnika;Panel dotykowy PoE 10″;—;nie wybrany;260;25;175;referencyjne;rev2 PN3/PN4/HA1;puszka;1;1;IfcController/PROGRAMMABLE
+EL-PUSZKA-3F;elektryka;Puszka przyłączeniowa 3F;—;typowa;85;30;85;referencyjne;typowy gabaryt;puszka;1;1;IfcJunctionBox/POWER
+EL-CZUJNIK;automatyka;Czujnik T / RH / CO₂ w puszce Ø60;—;nie wybrany;90;15;90;referencyjne;rev2 TSxx / THxx;puszka;1;1;IfcSensor/TEMPERATURESENSOR
+EL-PIR;teletechnika;Czujka PIR / dualna SATEL;—;wg projektu SSWiN;65;50;120;referencyjne;rev2 PIRxx;puszka;1;1;IfcSensor/MOVEMENTSENSOR
+EL-KONTAKTRON;teletechnika;Kontaktron okienny;—;wg projektu SSWiN;40;15;15;referencyjne;rev2 KTxx;puszka;1;1;IfcSensor/CONTACTSENSOR
+EL-ZALANIE;teletechnika;Czujnik zalania;—;wg projektu SSWiN;60;60;25;referencyjne;rev2 ZAxx;wolny;1;1;IfcSensor/MOISTURESENSOR
+TT-GLOSNIK-200;teletechnika;Głośnik sufitowy Ø200;—;nie wybrany;230;230;100;referencyjne;rev2 AU01/AU02;sufit;1;1;IfcAudioVisualAppliance/SPEAKER
+TT-AP;teletechnika;Punkt dostępowy Wi-Fi PoE;Ubiquiti;U7 (wg rev2);206;206;46;referencyjne;rev2 AP01 — gabaryt klasy U7 Pro, do potwierdzenia z kartą;sufit;1;1;IfcCommunicationsAppliance/NETWORKAPPLIANCE
+TT-ZIGBEE;teletechnika;Koordynator Zigbee / Thread PoE;—;nie wybrany;90;90;30;referencyjne;rev2 ZB01;sufit;1;1;IfcCommunicationsAppliance/GATEWAY
+TT-CZUJKA-SUF;teletechnika;Czujka dymu / CO / ciepła, sufitowa;—;wg projektu;110;110;50;referencyjne;rev2 DETxx;sufit;1;1;IfcSensor/SMOKESENSOR
+TT-OBECNOSC;automatyka;Czujnik obecności mmWave sufitowy;—;nie wybrany;80;80;35;referencyjne;rev2 MW5 / CZ4;sufit;1;1;IfcSensor/MOVEMENTSENSOR
+EL-ROZDZ-RAUT;rozdzielnice;Rozdzielnica R-AUT 1100 × 1450 × 250, 2 pola × 24 mod.;—;wg E14 rev2;1100;250;1450;projekt;"PW rev2, arkusz E14; boards[R-AUT]";scienny;1;1;IfcElectricDistributionBoard/DISTRIBUTIONBOARD
+EL-ROZDZ-POD;rozdzielnice;Podrozdzielnica podtynkowa 1 pole × 5 rzędów;—;gabaryt typowy;550;160;800;referencyjne;typowy gabaryt 5 × 24 mod.;scienny;1;1;IfcElectricDistributionBoard/CONSUMERUNIT
+AUT-BONEIO-24x16;automatyka;Sterownik boneIO 24x16A, 15 modułów DIN — WYCOFANY ze sprzedaży (P-19);boneIO;boneIO (24 DI / 16 DO 16 A);270;60;110;handlowe;docasaurus-dmk.pages.dev/hardware (dokumentacja boneIO: 27 × 11 × 6 cm, 15 modułów DIN);scienny;1;1;IfcController/PROGRAMMABLE
+AUT-BONEIO-32x10A;automatyka;Sterownik boneIO ESP 32x10A, 12 modułów DIN;boneIO;ESP 32x10A (35 wej. / 32 wyj. 10 A, 24 V DC);216;57;123;producent;https://store.boneio.eu/product/boneio-esp-32x10a/ (216 × 123 × 57 mm ze złączami, 12 DIN, 800 g);scienny;1;1;IfcController/PROGRAMMABLE
+AUT-BONEIO-DIM8;automatyka;Ściemniacz LED boneIO gen 2, 7 modułów DIN;boneIO;ESP Dimmer LED gen 2 (8 kanałów, 2 × 10 A, 12–24 V DC);126;57;108;producent;https://store.boneio.eu/product/boneio-dimmer-led-gen-2/ (126 × 108 × 57 mm ze złączami, 7 DIN, 230 g);scienny;1;1;IfcController/PROGRAMMABLE
+EL-APARAT-1M;rozdzielnice;Aparat modułowy 1P (B10/B16);—;szerokość 1 modułu;18;70;85;referencyjne;DIN 43880 — moduł 17,5–18 mm;scienny;1;1;IfcProtectiveDevice/CIRCUITBREAKER
+EL-APARAT-4M;rozdzielnice;Wyłącznik różnicowoprądowy 4P;—;4 moduły;72;70;85;referencyjne;DIN 43880 — 4 moduły;scienny;1;1;IfcProtectiveDevice/RESIDUALCURRENTCIRCUITBREAKER
+TT-RACK-22U;teletechnika;Szafa RACK 22U 600 × 600;—;wg rev2;600;600;1100;projekt;PW rev2 boards[RACK];scienny;1;1;IfcCommunicationsAppliance/NETWORKAPPLIANCE
+TE-NAWIEW;technika;Nawiewnik / wywiewnik sufitowy Ø125;—;wg PW IS;165;165;40;referencyjne;PW IS W-01;sufit;1;1;IfcAirTerminal/DIFFUSER
+TE-AHU-Q600;technika;Centrala wentylacyjna Zehnder ComfoAir Q600;Zehnder;ComfoAir Q600;725;570;850;producent;zehnder — karta Q600 (La 725 × P 570 × H 850), króćce Ø180;scienny;1;1;IfcUnitaryEquipment/AIRHANDLER
+TE-PC-12;technika;Pompa ciepła gruntowa 12 kW;—;nie wybrany;600;620;1500;referencyjne;PW IS plant.py 620 × 600;scienny;1;1;IfcUnitaryEquipment/USERDEFINED
+TE-ZAS-400;technika;Zasobnik CWU 400 l;—;nie wybrany;700;700;1800;referencyjne;PW IS plant.py Ø700;wolny;1;1;IfcTank/STORAGE
+DEK-FIKUS;dekoracje;Fikus dębolistny w donicy, h 180;—;—;800;800;1800;referencyjne;życzenie inwestora ([S] 03);wolny;1;1;IfcFurnishingElement/None
+DEK-MISA;dekoracje;Misa drewniana;—;—;320;320;90;referencyjne;wizualizacja;wolny;1;1;IfcFurnishingElement/None
+DEK-WAZON;dekoracje;Wazon z gałęziami;—;—;300;300;620;referencyjne;wizualizacja;wolny;1;1;IfcFurnishingElement/None
+ARM-SORT-FLEXON80;armatura;Sortownik odpadów BLANCO FLEXON II Low 80/3 (30 + 19 + 16 l);BLANCO;FLEXON II Low 80/3;762;400;330;handlowe;"mediaexpert.pl — FLEXON II 80/3: 30 + 19 + 16 l; digitec.ch — FLEXON II Low 80/3, 65 l: szafka 80 cm, 762/768 × 330 × 400 mm";wolny;1;1;IfcFurniture/USERDEFINED
+ARM-SYFON-PLASKI;armatura;Syfon oszczędzający miejsce, odejście przy tylnej ścianie;—;typowy;120;330;260;referencyjne;typowy zestaw odpływowy do zlewu podblatowego;scienny;1;1;IfcWasteTerminal/WASTETRAP
+TE-KN-160;technika;Nawiew kompensacyjny okapu Ø160 z przepustnicą, talerz ścienny;—;nie wybrany;210;45;210;referencyjne;PW IS wyd. 0 rozdz. 9.6: Ø160 z przepustnicą otwieraną sygnałem okapu;scienny;1;1;IfcAirTerminal/DIFFUSER
+MEB-MISKI-PIES;meble;Podstawka z miską i poidłem dla psa 44 × 24;—;nie wybrany;440;240;90;referencyjne;typowy gabaryt dla małego psa (Jack Russell);scienny;1;1;IfcFurniture/USERDEFINED
+DEK-KUBKI;dekoracje;Filiżanki na tacy;—;aranżacja;230;150;95;referencyjne;aranżacja;wolny;1;1;IfcFurniture/USERDEFINED
+DEK-DESKA;dekoracje;Deska do krojenia na blacie;—;aranżacja;420;280;40;referencyjne;aranżacja;wolny;1;1;IfcFurniture/USERDEFINED
+DEK-ZIOLA;dekoracje;Zioła w doniczkach;—;aranżacja;275;130;260;referencyjne;aranżacja;scienny;1;1;IfcFurniture/USERDEFINED
+DEK-OWOCE;dekoracje;Misa z owocami;—;aranżacja;320;320;150;referencyjne;aranżacja;wolny;1;1;IfcFurniture/USERDEFINED
+DEK-WITRYNA;dekoracje;Szkło i porcelana w witrynie;—;aranżacja;900;240;1720;referencyjne;aranżacja;scienny;1;1;IfcFurniture/USERDEFINED
+AGD-LOD-HAIER-3D70;agd;Lodówka Haier 70 cm, jedne drzwi chłodziarki + 2 szuflady, wolnostojąca;Haier;HTW7720DNGB (czarne szkło) (referencja) — MODEL ZASTĘPCZY do potwierdzenia z tabliczką urządzenia;700;675;2006;producent;"Haier, instrukcja PL HTW7720DNGB / DNGW, s. 4 i 32: W1 700, D1 600 (korpus), W3 1198,5 (z drzwiami otwartymi), D3 1322, D4 = 100 od ściany; > 10 cm nad i wokół; drzwi odwracalne; alza.cz HTW7720DNGW: 200,6 × 70 × 67,5 cm";scienny;1;1;IfcElectricAppliance/FRIDGE_FREEZER
+AGD-CHLOD-PB;agd;Chłodziarka podblatowa 55 × 59 × 85;—;nie wybrany (klasa 85 × 55 × 58);550;590;850;referencyjne;typowy gabaryt wolnostojących chłodziarek podblatowych 85 × 55 × 58 cm;scienny;1;1;IfcElectricAppliance/REFRIGERATOR
+AGD-MLYNEK;agd;Młynek żarnowy do kawy;—;posiadany / do wyboru;140;210;410;referencyjne;typowy gabaryt młynków 13–17 × 16–25 × 35–45 cm;blat;1;1;IfcElectricAppliance/USERDEFINED
+AGD-OPIEKACZ;agd;Opiekacz 2-komorowy;—;posiadany / do wyboru;290;170;191;referencyjne;typowy gabaryt;blat;1;1;IfcElectricAppliance/USERDEFINED
+AGD-BLENDER;agd;Blender kielichowy;—;posiadany / do wyboru;180;180;400;referencyjne;typowy gabaryt;blat;1;1;IfcElectricAppliance/USERDEFINED
+ROB-STACJA;agd;Stacja robota: opróżnianie, mycie i suszenie mopów;Roborock;Qrevo (referencja) — model do wyboru;340;487;561;producent;"au.roborock.com/pages/roborock-q-revo: stacja 340 × 487 × 561, robot 350 × 353 × 96,5; Dreame X50 Ultra: stacja 340 × 457 × 590 (global.dreametech.com); S8 MaxV Ultra: stacja ok. 409 × 419 × 470 (rtings.com); Roborock Refill & Drainage, instrukcja B2: rezerwa 42 × 100 cm, próg ≤ 2 cm, odpływ ≤ 1 m (zalec. 0,5 m) nad posadzką, woda 0,1–0,4 MPa";scienny;1;1;IfcElectricAppliance/USERDEFINED
+ROB-ROBOT;agd;Robot sprzątający Ø35;Roborock;Qrevo (referencja) — model do wyboru;350;353;96.5;producent;au.roborock.com/pages/roborock-q-revo: 350 × 353 × 96,5;wolny;1;1;IfcElectricAppliance/USERDEFINED
+AGD-ODKURZACZ;agd;Odkurzacz pionowy na wieszaku;—;posiadany / do wyboru;250;190;1250;referencyjne;typowy gabaryt odkurzaczy bezprzewodowych;scienny;1;1;IfcElectricAppliance/USERDEFINED
+DEK-GOSP;dekoracje;Deska do prasowania i mop;—;aranżacja;500;100;1440;referencyjne;aranżacja;scienny;1;1;IfcFurniture/USERDEFINED
+DEK-WIADRO;dekoracje;Wiadro 12 l;—;aranżacja;280;280;304;referencyjne;aranżacja;wolny;1;1;IfcFurniture/USERDEFINED
+DEK-SRODKI;dekoracje;Środki czystości na półce;—;aranżacja;420;100;270;referencyjne;aranżacja;scienny;1;1;IfcFurniture/USERDEFINED
+DEK-ZAPASY;dekoracje;Zapasy na półce spiżarni;—;aranżacja;540;300;260;referencyjne;aranżacja;scienny;1;1;IfcFurniture/USERDEFINED
+DEK-WARZYWA;dekoracje;Warzywa w skrzynce;—;aranżacja;300;320;72;referencyjne;aranżacja;wolny;1;1;IfcFurniture/USERDEFINED
+DEK-WITRYNA-S;dekoracje;Szkło i porcelana w smukłej witrynie;—;aranżacja;850;165;1200;referencyjne;aranżacja;scienny;1;1;IfcFurniture/USERDEFINED
+DEK-PUSZKI;dekoracje;Pojemniki na kawę;—;aranżacja;184;60;190;referencyjne;aranżacja;scienny;1;1;IfcFurniture/USERDEFINED
+MEB-LEGOWISKO;meble;Legowisko psa 70 × 50;—;nie wybrany;700;500;150;referencyjne;typowy gabaryt dla małego psa (Jack Russell — ankieta 02);wolny;1;1;IfcFurniture/USERDEFINED
+EL-ZASLEPKA;elektryka;Puszka z zaślepką — rezerwa okablowania;—;Simon 55 Line;90;10;90;referencyjne;jak EL-GN1;puszka;1;1;IfcJunctionBox/DATA
+OSW-LIN-130;oswietlenie;Lampa wisząca liniowa 130 cm;—;nie wybrany;1300;60;60;projekt;P2, wariant W1;wolny;1;1;IfcLightFixture/USERDEFINED

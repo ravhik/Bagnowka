@@ -1,0 +1,10 @@
+﻿ID;Rodzaj;x [m];y [m];Opis
+GN-W1;gniazdo na elewacji;9,65;-4,44;"wnęka wejściowa, lewa strona drzwi: podwójne IP44 z klapką h 0,40; jedno stałe, drugie sterowane (świąteczne)"
+GN-W2;gniazdo na elewacji;11,70;-4,44;wnęka wejściowa, prawa strona drzwi: jak GN-W1
+GN-K1;gniazdo na elewacji;8,83;-15,40;taras, po lewej stronie kanapy: podwójne IP44 z klapką h 0,45
+GN-K2;gniazdo na elewacji;8,83;-17,69;taras, po prawej stronie kanapy: podwójne IP44 z klapką h 0,45
+GN-T;gniazdo na elewacji;5,08;-13,79;między oknami kuchni (O7) i jadalni (O6), w polu lameli: podwójne IP44 h 1,10 nad skrzynią
+SL1;słupek;-4,15;0,15;"przy drewutni: 2 × 230 V (w tym stacja robota); kran ZO1 (wodociąg)"
+SL2;słupek;4,85;-29,65;przy placu zabaw (później palenisko): 2 × 230 V
+SL3;słupek;0,10;-13,61;"przy grillu: 2 × 230 V + osobne gniazdo jacuzzi 16 A; kran ZO2 (wodociąg)"
+SL4;słupek;15,50;-26,75;"przy szklarni: 2 × 230 V + zasilanie szklarni; kran ZO3 (deszczówka)"

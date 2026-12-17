@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "blender": {
+      "type": "stdio",
+      "command": "C:\\Projects\\Bagnowka\\Srodowisko\\.venv\\Scripts\\blender-mcp.exe",
+      "args": [],
+      "env": {
+        "BLENDER_PATH": "C:\\Users\\dutki\\AppData\\Local\\Programs\\Blender 5.2 LTS\\blender-5.2.5-windows-x64\\blender.exe",
+        "BLENDER_MCP_HOST": "127.0.0.1",
+        "BLENDER_MCP_PORT": "9876"
+      }
+    },
+    "freecad": {
+      "type": "http",
+      "url": "http://127.0.0.1:39280/mcp",
+      "headers": {
+        "Authorization": "Bearer qZjBXX8HnrlnFAitdHmz8i8fkxiJ3_cQzfxFzWJZGjU"
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+ "id": "DEK-PUSZKI",
+ "nazwa": "Pojemniki na kawę",
+ "kat": "dekoracje",
+ "producent": "—",
+ "model": "aranżacja",
+ "wym": [
+  184,
+  60,
+  190
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "aranżacja"
+ ],
+ "ifc": [
+  "IfcFurniture",
+  "USERDEFINED"
+ ],
+ "mont": "scienny",
+ "uzyt": [
+  [
+   -92,
+   -265,
+   0,
+   92,
+   0,
+   290
+  ]
+ ],
+ "serw": [
+  [
+   -92,
+   -265,
+   0,
+   92,
+   0,
+   290
+  ]
+ ],
+ "gabaryt_bryly": [
+  184.0,
+  60.0,
+  190.0
+ ],
+ "trojkaty": 1728,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

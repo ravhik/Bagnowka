@@ -1,0 +1,32 @@
+﻿ID;Kondygnacja;Między;x1;y1;x2;y2;Grubość W01/W02 [mm];PB A01/A02;PW konstrukcji;Klasyfikacja;Uwagi
+SW01;0;1.15 | 1.14, 1.13;120;-7000;6220;-6640;240 + 100 wełny;SN1 (+10 cm wełny od garażu);K-2: W-1, Nw/202/24;NOŚNA;"ściana oddzielenia garażu; okienko O11 (92) i drzwi D3 do 1.14"
+SW02;0;1.15 | 1.01;7500;-6640;7880;-4400;≈380 (z ociepl.);SN1;K-2: W-1;NOŚNA;drzwi D3 garaż → 1.01
+SW03;0;1.14 | 1.13;3600;-8840;3720;-7000;120;SD;brak;DZIAŁOWA;"pion elektryczny (2920; −8800) w 1.14"
+SW04;0;1.13 | 1.12;6300;-8560;6440;-6900;140;SN1;K-2: W-1;NOŚNA;W01 rysuje 14 cm — PB 24 cm (R-15)
+SW05;0;1.11 | 1.14, 1.13;2500;-8960;6440;-8840;120;SD;brak (Poz-0.5 nad 1.13/1.14 w osi E);DZIAŁOWA;otwór 1.13 → 1.10/1.11 bez drzwi (x 4,72–5,52)
+SW06;0;1.12 | schody/1.10;6300;-8560;9900;-8400;160–240;SN1;K-2: W-1 + T-0.1, T-0.1b (oś E);NOŚNA;oparcie biegu schodów
+SW07;0;1.12 | 1.01;9560;-8320;9680;-6380;120;SD;brak;DZIAŁOWA;przesuwalna ≤ 30 cm
+SW08;0;1.12 | 1.01 (płn.);6560;-6500;9680;-6380;120;SD;brak;DZIAŁOWA;drzwi D2 1.12 → 1.01
+SW09;0;1.01 | 1.03;11540;-8320;11660;-4900;120;SN1;K-2: brak W-1 (linia przerywana);NIEJASNA;PB: nośna 24 cm, W01: 12 cm, K-2: nie wykazana — nie przesuwać do wyjaśnienia z konstruktorem (R-14)
+SW10;0;1.03 | 1.02;11540;-8560;13640;-8320;240;—;K-2: W-1, Nw/92/24a;NOŚNA;"RPral przy tej ścianie (12170; −8194)"
+SW11;0;1.03 | 1.04;13460;-8560;13940;-4660;≈240–300;SN1;K-2: W-1 (oś 5);NOŚNA;"CO02 wg PW IS na tej ścianie (13585; −6750)"
+SW12;0;1.04 | 1.02, 1.05;13940;-7620;17640;-7460;≈160;SN1;K-2: W-1, Nw/92/24;NOŚNA;drzwi D1 1.02 → 1.04
+SW13;0;1.05 | 1.02;15480;-9250;15600;-7610;120;SD;brak;DZIAŁOWA;drzwi D2 1.05 → 1.02 (otwierane na korytarz)
+SW14;0;1.05 | 1.06;15600;-11120;17640;-11000;120;SD;brak;DZIAŁOWA;brak przejścia garderoba → łazienka (życzenie [M], Q15)
+SW15;0;1.07 | 1.05, 1.06;15480;-13480;15600;-9250;120;SD;brak;DZIAŁOWA;drzwi D2 1.07 → 1.06
+SW16;0;1.06 | 1.07 (płd.);15600;-13480;17640;-13360;120;SD;brak;DZIAŁOWA;przesuwalna ≤ 30 cm
+SW17;0;1.02 | 1.07;13640;-10020;15480;-9900;120;SD;brak;DZIAŁOWA;drzwi D1 1.02 → 1.07
+SW18;0;1.07 | 1.08, 1.09, 1.10;13460;-17320;13640;-9900;180;SN2;K-2: W-1a 18 cm, Poz-0.2;NOŚNA;ściana TV salonu (lico x 13,46) i ściana za łóżkiem/TV sypialni
+SW19;0;1.08 | 1.10, 1.02;11540;-11900;13460;-9900;120;SD;brak;DZIAŁOWA;WC gości — obudowy stelaży GK
+SW20;0;komin (1.08/1.10/1.09);13080;-12300;13440;-11800;360 × 500;PB: komin;—;STAŁY;"czopuch, TK01; nie przesuwać"
+SP01;1;2.02, 2.03, 2.04 | 2.01 (oś E);2750;-8560;13600;-8400;≈160;SN1 (4 etykiety);K-3: T-1.1, Nw/92/24;NOŚNA;ściana pod kalenicą głównej bryły
+SP02;1;2.02 | 2.03;7600;-8400;7750;-4000;≈150;SD;brak;DZIAŁOWA;przesuwalna ≤ 30 cm
+SP03;1;2.03 | 2.04;12150;-8400;12300;-4000;≈150;SD;brak;DZIAŁOWA;przy niej KS1/pas zrzutu (x 11,70–12,14)
+SP04;1;rezerwa sauny w 2.03 (W02);7750;-8300;9950;-7000;≈100;— (W02);brak;LEKKA;obudowa rezerwy sauny 2,10 × 1,20 (wnętrze) — układ funkcjonalny, nie PB
+SP05;1;2.04 | 2.05;13600;-8900;17450;-8600;≈140;SD;brak;DZIAŁOWA;przebieg schodkowy
+SP06;1;2.01 | 2.05;13450;-13000;13600;-8900;≈150;SD;brak;DZIAŁOWA;"komin przechodzi przy (13,6; −12,0)"
+SP07;1;2.05 | 2.06;13450;-13100;17450;-12950;≈150;SD;brak;DZIAŁOWA;izolacja akustyczna siłowni
+SP08;1;2.01 | 2.07;2750;-11000;9300;-10850;≈150;SD;brak;DZIAŁOWA;RP1 na tej ścianie od strony 2.07 (x 7,42–8,52)
+SP09;1;2.01 | 2.06;9400;-11000;13450;-10850;≈150;SD;brak;DZIAŁOWA;drzwi D1 2.01 → 2.06
+SP10;1;2.06 | 2.07;9250;-12950;9400;-11000;≈150;SD;brak;DZIAŁOWA;przesuwalna z CO03 i RP1 (decyzja 2026-12-10) — wnęka ping-ponga
+SP11;1;"ścianki kolankowe GK (2.02–2.04 płn.; 2.06 zach./wsch.)";2750;-4650;17450;-4550;GK;przestrzeń instalacyjna;—;LEKKA;za nimi przestrzeń instalacyjna (kanały Ø90, rury) — przesunięcie zmienia h ścianki

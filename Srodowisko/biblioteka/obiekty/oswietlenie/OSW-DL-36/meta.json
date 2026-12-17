@@ -1,0 +1,67 @@
+{
+ "id": "OSW-DL-36",
+ "nazwa": "Downlight wpuszczany 36°, dark-light, Ø75",
+ "kat": "oswietlenie",
+ "producent": "—",
+ "model": "nie wybrany",
+ "wym": [
+  83,
+  83,
+  95
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "E4B (zaakceptowany standard)"
+ ],
+ "ifc": [
+  "IfcLightFixture",
+  "DIRECTIONSOURCE"
+ ],
+ "mont": "sufit",
+ "odst": {
+  "otwor": 75,
+  "puszka_gl": 110
+ },
+ "uzyt": [
+  [
+   -300,
+   -300,
+   -600,
+   300,
+   300,
+   0
+  ]
+ ],
+ "serw": [
+  [
+   -150,
+   -150,
+   -300,
+   150,
+   150,
+   0
+  ]
+ ],
+ "foto": {
+  "lm": 900,
+  "kat": 36,
+  "cct": 3000,
+  "cri": 95
+ },
+ "przyl": [
+  {
+   "typ": "230V"
+  }
+ ],
+ "gabaryt_bryly": [
+  83.0,
+  83.0,
+  95.0
+ ],
+ "trojkaty": 592,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "id": "DEK-GOSP",
+ "nazwa": "Deska do prasowania i mop",
+ "kat": "dekoracje",
+ "producent": "—",
+ "model": "aranżacja",
+ "wym": [
+  500,
+  100,
+  1440
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "aranżacja"
+ ],
+ "ifc": [
+  "IfcFurniture",
+  "USERDEFINED"
+ ],
+ "mont": "scienny",
+ "uzyt": [
+  [
+   -250,
+   -300,
+   0,
+   250,
+   0,
+   1540
+  ]
+ ],
+ "serw": [
+  [
+   -250,
+   -300,
+   0,
+   250,
+   0,
+   1540
+  ]
+ ],
+ "gabaryt_bryly": [
+  500.0,
+  100.0,
+  1440.0
+ ],
+ "trojkaty": 948,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

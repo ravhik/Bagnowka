@@ -1,0 +1,9 @@
+﻿Pomieszczenie;Rano;Gotowanie;Kolacja;Film;Goście;Noc;Wyjście;Nieobecność
+1.11;Ku1 60 %, Ku3 100 %;Ku1 100 %, Ku2 100 %, Ku3 100 %;Ku2 40 %, Ku3 30 %;wył.;Ku2 60 %, Ku3 60 %;wył. (czujnik → Ku3 10 %);wył.;symulacja Ku2
+1.10;J1 50 %;J1 70 %;J1 60 % 2700 K, J3 40 %, J5 30 %;J3 10 %;J1 100 %, J3 60 %, J5 60 %;J2 5 % (stopnie);wył.;symulacja J1
+1.09;S3 40 %;—;S3 40 %, S4 30 %;S2 wył., S3 15 % 2200 K, S4 20 % (tło TV);S1 80 %, S2 60 %, S3 70 %;wył.;wył.;symulacja S3
+1.07;SM1 40 % 3000 K;—;—;SM7 20 %, SM6 15 %;—;SM5 5 % (czujnik PIR08);wył.;—
+1.05;Ł1 100 %, Ł2 + Ł4 100 %;—;—;—;Ł2 60 %, Ł3 40 %;Ł3 10 % (czujnik MW3);wył.;—
+2.03;ŁP 100 %, ŁP2.03.04 100 %;—;—;—;ŁP2.03.07 40 %;ŁP2.03.05 10 % (czujnik MW7);wył.;—
+1.01;K1 100 %;—;—;—;K1 80 %, K2 + K5 60 %;KN-P1 5 % (czujnik MW1);wszystko wył. po 60 s (długie K1);symulacja K1
+2.01;K6 60 %;—;—;—;K6 80 %;KN1/KN2 5 %;wył.;symulacja K6

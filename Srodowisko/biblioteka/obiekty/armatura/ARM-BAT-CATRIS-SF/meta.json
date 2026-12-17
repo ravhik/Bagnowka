@@ -1,0 +1,68 @@
+{
+ "id": "ARM-BAT-CATRIS-SF",
+ "nazwa": "Bateria BLANCO CATRIS-S Flexo Filter",
+ "kat": "armatura",
+ "producent": "BLANCO",
+ "model": "CATRIS-S Flexo Filter 526706 / 526707",
+ "wym": [
+  60,
+  260,
+  480
+ ],
+ "wer": "handlowe",
+ "zrodlo": [
+  "https://blanco.de/armaturen/catris/blancocatris-sflexofilter_186.720/526706 (wysięg 187, wylewka 157)",
+  "euro.com.pl 526707 (wysokość 480, otwór Ø35)"
+ ],
+ "ifc": [
+  "IfcValve",
+  "FAUCET"
+ ],
+ "mont": "blat",
+ "odst": {
+  "otwor": 35
+ },
+ "uzyt": [
+  [
+   -300,
+   -500,
+   0,
+   300,
+   0,
+   600
+  ]
+ ],
+ "serw": [
+  [
+   -150,
+   -200,
+   -800,
+   150,
+   100,
+   0
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "ZW G3/8"
+  },
+  {
+   "typ": "CW G3/8"
+  },
+  {
+   "typ": "woda filtrowana"
+  }
+ ],
+ "uwagi": "Producent zastrzega pracę z systemem filtracji BLANCO — zgodność z filtrem Aquaphor Morion do potwierdzenia przed zakupem.",
+ "gabaryt_bryly": [
+  60.0,
+  259.9,
+  480.0
+ ],
+ "trojkaty": 2992,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

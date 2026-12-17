@@ -1,0 +1,13 @@
+# Nakładka Z — stan po zgodzie projektantów (NIE jest zatwierdzony). Meble bez zmian, inny jest tylko otwór w ściance działowej SW05 (silikat 12 cm) i położenie lodówki.
+# Jeden otwór w świetle 3,78–5,67 pod wspólnym nadprożem: wnęka lodówki 90 + przejście 95. Od spiżarni wnęka zamknięta przegrodą 2 × GK na stelażu z matą 20 mm.
+opis: "Z — po zgodzie: otwór przejścia 95 cm, lodówka cofnięta 10,5 cm"
+architektura:
+  otwory:
+    D4: {rect: [4720, -8960, 5670, -8840]}
+    D4L: {typ: otwor, podtyp: "wnęka lodówki", rect: [3780, -8960, 4680, -8840], z: [0, 2220], pom: "1.11", strona: S, zamkniety: true, uwagi: "propozycja — do uzgodnienia z projektantem"}
+zabudowy:
+  okladziny:
+    L-PL: {pom: "1.13", rect: [3797, -8870, 4663, -8842], z: [0, 2202], mat: GK, opis: "zamknięcie wnęki lodówki od strony spiżarni: 2 × GK 12,5 na blasze i macie wygłuszającej"}
+wyposazenie:
+  zmien:
+    K-LOD: {xy: [4230, -8970]}

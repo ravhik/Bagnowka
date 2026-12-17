@@ -1,0 +1,57 @@
+{
+ "id": "EL-PIR",
+ "nazwa": "Czujka PIR / dualna SATEL",
+ "kat": "teletechnika",
+ "producent": "—",
+ "model": "wg projektu SSWiN",
+ "wym": [
+  65,
+  50,
+  120
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "rev2 PIRxx"
+ ],
+ "ifc": [
+  "IfcSensor",
+  "MOVEMENTSENSOR"
+ ],
+ "mont": "puszka",
+ "uzyt": [
+  [
+   -300,
+   -1000,
+   -600,
+   300,
+   -60,
+   100
+  ]
+ ],
+ "serw": [
+  [
+   -150,
+   -600,
+   -300,
+   150,
+   0,
+   150
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "12 V"
+  }
+ ],
+ "gabaryt_bryly": [
+  65.0,
+  50.0,
+  120.0
+ ],
+ "trojkaty": 1176,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "id": "EL-APARAT-4M",
+ "nazwa": "Wyłącznik różnicowoprądowy 4P",
+ "kat": "rozdzielnice",
+ "producent": "—",
+ "model": "4 moduły",
+ "wym": [
+  72,
+  70,
+  85
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "DIN 43880 — 4 moduły"
+ ],
+ "ifc": [
+  "IfcProtectiveDevice",
+  "RESIDUALCURRENTCIRCUITBREAKER"
+ ],
+ "mont": "scienny",
+ "uzyt": [
+  [
+   -36,
+   -170,
+   0,
+   36,
+   -70,
+   85
+  ]
+ ],
+ "serw": [
+  [
+   -36,
+   -600,
+   -50,
+   36,
+   -70,
+   135
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "400V"
+  }
+ ],
+ "gabaryt_bryly": [
+  72.0,
+  70.0,
+  85.0
+ ],
+ "trojkaty": 1188,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

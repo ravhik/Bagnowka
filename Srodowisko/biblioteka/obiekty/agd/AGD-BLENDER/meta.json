@@ -1,0 +1,57 @@
+{
+ "id": "AGD-BLENDER",
+ "nazwa": "Blender kielichowy",
+ "kat": "agd",
+ "producent": "—",
+ "model": "posiadany / do wyboru",
+ "wym": [
+  180,
+  180,
+  400
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "typowy gabaryt"
+ ],
+ "ifc": [
+  "IfcElectricAppliance",
+  "USERDEFINED"
+ ],
+ "mont": "blat",
+ "uzyt": [
+  [
+   -90,
+   -380,
+   0,
+   90,
+   0,
+   500
+  ]
+ ],
+ "serw": [
+  [
+   -90,
+   -380,
+   0,
+   90,
+   0,
+   500
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "230V 1,0 kW"
+  }
+ ],
+ "gabaryt_bryly": [
+  180.0,
+  180.0,
+  400.0
+ ],
+ "trojkaty": 936,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

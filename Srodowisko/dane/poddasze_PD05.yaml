@@ -1,0 +1,200 @@
+rewizja: PD05
+data: '2026-12-15'
+# ID: [pokój, rodzaj, x min, y min, szerokość X, głębokość Y, wysokość, kierunek frontu lub wezgłowia, opis, koszt budżetowy PLN]
+meble:
+ H03: [1, siedzisko, 2800,-10060,570,1150,430,E, Siedzisko z pełną zdejmowaną osłoną i rezerwą kanału, 3100]
+ H06: [1, oslona, 3135,-10778,235,708,450,E, Dębowa półka z łukowym panelem i rewizją, 1150]
+ H07: [1, oslona, 3135,-8900,235,310,450,E, Powrót przy SP12a, 490]
+ H04: [1, balustrada, 5722,-9630,4187,50,1100,S, Pionowa stal i pochwyt dębowy, 5400]
+ H05: [1, zamkniecie, 9910,-9578,50,1000,1100,W, Powrót balustrady od holu, 1500]
+ D01: [2, sen, 5500,-6180,2090,1480,920,E, TARVA 202.499.43 • materac 140 × 200 i stelaż, 1850]
+ D02: [2, szafa, 5360,-8295,2200,620,2370,N, Garderoba i szuflady, 7400]
+ D03: [2, biurko, 2800,-6800,740,1600,740,E, Pracownia rysunku, 1850]
+ D04: [2, powrot, 3570,-5200,1730,550,740,S, Papier i pastele • 4 szuflady, 4200]
+ D05: [2, naroznik, 2800,-5200,770,550,740,S, Łącznik L pod skosem, 480]
+ D07: [2, noc, 7240,-6560,350,360,450,W, Szafka nocna, 490]
+ D08: [2, fotel, 3690,-6370,570,570,920,W, Fotel obrotowy, 850]
+ D09: [2, dywan, 4420,-7300,2300,1280,12,S, Tkanie • glina, 750]
+ C01: [4, sen, 12360,-6180,2090,1480,920,W, TARVA 202.499.43 • materac 140 × 200 i stelaż, 1850]
+ C02: [4, szafa, 13720,-8740,1680,620,2370,N, Wnęka • trzy pola, 5900]
+ C03: [4, biurko, 16720,-6800,740,1600,740,W, Pracownia konstrukcji, 1850]
+ C04: [4, powrot, 14960,-5200,1730,550,740,S, Modele • 6 szuflad, 4850]
+ C05: [4, naroznik, 16690,-5200,770,550,740,S, Łącznik L pod skosem, 480]
+ C07: [4, noc, 12350,-6560,350,360,450,E, Szafka nocna, 490]
+ C08: [4, fotel, 16050,-6400,570,570,920,E, Fotel obrotowy, 850]
+ C09: [4, dywan, 13300,-7650,2400,1600,12,S, Tkanie • szałwia, 750]
+ M01: [5, sen, 13705,-12630,2090,1480,920,W, TARVA • dłuższy bok przy SP07 i zagłówek przy SP06, 1850]
+ M02: [5, szafa, 15640,-8850,1770,620,2320,S, Garderoba we wnęce, 6100]
+ M04: [5, biurko, 16730,-11890,730,1600,740,W, Proste biurko 160 × 73, 1850]
+ M05: [5, komoda, 15825,-12640,435,535,860,N, Szafka z dwiema szufladami przy nogach łóżka, 1750]
+ M06: [5, gk, 16290,-12682,1185,727,0,N, Pełny narożnik GK do obu połaci, 1800]
+ M08: [5, fotel, 16100,-11020,570,570,920,E, Fotel obrotowy, 850]
+ M09: [5, dywan, 13990,-11065,1970,1290,12,S, Tkanie • błękit, 490]
+ A01: [3, sauna, 7860,-8250,2100,1300,2140,N, Sauna olchowa z wentylowaną opaską, 26000]
+ A02: [3, stelaz, 8365,-5200,1345,210,1020,S, WC • lico i powrót blatu do sauny, 2300]
+ WC3: [3, wc, 8925,-5740,370,540,420,S, WC pod O10a, 1500]
+ W1: [3, wanna, 9710,-5950,1800,700,570,S, Polysan Krysta 72906 z rewizją, 2500]
+ U3: [3, umywalka, 7820,-6900,535,2250,870,E, Wisząca zabudowa od sauny do kolanka, 9200]
+ A06: [3, zrzut, 11675,-7060,470,600,2080,W, Słupek ręcznikowy z wrzutem od środka łazienki, 5400]
+ A14: [3, przegroda, 11650,-7260,500,190,2100,W, Wykończona gresem wnęka przy natrysku, 1400]
+ N2: [3, prysznic, 11140,-8280,1000,1000,2140,W, Szkło składane do środka, 7500]
+ A09: [3, lustro, 7816,-6720,35,840,830,E, Lustro zaokrąglone od 1050, 1700]
+ A11: [3, grzejnik, 12060,-6340,80,500,1200,W, W14 • grzejnik między wanną i zsypem, 1200]
+ A12: [3, polka, 9710,-5250,1800,620,1020,S, Półka pod O10b i niski pas światła, 3200]
+ A13: [3, wnekawc, 8365,-4990,1345,360,1020,S, Cofnięty pas instalacyjny za stelażem, 820]
+ T01: [6, bieg, 14315,-15090,730,1630,1380,N, DOMYOS T520B • na wprost TV obok O10d, 2600]
+ T02: [6, orbitrek, 12805,-13820,630,1460,1590,N, DOMYOS EL520 równolegle do bieżni, 2850]
+ T03: [6, hantle, 10400,-15360,450,1540,952,E, Hantle i kettle przy zachodnim skosie, 3200]
+ T04: [6, brama, 12060,-16130,1250,1370,2300,N, Just7Gym 1.0 • dwa stosy 90 kg, 14000]
+ T05: [6, futbol, 10880,-13590,1210,950,800,N, Garlando F-1 • po metrze na gracza, 1900]
+ T06: [6, pingpong, 9510,-11570,1520,600,1725,S, TTT 130.2 • złożony bez siatki, 3500]
+ T07: [6, skrzynia, 10400,-16100,500,600,400,E, Skrzynia • pozycja spoczynkowa, 550]
+ T08: [6, gryf, 11585,-15045,2200,450,1450,N, Gryf 2200 i talerze na hakach, 2200]
+ T12: [6, lawka, 12405,-15640,560,1150,470,N, Ławka kompaktowa regulowana 115 cm, 1200]
+ T13: [6, mata, 11615,-16165,2150,1800,12,N, Guma treningowa • poziom zlicowany, 1050]
+ T14: [6, regal, 10155,-13800,300,1440,740,E, Woda i ręczniki od strony stołu, 2600]
+ T15: [6, ekran, 14190,-12925,980,90,1830,S, TV 43 cale na SP07 • bez wnęki, 2200]
+ T16: [6, lustro, 13500,-12880,610,38,1720,S, Lustro bezpieczne obok ekranu, 1350]
+ VAC: [7, odkurzacz, 5380,-11230,260,270,1210,S, Stacja piętra • GN47, 1500]
+ G02: [7, niska, 5780,-13000,1440,480,680,N, Suche akcesoria • półka i dwa wysuwy, 2200]
+strefy:
+ 2: [4900,-7160,6480,-6240]
+ 4: [13300,-7230,15300,-6230]
+ 5: [14300,-11025,15700,-9900]
+ 6: [13815,-17090,15545,-15090]
+ 7: [7350,-12090,8590,-11100]
+ 3: [10000,-7020,11000,-6020]
+ 1: [5870,-10750,9860,-9690]
+zrodla:
+ brama: https://just7gym.pl/produkt/multi-functional-trainer-1-0-just7gym-professional/
+ orbitrek: https://rent.decathlon.pl/l/5fb54461-e978-4879-80ba-0e2a25ac3531
+ futbol: https://www.bilard.pl/product-pol-3110-Pilkarzyki-Garlando-F-1-drazki-teleskopowe.html
+ pingpong: https://www.decathlon.pl/p/stol-do-tenisa-stolowego-ttt-130-2-indoor-kompaktowy-z-siatka/342265/c5m8750295
+ sen: https://www.ikea.com/pl/pl/p/tarva-rama-lozka-sosna-20249943/
+ bieg: https://www.decathlon.pl/p/bieznia-do-biegania-domyos-t520b-13-km-h/160872/m8529877
+ wanna: https://tomsan.pl/polysan-krysta-wanna-prostokatna-180x70x39cm-bialy-72906-p-25084.html
+ sauna: https://www.harvia.com/en/products/HSWE600400/the-wall-sw60e-60-kw-steel
+
+paleta:
+ granat: 294458
+ terakota: a95937
+ mosiadz: bc9360
+ mech: 477961
+ guma: 484d50
+ zielony: 466f65
+ antracyt: 22272b
+ tynk: ece5dc
+ len: ece6dc
+ kaszmir: c9bdac
+ biel: f6f5f2
+ grafit: 383939
+ metal: 555351
+ kamien: d9cdbc
+ dab: c59f77
+ olcha: e9c597
+ parkiet: c7af92
+ akcent1: b19e80
+ akcent2: b97662
+ akcent3: d0bc9b
+ akcent4: 829382
+ akcent5: 758fa3
+ akcent6: 475053
+ akcent7: 898780
+ glina: aa714c
+ ekran: 20303a
+ szyba: e5eff3
+ szklo: e0ecef
+ lustro: e1e0db
+ swiatlo: fff2dc
+ korek: c99e7e
+# Propozycja branżowa. Brak zgody na przekucia.
+technika:
+ RP1: [7420,-11067,3630,8520,-10947,4930]
+ CO03: [9165,-12420,3580,9275,-11320,4280]
+ AHU: [3260,-11540,3430,3985,-10970,4280]
+ SN: [3460,-12260,3430,3960,-11860,3730]
+ SW: [3450,-12920,3430,3950,-12520,3730]
+kanaly:
+ OKAP: [[2910,-12270,3010],[2910,-12270,3700],[2910,-10265,3700],[2910,-10265,7500]]
+ WYRZ: [[3460,-11120,4300],[2950,-11120,4450],[2950,-10640,4450],[2950,-10640,7550]]
+ CZERP: [[2300,-12000,4150],[3110,-12000,4150],[3260,-11420,4150]]
+
+
+# Założenia projektowe. Rzędne względem posadzki. Każda szyna ma niezajęte gniazdo montażowe w rezerwie przestrzennej.
+szyny:
+ P02.1: [2, 4400, 6900, -7010, 4650, 6520, 5580]
+ P3: [4, 13200, 15700, -7090, 13410, 15450, 14430]
+ P5: [5, 14100, 16600, -9700, 14450, 16200, 15300]
+wysuw: {D04: 450, C04: 450, M05: 400, A06: 600}
+
+# Osie wykończenia oraz punkty przy przestawionych urządzeniach
+osie:
+ K6a: [4000,-9800]
+ K6b: [5800,-9800]
+ K6c: [7600,-9800]
+ K6d: [9400,-9800]
+ K6e: [11200,-9800]
+ K6f: [13000,-9800]
+ K7: [3530,-10797,1410]
+ GN88: [3830,-10797,770]
+ GN35: [10000,-10797,150]
+ GN42: [13655,-11010,710]
+ GN69: [16440,-11955,932]
+ GN38: [7815,-6820,975]
+ W13: [7815,-6300,1450]
+ W14: [12165,-6090,440]
+ ŁP2.03.04: [7846,-6300,1465]
+ ŁP2.03.05: [8090,-6300,298]
+ ŁP2.03.06: [11730,-6760,1304]
+ ŁP2.03.07: [10610,-5028,987]
+ ŁP2.03.03: [9100,-6530]
+ ŁP2.03.02: [10560,-6530]
+ ŁP2.03.01: [10560,-7690]
+ ŁP2.03.08: [11640,-7690]
+ MW7: [9780,-6530]
+ AU06: [8430,-6530]
+ AU07: [8460,-7600,2020]
+ P02.3a: [3190,-5610]
+ P02.3b: [3190,-6410]
+ P2.04.3a: [17090,-5610]
+ P2.04.3b: [17090,-6410]
+ P2.05.3a: [17090,-10640]
+ P2.05.3b: [17090,-11440]
+ PG2a: [5320,-11420]
+ PG2b: [6670,-11420]
+ PG2c: [8020,-11420]
+ Si1a: [12400,-11650]
+ Si1b: [14950,-14950]
+ Si1c: [11950,-14950]
+ Si2a: [10410,-13860,98]
+ Si2b: [10810,-14940,122]
+ Si2c: [10410,-12930,98]
+ AU08: [11220,-14950]
+ AU09: [15680,-14950]
+ GN43: [15200,-12832,300]
+ GN44: [14560,-12832,1420]
+ GN66: [15400,-12832,300]
+ LAN07: [14710,-12832,1420]
+ HD03: [14860,-12832,1420]
+ GN45: [9425,-11930,300]
+ TH04: [11440,-10947,1500]
+ TS16: [11260,-10947,1500]
+ W17: [13865,-12832,2140]
+
+# Wariant wg kolejności z arkusza A02 na stronie 4 koncepcji. WK-01 pozostaje otwarte.
+zsyp:
+ os: [11920,-6760]
+ srednica: 300
+ kosz: [11700,-7050,12300,-6400]
+ schowek: [11700,-6300,12300,-5700]
+ odstep_wanna_min: 500
+
+# Założenia do sprawdzenia z dostawcami. Strefy XY w mm.
+gra:
+ polnoc: [10880,-12640,12090,-11640]
+ poludnie: [10880,-14590,12090,-13590]
+hol:
+ rezerwa: [2850,-10016,50,3280,-8954,212]
+umywalka:
+ moduly: [1200,470,580]
+ wysuw: 400

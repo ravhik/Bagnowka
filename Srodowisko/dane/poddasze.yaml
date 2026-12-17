@@ -1,0 +1,101 @@
+rewizja: PD01
+data: '2026-12-15'
+# ID: [pokój, rodzaj, x min, y min, szerokość X, głębokość Y, wysokość, kierunek frontu lub wezgłowia, opis, koszt budżetowy PLN]
+meble:
+ H01: [1, szafa, 10900,-10790,880,385,1890,N, Pościel • dwa pola, 3200]
+ H03: [1, biblioteka, 3190,-10785,770,360,950,N, Biblioteka • otwarte półki, 1800]
+ H04: [1, balustrada, 5722,-9630,4187,50,1100,S, Pionowa stal i pochwyt dębowy, 5400]
+ H05: [1, zamkniecie, 9910,-9578,50,1000,1100,W, Powrót balustrady od holu, 1500]
+ D01: [2, sen, 5500,-5840,2090,980,920,E, TARVA 302.612.70, 450]
+ D02: [2, szafa, 5360,-8295,2200,620,2370,N, Garderoba i szuflady, 7400]
+ D03: [2, biurko, 2800,-6800,700,1400,740,E, Pracownia rysunku, 1850]
+ D04: [2, niska, 3660,-5070,1700,440,760,S, Albumy i papier • półka i wysuw, 2650]
+ D07: [2, noc, 7240,-6220,350,360,450,W, Szafka nocna, 490]
+ D08: [2, fotel, 3690,-6370,570,570,920,W, Fotel obrotowy, 850]
+ D09: [2, dywan, 4420,-7300,2300,1280,12,S, Tkanie • glina, 750]
+ C01: [4, sen, 12360,-5880,2090,980,920,W, TARVA 302.612.70, 450]
+ C02: [4, szafa, 13720,-8740,1680,620,2370,N, Wnęka • trzy pola, 5900]
+ C03: [4, biurko, 16760,-6800,700,1400,740,W, Pracownia konstrukcji, 1850]
+ C04: [4, niska, 15400,-5020,2010,390,760,S, Modele • półka i dwa wysuwy, 3300]
+ C07: [4, noc, 12350,-6260,350,360,450,E, Szafka nocna, 490]
+ C08: [4, fotel, 16050,-6400,570,570,920,E, Fotel obrotowy, 850]
+ C09: [4, dywan, 13300,-7650,2400,1600,12,S, Tkanie • szałwia, 750]
+ M01: [5, sen, 13710,-12590,980,2090,920,S, TARVA 302.612.70, 450]
+ M02: [5, szafa, 15640,-8850,1770,620,2320,S, Garderoba we wnęce, 6100]
+ M04: [5, biurko, 16770,-11650,700,1400,740,W, Biurko z panelem wymiennym, 1850]
+ M05: [5, niska, 15100,-12660,1130,480,740,N, Gry i książki • półka i wysuw, 2400]
+ M07: [5, noc, 14700,-12130,350,360,450,N, Szafka nocna, 490]
+ M08: [5, fotel, 16000,-11200,570,570,920,E, Fotel obrotowy, 850]
+ M09: [5, dywan, 14800,-11300,1140,1780,12,S, Tkanie • błękit, 490]
+ A01: [3, sauna, 7860,-8250,2100,1300,2140,N, Kabina na wymiar z SW60E, 24000]
+ A02: [3, stelaz, 8660,-5290,900,620,1100,S, Stelaż niski i bidetta, 1900]
+ WC3: [3, wc, 8925,-5830,370,540,420,S, A03 • WC bezrantowe, 1500]
+ W1: [3, wanna, 9750,-6020,1800,700,570,S, A04 • Polysan Krysta 72906, 2000]
+ U3: [3, umywalka, 7840,-6860,520,1050,870,E, A05 • B1 podblatowa 600 × 400, 4600]
+ A06: [3, zrzut, 11615,-6150,530,600,870,S, Zrzut DN300 i zamykana klapa, 2800]
+ N2: [3, prysznic, 11140,-8280,1000,1000,2140,W, A07 • szkło składane do środka, 7500]
+ A09: [3, lustro, 7830,-6680,40,660,700,E, Lustro LED i mata • od 1080, 1500]
+ A10: [3, niska, 7840,-5260,760,590,870,S, Ręczniki • dwa kosze, 1600]
+ A11: [3, grzejnik, 12060,-6900,80,500,1200,W, W14 • 600 W od 300, 1200]
+ A12: [3, polka, 9750,-5320,1800,660,570,S, Półka i rewizja od góry, 1400]
+ T01: [6, bieg, 13300,-16910,730,1630,1380,S, DOMYOS T520B, 2600]
+ T03: [6, hantle, 10300,-14100,490,1240,780,E, Hantle 2 do 20 kg na stojaku, 2100]
+ T12: [6, lawka, 11550,-15560,560,1350,470,E, Ławka regulowana • na płasko, 1200]
+ T11: [6, robot, 10520,-11480,450,520,480,S, Stacja z dostępem od przodu, 1600]
+ T13: [6, mata, 14680,-16350,900,2200,18,W, Mobilność i rozciąganie, 650]
+ T14: [6, niska, 16200,-16600,550,1550,740,W, Ręczniki i gumy, 2600]
+ T15: [6, ekran, 13050,-17135,1170,72,660,N, TV 50 cali od 1060, 2100]
+ T16: [6, lustro, 13700,-12885,1340,38,1720,S, Lustro bezpieczne od 120, 1800]
+ VAC: [7, odkurzacz, 5380,-11230,260,270,1210,S, Stacja piętra • GN47, 1500]
+ G02: [7, niska, 5780,-13000,1440,480,680,N, Suche akcesoria • półka i dwa wysuwy, 2200]
+strefy:
+ 2: [4820,-6700,6480,-5900]
+ 4: [13300,-6950,15300,-6050]
+ 5: [14700,-11350,15800,-10000]
+ 6: [12800,-15280,14530,-13280]
+ 7: [7420,-10795,8520,-9795]
+ 3: [10000,-7020,11000,-6020]
+ 1: [5870,-10750,9860,-9690]
+zrodla:
+ sen: https://www.ikea.com/pl/pl/p/tarva-rama-lozka-sosna-30261270/
+ bieg: https://www.decathlon.pl/p/bieznia-do-biegania-domyos-t520b-13-km-h/160872/m8529877
+ wanna: https://tomsan.pl/polysan-krysta-wanna-prostokatna-180x70x39cm-bialy-72906-p-25084.html
+ sauna: https://www.harvia.com/en/products/HSWE600400/the-wall-sw60e-60-kw-steel
+
+paleta:
+ tynk: ece5dc
+ len: ece6dc
+ kaszmir: c9bdac
+ biel: f6f5f2
+ grafit: 383939
+ metal: 555351
+ kamien: d9cdbc
+ dab: c59f77
+ olcha: e9c597
+ parkiet: c7af92
+ akcent1: b19e80
+ akcent2: b97662
+ akcent3: d0bc9b
+ akcent4: 829382
+ akcent5: 758fa3
+ akcent6: 475053
+ akcent7: 898780
+ glina: aa714c
+ ekran: 20303a
+ szyba: e5eff3
+ szklo: e0ecef
+ lustro: e1e0db
+ swiatlo: fff2dc
+ korek: c99e7e
+# Propozycja branżowa. Brak zgody na przekucia.
+technika:
+ RP1: [7420,-10945,3630,8520,-10825,4930]
+ CO03: [9165,-12420,3580,9275,-11320,4280]
+ AHU: [3260,-11540,3430,3985,-10970,4280]
+ SN: [3460,-12260,3430,3960,-11860,3730]
+ SW: [3450,-12920,3430,3950,-12520,3730]
+kanaly:
+ OKAP: [[2910,-12270,3010],[2910,-12270,3700],[2910,-10265,3700],[2910,-10265,7500]]
+ WYRZ: [[3460,-10970,4100],[2950,-10640,4450],[2950,-10640,7550]]
+ CZERP: [[2300,-12000,4150],[3110,-12000,4150],[3260,-11420,4150]]
+

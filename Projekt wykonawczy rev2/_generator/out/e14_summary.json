@@ -1,0 +1,52 @@
+{
+ "RG-E": {
+  "rows": 10,
+  "rows_rev1": 9,
+  "dims_rev1": "1000 × 1650 × 250",
+  "dims": "1000 × 1650 × 250",
+  "fields": 1,
+  "need_mm": 1500,
+  "fits": true,
+  "devices": 52
+ },
+ "RG-A": {
+  "rows": 4,
+  "rows_rev1": 6,
+  "dims_rev1": "750 × 1100 × 200",
+  "dims": "750 × 1100 × 200",
+  "fields": 1,
+  "need_mm": 950,
+  "fits": true,
+  "devices": 11
+ },
+ "R-AUT": {
+  "rows": 12,
+  "rows_rev1": 8,
+  "dims_rev1": "900 × 1450 × 250",
+  "dims": "1100 × 1450 × 250",
+  "fields": 2,
+  "need_mm": 1300,
+  "fits": true,
+  "devices": 42
+ },
+ "RPral": {
+  "rows": 11,
+  "rows_rev1": 8,
+  "dims_rev1": "900 × 1450 × 120",
+  "dims": "900 × 2000 × 250",
+  "fields": 1,
+  "need_mm": 1925,
+  "fits": true,
+  "devices": 33
+ },
+ "RP1": {
+  "rows": 11,
+  "rows_rev1": 7,
+  "dims_rev1": "900 × 1300 × 120",
+  "dims": "1100 × 1300 × 120",
+  "fields": 2,
+  "need_mm": 1300,
+  "fits": true,
+  "devices": 32
+ }
+}

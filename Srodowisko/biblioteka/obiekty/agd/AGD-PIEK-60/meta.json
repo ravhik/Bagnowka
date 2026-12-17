@@ -1,0 +1,69 @@
+{
+ "id": "AGD-PIEK-60",
+ "nazwa": "Piekarnik do zabudowy 60 z pirolizą",
+ "kat": "agd",
+ "producent": "Bosch",
+ "model": "HBA372EB3 (referencja)",
+ "wym": [
+  594,
+  568,
+  595
+ ],
+ "wer": "producent",
+ "zrodlo": [
+  "https://media3.bosch-home.com/Documents/specsheet/pl-PL/HBA372EB3.pdf (urządzenie 595 × 594 × 548, nisza 585–595 × 560–568 × 550)"
+ ],
+ "ifc": [
+  "IfcElectricAppliance",
+  "ELECTRICCOOKER"
+ ],
+ "mont": "zabudowa",
+ "odst": {
+  "nisza_szer": [
+   560,
+   568
+  ],
+  "nisza_wys": [
+   585,
+   595
+  ],
+  "nisza_gl": 550
+ },
+ "uzyt": [
+  [
+   -300,
+   -1600,
+   0,
+   300,
+   -568,
+   595
+  ]
+ ],
+ "serw": [
+  [
+   -300,
+   -1200,
+   0,
+   300,
+   -568,
+   595
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "230V 16 A"
+  }
+ ],
+ "uwagi": "Głębokość korpusu 548 + front z uchwytem. Model nie wybrany — wymiary niszy wspólne dla piekarników 60.",
+ "gabaryt_bryly": [
+  594.0,
+  568.0,
+  595.0
+ ],
+ "trojkaty": 1592,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

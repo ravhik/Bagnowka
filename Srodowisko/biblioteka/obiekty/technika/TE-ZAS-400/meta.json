@@ -1,0 +1,63 @@
+{
+ "id": "TE-ZAS-400",
+ "nazwa": "Zasobnik CWU 400 l",
+ "kat": "technika",
+ "producent": "—",
+ "model": "nie wybrany",
+ "wym": [
+  700,
+  700,
+  1800
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "PW IS plant.py Ø700"
+ ],
+ "ifc": [
+  "IfcTank",
+  "STORAGE"
+ ],
+ "mont": "wolny",
+ "odst": {
+  "gora": 400
+ },
+ "uzyt": [
+  [
+   -350,
+   -650,
+   0,
+   350,
+   -350,
+   1800
+  ]
+ ],
+ "serw": [
+  [
+   -350,
+   -950,
+   0,
+   350,
+   350,
+   2200
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "CWU"
+  },
+  {
+   "typ": "ZW"
+  }
+ ],
+ "gabaryt_bryly": [
+  700.0,
+  700.0,
+  1800.0
+ ],
+ "trojkaty": 928,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "id": "MEB-MISKI-PIES",
+ "nazwa": "Podstawka z miską i poidłem dla psa 44 × 24",
+ "kat": "meble",
+ "producent": "—",
+ "model": "nie wybrany",
+ "wym": [
+  440,
+  240,
+  90
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "typowy gabaryt dla małego psa (Jack Russell)"
+ ],
+ "ifc": [
+  "IfcFurniture",
+  "USERDEFINED"
+ ],
+ "mont": "scienny",
+ "uzyt": [
+  [
+   -250,
+   -800,
+   0,
+   250,
+   -240,
+   600
+  ]
+ ],
+ "serw": [
+  [
+   -250,
+   -500,
+   0,
+   250,
+   0,
+   300
+  ]
+ ],
+ "gabaryt_bryly": [
+  440.0,
+  240.0,
+  90.0
+ ],
+ "trojkaty": 1620,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

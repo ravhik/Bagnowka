@@ -1,0 +1,57 @@
+{
+ "id": "EL-ZASLEPKA",
+ "nazwa": "Puszka z zaślepką — rezerwa okablowania",
+ "kat": "elektryka",
+ "producent": "—",
+ "model": "Simon 55 Line",
+ "wym": [
+  90,
+  10,
+  90
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "jak EL-GN1"
+ ],
+ "ifc": [
+  "IfcJunctionBox",
+  "DATA"
+ ],
+ "mont": "puszka",
+ "uzyt": [
+  [
+   -45,
+   -60,
+   -45,
+   45,
+   -10,
+   45
+  ]
+ ],
+ "serw": [
+  [
+   -100,
+   -600,
+   -100,
+   100,
+   0,
+   100
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "Cat.6 + 230 V (nieczynne)"
+  }
+ ],
+ "gabaryt_bryly": [
+  90.0,
+  9.5,
+  90.0
+ ],
+ "trojkaty": 1176,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

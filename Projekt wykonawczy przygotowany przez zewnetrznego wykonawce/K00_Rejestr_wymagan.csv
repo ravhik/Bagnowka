@@ -1,0 +1,80 @@
+﻿Pomieszczenie / obszar;Funkcja;Instalacja;Punkty i funkcje do uwzględnienia;Status;Uwagi do koordynacji;Źródło w folderze PROJEKT;Oznaczenia na rysunkach wg K00
+1.01;Wiatrołap;Światło;Oprawa główna, LED CCT z LZ1, LED szafy na kontaktronie;Wytyczna koncepcji;;Koncepcja instalacji, § 7;
+1.01;Wiatrołap;Sterowanie;Przycisk Wyjście z domu, sufitowy mmWave, posadzka 1-Wire do RPral;Wytyczna koncepcji;;Koncepcja instalacji, § 7;
+1.01;Wiatrołap;SATEL / dostęp;Manipulator w szafie, drzwi Dz1 z zamkiem i czytnikiem;Do uzgodnienia;Wskazać na W01 położenie szafy i stronę otwierania przed rozmieszczeniem manipulatora.;"Koncepcja instalacji, § 7 oraz § 5.1; W01";
+1.02;Korytarz prywatny;Światło;Oświetlenie sufitowe i nocne przypodłogowe;Wytyczna koncepcji;;Koncepcja instalacji, § 7;K… (obwód)
+1.02;Korytarz prywatny;Sterowanie / sieć;Sufitowy PIR przy wyjściu z 1.04, ręczne sterowanie, AP Wi-Fi nr 2 PoE;Wytyczna koncepcji;;Koncepcja instalacji, § 7;
+1.03;Pralnia;Zasilanie;Pralka i suszarka na osobnych obwodach, gniazda żelazka i odkurzacza pionowego;Wytyczna koncepcji;;Koncepcja instalacji, § 7;P (pralka), S (suszarka)
+1.03;Pralnia;Automatyka;RPral, LZ1, CO nr 2, lokalne wejścia 1-Wire, światło automatyczne, czujniki zalania i wilgotności;Wytyczna koncepcji;;Koncepcja instalacji, § 7;D1 / LZ1
+1.03;Pralnia;Zabudowa;Sprawdzić dostęp do szafki i osprzętu;Do uzgodnienia;Na W01 są dwa wstawienia W103-04. Zweryfikować dostęp serwisowy przy obu elementach zabudowy.;"W01, model DWG; koncepcja instalacji, § 2.3";
+1.04;Gabinet / gościnny;Gniazda / sieć;Biurko 4 × 230 V oraz 2 × RJ45. Przy sofie z funkcją łóżka 230 V, USB-C PD i przycisk 24 V;Wytyczna koncepcji;;Koncepcja instalacji, § 7;4x (gniazda), 2xLAN
+1.04;Gabinet / gościnny;Światło / osłony;Oświetlenie pokoju, LED szafy na kontaktronie, napęd żaluzji;Wytyczna koncepcji;;Koncepcja instalacji, § 7;
+1.04;Gabinet / gościnny;Alarm / HVAC;Kontaktron okna, siłownik CO;Wytyczna koncepcji;;Koncepcja instalacji, § 7;
+1.05;Łazienka z prysznicem;Światło / sterowanie;Światło główne, CCT LZ1, lustro z matą, mmWave i tryb nocny z ręcznym nadpisaniem;Wytyczna koncepcji;;Koncepcja instalacji, § 7;
+1.05;Łazienka z prysznicem;Wyposażenie;Gniazda w szafce, panel, odsunięty czujnik temperatury i wilgotności, głośnik, czujnik zalania, posadzka 1-Wire do RPral;Do uzgodnienia;Rozwinięcie ściany, strefy przy prysznicu i rewizja zabudowy przed wyznaczeniem osi.;Koncepcja instalacji, § 7;
+1.06;Garderoba główna;Światło;Automatyczne LED LZ1 od otwarcia lub obecności;Wytyczna koncepcji;;Koncepcja instalacji, § 7;
+1.07;Sypialnia główna;Światło / sterowanie;Światło ściemniane, CCT z LZ1, kinkiety, panel i scena Dobranoc;Wytyczna koncepcji;;Koncepcja instalacji, § 7;SM… (obwód), KL… (przycisk)
+1.07;Sypialnia główna;Gniazda / sieć;Po obu stronach łóżka zestawy 230 V, USB-C PD i przyciski. RTV 3 × 230 V, 2 × RJ45 oraz przepust HDMI;Wytyczna koncepcji;;Koncepcja instalacji, § 7;2xLAN
+1.07;Sypialnia główna;HVAC / osłony;Osobny pomiar temperatury i CO₂, rezerwa elektryczna klimatyzacji nad drzwiami od 1.06, żaluzje i karnisz;Wytyczna koncepcji;;Koncepcja instalacji, § 7;
+1.08;WC gościnne;Światło / sterowanie;Światło główne, nocne CCT LZ1, mmWave i przycisk 24 V;Wytyczna koncepcji;;Koncepcja instalacji, § 7;
+1.08;WC gościnne;Czujniki;Zalanie i posadzka 1-Wire do RPral;Wytyczna koncepcji;;Koncepcja instalacji, § 7;
+1.09;Salon;Światło / osłony;Obwody ściemniane, CCT LZ2, karnisze i żaluzje;Wytyczna koncepcji;;Koncepcja instalacji, § 7;S… (obwód), D2 / LZ2
+1.09;Salon;Gniazda / sieć;RTV 6 × 230 V, 2 × RJ45 i przepust HDMI;Wytyczna koncepcji;;Koncepcja instalacji, § 7;2xLAN
+1.09;Salon;HVAC / bezpieczeństwo;Klimatyzacja, panel, odsunięty pomiar temperatury i CO₂, dym i CO, temperatura kominka;Do uzgodnienia;Uzgodnić działanie wentylacji i okapu oraz zachowanie po awarii.;Koncepcja instalacji, § 7;
+1.10;Jadalnia i komunikacja;Światło / osłony;Ściemniana oprawa nad stołem, schody LED LZ2, mmWave i karnisz;Wytyczna koncepcji;;Koncepcja instalacji, § 7;
+1.10;Jadalnia i komunikacja;Sieć / sterowanie;Tablet ścienny PoE, AP nr 1 i koordynator radiowy na osobnych przyłączach PoE;Wytyczna koncepcji;;Koncepcja instalacji, § 7;I (tablet na rysunku obwodów), AP (Wi-Fi)
+1.10;Jadalnia i komunikacja;Gniazda / czujniki;Baza robota i czujnik zalania pod schodami, posadzka 1-Wire do RG;Wytyczna koncepcji;;Koncepcja instalacji, § 7;
+1.11;Kuchnia;AGD;Płyta indukcyjna na zachodniej ścianie obok zlewu, piekarnik, zmywarka, lodówka BACKUP, okap, gniazdo pod zlewem;Wytyczna koncepcji;;Koncepcja instalacji, § 7;3 (płyta), PE (piekarnik), Z (zmywarka), L (lodówka), O (okap)
+1.11;Kuchnia;Gniazda;Minimum dwa obwody blatowe, gniazdo półwyspu 06;Do uzgodnienia;Doprecyzować typ montażu i dojście instalacji do zabudowy.;Koncepcja instalacji, § 7;
+1.11;Kuchnia;Światło / automatyka;CCT podszafkowe z LZ2, panel, odsunięty czujnik temperatury, posadzka 1-Wire do RG, dwa głośniki, zalanie;Wytyczna koncepcji;;Koncepcja instalacji, § 7;Ku… (obwód), D2 / LZ2
+1.12;Śluza / garderoba garażowa;Światło / sterowanie;Automatyczne światło, LED w szafie, przycisk bramy garażowej;Wytyczna koncepcji;;Koncepcja instalacji, § 7;
+1.13;Spiżarnia;Gniazda;Trzy obwody: lodówka lub zamrażarka BACKUP, blat A, blat B;Wytyczna koncepcji;;Koncepcja instalacji, § 7;L (lodówka)
+1.13;Spiżarnia;Światło / alarm;Światło automatyczne, LED blatu, detekcja dymu lub ciepła;Wytyczna koncepcji;;Koncepcja instalacji, § 7;
+1.13;Spiżarnia;Szafki;Spiżarnia bez rozdzielnic i szafek zasilaczy;Uzgodnione;Szafka D2 / LZ2 w pomieszczeniu technicznym 1.14.;Dyspozycja inwestora;D2 / LZ2
+1.14;Pomieszczenie techniczne;Rozdział / sieć;RG, szafka zasilaczy LED D2 / LZ2, RACK z UPS i HA, SATEL z akumulatorem i manipulatorem serwisowym, rozdzielacz CO nr 1;Wytyczna koncepcji;;Koncepcja instalacji, § 7;
+1.14;Pomieszczenie techniczne;HVAC / woda;Gruntowa PC, osobno grzałka, cyrkulacja CWU, zmiękczacz, odcięcie wody, czujnik zalania;Wytyczna koncepcji;;Koncepcja instalacji, § 7;
+1.14;Pomieszczenie techniczne;Koordynacja;Przejście na piętro, przepusty ziemne, miejsce obsługi szaf;Do uzgodnienia;Oś orientacyjna w obrębie znacznika W02, przesunięta o 80 mm w stronę osi 2. W K01 i K02 X = 2858 mm, Y = −8727 mm. Od osi do obrysu rezerwy zasobnika ok. 109 mm w rzucie. Gabaryt przepustu i rzędne do koordynacji na E08.;"W01 i W02, modele DWG; koncepcja instalacji, § 2.3; korekta robocza K01/K02 według dyspozycji inwestora";PION (orient.)
+1.14;Pomieszczenie techniczne;Automatyka;Światło automatyczne, detekcja dymu lub ciepła, lokalne wejścia posadzki;Wytyczna koncepcji;;Koncepcja instalacji, § 7;
+1.14;Pomieszczenie techniczne;SATEL / HA;ETHM-1 Plus do aplikacji i serwisu, INT-RS Plus do lokalnego połączenia z HA;Do uzgodnienia;Potwierdzić sposób realizacji i działanie połączenia INT-RS Plus z Home Assistant przed schematem.;Koncepcja instalacji, § 7 oraz § 5.1;
+1.15;Garaż;Zasilanie;Dwa stanowiska EV z DLB i danymi, gniazdo trójfazowe, gniazda gospodarcze, napęd bramy;Wytyczna koncepcji;;Koncepcja instalacji, § 7;
+1.15;Garaż;Energetyka;Falownik hybrydowy i magazyn przy ścianie 1.14, połączenia GRID i BACKUP;Do uzgodnienia;Dane urządzeń, strefy serwisowe i bilans przed doborem.;Koncepcja instalacji, § 7;
+1.15;Garaż;Sterowanie / alarm;Dwa kontaktrony krańcowe bramy, kamera PoE, detekcja ruchu i dymu lub ciepła, siłownik CO;Wytyczna koncepcji;;Koncepcja instalacji, § 7;
+2.01;Hol i schody;Światło / alarm;Światło główne i nocne, dwa wpuszczane mini PIR do alarmu i sterowania po zwłoce, detekcja dymu i ruchu;Wytyczna koncepcji;;Koncepcja instalacji, § 7;
+2.01;Hol i schody;Gniazda / sieć;AP nr 3 PoE, rezerwa gniazda robota;Wytyczna koncepcji;;Koncepcja instalacji, § 7;
+2.02;Pokój córki;Światło / gniazda;Światło główne i LED LZ3, przy łóżku 2 × 230 V, USB-C PD i przycisk 24 V;Wytyczna koncepcji;;Koncepcja instalacji, § 7;P… (obwód), KL… (przycisk)
+2.02;Pokój córki;Biurko / klimat;Przy biurku 4 × 230 V i 2 × RJ45, czujnik temperatury i siłownik CO;Wytyczna koncepcji;;Koncepcja instalacji, § 7;4x (gniazda), 2xLAN
+2.02;Pokój córki;Alarm / wyposażenie;"Kontaktrony wg stolarki; sprawdzić stronę łóżka i biurka";Do uzgodnienia;Wstawienia bloków z prefiksem W204 występują w kilku pokojach. Powiązać punkty z rzeczywistym położeniem mebla.;"Koncepcja instalacji, § 7; W02";
+2.03;Łazienka / sauna;Światło / osprzęt;Światło główne, LED CCT z LZ3, mmWave, przycisk KL18, ścienny pomiar temperatury i wilgotności, mata lustra, gniazda w szafce;Wytyczna koncepcji; Mata W13 razem z oświetleniem lustra ŁP2.03.04.;"Koncepcja instalacji, § 7; korekta E05 inwestora";
+2.03;Łazienka / sauna;HVAC / czujniki;Jeden grzejnik elektryczny, czujnik zalania, posadzka 1-Wire do RP1, głośniki;Wytyczna koncepcji;;Koncepcja instalacji, § 7;
+2.03;Łazienka / sauna;Sauna;Rezerwa gabarytu W02, w Rev. 2 piec 9 kW, sterownik, LED i zrzut przy pracy wyspowej;Do uzgodnienia;Rozstrzygnąć montaż teraz lub rezerwę. Sprawdzić wysokość pod skosem i dokumentację kabiny.;"Koncepcja instalacji, § 7 oraz § 4.4; W02";
+2.04;Pokój starszego syna;Światło / gniazda;Światło główne i LED LZ3, przy łóżku 2 × 230 V, USB-C PD i przycisk 24 V;Wytyczna koncepcji;;Koncepcja instalacji, § 7;P… (obwód), KL… (przycisk)
+2.04;Pokój starszego syna;Biurko / klimat;Przy biurku 4 × 230 V i 2 × RJ45, czujnik temperatury i siłownik CO;Wytyczna koncepcji;;Koncepcja instalacji, § 7;4x (gniazda), 2xLAN
+2.04;Pokój starszego syna;Alarm / wyposażenie;"Kontaktrony wg stolarki; sprawdzić stronę łóżka i biurka";Do uzgodnienia;Wstawienia bloków z prefiksem W204 występują w kilku pokojach. Powiązać punkty z rzeczywistym położeniem mebla.;"Koncepcja instalacji, § 7; W02";
+2.05;Pokój młodszego syna;Światło / gniazda;Światło główne i LED LZ3, przy łóżku 2 × 230 V, USB-C PD i przycisk 24 V;Wytyczna koncepcji;;Koncepcja instalacji, § 7;P… (obwód), KL… (przycisk)
+2.05;Pokój młodszego syna;Biurko / klimat;Przy biurku 4 × 230 V i 2 × RJ45, czujnik temperatury i siłownik CO;Wytyczna koncepcji;;Koncepcja instalacji, § 7;4x (gniazda), 2xLAN
+2.05;Pokój młodszego syna;Alarm / wyposażenie;"Kontaktrony wg stolarki; sprawdzić stronę łóżka i biurka";Do uzgodnienia;Wstawienia bloków z prefiksem W204 występują w kilku pokojach. Powiązać punkty z rzeczywistym położeniem mebla.;"Koncepcja instalacji, § 7; W02";
+2.06;Siłownia / rekreacja;Gniazda / multimedia;Bieżnia, rezerwa robota, RTV 4 × 230 V, 2 × RJ45 i peszel HDMI, dwa głośniki;Wytyczna koncepcji;;Koncepcja instalacji, § 7;2xLAN
+2.06;Siłownia / rekreacja;Światło / HVAC;Światło główne, LED LZ3, klimatyzacja i pomiar temperatury oraz CO₂;Wytyczna koncepcji;;Koncepcja instalacji, § 7;
+2.06;Siłownia / rekreacja;Osłony;PDLC w glifie O9, zasilacz z 2.07;Do uzgodnienia;Uzgodnić stronę wyprowadzenia ze stolarką.;Koncepcja instalacji, § 7;
+2.07;Magazynek / serwis;Rozdział / HVAC;RP1 z LZ3, rozdzielacz CO, rekuperator, transformator PDLC i audio piętra;Wytyczna koncepcji;;Koncepcja instalacji, § 7;D3 / LZ3
+2.07;Magazynek / serwis;Światło / gniazda;Światło automatyczne, gniazdo odkurzacza, przepust na dach;Wytyczna koncepcji;;Koncepcja instalacji, § 7;
+2.07;Magazynek / serwis;Koordynacja;Urządzenia i dojścia serwisowe pod skosem;Do uzgodnienia;Zebrać gabaryty i dostęp do filtrów, szaf i transformatora.;Koncepcja instalacji, § 7;
+DACH;Dach / stolarka;Energetyka / automatyka;PV, instalacja odgromowa, ogrzewanie wpustów dachu D2, dwie rezerwowe skrętki z RACK;Do uzgodnienia;Rozmieszczenie po koordynacji z dachem, odwodnieniem i instalatorem PV.;"Koncepcja instalacji; PB 26.08.2026, A02/A03";
+DACH;Dach / stolarka;Alarm;"Oznaczenia O10 na A02 i A03; kontaktrony wszystkich otwieranych okien dachowych wg Rev. 2";Do uzgodnienia;Potwierdzić typ, otwieralność i przypisanie każdego okna do pomieszczenia.;"Koncepcja instalacji; PB 26.08.2026, A02/A03";
+DOM;Ustalenia wspólne;Sterowanie;Przyciski monostabilne 24 V DC, funkcje podstawowe lokalnie, ręczne nadpisanie światła i rolet;Wytyczna koncepcji;;Koncepcja instalacji, § 1–5;KL… (przycisk)
+DOM;Ustalenia wspólne;Alarm;Kontaktrony okien przyziemia i drzwi zewnętrznych, PIR lub dualne, detekcja zalania, dymu, ciepła i CO wg pomieszczeń;Do uzgodnienia;"Uzgodnić strefy i sygnalizatory; rozstrzygnąć zapis 1.11/1.13 w zakresie detekcji pożaru.";Koncepcja instalacji, § 1–5;
+DOM;Ustalenia wspólne;Światło / sieć;CCT w głównych strefach, pięć stref audio, okablowanie Cat.6 Cu, LAN oddzielnie od wejść sterujących;Wytyczna koncepcji;;Koncepcja instalacji, § 1–5;
+DOM;Ustalenia wspólne;Backup;Podział BACKUP i NON-BACKUP oraz odbiorniki krytyczne;Do uzgodnienia;Potwierdzić odbiorniki i priorytety, warunki przyłączenia, sprzęt i moc na fazę.;Koncepcja instalacji, § 1–5;
+DOM;Ustalenia wspólne;Osłony;Napędy żaluzji fasadowych i karniszy;Do uzgodnienia;Potrzebny wykaz obsługiwanych okien i stron napędów.;Koncepcja instalacji, § 1–5;
+TEREN;Działka i taras;Przyłącza;ZK i WLZ (wniosek o 22 kW, przyszłe ok. 40 kW do potwierdzenia przez operatora), światłowód, brama i furtka z domofonem, wrzutnik listów;Wytyczna koncepcji;;"Koncepcja instalacji, § 5–6; PB 26.08.2026, Z01 (podkład terenu)";
+TEREN;Działka i taras;Woda / ogród;Zbiornik szczelny, pompa i pomiar deszczówki, dolewka i nawadnianie, czujnik gleby lub opadu;Wytyczna koncepcji;;"Koncepcja instalacji, § 5–6; PB 26.08.2026, Z01 (podkład terenu)";
+TEREN;Działka i taras;Taras / elewacja;Pergola, jacuzzi NON-BACKUP, gniazda tarasu i robota koszącego, audio strefy 3, AP nr 4;Wytyczna koncepcji;;"Koncepcja instalacji, § 5–6; PB 26.08.2026, Z01 (podkład terenu)";
+TEREN;Działka i taras;Oświetlenie / CCTV;Kinkiety, trzy sekcje ogrodu, dwa gniazda świąteczne i sześć zewnętrznych kamer;Do uzgodnienia;Potrzebne zagospodarowanie ogrodu i widoki elewacji z planowanymi urządzeniami.;"Koncepcja instalacji, § 5–6; PB 26.08.2026, Z01 (podkład terenu)";
+1.02;Korytarz prywatny;Ruch / oświetlenie nocne;Wykrycie wyjścia z 1.04 uruchamia KN-P2 po zmroku.;Uzgodnione funkcjonalnie;Zasięg oraz zwłoka do próby w budynku.;Korekta inwestora DWG i wytyczne 06.12.2026;PIR02
+2.01;Hol i schody;Ruch / oświetlenie nocne;Dwie czujki alarmowe w suficie podwieszanym. Ruch z dowolnej uruchamia nocne KN1 i KN2. W trybie automatycznym główne K6 wyłącza się po zwłoce bez ruchu z obu.;Uzgodnione funkcjonalnie;Zasięg oraz zwłoka do próby w budynku.;Korekta inwestora DWG i wytyczne 06.12.2026;PIR06 / PIR07
+1.07;Sypialnia główna;Ruch / oświetlenie nocne;Pole kierunkowe tylko w prywatnym przejściu, steruje SM5.;Uzgodnione funkcjonalnie;Zasięg oraz zwłoka do próby w budynku.;Korekta inwestora DWG i wytyczne 06.12.2026;PIR08
+1.04;Gabinet / pokój gościnny;Ruch / oświetlenie nocne;Niskie światło po zejściu z łóżka.;Uzgodnione funkcjonalnie;Zasięg oraz zwłoka do próby w budynku.;Korekta inwestora DWG i wytyczne 06.12.2026;PNO01 / LN01
+1.07;Sypialnia główna;Ruch / oświetlenie nocne;Niskie światło po zejściu z łóżka.;Uzgodnione funkcjonalnie;Zasięg oraz zwłoka do próby w budynku.;Korekta inwestora DWG i wytyczne 06.12.2026;PNO02 / LN02
+2.02;Pokój córki;Ruch / oświetlenie nocne;Niskie światło po zejściu z łóżka.;Uzgodnione funkcjonalnie;Zasięg oraz zwłoka do próby w budynku.;Korekta inwestora DWG i wytyczne 06.12.2026;PNO03 / LN03
+2.04;Pokój starszego syna;Ruch / oświetlenie nocne;Niskie światło po zejściu z łóżka.;Uzgodnione funkcjonalnie;Zasięg oraz zwłoka do próby w budynku.;Korekta inwestora DWG i wytyczne 06.12.2026;PNO04 / LN04
+2.05;Pokój młodszego syna;Ruch / oświetlenie nocne;Niskie światło po zejściu z łóżka.;Uzgodnione funkcjonalnie;Zasięg oraz zwłoka do próby w budynku.;Korekta inwestora DWG i wytyczne 06.12.2026;PNO05 / LN05

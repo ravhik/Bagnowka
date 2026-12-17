@@ -1,0 +1,60 @@
+{
+ "id": "EL-GN1",
+ "nazwa": "Gniazdo 2P+Z pojedyncze, Simon 55 Line",
+ "kat": "elektryka",
+ "producent": "Kontakt-Simon",
+ "model": "Simon 55 Line",
+ "wym": [
+  90,
+  12,
+  90
+ ],
+ "wer": "producent",
+ "zrodlo": [
+  "kontakt-simon.com.pl — ramka 1-krotna Simon 55: 90 × 90 × 7,5 mm"
+ ],
+ "ifc": [
+  "IfcOutlet",
+  "POWEROUTLET"
+ ],
+ "mont": "puszka",
+ "odst": {
+  "puszka": 60
+ },
+ "uzyt": [
+  [
+   -100,
+   -300,
+   -100,
+   100,
+   0,
+   100
+  ]
+ ],
+ "serw": [
+  [
+   -100,
+   -600,
+   -100,
+   100,
+   0,
+   100
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "230V 16 A"
+  }
+ ],
+ "gabaryt_bryly": [
+  90.0,
+  12.0,
+  90.0
+ ],
+ "trojkaty": 1728,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

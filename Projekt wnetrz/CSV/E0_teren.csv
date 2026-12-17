@@ -1,0 +1,35 @@
+﻿ID;Element;x [mm];y [mm];Źródło;Uwagi
+SG1;sonda PC r = 4 m;1800,0;-27200,0;PW IS S-01 / site.py;do przeniesienia bliżej budynku (decyzja 2026-12-10)
+SG2;sonda PC r = 4 m;10000,0;-28300,0;PW IS S-01 / site.py;do przeniesienia bliżej budynku (decyzja 2026-12-10)
+SG3;sonda PC r = 4 m;17800,0;-27200,0;PW IS S-01 / site.py;do przeniesienia bliżej budynku (decyzja 2026-12-10)
+ZD;zbiornik deszczówki Ø2,2 m;-2900;-19300;PW IS;
+RZ;skrzynki rozsączające;-2900;-23000;PW IS;obok narożnika płd.-zach. 6 × 6
+NAW;studzienka nawadniania 8 sekcji;857;-19919;PW IS;"rev2: (−3000; −19000)"
+SO;studzienka odwadniająca linii ogrodowej;2200;-10800;PW IS;
+ZO1;kran na słupku;5200;2600;PW IS;
+ZO2;kran na słupku;8200;-19300;PW IS;
+ZO3;kran na słupku;-3200;-11500;PW IS;
+SZ;zbiornik szczelny 10 m³;18800;3600;PW IS;dojazd wozu asenizacyjnego
+JAC;jacuzzi (punkt roboczy);9000;-24000;PW IS;K13
+COLL;punkt zbiorczy rur solanki;1700;-21500;PW IS;"trasa na płn. do 1.14 (1700; −9880)"
+ZK;Złącze kablowo-pomiarowe ZK (OSD) na granicy, licznik OSD;-1500,0;12000,0;rev2 E-TEREN (położenie robocze);
+FO;Studnia/miejsce wejścia światłowodu operatora (kabel C307 — ;-1000,0;12000,0;rev2 E-TEREN (położenie robocze);
+BW;Brama wjazdowa przesuwna, napęd 230 V z fotokomórkami;3500,0;11000,0;rev2 E-TEREN (położenie robocze);
+BW-S;Krańcówka stanu bramy (w napędzie BW);3500,0;11000,0;rev2 E-TEREN (położenie robocze);
+FT-Z;Zasilacz furtki 12 V (zamek elektromagnetyczny) w słupku;9000,0;11500,0;rev2 E-TEREN (położenie robocze);
+LIST;Styk wrzutnika listów (SATEL Z46);9500,0;11500,0;rev2 E-TEREN (położenie robocze);
+SZ;Sonda poziomu szamba 4–20 mA / 0–10 V (przetwornik 24 V);21000,0;3000,0;rev2 E-TEREN (położenie robocze);
+SZ-R;Rezerwa przyszłej pompowni: kabel w skrzynce IP65;21000,0;2500,0;rev2 E-TEREN (położenie robocze);
+DZ-P;Pompa zatapialna w zbiorniku deszczówki, 230 V;-4000,0;-16000,0;rev2 E-TEREN (położenie robocze);
+DZ-S;Pływak poziomu deszczówki (NO, 24 V);-4000,0;-16000,0;rev2 E-TEREN (położenie robocze);
+NAW;Studzienka zaworów nawadniania 8 sekcji 24 V AC;-3000,0;-19000,0;rev2 E-TEREN (położenie robocze);
+GRUNT;Czujnik opadu/wilgotności gruntu (styk NC);-3000,0;-21000,0;rev2 E-TEREN (położenie robocze);
+ROB;Stacja robota koszącego, gniazdo IP55 w skrzynce;-2000,0;-22000,0;rev2 E-TEREN (położenie robocze);
+OG1;Oświetlenie podjazdu/dojścia: 6 słupków LED 230 V IP65 (pętl;1500,0;3000,0;rev2 E-TEREN (położenie robocze);
+OG2;Oświetlenie rabat/tarasu: 8 opraw LED IP67 230 V;7500,0;-16000,0;rev2 E-TEREN (położenie robocze);
+OG3;Iluminacja drzew: 6 reflektorów IP67 230 V;12000,0;-24000,0;rev2 E-TEREN (położenie robocze);
+EL;Kinkiety elewacji 6 szt. IP54 230 V (wejście, garaż, taras, ;10500,0;300,0;rev2 E-TEREN (położenie robocze);
+ŚW1;Gniazdo świąteczne frontowe IP55 h 250 cm (pod okapem);9000,0;300,0;rev2 E-TEREN (położenie robocze);
+ŚW2;Gniazdo świąteczne ogrodowe IP55 w słupku;14000,0;-21000,0;rev2 E-TEREN (położenie robocze);
+UZIOM;Uziom fundamentowy otokowy FeZn 30×4 + 4 złącza kontrolne;0,0;0,0;rev2 E-TEREN (położenie robocze);
+DOL;Elektrozawór dolewki wody do deszczówki 24 V AC (NC) w 1.14 ;2250,0;-8950,0;rev2 E-TEREN (położenie robocze);

@@ -1,0 +1,18 @@
+﻿ID;Pom.;Opis;ZW;CWU;qn ZW [l/s];qn CWU [l/s];DU [l/s];Podejście kan. [mm];h [cm]
+Z1;1.11;zlewozmywak + filtr RO;tak;tak;0,07;0,07;0,8;50;50
+ZM1;1.11;zmywarka;tak;—;0,15;0,0;0,8;50;50
+PR1;1.03;pralka (przesunięta o 0,2 m na płd. — pion KS1 w narożniku);tak;—;0,25;0,0;0,8;50;90
+ZG1;1.03;zlew gospodarczy;tak;tak;0,07;0,07;0,8;50;50
+WP1;1.03;wpust podłogowy Ø50 z syfonem suchym;—;—;0,0;0,0;0,8;50;0
+U1;1.05;umywalka;tak;tak;0,07;0,07;0,5;40;55
+WC1;1.05;miska WC podwieszana, stelaż z AAV;tak;—;0,13;0,0;2,0;110;100
+N1;1.05;natrysk walk-in, bateria podtynkowa, odpływ liniowy;tak;tak;0,15;0,15;0,6;50;100
+WC2;1.08;miska WC podwieszana, stelaż z AAV;tak;—;0,13;0,0;2,0;110;100
+U2;1.08;umywalka;tak;tak;0,07;0,07;0,5;40;55
+ZG2;1.15;zlew gospodarczy w garażu;tak;tak;0,07;0,07;0,8;50;50
+WP2;1.14;wpust podłogowy Ø50 z syfonem suchym (zawory bezp., zmiękczacz);—;—;0,0;0,0;0,8;50;0
+ZS1;1.14;zawór czerpalny serwisowy ze złączką + napełnianie instalacji;tak;—;0,15;0,0;0,0;—;50
+U3;2.03;umywalka;tak;tak;0,07;0,07;0,5;40;55
+WC3;2.03;miska WC podwieszana, stelaż;tak;—;0,13;0,0;2,0;110;100
+W1;2.03;wanna;tak;tak;0,15;0,15;0,8;50;60
+N2;2.03;natrysk walk-in, bateria podtynkowa, odpływ liniowy;tak;tak;0,15;0,15;0,6;50;100

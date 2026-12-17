@@ -1,0 +1,61 @@
+{
+ "id": "TT-CZUJKA-SUF",
+ "nazwa": "Czujka dymu / CO / ciepła, sufitowa",
+ "kat": "teletechnika",
+ "producent": "—",
+ "model": "wg projektu",
+ "wym": [
+  110,
+  110,
+  50
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "rev2 DETxx"
+ ],
+ "ifc": [
+  "IfcSensor",
+  "SMOKESENSOR"
+ ],
+ "mont": "sufit",
+ "odst": {
+  "oprawa": 500,
+  "nawiew": 1000
+ },
+ "uzyt": [
+  [
+   -500,
+   -500,
+   -300,
+   500,
+   500,
+   -50
+  ]
+ ],
+ "serw": [
+  [
+   -250,
+   -250,
+   -400,
+   250,
+   250,
+   0
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "12 V"
+  }
+ ],
+ "gabaryt_bryly": [
+  110.0,
+  110.0,
+  50.0
+ ],
+ "trojkaty": 400,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

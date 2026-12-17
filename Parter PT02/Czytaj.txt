@@ -1,0 +1,28 @@
+DOM JEDNORODZINNY BAGNÓWKA — PARTER 1.01–1.15 — REWIZJA PT02 (2026-12-17)
+==========================================================================
+Stadium: Dokumentacja koncepcyjno-koordynacyjna do uzgodnień branżowych i wyboru inwestora
+         (NIE stanowi projektu wykonawczego bez podpisów osób z uprawnieniami WA/WK/IS/WE).
+Poprzednia rewizja Parter PT01 została zachowana w nienaruszonym stanie.
+
+SPIS KOMPLETNEGO OPRACOWANIA (18 TOMÓW):
+  00_Audyt_i_Rejestr_Wymagan_PT02.pdf                   — Audyt źródeł, rejestr wymagań, ocena PT01, pytania do inwestora
+  01_Koncepcja_Wnetrz_Parteru_PT02.pdf                  — 3 kierunki stylistyczne (rek. K1), 6 moodboardów inspiracyjnych
+  02_Album_Wizualizacji_Parteru_PT02.pdf                — 25 fotorealistycznych wizualizacji Cycles GPU (dzień/noc/otwarte)
+  03_Projekt_Funkcjonalny_Parteru_PT02.pdf              — Wektorowe rzuty CAD 1:50/1:25 (A01/A02/W01–W06) + 24 scenariusze ergonomii
+  04_Projekt_Wykonczenia_Wnetrz_PT02.pdf                — Posadzki P1–P5 (P01), rozwinięcia ścian 1:20 (R01, R02), detale
+  05_Projekt_Zabudow_Meblowych_PT02.pdf                 — 24 zabudowy FreeCAD (348 formatek, 0 kolizji), otwarte garderoby
+  06_Projekt_Oswietlenia_PT02.pdf                       — 76 opraw, rzut sufitów (L01), analiza EN 12464-1 (bez DIALux!)
+  07_Projekt_Instalacji_WOD_KAN_PT02.pdf                — Trasy WOD-KAN (S01), 16 przyborów, spadki, kolizja S1/D4 (Z-3)
+  08_Projekt_Ogrzewania_i_Chlodzenia_PT02.pdf           — 19 pętli (C01), Darcy-Weisbach, chłodzenie >=18°C, zakazy wiercenia
+  09_Projekt_Rekuperacji_i_Wentylacji_PT02.pdf          — Zehnder Q600 (H01), 300/370 (480/480), kanały 51×132, KN-1.11/PP-OK
+  10_Projekt_Klimatyzacji_PT02.pdf                      — Mitsubishi MSZ-AP (W2, W3), ergonomia nawiewu, skropliny
+  11_Projekt_Instalacji_Elektrycznej_PT02.pdf           — Elektryka (G01, D01), bilans faz 22 kW (PT-08), 17 spadków ΔU%
+  12_Projekt_SmartHome_PT02.pdf                         — BoneIO/ESPHome/HA/SATEL, rezerwy PWM 37,5%, walidacja ESPHome OK
+  13_Projekt_Rozdzielnic_i_Zabudow_Technicznych_PT02.pdf — Przekroje 1:10 (D01), widoki otwarte CO02/RPral/R-AUT
+  14_Projekt_Koordynacji_Miedzybranzowej_PT02.pdf       — Przepusty, wnęki (K01), rejestr kolizji, podglądy BIM Bonsai
+  15_Zestawienia_i_Kosztorys_PT02.xlsx                  — 17 zakładek: katalog 71 produktów (orient.), rozkrój, MEP, SH 292 pkt
+  16_Raport_Kontroli_Jakosci_PT02.pdf                   — Audyt 7 perspektyw, dowody testów, jawne ograniczenia
+  17_Raport_Zmian_PT01_PT02.pdf                         — Zestawienie ZP-01…ZP-09 + porównania wizualne PT01 vs PT02
+  18_Modele_i_Pliki_Zrodlowe_PT02/                      — Blend, IFC4, Bonsai, 24×STEP/FCStd, 18×DXF/DWG/PDF, ESPHome, CSV, skrypty
+  Wizualizacje/                                         — 25 osobnych plików PNG wysokiej rozdzielczości (2160×1440)
+  Moodboardy/                                           — 6 tablic inspiracji koncepcyjnych (JPEG)

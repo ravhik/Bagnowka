@@ -1,0 +1,57 @@
+{
+ "id": "ARM-SYFON-PLASKI",
+ "nazwa": "Syfon oszczędzający miejsce, odejście przy tylnej ścianie",
+ "kat": "armatura",
+ "producent": "—",
+ "model": "typowy",
+ "wym": [
+  120,
+  330,
+  260
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "typowy zestaw odpływowy do zlewu podblatowego"
+ ],
+ "ifc": [
+  "IfcWasteTerminal",
+  "WASTETRAP"
+ ],
+ "mont": "scienny",
+ "uzyt": [
+  [
+   -60,
+   -330,
+   0,
+   60,
+   0,
+   260
+  ]
+ ],
+ "serw": [
+  [
+   -150,
+   -550,
+   -100,
+   150,
+   0,
+   260
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "K DN50"
+  }
+ ],
+ "gabaryt_bryly": [
+  120.0,
+  330.0,
+  259.5
+ ],
+ "trojkaty": 1116,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

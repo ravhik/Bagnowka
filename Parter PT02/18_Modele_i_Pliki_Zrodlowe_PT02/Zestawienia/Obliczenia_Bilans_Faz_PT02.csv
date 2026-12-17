@@ -1,0 +1,5 @@
+﻿Scenariusz obciążenia (limit 32 A / 22 kW);rev2 L1 A;rev2 L2 A;rev2 L3 A;PT02 L1 A;PT02 L2 A;PT02 L3 A;Rozwiązanie PT02 (do zatwierdzenia przez WE)
+Kolacja (kuchnia + indukcja + zmyw. + piek.);25,9;20,2;32,4 (PRZEKR.);25,9;28,9;23,7;Przeniesienie RA-Q24 (GN24 ekspres) z L3 → L2
+Kolacja + spiżarnia (AirFryer + mikrofala);38,9 (PRZEKR.);20,2;42,9 (PRZEKR.);30,2;31,1;30,8;RA-Q24→L2 + RA-Q26→L2 + RA-Q27→L1 (równomierny rozkład)
+Kolacja + sauna 6 kW (SW60E);34,6 (PRZEKR.);28,9;41,1 (PRZEKR.);31,4;30,6;29,8;Relokacja faz + zrzut K-ZN1 (PMS >30A/5s z LM01)
+Pranie + EV 11 kW + PC + sauna;33,2 (PRZEKR.);42,8 (PRZEKR.);37,5 (PRZEKR.);28,5;29,4;28,8;DLB Wallbox W8 (st. 2 PMS) redukuje ładowanie z 16A→6A automatycznie!

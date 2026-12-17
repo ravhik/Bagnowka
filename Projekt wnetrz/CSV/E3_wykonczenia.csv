@@ -1,0 +1,41 @@
+﻿Kod;Kategoria;Materiał / produkt referencyjny;Format;Kolor / wykończenie;Pomieszczenia;Trwałość / uwagi;Zamiennik;Cena orient. brutto [zł];j.m.
+P1;Posadzka;Gres porcelanowy rektyfikowany, kl. ścieralności PEI IV/V (np. Paradyż, Tubądzin, Cerrad, Marazzi lub równoważny);120 × 60 × 1 cm, fuga 2 mm;K4, mat R10;1.01–1.03, 1.10, 1.11, 1.12, 1.13, pas przy kominku 1.09;"najwyższa odporność (pies, krzesła, wyjście na taras); klej elastyczny S1, system poziomowania; układ wzdłuż osi wsch.–zach.";gres 60 × 120 klasy średniej;180;m²
+P2;Posadzka;Deska warstwowa dąb, 2-warstwowa klejona do podłogówki (np. Barlinek, Baltic Wood, Kährs lub równoważna);14 mm, lamela 3,5 mm, 180 × 1800–2200;K5, szczotkowana, lakier mat twardy (2K/UV);1.09 cały salon (także pod szafką RTV);"R ≈ 0,09–0,10 m²K/W ≤ 0,15; szczotkowanie maskuje rysy pazurów; renowacja lakieru co 8–12 lat";deska 3-warstwowa 14 mm;330;m²
+P3;Posadzka;Panele laminowane AC5/kl. 33 z podkładem do ogrzewania (np. Egger PRO, Kronotex, Classen lub równoważne);10 mm, deska 1292 × 193;dąb jasny jak K5, mat;1.04, 1.06, 1.07, 2.01–2.02, 2.04–2.06;"R panel + podkład ≤ 0,10; dylatacje w progach drzwi (profil niski); w 2.06 maty gumowe pod sprzętem";AC4/32;110;m²
+P4;Posadzka;Gres techniczny;60 × 60;szary jasny mat;1.14, 2.07, 1.15 (etap III, mrozoodporny);—;—;80;m²
+P5;Posadzka;Gres jak P1 w wersji antypoślizgowej;120 × 60;K3/K4, R10/B;1.05, 1.08, 2.03;spadek do odpływu liniowego, cięcie kopertowe przy odpływie;60 × 60 R11;190;m²
+Ś1;Ściany;Gładź polimerowa + farba lateksowa kl. 1 odporności na szorowanie (np. Tikkurila, Beckers lub równoważna);—;K1 mat;wszystkie;"odporna na mycie; ta sama biel w całym domu";farba kl. 2;12;m²
+Ś2;Ściany;Płytki ścienne/gres jak P5 do sufitu w strefie mokrej, hydroizolacja 2-warstwowa z taśmami;120 × 60;K3 mat;kabiny i wanna 1.05, 2.03;bez drobnych płytek i ryfli pod prysznicem ([A3]);60 × 120 ścienne;190;m²
+Ś3;Ściany;Płytki jak Ś2 do h 1,20 + Ś1 powyżej;120 × 60;K3;1.05, 1.08, 2.03 poza strefą mokrą;listwa zakończeniowa stal szczotkowana;—;190;m²
+Ś4;Ściany;Płytki ryflowane / drobne białe za lustrem (wzór koloru: Soloss Power Pearl — wycofane);np. 7,5 × 30 / 10 × 30;biel ciepła mat;1.05, 1.08 (za lustrem z LED);podświetlone LED lustra;płytka gładka 60 × 120;240;m²
+Ś5;Ściany;Okładzina z płyty meblowej dąb (Egger/Cleaf) na stelażu, cokół cofnięty;18 mm, panele do sufitu, fuga 5 mm;K5 jak fronty F2;1.01 ściana z lustrem, 1.12;zmywalna, chroni ścianę w strefie wejścia (bez lameli);tapeta zmywalna;420;m²
+Ś6;Ściany;Tapeta winylowa zmywalna o strukturze lnu / 3D z LED;rolka 0,53 / 1,06 m;K1;1.10 przy stole (etap III), opcja 1.09;zmywalna;farba strukturalna;120;m²
+Ś7;Ściany;Pas nad blatem z konglomeratu jak B1;2 cm, h 55;K6;1.11;bez fug ([A3]: nie drobne płytki nad blatem);szkło lakierowane;1100;m²
+Ś8;Ściany;Płytka zabudowa ściany TV: płyta drewnopodobna / GK z wnęką LED góra-dół, głęb. wieszaka 6–8 cm;—;K5 lub K1;1.09, 1.07;"bez wnęki na TV — miejsce na 98""";—;2500;kpl
+L1;Listwy;Listwa przypodłogowa prosta (typ Vox Espumo, polistyren), malowana;8 × 1,3 cm;K1;pokoje, salon, hol piętra;"nie MDF ([A2]); kurz na listwie — opcja L3";—;30;mb
+L2;Listwy;Cokół z płytek P1/P5;h 8 cm;jak posadzka;strefa gresu;krawędź szlifowana;—;45;mb
+L3;Listwy (opcja);Listwa ukryta aluminiowa podtynkowa (montaż na etapie tynków);h 6–8 cm;anodowana/malowana;opcja dla strefy dziennej;"bez kurzu na listwie; koszt ≈3–4 × L1 + montaż przed tynkami";L1;130;mb
+F1;Fronty;MDF lakierowany PU mat (gładki, opcja cienkiej ramki);18–19 mm;K2;kuchnia dolna, łazienki, garderoby, szafy;lakier mat odporny na zarysowania (nie na blatach i półkach roboczych);laminat mat (Egger PerfectSense);900;m²
+F2;Fronty;Płyta okleinowana dąb dopasowany do Woodec Turner Oak (Egger/Cleaf);18 mm, usłojenie pionowe;K5;kuchnia — wysoka zabudowa i panel półwyspu, szafki łazienek, okładzina Ś5;bez ryfli i lameli;laminat drewnopodobny;650;m²
+F3;Korpusy;Płyta melaminowa 18 mm;—;biel/kaszmir;wszystkie zabudowy;obrzeża ABS 1 mm;—;0;—
+U1;Uchwyty;"Profile krawędziowe aluminiowe / uchwyty montowane listwowe; tip-on tylko w górnych szafkach";—;aluminium szampan/stal szczotkowana (nie czarny — obija się);zabudowy;[A2] krawędziowe akceptowane;podcięcie frontu;60;szt
+Z1;Okucia;Szuflady pełnego wysuwu z cichym domykiem (np. Blum Legrabox/Merivobox lub równoważne);obciążenie 40/70 kg;—;kuchnia, 1.12 (buty), łazienki;szuflady na buty głęb. 35 cm, dno 18 mm;Blum Tandembox;450;szt
+B1;Blaty;Konglomerat kwarcowy Technistone Noble Ivory White, polerowany;20 mm, krawędź prosta fazowana;K6;kuchnia, półwysep, Ś7, parapety, pralnia, 1.08, 2.03;"podwieszany zlew i umywalki; montaż przez wykonawcę blatów";Technistone Emperador Beige (B2);1100;m²
+B3;Blaty;Corian (solid surface) zintegrowany z 2 umywalkami;12 mm + umywalki;Glacier White / ciepła biel;1.05 (rekomendacja E2);"bez fug, naprawialny szlifem; wrażliwszy na gorące i rysy niż kwarc";B1 + 2 umywalki podblatowe;8500;kpl
+A1;Armatura łazienek;Hansgrohe Talis E (stojące umywalkowe, podtynkowe natryskowe i wannowe) — wykończenie czarny chrom szczotkowany;—;K8 (≈ grafit szczotkowany);1.05, 1.08, 2.03;"Talis E nie występuje w stali szczotkowanej — dostępne: chrom, czarny mat, biały mat, czarny chrom szczotkowany, złoto, brąz szczotkowany; grafit szczotkowany akceptowany w [A2]";seria z wykończeniem stal szczotkowana innego producenta;1500;szt
+A2;Armatura kuchni;BLANCO CATRIS-S Flexo Filter + zlew BLANCO ETAGON 700-U, filtr Aquaphor Morion;—;stal (wybór inwestora);1.11;zlew pod oknem: parapet O1 +1,05 (K14);—;4300;kpl
+A3;Armatura natrysk;Zestaw podtynkowy z termostatem: deszczownica 30 cm + słuchawka klasyczna na drążku/uchwycie;korpus uniwersalny (montaż w etapie I);K8;1.05, 2.03;ograniczniki przepływu 10–12 l/min (PW IS D2);—;4000;kpl
+C1;Ceramika;"WC wiszące bezrantowe + deska wolnoopadająca; bidetta (bateria podtynkowa z rączką)";—;biel;1.05, 1.08, 2.03;stelaż z zabudową GK + płytki, szafka nad stelażem;—;1500;szt
+C2;Ceramika;Umywalki podblatowe prostokątne (1.08, 2.03), 1 większa w 2.03;50 × 35 / 60 × 40;biel;1.08, 2.03;bez nablatowych, wiszących, okrągłych ([A2]);Koło Traffic (meblowa);700;szt
+C3;Ceramika;Wanna akrylowa przyścienna 180 × 70–80 do zabudowy, odpływ przy krawędzi (nie centralny);180 × 80;biel;2.03;"obudowa GK + płytki z rewizją; budżetowa ([S] 05)";—;1600;szt
+G1;Szkło;Kabiny z drzwiami uchylnymi (np. Radaway lub równoważne), szkło 8 mm z powłoką łatwoczyszczącą;100 × 100 / 100 × 110;bezbarwne, profile K8;1.05, 2.03;bez brodzika, odpływ liniowy;szkło 6 mm;3500;kpl
+G2;Lustra;Lustra LED (1.08, 2.03 podgrzewane), szafka lustrzana LED z gniazdami (1.05), lustra pionowe LED (1.01);wg rozwinięć E5;—;1.01, 1.05, 1.08, 2.03;CRI ≥ 90, 3000 K;—;1500;szt
+D1;Drzwi;Drzwi wewnętrzne gładkie 80/200, lakier mat, ościeżnica regulowana, zawiasy ukryte, klamka stal szczotkowana/grafit;80/200;K2;pokoje;standardowa wysokość ([Q13]);okleina CPL;1900;szt
+D2;Drzwi;Drzwi kasetowe 80/200, lakier mat;80/200;K2;1.06;[M];—;2400;szt
+D3;Drzwi;Drzwi przesuwne naścienne 90/200 z domykiem, system z maskownicą;90/200;K2 lub F2;1.12;na co dzień otwarte ([A3]);—;2400;szt
+D4;Drzwi;Drzwi ukryte w zabudowie kuchni (front F2) do spiżarni, otwierane do środka;≈75/205;K5;1.11/1.13;zawias 3D, zamek magnetyczny;—;2800;szt
+D5;Drzwi;Drzwi łazienkowe jak D1 z tuleją/podcięciem wentylacyjnym;80/200;K2;1.03, 1.05, 1.08, 2.03;—;—;1900;szt
+SCH;Schody;"Stopnie dąb lity 40 mm (lakier mat jak P2), podstopnice białe płytki mat, LED pod stopniami; balustrada stal czarny mat (szczeble pionowe w prześwicie ≤ 11 cm), pochwyt dąb";17 stopni, b 100 cm;K5 + K9;1.10/2.01;"bok schodów: okładzina z płyty F2/biała GK zamiast czarnej blachy; pochwyt ciągły z przejściem na balustradę piętra";stopnie dywanowe;1200;stopień
+T1;Tekstylia;"Zasłony Wave na szynach podwójnych z torem na lampki (bez firan), len/len-poliester; sypialnia — zaciemniające";fałda Wave 2,2×;K11;1.04, 1.07, 1.09, 1.10;LED zasłon w karniszach GK;poliester lnopodobny;180;mb
+T2;Tapicerka;Tkanina strukturalna, Martindale ≥ 50 000, odporna na pazury (sofa, krzesła, pufy);—;K12;1.01, 1.09, 1.10;zdejmowane pokrowce na sofie;—;0;—
+E1;Osprzęt;Simon 55 Line;—;K10 (kolor dobrany do tła);wszystkie;przyciski monostabilne + panele PoE ([Q29]);—;60;moduł

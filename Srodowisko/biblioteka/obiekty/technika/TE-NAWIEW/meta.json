@@ -1,0 +1,60 @@
+{
+ "id": "TE-NAWIEW",
+ "nazwa": "Nawiewnik / wywiewnik sufitowy Ø125",
+ "kat": "technika",
+ "producent": "—",
+ "model": "wg PW IS",
+ "wym": [
+  165,
+  165,
+  40
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "PW IS W-01"
+ ],
+ "ifc": [
+  "IfcAirTerminal",
+  "DIFFUSER"
+ ],
+ "mont": "sufit",
+ "odst": {
+  "oprawa": 400
+ },
+ "uzyt": [
+  [
+   -400,
+   -400,
+   -300,
+   400,
+   400,
+   -40
+  ]
+ ],
+ "serw": [
+  [
+   -200,
+   -200,
+   -300,
+   200,
+   200,
+   0
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "51 × 132 × n"
+  }
+ ],
+ "gabaryt_bryly": [
+  165.0,
+  165.0,
+  40.0
+ ],
+ "trojkaty": 720,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

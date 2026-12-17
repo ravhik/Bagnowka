@@ -1,0 +1,52 @@
+{
+ "id": "DEK-WAZON",
+ "nazwa": "Wazon z gałęziami",
+ "kat": "dekoracje",
+ "producent": "—",
+ "model": "—",
+ "wym": [
+  300,
+  300,
+  620
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "wizualizacja"
+ ],
+ "ifc": [
+  "IfcFurnishingElement",
+  null
+ ],
+ "mont": "wolny",
+ "uzyt": [
+  [
+   -150,
+   -150,
+   0,
+   150,
+   150,
+   600
+  ]
+ ],
+ "serw": [
+  [
+   -150,
+   -350,
+   0,
+   150,
+   -150,
+   600
+  ]
+ ],
+ "gabaryt_bryly": [
+  300.0,
+  300.0,
+  620.0
+ ],
+ "trojkaty": 1504,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

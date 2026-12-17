@@ -1,0 +1,40 @@
+# Środowisko wirtualne Python, zewnętrzne paczki MCP i cache
+Srodowisko/.venv/
+Srodowisko/mcp/blender_mcp-*/
+**/.venv/
+**/venv/
+**/node_modules/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+
+# Pliki robocze, tymczasowe i backupy programów CAD/3D
+**/_robocze/
+**/.esphome/
+*.blend1
+*.blend2
+*.bak
+*.tmp
+*.log
+*.swp
+~$*
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Duże archiwa i zewnętrzne biblioteki 3D (do pobrania lokalnie)
+*.zip
+*.7z
+*.rar
+Srodowisko/biblioteka/zewnetrzne/
+
+# Konfiguracje lokalne i sekrety (NIGDY nie commituj haseł i kluczy!)
+.env
+.env.*
+secrets.yaml
+**/secrets.yaml
+*.key
+*.pem
+.claude/settings.local.json

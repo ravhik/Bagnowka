@@ -1,0 +1,57 @@
+{
+ "id": "AGD-MIKRO",
+ "nazwa": "Kuchenka mikrofalowa wolnostojąca",
+ "kat": "agd",
+ "producent": "—",
+ "model": "posiadana przez inwestora",
+ "wym": [
+  490,
+  380,
+  290
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "typowy gabaryt 20–23 l"
+ ],
+ "ifc": [
+  "IfcElectricAppliance",
+  "MICROWAVE"
+ ],
+ "mont": "blat",
+ "uzyt": [
+  [
+   -300,
+   -800,
+   0,
+   300,
+   -380,
+   400
+  ]
+ ],
+ "serw": [
+  [
+   -300,
+   -500,
+   0,
+   300,
+   0,
+   400
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "230V 10 A"
+  }
+ ],
+ "gabaryt_bryly": [
+  490.0,
+  380.0,
+  290.0
+ ],
+ "trojkaty": 2496,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

@@ -1,0 +1,60 @@
+# Standard rysunków (warstwy, pisma, wymiary, arkusze) — czytany przez narzedzia/bagnowka/cad.py i kontrolę kontrola_rysunkow.py
+# Nazwy warstw: branża–element (logika PN-EN ISO 13567: branża, element, prezentacja). [kolor ACI, grubość 1/100 mm, rodzaj linii, opis]
+warstwy:
+  A-SCIANA-PRZEKROJ: [7, 50, CONTINUOUS, "Ściany w przekroju — obrys muru"]
+  A-SCIANA-WYKONCZ: [7, 25, CONTINUOUS, "Tynki, wyprawy — lico wykończone"]
+  A-SCIANA-KRESK: [8, 9, CONTINUOUS, "Kreskowanie materiałów w przekroju"]
+  A-STOLARKA: [7, 25, CONTINUOUS, "Okna, drzwi, przeszklenia"]
+  A-OTWIERANIE: [8, 13, KRESKOWA, "Kierunki otwierania"]
+  A-SCHODY: [7, 25, CONTINUOUS, "Schody, balustrady"]
+  A-POSADZKA: [9, 9, CONTINUOUS, "Podział posadzek"]
+  A-POSADZKA-GR: [7, 35, KRESKOWA, "Granice posadzek"]
+  A-NAD: [8, 18, KRESKOWA, "Elementy nad płaszczyzną cięcia"]
+  A-OSIE: [1, 13, OSIOWA, "Osie konstrukcyjne"]
+  A-POMIESZCZENIE: [7, 25, CONTINUOUS, "Numery i opisy pomieszczeń"]
+  A-KONTUR: [7, 35, CONTINUOUS, "Kontury w widoku i przekroju"]
+  W-MEBLE: [7, 25, CONTINUOUS, "Meble ruchome"]
+  W-ZABUDOWA: [7, 30, CONTINUOUS, "Zabudowy stałe, blaty"]
+  W-AGD: [94, 25, CONTINUOUS, "AGD, armatura"]
+  W-WYPELNIENIE: [9, 0, CONTINUOUS, "Wypełnienia materiałowe"]
+  W-NUMER: [7, 18, CONTINUOUS, "Numery pozycji"]
+  W-FRONTY: [8, 13, KRESKOWA, "Kierunki otwierania frontów"]
+  O-OPRAWA: [1, 35, CONTINUOUS, "Oprawy oświetleniowe"]
+  O-LED: [1, 50, KRESKOWA, "Profile LED"]
+  O-OBWOD: [1, 13, KRESKOWA, "Grupy i obwody oświetlenia"]
+  O-IZOLUKSY: [30, 13, CONTINUOUS, "Izoluksy"]
+  E-GNIAZDO: [1, 30, CONTINUOUS, "Gniazda wtyczkowe"]
+  E-SILA: [6, 35, CONTINUOUS, "Odbiorniki siłowe, wypusty"]
+  E-STEROWANIE: [5, 30, CONTINUOUS, "Łączniki, przyciski, panele"]
+  E-TRASA: [1, 13, KRESKOWA, "Trasy i pętle przewodów"]
+  E-OPIS: [1, 18, CONTINUOUS, "Opisy punktów elektrycznych"]
+  T-LAN: [150, 30, CONTINUOUS, "LAN, Wi-Fi, audio"]
+  T-SSWIN: [30, 30, CONTINUOUS, "SSWiN, detekcja"]
+  T-AUTOMATYKA: [94, 30, CONTINUOUS, "Czujniki i automatyka"]
+  T-OPIS: [150, 18, CONTINUOUS, "Opisy teletechniki"]
+  S-WENTYLACJA: [142, 30, CONTINUOUS, "Nawiewniki, wywiewniki, okap"]
+  S-WODKAN: [94, 30, CONTINUOUS, "Podejścia wod-kan"]
+  K-STREFA: [8, 13, KRESKOWA, "Strefy użytkowe i serwisowe"]
+  K-KOLIZJA: [1, 50, CONTINUOUS, "Kolizje i uwagi koordynacyjne"]
+  X-WYMIARY: [7, 13, CONTINUOUS, "Wymiary"]
+  X-OPISY: [7, 18, CONTINUOUS, "Opisy, odnośniki"]
+  X-PRZEKROJ: [7, 50, OSIOWA, "Oznaczenia przekrojów i widoków"]
+  X-SCHEMAT: [7, 25, CONTINUOUS, "Schematy ideowe"]
+  X-TABELA: [7, 13, CONTINUOUS, "Tabele"]
+  X-RAMKA: [7, 50, CONTINUOUS, "Ramka i tabelka"]
+  X-OBRAZ: [7, 0, CONTINUOUS, "Obrazy z wizualizacji"]
+  X-RZUTNIA: [9, 0, CONTINUOUS, "Rzutnie (niedrukowane)"]
+linie: {KRESKOWA: [3.0, 2.0, -1.0], OSIOWA: [9.5, 6.0, -1.5, 0.5, -1.5], KROPKOWA: [1.0, 0.0, -1.0]}
+pismo: {zwykle: arial.ttf, grube: arialbd.ttf, min_wys: 1.8, wys_opis: 2.0, wys_wymiar: 2.0, wys_tytul: 5.0, wys_podtytul: 2.5}
+wymiary: {jednostka_arch: cm, jednostka_warsztat: mm, znacznik: kreska, odstep_lancuchow: 8.0}
+arkusze:                   # [szer, wys] poziomo; margines lewy 20, pozostałe 10; tabelka 180 × 56 w prawym dolnym rogu
+  A1: [841, 594]
+  A2: [594, 420]
+  A3: [420, 297]
+skale: [1, 5, 10, 20, 25, 50, 100]
+tabelka:                   # pola atrybutów bloku TABELKA
+  pola: [INWESTOR, OBIEKT, ADRES, BRANZA, STADIUM, TYTUL, NR, REW, SKALA, DATA, FORMAT]
+  podpisy: "Pola projektanta i sprawdzającego pozostają puste — do podpisu osoby z uprawnieniami"
+normy:
+  - "PN-EN ISO 128 (linie, rzuty, przekroje), PN-EN ISO 129-1 (wymiarowanie), PN-EN ISO 5457 (arkusze), PN-EN ISO 7200 (tabelka), PN-EN ISO 3098 (pismo)"
+  - "PN-EN ISO 7519 (rysunki budowlane ogólne), PN-EN 60617 (symbole elektryczne), PN-EN ISO 13567 (warstwy CAD)"

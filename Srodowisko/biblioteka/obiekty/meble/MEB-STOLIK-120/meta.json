@@ -1,0 +1,52 @@
+{
+ "id": "MEB-STOLIK-120",
+ "nazwa": "Stolik kawowy 120 × 70",
+ "kat": "meble",
+ "producent": "—",
+ "model": "nie wybrany",
+ "wym": [
+  1200,
+  700,
+  400
+ ],
+ "wer": "projekt",
+ "zrodlo": [
+  "E2 Z21"
+ ],
+ "ifc": [
+  "IfcFurniture",
+  "TABLE"
+ ],
+ "mont": "wolny",
+ "uzyt": [
+  [
+   -600,
+   -750,
+   0,
+   600,
+   750,
+   1200
+  ]
+ ],
+ "serw": [
+  [
+   -600,
+   -650,
+   0,
+   600,
+   -350,
+   400
+  ]
+ ],
+ "gabaryt_bryly": [
+  1200.0,
+  700.0,
+  400.0
+ ],
+ "trojkaty": 1392,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

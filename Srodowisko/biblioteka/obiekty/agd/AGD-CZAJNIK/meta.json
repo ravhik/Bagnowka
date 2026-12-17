@@ -1,0 +1,57 @@
+{
+ "id": "AGD-CZAJNIK",
+ "nazwa": "Czajnik elektryczny",
+ "kat": "agd",
+ "producent": "—",
+ "model": "posiadany przez inwestora",
+ "wym": [
+  220,
+  160,
+  250
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "typowy gabaryt 1,7 l"
+ ],
+ "ifc": [
+  "IfcElectricAppliance",
+  "USERDEFINED"
+ ],
+ "mont": "blat",
+ "uzyt": [
+  [
+   -150,
+   -500,
+   0,
+   150,
+   -160,
+   450
+  ]
+ ],
+ "serw": [
+  [
+   -150,
+   -300,
+   0,
+   150,
+   0,
+   450
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "230V 10 A"
+  }
+ ],
+ "gabaryt_bryly": [
+  218.4,
+  160.0,
+  250.0
+ ],
+ "trojkaty": 1292,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

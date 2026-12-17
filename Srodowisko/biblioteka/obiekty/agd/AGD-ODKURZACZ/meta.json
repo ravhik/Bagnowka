@@ -1,0 +1,57 @@
+{
+ "id": "AGD-ODKURZACZ",
+ "nazwa": "Odkurzacz pionowy na wieszaku",
+ "kat": "agd",
+ "producent": "—",
+ "model": "posiadany / do wyboru",
+ "wym": [
+  250,
+  190,
+  1250
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "typowy gabaryt odkurzaczy bezprzewodowych"
+ ],
+ "ifc": [
+  "IfcElectricAppliance",
+  "USERDEFINED"
+ ],
+ "mont": "scienny",
+ "uzyt": [
+  [
+   -125,
+   -420,
+   0,
+   125,
+   0,
+   1350
+  ]
+ ],
+ "serw": [
+  [
+   -125,
+   -420,
+   0,
+   125,
+   0,
+   1350
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "230V ładowarka"
+  }
+ ],
+ "gabaryt_bryly": [
+  250.0,
+  190.0,
+  1250.0
+ ],
+ "trojkaty": 2644,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "id": "TT-OBECNOSC",
+ "nazwa": "Czujnik obecności mmWave sufitowy",
+ "kat": "automatyka",
+ "producent": "—",
+ "model": "nie wybrany",
+ "wym": [
+  80,
+  80,
+  35
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "rev2 MW5 / CZ4"
+ ],
+ "ifc": [
+  "IfcSensor",
+  "MOVEMENTSENSOR"
+ ],
+ "mont": "sufit",
+ "uzyt": [
+  [
+   -500,
+   -500,
+   -300,
+   500,
+   500,
+   -30
+  ]
+ ],
+ "serw": [
+  [
+   -300,
+   -300,
+   -800,
+   300,
+   300,
+   0
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "24 V"
+  }
+ ],
+ "gabaryt_bryly": [
+  80.0,
+  80.0,
+  35.0
+ ],
+ "trojkaty": 320,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

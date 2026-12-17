@@ -1,0 +1,57 @@
+{
+ "id": "EL-PUSZKA-3F",
+ "nazwa": "Puszka przyłączeniowa 3F",
+ "kat": "elektryka",
+ "producent": "—",
+ "model": "typowa",
+ "wym": [
+  85,
+  30,
+  85
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "typowy gabaryt"
+ ],
+ "ifc": [
+  "IfcJunctionBox",
+  "POWER"
+ ],
+ "mont": "puszka",
+ "uzyt": [
+  [
+   -80,
+   -120,
+   -80,
+   80,
+   -20,
+   80
+  ]
+ ],
+ "serw": [
+  [
+   -150,
+   -400,
+   -150,
+   150,
+   0,
+   150
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "400V"
+  }
+ ],
+ "gabaryt_bryly": [
+  85.0,
+  30.0,
+  85.0
+ ],
+ "trojkaty": 588,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

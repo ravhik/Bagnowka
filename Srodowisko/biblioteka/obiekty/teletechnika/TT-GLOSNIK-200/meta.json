@@ -1,0 +1,61 @@
+{
+ "id": "TT-GLOSNIK-200",
+ "nazwa": "Głośnik sufitowy Ø200",
+ "kat": "teletechnika",
+ "producent": "—",
+ "model": "nie wybrany",
+ "wym": [
+  230,
+  230,
+  100
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "rev2 AU01/AU02"
+ ],
+ "ifc": [
+  "IfcAudioVisualAppliance",
+  "SPEAKER"
+ ],
+ "mont": "sufit",
+ "odst": {
+  "otwor": 200,
+  "puszka_gl": 120
+ },
+ "uzyt": [
+  [
+   -300,
+   -300,
+   -300,
+   300,
+   300,
+   0
+  ]
+ ],
+ "serw": [
+  [
+   -200,
+   -200,
+   -300,
+   200,
+   200,
+   0
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "OFC 2 × 1,5"
+  }
+ ],
+ "gabaryt_bryly": [
+  230.0,
+  230.0,
+  100.0
+ ],
+ "trojkaty": 336,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

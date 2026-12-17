@@ -1,0 +1,63 @@
+{
+ "id": "OSW-LAMPA-PODL",
+ "nazwa": "Lampa podłogowa do czytania",
+ "kat": "oswietlenie",
+ "producent": "—",
+ "model": "nie wybrany",
+ "wym": [
+  320,
+  320,
+  1500
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "E4B (gniazdo GN59 sterowane)"
+ ],
+ "ifc": [
+  "IfcLamp",
+  "LED"
+ ],
+ "mont": "wolny",
+ "uzyt": [
+  [
+   -150,
+   -450,
+   0,
+   150,
+   -160,
+   1600
+  ]
+ ],
+ "serw": [
+  [
+   -300,
+   -300,
+   1200,
+   300,
+   300,
+   1700
+  ]
+ ],
+ "foto": {
+  "lm": 800,
+  "kat": 90,
+  "cct": 2700,
+  "cri": 90
+ },
+ "przyl": [
+  {
+   "typ": "230V"
+  }
+ ],
+ "gabaryt_bryly": [
+  320.0,
+  320.0,
+  1500.0
+ ],
+ "trojkaty": 1500,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

@@ -1,0 +1,27 @@
+﻿ID;Sprzeczność;Przyjęte domyślnie (ZAŁOŻENIE — do akceptacji);Źródło
+K1;Wariant: Q14 „v3” a [S] wybory per pomieszczenie;[S] dla każdego pomieszczenia (kuchnia v1, sofa v1, kominek v3, wiatrołap/garderoba v3, WC v3);brief
+K2;Umywalki 2.03: Whitehill 2 × 150 × 50, [A3] 1 większa;"1 większa z szafką z przegrodami; wariant z 2";brief
+K3;Prysznice: PW IS/D12 walk-in, [S]/[A2] kabiny uchylne;kabiny, odpływ liniowy, bez brodzika (WS);brief
+K4;Drzwi: Q13 standardowe vs kasetowe 1.06 i przesuwne 1.12;standardowe 200 cm + 2 wyjątki;brief
+K5;Sauna 165 × 110 (Whitehill) vs 210 × 130;"E0: 210 × 130 mieści się (rezerwa W02); maks. ≈230 × 150 przy drzwiach od płn.";brief + E0
+K6;DGP z kominka [A2] vs rekuperacja + podłogówka;bez DGP (opinia w E1);brief
+K7;Robot/odkurzacz: [A2] vs Q18;"robot parteru pod schodami, piętra w 2.06; odkurzacz pionowy w 2.07 i pralni";brief
+K8;Podłoga strefy dziennej W1/W2;W1, W2, W3 z kosztami (E3);brief
+K9;Budżet;ROZSTRZYGNIĘTE: etap I ≤ 500 tys. zł;brief
+K10;Smart home: SATEL INTEGRA [A2] vs D1 BoneIO/ESPHome;obowiązuje D1;brief
+K11;Wiek dzieci [A1] vs Q1;Q1: 8, 7, 3 lata;brief
+K12;Ogród — kolizje;bariery korzeniowe, korekty (E6);brief
+K13;"Jacuzzi (9,0; −24,0) vs przy tarasie";przy tarasie salonu (E6);brief
+K14;Parapet okna kuchni;E0: parapet +0,90 potwierdzony → rekomendacja +1,05 (WK);brief + E0
+K15;Kuchnia w etapie I;ZAAKCEPTOWANE;brief
+K16;Łazienka w etapie I;ZAAKCEPTOWANE: 2.03 bez sauny + WC 1.08;brief
+K17;Metal w [A3]: „x czarny, x stal szczotkowana” przy legendzie X = NIE;"Kontekst A3 („baterie – szczotkowana stal”) → TAK dla stali; czarny tylko jako akcent";E0 — nowa
+K18;Spiżarnia: [S] drzwi do środka jak v3 vs [A3] „ukryte drzwi do spiżarni w wysokiej zabudowie”;drzwi otwierane do środka, front licowany z wysoką zabudową;E0 — nowa
+K19;Zmywarka: PW IS na płn. od zlewu vs szkic/v1 na płd.;wg szkicu inwestora (WS);E0 — nowa
+K20;Kącik kawowy: [A3] „w rogu kuchni” vs must-have „ekspres przy zlewie”;ekspres przy zlewie (narożnik płn.-zach. przy zlewie) — do potwierdzenia w E2;E0 — nowa
+K21;Ścieżka master: W01 bez drzwi 1.06↔1.05;"nowe drzwi 1.06 → 1.05; drzwi z 1.02 do decyzji w E2";E0 — nowa
+K22;Schody: żelbet (PW K) vs „dusza” ([S]);żelbet + okładzina drewniana (ZAŁOŻENIE);E0 — nowa
+K23;RP1: brief „na ścianie 2.06/2.07” vs rev2 ściana płn. 2.07;"obowiązuje rev2; przeniesienie w E2 z wnęką";E0 — nowa
+K24;Ściana 1.01/1.03: PB SN1 vs W01 12 cm vs K-2 brak;traktować jako nośną (nie przesuwać);E0 — nowa
+K25;Parapety 0,30 na piętrze a dzieci;zabezpieczenie do 1,1 m (szkło VSG/barierka) — do E3;E0 — nowa
+K26;TV w salonie: [S] „TV na ścianie z płytką zabudową”, [A3] „za TV płyta lub tapeta, LED góra/dół”;płytka zabudowa na głębokość wieszaka + LED (E2/E5);E0 — nowa

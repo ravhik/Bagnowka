@@ -1,0 +1,52 @@
+{
+ "id": "ROB-ROBOT",
+ "nazwa": "Robot sprzątający Ø35",
+ "kat": "agd",
+ "producent": "Roborock",
+ "model": "Qrevo (referencja) — model do wyboru",
+ "wym": [
+  350,
+  353,
+  96.5
+ ],
+ "wer": "producent",
+ "zrodlo": [
+  "au.roborock.com/pages/roborock-q-revo: 350 × 353 × 96,5"
+ ],
+ "ifc": [
+  "IfcElectricAppliance",
+  "USERDEFINED"
+ ],
+ "mont": "wolny",
+ "uzyt": [
+  [
+   -210,
+   -210,
+   0,
+   210,
+   210,
+   160
+  ]
+ ],
+ "serw": [
+  [
+   -210,
+   -210,
+   0,
+   210,
+   210,
+   160
+  ]
+ ],
+ "gabaryt_bryly": [
+  350.0,
+  353.0,
+  96.5
+ ],
+ "trojkaty": 2172,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

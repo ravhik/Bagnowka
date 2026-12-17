@@ -1,0 +1,145 @@
+﻿Rejestr;Nr;ID;Pom.;Rodzaj;Zmiana;Uzasadnienie
+WE;WE-B01;Ku1e;1.11;punkt świetlny;nowa (oprawy w osiach modułów E5);"Linia blatu x 3,00; nad blatem narożnym z kącikiem kawowym (−8,98…−9,64), przy boku słupka piekarnika"
+WE;WE-B02;Ku1d;1.11;punkt świetlny;nowa (oś modułu);"Linia blatu; oś modułu zmywarki (−9,97…−10,57)"
+WE;WE-B03;Ku1c;1.11;punkt świetlny;przesunięta 0,24 m (oś zlewu = oś okna);"Linia blatu; oś zlewu 80 = oś okna O1"
+WE;WE-B04;Ku1b;1.11;punkt świetlny;przesunięta 0,43 m (oś modułu);"Linia blatu; oś szafki 60 między zlewem a płytą — główny blat roboczy"
+WE;WE-B05;Ku1a;1.11;punkt świetlny;przesunięta 0,33 m — w rev2 nad kominem okapu;"Linia blatu; oś szafki 60 przy płycie od płd.; nad płytą (−11,97…−12,57) tylko światło okapu"
+WE;WE-B06;Ku3;1.11;punkt świetlny;zmiana: cokół zamiast podszafkowej (brak szafek wiszących);LED w cokole ciągu zach. i półwyspu od strony przejścia — światło nocne, podświetlona posadzka przejścia
+WE;WE-B07;Ku4a;1.11;punkt świetlny;nowa;"Oś komunikacji y −10,07, rytm 1,50 m; 0,46 m przed frontami piekarnika i lodówki; w jednej linii z wywiewem 1.11 (x 4,20)"
+WE;WE-B08;Ku4b;1.11;punkt świetlny;nowa;Oś komunikacji, rytm 1,50 m — przy wejściu z płn. i końcu półwyspu
+WE;WE-B09;Ku5;1.11;punkt świetlny;nowa (witryna 35, decyzja inwestora);Dwa pionowe profile LED przy przednich krawędziach witryny 35 na końcu półwyspu — podświetlenie szkła i półek
+WE;WE-B10;J1;1.10;punkt świetlny;przesunięta 4,6 cm do środka stołu;"Lampa liniowa 150 cm w środku stołu, końce w osiach skrajnych krzeseł (7,20 / 8,70); spód 75 cm nad blatem (+1,50); 30 % w górę na sufit"
+WE;WE-B11;J3;1.10;punkt świetlny;"długość 4 → 3,2 m; 2700 K zamiast 3000 K";LED w maskownicy karnisza (D1, bez sufitu podwieszanego) nad przeszkleniem HS: świecąca zasłona — brak efektu czarnego lustra
+WE;WE-B12;J4a;1.10;punkt świetlny;nowa;"Oś komunikacji; x = oś krzesła zach. (7,20) — symetrycznie do osi stołu"
+WE;WE-B13;J4b;1.10;punkt świetlny;nowa;"Oś komunikacji; x = oś krzesła wsch. (8,70); między J4a i J4b nawiew 1.10 w osi stołu"
+WE;WE-B14;J4c;1.10;punkt świetlny;nowa;Oś komunikacji, rytm 1,50 m — 0,32 m za pierwszym stopniem: oświetla wejście na schody
+WE;WE-B15;J4d;1.10;punkt świetlny;nowa;"Przejście jadalnia–salon: x = środek między końcem stołu rozłożonego (10,35) a ścianą WC (11,54); y = połowa między krawędzią stołu (−12,03) a linią salonu (−12,58)"
+WE;WE-B16;S1a;1.09;punkt świetlny;przesunięta 1,4 m — w rev2 nad oparciem sofy;"Nad środkiem stolika kawowego, na osi TV; 0,9 m od głów na szezlongu"
+WE;WE-B17;S1b;1.09;punkt świetlny;przesunięta 3,4 m — w rev2 nad szezlongiem;"Oś kominka (11,52…13,46); 0,29 m od lica — światło ślizgowe na okładzinie"
+WE;WE-B18;S2a;1.09;punkt świetlny;rev2: 1 punkt S2 → para;"x: połowa odstępu stolik–szafka RTV; y: oś TV + 1,30 = linia boku szafki RTV; 0,62 m od głowy w fotelu"
+WE;WE-B19;S2b;1.09;punkt świetlny;nowa (para S2);Symetrycznie: oś TV − 1,30 = linia drugiego boku szafki
+WE;WE-B20;S3;1.09;punkt świetlny;wnęka sufitu ≈6 m → karnisz 4,2 m (bez sufitu podwieszanego);"LED w maskownicy karnisza nad przeszkleniem płd. (D1): świecąca zasłona wieczorem; nad sofą sufit gładki (nadciąg Poz-0.1 — brak podciągu do maskowania)"
+WE;WE-B21;S4;1.09;punkt świetlny;zmiana: zabudowa TV zamiast pionu w narożu;"Dwie linie LED we wnękach płytkiej zabudowy TV Ś8 (D2): górna świeci na ścianę do sufitu, dolna na szafkę RTV; 2 × 300 lm/m; w scenie Film tło za ekranem (bias light)"
+WE;WE-B22;K1a;1.01;punkt świetlny;"K1 (10,35; −6,03) → linia 3 opraw w osi drzwi";"Oś drzwi wejściowych x 10,68 (skrzydło 10,16–11,19); 0,64 m za progiem — twarz wchodzącego, zamek; początek rytmu 1,30 m do węzła z korytarzem (K4a)"
+WE;WE-B23;K1b;1.01;punkt świetlny;nowa (linia K1);"Oś drzwi; y = środek konsoli podwieszanej (−6,20…−7,10) — blat konsoli, klucze; lustra z własnym LED (K2)"
+WE;WE-B24;K1c;1.01;punkt świetlny;nowa (linia K1);"Oś drzwi, rytm 1,30 m; pufa (−7,21…−7,65) i przejście do holu; wywiew 1.01 (−7,40) w osi między K1b i K1c"
+WE;WE-B25;K1d;1.01;punkt świetlny;nowa;Przedsionek do garażu: oś drzwi do garażu y −5,46 (skrzydło −5,06…−5,87), środek pasa 7,80–9,70
+WE;WE-B26;K2;1.01;punkt świetlny;taśma w zabudowie → pionowe LED na krawędziach 2 luster (E02);Dwa pionowe pasy LED na zewnętrznych krawędziach luster pełnej postaci (y −5,10 / −5,90, h 0,30–2,00): twarz i sylwetka oświetlone z boków, bez cieni pod oczami
+WE;WE-B27;KN-P1;1.01;punkt świetlny;przeniesiona na ścianę zach. (w rev2 w środku pomieszczenia);Ściana zach., h 0,30 — światło nocne na drodze drzwi wejściowe → hol
+WE;WE-B28;K4a;1.02;punkt świetlny;przesunięta 0,15 m — na przecięcie osi;Węzeł: oś wejścia (x 10,68) × oś korytarza (y −9,21 = środek pasa −8,56…−9,86) — wejście, korytarz, schody, jadalnia
+WE;WE-B29;K4b;1.02;punkt świetlny;przesunięta 0,29 m — oś drzwi;"Oś korytarza; x = środek między osiami drzwi WC (12,90) i pralni (13,08) — próg i klamka w świetle"
+WE;WE-B30;Pr1a;1.03;punkt świetlny;przesunięta 0,46 m — przed fronty;"x 12,60 = 0,30–0,34 m przed frontami (12,26–12,30): światło na front i wnętrze pralki; y = oś słupka pralka + suszarka (−5,22)"
+WE;WE-B31;Pr1b;1.03;punkt świetlny;przesunięta 0,57 m — przed fronty;"Linia frontów jw.; y = oś pary szaf gospodarczych (−6,22…−7,45); kosz zrzutu (−5,89) między oprawami"
+WE;WE-B32;G1a;1.04;punkt świetlny;"G1 (15,40; −5,68) → para G1a/G1b";"Strefa regału i wejścia: 0,58 m przed frontem regału (14,22; y −4,79…−5,84), w linii G1b; y −5,81 = środek pasa krzesło (−5,16) – sofa (−6,47)"
+WE;WE-B33;G1b;1.04;punkt świetlny;nowa (para G1);"Oś zestawu biurko – krzesło – sofa (x 16,36…16,47); nawiew 1.04 w osi, w połowie między G1a i G1b"
+WE;WE-B34;G4;1.04;punkt świetlny;nowa;"Nad środkiem biurka (−3,92…−4,57), równolegle do monitora, przed użytkownikiem — odbicie oprawy w ekranie poza kątem widzenia; mikropryzmat UGR < 16"
+WE;WE-B35;LN01;1.04;punkt świetlny;przeniesiona na ścianę wsch. przy sofie;Ściana wsch. przy końcu sofy-łóżka, h 0,25 — nocna droga do drzwi i łazienki
+WE;WE-B36;Ł2;1.05;punkt świetlny;LED nad lustrem → 3 pionowe pasy w szafce lustrzanej (skraje i środek);Szafka lustrzana 1,80 m nad dwiema umywalkami: pionowe pasy LED na obu skrajach i pośrodku (x 15,72 / 16,62 / 17,52) — każda osoba ma światło z obu stron twarzy
+WE;WE-B37;Ł1a;1.05;punkt świetlny;"Ł1 (16,50; −9,17) → 3 oprawy w osiach";"Oś umywalki zach. (16,17); nad przednią połową blatu (−7,66…−8,24) — umywalka i twarz z góry-przodu (z boków światło lustra Ł2)"
+WE;WE-B38;Ł1b;1.05;punkt świetlny;nowa (Ł1);"Oś umywalki wsch. (17,07); w tej samej linii Ł6 nad kabiną"
+WE;WE-B39;Ł1c;1.05;punkt świetlny;nowa (Ł1);"Oś umywalki zach. (16,17) — środek wolnej posadzki przy kabinie (15,64–16,62 × −9,24…−10,98); zabudowa z LED Ł3"
+WE;WE-B40;Ł6;1.05;punkt świetlny;nowa;"Kabina 100 × 100: y = środek kabiny (−10,48), x = oś umywalki wsch. (17,07; środek kabiny 17,12 — odchyłka 5 cm dla jednej linii)"
+WE;WE-B41;Ga3a;1.06;punkt świetlny;"Ga3 (16,64; −12,33) była 0,04 m od wywiewu → para";"Oś przejścia garderoby (fronty −11,80 / −12,68) = oś drzwi z sypialni; 0,44 m od frontów — światło na fronty i półki; wywiew między oprawami"
+WE;WE-B42;Ga3b;1.06;punkt świetlny;nowa (para Ga3);"Oś przejścia, symetrycznie do wywiewu (0,52 m); przy oknie wsch."
+WE;WE-B43;SM1a;1.07;punkt świetlny;"SM1 (15,16; −14,78) → linia 4 opraw";"Wspólna oś przejścia i pasa przed łóżkiem x 14,86: środek przejścia front szafy (14,37) – ściana (15,46) = 14,92, środek pasa komoda (14,14) – łóżko (15,46) = 14,80; 0,85 m za drzwiami"
+WE;WE-B44;SM1b;1.07;punkt świetlny;nowa (SM1);"Oś przejścia; y = oś drzwi do garderoby (−11,83…−12,64)"
+WE;WE-B45;SM1c;1.07;punkt świetlny;nowa (SM1);"Pas między komodą TV (14,14) a nogami łóżka (15,46); y = oś łóżka + 1,00 — poza polem widzenia leżącego"
+WE;WE-B46;SM1d;1.07;punkt świetlny;nowa (SM1);"y = oś łóżka − 1,00; para symetryczna względem osi łóżka i TV; nawiew między SM1c i SM1d"
+WE;WE-B47;SM4;1.07;punkt świetlny;wnęka sufitu → karnisz w maskownicy (D1);LED w maskownicy karnisza nad przeszkleniem płd. (D1), od ściany do ściany — świecąca zasłona
+WE;WE-B48;SM7;1.07;punkt świetlny;nowa;Zabudowa TV Ś8 jak w salonie (D2): LED góra + dół, tło do oglądania TV z łóżka
+WE;WE-B49;LN02;1.07;punkt świetlny;przeniesiona na ścianę płn. (droga łóżko → garderoba);Ściana płn. strefy łóżka, h 0,25 — nocna droga do garderoby i łazienki
+WE;WE-B50;WC3;1.08;punkt świetlny;nowa;Lustro 0,60 m w osi umywalki (13,01): pionowe pasy LED po bokach (h 1,15–1,85) — światło twarzy z obu stron
+WE;WE-B51;WC1;1.08;punkt świetlny;przesunięta 0,58 m — nad umywalkę;"Oś umywalki (12,58…13,44); 0,13 m przed krawędzią blatu — umywalka i twarz przy lustrze; nie nad głową na WC"
+WE;WE-B52;Śl1;1.12;punkt świetlny;przesunięta 0,18 m;"Oś wolnego pola między szafami (fronty 7,34 / 8,88, środek 8,11); 0,42 m od wywiewu — bez przenoszenia wywiewu"
+WE;WE-B53;Sp1;1.13;punkt świetlny;punktowa → liniowa w tej samej osi;"Oś przejścia spiżarni E5 (regał 4,16 / chłodziarka 4,41 – blat wsch. 5,72); od blatu płn. (−7,52) do podciągu Poz-0.5; oprawa wzdłuż przejścia oświetla obie ściany półek od góry do dołu; kończy się przed podciągiem Poz-0.5 (−8,32)"
+WE;WE-B54;PG1;1.14;punkt świetlny;przesunięta 0,70 m — przed urządzenia;"0,61–0,69 m przed frontami pompy ciepła i zasobnika (2,84–2,92): światło na urządzenia i rozdzielacz CO01; obok belki Poz-0.3 (2,38…2,62) — puszka poza belką"
+WE;WE-B55;Gr1a;1.15;punkt świetlny;przesunięta 1,14 m — w rev2 nad otwartą bramą;"Rząd płn.: między końcem otwartej bramy segmentowej (≈ −2,90) a podciągiem Poz-0.4 (−3,53); oś stanowiska A; w poprzek auta — światło na oba boki"
+WE;WE-B56;Gr1b;1.15;punkt świetlny;przesunięta 1,14 m — jw.;"Rząd płn.; oś stanowiska B"
+WE;WE-B57;Gr2b;1.15;punkt świetlny;przesunięta 0,23 m — oś stanowiska B;"Rząd płd.; oś stanowiska B"
+WE;WE-B58;Gr3;1.15;punkt świetlny;nowa;Pas komunikacji wsch. (6,35…7,60) w osi drzwi do domu (−5,46) — próg i stopień
+WE;WE-B59;K6a;2.01;punkt świetlny;przesunięta — linia holu;"Oś holu y −9,90 — pas wspólny całego holu (krawędź otworu schodów −9,58 / front szafy na pościel −10,25), sufit płaski +2,50; x 3,80 = kącik z fotelem (0,74 m od środka fotela)"
+WE;WE-B60;K6b;2.01;punkt świetlny;przesunięta — linia holu;"Oś holu; rytm 1,85 m; nad wyjściem ze schodów (ostatni stopień ≈ 5,72)"
+WE;WE-B61;K6c;2.01;punkt świetlny;nowa (linia K6);"Oś holu; rytm 1,85 m — przejście wzdłuż otworu schodów"
+WE;WE-B62;K6d;2.01;punkt świetlny;nowa (linia K6);"Oś holu; rytm 1,85 m; AP03 obok (0,41 m)"
+WE;WE-B63;K6e;2.01;punkt świetlny;przesunięta — linia holu;"Oś holu; rytm 1,85 m; przed szafą na pościel (10,15…11,85) i drzwiami łazienki 2.03"
+WE;WE-B64;K6f;2.01;punkt świetlny;przesunięta — linia holu;"Oś holu; rytm 1,85 m; przed drzwiami 2.04, 2.05, 2.06 — 0,53 m od końca holu"
+WE;WE-B65;K7;2.01;punkt świetlny;nowa;Kinkiet do czytania nad fotelem (ściana zach., h 1,50) — światło z boku-z tyłu na książkę
+WE;WE-B66;P02.1a;2.02;punkt świetlny;"P02.1 (4,98; −7,19) → para P02.1a/b";"Para w ćwiartkach wolnej podłogi (krzesło 4,10 – ściana 7,64) na linii y −6,90 = granica płaskiego sufitu +2,50, między łóżkiem (−6,06) a szafą (−7,69); nawiew 2.02 0,70 m"
+WE;WE-B67;P02.1b;2.02;punkt świetlny;nowa (para P02.1);"Druga z pary, rozstaw 1,77 m; nad bokiem łóżka i frontem szafy"
+WE;WE-B68;P02.3a;2.02;punkt świetlny;nowa;"Biurko (głęb, 0,80, dł, 1,60): nad środkiem głębokości blatu (x 3,30), w ćwiartce długości (y -5,71); skos — oprawa z kompensacją kąta 30°; przed uczniem, nie nad głową"
+WE;WE-B69;P02.3b;2.02;punkt świetlny;nowa;"Biurko (głęb, 0,80, dł, 1,60): nad środkiem głębokości blatu (x 3,30), w ćwiartce długości (y -6,50); skos — oprawa z kompensacją kąta 30°; przed uczniem, nie nad głową"
+WE;WE-B70;ŁP2.03.03;2.03;punkt świetlny;przesunięta 0,60 m;"Strefa umywalki i drzwi sauny: 0,7 m od osoby przy umywalce — światło z boku, nie zza głowy; twarz oświetla lustro (ŁP2.03.04); skos +2,34"
+WE;WE-B71;ŁP2.03.02;2.03;punkt świetlny;przesunięta 0,60 m;"Oś drzwi (10,56) — środek łazienki przed wanną i kabiną; skos +2,34"
+WE;WE-B72;ŁP2.03.08;2.03;punkt świetlny;nowa;Środek kabiny 100 × 100 (Z16)
+WE;WE-B73;ŁP2.03.04;2.03;punkt świetlny;przeniesiona — lustro nad umywalką (ściana zach.), LED pionowe po bokach;Lustro 60 × 60 w osi umywalki (−5,95), do +1,75 — pod skosem (sufit +1,82 przy krawędzi lustra): pionowe pasy LED po bokach
+WE;WE-B74;ŁP2.03.07;2.03;punkt świetlny;nowa (E2 Z17);LED półki pod skosem przy wannie — światło przy kąpieli bez oprawy nad twarzą leżącego
+WE;WE-B75;P3a;2.04;punkt świetlny;"P3 (14,56; −7,30) → para P3a/P3b";Oś strefy łóżka (12,32–14,32) na płaskim suficie +2,50, między nogami łóżka (−6,07) a wejściem (drzwi 12,48–13,29)
+WE;WE-B76;P3b;2.04;punkt świetlny;nowa (para P3);"Środek wolnej podłogi łóżko (14,32) – krzesło (16,19), łóżko (−6,07) – szafa (−8,06); rozstaw pary 1,94 m; nawiew 2.04 0,75 m"
+WE;WE-B77;P2.04.3a;2.04;punkt świetlny;nowa;"Biurko przy ścianie wsch, (front 16,76): nad środkiem głębokości blatu (x 16,99), w ćwiartce długości (y -5,78); skos — kompensacja kąta"
+WE;WE-B78;P2.04.3b;2.04;punkt świetlny;nowa;"Biurko przy ścianie wsch, (front 16,76): nad środkiem głębokości blatu (x 16,99), w ćwiartce długości (y -6,55); skos — kompensacja kąta"
+WE;WE-B79;P5a;2.05;punkt świetlny;"P5 (15,70; −9,57) → para P5a/P5b";"Linia y −9,70 w środku pasa front szafy (−8,91) – łóżko (−11,26), sufit +2,50 (część płaska dachu głównego); x w ćwiartce od drzwi (13,58)"
+WE;WE-B80;P5b;2.05;punkt świetlny;nowa (para P5);"Druga z pary, rozstaw 1,60 m; przed biurkiem i komodą; nawiew 2.05 0,74 m"
+WE;WE-B81;P2.05.3a;2.05;punkt świetlny;nowa;"Biurko przy ścianie wsch, (front 16,80): nad środkiem głębokości blatu (x 17,03), w ćwiartce długości (y -10,47); skos — kompensacja kąta"
+WE;WE-B82;P2.05.3b;2.05;punkt świetlny;nowa;"Biurko przy ścianie wsch, (front 16,80): nad środkiem głębokości blatu (x 17,03), w ćwiartce długości (y -11,24); skos — kompensacja kąta"
+WE;WE-B83;Si1a;2.06;punkt świetlny;przesunięta 2,9 m — wejście;"Oś drzwi (12,36), 0,75 m za progiem; skos +2,44"
+WE;WE-B84;Si1b;2.06;punkt świetlny;przesunięta — w rev2 na skosie +1,87 (wysokość głowy);"Pas płaski pod kalenicą (+2,50); w szczelinie między bieżnią (≤ 13,53) a rowerem (≥ 14,26) — nad przejściem, nie nad ćwiczącym"
+WE;WE-B85;Si1c;2.06;punkt świetlny;nowa;"Pas płaski pod kalenicą; wolna podłoga na zach. od stacji siłowej, przed bieżnią (−14,84) — mata / ćwiczenia w staniu"
+WE;WE-B86;K3;1.01;punkt świetlny;usunięty;LED szafy wnękowej — w E2 rev. D brak szafy w 1.01 (szafa w śluzie 1.12, LED Śl2)
+WS;WS-B87;N-1.10;;nawiew;"(8,30; -11,30) → (7,95; -10,07)";"był nad stołem, 0,23 m od lampy J1 (strumień na biesiadników i ruch lampy); → oś stołu na osi komunikacji, między J4a i J4b"
+WS;WS-B88;N-1.09;;nawiew;"(10,20; -15,50) → (12,30; -15,06)";"był nad siedziskiem sofy (przeciąg na głowy); → oś TV między S2a i S2b"
+WE;WE-B89;AU01;;głośnik;"(3,71; -10,35) → (3,91; -10,27)";para stereo w osi przejścia, w rzędach opraw Ku1d / Ku1b (−10,27 / −11,67)
+WE;WE-B90;AU02;;głośnik;"(3,91; -12,56) → (3,91; -11,67)";jw.
+WE;WE-B91;DET04;;czujka ciepła;"(4,41; -10,20) → (4,95; -10,07)";"≥ 0,5 m od opraw, na osi komunikacji między Ku4a i Ku4b; 2,8 m od krawędzi płyty (≥ 1,5 m)"
+WS;WS-B92;N-1.04;1.04;nawiew;"(15,60; -5,60) → (15,60; -5,81)";nawiew w osi G1a–G1b, w połowie (0,80 m od każdej)
+WS;WS-B93;N-1.07;1.07;nawiew;"(15,60; -15,00) → (14,86; -15,28)";nawiew był nad łóżkiem (strefa stóp) → oś łóżka w pasie przed łóżkiem, między SM1c i SM1d
+WS;WS-B94;W-2.03;2.03;wywiew;"(10,30; -6,40) → (10,56; -7,12)";wywiew był 0,28 m od oprawy → oś drzwi między ŁP2.03.02 i ŁP2.03.01, bliżej kabiny i wanny
+WE;WE-B95;DET07;1.02;czujka;"(12,70; -9,13) → (11,82; -9,21)";czujka dymu 0,31 m od K4b → oś korytarza w połowie K4a–K4b
+WE;WE-B96;DET01;1.15;czujka;"(3,20; -3,63) → (3,47; -4,93)";czujka ciepła na spodzie podciągu Poz-0.4 → strop, oś między stanowiskami, rząd Gr2
+WE;WE-B97;DET03;1.13;czujka;"(4,99; -7,91) → (4,40; -7,80)";czujka ciepła 0,13 m od oprawy Sp1 → nad regałem zach.: ≥ 0,5 m od ścian, podciągu, oprawy i wywiewu
+WE;WE-B98;CZ4;1.13;czujnik;"(5,20; -8,39) → (5,00; -8,44)";czujnik obecności → spód podciągu Poz-0.5 w osi przejścia: widzi drzwi, 0,29 m za oprawą Sp1
+WE;WE-B99;CZ5;1.14;czujnik;"(2,01; -7,53) → (1,25; -7,55)";"czujnik obecności w osi drzwi (wykrywa wejście); zwalnia miejsce dla oprawy PG1 przed urządzeniami"
+WS;WS-B100;W-1.13;1.13;wywiew;"(4,50; -7,60) → (4,40; -7,25)";wywiew przesunięty 0,22 m nad regał zach. — miejsce na czujkę ciepła ≥ 0,5 m od wywiewu
+WE;WE-B101;GN80;1.11;punkt instalacji;"nowy (2,65; -9,87), h 110";kącik kawowy na blacie narożnym: 2 × 2P+Z (ekspres, młynek)
+WE;WE-B102;GN81;1.05;punkt instalacji;"nowy (16,62; -7,62), h 150";w szafce lustrzanej: 2 × 2P+Z (suszarka, prostownica, szczoteczka)
+WE;WE-B103;GN82;1.05;punkt instalacji;"nowy (17,61; -9,22), h 40";przy WC od płn.: 2P+Z (myjka / deska z bidetem, [A1]) — poza strefą 2 natrysku (było −9,80, w strefie 2)
+WE;WE-B104;GN83;1.08;punkt instalacji;"nowy (11,70; -10,15), h 50";Przy WC: 2P+Z (rezerwa)
+WE;WE-B105;GN86;1.01;punkt instalacji;"nowy (11,52; -5,50), h 200";Zasilanie luster LED (puszka za lustrem)
+WE;WE-B106;GN87;2.07;punkt instalacji;"nowy (4,10; -11,20), h 30";Stacja odkurzacza pionowego (Q18)
+WE;WE-B107;GN88;2.01;punkt instalacji;"nowy (2,65; -9,50), h 30";Kącik czytania: 2P+Z + USB-C
+WE;WE-B108;PN5;2.03;punkt instalacji;"nowy (10,05; -8,25), h 145";Panel PoE łazienki piętra (poza strefami 0–2), rezerwa 230 V — Q29
+WE;WE-B109;WD1;1.10;punkt instalacji;"nowy (11,51; -10,90), h 145";Monitor wideodomofonu IP (SIP) przy HA1 — strefa dzienna ([A2])
+WE;WE-B110;KG1;1.09;punkt instalacji;"nowy (13,18; -13,70)";Przewód głośnikowy kolumny L w peszlu Ø25 w posadzce od szafki RTV
+WE;WE-B111;KG2;1.09;punkt instalacji;"nowy (13,18; -16,55)";Przewód głośnikowy kolumny P w peszlu Ø25 w posadzce od szafki RTV
+WE;WE-B112;N10;1.04;punkt instalacji;"nowy (15,15; -3,66)";Napęd karnisza 1.04 (D6) — brak punktu w spec_rev2 (R-13)
+WE;WE-B113;GN84;1.10;punkt instalacji;"nowy (8,82; -13,19), h 270";Świąteczne w maskownicy karnisza J3 (nad przeszkleniem HS)
+WE;WE-B114;GN85;1.09;punkt instalacji;"nowy (12,86; -17,15), h 270";Świąteczne w maskownicy karnisza S3 (nad przeszkleniem płd.)
+WE;WE-B115;GN19;1.11;gniazdo;"(2,65; -10,65) → (2,65; -9,80)";E5: zmywarka — gniazdo w szafce narożnej obok (dostęp bez wysuwania zmywarki)
+WE;WE-B116;GN21;1.11;gniazdo;"(2,65; -12,92) → (3,56; -8,99)";E5: piekarnik — gniazdo za szufladą pod piekarnikiem, w osi słupka
+WE;WE-B117;GN17;1.10;gniazdo;"(6,76; -8,58) → (7,53; -8,64)";baza robota we wnęce pod schodami (Z11)
+WE;WE-B118;GN8;1.04;gniazdo;"(17,41; -5,68) → (17,62; -6,60)";przy końcu sofy gościnnej W01 (ściana wsch.)
+WE;WE-B119;GN23;1.11;gniazdo;"(2,65; -11,82) → (2,65; -12,89)";E5: blat przy płycie: 2 × 2P+Z, 30 cm od krawędzi płyty
+WE;WE-B120;GN20;1.11;gniazdo;"(2,65; -11,20) → (2,65; -10,97)";E5: pod zlewem: filtr Aquaphor, czujnik zalania ZA05 — w osi zlewu
+WE;WE-B121;W4;1.11;gniazdo;"(2,65; -12,57) → (2,65; -12,27)";E5: płyta indukcyjna 3F — puszka w osi płyty za szufladą
+WE;WE-B122;GN22;1.11;gniazdo;"(2,65; -12,33) → (2,65; -12,27)";E5: okap — gniazdo w kominie okapu, w osi płyty
+WE;WE-B123;GN18;1.11;gniazdo;"(4,57; -9,00) → (4,26; -8,99)";E5: lodówka — gniazdo w nadstawce nad lodówką (dostęp bez odsuwania)
+WE;WE-B124;KL25;1.11;gniazdo;"(5,71; -8,70) → (5,71; -8,99)";E5: stacja 3-klaw. kuchni (Ku1/Ku2/Ku3) — po stronie kuchni obok PN4 (w rev2 y −8,70 = strona spiżarni)
+WE;WE-B125;GN25;1.11;gniazdo;"(4,88; -13,01) → (5,16; -12,70)";E5: półwysep: 2 × 2P+Z + USB-C na tylnym panelu pod nawisem
+WE;WE-B126;GN27;1.13;gniazdo;"(3,74; -7,87) → (3,77; -8,50)";E5: chłodziarka w spiżarni — gniazdo nad urządzeniem
+WE;WE-B127;GN28;1.13;gniazdo;"(6,29; -7,51) → (6,31; -7,70)";E5: spiżarnia, blat wsch. (airfryer) — poza narożnikiem
+WE;WE-B128;GN50;1.05;gniazdo;"(17,45; -7,74) → (17,45; -7,62)";E5: podwójne IP44 nad blatem przy końcu — obniżone spod szafki lustrzanej (było h 1,10)
+WE;WE-B129;TS13;2.03;gniazdo;"(10,85; -8,17) → (11,08; -8,17)";E5: czujnik temperatury — nad KL18 (w rev2 x 10,85 = w otworze drzwi)
+WE;WE-B130;W16;2.03;gniazdo;"(9,60; -7,34) → (9,60; -7,09)";E5: sterownik sauny na froncie sauny obok drzwi (w rev2 y −7,34 = wewnątrz kabiny)
+WE;WE-B131;TS08;1.09;gniazdo;"(13,41; -13,85) → (13,41; -13,10)";E5: czujnik temperatury nad KL24 (w rev2 −13,85 = pod krawędzią zabudowy TV)
+WE;WE-B132;TH03;1.09;gniazdo;"(13,41; -12,95) → (13,41; -16,90)";E5: czujnik CO₂/RH/T — z dala od kominka (w rev2 −12,95 = przy wkładzie)
+WE;WE-B133;TS01;1.01;gniazdo;"(11,24; -5,23) → (11,38; -4,92)";E5: czujnik temperatury obok KL1 na ścianie (w rev2 punkt poza ścianą)
+WE;WE-B134;KL12;1.12;gniazdo;"(8,05; -6,46) → (7,95; -6,53)";E5: przycisk bramy przy otworze, poza ościeżem (w rev2 x 8,05 = w ościeżu)
+WE;WE-B135;GN59;1.09;gniazdo;zmiana funkcji;"gniazdo zwykłe → sterowane (lampa podłogowa do czytania przy szezlongu; sceny Kolacja / Goście)"
+WE;WE-B136;G4;1.04;sterowanie;zmiana / nowe wyjście;osobny klawisz w stacji przy drzwiach (oprawa nad biurkiem) — wyjście z rezerwy IO1
+WE;WE-B137;P02.3a–b;2.02;sterowanie;zmiana / nowe wyjście;osobny klawisz przy drzwiach (oprawy nad biurkiem) — wyjście z rezerwy IO1 (RP1)
+WE;WE-B138;P2.04.3a–b;2.04;sterowanie;zmiana / nowe wyjście;osobny klawisz przy drzwiach — wyjście z rezerwy IO2 (RP1)
+WE;WE-B139;P2.05.3a–b;2.05;sterowanie;zmiana / nowe wyjście;osobny klawisz przy drzwiach — wyjście z rezerwy IO2 (RP1)
+WE;WE-B140;K7;2.01;sterowanie;zmiana / nowe wyjście;kinkiet do czytania: łącznik na kinkiecie + wyjście z rezerwy IO1 (scena Noc wył.)
+WE;WE-B141;Ku4 + J4;1.10–1.11;sterowanie;zmiana / nowe wyjście;"oś komunikacji: nowy ściemniacz z rezerwy R-AUT; klawisze w stacjach KL10 / KL11"
+WE;WE-B142;S3 / S4;1.09;sterowanie;zmiana / nowe wyjście;S3 karnisz PWM2.CH1-2 (bez dodatkowych kanałów), S4 zabudowa TV PWM2.CH3
+WE;WE-B143;SM7, ŁP2.03.07;1.07, 2.03;sterowanie;zmiana / nowe wyjście;LED zabudowy TV / półki przy wannie — kanały z rezerwy PWM (RPral, RP1)
+WE;WE-B144;W15;2.03;urządzenie;piec sauny 9 → ≈ 6 kW (do potwierdzenia z decyzją Z18);"kabina 210 × 120 × 205 ≈ 5,2 m³; RP1-Q21 bez zmian kabla"

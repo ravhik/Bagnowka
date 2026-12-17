@@ -1,0 +1,71 @@
+{
+ "id": "AUT-BONEIO-DIM8",
+ "nazwa": "Ściemniacz LED boneIO gen 2, 7 modułów DIN",
+ "kat": "automatyka",
+ "producent": "boneIO",
+ "model": "ESP Dimmer LED gen 2 (8 kanałów, 2 × 10 A, 12–24 V DC)",
+ "wym": [
+  126,
+  57,
+  108
+ ],
+ "wer": "producent",
+ "zrodlo": [
+  "https://store.boneio.eu/product/boneio-dimmer-led-gen-2/ (126 × 108 × 57 mm ze złączami, 7 DIN, 230 g)"
+ ],
+ "ifc": [
+  "IfcController",
+  "PROGRAMMABLE"
+ ],
+ "mont": "scienny",
+ "odst": {
+  "gora": 50,
+  "dol": 50
+ },
+ "uzyt": [
+  [
+   -63,
+   -157,
+   0,
+   63,
+   -57,
+   108
+  ]
+ ],
+ "serw": [
+  [
+   -63,
+   -600,
+   -50,
+   63,
+   0,
+   158
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "24 V DC"
+  },
+  {
+   "typ": "Cat.6"
+  },
+  {
+   "typ": "8 × DI"
+  },
+  {
+   "typ": "8 × PWM"
+  }
+ ],
+ "uwagi": "Dwie strony po 4 kanały, bezpiecznik 10 A na stronę.",
+ "gabaryt_bryly": [
+  126.0,
+  57.8,
+  108.0
+ ],
+ "trojkaty": 1476,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

@@ -1,0 +1,159 @@
+# r-aut-pwm2.yaml — WYGENEROWANE z Srodowisko/dane (narzedzia/automatyka.py). Nie edytować ręcznie: zmienić dane i wygenerować ponownie.
+# R-AUT/PWM2: LED karnisza S3 i zabudowy TV S4 (regulacja barwy)
+# Sprzęt: boneIO ESP Dimmer LED gen2 8ch, płytka v0.1; zaciski z boneio-dimmer_gen2_8ch-v0_1.yaml. CH1–CH8 = CHL01–04, CHR01–04.
+# gamma_correct 1.0: poziom w scenie = ułamek strumienia przyjęty w obliczeniach oświetlenia (PN-EN 12464-1).
+substitutions:
+  name: r-aut-pwm2
+  friendly_name: R-AUT PWM2
+  serial_prefix: dim2
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+
+ethernet:
+  id: eth
+  type: W5500
+  clk_pin: GPIO13
+  mosi_pin: GPIO39
+  miso_pin: GPIO38
+  cs_pin: GPIO12
+  interrupt_pin: GPIO2
+  reset_pin: GPIO1
+  clock_speed: 25MHz
+
+i2c:
+  sda: GPIO10
+  scl: GPIO11
+  scan: true
+  frequency: 400kHz
+
+pcf8574:
+  - id: pcf_inputs
+    address: 0x38
+
+logger:
+api:
+  reboot_timeout: 0s                        # sterowanie lokalne działa bez Home Assistant i bez sieci
+  encryption:
+    key: !secret api_key_pwm2
+ota:
+  - platform: esphome
+    password: !secret ota_pwm2
+time:
+  - platform: homeassistant
+    id: czas
+    timezone: Europe/Warsaw
+
+output:
+  - platform: ledc
+    id: ch1
+    pin: GPIO18
+    frequency: 1000Hz
+  - platform: ledc
+    id: ch2
+    pin: GPIO17
+    frequency: 1000Hz
+  - platform: ledc
+    id: ch3
+    pin: GPIO16
+    frequency: 1000Hz
+  - platform: ledc
+    id: ch4
+    pin: GPIO15
+    frequency: 1000Hz
+
+globals:
+  - id: s3_gora
+    type: bool
+    restore_value: no
+    initial_value: "true"
+  - id: s4_gora
+    type: bool
+    restore_value: no
+    initial_value: "true"
+
+light:
+  - platform: cwww
+    name: "S3 — karnisz salonu"
+    id: s3
+    warm_white: ch1
+    cold_white: ch2
+    warm_white_color_temperature: 1800 K
+    cold_white_color_temperature: 4000 K
+    constant_brightness: true
+    default_transition_length: 1s
+    gamma_correct: 1.0
+    restore_mode: ALWAYS_OFF
+  - platform: cwww
+    name: "S4 — zabudowa TV"
+    id: s4
+    warm_white: ch3
+    cold_white: ch4
+    warm_white_color_temperature: 2700 K
+    cold_white_color_temperature: 6500 K
+    constant_brightness: true
+    default_transition_length: 1s
+    gamma_correct: 1.0
+    restore_mode: ALWAYS_OFF
+
+binary_sensor:
+  - platform: gpio
+    name: "KL24.k3 — S3"
+    id: kl24_k3
+    pin:
+      pcf8574: pcf_inputs
+      number: 0
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    on_multi_click:
+      - timing: [ON for at most 0.4s, OFF for at least 0.1s]
+        then:
+          - light.toggle: s3
+    on_press:
+      - delay: 500ms
+      - while:
+          condition:
+            binary_sensor.is_on: kl24_k3
+          then:
+            - light.dim_relative:
+                id: s3
+                relative_brightness: !lambda "return id(s3_gora) ? 0.04f : -0.04f;"
+                transition_length: 80ms
+            - delay: 100ms
+    on_release:
+      - lambda: id(s3_gora) = !id(s3_gora);
+  - platform: gpio
+    name: "KL24.k4 — S4"
+    id: kl24_k4
+    pin:
+      pcf8574: pcf_inputs
+      number: 1
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    on_multi_click:
+      - timing: [ON for at most 0.4s, OFF for at least 0.1s]
+        then:
+          - light.toggle: s4
+    on_press:
+      - delay: 500ms
+      - while:
+          condition:
+            binary_sensor.is_on: kl24_k4
+          then:
+            - light.dim_relative:
+                id: s4
+                relative_brightness: !lambda "return id(s4_gora) ? 0.04f : -0.04f;"
+                transition_length: 80ms
+            - delay: 100ms
+    on_release:
+      - lambda: id(s4_gora) = !id(s4_gora);

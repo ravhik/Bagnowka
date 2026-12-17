@@ -1,0 +1,57 @@
+{
+ "id": "EL-ROZDZ-POD",
+ "nazwa": "Podrozdzielnica podtynkowa 1 pole × 5 rzędów",
+ "kat": "rozdzielnice",
+ "producent": "—",
+ "model": "gabaryt typowy",
+ "wym": [
+  550,
+  160,
+  800
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "typowy gabaryt 5 × 24 mod."
+ ],
+ "ifc": [
+  "IfcElectricDistributionBoard",
+  "CONSUMERUNIT"
+ ],
+ "mont": "scienny",
+ "uzyt": [
+  [
+   -275,
+   -860,
+   0,
+   275,
+   -160,
+   800
+  ]
+ ],
+ "serw": [
+  [
+   -275,
+   -1160,
+   0,
+   275,
+   0,
+   800
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "400V"
+  }
+ ],
+ "gabaryt_bryly": [
+  550.0,
+  160.0,
+  800.0
+ ],
+ "trojkaty": 1764,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

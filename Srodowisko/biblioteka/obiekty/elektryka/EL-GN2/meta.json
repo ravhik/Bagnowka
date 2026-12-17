@@ -1,0 +1,60 @@
+{
+ "id": "EL-GN2",
+ "nazwa": "Gniazdo 2 × 2P+Z w ramce podwójnej, Simon 55 Line",
+ "kat": "elektryka",
+ "producent": "Kontakt-Simon",
+ "model": "Simon 55 Line",
+ "wym": [
+  161,
+  12,
+  90
+ ],
+ "wer": "producent",
+ "zrodlo": [
+  "kontakt-simon.com.pl — ramka 2-krotna: 161 × 90 × 7,5 mm"
+ ],
+ "ifc": [
+  "IfcOutlet",
+  "POWEROUTLET"
+ ],
+ "mont": "puszka",
+ "odst": {
+  "puszka": 60
+ },
+ "uzyt": [
+  [
+   -150,
+   -300,
+   -100,
+   150,
+   0,
+   100
+  ]
+ ],
+ "serw": [
+  [
+   -150,
+   -600,
+   -100,
+   150,
+   0,
+   100
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "230V 16 A"
+  }
+ ],
+ "gabaryt_bryly": [
+  161.0,
+  12.0,
+  90.0
+ ],
+ "trojkaty": 2868,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

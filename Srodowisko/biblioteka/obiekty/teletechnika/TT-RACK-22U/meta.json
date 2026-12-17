@@ -1,0 +1,60 @@
+{
+ "id": "TT-RACK-22U",
+ "nazwa": "Szafa RACK 22U 600 × 600",
+ "kat": "teletechnika",
+ "producent": "—",
+ "model": "wg rev2",
+ "wym": [
+  600,
+  600,
+  1100
+ ],
+ "wer": "projekt",
+ "zrodlo": [
+  "PW rev2 boards[RACK]"
+ ],
+ "ifc": [
+  "IfcCommunicationsAppliance",
+  "NETWORKAPPLIANCE"
+ ],
+ "mont": "scienny",
+ "uzyt": [
+  [
+   -300,
+   -1400,
+   0,
+   300,
+   -600,
+   1100
+  ]
+ ],
+ "serw": [
+  [
+   -300,
+   -1600,
+   0,
+   300,
+   0,
+   1100
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "230V UPS"
+  },
+  {
+   "typ": "Cat.6 × 48"
+  }
+ ],
+ "gabaryt_bryly": [
+  600.0,
+  600.0,
+  1100.0
+ ],
+ "trojkaty": 644,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

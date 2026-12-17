@@ -1,0 +1,24 @@
+﻿Pełne (Goście / sprzątanie)
+  Blat ciągu zach. (bez płyty)         900 lx  U0 0.82   cel 500 / 0.6  OK
+  Blat przy płycie (płd.)              682 lx  U0 0.73   cel 500 / 0.6  OK
+  Półwysep                             526 lx  U0 0.43   cel 300 / 0.4  OK
+  Stół 200 × 100                       377 lx  U0 0.42   cel 200 / 0.4  OK
+  Oś komunikacji — posadzka            281 lx  U0 0.63   cel 100 / 0.4  OK
+  Stolik kawowy                        359 lx  U0 0.44   cel 200 / 0.4  OK
+  Przed TV — posadzka                  218 lx  U0 0.53   cel 100 / 0.4  OK
+Gotowanie
+  Blat ciągu zach. (bez płyty)         887 lx  U0 0.82   cel 500 / 0.6  OK
+  Blat przy płycie (płd.)              669 lx  U0 0.72   cel 500 / 0.6  OK
+  Półwysep                             511 lx  U0 0.41   cel 300 / 0.4  OK
+  Stół 200 × 100                       147 lx  U0 0.57   bez celu w tej scenie
+  Oś komunikacji — posadzka            205 lx  U0 0.47   cel 100 / 0.4  OK
+  Stolik kawowy                         10 lx  U0 0.72   bez celu w tej scenie
+  Przed TV — posadzka                   10 lx  U0 0.66   bez celu w tej scenie
+Kolacja
+  Blat ciągu zach. (bez płyty)          19 lx  U0 0.79   bez celu w tej scenie
+  Blat przy płycie (płd.)               14 lx  U0 0.92   bez celu w tej scenie
+  Półwysep                              92 lx  U0 0.39   bez celu w tej scenie
+  Stół 200 × 100                       174 lx  U0 0.31   cel 150 / 0.3  OK
+  Oś komunikacji — posadzka             44 lx  U0 0.56   cel 20 / 0.3  OK
+  Stolik kawowy                        108 lx  U0 0.35   cel 50 / 0.3  OK
+  Przed TV — posadzka                   26 lx  U0 0.54   bez celu w tej scenie

@@ -1,0 +1,75 @@
+- id: pd06_rano
+  name: Poddasze Rano
+  entities:
+    light.rp1_dm1_1:
+      state: 'on'
+      brightness: 127
+    light.rp1_dm1_2:
+      state: 'on'
+      brightness: 153
+    light.rp1_dm2_1:
+      state: 'on'
+      brightness: 153
+    light.rp1_dm2_2:
+      state: 'on'
+      brightness: 153
+    light.rp1_dm3_1:
+      state: 'on'
+      brightness: 255
+    switch.rp1_io1_r1_07:
+      state: 'on'
+- id: pd06_goscie
+  name: Poddasze Goście
+  entities:
+    light.rp1_dm1_1:
+      state: 'on'
+      brightness: 204
+    light.rp1_dm1_2:
+      state: 'on'
+      brightness: 204
+    light.rp1_dm2_1:
+      state: 'on'
+      brightness: 204
+    light.rp1_dm2_2:
+      state: 'on'
+      brightness: 204
+    light.rp1_dm3_1:
+      state: 'on'
+      brightness: 153
+- id: pd06_wyjscie
+  name: Poddasze Wyjście
+  entities:
+    light.rp1_dm1_1:
+      state: 'off'
+    light.rp1_dm1_2:
+      state: 'off'
+    light.rp1_dm2_1:
+      state: 'off'
+    light.rp1_dm2_2:
+      state: 'off'
+    light.rp1_dm3_1:
+      state: 'off'
+    switch.rp1_io1_r1_07:
+      state: 'off'
+    switch.rp1_io1_r1_08:
+      state: 'off'
+    switch.rp1_io1_r1_10:
+      state: 'off'
+    switch.rp1_io2_r2_05:
+      state: 'off'
+    switch.rp1_io2_r2_06:
+      state: 'off'
+    light.rp1_pwm1_led1:
+      state: 'off'
+    light.rp1_pwm1_led3:
+      state: 'off'
+    light.rp1_pwm2_led1:
+      state: 'off'
+    light.rp1_pwm2_led2:
+      state: 'off'
+- id: pd06_kapiel
+  name: Poddasze Kąpiel
+  entities:
+    light.rp1_dm3_1:
+      state: 'on'
+      brightness: 51

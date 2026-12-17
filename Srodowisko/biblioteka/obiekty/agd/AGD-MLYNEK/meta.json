@@ -1,0 +1,57 @@
+{
+ "id": "AGD-MLYNEK",
+ "nazwa": "Młynek żarnowy do kawy",
+ "kat": "agd",
+ "producent": "—",
+ "model": "posiadany / do wyboru",
+ "wym": [
+  140,
+  210,
+  410
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "typowy gabaryt młynków 13–17 × 16–25 × 35–45 cm"
+ ],
+ "ifc": [
+  "IfcElectricAppliance",
+  "USERDEFINED"
+ ],
+ "mont": "blat",
+ "uzyt": [
+  [
+   -100,
+   -400,
+   0,
+   100,
+   0,
+   620
+  ]
+ ],
+ "serw": [
+  [
+   -70,
+   -300,
+   0,
+   70,
+   0,
+   620
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "230V 0,2 kW"
+  }
+ ],
+ "gabaryt_bryly": [
+  140.0,
+  210.0,
+  410.0
+ ],
+ "trojkaty": 2772,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

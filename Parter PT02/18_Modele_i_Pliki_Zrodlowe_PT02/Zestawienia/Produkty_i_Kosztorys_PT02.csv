@@ -1,0 +1,72 @@
+﻿ID;Kategoria;Producent;Model;Wymiary mm;Materiał;Ilość;J.m.;Cena orient. PLN;Wartość orient. PLN;Status wyboru;Źródło
+AGD-CHLOD-SP;AGD;Liebherr;RTe 1400 / Re 1400 podblatowa 85×55×60 cm;550×607×850;biel;1;szt.;2200;2200;proponowany;P4 F spiżarnia 1.13
+AGD-EKSPRES;AGD;Solis;Barista Perfetta Plus Typ 1170;187×372×321;stal szczotkowana;1;szt.;0;0;posiadany;P4 F / katalog.yaml
+AGD-LODOWKA;AGD;Haier;HTW7720DNGB (referencja dla posiadanej Haier 70 czarne szkło, 1 drzwi+2 szufl.);700×675×2006;czarne szkło;1;szt.;0;0;posiadany;P4 F / katalog.yaml (potwierdzić kod z tabliczki!)
+AGD-OKAP;AGD;Falmec / Globalo;Gruppo Incasso 50/70 wersja z silnikiem zewn. dachowym + K-OK;530×285×320;stal nierdzewna w obudowie 80×40;1;szt.;3900;3900;proponowany;P4 F / P-68 / Z-7
+AGD-PIEKARNIK;AGD;NEFF;B54CR31N0 Slide&Hide (drzwi chowane, 3,6 kW);594×568×595;czarne szkło + grafit;1;szt.;4600;4600;wybrany;P4 F / P-75
+AGD-PLYTA;AGD;Bosch;PXY675DC1E / PUE611BB5E (indukcja 60, 3F 7,4 kW);606×527×51;ceramika czarna;1;szt.;2900;2900;proponowany;P4 F / rev2 W4 7,4 kW
+AGD-PRALKA;AGD;Bosch;WGB244A0PL Serie 8 (9 kg, 1400 obr., i-DOS);598×590×848;biel / czarny panel;1;szt.;3600;3600;proponowany;karta Bosch WGB244A0PL (pralnia 1.03)
+AGD-ROBOT;AGD;Roborock;Qrevo Master / Saros z modułem Refill & Drainage;340×487×561;biały/czarny mat;1;szt.;4200;4200;proponowany;P4 F / Z-4
+AGD-SUSZARKA;AGD;Bosch;WQB245B0PL Serie 8 (9 kg, pompa ciepła) + łącznik WTZ27500;598×613×842;biel / czarny panel;1;szt.;3900;3900;proponowany;karta Bosch WQB245B0PL (słupek z pralką)
+AGD-ZMYWARKA;AGD;Bosch;SMV6ZCX16E Serie 6 (60 cm zintegrowana, Zeolith, 40 dB);598×550×815;do zabudowy;1;szt.;3400;3400;proponowany;P4 F / katalog.yaml
+EL-BESS;OZE_EV;BYD;Battery-Box Premium HVM 13.8 / 16.6 kWh LFP (stojący);585×298×1411;stal biała RAL 9003;1;szt.;26500;26500;proponowany;rev2 BESS (garaż 1.15, odstęp wentylacyjny ≥10 cm)
+EL-FALOWNIK;OZE_EV;Fronius;Symo GEN24 12.0/15.0 Plus hybrydowy 3F (IP66, EPS);528×244×594;aluminium grafit/szary;1;szt.;12500;12500;proponowany;rev2 W10 (garaż 1.15 ściana płd.)
+EL-RACK-22U;Teletechnika;Lanberg / Rittal;Szafa wisząca/stojąca RACK 19″ 22U 600×600×1100 mm z wentylacją;600×600×1100;stal RAL 7035 + szkło;1;szt.;1650;1650;proponowany;rev2 boards[RACK] (1.14 naroże SW, h +400)
+EL-SATEL-64;Teletechnika;SATEL;INTEGRA 64 Plus + ETHM-1 Plus + 6×INT-E + INT-ORS w obudowie OPU-4 P;400×120×400;polistyren biel;1;szt.;3800;3800;wybrany;rev2 D1–D14 (1.14 SZ9)
+EL-SIMON55;Elektryka;Kontakt-Simon;Simon 55 Line (ramki 1–4× 90/161/232/303×90×7,5 mm, kaszmir mat / piaskowy mat);90×90×7,5;tworzywo matowe;85;szt.;48;4080;wybrany;materialy.yaml / katalog.yaml (puszka Ø60 podtynkowa)
+EL-SZAF-RAUT;Rozdzielnice;Hager;Univers FW natynkowa IP44 (1100×1450×250 — R-AUT w pom. techn. 1.14!);1100×250×1450;blacha stalowa RAL 9010;1;szt.;4400;4400;proponowany;rev2 E14 / budynek.yaml l. 265 (1.14 SZ9)
+EL-SZAF-RGA;Rozdzielnice;Hager;Univers FW natynkowa IP44 (750×1100×200, 3 pola × 6 rzędów — RG/IO1..3, GW);750×200×1100;blacha stalowa RAL 9010;1;szt.;2600;2600;proponowany;rev2 E14/E15.1 (garaż 1.15)
+EL-SZAF-RGE;Rozdzielnice;Hager;Univers FW natynkowa IP44 kl. II (1000×1650×250, 4 pola × 10 rzędów);1000×250×1650;blacha stalowa RAL 9010;1;szt.;4800;4800;proponowany;rev2 E14/E15.1 (garaż 1.15, ściana REI 60 → natynkowa)
+EL-SZAF-RPRAL;Rozdzielnice;Hager;Univers FW324F / szafa w zintegrowanej zabudowie technicznej pralni (900×2000×250);900×250×2000;stal RAL 9010 + front meblowy rewizyjny F1 z wentylacją;1;szt.;4200;4200;proponowany;PT02: SW10 nośna 240 mm → obudowa licowana z zabudową pralni
+EL-WALLBOX;OZE_EV;Fronius;Wattpilot Home 11 J 2.0 (11 kW 3F, DLB Modbus z LM01);146×96×251;poliwęglan antracyt IP55;1;szt.;3800;3800;proponowany;rev2 W8 (garaż 1.15 ściana zach.)
+HVAC-AC-Z;Klimatyzacja;Mitsubishi Electric;MXZ-3F68VF3 multi-split + 2× MSZ-AP25VGK (W2 1.07) / MSZ-AP35VGK (W3 1.10) — ref.;798×219×299 (jedn. wew.);ABS biały mat;1;szt.;14500;14500;proponowany;PW IS / rev2 W2, W3
+HVAC-BUF-100;Ogrzewanie;Galmet / Vaillant;Bufor CO wiszący 100 l (Ø450×1000);450×450×1000;stal biała;1;szt.;2400;2400;proponowany;PW IS / budynek.yaml l. 255
+HVAC-CO01;Ogrzewanie;KAN-therm;Rozdzielacz InoxFlow 6-obw. z przepływomierzami + siłowniki 24V NC + szafka natynkowa 550×700×120;550×120×700;stal nierdzewna + szafka RAL 9003;1;szt.;1850;1850;proponowany;PW IS CO01 (1.14 ściana SW01a REI 60 → natynkowa)
+HVAC-CO02;Ogrzewanie;KAN-therm;Rozdzielacz InoxFlow 13-obw. + listwa LS02 + szafka podtynkowa 1150×750×120 w przedściance GK 12 cm (lub natynkowa);1150×120×750;stal nierdzewna + drzwiczki zlicowane lakierowane jak ściana;1;szt.;3400;3400;proponowany;PW IS E1 / PT-01 (1.03 ściana wsch. SW11)
+HVAC-CWU-400;Ogrzewanie;Vaillant / Galmet;Zasobnik CWU 400 l z dużą wężownicą pod PC (Ø700×1850);700×700×1850;stal/izolacja EPS biała;1;szt.;6200;6200;proponowany;PW IS / budynek.yaml l. 254
+HVAC-PC-12;Ogrzewanie;Vaillant / NIBE;Vaillant flexoTHERM exclusive VWF 117/4 12 kW (solanka–woda, chłodzenie pasywne) — ref.;595×600×1250;stal biała RAL 9003;1;szt.;38000;38000;proponowany;PW IS D1 (12 kW, 3×100 m sond)
+HVAC-REKUP;Rekuperacja;Zehnder;ComfoAir Q600 ERV + system kanałów płaskich ComfoTube Flat 51×132 + anemostaty ComfoValve Luna S125/E125;725×570×850 (AHU w 2.07);PE/PP + stal biała mat;1;szt.;28500;28500;wybrany;PW IS + P-10 (anemostaty płaskie zlicowane Ø165×30 mm)
+HVAC-ZMIEKCZ;Sanitarne;Viessmann / BWT;BWT Perla Silk M / Aquahome 20-N (330×500×1100);330×500×1100;ABS biały/grafit;1;szt.;4200;4200;proponowany;PW IS / budynek.yaml l. 256
+MEB-BIURKO-GAB;Meble;Posiadane (Rafał) / ref. Oakywood;Biurko 160×80×75 cm z elektryczną regulacją i organizacją kabli;1600×800×750;dąb lity + stelaż antracyt;1;szt.;0;0;posiadany;E2_meble.csv / Q12 (potwierdzić wymiary z natury!)
+MEB-FOTEL-GAB;Meble;Profim / Herman Miller;Profim AccisPro 150SFL ergonomiczny (szałwia);640×640×1060;tkanina szałwia + aluminium;1;szt.;2900;2900;proponowany;PT02 ergonomia pracy zdalnej 1.04
+MEB-FOTEL-SAL;Meble;Noti / BoConcept;Noti Clapp / kompaktowy fotel obrotowy 72×74 (rozwiązuje przejście 34,2 cm z PT01!);720×740×780;bouclé ecru + czarna baza obrotowa;1;szt.;4200;4200;proponowany;PT02 korekta ergonomii 1.09 (przejście ≥ 70 cm)
+MEB-HOKER;Meble;Kave Home / Fameg;Hoker tapicerowany h siedziska 65 cm (3 szt.);430×450×880;tkanina ecru + czarna stal;3;szt.;1100;3300;proponowany;P4 F / P-65
+MEB-KRZ-JAD;Meble;Kave Home;Jenna obrotowe 50×62×86 cm (6 szt. + 4 składane na święta);500×620×860;tkanina ecru + czarna stal;6;szt.;920;5520;do_potwierdzenia;P4 F / P-05 (kolor do potwierdzenia)
+MEB-LOZKO-SYP;Meble;Tapirobek (Białystok);Łóżko tapicerowane 180×200 (tkanina Fargotex Zoya 40266, wysoki zagłówek);1960×2120×1150;welur Zoya 40266;1;szt.;0;0;posiadany;supialnia.pdf (wymiary zewn. do pomiaru z natury!)
+MEB-PUFA-WIAT;Meble;Noti / Sits;Pufa okrągła tapicerowana Ø44×45 cm na dębowym cokole;440×440×450;bouclé ecru + dąb;1;szt.;1100;1100;proponowany;E5-10 / 1.01
+MEB-SOFA-GAB;Meble;Innovation Living / Sits;Sofa rozkładana z funkcją spania codziennego 200×88 → 200×195 (stelaż włoski);2000×880×840;tkanina T2;1;szt.;7800;7800;proponowany;E2 1.04 (tryb gościnny)
+MEB-SOFA-SAL;Meble;Sits;Impala / Brandon modułowa L 300×105 + szezlong 170, tkanina bouclé/struktura ≥50k Mart.;3000×1700×840;tkanina T2 ciepły beż;1;szt.;16500;16500;proponowany;E2 Z21 układ v1
+MEB-STOL-JAD;Meble;Miloni / Swallow’s Tail;Stół dębowy rozkładany 200→340×100×75 cm;2000×1000×750;dąb lity olejowany;1;szt.;10500;10500;proponowany;P4 F / P-76
+MEB-STOLIK-SAL;Meble;Fameg / Take Me Home;Stolik kawowy owalny dąb lity 115×65×38 cm (organiczny obrys dla wygody przejścia);1150×650×380;dąb lity olejowany + czarna podstawa;1;szt.;2400;2400;proponowany;E2 Z21 + P-11 (20 cm od szezlonga)
+OSW-AQ-DL-3000;Oswietlenie;AQForm;PET next LED wpuszczany dark-light 36°/60° 9W 850 lm 3000K CRI>90 IP20/IP44;Ø82×95;aluminium biały mat;42;szt.;360;15120;proponowany;E4B K1/K4/J4/Ku1/Ku4/G1/Ga3/Ł1/WC1
+OSW-AQ-DL-DW;Oswietlenie;AQForm;PET micro / SQUARES next LED wpuszczany dark-light 7,5W 600 lm 2700→1800K dim-to-warm CRI>95;Ø82×95;aluminium biały mat;10;szt.;480;4800;proponowany;E4B S1/S2/SM1 (salon + sypialnia)
+OSW-AQ-IP65;Oswietlenie;AQForm;MODERN BALL / PET Aqua IP65 24V SELV 7W 620 lm 3000K CRI>90 (nad kabiną 1.05);Ø85×78;aluminium biały mat IP65;1;szt.;420;420;proponowany;E4B Ł6 strefa 1 PN-HD 60364-7-701
+OSW-AQ-LIN-G4;Oswietlenie;AQForm;SET RAW mini natynkowy mikropryzmat UGR<16, 115 cm, 18W 1950 lm 3500K CRI>90 (nad biurkiem 1.04);1150×45×58;aluminium biały/czarny mat;1;szt.;1150;1150;proponowany;D01 P-148 / PT-05 (oprawa biurkowa G4)
+OSW-J1-KLOSZ;Oswietlenie;Aromas / Chors / Marset;Marset Ginger / Aromas Duna płaski klosz lniany Ø60 dim-to-warm 22W 1800 lm;Ø600×175;len ecru + opal;1;szt.;2600;2600;proponowany;P4 F / P-64 (J1 nad stołem)
+OSW-KINKIET-SYP;Oswietlenie;Aromas / AQForm;Aromas Endo / Chors kula mleczna ze szkła + ramię czarny chrom 6W 2700K CRI>90;140×160×220;szkło opal + czarny chrom;2;szt.;680;1360;proponowany;supialnia.pdf — kinkiety SM2/SM3 (NIE wiszące!)
+OSW-KU2-TUBA;Oswietlenie;AQForm;TUBA / RAFTER slim 140 cm 24V DC 24W 2300 lm 3000K CRI>90 (nad półwyspem);1400×32×34;aluminium czarny mat;1;szt.;1650;1650;proponowany;P4 F / P-82 (Ku2 24V na PWM1.CH6)
+OSW-LED-PRO;Oswietlenie;KLUŚ + Neonica;Profil aluminiowy KLUŚ MICRO-ALU/PDS + taśma COB 24V 9,6W/m CRI>95 2700K/CCT;16×8 mm / mb;aluminium + klosz mleczny;1;szt.;140;140;proponowany;E4B / P4 (karnisze, cokoły, lustra, schody, półki)
+OSW-TECH-LIN;Oswietlenie;Lena Lighting / Ledvance;Damp Proof Compact 120 cm IP65 24W 3000 lm 4000K CRI>80 (garaż Gr1–Gr3, PG1, Sp1);1200×65×58;poliwęglan IP65;1;szt.;195;195;proponowany;E4B / rev2 (1.13, 1.14, 1.15)
+RTV-DENON;RTV;Denon;DRA-900H amplituner stereo sieciowy (HEOS);434×339×151;czarny anodowany;1;szt.;0;0;posiadany;09.11.2026 / P-03
+RTV-KOLUMNY;RTV;Bowers & Wilkins / Dali;Dali Oberon 5 / B&W 603 S3 para podłogowa (rezerwa 35×35);200×310×985;czarny mat / dąb;1;szt.;4600;4600;proponowany;E2 Z12
+RTV-TV75;RTV;Samsung;QE75Q80C (75″ bez wnęki, sypialnia 1.07);1670×47×960;czarne szkło;1;szt.;6500;6500;proponowany;supialnia.pdf / E5-09
+RTV-TV98;RTV;Samsung / TCL;QE85Q80C (start) / QE98Q80C (docelowo 98″ bez wnęki);2181×48×1244;czarne szkło / aluminium;1;szt.;12500;12500;proponowany;E5 poz. 85 / katalog.yaml
+SAN-BAT-UMYW;Sanitarne;Hansgrohe;Talis E 110 stojąca (71710670 czarny chrom / 71710800 stal);46×150×162;mosiądz PVD;2;szt.;980;1960;proponowany;karta Hansgrohe 71710 (stojąca wg 09.11.2026)
+SAN-BIDETTA;Sanitarne;Hansgrohe;Bidette S podtynkowa z mieszaczem (29232000 / 29232670);70×70×120;mosiądz PVD;1;szt.;890;890;proponowany;E5-05 WS-E5-37
+SAN-DESZCZ-300;Sanitarne;Hansgrohe;Raindance S 300 1jet + iBox universal 2 + ShowerSelect termostat;Ø300 / puszka gł. 80–108;mosiądz/PVD;1;szt.;4200;4200;proponowany;karta Hansgrohe Raindance S + iBox 2
+SAN-FILTR-RO;Sanitarne;Aquaphor;Morion DWM-101S (RO-101S);190×371×420;kompozyt;1;szt.;1150;1150;wybrany;P4 F / P-28 (w szafce KA-6)
+SAN-KABINA-100;Sanitarne;Radaway;Essenza New KDJ 100×100 cm, szkło 6/8 mm EasyClean, profile czarny/chrom;1000×1000×2000;szkło hartowane + aluminium;1;szt.;3850;3850;proponowany;E1 K3 / E5-05 — kabina zamknięta drzwi uchylne
+SAN-MISKA-WC;Sanitarne;Villeroy & Boch;Subway 2.0 DirectFlush 5614R001 + deska wolnoopadająca SlimSeat;370×560×360;ceramika sanitarna biel;2;szt.;1850;3700;proponowany;karta V&B 5614R001
+SAN-ODPLYW-LIN;Sanitarne;Viega;Advantix Vario 800 mm odpływ liniowy podpłytkowy (h zab. 95 mm);800×70×95;stal nierdzewna + PP;1;szt.;1350;1350;proponowany;karta Viega Advantix Vario (mieści się w 90 mm warstwy P5+wylewka)
+SAN-STELAZ-WC;Sanitarne;Geberit;Duofix Sigma 112 cm (UP320, 111.320.00.5) + przycisk Sigma20/Sigma30;500×120×1120;stal lakierowana + PE;2;szt.;1450;2900;proponowany;karta Geberit Duofix 111.320 (gł. 120 mm + okładzina = 220 mm)
+SAN-UMYW-CORIAN180;Sanitarne;DuPont Corian / wykonawca;Blat 180×58 cm z 2 zintegrowanymi komorami (Glacier White / Designer White);1800×578×25;Corian kompozyt;1;szt.;7800;7800;do_potwierdzenia;09.11.2026 / E5-05 (alt.: konglomerat + 2× Koło Traffic)
+SAN-UMYW-WC;Sanitarne;Villeroy & Boch;Loop & Friends podblatowa prostokątna 51×35 cm (61620001);510×350×185;ceramika sanitarna biel;1;szt.;1150;1150;proponowany;E5-06 WS-E5-38 (blat B1 86 cm)
+SAN-WPUST;Sanitarne;HL (Hutterer & Lechner);HL510NPr Blue z suchym syfonem Primus Ø50;145×145×85;PP + ruszt stal;2;szt.;380;760;proponowany;PW IS WP1 (1.03) i WP2 (1.14)
+SAN-ZLEW-GAR;Sanitarne;Sanit / Alape;Komora gospodarcza ścienna/stojąca stal 55×45 cm z baterią CWU;550×450×850;stal nierdzewna;1;szt.;950;950;proponowany;PW IS D7 / ZG2 — garaż 1.15
+SAN-ZLEW-KUCH;Sanitarne;BLANCO;ETAGON 700-U Silgranit (527078) + CATRIS-S Flexo Filter + FLEXON II 80/3;730×460×220;Silgranit + stal;1;szt.;4850;4850;wybrany;P4 F / katalog.yaml (P-09 zgodność filtra do potwierdzenia)
+SAN-ZLEW-PRAL;Sanitarne;BLANCO;LEMIS 6 S-IF / DALAGO 6 stal/Silgranit komora gospodarcza 50×40;540×440×205;stal szczotkowana;1;szt.;1100;1100;proponowany;PW IS ZG1 — pralnia 1.03
+SH-AP-U7;Teletechnika;Ubiquiti;UniFi U7 Pro sufitowy PoE+ Ø206×46 mm;206×206×46;poliwęglan biały mat;1;szt.;920;920;wybrany;rev2 / katalog.yaml
+SH-BONEIO-32;SmartHome;boneIO;boneIO ESP 32x10A v0.7 (12 DIN, 35 DI / 32 DO 10 A, 24V DC, PoE/LAN);216×57×123;ABS DIN;8;szt.;1650;13200;wybrany;sprzet_automatyki.yaml / P-19 (zastępuje wycofane 24x16A)
+SH-BONEIO-PWM;SmartHome;boneIO;boneIO ESP Dimmer LED gen 2 8CH (7 DIN, 2×10 A 24V DC);126×57×108;ABS DIN;4;szt.;850;3400;wybrany;sprzet_automatyki.yaml / katalog.yaml
+SH-PANEL-8;SmartHome;ALLNET / EVI;EVI-YZ08P 8″ PoE podtynkowy w ramce 206×131 (HA1 w ZS-0);200×25×125;szkło + czarne aluminium;1;szt.;1350;1350;wybrany;P4 F / katalog.yaml
+SH-SHELLY-DIM;SmartHome;Shelly;Shelly Pro Dimmer 2PM (1 DIN, 2×TE 230V, LAN);18×59×94;ABS DIN;4;szt.;290;1160;wybrany;sprzet_automatyki.yaml

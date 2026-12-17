@@ -1,0 +1,1260 @@
+rewizja: PD09
+data: '2026-12-16'
+meble:
+  H03:
+  - 1
+  - siedzisko
+  - 2800
+  - -10060
+  - 570
+  - 1150
+  - 430
+  - E
+  - Siedzisko z pełną zdejmowaną osłoną i rezerwą kanału
+  - 3100
+  H07:
+  - 1
+  - oslona
+  - 3135
+  - -8900
+  - 235
+  - 310
+  - 450
+  - E
+  - Powrót przy SP12a
+  - 490
+  H04:
+  - 1
+  - balustrada
+  - 5722
+  - -9630
+  - 4187
+  - 50
+  - 1100
+  - S
+  - Pionowa stal i pochwyt dębowy
+  - 5400
+  H05:
+  - 1
+  - zamkniecie
+  - 9910
+  - -9578
+  - 50
+  - 1000
+  - 1100
+  - W
+  - Powrót balustrady od holu
+  - 1500
+  D01:
+  - 2
+  - sen
+  - 5500
+  - -6180
+  - 2090
+  - 1480
+  - 920
+  - E
+  - TARVA 202.499.43 • materac 140 × 200 i stelaż
+  - 1850
+  D02:
+  - 2
+  - szafa
+  - 5360
+  - -8295
+  - 2200
+  - 620
+  - 2370
+  - N
+  - Garderoba i szuflady
+  - 7400
+  D03:
+  - 2
+  - biurko
+  - 2800
+  - -6800
+  - 740
+  - 1630
+  - 740
+  - E
+  - Pracownia rysunku
+  - 1850
+  D04:
+  - 2
+  - powrot
+  - 3540
+  - -5170
+  - 1630
+  - 520
+  - 740
+  - S
+  - Papier i pastele • 4 szuflady
+  - 4200
+  D05:
+  - 2
+  - naroznik
+  - 2800
+  - -5170
+  - 740
+  - 520
+  - 740
+  - S
+  - Łącznik L pod skosem
+  - 480
+  D07:
+  - 2
+  - noc
+  - 7240
+  - -6560
+  - 350
+  - 360
+  - 450
+  - W
+  - Szafka nocna
+  - 490
+  D08:
+  - 2
+  - fotel
+  - 3690
+  - -6370
+  - 570
+  - 570
+  - 920
+  - W
+  - Fotel obrotowy
+  - 850
+  D09:
+  - 2
+  - dywan
+  - 4420
+  - -7300
+  - 2300
+  - 1280
+  - 12
+  - S
+  - Tkanie • glina
+  - 750
+  C01:
+  - 4
+  - sen
+  - 12360
+  - -6180
+  - 2090
+  - 1480
+  - 920
+  - W
+  - TARVA 202.499.43 • materac 140 × 200 i stelaż
+  - 1850
+  C02:
+  - 4
+  - szafa
+  - 13720
+  - -8740
+  - 1680
+  - 620
+  - 2370
+  - N
+  - Wnęka • trzy pola
+  - 5900
+  C03:
+  - 4
+  - biurko
+  - 16720
+  - -6800
+  - 740
+  - 1700
+  - 740
+  - W
+  - Pracownia konstrukcji
+  - 1850
+  C04:
+  - 4
+  - powrot
+  - 14900
+  - -5100
+  - 1820
+  - 450
+  - 740
+  - S
+  - Płytkie szuflady modeli pod ciągłym skosem
+  - 4850
+  C05:
+  - 4
+  - naroznik
+  - 16720
+  - -5100
+  - 740
+  - 450
+  - 740
+  - S
+  - Łącznik L pod skosem
+  - 480
+  C07:
+  - 4
+  - noc
+  - 12350
+  - -6560
+  - 350
+  - 360
+  - 450
+  - E
+  - Szafka nocna
+  - 490
+  C08:
+  - 4
+  - fotel
+  - 16050
+  - -6400
+  - 570
+  - 570
+  - 920
+  - E
+  - Fotel obrotowy
+  - 850
+  C09:
+  - 4
+  - dywan
+  - 13300
+  - -7650
+  - 2400
+  - 1600
+  - 12
+  - S
+  - Tkanie • szałwia
+  - 750
+  M01:
+  - 5
+  - sen
+  - 13705
+  - -12630
+  - 2090
+  - 1480
+  - 920
+  - W
+  - TARVA • dłuższy bok przy SP07 i zagłówek przy SP06
+  - 1850
+  M02:
+  - 5
+  - szafa
+  - 15640
+  - -8850
+  - 1770
+  - 620
+  - 2320
+  - S
+  - Garderoba we wnęce
+  - 6100
+  M04:
+  - 5
+  - biurko
+  - 16740
+  - -11890
+  - 720
+  - 1670
+  - 740
+  - W
+  - Prosty dębowy blat • szuflady przy południowym końcu
+  - null
+  M06:
+  - 5
+  - gk
+  - 16710
+  - -12682
+  - 765
+  - 477
+  - 0
+  - N
+  - Lico narożne • przesunięcie tylko po akceptacji WK
+  - null
+  M08:
+  - 5
+  - fotel
+  - 16060
+  - -11070
+  - 570
+  - 570
+  - 920
+  - E
+  - Fotel obrotowy
+  - 850
+  M09:
+  - 5
+  - dywan
+  - 13990
+  - -11065
+  - 1970
+  - 1290
+  - 12
+  - S
+  - Tkanie • błękit
+  - 490
+  A01:
+  - 3
+  - sauna
+  - 7860
+  - -8250
+  - 2100
+  - 1300
+  - 2140
+  - N
+  - Sauna olchowa z wentylowaną opaską
+  - 26000
+  A02:
+  - 3
+  - stelaz
+  - 8700
+  - -4819
+  - 820
+  - 200
+  - 880
+  - S
+  - Stelaż niski 820 • czoło serwisowe
+  - null
+  WC3:
+  - 3
+  - wc
+  - 8925
+  - -5359
+  - 370
+  - 540
+  - 420
+  - S
+  - WC pod O10a
+  - 1500
+  W1:
+  - 3
+  - wanna
+  - 9850
+  - -5990
+  - 1700
+  - 870
+  - 600
+  - S
+  - B • RAVAK Freedom Wall II Tec • CC71C00000
+  - null
+  U3:
+  - 3
+  - umywalka
+  - 7820
+  - -6900
+  - 535
+  - 2250
+  - 870
+  - E
+  - Wisząca zabudowa od sauny do kolanka
+  - 9200
+  A06:
+  - 3
+  - zrzut
+  - 11675
+  - -7060
+  - 470
+  - 600
+  - 2080
+  - W
+  - Słupek ręcznikowy z wrzutem od środka łazienki
+  - 5400
+  A14:
+  - 3
+  - przegroda
+  - 11650
+  - -7260
+  - 500
+  - 190
+  - 2100
+  - W
+  - Wykończona gresem wnęka przy natrysku
+  - 1400
+  N2:
+  - 3
+  - prysznic
+  - 11140
+  - -8280
+  - 1000
+  - 1000
+  - 2140
+  - W
+  - Szkło składane do środka
+  - 7500
+  A09:
+  - 3
+  - lustro
+  - 7816
+  - -6720
+  - 35
+  - 840
+  - 830
+  - E
+  - Lustro zaokrąglone od 1050
+  - 1700
+  A11:
+  - 3
+  - grzejnik
+  - 12060
+  - -6340
+  - 80
+  - 500
+  - 1200
+  - W
+  - W14 • grzejnik między wanną i zsypem
+  - 1200
+  A12:
+  - 3
+  - polka
+  - 9850
+  - -5120
+  - 1700
+  - 501
+  - 600
+  - S
+  - Niska przedścianka techniczna równo z rantem
+  - null
+  T01:
+  - 6
+  - bieg
+  - 12925
+  - -16700
+  - 730
+  - 1630
+  - 1380
+  - S
+  - Domyos T520B • kierunek południe
+  - null
+  T03:
+  - 6
+  - hantle
+  - 10160
+  - -15910
+  - 450
+  - 1540
+  - 952
+  - E
+  - Hantle i kettle przy zachodnim skosie
+  - null
+  T06:
+  - 6
+  - pingpong
+  - 9510
+  - -11570
+  - 1520
+  - 600
+  - 1725
+  - S
+  - TTT 130.2 • złożony bez siatki
+  - null
+  T07:
+  - 6
+  - skrzynia
+  - 9480
+  - -12220
+  - 500
+  - 600
+  - 400
+  - E
+  - Skrzynia • pozycja spoczynkowa
+  - null
+  T08:
+  - 6
+  - grpark
+  - 10670
+  - -16150
+  - 130
+  - 2000
+  - 390
+  - N
+  - Corength 2 m Ø28 • pozycja spoczynkowa
+  - null
+  T12:
+  - 6
+  - b500
+  - 11680
+  - -14790
+  - 350
+  - 1300
+  - 500
+  - N
+  - Bench 500 składana • ławka ruchoma
+  - null
+  T14:
+  - 6
+  - regal
+  - 10155
+  - -13800
+  - 300
+  - 1440
+  - 740
+  - E
+  - Woda i ręczniki od strony stołu
+  - null
+  T15:
+  - 6
+  - ekran
+  - 13200
+  - -17155
+  - 980
+  - 90
+  - 1830
+  - N
+  - TV 43″ na uchwycie • na wschód od O9
+  - null
+  T16:
+  - 6
+  - lustro
+  - 13700
+  - -12880
+  - 1600
+  - 38
+  - 1950
+  - S
+  - Lustro 1600 × 1830 z osłoną na czas gry
+  - null
+  VAC:
+  - 7
+  - odkurzacz
+  - 5380
+  - -11230
+  - 260
+  - 270
+  - 1210
+  - S
+  - Stacja piętra • GN47
+  - 1500
+  H09:
+  - 1
+  - oslona
+  - 3135
+  - -10778
+  - 235
+  - 708
+  - 450
+  - E
+  - Dąb gładki • zdejmowany panel i peperomia
+  - null
+  M07:
+  - 5
+  - noc
+  - 13700
+  - -11130
+  - 350
+  - 380
+  - 450
+  - E
+  - Przy zachodnim wezgłowiu
+  - null
+  A15:
+  - 3
+  - roslina
+  - 11770
+  - -5660
+  - 300
+  - 300
+  - 590
+  - W
+  - Kalatea kompaktowa • donica Ø220
+  - null
+  G03:
+  - 7
+  - otwarte
+  - 4200
+  - -13000
+  - 4650
+  - 450
+  - 735
+  - N
+  - 6 pól • 18 poziomów • regulacja 32
+  - null
+  T05:
+  - 6
+  - futbol
+  - 15470
+  - -16940
+  - 1210
+  - 950
+  - 800
+  - N
+  - Garlando F-1 • drążki teleskopowe
+  - null
+  T17:
+  - 6
+  - gk
+  - 13020
+  - -12842
+  - 425
+  - 1895
+  - 0
+  - N
+  - Osłona pionu • niezależne podparcie W17 do uzgodnienia
+  - null
+  T20:
+  - 6
+  - talerze
+  - 10165
+  - -17060
+  - 450
+  - 1020
+  - 560
+  - E
+  - Talerze, maty i rollery pod skosem
+  - null
+  T04:
+  - 6
+  - gorilla
+  - 11245
+  - -16735
+  - 560
+  - 1200
+  - 1950
+  - N
+  - Gorilla Sports 2974 • wyciąg górny i dolny, siedzisko na północ
+  - null
+strefy:
+  2:
+  - 4900
+  - -7160
+  - 6480
+  - -6240
+  4:
+  - 13300
+  - -7230
+  - 15300
+  - -6230
+  5:
+  - 14100
+  - -10650
+  - 15500
+  - -9700
+  7:
+  - 7350
+  - -12100
+  - 8590
+  - -11200
+  3:
+  - 10000
+  - -7020
+  - 11000
+  - -6020
+  1:
+  - 5870
+  - -10750
+  - 9860
+  - -9690
+  6:
+  - 13500
+  - -15100
+  - 15300
+  - -13050
+zrodla:
+  orbitrek: https://rent.decathlon.pl/l/5fb54461-e978-4879-80ba-0e2a25ac3531
+  futbol: https://www.garlando.com/products/the-games/indoor-games/football-tables/f-1/
+  pingpong: https://www.decathlon.pl/p/stol-do-tenisa-stolowego-ttt-130-2-indoor-kompaktowy-z-siatka/342265/c5m8750295
+  sen: https://www.ikea.com/pl/pl/p/tarva-rama-lozka-sosna-20249943/
+  bieg: https://www.decathlon.pl/p/bieznia-do-biegania-domyos-t520b-13-km-h/160872/m8529877
+  wanna: https://www.ravak.pl/pl/p.wanna-freedom-wall-ii-tec-z-otworem-do-montazu-zestawu-przelewowo-napelniajacego/CC71C00000
+  sauna: https://www.harvia.com/en/products/HSWE600400/the-wall-sw60e-60-kw-steel
+  wannaA: https://tomsan.pl/polysan-krysta-wanna-prostokatna-180x70x39cm-bialy-72906-p-25084.html
+  gorilla: https://www.gorillasports.pl/wyciag-atlas-treningowy-do-sciany,3,4590,2974
+  b500: https://www.decathlon.pl/p/lawka-do-treningu-silowego-domyos-bench-500-skladana/367264/c1m8948872
+  grpark: https://www.decathlon.pl/p/gryf-do-treningu-silowego-corength-2-m-28-mm/9291/m8289900
+paleta:
+  granat: 294458
+  terakota: a95937
+  mosiadz: bc9360
+  mech: 477961
+  guma: 484d50
+  zielony: 466f65
+  antracyt: 22272b
+  tynk: ece5dc
+  len: ece6dc
+  kaszmir: c9bdac
+  biel: f6f5f2
+  grafit: 383939
+  metal: 555351
+  kamien: d9cdbc
+  dab: c59f77
+  olcha: e9c597
+  parkiet: c7af92
+  akcent1: b19e80
+  akcent2: b97662
+  akcent3: d0bc9b
+  akcent4: 829382
+  akcent5: 758fa3
+  akcent6: 475053
+  akcent7: 898780
+  glina: aa714c
+  ekran: 20303a
+  szyba: e5eff3
+  szklo: e0ecef
+  lustro: e1e0db
+  swiatlo: fff2dc
+  korek: c99e7e
+technika:
+  RP1:
+  - 7350
+  - -11197
+  - 3480
+  - 8450
+  - -10947
+  - 4780
+  CO03:
+  - 9165
+  - -12420
+  - 3580
+  - 9275
+  - -11320
+  - 4280
+  AHU:
+  - 3200
+  - -11715
+  - 3430
+  - 3770
+  - -10990
+  - 4280
+  SN:
+  - 3460
+  - -12260
+  - 3430
+  - 3960
+  - -11860
+  - 3730
+  SW:
+  - 3450
+  - -12920
+  - 3430
+  - 3950
+  - -12520
+  - 3730
+kanaly:
+  OKAP:
+  - - 2910
+    - -12270
+    - 3010
+  - - 2910
+    - -12270
+    - 3700
+  - - 2910
+    - -10265
+    - 3700
+  - - 2910
+    - -10265
+    - 7500
+  WYRZ:
+  - - 3380
+    - -11120
+    - 4300
+  - - 2950
+    - -11120
+    - 4450
+  - - 2950
+    - -10640
+    - 4450
+  - - 2950
+    - -10640
+    - 7550
+  CZERP:
+  - - 2300
+    - -12000
+    - 4150
+  - - 3110
+    - -12000
+    - 4150
+  - - 3200
+    - -11420
+    - 4150
+szyny:
+  P02.1:
+  - 2
+  - 3870
+  - 6870
+  - -7050
+  - 4050
+  - 6700
+  - 5400
+  P3:
+  - 4
+  - 13200
+  - 16200
+  - -7090
+  - 13410
+  - 15950
+  - 14650
+  P5:
+  - 5
+  - 13900
+  - 16400
+  - -9700
+  - 14100
+  - 16100
+  - 15100
+wysuw:
+  D04: 420
+  C04: 350
+  A06: 600
+osie:
+  K6a:
+  - 4000
+  - -9800
+  K6b:
+  - 5800
+  - -9800
+  K6c:
+  - 7600
+  - -9800
+  K6d:
+  - 9400
+  - -9800
+  K6e:
+  - 11200
+  - -9800
+  K6f:
+  - 13000
+  - -9800
+  GN88:
+  - 3830
+  - -10797
+  - 770
+  GN35:
+  - 10000
+  - -10797
+  - 150
+  GN42:
+  - 13655
+  - -11000
+  - 895
+  GN69:
+  - 17475
+  - -11610
+  - 920
+  GN38:
+  - 7815
+  - -6820
+  - 975
+  W13:
+  - 7815
+  - -6300
+  - 1450
+  W14:
+  - 12165
+  - -6090
+  - 440
+  ŁP2.03.04:
+  - 7846
+  - -6300
+  - 1465
+  ŁP2.03.05:
+  - 8090
+  - -6300
+  - 298
+  ŁP2.03.06:
+  - 11730
+  - -6760
+  - 1304
+  ŁP2.03.07:
+  - 10610
+  - -5028
+  - 987
+  ŁP2.03.03:
+  - 10560
+  - -7060
+  ŁP2.03.02:
+  - 11600
+  - -7030
+  ŁP2.03.01:
+  - 10560
+  - -7690
+  ŁP2.03.08:
+  - 11640
+  - -7690
+  MW7:
+  - 10075
+  - -7240
+  AU06:
+  - 10155
+  - -7980
+  AU07:
+  - 8460
+  - -7600
+  - 2020
+  PG2a:
+  - 5210
+  - -11420
+  PG2b:
+  - 6670
+  - -11420
+  PG2c:
+  - 8080
+  - -11650
+  Si1a:
+  - 12710
+  - -11920
+  - 2650
+  Si1b:
+  - 14050
+  - -15000
+  - 2650
+  Si1c:
+  - 12850
+  - -15500
+  - 2650
+  Si2a:
+  - 10410
+  - -13760
+  - 98
+  Si2b:
+  - 10570
+  - -15490
+  - 122
+  Si2c:
+  - 10410
+  - -12930
+  - 98
+  AU08:
+  - 13160
+  - -15800
+  AU09:
+  - 13740
+  - -15800
+  GN43:
+  - 13900
+  - -17155
+  - 300
+  GN44:
+  - 13350
+  - -17155
+  - 1450
+  GN66:
+  - 14440
+  - -17155
+  - 300
+  LAN07:
+  - 13530
+  - -17155
+  - 1450
+  HD03:
+  - 13950
+  - -17155
+  - 1450
+  GN45:
+  - 9425
+  - -11930
+  - 300
+  TH04:
+  - 11440
+  - -10947
+  - 1500
+  TS16:
+  - 11260
+  - -10947
+  - 1500
+  W17:
+  - 14085
+  - -12832
+  - 2240
+  KT15:
+  - 2670
+  - -7410
+  - 2130
+  KT16:
+  - 17610
+  - -7390
+  - 2130
+  KT17:
+  - 17610
+  - -9450
+  - 2130
+  N9:
+  - 12840
+  - -17200
+  - 2070
+  GN65:
+  - 4550
+  - -13035
+  - 782
+  GN49:
+  - 6870
+  - -10947
+  - 850
+  W18:
+  - 8850
+  - -10947
+  - 1160
+  GN68:
+  - 10125
+  - -16280
+  - 800
+  GN67:
+  - 10125
+  - -13760
+  - 907
+  GN71:
+  - 15200
+  - -8898
+  - 300
+  CZ6:
+  - 4650
+  - -11580
+  KL21:
+  - 13655
+  - -11300
+  - 745
+  TS14:
+  - 13550
+  - -8068
+  - 1500
+  PS24-RP1:
+  - 7500
+  - -11010
+  - 1050
+  UP-RP1:
+  - 8300
+  - -11010
+  - 1050
+  ZRZUT-RP1:
+  - 7750
+  - -11010
+  - 1100
+  CZ-PD6:
+  - 12835
+  - -13150
+  - 2650
+  P2.04.2:
+  - 15700
+  - -5065
+  - 93
+  P2.02.2:
+  - 4330
+  - -5135
+  - 93
+  HV02:
+  - 3770
+  - -11170
+  - 925
+  AP03:
+  - 8680
+  - -9910
+  DET05:
+  - 8140
+  - -9850
+zsyp:
+  os:
+  - 11920
+  - -6760
+  srednica: 300
+  kosz:
+  - 11700
+  - -7050
+  - 12300
+  - -6400
+  schowek:
+  - 11700
+  - -6300
+  - 12300
+  - -5700
+  odstep_wanna_min: 500
+gra:
+  tyl_biezni:
+  - 12425.0
+  - -15070.0
+  - 14155.0
+  - -13070.0
+  gryf_z_obsluga:
+  - 11570
+  - -14300
+  - 14770
+  - -13700
+hol:
+  rezerwa:
+  - 2850
+  - -10016
+  - 50
+  - 3280
+  - -8954
+  - 212
+umywalka:
+  moduly:
+  - 1200
+  - 470
+  - 580
+  wysuw: 400
+pomin_okna:
+- O10c
+pomin_punkty:
+- OKD03
+- K7
+- P02.3a
+- P02.3b
+- P2.04.3a
+- P2.04.3b
+- P2.05.3a
+- P2.05.3b
+- ŁP2.03.07
+wariantA:
+  W1:
+  - 3
+  - wanna
+  - 9750
+  - -6020
+  - 1800
+  - 700
+  - 570
+  - S
+  - A • Polysan 72906
+  - null
+  A12:
+  - 3
+  - polka
+  - 9750
+  - -5320
+  - 1800
+  - 701
+  - 570
+  - S
+  - Pomost do wysokości rantu
+  - null
+sufity_lokalne:
+  6:
+  - 12645
+  - -17155
+  - 14255
+  - -10947
+  - 2650
+  7:
+  - 5325
+  - -11270
+  - 5675
+  - -10947
+  - 1640
+wentylacja:
+  N-2.02:
+  - 4850
+  - -7610
+  N-2.04:
+  - 15100
+  - -7610
+  N-2.05:
+  - 15500
+  - -9130
+  N-2.06:
+  - 13450
+  - -14830
+  W-2.03:
+  - 11060
+  - -7410
+  W-2.07:
+  - 5500
+  - -11110
+szyny_sala:
+  Si1a:
+  - 12710
+  - -12420
+  - -11420
+  - 2
+  Si1b:
+  - 14050
+  - -16500
+  - -13500
+  - 6
+  Si1c:
+  - 12850
+  - -16500
+  - -14500
+  - 4
+gra_T06:
+- 12080
+- -15382.5
+- 14820
+- -13857.5
+slup:
+- 16840
+- -12335
+tryby:
+  Bieg:
+    T12:
+    - 6
+    - bpark
+    - 15270
+    - -15910
+    - 1400
+    - 350
+    - 190
+    - E
+    - Bench 500 składana • ławka ruchoma
+    - null
+  Gra:
+    T05:
+    - 6
+    - futbol
+    - 13700
+    - -14625
+    - 1210
+    - 950
+    - 800
+    - N
+    - Garlando F-1 • drążki teleskopowe
+    - null
+    T12:
+    - 6
+    - bpark
+    - 15270
+    - -15910
+    - 1400
+    - 350
+    - 190
+    - E
+    - Bench 500 składana • ławka ruchoma
+    - null
+  Tenis:
+    T01:
+    - 6
+    - foldrun
+    - 12925
+    - -16700
+    - 730
+    - 980
+    - 1460
+    - S
+    - Domyos T520B • kierunek południe
+    - null
+    T12:
+    - 6
+    - bpark
+    - 15270
+    - -15910
+    - 1400
+    - 350
+    - 190
+    - E
+    - Bench 500 składana • ławka ruchoma
+    - null
+    T06:
+    - 6
+    - tenis
+    - 12080
+    - -15382.5
+    - 2740
+    - 1525
+    - 915
+    - E
+    - TTT 130.2 • rozłożony
+    - null
+  Gryf:
+    T12:
+    - 6
+    - bpark
+    - 15270
+    - -15910
+    - 1400
+    - 350
+    - 190
+    - E
+    - Bench 500 składana • ławka ruchoma
+    - null
+    T08:
+    - 6
+    - wolny
+    - 12170
+    - -14200
+    - 2000
+    - 400
+    - 400
+    - E
+    - Corength 2 m Ø28 • pozycja spoczynkowa
+    - null

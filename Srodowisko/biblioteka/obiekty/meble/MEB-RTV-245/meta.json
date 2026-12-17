@@ -1,0 +1,60 @@
+{
+ "id": "MEB-RTV-245",
+ "nazwa": "Szafka RTV na nóżkach 245 × 45 × 45, 4 fronty",
+ "kat": "meble",
+ "producent": "na wymiar",
+ "model": "projekt",
+ "wym": [
+  2450,
+  450,
+  450
+ ],
+ "wer": "projekt",
+ "zrodlo": [
+  "E5 poz. 86, głębokość zwiększona 36 → 45 (Denon DRA-900H gł. 339 + wtyki)"
+ ],
+ "ifc": [
+  "IfcFurniture",
+  "TECHNICALCABINET"
+ ],
+ "mont": "scienny",
+ "uzyt": [
+  [
+   -1225,
+   -1050,
+   0,
+   1225,
+   -450,
+   1200
+  ]
+ ],
+ "serw": [
+  [
+   -1225,
+   -1050,
+   0,
+   1225,
+   0,
+   450
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "GN14 4 × 230V"
+  },
+  {
+   "typ": "LAN03"
+  }
+ ],
+ "gabaryt_bryly": [
+  2450.0,
+  450.0,
+  450.0
+ ],
+ "trojkaty": 3672,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

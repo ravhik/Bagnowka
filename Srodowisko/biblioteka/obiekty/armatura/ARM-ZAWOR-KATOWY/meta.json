@@ -1,0 +1,57 @@
+{
+ "id": "ARM-ZAWOR-KATOWY",
+ "nazwa": "Zawór kątowy 1/2″ × 3/8″",
+ "kat": "armatura",
+ "producent": "—",
+ "model": "typowy",
+ "wym": [
+  50,
+  75,
+  60
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "typowy gabaryt"
+ ],
+ "ifc": [
+  "IfcValve",
+  "STOPCOCK"
+ ],
+ "mont": "puszka",
+ "uzyt": [
+  [
+   -60,
+   -160,
+   -60,
+   60,
+   -60,
+   60
+  ]
+ ],
+ "serw": [
+  [
+   -75,
+   -300,
+   -75,
+   75,
+   0,
+   75
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "1/2″"
+  }
+ ],
+ "gabaryt_bryly": [
+  50.0,
+  75.0,
+  60.0
+ ],
+ "trojkaty": 480,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

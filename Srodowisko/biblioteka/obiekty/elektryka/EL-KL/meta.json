@@ -1,0 +1,60 @@
+{
+ "id": "EL-KL",
+ "nazwa": "Stacja przycisków monostabilnych 24 V SELV",
+ "kat": "elektryka",
+ "producent": "Kontakt-Simon",
+ "model": "Simon 55 Line",
+ "wym": [
+  90,
+  12,
+  90
+ ],
+ "wer": "producent",
+ "zrodlo": [
+  "jak EL-GN1"
+ ],
+ "ifc": [
+  "IfcSwitchingDevice",
+  "MOMENTARYSWITCH"
+ ],
+ "mont": "puszka",
+ "odst": {
+  "puszka": 60
+ },
+ "uzyt": [
+  [
+   -150,
+   -700,
+   -150,
+   150,
+   0,
+   150
+  ]
+ ],
+ "serw": [
+  [
+   -100,
+   -600,
+   -100,
+   100,
+   0,
+   100
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "Cat.6 (24 V SELV)"
+  }
+ ],
+ "gabaryt_bryly": [
+  90.0,
+  12.0,
+  90.0
+ ],
+ "trojkaty": 1764,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

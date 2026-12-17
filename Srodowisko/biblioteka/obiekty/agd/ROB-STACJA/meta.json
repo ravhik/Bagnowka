@@ -1,0 +1,71 @@
+{
+ "id": "ROB-STACJA",
+ "nazwa": "Stacja robota: opróżnianie, mycie i suszenie mopów",
+ "kat": "agd",
+ "producent": "Roborock",
+ "model": "Qrevo (referencja) — model do wyboru",
+ "wym": [
+  340,
+  487,
+  561
+ ],
+ "wer": "producent",
+ "zrodlo": [
+  "au.roborock.com/pages/roborock-q-revo: stacja 340 × 487 × 561, robot 350 × 353 × 96,5",
+  "Dreame X50 Ultra: stacja 340 × 457 × 590 (global.dreametech.com)",
+  "S8 MaxV Ultra: stacja ok. 409 × 419 × 470 (rtings.com)",
+  "Roborock Refill & Drainage, instrukcja B2: rezerwa 42 × 100 cm, próg ≤ 2 cm, odpływ ≤ 1 m (zalec. 0,5 m) nad posadzką, woda 0,1–0,4 MPa"
+ ],
+ "ifc": [
+  "IfcElectricAppliance",
+  "USERDEFINED"
+ ],
+ "mont": "scienny",
+ "odst": {
+  "tyl": 30,
+  "bok": 60,
+  "gora": 300
+ },
+ "uzyt": [
+  [
+   -210,
+   -1000,
+   0,
+   210,
+   0,
+   305
+  ]
+ ],
+ "serw": [
+  [
+   -240,
+   -1000,
+   0,
+   240,
+   0,
+   900
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "230V 1,3 kW"
+  },
+  {
+   "typ": "ZW 1/2″ 0,1–0,4 MPa"
+  },
+  {
+   "typ": "odpływ DN 40/50 z syfonem"
+  }
+ ],
+ "gabaryt_bryly": [
+  340.0,
+  487.0,
+  561.0
+ ],
+ "trojkaty": 1828,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

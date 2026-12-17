@@ -1,0 +1,52 @@
+{
+ "id": "MEB-ZAB-TV",
+ "nazwa": "Zabudowa ściany TV Ś8, płyta dąb, LED góra–dół",
+ "kat": "meble",
+ "producent": "na wymiar",
+ "model": "projekt",
+ "wym": [
+  2450,
+  80,
+  1650
+ ],
+ "wer": "projekt",
+ "zrodlo": [
+  "E5 poz. 88, detal D2 (E4-11)"
+ ],
+ "ifc": [
+  "IfcCovering",
+  "CLADDING"
+ ],
+ "mont": "scienny",
+ "uzyt": [
+  [
+   -1225,
+   -380,
+   0,
+   1225,
+   -80,
+   1650
+  ]
+ ],
+ "serw": [
+  [
+   -1225,
+   -600,
+   0,
+   1225,
+   0,
+   1650
+  ]
+ ],
+ "gabaryt_bryly": [
+  2450.0,
+  80.0,
+  1650.0
+ ],
+ "trojkaty": 2400,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

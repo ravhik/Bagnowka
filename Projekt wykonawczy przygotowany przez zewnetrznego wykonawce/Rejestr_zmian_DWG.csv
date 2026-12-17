@@ -1,0 +1,147 @@
+﻿Arkusz;Uchwyt DWG inwestora;Rodzaj zmiany;Element / dawne ID;Poprzednie X, Y [mm];X, Y inwestora lub uzgodnione [mm];ID po korekcie;Opis
+E02;E071;Usunięto w DWG;OSW_SUF;12100.0, -9140.0;;;Usunięty symbol lub zastąpiony innym w edycji.
+E02;E075;Usunięto w DWG;OSW_LED;11710.0, -9850.0;;;Usunięty symbol lub zastąpiony innym w edycji.
+E02;E079;Przesunięcie;MW;13550.0, -9230.0;14614.1, -8921.7;PIR02;Mini PIR alarmowy wpuszczany w sufit. Pole ruchu w poprzek wyjścia z 1.04.
+E02;E07B;Przesunięcie;OSW_SUF;12820.0, -6580.0;12895.2, -7343.5;Pr1b;Światło główne automatyczne.
+E02;E07D;Usunięto w DWG;CZ;13000.0, -7610.0;;;Usunięty symbol lub zastąpiony innym w edycji.
+E02;E089;Usunięto w DWG;OSW_KIN;16550.0, -7690.0;;;Usunięty symbol lub zastąpiony innym w edycji.
+E02;E0A1;Przesunięcie;OSW_LED;14850.0, -17190.0;13819.7, -17229.6;SM4;LED CCT sypialni, D1.
+E02;E0B8;Przesunięcie;OSW_SUF;9200.0, -11207.0;7928.2, -11490.2;J1;Oprawa wisząca jadalni w miejscu wskazanym na skorygowanym rzucie.
+E02;E0C0;Przesunięcie;OSW_SUF;3900.0, -10400.0;2964.6, -10290.9;Ku1c;Światło główne kuchni.
+E02;E0C4;Przesunięcie;OSW_LED;3060.0, -12210.0;5471.0, -12993.0;Ku3;Podszafkowe CCT nad blatem roboczym, D2.
+E02;E1D5;Dodano;OSW_SUF;;2946.7, -12534.7;Ku1a;Oprawa kuchenna przy zachodnim blacie.
+E02;E1D7;Dodano;OSW_SUF;;2940.0, -11235.8;Ku1b;Oprawa kuchenna przy zachodnim blacie.
+E02;E1D9;Dodano;OSW_SUF;;10773.5, -9119.7;K4a;Światło korytarza, grupa K4.
+E02;E1DB;Dodano;OSW_SUF;;12724.4, -9127.4;K4b;Środkowa oprawa korytarza.
+E02;E1E1;Dodano;OSW_LED;;13320.6, -13205.4;S4;Pionowy na rzucie odcinek LED salonu.
+E02;E1E5;Dodano;OSW_LED;;16220.5, -7823.3;Ł2;LED przy lustrze według korekty. Wspólne sterowanie z matą W1.
+E02;E1EA;Dodano;OSW_LED;;4129.6, -7312.0;Sp2b;Drugi odcinek LED przy zabudowie spiżarni.
+E02;E1ED;Dodano;OSW_KIN;;10411.5, -6044.2;KN-P1;Nocna oprawa wpuszczana przy przejściu wejściowym.
+E02;E1EF;Dodano;OSW_LED;;8664.9, -13125.0;J3;Odcinek LED od strony tarasu w jadalni.
+E02;E1F3;Dodano;OSW_LED;;14238.2, -10127.3;SM5;Nocna taśma LED w blendzie przy podłodze, prywatny korytarz.
+E02;E1F7;Dodano;OSW_KIN;;13900.0, -8218.9;KN-P2;Nocna oprawa wpuszczana na drodze z pokoju 1.04.
+E02;E1F9;Dodano;OSW_SUF;;12940.1, -5510.9;Pr1a;Pierwsza oprawa pralni.
+E02;E1FB;Dodano;OSW_SUF;;16637.3, -12327.1;Ga3;Oprawa sufitowa garderoby.
+E02;E1FE;Dodano;MW;;12943.7, -6579.5;CZ1;Pralnia, sufitowy czujnik obecności do światła.
+E02;E1FF;Dodano;MW;;14797.1, -12890.8;PIR08;PIR kierunkowy w przejściu sypialni. Ograniczyć pole do przejścia i sprawdzić, czy ruch w łóżku pozostaje poza zasięgiem.
+E02;;Zmiana ID;K4b;;;K4c;Zaktualizowano odnośniki.
+E02;;Zmiana ID;Pr1;;;Pr1b;Zaktualizowano odnośniki.
+E02;;Zmiana ID;Ku1;;;Ku1c;Zaktualizowano odnośniki.
+E02;;Zmiana ID;Sp2;;;Sp2a;Zaktualizowano odnośniki.
+E03;E05F;Przesunięcie;OSW_SUF;4320.0, -9860.0;4577.8, -9439.9;K6a;Oświetlenie holu, grupa K6.
+E03;E061;Przesunięcie;OSW_SUF;10800.0, -9830.0;12372.8, -9446.7;K6c;Oświetlenie holu, grupa K6.
+E03;E063;Usunięto w DWG;OSW_LED;5720.0, -10730.0;;;Usunięty symbol lub zastąpiony innym w edycji.
+E03;E069;Przesunięcie;OSW_SUF;5230.0, -6440.0;4979.8, -7193.6;P02.1;Główne światło pokoju córki.
+E03;E06F;Przesunięcie;OSW_SUF;10000.0, -6000.0;10497.9, -5949.6;ŁP2.03.02;Główne oświetlenie łazienki.
+E03;E071;Usunięto w DWG;OSW_KIN;7890.0, -5870.0;;;Usunięty symbol lub zastąpiony innym w edycji.
+E03;E073;Przesunięcie;OSW_LED;8510.0, -4760.0;7904.2, -4728.3;ŁP2.03.05;Nocne LED CCT, D3.
+E03;E07D;Przesunięcie;OSW_SUF;14850.0, -6370.0;14556.6, -7294.8;P3;Główne światło pokoju starszego syna.
+E03;E083;Przesunięcie;OSW_SUF;15250.0, -10640.0;15700.7, -9568.9;P5;Główne światło pokoju młodszego syna.
+E03;E089;Przesunięcie;OSW_SUF;11350.0, -13300.0;12476.7, -14556.0;Si1a;Główne światło siłowni, grupa Si1.
+E03;E091;Przesunięcie;OSW_SUF;5910.0, -11970.0;6178.7, -11806.5;PG2b;Oświetlenie automatyczne serwisu pod skosem.
+E03;E104;Dodano;OSW_LED;;3032.0, -4724.2;P2.02.2;Taśma LED wzdłuż ściany pokoju.
+E03;E108;Dodano;OSW_LED;;12521.9, -4701.5;P2.04.2;Taśma LED wzdłuż ściany pokoju.
+E03;E10C;Dodano;OSW_LED;;10248.2, -15943.4;Si2b;Boczny odcinek LED w siłowni.
+E03;E10F;Dodano;OSW_LED;;16616.7, -15874.9;Si2c;Boczny odcinek LED w siłowni.
+E03;E113;Dodano;OSW_SUF;;4171.0, -11806.5;PG2a;Pierwsza oprawa magazynku.
+E03;E114;Dodano;OSW_SUF;;8034.5, -11832.0;PG2c;Trzecia oprawa magazynku.
+E03;E118;Dodano;OSW_LED;;7884.6, -5068.1;ŁP2.03.04;Oświetlenie LED lustra. Sterowanie wspólne z matą W13 przez odrębne wyjścia.
+E03;E11A;Dodano;OSW_SUF;;8799.1, -5969.8;ŁP2.03.03;Oprawa ogólna łazienki.
+E03;E11C;Dodano;OSW_SUF;;10531.5, -7298.3;ŁP2.03.01;Oprawa ogólna łazienki.
+E03;E121;Dodano;OSW_LED;;11431.4, -8100.6;ŁP2.03.06;Odcinek LED przy zabudowie łazienki.
+E03;E128;Dodano;OSW_SUF;;10521.3, -9463.4;K6b;Środkowa oprawa holu.
+E03;E12B;Dodano;OSW_KIN;;5193.0, -8593.0;KN1a;Nocna oprawa wpuszczana, grupa KN1.
+E03;E12C;Dodano;OSW_KIN;;11689.1, -8579.2;KN2a;Nocna oprawa wpuszczana, grupa KN2.
+E03;E12F;Dodano;OSW_KIN;;6704.2, -10811.7;KN1b;Nocna oprawa wpuszczana, grupa KN1.
+E03;E131;Dodano;OSW_KIN;;10107.0, -10811.7;KN2b;Nocna oprawa wpuszczana, grupa KN2.
+E03;;Zmiana ID;K6b;;;K6c;Zaktualizowano odnośniki.
+E03;;Zmiana ID;P1;;;P02.1;Zaktualizowano odnośniki.
+E03;;Zmiana ID;ŁP1;;;ŁP2.03.02;Zaktualizowano odnośniki.
+E03;;Zmiana ID;ŁP3;;;ŁP2.03.05;Zaktualizowano odnośniki.
+E03;;Zmiana ID;Si2;;;Si2a;Zaktualizowano odnośniki.
+E03;;Zmiana ID;PG2;;;PG2b;Zaktualizowano odnośniki.
+E04;E0EB;Usunięto w DWG;GN;13600.0, -6690.0;;;Usunięty symbol lub zastąpiony innym w edycji.
+E04;E0F4;Usunięto w DWG;GN2;17450.0, -7335.0;;;Usunięty symbol lub zastąpiony innym w edycji.
+E04;E0F6;Usunięto w DWG;KL;17100.0, -7335.0;;;Usunięty symbol lub zastąpiony innym w edycji.
+E04;E0FC;Przesunięcie;GN2;16620.0, -7640.0;15896.8, -7777.1;GN9;Dwa gniazda w szafce umywalkowej.
+E04;E0FF;Usunięto w DWG;WY;17020.0, -7650.0;;;Usunięty symbol lub zastąpiony innym w edycji.
+E04;E119;Przesunięcie;WY;15435.0, -12130.0;14596.3, -10068.5;W2;Rezerwa elektryczna klimatyzacji w prywatnym przejściu sypialni.
+E04;E11D;Przesunięcie;KAR;14220.0, -17030.0;14373.4, -17255.9;N4;Karnisz przy oknie sypialni.
+E04;E128;Usunięto w DWG;GN2;9310.0, -15680.0;;;Usunięty symbol lub zastąpiony innym w edycji.
+E04;E12F;Przesunięcie;WY;13400.0, -16180.0;11540.0, -10984.3;W3;Jednostka klimatyzacji przy 1.10, lokalizacja z korekty.
+E04;E154;Usunięto w DWG;GN;4590.0, -11540.0;;;Usunięty symbol lub zastąpiony innym w edycji.
+E04;E315;Dodano;GN2;;4879.3, -13006.5;GN25;Podwójne gniazdo w zabudowie kuchni, położenie według korekty inwestora.
+E04;E317;Dodano;GN2;;17447.2, -7737.7;GN50;Drugi zestaw gniazd przy zabudowie umywalkowej.
+E04;E319;Dodano;WY;;16594.5, -7635.8;W1;Mata przeciwmgielna za lustrem.
+E04;E31B;Dodano;KL;;17430.6, -5808.8;KL4;Przycisk nocny przy rozłożonej sofie.
+E04;E31C;Dodano;GN2;;17412.6, -5679.9;GN8;Sofa / łóżko, 230 V i moduł USB-C PD.
+E04;E31F;Dodano;GN2;;14035.0, -6312.5;GN51;Podwójne gniazdo przy nowym punkcie RTV.
+E04;E321;Dodano;GN2;;14035.0, -3977.6;GN52;Podwójne gniazdo przy ścianie pokoju.
+E04;E323;Dodano;GN2;;15227.1, -7225.4;GN53;Podwójne gniazdo przy wejściu.
+E04;E325;Dodano;GN;;13579.5, -5344.7;GN6;Gniazdo robocze pralni w skorygowanej lokalizacji.
+E04;E327;Dodano;GN;;13552.7, -7507.3;GN54;Gniazdo gospodarcze przy zabudowie pralni.
+E04;E329;Dodano;GN;;16538.6, -11298.8;GN55;Gniazdo w garderobie.
+E04;E32B;Dodano;GN;;16560.4, -13251.4;GN56;Drugie gniazdo w garderobie.
+E04;E32D;Dodano;GN2;;13752.1, -13894.6;GN57;Podwójne gniazdo na ścianie sypialni.
+E04;E32F;Dodano;GN2;;13740.3, -16840.5;GN58;Drugi zestaw podwójny na ścianie sypialni.
+E04;E331;Dodano;GN2;;9394.8, -13467.1;GN16;Gniazda przy sofie.
+E04;E333;Dodano;GN2;;9394.8, -16700.0;GN59;Drugi zestaw podwójny przy sofie.
+E04;E335;Dodano;GN;;14019.0, -8134.7;GN60;Gniazdo gospodarcze przy wyjściu z pokoju 1.04.
+E05;E075;Przesunięcie;KL;5120.0, -10775.0;5155.0, -11048.4;KL14;Przycisk po stronie magazynku przy drzwiach do holu. Sterowanie oświetleniem magazynku.
+E05;E077;Usunięto w DWG;KL;11810.0, -10775.0;;;Usunięty symbol lub zastąpiony innym w edycji.
+E05;E07F;Przesunięcie;KL;7650.0, -6570.0;7569.2, -6393.7;KL16;Przycisk przy łóżku.
+E05;E081;Przesunięcie;KL;3990.0, -8300.0;5114.8, -8189.4;KL17;Światło pokoju przy wejściu.
+E05;E088;Usunięto w DWG;PN;9940.0, -8290.0;;;Usunięty symbol lub zastąpiony innym w edycji.
+E05;E08A;Przesunięcie;T;9540.0, -8290.0;10850.8, -8170.0;T5;Niezależny ścienny pomiar temperatury i wilgotności w łazience, obok KL18.
+E05;E08C;Przesunięcie;KL;9760.0, -8290.0;11070.8, -8170.0;KL18;Przycisk przy wejściu do łazienki. Sterowanie światłem i ręczne nadpisanie.
+E05;E098;Przesunięcie;KL;12340.0, -6660.0;12387.6, -6452.3;KL19;Przycisk przy łóżku.
+E05;E09A;Przesunięcie;KL;12340.0, -7930.0;13366.0, -8143.0;KL20;Światło pokoju przy wejściu.
+E05;E0A6;Usunięto w DWG;GN4;17470.0, -15010.0;;;Usunięty symbol lub zastąpiony innym w edycji.
+E05;E0B8;Przesunięcie;GN;8850.0, -12990.0;7687.8, -12915.0;GN49;Gniazdo serwisowe przy urządzeniach.
+E05;E164;Dodano;GN2;;7889.9, -4948.9;GN61;Drugie podwójne gniazdo w łazience, przy zachodniej ścianie.
+E05;E166;Dodano;GN2;;3672.2, -8205.9;GN62;Podwójne gniazdo przy wejściu do pokoju.
+E05;E168;Dodano;GN2;;3668.8, -10675.4;GN63;Podwójne gniazdo w holu od strony magazynku.
+E05;E16A;Dodano;GN2;;3671.6, -8650.0;GN64;Podwójne gniazdo w holu od strony pokoju 2.02.
+E05;E16F;Dodano;GN;;4635.8, -12802.4;GN65;Drugie gniazdo serwisowe na ścianie magazynku.
+E05;E174;Dodano;GN2;;16705.6, -13266.0;GN44;Pierwszy zestaw 2 × 230 V po stronie RTV. Drugi zestaw: GN66.
+E05;E175;Dodano;GN2;;16717.4, -16119.7;GN66;Drugi zestaw 2 × 230 V po stronie RTV.
+E05;E176;Dodano;GN2;;10199.6, -13119.8;GN67;Podwójne gniazdo na ścianie naprzeciw stanowiska RTV.
+E05;E178;Dodano;GN2;;10149.7, -16505.9;GN68;Drugie podwójne gniazdo na ścianie naprzeciw stanowiska RTV.
+E05;E17A;Dodano;GN2;;15936.9, -12595.7;GN69;Podwójne gniazdo przy łóżku od strony południowej.
+E05;E17C;Dodano;T;;4943.7, -8212.5;TH05;Ścienny czujnik temperatury w miejscu wskazanym na E05.
+E05;E17E;Dodano;T;;13449.1, -7797.0;TH06;Ścienny czujnik temperatury w miejscu wskazanym na E05.
+E05;E180;Dodano;T;;13884.4, -10287.8;TH07;Ścienny czujnik temperatury w miejscu wskazanym na E05.
+E05;E182;Dodano;T;;11672.6, -11240.9;T6;Ścienny pomiar temperatury przy wejściu do siłowni.
+E05;E184;Dodano;KL;;3957.7, -8695.4;KL15;Przycisk holu przy przejściu do 2.02, sterowanie holu i oświetlenia nocnego.
+E05;E186;Dodano;GN2;;17210.5, -7948.4;GN70;Podwójne gniazdo przy wschodniej części zabudowy.
+E05;E188;Dodano;GN2;;14738.8, -8989.6;GN71;Podwójne gniazdo przy północnej ścianie pokoju.
+E05;E18A;Dodano;GN2;;15059.1, -4696.1;GN72;Podwójne gniazdo na ścianie północnej.
+E05;E18C;Dodano;GN2;;4833.9, -4712.1;GN73;Podwójne gniazdo na ścianie północnej.
+E06;E2C3;Dodano;LAN2;;14035.0, -5644.4;LAN08;Dwa niezależne porty RJ45 przy nowej lokalizacji RTV.
+E06;E2C6;Dodano;MAG;;14023.8, -5878.3;HD04;Lokalny przepust HDMI między ekranem i szafką w 1.04.
+E07;E079;Przesunięcie;LAN2;17470.0, -15300.0;13647.7, -17051.7;LAN07;RTV, dwa niezależne porty.
+E07;E07B;Przesunięcie;MAG;17500.0, -15670.0;13677.7, -16820.3;HD03;Przepust HDMI między ekranem a szafką RTV.
+E07;E08F;Usunięto w DWG;KON;14900.0, -5445.0;;;Usunięty symbol lub zastąpiony innym w edycji.
+E06;;Uzgodnienie ruch / noc;1.02;;14614.1, -8921.7;PIR02;Mini PIR alarmowy wpuszczany w sufit. Pole ruchu w poprzek wyjścia z 1.04.
+E07;;Uzgodnienie ruch / noc;2.01;;5550.0, -9450.0;PIR06;Mini PIR alarmowy wpuszczany w sufit. Zachodni odcinek holu.
+E07;;Uzgodnienie ruch / noc;2.01;;11170.0, -9480.0;PIR07;Mini PIR alarmowy wpuszczany, wschodni odcinek holu. Niezależne wejście SATEL.
+E06;;Uzgodnienie ruch / noc;1.07;;14797.1, -12890.8;PIR08;PIR kierunkowy w przejściu sypialni. Ograniczyć pole do przejścia i sprawdzić, czy ruch w łóżku pozostaje poza zasięgiem.
+E06;;Uzgodnienie ruch / noc;1.04;;16300.0, -6466.0;PNO01;Czujnik ruchu przy zejściu z łóżka, wąskie pole przy posadzce. Steruje wyłącznie nocnym oświetleniem.
+E02;;Uzgodnienie ruch / noc;1.04;;16355.0, -6421.0;LN01;Ciepłe, niskie światło przy zejściu z łóżka, sterowane przez PNO01.
+E06;;Uzgodnienie ruch / noc;1.07;;15600.0, -16175.0;PNO02;Czujnik ruchu przy zejściu z łóżka, wąskie pole przy posadzce. Steruje wyłącznie nocnym oświetleniem.
+E02;;Uzgodnienie ruch / noc;1.07;;15655.0, -16130.0;LN02;Ciepłe, niskie światło przy zejściu z łóżka, sterowane przez PNO02.
+E07;;Uzgodnienie ruch / noc;2.02;;5680.0, -6060.0;PNO03;Czujnik ruchu przy zejściu z łóżka, wąskie pole przy posadzce. Steruje wyłącznie nocnym oświetleniem.
+E03;;Uzgodnienie ruch / noc;2.02;;5735.0, -6015.0;LN03;Ciepłe, niskie światło przy zejściu z łóżka, sterowane przez PNO03.
+E07;;Uzgodnienie ruch / noc;2.04;;12700.0, -6070.0;PNO04;Czujnik ruchu przy zejściu z łóżka, wąskie pole przy posadzce. Steruje wyłącznie nocnym oświetleniem.
+E03;;Uzgodnienie ruch / noc;2.04;;12755.0, -6025.0;LN04;Ciepłe, niskie światło przy zejściu z łóżka, sterowane przez PNO04.
+E07;;Uzgodnienie ruch / noc;2.05;;14000.0, -12661.0;PNO05;Czujnik ruchu przy zejściu z łóżka, wąskie pole przy posadzce. Steruje wyłącznie nocnym oświetleniem.
+E03;;Uzgodnienie ruch / noc;2.05;;14055.0, -12616.0;LN05;Ciepłe, niskie światło przy zejściu z łóżka, sterowane przez PNO05.
+E01;;Układ / opisy;;;;;Przesunięto tabelę w przestrzeni modelu. Bieżący DWG terenu włączono bez zmian geometrii.
+E02;;Układ / opisy;;;;;Skrócono odstęp tabeli od rzutu. Nową pozycję J1 przyjęto zgodnie z edycją. Opisy nocne SM i skopiowane ID urządzeń rozróżniono.
+E03;;Układ / opisy;;;;;Pięć podłużnych obrysów z warstwy OP-ID zachowano graficznie oraz uwzględniono wymiar 2078,33 mm. Notatki o LED w szafkach i wpuszczanych KN przeniesiono do legendy oraz opisów punktów.
+E04;;Układ / opisy;;;;;Rozdzielono powielone numery gniazd. Punkt GN25 otrzymał symbol podwójnego gniazda zgodny z korektą DWG.
+E05;;Układ / opisy;;;;;"Nowszy zapis E05: dodatkowe i przesunięte gniazda, przyciski i pomiary temperatury. Usunięto panel PN5. Zmieniono odnośnik pionu; oś bez zmian. Punkty temperatury na E07. Mata W13 razem z ŁP2.03.04."
+E06;;Układ / opisy;;;;;Zmieniono układ tabel w modelu. Nowe stanowisko w 1.04 otrzymuje LAN08 i lokalny przepust HD04.
+E07;;Układ / opisy;;;;;"Przesunięto rzut dachu i tabelę. Dodano trzecie pole PV i nazwy PV 1/2/3. Usunięcie OKD03 odnotowano; wymagana weryfikacja stolarki O10."
+E08;;Układ / opisy;;;;;W DWG przesunięto całe widoki. Na życzenie inwestora zastąpiono ich układ kartami osobnymi dla poszczególnych pomieszczeń i instalacji.
+K01;;Podkład;;;;;Rysunek dostarczony przez inwestora zachowano w komplecie.

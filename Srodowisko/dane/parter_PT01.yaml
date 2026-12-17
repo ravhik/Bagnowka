@@ -1,0 +1,235 @@
+# PARTER PT01 — Nadrzędne źródło danych projektu aranżacji i koordynacji parteru (1.01–1.15).
+# Układ współrzędnych: mm od osi 1/A (X na wschód, Y na północ, Z od gotowej posadzki parteru ±0,00 = 154,0 m n.p.m.).
+# Pomieszczenia 1.10 (jadalnia+schody), 1.11 (kuchnia), 1.13 (spiżarnia) i 1.09 (salon) pobierają geometrię P4 F
+# bezpośrednio z Model(wariant='F') (Srodowisko/dane/*.yaml). Pozostałe pomieszczenia parteru (1.01–1.08, 1.12, 1.14, 1.15)
+# zdefiniowano tutaj z pełną geometrią 3D, materiałami, instalacjami sanitarnymi, rekuperacją, elektryką i Smart Home.
+rewizja: PT01
+data: '2026-12-17'
+faza: 'Parter 1.01–1.15 • projekt aranżacji i koordynacji międzybranżowej'
+baza: 'P4 F (strefa dzienna) + E2 D / E3 / E4B / E5 + PW IS wyd. 0 + PW elektryki rev2 + D01'
+
+paleta:
+  tynk: ece5dc
+  biel: f4f3ee
+  len: e6dfd4
+  kaszmir: beb1a0
+  dab: c39c6e
+  dab_ciemny: 9c7852
+  kamien: eee8dd
+  gres: dad0c2
+  gres_tech: c2beb7
+  parkiet: c09a6e
+  panel: bc9a72
+  plytka_laz: e3dad0
+  plytka_ryf: ebe4db
+  cokol: 746a5e
+  grafit: 3a3f44
+  antracyt: 26282b
+  metal: babab6
+  mosiadz: c4aa82
+  chrom_cz: 5c5a57
+  szklo: d6e6e8
+  szyba: d8eaee
+  szklo_mleczne: e4ecee
+  lustro: dde2e4
+  swiatlo: ffe2b2
+  ogien: ff8c32
+  tkanina: bfb4a6
+  tkanina_jasna: e9e2d6
+  akcent_syp: 9aa79f
+  akcent_gab: 7e8e85
+  akcent_sal: 8f9c92
+  akcent_laz: a7b5ac
+  glina: b78867
+  mech: 4a6a38
+  ekran: 0e1013
+  auto_lakier: 4e5c68
+  rura_zw: 3b7ea1
+  rura_cw: c2523e
+  rura_ks: 787c80
+
+# Meble i zabudowy pomieszczeń parteru spoza P4 (1.01–1.08, 1.12, 1.14, 1.15).
+# Format: ID: [pom, typ, x, y, w, d, h, front, opis, etap]
+# gdzie x, y = narożnik SW obrysu [mm], w = dX [mm], d = dY [mm], h = wysokość [mm], front = N|S|E|W.
+meble:
+  # ---------------------------------------------------------------- 1.01 WIATROŁAP
+  E05: ['1.01', okladzina, 11506, -8200, 20, 3240, 2780, W, 'Okładzina zmywalna Ś5 z płyty dąb F2 (panele 60 cm, fuga 5 mm)', II]
+  E02: ['1.01', lustro_para, 11470, -5900, 36, 800, 1700, W, '2 pionowe lustra pełnej postaci 36 × 170 z LED K2 (h +300…+2000)', II]
+  E01: ['1.01', konsola, 11206, -7100, 300, 900, 900, W, 'Konsola podwieszana dąb F2 90 × 30 × 16 z szufladą na klucze (h +740…+900)', II]
+  E04: ['1.01', pufa, 11040, -7660, 440, 440, 450, W, 'Pufa tapicerowana Ø 44 cm, tkanina T2', II]
+
+  # ---------------------------------------------------------------- 1.12 GARDEROBA WEJŚCIOWA (ŚLUZA)
+  E10: ['1.12', szafa_u, 6580, -8302, 2960, 620, 2780, N, 'Szafa płd. 4 × 74: drążki na kurtki, 8 szuflad na buty gł. 35, nadstawki (F1)', I]
+  E11: ['1.12', szafa_u, 6580, -7682, 600, 1160, 2780, E, 'Szafa zach. 2 × 58: półki, kosze na czapki, rękawiczki i kaski (F1)', I]
+  E12: ['1.12', szafa_u, 8940, -7682, 600, 1160, 2780, W, 'Szafa wsch. 2 × 58: siedzisko/półki, akcesoria psa, suszarka butów (F1)', I]
+
+  # ---------------------------------------------------------------- 1.03 PRALNIA
+  R00: ['1.03', obudowa_ks, 11674, -5120, 346, 206, 2800, E, 'Obudowa GK pionu kanalizacyjnego KS1 Ø110 z rewizją', I]
+  R01: ['1.03', pralka_susz, 11678, -5720, 620, 600, 1750, E, 'Słupek pralka + suszarka bębnowa (przesunięty 20 cm od KS1)', I]
+  R02: ['1.03', zrzut_kosz, 11678, -6320, 600, 600, 900, E, 'Szafka z koszem pod zrzut prania Ø300 z 2.03 (oś WK-01: 11920, -5850)', I]
+  R03: ['1.03', szafa_gosp, 11678, -7450, 600, 1130, 2200, E, 'Szafa gospodarcza 2 × 56: mop, odkurzacz pionowy (GN5), środki czystości', II]
+  R04: ['1.03', zlew_gosp, 13046, -6150, 598, 1100, 900, W, 'Szafka ze zlewem gospodarczym ZG1 i blatem roboczym B1 (136 mm od szyby O3)', I]
+
+  # ---------------------------------------------------------------- 1.04 GABINET / POKÓJ GOŚCINNY
+  O01: ['1.04', biurko, 15620, -4620, 1600, 700, 750, S, 'Biurko Rafała 160 × 70 (zweryfikować istniejące), monitor 34″, lampa G4 nad osią', I]
+  O02: ['1.04', fotel_biur, 16120, -5220, 570, 570, 1020, N, 'Fotel biurowy ergonomiczny na kółkach', I]
+  O03: ['1.04', sofa_gosc, 15490, -7350, 2000, 850, 850, N, 'Sofa gościnna rozkładana 200 × 85 (po rozłożeniu 200 × 200)', II]
+  O05: ['1.04', szafa_pok, 13916, -4789, 550, 1000, 2400, E, 'Szafa gościnna 100 × 55 × 240 z LED G2 na kontaktronie (F1/F2)', II]
+  O06: ['1.04', regal_gab, 13916, -5940, 340, 1150, 2200, E, 'Regał na książki i sprzęt 115 × 34 × 220 (tło wideorozmów)', II]
+  O07: ['1.04', panel_aku, 13916, -7100, 40, 1100, 1800, E, 'Panel akustyczny tapicerowany za strefą pracy i wideorozmów', II]
+  O08: ['1.04', stolik_pom, 14980, -7320, 450, 450, 500, N, 'Stolik pomocniczy dębowy przy sofie gościnnej', II]
+  O09: ['1.04', dywan, 15250, -6350, 2100, 1500, 12, N, 'Dywan akustyczny tkany na płasko 210 × 150', II]
+
+  # ---------------------------------------------------------------- 1.05 ŁAZIENKA RODZICÓW (MASTER)
+  L01: ['1.05', umyw_podw, 15720, -8204, 1800, 578, 850, S, 'Szafka podwieszana 180 (spód +350, LED Ł3) + blat Corian z 2 umywalkami (osie 16170/17070) + szafka lustrzana 2×90 z LED Ł2 i GN89', II]
+  L02: ['1.05', kabina, 16624, -10982, 1000, 1000, 2000, W, 'Kabina 100 × 100 szkło 8 mm drzwi uchylne (Radaway), bez brodzika, odpływ liniowy, termostat + deszczownica 30 + wnęka LED', II]
+  L03: ['1.05', stelaz_laz, 17404, -9900, 220, 720, 2400, W, 'Zabudowa stelaża WC GK+płytki (h 1200) + szafka wisząca nad stelażem (h 1200–2400)', I]
+  L04: ['1.05', wc, 16864, -9720, 540, 370, 410, W, 'Miska WC podwieszana + bidetta podtynkowa BD1 obok (h 650)', II]
+  L05: ['1.05', wieszaki, 15616, -10820, 90, 840, 1700, E, 'Strefa wieszaków na ręczniki (3 kąpielowe, 2 do twarzy, 1 do rąk)', II]
+
+  # ---------------------------------------------------------------- 1.06 GARDEROBA MASTER
+  G01: ['1.06', szafa_gard, 15620, -13342, 2000, 600, 2780, N, 'Zabudowa garderoby płd. 2,0 mb: drążki, szuflady, LED Ga2 (F1/F2)', II]
+  G02: ['1.06', szafa_gard, 15620, -11734, 2000, 600, 2780, S, 'Zabudowa garderoby płn. 2,0 mb (ściana pełna bez drzwi do 1.05): półki, szuflady, LED Ga1, rewizja zasilacza SM5', II]
+
+  # ---------------------------------------------------------------- 1.07 SYPIALNIA MASTER
+  B01: ['1.07', szafa_syp, 13656, -13460, 600, 3420, 2780, E, 'Szafa w przejściu 3,42 mb (5 modułów F4/F2), LED nocny SM5 w cokole', II]
+  B02: ['1.07', lozko_180, 15584, -16235, 2040, 1920, 1150, W, 'Łóżko tapicerowane 180 × 200 (istniejące Tapirobek Zoya), wysoki zagłówek', I]
+  B03: ['1.07', szafka_noc, 17204, -14250, 420, 480, 520, W, 'Szafka nocna N 48 × 42 × 52 z 2 szufladami (F2)', II]
+  B04: ['1.07', szafka_noc, 17204, -16780, 420, 480, 520, W, 'Szafka nocna S 48 × 42 × 52 z 2 szufladami (F2)', II]
+  B07: ['1.07', komoda_rtv, 13656, -16075, 400, 1600, 750, E, 'Komoda RTV 160 × 40 × 75, 3 szuflady (F1), LAN02 + GN57/58', II]
+  B05: ['1.07', sciana_tv75, 13656, -16125, 100, 1700, 2200, E, 'Zabudowa ściany TV Ś8 dąb F2 (h +780…+2200, LED SM7 góra-dół) + TV 75″ bez wnęki', II]
+  B06: ['1.07', roslina, 13730, -17100, 480, 480, 1550, E, 'Duży fikus w donicy w narożu płd.-zach.', II]
+  B08: ['1.07', dywan, 14950, -16750, 2400, 2950, 14, W, 'Dywan miękki pod strefą łóżka 240 × 295', II]
+
+  # ---------------------------------------------------------------- 1.08 WC GOŚCINNE
+  W01: ['1.08', stelaz_wc, 11676, -10900, 210, 700, 2400, E, 'Zabudowa stelaża WC GK+płytki (h 1200) + szafka wisząca nad stelażem', I]
+  W02: ['1.08', wc, 11886, -10735, 540, 370, 410, E, 'Miska WC podwieszana (bez bidetty)', I]
+  W03: ['1.08', umyw_wc, 12580, -11642, 860, 440, 850, N, 'Szafka podwieszana 86 (spód +350, LED WC2), blat B1, umywalka podblatowa 50×35 + lustro LED WC3 na płytkach Ś4', I]
+
+  # ---------------------------------------------------------------- 1.14 POM. TECHNICZNE (uzupełnienie poza budynek.yaml)
+  SATEL: ['1.14', szafka_sat, 140, -8700, 120, 400, 1900, E, 'Centrala SATEL INTEGRA 64 Plus + aku 17 Ah + ETHM-1 Plus (h +1500…+1900)', I]
+
+  # ---------------------------------------------------------------- 1.15 GARAŻ DWUSTANOWISKOWY
+  RG-A: ['1.15', szafa_el, 2830, -6645, 750, 200, 1900, N, 'Rozdzielnica automatyki RG-A 750 × 1100 × 200 (h +800…+1900, E15.1)', I]
+  W10-INV: ['1.15', falownik, 3830, -6645, 600, 220, 1850, N, 'Falownik hybrydowy 3F 10–15 kW (h +1150…+1850)', I]
+  BESS: ['1.15', bess, 6480, -6045, 670, 280, 1450, N, 'Magazyn energii LFP 15–20 kWh (≥ 1 m od EV)', I]
+  W8-EV: ['1.15', wallbox, 140, -4700, 180, 480, 1500, E, 'Wallbox 11 kW 3F (OCPP 1.6J, DLB z LM01, h +1000…+1500)', I]
+  ZG2-M: ['1.15', zlew_gar, 140, -5900, 580, 600, 900, E, 'Zlew gospodarczy garażowy z CWU i baterią (D7)', I]
+  O11-POL: ['1.15', polka_gar, 4680, -6660, 920, 300, 910, N, 'Półka odkładcza w garażu przy oknie podawczym O11 (h +910)', I]
+  AUTO-A: ['1.15', auto, 650, -5300, 2100, 4700, 1520, N, 'Stanowisko postojowe A (obrys kontrolny 4,70 × 2,10 m + odbojnik y=-5390)', I]
+  AUTO-B: ['1.15', auto, 3850, -5300, 2100, 4700, 1520, N, 'Stanowisko postojowe B (obrys kontrolny 4,70 × 2,10 m + odbojnik y=-5390)', I]
+
+# Karnisze poza strefą dzienną (K-O6 i K-O5 są już w architektura.yaml)
+karnisze_extra:
+  K-O4N: {pom: '1.04', rect: [14540, -3930, 15780, -3784], z: [2650, 2800], led: G3a, opis: 'Maskownica karnisza nad oknem N (1.04)'}
+  K-O3E: {pom: '1.04', rect: [17476, -5740, 17626, -4700], z: [2650, 2800], led: G3b, opis: 'Maskownica karnisza nad oknem E (1.04)'}
+  K-O4S: {pom: '1.07', rect: [13660, -17306, 17620, -17156], z: [2650, 2800], led: SM4, naped: N4, opis: 'Maskownica karnisza z napędem N4 i zasłoną zaciemniającą (1.07)'}
+
+# Posadzki wg pomieszczeń parteru (spójne z D10, E3 i P4)
+posadzki_pom:
+  '1.01': {kod: P1, mat: gres, opis: 'Gres rektyfikowany 120 × 60 mat R10'}
+  '1.02': {kod: P1, mat: gres, opis: 'Gres rektyfikowany 120 × 60 mat R10'}
+  '1.03': {kod: P1, mat: gres, opis: 'Gres rektyfikowany 120 × 60 mat R10'}
+  '1.04': {kod: P3, mat: panel, opis: 'Panele laminowane AC5/33 dąb'}
+  '1.05': {kod: P5, mat: plytka_laz, opis: 'Gres antypoślizgowy R10/B, spadek do odpływu liniowego'}
+  '1.06': {kod: P3, mat: panel, opis: 'Panele laminowane AC5/33 dąb'}
+  '1.07': {kod: P3, mat: panel, opis: 'Panele laminowane AC5/33 dąb'}
+  '1.08': {kod: P5, mat: plytka_laz, opis: 'Gres antypoślizgowy R10/B'}
+  '1.09': {kod: P2, mat: parkiet, opis: 'Deska warstwowa dąb 14 mm (granica P1/P2 y = -13200)'}
+  '1.10': {kod: P1, mat: gres, opis: 'Gres rektyfikowany 120 × 60 mat R10'}
+  '1.11': {kod: P1, mat: gres, opis: 'Gres rektyfikowany 120 × 60 mat R10'}
+  '1.12': {kod: P1, mat: gres, opis: 'Gres rektyfikowany 120 × 60 mat R10'}
+  '1.13': {kod: P1, mat: gres, opis: 'Gres rektyfikowany 120 × 60 mat R10'}
+  '1.14': {kod: P4, mat: gres_tech, opis: 'Gres techniczny 60 × 60'}
+  '1.15': {kod: P4, mat: gres_tech, opis: 'Gres techniczny mrozoodporny 60 × 60'}
+
+# Skorygowane osie nawiewników i wywiewników rekuperacji na parterze (E4B / P4 / D01 vs PW IS)
+wentylacja:
+  N-1.04: [15600, -5810]     # korekta E4B/D01 z (15600, -5600) — oś między G1a i G1b
+  N-1.07: [14860, -15280]    # korekta E4B/D01 z (15600, -15000) — między SM1c i SM1d, nie nad łóżkiem
+  N-1.09: [12300, -15060]    # korekta E4B/P4 z (10200, -15500) — oś TV między S2a i S2b
+  N-1.10: [7950, -10070]     # korekta E4B/P4 z (8300, -11300) — między J4a i J4b
+  W-1.13: [4400, -7250]      # korekta P4 z (4500, -7600) — nad AirFryerem
+
+# Przybory sanitarne parteru (PW IS + korekty P4/E5/PT01)
+sanitarne:
+  Z1:    {pom: '1.11', opis: 'Zlewozmywak BLANCO ETAGON 700-U + filtr Aquaphor Morion', xy: [2635, -10970], h: 500, dn: 50, zw: true, cw: true, zrodlo: 'P4 F / E5 (oś okna O1)'}
+  ZM1:   {pom: '1.11', opis: 'Zmywarka 60 zintegrowana (podłączenie w szafce zlewowej)', xy: [2635, -10270], h: 500, dn: 50, zw: true, cw: false, zrodlo: 'P4 F / E5'}
+  RB1:   {pom: '1.10', opis: 'Stacja robota sprzątającego (ZW 16×2 + odpływ DN50 pod posadzką)', xy: [6940, -8574], h: 350, dn: 50, zw: true, cw: false, zrodlo: 'P4 F — ZGODA Z-4'}
+  PR1:   {pom: '1.03', opis: 'Pralka (przesunięta 20 cm na S od pionu KS1)', xy: [11680, -5420], h: 900, dn: 50, zw: true, cw: false, zrodlo: 'PW IS + PT01'}
+  ZG1:   {pom: '1.03', opis: 'Zlew gospodarczy w pralni', xy: [13620, -5550], h: 500, dn: 50, zw: true, cw: true, zrodlo: 'PW IS + PT01'}
+  WP1:   {pom: '1.03', opis: 'Wpust podłogowy Ø50 z syfonem suchym', xy: [12900, -7700], h: 0, dn: 50, zw: false, cw: false, zrodlo: 'PW IS'}
+  U1A:   {pom: '1.05', opis: 'Umywalka zintegrowana zach. (blat Corian 180)', xy: [16170, -7640], h: 550, dn: 40, zw: true, cw: true, zrodlo: 'E5-05 (WS-E5-36)'}
+  U1B:   {pom: '1.05', opis: 'Umywalka zintegrowana wsch. (blat Corian 180)', xy: [17070, -7640], h: 550, dn: 40, zw: true, cw: true, zrodlo: 'E5-05 (WS-E5-36)'}
+  WC1:   {pom: '1.05', opis: 'Miska WC podwieszana na stelażu z AAV', xy: [17500, -9535], h: 1000, dn: 110, zw: true, cw: false, zrodlo: 'PW IS + E5-05'}
+  BD1:   {pom: '1.05', opis: 'Bidetta podtynkowa przy WC1 (ZW + CW)', xy: [17600, -9820], h: 650, dn: 0, zw: true, cw: true, zrodlo: 'E5-05 (WS-E5-37)'}
+  N1:    {pom: '1.05', opis: 'Kabina 100×100 drzwi uchylne, odpływ liniowy, deszczownica 30', xy: [17400, -10480], h: 1000, dn: 50, zw: true, cw: true, zrodlo: 'E5-05 (decyzja K3)'}
+  WC2:   {pom: '1.08', opis: 'Miska WC podwieszana na stelażu z AAV', xy: [11780, -10550], h: 1000, dn: 110, zw: true, cw: false, zrodlo: 'PW IS + E5-06'}
+  U2:    {pom: '1.08', opis: 'Umywalka podblatowa 50×35 w osi blatu 86', xy: [13010, -11620], h: 550, dn: 40, zw: true, cw: true, zrodlo: 'E5-06 (WS-E5-38)'}
+  WP2:   {pom: '1.14', opis: 'Wpust podłogowy Ø50 suchy syfon (PC, zmiękczacz)', xy: [2000, -8600], h: 0, dn: 50, zw: false, cw: false, zrodlo: 'PW IS'}
+  ZS1:   {pom: '1.14', opis: 'Zawór czerpalny serwisowy + napełnianie CO', xy: [2400, -8700], h: 500, dn: 0, zw: true, cw: false, zrodlo: 'PW IS'}
+  ZG2:   {pom: '1.15', opis: 'Zlew gospodarczy w garażu z CWU', xy: [420, -5600], h: 500, dn: 50, zw: true, cw: true, zrodlo: 'PW IS (D7)'}
+
+# Pętle ogrzewania podłogowego i ściennego parteru (19 pętli: CO01 w 1.14 + CO02 w 1.03)
+ogrzewanie:
+  CO01.01: {rozdz: CO01, pom: '1.10', typ: podlogowe, rozstaw: 150, pow_m2: 10.62, dl_m: 90.5, q_w: 295, chlodz: true, ts: TS09, listwa: LS01.Z2, uwagi: 'Z-10: pominąć pod zabudową ZS'}
+  CO01.02: {rozdz: CO01, pom: '1.10', typ: podlogowe, rozstaw: 150, pow_m2: 10.62, dl_m: 85.4, q_w: 295, chlodz: true, ts: TS09, listwa: LS01.Z2, uwagi: 'Strefa stołu i przejścia'}
+  CO01.03: {rozdz: CO01, pom: '1.11', typ: podlogowe, rozstaw: 150, pow_m2: 10.12, dl_m: 74.6, q_w: 464, chlodz: true, ts: TS10, listwa: LS01.Z3, uwagi: 'Z-10: bez pętli pod KA, KB i KC'}
+  CO01.04: {rozdz: CO01, pom: '1.15', typ: podlogowe, rozstaw: 200, pow_m2: 15.19, dl_m: 84.8, q_w: 653, chlodz: false, ts: TS17, listwa: LS01.Z4, uwagi: 'Garaż 8–12 °C (D8); P-151 propozycja TS17'}
+  CO01.05: {rozdz: CO01, pom: '1.15', typ: podlogowe, rozstaw: 200, pow_m2: 15.19, dl_m: 79.6, q_w: 653, chlodz: false, ts: TS17, listwa: LS01.Z4, uwagi: 'Garaż 8–12 °C (D8)'}
+  CO01.06: {rozdz: CO01, pom: '1.15', typ: podlogowe, rozstaw: 200, pow_m2: 15.19, dl_m: 79.2, q_w: 653, chlodz: false, ts: TS17, listwa: LS01.Z4, uwagi: 'Garaż 8–12 °C (D8)'}
+  CO02.01: {rozdz: CO02, pom: '1.01/1.12', typ: podlogowe, rozstaw: 200, pow_m2: 11.94, dl_m: 66.5, q_w: 341, chlodz: true, ts: TS01, listwa: LS02.Z5, uwagi: 'Bez pętli pod szafami E10–E12'}
+  CO02.02: {rozdz: CO02, pom: '1.03', typ: podlogowe, rozstaw: 150, pow_m2: 4.32, dl_m: 30.8, q_w: 137, chlodz: false, ts: TS03, listwa: LS02.Z6, uwagi: 'CO02 na ścianie wsch. (rozwiązuje R-09)'}
+  CO02.03: {rozdz: CO02, pom: '1.04', typ: podlogowe, rozstaw: 100, pow_m2: 5.81, dl_m: 65.2, q_w: 279, chlodz: true, ts: TS04, listwa: LS02.Z1, uwagi: 'Gabinet — pętla N'}
+  CO02.04: {rozdz: CO02, pom: '1.04', typ: podlogowe, rozstaw: 100, pow_m2: 5.81, dl_m: 61.2, q_w: 279, chlodz: true, ts: TS04, listwa: LS02.Z1, uwagi: 'Gabinet — pętla S'}
+  CO02.05: {rozdz: CO02, pom: '1.05', typ: podlogowe, rozstaw: 100, pow_m2: 4.98, dl_m: 58.8, q_w: 256, chlodz: false, ts: TS05, listwa: LS02.Z2, uwagi: 'Łazienka rodziców — podłoga + spadek kabiny'}
+  CO02.06: {rozdz: CO02, pom: '1.05', typ: scienne, rozstaw: 100, pow_m2: 3.79, dl_m: 46.9, q_w: 229, chlodz: false, ts: TS05, listwa: LS02.Z2, uwagi: 'Ogrzewanie ścienne — skoordynować z wieszakami L05 i wnęką kabiny'}
+  CO02.07: {rozdz: CO02, pom: '1.06', typ: podlogowe, rozstaw: 200, pow_m2: 3.80, dl_m: 35.7, q_w: 140, chlodz: false, ts: TS06, listwa: LS02.Z3, uwagi: 'Bez pętli pod szafami G01/G02'}
+  CO02.08: {rozdz: CO02, pom: '1.07', typ: podlogowe, rozstaw: 150, pow_m2: 9.71, dl_m: 84.7, q_w: 289, chlodz: true, ts: TS06, listwa: LS02.Z3, uwagi: 'Sypialnia — pętla W/N (bez pętli pod B01)'}
+  CO02.09: {rozdz: CO02, pom: '1.07', typ: podlogowe, rozstaw: 150, pow_m2: 9.71, dl_m: 74.7, q_w: 289, chlodz: true, ts: TS06, listwa: LS02.Z3, uwagi: 'Sypialnia — pętla E/S'}
+  CO02.10: {rozdz: CO02, pom: '1.08', typ: podlogowe, rozstaw: 100, pow_m2: 1.68, dl_m: 26.6, q_w: 87, chlodz: false, ts: TS07, listwa: LS02.Z4, uwagi: 'WC gościnne — podłoga'}
+  CO02.11: {rozdz: CO02, pom: '1.08', typ: scienne, rozstaw: 100, pow_m2: 2.63, dl_m: 36.1, q_w: 159, chlodz: false, ts: TS07, listwa: LS02.Z4, uwagi: 'Ogrzewanie ścienne — sprawdzić kolizję z GN91'}
+  CO02.12: {rozdz: CO02, pom: '1.09', typ: podlogowe, rozstaw: 150, pow_m2: 9.24, dl_m: 82.1, q_w: 358, chlodz: true, ts: TS08, listwa: LS02.Z7, uwagi: 'P-152: przełączyć C074 z LS01 na LS02.Z7'}
+  CO02.13: {rozdz: CO02, pom: '1.09', typ: podlogowe, rozstaw: 150, pow_m2: 9.24, dl_m: 77.1, q_w: 358, chlodz: true, ts: TS08, listwa: LS02.Z7, uwagi: 'Salon — pod deską P2 (R ≤ 0,15 m²K/W)'}
+
+# Otwarte uzgodnienia i decyzje koordynacyjne parteru (poza P4 Z-1..Z-11)
+uzgodnienia_pt:
+  - {id: PT-01, pom: '1.03', branza: IS/WE, sprawa: 'Rozdzielacz CO02 i listwa LS02 na ścianie wsch. (13590, -6750) wg PW IS', opis: 'Rozwiązuje kolizję z szafą gospodarczą R03 na ścianie zach. (R-09 / P-159); wymaga korekty trasy kabla C298 i C430 z RPral.', status: 'rekomendowane — uzgodnić IS/WE'}
+  - {id: PT-02, pom: '1.03/2.03', branza: WK/IS, sprawa: 'Otwór zrzutu prania Ø300 w stropie (11920, -5850) między 2.03 a 1.03', opis: 'Oś zrzutu trafia w kosz R02 w pralni; wymaga zgody konstruktora (WK-01) oraz koordynacji z odpływem N2 i pętlami CO03 na poddaszu (P-105).', status: 'wstrzymane — zgoda WK/IS'}
+  - {id: PT-03, pom: '1.05/1.06', branza: AW/IS, sprawa: 'Brak drzwi 1.06↔1.05 oraz korekta przyborów PW IS w 1.05 i 1.08', opis: 'Pełna ściana SW14 pozwala na 4,0 mb szaf w garderobie 1.06 (G01+G02) i kabinę 100×100 w 1.05. W PW IS ująć: 2 umywalki U1A/U1B (WS-E5-36), bidettę BD1 (WS-E5-37), kabinę uchylną N1 (K3) i przesunięcie U2 na x=13010 (WS-E5-38).', status: 'do akceptacji inwestora i IS'}
+  - {id: PT-04, pom: '1.01', branza: AW/WE, sprawa: 'Manipulator alarmu MAN01 po rezygnacji z szafy w 1.01 + grubość SW09', opis: 'MAN01 przenieść na ścianę zach. przedsionka 1.01 przy drzwiach garażowych lub do wnętrza szafy E12 w śluzie 1.12. Grubość ściany SW09 (PB 24 cm vs W01 12 cm, R-14/R-B02) wyjaśnić z konstruktorem.', status: 'do decyzji inwestora i WK'}
+  - {id: PT-05, pom: '1.04', branza: WE/AW, sprawa: 'Oprawa biurkowa G4 (IO1.DO08 / KL3.k1 długo) i karnisz elektryczny N10', opis: 'G4 zapewnia UGR < 16 nad biurkiem Rafała. Decyzja inwestora czy przywrócić napęd karnisza N10 (usunięty w rev2, ujęty w E4B). Potwierdzić wymiary istniejącego biurka.', status: 'do decyzji inwestora i WE'}
+  - {id: PT-06, pom: '1.05/1.08', branza: WE/IS, sprawa: 'Strefy mokre PN-HD 60364-7-701 dla GN90/GN91, ogrzewanie ścienne i mata WC3', opis: 'GN90 (1.05) i GN91 (1.08) wymagają weryfikacji stref mokrych oraz przebiegu pętli ściennych CO02.06 i CO02.11. Mata lustra WC3 (1.08) nie ma przydziału w rev2 — rozstrzygnąć.', status: 'blokada WE/IS przed montażem'}
+  - {id: PT-07, pom: '1.09/1.15', branza: IS/WE, sprawa: 'Przypisanie termostatów TS08 (salon) i TS17 (garaż)', opis: 'P-152: przełożyć kabel C074 termostatu TS08 z LS01 (1.14) na LS02.Z7 (1.03), gdzie leżą pętle CO02.12–13. P-151: dodać termostat TS17 (7600, -4950) na LS01.Z4 dla 3 pętli garażu CO01.04–06.', status: 'propozycja do rev3'}
+  - {id: PT-08, pom: '1.03/1.14/1.15', branza: WE/OSD, sprawa: 'Bilans mocy przy 22 kW (32 A), rezerwy modułów PWM/DIM < 30% oraz E15.1/E15.2', opis: 'Skrajne obciążenia fazowe L2/L3 w D01 przekraczają 32 A (do 42,9 A); wymagany pełny bilans faz i weryfikacja zrzutów K-ZN1..3 przez projektanta elektryka. Rezerwa < 30% na RPral/PWM2 (12,5%), R-AUT/PWM1 (12,5%), R-AUT/DIM1 (0%). Lokalizacja szaf E15.1 w 1.14/1.15 wymaga formalnej akceptacji.', status: 'blokada projektanta elektrycznego'}
+  - {id: PT-09, pom: '1.10/1.11/1.13', branza: AW/WK/IS/WE, sprawa: 'Rejestr zgód P4 (Z-1…Z-11) — w tym krytyczne Z-3 (pion S1) i Z-1 (otwór D4)', opis: 'Bez Z-3 drzwi spiżarni kolidują z pionem S1. Bez Z-1 światło przejścia D4 wynosi 699 mm (< 750 mm z zakupami). Z-4 (robot), Z-5 (O11 EI30), Z-7 (okap), Z-8 (T-0.2), Z-9 (okno O1), Z-10 (CO), Z-11 (rev3) wymagają podpisów branżowych.', status: 'otwarte — patrz rejestr_zgod.yaml'}
+  - {id: PT-10, pom: '1.09', branza: AW/WE, sprawa: 'Szafka RTV (LZ-S) i stolik kawowy w salonie 1.09', opis: 'Zapewnić wentylację amplitunera Denon DRA-900H i rewizję zasilacza/repeatera LZ-S w szafce S-RTV (gł. 45 cm, P-03). Przewód S4 zmienić na 3-żyłowy CCT (P-149). Odstęp stolika od szezlonga 20 cm (P-11) potwierdzić przed zakupem sofy.', status: 'do potwierdzenia przy zakupie'}
+
+zrodla:
+  okladzina: 'E3 Ś5 • płyta dąb F2 (jak Woodec Turner Oak)'
+  lustro_para: 'E5-10 poz. 94 • 2× 36 × 170 cm z pionowymi LED K2'
+  konsola: 'E5-10 poz. 95 • stolarz indywidualny F2'
+  pufa: 'E5-10 poz. 96 • Ø 44 × 45 cm, tkanina T2'
+  szafa_u: 'E5-11 poz. 100–102 • stolarz indywidualny F1 + prowadnice Blum Z1'
+  pralka_susz: 'E2 D / PW IS PR1 • słupek 60 × 60 × 175 cm (model do wyboru)'
+  zrzut_kosz: 'E2 D / WK-01 • szafka 60 × 60 × 90 pod zrzut Ø300'
+  szafa_gosp: 'E2 D • stolarz indywidualny F1'
+  zlew_gosp: 'E2 D / PW IS ZG1 • blat B1 + zlew gospodarczy'
+  biurko: 'E2 D / Q12 • istniejące biurko Rafała (wymiary do potwierdzenia)'
+  fotel_biur: 'E2 D • ergonomiczny fotel biurowy'
+  sofa_gosc: 'E2 D / Q3 • sofa rozkładana 200 × 85 cm'
+  szafa_pok: 'E2 D • zabudowa 100 × 55 × 240 cm + LED G2'
+  regal_gab: 'E2 D • regał 115 × 34 × 220 cm'
+  umyw_podw: 'E5-05 poz. 51–53 • Corian + 2 umywalki + Hansgrohe Talis E + szafka lustrzana 2×90'
+  kabina: 'E5-05 poz. 56 • Radaway 100 × 100 drzwi uchylne + odpływ liniowy'
+  stelaz_laz: 'E5-05 poz. 55 • Geberit/Tece GK+płytki + szafka nad stelażem'
+  wc: 'E5-05/06 • miska WC podwieszana'
+  szafa_gard: 'E2 / E4B • stolarz indywidualny, LED Ga1/Ga2'
+  szafa_syp: 'E2 D • szafa w przejściu 3,42 mb + LED SM5'
+  lozko_180: 'Mail sypialnia [M] • istniejące Tapirobek 180 × 200 (tkanina Fargotex Zoya 40266)'
+  szafka_noc: 'E2 D • stolarz indywidualny F2'
+  komoda_rtv: 'E5-09 poz. 91 • komoda 160 × 40 × 75 cm F1'
+  sciana_tv75: 'E5-09 poz. 90, 92 • płyta Ś8 F2 + LED SM7 + TV 75″ bez wnęki'
+  stelaz_wc: 'E5-06 poz. 63 • stelaż WC GK+płytki + szafka'
+  umyw_wc: 'E5-06 poz. 61–62 • szafka 86 F2 + blat B1 + umywalka 50×35 + lustro LED WC3'
+  auto: 'Gabaryt kontrolny auta osobowego segmentu D/SUV 4,70 × 2,10 m (z lusterkami)'

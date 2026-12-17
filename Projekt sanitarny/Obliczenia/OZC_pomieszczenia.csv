@@ -1,0 +1,23 @@
+﻿Pom.;Nazwa;ti [°C];A [m²];V [m³];Φ_T [W];Φ_V [W];Φ_HL [W];q [W/m²];Nawiew [m³/h];Wywiew [m³/h];Posadzka
+1.01;Wiatrołap;20;9,68;27,1;296;23;319;32,9;0;20;gres
+1.02;Komunikacja;20;7,01;19,6;17;0;17;2,5;0;0;gres
+1.03;Pralnia;20;6,76;18,9;120;16;137;20,2;0;50;gres
+1.04;Gabinet / pokój gościnny;20;13,60;38,1;380;178;558;41,0;60;0;panele
+1.05;Łazienka z prysznicem;24;6,93;19,4;385;100;484;69,9;0;60;gres
+1.06;Garderoba główna;20;4,67;13,1;129;11;140;30,0;0;20;panele
+1.07;Sypialnia główna;20;21,66;60,6;397;180;578;26,7;60;0;panele
+1.08;WC gościnne;24;2,93;8,2;191;54;245;83,5;0;40;gres
+1.09;Salon;20;20,31;56,9;474;242;716;35,2;90;0;deska
+1.10;Jadalnia i komunikacja;20;23,54;65,9;341;249;590;25,1;90;0;gres
+1.11;Kuchnia;20;16,70;46,8;404;60;464;27,8;0;110;gres
+1.12;Śluza / garderoba garażowa;20;5,35;15,0;22;0;22;4,2;0;20;gres
+1.13;Spiżarnia;20;4,73;13,2;28;0;28;5,9;0;20;gres
+1.14;Pomieszczenie techniczne;20;7,61;21,3;209;0;209;27,4;0;30;gres
+1.15;Garaż dwustanowiskowy;12;48,38;135,5;1176;783;1959;40,5;0;0;gres
+2.01;Hol i schody;20;20,03;49,1;278;42;320;16,0;0;0;gres
+2.02;Pokój córki;20;18,23;44,7;383;143;526;28,9;40;0;panele
+2.03;Łazienka / sauna;24;15,42;37,8;472;144;616;40,0;0;80;gres
+2.04;Pokój starszego syna;20;19,69;48,2;379;148;526;26,7;40;0;panele
+2.05;Pokój młodszego syna;20;16,04;39,3;290;119;410;25,5;40;0;panele
+2.06;Siłownia / rekreacja;20;35,66;87,4;700;203;903;25,3;60;0;panele
+2.07;Magazynek / serwis (rekuperator);20;13,62;33,4;205;0;205;15,0;0;30;gres

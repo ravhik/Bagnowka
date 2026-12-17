@@ -1,0 +1,53 @@
+{
+ "id": "MEB-STOL-200",
+ "nazwa": "Stół dębowy 200 × 100 rozkładany do 340",
+ "kat": "meble",
+ "producent": "—",
+ "model": "nie wybrany",
+ "wym": [
+  2000,
+  1000,
+  750
+ ],
+ "wer": "projekt",
+ "zrodlo": [
+  "E2 Z22 (decyzja inwestora 2026-12-10)"
+ ],
+ "ifc": [
+  "IfcFurniture",
+  "TABLE"
+ ],
+ "mont": "wolny",
+ "uzyt": [
+  [
+   -1000,
+   -1300,
+   0,
+   1000,
+   1300,
+   2000
+  ]
+ ],
+ "serw": [
+  [
+   -1000,
+   -800,
+   0,
+   1000,
+   -500,
+   750
+  ]
+ ],
+ "uwagi": "Rozłożenie o 140 cm w kierunku +x. Na krzesło 60 cm szerokości blatu: 6 osób, po rozłożeniu 10–12.",
+ "gabaryt_bryly": [
+  2000.0,
+  1000.0,
+  750.0
+ ],
+ "trojkaty": 1256,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

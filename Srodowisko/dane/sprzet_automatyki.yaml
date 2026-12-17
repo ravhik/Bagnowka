@@ -1,0 +1,20 @@
+# Sprzęt automatyki — mapa zacisków z oficjalnych konfiguracji producenta (github.com/boneIO-eu/esphome, commit 03351d5d, 2026-12-12). Nie zmieniać ręcznie.
+# Sprzedawane w grudniu 2026: ESP 32x10A, Cover, Cover Mix, 8x10A gen2, Dimmer LED gen2, Input24 gen2. ESP 24x16A (typ modułu M-IO w rev2) wycofany ze sprzedaży (commit 88825c1b, 2026-10-29; brak w sklepie) — P-19.
+M-IO:
+  nazwa: boneIO ESP 32x10A, płytka v0.7
+  moduly_din: 12            # 24x16A z rev2: 15 — miejsca w R-AUT wystarczy
+  wejscia_na_plytce: 35     # konfiguracja producenta udostępnia IN_01…IN_32
+  konfiguracja: boneio-32x10_switches_v0_7.yaml
+  wyjscia: 32
+  prad_A: 10
+  wejscia: {1: [pcf_inputs_1to14, 0], 2: [pcf_inputs_1to14, 1], 3: [pcf_inputs_1to14, 2], 4: [pcf_inputs_1to14, 3], 5: [pcf_inputs_1to14, 4], 6: [pcf_inputs_1to14, 5], 7: [pcf_inputs_1to14, 6], 8: [pcf_inputs_1to14, 8], 9: [pcf_inputs_1to14, 9], 10: [pcf_inputs_1to14, 10], 11: [pcf_inputs_1to14, 11], 12: [pcf_inputs_1to14, 12], 13: [pcf_inputs_1to14, 13], 14: [pcf_inputs_1to14, 14], 15: [pcf_inputs_15to28, 6], 16: [pcf_inputs_15to28, 5], 17: [pcf_inputs_15to28, 4], 18: [pcf_inputs_15to28, 3], 19: [pcf_inputs_15to28, 2], 20: [pcf_inputs_15to28, 1], 21: [pcf_inputs_15to28, 0], 22: [pcf_inputs_15to28, 8], 23: [pcf_inputs_15to28, 9], 24: [pcf_inputs_15to28, 10], 25: [pcf_inputs_15to28, 11], 26: [pcf_inputs_15to28, 12], 27: [pcf_inputs_15to28, 13], 28: [pcf_inputs_15to28, 14], 29: [pcf_inputs_28to35_menu, 0], 30: [pcf_inputs_28to35_menu, 1], 31: [pcf_inputs_28to35_menu, 2], 32: [pcf_inputs_28to35_menu, 3]}
+M-PWM:
+  nazwa: boneIO ESP Dimmer LED gen2 8ch, płytka v0.1
+  moduly_din: 7
+  prad_A_na_strone: 10      # kanały CH1–4 i CH5–8 po 10 A łącznie
+  konfiguracja: boneio-dimmer_gen2_8ch-v0_1.yaml
+  kanaly: {1: GPIO18, 2: GPIO17, 3: GPIO16, 4: GPIO15, 5: GPIO7, 6: GPIO6, 7: GPIO5, 8: GPIO4}
+  wejscia: {1: [pcf_inputs, 0], 2: [pcf_inputs, 1], 3: [pcf_inputs, 2], 4: [pcf_inputs, 3], 5: [pcf_inputs, 4], 6: [pcf_inputs, 5], 7: [pcf_inputs, 6], 8: [pcf_inputs, 7]}
+M-DIM: {nazwa: Shelly Pro Dimmer 2PM, kanaly: 2, uwaga: "SW1/SW2 w trybie przycisku: krótko = zał./wył., przytrzymanie = ściemnianie"}
+paczki: {repo: "https://github.com/boneIO-eu/esphome", ref: packages-v2.1.0}
+esphome: 2026.11.3

@@ -1,0 +1,63 @@
+{
+ "id": "OSW-NAT-56",
+ "nazwa": "Oprawa natynkowa liniowa 56 cm",
+ "kat": "oswietlenie",
+ "producent": "—",
+ "model": "nie wybrany",
+ "wym": [
+  560,
+  80,
+  60
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "E4B Sp1"
+ ],
+ "ifc": [
+  "IfcLightFixture",
+  "USERDEFINED"
+ ],
+ "mont": "sufit",
+ "uzyt": [
+  [
+   -280,
+   -300,
+   -600,
+   280,
+   300,
+   -60
+  ]
+ ],
+ "serw": [
+  [
+   -280,
+   -200,
+   -300,
+   280,
+   200,
+   0
+  ]
+ ],
+ "foto": {
+  "lm": 1600,
+  "kat": 120,
+  "cct": 4000,
+  "cri": 80
+ },
+ "przyl": [
+  {
+   "typ": "230V"
+  }
+ ],
+ "gabaryt_bryly": [
+  560.0,
+  80.0,
+  60.0
+ ],
+ "trojkaty": 1176,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

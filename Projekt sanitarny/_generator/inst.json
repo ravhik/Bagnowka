@@ -1,0 +1,653 @@
+{
+ "water": [
+  {
+   "odcinek": "kuchnia 1.11",
+   "sqn_zw": 0.22,
+   "sqn_cw": 0.07,
+   "q_zw": 0.21,
+   "q_cw": 0.07,
+   "dn_zw": "20×2",
+   "v_zw": 1.02,
+   "dn_cw": "16×2",
+   "v_cw": 0.62
+  },
+  {
+   "odcinek": "pion S1 → 2.03",
+   "sqn_zw": 0.5,
+   "sqn_cw": 0.37,
+   "q_zw": 0.36,
+   "q_cw": 0.3,
+   "dn_zw": "25×2.5",
+   "v_zw": 1.14,
+   "dn_cw": "20×2",
+   "v_cw": 1.47
+  },
+  {
+   "odcinek": "gałąź wsch. (1.03, 1.05, 1.08)",
+   "sqn_zw": 0.87,
+   "sqn_cw": 0.36,
+   "q_zw": 0.5,
+   "q_cw": 0.29,
+   "dn_zw": "32×3",
+   "v_zw": 0.94,
+   "dn_cw": "20×2",
+   "v_cw": 1.45
+  },
+  {
+   "odcinek": "garaż 1.15",
+   "sqn_zw": 0.07,
+   "sqn_cw": 0.07,
+   "q_zw": 0.07,
+   "q_cw": 0.07,
+   "dn_zw": "16×2",
+   "v_zw": 0.62,
+   "dn_cw": "16×2",
+   "v_cw": 0.62
+  },
+  {
+   "odcinek": "maszynownia 1.14",
+   "sqn_zw": 0.15,
+   "sqn_cw": 0.0,
+   "q_zw": 0.15,
+   "q_cw": 0.0,
+   "dn_zw": "16×2",
+   "v_zw": 1.33,
+   "dn_cw": "—",
+   "v_cw": 0.0
+  },
+  {
+   "odcinek": "przyłącze / zestaw wodomierzowy (ZW + zasilanie podgrzewacza)",
+   "sqn_zw": 2.68,
+   "sqn_cw": 0.0,
+   "q_zw": 0.92,
+   "q_cw": 0.0,
+   "dn_zw": "40×3.5",
+   "v_zw": 1.08,
+   "dn_cw": "—",
+   "v_cw": 0.0
+  },
+  {
+   "odcinek": "CWU z podgrzewacza (magistrala)",
+   "sqn_zw": 0.0,
+   "sqn_cw": 0.87,
+   "q_zw": 0.0,
+   "q_cw": 0.5,
+   "dn_zw": "—",
+   "v_zw": 0.0,
+   "dn_cw": "32×3",
+   "v_cw": 0.94
+  }
+ ],
+ "water_sum": {
+  "sqn": 2.68,
+  "q": 0.92,
+  "q_cwu": 0.5,
+  "p_req": {
+   "geod": 0.51,
+   "straty_rur": 0.35,
+   "wodomierz": 0.25,
+   "filtr": 0.15,
+   "zmiekczacz": 0.6,
+   "zawor_EA": 0.25,
+   "wyplyw": 1.0,
+   "suma": 3.11
+  }
+ },
+ "circ": [
+  {
+   "galaz": "CYR-E gałąź wsch. 1.03/1.05/1.08",
+   "L": 19.0,
+   "Q": 266,
+   "m": 45.7,
+   "dn": "16×2",
+   "zawor": "termostatyczny zawór cyrkulacji 55 °C (np. Danfoss MTCV)"
+  },
+  {
+   "galaz": "CYR-S1 pion S1 → 2.03",
+   "L": 17.0,
+   "Q": 238,
+   "m": 40.9,
+   "dn": "16×2",
+   "zawor": "termostatyczny zawór cyrkulacji 55 °C (np. Danfoss MTCV)"
+  }
+ ],
+ "sewer": {
+  "sdu": 15.1,
+  "q": 2.0,
+  "ks1_sdu": 6.3,
+  "ks1_q": 2.0,
+  "dn_inside": "Ø110 (DN100), i ≥ 2 %",
+  "dn_outside": "Ø160 PVC-U SN8 (lite), i = 1,5 %",
+  "daily": 0.75,
+  "tank": 10.0,
+  "days": 12.0
+ },
+ "vent": [
+  {
+   "pom": "1.04",
+   "rodzaj": "nawiew",
+   "q": 60,
+   "rury": 2,
+   "typ": "płaska 51 × 132 w warstwie stropu",
+   "xy": [
+    15600.0,
+    -5600.0
+   ]
+  },
+  {
+   "pom": "1.07",
+   "rodzaj": "nawiew",
+   "q": 60,
+   "rury": 2,
+   "typ": "płaska 51 × 132 w warstwie stropu",
+   "xy": [
+    15600.0,
+    -15000.0
+   ]
+  },
+  {
+   "pom": "1.09",
+   "rodzaj": "nawiew",
+   "q": 90,
+   "rury": 3,
+   "typ": "płaska 51 × 132 w warstwie stropu",
+   "xy": [
+    10200.0,
+    -15500.0
+   ]
+  },
+  {
+   "pom": "1.10",
+   "rodzaj": "nawiew",
+   "q": 90,
+   "rury": 3,
+   "typ": "płaska 51 × 132 w warstwie stropu",
+   "xy": [
+    8300.0,
+    -11300.0
+   ]
+  },
+  {
+   "pom": "1.01",
+   "rodzaj": "wywiew",
+   "q": 20,
+   "rury": 1,
+   "typ": "płaska 51 × 132 w warstwie stropu",
+   "xy": [
+    10600.0,
+    -7400.0
+   ]
+  },
+  {
+   "pom": "1.03",
+   "rodzaj": "wywiew",
+   "q": 50,
+   "rury": 2,
+   "typ": "płaska 51 × 132 w warstwie stropu",
+   "xy": [
+    13000.0,
+    -7600.0
+   ]
+  },
+  {
+   "pom": "1.05",
+   "rodzaj": "wywiew",
+   "q": 60,
+   "rury": 2,
+   "typ": "płaska 51 × 132 w warstwie stropu",
+   "xy": [
+    16300.0,
+    -9200.0
+   ]
+  },
+  {
+   "pom": "1.06",
+   "rodzaj": "wywiew",
+   "q": 20,
+   "rury": 1,
+   "typ": "płaska 51 × 132 w warstwie stropu",
+   "xy": [
+    16600.0,
+    -12300.0
+   ]
+  },
+  {
+   "pom": "1.08",
+   "rodzaj": "wywiew",
+   "q": 40,
+   "rury": 2,
+   "typ": "płaska 51 × 132 w warstwie stropu",
+   "xy": [
+    12600.0,
+    -10700.0
+   ]
+  },
+  {
+   "pom": "1.11",
+   "rodzaj": "wywiew",
+   "q": 110,
+   "rury": 4,
+   "typ": "płaska 51 × 132 w warstwie stropu",
+   "xy": [
+    4200.0,
+    -10800.0
+   ]
+  },
+  {
+   "pom": "1.12",
+   "rodzaj": "wywiew",
+   "q": 20,
+   "rury": 1,
+   "typ": "płaska 51 × 132 w warstwie stropu",
+   "xy": [
+    8000.0,
+    -7300.0
+   ]
+  },
+  {
+   "pom": "1.13",
+   "rodzaj": "wywiew",
+   "q": 20,
+   "rury": 1,
+   "typ": "płaska 51 × 132 w warstwie stropu",
+   "xy": [
+    4500.0,
+    -7600.0
+   ]
+  },
+  {
+   "pom": "1.14",
+   "rodzaj": "wywiew",
+   "q": 30,
+   "rury": 1,
+   "typ": "płaska 51 × 132 w warstwie stropu",
+   "xy": [
+    3000.0,
+    -8000.0
+   ]
+  },
+  {
+   "pom": "2.02",
+   "rodzaj": "nawiew",
+   "q": 40,
+   "rury": 2,
+   "typ": "Ø90 okrągła w poddaszu",
+   "xy": [
+    5000.0,
+    -6200.0
+   ]
+  },
+  {
+   "pom": "2.04",
+   "rodzaj": "nawiew",
+   "q": 40,
+   "rury": 2,
+   "typ": "Ø90 okrągła w poddaszu",
+   "xy": [
+    14800.0,
+    -6400.0
+   ]
+  },
+  {
+   "pom": "2.05",
+   "rodzaj": "nawiew",
+   "q": 40,
+   "rury": 2,
+   "typ": "Ø90 okrągła w poddaszu",
+   "xy": [
+    15800.0,
+    -10400.0
+   ]
+  },
+  {
+   "pom": "2.06",
+   "rodzaj": "nawiew",
+   "q": 60,
+   "rury": 2,
+   "typ": "Ø90 okrągła w poddaszu",
+   "xy": [
+    12500.0,
+    -15200.0
+   ]
+  },
+  {
+   "pom": "2.03",
+   "rodzaj": "wywiew",
+   "q": 50,
+   "rury": 2,
+   "typ": "Ø90 okrągła w poddaszu",
+   "xy": [
+    10300.0,
+    -6400.0
+   ]
+  },
+  {
+   "pom": "2.03S",
+   "rodzaj": "wywiew",
+   "q": 30,
+   "rury": 1,
+   "typ": "Ø90 okrągła w poddaszu",
+   "xy": [
+    8700.0,
+    -7300.0
+   ]
+  },
+  {
+   "pom": "2.07",
+   "rodzaj": "wywiew",
+   "q": 30,
+   "rury": 1,
+   "typ": "Ø90 okrągła w poddaszu",
+   "xy": [
+    6000.0,
+    -12300.0
+   ]
+  }
+ ],
+ "vent_sum": {
+  "su": 480,
+  "ex": 480,
+  "n_su": 18,
+  "n_ex": 19
+ },
+ "fix": [
+  {
+   "id": "Z1",
+   "room": "1.11",
+   "opis": "zlewozmywak + filtr RO",
+   "xy": [
+    2900.0,
+    -11200.0
+   ],
+   "zw": 1,
+   "cw": 1,
+   "qzw": 0.07,
+   "qcw": 0.07,
+   "du": 0.8,
+   "dn": 50,
+   "h": 50
+  },
+  {
+   "id": "ZM1",
+   "room": "1.11",
+   "opis": "zmywarka",
+   "xy": [
+    2900.0,
+    -10550.0
+   ],
+   "zw": 1,
+   "cw": 0,
+   "qzw": 0.15,
+   "qcw": 0.0,
+   "du": 0.8,
+   "dn": 50,
+   "h": 50
+  },
+  {
+   "id": "PR1",
+   "room": "1.03",
+   "opis": "pralka (przesunięta o 0,2 m na płd. — pion KS1 w narożniku)",
+   "xy": [
+    11990.0,
+    -5350.0
+   ],
+   "zw": 1,
+   "cw": 0,
+   "qzw": 0.25,
+   "qcw": 0.0,
+   "du": 0.8,
+   "dn": 50,
+   "h": 90
+  },
+  {
+   "id": "ZG1",
+   "room": "1.03",
+   "opis": "zlew gospodarczy",
+   "xy": [
+    13420.0,
+    -5300.0
+   ],
+   "zw": 1,
+   "cw": 1,
+   "qzw": 0.07,
+   "qcw": 0.07,
+   "du": 0.8,
+   "dn": 50,
+   "h": 50
+  },
+  {
+   "id": "WP1",
+   "room": "1.03",
+   "opis": "wpust podłogowy Ø50 z syfonem suchym",
+   "xy": [
+    12900.0,
+    -7700.0
+   ],
+   "zw": 0,
+   "cw": 0,
+   "qzw": 0.0,
+   "qcw": 0.0,
+   "du": 0.8,
+   "dn": 50,
+   "h": 0
+  },
+  {
+   "id": "U1",
+   "room": "1.05",
+   "opis": "umywalka",
+   "xy": [
+    16700.0,
+    -7900.0
+   ],
+   "zw": 1,
+   "cw": 1,
+   "qzw": 0.07,
+   "qcw": 0.07,
+   "du": 0.5,
+   "dn": 40,
+   "h": 55
+  },
+  {
+   "id": "WC1",
+   "room": "1.05",
+   "opis": "miska WC podwieszana, stelaż z AAV",
+   "xy": [
+    17450.0,
+    -9470.0
+   ],
+   "zw": 1,
+   "cw": 0,
+   "qzw": 0.13,
+   "qcw": 0.0,
+   "du": 2.0,
+   "dn": 110,
+   "h": 100
+  },
+  {
+   "id": "N1",
+   "room": "1.05",
+   "opis": "natrysk walk-in, bateria podtynkowa, odpływ liniowy",
+   "xy": [
+    17300.0,
+    -10500.0
+   ],
+   "zw": 1,
+   "cw": 1,
+   "qzw": 0.15,
+   "qcw": 0.15,
+   "du": 0.6,
+   "dn": 50,
+   "h": 100
+  },
+  {
+   "id": "WC2",
+   "room": "1.08",
+   "opis": "miska WC podwieszana, stelaż z AAV",
+   "xy": [
+    11850.0,
+    -10520.0
+   ],
+   "zw": 1,
+   "cw": 0,
+   "qzw": 0.13,
+   "qcw": 0.0,
+   "du": 2.0,
+   "dn": 110,
+   "h": 100
+  },
+  {
+   "id": "U2",
+   "room": "1.08",
+   "opis": "umywalka",
+   "xy": [
+    12930.0,
+    -11500.0
+   ],
+   "zw": 1,
+   "cw": 1,
+   "qzw": 0.07,
+   "qcw": 0.07,
+   "du": 0.5,
+   "dn": 40,
+   "h": 55
+  },
+  {
+   "id": "ZG2",
+   "room": "1.15",
+   "opis": "zlew gospodarczy w garażu",
+   "xy": [
+    420.0,
+    -5600.0
+   ],
+   "zw": 1,
+   "cw": 1,
+   "qzw": 0.07,
+   "qcw": 0.07,
+   "du": 0.8,
+   "dn": 50,
+   "h": 50
+  },
+  {
+   "id": "WP2",
+   "room": "1.14",
+   "opis": "wpust podłogowy Ø50 z syfonem suchym (zawory bezp., zmiękczacz)",
+   "xy": [
+    2000.0,
+    -8600.0
+   ],
+   "zw": 0,
+   "cw": 0,
+   "qzw": 0.0,
+   "qcw": 0.0,
+   "du": 0.8,
+   "dn": 50,
+   "h": 0
+  },
+  {
+   "id": "ZS1",
+   "room": "1.14",
+   "opis": "zawór czerpalny serwisowy ze złączką + napełnianie instalacji",
+   "xy": [
+    2400.0,
+    -8700.0
+   ],
+   "zw": 1,
+   "cw": 0,
+   "qzw": 0.15,
+   "qcw": 0.0,
+   "du": 0.0,
+   "dn": 0,
+   "h": 50
+  },
+  {
+   "id": "U3",
+   "room": "2.03",
+   "opis": "umywalka",
+   "xy": [
+    8000.0,
+    -5950.0
+   ],
+   "zw": 1,
+   "cw": 1,
+   "qzw": 0.07,
+   "qcw": 0.07,
+   "du": 0.5,
+   "dn": 40,
+   "h": 55
+  },
+  {
+   "id": "WC3",
+   "room": "2.03",
+   "opis": "miska WC podwieszana, stelaż",
+   "xy": [
+    9610.0,
+    -4800.0
+   ],
+   "zw": 1,
+   "cw": 0,
+   "qzw": 0.13,
+   "qcw": 0.0,
+   "du": 2.0,
+   "dn": 110,
+   "h": 100
+  },
+  {
+   "id": "W1",
+   "room": "2.03",
+   "opis": "wanna",
+   "xy": [
+    11060.0,
+    -5000.0
+   ],
+   "zw": 1,
+   "cw": 1,
+   "qzw": 0.15,
+   "qcw": 0.15,
+   "du": 0.8,
+   "dn": 50,
+   "h": 60
+  },
+  {
+   "id": "N2",
+   "room": "2.03",
+   "opis": "natrysk walk-in, bateria podtynkowa, odpływ liniowy",
+   "xy": [
+    11650.0,
+    -8050.0
+   ],
+   "zw": 1,
+   "cw": 1,
+   "qzw": 0.15,
+   "qcw": 0.15,
+   "du": 0.6,
+   "dn": 50,
+   "h": 100
+  }
+ ],
+ "garden": [
+  {
+   "id": "ZO1",
+   "opis": "punkt poboru wody — słupek przy podjeździe (płn.)",
+   "xy": [
+    5200.0,
+    2600.0
+   ]
+  },
+  {
+   "id": "ZO2",
+   "opis": "punkt poboru wody — słupek przy tarasie (płd.)",
+   "xy": [
+    8200.0,
+    -19300.0
+   ]
+  },
+  {
+   "id": "ZO3",
+   "opis": "punkt poboru wody — słupek w ogrodzie zach.",
+   "xy": [
+    -3200.0,
+    -11500.0
+   ]
+  }
+ ]
+}

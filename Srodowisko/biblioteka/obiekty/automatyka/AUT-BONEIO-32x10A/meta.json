@@ -1,0 +1,71 @@
+{
+ "id": "AUT-BONEIO-32x10A",
+ "nazwa": "Sterownik boneIO ESP 32x10A, 12 modułów DIN",
+ "kat": "automatyka",
+ "producent": "boneIO",
+ "model": "ESP 32x10A (35 wej. / 32 wyj. 10 A, 24 V DC)",
+ "wym": [
+  216,
+  57,
+  123
+ ],
+ "wer": "producent",
+ "zrodlo": [
+  "https://store.boneio.eu/product/boneio-esp-32x10a/ (216 × 123 × 57 mm ze złączami, 12 DIN, 800 g)"
+ ],
+ "ifc": [
+  "IfcController",
+  "PROGRAMMABLE"
+ ],
+ "mont": "scienny",
+ "odst": {
+  "gora": 50,
+  "dol": 50
+ },
+ "uzyt": [
+  [
+   -108,
+   -157,
+   0,
+   108,
+   -57,
+   123
+  ]
+ ],
+ "serw": [
+  [
+   -108,
+   -600,
+   -50,
+   108,
+   0,
+   173
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "24 V DC"
+  },
+  {
+   "typ": "Cat.6"
+  },
+  {
+   "typ": "35 × DI"
+  },
+  {
+   "typ": "32 × DO 10 A"
+  }
+ ],
+ "uwagi": "Następca 24x16A w pilotażu (P-19). Wersję płytki sprawdzić na dostarczonym urządzeniu.",
+ "gabaryt_bryly": [
+  216.0,
+  57.8,
+  123.0
+ ],
+ "trojkaty": 1764,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

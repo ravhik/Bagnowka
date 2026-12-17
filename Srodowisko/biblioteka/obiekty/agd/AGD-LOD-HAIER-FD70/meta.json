@@ -1,0 +1,64 @@
+{
+ "id": "AGD-LOD-HAIER-FD70",
+ "nazwa": "Lodówka Haier FD 70 Series 5 (French door), wolnostojąca",
+ "kat": "agd",
+ "producent": "Haier",
+ "model": "HFR5719E… (FD 70 Series 5)",
+ "wym": [
+  700,
+  675,
+  1900
+ ],
+ "wer": "producent",
+ "zrodlo": [
+  "https://www.haier-europe.com/en_GB/multi-door-fridge-freezers/34005046/hfr5719ewmp-uk/ (W×D×H 700 × 675 × 1900)"
+ ],
+ "ifc": [
+  "IfcElectricAppliance",
+  "FRIDGE_FREEZER"
+ ],
+ "mont": "scienny",
+ "odst": {
+  "tyl": 20,
+  "bok": 10,
+  "gora": 50
+ },
+ "uzyt": [
+  [
+   -350,
+   -1575,
+   0,
+   350,
+   -675,
+   1900
+  ]
+ ],
+ "serw": [
+  [
+   -400,
+   -1575,
+   0,
+   400,
+   0,
+   1950
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "230V 10 A",
+   "opis": "obwód krytyczny B1"
+  }
+ ],
+ "uwagi": "Inwestor ma lodówkę Haier 70 (czarne szkło). Dokładny kod modelu i odstępy z DTR do potwierdzenia; seria 3 ma 1775 mm, seria 7 — 2006 mm wysokości.",
+ "gabaryt_bryly": [
+  700.0,
+  675.0,
+  1900.0
+ ],
+ "trojkaty": 5340,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

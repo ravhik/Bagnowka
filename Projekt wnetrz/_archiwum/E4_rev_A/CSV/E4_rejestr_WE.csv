@@ -1,0 +1,54 @@
+﻿WE;ID rev2/nowe;Pom.;Rodzaj;Nowy/zmiana/usunięty;Było (xy);Jest;Opis;Wpływ na moduły i obwody
+WE-01;K2;1.01;punkt świetlny;zmiana;[11120.0, -5420.0];"(11520; -5500)";LED pionowy przy lustrach wiatrołapu;RPral: PWM2.CH1-2
+WE-02;Pr1b;1.03;punkt świetlny;zmiana;[12895.0, -7344.0];"(12848; -7230)";odsunięta od wywiewnika 1.03 (było 277 mm) — koordynacja PW IS;RPral: IO1.DO05
+WE-03;G1;1.04;punkt świetlny;zmiana;[15400.0, -5680.0];"(15229; -5749)";odsunięta od nawiewnika 1.04 (było 215 mm) — koordynacja PW IS;RPral: IO1.DO06
+WE-04;Ł1;1.05;punkt świetlny;zmiana;[16500.0, -9170.0];"(16696; -9141)";odsunięta od wywiewnika 1.05 (było 202 mm) — koordynacja PW IS;RPral: IO2.DO01
+WE-05;Ł2;1.05;punkt świetlny;zmiana;[16221.0, -7823.0];"(16620; -7700)";LED pod szafką lustrzaną nad blatem 2 umywalek;RPral: IO2.DO02
+WE-06;Ga3;1.06;punkt świetlny;zmiana;[16637.0, -12327.0];"(16923; -12536)";odsunięta od wywiewnika 1.06 (było 46 mm) — koordynacja PW IS;RPral: IO2.DO03
+WE-07;WC1;1.08;punkt świetlny;zmiana;[12460.0, -10840.0];"(12317; -10983)";odsunięta od wywiewnika 1.08 (było 198 mm) — koordynacja PW IS;RPral: IO2.DO08
+WE-08;S1a;1.09;punkt świetlny;zmiana;[10000.0, -14250.0];"(11250; -14300)";przesunięta poza sofę (zasada: bez opraw nad głowami na sofie);R-AUT: DIM1.O1 (SW1 ← IO1.DO07)
+WE-09;S1b;1.09;punkt świetlny;zmiana;[11170.0, -16230.0];"(11250; -16100)";przesunięta poza szezlong;R-AUT: DIM1.O1
+WE-10;J1;1.10;punkt świetlny;zmiana;[7928.0, -11490.0];"(7928; -11490)";lampa nad stołem 200 × 100 (oś bez zmian), zaczep ≥ 10 kg;R-AUT: DIM2.O1 (SW1 ← IO1.DO09)
+WE-11;Ku2;1.11;punkt świetlny;zmiana;[5070.0, -11980.0];"(5060; -11980)";"lampa liniowa wisząca w osi półwyspu W01; lampa liniowa wisząca 1 szt. nad półwyspem (zamiast opraw punktowych)";R-AUT: IO1.DO02
+WE-12;Ku3;1.11;punkt świetlny;zmiana;[5471.0, -12993.0];"(2960; -10550)";taśma podszafkowa → LED we wnęce kącika kawowego (brak szafek wiszących);R-AUT: PWM1.CH4-5
+WE-13;Śl1;1.12;punkt świetlny;zmiana;[8010.0, -7060.0];"(8017; -6900)";odsunięta od wywiewnika 1.12 (było 240 mm) — koordynacja PW IS;R-AUT: IO1.DO03
+WE-14;ŁP2.03.04;2.03;punkt świetlny;zmiana;[7885.0, -5068.0];"(7850; -5950)";LED lustra nad umywalką W02 (ściana zach.);RP1: IO1.DO07
+WE-15;ŁP2.03.06;2.03;punkt świetlny;zmiana;[11431.0, -8101.0];"(12110; -7700)";LED wnęki kosmetycznej w kabinie (IP67) zamiast zabudowy;RP1: IO1.DO08
+WE-16;Ł4;1.05;punkt świetlny;nowy;—;"(15720; -7700)";LED pionowe boczne przy lustrze — oświetlenie twarzy (2 × 0,9 m);RPral: PWM (RPral) — kanał z rezerwy — przydział z rezerwy modułów (≥ 30 % wg 4.4)
+WE-17;Ł5;1.05;punkt świetlny;nowy;—;"(17100; -10950)";LED wnęki kosmetycznej w kabinie, IP67;RPral: IO RPral — z Ł3 — przydział z rezerwy modułów (≥ 30 % wg 4.4)
+WE-18;SM6;1.07;punkt świetlny;nowy;—;"(17600; -15230)";LED za wezgłowiem łóżka (dim-to-warm);RPral: PWM2 (RPral) — przydział z rezerwy modułów (≥ 30 % wg 4.4)
+WE-19;SM7;1.07;punkt świetlny;nowy;—;"(13780; -15240)";LED płytkiej zabudowy TV (Ambilight DIY / tło);RPral: PWM2 (RPral) — przydział z rezerwy modułów (≥ 30 % wg 4.4)
+WE-20;K5;1.01;punkt świetlny;nowy;—;"(10600; -5600)";LED szczeliny obniżenia GK wiatrołapu;RPral: PWM2 (RPral) z K2 — przydział z rezerwy modułów (≥ 30 % wg 4.4)
+WE-21;J4a;1.10;punkt świetlny;nowy;—;"(6600; -8620)";Kinkiet schodów (dolny);R-AUT: IO R-AUT, przycisk KL10 — przydział z rezerwy modułów (≥ 30 % wg 4.4)
+WE-22;J4b;1.10;punkt świetlny;nowy;—;"(8600; -8620)";Kinkiet schodów (górny);R-AUT: IO R-AUT, przycisk KL10 — przydział z rezerwy modułów (≥ 30 % wg 4.4)
+WE-23;J5;1.10;punkt świetlny;nowy;—;"(7950; -11530)";LED krawędzi obniżenia GK nad stołem;R-AUT: PWM1 (R-AUT) — przydział z rezerwy modułów (≥ 30 % wg 4.4)
+WE-24;ŁP2.03.07;2.03;punkt świetlny;nowy;—;"(10900; -4680)";LED półki pod skosem przy wannie;RP1: PWM1 (RP1) — przydział z rezerwy modułów (≥ 30 % wg 4.4)
+WE-25;K7;2.01;punkt świetlny;nowy;—;"(2700; -9250)";Kinkiet / lampa do czytania przy fotelu;RP1: IO RP1 — przydział z rezerwy modułów (≥ 30 % wg 4.4)
+WE-26;G4;1.04;punkt świetlny;nowy;—;"(16360; -4300)";Oprawa liniowa nad biurkiem, mikropryzmat UGR < 16 (bez odbić w monitorach);RPral: IO RPral (z G1, osobny klawisz KL3) — przydział z rezerwy modułów (≥ 30 % wg 4.4)
+WE-27;P5b;2.05;punkt świetlny;zmiana;—;"(16083; -10117)";odsunięta od nawiewnika 2.05 (było 141 mm) — koordynacja PW IS;RP1: IO RP1 (z P5)
+WE-28;P2.05.2;2.05;punkt świetlny;nowy;—;"(14200; -9000)";Taśma LED wzdłuż ściany (jak 2.02, 2.04), mono 3000 K;RP1: PWM (RP1) z rezerwy — przydział z rezerwy modułów (≥ 30 % wg 4.4)
+WE-29;J6a;1.10;punkt świetlny;nowy;—;"(6900; -10050)";Oprawa ogólna komunikacji przy schodach;R-AUT: IO R-AUT, KL10/KL11 (z J1 w scenie Goście) — przydział z rezerwy modułów (≥ 30 % wg 4.4)
+WE-30;J6b;1.10;punkt świetlny;nowy;—;"(8900; -10050)";Oprawa ogólna komunikacji przy schodach;R-AUT: IO R-AUT (z J6a) — przydział z rezerwy modułów (≥ 30 % wg 4.4)
+WE-31;J6c;1.10;punkt świetlny;nowy;—;"(10600; -12250)";Oprawa ogólna przejścia do salonu;R-AUT: IO R-AUT (z J6a) — przydział z rezerwy modułów (≥ 30 % wg 4.4)
+WE-32;PG3;2.07;punkt świetlny;nowy;—;"(4250; -11200)";Oprawa przy stacji odkurzacza (czujnik CZ6);RP1: IO RP1 — przydział z rezerwy modułów (≥ 30 % wg 4.4)
+WE-33;GN19;1.11;gniazdo;zmiana;[2650.0, -10650.0];(2650, -11900);zmywarka przesunięta (Z04);R-AUT: obwód bez zmian, przesunięcie puszki
+WE-34;GN21;1.11;gniazdo;zmiana;[2650.0, -12920.0];(3760, -9000);piekarnik w słupku (Z06);R-AUT: obwód bez zmian, przesunięcie puszki
+WE-35;GN17;1.10;gniazdo;zmiana;[6760.0, -8580.0];(7530, -8640);baza robota we wnęce pod schodami (Z11);R-AUT: obwód bez zmian, przesunięcie puszki
+WE-36;GN8;1.04;gniazdo;zmiana;[17413.0, -5680.0];(17620, -6600);przy końcu sofy gościnnej W01 (ściana wsch.);RPral: obwód bez zmian, przesunięcie puszki
+WE-37;GN80;1.11;punkt instalacji;nowy;—;(2650, -10550), h 110;Blat kącika kawowego: 2 × 2P+Z (ekspres Solis, młynek);obwód gniazd pomieszczenia / LAN z RACK / sterowanie — w rev3
+WE-38;GN81;1.05;punkt instalacji;nowy;—;(16620, -7640), h 150;W szafce lustrzanej: 2 × 2P+Z (suszarka, prostownica, szczoteczka) — Q26;obwód gniazd pomieszczenia / LAN z RACK / sterowanie — w rev3
+WE-39;GN82;1.05;punkt instalacji;nowy;—;(17620, -9800), h 50;Przy WC: 2P+Z (rezerwa — [A1]);obwód gniazd pomieszczenia / LAN z RACK / sterowanie — w rev3
+WE-40;GN83;1.08;punkt instalacji;nowy;—;(11700, -10150), h 50;Przy WC: 2P+Z (rezerwa);obwód gniazd pomieszczenia / LAN z RACK / sterowanie — w rev3
+WE-41;GN84;1.10;punkt instalacji;nowy;—;(8820, -13200), h 240;Świąteczne nad przeszkleniem O6 (w karniszu GK);obwód gniazd pomieszczenia / LAN z RACK / sterowanie — w rev3
+WE-42;GN85;1.09;punkt instalacji;nowy;—;(12860, -17300), h 240;Świąteczne nad przeszkleniem O5 (w karniszu GK);obwód gniazd pomieszczenia / LAN z RACK / sterowanie — w rev3
+WE-43;GN86;1.01;punkt instalacji;nowy;—;(11520, -5500), h 200;Zasilanie luster LED (puszka za lustrem);obwód gniazd pomieszczenia / LAN z RACK / sterowanie — w rev3
+WE-44;GN87;2.07;punkt instalacji;nowy;—;(4100, -11200), h 30;Stacja odkurzacza pionowego (Q18);obwód gniazd pomieszczenia / LAN z RACK / sterowanie — w rev3
+WE-45;GN88;2.01;punkt instalacji;nowy;—;(2650, -9500), h 30;Kącik czytania: 2P+Z + USB-C;obwód gniazd pomieszczenia / LAN z RACK / sterowanie — w rev3
+WE-46;PN5;2.03;punkt instalacji;nowy;—;(10050, -8250), h 145;Panel PoE łazienki piętra (poza strefami 0–2), rezerwa 230 V — Q29;obwód gniazd pomieszczenia / LAN z RACK / sterowanie — w rev3
+WE-47;WD1;1.10;punkt instalacji;nowy;—;(11505, -10900), h 145;Monitor wideodomofonu IP (SIP) przy HA1 — strefa dzienna ([A2]);obwód gniazd pomieszczenia / LAN z RACK / sterowanie — w rev3
+WE-48;KG1;1.09;punkt instalacji;nowy;—;(13180, -13700), h 0;Przewód głośnikowy kolumny L w peszlu Ø25 w posadzce od szafki RTV;obwód gniazd pomieszczenia / LAN z RACK / sterowanie — w rev3
+WE-49;KG2;1.09;punkt instalacji;nowy;—;(13180, -16550), h 0;Przewód głośnikowy kolumny P w peszlu Ø25 w posadzce od szafki RTV;obwód gniazd pomieszczenia / LAN z RACK / sterowanie — w rev3
+WE-50;N10;1.04;punkt instalacji;nowy;—;(15150, -3660), h 0;Napęd karnisza 1.04 (D6) — brak punktu w spec_rev2 (R-13);obwód gniazd pomieszczenia / LAN z RACK / sterowanie — w rev3
+WE-51;W15;2.03;urządzenie/sterowanie;zmiana parametrów;—;—;"Piec sauny 9 kW → ≈6 kW (kabina 210 × 120 × 205 ≈ 5,2 m³); RP1-Q21 bez zmian kabla, nastawa/dobór pieca";RP1/R-AUT
+WE-52;KL10;1.10;urządzenie/sterowanie;zmiana;—;—;Stacja przy schodach: dodatkowy klawisz kinkietów J4 (lub k2 J2+J4);RP1/R-AUT
+WE-53;J1;1.10;urządzenie/sterowanie;bez zmian;—;—;"Oś stołu zgodna z J1 (Δ 0,04 m) — bez przesunięcia; lampa nad stołem 200 × 100";RP1/R-AUT

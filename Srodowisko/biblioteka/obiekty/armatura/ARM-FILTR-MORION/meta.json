@@ -1,0 +1,62 @@
+{
+ "id": "ARM-FILTR-MORION",
+ "nazwa": "Filtr RO Aquaphor Morion DWM-101S",
+ "kat": "armatura",
+ "producent": "Aquaphor",
+ "model": "Morion DWM-101S / RO-101S",
+ "wym": [
+  190,
+  371,
+  420
+ ],
+ "wer": "producent",
+ "zrodlo": [
+  "https://aquaphor.com/en-lt/under-sink-filters (19 × 37,1 × 42 cm)",
+  "masterhaus.bg (19 × 37,1 × 42 cm)"
+ ],
+ "ifc": [
+  "IfcFilter",
+  "WATERFILTER"
+ ],
+ "mont": "wolny",
+ "uzyt": [
+  [
+   -95,
+   -671,
+   0,
+   95,
+   -371,
+   420
+  ]
+ ],
+ "serw": [
+  [
+   -150,
+   -500,
+   0,
+   150,
+   190,
+   500
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "ZW"
+  },
+  {
+   "typ": "K (popłuczyny)"
+  }
+ ],
+ "uwagi": "Wkłady wymieniane od góry/frontu — wolne ≥ 8 cm nad obudową.",
+ "gabaryt_bryly": [
+  190.0,
+  371.0,
+  420.0
+ ],
+ "trojkaty": 1828,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

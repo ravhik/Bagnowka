@@ -1,0 +1,63 @@
+{
+ "id": "AGD-CHLOD-60",
+ "nazwa": "Chłodziarka bez zamrażalnika 60, wolnostojąca",
+ "kat": "agd",
+ "producent": "—",
+ "model": "nie wybrany (klasa 186 × 60 × 65)",
+ "wym": [
+  600,
+  650,
+  1860
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "E5 poz. 31; typowy gabaryt klasy 186 × 60 × 65 cm (np. Bosch KSV36 / KGV36)"
+ ],
+ "ifc": [
+  "IfcElectricAppliance",
+  "REFRIGERATOR"
+ ],
+ "mont": "scienny",
+ "odst": {
+  "tyl": 20,
+  "bok": 10,
+  "gora": 50
+ },
+ "uzyt": [
+  [
+   -300,
+   -1450,
+   0,
+   300,
+   -650,
+   1860
+  ]
+ ],
+ "serw": [
+  [
+   -300,
+   -1450,
+   0,
+   300,
+   0,
+   1910
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "230V 10 A",
+   "opis": "obwód krytyczny B1"
+  }
+ ],
+ "gabaryt_bryly": [
+  600.0,
+  650.0,
+  1860.0
+ ],
+ "trojkaty": 1776,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

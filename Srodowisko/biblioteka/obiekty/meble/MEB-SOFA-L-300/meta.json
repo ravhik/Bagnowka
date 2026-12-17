@@ -1,0 +1,53 @@
+{
+ "id": "MEB-SOFA-L-300",
+ "nazwa": "Sofa modułowa głęboka 300 × 105 z szezlongiem 170",
+ "kat": "meble",
+ "producent": "—",
+ "model": "nie wybrany (układ v1)",
+ "wym": [
+  3000,
+  1700,
+  850
+ ],
+ "wer": "projekt",
+ "zrodlo": [
+  "E2 Z21 (zaakceptowane 2026-12-10)"
+ ],
+ "ifc": [
+  "IfcFurniture",
+  "SOFA"
+ ],
+ "mont": "scienny",
+ "uzyt": [
+  [
+   -1500,
+   -2200,
+   0,
+   1500,
+   -1050,
+   1800
+  ]
+ ],
+ "serw": [
+  [
+   -1500,
+   -1350,
+   0,
+   1500,
+   -1050,
+   400
+  ]
+ ],
+ "uwagi": "Szezlong po stronie −x (przy rot 90° = południe, okno). Siedzisko h 43, oparcie 85 z regulowanym zagłówkiem.",
+ "gabaryt_bryly": [
+  3000.0,
+  1700.0,
+  850.0
+ ],
+ "trojkaty": 37100,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

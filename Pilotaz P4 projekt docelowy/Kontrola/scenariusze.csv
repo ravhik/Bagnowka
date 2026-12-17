@@ -1,0 +1,14 @@
+﻿Nr;Sytuacja;Jak często;Droga;Wymagane [cm];P2 [cm];P3 [cm];P4 bez zgody [cm];P4 po zgodzie [cm];P2 ocena;P3 ocena;P4 bez zgody ocena;P4 po zgodzie ocena
+1;Ktoś piecze, drugi domownik wchodzi do kuchni;codziennie;hol → kuchnia;60;31.1;75.0;75.0;75.0;BŁĄD: zablokowane;OK: z tacą lub zakupami;OK: z tacą lub zakupami;OK: z tacą lub zakupami
+2;Zakupy do spiżarni, gdy ktoś gotuje;kilka razy w tygodniu;hol → spiżarnia (z torbami);75;75.5;73.5;69.9;84.9;OK: z tacą lub zakupami;BŁĄD: jedna osoba;BŁĄD: jedna osoba;OK: z tacą lub zakupami
+3;Drzwi spiżarni zostawione na wpół otwarte (90°);codziennie;hol → kuchnia;60;35.0;94.5;94.5;94.5;BŁĄD: zablokowane;OK: wygodnie;OK: wygodnie;OK: wygodnie
+4;Piekarnik stygnie otwarty, spiżarnia w użyciu;kilka razy w tygodniu;kuchnia → spiżarnia;60;75.5;73.5;69.9;84.9;OK: z tacą lub zakupami;OK: jedna osoba;OK: jedna osoba;OK: z tacą lub zakupami
+5;Poranek: kawa, lodówka, śniadanie na hokerach;codziennie;hol → kuchnia;60;60.1;60.1;60.1;70.5;OK: jedna osoba;OK: jedna osoba;OK: jedna osoba;OK: jedna osoba
+6;Wszyscy naraz: gotowanie, piekarnik, kawa, spiżarnia, hoker;weekend;hol → spiżarnia;60;31.1;73.5;69.9;75.0;BŁĄD: zablokowane;OK: jedna osoba;OK: jedna osoba;OK: z tacą lub zakupami
+7;Obiad dla 6 osób, donoszenie potraw;codziennie;kuchnia → hol wzdłuż zabudowy;75;74.5;82.7;82.7;82.7;BŁĄD: jedna osoba;OK: z tacą lub zakupami;OK: z tacą lub zakupami;OK: z tacą lub zakupami
+8;Obiad dla 6 osób, wyjście na taras;latem codziennie;kuchnia → taras;75;87.5;96.7;96.7;96.7;OK: z tacą lub zakupami;OK: wygodnie;OK: wygodnie;OK: wygodnie
+9;Zmywarka otwarta, ktoś przy zlewie;codziennie;hol → spiżarnia;60;75.5;73.5;69.9;84.9;OK: z tacą lub zakupami;OK: jedna osoba;OK: jedna osoba;OK: z tacą lub zakupami
+10;Stół rozłożony do 340 cm, 10 osób;święta;kuchnia → hol;60;74.5;82.7;82.7;82.7;OK: jedna osoba;OK: z tacą lub zakupami;OK: z tacą lub zakupami;OK: z tacą lub zakupami
+11;Robot wyjeżdża i dokuje bez przestawiania krzeseł;codziennie;wolny pas 42 cm przed otworem;100;87.0;348.0;348.0;348.0;BŁĄD: wymaga dosuwania krzeseł;OK: wolny;OK: wolny;OK: wolny
+12;Święta: stół 340 cm, ktoś siedzi u szczytu;święta;hol → salon;60;59.1;45.5;59.1;59.1;BŁĄD: tylko bokiem;BŁĄD: tylko bokiem;BŁĄD: tylko bokiem;BŁĄD: tylko bokiem
+13;Ktoś wyjmuje odkurzacz z szafy pod schodami;codziennie;hol → kuchnia;45;59.5;52.5;52.5;52.5;OK: tylko bokiem;OK: tylko bokiem;OK: tylko bokiem;OK: tylko bokiem

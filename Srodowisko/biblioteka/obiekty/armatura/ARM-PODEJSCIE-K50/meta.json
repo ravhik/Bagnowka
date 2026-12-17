@@ -1,0 +1,57 @@
+{
+ "id": "ARM-PODEJSCIE-K50",
+ "nazwa": "Podejście kanalizacyjne DN50",
+ "kat": "armatura",
+ "producent": "—",
+ "model": "PP HT 50",
+ "wym": [
+  60,
+  60,
+  60
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "PN-EN 1451-1 — DN50"
+ ],
+ "ifc": [
+  "IfcPipeFitting",
+  "CONNECTOR"
+ ],
+ "mont": "puszka",
+ "uzyt": [
+  [
+   -60,
+   -160,
+   -60,
+   60,
+   -60,
+   60
+  ]
+ ],
+ "serw": [
+  [
+   -100,
+   -300,
+   -100,
+   100,
+   0,
+   100
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "K DN50"
+  }
+ ],
+ "gabaryt_bryly": [
+  60.0,
+  60.0,
+  60.0
+ ],
+ "trojkaty": 320,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

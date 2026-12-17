@@ -1,0 +1,65 @@
+{
+ "id": "AGD-OKAP-60",
+ "nazwa": "Okap przyścienny 60, silnik zewnętrzny, komin do stropu",
+ "kat": "agd",
+ "producent": "—",
+ "model": "nie wybrany",
+ "wym": [
+  600,
+  480,
+  1240
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "E5 poz. 07; D5 PW IS (silnik zewnętrzny, kanał Ø150)"
+ ],
+ "ifc": [
+  "IfcAirTerminal",
+  "GRILLE"
+ ],
+ "mont": "scienny",
+ "odst": {
+  "nad_plyta": 650
+ },
+ "uzyt": [
+  [
+   -300,
+   -800,
+   -650,
+   300,
+   0,
+   0
+  ]
+ ],
+ "serw": [
+  [
+   -300,
+   -900,
+   0,
+   300,
+   0,
+   1240
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "230V",
+   "opis": "przez stycznik K-OK"
+  },
+  {
+   "typ": "kanał Ø150"
+  }
+ ],
+ "uwagi": "z = 0 na spodzie okapu (+1,56). Minimalna odległość od płyty wg DTR wybranego modelu.",
+ "gabaryt_bryly": [
+  600.0,
+  480.0,
+  1240.0
+ ],
+ "trojkaty": 1488,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

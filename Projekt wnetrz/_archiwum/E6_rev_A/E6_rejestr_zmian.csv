@@ -1,0 +1,57 @@
+﻿Rejestr;Nr;ID;Element;Zmiana;Uzasadnienie
+WS;WS-E6-01;SG1–SG3;sondy PC (S-01, site.py);"(1,80; -27,20) / (10,00; -28,30) / (17,80; -27,20) → (3,25; -22,25) / (9,25; -27,75) / (15,00; -22,00)";"bliżej budynku (decyzja 2026-12-10); wszystkie kryteria S-01 spełnione, strefy r = 4 m poza narożnikami 6 × 6, jacuzzi i stopami pergoli"
+WS;WS-E6-02;COLL / pień solanki;rowy solanki;"(1,70; -21,50) → (1,40; -22,00); pień 6 × PE100-RC 40 wzdłuż x = 1,40; rowy 45,9 → 31,7 m";"krótsze trasy; ≥ 0,7 m od linii ogrodowej (VDI 4640)"
+WS;WS-E6-03;SOL_IN;przejście rur solanki przez ścianę 1.14;"(1,70; -9,88) → (1,40; -9,88)";w PW IS 0,5 m od linii ogrodowej x = 2,20 — po zmianie 0,8 m
+WS;WS-E6-04;NAW;studzienka zaworów nawadniania;"(0,86; -19,92) → (-3,40; -21,20)";"w PW IS 1,5 m od nowej sondy; przy zbiorniku ZD i pompie DZ-P"
+WS;WS-E6-05;RAIN_N;kanalizacja deszczowa;"odcinek x = −1,20 (y −13,2…−18,2) → objazd x = 0,70 i włączenie do RAIN_S w (0,70; −18,70)";"pod płytą jacuzzi; po zmianie 0,85 m od płyty i 0,7 m od pnia solanki"
+WS;WS-E6-06;ZO3;kran na słupku;"(-3,20; -11,50) → (-2,75; -9,70)";"przy narożniku tarasu i stopniach S3; z dala od brzozy B1; napełnianie jacuzzi wężem 4 m"
+WS;WS-E6-07;ZO4 (nowy);punkt czerpalny deszczówki;"(18,35; -29,40) — warzywnik, na linii głównej nawadniania (S8)";podlewanie ręczne warzyw deszczówką (D6)
+WS;WS-E6-08;JAC;jacuzzi;"(9,00; -24,00) → (−1,30; −15,35), w tarasie strefy wypoczynkowej";napełnianie z ZO3, spust wężem — bez stałych rur (D13)
+WS;WS-E6-09;NAW 8 sekcji;nawadnianie;"zakresy i przepływy sekcji S1–S8 wg E6-03; pompa DZ-P ≥ 3,6 m³/h przy 3 bar";maks. sekcja 1,62 m³/h ≤ 85 % pompy
+WS;WS-E6-10;SO, RS3, RS7–RS9;rewizje pod tarasem;klapy rewizyjne w nawierzchni tarasu (płyty na wspornikach);dostęp serwisowy
+WE;WE-E6-11;OG1.1;słupek LED h 0,6, optyka asymetryczna, ULOR 0 %;"6 słupków (pętla) — położenie robocze → (9,75; 5,50), h 0,60";"dojście / podjazd, 2700 K; 300 lm, 2700 K, IP65, RG-Q42"
+WE;WE-E6-12;OG1.2;słupek LED h 0,6, optyka asymetryczna, ULOR 0 %;"6 słupków (pętla) — położenie robocze → (9,75; 2,00), h 0,60";"dojście / podjazd, 2700 K; 300 lm, 2700 K, IP65, RG-Q42"
+WE;WE-E6-13;OG1.3;słupek LED h 0,6, optyka asymetryczna, ULOR 0 %;"6 słupków (pętla) — położenie robocze → (9,75; -1,50), h 0,60";"dojście / podjazd, 2700 K; 300 lm, 2700 K, IP65, RG-Q42"
+WE;WE-E6-14;OG1.4;słupek LED h 0,6, optyka asymetryczna, ULOR 0 %;"6 słupków (pętla) — położenie robocze → (6,45; 5,50), h 0,60";"dojście / podjazd, 2700 K; 300 lm, 2700 K, IP65, RG-Q42"
+WE;WE-E6-15;OG1.5;słupek LED h 0,6, optyka asymetryczna, ULOR 0 %;"6 słupków (pętla) — położenie robocze → (6,45; 2,00), h 0,60";"dojście / podjazd, 2700 K; 300 lm, 2700 K, IP65, RG-Q42"
+WE;WE-E6-16;OG1.6;słupek LED h 0,6, optyka asymetryczna, ULOR 0 %;"6 słupków (pętla) — położenie robocze → (-1,95; 0,90), h 0,60";"dojście / podjazd, 2700 K; 300 lm, 2700 K, IP65, RG-Q42"
+WE;WE-E6-17;EL1;kinkiet elewacyjny, światło tylko w dół;"6 kinkietów — położenie robocze → (9,95; -4,44), h 2,00";"przy Dz1 (lewa); 400 lm, 2700 K, IP54, RG-Q42"
+WE;WE-E6-18;EL2;kinkiet elewacyjny, światło tylko w dół;"6 kinkietów — położenie robocze → (11,40; -4,44), h 2,00";"przy Dz1 (prawa); 400 lm, 2700 K, IP54, RG-Q42"
+WE;WE-E6-19;EL3;kinkiet elewacyjny, światło tylko w dół;"6 kinkietów — położenie robocze → (0,25; 0,38), h 2,40";"brama garażu (zach.); 400 lm, 2700 K, IP54, RG-Q42"
+WE;WE-E6-20;EL4;kinkiet elewacyjny, światło tylko w dół;"6 kinkietów — położenie robocze → (6,20; 0,38), h 2,40";"brama garażu (wsch.); 400 lm, 2700 K, IP54, RG-Q42"
+WE;WE-E6-21;EL5;kinkiet elewacyjny, światło tylko w dół;"6 kinkietów — położenie robocze → (2,13; -13,25), h 2,00";"strefa wypoczynkowa (ściana kuchni); 400 lm, 2700 K, IP54, RG-Q42"
+WE;WE-E6-22;EL6;kinkiet elewacyjny, światło tylko w dół;"6 kinkietów — położenie robocze → (13,56; -17,90), h 2,20";"taras salonu (między O5 i O4); 400 lm, 2700 K, IP54, RG-Q42"
+WE;WE-E6-23;OG2.1;reflektor na szpilce 24 V, 36°, osłona;"8 opraw rabat/tarasu — położenie robocze → (-3,30; -10,50)";"trawy przy tarasie / froncie; 200 lm, 2700 K, IP67, RG-Q12"
+WE;WE-E6-24;OG2.2;reflektor na szpilce 24 V, 36°, osłona;"8 opraw rabat/tarasu — położenie robocze → (-3,30; -13,30)";"trawy przy tarasie / froncie; 200 lm, 2700 K, IP67, RG-Q12"
+WE;WE-E6-25;OG2.3;reflektor na szpilce 24 V, 36°, osłona;"8 opraw rabat/tarasu — położenie robocze → (14,60; -18,80)";"trawy przy tarasie / froncie; 200 lm, 2700 K, IP67, RG-Q12"
+WE;WE-E6-26;OG2.4;reflektor na szpilce 24 V, 36°, osłona;"8 opraw rabat/tarasu — położenie robocze → (17,00; -18,80)";"trawy przy tarasie / froncie; 200 lm, 2700 K, IP67, RG-Q12"
+WE;WE-E6-27;OG2.5;reflektor na szpilce 24 V, 36°, osłona;"8 opraw rabat/tarasu — położenie robocze → (7,00; 6,20)";"trawy przy tarasie / froncie; 200 lm, 2700 K, IP67, RG-Q12"
+WE;WE-E6-28;OG2.6;reflektor na szpilce 24 V, 36°, osłona;"8 opraw rabat/tarasu — położenie robocze → (9,00; 1,50)";"trawy przy tarasie / froncie; 200 lm, 2700 K, IP67, RG-Q12"
+WE;WE-E6-29;OG2.7;reflektor na szpilce 24 V, 36°, osłona;"8 opraw rabat/tarasu — położenie robocze → (11,85; 4,80)";"trawy przy tarasie / froncie; 200 lm, 2700 K, IP67, RG-Q12"
+WE;WE-E6-30;OG2.8;reflektor na szpilce 24 V, 36°, osłona;"8 opraw rabat/tarasu — położenie robocze → (11,85; 0,70)";"trawy przy tarasie / froncie; 200 lm, 2700 K, IP67, RG-Q12"
+WE;WE-E6-31;OG3.1;najazdowy reflektor gruntowy 24°, kratka plaster miodu, osłona;"6 reflektorów drzew — położenie robocze → (-2,85; -13,06), kierunek 175°, el. 78°";"iluminacja B1 (brzoza himalajska 'Doorenbos'); 500 lm, 2700 K, IP67, RG-Q12"
+WE;WE-E6-32;OG3.2;najazdowy reflektor gruntowy 24°, kratka plaster miodu, osłona;"6 reflektorów drzew — położenie robocze → (-2,86; -16,17), kierunek -170°, el. 78°";"iluminacja B2 (brzoza himalajska 'Doorenbos'); 500 lm, 2700 K, IP67, RG-Q12"
+WE;WE-E6-33;OG3.3;najazdowy reflektor gruntowy 24°, kratka plaster miodu, osłona;"6 reflektorów drzew — położenie robocze → (4,40; -29,33), kierunek -107°, el. 78°";"iluminacja B3 (brzoza himalajska 'Doorenbos'); 500 lm, 2700 K, IP67, RG-Q12"
+WE;WE-E6-34;OG3.4;najazdowy reflektor gruntowy 24°, kratka plaster miodu, osłona;"6 reflektorów drzew — położenie robocze → (12,73; -29,32), kierunek -76°, el. 78°";"iluminacja B4 (brzoza himalajska 'Doorenbos'); 500 lm, 2700 K, IP67, RG-Q12"
+WE;WE-E6-35;OG3.5;najazdowy reflektor gruntowy 24°, kratka plaster miodu, osłona;"6 reflektorów drzew — położenie robocze → (8,14; 3,10), kierunek 93°, el. 78°";"iluminacja A1 (świdośliwa Lamarcka); 500 lm, 2700 K, IP67, RG-Q12"
+WE;WE-E6-36;OG3.6;najazdowy reflektor gruntowy 24°, kratka plaster miodu, osłona;"6 reflektorów drzew — położenie robocze → (20,13; -17,30), kierunek -17°, el. 78°";"iluminacja A2 (świdośliwa Lamarcka); 500 lm, 2700 K, IP67, RG-Q12"
+WE;WE-E6-37;OG2.S1;LED 24 V IP67 2700 K;nowy: 12,3 mb, 150 lm/m;pod noskami stopni (zasilacz w szafce IP67, RG-Q12)
+WE;WE-E6-38;OG2.S2;LED 24 V IP67 2700 K;nowy: 7,2 mb, 150 lm/m;pod noskami stopni (zasilacz w szafce IP67, RG-Q12)
+WE;WE-E6-39;OG2.S3;LED 24 V IP67 2700 K;nowy: 3,0 mb, 150 lm/m;pod noskami stopni (zasilacz w szafce IP67, RG-Q12)
+WE;WE-E6-40;PG1;LED pergoli, ściemnialny (nowy);nowy: 12,2 mb, 600 lm/m;"belki pergoli; nowy obwód ściemniany"
+WE;WE-E6-41;JAC;rozłącznik jacuzzi IP65 h 1,2 + kabel do wanny (RCD 30 mA typ A);"nowy → (2,13; -12,60)";położenia robocze rev2 E-TEREN (część poza działką) skorygowane do planu E6
+WE;WE-E6-42;GN-T1;gniazdo IP44 h 0,4 — pergola / grill;"nowy → (8,83; -17,30)";położenia robocze rev2 E-TEREN (część poza działką) skorygowane do planu E6
+WE;WE-E6-43;GN-SZK;gniazdo IP55 w szklarni (wentylator, mata grzewcza);"nowy → (18,30; -29,55)";położenia robocze rev2 E-TEREN (część poza działką) skorygowane do planu E6
+WE;WE-E6-44;ROB;stacja robota koszącego;"(-2,00; -22,00) → (17,60; -19,90)";położenia robocze rev2 E-TEREN (część poza działką) skorygowane do planu E6
+WE;WE-E6-45;ŚW2;gniazdo świąteczne IP55 w obrzeżu tarasu salonu;"(14,00; -21,00) → (13,65; -20,80)";położenia robocze rev2 E-TEREN (część poza działką) skorygowane do planu E6
+WE;WE-E6-46;BW;napęd bramy przesuwnej + fotokomórki;"(3,50; 11,00) → (1,20; 6,89)";położenia robocze rev2 E-TEREN (część poza działką) skorygowane do planu E6
+WE;WE-E6-47;FT/VD;słupek furtki: zamek FT-Z, wideodomofon, wrzutnik LIST;"(9,00; 11,60) → (9,88; 7,27)";położenia robocze rev2 E-TEREN (część poza działką) skorygowane do planu E6
+WE;WE-E6-48;ZK/FO;złącze OSD i wejście światłowodu w słupku narożnym;"(-1,50; 12,00) → (-4,91; 6,97)";położenia robocze rev2 E-TEREN (część poza działką) skorygowane do planu E6
+WE;WE-E6-49;SZ;sonda poziomu szamba;"(21,00; 3,00) → (18,80; 3,60)";położenia robocze rev2 E-TEREN (część poza działką) skorygowane do planu E6
+WE;WE-E6-50;DZ-P;pompa i pływak w zbiorniku deszczówki;"(-4,00; -16,00) → (-2,90; -19,30)";położenia robocze rev2 E-TEREN (część poza działką) skorygowane do planu E6
+WE;WE-E6-51;NAW;8 elektrozaworów 24 V AC;"(-3,00; -19,00) → (-3,40; -21,20)";położenia robocze rev2 E-TEREN (część poza działką) skorygowane do planu E6
+WE;WE-E6-52;GRUNT;czujnik wilgotności gruntu;"(-3,00; -21,00) → (6,00; -24,00)";położenia robocze rev2 E-TEREN (część poza działką) skorygowane do planu E6
+WK;WK-E6-53;ściana oporowa / stopnie;tarasy;"obwód tarasów h 0,45 na ławach 45 × 30; stopnie S1–S3 z prefabrykatów";sprawdzenie konstruktora (PW K)
+WK;WK-E6-54;pergola;kotwy w ścianach płn. (kuchnia/jadalnia) i zach. (salon);kotwy chemiczne przez ocieplenie — konsole termoizolacyjne;mostki termiczne, nośność
+WK;WK-E6-55;płyta jacuzzi;płyta żelbetowa 20 cm na gruncie;"obciążenie ok. 2,5 t; ZD ≥ 1,5 m";sprawdzenie konstruktora
+WK;WK-E6-56;ZG, domek, szklarnia;fundamenty punktowe / płyta 10 cm / cokół;ZG ≥ 1,0 m od przyłącza wody (stopy punktowe);

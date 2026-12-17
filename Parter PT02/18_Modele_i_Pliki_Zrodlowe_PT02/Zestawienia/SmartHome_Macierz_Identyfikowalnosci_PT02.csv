@@ -1,0 +1,293 @@
+﻿Punkt;Pom.;Gr.;Montaż/Norm.;XYZ mm;Urządzenie / funkcja;Kabel;Szafa;Obwód / Zacisk;Moduł / Kanał;Encja HA;Praca bez HA (L0/L1)
+AP01;1.10;T;SUFIT;10640/-11100/2800;"SW-A PoE+; VLAN 10/20/30/50 (trunk)";C198;R-AUT;—;Punkt dostępowy Wi-Fi PoE, jadalnia;switch.bagnowka_ap01;L0 sprzętowo (SATEL/MCB/CO)
+AP02;1.02;T;SUFIT;14230/-8960/2800;"SW-A PoE+; VLAN 10/20/30/50 (trunk)";C199;RPral;—;Punkt dostępowy Wi-Fi PoE, korytarz.;switch.bagnowka_ap02;L0 sprzętowo (SATEL/MCB/CO)
+AP04;1.10;T;N;7720/-13610/1100;"SW-A PoE+ + SPD-ETH; VLAN 10/20/30/50 (trunk)";C201;R-AUT;—;Punkt dostępowy Wi-Fi PoE, elewacja południowa nad P4.;switch.bagnowka_ap04;L0 sprzętowo (SATEL/MCB/CO)
+AU01;1.11;T;SUFIT;3910/-10270/2800;wzmacniacz strefowy AUDIO-1.14;C227;R-AUT;—;Głośnik, strefa 1, lewy;switch.bagnowka_au01;L0 sprzętowo (SATEL/MCB/CO)
+AU02;1.11;T;SUFIT;3910/-11670/2800;wzmacniacz strefowy AUDIO-1.14;C228;R-AUT;—;Głośnik, strefa 1, prawy;switch.bagnowka_au02;L0 sprzętowo (SATEL/MCB/CO)
+AU03;1.05;T;SUFIT;17110/-9090/2800;wzmacniacz strefowy AUDIO-1.14;C229;RPral;—;Głośnik, strefa 2, sufit.;switch.bagnowka_au03;L0 sprzętowo (SATEL/MCB/CO)
+AU04;1.10;T;SUFIT;6180/-13630/2500;wzmacniacz strefowy AUDIO-1.14;C230;R-AUT;—;Głośnik, strefa 3, taras L.;switch.bagnowka_au04;L0 sprzętowo (SATEL/MCB/CO)
+AU05;1.10;T;SUFIT;8410/-13630/2500;wzmacniacz strefowy AUDIO-1.14;C231;R-AUT;—;Głośnik, strefa 3, taras P.;switch.bagnowka_au05;L0 sprzętowo (SATEL/MCB/CO)
+BR01;1.15;T;E;540/-570/1100;Z21;C257;RG-A;— (SATEL);Niezależna krańcówka bramy garażowej, pełne zamknięcie.;switch.bagnowka_br01;L0 sprzętowo (SATEL/MCB/CO)
+BR02;1.15;T;S;5900/-570/1100;Z51;C257;RG-A;— (SATEL);Niezależna krańcówka bramy garażowej, pełne otwarcie.;switch.bagnowka_br02;L0 sprzętowo (SATEL/MCB/CO)
+C430;1.03;H;E;11830/-7720/1100;GW-RPral;C430;RPral;—;Magistrala RS-485 LS02 ↔ GW-RPral;sensor.bagnowka_c430;L0 sprzętowo (SATEL/MCB/CO)
+CAM01;1.15;T;SUFIT;50000/220000/2800;"SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu)";C220;RG-A;—;Kamera IP PoE, podjazd i brama.;switch.bagnowka_cam01;L0 sprzętowo (SATEL/MCB/CO)
+CAM02;1.04;T;SUFIT;17820/-3400/2800;"SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu)";C221;RPral;—;Kamera IP PoE, strefa wejścia.;switch.bagnowka_cam02;L0 sprzętowo (SATEL/MCB/CO)
+CAM03;1.05;T;SUFIT;17910/-9970/2800;"SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu)";C222;RPral;—;Kamera IP PoE, bok wschodni.;switch.bagnowka_cam03;L0 sprzętowo (SATEL/MCB/CO)
+CAM04;1.07;T;SUFIT;17910/-17660/2800;"SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu)";C223;RPral;—;Kamera IP PoE, ogród południowy.;switch.bagnowka_cam04;L0 sprzętowo (SATEL/MCB/CO)
+CAM05;1.09;T;SUFIT;9030/-17660/2800;"SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu)";C224;R-AUT;—;Kamera IP PoE, taras i ogród.;switch.bagnowka_cam05;L0 sprzętowo (SATEL/MCB/CO)
+CAM06;1.14;T;SUFIT;-210000/-9550/2800;"SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu)";C225;R-AUT;—;Kamera IP PoE, dojście zachodnie.;switch.bagnowka_cam06;L0 sprzętowo (SATEL/MCB/CO)
+CAM07;1.15;T;SUFIT;7270/-750/2800;"SW-A PoE; VLAN 40";C226;RG-A;—;Kamera IP PoE, wnętrze garażu.;switch.bagnowka_cam07;L0 sprzętowo (SATEL/MCB/CO)
+CO01;1.14;H;S;2400/-7085/1100;siłowniki ← LS01;—;R-AUT;—;Rozdzielacz CO podłogówki, siłowniki NO 24 V na każdej pętli strefy;sensor.bagnowka_co01;L0 sprzętowo (SATEL/MCB/CO)
+CO02;1.03;H;W;13585/-6750/700;siłowniki ← LS02;—;RPral;—;Rozdzielacz CO podłogówki, siłowniki NO 24 V na każdej pętli strefy;sensor.bagnowka_co02;L0 sprzętowo (SATEL/MCB/CO)
+CZ1;1.03;K;SUFIT;13110/-6510/2800;IO1.DI07;C014;RPral;— (SELV 24 V z PS24);Czujnik obecności PIR/HF 24 V DC, wyjście NO → Pr1;binary_sensor.bagnowka_cz1;L1 lokalnie w BoneIO (bez HA)
+CZ2;1.06;K;SUFIT;16000/-11630/2800;IO2.DI09;C043;RPral;— (SELV 24 V z PS24);Czujnik obecności PIR/HF 24 V DC, wyjście NO → Ga3;binary_sensor.bagnowka_cz2;L1 lokalnie w BoneIO (bez HA)
+CZ3;1.12;K;SUFIT;8730/-6770/2800;IO1.DI08;C104;R-AUT;— (SELV 24 V z PS24);Czujnik obecności PIR/HF 24 V DC, wyjście NO → Śl1;binary_sensor.bagnowka_cz3;L1 lokalnie w BoneIO (bez HA)
+CZ4;1.13;K;SUFIT;5000/-7850/2800;IO1.DI09;C109;R-AUT;— (SELV 24 V z PS24);Czujnik obecności PIR/HF 24 V DC, wyjście NO → Sp1, Sp2;binary_sensor.bagnowka_cz4;L1 lokalnie w BoneIO (bez HA)
+CZ5;1.14;K;SUFIT;1250/-7550/2800;IO1.DI10;C114;R-AUT;— (SELV 24 V z PS24);Czujnik obecności PIR/HF 24 V DC, wyjście NO → PG1;binary_sensor.bagnowka_cz5;L1 lokalnie w BoneIO (bez HA)
+DET01;1.15;T;SUFIT;3470/-4930/2800;Z28;C264;RG-A;— (SATEL);Czujka ciepła (klasa A2) w garażu, sufit, ≥ 50 cm od ścian;switch.bagnowka_det01;L0 sprzętowo (SATEL/MCB/CO)
+DET02;1.14;T;SUFIT;1720/-7770/2800;Z29;C265;R-AUT;— (SATEL);Czujka dymu optyczna, pom. techniczne, sufit;switch.bagnowka_det02;L0 sprzętowo (SATEL/MCB/CO)
+DET03;1.13;T;SUFIT;4400/-7800/2800;Z30;C266;R-AUT;— (SATEL);Czujka ciepła, spiżarnia, sufit;switch.bagnowka_det03;L0 sprzętowo (SATEL/MCB/CO)
+DET04;1.11;T;SUFIT;4950/-10070/2800;Z31;C267;R-AUT;— (SATEL);Czujka ciepła (A2R) w kuchni, ≥ 1,5 m od płyty, sufit;switch.bagnowka_det04;L0 sprzętowo (SATEL/MCB/CO)
+DET06;1.09;T;SUFIT;11600/-13690/2800;Z33;C269;R-AUT;— (SATEL);Czujka dymu + CO przy strefie kominka, sufit ≥ 1,5 m od paleniska;switch.bagnowka_det06;L0 sprzętowo (SATEL/MCB/CO)
+DET07;1.02;T;SUFIT;11820/-9210/2800;Z47;C438;RPral;— (SATEL);"Czujka dymu optyczna 4-przewodowa z pamięcią alarmu — korytarz 1.02; uzasadnienie: droga ewakuacyjna strefy sypialnej parteru (dojście do 1.04, 1.05, 1.07) [rev2]";switch.bagnowka_det07;L0 sprzętowo (SATEL/MCB/CO)
+G1a;1.04;L;SUFIT;14800/-5810/2800;IO1.DO06;C023;RPral;RPral-Q01;"downlight 60° • Strefa regału i wejścia: 0,58 m przed frontem regału (14,22; y −4,79…−5,84), w linii G1b; y −5,81 = środek pasa krzesło (−5,16) – sofa (−6,47)";light.bagnowka_g1a;L1 lokalnie w BoneIO (bez HA)
+G1b;1.04;L;SUFIT;16400/-5810/2800;IO1.DO06;D-G1b;RPral;RPral-Q01;"downlight 60° • Oś zestawu biurko – krzesło – sofa (x 16,36…16,47); nawiew 1.04 w osi, w połowie między G1a i G1b";light.bagnowka_g1b;L1 lokalnie w BoneIO (bez HA)
+G2;1.04;L;E;14030/-4030/1100;stałe (kontaktron 24 V);C024;RPral;RPral-Q01;"LED szafy; zasilacz 24 V 30 W w górnej blendzie, kontaktron";light.bagnowka_g2;L1 lokalnie w BoneIO (bez HA)
+G3a;1.04;L;S;14540/-3850/1100;PWM2.CH5;C452;RPral;RPral-Q02;profil LED • LED w maskownicy karnisza nad oknem płn. (D1): zasłona zamiast czarnej szyby;light.bagnowka_g3a;L1 lokalnie w BoneIO (bez HA)
+G3b;1.04;L;W;17550/-4700/1100;PWM2.CH5;C453;RPral;RPral-Q02;profil LED • LED w maskownicy karnisza nad oknem wsch. (D1);light.bagnowka_g3b;L1 lokalnie w BoneIO (bez HA)
+G4;1.04;L;SUFIT;16360/-4250/2800;RPral/IO1.DO08 (KL3.k1 długo);D-G4;RPral;RPral-Q01;"oprawa liniowa • Nad środkiem biurka (−3,92…−4,57), równolegle do monitora, przed użytkownikiem — odbicie oprawy w ekranie poza kątem widzenia; mikropryzmat UGR < 16";light.bagnowka_g4;L1 lokalnie w BoneIO (bez HA)
+GN1;1.01;G;W;11490/-6600/300;—;C006;RPral;RPral-Q04;Gniazdo 2P+Z 16 A, gospodarcze;switch.bagnowka_gn1;Zasilanie 230/400V
+GN10;1.07;G;W;17620/-14020/750;—;C048;RPral;RPral-Q11;Nocne: 2 × 2P+Z + USB-C PD (strona garderoby);switch.bagnowka_gn10;Zasilanie 230/400V
+GN11;1.07;G;W;17620/-16510/750;—;C050;RPral;RPral-Q11;Nocne: 2 × 2P+Z + USB-C PD (strona okna);switch.bagnowka_gn11;Zasilanie 230/400V
+GN12;1.07;G;E;13680/-15250/1200;—;C052;RPral;RPral-Q12;RTV: 3 × 2P+Z (ramka 3×) za ekranem;switch.bagnowka_gn12;Zasilanie 230/400V
+GN13;1.08;G;N;13250/-11600/1100;—;C064;RPral;RPral-Q13;Gniazdo IP44 przy szafce WC (szczoteczka, golarka);switch.bagnowka_gn13;Zasilanie 230/400V
+GN14;1.09;G;W;13445/-14670/300;—;C069;R-AUT;RA-Q04;RTV: 4 × 2P+Z (ramka 4×) w szafce RTV;switch.bagnowka_gn14;Zasilanie 230/400V
+GN15;1.09;G;W;13445/-15350/1200;—;C070;R-AUT;RA-Q04;RTV: 2 × 2P+Z za ekranem;switch.bagnowka_gn15;Zasilanie 230/400V
+GN16;1.09;G;E;9275/-13467/300;—;C071;R-AUT;RA-Q05;Gniazda przy sofie: 2 × 2P+Z;switch.bagnowka_gn16;Zasilanie 230/400V
+GN17;1.10;G;E;6720/-9250/750;—;C081;R-AUT;RA-Q05;"Stacja robota: gniazdo na przegrodzie, 35 cm od frontu, nad poziomem wody; osprzęt IP44";switch.bagnowka_gn17;Zasilanie 230/400V
+GN18;1.11;G;S;4230/-8975/2400;—;C090;R-AUT;RA-Q07;Lodówka — gniazdo w nadstawce nad lodówką (dostęp bez odsuwania);switch.bagnowka_gn18;Zasilanie 230/400V
+GN19;1.11;G;E;2635/-9800/720;—;C091;R-AUT;RA-Q23;Zmywarka — gniazdo w szafce narożnej obok, nad filtrem RO (dostęp po otwarciu frontu KA-6);switch.bagnowka_gn19;Zasilanie 230/400V
+GN2;1.02;G;S;11880/-8590/300;—;C012;RPral;RPral-Q04;Gniazdo 2P+Z, korytarz (odkurzacz);switch.bagnowka_gn2;Zasilanie 230/400V
+GN20;1.11;G;E;2635/-11280/500;—;C092;R-AUT;RA-Q25;"Pod zlewem, bok szafki: rezerwa — napęd otwierania frontu z segregacją; osprzęt IP44";switch.bagnowka_gn20;Zasilanie 230/400V
+GN21;1.11;G;S;6180/-8975/500;—;C094;R-AUT;RA-Q22;Piekarnik — gniazdo za szufladą pod piekarnikiem, w osi słupka;switch.bagnowka_gn21;Zasilanie 230/400V
+GN22;1.11;G;E;2635/-12270/2200;"K-OK (cewka 24 V przez TK01 NC); stan → IO1.DI12";C095;R-AUT;RA-Q25;Okap — gniazdo w kominie okapu, w osi płyty;switch.bagnowka_gn22;Zasilanie 230/400V
+GN23;1.11;G;E;2655/-12890/1100;—;C096;R-AUT;RA-Q09;Blat przy płycie: 2 × 2P+Z, 30 cm od krawędzi płyty;switch.bagnowka_gn23;Zasilanie 230/400V
+GN24;1.11;G;S;3620/-8995/1100;—;C097;R-AUT;RA-Q24;Kącik kawowy: 4 × 2P+Z (ekspres, młynek, spieniacz, rezerwa) obok urządzeń;switch.bagnowka_gn24;Zasilanie 230/400V
+GN25;1.11;G;N;5177/-11985/750;—;C098;R-AUT;RA-Q29;Półwysep od strony hokerów: 2 × 2P+Z + USB-C na panelu tylnym pod nawisem;switch.bagnowka_gn25;Zasilanie 230/400V
+GN26;1.12;G;N;9310/-8280/300;—;C106;R-AUT;RA-Q28;Gniazdo gospodarcze w zabudowie śluzy;switch.bagnowka_gn26;Zasilanie 230/400V
+GN27;1.13;G;W;6305/-8100/460;—;C110;R-AUT;RA-Q08;Mała lodówka: gniazdo za półkami PE-1, dostęp bez odsuwania;switch.bagnowka_gn27;Zasilanie 230/400V
+GN28;1.13;G;W;6305/-7800/1100;—;C111;R-AUT;RA-Q26;Spiżarnia, blat wsch. A: AirFryer + rezerwa (2 × 2P+Z);switch.bagnowka_gn28;Zasilanie 230/400V
+GN29;1.13;G;W;6305/-8250/1100;—;C112;R-AUT;RA-Q27;Spiżarnia, blat wsch. B: mikrofalówka + robot planetarny (2 × 2P+Z);switch.bagnowka_gn29;Zasilanie 230/400V
+GN3;1.03;G;E;11685/-5640/1150;—;C016;RPral;RPral-Q05;Pralka, gniazdo 2P+Z 16 A, obwód wydzielony;switch.bagnowka_gn3;Zasilanie 230/400V
+GN30;1.14;G;S;2240/-7040/1200;IO2.DO09;C118;R-AUT;RA-Q11;Pompka cyrkulacji CWU, gniazdo sterowane IO2.DO09;switch.bagnowka_gn30;Zasilanie 230/400V
+GN31;1.14;G;S;1870/-7040/1200;—;C119;R-AUT;RA-Q11;Zmiękczacz wody: 2 × 2P+Z;switch.bagnowka_gn31;Zasilanie 230/400V
+GN32;1.14;G;W;155000/-8500/1100;—;C121;R-AUT;RA-Q12;Gniazdo serwisowe 2P+Z;switch.bagnowka_gn32;Zasilanie 230/400V
+GN33;1.15;G;W;140000/-6070/1100;—;C135;RG-E/A;RG-Q16;Gniazda garażu IP44: 2 × 2P+Z (lewa);switch.bagnowka_gn33;Zasilanie 230/400V
+GN34;1.15;G;W;7600/-3190/1100;—;C136;RG-E/A;RG-Q16;Gniazda garażu IP44: 2 × 2P+Z (prawa);switch.bagnowka_gn34;Zasilanie 230/400V
+GN4;1.03;G;E;11685/-5850/900;—;C017;RPral;RPral-Q06;Suszarka, gniazdo 2P+Z 16 A, obwód wydzielony;switch.bagnowka_gn4;Zasilanie 230/400V
+GN48;1.10;G;N;8710/-13635/600;—;C195;RG-E/A;RG-Q08;Gniazdo tarasowe IP55 z klapką (P4) = TAR na E01;switch.bagnowka_gn48;Zasilanie 230/400V
+GN5;1.03;G;E;11685/-7100/1200;—;C018;RPral;RPral-Q07;Ładowarka odkurzacza pionowego w szafie;switch.bagnowka_gn5;Zasilanie 230/400V
+GN50;1.05;G;S;17450/-7620/970;—;C370;RPral;RPral-Q10;Podwójne gniazdo IP44 przy zabudowie umywalkowej;switch.bagnowka_gn50;Zasilanie 230/400V
+GN51;1.04;G;E;14035/-6312/300;—;C371;RPral;RPral-Q08;Podwójne gniazdo przy RTV 1.04;switch.bagnowka_gn51;Zasilanie 230/400V
+GN52;1.04;G;E;13920/-6040/300;—;C372;RPral;RPral-Q08;Podwójne gniazdo, ściana zachodnia 1.04;switch.bagnowka_gn52;Zasilanie 230/400V
+GN53;1.04;G;N;15227/-7225/300;—;C373;RPral;RPral-Q08;Podwójne gniazdo przy wejściu 1.04;switch.bagnowka_gn53;Zasilanie 230/400V
+GN54;1.03;G;W;13553/-7507/300;—;C374;RPral;RPral-Q07;Gniazdo 2P+Z przy zabudowie pralni;switch.bagnowka_gn54;Zasilanie 230/400V
+GN55;1.06;G;S;16539/-11299/300;—;C375;RPral;RPral-Q13;Gniazdo 2P+Z w garderobie;switch.bagnowka_gn55;Zasilanie 230/400V
+GN56;1.06;G;N;16560/-13251/1100;—;C376;RPral;RPral-Q13;Drugie gniazdo w garderobie (żelazko parowe);switch.bagnowka_gn56;Zasilanie 230/400V
+GN57;1.07;G;E;13752/-13895/300;—;C377;RPral;RPral-Q11;Podwójne gniazdo, ściana zachodnia sypialni;switch.bagnowka_gn57;Zasilanie 230/400V
+GN58;1.07;G;E;13740/-16841/300;—;C378;RPral;RPral-Q11;Podwójne gniazdo, ściana zachodnia sypialni (południe);switch.bagnowka_gn58;Zasilanie 230/400V
+GN59;1.09;G;E;9275/-16700/300;—;C379;R-AUT;RA-Q05;Gniazda przy sofie (południe): 2 × 2P+Z;switch.bagnowka_gn59;Zasilanie 230/400V
+GN6;1.03;G;W;13580/-5345/1100;—;C019;RPral;RPral-Q07;Gniazdo podwójne nad blatem pralni;switch.bagnowka_gn6;Zasilanie 230/400V
+GN60;1.02;G;E;14019/-8135/300;—;C380;RPral;RPral-Q04;Gniazdo 2P+Z przy wyjściu z 1.04;switch.bagnowka_gn60;Zasilanie 230/400V
+GN7;1.04;G;S;16550/-3790/300;—;C026;RPral;RPral-Q08;Biurko: 4 × 2P+Z (ramka 4×);switch.bagnowka_gn7;Zasilanie 230/400V
+GN8;1.04;G;W;17620/-6600/750;—;C027;RPral;RPral-Q08;Sofa / łóżko: 2P+Z + USB-C PD 45 W;switch.bagnowka_gn8;Zasilanie 230/400V
+GN80;1.11;G;E;2655/-9850/1100;—;C456;R-AUT;RA-Q09;Blat między oknem a kącikiem: 2 × 2P+Z (czajnik);switch.bagnowka_gn80;Zasilanie 230/400V
+GN81;1.11;G;N;4790/-13185/1100;—;C466;R-AUT;RA-Q29;Koniec półwyspu na ścianie płd.: 2 × 2P+Z nad blatem (małe AGD);switch.bagnowka_gn81;Zasilanie 230/400V
+GN82;1.10;G;S;7338/-9130/1200;—;C467;R-AUT;RA-Q05;Ładowarka odkurzacza pionowego w szafie gospodarczej;switch.bagnowka_gn82;Zasilanie 230/400V
+GN83;1.13;G;S;4190/-7015/1100;—;C468;R-AUT;RA-Q26;Spiżarnia, blat pod oknem: rezerwa na urządzenie (2 × 2P+Z);switch.bagnowka_gn83;Zasilanie 230/400V
+GN84;1.10;G;SUFIT;8820/-13190/2700;stałe;D-GN84;R-AUT;RA-Q05;Rezerwa dekoracji w maskownicy J3;switch.bagnowka_gn84;Zasilanie 230/400V
+GN85;1.09;G;SUFIT;12860/-17150/2700;stałe;D-GN85;R-AUT;RA-Q05;Rezerwa dekoracji w maskownicy S3;switch.bagnowka_gn85;Zasilanie 230/400V
+GN86;1.01;G;W;11520/-5500/2000;RPral/PWM2.CH1-2;C002;RPral;RPral-Q02;Puszka przyłączeniowa 24 V za lustrami K2 (bez 230 V);switch.bagnowka_gn86;Zasilanie 230/400V
+GN89;1.05;G;S;16620/-7620/1500;stałe;D-GN89;RPral;RPral-Q10;Szafka lustrzana 2×2P+Z IP44 (dawniej GN81);switch.bagnowka_gn89;Zasilanie 230/400V
+GN9;1.05;G;S;15897/-7777/500;—;C035;RPral;RPral-Q10;Dwa gniazda 2P+Z w szafce umywalkowej (strefa 3, IP44);switch.bagnowka_gn9;Zasilanie 230/400V
+GN90;1.05;G;W;17610/-9220/400;stałe;D-GN90;RPral;RPral-Q10;Rezerwa WC/bidetta IP44 (dawniej GN82);switch.bagnowka_gn90;Zasilanie 230/400V
+GN91;1.08;G;E;11700/-10150/500;stałe;D-GN91;RPral;RPral-Q13;Rezerwa przy WC IP44 (dawniej GN83);switch.bagnowka_gn91;Zasilanie 230/400V
+Ga1;1.06;L;S;15910/-11220/1100;stałe (kontaktrony 24 V);C041;RPral;RPral-Q03;"LED szaf garderoby; zasilacz 24 V 60 W w górnej blendzie, kontaktrony";light.bagnowka_ga1;L1 lokalnie w BoneIO (bez HA)
+Ga2;1.06;L;N;15910/-13250/1100;stałe (kontaktrony 24 V);C042;RPral;RPral-Q03;LED zabudowy przeciwległej (z zasilacza Ga1);light.bagnowka_ga2;L1 lokalnie w BoneIO (bez HA)
+Ga3a;1.06;L;SUFIT;16140/-12230/2800;IO2.DO03;C354;RPral;RPral-Q03;"downlight 60° • Oś przejścia garderoby (fronty −11,80 / −12,68) = oś drzwi z sypialni; 0,44 m od frontów — światło na fronty i półki; wywiew między oprawami";light.bagnowka_ga3a;L1 lokalnie w BoneIO (bez HA)
+Ga3b;1.06;L;SUFIT;17120/-12230/2800;IO2.DO03;D-Ga3b;RPral;RPral-Q03;"downlight 60° • Oś przejścia, symetrycznie do wywiewu (0,52 m); przy oknie wsch.";light.bagnowka_ga3b;L1 lokalnie w BoneIO (bez HA)
+Gr1a;1.15;L;SUFIT;1820/-3200/2800;IO1.DO01;C122;RG-E/A;RG-Q38;"oprawa liniowa • Rząd płn.: między końcem otwartej bramy segmentowej (≈ −2,90) a podciągiem Poz-0.4 (−3,53); oś stanowiska A; w poprzek auta — światło na oba boki";light.bagnowka_gr1a;L1 lokalnie w BoneIO (bez HA)
+Gr1b;1.15;L;SUFIT;5130/-3200/2800;IO1.DO01;C123;RG-E/A;RG-Q38;"oprawa liniowa • Rząd płn.; oś stanowiska B";light.bagnowka_gr1b;L1 lokalnie w BoneIO (bez HA)
+Gr2a;1.15;L;SUFIT;1820/-4930/2800;IO1.DO02;C124;RG-E/A;RG-Q38;"oprawa liniowa • Rząd płd.: środek pasa podciąg (−3,77) – fronty szaf (−6,10); oś stanowiska A";light.bagnowka_gr2a;L1 lokalnie w BoneIO (bez HA)
+Gr2b;1.15;L;SUFIT;5130/-4930/2800;IO1.DO02;C125;RG-E/A;RG-Q38;"oprawa liniowa • Rząd płd.; oś stanowiska B";light.bagnowka_gr2b;L1 lokalnie w BoneIO (bez HA)
+Gr3;1.15;L;SUFIT;6970/-5460/2800;IO1.DO01;D-Gr3;RG-E/A;RG-Q38;downlight 60° • Pas komunikacji wsch. (6,35…7,60) w osi drzwi do domu (−5,46) — próg i stopień;light.bagnowka_gr3;L1 lokalnie w BoneIO (bez HA)
+HA1;1.10;T;E;6600/-9615/1440;—;C099 + C100;R-AUT;RA-Q02;"Główny panel Home Assistant 8″ PoE (200 × 125) wpuszczony w stały panel przy schodach; 230 V w puszce jako rezerwa";switch.bagnowka_ha1;L0 sprzętowo (SATEL/MCB/CO)
+HA1-R;1.10;T;W;11525/-10500/1450;—;C084 + C448;R-AUT;RA-Q01;Dawne miejsce HA1: puszka z zaślepką — rezerwa okablowania;switch.bagnowka_ha1_r;L0 sprzętowo (SATEL/MCB/CO)
+HD01;1.07;T;E;13710/-15370/1200;przepust ekran ↔ szafka RTV;C207;RPral;—;Przepust HDMI między ekranem a szafką RTV.;switch.bagnowka_hd01;L0 sprzętowo (SATEL/MCB/CO)
+HD02;1.09;T;W;13440/-15370/1200;przepust ekran ↔ szafka RTV;C210;R-AUT;—;Przepust HDMI między ekranem a szafką RTV.;switch.bagnowka_hd02;L0 sprzętowo (SATEL/MCB/CO)
+HD04;1.04;T;E;14024/-5878/1200;przepust ekran ↔ szafka RTV;C383;RPral;—;Lokalny przepust HDMI między ekranem i szafką w 1.04.;switch.bagnowka_hd04;L0 sprzętowo (SATEL/MCB/CO)
+HV01;1.14;H;W;3360/-7290/1100;"GW-RA (RS-485); SG1/SG2/EVU ← RG/IO2.DO03–05";C300 C418 C432;R-AUT;—;Pompa ciepła: Modbus RTU + SG-Ready (2 styki) + EVU + zapotrzebowanie CO;sensor.bagnowka_hv01;L0 sprzętowo (SATEL/MCB/CO)
+ISP01;1.14;T;N;830/-9130/1100;ONT → router/firewall;C307;R-AUT;—;Wejście światłowodu z granicy działki do ONT w RACK.;switch.bagnowka_isp01;L0 sprzętowo (SATEL/MCB/CO)
+J1;1.10;L;N;8250/-11610/1650;DIM2.O1 (J1);C078;R-AUT;RA-Q01;"Płaski klosz Ø 60 z tkaniny nad środkiem stołu; spód 90 cm nad blatem; światło w dół i rozproszone";light.bagnowka_j1;L1 lokalnie w BoneIO (bez HA)
+J2;1.10;L;SUFIT;5900/-9078/2660;PWM1.CH1-2 (C);C079;R-AUT;RA-Q01;LED pod noskami 15 stopni (rev2);light.bagnowka_j2;L1 lokalnie w BoneIO (bez HA)
+J3;1.10;L;SUFIT;5600/-13190/2660;PWM1.CH3 (A);C350;R-AUT;RA-Q03;LED w maskownicy karnisza (D1, bez sufitu podwieszanego) nad przeszkleniem HS: świecąca zasłona — brak efektu czarnego lustra;light.bagnowka_j3;L1 lokalnie w BoneIO (bez HA)
+J4a;1.10;L;SUFIT;7200/-10070/2800;DIM3.O1 (J4);D-J4a;R-AUT;RA-Q01;Oś komunikacji, rytm 1,50 m — jeden ciąg z Ku4a i Ku4b;light.bagnowka_j4a;L1 lokalnie w BoneIO (bez HA)
+J4b;1.10;L;SUFIT;8700/-10070/2800;DIM3.O1 (J4);D-J4b;R-AUT;RA-Q01;"Oś komunikacji, rytm 1,50 m; między J4a i J4b nawiew 1.10";light.bagnowka_j4b;L1 lokalnie w BoneIO (bez HA)
+J4c;1.10;L;SUFIT;10200/-10070/2800;DIM3.O1 (J4);D-J4c;R-AUT;RA-Q01;Oś komunikacji, rytm 1,50 m — 0,32 m za pierwszym stopniem: oświetla wejście na schody;light.bagnowka_j4c;L1 lokalnie w BoneIO (bez HA)
+J4d;1.10;L;SUFIT;10945/-12305/2800;DIM3.O1 (J4);D-J4d;R-AUT;RA-Q01;"Przejście jadalnia–salon: 0,60 m od ściany WC (11,54); wolna także przy stole rozłożonym do 340 cm (koniec 10,25)";light.bagnowka_j4d;L1 lokalnie w BoneIO (bez HA)
+K-OK;1.14;H;W;430000/-7780/1100;styk pomocniczy → IO1.DI12;—;R-AUT;RA-Q25;Stycznik okapu 20 A, cewka 24 V DC (w R-AUT);sensor.bagnowka_k_ok;L0 sprzętowo (SATEL/MCB/CO)
+K1a;1.01;L;SUFIT;10680/-5300/2800;IO1.DO01;C001;RPral;RPral-Q01;"downlight 60° • Oś drzwi wejściowych x 10,68 (skrzydło 10,16–11,19); 0,64 m za progiem — twarz wchodzącego, zamek; początek rytmu 1,30 m do węzła z korytarzem (K4a)";light.bagnowka_k1a;L1 lokalnie w BoneIO (bez HA)
+K1b;1.01;L;SUFIT;10680/-6600/2800;IO1.DO01;D-K1b;RPral;RPral-Q01;"downlight 60° • Oś drzwi; y = środek konsoli podwieszanej (−6,20…−7,10) — blat konsoli, klucze; lustra z własnym LED (K2)";light.bagnowka_k1b;L1 lokalnie w BoneIO (bez HA)
+K1c;1.01;L;SUFIT;10680/-7900/2800;IO1.DO01;D-K1c;RPral;RPral-Q01;"downlight 60° • Oś drzwi, rytm 1,30 m; pufa (−7,21…−7,65) i przejście do holu; wywiew 1.01 (−7,40) w osi między K1b i K1c";light.bagnowka_k1c;L1 lokalnie w BoneIO (bez HA)
+K1d;1.01;L;SUFIT;8750/-5460/2800;IO1.DO01;D-K1d;RPral;RPral-Q01;downlight 60° • Przedsionek do garażu: oś drzwi do garażu y −5,46 (skrzydło −5,06…−5,87), środek pasa 7,80–9,70;light.bagnowka_k1d;L1 lokalnie w BoneIO (bez HA)
+K2;1.01;L;W;11488/-5500/1150;PWM2.CH1-2;C002;RPral;RPral-Q02;LED lustra (pionowe pasy) • Dwa pionowe pasy LED na zewnętrznych krawędziach luster pełnej postaci (y −5,10 / −5,90, h 0,30–2,00): twarz i sylwetka oświetlone z boków, bez cieni pod oczami;light.bagnowka_k2;L1 lokalnie w BoneIO (bez HA)
+K4a;1.02;L;SUFIT;10680/-9210/2800;IO1.DO02;C007;RPral;RPral-Q01;downlight 60° • Węzeł: oś wejścia (x 10,68) × oś korytarza (y −9,21 = środek pasa −8,56…−9,86) — wejście, korytarz, schody, jadalnia;light.bagnowka_k4a;L1 lokalnie w BoneIO (bez HA)
+K4b;1.02;L;SUFIT;13000/-9210/2800;IO1.DO02;C346;RPral;RPral-Q01;"downlight 60° • Oś korytarza; x = środek między osiami drzwi WC (12,90) i pralni (13,08) — próg i klamka w świetle";light.bagnowka_k4b;L1 lokalnie w BoneIO (bez HA)
+K4c;1.02;L;SUFIT;15170/-9210/2800;IO1.DO02;C008;RPral;RPral-Q01;"downlight 60° • Oś korytarza; x = środek między drzwiami gabinetu (14,48) i sypialni (14,82); 0,9 m od drzwi łazienki 1.05";light.bagnowka_k4c;L1 lokalnie w BoneIO (bez HA)
+KD01;1.01;K;S;11200/-4580/1200;Wiegand → kontroler w 1.14;C292;RPral;—;Czytnik RFID/PIN przy Dz1 (zintegrowany z domofonem FT-W);binary_sensor.bagnowka_kd01;L1 lokalnie w BoneIO (bez HA)
+KD02;1.01;K;S;9300/-4760/1050;kontroler wejścia (SATEL ACCO-KLCDR lub czytnik SIP) w 1.14;C293;RPral;— (12 V z zasilacza buforowego SATEL);Zamek motoryczny Dz1 12 V + przepust drzwiowy;binary_sensor.bagnowka_kd02;L1 lokalnie w BoneIO (bez HA)
+KG1;1.09;T;W;13175/-13625/0;stereo L;D-KG1;R-AUT;audio;Wylot głośnikowy L (OFC 2×2,5 w peszlu Ø25);switch.bagnowka_kg1;L0 sprzętowo (SATEL/MCB/CO)
+KG2;1.09;T;W;13175/-16485/0;stereo P;D-KG2;R-AUT;audio;Wylot głośnikowy P (OFC 2×2,5 w peszlu Ø25);switch.bagnowka_kg2;L0 sprzętowo (SATEL/MCB/CO)
+KL1;1.01;K;S;11245/-4930/1050;"k1→IO1.DI01; k2→PWM2.IN1";C005;RPral;— (SELV 24 V z PS24);Stacja 2-klaw.: k1 K1 (długie: scena Wyjście), k2 K2;binary_sensor.bagnowka_kl1;L1 lokalnie w BoneIO (bez HA)
+KL10;1.10;K;W;11525/-10100/1050;"k1→IO1.DI01; k2→PWM1.IN1";C082;R-AUT;— (SELV 24 V z PS24);Stacja 2-klaw. przy schodach: k1 J1, k2 J2 schody;binary_sensor.bagnowka_kl10;L1 lokalnie w BoneIO (bez HA)
+KL11;1.10;K;W;9150/-13185/1050;"k1→IO1.DI02; k2→PWM1.IN2; k3→IO2.DI01; k4→IO2.DI02";C083;R-AUT;— (SELV 24 V z PS24);Stacja 4-klaw. na filarku przy tarasie: k1 J1, k2 J3, k3 N7+N8 otwórz, k4 N7+N8 zamknij;binary_sensor.bagnowka_kl11;L1 lokalnie w BoneIO (bez HA)
+KL12;1.12;K;S;7950/-6530/1050;k1→IO1.DI01;C105;R-AUT;— (SELV 24 V z PS24);Przycisk 1-klaw.: impuls bramy garażowej W11;binary_sensor.bagnowka_kl12;L1 lokalnie w BoneIO (bez HA)
+KL13;1.15;K;N;7480/-5860/1050;"k1→IO1.DI02; k2→IO1.DI03";C126;RG-A;— (SELV 24 V z PS24);Stacja 2-klaw.: k1 Gr1, k2 Gr2;binary_sensor.bagnowka_kl13;L1 lokalnie w BoneIO (bez HA)
+KL2;1.02;K;N;15080/-9870/1050;"k1→IO1.DI02; k2→IO1.DI03";C011;RPral;— (SELV 24 V z PS24);Stacja 2-klaw.: k1 K4, k2 KN-P2 ręcznie;binary_sensor.bagnowka_kl2;L1 lokalnie w BoneIO (bez HA)
+KL24;1.09;K;W;13445/-13100/1050;"k1→IO1.DI03; k2→IO1.DI04; k3→PWM2.IN1; k4→PWM2.IN2; k5→IO2.DI03; k6→IO2.DI04";C416;R-AUT;— (SELV 24 V z PS24);Stacja 6-klaw. salonu (3×2) obok PN3: k1 S1, k2 S2, k3 S3, k4 S4, k5 N5+N6 otwórz, k6 N5+N6 zamknij;binary_sensor.bagnowka_kl24;L1 lokalnie w BoneIO (bez HA)
+KL25;1.10;K;E;6600/-9615/1100;"k1→IO1.DI05; k2→PWM1.IN3; k3→PWM1.IN5; k4→IO1.DI06; k4→PWM1.IN6";C417;R-AUT;— (SELV 24 V z PS24);Włącznik 4-klaw. w stałym panelu przy schodach: k1 robocze Ku1 (przytrzymanie: główne Ku4), k2 półwysep Ku2 (przytrzymanie: ściemnianie), k3 dekoracyjne Ku6 (przytrzymanie: cokół Ku3), k4 wyłącz kuchnię;binary_sensor.bagnowka_kl25;L1 lokalnie w BoneIO (bez HA)
+KL26;1.11;K;N;3200/-13185/1100;"k1→IO1.DI05; k2→IO1.DI06; k2→PWM1.IN6 (styki równolegle z KL25.k1 i k4)";C465;R-AUT;— (SELV 24 V z PS24);Włącznik 2-klaw. przy drzwiach tarasowych O7 (strona klamki): k1 robocze Ku1, k2 wyłącz kuchnię;binary_sensor.bagnowka_kl26;L1 lokalnie w BoneIO (bez HA)
+KL3;1.04;K;N;15100/-7340/1050;"k1→IO1.DI04; k2→IO3.DI01; k3→IO3.DI02; k4→PWM2.IN6";C025;RPral;— (SELV 24 V z PS24);Stacja 4-klaw. przy wejściu: k1 G1, k2 N1+N2 ↑, k3 N1+N2 ↓, k4 LED karnisza G3 [rev2];binary_sensor.bagnowka_kl3;L1 lokalnie w BoneIO (bez HA)
+KL4;1.04;K;W;17431/-5809/700;"k1→IO1.DI05; k2→PWM2.IN7";C028;RPral;— (SELV 24 V z PS24);Stacja 2-klaw. przy sofie: k1 G1, k2 LED karnisza G3 [rev2];binary_sensor.bagnowka_kl4;L1 lokalnie w BoneIO (bez HA)
+KL5;1.05;K;E;15630/-9430/1050;"k1→IO2.DI01; k2→IO2.DI02; k3→PWM1.IN1";C040;RPral;— (SELV 24 V z PS24);Stacja 3-klaw.: k1 Ł1, k2 lustro: krótko LED Ł2, długo mata W1 (30 min), k3 Ł3 / tryb dzień-noc-ręczny [rev2];binary_sensor.bagnowka_kl5;L1 lokalnie w BoneIO (bez HA)
+KL6;1.07;K;W;17620/-13730/700;"k1→IO2.DI03; k2→IO2.DI04 + IO3.DI05 + PWM2.IN3";C049;RPral;— (SELV 24 V z PS24);Stacja 2-klaw. przy łóżku (garderoba): k1 SM2, k2 scena Dobranoc;binary_sensor.bagnowka_kl6;L1 lokalnie w BoneIO (bez HA)
+KL7;1.07;K;W;17620/-16870/700;"k1→IO2.DI05; k2→IO2.DI06 + IO3.DI06 + PWM2.IN4";C051;RPral;— (SELV 24 V z PS24);Stacja 2-klaw. przy łóżku (okno): k1 SM3, k2 scena Dobranoc;binary_sensor.bagnowka_kl7;L1 lokalnie w BoneIO (bez HA)
+KL8;1.07;K;S;15150/-10040/1050;"k1→IO2.DI07; k2→PWM2.IN2; k3→IO3.DI07; k4→IO3.DI08";C056;RPral;— (SELV 24 V z PS24);Stacja 4-klaw. przy wejściu: k1 SM1, k2 SM4, k3 N3+N4 otwórz, k4 N3+N4 zamknij;binary_sensor.bagnowka_kl8;L1 lokalnie w BoneIO (bez HA)
+KL9;1.08;K;S;12360/-10040/1050;"k1→IO2.DI08; k2→PWM1.IN2";C063;RPral;— (SELV 24 V z PS24);Stacja 2-klaw.: k1 WC1, k2 WC2;binary_sensor.bagnowka_kl9;L1 lokalnie w BoneIO (bez HA)
+KN-1.11;1.11;H;E;2635/-12830/2450;"przekaźnik prądowy PP-OK (próg 0,15 A na C095) → siłownik; stan → IO1.DI13";C462;R-AUT;RA-Q25;Nawiew kompensacyjny okapu Ø160 z przepustnicą, otwierany razem z okapem;sensor.bagnowka_kn_1.11;L0 sprzętowo (SATEL/MCB/CO)
+KN-P1;1.01;L;E;9700/-7300/300;IO1.DO03;C349;RPral;RPral-Q01;nocna dopuszkowa • Ściana zach., h 0,30 — światło nocne na drodze drzwi wejściowe → hol;light.bagnowka_kn_p1;L1 lokalnie w BoneIO (bez HA)
+KN-P2;1.02;L;E;13900/-8219/300;IO1.DO04;C352;RPral;RPral-Q01;"Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K; zasilanie z wyjścia DO [rev2]";light.bagnowka_kn_p2;L1 lokalnie w BoneIO (bez HA)
+KT01;1.01;T;S;10760/-4760/1100;Z01;C236;RPral;— (SATEL);Kontaktron, drzwi Dz1.;switch.bagnowka_kt01;L0 sprzętowo (SATEL/MCB/CO)
+KT02;1.03;T;S;12940/-4770/1100;Z02;C237;RPral;— (SATEL);Kontaktron, okno północne.;switch.bagnowka_kt02;L0 sprzętowo (SATEL/MCB/CO)
+KT03;1.04;T;S;14920/-3540/1100;Z03;C238;RPral;— (SATEL);Kontaktron, okno północne.;switch.bagnowka_kt03;L0 sprzętowo (SATEL/MCB/CO)
+KT04;1.04;T;W;17760/-5200/1100;Z04;C239;RPral;— (SATEL);Kontaktron, okno wschodnie.;switch.bagnowka_kt04;L0 sprzętowo (SATEL/MCB/CO)
+KT05;1.05;T;W;17760/-8670/1100;Z05;C240;RPral;— (SATEL);Kontaktron, okno łazienki.;switch.bagnowka_kt05;L0 sprzętowo (SATEL/MCB/CO)
+KT06;1.06;T;W;17760/-12240/1100;Z06;C241;RPral;— (SATEL);Kontaktron, okno garderoby.;switch.bagnowka_kt06;L0 sprzętowo (SATEL/MCB/CO)
+KT07;1.07;T;N;15340/-17450/1100;Z07;C242;RPral;— (SATEL);Kontaktron, okno sypialni.;switch.bagnowka_kt07;L0 sprzętowo (SATEL/MCB/CO)
+KT08;1.09;T;N;11370/-17450/2280;Z08;C243;R-AUT;— (SATEL);Kontaktron, okno salonu;switch.bagnowka_kt08;L0 sprzętowo (SATEL/MCB/CO)
+KT09;1.10;T;N;7240/-13340/2280;Z09;C244;R-AUT;— (SATEL);Kontaktron, przeszklenie tarasowe;switch.bagnowka_kt09;L0 sprzętowo (SATEL/MCB/CO)
+KT10;1.11;T;E;2430/-10970/2240;Z10;C245;R-AUT;— (SATEL);"O1 jest oknem stałym — kontaktron zbędny; w puszce akustyczna czujka zbicia szkła na tym samym przewodzie (P-32)";switch.bagnowka_kt10;L0 sprzętowo (SATEL/MCB/CO)
+KT11;1.11;T;N;3800/-13400/2280;Z11;C246;R-AUT;— (SATEL);Kontaktron, okno kuchni południowe;switch.bagnowka_kt11;L0 sprzętowo (SATEL/MCB/CO)
+KT13;1.15;T;E;-80000/-3060/1100;Z13;C248;RG-A;— (SATEL);Kontaktron, okno garażu.;switch.bagnowka_kt13;L0 sprzętowo (SATEL/MCB/CO)
+KT14;1.12;T;S;7750/-5510/1100;Z14;C249;R-AUT;— (SATEL);Kontaktron, przejście garaż/dom.;switch.bagnowka_kt14;L0 sprzętowo (SATEL/MCB/CO)
+Ku1a;1.11;L;SUFIT;3000/-12870/2800;IO1.DO01 (Ku1);C344;R-AUT;RA-Q02;"Linia blatu; oś szafki 60 przy płycie od płd.; nad płytą (−11,97…−12,57) tylko światło okapu";light.bagnowka_ku1a;L1 lokalnie w BoneIO (bez HA)
+Ku1b;1.11;L;SUFIT;3000/-11670/2800;IO1.DO01 (Ku1);C345;R-AUT;RA-Q02;"Linia blatu; oś szafki 60 między zlewem a płytą — główny blat roboczy";light.bagnowka_ku1b;L1 lokalnie w BoneIO (bez HA)
+Ku1c;1.11;L;SUFIT;3000/-10970/2800;IO1.DO01 (Ku1);C087;R-AUT;RA-Q02;"Linia blatu; oś zlewu 80 = oś okna O1";light.bagnowka_ku1c;L1 lokalnie w BoneIO (bez HA)
+Ku1d;1.11;L;SUFIT;3000/-10270/2800;IO1.DO01 (Ku1);C457;R-AUT;RA-Q02;"Linia blatu; oś modułu zmywarki (−9,97…−10,57)";light.bagnowka_ku1d;L1 lokalnie w BoneIO (bez HA)
+Ku1e;1.11;L;SUFIT;3000/-9600/2800;IO1.DO01 (Ku1);C458;R-AUT;RA-Q02;"Linia blatu x 3,00, rytm ok. 0,70 m; 12,5 cm przed licem szafki kącika kawowego (w E5 wypadała nad szafką)";light.bagnowka_ku1e;L1 lokalnie w BoneIO (bez HA)
+Ku2;1.11;L;N;5058/-11985/1710;PWM1.CH6 (Ku2);C088;R-AUT;RA-Q03;"Smukła lampa 140 cm w osi i w środku blatu; spód 80 cm nad blatem; 24 V — ściemnianie w R-AUT/PWM1";light.bagnowka_ku2;L1 lokalnie w BoneIO (bez HA)
+Ku3;1.11;L;S;3261/-9640/60;PWM1.CH4-5 (A);C089;R-AUT;RA-Q03;LED w cokole ciągu zach. i półwyspu od strony przejścia — światło nocne, podświetlona posadzka przejścia;light.bagnowka_ku3;L1 lokalnie w BoneIO (bez HA)
+Ku4a;1.11;L;SUFIT;4200/-10070/2800;IO1.DO13 (Ku4);C459;R-AUT;RA-Q01;"Oś komunikacji y −10,07, rytm 1,50 m; 0,46 m przed frontami piekarnika i lodówki; w jednej linii z wywiewem 1.11 (x 4,20)";light.bagnowka_ku4a;L1 lokalnie w BoneIO (bez HA)
+Ku4b;1.11;L;SUFIT;5700/-10070/2800;IO1.DO13 (Ku4);C460;R-AUT;RA-Q01;Oś komunikacji, rytm 1,50 m — przy wejściu z płn. i końcu półwyspu;light.bagnowka_ku4b;L1 lokalnie w BoneIO (bez HA)
+Ku6;1.11;L;E;2830/-9346/1552;PWM1.CH7 (A);C461;R-AUT;RA-Q03;LED w spodzie szafek nad kącikiem kawowym, profil wpuszczany przy froncie, 91 cm, klosz opalowy;light.bagnowka_ku6;L1 lokalnie w BoneIO (bez HA)
+LAN01;1.04;T;S;16200/-3790/300;"SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)";C203 C204;RPral;—;Biurko, dwa niezależne porty.;switch.bagnowka_lan01;L0 sprzętowo (SATEL/MCB/CO)
+LAN02;1.07;T;E;13680/-15000/300;"SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)";C205 C206;RPral;—;RTV, dwa niezależne porty.;switch.bagnowka_lan02;L0 sprzętowo (SATEL/MCB/CO)
+LAN03;1.09;T;W;13445/-15000/300;"SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)";C208 + C209;R-AUT;—;RTV, dwa niezależne porty;switch.bagnowka_lan03;L0 sprzętowo (SATEL/MCB/CO)
+LAN08;1.04;T;E;14035/-5644/300;"SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)";C381 C382;RPral;—;Dwa niezależne porty RJ45 przy nowej lokalizacji RTV.;switch.bagnowka_lan08;L0 sprzętowo (SATEL/MCB/CO)
+LN01;1.04;L;W;17620/-6900/250;IO1.DO07;C387;RPral;RPral-Q01;nocna dopuszkowa • Ściana wsch. przy końcu sofy-łóżka, h 0,25 — nocna droga do drzwi i łazienki;light.bagnowka_ln01;L1 lokalnie w BoneIO (bez HA)
+LN02;1.07;L;S;16450/-13480/250;IO2.DO07;C389;RPral;RPral-Q03;nocna dopuszkowa • Ściana płn. strefy łóżka, h 0,25 — nocna droga do garderoby i łazienki;light.bagnowka_ln02;L1 lokalnie w BoneIO (bez HA)
+LS01;1.14;H;S;2810/-7050/1100;"Modbus/API → GW-RA; ECO ← RA lokalnie; zapotrzebowanie → C432 do PC";C297;R-AUT;RA-Q10;Listwa strefowa 230/24 V (8 stref, siłowniki NO 24 V) przy rozdzielaczu CO01;sensor.bagnowka_ls01;L0 sprzętowo (SATEL/MCB/CO)
+LS02;1.03;H;W;13585/-7350/1100;Modbus → GW-RPral (C430);C298;RPral;RPral-Q15;Listwa strefowa 230/24 V (8 stref, siłowniki NO 24 V) przy rozdzielaczu CO02;sensor.bagnowka_ls02;L0 sprzętowo (SATEL/MCB/CO)
+MAN01;1.01;T;E;7900/-5950/1500;magistrala KPD;C290;RPral;— (SATEL);Manipulator w szafie wejściowej.;switch.bagnowka_man01;L0 sprzętowo (SATEL/MCB/CO)
+MAN02;1.14;T;W;155000/-8215/1500;magistrala KPD;C291;R-AUT;— (SATEL);Manipulator serwisowy.;switch.bagnowka_man02;L0 sprzętowo (SATEL/MCB/CO)
+MW1;1.01;K;SUFIT;10150/-6850/2800;IO1.DI06 + PWM2.IN5;C004;RPral;— (SELV 24 V z PS24);Czujnik obecności mmWave/HF 24 V DC, wyjście NO, regulacja zasięgu i progu jasności, puszka sufitowa Ø60 → K1/K2 dzień-noc;binary_sensor.bagnowka_mw1;L1 lokalnie w BoneIO (bez HA)
+MW3;1.05;K;SUFIT;16200/-8760/2800;IO2.DI10 + PWM1.IN3;C034;RPral;— (SELV 24 V z PS24);Czujnik obecności mmWave/HF 24 V DC, wyjście NO, regulacja zasięgu i progu jasności, puszka sufitowa Ø60 → Ł1/Ł3 dzień-noc;binary_sensor.bagnowka_mw3;L1 lokalnie w BoneIO (bez HA)
+MW4;1.08;K;SUFIT;12200/-10420/2800;IO2.DI11 + PWM1.IN4;C062;RPral;— (SELV 24 V z PS24);Czujnik obecności mmWave/HF 24 V DC, wyjście NO, regulacja zasięgu i progu jasności, puszka sufitowa Ø60 → WC1/WC2 dzień-noc;binary_sensor.bagnowka_mw4;L1 lokalnie w BoneIO (bez HA)
+MW5;1.10;K;SUFIT;11180/-9490/2800;IO1.DI07 + PWM1.IN4;C080;R-AUT;— (SELV 24 V z PS24);Czujnik obecności mmWave/HF 24 V DC, wyjście NO, regulacja zasięgu i progu jasności, puszka sufitowa Ø60 → J2 schody dzień-noc;binary_sensor.bagnowka_mw5;L1 lokalnie w BoneIO (bez HA)
+N1;1.04;K;W;17605/-4730/1100;IO3.DO01 ZAŁ / DO02 KIER;C029;RPral;RPral-Q09;Żaluzja fasadowa okno wschodnie, napęd 230 V;binary_sensor.bagnowka_n1;L1 lokalnie w BoneIO (bez HA)
+N2;1.04;K;S;15660/-3800/1100;IO3.DO03 ZAŁ / DO04 KIER;C030;RPral;RPral-Q09;Żaluzja fasadowa okno północne, napęd 230 V;binary_sensor.bagnowka_n2;L1 lokalnie w BoneIO (bez HA)
+N3;1.07;K;N;16180/-17260/1100;IO3.DO05 ZAŁ / DO06 KIER;C058;RPral;RPral-Q09;Żaluzja fasadowa okno sypialni, 230 V;binary_sensor.bagnowka_n3;L1 lokalnie w BoneIO (bez HA)
+N4;1.07;K;N;14373/-17256/1100;IO3.DO07 ZAŁ / DO08 KIER;C059;RPral;RPral-Q09;Karnisz elektryczny sypialni, 230 V;binary_sensor.bagnowka_n4;L1 lokalnie w BoneIO (bez HA)
+N5;1.09;K;N;12880/-17260/2300;IO2.DO01 ZAŁ / DO02 KIER;C076;R-AUT;RA-Q06;Żaluzja fasadowa przeszklenie salonu, 230 V;binary_sensor.bagnowka_n5;L1 lokalnie w BoneIO (bez HA)
+N6;1.09;K;N;10030/-17060/2300;IO2.DO03 ZAŁ / DO04 KIER;C077;R-AUT;RA-Q06;Karnisz elektryczny salonu, 230 V;binary_sensor.bagnowka_n6;L1 lokalnie w BoneIO (bez HA)
+N7;1.10;K;N;8750/-13140/2300;IO2.DO05 ZAŁ / DO06 KIER;C085;R-AUT;RA-Q06;Żaluzja fasadowa przeszklenie jadalni, 230 V;binary_sensor.bagnowka_n7;L1 lokalnie w BoneIO (bez HA)
+N8;1.10;K;E;5640/-13080/2300;IO2.DO07 ZAŁ / DO08 KIER;C086;R-AUT;RA-Q06;Karnisz elektryczny jadalni, napęd nad filarem między półwyspem a oknem, 230 V;binary_sensor.bagnowka_n8;L1 lokalnie w BoneIO (bez HA)
+PC-AUT;1.14;G;W;3360/-7390/1200;—;C335;R-AUT;RA-Q10;Automatyka PC + pompy obiegowe + LS01 (B1);switch.bagnowka_pc_aut;Zasilanie 230/400V
+PG1;1.14;L;SUFIT;2230/-7850/2800;IO1.DO05;C113;R-AUT;RA-Q02;"oprawa liniowa • 0,61–0,69 m przed frontami pompy ciepła i zasobnika (2,84–2,92): światło na urządzenia i rozdzielacz CO01; obok belki Poz-0.3 (2,38…2,62) — puszka poza belką";light.bagnowka_pg1;L1 lokalnie w BoneIO (bez HA)
+PIR01;1.01;T;W;11250/-6490/2400;Z22;C258;RPral;— (SATEL);Czujka alarmowa PIR/dualna. Zweryfikować pole detekcji.;switch.bagnowka_pir01;L0 sprzętowo (SATEL/MCB/CO)
+PIR02;1.02;T;SUFIT;14614/-8922/2800;Z23;C259;RPral;— (SATEL);Mini PIR alarmowy wpuszczany w sufit. Pole ruchu w poprzek wyjścia z 1.04.;switch.bagnowka_pir02;L0 sprzętowo (SATEL/MCB/CO)
+PIR03;1.09;T;E;9275/-13670/2400;Z24;C260;R-AUT;— (SATEL);Czujka PIR/dualna na ścianie zach. salonu (pole do sprawdzenia);switch.bagnowka_pir03;L0 sprzętowo (SATEL/MCB/CO)
+PIR04;1.10;T;W;11525/-10120/2400;Z25;C261;R-AUT;— (SATEL);Czujka PIR/dualna na ścianie WC (pole do sprawdzenia);switch.bagnowka_pir04;L0 sprzętowo (SATEL/MCB/CO)
+PIR05;1.15;T;N;7150/-6030/2400;Z26;C262;RG-A;— (SATEL);Czujka alarmowa PIR/dualna. Zweryfikować pole detekcji.;switch.bagnowka_pir05;L0 sprzętowo (SATEL/MCB/CO)
+PIR08;1.07;K;SUFIT;14797/-12891/2800;IO2.DI12;C385;RPral;— (SELV 24 V z PS24);PIR kierunkowy (nie-alarmowy) przejścia sypialni 24 V, NO → SM5;binary_sensor.bagnowka_pir08;L1 lokalnie w BoneIO (bez HA)
+PN1;1.05;G;E;15630/-9690/1450;—;C037 C038;RPral;RPral-Q03;Tablet PoE 8–10″ w puszce głębokiej 2×Ø60 (rezerwa 230 V w drugiej komorze, zaślepiona);switch.bagnowka_pn1;Zasilanie 230/400V
+PN2;1.07;G;W;15450/-11090/1450;—;C053 C054;RPral;RPral-Q03;Tablet PoE 8–10″ w puszce głębokiej (rezerwa 230 V);switch.bagnowka_pn2;Zasilanie 230/400V
+PN3;1.09;G;W;13445/-13380/1450;—;C072 + C073;R-AUT;RA-Q01;Tablet PoE 10″ (rezerwa 230 V), obok KL24;switch.bagnowka_pn3;Zasilanie 230/400V
+PNO01;1.04;K;N;16300/-6466/200;IO1.DI08;C386;RPral;— (SELV 24 V z PS24);Czujnik ruchu przypodłogowy 12–24 V, wąskie pole, wyjście NO → LN01;binary_sensor.bagnowka_pno01;L1 lokalnie w BoneIO (bez HA)
+PNO02;1.07;K;N;15600/-16175/200;IO2.DI13;C388;RPral;— (SELV 24 V z PS24);Czujnik ruchu przypodłogowy 12–24 V, wąskie pole, wyjście NO → LN02;binary_sensor.bagnowka_pno02;L1 lokalnie w BoneIO (bez HA)
+PS24-RA;1.14;G;E;265/-7580/1200;—;—;R-AUT;RA-Q13;Zasilacz 24 V DC 10 A + DC-UPS + akumulator 7 Ah (R-AUT);switch.bagnowka_ps24_ra;Zasilanie 230/400V
+PS24-RG;1.15;G;N;3205/-6545/1200;—;—;RG-E/A;RG-Q37;Zasilacz 24 V DC 10 A + DC-UPS + akumulator 7 Ah (RG-A);switch.bagnowka_ps24_rg;Zasilanie 230/400V
+PS24-RPral;1.03;G;N;12170/-8194/1200;—;—;RPral;RPral-Q16;Zasilacz 24 V DC 10 A + DC-UPS + akumulator 7 Ah;switch.bagnowka_ps24_rpral;Zasilanie 230/400V
+Pr1a;1.03;L;SUFIT;12600/-5220/2800;IO1.DO05;C353;RPral;RPral-Q01;"downlight 60° • x 12,60 = 0,30–0,34 m przed frontami (12,26–12,30): światło na front i wnętrze pralki; y = oś słupka pralka + suszarka (−5,22)";light.bagnowka_pr1a;L1 lokalnie w BoneIO (bez HA)
+Pr1b;1.03;L;SUFIT;12600/-6840/2800;IO1.DO05;C013;RPral;RPral-Q01;"downlight 60° • Linia frontów jw.; y = oś pary szaf gospodarczych (−6,22…−7,45); kosz zrzutu (−5,89) między oprawami";light.bagnowka_pr1b;L1 lokalnie w BoneIO (bez HA)
+S1a;1.09;L;SUFIT;11250/-15060/2800;DIM1.O1 (S1);C065;R-AUT;RA-Q01;"Nad środkiem stolika kawowego, na osi TV; 0,9 m od głów na szezlongu";light.bagnowka_s1a;L1 lokalnie w BoneIO (bez HA)
+S1b;1.09;L;SUFIT;12490/-12900/2800;DIM1.O1 (S1);C066;R-AUT;RA-Q01;"Oś kominka (11,52…13,46); 0,29 m od lica — światło ślizgowe na okładzinie";light.bagnowka_s1b;L1 lokalnie w BoneIO (bez HA)
+S2a;1.09;L;SUFIT;12300/-13760/2800;DIM1.O2 (S2);C067;R-AUT;RA-Q01;"x: połowa odstępu stolik–szafka RTV; y: oś TV + 1,30 = linia boku szafki RTV; 0,62 m od głowy w fotelu";light.bagnowka_s2a;L1 lokalnie w BoneIO (bez HA)
+S2b;1.09;L;SUFIT;12300/-16360/2800;DIM1.O2 (S2);D-S2b;R-AUT;RA-Q01;Symetrycznie: oś TV − 1,30 = linia drugiego boku szafki;light.bagnowka_s2b;L1 lokalnie w BoneIO (bez HA)
+S3;1.09;L;SUFIT;9280/-17150/2660;PWM2.CH1-2 (C);C068;R-AUT;RA-Q01;"LED w maskownicy karnisza nad przeszkleniem płd. (D1): świecąca zasłona wieczorem; nad sofą sufit gładki (nadciąg Poz-0.1 — brak podciągu do maskowania)";light.bagnowka_s3;L1 lokalnie w BoneIO (bez HA)
+S4;1.09;L;SUFIT;13420/-16280/2660;PWM2.CH3-4 (C);C347;R-AUT;RA-Q01;"Dwie linie LED we wnękach płytkiej zabudowy TV Ś8 (D2): górna świeci na ścianę do sufitu, dolna na szafkę RTV; 2 × 300 lm/m; w scenie Film tło za ekranem (bias light)";light.bagnowka_s4;L1 lokalnie w BoneIO (bez HA)
+SAT-AC;1.14;G;E;730/-7760/1100;—;C341;RG-E/A;RG-Q36;Zasilanie obudowy SATEL (transformator 40 VA + akumulator 17 Ah);switch.bagnowka_sat_ac;Zasilanie 230/400V
+SAT-ORS;1.14;T;E;730/-7760/1100;"OUT4 → RPral IO1.DI09 (PIR02); OUT6 → RP1 IO1.DI10/11 (PIR06/07); OUT5 → HV02 STOP";C396 C397;R-AUT;—;INT-ORS: wyjścia przekaźnikowe SATEL → wejścia rozdzielnic (PIR-LOG, ZRZUT alarm, STOP AHU);switch.bagnowka_sat_ors;L0 sprzętowo (SATEL/MCB/CO)
+SAT01;1.14;T;E;730/-7760/1100;centrala;C305;R-AUT;— (SATEL);"Centrala INTEGRA 64 Plus z akumulatorem 17 Ah; integracja z HA wyłącznie przez ETHM-1 Plus (C305, LAN, VLAN 30); INT-RS Plus nie stosuje się [rev2]";switch.bagnowka_sat01;L0 sprzętowo (SATEL/MCB/CO)
+SM1a;1.07;L;SUFIT;14860/-10850/2800;DIM1.O1 (SW1 ← IO2.DO09);C044;RPral;RPral-Q03;"downlight 60° • Wspólna oś przejścia i pasa przed łóżkiem x 14,86: środek przejścia front szafy (14,37) – ściana (15,46) = 14,92, środek pasa komoda (14,14) – łóżko (15,46) = 14,80; 0,85 m za drzwiami";light.bagnowka_sm1a;L1 lokalnie w BoneIO (bez HA)
+SM1b;1.07;L;SUFIT;14860/-12240/2800;DIM1.O1 (SW1 ← IO2.DO09);D-SM1b;RPral;RPral-Q03;"downlight 60° • Oś przejścia; y = oś drzwi do garderoby (−11,83…−12,64)";light.bagnowka_sm1b;L1 lokalnie w BoneIO (bez HA)
+SM1c;1.07;L;SUFIT;14860/-14280/2800;DIM1.O1 (SW1 ← IO2.DO09);D-SM1c;RPral;RPral-Q03;"downlight 60° • Pas między komodą TV (14,14) a nogami łóżka (15,46); y = oś łóżka + 1,00 — poza polem widzenia leżącego";light.bagnowka_sm1c;L1 lokalnie w BoneIO (bez HA)
+SM1d;1.07;L;SUFIT;14860/-16270/2800;DIM1.O1 (SW1 ← IO2.DO09);D-SM1d;RPral;RPral-Q03;"downlight 60° • y = oś łóżka − 1,00; para symetryczna względem osi łóżka i TV; nawiew między SM1c i SM1d";light.bagnowka_sm1d;L1 lokalnie w BoneIO (bez HA)
+SM2;1.07;L;W;17560/-13975/750;IO2.DO04;C045;RPral;RPral-Q03;Kinkiet przy łóżku (strona garderoby);light.bagnowka_sm2;L1 lokalnie w BoneIO (bez HA)
+SM3;1.07;L;W;17560/-16490/750;IO2.DO05;C046;RPral;RPral-Q03;Kinkiet przy łóżku (strona okna);light.bagnowka_sm3;L1 lokalnie w BoneIO (bez HA)
+SM4;1.07;L;SUFIT;13660/-17150/2660;PWM2.CH3-4;C047;RPral;RPral-Q02;profil LED • LED w maskownicy karnisza nad przeszkleniem płd. (D1), od ściany do ściany — świecąca zasłona;light.bagnowka_sm4;L1 lokalnie w BoneIO (bez HA)
+SM5;1.07;L;S;14238/-10127/1100;IO2.DO06;C351;RPral;RPral-Q03;"Taśma LED nocna w blendzie przypodłogowej, 2700 K, stały poziom; zasilacz 24 V 20 W w zabudowie 1.06 (rewizja)";light.bagnowka_sm5;L1 lokalnie w BoneIO (bez HA)
+SM7;1.07;L;E;13740/-16090/1500;RPral/PWM2.CH6-7 (KL8.k2 dwuklik);D-SM7;RPral;RPral-Q02;profil LED • Zabudowa TV Ś8 jak w salonie (D2): LED góra + dół, tło do oglądania TV z łóżka;light.bagnowka_sm7;L1 lokalnie w BoneIO (bez HA)
+SY01;1.15;T;W;7890/-700/1100;OUT1/OUT2;C294;RG-A;— (SATEL);Sygnalizator zewnętrzny. Lokalizacja do uzgodnienia.;switch.bagnowka_sy01;L0 sprzętowo (SATEL/MCB/CO)
+Sp1;1.13;L;SUFIT;5000/-7880/2800;IO1.DO04 (Sp1);C107;R-AUT;RA-Q02;oś przejścia spiżarni;light.bagnowka_sp1;L1 lokalnie w BoneIO (bez HA)
+Sp2a;1.13;L;N;6040/-8800/1545;IO1.DO06;C108;R-AUT;RA-Q02;LED pod najniższą półką wsch.;light.bagnowka_sp2a;L1 lokalnie w BoneIO (bez HA)
+Sp2b;1.13;L;S;4170/-7240/2045;IO1.DO06;C348;R-AUT;RA-Q02;LED pod najniższą półką płn.;light.bagnowka_sp2b;L1 lokalnie w BoneIO (bez HA)
+TH01;1.03;H;W;13580/-6830/1500;GW-RPral (RS-485);C283;RPral;—;Czujnik RH/T Modbus RTU 24 V;sensor.bagnowka_th01;L0 sprzętowo (SATEL/MCB/CO)
+TH02;1.07;H;W;14650/-13560/1500;GW-RPral (RS-485);C284;RPral;—;Czujnik CO₂/RH/T (NDIR) Modbus RTU 24 V;sensor.bagnowka_th02;L0 sprzętowo (SATEL/MCB/CO)
+TH03;1.09;H;E;9275/-13400/1500;GW-R-AUT (RS-485);C285;R-AUT;—;Czujnik CO₂/RH/T (Modbus RTU) na ścianie zach., nad końcem sofy;sensor.bagnowka_th03;L0 sprzętowo (SATEL/MCB/CO)
+TK01;1.09;H;S;13260/-12299/2300;"w szereg z cewką K-OK; stan → IO1.DI11";C296;R-AUT;— (24 V PS24-RA);Termostat bimetaliczny NC 24 V przy czopuchu kominka (próg 60 °C): rozwiera cewkę K-OK okapu;sensor.bagnowka_tk01;L0 sprzętowo (SATEL/MCB/CO)
+TP01;1.01;H;E;10530/-6320/0;→ TS01 wejście FS;—;RPral;—;Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny;sensor.bagnowka_tp01;L0 sprzętowo (SATEL/MCB/CO)
+TP02;1.05;H;E;16340/-9500/0;→ TS05 wejście FS;—;RPral;—;Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny;sensor.bagnowka_tp02;L0 sprzętowo (SATEL/MCB/CO)
+TP03;1.08;H;N;12300/-11030/0;→ TS07 wejście FS;—;RPral;—;Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny;sensor.bagnowka_tp03;L0 sprzętowo (SATEL/MCB/CO)
+TP04;1.10;H;W;10700/-11630/0;→ TS09 wejście FS;—;R-AUT;—;Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny;sensor.bagnowka_tp04;L0 sprzętowo (SATEL/MCB/CO)
+TP05;1.11;H;E;4010/-11170/0;→ TS10 wejście FS;—;R-AUT;—;Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny;sensor.bagnowka_tp05;L0 sprzętowo (SATEL/MCB/CO)
+TP07;1.03;H;E;12650/-6350/0;→ TS03 wejście FS;—;RPral;—;Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny [rev2];sensor.bagnowka_tp07;L0 sprzętowo (SATEL/MCB/CO)
+TS01;1.01;H;S;11380/-4920/1500;→ LS02 strefa Z5 (sterujący);C423;RPral;— (24 V z LS);Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS02.Z5 (1.01 + 1.02) [rev2];sensor.bagnowka_ts01;L0 sprzętowo (SATEL/MCB/CO)
+TS02;1.02;H;N;15080/-9570/1500;"→ LS02 wejście czujnika niesterującego; jeśli listwa nie obsługuje — GW-RPral (Modbus / 1-Wire)";C424;RPral;— (24 V z LS);Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — POMIAROWY (1.02) [rev2];sensor.bagnowka_ts02;L0 sprzętowo (SATEL/MCB/CO)
+TS03;1.03;H;W;13580/-6600/1500;→ LS02 strefa Z6 (sterujący);C425;RPral;— (24 V z LS);Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS02.Z6 (1.03) [rev2];sensor.bagnowka_ts03;L0 sprzętowo (SATEL/MCB/CO)
+TS04;1.04;H;N;15100/-7040/1500;→ LS02 strefa Z1 (sterujący);C426;RPral;— (24 V z LS);Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS02.Z1 (1.04) [rev2];sensor.bagnowka_ts04;L0 sprzętowo (SATEL/MCB/CO)
+TS05;1.05;H;E;15630/-10150/1500;→ LS02 strefa Z2 (sterujący);C039;RPral;— (24 V z LS);Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS02.Z2 (1.05) [rev2];sensor.bagnowka_ts05;L0 sprzętowo (SATEL/MCB/CO)
+TS06;1.07;H;W;15450/-11510/1500;→ LS02 strefa Z3 (sterujący);C055;RPral;— (24 V z LS);Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS02.Z3 (1.07 + 1.06) [rev2];sensor.bagnowka_ts06;L0 sprzętowo (SATEL/MCB/CO)
+TS07;1.08;H;S;12360/-9740/1500;→ LS02 strefa Z4 (sterujący);C427;RPral;— (24 V z LS);Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS02.Z4 (1.08) [rev2];sensor.bagnowka_ts07;L0 sprzętowo (SATEL/MCB/CO)
+TS08;1.09;H;W;13445/-13590/1500;LS02.Z7 (propozycja P-152 dla CO02.12–13);C074;R-AUT;— (24 V z LS);Czujnik temperatury strefy salonu (sterujący LS01.Z1), za panelem PN3;sensor.bagnowka_ts08;L0 sprzętowo (SATEL/MCB/CO)
+TS09;1.10;H;W;11525/-10300/1500;→ LS01 strefa Z2 (sterujący);C428;R-AUT;— (24 V z LS);Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS01.Z2 (1.10);sensor.bagnowka_ts09;L0 sprzętowo (SATEL/MCB/CO)
+TS10;1.11;H;N;4414/-13185/1500;→ LS01 strefa Z3 (sterujący);C101;R-AUT;— (24 V z LS);Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS01.Z3 (1.11);sensor.bagnowka_ts10;L0 sprzętowo (SATEL/MCB/CO)
+TS17;1.15;H;S;7600/-4950/1500;LS01.Z4 (propozycja P-151);D-TS17;RG-A;24 V LS;Termostat garażu CO01.04–06 (8–12 °C);sensor.bagnowka_ts17;L0 sprzętowo (SATEL/MCB/CO)
+UP-RG;1.15;T;E;900/-6550/1100;"SW-DIN-RG → SW-A / SW-B (RSTP); VLAN 10/30";C440 C441;RG-A;—;Uplinki switcha DIN RG (RG-A);switch.bagnowka_up_rg;L0 sprzętowo (SATEL/MCB/CO)
+UP-RPral;1.03;T;N;12170/-8140/1100;"SW-DIN-RPral port 7 → SW-A, port 8 → SW-B (RSTP); VLAN 10/30";C021 C022;RPral;—;Uplinki switcha DIN RPral;switch.bagnowka_up_rpral;L0 sprzętowo (SATEL/MCB/CO)
+W1;1.05;G;S;16594/-7636/2000;IO2.DO10 (osobne wyjście) [rev2];—;RPral;RPral-Q03;Mata antyparowa za lustrem — zasilana z puszki lustra Ł2;switch.bagnowka_w1;Zasilanie 230/400V
+W10;1.15;G;N;4130/-6515/1500;"Modbus → GW-RG; EPS-STATUS/SOC-LOW/ALARM → RG IO2.DI01–03";C129 C130 C131 C132 C342 C304;RG-E/A;RG-Q19 / RG-Q22;Falownik hybrydowy 3F + BESS LFP 15–20 kWh;switch.bagnowka_w10;Zasilanie 230/400V
+W11;1.15;G;SUFIT;3300/-2550/2800;"impuls RG/IO1.DO09; stan W11-S → IO1.DI05; KL12";C133 C422;RG-E/A;RG-Q39;Napęd bramy garażowej 230 V (sufit, oś prowadnicy);switch.bagnowka_w11;Zasilanie 230/400V
+W12;1.15;G;W;141000/-5420/1100;—;C134;RG-E/A;RG-Q15;Gniazdo 3F CEE 16 A 5P IP44;switch.bagnowka_w12;Zasilanie 230/400V
+W19;1.10;G;N;6610/-13630/2500;—;C194;RG-E/A;RG-Q07;Pergola P4 (= PER na E01): puszka IP65 3F;switch.bagnowka_w19;Zasilanie 230/400V
+W2;1.07;G;S;14596/-10069/2300;—;C057;RPral;z AC-Z;Jedn. wewn. klimatyzacji (przejście sypialni): puszka + peszel Ø32 do AC-Z (Cu + 4G1,5 + skropliny);switch.bagnowka_w2;Zasilanie 230/400V
+W20;1.14;G;S;715/-7140/1100;—;C196;RG-E/A;RG-Q35;RACK: UPS online 2 kVA (wejście z RG-Q35);switch.bagnowka_w20;Zasilanie 230/400V
+W3;1.10;G;W;11540/-10984/2300;—;C075;R-AUT;z AC-Z;Jedn. wewn. klimatyzacji 1.10: jw.;switch.bagnowka_w3;Zasilanie 230/400V
+W4;1.11;G;E;2635/-12270/600;—;C093;R-AUT;RA-Q21;Płyta indukcyjna 3F — puszka w osi płyty za szufladą;switch.bagnowka_w4;Zasilanie 230/400V
+W5;1.14;G;W;3480/-7390/1200;—;C116;RG-E/A;RG-Q31;Pompa ciepła — sprężarka 3F (B1, EPS), ≤ 6 kW el.;switch.bagnowka_w5;Zasilanie 230/400V
+W6;1.14;G;W;3480/-7720/1200;EVU + zrzut K-ZN2 ← RG/IO2.DO08 [rev2];C117;RG-E/A;RG-Q05;Grzałka szczytowa PC / zasobnika 3F 6–9 kW (N, poza EPS);switch.bagnowka_w6;Zasilanie 230/400V
+W7;1.14;G;N;2250/-9300/1300;"SATEL OUT1/OUT2; krańcówki → R-AUT IO2.DI07/DI08 i SATEL Z49";C120;R-AUT;SATEL-OUT1 (bateria SATEL);Zawór główny wody z napędem 12 V DC (2 krańcówki) — w zestawie wodomierzowym przyłącza wody, wnęka w narożniku płd.-wsch. [rev2];switch.bagnowka_w7;Zasilanie 230/400V
+W8;1.15;G;W;145000/-4460/1200;DLB z LM01: I(EV) ≤ 0,9×32 A − I(reszta) + W8-EN ← RG/IO2.DO06 [rev2];C127 C302;RG-E/A;RG-Q03;Wallbox 11 kW 3F, OCPP 1.6J lokalnie, RDC-DD 6 mA;switch.bagnowka_w8;Zasilanie 230/400V
+W9;1.15;G;N;7500/-4172/1200;—;C128 C303;RG-E/A;RG-Q04 (rezerwa, bez aparatu);Wallbox 2 — rezerwa: peszel Ø50 + pilot + Cat.6 w peszlu Ø25, puszka;switch.bagnowka_w9;Zasilanie 230/400V
+WC1;1.08;L;SUFIT;13010/-11050/2800;IO2.DO08;C060;RPral;RPral-Q03;"downlight 36° • Oś umywalki (12,58…13,44); 0,13 m przed krawędzią blatu — umywalka i twarz przy lustrze; nie nad głową na WC";light.bagnowka_wc1;L1 lokalnie w BoneIO (bez HA)
+WC2;1.08;L;W;13270/-11460/1100;PWM1.CH3-4;C061;RPral;RPral-Q02;Taśma LED CCT nocna w zabudowie, ≈1,5 m, ≤25 W;light.bagnowka_wc2;L1 lokalnie w BoneIO (bez HA)
+WC3;1.08;L;N;12710/-11610/1500;IO2.DO08;D-WC3;RPral;RPral-Q03;LED lustra (pionowe pasy) • Lustro 0,60 m w osi umywalki (13,01): pionowe pasy LED po bokach (h 1,15–1,85) — światło twarzy z obu stron;light.bagnowka_wc3;L1 lokalnie w BoneIO (bez HA)
+WD1;1.10;T;W;11525/-10900/1450;PoE (rezerwa);D-WD1;R-AUT;LAN;Rezerwa monitora SIP obok HA1-R;switch.bagnowka_wd1;L0 sprzętowo (SATEL/MCB/CO)
+WM;1.14;H;W;2250/-9000/550;IO3.DI01;C454;R-AUT;— (SELV 24 V z PS24);Wodomierz główny z nadajnikiem impulsów — zestaw wodomierzowy przyłącza wody, wnęka w narożniku płd.-wsch. [rev2];sensor.bagnowka_wm;L0 sprzętowo (SATEL/MCB/CO)
+ZA01;1.03;T;S;12200/-5410/0;Z34;C270;RPral;— (SATEL);"Czujnik zalania, pralka; sygnał do odcięcia wody.";switch.bagnowka_za01;L0 sprzętowo (SATEL/MCB/CO)
+ZA02;1.05;T;S;16900/-8210/0;Z35;C271;RPral;— (SATEL);"Czujnik zalania, umywalka; sygnał do odcięcia wody.";switch.bagnowka_za02;L0 sprzętowo (SATEL/MCB/CO)
+ZA03;1.08;T;N;13000/-11430/0;Z36;C272;RPral;— (SATEL);"Czujnik zalania, umywalka; sygnał do odcięcia wody.";switch.bagnowka_za03;L0 sprzętowo (SATEL/MCB/CO)
+ZA04;1.10;T;S;7200/-8600/0;Z37;C273;R-AUT;— (SATEL);"Czujnik zalania za stacją robota; sygnał do odcięcia wody";switch.bagnowka_za04;L0 sprzętowo (SATEL/MCB/CO)
+ZA05;1.11;T;E;2960/-11200/0;Z38;C274;R-AUT;— (SATEL);"Czujnik zalania, pod zlewem; sygnał do odcięcia wody";switch.bagnowka_za05;L0 sprzętowo (SATEL/MCB/CO)
+ZA06;1.14;T;W;3160/-7980/0;Z39;C275;R-AUT;— (SATEL);"Czujnik zalania, technologia wody; sygnał do odcięcia wody.";switch.bagnowka_za06;L0 sprzętowo (SATEL/MCB/CO)
+ZA08;1.14;T;N;2000/-9250/0;Z41;C455;R-AUT;— (SATEL);"Czujnik zalania, przyłącze wody i kolektor sond; sygnał do odcięcia wody.";switch.bagnowka_za08;L0 sprzętowo (SATEL/MCB/CO)
+ZB01;1.10;T;SUFIT;11080/-11100/2800;"SW-A PoE; VLAN 30";C202;R-AUT;—;Koordynator Zigbee/Thread PoE obok AP01;switch.bagnowka_zb01;L0 sprzętowo (SATEL/MCB/CO)
+ZRZUT-RPral;1.03;G;N;12170/-8140/1100;RG/IO2.DO01 → K-B2 RPral • także PMS 22 kW st. 7 (praca sieciowa) [rev2];C447;RPral;—;Linia ZRZUT 24 V (fail-safe) RG → RPral: cewka K-B2 + wejście IO3.DI11;switch.bagnowka_zrzut_rpral;Zasilanie 230/400V
+Ł1a;1.05;L;SUFIT;16170/-8100/2800;IO2.DO01;C031;RPral;RPral-Q03;"downlight 36° • Oś umywalki zach. (16,17); nad przednią połową blatu (−7,66…−8,24) — umywalka i twarz z góry-przodu (z boków światło lustra Ł2)";light.bagnowka_ł1a;L1 lokalnie w BoneIO (bez HA)
+Ł1b;1.05;L;SUFIT;17070/-8100/2800;IO2.DO01;D-Ł1b;RPral;RPral-Q03;"downlight 36° • Oś umywalki wsch. (17,07); w tej samej linii Ł6 nad kabiną";light.bagnowka_ł1b;L1 lokalnie w BoneIO (bez HA)
+Ł1c;1.05;L;SUFIT;16170/-10110/2800;IO2.DO01;D-Ł1c;RPral;RPral-Q03;"downlight 60° • Oś umywalki zach. (16,17) — środek wolnej posadzki przy kabinie (15,64–16,62 × −9,24…−10,98); zabudowa z LED Ł3";light.bagnowka_ł1c;L1 lokalnie w BoneIO (bez HA)
+Ł2;1.05;L;S;16620/-7640/1500;IO2.DO02;C343;RPral;RPral-Q03;LED lustra (pionowe pasy) • Szafka lustrzana 1,80 m nad dwiema umywalkami: pionowe pasy LED na obu skrajach i pośrodku (x 15,72 / 16,62 / 17,52) — każda osoba ma światło z obu stron twarzy;light.bagnowka_ł2;L1 lokalnie w BoneIO (bez HA)
+Ł3;1.05;L;S;16620/-8120/350;PWM1.CH1-2;C033;RPral;RPral-Q02;Taśma LED CCT nocna w zabudowie, ≈2 m, ≤30 W, IP65;light.bagnowka_ł3;L1 lokalnie w BoneIO (bez HA)
+Ł6;1.05;L;SUFIT;17070/-10480/2800;IO2.DO01;D-Ł6;RPral;RPral-Q03;"downlight 60° • Kabina 100 × 100: y = środek kabiny (−10,48), x = oś umywalki wsch. (17,07; środek kabiny 17,12 — odchyłka 5 cm dla jednej linii)";light.bagnowka_ł6;L1 lokalnie w BoneIO (bez HA)
+Śl1;1.12;L;SUFIT;8120/-6900/2800;IO1.DO03;C102;R-AUT;RA-Q02;"downlight 60° • Oś wolnego pola między szafami (fronty 7,34 / 8,88, środek 8,11); 0,42 m od wywiewu — bez przenoszenia wywiewu";light.bagnowka_śl1;L1 lokalnie w BoneIO (bez HA)
+Śl2;1.12;L;N;6900/-8080/1100;stałe (kontaktron 24 V);C103;R-AUT;RA-Q02;"LED zabudowy śluzy; zasilacz 24 V 30 W w szafie, kontaktron";light.bagnowka_śl2;L1 lokalnie w BoneIO (bez HA)

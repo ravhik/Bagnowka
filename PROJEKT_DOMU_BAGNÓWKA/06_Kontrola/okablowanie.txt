@@ -1,0 +1,9 @@
+﻿PN3               1.09              EL-PANEL-10       C072 + C073       24 m              OK              
+HA1               1.10              EL-PANEL-8        C099 + C100       12 m              OK              
+AP01              1.10              TT-AP             C198              17 m              OK              
+ZB01              1.10              TT-ZIGBEE         C202              17 m              OK              
+LAN03             1.09              EL-LAN2           C208 + C209       24 m              OK              
+AU01              1.11              TT-GLOSNIK-200    C227              8 m               OK              
+AU02              1.11              TT-GLOSNIK-200    C228              11 m              OK              
+HA1-R             1.10              EL-ZASLEPKA       C084 + C448       18 m              OK              
+porty PoE: moc 44 W (zapas 25 % → 56 W na przełączniku SW-A tylko dla strefy)

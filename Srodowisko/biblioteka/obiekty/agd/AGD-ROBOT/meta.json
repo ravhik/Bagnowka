@@ -1,0 +1,57 @@
+{
+ "id": "AGD-ROBOT",
+ "nazwa": "Robot planetarny",
+ "kat": "agd",
+ "producent": "—",
+ "model": "posiadany przez inwestora",
+ "wym": [
+  230,
+  370,
+  360
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "typowy gabaryt 4,8 l"
+ ],
+ "ifc": [
+  "IfcElectricAppliance",
+  "USERDEFINED"
+ ],
+ "mont": "blat",
+ "uzyt": [
+  [
+   -200,
+   -800,
+   0,
+   200,
+   -370,
+   550
+  ]
+ ],
+ "serw": [
+  [
+   -150,
+   -450,
+   0,
+   150,
+   0,
+   550
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "230V 10 A"
+  }
+ ],
+ "gabaryt_bryly": [
+  230.0,
+  370.0,
+  360.0
+ ],
+ "trojkaty": 3852,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

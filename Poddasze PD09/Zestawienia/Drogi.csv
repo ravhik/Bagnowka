@@ -1,0 +1,25 @@
+﻿Wariant;Tryb;Cel;X;Y;cm;Przewężenie;Ocena
+A;bieg;Pas • przed startem;14550;-14600;76.6;(13445.0, -13225.0);z tacą lub zakupami
+A;gra;Piłkarzyki N;14250;-13260;76.6;(13445.0, -13225.0);z tacą lub zakupami
+A;gra;Piłkarzyki S;14380;-15070;3.0;(14375.0, -15055.0);zablokowane
+A;tenis;Gracz 1;14430;-13210;72.7;(14435.0, -13195.0);jedna osoba
+A;tenis;Gracz 2;14430;-16690;0.0;None;zablokowane
+A;sila;Dojście do wyciągu;14100;-14100;36.0;(13325.0, -13045.0);zablokowane
+B;bieg;Pas • przed startem;14160;-14600;93.0;(14165.0, -14605.0);wygodnie
+B;gra;Piłkarzyki N;14250;-13260;84.0;(14255.0, -13255.0);z tacą lub zakupami
+B;gra;Piłkarzyki S;14380;-15070;3.0;(14375.0, -15055.0);zablokowane
+B;tenis;Gracz 1;11700;-13860;75.0;(11705.0, -13105.0);z tacą lub zakupami
+B;tenis;Gracz 2;15200;-13860;43.0;(14525.0, -16915.0);zablokowane
+B;sila;Dojście do wyciągu;12500;-13570;99.6;(12275.0, -11815.0);wygodnie
+C;bieg;Pas • przed startem;13580;-14600;93.0;(13595.0, -14605.0);wygodnie
+C;gra;Piłkarzyki N;14250;-13260;84.0;(14255.0, -13255.0);z tacą lub zakupami
+C;gra;Piłkarzyki S;14380;-15070;67.0;(15245.0, -13675.0);jedna osoba
+C;tenis;Gracz 1;11700;-14030;75.0;(11705.0, -13285.0);z tacą lub zakupami
+C;tenis;Gracz 2;15200;-14030;43.0;(13925.0, -16915.0);zablokowane
+C;sila;Dojście do wyciągu;12900;-15400;62.0;(12905.0, -15385.0);jedna osoba
+D;bieg;Pas • przed startem;13290;-14600;93.0;(13295.0, -14605.0);wygodnie
+D;gra;Piłkarzyki N;14250;-13260;84.0;(14255.0, -13255.0);z tacą lub zakupami
+D;gra;Piłkarzyki S;14380;-15070;67.0;(15245.0, -13675.0);jedna osoba
+D;tenis;Gracz 1;11700;-14620;75.0;(11705.0, -13885.0);z tacą lub zakupami
+D;tenis;Gracz 2;15200;-14620;73.1;(15215.0, -13825.0);jedna osoba
+D;sila;Dojście do wyciągu;12470;-14300;91.0;(12485.0, -14305.0);wygodnie

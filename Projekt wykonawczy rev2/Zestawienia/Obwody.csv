@@ -1,0 +1,87 @@
+﻿Obwód;Szyna;Faza;Odbiór;Zabezp.;RCD / grupa;Kabel;P [kW];Rewizja
+RG-Q01;N;L1-L3;Zasilanie sekcji N rozdzielnicy R-AUT;C40 3P;— (RCD w R-AUT);YDY 5×10;18,0;rev2
+RG-Q02;N;L1-L3;Zasilanie sekcji N RP1 (sauna W15) — zrzut K-ZN1 [rev2];C20 3P;— (RCD w RP1);YDY 5×4;9,0;rev2
+RG-Q03;N;L1-L3;Wallbox W8 11 kW;C20 3P;RCD 4P 40 A typ B 30 mA;YDY 5×6;11,0;rev2
+RG-Q04;N;L1-L3;"Rezerwa wallbox W9 — tylko miejsce 8 modułów + szyna; peszel Ø50";— (miejsce);— (miejsce RCD typ B);Peszel Ø50;0,0;rev2
+RG-Q05;N;L1-L3;Grzałka PC W6 — zrzut K-ZN2 [rev2];B16 3P;RCD 4P 25 A typ A 30 mA;YDY 5×2,5;6,0;rev2
+RG-Q06;N;L1-L3;Rezerwa jacuzzi JAC — zrzut K-ZN3 [rev2];C20 3P;RCD 4P 40 A typ A 30 mA;YKY 5×4;7,0;rev2
+RG-Q07;N;L1-L3;Pergola W19;B16 3P;RCD 4P 25 A typ A 30 mA;YKY 5×2,5;3,0;rev2
+RG-Q08;N;L1;Gniazdo tarasowe GN48;RCBO B16;RCBO 30 mA A;YKY 3×2,5;2,0;rev2
+RG-Q09;N;L2;Robot koszący ROB;RCBO B16;RCBO 30 mA A;YKY 3×2,5;0,2;rev2
+RG-Q10;N;L1;Pompa deszczówki DZ-P;RCBO C16;RCBO 30 mA A;YKY 3×2,5;1,1;rev2
+RG-Q11;N;L2;Rezerwa pompowni SZ-R;RCBO C16;RCBO 30 mA A;YKY 3×2,5;1,1;rev2
+RG-Q12;N;L3;Oświetlenie ogrodu OG2 + OG3;RCBO B10;RCBO 30 mA A;YKY 3×2,5;0,4;rev2
+RG-Q13;N;L3;Gniazda świąteczne ŚW1, ŚW2 (sterowane);RCBO B16;RCBO 30 mA A;YKY 3×2,5;1,0;rev2
+RG-Q14;N;L1;Gniazda elewacyjne GZ01–GZ04;RCBO B16;RCBO 30 mA A;YKY 3×2,5;2,0;rev2
+RG-Q15;N;L1-L3;Gniazdo 3F CEE 16 A W12;B16 3P;RCD 4P 25 A typ A 30 mA;YDYp 5×2,5;3,0;rev2
+RG-Q16;N;L2;Gniazda garażu GN33, GN34;RCBO B16;RCBO 30 mA A;YDYp 3×2,5;2,0;rev2
+RG-Q17;N;L2;Grzanie rynien RS-D2;RCBO B10;RCBO 30 mA A;YDYp 3×1,5;0,6;rev2
+RG-Q18;N;L2;Transformator nawadniania TR-NAW 24 V AC + DOL;RCBO B6;RCBO 30 mA A;YDYp 3×1,5;0,1;rev2
+RG-Q19;N;L1-L3;Falownik W10 — wejście GRID;C32 3P;wg DTR falownika (RCD 4P A 300 mA, jeśli wymagany);YDY 5×10;15,0;rev2
+RG-Q20;N;L1-L3;Bypass serwisowy → QS-B2 poz. I;C40 3P;—;H07V-K 10 mm² (wewn.);0,0;rev2
+RG-Q21;AGR;L1-L3;Wejście agregatu AGR → QS-B2 poz. II;C25 3P;—;YKY 5×6;0,0;rev2
+RG-Q22;EPS;L1-L3;Wyjście EPS falownika → QS-B1 poz. I;C40 3P;—;YDY 5×10;0,0;rev2
+RG-Q31;B1;L1-L3;Pompa ciepła — sprężarka W5;C16 3P;RCD 4P 25 A typ B 30 mA (wg DTR PC);YDY 5×4;6,0;rev2
+RG-Q32;B1;L1-L3;Zasilanie sekcji B1 R-AUT;C32 3P;— (RCD w R-AUT);YDY 5×10;9,0;rev2
+RG-Q33;B1;L1-L3;Zasilanie RPral (B1 + B2 przez K-B2 w RPral);C25 3P;— (RCD w RPral);YDY 5×6;10,0;rev2
+RG-Q34;B1;L1-L3;Zasilanie RP1 (B1 + B2 przez K-B2 w RP1);C32 3P;— (RCD w RP1);YDY 5×10;10,0;rev2
+RG-Q35;B1;L2;RACK — UPS W20;RCBO B16;RCBO 30 mA A (osobny);YDYp 3×2,5;1,2;rev2
+RG-Q36;B1;L1;SATEL SAT-AC;RCBO B6;RCBO 30 mA A (osobny);YDYp 3×1,5;0,05;rev2
+RG-Q37;B1;L3;PS24-RG + DC-UPS;RCBO B6;RCBO 30 mA A;H07V-K (wewn.);0,3;rev2
+RG-Q38;B1;L3;Oświetlenie garażu Gr1, Gr2;RCBO B10;RCBO 30 mA A;YDYp 3×1,5;0,2;rev2
+RG-Q39;B1;L2;Napęd bramy garażowej W11;RCBO B16;RCBO 30 mA A;YDYp 3×2,5;0,5;rev2
+RG-Q40;B1;L2;Brama wjazdowa BW;RCBO B16;RCBO 30 mA A;YKY 3×2,5;0,5;rev2
+RG-Q41;B1;L2;Furtka / zasilacz FT-Z;RCBO B6;RCBO 30 mA A;YKY 3×1,5;0,05;rev2
+RG-Q42;B1;L3;Oświetlenie OG1 + EL;RCBO B10;RCBO 30 mA A;YKY 3×2,5 / 3×1,5;0,3;rev2
+RA-Q01;B1;L1;Oświetlenie 1.09/1.10: S1, S2, J1, LZ-S, LZ-J, PN3/HA1 (rezerwa);B10;RA1 (RCD 4P 40 A A 30 mA);YDYp 3×1,5;0,6;rev2
+RA-Q02;B1;L2;Oświetlenie 1.11–1.14: Ku1, Ku2, Śl, Sp, PG1, PN4 (rezerwa);B10;RA2;YDYp 3×1,5;0,4;rev2
+RA-Q03;B1;L3;LZ2 — zasilacze LED grupy A (J3, Ku3) w przedziale R-AUT;B6;RA3;H07V-K (wewn.);0,15;rev2
+RA-Q04;B1;L3;Gniazda RTV salonu GN14, GN15;B16;RA2;YDYp 3×2,5;1,0;rev2
+RA-Q05;B1;L1;Gniazda salonu GN16, GN59, robot GN17;B16;RA2;YDYp 3×2,5;1,0;rev2
+RA-Q06;B1;L2;Napędy N5–N8;B10;RA3;YDYp 4×1,5;0,6;rev2
+RA-Q07;B1;L1;Lodówka GN18;RCBO B16;RCBO 30 mA A;YDYp 3×2,5;0,2;rev2
+RA-Q08;B1;L2;Zamrażarka GN27;RCBO B16;RCBO 30 mA A;YDYp 3×2,5;0,2;rev2
+RA-Q09;B1;L3;Blat kuchni GN23;B16;RA1;YDYp 3×2,5;2,0;rev2
+RA-Q10;B1;L2;Automatyka PC-AUT + listwa LS01;RCBO B10;RCBO 30 mA A;YDYp 3×2,5;0,5;rev2
+RA-Q11;B1;L2;Pompka CWU GN30 + zmiękczacz GN31;B16;RA3;YDYp 3×2,5;0,2;rev2
+RA-Q12;B1;L3;Gniazdo serwisowe GN32;B16;RA1;YDYp 3×2,5;1,0;rev2
+RA-Q13;B1;L3;PS24-RA + DC-UPS;RCBO B6;RCBO 30 mA A;H07V-K (wewn.);0,3;rev2
+RA-Q21;N;L1-L3;Płyta indukcyjna W4;B16 3P;RCD 4P 25 A A 30 mA (własny);YDYp 5×4;7,4;rev2
+RA-Q22;N;L1;Piekarnik GN21;B16;RA-N1 (RCD 4P 40 A A 30 mA);YDYp 3×2,5;3,5;rev2
+RA-Q23;N;L2;Zmywarka GN19;B16;RA-N1;YDYp 3×2,5;2,2;rev2
+RA-Q24;N;L3;Blat kuchni GN24 + GN25;B16;RA-N1;YDYp 3×2,5;2,0;rev2
+RA-Q25;N;L2;Okap GN22 (przez K-OK) + filtr GN20;B10;RA-N2 (RCD 4P 40 A A 30 mA);YDYp 3×2,5;0,4;rev2
+RA-Q26;N;L1;Spiżarnia blat A GN28;B16;RA-N2;YDYp 3×2,5;2,0;rev2
+RA-Q27;N;L3;Spiżarnia blat B GN29;B16;RA-N2;YDYp 3×2,5;2,0;rev2
+RA-Q28;N;L2;Gniazdo śluzy GN26;B16;RA-N2;YDYp 3×2,5;1,0;rev2
+RPral-Q01;B1;L1;Oświetlenie 1.01–1.04 (K1, K3, K4, KN-P, Pr1, G1, G2, LN01);B10;P1 (RCD 4P 40 A A 30 mA);YDYp 3×1,5;0,3;rev2
+RPral-Q02;B1;L2;LZ1 — zasilacze LED grupy A (K2, Ł3, SM4, WC2, G3 [rev2]);B6;P2;H07V-K (wewn.);0,2;rev2
+RPral-Q03;B1;L3;Oświetlenie 1.05–1.08 + PN1/PN2 (rezerwa);B10;P3;YDYp 3×1,5;0,4;rev2
+RPral-Q04;B1;L2;Gniazda GN1, GN2, GN60;B16;P2;YDYp 3×2,5;1,0;rev2
+RPral-Q05;B2;L2;Pralka GN3;RCBO B16;RCBO 30 mA A;YDYp 3×2,5;2,2;rev2
+RPral-Q06;B2;L3;Suszarka GN4;RCBO B16;RCBO 30 mA A;YDYp 3×2,5;1,0;rev2
+RPral-Q07;B1;L3;Pralnia GN5, GN6, GN54;B16;P3;YDYp 3×2,5;1,0;rev2
+RPral-Q08;B1;L1;Gabinet 1.04 GN7, GN8, GN51–53;B16;P2;YDYp 3×2,5;1,0;rev2
+RPral-Q09;B1;L1;Napędy N1–N4 [rev2: N10 usunięty];B10;P3;YDYp 4×1,5;0,6;rev2
+RPral-Q10;B1;L1;Łazienka 1.05 GN9, GN50;B16;P1;YDYp 3×2,5;1,5;rev2
+RPral-Q11;B1;L2;Sypialnia GN10, GN11, GN57, GN58;B16;P1;YDYp 3×2,5;1,0;rev2
+RPral-Q12;B1;L3;RTV sypialni GN12;B16;P2;YDYp 3×2,5;0,5;rev2
+RPral-Q13;B1;L3;Garderoba GN55, GN56 + WC GN13;B16;P1;YDYp 3×2,5;1,5;rev2
+RPral-Q14;B2;L1;Klimatyzator multi-split AC-Z (W2, W3, W17 z jednostki);RCBO C16;RCBO 30 mA A;YKY 3×2,5;2,5;rev2
+RPral-Q15;B1;L3;Listwa CO LS02;RCBO B6;RCBO 30 mA A;YDYp 3×1,5;0,1;rev2
+RPral-Q16;B1;L2;PS24-RPral + DC-UPS;RCBO B6;RCBO 30 mA A;H07V-K (wewn.);0,3;rev2
+RP1-Q01;B1;L1;Oświetlenie 2.01–2.03 (K6, KN, P02.1, P2, LN03, ŁP, Sa1);B10;R1 (RCD 4P 40 A A 30 mA);YDYp 3×1,5;0,4;rev2
+RP1-Q02;B1;L2;LZ3 — zasilacze LED grupy A (ŁP2.03.05, P2.02.2, P2.04.2, Si2);B6;R2;H07V-K (wewn.);0,2;rev2
+RP1-Q03;B1;L3;Oświetlenie 2.04–2.07 + PDLC W18;B10;R3;YDYp 3×1,5;0,3;rev2
+RP1-Q04;B1;L2;Hol i magazynek GN35, GN63, GN64, GN47, GN49, GN65;B16;R2;YDYp 3×2,5;1,5;rev2
+RP1-Q05;B1;L3;Pokój 2.02 GN36, GN37, GN62, GN73;B16;R3;YDYp 3×2,5;1,0;rev2
+RP1-Q06;B1;L1;Łazienka 2.03 GN38, GN61;B16;R3;YDYp 3×2,5;1,5;rev2
+RP1-Q07;B1;L2;Pokój 2.04 GN39, GN40, GN70, GN72;B16;R1;YDYp 3×2,5;1,0;rev2
+RP1-Q08;B1;L3;Pokój 2.05 GN41, GN42, GN69, GN71;B16;R1;YDYp 3×2,5;1,0;rev2
+RP1-Q09;B1;L1;Siłownia 2.06 GN44, GN45, GN66–68;B16;R1;YDYp 3×2,5;1,0;rev2
+RP1-Q10;B1;L2;Rekuperator GN46;RCBO B10;RCBO 30 mA A;YDYp 3×2,5;0,3;rev2
+RP1-Q11;B1;L3;PS24-RP1 + DC-UPS;RCBO B6;RCBO 30 mA A;H07V-K (wewn.);0,3;rev2
+RP1-Q12;B1;L1;Listwa CO LS03;RCBO B6;RCBO 30 mA A;YDYp 3×1,5;0,1;rev2
+RP1-Q13;B2;L1;Grzejnik łazienki W14;RCBO B10;RCBO 30 mA A;YDYp 3×2,5;0,6;rev2
+RP1-Q14;B2;L2;Bieżnia GN43;RCBO B16;RCBO 30 mA A;YDYp 3×2,5;2,0;rev2
+RP1-Q21;N;L1-L3;Sauna W15 9 kW + sterownik W16;B16 3P;RCD 4P 25 A A 30 mA;YDY 5×4;9,0;rev2

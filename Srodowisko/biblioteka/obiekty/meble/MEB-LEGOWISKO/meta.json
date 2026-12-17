@@ -1,0 +1,52 @@
+{
+ "id": "MEB-LEGOWISKO",
+ "nazwa": "Legowisko psa 70 × 50",
+ "kat": "meble",
+ "producent": "—",
+ "model": "nie wybrany",
+ "wym": [
+  700,
+  500,
+  150
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "typowy gabaryt dla małego psa (Jack Russell — ankieta 02)"
+ ],
+ "ifc": [
+  "IfcFurniture",
+  "USERDEFINED"
+ ],
+ "mont": "wolny",
+ "uzyt": [
+  [
+   -350,
+   -450,
+   0,
+   350,
+   250,
+   500
+  ]
+ ],
+ "serw": [
+  [
+   -350,
+   -450,
+   0,
+   350,
+   250,
+   500
+  ]
+ ],
+ "gabaryt_bryly": [
+  700.0,
+  500.0,
+  150.0
+ ],
+ "trojkaty": 2100,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

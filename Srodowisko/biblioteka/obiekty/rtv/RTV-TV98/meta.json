@@ -1,0 +1,68 @@
+{
+ "id": "RTV-TV98",
+ "nazwa": "Telewizor 98″",
+ "kat": "rtv",
+ "producent": "Samsung",
+ "model": "QE98Q80C (referencja)",
+ "wym": [
+  2181,
+  48,
+  1244
+ ],
+ "wer": "producent",
+ "zrodlo": [
+  "samsung.com/pl — „Kupno dużego telewizora”: Q80C 98″ bez podstawy 2180,6 × 1243,9 × 48,4 mm, VESA 600 × 400"
+ ],
+ "ifc": [
+  "IfcAudioVisualAppliance",
+  "DISPLAY"
+ ],
+ "mont": "scienny",
+ "odl_ogladania": [
+  2900,
+  4600
+ ],
+ "uzyt": [
+  [
+   -1090,
+   -348,
+   0,
+   1090,
+   -48,
+   1244
+  ]
+ ],
+ "serw": [
+  [
+   -1090,
+   -600,
+   0,
+   1090,
+   0,
+   1244
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "230V"
+  },
+  {
+   "typ": "HDMI"
+  },
+  {
+   "typ": "LAN"
+  }
+ ],
+ "uwagi": "Na start TV 85″. Odległość oglądania dla 98″ 4K: 2,9–4,6 m.",
+ "gabaryt_bryly": [
+  2181.0,
+  48.0,
+  1244.0
+ ],
+ "trojkaty": 612,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

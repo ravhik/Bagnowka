@@ -1,0 +1,60 @@
+{
+ "id": "EL-LAN2",
+ "nazwa": "Gniazdo 2 × RJ45 kat. 6",
+ "kat": "teletechnika",
+ "producent": "Kontakt-Simon",
+ "model": "Simon 55 Line",
+ "wym": [
+  90,
+  12,
+  90
+ ],
+ "wer": "producent",
+ "zrodlo": [
+  "jak EL-GN1"
+ ],
+ "ifc": [
+  "IfcOutlet",
+  "DATAOUTLET"
+ ],
+ "mont": "puszka",
+ "odst": {
+  "puszka": 60
+ },
+ "uzyt": [
+  [
+   -45,
+   -112,
+   -45,
+   45,
+   -12,
+   45
+  ]
+ ],
+ "serw": [
+  [
+   -100,
+   -600,
+   -100,
+   100,
+   0,
+   100
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "2 × Cat.6"
+  }
+ ],
+ "gabaryt_bryly": [
+  90.0,
+  12.0,
+  90.0
+ ],
+ "trojkaty": 1200,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

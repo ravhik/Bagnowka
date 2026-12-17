@@ -1,0 +1,205 @@
+import bpy as b, sys, json, math
+from mathutils import Vector
+from pathlib import Path
+R=Path(__file__).resolve().parents[3]; O=R/'Poddasze PD09'; V=O/'Wizualizacje'
+import os
+
+args=sys.argv[sys.argv.index('--')+1:]; final='final' in args
+Y=json.loads((O/'Model_PD09.json').read_text('utf8'))
+b.ops.wm.read_factory_settings(use_empty=True)
+s=b.context.scene;s.render.engine='CYCLES';s.cycles.samples=28 if final else 6;s.cycles.use_denoising=True
+s.cycles.max_bounces=6;s.cycles.transparent_max_bounces=10;s.cycles.sample_clamp_indirect=7
+s.render.resolution_x=1200 if final else 560;s.render.resolution_y=840 if final else 392;s.render.resolution_percentage=100
+s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGB'
+try:
+ pref=b.context.preferences.addons['cycles'].preferences;pref.compute_device_type='CUDA';pref.get_devices()
+ for d in pref.devices:d.use=d.type=='CUDA'
+ if any(d.use for d in pref.devices):s.cycles.device='GPU'
+except Exception as e:print(e)
+s.world=b.data.worlds.new('Dzień');s.world.use_nodes=True;sky=s.world.node_tree.nodes.get('Background')
+sky.inputs[0].default_value=(.82,.9,1,1)
+s.view_settings.view_transform='AgX';s.view_settings.look='AgX - Medium High Contrast'
+s.view_settings.exposure=.35
+pal=Y['dane']['paleta'];mats={};coll={}
+def mat(k):
+ if k in mats:return mats[k]
+ m=mats[k]=b.data.materials.new(k);m.use_nodes=True;nodes=m.node_tree.nodes;link=m.node_tree.links.new
+ c=tuple((v/255)**2.2 for v in bytes.fromhex(str(pal.get(k,'e1dad0'))))+(1,)
+ m.diffuse_color=c;bs=nodes.get('Principled BSDF');bs.inputs['Base Color'].default_value=c;bs.inputs['Roughness'].default_value=.53
+ if k in ('szyba','szklo'):
+  trans=nodes.new('ShaderNodeBsdfTransparent');mix=nodes.new('ShaderNodeMixShader')
+  bs.inputs['Metallic'].default_value=.9;bs.inputs['Roughness'].default_value=.045;mix.inputs[0].default_value=.93 if k=='szyba' else .8
+  link(bs.outputs[0],mix.inputs[1]);link(trans.outputs[0],mix.inputs[2]);link(mix.outputs[0],nodes.get('Material Output').inputs[0])
+ if k=='swiatlo':bs.inputs['Emission Color'].default_value=(1,.72,.44,1);bs.inputs['Emission Strength'].default_value=4
+ if k in ('metal','lustro','ekran','mosiadz'):
+  bs.inputs['Metallic'].default_value=1 if k=='lustro' else .56;bs.inputs['Roughness'].default_value=.04 if k=='lustro' else .29
+ if k in ('dab','olcha','parkiet','kamien','tynk','korek','len','guma') or k.startswith('akcent'):
+  co=nodes.new('ShaderNodeTexCoord');vec=co.outputs['Object'];tex=nodes.new('ShaderNodeTexNoise');tex.inputs['Scale'].default_value=9 if k=='kamien' else 170;link(vec,tex.inputs[0]);f=tex.outputs[0]
+  if k in ('dab','olcha','parkiet'):
+   im=nodes.new('ShaderNodeTexImage');im.image=b.data.images.load(str(R/'Srodowisko/biblioteka/zewnetrzne/polyhaven/oak_veneer_01/oak_veneer_01_diff_2k.jpg'),check_existing=True);im.projection='BOX'
+   sc=nodes.new('ShaderNodeVectorMath');sc.operation='SCALE';sc.inputs['Scale'].default_value=.58;link(vec,sc.inputs[0]);link(sc.outputs[0],im.inputs[0]);f=im.outputs[0]
+  mix=nodes.new('ShaderNodeMixRGB');mix.inputs[0].default_value=.43 if k in ('dab','olcha','parkiet') else .09;mix.inputs[1].default_value=c;link(f,mix.inputs[2]);color=mix.outputs[0]
+  if k in ('parkiet','kamien'):
+   br=nodes.new('ShaderNodeTexBrick');link(vec,br.inputs[0]);br.inputs['Scale'].default_value=1; br.inputs['Brick Width'].default_value=1.292 if k=='parkiet' else 1.2;br.inputs['Row Height'].default_value=.193 if k=='parkiet' else .6;br.inputs['Mortar Size'].default_value=.001
+   if k=='kamien':br.offset=0
+   link(color,br.inputs['Color1']);link(color,br.inputs['Color2']);color=br.outputs[0]
+  link(color,bs.inputs[0]);bump=nodes.new('ShaderNodeBump');bump.inputs['Strength'].default_value=.18;bump.inputs['Distance'].default_value=.001;link(f,bump.inputs['Height']);link(bump.outputs[0],bs.inputs['Normal'])
+ return m
+for k,t,n,v,f in json.loads((O/'_robocze/siatki.json').read_text('utf8')):
+ 
+ if k not in coll:
+  coll[k]=b.data.collections.new(k);s.collection.children.link(coll[k])
+ me=b.data.meshes.new(k);me.from_pydata(v,[],f);me.update()
+ ob=b.data.objects.new(k+' '+n,me);coll[k].objects.link(ob);me.materials.append(mat(t))
+ if len(f)<60:
+  be=ob.modifiers.new('Krawędź','BEVEL');be.width=.0018;be.segments=2
+def add(obj):s.collection.objects.link(obj);return obj
+lights=[]
+for k,v in Y['oprawy'].items():
+ i,g,x,y,z,*_=Y['punkty'][k]
+ if z<1700 and i!=7 and k!='K7':continue
+ a=b.data.lights.new(k,'AREA');a.shape='DISK';a.size=.15;a.energy=v[0]/85;a.color=(1,.775,.55);lights.append((a,a.energy))
+ o=add(b.data.objects.new(k,a));o.location=(x/1000,y/1000,z/1000-(.222 if k[:-1] in Y['dane']['szyny'] else .125))
+ if k=='K7':o.location=(3.53,-10.61,1.41);a.color=(1,.61,.32)
+ if k in Y['dane']['szyny_sala']:
+  xx,lo,hi,num=Y['dane']['szyny_sala'][k]
+  lights.pop();a.energy=620/85;lights.append((a,a.energy))
+  for j in range(num):
+   ob=o if not j else add(b.data.objects.new(k+'-'+str(j+1),a))
+   ob.location=(xx/1000,(lo+135+j*(hi-lo-270)/(num-1))/1000,2.452)
+   ob.rotation_euler.x=.20*(-1)**j;ob.rotation_euler.y=.28*(-1)**j
+ if i in (6,7):a.color=(1,.87,.72)
+for k,(i,g,x,y,z,*_) in Y['punkty'].items():
+ if not k.startswith(('KN','LN')):continue
+ a=b.data.lights.new(k,'AREA');a.shape='DISK';a.size=.07;a.color=(1,.55,.19);lights.append((a,.68))
+ o=add(b.data.objects.new(k,a));dx=(-.07 if i==2 else .07) if i!=1 else 0
+ o.location=(x/1000+dx,y/1000+(.08 if y<-9500 else -.08) if i==1 else y/1000,z/1000-.04)
+
+sa=b.data.lights.new('Sa1','AREA');sa.shape='RECTANGLE';sa.size=1.5;sa.size_y=.03;sa.energy=10;sa.color=(1,.6,.32);so=add(b.data.objects.new('Sa1',sa));so.location=(8.9,-7.59,.8);so.rotation_euler.x=1.15
+for name,loc,aim,w,z in [('Lustro',(7.902,-6.31,1.49),(8.64,-6.31,1.39),.72,7),('Półka',(11.735,-6.76,1.29),(11.65,-6.76,.94),.48,2),('Cokół',(8.23,-6.31,.27),(8.37,-6.31,.05),.86,2)]:
+ a=b.data.lights.new(name,'AREA');a.shape='RECTANGLE';a.size=w;a.size_y=.04;a.energy=z;a.color=(1,.76,.53);lights.append((a,z))
+ ob=add(b.data.objects.new(name,a));ob.location=loc;ob.rotation_euler=(Vector(aim)-Vector(loc)).to_track_quat('-Z','Y').to_euler()
+cams={
+'00_Rzut':((10,-10.65,27),(10,-10.65,0),20.8),
+'01_Rzut':((8.1,-9.6,15),(8.1,-9.6,0),11.5),
+'01_Okno':((5.1,-9.42,1.42),(3,-9.55,.95)),
+'01_Detal':((4.49,-8.71,1.21),(3.13,-9.87,.76)),
+'01_Hol':((12.9,-9.5,1.56),(6.1,-9.48,1.36)),
+'01_Wejscie':((5.3,-9.1,1.52),(10,-9.9,1.32)),
+'02_Wejscie':((4.61,-8.25,1.55),(5.4,-5.65,1.09)),
+'02_Lozko':((3.41,-7.42,1.55),(6.9,-5.94,1.09)),
+'02_Nauka':((5.34,-7.25,1.52),(3.47,-5.84,1.04)),
+'02_Detal':((4.54,-6.59,1.32),(3.21,-5.61,.91)),
+'02_Rzut':((5.22,-6.46,15),(5.22,-6.46,0),5.86),
+'04_Wejscie':((12.87,-8.29,1.56),(15.3,-5.44,1.15)),
+'04_Lozko':((16.68,-7.37,1.55),(13.17,-5.9,1.04)),
+'04_Nauka':((14.61,-7.42,1.51),(16.68,-5.75,1.05)),
+'04_Detal':((15.74,-6.72,1.3),(17.16,-5.62,.92)),
+'04_Rzut':((14.89,-6.69,15),(14.89,-6.69,0),6.48),
+'05_Rzut':((15.57,-10.46,15),(15.57,-10.46,0),6.98),
+'05_Wejscie':((13.89,-9.53,1.53),(15.59,-11.95,1.11)),
+'05_Nauka':((14.95,-9.68,1.53),(17.13,-10.9,1.02)),
+'05_Detal':((15.51,-10.21,1.36),(16.85,-11.99,1.01)),
+'05_Lozko':((16.32,-9.66,1.50),(14.43,-11.94,.97)),
+'03_Rzut':((9.99,-6.46,12),(9.99,-6.46,0),5.86),
+'03_Wejscie':((10.61,-8.29,1.55),(10.48,-5.41,1.13)),
+'03_WC':((9.55,-6.79,1.45),(9.09,-5.05,.86)),
+'03_Sauna':((11.23,-6.22,1.51),(8.36,-7.59,1.23)),
+'03_Blat':((9.86,-6.27,1.53),(7.98,-5.85,1.04)),
+'03_Zsyp':((10.03,-6.89,1.46),(11.83,-6.19,1.04)),
+'03_Natrysk':((10.08,-6.18,1.54),(11.64,-7.85,1.14)),
+'03_Wanna':((9.61,-6.89,1.54),(10.87,-5.35,1.09)),
+'06_Rzut':((13.1,-14.05,15),(13.1,-14.05,0),9.65),
+'06_Wejscie':((12.07,-11.23,1.55),(13.68,-15.55,1.25)),
+'06_Kardio':((14.37,-13.18,1.58),(13.98,-16.97,1.22)),
+'06_Brama':((14.78,-13.15,1.57),(12.47,-14.73,1.19)),
+'06_TV':((14.57,-15.04,1.78),(14.3,-17,1.33)),
+'06_Hantle':((11.92,-16.44,1.55),(10.63,-14.72,.87)),
+'07_Rzut':((6,-12,12),(6,-12,0),7.2),
+'07_Wejscie':((4.62,-10.93,1.55),(6.55,-12,.93)),
+'07_RP1':((6.31,-11.93,1.23),(7.88,-11.08,1.01)),
+'07_Polki':((4.4,-11.28,1.45),(6.71,-12.86,.52)),
+'07_Filtry':((5.11,-11.88,1.32),(3.54,-11.51,.79))}
+cams['06_Szyny']=((14.82,-16.57,1.34),(13.1,-13.68,2.08))
+cams['06_Gra']=((12.64,-13.44,1.63),(11.48,-12.1,.88))
+cams['06_Widok']=((14.295,-15.92,1.85),(13.53,-17.16,1.62))
+cams['05_Szuflady']=((15.33,-10.65,1.24),(16.98,-11.28,.8))
+cams['02_Szyna']=((3.11,-5.52,1.31),(5.63,-7.12,2.1))
+cams['04_Szyna']=((17.05,-5.59,1.27),(14.43,-7.17,2.07))
+cams['05_Szyna']=((17.0,-11.08,1.32),(14.66,-9.62,2.04))
+cams['01_OknoB']=cams['01_Okno']
+cams['03_WannaA']=cams['03_Wanna']
+cams['01_Hol_Noc']=cams['01_Hol']
+cams['01_AP']=((6.82,-9.41,1.53),(8.64,-9.82,2.4))
+cams['03_Audio']=((11.21,-6.11,1.57),(10.25,-7.84,2.43))
+cams['05_Temperatura']=((15.25,-10.28,1.54),(13.65,-10.44,1.28))
+cams['06_Audio']=((13.69,-16.87,1.48),(13.43,-14.8,2.61))
+cams.update({
+'09_Sila':((13.48,-13.18,1.57),(11.81,-15.45,1.12)),
+'09_Wejscie':((12.07,-11.24,1.58),(12.71,-15.66,1.21)),
+'09_Tenis':((12.01,-11.36,1.56),(13.38,-14.92,1.12)),
+'09_TenisBok':((15.39,-15.41,1.57),(12.73,-14.13,1.13)),
+'09_Gra':((12.35,-13.25,1.53),(14.45,-14.47,1.02)),
+'09_Gryf':((14.89,-15.14,1.57),(12.31,-14.24,.82)),
+'09_W17':((12.08,-15.08,1.57),(14.21,-12.94,1.36)),
+'09_Bieg':((13.29,-15.75,1.83),(13.03,-17.16,1.51)),
+'09_Sila_Rzut':cams['06_Rzut'],'09_Tenis_Rzut':cams['06_Rzut'],'09_Gra_Rzut':cams['06_Rzut'],'09_Bieg_Rzut':cams['06_Rzut'],'09_Gryf_Rzut':cams['06_Rzut']})
+def camera(k,data):
+ pos,aim,*scale=data;d=b.data.cameras.new(k);ob=add(b.data.objects.new(k,d));ob.location=pos;d.lens=17 if k=="07_RP1" else 21;d.clip_start=.035
+ if k in ('03_WC','03_Reczniki','06_Gra','06_Ciezary','06_Orbitrek','06_Calosc','09_Tenis','09_Wejscie','09_Gra','09_Sila','09_W17','09_TenisBok','05_Wejscie'):d.lens=18
+ if scale:d.type='ORTHO';d.ortho_scale=scale[0]
+ else:
+  d.shift_y=max(-.24,(aim[2]-pos[2])/(Vector(aim)-Vector(pos)).length*.58);aim=(*aim[:2],pos[2])
+ ob.rotation_euler=(Vector(aim)-Vector(pos)).to_track_quat('-Z','Y').to_euler()
+ return ob
+cameras={k:camera(k,v) for k,v in cams.items()}
+def state(k):
+ s.view_settings.exposure=.35; s.camera=cameras[k];night='Wieczor' in k;over=k.endswith('_Rzut');sky.inputs[1].default_value=.035 if night else 1.35 if over else 3.8
+ if night:s.view_settings.exposure=1.12
+ if k.endswith('_Noc'):sky.inputs[1].default_value=.032; s.view_settings.exposure=2.2
+ for a,e in lights:
+  n=a.name;low=n.startswith(('KN','LN'))
+  mult=(1 if low else 0) if k.endswith('_Noc') else 0 if low else (.8 if n=='K7' else .2 if n.startswith(('K6','ŁP','P5','P02.1','P3')) else .54 if 'Nauka' in k else 0) if night else .70
+  a.energy=e*mult
+ sa.energy=0 if k.endswith('_Noc') else 9
+ mats['swiatlo'].node_tree.nodes.get('Principled BSDF').inputs['Emission Strength'].default_value=.06 if k.endswith('_Noc') else 3.5
+ for name,c in coll.items():
+  c.hide_render=(name.startswith('Skos.') and over or name.startswith('Drewno.') and 'Wiezba' not in k and 'Sd-2' not in name or over and name.startswith(('OS.','W-','N-')))
+  md=next((x for x in Y['dane']['tryby'] if x in k),'Sila')
+  if name in Y['dane']['tryby'].get(md,{}):c.hide_render=True
+  if name.split('.')[0] in Y['dane']['tryby']:c.hide_render=not name.startswith(md+'.')
+  c.hide_viewport=c.hide_render
+  if name=='T01' and os.getenv('BAG_PD09B')=='1':
+   for ob in c.objects:ob.location.x=-1.05 if k=='06C_Rzut' else 0
+  if name in ('H03','H07','H09'):
+   for ob in c.objects:
+    if 'oryginal' not in ob:ob['oryginal']=ob.data.materials[0].name
+    m0=ob['oryginal']
+    ob.hide_render=k=='01_OknoB' and name=='H09' and max(v.co.z for v in ob.data.vertices)>.525
+    mat0=('kaszmir' if 'front' in ob.name else 'len' if name=='H03' and m0 in ('glina','akcent4') else m0)
+    ob.data.materials[0]=mat(mat0 if k=='01_OknoB' else m0)
+  if name.startswith('ALT.'):c.hide_render=k!='03_WannaA'
+  if name in ('W1','A12'):c.hide_render=k=='03_WannaA'
+  if name in ('A06','U3'):
+   for ob in c.objects:
+    if 'front' in ob.name or 'uchwyt' in ob.name:ob.hide_render=(name=='U3' and k=='03_Szuflady') or (name=='A06' and k=='03_Zsyp')
+    if name=='A06' and max(v.co.x for v in ob.data.vertices)<11.703 and max(v.co.z for v in ob.data.vertices)<1.02:ob.hide_render=k=='03_Zsyp'
+    if name=='U3' and min(v.co.x for v in ob.data.vertices)>8.322 and max(v.co.z for v in ob.data.vertices)<.84:ob.hide_render=k=='03_Szuflady'
+    if name=='U3' and any(t in ob.name for t in ['wysuwu','skrzynki','dno']):ob.location.x=.26 if k=='03_Szuflady' else 0
+  if name=='M04':
+   for ob in c.objects:
+    if 'wysuwu' in ob.name or 'front' in ob.name or 'dno' in ob.name or 'uchwyt' in ob.name:
+     ob.location.x=-.36 if k=='05_Szuflady' and max(v.co.z for v in ob.data.vertices)>.51 else 0
+  if name=='D04':
+   for ob in c.objects:
+    if any(w in ob.name for w in ['wysuwu','skrzynki','dno','front','uchwyt']) and min(v.co.x for v in ob.data.vertices)<4.435 and min(v.co.z for v in ob.data.vertices)>.40:ob.location.y=-.45 if 'Wysuw' in k else 0
+  if name in ('C02','D02','M02','G02'):
+   for ob in c.objects:
+    if 'front' in ob.name or 'uchwyt' in ob.name:ob.hide_render='Otwarte' in k
+state('09_Sila')
+if 'save' in args:
+ b.context.preferences.filepaths.save_version=0;b.ops.file.pack_all();b.ops.wm.save_as_mainfile(filepath=str(V/('Poddasze_'+Y['dane']['rewizja']+'.blend')))
+folder=V if final else O/'_robocze/proby';folder.mkdir(exist_ok=True)
+for k in sorted(cams,key=lambda n: (not n.startswith(('06','03_Wanna','03_WC','03_Mycie','01_Okno','05_Lozko')),n)):
+ if len(args[0]) and args[0]!='all' and k not in args[0].split(','):continue
+ state(k);s.render.filepath=str(folder/(k+'.png'));b.ops.render.render(write_still=True)

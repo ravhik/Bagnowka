@@ -1,0 +1,61 @@
+{
+ "id": "AGD-AIRFRYER",
+ "nazwa": "AirFryer",
+ "kat": "agd",
+ "producent": "—",
+ "model": "posiadany przez inwestora",
+ "wym": [
+  290,
+  370,
+  320
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "typowy gabaryt 5–6 l"
+ ],
+ "ifc": [
+  "IfcElectricAppliance",
+  "USERDEFINED"
+ ],
+ "mont": "blat",
+ "odst": {
+  "tyl": 100,
+  "bok": 100
+ },
+ "uzyt": [
+  [
+   -200,
+   -800,
+   0,
+   200,
+   -370,
+   450
+  ]
+ ],
+ "serw": [
+  [
+   -250,
+   -500,
+   0,
+   250,
+   0,
+   450
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "230V 10 A"
+  }
+ ],
+ "gabaryt_bryly": [
+  290.0,
+  370.0,
+  320.0
+ ],
+ "trojkaty": 4708,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

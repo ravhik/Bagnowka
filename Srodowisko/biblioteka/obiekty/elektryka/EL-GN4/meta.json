@@ -1,0 +1,60 @@
+{
+ "id": "EL-GN4",
+ "nazwa": "Gniazda 4 × 2P+Z w ramce 4-krotnej, Simon 55 Line",
+ "kat": "elektryka",
+ "producent": "Kontakt-Simon",
+ "model": "Simon 55 Line",
+ "wym": [
+  303,
+  12,
+  90
+ ],
+ "wer": "producent",
+ "zrodlo": [
+  "rozstaw modułów 71 mm wg ramki 2-krotnej (161 − 90)"
+ ],
+ "ifc": [
+  "IfcOutlet",
+  "POWEROUTLET"
+ ],
+ "mont": "puszka",
+ "odst": {
+  "puszka": 60
+ },
+ "uzyt": [
+  [
+   -200,
+   -300,
+   -100,
+   200,
+   0,
+   100
+  ]
+ ],
+ "serw": [
+  [
+   -200,
+   -600,
+   -100,
+   200,
+   0,
+   100
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "230V 16 A"
+  }
+ ],
+ "gabaryt_bryly": [
+  303.0,
+  12.0,
+  90.0
+ ],
+ "trojkaty": 5148,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "id": "RTV-KOLUMNA",
+ "nazwa": "Kolumna głośnikowa wolnostojąca",
+ "kat": "rtv",
+ "producent": "—",
+ "model": "nie wybrany",
+ "wym": [
+  220,
+  330,
+  1000
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "typowy gabaryt; rezerwa 35 × 35 wg E2"
+ ],
+ "ifc": [
+  "IfcAudioVisualAppliance",
+  "SPEAKER"
+ ],
+ "mont": "wolny",
+ "uzyt": [
+  [
+   -110,
+   -465,
+   300,
+   110,
+   -165,
+   1000
+  ]
+ ],
+ "serw": [
+  [
+   -175,
+   -175,
+   0,
+   175,
+   175,
+   1100
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "2 × 2,5 mm²"
+  }
+ ],
+ "gabaryt_bryly": [
+  220.0,
+  329.0,
+  1000.0
+ ],
+ "trojkaty": 7556,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

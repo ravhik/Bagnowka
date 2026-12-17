@@ -1,0 +1,292 @@
+# BUDYNEK — geometria całego domu do modelu BIM (IFC). Współrzędne: mm, układ osi 1/A, z od ±0,00 = 154,0 m n.p.m.
+# Źródła: K01/K02 (podkłady CAD W01/W02, odczyt z encji DXF), PB A01–A08, PW konstrukcji K-1…K-12 (odczyt z wektorów PDF, 1 pt = 35,28 mm, dokładność ± 5 mm).
+# Ściany strefy dziennej (SZ1…SZ8, SW01a…SW20) są w architektura.yaml — tu tylko pozostałe. Prostokąty [x0, y0, x1, y1] w stanie surowym.
+# Zasada: element nośny wg PW K, układ i działówki wg W01/W02 + PB. Różnice między dokumentami: rozdz. `roznice_znane` i raport Kontrola/roznice_bim.
+rzedne:
+  lawa: [-1800, -1400]              # K-10…K-12: spód stopy −1,80, wierzch −1,40
+  chudy_beton: [-1900, -1800]
+  sciana_fund: [-1400, -540]
+  wieniec_fund: [-540, -290]        # WF-1 24 × 25 (K-9)
+  posadzka: 0
+  strop: [2800, 3000]               # K-2
+  wieniec_W1: [2750, 3000]
+  posadzka_pietra: 3230
+  wieniec_W2: [3700, 3950]          # ścianki kolankowe (K-9)
+  wieniec_W2_srodek: [5580, 5830]
+  sciana_Sc: [3000, 3460]           # attyka garażu Sc-0.1 (K-9)
+  cokol_ocieplenia: -470
+  wierzch_ocieplenia_parteru: 3530
+  sufit_pietra: 2500                # sufit podwieszany 2.01–2.05 (PB A04, A05) — w świetle od posadzki piętra
+
+sciany:                             # kond: 0 parter | 1 piętro; klasa: zewn | nosna | dzialowa | gk
+  SZ9:  {kond: 0, opis: "Garaż i 1.14 — ściana zach.", klasa: zewn, rdzen: [[-120, -2060, 120, 120], [-120, -9680, 120, -4080]], ociep: [[-320, -2060, -120, 320], [-320, -9880, -120, -4080]], mat: [SILIKAT, EPS], pb: SZ1, k: W-1}
+  SZ10: {kond: 0, opis: "Garaż — ściana płn., zach. od bramy", klasa: zewn, rdzen: [[120, -120, 480, 120]], ociep: [[-120, 120, 480, 320]], mat: [SILIKAT, EPS], pb: SZ1, k: W-1}
+  SZ11: {kond: 0, opis: "Garaż — ściana płn., wsch. od bramy", klasa: zewn, rdzen: [[5980, -120, 7620, 120]], ociep: [[5980, 120, 7860, 320]], mat: [SILIKAT, EPS], pb: SZ1, k: W-1}
+  SZ12: {kond: 0, opis: "Garaż — ściana wsch.", klasa: zewn, rdzen: [[7620, -5000, 7860, 120]], ociep: [[7860, -4660, 8060, 320]], wewn: [[7520, -5000, 7620, -4193]], mat: [SILIKAT, EPS], pb: SZ1, k: W-1}
+  SZ13: {kond: 0, opis: "1.01 — ściana płn., zach. od Dz1", klasa: zewn, rdzen: [[7860, -4900, 9280, -4660]], ociep: [[8060, -4660, 9280, -4460]], mat: [SILIKAT, EPS], pb: SZ1, k: W-1}
+  SZ14: {kond: 0, opis: "1.01 / 1.03 — ściana płn.", klasa: zewn, rdzen: [[11260, -4900, 12660, -4660]], ociep: [[11260, -4660, 12660, -4460]], mat: [SILIKAT, EPS], pb: SZ1, k: W-1}
+  SZ15: {kond: 0, opis: "1.04 — ściana zach. (nad wejściem)", klasa: zewn, rdzen: [[13460, -4900, 13660, -4660], [13660, -4900, 13900, -3529]], ociep: [[13460, -4660, 13660, -3329]], mat: [SILIKAT, EPS], pb: SZ1, k: W-1}
+  SZ16: {kond: 0, opis: "1.04 — ściana płn.", klasa: zewn, rdzen: [[13900, -3769, 14600, -3529], [15700, -3769, 17640, -3529]], ociep: [[13660, -3529, 14600, -3329], [15700, -3529, 17880, -3329]], mat: [SILIKAT, EPS], pb: SZ2, k: W-1}
+  SZ17: {kond: 0, opis: "Ściana wsch. 1.04–1.07", klasa: zewn, rdzen: [[17640, -4769, 17880, -3529], [17640, -8329, 17880, -5669], [17640, -11839, 17880, -9169], [17640, -17560, 17880, -12639]], ociep: [[17880, -4769, 18130, -3329], [17880, -8326, 18080, -5669], [17880, -11839, 18080, -9169], [17880, -17560, 18130, -12639]], mat: [SILIKAT, EPS], pb: SZ1/SZ2, k: W-1}
+  SZ18: {kond: 0, opis: "1.07 — ściana płd., wsch. od O4", klasa: zewn, rdzen: [[16160, -17560, 17640, -17320]], ociep: [[16160, -17810, 18130, -17560]], mat: [SILIKAT, EPS], pb: SZ2, k: W-1}
+  SZ19: {kond: 0, opis: "1.14 — ściana płd. (drzwi Dz2 zamurowane, rev2 U1.3)", klasa: zewn, rdzen: [[120, -9680, 1790, -9440]], ociep: [[-120, -9880, 1790, -9680]], mat: [SILIKAT, EPS], pb: SZ1, k: W-1}
+  SW01c: {kond: 0, opis: "Garaż | 1.14 (zach. od D3)", klasa: nosna, rdzen: [[120, -7000, 770, -6760]], ociep: [[120, -6760, 770, -6660]], mat: [SILIKAT, WELNA], pb: SN1, k: W-1}
+  SW02:  {kond: 0, opis: "Garaż | 1.12, 1.01", klasa: nosna, rdzen: [[6560, -6400, 7860, -6160], [7620, -6160, 7860, -5920], [6320, -6400, 6560, -6160]], ociep: [[6220, -6760, 6320, -6060], [6320, -6160, 7620, -6060], [7520, -6060, 7620, -5920]], mat: [SILIKAT, WELNA], pb: SN1, k: W-1}
+  SW07:  {kond: 0, opis: "1.12 | 1.01", klasa: dzialowa, rdzen: [[9560, -8319, 9680, -6380]], ociep: [], mat: [SILIKAT], pb: SD, k: ""}
+  SW08:  {kond: 0, opis: "1.12 | 1.01 (płn.)", klasa: dzialowa, rdzen: [[6560, -6500, 7860, -6400], [7860, -6500, 7980, -6380], [8900, -6500, 9560, -6380]], ociep: [], mat: [SILIKAT], pb: SD, k: ""}
+  SW09:  {kond: 0, opis: "1.01 | 1.03", klasa: dzialowa, rdzen: [[11540, -8319, 11660, -4900]], ociep: [], mat: [SILIKAT], pb: SN1, k: "brak W-1"}
+  SW11:  {kond: 0, opis: "1.03 | 1.04 (oś 5)", klasa: nosna, rdzen: [[13660, -8559, 13900, -4900], [13540, -8559, 13660, -8319]], ociep: [], mat: [SILIKAT], pb: SN1, k: W-1}
+  SW12:  {kond: 0, opis: "1.04 | 1.02, 1.05", klasa: nosna, rdzen: [[13900, -7609, 14020, -7369], [14940, -7609, 17640, -7369]], ociep: [], mat: [SILIKAT], pb: SN1, k: W-1}
+  SW13:  {kond: 0, opis: "1.05 | 1.02", klasa: dzialowa, rdzen: [[15480, -8329, 15600, -7609], [15480, -9899, 15600, -9249]], ociep: [], mat: [SILIKAT], pb: SD, k: ""}
+  SW14:  {kond: 0, opis: "1.05 | 1.06", klasa: dzialowa, rdzen: [[15600, -11119, 17640, -10999]], ociep: [], mat: [SILIKAT], pb: SD, k: ""}
+  SW15:  {kond: 0, opis: "1.07 | 1.05, 1.06", klasa: dzialowa, rdzen: [[15480, -11779, 15600, -9899], [15480, -13479, 15600, -12699]], ociep: [], mat: [SILIKAT], pb: SD, k: ""}
+  SW16:  {kond: 0, opis: "1.06 | 1.07 (płd.)", klasa: dzialowa, rdzen: [[15600, -13479, 17640, -13359]], ociep: [], mat: [SILIKAT], pb: SD, k: ""}
+  SW17:  {kond: 0, opis: "1.02 | 1.07", klasa: dzialowa, rdzen: [[13640, -10019, 14360, -9899], [15280, -10019, 15480, -9899]], ociep: [], mat: [SILIKAT], pb: SD, k: ""}
+  # ------------------------------------------------------------ piętro
+  PZ1: {kond: 1, opis: "Piętro — ściana płn. (kolankowa)", klasa: zewn, rdzen: [[2530, -3919, 17730, -3679]], ociep: [[2330, -3679, 17930, -3479]], mat: [SILIKAT, EPS], pb: SZ1, k: W-2, gora: kolanko}
+  PZ2: {kond: 1, opis: "Piętro — ściana szczytowa zach.", klasa: zewn, rdzen: [[2530, -6885, 2770, -3919], [2530, -8885, 2770, -8085], [2530, -13050, 2770, -10085]], ociep: [[2330, -6885, 2530, -3679], [2330, -8885, 2530, -8085], [2330, -13290, 2530, -10085]], mat: [SILIKAT, EPS], pb: SZ1, k: W-2 skośny, gora: dach}
+  PZ3: {kond: 1, opis: "Piętro — ściana płd. 2.07 (kolankowa)", klasa: zewn, rdzen: [[2530, -13290, 9170, -13050]], ociep: [[2330, -13490, 8970, -13290]], mat: [SILIKAT, EPS], pb: SZ1, k: W-2, gora: kolanko}
+  PZ4: {kond: 1, opis: "Piętro — ściana zach. 2.06 (kolankowa)", klasa: zewn, rdzen: [[9170, -17410, 9410, -13050]], ociep: [[8970, -17410, 9170, -13290]], mat: [SILIKAT, EPS], pb: SZ1, k: W-2, gora: kolanko}
+  PZ5: {kond: 1, opis: "Piętro — ściana szczytowa płd. 2.06", klasa: zewn, rdzen: [[9410, -17410, 10105, -17170], [12860, -17410, 17490, -17170]], ociep: [[8970, -17660, 10105, -17410], [12860, -17610, 16796, -17410], [16796, -17660, 17930, -17410]], mat: [SILIKAT, EPS], pb: SZ1, k: W-2 skośny, gora: dach}
+  PZ6: {kond: 1, opis: "Piętro — ściana szczytowa wsch.", klasa: zewn, rdzen: [[17490, -6885, 17730, -3919], [17490, -8885, 17730, -8085], [17490, -17410, 17730, -10085]], ociep: [[17730, -6885, 17930, -3679], [17730, -8885, 17930, -8085], [17730, -17410, 17930, -10085]], mat: [SILIKAT, EPS], pb: SZ1, k: W-2, gora: dach}
+  SP01: {kond: 1, opis: "Ściana kalenicowa (oś E)", klasa: nosna, rdzen: [[2770, -8559, 4160, -8319], [5080, -8559, 10100, -8319], [11020, -8559, 12420, -8319], [13340, -8559, 13460, -8319]], ociep: [], mat: [SILIKAT], pb: SN1, k: "W-2 (+5,58…+5,83)", gora: dach}
+  SP02: {kond: 1, opis: "2.02 | 2.03", klasa: dzialowa, rdzen: [[7680, -8319, 7800, -3919]], ociep: [], mat: [SILIKAT], pb: SD, k: "", gora: dach}
+  SP03: {kond: 1, opis: "2.03 | 2.04", klasa: dzialowa, rdzen: [[12180, -8319, 12300, -3919]], ociep: [], mat: [SILIKAT], pb: SD, k: "", gora: dach}
+  SP05: {kond: 1, opis: "2.04 | 2.05 (schodkowa)", klasa: dzialowa, rdzen: [[13640, -8883, 15590, -8763], [15470, -8763, 15590, -8085], [15590, -8205, 17490, -8085]], ociep: [], mat: [SILIKAT], pb: SD, k: "", gora: dach}
+  SP06: {kond: 1, opis: "2.01, 2.06 | 2.05 (oś 5, W-2a 18 cm)", klasa: nosna, rdzen: [[13460, -8983, 13640, -8083], [13460, -12817, 13640, -9903]], ociep: [], mat: [SILIKAT], pb: "SD 12 cm", k: "W-2a 18 cm", gora: dach}
+  SP07: {kond: 1, opis: "2.05 | 2.06", klasa: dzialowa, rdzen: [[13640, -12817, 17490, -12697]], ociep: [], mat: [SILIKAT], pb: SD, k: "", gora: dach}
+  SP08: {kond: 1, opis: "2.01 | 2.07", klasa: dzialowa, rdzen: [[2770, -10932, 4160, -10812], [5080, -10932, 9410, -10812]], ociep: [], mat: [SILIKAT], pb: SD, k: "", gora: dach}
+  SP09: {kond: 1, opis: "2.01 | 2.06", klasa: dzialowa, rdzen: [[9410, -10932, 11900, -10812], [12820, -10932, 13460, -10812]], ociep: [], mat: [SILIKAT], pb: SD, k: "", gora: dach}
+  SP10: {kond: 1, opis: "2.07 | 2.06", klasa: dzialowa, rdzen: [[9290, -13050, 9410, -10932]], ociep: [], mat: [SILIKAT], pb: SD, k: "", gora: dach}
+  SP11a: {kond: 1, opis: "Ścianka kolankowa GK 2.02–2.04", klasa: gk, rdzen: [[2785, -4619, 7665, -4604], [7815, -4619, 12165, -4604], [12315, -4619, 17475, -4604]], ociep: [], mat: [GK], pb: "przestrzeń instalacyjna, h 1,20", k: "", gora: dach}
+  SP11b: {kond: 1, opis: "Ścianka kolankowa GK 2.06 zach.", klasa: gk, rdzen: [[10110, -17155, 10125, -12335], [9425, -12350, 10110, -12335]], ociep: [], mat: [GK], pb: "przestrzeń instalacyjna", k: "", gora: dach}
+  SP11c: {kond: 1, opis: "Ścianka kolankowa GK 2.06 wsch.", klasa: gk, rdzen: [[16791, -17155, 16806, -12832]], ociep: [], mat: [GK], pb: "przestrzeń instalacyjna", k: "", gora: dach}
+  SP12a: {kond: 1, opis: "Obudowa pionu wentylacji przy ścianie kalenicowej", klasa: gk, rdzen: [[3113, -8900, 3128, -8574], [2785, -8900, 3113, -8885]], ociep: [], mat: [GK], pb: W02, k: "", gora: sufit}
+  SP12b: {kond: 1, opis: "Obudowa przy 2.07", klasa: gk, rdzen: [[3113, -10797, 3128, -10070], [2785, -10085, 3113, -10070]], ociep: [], mat: [GK], pb: W02, k: "", gora: sufit}
+
+otwory:                             # strona — kierunek zewnętrzny (W, E, N, S) albo wewn. poziomej (H) / pionowej (V); nadproze: oznaczenie z K-2/K-3
+  O2:     {kond: 0, typ: okno, podtyp: "U", rect: [-120, -4080, 120, -2060], z: [1500, 2300], pom: "1.15", strona: W, podzial: [0.5, 0.5], nadproze: Nw/202/24, zrodlo: "PB A01 hp 150, 80/200"}
+  DG1:    {kond: 0, typ: brama, podtyp: "segmentowa", rect: [480, -120, 5980, 120], z: [0, 2300], pom: "1.15", strona: N, podzial: [1.0], nadproze: Nw/550/24, zrodlo: "PB A01, A07"}
+  Dz1:    {kond: 0, typ: drzwi_wej, podtyp: "103 + doświetle 80", rect: [9280, -4900, 11260, -4660], z: [0, 2300], pom: "1.01", strona: N, podzial: [0.42, 0.58], skrzydlo: {zawias: [11192, -4660], szer: 1033, kier: N}, nadproze: Nw/198/24, zrodlo: "K01, PB A07"}
+  O3-1.03: {kond: 0, typ: okno, podtyp: "FIX", rect: [12660, -4900, 13460, -4660], z: [0, 2300], pom: "1.03", strona: N, podzial: [1.0], nadproze: Nw/80/24, zrodlo: "PB O3 230/80"}
+  O4-1.04: {kond: 0, typ: okno, podtyp: "RU", rect: [14600, -3769, 15700, -3529], z: [0, 2300], pom: "1.04", strona: N, podzial: [1.0], nadproze: Nw/110/24, zrodlo: "PB O4 230/110"}
+  O3-1.04: {kond: 0, typ: okno, podtyp: "RU", rect: [17640, -5669, 17880, -4769], z: [0, 2300], pom: "1.04", strona: E, podzial: [1.0], nadproze: Nw/90/24, zrodlo: "PB O3 230/90"}
+  O3-1.05: {kond: 0, typ: okno, podtyp: "RU, szkło mleczne do +1,60", rect: [17640, -9169, 17880, -8329], z: [0, 2300], pom: "1.05", strona: E, podzial: [1.0], nadproze: Nw/80/24, zrodlo: "PB O3 230/80; WK-E5-42"}
+  O8-1.06: {kond: 0, typ: okno, podtyp: "FIX", rect: [17640, -12639, 17880, -11839], z: [0, 2300], pom: "1.06", strona: E, podzial: [1.0], nadproze: Nw/80/24, zrodlo: "PB O8 230/80"}
+  O4-1.07: {kond: 0, typ: okno, podtyp: "HS (przesuwne skrzydło wsch., PB A07)", rect: [14260, -17560, 16160, -17320], z: [0, 2300], pom: "1.07", strona: S, podzial: [0.5, 0.5], nadproze: Nw/190/24, zrodlo: "PB O4 230/190"}
+  D-1.12:  {kond: 0, typ: drzwi, podtyp: "80 × 205, magnes", rect: [7980, -6500, 8900, -6380], z: [0, 2080], pom: "1.12", strona: H, skrzydlo: {zawias: [8035, -6485], szer: 810, kier: S}, zrodlo: "PB D2; kierunek WK-E5-43 (do śluzy)"}
+  D-1.15a: {kond: 0, typ: drzwi, podtyp: "80 × 205 EI30", rect: [7620, -5920, 7860, -5000], z: [0, 2080], pom: "1.01", strona: V, skrzydlo: {zawias: [7845, -5055], szer: 810, kier: E}, nadproze: Nw/92/24, zrodlo: "PB D3, K01"}
+  D-1.15b: {kond: 0, typ: drzwi, podtyp: "80 × 205 EI30", rect: [770, -7000, 1690, -6760], z: [0, 2080], pom: "1.14", strona: H, skrzydlo: {zawias: [825, -6985], szer: 810, kier: S}, nadproze: Nw/92/24, zrodlo: "PB D3, K01"}
+  D-1.04:  {kond: 0, typ: drzwi, podtyp: "80 × 205", rect: [14020, -7609, 14940, -7369], z: [0, 2080], pom: "1.04", strona: H, skrzydlo: {zawias: [14075, -7384], szer: 810, kier: N}, nadproze: Nw/92/24, zrodlo: "PB D1, K01"}
+  D-1.03:  {kond: 0, typ: drzwi, podtyp: "80 × 205", rect: [12620, -8559, 13540, -8319], z: [0, 2080], pom: "1.03", strona: H, skrzydlo: {zawias: [13485, -8334], szer: 810, kier: N}, nadproze: Nw/92/24a, zrodlo: "PB D2, K01"}
+  D-1.05:  {kond: 0, typ: drzwi, podtyp: "80 × 205", rect: [15480, -9249, 15600, -8329], z: [0, 2080], pom: "1.05", strona: V, skrzydlo: {zawias: [15495, -8384], szer: 810, kier: W}, zrodlo: "PB D2, K01"}
+  D-1.06:  {kond: 0, typ: drzwi, podtyp: "80 × 205, kasetowe", rect: [15480, -12699, 15600, -11779], z: [0, 2080], pom: "1.06", strona: V, skrzydlo: {zawias: [15495, -11834], szer: 810, kier: W}, zrodlo: "PB D2, K01"}
+  D-1.07:  {kond: 0, typ: drzwi, podtyp: "80 × 205", rect: [14360, -10019, 15280, -9899], z: [0, 2080], pom: "1.07", strona: H, skrzydlo: {zawias: [14415, -10004], szer: 810, kier: S}, zrodlo: "PB D1, K01"}
+  # ------------------------------------------------------------ piętro
+  O8-2.02: {kond: 1, typ: okno, podtyp: "RU", rect: [2530, -8085, 2770, -6885], z: [3530, 5430], pom: "2.02", strona: W, podzial: [1.0], nadproze: Nw/120/24, zrodlo: "PB A02 hp 30, 190/120; A05"}
+  O8-2.01: {kond: 1, typ: okno, podtyp: "RU", rect: [2530, -10085, 2770, -8885], z: [3530, 5430], pom: "2.01", strona: W, podzial: [1.0], nadproze: Nw/120/24, zrodlo: "PB A02, A05"}
+  O8-2.04: {kond: 1, typ: okno, podtyp: "RU", rect: [17490, -8085, 17730, -6885], z: [3530, 5430], pom: "2.04", strona: E, podzial: [1.0], nadproze: Nw/120/24, zrodlo: "PB A02, A05"}
+  O8-2.05: {kond: 1, typ: okno, podtyp: "RU", rect: [17490, -10085, 17730, -8885], z: [3530, 5430], pom: "2.05", strona: E, podzial: [1.0], nadproze: Nw/120/24, zrodlo: "PB A02, A05"}
+  O9:      {kond: 1, typ: okno, podtyp: "FIX + RU", rect: [10105, -17410, 12860, -17170], z: [3530, 5800], trapez: [680, 2270], pom: "2.06", strona: S, podzial: [0.637, 0.363], nadproze: Nw/276/24a, zrodlo: "PB A07 (trapez, górna krawędź równoległa do połaci), A04; A02 podaje 260 — R-B04"}
+  D-2.02:  {kond: 1, typ: drzwi, podtyp: "80 × 205", rect: [4160, -8559, 5080, -8319], z: [3230, 5310], pom: "2.02", strona: H, skrzydlo: {zawias: [4215, -8334], szer: 810, kier: N}, nadproze: Nw/92/24, zrodlo: "PB D1, K02"}
+  D-2.03:  {kond: 1, typ: drzwi, podtyp: "80 × 205", rect: [10100, -8559, 11020, -8319], z: [3230, 5310], pom: "2.03", strona: H, skrzydlo: {zawias: [10155, -8544], szer: 810, kier: S}, nadproze: Nw/92/24, zrodlo: "PB D2, K02"}
+  D-2.04:  {kond: 1, typ: drzwi, podtyp: "80 × 205", rect: [12420, -8559, 13340, -8319], z: [3230, 5310], pom: "2.04", strona: H, skrzydlo: {zawias: [12475, -8334], szer: 810, kier: N}, nadproze: Nw/92/24, zrodlo: "PB D1, K02"}
+  D-2.05:  {kond: 1, typ: drzwi, podtyp: "80 × 205", rect: [13460, -9903, 13640, -8983], z: [3230, 5310], pom: "2.05", strona: V, skrzydlo: {zawias: [13625, -9038], szer: 810, kier: E}, nadproze: Nw/92/18, zrodlo: "PB D1, K02"}
+  D-2.07:  {kond: 1, typ: drzwi, podtyp: "80 × 205", rect: [4160, -10932, 5080, -10812], z: [3230, 5310], pom: "2.07", strona: H, skrzydlo: {zawias: [4215, -10827], szer: 810, kier: N}, zrodlo: "PB D1, K02"}
+  D-2.06:  {kond: 1, typ: drzwi, podtyp: "80 × 205", rect: [11900, -10932, 12820, -10812], z: [3230, 5310], pom: "2.06", strona: H, skrzydlo: {zawias: [12765, -10917], szer: 810, kier: S}, zrodlo: "PB D1, K02"}
+
+okna_dachowe:                       # rzut otworu; polac — połać z rozdz. dach
+  O10a: {polac: DN, rect: [8720, -6006, 9520, -4620], pom: "2.03", opis: "Okno dachowe 80 × 160", zrodlo: "PB A03 (641 | 80; 116 od okapu), K-4"}
+  O10b: {polac: DN, rect: [10755, -6006, 11555, -4620], pom: "2.03", opis: "Okno dachowe 80 × 160", zrodlo: "PB A03, K-4"}
+  O10c: {polac: DN, rect: [14515, -6006, 15315, -4620], pom: "2.04", opis: "Okno dachowe 80 × 160", zrodlo: "PB A03, K-4"}
+  O10d: {polac: DE, rect: [15520, -14609, 16906, -13808], pom: "2.06", opis: "Wyłaz / okno dachowe 80 × 160", zrodlo: "PB A03, K-4"}
+
+belki:                              # PW K K-2; w uzupełnieniu Poz-0.1 i Poz-0.5 z architektura.yaml
+  Poz-0.2: {rect: [13460, -9900, 13640, -8560], z: [2750, 3000], rodzaj: "belka 18 × 25, spód +2,75"}
+  Poz-0.3: {rect: [2500, -8320, 2740, -3920], z: [2800, 3100], rodzaj: "belka 24 × 30, wierzch +3,10"}
+  Poz-0.4: {rect: [120, -3920, 13656, -3680], z: [2400, 3000], rodzaj: "podciąg 24 × 60, spód +2,40"}
+
+trzpienie:                          # [x0, y0, x1, y1]
+  parter:
+    T-0.1/1: [236, -120, 476, 120]
+    T-0.1/2: [5980, -120, 6220, 120]
+    T-0.1/3: [-120, -4322, 120, -4082]
+    T-0.1/4: [11260, -4900, 11500, -4660]
+    T-0.1/5: [9660, -8559, 9900, -8319]
+    T-0.1/6: [17640, -9409, 17880, -9169]
+    T-0.1/7: [17640, -12880, 17880, -12640]
+    T-0.1/8: [5580, -13440, 5820, -13200]
+    T-0.1/9: [9865, -17560, 10105, -17320]
+    T-0.1/10: [12860, -17560, 13100, -17320]
+    T-0.1/11: [16160, -17560, 16400, -17320]
+    T-0.1a: [2527, -7000, 2767, -6760]
+    T-0.1b/1: [3479, -8560, 3719, -8320]
+    T-0.1b/2: [6320, -8559, 6560, -8319]
+    T-0.2: [2527, -9440, 2768, -8840]
+    T-0.3: [7620, -3920, 7860, -3680]
+    T-0.4: [13660, -3919, 13900, -3529]
+    T-0.5: [8820, -13440, 9260, -13200]
+    T-0.6: [13460, -13440, 13640, -13200]
+    T-0.7: [13540, -8559, 13900, -8319]
+    T-0.8: [[1790, -9680, 2620, -9440], [2380, -10120, 2620, -9680]]      # K-2: ramię do −10,22; skrócone o 10 cm do ościeża O1 po przesunięciu okna (WK-E5-39) — ZGODA KONSTRUKTORA
+  pietro:
+    T-1.1/1: [7617, -8559, 7857, -8319]
+    T-1.1/2: [13340, -8559, 13580, -8319]
+    T-1.1a/1: [2530, -6887, 2770, -6647]
+    T-1.1a/2: [17490, -6887, 17730, -6647]
+    T-1.1a/3: [2530, -10325, 2770, -10085]
+    T-1.1a/4: [17490, -10325, 17730, -10085]
+    T-1.1b: [9865, -17410, 10105, -17170]
+    T-1.1c: [12860, -17410, 13100, -17170]
+    T-1.3: [13460, -9131, 13640, -8951]
+    T-1.2/1: [4398, -3919, 4638, -3679]
+    T-1.2/2: [6269, -3919, 6509, -3679]
+    T-1.2/3: [8139, -3919, 8379, -3679]
+    T-1.2/4: [10007, -3919, 10247, -3679]
+    T-1.2/5: [11878, -3919, 12118, -3679]
+    T-1.2/6: [13748, -3919, 13988, -3679]
+    T-1.2/7: [15619, -3919, 15859, -3679]
+    T-1.2/8: [4186, -13290, 4426, -13050]
+    T-1.2/9: [5849, -13290, 6089, -13050]
+    T-1.2/10: [7508, -13290, 7748, -13050]
+    T-1.2/11: [17490, -13290, 17730, -13050]
+    T-1.2/12: [9170, -14660, 9410, -14420]
+    T-1.2/13: [17490, -14660, 17730, -14420]
+    T-1.2/14: [9170, -16031, 9410, -15791]
+    T-1.2/15: [17490, -16031, 17730, -15791]
+
+fundamenty:                         # K-1
+  stopy:
+    F-80/1: [-43, -402, 757, 398]
+    F-80/2: [5697, -402, 6497, 398]
+    F-120: [-602, -4801, 600, -3603]
+    F-200: [6739, -4801, 8737, -2802]
+    F-80a: [13378, -4127, 14177, -3327]
+    F-100/1: [2150, -7380, 3149, -6380]
+    F-150: [2850, -9190, 4350, -7690]
+    F-100/2: [5938, -8941, 6938, -7942]
+    F-100a: [13222, -8941, 14222, -7942]
+    F-80/3: [17360, -9690, 18160, -8890]
+    F-80/4: [17360, -13161, 18160, -12361]
+    F-100/3: [5198, -13820, 6197, -12820]
+    F-120x160: [8237, -13919, 9838, -12722]
+    F-100b: [13046, -13822, 14050, -12823]
+    F-80/5: [9584, -17842, 10384, -17041]
+    F-80/6: [15879, -17842, 16679, -17041]
+  lawy:
+    "Ł-60 oś 1": [[-301, -9859, 300, 199]]
+    "Ł-60 oś F": [[300, -9859, 2798, -9263], [2446, -9263, 2848, -8742]]
+    "Ł-60 oś 2": [[2196, -12920, 2798, -9859]]
+    "Ł-40 oś A": [[757, -203, 5697, 199]]
+    "Ł-60 oś 3": [[6497, -301, 8038, 296], [7437, -2802, 8038, -301]]
+    "Ł-40 oś B": [[600, -4001, 6739, -3603]]
+    "Ł-60 oś C": [[8737, -5080, 13478, -4483]]
+    "Ł-40 oś 3/D": [[7539, -6481, 7937, -4801], [6239, -6481, 7539, -6079], [6239, -7942, 6637, -6481]]
+    "Ł-40 oś D": [[300, -7082, 6239, -6680]]
+    "Ł-80 oś E": [[6938, -8840, 13222, -8040]]
+    "Ł-60 oś 5": [[13478, -7942, 14079, -4127]]
+    "Ł-60 oś B wsch.": [[14177, -3950, 17458, -3353]]
+    "Ł-60 oś 6": [[17458, -17742, 18059, -3353]]
+    "Ł-60 oś D/E": [[14079, -7789, 17458, -7192]]
+    "Ł-60a oś 5": [[13250, -17141, 13847, -8941]]
+    "Ł-80 oś G": [[2196, -13720, 8237, -12920]]
+    "Ł-40 oś G": [[9838, -13521, 13046, -13119], [14050, -13521, 17458, -13119]]
+    "Ł-60 oś 4": [[8838, -17742, 9440, -13919]]
+    "Ł-60 oś H": [[9440, -17742, 17458, -17141]]
+
+strop_wystep: [[7860, -4660, 13660, -3679]]      # wspornik stropu nad wejściem (PB A04), na Poz-0.4
+strop_otwor: [5722, -9578, 9909, -8559]          # otwór schodów: K-2 + PB A05 (lewa krawędź płyty x 9,91)
+
+dach:                               # PB A03, A04, A06; K-4
+  spadek: 0.57735                   # 30° = 57,7 %
+  kalenica_gl: {y: -8485, z: 7180}             # A03: 2 × 502,5 między okapami −3,46 i −13,51 → kalenica 4,5 cm na płd. od osi E; zgodnie z płatwią Pł-1 na K-4
+  kalenica_skrzydla: {x: 13450, z: 6880}
+  okap_z: 4280
+  obrys_gl: [2310, -13510, 17950, -3460]
+  obrys_skrzydla: [8950, -17680, 17950, -13510]
+  grubosc_pion: 520                 # wierzch pokrycia → lico GK, mierzone pionowo (A04: 7,18 → 6,66; A06: 6,88 → 6,36)
+  pokrycie_pion: 150                # blacha, łaty, papa, OSB, kontrłaty
+  krokwie:                          # osie krokwi (K-4)
+    K-1: {b: 80, h: 200, x: [2350, 3180, 4080, 4980, 5880, 6780, 7680, 8580, 9620, 10680, 11630, 12580, 13480, 14440, 15390, 16180, 17080, 17910]}
+    K-2: {b: 100, h: 220, y: [-9860, -10660, -11460, -12400, -12960, -13730, -14690, -15520, -16320, -17120, -17600]}
+    KK-1: {b: 120, h: 220}
+  platew: {oznaczenie: Pł-1, b: 140, h: 200, x: [2530, 17730], y: -8486}
+  murlaty: {oznaczenie: MR-1, b: 140, h: 140, linie: [[2530, -3799, 17730, -3799], [2530, -13170, 9170, -13170], [9290, -17410, 9290, -13170], [17610, -17410, 17610, -13290]]}
+  slupki: {Sd-1: [[4749, -8556], [6908, -8556], [9067, -8556], [11230, -8556]], Sd-2: [[11527, -10930], [15467, -8578], [16425, -12110]]}
+  komin: {rdzen: [[13080, -12329, 13440, -11829], [13080, -11829, 13440, -11474]], wierzch: 7650}
+  stropodach_garazu: {wewn: [[240, -3479, 7500, -240], [240, -9320, 2310, -3479]], x: [240, 7500], spad: 0.05, najnizej: 3250}
+  attyka: {sc: [[-120, -9680, 120, 120], [120, -120, 7620, 120], [7620, -3679, 7860, 120], [120, -9680, 2330, -9440]], wierzch: 3530}
+
+pomieszczenia:                      # powierzchnie PB; wielokąty liczone z układu ścian (światło między tynkami); punkt — wnętrze pomieszczenia
+  "1.01": {nazwa: Wiatrołap, pow_pb: 9.05, punkt: [10600, -6000], wys: 2800, posadzka: P1}
+  "1.02": {nazwa: Komunikacja, pow_pb: 6.78, punkt: [14600, -9000], wys: 2800, posadzka: P1}
+  "1.03": {nazwa: Pralnia, pow_pb: 6.84, punkt: [12600, -6500], wys: 2800, posadzka: P1}
+  "1.04": {nazwa: "Pokój (gabinet)", pow_pb: 13.47, punkt: [15800, -5500], wys: 2800, posadzka: P3}
+  "1.05": {nazwa: Łazienka, pow_pb: 6.92, punkt: [16600, -9500], wys: 2800, posadzka: P1}
+  "1.06": {nazwa: Garderoba, pow_pb: 4.57, punkt: [16600, -12200], wys: 2800, posadzka: P3}
+  "1.07": {nazwa: Sypialnia, pow_pb: 21.73, punkt: [15000, -15000], wys: 2800, posadzka: P3}
+  "1.08": {nazwa: WC, pow_pb: 2.95, punkt: [12500, -10800], wys: 2800, posadzka: P1}
+  "1.09": {nazwa: Salon, pow_pb: 19.84, punkt: [11300, -15000], wys: 2800, posadzka: P2}
+  "1.10": {nazwa: "Jadalnia i komunikacja", pow_pb: 24.52, punkt: [8000, -11500], wys: 2800, posadzka: P1}
+  "1.11": {nazwa: Kuchnia, pow_pb: 15.35, punkt: [4200, -11000], wys: 2800, posadzka: P1}
+  "1.12": {nazwa: "Garderoba (śluza)", pow_pb: 5.46, punkt: [8000, -7400], wys: 2800, posadzka: P1}
+  "1.13": {nazwa: Spiżarnia, pow_pb: 4.78, punkt: [5000, -7900], wys: 2800, posadzka: P1}
+  "1.14": {nazwa: "Pom. techniczne", pow_pb: 7.83, punkt: [1500, -8200], wys: 2800, posadzka: P1}
+  "1.15": {nazwa: Garaż, pow_pb: 49.02, punkt: [3500, -3000], wys: 2800, posadzka: P1}
+  "2.01": {nazwa: Komunikacja, pow_pb: 18.89, punkt: [12000, -9700], wys: 2500, posadzka: P3}
+  "2.02": {nazwa: "Pokój córki", pow_pb: 13.31, punkt: [5000, -6500], wys: 2500, posadzka: P3}
+  "2.03": {nazwa: Łazienka, pow_pb: 11.87, punkt: [11000, -6500], wys: 2500, posadzka: P1}
+  "2.04": {nazwa: "Pokój syna (7 l.)", pow_pb: 14.44, punkt: [15000, -6500], wys: 2500, posadzka: P3}
+  "2.05": {nazwa: "Pokój syna (3 l.)", pow_pb: 14.36, punkt: [15500, -10800], wys: 2500, posadzka: P3}
+  "2.06": {nazwa: "Pokój (siłownia)", pow_pb: 27.64, punkt: [13000, -15000], wys: 9999, posadzka: P3}
+  "2.07": {nazwa: "Pom. gospodarcze", pow_pb: 3.66, punkt: [6000, -12000], wys: 9999, posadzka: P1}
+granice:                            # podziały umowne otwartych przestrzeni (linie) [x0, y0, x1, y1]
+  - [6455, -13200, 6455, -8960]       # 1.11 | 1.10
+  - [9005, -12580, 13460, -12580]     # 1.10 | 1.09
+  - [9005, -13200, 9005, -12580]
+  - [9880, -8574, 11560, -8574]       # 1.10 | 1.01
+  - [11525, -9920, 11525, -8540]      # 1.10 | 1.02
+  - [8820, -13200, 9280, -13200]
+
+instalacje:                         # elementy stałe instalacji sanitarnych i wentylacji: PW IS wyd. 0 (inst.json, plant.py, went_plans.py) + decyzje E5
+  urzadzenia:
+    PC:    {klasa: [IfcUnitaryEquipment, USERDEFINED], kond: 0, pom: "1.14", box: [2960, -7620, 0, 3580, -7020, 1500], opis: "Pompa ciepła solanka–woda 12 kW", system: CO}
+    ZAS:   {klasa: [IfcTank, STORAGE], kond: 0, pom: "1.14", walec: [3225, -8445, 0, 700, 1950], opis: "Zasobnik CWU 400 l", system: CWU}
+    BUF:   {klasa: [IfcTank, STORAGE], kond: 0, pom: "1.14", walec: [3355, -7850, 900, 450, 1000], opis: "Bufor 100 l na ścianie", system: CO}
+    ZM:    {klasa: [IfcFilter, WATERFILTER], kond: 0, pom: "1.14", box: [1730, -7530, 0, 2060, -7030, 1100], opis: "Zmiękczacz wody", system: ZW}
+    SOL:   {klasa: [IfcDistributionChamberElement, USERDEFINED], kond: 0, pom: "1.14", box: [1380, -9420, 350, 1980, -9220, 900], opis: "Kolektor sond SOL", system: CO}
+    WODA:  {klasa: [IfcFlowMeter, WATERMETER], kond: 0, pom: "1.14", box: [2330, -9400, 250, 2480, -8840, 1500], opis: "Zestaw wodomierzowy", system: ZW}
+    CO01:  {klasa: [IfcValve, REGULATING], kond: 0, pom: "1.14", box: [2125, -7130, 350, 2675, -7020, 1050], opis: "Rozdzielacz CO01, 6 obw.", system: CO}
+    CO02:  {klasa: [IfcValve, REGULATING], kond: 0, pom: "1.03", box: [13530, -7280, 350, 13640, -6220, 1050], opis: "Rozdzielacz CO02", system: CO}
+    CO03:  {klasa: [IfcValve, REGULATING], kond: 1, pom: "2.07", box: [9165, -12650, 3580, 9275, -11550, 4280], opis: "Rozdzielacz CO03", system: CO}
+    AHU:   {klasa: [IfcUnitaryEquipment, AIRHANDLER], kond: 1, pom: "2.07", box: [2790, -11560, 3430, 3360, -10960, 4280], opis: "Centrala wentylacyjna 600 m³/h (rzut wg PW IS; Q600 ma 725 × 570 — P-10)", system: WM}
+    SN:    {klasa: [IfcDuctSilencer, RECTANGULAR], kond: 1, pom: "2.07", box: [3500, -11950, 3430, 4000, -11550, 3730], opis: "Skrzynka rozdzielcza nawiewu", system: WM}
+    SW:    {klasa: [IfcDuctSilencer, RECTANGULAR], kond: 1, pom: "2.07", box: [3450, -12700, 3430, 3950, -12300, 3730], opis: "Skrzynka rozdzielcza wywiewu", system: WM}
+    R-AUT: {klasa: [IfcElectricDistributionBoard, DISTRIBUTIONBOARD], kond: 0, pom: "1.14", box: [135, -8130, 400, 385, -7030, 1850], opis: "Rozdzielnica R-AUT 1100 × 1450 × 250", system: EL}
+    RACK:  {klasa: [IfcCommunicationsAppliance, NETWORKAPPLIANCE], kond: 0, pom: "1.14", box: [140, -9400, 400, 740, -8800, 1500], opis: "Szafa RACK 22U", system: EL}
+    RG:    {klasa: [IfcElectricDistributionBoard, DISTRIBUTIONBOARD], kond: 0, pom: "1.15", box: [1780, -6645, 350, 2780, -6395, 2000], opis: "Rozdzielnica główna RG-E", system: EL}
+    RPral: {klasa: [IfcElectricDistributionBoard, CONSUMERUNIT], kond: 0, pom: "1.03", box: [11720, -8304, 300, 12620, -8054, 2300], opis: "Podrozdzielnica pralni", system: EL}
+    RP1:   {klasa: [IfcElectricDistributionBoard, CONSUMERUNIT], kond: 1, pom: "2.07", box: [7420, -11067, 3630, 8520, -10947, 4930], opis: "Podrozdzielnica piętra RP1", system: EL}
+  piony:                            # rury [x, y, z0, z1, średnica]
+    # P-47: dolny odcinek przesunięty z x 5,30…5,65 (kolizja z otworem D4) na zach. od drzwi; odsadzka pod stropem — kanaly: S1-ODS
+    S1:    {rury: [[4430, -8770, 0, 2560, 40], [4500, -8770, 0, 2560, 40], [4570, -8770, 0, 2560, 32]], obudowa: [4385, -8825, 4700, -8695], obudowa_z: [0, 2350], kond: 0, pom: "1.13", system: ZW, opis: "Pion S1: CO03, ZW, CWU, cyrkulacja (spiżarnia) — propozycja P-47"}
+    S1-G:  {rury: [[5380, -8730, 2560, 3230, 40], [5450, -8730, 2560, 3230, 40], [5520, -8730, 2560, 3230, 32]], obudowa: [4385, -8825, 5600, -8660], obudowa_z: [2350, 2800], kond: 0, pom: "1.13", system: ZW, opis: "Pion S1 — istniejący przepust w stropie (bez zmian)"}
+    KS1:   {rury: [[11900, -5000, -900, 7900, 110]], kond: 0, pom: "1.03", system: KS, opis: "Pion kanalizacyjny KS1 DN100 z wywiewką"}
+  kanaly:                           # łamane [x, y, z]; d — średnica
+    S1-ODS: {d: 40, kond: 0, pom: "1.13", pkt: [[4500, -8770, 2560], [5450, -8730, 2560]], system: ZW, opis: "Odsadzka pionu S1 pod stropem nad drzwiami D4 (5 przewodów)"}
+    OKAP:  {d: 200, kond: 1, pom: "2.07", pkt: [[2910, -12270, 3010], [2910, -12270, 3600], [2920, -10000, 3700], [2920, -10000, 5300], [3030, -9030, 6400], [3030, -9030, 7500]], system: OKAP, opis: "Wywiew okapu Ø200 na dach (trasa PW IS, pion w osi płyty — WS-E5-35)"}
+    CZERP: {d: 250, kond: 1, pom: "2.07", pkt: [[2300, -12000, 4000], [3000, -12000, 4000], [3000, -11560, 4000]], system: WM, opis: "Czerpnia ścienna Ø250"}
+    WYRZ:  {d: 250, kond: 1, pom: "2.07", pkt: [[3200, -10960, 4100], [3200, -9800, 5300], [3030, -8190, 6300], [3030, -8190, 7550]], system: WM, opis: "Wyrzutnia dachowa Ø250"}
+    KOMINEK: {d: 120, kond: 0, pom: "1.09", pkt: [[13000, -17900, -150], [13000, -12900, -150], [12100, -12400, -150], [12100, -12400, 420]], system: KOMINEK, opis: "Powietrze do kominka Ø120 pod posadzką (PB A01)"}
+
+roznice_znane:
+  - {id: R-B09, gdzie: "kuchnia 1.11, naroże płn.-zach.", a: "PB A01 i W01: ścianka działowa SD 12 cm (x 2,50…2,62)", b: "PW K K-2, K-11: trzpień T-0.2 24 × 60 (x 2,53…2,77; y −9,44…−8,84)", model: "trzpień wg PW K", skutek: "słup wystaje po otynkowaniu 14,8 cm w kuchnię na długości 48 cm, od posadzki do stropu: blat narożny węższy (45,8 zamiast 62,6 cm), kącik kawowy i okładzina przeprojektowane (P-25)", kto: "konstruktor + autor PB: czy trzpień można cofnąć do 1.14"}
+  - {id: R-B01, gdzie: "piętro, ściana w osi 5 (2.01, 2.06 | 2.05)", a: "PB A02 i W02: SD 12 cm", b: "PW K K-3: W-2a 18 cm, nośna, Nw/92/18, T-1.3 18 × 18", model: "18 cm wg PW K", skutek: "pokój 2.05 węższy o 6 cm; ościeżnica D-2.05 na mur 18 cm", kto: "autor PB + konstruktor"}
+  - {id: R-B02, gdzie: "parter, ściana 1.01 | 1.03 (SW09)", a: "PB A01: SN1 24 cm", b: "W01: 12 cm; PW K K-2: linia przerywana, bez W-1", model: "12 cm, działowa", skutek: "znane z E0 (R-14) — do wyjaśnienia", kto: konstruktor}
+  - {id: R-B03, gdzie: "kuchnia, okno O1", a: "PB i K-2: otwór y −11,92…−10,22, trzpień T-0.8 do −10,22", b: "E5 rev. B (WK-E5-39): otwór o 10 cm na płn. (−11,82…−10,12)", model: "wg E5", skutek: "ramię trzpienia T-0.8 krótsze o 10 cm (54 → 44 cm poniżej naroża), nadproże Nw/170 przesunięte", kto: "konstruktor — zgoda przed zamówieniem okien"}
+  - {id: R-B04, gdzie: "2.06, okno O9", a: "PB A02: wysokość 260", b: "PB A07: trapez 68 → 227 cm, skos 30° równoległy do dachu; A04 w płaszczyźnie przekroju 219,5", model: "trapez wg A07 (parapet +3,53)", skutek: "wymiar 260 z A02 niezgodny z elewacją — potwierdzić przed zamówieniem okna i nadproża Nw/276/24a", kto: "autor PB"}
+  - {id: R-B05, gdzie: "kalenica skrzydła płd.", a: "PB A03 (rzut dachu): +7,05", b: "PB A04 i A06 (przekroje): +6,88; 30° od okapu +4,28 daje +6,88", model: "+6,88", skutek: "opis na A03 do poprawy", kto: "autor PB"}
+  - {id: R-B06, gdzie: "ściany nośne wewnętrzne", a: "PB: bloczek silikatowy 24 cm", b: "PW K opis pkt 4.3.2: pustak Porotherm 25 cm", model: "silikat 24 cm (rysunki K-2, K-3 też 24)", skutek: "materiał i grubość ujednolicić przed murowaniem", kto: konstruktor}
+  - {id: R-B07, gdzie: "otwór w stropie nad schodami", a: "pilotaż P0: x 5,60…9,10 (przyjęty)", b: "K-2 i PB A05: x 5,72…9,91", model: "wg K-2 i A05", skutek: "poprawione w danych (P-26); rendery P0 pokazują za krótki otwór", kto: "—"}
+  - {id: R-B10, gdzie: "spiżarnia 1.13, pion S1", a: "PW IS (plant.py): obudowa 35 × 26 w x 5,30…5,65", b: "PB i E5: otwór D4 x 4,72…5,52", model: "pion przesunięty (P-47)", skutek: "obudowa zwężała drzwi do 58 cm; przesunąć podejścia w posadzce przed wylewką", kto: "projektant instalacji sanitarnych"}
+  - {id: R-B08, gdzie: "drzwi Dz2 w 1.14", a: "PB i K-2: otwór 102 z nadprożem Nw/102/24", b: "rev2 U1.3: drzwi zlikwidowane", model: "ściana pełna", skutek: "nadproże Nw/102 zbędne", kto: konstruktor}

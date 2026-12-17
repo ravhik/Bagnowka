@@ -1,0 +1,27 @@
+﻿Rejestr;Nr;ID;Pom.;Rodzaj;Zmiana;Uzasadnienie
+WE;WE-B01;Ku1d;1.11;oprawa;nowa (4. oprawa linii blatu);"Linia blatu x 3,00; rytm 0,80 m od osi zlewu — nad narożnikiem roboczym przy słupkach"
+WE;WE-B02;Ku1c;1.11;oprawa;przesunięta 0,12 m (rytm);"Linia blatu; nad kącikiem kawowym"
+WE;WE-B03;Ku1b;1.11;oprawa;przesunięta 0,06 m (oś zlewu);"Linia blatu; dokładnie w osi zlewu (oś odniesienia rytmu)"
+WE;WE-B04;Ku1a;1.11;oprawa;przesunięta 0,53 m — w rev2 nad kominem okapu;"Linia blatu; nad strefą przygotowania (zmywarka), 0,55 m od osi okapu — płyta ma światło okapu"
+WE;WE-B05;Ku3;1.11;oprawa;zmiana: cokół zamiast podszafkowej (brak szafek wiszących);LED w cokole ciągu zach. i półwyspu od strony przejścia — światło nocne, podświetlona posadzka przejścia
+WE;WE-B06;Ku4a;1.11;oprawa;nowa;"Oś komunikacji y −10,07, rytm 1,50 m; 0,46 m przed frontami piekarnika i lodówki; w jednej linii z wywiewem 1.11 (x 4,20)"
+WE;WE-B07;Ku4b;1.11;oprawa;nowa;Oś komunikacji, rytm 1,50 m — przy wejściu z płn. i końcu półwyspu
+WE;WE-B08;J1;1.10;oprawa;przesunięta 4,6 cm do środka stołu;"Lampa liniowa 150 cm w środku stołu, końce w osiach skrajnych krzeseł (7,20 / 8,70); spód 75 cm nad blatem (+1,50); 30 % w górę na sufit"
+WE;WE-B09;J3;1.10;oprawa;"długość 4 → 3,2 m; 2700 K zamiast 3000 K";LED w pasie GK z karniszem (D1) nad przeszkleniem HS: świecąca zasłona — brak efektu czarnego lustra
+WE;WE-B10;J4a;1.10;oprawa;nowa;"Oś komunikacji; x = oś krzesła zach. (7,20) — symetrycznie do osi stołu"
+WE;WE-B11;J4b;1.10;oprawa;nowa;"Oś komunikacji; x = oś krzesła wsch. (8,70); między J4a i J4b nawiew 1.10 w osi stołu"
+WE;WE-B12;J4c;1.10;oprawa;nowa;Oś komunikacji, rytm 1,50 m — 0,32 m za pierwszym stopniem: oświetla wejście na schody
+WE;WE-B13;J4d;1.10;oprawa;nowa;"Przejście jadalnia–salon: x = środek między końcem stołu rozłożonego (10,35) a ścianą WC (11,54); y = połowa między krawędzią stołu (−12,03) a linią salonu (−12,58)"
+WE;WE-B14;S1a;1.09;oprawa;przesunięta 1,4 m — w rev2 nad oparciem sofy;"Nad środkiem stolika kawowego, na osi TV; 0,9 m od głów na szezlongu"
+WE;WE-B15;S1b;1.09;oprawa;przesunięta 3,4 m — w rev2 nad szezlongiem;"Oś kominka (11,52…13,46); 0,29 m od lica — światło ślizgowe na okładzinie"
+WE;WE-B16;S2a;1.09;oprawa;rev2: 1 punkt S2 → para;"x: połowa odstępu stolik–szafka RTV; y: oś TV + 1,30 = linia boku szafki RTV; 0,62 m od głowy w fotelu"
+WE;WE-B17;S2b;1.09;oprawa;nowa (para S2);Symetrycznie: oś TV − 1,30 = linia drugiego boku szafki
+WE;WE-B18;S3a;1.09;oprawa;S3 ≈6 m → 2 sekcje 3,75 + 4,2 m;Szczelina wall-grazing przy ścianie zach. nad sofą (D1-W): światło na ścianie za siedzącymi, nie na głowach
+WE;WE-B19;S3b;1.09;oprawa;osobna sekcja (scena Film);LED w pasie GK z karniszem nad przeszkleniem płd. (D1): świecąca zasłona wieczorem
+WE;WE-B20;S4;1.09;oprawa;zmiana: za ekranem zamiast pionu w narożu;Podświetlenie tła za ekranem (bias light) — zmniejsza kontrast i zmęczenie oczu przy filmie
+WS;WS-B21;N-1.10;;nawiew;"(8,30; -11,30) → (7,95; -10,07)";"był nad stołem, 0,23 m od lampy J1 (strumień na biesiadników i ruch lampy); → oś stołu na osi komunikacji, między J4a i J4b"
+WS;WS-B22;N-1.09;;nawiew;"(10,20; -15,50) → (12,30; -15,06)";"był nad siedziskiem sofy (przeciąg na głowy); → oś TV między S2a i S2b"
+WE;WE-B23;AU01;;głośnik;"(3,71; -10,35) → (3,91; -11,21)";para stereo w osi przejścia, w rzędach opraw Ku1b / Ku1a (−11,21 / −12,01)
+WE;WE-B24;AU02;;głośnik;"(3,91; -12,56) → (3,91; -12,01)";jw.
+WE;WE-B25;DET04;;czujka ciepła;"(4,41; -10,20) → (4,95; -10,07)";"≥ 0,5 m od opraw, na osi komunikacji między Ku4a i Ku4b; 2,2 m od płyty (≥ 1,5 m)"
+WE;WE-B26;GN59;1.09;gniazdo;zwykłe → sterowane (lampa podłogowa przy szezlongu);"czytanie bez opraw nad głowami; lampa w scenach Kolacja / Goście"

@@ -1,0 +1,66 @@
+{
+ "id": "AGD-PLYTA-60",
+ "nazwa": "Płyta indukcyjna 60, 4 pola",
+ "kat": "agd",
+ "producent": "Bosch",
+ "model": "PUE611BB5E (referencja)",
+ "wym": [
+  592,
+  522,
+  57
+ ],
+ "wer": "producent",
+ "zrodlo": [
+  "https://media3.bosch-home.com/Documents/25511604_spec_EN_PUE611BB5E.pdf (592 × 522 × 51, wycięcie 560 × 490–500, blat ≥ 16 mm)"
+ ],
+ "ifc": [
+  "IfcElectricAppliance",
+  "FREESTANDINGELECTRICHEATER"
+ ],
+ "mont": "blat",
+ "odst": {
+  "wyciecie": [
+   560,
+   490
+  ],
+  "blat_min": 16
+ },
+ "uzyt": [
+  [
+   -300,
+   -800,
+   0,
+   300,
+   270,
+   650
+  ]
+ ],
+ "serw": [
+  [
+   -300,
+   -270,
+   -120,
+   300,
+   270,
+   0
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "400V 3F",
+   "opis": "wg rev2 W4 7,4 kW"
+  }
+ ],
+ "uwagi": "Projekt zakłada 3F 7,4 kW (rev2); model referencyjny ma 4,6 kW — przy wyborze modelu sprawdzić moc i schemat przyłączenia.",
+ "gabaryt_bryly": [
+  592.0,
+  522.0,
+  57.0
+ ],
+ "trojkaty": 2660,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}

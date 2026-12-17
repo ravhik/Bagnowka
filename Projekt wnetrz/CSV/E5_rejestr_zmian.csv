@@ -1,0 +1,44 @@
+﻿Rejestr;Nr;ID;Pom.;Rodzaj;Zmiana;Uzasadnienie
+WE;WE-E5-01;GN23;1.11;gniazdo / łącznik / czujnik;"(2,65; -11,82), h 110 → (2,65; -12,89), h 110";blat przy płycie: 2 × 2P+Z, 30 cm od krawędzi płyty
+WE;WE-E5-02;GN80;1.11;gniazdo / łącznik / czujnik;"nowy (E4) → (2,65; -9,87), h 110";kącik kawowy na blacie narożnym: 2 × 2P+Z (ekspres, młynek)
+WE;WE-E5-03;GN20;1.11;gniazdo / łącznik / czujnik;"(2,65; -11,20), h 50 → (2,65; -10,97), h 50";pod zlewem: filtr Aquaphor, czujnik zalania ZA05 — w osi zlewu
+WE;WE-E5-04;GN19;1.11;gniazdo / łącznik / czujnik;"(2,65; -10,65), h 50 → (2,65; -9,80), h 50";zmywarka — gniazdo w szafce narożnej obok (dostęp bez wysuwania zmywarki)
+WE;WE-E5-05;W4;1.11;gniazdo / łącznik / czujnik;"(2,65; -12,57), h 60 → (2,65; -12,27), h 60";płyta indukcyjna 3F — puszka w osi płyty za szufladą
+WE;WE-E5-06;GN22;1.11;gniazdo / łącznik / czujnik;"(2,65; -12,33), h 200 → (2,65; -12,27), h 220";okap — gniazdo w kominie okapu, w osi płyty
+WE;WE-E5-07;GN18;1.11;gniazdo / łącznik / czujnik;"(4,57; -9,00), h 50 → (4,26; -8,99), h 210";lodówka — gniazdo w nadstawce nad lodówką (dostęp bez odsuwania)
+WE;WE-E5-08;GN21;1.11;gniazdo / łącznik / czujnik;"(2,65; -12,92), h 50 → (3,56; -8,99), h 50";piekarnik — gniazdo za szufladą pod piekarnikiem, w osi słupka
+WE;WE-E5-09;KL25;1.11;gniazdo / łącznik / czujnik;"(5,71; -8,70), h 105 → (5,71; -8,99), h 105";stacja 3-klaw. kuchni (Ku1/Ku2/Ku3) — po stronie kuchni obok PN4 (w rev2 y −8,70 = strona spiżarni)
+WE;WE-E5-10;GN25;1.11;gniazdo / łącznik / czujnik;"(4,88; -13,01), h 90 → (5,16; -12,70), h 75";półwysep: 2 × 2P+Z + USB-C na tylnym panelu pod nawisem
+WE;WE-E5-11;GN27;1.13;gniazdo / łącznik / czujnik;"(3,74; -7,87), h 50 → (3,77; -8,50), h 200";chłodziarka w spiżarni — gniazdo nad urządzeniem
+WE;WE-E5-12;GN28;1.13;gniazdo / łącznik / czujnik;"(6,29; -7,51), h 110 → (6,31; -7,70), h 110";spiżarnia, blat wsch. (airfryer) — poza narożnikiem
+WE;WE-E5-13;GN81;1.05;gniazdo / łącznik / czujnik;"nowy (E4) → (16,62; -7,62), h 150";w szafce lustrzanej: 2 × 2P+Z (suszarka, prostownica, szczoteczka)
+WE;WE-E5-14;GN50;1.05;gniazdo / łącznik / czujnik;"(17,45; -7,74), h 110 → (17,45; -7,62), h 97";podwójne IP44 nad blatem przy końcu — obniżone spod szafki lustrzanej (było h 1,10)
+WE;WE-E5-15;GN82;1.05;gniazdo / łącznik / czujnik;"nowy (E4) → (17,61; -9,22), h 40";przy WC od płn.: 2P+Z (myjka / deska z bidetem, [A1]) — poza strefą 2 natrysku (było −9,80, w strefie 2)
+WE;WE-E5-16;TS13;2.03;gniazdo / łącznik / czujnik;"(10,85; -8,17), h 150 → (11,08; -8,17), h 150";czujnik temperatury — nad KL18 (w rev2 x 10,85 = w otworze drzwi)
+WE;WE-E5-17;W16;2.03;gniazdo / łącznik / czujnik;"(9,60; -7,34), h 160 → (9,60; -7,09), h 160";sterownik sauny na froncie sauny obok drzwi (w rev2 y −7,34 = wewnątrz kabiny)
+WE;WE-E5-18;TS08;1.09;gniazdo / łącznik / czujnik;"(13,41; -13,85), h 150 → (13,41; -13,10), h 150";czujnik temperatury nad KL24 (w rev2 −13,85 = pod krawędzią zabudowy TV)
+WE;WE-E5-19;TH03;1.09;gniazdo / łącznik / czujnik;"(13,41; -12,95), h 150 → (13,41; -16,90), h 150";czujnik CO₂/RH/T — z dala od kominka (w rev2 −12,95 = przy wkładzie)
+WE;WE-E5-20;TS01;1.01;gniazdo / łącznik / czujnik;"(11,24; -5,23), h 150 → (11,38; -4,92), h 150";czujnik temperatury obok KL1 na ścianie (w rev2 punkt poza ścianą)
+WE;WE-E5-21;KL12;1.12;gniazdo / łącznik / czujnik;"(8,05; -6,46), h 105 → (7,95; -6,53), h 105";przycisk bramy przy otworze, poza ościeżem (w rev2 x 8,05 = w ościeżu)
+WE;WE-E5-22;Ku1e;1.11;oprawa (E4-11);"→ (3,00; -9,30)";"Linia blatu x 3,00; nad blatem narożnym z kącikiem kawowym (−8,98…−9,64), przy boku słupka piekarnika"
+WE;WE-E5-23;Ku1d;1.11;oprawa (E4-11);"→ (3,00; -10,27)";"Linia blatu; oś modułu zmywarki (−9,97…−10,57)"
+WE;WE-E5-24;Ku1c;1.11;oprawa (E4-11);"→ (3,00; -10,97)";"Linia blatu; oś zlewu 80 = oś okna O1"
+WE;WE-E5-25;Ku1b;1.11;oprawa (E4-11);"→ (3,00; -11,67)";"Linia blatu; oś szafki 60 między zlewem a płytą — główny blat roboczy"
+WE;WE-E5-26;Ku1a;1.11;oprawa (E4-11);"→ (3,00; -12,87)";"Linia blatu; oś szafki 60 przy płycie od płd.; nad płytą (−11,97…−12,57) tylko światło okapu"
+WE;WE-E5-27;Ku2;1.11;oprawa (E4-11);"→ (5,06; -11,01)";"Lampa liniowa 160 cm w osi półwyspu, środek nad blatem użytkowym (−11,81, do witryny), po 0,22 m od końców; spód 80 cm nad blatem (+1,71)"
+WE;WE-E5-28;Ku5;1.11;oprawa (E4-11);"→ (4,60; -12,85)";Dwa pionowe profile LED przy przednich krawędziach witryny 35 na końcu półwyspu — podświetlenie szkła i półek
+WE;WE-E5-29;AU01, AU02;1.11;głośniki;"→ (3,91; −10,27) / (3,91; −11,67)";w rzędach opraw Ku1d / Ku1b
+WE;WE-E5-30;Sp1, CZ4;1.13;oprawa / czujnik;"Sp1 → (5,00; −7,60…−8,16), CZ4 → (5,00; −8,44)";oś przejścia spiżarni E5
+WE;WE-E5-31;Ł3;1.05;LED nocne;zabudowa w narożu płd.-zach. → pod podwieszaną szafką umywalkową;"światło nocne na posadzkę; zasilacz w szafce"
+WE;WE-E5-32;ŁP2.03.04;2.03;LED lustra;lustro 70 × 70 → 60 × 60, do +1,75;skos: sufit +1,82 przy krawędzi lustra
+WS;WS-E5-33;Z1;1.11;zlewozmywak;"(2,90; −11,20) → (2,90; −10,97); ZW / CW h 0,50, K h 0,45";oś zlewu w siatce modułów (= oś okna O1)
+WS;WS-E5-34;ZM1;1.11;zmywarka;"(2,90; −10,55) → podłączenie pod zlewem";zmywarka po płn. stronie zlewu
+WS;WS-E5-35;OKAP;1.11;okap / kanał;"(2,90; −12,65) → (2,90; −12,27); pion −12,85 do korekty";płyta w osi modułu 60
+WS;WS-E5-36;U1;1.05;umywalki;"1 punkt (16,70; −7,90) → 2 umywalki w osiach 16,17 i 17,07: ZW / CW h 0,55, K DN40 h 0,48";blat 180 z 2 umywalkami (E2 Z02)
+WS;WS-E5-37;BD1;1.05;bidetta;"nowy: bateria podtynkowa z rączką (17,62; −9,72) h 0,65";"E2 Z03; ZW + CW"
+WS;WS-E5-38;U2;1.08;umywalka;"(12,93; −11,50) → oś umywalki 13,01";8 cm — oś blatu 86
+WK;WK-E5-39;O1;1.11;okno (PB);"oś −11,07 → −10,97; FIX; dół +0,91 = blat, góra +2,28 (170 × 137)";okno w osi zlewu, blat jako parapet
+WK;WK-E5-40;SW05 / D4;1.11/1.13;otwór w ściance działowej;"położenie bez zmian; nadproże +2,05 → +2,22";drzwi ukryte D4 w linii podziału nadstawek
+WK;WK-E5-41;O11;1.13/1.15;okno wewnętrzne (PB);92 × 110, parapet +0,91 = blat, rozwierne do garażu, klamka dwustronna;podawanie zakupów z garażu
+WK;WK-E5-42;O3;1.05;okno (PB);szkło mleczne do +1,60 (decyzja inwestora);okno od posadzki obok WC — prywatność
+WK;WK-E5-43;1.01/1.12;1.12;drzwi;D3 przesuwne 90 → drzwi rozwierne 80/205 do śluzy z magnesem (decyzja inwestora);D3 nie mieści się na ścianie po żadnej stronie otworu

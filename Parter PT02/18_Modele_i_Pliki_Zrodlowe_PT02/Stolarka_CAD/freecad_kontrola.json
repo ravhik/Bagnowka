@@ -1,0 +1,221 @@
+{
+ "freecad": "1.1.4",
+ "ciagi": [
+  {
+   "ciag": "B01",
+   "plyt": 56,
+   "objetosc_dm3": 888.848,
+   "step_bryl": 56,
+   "step_objetosc_dm3": 888.848,
+   "przenikanie": [],
+   "obrobka": []
+  },
+  {
+   "ciag": "B03",
+   "plyt": 5,
+   "objetosc_dm3": 14.9,
+   "step_bryl": 5,
+   "step_objetosc_dm3": 14.9,
+   "przenikanie": [],
+   "obrobka": []
+  },
+  {
+   "ciag": "B04",
+   "plyt": 5,
+   "objetosc_dm3": 14.9,
+   "step_bryl": 5,
+   "step_objetosc_dm3": 14.9,
+   "przenikanie": [],
+   "obrobka": []
+  },
+  {
+   "ciag": "B05",
+   "plyt": 1,
+   "objetosc_dm3": 144.84,
+   "step_bryl": 1,
+   "step_objetosc_dm3": 144.84,
+   "przenikanie": [],
+   "obrobka": []
+  },
+  {
+   "ciag": "B07",
+   "plyt": 7,
+   "objetosc_dm3": 50.921,
+   "step_bryl": 7,
+   "step_objetosc_dm3": 50.921,
+   "przenikanie": [],
+   "obrobka": []
+  },
+  {
+   "ciag": "E01",
+   "plyt": 5,
+   "objetosc_dm3": 13.481,
+   "step_bryl": 5,
+   "step_objetosc_dm3": 13.481,
+   "przenikanie": [],
+   "obrobka": []
+  },
+  {
+   "ciag": "E05",
+   "plyt": 5,
+   "objetosc_dm3": 173.61,
+   "step_bryl": 5,
+   "step_objetosc_dm3": 173.61,
+   "przenikanie": [],
+   "obrobka": []
+  },
+  {
+   "ciag": "E10",
+   "plyt": 49,
+   "objetosc_dm3": 800.987,
+   "step_bryl": 49,
+   "step_objetosc_dm3": 800.987,
+   "przenikanie": [],
+   "obrobka": []
+  },
+  {
+   "ciag": "E11",
+   "plyt": 25,
+   "objetosc_dm3": 327.765,
+   "step_bryl": 25,
+   "step_objetosc_dm3": 327.765,
+   "przenikanie": [],
+   "obrobka": []
+  },
+  {
+   "ciag": "E12",
+   "plyt": 25,
+   "objetosc_dm3": 327.765,
+   "step_bryl": 25,
+   "step_objetosc_dm3": 327.765,
+   "przenikanie": [],
+   "obrobka": []
+  },
+  {
+   "ciag": "G01",
+   "plyt": 37,
+   "objetosc_dm3": 542.316,
+   "step_bryl": 37,
+   "step_objetosc_dm3": 542.316,
+   "przenikanie": [],
+   "obrobka": []
+  },
+  {
+   "ciag": "G02",
+   "plyt": 37,
+   "objetosc_dm3": 542.316,
+   "step_bryl": 37,
+   "step_objetosc_dm3": 542.316,
+   "przenikanie": [],
+   "obrobka": []
+  },
+  {
+   "ciag": "L01",
+   "plyt": 10,
+   "objetosc_dm3": 263.061,
+   "step_bryl": 10,
+   "step_objetosc_dm3": 263.061,
+   "przenikanie": [],
+   "obrobka": []
+  },
+  {
+   "ciag": "L03",
+   "plyt": 2,
+   "objetosc_dm3": 205.463,
+   "step_bryl": 2,
+   "step_objetosc_dm3": 205.463,
+   "przenikanie": [],
+   "obrobka": []
+  },
+  {
+   "ciag": "O01",
+   "plyt": 1,
+   "objetosc_dm3": 38.4,
+   "step_bryl": 1,
+   "step_objetosc_dm3": 38.4,
+   "przenikanie": [],
+   "obrobka": []
+  },
+  {
+   "ciag": "O05",
+   "plyt": 21,
+   "objetosc_dm3": 243.844,
+   "step_bryl": 21,
+   "step_objetosc_dm3": 243.844,
+   "przenikanie": [],
+   "obrobka": []
+  },
+  {
+   "ciag": "O06",
+   "plyt": 21,
+   "objetosc_dm3": 151.841,
+   "step_bryl": 21,
+   "step_objetosc_dm3": 151.841,
+   "przenikanie": [],
+   "obrobka": []
+  },
+  {
+   "ciag": "R02",
+   "plyt": 6,
+   "objetosc_dm3": 98.353,
+   "step_bryl": 6,
+   "step_objetosc_dm3": 98.353,
+   "przenikanie": [],
+   "obrobka": []
+  },
+  {
+   "ciag": "R03",
+   "plyt": 10,
+   "objetosc_dm3": 151.739,
+   "step_bryl": 10,
+   "step_objetosc_dm3": 151.739,
+   "przenikanie": [],
+   "obrobka": []
+  },
+  {
+   "ciag": "R04",
+   "plyt": 8,
+   "objetosc_dm3": 109.051,
+   "step_bryl": 8,
+   "step_objetosc_dm3": 109.051,
+   "przenikanie": [],
+   "obrobka": []
+  },
+  {
+   "ciag": "R05",
+   "plyt": 1,
+   "objetosc_dm3": 16.146,
+   "step_bryl": 1,
+   "step_objetosc_dm3": 16.146,
+   "przenikanie": [],
+   "obrobka": []
+  },
+  {
+   "ciag": "RPral",
+   "plyt": 5,
+   "objetosc_dm3": 61.907,
+   "step_bryl": 5,
+   "step_objetosc_dm3": 61.907,
+   "przenikanie": [],
+   "obrobka": []
+  },
+  {
+   "ciag": "W01",
+   "plyt": 2,
+   "objetosc_dm3": 205.463,
+   "step_bryl": 2,
+   "step_objetosc_dm3": 205.463,
+   "przenikanie": [],
+   "obrobka": []
+  },
+  {
+   "ciag": "W03",
+   "plyt": 4,
+   "objetosc_dm3": 20.769,
+   "step_bryl": 4,
+   "step_objetosc_dm3": 20.769,
+   "przenikanie": [],
+   "obrobka": []
+  }
+ ]
+}

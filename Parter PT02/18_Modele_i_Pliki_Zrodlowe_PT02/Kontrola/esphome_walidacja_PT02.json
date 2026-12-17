@@ -1,0 +1,12 @@
+{
+ "pt02_rpral_io1_esphome.yaml": {
+  "ok": true,
+  "returncode": 0,
+  "tail": " pin and should only be used for I/O with care.\nAttaching external pullup/down resistors to strapping pins can cause unexpected failures.\nSee https://esphome.io/guides/faq/#why-am-i-getting-a-warning-about-strapping-pins\nWARNING GPIO15 is a strapping pin and should only be used for I/O with care.\nAttaching external pullup/down resistors to strapping pins can cause unexpected failures.\nSee https://esphome.io/guides/faq/#why-am-i-getting-a-warning-about-strapping-pins\nINFO Configuration is valid!\n"
+ },
+ "pt02_raut_io1_esphome.yaml": {
+  "ok": true,
+  "returncode": 0,
+  "tail": "g pin and should only be used for I/O with care.\nAttaching external pullup/down resistors to strapping pins can cause unexpected failures.\nSee https://esphome.io/guides/faq/#why-am-i-getting-a-warning-about-strapping-pins\nWARNING GPIO5 is a strapping pin and should only be used for I/O with care.\nAttaching external pullup/down resistors to strapping pins can cause unexpected failures.\nSee https://esphome.io/guides/faq/#why-am-i-getting-a-warning-about-strapping-pins\nINFO Configuration is valid!\n"
+ }
+}

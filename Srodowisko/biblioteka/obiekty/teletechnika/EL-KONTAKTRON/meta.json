@@ -1,0 +1,57 @@
+{
+ "id": "EL-KONTAKTRON",
+ "nazwa": "Kontaktron okienny",
+ "kat": "teletechnika",
+ "producent": "—",
+ "model": "wg projektu SSWiN",
+ "wym": [
+  40,
+  15,
+  15
+ ],
+ "wer": "referencyjne",
+ "zrodlo": [
+  "rev2 KTxx"
+ ],
+ "ifc": [
+  "IfcSensor",
+  "CONTACTSENSOR"
+ ],
+ "mont": "puszka",
+ "uzyt": [
+  [
+   -50,
+   -50,
+   -50,
+   50,
+   50,
+   50
+  ]
+ ],
+ "serw": [
+  [
+   -100,
+   -300,
+   -100,
+   100,
+   300,
+   100
+  ]
+ ],
+ "przyl": [
+  {
+   "typ": "12 V"
+  }
+ ],
+ "gabaryt_bryly": [
+  40.0,
+  15.0,
+  15.0
+ ],
+ "trojkaty": 588,
+ "pliki": [
+  "rzut.dxf",
+  "widok.dxf",
+  "model.glb"
+ ]
+}
