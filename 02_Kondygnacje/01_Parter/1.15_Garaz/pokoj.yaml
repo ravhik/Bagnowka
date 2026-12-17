@@ -1,0 +1,138 @@
+pomieszczenie: '1.15'
+nazwa: Garaż dwustanowiskowy
+kondygnacja: Parter
+powierzchnia_m2: null
+status: SZKIC_PT02 (2 auta, RG-E/RG-A REI 60, PV/BESS, Wallbox)
+posadzka:
+  kod: P4
+  mat: gres_tech
+  modul:
+  - 600
+  - 600
+  fuga: 3
+  kierunek: mrozoodporny R11, cokół z płytek 12 cm
+  start:
+  - 135
+  - -6745
+  opis: Gres techniczny mrozoodporny R11 60×60 (lub żywica epoksydowa — opcja)
+meble:
+  RG-E:
+  - '1.15'
+  - szafa_rge
+  - 1780
+  - -6645
+  - 1000
+  - 250
+  - 2000
+  - N
+  - Rozdzielnica główna RG-E (Hager Univers 1000×1650×250 natynkowa na SW01a REI 60, h +350…+2000)
+  - I
+  - EL-SZAF-RGE
+  RG-A:
+  - '1.15'
+  - szafa_rga
+  - 2830
+  - -6645
+  - 750
+  - 200
+  - 1600
+  - N
+  - Rozdzielnica automatyki garażu RG-A (Hager Univers 750×1100×200 natynkowa, h +500…+1600)
+  - I
+  - EL-SZAF-RGA
+  W10-INV:
+  - '1.15'
+  - falownik
+  - 3720
+  - -6645
+  - 528
+  - 244
+  - 1750
+  - N
+  - Falownik hybrydowy Fronius Symo GEN24 12/15 Plus (h +1150…+1750, strefa wentylacji 20 cm)
+  - I
+  - EL-FALOWNIK
+  BESS:
+  - '1.15'
+  - bess
+  - 6360
+  - -6040
+  - 585
+  - 298
+  - 1411
+  - N
+  - Magazyn energii BYD HVM 13,8/16,6 kWh LFP na posadzce (odstęp went. ≥10 cm)
+  - II
+  - EL-BESS
+  W8-EV:
+  - '1.15'
+  - wallbox
+  - 135
+  - -4550
+  - 146
+  - 251
+  - 1450
+  - E
+  - Wallbox Fronius Wattpilot Home 11 kW 3F + DLB (h +1200…+1450, kabel 5 m)
+  - II
+  - EL-WALLBOX
+  ZG2-M:
+  - '1.15'
+  - zlew_gar
+  - 135
+  - -5850
+  - 450
+  - 550
+  - 850
+  - E
+  - Zlew gospodarczy stalowy 55×45 z baterią CWU (ZG2)
+  - I
+  - SAN-ZLEW-GAR
+  O11-POL:
+  - '1.15'
+  - polka_gar
+  - 4680
+  - -6645
+  - 920
+  - 320
+  - 900
+  - N
+  - Półka odkładcza pod oknem podawczym O11 EI30 (h +900, na zakupy)
+  - I
+  - na wymiar
+  REG-GAR:
+  - '1.15'
+  - regal_gar
+  - 7100
+  - -3400
+  - 480
+  - 1800
+  - 2100
+  - W
+  - Regał garażowy stalowy 180×48×210 na narzędzia, opony i chemię (poza pasem otwierania drzwi auta)
+  - II
+  - proponowany
+  AUTO-A:
+  - '1.15'
+  - auto_suv
+  - 740
+  - -4820
+  - 2060
+  - 4680
+  - 1580
+  - N
+  - Stanowisko zach. — SUV rodzinny (4,68×2,06 z lusterkami, otwieranie drzwi ≥75 cm)
+  - I
+  - gabaryt ref.
+  AUTO-B:
+  - '1.15'
+  - auto_kombi
+  - 3860
+  - -4820
+  - 2040
+  - 4720
+  - 1480
+  - N
+  - Stanowisko wsch. — Kombi/Sedan (4,72×2,04 z lusterkami, przejście między autami 106 cm)
+  - I
+  - gabaryt ref.

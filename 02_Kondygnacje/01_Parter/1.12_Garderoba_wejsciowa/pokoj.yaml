@@ -1,0 +1,93 @@
+pomieszczenie: '1.12'
+nazwa: Garderoba wejściowa (śluza)
+kondygnacja: Parter
+powierzchnia_m2: null
+status: 'W_TRAKCIE_AKCEPTACJI (Wersja 3: blok + buty + siedzisko + przesuwne)'
+posadzka:
+  kod: P1
+  mat: gres
+  modul:
+  - 1200
+  - 600
+  fuga: 2
+  kierunek: ciągły z 1.01
+  start:
+  - 6575
+  - -8304
+  opis: Gres rektyfikowany 120×60 mat R10 — śluza wejściowa
+meble:
+  E10:
+  - '1.12'
+  - szafa_u
+  - 6580
+  - -8302
+  - 2500
+  - 620
+  - 2780
+  - N
+  - 'Szafa płd. przy schodach 250×62: drążek na kurtki, moduł półkowy/szuflady, narożnik (RZUT_WERSJA 3)'
+  - I
+  - na wymiar
+  E11:
+  - '1.12'
+  - szafa_u
+  - 6580
+  - -7682
+  - 600
+  - 1182
+  - 2780
+  - E
+  - 'Szafa zach. 118×60 przy garażu/spiżarni: drążek na odzież i półki (RZUT_WERSJA 3)'
+  - I
+  - na wymiar
+  E12a:
+  - '1.12'
+  - blok_wiat
+  - 9080
+  - -8302
+  - 600
+  - 1440
+  - 2780
+  - E
+  - 'Wysoki blok zabudowy (zastępuje działówkę SW07): szafy 60+84 cm od strony 1.01 / plecy z haczykami do siedziska 1.12
+    (RZUT_WERSJA 3)'
+  - I
+  - na wymiar
+  E12c:
+  - '1.12'
+  - siedz_wneka
+  - 8580
+  - -7682
+  - 500
+  - 820
+  - 2780
+  - W
+  - Wnęka z tapicerowanym siedziskiem (82×50×45), pionowo pikowanym oparciem, 4 wieszakami, LED i szafką górną (RZUT_WERSJA
+    3)
+  - I
+  - na wymiar
+  E12b:
+  - '1.12'
+  - szafka_buty
+  - 8580
+  - -6862
+  - 1100
+  - 400
+  - 2780
+  - N
+  - Podwójna zabudowa na buty (2×55 cm, półki na obuwie codzienne + szafki górne) od strony wejścia Dz1/D-1.15a (RZUT_WERSJA
+    3)
+  - I
+  - na wymiar
+  E13:
+  - '1.12'
+  - drzwi_przes_112
+  - 7180
+  - -6470
+  - 1400
+  - 70
+  - 2200
+  - N
+  - Drzwi przesuwne garderoby 1.12 (światło 110 cm) prowadzone po zachowanym fragmencie SW08 przy garażu (RZUT_WERSJA 3)
+  - I
+  - na wymiar

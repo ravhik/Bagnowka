@@ -1,0 +1,640 @@
+produkty:
+  SAN-UMYW-CORIAN180:
+    kat: Sanitarne
+    prod: DuPont Corian / wykonawca
+    model: Blat 180×58 cm z 2 zintegrowanymi komorami (Glacier White / Designer White)
+    wym: 1800×578×25
+    mat: Corian kompozyt
+    cena_pln: 7800
+    status: do_potwierdzenia
+    zrodlo: '09.11.2026 / E5-05 (alt.: konglomerat + 2× Koło Traffic)'
+  SAN-BAT-UMYW:
+    kat: Sanitarne
+    prod: Hansgrohe
+    model: Talis E 110 stojąca (71710670 czarny chrom / 71710800 stal)
+    wym: 46×150×162
+    mat: mosiądz PVD
+    cena_pln: 980
+    status: proponowany
+    zrodlo: karta Hansgrohe 71710 (stojąca wg 09.11.2026)
+  SAN-KABINA-100:
+    kat: Sanitarne
+    prod: Radaway
+    model: Essenza New KDJ 100×100 cm, szkło 6/8 mm EasyClean, profile czarny/chrom
+    wym: 1000×1000×2000
+    mat: szkło hartowane + aluminium
+    cena_pln: 3850
+    status: proponowany
+    zrodlo: E1 K3 / E5-05 — kabina zamknięta drzwi uchylne
+  SAN-DESZCZ-300:
+    kat: Sanitarne
+    prod: Hansgrohe
+    model: Raindance S 300 1jet + iBox universal 2 + ShowerSelect termostat
+    wym: Ø300 / puszka gł. 80–108
+    mat: mosiądz/PVD
+    cena_pln: 4200
+    status: proponowany
+    zrodlo: karta Hansgrohe Raindance S + iBox 2
+  SAN-ODPLYW-LIN:
+    kat: Sanitarne
+    prod: Viega
+    model: Advantix Vario 800 mm odpływ liniowy podpłytkowy (h zab. 95 mm)
+    wym: 800×70×95
+    mat: stal nierdzewna + PP
+    cena_pln: 1350
+    status: proponowany
+    zrodlo: karta Viega Advantix Vario (mieści się w 90 mm warstwy P5+wylewka)
+  SAN-STELAZ-WC:
+    kat: Sanitarne
+    prod: Geberit
+    model: Duofix Sigma 112 cm (UP320, 111.320.00.5) + przycisk Sigma20/Sigma30
+    wym: 500×120×1120
+    mat: stal lakierowana + PE
+    cena_pln: 1450
+    status: proponowany
+    zrodlo: karta Geberit Duofix 111.320 (gł. 120 mm + okładzina = 220 mm)
+  SAN-MISKA-WC:
+    kat: Sanitarne
+    prod: Villeroy & Boch
+    model: Subway 2.0 DirectFlush 5614R001 + deska wolnoopadająca SlimSeat
+    wym: 370×560×360
+    mat: ceramika sanitarna biel
+    cena_pln: 1850
+    status: proponowany
+    zrodlo: karta V&B 5614R001
+  SAN-BIDETTA:
+    kat: Sanitarne
+    prod: Hansgrohe
+    model: Bidette S podtynkowa z mieszaczem (29232000 / 29232670)
+    wym: 70×70×120
+    mat: mosiądz PVD
+    cena_pln: 890
+    status: proponowany
+    zrodlo: E5-05 WS-E5-37
+  SAN-UMYW-WC:
+    kat: Sanitarne
+    prod: Villeroy & Boch
+    model: Loop & Friends podblatowa prostokątna 51×35 cm (61620001)
+    wym: 510×350×185
+    mat: ceramika sanitarna biel
+    cena_pln: 1150
+    status: proponowany
+    zrodlo: E5-06 WS-E5-38 (blat B1 86 cm)
+  SAN-ZLEW-PRAL:
+    kat: Sanitarne
+    prod: BLANCO
+    model: LEMIS 6 S-IF / DALAGO 6 stal/Silgranit komora gospodarcza 50×40
+    wym: 540×440×205
+    mat: stal szczotkowana
+    cena_pln: 1100
+    status: proponowany
+    zrodlo: PW IS ZG1 — pralnia 1.03
+  SAN-ZLEW-GAR:
+    kat: Sanitarne
+    prod: Sanit / Alape
+    model: Komora gospodarcza ścienna/stojąca stal 55×45 cm z baterią CWU
+    wym: 550×450×850
+    mat: stal nierdzewna
+    cena_pln: 950
+    status: proponowany
+    zrodlo: PW IS D7 / ZG2 — garaż 1.15
+  SAN-WPUST:
+    kat: Sanitarne
+    prod: HL (Hutterer & Lechner)
+    model: HL510NPr Blue z suchym syfonem Primus Ø50
+    wym: 145×145×85
+    mat: PP + ruszt stal
+    cena_pln: 380
+    status: proponowany
+    zrodlo: PW IS WP1 (1.03) i WP2 (1.14)
+  SAN-ZLEW-KUCH:
+    kat: Sanitarne
+    prod: BLANCO
+    model: ETAGON 700-U Silgranit (527078) + CATRIS-S Flexo Filter + FLEXON II 80/3
+    wym: 730×460×220
+    mat: Silgranit + stal
+    cena_pln: 4850
+    status: wybrany
+    zrodlo: P4 F / katalog.yaml (P-09 zgodność filtra do potwierdzenia)
+  SAN-FILTR-RO:
+    kat: Sanitarne
+    prod: Aquaphor
+    model: Morion DWM-101S (RO-101S)
+    wym: 190×371×420
+    mat: kompozyt
+    cena_pln: 1150
+    status: wybrany
+    zrodlo: P4 F / P-28 (w szafce KA-6)
+  AGD-PRALKA:
+    kat: AGD
+    prod: Bosch
+    model: WGB244A0PL Serie 8 (9 kg, 1400 obr., i-DOS)
+    wym: 598×590×848
+    mat: biel / czarny panel
+    cena_pln: 3600
+    status: proponowany
+    zrodlo: karta Bosch WGB244A0PL (pralnia 1.03)
+  AGD-SUSZARKA:
+    kat: AGD
+    prod: Bosch
+    model: WQB245B0PL Serie 8 (9 kg, pompa ciepła) + łącznik WTZ27500
+    wym: 598×613×842
+    mat: biel / czarny panel
+    cena_pln: 3900
+    status: proponowany
+    zrodlo: karta Bosch WQB245B0PL (słupek z pralką)
+  AGD-LODOWKA:
+    kat: AGD
+    prod: Haier
+    model: HTW7720DNGB (referencja dla posiadanej Haier 70 czarne szkło, 1 drzwi+2 szufl.)
+    wym: 700×675×2006
+    mat: czarne szkło
+    cena_pln: 0
+    status: posiadany
+    zrodlo: P4 F / katalog.yaml (potwierdzić kod z tabliczki!)
+  AGD-PIEKARNIK:
+    kat: AGD
+    prod: NEFF
+    model: B54CR31N0 Slide&Hide (drzwi chowane, 3,6 kW)
+    wym: 594×568×595
+    mat: czarne szkło + grafit
+    cena_pln: 4600
+    status: wybrany
+    zrodlo: P4 F / P-75
+  AGD-PLYTA:
+    kat: AGD
+    prod: Bosch
+    model: PXY675DC1E / PUE611BB5E (indukcja 60, 3F 7,4 kW)
+    wym: 606×527×51
+    mat: ceramika czarna
+    cena_pln: 2900
+    status: proponowany
+    zrodlo: P4 F / rev2 W4 7,4 kW
+  AGD-ZMYWARKA:
+    kat: AGD
+    prod: Bosch
+    model: SMV6ZCX16E Serie 6 (60 cm zintegrowana, Zeolith, 40 dB)
+    wym: 598×550×815
+    mat: do zabudowy
+    cena_pln: 3400
+    status: proponowany
+    zrodlo: P4 F / katalog.yaml
+  AGD-OKAP:
+    kat: AGD
+    prod: Falmec / Globalo
+    model: Gruppo Incasso 50/70 wersja z silnikiem zewn. dachowym + K-OK
+    wym: 530×285×320
+    mat: stal nierdzewna w obudowie 80×40
+    cena_pln: 3900
+    status: proponowany
+    zrodlo: P4 F / P-68 / Z-7
+  AGD-EKSPRES:
+    kat: AGD
+    prod: Solis
+    model: Barista Perfetta Plus Typ 1170
+    wym: 187×372×321
+    mat: stal szczotkowana
+    cena_pln: 0
+    status: posiadany
+    zrodlo: P4 F / katalog.yaml
+  AGD-ROBOT:
+    kat: AGD
+    prod: Roborock
+    model: Qrevo Master / Saros z modułem Refill & Drainage
+    wym: 340×487×561
+    mat: biały/czarny mat
+    cena_pln: 4200
+    status: proponowany
+    zrodlo: P4 F / Z-4
+  AGD-CHLOD-SP:
+    kat: AGD
+    prod: Liebherr
+    model: RTe 1400 / Re 1400 podblatowa 85×55×60 cm
+    wym: 550×607×850
+    mat: biel
+    cena_pln: 2200
+    status: proponowany
+    zrodlo: P4 F spiżarnia 1.13
+  RTV-TV98:
+    kat: RTV
+    prod: Samsung / TCL
+    model: QE85Q80C (start) / QE98Q80C (docelowo 98″ bez wnęki)
+    wym: 2181×48×1244
+    mat: czarne szkło / aluminium
+    cena_pln: 12500
+    status: proponowany
+    zrodlo: E5 poz. 85 / katalog.yaml
+  RTV-TV75:
+    kat: RTV
+    prod: Samsung
+    model: QE75Q80C (75″ bez wnęki, sypialnia 1.07)
+    wym: 1670×47×960
+    mat: czarne szkło
+    cena_pln: 6500
+    status: proponowany
+    zrodlo: supialnia.pdf / E5-09
+  RTV-DENON:
+    kat: RTV
+    prod: Denon
+    model: DRA-900H amplituner stereo sieciowy (HEOS)
+    wym: 434×339×151
+    mat: czarny anodowany
+    cena_pln: 0
+    status: posiadany
+    zrodlo: 09.11.2026 / P-03
+  RTV-KOLUMNY:
+    kat: RTV
+    prod: Bowers & Wilkins / Dali
+    model: Dali Oberon 5 / B&W 603 S3 para podłogowa (rezerwa 35×35)
+    wym: 200×310×985
+    mat: czarny mat / dąb
+    cena_pln: 4600
+    status: proponowany
+    zrodlo: E2 Z12
+  MEB-SOFA-SAL:
+    kat: Meble
+    prod: Sits
+    model: Impala / Brandon modułowa L 300×105 + szezlong 170, tkanina bouclé/struktura ≥50k Mart.
+    wym: 3000×1700×840
+    mat: tkanina T2 ciepły beż
+    cena_pln: 16500
+    status: proponowany
+    zrodlo: E2 Z21 układ v1
+  MEB-FOTEL-SAL:
+    kat: Meble
+    prod: Noti / BoConcept
+    model: Noti Clapp / kompaktowy fotel obrotowy 72×74 (rozwiązuje przejście 34,2 cm z PT01!)
+    wym: 720×740×780
+    mat: bouclé ecru + czarna baza obrotowa
+    cena_pln: 4200
+    status: proponowany
+    zrodlo: PT02 korekta ergonomii 1.09 (przejście ≥ 70 cm)
+  MEB-STOLIK-SAL:
+    kat: Meble
+    prod: Fameg / Take Me Home
+    model: Stolik kawowy owalny dąb lity 115×65×38 cm (organiczny obrys dla wygody przejścia)
+    wym: 1150×650×380
+    mat: dąb lity olejowany + czarna podstawa
+    cena_pln: 2400
+    status: proponowany
+    zrodlo: E2 Z21 + P-11 (20 cm od szezlonga)
+  MEB-STOL-JAD:
+    kat: Meble
+    prod: Miloni / Swallow’s Tail
+    model: Stół dębowy rozkładany 200→340×100×75 cm
+    wym: 2000×1000×750
+    mat: dąb lity olejowany
+    cena_pln: 10500
+    status: proponowany
+    zrodlo: P4 F / P-76
+  MEB-KRZ-JAD:
+    kat: Meble
+    prod: Kave Home
+    model: Jenna obrotowe 50×62×86 cm (6 szt. + 4 składane na święta)
+    wym: 500×620×860
+    mat: tkanina ecru + czarna stal
+    cena_pln: 920
+    status: do_potwierdzenia
+    zrodlo: P4 F / P-05 (kolor do potwierdzenia)
+  MEB-HOKER:
+    kat: Meble
+    prod: Kave Home / Fameg
+    model: Hoker tapicerowany h siedziska 65 cm (3 szt.)
+    wym: 430×450×880
+    mat: tkanina ecru + czarna stal
+    cena_pln: 1100
+    status: proponowany
+    zrodlo: P4 F / P-65
+  MEB-LOZKO-SYP:
+    kat: Meble
+    prod: Tapirobek (Białystok)
+    model: Łóżko tapicerowane 180×200 (tkanina Fargotex Zoya 40266, wysoki zagłówek)
+    wym: 1960×2120×1150
+    mat: welur Zoya 40266
+    cena_pln: 0
+    status: posiadany
+    zrodlo: supialnia.pdf (wymiary zewn. do pomiaru z natury!)
+  MEB-BIURKO-GAB:
+    kat: Meble
+    prod: Posiadane (Rafał) / ref. Oakywood
+    model: Biurko 160×80×75 cm z elektryczną regulacją i organizacją kabli
+    wym: 1600×800×750
+    mat: dąb lity + stelaż antracyt
+    cena_pln: 0
+    status: posiadany
+    zrodlo: E2_meble.csv / Q12 (potwierdzić wymiary z natury!)
+  MEB-FOTEL-GAB:
+    kat: Meble
+    prod: Profim / Herman Miller
+    model: Profim AccisPro 150SFL ergonomiczny (szałwia)
+    wym: 640×640×1060
+    mat: tkanina szałwia + aluminium
+    cena_pln: 2900
+    status: proponowany
+    zrodlo: PT02 ergonomia pracy zdalnej 1.04
+  MEB-SOFA-GAB:
+    kat: Meble
+    prod: Innovation Living / Sits
+    model: Sofa rozkładana z funkcją spania codziennego 200×88 → 200×195 (stelaż włoski)
+    wym: 2000×880×840
+    mat: tkanina T2
+    cena_pln: 7800
+    status: proponowany
+    zrodlo: E2 1.04 (tryb gościnny)
+  MEB-PUFA-WIAT:
+    kat: Meble
+    prod: Noti / Sits
+    model: Pufa okrągła tapicerowana Ø44×45 cm na dębowym cokole
+    wym: 440×440×450
+    mat: bouclé ecru + dąb
+    cena_pln: 1100
+    status: proponowany
+    zrodlo: E5-10 / 1.01
+  OSW-AQ-DL-DW:
+    kat: Oswietlenie
+    prod: AQForm
+    model: PET micro / SQUARES next LED wpuszczany dark-light 7,5W 600 lm 2700→1800K dim-to-warm CRI>95
+    wym: Ø82×95
+    mat: aluminium biały mat
+    cena_pln: 480
+    status: proponowany
+    zrodlo: E4B S1/S2/SM1 (salon + sypialnia)
+  OSW-AQ-DL-3000:
+    kat: Oswietlenie
+    prod: AQForm
+    model: PET next LED wpuszczany dark-light 36°/60° 9W 850 lm 3000K CRI>90 IP20/IP44
+    wym: Ø82×95
+    mat: aluminium biały mat
+    cena_pln: 360
+    status: proponowany
+    zrodlo: E4B K1/K4/J4/Ku1/Ku4/G1/Ga3/Ł1/WC1
+  OSW-AQ-IP65:
+    kat: Oswietlenie
+    prod: AQForm
+    model: MODERN BALL / PET Aqua IP65 24V SELV 7W 620 lm 3000K CRI>90 (nad kabiną 1.05)
+    wym: Ø85×78
+    mat: aluminium biały mat IP65
+    cena_pln: 420
+    status: proponowany
+    zrodlo: E4B Ł6 strefa 1 PN-HD 60364-7-701
+  OSW-AQ-LIN-G4:
+    kat: Oswietlenie
+    prod: AQForm
+    model: SET RAW mini natynkowy mikropryzmat UGR<16, 115 cm, 18W 1950 lm 3500K CRI>90 (nad biurkiem 1.04)
+    wym: 1150×45×58
+    mat: aluminium biały/czarny mat
+    cena_pln: 1150
+    status: proponowany
+    zrodlo: D01 P-148 / PT-05 (oprawa biurkowa G4)
+  OSW-J1-KLOSZ:
+    kat: Oswietlenie
+    prod: Aromas / Chors / Marset
+    model: Marset Ginger / Aromas Duna płaski klosz lniany Ø60 dim-to-warm 22W 1800 lm
+    wym: Ø600×175
+    mat: len ecru + opal
+    cena_pln: 2600
+    status: proponowany
+    zrodlo: P4 F / P-64 (J1 nad stołem)
+  OSW-KU2-TUBA:
+    kat: Oswietlenie
+    prod: AQForm
+    model: TUBA / RAFTER slim 140 cm 24V DC 24W 2300 lm 3000K CRI>90 (nad półwyspem)
+    wym: 1400×32×34
+    mat: aluminium czarny mat
+    cena_pln: 1650
+    status: proponowany
+    zrodlo: P4 F / P-82 (Ku2 24V na PWM1.CH6)
+  OSW-KINKIET-SYP:
+    kat: Oswietlenie
+    prod: Aromas / AQForm
+    model: Aromas Endo / Chors kula mleczna ze szkła + ramię czarny chrom 6W 2700K CRI>90
+    wym: 140×160×220
+    mat: szkło opal + czarny chrom
+    cena_pln: 680
+    status: proponowany
+    zrodlo: supialnia.pdf — kinkiety SM2/SM3 (NIE wiszące!)
+  OSW-TECH-LIN:
+    kat: Oswietlenie
+    prod: Lena Lighting / Ledvance
+    model: Damp Proof Compact 120 cm IP65 24W 3000 lm 4000K CRI>80 (garaż Gr1–Gr3, PG1, Sp1)
+    wym: 1200×65×58
+    mat: poliwęglan IP65
+    cena_pln: 195
+    status: proponowany
+    zrodlo: E4B / rev2 (1.13, 1.14, 1.15)
+  OSW-LED-PRO:
+    kat: Oswietlenie
+    prod: KLUŚ + Neonica
+    model: Profil aluminiowy KLUŚ MICRO-ALU/PDS + taśma COB 24V 9,6W/m CRI>95 2700K/CCT
+    wym: 16×8 mm / mb
+    mat: aluminium + klosz mleczny
+    cena_pln: 140
+    status: proponowany
+    zrodlo: E4B / P4 (karnisze, cokoły, lustra, schody, półki)
+  EL-SIMON55:
+    kat: Elektryka
+    prod: Kontakt-Simon
+    model: Simon 55 Line (ramki 1–4× 90/161/232/303×90×7,5 mm, kaszmir mat / piaskowy mat)
+    wym: 90×90×7,5
+    mat: tworzywo matowe
+    cena_pln: 48
+    status: wybrany
+    zrodlo: materialy.yaml / katalog.yaml (puszka Ø60 podtynkowa)
+  EL-SZAF-RGE:
+    kat: Rozdzielnice
+    prod: Hager
+    model: Univers FW natynkowa IP44 kl. II (1000×1650×250, 4 pola × 10 rzędów)
+    wym: 1000×250×1650
+    mat: blacha stalowa RAL 9010
+    cena_pln: 4800
+    status: proponowany
+    zrodlo: rev2 E14/E15.1 (garaż 1.15, ściana REI 60 → natynkowa)
+  EL-SZAF-RGA:
+    kat: Rozdzielnice
+    prod: Hager
+    model: Univers FW natynkowa IP44 (750×1100×200, 3 pola × 6 rzędów — RG/IO1..3, GW)
+    wym: 750×200×1100
+    mat: blacha stalowa RAL 9010
+    cena_pln: 2600
+    status: proponowany
+    zrodlo: rev2 E14/E15.1 (garaż 1.15)
+  EL-SZAF-RAUT:
+    kat: Rozdzielnice
+    prod: Hager
+    model: Univers FW natynkowa IP44 (1100×1450×250 — R-AUT w pom. techn. 1.14!)
+    wym: 1100×250×1450
+    mat: blacha stalowa RAL 9010
+    cena_pln: 4400
+    status: proponowany
+    zrodlo: rev2 E14 / budynek.yaml l. 265 (1.14 SZ9)
+  EL-SZAF-RPRAL:
+    kat: Rozdzielnice
+    prod: Hager
+    model: Univers FW324F / szafa w zintegrowanej zabudowie technicznej pralni (900×2000×250)
+    wym: 900×250×2000
+    mat: stal RAL 9010 + front meblowy rewizyjny F1 z wentylacją
+    cena_pln: 4200
+    status: proponowany
+    zrodlo: 'PT02: SW10 nośna 240 mm → obudowa licowana z zabudową pralni'
+  EL-RACK-22U:
+    kat: Teletechnika
+    prod: Lanberg / Rittal
+    model: Szafa wisząca/stojąca RACK 19″ 22U 600×600×1100 mm z wentylacją
+    wym: 600×600×1100
+    mat: stal RAL 7035 + szkło
+    cena_pln: 1650
+    status: proponowany
+    zrodlo: rev2 boards[RACK] (1.14 naroże SW, h +400)
+  EL-SATEL-64:
+    kat: Teletechnika
+    prod: SATEL
+    model: INTEGRA 64 Plus + ETHM-1 Plus + 6×INT-E + INT-ORS w obudowie OPU-4 P
+    wym: 400×120×400
+    mat: polistyren biel
+    cena_pln: 3800
+    status: wybrany
+    zrodlo: rev2 D1–D14 (1.14 SZ9)
+  SH-BONEIO-32:
+    kat: SmartHome
+    prod: boneIO
+    model: boneIO ESP 32x10A v0.7 (12 DIN, 35 DI / 32 DO 10 A, 24V DC, PoE/LAN)
+    wym: 216×57×123
+    mat: ABS DIN
+    cena_pln: 1650
+    status: wybrany
+    zrodlo: sprzet_automatyki.yaml / P-19 (zastępuje wycofane 24x16A)
+  SH-BONEIO-PWM:
+    kat: SmartHome
+    prod: boneIO
+    model: boneIO ESP Dimmer LED gen 2 8CH (7 DIN, 2×10 A 24V DC)
+    wym: 126×57×108
+    mat: ABS DIN
+    cena_pln: 850
+    status: wybrany
+    zrodlo: sprzet_automatyki.yaml / katalog.yaml
+  SH-SHELLY-DIM:
+    kat: SmartHome
+    prod: Shelly
+    model: Shelly Pro Dimmer 2PM (1 DIN, 2×TE 230V, LAN)
+    wym: 18×59×94
+    mat: ABS DIN
+    cena_pln: 290
+    status: wybrany
+    zrodlo: sprzet_automatyki.yaml
+  SH-PANEL-8:
+    kat: SmartHome
+    prod: ALLNET / EVI
+    model: EVI-YZ08P 8″ PoE podtynkowy w ramce 206×131 (HA1 w ZS-0)
+    wym: 200×25×125
+    mat: szkło + czarne aluminium
+    cena_pln: 1350
+    status: wybrany
+    zrodlo: P4 F / katalog.yaml
+  SH-AP-U7:
+    kat: Teletechnika
+    prod: Ubiquiti
+    model: UniFi U7 Pro sufitowy PoE+ Ø206×46 mm
+    wym: 206×206×46
+    mat: poliwęglan biały mat
+    cena_pln: 920
+    status: wybrany
+    zrodlo: rev2 / katalog.yaml
+  HVAC-PC-12:
+    kat: Ogrzewanie
+    prod: Vaillant / NIBE
+    model: Vaillant flexoTHERM exclusive VWF 117/4 12 kW (solanka–woda, chłodzenie pasywne) — ref.
+    wym: 595×600×1250
+    mat: stal biała RAL 9003
+    cena_pln: 38000
+    status: proponowany
+    zrodlo: PW IS D1 (12 kW, 3×100 m sond)
+  HVAC-CWU-400:
+    kat: Ogrzewanie
+    prod: Vaillant / Galmet
+    model: Zasobnik CWU 400 l z dużą wężownicą pod PC (Ø700×1850)
+    wym: 700×700×1850
+    mat: stal/izolacja EPS biała
+    cena_pln: 6200
+    status: proponowany
+    zrodlo: PW IS / budynek.yaml l. 254
+  HVAC-BUF-100:
+    kat: Ogrzewanie
+    prod: Galmet / Vaillant
+    model: Bufor CO wiszący 100 l (Ø450×1000)
+    wym: 450×450×1000
+    mat: stal biała
+    cena_pln: 2400
+    status: proponowany
+    zrodlo: PW IS / budynek.yaml l. 255
+  HVAC-ZMIEKCZ:
+    kat: Sanitarne
+    prod: Viessmann / BWT
+    model: BWT Perla Silk M / Aquahome 20-N (330×500×1100)
+    wym: 330×500×1100
+    mat: ABS biały/grafit
+    cena_pln: 4200
+    status: proponowany
+    zrodlo: PW IS / budynek.yaml l. 256
+  HVAC-CO01:
+    kat: Ogrzewanie
+    prod: KAN-therm
+    model: Rozdzielacz InoxFlow 6-obw. z przepływomierzami + siłowniki 24V NC + szafka natynkowa 550×700×120
+    wym: 550×120×700
+    mat: stal nierdzewna + szafka RAL 9003
+    cena_pln: 1850
+    status: proponowany
+    zrodlo: PW IS CO01 (1.14 ściana SW01a REI 60 → natynkowa)
+  HVAC-CO02:
+    kat: Ogrzewanie
+    prod: KAN-therm
+    model: Rozdzielacz InoxFlow 13-obw. + listwa LS02 + szafka podtynkowa 1150×750×120 w przedściance GK 12 cm (lub natynkowa)
+    wym: 1150×120×750
+    mat: stal nierdzewna + drzwiczki zlicowane lakierowane jak ściana
+    cena_pln: 3400
+    status: proponowany
+    zrodlo: PW IS E1 / PT-01 (1.03 ściana wsch. SW11)
+  HVAC-REKUP:
+    kat: Rekuperacja
+    prod: Zehnder
+    model: ComfoAir Q600 ERV + system kanałów płaskich ComfoTube Flat 51×132 + anemostaty ComfoValve Luna S125/E125
+    wym: 725×570×850 (AHU w 2.07)
+    mat: PE/PP + stal biała mat
+    cena_pln: 28500
+    status: wybrany
+    zrodlo: PW IS + P-10 (anemostaty płaskie zlicowane Ø165×30 mm)
+  HVAC-AC-Z:
+    kat: Klimatyzacja
+    prod: Mitsubishi Electric
+    model: MXZ-3F68VF3 multi-split + 2× MSZ-AP25VGK (W2 1.07) / MSZ-AP35VGK (W3 1.10) — ref.
+    wym: 798×219×299 (jedn. wew.)
+    mat: ABS biały mat
+    cena_pln: 14500
+    status: proponowany
+    zrodlo: PW IS / rev2 W2, W3
+  EL-FALOWNIK:
+    kat: OZE_EV
+    prod: Fronius
+    model: Symo GEN24 12.0/15.0 Plus hybrydowy 3F (IP66, EPS)
+    wym: 528×244×594
+    mat: aluminium grafit/szary
+    cena_pln: 12500
+    status: proponowany
+    zrodlo: rev2 W10 (garaż 1.15 ściana płd.)
+  EL-BESS:
+    kat: OZE_EV
+    prod: BYD
+    model: Battery-Box Premium HVM 13.8 / 16.6 kWh LFP (stojący)
+    wym: 585×298×1411
+    mat: stal biała RAL 9003
+    cena_pln: 26500
+    status: proponowany
+    zrodlo: rev2 BESS (garaż 1.15, odstęp wentylacyjny ≥10 cm)
+  EL-WALLBOX:
+    kat: OZE_EV
+    prod: Fronius
+    model: Wattpilot Home 11 J 2.0 (11 kW 3F, DLB Modbus z LM01)
+    wym: 146×96×251
+    mat: poliwęglan antracyt IP55
+    cena_pln: 3800
+    status: proponowany
+    zrodlo: rev2 W8 (garaż 1.15 ściana zach.)

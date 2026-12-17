@@ -1,0 +1,54 @@
+pomieszczenie: '1.14'
+nazwa: Pomieszczenie techniczne (maszynownia)
+kondygnacja: Parter
+powierzchnia_m2: null
+status: SZKIC_PT02 (PC 12 kW, CWU, BWT, RACK, R-AUT SZ9)
+posadzka:
+  kod: P4
+  mat: gres_tech
+  modul:
+  - 600
+  - 600
+  fuga: 3
+  kierunek: spadek 1% do wpustu WP2, cokół 10 cm z płytek
+  start:
+  - 135
+  - -9425
+  opis: Gres techniczny antypoślizgowy R11 60×60 szary
+meble:
+  SATEL:
+  - '1.14'
+  - szafka_sat
+  - 135
+  - -8700
+  - 120
+  - 400
+  - 1900
+  - E
+  - Centrala SATEL INTEGRA 64 Plus (OPU-4 P natynkowa na SZ9, h +1500…+1900)
+  - I
+  - EL-SATEL-64
+  RAUT:
+  - '1.14'
+  - szafa_raut
+  - 135
+  - -8130
+  - 250
+  - 1100
+  - 1850
+  - E
+  - Rozdzielnica R-AUT (Hager Univers 1100×1450×250 natynkowa na SZ9, h +400…+1850 — 2×BoneIO 32x10A, 2×PWM, 3×DIM)
+  - I
+  - EL-SZAF-RAUT
+  RACK:
+  - '1.14'
+  - szafa_rack
+  - 135
+  - -9400
+  - 600
+  - 600
+  - 1500
+  - E
+  - Szafa teletechniczna RACK 19″ 22U 600×600×1100 (na stelażu/cokole +400 mm od zalania)
+  - I
+  - EL-RACK-22U

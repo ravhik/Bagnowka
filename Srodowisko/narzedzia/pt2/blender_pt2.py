@@ -22,7 +22,7 @@ mode = argv[0] if argv else 'etap_f'
 save_blend = 'save' in argv
 
 ROOT = Path(r'C:\Projects\Bagnowka')
-O = ROOT / 'Parter PT02'
+O = ROOT / 'Srodowisko/_build/parter'
 VIZ = O / 'Wizualizacje'
 VIZ_F = O / '_robocze/etap_f'
 SRC = O / '18_Modele_i_Pliki_Zrodlowe_PT02'

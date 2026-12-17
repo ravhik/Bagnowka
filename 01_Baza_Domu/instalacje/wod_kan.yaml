@@ -1,0 +1,225 @@
+sanitarne:
+  Z1:
+    pom: '1.11'
+    opis: Zlewozmywak BLANCO ETAGON 700-U + filtr Morion
+    xy:
+    - 2635
+    - -10970
+    h: 500
+    dn: 50
+    zw: true
+    cw: true
+    cyrk: true
+    dl_kan_m: 3.4
+    pion: Kolektor K1
+    zrodlo: P4 F / E5
+  ZM1:
+    pom: '1.11'
+    opis: Zmywarka Bosch 60 (przyłącze w szafce zlewowej)
+    xy:
+    - 2635
+    - -10270
+    h: 500
+    dn: 50
+    zw: true
+    cw: false
+    cyrk: false
+    dl_kan_m: 0.7
+    pion: Z1
+    zrodlo: P4 F / E5
+  RB1:
+    pom: '1.10'
+    opis: Stacja robota Roborock (ZW 16×2 + DN50 pod posadzką)
+    xy:
+    - 6940
+    - -8574
+    h: 350
+    dn: 50
+    zw: true
+    cw: false
+    cyrk: false
+    dl_kan_m: 2.8
+    pion: Kolektor K1
+    zrodlo: P4 F — ZGODA Z-4
+  PR1:
+    pom: '1.03'
+    opis: Pralka Bosch Serie 8 (podejście podtynkowe z zaworem)
+    xy:
+    - 11680
+    - -5440
+    h: 900
+    dn: 50
+    zw: true
+    cw: false
+    cyrk: false
+    dl_kan_m: 0.6
+    pion: KS1
+    zrodlo: PW IS + PT02
+  ZG1:
+    pom: '1.03'
+    opis: Zlew gospodarczy w pralni (przed przedścianką SW11)
+    xy:
+    - 13510
+    - -5550
+    h: 500
+    dn: 50
+    zw: true
+    cw: true
+    cyrk: false
+    dl_kan_m: 2.3
+    pion: KS1
+    zrodlo: PW IS + PT02
+  WP1:
+    pom: '1.03'
+    opis: Wpust podłogowy HL510NPr Ø50 suchy syfon
+    xy:
+    - 12850
+    - -7650
+    h: 0
+    dn: 50
+    zw: false
+    cw: false
+    cyrk: false
+    dl_kan_m: 2.9
+    pion: KS1
+    zrodlo: PW IS
+  U1A:
+    pom: '1.05'
+    opis: Umywalka Corian zach. (blat 180, bateria Hansgrohe)
+    xy:
+    - 16170
+    - -7640
+    h: 550
+    dn: 40
+    zw: true
+    cw: true
+    cyrk: true
+    dl_kan_m: 2.1
+    pion: Kolektor K2
+    zrodlo: E5-05 WS-E5-36
+  U1B:
+    pom: '1.05'
+    opis: Umywalka Corian wsch. (blat 180, bateria Hansgrohe)
+    xy:
+    - 17070
+    - -7640
+    h: 550
+    dn: 40
+    zw: true
+    cw: true
+    cyrk: true
+    dl_kan_m: 1.2
+    pion: Kolektor K2
+    zrodlo: E5-05 WS-E5-36
+  WC1:
+    pom: '1.05'
+    opis: Miska WC V&B na stelażu Geberit Duofix z AAV
+    xy:
+    - 17500
+    - -9535
+    h: 1000
+    dn: 110
+    zw: true
+    cw: false
+    cyrk: false
+    dl_kan_m: 1.8
+    pion: Kolektor K2
+    zrodlo: PW IS + E5-05
+  BD1:
+    pom: '1.05'
+    opis: Bidetta podtynkowa Hansgrohe (ZW+CW)
+    xy:
+    - 17600
+    - -9820
+    h: 650
+    dn: 0
+    zw: true
+    cw: true
+    cyrk: false
+    dl_kan_m: 0.0
+    pion: —
+    zrodlo: E5-05 WS-E5-37
+  N1:
+    pom: '1.05'
+    opis: Kabina Radaway 100×100 + odpływ liniowy Viega + Raindance
+    xy:
+    - 17400
+    - -10480
+    h: 1000
+    dn: 50
+    zw: true
+    cw: true
+    cyrk: true
+    dl_kan_m: 1.4
+    pion: Kolektor K2
+    zrodlo: E5-05 K3
+  WC2:
+    pom: '1.08'
+    opis: Miska WC V&B na stelażu Geberit Duofix z AAV
+    xy:
+    - 11780
+    - -10550
+    h: 1000
+    dn: 110
+    zw: true
+    cw: false
+    cyrk: false
+    dl_kan_m: 1.6
+    pion: Kolektor K2
+    zrodlo: PW IS + E5-06
+  U2:
+    pom: '1.08'
+    opis: Umywalka podblatowa V&B 51×35 w osi blatu 86
+    xy:
+    - 13010
+    - -11620
+    h: 550
+    dn: 40
+    zw: true
+    cw: true
+    cyrk: true
+    dl_kan_m: 1.9
+    pion: Kolektor K2
+    zrodlo: E5-06 WS-E5-38
+  WP2:
+    pom: '1.14'
+    opis: Wpust podłogowy HL510NPr Ø50 (PC, zmiękczacz, zawór bezp.)
+    xy:
+    - 2000
+    - -8600
+    h: 0
+    dn: 50
+    zw: false
+    cw: false
+    cyrk: false
+    dl_kan_m: 1.5
+    pion: Kolektor K1
+    zrodlo: PW IS
+  ZS1:
+    pom: '1.14'
+    opis: Zawór czerpalny serwisowy + napełnianie CO + wyjście ogród
+    xy:
+    - 2400
+    - -8700
+    h: 500
+    dn: 0
+    zw: true
+    cw: false
+    cyrk: false
+    dl_kan_m: 0.0
+    pion: —
+    zrodlo: PW IS
+  ZG2:
+    pom: '1.15'
+    opis: Zlew gospodarczy w garażu z CWU
+    xy:
+    - 420
+    - -5600
+    h: 500
+    dn: 50
+    zw: true
+    cw: true
+    cyrk: false
+    dl_kan_m: 3.1
+    pion: Kolektor K1
+    zrodlo: PW IS D7

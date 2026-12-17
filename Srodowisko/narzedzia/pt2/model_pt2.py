@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Model nadrzędny Parter PT02 (1.01–1.15) — jedno źródło danych Srodowisko/dane/parter_PT02.yaml + P4 F (z korektą 1.09 i 1.13)."""
 import os
-os.environ['BAG_PILOT'] = 'Parter PT02'
+os.environ['BAG_PILOT'] = 'Srodowisko/_build/parter'
 import csv, json, math, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -16,7 +16,7 @@ from bagnowka.budynek import Budynek
 from bagnowka.ksztalt import Czesc, pudlo, rotm, przesun
 
 S.katalogi()
-O = S.PROJEKT / 'Parter PT02'
+O = S.PROJEKT / 'Srodowisko/_build/parter'
 SRC_DIR = O / '18_Modele_i_Pliki_Zrodlowe_PT02'
 ZEST_DIR = SRC_DIR / 'Zestawienia'
 KONT_DIR = SRC_DIR / 'Kontrola'
@@ -26,10 +26,10 @@ for d in (O, SRC_DIR, ZEST_DIR, KONT_DIR, ROB_DIR, O / 'Moodboardy', O / 'Wizual
           SRC_DIR / 'Stolarka_CAD', SRC_DIR / 'Automatyka', SRC_DIR / 'Obliczenia'):
     d.mkdir(parents=True, exist_ok=True)
 
-R_REV2 = S.PROJEKT / 'Projekt wykonawczy rev2/Zestawienia'
-E_CSV = S.PROJEKT / 'Projekt wnetrz/CSV'
-IS_DIR = S.PROJEKT / 'Projekt sanitarny'
-D01_CSV = S.PROJEKT / 'PROJEKT_DOMU_BAGNÓWKA/04_Zestawienia'
+R_REV2 = S.PROJEKT / '00_Wejscie/Projekt wykonawczy rev2/Zestawienia'
+E_CSV = Path(r'C:\Projects\Bagnowka_Archiwum\v1_przed_restrukturyzacja\Projekt wnetrz\CSV')
+IS_DIR = S.PROJEKT / '00_Wejscie/Projekt sanitarny'
+D01_CSV = Path(r'C:\Projects\Bagnowka_Archiwum\v1_przed_restrukturyzacja\PROJEKT_DOMU_BAGNÓWKA\04_Zestawienia')
 
 Y = yaml.safe_load((S.DANE / 'parter_PT02.yaml').read_text('utf8'))
 m = Model(wariant='F')

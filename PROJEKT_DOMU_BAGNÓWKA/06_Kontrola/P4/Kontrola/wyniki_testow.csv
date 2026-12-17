@@ -1,5 +1,0 @@
-﻿Krok;Co sprawdza;Wynik;Ostatni komunikat;Czas
-obwody;Ib ≤ In ≤ Iz, ΔU, pętla, RCD;OK;moc zainstalowana wg faz: {'L1': 9.7, 'L2': 5.8, 'L3': 8.55, 'L1-L3': 7.4};2 s
-warunki techniczne;WT 2026 i WT 2002;OK;OK    posadzka niepalna przed szybą płd. kominka                             587 mm                       ≥ 500 mm                     WT26 § 277 (WT02 § 265: 0,3 m);2 s
-układ kuchni;trójkąt roboczy, odległości;OK;OK    zmywarka przy zlewie (oś–oś)        0.70 m    ≤ 1,2 m;20 s
-okablowanie;długości, PoE;OK;porty PoE: moc 44 W (zapas 25 % → 56 W na przełączniku SW-A tylko dla strefy);3 s

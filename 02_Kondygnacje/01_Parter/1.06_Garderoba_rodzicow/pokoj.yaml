@@ -1,0 +1,42 @@
+pomieszczenie: '1.06'
+nazwa: Garderoba rodziców
+kondygnacja: Parter
+powierzchnia_m2: null
+status: SZKIC_PT02 (4,0 mb szaf G01/G02, SW14 pełna)
+posadzka:
+  kod: P3
+  mat: panel
+  modul:
+  - 1380
+  - 190
+  fuga: 0
+  kierunek: E-W (ciągły z 1.07)
+  start:
+  - 15615
+  - -11134
+  opis: Panele laminowane dąb AC5 10 mm — bezprogowo z 1.07
+meble:
+  G01:
+  - '1.06'
+  - szafa_gard
+  - 15620
+  - -13342
+  - 2000
+  - 600
+  - 2780
+  - N
+  - 'Zabudowa garderoby płd. 2,0 mb: drążki długie/krótkie, 4 szuflady, kosze, LED Ga2 (wnętrze dąb/len)'
+  - II
+  - na wymiar
+  G02:
+  - '1.06'
+  - szafa_gard
+  - 15620
+  - -11734
+  - 2000
+  - 600
+  - 2780
+  - S
+  - 'Zabudowa garderoby płn. 2,0 mb (przy pełnej ścianie SW14): półki na buty, szuflady z organizerami, LED Ga1, rewizja SM5'
+  - II
+  - na wymiar

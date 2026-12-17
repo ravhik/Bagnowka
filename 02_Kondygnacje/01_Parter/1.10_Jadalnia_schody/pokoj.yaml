@@ -1,0 +1,18 @@
+pomieszczenie: '1.10'
+nazwa: Jadalnia i schody
+kondygnacja: Parter
+powierzchnia_m2: null
+status: ZAAKCEPTOWANE_P4_F (do doprecyzowania krzeseł/podłogi)
+posadzka:
+  kod: P1
+  mat: gres
+  modul:
+  - 1200
+  - 600
+  fuga: 2
+  kierunek: E-W (wg P4 F)
+  start:
+  - 7950
+  - -13185
+  opis: Gres rektyfikowany 120×60 mat R10 (P4 F)
+meble: {}

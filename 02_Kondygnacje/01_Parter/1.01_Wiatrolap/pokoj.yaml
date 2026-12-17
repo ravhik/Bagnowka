@@ -1,0 +1,67 @@
+pomieszczenie: '1.01'
+nazwa: Wiatrołap
+kondygnacja: Parter
+powierzchnia_m2: null
+status: W_TRAKCIE_AKCEPTACJI (Wersja 3 + 09.11.2026)
+posadzka:
+  kod: P1
+  mat: gres
+  modul:
+  - 1200
+  - 600
+  fuga: 2
+  kierunek: N-S (dłuższy bok wzdłuż osi wejścia)
+  start:
+  - 10600
+  - -4915
+  opis: Gres rektyfikowany 120×60 mat R10 (Paradyż / Tubądzin ciepły beż)
+meble:
+  E05:
+  - '1.01'
+  - okladzina_w3
+  - 11500
+  - -8290
+  - 26
+  - 3360
+  - 2800
+  - W
+  - Okładzina dąb F2 0–280 cm z 2 wpuszczonymi pionowymi lustrami od podłogi do sufitu (92 cm pełna postać + 38 cm) i liniowym
+    LED K2 (insp. 09.11.2026)
+  - II
+  - na wymiar
+  E01:
+  - '1.01'
+  - konsola_w3
+  - 11220
+  - -6160
+  - 280
+  - 900
+  - 920
+  - W
+  - Lekka podwieszana konsola/szufladka na klucze 90×28×16 cm (h +760…+920) przy drzwiach Dz1 (RZUT_WERSJA 3 + 09.11.2026)
+  - II
+  - na wymiar
+  E04:
+  - '1.01'
+  - pufa
+  - 11040
+  - -7720
+  - 440
+  - 440
+  - 440
+  - W
+  - Mała okrągła pufa bouclé Ø44 cm przy głównym lustrze na ścianie od pralni (09.11.2026)
+  - II
+  - MEB-PUFA-WIAT
+  E06:
+  - '1.01'
+  - drzwi_wiat
+  - 9680
+  - -8310
+  - 1845
+  - 90
+  - 2800
+  - N
+  - Ścianka lekka z drzwiami wewn. 90×205 (otw. do 1.02) oddzielająca wiatrołap od komunikacji (RZUT_WERSJA 3)
+  - I
+  - na wymiar

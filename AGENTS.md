@@ -2,32 +2,36 @@
 
 Dom jednorodzinny (parter + poddasze, dz. 21/27, Białystok). Język pracy i dokumentów: **polski**. Inwestor oczekuje jakości dokumentacji wykonawczej, pełnych tabel i rozwiązań sprawdzonych, nie szkiców.
 
-## 1. Jedno źródło danych
-Budynek (ściany, konstrukcja, dach, stolarka — wszystkie kondygnacje) i strefa dzienna (1.09, 1.10, 1.11, 1.13) są opisane w `Srodowisko/dane/*.yaml` i `Srodowisko/biblioteka/katalog.yaml`. Z nich powstają rysunki, IFC, wizualizacje, schematy, zestawienia i konfiguracja automatyki.
+**Cel nadrzędny:** kompletny projekt techniczny instalacji sanitarnych (WOD-KAN, CO, chłodzenie pasywne, rekuperacja, klimatyzacja), elektrycznych i Smart Home (BoneIO / ESPHome / Home Assistant / SATEL), poprzedzony przemyślanym, zaakceptowanym projektem wnętrz wszystkich pomieszczeń.
 
-- Zmieniaj YAML (albo generator), **nigdy** DWG, IFC, CSV ani YAML ESPHome — zostaną nadpisane.
-- Po zmianie: `python Srodowisko/narzedzia/buduj.py` (Python z `Srodowisko/.venv/Scripts/python.exe -X utf8`). Wybrane kroki: `buduj.py model zestawienia` — podmienią swoje wiersze w `wyniki_testow.csv`. Potem CADCraft (DWG, PDF) → `pdf_obraz.py` → `raport_p2.py` → `komplet.py`.
-- Każda zmiana względem przyjętych dokumentów ma wpis P-xx w `projekt.yaml → rejestr_zmian` (było, jest, dlaczego, status, adresat).
-- Bieżąca praca: **P3 — koncepcja** w `Pilotaz P3 koncepcja/` (10 arkuszy P3-01…P3-10, raport, rendery), oddana 2026-12-14, czeka na wybór inwestora. Wymagania: `Srodowisko/dane/brief_P3.md`, rozwiązania i uzasadnienia: `koncepcja_P3.md`. Ostatnie pełne wydanie: P2 (`Pilotaz P2 kuchnia-spizarnia-schody/`). Wydań P0, P1 i P2 nie zmieniaj; ich dane są w `_archiwum/`.
-- Warianty: dane nadrzędne = **W2** (od P3); nakładki `dane/wariant_W3.yaml`, `wariant_B.yaml`, `wariant_L.yaml`, `wariant_D.yaml`, łączone znakiem plus: `Model(wariant="W3+B")` albo `BAG_WARIANT`. Zmianę wspólną wpisuj do danych nadrzędnych.
-- Potok koncepcji: `scena_kuchni.py` → `renderuj_p3.py podglad|final` → `scenariusze_p3.py` → `analiza_p3.py` → `rysuj.py` → CADCraft → `pdf_obraz.py` → `raport_p3.py`. `buduj.py`, `zestawienia.py`, `automatyka.py` i `komplet.py` są jeszcze ustawione na P2 — dostosować po wyborze koncepcji.
-- Pozostałe pomieszczenia: obowiązują dotychczasowe projekty (tabela niżej) do czasu migracji po akceptacji pilotażu.
+## 1. Struktura projektu i jedno źródło danych (SSOT)
+Projekt ma strukturę hybrydową (modułowe pokoje + centralne systemy instalacyjne) wersjonowaną w **Git + Git LFS** (gałąź `main`, repozytorium prywatne):
 
-| Dane | Zawartość |
-|---|---|
-| `projekt.yaml` | osie, zakres, stan prawny, źródła, rejestr zmian |
-| `budynek.yaml` | cały dom: rzędne, ściany, otwory, trzpienie, fundamenty, dach, pomieszczenia, znane sprzeczności dokumentów |
-| `architektura.yaml` | ściany, otwory, belki, schody, kominek, posadzki, karnisze |
-| `wyposazenie.yaml`, `zabudowy.yaml` | meble i sprzęt; ciągi, moduły, blaty, okładziny |
-| `instalacje.yaml`, `sprzet_automatyki.yaml` | punkty, oprawy, LED, sceny, obwody, moduły; zaciski boneIO |
-| `materialy.yaml`, `wymagania.yaml` | wykończenia; reguły sprawdzane automatycznie ze źródłem |
+| Katalog / plik | Rola | Zasada edycji |
+|---|---|---|
+| `00_Wejscie/` | Dokumenty bazowe: PB, PWK, PT IS, `Projekt funkcjonalny`, `Projekt sanitarny`, `Projekt wykonawczy rev2` | **TYLKO DO ODCZYTU** — zmiana wymaga zgody inwestora i wpisu w rejestrze |
+| `01_Baza_Domu/` | **SSOT całego domu**: `budynek.yaml`, `standardy.yaml`, `katalog_produktow.yaml` oraz `instalacje/{wod_kan,ogrzewanie_co,wentylacja_ac,elektryka_sh}.yaml` i `punkty_parter_baza.json` | Edytuj tutaj globalne standardy, produkty i systemy instalacyjne |
+| `02_Kondygnacje/` | Praca iteracyjna **pokój po pokoju**: `01_Parter/1.01…1.15`, `02_Poddasze/2.01…2.07`, `03_Zewnetrze/` | W każdym pokoju edytuj `pokoj.yaml` i `STATUS.md`; **nie edytuj ręcznie** `03_instalacje/wyciag_instalacji.md` |
+| `03_Projekt_Techniczny_Domu/` | **Scalony projekt techniczny całego domu**: `01_Projekt_Wnetrz`, `02_Instalacje_Sanitarne`, `03_Instalacje_Elektryczne`, `04_SmartHome_i_Teletechnika`, `05_Koordynacja_BIM_CAD`, `06_Zestawienia_i_Kontrola` | Generowany ze źródeł (`scal_dom.py --model --publikuj`), nie edytuj ręcznie PDF/DWG/IFC/XLSX |
+| `Srodowisko/` | Silnik Python (`.venv`), skrypty (`narzedzia/pt2/`), biblioteki, normy, szablony, bufor buildu `_build/` (ignorowany przez Git) | Skrypty generujące i walidujące |
 
-## 2. Dokumenty tylko do odczytu
-PB, PW konstrukcji, PT IS, `Projekt wykonawczy rev1/rev2`, `Projekt sanitarny`, `Projekt wnetrz` (E0–E6). Zmiana przyjętego dokumentu wymaga zgody inwestora — przygotuj propozycję w rejestrze.
-**Nie rozpoczynaj przebudowy dokumentacji całego domu, dopóki inwestor nie zaakceptuje pilotażu.**
+- **Nigdy** nie edytuj ręcznie DWG, IFC, PDF, CSV, XLSX ani `03_instalacje/wyciag_instalacji.md` — zostaną nadpisane.
+- **Synchronizacja po zmianie w pokoju lub bazie:**
+  `Srodowisko\.venv\Scripts\python.exe -X utf8 Srodowisko\narzedzia\pt2\scal_dom.py --model`
+  (scala wszystkie `pokoj.yaml` + `01_Baza_Domu/` → aktualizuje `Srodowisko/dane/parter_PT02.yaml`, przelicza `model_pt2.py` w `Srodowisko/_build/parter/` i odświeża wyciągi `03_instalacje/wyciag_instalacji.md`).
+- **Pełna przebudowa i publikacja do `03_Projekt_Techniczny_Domu/`:** `obliczenia_pt2.py` → `bim_pt2.py` → `blender_pt2.py` → `cad_pt2.py` → CADCraft (`cadcraft_pt2.py`) → `wydanie_pt2.py` → `scal_dom.py --publikuj`.
+- **Archiwum historyczne:** wszystkie wcześniejsze wydania (`P0–P4`, `PD01–PD09`, `PT01`, stan sprzed restrukturyzacji) znajdują się poza repozytorium w `C:\Projects\Bagnowka_Archiwum\`. Nie zmieniaj ich.
+
+## 2. Metodyka pracy pokojami — 3 bramki odbioru
+Każdy pokój w `02_Kondygnacje/` przechodzi po kolei 3 bramki (zapisywane w `STATUS.md`):
+1. **Bramka 1 — Funkcja 2D (`01_funkcja/`)**: układ ścian, drzwi, mebli, ergonomia i przejścia.
+2. **Bramka 2 — Wnętrze 3D (`02_wnetrze/`)**: stylistyka, materiały, zabudowy, wizualizacje.
+3. **Bramka 3 — Instalacje (`03_instalacje/` → `01_Baza_Domu/instalacje/`)**: dopiero po zamrożeniu Bramki 1 i 2 finalizujemy przyłącza WOD-KAN, pętle CO, anemostaty, oprawy, gniazda, przyciski, czujniki i rozdzielnice oraz scalamy cały dom.
+
+Po zatwierdzeniu pokoju lub partii pokoi zapisz czysty commit w Gicie (np. `1.01/1.12: zatwierdzony układ Wersja 3`).
 
 ## 3. Skille (`.claude/skills/`)
-Przeczytaj właściwy SKILL.md przed pracą; zwykle potrzeba dwóch lub trzech naraz.
+Przeczytaj właściwy `SKILL.md` przed pracą; zwykle potrzeba dwóch lub trzech naraz.
 
 | Zadanie | Skill |
 |---|---|
@@ -49,27 +53,29 @@ Przeczytaj właściwy SKILL.md przed pracą; zwykle potrzeba dwóch lub trzech n
 ## 4. Narzędzia
 | Narzędzie | Do czego | Uwaga |
 |---|---|---|
-| CADCraft (MCP) | DXF → DWG, PDF, przegląd rysunku | nie uruchamiać `cadcraft-cli` ręcznie; druk zawsze `fit: false`; po druku `pdf_obraz.py` (obrazy rastrowe) |
+| CADCraft (MCP) | DXF → DWG, PDF, przegląd rysunku | nie uruchamiać `cadcraft-cli` ręcznie; druk zawsze `fit: false`; po druku kontrola rastrowa PDF |
 | ezdxf | generowanie rysunków | |
 | IfcOpenShell, ifctester | IFC4, EXPRESS, IDS | |
-| Blender 5.2 LTS + Bonsai 0.9.0 | rendery, przegląd IFC | ścieżka: `BLENDER_PATH` w `.mcp.json` |
+| Blender 5.2 LTS + Bonsai 0.9.0 | rendery Cycles GPU, przegląd IFC | ścieżka: `BLENDER_PATH` w `.mcp.json` |
 | Blender MCP 1.0.3 | praca interaktywna w Blenderze | wymaga uruchomionego Blendera z dodatkiem MCP |
 | FreeCAD 1.1 (`freecadcmd`) | bryły stolarki, STEP, przenikanie | działa bez okna |
 | FreeCAD MCP Bridge | praca interaktywna w FreeCAD | token i zgodę nadaje **użytkownik**; nie generuj tokenu za niego. Przy błędzie InvalidHTTPResponse (AVG) — pośrednik `Srodowisko/mcp/freecad_stdio.py` |
 | uvx esphome | walidacja automatyki | warunki Windows: skill `automatyka-boneio` |
+| Git + Git LFS | kontrola wersji | duże pliki binarne śledzone w LFS; nie commituj sekretów (`secrets.yaml`, `.env`, klucze) |
 
 Nowe narzędzie: najpierw sprawdź, czy istniejące nie wystarczy; potem test na kopii danych w `Srodowisko/testy`; wersja i suma kontrolna do raportu. Nie wyłączaj antywirusa ani weryfikacji certyfikatów.
 
 ## 5. Zasady pracy
 1. Wymiar, parametr i przepis muszą mieć źródło. Brak źródła → napisz „założenie” albo „do potwierdzenia”.
-2. Nie zmieniaj decyzji inwestora po cichu. Obowiązują m.in.: bez sufitów podwieszanych; LED tylko w karniszach, zabudowach, cokołach, witrynie, pod półkami i w stopniach; TV bez wnęki; kominek narożny w wariancie v3.
-3. Obejrzyj każdy wynik wizualny. Skrypty nie widzą, że czegoś brakuje.
-4. Znaleziony typ błędu zamień w regułę (`wymagania.yaml`, `kontrola*.py`) i dopisz przypadek do `testy/test_kontroli.py`.
+2. Nie zmieniaj decyzji inwestora po cichu. Obowiązują m.in.: bez sufitów podwieszanych; LED tylko w karniszach, zabudowach, cokołach, witrynie, lustrach, panelach TV, wnęce kabiny, pod półkami, w szafach i w stopniach; TV bez wnęki; kominek narożny w wariancie v3; lokalna autonomia Smart Home L0/L1 bez Home Assistant; rezerwy modułów ≥ 30%; zakaz kucia ścian nośnych i przegrody REI 60 pod rozdzielnice.
+3. Obejrzyj każdy wynik wizualny (render i arkusz PDF). Skrypty nie widzą, że czegoś brakuje.
+4. Znaleziony typ błędu zamień w regułę kontrolną (`obliczenia_pt2.py` / `wymagania.yaml`) i dopisz test.
 5. Dane osobowe i pliki projektu nie trafiają do usług zewnętrznych bez zgody inwestora. Haseł i kluczy nie zapisuj w projekcie.
 6. Projektant i sprawdzający z uprawnieniami podpisują dokumentację sami; pola podpisów zostają puste.
-7. Ergonomię sprawdzaj scenariuszami z ludźmi (`bagnowka/scenariusze.py`). Zablokowana droga w codziennej sytuacji albo konieczność przestawiania mebli to **błąd**, nie uwaga. Zero kolizji geometrycznych nie oznacza dobrego projektu.
+7. Ergonomię sprawdzaj scenariuszami z ludźmi. Zablokowana droga w codziennej sytuacji albo konieczność przestawiania mebli to **błąd**, nie uwaga. Zero kolizji geometrycznych nie oznacza dobrego projektu.
 
 ## 6. Kiedy praca jest skończona
-- `buduj.py` — wszystkie kroki OK; `.claude/skills/kontrola-jakosci/scripts/komplet.py` — bez braków.
-- Arkusze i rendery obejrzane; rejestr zmian uzupełniony; decyzje dla inwestora wypisane z rekomendacją.
+- `scal_dom.py --model` i wybrane kroki branżowe — wszystkie OK, bez kolizji i błędów QA.
+- Arkusze PDF i rendery obejrzane wizualnie; `STATUS.md` pokoju i rejestr zmian zaktualizowane; decyzje dla inwestora wypisane z rekomendacją.
+- Zmiany zapisane czystym commitem w Gicie.
 - Raport mówi wprost, czego nie zrobiono i czego nie sprawdzono.

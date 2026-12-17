@@ -1,0 +1,324 @@
+ogrzewanie:
+  CO01.01:
+    rozdz: CO01
+    pom: '1.10'
+    typ: podlogowe
+    rozstaw: 150
+    pow_m2: 10.62
+    dl_m: 90.5
+    q_w: 295
+    chlodz: true
+    ts: TS09
+    listwa: LS01.Z2
+    strefa_rect:
+    - 6500
+    - -13100
+    - 9000
+    - -11000
+    uwagi: 'Z-10: bez pętli pod ZS'
+  CO01.02:
+    rozdz: CO01
+    pom: '1.10'
+    typ: podlogowe
+    rozstaw: 150
+    pow_m2: 10.62
+    dl_m: 85.4
+    q_w: 295
+    chlodz: true
+    ts: TS09
+    listwa: LS01.Z2
+    strefa_rect:
+    - 9000
+    - -12500
+    - 11450
+    - -8700
+    uwagi: Strefa komunikacji i jadalni
+  CO01.03:
+    rozdz: CO01
+    pom: '1.11'
+    typ: podlogowe
+    rozstaw: 150
+    pow_m2: 10.12
+    dl_m: 74.6
+    q_w: 464
+    chlodz: true
+    ts: TS10
+    listwa: LS01.Z3
+    strefa_rect:
+    - 3300
+    - -13100
+    - 6400
+    - -9650
+    uwagi: 'Z-10: bez pętli pod KA/KB/KC'
+  CO01.04:
+    rozdz: CO01
+    pom: '1.15'
+    typ: podlogowe
+    rozstaw: 200
+    pow_m2: 15.19
+    dl_m: 84.8
+    q_w: 653
+    chlodz: false
+    ts: TS17
+    listwa: LS01.Z4
+    strefa_rect:
+    - 300
+    - -6400
+    - 2600
+    - -250
+    uwagi: 'Garaż 8–12 °C (PT-07: TS17)'
+  CO01.05:
+    rozdz: CO01
+    pom: '1.15'
+    typ: podlogowe
+    rozstaw: 200
+    pow_m2: 15.19
+    dl_m: 79.6
+    q_w: 653
+    chlodz: false
+    ts: TS17
+    listwa: LS01.Z4
+    strefa_rect:
+    - 2650
+    - -6400
+    - 5050
+    - -250
+    uwagi: Garaż 8–12 °C
+  CO01.06:
+    rozdz: CO01
+    pom: '1.15'
+    typ: podlogowe
+    rozstaw: 200
+    pow_m2: 15.19
+    dl_m: 79.2
+    q_w: 653
+    chlodz: false
+    ts: TS17
+    listwa: LS01.Z4
+    strefa_rect:
+    - 5100
+    - -5950
+    - 7450
+    - -250
+    uwagi: Garaż 8–12 °C
+  CO02.01:
+    rozdz: CO02
+    pom: 1.01/1.12
+    typ: podlogowe
+    rozstaw: 200
+    pow_m2: 11.94
+    dl_m: 66.5
+    q_w: 341
+    chlodz: true
+    ts: TS01
+    listwa: LS02.Z5
+    strefa_rect:
+    - 7250
+    - -8250
+    - 11400
+    - -5000
+    uwagi: Bez pętli pod E10–E12
+  CO02.02:
+    rozdz: CO02
+    pom: '1.03'
+    typ: podlogowe
+    rozstaw: 150
+    pow_m2: 4.32
+    dl_m: 30.8
+    q_w: 137
+    chlodz: false
+    ts: TS03
+    listwa: LS02.Z6
+    strefa_rect:
+    - 12320
+    - -7950
+    - 13450
+    - -5000
+    uwagi: CO02 w przedściance SW11 (PT-01)
+  CO02.03:
+    rozdz: CO02
+    pom: '1.04'
+    typ: podlogowe
+    rozstaw: 100
+    pow_m2: 5.81
+    dl_m: 65.2
+    q_w: 279
+    chlodz: true
+    ts: TS04
+    listwa: LS02.Z1
+    strefa_rect:
+    - 14550
+    - -5600
+    - 17550
+    - -3880
+    uwagi: Gabinet pętla N
+  CO02.04:
+    rozdz: CO02
+    pom: '1.04'
+    typ: podlogowe
+    rozstaw: 100
+    pow_m2: 5.81
+    dl_m: 61.2
+    q_w: 279
+    chlodz: true
+    ts: TS04
+    listwa: LS02.Z1
+    strefa_rect:
+    - 14550
+    - -7300
+    - 17550
+    - -5650
+    uwagi: Gabinet pętla S
+  CO02.05:
+    rozdz: CO02
+    pom: '1.05'
+    typ: podlogowe
+    rozstaw: 100
+    pow_m2: 4.98
+    dl_m: 58.8
+    q_w: 256
+    chlodz: false
+    ts: TS05
+    listwa: LS02.Z2
+    strefa_rect:
+    - 15700
+    - -10900
+    - 17550
+    - -8250
+    uwagi: Łazienka — podłoga + strefa prysznica
+  CO02.06:
+    rozdz: CO02
+    pom: '1.05'
+    typ: scienne
+    rozstaw: 100
+    pow_m2: 3.79
+    dl_m: 46.9
+    q_w: 229
+    chlodz: false
+    ts: TS05
+    listwa: LS02.Z2
+    strefa_rect:
+    - 15615
+    - -10400
+    - 15690
+    - -8400
+    uwagi: Ściana zach. SW13/SW15 (h +300..+1900) — ZAKAZ WIERCENIA!
+  CO02.07:
+    rozdz: CO02
+    pom: '1.06'
+    typ: podlogowe
+    rozstaw: 200
+    pow_m2: 3.8
+    dl_m: 35.7
+    q_w: 140
+    chlodz: false
+    ts: TS06
+    listwa: LS02.Z3
+    strefa_rect:
+    - 15680
+    - -12700
+    - 17550
+    - -11780
+    uwagi: Pas wolny między G01 a G02
+  CO02.08:
+    rozdz: CO02
+    pom: '1.07'
+    typ: podlogowe
+    rozstaw: 150
+    pow_m2: 9.71
+    dl_m: 84.7
+    q_w: 289
+    chlodz: true
+    ts: TS06
+    listwa: LS02.Z3
+    strefa_rect:
+    - 14300
+    - -15300
+    - 17550
+    - -13550
+    uwagi: Sypialnia pętla N (bez B01)
+  CO02.09:
+    rozdz: CO02
+    pom: '1.07'
+    typ: podlogowe
+    rozstaw: 150
+    pow_m2: 9.71
+    dl_m: 74.7
+    q_w: 289
+    chlodz: true
+    ts: TS06
+    listwa: LS02.Z3
+    strefa_rect:
+    - 14100
+    - -17220
+    - 17550
+    - -15350
+    uwagi: Sypialnia pętla S
+  CO02.10:
+    rozdz: CO02
+    pom: '1.08'
+    typ: podlogowe
+    rozstaw: 100
+    pow_m2: 1.68
+    dl_m: 26.6
+    q_w: 87
+    chlodz: false
+    ts: TS07
+    listwa: LS02.Z4
+    strefa_rect:
+    - 12000
+    - -11200
+    - 13400
+    - -10100
+    uwagi: WC gościnne — podłoga
+  CO02.11:
+    rozdz: CO02
+    pom: '1.08'
+    typ: scienne
+    rozstaw: 100
+    pow_m2: 2.63
+    dl_m: 36.1
+    q_w: 159
+    chlodz: false
+    ts: TS07
+    listwa: LS02.Z4
+    strefa_rect:
+    - 13380
+    - -11550
+    - 13445
+    - -10100
+    uwagi: Ściana wsch. SW18 (h +300..+1800) — ZAKAZ WIERCENIA (poza strefą GN91)!
+  CO02.12:
+    rozdz: CO02
+    pom: '1.09'
+    typ: podlogowe
+    rozstaw: 150
+    pow_m2: 9.24
+    dl_m: 82.1
+    q_w: 358
+    chlodz: true
+    ts: TS08
+    listwa: LS02.Z7
+    strefa_rect:
+    - 9350
+    - -15250
+    - 13350
+    - -13250
+    uwagi: 'Salon N — P-152: C074 na LS02.Z7'
+  CO02.13:
+    rozdz: CO02
+    pom: '1.09'
+    typ: podlogowe
+    rozstaw: 150
+    pow_m2: 9.24
+    dl_m: 77.1
+    q_w: 358
+    chlodz: true
+    ts: TS08
+    listwa: LS02.Z7
+    strefa_rect:
+    - 9350
+    - -17220
+    - 13350
+    - -15300
+    uwagi: Salon S — pod deską P2 (R=0,11 ≤ 0,15)

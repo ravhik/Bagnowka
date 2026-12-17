@@ -1,0 +1,18 @@
+pomieszczenie: '1.02'
+nazwa: Komunikacja
+kondygnacja: Parter
+powierzchnia_m2: null
+status: SZKIC_PT02 (do przeglądu uwag)
+posadzka:
+  kod: P1
+  mat: gres
+  modul:
+  - 1200
+  - 600
+  fuga: 2
+  kierunek: ciągły z 1.01 i 1.10
+  start:
+  - 7950
+  - -13185
+  opis: Gres rektyfikowany 120×60 mat R10 — ciągłość fug z 1.01/1.10
+meble: {}

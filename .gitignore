@@ -11,6 +11,7 @@ Srodowisko/mcp/blender_mcp-*/
 .mypy_cache/
 
 # Pliki robocze, tymczasowe i backupy programów CAD/3D
+Srodowisko/_build/
 **/_robocze/
 **/.esphome/
 *.blend1

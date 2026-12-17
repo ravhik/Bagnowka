@@ -1,0 +1,102 @@
+pomieszczenie: '1.03'
+nazwa: Pralnia
+kondygnacja: Parter
+powierzchnia_m2: null
+status: SZKIC_PT02 (zsynchronizowana z PD09 WK-01)
+posadzka:
+  kod: P1
+  mat: gres
+  modul:
+  - 1200
+  - 600
+  fuga: 2
+  kierunek: N-S, spadek lokalny 1% do wpustu WP1
+  start:
+  - 11675
+  - -4915
+  opis: Gres rektyfikowany 120×60 mat R10 ze spadkiem do wpustu WP1
+meble:
+  R00:
+  - '1.03'
+  - obudowa_ks
+  - 11675
+  - -5120
+  - 345
+  - 205
+  - 2800
+  - E
+  - Obudowa GK pionu KS1 Ø110 z drzwiczkami rewizyjnymi zlicowanymi
+  - I
+  - na wymiar
+  R01:
+  - '1.03'
+  - pralka_susz
+  - 11678
+  - -5740
+  - 620
+  - 600
+  - 1750
+  - E
+  - Słupek Bosch Serie 8 pralka + łącznik wysuwny + suszarka bębnowa
+  - I
+  - AGD-PRALKA
+  R03:
+  - '1.03'
+  - szafa_gosp
+  - 11678
+  - -6440
+  - 600
+  - 700
+  - 2200
+  - E
+  - 'Szafa gospodarcza 70 cm (P-105 zamieniona z R02!): mop, odkurzacz GN5, deska, chemia'
+  - II
+  - na wymiar
+  R02:
+  - '1.03'
+  - zrzut_kosz
+  - 11678
+  - -7360
+  - 600
+  - 920
+  - 900
+  - E
+  - Stacja segregacji i kosze pod NOWĄ osią zrzutu WK-01 Ø300 (11920, -6760 wg PD09 P-105) + blat B1
+  - I
+  - na wymiar
+  R04:
+  - '1.03'
+  - zlew_gosp
+  - 12925
+  - -6150
+  - 600
+  - 1100
+  - 900
+  - W
+  - Szafka ze zlewem gospodarczym BLANCO ZG1 i blatem B1 (przed przedścianką SW11, 136 mm od O3)
+  - I
+  - SAN-ZLEW-PRAL
+  R05:
+  - '1.03'
+  - przedscianka_co
+  - 13525
+  - -8304
+  - 120
+  - 3380
+  - 2800
+  - W
+  - Przedścianka techniczna GK 120 mm na nośnej SW11 ze zlicowaną szafką CO02 (13 obw.) + LS02
+  - I
+  - HVAC-CO02
+  RPral:
+  - '1.03'
+  - szafa_el_zab
+  - 11720
+  - -8304
+  - 900
+  - 260
+  - 2300
+  - N
+  - Rozdzielnica RPral (Hager Univers 900×2000×250) zlicowana w zabudowie technicznej z wentylacją (SW10)
+  - I
+  - EL-SZAF-RPRAL

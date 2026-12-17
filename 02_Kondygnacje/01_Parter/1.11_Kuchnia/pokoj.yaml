@@ -1,0 +1,18 @@
+pomieszczenie: '1.11'
+nazwa: Kuchnia
+kondygnacja: Parter
+powierzchnia_m2: null
+status: ZAAKCEPTOWANE_P4_F (do weryfikacji szer. półwyspu wg 09.11)
+posadzka:
+  kod: P1
+  mat: gres
+  modul:
+  - 1200
+  - 600
+  fuga: 2
+  kierunek: E-W (ciągły z 1.10)
+  start:
+  - 7950
+  - -13185
+  opis: Gres rektyfikowany 120×60 mat R10 (P4 F)
+meble: {}

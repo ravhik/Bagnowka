@@ -12,7 +12,7 @@ from openpyxl.utils import get_column_letter
 from PIL import Image as PILImage
 
 ROOT = Path(r'C:\Projects\Bagnowka')
-O = ROOT / 'Parter PT02'
+O = ROOT / 'Srodowisko/_build/parter'
 O_PT01 = ROOT / 'Parter PT01' if (ROOT / 'Parter PT01').exists() else Path(r'C:\Projects\Bagnowka_Archiwum\Parter PT01')
 SRC = O / '18_Modele_i_Pliki_Zrodlowe_PT02'
 ZEST = SRC / 'Zestawienia'

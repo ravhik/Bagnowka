@@ -1,0 +1,132 @@
+pomieszczenie: '1.07'
+nazwa: Sypialnia rodziców
+kondygnacja: Parter
+powierzchnia_m2: null
+status: SZKIC_PT02 (Tapirobek 180×200 + TV 75″ bez wnęki)
+posadzka:
+  kod: P3
+  mat: panel
+  modul:
+  - 1380
+  - 190
+  fuga: 0
+  kierunek: N-S (prostopadle do okna O4-S)
+  start:
+  - 13655
+  - -17305
+  opis: Panele laminowane dąb AC5 10 mm, cicha mata podkładowa pod podłogówkę
+meble:
+  B01:
+  - '1.07'
+  - szafa_syp
+  - 13656
+  - -13460
+  - 600
+  - 3420
+  - 2780
+  - E
+  - Szafa kaszmirowa F4 w przejściu 3,42 mb (5 modułów, 121 cm przejścia, LED nocny SM5 w cokole)
+  - II
+  - na wymiar
+  B02:
+  - '1.07'
+  - lozko_180
+  - 15505
+  - -16220
+  - 2120
+  - 1960
+  - 1150
+  - W
+  - Łóżko Tapirobek 180×200 (Zoya 40266, wysoki zagłówek z poświatą LED z tyłu)
+  - I
+  - MEB-LOZKO-SYP
+  B03:
+  - '1.07'
+  - szafka_noc
+  - 17145
+  - -14220
+  - 480
+  - 440
+  - 520
+  - W
+  - Szafka nocna płn. dąb F2 z 2 szufladami (pod kinkietem SM2 i gniazdem GN10)
+  - II
+  - na wymiar
+  B04:
+  - '1.07'
+  - szafka_noc
+  - 17145
+  - -16700
+  - 480
+  - 440
+  - 520
+  - W
+  - Szafka nocna płd. dąb F2 z 2 szufladami (pod kinkietem SM3 i gniazdem GN11)
+  - II
+  - na wymiar
+  B05:
+  - '1.07'
+  - sciana_tv75
+  - 13656
+  - -16120
+  - 110
+  - 1700
+  - 2200
+  - E
+  - Płytka zabudowa TV Ś8 dąb F2 bez wnęki (h +780…+2200) + LED SM7 + TV Samsung 75″ (oś +1220)
+  - II
+  - RTV-TV75
+  B06:
+  - '1.07'
+  - roslina
+  - 13720
+  - -17000
+  - 480
+  - 480
+  - 1550
+  - E
+  - Fikus / oliwka w ceramicznej donicy w narożu przy oknie O4-S
+  - II
+  - proponowany
+  B07:
+  - '1.07'
+  - komoda_rtv
+  - 13656
+  - -16070
+  - 400
+  - 1600
+  - 750
+  - E
+  - Niska komoda F1/F2 160×40×75 pod TV 75″ (fronty na klik, przepust kablowy)
+  - II
+  - na wymiar
+  B08:
+  - '1.07'
+  - dywan
+  - 14600
+  - -16680
+  - 2400
+  - 2950
+  - 14
+  - W
+  - Dywan wełniany miękki 240×295 pod łóżkiem (wystaje po 50 cm na boki)
+  - II
+  - proponowany
+karnisze_extra:
+  K-O4S:
+    rect:
+    - 13860
+    - -17305
+    - 17420
+    - -17155
+    z:
+    - 2650
+    - 2800
+    pom: '1.07'
+    zaslona:
+      od: 13880
+      do: 17400
+      pakiet_l: 480
+      pakiet_p: 480
+    led: SM4
+    naped: N4

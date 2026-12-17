@@ -1,0 +1,155 @@
+wentylacja:
+  N-1.04:
+    xy:
+    - 15600
+    - -5810
+    xy_is:
+    - 15600
+    - -5600
+    q: 60
+    rury: 2
+    trasa_m: 16.5
+    uwaga: Oś między oprawami G1a/G1b (≥400 mm), z dala od biurka
+  N-1.07:
+    xy:
+    - 14860
+    - -15280
+    xy_is:
+    - 15600
+    - -15000
+    q: 60
+    rury: 2
+    trasa_m: 17.8
+    uwaga: Między SM1c i SM1d — strumień przed łóżkiem, nie na śpiących
+  N-1.09:
+    xy:
+    - 12300
+    - -15060
+    xy_is:
+    - 10200
+    - -15500
+    q: 90
+    rury: 3
+    trasa_m: 14.2
+    uwaga: Oś strefy TV między S2a i S2b (≥450 mm od opraw)
+  N-1.10:
+    xy:
+    - 7950
+    - -10070
+    xy_is:
+    - 8300
+    - -11300
+    q: 90
+    rury: 3
+    trasa_m: 9.4
+    uwaga: Między J4a i J4b w pasie komunikacji (nie nad stołem)
+  W-1.01:
+    xy:
+    - 10600
+    - -7400
+    xy_is:
+    - 10600
+    - -7400
+    q: 20
+    rury: 1
+    trasa_m: 11.2
+    uwaga: Wywiew ze strefy wejściowej
+  W-1.03:
+    xy:
+    - 13000
+    - -7600
+    xy_is:
+    - 13000
+    - -7600
+    q: 50
+    rury: 2
+    trasa_m: 13.5
+    uwaga: Wywiew pralni nad strefą wilgotną
+  W-1.05:
+    xy:
+    - 16300
+    - -9200
+    xy_is:
+    - 16300
+    - -9200
+    q: 60
+    rury: 2
+    trasa_m: 16.2
+    uwaga: Wywiew łazienki przed kabiną
+  W-1.06:
+    xy:
+    - 16600
+    - -12300
+    xy_is:
+    - 16600
+    - -12300
+    q: 20
+    rury: 1
+    trasa_m: 16.8
+    uwaga: Wywiew garderoby master
+  W-1.08:
+    xy:
+    - 12600
+    - -10700
+    xy_is:
+    - 12600
+    - -10700
+    q: 40
+    rury: 2
+    trasa_m: 12.1
+    uwaga: Wywiew WC gościnnego
+  W-1.11:
+    xy:
+    - 4200
+    - -10800
+    xy_is:
+    - 4200
+    - -10800
+    q: 110
+    rury: 4
+    trasa_m: 6.8
+    uwaga: Wywiew główny kuchni (3–4 kanały 51×132 dla v ≤ 2,3 m/s)
+  W-1.12:
+    xy:
+    - 8000
+    - -7300
+    xy_is:
+    - 8000
+    - -7300
+    q: 20
+    rury: 1
+    trasa_m: 9.8
+    uwaga: Wywiew śluzy garderobianej
+  W-1.13:
+    xy:
+    - 4400
+    - -7250
+    xy_is:
+    - 4500
+    - -7600
+    q: 20
+    rury: 1
+    trasa_m: 8.6
+    uwaga: 'Nad AirFryerem (propozycja Z-6: 50 m³/h → wymaga 2 kanałów!)'
+  W-1.14:
+    xy:
+    - 3000
+    - -8000
+    xy_is:
+    - 3000
+    - -8000
+    q: 30
+    rury: 1
+    trasa_m: 7.4
+    uwaga: Wywiew kotłowni / techniki
+  KN-1.11:
+    xy:
+    - 2635
+    - -12830
+    xy_is:
+    - 2635
+    - -12830
+    q: 400
+    rury: 1
+    trasa_m: 0.6
+    uwaga: Kompensacja okapu Ø160 w ścianie zach. h +2450 z przepustnicą PP-OK i blokadą kominka TK01 (Z-7)

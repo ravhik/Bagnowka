@@ -1,0 +1,18 @@
+pomieszczenie: '1.13'
+nazwa: Spiżarnia
+kondygnacja: Parter
+powierzchnia_m2: null
+status: ZAAKCEPTOWANE_P4_F (wymaga zgody IS na przesunięcie S1/D4)
+posadzka:
+  kod: P1
+  mat: gres
+  modul:
+  - 1200
+  - 600
+  fuga: 2
+  kierunek: ciągły z 1.11
+  start:
+  - 3735
+  - -8825
+  opis: Gres rektyfikowany 120×60 mat R10 (P4 F)
+meble: {}

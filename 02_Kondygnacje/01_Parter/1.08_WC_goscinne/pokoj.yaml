@@ -1,0 +1,54 @@
+pomieszczenie: '1.08'
+nazwa: WC gościnne
+kondygnacja: Parter
+powierzchnia_m2: null
+status: SZKIC_PT02 (ryflowane 3D + V&B + WC3)
+posadzka:
+  kod: P5
+  mat: plytka_laz
+  modul:
+  - 1200
+  - 600
+  fuga: 2
+  kierunek: N-S, płytki cięte symetrycznie w osi wejścia
+  start:
+  - 11675
+  - -10034
+  opis: Gres antypoślizgowy R10/B ciepły piaskowy 120×60
+meble:
+  W01:
+  - '1.08'
+  - stelaz_wc
+  - 11675
+  - -10900
+  - 220
+  - 720
+  - 2400
+  - E
+  - Stelaż Geberit Duofix Sigma (h 1200) + półka kamienna B1 + zlicowana szafka dębowa (h 1200–2400)
+  - I
+  - SAN-STELAZ-WC
+  W02:
+  - '1.08'
+  - wc
+  - 11895
+  - -10725
+  - 560
+  - 370
+  - 410
+  - E
+  - Miska WC Villeroy & Boch Subway 2.0 (bez bidetty wg 09.11.2026)
+  - I
+  - SAN-MISKA-WC
+  W03:
+  - '1.08'
+  - umyw_wc
+  - 12580
+  - -11644
+  - 860
+  - 440
+  - 850
+  - N
+  - Szafka podwieszana 86 dąb (LED WC2) + blat B1 + umywalka V&B 51×35 + lustro LED WC3 na ryflowanych płytkach Ś4
+  - I
+  - SAN-UMYW-WC

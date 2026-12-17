@@ -1,0 +1,78 @@
+pomieszczenie: '1.05'
+nazwa: Łazienka rodziców
+kondygnacja: Parter
+powierzchnia_m2: null
+status: SZKIC_PT02 (Corian 180 + kabina 100×100)
+posadzka:
+  kod: P5
+  mat: plytka_laz
+  modul:
+  - 1200
+  - 600
+  fuga: 2
+  kierunek: E-W, spadek 1,5% w strefie kabiny do odpływu liniowego
+  start:
+  - 15615
+  - -7624
+  opis: Gres antypoślizgowy R10/B ciepły piaskowy 120×60
+meble:
+  L01:
+  - '1.05'
+  - umyw_podw
+  - 15720
+  - -8204
+  - 1800
+  - 578
+  - 850
+  - S
+  - Szafka dębowa 180 (2×2 szufl., LED Ł3) + Corian 2 umywalki + szafka lustrzana 2×90 (LED Ł2, GN89) na płytce ryflowanej
+  - II
+  - SAN-UMYW-CORIAN180
+  L02:
+  - '1.05'
+  - kabina
+  - 16624
+  - -10982
+  - 1000
+  - 1000
+  - 2000
+  - W
+  - Kabina Radaway Essenza New KDJ 100×100 (drzwi uchylne), odpływ Viega, Raindance 300 + wnęka LED
+  - II
+  - SAN-KABINA-100
+  L03:
+  - '1.05'
+  - stelaz_laz
+  - 17404
+  - -9900
+  - 220
+  - 720
+  - 2400
+  - W
+  - Zabudowa stelaża Geberit Duofix Sigma (h 1200) + lekka szafka dębowa nadstelażowa (h 1200–2400)
+  - I
+  - SAN-STELAZ-WC
+  L04:
+  - '1.05'
+  - wc
+  - 16844
+  - -9720
+  - 560
+  - 370
+  - 410
+  - W
+  - Miska WC Villeroy & Boch Subway 2.0 + bidetta Hansgrohe BD1 (h 650)
+  - II
+  - SAN-MISKA-WC
+  L05:
+  - '1.05'
+  - wieszaki
+  - 15616
+  - -10820
+  - 90
+  - 840
+  - 1700
+  - E
+  - Strefa wieszaków poza pętlą ścienną CO02.06 (wg mapy bezpiecznego wiercenia)
+  - II
+  - proponowany

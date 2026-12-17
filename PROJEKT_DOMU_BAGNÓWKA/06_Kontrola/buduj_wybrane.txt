@@ -1,4 +1,0 @@
-﻿OK    obwody                2 s  moc zainstalowana wg faz: {'L1': 9.7, 'L2': 5.8, 'L3': 8.55, 'L1-L3': 7.4}
-OK    warunki techniczne    2 s  OK    posadzka niepalna przed szybą płd. kominka                             587 mm                       ≥ 500 mm                     WT26 § 277 (WT02 § 265: 0,3 m)
-OK    układ kuchni         20 s  OK    zmywarka przy zlewie (oś–oś)        0.70 m    ≤ 1,2 m
-OK    okablowanie           3 s  porty PoE: moc 44 W (zapas 25 % → 56 W na przełączniku SW-A tylko dla strefy)

@@ -1,0 +1,170 @@
+rewizja: PT02
+data: '2026-12-17'
+faza: PT02 — projekt wnętrz i koordynacji branżowej (do uzgodnień, nie do realizacji)
+projekt: Dom jednorodzinny Bagnówka, dz. nr 21/27, obręb 0015, Białystok
+inwestor: Emilia i Rafał Dutkiewicz
+status_prawny: WT 2026 (Dz.U. 2026 poz. 1579) — do potwierdzenia data wniosku PB względem WT 2002
+kierunek_wybrany: K1
+kierunki_stylistyczne:
+  K1:
+    nazwa: 'Kierunek I (REKOMENDOWANY): Ciepły Minimalizm Japandi z akcentem Modern Classic'
+    status: REKOMENDOWANY I ROZWINIĘTY W PT02
+    charakter: Spokojna architektura wnętrz oparta na rytmie naturalnego dębu Turner Oak, supermatowego kaszmiru (F4), ciepłych
+      tynków NCS S 1502-Y50R, kamienia Noble Ivory White i spieku trawertynowego. Brak przypadkowych lameli — zamiast nich
+      precyzyjne podziały pionowe, subtelne frezy poziome +900 mm, tkaniny bouclé i naturalny len Wave.
+    materialy: P1 gres 120×60 ciepły beż (fuga 2 mm); P2 deska dąb 14 mm (1.09); P3 panele dąb AC5 (1.04/1.06/1.07); P5 gres
+      R10/B (1.05/1.08); F4 kaszmir supermat; F2 dąb pionowe usłojenie; B1 Technistone Noble Ivory White; Ś9 spiek trawertyn;
+      armatura stal szczotkowana / czarny chrom; osprzęt Simon 55 Line kaszmir/piaskowy.
+    oswietlenie: 'Warstwowe: wpuszczane dark-light AQForm 2700–3000K CRI≥95, dim-to-warm w salonie i sypialni, mleczne kinkiety
+      szklane, płaska lniana oprawa Ø60 nad stołem, smukła tuba 24V nad półwyspem, dyskretny LED wyłącznie w karniszach, cokołach,
+      lustrach, panelach TV i stopniach.'
+    koszt_zlozonosc: Średni–wyższy (optymalny stosunek trwałości do budżetu Etap I ≤ 500 tys. zł); wysoka ponadczasowość i
+      spójność z zaakceptowanym P4 F oraz Poddaszem PD09.
+    uzasadnienie: W 100% kontynuuje przyjętą przez inwestora estetykę P4 F (kaszmir + dąb + waterfall B1 + trawertyn Ś9) i
+      Poddasza PD09, zachowuje istniejące łóżko Tapirobek Zoya 40266 i stolarkę Woodec Turner Oak, a jednocześnie podnosi
+      elegancję przez dopracowane detale stolarskie i proporcje.
+  K2:
+    nazwa: 'Kierunek II (Alternatywa): Soft Modern Classic'
+    status: WARIANT KONCEPCYJNY
+    charakter: Więcej symetrii, cienkie ramki sztukateryjne na ścianach salonu i sypialni, płycinowe (delikatna ramka 18 mm)
+      fronty w wiatrołapie i sypialni, cieplejszy odcień mosiądzu szczotkowanego obok czarnego chromu, marmurkowe żyłkowanie
+      kamienia.
+    materialy: Deska jodełka francuska w salonie i sypialni, gres Calacatta Warm w łazienkach, fronty lakierowane frezowane
+      (cienka ramka), tkaniny welurowe i żakardowe, akcenty szczotkowanego mosiądzu.
+    oswietlenie: Większy udział dekoracyjnych kinkietów z opalowego szkła i abażurów, lampy wiszące z detalami mosiężnymi.
+    koszt_zlozonosc: Wyższy o ok. 15–22% (jodełka, fronty frezowane, sztukateria, droższa armatura PVD); większa pracochłonność
+      przy zachowaniu spójności z prostymi frontami P4 F.
+    uzasadnienie: Bardzo elegancki, ale wprowadza formalny kontrast z gładkimi, minimalistycznymi frontami już zaakceptowanej
+      kuchni P4 F.
+  K3:
+    nazwa: 'Kierunek III (Alternatywa): Naturalny Nordycki Modern'
+    status: WARIANT KONCEPCYJNY
+    charakter: Jaśniejsze, bardziej surowe i ekonomiczne wnętrza z przewagą złamanej bieli F1, jasnego dębu skandynawskiego,
+      szarych akcentów grafitowych (RAL 7016) i technicznego oświetlenia natynkowego.
+    materialy: Większy udział białego laminatu i płyty fornirowanej, gres chłodny szaro-beżowy 60×60, czarne matowe dodatki
+      stalowe, proste blaty kompaktowe HPL zamiast kamienia w części pomieszczeń.
+    oswietlenie: Techniczne oprawy natynkowe czarne/białe, mniej ściemniania dim-to-warm, prostszy podział scen.
+    koszt_zlozonosc: Niższy o ok. 10–15% (prostsze materiały i oprawy), najszybszy w realizacji, ale chłodniejszy i mniej
+      przytulny w dużym domu rodzinnym.
+    uzasadnienie: Racjonalny kosztowo, ale zbyt techniczny i chłodny wobec preferencji inwestorów (ciepłe tkaniny, drewno,
+      przytulny salon z kominkiem).
+paleta:
+  tynk: ECE5DC
+  tynk_sufit: F4F1EC
+  biel: F3EFE9
+  kaszmir: BEB1A0
+  greige: B4A899
+  len: EAE4DB
+  dab: C39C6E
+  dab_ciemny: 8F6944
+  kamien: EEE8DD
+  trawertyn: D6C6B0
+  gres: DAD0C2
+  gres_tech: C8C5BF
+  plytka_laz: E2D9CB
+  plytka_ryf: F3F0EA
+  parkiet: C19767
+  panel: BC9A72
+  cokol: 746A5E
+  tkanina: C4B8A8
+  tkanina_jasna: E7E1D6
+  boucle: DDD6CA
+  akcent_syp: 98A196
+  akcent_gab: 7B8978
+  akcent_sal: 9A8268
+  antracyt: 282A2E
+  grafit: 43474D
+  chrom_cz: 4A4845
+  stal: BDBEB9
+  mosiadz: B99968
+  miedz: B67346
+  osprzet: D5CEC4
+  osprzet_dab: B69874
+  szklo: D8ECEC
+  szklo_mleczne: E9EEEF
+  szyba: C5DAE0
+  lustro: E4E7E8
+  ekran: 0B0C0E
+  swiatlo: FFE1B2
+  ogien: FF8830
+  mech: '456334'
+  glina: B68A6A
+  auto_lakier: 3D4956
+  auto_lakier2: 5A5D62
+  guma: 1A1B1D
+  pex_czerw: B83A2D
+  pex_nieb: 2B6198
+  szafa_ral7035: D4D8D5
+  szafa_biala: EFECE7
+zasady_stale:
+- Brak sufitów podwieszanych na parterze (h = 2800 mm, strop monolityczny).
+- 'Taśmy LED wyłącznie w zatwierdzonych strefach: karnisze, zabudowy, cokoły, witryna, lustra, panele TV, wnęka kabiny, stopnie,
+  szafy garderób.'
+- Telewizory (1.09 i 1.07) bez wnęk, na płytkim panelu dębowym z LED.
+- Kominek narożny w wariancie v3; granica posadzki P1/P2 na y = -13200.
+- Osprzęt podtynkowy Simon 55 Line (7,5 mm); lokalna autonomia Smart Home L0/L1 bez Home Assistant; rezerwy modułów >= 30%.
+- Zakaz kucia ścian nośnych i przegrody ppoż. REI 60 (SW01a) pod rozdzielnice.
+zmiany_pt01_pt02:
+- id: ZP-01
+  obszar: 1.14 / 1.10 Rozdzielnica R-AUT
+  bylo: Błędny opis w albumie PT01 lokował R-AUT pod schodami w 1.10 i mylił ją z RG-A w 1.14.
+  jest: 'Przywrócona pełna zgodność z rev2 i budynek.yaml: R-AUT (1100×1450×250) w 1.14 (SZ9), RG-E/RG-A w 1.15 (SW01a), w
+    1.10 wyłącznie kanał ZS-0 z LZ-J (300×200×100).'
+  wplyw: WE, AW, stolarz ZS
+- id: ZP-02
+  obszar: 1.03 Pralnia — zrzut WK-01, CO02, RPral
+  bylo: Stara oś WK-01 (y=-5850) niezgodna z Poddaszem PD09 (P-105); CO02 i RPral jako wystające surowe bryły.
+  jest: Zsynchronizowano oś WK-01 z PD09 (11920, -6760), zamieniono R02/R03; zaprojektowano przedściankę techniczną GK 120
+    mm na SW11 (zlicowane drzwiczki CO02) oraz licowaną obudowę RPral na SW10 z przekrojem montażowym.
+  wplyw: WK, IS, WE, AW
+- id: ZP-03
+  obszar: 1.09 Salon — ergonomia fotela P0
+  bylo: Przejście przy fotelu S-FOTEL = 34,2 cm (błąd ergonomiczny zbagatelizowany jako uwaga w PT01).
+  jest: Kompaktowy fotel obrotowy 72×74 (Noti Clapp) w osi (11820, -13760) + owalny stolik 115×65 → wszystkie przejścia w
+    salonie ≥ 72 cm (0 błędów, 0 uwag ruchu!).
+  wplyw: AW, ergonomia
+- id: ZP-04
+  obszar: 1.05 ↔ 1.06 Ściana SW14
+  bylo: Sprzeczny opis w albumie PT01 („otwarte przejście bez drzwi” vs pełna ściana SW14 w 3D/CAD).
+  jest: Jednoznaczna pełna ściana działowa SW14 (zgodna z PB, kabiną 100×100 i 4,0 mb szaf G01+G02) + jawny punkt potwierdzenia
+    Q-K5 dla inwestora.
+  wplyw: AW, IS
+- id: ZP-05
+  obszar: 1.04 Gabinet — wymiar biurka
+  bylo: Rozbieżność między E2 (160×80) a PT01 (160×70).
+  jest: Ujednolicony wymiar 160×80 cm w modelu, CAD i zestawieniach (sprawdzony tryb pracy i rozłożonej sofy 200×195).
+  wplyw: AW, WE
+- id: ZP-06
+  obszar: 1.13 Spiżarnia — czujnik CZ4
+  bylo: Kolizja CZ4 na y=-8440 ze spodem belki Poz-0.5 (+2600).
+  jest: Przesunięcie CZ4 na y=-7850 (czysty sufit +2800 mm, pełne pole detekcji wejścia i blatu).
+  wplyw: WE, SH
+- id: ZP-07
+  obszar: Osprzęt 3D i rozdzielnice w modelu
+  bylo: Wystające kostki 36–110 mm (brak obrotu do normalnej ściany), generyczne pudełka zamiast mebli i urządzeń.
+  jest: Płaskie ramki podtynkowe Simon 55 Line (7,5 mm) w licu tynku/okładziny, realne wieloczęściowe modele mebli/armatury/opraw/aut
+    + otwarte widoki wnętrz rozdzielnic (szyny DIN, BoneIO, MCB/RCD) i szafek CO.
+  wplyw: Wizualizacje, BIM, WE, IS
+- id: ZP-08
+  obszar: Smart Home — rezerwy <30% i bilans faz
+  bylo: R-AUT/PWM1 (12,5%), R-AUT/DIM1 (0%), RPral/PWM2 (12,5%), brak walidacji ESPHome; faza L3 do 42,9 A.
+  jest: Zbalansowanie kanałów PWM1/PWM2 (37,5% rezerwy bez dodatkowego sprzętu!) + opcja DIM4, przejście na BoneIO 32x10A
+    (P-19), pełna macierz identyfikowalności, realna walidacja `esphome config 2026.11.3` oraz plan relokacji faz (L3 < 32
+    A).
+  wplyw: WE, SH
+- id: ZP-09
+  obszar: Dokumentacja CAD i obliczenia branżowe
+  bylo: 13 arkuszy (0 wymiarów na 12 z 13 arkuszy, brak tras rur/pętli/kanałów, brak rozwinięć ścian i przekrojów, brak obliczeń).
+  jest: Rozszerzony pakiet CAD (rzuty 1:50 z trasami WOD-KAN, 19 pętli CO i kanałów 51×132, zwymiarowane strefy 1:25, rozwinięcia
+    ścian 1:20, przekroje montażowe 1:10/1:5, schematy jednokreskowe) + obliczenia hydrauliczne, wentylacyjne, elektryczne
+    i oświetleniowe (18 kompletnych tomów 00–18).
+  wplyw: Wszystkie branże
+- id: ZP-10
+  obszar: 1.01 Wiatrołap i 1.12 Garderoba — RZUT_WERSJA 3 + 09.11.2026
+  bylo: Działówki SW07/SW08 z drzwiami rozwieranymi D-1.12; szafy U wewnątrz 1.12; dwa małe wiszące lustra 36×170 na +30 cm
+    nad podłogą.
+  jest: 'Układ wg RZUT_WERSJA 3: usunięto działówkę SW07 i wsch. odcinek SW08, zastępując ją blokiem zabudowy z wysokimi szafami,
+    podwójną szafką na buty od północy, tapicerowanym siedziskiem z wieszakami w środku i drzwiami przesuwnymi garderoby 1.12;
+    na ścianie od pralni (bez zmian muru) okładzina dąb 0–280 cm z 2 pionowymi lustrami od podłogi do sufitu (92 cm + 38 cm)
+    w świetle LED K2, płytką konsolą 90×28×16 przy Dz1 i małą pufą Ø44 cm; drzwi 90×205 do komunikacji 1.02.'
+  wplyw: AW, stolarz, WE (K2)

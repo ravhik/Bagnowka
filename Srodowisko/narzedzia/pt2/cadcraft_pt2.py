@@ -6,7 +6,7 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 CADCRAFT = r'C:\Program Files\ArtCraft\CADCraft\cadcraft-cli.exe'
-O = Path(r'C:\Projects\Bagnowka\Parter PT02')
+O = Path(r'C:\Projects\Bagnowka\Srodowisko\_build\parter')
 SRC = O / '18_Modele_i_Pliki_Zrodlowe_PT02'
 DXF_WORK = O / '_robocze' / 'dxf'
 DXF_OUT = SRC / 'DXF'

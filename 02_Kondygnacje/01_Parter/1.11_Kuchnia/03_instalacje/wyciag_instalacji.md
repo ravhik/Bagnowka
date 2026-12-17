@@ -1,0 +1,55 @@
+# Wyciąg instalacji — 1.11 Kuchnia
+
+> Wygenerowano automatycznie przez `scal_dom.py` z centralnej bazy domu (`01_Baza_Domu/instalacje/`). **Nie edytuj tego pliku ręcznie.**
+
+## 1. Elektryka, oświetlenie i Smart Home (31 punktów)
+| ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
+|---|---|---|---|---|---|---|
+| `AU01` | T | 3910, -10270, 2800 | SUFIT | AUDIO-1.14 | — / wzmacniacz strefowy AUDIO-1.14 | Głośnik, strefa 1, lewy |
+| `AU02` | T | 3910, -11670, 2800 | SUFIT | AUDIO-1.14 | — / wzmacniacz strefowy AUDIO-1.14 | Głośnik, strefa 1, prawy |
+| `DET04` | T | 4950, -10070, 2800 | SUFIT | SATEL | — (SATEL) / Z31 | Czujka ciepła (A2R) w kuchni, ≥ 1,5 m od płyty, sufit |
+| `GN18` | G | 4230, -8975, 2400 | S | R-AUT | RA-Q07 / — | Lodówka — gniazdo w nadstawce nad lodówką (dostęp bez odsuwania) |
+| `GN19` | G | 2635, -9800, 720 | E | R-AUT | RA-Q23 / — | Zmywarka — gniazdo w szafce narożnej obok, nad filtrem RO (dostęp po otwarciu frontu KA-6) |
+| `GN20` | G | 2635, -11280, 500 | E | R-AUT | RA-Q25 / — | Pod zlewem, bok szafki: rezerwa — napęd otwierania frontu z segregacją; osprzęt IP44 |
+| `GN21` | G | 6180, -8975, 500 | S | R-AUT | RA-Q22 / — | Piekarnik — gniazdo za szufladą pod piekarnikiem, w osi słupka |
+| `GN22` | G | 2635, -12270, 2200 | E | R-AUT | RA-Q25 / K-OK (cewka 24 V przez TK01 NC); stan → IO1.DI12 | Okap — gniazdo w kominie okapu, w osi płyty |
+| `GN23` | G | 2655, -12890, 1100 | E | R-AUT | RA-Q09 / — | Blat przy płycie: 2 × 2P+Z, 30 cm od krawędzi płyty |
+| `GN24` | G | 3620, -8995, 1100 | S | R-AUT | RA-Q24 / — | Kącik kawowy: 4 × 2P+Z (ekspres, młynek, spieniacz, rezerwa) obok urządzeń |
+| `GN25` | G | 5177, -11985, 750 | N | R-AUT | RA-Q29 / — | Półwysep od strony hokerów: 2 × 2P+Z + USB-C na panelu tylnym pod nawisem |
+| `GN80` | G | 2655, -9850, 1100 | E | R-AUT | RA-Q09 / — | Blat między oknem a kącikiem: 2 × 2P+Z (czajnik) |
+| `GN81` | G | 4790, -13185, 1100 | N | R-AUT | RA-Q29 / — | Koniec półwyspu na ścianie płd.: 2 × 2P+Z nad blatem (małe AGD) |
+| `KL26` | K | 3200, -13185, 1100 | N | R-AUT | — (SELV 24 V z PS24) / k1→IO1.DI05; k2→IO1.DI06; k2→PWM1.IN6 (styki równolegle z KL25.k1 i k4) | Włącznik 2-klaw. przy drzwiach tarasowych O7 (strona klamki): k1 robocze Ku1, k2 wyłącz kuchnię |
+| `KN-1.11` | H | 2635, -12830, 2450 | E | R-AUT | RA-Q25 / przekaźnik prądowy PP-OK (próg 0,15 A na C095) → siłownik; stan → IO1.DI13 | Nawiew kompensacyjny okapu Ø160 z przepustnicą, otwierany razem z okapem |
+| `KT10` | T | 2430, -10970, 2240 | E | SATEL | — (SATEL) / Z10 | O1 jest oknem stałym — kontaktron zbędny; w puszce akustyczna czujka zbicia szkła na tym samym przewodzie (P-32) |
+| `KT11` | T | 3800, -13400, 2280 | N | SATEL | — (SATEL) / Z11 | Kontaktron, okno kuchni południowe |
+| `Ku1a` | L | 3000, -12870, 2800 | SUFIT | R-AUT | RA-Q02 / IO1.DO01 (Ku1) | Linia blatu; oś szafki 60 przy płycie od płd.; nad płytą (−11,97…−12,57) tylko światło okapu |
+| `Ku1b` | L | 3000, -11670, 2800 | SUFIT | R-AUT | RA-Q02 / IO1.DO01 (Ku1) | Linia blatu; oś szafki 60 między zlewem a płytą — główny blat roboczy |
+| `Ku1c` | L | 3000, -10970, 2800 | SUFIT | R-AUT | RA-Q02 / IO1.DO01 (Ku1) | Linia blatu; oś zlewu 80 = oś okna O1 |
+| `Ku1d` | L | 3000, -10270, 2800 | SUFIT | R-AUT | RA-Q02 / IO1.DO01 (Ku1) | Linia blatu; oś modułu zmywarki (−9,97…−10,57) |
+| `Ku1e` | L | 3000, -9600, 2800 | SUFIT | R-AUT | RA-Q02 / IO1.DO01 (Ku1) | Linia blatu x 3,00, rytm ok. 0,70 m; 12,5 cm przed licem szafki kącika kawowego (w E5 wypadała nad szafką) |
+| `Ku2` | L | 5058, -11985, 1710 | N | R-AUT | RA-Q03 / PWM1.CH6 (Ku2) | Smukła lampa 140 cm w osi i w środku blatu; spód 80 cm nad blatem; 24 V — ściemnianie w R-AUT/PWM1 |
+| `Ku3` | L | 3261, -9640, 60 | S | R-AUT | RA-Q03 / PWM1.CH4-5 (A) | LED w cokole ciągu zach. i półwyspu od strony przejścia — światło nocne, podświetlona posadzka przejścia |
+| `Ku4a` | L | 4200, -10070, 2800 | SUFIT | R-AUT | RA-Q01 / IO1.DO13 (Ku4) | Oś komunikacji y −10,07, rytm 1,50 m; 0,46 m przed frontami piekarnika i lodówki; w jednej linii z wywiewem 1.11 (x 4,20) |
+| `Ku4b` | L | 5700, -10070, 2800 | SUFIT | R-AUT | RA-Q01 / IO1.DO13 (Ku4) | Oś komunikacji, rytm 1,50 m — przy wejściu z płn. i końcu półwyspu |
+| `Ku6` | L | 2830, -9346, 1552 | E | R-AUT | RA-Q03 / PWM1.CH7 (A) | LED w spodzie szafek nad kącikiem kawowym, profil wpuszczany przy froncie, 91 cm, klosz opalowy |
+| `TP05` | H | 4010, -11170, 0 | E | TS10 | — / → TS10 wejście FS | Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny |
+| `TS10` | H | 4414, -13185, 1500 | N | LS01 | — (24 V z LS) / → LS01 strefa Z3 (sterujący) | Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS01.Z3 (1.11) |
+| `W4` | G | 2635, -12270, 600 | E | R-AUT | RA-Q21 / — | Płyta indukcyjna 3F — puszka w osi płyty za szufladą |
+| `ZA05` | T | 2960, -11200, 0 | E | SATEL | — (SATEL) / Z38 | Czujnik zalania, pod zlewem; sygnał do odcięcia wody |
+
+## 2. Instalacje sanitarne WOD-KAN (2 przyborów)
+| ID | Przybór | DN [mm] | ZW / CW / Cyrk. | h [mm] | Pion | Źródło |
+|---|---|---|---|---|---|---|
+| `Z1` | Zlewozmywak BLANCO ETAGON 700-U + filtr Morion | DN50 | TAK / TAK / TAK | 500 | Kolektor K1 | P4 F / E5 |
+| `ZM1` | Zmywarka Bosch 60 (przyłącze w szafce zlewowej) | DN50 | TAK / — / — | 500 | Z1 | P4 F / E5 |
+
+## 3. Ogrzewanie podłogowe / ścienne i chłodzenie (1 pętli)
+| Pętla | Rozdzielacz | Typ | Rozstaw | Dł. [m] | Moc [W] | Chłodzenie pasywne | Termostat |
+|---|---|---|---|---|---|---|---|
+| `CO01.03` | CO01 | podlogowe | 150 mm | 74.6 m | 464 W | TAK | TS10 (LS01.Z3) |
+
+## 4. Wentylacja / Rekuperacja (2 punktów)
+| ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |
+|---|---|---|---|---|---|
+| `KN-1.11` | Kompensacja okapu | 400 | 1 szt. | 2635, -12830 | Kompensacja okapu Ø160 w ścianie zach. h +2450 z przepustnicą PP-OK i blokadą kominka TK01 (Z-7) |
+| `W-1.11` | Wywiew | 110 | 4 szt. | 4200, -10800 | Wywiew główny kuchni (3–4 kanały 51×132 dla v ≤ 2,3 m/s) |

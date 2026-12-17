@@ -1,0 +1,177 @@
+smarthome_pt02:
+- szafa: RG-A
+  modul: RG/IO1
+  typ: boneIO ESP 32x10A (P-19)
+  zajetosc: DI 9/32 • DO 11/32
+  rez_pct: 65.6
+  cel: OK (≥30%)
+  zakres: Garaż Gr1–Gr3, brama W11, zewn., czujniki
+- szafa: RG-A
+  modul: RG/IO2
+  typ: boneIO ESP 32x10A (P-19)
+  zajetosc: DI 7/32 • DO 9/32
+  rez_pct: 71.9
+  cel: OK (≥30%)
+  zakres: Zrzuty K-ZN1..3 (22 kW), SG-Ready PC, EPS/SOC
+- szafa: RG-A
+  modul: RG/IO3
+  typ: boneIO ESP 32x10A (P-19)
+  zajetosc: DI 1/32 • DO 10/32
+  rez_pct: 68.8
+  cel: OK (≥30%)
+  zakres: Wodomierz WM, nawadnianie/ogród, rezerwa
+- szafa: RG-A
+  modul: RG/GW
+  typ: Bramka RS-485 Modbus RTU
+  zajetosc: 4 urządzenia
+  rez_pct: 50.0
+  cel: OK
+  zakres: LM01, W10 falownik, W8 wallbox DLB, LM-B
+- szafa: R-AUT
+  modul: R-AUT/IO1
+  typ: boneIO ESP 32x10A
+  zajetosc: DI 13/32 • DO 12/32
+  rez_pct: 59.4
+  cel: OK (≥30%)
+  zakres: Kuchnia Ku1/Ku4, śluza Śl1, spiżarnia Sp1/Sp2, PG1, LZ-S/J
+- szafa: R-AUT
+  modul: R-AUT/IO2
+  typ: boneIO ESP 32x10A
+  zajetosc: DI 8/32 • DO 9/32
+  rez_pct: 71.9
+  cel: OK (≥30%)
+  zakres: Napędy N5–N8, cyrkulacja CWU GN30, WS02, W7
+- szafa: R-AUT
+  modul: R-AUT/PWM1
+  typ: boneIO Dimmer LED 8CH
+  zajetosc: CH 5/8 • IN 5/8
+  rez_pct: 37.5
+  cel: OK (PT02!)
+  zakres: J2 schody, J3 karnisz, Ku3 cokół, Ku2 półwysep 24V (Ku6 przeniesione na PWM2.CH5!)
+- szafa: R-AUT
+  modul: R-AUT/PWM2
+  typ: boneIO Dimmer LED 8CH
+  zajetosc: CH 5/8 • IN 3/8
+  rez_pct: 37.5
+  cel: OK (PT02!)
+  zakres: S3 karnisz CCT (CH1-2), S4 zabudowa TV CCT (CH3-4), Ku6 kącik kawowy (CH5)
+- szafa: R-AUT
+  modul: R-AUT/DIM1
+  typ: Shelly Pro Dimmer 2PM
+  zajetosc: O 1/2 (S1 salon)
+  rez_pct: 50.0
+  cel: OK (PT02!)
+  zakres: S1 (S1a+S1b) salon dim-to-warm (S2 przeniesione na wolny DIM2.O2!)
+- szafa: R-AUT
+  modul: R-AUT/DIM2
+  typ: Shelly Pro Dimmer 2PM
+  zajetosc: O 2/2 (J1 + S2)
+  rez_pct: 0.0
+  cel: Opcja +DIM4
+  zakres: J1 stół dim-to-warm (O1) + S2 (O2) — lub opcjonalny DIM4 1 DIN dla 50% na wszystkich!
+- szafa: R-AUT
+  modul: R-AUT/DIM3
+  typ: Shelly Pro Dimmer 2PM
+  zajetosc: O 1/2 (J4 jadalnia)
+  rez_pct: 50.0
+  cel: OK (≥30%)
+  zakres: J4 (J4a–d) komunikacja jadalni (KL10.k1 dwuklik P-158) + O2 wolne
+- szafa: RPral
+  modul: RPral/IO1
+  typ: boneIO ESP 32x10A (P-19)
+  zajetosc: DI 9/32 • DO 9/32
+  rez_pct: 71.9
+  cel: OK (≥30%)
+  zakres: K1 wiatrołap, K4 korytarz, KN-P1/P2, Pr1 pralnia, G1/G4/LN01 gabinet
+- szafa: RPral
+  modul: RPral/IO2
+  typ: boneIO ESP 32x10A (P-19)
+  zajetosc: DI 13/32 • DO 10/32
+  rez_pct: 59.4
+  cel: OK (≥30%)
+  zakres: Ł1/Ł2/W1 łazienka 1.05, Ga3 garderoba, SM2/3/5/LN02 sypialnia, WC1/3
+- szafa: RPral
+  modul: RPral/IO3
+  typ: boneIO ESP 32x10A (P-19)
+  zajetosc: DI 9/32 • DO 8/32
+  rez_pct: 71.9
+  cel: OK (≥30%)
+  zakres: Napędy N1/N2 (gabinet), N3/N4 (sypialnia), zrzut B2
+- szafa: RPral
+  modul: RPral/PWM1
+  typ: boneIO Dimmer LED 8CH
+  zajetosc: CH 5/8 • IN 5/8
+  rez_pct: 37.5
+  cel: OK (PT02!)
+  zakres: Ł3 (CH1-2), WC2 (CH3-4), K2 lustra 1.01 (CH5 przeniesione z PWM2!)
+- szafa: RPral
+  modul: RPral/PWM2
+  typ: boneIO Dimmer LED 8CH
+  zajetosc: CH 5/8 • IN 5/8
+  rez_pct: 37.5
+  cel: OK (PT02!)
+  zakres: SM4 karnisz 1.07 (CH1), G3a/b 1.04 (CH2-3), SM7 TV 1.07 (CH4-5)
+- szafa: RPral
+  modul: RPral/DIM1
+  typ: Shelly Pro Dimmer 2PM
+  zajetosc: O 1/2 (SM1 syp.)
+  rez_pct: 50.0
+  cel: OK (≥30%)
+  zakres: SM1 (SM1a–d) sypialnia dim-to-warm + O2 wolne
+pytania_inwestora:
+  krytyczne:
+  - id: Q-K1
+    temat: Data wniosku o pozwolenie na budowę
+    pytanie: Czy wniosek PB złożono przed 01.12.2026 (WT 2002) czy po (WT 2026)?
+    wplyw: Wymóg EI30 dla okna O11 (Z-5), 50 vs 30 cm przed kominkiem, wysokość czerpni okapu.
+  - id: Q-K2
+    temat: Grubość ściany SW09 (1.01 | 1.03)
+    pytanie: 'Potwierdzenie konstruktora: czy SW09 jest działówką 12 cm SD (wg PWK/W01), czy nośną 24 cm SN1 (wg PB)?'
+    wplyw: Przy 24 cm brakuje 12 cm w pralni — szafa RPral 900 mm nie mieści się na ścianie SW10.
+  - id: Q-K3
+    temat: Lokalizacja rozdzielnic E15.1 vs E15.2
+    pytanie: Czy zatwierdzacie układ E15.1 (RG-E/A w garażu 1.15 + R-AUT w 1.14 — rekomendowany), czy E15.2 (jedna duża RG
+      w 1.14)?
+    wplyw: Układ ścian technicznych 1.14 i 1.15 oraz trasy WLZ i obwodów.
+  - id: Q-K4
+    temat: Zgody konstrukcyjne i sanitarne Z-1..Z-10 + WK-01
+    pytanie: 'Zlecenie projektantom IS/WK pisemnego zatwierdzenia: przesunięcia pionu S1 (Z-3 — blokada drzwi D4!), poszerzenia
+      D4 do 95 cm (Z-1), nowej osi zrzutu WK-01 y=-6760 (P-105/PT-02) i przepustu okapu (Z-7).'
+    wplyw: Bez Z-3 drzwi spiżarni są fizycznie zablokowane.
+  - id: Q-K5
+    temat: Rezygnacja z drzwi 1.06 ↔ 1.05 (SW14)
+    pytanie: Czy formalnie potwierdzacie pełną ścianę SW14 bez drzwi z garderoby do łazienki (jak w E5-05 i PB)?
+    wplyw: Zachowuje kabinę 100×100 i 4,0 mb szaf w 1.06; brak pary/hałasu w garderobie.
+  przed_wyborem_produktow:
+  - id: Q-P1
+    temat: Pomiar posiadanych mebli i AGD
+    pytanie: Proszę o dokładny wymiar zewnętrzny łóżka Tapirobek (szer.×dł.×wys. zagłówka), biurka Rafała (160×70 czy 160×80?),
+      symbol z tabliczki lodówki Haier 70 oraz wymiary małego AGD spiżarni.
+    wplyw: Ostateczny rozstaw kinkietów SM2/SM3, gniazd GN10/11 i zabudowy 1.04/1.11.
+  - id: Q-P2
+    temat: Blat i umywalki w 1.05
+    pytanie: Czy potwierdzacie budżetowo blat Corian z 2 zintegrowanymi umywalkami (~7 800 zł), czy wariant B (konglomerat
+      B1 + 2 umywalki podblatowe)?
+    wplyw: Rysunek stolarski L01 i budżet Etapu II.
+  - id: Q-P3
+    temat: Lustro w wiatrołapie 1.01 (wersja pionowa vs półokrągła) i drzwi 1.01↔1.02
+    pytanie: W PT02 przyjęto układ RZUT_WERSJA 3 (2 pionowe lustra 0–278 cm z LED wg inspiracji nr 3 z 09.11.2026 + drzwi
+      1.01↔1.02). Czy akceptujecie ten wariant, czy wolicie lustro półokrągłe lub otwarte przejście 1.01↔1.02 bez drzwi?
+    wplyw: Ostateczny rysunek ściany Ś5, punkty LED K2 i stolarka drzwiowa.
+  - id: Q-P4
+    temat: Bateria BLANCO + filtr Aquaphor (P-09) i mata WC3
+    pytanie: Potwierdzenie u dostawcy współpracy CATRIS-S z Aquaphor Morion oraz decyzja, czy w 1.08 ma być mata grzewcza
+      lustra WC3.
+    wplyw: Zakup armatury i przydział wyjścia w RPral.
+  zalozenia_przyjete_w_pt02:
+  - id: Q-Z1
+    temat: Kierunek stylistyczny K1
+    pytanie: Przyjęto Kierunek I (Ciepły Minimalizm Japandi z akcentem Modern Classic) spójny z P4 F i PD09.
+  - id: Q-Z2
+    temat: Synchronizacja pralni 1.03 z PD09
+    pytanie: Przyjęto nową oś zrzutu WK-01 (11920, -6760) wg P-105 oraz zlicowaną przedściankę GK 120 mm na SW11 dla CO02
+      i obudowę RPral na SW10.
+  - id: Q-Z3
+    temat: Rozwiązanie ergonomii 1.09 i balansu PWM/DIM
+    pytanie: Przyjęto kompaktowy fotel 72×74 w nowej osi (przejście ≥72 cm), owalny stolik 115×65 oraz zbalansowanie kanałów
+      PWM1/PWM2 (rezerwa 37,5% bez dodatkowego sprzętu).

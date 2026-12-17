@@ -1,0 +1,149 @@
+pomieszczenie: '1.04'
+nazwa: Gabinet / pokój gościnny
+kondygnacja: Parter
+powierzchnia_m2: null
+status: SZKIC_PT02 (biurko 160×80 + sofa gościnna)
+posadzka:
+  kod: P3
+  mat: panel
+  modul:
+  - 1380
+  - 190
+  fuga: 0
+  kierunek: E-W (równolegle do światła z okna O4-E)
+  start:
+  - 13915
+  - -3784
+  opis: Panele laminowane dąb AC5 10 mm (Quick-Step Impressive / Pergo), R≤0,09 m²K/W
+meble:
+  O01:
+  - '1.04'
+  - biurko
+  - 15620
+  - -4620
+  - 1600
+  - 800
+  - 750
+  - S
+  - Biurko Rafała 160×80×75 (ujednolicony gabaryt E2, do pomiaru z natury), 34″ + korytko kabli
+  - I
+  - MEB-BIURKO-GAB
+  O02:
+  - '1.04'
+  - fotel_biur
+  - 16100
+  - -5340
+  - 640
+  - 640
+  - 1060
+  - N
+  - Fotel ergonomiczny Profim AccisPro (szałwia)
+  - I
+  - MEB-FOTEL-GAB
+  O03:
+  - '1.04'
+  - sofa_gosc
+  - 15490
+  - -7350
+  - 2000
+  - 880
+  - 840
+  - N
+  - Sofa gościnna rozkładana 200×88 (po rozłożeniu 200×195 — sprawdzony tryb gościnny)
+  - II
+  - MEB-SOFA-GAB
+  O05:
+  - '1.04'
+  - szafa_pok
+  - 13916
+  - -4789
+  - 550
+  - 1000
+  - 2400
+  - E
+  - Szafa gościnna 100×55×240 (F1/F2) z LED G2 na kontaktronie
+  - II
+  - na wymiar
+  O06:
+  - '1.04'
+  - regal_gab
+  - 13916
+  - -5940
+  - 340
+  - 1150
+  - 2200
+  - E
+  - 'Regał gabinetowy 115×34×220: dolna strefa zamknięta + otwarte półki (tło wideorozmów)'
+  - II
+  - na wymiar
+  O07:
+  - '1.04'
+  - panel_aku
+  - 13916
+  - -7100
+  - 45
+  - 1100
+  - 1800
+  - E
+  - Panel akustyczny filcowo-tkaninowy w ramie dębowej (tło kamer i redukcja pogłosu)
+  - II
+  - na wymiar
+  O08:
+  - '1.04'
+  - stolik_pom
+  - 14960
+  - -7300
+  - 450
+  - 450
+  - 500
+  - N
+  - Stolik pomocniczy dębowy Ø45 przy sofie gościnnej
+  - II
+  - na wymiar
+  O09:
+  - '1.04'
+  - dywan
+  - 15200
+  - -6400
+  - 2100
+  - 1500
+  - 12
+  - N
+  - Dywan wełniany tkany na płasko 210×150 (akustyka)
+  - II
+  - proponowany
+karnisze_extra:
+  K-O4N:
+    rect:
+    - 14250
+    - -3934
+    - 16050
+    - -3784
+    z:
+    - 2650
+    - 2800
+    pom: '1.04'
+    zaslona:
+      od: 14270
+      do: 16030
+      pakiet_l: 280
+      pakiet_p: 280
+    led: G3a
+    naped: null
+  K-O3E:
+    rect:
+    - 17475
+    - -6019
+    - 17625
+    - -4419
+    z:
+    - 2650
+    - 2800
+    pom: '1.04'
+    zaslona:
+      od: -6000
+      do: -4440
+      pakiet_l: 260
+      pakiet_p: 260
+    led: G3b
+    naped: null
