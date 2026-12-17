@@ -1,8 +1,8 @@
 pomieszczenie: '1.01'
 nazwa: Wiatrołap
 kondygnacja: Parter
-powierzchnia_m2: null
-status: W_TRAKCIE_AKCEPTACJI (Wersja 3 + 09.11.2026)
+powierzchnia_m2: 6.45
+status: W_TRAKCIE_AKCEPTACJI (Wersja 3 v2 + ścianka loftowa + inspiracje 09.11.2026)
 posadzka:
   kod: P1
   mat: gres
@@ -19,49 +19,48 @@ meble:
   E05:
   - '1.01'
   - okladzina_w3
-  - 11500
-  - -8290
-  - 26
-  - 3360
+  - 11495
+  - -8304
+  - 30
+  - 3389
   - 2800
   - W
-  - Okładzina dąb F2 0–280 cm z 2 wpuszczonymi pionowymi lustrami od podłogi do sufitu (92 cm pełna postać + 38 cm) i liniowym
-    LED K2 (insp. 09.11.2026)
+  - 'Ściana od pralni SW09 (339×280 cm) wg inspiracji 09.11.2026 zdj. 3: naturalny dąb pionowe usłojenie (frez +2100 zgrany ze szprosem loft) + 2 pionowe lustra od podłogi do sufitu (112 cm pełna postać + 52 cm za konsolą) z ukrytym LED K2'
   - II
   - na wymiar
   E01:
   - '1.01'
   - konsola_w3
-  - 11220
-  - -6160
-  - 280
-  - 900
-  - 920
+  - 11245
+  - -6580
+  - 250
+  - 1050
+  - 910
   - W
-  - Lekka podwieszana konsola/szufladka na klucze 90×28×16 cm (h +760…+920) przy drzwiach Dz1 (RZUT_WERSJA 3 + 09.11.2026)
+  - 'Lewitująca konsola-szufladka na klucze 105×25×15 cm (h +760…+910, kaszmir/biel mat) przechodząca przez środkowy panel dębowy i drugie lustro (insp. 09.11.2026 zdj. 3, gł. 25 cm bez przesuwania Dz1)'
   - II
   - na wymiar
   E04:
   - '1.01'
   - pufa
-  - 11040
-  - -7720
-  - 440
-  - 440
-  - 440
+  - 10840
+  - -7670
+  - 540
+  - 540
+  - 380
   - W
-  - Mała okrągła pufa bouclé Ø44 cm przy głównym lustrze na ścianie od pralni (09.11.2026)
+  - 'Niska, miękka okrągła pufa tapicerowana bouclé greige Ø54×38 cm przed dużym lustrem pełnopostaciowym (insp. 09.11.2026 zdj. 1 i 3)'
   - II
   - MEB-PUFA-WIAT
   E06:
   - '1.01'
-  - drzwi_wiat
-  - 9680
-  - -8310
-  - 1845
-  - 90
+  - scianka_loft
+  - 9900
+  - -8319
+  - 1625
+  - 50
   - 2800
   - N
-  - Ścianka lekka z drzwiami wewn. 90×205 (otw. do 1.02) oddzielająca wiatrołap od komunikacji (RZUT_WERSJA 3)
+  - 'Przeszklona ścianka loftowa do sufitu 162,5×280 cm (czarny mat RAL 9005, profil 32 mm, szprosy 700/1400/2100 mm, szkło ESG Optiwhite): drzwi do sufitu 95×276 cm (światło 91 cm, otw. do 1.02) + stała witryna 58,5×276 cm'
   - I
   - na wymiar

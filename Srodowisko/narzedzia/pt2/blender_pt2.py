@@ -34,10 +34,10 @@ MODEL = json.loads((O / 'Model_PT02.json').read_text('utf8'))
 BASE_MESHES = json.loads((O / '_robocze/baza_pt02.json').read_text('utf8'))
 PALETA = {
     'tynk': 'ECE5DC', 'tynk_sufit': 'F4F1EC', 'biel': 'F3EFE9', 'kaszmir': 'BEB1A0',
-    'greige': 'B4A899', 'len': 'EAE4DB', 'dab': 'C39C6E', 'dab_ciemny': '8F6944',
+    'greige': 'B4A899', 'len': 'EAE4DB', 'dab': 'A88E72', 'dab_ciemny': '6E5540',
     'kamien': 'EEE8DD', 'trawertyn': 'D6C6B0', 'gres': 'DAD0C2', 'gres_tech': 'C8C5BF',
-    'plytka_laz': 'E2D9CB', 'plytka_ryf': 'F3F0EA', 'parkiet': 'C19767', 'panel': 'BC9A72',
-    'cokol': '746A5E', 'tkanina': 'C4B8A8', 'tkanina_jasna': 'E7E1D6', 'boucle': 'DDD6CA',
+    'plytka_laz': 'E2D9CB', 'plytka_ryf': 'F3F0EA', 'parkiet': 'B89167', 'panel': 'B2916E',
+    'cokol': '746A5E', 'tkanina': 'C4B8A8', 'tkanina_jasna': 'E7E1D6', 'boucle': 'C8BFB3',
     'akcent_syp': '98A196', 'akcent_gab': '7B8978', 'akcent_sal': '9A8268',
     'antracyt': '282A2E', 'grafit': '43474D', 'chrom_cz': '4A4845', 'stal': 'BDBEB9',
     'mosiadz': 'B99968', 'miedz': 'B67346', 'osprzet': 'D5CEC4', 'osprzet_dab': 'B69874',
@@ -54,11 +54,11 @@ s = b.context.scene
 s.render.engine = 'CYCLES'
 s.cycles.use_denoising = True
 s.cycles.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
-s.cycles.max_bounces = 8
+s.cycles.max_bounces = 12
 s.cycles.diffuse_bounces = 4
-s.cycles.glossy_bounces = 4
-s.cycles.transmission_bounces = 6
-s.cycles.transparent_max_bounces = 8
+s.cycles.glossy_bounces = 8
+s.cycles.transmission_bounces = 8
+s.cycles.transparent_max_bounces = 12
 s.cycles.sample_clamp_indirect = 8.0
 s.render.resolution_percentage = 100
 s.render.image_settings.file_format = 'PNG'
@@ -208,20 +208,20 @@ def get_mat(k):
         base_out = ns.outputs['Fac']
 
         if k in ('dab', 'dab_ciemny', 'parkiet', 'panel'):
-            # Realistyczne, wyraźne podłużne usłojenie dębu europejskiego (Wave + Mapping 10:1 zamiast cętkowanej tekstury!)
+            # Realistyczne, wyraźne podłużne usłojenie dębu europejskiego (pionowe wzdłuż Z na frontach i panelach!)
             mp = nodes.new('ShaderNodeMapping')
-            mp.inputs['Scale'].default_value = (0.35, 3.6, 3.6) if k in ('parkiet', 'panel') else (0.55, 4.2, 4.2)
+            mp.inputs['Scale'].default_value = (0.35, 3.6, 3.6) if k in ('parkiet', 'panel') else (5.2, 5.2, 0.35)
             links.new(vec, mp.inputs[0])
             wv = nodes.new('ShaderNodeTexWave')
             wv.wave_type = 'BANDS'
-            wv.bands_direction = 'Y'
+            wv.bands_direction = 'Y' if k in ('parkiet', 'panel') else 'X'
             wv.wave_profile = 'SIN'
-            wv.inputs['Scale'].default_value = 2.2
-            wv.inputs['Distortion'].default_value = 3.2
-            wv.inputs['Detail'].default_value = 3.5
-            wv.inputs['Detail Scale'].default_value = 1.6
+            wv.inputs['Scale'].default_value = 2.6
+            wv.inputs['Distortion'].default_value = 4.2
+            wv.inputs['Detail'].default_value = 4.5
+            wv.inputs['Detail Scale'].default_value = 2.2
             links.new(mp.outputs[0], wv.inputs[0])
-            col_dark = tuple(c * 0.80 for c in col[:3]) + (1.0,)
+            col_dark = tuple(c * 0.68 for c in col[:3]) + (1.0,)
             mw = nodes.new('ShaderNodeMix')
             mw.data_type = 'RGBA'
             mw.inputs[6].default_value = col_dark
@@ -639,116 +639,197 @@ def build_room_furniture():
             return add_cyl(col_ov or cn, f'{k}_{name}', cx, cy, cz, r_mm / 1000, (lz1 - lz0) / 1000, mat, segs=32, bevel=0.002)
 
         if t == 'okladzina_w3':
-            # Ściana wschodnia wiatrołapu 1.01 wg RZUT_WERSJA 3 + inspiracji nr 3 (09.11.2026):
-            # 3 pełnowysokościowe pasy dębowe 0–280 cm + 2 wpuszczone pionowe lustra OD PODŁOGI DO SUFITU (96 cm główne + 40 cm za konsolą) z 3-stronnym LED K2!
-            panels = [(0, 420), (820, 1760), (2720, w)]
+            # WARIANT A (GŁÓWNY — wg inspiracji nr 3 z 09.11.2026):
+            # 3 pełnowysokościowe pasy naturalnego dębu (z frezem na +2100 zgranym ze szprosem ścianki loftowej!)
+            # + 2 pionowe lustra OD PODŁOGI DO SUFITU (52 cm za konsolą + 114 cm główne pełnopostaciowe!) z ukrytym ciepłym LED K2!
+            panels = [(0, 760), (1280, 1840), (2980, w)]
             for j, (x0p, x1p) in enumerate(panels):
-                # Poziomy subtelny podział panelu dębowego na +2150 mm (jak na inspiracji nr 3!)
-                lbox(f'panD_{j}', x0p + 2, x1p - 2, 0, d, 0, 2146, 'dab', bevel=0.0018)
-                lbox(f'panG_{j}', x0p + 2, x1p - 2, 0, d, 2152, h, 'dab', bevel=0.0018)
-            mirrors = [(420, 820), (1760, 2720)]  # (wąskie przy konsoli, główne 96 cm pełnej postaci!)
+                lbox(f'panD_{j}', x0p + 2, x1p - 2, 0, d, 0, 2096, 'dab', bevel=0.0018, col_ov='WariantA_Lustro')
+                lbox(f'panG_{j}', x0p + 2, x1p - 2, 0, d, 2104, h, 'dab', bevel=0.0018, col_ov='WariantA_Lustro')
+                # Subtelna ciemna fuga pozioma w linii +2100 mm
+                lbox(f'fuga_{j}', x0p + 2, x1p - 2, 8, d, 2096, 2104, 'antracyt', bevel=0.0, col_ov='WariantA_Lustro')
+            mirrors = [(760, 1280), (1840, 2980)]  # (52 cm za konsolą, 114 cm główne pełnopostaciowe!)
             for j, (m0, m1) in enumerate(mirrors):
-                lbox(f'lust_{j}', m0 + 14, m1 - 14, 14, d, 0, h - 14, 'lustro', bevel=0.001)
-                # Ciepłe paski LED K2 w głębokiej szczelinie po bokach i na górze każdego lustra
-                lbox(f'ledL_{j}', m0 + 2, m0 + 12, 10, 20, 10, h - 10, 'swiatlo', bevel=0.0)
-                lbox(f'ledP_{j}', m1 - 12, m1 - 2, 10, 20, 10, h - 10, 'swiatlo', bevel=0.0)
-                lbox(f'ledG_{j}', m0 + 12, m1 - 12, 10, 20, h - 14, h - 4, 'swiatlo', bevel=0.0)
+                lbox(f'lust_{j}', m0 + 6, m1 - 6, 20, d, 0, h - 6, 'lustro', bevel=0.0005, col_ov='WariantA_Lustro')
+                # Ukryte ciepłe paski LED K2 cofnięte w bocznych i górnych szczelinach za krawędzią dębu (miękka poświata!)
+                lbox(f'ledL_{j}', m0 + 1, m0 + 8, 12, 22, 8, h - 8, 'swiatlo', bevel=0.0, col_ov='WariantA_Lustro')
+                lbox(f'ledP_{j}', m1 - 8, m1 - 1, 12, 22, 8, h - 8, 'swiatlo', bevel=0.0, col_ov='WariantA_Lustro')
+                lbox(f'ledG_{j}', m0 + 8, m1 - 8, 12, 22, h - 10, h - 2, 'swiatlo', bevel=0.0, col_ov='WariantA_Lustro')
+
+            # WARIANT B (OPCJA DO PORÓWNANIA — 1:1 wg inspiracji nr 2 z 09.11.2026: półokrągłe lustro z LED + ryfle + 3 lampy + konsola taupe!)
+            # Pas ciemnych dębowych lameli/ryfli przy drzwiach (lx = 460..1120)
+            lbox('vb_tlo', 460, 1120, 22, d, 80, h, 'antracyt', bevel=0.0, col_ov='WariantB_Lustro')
+            for il in range(15):
+                lx_r = 468 + il * 43
+                lbox(f'vb_lam_{il}', lx_r, lx_r + 22, 0, 24, 80, h, 'dab_ciemny', bevel=0.0015, col_ov='WariantB_Lustro')
+            # Duże półokrągłe lustro (pionowa krawędź przy ściance loftowej lx=2940, łuk R=1220 mm otwiera się ku drzwiom, zachodząc lekko za konsolę jak na zdj. 2!)
+            R_m = 1.22
+            zc_m = 1.44
+            y_edge = -4.915 - 2.940  # krawędź pionowa od strony ścianki loftowej (-7.855 m) -> łuk sięga -6.635 m (nachodzi nad prawy skraj konsoli!)
+            n_arc = 48
+            for is_frame, dr_m, x_f, x_b, mat_m, nm_m in [
+                (True,  0.012, 11.498, 11.516, 'antracyt', 'vb_lust_rama'),
+                (False, 0.000, 11.495, 11.504, 'lustro',   'vb_lust_tafla'),
+                (True,  0.004, 11.514, 11.522, 'swiatlo',  'vb_lust_led'),
+            ]:
+                me_s = b.data.meshes.new(nm_m)
+                bm_s = bmesh.new()
+                rr = R_m + dr_m
+                f_verts, b_verts = [], []
+                for ia in range(n_arc + 1):
+                    ang = -math.pi / 2.0 + math.pi * (ia / n_arc)
+                    yy = y_edge + rr * math.cos(ang)  # otwiera się na północ (+Y ku drzwiom!)
+                    zz = zc_m + rr * math.sin(ang)
+                    f_verts.append(bm_s.verts.new((x_f, yy, zz)))
+                    b_verts.append(bm_s.verts.new((x_b, yy, zz)))
+                bm_s.faces.new(f_verts)
+                bm_s.faces.new(list(reversed(b_verts)))
+                for ia in range(n_arc):
+                    bm_s.faces.new((f_verts[ia], b_verts[ia], b_verts[ia + 1], f_verts[ia + 1]))
+                bm_s.faces.new((f_verts[-1], b_verts[-1], b_verts[0], f_verts[0]))
+                bmesh.ops.recalc_face_normals(bm_s, faces=bm_s.faces)
+                bm_s.to_mesh(me_s)
+                bm_s.free()
+                ob_s = b.data.objects.new(nm_m, me_s)
+                me_s.materials.append(get_mat(mat_m))
+                link_obj(ob_s, 'WariantB_Lustro')
+            # Podwieszana konsola taupe/kaszmir (lx = 640..1780, gł. 270, h=740..940) efektownie zachodząca na dolny łuk półokrągłego lustra (1:1 jak na zdj. 2!)
+            lbox('vb_kons_korp', 640, 1780, -250, 0, 740, 940, 'greige', bevel=0.003, col_ov='WariantB_Lustro')
+            lbox('vb_kons_fr1', 643, 1208, -268, -249, 743, 937, 'greige', bevel=0.002, col_ov='WariantB_Lustro')
+            lbox('vb_kons_fr2', 1212, 1777, -268, -249, 743, 937, 'greige', bevel=0.002, col_ov='WariantB_Lustro')
+            # Wazony ceramiczne na konsoli Wariantu B
+            lcyl('vb_waz1', 880, -135, 940, 1150, 48, 'tkanina_jasna', col_ov='WariantB_Lustro')
+            lcyl('vb_waz2', 1420, -135, 940, 1085, 42, 'chrom_cz', col_ov='WariantB_Lustro')
+            lcyl('vb_waz3', 1535, -135, 940, 1030, 38, 'chrom_cz', col_ov='WariantB_Lustro')
+            # 3 smukłe lampy wiszące (czarne tuby/szkło) nad konsolą na tle lameli (dokładnie jak na zdj. 2!)
+            for ip, (plx, pz) in enumerate([(760, 1720), (880, 1920), (990, 1810)]):
+                lcyl(f'vb_kab_{ip}', plx, -155, pz + 240, h, 3, 'antracyt', col_ov='WariantB_Lustro')
+                lcyl(f'vb_op_{ip}', plx, -155, pz + 80, pz + 240, 16, 'chrom_cz', col_ov='WariantB_Lustro')
+                lcyl(f'vb_szk_{ip}', plx, -155, pz, pz + 85, 22, 'swiatlo', col_ov='WariantB_Lustro')
 
         elif t == 'konsola_w3':
-            # Lekka, płytka podwieszana konsola na klucze 90×28×16 cm (ciepły jasny kaszmir kontrastujący z dębem — jak na inspiracji nr 3!)
-            lbox('blat', 0, w, 0, d, 900, 920, 'biel', bevel=0.003)
-            lbox('korp', 0, w, 18, d, 760, 900, 'biel', bevel=0.002)
-            lbox('fr1', 2, w / 2 - 2, 0, 19, 762, 898, 'biel', bevel=0.002)
-            lbox('fr2', w / 2 + 2, w - 2, 0, 19, 762, 898, 'biel', bevel=0.002)
-            # Dekoracja jak na inspiracji: ceramiczna miseczka na klucze + szklany dyfuzor z czarnymi patyczkami
-            lcyl('miska', 210, d * 0.55, 920, 948, 76, 'glina')
-            lcyl('dyf', w - 180, d * 0.52, 920, 1020, 34, 'szklo')
-            for si, ang_s in enumerate((-18, -6, 6, 18)):
-                p1 = xf_local(x, y, w0, d0, rot, w - 180, d * 0.52, 1015)
-                p2 = xf_local(x, y, w0, d0, rot, w - 180 + ang_s * 2.2, d * 0.52 + (si - 1.5) * 14, 1175)
-                add_tube(cn, f'{k}_pat_{si}', [p1, p2], 0.0025, 'antracyt')
+            # Lekka, lewitująca konsola-szufladka na klucze 105×25×15 cm (ciepły jasny kaszmir/biel mat — 1:1 wg inspiracji nr 3 z 09.11.2026!)
+            # Przechodzi efektownie ze środkowego panelu dębowego przez drugie lustro aż na prawy panel przy drzwiach!
+            lbox('blat', 0, w, 0, d, 892, 910, 'biel', bevel=0.0025, col_ov='WariantA_Lustro')
+            lbox('korp', 0, w, 18, d, 760, 892, 'biel', bevel=0.002, col_ov='WariantA_Lustro')
+            lbox('fr1', 2, w / 2 - 2, 0, 19, 762, 890, 'biel', bevel=0.0018, col_ov='WariantA_Lustro')
+            lbox('fr2', w / 2 + 2, w - 2, 0, 19, 762, 890, 'biel', bevel=0.0018, col_ov='WariantA_Lustro')
+            # Elegancka dekoracja jak na inspiracji nr 3: ciemna szklana karafka-dyfuzor z czarnymi patyczkami + mała kamienna miseczka na klucze
+            lcyl('miska', 240, d * 0.52, 910, 936, 68, 'greige', col_ov='WariantA_Lustro')
+            lcyl('dyf', w - 210, d * 0.50, 910, 1020, 32, 'chrom_cz', col_ov='WariantA_Lustro')
+            for si, ang_s in enumerate((-20, -8, 4, 16, 26)):
+                p1 = xf_local(x, y, w0, d0, rot, w - 210, d * 0.50, 1015)
+                p2 = xf_local(x, y, w0, d0, rot, w - 210 + ang_s * 2.1, d * 0.50 + (si - 2.0) * 12, 1185)
+                add_tube('WariantA_Lustro', f'{k}_pat_{si}', [p1, p2], 0.0022, 'antracyt')
 
-        elif t == 'drzwi_wiat':
-            # Ścianka lekka z drzwiami wewnętrznymi 90×205 (otw. do 1.02) oddzielająca wiatrołap 1.01 od komunikacji 1.02 (wg RZUT_WERSJA 3!)
-            # Lokalnie front na N: lx=0 to wschód (SW09), lx=1845 to zachód (blok E12a)
-            lbox('sc_L', 0, 220, 0, d, 0, h, 'tynk', bevel=0.001)
-            lbox('sc_P', 1120, w, 0, d, 0, h, 'tynk', bevel=0.001)
-            lbox('sc_G', 220, 1120, 0, d, 2120, h, 'tynk', bevel=0.001)
-            lbox('osc_L', 220, 255, -8, d + 8, 0, 2120, 'biel', bevel=0.002)
-            lbox('osc_P', 1085, 1120, -8, d + 8, 0, 2120, 'biel', bevel=0.002)
-            lbox('osc_G', 220, 1120, -8, d + 8, 2085, 2120, 'biel', bevel=0.002)
-            lbox('skrzydlo', 258, 1082, 22, 66, 6, 2080, 'biel', bevel=0.002)
-            # Elegancka czarna klamka (jak na inspiracji nr 1 i 3!)
-            lbox('roz_N', 1005, 1055, 6, 22, 995, 1045, 'antracyt', bevel=0.002)
-            lbox('klam_N', 920, 1040, -18, 8, 1012, 1028, 'antracyt', bevel=0.002)
+        elif t in ('drzwi_wiat', 'scianka_loft'):
+            # PRZESZKLONA ŚCIANKA LOFTOWA DO SUFITU (2800 mm!) z drzwiami loftowymi do sufitu — wg uwagi inwestora!
+            # Lokalnie front na N: lx=0 to wschód (SW09 x=11525), lx=w (1625) to zachód (blok E12a / SW06 x=9900)
+            # Rama zewnętrzna aluminiowo-stalowa czarny mat RAL 9005 (32 × 48 mm)
+            lbox('rama_L', 0, 32, 0, d, 0, h, 'antracyt', bevel=0.0015)
+            lbox('rama_P', w - 32, w, 0, d, 0, h, 'antracyt', bevel=0.0015)
+            lbox('rama_G', 32, w - 32, 0, d, h - 32, h, 'antracyt', bevel=0.0015)
+            # Słupek pośredni między drzwiami (szer. skrzydła 950 mm, światło 910 mm) a stałą witryną (579 mm)
+            sl0, sl1 = 982, 1014
+            lbox('slup', sl0, sl1, 0, d, 0, h - 32, 'antracyt', bevel=0.0015)
+            # Skrzydło drzwi loftowych DO SUFITU (lx = 36..978, h = 8..2764) — 4 równe pola szprosami na z=700, 1400, 2100 mm!
+            lbox('drz_L', 36, 66, 6, d - 6, 8, h - 36, 'antracyt', bevel=0.0015)
+            lbox('drz_P', 948, 978, 6, d - 6, 8, h - 36, 'antracyt', bevel=0.0015)
+            lbox('drz_D', 66, 948, 6, d - 6, 8, 42, 'antracyt', bevel=0.0015)
+            lbox('drz_G', 66, 948, 6, d - 6, h - 66, h - 36, 'antracyt', bevel=0.0015)
+            lbox('drz_szklo', 66, 948, d / 2 - 4, d / 2 + 4, 42, h - 66, 'szklo', bevel=0.0)
+            for zs in (700, 1400, 2100):
+                lbox(f'drz_szpr_{zs}', 66, 948, 12, d - 12, zs - 9, zs + 9, 'antracyt', bevel=0.001)
+            # Minimalistyczny czarny pionowy pochwyt drzwi loftowych po obu stronach (przy słupku pośrednim)
+            lbox('poch_N', 918, 932, -26, -14, 920, 1240, 'antracyt', bevel=0.002)
+            lbox('poch_N1', 920, 930, -14, 6, 940, 954, 'antracyt', bevel=0.001)
+            lbox('poch_N2', 920, 930, -14, 6, 1206, 1220, 'antracyt', bevel=0.001)
+            lbox('poch_S', 918, 932, d + 14, d + 26, 920, 1240, 'antracyt', bevel=0.002)
+            lbox('poch_S1', 920, 930, d - 6, d + 14, 940, 954, 'antracyt', bevel=0.001)
+            lbox('poch_S2', 920, 930, d - 6, d + 14, 1206, 1220, 'antracyt', bevel=0.001)
+            # Stała witryna boczna DO SUFITU (lx = 1014..w-32) — identyczny rytm szprosów na z=700, 1400, 2100 mm!
+            lbox('wit_D', sl1, w - 32, 4, d - 4, 0, 32, 'antracyt', bevel=0.0015)
+            lbox('wit_szklo', sl1, w - 32, d / 2 - 4, d / 2 + 4, 32, h - 32, 'szklo', bevel=0.0)
+            for zs in (700, 1400, 2100):
+                lbox(f'wit_szpr_{zs}', sl1, w - 32, 12, d - 12, zs - 9, zs + 9, 'antracyt', bevel=0.001)
 
         elif t == 'blok_wiat':
-            # Wysoki blok szaf (zastępuje działówkę SW07 wg RZUT_WERSJA 3) — gładka reprezentacyjna zabudowa dąb/kaszmir od strony wiatrołapu 1.01!
-            lbox('cok', 0, w, 40, d - 10, 0, 100, 'cokol', bevel=0.001)
-            lbox('korp', 0, w, 20, d, 100, h, 'dab', bevel=0.002)
-            # 2 wysokie podziały frontowe (60 cm + 84 cm) od strony wiatrołapu 1.01
-            lbox('fr1', 2, 598, 0, 19, 103, 2180, 'dab', bevel=0.002)
-            lbox('fr1G', 2, 598, 0, 19, 2184, h - 3, 'dab', bevel=0.002)
-            lbox('fr2', 602, w - 2, 0, 19, 103, 2180, 'dab', bevel=0.002)
-            lbox('fr2G', 602, w - 2, 0, 19, 2184, h - 3, 'dab', bevel=0.002)
-            lbox('uch1', 562, 574, -14, 0, 940, 1260, 'chrom_cz', bevel=0.001)
-            lbox('uch2', 626, 638, -14, 0, 940, 1260, 'chrom_cz', bevel=0.001)
+            # Blok zabudowy od strony wiatrołapu 1.01 (równo z SW06 x=9900, 100% wg wektorów RZUT_WERSJA 3!):
+            # - lx = 0..510 (przy ściance loftowej): zamknięta wysoka szafa narożna z dębu (podział +2100 zgrany ze szprosem!)
+            # - lx = 510..1524 (1014 mm na wprost lustra): elegancka wnęka wieszakowa z 4 czarnymi wieszakami, pionowo pikowanym/frezowanym panelem i szafką górną z LED!
+            s_w = 510
+            lbox('cok', 0, w, 35, d, 0, 80, 'cokol', bevel=0.001)
+            # Część 1: wysoka szafa narożna 51×56 cm
+            lbox('sz_korp', 0, s_w, 20, d, 80, h, 'dab', bevel=0.002)
+            lbox('sz_frD', 2, s_w - 2, 0, 19, 82, 2096, 'dab', bevel=0.002)
+            lbox('sz_frG', 2, s_w - 2, 0, 19, 2104, h - 2, 'dab', bevel=0.002)
+            lbox('sz_uch', s_w - 36, s_w - 24, -14, 0, 960, 1260, 'antracyt', bevel=0.001)
+            # Część 2: wnęka z wieszakami 101,4×56 cm (wg RZUT_WERSJA 3: 4 wieszaki + szafka górna!)
+            lbox('wn_bokL', s_w, s_w + 22, 0, d, 80, h, 'dab', bevel=0.002)
+            lbox('wn_bokP', w - 22, w, 0, d, 80, h, 'dab', bevel=0.002)
+            lbox('wn_plecy', s_w + 22, w - 22, 340, d, 80, h, 'dab', bevel=0.001)
+            # Dolna zlicowana półka/szuflada na torby lub buty gości (h 80..380) + gładka powierzchnia górna
+            lbox('wn_dol', s_w + 22, w - 22, 20, 340, 80, 380, 'dab', bevel=0.002)
+            lbox('wn_dol_fr', s_w + 24, w - 24, 0, 19, 82, 376, 'kaszmir', bevel=0.002)
+            # Pionowo dzielony tapicerowany panel oparciowy w ciepłym jasnym kaszmirze (7 pionowych pasów — dokładnie jak odbicie w lustrze w 09.11.2026!)
+            n_pv = 7
+            pv_w = (w - s_w - 50) / n_pv
+            for jp in range(n_pv):
+                lbox(f'wn_pik_{jp}', s_w + 25 + jp * pv_w + 2, s_w + 25 + (jp + 1) * pv_w - 2, 298, 340, 382, 2094, 'tkanina_jasna', subsurf=2)
+            # 4 minimalistyczne czarne haczyki/wieszaki (dokładnie 4 jak w RZUT_WERSJA 3!)
+            for jh in range(4):
+                hx = s_w + 150 + jh * ((w - s_w - 300) / 3.0)
+                lbox(f'wn_hak_{jh}', hx - 10, hx + 10, 260, 302, 1680, 1735, 'antracyt', bevel=0.003)
+            # Górna zamknięta szafka (z=2100..2800 w linii szprosu!) + ciepły ukryty LED pod szafką
+            lbox('wn_gora', s_w + 22, w - 22, 20, 340, 2100, h, 'dab', bevel=0.002)
+            lbox('wn_gfr1', s_w + 24, (s_w + w) / 2 - 2, 0, 19, 2104, h - 2, 'dab', bevel=0.002)
+            lbox('wn_gfr2', (s_w + w) / 2 + 2, w - 24, 0, 19, 2104, h - 2, 'dab', bevel=0.002)
+            lbox('wn_led', s_w + 32, w - 32, 38, 52, 2088, 2100, 'swiatlo', bevel=0.0)
 
         elif t == 'siedz_wneka':
-            # Wnęka z tapicerowanym siedziskiem i pionowo pikowanym oparciem + 4 czarne wieszaki + LED (dokładnie jak w RZUT_WERSJA 3 i odbiciu w lustrze z inspiracji 1/3!)
-            lbox('cok', 0, w, 40, d, 0, 100, 'cokol', bevel=0.001)
-            lbox('bokL', 0, 22, 0, d, 100, h, 'dab', bevel=0.002)
-            lbox('bokP', w - 22, w, 0, d, 100, h, 'dab', bevel=0.002)
-            # Dolna szafka/szuflada pod siedziskiem + miękka poducha siedziska
-            lbox('dol', 22, w - 22, 0, d, 100, 395, 'dab', bevel=0.002)
-            lbox('siedz_pod', 26, w - 26, 12, d - 15, 395, 475, 'tkanina', subsurf=2)
-            # Pionowo pikowane miękkie oparcie (6 pionowych paneli tapicerowanych jak na inspiracji!)
+            # Wnęka siedziskowa wewnątrz garderoby 1.12 (94,4×48,5 cm, za plecami E12a wg RZUT_WERSJA 3!)
+            lbox('cok', 0, w, 40, d, 0, 80, 'cokol', bevel=0.001)
+            lbox('bokL', 0, 22, 0, d, 80, h, 'dab', bevel=0.002)
+            lbox('bokP', w - 22, w, 0, d, 80, h, 'dab', bevel=0.002)
+            lbox('dol', 22, w - 22, 0, d, 80, 385, 'dab', bevel=0.002)
+            lbox('siedz_pod', 26, w - 26, 12, d - 15, 385, 465, 'boucle', subsurf=2)
             n_pik = 6
             pw_p = (w - 52) / n_pik
             for jp in range(n_pik):
-                lbox(f'pik_{jp}', 26 + jp * pw_p + 2, 26 + (jp + 1) * pw_p - 2, d - 58, d - 8, 478, 1965, 'tkanina_jasna', subsurf=2)
-            # 4 czarne wieszaki/haczyki na kurtki + miękka poduszka na siedzisku
+                lbox(f'pik_{jp}', 26 + jp * pw_p + 2, 26 + (jp + 1) * pw_p - 2, d - 58, d - 8, 468, 2088, 'tkanina_jasna', subsurf=2)
             for jh in range(4):
                 hx = 115 + jh * ((w - 230) / 3.0)
-                lbox(f'hak_{jh}', hx - 10, hx + 10, d - 95, d - 52, 1660, 1710, 'antracyt', bevel=0.003)
-            lbox('pod_dek', 60, 360, 110, 250, 475, 760, 'akcent_syp', subsurf=2)
-            # Górna szafka nad wnęką + ciepły pasek LED oświetlający wnękę siedziska
-            lbox('gora', 22, w - 22, 0, d, 1980, h, 'dab', bevel=0.002)
-            lbox('led_siedz', 32, w - 32, 35, 50, 1966, 1978, 'swiatlo', bevel=0.0)
+                lbox(f'hak_{jh}', hx - 10, hx + 10, d - 95, d - 52, 1680, 1730, 'antracyt', bevel=0.003)
+            lbox('pod_dek', 60, 340, 110, 250, 465, 740, 'akcent_syp', subsurf=2)
+            lbox('gora', 22, w - 22, 0, d, 2100, h, 'dab', bevel=0.002)
+            lbox('led_siedz', 32, w - 32, 35, 50, 2088, 2100, 'swiatlo', bevel=0.0)
 
         elif t == 'szafka_buty':
-            # Podwójna zabudowa na buty zwrócona na północ (w stronę Dz1 i wejścia z garażu D-1.15a — dokładnie jak na RZUT_WERSJA 3!)
-            lbox('cok', 0, w, 40, d - 10, 0, 80, 'cokol', bevel=0.001)
-            for aa in (0, w / 2 - 9, w - 18):
-                lbox(f'bok_{aa}', aa, aa + 18, 0, d, 80, h, 'dab', bevel=0.002)
-            lbox('plecy', 18, w - 18, d - 18, d, 80, h, 'dab', bevel=0.001)
-            # Dolna strefa otwarta/półkowa na codzienne buty (0..820 mm) z 3 półkami i sylwetkami butów!
-            for zs in (80, 320, 560, 800):
-                lbox(f'pol_{zs}', 18, w - 18, 15, d - 18, zs, zs + 18, 'dab', bevel=0.002)
-            # Subtelne sylwetki par butów na półkach (jak na rzucie Wersji 3!)
-            for zs in (100, 340, 580):
-                for bx in (120, 290, 660, 840):
-                    lbox(f'butL_{zs}_{bx}', bx, bx + 75, 55, 310, zs, zs + 95, 'grafit' if (bx + zs) % 3 else 'glina', subsurf=1)
-                    lbox(f'butP_{zs}_{bx}', bx + 85, bx + 160, 55, 310, zs, zs + 95, 'grafit' if (bx + zs) % 3 else 'glina', subsurf=1)
-            # Górne zamknięte szafki (820..2780 mm) z ciepłym LED nad wnęką obuwniczą
-            lbox('led_buty', 24, w - 24, 30, 42, 788, 799, 'swiatlo', bevel=0.0)
-            lbox('frL', 2, w / 2 - 2, -19, 0, 822, 2180, 'kaszmir', bevel=0.002)
-            lbox('frP', w / 2 + 2, w - 2, -19, 0, 822, 2180, 'kaszmir', bevel=0.002)
-            lbox('frLG', 2, w / 2 - 2, -19, 0, 2184, h - 3, 'kaszmir', bevel=0.002)
-            lbox('frPG', w / 2 + 2, w - 2, -19, 0, 2184, h - 3, 'kaszmir', bevel=0.002)
-            lbox('uchL', w / 2 - 34, w / 2 - 22, -32, -19, 1020, 1340, 'chrom_cz', bevel=0.001)
-            lbox('uchP', w / 2 + 22, w / 2 + 34, -32, -19, 1020, 1340, 'chrom_cz', bevel=0.001)
+            # Podwójna szafka na buty od północy (2 × 52,2 cm × gł. 43 cm — 100% wg RZUT_WERSJA 3!):
+            # Elegancka zlicowana zabudowa bez wystających boków i bez klockowatych butów:
+            # - na dole podcięta wnęka na codzienne buty (0..210 mm) z ciepłym LED
+            # - 2 wysokie gładkie fronty kaszmirowe supermat (210..2096) + 2 górne fronty w linii +2100 (2104..2800)!
+            lbox('cok', 0, w, 180, d, 0, 210, 'cokol', bevel=0.001)
+            lbox('bokL', 0, 20, 0, d, 0, h, 'dab', bevel=0.002)
+            lbox('bokP', w - 20, w, 0, d, 0, h, 'dab', bevel=0.002)
+            lbox('korp', 20, w - 20, 20, d, 210, h, 'dab', bevel=0.002)
+            lbox('led_buty', 28, w - 28, 36, 50, 198, 210, 'swiatlo', bevel=0.0)
+            # 2 równe fronty na buty (kaszmir supermat) z czarnymi smukłymi uchwytami pionowymi
+            lbox('frL', 22, w / 2 - 2, 0, 19, 214, 2096, 'kaszmir', bevel=0.002)
+            lbox('frP', w / 2 + 2, w - 22, 0, 19, 214, 2096, 'kaszmir', bevel=0.002)
+            lbox('frLG', 22, w / 2 - 2, 0, 19, 2104, h - 2, 'kaszmir', bevel=0.002)
+            lbox('frPG', w / 2 + 2, w - 22, 0, 19, 2104, h - 2, 'kaszmir', bevel=0.002)
+            lbox('uchL', w / 2 - 34, w / 2 - 22, -14, 0, 960, 1260, 'antracyt', bevel=0.001)
+            lbox('uchP', w / 2 + 22, w / 2 + 34, -14, 0, 960, 1260, 'antracyt', bevel=0.001)
 
         elif t == 'drzwi_przes_112':
-            # Drzwi przesuwne garderoby 1.12 na szynie górnej (półotwarte, aby było widać ich funkcję i wnętrze garderoby!)
-            lbox('szyna', 0, w, 10, 60, h, h + 55, 'antracyt', bevel=0.002)
-            # Skrzydło przesuwne (szer. 112 cm, przesunięte w lewo/zachód na mur SW08, lekko widoczne w świetle wejścia)
-            lbox('rama_L', 580, 620, 18, 52, 10, h, 'antracyt', bevel=0.002, col_ov='Drzwi_Przes_112')
-            lbox('rama_P', 1360, 1400, 18, 52, 10, h, 'antracyt', bevel=0.002, col_ov='Drzwi_Przes_112')
-            lbox('rama_D', 620, 1360, 18, 52, 10, 50, 'antracyt', bevel=0.002, col_ov='Drzwi_Przes_112')
-            lbox('rama_G', 620, 1360, 18, 52, h - 40, h, 'antracyt', bevel=0.002, col_ov='Drzwi_Przes_112')
-            lbox('tafla', 620, 1360, 30, 40, 50, h - 40, 'szklo_mleczne', bevel=0.001, col_ov='Drzwi_Przes_112')
-            lbox('uchw', 635, 650, 8, 62, 920, 1220, 'antracyt', bevel=0.002, col_ov='Drzwi_Przes_112')
+            # Eleganckie, gładkie, bezramowe skrzydło przesuwne DO SUFITU (wg RZUT_WERSJA 3, światło 99,5 cm między SW02 a E12b!)
+            # Dyskretna czarna szyna górna pod stropem + gładkie skrzydło kaszmirowe (półotwarte na ścianie SW02) z wpuszczanym czarnym pochwytem!
+            lbox('szyna', 0, w, 12, 58, h - 25, h + 18, 'antracyt', bevel=0.0015)
+            # Skrzydło szer. 1030 mm półotwarte (lx = 560..1590 — pokazuje wejście do garderoby 1.12 bez kolidowania z E12b!)
+            lbox('skrzydlo', 560, 1590, 16, 54, 12, h - 28, 'kaszmir', bevel=0.002, col_ov='Drzwi_Przes_112')
+            lbox('uchw_N', 605, 622, 12, 18, 940, 1260, 'antracyt', bevel=0.0015, col_ov='Drzwi_Przes_112')
+            lbox('uchw_S', 605, 622, 52, 58, 940, 1260, 'antracyt', bevel=0.0015, col_ov='Drzwi_Przes_112')
 
         elif t == 'okladzina':
             n_p = max(1, round(w / 600))
@@ -775,15 +856,18 @@ def build_room_furniture():
             lcyl('wazon', w - 200, d * 0.55, 900, 1085, 44, 'kamien')
 
         elif t == 'pufa':
-            lcyl('cok', w / 2, d / 2, 0, 45, w / 2 - 22, 'dab')
-            cx, cy, cz = xf_local(x, y, w0, d0, rot, w / 2, d / 2, 248)
-            add_cyl(cn, f'{k}_siedz', cx, cy, cz, (w / 2 - 6) / 1000, 0.405, 'boucle', segs=36, bevel=0.055)
+            # Niska, miękka, pękata okrągła pufa bouclé greige (jak na inspiracjach nr 1 i 3 z 09.11.2026!)
+            lcyl('cok', w / 2, d / 2, 0, 26, w / 2 - 42, 'antracyt')
+            cx, cy, cz = xf_local(x, y, w0, d0, rot, w / 2, d / 2, 205)
+            ob_p = add_cyl(cn, f'{k}_siedz', cx, cy, cz, (w / 2 - 4) / 1000, 0.355, 'boucle', segs=48, bevel=0.095)
+            ob_p.modifiers.new('Subsurf', 'SUBSURF').levels = 2
+            ob_p.modifiers['Subsurf'].render_levels = 2
 
         elif t in ('szafa_u', 'szafa_gosp', 'szafa_pok', 'szafa_gard', 'szafa_syp'):
-            n = {'E10': 4, 'E11': 2, 'E12': 2, 'R03': 1, 'O05': 2, 'G01': 3, 'G02': 3, 'B01': 5}.get(k, max(1, round(w / 620)))
+            n = {'E10': 4, 'E10a': 2, 'E10b': 2, 'E11': 3, 'E12': 2, 'R03': 1, 'O05': 2, 'G01': 3, 'G02': 3, 'B01': 5}.get(k, max(1, round(w / 620)))
             L = w / n
-            mat_f = 'kaszmir' if k == 'B01' else ('biel' if k in ('E10', 'E11', 'E12', 'R03') else 'len')
-            mat_in = 'dab' if k in ('G01', 'G02', 'E10', 'E11', 'E12') else 'len'
+            mat_f = 'kaszmir' if k == 'B01' else ('biel' if k in ('E10', 'E10a', 'E10b', 'E11', 'E12', 'R03') else 'len')
+            mat_in = 'dab' if k in ('G01', 'G02', 'E10', 'E10a', 'E10b', 'E11', 'E12') else 'len'
             lbox('cok', 0, w, 50, d - 10, 0, 100, 'cokol', bevel=0.001)
             for j in range(n):
                 aa, bb = j * L, (j + 1) * L
@@ -794,7 +878,7 @@ def build_room_furniture():
                 lbox(f'plecy_{j}', aa + 18, bb - 18, d - 18, d - 10, 100, h, mat_in, bevel=0.001)
 
                 # PEŁNE WNĘTRZE GARDERÓB (1.06 i 1.12): półki, szuflady, czarne drążki, ubrania na wieszakach, buty i LED!
-                if k in ('G01', 'G02', 'E10', 'E11', 'E12'):
+                if k in ('G01', 'G02', 'E10', 'E10a', 'E10b', 'E11', 'E12'):
                     for sz in (360, 620, 880, 1980, 2340):
                         lbox(f'pol_{j}_{sz}', aa + 18, bb - 18, 35, d - 20, sz, sz + 18, mat_in, bevel=0.001)
                     # Szuflady wewnętrzne (dolna strefa)
@@ -818,7 +902,7 @@ def build_room_furniture():
                     lbox(f'led_in_{j}', aa + 24, bb - 24, 52, 62, 1966, 1978, 'swiatlo', bevel=0.0)
 
                 # Fronty w osobnej kolekcji dla 1.06/1.12 (umożliwiają ujęcia OTWARTYCH garderób!)
-                f_coll = 'Fronty_Garderob' if k in ('G01', 'G02', 'E10', 'E11', 'E12') else cn
+                f_coll = 'Fronty_Garderob' if k in ('G01', 'G02', 'E10', 'E10a', 'E10b', 'E11', 'E12') else cn
                 if h > 2450:
                     lbox(f'fr_{j}', aa + 2, bb - 2, 0, 19, 103, 2180, mat_f, bevel=0.002, col_ov=f_coll)
                     lbox(f'nad_{j}', aa + 2, bb - 2, 0, 19, 2184, h - 3, mat_f, bevel=0.002, col_ov=f_coll)
@@ -1376,8 +1460,8 @@ for k, a in MODEL['punkty'].items():
             rz = NORM_ROT.get(norm, 0.0)
             add_box('Osprzet', f'AC_{k}', xm, ym, zm, 0.798, 0.219, 0.299, 'biel', rot_z=rz, bevel=0.018)
             continue
-        # Elementy ukryte (kontaktrony w oknach, czujniki podłogowe, mata za lustrem, moduły w rozdzielnicach, gniazda w szafkach)
-        if k.startswith(('KT', 'TP', 'CO', 'LS', 'PS24', 'ZRZUT', 'UP-', 'C430', 'GW', 'SW-', 'RG', 'R-', 'CAM', 'W1', 'W7', 'PV', 'WB')) or k in ('GN9', 'GN89', 'GN3', 'GN4', 'GN5'):
+        # Elementy ukryte (kontaktrony w oknach, czujniki podłogowe, mata za lustrem, moduły w rozdzielnicach, gniazda/manipulator w szafach)
+        if k.startswith(('KT', 'TP', 'CO', 'LS', 'PS24', 'ZRZUT', 'UP-', 'C430', 'GW', 'SW-', 'RG', 'R-', 'CAM', 'W1', 'W7', 'PV', 'WB')) or k in ('GN9', 'GN89', 'GN3', 'GN4', 'GN5', 'MAN01', 'GN86', 'KN-P1', 'PIR01'):
             continue
         if k.startswith('ZA'):
             # Dyskretny czujnik zalania na posadzce (biały krążek Ø36×10 mm pod pralką/umywalką!)
@@ -1403,9 +1487,10 @@ for k, a in MODEL['wentylacja'].items():
 
 # Dedykowane fizyczne światła liniowe LED (TYLKO zatwierdzone strefy LED: lustra, karnisze, panel TV, wnęka kabiny, kominek, szafy 1.06/1.12!)
 accent_lights = [
-    ('LED_K2',   (11.44, -7.17, 1.40), (10.20, -7.17, 1.40), 0.94, 2.65, 22, (1.0, 0.80, 0.54)),
-    ('LED_K2b',  (11.44, -5.55, 1.40), (10.20, -5.55, 1.40), 0.38, 2.65, 12, (1.0, 0.80, 0.54)),
-    ('LED_W3_S', (8.82,  -7.27, 1.94), (8.82,  -7.27, 0.50), 0.14, 0.78, 14, (1.0, 0.78, 0.52)),
+    ('LED_K2',   (11.42, -7.32, 1.40), (10.20, -7.32, 1.40), 1.08, 2.65, 22, (1.0, 0.80, 0.54)),
+    ('LED_K2b',  (11.42, -5.94, 1.40), (10.20, -5.94, 1.40), 0.48, 2.65, 14, (1.0, 0.80, 0.54)),
+    ('LED_W3_W', (9.74,  -7.28, 2.04), (9.74,  -7.28, 0.40), 0.14, 0.94, 16, (1.0, 0.78, 0.52)),
+    ('LED_W3_S', (9.08,  -7.25, 2.04), (9.08,  -7.25, 0.40), 0.14, 0.88, 14, (1.0, 0.78, 0.52)),
     ('LED_L2',   (16.62, -7.82, 1.50), (16.62, -9.20, 1.35), 1.65, 0.65, 24, (1.0, 0.84, 0.66)),
     ('LED_L3',   (16.62, -7.85, 0.34), (16.62, -7.85, 0.00), 1.60, 0.08, 8,  (1.0, 0.76, 0.48)),
     ('LED_WNEK', (17.52, -10.48, 1.52),(17.10, -10.48, 1.30), 0.08, 0.62, 10, (1.0, 0.78, 0.52)),
@@ -1463,9 +1548,10 @@ CAMS = {
     '02b_Sypialnia_TV_Wieczor':   ((16.55, -16.60, 1.46),(13.85, -15.10, 1.15), 22.0, 'night'),
     '03b_Lazienka_105_Kabina':    ((16.12, -8.40, 1.46), (17.20, -10.45, 1.15), 20.0, ''),
     '05b_Pralnia_103_Otwarta_RPral': ((12.95, -6.45, 1.35), (12.15, -8.18, 1.18), 21.0, 'open_tech'),
-    '06_Wiatrolap_101':           ((9.85, -5.25, 1.46),  (11.45, -7.25, 1.24), 20.0, ''),
-    '06b_Wiatrolap_Zabudowa_W3':  ((11.15, -5.22, 1.46), (8.55, -7.10, 1.20),  19.0, ''),
-    '07_Sluza_112_Otwarta':       ((7.38, -6.62, 1.44),  (8.85, -7.48, 1.12),  19.0, 'open_wardrobe'),
+    '06_Wiatrolap_101':           ((10.02, -5.12, 1.44), (11.38, -7.55, 1.32), 18.5, ''),
+    '06b_Wiatrolap_Zabudowa_W3':  ((11.24, -5.18, 1.42), (9.22, -7.28, 1.30),  19.0, ''),
+    '06c_Wiatrolap_WariantB_Polokragle': ((10.02, -5.12, 1.44), (11.38, -7.55, 1.32), 18.5, 'var_b'),
+    '07_Sluza_112_Otwarta':       ((7.42, -6.58, 1.42),  (8.85, -7.52, 1.15),  19.0, 'open_wardrobe'),
     '08_Gabinet_104_Praca':       ((14.42, -6.92, 1.48), (16.45, -4.45, 1.08), 22.0, ''),
     '08b_Gabinet_104_Tlo_Sofa':   ((16.85, -4.65, 1.46), (14.55, -6.85, 1.12), 22.0, ''),
     '09_Garderoba_106_Otwarta':   ((15.72, -12.24, 1.48),(17.45, -12.24, 1.22), 19.0, 'open_wardrobe'),
@@ -1505,6 +1591,7 @@ def apply_camera_state(k):
     is_night = (flags == 'night')
     is_open_tech = (flags == 'open_tech')
     is_open_ward = (flags == 'open_wardrobe')
+    is_var_b = (flags == 'var_b')
 
     w_bg.inputs['Strength'].default_value = 0.015 if is_night else (0.55 if is_ortho else 0.55)
     s.view_settings.exposure = 0.85 if is_night else (-0.35 if is_ortho else 0.25)
@@ -1531,6 +1618,10 @@ def apply_camera_state(k):
             col.hide_render = not is_open_tech
         elif cname in ('Fronty_Garderob', 'Drzwi_Przes_112'):
             col.hide_render = is_open_ward
+        elif cname == 'WariantA_Lustro':
+            col.hide_render = is_var_b
+        elif cname == 'WariantB_Lustro':
+            col.hide_render = not is_var_b
 
 
 ETAP_F_KEYS = ['01_Salon_Dzien', '02_Sypialnia_Dzien', '03_Lazienka_105_Umywalki', '04_Pralnia_103_Zamknieta', '05_Pralnia_103_Otwarte_CO']

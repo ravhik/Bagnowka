@@ -205,8 +205,9 @@ def build_joinery_panels():
         if t in ('okladzina', 'okladzina_w3'):
             if t == 'okladzina_w3':
                 # 3 pasy dębowe rozdzielone 2 pionowymi lustrami od podłogi do sufitu (wg inspiracji 3 z 09.11.2026)
-                for idx_p, (x0p, x1p) in enumerate(((0, 460), (840, 1800), (2720, w)), 1):
-                    des(x0p + 2, x1p - 2, 0, d, 0, h, 'dab', f'panel Ś5-{idx_p}')
+                for idx_p, (x0p, x1p) in enumerate(((0, 760), (1280, 1840), (2980, w)), 1):
+                    des(x0p + 2, x1p - 2, 0, d, 0, 2098, 'dab', f'panel Ś5-{idx_p}D')
+                    des(x0p + 2, x1p - 2, 0, d, 2102, h, 'dab', f'panel Ś5-{idx_p}G')
             else:
                 n_pan = max(1, round(w / 600))
                 pw = w / n_pan
@@ -241,9 +242,9 @@ def build_joinery_panels():
                 des(2, w * 0.42 - 2, 0, 19, 103, h - 3, 'kaszmir', 'front szafy 1')
                 des(w * 0.42 + 2, w - 2, 0, 19, 103, h - 3, 'kaszmir', 'front szafy 2')
         elif t in ('szafa_u', 'szafa_gosp', 'szafa_pok', 'szafa_gard', 'szafa_syp'):
-            n = {'E10': 4, 'E11': 2, 'E12': 2, 'R03': 1, 'O05': 2, 'G01': 3, 'G02': 3, 'B01': 5}.get(k, max(1, round(w / 620)))
+            n = {'E10': 4, 'E10a': 2, 'E10b': 2, 'E11': 3, 'E12': 2, 'R03': 1, 'O05': 2, 'G01': 3, 'G02': 3, 'B01': 5}.get(k, max(1, round(w / 620)))
             L = w / n
-            mat_f = 'kaszmir' if k == 'B01' else 'biel' if k in ('E10', 'E11', 'E12', 'R03') else 'len'
+            mat_f = 'kaszmir' if k == 'B01' else 'biel' if k in ('E10', 'E10a', 'E10b', 'E11', 'E12', 'R03') else 'len'
             des(0, w, 50, d - 15, 0, 100, 'cokol', 'cokół')
             for j in range(n):
                 aa, bb = j * L, (j + 1) * L

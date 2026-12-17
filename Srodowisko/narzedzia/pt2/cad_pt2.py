@@ -14,7 +14,8 @@
 - PT02-R02 (1:20): Rozwinięcia ścian — 1.03 Pralnia (W/E/S), 1.06 Garderoba wnętrza, 1.12 Śluza, 1.07 Sypialnia
 - PT02-D01 (1:10): Detale montażowe rozdzielnic (CO02/SW11, RPral/SW10, RG-E/SW01a) i schemat jednokreskowy 22 kW!
 """
-import math, sys
+import math, os, sys
+os.environ['BAG_PILOT'] = 'Srodowisko/_build/parter'
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -498,9 +499,9 @@ def build_all_18_sheets():
 
     # 10–15. PT02-W01..W06 (1:25) — CZYSTE, ZWYMIAROWANE KARTY STREF BEZ ŚMIECI SĄSIEDNICH POMIESZCZEŃ!
     zones = [
-        ('W01', '1.01 Wiatrołap + 1.12 Garderoba (RZUT_WERSJA 3 + 09.11.2026)', 25, (9100, -6650), box(6350, -8520, 11720, -4720), ['1.01', '1.12'],
-         ([6580, 7180, 8580, 9080, 9680, 11520], -4580), ([-8302, -7682, -6862, -6462, -4900], 6220),
-         'UKŁAD WG RZUT_WERSJA 3 + 09.11.2026: ściana SW09 bez zmian (okładzina dąb 0–280, 2 pionowe lustra 0–278 cm z LED K2, konsola 90×28×16 przy Dz1, pufa Ø44). Garderoba 1.12: usunięta działówka SW07, blok szaf + podwójna szafka na buty od płn. + siedzisko z wieszakami + drzwi przesuwne.'),
+        ('W01', '1.01 Wiatrołap + 1.12 Garderoba (RZUT_WERSJA 3 + ścianka loftowa)', 25, (9100, -6650), box(6350, -8520, 11720, -4720), ['1.01', '1.12'],
+         ([6575, 7160, 8240, 8855, 9340, 9900, 11525], -4580), ([-8304, -7724, -6780, -6350, -4915], 6220),
+         'RZUT_WERSJA 3 + 09.11.2026: ściana SW09 (okładzina dąb + 2 lustra 0–280 cm z LED K2 [lub opcja B: półokrągłe], lewitująca konsola 105×25, pufa Ø54). Ścianka E06: przeszklona loftowa do sufitu 280 cm z drzwiami 95×276 (otw. do 1.02). Garderoba 1.12: blok E12a (szafa 51 + 4 wieszaki 101), buty E12b (2×52), siedzisko E12c, szafy E10a/b+E11, drzwi przesuwne E13.'),
         ('W02', '1.03 Pralnia + 1.02 Komunikacja', 25, (13100, -7150), box(11480, -9980, 15520, -4720), ['1.03', '1.02'],
          ([11675, 12278, 12925, 13525, 13660], -4580), ([-8304, -7360, -6440, -5740, -4900], 11340),
          'ZSYNCHRONIZOWANO Z PD09 (P-105): kosz R02 pod nową osią zrzutu WK-01 (11920,-6760), szafa R03 między R01 a R02. Przedścianka GK R05 pod CO02 + zabudowa RPral (SW10).'),
