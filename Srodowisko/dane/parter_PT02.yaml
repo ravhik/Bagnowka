@@ -506,13 +506,13 @@ produkty:
     zrodlo: E5 poz. 85 / katalog.yaml
   RTV-TV75:
     kat: RTV
-    prod: Samsung
-    model: QE75Q80C (75″ bez wnęki, sypialnia 1.07)
-    wym: 1670×47×960
+    prod: Sony
+    model: BRAVIA 75″ — BRAVIA 7 (K-75XR70) lub BRAVIA 8 (K-75XR80), wybór inwestora (sypialnia 1.07, panel bez wnęki)
+    wym: ok. 1674×50×964 — do potwierdzenia z kartą producenta (VESA 300×300 — do potwierdzenia)
     mat: czarne szkło
-    cena_pln: 6500
-    status: proponowany
-    zrodlo: supialnia.pdf / E5-09
+    cena_pln: 8000
+    status: proponowany — wytyczna inwestora 2026-12-18 (Sony 75″); cena orientacyjna — założenie
+    zrodlo: wytyczna inwestora 2026-12-18; supialnia.pdf
   RTV-DENON:
     kat: RTV
     prod: Denon
@@ -1238,97 +1238,101 @@ meble:
   B01:
   - '1.07'
   - szafa_syp
-  - 13656
-  - -13460
+  - 13655
+  - -13494
   - 600
-  - 3420
+  - 3460
   - 2780
   - E
-  - Szafa kaszmirowa F4 w przejściu 3,42 mb (5 modułów, 121 cm przejścia, LED nocny SM5 w cokole)
+  - Szafa SZ-P w przejściu 3,46 mb — 6 skrzydeł 560 F4 kaszmir otwieranych + blenda 100 z KL8; bok od sypialni dąb F2; LED
+    nocny SM5a pod korpusem, LED SM10 wewnątrz
   - II
   - na wymiar
   B02:
   - '1.07'
   - lozko_180
-  - 15505
-  - -16220
+  - 15465
+  - -16380
   - 2120
   - 1960
   - 1150
   - W
-  - Łóżko Tapirobek 180×200 (Zoya 40266, wysoki zagłówek z poświatą LED z tyłu)
+  - Łóżko Tapirobek 180×200 (Zoya 40266) w osi ściany wsch. y −15,40 = oś TV, zagłówkiem do boazerii BZ
   - I
   - MEB-LOZKO-SYP
   B03:
   - '1.07'
   - szafka_noc
-  - 17145
-  - -14220
-  - 480
-  - 440
-  - 520
+  - 17185
+  - -14157
+  - 400
+  - 500
+  - 550
   - W
-  - Szafka nocna płn. dąb F2 z 2 szufladami (pod kinkietem SM2 i gniazdem GN10)
+  - Szafka nocna płn. WISZĄCA h +0,25…+0,55 (model domu — uproszczenie stojące), 2 szuflady F4, dąb F2, LED SM9N + czujnik
+    PNO-N pod spodem
   - II
   - na wymiar
   B04:
   - '1.07'
   - szafka_noc
-  - 17145
-  - -16700
-  - 480
-  - 440
-  - 520
+  - 17185
+  - -17143
+  - 400
+  - 500
+  - 550
   - W
-  - Szafka nocna płd. dąb F2 z 2 szufladami (pod kinkietem SM3 i gniazdem GN11)
+  - Szafka nocna płd. WISZĄCA h +0,25…+0,55 (model domu — uproszczenie stojące), LED SM9S + PNO-S
   - II
   - na wymiar
   B05:
   - '1.07'
   - sciana_tv75
-  - 13656
-  - -16120
-  - 110
+  - 13655
+  - -16250
+  - 60
   - 1700
   - 2200
   - E
-  - Płytka zabudowa TV Ś8 dąb F2 bez wnęki (h +780…+2200) + LED SM7 + TV Samsung 75″ (oś +1220)
+  - TV Sony BRAVIA 75″ (oś +1,25) na płaskim panelu dębowym PTV 3775 × 60 od podłogi do stropu (bez wnęki), Ambilight DIY
+    z GN12
   - II
   - RTV-TV75
   B06:
   - '1.07'
   - roslina
-  - 13720
-  - -17000
-  - 480
-  - 480
-  - 1550
+  - 13745
+  - -17130
+  - 420
+  - 420
+  - 1700
   - E
-  - Fikus / oliwka w ceramicznej donicy w narożu przy oknie O4-S
+  - Drzewko (oliwka / fikus) w donicy Ø42 w narożu przy oknie O4
   - II
   - proponowany
   B07:
   - '1.07'
   - komoda_rtv
-  - 13656
-  - -16070
-  - 400
-  - 1600
-  - 750
+  - 13715
+  - -16700
+  - 405
+  - 2600
+  - 600
   - E
-  - Niska komoda F1/F2 160×40×75 pod TV 75″ (fronty na klik, przepust kablowy)
+  - Konsola WISZĄCA pod TV 260 × 40,5 × 35, h +0,25…+0,60 (model domu — uproszczenie stojące), klapy F4 push, blat dąb, LED
+    SM7 nad i SM5c pod
   - II
   - na wymiar
   B08:
   - '1.07'
   - dywan
-  - 14600
-  - -16680
+  - 14705
+  - -16875
   - 2400
   - 2950
   - 14
   - W
-  - Dywan wełniany miękki 240×295 pod łóżkiem (wystaje po 50 cm na boki)
+  - Dywan wełniany 240 × 295 pod łóżkiem
   - II
   - proponowany
   W01:
@@ -1673,19 +1677,19 @@ karnisze_extra:
     naped: null
   K-O4S:
     rect:
-    - 13860
+    - 13655
     - -17305
-    - 17420
-    - -17155
+    - 17625
+    - -17145
     z:
     - 2650
     - 2800
     pom: '1.07'
     zaslona:
-      od: 13880
-      do: 17400
-      pakiet_l: 480
-      pakiet_p: 480
+      od: 13685
+      do: 17595
+      pakiet_l: 555
+      pakiet_p: 640
     led: SM4
     naped: N4
 wentylacja:

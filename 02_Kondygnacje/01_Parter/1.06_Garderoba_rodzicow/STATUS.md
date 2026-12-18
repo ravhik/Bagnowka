@@ -1,9 +1,29 @@
 # 1.06 — Garderoba rodziców
 
-- **Status ogólny:** `SZKIC_PT02 (4,0 mb szaf G01/G02, SW14 pełna)`
-- **Bramka 1 — Funkcja 2D (`01_funkcja/`):** szkic bazowy PT02 / P4 F
-- **Bramka 2 — Wnętrze 3D (`02_wnetrze/`):** szkic bazowy PT02
-- **Bramka 3 — Instalacje (`03_instalacje/`):** oczekuje na zamrożenie Bramki 1 i 2 (wyciąg bazowy wygenerowany)
+- **Status ogólny:** `KONCEPCJA_DO_AKCEPTACJI` (2026-12-18). Propozycja **D1**: ścianki działowe przy garderobie zastąpione zabudową meblową, tak jak w wiatrołapie 1.01/1.12. Model domu (`budynek.yaml`, meble G01/G02 w `pokoj.yaml`) zostaje w układzie PB do decyzji inwestora.
+- **Bramka 1 — Funkcja 2D (`01_funkcja/`):** **DO AKCEPTACJI.** Arkusze wspólne z sypialnią 1.07: `F-1.06_1.07_01_Rzut` (1:20) i `F-1.06_1.07_02_Rozwiniecia` (1:25, widoki E, F, G) w parach `.pdf` + `.dwg`; `PT02-W05.pdf` — poprzedni szkic.
+- **Bramka 2 — Wnętrze 3D (`02_wnetrze/`):** **DO AKCEPTACJI.** `06a_Garderoba_Wieczor` — otwarte zabudowy G01/G02 z LED pod półkami; `09_Garderoba_106_Otwarta` — poprzedni szkic.
+- **Bramka 3 — Instalacje (`03_instalacje/`):** czeka na zamrożenie Bramek 1 i 2. Propozycje: GN55 h 1,10 w G02 (przy h 0,30 byłoby za cokołem), GN56 i Ga2 na ścianie meblowej ZG-S, CZ2 w osi przejścia (dziś nad zabudową G02 — zasłonięty).
+
+## Ściany murowane czy zabudowa? — rekomendacja: zabudowa meblowa (D1)
+| | Ścianki murowane wg PB | Zabudowa meblowa (propozycja) |
+|---|---|---|
+| Powierzchnia garderoby | 4,44 m² | **4,74 m²** |
+| Przejście między szafami | 1008 mm | **1100 mm** (szuflada 500 + osoba) |
+| Drzwi kasetowe (wytyczna) | kaseta w murze SW15 przy łazience | **kieszeń w ścianie meblowej ZG-W**, bez kucia |
+| Od przejścia sypialni | tynk | **ściana dębowa F2 z lustrem 600 × 1900** — przedłużenie linii dębu |
+| Od sypialni | tynk | **boazeria BZ** owinięta z łóżka |
+| Wykonawca | murarz + tynkarz + stolarz | jeden stolarz, jak w 1.01/1.12 |
+| Akustyka | lepsza | słabsza (wełna 24 mm, uszczelki) — w obrębie apartamentu rodziców akceptowalna |
+| Formalności | — | zmiana PB do wiadomości autora; ścianki nienośne — potwierdzić z PW K |
+
+Zostają murowane: SW14 (do łazienki 1.05) i SW15 przy łazience (y −11,12…−9,90).
+
+## Zabudowa
+- **ZG-W** (gr. 100: 18 + 64 + 18) od przejścia, dąb F2, kieszeń drzwi kasetowych 800 × 2100 (światło 760), lustro, puszka TS06 w przestrzeni 64 mm.
+- **ZG-S** (gr. 60: 18 + wełna 24 + 18) od sypialni, plecy G01.
+- **G01** (płd.) 2060 × 600, otwarta: drążki podwójne | drążek długi | 4 szuflady F4 + półki, LED Ga2.
+- **G02** (płn.) 2060 × 600, otwarta: półki na buty | 4 szuflady + półki | drążek długi, LED Ga1.
 
 ## Uwagi inwestora (do wpisania / doprecyzowania)
 - _(Wpisz tutaj decyzje i poprawki dla tego pomieszczenia)_

@@ -2,7 +2,7 @@ pomieszczenie: '1.06'
 nazwa: Garderoba rodziców
 kondygnacja: Parter
 powierzchnia_m2: null
-status: SZKIC_PT02 (4,0 mb szaf G01/G02, SW14 pełna)
+status: 'KONCEPCJA_DO_AKCEPTACJI (2026-12-18 — propozycja D1: zabudowa meblowa zamiast ścianek SW16 i SW15; model domu bez zmian do decyzji)'
 posadzka:
   kod: P3
   mat: panel
@@ -40,3 +40,17 @@ meble:
   - 'Zabudowa garderoby płn. 2,0 mb (przy pełnej ścianie SW14): półki na buty, szuflady z organizerami, LED Ga1, rewizja SM5'
   - II
   - na wymiar
+koncepcja_2026_12_18:
+  zrodlo_geometrii: Srodowisko/narzedzia/pt2/syp_dane.py
+  arkusze: [01_funkcja/F-1.06_1.07_01_Rzut, '01_funkcja/F-1.06_1.07_02_Rozwiniecia (widoki E, F, G)']
+  wizualizacje: [02_wnetrze/06a_Garderoba_Wieczor]
+  decyzja_D1: >-
+    Ścianki SW16 i SW15 (odcinek przy garderobie, y −13,48…−11,12) zastąpione ścianami meblowymi ZG-S (gr. 60: 18 + wełna 24 + 18,
+    od sypialni boazeria BZ) i ZG-W (gr. 100: 18 + 64 + 18, od przejścia dąb F2, kieszeń drzwi kasetowych 800, lustro 600 × 1900).
+    SW14 i SW15 przy łazience zostają murowane. Garderoba 4,74 m² (było 4,44), przejście 1100 (było 1008). Wymaga akceptacji
+    inwestora, informacji autora PB i potwierdzenia z PW K, że ścianki są nienośne; po akceptacji — zmiana budynek.yaml i pozycji G01/G02.
+  meble_po_akceptacji:
+    G01: [15565, -13434, 2060, 600, 2780, N, 'otwarta, dąb jasny: drążki podwójne | drążek długi | 4 szuflady F4 + półki, LED Ga2']
+    G02: [15565, -11734, 2060, 600, 2780, S, 'otwarta: półki na buty | 4 szuflady + półki | drążek długi, LED Ga1']
+  drzwi_D-1.06: kasetowe 800 × 2100 bezprzylgowe dąb F2 w ścianie meblowej ZG-W, światło 760 (y −12,64…−11,88) — wytyczna inwestora
+  punkty_bramka_3: GN55 h 1,10 w G02, GN56 i Ga2 na ZG-S, CZ2 w osi przejścia (y −12,28) — syp_dane.PUNKTY

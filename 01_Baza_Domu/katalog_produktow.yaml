@@ -226,13 +226,13 @@ produkty:
     zrodlo: E5 poz. 85 / katalog.yaml
   RTV-TV75:
     kat: RTV
-    prod: Samsung
-    model: QE75Q80C (75″ bez wnęki, sypialnia 1.07)
-    wym: 1670×47×960
+    prod: Sony
+    model: BRAVIA 75″ — BRAVIA 7 (K-75XR70) lub BRAVIA 8 (K-75XR80), wybór inwestora (sypialnia 1.07, panel bez wnęki)
+    wym: ok. 1674×50×964 — do potwierdzenia z kartą producenta (VESA 300×300 — do potwierdzenia)
     mat: czarne szkło
-    cena_pln: 6500
-    status: proponowany
-    zrodlo: supialnia.pdf / E5-09
+    cena_pln: 8000
+    status: proponowany — wytyczna inwestora 2026-12-18 (Sony 75″); cena orientacyjna — założenie
+    zrodlo: wytyczna inwestora 2026-12-18; supialnia.pdf
   RTV-DENON:
     kat: RTV
     prod: Denon
