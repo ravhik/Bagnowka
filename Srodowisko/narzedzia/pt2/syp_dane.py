@@ -62,23 +62,50 @@ def elementy():
         # pionowy frez uchwytowy przy krawędzi otwierania (pary skrzydeł otwierane od środka modułu)
         yf = yb - 8 if i % 2 == 0 else ya
         a(_box(f"SZP-U{i + 1}", "uchwyt", "cokol", XW + 598, yf, 950, XW + 601, yf + 8, 1550, "frez uchwytowy 8 × 600 (czarny)", rzut=False))
-    a(_box("SZP-bok", "bok", "dab", XW, YR - 18, 0, XW + 600, YR, H, "bok szafy od sypialni — fornir dąb F2 (łączy szafę z panelem TV)", rzut=True))
+    a(_box("SZP-bok", "bok", "kaszmir", XW, YR - 18, 0, XW + 600, YR, H, "bok szafy od sypialni — F4 kaszmir (rev. 2: mniej dębu na ścianie TV)", rzut=True))
     a(_box("SM10", "led", "led4k", XW + 560, y0 + 30, 2740, XW + 570, y1 - 30, 2746, "SM10 — LED wnętrza szafy 3000 K, CRI ≥ 90, kontaktrony skrzydeł", rzut=False, warstwa="O-LED"))
 
-    # ============================================================ 2. ŚCIANA TV — panel dębowy od szafy do okna + konsola + TV Sony 75″
-    ypn, yps = y0 - 18, YS
-    a(_box("PTV", "panel", "dab", XW, yps, 10, XW + 60, ypn, H - 10, "Panel TV: fornir dąb F2 pionowe usłojenie, 3775 × 60 × 2780, frezy pionowe co 632 (symetria do osi TV)"))
-    for yf in (OS + 632 * 2, OS + 632, OS, OS - 632, OS - 632 * 2):
-        a(_box(f"PTV-frez{yf}", "frez", "cokol", XW + 56, yf - 2, 10, XW + 61, yf + 2, H - 10, "frez 4 mm", rzut=False))
-    a(_box("KTV", "konsola", "kaszmir", XW + 60, OS - 1300, 250, XW + 460, OS + 1300, 575, "Konsola wisząca pod TV 2600 × 400 × 350 (h +250…+600): fronty F4 push, przepust kabli do panelu"))
-    a(_box("KTV-blat", "blat", "dab", XW + 60, OS - 1300, 575, XW + 465, OS + 1300, 600, "blat konsoli dąb F2 25 mm", rzut=False))
+    # ============================================================ 2. ŚCIANA TV (rev. 2, 2026-12-18) — kompozycja symetryczna względem osi TV:
+    #   narożnik z rośliną 605 | konsola stojąca 2600 z cofniętym cokołem | regał 588 + bok szafy 18 (= 606)
+    #   za TV zabudowa z płyt (akcent szałwiowy z palety sypialni) odsunięta od ściany, LED na obwodzie (halo), uchwyt TV ukryty w wycięciu
+    K0, K1 = OS - 1300, OS + 1300                 # konsola
+    KD, KH, CH, CR = 350, 480, 100, 80             # głębokość od tynku, wysokość blatu, wysokość cokołu, cofnięcie cokołu
+    a(_box("KTV-top", "blat", "kaszmir", XW, K0, KH - 19, XW + KD, K1, KH, "Konsola stojąca 2600 × 350 × 480 z cofniętym cokołem (efekt lewitacji): korpus i fronty F4 kaszmir"))
+    a(_box("KTV", "konsola", "kaszmir", XW + 40, K0, CH, XW + KD - 19, K1, KH - 19, "korpus konsoli (za nim 40 mm na kable)", rzut=False))
+    a(_box("KTV-cok", "cokol", "cokol", XW + 40, K0 + 40, 0, XW + KD - CR, K1 - 40, CH, "cokół cofnięty 80, czarny mat, nóżki regulowane", rzut=False))
     for i in range(4):
-        ya = OS - 1300 + i * 650 + 1.5
-        a(_box(f"KTV-F{i + 1}", "front", "kaszmir", XW + 460, ya, 252, XW + 465, ya + 647, 573, "klapa F4 647 × 321, push-to-open", rzut=False))
-    a(_box("SM5c", "led", "led", XW + 400, OS - 1280, 244, XW + 440, OS + 1280, 250, "SM5c — LED nocny pod konsolą (ta sama linia co cokół szafy, PIR08)", rzut=False, warstwa="O-LED"))
-    a(_box("SM7", "led", "led", XW + 60, OS - 1290, 600, XW + 70, OS + 1290, 606, "SM7 — LED w krawędzi panelu nad konsolą, światło po dębie w górę (ściemniane)", rzut=False, warstwa="O-LED"))
-    a(_box("TV", "tv", "szklo_cz", XW + 90, OS - 837, 768, XW + 140, OS + 837, 1732,
-           "TV Sony BRAVIA 75″ (ok. 1674 × 964 × 50 mm — do potwierdzenia z kartą producenta), uchwyt płaski VESA w wycięciu panelu, oś h +1250, Ambilight DIY", warstwa="W-AGD"))
+        ya = K0 + i * 650 + 1.5
+        a(_box(f"KTV-F{i + 1}", "front", "kaszmir", XW + KD - 19, ya, CH + 2, XW + KD, ya + 647, KH - 21, "front F4 647 × 357, push-to-open", rzut=False))
+    a(_box("SM5c", "led", "led", XW + KD - CR + 5, K0 + 60, CH - 8, XW + KD - CR + 20, K1 - 60, CH, "SM5c — LED nocny we wnęce cokołu konsoli (linia z cokołem szafy, PIR08)", rzut=False, warstwa="O-LED"))
+    # zabudowa za TV: rama ukryta 50 + płyta MDF 19 lakier supermat; wycięcie 900 × 450 na uchwyt i puszki (zakryte przez TV)
+    P0, P1, PZ0, PZ1 = OS - 1200, OS + 1200, 600, 2300
+    a(_box("PTV-ram", "rama", "cokol", XW, P0 + 120, PZ0 + 120, XW + 50, P1 - 120, PZ1 - 120, "rama ukryta z listew 50 × 40 (kotwy do SW18)", rzut=False))
+    a(_box("PTV", "panel", "akcent_syp", XW + 50, P0, PZ0, XW + 69, P1, PZ1,
+           "Zabudowa za TV 2400 × 1700, płyta MDF 19 lakier supermat (akcent sypialni 98A196) odsunięta 50 od ściany; wycięcie 900 × 450 na uchwyt TV i puszki"))
+    for k, (ya, yb, za, zb) in (("G", (P0 + 30, P1 - 30, PZ1 - 32, PZ1 - 26)), ("D", (P0 + 30, P1 - 30, PZ0 + 26, PZ0 + 32)),
+                                 ("L", (P0 + 26, P0 + 32, PZ0 + 30, PZ1 - 30)), ("P", (P1 - 32, P1 - 26, PZ0 + 30, PZ1 - 30))):
+        a(_box(f"SM7-{k}", "led", "led", XW + 40, ya, za, XW + 50, yb, zb, "SM7 — LED na obwodzie tylnej strony zabudowy TV (halo na ścianie), 2700 K, ściemniany", rzut=False, warstwa="O-LED"))
+    a(_box("TV", "tv", "szklo_cz", XW + 104, OS - 837, 768, XW + 154, OS + 837, 1732,
+           "TV Sony BRAVIA 75″ (ok. 1674 × 964 × 50 — do potwierdzenia), uchwyt płaski VESA w wycięciu zabudowy (niewidoczny), szczelina 35 mm na Ambilight DIY, oś h +1250", warstwa="W-AGD"))
+    # regał w narożniku przy szafie: dół zamknięty w linii blatu konsoli, góra otwarta z półkami dąb i LED w bokach
+    R0, R1 = K1, YR - 18
+    a(_box("REG", "obrys", "kaszmir", XW, R0, 0, XW + KD, R1, H - 20, "Regał przy szafie 588 × 350 × 2780: dół szafka F4 (h do +0,48), góra otwarta — 4 półki dąb F2, tył akcent, LED w bokach"))
+    a(_box("REG-cok", "cokol", "cokol", XW + 40, R0 + 40, 0, XW + KD - CR, R1 - 40, CH, "cokół cofnięty", rzut=False))
+    a(_box("REG-d", "korpus", "kaszmir", XW, R0, CH, XW + KD - 19, R1, KH, "szafka dolna", rzut=False))
+    a(_box("REG-F", "front", "kaszmir", XW + KD - 19, R0 + 1.5, CH + 2, XW + KD, R1 - 1.5, KH - 2, "drzwiczki F4 push-to-open", rzut=False))
+    a(_box("REG-bS", "bok", "kaszmir", XW, R0, KH, XW + KD, R0 + 18, H - 38, "bok regału", rzut=False))
+    a(_box("REG-bN", "bok", "kaszmir", XW, R1 - 18, KH, XW + KD, R1, H - 38, "bok regału", rzut=False))
+    a(_box("REG-g", "polka", "kaszmir", XW, R0, H - 38, XW + KD, R1, H - 20, "wieniec górny", rzut=False))
+    a(_box("REG-t", "plecy", "akcent_syp", XW, R0 + 18, KH, XW + 12, R1 - 18, H - 38, "plecy w kolorze zabudowy TV", rzut=False))
+    for zp in (880, 1280, 1680, 2080):
+        a(_box(f"REG-p{zp}", "polka", "dab", XW + 12, R0 + 18, zp, XW + KD - 10, R1 - 18, zp + 25, "półka dąb F2 25", rzut=False))
+    for k, (ya, yb) in (("S", (R0 + 18, R0 + 24)), ("N", (R1 - 24, R1 - 18))):
+        a(_box(f"SM7R-{k}", "led", "led", XW + KD - 45, ya, KH + 20, XW + KD - 30, yb, H - 60, "SM7 — LED pionowy w boku regału (ten sam kanał co halo)", rzut=False, warstwa="O-LED"))
+    a(_box("SM5b", "led", "led", XW + KD - CR + 5, R0 + 60, CH - 8, XW + KD - CR + 20, R1 - 60, CH, "SM5b — LED nocny we wnęce cokołu regału", rzut=False, warstwa="O-LED"))
+    for i, (zp, kol_) in enumerate(((905, "tk3"), (1305, "tk1"), (1705, "tk2"))):
+        for j in range(5 - i):
+            a(_box(f"REG-k{i}{j}", "ksiazka", kol_ if j % 2 else "tk2", XW + 40, R0 + 60 + j * 34, zp, XW + 250, R0 + 88 + j * 34, zp + 240 - 20 * (j % 3), "książka", rzut=False))
+    a(_box("REG-waz", "dekor", "donica", XW + 120, R1 - 200, 2105, XW + 230, R1 - 90, 2330, "wazon", rzut=False))
     a(_box("DON", "roslina", "donica", XW + 90, -17130, 0, XW + 510, -16710, 480, "Kwiat w donicy Ø420 w narożniku przy oknie (wytyczna inwestora)", warstwa="W-MEBLE"))
 
     # ============================================================ 3. ŚCIANA ZA ŁÓŻKIEM — boazeria dąb h 1,30 + LED, owinięta na ścianę płn.
@@ -197,8 +224,8 @@ PUNKTY = [  # id, pom, rodzaj, x, y, h, opis, zmiana względem punkty_parter_baz
     ("SM2", "1.07", "kinkiet", XE - 40, YC_N, 1150, "kinkiet przy łóżku płn.: ruchoma głowica do czytania + światło w górę, 2700 K, CRI ≥ 90", "h 0,75 → 1,15; y −13,98 → oś szafki −13,91"),
     ("SM3", "1.07", "kinkiet", XE - 40, YC_S, 1150, "kinkiet przy łóżku płd.", "h 0,75 → 1,15; y −16,49 → oś szafki −16,89"),
     ("SM4", "1.07", "LED", XE - 20, YS + 155, 2645, "LED w maskownicy karnisza od ściany do ściany (ściemniany)", "maskownica 13,66…17,63 (było 13,86…17,42)"),
-    ("SM5", "1.07", "LED", 14238, -10127, 1100, "LED nocny: cokół szafy SM5a + spód konsoli TV SM5c, jeden zasilacz, PIR08", "dodany odcinek SM5c pod konsolą"),
-    ("SM7", "1.07", "LED", XW + 60, OS + 1150, 450, "LED w krawędzi panelu TV nad konsolą, 2700 K, ściemniany; zasilanie w konsoli", "1 kanał 2700 K zamiast 2 (CCT); punkt w konsoli"),
+    ("SM5", "1.07", "LED", 14238, -10127, 1100, "LED nocny: cokół szafy SM5a + regału SM5b + konsoli SM5c, jeden zasilacz, PIR08", "dodane odcinki SM5b, SM5c we wnękach cokołów"),
+    ("SM7", "1.07", "LED", XW, OS + 1100, 700, "LED halo na obwodzie zabudowy TV + pionowe w regale, 2700 K, ściemniany; wypust 24 V za zabudową", "1 kanał 2700 K zamiast 2 (CCT); efekt kinowy daje Ambilight DIY z GN12"),
     ("SM8", "1.07", "LED", XE - 40, YR - 60, 1250, "LED w górnej krawędzi boazerii za łóżkiem + ściana płn., ściemniany", "NOWY — kanał zwolniony przez SM7"),
     ("SM9N", "1.07", "LED", XE - 40, YC_N, 400, "wypust 230 V za szafką płn. → zasilacz 24 V 15 W w szafce → LED pod szafką", "NOWY — zastępuje LN02 (wyjście LN02)"),
     ("SM9S", "1.07", "LED", XE - 40, YC_S, 400, "wypust 230 V za szafką płd. → zasilacz w szafce → LED pod szafką", "NOWY — to samo wyjście co SM9N"),
@@ -210,10 +237,10 @@ PUNKTY = [  # id, pom, rodzaj, x, y, h, opis, zmiana względem punkty_parter_baz
     ("KL6", "1.07", "łącznik", XE - 40, YC_N - 170, 700, "2 klawisze nad szafką od strony łóżka: SM2, scena Dobranoc", "h 0,70; y −13,73 → −14,08"),
     ("KL7", "1.07", "łącznik", XE - 40, YC_S + 170, 700, "2 klawisze nad szafką od strony łóżka: SM3, scena Dobranoc", "y −16,87 → −16,72"),
     ("KL8", "1.07", "łącznik", XW + 600, YNP - BLENDA_N / 2, 1050, "4 klawisze przy wejściu, w stałej blendzie szafy (strona klamki D-1.07)", "BŁĄD bazy: x 15,15 w świetle drzwi 14,36…15,28"),
-    ("GN58", "1.07", "gniazdo", XW + 60, OS - 1100, 400, "2 × 2P+Z w konsoli za klapą (soundbar, ładowarki)", "z narożnika za donicą (h 0,30 — zasłonięte) do konsoli"),
-    ("GN12", "1.07", "gniazdo", XW + 60, OS - 350, 1250, "RTV 3 × 2P+Z za TV poza płytą uchwytu VESA (TV, Ambilight DIY)", "y −15,25 → −15,75; h 1,20 → 1,25"),
-    ("HD01", "1.07", "przepust", XW + 60, OS + 300, 1250, "przepust w panelu za TV → kanał → konsola (HDMI, zasilanie)", "y −15,37 → −15,10"),
-    ("TH02", "1.07", "czujnik", 13955, YR - 18, 1500, "czujnik CO₂/RH/T na boku szafy od sypialni", "BŁĄD bazy: punkt 14,65/−13,56 nie leży na ścianie"),
+    ("GN58", "1.07", "gniazdo", XW, OS - 1100, 300, "2 × 2P+Z w przestrzeni kablowej konsoli (soundbar, ładowarki)", "z narożnika za donicą (zasłonięte) do konsoli"),
+    ("GN12", "1.07", "gniazdo", XW, OS - 300, 1250, "RTV 3 × 2P+Z na ścianie w wycięciu zabudowy, obok uchwytu (TV, Ambilight DIY)", "y −15,25 → −15,70; h 1,20 → 1,25"),
+    ("HD01", "1.07", "przepust", XW, OS + 300, 1250, "przepust w wycięciu zabudowy → przestrzeń za zabudową → konsola (HDMI, zasilanie)", "y −15,37 → −15,10"),
+    ("TH02", "1.07", "czujnik", 14105, YR - 18, 1500, "czujnik CO₂/RH/T na boku szafy od sypialni (obok regału)", "BŁĄD bazy: punkt 14,65/−13,56 nie leży na ścianie"),
     ("N3", "1.07", "napęd", 16260, YS, 2450, "zasilanie żaluzji fasadowej — puszka nad nadprożem przy ościeżu wsch.", "BŁĄD bazy: h 1,10, 20 mm od ościeża O4 (KP-01)"),
     ("N4", "1.07", "napęd", XW + 80, YS + 80, 2700, "zasilanie napędu karnisza w maskownicy (narożnik zach.)", "BŁĄD bazy: h 1,10 w świetle okna O4"),
     ("SM1c", "1.07", "downlight", 14860, OS + 1000, H, "downlight w strop (puszka przed betonowaniem)", "y −14,28 → −14,40 (oś łóżka + 1,00)"),
@@ -233,10 +260,10 @@ ERGONOMIA = [  # kryterium, projekt [mm], wymagane, źródło wymagania
     ("Szafa ↔ otwarte drzwi D-1.07 (zawiasy wsch.)", ZAWIAS_D107[0] - (XW + 600) - 44, "≥ 900", "wejście przy otwartych drzwiach"),
     ("Strona łóżka płn. (łóżko → boazeria BZ-N)", (YR - 40) - (OS + 980), "≥ 700", "dojście do łóżka"),
     ("Strona łóżka płd. (łóżko → zasłony)", (OS - 980) - (YS + 140), "≥ 700", "dojście do łóżka i okna"),
-    ("Nogi łóżka → konsola TV", (XE - 40 - 2120) - (XW + 465), "≥ 900", "ciąg przed łóżkiem"),
+    ("Nogi łóżka → konsola TV", (XE - 40 - 2120) - (XW + 350), "≥ 900", "ciąg przed łóżkiem"),
     ("Przejście garderoby (G01 ↔ G02)", (YG_N - 600) - (PART_S[1] + 600), "≥ 1000", "szuflady 500 + osoba"),
     ("Światło drzwi kasetowych do garderoby", DRZWI_G[1] - DRZWI_G[0], "≥ 700", "garderoba prywatna"),
-    ("Odległość oczu z łóżka od ekranu 75″", (XE - 40 - 300) - (XW + 140), "2300–3800", "kąt widzenia 27–36°"),
+    ("Odległość oczu z łóżka od ekranu 75″", (XE - 40 - 300) - (XW + 154), "2300–3800", "kąt widzenia 27–36°"),
 ]
 
 

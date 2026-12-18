@@ -20,7 +20,7 @@ OUT106 = ROOT / "02_Kondygnacje" / "01_Parter" / "1.06_Garderoba_rodzicow" / "02
 PAL = {  # sRGB z 01_Baza_Domu/standardy.yaml (paleta K1) + tkaniny inwestora
     "tynk": "ECE5DC", "sufit": "F4F1EC", "kaszmir": "BEB1A0", "dab": "C39C6E", "dab_jasny": "CFAE85", "podloga": "BC9A72", "cokol": "746A5E",
     "welur": "B8ADA0", "posciel": "F3EFE9", "len": "DCD3C6", "dywan": "DDD6CA", "zaslona": "D2C8BB", "czarny": "282A2E", "mosiadz": "B99968",
-    "lustro": "E4E7E8", "szklo_cz": "0B0C0E", "donica": "B68A6A", "liscie": "4E6B3A", "biel": "EFECE7", "tk1": "8E8A84", "tk2": "D9D2C7", "tk3": "5E6B74",
+    "lustro": "E4E7E8", "akcent_syp": "98A196", "szklo_cz": "0B0C0E", "donica": "B68A6A", "liscie": "4E6B3A", "biel": "EFECE7", "tk1": "8E8A84", "tk2": "D9D2C7", "tk3": "5E6B74",
 }
 
 
@@ -65,6 +65,38 @@ def mat(name, hx, rough=0.5, metal=0.0, coat=0.0, wood=False, em=0.0, em_hx=None
     return m
 
 
+def ekran():
+    """Włączony ekran TV (kadr seansu): pejzaż o zmierzchu — gradient pionowy + chmury, emisja."""
+    m = bpy.data.materials.new("EkranOn")
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes.get("Principled BSDF")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sx = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Generated"], sx.inputs[0])          # Generated: 0…1 na bryle ekranu (Z = wysokość)
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 4.0
+    nt.links.new(tc.outputs["Generated"], nz.inputs["Vector"])
+    mx = nt.nodes.new("ShaderNodeMath")
+    mx.operation = "MULTIPLY_ADD"
+    mx.inputs[1].default_value = 0.10
+    nt.links.new(nz.outputs["Fac"], mx.inputs[0])
+    nt.links.new(sx.outputs[2], mx.inputs[2])
+    cr = nt.nodes.new("ShaderNodeValToRGB")
+    E = cr.color_ramp.elements
+    E[0].position, E[0].color = 0.0, (0.02, 0.03, 0.02, 1)
+    E[1].position, E[1].color = 1.0, (0.05, 0.12, 0.35, 1)
+    for pos, col in ((0.30, (0.06, 0.08, 0.04, 1)), (0.42, (0.95, 0.42, 0.12, 1)), (0.55, (0.85, 0.55, 0.35, 1)), (0.75, (0.25, 0.35, 0.65, 1))):
+        e = E.new(pos)
+        e.color = col
+    nt.links.new(mx.outputs[0], cr.inputs["Fac"])
+    nt.links.new(cr.outputs["Color"], b.inputs["Emission Color"])
+    b.inputs["Emission Strength"].default_value = 1.0
+    b.inputs["Base Color"].default_value = (0.01, 0.01, 0.01, 1)
+    b.inputs["Roughness"].default_value = 0.15
+    return m
+
+
 def materialy(noc):
     led = 9.0 if noc else 2.0
     return {
@@ -77,7 +109,8 @@ def materialy(noc):
         "liscie": mat("Liscie", PAL["liscie"], 0.6), "biel": mat("Korpus", PAL["biel"], 0.5), "tk1": mat("Tk1", PAL["tk1"], 0.9), "tk2": mat("Tk2", PAL["tk2"], 0.9),
         "tk3": mat("Tk3", PAL["tk3"], 0.9), "led": mat("LED2700", "FFE1B2", 0.5, em=led, em_hx="FFD39A"), "led4k": mat("LED3000", "FFF1DC", 0.5, em=led, em_hx="FFE8C8"),
         "led_off": mat("LEDwyl", "E8E2D8", 0.4),
-        "szklo": mat("Szyba", "C5DAE0", 0.02, trans=0.95),
+        "szklo": mat("Szyba", "C5DAE0", 0.02, trans=0.95), "akcent_syp": mat("AkcentSyp", PAL["akcent_syp"], 0.6),
+        "ekran_on": ekran(),
     }
 
 
@@ -195,6 +228,22 @@ def swiatla(noc, tryb):
         bpy.context.collection.objects.link(o)
         o.location = Vector([v / 1000 for v in loc])
 
+    def pas(nm, p0, p1, tgt, szer, e, col=(1.0, 0.84, 0.62)):
+        """Pas świetlny (taśma LED) od p0 do p1 świecący w stronę tgt — prostokątne światło powierzchniowe z jawną orientacją."""
+        from mathutils import Matrix
+        a0, a1, t = (Vector([v / 1000 for v in q]) for q in (p0, p1, tgt))
+        c = (a0 + a1) / 2
+        xl = (a1 - a0).normalized()
+        zl = -(t - c).normalized()
+        xl = (xl - xl.dot(zl) * zl).normalized()
+        yl = zl.cross(xl)
+        ld = bpy.data.lights.new(nm, "AREA")
+        ld.energy, ld.shape, ld.size, ld.size_y, ld.color = e, "RECTANGLE", (a1 - a0).length, szer / 1000, col
+        o = bpy.data.objects.new(nm, ld)
+        bpy.context.collection.objects.link(o)
+        o.location = c
+        o.rotation_euler = Matrix((xl, yl, zl)).transposed().to_euler()
+
     def punkt(nm, loc, e, r=0.03, col=(1.0, 0.82, 0.6)):
         ld = bpy.data.lights.new(nm, "POINT")
         ld.energy, ld.shadow_soft_size, ld.color = e, r, col
@@ -211,8 +260,17 @@ def swiatla(noc, tryb):
         area("Okno_O4", (15210, -17600, 1250), (15210, -15000, 1000), 1900, 2300, 900, (0.92, 0.96, 1.0))
         area("Okno_O8", (17900, -12239, 1250), (16000, -12239, 1100), 800, 2300, 250, (0.92, 0.96, 1.0))
         return
-    # wieczór: SM1 przyciemnione, kinkiety, LED SM4, SM7, SM8, SM5; noc: tylko LED nocne SM5, SM9 (czujniki ruchu)
+    # wieczór: SM1 przyciemnione, kinkiety, LED SM4, SM7, SM8, SM5; seans: TV + halo SM7 + SM5; noc: tylko LED nocne SM5, SM9
     wieczor = tryb == "wieczor"
+    if tryb in ("wieczor", "seans"):                               # SM7: halo zabudowy TV (LED na tylnym obwodzie świeci na ścianę) + regał
+        f = 1.0 if wieczor else 0.7
+        x, P0, P1, Z0, Z1 = D.XW + 44, D.OS - 1170, D.OS + 1170, 630, 2270
+        pas("SM7_G", (x, P0, Z1), (x, P1, Z1), (D.XW, (P0 + P1) / 2, Z1 + 400), 12, 7 * f)
+        pas("SM7_D", (x, P0, Z0), (x, P1, Z0), (D.XW, (P0 + P1) / 2, Z0 - 400), 12, 5 * f)
+        pas("SM7_L", (x, P0, Z0), (x, P0, Z1), (D.XW, P0 - 400, (Z0 + Z1) / 2), 12, 5 * f)
+        pas("SM7_P", (x, P1, Z0), (x, P1, Z1), (D.XW, P1 + 400, (Z0 + Z1) / 2), 12, 5 * f)
+        for k, y, dy in (("S", D.OS + 1321, 1), ("N", D.YR - 39, -1)):
+            pas(f"SM7R_{k}", (D.XW + 300, y, 520), (D.XW + 300, y, 2720), (D.XW + 150, y + dy * 300, 1600), 12, 3.5 * f)
     if wieczor:
         for k, y in (("a", -10850), ("b", -12240), ("c", D.OS + 1000), ("d", D.OS - 1000)):
             spot(f"SM1{k}", (14860, y, D.H - 20), 6.0)
@@ -222,14 +280,14 @@ def swiatla(noc, tryb):
             area(f"SM{'2' if k == 'N' else '3'}_gora", (D.XE - 60, yc, 1210), (D.XE - 60, yc, 1800), 60, 60, 1.5)
         area("SM8_E", (D.XE - 20, D.OS, 1310), (D.XE - 20, D.OS, 2800), 30, 3800, 10)
         area("SM8_N", (16500, D.YR - 20, 1310), (16500, D.YR - 20, 2800), 2100, 30, 6)
-        area("SM7", (D.XW + 66, D.OS, 610), (D.XW + 66, D.OS, 2000), 20, 2560, 18)
         area("SM4", (15640, D.YS + 154, 2640), (15640, D.YS + 154, 0), 3900, 20, 26)
         area("Ga3", (16600, -12280, 2780), (16600, -12280, 0), 1200, 200, 20, (1.0, 0.9, 0.78))
         for k, x in (("G01", 16600), ("G02", 16600)):
             area(f"Ga_{k}", (x, -12804 if k == "G01" else -11764, 2380), (x, -12804 if k == "G01" else -11764, 0), 1900, 30, 10, (1.0, 0.93, 0.84))
     area("SM5a", (D.XW + 555, -11764, 70), (D.XW + 555, -11764, 0), 20, 3400, 6 if wieczor else 14)
-    area("SM5c", (D.XW + 420, D.OS, 244), (D.XW + 420, D.OS, 0), 30, 2560, 5 if wieczor else 10)
-    if not wieczor:
+    area("SM5c", (D.XW + 282, D.OS, 90), (D.XW + 282, D.OS, 0), 20, 2480, 4 if wieczor else 8)
+    area("SM5b", (D.XW + 282, D.OS + 1594, 90), (D.XW + 282, D.OS + 1594, 0), 20, 470, 1 if wieczor else 2)
+    if tryb == "noc":
         for k, s in (("N", 1), ("S", -1)):
             area(f"SM9{k}", (D.XE - 245, D.OS + s * 1493, 244), (D.XE - 245, D.OS + s * 1493, 0), 340, 440, 3.0)
 
@@ -238,10 +296,12 @@ WLACZONE = {  # LED świecące w danym trybie (prefiks id elementu)
     "dzien": (),
     "wieczor": ("SM4", "SM5", "SM7", "SM8", "KK-", "G01-led", "G02-led"),
     "noc": ("SM5", "SM9"),
+    "seans": ("SM5", "SM7"),
 }
 
 KADRY = {  # nazwa: (kamera [mm], cel [mm], ogniskowa, pora, katalog)
     "07a_Sypialnia_Sciana_TV_Wieczor": ((16950, -15700, 1250), (13700, -14900, 1180), 18, "wieczor", OUT107),
+    "07f_Sciana_TV_Seans": ((16750, -15500, 1100), (13700, -15300, 1330), 24, "seans", OUT107),
     "07b_Sypialnia_Lozko_Wieczor": ((14700, -17120, 1550), (17600, -14500, 850), 18, "wieczor", OUT107),
     "07c_Przejscie_LED_nocny": ((15250, -10350, 1450), (14250, -15300, 350), 18, "noc", OUT107),
     "07d_Sypialnia_Dzien": ((14250, -13650, 1600), (17200, -16700, 850), 18, "dzien", OUT107),
@@ -272,13 +332,16 @@ def scena(pora):
         sc.view_settings.look = "AgX - Base Contrast"
     except Exception:
         pass
-    sc.view_settings.exposure = {"dzien": -0.35, "wieczor": 0.2, "noc": 1.6}[pora]
+    sc.view_settings.exposure = {"dzien": -0.35, "wieczor": 0.2, "noc": 1.6, "seans": 0.6}[pora]
     noc = pora != "dzien"
     M = materialy(noc)
     powloka(M)
     wl = WLACZONE[pora]
     for e in D.elementy():
-        if e["typ"] == "szafa_gard":                         # obrys zabudowy garderoby — tylko do rzutu
+        if e["typ"] in ("szafa_gard", "obrys"):              # obrysy zabudów — tylko do rzutu
+            continue
+        if e["typ"] == "tv" and pora == "seans":
+            box(e["id"], e["b"], M["ekran_on"])
             continue
         if e["typ"] == "led" and not any(e["id"].startswith(p) for p in wl):
             box(e["id"], e["b"], M["led_off"])

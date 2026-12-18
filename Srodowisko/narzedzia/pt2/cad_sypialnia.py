@@ -38,16 +38,16 @@ KOL = {  # wypełnienia [RGB] — jasne odcienie materiałów, czytelne w druku
     'dab': (228, 208, 180), 'dab_jasny': (236, 222, 200), 'kaszmir': (226, 220, 210), 'biel': (247, 246, 243), 'cokol': (120, 112, 104),
     'welur': (216, 208, 198), 'posciel': (251, 250, 247), 'len': (238, 232, 222), 'dywan': (240, 236, 229), 'zaslona': (232, 226, 216),
     'czarny': (64, 64, 68), 'mosiadz': (204, 180, 136), 'lustro': (214, 228, 236), 'szklo_cz': (52, 52, 58), 'donica': (200, 166, 136),
-    'led': (255, 206, 110), 'led4k': (255, 226, 170), 'sufit': (247, 246, 243), 'tk1': (196, 194, 190), 'tk2': (226, 221, 212), 'tk3': (172, 182, 190),
+    'led': (255, 206, 110), 'akcent_syp': (196, 204, 194), 'akcent': (196, 204, 194), 'led4k': (255, 226, 170), 'sufit': (247, 246, 243), 'tk1': (196, 194, 190), 'tk2': (226, 221, 212), 'tk3': (172, 182, 190),
 }
-NR = {'SZP': 1, 'SZP-bok': 2, 'PTV': 3, 'KTV': 4, 'TV': 5, 'DON': 6, 'BZ-E': 7, 'BZ-N': 7, 'LOZ': 8, 'SN-N': 9, 'SN-S': 9, 'KK-N': 10, 'KK-S': 10,
+NR = {'SZP': 1, 'SZP-bok': 2, 'PTV': 3, 'KTV-top': 4, 'TV': 5, 'REG': 20, 'DON': 6, 'BZ-E': 7, 'BZ-N': 7, 'LOZ': 8, 'SN-N': 9, 'SN-S': 9, 'KK-N': 10, 'KK-S': 10,
       'KAR': 11, 'ZAS-L': 12, 'ZAS-P': 12, 'DYW': 13, 'ZG-W': 14, 'ZG-S': 15, 'DRZ-G': 16, 'G01': 17, 'G02': 18, 'LUS': 19}
 ZESTAWIENIE = [  # nr, element, wymiary [mm], materiał i uwagi
     (1, 'Szafa w przejściu SZ-P', '3460 × 600 × 2780', 'korpus płyta biała 18, 6 skrzydeł 560 otwieranych (wytyczna) + stała blenda 100 z KL8; fronty F4 kaszmir supermat, pionowe frezy uchwytowe; zawiasy z hamulcem 110°; LED nocny SM5a pod korpusem, LED SM10 wewnątrz (kontaktrony)'),
-    (2, 'Bok szafy od sypialni', '600 × 18 × 2800', 'fornir dąb F2 — początek ciągu dębu: bok szafy → panel TV → boazeria'),
-    (3, 'Panel ściany TV', '3775 × 60 × 2780', 'fornir dąb F2 usłojenie pionowe na listwach 40; frezy 4 mm co 632 symetrycznie do osi TV; wycięcie pod uchwyt VESA, kanał kablowy 60 × 40 do konsoli; bez wnęki (zasada domu)'),
-    (4, 'Konsola wisząca pod TV', '2600 × 405 × 350, h +250…+600', '4 klapy F4 push-to-open, blat dąb 25, przepust kabli do panelu; kotwy do SW18 (mur nośny — bez kucia bruzd, kable w panelu); LED SM5c pod spodem'),
-    (5, 'TV Sony BRAVIA 75″', 'ok. 1674 × 964 × 50 — do potw.', 'model do wyboru (BRAVIA 7 / BRAVIA 8); uchwyt płaski VESA 300 × 300 (do potw. z kartą); oś ekranu h +1250; Ambilight DIY z GN12; odległość oczu 3,49 m'),
+    (2, 'Bok szafy od sypialni', '600 × 18 × 2800', 'F4 kaszmir (rev. 2 — bez dębu na ścianie TV)'),
+    (3, 'Zabudowa za TV', '2400 × 1700 × 69, h +0,60…+2,30', 'płyta MDF 19 lakier supermat 98A196 (akcent sypialni) na ukrytej ramie 50 kotwionej do SW18; wycięcie 900 × 450 — uchwyt TV i puszki niewidoczne za ekranem; LED SM7 na tylnym obwodzie — halo na ścianie (bias light przy oglądaniu)'),
+    (4, 'Konsola stojąca', '2600 × 350 × 480', 'cokół 100 cofnięty 80 z LED SM5c — efekt lewitacji; korpus i 4 fronty F4 push-to-open; blat F4 do ściany zakrywa kanał kablowy 40; kable z zabudowy TV za korpusem'),
+    (5, 'TV Sony BRAVIA 75″', 'ok. 1674 × 964 × 50 — do potw.', 'model do wyboru (BRAVIA 7 / BRAVIA 8); uchwyt płaski VESA 300 × 300 (do potw.) w wycięciu zabudowy; tył TV 35 mm od zabudowy — miejsce na Ambilight DIY z GN12; oś h +1,25; oczy → ekran 3,48 m'),
     (6, 'Roślina w narożniku', 'donica Ø420, h 480', 'drzewko 1,6–1,9 m (oliwka / fikus) przy oknie — wytyczna inwestora'),
     (7, 'Boazeria za łóżkiem BZ', 'h 1300, gr. 40; 3771 + 2120', 'fornir dąb F2 na listwach, ściana wsch. + płn. (owija narożnik); frezy na krawędziach łóżka; LED SM8 w górnej krawędzi (światło na ścianę); gniazda i łączniki w boazerii'),
     (8, 'Łóżko Tapirobek 180 × 200', '2120 × 1960, zagłówek h 1150', 'posiadane — tkanina Fargotex Zoya 40266, nóżki czarne; wymiary do pomiaru z natury'),
@@ -62,6 +62,7 @@ ZESTAWIENIE = [  # nr, element, wymiary [mm], materiał i uwagi
     (17, 'Zabudowa G01 (płd.)', '2060 × 600 × 2780', 'otwarta, dąb jasny: drążki podwójne | drążek długi | 4 szuflady F4 + półki; LED Ga2 pod półkami'),
     (18, 'Zabudowa G02 (płn.)', '2060 × 600 × 2780', 'otwarta: półki na buty | 4 szuflady + półki | drążek długi; LED Ga1'),
     (19, 'Lustro w przejściu', '600 × 1900, h +250', 'na ścianie meblowej ZG-W, naprzeciw szafy'),
+    (20, 'Regał w narożniku przy szafie', '588 × 350 × 2780', 'dół szafka F4 w linii blatu konsoli (h 0,48), cokół cofnięty z LED SM5b; góra otwarta: 4 półki dąb F2 25, plecy 98A196, LED pionowe SM7 w bokach; przejście głębokości 600 → 350 i symetria z rośliną po drugiej stronie osi TV'),
 ]
 
 
@@ -186,7 +187,7 @@ def garderoba_rzut(r, sc, nm, g, front):
 
 def meble_rzut(r, sc):
     E = {e['id']: e for e in D.elementy()}
-    rysuj = ['DYW', 'SZP', 'SZP-bok', 'PTV', 'KTV', 'KTV-blat', 'TV', 'BZ-E', 'BZ-N', 'LOZ', 'SN-N', 'SN-S', 'ZG-W', 'ZG-W2', 'ZG-S', 'G01', 'G02']
+    rysuj = ['DYW', 'SZP', 'SZP-bok', 'KTV-top', 'REG', 'PTV', 'TV', 'BZ-E', 'BZ-N', 'LOZ', 'SN-N', 'SN-S', 'ZG-W', 'ZG-W2', 'ZG-S', 'G01', 'G02']
     for k in rysuj:
         e = E[k]
         x0, y0, _, x1, y1, _ = e['b']
@@ -219,8 +220,20 @@ def meble_rzut(r, sc):
     for yp in (D.OS + 480, D.OS - 480):
         r.wielokat(box(xl1 - 560, yp - 380, xl1 - 140, yp + 380), 'W-MEBLE', lineweight=13)
     r.linia((xl1 - 600, D.OS - 970), (xl1 - 600, D.OS + 970), 'W-MEBLE', lineweight=13)
-    # konsola: wysuw klap / TV — ekran
-    r.tekst('TV 75″ (h +0,77…+1,73)', (D.XW + 190, D.OS), 1.8, sc, 'MC', 'W-AGD', rot=90, tlo=True)
+    # konsola stojąca: front, cokół cofnięty (pod blatem — przerywany); regał: półki otwarte, drzwiczki dołem
+    xf = D.XW + 331
+    r.linia((xf, D.OS - 1300), (xf, D.OS + 1300), 'W-FRONTY', lineweight=18)
+    for i in range(1, 4):
+        r.linia((xf, D.OS - 1300 + i * 650), (D.XW + 350, D.OS - 1300 + i * 650), 'W-FRONTY', lineweight=13)
+    r.wielokat(box(D.XW + 40, D.OS - 1260, D.XW + 270, D.OS + 1260), 'W-ZABUDOWA', linetype='KRESKOWA', lineweight=13)
+    R0, R1 = D.OS + 1300, D.YR - 18
+    r.wypelnij(box(D.XW + 12, R0 + 18, D.XW + 340, R1 - 18), KOL['dab_jasny'])
+    r.wielokat(box(D.XW + 12, R0 + 18, D.XW + 340, R1 - 18), 'W-ZABUDOWA', lineweight=13)
+    r.wypelnij(box(D.XW, R0 + 18, D.XW + 12, R1 - 18), KOL['akcent'])
+    luk(r, (D.XW + 350, R1 - 2), R1 - R0 - 4, 270, 360)
+    r.tekst('regał — półki', (D.XW + 190, (R0 + R1) / 2), 1.8, sc, 'MC', 'X-OPISY', tlo=True)
+    r.tekst('TV 75″ na zabudowie 98A196 (h +0,60…+2,30)', (D.XW + 210, D.OS - 150), 1.8, sc, 'MC', 'W-AGD', rot=90, tlo=True)
+    r.tekst('konsola h 0,48', (D.XW + 210, D.OS + 870), 1.8, sc, 'MC', 'X-OPISY', rot=90, tlo=True)
     # szafki nocne: wysuw szuflad
     for k in ('SN-N', 'SN-S'):
         x0, y0, _, x1, y1, _ = E[k]['b']
@@ -257,7 +270,7 @@ def usuwane_rzut(r, sc):
 
 
 def numery_rzut(r, sc):
-    poz = {1: (13955, -11450), 2: (14000, -13720), 3: (13560, -15000), 4: (13917, D.OS - 1000), 5: (13917, D.OS + 450), 6: (14250, -16700),
+    poz = {1: (13955, -11450), 2: (14000, -13720), 3: (13560, -15000), 4: (13830, D.OS - 1000), 5: (13870, D.OS + 430), 20: (13830, -13650), 6: (14250, -16700),
            7: (17300, -15800), 8: (16300, D.OS), 9: (16980, D.OS + 1650), 11: (15700, -17225), 12: (16500, -17060),
            13: (15050, -16550), 14: (15515, -13050), 15: (16000, -13464), 16: (15700, -12264), 17: (16100, -13150), 18: (16100, -11420), 19: (15300, -13040)}
     for n, p in poz.items():
@@ -278,15 +291,15 @@ def ergonomia_rzut(r, sc):
     W([D.XW + 600, D.XP], -12450, sc, 'x', j='mm')
     W([D.XW + 600, D.XW + 1160, D.XP], -11250, sc, 'x', j='mm')
     W([D.XW + 600, D.ZAWIAS_D107[0] - 44], -10600, sc, 'x', j='mm')
-    W([D.XW + 465, D.XE - 40 - 2120], D.OS + 250, sc, 'x', j='mm')
+    W([D.XW + 350, D.XE - 40 - 2120], D.OS + 250, sc, 'x', j='mm')
     W([D.YR - 40, D.OS + 980], 15900, sc, 'y', j='mm')
     W([D.OS - 980, D.YS + 140], 15900, sc, 'y', j='mm')
     W([D.PART_S[1] + 600, D.YG_N - 600], 17300, sc, 'y', j='mm')
     # oś widzenia TV
-    r.lam([(D.XE - 340, D.OS), (D.XW + 140, D.OS)], 'K-STREFA', linetype='OSIOWA', lineweight=13)
+    r.lam([(D.XE - 340, D.OS), (D.XW + 154, D.OS)], 'K-STREFA', linetype='OSIOWA', lineweight=13)
     for s in (1, -1):
-        r.lam([(D.XE - 340, D.OS), (D.XW + 140, D.OS + s * 837)], 'K-STREFA', linetype='KRESKOWA', lineweight=9)
-    r.tekst('oś łóżka = oś TV  y −15,40 • oczy → ekran 3,49 m • kąt 27°', (15350, D.OS - 140), 1.8, sc, 'MC', 'K-STREFA', tlo=True)
+        r.lam([(D.XE - 340, D.OS), (D.XW + 154, D.OS + s * 837)], 'K-STREFA', linetype='KRESKOWA', lineweight=9)
+    r.tekst('oś łóżka = oś TV  y −15,40 • oczy → ekran 3,48 m • kąt 27°', (15350, D.OS - 140), 1.8, sc, 'MC', 'K-STREFA', tlo=True)
     # droga nocna
     for p in ([(16700, -14000), (14900, -14000), (14900, -10500), (14900, -10150)], [(16700, -16750), (15200, -16750), (15200, -14200)]):
         r.lam(p, 'K-STREFA', linetype='KROPKOWA', lineweight=35, color=30)
@@ -298,8 +311,8 @@ def wymiary_rzut(r, sc):
     W = r.wymiary
     W([D.XW, D.XW + 600, 14360, 15280, D.XP, D.PART_W[1], D.XE], -9330, sc, 'x', j='mm')
     W([D.XW, 14260, 16160, D.XE], -18130, sc, 'x', j='mm', strona=-1)
-    W([D.XW, D.XW + 465, D.XE - 40 - 2120, D.XE - 40, D.XE], -18430, sc, 'x', j='mm', strona=-1)
-    W([D.YNP, D.YNP - D.BLENDA_N, D.YR, -14100, -16700, D.YS], 12980, sc, 'y', j='mm')
+    W([D.XW, D.XW + 350, D.XE - 40 - 2120, D.XE - 40, D.XE], -18430, sc, 'x', j='mm', strona=-1)
+    W([D.YNP, D.YNP - D.BLENDA_N, D.YR, D.YR - 18, D.OS + 1300, D.OS + 1200, D.OS - 1200, D.OS - 1300, D.YS], 12980, sc, 'y', j='mm')
     W([D.YNP, D.YR, D.YS], 12680, sc, 'y', j='mm')
     W([D.YG_N, D.YG_N - 600, -11839, -12639, D.PART_S[1] + 600, D.PART_S[1], D.YR, D.YR - 40, D.OS + 1743, D.OS + 1243, D.OS + 980, D.OS - 980,
        D.OS - 1243, D.OS - 1743, D.YS], 18420, sc, 'y', j='mm')
@@ -411,11 +424,11 @@ def legenda(r, sc):
 SCENARIUSZE = [
     ('Rano: jedna osoba przy otwartej szafie, druga idzie do garderoby', 'obok skrzydła 560 zostaje 650; drzwi kasetowe garderoby bez łuku otwierania', 'OK'),
     ('Dzień: drzwi D-1.07 otwarte, ktoś sięga do szafy przy wejściu', 'po D2 skrzydło drzwi 926 od frontu szafy; KL8 w blendzie po stronie klamki', 'OK po D2'),
-    ('Wieczór: TV z łóżka, pół-siedząco (oczy ok. +0,95)', 'oś ekranu +1,25 — 0,30 nad oczami (ok. 5°), 3,49 m, kąt 27°; okno O4 z boku — bez odbić', 'OK'),
+    ('Wieczór: TV z łóżka, pół-siedząco (oczy ok. +0,95)', 'oś ekranu +1,25 — 0,30 nad oczami (ok. 5°), 3,48 m, kąt 27°; halo SM7 wokół zabudowy zmniejsza kontrast ekranu; okno O4 z boku — bez odbić', 'OK'),
     ('Noc: jedna osoba wstaje, druga śpi', 'LED pod szafką (PNO) i w cokole (PIR08) 2700 K / 10 % w podłogę — bez olśnienia; droga 886 / 785 → 1210', 'OK'),
     ('Czytanie w łóżku', 'kinkiet h 1,15 z ruchomą głowicą — światło na książkę, nie na partnera; KL6 / KL7 h 0,70 w zasięgu ręki', 'OK'),
-    ('Ścielenie łóżka, zmiana pościeli', 'dostęp z trzech stron: 886 / 785 / 1345', 'OK'),
-    ('Sprzątanie', 'konsola i szafki nocne wiszą h +0,25 — robot przejeżdża; pod łóżkiem prześwit ok. 0,10 — sprawdzić z robotem', 'UWAGA'),
+    ('Ścielenie łóżka, zmiana pościeli', 'dostęp z trzech stron: 886 / 785 / 1460', 'OK'),
+    ('Sprzątanie', 'szafki nocne wiszą h +0,25 — robot przejeżdża; konsola i regał na cokole cofniętym (robot omija, kurz nie wpada); pod łóżkiem prześwit ok. 0,10 — sprawdzić z robotem', 'UWAGA'),
     ('Ubieranie w garderobie przy wysuniętej szufladzie', 'przejście 1100 − 500 = 600 na stanie; lustro 600 × 1900 w przejściu', 'OK'),
     ('Zasłony wieczorem', 'napęd N4: scena Dobranoc z KL6 / KL7 / KL8 — bez podchodzenia do okna', 'OK'),
 ]
@@ -425,8 +438,8 @@ DECYZJE = [
      '+0,30 m² (4,74 zamiast 4,44), przejście 1100 zamiast 1008, drzwi kasetowe w kieszeni meblowej bez kasety w murze, jeden wykonawca. '
      'Wady: słabsza akustyka (w obrębie apartamentu rodziców), zmiana PB do wiadomości autora, ścianki nienośne — potwierdzić z PW K', 'TAK'),
     ('D2', 'Drzwi D-1.07 z zawiasami po stronie wsch.', 'w wariancie PB otwarte skrzydło blokuje 2 pierwsze skrzydła szafy (drugie otwiera się tylko na 34°); KL8 w stałej blendzie szafy', 'TAK'),
-    ('D3', 'Za łóżkiem boazeria dębowa h 1,30 z LED zamiast tapety', 'zagłówek jej nie przetrze, spójna z panelem TV i bokiem szafy, gniazda, łączniki i kable kinkietów w boazerii bez kucia; tapeta — wariant tańszy, bez LED', 'TAK'),
-    ('D4', 'TV Sony 75″ na płaskim panelu dębowym + konsola wisząca', 'zasada domu „TV bez wnęki”, wolna podłoga, LED nocny w jednej linii z cokołem szafy, Ambilight DIY z GN12', 'TAK'),
+    ('D3', 'Za łóżkiem boazeria dębowa h 1,30 z LED zamiast tapety', 'zagłówek jej nie przetrze, główny ciepły akcent drewna w sypialni naprzeciw spokojnej ściany TV (kaszmir + szałwia), gniazda, łączniki i kable kinkietów w boazerii bez kucia; tapeta — wariant tańszy, bez LED', 'TAK'),
+    ('D4', 'Ściana TV (rev. 2): zabudowa z płyt 98A196 z halo LED, konsola stojąca z cofniętym cokołem, regał w narożniku przy szafie', 'mniej dębu (tylko półki regału), uchwyt TV ukryty, halo jako bias light przy oglądaniu, kompozycja symetryczna do osi TV (roślina 605 | konsola 2600 | regał 606), LED nocny w cokołach szafy, regału i konsoli', 'TAK'),
     ('D5', 'Kinkiety z ruchomą głowicą + LED nocny pod szafkami z czujnikami ruchu', 'wytyczne inwestora; LN02 i PNO02 z bazy zastąpione SM9 i PNO-N/S — bez nowych wyjść boneIO', 'TAK'),
 ]
 
@@ -484,7 +497,7 @@ def pz(px, py):
 
 
 WIDOKI = {  # os: płaszczyzna ⟂ do osi; w0 — położenie ściany; n — strona pokoju; u0, s — u = s * (wsp − u0); L — długość; gl — głębokość warstwy
-    'A': dict(t='A — ściana zachodnia: szafa w przejściu, panel TV, konsola', os='x', w0=D.XW, n=1, u0=D.YS, s=1, L=D.YNP - D.YS, gl=1000, p=(50, 430)),
+    'A': dict(t='A — ściana zachodnia: zabudowa TV z halo LED, konsola, regał, szafa', os='x', w0=D.XW, n=1, u0=D.YS, s=1, L=D.YNP - D.YS, gl=1000, p=(50, 430)),
     'B': dict(t='B — ściana wschodnia: łóżko, boazeria, szafki nocne, kinkiety', os='x', w0=D.XE, n=-1, u0=D.YR, s=-1, L=D.YR - D.YS, gl=2200, p=(395, 430)),
     'C': dict(t='C — ściana południowa: okno O4, karnisz, zasłony', os='y', w0=D.YS, n=1, u0=D.XE, s=-1, L=D.XE - D.XW, gl=900, p=(625, 430)),
     'D': dict(t='D — ściana północna sypialni', os='y', w0=D.YR, n=-1, u0=D.XW, s=1, L=D.XE - D.XW, gl=1000, p=(50, 245)),
@@ -520,7 +533,7 @@ def wymiary_widoku(k):
     v = WIDOKI[k]
     L = v['L']
     UD = {
-        'A': [0, D.OS - 1300 - D.YS, D.OS - 837 - D.YS, D.OS + 837 - D.YS, D.OS + 1300 - D.YS, D.YR - 18 - D.YS, D.YR - D.YS]
+        'A': [0, D.OS - 1300 - D.YS, D.OS - 1200 - D.YS, D.OS - 837 - D.YS, D.OS + 837 - D.YS, D.OS + 1200 - D.YS, D.OS + 1300 - D.YS, D.YR - 18 - D.YS, D.YR - D.YS]
              + [D.YR - D.YS + 560 * i for i in range(1, 7)] + [L],
         'B': [0, 40, D.YR - D.OS - 1743, D.YR - D.OS - 1243, D.YR - D.OS - 980, D.YR - D.OS + 980, D.YR - D.OS + 1243, D.YR - D.OS + 1743, L],
         'C': [0, 40, 440, D.XE - 16160, D.XE - 14260, L],
@@ -531,7 +544,7 @@ def wymiary_widoku(k):
         'G': [0, L] + _przegrody('G02', v),
     }[k]
     ZD = {
-        'A': [0, 80, 250, 600, 768, 1732, 2650, H], 'B': [0, 250, 550, 650, 700, 1150, 1300, 2650, H], 'C': [0, 250, 550, 2300, 2650, H],
+        'A': [0, 100, 480, 600, 768, 1732, 2300, 2650, H], 'B': [0, 250, 550, 650, 700, 1150, 1300, 2650, H], 'C': [0, 250, 550, 2300, 2650, H],
         'D': [0, 250, 550, 1300, H], 'E': [0, 250, 2100, 2150, H], 'A1': [0, 80, 600, 850, 1200, 2270, 2380, H],
         'F': [0, 80, 1062, 1250, 2280, 2400, H], 'G': [0, 80, 1062, 1850, 2150, 2280, 2400, H],
     }[k]
@@ -547,7 +560,7 @@ def elementy_widoku(k):
         nm = 'G01' if k == 'F' else 'G02'
         E = [e for e in E if e['id'].startswith(nm + '-')]
     else:
-        E = [e for e in E if not e['id'].startswith(('G01', 'G02')) and e['typ'] not in ('czujnik',)]
+        E = [e for e in E if not e['id'].startswith(('G01', 'G02')) and e['typ'] not in ('czujnik', 'obrys')]
         if k != 'E':
             E = [e for e in E if e['typ'] != 'drzwi']
     out = []
@@ -658,6 +671,11 @@ def widok(r, k):
     if k == 'E':                                                   # otwarte skrzydło D-1.07 (D2) przed ścianą
         r.wielokat(box(*P(0, 0), *P(810, 2080)), 'A-OTWIERANIE', linetype='KRESKOWA', lineweight=18)
         r.tekst('skrzydło D-1.07 otwarte (D2)', P(405, 2180), 1.8, SC2, 'MC', 'A-OTWIERANIE', tlo=True)
+    if k == 'A':                                                   # LED SM7 za zabudową TV (halo) — obwód przerywany
+        u0, u1 = D.OS - 1170 - D.YS, D.OS + 1170 - D.YS
+        r.lam([P(u0, 630), P(u1, 630), P(u1, 2270), P(u0, 2270)], 'O-LED', zam=True, linetype='KRESKOWA', lineweight=35, color=30)
+        r.tekst('LED SM7 na tylnym obwodzie zabudowy — halo', P((u0 + u1) / 2, 2190), 1.8, SC2, 'MC', 'O-LED', tlo=True)
+        r.wielokat(box(*P(D.OS - 450 - D.YS, 1025), *P(D.OS + 450 - D.YS, 1475)), 'W-ZABUDOWA', linetype='KRESKOWA', lineweight=13)
     if k in ('A', 'B'):                                            # oś TV / łóżka
         uo = D.OS - D.YS if k == 'A' else D.YR - D.OS
         r.linia(P(uo, -60), P(uo, H - 60), 'X-OPISY', linetype='OSIOWA', lineweight=13)
@@ -745,6 +763,7 @@ def _sym_elew(r, q, p):
 
 # ====================================================================== DETALE 1:5
 SC5 = 5
+SC10 = 10
 DET0 = (300000, 0)
 
 
@@ -781,35 +800,44 @@ def detal_S1(r, o):
 
 
 def detal_S2(r, o):
-    """Konsola wisząca i panel TV — LED SM7 nad blatem i SM5c pod konsolą (przekrój pionowy)."""
+    """Zabudowa TV i konsola stojąca (rev. 2) — przekrój pionowy w osi TV, 1:10: halo LED SM7, ukryty uchwyt TV, cokół z LED SM5c."""
+    s = SC10
     P = lambda x, z: (o[0] + x, o[1] + z)
     B = lambda x0, z0, x1, z1: box(*P(x0, z0), *P(x1, z1))
-    _pr(r, B(-195, 170, -15, 720), (236, 234, 230), 'A-SCIANA-PRZEKROJ', 50, 'MUR')
-    _pr(r, B(-15, 170, 0, 720), (244, 242, 238), 'A-SCIANA-WYKONCZ', 18)
-    _pr(r, B(40, 170, 60, 720), KOL['dab'])
-    r.wielokat(B(0, 170, 40, 720), 'W-ZABUDOWA', linetype='KRESKOWA', lineweight=13)
-    _pr(r, B(60, 250, 445, 268), KOL['biel'])
-    _pr(r, B(60, 268, 78, 575), KOL['biel'])
-    _pr(r, B(445, 252, 465, 573), KOL['kaszmir'], lw=35)
-    _pr(r, B(60, 575, 465, 600), KOL['dab'], lw=35)
-    _pr(r, B(62, 600, 76, 610), KOL['led'], 'O-LED', 25)
-    _promienie(r, P(69, 610), [P(62, 720), P(80, 720), P(110, 715)])
-    _pr(r, B(405, 255, 435, 268), KOL['led'], 'O-LED', 25)
-    _promienie(r, P(420, 255), [P(380, 175), P(420, 175), P(470, 175)])
-    _pr(r, B(-190, 420, 120, 436), (150, 150, 155), 'W-ZABUDOWA', 25)
-    for z in (330, 470, 640):
-        r.m.add_circle(P(20, z), 5, dxfattribs={'layer': 'O-LED', 'lineweight': 18})
-    r.lam([P(20, 470), P(20, 500), P(85, 500)], 'O-LED', linetype='KRESKOWA', lineweight=13)
-    r.tekst('SW18 nośna — bez bruzd', P(-70, 560), 1.8, SC5, 'MC', 'X-OPISY', rot=90, tlo=True)
-    r.odnosnik(P(69, 606), P(150, 655), 'LED SM7 w rowku blatu, światło po dębie w górę', SC5)
-    r.odnosnik(P(50, 560), P(150, 615), 'panel TV: listwy 40 + płyta 20 fornir dąb F2', SC5)
-    r.odnosnik(P(260, 588), P(500, 560), 'blat dąb 25', SC5)
-    r.odnosnik(P(455, 400), P(500, 470), 'klapa F4 20, push-to-open', SC5)
-    r.odnosnik(P(100, 428), P(500, 380), 'wspornik ukryty 60 × 16 co 600, kotwy chemiczne M10', SC5)
-    r.odnosnik(P(20, 330), P(500, 300), 'kable 230 V / HDMI / 24 V za panelem → konsola', SC5)
-    r.odnosnik(P(420, 258), P(500, 215), 'LED SM5c pod konsolą (nocny, PIR08)', SC5)
-    r.wymiary([o[1] + z for z in (170, 250, 575, 600)], o[0] - 230, SC5, 'y', odn=o[0] - 195, j='mm')
-    r.wymiary([o[0] + x for x in (0, 40, 60, 465)], o[1] + 140, SC5, 'x', odn=o[1] + 170, j='mm', strona=-1)
+    _pr(r, B(-60, -80, 460, 0), (240, 238, 234), 'A-SCIANA-PRZEKROJ', 35, 'PLYTA', sc=s)
+    _pr(r, B(-195, 0, -15, 1150), (236, 234, 230), 'A-SCIANA-PRZEKROJ', 50, 'MUR', sc=s)
+    _pr(r, B(-15, 0, 0, 1150), (244, 242, 238), 'A-SCIANA-WYKONCZ', 18, sc=s)
+    # konsola stojąca: cokół cofnięty 80, korpus, front, blat do ściany (przykrywa przestrzeń kablową 40)
+    _pr(r, B(40, 6, 270, 100), KOL['cokol'], lw=25)
+    _pr(r, B(40, 100, 331, 118), KOL['kaszmir'])
+    _pr(r, B(40, 118, 58, 461), KOL['kaszmir'])
+    _pr(r, B(331, 102, 350, 459), KOL['kaszmir'], lw=35)
+    _pr(r, B(0, 461, 350, 480), KOL['kaszmir'], lw=35)
+    _pr(r, B(275, 92, 290, 100), KOL['led'], 'O-LED', 25)
+    _promienie(r, P(282, 92), [P(250, 0), P(300, 0), P(380, 0)])
+    # zabudowa za TV: płyta 19 na ramie 50, wycięcie 900 × 450 (z 1025…1475) na uchwyt
+    _pr(r, B(0, 720, 50, 1025), (180, 172, 160), 'W-ZABUDOWA', 18)
+    _pr(r, B(50, 600, 69, 1025), KOL['akcent'], lw=35)
+    _pr(r, B(40, 626, 50, 632), KOL['led'], 'O-LED', 25)
+    _promienie(r, P(40, 629), [P(0, 560), P(0, 520), P(30, 490)])
+    # uchwyt TV przez wycięcie: płyta ścienna + dystans, TV z odstępem 35 od płyty zabudowy
+    _pr(r, B(0, 1080, 25, 1150), (90, 90, 95), 'W-AGD', 25)
+    _pr(r, B(25, 1100, 104, 1130), (120, 120, 125), 'W-AGD', 25)
+    _pr(r, B(104, 768, 154, 1150), KOL['szklo_cz'], 'W-AGD', 35)
+    r.lam([P(20, 1060), P(20, 650), P(20, 470)], 'O-LED', linetype='KRESKOWA', lineweight=13)
+    r.tekst('SW18 nośna', P(-100, 560), 1.8, s, 'MC', 'X-OPISY', rot=90, tlo=True)
+    for p_, q, t in (((60, 900), (520, 1120), 'zabudowa: MDF 19 lakier supermat 98A196 na ramie 50 × 40'),
+                     ((45, 629), (520, 1040), 'LED SM7 w profilu kątowym na tylnym obwodzie — halo na ścianie'),
+                     ((129, 1000), (520, 960), 'TV Sony 75″, tył 35 mm od zabudowy (Ambilight DIY)'),
+                     ((60, 1115), (520, 880), 'uchwyt płaski VESA przez wycięcie 900 × 450 + dystans'),
+                     ((20, 800), (520, 800), 'kable w przestrzeni 50 za zabudową → konsola'),
+                     ((200, 470), (520, 560), 'blat konsoli F4 do ściany — zakrywa kanał kablowy 40'),
+                     ((340, 300), (520, 470), 'front F4 push-to-open, korpus 310'),
+                     ((282, 96), (520, 160), 'LED SM5c we wnęce cokołu — konsola „lewituje”'),
+                     ((150, 50), (520, 80), 'cokół 100 cofnięty 80, nóżki regulowane')):
+        r.odnosnik(P(*p_), P(*q), t, s)
+    r.wymiary([o[1] + z for z in (0, 100, 480, 600, 768, 1025)], o[0] - 240, s, 'y', odn=o[0] - 195, j='mm')
+    r.wymiary([o[0] + x for x in (0, 40, 69, 104, 154, 270, 350)], o[1] + 540, s, 'x', odn=o[1] + 540, j='mm')
 
 
 def detal_S3(r, o):
@@ -840,12 +868,13 @@ def detal_S3(r, o):
 def detale(r):
     for i, (f, t, (px, py, w, h), c) in enumerate((
             (detal_S1, 'S1 — boazeria za łóżkiem: krawędź z LED SM8', (22, 18, 190, 92), (330, 1290)),
-            (detal_S2, 'S2 — konsola wisząca i panel TV: LED SM7 i SM5c', (218, 18, 216, 112), (420, 440)),
+            (detal_S2, 'S2 — zabudowa TV i konsola stojąca: halo SM7, ukryty uchwyt, LED SM5c', (218, 18, 216, 112), (740, 540)),
             (detal_S3, 'S3 — cokół szafy w przejściu: LED nocny SM5a', (440, 18, 196, 76), (500, 120)))):
         o = (DET0[0] + i * 3000, DET0[1])
         f(r, o)
-        r.rzutnia(px, py, w, h, (o[0] + c[0], o[1] + c[1]), SC5)
-        r.pt(t + '   1:5', px + 2, py + h + 2, 2.5, gr=True)
+        sk = SC10 if f is detal_S2 else SC5
+        r.rzutnia(px, py, w, h, (o[0] + c[0], o[1] + c[1]), sk)
+        r.pt(t + f'   1:{sk}', px + 2, py + h + 2, 2.5, gr=True)
 
 
 def arkusz_rozwiniecia():
@@ -857,8 +886,9 @@ def arkusz_rozwiniecia():
         widok(r, k)
     detale(r)
     mat = [
-        ['F2 dąb (fornir naturalny, olej-wosk mat)', 'bok szafy, panel TV, blat konsoli, boazeria, szafki nocne, ściana meblowa ZG-W, drzwi do garderoby'],
-        ['F4 kaszmir supermat (MDF lakierowany, anti-finger)', 'fronty szafy SZ-P, klapy konsoli, szuflady szafek nocnych i garderoby'],
+        ['F2 dąb (fornir naturalny, olej-wosk mat)', 'boazeria za łóżkiem, szafki nocne, półki regału, ściana meblowa ZG-W, drzwi do garderoby'],
+        ['F4 kaszmir supermat (MDF lakierowany, anti-finger)', 'szafa SZ-P z bokiem, konsola, regał, szuflady szafek nocnych i garderoby'],
+        ['Akcent sypialni 98A196 (MDF lakier supermat)', 'zabudowa za TV, plecy regału'],
         ['Dąb jasny (płyta laminowana)', 'korpusy otwartych zabudów G01, G02'],
         ['Tynk NCS S 1502-Y50R, sufit biały', 'ściany ponad boazerią i w przejściu, strop bez sufitu podwieszanego'],
         ['P3 panel dąb AC5 10 mm', 'posadzka 1.06 i 1.07 bezprogowo, mata pod podłogówkę'],
@@ -870,19 +900,19 @@ def arkusz_rozwiniecia():
         ['SM1a–d', 'downlighty w stropie (puszki przed betonowaniem)', 'dzień, sprzątanie'],
         ['SM2, SM3', 'kinkiety, ruchoma głowica + światło w górę', 'czytanie, wieczór'],
         ['SM4', 'LED w maskownicy karnisza, ściemniany', 'wieczór 30 %'],
-        ['SM7', 'LED panelu TV nad konsolą, 2700 K, ściemniany', 'TV 20 %'],
+        ['SM7', 'LED halo za zabudową TV + pionowe w regale, 2700 K', 'TV 20 %, wieczór 40 %'],
         ['SM8', 'LED w krawędzi boazerii za łóżkiem', 'wieczór 40 %, TV 15 %'],
-        ['SM5', 'LED nocny: cokół szafy + spód konsoli (PIR08)', 'noc 10 %, 22:00–6:00'],
+        ['SM5', 'LED nocny: cokoły szafy, regału i konsoli (PIR08)', 'noc 10 %, 22:00–6:00'],
         ['SM9N/S', 'LED pod szafkami nocnymi (PNO-N/S)', 'noc — wstawanie z łóżka'],
         ['SM10, Ga1–Ga3', 'szafa i garderoba: LED wnętrza (kontaktrony), sufit CZ2', 'automatycznie'],
     ]
     r.tabela(262, 196, [('Grupa', 28), ('Oświetlenie (koncepcja; obwody i reguła D2 — Bramka 3)', 122), ('Scena', 46)], sw, h=2.0, pad=0.7, tytul='OŚWIETLENIE I SCENY')
     uw = ('UWAGI WYKONAWCZE. 1. Wymiary łóżka (posiadane) i TV Sony 75″ oraz uchwytu VESA do potwierdzenia przed produkcją panelu TV. '
           '2. Panel TV, boazeria i ściany meblowe na listwach — kable 24 V i 230 V w przestrzeni za okładziną, bez bruzd w murze nośnym SW18. '
-          '3. Konsola i szafki nocne wiszące: kotwy chemiczne w SW18 / SZ17 (nośność do potwierdzenia, obciążenie ≤ 60 kg/m). '
+          '3. Szafki nocne wiszące: kotwy chemiczne w SZ17 (nośność do potwierdzenia). Konsola i regał stoją na nóżkach regulowanych, regał kotwiony do SW18 przeciw wywróceniu; rama zabudowy TV i uchwyt TV kotwione do SW18. '
           '4. Ściany meblowe ZG-W i ZG-S: od posadzki do stropu, uszczelki akustyczne, ZG-S z wełną 24 mm. '
           '5. Podłogówka: pętla bez rur pod cokołami zabudów G01, G02 i szafy (wyłączenie — Bramka 3). '
-          '6. Ściana TV i boazeria: frezy pionowe w osiach łóżka i TV — precyzyjne podziały, bez przypadkowych lameli.')
+          '6. Ściana TV symetryczna do osi TV i łóżka; boazeria z frezami w osiach łóżka — precyzyjne podziały, bez przypadkowych lameli.')
     r.pakapit(uw, 644, 196, 184, 2.0)
     return r
 
