@@ -491,7 +491,7 @@ def det_h(sh, msp):
 F_NOTES = [(1, "wiata na 3 pojemniki do 240 l (zmieszane, papier, plastik i metal): drzwiczki z lameli alu, klapy na siłownikach; od bramy ok. 8 m po równym"),
            (2, "drewutnia 4,0 mp: tył i boki ażurowe (drewno schnie), chodnikiem przy garażu prosto na taras i do salonu"),
            (3, "domek gospodarczy 2,05 × 1,2 m, drzwi 1,40: narzędzia, kosiarka, zimą robot i poduchy, półka na szkło; całość 6,25 m przy granicy (≤ 6,5 m), dach zielony, wkręty gruntowe"),
-           (4, "2 gniazda 230 V IP54 z klapką (SL3: dodatkowo gniazdo jacuzzi); listwa 24 V SELV z kabla z RG do opraw (rev. I: bez zasilacza w słupku)"), (5, "kran ogrodowy z szybkozłączką (SL1, SL3, SL4)"),
+           (4, "2 gniazda 230 V IP54 z klapką (SL3: dodatkowo gniazdo jacuzzi); w komorze pod gniazdami zasilacz 24 V IP67 40–60 W i wzmacniacz PWM (sygnał Cat.6 z RG, 230 V z RG-Q12) — reguła D2"), (5, "kran ogrodowy z szybkozłączką (SL1, SL3, SL4)"),
            (6, "żwir pod kranem — woda wsiąka"), (7, "kable w rurze osłonowej, gł. 0,7"), (8, "woda PE 32, gł. 0,6–0,8, spadek do studzienki SO"),
            (9, "profil LED 2700 K wpuszczony w podsufitkę, 12 cm od lameli; nad bramą garażową taki sam w nadprożu"), (10, "drewniane lamele przy drzwiach — światło po skosie")]
 
@@ -557,7 +557,7 @@ def main():
             doc.layers.add(nm, color=aci, lineweight=lw)
     msp = doc.modelspace()
     sh = L.Sheet(msp, "A2", S, (0, 0), "E6-04", "Detale ogrodu",
-                 "Rev. I: lico domu wg PW K (pergola 10,22 × 4,12), słupki bez zasilacza 24 V • obrzeża i żywopłot: E6-09 • C ogrodzenie frontowe 1:100 • A-A tarasik 1:25 • E ogrodzenie boczne 1:25 • B-B taras pod pergolą 1:50 • F śmietnik i drewutnia 1:50 • G słupek 1:20 • H LED wnęki 1:20",
+                 "Rev. I: lico domu wg PW K (pergola 10,22 × 4,12); rev. J: zasilacz LED i wzmacniacz PWM w słupku • obrzeża i żywopłot: E6-09 • C ogrodzenie frontowe 1:100 • A-A tarasik 1:25 • E ogrodzenie boczne 1:25 • B-B taras pod pergolą 1:50 • F śmietnik i drewutnia 1:50 • G słupek 1:20 • H LED wnęki 1:20",
                  scale_txt="1:20–1:100")
     det_fence(sh, msp)
     det_aa(sh, msp)

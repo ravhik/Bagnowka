@@ -36,10 +36,10 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 |---|---|---|---|---|---|
 | `W-1.01` | Wywiew | 20 | 1 szt. | 10700, -7225 | Wywiew ze strefy wejściowej — na osi sufitu x=10700, w połowie między K1b i K1c (odstęp 625 mm) |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. I, czeka na akceptację (2 punkty)
+## 5. Połączenia z terenem i ogrodem — E6 rev. J, czeka na akceptację (2 punkty)
 > Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
 
 | ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |
 |---|---|---|---|---|---|---|---|
-| `LW` | oświetlenie | grupa LW: LED we wnęce wejściowej (36,7 W) | — | — | RG-Q42 | ZAS-G1 w RG, RG/PWM1.CH2, kabel K24-LW; profil 5,2 m w podsufitce +2,30 | — |
+| `LW` | oświetlenie | grupa LW: LED we wnęce wejściowej (36,7 W) | — | — | RG-Q42 | ZAS-G1 w RG (A), RG/PWM1.CH2, kabel K24-LW; profil 5,2 m w podsufitce +2,30 | — |
 | `K-F` | elektryka | przepust trasy kablowej do ogrodu | 8600, -4440 | w gruncie | — | oprawy frontu: wzdłuż wsch. krawędzi dojścia (x 11,70) i y 5,45 do grabu F3; rev. I: kabel 24 V K24-F z RG/PWM1 (22,3 m) | — |

@@ -45,12 +45,12 @@ T["elektryka"]["oswietlenie_grupy"]["PG1"]["moc_W"] = 80.0
 oczekuj("zła moc grupy PG1 wykryta", T, "KT-01", "NIE", "PG1")
 
 T = copy.deepcopy(T0)
-T["elektryka"]["kable_24V"]["K24-SL4"]["przewod"] = "YKY 4×1,5"
-oczekuj("kabel 24 V o złym przekroju wykryty", T, "KT-01", "NIE", "K24-SL4")
+T["elektryka"]["kable_24V"]["K24-F"]["przewod"] = "YKY 4×2,5"
+oczekuj("kabel 24 V o złym przekroju wykryty", T, "KT-01", "NIE", "K24-F")
 
 T = copy.deepcopy(T0)
-T["elektryka"]["zasilacze_24V"]["ZAS-G3"]["moc_W"] = 60
-oczekuj("za mały zasilacz 24 V wykryty", T, "KT-01", "NIE", "ZAS-G3")
+T["elektryka"]["zasilacze_lokalne"]["LZ-PG"]["moc_W"] = 150
+oczekuj("za mały zasilacz lokalny LZ-PG wykryty", T, "KT-01", "NIE", "LZ-PG")
 
 T = copy.deepcopy(T0)
 T["elektryka"]["oswietlenie_grupy"]["DRO"]["wyjscie"] = "RG/PWM3.CH2"
@@ -110,6 +110,16 @@ ok = r["wynik"] == "NIE" and "spadek napięcia" in " ".join(r["ids"])
 print("OK " if ok else "BŁĄD", f"KT-16 inna stała ρ niż w obliczeniach domu wykryta: {r['wynik']}")
 if not ok:
     bledy.append("KT-16 rho")
+
+import copy as _cp  # noqa: E402
+K24 = _cp.deepcopy(M["kable24"])
+K24["K24-LB"].update(S=4.0, przewod="YDY 3×4")                             # gruby przewód z RG — reguła D2 łamana
+K24["K24-LW"].update(du_rg=3.4)                                            # spadek z RG > 3 % przy zasilaniu centralnym
+r = next(x for x in TD.kontrole(T0, dict(M, kable24=K24)) if x["nr"] == "KT-16")
+ok = r["wynik"] == "NIE" and any("reguła D2" in i for i in r["ids"]) and "K24-LB" in r["opis"] and "K24-LW" in r["opis"]
+print("OK " if ok else "BŁĄD", f"KT-16 reguła D2: gruby kabel z RG i spadek > 3 % bez zasilacza lokalnego wykryte: {r['wynik']}")
+if not ok:
+    bledy.append("KT-16 D2")
 
 import tempfile  # noqa: E402
 stary = TD.F_OBL_PT2.read_text(encoding="utf-8").replace("('RG-Q03', 'Wallbox W8 (1.15, 11 kW 3F)',           400, 3, 11000,  9,  6.0, 'C20 3P',  3.0)",

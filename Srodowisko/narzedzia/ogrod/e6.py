@@ -34,7 +34,7 @@ from shapely.prepared import prep
 import src
 
 ZERO = 154.00
-REV, DATA = "I", "2026-12-18"          # rev. I: obrys budynku wg PW K, ściemnianie PWM wg standardu domu, przepusty (KT-04…KT-16)
+REV, DATA = "J", "2026-12-18"          # rev. I: obrys budynku wg PW K, ściemnianie PWM, przepusty (KT-04…KT-16); rev. J: zasilacze LED wg reguły D2 domu
 PLOT_PTS = src.SITE["PLOT"]                    # NW, NE, SE, SW
 PLOT = Polygon(PLOT_PTS)
 NW, NE, SE, SW = PLOT_PTS

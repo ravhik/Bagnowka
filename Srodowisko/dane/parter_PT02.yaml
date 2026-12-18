@@ -2396,11 +2396,11 @@ smarthome_pt02:
 - szafa: RG-A
   modul: RG/IO1
   typ: boneIO ESP 32x10A (P-19)
-  zajetosc: DI 9/32 • DO 7/32
-  rez_pct: 78.1
+  zajetosc: DI 9/32 • DO 8/32
+  rez_pct: 75.0
   cel: OK (≥30%)
-  zakres: 'Garaż Gr1–Gr3, brama W11, zewn., czujniki; E6 rev. I: DO03–DO06 (OG1, EL, OG2, OG3) zwolnione — oświetlenie ogrodu
-    na RG/PWM1–3'
+  zakres: 'Garaż Gr1–Gr3, brama W11, zewn., czujniki; E6 rev. J: DO03, DO04, DO06 zwolnione (oświetlenie ogrodu na RG/PWM1–3),
+    DO05 = 230 V RG-Q12 do zasilaczy lokalnych LZ ogrodu (reguła D2)'
 - szafa: RG-A
   modul: RG/IO2
   typ: boneIO ESP 32x10A (P-19)
@@ -2429,7 +2429,7 @@ smarthome_pt02:
   rez_pct: 37.5
   cel: OK (≥30%)
   zakres: 'Ogród E6 rev. I (2026-12-18): LB brama, LW wnęka wejściowa, DOJ dojście i chodnik, DRF drzewa frontu, ELW kinkiety
-    wsch.; zasilacz ZAS-G1 24 V 240 W z RG-Q42'
+    wsch.; zasilacz ZAS-G1 24 V 240 W z RG-Q42 (zasila też wejścia PWM2, PWM3)'
 - szafa: RG-A
   modul: RG/PWM2
   typ: boneIO Dimmer LED 8CH
@@ -2437,14 +2437,15 @@ smarthome_pt02:
   rez_pct: 50.0
   cel: OK (≥30%)
   zakres: 'Ogród E6 rev. I: PG1 LED pergoli, PG2 reflektory stołu, EL kinkiety EL1/EL3, GIR girlanda; IN1–IN4 klawisz tarasowy
-    KL-T (L1); zasilacz ZAS-G2 24 V 240 W z RG-Q07'
+    KL-T (L1); CH1, CH2, CH4 i część CH3 — sygnał do wzmacniacza przy zasilaczu lokalnym LZ-PG (pergola, reguła D2 C)'
 - szafa: RG-A
   modul: RG/PWM3
   typ: boneIO Dimmer LED 8CH
   zajetosc: CH 3/8 • IN 0/8
   rez_pct: 62.5
   cel: OK (≥30%)
-  zakres: 'Ogród E6 rev. I: DRO drzewa w ogrodzie, TRA hortensje i trawy, SZK szklarnia; zasilacz ZAS-G3 24 V 100 W z RG-Q12'
+  zakres: 'Ogród E6 rev. J: DRO drzewa w ogrodzie, TRA hortensje i trawy, SZK szklarnia — sygnał do wzmacniaczy przy zasilaczach
+    lokalnych LZ-SL2…SL4 w słupkach (reguła D2 C)'
 - szafa: R-AUT
   modul: R-AUT/IO1
   typ: boneIO ESP 32x10A

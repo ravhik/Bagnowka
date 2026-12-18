@@ -6,18 +6,19 @@ strefa: '3'
 kod: ZEW
 nazwa: Teren i ogród — zagospodarowanie działki
 kondygnacja: Zewnętrze
-status: E6_REV_I_CZEKA_NA_AKCEPTACJE
+status: E6_REV_J_CZEKA_NA_AKCEPTACJE
 opracowanie:
   etap: E6 — koncepcja ogrodu (architektura krajobrazu, mała architektura, nawadnianie, oświetlenie, sieci w gruncie)
-  rewizja: I
+  rewizja: J
   data: '2026-12-18'
+  zmiany_rev_J: "zasilacze LED ogrodu wg reguły D2 domu (decyzja inwestora 2026-12-18: bez grubych przewodów do opraw) — zasilacze lokalne IP67 ze wzmacniaczem PWM w słupkach SL2–SL4 i przy pergoli, z RG tylko sygnał Cat.6 i 230 V; z RG zasilacz ZAS-G1 tylko dla opraw przy domu, frontu i rabaty zach. (kable ≤ 4×1,5)"
   zmiany_rev_I: "poprawki koordynacji ogród ↔ dom na polecenie inwestora z 2026-12-18: obrys budynku wg PW K (KT-11), ściemnianie PWM wg standardu domu (KT-13), przepusty (KT-10), obwody w obliczeniach PT02 (KT-04), standardy domu (KT-16)"
-  poprzednie_rewizje: "H (2026-12-12) — w historii Git; A–G w C:\\Projects\\Bagnowka_Archiwum\\v1_przed_restrukturyzacja\\Projekt wnetrz\\_archiwum\\E6_rev_A…G (nie przenoszone)"
+  poprzednie_rewizje: "H (2026-12-12), I (2026-12-18) — w historii Git; A–G w C:\\Projects\\Bagnowka_Archiwum\\v1_przed_restrukturyzacja\\Projekt wnetrz\\_archiwum\\E6_rev_A…G (nie przenoszone)"
   przeniesione_do_repozytorium: '2026-12-18'
   wariant_frontu: "W1 — jedna świdośliwa Lamarcka na trawniku frontowym (17,15; 0,34) — na linii elewacji garażu wg PW K, rabata 3,0 × 3,0 m (E6-13)"
   model: "Srodowisko/narzedzia/ogrod — e6.py i moduły e6_*; kolejność łańcucha: README.md w tym katalogu"
   instalacje: 01_Baza_Domu/instalacje/teren_ogrod.yaml
-  tom: 03_Projekt_Techniczny_Domu/07_Zagospodarowanie_Terenu_i_Ogrod/19_Projekt_Zagospodarowania_Terenu_i_Ogrodu_E6_revI.pdf
+  tom: 03_Projekt_Techniczny_Domu/07_Zagospodarowanie_Terenu_i_Ogrod/19_Projekt_Zagospodarowania_Terenu_i_Ogrodu_E6_revJ.pdf
   budynek: "obrys i lica elewacji wg projektu konstrukcyjnego (PW K K-2) z modelu domu + 2 cm warstwy wykończeniowej wg PB — decyzja inwestora 2026-12-18"
   standardy: "te same co dom — kontrola KT-16 (standardy.yaml, katalog_produktow.yaml, szablony/standard.yaml, skille oświetlenie, instalacje elektryczne, boneIO)"
 dzialka:
@@ -63,6 +64,7 @@ decyzje_inwestora:                  # zapis z uwag do rev. A–H (2026-12-11 …
   - "Front: jedno wielopniowe drzewo — wariant W1; winorośl 6 × 'Solaris' na szpalerze przy wsch. ogrodzeniu; maliny usunięte, 5 borówek na ich miejscu."
   - "Bez gniazd na elewacji poza wnęką wejściową i tarasem — gniazda w 4 słupkach ogrodowych; 3 krany w słupkach; bez kinkietów na froncie, bez słupków świetlnych na trawniku."
   - "2026-12-18: poprawić błędy koordynacji ogród ↔ dom; ostateczne wymiary budynku wg projektu konstrukcyjnego (podstawa dla wykonawcy); dla ogrodu te same standardy co dla budynku."
+  - "2026-12-18: zasilanie LED w ogrodzie wg tej samej reguły co w domu (D2) — zasilacze przy oprawach, bez grubych przewodów do punktów świetlnych."
 do_potwierdzenia:                   # sprawy otwarte rev. H — kto potwierdza
   - {temat: "Winogrona są trujące dla psów (w domu pies JRT) — czy zostaje winorośl przy wsch. ogrodzeniu", kto: inwestor}
   - {temat: "Świdośliwa W1 zasłania niebo w oknie pokoju 1.04: 27 % po 10, 38 % po 20 latach (W2: 9 / 15 %)", kto: inwestor}
@@ -74,5 +76,5 @@ do_potwierdzenia:                   # sprawy otwarte rev. H — kto potwierdza
   - {temat: "Badanie gleby (pH, poziom wody gruntowej) przed zamówieniem roślin", kto: inwestor / wykonawca}
   - {temat: "Arkusze E6: 2164 z 3675 napisów ma 1,2–1,7 mm, standard rysunków domu wymaga ≥ 1,8 mm (KT-16) — nowy układ arkuszy (np. A1 dla planów 1:100, tabele na osobnym arkuszu)", kto: inwestor (zgoda na zmianę formatu) → projektant ogrodu}
   - {temat: "Wizualizacje rev. I — ponowny render 84 obrazów (generator wymaga Pythona z modułem bpy, brak w Srodowisko/.venv)", kto: projektant ogrodu}
-  - {temat: "Klawisz KL-T: Simon 55 Line w wersji zewnętrznej IP44 — potwierdzić u producenta; zasilacze 24 V DIN 240/240/100 W — wybór modelu; miejsce 3 × 7 DIN + zasilacze w RG-A", kto: projektant WE / SH}
+  - {temat: "Klawisz KL-T: Simon 55 Line w wersji zewnętrznej IP44 — potwierdzić u producenta; zasilacz ZAS-G1 240 W DIN i lokalne IP67 60/40/40/240 W (obciążenie ≤ 60 % w zamkniętej obudowie), wzmacniacze PWM 2–4 kan. — wybór modelu; prąd rozruchu zasilaczy lokalnych na styku RG/IO1.DO05 (ogranicznik ICL albo stycznik); miejsce 3 × 7 DIN w RG-A", kto: projektant WE / SH}
   - {temat: "Moduły RG/PWM1–3 w ESPHome (konfiguracja, sceny ogrodu w generatorze automatyka.py) — po akceptacji E6", kto: projektant SH}

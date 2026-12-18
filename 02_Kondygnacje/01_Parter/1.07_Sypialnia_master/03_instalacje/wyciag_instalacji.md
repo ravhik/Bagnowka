@@ -50,5 +50,5 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 |---|---|---|---|---|---|
 | `N-1.07` | Nawiew | 60 | 2 szt. | 14860, -15280 | Między SM1c i SM1d — strumień przed łóżkiem, nie na śpiących |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. I, czeka na akceptację (0 punktów)
+## 5. Połączenia z terenem i ogrodem — E6 rev. J, czeka na akceptację (0 punktów)
 _Brak przyłączy terenu w tym pomieszczeniu._

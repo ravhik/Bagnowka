@@ -26,5 +26,5 @@ _Brak pętli CO._
 |---|---|---|---|---|---|
 | `W-1.13` | Wywiew | 20 | 1 szt. | 4400, -7250 | Nad AirFryerem (propozycja Z-6: 50 m³/h → wymaga 2 kanałów!) |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. I, czeka na akceptację (0 punktów)
+## 5. Połączenia z terenem i ogrodem — E6 rev. J, czeka na akceptację (0 punktów)
 _Brak przyłączy terenu w tym pomieszczeniu._

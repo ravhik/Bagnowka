@@ -46,11 +46,11 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 |---|---|---|---|---|---|
 | `N-1.09` | Nawiew | 90 | 3 szt. | 12300, -15060 | Oś strefy TV między S2a i S2b (≥450 mm od opraw) |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. I, czeka na akceptację (3 punkty)
+## 5. Połączenia z terenem i ogrodem — E6 rev. J, czeka na akceptację (3 punkty)
 > Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
 
 | ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |
 |---|---|---|---|---|---|---|---|
 | `GN-K1` | elektryka | gniazdo na elewacji | 8800, -15400 | 450 | RG-Q08 | taras, ściana zach. salonu, po lewej stronie kanapy: podwójne IP44 z klapką | — |
 | `GN-K2` | elektryka | gniazdo na elewacji | 8800, -17690 | 450 | RG-Q08 | taras, ściana zach. salonu, po prawej stronie kanapy: podwójne IP44 z klapką; za puszką narożnik ocieplenia — przepust przez mur SZ5 na y −17,25, kabel 0,44 m w warstwie EPS do puszki na bloczku montażowym (rev. I, KT-10) | — |
-| `EL1` | oświetlenie | kinkiet ogrodu, grupa EL | 13250, -17780 | 2150 | RG-Q07 | lamele między wyjściem z salonu i z sypialni; rev. I: 0,31 m na zach. od osi ściany nośnej SW18 (rev. H: w osi SW18, x 13,56) | — |
+| `EL1` | oświetlenie | kinkiet ogrodu, grupa EL | 13250, -17780 | 2150 | RG-Q42 | lamele między wyjściem z salonu i z sypialni; rev. I: 0,31 m na zach. od osi ściany nośnej SW18 (rev. H: w osi SW18, x 13,56) | — |

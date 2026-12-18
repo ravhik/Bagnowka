@@ -227,12 +227,19 @@ def kontrole(T, M=None):
         pw = M["pwm"].get(k)
         if pw and (v.get("wyjscie") != f"{pw[0]}.{pw[1]}" or v.get("obwod") != pw[2]):
             zle.append(f"grupa {k}: baza {v.get('wyjscie')} / {v.get('obwod')} ≠ model {pw[0]}.{pw[1]} / {pw[2]}")
-    for k, v in E.get("kable_24V", {}).items():                              # rev. I: kable 24 V z RG
+    for k, v in E.get("kable_24V", {}).items():                              # D2 A: kable 24 V z zasilacza w RG
         r = M["kable24"].get(k)
-        if not r:
+        if not r or r["D2"] != "A":
             brak.append(k)
         elif v["przewod"] != r["przewod"] or abs(v["dl_m"] - r["L"]) > 0.05 + 1e-9 or abs(v["du_pct"] - r["du"]) > 0.005 + 1e-9 or v["kanaly"] != r["kanaly"]:
             zle.append(f"{k}: baza {v['przewod']}, {v['dl_m']} m, ΔU {v['du_pct']} %, {v['kanaly']} ≠ model {r['przewod']}, {r['L']:.1f} m, ΔU {r['du']:.2f} %, {r['kanaly']}")
+    for k, v in E.get("zasilacze_lokalne", {}).items():                      # D2 C: zasilacze lokalne ze wzmacniaczem PWM
+        r, z = M["kable24"].get(k), M["zasilacze"].get(k)
+        if not r or not z or r["D2"] != "C":
+            brak.append(k)
+        elif (v["moc_W"] != z["Pn"] or abs(v["obciazenie_W"] - z["W"]) > 0.1 or v["kanaly"] != r["kanaly"] or abs(v["sygnal_m"] - r["L"]) > 0.05 + 1e-9
+              or abs(v["du_pct"] - r["du"]) > 0.005 + 1e-9 or abs(v["du_z_RG"] - r["du_rg"]) > 0.005 + 1e-9):
+            zle.append(f"{k}: baza {v['moc_W']} W / {v['obciazenie_W']} W, {v['kanaly']}, Cat.6 {v['sygnal_m']} m, ΔU {v['du_pct']} % ≠ model {z['Pn']} W / {z['W']} W, {r['kanaly']}, {r['L']:.1f} m, ΔU {r['du']:.2f} %")
     for k, v in E.get("zasilacze_24V", {}).items():
         z = M["zasilacze"].get(k)
         if not z:
@@ -249,14 +256,14 @@ def kontrole(T, M=None):
         zle.append(f"AC-Z: baza {ax} ≠ model {[round(v) for v in M['acz']]}")
     # kompletność: każdy punkt modelu ogrodu, który wymaga instalacji domu, jest w bazie
     znane = set(E["punkty"]) | set(W["punkty"]) | set(P["sondy"]) | set(E["trasy_kablowe"]) | set(E["oswietlenie_grupy"]) | set(E.get("oprawy_na_elewacji", {})) \
-        | set(E.get("kable_24V", {})) | set(E.get("zasilacze_24V", {}))
+        | set(E.get("kable_24V", {})) | set(E.get("zasilacze_24V", {})) | set(E.get("zasilacze_lokalne", {}))
     wymagane = {k for (m, k) in M["pts"] if m in ("GN", "SLUPKI", "EPTS", "ZO", "PROBES") and k} | set(M["cables"]) | set(M["groups"]) \
         | {k for k, l in M["lamps"].items() if l["grp"] in ("EL", "ELW")} | set(M["kable24"]) | set(M["zasilacze"]) | {M["klawisz"]["id"]}
     poza = sorted(wymagane - znane)
     ok = not zle and not brak and not poza
     add("KT-01", "Baza instalacji terenu = model ogrodu E6 (położenia ±1 mm, trasy, moc i kanały grup, kable 24 V, zasilacze, kompletność)", "OK" if ok else "NIE",
         (f"{len(items) + len(E.get('oprawy_na_elewacji', {}))} {_punkty(len(items) + len(E.get('oprawy_na_elewacji', {})))}, {len(E['trasy_kablowe'])} tras, {len(E['oswietlenie_grupy'])} grup, "
-         f"{len(E.get('kable_24V', {}))} kabli 24 V, {len(E.get('zasilacze_24V', {}))} zasilacze — zgodne"
+         f"{len(E.get('kable_24V', {}))} kabli 24 V z RG, {len(E.get('zasilacze_lokalne', {}))} zasilacze lokalne, {len(E.get('zasilacze_24V', {}))} zasilacz w RG — zgodne"
          if ok else "; ".join(zle + [f"brak w modelu: {', '.join(brak)}"] * bool(brak) + [f"brak w bazie: {', '.join(poza)}"] * bool(poza))),
         "projektant ogrodu / koordynator" if not ok else "—")
 
@@ -440,7 +447,7 @@ def kontrole(T, M=None):
         w = str(v.get("wyjscie") or "")
         mod = w.split(".")[0]
         typ = str(zaj.get(mod, {}).get("typ", ""))
-        zas24 = str(v.get("zasilanie", "")).startswith("ZAS-") or "24 V" in str(v.get("zasilanie", ""))
+        zas24 = str(v.get("zasilanie", "")).startswith(("ZAS-", "LZ-")) or "24 V" in str(v.get("zasilanie", ""))
         if not w or re.search(r"\.DO\d", w):
             bez.append(f"{g} ({lv} %, {w or 'nieprzydzielone'} — przekaźnik nie ściemnia)")
         elif zas24 and not re.match(r"RG/PWM\d\.CH\d$", w) or zas24 and "Dimmer LED" not in typ:
@@ -505,8 +512,15 @@ def kontrole(T, M=None):
                  all(2700 <= c_ <= 3000 for c_ in {l_["cct"] for l_ in O_.PTS}) and all(1800 <= c_ for c_ in O_.LINE_CCT.values()) and cri >= 90))
     rho_dom = re.search(r"rho_cu = ([\d.]+)", F_OBL_PT2.read_text(encoding="utf-8")) if F_OBL_PT2.exists() else None
     du = max(r_["du"] for r_ in M["kable24"].values())
-    tech.append(("spadek napięcia oświetlenia ≤ 3 %, ρ Cu jak w obliczeniach domu", "normy.md; obliczenia_pt2.py", f"kable 24 V: max {_n(du, 2)} %, ρ = {M['rho']}",
+    tech.append(("spadek napięcia oświetlenia ≤ 3 %, ρ Cu jak w obliczeniach domu", "normy.md; obliczenia_pt2.py", f"od zasilacza do najdalszej oprawy: max {_n(du, 2)} %, ρ = {M['rho']}",
                  du <= M["du_max"] <= 3.0 and rho_dom is not None and abs(float(rho_dom.group(1)) - M["rho"]) < 1e-9))
+    rA = [r_ for r_ in M["kable24"].values() if r_["D2"] == "A"]
+    rC = [r_ for r_ in M["kable24"].values() if r_["D2"] == "C"]
+    zle_d2 = [f"{r_['kabel']} {r_['przewod']}" for r_ in rA if r_["S"] > 2.5 or not r_["ok"]] + [f"{r_['kabel']}: z RG {_n(r_['du_rg'], 2)} % > 3 % — wymaga zasilacza lokalnego" for r_ in rA if r_["du_rg"] > 3.0]
+    tech.append(("reguła D2 zasilania LED: z rozdzielnicy kabel ≤ 3×2,5 mm² i ΔU ≤ 3 %, dalej zasilacz lokalny + wzmacniacz PWM (bez grubych przewodów do opraw)",
+                 "Specyfikacja elektryki v1 (D2); decyzja inwestora 2026-12-18",
+                 f"A: {len(rA)} kabli, max {max((r_['S'] for r_ in rA), default=0):.1f} mm²; C: {', '.join(r_['kabel'] for r_ in rC)}" + (f"; niezgodne: {', '.join(zle_d2)}" if zle_d2 else ""),
+                 not zle_d2 and all(r_["ok"] for r_ in rC)))
     rcd = [o for o in uzyte if o in rev2 and "30 mA" not in rev2[o]["RCD / grupa"]]
     tech.append(("RCD 30 mA na obwodach gniazd i oświetlenia", "skill instalacje-elektryczne-pl, PN-HD 60364-4-41", f"{len(uzyte)} obwodów terenu" + (f"; bez 30 mA: {', '.join(rcd)}" if rcd else " — wszystkie 30 mA"),
                  not [o for o in rcd if o not in ("RPral-Q14",)]))

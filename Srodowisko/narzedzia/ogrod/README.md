@@ -1,6 +1,6 @@
 # Generator ogrodu E6 i połączenie ogród ↔ dom
 
-Model i generator koncepcji ogrodu **E6 rev. I** (2026-12-18; rev. H z 2026-12-12 + poprawki koordynacji ogród ↔ dom), przeniesione 2026-12-18 z
+Model i generator koncepcji ogrodu **E6 rev. J** (2026-12-18; rev. H z 2026-12-12 + poprawki koordynacji ogród ↔ dom rev. I + zasilanie LED wg reguły D2 domu rev. J), przeniesione 2026-12-18 z
 `C:\Projects\Bagnowka_Archiwum\v1_przed_restrukturyzacja\Projekt wnetrz\_generator` (pliki `e6*.py`, `src.py`, `wlib.py`, `qa_overlap.py`).
 Zmiany przy przenoszeniu — wyłącznie ścieżki i składanie PDF:
 
@@ -27,7 +27,9 @@ opublikowane PDF, DWG i obrazy to pliki wydania rev. H (sumy SHA-256 = archiwum)
 | Rejestr zmian: nowe pozycje dopisywane na końcu (WK-E6-52, WE-E6-53…57) — numery rev. H bez zmian | `e6_doc.py` |
 | `e6_doc.py` czeka, aż Edge skończy zapis PDF opisu (wcześniej składał stary plik) | `e6_doc.py` |
 
-Nie zrobione w rev. I: wizualizacje (84) z rev. H — `e6_viz.py` wymaga Pythona z modułem `bpy` (brak w `Srodowisko/.venv`); pismo na arkuszach < 1,8 mm (KT-16, UWAGA).
+**Rev. J (2026-12-18):** zasilanie LED wg reguły D2 domu (Specyfikacja elektryki v1) — `e6_osw.FEED` (A: kable 24 V z ZAS-G1 w RG, ≤ 3×2,5 mm², ΔU ≤ 3 %), `e6_osw.LZ` (C: zasilacz lokalny IP67 + wzmacniacz PWM w słupkach SL2–SL4 i przy pergoli, sygnał Cat.6 z RG, 230 V z RG-Q12 przez RG/IO1.DO05, obciążenie ≤ 60 %); `zasilanie_24v()` podaje też spadek, gdyby oprawy zasilić z RG kablem 3×2,5 (uzasadnienie). Kontrola: KT-16, punkt „reguła D2”.
+
+Nie zrobione w rev. I i J: wizualizacje (84) z rev. H — `e6_viz.py` wymaga Pythona z modułem `bpy` (brak w `Srodowisko/.venv`); pismo na arkuszach < 1,8 mm (KT-16, UWAGA).
 
 ## Łańcuch (pełna przebudowa ogrodu)
 

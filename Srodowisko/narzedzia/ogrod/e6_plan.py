@@ -1217,7 +1217,7 @@ def sheet_06():
     r = G.socket_reach()
     y = sh.para(f"Kosiarka na kablu 25 m sięga każdego miejsca trawnika (najdalej {fz(r[0])} m od gniazda).", 322, y - 1.2, 1.4, 84, "S-OPISY") - 1
     y = table(sh, 322, y - 1, [("Zasilanie W19: 3 fazy, puszka IP65 w belce przy domu", 84)], [
-        ("L1: silniki dachu (3 moduły); LED PG1, PG2 i girlanda na 24 V z RG (kable K24-PG1, K24-PG) — klawisz KL-T, pilot i HA",),
+        (f"L1: silniki dachu (3 moduły); obok puszka LZ-PG: zasilacz 24 V IP67 {next(z['Pn'] for z in O.zasilacze() if z['zasilacz'] == 'LZ-PG')} W + wzmacniacz PWM dla PG1, PG2, girlandy i EL3 (230 V z RG-Q12, sygnał Cat.6) — klawisz KL-T, pilot i HA",),
         ("L2: rolety ZIP: zachód (przy jacuzzi) i dwa moduły od południa; moduł przy kanapie zostaje otwarty na ogród, kabel w rezerwie",),
         ("L3: promiennik 2 kW na belce między stołem a kanapą (x 5,70)",), ("2 głośniki w belce przy domu, skierowane na taras (kabel 2 × 2,5 do salonu)",),
         ("wiatr lub deszcz (WS01/WS02): rolety w górę, lamele w położenie bezpieczne",)], h=1.35, title="PERGOLA")
@@ -1225,7 +1225,7 @@ def sheet_06():
         ("Hierarchia: 1. pnie brzóz i świdośliwa Lamarcka (450 lm), 2. graby (300 lm) i 'Limelight' (200 lm), 3. miskant, winorośl i grzybki (150 lm). Trawnik, żywopłot, kosodrzewiny i grab F3 zostają ciemne — dają kontrast i głębię.",),
         ("Olśnienie: reflektory stoją w rabatach i świecą stromo w górę przez osłonę i kratkę; wiązka mija okna domu i sąsiadów oraz oczy siedzących o co najmniej 15° (wynik w opisie).",),
         (f"Równowaga: z salonu widać {len(O.ring()[0][1])} punktów światła, odstępy {min(O.ring()[0][2]):.0f}–{max(O.ring()[0][2]):.0f}° (największa przerwa celowo przy kompostowniku). Chodnik przy garażu dostaje z grzybków OG6 tylko światło orientacyjne (ok. 0,3 lx); jeśli będzie za ciemno, wystarczy dołożyć jedną oprawę nad oknem garażu.",),
-        ("Wszystkie oprawy na 24 V SELV, ściemniane PWM jak LED w domu: 3 moduły boneIO ESP Dimmer LED gen2 i 3 zasilacze 24 V w RG (PWM1: LB, LW, DOJ, DRF, ELW; PWM2: PG1, PG2, EL, GIR; PWM3: DRO, TRA, SZK), kable 24 V do słupków SL2–SL4, frontu i pergoli, ΔU ≤ 3 %. Klawisz KL-T na filarze tarasu (wejścia PWM2) działa bez sieci.",),
+        ("Wszystkie oprawy na 24 V SELV, ściemniane PWM jak LED w domu (3 moduły boneIO Dimmer LED gen2 w RG). Zasilacze wg reguły D2 domu: w słupkach SL2–SL4 i przy pergoli (LZ) zasilacz IP67 ze wzmacniaczem PWM — z RG tylko sygnał Cat.6 i 230 V; przy domu, front i rabata zach. z zasilacza w RG, kable ≤ 4×1,5 mm², ΔU ≤ 3 %. Klawisz KL-T (wejścia PWM2) działa bez sieci.",),
         ("Jacuzzi: osobne gniazdo 16 A w słupku SL3, 2,16 m od brzegu (poza strefą 1), RCD 30 mA. Spód belek pergoli na 2,55 m — oprawy i silniki powyżej strefy 1 (2,50 m); w module z jacuzzi tylko 24 V.",),
         ("Krany ZO1 i ZO2 z wodociągu (ZO2 także do napełniania jacuzzi), spuszczane na zimę przez SO. Kran ZO3 przy szklarni: deszczówka, tabliczka „woda nie do picia”.",),
     ], h=1.4, title="ZASADY")
