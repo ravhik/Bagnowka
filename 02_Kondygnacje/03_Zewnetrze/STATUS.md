@@ -1,29 +1,37 @@
 # 03 — Teren i ogród (strefa zewnętrzna)
 
-- **Status ogólny:** `E6_REV_H_CZEKA_NA_AKCEPTACJE` — koncepcja ogrodu E6 rev. H z 2026-12-12, przeniesiona do repozytorium 2026-12-18 bez zmian treści (pliki = wydanie rev. H, sumy SHA-256 sprawdzone).
+- **Status ogólny:** `E6_REV_I_CZEKA_NA_AKCEPTACJE` — koncepcja ogrodu E6 rev. I z 2026-12-18 = rev. H (2026-12-12) + poprawki koordynacji ogród ↔ dom na polecenie inwestora z 2026-12-18.
 - **Karta strefy:** [`teren.yaml`](teren.yaml) — arkusze, decyzje inwestora, sprawy otwarte. Geometria i rośliny: model `Srodowisko/narzedzia/ogrod/e6.py`.
-- **Instalacje terenu i połączenia z domem:** [`01_Baza_Domu/instalacje/teren_ogrod.yaml`](../../01_Baza_Domu/instalacje/teren_ogrod.yaml) → kontrole KT-01…KT-15 w [`03_instalacje/wyciag_instalacji.md`](03_instalacje/wyciag_instalacji.md) (generuje `scal_dom.py`).
-- **Tom:** `03_Projekt_Techniczny_Domu/07_Zagospodarowanie_Terenu_i_Ogrod/19_Projekt_Zagospodarowania_Terenu_i_Ogrodu_E6_revH.pdf` (49 stron: opis + 14 arkuszy A2), DWG, PDF arkuszy, 17 zestawień CSV.
+- **Instalacje terenu i połączenia z domem:** [`01_Baza_Domu/instalacje/teren_ogrod.yaml`](../../01_Baza_Domu/instalacje/teren_ogrod.yaml) → kontrole KT-01…KT-16 w [`03_instalacje/wyciag_instalacji.md`](03_instalacje/wyciag_instalacji.md) (generuje `scal_dom.py`).
+- **Tom:** `03_Projekt_Techniczny_Domu/07_Zagospodarowanie_Terenu_i_Ogrod/19_Projekt_Zagospodarowania_Terenu_i_Ogrodu_E6_revI.pdf` (opis 38 stron + 14 arkuszy A2), DWG, PDF arkuszy, 17 zestawień CSV.
 
 ## Bramki
-- **Bramka 1 — Funkcja 2D (`01_funkcja/`):** E6-01 plan zagospodarowania, E6-07 strefa wejścia — czeka na akceptację rev. H.
-- **Bramka 2 — Zieleń, materiały i wizualizacje (`02_zielen/`):** E6-02, E6-04, E6-08…E6-14 + 84 wizualizacje — czeka na akceptację rev. H.
-- **Bramka 3 — Instalacje (`03_instalacje/`):** E6-03 sondy i sieci, E6-05 nawadnianie, E6-06 oświetlenie, gniazda i krany. Interfejs z domem zapisany w bazie;
-  kontrola 2026-12-18: **OK 10, UWAGA 3, NIE 2**. Bramki nie zamykać, dopóki KT-04 i KT-13 mają wynik NIE.
+- **Bramka 1 — Funkcja 2D (`01_funkcja/`):** E6-01 plan zagospodarowania, E6-07 strefa wejścia — czeka na akceptację rev. I.
+- **Bramka 2 — Zieleń, materiały i wizualizacje (`02_zielen/`):** E6-02, E6-04, E6-08…E6-14 + 84 wizualizacje (z rev. H) — czeka na akceptację rev. I.
+- **Bramka 3 — Instalacje (`03_instalacje/`):** E6-03 sondy i sieci, E6-05 nawadnianie, E6-06 oświetlenie, gniazda i krany. Interfejs z domem zapisany w bazie.
+  Kontrola 2026-12-18 po poprawkach: KT-01…KT-14 OK, KT-15 UWAGA (stan wdrożenia rejestru), KT-16 UWAGA (pismo na arkuszach < 1,8 mm — patrz niżej).
 
-## Ustalenia koordynacji ogród ↔ dom (2026-12-18) — do decyzji, z rekomendacją
-Nic z poniższego nie zostało zmienione w projekcie — to propozycje do zatwierdzenia.
+## Polecenie inwestora 2026-12-18 i co zrobiono (rev. I)
+„Popraw te błędy. Jeśli chodzi o budynek, jako ostateczne wymiary przyjmij projekt konstrukcyjny, bo to on będzie stanowił podstawę dla wykonawcy. Upewnij się również, że do wykonania projektu ogrodu przyjęte są te same standardy co do budynku.”
 
-| Nr | Ustalenie | Rekomendacja | Kto |
+| Nr | Było (rev. H) | Jest (rev. I) | Kontrola |
 |---|---|---|---|
-| KT-13 | 11 z 12 grup oświetlenia ogrodu jest w scenach E6 ściemnianych (5–40 %), a sterowanie E6/rev2 to wyjścia przekaźnikowe boneIO (RG/IO1.DO03–DO06) albo brak przydziału. W RG nie ma kanałów ściemniania. | **A:** ściemnianie po stronie 230 V — zasilacze 24 V ściemnialne (ściemnianie fazowe) + Shelly Pro Dimmer 2PM w RG, jak w domu (lokalna autonomia L0/L1 bez HA); osobna żyła sterowana na grupę w kablach do słupków SL2–SL4. Przy 11 grupach i rezerwie ≥ 30 % potrzeba 8 urządzeń (16 kanałów). Alternatywy: B — sterowniki PWM przy zasilaczach w słupkach (elektronika w ogrodzie), C — sceny tylko wł./wył. (zmiana E6-06). Rekomendacja wstępna — do potwierdzenia przez projektanta WE/SH. | projektant SH + ogrodu → inwestor |
-| KT-04 | Obwód RG-Q07 w obliczeniach PT02 (`obliczenia_pt2.py`, spadki napięć) opisany jako „Wallbox W8”, a w rev2 i w E6 to pergola W19 (wallbox w rev2 = RG-Q03, C20 3P, YDY 5×6). Ta sama niezgodność poza ogrodem: RG-Q04, RG-Q05. | Przyjąć numerację rev2 jako obowiązującą (PW elektryki; odwołuje się do niej E6) i poprawić tabelę obwodów w obliczeniach PT02 — osobna zmiana w tomie 11, poza zakresem ogrodu. | projektant WE |
-| KT-10 | Przepusty: GN-W1 i GN-W2 (h 0,40, y −3,90) wypadają w trzpieniach T-0.3 i T-0.4 (y −3,92…−3,68); GN-K2 (y −17,69) stoi przed narożem ocieplenia — za puszką nie ma muru; EL1 w osi nośnej SW18; DOL (x 0,00) biegłby w murze SZ9; K-Z (y −7,00) na styku SZ9 i SW01c; K-SL3 (y −9,60) w narożu SZ9 / SZ19. | GN-W1/W2 → y −4,00; GN-K2 zostaje (przesunięcie w pole muru SZ5, y ≥ −17,30, chowa je za oparciem kanapy) — przepust przez SZ5 na y ≈ −17,25 i kabel w warstwie ocieplenia do puszki na bloczku montażowym; EL1 → ≥ 0,2 m od osi SW18; DOL → x ≈ 0,70 obok WYJ-OG; K-Z → y ≈ −6,50 (garaż, bliżej RG); K-SL3 → pole ściany SZ9 w 1.14 (np. y −9,25) albo wspólnie z K-Z. Każde z tych położeń sprawdzone tą samą kontrolą: w polu jednej ściany, poza trzpieniami. | projektant WE / IS + konstruktor |
-| KT-11 | Obrys budynku w modelu ogrodu (lica z PB A01) leży 50–100 mm dalej od domu niż lico ocieplenia w modelu domu (K01, PW K) na 6 elewacjach. | Ustalić jedno lico (warstwy elewacji z lamelami?) i przepisać obrys w `e6.py` z `budynek.yaml`; tarasy, opaska i punkty elewacji przesuną się o ≤ 10 cm. | autor PB + projektant ogrodu |
-| KT-15 | 51 zmian międzybranżowych E6 (WE 24, WS 18, WK 9) nie jest jeszcze w tomach PT02 (WOD-KAN, CO, elektryka, SH). | Po akceptacji E6 rev. H wprowadzić rejestr do tomów 07, 08, 11, 12 i do `elektryka_sh.yaml` (moduły RG). | inwestor → projektanci |
+| KT-11 | Obrys domu w ogrodzie z PB A01 — lico 40–130 mm dalej od domu niż w PW K | Obrys z modelu domu: rdzeń i ocieplenie parteru wg PW K K-2 (EPS 20 cm, przy narożach skrzydła wsch. i salonu 25 cm) + 2 cm warstwy wykończeniowej wg PB. Od nowego lica liczone: tarasy, chodnik (1,08 m), tarasik (1,57 m), podest (5,36 m), pergola (10,22 × 4,12), grill, skrzynia, kanapa, rury spustowe, AC-Z i punkty na elewacji. Podkład ścian na arkuszach z modelu domu zamiast K01 | OK: 22 odcinki elewacji = linie ocieplenia PW K K-2 (±10 mm), ogród = model domu |
+| KT-13 | 11 z 12 grup ściemnianych w scenach na przekaźnikach RG/IO1.DO03–DO06 albo bez przydziału | Standard domu dla LED 24 V: 3 moduły boneIO ESP Dimmer LED gen2 w RG-A (PWM1: LB, LW, DOJ, DRF, ELW; PWM2: PG1, PG2, EL, GIR; PWM3: DRO, TRA, SZK; rezerwa 37,5–62,5 %), zasilacze 24 V DIN 240/240/100 W w RG zamiast w słupkach, 11 kabli 24 V (ΔU ≤ 2,80 %), klawisz KL-T na tarasie (wejścia PWM2, L1). Moduły dopisane do `elektryka_sh.yaml`; RG/IO1.DO03–DO06 zwolnione | OK |
+| KT-04 | Obliczenia PT02: RG-Q07 „Wallbox”, RG-Q04 „RPral”, RG-Q05 „PC”; RG-Q01 C25/6 mm²; RA-Q21 2,5 mm²; RP-Q10 | `obliczenia_pt2.py` wg rev2: RG-Q03 wallbox C20 YDY 5×6, RG-Q33 RPral C25 5×6, RG-Q31 sprężarka PC C16 5×4, RG-Q01 C40 5×10, RA-Q21 5×4, RPral-Q10. Kontrola sprawdza teraz także zabezpieczenie i przekrój | OK (9 obwodów zgodnych z rev2) |
+| KT-10 | GN-W1/W2 w trzpieniach, GN-K2 bez muru, EL1 w osi SW18, DOL w murze SZ9, K-Z i K-SL3 na stykach ścian | GN-W1/W2 y −4,00; GN-K2 przepust przez SZ5 na y −17,25 (kabel 0,44 m w EPS); EL1 x 13,25; DOL x 0,70; K-Z y −6,50; K-SL3 przez przepust K-Z z garażu; nowy KL-T | OK (17 przepustów w polu jednej ściany) |
+| KT-15 | 51 zmian E6 poza tomami domu | Rejestr 57 pozycji (rev. I: WK-E6-52, WE-E6-53…57); w bazie domu wdrożone moduły RG/PWM, zwolnione wyjścia, obwody PT02. Reszta czeka na akceptację E6 | UWAGA (stan wdrożenia) |
+| KT-16 (nowa) | — | Standardy ogrodu = standardy domu: wymiary wg PW K, ±0,00 i osie, katalog (boneIO PWM / Shelly), 2700 K i CRI ≥ 90, ΔU ≤ 3 % i ρ = 0,0185, RCD 30 mA, YKY w gruncie, L1, rezerwy ≥ 30 %; rysunki: Arial, tabelka z polami Adres i Format, warstwy wg `szablony/standard.yaml` (dodana gałąź Z — teren i zieleń) | UWAGA: pismo < 1,8 mm |
 
-## Sprawy otwarte E6 rev. H (z opracowania)
-Pełna lista z adresatami: `teren.yaml` → `do_potwierdzenia`. Najważniejsze dla inwestora: winogrona trujące dla psa (JRT); świdośliwa W1 zabiera 27 % nieba w oknie 1.04 po 10 latach (W2: 9 %); zgoda projektanta PB na nawiezienie ogrodu; nośność pergoli i płyty pod jacuzzi (konstruktor).
+## Do decyzji inwestora
+- **Pismo na arkuszach E6 (KT-16):** 2164 z 3675 napisów ma 1,2–1,7 mm, a standard rysunków domu wymaga ≥ 1,8 mm. Podniesienie pisma wymaga nowego układu arkuszy.
+  **Rekomendacja:** plany 1:100 (E6-01…03, 05, 06) na A1, tabele i legendy na osobnym arkuszu zestawień; ok. 1 dzień pracy z ponownym drukiem i kontrolą.
+- **Akceptacja E6 rev. I** — potem wdrożenie pozostałych zmian WE/WS/WK z rejestru do tomów PT02 (elektryka, WOD-KAN, CO) i konfiguracji ESPHome modułów RG/PWM1–3.
+- Sprawy otwarte z opracowania: `teren.yaml` → `do_potwierdzenia`. Wśród nich: winogrona a pies (JRT); świdośliwa W1 a światło w oknie 1.04; zgoda projektanta PB na nawiezienie ogrodu; nośność pergoli i płyty pod jacuzzi; model KL-T i zasilaczy 24 V.
+
+## Czego nie zrobiono
+- Wizualizacje (84) są z rev. H i nie były renderowane ponownie. Generator `e6_viz.py` wymaga Pythona z modułem `bpy`, którego nie ma w `Srodowisko/.venv`. Dom na obrazach ma obrys z PB A01, różnice lica wynoszą do 13 cm.
+- Nie uruchomiono `scal_dom.py --model` ani nie wydano tomów domu (w tym tomu 11 z poprawionymi obliczeniami).
 
 ## Uwagi inwestora (do wpisania / doprecyzowania)
 - _(Wpisz tutaj decyzje i poprawki dla terenu i ogrodu)_

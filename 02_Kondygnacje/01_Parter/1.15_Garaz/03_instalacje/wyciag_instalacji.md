@@ -45,11 +45,12 @@
 ## 4. Wentylacja / Rekuperacja (0 punktów)
 _Brak punktów wentylacyjnych._
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. H, czeka na akceptację (3 punkty)
+## 5. Połączenia z terenem i ogrodem — E6 rev. I, czeka na akceptację (4 punkty)
 > Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
 
 | ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |
 |---|---|---|---|---|---|---|---|
-| `GN-W1` | elektryka | gniazdo na elewacji | 8040, -3900 | 400 | RG-Q14, RG-Q13 | wnęka wejściowa, ściana boczna (lico garażu), na lewo od doświetla Dz1: podwójne IP44 z klapką; jedno stałe (RG-Q14), drugie sterowane — świąteczne (RG-Q13) | KT-10 UWAGA |
-| `LB` | oświetlenie | grupa LB: LED nad bramą garażową (52,8 W) | — | — | RG-Q42 | zasilacz 24 V w garażu; profil 5,5 m w nadprożu | KT-13 NIE |
-| `K-Z` | elektryka | przepust trasy kablowej do ogrodu | -420, -7000 | w gruncie | — | z RG przez ścianę zach. (y −7,00), wzdłuż rabaty zach. do słupka SL1 (10,9 m) | KT-10 UWAGA |
+| `GN-W1` | elektryka | gniazdo na elewacji | 8080, -4000 | 400 | RG-Q14, RG-Q13 | wnęka wejściowa, ściana boczna (lico garażu), na lewo od doświetla Dz1: podwójne IP44 z klapką; jedno stałe (RG-Q14), drugie sterowane — świąteczne (RG-Q13); rev. I: y −3,90 → −4,00 (poza trzpieniem T-0.3) | — |
+| `LB` | oświetlenie | grupa LB: LED nad bramą garażową (52,8 W) | — | — | RG-Q42 | ZAS-G1 w RG, RG/PWM1.CH1, kabel K24-LB; profil 5,5 m w nadprożu | — |
+| `K-Z` | elektryka | przepust trasy kablowej do ogrodu | -340, -6500 | w gruncie | — | z RG przez ścianę zach. garażu — przepust zbiorczy na y −6,50 (rev. H: y −7,00 na styku SZ9 i SW01c), wzdłuż rabaty zach. do słupka SL1; w tym samym przepuście K-SL3 i kable 24 V K24-SL2, K24-SL4, K24-ZACH (10,5 m) | — |
+| `K-SL3` | elektryka | przepust trasy kablowej do ogrodu | -340, -6500 | w gruncie | — | rev. I: z RG przez przepust K-Z w garażu (rev. H: przez naroże SZ9/SZ19 w 1.14, za szafą RACK), pod chodnikiem x −0,55 do słupka przy grillu; od y −10,12 w jednym wykopie z wodą (8,0 m) | — |

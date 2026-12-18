@@ -26,5 +26,5 @@ _Brak pętli CO._
 ## 4. Wentylacja / Rekuperacja (0 punktów)
 _Brak punktów wentylacyjnych._
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. H, czeka na akceptację (0 punktów)
+## 5. Połączenia z terenem i ogrodem — E6 rev. I, czeka na akceptację (0 punktów)
 _Brak przyłączy terenu w tym pomieszczeniu._

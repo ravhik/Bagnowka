@@ -18,7 +18,7 @@ Projekt ma strukturę hybrydową (modułowe pokoje + centralne systemy instalacy
 - **Nigdy** nie edytuj ręcznie DWG, IFC, PDF, CSV, XLSX ani `03_instalacje/wyciag_instalacji.md` — zostaną nadpisane.
 - **Synchronizacja po zmianie w pokoju lub bazie:**
   `Srodowisko\.venv\Scripts\python.exe -X utf8 Srodowisko\narzedzia\pt2\scal_dom.py --model`
-  (scala wszystkie `pokoj.yaml` + `01_Baza_Domu/` → aktualizuje `Srodowisko/dane/parter_PT02.yaml`, przelicza `model_pt2.py` w `Srodowisko/_build/parter/` i odświeża wyciągi `03_instalacje/wyciag_instalacji.md`; sprawdza też połączenia ogród ↔ dom — kontrole KT-01…KT-15 z `narzedzia/ogrod/teren_dom.py` — i dopisuje je do wyciągów pomieszczeń oraz `03_Zewnetrze/03_instalacje/`).
+  (scala wszystkie `pokoj.yaml` + `01_Baza_Domu/` → aktualizuje `Srodowisko/dane/parter_PT02.yaml`, przelicza `model_pt2.py` w `Srodowisko/_build/parter/` i odświeża wyciągi `03_instalacje/wyciag_instalacji.md`; sprawdza też połączenia ogród ↔ dom — kontrole KT-01…KT-16 z `narzedzia/ogrod/teren_dom.py`, w tym obrys wg PW K (KT-11) i standardy domu w ogrodzie (KT-16) — i dopisuje je do wyciągów pomieszczeń oraz `03_Zewnetrze/03_instalacje/`).
 - **Ogród:** geometria, rośliny i obliczenia w modelu `Srodowisko/narzedzia/ogrod/e6.py` (łańcuch: `narzedzia/ogrod/README.md`); to, co dom ma dostarczyć ogrodowi, w `01_Baza_Domu/instalacje/teren_ogrod.yaml`. Publikacja samego ogrodu: `scal_dom.py --publikuj --tylko-ogrod`.
 - **Pełna przebudowa i publikacja do `03_Projekt_Techniczny_Domu/`:** `obliczenia_pt2.py` → `bim_pt2.py` → `blender_pt2.py` → `cad_pt2.py` → CADCraft (`cadcraft_pt2.py`) → `wydanie_pt2.py` → `scal_dom.py --publikuj`.
 - **Archiwum historyczne:** wszystkie wcześniejsze wydania (`P0–P4`, `PD01–PD09`, `PT01`, stan sprzed restrukturyzacji) znajdują się poza repozytorium w `C:\Projects\Bagnowka_Archiwum\`. Nie zmieniaj ich.
@@ -67,7 +67,7 @@ Przeczytaj właściwy `SKILL.md` przed pracą; zwykle potrzeba dwóch lub trzech
 Nowe narzędzie: najpierw sprawdź, czy istniejące nie wystarczy; potem test na kopii danych w `Srodowisko/testy`; wersja i suma kontrolna do raportu. Nie wyłączaj antywirusa ani weryfikacji certyfikatów.
 
 ## 5. Zasady pracy
-1. Wymiar, parametr i przepis muszą mieć źródło. Brak źródła → napisz „założenie” albo „do potwierdzenia”.
+1. Wymiar, parametr i przepis muszą mieć źródło. Brak źródła → napisz „założenie” albo „do potwierdzenia”. **Ostateczne wymiary budynku daje projekt konstrukcyjny (`00_Wejscie/PW konstrukcji.pdf`) — podstawa dla wykonawcy (decyzja inwestora 2026-12-18)**; PB i W01/W02 tylko tam, gdzie PW K nie rozstrzyga (działówki, warstwy wykończenia). Ogród i każde opracowanie terenu bierze obrys domu z modelu (`budynek.yaml` + `architektura.yaml`) i stosuje te same standardy co dom.
 2. Nie zmieniaj decyzji inwestora po cichu. Obowiązują m.in.: bez sufitów podwieszanych; LED tylko w karniszach, zabudowach, cokołach, witrynie, lustrach, panelach TV, wnęce kabiny, pod półkami, w szafach i w stopniach; TV bez wnęki; kominek narożny w wariancie v3; lokalna autonomia Smart Home L0/L1 bez Home Assistant; rezerwy modułów ≥ 30%; zakaz kucia ścian nośnych i przegrody REI 60 pod rozdzielnice.
 3. Obejrzyj każdy wynik wizualny (render i arkusz PDF). Skrypty nie widzą, że czegoś brakuje.
 4. Znaleziony typ błędu zamień w regułę kontrolną (`obliczenia_pt2.py` / `wymagania.yaml`) i dopisz test.

@@ -632,9 +632,11 @@ def sekcja_pokoju(T, kod, K=None):
         if kod in _pomy(v):
             g = E["oswietlenie_grupy"][v["grupa"]]
             rows.append((k, "oświetlenie", f"kinkiet ogrodu, grupa {v['grupa']}", _xy(v["xy"]), v["h"], g["obwod"], v["opis"]))
+    kinkiety = {v["grupa"] for v in E.get("oprawy_na_elewacji", {}).values()}
     for k, v in E["oswietlenie_grupy"].items():
-        if kod in _pomy(v) and v.get("zasilanie", "").startswith(("zasilacz", "z puszki")):
-            rows.append((k, "oświetlenie", f"grupa {k}: {v['nazwa']} ({_n(v['moc_W'])} W)", "—", "—", v["obwod"], f"{v['zasilanie']}; {v['elementy']}"))
+        if kod in _pomy(v) and k not in kinkiety:                          # grupy z kinkietami są w wierszach EL1…EL5
+            rows.append((k, "oświetlenie", f"grupa {k}: {v['nazwa']} ({_n(v['moc_W'])} W)", "—", "—", v["obwod"],
+                         f"{v['zasilanie']}, {v.get('wyjscie') or '—'}, kabel {', '.join(_lista(v.get('kabel_24V'))) or '—'}; {v['elementy']}"))
     for k, v in E["trasy_kablowe"].items():
         if kod in _pomy(v):
             rows.append((k, "elektryka", "przepust trasy kablowej do ogrodu", _xy(v["start"]), "w gruncie", "—", f"{v['opis']} ({_n(v['dl_m'])} m)"))
@@ -652,7 +654,8 @@ def sekcja_pokoju(T, kod, K=None):
         if r["wynik"] != "OK":
             for i in r["ids"]:
                 uw.setdefault(i, []).append(f"{r['nr']} {r['wynik']}")
-    md = [f"\n## 5. Połączenia z terenem i ogrodem — E6 rev. H, czeka na akceptację ({len(rows)} {_punkty(len(rows))})"]
+    rv = _yaml(F_STREFA).get("opracowanie", {}).get("rewizja", "?") if F_STREFA.exists() else "?"
+    md = [f"\n## 5. Połączenia z terenem i ogrodem — E6 rev. {rv}, czeka na akceptację ({len(rows)} {_punkty(len(rows))})"]
     if rows:
         md += ["> Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.\n",
                "| ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |", "|---|---|---|---|---|---|---|---|"]
@@ -687,8 +690,12 @@ def wyciag_strefy(T, S, K):
                   f"{', '.join(_lista(v.get('rejestr'))) or '—'} |")
     md += ["\nKinkiety na elewacji (przepust przez ścianę domu):\n", "| ID | X, Y [mm] | h [mm] | Pom. | Grupa | Opis |", "|---|---|---|---|---|---|"]
     md += [f"| `{k}` | {_xy(v['xy'])} | {v['h']} | {', '.join(_pomy(v))} | {v['grupa']} | {_md(v['opis'])} |" for k, v in E.get("oprawy_na_elewacji", {}).items()]
-    md += ["\n## 3. Kanały modułów boneIO w RG związane z terenem (rev2 → E6)", "| Moduł | Kanał | rev2 | E6 rev. H |", "|---|---|---|---|"]
-    md += [f"| {m} | {k} | {_md(v['rev2'])} | {_md(v['e6'])} |" for m, kan in E["sterowanie"].items() for k, v in kan.items()]
+    md += ["\n## 3. Kanały modułów boneIO w RG związane z terenem (rev2 → E6)", f"| Moduł | Kanał | rev2 | E6 rev. {op.get('rewizja', '?')} |", "|---|---|---|---|"]
+    md += [f"| {m} | {k} | {_md(v['rev2']) if isinstance(v, dict) else '— (nowy moduł)'} | {_md(v['e6']) if isinstance(v, dict) else _md(v)} |" for m, kan in E["sterowanie"].items() for k, v in kan.items()]
+    md += ["\nKable 24 V z RG (ΔU od zasilacza do najdalszej oprawy):\n", "| Kabel | Przewód | Dł. [m] | Do | Kanały | ΔU [%] | Trasa |", "|---|---|---|---|---|---|---|"]
+    md += [f"| `{k}` | {v['przewod']} | {v['dl_m']} | {_md(v['do'])} | {', '.join(v['kanaly'])} | {v['du_pct']} | {_md(v['trasa'])} |" for k, v in E.get("kable_24V", {}).items()]
+    md += ["\nZasilacze 24 V DC w RG:\n", "| Zasilacz | Moc [W] | Obwód 230 V | Moduł | Obciążenie [W] |", "|---|---|---|---|---|"]
+    md += [f"| `{k}` | {v['moc_W']} | {v['obwod']} | {v['modul']} | {v['obciazenie_W']} |" for k, v in E.get("zasilacze_24V", {}).items()]
     md += [f"\n## 4. Trasy kablowe ({len(E['trasy_kablowe'])})", "| Trasa | Start X, Y [mm] | Pom. (przepust) | Dł. [m] | Do | Opis |", "|---|---|---|---|---|---|"]
     md += [f"| `{k}` | {_xy(v['start'])} | {', '.join(_pomy(v)) or '— (odgałęzienie)'} | {v['dl_m']} | {', '.join(_lista(v.get('do')))} | {_md(v['opis'])} |" for k, v in E["trasy_kablowe"].items()]
     md += [f"\n## 5. WOD-KAN, deszczówka i nawadnianie ({len(W['punkty'])} {_punkty(len(W['punkty']))})", "| ID | Rodzaj | X, Y [mm] | Pom. | Rejestr | Opis |", "|---|---|---|---|---|---|"]
@@ -707,7 +714,7 @@ def wyciag_strefy(T, S, K):
     md += ["\n## 8. Konstrukcja i architektura (WK)", "| Nr | Temat | Adresat |", "|---|---|---|"]
     md += [f"| {v['id']} | {_md(v['temat'])} | {v['adresat']} |" for v in T.get("konstrukcja", [])]
     reg = _rejestr()
-    md += [f"\n## 9. Rejestr zmian międzybranżowych E6 rev. H ({len(reg)} pozycji, z `E6_rejestr_zmian.csv`)", "| Rejestr | Nr | ID | Element | Zmiana | Uzasadnienie |", "|---|---|---|---|---|---|"]
+    md += [f"\n## 9. Rejestr zmian międzybranżowych E6 rev. {op.get('rewizja', '?')} ({len(reg)} pozycji, z `E6_rejestr_zmian.csv`)", "| Rejestr | Nr | ID | Element | Zmiana | Uzasadnienie |", "|---|---|---|---|---|---|"]
     md += [f"| {r['Rejestr']} | {r['Nr']} | {_md(r['ID'])} | {_md(r['Element'])} | {_md(r['Zmiana'])} | {_md(r['Uzasadnienie'])} |" for r in reg]
     return "\n".join(md) + "\n"
 

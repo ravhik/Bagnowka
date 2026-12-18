@@ -46,10 +46,10 @@
 |---|---|---|---|---|---|
 | `W-1.05` | Wywiew | 60 | 2 szt. | 16300, -9200 | Wywiew łazienki przed kabiną |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. H, czeka na akceptację (2 punkty)
+## 5. Połączenia z terenem i ogrodem — E6 rev. I, czeka na akceptację (2 punkty)
 > Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
 
 | ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |
 |---|---|---|---|---|---|---|---|
-| `EL5` | oświetlenie | kinkiet ogrodu, grupa ELW | 18200, -10500 | 2150 | RG-Q42 | ściana wsch. między oknami 1.05 i 1.06, nad jednostką AC-Z — stożek światła pada na jej wierzch | — |
-| `AC-Z` | klimatyzacja | jednostka zewn. na ścianie | 18375, -10400 | — | RPral-Q14 | jednostka zewn. multi-split na wsporniku, ściana wsch.; nad nią kinkiet EL5 (WE-E6-29); w E6 bez gniazda serwisowego GZ02 (WE-E6-21: inwestor nie chce gniazd na elewacji) | — |
+| `EL5` | oświetlenie | kinkiet ogrodu, grupa ELW | 18100, -10500 | 2150 | RG-Q42 | ściana wsch. między oknami 1.05 i 1.06, nad jednostką AC-Z — stożek światła pada na jej wierzch | — |
+| `AC-Z` | klimatyzacja | jednostka zewn. na ścianie | 18275, -10400 | — | RPral-Q14 | jednostka zewn. multi-split na wsporniku, ściana wsch.; nad nią kinkiet EL5 (WE-E6-29); w E6 bez gniazda serwisowego GZ02 (WE-E6-21: inwestor nie chce gniazd na elewacji) | — |

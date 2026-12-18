@@ -54,5 +54,5 @@
 |---|---|---|---|---|---|
 | `N-1.10` | Nawiew | 90 | 3 szt. | 7950, -10070 | Między J4a i J4b w pasie komunikacji (nie nad stołem) |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. H, czeka na akceptację (0 punktów)
+## 5. Połączenia z terenem i ogrodem — E6 rev. I, czeka na akceptację (0 punktów)
 _Brak przyłączy terenu w tym pomieszczeniu._

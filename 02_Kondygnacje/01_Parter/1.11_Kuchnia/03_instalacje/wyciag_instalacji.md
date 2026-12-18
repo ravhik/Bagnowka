@@ -54,15 +54,16 @@
 | `KN-1.11` | Kompensacja okapu | 400 | 1 szt. | 2635, -12830 | Kompensacja okapu Ø160 w ścianie zach. h +2450 z przepustnicą PP-OK i blokadą kominka TK01 (Z-7) |
 | `W-1.11` | Wywiew | 110 | 4 szt. | 4200, -10800 | Wywiew główny kuchni (3–4 kanały 51×132 dla v ≤ 2,3 m/s) |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. H, czeka na akceptację (7 punktów)
+## 5. Połączenia z terenem i ogrodem — E6 rev. I, czeka na akceptację (8 punktów)
 > Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
 
 | ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |
 |---|---|---|---|---|---|---|---|
-| `GN-T` | elektryka | gniazdo na elewacji | 5080, -13790 | 1100 | RG-Q08 | filar między drzwiami kuchni O7 i HS jadalni O6, w polu lameli, nad skrzynią-siedziskiem: podwójne IP44 | — |
-| `W19` | elektryka | zasilanie pergoli 3F | 5080, -13790 | 2500 | RG-Q07 | puszka IP65 3F pod belką pergoli: L1 silniki dachu, LED PG1/PG2, girlanda; L2 rolety ZIP; L3 promiennik 2 kW; przewód wiatru/deszczu z WS01/WS02 | — |
-| `GL-P` | elektryka | głośniki pergoli 2 szt. | 5080, -13790 | 2550 | — | 2 głośniki w belce pergoli przy domu, skierowane na taras; kabel głośnikowy 2 × 2,5 mm² do salonu 1.09 przez przepust przy W19 (decyzja inwestora) | — |
-| `EL3` | oświetlenie | kinkiet ogrodu, grupa EL | 5080, -13790 | 2000 | RG-Q42 | lamele tarasu głównego między drzwiami kuchni a HS jadalni, nad GN-T | — |
-| `PG1` | oświetlenie | grupa PG1: LED pergoli (100,4 W) | — | — | RG-Q07 | z puszki W19; LED w belkach płn. i płd., 20,1 m | KT-13 NIE |
-| `PG2` | oświetlenie | grupa PG2: reflektory stołu (12,0 W) | — | — | RG-Q07 | z puszki W19; PG2.1, PG2.2 | KT-13 NIE |
-| `GIR` | oświetlenie | grupa GIR: girlanda (12,1 W) | — | — | RG-Q07 | z puszki W19; girlanda 2200 K, 10,1 m | — |
+| `GN-T` | elektryka | gniazdo na elewacji | 5080, -13660 | 1100 | RG-Q08 | filar między drzwiami kuchni O7 i HS jadalni O6, w polu lameli, nad skrzynią-siedziskiem: podwójne IP44 | — |
+| `W19` | elektryka | zasilanie pergoli 3F | 5080, -13660 | 2500 | RG-Q07 | puszka IP65 3F pod belką pergoli: L1 silniki dachu; L2 rolety ZIP; L3 promiennik 2 kW; przewód wiatru/deszczu z WS01/WS02. Rev. I: LED PG1, PG2, girlanda i EL3 na 24 V z RG (kable K24-PG1, K24-PG przez ten sam przepust) | — |
+| `GL-P` | elektryka | głośniki pergoli 2 szt. | 5080, -13660 | 2550 | — | 2 głośniki w belce pergoli przy domu, skierowane na taras; kabel głośnikowy 2 × 2,5 mm² do salonu 1.09 przez przepust przy W19 (decyzja inwestora) | — |
+| `KL-T` | elektryka | klawisz scen oświetlenia ogrodu (4 pola) | 4620, -13660 | 1100 | — | filar między drzwiami kuchni O7 i HS jadalni O6, na lewo od GN-T: Kolacja, Jacuzzi, Przyjęcie, wyłącz; Simon 55 Line w wersji zewnętrznej IP44 (do potwierdzenia u producenta); L1 — bez LAN i HA steruje kanałami RG/PWM2 | — |
+| `EL3` | oświetlenie | kinkiet ogrodu, grupa EL | 5080, -13660 | 2000 | RG-Q07 | lamele tarasu głównego między drzwiami kuchni a HS jadalni, nad GN-T | — |
+| `PG1` | oświetlenie | grupa PG1: LED pergoli (100,1 W) | — | — | RG-Q07 | ZAS-G2 w RG, RG/PWM2.CH1, kabel K24-PG1; LED w belkach płn. i płd., 20,0 m | — |
+| `PG2` | oświetlenie | grupa PG2: reflektory stołu (12,0 W) | — | — | RG-Q07 | ZAS-G2 w RG, RG/PWM2.CH2, kabel K24-PG; PG2.1, PG2.2 | — |
+| `GIR` | oświetlenie | grupa GIR: girlanda (12,1 W) | — | — | RG-Q07 | ZAS-G2 w RG, RG/PWM2.CH4, kabel K24-PG; girlanda 24 V 2200 K, 10,1 m | — |
