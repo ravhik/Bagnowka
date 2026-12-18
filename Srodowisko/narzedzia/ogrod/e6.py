@@ -34,6 +34,7 @@ from shapely.prepared import prep
 import src
 
 ZERO = 154.00
+REV, DATA = "I", "2026-12-18"          # rev. I: obrys budynku wg PW K, ściemnianie PWM wg standardu domu, przepusty (KT-04…KT-16)
 PLOT_PTS = src.SITE["PLOT"]                    # NW, NE, SE, SW
 PLOT = Polygon(PLOT_PTS)
 NW, NE, SE, SW = PLOT_PTS
@@ -52,18 +53,71 @@ def yS(x):
 
 
 YN = NW[1]
-# ---------------------------------------------------------------- budynek (lica zewn. wg PB A01)
-BLD_PTS = [(-420, 380), (8040, 380), (8040, -4440), (13430, -4440), (13430, -3330), (18200, -3330), (18200, -17900),
-           (8830, -17900), (8830, -13790), (2130, -13790), (2130, -9870), (-420, -9870)]
-BLD = Polygon(BLD_PTS)
-OPENINGS = [  # id, p0, p1, rodzaj
-    ("DG1", (480, 380), (5980, 380), "brama garażowa 5,50"), ("Dz1", (10158, -4440), (11192, -4440), "drzwi wejściowe"),
-    ("O5", (10105, -17900), (12861, -17900), "HS salon 2,76"), ("O4", (14260, -17900), (16160, -17900), "okno/drzwi sypialni 1,90"),
-    ("O6", (5820, -13790), (8820, -13790), "HS jadalnia 3,00"), ("O7", (3340, -13790), (4340, -13790), "drzwi kuchni 1,00"),
-    ("O1", (2130, -10120), (2130, -11820), "okno FIX kuchni"), ("O2", (-420, -2060), (-420, -4080), "okno garażu"),
-    ("O3", (18200, -8330), (18200, -9170), "okno 1.05 (mleczne)"), ("O8", (18200, -11840), (18200, -12640), "okno 1.06"),
-    ("O3", (18200, -4770), (18200, -5670), "okno 1.04"), ("O3", (12630, -4440), (13400, -4440), "okno 1.03"),
-    ("O4", (14600, -3330), (15700, -3330), "okno 1.04")]
+# ---------------------------------------------------------------- budynek: lico elewacji wg PW konstrukcji (rev. I, decyzja inwestora 2026-12-18)
+# Do rev. H obrys przepisany z PB A01 (BLD_PB_PTS) leżał 40–130 mm dalej od domu niż lico wg PW K. Od rev. I obrys liczy model domu
+# (budynek.yaml + architektura.yaml: rdzeń i ocieplenie wg PW K K-2 + 2 cm warstwy wykończeniowej wg PB) — src.obrys_domu().
+BLD_PB_PTS = [(-420, 380), (8040, 380), (8040, -4440), (13430, -4440), (13430, -3330), (18200, -3330), (18200, -17900),
+              (8830, -17900), (8830, -13790), (2130, -13790), (2130, -9870), (-420, -9870)]
+BLD, _OT, TYNK_ZEWN = src.obrys_domu()
+BLD_PTS = [(round(x, 1), round(y, 1)) for x, y in list(BLD.exterior.coords)[:-1]]
+
+
+def _lico(p, kier):
+    """Współrzędna lica elewacji: promień z punktu p (poza domem) w kierunku kier (E, W, N, S) do pierwszego przecięcia z obrysem."""
+    dx, dy = {"E": (1, 0), "W": (-1, 0), "N": (0, 1), "S": (0, -1)}[kier]
+    g = LineString([p, (p[0] + dx * 150000, p[1] + dy * 150000)]).intersection(BLD)
+    q = min((c for s in getattr(g, "geoms", [g]) for c in s.coords), key=lambda c: math.dist(c, p))
+    return round(q[0] if dx else q[1], 1)
+
+
+X_GW = _lico((-3000, -5000), "E")      # ściana zach. garażu i 1.14
+Y_GN = _lico((3000, 3000), "S")        # ściana płn. garażu (linia garażu od ulicy)
+X_GE = _lico((9000, -1000), "W")       # ściana wsch. garażu = bok zach. wnęki wejściowej
+Y_WN = _lico((10000, -3000), "S")      # ściana wnęki wejściowej z drzwiami Dz1
+X_WE = _lico((12000, -4000), "E")      # bok wsch. wnęki = lico zach. skrzydła wsch. (1.04)
+Y_104 = _lico((16000, 0), "S")         # ściana płn. 1.04
+X_E = _lico((25000, -15000), "W")      # ściana wsch. przy narożach (EPS 25 cm, PB SZ2)
+X_E2 = _lico((25000, -7000), "W")      # ściana wsch. między oknami 1.04–1.06 (EPS 20 cm)
+Y_S = _lico((17000, -25000), "N")      # ściana płd. salonu i sypialni przy narożach (EPS 25 cm)
+Y_S2 = _lico((13500, -25000), "N")     # ściana płd. między O5 i O4 (EPS 20 cm)
+X_SW = _lico((5000, -15000), "E")      # ściana zach. salonu (od tarasu)
+Y_JS = _lico((7000, -16000), "N")      # ściana płd. jadalni i filar między O7 i O6
+Y_KS = _lico((2700, -16000), "N")      # naroże płd.-zach. kuchni (EPS 25 cm)
+X_KW = _lico((0, -11000), "E")         # ściana zach. kuchni (okno O1)
+Y_114 = _lico((1000, -12000), "N")     # ściana płd. pom. technicznego 1.14
+Y_PN = min(Y_JS, Y_KS)                 # linia tarasu i pergoli przy domu = najbardziej wysunięte lico ściany kuchni i jadalni
+_OPIS = {"DG1": ("DG1", "brama garażowa 5,50"), "Dz1": ("Dz1", "drzwi wejściowe"), "O3-1.03": ("O3", "okno 1.03"), "O4-1.04": ("O4", "okno 1.04"),
+         "O3-1.04": ("O3", "okno 1.04"), "O3-1.05": ("O3", "okno 1.05 (mleczne)"), "O8-1.06": ("O8", "okno 1.06"), "O4-1.07": ("O4", "okno/drzwi sypialni 1,90"),
+         "O2": ("O2", "okno garażu"), "O1": ("O1", "okno FIX kuchni"), "O7": ("O7", "drzwi kuchni 1,00"), "O6": ("O6", "HS jadalnia 3,00"), "O5": ("O5", "HS salon 2,76")}
+
+
+def _otwory():
+    out = []
+    for k, s, (x0, y0, x1, y1) in _OT:
+        nm, op = _OPIS.get(k, (k, k))
+        if s in ("N", "S"):
+            yf = _lico(((x0 + x1) / 2, 60000 if s == "N" else -60000), "S" if s == "N" else "N")
+            if k == "Dz1":                          # skrzydło 1033 od zawiasu przy ościeżu wsch. (K01, budynek.yaml), doświetle osobno (SIDELIGHT)
+                x0, x1 = 11192 - 1033, 11192
+            out.append((nm, (x0, yf), (x1, yf), op))
+        else:
+            xf = _lico((60000 if s == "E" else -60000, (y0 + y1) / 2), "W" if s == "E" else "E")
+            out.append((nm, (xf, y1), (xf, y0), op))
+    return out
+
+
+OPENINGS = _otwory()  # id, p0, p1, rodzaj — na licu elewacji
+
+
+def podklad():
+    """Linie podkładu ścian parteru z modelu domu (rdzenie i trzpienie wg PW K, ocieplenie) — zamiast K01 (rev. I)."""
+    sc = src.sciany_parteru()
+    out = []
+    for war in ("rdzen", "ociep"):
+        U = unary_union([q for _, _, w, q in sc if w == war]).buffer(1, join_style=2).buffer(-1, join_style=2)
+        for P in getattr(U, "geoms", [U]):
+            out += [LineString(P.exterior.coords)] + [LineString(r.coords) for r in P.interiors]
+    return out
 
 # ---------------------------------------------------------------- rzędne
 LEVELS = [  # (x, y, P [m n.p.m.], opis) — front wg PB Z01 (podjazd 1,5 %, furtka P153,68); ogród nawieziony do poziomu tarasów (decyzja 2026-12-11)
@@ -79,44 +133,44 @@ FENCE_IN = 150
 GATE = (1400, 5400)                      # brama wjazdowa przesuwna samonośna 4,00; skrzydło + przeciwwaga (1,6) odjeżdżają na zach. do x −4,2
 WICKET = (10175, 11175)                  # furtka 1,00
 ISLAND = box(7200, 1880, 9775, YN - FENCE_IN)          # wyspa przy furtce: od połączenia z podjazdem do ogrodzenia
-DRIVE = unary_union([box(300, 380, 7200, YN - FENCE_IN), box(7200, 380, 9775, 1880)])     # podjazd + połączenie 1,5 m z dojściem wzdłuż linii garażu
+DRIVE = unary_union([box(300, Y_GN, 7200, YN - FENCE_IN), box(7200, Y_GN, 9775, 1880)])     # podjazd + połączenie 1,5 m z dojściem wzdłuż linii garażu
 XW0 = xW(3600) + FENCE_IN                # lico ogrodzenia zach. przy ZG
 # ZG — śmietnik i drewutnia przy granicy zach., na kostce (uwaga inwestora): od bramy pojemniki, dalej drewno i narzędzia
 ZG_BINS = box(XW0, 4750, XW0 + 900, 6750)          # rev. F: 3 pojemniki 240 l (zmieszane, papier, plastik), h 1,45, klapy + drzwiczki, dach zielony
 ZG_WOOD = box(XW0, 2550, XW0 + 1200, 4750)         # drewutnia 2,2 × 1,0 × 1,8 ≈ 4,0 mp, h 2,2
 ZG_TOOLS = box(XW0, 500, XW0 + 1200, 2550)         # domek gospodarczy 2,05 × 1,2, h 2,2 (narzędzia, kosiarka, zimą robot)
 ZG = unary_union([ZG_BINS, ZG_WOOD, ZG_TOOLS])
-YARD = box(XW0, 380, 300, YN - FENCE_IN).difference(ZG)   # kostka do ogrodzenia (uwaga inwestora)
+YARD = box(XW0, Y_GN, 300, YN - FENCE_IN).difference(ZG)   # kostka do ogrodzenia (uwaga inwestora)
 GUEST = box(-2600, 1500, -100, 6500)                       # miejsce postojowe 2,5 × 5,0 (N–S); ≥ 1,5 m wolne przed ZG
-PASS = box(-1420, 380, 300, 1500)
+PASS = box(-1420, Y_GN, 300, 1500)
 FPATH = box(9775, -2140, 11575, YN - FENCE_IN)              # dojście 1,80 w osi furtki i drzwi (oś x 10,675)
-LAND = box(8040, -4440, 13430, -2140)                       # podest 5,39 × 2,30: wnęka 1,11 + 1,19; 1,27 m wolne poza łukiem drzwi
-NICHE = box(8040, -4440, 13430, -3330)                     # wnęka wejściowa pod pasem tynku, podsufitka +2,30
-DOOR_HINGE, DOOR_LEAF = (11192, -4440), 1033               # Dz1 otwierane na zewnątrz, zawias przy ościeżu wsch. (K01)
-SIDELIGHT = ((9280, -4440), (10080, -4440))                 # doświetle stałe Dz1-d 0,80 na zach. od drzwi
-BENCH_PAD = box(11575, -2140, 13430, -450)                  # rev. F: miejsce na ławkę przy podeście (zamiast stojaka rowerowego)
+LAND = box(X_GE, Y_WN, X_WE, -2140)                         # podest 5,36 × 2,30: wnęka 1,11 + 1,19; 1,27 m wolne poza łukiem drzwi
+NICHE = box(X_GE, Y_WN, X_WE, Y_104)                       # wnęka wejściowa pod pasem tynku, podsufitka +2,30
+DOOR_HINGE, DOOR_LEAF = (11192, Y_WN), 1033               # Dz1 otwierane na zewnątrz, zawias przy ościeżu wsch. (K01)
+SIDELIGHT = ((9280, Y_WN), (10080, Y_WN))                 # doświetle stałe Dz1-d 0,80 na zach. od drzwi
+BENCH_PAD = box(11575, -2140, X_WE, -450)                  # rev. F: miejsce na ławkę przy podeście (zamiast stojaka rowerowego)
 BENCH = box(11800, -1050, 13400, -600)                      # ławka 1,60 × 0,45 z oparciem, plecami do lilaków, przodem do drzwi
-WPATH = box(-1420, -13790, -420, 380)    # chodnik wzdłuż garażu aż do tarasu (w poziomie tarasu)
-KBED = box(-420, -13440, 1630, -10370)    # rabata przed oknem FIX kuchni O1: lilak na pniu, kosodrzewina, lawenda, zioła
-KGRAV = box(-420, -13790, 1630, -13440)   # pas żwirowy 0,35 za grillem (odstęp od ziół), w nim słupek SL3
-T_MAIN = box(-1420, -19400, 8830, -13790)          # taras główny do linii chodnika (uwaga inwestora)
-T_BAND = box(8830, -19400, 18700, -17900)          # tarasik 1,5 m przy salonie i sypialni, do linii opaski wsch. (prosta krawędź trawnika)
+WPATH = box(-1420, Y_PN, X_GW, Y_GN)      # chodnik wzdłuż garażu aż do tarasu (w poziomie tarasu); rev. I: do lica wg PW K — szer. 1,08
+KBED = box(X_GW, Y_PN + 350, 1630, -10370)    # rabata przed oknem FIX kuchni O1: lilak na pniu, kosodrzewina, lawenda, zioła
+KGRAV = box(X_GW, Y_PN, 1630, Y_PN + 350)   # pas żwirowy 0,35 za grillem (odstęp od ziół), w nim słupek SL3
+T_MAIN = unary_union([box(-1420, -19400, X_SW, Y_PN), box(X_KW, Y_PN, X_SW, Y_PN + 300)])   # taras główny do linii chodnika (uwaga inwestora), przy domu do lica
+T_BAND = unary_union([box(X_SW, -19400, 18700, Y_S), box(X_SW, Y_S, X_E, Y_S + 300)])   # tarasik 1,57 m (rev. H: 1,50) przy salonie i sypialni, do linii opaski wsch. (prosta krawędź trawnika)
 TERR = unary_union([T_MAIN, T_BAND]).difference(BLD)
 STEPS = {}
-PERGOLA = box(-1420, -17900, 8830, -13790)         # 10,25 × 4,11: od linii chodnika do ściany salonu, do linii elewacji ogrodowej
-PERG_POSTS = [(-1360, -13850), (-1360, -17840), (2500, -17840), (5700, -17840)]   # + belka na ścianie kuchni/jadalni i naroże salonu
+PERGOLA = box(-1420, Y_S, X_SW, Y_PN)              # 10,22 × 4,12: od linii chodnika do ściany salonu, do linii elewacji ogrodowej
+PERG_POSTS = [(-1360, Y_PN - 60), (-1360, Y_S + 60), (2500, Y_S + 60), (5700, Y_S + 60)]   # + belka na ścianie kuchni/jadalni i naroże salonu
 PERG_H = (2550, 2800)                              # spód / wierzch belki nad tarasem (pod pasem tynku +3,53, nad nadprożami +2,30)
-GRILL = box(450, -14450, 1850, -13850)             # grill gazowy wolnostojący 1,4 × 0,6, tyłem do pasa żwirowego
-GRILL_HOT = box(780, -14450, 1520, -13850)         # korpus z palnikami (półki boczne zimne)
-GRILL_ST = box(450, -15250, 1850, -14450)          # miejsce kucharza 0,8 m
+GRILL = box(450, Y_PN - 660, 1850, Y_PN - 60)             # grill gazowy wolnostojący 1,4 × 0,6, tyłem do pasa żwirowego
+GRILL_HOT = box(780, Y_PN - 660, 1520, Y_PN - 60)         # korpus z palnikami (półki boczne zimne)
+GRILL_ST = box(450, Y_PN - 1460, 1850, Y_PN - 660)          # miejsce kucharza 0,8 m
 TUB_C, TUB_R = (-100, -16760), 1000                # jacuzzi dmuchane Ø 2,0 pod pergolą, między grillem a stołem
 TUB = Point(*TUB_C).buffer(TUB_R)
 TUB_FIELD = box(-1200, -17860, 1000, -15660)       # pole wzmocnione (płyta 12 cm)
 TABLE = box(3100, -17000, 5100, -16000)            # stół 200 × 100 na 6–8 osób
-SOFA = box(7950, -17500, 8800, -15600)             # kanapa przy ścianie salonu; gniazda po obu stronach
+SOFA = box(X_SW - 850, -17500, X_SW, -15600)             # kanapa przy ścianie salonu; gniazda po obu stronach
 ARMCH = [box(6950, -16150, 7750, -15350), box(6950, -18050, 7750, -17250)]
 COFFEE = box(7050, -17100, 7650, -16300)
-STORE = box(4480, -14350, 5680, -13850)            # skrzynia-siedzisko (poduchy, pokrywa jacuzzi) przy lamelach między O7 i O6
+STORE = box(4480, Y_JS - 560, 5680, Y_JS - 60)            # skrzynia-siedzisko (poduchy, pokrywa jacuzzi) przy lamelach między O7 i O6
 HERBS = KBED
 BAND_SEATS = [(box(12950, -19250, 13650, -18550), (13950, -18300)), (box(16500, -19250, 17200, -18550), (17600, -18300))]
 Y_ROOM = -24780                                   # wspólna linia „pokoi” w narożach płd.: plac zabaw (zach.) i warzywnik (wsch.)
@@ -139,7 +193,7 @@ _XB = xW(-650) + 1650                              # wsch. krawędź rabaty zach
 ROBOT = box(_XB - 750, -1050, _XB, -250)           # rev. F: stacja robota w rabacie zach., wyjazd na trawnik (kreska inwestora)
 POTS = [(-1080, -19080), (9450, -19080), (18400, -19080)]   # donice 50 × 50 × 60 na krawędzi tarasu: naroże zach., między tarasami, naroże wsch.
 POT = 500
-ACZ = box(18200, -10850, 18550, -9950)             # jednostka zewn. klimatyzacji AC-Z na wsporniku (rev2)
+ACZ = box(X_E2, -10850, X_E2 + 350, -9950)             # jednostka zewn. klimatyzacji AC-Z na wsporniku (rev2)
 SZ_TANK = box(18800 - 1600, 3600 - 1400, 18800 + 1600, 3600 + 1400)
 ZD_C, ZD_R = (15900, -27900), 1100                 # zbiornik deszczówki przy szklarni, właz w pasie technicznym (WS)
 ZD_C_OLD = tuple(src.SITE["RAIN_TANK"]["c"])
@@ -162,7 +216,7 @@ def strip_s(x0, x1, a=150, b=1650):
     return Polygon([(x0, yS(x0) + a), (x1, yS(x1) + a), (x1, yS(x1) + b), (x0, yS(x0) + b)])
 
 
-RW = strip_w(Y_RW2, 380)                                     # zach. 1,5 m: od placu gospodarczego do narożnika tarasu
+RW = strip_w(Y_RW2, Y_GN)                                     # zach. 1,5 m: od placu gospodarczego do narożnika tarasu
 RW2 = Polygon([(xW(Y_RW2) + 150, Y_RW2), (X_GROVE, Y_RW2), (X_GROVE, Y_ROOM), (xW(Y_ROOM) + 150, Y_ROOM)])     # rev. G: poszerzenie do 2,5 m — łączy taras z gajem
 GROVE = Polygon([(xW(Y_ROOM) + 150, Y_ROOM), (X_GROVE, Y_ROOM), (X_GROVE, Y_PLAY), (xW(Y_PLAY) + 150, Y_PLAY)])   # ściana zach. gaju 2,5 m
 GROVE_S = Polygon([(xW(Y_PLAY) + 150, Y_PLAY), (3750, Y_PLAY), (3750, yS(3750) + 150), (xW(-32270) + 150, yS(-5200) + 150)])   # ściana płd. gaju 2,6 m
@@ -176,14 +230,14 @@ VINE_Y = [-23300, -22100, -20900, -19700, -18500, -17300]    # krzewy co 1,20 m;
 VINE_STRIP = Polygon([(xE(-24700) - 150, -24700), (xE(-24700) - 760, -24700), (xE(-17050) - 760, -17050), (xE(-17050) - 150, -17050)])   # pas grysu pod krzewami, bez roślin
 VINE_STEPS = [box(xE(y) - 1300, y - 200, xE(y) - 700, y + 200) for y in (-18300, -20800, -23200)]      # płyty 60 × 40: dojście do krzewów przez rabatę, po jednej na 2 krzewy
 VINE_DRY = -17000                                            # od tej linii na płd. rabata wsch. nie ma linii S3 (rośliny sucholubne przed winoroślą)
-RF1 = box(13430, 5400, xE(6000) - 150, YN - FENCE_IN)        # wzdłuż ogrodzenia frontowego
-RF2 = box(11575, -450, 13430, YN - FENCE_IN)                # aleja wsch. przy dojściu, od ławki do ogrodzenia; krawędź = lico skrzydła wsch. (x 13,43)
+RF1 = box(X_WE, 5400, xE(6000) - 150, YN - FENCE_IN)        # wzdłuż ogrodzenia frontowego
+RF2 = box(11575, -450, X_WE, YN - FENCE_IN)                 # aleja wsch. przy dojściu, od ławki do ogrodzenia; krawędź = lico skrzydła wsch. (x 13,44)
 RISL = ISLAND
 # --- drzewo ozdobne na froncie: warianty porównawcze (rev. H); wybrany W1
-LAWN_AX = 17140                                             # oś trawnika frontowego (między aleją x 13,43 a rabatą wsch. x 20,85)
+LAWN_AX = round((X_WE + 20850) / 2)                         # oś trawnika frontowego (między aleją x 13,44 a rabatą wsch. x 20,85)
 FRONT = {  # wariant: (nazwa, [(kod, punkt, nr)], rabaty pod drzewami, poszerzenie rabaty od ulicy)
-    "W1": ("jedno drzewo na trawniku, w osiach", [("D6", (LAWN_AX, 380), "A2")], [box(LAWN_AX - 1500, -1120, LAWN_AX + 1500, 1880)], None),
-    "W2": ("jedno drzewo w poszerzonej rabacie od ulicy", [("D6", (15700, 5150), "A2")], [], box(13430, 3900, 17000, 5400)),
+    "W1": ("jedno drzewo na trawniku, w osiach", [("D6", (LAWN_AX, Y_GN), "A2")], [box(LAWN_AX - 1500, -1120, LAWN_AX + 1500, 1880)], None),
+    "W2": ("jedno drzewo w poszerzonej rabacie od ulicy", [("D6", (15700, 5150), "A2")], [], box(X_WE, 3900, 17000, 5400)),
     "W3": ("dwa mniejsze drzewa, symetrycznie do osi trawnika", [("D7", (LAWN_AX - 1600, 200), "A2"), ("D7", (LAWN_AX + 1600, 200), "A3")],
            [box(LAWN_AX + d - 900, -700, LAWN_AX + d + 900, 1100) for d in (-1600, 1600)], None),
     "W4": ("bez dodatkowego drzewa", [], [], None),
@@ -196,7 +250,7 @@ SOL = unary_union(FRONT[FV][2]) if FRONT[FV][2] else Polygon()      # W1: kwadra
 if FRONT[FV][3] is not None:
     RF1 = unary_union([RF1, FRONT[FV][3]])
 DRY = box(7200, 1880, 8200, 5550)                           # lawenda na żwirze wzdłuż podjazdu: bez linii kroplującej
-RISL2 = box(8040, -2140, 9775, 380)                         # dziedziniec: świdośliwa kolumnowa na tle ślepej ściany garażu
+RISL2 = box(X_GE, -2140, 9775, Y_GN)                         # dziedziniec: świdośliwa kolumnowa na tle ślepej ściany garażu
 BEDS = {"RW": RW, "RW2": RW2, "GAJ": GROVE, "GAJ2": GROVE_S, "RS": RS, "RE": RE, "BOR": BOR, "RF1": RF1, "RF2": RF2, "RISL": RISL, "RISL2": RISL2, "KBED": KBED,
         "SOL": SOL}
 if SOL.is_empty:
@@ -215,19 +269,19 @@ HEDGE_FREE = HEDGES["Ż1"].buffer(HEDGE_W / 2 + HEDGE_SERV, cap_style=2, join_st
 # ---------------------------------------------------------------- sondy PC (S-01) — nowe położenie
 PROBES_OLD = dict(src.SITE["SONDY"])
 PROBES = {"SG1": (2500, -22600), "SG2": (10500, -22600), "SG3": (18500, -22600)}   # rząd 3,2 m od tarasu (bez zmian od rev. C)
-SOL_IN_OLD, SOL_IN = src.SITE["SOL_IN"], (1400, -9880)
+SOL_IN_OLD, SOL_IN = src.SITE["SOL_IN"], (1400, Y_114)
 COLL_OLD, COLL = src.SITE["COLL"], (1400, -22600)
 BRINE = [[PROBES["SG3"], PROBES["SG2"], PROBES["SG1"], COLL], [COLL, SOL_IN]]
 BRINE_OLD = [[PROBES_OLD["SG1"], (1800, -21500), COLL_OLD], [PROBES_OLD["SG2"], (10000, -21500), COLL_OLD],
              [PROBES_OLD["SG3"], (17800, -21500), (10000, -21500)], [COLL_OLD, SOL_IN_OLD]]
 
 # ---------------------------------------------------------------- deszczówka: dwa kolektory schodzą się przy szklarni
-RS_PTS = {"RS1": (-450, 450), "RS2": (8200, 450), "RS3": (-450, -9750), "RS4": (18250, -3400), "RS5": (18250, -13300),
-          "RS6": (18250, -17950), "RS7": (8650, -17950), "RS8": (8650, -13450), "RS9": (2300, -13450), "RS10": (7950, -3500)}
+RS_PTS = {"RS1": (-370, 450), "RS2": (8200, 450), "RS3": (-370, -9750), "RS4": (18200, -3400), "RS5": (18200, -13300),     # rev. I: 3 cm od lica wg PW K
+          "RS6": (18200, -17880), "RS7": (8650, -17880), "RS8": (8650, -13450), "RS9": (2300, -13450), "RS10": (7950, -3500)}
 RAIN_A = [(8200, 450), (8200, 1150), (10500, 1150), (10500, -2600), (18900, -2600), (18900, -18700), (14500, -18700), (14500, -27900), (14800, -27900)]
-RAIN_B = [(-450, 450), (-1200, 450), (-1200, -9750), (-2100, -9750), (-2100, -18700), (14500, -18700)]
-RAIN_BR = [[(-450, -9750), (-1200, -9750)], [(2300, -13450), (2300, -14100), (3300, -15000), (3300, -18700)], [(8650, -13450), (8650, -18700)],
-           [(18250, -3400), (18900, -3400)], [(18250, -13300), (18900, -13300)], [(18250, -17950), (18900, -17950)], [(7950, -3500), (8200, -3200), (8200, -2600), (10500, -2600)],
+RAIN_B = [(-370, 450), (-1200, 450), (-1200, -9750), (-2100, -9750), (-2100, -18700), (14500, -18700)]
+RAIN_BR = [[(-370, -9750), (-1200, -9750)], [(2300, -13450), (2300, -14100), (3300, -15000), (3300, -18700)], [(8650, -13450), (8650, -18700)],
+           [(18200, -3400), (18900, -3400)], [(18200, -13300), (18900, -13300)], [(18200, -17880), (18900, -17880)], [(7950, -3500), (8200, -3200), (8200, -2600), (10500, -2600)],
            [(-1360, -17840), (-2100, -17840)]]                      # odwodnienie pergoli słupem
 RAIN_OVER = [(14860, -28250), (13600, -28250)]
 RAIN_OVER_F = [(14800, -28300), (14000, -28700)]
@@ -246,30 +300,31 @@ SLUPKI = {  # słupki ogrodowe: gniazda + kran (decyzja inwestora) — wszystkie
 NAW_OLD, NAW = src.SITE["NAW"], (16200, -26850)
 ZO_OLD = {"ZO1": (5200, 2600), "ZO2": (8200, -19300), "ZO3": (-3200, -11500)}
 ZO = {v["tap"]: v["xy"] for v in SLUPKI.values() if v["tap"]}
-GARDEN_OUT = (400, -9880)
+GARDEN_OUT = (400, Y_114)
 GARDEN_LINES = [[GARDEN_OUT, SO], [(-800, -10120), (-800, -13610), (100, -13610)], [SO, (-1750, -10120), (-1750, 150), (-4150, 150)]]   # rev. F: pod chodnikiem, nie pod krzewem
-DOL_LINE = [(0, -9880), (0, -10400), (-2400, -10400), (-2400, -20000), (14200, -20000), (14200, -27500), (14850, -27500)]
+DOL_LINE = [(700, Y_114), (700, -10400),        # rev. I: x 0,00 → 0,70 (KT-10: x 0,00 biegło w murze SZ9)
+            (-2400, -10400), (-2400, -20000), (14200, -20000), (14200, -27500), (14850, -27500)]
 SEWER_OLD = [(11900, -4280), (12300, -3300), (12300, 3600), (17200, 3600)]
 SEWER = [(11900, -4280), (11900, -2700), (14000, -600), (14000, 3600), (17200, 3600)]   # 1,5 m od naroża skrzydła wsch., ≥ 1,0 m od lilaków (rev. F)
 
 # ---------------------------------------------------------------- zasilanie: trasy kablowe i punkty
 CABLES = {  # trasy (rury osłonowe DVK w jednym wykopie, gł. 0,7–0,8 m)
-    "K-Z": [(-420, -7000), (-2700, -7000), (-2700, 150), (-4150, 150)],
-    "K-P": [(-2700, -7000), (-2700, -20300), (13900, -20300), (13900, -26750), (15500, -26750)],
+    "K-Z": [(X_GW, -6500), (-2700, -6500), (-2700, 150), (-4150, 150)],      # rev. I: przepust y −7,00 → −6,50 (KT-10: styk SZ9 i SW01c), bliżej RG
+    "K-P": [(-2700, -6500), (-2700, -20300), (13900, -20300), (13900, -26750), (15500, -26750)],
     "K-SL2": [(4000, -20300), (4000, -30550)],
-    "K-SL3": [(-420, -9600), (-550, -9600), (-550, -13610), (100, -13610)],      # rev. F: w jednym wykopie z wodą pod chodnikiem
-    "K-F": [(8600, -4440), (8600, -1900), (11700, -1900), (11700, 5450), (21000, 5450)],
+    "K-SL3": [(X_GW, -6500), (-550, -6500), (-550, -13610), (100, -13610)],    # rev. I: z RG przez przepust K-Z w garażu (było: przez naroże SZ9/SZ19 w 1.14), dalej pod chodnikiem jak w rev. F
+    "K-F": [(8600, Y_WN), (8600, -1900), (11700, -1900), (11700, 5450), (21000, 5450)],
     "K-F2": [(11700, 5450), (8550, 5450)],                          # pod dojściem w rurze osłonowej: grab na wyspie
     "K-F3": [(11700, -1900), (16450, -1900), (16450, 480)],        # świdośliwa na trawniku frontowym
     "K-OG6": [(-2700, -5600), (-3900, -5600)], "K-OG6b": [(-3900, -2050), (-3900, -9100)],   # grzybki w rabacie zach.
 }
-W19 = (5080, -13790)
+W19 = (5080, Y_JS)
 GN = [  # gniazda na elewacji — tylko miejsca wskazane przez inwestora
-    ("GN-W1", (8040, -3900), "wnęka wejściowa, ściana boczna (lico garażu), na lewo od doświetla: podwójne IP44 z klapką h 0,40; jedno stałe, drugie sterowane (świąteczne)"),
-    ("GN-W2", (13430, -3900), "wnęka wejściowa, ściana boczna skrzydła wsch. (naprzeciw GN-W1, ta sama wysokość): jak GN-W1"),
-    ("GN-K1", (8830, -15400), "taras, po lewej stronie kanapy: podwójne IP44 z klapką h 0,45"),
-    ("GN-K2", (8830, -17690), "taras, po prawej stronie kanapy: podwójne IP44 z klapką h 0,45"),
-    ("GN-T", (5080, -13790), "między oknami kuchni (O7) i jadalni (O6), w polu lameli: podwójne IP44 h 1,10 nad skrzynią"),
+    ("GN-W1", (X_GE, -4000), "wnęka wejściowa, ściana boczna (lico garażu), na lewo od doświetla: podwójne IP44 z klapką h 0,40; jedno stałe, drugie sterowane (świąteczne)"),
+    ("GN-W2", (X_WE, -4000), "wnęka wejściowa, ściana boczna skrzydła wsch. (naprzeciw GN-W1, ta sama wysokość): jak GN-W1"),
+    ("GN-K1", (X_SW, -15400), "taras, po lewej stronie kanapy: podwójne IP44 z klapką h 0,45"),
+    ("GN-K2", (X_SW, -17690), "taras, po prawej stronie kanapy: podwójne IP44 z klapką h 0,45"),
+    ("GN-T", (5080, Y_JS), "między oknami kuchni (O7) i jadalni (O6), w polu lameli: podwójne IP44 h 1,10 nad skrzynią"),
 ]
 EPTS = GN + [
     ("W19", W19, "zasilanie pergoli: puszka IP65 3F pod belką h 2,50 (silniki dachu, LED, rolety ZIP, promiennik, girlanda, głośniki)"),
@@ -570,9 +625,9 @@ def pbc_balance():
 def fill_volume():
     """Nawiezienie ogrodu do poziomu tarasów: powierzchnia za frontem (y < 0,38) bez budynku; istniejący teren ok. 153,40,
     PB przy domu 153,53; nowy 153,88–153,95 → średnio ok. +0,47 m; humus 15 cm w trawnikach i rabatach."""
-    area = PLOT.intersection(box(-9000, -40000, 30000, 380)).difference(BLD).area / 1e6
+    area = PLOT.intersection(box(-9000, -40000, 30000, Y_GN)).difference(BLD).area / 1e6
     hard, beds, hedges, lawn = surfaces()
-    green = (lawn.intersection(box(-9000, -40000, 30000, 380)).area + beds.intersection(box(-9000, -40000, 30000, 380)).area) / 1e6
+    green = (lawn.intersection(box(-9000, -40000, 30000, Y_GN)).area + beds.intersection(box(-9000, -40000, 30000, Y_GN)).area) / 1e6
     return area, area * 0.47, green * 0.15
 
 
@@ -766,8 +821,8 @@ def layout_check():
     ch_w = box(TABLE.bounds[0] - 750, TABLE.bounds[1] + 250, TABLE.bounds[0], TABLE.bounds[3] - 250)
     d8 = unary_union([TABLE, ch_n, ch_s, ch_e, ch_w])
     lounge = unary_union([SOFA, COFFEE] + ARMCH)
-    hs6 = box(5820, -13790 - 1500, 8820, -13790)
-    o7 = box(3340, -13790 - 1200, 4340, -13790)
+    hs6 = box(5820, Y_JS - 1500, 8820, Y_JS)
+    o7 = box(3340, Y_JS - 1200, 4340, Y_JS)
     posts = unary_union([Point(p).buffer(60) for p in PERG_POSTS])
     rows = [
         ("korpus grilla ↔ brzeg jacuzzi (ciepło, PVC)", 1.2, GRILL_HOT.distance(TUB) / 1000),
@@ -786,7 +841,7 @@ def layout_check():
         ("wejście z chodnika na taras (światło przy słupie pergoli)", 0.85, (1000 - 120 - 0) / 1000),
         ("miejsce postojowe ↔ pojemniki (wyjmowanie)", 1.5, GUEST.distance(ZG_BINS) / 1000),
         ("miejsce postojowe ↔ drewutnia (wózek z drewnem)", 1.2, GUEST.distance(ZG_WOOD) / 1000),
-        ("przejście wzdłuż tarasiku przy donicy środkowej (między salonem a tarasem głównym)", 0.9, (-17900 - (POTS[1][1] + POT / 2)) / 1000),
+        ("przejście wzdłuż tarasiku przy donicy środkowej (między salonem a tarasem głównym)", 0.9, (Y_S - (POTS[1][1] + POT / 2)) / 1000),
         ("donica środkowa ↔ światło HS salonu (wyjście wolne)", 0.3, (10105 - (POTS[1][0] + POT / 2)) / 1000),
         ("krzesło na tarasiku ↔ donica wsch.", 0.3, box(POTS[2][0] - 250, POTS[2][1] - 250, POTS[2][0] + 250, POTS[2][1] + 250).distance(Point(*BAND_SEATS[1][1]).buffer(250)) / 1000),
         ("lilak na pniu ↔ korpus grilla (ciepło)", 0.8, Point(KSHRUB).buffer(550).distance(GRILL_HOT) / 1000),
@@ -809,7 +864,7 @@ def entry_check():
     from shapely.geometry import LineString as LS
     swing = Point(*DOOR_HINGE).buffer(DOOR_LEAF).intersection(box(DOOR_HINGE[0] - DOOR_LEAF, DOOR_HINGE[1], DOOR_HINGE[0], DOOR_HINGE[1] + DOOR_LEAF))
     glaz = LS(SIDELIGHT).buffer(10)
-    o3 = LS([(12630, -4440), (13400, -4440)]).buffer(10)
+    o3 = LS([(12660, Y_WN), (13440, Y_WN)]).buffer(10)
     path_len = (YN - FENCE_IN - LAND.bounds[3]) / 1000
     slope = (153.98 - 0.01 * (LAND.bounds[3] - DOOR_HINGE[1]) / 1000 - 153.68) / path_len * 100
     tA1 = next(p for _, p, t in TREES if t == "A1")
@@ -827,7 +882,7 @@ def entry_check():
         ("ławka ↔ łuk drzwi", 0.9, BENCH.distance(swing) / 1000, "min"),
         ("wolne miejsce przed ławką (do krawędzi podestu i dalej)", 1.0, (BENCH.bounds[1] - LAND.bounds[3]) / 1000, "min"),
         ("ławka ↔ krawędź dojścia (nogi nie wchodzą na trasę)", 0.2, (BENCH.bounds[0] - FPATH.bounds[2]) / 1000, "min"),
-        ("połączenie z podjazdem przy linii garażu (wysiadający z auta)", 1.20, (ISLAND.bounds[1] - 380) / 1000, "min"),
+        ("połączenie z podjazdem przy linii garażu (wysiadający z auta)", 1.20, (ISLAND.bounds[1] - Y_GN) / 1000, "min"),
         ("gniazda GN-W1 i GN-W2 poza przeszkleniem", 0.3, min(Point(g[1]).distance(unary_union([glaz, o3])) for g in GN[:2]) / 1000, "min"),
         ("hortensje i kosodrzewina ↔ krawędź płyt (mokre liście, śnieg)", 0.20, edge, "min"),
         ("rabaty po obu stronach na śnieg z dojścia (średnia długość [m])", 5.0, beds_len / 1000, "min"),
@@ -838,9 +893,9 @@ def entry_check():
         ("wolna przerwa w osi włazu szamba między hortensją a grabem F3 (wąż wozu, po 20 latach)", 1.5, (21300 - 1250 - (17300 + 800)) / 1000, "min"),
         ("graby F2, F3 ↔ zbiornik szczelny (pień)", 1.5, min(Point(p).distance(SZ_TANK) for c, p, t in TREES if t in ("F2", "F3")) / 1000, "min"),
         ("rabata pod świdośliwą Lamarcka: bok kwadratu na rysunku = w opisie (3,00 m)", 3.0, (SOL.bounds[2] - SOL.bounds[0]) / 1000, "min"),
-        ("trawnik po obu stronach rabaty świdośliwy — równe pasy do koszenia", 1.8, min(SOL.bounds[0] - 13430, xE(0) - 1650 - SOL.bounds[2]) / 1000, "min"),
+        ("trawnik po obu stronach rabaty świdośliwy — równe pasy do koszenia", 1.8, min(SOL.bounds[0] - X_WE, xE(0) - 1650 - SOL.bounds[2]) / 1000, "min"),
         ("rabata pod świdośliwą ↔ właz zbiornika szczelnego Ø 600", 1.0, SOL.distance(Point(18800, 3600).buffer(300)) / 1000, "min"),
-        ("kanalizacja ↔ naroże skrzydła wsch. (ława)", 1.0, LS(SEWER).distance(Point(13430, -3330)) / 1000, "min"),
+        ("kanalizacja ↔ naroże skrzydła wsch. (ława)", 1.0, LS(SEWER).distance(Point(X_WE, Y_104)) / 1000, "min"),
     ]
     out = []
     for nm, req, val, kind in rows:

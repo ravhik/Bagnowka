@@ -15,9 +15,9 @@ import e6_ros as RO
 import e6_sun as SUN
 
 YEARS = (10, 20, 30)
-WIN104 = (14600, 15700, -3330)                     # okno pokoju 1.04 od północy
+WIN104 = (14600, 15700, G.Y_104)                     # okno pokoju 1.04 od północy
 WIN_AX = 15150
-FACE = (13430, 18200, -3330)                       # elewacja skrzydła wsch.
+FACE = (G.X_WE, G.X_E, G.Y_104)                       # elewacja skrzydła wsch.
 ATT, RIDGE = 3.53, 7.18                            # attyka i kalenica skrzydła wsch. [m]
 HOSE = LineString([(18800, 7222), (18800, 3600)])  # oś węża wozu asenizacyjnego
 HATCH = Point(18800, 3600)
@@ -145,13 +145,13 @@ def angle(var, eye):
 
 def mowing(var):
     """Koszenie: powierzchnia trawnika frontowego, długość krawędzi rabat, najwęższy pas i liczba zakamarków < 1,2 m."""
-    lawn = box(13430, -2830, 20830, 5400)
+    lawn = box(G.X_WE, G.Y_104 + 500, 20830, 5400)
     beds = unary_union([b for b in G.FRONT[var][2]] + ([G.FRONT[var][3]] if G.FRONT[var][3] is not None else []))
     g = lawn.difference(beds) if not beds.is_empty else lawn
     op = g.buffer(-600, join_style=2).buffer(600, join_style=2)
     ring = g.boundary.length / 1000
     return dict(area=g.area / 1e6, edge=ring, tight=max(0.0, (g.area - op.intersection(g).area) / 1e6),
-                min_strip=min([(b.bounds[0] - 13430) / 1000 for b in G.FRONT[var][2]] + [(20830 - b.bounds[2]) / 1000 for b in G.FRONT[var][2]]) if G.FRONT[var][2] else None)
+                min_strip=min([(b.bounds[0] - G.X_WE) / 1000 for b in G.FRONT[var][2]] + [(20830 - b.bounds[2]) / 1000 for b in G.FRONT[var][2]]) if G.FRONT[var][2] else None)
 
 
 def shade104(var, year):
@@ -269,7 +269,7 @@ def variant_plan(msp, sh, px, py, v, ok=None):
     C = PL.C
     S = sh.S
     nm, trees, beds, ext = G.FRONT[v]
-    base = unary_union([G.RF2, G.RISL, G.RISL2, G.RE, box(13430, 5400, G.xE(6000) - 150, 7222)])
+    base = unary_union([G.RF2, G.RISL, G.RISL2, G.RE, box(G.X_WE, 5400, G.xE(6000) - 150, 7222)])
     m.fill(win, C["street"])
     m.fill(G.PLOT, (200, 221, 168))
     m.fill(unary_union([G.DRIVE, G.PASS, G.YARD]).intersection(G.PLOT), C["drive"])
@@ -307,11 +307,11 @@ def variant_plan(msp, sh, px, py, v, ok=None):
     red = tc((200, 30, 30))
     if ok:
         m.out(unary_union([Point(p).buffer(76, cap_style=3) for p in ok]).simplify(40), "W_OGR_ROSL", true_color=tc((235, 120, 0)), lineweight=70)
-    m.out(LineString([(WIN_AX, -3330), (WIN_AX, 5400)]), "W_OGR_FAKT", linetype="CENTER", ltscale=S * .15, true_color=tc((60, 90, 200)))
+    m.out(LineString([(WIN_AX, G.Y_104), (WIN_AX, 5400)]), "W_OGR_FAKT", linetype="CENTER", ltscale=S * .15, true_color=tc((60, 90, 200)))
     if v in ("W1", "W3"):
         m.out(LineString([(G.LAWN_AX, -3000), (G.LAWN_AX, 5400)]), "W_OGR_FAKT", linetype="CENTER", ltscale=S * .15, true_color=red)
     if v == "W1":
-        m.out(LineString([(8040, 380), (20830, 380)]), "W_OGR_FAKT", linetype="CENTER", ltscale=S * .15, true_color=red)
+        m.out(LineString([(G.X_GE, G.Y_GN), (20830, G.Y_GN)]), "W_OGR_FAKT", linetype="CENTER", ltscale=S * .15, true_color=red)
     L.rect(msp, *m.T(win.bounds[:2]), *m.T(win.bounds[2:]), "W-OGR-NUM")
     sh.t(f"{v}  {nm}", px, py + 1.6, 2.4, "S-OPISY", "OPIS-B")
     sh.t(VERDICT[v], px + 157, py + 1.6, 2.2, "S-OPISY", "OPIS-B", "RIGHT")
@@ -329,10 +329,10 @@ def variant_plan(msp, sh, px, py, v, ok=None):
     lab("pokój 1.04", (16200, -4400), [(0, 0)], leader=False)
     if v == "W1":
         lab("oś trawnika", (G.LAWN_AX, 4700), [(1, 0), (1, 1)], color=1)
-        lab("linia elewacji garażu", (12300, 380), [(0, 1), (1, 1)], color=1)
+        lab("linia elewacji garażu", (12300, G.Y_GN), [(0, 1), (1, 1)], color=1)
         p = trees[0][1]
-        PL.dim(msp, P, m.T((p[0] + 1900, -3330)), m.T((p[0] + 1900, p[1])), 0, txt="3,71", h=1.5)
-        PL.dim(msp, P, m.T((13430, -900)), m.T((beds[0].bounds[0], -900)), 0, txt=f"{(beds[0].bounds[0] - 13430) / 1000:.2f}".replace(".", ","), h=1.5)
+        PL.dim(msp, P, m.T((p[0] + 1900, G.Y_104)), m.T((p[0] + 1900, p[1])), 0, txt=f"{(p[1] - G.Y_104) / 1000:.2f}".replace(".", ","), h=1.5)
+        PL.dim(msp, P, m.T((G.X_WE, -900)), m.T((beds[0].bounds[0], -900)), 0, txt=f"{(beds[0].bounds[0] - G.X_WE) / 1000:.2f}".replace(".", ","), h=1.5)
         PL.dim(msp, P, m.T((beds[0].bounds[2], -900)), m.T((20830, -900)), 0, txt=f"{(20830 - beds[0].bounds[2]) / 1000:.2f}".replace(".", ","), h=1.5)
     if v == "W1":
         lab("obrys: 11 warunków spełnione", (15500, -1650), [(0, 0)], 1.5, "OPIS-WB", color=30, leader=False)
@@ -355,8 +355,8 @@ def street_view(msp, sh, px, py):
     X = lambda x: (22.6 - x / 1000)
     q.rect(X(17920), 4.28, X(6500), 7.18, (148, 152, 158), "W-OGR-BUD")
     q.rect(X(17920), 3.53, X(6500), 4.28, (120, 124, 130), "W-OGR-BUD")
-    q.rect(X(18200), -.1, X(6500), 3.53, (240, 239, 234), "W-OGR-BUD")
-    q.rect(X(13430), -.1, X(8040), 2.30, (196, 160, 118), "W_OGR_FAKT")
+    q.rect(X(G.X_E), -.1, X(6500), 3.53, (240, 239, 234), "W-OGR-BUD")
+    q.rect(X(G.X_WE), -.1, X(G.X_GE), 2.30, (196, 160, 118), "W_OGR_FAKT")
     q.rect(X(13400), 0, X(12630), 2.30, (90, 120, 140), "W_OGR_FAKT")
     q.rect(X(11192), 0, X(10158), 2.30, (150, 110, 74), "W_OGR_FAKT")
     q.rect(X(15700), 0, X(14600), 2.30, (90, 120, 140), "W_OGR_FAKT")
@@ -391,7 +391,7 @@ def sheet_13():
     doc, msp, sh = Y.sheet("E6-13", "Front: warianty drzewa ozdobnego", "Rev. H • cztery warianty na tych samych zasadach: odległości, widoki z 4 punktów, korona po 10, 20 i 30 latach, koszenie, serwis • plany 1:100, widok 1:75",
                            S, box(0, 0, 1000, 1000), 24, 384, "1:100, 1:75")
     R = summary()
-    ok = allowed("D6", box(13430, -2830, 20830, 5400), 150)
+    ok = allowed("D6", box(G.X_WE, G.Y_104 + 500, 20830, 5400), 150)
     for i, v in enumerate(G.FRONT):
         variant_plan(msp, sh, 24 + (i % 2) * 161, 384 - (i // 2) * 135, v, ok if v == "W1" else None)
     sh.t("Linia pełna: korona po 10 latach, przerywana: po 20, kropkowana: po 30. Brązowa: szambo i kanalizacja, zielona: rura deszczowa, czerwona kreska-kropka: kabel.", 24, 114.5, 1.8, "S-OPISY")
@@ -416,14 +416,15 @@ def sheet_13():
     print("E6-13: dolna krawędź kolumny", round(y, 1))
     PL.S = 100.0
     path = src.OUT / "E6-13.dxf"
-    doc.saveas(str(path))
+    import wlib as _wl
+    _wl.zapisz(doc, path)                # warstwy wg Srodowisko/szablony/standard.yaml
     return path, sh.window
 
 
 if __name__ == "__main__":
     import sys
     sys.stdout.reconfigure(encoding="utf-8")
-    for zone, nm in ((box(13430, -2830, 20830, 5400), "trawnik"), (box(13430, 3900, 22300, 7222), "rabata od ulicy")):
+    for zone, nm in ((box(G.X_WE, G.Y_104 + 500, 20830, 5400), "trawnik"), (box(G.X_WE, 3900, 22300, 7222), "rabata od ulicy")):
         ok = allowed("D6", zone)
         print(nm, "D6 — punktów spełniających wszystko:", len(ok), (min(q[0] for q in ok), max(q[0] for q in ok), min(q[1] for q in ok), max(q[1] for q in ok)) if ok else "")
     best = max(((x, y) for x in range(13600, 20100, 100) for y in range(4300, 6900, 100)), key=lambda p: (sum(q[3] for q in limits("D6", p)), min(q[2] - q[1] for q in limits("D6", p))))

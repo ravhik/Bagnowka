@@ -67,6 +67,68 @@ def load_json(p):
     return json.loads(Path(p).read_text(encoding="utf-8"))
 
 
+# ---------------------------------------------------------------- budynek z modelu domu (rev. I, 2026-12-18)
+# Decyzja inwestora 2026-12-18: ostateczne wymiary budynku wg projektu konstrukcyjnego (PW K — podstawa dla wykonawcy).
+# Model domu (01_Baza_Domu/budynek.yaml + Srodowisko/dane/architektura.yaml) ma rdzenie, trzpienie i ocieplenie parteru odczytane z PW K K-2
+# (zgodność z wektorami PDF sprawdza KT-11 w teren_dom.py). Ogród bierze obrys stąd — nie z PB A01 jak do rev. H.
+F_BUDYNEK = ROOT / "01_Baza_Domu" / "budynek.yaml"
+F_ARCH = ROOT / "Srodowisko" / "dane" / "architektura.yaml"
+
+
+def _yaml(p):
+    import yaml
+    return yaml.safe_load(Path(p).read_text(encoding="utf-8"))
+
+
+def sciany_parteru():
+    """Ściany zewnętrzne i wewnętrzne parteru z modelu domu: [(id, klasa, 'rdzen' | 'ociep', box)], trzpienie dołączone jako rdzeń."""
+    B, A = _yaml(F_BUDYNEK), _yaml(F_ARCH)
+    out = []
+    for zr in (B["sciany"], A["sciany"]):
+        for k, s in zr.items():
+            if s.get("kond", 0) != 0:
+                continue
+            for w in ("rdzen", "ociep"):
+                for r in s.get(w) or []:
+                    out.append((k, s.get("klasa", ""), w, box(*r)))
+    for k, r in B["trzpienie"]["parter"].items():
+        for q in (r if isinstance(r[0], list) else [r]):
+            out.append((k, "trzpien", "rdzen", box(*q)))
+    return out
+
+
+def obrys_domu():
+    """Lico wykończone elewacji parteru = rdzeń + ocieplenie wg PW K (model domu) + warstwa wykończeniowa (PB SZ1/SZ2: 2 cm,
+    architektura.yaml `warstwy.tynk_zewn`). Otwory zewnętrzne zamknięte do lica mniej wysuniętej z sąsiednich ścian (ościeże).
+    Zwraca (Polygon, otwory [(id, kierunek, prostokąt w murze)], grubość warstwy wykończeniowej)."""
+    from shapely.geometry import LineString
+    from shapely.ops import unary_union
+    B, A = _yaml(F_BUDYNEK), _yaml(F_ARCH)
+    tz = A["warstwy"]["tynk_zewn"]
+    g = [q for _, _, _, q in sciany_parteru()]
+    ot = [(k, o["strona"], o["rect"]) for k, o in B["otwory"].items() if o["kond"] == 0 and o["strona"] in ("N", "S", "E", "W")]
+    ot += [(k, o["strona"], o["rect"]) for k, o in A["otwory"].items() if o.get("strona") in ("N", "S", "E", "W") and o["typ"] in ("okno", "drzwi_tarasowe", "przeszklenie", "drzwi_wej", "brama")]
+    U = unary_union(g + [box(*r) for _, _, r in ot]).buffer(1, join_style=2).buffer(-1, join_style=2)
+    P = Polygon((max(U.geoms, key=lambda p: p.area) if hasattr(U, "geoms") else U).exterior)
+    zamk = []
+    for k, s, (x0, y0, x1, y1) in ot:
+        d = 1 if s in ("N", "E") else -1
+
+        def gl(px, py, dx, dy):                       # głębokość lica od płaszczyzny muru w otworze (próbka 5 mm w murze)
+            return LineString([(px, py), (px + dx * 800, py + dy * 800)]).intersection(P).length - 5
+        if s in ("N", "S"):
+            yc = y1 if s == "N" else y0
+            e = min(gl(x0 - 30, yc - d * 5, 0, d), gl(x1 + 30, yc - d * 5, 0, d))
+            zamk.append(box(x0, min(yc, yc + d * e), x1, max(yc, yc + d * e)))
+        else:
+            xc = x1 if s == "E" else x0
+            e = min(gl(xc - d * 5, y0 - 30, d, 0), gl(xc - d * 5, y1 + 30, d, 0))
+            zamk.append(box(min(xc, xc + d * e), y0, max(xc, xc + d * e), y1))
+    P = unary_union([P] + zamk).buffer(1, join_style=2).buffer(-1, join_style=2)
+    P = Polygon(P.buffer(tz, join_style=2).exterior).simplify(0.5)
+    return P, ot, tz
+
+
 OZC = load_json(SAN / "ozc.json")
 INST = load_json(SAN / "inst.json")
 SPEC = load_json(REV2 / "spec_rev2.json")

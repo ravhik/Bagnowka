@@ -73,7 +73,7 @@ def main():
     for nm in ("E6-01", "E6-02", "E6-03", "E6-04", "E6-05", "E6-06", "E6-07", "E6-08", "E6-09", "E6-10", "E6-11", "E6-12", "E6-13", "E6-14"):
         t = dxf(nm)
         old = [w for w in ("Fastigiata", "trzcinnik", "bodziszek", "trzęślic", "4 sekcje", "Ø 1,4") if w in t and nm not in ("E6-08", "E6-07", "E6-09")] + [w for w in ("maliny", "Polka", "2,4 × 2,4", "borówki (jesienią") if w in t and not (nm == "E6-08" and w[0] == "2")]
-        if old or "E6 rev. H" not in t:
+        if old or f"E6 rev. {G.REV}" not in t:
             ck(f"{nm}: resztki po rev. G", False, str(old))
     print("wynik:", "wszystko zgodne" if all(res) else f"{res.count(False)} niezgodności")
 

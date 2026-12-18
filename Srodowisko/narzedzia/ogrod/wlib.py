@@ -298,10 +298,10 @@ class Sheet:
         for y in r:
             self.ln((x1, y), (x2, y), "S-RAMKA-CIENKA")
         xm = x1 + tw * 0.5
-        xs = [x1, x1 + tw * 0.34, x1 + tw * 0.50, x1 + tw * 0.68, x2]
+        xs = [x1, x1 + tw * 0.34, x1 + tw * 0.50, x1 + tw * 0.68, x1 + tw * 0.86, x2]
         for x in xs[1:-1]:
             self.ln((x, y1), (x, r[0]), "S-RAMKA-CIENKA")
-        labels = [("Nr rysunku", self.number), ("Rewizja", REV), ("Skala", self.scale_txt), ("Data", DATE)]
+        labels = [("Nr rysunku", self.number), ("Rewizja", REV), ("Skala", self.scale_txt), ("Data", DATE), ("Format", self.paper)]
         for (lab, val), xa in zip(labels, xs[:-1]):
             self.t(lab, xa + 1.5, r[0] - H(1.6) - 0.8, H(1.6), "S-RAMKA-CIENKA")
             self.t(val, xa + 1.5, y1 + 1.4, H(3.2 if lab == "Nr rysunku" else 2.6), "S-RAMKA", "OPIS-B")
@@ -332,6 +332,7 @@ class Sheet:
         self.t("Obiekt", x1 + 1.5, r[4] - H(1.6) - 0.8, H(1.6), "S-RAMKA-CIENKA")
         self.t(PROJECT, x1 + 1.5, r[3] + 1.0, H(2.4), "S-RAMKA", "OPIS-B")
         self.t(ADDRESS, x1 + 1.5 + text_width(PROJECT, H(2.4), "OPIS-B") + 3, r[3] + 1.0, H(1.9), "S-RAMKA")
+        self.t("Adres", x1 + 1.5 + text_width(PROJECT, H(2.4), "OPIS-B") + 3, r[4] - H(1.6) - 0.8, H(1.6), "S-RAMKA-CIENKA")
         self.t("Inwestor", x1 + 1.5, y2 - H(1.6) - 0.8, H(1.6), "S-RAMKA-CIENKA")
         self.t(INVESTOR, x1 + 1.5, r[4] + 1.0, H(2.6), "S-RAMKA", "OPIS-B")
         self.t("Koordynacja: PB, PW K, PW IS wyd. 0, rev2", xm, r[4] + 1.0, H(1.6), "S-RAMKA-CIENKA")
@@ -538,3 +539,46 @@ def fmt_len(v):
 
 def fmt(v, n=1):
     return f"{v:.{n}f}".replace(".", ",")
+
+
+# ---------------------------------------------------------------- rev. I: warstwy wg standardu rysunków domu (Srodowisko/szablony/standard.yaml)
+# Generator rysuje na warstwach roboczych (logika etykiet i kontroli qa_overlap); przy zapisie DXF warstwy dostają nazwy i właściwości ze standardu.
+WARSTWY_STD = {
+    "A_PODKLAD": "A-PODKLAD", "W-OGR-BUD": "A-SCIANA-WYKONCZ", "W_DET": "A-KONTUR",
+    "W-OGR-NAW": "Z-NAWIERZCHNIA", "W_OGR_ROSL": "Z-ROSLINY", "W-OGR-MALA": "Z-MALA-ARCH", "W-OGR-OGRODZ": "Z-OGRODZENIE",
+    "W_OGR_FAKT": "Z-FAKTURA", "W_DET_FAKT": "Z-FAKTURA", "W_OGR_WYP": "W-WYPELNIENIE", "W_DET_WYP": "W-WYPELNIENIE",
+    "W-OGR-MEBLE": "W-MEBLE", "W-OGR-NUM": "W-NUMER", "W-OGR-OSW": "O-OPRAWA", "W-OGR-ELEKTR": "E-TRASA",
+    "W-OGR-WODA": "S-WODKAN", "W-OGR-DESZCZ": "S-DESZCZ", "W-OGR-NAWADN": "S-NAWADNIANIE", "W-OGR-SOL": "S-SOL",
+    "W-OGR-OPIS": "X-OPISY", "W-DET-OPIS": "X-OPISY", "W-DET-ODN": "X-OPISY", "S-OPISY": "X-OPISY",
+    "W-OGR-WYM": "X-WYMIARY", "W-DET-WYM": "X-WYMIARY", "S-RAMKA": "X-RAMKA", "S-RAMKA-CIENKA": "X-TABELA", "S-TABELA": "X-TABELA",
+}
+
+
+def standaryzuj(doc):
+    """Zmienia warstwy robocze na warstwy standardu (kolor ACI, grubość, rodzaj linii z standard.yaml); encje z kolorem własnym go zachowują."""
+    import yaml
+    std = yaml.safe_load((Path(__file__).resolve().parents[2] / "szablony" / "standard.yaml").read_text(encoding="utf-8"))
+    lt = {"CONTINUOUS": "Continuous", "KRESKOWA": "DASHED", "OSIOWA": "CENTER", "KROPKOWA": "DOT"}
+    uzyte = {e.dxf.layer for e in doc.entitydb.values() if e.dxf.hasattr("layer")}
+    for stara, nowa in WARSTWY_STD.items():
+        if stara not in uzyte and stara not in doc.layers:
+            continue
+        if nowa not in doc.layers:
+            aci, lw, typ, opis = std["warstwy"][nowa]
+            lay = doc.layers.add(nowa, color=aci, linetype=lt.get(typ, "Continuous"), lineweight=lw)
+            lay.description = opis
+        for e in doc.entitydb.values():
+            if e.dxf.hasattr("layer") and e.dxf.layer == stara:
+                e.dxf.layer = nowa
+        if stara in doc.layers:
+            doc.layers.remove(stara)
+    for nm in [l.dxf.name for l in doc.layers]:                    # puste warstwy robocze spoza standardu nie zostają w pliku
+        if nm not in std["warstwy"] and nm not in ("0", "Defpoints") and not any(e.dxf.hasattr("layer") and e.dxf.layer == nm for e in doc.entitydb.values()):
+            doc.layers.remove(nm)
+    return doc
+
+
+def zapisz(doc, path):
+    standaryzuj(doc)
+    doc.saveas(str(path))
+    return path

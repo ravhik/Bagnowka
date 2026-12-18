@@ -2,7 +2,7 @@
 
 **Normy:** PN-EN ISO 128 (linie, rzuty), 129-1 (wymiary), 5457 (arkusze), 7200 (tabelka), 3098 (pismo), 7519 (rysunki budowlane), PN-EN 60617 (symbole elektryczne), PN-EN ISO 13567 (warstwy).
 
-**Warstwy:** `branża-element`: A architektura, W wnętrza, O oświetlenie, E elektryka, T teletechnika, S sanitarne, K koordynacja, X opisy. Pełna lista z grubościami: `standard.yaml`. Nic na warstwie 0.
+**Warstwy:** `branża-element`: A architektura, W wnętrza, O oświetlenie, E elektryka, T teletechnika, S sanitarne, K koordynacja, Z zagospodarowanie terenu i zieleń (ogród E6), X opisy. Pełna lista z grubościami: `standard.yaml`. Nic na warstwie 0.
 
 **Wymiary:** architektura w cm z dokładnością 0,1; warsztat w mm. Łańcuch od ogółu na zewnątrz do szczegółu przy obiekcie. Otwory w świetle muru, meble w świetle tynku — z adnotacją.
 

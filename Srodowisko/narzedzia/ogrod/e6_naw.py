@@ -76,7 +76,7 @@ def allowed(h):
 
 ZONES = {  # strefy oceny równomierności
     "pas zachodni przy garażu": box(-6000, -19400, -1400, 1000), "trawnik ogrodowy — część zach.": box(-6000, -33000, 9200, -19400),
-    "trawnik ogrodowy — część wsch.": box(9200, -33000, 23000, -19400), "pas wschodni": box(18200, -19400, 23000, -2840),
+    "trawnik ogrodowy — część wsch.": box(9200, -33000, 23000, -19400), "pas wschodni": box(G.X_E2, -19400, 23000, -2840),
     "trawnik frontowy": box(12000, -2840, 23000, 7000)}
 
 

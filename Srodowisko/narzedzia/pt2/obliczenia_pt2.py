@@ -193,16 +193,18 @@ def calc_electrical_and_lighting():
     rho_cu = 0.0185
     du_specs = [
         # (obwod, opis, U_V, fazy, P_W, L_m, S_mm2, zabezp, cel_pct)
+        # numer obwodu, zabezpieczenie, przekrój i moc wg rev2 (00_Wejscie/.../Zestawienia/Obwody.csv) — poprawione 2026-12-18 (kontrola KT-04:
+        # było RG-Q04 → RPral, RG-Q07 → wallbox, RG-Q05 → pompa ciepła, RG-Q01 C25/6 mm², RA-Q21 2,5 mm²); długości L — założenia PT02
         ('WLZ',    'Złącze ZK → RG-E (1.15)',               400, 3, 22000, 18, 16.0, '32A gG',  0.5),
-        ('RG-Q01', 'WLZ wewnętrzny RG-E → R-AUT (1.14)',    400, 3, 14000, 12,  6.0, 'C25 3P',  1.0),
-        ('RG-Q04', 'WLZ wewnętrzny RG-E → RPral (1.03)',    400, 3, 11000, 22,  6.0, 'C20 3P',  1.0),
-        ('RG-Q07', 'Wallbox W8 (1.15, 11 kW 3F)',           400, 3, 11000,  9,  4.0, 'B16 3P',  3.0),
-        ('RG-Q05', 'Pompa ciepła PC 12 kW (1.14)',          400, 3,  9000, 14,  4.0, 'B16 3P',  3.0),
-        ('RA-Q21', 'Płyta indukcyjna W4 (1.11, 7,4 kW)',    400, 2,  7400, 16,  2.5, 'B16 3P',  3.0),
+        ('RG-Q01', 'WLZ wewnętrzny RG-E → R-AUT (1.14), sekcja N', 400, 3, 18000, 12, 10.0, 'C40 3P',  1.0),
+        ('RG-Q33', 'WLZ wewnętrzny RG-E → RPral (1.03), B1 + B2',  400, 3, 10000, 22,  6.0, 'C25 3P',  1.0),
+        ('RG-Q03', 'Wallbox W8 (1.15, 11 kW 3F)',           400, 3, 11000,  9,  6.0, 'C20 3P',  3.0),
+        ('RG-Q31', 'Pompa ciepła — sprężarka W5 (1.14)',    400, 3,  6000, 14,  4.0, 'C16 3P',  3.0),
+        ('RA-Q21', 'Płyta indukcyjna W4 (1.11, 7,4 kW)',    400, 2,  7400, 16,  4.0, 'B16 3P',  3.0),
         ('RA-Q22', 'Piekarnik NEFF Slide&Hide (1.11)',      230, 1,  3600, 14,  2.5, 'B16 1P',  3.0),
         ('RA-Q24', 'Kącik kawowy GN24 (1.11)',              230, 1,  3200, 11,  2.5, 'B16 1P',  3.0),
         ('RA-Q29', 'Półwysep GN25+GN81 (1.11, P4)',         230, 1,  2800, 16,  2.5, 'B16 1P',  3.0),
-        ('RP-Q10', 'Łazienka 1.05 gniazda (IP44/RCD)',      230, 1,  2400, 16,  2.5, 'B16 RCBO', 3.0),
+        ('RPral-Q10', 'Łazienka 1.05 gniazda (IP44/RCD)',   230, 1,  2400, 16,  2.5, 'B16 RCBO', 3.0),
         ('LED-Ku2','Lampa półwyspu Ku2 24V (R-AUT→1.11)',    24, 0,    28, 15,  2.5, 'PWM1.CH6', 3.0),
         ('LED-J2', 'Schody J2 24V (przez LZ-J w ZS-0!)',     24, 0,    55,  4,  2.5, 'PWM1.CH1', 3.0),
         ('LED-J3', 'Karnisz O6 J3 24V (R-AUT→1.10)',         24, 0,    34, 16,  4.0, 'PWM1.CH2', 3.0),

@@ -189,7 +189,8 @@ def sheet_11():
         y = sh.para("• " + t, 24, y, 2.1, 372, "S-OPISY") - 1.2
     PL.S = 100.0
     path = src.OUT / "E6-11.dxf"
-    doc.saveas(str(path))
+    import wlib as _wl
+    _wl.zapisz(doc, path)                # warstwy wg Srodowisko/szablony/standard.yaml
     return path, sh.window
 
 
@@ -266,7 +267,7 @@ def sheet_12():
     # ---- P–P: x = 10,45; u = od ściany salonu na południe
     sh.t("P–P  Salon → tarasik → trawnik → rabata płd. i żywopłot (x 10,45) 1:50", 24, 388, 2.4, "S-OPISY", "OPIS-B")
     p = Y.Sec(sh, msp, 44, 318, 50)
-    U = lambda y: (-17900 - y) / 1000
+    U = lambda y: (G.Y_S - y) / 1000
     uS, uT, uB = U(G.yS(10450)), U(-19400), U(G.Y_SB)
     zT, zL, zB = -.02, -.05, -.10
     p.poly([(uS, -.60), (uS + 1.2, -.60), (uS + 1.2, -1.05), (uS, -1.05)], (196, 180, 150), None)
@@ -405,7 +406,8 @@ def sheet_12():
     matrix(msp, sh, 24, 109.5, rh=6.9)
     PL.S = 100.0
     path = src.OUT / "E6-12.dxf"
-    doc.saveas(str(path))
+    import wlib as _wl
+    _wl.zapisz(doc, path)                # warstwy wg Srodowisko/szablony/standard.yaml
     return path, sh.window
 
 

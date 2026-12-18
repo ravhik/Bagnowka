@@ -16,6 +16,14 @@ from ezdxf import bbox
 import wlib as L
 
 SHRINK = 0.12  # część wysokości odejmowana z każdej strony (styk ≠ kolizja)
+# rev. I: DXF mają warstwy wg standard.yaml (wlib.WARSTWY_STD) — kontrola działa na nazwach roboczych (odwrotne przypisanie)
+_INV = {}
+for _old, _new in L.WARSTWY_STD.items():
+    _INV.setdefault(_new, _old)
+
+
+def _lay(e):
+    return _INV.get(e.dxf.layer, e.dxf.layer)
 
 
 def text_box(t):
@@ -92,12 +100,12 @@ def check(path, skip_layers=("A_", "W_", "K_", "REF")):
     msp = doc.modelspace()
     texts = []
     for t in msp.query("TEXT"):
-        if t.dxf.layer.startswith(skip_layers) or not t.dxf.text.strip():
+        if _lay(t).startswith(skip_layers) or not t.dxf.text.strip():
             continue
         texts.append((text_box(t), t))
     syms = []
     for i in msp.query("INSERT"):
-        if i.dxf.layer.startswith(skip_layers) or i.dxf.name.startswith(("BASE_", "W1", "_")):
+        if _lay(i).startswith(skip_layers) or i.dxf.name.startswith(("BASE_", "W1", "_")):
             continue
         b = insert_box(doc, i)
         if b:
@@ -134,7 +142,7 @@ def check(path, skip_layers=("A_", "W_", "K_", "REF")):
     tl = []
     segs = []
     for e in msp.query("LINE LWPOLYLINE"):
-        lay = e.dxf.layer
+        lay = _lay(e)
         if not lay.startswith(("E-", "S-", "W-")) or lay.startswith(("S-RAMKA", "S-TABELA", "S-RAMKI")):
             continue
         if e.dxftype() == "LINE":
@@ -166,7 +174,7 @@ def frame_check(path, skip_layers=("A_", "W_", "K_", "REF", "S-RAMKA")):
     msp = doc.modelspace()
     rects = []
     for e in msp.query("LWPOLYLINE"):
-        if e.dxf.layer != "S-RAMKA" or not e.closed:
+        if _lay(e) != "S-RAMKA" or not e.closed:
             continue
         pts = [(p[0], p[1]) for p in e.get_points()]
         if len(pts) != 4:
@@ -180,7 +188,7 @@ def frame_check(path, skip_layers=("A_", "W_", "K_", "REF", "S-RAMKA")):
     tbs = [r for r in rects if r not in frames and any(abs(r[2] - f[2]) < tol and abs(r[1] - f[1]) < tol for f in frames)]
     out = []
     for t in msp.query("TEXT"):
-        if t.dxf.layer.startswith(skip_layers) or not t.dxf.text.strip():
+        if _lay(t).startswith(skip_layers) or not t.dxf.text.strip():
             continue
         b = text_box(t)
         if not any(inside(b, f) for f in frames):

@@ -431,7 +431,8 @@ def sheet_14():
         ("Próg 7–8 h ze zlecenia spełnia miejsce A: 10,8 h bez sąsiadów i 7,8 h w najgorszym przypadku (sam 21 IX: 9,5 i 6,7 h).",)], h=2.0, title="ZAŁOŻENIA")
     PL.S = 100.0
     path = src.OUT / "E6-14.dxf"
-    doc.saveas(str(path))
+    import wlib as _wl
+    _wl.zapisz(doc, path)                # warstwy wg Srodowisko/szablony/standard.yaml
     return path, sh.window
 
 

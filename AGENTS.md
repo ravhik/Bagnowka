@@ -25,7 +25,7 @@ Projekt ma strukturę hybrydową (modułowe pokoje + centralne systemy instalacy
 
 ## 2. Metodyka pracy pokojami — 3 bramki odbioru
 Każdy pokój w `02_Kondygnacje/` przechodzi po kolei 3 bramki (zapisywane w `STATUS.md`):
-1. **Bramka 1 — Funkcja 2D (`01_funkcja/`)**: układ ścian, drzwi, mebli, ergonomia i przejścia.
+1. **Bramka 1 — Funkcja 2D (`01_funkcja/`)**: układ ścian, drzwi, mebli, ergonomia i przejścia. **Obowiązkowo w parze `.pdf` + `.dwg`** w skali wykonawczej `1:20` lub `1:25` (rzut z kreskowaniem murów, stolarką z łukami otwierania, detalami wnętrz zabudów, pełnym wymiarowaniem w mm/cm i tabelą ergonomii + rozwinięcia kluczowych ścian od `±0,00`).
 2. **Bramka 2 — Wnętrze 3D (`02_wnetrze/`)**: stylistyka, materiały, zabudowy, wizualizacje.
 3. **Bramka 3 — Instalacje (`03_instalacje/` → `01_Baza_Domu/instalacje/`)**: dopiero po zamrożeniu Bramki 1 i 2 finalizujemy przyłącza WOD-KAN, pętle CO, anemostaty, oprawy, gniazda, przyciski, czujniki i rozdzielnice oraz scalamy cały dom.
 

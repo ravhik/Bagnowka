@@ -395,8 +395,10 @@ def rysuj_poziomy(r, m, z, okno, D, s, bez=()):
     if not tr.is_empty:
         r.kreskuj(mv(tr), "ZELBET", s)
         r.linie(mv(tr.boundary), "A-SCIANA-PRZEKROJ", lineweight=35)
-    r.linie(mv(mur.boundary.difference(O.boundary.buffer(1))), "A-SCIANA-PRZEKROJ", lineweight=35)
-    r.linie(mv(wyk.boundary.difference(O.boundary.buffer(1))), "A-SCIANA-WYKONCZ")
+    if not mur.is_empty and mur.boundary is not None:
+        r.linie(mv(mur.boundary.difference(O.boundary.buffer(1))), "A-SCIANA-PRZEKROJ", lineweight=35)
+    if not wyk.is_empty and wyk.boundary is not None:
+        r.linie(mv(wyk.boundary.difference(O.boundary.buffer(1))), "A-SCIANA-WYKONCZ")
     for e, c, g in przekroj_poziomy(m, z, okno):
         if e.id in bez or g.is_empty:
             continue

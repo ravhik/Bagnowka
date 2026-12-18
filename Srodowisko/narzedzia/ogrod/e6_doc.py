@@ -10,7 +10,7 @@ from collections import Counter
 
 import pymupdf as fitz
 from PIL import Image
-from shapely.geometry import Point
+from shapely.geometry import Point, Polygon
 
 import e6 as G
 import e6_front as FR
@@ -70,8 +70,8 @@ def register():
          f"start P{f1(R['z0'], 2)}, wlot do ZD P{f1(R['inlet'], 2)}; rev. E: rura z naroża garażu (RS2) pod połączeniem z podjazdem i pod dojściem (x 10,50), ≥ 1,5 m od świdośliwy"),
         ("WS", "RZ", "skrzynki rozsączające → płaski drenaż 3 × 5,2 m w żwirze", f"{xy(G.CRATES_OLD.centroid.coords[0])} → {xy(G.CRATES.centroid.coords[0])} (rev. F: {xy(G.CRATES_F.centroid.coords[0])})",
          f"dno P{f1(R['rz'], 2)}, czyli {f1(R['margin'], 2)} m nad wysoką wodą gruntową (wymagane 0,40); skrzynki h 0,42 nie zachowałyby zapasu; rev. G: 1,8 m na płn., ≥ 2,8 m od korzeni żywopłotu"),
-        ("WS", "DOL", "dolewka z sieci PE 25", f"trasa {f1(L_(G.DOL_LINE), 0)} m: korytarz zachodni i południowy do ZD", "skutek przeniesienia ZD"),
-        ("WS", "linia ogrodowa, SO", "wyjście z 1.14 i studzienka", f"x = 2,20 → x = 0,40; SO {xy(G.SO_OLD)} → {xy(G.SO)}; rev. F: odcinek do SL3 pod chodnikiem (x −0,80)", "w PW IS linia x = 2,20 biegła pod ścianą kuchni (lico x = 2,13); rabata kuchenna zostaje wolna dla lilaka"),
+        ("WS", "DOL", "dolewka z sieci PE 25", f"trasa {f1(L_(G.DOL_LINE), 0)} m: korytarz zachodni i południowy do ZD; rev. I: wyjście z 1.14 x 0,00 → {f1(G.DOL_LINE[0][0] / 1000, 2)}", "skutek przeniesienia ZD; rev. I: x 0,00 biegło wzdłuż muru SZ9 (KT-10)"),
+        ("WS", "linia ogrodowa, SO", "wyjście z 1.14 i studzienka", f"x = 2,20 → x = 0,40; SO {xy(G.SO_OLD)} → {xy(G.SO)}; rev. F: odcinek do SL3 pod chodnikiem (x −0,80)", f"w PW IS linia x = 2,20 biegła pod ścianą kuchni (lico x = {f1(G.X_KW / 1000, 2)} wg PW K); rabata kuchenna zostaje wolna dla lilaka"),
         ("WS", "ZO1", "kran przy drewutni (słupek SL1)", f"{xy(G.ZO_OLD['ZO1'])} → {xy(G.ZO['ZO1'])}", "miejsce wskazane przez inwestora"),
         ("WS", "ZO2", "kran przy grillu (słupek SL3)", f"{xy(G.ZO_OLD['ZO2'])} → {xy(G.ZO['ZO2'])}", "miejsce wskazane przez inwestora; także napełnianie jacuzzi"),
         ("WS", "ZO3", "kran przy szklarni (słupek SL4), deszczówka z pompy DZ-P", f"{xy(G.ZO_OLD['ZO3'])} → {xy(G.ZO['ZO3'])}", "miejsce wskazane przez inwestora; tabliczka „woda nie do picia”"),
@@ -91,24 +91,24 @@ def register():
         ("WE", "GN48", "gniazdo tarasowe → GN-K1, GN-K2, GN-T", f"{xy(G.GN[2][1])} i {xy(G.GN[3][1])} h 0,45; {xy(G.GN[4][1])} h 1,10", "po obu stronach kanapy i między oknami kuchni i jadalni; RG-Q08"),
         ("WE", "GZ02–GZ04, ŚW2", "gniazda elewacyjne wsch., zach., płd. i świąteczne ogrodowe", "usunięte", "inwestor nie chce gniazd na elewacji; zastępują je słupki"),
         ("WE", "SL1", "słupek przy drewutni", f"nowy {xy(G.SLUPKI['SL1']['xy'])}: 2 gniazda; zasila też stację robota ROB {xy(next(p for k, p, d in G.EPTS if k == 'ROB'))} (rev. F: w rabacie)", "RG-Q09 (było: ROB)"),
-        ("WE", "SL2", "słupek przy placu zabaw", f"nowy {xy(G.SLUPKI['SL2']['xy'])} (rev. F: (3,90; −31,35)): 2 gniazda + zasilacz 24 V", "rev. G: przed żywopłotem; RG-Q14 (było: GZ04); oprawy z RG-Q12"),
-        ("WE", "SL3", "słupek przy grillu", f"nowy {xy(G.SLUPKI['SL3']['xy'])}: 2 gniazda + zasilacz 24 V", "RG-Q14 (było: GZ03); oprawy z RG-Q12"),
+        ("WE", "SL2", "słupek przy placu zabaw", f"nowy {xy(G.SLUPKI['SL2']['xy'])} (rev. F: (3,90; −31,35)): 2 gniazda + listwa 24 V do opraw", "rev. G: przed żywopłotem; RG-Q14 (było: GZ04); rev. I: oprawy z RG/PWM3 kablem K24-SL2, bez zasilacza w słupku"),
+        ("WE", "SL3", "słupek przy grillu", f"nowy {xy(G.SLUPKI['SL3']['xy'])}: 2 gniazda + listwa 24 V do opraw", "RG-Q14 (było: GZ03); rev. I: oprawy z RG/PWM1 i PWM3 kablem K24-SL3, bez zasilacza w słupku"),
         ("WE", "JAC", "zasilanie jacuzzi", f"(9,00; −24,00) → gniazdo 16 A w słupku SL3, {f1(Point(G.SLUPKI['SL3']['xy']).distance(G.TUB) / 1000, 2)} m od brzegu",
          "kabel YKY 5×4 i zrzut K-ZN3 bez zmian (rezerwa na jacuzzi stałe); gniazdo przez osobny wyłącznik 16 A i RCD 30 mA"),
-        ("WE", "SL4", "słupek przy szklarni", f"nowy {xy(G.SLUPKI['SL4']['xy'])}: 2 gniazda, zasilanie szklarni, zasilacz 24 V", f"RG-Q14; kabel ok. {f1(kp, 0)} m — przekrój 4 mm² (spadek napięcia)"),
+        ("WE", "SL4", "słupek przy szklarni", f"nowy {xy(G.SLUPKI['SL4']['xy'])}: 2 gniazda, zasilanie szklarni, listwa 24 V do opraw", f"RG-Q14; kabel ok. {f1(kp, 0)} m — przekrój 4 mm² (spadek napięcia); rev. I: oprawy i LED szklarni z RG/PWM3 kablem K24-SL4"),
         ("WE", "W19", "pergola", f"{xy((6610, -13630))} → {xy(G.W19)}, h 2,50: L1 silniki dachu, LED, girlanda; L2 rolety ZIP; L3 promiennik 2 kW", "RG-Q07 B16 3P wystarcza; przewód wiatru/deszczu z WS01/WS02"),
         ("WE", "głośniki", "2 głośniki w belce pergoli (nowe)", "kabel 2 × 2,5 z salonu przez przepust przy W19", "decyzja inwestora"),
-        ("WE", "EL", "kinkiety elewacji 6 szt.", "→ 4 małe kinkiety w dół: EL1 (13,56; −17,90), EL3 (5,08; −13,79) h 2,00, EL4 (18,20; −7,00) i EL5 (18,20; −10,50) h 2,15; EL2 usunięty",
-         "rev. F (uwaga inwestora); EL5 wypada nad jednostką AC-Z — stożek światła pada na jej wierzch; przepusty kabli przed ociepleniem; RG-Q42"),
-        ("WE", "LB", "LED nad bramą garażową (nowy)", "profil 5,5 m w nadprożu, 24 V, ściemniany", "RG-Q42; zasilacz w garażu"),
-        ("WE", "LW", "LED we wnęce wejściowej (nowy)", "profil 5,3 m w podsufitce +2,30, 12 cm od lameli, 24 V", "RG-Q42; zasilacz w garażu"),
+        ("WE", "EL", "kinkiety elewacji 6 szt.", "→ 4 małe kinkiety w dół: " + ", ".join(f"{l['id']} {xy(l['xy'])}" for l in O.PTS if l["grp"] in ("EL", "ELW")) + "; EL3 h 2,00, pozostałe h 2,15; EL2 usunięty",
+         "rev. F (uwaga inwestora); EL5 wypada nad jednostką AC-Z — stożek światła pada na jej wierzch; przepusty kabli przed ociepleniem; rev. I: EL1 o 0,31 m na zach. od osi ściany nośnej SW18 (KT-10), EL z RG/PWM2, ELW z RG/PWM1"),
+        ("WE", "LB", "LED nad bramą garażową (nowy)", "profil 5,5 m w nadprożu, 24 V, ściemniany", "RG-Q42; rev. I: zasilacz ZAS-G1 i kanał RG/PWM1.CH1 w RG"),
+        ("WE", "LW", "LED we wnęce wejściowej (nowy)", "profil 5,3 m w podsufitce +2,30, 12 cm od lameli, 24 V", "RG-Q42; rev. I: zasilacz ZAS-G1 i kanał RG/PWM1.CH2 w RG"),
         ("WE", "OG1", "słupki 6 szt.", "→ 2 niskie słupki h 0,60 przy dojściu + 1 punkt OG4.4 w płycie na końcu chodnika", "żadnych słupków na trawniku; RG-Q42"),
         ("WE", "OG6", "oświetlenie chodnika przy garażu", "3 punkty w płytach (OG4.1–3) → 3 grzybki h 0,50 w rabacie zach.: " + ", ".join(xy(p) for p in G.OG6_XY), "rev. F (uwaga inwestora); RG-Q42, kabel w rabacie x −3,90"),
-        ("WE", "OG2", "oprawy rabat 8 szt.", "→ 6 małych reflektorów grup: " + ", ".join(f"{l['id']} {xy(l['xy'])}" for l in O.PTS if l["grp"] == "OG2") + "; 3 grzybki OG5, 24 V", "rev. H: OG2.5 i OG2.6 przy winorośli; RG-Q12 przez SL2–SL4"),
-        ("WE", "OG3", "reflektory drzew 6 szt.", "→ 9 reflektorów na szpilkach 24 V: 3 brzozy, 2 graby przy tarasie, 2 graby przy furtce, 2 świdośliwy", "rev. G: −1 (grab F3 ciemny); rev. H: OG3.9 przy świdośliwie " + xy(next(l["xy"] for l in O.PTS if l["id"] == "OG3.9")) + "; RG-Q12 przez SL2–SL3, front RG-Q42"),
+        ("WE", "OG2", "oprawy rabat 8 szt.", "→ 6 małych reflektorów grup: " + ", ".join(f"{l['id']} {xy(l['xy'])}" for l in O.PTS if l["grp"] == "OG2") + "; 3 grzybki OG5, 24 V", "rev. H: OG2.5 i OG2.6 przy winorośli; rev. I: RG/PWM3.CH2 kablami 24 V do SL2–SL4"),
+        ("WE", "OG3", "reflektory drzew 6 szt.", "→ 9 reflektorów na szpilkach 24 V: 3 brzozy, 2 graby przy tarasie, 2 graby przy furtce, 2 świdośliwy", "rev. G: −1 (grab F3 ciemny); rev. H: OG3.9 przy świdośliwie " + xy(next(l["xy"] for l in O.PTS if l["id"] == "OG3.9")) + "; rev. I: ogród RG/PWM3.CH1 przez SL2–SL3, front RG/PWM1.CH4 kablem K24-F"),
         ("WE", "K-F", "kabel opraw frontu", "wzdłuż wsch. krawędzi dojścia (x 11,70) i y 5,45 do grabu F3; pod dojściem do wyspy (K-F2) i do świdośliwy (K-F3) w rurach osłonowych", "rev. H: koniec K-F3 (16,45; 0,48)"),
         ("WE", "SZK", "LED w kalenicy szklarni (nowy)", "3,2 m, 24 V ze słupka SL4", "szklarnia jako lampion"),
-        ("WE", "sterowanie", "12 ściemnianych grup", "LB, LW, DOJ, EL, ELW, PG1, PG2, GIR, DRO, DRF, TRA, SZK; 7 scen; OG1–OG3, EL z IO1 (DO03–DO06), reszta na wolnych wyjściach IO1/IO3", "sceny wg E6-06"),
+        ("WE", "sterowanie", "12 grup, 7 scen", "rev. I: 3 moduły boneIO ESP Dimmer LED gen2 w RG — PWM1: LB, LW, DOJ, DRF, ELW; PWM2: PG1, PG2, EL, GIR; PWM3: DRO, TRA, SZK (12 z 24 kanałów, rezerwa 37,5–62,5 %); RG/IO1.DO03–DO06 zwolnione", "rev. H: przekaźniki DO03–DO06 nie ściemniały, a sceny mają 5–60 % (KT-13); standard domu: LED 24 V na PWM boneIO, 230 V na Shelly"),
         ("WE", "DZ-P, DZ-S", "pompa i pływak", f"(−4,00; −16,00) → {xy(G.ZD_C)}", f"kable C316, C317: 21 → ok. {f1(kp + 4, 0)} m, pompa 3×4 mm²"),
         ("WE", "NAW", "elektrozawory 24 V AC", f"(−3,00; −19,00) → {xy(G.NAW)}", f"kabel C318: 23 → ok. {f1(kp + 3, 0)} m, 8 żył (6 zaworów, wspólna, rezerwa)"),
         ("WE", "GRUNT", "czujnik wilgotności", f"(−3,00; −21,00) → {xy(next(p for k, p, d in G.EPTS if k == 'GRUNT'))}", "środek trawnika głównego, wzdłuż trasy kabli"),
@@ -119,12 +119,30 @@ def register():
          "PB: „bez zmian rzędnych terenu na granicy” — uzgodnić z projektantem PB; woda nie może spływać na działki sąsiednie (art. 234 Prawa wodnego)"),
         ("WK", "cokół budynku", "izolacja przeciwwodna i XPS", "do min. +0,30 ponad nowy teren", "teren przy ścianach podniesiony o ok. 0,37 m względem PB"),
         ("WK", "podmurówka oporowa", "ogrodzenie zach., płd., wsch. (ok. 107 m)", "prefabrykaty L h ok. 1,15; 0,5–0,6 m nad terenem sąsiada; stopa 0,70 m w głąb działki, wierzch ≥ 0,95 m pod terenem", "sprawdzenie konstruktora; rev. G: nad stopą rośnie żywopłot (korzeń płytki)"),
-        ("WK", "pergola 10,25 × 4,11", "belka na ścianie kuchni i jadalni nad nadprożami +2,30, naroże salonu, 4 słupy", "konsole termoizolacyjne; stopy 40 × 40 × 90", "w rev. C było 8,05 m; nośność, mostki termiczne, obciążenie śniegiem"),
+        ("WK", f"pergola {f1((G.PERGOLA.bounds[2] - G.PERGOLA.bounds[0]) / 1000, 2)} × {f1((G.PERGOLA.bounds[3] - G.PERGOLA.bounds[1]) / 1000, 2)}", "belka na ścianie kuchni i jadalni nad nadprożami +2,30, naroże salonu, 4 słupy", "konsole termoizolacyjne; stopy 40 × 40 × 90", "w rev. C było 8,05 m; nośność, mostki termiczne, obciążenie śniegiem"),
         ("WK", "pole pod jacuzzi", "płyta C20/25 12 cm pod wspornikami", "obciążenie ≈ 4 kN/m²", "sprawdzenie konstruktora"),
         ("WK", "nadproże bramy i podsufitka wnęki", "bruzda na profil LED 3 × 3 cm + przepust kabla", "przed tynkowaniem", "bez osłabienia nadproża: bruzda tylko w ociepleniu"),
         ("WK", "szpaler winorośli", "3 słupki 60 × 40 × 3 (nowe)", "wbijane 0,80 m, 0,45 m od granicy, nad stopą podmurówki oporowej (wierzch stopy −0,95 m)", "nie wbijać głębiej; wykonać po sondach PC (4,06 m od SG3)"),
         ("WK", "ZG, szklarnia", "posadowienie", "ZG 6,25 m przy granicy na wkrętach gruntowych (0,65 m od przyłącza wody): domek gospodarczy 2,05, drewutnia 2,20, wiata śmietnika 2,00; szklarnia na cokole, 1,0 m od ZD", "rev. F: nowy podział długości"),
         ("WK", "huśtawka i wieża", "zestaw ogrodowy na kotwach", "podpory ≥ 4,0 m od sondy SG1; belka h 2,10", "kotwy wg producenta, po wykonaniu sond i nasypu")]
+    # --- rev. I (2026-12-18): obrys budynku wg PW K, ściemnianie wg standardu domu, przepusty (KT-04…KT-13) — dopisane na końcu, numery rev. H bez zmian
+    from shapely.geometry import Polygon as _P
+    dpb = _P(G.BLD_PB_PTS).hausdorff_distance(G.BLD)
+    zr = {r["kabel"]: r for r in O.zasilanie_24v()}
+    reg += [
+        ("WK", "obrys budynku", "lico elewacji w modelu ogrodu", f"PB A01 → model domu wg PW K K-2: rdzeń 24 cm + EPS 20 / 25 cm + {f1(G.TYNK_ZEWN / 10, 0)} cm warstwy wykończeniowej (PB SZ1/SZ2); różnica do {f1(dpb, 0)} mm",
+         "decyzja inwestora 2026-12-18: wymiary budynku wg projektu konstrukcyjnego (podstawa dla wykonawcy); tarasy, chodnik, podest, pergola, grill, skrzynia, rury spustowe i punkty na elewacji przeliczone od nowego lica"),
+        ("WE", "RG/PWM1–PWM3", "moduły ściemniania oświetlenia ogrodu (nowe)", "3 × boneIO ESP Dimmer LED gen2 (7 DIN) w RG-A: " + "; ".join(f"{m['modul'][3:]}: {', '.join(m['kanaly'])} ({m['zajete']}/8)" for m in O.moduly_pwm()),
+         "KT-13: przekaźnik nie ściemnia; standard domu — LED 24 V na PWM boneIO (katalog SH-BONEIO-PWM), rezerwa ≥ 30 % na moduł; miejsce 3 × 7 DIN + zasilacze sprawdzić na schemacie RG-A"),
+        ("WE", "ZAS-G1–G3", "zasilacze 24 V DC na szynie DIN w RG (nowe)", "; ".join(f"{z['zasilacz']} {z['Pn']} W z {z['obwod']} ({f1(z['W'], 0)} W, {f1(z['obc'], 0)} %)" for z in O.zasilacze()),
+         "parametry wymagane (24 V DC, DIN, obciążenie ≤ 80 %), model do wyboru; zasilacze z słupków SL2–SL4 i z garażu usunięte"),
+        ("WE", "kable 24 V", "zasilanie opraw z RG (nowe)", "; ".join(f"{r['kabel']} {r['przewod']} ok. {f1(r['L'], 0)} m" for r in zr.values()),
+         f"spadek napięcia od zasilacza do najdalszej oprawy ≤ {f1(O.DU_MAX, 0)} % (jak oświetlenie domu, ρ = 0,0185); najwięcej {f1(max(r['du'] for r in zr.values()), 2)} %; kable 24 V w osobnych rurach od kabli 230 V"),
+        ("WE", "KL-T", "klawisz scen na tarasie (nowy)", f"{xy(O.KLAWISZ['xy'])} h {f1(O.KLAWISZ['h'] / 1000, 2)}: Kolacja, Jacuzzi, Przyjęcie, wyłącz; Simon 55 Line w wersji zewnętrznej IP44 (do potwierdzenia u producenta)",
+         f"{O.KLAWISZ['wejscia']} — L1: bez LAN i bez HA steruje kanałami PWM2 (pergola, stół, kinkiety EL, girlanda), pełne sceny przez LAN (ESPHome)"),
+        ("WE", "przepusty elewacji", "GN-W1, GN-W2, GN-K2, EL1, K-Z, K-SL3", f"GN-W1/W2 y −3,90 → {f1(G.GN[0][1][1] / 1000, 2)} (poza trzpieniami T-0.3, T-0.4); GN-K2 bez zmian, przepust przez SZ5 na y −17,25, kabel w ociepleniu; EL1 0,31 m od osi SW18; K-Z y −7,00 → −6,50, K-SL3 przez ten sam przepust (było: naroże SZ9/SZ19 w 1.14)",
+         "KT-10: przepust w polu jednej ściany, poza trzpieniami i stykami ścian; wszystkie przepusty przed ociepleniem, uszczelnione (WK-E6-44)"),
+    ]
     return [(r[0], f"{r[0]}-E6-{i + 1:02d}", *r[1:]) for i, r in enumerate(reg)]
 
 
@@ -331,15 +349,23 @@ def main():
     tc_ = sum(c for _, _, c, _ in co)
     h2 = lambda t, brk=False: f"<h2{' style=page-break-before:always' if brk else ''}>{t}</h2>"
     H = [STYLE]
-    H.append("<h1>Bagnówka — ogród, E6 rev. H</h1><p class='meta'>2026-12-12 • 14 arkuszy A2, opis, wizualizacje, 17 zestawień CSV • podstawa: E6 rev. G i korekta założeń „Front domu i lokalizacja winorośli”, PB Z01/A01/A03/A07/A08, PW IS S-01, PW elektryki rev2</p>")
-    H.append(f"<table class='plain'><tr><td style='width:56%'><img src='{I['V01_10']}' style='width:100%'></td><td><h3 style='margin-top:0'>Najważniejsze zmiany</h3><ul>"
+    H.append(f"<h1>Bagnówka — ogród, E6 rev. {G.REV}</h1><p class='meta'>{G.DATA} • 14 arkuszy A2, opis, wizualizacje, 17 zestawień CSV • podstawa: E6 rev. H (2026-12-12) i polecenie inwestora z 2026-12-18 (poprawki koordynacji ogród ↔ dom; wymiary budynku wg projektu konstrukcyjnego; te same standardy co dom), PB Z01/A01/A03/A07/A08, PW konstrukcji K-1…K-3, PW IS S-01, PW elektryki rev2</p>")
+    zr = O.zasilanie_24v()
+    H.append("<h3>Zmiany rev. " + G.REV + " (poprawki koordynacji, 2026-12-18)</h3><ul>"
+             f"<li><b>Obrys domu wg projektu konstrukcyjnego.</b> Lica elewacji liczone z modelu domu (rdzeń i ocieplenie wg PW K K-2 + 2 cm warstwy wykończeniowej wg PB). Rev. H brała obrys z PB A01 — leżał do {f1(Polygon(G.BLD_PB_PTS).hausdorff_distance(G.BLD), 0)} mm dalej od domu. Tarasy, chodnik, podest, pergola, grill, skrzynia, rury spustowe i punkty na elewacji przeliczone od nowego lica; tarasik ma teraz {f1((G.Y_S + 19400) / 1000, 2)} m, chodnik przy garażu {f1((G.X_GW + 1420) / 1000, 2)} m.</li>"
+             "<li><b>Ściemnianie jak w domu.</b> 12 grup oświetlenia na 3 modułach boneIO ESP Dimmer LED gen2 w RG (PWM, jak LED 24 V w domu), zasilacze 24 V w RG zamiast w słupkach; kable 24 V do słupków, frontu i pergoli dobrane na spadek napięcia ≤ 3 % "
+             f"(najwięcej {f1(max(r['du'] for r in zr), 2)} %). W rev. H grupy miały wyjścia przekaźnikowe, które nie ściemniają. Klawisz scen KL-T na tarasie działa bez sieci.</li>"
+             "<li><b>Przepusty przez ściany.</b> Gniazda przy wejściu przesunięte z trzpieni T-0.3/T-0.4, kinkiet EL1 z osi ściany nośnej SW18, dolewka i kable z styków ścian; GN-K2 — przepust przez mur SZ5.</li>"
+             "<li><b>Standardy domu.</b> Te same: katalog produktów, barwa i CRI, rezerwy modułów ≥ 30 %, RCD 30 mA, ρ i kryteria spadku napięcia, warstwy i tabelka rysunków (kontrola KT-16).</li></ul>")
+    H.append(f"<table class='plain'><tr><td style='width:56%'><img src='{I['V01_10']}' style='width:100%'></td><td><h3 style='margin-top:0'>Zmiany rev. H (2026-12-12)</h3><ul>"
              "<li><b>Front:</b> jedna wielopniowa świdośliwa Lamarcka na przecięciu osi trawnika z linią elewacji garażu, w kwadratowej rabacie 3,0 × 3,0 m. Wygrała z trzema innymi wariantami.</li>"
              "<li><b>Winorośl:</b> 6 krzewów 'Solaris' na stalowym szpalerze przy wschodnim ogrodzeniu. W czasie dojrzewania mają 10,8 h słońca na dobę, a 7,8 h, gdyby obok stanęły domy sąsiadów.</li>"
              f"<li><b>Plon:</b> ok. {WN.crop()[1]:.0f}–{WN.crop()[2]:.0f} kg owoców i {WN.crop()[3]:.0f}–{WN.crop()[4]:.0f} l wina rocznie od 4. roku. Więcej krzewów się nie zmieści bez szkody dla ogrodu.</li>"
              "<li><b>Maliny usunięte,</b> borówki stoją na ich miejscu. Truskawki i trzy skrzynie bez zmian.</li>"
              "<li><b>Rabata wschodnia</b> ciągnie się teraz do warzywnika: kocimiętka, sesleria, szałwia i 'Mops' przed winoroślą.</li></ul></td></tr></table>")
-    H.append(T(["Liczba", "Rev. G", "Rev. H"], [["zieleń zimozielona w rabatach ozdobnych", "21 %", f"{f1(evg * 100, 0)} % (z częściowo zimozieloną {f1(evs * 100, 0)} %)"], ["powierzchnia biologicznie czynna (wymagane ≥ 40 %)", "49,1 %", f"{f1(pbc / A * 100)} %"],
-                                              ["trawnik", "321 m²", f"{f1(lawn, 0)} m²"], ["drzewa / wszystkie sadzonki", "14 / 611", f"14 / {sum(q['plants'].values())}"], ["koszt ogrodu w tle (szacunek)", f"{f1(K.COST_G, 0)} tys. zł", f"{f1(tc_, 0)} tys. zł"]]))
+    H.append(T(["Liczba", "Rev. H", f"Rev. {G.REV}"], [["zieleń zimozielona w rabatach ozdobnych", "20 % (37 %)", f"{f1(evg * 100, 0)} % (z częściowo zimozieloną {f1(evs * 100, 0)} %)"], ["powierzchnia biologicznie czynna (wymagane ≥ 40 %)", "49,1 %", f"{f1(pbc / A * 100)} %"],
+                                              ["trawnik", "318 m²", f"{f1(lawn, 0)} m²"], ["drzewa / wszystkie sadzonki", "14 / 631", f"14 / {sum(q['plants'].values())}"], ["koszt ogrodu w tle (szacunek)", "506 tys. zł", f"{f1(tc_, 0)} tys. zł"],
+                                              ["obrys budynku", "PB A01", "PW konstrukcji (model domu)"], ["oświetlenie: sterowanie", "przekaźniki RG/IO1, zasilacze w słupkach", "3 moduły PWM i 3 zasilacze w RG"]]))
     H.append("<h3>Do Twojej decyzji</h3><ul><li><b>Pies i winogrona.</b> Winogrona są dla psów trujące, a grona wiszą nisko (0,75–0,95 m). Projekt przewiduje siatkę do ziemi od sierpnia i codzienne zbieranie opadłych owoców. Jeśli pies biega po ogrodzie bez nadzoru, lepiej zrezygnować z winorośli.</li><li><b>Światło w pokoju 1.04.</b> Świdośliwa zabierze oknu północnemu ok. 27 % światła nieba po 10 i 38 % po 20 latach. Pokój ma drugie okno od wschodu.</li><li><b>Ostnica 'Pony Tails'</b> może przemarzać (strefa 6–7, Białystok 6a). Zostawiłem ją zgodnie ze zleceniem, w najsłoneczniejszych miejscach. Jeśli nie chcesz ryzyka, od razu wpisz preriowca (Sporobolus heterolepis).</li>"
              f"<li><b>Żywopłot nie zasłoni widoku z piętra</b> przyszłego domu od południa. Do tego musiałby mieć ok. {f1(zmb + .1)} m. Można go kiedyś podnieść, kosztem cienia na rabacie.</li>"
              "<li><b>Szósty grab</b> przy tarasie (od rev. G) zamyka skośny widok sąsiada na jacuzzi.</li></ul>")
@@ -416,8 +442,19 @@ def main():
              f"<p><b>Olśnienie:</b> dla {len(gl)} reflektorów najmniejszy zapas kąta między wiązką a okiem (okna domu, taras, jacuzzi, palenisko, okna sąsiadów na parterze i piętrze) to {f1(min(r[3] for r in gl), 0)}° przy wymaganych 15°. Na trawniku nie ma opraw.</p>"
              f"<p><b>Rozkład:</b> z salonu widać {len(ring[0][1])} punktów światła, największa przerwa {f1(max(ring[0][2]), 0)}° — przy kompostowniku, celowo.</p></td></tr></table>" +
              T(["Scena", "Kiedy"] + ks + ["W"], [[n, w] + [str(dd.get(k, "–")) for k in ks] + [f1(sum(gp[k] * v / 100 for k, v in dd.items()), 0)] for n, w, dd in O.SCENES]) + "<p>Wartości w %. " + "; ".join(f"{k} — {v[0]}" for k, v in O.GROUPS.items()) + ".</p>")
+    # rev. I: sterowanie i zasilanie 24 V wg standardu domu
+    H.append("<h3>Sterowanie i zasilanie 24 V (rev. I — standard domu)</h3><p>LED 24 V ściemnia się w domu modułami PWM boneIO ESP Dimmer LED gen2 w rozdzielnicy, a 230 V — ściemniaczami Shelly Pro Dimmer 2PM. "
+             "Ogród jest w całości na 24 V SELV, więc dostał moduły PWM w RG (najwyżej 5 z 8 kanałów — rezerwa ≥ 30 %, jak w domu) i zasilacze 24 V obok nich. Słupki SL2–SL4 mają już tylko listwę 24 V. "
+             f"Klawisz {O.KLAWISZ['id']} na filarze tarasu {xy(O.KLAWISZ['xy'])}, h {f1(O.KLAWISZ['h'] / 1000, 2)}, jest podłączony do wejść {O.KLAWISZ['wejscia']}: bez sieci i bez Home Assistanta włącza sceny tarasu na tym module (poziom L1). "
+             "Sceny czasowe (Zmierzch, Noc) i ruch na podjeździe działają przez LAN (ESPHome), też bez Home Assistanta.</p>" +
+             T(["Moduł", "Kanały", "Zajęte", "Prąd stron 1–4 / 5–8 [A]"], [[m["modul"], ", ".join(f"{c} {g}" for g, c in m["kanaly"].items()), f"{m['zajete']}/8 (rezerwa {f1(m['rez'], 1)} %)", f"{f1(m['I'][0], 1)} / {f1(m['I'][1], 1)} ≤ 10"] for m in O.moduly_pwm()], "s") +
+             T(["Zasilacz 24 V DC (DIN, w RG)", "Obwód 230 V", "Grupy", "Obciążenie"], [[f"{z['zasilacz']} {z['Pn']} W", z["obwod"], ", ".join(z["grupy"]), f"{f1(z['W'], 0)} W ({f1(z['obc'], 0)} %)"] for z in O.zasilacze()], "s") +
+             T(["Kabel 24 V", "Przewód", "Długość [m]", "Kanały", "ΔU do najdalszej oprawy"], [[r["kabel"], r["przewod"], f1(r["L"], 1), ", ".join(r["kanaly"]), f"{f1(r['du'], 2)} %"] for r in O.zasilanie_24v()], "s") +
+             f"<p>Spadek napięcia liczony od zasilacza w RG, ρ = {O.RHO} Ω·mm²/m (jak w obliczeniach domu), ostrożnie: przewód wspólny + i przewód kanału na pełny prąd kabla, odejścia do opraw 2 × 2,5 mm² o długości 1,25 × odległość. "
+             "Długość kabla w domu: odległość w osiach × 1,2 + 5 m pionów (założenie). Zasilacze: parametry wymagane, model do wyboru. Barwa opraw 2700 K, girlanda 2200 K, CRI ≥ 90 — jak w domu.</p>")
     # ---- 10. koordynacja
-    H.append("<h2>10. Koordynacja techniczna (E6-03)</h2><p><b>Bariery korzeniowe.</b> Nie są potrzebne: korzenie wchodzą do rur przez kielichy, a nie do rur PE zgrzewanych, kabli w osłonach ani monolitycznego zbiornika. Dlatego przy drzewach bliżej niż 2,5 m rura deszczowa jest zgrzewana, a ekranów nie ma. "
+    H.append("<h2>10. Koordynacja techniczna (E6-03)</h2><p><b>Obrys domu (rev. I).</b> Wszystkie odległości od domu liczone są od lica elewacji wg projektu konstrukcyjnego: rdzeń 24 cm i ocieplenie EPS 20 cm (przy narożach skrzydła wsch. i salonu 25 cm, jak w PW K K-2) plus 2 cm warstwy wykończeniowej wg PB. "
+             "Przepusty kabli i rur przez ściany parteru leżą w polu jednej ściany, poza trzpieniami i stykami ścian (kontrola KT-10 w teren_dom.py).</p>" + "<p><b>Bariery korzeniowe.</b> Nie są potrzebne: korzenie wchodzą do rur przez kielichy, a nie do rur PE zgrzewanych, kabli w osłonach ani monolitycznego zbiornika. Dlatego przy drzewach bliżej niż 2,5 m rura deszczowa jest zgrzewana, a ekranów nie ma. "
              "Graby rosną w pasie ok. 3 m między podmurówką a rurą — ekran zabrałby im część miejsca na korzenie.</p>" +
              T(["Element", "Sieć / obiekt", "Odległość [m]", "Ocena"], [[a, b, f1(dd, 2), r] for a, b, dd, r in s["k12"]], "s"))
     H.append(T(["Kryterium sond S-01", "Wymagane [m]", "SG1", "SG2", "SG3", "Wynik"], [[nm, f1(v[0][1])] + [f1(dd) for dd, _, _ in v] + ["OK" if all(o for _, _, o in v) else "NIE"] for nm, v in _group(pr).items()] +
@@ -445,9 +482,18 @@ def main():
     hp = src.OUT / "E6_opis.html"
     hp.write_text("\n".join(H), encoding="utf-8")
     pdf = src.OUT / "E6_opis.pdf"
+    if pdf.exists():
+        pdf.unlink()                                   # rev. I: Edge kończy zapis po powrocie — bez tego składany był stary opis
     subprocess.run([r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
                     "--print-to-pdf-no-header", "--allow-file-access-from-files", f"--print-to-pdf={pdf}", hp.as_uri()], check=False, timeout=300,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    t0, last = time.time(), -1
+    while time.time() - t0 < 300:                      # czekaj, aż plik powstanie i przestanie rosnąć
+        sz = pdf.stat().st_size if pdf.exists() else -1
+        if sz > 0 and sz == last:
+            break
+        last = sz
+        time.sleep(3)
     wr = fitz.open()                                   # składanie PDF przez pymupdf (bez dodatkowej zależności pypdf)
     with fitz.open(str(pdf)) as op:
         n = op.page_count

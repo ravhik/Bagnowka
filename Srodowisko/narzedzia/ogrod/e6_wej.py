@@ -104,7 +104,7 @@ def plan(msp, sh, marks=True):
     walk = unary_union([G.FPATH, G.LAND, G.BENCH_PAD]).difference(G.BLD)
     cf(msp, walk, C["path"])
     PL.joints(msp, clip(G.FPATH), 1200, 600, 9775, 0, True, rgb=(110, 110, 110))
-    PL.joints(msp, clip(unary_union([G.LAND, G.BENCH_PAD]).difference(G.BLD)), 1200, 600, 8040, 0, True, rgb=(110, 110, 110))
+    PL.joints(msp, clip(unary_union([G.LAND, G.BENCH_PAD]).difference(G.BLD)), 1200, 600, G.X_GE, 0, True, rgb=(110, 110, 110))
     for g in (drive, walk):
         co(msp, g, "W-OGR-NAW")
     # lawenda: żwirowy wał wzdłuż podjazdu
@@ -116,16 +116,11 @@ def plan(msp, sh, marks=True):
         co(msp, g, "W-OGR-MALA")
     # budynek
     cf(msp, G.BLD, C["bld"])
-    k01 = ezdxf.readfile(str(src.PODKLAD[0]))
-    for e in k01.modelspace():
-        if e.dxf.layer == "A_Sciany_PB" and e.dxftype() in ("LWPOLYLINE", "LINE"):
-            pts = [(p[0], p[1]) for p in e.get_points()] if e.dxftype() == "LWPOLYLINE" else [(e.dxf.start.x, e.dxf.start.y), (e.dxf.end.x, e.dxf.end.y)]
-            if e.dxftype() == "LWPOLYLINE" and e.closed:
-                pts = pts + [pts[0]]
-            g = clip(LineString(pts))
-            for s in getattr(g, "geoms", [g]):
-                if s.geom_type == "LineString" and not s.is_empty:
-                    L.pline(msp, list(s.coords), "A_PODKLAD", true_color=tc((150, 150, 150)))
+    for ln_ in G.podklad():                                 # rev. I: ściany parteru z modelu domu (PW K), nie z K01
+        g = clip(ln_)
+        for s in getattr(g, "geoms", [g]):
+            if s.geom_type == "LineString" and not s.is_empty:
+                L.pline(msp, list(s.coords), "A_PODKLAD", true_color=tc((150, 150, 150)))
     co(msp, G.BLD, "W-OGR-BUD")
     for oid, a, b, kind in G.OPENINGS:
         g = LineString([a, b]).buffer(110, cap_style=2)
@@ -138,7 +133,7 @@ def plan(msp, sh, marks=True):
     PL.ln(msp, (hx, hy), (hx, hy + G.DOOR_LEAF), "W-OGR-MALA", lineweight=35)
     msp.add_arc((hx, hy), G.DOOR_LEAF, 90, 180, dxfattribs={"layer": "W_OGR_FAKT"})
     # podsufitka wnęki
-    L.pline(msp, [(8040, -3330), (13430, -3330)], "W_OGR_FAKT", linetype="DASHED", ltscale=S * 0.25)
+    L.pline(msp, [(G.X_GE, G.Y_104), (G.X_WE, G.Y_104)], "W_OGR_FAKT", linetype="DASHED", ltscale=S * 0.25)
     # ogrodzenie, furtka, słupki
     for x0_, x1_ in ((WIN.bounds[0], G.WICKET[0] - 240), (G.WICKET[1] + 240, WIN.bounds[2])):
         PL.ln(msp, (x0_, G.YN), (x1_, G.YN), "W-OGR-OGRODZ", lineweight=70)
@@ -191,7 +186,7 @@ def plan(msp, sh, marks=True):
     for k in ("K-F", "K-F2", "K-F3"):
         cl(msp, G.CABLES[k], "W_OGR_FAKT", linetype="DASHDOT", ltscale=S * 0.2, true_color=tc((200, 30, 30)), lineweight=18)
     # oś furtka–drzwi
-    L.pline(msp, [(10675, 7750), (10675, -4440)], "W_OGR_FAKT", linetype="CENTER", ltscale=S * 0.3, true_color=tc((40, 40, 40)))
+    L.pline(msp, [(10675, 7750), (10675, G.Y_WN)], "W_OGR_FAKT", linetype="CENTER", ltscale=S * 0.3, true_color=tc((40, 40, 40)))
     # oprawy, gniazda, słupek furtki
     org = (230, 120, 0)
     for l in O.PTS:
@@ -231,12 +226,12 @@ def annotate(msp, sh):
     for x, y, v in ((10675, -3950, 153.98), (12300, -2350, 153.96), (10300, 1130, 153.86), (10300, 6750, 153.68), (6800, 1100, 153.96), (14700, 2300, 153.78)):
         PL.level_mark(msp, P, x, y, v)
     PL.dim(msp, P, (9775, 5450), (11575, 5450), 0, h=1.6)
-    PL.dim(msp, P, (8250, -4440), (8250, -2140), 0, h=1.6)
-    PL.dim(msp, P, (7350, 380), (7350, 1880), 0, h=1.6)
-    PL.dim(msp, P, (11575, -2600), (13430, -2600), 0, h=1.6)
+    PL.dim(msp, P, (8250, G.Y_WN), (8250, -2140), 0, h=1.6)
+    PL.dim(msp, P, (7350, G.Y_GN), (7350, 1880), 0, h=1.6)
+    PL.dim(msp, P, (11575, -2600), (G.X_WE, -2600), 0, h=1.6)
     PL.dim(msp, P, (14350, -2140), (14350, -450), 0, h=1.6)
     PL.dim(msp, P, (7200, 7500), (9775, 7500), 0, h=1.6)
-    PL.dim(msp, P, (11575, 7500), (13430, 7500), 0, h=1.6)
+    PL.dim(msp, P, (11575, 7500), (G.X_WE, 7500), 0, h=1.6)
     reg_segments(P, msp)
     for n in (3, 4, 5, 8, 31, 37, 38):
         e = next(q for q in G.ELEMENTS if q[0] == n)
@@ -244,7 +239,7 @@ def annotate(msp, sh):
     lab([("oś furtki = oś drzwi Dz1", 1.6, "OPIS-WB")], (10675, 4300), prefer=[(1, 0)], r=0.3 * S)
     lab([("łuk skrzydła r 1,03 — drzwi na zewnątrz", 1.5, "OPIS-W")], (10700, -3700), prefer=[(1, 1), (1, 0)])
     lab([("doświetle Dz1-d", 1.5, "OPIS-W")], (9680, -4500), prefer=[(-1, -1), (0, -1)])
-    lab([("podsufitka +2,30, LED LW", 1.5, "OPIS-W")], (12900, -3330), prefer=[(1, 1), (0, 1)])
+    lab([("podsufitka +2,30, LED LW", 1.5, "OPIS-W")], (12900, G.Y_104), prefer=[(1, 1), (0, 1)])
     lab([("odwodnienie liniowe przy progu", 1.4, "OPIS-W")], (11300, -4340), prefer=[(1, 0), (1, 1)])
     lab([("odwodnienie liniowe przy furtce", 1.4, "OPIS-W")], (11400, 7040), prefer=[(1, -1), (1, 0)])
     lab([("GN-W1 na ścianie bocznej", 1.4, "OPIS-WB")], G.GN[0][1], prefer=[(1, 0), (1, 1)], color=1)
@@ -288,7 +283,7 @@ def section(msp, sh):
     ln = lambda pts, layer="W-OGR-BUD", **kw: L.pline(msp, [sp(*p) for p in pts], layer, **kw)
     rc = lambda u0, z0, u1, z1, rgb: PL.fill(msp, Polygon([sp(u0, z0), sp(u1, z0), sp(u1, z1), sp(u0, z1)]), rgb, raw=True)
     zW, zC, zF, zT = -0.32, -0.14, -0.043, -0.02            # furtka, połączenie z podjazdem, krawędź podestu, próg
-    uW, uF, uT = U(G.YN - 150), U(-2140), U(-4440)
+    uW, uF, uT = U(G.YN - 150), U(-2140), U(G.Y_WN)
     # teren za furtką (ulica) i ogrodzenie
     ln([(SEC_U0, -0.42), (-0.12, -0.42), (-0.12, zW)], "W-OGR-NAW")
     rc(-0.12, zW, 0.12, zW + 1.62, (70, 70, 72))
@@ -296,11 +291,11 @@ def section(msp, sh):
         z = zW + 0.1 + i * 0.17
         ln([(0.12, z), (0.12, z + 0.09)], "W_OGR_FAKT")
     # ściana garażu (za przekrojem) i dom
-    gU0 = U(380)
+    gU0 = U(G.Y_GN)
     rc(gU0, zT, uT, 3.53, (226, 226, 222))
     ln([(gU0, zT), (gU0, 3.53), (uT, 3.53)], "W-OGR-BUD")
     rc(gU0 - 0.05, 3.53, uT, 3.68, (98, 98, 100))
-    uN = U(-3330)
+    uN = U(G.Y_104)
     rc(uT, -0.45, uT + 0.45, 2.30, (206, 206, 206))
     rc(uT - 0.06, zT, uT, 2.28, (128, 92, 62))                # drzwi Dz1 w przekroju
     rc(uN, 2.30, uT + 0.45, 3.53, (236, 236, 232))
@@ -528,7 +523,7 @@ def sheet_07():
     PL.setup(doc)
     msp = doc.modelspace()
     sh = PL.SheetP(msp, S, (X0, Y0), "E6-07", "Strefa wejścia: od furtki do drzwi",
-                   "Aleja bez zmian od rev. G; świdośliwa Lamarcka na trawniku przesunięta (E6-08, E6-13) • plan i przekroje 1:50 • kontrola funkcji, warianty")
+                   "Rev. I: lico domu wg PW K, podest 5,36 m, gniazda GN-W1/W2 na y −4,00 • aleja bez zmian od rev. G • plan i przekroje 1:50 • kontrola funkcji, warianty")
     sh.scale_txt = "1:50"
     plan(msp, sh)
     L.rect(msp, *WIN.bounds, "W-OGR-NUM")
@@ -537,7 +532,8 @@ def sheet_07():
     right(msp, sh)
     section_v(msp, sh)
     path = src.OUT / "E6-07.dxf"
-    doc.saveas(str(path))
+    import wlib as _wl
+    _wl.zapisz(doc, path)                # warstwy wg Srodowisko/szablony/standard.yaml
     return path, [[X0, Y0], [X0 + 420 * S, Y0 + 594 * S]]
 
 

@@ -17,8 +17,8 @@ import src
 import wlib as L
 
 S = 100.0
-L.REV, L.DATE = "E6 rev. H", "2026-12-12"
-L.STADIUM = "Stadium: KONCEPCJA • E6 ogród rev. H • 2026-12-12"
+L.REV, L.DATE = f"E6 rev. {G.REV}", G.DATA
+L.STADIUM = f"Stadium: KONCEPCJA • E6 ogród rev. {G.REV} • {G.DATA}"
 LAY = {  # nazwa: (ACI, linetype, lw)
     "W-OGR-BUD": (7, "Continuous", 50), "W-OGR-NAW": (8, "Continuous", 18), "W-OGR-MALA": (250, "Continuous", 25),
     "W-OGR-MEBLE": (8, "Continuous", 13), "W-OGR-OGRODZ": (250, "Continuous", 35), "W-OGR-WYM": (7, "Continuous", 13),
@@ -255,11 +255,8 @@ def draw_base(msp, sh, textures=True, hedge_full=False):
     # budynek
     fill(msp, G.BLD, C["bld"])
     import ezdxf as _e
-    k01 = _e.readfile(str(src.PODKLAD[0]))
-    for e in k01.modelspace():
-        if e.dxf.layer == "A_Sciany_PB" and e.dxftype() in ("LWPOLYLINE", "LINE"):
-            pts = [(p[0], p[1]) for p in e.get_points()] if e.dxftype() == "LWPOLYLINE" else [(e.dxf.start.x, e.dxf.start.y), (e.dxf.end.x, e.dxf.end.y)]
-            L.pline(msp, pts, "A_PODKLAD", close=e.dxftype() == "LWPOLYLINE" and e.closed, true_color=_e.colors.rgb2int((150, 150, 150)))
+    for g in G.podklad():                                   # rev. I: ściany parteru z modelu domu (PW K), nie z K01
+        L.pline(msp, list(g.coords), "A_PODKLAD", true_color=_e.colors.rgb2int((150, 150, 150)))
     ol(msp, G.BLD, "W-OGR-BUD")
     for oid, a, b, kind in G.OPENINGS:
         g = LineString([a, b]).buffer(110, cap_style=2)
@@ -741,7 +738,7 @@ def sheet_01():
     P = make_placer(sh)
     # wymiary
     chain(msp, P, [G.NW[0], G.GATE[0], G.GATE[1], G.WICKET[0], G.WICKET[1], G.NE[0]], 900, "x")
-    chain(msp, P, [G.YN, 380, -9870, -13790, -19400, G.Y_ROOM, G.Y_SN, G.SW[1]], 900, "y")
+    chain(msp, P, [G.YN, G.Y_GN, G.Y_114, G.Y_PN, -19400, G.Y_ROOM, G.Y_SN, G.SW[1]], 900, "y")
     north(msp, sh, 306, 572)
     L.text(msp, "ULICA (droga dojazdowa) — ogrodzenie frontowe pełne", sh.m(150, 559), 1.8 * S, "W-OGR-OPIS", "OPIS", "MIDDLE_CENTER")
     L.text(msp, "BUDYNEK", (12000, -9200), 2.6 * S, "W-OGR-OPIS", "OPIS-B", "MIDDLE_CENTER")
@@ -799,7 +796,8 @@ def sheet_01():
         yy = sh.para("• " + t, 22, yy, 1.5, 158, "S-OPISY") - 0.6
     inset_fire(sh, msp, y_leg - 3)
     path = src.OUT / "E6-01.dxf"
-    doc.saveas(str(path))
+    import wlib as _wl
+    _wl.zapisz(doc, path)                # warstwy wg Srodowisko/szablony/standard.yaml
     return path
 
 
@@ -876,7 +874,8 @@ def sheet_02():
             brow.append((G.BED_NAMES[b], fz(ar, 1), ", ".join(f"{c} {t[b][c]}" for c in order if t[b].get(c))))
     table(sh, 22, 141, [("Rabata", 44), ("m²", 10), ("Rośliny (kod i liczba sztuk z planu)", 146)], brow, h=1.45, title="NASADZENIA WG RABAT")
     path = src.OUT / "E6-02.dxf"
-    doc.saveas(str(path))
+    import wlib as _wl
+    _wl.zapisz(doc, path)                # warstwy wg Srodowisko/szablony/standard.yaml
     return path
 
 
@@ -1018,7 +1017,8 @@ def sheet_03():
         ("Zbiornik ZD: sprawdzić na wypór (woda gruntowa powyżej dna) — płyta kotwiąca i pasy wg producenta. Przy przykryciu rur < 0,8 m izolacja XPS 5 cm nad rurą.",),
     ], h=1.4, title="ZASADY")
     path = src.OUT / "E6-03.dxf"
-    doc.saveas(str(path))
+    import wlib as _wl
+    _wl.zapisz(doc, path)                # warstwy wg Srodowisko/szablony/standard.yaml
     return path
 
 
@@ -1104,7 +1104,8 @@ def sheet_05():
         ("S5: dwie linie 1,6 l/h wzdłuż żywopłotu i pętla 15 emiterów przy każdym drzewie; rzadko, a długo — korzenie idą w głąb. Po 3 latach pętle drzew można zamknąć, żywopłot zostaje. S6: skrzynie i truskawki 2,3 l/h co 33 cm, codziennie po 20 min.",),
     ], h=1.4, title="WYKONANIE")
     path = src.OUT / "E6-05.dxf"
-    doc.saveas(str(path))
+    import wlib as _wl
+    _wl.zapisz(doc, path)                # warstwy wg Srodowisko/szablony/standard.yaml
     return path
 
 
@@ -1139,7 +1140,7 @@ def sheet_06():
             for a, b in zip(sg[:-1], sg[1:]):
                 L.line(msp, a, b, "W_OGR_FAKT", true_color=tc(org), lineweight=70 if lid != "GIR" else 30, linetype="Continuous" if lid != "GIR" else "DASHED2", ltscale=S * 0.1)
                 SEGS.append((a, b))
-    SHOW = {"EL3": (G.STORE.bounds[2] - 150, -13790)}         # symbol obok gniazda GN-T (w rzeczywistości jedno nad drugim)
+    SHOW = {"EL3": (G.STORE.bounds[2] - 150, G.Y_JS)}         # symbol obok gniazda GN-T (w rzeczywistości jedno nad drugim)
     for l in O.PTS:
         x, y = SHOW.get(l["id"], l["xy"])
         if l["grp"] == "OG1":
@@ -1173,6 +1174,8 @@ def sheet_06():
     rob = next(p for i, p, _ in G.EPTS if i == "ROB")
     for xy in (w19, rob):
         fill(msp, box(xy[0] - 120, xy[1] - 120, xy[0] + 120, xy[1] + 120), (130, 20, 100), raw=True)
+    klt = O.KLAWISZ["xy"]                                   # rev. I: klawisz scen KL-T (wejścia RG/PWM2)
+    fill(msp, box(klt[0] - 110, klt[1] - 110, klt[0] + 110, klt[1] + 110), (40, 40, 40), raw=True)
     P = make_placer(sh)
     for l in O.PTS:
         P.add_obstacle(l["xy"][0] - 150, l["xy"][1] - 150, l["xy"][0] + 150, l["xy"][1] + 150)
@@ -1185,6 +1188,7 @@ def sheet_06():
     for k, xy, d in G.GN:
         label(msp, P, [(k, 1.6, "OPIS-WB")], xy, r=0.45 * S, color=1)
     label(msp, P, [("W19 pergola", 1.5, "OPIS-WB")], w19, r=0.4 * S, color=6)
+    label(msp, P, [("KL-T", 1.5, "OPIS-WB")], klt, r=0.4 * S, prefer=[(-1, 1), (-1, 0), (0, 1)])
     label(msp, P, [("stacja robota", 1.4, "OPIS-W")], rob, r=0.4 * S)
     for l in O.PTS:
         label(msp, P, [(l["id"], 1.35, "OPIS-WB")], SHOW.get(l["id"], l["xy"]), r=0.4 * S, color=30)
@@ -1205,14 +1209,15 @@ def sheet_06():
     y = table(sh, 322, 583, [("", 9), ("Oświetlenie (2700 K, ściemniane)", 63), ("W", 12)], [(a, b, fz(c)) for a, b, c in ltab], h=1.35, title="OPRAWY")
     ks = ["LB", "LW", "DOJ", "EL", "ELW", "PG1", "PG2", "GIR", "DRO", "DRF", "TRA", "SZK"]
     y = table(sh, 322, y - 2, [("Scena", 15.6)] + [(k, 5.7) for k in ks], [[n.split(" /")[0]] + [str(d.get(k, "–")) for k in ks] for n, w, d in O.SCENES], h=1.2, title="SCENY [%]")
-    y = sh.para("DOJ = OG1 + OG4 + OG6; DRO = brzozy i graby zach.; DRF = graby i świdośliwy od frontu; TRA = OG2 + OG5. Noc: zgaszone; LB, LW i DOJ 40 % na ruch przez 2 min.", 322, y - 1.2, 1.3, 84, "S-OPISY") - 1
+    y = sh.para("DOJ = OG1 + OG4 + OG6; DRO = brzozy i graby zach.; DRF = graby i świdośliwy od frontu; TRA = OG2 + OG5. Noc: zgaszone; LB, LW i DOJ 40 % na ruch przez 2 min. "
+                "Sterowanie (rev. I): PWM1 — LB, LW, DOJ, DRF, ELW; PWM2 — PG1, PG2, EL, GIR; PWM3 — DRO, TRA, SZK; klawisz KL-T (Kolacja, Jacuzzi, Przyjęcie, wyłącz) na wejściach PWM2.", 322, y - 1.2, 1.3, 84, "S-OPISY") - 1
     y = table(sh, 322, y - 1, [("", 12), ("Położenie i rodzaj", 72)], [(k, d) for k, xy, d in G.GN], h=1.35, title="GNIAZDA NA ELEWACJI (tylko wskazane miejsca)")
     y = table(sh, 322, y - 2, [("", 9), ("Słupek h 0,60, RAL 7024, gniazda IP54 z klapką", 75)],
               [(k, f"{v['name']}: {v['sock']}" + (f"; kran {v['tap']} ({v['water']})" if v["tap"] else "; bez kranu")) for k, v in G.SLUPKI.items()], h=1.35, title="SŁUPKI Z GNIAZDAMI I KRANY")
     r = G.socket_reach()
     y = sh.para(f"Kosiarka na kablu 25 m sięga każdego miejsca trawnika (najdalej {fz(r[0])} m od gniazda).", 322, y - 1.2, 1.4, 84, "S-OPISY") - 1
     y = table(sh, 322, y - 1, [("Zasilanie W19: 3 fazy, puszka IP65 w belce przy domu", 84)], [
-        ("L1: silniki dachu (3 moduły), LED PG1 i PG2, girlanda — przycisk, pilot i HA",),
+        ("L1: silniki dachu (3 moduły); LED PG1, PG2 i girlanda na 24 V z RG (kable K24-PG1, K24-PG) — klawisz KL-T, pilot i HA",),
         ("L2: rolety ZIP: zachód (przy jacuzzi) i dwa moduły od południa; moduł przy kanapie zostaje otwarty na ogród, kabel w rezerwie",),
         ("L3: promiennik 2 kW na belce między stołem a kanapą (x 5,70)",), ("2 głośniki w belce przy domu, skierowane na taras (kabel 2 × 2,5 do salonu)",),
         ("wiatr lub deszcz (WS01/WS02): rolety w górę, lamele w położenie bezpieczne",)], h=1.35, title="PERGOLA")
@@ -1220,12 +1225,13 @@ def sheet_06():
         ("Hierarchia: 1. pnie brzóz i świdośliwa Lamarcka (450 lm), 2. graby (300 lm) i 'Limelight' (200 lm), 3. miskant, winorośl i grzybki (150 lm). Trawnik, żywopłot, kosodrzewiny i grab F3 zostają ciemne — dają kontrast i głębię.",),
         ("Olśnienie: reflektory stoją w rabatach i świecą stromo w górę przez osłonę i kratkę; wiązka mija okna domu i sąsiadów oraz oczy siedzących o co najmniej 15° (wynik w opisie).",),
         (f"Równowaga: z salonu widać {len(O.ring()[0][1])} punktów światła, odstępy {min(O.ring()[0][2]):.0f}–{max(O.ring()[0][2]):.0f}° (największa przerwa celowo przy kompostowniku). Chodnik przy garażu dostaje z grzybków OG6 tylko światło orientacyjne (ok. 0,3 lx); jeśli będzie za ciemno, wystarczy dołożyć jedną oprawę nad oknem garażu.",),
-        ("Reflektory ogrodowe na 24 V z zasilaczy w słupkach SL2–SL4: bezpieczne dla dzieci i psa, można je przestawić, gdy drzewa urosną. Front i wejście zasila RG.",),
+        ("Wszystkie oprawy na 24 V SELV, ściemniane PWM jak LED w domu: 3 moduły boneIO ESP Dimmer LED gen2 i 3 zasilacze 24 V w RG (PWM1: LB, LW, DOJ, DRF, ELW; PWM2: PG1, PG2, EL, GIR; PWM3: DRO, TRA, SZK), kable 24 V do słupków SL2–SL4, frontu i pergoli, ΔU ≤ 3 %. Klawisz KL-T na filarze tarasu (wejścia PWM2) działa bez sieci.",),
         ("Jacuzzi: osobne gniazdo 16 A w słupku SL3, 2,16 m od brzegu (poza strefą 1), RCD 30 mA. Spód belek pergoli na 2,55 m — oprawy i silniki powyżej strefy 1 (2,50 m); w module z jacuzzi tylko 24 V.",),
         ("Krany ZO1 i ZO2 z wodociągu (ZO2 także do napełniania jacuzzi), spuszczane na zimę przez SO. Kran ZO3 przy szklarni: deszczówka, tabliczka „woda nie do picia”.",),
     ], h=1.4, title="ZASADY")
     path = src.OUT / "E6-06.dxf"
-    doc.saveas(str(path))
+    import wlib as _wl
+    _wl.zapisz(doc, path)                # warstwy wg Srodowisko/szablony/standard.yaml
     return path
 
 

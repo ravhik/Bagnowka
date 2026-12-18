@@ -37,7 +37,7 @@ def cnt(*beds):
 def sheet_09():
     S = 25.0
     win = box(3350, -32750, 13750, -29050)
-    doc, msp, sh = Y.sheet("E6-09", "Rabata południowa i żywopłot", "Bez zmian od rev. G • plan 1:25, widok od domu 1:25, przekrój sadzenia, obrzeże • żywopłot widać między grupami, cięcie raz w roku po ścięciu traw i hortensji",
+    doc, msp, sh = Y.sheet("E6-09", "Rabata południowa i żywopłot", "Bez zmian od rev. G (rev. I: SL2 bez zasilacza — 24 V z RG) • plan 1:25, widok od domu 1:25, przekrój sadzenia, obrzeże • żywopłot widać między grupami, cięcie raz w roku po ścięciu traw i hortensji",
                            S, win, 24, 384, "1:25")
     z = Y.Zone(msp, win)
     z.base()
@@ -83,7 +83,7 @@ def sheet_09():
             lab(msp, P, S, [(f"{code} ×{len(ps)}  {nm[code]}", 1.8, "OPIS-WB")], m, prefer=[(0, 0), (0, 1), (0, -1)])
     lab(msp, P, S, [(f"Z1 ×{cnt('ZYW')['Z1']} świerk pospolity co 0,33 m (cały żywopłot {fz(G.HEDGES['Ż1'].length / 1000, 1)} m)", 1.8, "OPIS-WB")], d(8600, 675), prefer=[(0, 0)], leader=False)
     lab(msp, P, S, [("pas serwisowy 0,35 m, bez roślin", 1.6, "OPIS-W")], d(4600, 1270), prefer=[(0, 0), (1, 0)], leader=False)
-    lab(msp, P, S, [("SL2: gniazda 230 V, zasilacz 24 V", 1.6, "OPIS-W")], G.SLUPKI["SL2"]["xy"], prefer=[(1, 1), (0, 1)])
+    lab(msp, P, S, [("SL2: gniazda 230 V, listwa 24 V z RG", 1.6, "OPIS-W")], G.SLUPKI["SL2"]["xy"], prefer=[(1, 1), (0, 1)])
     for l in O.PTS:
         if win.contains(Point(l["xy"])) and l["id"].startswith(("OG2", "OG5")):
             lab(msp, P, S, [(l["id"], 1.5, "OPIS-WB")], l["xy"], color=30)
@@ -177,7 +177,8 @@ def sheet_09():
              RO.HEDGE_CMP, h=2.0, title="DLACZEGO ŚWIERK — PORÓWNANIE GATUNKÓW")
     PL.S = 100.0
     path = src.OUT / "E6-09.dxf"
-    doc.saveas(str(path))
+    import wlib as _wl
+    _wl.zapisz(doc, path)                # warstwy wg Srodowisko/szablony/standard.yaml
     return path, sh.window
 
 
@@ -299,7 +300,8 @@ def sheet_10():
         ny = sh.para("• " + t, 24, ny, 2.1, 372, "S-OPISY") - 1.2
     PL.S = 100.0
     path = src.OUT / "E6-10.dxf"
-    doc.saveas(str(path))
+    import wlib as _wl
+    _wl.zapisz(doc, path)                # warstwy wg Srodowisko/szablony/standard.yaml
     return path, sh.window
 
 

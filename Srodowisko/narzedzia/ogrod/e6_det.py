@@ -14,8 +14,8 @@ import wlib as L
 from e6_plan import fill as _fill, LAY, setup, C, MODE
 
 S = 50.0
-L.REV, L.DATE = "E6 rev. H", "2026-12-12"
-L.STADIUM = "Stadium: KONCEPCJA • E6 ogród rev. H • 2026-12-12"
+L.REV, L.DATE = f"E6 rev. {G.REV}", G.DATA
+L.STADIUM = f"Stadium: KONCEPCJA • E6 ogród rev. {G.REV} • {G.DATA}"
 MODE[0] = "full"
 RGB = ezdxf.colors.rgb2int
 SOIL, FILL_, STONE, CONC = (176, 150, 118), (226, 212, 172), (214, 205, 184), (196, 196, 196)
@@ -281,9 +281,9 @@ def det_bb(sh, msp):
     X = lambda x: x - x0
     xe = 9350
     # tło: garaż (dalej), ściana kuchni i jadalni: drzwi O7, lamele, HS O6; ściana salonu w przekroju
-    d.rect(X(-420), 0, X(2130), 3530, (226, 226, 224))
-    d.rect(X(2130), 0, X(8830), 3530, (240, 238, 234))
-    d.line((X(2130), 2300), (X(8830), 2300), "W_DET_FAKT")
+    d.rect(X(G.X_GW), 0, X(G.X_KW), 3530, (226, 226, 224))
+    d.rect(X(G.X_KW), 0, X(G.X_SW), 3530, (240, 238, 234))
+    d.line((X(G.X_KW), 2300), (X(G.X_SW), 2300), "W_DET_FAKT")
     d.rect(X(3340), 0, X(4340), 2300, (170, 200, 220))
     d.rect(X(4340), 0, X(5820), 2300, LAM)
     for x in range(4400, 5820, 90):
@@ -292,8 +292,8 @@ def det_bb(sh, msp):
     d.poly([(X(5040), 1880), (X(5120), 1880), (X(5420), 900), (X(4740), 900)], (236, 206, 150), layer="W_DET_FAKT", close=True)
     d.rect(X(5820), 0, X(8820), 2300, (170, 200, 220))
     d.line((X(7320), 0), (X(7320), 2300), "W_DET_FAKT")
-    d.rect(X(8830), -700, X(xe), 3530, (205, 205, 205))
-    hatch_lines(d, X(8830), -700, X(xe), 3530, 90)
+    d.rect(X(G.X_SW), -700, X(xe), 3530, (205, 205, 205))
+    hatch_lines(d, X(G.X_SW), -700, X(xe), 3530, 90)
     # grunt, nasyp, nawierzchnie
     soil(d, X(-4600), X(xe), -500, -2100)
     d.line((X(-4600), -500), (X(xe), -500), "W_DET_FAKT", linetype="DASHED", ltscale=S * 0.15, lineweight=25)
@@ -301,14 +301,14 @@ def det_bb(sh, msp):
     d.rect(X(-4600), -200, X(-1420), -50, (110, 90, 66), layer=None)
     grass(d, X(-3890), X(-1420), -50)
     d.rect(X(-4600), -80, X(-3890), -50, (150, 110, 70), layer=None)
-    fill_sand(d, X(-1420), X(8830), -600, -500, 220)
-    d.rect(X(-1420), -600, X(8830), -400, STONE)
-    d.rect(X(-1420), -400, X(8830), -300, CONC)
+    fill_sand(d, X(-1420), X(G.X_SW), -600, -500, 220)
+    d.rect(X(-1420), -600, X(G.X_SW), -400, STONE)
+    d.rect(X(-1420), -400, X(G.X_SW), -300, CONC)
     d.rect(X(-1200), -420, X(1000), -300, (170, 170, 170))
     hatch_lines(d, X(-1200), -420, X(1000), -300, 50)
     for x in list(range(-1100, 1000, 300)) + list(range(1250, 8800, 500)):
         d.rect(X(x) - 60, -300, X(x) + 60, -40, (60, 60, 60), lw=13)
-    d.rect(X(-1420), -40, X(8830), -20, C["terr"])
+    d.rect(X(-1420), -40, X(G.X_SW), -20, C["terr"])
     d.rect(X(-1420), -190, X(-1414), -20, (60, 60, 64), lw=25)
     column_tree(d, X(-4400), -50, 1900, 8000, cut=3500)
     # grill i słupek SL3 w tle
@@ -317,7 +317,7 @@ def det_bb(sh, msp):
     d.rect(X(40), -20, X(160), 600, (70, 72, 76))
     # pergola: belka, lamele, słupy, belki między modułami, roleta ZIP zach.
     zb, zt = G.PERG_H
-    d.rect(X(-1420), zb, X(8830), zt, (70, 70, 74))
+    d.rect(X(-1420), zb, X(G.X_SW), zt, (70, 70, 74))
     for x in range(-1320, 8700, 200):
         d.line((X(x), zb + 30), (X(x + 110), zt - 30), "W_DET_FAKT", true_color=RGB((150, 150, 152)))
     d.rect(X(-1420), -20, X(-1300), zb, (70, 70, 74))
@@ -359,7 +359,7 @@ def det_bb(sh, msp):
     d.level(X(6250), -20, "−0,02 / P153,98", side=1)
     d.level(X(8700), -500, "teren pierwotny", side=-1)
     d.hdim(X(cx - 1000), X(cx + 1000), 1010, "Ø 2,00")
-    d.hdim(X(-1420), X(8830), 3800, "10,25")
+    d.hdim(X(-1420), X(G.X_SW), 3800, f"{(G.X_SW + 1420) / 1000:.2f}".replace(".", ","))
     d.vdim(X(-1650), -20, zb, "2,57")
     for n, x, z, bx, bz in ((9, X(-4400), 2400, X(-4400), 4100), (4, X(-500), zt - 100, X(-500), 4100), (12, X(-1285), 1800, X(-2500), 4100), (3, X(1150), 1000, X(1150), 4100),
                             (13, X(2500), zb - 100, X(2500), 4100), (6, X(4100), 725, X(4300), 4100), (5, X(5080), 1980, X(5080), 4100), (14, X(6000), zb - 130, X(6200), 4100),
@@ -491,7 +491,7 @@ def det_h(sh, msp):
 F_NOTES = [(1, "wiata na 3 pojemniki do 240 l (zmieszane, papier, plastik i metal): drzwiczki z lameli alu, klapy na siłownikach; od bramy ok. 8 m po równym"),
            (2, "drewutnia 4,0 mp: tył i boki ażurowe (drewno schnie), chodnikiem przy garażu prosto na taras i do salonu"),
            (3, "domek gospodarczy 2,05 × 1,2 m, drzwi 1,40: narzędzia, kosiarka, zimą robot i poduchy, półka na szkło; całość 6,25 m przy granicy (≤ 6,5 m), dach zielony, wkręty gruntowe"),
-           (4, "2 gniazda 230 V IP54 z klapką (SL3: dodatkowo gniazdo jacuzzi), w środku zasilacz 24 V do opraw"), (5, "kran ogrodowy z szybkozłączką (SL1, SL3, SL4)"),
+           (4, "2 gniazda 230 V IP54 z klapką (SL3: dodatkowo gniazdo jacuzzi); listwa 24 V SELV z kabla z RG do opraw (rev. I: bez zasilacza w słupku)"), (5, "kran ogrodowy z szybkozłączką (SL1, SL3, SL4)"),
            (6, "żwir pod kranem — woda wsiąka"), (7, "kable w rurze osłonowej, gł. 0,7"), (8, "woda PE 32, gł. 0,6–0,8, spadek do studzienki SO"),
            (9, "profil LED 2700 K wpuszczony w podsufitkę, 12 cm od lameli; nad bramą garażową taki sam w nadprożu"), (10, "drewniane lamele przy drzwiach — światło po skosie")]
 
@@ -557,7 +557,7 @@ def main():
             doc.layers.add(nm, color=aci, lineweight=lw)
     msp = doc.modelspace()
     sh = L.Sheet(msp, "A2", S, (0, 0), "E6-04", "Detale ogrodu",
-                 "Bez zmian od rev. G • obrzeża i żywopłot: E6-09 • C ogrodzenie frontowe 1:100 • A-A tarasik 1:25 • E ogrodzenie boczne 1:25 • B-B taras pod pergolą 1:50 • F śmietnik i drewutnia 1:50 • G słupek 1:20 • H LED wnęki 1:20",
+                 "Rev. I: lico domu wg PW K (pergola 10,22 × 4,12), słupki bez zasilacza 24 V • obrzeża i żywopłot: E6-09 • C ogrodzenie frontowe 1:100 • A-A tarasik 1:25 • E ogrodzenie boczne 1:25 • B-B taras pod pergolą 1:50 • F śmietnik i drewutnia 1:50 • G słupek 1:20 • H LED wnęki 1:20",
                  scale_txt="1:20–1:100")
     det_fence(sh, msp)
     det_aa(sh, msp)
@@ -577,7 +577,8 @@ def main():
               "Strefy sond PC r = 4 m (E6-03): bez fundamentów i drzew; nawierzchnie w nasypie bez ław dopuszczalne ≥ 2 m od głowicy."]:
         y = sh.para("• " + t, 452, y, 1.5, 128, "S-OPISY") - 0.4
     path = src.OUT / "E6-04.dxf"
-    doc.saveas(str(path))
+    import wlib as _wl
+    _wl.zapisz(doc, path)                # warstwy wg Srodowisko/szablony/standard.yaml
     print(path, sh.window)
 
 

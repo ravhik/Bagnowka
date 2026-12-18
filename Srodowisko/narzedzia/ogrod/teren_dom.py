@@ -42,7 +42,11 @@ F_OBL_PT2 = ROOT / "Srodowisko" / "narzedzia" / "pt2" / "obliczenia_pt2.py"
 F_ARCH = ROOT / "Srodowisko" / "dane" / "architektura.yaml"
 
 TOL_XY = 1.0          # mm — model ogrodu ↔ baza
-TOL_LICO = 30.0       # mm — ZAŁOŻENIE: dopuszczalna różnica lica elewacji między modelem ogrodu a modelem domu (tynk + klej)
+TOL_PWK = 10.0        # mm — lico ocieplenia w modelu domu ↔ linie ocieplenia PW K K-2 (odczyt wektorów PDF ± 5 mm, budynek.yaml)
+TOL_LICO = 1.0        # mm — obrys w modelu ogrodu ↔ lico z modelu domu (rev. I: ogród liczy obrys z modelu domu, więc różnica = błąd)
+F_PWK = ROOT / "00_Wejscie" / "PW konstrukcji.pdf"
+F_STD_CAD = ROOT / "Srodowisko" / "szablony" / "standard.yaml"
+PIS_MIN = 1.8         # mm na papierze — szablony/standard.yaml (pismo.min_wys)
 RAY = 800.0           # mm — długość sprawdzanego odcinka przepustu od lica elewacji w głąb domu (ocieplenie 200–250 + mur 240 + zapas)
 REZERWA_MIN = 30.0    # % — standardy.yaml, zasady_stale: „rezerwy modułów >= 30%”
 BRAMKI = {"01_funkcja": ("E6-01", "E6-07"),
@@ -104,13 +108,16 @@ def model():
     pts[("SEWER", None)] = G.SEWER[0]
     pts[("CRATES", None)] = tuple(round(v) for v in G.CRATES.centroid.coords[0])
     pts[("SZ_TANK", None)] = tuple(round(v) for v in G.SZ_TANK.centroid.coords[0])
+    pts[("KLAWISZ", None)] = O.KLAWISZ["xy"]
     hs = N.build()
     secs = N.sections(hs)[0]
     min_sc = {g: min((d[g] for _, _, d in O.SCENES if g in d), default=None) for g in O.GROUPS}
     pr, pp = G.probe_check()
     return dict(G=G, O=O, pts=pts, lamps={l["id"]: l for l in O.PTS}, cables=G.CABLES, trench=G.trench_len,
                 groups=O.GROUPS, gpower=O.group_power(), min_scene=min_sc, sections={r["sec"]: r for r in secs},
-                probes=pr, probe_pairs=pp, bld=G.BLD, acz=G.ACZ.bounds, slupki=G.SLUPKI)
+                probes=pr, probe_pairs=pp, bld=G.BLD, acz=G.ACZ.bounds, slupki=G.SLUPKI,
+                kable24={r["kabel"]: r for r in O.zasilanie_24v()}, zasilacze={z["zasilacz"]: z for z in O.zasilacze()}, pwm=O.PWM, moduly_pwm=O.moduly_pwm(),
+                klawisz=O.KLAWISZ, rho=O.RHO, du_max=O.DU_MAX, zero=G.ZERO, rev=G.REV)
 
 
 def _model_xy(M, kid, item):
@@ -214,19 +221,42 @@ def kontrole(T, M=None):
     for k, v in E["oswietlenie_grupy"].items():
         if k not in M["gpower"]:
             brak.append(k)
-        elif abs(M["gpower"][k] - v["moc_W"]) > 0.1:
+            continue
+        if abs(M["gpower"][k] - v["moc_W"]) > 0.1:
             zle.append(f"grupa {k}: baza {v['moc_W']} W ≠ model {M['gpower'][k]:.1f} W")
+        pw = M["pwm"].get(k)
+        if pw and (v.get("wyjscie") != f"{pw[0]}.{pw[1]}" or v.get("obwod") != pw[2]):
+            zle.append(f"grupa {k}: baza {v.get('wyjscie')} / {v.get('obwod')} ≠ model {pw[0]}.{pw[1]} / {pw[2]}")
+    for k, v in E.get("kable_24V", {}).items():                              # rev. I: kable 24 V z RG
+        r = M["kable24"].get(k)
+        if not r:
+            brak.append(k)
+        elif v["przewod"] != r["przewod"] or abs(v["dl_m"] - r["L"]) > 0.05 + 1e-9 or abs(v["du_pct"] - r["du"]) > 0.005 + 1e-9 or v["kanaly"] != r["kanaly"]:
+            zle.append(f"{k}: baza {v['przewod']}, {v['dl_m']} m, ΔU {v['du_pct']} %, {v['kanaly']} ≠ model {r['przewod']}, {r['L']:.1f} m, ΔU {r['du']:.2f} %, {r['kanaly']}")
+    for k, v in E.get("zasilacze_24V", {}).items():
+        z = M["zasilacze"].get(k)
+        if not z:
+            brak.append(k)
+        elif (v["moc_W"], v["obwod"], v["modul"]) != (z["Pn"], z["obwod"], z["modul"]) or abs(v["obciazenie_W"] - z["W"]) > 0.1:
+            zle.append(f"{k}: baza {v['moc_W']} W, {v['obwod']}, {v['modul']}, {v['obciazenie_W']} W ≠ model {z['Pn']} W, {z['obwod']}, {z['modul']}, {z['W']} W")
+    for mod in {p[0] for p in M["pwm"].values()}:
+        kan = {g: c for g, c in ((g, p[1]) for g, p in M["pwm"].items() if p[0] == mod)}
+        baza = {v: k for k, v in E["sterowanie"].get(mod, {}).items() if k.startswith("CH")}
+        if baza != kan:
+            zle.append(f"{mod}: kanały w bazie {baza} ≠ model {kan}")
     ax = T["klimatyzacja"]["AC-Z"]["box"]
     if max(abs(a - b) for a, b in zip(ax, M["acz"])) > TOL_XY:
         zle.append(f"AC-Z: baza {ax} ≠ model {[round(v) for v in M['acz']]}")
     # kompletność: każdy punkt modelu ogrodu, który wymaga instalacji domu, jest w bazie
-    znane = set(E["punkty"]) | set(W["punkty"]) | set(P["sondy"]) | set(E["trasy_kablowe"]) | set(E["oswietlenie_grupy"]) | set(E.get("oprawy_na_elewacji", {}))
+    znane = set(E["punkty"]) | set(W["punkty"]) | set(P["sondy"]) | set(E["trasy_kablowe"]) | set(E["oswietlenie_grupy"]) | set(E.get("oprawy_na_elewacji", {})) \
+        | set(E.get("kable_24V", {})) | set(E.get("zasilacze_24V", {}))
     wymagane = {k for (m, k) in M["pts"] if m in ("GN", "SLUPKI", "EPTS", "ZO", "PROBES") and k} | set(M["cables"]) | set(M["groups"]) \
-        | {k for k, l in M["lamps"].items() if l["grp"] in ("EL", "ELW")}
+        | {k for k, l in M["lamps"].items() if l["grp"] in ("EL", "ELW")} | set(M["kable24"]) | set(M["zasilacze"]) | {M["klawisz"]["id"]}
     poza = sorted(wymagane - znane)
     ok = not zle and not brak and not poza
-    add("KT-01", "Baza instalacji terenu = model ogrodu E6 (położenia ±1 mm, trasy, moc grup, kompletność)", "OK" if ok else "NIE",
-        (f"{len(items) + len(E.get('oprawy_na_elewacji', {}))} {_punkty(len(items) + len(E.get('oprawy_na_elewacji', {})))}, {len(E['trasy_kablowe'])} tras, {len(E['oswietlenie_grupy'])} grup — zgodne"
+    add("KT-01", "Baza instalacji terenu = model ogrodu E6 (położenia ±1 mm, trasy, moc i kanały grup, kable 24 V, zasilacze, kompletność)", "OK" if ok else "NIE",
+        (f"{len(items) + len(E.get('oprawy_na_elewacji', {}))} {_punkty(len(items) + len(E.get('oprawy_na_elewacji', {})))}, {len(E['trasy_kablowe'])} tras, {len(E['oswietlenie_grupy'])} grup, "
+         f"{len(E.get('kable_24V', {}))} kabli 24 V, {len(E.get('zasilacze_24V', {}))} zasilacze — zgodne"
          if ok else "; ".join(zle + [f"brak w modelu: {', '.join(brak)}"] * bool(brak) + [f"brak w bazie: {', '.join(poza)}"] * bool(poza))),
         "projektant ogrodu / koordynator" if not ok else "—")
 
@@ -262,14 +292,26 @@ def kontrole(T, M=None):
     if F_OBL_PT2.exists():
         for o, d in re.findall(r"\('((?:RG|RA|RP|RPral|RP1)-Q\d+)',\s*'([^']+)'", F_OBL_PT2.read_text(encoding="utf-8")):
             pt2.setdefault(o, d)
+    par = {}
+    if F_OBL_PT2.exists():                                                   # rev. I: także zabezpieczenie i przekrój (typ błędu z KT-04 rev. H)
+        for o, d, S_, zab in re.findall(r"\('((?:RG|RA|RP|RPral|RP1)-Q\d+)',\s*'([^']+)',\s*\d+,\s*\d+,\s*\d+,\s*\d+,\s*([\d.]+),\s*'([^']+)'", F_OBL_PT2.read_text(encoding="utf-8")):
+            par.setdefault(o, (float(S_), zab.split()[0]))
+    def _s_rev2(kabel):
+        m_ = re.search(r"×\s*([\d,]+)", kabel)
+        return float(m_.group(1).replace(",", ".")) if m_ else None
     konf = {o: d for o, d in pt2.items() if o in rev2 and not (tok(d) & tok(rev2[o]["Odbiór"]))}
+    for o, (S_, zab) in par.items():
+        if o in rev2 and o not in konf:
+            r2 = rev2[o]
+            if zab != r2["Zabezp."].replace("RCBO ", "").split()[0] or (_s_rev2(r2["Kabel"]) is not None and abs(S_ - _s_rev2(r2["Kabel"])) > 0.01):
+                konf[o] = f"{pt2[o]} — {zab}, {_n(S_)} mm² (rev2: {r2['Zabezp.']}, {r2['Kabel']})"
     kog = {o: d for o, d in konf.items() if o in uzyte}
     inne = {o: d for o, d in konf.items() if o not in uzyte}
     opis = "; ".join(f"{o}: w obliczeniach PT02 „{d}”, w rev2 i w ogrodzie „{rev2[o]['Odbiór']}” ({rev2[o]['Zabezp.']}, {rev2[o]['Kabel']})" for o, d in kog.items())
     if inne:
         opis += (" | " if opis else "") + "poza ogrodem ta sama niezgodność: " + "; ".join(f"{o} PT02 „{d}” ↔ rev2 „{rev2[o]['Odbiór']}”" for o, d in inne.items())
-    add("KT-04", "Numery obwodów terenu w obliczeniach PT02 (obliczenia_pt2.py) = rejestr rev2", "NIE" if kog else ("UWAGA" if inne else "OK"),
-        opis or f"sprawdzono {len(pt2)} obwodów z obliczeń PT02", "projektant WE — ujednolicić numerację przed PT instalacji" if konf else "—", ids=kog)
+    add("KT-04", "Obwody w obliczeniach PT02 (obliczenia_pt2.py) = rejestr rev2: numer i odbiór, zabezpieczenie, przekrój", "NIE" if kog else ("UWAGA" if inne else "OK"),
+        opis or f"sprawdzono {len(pt2)} obwodów z obliczeń PT02 (w tym {len(par)} z zabezpieczeniem i przekrojem) — zgodne z rev2", "projektant WE — ujednolicić numerację przed PT instalacji" if konf else "—", ids=kog)
 
     # --- KT-05 moc oświetlenia na obwodach
     moc = {}
@@ -318,7 +360,7 @@ def kontrole(T, M=None):
         f"KS-ZB x {ks['xy'][0]:.0f}, pion {ks.get('pion')} x {px} (pom. {pion.get('pom')})", "projektant IS" if not ok else "—", ids=["KS-ZB"])
 
     # --- KT-10 przepusty przez ściany domu
-    przep = [(k, v["xy"]) for sec in (E["punkty"], E.get("oprawy_na_elewacji", {}), W["punkty"]) for k, v in sec.items() if v.get("przepust")]
+    przep = [(k, v.get("przepust_xy") or v["xy"]) for sec in (E["punkty"], E.get("oprawy_na_elewacji", {}), W["punkty"]) for k, v in sec.items() if v.get("przepust")]
     przep += [(k, v["start"]) for k, v in E["trasy_kablowe"].items() if v.get("przepust")]
     przep += [("przejście solanki", pz["xy"])] if pz.get("przepust") else []
     uw = []
@@ -339,64 +381,79 @@ def kontrole(T, M=None):
         "; ".join(f"{k}: {w}" for k, w in uw) + (" — przesunąć albo potwierdzić z konstruktorem (rzut ścian parteru z budynek.yaml i architektura.yaml)" if uw else "") or "wszystkie przepusty w polu jednej ściany",
         "projektant WE / IS + konstruktor" if uw else "—", ids=[k for k, _ in uw])
 
-    # --- KT-11 obrys budynku: model ogrodu ↔ model domu
-    pts = list(M["bld"].exterior.coords)[:-1]
-    odch = []
-    for a, b in zip(pts, pts[1:] + pts[:1]):
-        pion_ = a[0] == b[0]
-        c = a[0] if pion_ else a[1]
-        lo, hi = sorted((a[1], b[1]) if pion_ else (a[0], b[0]))
-        mid = Point(c - 50, (lo + hi) / 2) if pion_ else Point((lo + hi) / 2, c - 50)
-        out = 1 if M["bld"].contains(mid) else -1
-        idx = (2 if out > 0 else 0) if pion_ else (3 if out > 0 else 1)
-        f = [r[idx] for _, r in oc if (r[1] < hi - 50 and r[3] > lo + 50 if pion_ else r[0] < hi - 50 and r[2] > lo + 50) and abs(r[idx] - c) < 400]
-        if f:
-            lico = max(f) if out > 0 else min(f)
-            d = (c - lico) * out
-            if abs(d) > TOL_LICO:
-                odch.append((("x" if pion_ else "y") + f" {_n(c / 1000, 2)}", d))
-    add("KT-11", f"Obrys budynku w modelu ogrodu (PB A01) = lico ocieplenia w modelu domu (±{TOL_LICO:.0f} mm, założenie)", "UWAGA" if odch else "OK",
-        ("ogród ma lico dalej od domu o: " + ", ".join(f"{n} {d:+.0f} mm" for n, d in odch)
-         + f" (max {max(abs(d) for _, d in odch):.0f} mm); tarasy, opaska i punkty na elewacji liczone od lica z PB — ustalić jedno lico (warstwy elewacji z lamelami / ocieplenie wg PB vs K01/PW K)")
-        if odch else "zgodne", "autor PB + projektant ogrodu" if odch else "—")
+    # --- KT-11 obrys budynku wg PW K: (a) model domu ↔ linie ocieplenia PW K K-2 (wektory PDF), (b) model ogrodu ↔ model domu
+    pwk = _pwk_linie(12)
+    obr = _lico_domu(oc)
+    odch_k, brak_k = [], []
+    for c, lo, hi, pion_, kier in obr:
+        if hi - lo < 300:
+            continue
+        L_ = [(abs(cc - c), ov) for cc, ov in ((q[0], min(hi, q[2]) - max(lo, q[1])) for q in pwk[pion_]) if ov > 50 and abs(cc - c) <= 40]
+        pokr = sum(ov for d_, ov in L_ if d_ <= TOL_PWK)
+        if pokr < 0.4 * (hi - lo):                                          # PW K przerywa linię ocieplenia w otworach (okna, drzwi Dz2 — R-B08)
+            dd = min((d_ for d_, ov in L_), default=None)
+            (odch_k if dd is not None else brak_k).append(f"{'x' if pion_ else 'y'} {_n(c / 1000, 3)} ({_n(lo / 1000, 2)}…{_n(hi / 1000, 2)})" + (f": {dd:.0f} mm" if dd is not None else ""))
+    G_ = M["G"]
+    roz = M["bld"].symmetric_difference(G_.src.obrys_domu()[0]).area / max(M["bld"].length, 1)
+    ok_a, ok_b = not odch_k and not brak_k, roz <= TOL_LICO
+    add("KT-11", f"Obrys budynku wg projektu konstrukcyjnego: lico ocieplenia w modelu domu = PW K K-2 (±{TOL_PWK:.0f} mm), obrys w modelu ogrodu = model domu + warstwa wykończeniowa (±{TOL_LICO:.0f} mm)",
+        "OK" if ok_a and ok_b else ("NIE" if not ok_b else "UWAGA"),
+        (f"{len([o for o in obr if o[2] - o[1] >= 300])} odcinków elewacji parteru zgodnych z liniami ocieplenia PW K K-2" if ok_a else
+         "niezgodne z PW K K-2: " + "; ".join(odch_k + [f"{t} — brak linii w PW K" for t in brak_k]))
+        + f"; ogród: obrys z modelu domu (src.obrys_domu), średnia odchyłka {_n(roz, 1)} mm; rev. H brała lica z PB A01 (do 13 cm dalej od domu) — decyzja inwestora 2026-12-18: wymiary budynku wg PW K",
+        "—" if ok_a and ok_b else "koordynator (model domu ↔ PW K)")
 
-    # --- KT-12 moduły boneIO RG: zajętość po zmianach E6
+    # --- KT-12 moduły boneIO RG: rezerwa ≥ 30 % (stan po E6 zapisany w elektryka_sh.yaml) i zgodność kanałów PWM z bazą terenu
     el = _yaml(D_BAZA / "instalacje" / "elektryka_sh.yaml").get("smarthome_pt02", [])
     zaj = {r["modul"]: r for r in el}
     ster = E["sterowanie"]
-    nowe = [k for k, v in E["oswietlenie_grupy"].items() if not v.get("wyjscie")]
     wyn, zle = [], []
-    for mod, kan in ster.items():
-        r = zaj.get(mod)
-        if not r:
-            zle.append(f"{mod}: brak w elektryka_sh.yaml")
+    for mod, r in zaj.items():
+        if not mod.startswith("RG/"):
             continue
-        mm = re.search(r"DO (\d+)/(\d+)", r["zajetosc"])
-        do, cap = int(mm.group(1)), int(mm.group(2))
-        zw = sum(1 for k, v in kan.items() if k.startswith("DO") and str(v.get("e6", "")).startswith("wolne"))
-        po = do - zw + (len(nowe) if mod == "RG/IO1" else 0)
-        rez = (cap - po) / cap * 100
-        wyn.append(f"{mod} DO {do}/{cap} → {po}/{cap} (rezerwa {_n(rez)} %)")
+        mm = re.search(r"(DO|CH) (\d+)/(\d+)", str(r.get("zajetosc", "")))
+        if not mm:
+            continue
+        n_, cap = int(mm.group(2)), int(mm.group(3))
+        rez = (cap - n_) / cap * 100
+        wyn.append(f"{mod} {mm.group(1)} {n_}/{cap} (rezerwa {_n(rez)} %)")
         if rez < REZERWA_MIN:
             zle.append(f"{mod} rezerwa {_n(rez)} % < {REZERWA_MIN:.0f} %")
-    add("KT-12", f"Moduły boneIO RG po zmianach E6: rezerwa wyjść ≥ {REZERWA_MIN:.0f} % (nowe wyjścia grup światła liczone na RG/IO1 — najgorszy przypadek)",
-        "OK" if not zle else "NIE", "; ".join(wyn + zle) + f"; nowe wyjścia: {len(nowe)} grup ({', '.join(nowe)}), zwolnione: NAW7, NAW8",
-        "projektant SH" if zle else "—")
+        if abs(rez - float(r.get("rez_pct", rez))) > 0.15:
+            zle.append(f"{mod}: rez_pct {r.get('rez_pct')} ≠ {_n(rez)} % z zajętości")
+        if mm.group(1) == "CH":
+            kb = len([k for k in ster.get(mod, {}) if k.startswith("CH")])
+            km = sum(1 for p_ in M["pwm"].values() if p_[0] == mod)
+            if not (n_ == kb == km):
+                zle.append(f"{mod}: kanały elektryka_sh {n_}, teren_ogrod {kb}, model {km}")
+    for mod in {p_[0] for p_ in M["pwm"].values()} - set(zaj):
+        zle.append(f"{mod}: brak w elektryka_sh.yaml")
+    zw = [f"{mod}.{k}" for mod, kan in ster.items() for k, v in kan.items() if isinstance(v, dict) and str(v.get("e6", "")).startswith("wolne")]
+    add("KT-12", f"Moduły boneIO w RG: rezerwa ≥ {REZERWA_MIN:.0f} % na moduł (standardy.yaml), kanały PWM ogrodu = elektryka_sh.yaml = model",
+        "OK" if not zle else "NIE", "; ".join(wyn + zle) + f"; zwolnione przez E6: {', '.join(zw)}", "projektant SH" if zle else "—")
 
-    # --- KT-13 ściemnianie grup oświetlenia ogrodu
+    # --- KT-13 ściemnianie grup oświetlenia ogrodu: sprzęt jak w domu (24 V → PWM boneIO, 230 V → Shelly Pro Dimmer)
     potrz = {g: lv for g, lv in M["min_scene"].items() if lv is not None and lv < 100}
     bez = []
     for g, lv in sorted(potrz.items()):
         v = E["oswietlenie_grupy"].get(g, {})
         w = str(v.get("wyjscie") or "")
+        mod = w.split(".")[0]
+        typ = str(zaj.get(mod, {}).get("typ", ""))
+        zas24 = str(v.get("zasilanie", "")).startswith("ZAS-") or "24 V" in str(v.get("zasilanie", ""))
         if not w or re.search(r"\.DO\d", w):
-            bez.append(f"{g} ({lv} %, {w or 'nieprzydzielone'})")
-    add("KT-13", "Grupy oświetlenia ogrodu ściemniane w scenach E6 mają sprzęt do ściemniania", "NIE" if bez else "OK",
-        (f"{len(potrz)} z {len(M['min_scene'])} grup ma w scenach poziom < 100 % (e6_osw.SCENES), a w E6 i w PT02 dostają wyjście przekaźnikowe DO albo żadne: "
-         + ", ".join(bez) + ". Moduły RG to boneIO 32 × 10 A (wyjścia przekaźnikowe); kanałów PWM / DIM w RG brak (elektryka_sh.yaml). "
-         "Do decyzji przed PT instalacji: (A) ściemnianie po stronie 230 V — zasilacze 24 V ściemnialne + Shelly Pro Dimmer 2PM w RG, jak w domu; "
-         "(B) sterowniki PWM 24 V przy zasilaczach w słupkach SL2–SL4 i w garażu; (C) sceny tylko wł./wył. — zmiana E6-06")
-        if bez else "wszystkie grupy ściemniane mają sprzęt", "projektant SH + projektant ogrodu → decyzja inwestora" if bez else "—", ids=[b.split()[0] for b in bez])
+            bez.append(f"{g} ({lv} %, {w or 'nieprzydzielone'} — przekaźnik nie ściemnia)")
+        elif zas24 and not re.match(r"RG/PWM\d\.CH\d$", w) or zas24 and "Dimmer LED" not in typ:
+            bez.append(f"{g} ({lv} %, {w}: 24 V wymaga kanału PWM boneIO Dimmer LED, jest „{typ or 'brak modułu'}”)")
+        elif not zas24 and "Shelly" not in typ:
+            bez.append(f"{g} ({lv} %, {w}: 230 V wymaga ściemniacza TE Shelly Pro Dimmer 2PM)")
+    mp = [m_ for m_ in M["moduly_pwm"] if not m_["ok"]]
+    bez += [f"{m_['modul']}: {m_['zajete']} kanałów / prąd stron {_n(max(m_['I']), 1)} A" for m_ in mp]
+    add("KT-13", "Grupy oświetlenia ogrodu ściemniane w scenach E6 mają sprzęt do ściemniania zgodny ze standardem domu (24 V → PWM boneIO, 230 V → Shelly TE)", "NIE" if bez else "OK",
+        ("; ".join(bez)) if bez else (f"{len(potrz)} z {len(M['min_scene'])} grup ściemnianych w scenach (5–60 %) — wszystkie na kanałach PWM: "
+                                      + "; ".join(f"{m_['modul']} {m_['zajete']}/8 kan., strony {_n(m_['I'][0], 1)} / {_n(m_['I'][1], 1)} A ≤ 10 A" for m_ in M["moduly_pwm"])
+                                      + f"; klawisz {M['klawisz']['id']} na {M['klawisz']['wejscia']} (L1 bez LAN i HA)"),
+        "projektant SH + projektant ogrodu" if bez else "—", ids=[b_.split()[0] for b_ in bez])
 
     # --- KT-14 AC-Z: położenie rev2 w obrysie modelu ogrodu
     ac = T["klimatyzacja"]["AC-Z"]
@@ -418,13 +475,142 @@ def kontrole(T, M=None):
     c = Counter(r["Rejestr"] for r in reg)
     add("KT-15", "Odwołania bazy do rejestru zmian E6 istnieją; stan wdrożenia zmian w projektach domu", "NIE" if brak or not reg else "UWAGA",
         (f"brak w rejestrze: {', '.join(brak)}; " if brak else "") + (f"rejestr {len(reg)} poz. (WE {c['WE']}, WS {c['WS']}, WK {c['WK']}), baza odwołuje się do {len(refs)}; "
-         "zmiany NIE są jeszcze wprowadzone do tomów PT02 (elektryka, WOD-KAN, CO) — czekają na akceptację E6 rev. H" if reg else "nie znaleziono E6_rejestr_zmian.csv"),
+         "wdrożone w bazie domu: moduły RG/PWM1–3, zwolnione wyjścia RG/IO1 i RG/IO3 (elektryka_sh.yaml), obwody obliczeń PT02 (KT-04); pozostałe zmiany WE/WS/WK nie są jeszcze w tomach PT02 — czekają na akceptację E6 rev. " + str(M["rev"]) if reg else "nie znaleziono E6_rejestr_zmian.csv"),
         "inwestor (akceptacja E6) → projektanci WE / IS / konstruktor")
+
+    # --- KT-16 standardy ogrodu = standardy domu (decyzja inwestora 2026-12-18)
+    std = _yaml(D_BAZA / "standardy.yaml")
+    kat = _yaml(D_BAZA / "katalog_produktow.yaml").get("produkty", {})
+    G_, O_ = M["G"], M["O"]
+    tech, cad = [], []                                                       # (standard, źródło, wynik w ogrodzie, ok)
+    k11 = next(r for r in R if r["nr"] == "KT-11")
+    tech.append(("wymiary budynku wg projektu konstrukcyjnego", "decyzja inwestora 2026-12-18; budynek.yaml (PW K)", f"KT-11 {k11['wynik']}", k11["wynik"] == "OK"))
+    hdr = (D_BAZA / "budynek.yaml").read_text(encoding="utf-8").splitlines()[0]
+    tech.append(("±0,00 = 154,00 m n.p.m., osie 1/A", "budynek.yaml", f"e6.ZERO = {_n(M['zero'], 2)}", abs(M["zero"] - 154.0) < 1e-6 and "154,0" in hdr))
+    law = B.get("fundamenty", {}).get("lawy", {})
+    osie = []
+    for k_, x_ in G_.src.AXES_X.items():
+        rr = law.get(f"Ł-60 oś {k_}")
+        if rr:
+            r_ = max(rr, key=lambda q: (q[3] - q[1]) / max(q[2] - q[0], 1))
+            osie.append(abs((r_[0] + r_[2]) / 2 - x_))
+    tech.append(("osie konstrukcyjne 1–6", "PW K K-1 (ławy w budynek.yaml)", f"{len(osie)} osi, odchyłka max {max(osie):.0f} mm" if osie else "brak", bool(osie) and max(osie) <= 10))
+    pwm_kat = [k_ for k_, v in kat.items() if "Dimmer LED" in str(v.get("model", "")) and v.get("status") == "wybrany"]
+    typy = {str(r.get("typ")) for mod_, r in zaj.items() if mod_.startswith("RG/PWM")}
+    tech.append(("sterowniki z katalogu domu: LED 24 V → boneIO ESP Dimmer LED gen2, 230 V → Shelly Pro Dimmer 2PM", "katalog_produktow.yaml (SH-BONEIO-PWM, SH-SHELLY-DIM)",
+                 f"RG/PWM1–3: {', '.join(sorted(typy))}; w katalogu: {', '.join(pwm_kat)}", bool(pwm_kat) and typy == {"boneIO Dimmer LED 8CH"}))
+    cct = sorted({l_["cct"] for l_ in O_.PTS}) + sorted(O_.LINE_CCT.values())
+    cri = min(l_["cri"] for l_ in O_.PTS)
+    tech.append(("barwa 2700–3000 K (dekoracyjne do 1800 K), CRI ≥ 90", "skill oświetlenie — standard E4B", f"oprawy {', '.join(map(str, sorted(set(cct))))} K, CRI ≥ {cri}",
+                 all(2700 <= c_ <= 3000 for c_ in {l_["cct"] for l_ in O_.PTS}) and all(1800 <= c_ for c_ in O_.LINE_CCT.values()) and cri >= 90))
+    rho_dom = re.search(r"rho_cu = ([\d.]+)", F_OBL_PT2.read_text(encoding="utf-8")) if F_OBL_PT2.exists() else None
+    du = max(r_["du"] for r_ in M["kable24"].values())
+    tech.append(("spadek napięcia oświetlenia ≤ 3 %, ρ Cu jak w obliczeniach domu", "normy.md; obliczenia_pt2.py", f"kable 24 V: max {_n(du, 2)} %, ρ = {M['rho']}",
+                 du <= M["du_max"] <= 3.0 and rho_dom is not None and abs(float(rho_dom.group(1)) - M["rho"]) < 1e-9))
+    rcd = [o for o in uzyte if o in rev2 and "30 mA" not in rev2[o]["RCD / grupa"]]
+    tech.append(("RCD 30 mA na obwodach gniazd i oświetlenia", "skill instalacje-elektryczne-pl, PN-HD 60364-4-41", f"{len(uzyte)} obwodów terenu" + (f"; bez 30 mA: {', '.join(rcd)}" if rcd else " — wszystkie 30 mA"),
+                 not [o for o in rcd if o not in ("RPral-Q14",)]))
+    zly_kab = [k_ for k_, v in E.get("kable_24V", {}).items() if "K-" in v.get("trasa", "") and not v["przewod"].startswith("YKY")]
+    tech.append(("kable w gruncie YKY w rurach osłonowych", "rev2 (Obwody.csv), E6", "kable 24 V w wykopach: " + ("YKY" if not zly_kab else "nie-YKY: " + ", ".join(zly_kab)), not zly_kab))
+    mod_pg = M["pwm"]["PG1"][0]
+    tech.append(("lokalna autonomia L1: klawisz i wyjście w tej samej rozdzielnicy, bez LAN i HA", "standardy.yaml, skill automatyka-boneio",
+                 f"{M['klawisz']['id']} na {M['klawisz']['wejscia']}, oświetlenie tarasu na {mod_pg}", M["klawisz"]["wejscia"].startswith(mod_pg)))
+    k12 = next(r for r in R if r["nr"] == "KT-12")
+    tech.append(("rezerwy modułów ≥ 30 %", "standardy.yaml (zasady_stale)", f"KT-12 {k12['wynik']}", k12["wynik"] == "OK"))
+    rv = str(_yaml(F_STREFA).get("opracowanie", {}).get("rewizja", "")) if F_STREFA.exists() else ""
+    tech.append(("rewizja karty strefy = model", "teren.yaml", f"teren.yaml rev. {rv or '?'}, model rev. {M['rev']}", rv == M["rev"]))
+    ca = _cad_audyt()
+    sc = _yaml(F_STD_CAD)
+    cad.append(("pismo Arial / Arial Bold", "szablony/standard.yaml (pismo)", ", ".join(sorted(ca["fonty"])), ca["fonty"] <= {"arial.ttf", "arialbd.ttf"}))
+    cad.append(("tabelka: pola INWESTOR … FORMAT, pola podpisów puste", "standard.yaml (tabelka)", "brak pól: " + ", ".join(ca["brak_pol"]) if ca["brak_pol"] else "komplet", not ca["brak_pol"]))
+    cad.append((f"najmniejszy napis ≥ {_n(PIS_MIN)} mm na papierze", "standard.yaml (pismo.min_wys)", f"{ca['male']} z {ca['napisy']} napisów w {ca['n']} arkuszach mniejsze", ca["male"] == 0))
+    cad.append(("warstwy wg standardu (branża–element, PN-EN ISO 13567)", "standard.yaml (warstwy)", "spoza standardu: " + ", ".join(ca["warstwy"]) if ca["warstwy"] else "wszystkie ze standardu", not ca["warstwy"]))
+    zle_t = [t_[0] for t_ in tech if not t_[3]]
+    zle_c = [t_[0] for t_ in cad if not t_[3]]
+    add("KT-16", f"Standardy ogrodu = standardy domu: {len(tech)} technicznych, {len(cad)} rysunkowych (standardy.yaml, katalog, standard.yaml CAD, skille)",
+        "NIE" if zle_t else ("UWAGA" if zle_c else "OK"),
+        "; ".join(f"{t_[0]} — {t_[2]} {'OK' if t_[3] else 'NIEZGODNE'}" for t_ in tech + cad),
+        ("projektant ogrodu" if zle_t else "projektant ogrodu (arkusze E6)") if zle_t or zle_c else "—", ids=zle_t + zle_c)
+    M["standardy"] = tech + cad
     return R
 
 
+def _pwk_linie(strona):
+    """Linie ocieplenia (grubość 0,36 pt) z rzutu PW K w układzie osi 1/A [mm] — przekształcenie jak w narzedzia/kontrola_bim.py (K-1…K-3, ± 5 mm)."""
+    import pymupdf
+    K = 25.4 / 72 * 100
+    out = {True: [], False: []}
+    for x in pymupdf.open(str(F_PWK))[strona - 1].get_drawings():
+        if abs((x.get("width") or 0) - 0.36) > 0.05:
+            continue
+        for i in x["items"]:
+            if i[0] != "l":
+                continue
+            a = ((i[1].x - 220.7) * K, (144.8 - i[1].y) * K)
+            b = ((i[2].x - 220.7) * K, (144.8 - i[2].y) * K)
+            if abs(a[0] - b[0]) < 3:
+                out[True].append((a[0], min(a[1], b[1]), max(a[1], b[1])))
+            elif abs(a[1] - b[1]) < 3:
+                out[False].append((a[1], min(a[0], b[0]), max(a[0], b[0])))
+    return out
+
+
+def _lico_domu(oc=None):
+    """Odcinki lica ocieplenia parteru w modelu domu (bez warstwy wykończeniowej): (c, od, do, pionowy, kierunek na zewnątrz)."""
+    from shapely.ops import unary_union
+    if str(GEN) not in sys.path:
+        sys.path.insert(0, str(GEN))
+    import src as S_
+    sc = S_.sciany_parteru()
+    ot = S_.obrys_domu()[1]                                                  # otwory zewnętrzne — żeby obrys był jednym wielokątem
+    U = unary_union([q for _, _, _, q in sc] + [box(*r) for _, _, r in ot]).buffer(1, join_style=2).buffer(-1, join_style=2)
+    P = max(U.geoms, key=lambda g: g.area) if hasattr(U, "geoms") else U
+    oc_ = unary_union([q.exterior for _, kl, w, q in sc if w == "ociep" and kl == "zewn"])
+    out = []
+    cs = list(P.exterior.coords)
+    for a, b in zip(cs[:-1], cs[1:]):
+        pion_ = abs(a[0] - b[0]) < 0.5
+        if not pion_ and abs(a[1] - b[1]) > 0.5:
+            continue
+        mid = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+        if oc_.distance(Point(mid)) > 1:
+            continue                                                         # odcinek nie leży na licu ocieplenia (otwór, rdzeń)
+        c = a[0] if pion_ else a[1]
+        lo, hi = sorted((a[1], b[1]) if pion_ else (a[0], b[0]))
+        kier = 1 if not P.contains(Point(c + 20, mid[1]) if pion_ else Point(mid[0], c + 20)) else -1
+        out.append((c, lo, hi, pion_, kier))
+    return out
+
+
+def _cad_audyt():
+    """Arkusze DXF ogrodu wobec szablony/standard.yaml: pismo, warstwy, wysokość napisów na papierze (skala z ramki A2), pola tabelki."""
+    import ezdxf
+    std = _yaml(F_STD_CAD)
+    W = set(std.get("warstwy", {}))
+    fonty, war, male, nap, pola = set(), set(), 0, 0, set()
+    pliki = sorted((D_BUILD / "out").glob("E6-*.dxf"))
+    for f in pliki:
+        d = ezdxf.readfile(str(f))
+        fonty |= {st.dxf.font for st in d.styles if st.dxf.name.upper() not in ("STANDARD",)}
+        m = d.modelspace()
+        war |= {e.dxf.layer for e in m} - W
+        dims = max((max(q[0] for q in e.get_points()) - min(q[0] for q in e.get_points()), max(q[1] for q in e.get_points()) - min(q[1] for q in e.get_points()))
+                   for e in m.query("LWPOLYLINE") if e.dxf.layer in ("S-RAMKA-CIENKA", "X-TABELA") and len(e) == 4 or e.dxf.layer in ("S-RAMKA-CIENKA", "X-TABELA") and e.closed)
+        sk = max(dims) / 594
+        for e in m.query("TEXT MTEXT"):
+            h = (e.dxf.height if e.dxftype() == "TEXT" else e.dxf.char_height) / sk
+            nap += 1
+            male += h < PIS_MIN - 0.05
+            if f.stem == "E6-01" and e.dxftype() == "TEXT":
+                pola.add(e.dxf.text.strip().lower())
+    wym = {"INWESTOR": "inwestor", "OBIEKT": "obiekt", "ADRES": "adres", "BRANZA": "branża", "STADIUM": "stadium", "TYTUL": "tytuł rysunku", "NR": "nr rysunku",
+           "REW": "rewizja", "SKALA": "skala", "DATA": "data", "FORMAT": "format"}
+    brak_pol = [k for k, t in wym.items() if not any(x.startswith(t) for x in pola)]
+    return dict(n=len(pliki), fonty=fonty, warstwy=sorted(war), male=male, napisy=nap, brak_pol=brak_pol)
+
+
 def _rejestr():
-    for f in (D_TECH7 / "Zestawienia" / "E6_rejestr_zmian.csv", D_BUILD / "CSV" / "E6_rejestr_zmian.csv"):
+    for f in (D_BUILD / "CSV" / "E6_rejestr_zmian.csv", D_TECH7 / "Zestawienia" / "E6_rejestr_zmian.csv"):
         if f.exists():
             return list(csv.DictReader(open(f, encoding="utf-8-sig"), delimiter=";"))
     return []

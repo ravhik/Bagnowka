@@ -84,13 +84,13 @@ def annotate(msp, sh):
     P = L.Placer(bounds=(*sh.m(PX0, PY0 - 252), *sh.m(PX0 + 316, PY0)), cell=600.0)
     PL.S = S
     PL.dim(msp, P, (14350, 7250), (21300, 7250), 0, h=1.6)
-    PL.dim(msp, P, (13430, -2350), (G.SOL.bounds[0], -2350), 0, h=1.6)
+    PL.dim(msp, P, (G.X_WE, -2350), (G.SOL.bounds[0], -2350), 0, h=1.6)
     PL.dim(msp, P, (G.SOL.bounds[0], -2350), (G.SOL.bounds[2], -2350), 0, h=1.6)
     PL.dim(msp, P, (G.SOL.bounds[2], -2350), (20830, -2350), 0, h=1.6)
-    L.line(msp, (8040, 380), (19900, 380), "W_OGR_FAKT", linetype="CENTER", ltscale=S * .2, true_color=tc((200, 30, 30)))
+    L.line(msp, (G.X_GE, G.Y_GN), (19900, G.Y_GN), "W_OGR_FAKT", linetype="CENTER", ltscale=S * .2, true_color=tc((200, 30, 30)))
     L.line(msp, (G.LAWN_AX, -3000), (G.LAWN_AX, 5400), "W_OGR_FAKT", linetype="CENTER", ltscale=S * .2, true_color=tc((200, 30, 30)))
     PL.dim(msp, P, (12700, 5400), (12700, 7222), 0, h=1.6) if False else None
-    PL.dim(msp, P, (19350, -3330), (19350, 380), 0, h=1.6)
+    PL.dim(msp, P, (19350, G.Y_104), (19350, G.Y_GN), 0, h=1.6)
     W.reg_segments(P, msp)
     lab = lambda lines, xy, **kw: PL.label(msp, P, lines, xy, r=kw.pop("r", 0.6 * S), **kw)
     b = 1.6
@@ -111,7 +111,7 @@ def annotate(msp, sh):
     lab([("garaż", 1.6, "OPIS-W")], (7450, -1200), prefer=[(0, 0)], r=0.1 * S)
     lab([("rabata 3,0 × 3,0 m: śmiałek + krokusy", 1.4, "OPIS-WB")], (18500, 1500), prefer=[(1, 1), (1, 0)])
     lab([("oś trawnika", 1.35, "OPIS-W")], (G.LAWN_AX, 3600), prefer=[(1, 1), (-1, 1)], color=1)
-    lab([("linia elewacji garażu", 1.35, "OPIS-W")], (14600, 380), prefer=[(0, 1), (1, 1)], color=1)
+    lab([("linia elewacji garażu", 1.35, "OPIS-W")], (14600, G.Y_GN), prefer=[(0, 1), (1, 1)], color=1)
     for l in O.PTS:
         if WIN.contains(Point(l["xy"])):
             lab([(l["id"], 1.3, "OPIS-WB")], l["xy"], r=0.35 * S, color=30)
@@ -220,7 +220,8 @@ def sheet_08():
     calendar(msp, sh, 24, 124)
     elevation(msp, sh, 352, 106)
     path = src.OUT / "E6-08.dxf"
-    doc.saveas(str(path))
+    import wlib as _wl
+    _wl.zapisz(doc, path)                # warstwy wg Srodowisko/szablony/standard.yaml
     return path, sh.window
 
 

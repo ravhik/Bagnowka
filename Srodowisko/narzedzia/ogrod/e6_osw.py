@@ -15,9 +15,9 @@ from shapely.geometry import Point, LineString, box
 import e6 as G
 
 LINES = [  # id, odcinki [mm], h [mm], lm/m, W/m, opis, obwód
-    ("LB", [((480, 330), (5980, 330))], 2280, 700, 9.6, "profil LED w nadprożu nad bramą garażową (w podcięciu, niewidoczny z ulicy), świeci w dół na drewno bramy i podjazd", "RG-Q42"),
-    ("LW", [((8100, -4320), (13370, -4320))], 2300, 500, 7.0, "profil LED w podsufitce wnęki wejściowej, 12 cm od ściany: muska drewniane lamele i drzwi", "RG-Q42"),
-    ("PG1", [((-1260, -13900), (8780, -13900)), ((-1260, -17790), (8780, -17790))], 2550, 400, 5.0, "LED w belkach pergoli (płn. i płd.), ściemnialny", "RG-Q07"),
+    ("LB", [((480, G.Y_GN - 50), (5980, G.Y_GN - 50))], 2280, 700, 9.6, "profil LED w nadprożu nad bramą garażową (w podcięciu, niewidoczny z ulicy), świeci w dół na drewno bramy i podjazd", "RG-Q42"),
+    ("LW", [((G.X_GE + 60, G.Y_WN + 120), (G.X_WE - 60, G.Y_WN + 120))], 2300, 500, 7.0, "profil LED w podsufitce wnęki wejściowej, 12 cm od ściany: muska drewniane lamele i drzwi", "RG-Q42"),
+    ("PG1", [((-1260, G.Y_PN - 110), (G.X_SW - 50, G.Y_PN - 110)), ((-1260, G.Y_S + 110), (G.X_SW - 50, G.Y_S + 110))], 2550, 400, 5.0, "LED w belkach pergoli (płn. i płd.), ściemnialny", "RG-Q07"),
     ("GIR", [((-1200, -17600), (2500, -17000), (5700, -17600), (8700, -17000))], 2450, 60, 1.2, "girlanda 2200 K na haczykach w belkach: scena Przyjęcie", "RG-Q07"),
     ("SZK", [((18300, -27950), (21500, -27950))], 2100, 300, 4.0, "LED w kalenicy szklarni: szklarnia świeci jak lampion w tle ogrodu", "SL4"),
 ]
@@ -33,8 +33,8 @@ for i, xy in enumerate(G.OG1_XY, 1):
 add("OG4.4", "OG4", "punkt w płycie chodnika Ø 60, emisja boczna", (-560, -12000), 0, 40, 1, "koniec chodnika, przy rabacie kuchennej i wejściu na taras", "RG-Q42", beam=None)
 for i, xy in enumerate(G.OG6_XY, 1):
     add(f"OG6.{i}", "OG6", "grzybek h 0,50 na skraju rabaty, światło tylko w dół", xy, 500, 250, 4, "rabata zach. między hortensjami: oświetla rośliny, daje orientację na chodniku", "RG-Q42", ip="IP65")
-for id_, xy, why in (("EL1", (13560, -17900), "lamele między wyjściem z salonu i z sypialni"), ("EL3", (5080, -13790), "lamele tarasu głównego między drzwiami kuchni a HS jadalni, nad gniazdem GN-T"),
-                     ("EL4", (18200, -7000), "ściana wsch. między oknami 1.04 i 1.05"), ("EL5", (18200, -10500), "ściana wsch. między oknami 1.05 i 1.06, nad jednostką AC-Z")):
+for id_, xy, why in (("EL1", (13250, G.Y_S2), "lamele między wyjściem z salonu i z sypialni; rev. I: 0,31 m na zach. od osi ściany SW18 (KT-10)"), ("EL3", (5080, G.Y_JS), "lamele tarasu głównego między drzwiami kuchni a HS jadalni, nad gniazdem GN-T"),
+                     ("EL4", (G.X_E2, -7000), "ściana wsch. między oknami 1.04 i 1.05"), ("EL5", (G.X_E2, -10500), "ściana wsch. między oknami 1.05 i 1.06, nad jednostką AC-Z")):
     add(id_, "ELW" if id_ in ("EL4", "EL5") else "EL", "mały kinkiet-tuba, światło tylko w dół", xy, 2150 if id_ != "EL3" else 2000, 300, 5, why, "RG-Q42", ip="IP54")
 for i, (x, az) in enumerate([(2560, 0.0), (5640, 180.0)], 1):
     add(f"PG2.{i}", "PG2", "reflektor nastawny w belce między modułami, 36°", (x, -16500), 2550, 500, 6, "na blat stołu, z boku: nie świeci w oczy siedzącym", "RG-Q07", beam=36.0, az=az, el=-48.0, ip="IP65")
@@ -78,7 +78,7 @@ for i, (xy, (why, c)) in enumerate(zip(G.OG5_XY, [("rabata przed oknem kuchni", 
     add(f"OG5.{i}", "OG5", "grzybek h 0,50 na skraju rabaty, światło tylko w dół", xy, 500, 150, 3, why, c, ip="IP65")
 
 
-def ring(views=(("salon (HS O5)", (11480, -17900)), ("stół pod pergolą", (4100, -15600)))):
+def ring(views=(("salon (HS O5)", (11480, G.Y_S2)), ("stół pod pergolą", (4100, -15600)))):
     """Rozkład świateł roślin widzianych z domu i tarasu: azymuty punktów (drzewa i trawy w ogrodzie, grzybki, szklarnia) i odstępy
     kątowe między sąsiednimi — miara „równo po całym ogrodzie”. Rev. D: z salonu luki do 60° po stronie wsch.-płd. i skupienie przy tarasach."""
     feats = [(l["id"], _T[l["tree"]][1] if l["grp"] == "OG3" else l["xy"]) for l in PTS
@@ -114,7 +114,7 @@ VIEWERS = [  # punkty widza: okna domu, siedzący na tarasie i w jacuzzi, paleni
     ("sąsiad zach. przy gaju", (G.xW(-30000) - 4000, -30000), 1600), ("sąsiad zach. przy gaju, piętro", (G.xW(-30000) - 4000, -30000), 4500),
     ("sąsiad wsch. przy szklarni", (G.xE(-31000) + 5500, -31000), 1600), ("sąsiad wsch. przy winorośli", (G.xE(-21000) + 4000, -21000), 1600), ("sąsiad wsch. przy winorośli, piętro", (G.xE(-21000) + 4000, -21000), 4500), ("przechodzień na ulicy", (13000, G.YN + 2500), 1600),
     ("podest wejściowy", (10675, -3000), 1600), ("dojście przy furtce", (10675, 6500), 1600), ("dojście przy ławce", (10675, -800), 1600), ("siedzący na ławce", (12600, -825), 1150),
-    ("okno pokoju 1.04", (15150, -3330), 1600)]
+    ("okno pokoju 1.04", (15150, G.Y_104), 1600)]
 
 
 def glare():
@@ -217,17 +217,135 @@ def group_power():
             "DRO": br, "DRF": pw["OG3"] - br, "TRA": pw["OG2"] + pw["OG5"], "SZK": pw["SZK"]}
 
 
-def drivers():
-    """Obciążenie zasilaczy 24 V w słupkach i spadek napięcia do najdalszej oprawy (2 × 2,5 mm²)."""
+# ---------------------------------------------------------------- rev. I: sterowanie i zasilanie 24 V wg standardu domu (KT-13, KT-16)
+# Standard domu: LED 24 V ściemniane PWM modułem boneIO ESP Dimmer LED gen2 (katalog SH-BONEIO-PWM) w rozdzielnicy, zasilacz 24 V obok modułu,
+# najwyżej 5 z 8 kanałów zajętych (rezerwa ≥ 30 %); Shelly Pro Dimmer 2PM tylko dla 230 V — w ogrodzie wszystko jest 24 V SELV.
+# Do rev. H: zasilacze w słupkach SL2–SL4 i przekaźniki RG/IO1.DO03–DO06 (przekaźnik nie ściemnia, a sceny mają 5–60 % — KT-13 „NIE”).
+PWM = {  # grupa sterowana: (moduł, kanał, obwód 230 V zasilacza, zasilacz)
+    "LB": ("RG/PWM1", "CH1", "RG-Q42", "ZAS-G1"), "LW": ("RG/PWM1", "CH2", "RG-Q42", "ZAS-G1"), "DOJ": ("RG/PWM1", "CH3", "RG-Q42", "ZAS-G1"),
+    "DRF": ("RG/PWM1", "CH4", "RG-Q42", "ZAS-G1"), "ELW": ("RG/PWM1", "CH5", "RG-Q42", "ZAS-G1"),
+    "PG1": ("RG/PWM2", "CH1", "RG-Q07", "ZAS-G2"), "PG2": ("RG/PWM2", "CH2", "RG-Q07", "ZAS-G2"), "EL": ("RG/PWM2", "CH3", "RG-Q07", "ZAS-G2"),
+    "GIR": ("RG/PWM2", "CH4", "RG-Q07", "ZAS-G2"),
+    "DRO": ("RG/PWM3", "CH1", "RG-Q12", "ZAS-G3"), "TRA": ("RG/PWM3", "CH2", "RG-Q12", "ZAS-G3"), "SZK": ("RG/PWM3", "CH3", "RG-Q12", "ZAS-G3")}
+KANALY_MODULU, KANALY_MAX = 8, 5                 # boneIO ESP Dimmer LED gen2: 8 kanałów; ≤ 5 zajętych = rezerwa ≥ 37,5 % (zasada domu ≥ 30 %)
+PRAD_STRONA = 10.0                               # A — 2 × 10 A 24 V DC na moduł (katalog SH-BONEIO-PWM): kanały 1–4 i 5–8
+KLAWISZ = dict(id="KL-T", xy=(4620, G.Y_JS), h=1100, wejscia="RG/PWM2.IN1–IN4",
+               opis="klawisz 4-polowy na filarze między O7 i O6, na lewo od GN-T: Kolacja, Jacuzzi, Przyjęcie, wyłącz; bez LAN steruje kanałami RG/PWM2 (L1)")
+RHO = 0.0185                                     # Ω·mm²/m — ta sama stała co w obliczeniach domu (obliczenia_pt2.py)
+DU_MAX = 3.0                                     # % — oświetlenie ≤ 3 % (normy.md, PN-HD 60364-5-52 zał. G), liczone od zasilacza 24 V w RG
+PRZEKROJE = (1.5, 2.5, 4.0, 6.0, 10.0)
+RG_XY = (2280, -6520)                            # środek rozdzielnicy RG (budynek.yaml: box 1,78…2,78 × −6,645…−6,395)
+
+
+def _w_domu(p, pion=5.0):
+    """Długość kabla w budynku od RG do przepustu / oprawy: odległość w osiach × 1,2 + piony (założenie: 2 × 2,5 m)."""
+    return (abs(p[0] - RG_XY[0]) + abs(p[1] - RG_XY[1])) / 1000 * 1.2 + pion
+
+
+def _po_trasie(nazwa, do=None):
+    ls = LineString(G.CABLES[nazwa])
+    return (ls.length if do is None else ls.project(Point(do))) / 1000
+
+
+FEED = {  # kabel 24 V z RG: (długość [m], koniec, rodzaj kabla, opis trasy) — punkty odejść do opraw liczone od końca
+    "K24-SL2": (_w_domu(G.CABLES["K-Z"][0], 3.0) + _po_trasie("K-Z", (-2700, -6500)) + _po_trasie("K-P", (4000, -20300)) + _po_trasie("K-SL2"), G.SLUPKI["SL2"]["xy"], "YKY", "RG → przepust K-Z → K-P → K-SL2 → słupek SL2"),
+    "K24-SL3": (_w_domu(G.CABLES["K-SL3"][0], 3.0) + _po_trasie("K-SL3"), G.SLUPKI["SL3"]["xy"], "YKY", "RG → przepust K-Z → K-SL3 (pod chodnikiem) → słupek SL3"),
+    "K24-SL4": (_w_domu(G.CABLES["K-Z"][0], 3.0) + _po_trasie("K-Z", (-2700, -6500)) + _po_trasie("K-P"), G.SLUPKI["SL4"]["xy"], "YKY", "RG → przepust K-Z → K-P → słupek SL4"),
+    "K24-ZACH": (_w_domu(G.CABLES["K-Z"][0], 3.0) + _po_trasie("K-Z", (-2700, -5600)) + _po_trasie("K-OG6"), G.CABLES["K-OG6"][-1], "YKY", "RG → przepust K-Z → K-OG6 → rabata zach. (x −3,90)"),
+    "K24-F": (_w_domu(G.CABLES["K-F"][0]) + _po_trasie("K-F", (11700, -1900)), (11700, -1900), "YKY", "RG → przez dom do przepustu K-F we wnęce → K-F, K-F2, K-F3 (front)"),
+    "K24-PG1": (_w_domu(G.W19), G.W19, "YDY", "RG → przez dom do puszki W19 na filarze → LED w belkach pergoli (osobny kabel: 4,2 A)"),
+    "K24-PG": (_w_domu(G.W19), G.W19, "YDY", "RG → przez dom do puszki W19 na filarze → reflektory stołu, girlanda, kinkiet EL3"),
+    "K24-EL1": (_w_domu((13250, G.Y_S2)), (13250, G.Y_S2), "YDY", "RG → przez dom do kinkietu EL1 (ściana płd. salonu)"),
+    "K24-ELW": (_w_domu((G.X_E2, -8750)), (G.X_E2, -8750), "YDY", "RG → przez dom do ściany wsch. (EL4, EL5)"),
+    "K24-LB": (_w_domu((3230, G.Y_GN - 50), 3.0), (3230, G.Y_GN - 50), "YDY", "RG → garaż → środek profilu LB w nadprożu bramy"),
+    "K24-LW": (_w_domu((10760, G.Y_WN + 120)), (10760, G.Y_WN + 120), "YDY", "RG → przez dom → środek profilu LW w podsufitce wnęki"),
+}
+
+
+def ctrl(l):
+    """Grupa sterowana oprawy (e6_osw.GROUPS): DOJ = OG1 + OG4 + OG6, DRO = brzozy i graby zach., DRF = graby F i świdośliwy, TRA = OG2 + OG5."""
+    g = l["grp"]
+    if g in ("OG1", "OG4", "OG6"):
+        return "DOJ"
+    if g == "OG3":
+        return "DRO" if l["tree"][0] in "BG" else "DRF"
+    if g in ("OG2", "OG5"):
+        return "TRA"
+    return g
+
+
+def feeder(l):
+    if l["circ"] in ("SL2", "SL3", "SL4"):
+        return "K24-" + l["circ"]
+    return {"OG1": "K24-F", "OG6": "K24-ZACH", "OG4": "K24-SL3", "ELW": "K24-ELW", "PG2": "K24-PG"}.get(l["grp"]) or \
+        {"EL1": "K24-EL1", "EL3": "K24-PG"}.get(l["id"]) or ("K24-F" if l["grp"] == "OG3" else None)
+
+
+LINE_FEED = {"LB": "K24-LB", "LW": "K24-LW", "PG1": "K24-PG1", "GIR": "K24-PG", "SZK": "K24-SL4"}
+for _l in PTS:
+    _g = ctrl(_l)
+    _l["ster"] = f"{PWM[_g][0]}.{PWM[_g][1]}"
+    _l["kabel"] = feeder(_l)
+    _l["obw230"] = PWM[_g][2]
+    _l["cct"], _l["cri"] = (2700, 90)            # standard domu: strefa dzienna 2700–3000 K, CRI ≥ 90 (skill oświetlenie, E4B)
+LINE_CCT = {"GIR": 2200}                          # girlanda dekoracyjna 2200 K (scena Przyjęcie) — jak dim-to-warm w domu (do 1800 K)
+
+
+def odbiorniki():
+    """[(id, grupa sterowana, kabel 24 V, W, punkt najdalszy od końca kabla)] — oprawy punktowe i linie LED."""
+    out = [(l["id"], ctrl(l), l["kabel"], l["W"], l["xy"]) for l in PTS]
+    for lid, segs, h, lmm, wm, d, c in LINES:              # linia LED: każdy odcinek zasilony w punkcie najbliższym końca kabla
+        end = FEED[LINE_FEED[lid]][1]
+        for sg in segs:
+            ls = LineString(sg)
+            q = ls.interpolate(ls.project(Point(end)))
+            out.append((lid, lid, LINE_FEED[lid], round(ls.length / 1000 * wm, 1), (q.x, q.y)))
+    return out
+
+
+def zasilanie_24v():
+    """Kable 24 V z RG: prąd, długość, dobrany przekrój i spadek napięcia do najdalszej oprawy (zasilacz → oprawa, ≤ DU_MAX).
+    Ostrożnie: przewód wspólny + i przewód kanału liczone na pełny prąd kabla; odejście do oprawy 2 × 2,5 mm², długość = odległość × 1,25."""
+    rows = []
+    od = odbiorniki()
+    for k, (L_, end, typ, opis) in FEED.items():
+        ls = [o for o in od if o[2] == k]
+        if not ls:
+            continue
+        I = sum(o[3] for o in ls) / 24
+        gr = sorted({o[1] for o in ls}, key=list(PWM).index)
+
+        def du(S):
+            return max((2 * L_ * I * RHO / S + 2 * math.dist(o[4], end) / 1000 * 1.25 * (o[3] / 24) * RHO / 2.5) / 24 * 100 for o in ls)
+        S = next((q for q in PRZEKROJE if du(q) <= DU_MAX), PRZEKROJE[-1])
+        n = len(gr) + 1
+        zyl = next(z for z in (3, 4, 5, 7, 12) if z >= n + (1 if typ == "YKY" else 0))
+        rows.append(dict(kabel=k, opis=opis, grupy=gr, kanaly=[f"{PWM[g][0]}.{PWM[g][1]}" for g in gr], W=round(sum(o[3] for o in ls), 1), I=I, L=L_,
+                         S=S, przewod=f"{typ} {zyl}×{str(S).replace('.0', '').replace('.', ',')}", du=du(S), ok=du(S) <= DU_MAX, n=len(ls)))
+    return rows
+
+
+def zasilacze():
+    """Zasilacze 24 V DC w RG: obciążenie ≤ 80 % mocy znamionowej (zapas 25 %); typoszereg DIN 60/100/120/240/320/480 W — model do wyboru."""
+    gp = group_power()
     out = []
-    for sl in ("SL2", "SL3", "SL4"):
-        o = G.SLUPKI[sl]["xy"]
-        ls = [l for l in PTS if l["circ"] == sl]
-        W = sum(l["W"] for l in ls) + (power()["SZK"] if sl == "SL4" else 0)
-        far = max(ls, key=lambda l: math.dist(l["xy"], o))
-        L_ = math.dist(far["xy"], o) / 1000 * 1.25
-        du = 2 * L_ * (W / 24) * 0.0178 / 2.5
-        out.append((sl, len(ls), W, L_, du, du / 24 * 100))
+    for z in sorted({v[3] for v in PWM.values()}):
+        gr = [g for g, v in PWM.items() if v[3] == z]
+        W_ = sum(gp[g] for g in gr)
+        Pn = next(p for p in (60, 100, 120, 240, 320, 480) if p * 0.8 >= W_)
+        out.append(dict(zasilacz=z, modul=PWM[gr[0]][0], obwod=PWM[gr[0]][2], grupy=gr, W=round(W_, 1), Pn=Pn, obc=W_ / Pn * 100))
+    return out
+
+
+def moduly_pwm():
+    """Moduły PWM: zajęte kanały (≤ 5 z 8), prąd stron 1–4 i 5–8 (≤ 10 A)."""
+    gp = group_power()
+    out = []
+    for m in sorted({v[0] for v in PWM.values()}):
+        ch = {g: v[1] for g, v in PWM.items() if v[0] == m}
+        strony = [sum(gp[g] / 24 for g, c in ch.items() if (int(c[2:]) <= 4) == (s == 0)) for s in (0, 1)]
+        out.append(dict(modul=m, kanaly=ch, zajete=len(ch), rez=(KANALY_MODULU - len(ch)) / KANALY_MODULU * 100, I=strony,
+                        ok=len(ch) <= KANALY_MAX and max(strony) <= PRAD_STRONA))
     return out
 
 
@@ -242,8 +360,12 @@ if __name__ == "__main__":
         print(r)
     for r in calc():
         print(r)
-    for r in drivers():
+    for r in zasilanie_24v():
+        print("kabel 24 V", r["kabel"], r["przewod"], f"{r['L']:.1f} m", f"{r['I']:.2f} A", f"ΔU {r['du']:.2f} %", r["kanaly"])
+    for r in zasilacze():
         print("zasilacz", r)
+    for r in moduly_pwm():
+        print("moduł", r)
     gp = group_power()
     for n, w, d in SCENES:
         print(n, round(sum(gp[k] * v / 100 for k, v in d.items()), 1), "W")
