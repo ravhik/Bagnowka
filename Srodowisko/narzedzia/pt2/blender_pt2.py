@@ -34,7 +34,7 @@ MODEL = json.loads((O / 'Model_PT02.json').read_text('utf8'))
 BASE_MESHES = json.loads((O / '_robocze/baza_pt02.json').read_text('utf8'))
 PALETA = {
     'tynk': 'ECE5DC', 'tynk_sufit': 'F4F1EC', 'biel': 'F3EFE9', 'kaszmir': 'BEB1A0',
-    'greige': 'B4A899', 'len': 'EAE4DB', 'dab': 'A88E72', 'dab_ciemny': '6E5540',
+    'greige': 'B4A899', 'len': 'EAE4DB', 'dab': '9E876F', 'dab_ciemny': '6A5440',
     'kamien': 'EEE8DD', 'trawertyn': 'D6C6B0', 'gres': 'DAD0C2', 'gres_tech': 'C8C5BF',
     'plytka_laz': 'E2D9CB', 'plytka_ryf': 'F3F0EA', 'parkiet': 'B89167', 'panel': 'B2916E',
     'cokol': '746A5E', 'tkanina': 'C4B8A8', 'tkanina_jasna': 'E7E1D6', 'boucle': 'C8BFB3',
@@ -208,25 +208,37 @@ def get_mat(k):
         base_out = ns.outputs['Fac']
 
         if k in ('dab', 'dab_ciemny', 'parkiet', 'panel'):
-            # Realistyczne, wyraźne podłużne usłojenie dębu europejskiego (pionowe wzdłuż Z na frontach i panelach!)
+            # Naturalny, szlachetny fornir dębowy (organiczne rozciągnięte usłojenie Noise+Wave BEZ sztucznych prążków!)
             mp = nodes.new('ShaderNodeMapping')
-            mp.inputs['Scale'].default_value = (0.35, 3.6, 3.6) if k in ('parkiet', 'panel') else (5.2, 5.2, 0.35)
+            mp.inputs['Scale'].default_value = (0.32, 3.2, 3.2) if k in ('parkiet', 'panel') else (3.0, 3.0, 0.22)
             links.new(vec, mp.inputs[0])
+            ns_w = nodes.new('ShaderNodeTexNoise')
+            ns_w.inputs['Scale'].default_value = 3.8
+            ns_w.inputs['Detail'].default_value = 8.0
+            ns_w.inputs['Roughness'].default_value = 0.62
+            ns_w.inputs['Distortion'].default_value = 0.85
+            links.new(mp.outputs[0], ns_w.inputs[0])
             wv = nodes.new('ShaderNodeTexWave')
             wv.wave_type = 'BANDS'
             wv.bands_direction = 'Y' if k in ('parkiet', 'panel') else 'X'
             wv.wave_profile = 'SIN'
-            wv.inputs['Scale'].default_value = 2.6
-            wv.inputs['Distortion'].default_value = 4.2
-            wv.inputs['Detail'].default_value = 4.5
-            wv.inputs['Detail Scale'].default_value = 2.2
+            wv.inputs['Scale'].default_value = 0.65
+            wv.inputs['Distortion'].default_value = 7.5
+            wv.inputs['Detail'].default_value = 5.0
+            wv.inputs['Detail Scale'].default_value = 1.8
             links.new(mp.outputs[0], wv.inputs[0])
-            col_dark = tuple(c * 0.68 for c in col[:3]) + (1.0,)
+            # Mieszamy 70% organicznego szumu włókien + 30% miękkiej fali słojów (koniec z efektem kartonu falistego!)
+            m_pat = nodes.new('ShaderNodeMix')
+            m_pat.data_type = 'FLOAT'
+            m_pat.inputs['Factor'].default_value = 0.30
+            links.new(ns_w.outputs['Fac'], m_pat.inputs['A'])
+            links.new(wv.outputs['Fac'], m_pat.inputs['B'])
+            col_dark = tuple(c * 0.72 for c in col[:3]) + (1.0,)
             mw = nodes.new('ShaderNodeMix')
             mw.data_type = 'RGBA'
             mw.inputs[6].default_value = col_dark
             mw.inputs[7].default_value = col
-            links.new(wv.outputs['Fac'], mw.inputs['Factor'])
+            links.new(m_pat.outputs['Result'], mw.inputs['Factor'])
             base_out = mw.outputs[2]
 
         mixc = nodes.new('ShaderNodeMix')
@@ -639,23 +651,24 @@ def build_room_furniture():
             return add_cyl(col_ov or cn, f'{k}_{name}', cx, cy, cz, r_mm / 1000, (lz1 - lz0) / 1000, mat, segs=32, bevel=0.002)
 
         if t == 'okladzina_w3':
-            # ZATWIERDZONY WARIANT A (pionowe lustra o różnej szerokości, bliżej siebie — 1:1 wg inspiracji z 09.11.2026):
-            # - Panel 1 przy Dz1: 0..840 (84 cm)
-            # - Wąskie lustro 1 (za konsolą): 840..1200 (36 cm)
-            # - Wąski filar dębowy (zbliża oba lustra!): 1200..1580 (38 cm)
-            # - Szerokie główne lustro 2 (pełna sylwetka): 1580..2780 (120 cm)
-            # - Panel 3 przy ściance loftowej: 2780..3389 (61 cm)
-            panels = [(0, 840), (1200, 1580), (2780, w)]
+            # ZATWIERDZONY WARIANT A (1:1 wg inspiracji zdj. 3 z 09.11.2026: wyraźna asymetria luster i bardzo blisko siebie!):
+            # - Panel 1 przy Dz1: 0..760 (76 cm)
+            # - Wąskie lustro 1 (za konsolą): 760..1120 (36 cm)
+            # - Wąski filar dębowy (zbliża oba lustra do siebie!): 1120..1480 (36 cm)
+            # - Szerokie główne lustro 2 (prawie 4× szersze — pełna sylwetka!): 1480..2880 (140 cm)
+            # - Panel 3 przy ściance loftowej: 2880..3389 (51 cm)
+            panels = [(0, 760), (1120, 1480), (2880, w)]
             for j, (x0p, x1p) in enumerate(panels):
-                lbox(f'panD_{j}', x0p + 2, x1p - 2, 0, d, 0, 2096, 'dab', bevel=0.0018, col_ov='WariantA_Lustro')
-                lbox(f'panG_{j}', x0p + 2, x1p - 2, 0, d, 2104, h, 'dab', bevel=0.0018, col_ov='WariantA_Lustro')
-                lbox(f'fuga_{j}', x0p + 2, x1p - 2, 8, d, 2096, 2104, 'antracyt', bevel=0.0, col_ov='WariantA_Lustro')
-            mirrors = [(840, 1200), (1580, 2780)]  # (36 cm wąskie za konsolą, 120 cm główne pełnopostaciowe — wyraźna asymetria i bliżej siebie!)
+                lbox(f'panD_{j}', x0p + 2, x1p - 2, 0, d, 0, 2098, 'dab', bevel=0.0015, col_ov='WariantA_Lustro')
+                lbox(f'panG_{j}', x0p + 2, x1p - 2, 0, d, 2102, h, 'dab', bevel=0.0015, col_ov='WariantA_Lustro')
+                # Cieniutka elegancka fuga pozioma 3 mm w linii +2100 mm
+                lbox(f'fuga_{j}', x0p + 2, x1p - 2, 12, d, 2098, 2102, 'antracyt', bevel=0.0, col_ov='WariantA_Lustro')
+            mirrors = [(760, 1120), (1480, 2880)]  # (36 cm wąskie za konsolą, 140 cm szerokie główne — 3,9× szersze i rozdzielone tylko 36 cm!)
             for j, (m0, m1) in enumerate(mirrors):
-                lbox(f'lust_{j}', m0 + 6, m1 - 6, 20, d, 0, h - 6, 'lustro', bevel=0.0005, col_ov='WariantA_Lustro')
-                lbox(f'ledL_{j}', m0 + 1, m0 + 8, 12, 22, 8, h - 8, 'swiatlo', bevel=0.0, col_ov='WariantA_Lustro')
-                lbox(f'ledP_{j}', m1 - 8, m1 - 1, 12, 22, 8, h - 8, 'swiatlo', bevel=0.0, col_ov='WariantA_Lustro')
-                lbox(f'ledG_{j}', m0 + 8, m1 - 8, 12, 22, h - 10, h - 2, 'swiatlo', bevel=0.0, col_ov='WariantA_Lustro')
+                lbox(f'lust_{j}', m0 + 5, m1 - 5, 22, d, 0, h - 5, 'lustro', bevel=0.0005, col_ov='WariantA_Lustro')
+                lbox(f'ledL_{j}', m0 + 1, m0 + 7, 14, 24, 6, h - 6, 'swiatlo', bevel=0.0, col_ov='WariantA_Lustro')
+                lbox(f'ledP_{j}', m1 - 7, m1 - 1, 14, 24, 6, h - 6, 'swiatlo', bevel=0.0, col_ov='WariantA_Lustro')
+                lbox(f'ledG_{j}', m0 + 7, m1 - 7, 14, 24, h - 8, h - 2, 'swiatlo', bevel=0.0, col_ov='WariantA_Lustro')
 
             # WARIANT B (OPCJA DO PORÓWNANIA — 1:1 wg inspiracji nr 2 z 09.11.2026: półokrągłe lustro z LED + ryfle + 3 lampy + konsola taupe!)
             # Pas ciemnych dębowych lameli/ryfli przy drzwiach (lx = 460..1120)
@@ -1484,7 +1497,7 @@ for k, a in MODEL['punkty'].items():
             add_box('Osprzet', f'AC_{k}', xm, ym, zm, 0.798, 0.219, 0.299, 'biel', rot_z=rz, bevel=0.018)
             continue
         # Elementy ukryte (kontaktrony w oknach, czujniki podłogowe, mata za lustrem, moduły w rozdzielnicach, gniazda/manipulator w szafach)
-        if k.startswith(('KT', 'TP', 'CO', 'LS', 'PS24', 'ZRZUT', 'UP-', 'C430', 'GW', 'SW-', 'RG', 'R-', 'CAM', 'W1', 'W7', 'PV', 'WB')) or k in ('GN9', 'GN89', 'GN3', 'GN4', 'GN5', 'MAN01', 'GN86', 'KN-P1', 'PIR01'):
+        if k.startswith(('KT', 'TP', 'CO', 'LS', 'PS24', 'ZRZUT', 'UP-', 'C430', 'GW', 'SW-', 'RG', 'R-', 'CAM', 'W1', 'W7', 'PV', 'WB')) or k in ('GN9', 'GN89', 'GN3', 'GN4', 'GN5', 'MAN01', 'GN86', 'KN-P1', 'PIR01', 'GN1'):
             continue
         if k.startswith('ZA'):
             # Dyskretny czujnik zalania na posadzce (biały krążek Ø36×10 mm pod pralką/umywalką!)
@@ -1510,8 +1523,8 @@ for k, a in MODEL['wentylacja'].items():
 
 # Dedykowane fizyczne światła liniowe LED (TYLKO zatwierdzone strefy LED: lustra, karnisze, panel TV, wnęka kabiny, kominek, szafy 1.06/1.12!)
 accent_lights = [
-    ('LED_K2',   (11.42, -7.10, 1.40), (10.20, -7.10, 1.40), 1.15, 2.65, 22, (1.0, 0.80, 0.54)),
-    ('LED_K2b',  (11.42, -5.93, 1.40), (10.20, -5.93, 1.40), 0.34, 2.65, 14, (1.0, 0.80, 0.54)),
+    ('LED_K2',   (11.42, -7.10, 1.40), (10.20, -7.10, 1.40), 1.35, 2.65, 24, (1.0, 0.80, 0.54)),
+    ('LED_K2b',  (11.42, -5.86, 1.40), (10.20, -5.86, 1.40), 0.34, 2.65, 14, (1.0, 0.80, 0.54)),
     ('LED_W3_S', (9.08,  -7.25, 2.04), (9.08,  -7.25, 0.40), 0.14, 0.88, 14, (1.0, 0.78, 0.52)),
     ('LED_L2',   (16.62, -7.82, 1.50), (16.62, -9.20, 1.35), 1.65, 0.65, 24, (1.0, 0.84, 0.66)),
     ('LED_L3',   (16.62, -7.85, 0.34), (16.62, -7.85, 0.00), 1.60, 0.08, 8,  (1.0, 0.76, 0.48)),
@@ -1570,9 +1583,10 @@ CAMS = {
     '02b_Sypialnia_TV_Wieczor':   ((16.55, -16.60, 1.46),(13.85, -15.10, 1.15), 22.0, 'night'),
     '03b_Lazienka_105_Kabina':    ((16.12, -8.40, 1.46), (17.20, -10.45, 1.15), 20.0, ''),
     '05b_Pralnia_103_Otwarta_RPral': ((12.95, -6.45, 1.35), (12.15, -8.18, 1.18), 21.0, 'open_tech'),
-    '06_Wiatrolap_101':           ((9.98, -5.02, 1.38),  (11.36, -7.20, 1.12), 18.0, ''),
+    '06_Wiatrolap_101':           ((9.95, -4.98, 1.36),  (11.45, -6.85, 1.18), 17.5, ''),
     '06b_Wiatrolap_Zabudowa_W3':  ((11.24, -5.18, 1.42), (9.22, -7.28, 1.30),  19.0, ''),
     '06c_Wiatrolap_WariantB_Polokragle': ((10.02, -5.12, 1.44), (11.38, -7.55, 1.32), 18.5, 'var_b'),
+    '06d_Wiatrolap_Sciana_Lustra_Front': ((7.75, -6.62, 1.38), (11.50, -6.62, 1.36), 24.0, 'front_mirror'),
     '07_Sluza_112_Otwarta':       ((7.42, -6.58, 1.42),  (8.85, -7.52, 1.15),  19.0, 'open_wardrobe'),
     '08_Gabinet_104_Praca':       ((14.42, -6.92, 1.48), (16.45, -4.45, 1.08), 22.0, ''),
     '08b_Gabinet_104_Tlo_Sofa':   ((16.85, -4.65, 1.46), (14.55, -6.85, 1.12), 22.0, ''),
@@ -1591,7 +1605,7 @@ for k, (pos, aim, val_lens, flags) in CAMS.items():
     cd = b.data.cameras.new(k)
     co = b.data.objects.new(k, cd)
     co.location = pos
-    cd.clip_start = 0.04
+    cd.clip_start = 2.22 if flags == 'front_mirror' else 0.04
     if flags == 'ortho':
         cd.type = 'ORTHO'
         cd.ortho_scale = val_lens

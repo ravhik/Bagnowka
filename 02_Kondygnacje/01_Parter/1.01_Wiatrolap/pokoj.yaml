@@ -2,7 +2,7 @@ pomieszczenie: '1.01'
 nazwa: Wiatrołap
 kondygnacja: Parter
 powierzchnia_m2: 6.45
-status: W_TRAKCIE_AKCEPTACJI (Wersja 3 v3 — Wariant A pionowe lustra, konsola dąb, pufa pod konsolą, zaoblona szafa, ścianka loft)
+status: 'W_TRAKCIE_AKCEPTACJI (Wersja 3 v4 — ściana luster 1:1 ze zdj. 3: 36 cm + filar 36 cm + 140 cm, dębowa konsola równo do filaru, pufa pod konsolą, gładki fornir dębowy)'
 posadzka:
   kod: P1
   mat: gres
@@ -25,31 +25,31 @@ meble:
   - 3389
   - 2800
   - W
-  - 'Ściana od pralni SW09 (339×280 cm) wg inspiracji 09.11.2026 zdj. 3: naturalny dąb (frez +2100 zgrany ze szprosem loft) + 2 asymetryczne lustra 0–280 cm bliżej siebie (36 cm za konsolą + filar dębowy 38 cm + 120 cm główne pełnopostaciowe) z ukrytym LED K2'
+  - 'Ściana od pralni SW09 (339×280 cm) 1:1 wg inspiracji 09.11.2026 zdj. 3: gładki fornir dąb naturalny (cienka fuga +2100) + 2 asymetryczne lustra 0–280 cm bardzo blisko siebie (36 cm za konsolą + wąski filar dębowy 36 cm + 140 cm główne pełnopostaciowe) z ukrytym LED K2'
   - II
   - na wymiar
   E01:
   - '1.01'
   - konsola_w3
   - 11245
-  - -6580
+  - -6395
   - 250
-  - 1050
+  - 980
   - 910
   - W
-  - 'Lewitująca drewnopodobna (dąb naturalny) konsola-szufladka na klucze 105×25×15 cm (h +760…+910) przecinająca wąskie lustro 36 cm (insp. 09.11.2026)'
+  - 'Lewitująca drewnopodobna (dąb naturalny) konsola-szufladka na klucze 98×25×15 cm (h +760…+910) przecinająca wąskie lustro 36 cm i kończąca się równo z krawędzią środkowego filaru dębowego (1:1 ze zdj. 3)'
   - II
   - na wymiar
   E04:
   - '1.01'
   - pufa
-  - 10990
-  - -6285
-  - 460
-  - 460
+  - 11020
+  - -6075
+  - 440
+  - 440
   - 380
   - W
-  - 'Niska, miękka okrągła pufa tapicerowana bouclé greige Ø46×38 cm ustawiona bezpośrednio pod lewitującą konsolą E01 (wolna pełna przestrzeń przed dużym lustrem 120 cm!)'
+  - 'Niska, miękka okrągła pufa tapicerowana bouclé greige Ø44×38 cm ustawiona centralnie bezpośrednio pod lewitującą konsolą E01 (w osi wąskiego lustra, pełna wolna przestrzeń przed dużym lustrem 140 cm)'
   - II
   - MEB-PUFA-WIAT
   E06:
