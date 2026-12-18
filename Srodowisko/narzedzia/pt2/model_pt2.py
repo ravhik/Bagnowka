@@ -100,7 +100,7 @@ def load_parter_points():
     pts = {}
     for k, a in pt1_m['punkty'].items():
         row = list(a)
-        if k == 'CZ4':
+        if k == 'CZ4' and row[3] < -8350:
             row[3] = -7850  # PT02 ZP-06: poza podciągiem Poz-0.5 (+2600), czysty sufit +2800
         # Zbalansowanie adresów sterowania PT02 (ZP-08)
         if k == 'Ku6' and len(row) > 8:

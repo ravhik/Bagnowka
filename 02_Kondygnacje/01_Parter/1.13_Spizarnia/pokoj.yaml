@@ -2,17 +2,63 @@ pomieszczenie: '1.13'
 nazwa: Spiżarnia
 kondygnacja: Parter
 powierzchnia_m2: 5.02
-status: 'ZATWIERDZONE_BRAMKA_1_I_2 (opracowanie P4 F — wymaga formalnej zgody IS/WK na Z-1/Z-3 S1/D4)'
+status: 'PROJEKT_V2_DO_AKCEPTACJI (układ równoległy bez martwych narożników + drzwi pivotowe KB-2 + mikrofalówka w regale + wolne okno O11)'
 posadzka:
   kod: P1
   mat: gres
-  modul:
-  - 1200
-  - 600
+  modul: [1200, 600]
   fuga: 2
   kierunek: ciągły z 1.11
-  start:
-  - 3735
-  - -8825
-  opis: Gres rektyfikowany 120×60 mat R10 (P4 F)
+  start: [3735, -8825]
+  opis: Gres rektyfikowany 120×60 mat R10 (bez pętli CO — pomieszczenie chłodne)
+drzwi_pivot:
+  id: KB-2
+  szer_skrzydla_mm: 1159
+  x_zakres_mm: [4721, 5880]
+  os_pivot_mm: [5620, -9570]
+  ramie_wew_mm: 899
+  ramie_zew_mm: 260
+  swiatlo_przejscia_mm: 857
+  podzial_frontu_od_kuchni: '2 równe moduły optyczne 580 + 579 mm (frez 3 mm), linia blatu +910, nadstawka +2200 — spójne ze słupkiem piekarnika 600 mm i lodówką 960 mm (2×480)'
+  okucie: 'Ukryty zawias pivotowy górny+dolny (np. FritsJurgens System One / Argenta Pivotica Pro) z blokadą otwarcia 90°'
 meble: {}
+zabudowa_v2:
+  uklad: 'Dwurzędowy równoległy (Zachód PW gł. 45 cm + Wschód PE gł. 60 cm) z przejściem 152 cm — ZERO martwych narożników, okno O11 w 100% wolne'
+  sciana_zachodnia_PW:
+    wymiary_mm: '1800 × 450 × 2650 (3 równe moduły 600+600+600 mm)'
+    moduly:
+      - id: PW-1
+        strefa: 'Wejściowy (płd., 60 cm)'
+        dol: '2 głębokie szuflady pełny wysuw (wys. 35 cm) — ciężkie zapasy: zgrzewki wody, mleko, napoje, karma psa w pojemniku'
+        srodek: '3 półki szybki dostęp (h 85–175 cm) — makarony, kasze, ryż, mąka, cukier, płatki, pieczywo, przyprawy zapasowe'
+        gora: '2 półki górne (h 175–265 cm) — ręczniki papierowe, folie, worki'
+      - id: PW-2
+        strefa: 'Centralny — mikrofalówka i przetwory (60 cm)'
+        dol: '3 szuflady (40 cm pionowe butelki/oleje/ocet; 30 cm puszki/konserwy; 22 cm akcesoria pieczenia, waga, torebki)'
+        srodek: 'OTWARTA WNĘKA NA MIKROFALÓWKĘ (564×390×445 mm, h +1020..+1410, gniazdo GN29 z tyłu, LED Sp2b)'
+        gora: '3 półki (h 142–265 cm) — słoiki, przetwory, dżemy, herbaty, zapas kawy'
+      - id: PW-3
+        strefa: 'Północny przy oknie O11 — warzywa i sezonowe (60 cm)'
+        dol: '3 wysuwane ażurowe skrzynki wentylowane — ziemniaki, cebula, warzywa korzeniowe, owoce (pełny dostęp bez narożnika!)'
+        srodek: '2 półki (h 102–175 cm) — duże garnki okazjonalne, brytfanny, słoiki wielkogabarytowe'
+        gora: '2 półki górne (h 175–265 cm) — słoiki do wekowania, lodówka turystyczna, termosy'
+  sciana_wschodnia_PE:
+    wymiary_mm: '1800 × 600 × 2650 (3 równe moduły 600+600+600 mm, blat konglomerat B1 na h +910, półki +1560/+1900/+2240 z LED Sp2a)'
+    moduly:
+      - id: PE-1
+        strefa: 'Wejściowy (płd., 60 cm)'
+        pod_blatem: 'Chłodziarka/zamrażarka podblatowa 55×58×85 cm (kratka wentylacyjna w blacie, zasilanie GN27 w PE-2)'
+        blat: 'Stacja robota planetarnego + wolny pas roboczy (gniazdo GN83 na ścianie)'
+      - id: PE-2
+        strefa: 'Centralny (60 cm)'
+        pod_blatem: '3 szuflady pełny wysuw — końcówki robota/łopatki, kosze i blachy AirFryera/miski, torby zakupowe/pojemniki'
+        blat: 'Opiekacz + blender / wolny blat odkładczy przy mikrofalówce po drugiej stronie (gniazdo GN83)'
+      - id: PE-3
+        strefa: 'Północny pod wywiewem W-1.13 (60 cm)'
+        pod_blatem: 'Wysuwany moduł segregacji dodatkowej (2 duże kosze na szkło i papier/karton)'
+        blat: 'AirFryer — dokładnie pod wywiewem W-1.13 (50 m³/h, Z-6) na dedykowanym obwodzie RA-Q26 (gniazdo GN28)'
+  sciana_polnocna_O11:
+    zasada: 'NAPRZECIWKO OKNA O11 NIC NIE STOI — 100% wolne dojście do okna podawczego z garażu'
+    parapet_przeladunkowy: 'Wzmocniony parapet/półka z konglomeratu B1 na h +910 (szer. 960 × gł. 350 mm, zlicowany z blatem PE) na odstawianie toreb i zgrzewek z garażu'
+    pod_parapetem: 'Wolna podłoga — płaski schowek na składany 2-stopniowy stołek-drabinkę (sięganie na górne półki +224 cm) i miejsce na rozpakowanie skrzynek'
+    pas_zachodni_obok_okna: '495 mm wolnej ściany między PW-3 a oknem O11 — szyna ścienna z hakami na torby zakupowe i fartuch'
