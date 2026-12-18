@@ -127,6 +127,18 @@ def _draw_furniture(r, sc, mode_f='A', region=None, vp=None, label_ids=True, all
         if t == 'dywan':
             r.wielokat(p, N)
             continue
+        if t == 'szafka_buty':
+            # Zaoblony narożnik R=240 mm od strony wiatrołapu (NE: x1=9900, y1=-6350 -> łuk wokół 9660, -6590!)
+            from shapely.geometry import Polygon
+            x0b, y0b, x1b, y1b = x, y, x + w0, y + d0
+            rc = 240.0
+            cx_a, cy_a = x1b - rc, y1b - rc
+            arc_pts = [(x0b, y0b), (x1b, y0b)]
+            for ia in range(17):
+                ang = math.pi * 0.5 * (ia / 16.0)
+                arc_pts.append((cx_a + rc * math.cos(ang), cy_a + rc * math.sin(ang)))
+            arc_pts.append((x0b, y1b))
+            p = Polygon(arc_pts)
         r.wypelnij(p, col)
         r.wielokat(p, Z if (is_cab or is_tech) else W)
         if label_ids and t not in ('okladzina', 'lustro_para', 'wieszaki', 'roslina', 'obudowa_ks'):
@@ -500,8 +512,8 @@ def build_all_18_sheets():
     # 10–15. PT02-W01..W06 (1:25) — CZYSTE, ZWYMIAROWANE KARTY STREF BEZ ŚMIECI SĄSIEDNICH POMIESZCZEŃ!
     zones = [
         ('W01', '1.01 Wiatrołap + 1.12 Garderoba (RZUT_WERSJA 3 + ścianka loftowa)', 25, (9100, -6650), box(6350, -8520, 11720, -4720), ['1.01', '1.12'],
-         ([6575, 7160, 8240, 8855, 9340, 9900, 11525], -4580), ([-8304, -7724, -6780, -6350, -4915], 6220),
-         'RZUT_WERSJA 3 + 09.11.2026: ściana SW09 (okładzina dąb + 2 lustra 0–280 cm z LED K2 [lub opcja B: półokrągłe], lewitująca konsola 105×25, pufa Ø54). Ścianka E06: przeszklona loftowa do sufitu 280 cm z drzwiami 95×276 (otw. do 1.02). Garderoba 1.12: blok E12a (szafa 51 + 4 wieszaki 101), buty E12b (2×52), siedzisko E12c, szafy E10a/b+E11, drzwi przesuwne E13.'),
+         ([6575, 7160, 8240, 8855, 9340, 9900, 11525], -4580), ([-8304, -7724, -6590, -6350, -4915], 6220),
+         'ZATWIERDZANY UKŁAD W3 v3: ściana SW09 — dąb + 2 asymetryczne lustra 0–280 cm bliżej siebie (36 cm + filar 38 cm + 120 cm) z LED K2, dębowa konsola 105×25, pufa Ø46 pod konsolą. Ścianka E06: loftowa do sufitu 280 cm z drzwiami 95×276. Szafa E12a+E12b zamknięta od wiatrołapu z zaoblonym narożnikiem R240; siedzisko E12c + szafy E10a/b/E11 w garderobie za drzwiami przesuwnymi E13.'),
         ('W02', '1.03 Pralnia + 1.02 Komunikacja', 25, (13100, -7150), box(11480, -9980, 15520, -4720), ['1.03', '1.02'],
          ([11675, 12278, 12925, 13525, 13660], -4580), ([-8304, -7360, -6440, -5740, -4900], 11340),
          'ZSYNCHRONIZOWANO Z PD09 (P-105): kosz R02 pod nową osią zrzutu WK-01 (11920,-6760), szafa R03 między R01 a R02. Przedścianka GK R05 pod CO02 + zabudowa RPral (SW10).'),

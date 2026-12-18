@@ -204,8 +204,8 @@ def build_joinery_panels():
 
         if t in ('okladzina', 'okladzina_w3'):
             if t == 'okladzina_w3':
-                # 3 pasy dębowe rozdzielone 2 pionowymi lustrami od podłogi do sufitu (wg inspiracji 3 z 09.11.2026)
-                for idx_p, (x0p, x1p) in enumerate(((0, 760), (1280, 1840), (2980, w)), 1):
+                # 3 pasy dębowe rozdzielone 2 asymetrycznymi lustrami bliżej siebie (36 cm + 120 cm, filar 38 cm — insp. zdj. 3)
+                for idx_p, (x0p, x1p) in enumerate(((0, 840), (1200, 1580), (2780, w)), 1):
                     des(x0p + 2, x1p - 2, 0, d, 0, 2098, 'dab', f'panel Ś5-{idx_p}D')
                     des(x0p + 2, x1p - 2, 0, d, 2102, h, 'dab', f'panel Ś5-{idx_p}G')
             else:
@@ -214,8 +214,8 @@ def build_joinery_panels():
                 for j in range(n_pan):
                     des(j * pw + 2.5, (j + 1) * pw - 2.5, 0, d, 80, h, 'dab', f'panel Ś5-{j+1}')
         elif t in ('konsola', 'konsola_w3'):
-            z0, z1 = (760, 920) if t == 'konsola_w3' else (740, 900)
-            mt_k = 'kaszmir' if t == 'konsola_w3' else 'dab'
+            z0, z1 = (760, 910) if t == 'konsola_w3' else (740, 900)
+            mt_k = 'dab'
             des(0, w, 0, d, z1 - 20, z1, mt_k, 'blat konsoli')
             des(0, w, 20, d, z0, z0 + 18, mt_k, 'spód konsoli')
             for aa in (0, w - 18):

@@ -2,7 +2,7 @@ pomieszczenie: '1.12'
 nazwa: Garderoba wejściowa (śluza)
 kondygnacja: Parter
 powierzchnia_m2: 5.85
-status: W_TRAKCIE_AKCEPTACJI (Wersja 3 v2 — wymiary 1:1 wg wektorów RZUT_WERSJA 3)
+status: W_TRAKCIE_AKCEPTACJI (Wersja 3 v3 — zamknięta szafa od wiatrołapu z zaoblonym narożnikiem R240)
 posadzka:
   kod: P1
   mat: gres
@@ -58,10 +58,10 @@ meble:
   - 9340
   - -8304
   - 560
-  - 1524
+  - 1714
   - 2800
   - E
-  - 'Blok zabudowy od strony wiatrołapu (równo z SW06 x=9900, wg RZUT_WERSJA 3): wysoka szafa narożna 51×56 cm przy ściance loftowej + reprezentacyjna wnęka z 4 wieszakami na kurtki gości i szafką górną 101×56 cm z LED'
+  - 'Zamknięta wysoka szafa od strony wiatrołapu (równo z SW06 x=9900, bez siedziska/wnęki): 3 równe pełne fronty dębowe (podział +2100 zgrany ze ścianką loftową) płynnie przechodzące w zaoblony narożnik R240'
   - I
   - na wymiar
   E12c:
@@ -85,7 +85,7 @@ meble:
   - 430
   - 2800
   - N
-  - 'Podwójny moduł na buty od strony wejścia Dz1/garażu (2×52,2 cm × gł. 43 cm wg RZUT_WERSJA 3): zamykane szafki obuwnicze, górne szafki do sufitu i dolna podcięta wnęka na obuwie codzienne z LED'
+  - 'Zamknięta szafka na buty od północy z łukowo zaoblonym narożnikiem R240 od strony wiatrołapu (fronty kaszmir/dąb w linii +2100 + cofnięty cokół z LED)'
   - I
   - na wymiar
   E13:

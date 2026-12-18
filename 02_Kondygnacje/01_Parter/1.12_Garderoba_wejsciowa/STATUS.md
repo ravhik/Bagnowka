@@ -1,11 +1,11 @@
 # 1.12 — Garderoba wejściowa (śluza)
 
-- **Status ogólny:** `W_TRAKCIE_AKCEPTACJI (Wersja 3 v2 — wymiary 1:1 wg wektorów RZUT_WERSJA 3)`
-- **Bramka 1 — Funkcja 2D (`01_funkcja/PT02-W01.pdf`):** zaktualizowana 1:1 wg wektorów `RZUT_WERSJA 3`:
-  - Blok zabudowy `E12a` (`560×1524 mm`) zlicowany równo z końcem ściany schodów `SW06` (`x = 9900`) — szafa narożna `51 cm` + wnęka na 4 wieszaki `101 cm` od wiatrołapu.
-  - Podwójna szafka na buty `E12b` (`1045×430 mm` = 2×`52,2 cm`, front na północ ku `Dz1`/`D-1.15a`) z zamkniętymi frontami kaszmirowymi i dolnym podcięciem LED na codzienne buty.
-  - Wnęka siedziskowa `E12c` (`485×944 mm`) wewnątrz garderoby za plecami `E12a` (tapicerowane siedzisko, pionowe pikowanie, 4 wieszaki, szafka górna z LED).
-  - Szafy obwodowe `E10a` (`110×58` drążek), `E10b` (`108×58` półki/szuflady), `E11` (`175,4×58,5` narożny drążek + półki).
-  - Drzwi przesuwne `E13` do sufitu (`światło 99,5 cm` między `SW02` a `E12b`, bezramowe kaszmirowe z wpuszczanym czarnym pochwytem na ukrytej szynie górnej).
-- **Bramka 2 — Wnętrze 3D (`02_wnetrze/`):** `06b_Wiatrolap_Zabudowa_W3.png`, `07_Sluza_112_Otwarta.png` — **do akceptacji**.
-- **Bramka 3 — Instalacje (`03_instalacje/`):** oczekuje na zamrożenie Bramki 1 i 2 (`MAN01` ukryty wewnątrz zabudowy wejściowej; do skoordynowania `KL12` przy drzwiach garażowych `D-1.15a`).
+- **Status ogólny:** `W_TRAKCIE_AKCEPTACJI (Wersja 3 v3 — zamknięta szafa od wiatrołapu z zaoblonym narożnikiem R240)`
+- **Bramka 1 — Funkcja 2D (`01_funkcja/PT02-W01.pdf`):** 1:1 wg `RZUT_WERSJA 3` z zaoblonym narożnikiem `R240`:
+  - `E12a` (`56×171,4 cm`, równo z `SW06` `x = 9900`): zamknięta 3-skrzydłowa wysoka szafa dębowa od strony wiatrołapu (bez siedziska/wnęki, podział `+2100 mm` zgrany ze ścianką loftową).
+  - `E12b` (`104,5×43 cm`): płynny **zaoblony narożnik `R = 240 mm`** z giętego dębu przechodzący w 2-skrzydłową zamkniętą szafkę na buty od strony wejścia `Dz1`/garażu.
+  - `E12c` (`48,5×94,4 cm`): tapicerowane siedzisko z pionowym pikowaniem, 4 wieszakami i LED ukryte wewnątrz garderoby `1.12` za plecami `E12a`.
+  - `E10a` (`110×58`, drążek), `E10b` (`108×58`, półki/szuflady), `E11` (`175,4×58,5`, narożny drążek + półki).
+  - `E13`: bezramowe kaszmirowe drzwi przesuwne do sufitu (`światło 99,5 cm`) na ukrytej szynie górnej wzdłuż `SW02`.
+- **Bramka 2 — Wnętrze 3D (`02_wnetrze/`):** `06b_Wiatrolap_Zabudowa_W3.png`, `07_Sluza_112_Otwarta.png` — **gotowe do akceptacji**.
+- **Bramka 3 — Instalacje (`03_instalacje/`):** oczekuje na potwierdzenie zamknięcia Bramki 1 i 2.

@@ -928,8 +928,9 @@ meble:
   - 3389
   - 2800
   - W
-  - 'Ściana od pralni SW09 (339×280 cm) wg inspiracji 09.11.2026 zdj. 3: naturalny dąb pionowe usłojenie (frez +2100 zgrany
-    ze szprosem loft) + 2 pionowe lustra od podłogi do sufitu (112 cm pełna postać + 52 cm za konsolą) z ukrytym LED K2'
+  - 'Ściana od pralni SW09 (339×280 cm) wg inspiracji 09.11.2026 zdj. 3: naturalny dąb (frez +2100 zgrany ze szprosem loft)
+    + 2 asymetryczne lustra 0–280 cm bliżej siebie (36 cm za konsolą + filar dębowy 38 cm + 120 cm główne pełnopostaciowe)
+    z ukrytym LED K2'
   - II
   - na wymiar
   E01:
@@ -941,21 +942,21 @@ meble:
   - 1050
   - 910
   - W
-  - Lewitująca konsola-szufladka na klucze 105×25×15 cm (h +760…+910, kaszmir/biel mat) przechodząca przez środkowy panel
-    dębowy i drugie lustro (insp. 09.11.2026 zdj. 3, gł. 25 cm bez przesuwania Dz1)
+  - Lewitująca drewnopodobna (dąb naturalny) konsola-szufladka na klucze 105×25×15 cm (h +760…+910) przecinająca wąskie lustro
+    36 cm (insp. 09.11.2026)
   - II
   - na wymiar
   E04:
   - '1.01'
   - pufa
-  - 10840
-  - -7670
-  - 540
-  - 540
+  - 10990
+  - -6285
+  - 460
+  - 460
   - 380
   - W
-  - Niska, miękka okrągła pufa tapicerowana bouclé greige Ø54×38 cm przed dużym lustrem pełnopostaciowym (insp. 09.11.2026
-    zdj. 1 i 3)
+  - Niska, miękka okrągła pufa tapicerowana bouclé greige Ø46×38 cm ustawiona bezpośrednio pod lewitującą konsolą E01 (wolna
+    pełna przestrzeń przed dużym lustrem 120 cm!)
   - II
   - MEB-PUFA-WIAT
   E06:
@@ -1411,11 +1412,11 @@ meble:
   - 9340
   - -8304
   - 560
-  - 1524
+  - 1714
   - 2800
   - E
-  - 'Blok zabudowy od strony wiatrołapu (równo z SW06 x=9900, wg RZUT_WERSJA 3): wysoka szafa narożna 51×56 cm przy ściance
-    loftowej + reprezentacyjna wnęka z 4 wieszakami na kurtki gości i szafką górną 101×56 cm z LED'
+  - 'Zamknięta wysoka szafa od strony wiatrołapu (równo z SW06 x=9900, bez siedziska/wnęki): 3 równe pełne fronty dębowe (podział
+    +2100 zgrany ze ścianką loftową) płynnie przechodzące w zaoblony narożnik R240'
   - I
   - na wymiar
   E12c:
@@ -1440,8 +1441,8 @@ meble:
   - 430
   - 2800
   - N
-  - 'Podwójny moduł na buty od strony wejścia Dz1/garażu (2×52,2 cm × gł. 43 cm wg RZUT_WERSJA 3): zamykane szafki obuwnicze,
-    górne szafki do sufitu i dolna podcięta wnęka na obuwie codzienne z LED'
+  - Zamknięta szafka na buty od północy z łukowo zaoblonym narożnikiem R240 od strony wiatrołapu (fronty kaszmir/dąb w linii
+    +2100 + cofnięty cokół z LED)
   - I
   - na wymiar
   E13:
