@@ -10,15 +10,16 @@ Projekt ma strukturę hybrydową (modułowe pokoje + centralne systemy instalacy
 | Katalog / plik | Rola | Zasada edycji |
 |---|---|---|
 | `00_Wejscie/` | Dokumenty bazowe: PB, PWK, PT IS, `Projekt funkcjonalny`, `Projekt sanitarny`, `Projekt wykonawczy rev2` | **TYLKO DO ODCZYTU** — zmiana wymaga zgody inwestora i wpisu w rejestrze |
-| `01_Baza_Domu/` | **SSOT całego domu**: `budynek.yaml`, `standardy.yaml`, `katalog_produktow.yaml` oraz `instalacje/{wod_kan,ogrzewanie_co,wentylacja_ac,elektryka_sh}.yaml` i `punkty_parter_baza.json` | Edytuj tutaj globalne standardy, produkty i systemy instalacyjne |
-| `02_Kondygnacje/` | Praca iteracyjna **pokój po pokoju**: `01_Parter/1.01…1.15`, `02_Poddasze/2.01…2.07`, `03_Zewnetrze/` | W każdym pokoju edytuj `pokoj.yaml` i `STATUS.md`; **nie edytuj ręcznie** `03_instalacje/wyciag_instalacji.md` |
-| `03_Projekt_Techniczny_Domu/` | **Scalony projekt techniczny całego domu**: `01_Projekt_Wnetrz`, `02_Instalacje_Sanitarne`, `03_Instalacje_Elektryczne`, `04_SmartHome_i_Teletechnika`, `05_Koordynacja_BIM_CAD`, `06_Zestawienia_i_Kontrola` | Generowany ze źródeł (`scal_dom.py --model --publikuj`), nie edytuj ręcznie PDF/DWG/IFC/XLSX |
-| `Srodowisko/` | Silnik Python (`.venv`), skrypty (`narzedzia/pt2/`), biblioteki, normy, szablony, bufor buildu `_build/` (ignorowany przez Git) | Skrypty generujące i walidujące |
+| `01_Baza_Domu/` | **SSOT całego domu**: `budynek.yaml`, `standardy.yaml`, `katalog_produktow.yaml` oraz `instalacje/{wod_kan,ogrzewanie_co,wentylacja_ac,elektryka_sh}.yaml`, `punkty_parter_baza.json` i `instalacje/teren_ogrod.yaml` (instalacje terenu i ich połączenia z domem) | Edytuj tutaj globalne standardy, produkty i systemy instalacyjne |
+| `02_Kondygnacje/` | Praca iteracyjna **pokój po pokoju**: `01_Parter/1.01…1.15`, `02_Poddasze/2.01…2.07`, `03_Zewnetrze/` (teren i ogród E6: `teren.yaml`, bramki `01_funkcja`, `02_zielen`, `03_instalacje`) | W każdym pokoju edytuj `pokoj.yaml` (w strefie zewn. `teren.yaml`) i `STATUS.md`; **nie edytuj ręcznie** `03_instalacje/wyciag_instalacji.md` |
+| `03_Projekt_Techniczny_Domu/` | **Scalony projekt techniczny całego domu**: `01_Projekt_Wnetrz`, `02_Instalacje_Sanitarne`, `03_Instalacje_Elektryczne`, `04_SmartHome_i_Teletechnika`, `05_Koordynacja_BIM_CAD`, `06_Zestawienia_i_Kontrola`, `07_Zagospodarowanie_Terenu_i_Ogrod` | Generowany ze źródeł (`scal_dom.py --model --publikuj`), nie edytuj ręcznie PDF/DWG/IFC/XLSX |
+| `Srodowisko/` | Silnik Python (`.venv`), skrypty (`narzedzia/pt2/`, model i generator ogrodu `narzedzia/ogrod/`), biblioteki, normy, szablony, bufor buildu `_build/` (ignorowany przez Git) | Skrypty generujące i walidujące |
 
 - **Nigdy** nie edytuj ręcznie DWG, IFC, PDF, CSV, XLSX ani `03_instalacje/wyciag_instalacji.md` — zostaną nadpisane.
 - **Synchronizacja po zmianie w pokoju lub bazie:**
   `Srodowisko\.venv\Scripts\python.exe -X utf8 Srodowisko\narzedzia\pt2\scal_dom.py --model`
-  (scala wszystkie `pokoj.yaml` + `01_Baza_Domu/` → aktualizuje `Srodowisko/dane/parter_PT02.yaml`, przelicza `model_pt2.py` w `Srodowisko/_build/parter/` i odświeża wyciągi `03_instalacje/wyciag_instalacji.md`).
+  (scala wszystkie `pokoj.yaml` + `01_Baza_Domu/` → aktualizuje `Srodowisko/dane/parter_PT02.yaml`, przelicza `model_pt2.py` w `Srodowisko/_build/parter/` i odświeża wyciągi `03_instalacje/wyciag_instalacji.md`; sprawdza też połączenia ogród ↔ dom — kontrole KT-01…KT-15 z `narzedzia/ogrod/teren_dom.py` — i dopisuje je do wyciągów pomieszczeń oraz `03_Zewnetrze/03_instalacje/`).
+- **Ogród:** geometria, rośliny i obliczenia w modelu `Srodowisko/narzedzia/ogrod/e6.py` (łańcuch: `narzedzia/ogrod/README.md`); to, co dom ma dostarczyć ogrodowi, w `01_Baza_Domu/instalacje/teren_ogrod.yaml`. Publikacja samego ogrodu: `scal_dom.py --publikuj --tylko-ogrod`.
 - **Pełna przebudowa i publikacja do `03_Projekt_Techniczny_Domu/`:** `obliczenia_pt2.py` → `bim_pt2.py` → `blender_pt2.py` → `cad_pt2.py` → CADCraft (`cadcraft_pt2.py`) → `wydanie_pt2.py` → `scal_dom.py --publikuj`.
 - **Archiwum historyczne:** wszystkie wcześniejsze wydania (`P0–P4`, `PD01–PD09`, `PT01`, stan sprzed restrukturyzacji) znajdują się poza repozytorium w `C:\Projects\Bagnowka_Archiwum\`. Nie zmieniaj ich.
 

@@ -21,7 +21,8 @@ C:\Projects\Bagnowka\
 │       ├── ogrzewanie_co.yaml      # 19 pętli CO01/CO02, ogrzewanie ścienne, chłodzenie pasywne
 │       ├── wentylacja_ac.yaml      # Rekuperacja Zehnder Q600, kanały 51×132, kompensacja okapu
 │       ├── elektryka_sh.yaml       # Rozdzielnice, moduły BoneIO/Shelly, rezerwy, pytania inwestora
-│       └── punkty_parter_baza.json # Współrzędne i parametry 292 punktów elektrycznych/SH + 76 opraw
+│       ├── punkty_parter_baza.json # Współrzędne i parametry 292 punktów elektrycznych/SH + 76 opraw
+│       └── teren_ogrod.yaml        # Instalacje terenu i ich połączenia z domem (gniazda, słupki, oświetlenie, sondy PC, woda, kanalizacja)
 ├── 02_Kondygnacje\                 # Praca iteracyjna POMIESZCZENIE PO POMIESZCZENIU
 │   ├── 01_Parter\                  # 1.01_Wiatrolap … 1.15_Garaz
 │   │   └── <kod_pokoju>\
@@ -31,18 +32,19 @@ C:\Projects\Bagnowka\
 │   │       ├── 02_wnetrze\         # Wizualizacje 3D / detale (Bramka 2)
 │   │       └── 03_instalacje\      # wyciag_instalacji.md (generowany automatycznie — Bramka 3)
 │   ├── 02_Poddasze\                # 2.01_Komunikacja … 2.07_Strych_techniczny (baza PD09)
-│   └── 03_Zewnetrze\               # Taras, wejście, brama, oświetlenie elewacji/ogrodu
+│   └── 03_Zewnetrze\               # Teren i ogród E6: teren.yaml, STATUS.md, 01_funkcja\, 02_zielen\ (+ wizualizacje), 03_instalacje\
 ├── 03_Projekt_Techniczny_Domu\     # SCALONY PROJEKT TECHNICZNY CAŁEGO DOMU (dla ekip i uzgodnień)
 │   ├── 01_Projekt_Wnetrz\          # Tomy 01–05 (koncepcja, wizualizacje, funkcja, wykończenie, zabudowy)
 │   ├── 02_Instalacje_Sanitarne\    # Tomy 07–10 (WOD-KAN, CO/chłodzenie, rekuperacja, klimatyzacja)
 │   ├── 03_Instalacje_Elektryczne\  # Tomy 06, 11, 13 (oświetlenie, elektryka, rozdzielnice)
 │   ├── 04_SmartHome_i_Teletechnika\ # Tom 12 + zwalidowane konfiguracje ESPHome (pt02_*.yaml)
 │   ├── 05_Koordynacja_BIM_CAD\     # Tom 14, Blender, IFC4/Bonsai, 18 arkuszy CAD A2 (PDF)
-│   └── 06_Zestawienia_i_Kontrola\  # Tomy 00, 15 (XLSX), 16 (QA), 17 (zmiany PT01→PT02)
-└── Srodowisko\                     # Silnik Python/Blender/FreeCAD/CADCraft, skrypty, szablony, normy
+│   ├── 06_Zestawienia_i_Kontrola\  # Tomy 00, 15 (XLSX), 16 (QA), 17 (zmiany PT01→PT02)
+│   └── 07_Zagospodarowanie_Terenu_i_Ogrod\ # Tom 19 (ogród E6), 14 arkuszy PDF + DWG, 17 zestawień CSV, koordynacja teren ↔ dom
+└── Srodowisko\                     # Silnik Python/Blender/FreeCAD/CADCraft, skrypty (pt2\, ogrod\), szablony, normy
 ```
 
-> Wszystkie wcześniejsze wydania historyczne (`PT01`, `PT02` sprzed restrukturyzacji, `PD01–PD09`, `P1–P4`, `Projekt wnetrz`) są bezpiecznie zarchiwizowane poza repozytorium w `C:\Projects\Bagnowka_Archiwum\`.
+> Wszystkie wcześniejsze wydania historyczne (`PT01`, `PT02` sprzed restrukturyzacji, `PD01–PD09`, `P1–P4`, `Projekt wnetrz` E0–E5 oraz rev. A–G ogrodu) są bezpiecznie zarchiwizowane poza repozytorium w `C:\Projects\Bagnowka_Archiwum\`.
 
 ---
 
@@ -64,7 +66,12 @@ Po każdej zmianie w `pokoj.yaml` lub `01_Baza_Domu/`:
 
 # 2. (Po zamknięciu partii pokoi) przelicz instalacje, CAD, BIM, wizualizacje i opublikuj do 03_Projekt_Techniczny_Domu\
 .\Srodowisko\.venv\Scripts\python.exe -X utf8 Srodowisko\narzedzia\pt2\scal_dom.py --model --publikuj
+
+# 3. Tylko ogród: kontrole ogród ↔ dom + publikacja E6 do 07_Zagospodarowanie_Terenu_i_Ogrod\ i bramek 03_Zewnetrze\
+.\Srodowisko\.venv\Scripts\python.exe -X utf8 Srodowisko\narzedzia\pt2\scal_dom.py --publikuj --tylko-ogrod
 ```
+
+Każde uruchomienie `scal_dom.py` sprawdza też połączenia ogród ↔ dom (kontrole KT-01…KT-15, `Srodowisko/narzedzia/ogrod/teren_dom.py`): wynik trafia do `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`, a przyłącza terenu przechodzące przez ściany — do sekcji 5 wyciągów pomieszczeń.
 
 ---
 
@@ -101,6 +108,12 @@ Po każdej zmianie w `pokoj.yaml` lub `01_Baza_Domu/`:
 | **2.05** | Łazienka piętra z sauną (`WK-01`) | `BAZA_PD09` — zsyp zsynchronizowany z `1.03` | [`STATUS.md`](02_Kondygnacje/02_Poddasze/2.05_Lazienka_pietro_sauna/STATUS.md) |
 | **2.06** | Pokój 2.06 (multimedialny / sypialnia) | `BAZA_PD09` | [`STATUS.md`](02_Kondygnacje/02_Poddasze/2.06_Sypialnia_pok_multimedialny/STATUS.md) |
 | **2.07** | Strych techniczny (Zehnder Q600, RP1) | `BAZA_PD09` | [`STATUS.md`](02_Kondygnacje/02_Poddasze/2.07_Strych_techniczny/STATUS.md) |
+
+### Teren i ogród (`02_Kondygnacje/03_Zewnetrze/`)
+
+| Kod | Strefa | Status bieżący | Plik statusu |
+|---|---|---|---|
+| **ZEW** | Teren i ogród (E6 rev. H z 2026-12-12) | `E6_REV_H_CZEKA_NA_AKCEPTACJE` — koordynacja z domem: [`wyciag_instalacji.md`](02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md) | [`STATUS.md`](02_Kondygnacje/03_Zewnetrze/STATUS.md) |
 
 ---
 
