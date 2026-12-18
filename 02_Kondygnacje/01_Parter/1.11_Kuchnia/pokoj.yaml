@@ -1,8 +1,8 @@
 pomieszczenie: '1.11'
 nazwa: Kuchnia
 kondygnacja: Parter
-powierzchnia_m2: null
-status: ZAAKCEPTOWANE_P4_F (do weryfikacji szer. półwyspu wg 09.11)
+powierzchnia_m2: 12.14
+status: 'ZATWIERDZONE_BRAMKA_1_I_2 (opracowanie P4 F — zintegrowane do projektu domu)'
 posadzka:
   kod: P1
   mat: gres

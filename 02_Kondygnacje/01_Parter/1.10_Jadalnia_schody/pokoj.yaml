@@ -1,8 +1,8 @@
 pomieszczenie: '1.10'
 nazwa: Jadalnia i schody
 kondygnacja: Parter
-powierzchnia_m2: null
-status: ZAAKCEPTOWANE_P4_F (do doprecyzowania krzeseł/podłogi)
+powierzchnia_m2: 21.24
+status: 'ZATWIERDZONE_BRAMKA_1_I_2 (opracowanie P4 F — zintegrowane do projektu domu)'
 posadzka:
   kod: P1
   mat: gres

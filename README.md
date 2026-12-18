@@ -90,10 +90,10 @@ Każde uruchomienie `scal_dom.py` sprawdza też połączenia ogród ↔ dom (kon
 | **1.07** | Sypialnia rodziców | `SZKIC_PT02` — łóżko 180×200 + TV 75″ bez wnęki | [`STATUS.md`](02_Kondygnacje/01_Parter/1.07_Sypialnia_master/STATUS.md) |
 | **1.08** | WC gościnne | `SZKIC_PT02` — płytki 3D + V&B + lustro LED | [`STATUS.md`](02_Kondygnacje/01_Parter/1.08_WC_goscinne/STATUS.md) |
 | **1.09** | Salon | `SZKIC_PT02` — kominek v3 + fotel Noti Clapp | [`STATUS.md`](02_Kondygnacje/01_Parter/1.09_Salon/STATUS.md) |
-| **1.10** | Jadalnia i schody | `ZAAKCEPTOWANE_P4_F` — do doprecyzowania detali | [`STATUS.md`](02_Kondygnacje/01_Parter/1.10_Jadalnia_schody/STATUS.md) |
-| **1.11** | Kuchnia | `ZAAKCEPTOWANE_P4_F` — do weryfikacji półwyspu | [`STATUS.md`](02_Kondygnacje/01_Parter/1.11_Kuchnia/STATUS.md) |
+| **1.10** | Jadalnia i schody | `ZATWIERDZONE (Bramka 1 i 2)` — opracowanie `P4 F` (7 ujęć + FreeCAD `ZS`) | [`STATUS.md`](02_Kondygnacje/01_Parter/1.10_Jadalnia_schody/STATUS.md) |
+| **1.11** | Kuchnia | `ZATWIERDZONE (Bramka 1 i 2)` — opracowanie `P4 F` (12 ujęć + FreeCAD `KA–KS`) | [`STATUS.md`](02_Kondygnacje/01_Parter/1.11_Kuchnia/STATUS.md) |
 | **1.12** | Garderoba wejściowa (śluza) | `ZATWIERDZONE (Bramka 1 i 2)` — zamknięta szafa z zaoblonym narożnikiem R240 + drzwi przesuwne | [`STATUS.md`](02_Kondygnacje/01_Parter/1.12_Garderoba_wejsciowa/STATUS.md) |
-| **1.13** | Spiżarnia | `ZAAKCEPTOWANE_P4_F` — wymaga zgody IS (`S1/D4`) | [`STATUS.md`](02_Kondygnacje/01_Parter/1.13_Spizarnia/STATUS.md) |
+| **1.13** | Spiżarnia | `ZATWIERDZONE (Bramka 1 i 2)` — opracowanie `P4 F` (4 ujęcia; wymaga zgody IS `Z-3` na `S1/D4`) | [`STATUS.md`](02_Kondygnacje/01_Parter/1.13_Spizarnia/STATUS.md) |
 | **1.14** | Pomieszczenie techniczne | `SZKIC_PT02` — PC 12 kW, CWU, BWT, RACK, R-AUT | [`STATUS.md`](02_Kondygnacje/01_Parter/1.14_Pomieszczenie_techniczne/STATUS.md) |
 | **1.15** | Garaż dwustanowiskowy | `SZKIC_PT02` — 2 auta, RG-E/RG-A REI 60, PV/BESS, EV | [`STATUS.md`](02_Kondygnacje/01_Parter/1.15_Garaz/STATUS.md) |
 
