@@ -6,4 +6,6 @@
   - `06d_Wiatrolap_Sciana_Lustra_Front.png`
   - `06_Wiatrolap_101.png`
   - `06b_Wiatrolap_Zabudowa_W3.png`
-- **Bramka 3 — Instalacje (`03_instalacje/`):** **SKOORDYNOWANA POKOJOWO (DO SCALENIA DOMU)** (`I-1.01_1.12_Instalacje.{pdf,dwg}`, 1:20 + `wyciag_instalacji.md`) — wszystkie 23 punkty EL/SH/SSWiN i 2 wywiewy `W-1.01`/`W-1.12` zgrane z układem W3 v5 (oś sufitu `x=10700`, `GN1` na panelu pod konsolą, `KN-P1` w strefie bezpiecznej, `GN86` 24 V za lustrem 2, `KL1`/`TS01` przy `Dz1`, `PIR01` w narożniku N-E, `MAN01` w szafie `E12a`, pętla `CO02.01` bez stref zabudów).
+- **Bramka 3 — Instalacje (`03_instalacje/`):** **SKOORDYNOWANA POKOJOWO — ROZDZIELONA BRANŻOWO (DO SCALENIA DOMU)**:
+  - Elektryka i Smart Home: `IE-1.01_1.12_Elektryka_SmartHome.{pdf,dwg}` (1:20) — oś sufitu `x=10700`, `GN1` pod konsolą, `KN-P1` w strefie bezpiecznej, `W-K2` (d. `GN86`) wyłącznie jako wypust kablowy 24 V DC bez gniazda 230 V, `KL1`/`TS01` przy `Dz1`, `PIR01` w narożniku N-E, `MAN01` w szafie `E12a`.
+  - Instalacje sanitarne (CO / WOD-KAN / Wentylacja): `IS-1.01_1.12_Sanitarne_CO_Wentylacja.{pdf,dwg}` (1:20) — rzeczywisty, ciągły ślimak bifilarny `CO02.01` (`T=15 cm`, `L=55,3 m`, bez stref zabudów), rzeczywista trasa `ZW 16×2` do pralki `PR1`, magistrala `ZW/CWU/KA Ø110` za `SW06`, kanały wentylacji `51×132` do `W-1.01`/`W-1.12`.

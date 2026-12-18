@@ -4007,17 +4007,17 @@
   ],
   "GN86": [
    "1.01",
-   "G",
+   "L",
    11520,
    -6565,
    2000,
    "RPral/PWM2.CH1-2",
    "RPral-Q02",
    "C002",
-   "Puszka przyłączeniowa 24 V ukryta za lustrem 2 (1100 mm, h +2000) zasilająca profile LED K2 obu luster (bez 230 V)",
+   "Wypust kablowy 24 V DC ukryty za lustrem 2 (BEZ gniazda 230 V!) — zasilanie profili LED K2 z zasilacza 24 V w rozdzielnicy RPral",
    "RPral",
    "Wersja 3 v5",
-   "P-160"
+   "Brak gniazda 230 V za lustrem; płytka puszka/wypust kablowy 24 V (P-160)"
   ],
   "GN84": [
    "1.10",

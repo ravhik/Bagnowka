@@ -6,7 +6,7 @@
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
 | `GN1` | G | 11525, -5805, 300 | W | RPral | RPral-Q04 / — | Gniazdo 2P+Z 16 A gospodarcze na panelu dębowym SW09 (420 mm) pod konsolą wiszącą E01 (h +300, poza obrysem luster!) |
-| `GN86` | G | 11520, -6565, 2000 | W | RPral | RPral-Q02 / RPral/PWM2.CH1-2 | Puszka przyłączeniowa 24 V ukryta za lustrem 2 (1100 mm, h +2000) zasilająca profile LED K2 obu luster (bez 230 V) |
+| `GN86` | L | 11520, -6565, 2000 | W | RPral | RPral-Q02 / RPral/PWM2.CH1-2 | Wypust kablowy 24 V DC ukryty za lustrem 2 (BEZ gniazda 230 V!) — zasilanie profili LED K2 z zasilacza 24 V w rozdzielnicy RPral |
 | `K1a` | L | 10700, -5400, 2800 | SUFIT | RPral | RPral-Q01 / IO1.DO01 | downlight 60° • Oś sufitu wiatrołapu x 10,70 (między E12a a SW09); 0,49 m od ściany Dz1 — próg, konsola E01 i twarz wchodzącego |
 | `K1b` | L | 10700, -6600, 2800 | SUFIT | RPral | RPral-Q01 / IO1.DO01 | downlight 60° • Oś sufitu x 10,70, y −6,60 — naprzeciw dużego lustra 1100 mm i frontu szafy E12a (rytm 1200 mm) |
 | `K1c` | L | 10700, -7850, 2800 | SUFIT | RPral | RPral-Q01 / IO1.DO01 | downlight 60° • Oś sufitu x 10,70, y −7,85 — strefa przejścia przy ściance loftowej E06 (rytm 1250 mm; wywiew W-1.01 w połowie) |
