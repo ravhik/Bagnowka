@@ -2,7 +2,7 @@ pomieszczenie: '1.12'
 nazwa: Garderoba wejściowa (śluza)
 kondygnacja: Parter
 powierzchnia_m2: 5.85
-status: W_TRAKCIE_AKCEPTACJI (Wersja 3 v3 — zamknięta szafa od wiatrołapu z zaoblonym narożnikiem R240)
+status: 'ZATWIERDZONE_BRAMKA_1_I_2 (Wersja 3 v5 — zamknięta szafa od wiatrołapu z zaoblonym narożnikiem R240)'
 posadzka:
   kod: P1
   mat: gres

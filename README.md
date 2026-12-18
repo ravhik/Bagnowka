@@ -81,7 +81,7 @@ Każde uruchomienie `scal_dom.py` sprawdza też połączenia ogród ↔ dom (kon
 
 | Kod | Pomieszczenie | Status bieżący | Plik statusu |
 |---|---|---|---|
-| **1.01** | Wiatrołap | `W_TRAKCIE_AKCEPTACJI` — Wersja 3 + 09.11.2026 | [`STATUS.md`](02_Kondygnacje/01_Parter/1.01_Wiatrolap/STATUS.md) |
+| **1.01** | Wiatrołap | `ZATWIERDZONE (Bramka 1 i 2)` — Wersja 3 v5 + ścianka loftowa + lustra 38/110 cm | [`STATUS.md`](02_Kondygnacje/01_Parter/1.01_Wiatrolap/STATUS.md) |
 | **1.02** | Komunikacja | `SZKIC_PT02` — do przeglądu uwag | [`STATUS.md`](02_Kondygnacje/01_Parter/1.02_Komunikacja/STATUS.md) |
 | **1.03** | Pralnia | `SZKIC_PT02` — zsynchronizowana z PD09 (`WK-01`) | [`STATUS.md`](02_Kondygnacje/01_Parter/1.03_Pralnia/STATUS.md) |
 | **1.04** | Gabinet / pokój gościnny | `SZKIC_PT02` — biurko 160×80 + sofa | [`STATUS.md`](02_Kondygnacje/01_Parter/1.04_Gabinet/STATUS.md) |
@@ -92,7 +92,7 @@ Każde uruchomienie `scal_dom.py` sprawdza też połączenia ogród ↔ dom (kon
 | **1.09** | Salon | `SZKIC_PT02` — kominek v3 + fotel Noti Clapp | [`STATUS.md`](02_Kondygnacje/01_Parter/1.09_Salon/STATUS.md) |
 | **1.10** | Jadalnia i schody | `ZAAKCEPTOWANE_P4_F` — do doprecyzowania detali | [`STATUS.md`](02_Kondygnacje/01_Parter/1.10_Jadalnia_schody/STATUS.md) |
 | **1.11** | Kuchnia | `ZAAKCEPTOWANE_P4_F` — do weryfikacji półwyspu | [`STATUS.md`](02_Kondygnacje/01_Parter/1.11_Kuchnia/STATUS.md) |
-| **1.12** | Garderoba wejściowa (śluza) | `W_TRAKCIE_AKCEPTACJI` — Wersja 3 (blok + buty + siedzisko + przesuwne) | [`STATUS.md`](02_Kondygnacje/01_Parter/1.12_Garderoba_wejsciowa/STATUS.md) |
+| **1.12** | Garderoba wejściowa (śluza) | `ZATWIERDZONE (Bramka 1 i 2)` — zamknięta szafa z zaoblonym narożnikiem R240 + drzwi przesuwne | [`STATUS.md`](02_Kondygnacje/01_Parter/1.12_Garderoba_wejsciowa/STATUS.md) |
 | **1.13** | Spiżarnia | `ZAAKCEPTOWANE_P4_F` — wymaga zgody IS (`S1/D4`) | [`STATUS.md`](02_Kondygnacje/01_Parter/1.13_Spizarnia/STATUS.md) |
 | **1.14** | Pomieszczenie techniczne | `SZKIC_PT02` — PC 12 kW, CWU, BWT, RACK, R-AUT | [`STATUS.md`](02_Kondygnacje/01_Parter/1.14_Pomieszczenie_techniczne/STATUS.md) |
 | **1.15** | Garaż dwustanowiskowy | `SZKIC_PT02` — 2 auta, RG-E/RG-A REI 60, PV/BESS, EV | [`STATUS.md`](02_Kondygnacje/01_Parter/1.15_Garaz/STATUS.md) |

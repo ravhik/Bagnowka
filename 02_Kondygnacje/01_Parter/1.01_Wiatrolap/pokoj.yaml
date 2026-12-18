@@ -2,7 +2,7 @@ pomieszczenie: '1.01'
 nazwa: Wiatrołap
 kondygnacja: Parter
 powierzchnia_m2: 6.45
-status: 'W_TRAKCIE_AKCEPTACJI (Wersja 3 v5 — konsola w narożniku Dz1, lustra 38+110 cm przesunięte, 119 cm bezpiecznego dębu przy drzwiach loftowych)'
+status: 'ZATWIERDZONE_BRAMKA_1_I_2 (Wersja 3 v5 — konsola w narożniku Dz1, lustra 38+110 cm, 119 cm bezpiecznego dębu, ścianka loftowa 280 cm)'
 posadzka:
   kod: P1
   mat: gres
