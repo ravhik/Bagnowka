@@ -5,23 +5,23 @@
 ## 1. Elektryka, oświetlenie i Smart Home (17 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
-| `GN1` | G | 11490, -6600, 300 | W | RPral | RPral-Q04 / — | Gniazdo 2P+Z 16 A, gospodarcze |
-| `GN86` | G | 11520, -5500, 2000 | W | RPral | RPral-Q02 / RPral/PWM2.CH1-2 | Puszka przyłączeniowa 24 V za lustrami K2 (bez 230 V) |
-| `K1a` | L | 10680, -5300, 2800 | SUFIT | RPral | RPral-Q01 / IO1.DO01 | downlight 60° • Oś drzwi wejściowych x 10,68 (skrzydło 10,16–11,19); 0,64 m za progiem — twarz wchodzącego, zamek; początek rytmu 1,30 m do węzła z korytarzem (K4a) |
-| `K1b` | L | 10680, -6600, 2800 | SUFIT | RPral | RPral-Q01 / IO1.DO01 | downlight 60° • Oś drzwi; y = środek konsoli podwieszanej (−6,20…−7,10) — blat konsoli, klucze; lustra z własnym LED (K2) |
-| `K1c` | L | 10680, -7900, 2800 | SUFIT | RPral | RPral-Q01 / IO1.DO01 | downlight 60° • Oś drzwi, rytm 1,30 m; pufa (−7,21…−7,65) i przejście do holu; wywiew 1.01 (−7,40) w osi między K1b i K1c |
-| `K1d` | L | 8750, -5460, 2800 | SUFIT | RPral | RPral-Q01 / IO1.DO01 | downlight 60° • Przedsionek do garażu: oś drzwi do garażu y −5,46 (skrzydło −5,06…−5,87), środek pasa 7,80–9,70 |
-| `K2` | L | 11488, -5500, 1150 | W | RPral | RPral-Q02 / PWM2.CH1-2 | LED lustra (pionowe pasy) • Dwa pionowe pasy LED na zewnętrznych krawędziach luster pełnej postaci (y −5,10 / −5,90, h 0,30–2,00): twarz i sylwetka oświetlone z boków, bez cieni pod oczami |
+| `GN1` | G | 11525, -5805, 300 | W | RPral | RPral-Q04 / — | Gniazdo 2P+Z 16 A gospodarcze na panelu dębowym SW09 (420 mm) pod konsolą wiszącą E01 (h +300, poza obrysem luster!) |
+| `GN86` | G | 11520, -6565, 2000 | W | RPral | RPral-Q02 / RPral/PWM2.CH1-2 | Puszka przyłączeniowa 24 V ukryta za lustrem 2 (1100 mm, h +2000) zasilająca profile LED K2 obu luster (bez 230 V) |
+| `K1a` | L | 10700, -5400, 2800 | SUFIT | RPral | RPral-Q01 / IO1.DO01 | downlight 60° • Oś sufitu wiatrołapu x 10,70 (między E12a a SW09); 0,49 m od ściany Dz1 — próg, konsola E01 i twarz wchodzącego |
+| `K1b` | L | 10700, -6600, 2800 | SUFIT | RPral | RPral-Q01 / IO1.DO01 | downlight 60° • Oś sufitu x 10,70, y −6,60 — naprzeciw dużego lustra 1100 mm i frontu szafy E12a (rytm 1200 mm) |
+| `K1c` | L | 10700, -7850, 2800 | SUFIT | RPral | RPral-Q01 / IO1.DO01 | downlight 60° • Oś sufitu x 10,70, y −7,85 — strefa przejścia przy ściance loftowej E06 (rytm 1250 mm; wywiew W-1.01 w połowie) |
+| `K1d` | L | 8750, -5620, 2800 | SUFIT | RPral | RPral-Q01 / IO1.DO01 | downlight 60° • Środek przedsionka do garażu D-1.15a (między SW02, Dz1 i szafką na buty E12b z łukiem R240) |
+| `K2` | L | 11504, -6565, 2000 | W | RPral | RPral-Q02 / PWM2.CH1-2 | LED luster (pionowe i górne profile 24 V w wnękach obu luster 380 mm i 1100 mm na SW09, 2700–3000 K, CRI≥95, ściemniane PWM2) |
 | `KD01` | K | 11200, -4580, 1200 | S | SATEL | — / Wiegand → kontroler w 1.14 | Czytnik RFID/PIN przy Dz1 (zintegrowany z domofonem FT-W) |
 | `KD02` | K | 9300, -4760, 1050 | S | SATEL | — (12 V z zasilacza buforowego SATEL) / kontroler wejścia (SATEL ACCO-KLCDR lub czytnik SIP) w 1.14 | Zamek motoryczny Dz1 12 V + przepust drzwiowy |
-| `KL1` | K | 11245, -4930, 1050 | S | RPral | — (SELV 24 V z PS24) / k1→IO1.DI01; k2→PWM2.IN1 | Stacja 2-klaw.: k1 K1 (długie: scena Wyjście), k2 K2 |
-| `KN-P1` | L | 9700, -7300, 300 | E | RPral | RPral-Q01 / IO1.DO03 | nocna dopuszkowa • Ściana zach., h 0,30 — światło nocne na drodze drzwi wejściowe → hol |
+| `KL1` | K | 11380, -4915, 1100 | S | RPral | — (SELV 24 V z PS24) / k1→IO1.DI01; k2→PWM2.IN1 | Stacja 2-klawiszowa na ścianie płn. przy Dz1 (oś x 11,38, h +1100 = 190 mm nad konsolą E01): k1 K1 (długie: Wyjście), k2 K2 |
+| `KN-P1` | L | 11525, -7412, 300 | W | RPral | RPral-Q01 / IO1.DO03 | nocna dopuszkowa 230 V • Panel dębowy strefy bezpiecznej SW09 (h +300, środek panelu 595 mm), oświetla próg drzwi loftowych E06 |
 | `KT01` | T | 10760, -4760, 1100 | S | SATEL | — (SATEL) / Z01 | Kontaktron, drzwi Dz1. |
-| `MAN01` | T | 7900, -5950, 1500 | E | SATEL | — (SATEL) / magistrala KPD | Manipulator w szafie wejściowej. |
-| `MW1` | K | 10150, -6850, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / IO1.DI06 + PWM2.IN5 | Czujnik obecności mmWave/HF 24 V DC, wyjście NO, regulacja zasięgu i progu jasności, puszka sufitowa Ø60 → K1/K2 dzień-noc |
-| `PIR01` | T | 11250, -6490, 2400 | W | SATEL | — (SATEL) / Z22 | Czujka alarmowa PIR/dualna. Zweryfikować pole detekcji. |
-| `TP01` | H | 10530, -6320, 0 | E | TS01 | — / → TS01 wejście FS | Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny |
-| `TS01` | H | 11380, -4920, 1500 | S | LS02 | — (24 V z LS) / → LS02 strefa Z5 (sterujący) | Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS02.Z5 (1.01 + 1.02) [rev2] |
+| `MAN01` | T | 9860, -6880, 1450 | E | SATEL | — (SATEL) / magistrala KPD | Manipulator alarmowy SATEL w płn. skrzydle zamkniętej szafy E12a (h +1450, dostęp przy wejściu Dz1 i przejściu z garażu) |
+| `MW1` | K | 10700, -6000, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / IO1.DI06 + PWM2.IN5 | Czujnik obecności mmWave/HF 24 V DC, sufitowy na osi x 10,70 w połowie między K1a i K1b (600 mm odstępu) → K1/K2 dzień-noc |
+| `PIR01` | T | 11460, -4960, 2600 | S | SATEL | — (SATEL) / Z22 | Czujka alarmowa PIR/dualna SATEL Z22 w narożniku płn.-wsch. nad Dz1 i konsolą (h +2600, poza lustrami, pole na Dz1/D-1.15a/E06) |
+| `TP01` | H | 10700, -6300, 0 | W | TS01 | — / → TS01 wejście FS | Czujnik podłogowy NTC w rurce osłonowej Ø16 zaślepionej od puszki TS01 do wolnej posadzki 1.01 |
+| `TS01` | H | 11380, -4915, 1500 | S | LS02 | — (24 V z LS) / → LS02 strefa Z5 (sterujący) | Czujnik temp. / termostat pod zaślepką na pionowej osi nad KL1 (x 11,38, h +1500) — STERUJĄCY strefą LS02.Z5 (1.01 + 1.12) |
 
 ## 2. Instalacje sanitarne WOD-KAN (0 przyborów)
 _Brak przyborów WOD-KAN w tym pomieszczeniu._
@@ -34,7 +34,7 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 ## 4. Wentylacja / Rekuperacja (1 punktów)
 | ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |
 |---|---|---|---|---|---|
-| `W-1.01` | Wywiew | 20 | 1 szt. | 10600, -7400 | Wywiew ze strefy wejściowej |
+| `W-1.01` | Wywiew | 20 | 1 szt. | 10700, -7225 | Wywiew ze strefy wejściowej — na osi sufitu x=10700, w połowie między K1b i K1c (odstęp 625 mm) |
 
 ## 5. Połączenia z terenem i ogrodem — E6 rev. I, czeka na akceptację (2 punkty)
 > Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.

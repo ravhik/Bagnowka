@@ -25,9 +25,9 @@ Projekt ma strukturę hybrydową (modułowe pokoje + centralne systemy instalacy
 
 ## 2. Metodyka pracy pokojami — 3 bramki odbioru
 Każdy pokój w `02_Kondygnacje/` przechodzi po kolei 3 bramki (zapisywane w `STATUS.md`):
-1. **Bramka 1 — Funkcja 2D (`01_funkcja/`)**: układ ścian, drzwi, mebli, ergonomia i przejścia. **Obowiązkowo w parze `.pdf` + `.dwg`** w skali wykonawczej `1:20` lub `1:25` (rzut z kreskowaniem murów, stolarką z łukami otwierania, detalami wnętrz zabudów, pełnym wymiarowaniem w mm/cm i tabelą ergonomii + rozwinięcia kluczowych ścian od `±0,00`).
+1. **Bramka 1 — Funkcja 2D (`01_funkcja/`)**: układ ścian, drzwi, mebli, ergonomia i przejścia. **Obowiązkowo w parze `.pdf` + `.dwg`** w skali wykonawczej `1:20` lub `1:25` (rzut z kreskowaniem murów, stolarką z łukami otwierania, detalami wnętrz zabudów, pełnym wymiarowaniem w mm/cm, tabelą ergonomii + rozwinięcia kluczowych ścian od `±0,00` oraz **koordynacyjną nakładką punktów instalacyjnych** na osobnych warstwach CAD: `O-OPRAWA`, `O-LED`, `E-GNIAZDO`, `E-STEROWANIE`, `T-AUTOMATYKA`, `T-SSWIN`, `S-WENTYLACJA`).
 2. **Bramka 2 — Wnętrze 3D (`02_wnetrze/`)**: stylistyka, materiały, zabudowy, wizualizacje.
-3. **Bramka 3 — Instalacje (`03_instalacje/` → `01_Baza_Domu/instalacje/`)**: dopiero po zamrożeniu Bramki 1 i 2 finalizujemy przyłącza WOD-KAN, pętle CO, anemostaty, oprawy, gniazda, przyciski, czujniki i rozdzielnice oraz scalamy cały dom.
+3. **Bramka 3 — Instalacje (`03_instalacje/` → `01_Baza_Domu/instalacje/` → `03_Projekt_Techniczny_Domu/`)**: w `03_instalacje/` pokoju publikujemy zarówno automatyczny wyciąg `wyciag_instalacji.md`, jak i **wykonawczy rysunek instalacji pokoju w parze `.pdf` + `.dwg`** (1:20 lub 1:25: zwymiarowane osie punktów EL/SH/SSWiN/WENT/WOD-KAN, pętla CO z wyłączeniami pod zabudowami, tabela obwodów i kanałów BoneIO/SATEL). Po zamrożeniu pokoi scalamy instalacje zbiorcze kondygnacji (trasy główne, rozdzielnice, schematy jednokreskowe, bilanse) w `03_Projekt_Techniczny_Domu/`.
 
 Po zatwierdzeniu pokoju lub partii pokoi zapisz czysty commit w Gicie (np. `1.01/1.12: zatwierdzony układ Wersja 3`).
 

@@ -5,12 +5,12 @@
 ## 1. Elektryka, oświetlenie i Smart Home (6 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
-| `CZ3` | K | 8730, -6770, 2800 | SUFIT | R-AUT | — (SELV 24 V z PS24) / IO1.DI08 | Czujnik obecności PIR/HF 24 V DC, wyjście NO → Śl1 |
-| `GN26` | G | 9310, -8280, 300 | N | R-AUT | RA-Q28 / — | Gniazdo gospodarcze w zabudowie śluzy |
-| `KL12` | K | 7950, -6530, 1050 | S | RG | — (SELV 24 V z PS24) / k1→IO1.DI01 | Przycisk 1-klaw.: impuls bramy garażowej W11 |
+| `CZ3` | K | 8010, -6650, 2800 | SUFIT | R-AUT | — (SELV 24 V z PS24) / IO1.DI08 | Czujnik obecności PIR/HF 24 V DC sufitowy na osi garderoby x 8,01 (tuż za linią drzwi przesuwnych E13) → Śl1 |
+| `GN26` | G | 9100, -7250, 300 | W | R-AUT | RA-Q28 / — | Gniazdo gospodarcze 230 V 16 A w dolnej szafce pod siedziskiem E12c (suszarka butów / ładowarka odkurzacza) |
+| `KL12` | K | 7875, -6120, 1050 | S | RG | — (SELV 24 V z PS24) / k1→IO1.DI01 | Przycisk 1-klawiszowy na ścianie SW02 obok drzwi garażowych D-1.15a (h +1050, poza światłem E13): impuls bramy W11 |
 | `KT14` | T | 7750, -5510, 1100 | S | SATEL | — (SATEL) / Z14 | Kontaktron, przejście garaż/dom. |
-| `Śl1` | L | 8120, -6900, 2800 | SUFIT | R-AUT | RA-Q02 / IO1.DO03 | downlight 60° • Oś wolnego pola między szafami (fronty 7,34 / 8,88, środek 8,11); 0,42 m od wywiewu — bez przenoszenia wywiewu |
-| `Śl2` | L | 6900, -8080, 1100 | N | R-AUT | RA-Q02 / stałe (kontaktron 24 V) | LED zabudowy śluzy; zasilacz 24 V 30 W w szafie, kontaktron |
+| `Śl1` | L | 8010, -7090, 2800 | SUFIT | R-AUT | RA-Q02 / IO1.DO03 | downlight 60° • Geometryczny środek pola manewrowego garderoby 1.12 (oś x 8,01; 440 mm od CZ3, 410 mm od wywiewu W-1.12) |
+| `Śl2` | L | 7160, -7724, 2100 | N | R-AUT | RA-Q02 / stałe (kontaktron 24 V) | LED 24 V zabudowy garderoby 1.12 (E10a/b, E11, wnęka siedziska E12c); zasilacz 24 V 30 W w górnej blendzie + kontaktrony |
 
 ## 2. Instalacje sanitarne WOD-KAN (0 przyborów)
 _Brak przyborów WOD-KAN w tym pomieszczeniu._
@@ -23,7 +23,7 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 ## 4. Wentylacja / Rekuperacja (1 punktów)
 | ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |
 |---|---|---|---|---|---|
-| `W-1.12` | Wywiew | 20 | 1 szt. | 8000, -7300 | Wywiew śluzy garderobianej |
+| `W-1.12` | Wywiew | 20 | 1 szt. | 8010, -7500 | Wywiew śluzy garderobianej — na osi pola manewrowego x=8010 (odstęp 410 mm od Śl1) |
 
 ## 5. Połączenia z terenem i ogrodem — E6 rev. I, czeka na akceptację (0 punktów)
 _Brak przyłączy terenu w tym pomieszczeniu._

@@ -45,15 +45,15 @@ wentylacja:
     uwaga: Między J4a i J4b w pasie komunikacji (nie nad stołem)
   W-1.01:
     xy:
-    - 10600
-    - -7400
+    - 10700
+    - -7225
     xy_is:
     - 10600
     - -7400
     q: 20
     rury: 1
     trasa_m: 11.2
-    uwaga: Wywiew ze strefy wejściowej
+    uwaga: Wywiew ze strefy wejściowej — na osi sufitu x=10700, w połowie między K1b i K1c (odstęp 625 mm)
   W-1.03:
     xy:
     - 13000
@@ -111,15 +111,15 @@ wentylacja:
     uwaga: Wywiew główny kuchni (3–4 kanały 51×132 dla v ≤ 2,3 m/s)
   W-1.12:
     xy:
-    - 8000
-    - -7300
+    - 8010
+    - -7500
     xy_is:
     - 8000
     - -7300
     q: 20
     rury: 1
     trasa_m: 9.8
-    uwaga: Wywiew śluzy garderobianej
+    uwaga: Wywiew śluzy garderobianej — na osi pola manewrowego x=8010 (odstęp 410 mm od Śl1)
   W-1.13:
     xy:
     - 4400
