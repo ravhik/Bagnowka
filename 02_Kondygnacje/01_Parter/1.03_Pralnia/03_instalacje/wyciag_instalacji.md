@@ -41,3 +41,10 @@
 | ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |
 |---|---|---|---|---|---|
 | `W-1.03` | Wywiew | 50 | 2 szt. | 13000, -7600 | Wywiew pralni nad strefą wilgotną |
+
+## 5. Połączenia z terenem i ogrodem — E6 rev. H, czeka na akceptację (1 punkt)
+> Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
+
+| ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |
+|---|---|---|---|---|---|---|---|
+| `KS-ZB` | WOD-KAN | kanalizacja sanitarna do zbiornika szczelnego | 11900, -4280 | w gruncie | KS1 | z pionu KS1 (1.03) prosto do y −2,70, skos 45° pod miejscem na ławkę, x 14,00 do szamba; 1,5 m od naroża ławy skrzydła wsch. | — |

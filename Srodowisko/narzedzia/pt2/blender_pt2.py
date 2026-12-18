@@ -651,19 +651,18 @@ def build_room_furniture():
             return add_cyl(col_ov or cn, f'{k}_{name}', cx, cy, cz, r_mm / 1000, (lz1 - lz0) / 1000, mat, segs=32, bevel=0.002)
 
         if t == 'okladzina_w3':
-            # ZATWIERDZONY WARIANT A (1:1 wg inspiracji zdj. 3 z 09.11.2026: wyraźna asymetria luster i bardzo blisko siebie!):
-            # - Panel 1 przy Dz1: 0..760 (76 cm)
-            # - Wąskie lustro 1 (za konsolą): 760..1120 (36 cm)
-            # - Wąski filar dębowy (zbliża oba lustra do siebie!): 1120..1480 (36 cm)
-            # - Szerokie główne lustro 2 (prawie 4× szersze — pełna sylwetka!): 1480..2880 (140 cm)
-            # - Panel 3 przy ściance loftowej: 2880..3389 (51 cm)
-            panels = [(0, 760), (1120, 1480), (2880, w)]
+            # ZATWIERDZONY WARIANT A v5 (konsola w narożniku przy Dz1 + przesunięte lustra -> 119 cm bezpiecznego dębu przy drzwiach loftowych 95 cm!):
+            # - Panel 1 w narożniku przy Dz1: 0..300 (30 cm)
+            # - Wąskie lustro 1 (za konsolą): 300..680 (38 cm)
+            # - Wąski filar dębowy (kończy konsolę równo na 1100!): 680..1100 (42 cm)
+            # - Szerokie główne lustro 2 (pełna sylwetka, zawężone do 110 cm): 1100..2200 (110 cm)
+            # - Bezpieczny pas dębu przy ściance loftowej (2 równe panele 59,5+59,5 cm = 119 cm > 95 cm drzwi!): 2200..2795 i 2795..3389
+            panels = [(0, 300), (680, 1100), (2200, 2795), (2795, w)]
             for j, (x0p, x1p) in enumerate(panels):
                 lbox(f'panD_{j}', x0p + 2, x1p - 2, 0, d, 0, 2098, 'dab', bevel=0.0015, col_ov='WariantA_Lustro')
                 lbox(f'panG_{j}', x0p + 2, x1p - 2, 0, d, 2102, h, 'dab', bevel=0.0015, col_ov='WariantA_Lustro')
-                # Cieniutka elegancka fuga pozioma 3 mm w linii +2100 mm
                 lbox(f'fuga_{j}', x0p + 2, x1p - 2, 12, d, 2098, 2102, 'antracyt', bevel=0.0, col_ov='WariantA_Lustro')
-            mirrors = [(760, 1120), (1480, 2880)]  # (36 cm wąskie za konsolą, 140 cm szerokie główne — 3,9× szersze i rozdzielone tylko 36 cm!)
+            mirrors = [(300, 680), (1100, 2200)]  # (38 cm wąskie za konsolą w narożniku, 110 cm szerokie główne — 119 cm bezpiecznego dębu przed drzwiami!)
             for j, (m0, m1) in enumerate(mirrors):
                 lbox(f'lust_{j}', m0 + 5, m1 - 5, 22, d, 0, h - 5, 'lustro', bevel=0.0005, col_ov='WariantA_Lustro')
                 lbox(f'ledL_{j}', m0 + 1, m0 + 7, 14, 24, 6, h - 6, 'swiatlo', bevel=0.0, col_ov='WariantA_Lustro')
@@ -1523,8 +1522,8 @@ for k, a in MODEL['wentylacja'].items():
 
 # Dedykowane fizyczne światła liniowe LED (TYLKO zatwierdzone strefy LED: lustra, karnisze, panel TV, wnęka kabiny, kominek, szafy 1.06/1.12!)
 accent_lights = [
-    ('LED_K2',   (11.42, -7.10, 1.40), (10.20, -7.10, 1.40), 1.35, 2.65, 24, (1.0, 0.80, 0.54)),
-    ('LED_K2b',  (11.42, -5.86, 1.40), (10.20, -5.86, 1.40), 0.34, 2.65, 14, (1.0, 0.80, 0.54)),
+    ('LED_K2',   (11.42, -6.56, 1.40), (10.20, -6.56, 1.40), 1.06, 2.65, 22, (1.0, 0.80, 0.54)),
+    ('LED_K2b',  (11.42, -5.40, 1.40), (10.20, -5.40, 1.40), 0.36, 2.65, 14, (1.0, 0.80, 0.54)),
     ('LED_W3_S', (9.08,  -7.25, 2.04), (9.08,  -7.25, 0.40), 0.14, 0.88, 14, (1.0, 0.78, 0.52)),
     ('LED_L2',   (16.62, -7.82, 1.50), (16.62, -9.20, 1.35), 1.65, 0.65, 24, (1.0, 0.84, 0.66)),
     ('LED_L3',   (16.62, -7.85, 0.34), (16.62, -7.85, 0.00), 1.60, 0.08, 8,  (1.0, 0.76, 0.48)),
@@ -1583,7 +1582,7 @@ CAMS = {
     '02b_Sypialnia_TV_Wieczor':   ((16.55, -16.60, 1.46),(13.85, -15.10, 1.15), 22.0, 'night'),
     '03b_Lazienka_105_Kabina':    ((16.12, -8.40, 1.46), (17.20, -10.45, 1.15), 20.0, ''),
     '05b_Pralnia_103_Otwarta_RPral': ((12.95, -6.45, 1.35), (12.15, -8.18, 1.18), 21.0, 'open_tech'),
-    '06_Wiatrolap_101':           ((9.95, -4.98, 1.36),  (11.45, -6.85, 1.18), 17.5, ''),
+    '06_Wiatrolap_101':           ((9.92, -4.96, 1.36),  (11.45, -6.72, 1.18), 17.5, ''),
     '06b_Wiatrolap_Zabudowa_W3':  ((11.24, -5.18, 1.42), (9.22, -7.28, 1.30),  19.0, ''),
     '06c_Wiatrolap_WariantB_Polokragle': ((10.02, -5.12, 1.44), (11.38, -7.55, 1.32), 18.5, 'var_b'),
     '06d_Wiatrolap_Sciana_Lustra_Front': ((7.75, -6.62, 1.38), (11.50, -6.62, 1.36), 24.0, 'front_mirror'),

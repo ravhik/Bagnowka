@@ -513,7 +513,7 @@ def build_all_18_sheets():
     zones = [
         ('W01', '1.01 Wiatrołap + 1.12 Garderoba (RZUT_WERSJA 3 + ścianka loftowa)', 25, (9100, -6650), box(6350, -8520, 11720, -4720), ['1.01', '1.12'],
          ([6575, 7160, 8240, 8855, 9340, 9900, 11525], -4580), ([-8304, -7724, -6590, -6350, -4915], 6220),
-         'ZATWIERDZANY UKŁAD W3 v3: ściana SW09 — dąb + 2 asymetryczne lustra 0–280 cm bliżej siebie (36 cm + filar 38 cm + 120 cm) z LED K2, dębowa konsola 105×25, pufa Ø46 pod konsolą. Ścianka E06: loftowa do sufitu 280 cm z drzwiami 95×276. Szafa E12a+E12b zamknięta od wiatrołapu z zaoblonym narożnikiem R240; siedzisko E12c + szafy E10a/b/E11 w garderobie za drzwiami przesuwnymi E13.'),
+         'ZATWIERDZANY UKŁAD W3 v5: ściana SW09 — dąb + konsola 110×23,5 w narożniku przy Dz1 (pufa Ø44 pod konsolą) + lustra 38 cm i 110 cm (filar 42 cm) -> 119 cm bezpiecznego dębu przed drzwiami loftowymi 95 cm (+24 cm zapasu!). Ścianka E06: loftowa do sufitu 280 cm. Szafa E12a+E12b zamknięta z zaoblonym narożnikiem R240; garderoba 1.12 za drzwiami przesuwnymi E13.'),
         ('W02', '1.03 Pralnia + 1.02 Komunikacja', 25, (13100, -7150), box(11480, -9980, 15520, -4720), ['1.03', '1.02'],
          ([11675, 12278, 12925, 13525, 13660], -4580), ([-8304, -7360, -6440, -5740, -4900], 11340),
          'ZSYNCHRONIZOWANO Z PD09 (P-105): kosz R02 pod nową osią zrzutu WK-01 (11920,-6760), szafa R03 między R01 a R02. Przedścianka GK R05 pod CO02 + zabudowa RPral (SW10).'),

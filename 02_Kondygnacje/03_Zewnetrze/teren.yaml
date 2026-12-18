@@ -1,0 +1,70 @@
+# Strefa zewnętrzna — teren i ogród (odpowiednik pokoj.yaml dla działki).
+# Geometria ogrodu, rośliny i obliczenia: model Srodowisko/narzedzia/ogrod/e6.py (tam się je zmienia).
+# Instalacje terenu i ich połączenia z domem: 01_Baza_Domu/instalacje/teren_ogrod.yaml.
+# Ten plik: stan opracowania, arkusze, decyzje inwestora i sprawy otwarte. Czyta go teren_dom.py (wyciąg, publikacja).
+strefa: '3'
+kod: ZEW
+nazwa: Teren i ogród — zagospodarowanie działki
+kondygnacja: Zewnętrze
+status: E6_REV_H_CZEKA_NA_AKCEPTACJE
+opracowanie:
+  etap: E6 — koncepcja ogrodu (architektura krajobrazu, mała architektura, nawadnianie, oświetlenie, sieci w gruncie)
+  rewizja: H
+  data: '2026-12-12'
+  poprzednie_rewizje: "A–G w C:\\Projects\\Bagnowka_Archiwum\\v1_przed_restrukturyzacja\\Projekt wnetrz\\_archiwum\\E6_rev_A…G (nie przenoszone)"
+  przeniesione_do_repozytorium: '2026-12-18'
+  wariant_frontu: "W1 — jedna świdośliwa Lamarcka na trawniku frontowym (17,14; 0,38), rabata 3,0 × 3,0 m (E6-13)"
+  model: "Srodowisko/narzedzia/ogrod — e6.py i moduły e6_*; kolejność łańcucha: README.md w tym katalogu"
+  instalacje: 01_Baza_Domu/instalacje/teren_ogrod.yaml
+  tom: 03_Projekt_Techniczny_Domu/07_Zagospodarowanie_Terenu_i_Ogrod/19_Projekt_Zagospodarowania_Terenu_i_Ogrodu_E6_revH.pdf
+dzialka:
+  nr: 21/27, obręb 0015, Białystok
+  pow_m2: 1114.6                    # z modelu e6 (wielobok działki z PB Z01)
+  pbc_m2: 547.8                     # powierzchnia biologicznie czynna z bilansu E6 (E6_bilans.csv)
+  pbc_pct: 49.1
+  rzedna_zero: 154.00               # ±0,00 = 154,00 m n.p.m. (PB Z01)
+  teren_ogrodu: "P153,88–153,95 — ogród nawieziony do poziomu tarasów, bez stopni i skarp (decyzja inwestora 2026-12-11); ok. 315 m³ nasypu + 69 m³ ziemi urodzajnej"
+zrodla_wejsciowe:                   # tylko do odczytu
+  - 00_Wejscie/PB_BAGNOWKA_26_08_2026.pdf — Z01 (PZT, rzędne), A01, A07
+  - 00_Wejscie/Projekt funkcjonalny/image.png — szkic układu ogrodu wykonany przez inwestora
+  - 00_Wejscie/Projekt funkcjonalny/ogrod.png — model ogrodu od inwestora
+  - 00_Wejscie/Projekt funkcjonalny/*.docx — ankiety, brief Q32–Q37
+  - 00_Wejscie/Projekt sanitarny/_generator (site.py, ozc.json, inst.json) — PW IS wyd. 0, sondy S-01, sieci
+  - 00_Wejscie/Projekt wykonawczy rev2 — E-TEREN (Punkty, Obwody, Przydzial_IO), spec_rev2.json
+arkusze:                            # bramka: 1 — funkcja, 2 — zieleń, materiały i wizualizacje, 3 — instalacje
+  - {nr: E6-01, tytul: Plan zagospodarowania ogrodu, skala: '1:100', bramka: 1}
+  - {nr: E6-02, tytul: Plan nasadzeń, skala: '1:100', bramka: 2}
+  - {nr: E6-03, tytul: Sondy i sieci — koordynacja instalacji podziemnych, skala: '1:100', bramka: 3}
+  - {nr: E6-04, tytul: Detale ogrodu, skala: '1:50 / 1:25', bramka: 2}
+  - {nr: E6-05, tytul: "Nawadnianie — 6 sekcji, 32 zraszacze, linie kroplujące", skala: '1:100', bramka: 3}
+  - {nr: E6-06, tytul: "Oświetlenie, sceny, gniazda, słupki, krany, pergola", skala: '1:100', bramka: 3}
+  - {nr: E6-07, tytul: Strefa wejścia — plan i przekroje, skala: '1:50', bramka: 1}
+  - {nr: E6-08, tytul: Rośliny na froncie, skala: '1:50 / 1:75', bramka: 2}
+  - {nr: E6-09, tytul: Rabata południowa i żywopłot, skala: '1:25', bramka: 2}
+  - {nr: E6-10, tytul: Brzozowy zakątek — plac zabaw i palenisko, skala: '1:50', bramka: 2}
+  - {nr: E6-11, tytul: Warzywnik i jagodnik, skala: '1:50 / 1:20', bramka: 2}
+  - {nr: E6-12, tytul: Przekroje i analiza sezonowa, skala: '1:50 / 1:75', bramka: 2}
+  - {nr: E6-13, tytul: Front — 4 warianty drzewa, skala: '1:100', bramka: 2}
+  - {nr: E6-14, tytul: "Winorośl — słońce, szpaler, plon", skala: '1:25', bramka: 2}
+zestawienia: [E6_rosliny, E6_nasadzenia, E6_elementy, E6_bilans, E6_materialy, E6_kosztorys, E6_harmonogram, E6_pielegnacja, E6_nawadnianie, E6_zraszacze,
+              E6_oswietlenie, E6_gniazda_krany, E6_front_ocena, E6_front_warianty, E6_winorosl_slonce, E6_zmiany_G_H, E6_rejestr_zmian]
+wizualizacje: "84 obrazy — 14 widoków ogrodu (po 0 / 5 / 10 / 20 latach) i 4 stałe punkty frontu w wariantach W1–W4 (po 10 / 20 / 30 latach); 02_zielen/wizualizacje"
+decyzje_inwestora:                  # zapis z uwag do rev. A–H (2026-12-11 … 2026-12-12)
+  - "Układ wg szkicu inwestora: przy sypialni i salonie tylko tarasik ok. 1,5 m; taras główny od jadalni — kanapa przy HS O6, stół na zach., na końcu grill; pergola nad stołem i częścią grilla."
+  - "Jacuzzi dmuchane Ø 2,0 m pod pergolą, bez fundamentu i bez zagłębienia."
+  - "Chodnik tylko wzdłuż garażu; po stronie sypialni opaska, trawnik i rabata; bez ścieżek do szklarni i placu zabaw."
+  - "Ogród nawieziony do poziomu tarasów — bez stopni i skarp."
+  - "Od zachodu graby kolumnowe 'Frans Fontaine' + trawy (bez ekranów i pełnych przęseł); grill gazowy wolnostojący; plac zabaw z huśtawką."
+  - "Żywopłot formowany ze świerka (cis odrzucony — trujący); sesleria jako trawa łącząca; śmiałek tylko na froncie."
+  - "Front: jedno wielopniowe drzewo — wariant W1; winorośl 6 × 'Solaris' na szpalerze przy wsch. ogrodzeniu; maliny usunięte, 5 borówek na ich miejscu."
+  - "Bez gniazd na elewacji poza wnęką wejściową i tarasem — gniazda w 4 słupkach ogrodowych; 3 krany w słupkach; bez kinkietów na froncie, bez słupków świetlnych na trawniku."
+do_potwierdzenia:                   # sprawy otwarte rev. H — kto potwierdza
+  - {temat: "Winogrona są trujące dla psów (w domu pies JRT) — czy zostaje winorośl przy wsch. ogrodzeniu", kto: inwestor}
+  - {temat: "Świdośliwa W1 zasłania niebo w oknie pokoju 1.04: 27 % po 10, 38 % po 20 latach (W2: 9 / 15 %)", kto: inwestor}
+  - {temat: "Ostnica 'Pony Tails' — mrozoodporność; zamiennik Sporobolus heterolepis", kto: inwestor / szkółka}
+  - {temat: "Szósty grab przy jacuzzi", kto: inwestor}
+  - {temat: "Nawiezienie ogrodu (+0,4–0,6 m przy granicach) — zgoda projektanta PB, odpływ wody na działki sąsiednie (art. 234 Prawa wodnego)", kto: projektant PB}
+  - {temat: "Nośność i fundamenty pergoli, płyty pod jacuzzi, podmurówki oporowej — nie liczone w E6", kto: konstruktor}
+  - {temat: "Pompa DZ-P przy małym przepływie sekcji S4 (ok. 0,1 m³/h) — S4 razem z S5 albo zbiornik przeponowy", kto: projektant IS}
+  - {temat: "Badanie gleby (pH, poziom wody gruntowej) przed zamówieniem roślin", kto: inwestor / wykonawca}
+  - {temat: "Ponowny wydruk starszych PDF-ów arkuszy w dokładnej skali (druk CADCraft fit:false)", kto: projektant ogrodu}

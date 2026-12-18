@@ -6,9 +6,14 @@ Działanie:
   2. Wczytuje wszystkie pokoje z `02_Kondygnacje/01_Parter/*/pokoj.yaml`.
   3. Regeneruje zbiorczy plik `Srodowisko/dane/parter_PT02.yaml` (zgodny ze wszystkimi narzędziami PT02)
      oraz synchronizuje `Srodowisko/dane/budynek.yaml` i `punkty_parter_baza.json`.
-  4. Odświeża wyciągi instalacyjne `02_Kondygnacje/01_Parter/<pokoj>/03_instalacje/wyciag_instalacji.md`.
-  5. Z flagą `--model` uruchamia `model_pt2.py` do `Srodowisko/_build/parter/`.
-  6. Z flagą `--publikuj` kopiuje gotowe dokumenty z `Srodowisko/_build/parter/` do `03_Projekt_Techniczny_Domu/`.
+  4. Odświeża wyciągi instalacyjne `02_Kondygnacje/01_Parter/<pokoj>/03_instalacje/wyciag_instalacji.md`
+     (z sekcją 5 — połączenia z terenem i ogrodem z `01_Baza_Domu/instalacje/teren_ogrod.yaml`).
+  5. Sprawdza połączenia ogród ↔ dom (`Srodowisko/narzedzia/ogrod/teren_dom.py`, kontrole KT-01…KT-15) i zapisuje
+     wyciąg strefy `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
+  6. Z flagą `--model` uruchamia `model_pt2.py` do `Srodowisko/_build/parter/`.
+  7. Z flagą `--publikuj` kopiuje gotowe dokumenty z `Srodowisko/_build/parter/` do `03_Projekt_Techniczny_Domu/`
+     oraz opracowanie ogrodu E6 z `Srodowisko/_build/ogrod/` do `03_Projekt_Techniczny_Domu/07_Zagospodarowanie_Terenu_i_Ogrod/`
+     i do bramek `02_Kondygnacje/03_Zewnetrze/`; z `--tylko-ogrod` publikuje wyłącznie ogród.
 """
 import argparse
 import json
@@ -19,6 +24,8 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(r'C:\Projects\Bagnowka')
+sys.path.insert(0, str(ROOT / 'Srodowisko/narzedzia/ogrod'))
+import teren_dom as TD  # noqa: E402  ogród ↔ dom: kontrole, wyciąg strefy 03_Zewnetrze, publikacja E6
 D_BAZA = ROOT / '01_Baza_Domu'
 D_INST = D_BAZA / 'instalacje'
 D_PAR = ROOT / '02_Kondygnacje/01_Parter'
@@ -96,7 +103,7 @@ def scal_parter() -> tuple[dict, list[tuple[Path, dict]]]:
     return merged, pokoje
 
 
-def odswiez_wyciagi(Y: dict, pokoje: list[tuple[Path, dict]]) -> None:
+def odswiez_wyciagi(Y: dict, pokoje: list[tuple[Path, dict]], teren: tuple | None = None) -> None:
     model_json = D_BUILD / 'Model_PT02.json'
     if model_json.exists():
         mdata = json.loads(model_json.read_text('utf8'))
@@ -157,6 +164,9 @@ def odswiez_wyciagi(Y: dict, pokoje: list[tuple[Path, dict]]) -> None:
         else:
             md.append("_Brak punktów wentylacyjnych._")
 
+        if teren:
+            md += TD.sekcja_pokoju(teren[0], kod, teren[1])
+
         out = rdir / '03_instalacje/wyciag_instalacji.md'
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text('\n'.join(md) + '\n', 'utf8')
@@ -208,6 +218,7 @@ def main():
     ap = argparse.ArgumentParser(description='Scal modułowe dane domu Bagnówka i zaktualizuj wyciągi.')
     ap.add_argument('--model', action='store_true', help='Uruchom także model_pt2.py (przebuduj Model_PT02.json)')
     ap.add_argument('--publikuj', action='store_true', help='Skopiuj wyniki buildu do 03_Projekt_Techniczny_Domu/')
+    ap.add_argument('--tylko-ogrod', action='store_true', help='Z --publikuj: opublikuj tylko opracowanie ogrodu (bez tomów domu)')
     args = ap.parse_args()
 
     Y, pokoje = scal_parter()
@@ -216,10 +227,19 @@ def main():
     if args.model:
         py_exe = str(ROOT / 'Srodowisko/.venv/Scripts/python.exe')
         res = subprocess.run([py_exe, '-X', 'utf8', str(ROOT / 'Srodowisko/narzedzia/pt2/model_pt2.py')], check=True)
-    odswiez_wyciagi(Y, pokoje)
+    T, S = TD.wczytaj()
+    K = TD.kontrole(T)
+    n = {w: sum(r['wynik'] == w for r in K) for w in ('OK', 'UWAGA', 'NIE')}
+    print(f"Teren i ogród ↔ dom: kontroli {len(K)} — OK {n['OK']}, UWAGA {n['UWAGA']}, NIE {n['NIE']}"
+          + (" (" + ", ".join(r['nr'] for r in K if r['wynik'] == 'NIE') + ")" if n['NIE'] else ""))
+    odswiez_wyciagi(Y, pokoje, (T, K))
     print(f"Odświeżono wyciągi 03_instalacje/wyciag_instalacji.md dla {len(pokoje)} pomieszczeń parteru.")
+    TD.zapisz_wyciag(T, S, K)
+    print("Odświeżono wyciąg strefy 02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md.")
     if args.publikuj:
-        publikuj_z_buildu()
+        if not args.tylko_ogrod:
+            publikuj_z_buildu()
+        TD.publikuj(S, K)
 
 
 if __name__ == '__main__':

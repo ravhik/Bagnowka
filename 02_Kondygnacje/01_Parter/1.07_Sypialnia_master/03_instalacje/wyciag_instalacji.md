@@ -49,3 +49,10 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 | ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |
 |---|---|---|---|---|---|
 | `N-1.07` | Nawiew | 60 | 2 szt. | 14860, -15280 | Między SM1c i SM1d — strumień przed łóżkiem, nie na śpiących |
+
+## 5. Połączenia z terenem i ogrodem — E6 rev. H, czeka na akceptację (1 punkt)
+> Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
+
+| ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |
+|---|---|---|---|---|---|---|---|
+| `EL1` | oświetlenie | kinkiet ogrodu, grupa EL | 13560, -17900 | 2150 | RG-Q42 | lamele między wyjściem z salonu i z sypialni | KT-10 UWAGA |

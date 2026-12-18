@@ -45,3 +45,12 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 | ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |
 |---|---|---|---|---|---|
 | `N-1.09` | Nawiew | 90 | 3 szt. | 12300, -15060 | Oś strefy TV między S2a i S2b (≥450 mm od opraw) |
+
+## 5. Połączenia z terenem i ogrodem — E6 rev. H, czeka na akceptację (3 punkty)
+> Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
+
+| ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |
+|---|---|---|---|---|---|---|---|
+| `GN-K1` | elektryka | gniazdo na elewacji | 8830, -15400 | 450 | RG-Q08 | taras, ściana zach. salonu, po lewej stronie kanapy: podwójne IP44 z klapką | — |
+| `GN-K2` | elektryka | gniazdo na elewacji | 8830, -17690 | 450 | RG-Q08 | taras, ściana zach. salonu, po prawej stronie kanapy: podwójne IP44 z klapką | KT-10 UWAGA |
+| `EL1` | oświetlenie | kinkiet ogrodu, grupa EL | 13560, -17900 | 2150 | RG-Q42 | lamele między wyjściem z salonu i z sypialni | KT-10 UWAGA |

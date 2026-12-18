@@ -44,3 +44,12 @@
 
 ## 4. Wentylacja / Rekuperacja (0 punktów)
 _Brak punktów wentylacyjnych._
+
+## 5. Połączenia z terenem i ogrodem — E6 rev. H, czeka na akceptację (3 punkty)
+> Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
+
+| ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |
+|---|---|---|---|---|---|---|---|
+| `GN-W1` | elektryka | gniazdo na elewacji | 8040, -3900 | 400 | RG-Q14, RG-Q13 | wnęka wejściowa, ściana boczna (lico garażu), na lewo od doświetla Dz1: podwójne IP44 z klapką; jedno stałe (RG-Q14), drugie sterowane — świąteczne (RG-Q13) | KT-10 UWAGA |
+| `LB` | oświetlenie | grupa LB: LED nad bramą garażową (52,8 W) | — | — | RG-Q42 | zasilacz 24 V w garażu; profil 5,5 m w nadprożu | KT-13 NIE |
+| `K-Z` | elektryka | przepust trasy kablowej do ogrodu | -420, -7000 | w gruncie | — | z RG przez ścianę zach. (y −7,00), wzdłuż rabaty zach. do słupka SL1 (10,9 m) | KT-10 UWAGA |

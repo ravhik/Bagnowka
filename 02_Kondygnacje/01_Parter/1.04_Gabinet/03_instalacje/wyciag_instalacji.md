@@ -43,3 +43,11 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 | ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |
 |---|---|---|---|---|---|
 | `N-1.04` | Nawiew | 60 | 2 szt. | 15600, -5810 | Oś między oprawami G1a/G1b (≥400 mm), z dala od biurka |
+
+## 5. Połączenia z terenem i ogrodem — E6 rev. H, czeka na akceptację (2 punkty)
+> Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
+
+| ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |
+|---|---|---|---|---|---|---|---|
+| `GN-W2` | elektryka | gniazdo na elewacji | 13430, -3900 | 400 | RG-Q14, RG-Q13 | wnęka wejściowa, ściana boczna skrzydła wsch., naprzeciw GN-W1: jak GN-W1 | KT-10 UWAGA |
+| `EL4` | oświetlenie | kinkiet ogrodu, grupa ELW | 18200, -7000 | 2150 | RG-Q42 | ściana wsch. między oknami 1.04 i 1.05 | — |

@@ -1,0 +1,184 @@
+# TEREN I OGRÓD — instalacje zewnętrzne i ich połączenia z domem (interfejs ogród ↔ dom).
+# Jedno źródło prawdy dla branż: elektryka i Smart Home, WOD-KAN, dolne źródło pompy ciepła, klimatyzacja, konstrukcja —
+# czyli wszystko, co dom musi dostarczyć ogrodowi, i każde miejsce, w którym instalacja ogrodu przechodzi przez przegrodę domu.
+#
+# Układ: mm, osie 1/A (jak budynek.yaml); ±0,00 = 154,00 m n.p.m.; h — wysokość montażu od terenu / posadzki [mm].
+# Projekt ogrodu (geometria, rośliny, obliczenia): model Srodowisko/narzedzia/ogrod/e6.py — E6 rev. H z 2026-12-12.
+# Plik założono 2026-12-18 z modelu E6 rev. H i rejestrów rev2 (Obwody, Punkty, Przydzial_IO). Edytuje się go ręcznie, jak pozostałe
+# pliki 01_Baza_Domu/instalacje; zmiana w ogrodzie albo w domu = poprawka tutaj i ponowne `scal_dom.py`.
+# Kontrola: Srodowisko/narzedzia/ogrod/teren_dom.py (uruchamia ją scal_dom.py) porównuje ten plik z modelem ogrodu, z budynek.yaml,
+# wod_kan.yaml, elektryka_sh.yaml, katalogiem i rejestrem obwodów rev2. Wynik: 02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md.
+#
+# Pola: pom — pomieszczenie, przez którego przegrodę przechodzi przyłącze albo na którego ścianie zewn. stoi punkt (punkt trafia do wyciągu
+# instalacji tego pomieszczenia); przepust: true — punkt na elewacji / w ścianie, dla którego sprawdzane jest miejsce przejścia przez mur;
+# model — nazwa obiektu w e6.py, z którym porównywane jest położenie (±1 mm); rejestr — pozycja E6_rejestr_zmian.csv; rev2 — punkt rev2,
+# który zastępuje (położenie rev2 było robocze, „wytyczyć na Z01”).
+
+zrodlo:
+  projekt: "E6 rev. H — koncepcja ogrodu, wydana 2026-12-12"
+  status: "czeka na akceptację inwestora — do tego czasu zmiany WE/WS/WK z rejestru E6 nie są wprowadzane do projektów branżowych domu"
+  model: "Srodowisko/narzedzia/ogrod/e6.py (+ e6_osw.py — oświetlenie, e6_naw.py — nawadnianie), wariant frontu W1"
+  rejestr_zmian: "E6_rejestr_zmian.csv — 51 pozycji (WE 24, WS 18, WK 9), w 03_Projekt_Techniczny_Domu/07_Zagospodarowanie_Terenu_i_Ogrod/Zestawienia"
+  baza_elektryki: "rev2 — 00_Wejscie/Projekt wykonawczy rev2/Zestawienia/{Obwody,Punkty,Przydzial_IO}.csv"
+  baza_sanitarna: "PW IS wyd. 0 — 00_Wejscie/Projekt sanitarny (site.py: sondy S-01, deszczówka, linia ogrodowa)"
+
+# ------------------------------------------------------------------------------------------------ ELEKTRYKA I SMART HOME
+elektryka:
+  rozdzielnica: RG (1.15) — wszystkie obwody terenu wg rev2 (szyna N / B1); w PT02 RG-E / RG-A, wybór układu E15.1 / E15.2 — pytanie Q-K3
+  punkty:
+    GN-W1: {rodzaj: gniazdo na elewacji, xy: [8040, -3900], h: 400, pom: '1.15', przepust: true, model: GN, obwod: [RG-Q14, RG-Q13], rev2: [GZ01, ŚW1], rejestr: WE-E6-19,
+            opis: "wnęka wejściowa, ściana boczna (lico garażu), na lewo od doświetla Dz1: podwójne IP44 z klapką; jedno stałe (RG-Q14), drugie sterowane — świąteczne (RG-Q13)"}
+    GN-W2: {rodzaj: gniazdo na elewacji, xy: [13430, -3900], h: 400, pom: '1.04', przepust: true, model: GN, obwod: [RG-Q14, RG-Q13], rev2: [GZ01, ŚW1], rejestr: WE-E6-19,
+            opis: "wnęka wejściowa, ściana boczna skrzydła wsch., naprzeciw GN-W1: jak GN-W1"}
+    GN-K1: {rodzaj: gniazdo na elewacji, xy: [8830, -15400], h: 450, pom: '1.09', przepust: true, model: GN, obwod: RG-Q08, rev2: [GN48], rejestr: WE-E6-20,
+            opis: "taras, ściana zach. salonu, po lewej stronie kanapy: podwójne IP44 z klapką"}
+    GN-K2: {rodzaj: gniazdo na elewacji, xy: [8830, -17690], h: 450, pom: '1.09', przepust: true, model: GN, obwod: RG-Q08, rev2: [GN48], rejestr: WE-E6-20,
+            opis: "taras, ściana zach. salonu, po prawej stronie kanapy: podwójne IP44 z klapką"}
+    GN-T:  {rodzaj: gniazdo na elewacji, xy: [5080, -13790], h: 1100, pom: '1.11', przepust: true, model: GN, obwod: RG-Q08, rev2: [GN48], rejestr: WE-E6-20,
+            opis: "filar między drzwiami kuchni O7 i HS jadalni O6, w polu lameli, nad skrzynią-siedziskiem: podwójne IP44"}
+    W19:   {rodzaj: zasilanie pergoli 3F, xy: [5080, -13790], h: 2500, pom: '1.11', przepust: true, model: W19, obwod: RG-Q07, rev2: [W19], rejestr: WE-E6-27,
+            opis: "puszka IP65 3F pod belką pergoli: L1 silniki dachu, LED PG1/PG2, girlanda; L2 rolety ZIP; L3 promiennik 2 kW; przewód wiatru/deszczu z WS01/WS02"}
+    GL-P:  {rodzaj: głośniki pergoli 2 szt., xy: [5080, -13790], h: 2550, pom: '1.11', model: W19, obwod: —, rejestr: WE-E6-28,
+            opis: "2 głośniki w belce pergoli przy domu, skierowane na taras; kabel głośnikowy 2 × 2,5 mm² do salonu 1.09 przez przepust przy W19 (decyzja inwestora)"}
+    SL1:   {rodzaj: słupek ogrodowy, xy: [-4150, 150], model: SLUPKI, obwod: RG-Q09, kran: ZO1, rev2: [ROB], rejestr: WE-E6-22,
+            opis: "przy drewutni: 2 × 230 V, w tym stacja robota koszącego ROB; kran ZO1 (wodociąg)"}
+    SL2:   {rodzaj: słupek ogrodowy, xy: [4000, -30550], model: SLUPKI, obwod: [RG-Q14, RG-Q12], zasilacz_24V: true, rev2: [GZ04], rejestr: WE-E6-23,
+            opis: "przy placu zabaw (później palenisko): 2 × 230 V (RG-Q14) + zasilacz 24 V opraw (RG-Q12): OG3.1–3.3, OG2.2, OG2.3, OG5.2, OG5.3"}
+    SL3:   {rodzaj: słupek ogrodowy, xy: [100, -13610], model: SLUPKI, obwod: [RG-Q14, RG-Q06, RG-Q12], zasilacz_24V: true, kran: ZO2, rev2: [GZ03, JAC], rejestr: [WE-E6-24, WE-E6-25],
+            opis: "przy grillu: 2 × 230 V (RG-Q14) + osobne gniazdo jacuzzi 16 A (RG-Q06) + zasilacz 24 V opraw (RG-Q12): OG3.4, OG3.5, OG2.1, OG5.1; kran ZO2 (wodociąg)"}
+    SL4:   {rodzaj: słupek ogrodowy, xy: [15500, -26750], model: SLUPKI, obwod: [RG-Q14, RG-Q12], zasilacz_24V: true, kran: ZO3, rev2: [ŚW2], rejestr: WE-E6-26,
+            opis: "przy szklarni: 2 × 230 V + zasilanie szklarni (RG-Q14, kabel ok. 42 m, 4 mm² ze względu na spadek napięcia) + zasilacz 24 V (RG-Q12): OG2.4–2.6, LED SZK; kran ZO3 (deszczówka)"}
+    JAC:   {rodzaj: gniazdo jacuzzi 16 A w słupku SL3, xy: [100, -13610], model: SLUPKI, obwod: RG-Q06, rev2: [JAC], rejestr: WE-E6-25,
+            opis: "jacuzzi dmuchane Ø 2,0 m pod pergolą (środek -0,10; -16,76), gniazdo 2,16 m od brzegu; kabel YKY 5×4 i zrzut K-ZN3 bez zmian (rezerwa na jacuzzi stałe); osobny wyłącznik 16 A i RCD 30 mA"}
+    ROB:   {rodzaj: stacja robota koszącego, xy: [-4211, -650], model: EPTS, obwod: RG-Q09, rev2: [ROB], rejestr: WE-E6-22, opis: "w rabacie zach., zasilana ze słupka SL1"}
+    BW:    {rodzaj: napęd bramy przesuwnej, xy: [1600, 6890], model: EPTS, obwod: RG-Q40, sterowanie: "RG/IO1.DO10 impuls; DI04 krańcówka BW-S", kabel: "C312, C313", rev2: [BW, BW-S], rejestr: WE-E6-42,
+            opis: "brama przesuwna samonośna 4,00 + fotokomórki"}
+    FT/VD: {rodzaj: słupek furtki, xy: [10055, 7270], model: EPTS, obwod: RG-Q41, sterowanie: "zwolnienie zamka: przekaźnik FT (PoE) lub RG/IO1.DO11", kabel: "C309 (PoE z RACK), C310, C434", rev2: [FT, FT-Z, LIST], rejestr: WE-E6-42,
+            opis: "zamek FT-Z, wideodomofon IP SIP PoE, wrzutnik LIST (SATEL Z46), podświetlany numer domu"}
+    ZK/FO: {rodzaj: złącze OSD i wejście światłowodu, xy: [-4910, 6970], model: EPTS, obwod: WLZ, kabel: "C308 YKY 5×16 w rurze Ø110; C307 HDPE Ø40", rev2: [ZK, FO], rejestr: WE-E6-42,
+            opis: "złącze kablowo-pomiarowe ZK i wejście światłowodu w słupku narożnym ogrodzenia"}
+    SZ:    {rodzaj: sonda poziomu szamba, xy: [18800, 3600], model: EPTS, obwod: —, sterowanie: "RG/IO1.DI06 (próg 80 %) + AI przez GW-RG", kabel: C314, rev2: [SZ], rejestr: WE-E6-42,
+            opis: "przetwornik 4–20 mA / 0–10 V, 24 V"}
+    SZ-R:  {rodzaj: rezerwa pompowni ścieków, xy: [21000, 2500], obwod: RG-Q11, kabel: C315, rev2: [SZ-R], opis: "kabel w skrzynce IP65 przy zbiorniku szczelnym — rev2, w E6 bez zmian (położenie robocze rev2)"}
+    DZ-P:  {rodzaj: pompa zatapialna w zbiorniku deszczówki, xy: [15900, -27900], model: EPTS, obwod: RG-Q10, sterowanie: "zezwolenie RG/IO3.DO10; suchobieg — pływak w pompie", kabel: "C316 ok. 46 m, 3 × 4 mm²", rev2: [DZ-P], rejestr: WE-E6-39,
+            opis: "punkt pracy 2,5 m³/h przy 4,2 bar, filtr 120 mesh, regulator 1,5 bar dla sekcji kroplujących (WS-E6-15)"}
+    DZ-S:  {rodzaj: pływak poziomu deszczówki, xy: [15900, -27900], model: EPTS:DZ-P, obwod: —, sterowanie: "RG/IO1.DI07 (minimum → dolewka DOL)", kabel: C317, rev2: [DZ-S], rejestr: WE-E6-39, opis: "NO, 24 V"}
+    NAW:   {rodzaj: studzienka elektrozaworów nawadniania, xy: [16200, -26850], model: EPTS, obwod: RG-Q18, sterowanie: "RG/IO3.DO01–DO06 przez TR-NAW 24 V AC", kabel: "C318 ok. 45 m, 8 żył (6 zaworów, wspólna, rezerwa)", rev2: [NAW], rejestr: WE-E6-40,
+            opis: "6 sekcji (rev2: 8); pokrywa 60 × 40 w pasie technicznym przy szklarni; przyłącze sprężarki na zimę"}
+    GRUNT: {rodzaj: czujnik wilgotności gruntu, xy: [9900, -20400], model: EPTS, obwod: —, sterowanie: "RG/IO1.DI08 — blokada nawadniania sprzętowo w ESPHome RG", kabel: C319, rev2: [GRUNT], rejestr: WE-E6-41,
+            opis: "środek trawnika głównego, wzdłuż trasy kabli, poza słońcem odbitym od szyb"}
+  trasy_kablowe:   # rury osłonowe DVK w jednym wykopie, głęb. 0,7–0,8 m; start — przejście przez ścianę domu albo odgałęzienie
+    K-Z:    {start: [-420, -7000], pom: '1.15', przepust: true, dl_m: 10.9, do: [SL1, ROB], opis: "z RG przez ścianę zach. (y −7,00), wzdłuż rabaty zach. do słupka SL1"}
+    K-P:    {start: [-2700, -7000], dl_m: 38.0, do: [SL3-SL4 korytarz, SL4, NAW, DZ-P, GRUNT], opis: "odgałęzienie od K-Z: korytarz zach. (x −2,70) i wzdłuż tarasu (y −20,30) do pasa technicznego przy szklarni"}
+    K-SL2:  {start: [4000, -20300], dl_m: 10.2, do: [SL2], opis: "odgałęzienie od K-P do słupka przy placu zabaw"}
+    K-SL3:  {start: [-420, -9600], pom: '1.14', przepust: true, dl_m: 4.8, do: [SL3, JAC], opis: "w jednym wykopie z wodą, pod chodnikiem, do słupka przy grillu (rev. F)"}
+    K-F:    {start: [8600, -4440], pom: '1.01', przepust: true, dl_m: 22.3, do: [OG1, DRF front], opis: "oprawy frontu: wzdłuż wsch. krawędzi dojścia (x 11,70) i y 5,45 do grabu F3"}
+    K-F2:   {start: [11700, 5450], dl_m: 3.1, do: [OG3.6], opis: "pod dojściem w rurze osłonowej: grab na wyspie"}
+    K-F3:   {start: [11700, -1900], dl_m: 7.1, do: [OG3.9], opis: "do świdośliwy na trawniku frontowym"}
+    K-OG6:  {start: [-2700, -5600], dl_m: 1.2, do: [OG6], opis: "odgałęzienie od K-Z do grzybków w rabacie zach."}
+    K-OG6b: {start: [-3900, -2050], dl_m: 7.0, do: [OG6.1, OG6.2, OG6.3], opis: "kabel w rabacie zach. x −3,90"}
+
+  # Grupy sterowanego oświetlenia ogrodu (e6_osw.GROUPS). Moc [W] — suma opraw i linii LED z modelu; poziomy scen (5–100 %) wg e6_osw.SCENES.
+  # wyjscie — przydział sterowania wg E6 (WE-E6-38: „OG1–OG3, EL z IO1 (DO03–DO06), reszta na wolnych wyjściach IO1/IO3”).
+  oswietlenie_grupy:
+    LB:  {nazwa: LED nad bramą garażową, moc_W: 52.8, obwod: RG-Q42, pom: '1.15', zasilanie: zasilacz 24 V w garażu, elementy: "profil 5,5 m w nadprożu", wyjscie: null, rejestr: WE-E6-30}
+    LW:  {nazwa: LED we wnęce wejściowej, moc_W: 36.9, obwod: RG-Q42, pom: '1.01', zasilanie: zasilacz 24 V w garażu, elementy: "profil 5,3 m w podsufitce +2,30", wyjscie: null, rejestr: WE-E6-31}
+    DOJ: {nazwa: dojście i chodnik, moc_W: 21.0, obwod: RG-Q42, zasilanie: 24 V, elementy: "OG1.1, OG1.2, OG4.4, OG6.1–6.3 (6 opraw)", wyjscie: RG/IO1.DO03, rev2: OG1, rejestr: [WE-E6-32, WE-E6-33]}
+    EL:  {nazwa: kinkiety od ogrodu, moc_W: 10.0, obwod: RG-Q42, pom: ['1.09', '1.11'], zasilanie: 24 V, elementy: "EL1, EL3", wyjscie: RG/IO1.DO04, rev2: EL, rejestr: WE-E6-29}
+    ELW: {nazwa: kinkiety na ścianie wsch., moc_W: 10.0, obwod: RG-Q42, pom: ['1.04', '1.05'], zasilanie: 24 V, elementy: "EL4, EL5", wyjscie: null, rejestr: WE-E6-29}
+    PG1: {nazwa: LED pergoli, moc_W: 100.4, obwod: RG-Q07, pom: '1.11', zasilanie: z puszki W19, elementy: "LED w belkach płn. i płd., 20,1 m", wyjscie: null}
+    PG2: {nazwa: reflektory stołu, moc_W: 12.0, obwod: RG-Q07, pom: '1.11', zasilanie: z puszki W19, elementy: "PG2.1, PG2.2", wyjscie: null}
+    GIR: {nazwa: girlanda, moc_W: 12.1, obwod: RG-Q07, pom: '1.11', zasilanie: z puszki W19, elementy: "girlanda 2200 K, 10,1 m", wyjscie: null}
+    DRO: {nazwa: drzewa w ogrodzie, moc_W: 26.0, obwod: RG-Q12, zasilanie: zasilacze 24 V w SL2 i SL3, elementy: "OG3.1–3.5 (3 brzozy, graby G3, G5)", wyjscie: RG/IO1.DO06, rev2: OG3, rejestr: WE-E6-35}
+    DRF: {nazwa: graby i świdośliwy od frontu, moc_W: 18.0, obwod: RG-Q42, zasilanie: 24 V, elementy: "OG3.6–3.9", wyjscie: null, rejestr: [WE-E6-35, WE-E6-36]}
+    TRA: {nazwa: hortensje, trawy i grzybki, moc_W: 27.0, obwod: RG-Q12, zasilanie: zasilacze 24 V w SL2, SL3, SL4, elementy: "OG2.1–2.6, OG5.1–5.3 (9 opraw)", wyjscie: RG/IO1.DO05, rev2: OG2, rejestr: WE-E6-34}
+    SZK: {nazwa: szklarnia, moc_W: 12.8, obwod: RG-Q12, zasilanie: zasilacz 24 V w SL4, elementy: "LED w kalenicy szklarni 3,2 m", wyjscie: null, rejestr: WE-E6-37}
+  oprawy_na_elewacji:   # punkty opraw, które wymagają przepustu przez ścianę domu (pozostałe oprawy stoją w ogrodzie — E6_oswietlenie.csv)
+    EL1: {xy: [13560, -17900], h: 2150, pom: ['1.09', '1.07'], przepust: true, grupa: EL, opis: "lamele między wyjściem z salonu i z sypialni"}
+    EL3: {xy: [5080, -13790], h: 2000, pom: '1.11', przepust: true, grupa: EL, opis: "lamele tarasu głównego między drzwiami kuchni a HS jadalni, nad GN-T"}
+    EL4: {xy: [18200, -7000], h: 2150, pom: '1.04', przepust: true, grupa: ELW, opis: "ściana wsch. między oknami 1.04 i 1.05"}
+    EL5: {xy: [18200, -10500], h: 2150, pom: '1.05', przepust: true, grupa: ELW, opis: "ściana wsch. między oknami 1.05 i 1.06, nad jednostką AC-Z — stożek światła pada na jej wierzch"}
+
+  # Kanały modułów boneIO w RG związane z terenem: stan rev2 (Przydzial_IO.csv) i zmiana wg E6. Pozostałe kanały modułów — elektryka_sh.yaml.
+  sterowanie:
+    RG/IO1:
+      DO03: {rev2: OG1, e6: grupa DOJ}
+      DO04: {rev2: EL, e6: grupa EL}
+      DO05: {rev2: OG2, e6: grupa TRA}
+      DO06: {rev2: OG3, e6: grupa DRO}
+      DO07: {rev2: ŚW1 + ŚW2, e6: gniazda sterowane w GN-W1 / GN-W2 (RG-Q13)}
+      DO10: {rev2: BW impuls, e6: bez zmian}
+      DO11: {rev2: FT zwolnienie, e6: bez zmian}
+      DI04: {rev2: BW-S, e6: bez zmian}
+      DI06: {rev2: SZ (próg), e6: bez zmian}
+      DI07: {rev2: DZ-S, e6: bez zmian (pływak przeniesiony z ZD)}
+      DI08: {rev2: GRUNT, e6: bez zmian (czujnik przeniesiony)}
+    RG/IO3:
+      DO01: {rev2: NAW1, e6: sekcja S1}
+      DO02: {rev2: NAW2, e6: sekcja S2}
+      DO03: {rev2: NAW3, e6: sekcja S3}
+      DO04: {rev2: NAW4, e6: sekcja S4}
+      DO05: {rev2: NAW5, e6: sekcja S5}
+      DO06: {rev2: NAW6, e6: sekcja S6}
+      DO07: {rev2: NAW7, e6: wolne}
+      DO08: {rev2: NAW8, e6: wolne}
+      DO09: {rev2: DOL, e6: bez zmian}
+      DO10: {rev2: DZ-P zezwolenie, e6: bez zmian}
+      DI01: {rev2: WM wodomierz, e6: bez zmian}
+
+# ------------------------------------------------------------------------------------------------ WOD-KAN I NAWADNIANIE
+wod_kan:
+  punkty:
+    WYJ-OG: {rodzaj: wyjście linii ogrodowej z domu, xy: [400, -9880], pom: '1.14', przepust: true, model: GARDEN_OUT, zasilanie: ZS1, rejestr: WS-E6-07,
+             opis: "przez ścianę płd. 1.14 (PW IS: x 2,20 — pod ścianą kuchni); z zaworu ZS1 / zestawu wodomierzowego WODA"}
+    SO:     {rodzaj: studzienka z zaworem odcinającym i spustem, xy: [400, -10120], model: SO, rejestr: WS-E6-07, opis: "rozdział na ZO2 (pod chodnikiem x −0,80) i ZO1 (x −1,75)"}
+    ZO1:    {rodzaj: kran ogrodowy — wodociąg, xy: [-4150, 150], model: ZO, rejestr: WS-E6-08, opis: "w słupku SL1 przy drewutni"}
+    ZO2:    {rodzaj: kran ogrodowy — wodociąg, xy: [100, -13610], model: ZO, rejestr: WS-E6-09, opis: "w słupku SL3 przy grillu; także napełnianie jacuzzi"}
+    ZO3:    {rodzaj: kran ogrodowy — deszczówka (pompa DZ-P), xy: [15500, -26750], model: ZO, rejestr: WS-E6-10, opis: "w słupku SL4 przy szklarni; tabliczka „woda nie do picia”"}
+    NAW:    {rodzaj: studzienka zaworów nawadniania, xy: [16200, -26850], model: NAW, rejestr: WS-E6-11, opis: "6 elektrozaworów 24 V AC, zasilanie z DZ-P (deszczówka)"}
+    ZD:     {rodzaj: zbiornik deszczówki 6 m³, xy: [15900, -27900], model: ZD_C, rejestr: WS-E6-03, opis: "Ø 2,2 m, właz w pasie żwirowym przy szklarni; pompa DZ-P i pływak DZ-S; przelew do RZ"}
+    DOL:    {rodzaj: dolewka wody z sieci do ZD, xy: [0, -9880], pom: '1.14', przepust: true, model: DOL_LINE, rejestr: WS-E6-06,
+             opis: "PE 25 z elektrozaworu DOL w 1.14 (rev2: 2,25; −8,95, RG/IO3.DO09), korytarz zach. i płd. do ZD, ok. 37 m"}
+    RZ:     {rodzaj: płaski drenaż rozsączający 5,2 × 2,0 m, xy: [11000, -27500], model: CRATES, rejestr: WS-E6-05, opis: "w żwirze pod trawnikiem; dno P152,81 = 0,41 m nad wysoką wodą gruntową"}
+    KS-ZB:  {rodzaj: kanalizacja sanitarna do zbiornika szczelnego, xy: [11900, -4280], pom: '1.03', przepust: true, model: SEWER, pion: KS1, rejestr: WS-E6-16,
+             opis: "z pionu KS1 (1.03) prosto do y −2,70, skos 45° pod miejscem na ławkę, x 14,00 do szamba; 1,5 m od naroża ławy skrzydła wsch."}
+    SZAMBO: {rodzaj: zbiornik szczelny, xy: [18800, 3600], model: SZ_TANK, opis: "3,2 × 2,8 m wg PW IS; sonda poziomu SZ"}
+  kanalizacja_deszczowa: {kolektory: "2 × Ø160, spadek 1 %", dlugosc_m: 100.2, rury_spustowe: [RS1, RS2, RS3, RS4, RS5, RS6, RS7, RS8, RS9, RS10], rejestr: [WS-E6-04, WS-E6-12],
+                          opis: "wschodni (RS2, RS10, RS4, RS5, RS6) i zachodni (RS1, RS3, RS7–RS9, pergola); start P153,45, wlot do ZD P152,98; PE zgrzewana przy drzewach bliżej niż 2,5 m"}
+  linia_ogrodowa_m: 19.4
+  nawadnianie:   # sekcje E6 (e6_naw.sections); przepływ [m³/h], ciśnienie wymagane [bar]
+    S1: {zakres: trawnik zachodni, rodzaj: 15 zraszaczy, q: 1.41, p: 4.1}
+    S2: {zakres: trawnik wschodni i frontowy, rodzaj: 17 zraszaczy, q: 2.41, p: 4.1}
+    S3: {zakres: rabaty, rodzaj: linia kroplująca, q: 0.99, p: 2.5}
+    S4: {zakres: rośliny sucholubne, rodzaj: linia kroplująca, q: 0.08, p: 2.5, uwaga: "otwierać razem z S5 albo zbiornik przeponowy (mały przepływ)"}
+    S5: {zakres: drzewa i żywopłot, rodzaj: pętle i linie kroplujące, q: 0.53, p: 2.5}
+    S6: {zakres: jadalne i winorośl, rodzaj: linia kroplująca, q: 0.42, p: 2.5}
+  pompa_DZ-P: {q_m3h: 2.5, p_bar: 4.2, zrodlo: WS-E6-15}
+
+# ------------------------------------------------------------------------------------------------ DOLNE ŹRÓDŁO POMPY CIEPŁA
+dolne_zrodlo_pc:
+  urzadzenie: HVAC-PC-12        # katalog_produktow.yaml — pompa solanka–woda 12 kW, PW IS D1: 3 × 100 m sond
+  sondy:
+    SG1: {xy: [2500, -22600], glebokosc_m: 100, model: PROBES, rejestr: WS-E6-01, pw_is: [1800, -27200]}
+    SG2: {xy: [10500, -22600], glebokosc_m: 100, model: PROBES, rejestr: WS-E6-01, pw_is: [10000, -28300]}
+    SG3: {xy: [18500, -22600], glebokosc_m: 100, model: PROBES, rejestr: WS-E6-01, pw_is: [17800, -27200]}
+  kolektor_w_gruncie: {xy: [1400, -22600], model: COLL, opis: "pień solanki x 1,40 — rowy 29,8 m (PW IS 45,9 m)"}
+  przejscie_do_domu: {xy: [1400, -9880], pom: '1.14', przepust: true, model: SOL_IN, do: SOL, rejestr: WS-E6-02, opis: "przez ścianę płd. 1.14 pod kolektor sond SOL"}
+  rowy_m: 29.8
+
+# ------------------------------------------------------------------------------------------------ KLIMATYZACJA
+klimatyzacja:
+  AC-Z: {box: [18200, -10850, 18550, -9950], pom: '1.05', obwod: RPral-Q14, model: ACZ, rev2_xy: [18300, -10400],
+         opis: "jednostka zewn. multi-split na wsporniku, ściana wsch.; nad nią kinkiet EL5 (WE-E6-29); w E6 bez gniazda serwisowego GZ02 (WE-E6-21: inwestor nie chce gniazd na elewacji)"}
+
+# ------------------------------------------------------------------------------------------------ KONSTRUKCJA I ARCHITEKTURA (adresaci WK)
+konstrukcja:
+  - {id: WK-E6-43, temat: "teren ogrodu nawieziony do P153,88–153,95 (ok. 315 m³ + 69 m³ ziemi urodzajnej)", adresat: autor PB}
+  - {id: WK-E6-44, temat: "cokół — izolacja przeciwwodna i XPS min. +0,30 nad nowym terenem", adresat: autor PB}
+  - {id: WK-E6-45, temat: "podmurówka oporowa przy ogrodzeniu zach., płd., wsch. (ok. 107 m)", adresat: konstruktor}
+  - {id: WK-E6-46, temat: "pergola 10,25 × 4,11: belka na ścianie kuchni i jadalni, 4 słupy, konsole termoizolacyjne", adresat: konstruktor}
+  - {id: WK-E6-47, temat: "płyta C20/25 12 cm pod jacuzzi (≈ 4 kN/m²)", adresat: konstruktor}
+  - {id: WK-E6-48, temat: "bruzda na profil LED nad bramą i w podsufitce wnęki + przepust kabla, przed tynkowaniem", adresat: konstruktor}
+  - {id: WK-E6-49, temat: "słupki szpaleru winorośli wbijane max 0,80 m (stopa podmurówki −0,95), po sondach PC", adresat: konstruktor}
+  - {id: WK-E6-50, temat: "posadowienie ZG (wkręty) i szklarni (cokół)", adresat: konstruktor}
+  - {id: WK-E6-51, temat: "kotwy huśtawki i wieży ≥ 4,0 m od sondy SG1", adresat: konstruktor}

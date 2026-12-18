@@ -204,8 +204,8 @@ def build_joinery_panels():
 
         if t in ('okladzina', 'okladzina_w3'):
             if t == 'okladzina_w3':
-                # 3 pasy dębowe rozdzielone 2 asymetrycznymi lustrami bliżej siebie (36 cm + filar 36 cm + 140 cm — 1:1 ze zdj. 3)
-                for idx_p, (x0p, x1p) in enumerate(((0, 760), (1120, 1480), (2880, w)), 1):
+                # 4 pasy dębowe rozdzielone 2 asymetrycznymi lustrami (38+110 cm) -> 119 cm bezpiecznego dębu przed drzwiami loftowymi!
+                for idx_p, (x0p, x1p) in enumerate(((0, 300), (680, 1100), (2200, 2795), (2795, w)), 1):
                     des(x0p + 2, x1p - 2, 0, d, 0, 2098, 'dab', f'panel Ś5-{idx_p}D')
                     des(x0p + 2, x1p - 2, 0, d, 2102, h, 'dab', f'panel Ś5-{idx_p}G')
             else:

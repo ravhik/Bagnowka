@@ -44,3 +44,13 @@ _Brak pętli CO._
 | ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |
 |---|---|---|---|---|---|
 | `W-1.14` | Wywiew | 30 | 1 szt. | 3000, -8000 | Wywiew kotłowni / techniki |
+
+## 5. Połączenia z terenem i ogrodem — E6 rev. H, czeka na akceptację (4 punkty)
+> Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
+
+| ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |
+|---|---|---|---|---|---|---|---|
+| `K-SL3` | elektryka | przepust trasy kablowej do ogrodu | -420, -9600 | w gruncie | — | w jednym wykopie z wodą, pod chodnikiem, do słupka przy grillu (rev. F) (4,8 m) | KT-10 UWAGA |
+| `WYJ-OG` | WOD-KAN | wyjście linii ogrodowej z domu | 400, -9880 | w gruncie | ZS1 | przez ścianę płd. 1.14 (PW IS: x 2,20 — pod ścianą kuchni); z zaworu ZS1 / zestawu wodomierzowego WODA | — |
+| `DOL` | WOD-KAN | dolewka wody z sieci do ZD | 0, -9880 | w gruncie | — | PE 25 z elektrozaworu DOL w 1.14 (rev2: 2,25; −8,95, RG/IO3.DO09), korytarz zach. i płd. do ZD, ok. 37 m | KT-10 UWAGA |
+| `SOL-IN` | dolne źródło PC | przejście rur solanki 3 sond | 1400, -9880 | w gruncie | SOL | przez ścianę płd. 1.14 pod kolektor sond SOL | — |

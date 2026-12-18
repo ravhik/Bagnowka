@@ -32,3 +32,6 @@
 | ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |
 |---|---|---|---|---|---|
 | `W-1.08` | Wywiew | 40 | 2 szt. | 12600, -10700 | Wywiew WC gościnnego |
+
+## 5. Połączenia z terenem i ogrodem — E6 rev. H, czeka na akceptację (0 punktów)
+_Brak przyłączy terenu w tym pomieszczeniu._

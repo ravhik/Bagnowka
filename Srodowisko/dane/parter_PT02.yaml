@@ -928,35 +928,34 @@ meble:
   - 3389
   - 2800
   - W
-  - 'Ściana od pralni SW09 (339×280 cm) 1:1 wg inspiracji 09.11.2026 zdj. 3: gładki fornir dąb naturalny (cienka fuga +2100)
-    + 2 asymetryczne lustra 0–280 cm bardzo blisko siebie (36 cm za konsolą + wąski filar dębowy 36 cm + 140 cm główne pełnopostaciowe)
-    z ukrytym LED K2'
+  - 'Ściana od pralni SW09 (339×280 cm): gładki fornir dąb (30 cm przy Dz1 | 38 cm wąskie lustro | 42 cm filar dębowy | 110
+    cm szerokie lustro | 119 cm bezpieczny pas dębu przy drzwiach loftowych — +24 cm zapasu ponad skrzydło 95 cm!)'
   - II
   - na wymiar
   E01:
   - '1.01'
   - konsola_w3
-  - 11245
-  - -6395
-  - 250
-  - 980
+  - 11260
+  - -6015
+  - 235
+  - 1100
   - 910
   - W
-  - Lewitująca drewnopodobna (dąb naturalny) konsola-szufladka na klucze 98×25×15 cm (h +760…+910) przecinająca wąskie lustro
-    36 cm i kończąca się równo z krawędzią środkowego filaru dębowego (1:1 ze zdj. 3)
+  - Lewitująca dębowa konsola-półka w samym narożniku przy drzwiach wejściowych Dz1 (110×23,5×15 cm, h +760…+910, zlicowana
+    z ościeżem Dz1 x=11260), przecina wąskie lustro 38 cm i kończy się równo na filarze dębowym
   - II
   - na wymiar
   E04:
   - '1.01'
   - pufa
-  - 11020
-  - -6075
+  - 11030
+  - -5625
   - 440
   - 440
   - 380
   - W
-  - Niska, miękka okrągła pufa tapicerowana bouclé greige Ø44×38 cm ustawiona centralnie bezpośrednio pod lewitującą konsolą
-    E01 (w osi wąskiego lustra, pełna wolna przestrzeń przed dużym lustrem 140 cm)
+  - Niska, miękka okrągła pufa bouclé greige Ø44×38 cm ustawiona pod lewitującą konsolą E01 w osi wąskiego lustra (narożnik
+    przy Dz1)
   - II
   - MEB-PUFA-WIAT
   E06:
@@ -969,7 +968,7 @@ meble:
   - 2800
   - N
   - 'Przeszklona ścianka loftowa do sufitu 162,5×280 cm (czarny mat RAL 9005, profil 32 mm, szprosy 700/1400/2100 mm, szkło
-    ESG Optiwhite): drzwi do sufitu 95×276 cm (światło 91 cm, otw. do 1.02) + stała witryna 58,5×276 cm'
+    ESG Optiwhite): drzwi do sufitu 95×276 cm (119 cm bezpiecznego dębu przed lustrem!) + stała witryna 58,5×276 cm'
   - I
   - na wymiar
   R00:

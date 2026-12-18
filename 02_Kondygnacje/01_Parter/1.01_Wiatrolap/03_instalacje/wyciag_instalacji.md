@@ -35,3 +35,11 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 | ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |
 |---|---|---|---|---|---|
 | `W-1.01` | Wywiew | 20 | 1 szt. | 10600, -7400 | Wywiew ze strefy wejściowej |
+
+## 5. Połączenia z terenem i ogrodem — E6 rev. H, czeka na akceptację (2 punkty)
+> Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
+
+| ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |
+|---|---|---|---|---|---|---|---|
+| `LW` | oświetlenie | grupa LW: LED we wnęce wejściowej (36,9 W) | — | — | RG-Q42 | zasilacz 24 V w garażu; profil 5,3 m w podsufitce +2,30 | KT-13 NIE |
+| `K-F` | elektryka | przepust trasy kablowej do ogrodu | 8600, -4440 | w gruncie | — | oprawy frontu: wzdłuż wsch. krawędzi dojścia (x 11,70) i y 5,45 do grabu F3 (22,3 m) | — |
