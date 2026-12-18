@@ -2,7 +2,7 @@ pomieszczenie: '1.13'
 nazwa: Spiżarnia
 kondygnacja: Parter
 powierzchnia_m2: 5.02
-status: 'PROJEKT_V2_DO_AKCEPTACJI (układ równoległy bez martwych narożników + drzwi pivotowe KB-2 + mikrofalówka w regale + wolne okno O11)'
+status: 'PROJEKT_V3_DO_AKCEPTACJI (proste otwarte półki bez szuflad, blat pod oknem O11 z pustą strefą przed oknem, otwarty narożnik NE bez przegród, mikrofalówka na półce PW-2, drzwi pivotowe KB-2 57+57)'
 posadzka:
   kod: P1
   mat: gres
@@ -13,52 +13,40 @@ posadzka:
   opis: Gres rektyfikowany 120×60 mat R10 (bez pętli CO — pomieszczenie chłodne)
 drzwi_pivot:
   id: KB-2
-  szer_skrzydla_mm: 1159
-  x_zakres_mm: [4721, 5880]
-  os_pivot_mm: [5620, -9570]
-  ramie_wew_mm: 899
-  ramie_zew_mm: 260
-  swiatlo_przejscia_mm: 857
-  podzial_frontu_od_kuchni: '2 równe moduły optyczne 580 + 579 mm (frez 3 mm), linia blatu +910, nadstawka +2200 — spójne ze słupkiem piekarnika 600 mm i lodówką 960 mm (2×480)'
-  okucie: 'Ukryty zawias pivotowy górny+dolny (np. FritsJurgens System One / Argenta Pivotica Pro) z blokadą otwarcia 90°'
+  szer_skrzydla_mm: 1140
+  x_zakres_mm: [4740, 5880]
+  os_pivot_mm: [5639, -9592]
+  ramie_wew_mm: 900
+  ramie_zew_mm: 240
+  swiatlo_przejscia_mm: 860
+  podzial_frontu_od_kuchni: '2 równe kwatery optyczne 570 + 570 mm (fuga 3 mm), spójne ze słupkiem piekarnika 600 mm i nadstawką lodówki 450 + 450 mm (zero wąskiego paska 24 cm!); wspólna linia +2200 i cokół 100 mm'
+  okucie: 'Zawias pivotowy podłogowo-sufitowy z samozamykaczem i blokadą 90° (ref. FritsJurgens System M+)'
 meble: {}
-zabudowa_v2:
-  uklad: 'Dwurzędowy równoległy (Zachód PW gł. 45 cm + Wschód PE gł. 60 cm) z przejściem 152 cm — ZERO martwych narożników, okno O11 w 100% wolne'
+zabudowa_v3:
+  zasady:
+    - 'ZERO szuflad — 100% proste, otwarte półki'
+    - 'Blat pod oknem O11 (104,5 × 50 cm, h +91 cm) płynnie połączony w L z blatem wschodnim (181 × 60 cm)'
+    - 'NAPRZECIWKO OKNA O11 NIC NIE STOI — 100% wolny blat przeładunkowy przed oknem'
+    - 'ZERO martwych narożników: blat odsunięty 50,5 cm od regału PW-3 (wolny dostęp do podłogi) + otwarta półka narożna L w rogu NE bez słupka i przegród'
+    - 'Mikrofalówka przeniesiona z blatu na prostą półkę regału zachodniego PW-2 (+108 cm)'
   sciana_zachodnia_PW:
-    wymiary_mm: '1800 × 450 × 2650 (3 równe moduły 600+600+600 mm)'
+    wymiary_mm: '1795 × 415 × 2480 (3 otwarte regały półkowe 60+60+60 cm, ZERO szuflad)'
     moduly:
       - id: PW-1
         strefa: 'Wejściowy (płd., 60 cm)'
-        dol: '2 głębokie szuflady pełny wysuw (wys. 35 cm) — ciężkie zapasy: zgrzewki wody, mleko, napoje, karma psa w pojemniku'
-        srodek: '3 półki szybki dostęp (h 85–175 cm) — makarony, kasze, ryż, mąka, cukier, płatki, pieczywo, przyprawy zapasowe'
-        gora: '2 półki górne (h 175–265 cm) — ręczniki papierowe, folie, worki'
+        polki: 'z = 38 / 73 / 108 / 143 / 178 / 213 cm (6 prostych półek)'
+        przechowywanie: 'Dół: zgrzewki wody, mleko, napoje; środek: słoiki, puszki, makarony, ryż, kasze, mąka, cukier, oleje, płatki; góra: kosze z zapasem papieru'
       - id: PW-2
         strefa: 'Centralny — mikrofalówka i przetwory (60 cm)'
-        dol: '3 szuflady (40 cm pionowe butelki/oleje/ocet; 30 cm puszki/konserwy; 22 cm akcesoria pieczenia, waga, torebki)'
-        srodek: 'OTWARTA WNĘKA NA MIKROFALÓWKĘ (564×390×445 mm, h +1020..+1410, gniazdo GN29 z tyłu, LED Sp2b)'
-        gora: '3 półki (h 142–265 cm) — słoiki, przetwory, dżemy, herbaty, zapas kawy'
+        polki: 'z = 38 / 73 / 106 (MIKROFALÓWKA na +108 cm, gniazdo GN29 z tyłu) / 148 / 181 / 214 cm'
+        przechowywanie: 'Dół: karma psa w pojemniku 25 l, słoiki, puszki; +108 cm: MIKROFALÓWKA (40 cm wnęki wentylacyjnej); góra: kawa, herbata, przyprawy zapasowe, wypieki, kosze sezonowe'
       - id: PW-3
-        strefa: 'Północny przy oknie O11 — warzywa i sezonowe (60 cm)'
-        dol: '3 wysuwane ażurowe skrzynki wentylowane — ziemniaki, cebula, warzywa korzeniowe, owoce (pełny dostęp bez narożnika!)'
-        srodek: '2 półki (h 102–175 cm) — duże garnki okazjonalne, brytfanny, słoiki wielkogabarytowe'
-        gora: '2 półki górne (h 175–265 cm) — słoiki do wekowania, lodówka turystyczna, termosy'
-  sciana_wschodnia_PE:
-    wymiary_mm: '1800 × 600 × 2650 (3 równe moduły 600+600+600 mm, blat konglomerat B1 na h +910, półki +1560/+1900/+2240 z LED Sp2a)'
-    moduly:
-      - id: PE-1
-        strefa: 'Wejściowy (płd., 60 cm)'
-        pod_blatem: 'Chłodziarka/zamrażarka podblatowa 55×58×85 cm (kratka wentylacyjna w blacie, zasilanie GN27 w PE-2)'
-        blat: 'Stacja robota planetarnego + wolny pas roboczy (gniazdo GN83 na ścianie)'
-      - id: PE-2
-        strefa: 'Centralny (60 cm)'
-        pod_blatem: '3 szuflady pełny wysuw — końcówki robota/łopatki, kosze i blachy AirFryera/miski, torby zakupowe/pojemniki'
-        blat: 'Opiekacz + blender / wolny blat odkładczy przy mikrofalówce po drugiej stronie (gniazdo GN83)'
-      - id: PE-3
-        strefa: 'Północny pod wywiewem W-1.13 (60 cm)'
-        pod_blatem: 'Wysuwany moduł segregacji dodatkowej (2 duże kosze na szkło i papier/karton)'
-        blat: 'AirFryer — dokładnie pod wywiewem W-1.13 (50 m³/h, Z-6) na dedykowanym obwodzie RA-Q26 (gniazdo GN28)'
-  sciana_polnocna_O11:
-    zasada: 'NAPRZECIWKO OKNA O11 NIC NIE STOI — 100% wolne dojście do okna podawczego z garażu'
-    parapet_przeladunkowy: 'Wzmocniony parapet/półka z konglomeratu B1 na h +910 (szer. 960 × gł. 350 mm, zlicowany z blatem PE) na odstawianie toreb i zgrzewek z garażu'
-    pod_parapetem: 'Wolna podłoga — płaski schowek na składany 2-stopniowy stołek-drabinkę (sięganie na górne półki +224 cm) i miejsce na rozpakowanie skrzynek'
-    pas_zachodni_obok_okna: '495 mm wolnej ściany między PW-3 a oknem O11 — szyna ścienna z hakami na torby zakupowe i fartuch'
+        strefa: 'Północny przy oknie O11 (60 cm — pełny dostęp od podłogi dzięki 50,5 cm luzu od blatu PN!)'
+        polki: 'z = 38 / 73 / 108 / 143 / 178 / 213 cm (6 prostych półek)'
+        przechowywanie: 'Dół: segregacja szkło + papier, duże garnki i brytfanny; środek: zamykany pojemnik na chemię domową, chlebak/pieczywo, ręczniki papierowe; góra: worki, folie, kosze sezonowe'
+  blat_L_PN_i_PE:
+    blat: 'Konglomerat B1 20 mm, h +910 mm: odcinek pod oknem O11 (x=4660..6305, gł. 50 cm) + odcinek wschodni (y=-8825..-7015, gł. 60 cm)'
+    na_blacie_pod_oknem: '100% PUSTY BLAT PRZEŁADUNKOWY (x=4660..5650) — nic nie stoi przed oknem O11!'
+    na_blacie_wschodnim: 'Od wejścia w głąb (poza światłem okna): robot planetarny → opiekacz → blender → AirFryer w rogu NE bezpośrednio pod wywiewem W-1.13 (50 m³/h)'
+    pod_blatem: 'Chłodziarka podblatowa 55×58×85 przy wejściu wsch. + ciągła OTWARTO-NAROŻNA prosta półka L na z=+45 cm (ZERO słupka w rogu NE, ZERO szuflad!). Pod oknem na podłodze: 3 wyjmowane drewniane skrzynki ażurowe na warzywa/owoce; na półce pod oknem: kosze wiklinowe na torby; w otwartym narożniku NE i pod PE: duże garnki, kosze AirFryera, misy robota'
+    polki_gorne: '3 proste półki dębowe PE1 nad blatem wsch. (gł. 30 cm, +156/+190/+224 cm, LED Sp2a pod dolną) + 1 prosta półka dębowa PN0 nad nadprożem okna O11 (+206 cm, LED Sp2b doświetlający blat przeładunkowy)'

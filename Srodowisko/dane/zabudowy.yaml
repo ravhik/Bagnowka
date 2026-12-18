@@ -66,18 +66,17 @@ ciagi:
       - {id: KK-P1, x: [-168, 0], y: [-480, -460], z: [1560, 2780], mat: F4, opis: "okładzina trzpienia T-0.2 — czoło"}
       - {id: KK-P2, x: [-20, 0], y: [-460, 0], z: [1560, 2780], mat: F4, opis: "okładzina trzpienia T-0.2 — bok"}
   KB:
-    nazwa: "Kuchnia — wysoka zabudowa w kaszmirze: lodówka, ukryte drzwi, schowek przejścia, słupek piekarnika"
+    nazwa: "Kuchnia — wysoka zabudowa w kaszmirze: lodówka, ukryte drzwi pivotowe, słupek piekarnika"
     pom: "1.11"
     pocz: [3761, -9015]
     rot: 0
     korpus: {gl: 581, z: [100, 2780]}
     front: F4
     cokol: COK
-    frez: [890, 910]                         # linia blatu: od schowka przez słupek piekarnika do końca zabudowy schodów
+    frez: [890, 910]                         # linia blatu: przez słupek piekarnika do końca zabudowy schodów
     moduly:
-      - {id: KB-1, nr: "11", x: 0, szer: 979, uklad: OTW, opis: "Wnęka lodówki 90 (70 + 2 × 10 cm wentylacji) z nadstawką; prawy bok 6 cm = słupek zawiasowy drzwi", agd: K-LOD, fronty: [[2200, 2780, drzwi2]], boczki: F4, boczek_P: 60, wylozenie: GRAFIT, nadstawka: [2200, 2780], zawartosc: [{co: "nadstawka: naczynia sezonowe; gniazdo GN18"}]}
-      - {id: KB-2, nr: "13", x: 979, szer: 900, uklad: DRZWI, ifc: [IfcDoor, DOOR], opis: "Ukryte drzwi spiżarni 90 × 220 w licu frontów, otwierane do tunelu, zawiasy przy lodówce, samozamykacz z blokadą", drzwi: {z: [8, 2200], zawias: L, do_srodka: true, w_licu: true, grub: 46, okladzina: 12, dol: COK, kat: 90}, panel: [2200, 2780]}
-      - {id: KB-3, nr: "15", x: 1879, szer: 240, uklad: SCH, korpus_do: 2600, schowek_do: 2200, polki: [300, 600, 900, 1200, 1500, 1830], wnetrze: F2, opis: "Schowek przejścia: stały front 24, od strony przejścia 7 dębowych półek gł. 20 — przyprawy, oleje, słoiki", zawartosc: [{co: "butelki, oleje"}, {co: "słoiki, kasze"}, {co: "przyprawy"}]}
+      - {id: KB-1, nr: "11", x: 0, szer: 979, uklad: OTW, opis: "Wnęka lodówki 90 (70 + 2 × 10 cm wentylacji) z nadstawką 45 + 45; prawy bok 6 cm = słupek ościeża drzwi", agd: K-LOD, fronty: [[2200, 2780, drzwi2]], boczki: F4, boczek_P: 60, wylozenie: GRAFIT, nadstawka: [2200, 2780], zawartosc: [{co: "nadstawka: naczynia sezonowe; gniazdo GN18"}]}
+      - {id: KB-2, nr: "13", x: 979, szer: 1140, uklad: DRZWI, ifc: [IfcDoor, DOOR], opis: "Ukryte drzwi pivotowe spiżarni 114 × 220 (podział wizualny 57 + 57, spójny z 60 piekarnika); zawias pivotowy cofnięty 24 cm od strony piekarnika (90 cm w głąb tunelu, 24 cm na zewnątrz)", drzwi: {z: [8, 2200], zawias: P, pivot: 240, fuga_pion: 570, do_srodka: true, w_licu: true, grub: 46, okladzina: 12, dol: COK, kat: 90}, panel: [2200, 2780]}
       - {id: KB-4, nr: "14", x: 2119, szer: 600, uklad: SL, cokol_ciagly: true, opis: "Słupek piekarnika do sufitu: 2 szuflady, piekarnik z drzwiami chowanymi, klapa, blenda przed biegiem schodów", agd: K-PIEK, korpus_do: 2220, polki: [910, 1523, 1870], bok_L: F4, bok_P: F4,
          fronty: [[100, 495, szuflada], [495, 890, szuflada], [1505, 2200, klapa], [2200, 2780, panel]], zawartosc: [{co: "blachy, formy do ciast", wklad: blachy}, {co: "naczynia żaroodporne, rękawice", wklad: naczynia}, {co: "mikser, waga, formy"}]}
     panele:
@@ -135,41 +134,21 @@ ciagi:
     panele:
       - {id: KS-P1, x: [500, 519], y: [-359, 0], z: [0, 890], mat: F2, opis: "bok widoczny od strony hokera"}
   PW:
-    nazwa: "Spiżarnia — regał zachodni"
+    nazwa: "Spiżarnia — regał zachodni (proste półki, bez szuflad; wnęka na mikrofalówkę w PW-2)"
     pom: "1.13"
     pocz: [3740, -8815]
     rot: 90
-    korpus: {gl: 395, z: [0, 2480]}
+    korpus: {gl: 415, z: [0, 2480]}
     front: F3
     moduly:
-      - {id: PW-1, nr: "31", x: 0, szer: 598, uklad: REG, opis: "Regał zapasów 60 × 40 × 248", polki: [380, 730, 1080, 1430, 1780, 2130], zawartosc: [{co: "zgrzewki wody, napoje"}, {co: "słoiki, przetwory"}, {co: "puszki"}, {co: "makarony, ryż, kasze"}, {co: "mąka, cukier, olej"}, {co: "płatki, przekąski"}, {co: "zapas papieru"}]}
-      - {id: PW-2, nr: "31", x: 598, szer: 599, uklad: REG, opis: "Regał zapasów 60 × 40 × 248", polki: [380, 730, 1080, 1430, 1780, 2130], zawartosc: [{co: "karma psa w zamykanym pojemniku 25 l"}, {co: "słoiki, przetwory"}, {co: "puszki, sosy"}, {co: "przyprawy zapasowe, herbaty"}, {co: "wypieki: formy, dodatki"}, {co: "przekąski"}, {co: "rzadko używane"}]}
-      - {id: PW-3, nr: "31", x: 1197, szer: 598, uklad: REG, opis: "Regał zapasów 60 × 40 × 248 (dół dostępny od strony blatu)", polki: [380, 730, 1080, 1430, 1780, 2130], zawartosc: [{co: "segregacja: szkło, papier"}, {co: "rzadko używane garnki"}, {co: "chemia domowa — zamykany pojemnik"}, {co: "chleb, pieczywo"}, {co: "ręczniki papierowe"}, {co: "worki, folie"}, {co: "rzadko używane"}]}
-  PN:
-    nazwa: "Spiżarnia — pod blatem przy oknie O11"
-    pom: "1.13"
-    pocz: [4140, -7040]
-    rot: 0
-    korpus: {gl: 555, z: [0, 890]}
-    front: F3
-    moduly:
-      - {id: PN-1, nr: "32", x: 0, szer: 770, uklad: REG, opis: "Półki otwarte 77 pod blatem zakupowym", polki: [470], zawartosc: [{co: "skrzynki na warzywa i owoce"}, {co: "kosze wiklinowe"}]}
-      - {id: PN-2, nr: "32", x: 770, szer: 770, uklad: REG, opis: "Półki otwarte 77 pod blatem zakupowym", polki: [470], zawartosc: [{co: "skrzynki na napoje"}, {co: "torby zakupowe, lodówka turystyczna"}]}
-      - {id: PN-3, nr: "32", x: 1540, szer: 600, uklad: REG, opis: "Półka narożna otwarta", polki: [470], bez_bokow: P, zawartosc: [{co: "narożnik: duże garnki"}, {co: "narożnik: sprzęt sezonowy"}]}
-  PE:
-    nazwa: "Spiżarnia — pod blatem wschodnim"
-    pom: "1.13"
-    pocz: [6280, -7640]
-    rot: 270
-    korpus: {gl: 570, z: [0, 890]}
-    front: F3
-    moduly:
-      - {id: PE-1, nr: "33", x: 0, szer: 565, uklad: REG, opis: "Półki otwarte 57 pod urządzeniami", polki: [320, 600], zawartosc: [{co: "misy i końcówki robota planetarnego"}, {co: "blachy, kosze AirFryera"}, {co: "pojemniki"}]}
+      - {id: PW-1, nr: "31", x: 0, szer: 598, uklad: REG, opis: "Regał zapasów 60 × 41,5 × 248 — proste półki", polki: [380, 730, 1080, 1430, 1780, 2130], zawartosc: [{co: "zgrzewki wody, mleko, napoje"}, {co: "słoiki, przetwory"}, {co: "puszki, sosy"}, {co: "makarony, ryż, kasze"}, {co: "mąka, cukier, oleje"}, {co: "płatki, przekąski"}, {co: "kosze: zapas papieru"}]}
+      - {id: PW-2, nr: "31", x: 598, szer: 599, uklad: REG, opis: "Regał zapasów 60 × 41,5 × 248 — półka na mikrofalówkę (+108 cm)", polki: [380, 730, 1060, 1480, 1810, 2140], zawartosc: [{co: "karma psa w pojemniku 25 l"}, {co: "słoiki, przetwory"}, {co: "misy, zapasy sypkie"}, {co: "MIKROFALÓWKA (+108 cm, GN29 z tyłu)"}, {co: "kawa, herbata, przyprawy zapasowe"}, {co: "wypieki: formy, dodatki"}, {co: "kosze: rzadko używane"}]}
+      - {id: PW-3, nr: "31", x: 1197, szer: 598, uklad: REG, opis: "Regał zapasów 60 × 41,5 × 248 (pełny dostęp od podłogi — 50,5 cm luzu do blatu pod oknem!)", polki: [380, 730, 1080, 1430, 1780, 2130], zawartosc: [{co: "segregacja: szkło, papier"}, {co: "rzadko używane garnki, brytfanny"}, {co: "chemia domowa — zamykany pojemnik"}, {co: "pieczywo, chlebak"}, {co: "ręczniki papierowe"}, {co: "worki, folie, papier do pieczenia"}, {co: "kosze: sezonowe"}]}
 
 blaty:                     # wielokąty w osiach budynku; wyciecia: obiekt, którego otwór jest wycinany
   B-KA: {pom: "1.11", z: [890, 910], mat: B1, poly: [[2635, -13185], [3261, -13185], [3261, -9637], [3761, -9637], [3761, -8975], [2783, -8975], [2783, -9455], [2635, -9455]], wnika_w: O1, wyciecia: [K-ZLEW, K-PLYTA], opis: "Blat w kształcie L: ciąg zach. 421 × 62,6 + kącik kawowy 96 × 66, wejście w ościeże O1, wycięcie 14,8 × 48 na trzpień T-0.2"}
   B-KC: {pom: "1.11", z: [890, 910], mat: B1, poly: [[4558, -13185], [5558, -13185], [5558, -10785], [4558, -10785]], opis: "Blat półwyspu 240 × 100 dosunięty do ściany, nawis 38 od hokerów; od strony wejścia schodzi bokiem do posadzki"}
-  B-P: {pom: "1.13", z: [890, 910], mat: B1, poly: [[4140, -7015], [6305, -7015], [6305, -8825], [5685, -8825], [5685, -7615], [4140, -7615]], opis: "Blat spiżarni w kształcie L: pod oknem O11 (zakupy) i na ścianie wschodniej (urządzenia)"}
+  B-P: {pom: "1.13", z: [890, 910], mat: B1, poly: [[4660, -7015], [6305, -7015], [6305, -8825], [5705, -8825], [5705, -7515], [4660, -7515]], opis: "Blat spiżarni w kształcie L: wolny blat przeładunkowy pod oknem O11 (104,5 × 50) + blat roboczy AGD na ścianie wschodniej (181 × 60); odsunięty 50,5 cm od regału PW-3"}
 
 okladziny:                 # płyty na ścianach i lekkie ścianki: rect w rzucie, z
   O-S7a: {pom: "1.11", rect: [2635, -13185, 2655, -11820], z: [910, 1560], mat: "Ś7", opis: "pas nad blatem płd. od okna, do spodu okapu"}
@@ -180,15 +159,15 @@ okladziny:                 # płyty na ścianach i lekkie ścianki: rect w rzuci
   O-S7e: {pom: "1.11", rect: [2783, -9455, 2803, -8975], z: [910, 1560], mat: "Ś9", opis: "okładzina trzpienia T-0.2 — bok"}
   S1-OB: {pom: "1.13", rect: [4385, -8825, 4700, -8695], z: [0, 2350], mat: GK, opis: "obudowa pionu S1 po przesunięciu (P-47), z rewizją"}
   S1-OG: {pom: "1.13", rect: [4385, -8825, 5600, -8660], z: [2350, 2800], mat: GK, opis: "obudowa odsadzki pionu S1 pod stropem, nad drzwiami"}
+  PB-BL: {pom: "1.13", rect: [4660, -7505, 4678, -7015], z: [0, 890], mat: F3, opis: "lewy bok nośny blatu pod oknem O11 (otwarte półki pod blatem, bez słupka narożnego)"}
+  PB-BP: {pom: "1.13", rect: [5725, -8233, 6305, -8215], z: [0, 890], mat: F3, opis: "przegroda oddzielająca chłodziarkę podblatową od otwartych półek narożnych L"}
 
-polki:                     # półki otwarte spiżarni, gł. 30; pierwsza +1,56 — 65 cm nad blatem (dostęp do urządzeń od góry)
-  PN1: {pom: "1.13", rect: [4140, -7315, 4660, -7015], z: [2060, 2400], grub: 18, mat: F2}
-  PN0: {pom: "1.13", rect: [4660, -7255, 5620, -7015], z: [2060], grub: 18, mat: F2, led: Sp2c}
-  PN2: {pom: "1.13", rect: [5620, -7315, 6005, -7015], z: [1560, 1900, 2240], grub: 18, mat: F2}
-  PE1: {pom: "1.13", rect: [6005, -8825, 6305, -7015], z: [1560, 1900, 2240], grub: 18, mat: F2, led: Sp2a}
+polki:                     # półki otwarte spiżarni — proste półki, zero szuflad, brak przegród w narożniku NE
+  PB-L: {pom: "1.13", nr: "32", poly: [[4678, -7015], [6305, -7015], [6305, -8215], [5725, -8215], [5725, -7495], [4678, -7495]], z: [450], grub: 18, mat: F3, opis: "Otwarta półka podblatowa narożna L (bez słupka w narożniku NE — pełny dostęp z obu stron)"}
+  PN0: {pom: "1.13", rect: [4660, -7275, 6005, -7015], z: [2060], grub: 18, mat: F2, led: Sp2b, opis: "Półka dębowa nad nadprożem okna O11 z profilem LED Sp2b"}
+  PE1: {pom: "1.13", rect: [6005, -8825, 6305, -7015], z: [1560, 1900, 2240], grub: 18, mat: F2, led: Sp2a, opis: "3 półki dębowe nad blatem wschodnim (gł. 30, LED Sp2a pod dolną)"}
 
-skrzynki:                  # pod blatem płn. spiżarni
-  - {pom: "1.13", rect: [4190, -7560, 4520, -7120], z: [20, 320]}
-  - {pom: "1.13", rect: [4550, -7560, 4880, -7120], z: [20, 320]}
-  - {pom: "1.13", rect: [4950, -7560, 5280, -7120], z: [20, 320]}
-  - {pom: "1.13", rect: [5320, -7560, 5650, -7120], z: [20, 320]}
+skrzynki:                  # 3 wyjmowane skrzynki ażurowe na warzywa/owoce pod blatem pod oknem O11
+  - {pom: "1.13", rect: [4710, -7470, 5020, -7070], z: [20, 320]}
+  - {pom: "1.13", rect: [5050, -7470, 5360, -7070], z: [20, 320]}
+  - {pom: "1.13", rect: [5390, -7470, 5700, -7070], z: [20, 320]}

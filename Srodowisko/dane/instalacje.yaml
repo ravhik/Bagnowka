@@ -95,11 +95,11 @@ punkty:
   typ: TT-OBECNOSC
   pom: '1.13'
   br: sterowanie
-  xy: [5000, -8440]
+  xy: [4945, -8300]
   z: 2800
   rot: 0
   mont: sufit
-  opis: Czujnik obecności PIR/HF 24 V DC, wyjście NO → Sp1, Sp2
+  opis: Czujnik obecności PIR/HF 24 V DC, wyjście NO → Sp1, Sp2 (poza belką Poz-0.5)
   rozdz: R-AUT
   obwod: — (SELV 24 V z PS24)
   kabel: C109
@@ -107,7 +107,25 @@ punkty:
   od: R-AUT
   dl_m: '9'
   ster: IO1.DI09
-  zrodlo: E4B
+  zrodlo: E4B / Spiżarnia v3
+- id: KL-Sp
+  typ: EL-KL
+  pom: '1.13'
+  br: sterowanie
+  xy: [4640, -8825]
+  z: 1100
+  rot: 180
+  mont: sciana
+  par: {klaw: 1}
+  opis: 'Przycisk 1-klaw. 24 V po lewej stronie wejścia (poza strefą skrzydła pivotowego): ręczne zał./wył. Sp1+Sp2'
+  rozdz: R-AUT
+  obwod: — (SELV 24 V z PS24)
+  kabel: C109b
+  przewod: U/UTP Cat.6
+  od: R-AUT
+  dl_m: '9'
+  ster: k1→IO1.DI09 (równolegle z CZ4)
+  zrodlo: Spiżarnia v3
 - id: GN14
   typ: EL-GN4
   pom: '1.09'
@@ -385,11 +403,11 @@ punkty:
   typ: EL-GN2
   pom: '1.13'
   br: gniazda
-  xy: [6305, -7800]
+  xy: [6305, -7320]
   z: 1100
   rot: 270
   mont: sciana
-  opis: 'Spiżarnia, blat wsch. A: AirFryer + rezerwa (2 × 2P+Z)'
+  opis: 'Spiżarnia, blat wsch. płn.: AirFryer + rezerwa (2 × 2P+Z, dedykowany obwód RA-Q26)'
   rozdz: R-AUT
   obwod: RA-Q26
   kabel: C111
@@ -397,16 +415,16 @@ punkty:
   od: R-AUT
   dl_m: '10'
   ster: —
-  zrodlo: P2
+  zrodlo: P2 / Spiżarnia v3
 - id: GN29
   typ: EL-GN2
   pom: '1.13'
   br: gniazda
-  xy: [6305, -8250]
-  z: 1100
-  rot: 270
+  xy: [3735, -7918]
+  z: 1200
+  rot: 90
   mont: sciana
-  opis: 'Spiżarnia, blat wsch. B: mikrofalówka + robot planetarny (2 × 2P+Z)'
+  opis: 'Spiżarnia, ściana zach. PW-2 za mikrofalówką (2 × 2P+Z, obwód RA-Q27)'
   rozdz: R-AUT
   obwod: RA-Q27
   kabel: C112
@@ -414,7 +432,7 @@ punkty:
   od: R-AUT
   dl_m: '10'
   ster: —
-  zrodlo: P2
+  zrodlo: P2 / Spiżarnia v3
 - id: W4
   typ: EL-PUSZKA-3F
   pom: '1.11'
@@ -623,11 +641,11 @@ punkty:
   typ: TT-CZUJKA-SUF
   pom: '1.13'
   br: sswin
-  xy: [4400, -7800]
+  xy: [4945, -7320]
   z: 2800
   rot: 0
   mont: sufit
-  opis: Czujka ciepła, spiżarnia, sufit
+  opis: Czujka ciepła, spiżarnia, sufit w osi przejścia
   rozdz: SATEL
   obwod: — (SATEL)
   kabel: C266
@@ -879,11 +897,11 @@ punkty:
   typ: EL-GN2
   pom: '1.13'
   br: gniazda
-  xy: [4190, -7015]
+  xy: [6305, -8180]
   z: 1100
-  rot: 0
+  rot: 270
   mont: sciana
-  opis: 'Spiżarnia, blat pod oknem: rezerwa na urządzenie (2 × 2P+Z)'
+  opis: 'Spiżarnia, blat wsch. środek/wejście: opiekacz, blender, robot planetarny (2 × 2P+Z)'
   rozdz: R-AUT
   obwod: RA-Q26
   kabel: C468 (nowy)
@@ -891,7 +909,7 @@ punkty:
   od: GN28
   dl_m: '5'
   ster: —
-  zrodlo: P2
+  zrodlo: P2 / Spiżarnia v3
 oprawy:
 - {id: Ku1e, typ: OSW-DL-36, pom: "1.11", xy: [3000, -9600], z: 2800, rot: 0, lm: 900, rozsyl: 36, cct: 3000 K, cri: "≥ 95, R9 > 50", ster: IO1.DO01 (Ku1), obwod: RA-Q02, opis: "Linia blatu x 3,00, rytm ok. 0,70 m; 12,5 cm przed licem szafki kącika kawowego (w E5 wypadała nad szafką)", zrodlo: pilotaż P1}
 - {id: Ku1d, typ: OSW-DL-36, pom: "1.11", xy: [3000, -10270], z: 2800, rot: 0, lm: 900, rozsyl: 36, cct: 3000 K, cri: "≥ 95, R9 > 50", ster: IO1.DO01 (Ku1), obwod: RA-Q02, opis: "Linia blatu; oś modułu zmywarki (−9,97…−10,57)", zrodlo: E4B}
@@ -910,7 +928,7 @@ oprawy:
 - {id: S1b, typ: OSW-SPOT-20, pom: "1.09", xy: [12490, -12900], z: 2800, rot: 0, lm: 500, rozsyl: 20, cel: [12490, -12613, 1100], cct: 2700 K, cri: "≥ 95", ster: DIM1.O1 (S1), obwod: RA-Q01, opis: "Oś kominka (11,52…13,46); 0,29 m od lica — światło ślizgowe na okładzinie", zrodlo: E4B}
 - {id: S2a, typ: OSW-DL-36, pom: "1.09", xy: [12300, -13760], z: 2800, rot: 0, lm: 900, rozsyl: 36, cct: 2700 → 1800 K (dim-to-warm), cri: "≥ 95", ster: DIM1.O2 (S2), obwod: RA-Q01, opis: "x: połowa odstępu stolik–szafka RTV; y: oś TV + 1,30 = linia boku szafki RTV; 0,62 m od głowy w fotelu", zrodlo: E4B}
 - {id: S2b, typ: OSW-DL-36, pom: "1.09", xy: [12300, -16360], z: 2800, rot: 0, lm: 900, rozsyl: 36, cct: 2700 → 1800 K (dim-to-warm), cri: "≥ 95", ster: DIM1.O2 (S2), obwod: RA-Q01, opis: "Symetrycznie: oś TV − 1,30 = linia drugiego boku szafki", zrodlo: E4B}
-- {id: Sp1, typ: OSW-NAT-56, pom: "1.13", xy: [5000, -7880], z: 2800, rot: 90, lm: 1600, rozsyl: 120, cct: 4000 K, cri: "≥ 80", ster: IO1.DO04 (Sp1), obwod: RA-Q02, opis: oś przejścia spiżarni, zrodlo: E4B}
+- {id: Sp1, typ: OSW-NAT-56, pom: "1.13", xy: [4945, -7820], z: 2800, rot: 90, lm: 1600, rozsyl: 120, cct: 4000 K, cri: "≥ 80", ster: IO1.DO04 (Sp1), obwod: RA-Q02, opis: oś przejścia spiżarni, zrodlo: E4B}
 led:
 - id: Ku3
   pom: '1.11'
@@ -984,26 +1002,24 @@ led:
   linie:
   - - [6040, -8800]
     - [6040, -7040]
-  - - [5640, -7290]
-    - [6000, -7290]
   lm_m: 600
   cct: 4000 K
   cri: ≥ 80
   ster: IO1.DO06
-  opis: LED pod najniższą półką wsch.
+  opis: LED pod najniższą półką wsch. PE1
   obwod: RA-Q02
   z: 1545
 - id: Sp2b
   pom: '1.13'
   rodzaj: profil
   linie:
-  - - [4170, -7240]
-    - [5600, -7240]
+  - - [4680, -7240]
+    - [5980, -7240]
   lm_m: 600
   cct: 4000 K
   cri: ≥ 80
   ster: IO1.DO06
-  opis: LED pod najniższą półką płn.
+  opis: LED pod półką nad oknem O11 (doświetla wolny blat przeładunkowy)
   obwod: RA-Q02
   z: 2045
 - id: Ku6
@@ -1049,11 +1065,11 @@ wentylacja:
 - id: W-1.13
   typ: TE-NAWIEW
   pom: '1.13'
-  xy: [4400, -7250]
+  xy: [5950, -7320]
   z: 2800
   rodzaj: wywiew
-  q: 20
-  zrodlo: PW IS / E4B
+  q: 50
+  zrodlo: PW IS / Z-6 (Spiżarnia v3)
 - id: KN-1.11
   typ: TE-KN-160
   pom: '1.11'

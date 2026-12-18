@@ -550,15 +550,15 @@
   "Sp2b": [
    "1.13",
    "L",
-   4150,
-   -7920,
-   1405,
+   5330,
+   -7240,
+   2045,
    "IO1.DO06",
    "RA-Q02",
    "C348",
-   "Profil LED 24 V w górnej ściance wnęki mikrofalówki PW-2 (ściana zachodnia)",
+   "Profil LED 24 V pod półką dębową PN0 nad oknem O11 (doświetla wolny blat przeładunkowy)",
    "R-AUT",
-   "Spiżarnia v2",
+   "Spiżarnia v3",
    ""
   ],
   "PG1": [
@@ -1592,10 +1592,10 @@
    "—",
    "RA-Q08",
    "C110",
-   "Chłodziarka podblatowa PE-1: gniazdo 2P+Z 16 A w sąsiednim module PE-2 (dostęp po wyjęciu szuflady)",
+   "Chłodziarka podblatowa: gniazdo 2P+Z 16 A na ścianie wsch. za otwartą półką podblatową PB-L (dostęp bez odsuwania)",
    "R-AUT",
-   "Spiżarnia v2",
-   "wtyczka za półkami PE-1"
+   "Spiżarnia v3",
+   "wtyczka za otwartą półką"
   ],
   "GN28": [
    "1.13",
@@ -1606,23 +1606,23 @@
    "—",
    "RA-Q26",
    "C111",
-   "Ściana wsch. PE-3 nad blatem (2×2P+Z 16 A): AirFryer + rezerwa (dedykowany obwód RA-Q26)",
+   "Ściana wsch. (róg NE) nad blatem (2×2P+Z 16 A): AirFryer + rezerwa (dedykowany obwód RA-Q26)",
    "R-AUT",
-   "Spiżarnia v2",
+   "Spiżarnia v3",
    "wtyczka"
   ],
   "GN29": [
    "1.13",
    "G",
    3735,
-   -7920,
-   1180,
+   -7918,
+   1200,
    "—",
    "RA-Q27",
    "C112",
-   "Ściana zach. PW-2 za wnęką mikrofalówki (2×2P+Z 16 A, h +1180): mikrofalówka + rezerwa (obwód RA-Q27)",
+   "Ściana zach. PW-2 za półką mikrofalówki (2×2P+Z 16 A, h +1200): mikrofalówka + rezerwa (obwód RA-Q27)",
    "R-AUT",
-   "Spiżarnia v2",
+   "Spiżarnia v3",
    "wtyczka"
   ],
   "GN30": [
@@ -3491,14 +3491,14 @@
    "1.13",
    "G",
    6305,
-   -8220,
+   -8180,
    1100,
    "—",
    "RA-Q26",
    "C468",
-   "Ściana wsch. PE-1/PE-2 nad blatem (2×2P+Z 16 A): robot planetarny + opiekacz/blender (przeniesione spod okna O11!)",
+   "Ściana wsch. nad blatem AGD (2×2P+Z 16 A): opiekacz, blender, robot planetarny (przeniesione spod okna O11!)",
    "R-AUT",
-   "Spiżarnia v2",
+   "Spiżarnia v3",
    "wtyczka"
   ],
   "Ku1e": [

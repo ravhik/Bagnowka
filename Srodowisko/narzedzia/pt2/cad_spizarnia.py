@@ -1,21 +1,14 @@
 # -*- coding: utf-8 -*-
-"""Wykonawcze rysunki techniczne 2D (skala 1:20, A2, PN-EN ISO) dla Spiżarni 1.13 (wersja v2 — układ równoległy bez martwych narożników + drzwi pivotowe KB-2).
+"""Wykonawcze rysunki techniczne 2D (skala 1:20, A2, PN-EN ISO) dla Spiżarni 1.13 (wersja v3).
 
-Arkusze generowane do DXF → CADCraft MCP → DWG + PDF:
-  - F-1.13_01_Rzut                 (01_funkcja/, 1:20, A2): rzut wykonawczy Spiżarni 1.13 + zabudowa wysoka kuchni KB
-                                   (lodówka KB-1, drzwi pivotowe KB-2 z osią x=5620, piekarnik KB-4, panel ZS-0 z KL25/HA1),
-                                   pełne wymiarowanie mm, tabela planu przechowywania, ergonomia i nakładka punktów EL/SH/WENT.
-  - F-1.13_02_Rozwiniecia          (01_funkcja/, 1:20, A2): 4 rozwinięcia 1:20 —
-                                   Widok A (ściana wsch. PE: AGD + chłodziarka + segregacja + LED),
-                                   Widok B (ściana zach. PW: 3×60 cm + wnęka mikrofalówki h+1020 + wysuwane skrzynki warzyw),
-                                   Widok C (ściana płn. O11: wolne okno podawcze + parapet przeładunkowy + miejsce na stołek),
-                                   Widok D (elewacja zabudowy kuchni KB: dowód spójności frontów 480+480 | 580+579 pivot | 600).
-  - IE-1.13_Elektryka_SmartHome    (03_instalacje/, 1:20, A2): czysta instalacja elektryczna/SH/SSWiN 1.13 (zwymiarowane osie,
-                                   obwody Q08/Q26/Q27/Q02, brak kolizji KL25/HA1 z drzwiami pivotowymi, przycisk KL-Sp).
-  - IS-1.13_Sanitarne_Wentylacja   (03_instalacje/, 1:20, A2): czysta instalacja sanitarna 1.13 (pom. chłodne BEZ CO,
-                                   przesunięcie pionu S1 Z-3, rura ZW 16×2 do robota RB1 Z-4, wywiew W-1.13 50 m³/h nad AirFryerem Z-6).
+Układ v3 (zgodny 100% z uwagami inwestora i fotorealistycznym modelem P4):
+  - ZERO szuflad — 100% proste, otwarte półki (regał zach. PW-1..3 + ciągła otwarta półka narożna L pod blatem PB-L + półki górne PE1/PN0),
+  - Blat pod oknem O11 (104,5 × 50 cm, h +91 cm) połączony w L z blatem wschodnim (181 × 60 cm); NAPRZECIWKO OKNA O11 NIC NIE STOI,
+  - ZERO martwych narożników: blat odsunięty 50,5 cm od regału PW-3 + otwarta półka narożna L w rogu NE bez słupka i przegród,
+  - Mikrofalówka na prostej półce regału zachodniego PW-2 (+108 cm, gniazdo GN29 z tyłu),
+  - Drzwi pivotowe KB-2 (1140 × 2200 mm, fuga wizualna 570 + 570 mm, oś zawiasu x=5639, y=-9592: 900 mm wew. / 240 mm zew.),
+    spójny rytm ściany wysokiej kuchni KB: 450+450 | 570+570 | 600 (bez wąskiego paska 24 cm!), brak kolizji z KL25/HA1 na ZS-0.
 """
-import math
 import os
 import sys
 from pathlib import Path
@@ -28,7 +21,6 @@ from shapely.geometry import Polygon, box
 from bagnowka.cad import Rys
 from cad_pokoje import (
     _arc_pts,
-    _draw_elev_swing,
     _draw_rzedna,
     _draw_view_marker,
     _sym_czujnik,
@@ -38,14 +30,13 @@ from cad_pokoje import (
     _sym_wypust24,
     _sym_wywiew,
 )
-from model_pt2 import B, O, Y, m, pts
+from model_pt2 import O, Y, m, pts
 
 OUT_DXF = O / '_robocze' / 'dxf_pokoje'
 OUT_DXF.mkdir(parents=True, exist_ok=True)
 
 
 def _mtekst(r, txt, pos, h, sc, al='MC', w='X-OPISY', gr=False, tlo=False, rot=0):
-    """Wieloliniowy tekst w DXF (rozbija \\n na osobne encje TEXT z czystym odstępem)."""
     lines = str(txt).split('\n')
     step = h * sc * 1.45
     y0 = pos[1] + (len(lines) - 1) * step / 2.0
@@ -54,7 +45,6 @@ def _mtekst(r, txt, pos, h, sc, al='MC', w='X-OPISY', gr=False, tlo=False, rot=0
 
 
 def _pk_113():
-    """Punkty instalacyjne Spiżarni 1.13 (+ sąsiednie KL25/HA1 na ZS-0 do kontroli kolizji!) z SSOT."""
     out = {}
     for pid, a in pts.items():
         if a[0] == '1.13' or pid in ('KL25', 'HA1'):
@@ -68,39 +58,26 @@ def _pk_113():
 
 
 def _draw_pivot_door(r, pivot_xy, len_left, len_right, thickness=46, layer_leaf='A-STOLARKA', layer_arc='A-OTWIERANIE'):
-    """Rysuje drzwi pivotowe (obrotowe z przesuniętą osią zawiasu!):
-    - w pozycji zamkniętej (poziomo na y_p),
-    - w pozycji otwartej o 90° (ramię długie len_left w głąb +Y do spiżarni, ramię krótkie len_right -Y do kuchni!),
-    - z dwoma łukami otwierania (90° do wewnątrz + 90° ogon na zewnątrz) oraz wyraźnym punktem osi obrotu."""
     px, py = pivot_xy
     ht = thickness / 2.0
-    # Pozycja zamknięta (cienki obrys w licu frontów)
     r.wielokat(box(px - len_left, py - ht, px + len_right, py + ht), 'W-FRONTY', linetype='KRESKOWA', lineweight=13)
-    # Pozycja otwarta 90° (ramię główne w +Y, ogon w -Y)
     r.wypelnij(box(px - ht, py - len_right, px + ht, py + len_left), (235, 228, 220), w='W-WYPELNIENIE')
     r.wielokat(box(px - ht, py - len_right, px + ht, py + len_left), layer_leaf, lineweight=30)
-    # Łuk główny (ramię zachodnie otwierane do wewnątrz spiżarni: od 180° do 90°)
     r.lam(_arc_pts(px, py, len_left, 180, 90, 26), layer_arc, zam=False, lineweight=18)
-    # Łuk ogona (ramię wschodnie wychylane na zewnątrz do kuchni: od 0° do -90°)
     r.lam(_arc_pts(px, py, len_right, 0, -90, 16), layer_arc, zam=False, lineweight=18)
-    # Znacznik osi obrotu (pivot)
     r.wypelnij(Polygon(_arc_pts(px, py, 24, 0, 360, 16)), (40, 40, 40), w=layer_leaf)
     r.m.add_circle((px, py), 34, dxfattribs={'layer': layer_leaf, 'lineweight': 25})
 
 
 def _draw_arch_bg_113(r, sc, detailed=True):
-    """Wspólny podkład architektoniczny Spiżarni 1.13 + wysokiej zabudowy kuchni KB (100% SSOT)."""
-    # Ściany w strefie 1.13 + sąsiedni pas kuchni KB i ZS-0 (x=3400..7000, y=-10400..-6600)
     reg = box(3380, -10350, 7050, -6620)
-    # Rysujemy ściany konstrukcyjne i działowe wokół 1.13 z dokładnym uwzględnieniem otworu O11 i poszerzonego D4 (4720..5670)!
-    # Ściana płn. (od garażu, 240 mm: y=-7000..-6760) z otworem O11 (4680..5600)
     walls_solid = [
-        (box(3480, -7000, 4680, -6760), 'SILIKAT', 50),  # ściana garażowa zach. od O11
-        (box(5600, -7000, 6800, -6760), 'SILIKAT', 50),  # ściana garażowa wsch. od O11
-        (box(3480, -9015, 3720, -7000), 'SILIKAT', 50),  # ściana zach. 1.13 (od kotłowni 1.14, 240 mm)
-        (box(6320, -8840, 6560, -7000), 'SILIKAT', 50),  # ściana wsch. 1.13 (od garderoby 1.12, 240 mm)
-        (box(3720, -8960, 4720, -8840), 'SILIKAT', 35),  # działówka płd. 1.13 zach. od D4 (120 mm)
-        (box(5670, -8960, 6560, -8840), 'SILIKAT', 35),  # działówka płd. 1.13 wsch. od D4 (120 mm, po poszerzeniu Z-1 do 950 mm!)
+        (box(3480, -7000, 4680, -6760), 'SILIKAT', 50),
+        (box(5600, -7000, 6800, -6760), 'SILIKAT', 50),
+        (box(3480, -9015, 3720, -7000), 'SILIKAT', 50),
+        (box(6320, -8840, 6560, -7000), 'SILIKAT', 50),
+        (box(3720, -8960, 4720, -8840), 'SILIKAT', 35),
+        (box(5670, -8960, 6560, -8840), 'SILIKAT', 35),
     ]
     for g_raw, mat, lw in walls_solid:
         g = g_raw.intersection(reg)
@@ -111,13 +88,13 @@ def _draw_arch_bg_113(r, sc, detailed=True):
             r.kreskuj(g, mat, sc)
         r.wielokat(g, 'A-SCIANA-PRZEKROJ', lineweight=lw if detailed else 30)
 
-    # Obudowa przesuniętego pionu S1 (x=4385..4700, y=-8825..-8695, zgoda Z-3 — czysto po lewej od D4!)
+    # Przesunięty pion S1 (Z-3)
     r.wypelnij(box(4385, -8825, 4700, -8695), (224, 224, 224), w='W-WYPELNIENIE')
     r.wielokat(box(4385, -8825, 4700, -8695), 'A-SCIANA-WYKONCZ', lineweight=25)
     if detailed:
         r.tekst('S1 (Z-3)', (4542, -8760), 1.35, sc, 'MC', 'X-OPISY')
 
-    # Tynki wewnętrzne 1.13 (15 mm)
+    # Tynki wewnętrzne 1.13
     for p1, p2 in [
         ((3735, -8825), (3735, -7015)),
         ((3735, -7015), (4680, -7015)),
@@ -128,14 +105,13 @@ def _draw_arch_bg_113(r, sc, detailed=True):
     ]:
         r.linia(p1, p2, 'A-SCIANA-WYKONCZ', lineweight=25 if detailed else 18)
 
-    # Siatka posadzki P1 (1200×600)
     if detailed:
         for gx in (4335, 4935, 5535, 6135):
             r.linia((gx, -8820), (gx, -7020), 'A-POSADZKA', lineweight=9)
         for gy in (-8225, -7625):
             r.linia((3740, gy), (6300, gy), 'A-POSADZKA', lineweight=9)
 
-    # OKNO PODAWCZE O11 DO GARAŻU (4680..5600, y=-7000..-6760, EI 30, otwierane do garażu +N!)
+    # Okno podawcze O11 (4680..5600, EI 30)
     r.wielokat(box(4680, -6920, 5600, -6840), 'A-STOLARKA', lineweight=25)
     r.wielokat(box(4680, -7000, 4740, -6760), 'A-STOLARKA', lineweight=25)
     r.wielokat(box(5540, -7000, 5600, -6760), 'A-STOLARKA', lineweight=25)
@@ -143,94 +119,87 @@ def _draw_arch_bg_113(r, sc, detailed=True):
     if detailed:
         r.tekst('O11 92/110 (EI30, Z-5)', (5140, -6710), 1.65, sc, 'BC', 'A-STOLARKA', gr=True, tlo=True)
 
-    # WYSOKA ZABUDOWA KUCHNI KB OD STRONY POŁUDNIOWEJ (kontekst spójności frontów i drzwi pivotowych!)
-    # KB-1 lodówka (3761..4721), KB-2 drzwi pivotowe (4721..5880, oś x=5620!), KB-4 piekarnik (5880..6480), ZS-0 panel (6480..6720)
+    # WYSOKA ZABUDOWA KUCHNI KB (3761..6480 = 2719 mm: KB-1 979 + KB-2 pivot 1140 [570+570] + KB-4 600) + ZS-0 (6480..6720)
     lw_z = 25 if detailed else 13
     w_z = 'W-ZABUDOWA' if detailed else 'A-PODKLAD'
-    # KB-1 wnęka lodówki 800 mm (3781..4581) + boki (3761..3781 i 4581..4721)
-    r.wypelnij(box(3761, -9596, 4721, -8995), (242, 238, 232) if detailed else (248, 248, 246), w='W-WYPELNIENIE')
-    r.wielokat(box(3761, -9596, 4721, -8995), w_z, lineweight=lw_z)
-    r.wielokat(box(3831, -9660, 4531, -9020), 'W-AGD' if detailed else 'A-PODKLAD', lineweight=18 if detailed else 9)  # Haier 70
+    r.wypelnij(box(3761, -9615, 4740, -9015), (242, 238, 232) if detailed else (248, 248, 246), w='W-WYPELNIENIE')
+    r.wielokat(box(3761, -9615, 4740, -9015), w_z, lineweight=lw_z)
+    r.wielokat(box(3880, -9665, 4580, -9030), 'W-AGD' if detailed else 'A-PODKLAD', lineweight=18 if detailed else 9)
     if detailed:
-        _mtekst(r, 'KB-1 Lodówka 70\n(wnęka 800)', (4181, -9320), 1.45, sc, 'MC', 'X-OPISY')
+        _mtekst(r, 'KB-1 Lodówka\nHaier 70 (45+45)', (4230, -9320), 1.4, sc, 'MC', 'X-OPISY')
 
-    # KB-4 słupek piekarnika (5880..6480, y=-9596..-8995)
-    r.wypelnij(box(5880, -9596, 6480, -8995), (242, 238, 232) if detailed else (248, 248, 246), w='W-WYPELNIENIE')
-    r.wielokat(box(5880, -9596, 6480, -8995), w_z, lineweight=lw_z)
+    r.wypelnij(box(5880, -9615, 6480, -9015), (242, 238, 232) if detailed else (248, 248, 246), w='W-WYPELNIENIE')
+    r.wielokat(box(5880, -9615, 6480, -9015), w_z, lineweight=lw_z)
     if detailed:
-        r.linia((5880, -9596), (6480, -8995), 'W-FRONTY', lineweight=9)
-        r.linia((5880, -8995), (6480, -9596), 'W-FRONTY', lineweight=9)
-        _mtekst(r, 'KB-4 Piekarnik\n600', (6180, -9300), 1.45, sc, 'MC', 'X-OPISY', tlo=True)
+        r.linia((5880, -9615), (6480, -9015), 'W-FRONTY', lineweight=9)
+        r.linia((5880, -9015), (6480, -9615), 'W-FRONTY', lineweight=9)
+        _mtekst(r, 'KB-4 Piekarnik\n600', (6180, -9310), 1.45, sc, 'MC', 'X-OPISY', tlo=True)
 
-    # ZS-0 panel z tabletem HA1 i włącznikiem KL25 (6480..6720, y=-9596..-8596) + początek ZS-3 robota (6720..7000)
-    r.wypelnij(box(6480, -9596, 6720, -8596), (235, 224, 210) if detailed else (248, 248, 246), w='W-WYPELNIENIE')
-    r.wielokat(box(6480, -9596, 6720, -8596), w_z, lineweight=lw_z)
+    r.wypelnij(box(6480, -9615, 6720, -8596), (235, 224, 210) if detailed else (248, 248, 246), w='W-WYPELNIENIE')
+    r.wielokat(box(6480, -9615, 6720, -8596), w_z, lineweight=lw_z)
     if detailed:
         r.tekst('ZS-0', (6600, -9150), 1.4, sc, 'MC', 'X-OPISY')
 
-    # DRZWI PIVOTOWE KB-2 (szer. 1159 mm: x=4721..5880, OŚ PIVOTU x=5620, y=-9570: 899 mm do spiżarni + 260 mm ogon do kuchni!)
-    _draw_pivot_door(r, (5620, -9570), len_left=899, len_right=260, thickness=46)
+    # DRZWI PIVOTOWE KB-2 (szer. 1140 mm: x=4740..5880, OŚ PIVOTU x=5639, y=-9592: 899 wew. / 240 zew.)
+    _draw_pivot_door(r, (5639, -9592), len_left=898, len_right=240, thickness=46)
     if detailed:
-        r.odnosnik((5620, -9570), (5950, -9960), 'Oś zawiasu PIVOT (899 wew. / 260 zew.)', sc, h=1.55, w='A-STOLARKA')
+        r.odnosnik((5639, -9592), (5950, -9960), 'Oś zawiasu PIVOT x=5639 (900 wew. / 240 zew.)', sc, h=1.55, w='A-STOLARKA')
 
-    # ZABUDOWA SPIŻARNI 1.13 V2 — UKŁAD RÓWNOLEGŁY (ZERO MARTWYCH NAROŻNIKÓW, WOLNE OKNO O11!)
-    # 1. Ściana ZACHODNIA PW (3 równe moduły 600+600+600: x=3735..4185 gł. 450 mm, y=-8815..-7021)
+    # ZABUDOWA SPIŻARNI 1.13 V3 — PROSTE PÓŁKI BEZ SZUFLAD + BLAT L POD OKNEM O11 Z OTWARTYM NAROŻNIKIEM NE!
+    # 1. Regał zachodni PW (3 równe otwarte regały 60+60+60: x=3740..4155 gł. 415 mm, y=-8815..-7020)
     for j, (ya, yb, lbl) in enumerate([
-        (-8815, -8217, 'PW-1'),
-        (-8217, -7619, 'PW-2'),
-        (-7619, -7021, 'PW-3'),
+        (-8815, -8217, 'PW-1\nPÓŁKI'),
+        (-8217, -7618, 'PW-2\nMIKROFALA'),
+        (-7618, -7020, 'PW-3\nPÓŁKI'),
     ]):
-        bx = box(3735, ya, 4185, yb)
+        bx = box(3740, ya, 4155, yb)
         r.wypelnij(bx, (240, 244, 238) if detailed else (247, 247, 245), w='W-WYPELNIENIE')
         r.wielokat(bx, w_z, lineweight=lw_z)
         if detailed:
-            r.linia((4167, ya), (4167, yb), 'W-ZABUDOWA', lineweight=13)
-            # Zaznacz wysuw szuflad (400 mm w prawo)
-            r.wielokat(box(4185, ya + 15, 4565, yb - 15), 'K-STREFA', linetype='KRESKOWA', lineweight=9)
             if j == 1:
-                # Obrys mikrofalówki we wnęce PW-2 (h +1020..+1410)
-                r.wielokat(box(3765, ya + 45, 4155, yb - 45), 'W-AGD', lineweight=20)
-                _mtekst(r, 'MIKROFALA\nh+102', (3960, (ya + yb) / 2 - 45), 1.25, sc, 'MC', 'W-AGD', gr=True)
+                r.wielokat(box(3755, ya + 55, 4135, yb - 55), 'W-AGD', lineweight=20)
+                _mtekst(r, 'MIKROFALA\nna półce +108', (3945, (ya + yb) / 2), 1.2, sc, 'MC', 'W-AGD', gr=True)
             else:
-                r.linia((3755, ya + 20), (4160, yb - 20), 'W-FRONTY', lineweight=9)
-                r.linia((3755, yb - 20), (4160, ya + 20), 'W-FRONTY', lineweight=9)
+                _mtekst(r, lbl, (3945, (ya + yb) / 2), 1.25, sc, 'MC', 'X-OPISY')
 
-    # 2. Ściana WSCHODNIA PE (3 równe moduły 600+600+600: x=5705..6305 gł. 600 mm, y=-8815..-7021, blat B1 h+910!)
-    for j, (ya, yb, agd_lbl) in enumerate([
-        (-8815, -8217, 'ROBOT\n(pod: CHŁODZ.)'),
-        (-8217, -7619, 'OPIEKACZ\n+ BLENDER'),
-        (-7619, -7021, 'AIRFRYER\n(pod W-1.13)'),
-    ]):
-        bx = box(5705, ya, 6305, yb)
-        r.wypelnij(bx, (244, 240, 234) if detailed else (247, 247, 245), w='W-WYPELNIENIE')
-        r.wielokat(bx, w_z, lineweight=lw_z)
-        if detailed:
-            # Półki górne gł. 300 mm (A-NAD linią przerywaną)
-            r.linia((6005, ya), (6005, yb), 'A-NAD', linetype='KRESKOWA', lineweight=13)
-            # Wysuw szuflad / koszy segregacji / drzwi chłodziarki (500 mm w lewo)
-            r.wielokat(box(5225, ya + 15, 5705, yb - 15), 'K-STREFA', linetype='KRESKOWA', lineweight=9)
-            r.tekst(agd_lbl.split('\n')[0], (6065, (ya + yb) / 2 + 40), 1.3, sc, 'MC', 'W-AGD', gr=True)
-            r.tekst(agd_lbl.split('\n')[1], (6065, (ya + yb) / 2 - 55), 1.15, sc, 'MC', 'X-OPISY')
+    # 2. BLAT L (B-P): pod oknem O11 (x=4660..6305, gł. 500 mm, y=-7515..-7015) + ściana wschodnia (x=5705..6305, gł. 600 mm, y=-8825..-7015)
+    blat_poly = Polygon([(4660, -7015), (6305, -7015), (6305, -8825), (5705, -8825), (5705, -7515), (4660, -7515)])
+    r.wypelnij(blat_poly, (244, 240, 234) if detailed else (247, 247, 245), w='W-WYPELNIENIE')
+    r.wielokat(blat_poly, w_z, lineweight=lw_z)
 
-    # 3. Ściana PÓŁNOCNA pod oknem O11 — TYLKO lekki poszerzony parapet przeładunkowy (960×350 mm: 240 w glifie + 110 przed ścianą! Pod spodem 100% wolna podłoga!)
-    r.wypelnij(box(4660, -7125, 5620, -6880), (242, 242, 240) if detailed else (248, 248, 248), w='W-WYPELNIENIE')
-    r.wielokat(box(4660, -7125, 5620, -6880), w_z, lineweight=20 if detailed else 13)
     if detailed:
-        r.tekst('PARAPET PRZEŁADUNKOWY (pod spodem wolne / stołek)', (5140, -7210), 1.35, sc, 'TC', 'X-OPISY', tlo=True)
+        # Pod blatem: przegroda przy chłodziarce (y=-8215) + przerywany obrys otwartej półki narożnej L (bez słupka w narożniku NE!)
+        r.linia((5705, -8215), (6305, -8215), 'W-ZABUDOWA', linetype='KRESKOWA', lineweight=18)
+        # Półki wiszące PE1 (gł. 300: x=6005..6305) i półka nad oknem PN0 (gł. 260: y=-7275..-7015, x=4660..6005)
+        r.linia((6005, -8825), (6005, -7275), 'A-NAD', linetype='KRESKOWA', lineweight=13)
+        r.linia((4660, -7275), (6005, -7275), 'A-NAD', linetype='KRESKOWA', lineweight=13)
+        # 3 skrzynki pod blatem pod oknem (przerywane — pod blatem)
+        for sx0, sx1 in ((4710, 5020), (5050, 5360), (5390, 5700)):
+            r.wielokat(box(sx0, -7470, sx1, -7070), 'K-STREFA', linetype='KRESKOWA', lineweight=9)
+        # Małe AGD na blacie wschodnim (wszystkie na prawo od okna O11!)
+        for ax0, ay0, ax1, ay1, nm, dy in [
+            (5820, -7435, 6190, -7145, 'AIRFRYER', -75),
+            (6030, -7810, 6210, -7630, 'BLENDER', 0),
+            (6050, -8265, 6220, -7975, 'OPIEKACZ', 0),
+            (5905, -8675, 6275, -8445, 'ROBOT\n(pod: CHŁODZ.)', 0),
+        ]:
+            r.wielokat(box(ax0, ay0, ax1, ay1), 'W-AGD', lineweight=18)
+            _mtekst(r, nm, ((ax0 + ax1) / 2, (ay0 + ay1) / 2 + dy), 1.15, sc, 'MC', 'W-AGD', gr=True)
+        # Opis wolnego blatu przed oknem + otwartego podejścia do PW-3
+        _mtekst(r, 'WOLNY BLAT PRZED OKNEM O11\n(pod spodem: półka + 3 skrzynki)', (5240, -7165), 1.2, sc, 'MC', 'X-OPISY', tlo=True)
+        r.wielokat(box(4165, -7515, 4650, -7025), 'K-STREFA', linetype='KRESKOWA', lineweight=9)
+        _mtekst(r, '50,5 cm\ndostęp\ndo PW-3', (4408, -7270), 1.15, sc, 'MC', 'K-STREFA', tlo=True)
 
 
 def _draw_el_overlay_113(r, sc, mode='funkcja', include_vent=True):
-    """Punkty elektryczne, Smart Home i wentylacji dla Spiżarni 1.13 (+ kontrola KL25/HA1 na ZS-0)."""
     pk = _pk_113()
     went = Y['wentylacja']
 
     if mode == 'elektryka':
         r.linia((4945, -8825), (4945, -7015), 'A-OSIE', lineweight=9)
-        # LED Sp2a (pod półką PE) + Sp2b (we wnęce mikrofalówki PW-2)
-        r.linia((6020, -8800), (6020, -7035), 'O-LED', linetype='KRESKOWA', lineweight=35)
-        r.linia((4155, -8205), (4155, -7630), 'O-LED', linetype='KRESKOWA', lineweight=35)
+        r.linia((6040, -8800), (6040, -7040), 'O-LED', linetype='KRESKOWA', lineweight=35)  # Sp2a
+        r.linia((4680, -7240), (5980, -7240), 'O-LED', linetype='KRESKOWA', lineweight=35)  # Sp2b
 
-    # Oprawa sufitowa Sp1 + czujnik obecności CZ4 + czujka ciepła DET03 na osi x=4945
     p = pk['Sp1']
     _sym_oprawa(r, p['x'], p['y'], sc)
     r.tekst('Sp1' if mode == 'funkcja' else 'Sp1 LED (RA-Q02)', (p['x'] + 85, p['y']), 1.55, sc, 'ML', 'O-OPRAWA', gr=True, tlo=True)
@@ -241,60 +210,56 @@ def _draw_el_overlay_113(r, sc, mode='funkcja', include_vent=True):
 
     p = pk['DET03']
     _sym_czujnik(r, p['x'], p['y'], sc, code='DT', layer='T-SSWIN')
-    r.tekst('DET03' if mode == 'funkcja' else 'DET03 (ciepło Z30)', (p['x'] - 85, p['y']), 1.5, sc, 'MR', 'T-SSWIN', gr=True, tlo=True)
+    r.tekst('DET03' if mode == 'funkcja' else 'DET03 (ciepło Z30)', (p['x'] - 85, p['y'] - 240), 1.45, sc, 'MR', 'T-SSWIN', gr=True, tlo=True)
 
-    # Gniazda 230 V (GN29 za mikrofalówką na W; GN28 AirFryer, GN83 robot/opiekacz, GN27 lodówka na E!)
     p = pk['GN29']
     _sym_gniazdo(r, p['x'], p['y'], sc, angle_deg=0)
-    r.odnosnik((p['x'] + 80, p['y']), (4320, -7920), 'GN29 h+1180 (Q27)' if mode == 'elektryka' else 'GN29 h118', sc, h=1.45, w='E-GNIAZDO')
+    r.odnosnik((p['x'] + 80, p['y']), (4320, -7918), 'GN29 h+1200 (Q27)' if mode == 'elektryka' else 'GN29 h120', sc, h=1.4, w='E-GNIAZDO')
 
     p = pk['GN28']
     _sym_gniazdo(r, p['x'], p['y'], sc, angle_deg=180)
-    r.odnosnik((p['x'] - 80, p['y']), (5580, -7320), 'GN28 h+1100 (Q26)' if mode == 'elektryka' else 'GN28 h110', sc, h=1.45, w='E-GNIAZDO')
+    r.odnosnik((p['x'] - 80, p['y']), (5540, -7640), 'GN28 h+1100 (Q26)' if mode == 'elektryka' else 'GN28 h110', sc, h=1.4, w='E-GNIAZDO')
 
     p = pk['GN83']
     _sym_gniazdo(r, p['x'], p['y'], sc, angle_deg=180)
-    r.odnosnik((p['x'] - 80, p['y']), (5580, -8260), 'GN83 h+1100 (Q26)' if mode == 'elektryka' else 'GN83 h110', sc, h=1.45, w='E-GNIAZDO')
+    r.odnosnik((p['x'] - 80, p['y']), (5660, -8360), 'GN83 h+1100 (Q26)' if mode == 'elektryka' else 'GN83 h110', sc, h=1.4, w='E-GNIAZDO')
 
     p = pk['GN27']
     _sym_gniazdo(r, p['x'], p['y'], sc, angle_deg=180)
-    r.odnosnik((p['x'] - 80, p['y']), (5580, -8040), 'GN27 h+460 (Q08)' if mode == 'elektryka' else 'GN27 h46', sc, h=1.45, w='E-GNIAZDO')
+    r.odnosnik((p['x'] - 80, p['y']), (5540, -8040), 'GN27 h+460 (Q08)' if mode == 'elektryka' else 'GN27 h46', sc, h=1.4, w='E-GNIAZDO')
 
-    # Przycisk KL-Sp po lewej stronie wejścia (wewnątrz 1.13, z dala od drzwi pivotowych!)
     p = pk['KL-Sp']
     _sym_lacznik(r, p['x'], p['y'], sc, klaw=1, angle_deg=90)
     r.tekst('KL-Sp h+1100' if mode == 'elektryka' else 'KL-Sp', (p['x'] - 60, p['y'] + 115), 1.45, sc, 'BR', 'E-STEROWANIE', gr=True, tlo=True)
 
-    # Kontrola sąsiednich KL25 i HA1 na panelu ZS-0 (x=6600, y=-9596 — aż 98 cm od osi pivotu 5620!)
-    _sym_lacznik(r, 6570, -9596, sc, klaw=2, angle_deg=270)
-    _sym_czujnik(r, 6650, -9640, sc, code='HA', layer='T-AUTOMATYKA')
-    r.tekst('KL25 + HA1 (ZS-0, bez kolizji z pivotem!)', (6600, -9820), 1.4, sc, 'TC', 'E-STEROWANIE', gr=True, tlo=True)
+    _sym_lacznik(r, 6570, -9615, sc, klaw=2, angle_deg=270)
+    _sym_czujnik(r, 6650, -9655, sc, code='HA', layer='T-AUTOMATYKA')
+    r.tekst('KL25 + HA1 (ZS-0, bez kolizji z pivotem!)', (6600, -9840), 1.4, sc, 'TC', 'E-STEROWANIE', gr=True, tlo=True)
 
-    # Wypusty LED Sp2a / Sp2b
     if mode == 'elektryka':
-        _sym_wypust24(r, 6020, -7920, sc)
-        r.tekst('Sp2a LED', (6020, -7780), 1.35, sc, 'BC', 'O-LED', gr=True, tlo=True)
-        _sym_wypust24(r, 4155, -7920, sc)
-        r.tekst('Sp2b', (4250, -7720), 1.35, sc, 'BL', 'O-LED', gr=True, tlo=True)
+        _sym_wypust24(r, 6040, -7920, sc)
+        r.tekst('Sp2a LED', (6040, -7780), 1.35, sc, 'BC', 'O-LED', gr=True, tlo=True)
+        _sym_wypust24(r, 5330, -7240, sc)
+        r.tekst('Sp2b LED (nad O11)', (5330, -7140), 1.3, sc, 'BC', 'O-LED', gr=True, tlo=True)
 
     if include_vent:
-        wx, wy = went['W-1.13']['xy']
+        wx, wy = went['W-1.13']['xy']  # (5950, -7320)
         _sym_wywiew(r, wx, wy, sc)
-        r.tekst('W-1.13 (50 m³/h)' if mode == 'elektryka' else 'W-1.13', (wx - 85, wy - 70), 1.45, sc, 'TR', 'S-WENTYLACJA', gr=True, tlo=True)
+        r.tekst('W-1.13 (50 m³/h)' if mode == 'elektryka' else 'W-1.13', (wx - 90, wy - 190), 1.4, sc, 'TR', 'S-WENTYLACJA', gr=True, tlo=True)
 
 
-# ====================================================================== ARKUSZ 1: RZUT WYKONAWCZY 1:20 (1.13 SPIŻARNIA)
+# ====================================================================== ARKUSZ 1: RZUT WYKONAWCZY 1:20 (V3)
 def build_rzut_113():
     sc = 20
     r = Rys(
         'A2',
         'F-1.13_01',
-        '1.13 Spiżarnia — Rzut wykonawczy (układ v2 równoległy + drzwi pivotowe)',
-        'Skala 1:20 • cięcie +1,10 m • ZERO martwych narożników • wolne okno O11 • mikrofalówka w regale PW-2 • spójne fronty KB',
+        '1.13 Spiżarnia — Rzut wykonawczy (v3: proste półki, blat pod oknem, drzwi pivot)',
+        'Skala 1:20 • cięcie +1,10 m • ZERO szuflad • ZERO martwych narożników • blat L pod oknem O11 (pusty przed oknem) • mikrofalówka na PW-2 • spójne fronty KB',
         'Architektura wnętrz',
         '1:20',
         m,
-        stadium='KONCEPCJA WYKONAWCZA V2 — DO AKCEPTACJI INWESTORA',
+        stadium='KONCEPCJA WYKONAWCZA V3 — DO AKCEPTACJI INWESTORA',
     )
     r.rzutnia(22, 16, 326, 382, (5200, -8300), sc)
     r.polnoc(336, 386, 5.5)
@@ -303,72 +268,66 @@ def build_rzut_113():
     _draw_arch_bg_113(r, sc, detailed=True)
     _draw_el_overlay_113(r, sc, mode='funkcja', include_vent=True)
 
-    r.tekst('1.13 SPIŻARNIA', (4945, -7560), 2.1, sc, 'MC', 'A-POMIESZCZENIE', gr=True, tlo=True)
-    r.tekst('5,02 m² • P1 gres • BEZ CO', (4945, -7700), 1.5, sc, 'MC', 'A-POMIESZCZENIE', tlo=True)
+    r.tekst('1.13 SPIŻARNIA', (4945, -7720), 2.1, sc, 'MC', 'A-POMIESZCZENIE', gr=True, tlo=True)
+    r.tekst('5,02 m² • P1 gres • BEZ CO', (4945, -7860), 1.5, sc, 'MC', 'A-POMIESZCZENIE', tlo=True)
 
-    # Kółka pozycji 01..08
     for nr, px, py in [
-        ('01', 3960, -8515),  # PW-1
-        ('02', 3960, -7720),  # PW-2 mikrofalówka
-        ('03', 3960, -7320),  # PW-3 warzywa
-        ('04', 5785, -8515),  # PE-1 chłodziarka + robot
-        ('05', 5785, -7920),  # PE-2 szuflady + opiekacz
-        ('06', 5785, -7320),  # PE-3 segregacja + AirFryer
-        ('07', 5140, -6995),  # PN-0 parapet przeładunkowy
-        ('08', 5620, -9180),  # KB-2 drzwi pivotowe
+        ('01', 3945, -8690),  # PW-1
+        ('02', 3945, -7700),  # PW-2 mikrofalówka
+        ('03', 3945, -7140),  # PW-3
+        ('04', 5180, -7420),  # B-P pod oknem + skrzynki
+        ('05', 5800, -7880),  # PB-L otwarte półki narożne L
+        ('06', 5800, -8620),  # Chłodziarka + robot
+        ('07', 5639, -9180),  # Drzwi pivot KB-2
     ]:
         r.numer(nr, (px, py), sc, r=2.1, h=1.75)
 
-    # Znaczniki kierunków widoków rozwinięć A, B, C, D (arkusz F-1.13_02!)
-    _draw_view_marker(r, 5260, -7920, 1, 0, 'A', sc)   # Widok A -> na ścianę wsch. PE
-    _draw_view_marker(r, 4620, -7920, -1, 0, 'B', sc)  # Widok B -> na ścianę zach. PW (mikrofalówka!)
-    _draw_view_marker(r, 4945, -7420, 0, 1, 'C', sc)   # Widok C -> na wolne okno O11
-    _draw_view_marker(r, 5140, -10120, 0, 1, 'D', sc)  # Widok D -> na spójne fronty KB od kuchni!
+    _draw_view_marker(r, 5260, -8120, 1, 0, 'A', sc)
+    _draw_view_marker(r, 4620, -8120, -1, 0, 'B', sc)
+    _draw_view_marker(r, 4945, -7640, 0, 1, 'C', sc)
+    _draw_view_marker(r, 5140, -10120, 0, 1, 'D', sc)
 
-    # Pełne wymiarowanie architektoniczne w mm
     W = r.wymiary
-    W([3735, 4185, 4680, 5600, 5705, 6305], -6380, sc, 'x', -6760, 'mm', strona=1)
+    W([3735, 4155, 4660, 5600, 5705, 6305], -6380, sc, 'x', -6760, 'mm', strona=1)
     W([3735, 6305], -6160, sc, 'x', -6760, 'mm', strona=1)
-    W([-9596, -8960, -8825, -8217, -7619, -7015], 3200, sc, 'y', 3480, 'mm', strona=1)
+    W([-9615, -8960, -8825, -8217, -7618, -7515, -7015], 3200, sc, 'y', 3480, 'mm', strona=1)
     W([-8825, -7015], 2980, sc, 'y', 3480, 'mm', strona=1)
-    W([3761, 4721, 5620, 5880, 6480, 6720], -10280, sc, 'x', -9596, 'mm', strona=-1)
-    W([4185, 5705], -8080, sc, 'x', -8120, 'mm', strona=1)  # wolne przejście 1520 mm!
-    W([4740, 5597], -8620, sc, 'x', -8700, 'mm', strona=1)  # światło drzwi pivotowych 857 mm!
+    W([3761, 4740, 5639, 5880, 6480, 6720], -10280, sc, 'x', -9615, 'mm', strona=-1)
+    W([4155, 5705], -8040, sc, 'x', -8080, 'mm', strona=1)  # przejście 1550 mm
+    W([4740, 5616], -8620, sc, 'x', -8700, 'mm', strona=1)  # światło drzwi 876 mm
 
-    # Tabele po prawej stronie (x = 356..584) — SZCZEGÓŁOWY PLAN PRZECHOWYWANIA + ERGONOMIA!
     tab_store = [
-        ('01', 'PW-1 (60×45)', 'Dół: 2 głęb. szuflady (zgrzewki wody, mleko, karma psa). Środek: makarony, kasze, mąka, płatki, pieczywo. Góra: ręczniki pap., folie.'),
-        ('02', 'PW-2 (60×45)', 'Dół: 3 szuflady (butelki/oleje, puszki, akcesoria pieczenia). Środek h+102: WNĘKA MIKROFALÓWKI (GN29). Góra: słoiki, przetwory, kawa.'),
-        ('03', 'PW-3 (60×45)', 'Dół: 3 wysuwane skrzynki ażurowe (ziemniaki, cebula, warzywa, owoce). Środek: duże garnki, brytfanny. Góra: weki, lodówka turyst.'),
-        ('04', 'PE-1 (60×60)', 'Pod blatem: chłodziarka/zamrażarka podblatowa (55×58×85, GN27 w PE-2). Blat: stacja robota planetarnego + pas roboczy.'),
-        ('05', 'PE-2 (60×60)', 'Pod blatem: 3 szuflady (końcówki robota, blachy/kosze AirFryera, miski, torby). Blat: opiekacz + blender / blat odkładczy przy mikrofali.'),
-        ('06', 'PE-3 (60×60)', 'Pod blatem: wysuwana segregacja dodatkowa (2 kosze: szkło + papier/karton). Blat: AirFryer dokładnie pod wywiewem W-1.13 (50 m³/h).'),
-        ('07', 'PN-0 (okno O11)', 'Naprzeciwko okna NIC nie stoi! Poszerzony parapet przeładunkowy B1 (96×35 cm, h+91) na torby z garażu; pod spodem stołek-drabinka.'),
-        ('08', 'KB-2 (pivot)', 'Drzwi pivotowe 1159×2200 (oś x=5620: 899 wew. / 260 zew.), podział frontu 580+579 spójny z piekarnikiem 600 i lodówką 960 (2×480).'),
+        ('01', 'PW-1 (60×41,5)', '6 prostych otwartych półek (ZERO szuflad): dół zgrzewki wody/napoje; środek słoiki, puszki, makarony, kasze, mąka, płatki; góra kosze z papierem.'),
+        ('02', 'PW-2 (60×41,5)', 'Proste półki + MIKROFALÓWKA na półce +108 cm (wnęka 40 cm, GN29 z tyłu); dół karma psa 25 l, słoiki; góra kawa, herbata, wypieki.'),
+        ('03', 'PW-3 (60×41,5)', '6 prostych otwartych półek z pełnym dostępem od podłogi (50,5 cm luzu od blatu pod oknem!): segregacja szkło/papier, duże garnki, chemia, pieczywo.'),
+        ('04', 'Blat PN pod O11', 'Blat B1 104,5×50 cm (+91 cm) — NAPRZECIWKO OKNA NIC NIE STOI (przeładunek zakupów z garażu). Pod spodem otwarta półka (kosze) + 3 skrzynki na warzywa.'),
+        ('05', 'Blat PE + róg NE', 'Blat roboczy 181×60 cm na AGD (AirFryer pod W-1.13, blender, opiekacz, robot). Pod blatem ciągła otwarta półka narożna L bez słupka i przegród (pełny dostęp!).'),
+        ('06', 'Chłodziarka PE', 'Chłodziarka podblatowa 55×58×85 przy wejściu wsch. (GN27 za otwartą półką obok, dostęp bez odsuwania); wyżej 3 dębowe półki PE1 z LED Sp2a.'),
+        ('07', 'Drzwi pivot KB-2', 'Skrzydło 1140×2200 (podział wizualny 570+570 spójny z 600 piekarnika i 450+450 lodówki); oś pivot x=5639 (900 wew. / 240 zew.); brak kolizji z KL25/HA1.'),
     ]
     y_t = r.tabela(
         356, 396,
-        [('Poz', 10), ('Strefa / Moduł', 36), ('Co dokładnie jest przechowywane i jak działa ergonomia', 182)],
-        tab_store, h=1.72, pad=0.6, tytul='PLAN PRZECHOWYWANIA I UKŁAD FUNKCJONALNY SPIŻARNI 1.13 (V2)'
+        [('Poz', 10), ('Strefa / Moduł', 36), ('Co dokładnie jest przechowywane i jak działa ergonomia (v3)', 182)],
+        tab_store, h=1.72, pad=0.62, tytul='PLAN PRZECHOWYWANIA I UKŁAD FUNKCJONALNY SPIŻARNI 1.13 (V3)'
     )
 
     tab_erg = [
-        ('Wolne przejście między zabudowami PW – PE', '1520 mm', '≥ 1000 mm', 'OK'),
-        ('Przejście przy otwartej szufladzie PE (50 cm) + PW (40 cm)', '620 mm (naraz!)', '≥ 500 mm', 'OK'),
-        ('Martwe / niedostępne narożniki pod blatem', '0 szt.', '0 szt.', 'OK'),
-        ('Światło przejścia drzwi pivotowych KB-2 (po Z-1)', '857 mm', '≥ 750 mm (torby)', 'OK'),
-        ('Odległość ogona drzwi pivotowych od KL25/HA1 (ZS-0)', '860 mm', '≥ 100 mm', 'OK'),
-        ('Wysokość wnęki mikrofalówki w regale PW-2', '+1020..+1410 mm', '+950..+1450 mm', 'OK'),
+        ('Wolne przejście środkowe między PW a blatem PE', '1550 mm', '≥ 1000 mm', 'OK'),
+        ('Wolne podejście do skrajnego regału PW-3 (brak rogu NW)', '505 mm', '≥ 450 mm', 'OK'),
+        ('Martwe / zablokowane narożniki pod blatem (NW i NE)', '0 szt. (otwarty L)', '0 szt.', 'OK'),
+        ('Szuflady w spiżarni (wymaganie: tylko proste półki)', '0 szt.', '0 szt.', 'OK'),
+        ('Światło przejścia drzwi pivotowych KB-2 (po Z-1)', '860 mm', '≥ 750 mm', 'OK'),
+        ('Odległość ogona drzwi pivotowych od KL25/HA1 (ZS-0)', '720 mm', '≥ 100 mm', 'OK'),
     ]
     y_t = r.tabela(
         356, y_t - 4,
-        [('Kryterium ergonomii i koordynacji', 112), ('Projekt v2', 42), ('Wymagane', 44), ('Ocena', 30)],
+        [('Kryterium ergonomii i koordynacji', 112), ('Projekt v3', 42), ('Wymagane', 44), ('Ocena', 30)],
         tab_erg, h=1.72, pad=0.58, tytul='KONTROLA ERGONOMII, KINEMATYKI DRZWI PIVOTOWYCH I KOLIZJI'
     )
 
     uw = (
-        'UWAGI WYKONAWCZE: 1. Układ równoległy eliminuje wszystkie ślepe narożniki i w 100% odsłania okno podawcze O11. '
-        '2. Drzwi pivotowe KB-2 (oś x=5620) otwierają się 899 mm w tunel zabudowy (wystają tylko 135 mm w głąb spiżarni) i 260 mm w stronę kuchni — bez kolizji z piekarnikiem, półwyspem ani włącznikami KL25/HA1. '
+        'UWAGI WYKONAWCZE V3: 1. W całej spiżarni wyłącznie proste, otwarte półki (zero szuflad). '
+        '2. Ciągły blat L obejmuje wolny blat przeładunkowy pod oknem O11 (104,5×50 cm) i strefę AGD na wschodzie (181×60 cm); w rogu NE otwarta półka narożna PB-L bez słupka! '
         '3. Osobne arkusze branżowe: IE-1.13 (Elektryka/SH), IS-1.13 (Sanitarne/Wentylacja); rozwinięcia A–D na arkuszu F-1.13_02.'
     )
     r.pakapit(uw, 356, y_t - 4, 228, 1.75)
@@ -385,17 +344,12 @@ def build_rozwiniecia_113():
         'A2',
         'F-1.13_02',
         '1.13 Spiżarnia — Rozwinięcia ścian (Widoki A, B, C) + Elewacja zabudowy kuchni KB (Widok D)',
-        'Skala 1:20 • wymiary w mm od ±0,00 • mikrofalówka w regale PW-2 • wolne okno O11 • spójny rytm frontów KB z drzwiami pivotowymi',
+        'Skala 1:20 • wymiary od ±0,00 • proste otwarte półki bez szuflad • blat pod oknem O11 • mikrofalówka w PW-2 • spójne fronty KB 45+45 | 57+57 | 60',
         'Architektura wnętrz',
         '1:20',
         m,
-        stadium='KONCEPCJA WYKONAWCZA V2 — DO AKCEPTACJI INWESTORA',
+        stadium='KONCEPCJA WYKONAWCZA V3 — DO AKCEPTACJI INWESTORA',
     )
-    # 4 rozwinięcia w jednym rzędzie (skala 1:20, szer. 556 mm papieru = 11120 mm modelu, z pełnymi marginesami na wymiary pionowe!):
-    # A (ściana wsch. PE, 1810): x = 0..1810
-    # B (ściana zach. PW, 1810): x = 2230..4040
-    # C (ściana płn. O11, 2570): x = 4420..6990
-    # D (elewacja kuchni KB, 2719): x = 7380..10099
     r.rzutnia(18, 140, 556, 248, (4960, 1380), sc)
     r.podzialka(28, 130, sc, 2)
 
@@ -403,122 +357,136 @@ def build_rozwiniecia_113():
     r.linia((-80, 910), (10160, 910), 'A-OSIE', lineweight=9)
     r.linia((-80, 2200), (10160, 2200), 'A-OSIE', lineweight=9)
 
-    # -------------------- WIDOK A: ŚCIANA WSCHODNIA PE (1810 × 2800: od N=lewo PE-3 do S=prawo PE-1) --------------------
+    # -------------------- WIDOK A: ŚCIANA WSCHODNIA PE (1810 × 2800: N=lewo → S=prawo) --------------------
     oxA = 0
     r.wielokat(box(oxA, 0, oxA + 1810, 2800), 'A-KONTUR', lineweight=30)
     r.wypelnij(box(oxA, 890, oxA + 1810, 910), (236, 234, 230), w='W-WYPELNIENIE')
     r.wielokat(box(oxA, 890, oxA + 1810, 910), 'W-ZABUDOWA', lineweight=30)
-    r.wypelnij(box(oxA, 0, oxA + 1800, 890), (244, 242, 238), w='W-WYPELNIENIE')
-    r.wielokat(box(oxA + 4, 80, oxA + 596, 886), 'W-ZABUDOWA', lineweight=25)
-    _mtekst(r, 'PE-3\nSEGREGACJA\n(szkło+papier)', (oxA + 300, 480), 1.35, sc, 'MC', 'X-OPISY')
-    for y0, y1, tx in ((80, 380, 'torby/pojemn.'), (384, 650, 'kosze AirFryer'), (654, 886, 'końcówki robota')):
-        r.wielokat(box(oxA + 604, y0, oxA + 1196, y1), 'W-ZABUDOWA', lineweight=25)
-        r.tekst(tx, (oxA + 900, (y0 + y1) / 2), 1.25, sc, 'MC', 'X-OPISY')
-    r.wypelnij(box(oxA + 1225, 0, oxA + 1775, 850), (226, 228, 232), w='W-WYPELNIENIE')
-    r.wielokat(box(oxA + 1225, 0, oxA + 1775, 850), 'W-AGD', lineweight=25)
-    _mtekst(r, 'CHŁODZIARKA\n55×85', (oxA + 1500, 430), 1.35, sc, 'MC', 'W-AGD', gr=True)
-    for x0, x1, h_a, nm in ((80, 460, 340, 'AirFryer'), (690, 960, 220, 'Opiekacz'), (1010, 1170, 380, 'Blender'), (1340, 1680, 350, 'Robot')):
+    # Otwarta półka narożna PB-L pod blatem (x=0..1200, BEZ słupka w rogu NE!) + przegroda przy chłodziarce (1200..1218) + chłodziarka (1225..1775)
+    r.wypelnij(box(oxA, 450, oxA + 1200, 468), (238, 236, 232), w='W-WYPELNIENIE')
+    r.wielokat(box(oxA, 450, oxA + 1200, 468), 'W-ZABUDOWA', lineweight=25)
+    r.wielokat(box(oxA + 1200, 0, oxA + 1218, 890), 'W-ZABUDOWA', lineweight=25)
+    _mtekst(r, 'OTWARTA PÓŁKA NAROŻNA L (PB-L)\n(zero słupka w rogu NE — kosze, garnki)', (oxA + 600, 680), 1.25, sc, 'MC', 'X-OPISY')
+    _mtekst(r, 'Otwarta podłoga pod półką\n(duże garnki, kosze, formy)', (oxA + 600, 220), 1.2, sc, 'MC', 'X-OPISY')
+    r.wypelnij(box(oxA + 1235, 0, oxA + 1785, 850), (226, 228, 232), w='W-WYPELNIENIE')
+    r.wielokat(box(oxA + 1235, 0, oxA + 1785, 850), 'W-AGD', lineweight=25)
+    _mtekst(r, 'CHŁODZIARKA\n55×85', (oxA + 1510, 430), 1.35, sc, 'MC', 'W-AGD', gr=True)
+    # Małe AGD na blacie
+    for x0, x1, h_a, nm in ((120, 430, 320, 'AirFryer'), (610, 790, 400, 'Blender'), (960, 1250, 200, 'Opiekacz'), (1420, 1660, 360, 'Robot')):
         r.wypelnij(box(oxA + x0, 910, oxA + x1, 910 + h_a), (222, 224, 228), w='W-WYPELNIENIE')
         r.wielokat(box(oxA + x0, 910, oxA + x1, 910 + h_a), 'W-AGD', lineweight=20)
-        r.tekst(nm, (oxA + (x0 + x1) / 2, 910 + h_a / 2), 1.25, sc, 'MC', 'W-AGD')
+        r.tekst(nm, (oxA + (x0 + x1) / 2, 910 + h_a / 2), 1.2, sc, 'MC', 'W-AGD')
     for zp in (1560, 1900, 2240):
-        r.wypelnij(box(oxA, zp, oxA + 1810, zp + 22), (228, 208, 184), w='W-WYPELNIENIE')
-        r.wielokat(box(oxA, zp, oxA + 1810, zp + 22), 'W-ZABUDOWA', lineweight=20)
+        r.wypelnij(box(oxA, zp, oxA + 1810, zp + 18), (228, 208, 184), w='W-WYPELNIENIE')
+        r.wielokat(box(oxA, zp, oxA + 1810, zp + 18), 'W-ZABUDOWA', lineweight=20)
     r.linia((oxA + 20, 1552), (oxA + 1790, 1552), 'O-LED', linetype='KRESKOWA', lineweight=35)
     r.tekst('LED Sp2a', (oxA + 905, 1480), 1.35, sc, 'MC', 'O-LED', gr=True)
-    for gx, gy, lb in ((510, 1100, 'GN28'), (1210, 1100, 'GN83'), (1120, 460, 'GN27')):
+    for gx, gy, lb in ((470, 1100, 'GN28'), (1300, 1100, 'GN83'), (1100, 460, 'GN27')):
         r.wielokat(box(oxA + gx - 42, gy - 32, oxA + gx + 42, gy + 32), 'E-GNIAZDO', lineweight=25)
         r.tekst(lb, (oxA + gx, gy + 75), 1.3, sc, 'BC', 'E-GNIAZDO', gr=True, tlo=True)
-    r.wymiary([oxA, oxA + 600, oxA + 1200, oxA + 1810], -240, sc, 'x', 0, 'mm', strona=-1)
-    r.wymiary([0, 890, 910, 1100, 1560, 1900, 2240, 2800], -200, sc, 'y', 0, 'mm', strona=1)
+    r.wymiary([oxA, oxA + 500, oxA + 1200, oxA + 1810], -240, sc, 'x', 0, 'mm', strona=-1)
+    r.wymiary([0, 450, 890, 910, 1100, 1560, 1900, 2240, 2800], -200, sc, 'y', 0, 'mm', strona=1)
     _draw_rzedna(r, -330, 0, 0.0, sc, side=-1)
     _draw_rzedna(r, -330, 2800, 2.80, sc, side=-1)
-    r.tekst('WIDOK A — ŚCIANA WSCH. PE (AGD + BLAT)', (oxA + 905, 3020), 1.9, sc, 'MC', 'X-OPISY', gr=True)
+    r.tekst('WIDOK A — ŚCIANA WSCH. PE (AGD + OTWARTA PÓŁKA L)', (oxA + 905, 3020), 1.85, sc, 'MC', 'X-OPISY', gr=True)
 
-    # -------------------- WIDOK B: ŚCIANA ZACHODNIA PW (1810 × 2800) --------------------
+    # -------------------- WIDOK B: ŚCIANA ZACHODNIA PW (1810 × 2800 — PROSTE PÓŁKI, ZERO SZUFLAD!) --------------------
     oxB = 2230
     r.wielokat(box(oxB, 0, oxB + 1810, 2800), 'A-KONTUR', lineweight=30)
-    r.wypelnij(box(oxB, 0, oxB + 1800, 2650), (244, 242, 238), w='W-WYPELNIENIE')
+    r.wypelnij(box(oxB, 0, oxB + 1795, 2480), (246, 244, 240), w='W-WYPELNIENIE')
     for j in range(3):
-        x0, x1 = oxB + j * 600, oxB + (j + 1) * 600
-        r.wielokat(box(x0, 0, x1, 2650), 'W-ZABUDOWA', lineweight=25)
-    for y0, y1, tx in ((80, 450, 'Zgrzewki wody\n/ napoje'), (454, 820, 'Mleko / karma\npsa (szuflada)')):
-        r.wielokat(box(oxB + 16, y0, oxB + 584, y1), 'W-ZABUDOWA', lineweight=20)
-        _mtekst(r, tx, (oxB + 300, (y0 + y1) / 2), 1.2, sc, 'MC', 'X-OPISY')
-    for zp in (1140, 1460, 1780, 2100, 2400):
-        r.linia((oxB + 16, zp), (oxB + 584, zp), 'W-ZABUDOWA', lineweight=18)
-    _mtekst(r, 'Makarony, kasze,\nmąka, płatki', (oxB + 300, 1300), 1.2, sc, 'MC', 'X-OPISY')
-    _mtekst(r, 'Ręczniki pap.,\nfolie, worki', (oxB + 300, 2250), 1.2, sc, 'MC', 'X-OPISY')
+        x0, x1 = oxB + j * 598, oxB + (j + 1) * 598
+        r.wielokat(box(x0, 0, x1, 2480), 'W-ZABUDOWA', lineweight=25)
+        polki = [380, 730, 1060, 1480, 1810, 2140] if j == 1 else [380, 730, 1080, 1430, 1780, 2130]
+        for zp in polki:
+            r.wypelnij(box(x0 + 18, zp, x1 - 18, zp + 18), (235, 232, 226), w='W-WYPELNIENIE')
+            r.wielokat(box(x0 + 18, zp, x1 - 18, zp + 18), 'W-ZABUDOWA', lineweight=18)
+    _mtekst(r, 'Woda / napoje', (oxB + 299, 190), 1.15, sc, 'MC', 'X-OPISY')
+    _mtekst(r, 'Słoiki / puszki', (oxB + 299, 555), 1.15, sc, 'MC', 'X-OPISY')
+    _mtekst(r, 'Makarony, kasze,\nmąka, płatki', (oxB + 299, 1260), 1.15, sc, 'MC', 'X-OPISY')
+    _mtekst(r, 'Kosze: papier', (oxB + 299, 2310), 1.15, sc, 'MC', 'X-OPISY')
 
-    for y0, y1, tx in ((80, 480, 'Butelki / oleje'), (484, 780, 'Puszki / konserwy'), (784, 1002, 'Pieczenie / waga')):
-        r.wielokat(box(oxB + 616, y0, oxB + 1184, y1), 'W-ZABUDOWA', lineweight=20)
-        r.tekst(tx, (oxB + 900, (y0 + y1) / 2), 1.2, sc, 'MC', 'X-OPISY')
-    r.wypelnij(box(oxB + 618, 1020, oxB + 1182, 1410), (222, 224, 228), w='W-WYPELNIENIE')
-    r.wielokat(box(oxB + 618, 1020, oxB + 1182, 1410), 'W-AGD', lineweight=30)
-    r.linia((oxB + 625, 1402), (oxB + 1175, 1402), 'O-LED', linetype='KRESKOWA', lineweight=30)
-    _mtekst(r, 'MIKROFALÓWKA\n(h +102..+141)\nGN29 z tyłu', (oxB + 900, 1215), 1.25, sc, 'MC', 'W-AGD', gr=True)
-    for zp in (1760, 2080, 2380):
-        r.linia((oxB + 616, zp), (oxB + 1184, zp), 'W-ZABUDOWA', lineweight=18)
-    _mtekst(r, 'Słoiki, przetwory,\ndżemy, kawa', (oxB + 900, 1920), 1.2, sc, 'MC', 'X-OPISY')
+    _mtekst(r, 'Karma psa 25 l', (oxB + 897, 190), 1.15, sc, 'MC', 'X-OPISY')
+    _mtekst(r, 'Słoiki / zapasy', (oxB + 897, 555), 1.15, sc, 'MC', 'X-OPISY')
+    # Mikrofalówka na prostej półce PW-2 (+1078 mm)
+    r.wypelnij(box(oxB + 652, 1078, oxB + 1142, 1368), (218, 220, 224), w='W-WYPELNIENIE')
+    r.wielokat(box(oxB + 652, 1078, oxB + 1142, 1368), 'W-AGD', lineweight=28)
+    _mtekst(r, 'MIKROFALÓWKA\n(na półce +108)\nGN29 z tyłu', (oxB + 897, 1225), 1.2, sc, 'MC', 'W-AGD', gr=True)
+    _mtekst(r, 'Kawa, herbata,\nwypieki, kosze', (oxB + 897, 1970), 1.15, sc, 'MC', 'X-OPISY')
 
-    for y0, y1, tx in ((80, 380, 'Skrzynka: ziemniaki'), (395, 695, 'Skrzynka: warzywa'), (710, 1002, 'Skrzynka: owoce')):
-        r.wypelnij(box(oxB + 1220, y0, oxB + 1780, y1), (235, 220, 200), w='W-WYPELNIENIE')
-        r.wielokat(box(oxB + 1220, y0, oxB + 1780, y1), 'W-ZABUDOWA', lineweight=20)
-        r.tekst(tx, (oxB + 1500, (y0 + y1) / 2), 1.2, sc, 'MC', 'X-OPISY')
-    for zp in (1410, 1780, 2140, 2420):
-        r.linia((oxB + 1216, zp), (oxB + 1784, zp), 'W-ZABUDOWA', lineweight=18)
-    _mtekst(r, 'Garnki okazj.,\nbrytfanny', (oxB + 1500, 1595), 1.2, sc, 'MC', 'X-OPISY')
-    _mtekst(r, 'Sezonowe,\nweki, termosy', (oxB + 1500, 2280), 1.2, sc, 'MC', 'X-OPISY')
+    _mtekst(r, 'Segregacja:\nszkło + papier', (oxB + 1495, 190), 1.15, sc, 'MC', 'X-OPISY')
+    _mtekst(r, 'Duże garnki,\nbrytfanny', (oxB + 1495, 555), 1.15, sc, 'MC', 'X-OPISY')
+    _mtekst(r, 'Chemia, pieczywo,\nręczniki pap.', (oxB + 1495, 1260), 1.15, sc, 'MC', 'X-OPISY')
+    _mtekst(r, 'Kosze sezonowe', (oxB + 1495, 2310), 1.15, sc, 'MC', 'X-OPISY')
 
-    r.wymiary([oxB, oxB + 600, oxB + 1200, oxB + 1800], -240, sc, 'x', 0, 'mm', strona=-1)
-    r.wymiary([0, 1020, 1410, 2650, 2800], oxB - 180, sc, 'y', oxB, 'mm', strona=1)
-    r.tekst('WIDOK B — ŚCIANA ZACH. PW (MIKROFALA + SKRZYNKI)', (oxB + 905, 3020), 1.9, sc, 'MC', 'X-OPISY', gr=True)
+    r.wymiary([oxB, oxB + 598, oxB + 1197, oxB + 1795], -240, sc, 'x', 0, 'mm', strona=-1)
+    r.wymiary([0, 380, 730, 1078, 1480, 2480, 2800], oxB - 180, sc, 'y', oxB, 'mm', strona=1)
+    r.tekst('WIDOK B — ŚCIANA ZACH. PW (PROSTE PÓŁKI + MIKROFALA)', (oxB + 905, 3020), 1.85, sc, 'MC', 'X-OPISY', gr=True)
 
-    # -------------------- WIDOK C: ŚCIANA PÓŁNOCNA Z WOLNYM OKNEM O11 (2570 × 2800) --------------------
+    # -------------------- WIDOK C: ŚCIANA PÓŁNOCNA Z OKNEM O11 I BLATEM POD OKNEM (2570 × 2800) --------------------
     oxC = 4420
     r.wielokat(box(oxC, 0, oxC + 2570, 2800), 'A-KONTUR', lineweight=30)
-    r.wypelnij(box(oxC, 0, oxC + 450, 2650), (236, 234, 230), w='W-WYPELNIENIE')
-    r.wielokat(box(oxC, 0, oxC + 450, 2650), 'W-ZABUDOWA', lineweight=25)
-    _mtekst(r, 'PW\n450', (oxC + 225, 1400), 1.35, sc, 'MC', 'X-OPISY')
-    r.wypelnij(box(oxC + 1970, 0, oxC + 2570, 910), (236, 234, 230), w='W-WYPELNIENIE')
-    r.wielokat(box(oxC + 1970, 0, oxC + 2570, 910), 'W-ZABUDOWA', lineweight=25)
-    _mtekst(r, 'PE\n600', (oxC + 2270, 450), 1.35, sc, 'MC', 'X-OPISY')
-    for zp in (1560, 1900, 2240):
-        r.wielokat(box(oxC + 2270, zp, oxC + 2570, zp + 22), 'W-ZABUDOWA', lineweight=20)
+    # Bok regału PW-3 z lewej (0..420)
+    r.wypelnij(box(oxC, 0, oxC + 420, 2480), (238, 236, 232), w='W-WYPELNIENIE')
+    r.wielokat(box(oxC, 0, oxC + 420, 2480), 'W-ZABUDOWA', lineweight=25)
+    _mtekst(r, 'PW-3\n415', (oxC + 210, 1300), 1.3, sc, 'MC', 'X-OPISY')
+    # Wolna przerwa 505 mm (420..925) dająca 100% dostęp do PW-3!
+    r.wielokat(box(oxC + 425, 0, oxC + 920, 910), 'K-STREFA', linetype='KRESKOWA', lineweight=13)
+    _mtekst(r, '50,5 cm\nDOSTĘP\nDO PW-3', (oxC + 672, 460), 1.2, sc, 'MC', 'K-STREFA', tlo=True)
+    # Blat L pod oknem O11 (925..2570, h +890..+910) + lewy bok nośny (925..943) + otwarta półka PB-L (450..468)
+    r.wypelnij(box(oxC + 925, 890, oxC + 2570, 910), (236, 234, 230), w='W-WYPELNIENIE')
+    r.wielokat(box(oxC + 925, 890, oxC + 2570, 910), 'W-ZABUDOWA', lineweight=30)
+    r.wielokat(box(oxC + 925, 0, oxC + 943, 890), 'W-ZABUDOWA', lineweight=25)
+    r.wypelnij(box(oxC + 943, 450, oxC + 2570, 468), (238, 236, 232), w='W-WYPELNIENIE')
+    r.wielokat(box(oxC + 943, 450, oxC + 2570, 468), 'W-ZABUDOWA', lineweight=25)
+    # 3 skrzynki na warzywa pod oknem (na podłodze 20..320) + kosze na półce (468..710)
+    for sx0, sx1 in ((975, 1285), (1315, 1625), (1655, 1965)):
+        r.wypelnij(box(oxC + sx0, 20, oxC + sx1, 320), (234, 218, 196), w='W-WYPELNIENIE')
+        r.wielokat(box(oxC + sx0, 20, oxC + sx1, 320), 'W-ZABUDOWA', lineweight=20)
+        r.tekst('Warzywa', (oxC + (sx0 + sx1) / 2, 170), 1.05, sc, 'MC', 'X-OPISY')
+    _mtekst(r, 'Otwarta półka PB-L: kosze (ZERO słupka w rogu NE!)', (oxC + 1750, 680), 1.2, sc, 'MC', 'X-OPISY')
+    # Okno O11 (945..1865, z=910..2010) — PUSTY BLAT PRZED OKNEM!
     r.wypelnij(box(oxC + 945, 910, oxC + 1865, 2010), (232, 244, 248), w='W-WYPELNIENIE')
     r.wielokat(box(oxC + 945, 910, oxC + 1865, 2010), 'A-STOLARKA', lineweight=30)
     r.wielokat(box(oxC + 1005, 970, oxC + 1805, 1950), 'A-STOLARKA', lineweight=18)
-    _mtekst(r, 'OKNO PODAWCZE O11\n920 × 1100 (EI 30)\nWOLNE DO ZAKUPÓW!', (oxC + 1405, 1480), 1.35, sc, 'MC', 'A-STOLARKA', gr=True, tlo=True)
-    r.wypelnij(box(oxC + 925, 880, oxC + 1885, 910), (226, 224, 220), w='W-WYPELNIENIE')
-    r.wielokat(box(oxC + 925, 880, oxC + 1885, 910), 'W-ZABUDOWA', lineweight=25)
-    r.wielokat(box(oxC + 1150, 0, oxC + 1660, 620), 'K-STREFA', linetype='KRESKOWA', lineweight=13)
-    _mtekst(r, 'WOLNA STREFA POD OKNEM\n(składany stołek / skrzynki)', (oxC + 1405, 320), 1.25, sc, 'MC', 'K-STREFA', tlo=True)
-    r.linia((oxC + 520, 1550), (oxC + 880, 1550), 'W-MEBLE', lineweight=25)
-    _mtekst(r, 'haki na\ntorby', (oxC + 700, 1400), 1.2, sc, 'MC', 'X-OPISY')
-    r.wymiary([oxC, oxC + 450, oxC + 945, oxC + 1865, oxC + 1970, oxC + 2570], -240, sc, 'x', 0, 'mm', strona=-1)
-    r.tekst('WIDOK C — ŚCIANA PŁN. O11 (100% WOLNA)', (oxC + 1285, 3020), 1.9, sc, 'MC', 'X-OPISY', gr=True)
+    _mtekst(r, 'OKNO O11 (EI 30)\nPUSTY BLAT PRZED OKNEM!', (oxC + 1405, 1480), 1.3, sc, 'MC', 'A-STOLARKA', gr=True, tlo=True)
+    # AirFryer po prawej od okna (x_lok=2085..2455) + półki górne PE1 (2270..2570) + półka nad oknem PN0 (925..2270, z=2060)
+    r.wypelnij(box(oxC + 2085, 910, oxC + 2455, 1230), (220, 222, 226), w='W-WYPELNIENIE')
+    r.wielokat(box(oxC + 2085, 910, oxC + 2455, 1230), 'W-AGD', lineweight=22)
+    r.tekst('AirFryer', (oxC + 2270, 1070), 1.15, sc, 'MC', 'W-AGD')
+    r.wypelnij(box(oxC + 925, 2060, oxC + 2270, 2078), (228, 208, 184), w='W-WYPELNIENIE')
+    r.wielokat(box(oxC + 925, 2060, oxC + 2270, 2078), 'W-ZABUDOWA', lineweight=20)
+    r.linia((oxC + 945, 2045), (oxC + 2250, 2045), 'O-LED', linetype='KRESKOWA', lineweight=30)
+    r.tekst('LED Sp2b', (oxC + 1405, 2135), 1.25, sc, 'BC', 'O-LED', gr=True)
+    for zp in (1560, 1900, 2240):
+        r.wielokat(box(oxC + 2270, zp, oxC + 2570, zp + 18), 'W-ZABUDOWA', lineweight=20)
+    r.wymiary([oxC, oxC + 420, oxC + 925, oxC + 1865, oxC + 1970, oxC + 2570], -240, sc, 'x', 0, 'mm', strona=-1)
+    r.tekst('WIDOK C — ŚCIANA PŁN. O11 (BLAT POD OKNEM + 50,5 cm LUZU)', (oxC + 1285, 3020), 1.85, sc, 'MC', 'X-OPISY', gr=True)
 
-    # -------------------- WIDOK D: ELEWACJA ZABUDOWY WYSOKIEJ KUCHNI KB (DOWÓD SPÓJNOŚCI FRONTÓW!) --------------------
+    # -------------------- WIDOK D: ELEWACJA ZABUDOWY WYSOKIEJ KUCHNI KB (450+450 | 570+570 PIVOT | 600) --------------------
     oxD = 7380
     r.wielokat(box(oxD, 0, oxD + 2719, 2800), 'A-KONTUR', lineweight=30)
     r.wypelnij(box(oxD, 0, oxD + 2719, 100), (130, 126, 122), w='W-WYPELNIENIE')
     r.wielokat(box(oxD, 0, oxD + 2719, 100), 'W-ZABUDOWA', lineweight=20)
     r.wypelnij(box(oxD, 100, oxD + 2719, 2780), (236, 228, 218), w='W-WYPELNIENIE')
-    r.wypelnij(box(oxD + 20, 0, oxD + 820, 2195), (50, 52, 56), w='W-WYPELNIENIE')
-    r.wypelnij(box(oxD + 70, 0, oxD + 770, 2000), (88, 92, 98), w='W-WYPELNIENIE')
-    r.wielokat(box(oxD + 70, 0, oxD + 770, 2000), 'W-AGD', lineweight=25)
-    _mtekst(r, 'LODÓWKA\nHaier 70\n(wnęka 800)', (oxD + 420, 1100), 1.35, sc, 'MC', 'X-OPISY', gr=True, tlo=True)
-    r.wielokat(box(oxD, 2200, oxD + 480, 2780), 'W-ZABUDOWA', lineweight=25)
-    r.wielokat(box(oxD + 480, 2200, oxD + 960, 2780), 'W-ZABUDOWA', lineweight=25)
-    r.wielokat(box(oxD + 820, 100, oxD + 960, 2200), 'W-ZABUDOWA', lineweight=20)
-    r.wielokat(box(oxD + 960, 100, oxD + 1540, 2200), 'W-ZABUDOWA', lineweight=25)
-    r.wielokat(box(oxD + 1540, 100, oxD + 2119, 2200), 'W-ZABUDOWA', lineweight=25)
-    r.wielokat(box(oxD + 960, 2200, oxD + 1540, 2780), 'W-ZABUDOWA', lineweight=25)
-    r.wielokat(box(oxD + 1540, 2200, oxD + 2119, 2780), 'W-ZABUDOWA', lineweight=25)
-    r.linia((oxD + 820, 910), (oxD + 2719, 910), 'W-ZABUDOWA', lineweight=18)
-    r.linia((oxD + 1859, 0), (oxD + 1859, 2300), 'A-OSIE', lineweight=25)
-    _mtekst(r, 'DRZWI PIVOT\n(580 + 579)', (oxD + 1410, 1520), 1.35, sc, 'MC', 'X-OPISY', gr=True, tlo=True)
-    r.tekst('OŚ PIVOT', (oxD + 1859, 1220), 1.3, sc, 'MC', 'A-OSIE', rot=90, gr=True, tlo=True)
+    # Wnęka lodówki 900 mm (19..919) + prawy boczek 60 mm (919..979)
+    r.wypelnij(box(oxD + 19, 0, oxD + 919, 2195), (50, 52, 56), w='W-WYPELNIENIE')
+    r.wypelnij(box(oxD + 119, 0, oxD + 819, 2000), (88, 92, 98), w='W-WYPELNIENIE')
+    r.wielokat(box(oxD + 119, 0, oxD + 819, 2000), 'W-AGD', lineweight=25)
+    _mtekst(r, 'LODÓWKA\nHaier 70\n(wnęka 900)', (oxD + 469, 1100), 1.35, sc, 'MC', 'X-OPISY', gr=True, tlo=True)
+    # Nadstawka nad lodówką 450 + 450
+    r.wielokat(box(oxD + 19, 2200, oxD + 469, 2780), 'W-ZABUDOWA', lineweight=25)
+    r.wielokat(box(oxD + 469, 2200, oxD + 919, 2780), 'W-ZABUDOWA', lineweight=25)
+    r.wielokat(box(oxD + 919, 0, oxD + 979, 2780), 'W-ZABUDOWA', lineweight=20)
+    # DRZWI PIVOTOWE KB-2 (979..2119 = 1140 mm → podział wizualny 570 + 570 mm, oś pivot 1878 mm!)
+    r.wielokat(box(oxD + 979, 100, oxD + 1549, 2200), 'W-ZABUDOWA', lineweight=25)
+    r.wielokat(box(oxD + 1549, 100, oxD + 2119, 2200), 'W-ZABUDOWA', lineweight=25)
+    r.wielokat(box(oxD + 979, 2200, oxD + 1549, 2780), 'W-ZABUDOWA', lineweight=25)
+    r.wielokat(box(oxD + 1549, 2200, oxD + 2119, 2780), 'W-ZABUDOWA', lineweight=25)
+    r.linia((oxD + 1878, 0), (oxD + 1878, 2300), 'A-OSIE', lineweight=25)
+    _mtekst(r, 'DRZWI PIVOT\n(570 + 570)', (oxD + 1410, 1520), 1.35, sc, 'MC', 'X-OPISY', gr=True, tlo=True)
+    r.tekst('OŚ PIVOT', (oxD + 1878, 1220), 1.3, sc, 'MC', 'A-OSIE', rot=90, gr=True, tlo=True)
+    # Słupek piekarnika KB-4 (2119..2719 = 600 mm)
     r.wielokat(box(oxD + 2119, 100, oxD + 2719, 495), 'W-ZABUDOWA', lineweight=25)
     r.wielokat(box(oxD + 2119, 495, oxD + 2719, 890), 'W-ZABUDOWA', lineweight=25)
     r.wypelnij(box(oxD + 2124, 910, oxD + 2714, 1505), (56, 58, 62), w='W-WYPELNIENIE')
@@ -527,35 +495,35 @@ def build_rozwiniecia_113():
     r.wielokat(box(oxD + 2119, 1505, oxD + 2719, 2200), 'W-ZABUDOWA', lineweight=25)
     r.wielokat(box(oxD + 2119, 2200, oxD + 2719, 2780), 'W-ZABUDOWA', lineweight=25)
 
-    r.wymiary([oxD, oxD + 480, oxD + 960, oxD + 1540, oxD + 1859, oxD + 2119, oxD + 2719], -240, sc, 'x', 0, 'mm', strona=-1)
+    r.wymiary([oxD, oxD + 469, oxD + 979, oxD + 1549, oxD + 1878, oxD + 2119, oxD + 2719], -240, sc, 'x', 0, 'mm', strona=-1)
     r.wymiary([0, 100, 910, 1505, 2200, 2780], oxD + 2900, sc, 'y', oxD + 2719, 'mm', strona=-1)
-    r.tekst('WIDOK D — SPÓJNOŚĆ FRONTÓW KUCHNI KB (480+480 | 580+579 PIVOT | 600)', (oxD + 1360, 3020), 1.85, sc, 'MC', 'X-OPISY', gr=True)
+    r.tekst('WIDOK D — SPÓJNOŚĆ FRONTÓW KUCHNI KB (450+450 | 570+570 PIVOT | 600)', (oxD + 1360, 3020), 1.8, sc, 'MC', 'X-OPISY', gr=True)
 
     tab_w = [
-        ('Widok A — PE (Wschód)', '3 moduły 60 cm (gł. 60 cm), blat konglomerat B1 (+910), półki dębowe +1560/+1900/+2240 z LED Sp2a. Pod blatem: chłodziarka podblatowa, 3 szuflady, wysuwana segregacja (szkło+papier).'),
-        ('Widok B — PW (Zachód)', '3 moduły 60 cm (gł. 45 cm) do +2650. Mikrofalówka w otwartej wnęce PW-2 (+1020..+1410, GN29 z tyłu, LED Sp2b); pod spodem szuflady na zgrzewki wody, butelki i 3 ażurowe skrzynki warzyw.'),
-        ('Widok C — O11 (Północ)', 'Naprzeciwko okna podawczego O11 (EI 30) 100% wolnej przestrzeni. Poszerzony parapet przeładunkowy B1 (+910, gł. 35 cm), pod spodem miejsce na stołek-drabinkę; po lewej haki na torby.'),
-        ('Widok D — Fronty KB', 'Spójny rytm kaszmirowych frontów F4 od kuchni: nadstawka lodówki 480+480 | drzwi pivotowe 580+579 (frez 3 mm, oś pivotu cofnięta o 260 mm od piekarnika) | słupek piekarnika 600. Ciągłe linie +910 i +2200.'),
+        ('Widok A — PE (Wschód)', 'Blat B1 181×60 cm (+910) na AGD (AirFryer pod W-1.13, blender, opiekacz, robot); pod blatem chłodziarka podblatowa + ciągła otwarta półka narożna L (PB-L, bez słupka w rogu NE, ZERO szuflad); wyżej 3 półki dębowe PE1 z LED Sp2a.'),
+        ('Widok B — PW (Zachód)', '3 otwarte regały po 60 cm (gł. 41,5 cm, wys. 248 cm) — wyłącznie proste półki, ZERO szuflad. Mikrofalówka stoi na półce w środkowym module PW-2 (+108 cm, gniazdo GN29 z tyłu).'),
+        ('Widok C — O11 (Północ)', 'Blat pod oknem O11 (104,5×50 cm, h +910) całkowicie pusty przed oknem; 50,5 cm wolnego przejścia z lewej zapewnia pełny dostęp do PW-3; pod blatem 3 wyjmowane skrzynki warzywne + otwarta półka na kosze; nad oknem półka PN0 z LED Sp2b.'),
+        ('Widok D — Fronty KB', 'Spójny rytm kaszmirowych frontów F4 od kuchni bez wąskiego paska 24 cm: nadstawka lodówki 450+450 | drzwi pivotowe 570+570 (oś zawiasu cofnięta 240 mm od piekarnika) | słupek piekarnika 600. Wspólna linia +2200 i cokół 100 mm.'),
     ]
-    r.tabela(22, 120, [('Widok / ściana', 50), ('Specyfikacja stolarska i montażowa (Spiżarnia 1.13 v2)', 322)], tab_w, h=1.9, pad=0.85, tytul='WYTYCZNE WYKONAWCZE ROZWINIĘĆ ŚCIAN (1.13)')
+    r.tabela(22, 120, [('Widok / ściana', 50), ('Specyfikacja stolarska i montażowa (Spiżarnia 1.13 v3)', 322)], tab_w, h=1.88, pad=0.82, tytul='WYTYCZNE WYKONAWCZE ROZWINIĘĆ ŚCIAN (1.13 V3)')
 
     out_path = OUT_DXF / 'F-1.13_02_Rozwiniecia.dxf'
     r.d.saveas(str(out_path))
     return out_path
 
 
-# ====================================================================== ARKUSZ 3A: ELEKTRYKA I SMART HOME 1.13 (1:20)
+# ====================================================================== ARKUSZ 3A: ELEKTRYKA I SMART HOME 1.13 (V3)
 def build_elektryka_113():
     sc = 20
     r = Rys(
         'A2',
         'IE-1.13',
-        '1.13 Spiżarnia — Instalacja elektryczna, oświetlenie i Smart Home',
-        'Skala 1:20 • zwymiarowane osie punktów po reorganizacji v2 • GN29 za mikrofalówką PW-2 • KL-Sp przy wejściu • kontrola KL25/HA1',
+        '1.13 Spiżarnia — Instalacja elektryczna, oświetlenie i Smart Home (v3)',
+        'Skala 1:20 • zwymiarowane osie punktów v3 • GN29 za mikrofalówką PW-2 • LED Sp2b nad oknem O11 • KL-Sp przy wejściu • kontrola KL25/HA1',
         'Instalacje elektryczne i Smart Home',
         '1:20',
         m,
-        stadium='KOORDYNACYJNY V2 — ELEKTRYKA / SH',
+        stadium='KOORDYNACYJNY V3 — ELEKTRYKA / SH',
     )
     r.rzutnia(22, 74, 326, 324, (5200, -8300), sc)
     r.polnoc(336, 386, 5.0)
@@ -565,14 +533,14 @@ def build_elektryka_113():
     _draw_el_overlay_113(r, sc, mode='elektryka', include_vent=False)
 
     W = r.wymiary
-    W([3735, 4155, 4640, 4945, 6020, 6305], -6460, sc, 'x', -6760, 'mm', strona=1)
-    W([-8825, -8300, -8220, -8100, -7920, -7820, -7320, -7015], 3200, sc, 'y', 3480, 'mm', strona=1)
+    W([3735, 4640, 4945, 5330, 6040, 6305], -6460, sc, 'x', -6760, 'mm', strona=1)
+    W([-8825, -8300, -8180, -8100, -7918, -7820, -7320, -7015], 3200, sc, 'y', 3480, 'mm', strona=1)
 
-    r.pt('LEGENDA SYMBOLI ELEKTRYCZNYCH I SMART HOME (1.13):', 22, 61, 2.0, gr=True)
+    r.pt('LEGENDA SYMBOLI ELEKTRYCZNYCH I SMART HOME (1.13 V3):', 22, 61, 2.0, gr=True)
     for lay, txt, lx, ly in [
         ('O-OPRAWA', 'Oprawa sufitowa liniowa LED Sp1 (4000 K, oś x=4945)', 22, 54),
-        ('O-LED', 'Profile LED 24 V: Sp2a (pod półką PE 180 cm), Sp2b (wnęka mikrofalówki PW-2)', 22, 47),
-        ('E-GNIAZDO', 'Gniazda 230 V: GN29 (mikrofala, Q27), GN28 (AirFryer, Q26), GN83 (blat E), GN27 (chłodziarka, Q08)', 22, 40),
+        ('O-LED', 'Profile LED 24 V: Sp2a (pod półką PE1 180 cm), Sp2b (pod półką PN0 nad oknem O11)', 22, 47),
+        ('E-GNIAZDO', 'Gniazda 230 V: GN29 (mikrofala PW-2, Q27), GN28 (AirFryer, Q26), GN83 (blat E), GN27 (chłodziarka, Q08)', 22, 40),
         ('E-STEROWANIE', 'Przyciski SELV 24 V: KL-Sp (spiżarnia, po lewej) + kontrola KL25/HA1 na ZS-0 (bez kolizji z pivotem)', 22, 33),
         ('T-AUTOMATYKA', 'Czujnik obecności CZ4 (24 V → Sp1+Sp2) + czujka ciepła SATEL DET03 (Z30)', 22, 26),
     ]:
@@ -583,32 +551,33 @@ def build_elektryka_113():
     order = ['Sp1', 'Sp2a', 'Sp2b', 'CZ4', 'KL-Sp', 'DET03', 'GN29', 'GN28', 'GN83', 'GN27']
     short_d = {
         'Sp1': 'Oprawa liniowa LED 4000 K (oś sufitu x=4945)',
-        'Sp2a': 'Profil LED 24 V pod dolną półką wschodnią PE (180 cm)',
-        'Sp2b': 'Profil LED 24 V we wnęce mikrofalówki PW-2 (ściana zach.)',
+        'Sp2a': 'Profil LED 24 V pod dolną półką wschodnią PE1 (180 cm)',
+        'Sp2b': 'Profil LED 24 V pod półką PN0 nad oknem O11 (doświetla blat)',
         'CZ4': 'Czujnik obecności PIR/HF 24 V (oś x=4945) → Sp1+Sp2',
         'KL-Sp': 'Przycisk 1-klaw. 24 V przy wejściu (po lewej od pivotu)',
         'DET03': 'Czujka ciepła SATEL (oś x=4945, strefa AGD)',
-        'GN29': 'Gniazdo 2×2P+Z za wnęką mikrofalówki PW-2 (ściana zach.)',
-        'GN28': 'Gniazdo 2×2P+Z nad blatem PE-3: AirFryer (dedyk. Q26)',
-        'GN83': 'Gniazdo 2×2P+Z nad blatem PE-1/2: robot + opiekacz/blender',
-        'GN27': 'Gniazdo 1×2P+Z w PE-2 (zasilanie chłodziarki PE-1, Q08)',
+        'GN29': 'Gniazdo 2×2P+Z na ścianie zach. PW-2 za mikrofalówką',
+        'GN28': 'Gniazdo 2×2P+Z nad blatem wsch. (róg NE): AirFryer (Q26)',
+        'GN83': 'Gniazdo 2×2P+Z nad blatem wsch.: opiekacz, blender, robot',
+        'GN27': 'Gniazdo 1×2P+Z za otwartą półką PB-L (chłodziarka, Q08)',
     }
     rows = []
     for pid in order:
         p = pk[pid]
         ht = 'sufit' if p['z'] >= 2750 else f"+{p['z']}"
         obw = p['obwod'].replace('— (SELV 24 V z PS24)', 'SELV 24V').replace('— (SATEL)', 'SATEL')
-        rows.append((pid, ht, p['rozdz'], obw[:11], p['kanal'][:18], short_d[pid]))
+        kan = 'IO1.DI09 (+CZ4)' if pid == 'KL-Sp' else p['kanal'][:18]
+        rows.append((pid, ht, p['rozdz'], obw[:11], kan, short_d[pid]))
     y_t = r.tabela(
         356, 396,
-        [('ID', 15), ('h mm', 13), ('Rozdz.', 14), ('Obwód', 22), ('Moduł / kanał', 36), ('Funkcja i lokalizacja (v2)', 128)],
+        [('ID', 15), ('h mm', 13), ('Rozdz.', 14), ('Obwód', 22), ('Moduł / kanał', 36), ('Funkcja i lokalizacja (v3)', 128)],
         rows, h=1.75, pad=0.65, tytul='ZESTAWIENIE PUNKTÓW ELEKTRYCZNYCH I SMART HOME — SPIŻARNIA 1.13'
     )
     uw_e = (
-        'KOORDYNACJA Z DRZWIAMI PIVOTOWYMI I OBWODAMI:\n'
-        '1. Przeniesienie mikrofalówki na ścianę zachodnią PW-2 (obwód RA-Q27, GN29) i pozostawienie AirFryera na ścianie wschodniej PE-3 (obwód RA-Q26, GN28) rozdziela dwa największe odbiory mocy na dwa niezależne obwody B16 — można używać ich równocześnie!\n'
-        '2. Drzwi pivotowe KB-2 (oś x=5620, ogon 260 mm w kuchnię) kończą się 860 mm przed panelem ZS-0, więc włącznik KL25 i tablet HA1 pozostają na swoim miejscu bez kolizji.\n'
-        '3. Nowy przycisk 1-klaw. KL-Sp (h+1100) umieszczono po lewej stronie wejścia (x=4640) — równolegle z czujnikiem CZ4 (wejście IO1.DI09).'
+        'KOORDYNACJA Z DRZWIAMI PIVOTOWYMI I OBWODAMI (V3):\n'
+        '1. Mikrofalówka na półce PW-2 (obwód RA-Q27, GN29) i AirFryer w rogu NE (obwód RA-Q26, GN28) pracują na dwóch niezależnych obwodach B16.\n'
+        '2. Drzwi pivotowe KB-2 (oś x=5639, ogon 240 mm w kuchnię) kończą się na linii piekarnika (720 mm od panelu ZS-0) — włącznik KL25 i tablet HA1 zostają bez zmian.\n'
+        '3. Przycisk 1-klaw. KL-Sp (h+1100, x=4640) działa równolegle z czujnikiem obecności CZ4 (IO1.DI09).'
     )
     r.pakapit(uw_e, 356, y_t - 5, 228, 1.85)
 
@@ -617,18 +586,18 @@ def build_elektryka_113():
     return out_path
 
 
-# ====================================================================== ARKUSZ 3B: SANITARNE I WENTYLACJA 1.13 (1:20)
+# ====================================================================== ARKUSZ 3B: SANITARNE I WENTYLACJA 1.13 (V3)
 def build_sanitarne_113():
     sc = 20
     r = Rys(
         'A2',
         'IS-1.13',
         '1.13 Spiżarnia — Instalacje sanitarne i wentylacja (BEZ CO, pion S1, W-1.13)',
-        'Skala 1:20 • pomieszczenie chłodne bez podłogówki • rozwiązanie kolizji pionu S1 z drzwiami pivotowymi (Z-3) • wywiew 50 m³/h nad AirFryerem (Z-6)',
+        'Skala 1:20 • pomieszczenie chłodne bez podłogówki • przesunięcie pionu S1 (Z-3) • wywiew 50 m³/h nad AirFryerem w rogu NE (Z-6)',
         'Instalacje sanitarne i wentylacja',
         '1:20',
         m,
-        stadium='KOORDYNACYJNY V2 — SANITARNE / WENTYLACJA',
+        stadium='KOORDYNACYJNY V3 — SANITARNE / WENTYLACJA',
     )
     r.rzutnia(22, 74, 326, 324, (5200, -8300), sc)
     r.polnoc(336, 386, 5.0)
@@ -636,19 +605,16 @@ def build_sanitarne_113():
 
     _draw_arch_bg_113(r, sc, detailed=False)
 
-    # 1. Cała spiżarnia 1.13 = STREFA CHŁODNA BEZ OGRZEWANIA PODŁOGOWEGO!
     bx_no = box(3740, -8820, 6300, -7020)
     r.wielokat(bx_no, 'K-STREFA', linetype='KRESKOWA', lineweight=13)
     r.linia((3740, -8820), (6300, -7020), 'K-STREFA', linetype='KRESKOWA', lineweight=9)
     r.linia((3740, -7020), (6300, -8820), 'K-STREFA', linetype='KRESKOWA', lineweight=9)
     _mtekst(r, '1.13 SPIŻARNIA — POMIESZCZENIE CHŁODNE\nBEZ PĘTLI OGRZEWANIA PODŁOGOWEGO', (4945, -7820), 1.6, sc, 'MC', 'K-STREFA', gr=True, tlo=True)
 
-    # 2. KOLIZJA PIONU S1 (stare położenie z PW IS x=5300..5650 wprost na drzwiach pivotowych!) vs NOWE S1 (x=4385..4700, Z-3!)
     r.wielokat(box(5300, -8825, 5650, -8600), 'K-KOLIZJA', linetype='KRESKOWA', lineweight=35)
     r.linia((5300, -8712), (4720, -8712), 'K-KOLIZJA', lineweight=25)
     r.lam([(4790, -8680), (4720, -8712), (4790, -8744)], 'K-KOLIZJA', lineweight=25)
     _mtekst(r, 'STARY S1 (PW IS)\nKOLIZJA Z PIVOTEM!', (5475, -8470), 1.4, sc, 'MC', 'K-KOLIZJA', gr=True, tlo=True)
-    # Nowy pion S1 (5 rur w rzędzie: ZW 25, CWU 20, CYR 16, CO 2×26 → piętro 2.03/CO03)
     r.wypelnij(box(4385, -8825, 4700, -8695), (210, 238, 222), w='W-WYPELNIENIE')
     r.wielokat(box(4385, -8825, 4700, -8695), 'S-WOD-ZW', lineweight=35)
     for rx in (4425, 4480, 4535, 4595, 4655):
@@ -656,29 +622,25 @@ def build_sanitarne_113():
     r.linia((4540, -8695), (4540, -8440), 'S-WOD-ZW', lineweight=18)
     _mtekst(r, 'NOWY PION S1 (Z-3)\n5 rur w rzędzie (4385..4700)', (4540, -8340), 1.35, sc, 'MC', 'S-WOD-ZW', gr=True, tlo=True)
 
-    # 3. Trasa wody ZW 16×2 z S1 do stacji robota RB1 (Z-4) oraz kolektor podposadzkowy KB Ø110 pod kuchnią/schodami
     r.lam([(4545, -8760), (4545, -8650), (4900, -8650), (4900, -9050), (6860, -9050), (6860, -8620)], 'S-WOD-ZW', zam=False, lineweight=30)
     r.tekst('ZW 16×2 w EPS → robot RB1 (Z-4)', (5880, -9020), 1.4, sc, 'BC', 'S-WOD-ZW', gr=True, tlo=True)
     r.lam([(3400, -9150), (7050, -9150)], 'S-KAN', zam=False, lineweight=40)
     r.tekst('Kolektor KB Ø110 PVC-U (pod płytą, PW IS)', (5140, -9220), 1.4, sc, 'TC', 'S-KAN', gr=True, tlo=True)
 
-    # 4. WENTYLACJA MECHANICZNA W-1.13 (50 m³/h, 2 × kanał płaski 51×132 w warstwie stropu nad AirFryerem PE-3! Zgoda Z-6)
-    wx, wy = Y['wentylacja']['W-1.13']['xy']  # (5700, -7320)
+    wx, wy = Y['wentylacja']['W-1.13']['xy']  # (5950, -7320)
     _sym_wywiew(r, wx, wy, sc)
-    # 2 równoległe płaskie kanały 51×132 biegnące na zachód w stropie do centrali Q600 (1.14)
     r.lam([(wx, wy + 55), (3400, wy + 55)], 'S-WENT-KANAL', zam=False, lineweight=30)
     r.lam([(wx, wy - 55), (3400, wy - 55)], 'S-WENT-KANAL', zam=False, lineweight=30)
-    _mtekst(r, 'W-1.13: 50 m³/h (Z-6)\n2× płaska 51×132 w stropie\n(nad AirFryerem PE-3)', (wx - 110, wy - 190), 1.35, sc, 'MR', 'S-WENTYLACJA', gr=True, tlo=True)
-    # Szczelina transferowa 10 mm pod drzwiami pivotowymi KB-2 (dopływ powietrza z kuchni!)
+    _mtekst(r, 'W-1.13: 50 m³/h (Z-6)\n2× płaska 51×132 w stropie\n(nad AirFryerem w rogu NE)', (wx - 110, wy - 190), 1.35, sc, 'MR', 'S-WENTYLACJA', gr=True, tlo=True)
     r.tekst('← dopływ: szczelina 10 mm pod drzwiami KB-2 (89 cm²)', (5140, -8920), 1.35, sc, 'MC', 'S-WENTYLACJA', tlo=True)
 
     W = r.wymiary
-    W([3735, 4385, 4700, 5700, 6305], -6460, sc, 'x', -6760, 'mm', strona=1)
+    W([3735, 4385, 4700, 5950, 6305], -6460, sc, 'x', -6760, 'mm', strona=1)
     W([-9150, -8825, -8695, -7320, -7015], 3200, sc, 'y', 3480, 'mm', strona=1)
 
-    r.pt('LEGENDA INSTALACJI SANITARNYCH I WENTYLACJI (1.13):', 22, 61, 2.0, gr=True)
+    r.pt('LEGENDA INSTALACJI SANITARNYCH I WENTYLACJI (1.13 V3):', 22, 61, 2.0, gr=True)
     for lay, txt, lx, ly in [
-        ('S-WENTYLACJA', 'Anemostat wywiewny W-1.13 Ø125 (50 m³/h nad AirFryerem PE-3, zgoda Z-6)', 22, 54),
+        ('S-WENTYLACJA', 'Anemostat wywiewny W-1.13 Ø125 (50 m³/h nad AirFryerem w rogu NE, zgoda Z-6)', 22, 54),
         ('S-WENT-KANAL', '2 × kanał płaski 51×132 w warstwie stropu → centrala Zehnder Q600 (1.14)', 22, 47),
         ('S-WOD-ZW', 'Nowy pion S1 (Z-3: ZW 25, CWU 20, CYR 16, CO 2×26) + podejście ZW 16×2 do robota RB1 (Z-4)', 22, 40),
         ('S-KAN', 'Kolektor podposadzkowy KB Ø110 PVC-U (za ścianą SW05a, pod płytą)', 22, 33),
@@ -690,11 +652,11 @@ def build_sanitarne_113():
     tab_s = [
         ('Ogrzewanie CO', 'BRAK pętli podłogowej (strefa chłodna na zapasy i warzywa); zachować ciągłość izolacji EPS.'),
         ('Pion S1 (Z-3)', 'Przesunięcie z x=5,30–5,65 na x=4,39–4,70 (5 rur w rzędzie, obudowa 31,5×13 cm z rewizją), odsadzka pod stropem (+2,35..+2,80) do przepustu z PW IS — bez tego drzwi pivotowe KB-2 nie otworzą się!'),
-        ('Wywiew W-1.13 (Z-6)', 'Zwiększenie z 20 na 50 m³/h (2 kanały płaskie 51×132 w stropie) i przesunięcie bezpośrednio nad strefę AirFryera (x=5700, y=-7320) — szybkie usuwanie ciepła (~2 kW) i zapachów.'),
+        ('Wywiew W-1.13 (Z-6)', 'Zwiększenie z 20 na 50 m³/h (2 kanały płaskie 51×132 w stropie) i przesunięcie nad AirFryer w rogu NE (x=5950, y=-7320) — szybkie usuwanie ciepła i zapachów.'),
         ('Dopływ powietrza', 'Podcięcie / szczelina 10 mm pod skrzydłem drzwi pivotowych KB-2 (powierzchnia czynna ~89 cm²).'),
         ('Okno O11 (Z-5)', 'Okno podawcze do garażu w klasie odporności ogniowej EI 30 ze szczelnością dymową/spalinową.'),
     ]
-    r.tabela(356, 396, [('Zagadnienie IS', 44), ('Rozwiązanie projektowe i wymagane uzgodnienia branżowe', 184)], tab_s, h=1.85, pad=0.85, tytul='KOORDYNACJA SANITARNA I WENTYLACYJNA SPIŻARNI 1.13 (V2)')
+    r.tabela(356, 396, [('Zagadnienie IS', 44), ('Rozwiązanie projektowe i wymagane uzgodnienia branżowe', 184)], tab_s, h=1.85, pad=0.85, tytul='KOORDYNACJA SANITARNA I WENTYLACYJNA SPIŻARNI 1.13 (V3)')
 
     out_path = OUT_DXF / 'IS-1.13_Sanitarne_Wentylacja.dxf'
     r.d.saveas(str(out_path))
@@ -706,4 +668,4 @@ if __name__ == '__main__':
     f2 = build_rozwiniecia_113()
     f3 = build_elektryka_113()
     f4 = build_sanitarne_113()
-    print(f'CAD SPIZARNIA OK:\n  {f1}\n  {f2}\n  {f3}\n  {f4}')
+    print(f'CAD SPIZARNIA V3 OK:\n  {f1}\n  {f2}\n  {f3}\n  {f4}')

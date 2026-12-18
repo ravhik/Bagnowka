@@ -373,8 +373,12 @@ class Model:
             x0, y0, x1, y1 = o["rect"]
             out.append(Element(k, "zabudowa", o["opis"], [pudlo(x0, x1, y0, y1, *o["z"], o["mat"], nazwa="okładzina")], ("IfcCovering", "CLADDING"), o["pom"], meta=o))
         for k, p in self.zb["polki"].items():
-            x0, y0, x1, y1 = p["rect"]
-            out.append(Element(k, "zabudowa", "Półki otwarte gł. 30", [pudlo(x0, x1, y0, y1, z, z + p["grub"], p["mat"], r=1, nazwa="półka", plan=z == p["z"][-1]) for z in p["z"]], ("IfcFurniture", "SHELF"), p["pom"], nr="38", meta=p))
+            if "poly" in p:
+                g = Polygon(p["poly"])
+                out.append(Element(k, "zabudowa", p.get("opis", "Półka otwarta narożna L"), [wyciag(g, z, z + p["grub"], p["mat"], nazwa="półka", plan=z == p["z"][-1]) for z in p["z"]], ("IfcFurniture", "SHELF"), p["pom"], nr=p.get("nr", "32"), meta=p))
+            else:
+                x0, y0, x1, y1 = p["rect"]
+                out.append(Element(k, "zabudowa", p.get("opis", "Półki otwarte gł. 30"), [pudlo(x0, x1, y0, y1, z, z + p["grub"], p["mat"], r=1, nazwa="półka", plan=z == p["z"][-1]) for z in p["z"]], ("IfcFurniture", "SHELF"), p["pom"], nr=p.get("nr", "38"), meta=p))
         for i, p in enumerate(self.zb["skrzynki"]):
             x0, y0, x1, y1 = p["rect"]
             out.append(Element(f"SKRZ{i + 1}", "wyposazenie", "Skrzynka pod blatem", [wyciag(box(x0, y0, x1, y1).difference(box(x0 + 12, y0 + 12, x1 - 12, y1 - 12)), *p["z"], "DAB_LITY", plan=False), pudlo(x0, x1, y0, y1, p["z"][0], p["z"][0] + 10, "DAB_LITY", plan=False)],

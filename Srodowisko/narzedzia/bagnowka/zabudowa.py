@@ -268,12 +268,22 @@ class Ciag:
     def drzwi(self, m, mid, x0, x1):
         g, f, d = self.gl, self.fr, m["drzwi"]
         n0 = len(self.czesci.get(mid, []))
-        if d.get("w_licu"):                                                  # P3: zawieszone w licu frontów, otwierane w głąb tunelu; wrąb 19 + 21 mm opiera się od środka o ościeże
+        if d.get("w_licu"):                                                  # P3/P4v3: zawieszone w licu frontów, otwierane w głąb tunelu; obsługuje zawias pivotowy (cofnięta oś `pivot`) i podział wizualny `fuga_pion`
             zc, ob, fm = self.s["cokol"]["wys"], d.get("zawias", "L") == "L", self.c["front"]
-            xa, xb = (x0 + 3, x1 - 1.5) if ob else (x0 + 1.5, x1 - 3)            # 3 mm przy zawiasach, po stronie zatrzasku ta sama fuga co między frontami
-            os_ = ("drzwi", 0, (xa if ob else xb, -g - f + d["grub"]), 1 if ob else -1)
+            piv = d.get("pivot", 0)
+            xa, xb = (x0 + 1.5, x1 - 1.5) if piv else ((x0 + 3, x1 - 1.5) if ob else (x0 + 1.5, x1 - 3))
+            if piv:
+                x_osi = (xa + piv) if ob else (xb - piv)
+                y_osi = -g - f + d["grub"] / 2
+            else:
+                x_osi = xa if ob else xb
+                y_osi = -g - f + d["grub"]
+            os_ = ("drzwi", 0, (x_osi, y_osi), 1 if ob else -1)
             fo = d.get("okladzina", f)                                         # grubość okładziny frontowej skrzydła; niżej (linia cokołu) widać cofnięty rdzeń
-            self.plyta(mid, f"skrzydło — front {fo}", (xa, xb), (-g - f, -g - f + fo), (zc + 1.5, d["z"][1] - 1.5), fm, "4 × fornir" if fm == "F2" else "lakier", r=1.2)
+            fp = d.get("fuga_pion")
+            pasy = ((xa, x0 + fp - 1.5), (x0 + fp + 1.5, xb)) if fp else ((xa, xb),)
+            for pa, pb in pasy:
+                self.plyta(mid, f"skrzydło — front {fo}", (pa, pb), (-g - f, -g - f + fo), (zc + 1.5, d["z"][1] - 1.5), fm, "4 × fornir" if fm == "F2" else "lakier", r=1.2)
             if d.get("dol"):
                 self.plyta(mid, "skrzydło — rdzeń drzwiowy", (xa, xb), (-g - f + fo, -g - f + d["grub"]), (d["z"][0], d["z"][1] - 1.5), fm, "lakier", r=0.8)
                 self.czesci[mid].append(pudlo(xa, xb, -g - f + fo - 1.5, -g - f + fo + .4, d["z"][0], zc - 1.5, d["dol"], r=0, nazwa="skrzydło — pas w kolorze cokołu", plan=False))
@@ -284,10 +294,17 @@ class Ciag:
             self.czesci[mid].append(pudlo(a_, b_, -g - f + d["grub"] - 1, -g - f + d["grub"] + 1.5, 900, 1200, "GRAFIT", r=0.2, nazwa="pochwyt wpuszczany od strony spiżarni", plan=False, widok=False))
             self.oznacz(mid, n0, os_)
             a, b = m["panel"]
-            self.plyta(mid, "panel nad drzwiami", (x0 + 1.5, x1 - 1.5), (-g - f, -g), (a + 1.5, b - 1.5), fm, "4 × ABS")
+            for pa, pb in (((x0 + 1.5, x0 + fp - 1.5), (x0 + fp + 1.5, x1 - 1.5)) if fp else ((x0 + 1.5, x1 - 1.5),)):
+                self.plyta(mid, "panel nad drzwiami", (pa, pb), (-g - f, -g), (a + 1.5, b - 1.5), fm, "4 × ABS")
             self.plyta(mid, "podsufitka ościeża", (x0, x1), (-g, 40), (a, a + self.t), "F2", "przód ABS 1", plan=False)
-            self.okucia += [dict(ciag=self.id, modul=mid, okucie="zawias ukryty 3D, skrzydło od 40 mm, do 100 kg (ref. Simonswerk TECTUS TE 540 3D A8)", szt=3), dict(ciag=self.id, modul=mid, okucie="samozamykacz wpuszczany w skrzydło od 40 mm z blokadą otwarcia (ref. dormakaba ITS 96 / GEZE Boxer)", szt=1),
-                            dict(ciag=self.id, modul=mid, okucie="zatrzask magnetyczny, uszczelka w wrębie", szt=1)]
+            if piv:
+                # Okładzina dębowa ościeża tunelu (lewy bok przy lodówce i prawy bok przy słupku piekarnika — poza torem skrzydła)
+                self.plyta(mid, "okładzina ościeża P", (x1 - self.t, x1), (-g + 60, 0), (0, a), "F2", "przód ABS 1", plan=False)
+                self.okucia += [dict(ciag=self.id, modul=mid, okucie="zawias pivotowy podłogowo-sufitowy z samozamykaczem i blokadą 90° (ref. FritsJurgens System M+)", szt=1),
+                                dict(ciag=self.id, modul=mid, okucie="zatrzask magnetyczny, uszczelka w ościeżu", szt=1)]
+            else:
+                self.okucia += [dict(ciag=self.id, modul=mid, okucie="zawias ukryty 3D, skrzydło od 40 mm, do 100 kg (ref. Simonswerk TECTUS TE 540 3D A8)", szt=3), dict(ciag=self.id, modul=mid, okucie="samozamykacz wpuszczany w skrzydło od 40 mm z blokadą otwarcia (ref. dormakaba ITS 96 / GEZE Boxer)", szt=1),
+                                dict(ciag=self.id, modul=mid, okucie="zatrzask magnetyczny, uszczelka w wrębie", szt=1)]
             return
         if d.get("do_srodka", True):
             self.plyta(mid, "skrzydło D4 (płyta stolarska + fornir dąb)", (x0 + 3, x1 - 3), (-g - f, -g - f + d["grub"]), (d["z"][0], d["z"][1] - 1.5), "F2", "4 × fornir", r=1.2)
