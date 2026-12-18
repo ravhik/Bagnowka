@@ -309,10 +309,146 @@ def p13(m):
 
 
 # ================================================================= P4-14
+def _fillet_rura(points, radius=55.0, steps=4):
+    """Zaokrągla narożniki rury PE-Xa 16×2 łagodnym łukiem (min. R ≥ 5×d)."""
+    clean = [points[0]]
+    for p in points[1:]:
+        if math.hypot(p[0] - clean[-1][0], p[1] - clean[-1][1]) > 1e-3:
+            clean.append(p)
+    if len(clean) < 3:
+        return clean
+    out = [clean[0]]
+    for i in range(1, len(clean) - 1):
+        p0, p1, p2 = clean[i - 1], clean[i], clean[i + 1]
+        v1, v2 = (p0[0] - p1[0], p0[1] - p1[1]), (p2[0] - p1[0], p2[1] - p1[1])
+        L1, L2 = math.hypot(*v1), math.hypot(*v2)
+        if L1 < 1 or L2 < 1:
+            out.append(p1)
+            continue
+        u1, u2 = (v1[0] / L1, v1[1] / L1), (v2[0] / L2, v2[1] / L2)
+        if abs(max(-1.0, min(1.0, u1[0] * u2[0] + u1[1] * u2[1]))) > 0.995:
+            out.append(p1)
+            continue
+        rf = min(radius, L1 * 0.45, L2 * 0.45)
+        a_pt = (p1[0] + u1[0] * rf, p1[1] + u1[1] * rf)
+        b_pt = (p1[0] + u2[0] * rf, p1[1] + u2[1] * rf)
+        for st in range(steps + 1):
+            t = st / steps
+            mt = 1.0 - t
+            out.append((mt * mt * a_pt[0] + 2 * mt * t * p1[0] + t * t * b_pt[0],
+                        mt * mt * a_pt[1] + 2 * mt * t * p1[1] + t * t * b_pt[1]))
+    out.append(clean[-1])
+    return out
+
+
+def _bifilar_p4(x0, y0, x1, y1, s, entry="TL"):
+    """Bezkolizyjna dwunitkowa spirala podłogówki (zasilanie, powrót) w prostokącie."""
+    d = 2 * s
+    sup, ret_in = [(x1, y1)], [(x1, y1 - s)]
+    k = 0
+    while True:
+        Ls, Bs, Rs, Ts = x0 + k * d, y0 + k * d, x1 - k * d, y1 - k * d
+        Lr, Br, Rr, Tr = Ls + s, Bs + s, Rs - s, Ts - s
+        if Rr - Lr < s or Tr - Br < s:
+            break
+        sup.extend([(Ls, Ts), (Ls, Bs), (Rs, Bs)])
+        ret_in.extend([(Lr, Tr), (Lr, Br), (Rr, Br)])
+        nLs, nBs, nRs, nTs = x0 + (k + 1) * d, y0 + (k + 1) * d, x1 - (k + 1) * d, y1 - (k + 1) * d
+        if (nRs - nLs) < 3 * s or (nTs - nBs) < 3 * s:
+            sup.append((Rs, Br))
+            break
+        sup.extend([(Rs, nTs), (nRs, nTs)])
+        ret_in.extend([(Rr, nTs - s), (Rr - d, nTs - s)])
+        k += 1
+    ret = list(reversed(ret_in))
+    if entry == "TL":
+        tr = lambda pts: [(x0 + x1 - x, y) for x, y in pts]
+    elif entry == "BR":
+        tr = lambda pts: [(x, y0 + y1 - y) for x, y in pts]
+    elif entry == "BL":
+        tr = lambda pts: [(x0 + x1 - x, y0 + y1 - y) for x, y in pts]
+    else:
+        tr = lambda pts: pts
+    return tr(sup), tr(ret)
+
+
+def _bifilar_top_p4(x0, y0, x1, y1, s):
+    su, ru = _bifilar_p4(y0, x0, y1, x1, s, "TR")
+    return [(v, u) for u, v in su], [(v, u) for u, v in ru]
+
+
+def _bifilar_bot_p4(x0, y0, x1, y1, s):
+    su, ru = _bifilar_p4(y0, x0, y1, x1, s, "BL")
+    return [(v, u) for u, v in su], [(v, u) for u, v in ru]
+
+
+def _dodaj_podlogowke_p14(r, s):
+    """Rysuje rzeczywisty dwunitkowy układ ślimakowy CO01.03 (kuchnia) i CO01.01/02 (jadalnia) z wyłączeniami Z-10."""
+    # 1. Strefy wyłączone z ogrzewania podłogowego (zgoda Z-10: pod KA, KB/KD, półwyspem KC, zabudową schodów ZS + chłodna spiżarnia 1.13)
+    for bx, lbl in [
+        (box(2640, -13180, 3240, -9615), "BEZ CO (KA)"),
+        (box(3240, -9615, 6480, -9015), "BEZ CO (KD/KB)"),
+        (box(4560, -13180, 5520, -10800), "BEZ CO (KC)"),
+        (box(6480, -9615, 9403, -8596), "BEZ CO (ZS — robot/moduł)"),
+        (box(3735, -8825, 6305, -7015), "1.13 BEZ CO (pom. chłodne)"),
+    ]:
+        r.wielokat(bx, "K-STREFA", linetype="KRESKOWA", lineweight=9)
+        x0, y0, x1, y1 = bx.bounds
+        r.linia((x0, y0), (x1, y1), "K-STREFA", linetype="KRESKOWA", lineweight=9)
+        r.linia((x0, y1), (x1, y0), "K-STREFA", linetype="KRESKOWA", lineweight=9)
+        if "1.13" in lbl or "ZS" in lbl:
+            r.tekst(lbl, (bx.centroid.x, bx.centroid.y + (360 if "1.13" in lbl else -160)), 1.55, s, "MC", "K-STREFA", tlo=True)
+
+    # 2. PĘTLA CO01.03 — KUCHNIA 1.11 (czysta strefa L po lewej od dylatacji x=5580: 3360..4460 × -13060..-10840 + 3360..5480 × -10690..-9740, T = 12,5 cm)
+    st_k = 125
+    sK1, rK1 = _bifilar_top_p4(3360, -13060, 4460, -10840, st_k)
+    sK2, rK2 = _bifilar_p4(3360, -10690, 5480, -9740, st_k, "TL")
+    mid_K1 = ((sK1[-1][0] + rK1[0][0]) / 2.0, (sK1[-1][1] + rK1[0][1]) / 2.0)
+    mid_K2 = ((sK2[-1][0] + rK2[0][0]) / 2.0, (sK2[-1][1] + rK2[0][1]) / 2.0)
+    seg_K_z1 = _fillet_rura([(2050, -9350), (3360, -9350)] + sK2[:3] + [(4460, -10690)] + sK1 + [mid_K1], 46)
+    seg_K_p1 = _fillet_rura([mid_K1] + rK1 + [(4460 - st_k, -10690)], 46)
+    seg_K_z2 = _fillet_rura([(4460 - st_k, -10690)] + sK2[3:] + [mid_K2], 46)
+    seg_K_p2 = _fillet_rura([mid_K2] + rK2 + [(3280, -9865), (3280, -9430), (2050, -9430)], 46)
+    for seg in (seg_K_z1, seg_K_z2):
+        r.lam(seg, "S-CO-ZAS", zam=False, lineweight=18)
+    for seg in (seg_K_p1, seg_K_p2):
+        r.lam(seg, "S-CO-POW", zam=False, lineweight=18)
+    len_k = sum(LineString(q).length for q in (seg_K_z1, seg_K_p1, seg_K_z2, seg_K_p2)) / 1000.0 + 3.8
+
+    # 3. PĘTLA CO01.01 — JADALNIA 1.10 (jeden czysty prostokątny ślimak 5680..8880 × -13060..-9740 = 10,6 m² po prawej od dylatacji, T = 15 cm!)
+    st_j = 150
+    sJ1, rJ1 = _bifilar_p4(5680, -13060, 8880, -9740, st_j, "TL")
+    mid_J1 = ((sJ1[-1][0] + rJ1[0][0]) / 2.0, (sJ1[-1][1] + rJ1[0][1]) / 2.0)
+    # Doprowadzenie w pasie zbiorczym pod cokołem KB (w otulinie 6 mm) z CO01 (1.14) do lewego górnego rogu (5680, -9740/-9890)
+    seg_J_z = _fillet_rura([(2050, -9520), (5680, -9520)] + sJ1 + [mid_J1], 55)
+    seg_J_p = _fillet_rura([mid_J1] + rJ1 + [(5600, -9890), (5600, -9585), (2050, -9585)], 55)
+    r.lam(seg_J_z, "S-CO-ZAS", zam=False, lineweight=18)
+    r.lam(seg_J_p, "S-CO-POW", zam=False, lineweight=18)
+    len_j = (LineString(seg_J_z).length + LineString(seg_J_p).length) / 1000.0 + 4.5
+
+    # 4. Widoczny zachodni brzeg pętli CO01.02 (jadalnia wschód / komunikacja 1.10 — x = 9050..10050)
+    sJ3, rJ3 = _bifilar_p4(9050, -13060, 10050, -9740, 150, "TL")
+    mid_J3 = ((sJ3[-1][0] + rJ3[0][0]) / 2.0, (sJ3[-1][1] + rJ3[0][1]) / 2.0)
+    r.lam(_fillet_rura([(9050, -9520)] + sJ3 + [mid_J3], 55), "S-CO-ZAS", zam=False, lineweight=18)
+    r.lam(_fillet_rura([mid_J3] + rJ3 + [(9050, -9585)], 55), "S-CO-POW", zam=False, lineweight=18)
+
+    # Dylatacja posadzki między kuchnią 1.11 (TS10) a jadalnią 1.10 (TS09) na osi półwyspu x=5580 (zero przeciętych zwojów!)
+    r.linia((5580, -13185), (5580, -9615), "S-CO-DYL", linetype="OSIOWA", lineweight=18)
+    r.tekst("dylatacja", (5580, -10200), 1.5, s, "MC", "S-CO-DYL", rot=90, tlo=True)
+
+    # Czytelne etykiety pętli na rzucie
+    r.tekst(f"CO01.03 (1.11, T=12,5 cm, L≈{len_k:.0f} m)", (3910, -11880), 1.65, s, "MC", "S-CO-ZAS", gr=True, tlo=True)
+    r.tekst(f"CO01.01 (1.10, T=15 cm, L≈{len_j:.0f} m, ch.)", (7280, -11400), 1.65, s, "MC", "S-CO-ZAS", gr=True, tlo=True)
+    r.tekst("CO01.02 (fragm.)", (9550, -11400), 1.5, s, "MC", "S-CO-ZAS", rot=90, gr=True, tlo=True)
+    r.tekst("← do CO01 (1.14)", (2350, -9480), 1.5, s, "MC", "S-CO-ZAS", gr=True, tlo=True)
+    return len_k, len_j
+
+
 def p14(m):
     s = 25
-    r = ark("P4-14", "Koordynacja wod-kan i wentylacji", "Propozycje zmian do PW IS: pion S1, woda i odpływ stacji robota, wywiew spiżarni; pozostałe podejścia bez zmian — potwierdza projektant instalacji", "1:25", m, br="Instalacje sanitarne")
-    plan(r, m, s, tlo=True, posadzki=False, kresk=False, bez=DEK + ("MEB-",), pom={"1.11": (3905, -12300), "1.13": (4950, -8050)})
+    r = ark("P4-14", "Koordynacja wod-kan, podłogówki (CO) i wentylacji", "Rzeczywiste ślimaki CO01.01–03 (z wyłączeniami Z-10), propozycje zmian do PW IS: pion S1, stacja robota, wywiew 1.13 — potwierdza projektant IS", "1:25", m, br="Instalacje sanitarne")
+    plan(r, m, s, tlo=True, posadzki=False, kresk=False, bez=DEK + ("MEB-",), pom={"1.11": (3905, -12650), "1.13": (4950, -8300)})
+    len_k, len_j = _dodaj_podlogowke_p14(r, s)
     for p in m.inst["wodkan"]:
         R.sym_okrag(r, (p["xy"][0] + (45 if p["rot"] == 90 else 0), p["xy"][1] - (45 if p["rot"] == 0 else 0)), s, {"ZW": "Z", "CW": "C", "K": "K"}[p["medium"]], "S-WODKAN", 1.6, 1.4)
     r.m.add_lwpolyline([(2000, -9150), (10100, -9150)], dxfattribs={"layer": "S-WODKAN", "linetype": "KRESKOWA", "lineweight": 50})
@@ -331,10 +467,20 @@ def p14(m):
         r.opis(t, p, s, 1.8, w_, 4, None, kier=k, maxr=60)
     r.polnoc(364, 78, 5)
     r.podzialka(250, 58, 25, 3)
+    # Legenda kolorów warstw sanitarnych w lewym dolnym rogu (pod rzutem)
+    for lay, txt, lx, ly in [
+        ("S-CO-ZAS", "Podłogówka PE-Xa 16×2 — zasilanie (ślimak)", 24, 58),
+        ("S-CO-POW", "Podłogówka PE-Xa 16×2 — powrót (CO01)", 24, 51),
+        ("S-WODKAN", "Woda ZW/CWU i kanalizacja podposadzkowa KB Ø110", 24, 44),
+        ("S-WENTYLACJA", "Wentylacja mechaniczna (W-1.11/13) i kompensacja okapu", 24, 37),
+        ("K-STREFA", "Strefy bez pętli CO (zabudowy KA/KB/KC/ZS i chłodna 1.13)", 24, 30),
+    ]:
+        r.p.add_line((lx, ly + 1.0), (lx + 10, ly + 1.0), dxfattribs={"layer": lay, "lineweight": 30})
+        r.pt(txt, lx + 12, ly, 1.8)
     x, w = 404, 180
-    wi = [["Pion S1", "PW IS: x 5,30–5,65, zostawia 58 cm drzwi", "5 rur w jednym rzędzie, x 4,39–4,70, obudowa 31,5 × 13; odsadzka pod stropem do przepustu (5,45; −8,73)", "Z-3"], ["Woda do robota", "brak", "PE-RT 16 × 2 z S1, zawór 1/2″, filtr, h 50; za reduktorem ciśnienia", "Z-4"], ["Odpływ robota", "brak", "DN 50 do kolektora Ø110, syfon z zasypką albo suchy, h 35", "Z-4"], ["Wywiew 1.13", "20 m³/h", "50 m³/h przy pracy AirFryera", "Z-6"], ["Dopływ do 1.13", "—", "szczelina 10 mm pod drzwiami, 89 cm²", "—"], ["Okap", "bez otworów na K-2", "Ø150 w kominie, przepust Ø220, nawiew KN-1.11 otwierany z wentylatorem", "Z-7"], ["Ogrzewanie podłogowe", "pętle pod całą kuchnią", "bez pętli pod KB i ZS", "Z-10"]]
-    y = r.tabela(x, 386, [("Element", 30), ("Jest w PW IS", 46), ("Propozycja", w - 88), ("Zgoda", 12)], wi, 2.1, 1.2, "ZMIANY")
-    uwagi(r, x, y - 3, w, ["1. Przyłącza S1 i robota leżą w warstwach podłogi: zatwierdzić przed kanalizacją i styropianem.", "2. Trójnik na KB: spadek i rzędną kolektora sprawdzić z WK-01; podejście nie może się cofać do stacji.", "3. Żadnego nowego przebicia ścian ani stropu poza okapem. Rura ZW idzie pod posadzką w świetle drzwi D4.", "4. Czujniki zalania ZA04 i ZA05 zamykają zawór główny W7 przez centralę SATEL, bez udziału sieci.", "5. Lodówka i piekarnik mają drogę powietrza w cokole i nad zabudową; nie zasłaniać kratek KB-KR i ZS-KR."], 2.2, odst=1.2)
+    wi = [["Pion S1", "PW IS: x 5,30–5,65, zostawia 58 cm drzwi", "5 rur w jednym rzędzie, x 4,39–4,70, obudowa 31,5 × 13; odsadzka pod stropem do przepustu (5,45; −8,73)", "Z-3"], ["Woda do robota", "brak", "PE-RT 16 × 2 z S1, zawór 1/2″, filtr, h 50; za reduktorem ciśnienia", "Z-4"], ["Odpływ robota", "brak", "DN 50 do kolektora Ø110, syfon z zasypką albo suchy, h 35", "Z-4"], ["Wywiew 1.13", "20 m³/h", "50 m³/h przy pracy AirFryera (2 × 51×132)", "Z-6"], ["Dopływ do 1.13", "—", "szczelina 10 mm pod drzwiami, 89 cm²", "—"], ["Okap", "bez otworów na K-2", "Ø150 w kominie, przepust Ø220, nawiew KN-1.11 otwierany z wentylatorem", "Z-7"], ["Ogrzewanie podłogowe", "pętle pod całą kuchnią (CO01.01–03)", f"ślimak bez KA/KB/KC/ZS i bez 1.13: CO01.03 (T=12,5 cm, L≈{len_k:.0f} m), CO01.01 (T=15 cm, L≈{len_j:.0f} m)", "Z-10"]]
+    y = r.tabela(x, 386, [("Element", 30), ("Jest w PW IS", 46), ("Propozycja", w - 88), ("Zgoda", 12)], wi, 2.1, 1.2, "ZMIANY I KOORDYNACJA")
+    uwagi(r, x, y - 3, w, ["1. Przyłącza S1 i robota leżą w warstwach podłogi: zatwierdzić przed kanalizacją i styropianem.", "2. Trójnik na KB: spadek i rzędną kolektora sprawdzić z WK-01; podejście nie może się cofać do stacji.", "3. Żadnego nowego przebicia ścian ani stropu poza okapem. Rura ZW idzie pod posadzką w świetle drzwi D4.", "4. Czujniki zalania ZA04 i ZA05 zamykają zawór główny W7 przez centralę SATEL, bez udziału sieci.", "5. Pętle CO01.01–03 (z chłodzeniem pasywnym) prowadzić w otulinie 6 mm pod cokołem KB do rozdzielacza CO01 (1.14); dylatacja na osi półwyspu w peszlach 0,3 m."], 2.2, odst=1.2)
     return r
 
 
