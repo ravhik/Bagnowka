@@ -7,7 +7,11 @@
         stałe (fotel na kółkach pominięty — odsuwa się);
   G-05  punkty instalacji z gab_dane.PUNKTY spełniają KP-01 / KP-02 (nie w świetle otworu, na licu ściany);
   G-06  łączniki i czujniki ścienne nie są zasłonięte meblem (punkt nad lub obok mebla), gniazda — świadome wyjątki (za biurkiem, w cokole);
-  G-07  celowo wstawione błędy są wykrywane.
+  G-07  celowo wstawione błędy są wykrywane;
+  G-08  (rev. 3, uwaga inwestora: stopy dotykają ściany za biurkiem) gniazda i RJ45 za biurkiem leżą poza strefą stóp
+        (wtyczka nie jest kopana); osłony ściany inwestor nie chce — ściana farbą klasy 1;
+  G-09  (preferencja inwestora z 1.07: narożniki i styki zabudów rozwiązane) na ścianie zach. między witryną, blendą, komodą i ścianami
+        nie zostaje pas bez funkcji (1…300 mm) — błąd rev. 2: pas 200 przy ścianie płn. po usunięciu zasłony.
 Danych projektu nie zmienia. Uruchomienie: Srodowisko\\.venv\\Scripts\\python.exe -X utf8 Srodowisko\\testy\\test_gab_kolizje.py (kod 1 przy błędzie)."""
 import math
 import sys
@@ -26,7 +30,7 @@ import src as OG  # noqa: E402
 MURY = unary_union([b.buffer(15, join_style=2) for k, _, w, b in OG.sciany_parteru()])
 POMIN_MUR = ('dywan', 'led', 'frez', 'plecy')
 POMIN_3D = ('dywan', 'led', 'frez')
-CZESCI = {'WIT': ('WIT-', 'W1-', 'CAR', 'SMN-W'), 'KOM': ('KOM-', 'SMN-K', 'DRK', 'AMS'), 'BRK': ('BRK-',), 'PAK': ('PAK-',), 'SOF': ('SOF-',),
+CZESCI = {'WIT': ('WIT-', 'W1-', 'CAR', 'SMN-W'), 'KOM': ('KOM-', 'SMN-K', 'DRK', 'AMS'), 'BRK': ('BRK-',), 'SOF': ('SOF-',),
           'PTV': ('PTV-', 'W2-')}                           # części zabudowy (korpus z częściami nie jest porównywany)
 # świadome kolizje skrzydeł: stoliczek / szafka nocna przy oknie O3 (wytyczna inwestora rev. 1) — lekkie, przesuwane przy otwarciu
 # na oścież; uchył bez kolizji
@@ -87,6 +91,12 @@ def g04(E):
     return out
 
 
+def g09(E):
+    pas = sorted((e['b'][1], e['b'][4]) for e in E if e['id'] in ('WIT', 'WIT-bl', 'KOM'))
+    gr = [D.YS] + [v for ab in pas for v in ab] + [D.YN]
+    return [(round(gr[i]), round(gr[i + 1])) for i in range(0, len(gr), 2) if 1 < gr[i + 1] - gr[i] < 300]
+
+
 def oczekuj(opis, ok, szczeg=''):
     print('OK  ' if ok else 'BŁĄD', opis, '' if ok else f'— {szczeg}')
     if not ok:
@@ -126,6 +136,11 @@ def zaslaniajace(p):
 zas = [(p[0], zaslaniajace(p)) for p in D.PUNKTY if p[0] not in SWIADOME and zaslaniajace(p)]
 oczekuj('G-06 punkty ścienne nie są zasłonięte meblami (wyjątki: ' + ', '.join(SWIADOME) + ')', not zas, zas)
 
+w9 = g09(D.elementy('dzien'))
+oczekuj('G-09 ściana zach.: brak pasów bez funkcji między zabudowami i ścianami', not w9, w9)
+g8 = D.strefa_stop()
+oczekuj(f'G-08 gniazda i RJ45 za biurkiem poza strefą stóp {D.STOPY[0]}…{D.STOPY[1]} (zapas {g8[0]:.0f} mm)', not g8[1], g8[1])
+
 zly = [dict(id='TEST-MUR', typ='szafa', b=(D.XW - 100, -5000, 0, D.XW + 300, -4800, 900)),
        dict(id='TEST-A', typ='szafa', b=(15000, -5000, 0, 15300, -4800, 900)), dict(id='TEST-B', typ='szafa', b=(15200, -4900, 500, 15400, -4700, 1200)),
        dict(id='TEST-DRZWI', typ='szafa', b=(D.XW, -6700, 0, D.XW + 450, -6500, 800))]
@@ -133,5 +148,8 @@ oczekuj('G-07 celowy element w murze wykryty', any(i == 'TEST-MUR' for i, _ in g
 oczekuj('G-07 celowe nakładanie brył wykryte', any({'TEST-A', 'TEST-B'} == {a, b} for a, b, _ in g02(zly)))
 oczekuj('G-07 komoda w zasięgu skrzydła drzwi wykryta', any(e == 'TEST-DRZWI' for _, e, _ in g04(zly)))
 oczekuj('G-07 punkt w świetle okna wykryty', bool(KP.sprawdz([('TEST-N', D.XE, -5200, 1100)])))
+oczekuj('G-07 pas 200 między witryną a ścianą wykryty', bool(g09([dict(id='WIT', b=(D.XW, -4784, 100, D.XW + 450, -3984, 2200)),
+                                                                 dict(id='KOM', b=(D.XW, -6454, 100, D.XW + 450, -4784, 700))])))
+oczekuj('G-07 gniazdo w strefie stóp za biurkiem wykryte', D.strefa_stop([('TEST-GN', '1.04', 'gniazdo', D.KRZ[0], D.YN, 300)])[1] == ['TEST-GN'])
 print('\nWYNIK:', 'wszystko poprawne' if not bledy else f'BŁĘDY: {bledy}')
 sys.exit(1 if bledy else 0)

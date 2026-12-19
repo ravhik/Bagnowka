@@ -106,6 +106,88 @@ def szklo_przyc(nazwa, kol=(.10, .10, .11), alfa=.85):
     return m.m
 
 
+def zdjecie_pejzaz(nazwa="Zdjęcie — pejzaż górski (tryptyk)", z0=1.15, wys=.50, x0=15.8):
+    """Fotografia: pejzaż górski we mgle, warstwy grzbietów od dalekich (jasne) do bliskich (ciemne). Współrzędne świata —
+    trzy ramy galerii pokazują jedną panoramę (tryptyk), grzbiety przechodzą z ramy do ramy. z0, wys — pas zdjęć [m]."""
+    m = RS.M(nazwa)
+    N = m.n
+
+    def op(o, a, b=None):
+        x = N("ShaderNodeMath", operation=o)
+        for i, v in enumerate((a, b)):
+            if v is None:
+                continue
+            if isinstance(v, (int, float)):
+                x.inputs[i].default_value = v
+            else:
+                m.l(v, x.inputs[i])
+        return x.outputs[0]
+
+    g, sx = N("ShaderNodeNewGeometry"), N("ShaderNodeSeparateXYZ")
+    m.l(g.outputs["Position"], sx.inputs[0])
+    X = op("SUBTRACT", sx.outputs[0], x0)
+    v = op("DIVIDE", op("SUBTRACT", sx.outputs[2], z0), wys)               # 0 — dół zdjęcia, 1 — góra
+    niebo = m.rampa(v, [(0.30, (.93, .88, .80)), (.62, (.80, .80, .80)), (1.0, (.50, .57, .66))])
+    mgla = (.86, .85, .83)
+    kol = niebo
+    for i, (h0, amp, fr, det, c) in enumerate(((.66, .13, 1.3, 2.2, (.68, .71, .75)), (.55, .14, 1.9, 2.4, (.50, .54, .60)),
+                                               (.42, .13, 2.7, 2.6, (.32, .36, .42)), (.24, .10, 3.8, 3.0, (.13, .15, .17)))):
+        nz = N("ShaderNodeTexNoise", noise_dimensions="1D")
+        nz.inputs["Detail"].default_value, nz.inputs["Roughness"].default_value = det, .45
+        m.l(op("ADD", op("MULTIPLY", X, fr), 7.3 * (i + 1)), nz.inputs["W"])
+        h = op("ADD", h0, op("MULTIPLY", op("SUBTRACT", nz.outputs["Fac"], .5), amp * 2.2))
+        maska = op("LESS_THAN", v, h)
+        f_mgly = op("MULTIPLY", op("MINIMUM", op("MAXIMUM", op("DIVIDE", op("SUBTRACT", op("SUBTRACT", h, .05), v), .16), 0), 1), .55 - .1 * i)
+        warstwa = N("ShaderNodeMix", data_type="RGBA")
+        warstwa.inputs[6].default_value, warstwa.inputs[7].default_value = (*c, 1), (*mgla, 1)
+        m.l(f_mgly, warstwa.inputs[0])
+        mx = N("ShaderNodeMix", data_type="RGBA")
+        m.l(maska, mx.inputs[0])
+        m.l(kol, mx.inputs[6])
+        m.l(warstwa.outputs[2], mx.inputs[7])
+        kol = mx.outputs[2]
+    zi = N("ShaderNodeTexWhiteNoise", noise_dimensions="3D")               # ziarno odbitki
+    m.l(g.outputs["Position"], zi.inputs["Vector"])
+    ziarno = N("ShaderNodeMix", data_type="RGBA", blend_type="OVERLAY")
+    ziarno.inputs[0].default_value = .05
+    m.l(kol, ziarno.inputs[6])
+    m.l(zi.outputs["Color"], ziarno.inputs[7])
+    m.bsdf(ziarno.outputs[2], szorst=.45)
+    return m.m
+
+
+def akryl_ar(nazwa="Akryl antyrefleksyjny"):
+    """Szkło akrylowe AR w ramie: słabe odbicie (Fresnel ~ 0,25 szyby zwykłej), pełna przezroczystość."""
+    m = RS.M(nazwa)
+    g, t, x, lw, mm = m.n("ShaderNodeBsdfGlossy"), m.n("ShaderNodeBsdfTransparent"), m.n("ShaderNodeMixShader"), m.n("ShaderNodeLayerWeight"), m.n("ShaderNodeMath", operation="MULTIPLY")
+    g.inputs["Roughness"].default_value = .04
+    t.inputs[0].default_value = (.97, .97, .97, 1)
+    lw.inputs[0].default_value = .08
+    mm.inputs[1].default_value = .30
+    m.l(lw.outputs["Fresnel"], mm.inputs[0])
+    m.l(mm.outputs[0], x.inputs[0])
+    m.l(t.outputs[0], x.inputs[1])
+    m.l(g.outputs[0], x.inputs[2])
+    m.l(x.outputs[0], m.out.inputs[0])
+    return m.m
+
+
+def obraz(M_, k, b, szklo=True):
+    """Zdjęcie w ramie alu czarnej 20 × 25 z passe-partout 80 (fazowane okno) i szkłem akrylowym AR; rama odsunięta 3 mm od ściany."""
+    x0, y0, z0, x1, y1, z1 = b
+    for j, bb in enumerate(((x0, y0 + 3, z0, x0 + 20, y1, z1), (x1 - 20, y0 + 3, z0, x1, y1, z1),
+                            (x0 + 20, y0 + 3, z0, x1 - 20, y1, z0 + 20), (x0 + 20, y0 + 3, z1 - 20, x1 - 20, y1, z1))):
+        RS.box(f"{k}_rama{j}", bb, M_["czarny_sat"], bevel=1.2)
+    RS.box(f"{k}_tyl", (x0 + 20, y0 + 3, z0 + 20, x1 - 20, y0 + 8, z1 - 20), M_["czarny"], bevel=0)
+    RS.box(f"{k}_zdj", (x0 + 95, y1 - 9, z0 + 95, x1 - 95, y1 - 8, z1 - 95), M_["zdjecie"], bevel=0)
+    pp = y1 - 8
+    for j, bb in enumerate(((x0 + 20, pp, z0 + 20, x0 + 100, pp + 2.5, z1 - 20), (x1 - 100, pp, z0 + 20, x1 - 20, pp + 2.5, z1 - 20),
+                            (x0 + 100, pp, z0 + 20, x1 - 100, pp + 2.5, z0 + 100), (x0 + 100, pp, z1 - 100, x1 - 100, pp + 2.5, z1 - 20))):
+        RS.box(f"{k}_pp{j}", bb, M_["passe"], bevel=.6)
+    if szklo:
+        RS.box(f"{k}_akryl", (x0 + 20, y1 - 4, z0 + 20, x1 - 20, y1 - 2, z1 - 20), M_["akryl"], bevel=0)
+
+
 def materialy(pora):
     M_ = RS.materialy("dzien" if pora == "dzien" else "wieczor")
     led = {"dzien": .6, "wieczor": 6.0, "noc": 6.0}[pora]
@@ -115,7 +197,9 @@ def materialy(pora):
         "boucle": RS.tkanina("Bouclé jasne", "DDD6CA", sheen=.55, skala=380, wyp=1.4, szorst=.95, plamy=.06),
         "len": RS.tkanina("Len abażur", "E7E0D3", sheen=.2, skala=520, wyp=.5, transl=.35),
         "dywan": RS.tkanina("Dywan wełna greige", "C9BFB0", sheen=.5, skala=240, wyp=1.3, plamy=.05),
-        "filc_gab": RS.tkanina("Filc PET 7B8978", "7B8978", sheen=.08, skala=1600, wyp=.35, szorst=.97, plamy=.03),
+        "czarny_sat": RS.metal("Alu czarne satyna", "1C1C1E", .38), "kaszmir_c": RS.lakier("F4 kaszmir — dno frezu", "A89B88", .6),
+        "zaluzja": RS.metal("Żaluzja fasadowa RAL 7016", "383E42", .45, .6),
+        "zdjecie": zdjecie_pejzaz(), "akryl": akryl_ar(),
         "filc_ciemny": RS.tkanina("Filc ciemny", "3A3D40", sheen=.05, skala=1600, wyp=.3),
         "poduszka_gab": RS.tkanina("Poduszka szałwia", "8A977F", sheen=.4, skala=600, wyp=.6),
         "poduszka_len": RS.tkanina("Poduszka len", "D8CFC0", sheen=.3, skala=520, wyp=.7),
@@ -124,8 +208,7 @@ def materialy(pora):
         "ekran": RS.lakier("Ekran wyłączony", "0B0C0E", .08, powl=1.0, ziarno=0), "ekran_kod": ekran_kod("Ekran — kod", 1.6 if pora != "dzien" else 2.6),
         "ekran_lap": ekran_kod("Laptop — kod", 1.2 if pora != "dzien" else 2.2, panele=1, wiersze=30),
         "drukarka": RS.lakier("P1S korpus", "2B2D30", .45), "ams": RS.lakier("AMS korpus", "3C3E42", .35), "szklo_przyc": szklo_przyc("Szkło przyciemniane"),
-        "kamien": RS.lakier("Granit grafit", "55565A", .35, ziarno=.06), "obraz": RS.lakier("Grafika — rysunek techniczny", "1F3550", .7, ziarno=.04),
-        "passe": RS.lakier("Passe-partout", "EFEBE3", .8),
+        "kamien": RS.lakier("Granit grafit", "55565A", .35, ziarno=.06), "passe": RS.lakier("Passe-partout", "F3F0EA", .85),
         "guma": RS.lakier("Opona", "1A1B1D", .7), "felga": RS.metal("Felga", "B8BABD", .3),
         "bugatti": RS.lakier("LEGO Bugatti", "1E4E9C", .28, powl=.4), "bugatti2": RS.lakier("LEGO Bugatti ciemny", "0F2347", .28, powl=.4),
         "lambo": RS.lakier("LEGO Lamborghini", "86C43D", .28, powl=.4), "ferrari": RS.lakier("LEGO Ferrari", "C4161C", .28, powl=.4),
@@ -311,27 +394,47 @@ def fikus_duzy(M_, cx, cy, wys, seed=21):
     kor.location = Vector((cx * MM, cy * MM, 0))
 
 
-WLACZONE = {"dzien": (), "wieczor": ("W1", "W2", "G3", "LMP"), "noc": ("SMN",), "tv": ("W2", "SMN")}
+WLACZONE = {"dzien": (), "wieczor": ("W1", "W2", "LMP"), "noc": ("SMN",), "tv": ("W2", "SMN")}
 
 
 def lowboard(M_, wysun=0):
-    """Komody pod TV: korpus (boki, plecy, blok M2/M3 za frontami), wnęka M1 otwarta; wysun — szuflada M2 z AMS wysunięta [mm]."""
+    """Komoda pod TV (rev. 3: 3 × 600): korpus (boki, plecy, blok M2/M3 za frontami), wnęka M1 otwarta (wyłożenie z gab_dane);
+    wysun — górna szuflada M2 z AMS wysunięta [mm]."""
     x0, x1 = D.XW, XF
     K = M_["kaszmir"]
     RS.box("KOM_bokS", (x0, D.LY0, 100, x1, D.LY0 + 18, D.LH - 25), K)
     RS.box("KOM_bokN", (x0, D.LY1 - 18, 100, x1 - 19, D.LY1, D.LH - 25), K)
     RS.box("KOM_plecy", (x0, D.LY0 + 18, 136, x0 + 18, D.LY1 - 18, D.LH - 25), K)
-    RS.box("KOM_blok", (x0 + 18, D.M2[0] + 9, 100, x1 - 19 - (460 if wysun else 0), D.LY1 - 18, D.LH - 25), K, bevel=0)
-    if wysun:                                                     # szuflada M2 górna wysunięta — AMS widoczny
-        RS.box("KOM_blokM3", (x0 + 18, D.M3[0], 100, x1 - 19, D.LY1 - 18, D.LH - 25), K, bevel=0)
-        RS.box("KOM_blokM2d", (x0 + 18, D.M2[0] + 9, 100, x1 - 19, D.M3[0], 378), K, bevel=0)
-        ya, yb = D.M2[0] + 30, D.M3[0] - 30
-        xa, xb = x0 + 40 + wysun, x1 - 19 + wysun
-        RS.box("SZ_dno", (xa, ya, 392, xb, yb, 400), M_["biel"], bevel=0)
-        for nm_, bb in (("SZ_bokL", (xa, ya, 392, xb, ya + 14, 640)), ("SZ_bokP", (xa, yb - 14, 392, xb, yb, 640)), ("SZ_tyl", (xa, ya, 392, xa + 14, yb, 640))):
-            RS.box(nm_, bb, M_["biel"], bevel=1)
-        RS.box("SZ_front", (xb, D.M2[0] + 1.5, 380, xb + 19, D.M2[1] - 1.5, D.LH - 27), K)
+    if not wysun:
+        RS.box("KOM_blok", (x0 + 18, D.M2[0] + 9, 100, x1 - 19, D.LY1 - 18, D.LH - 25), K, bevel=0)
+        return 0
+    RS.box("KOM_blokM3", (x0 + 18, D.M3[0], 100, x1 - 19, D.LY1 - 18, D.LH - 25), K, bevel=0)
+    RS.box("KOM_blokM2d", (x0 + 18, D.M2[0] + 9, 100, x1 - 19, D.M3[0], D.ZS - 2), K, bevel=0)
+    ya, yb = D.M2[0] + 30, D.M3[0] - 30
+    xa, xb = x0 + 40 + wysun, x1 - 19 + wysun
+    RS.box("SZ_dno", (xa, ya, D.ZS + 12, xb, yb, D.ZS + 20), M_["biel"], bevel=0)
+    for nm_, bb in (("SZ_bokL", (xa, ya, D.ZS + 12, xb, ya + 14, D.ZS + 255)), ("SZ_bokP", (xa, yb - 14, D.ZS + 12, xb, yb, D.ZS + 255)),
+                    ("SZ_tyl", (xa, ya, D.ZS + 12, xa + 14, yb, D.ZS + 255))):
+        RS.box(nm_, bb, M_["biel"], bevel=1)
+    RS.box("SZ_front", (xb, D.M2[0] + 1.5, D.ZS + 1.5, xb + 19, D.M2[1] - 1.5, D.LH - 29), K)
     return wysun
+
+
+def zaluzje(M_):
+    """Żaluzje fasadowe N1 (O3) i N2 (O4) opuszczone, lamele zamknięte (scena noc / film): lamele C80 co 72, prowadnice boczne."""
+    al = M_["zaluzja"]
+    x0, x1, _, zt = D.OKNO_O4
+    for i, z in enumerate(range(40, int(zt) - 40, 72)):
+        o = RS.box(f"N2_lam{i}", (x0 + 30, -3546, z, x1 - 30, -3544, z + 80), al, bevel=0)
+        o.rotation_euler = (math.radians(12), 0, 0)
+    for xx in (x0 + 5, x1 - 30):
+        RS.box(f"N2_prow{xx}", (xx, -3560, 0, xx + 25, -3530, zt), al, bevel=1)
+    y0, y1 = D.OKNO_O3[:2]
+    for i, z in enumerate(range(40, int(zt) - 40, 72)):
+        o = RS.box(f"N1_lam{i}", (17830, y0 + 30, z, 17832, y1 - 30, z + 80), al, bevel=0)
+        o.rotation_euler = (0, math.radians(12), 0)
+    for yy in (y0 + 5, y1 - 30):
+        RS.box(f"N1_prow{yy}", (17815, yy, 0, 17845, yy + 25, zt), al, bevel=1)
 
 
 def scena(pora, tryb, opcje=()):
@@ -348,13 +451,12 @@ def scena(pora, tryb, opcje=()):
     except Exception:
         pass
     M_ = materialy("wieczor" if pora == "tv" else pora)
-    M_["akcent_gab_l"] = RS.lakier("Zabudowa TV 7B8978 supermat", "7B8978", .5)
     Mm = RMod.materialy_modeli()
     powloka(M_)
     E = {e["id"]: e for e in D.elementy(tryb)}
     wl = WLACZONE[pora]
     wysun = 300 if "ams" in opcje else 0
-    pomin = ("WIT", "KOM", "SOF", "SOF-R", "LOZ", "LOZ-z", "SZN", "STO", "KRZ", "DRK", "AMS", "LMN", "DON", "G1", "MON", "LAP", "LAP-p", "LMP",
+    pomin = ("WIT", "KOM", "SOF", "SOF-R", "LOZ", "LOZ-z", "SZN", "STO", "KRZ", "DRK", "AMS", "LMN", "KWI", "G1", "MON", "LAP", "LAP-p", "LMP",
              "KLW", "MYS", "TV")
     for k, e in E.items():
         t, b = e["typ"], e["b"]
@@ -385,10 +487,10 @@ def scena(pora, tryb, opcje=()):
             RS.zaslona(k, b, M_["zaslona"])
         elif t == "dywan":
             RS.miekki(k, b, M_["dywan"], r=6, seg=2)
-        elif t == "panel_ak":
-            RS.box(k, b, M_["filc_gab"], bevel=2)
         elif t == "frez":
-            RS.box(k, b, M_["filc_ciemny"], bevel=0)
+            RS.box(k, b, M_["kaszmir_c"], bevel=0)
+        elif t == "obraz":
+            obraz(M_, k, b, szklo=tryb != "sypialnia")
         elif t in ("noga", "kosz", "kabel", "rama"):
             RS.box(k, b, M_["czarny"], bevel=2)
         elif t == "podkladka":
@@ -401,7 +503,7 @@ def scena(pora, tryb, opcje=()):
         elif t == "maskownica":
             RS.box(k, b, M_["sufit"], bevel=1)
         elif t == "panel":
-            RS.box(k, b, M_["akcent_gab_l"], bevel=2)
+            RS.box(k, b, M_[e["mat"]], bevel=1.5)
         else:
             RS.box(k, b, M_.get(e["mat"], M_["kaszmir"]))
     lowboard(M_, wysun)
@@ -420,7 +522,7 @@ def scena(pora, tryb, opcje=()):
     RMod.mysz(M_, Mm, E["MYS"]["b"])
     RMod.kubek(M_, Mm, D.BX1 - 190, -4420, D.BH)
     RMod.notes(M_, Mm, (D.BX1 - 420, -4560, D.BH, D.BX1 - 270, -4350, D.BH + 14))
-    if os.environ.get("GAB_BEZ_FOTELA") != "1":
+    if os.environ.get("GAB_BEZ_FOTELA") != "1" and "bez_fotela" not in opcje:
         RMod.fotel_ergo(M_, Mm, *D.KRZ)
     RMod.drukarka_p1s(M_, Mm, E["DRK"]["b"], druk=pora != "dzien" or "druk" in opcje)
     a0, b0, c0, a1, b1, c1 = E["AMS"]["b"]
@@ -435,11 +537,25 @@ def scena(pora, tryb, opcje=()):
         RMod.szafka_nocna(M_, Mm, E["SZN"]["b"])
     lampka(M_, E["LMN"]["b"])
     plafon(M_, E["G1"]["b"])
-    fikus_duzy(M_, D.DON[0], D.DON[1], 1300)
+    RMod.kwiatek(M_, Mm, D.KWI[0], D.KWI[1], D.BH, D.KWI[3])
+    if pora in ("noc", "tv"):
+        zaluzje(M_)
     # osprzęt Simon 55 na licach (wg gab_dane.PUNKTY): ramka + klawisz / gniazdo
     for p in D.PUNKTY:
         pid, x, y, h, rodz = p[0], p[3], p[4], p[5], p[2]
-        if h >= 2700 or pid.startswith(("KT", "W", "LN01b", "HD04", "GN51", "LAN08", "GN3D", "N")) or pid in ("GN7", "LAN01"):
+        if h >= 2700 or pid.startswith(("KT", "W", "LN01b", "HD04", "GN51", "LAN08", "GN3D", "N")):
+            continue
+        if pid in ("GN7", "LAN01"):                               # na ścianie za biurkiem, przy prowadnicy kabli
+            yo = D.YN
+            hz = 150 if pid == "GN7" else 40                      # GN7 — ramka pionowa 4-krotna
+            RS.box(pid, (x - 40, yo - 9, h - hz, x + 40, yo, h + hz), M_["osprzet"], bevel=1)
+            for j in range(4 if pid == "GN7" else 2):
+                zc = h - hz + 37 + j * 75 if pid == "GN7" else h
+                xc = x if pid == "GN7" else x - 16 + 32 * j
+                if pid == "GN7":
+                    RS.walec(f"{pid}_g{j}", (xc, zc), 22, yo - 12, yo - 8, M_["osprzet"], os_="y", seg=24)
+                else:
+                    RS.box(f"{pid}_rj{j}", (xc - 7, yo - 10, h - 6, xc + 7, yo - 9, h + 6), M_["czarny"], bevel=0)
             continue
         hw, hh = (40, 76) if pid == "GN8" else (40, 40)
         if abs(y - D.YS) < 5:
@@ -484,7 +600,7 @@ def swiatla(pora, tryb, opcje=()):
 
     x0, x1, _, zt = D.OKNO_O4
     y0, y1 = D.OKNO_O3[:2]
-    lmn = D.STO[:2] if tryb != "sypialnia" else ((D.SNX0 + D.SNX1) / 2, (D.SNY0 + D.SNY1) / 2)
+    lmn = D.LMN_S if tryb != "sypialnia" else D.LMN_N
     zl = (D.STO[3] if tryb != "sypialnia" else D.SNH) + 330
     xh = D.XW + 45                                               # halo zabudowy TV
     if pora == "dzien":
@@ -503,13 +619,11 @@ def swiatla(pora, tryb, opcje=()):
     if pora in ("wieczor", "tv"):
         f = 1.0 if pora == "wieczor" else .45
         area("G1_s", (D.XC, D.YC, D.H - 150), (D.XC, D.YC, 0), 560, 560, 55 * f if pora == "wieczor" else 0.01, RS.temp(3000), ksztalt="DISK")
-        area("G3_s", ((D.XW + D.KAR_X1) / 2, D.YN - 152, 2640), ((D.XW + D.KAR_X1) / 2, D.YN - 152, 0), D.KAR_X1 - D.XW - 40, 20, 14 * f)
         for i, z in enumerate(D.POLKI[1:] + [D.WH - 40]):
             area(f"W1_s{i}", (XF - 52, (D.WY0 + D.WY1) / 2, z - 12), (D.XW + 100, (D.WY0 + D.WY1) / 2, z - 250), 15, 700, 4.5 * f, RS.temp(4000))
         fw = 1.0 if pora == "wieczor" else 1.3
-        area("W2_G", (xh, D.TVY, D.PZ1 - 29), (D.XW, D.TVY, D.PZ1 + 300), D.LY1 - D.LY0 - 60, 12, 20 * fw)
-        area("W2_D", (xh, D.TVY, D.PZ0 + 29), (D.XW, D.TVY, D.PZ0 - 300), D.LY1 - D.LY0 - 60, 12, 12 * fw)
-        area("W2_L", (xh, D.LY0 + 29, (D.PZ0 + D.PZ1) / 2), (D.XW, D.LY0 - 300, (D.PZ0 + D.PZ1) / 2), 12, D.PZ1 - D.PZ0 - 60, 10 * fw)
+        area("W2_G", (xh, (D.PY0 + D.PY1) / 2, D.PZ1 - 29), (D.XW, (D.PY0 + D.PY1) / 2, D.PZ1 + 300), D.PY1 - D.PY0 - 60, 12, 20 * fw)
+        area("W2_L", (xh, D.PY0 + 29, (D.PZ0 + D.PZ1) / 2), (D.XW, D.PY0 - 300, (D.PZ0 + D.PZ1) / 2), 12, D.PZ1 - D.PZ0 - 60, 13 * fw)
         punkt("LMN_s", (lmn[0], lmn[1], zl), 9.0, r=.04)
         area("LMP_s", (D.KRZ[0], -4050, 1212), (D.KRZ[0], -4350, 750), 480, 30, 3.0 * f, RS.temp(4000))
         area("MON_s", (D.KRZ[0], -4140, 1020), (D.KRZ[0], -5200, 1100), 1100, 350, 2.2 * f, (0.55, 0.65, 0.9))
@@ -519,7 +633,7 @@ def swiatla(pora, tryb, opcje=()):
     if pora == "noc":
         area("LN01_s", (15130, D.YS + 20, 250), (15130, D.YS + 900, 0), 60, 40, 1.4)
         for nm, (ya, yb) in (("K", (D.LY0, D.LY1)), ("W", (D.WY0, D.WY1))):
-            area(f"SMN_{nm}", (XF - 47, (ya + yb) / 2, 88), (XF - 47, (ya + yb) / 2, 0), 15, yb - ya - 80, 2.2)
+            area(f"SMN_{nm}", (XF - D.CR + 13, (ya + yb) / 2, 88), (XF - D.CR + 13, (ya + yb) / 2, 0), 15, yb - ya - 80, 2.2)
         punkt("LMN_s", (lmn[0], lmn[1], zl), 1.2, r=.04)
 
 
@@ -532,8 +646,9 @@ KADRY = {  # nazwa: (oko, cel, ogniskowa, pora, tryb, korekta EV, opcje)
     "04d_Gabinet_Goscie_Noc": ((14700, -4300, 1600), (16800, -6600, 400), 19, "noc", "goscie", 0.0, ()),
     "04e_Gabinet_Stanowisko_Wieczor": ((15700, -5700, 1450), (16750, -3900, 1050), 22, "wieczor", "dzien", 0.0, ()),
     "04f_Wariant_S_Sypialnia_Wieczor": ((14550, -5000, 1550), (17300, -6200, 650), 19, "tv", "sypialnia", 0.0, ()),
-    "04g_Witryna_LEGO_Detal": ((15350, -4700, 1400), (14140, -4384, 1250), 30, "wieczor", "dzien", 0.0, ()),
+    "04g_Witryna_LEGO_Detal": ((15350, -4540, 1400), (14140, -4224, 1250), 30, "wieczor", "dzien", 0.0, ()),
     "04h_Wneka_Drukarki_Dzien": ((15250, -6600, 1050), (14150, -6000, 380), 24, "dzien", "dzien", .9, ("ams", "druk")),
+    "04i_Biurko_Gniazda_Dzien": ((16700, -5300, 800), (17250, -3784, 320), 18, "dzien", "dzien", .35, ("bez_fotela",)),
 }
 
 

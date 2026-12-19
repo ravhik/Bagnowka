@@ -493,6 +493,49 @@ def notes(M, Mm, b):
     walec_os("Dlugopis", (x1 - 20, y0 - 10, z1 + 5), (x1 - 40, y1 + 10, z1 + 5), 4.5, Mm["plastik_cz"], seg=12)
 
 
+def kwiatek(M, Mm, cx, cy, z0, wys=430, seed=7):
+    """Pilea peperomioides w matowej doniczce ceramicznej Ø 140: łodyga, ok. 22 liście tarczowate na ogonkach (spirala złotego kąta),
+    liście lekko wypukłe (siatka pierścieniowa), niższe większe i na dłuższych ogonkach."""
+    import random
+    rnd = random.Random(seed)
+    o = RS.walec("KWI_donica", (cx, cy), 70, z0, z0 + 125, Mm["ceramika_b"], seg=48)
+    bv = o.modifiers.new("Bevel", "BEVEL")
+    bv.width, bv.segments = .004, 3
+    RS.walec("KWI_ziemia", (cx, cy), 63, z0 + 100, z0 + 113, M["ziemia"], seg=32)
+    zb, zt = z0 + 105, z0 + wys - 45
+    walec_os("KWI_lodyga", (cx, cy, zb), (cx + 8, cy - 5, zt), 5, M["lodyga"], seg=10)
+    vs, fs = [], []
+    n, R, S = 22, 4, 16
+    for i in range(n):
+        t = i / (n - 1)
+        h = zb + 45 + (zt - zb - 45) * t ** .8
+        f = (h - zb) / (zt - zb)
+        ps = Vector((cx + 8 * f, cy - 5 * f, h))
+        ang = i * 2.39996 + rnd.uniform(-.25, .25)
+        d = Vector((math.cos(ang), math.sin(ang), .25 + .6 * t)).normalized()
+        p1 = ps + d * (75 + 85 * (1 - t) + rnd.uniform(-12, 12))
+        walec_os(f"KWI_og{i}", tuple(ps), tuple(p1), 1.6, M["lodyga"], seg=6)
+        r = 26 + 22 * (1 - t) + rnd.uniform(-5, 5)
+        nrm = Vector((math.cos(ang) * (.55 - .3 * t), math.sin(ang) * (.55 - .3 * t), 1)).normalized()
+        u = nrm.cross(Vector((0, 0, 1))).normalized() if abs(nrm.z) < .999 else Vector((1, 0, 0))
+        v = nrm.cross(u)
+        b0 = len(vs)
+        vs.append(tuple(p1 + nrm * 3))
+        for a_ in range(1, R + 1):
+            rr = r * a_ / R
+            for k in range(S):
+                th = 2 * math.pi * k / S
+                q = p1 + u * (rr * math.cos(th)) + v * (rr * math.sin(th)) + nrm * (3 - 5 * (rr / r) ** 2)
+                vs.append(tuple(q))
+        for k in range(S):
+            fs.append((b0, b0 + 1 + k, b0 + 1 + (k + 1) % S))
+        for a_ in range(R - 1):
+            r0, r1 = b0 + 1 + a_ * S, b0 + 1 + (a_ + 1) * S
+            for k in range(S):
+                fs.append((r0 + k, r1 + k, r1 + (k + 1) % S, r0 + (k + 1) % S))
+    siatka("KWI_liscie", vs, fs, M["lisc"], subsurf=1)
+
+
 def stoliczek(M, Mm, cx, cy, r, h):
     RS.walec("STO_podstawa", (cx, cy), r * .72, 0, 12, Mm["felga_czarna"], seg=56)
     RS.walec("STO_kolumna", (cx, cy), 20, 12, h - 18, Mm["felga_czarna"], seg=32)

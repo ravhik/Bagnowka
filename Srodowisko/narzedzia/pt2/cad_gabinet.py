@@ -37,37 +37,36 @@ from model_pt2 import O, m, pts  # noqa: E402
 
 OUT = O / '_robocze' / 'dxf_pokoje'
 OUT.mkdir(parents=True, exist_ok=True)
-STADIUM = 'KONCEPCJA rev. 2 — BRAMKI 1 i 2 + NAKŁADKA SH — DO AKCEPTACJI'
+STADIUM = 'KONCEPCJA rev. 3 — BRAMKI 1 i 2 + NAKŁADKA SH — DO AKCEPTACJI'
 H = D.H
 XF = D.XW + D.WD                      # lico frontów zabudowy ściany zach.
 
 KOL = {  # wypełnienia [RGB] — jasne odcienie materiałów, czytelne w druku
     'dab_blat': (228, 208, 180), 'kaszmir': (226, 220, 210), 'cokol': (120, 112, 104), 'boucle': (236, 231, 222), 'len': (238, 232, 222),
-    'dywan': (240, 236, 229), 'zaslona': (232, 226, 216), 'czarny': (64, 64, 68), 'donica': (200, 166, 136), 'filc_gab': (196, 206, 194),
+    'dywan': (240, 236, 229), 'zaslona': (232, 226, 216), 'czarny': (64, 64, 68), 'donica': (200, 166, 136), 'kaszmir_c': (204, 196, 182),
     'ekran': (52, 52, 58), 'siatka': (214, 214, 216), 'drukarka': (150, 152, 156), 'ams': (196, 198, 200), 'kamien': (200, 200, 198),
     'szklo': (214, 232, 236), 'antracyt': (90, 92, 96), 'led': (255, 206, 110), 'led4k': (255, 226, 170), 'sufit': (247, 246, 243),
     'len_tap': (226, 220, 208), 'alu': (200, 202, 204), 'obraz': (240, 238, 232), 'szyba_rama': (60, 60, 64), 'filc_ciemny': (90, 92, 96),
-    'trawertyn': (214, 198, 176), 'akcent_gab_l': (196, 206, 194),
+    'trawertyn': (214, 198, 176),
     'bugatti': (40, 80, 150), 'lambo': (130, 190, 60), 'ferrari': (200, 40, 40), 'mclaren': (240, 190, 30), 'porsche': (240, 120, 30), 'koenigsegg': (130, 134, 140),
 }
-NR = {'BRK': 1, 'MON': 2, 'KRZ': 3, 'PAK': 4, 'WIT': 5, 'KOM': 6, 'DRK': 7, 'TV': 8, 'PTV': 8, 'SOF': 9, 'LOZ': 9, 'PSF': 10, 'STO': 11, 'SZN': 11,
-      'DON': 12, 'KAR': 13, 'ZAS': 13, 'G1': 14, 'DYW': 15}
+NR = {'BRK': 1, 'MON': 2, 'KRZ': 3, 'KWI': 4, 'WIT': 5, 'KOM': 6, 'DRK': 7, 'TV': 8, 'PTV': 8, 'SOF': 9, 'LOZ': 9, 'OBR1': 10, 'OBR2': 10, 'OBR3': 10, 'STO': 11, 'SZN': 11,
+      'G1': 12, 'DYW': 13}
 ZESTAWIENIE = [  # nr, element, wymiary [mm], materiał i uwagi
     (1, 'Biurko z regulacją wysokości', '1800 × 800, h 620…1270', 'stelaż elektryczny 2-silnikowy czarny mat, pamięć pozycji (siedząco +0,75, stojąco ok. +1,15); blat dąb F2 25 mm; kosz kablowy z listwą i stacją dokującą; prowadnica kabli do GN7 / LAN01'),
     (2, 'Monitor 49″ 32:9 + lampka monitorowa', 'ok. 1140 × 370, krzywizna 3800R', 'np. Dell U4924DW (do potw.), ramię gazowe VESA 100; lampka monitorowa do ekranów zakrzywionych (np. BenQ ScreenBar Halo 2), USB-C; laptop na podstawce z lewej'),
     (3, 'Fotel ergonomiczny', 'podstawa Ø 700, siedzisko h 420…520', 'siatka, regulacja lędźwi i głębokości siedziska, podłokietniki 4D, zagłówek; kółka miękkie (panele P3)'),
-    (4, 'Panel akustyczny za biurkiem', '1800 × 1200 × 24, h +0,80…+2,00', 'filc PET 24 mm, akcent gabinetu 7B8978, frezy pionowe co 100; tłumi pogłos (wideorozmowy), tablica na notatki'),
-    (5, 'Witryna LEGO', '800 × 450 × 2200', 'korpus F4, plecy antracyt; 6 poziomów co 270 (h 0,54…2,16), półki ESG 8; drzwi VSG 33.1 (filtr UV 99 %) w ramie alu czarnej, zamek (dzieci), uszczelka (kurz); LED W1 4000 K CRI ≥ 95; 2 szuflady na instrukcje'),
-    (6, 'Komody pod TV (lowboard)', '1650 × 450 × 700', 'korpus i fronty F4 push-to-open, blat dąb F2 25, cokół pełny 100 cofnięty 50 z LED nocnym, kotwienie do SW11; M1 600 — otwarta wnęka drukarki; M2 500 — szuflada z AMS + szuflada filamentów (szczelna, pochłaniacz); M3 550 — szuflada + teczki zawieszkowe A4'),
+    (4, 'Roślina na biurku', 'donica Ø 140, wys. z rośliną ok. 0,43 m', 'np. pilea peperomioides lub zamiokulkas; prawy tylny narożnik blatu — światło z O3 i O4, poza polem monitora, myszy i lampki; przy drzwiach wolne przejście (uwaga inwestora: fikus przy kanapie nie pasował)'),
+    (5, 'Witryna LEGO', '800 × 450 × 2200 + blenda 40', 'w narożniku przy O4, połączona bokiem z komodą (jeden mebel); korpus F4, plecy antracyt; dno ekspozycji dąb F2 w linii blatu komody +0,70; 6 poziomów co 243 (h 0,70…2,16), półki ESG 8; drzwi VSG 33.1 (filtr UV 99 %) w ramie alu czarnej, zamek, uszczelka; LED W1 4000 K CRI ≥ 95; 2 szuflady w linii szuflad komody'),
+    (6, 'Komoda pod TV (lowboard)', '1800 × 450 × 700 = 3 × 600', 'korpus i fronty F4 push-to-open, szuflady M2 i M3 w jednej linii (fronty 284 / 282, fuga 3, front–blat 4), blat dąb F2 25, cokół pełny 100 cofnięty 80 z LED nocnym (jak konsola 1.07), kotwienie do SW11; M1 — otwarta wnęka drukarki wyłożona antracytem jak plecy witryny; M2 — szuflada z AMS + szuflada filamentów (szczelna, pochłaniacz wilgoci); M3 — szuflada + teczki zawieszkowe A4 (rama wg karty Blum, do potw.)'),
     (7, 'Drukarka 3D Bambu Lab P1S + AMS', '389 × 389 × 458; AMS 368 × 283 × 224', 'karta producenta: 12,95 kg (+ AMS 2,5 kg); we wnęce M1 na płycie granitowej 30 i 4 podkładkach tłumiących, na dnie 36 mm, które leży na cokole pełnym — podłoże nie buja się; AMS w szufladzie M2, rury PTFE przez przegrodę; GN3D we wnęce, czujka dymu DET08 nad nią'),
-    (8, 'TV 65″ na zabudowie z LED', 'TV ok. 1446 × 832 × 45; zabudowa 1650 × 1080 × 69', 'zabudowa MDF 19 lakier supermat 7B8978 na ramie 50 kotwionej do SW11 (bez kucia muru nośnego), uchwyt TV w wycięciu 900 × 450, kable w przestrzeni 50 do komód; LED W2 2700 K na 3 krawędziach (halo); środek ekranu +1,30'),
+    (8, 'TV 65″ na zabudowie z LED', f'TV ok. 1446 × 832 × 45; zabudowa {D.PY1 - D.PY0} × {D.PZ1 - D.PZ0} × 69', 'zabudowa MDF 19 ryflowana (frezy pionowe 8 × 4 co 50) lakier supermat F4 kaszmir — ta sama barwa co komoda i witryna; połączona bokiem z witryną, stoi na blacie komody, góra w linii witryny +2,20; rama ukryta 50 kotwiona do SW11 (bez kucia), uchwyt TV w wycięciu 900 × 450; kable w przestrzeni 50 → przepust 80 × 40 w blacie → M3; LED W2 halo 2700 K na krawędzi górnej i płd.'),
     (9, 'Kanapa rozkładana DL', '2050 × 990, siedzisko h 450', '3-osobowa, w narożniku płd.-wsch., spanie ok. 1960 × 1400 równolegle do ściany łazienki, pojemnik na pościel; bouclé jasne; po rozłożeniu = obrys łóżka 140 × 200 (wariant S)'),
-    (10, 'Panel akustyczny nad kanapą', '1650 × 600 × 24, h +0,95…+1,55', 'filc PET jak poz. 4 — tło wideorozmów; w wariancie S osłona ściany przy łóżku'),
+    (10, 'Galeria zdjęć nad kanapą', '3 × 500 × 700, odstęp 60, h +1,05…+1,75', 'tryptyk w ramach alu czarnych 20 × 25 z passe-partout 80, szkło akrylowe antyrefleksyjne; oś galerii = oś kanapy, dół 200 nad oparciem; zawieszki z blokadą (wariant S — nad łóżkiem bez szkła); tło wideorozmów — zdjęcia neutralne'),
     (11, 'Stoliczek przy kanapie', 'Ø 400 × 500', 'blat trawertyn Ś9 na czarnej kolumnie stalowej, przy oknie O3; lampka z abażurem lnianym w gnieździe sterowanym GN8a; w wariancie S w tym miejscu szafka nocna 380 × 380 × 500, nad nią KL4'),
-    (12, 'Roślina', 'donica Ø 300, wys. ok. 1,3 m', 'np. fikus sprężysty o smukłym pokroju, przy zach. końcu kanapy'),
-    (13, 'Karnisz w maskownicy + zasłona', '1860 × 160 × 150; pakiet ok. 460', 'od ściany zach. do biurka, LED G3; zasłona lniana jednopłatowa, pakiet przy witrynie, zasuwana na O4'),
-    (14, 'Oprawa centralna G1', 'Ø 600 × 140', 'natynkowa, klosz lniany + dyfuzor opal, 3000 K, CRI ≥ 90, ≥ 5000 lm, UGR ≤ 19, ściemniana (DIM2)'),
-    (15, 'Dywan', '2000 × 1200', 'wełna, płasko tkany, greige — przed kanapą, poza strefą kółek fotela'),
+    (12, 'Oprawa centralna G1', 'Ø 600 × 140', 'natynkowa, klosz lniany + dyfuzor opal, 3000 K, CRI ≥ 90, ≥ 5000 lm, UGR ≤ 19, ściemniana (DIM2)'),
+    (13, 'Dywan', '2000 × 1200', 'wełna, płasko tkany, greige — przed kanapą, poza strefą kółek fotela'),
+    (14, 'Okna O3, O4 — żaluzje fasadowe N1, N2', 'zewnętrzne, lamele C80', 'bez karniszy, maskownic i zasłon (uwaga inwestora): zacienienie, prywatność i zaciemnienie nocą (lamele zamknięte); KL3 / KL5 k2–k3, sceny, wiatr (L0)'),
 
 ]
 
@@ -162,7 +161,7 @@ def meble_rzut(r, sc, tryb='dzien', dx=0, dy=0, uproszczony=False):
     E = {e['id']: e for e in D.elementy(tryb)}
     T = lambda x, y: (x + dx, y + dy)
     B = lambda x0, y0, x1, y1: box(*T(x0, y0), *T(x1, y1))
-    rysuj = ['DYW', 'PAK', 'PSF', 'BRK', 'WIT', 'KOM', 'DRK', 'PTV', 'TV', 'SZN', 'SOF', 'LOZ', 'LOZ-z']
+    rysuj = ['DYW', 'OBR1', 'OBR2', 'OBR3', 'BRK', 'WIT', 'KOM', 'DRK', 'PTV', 'TV', 'SZN', 'SOF', 'LOZ', 'LOZ-z']
     for k in rysuj:
         if k not in E:
             continue
@@ -180,10 +179,10 @@ def meble_rzut(r, sc, tryb='dzien', dx=0, dy=0, uproszczony=False):
         c, rr = T((x0 + x1) / 2, (y0 + y1) / 2), (x1 - x0) / 2
         r.wypelnij(okrag(c, rr, 40), KOL['trawertyn'])
         r.wielokat(okrag(c, rr, 40), 'W-MEBLE', lineweight=25)
-    c = T(*D.DON)                                                   # roślina: donica + korona
-    r.wypelnij(okrag(c, 150), KOL['donica'])
-    r.wielokat(okrag(c, 150), 'W-MEBLE', lineweight=25)
-    r.wielokat(okrag(c, 300, 14), 'W-MEBLE', linetype='KRESKOWA', lineweight=9)
+    c = T(D.KWI[0], D.KWI[1])                                       # kwiatek na biurku: doniczka + korona
+    r.wypelnij(okrag(c, D.KWI[2]), KOL['donica'])
+    r.wielokat(okrag(c, D.KWI[2]), 'W-MEBLE', lineweight=18)
+    r.wielokat(okrag(c, 110, 14), 'W-MEBLE', linetype='KRESKOWA', lineweight=9)
     if uproszczony:
         return
     # biurko: monitor (łuk), laptop, klawiatura, stelaż przerywany, kosz kablowy
@@ -236,18 +235,13 @@ def meble_rzut(r, sc, tryb='dzien', dx=0, dy=0, uproszczony=False):
     # stoliczek: lampka (nad cięciem)
     x0, y0, _, x1, y1, _ = E['LMN']['b']
     r.wielokat(okrag(T((x0 + x1) / 2, (y0 + y1) / 2), 125), 'A-NAD', linetype='KRESKOWA', lineweight=13)
-    # maskownica karnisza, zasłona, oprawa G1 (nad cięciem)
-    x0, y0, _, x1, y1, _ = E['KAR']['b']
-    r.wielokat(B(x0, y0, x1, y1), 'A-NAD', linetype='KRESKOWA', lineweight=13)
-    x0, y0, _, x1, y1, _ = E['ZAS']['b']
-    zigzag(r, *T(x0, (y0 + y1) / 2)[:1], T(x1, 0)[0], T(0, (y0 + y1) / 2)[1])
+    # oprawa G1 (nad cięciem)
     r.wielokat(okrag(T(D.XC, D.YC), 300, 48), 'A-NAD', linetype='KRESKOWA', lineweight=13)
 
 
 def numery_rzut(r, sc):
-    poz = {1: (15950, -4480), 2: (17330, -4060), 3: (16300, -5260), 4: (17470, -3950), 5: (14140, -4620), 6: (14250, -5150), 7: (14180, -6350),
-           8: (14600, -5629), 9: (16100, -6750), 10: (16250, -7200), 11: (17080, -5560), 12: (15365, -6870), 13: (14330, -3990), 14: (16120, -5480),
-           15: (15500, -6000)}
+    poz = {1: (15950, -4480), 2: (16250, -4200), 3: (16300, -5260), 4: (17450, -4270), 5: (14140, -4224), 6: (14200, -5150), 7: (14180, -6124),
+           8: (14600, -5524), 9: (16100, -6750), 10: (16250, -7200), 11: (17080, -5560), 12: (16120, -5480), 13: (15500, -6000)}
     for n, p in poz.items():
         r.numer(str(n), p, sc)
 
@@ -281,8 +275,8 @@ def wymiary_rzut(r, sc):
     W = r.wymiary
     W([D.XW, D.OKNO_O4[0], D.OKNO_O4[1], D.BX0, D.BX1, D.XE], -3000, sc, 'x', j='mm')
     W([D.XW, D.XE], -2850, sc, 'x', j='mm')
-    W([D.XW, D.DRZWI[0], D.DRZWI[1], D.DON[0] - 150, D.DON[0] + 150, D.SX0, D.SX1, D.XE], -8250, sc, 'x', j='mm', strona=-1)
-    W([D.YS, D.ZAWIAS[1] + D.SKRZYDLO, D.LY0, D.M1[1], D.M2[1], D.LY1, D.WY0, D.WY1, D.YN], 13050, sc, 'y', j='mm')
+    W([D.XW, D.DRZWI[0], D.DRZWI[1], D.SX0, D.SX1, D.XE], -8250, sc, 'x', j='mm', strona=-1)
+    W([D.YS, D.ZAWIAS[1] + D.SKRZYDLO, D.LY0, D.M1[1], D.M2[1], D.LY1, D.WY1, D.YN], 13050, sc, 'y', j='mm')
     W([D.YS, D.YN], 12900, sc, 'y', j='mm')
     W([D.YS, D.SY1, D.STO[1] - D.STO[2], D.STO[1] + D.STO[2], D.OKNO_O3[0], D.OKNO_O3[1], D.BY0, D.YN], 18450, sc, 'y', j='mm')
     W([D.YS, D.SY0, D.SY1], 16650, sc, 'y', j='mm')
@@ -441,27 +435,33 @@ def wariant_s(r):
 # ====================================================================== tabele (arkusz 1)
 SCENARIUSZE = [
     ('Praca 8 h — siedząc i stojąc', 'oko → ekran 840, górna krawędź ekranu 25 mm pod okiem; blat 0,75 / 1,15 (pamięć pozycji); okno O4 z lewej — światło dzienne bez odbić; za fotelem 1704 do kanapy', 'OK'),
-    ('Wideorozmowa', 'kamera na monitorze patrzy na kanapę z panelem akustycznym, roślinę i stoliczek (tło), twarz oświetlona G1 + lampką; panele i dywan tłumią pogłos', 'OK'),
+    ('Nogi wyprostowane pod biurkiem', 'stopy sięgają ściany za biurkiem: wtyczki GN7 i LAN01 przy prowadnicy kabli, 25 mm poza strefą stóp (G-08); ściana farbą klasy 1 — ślady zmywalne (osłony ściany inwestor nie chce); opcja: podnóżek', 'OK'),
+    ('Wideorozmowa', 'kamera na monitorze patrzy na kanapę: galeria zdjęć i stoliczek z lampką w tle (zdjęcia neutralne — widać je w każdej rozmowie), twarz oświetlona G1 + lampką; bez paneli filcowych pogłos nieco większy — tłumią dywan, kanapa i zasłona (opcja: zdjęcia na panelach akustycznych, D11)', 'OK'),
     ('Poranne słońce w O3 (wsch.)', 'odbicie okna w prawej części monitora i w TV oglądanym z łóżka — ekran matowy, żaluzja N1 śledzi słońce (L2), KL5 przy biurku', 'UWAGA'),
-    ('Druk 3D w trakcie pracy', 'drukarka we wnęce komód przy drzwiach, 2,6 m od fotela, „za” strumieniem powietrza (nawiew przy O4 → podcięcie drzwi); sztywne podłoże (cokół pełny + dno 36 + granit 30 + tłumiki), komody kotwione do muru; ABS/ASA: rekuperacja bieg 2', 'OK'),
+    ('Druk 3D w trakcie pracy', 'drukarka we wnęce komody przy drzwiach, 2,6 m od fotela, „za” strumieniem powietrza (nawiew przy O4 → podcięcie drzwi); sztywne podłoże (cokół pełny + dno 36 + granit 30 + tłumiki), komody kotwione do muru; ABS/ASA: rekuperacja bieg 2', 'OK'),
     ('Wyjmowanie wydruku', 'płyta robocza ok. +0,25…+0,60 (jak zmywarka — przyklęk lub skłon), drzwiczki P1S otwierane w wolną przestrzeń przed komodami (1195 do kanapy); serwis pokrywy — po wysunięciu drukarki', 'UWAGA'),
-    ('Wyjęcie auta z witryny', 'drzwi witryny na zawiasie płn. otwierane do okna; przed witryną ok. 2,5 m wolnej podłogi; półki +1,36 i +1,63 na wysokości oczu', 'OK'),
-    ('Film z kanapy / łóżka', 'TV 65″ na ścianie zach.: z łóżka (wariant S) i z rozłożonej kanapy 3,30 m na wprost, środek ekranu +1,30 (ok. 7° nad oczami); z siedziska kanapy ekran z boku (ok. 65°) — kanapa służy do siedzenia i gości, TV głównie z łóżka i z fotela (2,7 m)', 'OK'),
+    ('Wyjęcie auta z witryny', 'drzwi witryny na zawiasie płn. otwierane do okna; przed witryną ok. 2,5 m wolnej podłogi; półki +1,43 i +1,67 na wysokości oczu', 'OK'),
+    ('Film z kanapy / łóżka', 'TV 65″ na ścianie zach.: z łóżka (wariant S) i z rozłożonej kanapy ok. 3,3 m na wprost, środek ekranu +1,30 (ok. 7° nad oczami); z siedziska kanapy ekran z boku (ok. 65°) — kanapa służy do siedzenia i gości, TV głównie z łóżka i z fotela (2,7 m)', 'OK'),
     ('Goście śpią na rozłożonej kanapie', 'spanie ok. 1960 × 1400, stoliczek zostaje na miejscu (stolik nocny gościa), nad nim KL4: światło górne i lampka, GN8 z USB-C; droga do drzwi 1195 wzdłuż komód z LED w cokole (CZ11 → LN01)', 'OK'),
-    ('Otwieranie okien', 'O4 — skrzydło przy witrynie (250 wolnego); O3 — uchył bez kolizji, na oścież po przesunięciu lekkiego stoliczka / szafki nocnej (zawiasy płd.)', 'UWAGA'),
+    ('Otwieranie okien', 'O4 — skrzydło przy witrynie (250 wolnego), bez zasłony i karnisza; O3 — uchył bez kolizji, na oścież po przesunięciu lekkiego stoliczka / szafki nocnej (zawiasy płd.)', 'UWAGA'),
+    ('Noc — zaciemnienie bez zasłon', 'żaluzje fasadowe N1, N2 w dół, lamele zamknięte (Goście / Dobranoc, KL3 / KL5 k3) — zaciemnienie i prywatność bez karniszy; okno w uchyle przy opuszczonej żaluzji', 'OK'),
     ('Starość — wariant S (sypialnia)', 'łóżko 140 × 200 zagłówkiem do ściany wsch. w obrysie rozłożonej kanapy; szafka nocna przy oknie w miejscu stoliczka, KL4 94 mm od jej krawędzi — nad szafką (uwaga inwestora); punkty już w ścianie, bez kucia', 'OK'),
 
 ]
 DECYZJE = [
-    ('D1', 'Układ rev. 2: biurko płn.-wsch.; ściana od pralni — witryna + komody z TV 65″; kanapa DL w narożniku płd.-wsch. ze stoliczkiem przy oknie', 'uwagi inwestora do rev. 1; stoliczek = miejsce szafki nocnej wariantu S, KL4 nad nim', 'TAK'),
+    ('D1', 'Układ: biurko płn.-wsch.; ściana od pralni — witryna w narożniku + komoda 3 × 600 z TV 65″; kanapa DL w narożniku płd.-wsch. ze stoliczkiem przy oknie', 'uwagi inwestora do rev. 1 i 2; stoliczek = miejsce szafki nocnej wariantu S, KL4 nad nim', 'TAK'),
     ('D2', 'Oprawa centralna G1 ściemniana + lampka monitorowa zamiast G1a, G1b i G4', 'wytyczna inwestora; ściemnianie: nowy moduł DIM2 w RPral (ok. 450 zł, O2 — rezerwa 50 %)', 'TAK'),
     ('D3', 'Biurko z elektryczną regulacją wysokości', '8 h pracy dziennie — zmiana pozycji; kable z zapasem na ruch blatu', 'TAK'),
     ('D4', 'Witryna z LED 4000 K CRI ≥ 95, drzwi VSG z filtrem UV i zamkiem', 'wierne kolory, ochrona przed żółknięciem i kurzem, dzieci w domu', 'TAK'),
-    ('D5', 'O3 bez zasłony; karnisz z LED tylko nad O4 (kanał PWM po G3b → witryna)', 'brak miejsca na pakiety przy biurku i stoliczku; bez nowego sprzętu', 'TAK'),
+    ('D5', 'Okna O3, O4 bez karniszy, maskownic i zasłon — żaluzje fasadowe N1, N2', 'uwaga inwestora; zacienienie, prywatność i zaciemnienie dają żaluzje; G3a i G3b usunięte — PWM2 4 / 8 (rezerwa 50 %)', 'TAK'),
     ('D6', 'Okna: O4 zawiasy zach., O3 zawiasy płd. (zamówienie Woodec)', 'skrzydła poza biurkiem i fotelem; O3 na oścież po przesunięciu stoliczka', 'TAK'),
     ('D7', 'Nawiew N-1.04 przed okno O4 (15,15 / −4,80)', '0,30 m od oprawy G1 (wymóg ≥ 0,40) — do projektanta wentylacji', 'TAK'),
     ('D8', 'Drukarka we wnęce komód (sztywne dno na cokole pełnym, granit, tłumiki) + GN3D sterowane + czujka DET08 z odcięciem L0', 'uwaga inwestora: podłoże, które nie buja się; druk bez nadzoru bezpieczny', 'TAK'),
-    ('D9', 'TV 65″ na zabudowie z płyt z LED W2 (wł./wył., zasilacz lokalny)', 'preferencja z sypialni 1.07: ukryty uchwyt i kable, halo przy oglądaniu; bez kucia SW11; kanały PWM bez zmian', 'TAK'),
+    ('D9', 'Zabudowa TV: MDF ryflowany F4 kaszmir połączony bokiem z witryną, góra w linii witryny; halo W2 na krawędzi górnej i płd.', 'uwaga inwestora: spójna z komodą i witryną; alternatywa — gładki panel antracyt jak plecy witryny (TV ginie w tle, mocniejsze halo)', 'TAK'),
+    ('D10', 'Bez osłony ściany pod biurkiem; GN7 / LAN01 przy prowadnicy kabli, poza strefą stóp; ściana farbą klasy 1', 'decyzja inwestora; ślady stóp zmywalne; opcja: podnóżek ergonomiczny (nie jest częścią zabudowy)', 'TAK'),
+    ('D11', 'Galeria 3 zdjęć 50 × 70 nad kanapą; bez panelu za monitorem', 'uwaga inwestora; bez filcu pogłos nieco większy — opcja: zdjęcia drukowane na panelach akustycznych 40 mm (ten sam układ, bez szkła)', 'TAK'),
+    ('D12', 'Witryna w narożniku (blenda 40) i komoda 3 × 600 jako jeden mebel: szuflady w jednej linii, dno ekspozycji dąb w linii blatu, cokół cofnięty 80, wnęka drukarki w antracycie', 'uwaga inwestora: poprawić design komody; bez pasa 200 przy ścianie po usunięciu zasłony (reguła G-09)', 'TAK'),
+    ('D13', 'Kwiatek na biurku zamiast fikusa przy kanapie', 'uwaga inwestora; światło z O3 i O4, wolne przejście przy drzwiach', 'TAK'),
 
 ]
 
@@ -532,10 +532,10 @@ def pz(px, py):
 
 
 WIDOKI = {  # os: płaszczyzna ⟂ do osi; w0 — położenie ściany; n — strona pokoju; u0, s — u = s * (wsp − u0); L — długość; gl — głębokość warstwy
-    'A': dict(t='A — ściana zach. (pralnia): witryna LEGO, komody z TV 65″, wnęka drukarki', os='x', w0=D.XW, n=1, u0=D.YS, s=1, L=D.YN - D.YS, gl=700, p=(40, 395)),
-    'B': dict(t='B — ściana płn.: okno O4, zasłona, biurko, panel akustyczny', os='y', w0=D.YN, n=-1, u0=D.XW, s=1, L=D.XE - D.XW, gl=1000, p=(240, 395)),
+    'A': dict(t='A — ściana zach. (pralnia): witryna, zabudowa TV, komoda, wnęka drukarki', os='x', w0=D.XW, n=1, u0=D.YS, s=1, L=D.YN - D.YS, gl=700, p=(40, 395)),
+    'B': dict(t='B — ściana płn.: okno O4 (bez zasłony), biurko, kwiatek', os='y', w0=D.YN, n=-1, u0=D.XW, s=1, L=D.XE - D.XW, gl=1000, p=(240, 395)),
     'C': dict(t='C — ściana wsch.: okno O3, stoliczek / szafka nocna, KL4', os='x', w0=D.XE, n=-1, u0=D.YN, s=-1, L=D.YN - D.YS, gl=1000, p=(40, 215)),
-    'D': dict(t='D — ściana płd. (łazienka): kanapa w narożniku, panel, roślina, drzwi', os='y', w0=D.YS, n=1, u0=D.XE, s=-1, L=D.XE - D.XW, gl=850, p=(240, 215)),
+    'D': dict(t='D — ściana płd. (łazienka): kanapa w narożniku, galeria zdjęć, drzwi', os='y', w0=D.YS, n=1, u0=D.XE, s=-1, L=D.XE - D.XW, gl=850, p=(240, 215)),
 }
 
 
@@ -557,14 +557,14 @@ def wymiary_widoku(k):
         'A': [0, D.LY0 - D.YS, D.M1[1] - D.YS, D.M2[1] - D.YS, D.LY1 - D.YS, D.WY0 - D.YS, D.WY1 - D.YS, L],
         'B': [0, D.OKNO_O4[0] - D.XW, D.OKNO_O4[1] - D.XW, D.BX0 - D.XW, D.KRZ[0] - D.XW, D.BX1 - D.XW, L],
         'C': [0, D.YN - D.BY0, D.YN - D.OKNO_O3[1], D.YN - D.OKNO_O3[0], D.YN - D.KLY, D.YN - (D.STO[1] - D.STO[2]), D.YN - D.SY1, L],
-        'D': [0, D.XE - D.SX1, D.XE - D.SX0, D.XE - (D.DON[0] + 150), D.XE - (D.DON[0] - 150), D.XE - D.DRZWI[1], D.XE - D.DRZWI[0], L],
+        'D': [0, D.XE - D.SX1, D.XE - (D.GAL_X0 + 3 * D.GAL_W + 2 * D.GAL_G), D.XE - D.GAL_X0, D.XE - D.SX0, D.XE - D.DRZWI[1], D.XE - D.DRZWI[0], L],
     }[k]
-    ZD = {'A': [0, 100, 166, 624, 700, 760, D.TVZ - D.TVH / 2, D.TVZ + D.TVH / 2, 1840, 2200, H], 'B': [0, 750, 800, 1215, 2000, 2300, 2650, H],
-          'C': [0, 300, 500, 640, 800, 1050, 2300, 2450, H], 'D': [0, 250, 450, 850, 950, 1050, 1500, 1550, 1650, 2080, H]}[k]
+    ZD = {'A': [0, 100, 166, 624, 700, D.TVZ - D.TVH / 2, D.TVZ + D.TVH / 2, 2200, H], 'B': [0, 750, 1215, 2300, H],
+          'C': [0, 300, 500, 640, 800, 1050, 2300, 2450, H], 'D': [0, 250, 450, 850, D.GAL_Z0, 1500, 1650, D.GAL_Z0 + D.GAL_H, 2080, H]}[k]
     return sorted(set(round(u) for u in UD if 0 <= u <= L)), ZD
 
 
-POMIN_W = ('dywan', 'fotel', 'frez', 'kabel')
+POMIN_W = ('dywan', 'fotel', 'kabel')
 
 
 def elementy_widoku(k):
@@ -648,6 +648,16 @@ def widok(r, k):
                 r.linia(P(uu, z0 + 20), P(uu, z1 - 20), 'W-MEBLE', lineweight=9)
             r.wielokat(g, 'W-MEBLE', lineweight=18)
             continue
+        if t == 'kwiatek':
+            uc = (u0 + u1) / 2
+            gd = box(*P(uc - 70, z0), *P(uc + 70, z0 + 125))
+            r.wypelnij(gd, KOL['donica'])
+            r.wielokat(gd, 'W-MEBLE', lineweight=18)
+            for du, z, rr in ((0, z0 + 300, 110), (-60, z0 + 220, 70), (60, z0 + 240, 70)):
+                c = okrag(P(uc + du, z), rr, 16)
+                r.wypelnij(c, (214, 226, 204))
+                r.wielokat(c, 'W-MEBLE', lineweight=13)
+            continue
         if t == 'roslina':
             uc = (u0 + u1) / 2
             gd = box(*P(u0, 0), *P(u1, 320))
@@ -686,6 +696,16 @@ def widok(r, k):
                 r.wypelnij(g_, KOL['trawertyn'] if g_.bounds[3] > P(0, z1 - 21)[1] else KOL['czarny'])
                 r.wielokat(g_, 'W-MEBLE', lineweight=25)
             continue
+        if t == 'obraz':                                          # rama 20, passe-partout 80, zdjęcie
+            r.wypelnij(g, KOL['czarny'])
+            r.wielokat(g, 'W-MEBLE', lineweight=25)
+            gp = box(*P(u0 + 20, z0 + 20), *P(u1 - 20, z1 - 20))
+            r.wypelnij(gp, (250, 250, 248))
+            r.wielokat(gp, 'W-MEBLE', lineweight=9)
+            gf = box(*P(u0 + 100, z0 + 100), *P(u1 - 100, z1 - 100))
+            r.wypelnij(gf, (206, 210, 214))
+            r.wielokat(gf, 'W-MEBLE', lineweight=13)
+            continue
         if t == 'tv':
             r.wypelnij(g, KOL['ekran'])
             r.wielokat(g, 'W-AGD', lineweight=35)
@@ -711,9 +731,11 @@ def widok(r, k):
         r.tekst('blat stojąco +1,15', P(D.BX0 - D.XW + 40, D.BH_STOJ + 60), 1.8, SC2, 'L', 'K-STREFA', tlo=True)
     if k == 'A':
         r.tekst('LEGO Technic (od dołu): Bugatti, Lamborghini, Ferrari, McLaren, Porsche, Koenigsegg', P(D.WY1 - D.YS, 2420), 1.8, SC2, 'R', 'X-OPISY', tlo=True)
-        r.tekst('TV 65″ na zabudowie z LED W2 (halo)', P(D.TVY - D.YS, D.PZ1 + 90), 1.8, SC2, 'MC', 'X-OPISY', tlo=True)
+        r.tekst('zabudowa TV — MDF ryflowany F4, połączona z witryną; LED W2 (halo)', P(D.TVY - D.YS, D.PZ1 + 90), 1.8, SC2, 'MC', 'X-OPISY', tlo=True)
         r.tekst('wnęka M1: P1S na granicie', P(D.M1[0] - D.YS + 20, 690 - 120), 1.6, SC2, 'L', 'X-OPISY', tlo=True)
-        r.lam([P(D.LY0 - D.YS + 30, D.PZ1 - 29), P(D.LY1 - D.YS - 30, D.PZ1 - 29)], 'O-LED', linetype='KRESKOWA', lineweight=35, color=30)
+        r.lam([P(D.PY0 - D.YS + 29, D.PZ0 + 30), P(D.PY0 - D.YS + 29, D.PZ1 - 29), P(D.PY1 - D.YS - 30, D.PZ1 - 29)], 'O-LED', linetype='KRESKOWA', lineweight=35, color=30)
+    if k == 'D':
+        r.tekst('galeria 3 × 50 × 70 — oś kanapy, dół 200 nad oparciem', P(D.XE - (D.SX0 + D.SX1) / 2, D.GAL_Z0 + D.GAL_H + 90), 1.8, SC2, 'MC', 'X-OPISY', tlo=True)
     if k == 'C':
         r.wielokat(box(*P(D.YN - D.SY1R, 0), *P(D.YN - D.SY0, 450)), 'K-STREFA', linetype='KRESKOWA', lineweight=13)
         r.tekst('kanapa rozłożona / łóżko (wariant S)', P((2 * D.YN - D.SY1R - D.SY0) / 2, 520), 1.8, SC2, 'MC', 'K-STREFA', tlo=True)
@@ -725,7 +747,7 @@ def widok(r, k):
     vis = {}
     for _, _, e, (u0, u1, z0, z1) in elementy_widoku(k):
         n = NR.get(e['id'])
-        if not n or n in vis or n == 14 or (u1 - u0) < 150:
+        if not n or n in vis or n == 12 or (u1 - u0) < 150:
             continue
         vis[n] = P((u0 + u1) / 2, (z0 + z1) / 2 if z1 - z0 < 450 else z1 - 260)
     for n, q in vis.items():
@@ -758,11 +780,13 @@ def _sym_elew(r, q, p, dol=False):
     t, k = p['typ'], p['id']
     if t == 'G':
         w = 220 if '4 ×' in p['opis'] else 152 if ('2 ×' in p['opis'] or 'USB' in p['opis']) else 81
-        g = box(x - w / 2, y - 40, x + w / 2, y + 40)
+        pion = 'pionow' in p['opis']
+        g = box(x - 40, y - w / 2, x + 40, y + w / 2) if pion else box(x - w / 2, y - 40, x + w / 2, y + 40)
         r.wypelnij(g, (255, 255, 255))
         r.wielokat(g, 'E-GNIAZDO', lineweight=25)
         for i in range(max(1, int(w // 75))):
-            r.m.add_circle((x - w / 2 + 40 + i * 72, y), 22, dxfattribs={'layer': 'E-GNIAZDO', 'lineweight': 13})
+            c_ = (x, y - w / 2 + 40 + i * 72) if pion else (x - w / 2 + 40 + i * 72, y)
+            r.m.add_circle(c_, 22, dxfattribs={'layer': 'E-GNIAZDO', 'lineweight': 13})
     elif t == 'Kl':
         g = box(x - 40, y - 40, x + 40, y + 40)
         r.wypelnij(g, (255, 255, 255))
@@ -783,6 +807,9 @@ def _sym_elew(r, q, p, dol=False):
     else:
         r.wielokat(Polygon([(x, y + 45), (x + 45, y), (x, y - 45), (x - 45, y)]), 'O-LED', lineweight=25)
     lab = k + ('*' if p['nowy'] else '')
+    if k in ('LAN01',):                                            # obok GN7 (ramka pionowa) — opis z lewej
+        r.tekst(lab, (x - 60, y + 60), 1.8, SC2, 'BR', 'X-OPISY', kolor=1 if p['nowy'] else None, tlo=True, rejestruj=False)
+        return
     r.tekst(lab, (x + 70, y - 60) if dol else (x + 70, y + 60), 1.8, SC2, 'TL' if dol else 'BL', 'X-OPISY', kolor=1 if p['nowy'] else None, tlo=True, rejestruj=False)
 
 
@@ -803,42 +830,46 @@ def _promienie(r, a, pts_):
 
 
 def detal_S1(r, o):
-    """Witryna — przekrój pionowy przez środek (1:10), x od lica ściany, z od ±0,00: cokół z LED, szuflada, dno, 2 półki z LED, drzwi."""
+    """Witryna — przekrój pionowy przez środek (1:10), x od lica ściany, z od ±0,00: cokół z LED, szuflady w linii komody, dno dąb w linii
+    blatu komody +0,70, 2 półki z LED, drzwi (geometria z gab_dane)."""
     s = 10
     P = lambda x, z: (o[0] + x, o[1] + z)
     B = lambda x0, z0, x1, z1: box(*P(x0, z0), *P(x1, z1))
+    zp, cr = D.POLKI, 450 - D.CR
+    zt = zp[2] + 120
     _pr(r, B(-160, -60, 620, 0), (240, 238, 234), 'A-SCIANA-PRZEKROJ', 35, 'PLYTA', sc=s)
-    _pr(r, B(-255, 0, -15, 1150), (236, 234, 230), 'A-SCIANA-PRZEKROJ', 50, 'MUR', sc=s)
-    _pr(r, B(-15, 0, 0, 1150), (244, 242, 238), 'A-SCIANA-WYKONCZ', 18, sc=s)
-    _pr(r, B(20, 6, 400, 100), KOL['cokol'], lw=25)
-    _pr(r, B(405, 85, 420, 100), KOL['led'], 'O-LED', 25)
-    _promienie(r, P(412, 85), [P(400, 0), P(450, 0), P(540, 0)])
+    _pr(r, B(-255, 0, -15, zt), (236, 234, 230), 'A-SCIANA-PRZEKROJ', 50, 'MUR', sc=s)
+    _pr(r, B(-15, 0, 0, zt), (244, 242, 238), 'A-SCIANA-WYKONCZ', 18, sc=s)
+    _pr(r, B(20, 6, cr, 100), KOL['cokol'], lw=25)
+    _pr(r, B(cr + 5, 85, cr + 20, 100), KOL['led'], 'O-LED', 25)
+    _promienie(r, P(cr + 12, 85), [P(cr, 0), P(cr + 50, 0), P(cr + 140, 0)])
     _pr(r, B(0, 100, 428, 118), KOL['kaszmir'])                                    # wieniec dolny
-    _pr(r, B(431, 102, 450, 318), KOL['kaszmir'], lw=35)                           # front szuflady
-    _pr(r, B(431, 322, 450, 538), KOL['kaszmir'], lw=35)
-    _pr(r, B(40, 130, 410, 300), (250, 250, 250), lw=13)                           # skrzynka szuflady
-    _pr(r, B(18, 540, 425, 558), KOL['kaszmir'])                                   # dno ekspozycji
-    _pr(r, B(0, 540, 18, 1150), KOL['antracyt'])                                   # plecy antracyt
-    for z in (810, 1080):
+    _pr(r, B(0, 118, 18, D.LH - 25), KOL['kaszmir'])                               # plecy części szufladowej
+    _pr(r, B(431, 102, 450, D.ZS - 1.5), KOL['kaszmir'], lw=35)                     # fronty szuflad — linia szuflad komody
+    _pr(r, B(431, D.ZS + 1.5, 450, D.LH - 29), KOL['kaszmir'], lw=35)
+    _pr(r, B(40, 130, 410, D.ZS - 40), (250, 250, 250), lw=13)                      # skrzynka szuflady
+    _pr(r, B(18, D.LH - 25, 450, D.LH), KOL['dab_blat'], lw=35)                     # dno ekspozycji dąb 25 = linia blatu
+    _pr(r, B(0, D.LH - 25, 18, zt), KOL['antracyt'])                               # plecy antracyt
+    for z in zp[1:3]:
         _pr(r, B(18, z, 420, z + 8), KOL['szklo'], lw=18)
         _pr(r, B(390, z - 10, 405, z), KOL['led4k'], 'O-LED', 25)
-        _promienie(r, P(397, z - 10), [P(150, z - 262), P(260, z - 262), P(380, z - 262)])
-    for zb, Hc in ((558, 140), (818, 130)):
-        _auto_przekroj(r, P, 85, zb + (0 if zb == 558 else 0), 85 + (320 if zb == 558 else 250), Hc)
-    _pr(r, B(428, 542, 448, 1150), KOL['szyba_rama'], lw=35)                       # drzwi: rama alu 20 + VSG
-    r.linia(P(438, 560), P(438, 1150), 'W-ZABUDOWA', lineweight=13)
-    for p_, q, t in (((438, 1000), (560, 1100), 'drzwi VSG 33.1 (filtr UV 99 %) w ramie alu 20 czarnej, uszczelka, zamek'),
-                     ((398, 1075), (560, 1040), 'profil LED W1 15 × 10 pod półką, skos 30°, 4000 K, CRI ≥ 95'),
-                     ((300, 1084), (560, 980), 'półka ESG 8 mm na wspornikach szklanych'),
-                     ((9, 950), (560, 920), 'plecy MDF lakier antracyt supermat'),
-                     ((200, 700), (560, 860), 'model LEGO 1:8 (dł. 560–600)'),
-                     ((200, 549), (560, 800), 'dno ekspozycji F4 18'),
-                     ((440, 430), (560, 640), 'szuflady F4 push-to-open — instrukcje, części'),
-                     ((412, 92), (560, 160), 'LED nocny w cokole (grupa LN01)'),
-                     ((200, 50), (560, 80), 'cokół 100 cofnięty 50, nóżki regulowane')):
+        _promienie(r, P(397, z - 10), [P(150, z - 235), P(260, z - 235), P(380, z - 235)])
+    for zb, Hc, w in ((zp[0], 140, 320), (zp[1] + 8, 130, 250)):
+        _auto_przekroj(r, P, 85, zb, 85 + w, Hc)
+    _pr(r, B(428, D.LH + 2, 448, zt), KOL['szyba_rama'], lw=35)                     # drzwi: rama alu 20 + VSG
+    r.linia(P(438, D.LH + 20), P(438, zt), 'W-ZABUDOWA', lineweight=13)
+    for p_, q, t in (((438, zp[2] - 80), (560, zt - 40), 'drzwi VSG 33.1 (filtr UV) w ramie alu 20, zamek'),
+                     ((398, zp[2] - 5), (560, zt - 100), 'profil LED W1 15 × 10 pod półką, skos 30°, 4000 K, CRI ≥ 95'),
+                     ((300, zp[2] + 4), (560, zt - 160), 'półka ESG 8 mm na wspornikach, co 243'),
+                     ((9, zp[1] + 100), (560, zt - 220), 'plecy MDF lakier antracyt supermat'),
+                     ((200, zp[0] + 70), (560, zt - 280), 'model LEGO 1:8 (dł. 560–600)'),
+                     ((200, D.LH - 12), (560, zt - 340), 'dno ekspozycji dąb F2 25 — w linii blatu komody +0,70'),
+                     ((440, D.ZS - 60), (560, zt - 460), 'szuflady F4 push-to-open — w linii szuflad komody'),
+                     ((cr + 12, 92), (560, 160), 'LED nocny w cokole (grupa LN01)'),
+                     ((200, 50), (560, 80), 'cokół 100 cofnięty 80, nóżki regulowane')):
         r.odnosnik(P(*p_), P(*q), t, s)
-    r.wymiary([o[1] + z for z in (0, 100, 540, 810, 1080)], o[0] - 300, s, 'y', odn=o[0] - 255, j='mm')
-    r.wymiary([o[0] + x for x in (0, 18, 420, 450)], o[1] + 1180, s, 'x', odn=o[1] + 1150, j='mm')
+    r.wymiary([o[1] + z for z in (0, 100, D.ZS, D.LH, zp[1], zp[2])], o[0] - 300, s, 'y', odn=o[0] - 255, j='mm')
+    r.wymiary([o[0] + x for x in (0, 18, 420, 450)], o[1] + zt + 30, s, 'x', odn=o[1] + zt, j='mm')
 
 
 def _auto_przekroj(r, P, x0, z0, x1, Hc):
@@ -857,15 +888,16 @@ def detal_S2(r, o):
     _pr(r, B(-160, -60, 620, 0), (240, 238, 234), 'A-SCIANA-PRZEKROJ', 35, 'PLYTA', sc=s)
     _pr(r, B(-255, 0, -15, 1250), (236, 234, 230), 'A-SCIANA-PRZEKROJ', 50, 'MUR', sc=s)
     _pr(r, B(-15, 0, 0, 1250), (244, 242, 238), 'A-SCIANA-WYKONCZ', 18, sc=s)
-    _pr(r, B(20, 4, 400, 100), KOL['cokol'], lw=25)                               # cokół pełny (płyta 18 na obwodzie + żebra)
-    for x in (60, 360):
+    _pr(r, B(20, 4, 450 - D.CR, 100), KOL['cokol'], lw=25)                        # cokół pełny (płyta 18 na obwodzie + żebra)
+    for x in (60, 450 - D.CR - 60):
         r.wielokat(B(x, 0, x + 30, 100), 'W-ZABUDOWA', linetype='KRESKOWA', lineweight=13)
-    _pr(r, B(405, 85, 420, 100), KOL['led'], 'O-LED', 25)
+    _pr(r, B(450 - D.CR + 5, 85, 450 - D.CR + 20, 100), KOL['led'], 'O-LED', 25)
     _pr(r, B(0, 100, 450, 136), KOL['kaszmir'], lw=35)                            # dno 2 × 18 klejone
     r.linia(P(0, 118), P(450, 118), 'W-ZABUDOWA', lineweight=9)
     for x in (45, 425):
         r.wielokat(B(x - 15, 136, x + 15, 142), 'W-MEBLE', lineweight=13)          # podkładki tłumiące
     _pr(r, B(0, 136, 18, 675), KOL['kaszmir'], lw=25)                            # plecy 18
+    _pr(r, B(18, 136, 21, 672), KOL['antracyt'], lw=9)                           # wyłożenie wnęki antracyt
     _pr(r, B(30, 142, 450, 172), KOL['kamien'], lw=25, mat='PLYTA')              # granit 30
     _pr(r, B(61, 172, 450, 630), KOL['drukarka'], 'W-AGD', 35)
     r.wielokat(B(80, 200, 445, 610), 'W-AGD', lineweight=13)
@@ -874,11 +906,10 @@ def detal_S2(r, o):
     r.lam([P(61, 420), P(8, 420)], 'S-WENTYLACJA', lineweight=18)
     r.lam([P(28, 400), P(8, 420), P(28, 440)], 'S-WENTYLACJA', lineweight=18)
     r.wielokat(B(-6, 310, 0, 390), 'E-GNIAZDO', linetype='KRESKOWA', lineweight=18)
-    _pr(r, B(0, 880, 50, 1250), (180, 172, 160), 'W-ZABUDOWA', 18)
-    _pr(r, B(50, 760, 69, 1250), KOL['akcent_gab_l'], lw=35)
-    _pr(r, B(40, 786, 50, 792), KOL['led'], 'O-LED', 25)
+    _pr(r, B(0, D.PZ0 + 120, 50, 1250), (180, 172, 160), 'W-ZABUDOWA', 18)
+    _pr(r, B(50, D.PZ0, 69, 1250), KOL['kaszmir'], lw=35)
     _pr(r, B(104, 884, 149, 1250), KOL['ekran'], 'W-AGD', 35)
-    for p_, q, t in (((126, 1100), (560, 1210), 'TV 65″ — dół ekranu +0,88; zabudowa MDF 19 na ramie 50, LED W2'),
+    for p_, q, t in (((126, 1100), (560, 1210), 'TV 65″ (dół ekranu +0,88), zabudowa F4 na ramie 50'),
                      ((300, 690), (560, 1080), 'blat dąb F2 25 — wieniec górny komód'),
                      ((250, 650), (560, 1010), 'luz 51 nad drukarką: wentylacja wnęki, otwarta od frontu'),
                      ((250, 420), (560, 940), 'Bambu Lab P1S 389 × 389 × 458, 12,95 kg'),
@@ -886,24 +917,23 @@ def detal_S2(r, o):
                      ((-3, 350), (560, 800), 'GN3D h 0,35 we wnęce obok drukarki (za płaszczyzną przekroju)'),
                      ((240, 157), (560, 590), 'płyta granitowa 30 na 4 podkładkach tłumiących'),
                      ((240, 118), (560, 520), 'dno 36 (2 × 18 klejone) — leży na cokole na całej powierzchni'),
-                     ((200, 50), (560, 450), 'cokół pełny 100 cofnięty 50, żebra co 300, nóżki stalowe'),
-                     ((412, 92), (560, 380), 'LED nocny w cokole (grupa LN01)'),
-                     ((9, 640), (560, 300), 'plecy 18 kotwione do SW11 (2 kątowniki) — komody nie bujają się')):
+                     ((200, 50), (560, 450), 'cokół pełny 100 cofnięty 80, żebra co 300, nóżki stalowe'),
+                     ((450 - D.CR + 12, 92), (560, 380), 'LED nocny w cokole (grupa LN01)'),
+                     ((9, 640), (560, 300), 'plecy 18 kotwione do SW11 (2 kątowniki), wnęka wyłożona antracytem')):
         r.odnosnik(P(*p_), P(*q), t, s)
     r.tekst('DET08 — czujka dymu na stropie +2,80 nad wnęką', P(225, 1290), 1.8, s, 'MC', 'T-SSWIN', tlo=True)
-    r.wymiary([o[1] + z for z in (0, 100, 136, 172, 630, 700, 760, 884)], o[0] - 300, s, 'y', odn=o[0] - 255, j='mm')
+    r.wymiary([o[1] + z for z in (0, 100, 136, 172, 630, 700, 884)], o[0] - 300, s, 'y', odn=o[0] - 255, j='mm')
     r.wymiary([o[0] + x for x in (0, 30, 61, 450)], o[1] - 110, s, 'x', odn=o[1] - 60, j='mm', strona=-1)
 
 
 def detal_S3(r, o):
-    """Stanowisko pracy — przekrój pionowy w osi monitora (1:20): biurko siedząco i stojąco, monitor, lampka, oko, panel, gniazda."""
+    """Stanowisko pracy — przekrój pionowy w osi monitora (1:20): biurko siedząco i stojąco, monitor, lampka, oko, zasięg stóp."""
     s = 20
     P = lambda x, z: (o[0] + x, o[1] + z)          # x — odległość od lica ściany płn. w głąb pokoju
     B = lambda x0, z0, x1, z1: box(*P(x0, z0), *P(x1, z1))
     _pr(r, B(-300, -80, 1700, 0), (240, 238, 234), 'A-SCIANA-PRZEKROJ', 35, 'PLYTA', sc=s)
     _pr(r, B(-255, 0, -15, 2200), (236, 234, 230), 'A-SCIANA-PRZEKROJ', 50, 'MUR', sc=s)
     _pr(r, B(-15, 0, 0, 2200), (244, 242, 238), 'A-SCIANA-WYKONCZ', 18, sc=s)
-    _pr(r, B(0, 800, 24, 2000), KOL['filc_gab'], lw=25)
     by0, by1 = D.YN - D.BY1, D.YN - D.BY0
     _pr(r, B(by0, D.BH - 25, by1, D.BH), KOL['dab_blat'], lw=35)
     r.wielokat(B(by0, D.BH_STOJ - 25, by1, D.BH_STOJ), 'K-STREFA', linetype='KRESKOWA', lineweight=18)
@@ -928,16 +958,19 @@ def detal_S3(r, o):
     r.lam([P(fx, 450), P(fx, 120), P(fx - 330, 60), P(fx + 330, 60)], 'W-MEBLE', lineweight=18)
     for xs in (-330, 330):
         r.wielokat(okrag(P(fx + xs, 30), 30, 12), 'W-MEBLE', lineweight=13)
-    r.wielokat(B(-6, 260, 0, 340), 'E-GNIAZDO', lineweight=25)
+    r.wielokat(B(-6, 260, 0, 340), 'E-GNIAZDO', linetype='KRESKOWA', lineweight=18)
     r.lam([P(by1 - 300, D.BH - 145), P(by1 - 300, 300), P(0, 300)], 'W-AGD', linetype='KRESKOWA', lineweight=13)
-    for p_, q, t in (((12, 1800), (1750, 2050), 'panel akustyczny filc PET 24 (7B8978) — tablica na notatki'),
+    r.lam([P(fx - 150, 500), P(620, 400), P(170, 95), P(5, 70)], 'K-STREFA', linetype='KRESKOWA', lineweight=25)   # noga wyprostowana
+    r.wielokat(okrag(P(620, 400), 30, 12), 'K-STREFA', lineweight=13)
+    for p_, q, t in (((3, 120), (1750, 2050), 'ściana w strefie stóp: farba klasy 1 odporności na szorowanie (PN-EN 13300) — ślady zmywalne'),
                      (((ey0 + ey1) / 2, 1100), (1750, 1900), 'monitor 49″ 32:9 na ramieniu VESA, lico 270 od krawędzi tylnej'),
                      ((ey1, 1230), (1750, 1780), 'lampka monitorowa: światło na blat + podświetlenie ściany'),
                      ((oy, D.OKO_Z), (1750, 1660), 'oko siedzącego +1,24: 840 do ekranu, górna krawędź −25'),
                      ((oy - 80, 1640), (1750, 1540), 'oko stojącego ≈ +1,64 przy blacie +1,15'),
                      ((by1 - 200, D.BH), (1750, 1100), 'blat dąb 25: +0,75 siedząco / +1,15 stojąco (pamięć)'),
                      ((by0 + 120, D.BH - 90), (1750, 980), 'kosz kablowy: listwa, stacja dokująca'),
-                     ((-3, 300), (1750, 300), 'GN7 4 × 2P+Z i LAN01 2 × RJ45 h 0,30 — kable w prowadnicy (zapas na ruch blatu)')):
+                     ((300, 230), (1750, 760), 'zasięg stóp przy nogach wyprostowanych (oś fotela ± 450)'),
+                     ((10, 300), (1750, 300), 'GN7 i LAN01 h 0,30 przy prowadnicy kabli (x 17,19 / 17,35 — za płaszczyzną przekroju, poza strefą stóp)')):
         r.odnosnik(P(*p_), P(*q), t, s)
     r.wymiary([o[1] + z for z in (0, 300, D.BH, 830, D.OKO_Z, 2000)], o[0] - 330, s, 'y', odn=o[0] - 255, j='mm')
     r.wymiary([o[0] + x for x in (0, by0, ey1, by1, oy)], o[1] - 160, s, 'x', odn=o[1], j='mm', strona=-1)
@@ -945,7 +978,7 @@ def detal_S3(r, o):
 
 def detale(r):
     for f, t, (px, py, w, h), c, sk in (
-            (detal_S1, 'S1 — witryna: półki z LED, drzwi VSG, cokół z LED nocnym', (446, 296, 175, 150), (420, 560), 10),
+            (detal_S1, 'S1 — witryna: dno w linii blatu komody, półki z LED, drzwi VSG, cokół z LED nocnym', (446, 296, 175, 150), (420, 640), 10),
             (detal_S2, 'S2 — wnęka drukarki 3D w komodach (M1) i TV nad nimi', (628, 296, 196, 196), (420, 640), 10),
             (detal_S3, 'S3 — stanowisko pracy w osi monitora (siedząco / stojąco)', (446, 90, 270, 156), (1700, 1000), 20)):
         o = (DET0[0] + {detal_S1: 0, detal_S2: 4000, detal_S3: 10000}[f], DET0[1])
@@ -963,34 +996,35 @@ def arkusz_rozwiniecia():
         widok(r, k)
     detale(r)
     mat = [
-        ['F4 kaszmir supermat (MDF lakier, anti-finger)', 'witryna (korpus), komody, szafka nocna (wariant S)'],
-        ['F2 dąb (fornir, olej twardy)', 'blat biurka 25, blat komód 25 — akcent drewna'],
-        ['Filc PET 24 mm / MDF lakier — akcent 7B8978', 'panele akustyczne (filc), zabudowa za TV (MDF supermat)'],
+        ['F4 kaszmir supermat (MDF lakier, anti-finger)', 'witryna (korpus), komoda, zabudowa za TV (MDF ryflowany), szafka nocna (wariant S)'],
+        ['F2 dąb (fornir, olej twardy)', 'blat biurka 25, blat komody i dno witryny 25 (jedna linia +0,70) — akcent drewna'],
+        ['Zdjęcia: rama alu czarna 20, passe-partout, akryl AR', 'galeria nad kanapą (tryptyk 3 × 50 × 70)'],
+        ['Akcent 7B8978 (szałwia)', 'poduszki kanapy — jedyny akcent koloru'],
         ['Trawertyn Ś9, stal czarna', 'stoliczek przy kanapie'],
-        ['Antracyt supermat 282A2E', 'plecy witryny (tło modeli)'],
+        ['Antracyt supermat 282A2E', 'plecy witryny (tło modeli), wyłożenie wnęki drukarki'],
         ['Szkło: VSG 33.1 (filtr UV), ESG 8', 'drzwi i półki witryny'],
         ['Aluminium czarne mat, RAL 9005', 'rama drzwi witryny, stelaż biurka, cokoły'],
-        ['Tynk NCS S 1502-Y50R, sufit biały', 'ściany, strop bez sufitu podwieszanego'],
+        ['Tynk NCS S 1502-Y50R, farba klasy 1 (PN-EN 13300), sufit biały', 'ściany (zmywalne — strefa stóp za biurkiem), strop bez sufitu podwieszanego'],
         ['P3 panel dąb AC5 10 mm', 'posadzka, mata pod podłogówkę; kółka fotela miękkie'],
-        ['Tkaniny', 'kanapa bouclé jasne, zasłona len, dywan wełna greige'],
+        ['Tkaniny', 'kanapa bouclé jasne, dywan wełna greige; okna bez zasłon (żaluzje fasadowe)'],
     ]
     y = r.tabela(446, 584 - 14, [('Materiał (kierunek K1 Japandi)', 82), ('Gdzie', 100)], mat, h=2.0, pad=0.6, tytul='MATERIAŁY I WYKOŃCZENIA')
     sw = [
         ['G1', 'oprawa centralna Ø 600, ściemniana (DIM2)', 'praca 100 %, wieczór 30 %, noc 10 %'],
         ['LMP', 'lampka monitorowa (USB-C z monitora)', 'praca — sterowana z monitora'],
-        ['G3', 'LED w maskownicy karnisza O4, 2700 K', 'wieczór 40 %'],
         ['W1', 'LED witryny 4000 K CRI ≥ 95 (PWM2.CH3)', 'wieczór 40 %, wideorozmowa 30 %'],
-        ['W2', 'LED halo zabudowy TV, 2700 K (wł./wył.)', 'TV, wieczór'],
+        ['W2', 'LED halo zabudowy TV (krawędź górna i płd.), 2700 K, wł./wył.', 'TV, wieczór'],
         ['LN01', 'oprawa nocna przy drzwiach + LED w cokołach (CZ11)', 'noc — 2 min po ruchu'],
         ['GN8a', 'lampka nocna (gniazdo sterowane)', 'KL4.k2, Dobranoc — wył.'],
     ]
     r.tabela(634, 584 - 14, [('Grupa', 16), ('Oświetlenie (koncepcja; obwody i reguła D2)', 98), ('Sceny', 76)], sw, h=2.0, pad=0.6, tytul='OŚWIETLENIE I SCENY')
     uw = ('UWAGI WYKONAWCZE. 1. Witryna i komody: pomiar z natury po tynkach; kotwienie do SW11 (witryna 2,2 m, komody — sztywność pod drukarką). '
-          '2. Kable TV, LED i zasilania w przestrzeni 50 za zabudową TV i za komodami — bez bruzd w murze nośnym SW11. '
+          '2. Kable TV, LED i zasilania w przestrzeni 50 za zabudową TV → przepust 80 × 40 w blacie → M3 — bez bruzd w murze nośnym SW11. '
           '3. Drukarka we wnęce M1: dno 36 na cokole pełnym, granit 30, tłumiki; obwód GN3D B10 + RCD 30 mA przez IO1.DO10, odcięcie z SATEL (L0); AMS w szufladzie M2 (rury PTFE ≤ 1 m — wg instrukcji Bambu Lab, do potw.). '
           '4. Podłogówka CO02.03/04 — strefa x ≥ 14,55 już omija komodę i witrynę (bez zmian). '
           '5. Okna Woodec: O4 zawiasy zach., O3 zawiasy płd. (D6) — potwierdzić przed zamówieniem. '
-          '6. Modele LEGO wg kart producenta; Bugatti z lusterkami 320 szer. — głębokość wewnętrzna witryny 377.')
+          '6. Modele LEGO wg kart producenta; Bugatti z lusterkami 320 szer. — głębokość wewnętrzna witryny 377. '
+          '7. Ściana za biurkiem: farba klasy 1 odporności na szorowanie na mokro (PN-EN 13300); GN7 / LAN01 przy prowadnicy kabli, poza strefą stóp.')
     r.pakapit(uw, 446, y - 6, 182, 2.0)
     return r
 
@@ -1010,7 +1044,7 @@ def arkusz_sh():
     W = r.wymiary
     P_ = punkty()
     W([D.XW] + [p['x'] for p in P_ if abs(p['y'] - D.YN) < 5 and p['h'] < 2750] + [D.XE], -3050, sc, 'x', j='mm')
-    W([D.XW] + [p['x'] for p in P_ if abs(p['y'] - D.YS) < 5 and p['h'] < 2750] + [D.XE], -8150, sc, 'x', j='mm', strona=-1)
+    W([D.XW] + [p['x'] for p in P_ if abs(p['y'] - D.YS) < 5 and p['h'] < 2750] + [D.XE], -8300, sc, 'x', j='mm', strona=-1)
     W([D.YS] + [p['y'] for p in P_ if abs(p['x'] - D.XW) < 5 and p['h'] < 2750] + [D.YN], 13050, sc, 'y', j='mm')
     W([D.YS] + [p['y'] for p in P_ if abs(p['x'] - D.XE) < 5 and p['h'] < 2750 and not p['id'].startswith('KT')] + [D.YN], 18450, sc, 'y', j='mm')
     W([D.XW, D.NAWIEW[0], D.DET[0], D.XC, D.CZ[0], D.XE], -2700, sc, 'x', j='mm')
@@ -1026,7 +1060,7 @@ def arkusz_sh():
         ['RPral/IO1 DO', '8 (G1a/b DO06, LN01 DO07, G4 DO08…)', 'DO08 zwolnione (G4); DO09 GN8a, DO10 GN3D, DO11 W2 (halo TV)', '10 / 32', '69 %'],
         ['RPral/IO1 DI', '10 (DI08 PNO01)', 'DI08 → CZ11 (strop); DI11 KL4.k2, DI12 KL5.k1', '12 / 32', '62 %'],
         ['RPral/IO3 DI', '9', 'DI03/04 KL5.k2/k3', '11 / 32', '66 %'],
-        ['RPral/PWM2 CH', '5 / 8 (SM4, G3a/b, SM7 — elektryka_sh.yaml)', 'G3a+G3b → G3 (CH2), W1 witryna (CH3) — bez zmiany liczby', '5 / 8', '37,5 %'],
+        ['RPral/PWM2 CH', '5 / 8 (SM4, G3a/b, SM7 — elektryka_sh.yaml)', 'G3a, G3b usunięte (okna bez karniszy); W1 witryna (CH3)', '4 / 8', '50 %'],
         ['RPral/PWM2 IN', 'IN6 KL3.k4, IN7 KL4.k2', 'IN7 → KL5.k4', 'bez zmian', '—'],
         ['RPral/DIM2 (nowy)', '—', 'Shelly Pro Dimmer 2PM: O1 G1, O2 rezerwa (D2)', '1 / 2', '50 %'],
         ['SATEL', 'Z03, Z04 (kontaktrony)', '+ strefa DET08 (Z48 — do potw.) + wyjście odcięcia GN3D', '—', 'wg centrali'],
@@ -1034,7 +1068,7 @@ def arkusz_sh():
     ]
     y = r.tabela(358, y - 5, [('Moduł', 32), ('Baza', 70), ('Zmiana (gabinet)', 112), ('Po zmianie', 22), ('Rezerwa', 18)], bil, h=2.0, pad=0.5,
                  tytul='BILANS MODUŁÓW (zasada: rezerwa ≥ 30 %)')
-    y = r.tabela(358, y - 5, [('Scena', 28), ('Wyzwalacz', 52), ('G1', 16), ('G3', 12), ('W1', 16), ('W2 TV', 16), ('Lampka GN8a', 18), ('LN01 + cokoły', 22), ('Żaluzje N1/N2', 34), ('GN3D drukarka', 26), ('Wentylacja', 31)],
+    y = r.tabela(358, y - 5, [('Scena', 28), ('Wyzwalacz', 52), ('G1', 16), ('W1', 16), ('W2 TV', 16), ('Lampka GN8a', 18), ('LN01 + cokoły', 22), ('Żaluzje fasadowe N1/N2', 46), ('GN3D drukarka', 26), ('Wentylacja', 31)],
                  [list(x) for x in D.SCENY], h=2.0, pad=0.5, tytul='SCENY 1.04 (L2 Home Assistant; KL3/KL4/KL5 działają też bez HA — L1)')
     r.pakapit('Uwaga: przydział kanałów RPral/PWM2 w punkty_parter_baza.json (G3a/G3b na CH5, SM7 na CH6-7) jest niezgodny z elektryka_sh.yaml '
               '(G3a/b CH2-3, SM7 CH4-5) — znane z koncepcji 1.07; tabela przyjmuje elektryka_sh.yaml. Ujednolicić w Bramce 3 dla 1.04 i 1.07 razem.', 358, y - 5, 330, 2.0)
