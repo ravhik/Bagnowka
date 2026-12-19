@@ -15,9 +15,6 @@ Decyzje projektowe (do akceptacji inwestora):
     drzwi kasetowe chowane w zabudowie; SW14 (łazienka) i odcinek SW15 przy łazience zostają murowane.
 """
 
-import os
-
-NAROZNIK = os.environ.get("SYP_NAROZNIK", "konsola")   # narożnik przy szafie (rev. 3, 2026-12-19): konsola | slupek | roslina (warianty do porównania)
 H = 2800                    # światło pomieszczeń parteru (strop monolityczny, bez sufitu podwieszanego)
 XW = 13655                  # lico ściany zach. SW18 (rdzeń 13460…13640 + 15)
 XE = 17625                  # lico ściany wsch. SZ17 (rdzeń 17640…17880 − 15)
@@ -27,8 +24,8 @@ YS = -17305                 # lico ściany płd. SZ7/SZ18 (rdzeń −17320 + 15)
 YR = -13494                 # płn. lico części sypialnej (dawne lico SW16 od sypialni, rdzeń −13479 − 15)
 YG_N = -11134               # lico SW14 od garderoby (rdzeń −11119 − 15)
 OS = -15400                 # oś łóżka i TV = środek ściany wschodniej (−13494 … −17305)
-K0 = OS - 1300              # konsola TV — koniec płd. (przy roślinie)
-K1 = (YR - 18) if NAROZNIK == "konsola" else OS + 1300   # koniec płn.: do boku szafy (rekomendacja) albo 2600 symetrycznie
+K0 = YS + 170               # konsola TV (rev. 4, 2026-12-19 — decyzja inwestora): od zasłon (pakiet do YS + 140, luz 30) …
+K1 = YR - 18                # … do boku szafy SZ-P
 
 # --- ściany i otwory potrzebne do rysunku i sceny (z budynek.yaml; tu tylko odczyt)
 OKNO_O4 = (14260, 16160, 0, 2300)          # HS sypialni w ścianie płd. (x0, x1, z0, z1)
@@ -70,43 +67,33 @@ def elementy():
     a(_box("SZP-bok", "bok", "kaszmir", XW, YR - 18, 0, XW + 600, YR, H, "bok szafy od sypialni — F4 kaszmir (rev. 2: mniej dębu na ścianie TV)", rzut=True))
     a(_box("SM10", "led", "led4k", XW + 560, y0 + 30, 2740, XW + 570, y1 - 30, 2746, "SM10 — LED wnętrza szafy 3000 K, CRI ≥ 90, kontaktrony skrzydeł", rzut=False, warstwa="O-LED"))
 
-    # ============================================================ 2. ŚCIANA TV (rev. 3, 2026-12-19) — zabudowa z płyt za TV z halo LED,
-    #   konsola stojąca z cofniętym cokołem; narożnik przy szafie: konsola przedłużona do boku szafy (witryna odrzucona przez inwestora)
+    # ============================================================ 2. ŚCIANA TV (rev. 4, 2026-12-19 — decyzje inwestora): konsola od zasłon do szafy,
+    #   roślina na konsoli, zabudowa za TV połączona bokiem z szafą; halo LED na pozostałych trzech krawędziach zabudowy
     KD, KH, CH, CR = 350, 480, 100, 80             # głębokość od tynku, wysokość blatu, wysokość cokołu, cofnięcie cokołu
     dl = K1 - K0
-    a(_box("KTV-top", "blat", "kaszmir", XW, K0, KH - 19, XW + KD, K1, KH, f"Konsola stojąca {dl:.0f} × 350 × 480 z cofniętym cokołem (efekt lewitacji): korpus i fronty F4 kaszmir"))
+    a(_box("KTV-top", "blat", "kaszmir", XW, K0, KH - 19, XW + KD, K1, KH, f"Konsola stojąca {dl:.0f} × 350 × 480 od zasłon do szafy, cofnięty cokół (efekt lewitacji): korpus i fronty F4 kaszmir"))
     a(_box("KTV", "konsola", "kaszmir", XW + 40, K0, CH, XW + KD - 19, K1, KH - 19, "korpus konsoli (za nim 40 mm na kable)", rzut=False))
     a(_box("KTV-cok", "cokol", "cokol", XW + 40, K0 + 40, 0, XW + KD - CR, K1 - 40, CH, "cokół cofnięty 80, czarny mat, nóżki regulowane", rzut=False))
-    kr = [K0 + 650 * i for i in range(5)] + ([K1] if K1 > K0 + 2601 else [])          # złącze frontów w osi TV (K0 + 1300 = OS)
+    kr = [K0 + (OS - K0) * i / 3 for i in range(3)] + [OS + (K1 - OS) * i / 3 for i in range(4)]   # 3 + 3 fronty, złącze w osi TV i łóżka
     for i, (ya, yb) in enumerate(zip(kr[:-1], kr[1:])):
         a(_box(f"KTV-F{i + 1}", "front", "kaszmir", XW + KD - 19, ya + 1.5, CH + 2, XW + KD, yb - 1.5, KH - 21, f"front F4 {yb - ya - 3:.0f} × 357, push-to-open", rzut=False))
     a(_box("SM5c", "led", "led", XW + KD - CR + 5, K0 + 60, CH - 8, XW + KD - CR + 20, K1 - 60, CH, "SM5c — LED nocny we wnęce cokołu konsoli (linia z cokołem szafy, PIR08)", rzut=False, warstwa="O-LED"))
-    # zabudowa za TV: rama ukryta 50 + płyta MDF 19 lakier supermat; wycięcie 900 × 450 na uchwyt i puszki (zakryte przez TV)
-    P0, P1, PZ0, PZ1 = OS - 1200, OS + 1200, 600, 2300
-    a(_box("PTV-ram", "rama", "cokol", XW, P0 + 120, PZ0 + 120, XW + 50, P1 - 120, PZ1 - 120, "rama ukryta z listew 50 × 40 (kotwy do SW18)", rzut=False))
+    # zabudowa za TV: od krawędzi płd. (halo) do boku szafy; rama ukryta 50 + płyta MDF 19 lakier supermat; wycięcie 900 × 450 na uchwyt
+    P0, P1, PZ0, PZ1 = OS - 1200, YR - 18, 600, 2300
+    a(_box("PTV-ram", "rama", "cokol", XW, P0 + 120, PZ0 + 120, XW + 50, P1 - 10, PZ1 - 120, "rama ukryta z listew 50 × 40 (kotwy do SW18)", rzut=False))
     a(_box("PTV", "panel", "akcent_syp", XW + 50, P0, PZ0, XW + 69, P1, PZ1,
-           "Zabudowa za TV 2400 × 1700, płyta MDF 19 lakier supermat (akcent sypialni 98A196) odsunięta 50 od ściany; wycięcie 900 × 450 na uchwyt TV i puszki"))
+           f"Zabudowa za TV {P1 - P0:.0f} × 1700 połączona bokiem z szafą SZ-P, płyta MDF 19 lakier supermat 98A196 na ramie 50; styk płyt za TV (y {(OS + 600) / 1000:.2f}); wycięcie 900 × 450 na uchwyt i puszki".replace(".", ",", 1)))
     for k, (ya, yb, za, zb) in (("G", (P0 + 30, P1 - 30, PZ1 - 32, PZ1 - 26)), ("D", (P0 + 30, P1 - 30, PZ0 + 26, PZ0 + 32)),
-                                 ("L", (P0 + 26, P0 + 32, PZ0 + 30, PZ1 - 30)), ("P", (P1 - 32, P1 - 26, PZ0 + 30, PZ1 - 30))):
-        a(_box(f"SM7-{k}", "led", "led", XW + 40, ya, za, XW + 50, yb, zb, "SM7 — LED na obwodzie tylnej strony zabudowy TV (halo na ścianie), 2700 K, ściemniany", rzut=False, warstwa="O-LED"))
+                                 ("L", (P0 + 26, P0 + 32, PZ0 + 30, PZ1 - 30))):
+        a(_box(f"SM7-{k}", "led", "led", XW + 40, ya, za, XW + 50, yb, zb, "SM7 — LED na tylnym obwodzie zabudowy TV (halo na ścianie, 3 krawędzie), 2700 K, ściemniany", rzut=False, warstwa="O-LED"))
     a(_box("TV", "tv", "szklo_cz", XW + 104, OS - 837, 768, XW + 154, OS + 837, 1732,
            "TV Sony BRAVIA 75″ (ok. 1674 × 964 × 50 — do potwierdzenia), uchwyt płaski VESA w wycięciu zabudowy (niewidoczny), szczelina 35 mm na Ambilight DIY, oś h +1250", warstwa="W-AGD"))
-    R0, R1 = OS + 1300, YR - 18                    # pas narożnika przy szafie (588)
-    if NAROZNIK == "konsola":                      # dekoracja na końcu konsoli przy szafie
-        a(_box("DEK-waz", "dekor", "donica", XW + 90, R1 - 260, KH, XW + 210, R1 - 140, KH + 300, "wazon ceramiczny", rzut=False))
-        for j, (h_, kol_) in enumerate(((40, "tk2"), (32, "tk3"), (36, "tk1"))):
-            z0 = KH + sum(x for x, _ in ((40, 0), (32, 0), (36, 0))[:j])
-            a(_box(f"DEK-k{j}", "ksiazka", kol_, XW + 60, R1 - 560 + j * 6, z0, XW + 280, R1 - 330 - j * 8, z0 + h_, "książki", rzut=False))
-    elif NAROZNIK == "slupek":                     # wariant B: zamknięty słupek F4 (dół w linii konsoli + drzwi górne)
-        a(_box("REG", "obrys", "kaszmir", XW, R0, 0, XW + KD, R1, H - 20, "Słupek zamknięty przy szafie 588 × 350 × 2780, fronty F4 push-to-open"))
-        a(_box("REG-cok", "cokol", "cokol", XW + 40, R0 + 40, 0, XW + KD - CR, R1 - 40, CH, "cokół cofnięty", rzut=False))
-        a(_box("REG-k", "korpus", "kaszmir", XW, R0, CH, XW + KD - 19, R1, H - 20, "korpus słupka", rzut=False))
-        a(_box("REG-F1", "front", "kaszmir", XW + KD - 19, R0 + 1.5, CH + 2, XW + KD, R1 - 1.5, KH - 2, "front dolny F4", rzut=False))
-        a(_box("REG-F2", "front", "kaszmir", XW + KD - 19, R0 + 1.5, KH + 2, XW + KD, R1 - 1.5, H - 22, "front górny F4", rzut=False))
-        a(_box("SM5b", "led", "led", XW + KD - CR + 5, R0 + 60, CH - 8, XW + KD - CR + 20, R1 - 60, CH, "SM5b — LED nocny we wnęce cokołu słupka", rzut=False, warstwa="O-LED"))
-    elif NAROZNIK == "roslina":                    # wariant C: druga roślina — symetria z narożnikiem przy oknie
-        a(_box("DON2", "roslina", "donica", XW + 90, R1 - 450, 0, XW + 510, R1 - 30, 480, "Druga roślina w narożniku przy szafie (daleko od okna — gatunek cieniolubny)", warstwa="W-MEBLE"))
-    a(_box("DON", "roslina", "donica", XW + 90, -17130, 0, XW + 510, -16710, 480, "Kwiat w donicy Ø420 w narożniku przy oknie (wytyczna inwestora)", warstwa="W-MEBLE"))
+    # roślina na konsoli przy oknie (najlepsze światło), poza pakietem zasłony; dekoracja na końcu przy szafie
+    a(_box("DON-K", "roslina_k", "donica", XW + 60, K0 + 130, KH, XW + 320, K0 + 390, KH + 800, "Roślina doniczkowa na konsoli przy oknie: doniczka ceramiczna Ø ok. 260, wys. z rośliną ok. 0,8 m", warstwa="W-MEBLE"))
+    a(_box("DEK-waz", "dekor", "donica", XW + 90, K1 - 260, KH, XW + 210, K1 - 140, KH + 300, "wazon ceramiczny", rzut=False))
+    for j, (h_, kol_) in enumerate(((40, "tk2"), (32, "tk3"), (36, "tk1"))):
+        z0 = KH + (0, 40, 72)[j]
+        a(_box(f"DEK-k{j}", "ksiazka", kol_, XW + 60, K1 - 560 + j * 6, z0, XW + 280, K1 - 330 - j * 8, z0 + h_, "książki", rzut=False))
 
     # ============================================================ 3. ŚCIANA ZA ŁÓŻKIEM — boazeria dąb h 1,30 + LED, owinięta na ścianę płn.
     a(_box("BZ-E", "boazeria", "dab", XE - 40, YS, 40, XE, YR - 40, 1300, "Boazeria za łóżkiem: fornir dąb F2, h 1300, gr. 40, pola = krawędzie łóżka i szafek"))
@@ -147,7 +134,7 @@ def elementy():
     # ============================================================ 5. OKNO PŁD. — maskownica karnisza od ściany do ściany z LED + zasłony zaciemniające
     a(_box("KAR", "maskownica", "sufit", XW, YS, 2650, XE, YS + 160, H, "Maskownica karnisza dwuszynowego od ściany do ściany (zasłony zaciemniające + szyna na firanę), h 150, gł. 160", rzut=False))
     a(_box("SM4", "led", "led", XW + 20, YS + 150, 2644, XE - 20, YS + 158, 2650, "SM4 — LED w maskownicy karnisza (ściemniany), światło po zasłonach", rzut=False, warstwa="O-LED"))
-    a(_box("ZAS-L", "zaslona", "zaslona", XW + 70, YS + 40, 20, 14240, YS + 140, 2640, "pakiet zasłony zach. (zaciemniająca, len)", warstwa="W-MEBLE"))
+    a(_box("ZAS-L", "zaslona", "zaslona", XW + 20, YS + 40, 20, 14240, YS + 140, 2640, "pakiet zasłony zach. (zaciemniająca, len)", warstwa="W-MEBLE"))
     a(_box("ZAS-P", "zaslona", "zaslona", 16180, YS + 40, 20, 16820, YS + 140, 2640, "pakiet zasłony wsch.", warstwa="W-MEBLE"))
 
     # ============================================================ 6. GARDEROBA 1.06 — ściany meblowe + zabudowa G01, G02
