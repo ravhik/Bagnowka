@@ -290,8 +290,7 @@ def calc_ergonomics():
     # S-STOLIK środek (11180, -15020), wym 650(x)x1150(y) -> x_max = 11505 -> do S-RTV (12995) = 1490 mm; do S-SOFA siedzisko (10430) = 425 mm; do szezlonga = 250 mm!
     # 1.04 Gabinet:
     # Biurko O01: y=-4620..-3820 (d=800); Fotel O02: y=-5340; Sofa O03 rozłożona (2000×1950): y=-7350..-5400 -> przejście między fotelem/biurkiem a rozłożoną sofą = 780 mm!
-    # 1.03 Pralnia:
-    # Szafy zach. x=11678..12278; przedścianka CO02 x=13525; zlew R04 x=12925..13525 -> przejście przed R01/R03/R02 przy zlewie = 647 mm (północ) i 1247 mm (przy CO02 i RPral)!
+    from pralnia_w3 import scenariusze_w3
     # 1.15 Garaż:
     # AUTO-A x=740..2800, AUTO-B x=3860..5900 -> między autami 1060 mm! Zach. od AUTO-A do ściany (135) = 605 mm (przy ZG2/W8); Wsch. od AUTO-B do REG-GAR (7100) = 1200 mm!
     scenariusze = [
@@ -299,9 +298,7 @@ def calc_ergonomics():
         ['SC-02', '1.12', 'Powrót dzieci ze szkoły — śluza i szafy E10–E12',   1760, 1200, 'OK', 'Otwarte pole 176×116 cm w układzie U, drzwi na magnes'],
         ['SC-03', '1.01/1.15', 'Przejście z garażu D-1.15a do kuchni',          950, 800,  'OK', 'Bezpośrednia trasa 1.15 → 1.01 → 1.10 → 1.11'],
         ['SC-04', '1.02', 'Komunikacja dzienna / nocna w holu 1.02',           1320, 1200, 'OK', 'Brak przeszkód meblowych, ciągły gres P1'],
-        ['SC-05', '1.03', 'Korzystanie z pralki/suszarki R01 i zlewu R04',      647, 600,  'OK', 'Czyste otwieranie drzwiczek pralki naprzeciw zlewu; 1247 mm przed R02 i CO02'],
-        ['SC-06', '1.03', 'Odbiór prania ze zrzutu WK-01 (oś PD09 y=-6760)',   1247, 900,  'OK', 'Kosz R02 w nowej osi P-105; pełny dostęp przed szafką CO02'],
-        ['SC-07', '1.03', 'Serwis rozdzielnicy RPral (SW10) i CO02 (SW11)',    1120, 900,  'OK', 'Otwieranie drzwi rewizyjnych 90° bez kolizji z R02'],
+        *scenariusze_w3(M),
         ['SC-08', '1.04', 'Praca przy biurku 160×80 (odsunięcie fotela O02)',  1180, 900,  'OK', 'Pełna strefa obrotu fotela ergonomicznego i dostęp do regału O06'],
         ['SC-09', '1.04', 'Wideokonferencja (tło O06+O07, brak olśnienia O4)',  980, 800,  'OK', 'Okna bokiem do monitora, dolna część O06 zamknięta, panel akustyczny O07'],
         ['SC-10', '1.04', 'Nocowanie gości — rozłożona sofa O03 (200×195)',     780, 600,  'OK', 'Swobodne dojście do biurka i okna O3-E przy w pełni rozłożonej sofie'],

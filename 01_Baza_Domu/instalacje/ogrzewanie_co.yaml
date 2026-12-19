@@ -123,18 +123,18 @@ ogrzewanie:
     pom: '1.03'
     typ: podlogowe
     rozstaw: 150
-    pow_m2: 3.45
-    dl_m: 28.5
-    q_w: 155
+    pow_m2: 3.65
+    dl_m: 29.8
+    q_w: 162
     chlodz: false
     ts: TS03
     listwa: LS02.Z6
     strefa_rect:
-    - 12415
+    - 12420
     - -7920
-    - 13420
+    - 13520
     - -5020
-    uwagi: Pralnia W1 — cała otwarta posadzka przejścia 120,5 cm aż do okna O3 (0 rur pod R01–R04 i RPral; CO02 w przedściance SW11)
+    uwagi: Pralnia W2 — cała otwarta posadzka (bez przedścianki E; CO02 na dole szafy technicznej R-TECH na SW09 pod RPral)
   CO02.03:
     rozdz: CO02
     pom: '1.04'

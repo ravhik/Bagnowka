@@ -128,21 +128,25 @@ produkty:
   AGD-PRALKA:
     kat: AGD
     prod: Bosch
-    model: WGB244A0PL Serie 8 (9 kg, 1400 obr., i-DOS)
-    wym: 598×590×848
+    model: WGB2440EPL Serie 8 (9 kg, 1400 obr.)
+    wym: 598×590×845
+    zawias: L
+    glebokosc_otwarte: 1090
     mat: biel / czarny panel
     cena_pln: 3600
-    status: proponowany
-    zrodlo: karta Bosch WGB244A0PL (pralnia 1.03)
+    status: W3 referencyjny, budżet z W2 do weryfikacji
+    zrodlo: https://media3.bosch-home.com/Documents/specsheet/pl-PL/WGB2440EPL.pdf
   AGD-SUSZARKA:
     kat: AGD
     prod: Bosch
-    model: WQB245B0PL Serie 8 (9 kg, pompa ciepła) + łącznik WTZ27500
+    model: WQB245ASPL Serie 8 (9 kg, pompa ciepła)
     wym: 598×613×842
+    zawias: P
+    glebokosc_otwarte: 1105
     mat: biel / czarny panel
     cena_pln: 3900
-    status: proponowany
-    zrodlo: karta Bosch WQB245B0PL (słupek z pralką)
+    status: W3 referencyjny, budżet z W2 do weryfikacji
+    zrodlo: https://media3.bosch-home.com/Documents/specsheet/pl-PL/WQB245ASPL.pdf
   AGD-LODOWKA:
     kat: AGD
     prod: Haier

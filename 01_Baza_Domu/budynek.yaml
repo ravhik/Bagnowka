@@ -259,7 +259,7 @@ instalacje:                         # elementy stałe instalacji sanitarnych i w
     SOL:   {klasa: [IfcDistributionChamberElement, USERDEFINED], kond: 0, pom: "1.14", box: [1380, -9420, 350, 1980, -9220, 900], opis: "Kolektor sond SOL", system: CO}
     WODA:  {klasa: [IfcFlowMeter, WATERMETER], kond: 0, pom: "1.14", box: [2330, -9400, 250, 2480, -8840, 1500], opis: "Zestaw wodomierzowy", system: ZW}
     CO01:  {klasa: [IfcValve, REGULATING], kond: 0, pom: "1.14", box: [2125, -7130, 350, 2675, -7020, 1050], opis: "Rozdzielacz CO01, 6 obw.", system: CO}
-    CO02:  {klasa: [IfcValve, REGULATING], kond: 0, pom: "1.03", box: [13530, -7280, 350, 13640, -6220, 1050], opis: "Rozdzielacz CO02", system: CO}
+    CO02:  {klasa: [IfcValve, REGULATING], kond: 0, pom: "1.03", box: [11675, -8260, 200, 11810, -7400, 900], opis: "Rozdzielacz CO02 (12 obw., dół szafy R-TECH na SW09 pod RPral)", system: CO}
     CO03:  {klasa: [IfcValve, REGULATING], kond: 1, pom: "2.07", box: [9165, -12650, 3580, 9275, -11550, 4280], opis: "Rozdzielacz CO03", system: CO}
     AHU:   {klasa: [IfcUnitaryEquipment, AIRHANDLER], kond: 1, pom: "2.07", box: [2790, -11560, 3430, 3360, -10960, 4280], opis: "Centrala wentylacyjna 600 m³/h (rzut wg PW IS; Q600 ma 725 × 570 — P-10)", system: WM}
     SN:    {klasa: [IfcDuctSilencer, RECTANGULAR], kond: 1, pom: "2.07", box: [3500, -11950, 3430, 4000, -11550, 3730], opis: "Skrzynka rozdzielcza nawiewu", system: WM}
@@ -267,7 +267,7 @@ instalacje:                         # elementy stałe instalacji sanitarnych i w
     R-AUT: {klasa: [IfcElectricDistributionBoard, DISTRIBUTIONBOARD], kond: 0, pom: "1.14", box: [135, -8130, 400, 385, -7030, 1850], opis: "Rozdzielnica R-AUT 1100 × 1450 × 250", system: EL}
     RACK:  {klasa: [IfcCommunicationsAppliance, NETWORKAPPLIANCE], kond: 0, pom: "1.14", box: [140, -9400, 400, 740, -8800, 1500], opis: "Szafa RACK 22U", system: EL}
     RG:    {klasa: [IfcElectricDistributionBoard, DISTRIBUTIONBOARD], kond: 0, pom: "1.15", box: [1780, -6645, 350, 2780, -6395, 2000], opis: "Rozdzielnica główna RG-E", system: EL}
-    RPral: {klasa: [IfcElectricDistributionBoard, CONSUMERUNIT], kond: 0, pom: "1.03", box: [11720, -8304, 300, 12620, -8054, 2300], opis: "Podrozdzielnica pralni", system: EL}
+    RPral: {klasa: [IfcElectricDistributionBoard, CONSUMERUNIT], kond: 0, pom: "1.03", box: [11675, -8280, 980, 11935, -7380, 2380], opis: "Podrozdzielnica pralni RPral (nad CO02 w szafie R-TECH na SW09)", system: EL}
     RP1:   {klasa: [IfcElectricDistributionBoard, CONSUMERUNIT], kond: 1, pom: "2.07", box: [7420, -11067, 3630, 8520, -10947, 4930], opis: "Podrozdzielnica piętra RP1", system: EL}
   piony:                            # rury [x, y, z0, z1, średnica]
     # P-47: dolny odcinek przesunięty z x 5,30…5,65 (kolizja z otworem D4) na zach. od drzwi; odsadzka pod stropem — kanaly: S1-ODS

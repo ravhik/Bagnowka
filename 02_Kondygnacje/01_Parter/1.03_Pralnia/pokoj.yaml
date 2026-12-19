@@ -2,7 +2,7 @@ pomieszczenie: '1.03'
 nazwa: Pralnia
 kondygnacja: Parter
 powierzchnia_m2: 6.68
-status: PROJEKT_W1 (ciąg W 64 cm + przejście 120,5 cm + odsłonięte O3 + zlicowane CO02/RPral + zsyp WK-01 PD10)
+status: W3_DO_AKCEPTACJI (funkcja, koordynacja, deska składana przy oknie)
 posadzka:
   kod: P1
   mat: gres
@@ -14,101 +14,36 @@ posadzka:
   start:
   - 11675
   - -4915
-  opis: Gres rektyfikowany 120×60 mat R10 ciepły piaskowy ze spadkiem do wpustu WP1 w strefie mokrej (z dala od RPral)
+  opis: Gres rektyfikowany 120×60 mat R10 ciepły piaskowy ze spadkiem do wpustu WP1 (ochrona przy pralkach i CO02)
 meble:
-  R00:
-  - '1.03'
-  - obudowa_ks
-  - 11675
-  - -5135
-  - 355
-  - 220
-  - 2800
-  - E
-  - Obudowa pionu KS1 Ø110 (11900, -5000) zintegrowana z zabudową R04 (rewizja dostępna z szafki pod zlewem)
-  - I
-  - na wymiar
-  R04:
-  - '1.03'
-  - zlew_gosp
-  - 11675
-  - -5835
-  - 640
-  - 920
-  - 2800
-  - E
-  - Zabudowa zlewowa 92 cm przy pionie KS1 i oknie O3: zlew gospodarczy BLANCO LEMIS 50×40 (stal szczotk.) + bateria z wyciąganą wylewką + przyłącza PR1/GN3/GN4 dostępne z szafki + szafka górna do +280 z LED i relingiem ociekowym
-  - I
-  - SAN-ZLEW-PRAL
-  R01:
-  - '1.03'
-  - pralka_susz
-  - 11675
-  - -6475
-  - 640
-  - 640
-  - 2800
-  - E
-  - Słupek AGD Bosch Serie 8 (pralka + wysuwny łącznik na kosz + suszarka bębnowa + szafka górna do +280 cm, czujnik zalania ZA01 w cokole)
-  - I
-  - AGD-PRALKA
-  R02:
-  - '1.03'
-  - zrzut_kosz
-  - 11675
-  - -7035
-  - 640
-  - 560
-  - 2800
-  - E
-  - Stacja odbioru zsypu WK-01 Ø300 (PD10 oś 11920, -6760): 2 wysuwane kosze segregacyjne pod wylotem + płytsza szafka 24 cm na detergenty przed wyciszoną rurą zsypową
-  - I
-  - na wymiar
-  R03:
-  - '1.03'
-  - szafa_gosp
-  - 11675
-  - -7555
-  - 640
-  - 520
-  - 2800
-  - E
-  - Wysoka szafa gospodarcza 52×64×280 cm: ładowarka odkurzacza pionowego GN5, mop/wiadro, składana deska do prasowania, rozkładana suszarka, półki na zapasy (+49 cm luzu przed RPral!)
-  - II
-  - na wymiar
-  R05:
-  - '1.03'
-  - przedscianka_co
-  - 13520
-  - -8304
-  - 125
-  - 3389
-  - 2800
-  - W
-  - Ciągła przedścianka techniczna GK H2 gr. 125 mm na nośnej SW11 (bez kucia!) ze zlicowaną szafką rozdzielacza CO02 (13 obw.) + listwą LS02 (100% dostępu serwisowego!)
-  - I
-  - HVAC-CO02
-  R06:
-  - '1.03'
-  - blat_skladany
-  - 13480
-  - -6000
-  - 40
-  - 950
-  - 1780
-  - W
-  - Składany ścienny blat dębowy 95×45 cm do prasowania/składania (h+90, złożony 4 cm) + reling stal szczotkowana na koszule (h+175) + gniazdo żelazka GN54
-  - II
-  - na wymiar
-  RPral:
+  R-TECH:
   - '1.03'
   - szafa_el_zab
-  - 11700
+  - 11675
   - -8304
-  - 900
-  - 260
+  - 280
+  - 950
   - 2800
-  - N
-  - Rozdzielnica RPral (Hager Univers 900×2000×250 na cokole +30 cm) w zlicowanej zabudowie meblowej do +280 cm z kratkami wentylacyjnymi i pełnym otwarciem drzwi (>100°)
+  - E
+  - Pionowa szafa techniczna przy wejściu na SW09 (95×28×280 cm, bez przebijania działówki 12 cm!): dół CO02 (12 obw. + LS02) + szczelna przegroda wodoodporna + góra RPral (Hager Univers 800×1400×250, 5 szyn DIN) z wentylacją
   - I
   - EL-SZAF-RPRAL
+  R02: ['1.03', sortownik_2x2, 11675, -7354, 640, 950, 900, E, 'Blat 950 × 640 nad 4 indywidualnymi koszami. Odbiornik WK-01 zawieszony nad blatem.', I, na wymiar]
+  R01: ['1.03', pralka_susz, 11675, -6404, 730, 1270, 2800, E, 'Pralka po lewej od strony blatu, suszarka po prawej przy oknie, podesty +450, szuflady i górne szafki od +1950.', I, AGD-PRALKA + AGD-SUSZARKA]
+  R00: ['1.03', obudowa_ks, 11675, -5134, 730, 219, 2800, E, 'KS1 i dojście serwisowe od strony R07. Nie zamykać na stałe.', I, na wymiar]
+  R07: ['1.03', reg_polki, 12405, -5134, 230, 219, 2300, S, 'Zdejmowana maskownica PR1 i rewizja do +1350. Wyżej płytkie półki na klamerki i szczotki.', II, na wymiar]
+  R06: ['1.03', deska_pras, 13565, -6220, 80, 1240, 1300, W, 'Rzut po złożeniu. Deska 1240 × 400 na ramie przy SW11, zawias wzdłuż długiej krawędzi, bez nóg w przejściu.', II, na wymiar]
+funkcja_w3:
+  zrodlo: 'Założenia funkcjonalne W3 do uzgodnienia, wymiary w mm. Oś WK-01 z P-105. Deska składana przy oknie wg wyboru inwestora.'
+  zsyp: {os: [11920, -6760], fi: 300, odbiornik: [450, 450], spod: 1450, gora: 1880}
+  suszenie: {y: [-7310, -7030], z: 1750, wysieg: 480, prety: 5}
+  blat: {gr: 32, kosze: [[Kolorowe, Czarne], [Białe, Sportowe]], wysuw: 450, wklad: [380, 420, 290]}
+  agd:
+    podest: 450
+    rezerwa_tyl: 70
+    polka: 1370
+    szafki: 1950
+    glebokosc_szafek: 360
+    pralka: {os: -6090, produkt: AGD-PRALKA}
+    suszarka: {os: -5460, produkt: AGD-SUSZARKA}
+  deska: {gora: 900, szerokosc: 400, odsuniecie_osi: 60}

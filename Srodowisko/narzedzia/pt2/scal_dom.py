@@ -48,6 +48,7 @@ def scal_parter() -> tuple[dict, list[tuple[Path, dict]]]:
 
     posadzki_pom = {}
     meble = {}
+    funkcje_pom = {}
     korekta_salon_109 = {}
     karnisze_extra = {}
     pokoje = []
@@ -55,6 +56,8 @@ def scal_parter() -> tuple[dict, list[tuple[Path, dict]]]:
     for rdir in sorted(p for p in D_PAR.iterdir() if p.is_dir() and (p / 'pokoj.yaml').exists()):
         py = load_yaml(rdir / 'pokoj.yaml')
         kod = str(py['pomieszczenie'])
+        if 'funkcja_w3' in py:
+            funkcje_pom[kod] = py['funkcja_w3']
         pokoje.append((rdir, py))
         if py.get('posadzka'):
             posadzki_pom[kod] = py['posadzka']
@@ -77,6 +80,7 @@ def scal_parter() -> tuple[dict, list[tuple[Path, dict]]]:
         'posadzki_pom': posadzki_pom,
         'produkty': kat.get('produkty', {}),
         'meble': meble,
+        'funkcje_pom': funkcje_pom,
         'korekta_salon_109': korekta_salon_109,
         'karnisze_extra': karnisze_extra,
         'wentylacja': wm.get('wentylacja', {}),

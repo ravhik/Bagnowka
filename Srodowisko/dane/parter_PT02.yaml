@@ -133,7 +133,7 @@ posadzki_pom:
     start:
     - 11675
     - -4915
-    opis: Gres rektyfikowany 120×60 mat R10 ciepły piaskowy ze spadkiem do wpustu WP1 w strefie mokrej (z dala od RPral)
+    opis: Gres rektyfikowany 120×60 mat R10 ciepły piaskowy ze spadkiem do wpustu WP1 (ochrona przy pralkach i CO02)
   '1.04':
     kod: P3
     mat: panel
@@ -409,21 +409,25 @@ produkty:
   AGD-PRALKA:
     kat: AGD
     prod: Bosch
-    model: WGB244A0PL Serie 8 (9 kg, 1400 obr., i-DOS)
-    wym: 598×590×848
+    model: WGB2440EPL Serie 8 (9 kg, 1400 obr.)
+    wym: 598×590×845
+    zawias: L
+    glebokosc_otwarte: 1090
     mat: biel / czarny panel
     cena_pln: 3600
-    status: proponowany
-    zrodlo: karta Bosch WGB244A0PL (pralnia 1.03)
+    status: W3 referencyjny, budżet z W2 do weryfikacji
+    zrodlo: https://media3.bosch-home.com/Documents/specsheet/pl-PL/WGB2440EPL.pdf
   AGD-SUSZARKA:
     kat: AGD
     prod: Bosch
-    model: WQB245B0PL Serie 8 (9 kg, pompa ciepła) + łącznik WTZ27500
+    model: WQB245ASPL Serie 8 (9 kg, pompa ciepła)
     wym: 598×613×842
+    zawias: P
+    glebokosc_otwarte: 1105
     mat: biel / czarny panel
     cena_pln: 3900
-    status: proponowany
-    zrodlo: karta Bosch WQB245B0PL (słupek z pralką)
+    status: W3 referencyjny, budżet z W2 do weryfikacji
+    zrodlo: https://media3.bosch-home.com/Documents/specsheet/pl-PL/WQB245ASPL.pdf
   AGD-LODOWKA:
     kat: AGD
     prod: Haier
@@ -1080,109 +1084,79 @@ meble:
     ESG Optiwhite): drzwi do sufitu 95×276 cm (119 cm bezpiecznego dębu przed lustrem!) + stała witryna 58,5×276 cm'
   - I
   - na wymiar
-  R00:
+  R-TECH:
   - '1.03'
-  - obudowa_ks
+  - szafa_el_zab
   - 11675
-  - -5135
-  - 355
-  - 220
+  - -8304
+  - 280
+  - 950
   - 2800
   - E
-  - Obudowa pionu KS1 Ø110 (11900, -5000) zintegrowana z zabudową R04 (rewizja dostępna z szafki pod zlewem)
+  - Pionowa szafa techniczna przy wejściu na SW09 (95×28×280 cm, bez przebijania działówki 12 cm!): dół CO02 (12 obw. + LS02)
+      + szczelna przegroda wodoodporna + góra RPral (Hager Univers 800×1400×250, 5 szyn DIN) z wentylacją
+  - I
+  - EL-SZAF-RPRAL
+  R02:
+  - '1.03'
+  - sortownik_2x2
+  - 11675
+  - -7354
+  - 640
+  - 950
+  - 900
+  - E
+  - Blat 950 × 640 nad 4 indywidualnymi koszami. Odbiornik WK-01 zawieszony nad blatem.
   - I
   - na wymiar
-  R04:
-  - '1.03'
-  - zlew_gosp
-  - 11675
-  - -5835
-  - 640
-  - 920
-  - 2800
-  - E
-  - Zabudowa zlewowa 92 cm przy pionie KS1 i oknie O3: zlew gospodarczy BLANCO LEMIS 50×40 (stal szczotk.) + bateria z wyciąganą
-      wylewką + przyłącza PR1/GN3/GN4 dostępne z szafki + szafka górna do +280 z LED i relingiem ociekowym
-  - I
-  - SAN-ZLEW-PRAL
   R01:
   - '1.03'
   - pralka_susz
   - 11675
-  - -6475
-  - 640
-  - 640
+  - -6404
+  - 730
+  - 1270
   - 2800
   - E
-  - Słupek AGD Bosch Serie 8 (pralka + wysuwny łącznik na kosz + suszarka bębnowa + szafka górna do +280 cm, czujnik zalania
-    ZA01 w cokole)
+  - Pralka po lewej od strony blatu, suszarka po prawej przy oknie, podesty +450, szuflady i górne szafki od +1950.
   - I
-  - AGD-PRALKA
-  R02:
+  - AGD-PRALKA + AGD-SUSZARKA
+  R00:
   - '1.03'
-  - zrzut_kosz
+  - obudowa_ks
   - 11675
-  - -7035
-  - 640
-  - 560
+  - -5134
+  - 730
+  - 219
   - 2800
   - E
-  - Stacja odbioru zsypu WK-01 Ø300 (PD10 oś 11920, -6760): 2 wysuwane kosze segregacyjne pod wylotem + płytsza szafka 24
-      cm na detergenty przed wyciszoną rurą zsypową
+  - KS1 i dojście serwisowe od strony R07. Nie zamykać na stałe.
   - I
   - na wymiar
-  R03:
+  R07:
   - '1.03'
-  - szafa_gosp
-  - 11675
-  - -7555
-  - 640
-  - 520
-  - 2800
-  - E
-  - Wysoka szafa gospodarcza 52×64×280 cm: ładowarka odkurzacza pionowego GN5, mop/wiadro, składana deska do prasowania, rozkładana
-      suszarka, półki na zapasy (+49 cm luzu przed RPral!)
+  - reg_polki
+  - 12405
+  - -5134
+  - 230
+  - 219
+  - 2300
+  - S
+  - Zdejmowana maskownica PR1 i rewizja do +1350. Wyżej płytkie półki na klamerki i szczotki.
   - II
   - na wymiar
-  R05:
-  - '1.03'
-  - przedscianka_co
-  - 13520
-  - -8304
-  - 125
-  - 3389
-  - 2800
-  - W
-  - Ciągła przedścianka techniczna GK H2 gr. 125 mm na nośnej SW11 (bez kucia!) ze zlicowaną szafką rozdzielacza CO02 (13
-    obw.) + listwą LS02 (100% dostępu serwisowego!)
-  - I
-  - HVAC-CO02
   R06:
   - '1.03'
-  - blat_skladany
-  - 13480
-  - -6000
-  - 40
-  - 950
-  - 1780
+  - deska_pras
+  - 13565
+  - -6220
+  - 80
+  - 1240
+  - 1300
   - W
-  - Składany ścienny blat dębowy 95×45 cm do prasowania/składania (h+90, złożony 4 cm) + reling stal szczotkowana na koszule
-    (h+175) + gniazdo żelazka GN54
+  - Rzut po złożeniu. Deska 1240 × 400 na ramie przy SW11, zawias wzdłuż długiej krawędzi, bez nóg w przejściu.
   - II
   - na wymiar
-  RPral:
-  - '1.03'
-  - szafa_el_zab
-  - 11700
-  - -8304
-  - 900
-  - 260
-  - 2800
-  - N
-  - Rozdzielnica RPral (Hager Univers 900×2000×250 na cokole +30 cm) w zlicowanej zabudowie meblowej do +280 cm z kratkami
-    wentylacyjnymi i pełnym otwarciem drzwi (>100°)
-  - I
-  - EL-SZAF-RPRAL
   O01:
   - '1.04'
   - biurko
@@ -1772,6 +1746,55 @@ meble:
   - Stanowisko wsch. — Kombi/Sedan (4,72×2,04 z lusterkami, przejście między autami 106 cm)
   - I
   - gabaryt ref.
+funkcje_pom:
+  '1.03':
+    zrodlo: Założenia funkcjonalne W3 do uzgodnienia, wymiary w mm. Oś WK-01 z P-105. Deska składana przy oknie wg wyboru
+      inwestora.
+    zsyp:
+      os:
+      - 11920
+      - -6760
+      fi: 300
+      odbiornik:
+      - 450
+      - 450
+      spod: 1450
+      gora: 1880
+    suszenie:
+      y:
+      - -7310
+      - -7030
+      z: 1750
+      wysieg: 480
+      prety: 5
+    blat:
+      gr: 32
+      kosze:
+      - - Kolorowe
+        - Czarne
+      - - Białe
+        - Sportowe
+      wysuw: 450
+      wklad:
+      - 380
+      - 420
+      - 290
+    agd:
+      podest: 450
+      rezerwa_tyl: 70
+      polka: 1370
+      szafki: 1950
+      glebokosc_szafek: 360
+      pralka:
+        os: -6090
+        produkt: AGD-PRALKA
+      suszarka:
+        os: -5460
+        produkt: AGD-SUSZARKA
+    deska:
+      gora: 900
+      szerokosc: 400
+      odsuniecie_osi: 60
 korekta_salon_109:
   S-FOTEL:
     xy:
@@ -2030,37 +2053,24 @@ sanitarne:
     zrodlo: P4 F — ZGODA Z-4
   PR1:
     pom: '1.03'
-    opis: Pralka Bosch Serie 8 (podejście podtynkowe z zaworem w szafce zlewowej R04 obok słupka AGD)
+    opis: Pralka i kondensat suszarki przy KS1. Zawór i syfon za zdejmowaną maskownicą R07 od strony okna. Sprawdzić długość
+      węży i wysokość odpływu względem podestu.
     xy:
-    - 11685
-    - -5800
-    h: 550
+    - 12520
+    - -5025
+    h: 1100
     dn: 50
     zw: true
     cw: false
     cyrk: false
-    dl_kan_m: 0.9
+    dl_kan_m: 0.7
     pion: KS1
-    zrodlo: PW IS + 1.03 W1
-  ZG1:
-    pom: '1.03'
-    opis: Zlew gospodarczy BLANCO LEMIS 50×40 na ścianie W przy pionie KS1 (najkrótsze podejście DN50!)
-    xy:
-    - 11685
-    - -5500
-    h: 500
-    dn: 50
-    zw: true
-    cw: true
-    cyrk: false
-    dl_kan_m: 0.6
-    pion: KS1
-    zrodlo: PW IS + 1.03 W1
+    zrodlo: PW IS + założenie 1.03 W3 do uzgodnienia z IS
   WP1:
     pom: '1.03'
-    opis: Wpust podłogowy HL510NPr Ø50 suchy syfon w strefie mokrej przed pralką/zlewem (z dala od RPral!)
+    opis: Wpust podłogowy HL510NPr Ø50 suchy syfon w strefie mokrej przed pralką/suszarką (ochrona przy AGD i CO02)
     xy:
-    - 12820
+    - 12780
     - -6150
     h: 0
     dn: 50
@@ -2069,7 +2079,7 @@ sanitarne:
     cyrk: false
     dl_kan_m: 1.5
     pion: KS1
-    zrodlo: PW IS + 1.03 W1
+    zrodlo: PW IS + 1.03 W2
   U1A:
     pom: '1.05'
     opis: Umywalka Corian zach. ZATW. (blat 196, bateria Hansgrohe Talis E 110 stal szczotkowana)
@@ -2335,19 +2345,18 @@ ogrzewanie:
     pom: '1.03'
     typ: podlogowe
     rozstaw: 150
-    pow_m2: 3.45
-    dl_m: 28.5
-    q_w: 155
+    pow_m2: 3.65
+    dl_m: 29.8
+    q_w: 162
     chlodz: false
     ts: TS03
     listwa: LS02.Z6
     strefa_rect:
-    - 12415
+    - 12420
     - -7920
-    - 13420
+    - 13520
     - -5020
-    uwagi: Pralnia W1 — cała otwarta posadzka przejścia 120,5 cm aż do okna O3 (0 rur pod R01–R04 i RPral; CO02 w przedściance
-      SW11)
+    uwagi: Pralnia W2 — cała otwarta posadzka (bez przedścianki E; CO02 na dole szafy technicznej R-TECH na SW09 pod RPral)
   CO02.03:
     rozdz: CO02
     pom: '1.04'

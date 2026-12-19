@@ -43,37 +43,23 @@ sanitarne:
     zrodlo: P4 F — ZGODA Z-4
   PR1:
     pom: '1.03'
-    opis: Pralka Bosch Serie 8 (podejście podtynkowe z zaworem w szafce zlewowej R04 obok słupka AGD)
+    opis: Pralka i kondensat suszarki przy KS1. Zawór i syfon za zdejmowaną maskownicą R07 od strony okna. Sprawdzić długość węży i wysokość odpływu względem podestu.
     xy:
-    - 11685
-    - -5800
-    h: 550
+    - 12520
+    - -5025
+    h: 1100
     dn: 50
     zw: true
     cw: false
     cyrk: false
-    dl_kan_m: 0.9
+    dl_kan_m: 0.7
     pion: KS1
-    zrodlo: PW IS + 1.03 W1
-  ZG1:
-    pom: '1.03'
-    opis: Zlew gospodarczy BLANCO LEMIS 50×40 na ścianie W przy pionie KS1 (najkrótsze podejście DN50!)
-    xy:
-    - 11685
-    - -5500
-    h: 500
-    dn: 50
-    zw: true
-    cw: true
-    cyrk: false
-    dl_kan_m: 0.6
-    pion: KS1
-    zrodlo: PW IS + 1.03 W1
+    zrodlo: PW IS + założenie 1.03 W3 do uzgodnienia z IS
   WP1:
     pom: '1.03'
-    opis: Wpust podłogowy HL510NPr Ø50 suchy syfon w strefie mokrej przed pralką/zlewem (z dala od RPral!)
+    opis: Wpust podłogowy HL510NPr Ø50 suchy syfon w strefie mokrej przed pralką/suszarką (ochrona przy AGD i CO02)
     xy:
-    - 12820
+    - 12780
     - -6150
     h: 0
     dn: 50
@@ -82,7 +68,7 @@ sanitarne:
     cyrk: false
     dl_kan_m: 1.5
     pion: KS1
-    zrodlo: PW IS + 1.03 W1
+    zrodlo: PW IS + 1.03 W2
   U1A:
     pom: '1.05'
     opis: Umywalka Corian zach. ZATW. (blat 196, bateria Hansgrohe Talis E 110 stal szczotkowana)

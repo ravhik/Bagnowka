@@ -73,6 +73,15 @@ poddasze_pd10:
   tolerancja_lica: 2
   droznosc_O8: "Środek O8 w IFC wolny od ścian PZ6, próba na wysokości +1400."
 
+pralnia_w3:
+  zrodlo: "Założenia ergonomii 1.03 W3. Przejście wg uklady-funkcjonalne, osoba Ø600 wg scenariuszy domu. Pozostałe wartości projektowe, do próby 1:1."
+  droga: 900
+  osoba: 600
+  prasowanie: 750
+  czynny_blat: [900, 600, 500]
+  zawias_od_osi: 220
+  luz_gniazda: 100
+
 poddasze_pd11:
   zrodlo: "PW IS CO-02 i opis §5.3, PW K-2 i K-18, karta PE-Xa 16x2, założenia projektowe PD11"
   odstep_belki_mm: 100
