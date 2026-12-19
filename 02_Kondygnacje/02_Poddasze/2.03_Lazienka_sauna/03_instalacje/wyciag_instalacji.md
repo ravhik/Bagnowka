@@ -55,7 +55,18 @@ KL18 na zewnątrz • 1 ogólne, 2 lustro i długie W13 z limitem 30 min, 3 cok�
 | ŁP2.03.04 | 1320 | 13.2 | 3000 K | ≥ 90 | IP44 |
 | ŁP2.03.08 | 800 | 10.0 | 3000 K | ≥ 90 | IP65 |
 
-## Sanitarne
+## Sanitarne PD11
+
+[Arkusze PD11](../../Instalacje_PD11.pdf) · [Bilans i osie](../../Obliczenia_PD11.xlsx). W obszarze instalacji sanitarnych PD11 zastępuje PD10. Warianty urządzeń wymagają uzgodnienia.
+
+| CO03 | T mm | Długość m | Przepływ l/min | ΔT K | Δp kPa | Moc otwarta W |
+| --- | --- | --- | --- | --- | --- | --- |
+| 04 | 100 | 30.43 | 0.526 | 3 | 0.5 | 101.9 |
+| 05 | 105 | 33.2 | 0.503 | 3 | 0.52 | 97.4 |
+
+Wariant PD11 zastępuje W-02 po akceptacji. N-SA 25 i W-SA 30 m³/h, łazienka 75 m³/h. W-SA X 9550, Y −8145, H315. TP06 na X 10480, Y −6660. Bez .06 na ścianie w obliczeniu. W14 wymagany do bilansu.
+
+### Dane odniesienia PD10 i PW IS sprzed korekty
 
 W-2.03 przy natrysku. Osobny niski wyciąg kabiny pod ławą. Dopływ nad piecem do projektu dostawcy. Nie chłodzić posadzki. TP06 w wymiennej rurce. ZA07 do SATEL, odcięcie wody niezależne od sieci.
 

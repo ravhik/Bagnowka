@@ -83,6 +83,9 @@ for i,p in POKOJE.items():
         y=519+(j//2)*103
         napis(x,y,496,21,ty,11,True,ochra)
         napis(x,y+20,500,82,t[kl],13.3)
+    # Zachowaj późniejszy rejestr decyzji przy odtwarzaniu prezentacji PD10.
+    if (r/'STATUS.md').exists() and '## PD11' in (r/'STATUS.md').read_text('utf8'):
+        continue
     (r/'STATUS.md').write_text(f"""# {n} · {p['nazwa']}
 
 PD10 · 19.12.2026 · do oceny inwestora. Brak zgody na realizację.

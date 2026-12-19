@@ -50,7 +50,19 @@ KL23 • Si1, Si2, PDLC. CZ-PD6 tylko odczyt. Wyłączenie światła ręczne, be
 | Si1b | 3720 | 42.0 | 3000 K | ≥ 90 | IP20 |
 | Si1c | 2480 | 28.0 | 3000 K | ≥ 90 | IP20 |
 
-## Sanitarne
+## Sanitarne PD11
+
+[Arkusze PD11](../../Instalacje_PD11.pdf) · [Bilans i osie](../../Obliczenia_PD11.xlsx). W obszarze instalacji sanitarnych PD11 zastępuje PD10. Warianty urządzeń wymagają uzgodnienia.
+
+| CO03 | T mm | Długość m | Przepływ l/min | ΔT K | Δp kPa | Moc otwarta W |
+| --- | --- | --- | --- | --- | --- | --- |
+| 11 | 135 | 75.79 | 0.721 | 7 | 1.71 | 326.2 |
+| 12 | 145 | 91.31 | 0.974 | 7 | 2.78 | 440.6 |
+| 13 | 100/135 | 37.57 | 0.534 | 4.5 | 0.63 | 155.3 |
+
+IS-08 obejmuje wariant przeniesienia RP1 do sali i T04 o 120 na wschód. Poz-0.1 bez rur. CO03 obsługiwany z 2.07. Stare położenie RP1 w IE wymaga zmiany po zatwierdzeniu.
+
+### Dane odniesienia PD10 i PW IS sprzed korekty
 
 Nawiew na otwarte pole przed bieżnią, poza osią głowy biegacza. W17 nad lustrem, serwis od dołu, potwierdzić strugę i skropliny. Blokada chłodzenia podłogi od punktu rosy. Bez dodatkowego obwodu wyciągu.
 

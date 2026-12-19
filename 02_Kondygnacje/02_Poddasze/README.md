@@ -1,4 +1,14 @@
-# Bagnówka · Poddasze PD10
+# Bagnówka · Poddasze PD11
+
+[Instalacje sanitarne · 12 arkuszy A1](Instalacje_PD11.pdf) · [Obliczenia · 11 tabel](Obliczenia_PD11.xlsx) · [Porównanie wariantów i warunki realizacji](Uzgodnienia_PD11.md)
+
+## Rejestr zmian PD11 · 19.12.2026
+
+Przeprojektowano ogrzewanie podłogowe 2.01–2.07 wraz z dojściami do CO03 i obejściem nadciągu Poz-0.1. Rzuty pokojowe IS w skali 1:20 lub 1:25 i wyciągi uwzględniają PD11. W katalogu [Detale_PD11](Detale_PD11/) są wspólne arkusze PDF i DWG. IS-00 obejmuje podłączenia CO, [IS-08](Detale_PD11/IS-08.pdf) rozdzielnice i nadciąg, [IS-09](Detale_PD11/IS-09.pdf) saunę, IS-10 wodę i kanalizację, a IS-11 wentylację i skropliny.
+
+W sprawach sanitarnych pierwszeństwo ma PD11. Zbiorczy komplet poniżej zawiera F i IE z PD10 oraz siedem wymienionych arkuszy IS. Materiały wnętrz, BIM i punkty elektryczne PD10 przedstawiają stan przed decyzją o RP1, T04 i saunie. Audyt Smart Home po dopracowaniu pomieszczeń.
+
+## Wnętrza i elektryka PD10
 
 19 grudnia 2026 · Wydanie do oceny inwestora. **Bramka 1 otwarta w siedmiu pomieszczeniach.** Wizualizacje i koordynacja instalacji pomagają ocenić skutki decyzji przestrzennych. Wydanie nie upoważnia do prefabrykacji, wierceń, zakupu wyposażenia ani montażu.
 

@@ -48,7 +48,16 @@ KL20 na czole ściany przy klamce i KL19 przy łóżku • szyna oraz akcent C04
 | P3e | 620 | 7.0 | 3000 K | ≥ 90 | IP20 |
 | P3f | 620 | 7.0 | 3000 K | ≥ 90 | IP20 |
 
-## Sanitarne
+## Sanitarne PD11
+
+[Arkusze PD11](../../Instalacje_PD11.pdf) · [Bilans i osie](../../Obliczenia_PD11.xlsx). W obszarze instalacji sanitarnych PD11 zastępuje PD10. Warianty urządzeń wymagają uzgodnienia.
+
+| CO03 | T mm | Długość m | Przepływ l/min | ΔT K | Δp kPa | Moc otwarta W |
+| --- | --- | --- | --- | --- | --- | --- |
+| 07 | 150 | 70.46 | 0.716 | 7 | 1.58 | 323.7 |
+| 08 | 155 | 62.81 | 0.538 | 7 | 1.06 | 243.2 |
+
+### Dane odniesienia PD10 i PW IS sprzed korekty
 
 Nawiew przed C02 skierować wzdłuż sufitu ku wolnej podłodze, poza twarzą przy C03. Wersja P-110 bez O10c i OKD03 wymaga uzgodnienia z PB. Pozostawienie okna wymaga przywrócenia kontaktronu.
 

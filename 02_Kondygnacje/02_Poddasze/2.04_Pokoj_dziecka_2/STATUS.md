@@ -1,5 +1,13 @@
 # 2.04 · Pokój syna • konstrukcje
 
+## PD11 · 19.12.2026 · Rejestr zmian
+
+CO03.07 i .08 · Potwierdzić opór cieplny posadzki wraz z podkładem i położenie zakrytych stref łóżka. Zachować rozdział ogrzewania od dojść w izolacji.
+
+[Uzgodnienia](../Uzgodnienia_PD11.md) · [Arkusze sanitarne](../Instalacje_PD11.pdf#page=5) · [Obliczenia](../Obliczenia_PD11.xlsx). IS według PD11. Funkcja i IE według PD10. Do uzgodnienia, bez zwolnienia do montażu.
+
+## Podstawa PD10
+
 PD10 · 19.12.2026 · do oceny inwestora. Brak zgody na realizację.
 
 | Bramka | Zakres | Status |

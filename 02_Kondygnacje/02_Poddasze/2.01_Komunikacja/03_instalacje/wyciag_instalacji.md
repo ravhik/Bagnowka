@@ -62,7 +62,15 @@ KL15.1 K6 • KL15.2 KN1+KN2. PIR06 i PIR07 wyzwalają tylko światło drogi noc
 | K6e | 1100 | 13.8 | 3000 K | ≥ 90 | IP20 |
 | K6f | 1100 | 13.8 | 3000 K | ≥ 90 | IP20 |
 
-## Sanitarne
+## Sanitarne PD11
+
+[Arkusze PD11](../../Instalacje_PD11.pdf) · [Bilans i osie](../../Obliczenia_PD11.xlsx). W obszarze instalacji sanitarnych PD11 zastępuje PD10. Warianty urządzeń wymagają uzgodnienia.
+
+| CO03 | T mm | Długość m | Przepływ l/min | ΔT K | Δp kPa | Moc otwarta W |
+| --- | --- | --- | --- | --- | --- | --- |
+| 01 | 120/120 | 82.59 | 0.718 | 8 | 1.86 | 371.2 |
+
+### Dane odniesienia PD10 i PW IS sprzed korekty
 
 AP03 dostępny z pełnej posadzki. Sprawdzić pokrycie przy biurkach i TV przy zamkniętych drzwiach. Bez drugiego AP przed pomiarem. Transfer do 2.03 i 2.07, bez nawiewnika w holu.
 

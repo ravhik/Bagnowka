@@ -266,5 +266,6 @@ def arkusz(i,typ):
 from sprawdz_pd10 import miary, X
 for i in pokoje:
     for typ0 in title:
+        if typ0=='IS':continue  # Nowy rysunek w is_pd11.py
         if os.getenv('PD_ARKUSZE') and (typ0+'-'+room(i)) not in os.environ['PD_ARKUSZE'].split(','):continue
         arkusz(i,typ0)

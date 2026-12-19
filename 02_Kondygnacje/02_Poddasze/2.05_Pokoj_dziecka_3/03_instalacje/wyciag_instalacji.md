@@ -48,7 +48,16 @@ KL22 i KL21 • szyna. PNO05 do LN05, P6 lokalnie z drzwi szafy. Gniazda z przes
 | P5e | 620 | 7.0 | 3000 K | ≥ 90 | IP20 |
 | P5f | 620 | 7.0 | 3000 K | ≥ 90 | IP20 |
 
-## Sanitarne
+## Sanitarne PD11
+
+[Arkusze PD11](../../Instalacje_PD11.pdf) · [Bilans i osie](../../Obliczenia_PD11.xlsx). W obszarze instalacji sanitarnych PD11 zastępuje PD10. Warianty urządzeń wymagają uzgodnienia.
+
+| CO03 | T mm | Długość m | Przepływ l/min | ΔT K | Δp kPa | Moc otwarta W |
+| --- | --- | --- | --- | --- | --- | --- |
+| 09 | 140 | 60.1 | 0.562 | 7 | 1.06 | 254.2 |
+| 10 | 155 | 42.66 | 0.525 | 5 | 0.7 | 169.5 |
+
+### Dane odniesienia PD10 i PW IS sprzed korekty
 
 Nawiew obok M02, na poziomym pasie po stronie O8. Kierunek do otwartej strefy, nie w stronę poduszki. Czujnik TS15 oddzielony wysokością od przycisku. SP06 jest nośna, bez bruzd pod zestawy.
 

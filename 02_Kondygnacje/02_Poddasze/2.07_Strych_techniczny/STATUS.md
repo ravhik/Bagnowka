@@ -1,5 +1,13 @@
 # 2.07 · Strych techniczny
 
+## PD11 · 19.12.2026 · Rejestr zmian
+
+CO03.14 · Ogrzewanie bez chłodzenia. Rekomendacja utrzymania SP10 i obsługi CO03 od strony strychu. Potwierdzić gabaryt rozdzielacza i dostęp do zaworów. Przeniesienie RP1 wymaga zmiany P-93. Porównanie na IS-08.
+
+[Uzgodnienia](../Uzgodnienia_PD11.md) · [Arkusze sanitarne](../Instalacje_PD11.pdf#page=8) · [Obliczenia](../Obliczenia_PD11.xlsx). IS według PD11. Funkcja i IE według PD10. Do uzgodnienia, bez zwolnienia do montażu.
+
+## Podstawa PD10
+
 PD10 · 19.12.2026 · do oceny inwestora. Brak zgody na realizację.
 
 | Bramka | Zakres | Status |

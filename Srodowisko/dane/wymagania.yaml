@@ -72,3 +72,11 @@ poddasze_pd10:
   promien_osoby: 300
   tolerancja_lica: 2
   droznosc_O8: "Środek O8 w IFC wolny od ścian PZ6, próba na wysokości +1400."
+
+poddasze_pd11:
+  zrodlo: "PW IS CO-02 i opis §5.3, PW K-2 i K-18, karta PE-Xa 16x2, założenia projektowe PD11"
+  odstep_belki_mm: 100
+  promien_min_mm: 80
+  limit_petli_m: 100
+  rozdzial_EPS_mm: 35
+  dojscia: "Kontrolować obie nitki od rozdzielacza i odcinki czynne. Omijać Poz-0.1 od wschodu. Bez przejścia przez SP01 lub SP06."

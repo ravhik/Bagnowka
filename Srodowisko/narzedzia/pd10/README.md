@@ -32,3 +32,11 @@ W tej sesji uruchomiono interpreter Python 3.13 z bibliotekami środowiska proje
 ## Zakres kontroli
 
 `sprawdz_pd10.py` bada obręby, skosy, punkty i ślimaki. `proby_pd10.py` oblicza przejścia i oświetlenie. Testy obejmują również celowe wprowadzenie błędów położenia gniazda i nawiewnika, geometrię okien PZ6 z IFC, zachowanie danych W-02, sondę posadzki oraz rezerwę między ramkami. Wynik nie zastępuje badań odbiorowych ani weryfikacji wykonawczej. Ograniczenia i zadania do decyzji znajdują się w [uzgodnieniach](../../../02_Kondygnacje/02_Poddasze/Koordynacja_PD10.md).
+
+## Aktualizacja sanitarna PD11
+
+Polecenie `buduj.py cad` generuje również nowe IS. Samą część sanitarną przelicza `buduj.py is_pd11 detale11` z katalogu narzędzi pd10. Zostawić pustą zmienną PD_DET przy pełnej generacji. Dane uzupełniające zawiera `01_Baza_Domu/instalacje/poddasze_co_PD11.yaml`. Używane są też funkcje obliczeniowe projektu sanitarnego w 00_Wejscie.
+
+W CADCraft MCP otworzyć każdy DXF IS-00, IS-2.01…IS-2.07 i IS-08…IS-11 z bufora PD10. Zapisać w DWG/druk i wydrukować do PDF/druk z przyrostkiem `_p11` przed rozszerzeniem. Nazwa układu bez przyrostka. A1 poziomo, papier 1:1, fit false. Sprawdzić rastry wydruków i ich daty.
+
+Po wydruku `buduj.py pakiet` składa oba komplety. Samą publikację poddasza PD11 wykonuje `buduj.py pakiet11`, bez odświeżenia zbiorczych 21 arkuszy. Po aktualizacji uruchomić też `scal_dom.py --model` dla wyciągów i testy `Srodowisko/testy/test_pd11.py` oraz `test_pd10.py`. Rozdział poziomów w rzucie wymaga osobnego sprawdzenia na przekrojach. [Rejestr warunków](../../../02_Kondygnacje/02_Poddasze/Uzgodnienia_PD11.md).

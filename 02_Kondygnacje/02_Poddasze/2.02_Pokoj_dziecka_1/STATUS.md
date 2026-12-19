@@ -1,5 +1,13 @@
 # 2.02 · Pokój córki • rysunek
 
+## PD11 · 19.12.2026 · Rejestr zmian
+
+CO03.02 i .03 · Sprawdzić skrzyżowanie z izolowanymi przewodami wody w przekroju D-2.02 oraz przepust SP02.
+
+[Uzgodnienia](../Uzgodnienia_PD11.md) · [Arkusze sanitarne](../Instalacje_PD11.pdf#page=3) · [Obliczenia](../Obliczenia_PD11.xlsx). IS według PD11. Funkcja i IE według PD10. Do uzgodnienia, bez zwolnienia do montażu.
+
+## Podstawa PD10
+
 PD10 · 19.12.2026 · do oceny inwestora. Brak zgody na realizację.
 
 | Bramka | Zakres | Status |

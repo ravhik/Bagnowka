@@ -1,5 +1,7 @@
 # PD10 · Uzgodnienia międzybranżowe i próby odbiorowe
 
+> Aktualizacja z 19.12.2026. Instalacje sanitarne zastępuje [PD11](Uzgodnienia_PD11.md). Tam również porównanie lokalizacji RP1 oraz rekomendacje dla T04 i sauny.
+
 **19.12.2026 · Wersja do decyzji inwestora.** Wszelkie proponowane wymiary, czasy, poziomy oświetlenia i progi sterowania poniżej są założeniami PD10, o ile nie podano innego źródła. Wymiary podano w mm od gotowych powierzchni. Zespół projektowy powinien wprowadzić zatwierdzone zmiany do kolejnych rewizji branżowych. Nie przenosić do wykonania niesprawdzonych pozycji z zestawień rev2.
 
 ## 1. Kolejność decyzji

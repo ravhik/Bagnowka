@@ -56,6 +56,7 @@ def publikuj():
     ifc=json.loads((OUT/'Kontrola/IFC.json').read_text('utf8'))
     assert not ifc['EXPRESS'] and all(ifc['IDS'].values()) and not ifc['braki'] and not ifc['powtorzone']
     arkusz('Założenia','PD10  •  19.12.2026|Koordynacja, bez zgody na realizację',[
+        ['Ważne','Sanitarne przed korektą. Dla ogrzewania, wody, wentylacji i wariantu RP1 obowiązują Obliczenia_PD11.xlsx oraz Instalacje_PD11.pdf. Dane PD10 o trasach i mocach są historyczne.'],
         *SYSTEM['zrodla'].items(),
         ['Układ','X w prawo, Y do góry od 1/A. H od wykończonej posadzki piętra +3,23. Współrzędne w mm. Przy meblach podano narożnik min X i min Y.'],
         ['RP1','Moce bazowe według rev2. Zmiany P-124 i P-144. Prąd orientacyjny dla cos φ = 1. Bez współczynnika jednoczesności. Dobór po DTR, pomiarach i weryfikacji ochrony.'],
@@ -102,9 +103,9 @@ def publikuj():
             folder=r/('01_funkcja' if typ=='F' else '03_instalacje')
             n=typ+'-'+room(i)
             for ext in ('dwg','pdf'):
-                f=OUT/ext.upper()/'druk'/(n+'.'+ext)
+                f=OUT/ext.upper()/'druk'/(n+('_p11' if typ=='IS' else '')+'.'+ext)
                 assert f.stat().st_size>5000 and f.stat().st_mtime>=(OUT/'_robocze/dxf'/(n+'.dxf')).stat().st_mtime
-                shutil.copy2(f,folder/f.name)
+                shutil.copy2(f,folder/(n+'.'+ext))
             with pdf.open(folder/(n+'.pdf')) as doc:
                 assert len(doc)==1 and abs(doc[0].rect.width*25.4/72-841)<1
                 zb.insert_pdf(doc)

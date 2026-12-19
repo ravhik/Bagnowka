@@ -49,7 +49,16 @@ KL17 i KL16 • pierwszy szyna, drugi cokół D04. PNO03 do LN03, bez załączan
 | P02.1e | 620 | 7.0 | 3000 K | ≥ 90 | IP20 |
 | P02.1f | 620 | 7.0 | 3000 K | ≥ 90 | IP20 |
 
-## Sanitarne
+## Sanitarne PD11
+
+[Arkusze PD11](../../Instalacje_PD11.pdf) · [Bilans i osie](../../Obliczenia_PD11.xlsx). W obszarze instalacji sanitarnych PD11 zastępuje PD10. Warianty urządzeń wymagają uzgodnienia.
+
+| CO03 | T mm | Długość m | Przepływ l/min | ΔT K | Δp kPa | Moc otwarta W |
+| --- | --- | --- | --- | --- | --- | --- |
+| 02 | 130 | 66.08 | 0.588 | 7 | 1.22 | 265.9 |
+| 03 | 145 | 66.18 | 0.62 | 7 | 1.28 | 280.3 |
+
+### Dane odniesienia PD10 i PW IS sprzed korekty
 
 Nawiew obok wejścia odsunięty od szafy. Rozdzielić strugę ku O8 i w środek pokoju, poza poduszką i fotelem. GN36 oraz dwa porty LAN04 na dostępnym pasie nad blatem. Zasilacz szafy za rewizją górnego pola.
 

@@ -1,5 +1,13 @@
 # 2.06 · Siłownia i gry
 
+## PD11 · 19.12.2026 · Rejestr zmian
+
+CO03.11 i .12 · Obejście nadciągu od wschodu. .13 · Dwa pola po północnej stronie. Potwierdzić przekrój posadzki, opór do 0,08 m²K/W i ochronę rur przy mocowaniach. T04 to przyrząd treningowy. Propozycja przesunięcia o 120 mm na wschód oraz osobnej szafy RP1 przy wejściu na IS-08.
+
+[Uzgodnienia](../Uzgodnienia_PD11.md) · [Arkusze sanitarne](../Instalacje_PD11.pdf#page=7) · [Obliczenia](../Obliczenia_PD11.xlsx). IS według PD11. Funkcja i IE według PD10. Do uzgodnienia, bez zwolnienia do montażu.
+
+## Podstawa PD10
+
 PD10 · 19.12.2026 · do oceny inwestora. Brak zgody na realizację.
 
 | Bramka | Zakres | Status |
