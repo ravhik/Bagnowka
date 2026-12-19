@@ -269,8 +269,7 @@ def swiatla(noc, tryb):
         pas("SM7_D", (x, P0, Z0), (x, P1, Z0), (D.XW, (P0 + P1) / 2, Z0 - 400), 12, 5 * f)
         pas("SM7_L", (x, P0, Z0), (x, P0, Z1), (D.XW, P0 - 400, (Z0 + Z1) / 2), 12, 5 * f)
         pas("SM7_P", (x, P1, Z0), (x, P1, Z1), (D.XW, P1 + 400, (Z0 + Z1) / 2), 12, 5 * f)
-        for k, y, dy in (("S", D.OS + 1321, 1), ("N", D.YR - 39, -1)):
-            pas(f"SM7R_{k}", (D.XW + 300, y, 520), (D.XW + 300, y, 2720), (D.XW + 150, y + dy * 300, 1600), 12, 3.5 * f)
+
     if wieczor:
         for k, y in (("a", -10850), ("b", -12240), ("c", D.OS + 1000), ("d", D.OS - 1000)):
             spot(f"SM1{k}", (14860, y, D.H - 20), 6.0)
@@ -285,8 +284,10 @@ def swiatla(noc, tryb):
         for k, x in (("G01", 16600), ("G02", 16600)):
             area(f"Ga_{k}", (x, -12804 if k == "G01" else -11764, 2380), (x, -12804 if k == "G01" else -11764, 0), 1900, 30, 10, (1.0, 0.93, 0.84))
     area("SM5a", (D.XW + 555, -11764, 70), (D.XW + 555, -11764, 0), 20, 3400, 6 if wieczor else 14)
-    area("SM5c", (D.XW + 282, D.OS, 90), (D.XW + 282, D.OS, 0), 20, 2480, 4 if wieczor else 8)
-    area("SM5b", (D.XW + 282, D.OS + 1594, 90), (D.XW + 282, D.OS + 1594, 0), 20, 470, 1 if wieczor else 2)
+    kl = D.K1 - D.K0 - 120
+    area("SM5c", (D.XW + 282, (D.K0 + D.K1) / 2, 90), (D.XW + 282, (D.K0 + D.K1) / 2, 0), 20, kl, (4 if wieczor else 8) * kl / 2480)
+    if D.NAROZNIK == "slupek":
+        area("SM5b", (D.XW + 282, D.OS + 1594, 90), (D.XW + 282, D.OS + 1594, 0), 20, 470, 1 if wieczor else 2)
     if tryb == "noc":
         for k, s in (("N", 1), ("S", -1)):
             area(f"SM9{k}", (D.XE - 245, D.OS + s * 1493, 244), (D.XE - 245, D.OS + s * 1493, 0), 340, 440, 3.0)
@@ -371,7 +372,7 @@ def render(nazwa, spp, szer):
     co.rotation_euler = (Vector([v / 1000 for v in cel]) - co.location).to_track_quat("-Z", "Y").to_euler()
     sc.camera = co
     kat.mkdir(parents=True, exist_ok=True)
-    sc.render.filepath = str(kat / f"{nazwa}.png")
+    sc.render.filepath = str(kat / (f"{nazwa}.png" if D.NAROZNIK == "konsola" else f"{nazwa}_wariant_{D.NAROZNIK}.png"))
     bpy.ops.render.render(write_still=True)
     print("RENDER OK", sc.render.filepath, flush=True)
 

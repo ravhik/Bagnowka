@@ -2,7 +2,7 @@ pomieszczenie: '1.06'
 nazwa: Garderoba rodziców
 kondygnacja: Parter
 powierzchnia_m2: null
-status: 'KONCEPCJA_DO_AKCEPTACJI (2026-12-18 — propozycja D1: zabudowa meblowa zamiast ścianek SW16 i SW15; model domu bez zmian do decyzji)'
+status: 'D1 PRZYJĘTA 2026-12-19 — garderoba w zabudowie meblowej (ZG-W, ZG-S zamiast SW15/SW16); Bramki 1 i 2 do akceptacji'
 posadzka:
   kod: P3
   mat: panel
@@ -19,31 +19,68 @@ meble:
   G01:
   - '1.06'
   - szafa_gard
-  - 15620
-  - -13342
-  - 2000
+  - 15565
+  - -13434
+  - 2060
   - 600
   - 2780
   - N
-  - 'Zabudowa garderoby płd. 2,0 mb: drążki długie/krótkie, 4 szuflady, kosze, LED Ga2 (wnętrze dąb/len)'
+  - 'Zabudowa otwarta płd. 2,06 mb (dąb jasny): drążki podwójne | drążek długi | 4 szuflady F4 + półki, LED Ga2 — na ścianie meblowej ZG-S (D1)'
   - II
   - na wymiar
   G02:
   - '1.06'
   - szafa_gard
-  - 15620
+  - 15565
   - -11734
-  - 2000
+  - 2060
   - 600
   - 2780
   - S
-  - 'Zabudowa garderoby płn. 2,0 mb (przy pełnej ścianie SW14): półki na buty, szuflady z organizerami, LED Ga1, rewizja SM5'
+  - 'Zabudowa otwarta płn. 2,06 mb przy SW14: półki na buty | 4 szuflady + półki | drążek długi, LED Ga1'
+  - II
+  - na wymiar
+  ZG-S:
+  - '1.06'
+  - okladzina
+  - 15565
+  - -13494
+  - 2060
+  - 60
+  - 2800
+  - S
+  - 'Ściana meblowa ZG-S gr. 60 (18 + wełna 24 + 18) zamiast SW16 — od sypialni boazeria BZ, od garderoby plecy G01 (D1)'
+  - II
+  - na wymiar
+  ZG-W1:
+  - '1.06'
+  - okladzina
+  - 15465
+  - -13494
+  - 100
+  - 850
+  - 2800
+  - W
+  - 'Ściana meblowa ZG-W gr. 100 (dąb F2 od przejścia) — odcinek płd. z kieszenią drzwi kasetowych i lustrem 600 × 1900 (D1)'
+  - II
+  - na wymiar
+  ZG-W2:
+  - '1.06'
+  - okladzina
+  - 15465
+  - -11884
+  - 100
+  - 750
+  - 2800
+  - W
+  - 'Ściana meblowa ZG-W — odcinek płn. do muru SW15 przy łazience; puszka TS06 w przestrzeni 64 mm (D1)'
   - II
   - na wymiar
 koncepcja_2026_12_18:
   zrodlo_geometrii: Srodowisko/narzedzia/pt2/syp_dane.py
   arkusze: [01_funkcja/F-1.06_1.07_01_Rzut, '01_funkcja/F-1.06_1.07_02_Rozwiniecia (widoki E, F, G)']
   wizualizacje: [02_wnetrze/06a_Garderoba_Wieczor]
+  decyzja_D1_status: przyjęta przez inwestora 2026-12-19 (P-145) — wprowadzona do budynek.yaml i meble G01, G02, ZG-S, ZG-W1, ZG-W2
   decyzja_D1: >-
     Ścianki SW16 i SW15 (odcinek przy garderobie, y −13,48…−11,12) zastąpione ścianami meblowymi ZG-S (gr. 60: 18 + wełna 24 + 18,
     od sypialni boazeria BZ) i ZG-W (gr. 100: 18 + 64 + 18, od przejścia dąb F2, kieszeń drzwi kasetowych 800, lustro 600 × 1900).

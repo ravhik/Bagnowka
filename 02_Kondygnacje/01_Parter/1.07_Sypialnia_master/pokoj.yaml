@@ -2,7 +2,7 @@ pomieszczenie: '1.07'
 nazwa: Sypialnia rodziców
 kondygnacja: Parter
 powierzchnia_m2: null
-status: 'KONCEPCJA_DO_AKCEPTACJI (2026-12-18 — ściana TV i szafa w jednej linii dębu, Sony 75″, boazeria z LED za łóżkiem, decyzje D1–D5)'
+status: 'KONCEPCJA_DO_AKCEPTACJI (2026-12-19: D1 i D2 przyjęte; ściana TV rev. 3 — konsola od rośliny do szafy zamiast witryny)'
 posadzka:
   kod: P3
   mat: panel
@@ -94,10 +94,10 @@ meble:
   - 13715
   - -16700
   - 290
-  - 2600
+  - 3188
   - 480
   - E
-  - Konsola STOJĄCA 260 × 35 × 48 (w modelu domu korpus od lica zabudowy TV, front 14,005) z cokołem cofniętym 80 i LED SM5c, fronty F4 push
+  - Konsola STOJĄCA 318,8 × 35 × 48 od rośliny do boku szafy (domyka narożnik; w modelu domu korpus od lica zabudowy TV), cokół cofnięty 80 z LED SM5c, fronty F4 4 × 65 + 58,8
   - II
   - na wymiar
   B08:
@@ -136,14 +136,13 @@ koncepcja_2026_12_18:
   wizualizacje: [07a_Sypialnia_Sciana_TV_Wieczor, 07f_Sciana_TV_Seans, 07b_Sypialnia_Lozko_Wieczor, 07c_Przejscie_LED_nocny, 07d_Sypialnia_Dzien, 07e_Przejscie_Szafa_Dzien]
   elementy_poza_modelem_domu:
     PTV: zabudowa za TV 2400 × 1700 × 69 (MDF lakier 98A196 na ramie 50), LED SM7 na tylnym obwodzie (halo), wycięcie 900 × 450 na uchwyt
-    REG: regał w narożniku przy szafie 588 × 350 × 2780 (dół szafka F4, góra półki dąb, LED pionowe SM7, cokół z LED SM5b)
     BZ: boazeria dąb F2 h 1300 gr. 40 za łóżkiem (ściana wsch. + płn.), LED SM8 w górnej krawędzi
     KK: kinkiety z ruchomą głowicą h 1150 na osiach szafek nocnych
     SZP-bok: bok szafy od sypialni F4 kaszmir
   decyzje_do_akceptacji:
-    D1: garderoba w zabudowie meblowej zamiast SW16 i SW15 przy garderobie (zob. 1.06/pokoj.yaml)
-    D2: drzwi D-1.07 z zawiasami po stronie wsch. (budynek.yaml bez zmian do akceptacji) — wariant PB blokuje 2 skrzydła szafy
+    D1: PRZYJĘTA 2026-12-19 (P-145) — garderoba w zabudowie meblowej, wprowadzone do budynek.yaml i 1.06/pokoj.yaml
+    D2: PRZYJĘTA 2026-12-19 (P-146) — drzwi D-1.07 z zawiasami po stronie wsch., wprowadzone do budynek.yaml
     D3: boazeria dębowa z LED zamiast tapety za łóżkiem
-    D4: ściana TV rev. 2 — zabudowa z płyt 98A196 z halo LED, konsola stojąca z cofniętym cokołem, regał w narożniku przy szafie (mniej dębu)
+    D4: ściana TV rev. 3 — zabudowa z płyt 98A196 z halo LED, konsola stojąca z cofniętym cokołem od rośliny do szafy (witryna odrzucona 2026-12-19, P-147)
     D5: kinkiety z ruchomą głowicą + LED nocny pod szafkami z czujnikami ruchu (zastępuje LN02, PNO02)
   bramka_3_propozycje: syp_dane.PUNKTY — 29 zmian punktów (w tym 4 błędy bazy KL8, TH02, N3, N4 — reguła KP-01/KP-02); punkty_parter_baza.json bez zmian do akceptacji

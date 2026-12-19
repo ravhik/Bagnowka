@@ -1214,25 +1214,62 @@ meble:
   G01:
   - '1.06'
   - szafa_gard
-  - 15620
-  - -13342
-  - 2000
+  - 15565
+  - -13434
+  - 2060
   - 600
   - 2780
   - N
-  - 'Zabudowa garderoby płd. 2,0 mb: drążki długie/krótkie, 4 szuflady, kosze, LED Ga2 (wnętrze dąb/len)'
+  - 'Zabudowa otwarta płd. 2,06 mb (dąb jasny): drążki podwójne | drążek długi | 4 szuflady F4 + półki, LED Ga2 — na ścianie
+    meblowej ZG-S (D1)'
   - II
   - na wymiar
   G02:
   - '1.06'
   - szafa_gard
-  - 15620
+  - 15565
   - -11734
-  - 2000
+  - 2060
   - 600
   - 2780
   - S
-  - 'Zabudowa garderoby płn. 2,0 mb (przy pełnej ścianie SW14): półki na buty, szuflady z organizerami, LED Ga1, rewizja SM5'
+  - 'Zabudowa otwarta płn. 2,06 mb przy SW14: półki na buty | 4 szuflady + półki | drążek długi, LED Ga1'
+  - II
+  - na wymiar
+  ZG-S:
+  - '1.06'
+  - okladzina
+  - 15565
+  - -13494
+  - 2060
+  - 60
+  - 2800
+  - S
+  - Ściana meblowa ZG-S gr. 60 (18 + wełna 24 + 18) zamiast SW16 — od sypialni boazeria BZ, od garderoby plecy G01 (D1)
+  - II
+  - na wymiar
+  ZG-W1:
+  - '1.06'
+  - okladzina
+  - 15465
+  - -13494
+  - 100
+  - 850
+  - 2800
+  - W
+  - Ściana meblowa ZG-W gr. 100 (dąb F2 od przejścia) — odcinek płd. z kieszenią drzwi kasetowych i lustrem 600 × 1900 (D1)
+  - II
+  - na wymiar
+  ZG-W2:
+  - '1.06'
+  - okladzina
+  - 15465
+  - -11884
+  - 100
+  - 750
+  - 2800
+  - W
+  - Ściana meblowa ZG-W — odcinek płn. do muru SW15 przy łazience; puszka TS06 w przestrzeni 64 mm (D1)
   - II
   - na wymiar
   B01:
@@ -1316,11 +1353,11 @@ meble:
   - 13715
   - -16700
   - 290
-  - 2600
+  - 3188
   - 480
   - E
-  - Konsola STOJĄCA 260 × 35 × 48 (w modelu domu korpus od lica zabudowy TV, front 14,005) z cokołem cofniętym 80 i LED SM5c,
-    fronty F4 push
+  - Konsola STOJĄCA 318,8 × 35 × 48 od rośliny do boku szafy (domyka narożnik; w modelu domu korpus od lica zabudowy TV),
+    cokół cofnięty 80 z LED SM5c, fronty F4 4 × 65 + 58,8
   - II
   - na wymiar
   B08:

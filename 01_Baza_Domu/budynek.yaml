@@ -39,8 +39,8 @@ sciany:                             # kond: 0 parter | 1 piętro; klasa: zewn | 
   SW12:  {kond: 0, opis: "1.04 | 1.02, 1.05", klasa: nosna, rdzen: [[13900, -7609, 14020, -7369], [14940, -7609, 17640, -7369]], ociep: [], mat: [SILIKAT], pb: SN1, k: W-1}
   SW13:  {kond: 0, opis: "1.05 | 1.02", klasa: dzialowa, rdzen: [[15480, -8329, 15600, -7609], [15480, -9899, 15600, -9249]], ociep: [], mat: [SILIKAT], pb: SD, k: ""}
   SW14:  {kond: 0, opis: "1.05 | 1.06", klasa: dzialowa, rdzen: [[15600, -11119, 17640, -10999]], ociep: [], mat: [SILIKAT], pb: SD, k: ""}
-  SW15:  {kond: 0, opis: "1.07 | 1.05, 1.06", klasa: dzialowa, rdzen: [[15480, -11779, 15600, -9899], [15480, -13479, 15600, -12699]], ociep: [], mat: [SILIKAT], pb: SD, k: ""}
-  SW16:  {kond: 0, opis: "1.06 | 1.07 (płd.)", klasa: dzialowa, rdzen: [[15600, -13479, 17640, -13359]], ociep: [], mat: [SILIKAT], pb: SD, k: ""}
+  SW15:  {kond: 0, opis: "1.07 | 1.05 (odcinek przy garderobie y −13,48…−11,12 zastąpiony ścianą meblową ZG-W — decyzja D1, P-145)", klasa: dzialowa, rdzen: [[15480, -11119, 15600, -9899]], ociep: [], mat: [SILIKAT], pb: SD, k: ""}
+  # SW16 (PB: 1.06 | 1.07, rdzeń [15600, −13479, 17640, −13359]) — NIE WZNOSIĆ: zastąpiona ścianą meblową ZG-S zabudowy garderoby 1.06 (decyzja D1 inwestora 2026-12-19, P-145)
   SW17:  {kond: 0, opis: "1.02 | 1.07", klasa: dzialowa, rdzen: [[13640, -10019, 14360, -9899], [15280, -10019, 15480, -9899]], ociep: [], mat: [SILIKAT], pb: SD, k: ""}
   # ------------------------------------------------------------ piętro
   PZ1: {kond: 1, opis: "Piętro — ściana płn. (kolankowa)", klasa: zewn, rdzen: [[2530, -3919, 17730, -3679]], ociep: [[2330, -3679, 17930, -3479]], mat: [SILIKAT, EPS], pb: SZ1, k: W-2, gora: kolanko}
@@ -80,8 +80,8 @@ otwory:                             # strona — kierunek zewnętrzny (W, E, N, 
   D-1.04:  {kond: 0, typ: drzwi, podtyp: "80 × 205", rect: [14020, -7609, 14940, -7369], z: [0, 2080], pom: "1.04", strona: H, skrzydlo: {zawias: [14075, -7384], szer: 810, kier: N}, nadproze: Nw/92/24, zrodlo: "PB D1, K01"}
   D-1.03:  {kond: 0, typ: drzwi, podtyp: "80 × 205", rect: [12620, -8559, 13540, -8319], z: [0, 2080], pom: "1.03", strona: H, skrzydlo: {zawias: [13485, -8334], szer: 810, kier: N}, nadproze: Nw/92/24a, zrodlo: "PB D2, K01"}
   D-1.05:  {kond: 0, typ: drzwi, podtyp: "80 × 205", rect: [15480, -9249, 15600, -8329], z: [0, 2080], pom: "1.05", strona: V, skrzydlo: {zawias: [15495, -8384], szer: 810, kier: W}, zrodlo: "PB D2, K01"}
-  D-1.06:  {kond: 0, typ: drzwi, podtyp: "80 × 205, kasetowe", rect: [15480, -12699, 15600, -11779], z: [0, 2080], pom: "1.06", strona: V, skrzydlo: {zawias: [15495, -11834], szer: 810, kier: W}, zrodlo: "PB D2, K01"}
-  D-1.07:  {kond: 0, typ: drzwi, podtyp: "80 × 205", rect: [14360, -10019, 15280, -9899], z: [0, 2080], pom: "1.07", strona: H, skrzydlo: {zawias: [14415, -10004], szer: 810, kier: S}, zrodlo: "PB D1, K01"}
+  D-1.06:  {kond: 0, typ: drzwi, podtyp: "80 × 210, kasetowe w ścianie meblowej ZG-W (D1, P-145)", rect: [15465, -12644, 15565, -11884], z: [0, 2100], pom: "1.06", strona: V, skrzydlo: {zawias: [15515, -11884], szer: 800}, kieszen: [15485, -13464, 15545, -12644], uwagi: "skrzydło chowane w kieszeni ściany meblowej (bez łuku otwierania); otwór w zabudowie, nie w murze", zrodlo: "koncepcja 1.06/1.07 2026-12-18, decyzja D1 2026-12-19"}
+  D-1.07:  {kond: 0, typ: drzwi, podtyp: "80 × 205", rect: [14360, -10019, 15280, -9899], z: [0, 2080], pom: "1.07", strona: H, skrzydlo: {zawias: [15225, -10004], szer: 810, kier: S}, uwagi: "zawiasy po stronie wsch. (decyzja D2 2026-12-19, P-146; PB: zach.) — otwarte skrzydło nie blokuje szafy SZ-P", zrodlo: "PB D1, K01; D2"}
   # ------------------------------------------------------------ piętro
   O8-2.02: {kond: 1, typ: okno, podtyp: "RU", rect: [2530, -8085, 2770, -6885], z: [3530, 5430], pom: "2.02", strona: W, podzial: [1.0], nadproze: Nw/120/24, zrodlo: "PB A02 hp 30, 190/120; A05"}
   O8-2.01: {kond: 1, typ: okno, podtyp: "RU", rect: [2530, -10085, 2770, -8885], z: [3530, 5430], pom: "2.01", strona: W, podzial: [1.0], nadproze: Nw/120/24, zrodlo: "PB A02, A05"}
@@ -241,6 +241,8 @@ pomieszczenia:                      # powierzchnie PB; wielokąty liczone z ukł
   "2.06": {nazwa: "Pokój (siłownia)", pow_pb: 27.64, punkt: [13000, -15000], wys: 9999, posadzka: P3}
   "2.07": {nazwa: "Pom. gospodarcze", pow_pb: 3.66, punkt: [6000, -12000], wys: 9999, posadzka: P1}
 granice:                            # podziały umowne otwartych przestrzeni (linie) [x0, y0, x1, y1]
+  - [15565, -13434, 17640, -13434]   # 1.06 | 1.07 — lico zabudowy G01 od garderoby (ściana meblowa ZG-S, D1)
+  - [15565, -13434, 15565, -11119]   # 1.06 | 1.07 — lico ściany meblowej ZG-W od garderoby (D1)
   - [6455, -13200, 6455, -8960]       # 1.11 | 1.10
   - [9005, -12580, 13460, -12580]     # 1.10 | 1.09
   - [9005, -13200, 9005, -12580]
