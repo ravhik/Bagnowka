@@ -112,12 +112,12 @@ punkty:
   typ: EL-KL
   pom: '1.13'
   br: sterowanie
-  xy: [4640, -8825]
+  xy: [4620, -8695]
   z: 1100
   rot: 180
   mont: sciana
   par: {klaw: 1}
-  opis: 'Przycisk 1-klaw. 24 V po lewej stronie wejścia (poza strefą skrzydła pivotowego): ręczne zał./wył. Sp1+Sp2'
+  opis: 'Przycisk 1-klaw. 24 V na licu obudowy pionu S1 po lewej stronie wejścia (poza strefą skrzydła pivotowego): ręczne zał./wył. Sp1+Sp2'
   rozdz: R-AUT
   obwod: — (SELV 24 V z PS24)
   kabel: C109b
@@ -420,8 +420,8 @@ punkty:
   typ: EL-GN2
   pom: '1.13'
   br: gniazda
-  xy: [3735, -7918]
-  z: 1200
+  xy: [3735, -7840]
+  z: 1340
   rot: 90
   mont: sciana
   opis: 'Spiżarnia, ściana zach. PW-2 za mikrofalówką (2 × 2P+Z, obwód RA-Q27)'
@@ -1013,13 +1013,13 @@ led:
   pom: '1.13'
   rodzaj: profil
   linie:
-  - - [4680, -7240]
+  - - [4175, -7240]
     - [5980, -7240]
   lm_m: 600
   cct: 4000 K
   cri: ≥ 80
   ster: IO1.DO06
-  opis: LED pod półką nad oknem O11 (doświetla wolny blat przeładunkowy)
+  opis: LED pod półką PN0 od regału PW nad oknem O11 do PE1 (doświetla cały blat północny)
   obwod: RA-Q02
   z: 2045
 - id: Ku6

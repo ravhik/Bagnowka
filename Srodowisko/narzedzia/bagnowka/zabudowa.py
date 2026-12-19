@@ -298,8 +298,12 @@ class Ciag:
                 self.plyta(mid, "panel nad drzwiami", (pa, pb), (-g - f, -g), (a + 1.5, b - 1.5), fm, "4 × ABS")
             self.plyta(mid, "podsufitka ościeża", (x0, x1), (-g, 40), (a, a + self.t), "F2", "przód ABS 1", plan=False)
             if piv:
-                # Okładzina dębowa ościeża tunelu (lewy bok przy lodówce i prawy bok przy słupku piekarnika — poza torem skrzydła)
+                # Okładzina dębowa ościeża tunelu + 6 wąskich półeczek dębowych (szer. 18 cm) po prawej od osi pivotu (jak na zdjęciu ref., 0 kolizji z torem skrzydła!)
                 self.plyta(mid, "okładzina ościeża P", (x1 - self.t, x1), (-g + 60, 0), (0, a), "F2", "przód ABS 1", plan=False)
+                xp0 = x_osi + 46
+                self.plyta(mid, "przegroda półek tunelu", (xp0, xp0 + self.t), (-g + 60, 0), (0, a), "F2", "przód ABS 1", plan=False)
+                for zp in (300, 600, 900, 1200, 1500, 1850):
+                    self.plyta(mid, "półka tunelu pivot", (xp0 + self.t, x1 - self.t), (-g + 65, -8), (zp, zp + self.t), "F2", "przód ABS 1", plan=False)
                 self.okucia += [dict(ciag=self.id, modul=mid, okucie="zawias pivotowy podłogowo-sufitowy z samozamykaczem i blokadą 90° (ref. FritsJurgens System M+)", szt=1),
                                 dict(ciag=self.id, modul=mid, okucie="zatrzask magnetyczny, uszczelka w ościeżu", szt=1)]
             else:
@@ -378,12 +382,14 @@ class Ciag:
             self.czesci[mid].append(pudlo(x, x + 8, -t - 10, -t - 2, z0 + 40, z1 - 30, "LED", nazwa="LED " + m.get("led", "Ku5"), plan=False, widok=False))
 
     def regal(self, m, mid, x0, x1):
-        """Regał otwarty: boki, półki (polki = wierzch niższej krawędzi), dno 60 mm nad posadzką opcjonalnie."""
+        """Regał otwarty: boki (opcjonalnie boki_z0 = {L/P: z0} dla otwartego narożnika pod blatem), półki."""
         t, g, (z0, z1) = self.t, self.gl, (self.z0, self.z1)
+        bz0 = m.get("boki_z0", {})
         for a, b, n in ((x0, x0 + t, "L"), (x1 - t, x1, "P")):
             if m.get("bez_bokow") != n:
-                self.plyta(mid, "bok " + n, (a, b), (-g, 0), (z0, z1), "F3", "przód ABS 1")
-        w = [x0 + t, x1 - (t if m.get("bez_bokow") != "P" else 0)]
+                za = bz0.get(n, z0)
+                self.plyta(mid, "bok " + n, (a, b), (-g, 0), (za, z1), "F3", "przód ABS 1")
+        w = [x0 + (t if m.get("bez_bokow") != "L" else 0), x1 - (t if m.get("bez_bokow") != "P" else 0)]
         for z in m["polki"] + ([z1 - t] if z1 > 1000 else []):
             self.plyta(mid, "półka regału", w, (-g + 2, 0), (z, z + t), "F3", "przód ABS 1", plan=False)
         self.okucia.append(dict(ciag=self.id, modul=mid, okucie="podpórka półki z blokadą", szt=4 * len(m["polki"])))

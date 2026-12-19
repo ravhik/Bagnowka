@@ -10,7 +10,7 @@ SERIA = [  # (plik, scena, kamera)
     ("08_zaslona_zsunieta", "F", "C4"), ("09_zaslona_rozsunieta", "zaslona", "C4"), ("10_kacik_kawowy", "F", "K1"), ("11_lodowka_bez_zgody", "F", "F1"), ("11_lodowka_po_zgodzie", "Z", "F1"),
     ("12a_drzwi_zamkniete", "F", "D1"), ("12b_drzwi_w_polowie", "spiz45", "D1"), ("12c_spizarnia_i_piekarnik_otwarte", "praca", "D1"), ("13_przejscie_i_polki", "spiz", "S1"), ("14_panel_tablet_wlacznik", "F", "T1"),
     ("15a_modul_dzis", "F", "U1"), ("15b_modul_otwarty", "schody_otw", "U1"), ("15c_modul_pies", "P", "U1"), ("16a_elewacja", "F", "E1"), ("16b_elewacja_otwarta", "wszystko_otw", "E1"), ("16c_elewacja_pies", "P", "E1"),
-    ("17a_robot_jadalnia", "robot_wyj", "R1"), ("17b_robot_wyjazd", "robot_wyj", "R2"), ("18_spizarnia_blat", "F", "V08"), ("19_spizarnia_regal", "F", "V09"), ("20_szuflady", "szuflady", "C3"), ("21_wieczor_gotowanie", "F", "N1"), ("22_wieczor_kolacja", "F", "N2"), ("23_rzut", "F", "P1")]
+    ("17a_robot_jadalnia", "robot_wyj", "R1"), ("17b_robot_wyjazd", "robot_wyj", "R2"), ("18_spizarnia_blat", "F", "V08"), ("19_spizarnia_regal", "F", "V09"), ("20_spizarnia_strefa_drzwi", "F", "V07"), ("20_szuflady", "szuflady", "C3"), ("21_wieczor_gotowanie", "F", "N1"), ("22_wieczor_kolacja", "F", "N2"), ("23_rzut", "F", "P1")]
 if __name__ == "__main__":
     pon = "--ponow" in sys.argv                                              # --ponow: wskazane pliki renderuje od nowa (nadpisuje)
     tryb, wyb = sys.argv[1], [a for a in sys.argv[2:] if not a.startswith("--")]

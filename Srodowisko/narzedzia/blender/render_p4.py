@@ -18,7 +18,10 @@ WIDOKI.update({
     "U1": ("Moduł uniwersalny pod schodami", (9950, -11900, 1650), (8330, -9650, 520), 27, "dzien", None, 1.5, 1.15),
     "F1": ("Lodówka względem frontów", (5450, -11650, 1500), (4330, -9650, 1180), 27, "dzien", None, 1.2, .85),
     "L1": ("Stół i półwysep — lampy", (10300, -12800, 1450), (5600, -11300, 1150), 24, "dzien", None, 1.7, .7),
+    "V07": ("Spiżarnia — strefa przy drzwiach (ściana płd.)", (5120, -7480, 1460), (4920, -8825, 1120), 17, "sztuczne", None, 1.35, 1.1),
 })
+BALANS.update(V07=4150)
+TINTA.update(V07=-14)
 
 
 def trawertyn():
