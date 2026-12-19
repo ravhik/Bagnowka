@@ -7,7 +7,7 @@
 |---|---|---|---|---|---|---|
 | `AU03` | T | 16980, -10250, 2660 | SUFIT | AUDIO-1.14 | — / wzmacniacz strefowy RACK 1.14 (AirPlay 2 / Spotify Connect) | Głośnik sufitowy stereo-single IP65 z backboxem akustycznym w suficie GK nad prysznicem (sterowanie z telefonu) |
 | `CAM03` | T | 17910, -9970, 2800 | SUFIT | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, bok wschodni. |
-| `GN-WC` | G | 17415, -9265, 1050 | W | RPral | RPral-Q10 / — | Gniazdo 2P+Z + USB-C IP44 z klapką przy sedesie (ładowarka do telefonu, na przedściance E w osi przycisku Geberit, pod półką odkładczą +120 cm, strefa 3 >115 cm od wejścia kabiny) |
+| `GN-WC` | G | 17515, -9169, 760 | W | RPral | RPral-Q10 / — | Dyskretne gniazdo 2P+Z + USB-C IP44 z klapką NA PÓŁNOCNYM BOKU przedścianki WC (niewidoczne z frontu Geberitu!, h+76 tuż przy półce tel. na stojaku WC 3w1, strefa 3) |
 | `GN50a` | G | 15820, -7740, 1150 | S | RPral | RPral-Q10 / — | 2×2P+Z IP44 UKRYTE od spodu szafki lustrzanej — strona LEWA (strefa 3) |
 | `GN50b` | G | 17420, -7740, 1150 | S | RPral | RPral-Q10 / — | 2×2P+Z IP44 UKRYTE od spodu szafki lustrzanej — strona PRAWA (strefa 3) |
 | `GN89a` | G | 15880, -7634, 1350 | S | RPral | RPral-Q10 / stałe | 1×2P+Z IP44 WEWNĄTRZ szafki lustrzanej — strona LEWA (szczoteczka/golarka) |
@@ -29,7 +29,7 @@
 | `Ł2g` | L | 16620, -7720, 2660 | SUFIT | RPral | RPral-Q02 / PWM1.CH4 | Taśma LED 3000K CRI≥95 w zabudowie sufitu GK NAD szafką lustrzaną 196 cm |
 | `Ł3` | L | 16620, -8120, 250 | S | RPral | RPral-Q02 / PWM1.CH1-2 | Taśma LED CCT nocna pod szafką umywalkową 196 cm (h+25), ≈1,9 m, IP65 |
 | `Ł6` | L | 16170, -10430, 2660 | SUFIT | RPral | RPral-Q03 / IO2.DO01 | Oprawa wpuszczana w sufit GK IP65 24V SELV 60° (kabina W) |
-| `Ł6-LED` | L | 16520, -10900, 2660 | SUFIT | RPral | RPral-Q02 / PWM1.CH3 | Klimatyczny LED 2700K: pływający sufit GK w kabinie (obwód W+S+E) + wnęka SW14 od ściany do ściany 179 cm IP67 (24V SELV) |
+| `Ł6-LED` | L | 16520, -10920, 2660 | SUFIT | RPral | RPral-Q02 / PWM1.CH3 | Klimatyczny LED 2700K TYLKO przy ścianie S (SW14, od garderoby 1.06): nisza sufitu GK 179 cm + wnęka kosmetyczna 179 cm IP67 (24V SELV) |
 
 ## 2. Instalacje sanitarne WOD-KAN (5 przyborów)
 | ID | Przybór | DN [mm] | ZW / CW / Cyrk. | h [mm] | Pion | Źródło |

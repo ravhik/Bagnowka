@@ -457,28 +457,20 @@ def powloka(M_):
     # Strop żelbetowy górny (nad sufitem podwieszanym, h=2800 — widoczny w szczelinach świetlnych!)
     box("Strop_gorny", (D.XW - 40, D.YS - 40, D.H_STROP - 25, D.XE + 40, D.YN + 40, D.H_STROP + 160), M_["sufit"], bevel=0)
 
-    # PODWIESZANY SUFIT GK H2 (h=2660 mm) Z 2 WNĘKAMI LED:
-    # 1) Nisza LED nad szafką lustrzaną N (y = -7790..-7634, pełna szer. 199 cm)
-    # 2) Pływająca wyspa GK nad prysznicem z obwodową szczeliną świetlną 95 mm wzdłuż ścian W, S i E!
+    # PODWIESZANY SUFIT GK H2 (h=2660 mm) Z 2 RÓWNOLEGŁYMI NISZAMI LED (N nad lustrem + S nad prysznicem SW14!):
+    # Wnęka LED nad prysznicem TYLKO wzdłuż ściany południowej SW14 (sąsiadującej z garderobą 1.06)!
     sn = D.KABINA["sufit_nisza"]
-    sz = sn["szer_szczeliny"]       # 95 mm
     z_gk = D.H                      # 2660 mm
     z_top = D.H_STROP - 20          # 2780 mm
 
-    # Główna płyta sufitu podwieszanego GK (od niszy nad lustrem -7790 do linii kabiny -9920)
-    box("Sufit_GK_glowny", (D.XW - 10, sn["y_start"], z_gk, D.XE + 10, D.YN_G - 155, z_top), M_["sufit"], bevel=1.5)
-    # Pływająca płyta GK nad kabiną (odsunięta o 95 mm od ścian W, S i przedścianki E!)
-    box("Sufit_GK_prysznic", (D.XW_G + sz, D.YS_G + sz, z_gk, D.ZAB_E["x_lico"] - sz, sn["y_start"] + 5, z_top), M_["sufit"], bevel=1.5)
-    # Pasek sufitu nad przedścianką E w strefie kabiny (domknięty z boku)
-    box("Sufit_GK_nad_E", (D.ZAB_E["x_lico"], D.YS_G - 10, z_gk, D.XE + 10, sn["y_start"] + 5, z_top), M_["sufit"], bevel=1.0)
+    # Jednolita gładka płyta sufitu GK od ściany W do E i od niszy S (-10874) do niszy N (-7789) — ZERO szczelin na W i E!
+    box("Sufit_GK_glowny", (D.XW - 10, sn["y_krawedz"], z_gk, D.XE + 10, D.YN_G - 155, z_top), M_["sufit"], bevel=1.5)
 
-    # Taśmy LED w szczelinach sufitowych GK:
-    # a) Nad szafką lustrzaną (Ł2g, 3000K — ukryta w rancie płyty GK przy y = -7790)
+    # Taśmy LED w 2 symetrycznych niszach sufitowych GK (N i S):
+    # a) Nad szafką lustrzaną N (Ł2g, 3000K)
     box("LED_L2g_profil", (D.XW_G + 20, D.YN_G - 152, z_gk + 12, D.XE_G - 20, D.YN_G - 135, z_gk + 24), M_["led_szafka"], bevel=0)
-    # b) Obwodowy klimatyczny LED 2700K w pływającym suficie prysznica (W + S + E!)
-    box("LED_Sufit_S", (D.XW_G + sz + 6, D.YS_G + sz - 14, z_gk + 12, D.ZAB_E["x_lico"] - sz - 6, D.YS_G + sz + 2, z_gk + 24), M_["led_sufit"], bevel=0)
-    box("LED_Sufit_W", (D.XW_G + sz - 14, D.YS_G + sz + 6, z_gk + 12, D.XW_G + sz + 2, sn["y_start"] - 10, z_gk + 24), M_["led_sufit"], bevel=0)
-    box("LED_Sufit_E", (D.ZAB_E["x_lico"] - sz - 2, D.YS_G + sz + 6, z_gk + 12, D.ZAB_E["x_lico"] - sz + 14, sn["y_start"] - 10, z_gk + 24), M_["led_sufit"], bevel=0)
+    # b) Nad prysznicem TYLKO wzdłuż ściany S (SW14 — 179 cm od ściany do ściany, równolegle nad wnęką kosmetyczną!)
+    box("LED_Sufit_S", (D.XW_G + 10, sn["y_krawedz"] - 14, z_gk + 12, D.ZAB_E["x_lico"] - 10, sn["y_krawedz"] + 2, z_gk + 24), M_["led_sufit"], bevel=0)
 
     # Ściana północna (SW12) — dół gres, góra od +850 do +2800 płytka ryflowana 3D!
     box("Sciana_N_dol", (D.XW, D.YN_G, 0, D.XE, D.YN + 240, 855), M_["gres_ns"], bevel=0)
@@ -553,10 +545,8 @@ def powloka(M_):
     box("ZabE_prysznic", (ze["x_lico"], D.YS - 120, 0, D.XE, ze["y_split"], D.H_STROP), M_["gres_ew"], bevel=1.5)
     box("ZabE_WC_dol", (ze["x_lico"], ze["y_split"], 0, D.XE, ze["y1"], ze["z_wc_polka"]), M_["gres_ew"], bevel=1.5)
     box("ZabE_WC_polka", (ze["x_lico"] - 3, ze["y_split"], ze["z_wc_polka"] - 14, D.XE, ze["y1"], ze["z_wc_polka"] + 6), M_["gres_pod"], bevel=1.5)
-    # Zlicowana szafka dębowa nadstelażowa nad otwartą półką odkładczą na telefon (+120..+136 cm!)
+    # Zlicowana MONOLITYCZNA szafka dębowa nadstelażowa od razu nad Geberitem (+121,5..+264,5 cm — BEZ otwartej półki!)
     ym = (ze["y_split"] + ze["y1"]) / 2.0
-    # Tylna ścianka i boki półki odkładczej (+1200..+1360) wyłożone gresem
-    box("ZabE_nisza_tyl", (D.XE - 25, ze["y_split"], ze["z_wc_polka"], D.XE, ze["y1"], ze["z_szafka0"]), M_["gres_ew"], bevel=0)
     box("ZabE_szafka_korp", (ze["x_lico"] + 20, ze["y_split"] + 6, ze["z_szafka0"], D.XE - 2, ze["y1"] - 6, ze["z_szafka1"]), M_["dab"], bevel=1.0)
     box("ZabE_front_S", (ze["x_lico"], ze["y_split"] + 4, ze["z_szafka0"], ze["x_lico"] + 19, ym - 2, ze["z_szafka1"]), M_["dab"], bevel=1.5)
     box("ZabE_front_N", (ze["x_lico"], ym + 2, ze["z_szafka0"], ze["x_lico"] + 19, ze["y1"] - 4, ze["z_szafka1"]), M_["dab"], bevel=1.5)
@@ -572,28 +562,31 @@ def kabina_radaway_i_armatura(M_):
     box("Odplyw_ramka", (od["x0"], od["y0"], 0, od["x1"], od["y1"], 3), M_["stal_c"], bevel=0.5)
     box("Odplyw_ruszt", (od["x0"] + 5, od["y0"] + 5, 1, od["x1"] - 5, od["y1"] - 5, 4), M_["armatura"], bevel=0.5)
 
-    # KABINA RADAWAY ESSENZA PRO DWJ (179×200 cm, BEZ górnej szyny przesuwnej — czyste szkło + zawiasy + wspornik!)
-    # 1) Stała tafla wschodnia (990 mm, x=16425..17415, z=0..2000)
-    box("Radaway_stala", (kb["x_stala0"] + 4, ys - 4, 4, kb["x_stala1"] - 10, ys + 4, kb["z1"]), M_["szklo"], bevel=0.5)
-    # Minimalistyczny profil przyścienny U po str. E + dolna listwa uszczelniająca
+    # KABINA 3-ELEMENTOWA RADAWAY ESSENZA PRO DWJ+S (179×200 cm, stal szczotkowana):
+    # 1) Stała tafla W (300 mm — osłania wiszące ręczniki L05 i zapewnia +20 cm czystego luzu dla drzwi!)
+    box("Radaway_stalaW", (kb["x_stalaW0"] + 10, ys - 4, 4, kb["x_stalaW1"] - 4, ys + 4, kb["z1"]), M_["szklo"], bevel=0.5)
+    box("Radaway_profil_W", (kb["x0"] - 1, ys - 9, 0, kb["x0"] + 14, ys + 9, kb["z1"]), M_["armatura"], bevel=1.0)
+    # Krótki dyskretny wspornik przyścienny dla stałej tafli W (30 cm)
+    box("Radaway_wspW_uchw", (kb["x_stalaW1"] - 44, ys - 11, kb["z1"] - 36, kb["x_stalaW1"] - 6, ys + 11, kb["z1"] + 2), M_["armatura"], bevel=2.0)
+    rura_krzywa("Radaway_wspornikW", [(kb["x_stalaW1"] - 25, ys - 6, kb["z1"] - 18), (kb["x0"] - 2, ys - 290, kb["z1"] - 18)], 6.5, M_["armatura"])
+    walec("Radaway_wspW_roz", (ys - 290, kb["z1"] - 18), 16, kb["x0"] - 2, kb["x0"] + 10, M_["armatura"], os_="x", seg=20)
+    # 2) Drzwi uchylne wahadłowe 180° (740 mm, x=15925..16665 — ZERO kolizji z ręcznikami i WC!)
+    box("Radaway_drzwi", (kb["x_drzwi0"] + 4, ys - 4, 10, kb["x_drzwi1"] - 4, ys + 4, kb["z1"]), M_["szklo"], bevel=0.5)
+    # 3) Stała tafla E (750 mm, x=16665..17415 — chroni strefę WC) + profil U + skośny wspornik do ściany E
+    box("Radaway_stalaE", (kb["x_stala0"] + 4, ys - 4, 4, kb["x_stala1"] - 10, ys + 4, kb["z1"]), M_["szklo"], bevel=0.5)
     box("Radaway_profil_E", (kb["x1"] - 14, ys - 9, 0, kb["x1"] + 1, ys + 9, kb["z1"]), M_["armatura"], bevel=1.0)
     box("Radaway_listwa_D", (kb["x0"], ys - 6, 0, kb["x1"], ys + 6, 9), M_["armatura"], bevel=1.0)
-    # 2) Drzwi uchylne zachodnie (800 mm, x=15633..16421, z=10..2000)
-    box("Radaway_drzwi", (kb["x_drzwi0"] + 8, ys - 4, 10, kb["x_drzwi1"] - 4, ys + 4, kb["z1"]), M_["szklo"], bevel=0.5)
-    # Przezroczysta magnetyczna listwa domykowa na ścianie W (dyskretny profil)
-    box("Radaway_profil_W", (kb["x0"] - 1, ys - 8, 0, kb["x0"] + 10, ys + 8, kb["z1"]), M_["armatura"], bevel=1.0)
-    # 3) 2 precyzyjne zawiasy szkło-szkło Radaway Essenza Pro (stal szczotkowana, płaskie od wewnątrz!)
+    # 4) 2 precyzyjne zawiasy szkło-szkło Radaway Essenza Pro (stal szczotkowana, x=16665)
     xz = kb["x_zawias"]
     for hz in (310, 1690):
-        box(f"Radaway_zawias_plyt_{hz}", (xz - 48, ys - 7, hz - 32, xz + 48, ys + 10, hz + 32), M_["armatura"], bevel=2.5)
+        box(f"Radaway_zawias_plyt_{hz}", (xz - 46, ys - 7, hz - 32, xz + 46, ys + 10, hz + 32), M_["armatura"], bevel=2.5)
         walec(f"Radaway_zawias_os_{hz}", (xz, ys + 12), 11, hz - 34, hz + 34, M_["armatura"], os_="z", seg=24)
-    # 4) Wspornik skośny Radaway ze stali szczotkowanej (od górnego rogu ścianki stałej do ściany E!)
-    # Kątowy łącznik na szkle (x=16465, y=ys, z=1975) + rurka Ø14 do ściany E (x=17415, y=-10460, z=1975)
+    # 5) Wspornik skośny Radaway na tafli stałej E (x=16705 → ściana E)
     box("Radaway_wsp_uchw", (xz + 18, ys - 12, kb["z1"] - 42, xz + 66, ys + 12, kb["z1"] + 2), M_["armatura"], bevel=2.0)
-    rura_krzywa("Radaway_wspornik", [(xz + 42, ys - 8, kb["z1"] - 20), (D.ZAB_E["x_lico"] + 2, -10460, kb["z1"] - 20)], 7.5, M_["armatura"])
-    walec("Radaway_wsp_roz", (-10460, kb["z1"] - 20), 20, D.ZAB_E["x_lico"] - 12, D.ZAB_E["x_lico"] + 2, M_["armatura"], os_="x", seg=24)
-    # 5) Elegancki relingowy pochwyt drzwi uchylnych (stal szczotkowana) przy krawędzi W (x = 15715)
-    hx = kb["x_drzwi0"] + 90
+    rura_krzywa("Radaway_wspornik", [(xz + 42, ys - 8, kb["z1"] - 20), (D.ZAB_E["x_lico"] + 2, -10420, kb["z1"] - 20)], 7.5, M_["armatura"])
+    walec("Radaway_wsp_roz", (-10420, kb["z1"] - 20), 20, D.ZAB_E["x_lico"] - 12, D.ZAB_E["x_lico"] + 2, M_["armatura"], os_="x", seg=24)
+    # 6) Elegancki relingowy pochwyt drzwi uchylnych (stal szczotkowana) przy krawędzi W drzwi (x = 16005 — 38 cm od ściany W!)
+    hx = kb["x_drzwi0"] + 80
     walec("Radaway_pochwyt_zew", (hx, ys + 46), 8, 900, 1240, M_["armatura"], os_="z", seg=24)
     walec("Radaway_pochwyt_wew", (hx, ys - 42), 8, 900, 1240, M_["armatura"], os_="z", seg=24)
     for hz in (935, 1205):
@@ -717,33 +710,34 @@ def strefa_wc(M_):
         (xe - 44, bd["y"], bd["z"] - 34),
     ], 5.0, M_["armatura"])
 
-    # ELEGANCKI MINIMALISTYCZNY UCHWYT PAPIERU TOALETOWEGO (Hansgrohe AddStoris stal szczotkowana!)
-    pp = wc["papier"]
-    pz = pp["z"]
-    py = pp["y"]
-    # Cienka rozeta na płytce + gładkie zagięte ramię L ze stali szczotkowanej
-    box("Papier_rozeta", (xe - 8, py - 24, pz - 24, xe + 2, py + 24, pz + 24), M_["armatura"], bevel=2.0)
-    rura_krzywa("Papier_ramie", [
-        (xe - 4, py, pz),
-        (xe - 76, py, pz),
-        (xe - 78, py - 18, pz),
-        (xe - 78, py - 128, pz),
-        (xe - 78, py - 132, pz + 12),
+    # ERGONOMICZNY ARCHITEKTONICZNY STOJAK WC 3w1 ZE STALI SZCZOTKOWANEJ (Keuco / Zack Linea):
+    # Stoi na wyciągnięcie lewej ręki obok WC (ZERO skręcania tułowia!) — papier h+68 + półeczka tel. h+74 + szczotka WC!
+    st = wc["stojak"]
+    sx, sy, zp, zt = st["x"], st["y"], st["z_papier"], st["z_polka"]
+    # Ciężka, płaska podstawa ze stali szczotkowanej (190×170×10 mm) + pionowy smukły słupek Ø14
+    box("Stojak_podstawa", (sx - 95, sy - 85, 0, sx + 95, sy + 85, 10), M_["armatura"], bevel=2.0)
+    box("Stojak_slupek", (sx + 48, sy - 10, 10, sx + 68, sy + 10, zt), M_["armatura"], bevel=2.0)
+    # Górna elegancka płaska półeczka odkładcza na telefon (170×115 mm na h=+74,5 cm — 10 cm od ukrytego gniazda GN-WC!)
+    box("Stojak_polka_tel", (sx - 85, sy - 58, zt - 6, sx + 85, sy + 58, zt + 2), M_["armatura"], bevel=2.0)
+    box("Stojak_polka_rant", (sx - 85, sy - 58, zt, sx + 85, sy - 52, zt + 9), M_["armatura"], bevel=1.0)
+    # Poziome ramię na papier toaletowy poniżej półeczki (h=+66 cm, skierowane do przodu w kier. W!)
+    rura_krzywa("Stojak_ramie_pap", [
+        (sx + 56, sy, zp), (sx - 70, sy, zp), (sx - 74, sy, zp + 12),
     ], 4.5, M_["armatura"])
-    # Realistyczna rolka papieru (Ø106×96 mm) z wydrążoną tuleją tekturową i naturalnym listkiem!
+    # Realistyczna rolka papieru (Ø106×96 mm) nasunięta na ramię stojaka (osiowo wzdłuż X!)
     me_r = bpy.data.meshes.new("Papier_rolka_mesh")
     bm_r = bmesh.new()
-    y_r0, y_r1 = py - 120, py - 24
+    x_r0, x_r1 = sx - 64, sx + 32
     r_out, r_in = 52.0, 21.0
     n_s = 36
     v_o0, v_o1, v_i0, v_i1 = [], [], [], []
     for i in range(n_s):
         a = 2.0 * math.pi * i / n_s
         ca, sa = math.cos(a), math.sin(a)
-        v_o0.append(bm_r.verts.new(((xe - 78 + r_out * ca) * MM, y_r0 * MM, (pz - 14 + r_out * sa) * MM)))
-        v_o1.append(bm_r.verts.new(((xe - 78 + r_out * ca) * MM, y_r1 * MM, (pz - 14 + r_out * sa) * MM)))
-        v_i0.append(bm_r.verts.new(((xe - 78 + r_in * ca) * MM, y_r0 * MM, (pz - 14 + r_in * sa) * MM)))
-        v_i1.append(bm_r.verts.new(((xe - 78 + r_in * ca) * MM, y_r1 * MM, (pz - 14 + r_in * sa) * MM)))
+        v_o0.append(bm_r.verts.new((x_r0 * MM, (sy + r_out * ca) * MM, (zp - 14 + r_out * sa) * MM)))
+        v_o1.append(bm_r.verts.new((x_r1 * MM, (sy + r_out * ca) * MM, (zp - 14 + r_out * sa) * MM)))
+        v_i0.append(bm_r.verts.new((x_r0 * MM, (sy + r_in * ca) * MM, (zp - 14 + r_in * sa) * MM)))
+        v_i1.append(bm_r.verts.new((x_r1 * MM, (sy + r_in * ca) * MM, (zp - 14 + r_in * sa) * MM)))
     for i in range(n_s):
         j = (i + 1) % n_s
         bm_r.faces.new([v_o0[i], v_o0[j], v_o1[j], v_o1[i]])
@@ -756,14 +750,15 @@ def strefa_wc(M_):
     bpy.context.collection.objects.link(o_rol)
     o_rol.data.materials.append(M_["papier"])
     _wygladz(o_rol)
-    # Delikatny luźny listek papieru z przodu rolki
-    box("Papier_listek", (xe - 131, y_r0 + 1, pz - 110, xe - 129.5, y_r1 - 1, pz - 16), M_["papier"], bevel=0)
-    # Gniazdo ładowarki do telefonu GN-WC (Simon 55 IP44 z klapką, 2P+Z + USB-C, w osi przycisku Geberit h=+105 cm!)
+    box("Papier_listek", (x_r0 + 1, sy - 53, zp - 108, x_r1 - 1, sy - 51.5, zp - 16), M_["papier"], bevel=0)
+    # Zintegrowany smukły pojemnik na szczotkę WC u dołu stojaka (stal szczotkowana)
+    walec("Stojak_szczotka_poj", (sx - 28, sy + 18), 44, 10, 290, M_["armatura"], os_="z", seg=32)
+    walec("Stojak_szczotka_trzon", (sx - 28, sy + 18), 7, 290, 405, M_["armatura"], os_="z", seg=18)
+
+    # DYSKRETNE GNIAZDO ŁADOWARKI GN-WC NA PÓŁNOCNYM BOKU PRZEDŚCIANKI (y = -9169, h = +76 cm — NIEWIDOCZNE Z FRONTU GEBERITU!)
     gnw = D.PUNKTY_EL["GN-WC"]
-    box("GNWC_ramka", (xe - 9, gnw["y"] - 43, gnw["z"] - 43, xe + 2, gnw["y"] + 43, gnw["z"] + 43), M_["osprzet"], bevel=1.5)
-    box("GNWC_klapka", (xe - 13, gnw["y"] - 26, gnw["z"] - 26, xe - 8, gnw["y"] + 26, gnw["z"] + 26), M_["osprzet"], bevel=1.2)
-    # Minimalistyczny mały dyfuzor zapachowy na półce odkładczej +120 cm (strona S półki — strona N wolna na telefon!)
-    walec("Polka_dyfuzor", (xe + 95, yc - 220), 26, D.ZAB_E["z_wc_polka"] + 6, D.ZAB_E["z_wc_polka"] + 82, M_["bursztyn"], os_="z", seg=24)
+    box("GNWC_ramka", (gnw["x"] - 43, gnw["y"] - 2, gnw["z"] - 43, gnw["x"] + 43, gnw["y"] + 8, gnw["z"] + 43), M_["osprzet"], bevel=1.5)
+    box("GNWC_klapka", (gnw["x"] - 26, gnw["y"] + 7, gnw["z"] - 26, gnw["x"] + 26, gnw["y"] + 12, gnw["z"] + 26), M_["osprzet"], bevel=1.2)
 
 
 # ====================================================================== 6. Zabudowa umywalkowa Corian 196 + gładka szafka lustrzana (ZERO LED na lustrze!)
@@ -989,13 +984,9 @@ def swiatla(pora):
         # LED W ZABUDOWIE SUFITU NAD szafką lustrzaną (Ł2g, 3000K) — myje górne ryfle 3D!
         area("Sw_L2g_nad", (16620, D.YN_G - 95, D.H + 10),
              (16620, D.YN_G, 2000), 1920, 30, 26.0, temp(3000))
-        # KLIMATYCZNY PŁYWAJĄCY SUFIT PRYSZNICA (obwodowa szczelina LED 2700K W+S+E — myje wszystkie 3 ściany kabiny!)
-        area("Sw_Sufit_S", ((D.XW_G + D.ZAB_E["x_lico"]) / 2.0, D.YS_G + 45, D.H + 15),
-             ((D.XW_G + D.ZAB_E["x_lico"]) / 2.0, D.YS_G, 1300), 1720, 35, 34.0, temp(2700))
-        area("Sw_Sufit_W", (D.XW_G + 45, -10440, D.H + 15),
-             (D.XW_G, -10440, 1300), 35, 980, 16.0, temp(2700))
-        area("Sw_Sufit_E", (D.ZAB_E["x_lico"] - 45, -10440, D.H + 15),
-             (D.ZAB_E["x_lico"], -10440, 1300), 35, 980, 16.0, temp(2700))
+        # KLIMATYCZNA NISZA SUFITU GK PRYSZNICA — WYŁĄCZNIE PRZY ŚCIANIE POŁUDNIOWEJ SW14 (179 cm nad wnęką kosmetyczną!)
+        area("Sw_Sufit_S", ((D.XW_G + D.ZAB_E["x_lico"]) / 2.0, D.YS_G + 48, D.H + 15),
+             ((D.XW_G + D.ZAB_E["x_lico"]) / 2.0, D.YS_G, 1300), 1740, 35, 38.0, temp(2700))
         # Wnęka SW14 od ściany do ściany (179 cm LED IP67!)
         area("Sw_LED_wneka", ((wn["x0"] + wn["x1"]) / 2.0, D.YS_G - 32, wn["z1"] - 14),
              ((wn["x0"] + wn["x1"]) / 2.0, D.YS_G - 32, wn["z0"]), 1750, 24, 20.0, temp(2700))

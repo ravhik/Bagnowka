@@ -120,7 +120,7 @@ def _draw_furniture_105(r, sc, detailed=True):
     if detailed:
         r.tekst('L01 Corian 196×52 ZATW. (2×2 szufl., gniazda ukryte)', (16620, u['y0'] - 85), 1.35, sc, 'TC', 'W-ZABUDOWA', gr=True, tlo=True)
 
-    # 2. Kabina Radaway Essenza Pro DWJ 179×200 (stała E 99 cm + drzwi uchylne W 80 cm na zawiasie x=16425!)
+    # 2. Kabina 3-elementowa Radaway Essenza Pro DWJ+S (stała W 30 + drzwi wahadłowe 74 + stała E 75 cm — ZERO kolizji!)
     kb = D.KABINA
     ys = kb['y_szklo']
     od = kb['odplyw']
@@ -133,19 +133,21 @@ def _draw_furniture_105(r, sc, detailed=True):
     des = kb['deszczownica']
     r.m.add_circle((des['x'], des['y']), des['r'], dxfattribs={'layer': 'A-NAD', 'linetype': 'KRESKOWA', 'lineweight': 15})
     r.linia((des['x'], des['y']), (D.ZAB_E['x_lico'], des['y']), 'A-NAD', linetype='KRESKOWA', lineweight=15)
-    # Stała tafla E (990 mm) + wspornik skośny + drzwi uchylne W (800 mm) otwierane na zewnątrz 90° (zawias x=16425!)
+    # Stała tafla W (300 mm — osłania ręczniki!) + drzwi uchylne wahadłowe 180° (740 mm) + stała tafla E (750 mm)
+    r.wielokat(box(kb['x_stalaW0'], ys - 8, kb['x_stalaW1'], ys + 8), 'A-STOLARKA', lineweight=30)
     r.wielokat(box(kb['x_stala0'], ys - 8, kb['x_stala1'], ys + 8), 'A-STOLARKA', lineweight=30)
-    r.linia((kb['x_zawias'] + 40, ys), (D.ZAB_E['x_lico'], -10460), 'A-NAD', linetype='KRESKOWA', lineweight=15)
-    # Skrzydło drzwi uchylnych (pozycja zamknięta + łuk otwierania 90° NA ZEWNĄTRZ z zawiasu x=16425 — 0 kolizji z WC i ręcznikami!)
+    r.linia((kb['x_zawias'] + 40, ys), (D.ZAB_E['x_lico'], -10420), 'A-NAD', linetype='KRESKOWA', lineweight=15)
     r.wielokat(box(kb['x_drzwi0'], ys - 6, kb['x_drzwi1'], ys + 6), 'A-STOLARKA', lineweight=22)
     r_drz = kb['x_drzwi1'] - kb['x_drzwi0']
+    # Łuk otwierania 90° NA ZEWNĄTRZ (30 cm od ściany W → +20 cm luzu od ręczników!) + przerywany 90° DO WEWNĄTRZ
     r.lam(_arc_pts(kb['x_zawias'], ys, r_drz, 180, 90, 26), 'A-OTWIERANIE', zam=False, lineweight=15)
     r.linia((kb['x_zawias'], ys), (kb['x_zawias'], ys + r_drz), 'A-OTWIERANIE', linetype='KRESKOWA', lineweight=15)
+    r.lam(_arc_pts(kb['x_zawias'], ys, r_drz, 180, 270, 22), 'A-OTWIERANIE', zam=False, linetype='KRESKOWA', lineweight=9)
     if detailed:
-        _mtekst(r, 'L02 RADAWAY ESSENZA PRO DWJ\n179×109 netto (drzwi uchylne 80 cm)', (16550, -10230), 1.22, sc, 'MC', 'W-MEBLE', gr=True, tlo=True)
-        r.tekst('WNĘKA LED 179×32 OD ŚCIANY DO ŚCIANY (SW14)', (16520, -11075), 1.18, sc, 'TC', 'O-LED', gr=True, tlo=True)
+        _mtekst(r, 'L02 RADAWAY 3-CZ. (30+74+75 cm)\nDrzwi wahadłowe — 0 kolizji z wieszakami!', (16550, -10315), 1.15, sc, 'MC', 'W-MEBLE', gr=True, tlo=True)
+        r.tekst('WNĘKA LED 179×32 + NISZA SUFITU GK TYLKO ŚCIANA S (SW14)', (16520, -11075), 1.12, sc, 'TC', 'O-LED', gr=True, tlo=True)
 
-    # 3. WC Geberit Acanto (530 mm, gładka ceramika!) + Bidetta + uchwyt papieru stal szczotk.
+    # 3. WC Geberit Acanto (530 mm) + Bidetta + ergonomiczny stojak WC 3w1 (z lewej!)
     wc = D.WC
     yc = wc['y_os']
     g_wc = Polygon([
@@ -159,9 +161,14 @@ def _draw_furniture_105(r, sc, detailed=True):
     r.linia((wc['x_sciana'] - 105, yc - 150), (wc['x_sciana'] - 105, yc + 150), 'W-MEBLE' if detailed else 'A-PODKLAD', lineweight=13)
     bd = wc['bidetta']
     r.m.add_circle((bd['x'] - 38, bd['y']), 22, dxfattribs={'layer': 'W-MEBLE' if detailed else 'S-WOD-ZW', 'lineweight': 18})
+    # Stojak WC 3w1 (papier + półeczka tel. + szczotka) po lewej stronie WC
+    st = wc['stojak']
+    r.wypelnij(box(st['x'] - 95, st['y'] - 85, st['x'] + 95, st['y'] + 85), (236, 236, 234), w='W-WYPELNIENIE')
+    r.wielokat(box(st['x'] - 95, st['y'] - 85, st['x'] + 95, st['y'] + 85), 'W-MEBLE' if detailed else 'A-PODKLAD', lineweight=18 if detailed else 9)
     if detailed:
         r.tekst('L04 Geberit', (wc['x_front'] + 245, yc), 1.25, sc, 'MC', 'W-MEBLE', gr=True)
         r.tekst('BD1', (bd['x'] - 110, bd['y']), 1.1, sc, 'MR', 'W-MEBLE')
+        r.tekst('Stojak 3w1', (st['x'] - 115, st['y'] + 35), 1.0, sc, 'MR', 'W-MEBLE', tlo=True)
 
     # 4. Rozszerzona listwa 4 wieszaków L05 (bez tabletu PN1!)
     wi = D.WIESZAKI
@@ -187,24 +194,20 @@ def _draw_el_overlay_105(r, sc, mode='koord'):
     r.linia((u['lustro']['x0'] + 25, D.YN_G - 120), (u['lustro']['x1'] - 25, D.YN_G - 120), 'O-LED', lineweight=32)
     r.tekst('Ł2d (pod szafką) + Ł2g (sufit GK)', (16620, D.YN_G - 65), 1.05, sc, 'MC', 'O-LED', gr=True, tlo=True)
 
-    # Obwodowa szczelina LED pływającego sufitu w kabinie (W+S+E) + wnęka SW14 179 cm
-    sz = D.KABINA['sufit_nisza']['szer_szczeliny']
-    ys_s = D.KABINA['sufit_nisza']['y_start']
-    r.lam([
-        (D.XW_G + sz, ys_s), (D.XW_G + sz, D.YS_G + sz),
-        (D.ZAB_E['x_lico'] - sz, D.YS_G + sz), (D.ZAB_E['x_lico'] - sz, ys_s),
-    ], 'O-LED', zam=False, lineweight=35)
+    # Wnęka LED sufitu GK TYLKO przy ścianie S (SW14 — 179 cm równolegle nad wnęką kosmetyczną!)
+    y_nisz = D.KABINA['sufit_nisza']['y_krawedz']
+    r.linia((D.XW_G + 10, y_nisz), (D.ZAB_E['x_lico'] - 10, y_nisz), 'O-LED', lineweight=35)
     r.linia((D.XW_G + 10, D.YS_G - 22), (D.ZAB_E['x_lico'] - 10, D.YS_G - 22), 'O-LED', lineweight=35)
-    r.tekst('Ł6-LED (pływający sufit GK + wnęka 179 cm)', (16520, D.YS_G + sz + 85), 1.12, sc, 'BC', 'O-LED', gr=True, tlo=True)
+    r.tekst('Ł6-LED (nisza sufitu GK + wnęka SW14 — tylko ściana S)', (16520, y_nisz + 85), 1.08, sc, 'BC', 'O-LED', gr=True, tlo=True)
 
-    # Gniazda UKRYTE przy lustrze (2×2 pod szafką + 2×1 w szafce) + GN-WC ładowarka przy sedesie (ZERO w szafce pod umywalką!)
+    # Gniazda UKRYTE przy lustrze (2×2 pod + 2×1 w) + dyskretne GN-WC na BOKU N przedścianki WC!
     for gid, ang, (dx, dy) in (
         ('GN50a', 270, (-30, -175)),
         ('GN50b', 270, (30, -175)),
         ('GN89a', 270, (130, -75)),
         ('GN89b', 270, (-130, -75)),
-        ('GN-WC', 180, (-185, 60)),
-        ('GN90',  180, (-175, -60)),
+        ('GN-WC', 90,  (-50, 145)),
+        ('GN90',  180, (-175, -45)),
     ):
         p = D.PUNKTY_EL[gid]
         _sym_gniazdo(r, p['x'], p['y'], sc, angle_deg=ang)
@@ -231,7 +234,7 @@ def _draw_el_overlay_105(r, sc, mode='koord'):
     r.tekst('RH05 (BOOST)', (rh['x'] + 95, rh['y'] - 55), 1.05, sc, 'ML', 'T-AUTOMATYKA', gr=True, tlo=True)
     if mode == 'koord':
         _sym_wywiew(r, D.WENT['x'], D.WENT['y'], sc)
-        r.tekst('W-1.05', (D.WENT['x'] - 95, D.WENT['y'] - 95), 1.15, sc, 'TR', 'S-WENTYLACJA', gr=True, tlo=True)
+        r.tekst('W-1.05', (D.WENT['x'] - 95, D.WENT['y'] + 95), 1.15, sc, 'BR', 'S-WENTYLACJA', gr=True, tlo=True)
 
 
 # ====================================================================== ARKUSZ 1: F-1.05_01_Rzut (W2)
@@ -239,10 +242,10 @@ def build_rzut_105():
     sc = 20
     r = Rys(
         'A2', 'F-1.05-01',
-        '1.05 Łazienka rodziców — Projekt funkcjonalny, posadzka i koordynacja (Wersja 3)',
-        'Skala 1:20 • Corian 199 ZATW. (blendy 40 mm) • stal szczotk. • Radaway DWJ • wnęka 179 cm • BEZ CO ściennego • GN-WC ładowarka',
+        '1.05 Łazienka rodziców — Projekt funkcjonalny, posadzka i koordynacja (Wersja 4)',
+        'Skala 1:20 • Radaway 3-cz. (0 kolizji z wieszakami!) • monolit WC + stojak 3w1 + GN-WC z boku • LED sufitu GK tylko ściana S',
         'Architektura wnętrz — funkcja 2D', '1:20', m,
-        stadium='BRAMKA 1 — PROJEKT FUNKCJONALNY W3',
+        stadium='BRAMKA 1 — PROJEKT FUNKCJONALNY W4',
     )
     r.rzutnia(22, 68, 286, 330, (16600, -9300), sc)
     r.polnoc(296, 386, 5.0)
@@ -255,10 +258,10 @@ def build_rzut_105():
     _draw_view_marker(r, 16620, -8600, 0, 1, 'A', sc)
     _draw_view_marker(r, 16720, -9525, 1, 0, 'B', sc)
     _draw_view_marker(r, 16520, -10120, 0, -1, 'C', sc)
-    _draw_view_marker(r, 16180, -9525, -1, 0, 'D', sc)
+    _draw_view_marker(r, 16180, -9220, -1, 0, 'D', sc)
 
     W = r.wymiary
-    W([D.XW_G, 16170, 16425, 17070, D.ZAB_E['x_lico'], D.XE_G], -7180, sc, 'x', -7369, 'mm', strona=1)
+    W([D.XW_G, 15925, 16665, 17070, D.ZAB_E['x_lico'], D.XE_G], -7180, sc, 'x', -7369, 'mm', strona=1)
     W([D.XW, D.XE], -6940, sc, 'x', -7369, 'mm', strona=1)
     W([D.YS_G, D.KABINA['y1'], D.DRZWI['y0'], D.DRZWI['y1'], D.UMYWALKA['y0'], D.YN_G], 15140, sc, 'y', 15480, 'mm', strona=1)
     W([D.YS, D.YN], 14900, sc, 'y', 15480, 'mm', strona=1)
@@ -270,45 +273,45 @@ def build_rzut_105():
     r.tekst('173 cm strefa ruchu', (16660, -8940), 1.2, sc, 'ML', 'K-STREFA', gr=True, tlo=True)
 
     tab_meb = [
-        ('L01', '199×52×85', 'Corian Glacier White ZATW., 2×2 szuflady dąb F2 z blendami bocznymi 40 mm (0 kolizji ze ścianami/ręcznikami, ZERO gniazd pod umywalką!); szafka lustrzana 196×105 (LED Ł2d pod + Ł2g sufit GK, ukryte gniazda 2×2 pod spodem GN50a/b + 2×1 w środku po otwarciu GN89a/b)'),
-        ('L02', '179×109×200', 'Kabina Radaway Essenza Pro DWJ (stal szczotk., szkło 8 mm: stała E 99 cm + drzwi uchylne W 80 cm na zawiasie szkło-szkło), Viega 800, Raindance S 300, wnęka SW14 OD ŚCIANY DO ŚCIANY 179×32 + pływający sufit LED'),
-        ('L03', '21×181×266', 'Przedścianka instalacyjna E gł. 20 cm (bez kucia SZ!): iBox + Geberit Duofix Sigma (otwarta półka odkładcza +120..+136 cm na tel. przy GN-WC!) + szafka dębowa do sufitu GK (+136..+264,5)'),
-        ('L04', '53×36×41,5', 'Miska WC Geberit Acanto (gładka ceramika) + bidetta Hansgrohe BD1 + uchwyt papieru stal szczotk. + gniazdo ładowarki tel. GN-WC (2P+Z+USB-C IP44 h+105) + rezerwa GN90'),
-        ('L05', '36×6×168', 'Listwa dębowa z 4 haczykami stal szczotk. na ścianie W (BEZ CO ściennego — pełna swoboda wiercenia!) + 2 haczyki na ręczniki do rąk WYŻEJ nad blatem (h+122 cm → 0 kolizji z szufladami!)'),
+        ('L01', '199×52×85', 'Corian Glacier White ZATW., 2×2 szuflady dąb F2 z blendami 40 mm (0 gniazd pod umywalką!); szafka lustrzana 196×105 (LED Ł2d pod + Ł2g sufit GK, ukryte gniazda 2×2 pod spodem + 2×1 w środku)'),
+        ('L02', '179×109×200', 'Kabina 3-elementowa Radaway Essenza Pro DWJ+S (stal szczotk., szkło 8 mm: stała W 30 cm + drzwi wahadłowe 180° 74 cm + stała E 75 cm — ZERO kolizji z wieszakami i WC!), Viega 800, Raindance S 300, wnęka SW14 179×32 + nisza LED GK TYLKO ściana S'),
+        ('L03', '21×181×266', 'Przedścianka E gł. 20 cm (bez kucia SZ!): iBox + Geberit Duofix Sigma + zlicowana monolityczna szafka dębowa (+121,5..+264,5, BEZ otwartej półki!) + ukryte GN-WC na boku N przedścianki (h+76)'),
+        ('L04', '53×36×41,5', 'Miska WC Geberit Acanto (gładka ceramika) + bidetta Hansgrohe BD1 + ergonomiczny stojak WC 3w1 stal szczotk. z lewej (papier h+68 + półeczka tel. h+74 przy GN-WC + szczotka) + rezerwa GN90'),
+        ('L05', '36×6×168', 'Listwa dębowa 4 haczyki stal szczotk. na ścianie W (BEZ CO ściennego; +20 cm czystego luzu do drzwi kabiny!) + 2 haczyki na ręczniki do rąk WYŻEJ nad blatem (h+122 cm)'),
     ]
     y_t = r.tabela(
         316, 396,
-        [('ID', 14), ('Wym. [cm]', 28), ('Wyposażenie, materiały i zatwierdzone decyzje inwestora (W2)', 226)],
-        tab_meb, h=1.75, pad=0.72, tytul='ZESTAWIENIE WYPOSAŻENIA I DECYZJI INWESTORA — 1.05 ŁAZIENKA RODZICÓW (W2)',
+        [('ID', 14), ('Wym. [cm]', 28), ('Wyposażenie, materiały i zatwierdzone decyzje inwestora (W4)', 226)],
+        tab_meb, h=1.75, pad=0.72, tytul='ZESTAWIENIE WYPOSAŻENIA I DECYZJI INWESTORA — 1.05 ŁAZIENKA RODZICÓW (W4)',
     )
 
     tab_erg = [
         ('Światło i wysokość', '201 × 336 cm (6,75 m²; 199 × 334 w płytkach), sufit podwieszany GK H2 h = 266 cm (pustka 14 cm)'),
-        ('Drzwi kabiny Radaway DWJ', 'Skrzydło 80 cm na zawiasie szkło-szkło (x=16425) otw. 90° na zewn.: 46 cm do WC, 93 cm do umywalki, 0 kolizji z ręcznikami!'),
-        ('Strefa WC + bidetta', '71,5 cm szer. (po 35,8 cm do szkła i okna), 126 cm wolnej przestrzeni przed miską Geberit Acanto'),
-        ('Odstęp blat ↔ drzwi/okno', '17,5 cm po obu stronach (blat Corian gł. 52 cm, brak kolizji z ościeżnicą D-1.05 i oknem O3-1.05)'),
-        ('Sterowanie i komfort', 'BEZ tabletu PN1 → 2-krotna ramka KL5 (4 sceny) + KL5-ROL (roleta); auto-BOOST wentylacji z RH05; audio z telefonu'),
+        ('Drzwi kabiny Radaway 3-cz.', 'Stała W 30 cm odsuwa skrzydło wahadłowe 74 cm od ściany W → +20 cm luzu od ręczników, +22 cm od WC, 0 kolizji!'),
+        ('Ergonomia WC i ładowania', 'Stojak 3w1 z lewej (papier h+68 bez skręcania tułowia + półka tel. h+74 tuż przy dyskretnym GN-WC na boku N przedścianki)'),
+        ('Odstęp blat ↔ drzwi/okno', '17,5 cm po obu stronach; blendy 40 mm + ręczniki do rąk nad blatem (+122 cm) → 0 kolizji z szufladami'),
+        ('Ogrzewanie i Smart Home', 'WYŁĄCZNIE podłogówka CO02.05 (5,75 m², 430 W); KL5+KL5-ROL (bez PN1), RH05 auto-BOOST, audio AU03 z tel.'),
     ]
     y_t2 = r.tabela(
         316, y_t - 6,
-        [('Kryterium ergonomii', 52), ('Wartość zweryfikowana (W2)', 216)],
+        [('Kryterium ergonomii', 52), ('Wartość zweryfikowana (W4)', 216)],
         tab_erg, h=1.72, pad=0.68, tytul='ANALIZA ERGONOMII I KOMUNIKACJI (SCENARIUSZ 2 OSÓB)',
     )
 
     uw = (
-        'KLUCZOWE WYTYCZNE WYKONAWCZE (W3):\n'
-        '• Ogrzewanie WYŁĄCZNIE podłogowe CO02.05 (5,75 m², T=100, 430 W > 300 W zapotrzebowania) — zrezygnowano z CO ściennego CO02.06 (brak stref zakazu wiercenia!).\n'
-        '• Szuflady 2×2 z blendami bocznymi 40 mm po obu stronach (ZERO kolizji ze ścianami); ręczniki do rąk na h=+122 cm (dół +91 cm > +85 cm blatu — 0 kolizji z szufladami).\n'
-        '• Gniazda: ZERO w szafce pod umywalką i ZERO na płytce ryflowanej! Ukryte 2×2 pod szafką lustrzaną (GN50a/b) + 2×1 w szafce lustrzanej (GN89a/b) + GN-WC przy sedesie (ładowarka tel. pod półką +120 cm).\n'
-        '• Wykończenie armatury i okuć Radaway: STAL SZCZOTKOWANA; sufit GK H2 (+2,66 m) z wnękami LED; wnęka SW14 179×32 od ściany do ściany (nadproże SSO + wedi 20 mm).'
+        'KLUCZOWE WYTYCZNE WYKONAWCZE (W4):\n'
+        '• Kabina Radaway 3-elementowa (30+74+75 cm): stała tafla W 30 cm całkowicie eliminuje kolizję drzwi z ręcznikami na ścianie W; zawiasy wahadłowe 180° pozwalają też na otwieranie do wewnątrz.\n'
+        '• Zabudowa WC = czysty monolit (szafka dębowa od +121,5 do +264,5 bez otwartej półki); gniazdo GN-WC (2P+Z+USB-C IP44) schowane na północnym boku przedścianki (h+76) obok stojaka 3w1 z półeczką na telefon.\n'
+        '• Wnęka LED sufitu GK nad prysznicem TYLKO wzdłuż ściany południowej SW14 (179 cm od ściany do ściany, symetrycznie do niszy nad lustrem i idealnie nad wnęką kosmetyczną SW14!).\n'
+        '• Ogrzewanie WYŁĄCZNIE podłogowe CO02.05 (5,75 m², 430 W) — brak CO ściennego; ZERO gniazd w szafce pod umywalką i na płytce ryflowanej.'
     )
     r.pakapit(uw, 316, y_t2 - 5, 268, 1.72)
 
-    r.pt('NAKŁADKA KOORDYNACYJNA INSTALACJI (W2):', 22, 56, 1.9, gr=True)
+    r.pt('NAKŁADKA KOORDYNACYJNA INSTALACJI (W4):', 22, 56, 1.9, gr=True)
     for lay, txt, lx, ly in [
         ('O-OPRAWA', 'Oprawy wpuszczane w sufit GK H2 (+2,66 m): Ł1a, Ł1b, Ł1c (IP44), Ł6 (IP65 24V SELV)', 22, 49),
-        ('O-LED', 'LED: Ł2d (pod szafką) + Ł2g (sufit GK nad szafką), Ł3 (noc), Ł6-LED (sufit pływający + wnęka 179 cm)', 22, 42),
-        ('E-GNIAZDO', 'Gniazda IP44 (0 pod umyw.!): GN50a/b (2×2 pod lustrem), GN89a/b (2×1 w lustrze), GN-WC (tel. przy WC), GN90', 22, 35),
+        ('O-LED', 'LED: Ł2d (pod szafką) + Ł2g (sufit GK nad szafką), Ł3 (noc), Ł6-LED (nisza sufitu GK + wnęka SW14 — tylko S)', 22, 42),
+        ('E-GNIAZDO', 'Gniazda IP44 (0 pod umyw.!): GN50a/b (2×2 pod lustrem), GN89a/b (2×1 w lustrze), GN-WC (bok N przy WC), GN90', 22, 35),
         ('E-STEROWANIE', 'KL5 (4-klaw.) + KL5-ROL (roleta O3), TS05, RH05 (BOOST Q600), MW3, AU03 (IP65), ZA02, W-1.05', 22, 28),
     ]:
         r.p.add_line((lx, ly + 1.0), (lx + 10, ly + 1.0), dxfattribs={'layer': lay, 'lineweight': 35})
@@ -324,10 +327,10 @@ def build_rozwiniecia_105():
     sc = 20
     r = Rys(
         'A2', 'F-1.05-02',
-        '1.05 Łazienka rodziców — Rozwinięcia 4 ścian A/B/C/D, blendy 40 mm, półka GN-WC i wnęka 179 cm (W3)',
-        'Skala 1:20 • sufit GK +2,66 z LED • blendy szuflad 40 mm • gniazda pod/w szafce lustrzanej (0 pod umyw.) • GN-WC • BEZ CO ściennego',
+        '1.05 Łazienka rodziców — Rozwinięcia 4 ścian A/B/C/D, monolit WC, blendy 40 mm i LED SW14 (W4)',
+        'Skala 1:20 • monolityczna zabudowa WC (GN-WC z boku N) • LED sufitu GK TYLKO na ścianie S (SW14) • Radaway 3-cz. • BEZ CO ściennego',
         'Architektura wnętrz — rozwinięcia ścian', '1:20', m,
-        stadium='BRAMKA 1 — ROZWINIĘCIA ŚCIAN W3',
+        stadium='BRAMKA 1 — ROZWINIĘCIA ŚCIAN W4',
     )
     r.rzutnia(18, 63, 560, 329, (3200, 3370), sc)
     r.podzialka(24, 24, sc, 2)
@@ -413,28 +416,23 @@ def build_rozwiniecia_105():
     _mtekst(r, 'SZKŁO MLECZNE\n0..+160 cm', ((ok0 + ok1) / 2, ozB + 820), 1.3, sc, 'MC', 'A-STOLARKA', gr=True)
     r.tekst('roleta KL5-ROL', ((ok0 + ok1) / 2, ozB + 1950), 1.15, sc, 'MC', 'A-STOLARKA')
     wc0, wc1 = y_to_uB(D.ZAB_E['y1']), y_to_uB(D.ZAB_E['y_split'])
-    # Otwarta półka odkładcza (+120..+136 cm na tel.) + szafka dębowa do sufitu GK (+136..+264,5)
+    # Zlicowana MONOLITYCZNA szafka dębowa od razu nad Geberitem (+121,5..+264,5 — BEZ otwartej półki i BEZ gniazdka na froncie!)
     r.wypelnij(box(wc0, ozB + D.ZAB_E['z_szafka0'], wc1, ozB + D.ZAB_E['z_szafka1']), (226, 206, 178), w='W-WYPELNIENIE')
     r.wielokat(box(wc0, ozB + D.ZAB_E['z_szafka0'], wc1, ozB + D.ZAB_E['z_szafka1']), 'W-ZABUDOWA', lineweight=25)
     r.linia(((wc0 + wc1) / 2, ozB + D.ZAB_E['z_szafka0']), ((wc0 + wc1) / 2, ozB + D.ZAB_E['z_szafka1']), 'W-FRONTY', lineweight=15)
-    _mtekst(r, 'Szafka dębowa\ndo sufitu GK\n(+136..+264,5)', ((wc0 + wc1) / 2, ozB + 2000), 1.2, sc, 'MC', 'W-ZABUDOWA', gr=True)
-    r.tekst('Półka tel. +120..+136', ((wc0 + wc1) / 2, ozB + 1280), 1.0, sc, 'MC', 'W-MEBLE', gr=True)
+    _mtekst(r, 'Monolityczna szafka\ndębowa do GK\n(+121,5..+264,5)', ((wc0 + wc1) / 2, ozB + 1930), 1.2, sc, 'MC', 'W-ZABUDOWA', gr=True)
     r.linia((wc0, ozB + 1200), (wc1, ozB + 1200), 'W-MEBLE', lineweight=30)
     wy_os = y_to_uB(D.WC['y_os'])
     r.wielokat(box(wy_os - 123, ozB + 968, wy_os + 123, ozB + 1132), 'W-MEBLE', lineweight=18)
-    # Gniazdo ładowarki tel. GN-WC (+105 cm w osi przycisku Geberit, strona N miski!)
-    u_gnwc = y_to_uB(D.PUNKTY_EL['GN-WC']['y'])
-    _sym_gniazdo(r, u_gnwc, ozB + 1050, sc, angle_deg=90)
-    r.tekst('GN-WC', (u_gnwc, ozB + 940), 1.0, sc, 'TC', 'E-GNIAZDO', gr=True, tlo=True)
+    # Opis dyskretnego gniazda GN-WC na boku N przedścianki (h+76) obok stojaka WC 3w1!
+    _mtekst(r, '← GN-WC na boku N (+76)\n+ stojak WC 3w1 (papier+tel.)', (wc0 + 18, ozB + 740), 0.92, sc, 'ML', 'E-GNIAZDO', gr=True, tlo=True)
     r.wypelnij(box(wy_os - 180, ozB + 135, wy_os + 180, ozB + 415), (255, 255, 255), w='W-WYPELNIENIE')
     r.wielokat(box(wy_os - 180, ozB + 135, wy_os + 180, ozB + 415), 'W-MEBLE', lineweight=25)
     r.tekst('Geberit', (wy_os, ozB + 275), 1.25, sc, 'MC', 'W-MEBLE', gr=True)
     r.m.add_circle((y_to_uB(D.WC['bidetta']['y']), ozB + 680), 28, dxfattribs={'layer': 'S-WOD-ZW', 'lineweight': 20})
     r.tekst('BD1', (y_to_uB(D.WC['bidetta']['y']), ozB + 760), 1.1, sc, 'BC', 'S-WOD-ZW', gr=True)
-    # Szkło kabiny Radaway (h = 2000) + pływająca szczelina LED sufitu GK nad prysznicem!
+    # Szkło kabiny Radaway (h = 2000) — brak bocznej szczeliny LED na ścianie E (nisza LED TYLKO na ścianie S!)
     r.linia((wc1, ozB), (wc1, ozB + 2000), 'A-STOLARKA', lineweight=35)
-    r.wypelnij(box(wc1, ozB + D.H, oxB + wB, ozB + D.H_STROP), (255, 250, 238), w='W-WYPELNIENIE')
-    r.linia((wc1 + 20, ozB + D.H + 20), (oxB + wB - 20, ozB + D.H + 20), 'O-LED', lineweight=35)
     u_bat = y_to_uB(D.KABINA['bateria']['y'])
     r.wielokat(box(u_bat - 78, ozB + 1072, u_bat + 78, ozB + 1228), 'S-WOD-ZW', lineweight=22)
     r.tekst('iBox +115', (u_bat, ozB + 990), 1.2, sc, 'TC', 'S-WOD-ZW', gr=True)
@@ -448,7 +446,7 @@ def build_rozwiniecia_105():
     # ---- WIDOK C: ŚCIANA S SW14 (WNĘKA OD ŚCIANY DO ŚCIANY 179×32 cm + PŁYWAJĄCY SUFIT LED GK!) ----
     oxC, ozC = 0, 390
     wC = D.XE_G - D.XW_G
-    _ramka_sciany(oxC, ozC, wC, 'WIDOK C — ŚCIANA S SW14 (WNĘKA 179×32 OD ŚCIANY DO ŚCIANY + PŁYWAJĄCY SUFIT LED)')
+    _ramka_sciany(oxC, ozC, wC, 'WIDOK C — ŚCIANA S SW14 (WNĘKA 179×32 OD ŚCIANY DO ŚCIANY + NISZA LED SUFITU GK TYLKO S)')
     r.wypelnij(box(oxC, ozC, oxC + 200, ozC + D.H_STROP), (226, 224, 220), w='W-WYPELNIENIE')
     r.wielokat(box(oxC, ozC, oxC + 200, ozC + D.H_STROP), 'A-SCIANA-PRZEKROJ', lineweight=25)
     r.tekst('Przedśc. E', (oxC + 100, ozC + 1400), 1.15, sc, 'MC', 'X-OPISY', rot=90)
@@ -461,10 +459,10 @@ def build_rozwiniecia_105():
     r.tekst('Nadproże SW14 (SSO) na całą szer. + wedi 20 mm od 1.06', ((wn0 + wn1) / 2, ozC + wn['z1'] + 135), 1.1, sc, 'BC', 'K-STREFA', gr=True, tlo=True)
     r.linia((wn0 + 10, ozC + wn['z1'] - 12), (wn1 - 10, ozC + wn['z1'] - 12), 'O-LED', lineweight=40)
     _mtekst(r, 'WNĘKA OD ŚCIANY DO ŚCIANY 179×32×11 cm\nCiągły LED IP67 24V SELV 2700K', ((wn0 + wn1) / 2, ozC + (wn['z0'] + wn['z1']) / 2 - 15), 1.28, sc, 'MC', 'O-LED', gr=True)
-    # Pływający sufit GK H2 nad prysznicem (szczelina LED 95 mm przy ścianach W, S i E!)
+    # Nisza sufitu GK H2 TYLKO na ścianie S (SW14, od garderoby 1.06 — 179 cm idealnie nad wnęką kosmetyczną!)
     r.wypelnij(box(wn0, ozC + D.H, wn1, ozC + D.H_STROP), (255, 250, 238), w='W-WYPELNIENIE')
     r.linia((wn0 + 10, ozC + D.H + 20), (wn1 - 10, ozC + D.H + 20), 'O-LED', lineweight=45)
-    r.tekst('Pływający sufit GK (+2,66 m) — szczelina LED 2700K (W+S+E)', ((wn0 + wn1) / 2, ozC + D.H - 95), 1.12, sc, 'TC', 'O-LED', gr=True, tlo=True)
+    r.tekst('Nisza LED sufitu GK (+2,66 m) TYLKO na ścianie S (SW14)', ((wn0 + wn1) / 2, ozC + D.H - 95), 1.12, sc, 'TC', 'O-LED', gr=True, tlo=True)
     dx_c = oxC + (D.XE_G - D.KABINA['deszczownica']['x'])
     r.linia((oxC + 200, ozC + 2205), (dx_c, ozC + 2205), 'W-MEBLE', lineweight=22)
     r.wielokat(box(dx_c - 150, ozC + 2145, dx_c + 150, ozC + 2165), 'W-MEBLE', lineweight=22)
@@ -520,10 +518,10 @@ def build_elektryka_105():
     sc = 20
     r = Rys(
         'A2', 'IE-1.05',
-        '1.05 Łazienka rodziców — Instalacja elektryczna, oświetlenie GK, strefy IP i Smart Home (W3)',
-        'Skala 1:20 • gniazda 2×2 pod lustrem + 2×1 w lustrze (0 pod umyw.!) • GN-WC ładowarka przy sedesie • KL5+KL5-ROL • RH05 • AU03',
+        '1.05 Łazienka rodziców — Instalacja elektryczna, oświetlenie GK, strefy IP i Smart Home (W4)',
+        'Skala 1:20 • gniazda 2×2 pod + 2×1 w lustrze • ukryte GN-WC na boku N przedścianki • LED sufitu GK tylko ściana S • KL5+KL5-ROL',
         'Instalacje elektryczne i Smart Home', '1:20', m,
-        stadium='BRAMKA 3 — ELEKTRYKA / SMART HOME W3',
+        stadium='BRAMKA 3 — ELEKTRYKA / SMART HOME W4',
     )
     r.rzutnia(22, 68, 286, 330, (16600, -9300), sc)
     r.polnoc(296, 386, 5.0)
@@ -536,9 +534,9 @@ def build_elektryka_105():
     r.wypelnij(box(kb['x0'], kb['y0'], kb['x1'], kb['y1']), (255, 232, 232), w='W-WYPELNIENIE')
     r.wielokat(box(kb['x0'], kb['y0'], kb['x1'], kb['y1']), 'K-KOLIZJA', linetype='KRESKOWA', lineweight=22)
     _mtekst(r, 'STREFA 1 (IP65 / 24V SELV)\nRadaway 179×109', (16820, -10560), 1.25, sc, 'MC', 'K-KOLIZJA', gr=True, tlo=True)
-    r.wypelnij(box(kb['x0'], kb['y1'], kb['x_drzwi1'], kb['y1'] + 600), (255, 246, 224), w='W-WYPELNIENIE')
-    r.wielokat(box(kb['x0'], kb['y1'], kb['x_drzwi1'], kb['y1'] + 600), 'O-LED', linetype='KRESKOWA', lineweight=18)
-    r.tekst('STREFA 2 (IP44, 60 cm przed wejściem)', (16020, -9620), 1.05, sc, 'MC', 'O-LED', gr=True, tlo=True)
+    r.wypelnij(box(kb['x_drzwi0'], kb['y1'], kb['x_drzwi1'], kb['y1'] + 600), (255, 246, 224), w='W-WYPELNIENIE')
+    r.wielokat(box(kb['x_drzwi0'], kb['y1'], kb['x_drzwi1'], kb['y1'] + 600), 'O-LED', linetype='KRESKOWA', lineweight=18)
+    r.tekst('STREFA 2 (IP44, 60 cm przed drzwiami)', (16295, -9620), 1.0, sc, 'MC', 'O-LED', gr=True, tlo=True)
 
     _draw_el_overlay_105(r, sc, mode='elektryka')
 
@@ -558,23 +556,23 @@ def build_elektryka_105():
         rows.append((pid, ht, p['obw'], p['kan'], p['opis']))
     y_t = r.tabela(
         316, 396,
-        [('ID', 16), ('h [mm]', 15), ('Obwód / zas.', 24), ('Kanał / moduł', 33), ('Funkcja, stopień ochrony IP i lokalizacja (W3)', 180)],
-        rows, h=1.48, pad=0.42, tytul='ZESTAWIENIE OBWODÓW, KANAŁÓW BONEIO I PUNKTÓW — 1.05 ŁAZIENKA RODZICÓW (W3)',
+        [('ID', 16), ('h [mm]', 15), ('Obwód / zas.', 24), ('Kanał / moduł', 33), ('Funkcja, stopień ochrony IP i lokalizacja (W4)', 180)],
+        rows, h=1.48, pad=0.42, tytul='ZESTAWIENIE OBWODÓW, KANAŁÓW BONEIO I PUNKTÓW — 1.05 ŁAZIENKA RODZICÓW (W4)',
     )
     uw = (
-        'WYTYCZNE WYKONAWCZE ELEKTRYKI I SMART HOME (W3):\n'
-        '1. Gniazda umywalkowe (strefa 3, IP44, RCD 30 mA): ZERO w szafce pod umywalką i ZERO na płytce ryflowanej! Od spodu szafki lustrzanej po 2×2P+Z z każdej strony (GN50a/b) + wewnątrz po otwarciu drzwi po 1×2P+Z z każdej strony (GN89a/b).\n'
-        '2. Gniazdo przy sedesie GN-WC (2P+Z + USB-C IP44 z klapką, h=+105 cm w osi przycisku Geberit, pod półką odkładczą +120..+136 cm): bezpieczna strefa 3 (>115 cm od wejścia kabiny za stałą szybą E 99 cm!).\n'
-        '3. Sterowanie bez tabletu PN1: 2-krotna ramka KL5 (4 sceny: Dzień/Relaks+mata W1/Noc/Audio-BOOST) + KL5-ROL (roleta O3 góra/dół) — 100% lokalnie na BoneIO bez HA.\n'
+        'WYTYCZNE WYKONAWCZE ELEKTRYKI I SMART HOME (W4):\n'
+        '1. Gniazda umywalkowe (strefa 3, IP44, RCD 30 mA): ZERO w szafce pod umywalką i ZERO na płytce ryflowanej! Od spodu szafki lustrzanej po 2×2P+Z (GN50a/b) + wewnątrz po otwarciu drzwi po 1×2P+Z (GN89a/b).\n'
+        '2. Dyskretne gniazdo przy WC GN-WC (2P+Z + USB-C IP44 z klapką): schowane NA PÓŁNOCNYM BOKU przedścianki (y=-9169, h=+76 cm — niewidoczne z frontu Geberitu!), 10 cm od półeczki na tel. w stojaku WC 3w1.\n'
+        '3. Oświetlenie LED w suficie GK nad prysznicem TYLKO wzdłuż ściany S (SW14, 179 cm) zgrane w pionie z wnęką kosmetyczną SW14; sterowanie bez tabletu PN1 (KL5 + KL5-ROL, lokalnie na BoneIO).\n'
         '4. Czujnik wilgoci RH05 przy W-1.05 → auto-BOOST Zehnder Q600; głośnik IP65 AU03 w suficie GK z backboxem (AirPlay 2 / Spotify Connect z telefonu).'
     )
     r.pakapit(uw, 316, y_t - 4, 268, 1.58)
 
-    r.pt('LEGENDA STREF IP I WARSTW ELEKTRYCZNYCH (W3):', 22, 56, 1.9, gr=True)
+    r.pt('LEGENDA STREF IP I WARSTW ELEKTRYCZNYCH (W4):', 22, 56, 1.9, gr=True)
     for lay, txt, lx, ly in [
         ('K-KOLIZJA', 'Strefa 1 (kabina Radaway 179×109): wyłącznie 24 V SELV, IP65/IP67 (Ł6, Ł6-LED, AU03 IP65)', 22, 49),
-        ('O-LED', 'LED: Ł2d (pod szafką) + Ł2g (sufit GK), Ł3 (noc), Ł6-LED (pływający sufit GK + wnęka 179 cm)', 22, 42),
-        ('E-GNIAZDO', 'Gniazda IP44 (0 pod umyw.!): GN50a/b (2×2 pod lustrem), GN89a/b (2×1 w lustrze), GN-WC (tel.), GN90', 22, 35),
+        ('O-LED', 'LED: Ł2d (pod szafką) + Ł2g (sufit GK), Ł3 (noc), Ł6-LED (nisza sufitu GK + wnęka SW14 — tylko ściana S)', 22, 42),
+        ('E-GNIAZDO', 'Gniazda IP44 (0 pod umyw.!): GN50a/b (2×2 pod lustrem), GN89a/b (2×1 w lustrze), GN-WC (bok N), GN90', 22, 35),
         ('E-STEROWANIE', 'KL5 + KL5-ROL (ramka 2×, bez PN1), TS05, RH05 (wilgoć → BOOST Q600), MW3, KT05, ZA02', 22, 28),
     ]:
         r.p.add_line((lx, ly + 1.0), (lx + 10, ly + 1.0), dxfattribs={'layer': lay, 'lineweight': 35})
@@ -590,10 +588,10 @@ def build_sanitarne_105():
     sc = 20
     r = Rys(
         'A2', 'IS-1.05',
-        '1.05 Łazienka rodziców — Instalacje sanitarne, ślimak podłogowy CO02.05 (BEZ CO ściennego) i W-1.05 (W3)',
+        '1.05 Łazienka rodziców — Instalacje sanitarne, ślimak podłogowy CO02.05 (BEZ CO ściennego) i W-1.05 (W4)',
         'Skala 1:20 • WYŁĄCZNIE podłogówka ślimak CO02.05 (5,75 m², T=100, 430 W) • BEZ pętli ściennej • ZW/CWU/CYR/KA • W-1.05 + RH05',
         'Instalacje sanitarne, CO i wentylacja', '1:20', m,
-        stadium='BRAMKA 3 — SANITARNE / CO / WENTYLACJA W3',
+        stadium='BRAMKA 3 — SANITARNE / CO / WENTYLACJA W4',
     )
     r.rzutnia(22, 68, 286, 330, (16600, -9300), sc)
     r.polnoc(296, 386, 5.0)
@@ -653,11 +651,11 @@ def build_sanitarne_105():
     ]
     r.tabela(
         316, 396,
-        [('Instalacja / punkt', 38), ('Rozwiązanie wykonawcze, trasy i wymagane uzgodnienia (W3)', 230)],
-        tab_is, h=1.75, pad=0.70, tytul='ZESTAWIENIE INSTALACJI SANITARNYCH, CO I WENTYLACJI — 1.05 ŁAZIENKA RODZICÓW (W3)',
+        [('Instalacja / punkt', 38), ('Rozwiązanie wykonawcze, trasy i wymagane uzgodnienia (W4)', 230)],
+        tab_is, h=1.75, pad=0.70, tytul='ZESTAWIENIE INSTALACJI SANITARNYCH, CO I WENTYLACJI — 1.05 ŁAZIENKA RODZICÓW (W4)',
     )
 
-    r.pt('LEGENDA INSTALACJI SANITARNYCH, CO I WENTYLACJI (W3):', 22, 56, 1.9, gr=True)
+    r.pt('LEGENDA INSTALACJI SANITARNYCH, CO I WENTYLACJI (W4):', 22, 56, 1.9, gr=True)
     for lay, txt, lx, ly in [
         ('S-CO-ZAS', 'Ogrzewanie podłogowe CO02.05 — ślimak T=100 na całej posadzce 5,75 m² (zasilanie / powrót S-CO-POW)', 22, 49),
         ('S-WOD-ZW', 'Instalacja wodna ZW / CWU (S-WOD-CW) + cyrkulacja w przedściance E i ścianie N', 22, 42),
@@ -677,4 +675,4 @@ if __name__ == '__main__':
     f2 = build_rozwiniecia_105()
     f3 = build_elektryka_105()
     f4 = build_sanitarne_105()
-    print(f'CAD LAZIENKA 1.05 W2 OK:\n  {f1}\n  {f2}\n  {f3}\n  {f4}')
+    print(f'CAD LAZIENKA 1.05 W4 OK:\n  {f1}\n  {f2}\n  {f3}\n  {f4}')

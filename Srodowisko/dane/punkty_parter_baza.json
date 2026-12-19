@@ -4037,14 +4037,14 @@
       "1.05",
       "L",
       16520,
-      -10900,
+      -10920,
       2660,
       "PWM1.CH3",
       "RPral-Q02",
       "D-Ł6LED",
-      "Klimatyczny LED 2700K: pływający sufit GK w kabinie (obwód W+S+E) + wnęka SW14 od ściany do ściany 179 cm IP67 (24V SELV)",
+      "Klimatyczny LED 2700K TYLKO przy ścianie S (SW14, od garderoby 1.06): nisza sufitu GK 179 cm + wnęka kosmetyczna 179 cm IP67 (24V SELV)",
       "RPral",
-      "Decyzja W2 2026-12-19",
+      "Decyzja W4 2026-12-19",
       "Zasilacz 24V SELV IP67 w RPral"
     ],
     "Ł2d": [
@@ -4162,16 +4162,16 @@
     "GN-WC": [
       "1.05",
       "G",
-      17415,
-      -9265,
-      1050,
+      17515,
+      -9169,
+      760,
       "—",
       "RPral-Q10",
       "D-GNWC",
-      "Gniazdo 2P+Z + USB-C IP44 z klapką przy sedesie (ładowarka do telefonu, na przedściance E w osi przycisku Geberit, pod półką odkładczą +120 cm, strefa 3 >115 cm od wejścia kabiny)",
+      "Dyskretne gniazdo 2P+Z + USB-C IP44 z klapką NA PÓŁNOCNYM BOKU przedścianki WC (niewidoczne z frontu Geberitu!, h+76 tuż przy półce tel. na stojaku WC 3w1, strefa 3)",
       "RPral",
-      "Decyzja W3 2026-12-19",
-      "Zasilanie z obwodu gniazd RPral-Q10 (RCD 30 mA)"
+      "Decyzja W4 2026-12-19",
+      "Zasilanie z RPral-Q10 (RCD 30 mA)"
     ]
   },
   "oprawy": {

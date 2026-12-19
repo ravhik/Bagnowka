@@ -1243,10 +1243,9 @@ meble:
   - 520
   - 850
   - S
-  - Zabudowa od ściany do ściany 199 cm z blendami bocznymi 40 mm (2×95,5 cm szuflady dąb F2 — ZERO kolizji ze ścianami/ręcznikami,
-    ZERO gniazd w szafce pod umywalką!) + ZATWIERDZONY Corian Glacier White (baterie Hansgrohe stal szczotk.) + szafka lustrzana
-    196×105 (gładkie lustra, LED Ł2d pod + Ł2g sufit GK, ukryte gniazda 2×2 pod spodem GN50a/b + 2×1 wewnątrz po otwarciu
-    drzwi GN89a/b)
+  - Zabudowa od ściany do ściany 199 cm z blendami bocznymi 40 mm (2×95,5 cm szuflady dąb F2, ZERO gniazd w szafce dolnej!)
+    + ZATWIERDZONY Corian Glacier White (baterie Hansgrohe stal szczotk.) + szafka lustrzana 196×105 (gładkie lustra, LED
+    Ł2d pod + Ł2g sufit GK, ukryte gniazda 2×2 pod spodem GN50a/b + 2×1 w środku GN89a/b)
   - II
   - SAN-UMYW-CORIAN196
   L02:
@@ -1258,11 +1257,11 @@ meble:
   - 1090
   - 2000
   - N
-  - Kabina Radaway Essenza Pro DWJ 179×200 (stal szczotkowana, szkło 8 mm: stała E 99 cm + drzwi uchylne W 80 cm na zawiasach
-      szkło-szkło), odpływ Viega 800, Raindance S 300, wnęka LED SW14 OD ŚCIANY DO ŚCIANY 179×32×11 cm + pływający sufit GK
-      z obwodowym LED 2700K
+  - Kabina 3-elementowa Radaway Essenza Pro DWJ+S 179×200 (stal szczotkowana, szkło 8 mm: stała tafla W 30 cm osłaniająca
+      ręczniki + drzwi uchylne wahadłowe 180° 74 cm bez kolizji z wieszakami i WC! + stała tafla E 75 cm ze wspornikiem),
+      Viega 800, Raindance S 300, wnęka SW14 179×32 + nisza LED sufitu GK TYLKO na ścianie S (SW14)
   - II
-  - SAN-KABINA-RADAWAY-DWJ
+  - SAN-KABINA-RADAWAY-DWJS
   L03:
   - '1.05'
   - stelaz_laz
@@ -1272,8 +1271,8 @@ meble:
   - 1805
   - 2660
   - W
-  - Ciągła przedścianka E gł. 20 cm (bez kucia SZ!): iBox + Geberit Duofix Sigma 112 (półka odkładcza +120..+136 cm na telefon
-      przy GN-WC!) + szafka dębowa nadstelażowa do sufitu GK (+136..+264,5 cm)
+  - Ciągła przedścianka E gł. 20 cm (bez kucia SZ!): iBox + Geberit Duofix Sigma 112 + zlicowana monolityczna szafka dębowa
+      do sufitu GK (+121,5..+264,5 cm, BEZ otwartej półki!) + dyskretne gniazdo GN-WC na północnym boku przedścianki (h+76)
   - I
   - SAN-STELAZ-WC
   L04:
@@ -1285,8 +1284,8 @@ meble:
   - 360
   - 415
   - W
-  - Miska WC Geberit Acanto rimless (gładka ceramika BEZ ryflowania) + bidetta Hansgrohe BD1 + uchwyt papieru stal szczotk.
-    + gniazdo ładowarki tel. GN-WC (2P+Z+USB-C IP44 h+105) + rezerwa GN90
+  - Miska WC Geberit Acanto rimless (gładka ceramika) + bidetta Hansgrohe BD1 + ergonomiczny stojak WC 3w1 ze stali szczotkowanej
+    z lewej strony (papier h+68 bez skręcania tułowia + półeczka na tel. h+74 przy GN-WC + szczotka) + rezerwa GN90
   - II
   - SAN-MISKA-WC-GEBERIT
   L05:
@@ -1298,8 +1297,8 @@ meble:
   - 360
   - 1700
   - E
-  - Listwa dębowa z 4 haczykami ze stali szczotkowanej na ścianie W (BEZ CO ściennego — pełna swoboda wiercenia!) + 2 haczyki
-    na ręczniki do rąk WYŻEJ nad blatem (h+122 cm — dół ręcznika +90 cm > +85 cm blatu, ZERO kolizji z szufladami!)
+  - Listwa dębowa z 4 haczykami stal szczotk. na ścianie W (BEZ CO ściennego; +20 cm luzu do otwartych drzwi kabiny Radaway!)
+    + 2 haczyki na ręczniki do rąk WYŻEJ nad blatem (h+122 cm)
   - II
   - proponowany
   G01:
