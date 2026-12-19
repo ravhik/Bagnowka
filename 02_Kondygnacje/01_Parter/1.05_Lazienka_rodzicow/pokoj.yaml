@@ -2,7 +2,7 @@ pomieszczenie: '1.05'
 nazwa: Łazienka rodziców
 kondygnacja: Parter
 powierzchnia_m2: 6.75
-status: PROJEKT_W5 (Radaway 3-cz. 0 kolizji + monolit WC + papier z półką na Gebericie + GN-WC na boku N + LED GK tylko ściana S)
+status: ZATWIERDZONY_W5 (Radaway 3-cz. 0 kolizji + monolit WC + papier z półką na Gebericie + GN-WC na boku N + LED GK tylko ściana S)
 posadzka:
   kod: P5
   mat: plytka_laz

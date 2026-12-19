@@ -1,6 +1,6 @@
 # 1.05 — Łazienka rodziców
 
-**Status:** DO_AKCEPTACJI (Wersja 5 — komplet 3 bramek: Funkcja 2D + Wnętrze 3D Cycles + Instalacje IE/IS)  
+**Status:** ZATWIERDZONY (Wersja 5 — zaakceptowana przez inwestora 2026-12-19; komplet 3 bramek: Funkcja 2D + Wnętrze 3D Cycles + Instalacje IE/IS)  
 **Powierzchnia netto:** 6,75 m² (201 × 336 cm w tynku; 199 × 334 cm w płytkach)  
 **Wysokość w świetle:** **266 cm** (sufit podwieszany GK H2 wodoodporny — decyzja inwestora dla `1.05`, pustka 14 cm na wnęki LED, kanały wentylacji, oprawy wpuszczane i backbox audio)  
 **Źródła nadrzędne:** `budynek.yaml` (PW konstrukcji), `00_Bagnówka (1).pdf`, `09.11.2026_Podsumowanie_spotkania_decyzje_inwestorow.docx.pdf`, decyzje inwestora W2/W3/W4/W5 (`2026-12-19`).
