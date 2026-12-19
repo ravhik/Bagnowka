@@ -134,7 +134,7 @@ ogrzewanie:
     - -7920
     - 13520
     - -5020
-    uwagi: Pralnia W2 — cała otwarta posadzka (bez przedścianki E; CO02 na dole szafy technicznej R-TECH na SW09 pod RPral)
+    uwagi: Pralnia W4 — CO02 pod blatem SW09. Długość i moc wstępne, zweryfikować dojścia po wysunięciu CO02 do rewizji.
   CO02.03:
     rozdz: CO02
     pom: '1.04'

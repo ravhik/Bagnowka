@@ -148,7 +148,7 @@ pytania_inwestora:
   - id: Q-K2
     temat: Grubość ściany SW09 (1.01 | 1.03)
     pytanie: 'Potwierdzenie konstruktora: czy SW09 jest działówką 12 cm SD (wg PWK/W01), czy nośną 24 cm SN1 (wg PB)?'
-    wplyw: Przy 24 cm brakuje 12 cm w pralni — szafa RPral 900 mm nie mieści się na ścianie SW10.
+    wplyw: Przy grubości 24 cm powtórzyć próby przejść i dobór zamocowań do SW09.
   - id: Q-K3
     temat: Lokalizacja rozdzielnic E15.1 vs E15.2
     pytanie: Czy zatwierdzacie układ E15.1 (RG-E/A w garażu 1.15 + R-AUT w 1.14 — rekomendowany), czy E15.2 (jedna duża RG
@@ -190,8 +190,7 @@ pytania_inwestora:
     pytanie: Przyjęto Kierunek I (Ciepły Minimalizm Japandi z akcentem Modern Classic) spójny z P4 F i PD09.
   - id: Q-Z2
     temat: Synchronizacja pralni 1.03 z PD09
-    pytanie: Przyjęto nową oś zrzutu WK-01 (11920, -6760) wg P-105 oraz zlicowaną przedściankę GK 120 mm na SW11 dla CO02
-      i obudowę RPral na SW10.
+    pytanie: WK-01 (11920, -6760) wg P-105. W4 przewiduje RPral przy wejściu na SW09. WE sprawdzi wilgoć, separację CO02, dostęp, temperaturę i rezerwę DIN wraz z DIM2 gabinetu.
   - id: Q-Z3
     temat: Rozwiązanie ergonomii 1.09 i balansu PWM/DIM
     pytanie: Przyjęto kompaktowy fotel 72×74 w nowej osi (przejście ≥72 cm), owalny stolik 115×65 oraz zbalansowanie kanałów

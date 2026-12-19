@@ -863,12 +863,14 @@ produkty:
   EL-SZAF-RPRAL:
     kat: Rozdzielnice
     prod: Hager
-    model: Univers FW324F / szafa w zintegrowanej zabudowie technicznej pralni (900×2000×250)
-    wym: 900×250×2000
-    mat: stal RAL 9010 + front meblowy rewizyjny F1 z wentylacją
+    model: univers FW FWB72M2, 7×26 M, IP44, II klasa
+    wym: 550×165×1100
+    rzedy: 7
+    miejsca: 26
+    mat: obudowa natynkowa z drzwiami stalowymi
     cena_pln: 4200
-    status: proponowany
-    zrodlo: 'PT02: SW10 nośna 240 mm → obudowa licowana z zabudową pralni'
+    status: W4 do weryfikacji WE, budżet historyczny bez wyceny nadstawki
+    zrodlo: https://hager.com/pl/katalog/produkt/fwb72m2-fwb-rozdz-kompl-7rz-182-m-ii-kl-n-t
   EL-RACK-22U:
     kat: Teletechnika
     prod: Lanberg / Rittal
@@ -980,12 +982,12 @@ produkty:
   HVAC-CO02:
     kat: Ogrzewanie
     prod: KAN-therm
-    model: Rozdzielacz InoxFlow 13-obw. + listwa LS02 + szafka podtynkowa 1150×750×120 w przedściance GK 12 cm (lub natynkowa)
-    wym: 1150×120×750
-    mat: stal nierdzewna + drzwiczki zlicowane lakierowane jak ściana
+    model: InoxFlow 12 obwodów, LS02, rezerwa montażowa pod blatem do doboru IS
+    wym: 860×135×700
+    mat: stal nierdzewna, panel zdejmowany
     cena_pln: 3400
-    status: proponowany
-    zrodlo: PW IS E1 / PT-01 (1.03 ściana wsch. SW11)
+    status: W4 założenie gabarytu i dotychczasowy budżet, sprawdzić armaturę i wysokość podejść
+    zrodlo: ogrzewanie_co.yaml oraz poradnik KAN-therm OP 2026 s. 89, wariant bez grupy mieszającej
   HVAC-REKUP:
     kat: Rekuperacja
     prod: Zehnder
@@ -1086,63 +1088,62 @@ meble:
   - na wymiar
   R-TECH:
   - '1.03'
-  - szafa_el_zab
+  - rewizja_co
   - 11675
   - -8304
-  - 280
+  - 640
   - 950
-  - 2800
+  - 900
   - E
-  - Pionowa szafa techniczna przy wejściu na SW09 (95×28×280 cm, bez przebijania działówki 12 cm!): dół CO02 (12 obw. + LS02)
-      + szczelna przegroda wodoodporna + góra RPral (Hager Univers 800×1400×250, 5 szyn DIN) z wentylacją
+  - CO02 i LS02 pod wspólnym blatem. Panel wypinany w całości. RPral nad blatem na SW09.
   - I
-  - EL-SZAF-RPRAL
+  - HVAC-CO02
   R02:
   - '1.03'
   - sortownik_2x2
   - 11675
   - -7354
   - 640
-  - 950
+  - 989
   - 900
   - E
-  - Blat 950 × 640 nad 4 indywidualnymi koszami. Odbiornik WK-01 zawieszony nad blatem.
+  - Cztery wyjmowane wkłady. Jeden blat od drzwi do AGD nad CO02 i sortownikiem.
   - I
   - na wymiar
   R01:
   - '1.03'
   - pralka_susz
   - 11675
-  - -6404
+  - -6365
   - 730
   - 1270
   - 2800
   - E
-  - Pralka po lewej od strony blatu, suszarka po prawej przy oknie, podesty +450, szuflady i górne szafki od +1950.
+  - Pralka po lewej i suszarka przy obudowie KS1. Podesty +450, szuflady i otwarte półki na szynach.
   - I
   - AGD-PRALKA + AGD-SUSZARKA
   R00:
   - '1.03'
   - obudowa_ks
   - 11675
-  - -5134
+  - -5095
   - 730
-  - 219
+  - 180
   - 2800
   - E
-  - KS1 i dojście serwisowe od strony R07. Nie zamykać na stałe.
+  - Pas techniczny KS1 bez regału. Zdejmowana osłona, rewizja od strony R07 do sprawdzenia.
   - I
   - na wymiar
   R07:
   - '1.03'
-  - reg_polki
+  - rewizja_pr1
   - 12405
-  - -5134
+  - -5095
   - 230
-  - 219
-  - 2300
+  - 180
+  - 1350
   - S
-  - Zdejmowana maskownica PR1 i rewizja do +1350. Wyżej płytkie półki na klamerki i szczotki.
+  - Zdejmowany panel PR1 przy oknie. Bez półek.
   - II
   - na wymiar
   R06:
@@ -1748,8 +1749,8 @@ meble:
   - gabaryt ref.
 funkcje_pom:
   '1.03':
-    zrodlo: Założenia funkcjonalne W3 do uzgodnienia, wymiary w mm. Oś WK-01 z P-105. Deska składana przy oknie wg wyboru
-      inwestora.
+    zrodlo: W4, wymiary w mm. Założenia do uzgodnienia z WE i IS. WK-01 wg P-105, deska składana przy oknie i RPral na SW09
+      wg inwestora.
     zsyp:
       os:
       - 11920
@@ -1757,16 +1758,19 @@ funkcje_pom:
       fi: 300
       odbiornik:
       - 450
-      - 450
+      - 490
+      plyta: 18
       spod: 1450
       gora: 1880
     suszenie:
+      model: Gimi Brio 60 Super
+      zrodlo: https://www.rywalki.pl/suszarka-scienna-skladana-60-cm-id-2083
       y:
-      - -7310
+      - -7630
       - -7030
-      z: 1750
-      wysieg: 480
-      prety: 5
+      z: 1620
+      wysokosc: 190
+      wysieg: 470
     blat:
       gr: 32
       kosze:
@@ -1782,19 +1786,72 @@ funkcje_pom:
     agd:
       podest: 450
       rezerwa_tyl: 70
-      polka: 1370
-      szafki: 1950
-      glebokosc_szafek: 360
+      polki:
+      - 1600
+      - 1920
+      - 2240
+      glebokosc_polek: 350
+      grubosc: 25
+      szyny_y:
+      - -6240
+      - -5730
+      - -5220
       pralka:
-        os: -6090
+        os: -6051
         produkt: AGD-PRALKA
       suszarka:
-        os: -5460
+        os: -5421
         produkt: AGD-SUSZARKA
     deska:
       gora: 900
       szerokosc: 400
       odsuniecie_osi: 60
+    technika:
+      rpral: EL-SZAF-RPRAL
+      przegroda:
+      - 11675
+      - -7700
+      - 975
+      - 12215
+      - -7682
+      - 2600
+      nadstawka:
+      - 11675
+      - -8264
+      - 2150
+      - 12025
+      - -7714
+      - 2600
+      opis: Pole pomocnicze LZ1 i baterii poza DIN, rezerwa przestrzeni do weryfikacji. Niezależny stelaż instalacyjny za
+        RPral gł. 185. Zawias od SW10. Oddzielny pełny bok od prania.
+      zrodlo: E14.4 rev2, rzędy 1–11, zachowano orientacyjne szerokości. Dodatkowe 2 M na DIM2 z gabinetu. Suma bez zacisków,
+        przegród i pola pomocniczego.
+      grupy_din:
+        wejscie: 8
+        P1: 8
+        P2: 8
+        P3: 7
+        B1: 4
+        B2: 9
+        IO1_DIM1: 14
+        IO2: 12
+        IO3: 12
+        SELV: 17
+        PWM: 18
+        DIM2: 2
+      rzedy:
+      - - wejscie
+        - P1
+        - P2
+      - - P3
+        - B1
+        - B2
+      - - IO1_DIM1
+        - DIM2
+      - - IO2
+      - - IO3
+      - - SELV
+      - - PWM
 korekta_salon_109:
   S-FOTEL:
     xy:
@@ -2356,7 +2413,7 @@ ogrzewanie:
     - -7920
     - 13520
     - -5020
-    uwagi: Pralnia W2 — cała otwarta posadzka (bez przedścianki E; CO02 na dole szafy technicznej R-TECH na SW09 pod RPral)
+    uwagi: Pralnia W4 — CO02 pod blatem SW09. Długość i moc wstępne, zweryfikować dojścia po wysunięciu CO02 do rewizji.
   CO02.03:
     rozdz: CO02
     pom: '1.04'
@@ -2682,7 +2739,7 @@ pytania_inwestora:
   - id: Q-K2
     temat: Grubość ściany SW09 (1.01 | 1.03)
     pytanie: 'Potwierdzenie konstruktora: czy SW09 jest działówką 12 cm SD (wg PWK/W01), czy nośną 24 cm SN1 (wg PB)?'
-    wplyw: Przy 24 cm brakuje 12 cm w pralni — szafa RPral 900 mm nie mieści się na ścianie SW10.
+    wplyw: Przy grubości 24 cm powtórzyć próby przejść i dobór zamocowań do SW09.
   - id: Q-K3
     temat: Lokalizacja rozdzielnic E15.1 vs E15.2
     pytanie: Czy zatwierdzacie układ E15.1 (RG-E/A w garażu 1.15 + R-AUT w 1.14 — rekomendowany), czy E15.2 (jedna duża RG
@@ -2724,8 +2781,8 @@ pytania_inwestora:
     pytanie: Przyjęto Kierunek I (Ciepły Minimalizm Japandi z akcentem Modern Classic) spójny z P4 F i PD09.
   - id: Q-Z2
     temat: Synchronizacja pralni 1.03 z PD09
-    pytanie: Przyjęto nową oś zrzutu WK-01 (11920, -6760) wg P-105 oraz zlicowaną przedściankę GK 120 mm na SW11 dla CO02
-      i obudowę RPral na SW10.
+    pytanie: WK-01 (11920, -6760) wg P-105. W4 przewiduje RPral przy wejściu na SW09. WE sprawdzi wilgoć, separację CO02,
+      dostęp, temperaturę i rezerwę DIN wraz z DIM2 gabinetu.
   - id: Q-Z3
     temat: Rozwiązanie ergonomii 1.09 i balansu PWM/DIM
     pytanie: Przyjęto kompaktowy fotel 72×74 w nowej osi (przejście ≥72 cm), owalny stolik 115×65 oraz zbalansowanie kanałów

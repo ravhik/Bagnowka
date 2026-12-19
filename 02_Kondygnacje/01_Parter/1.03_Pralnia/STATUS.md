@@ -1,46 +1,54 @@
-# 1.03 · Pralnia W3
+# 1.03 · Pralnia W4
 
-**Bramka 1 do akceptacji · 19.12.2026 · nie do realizacji.** W3 zastępuje W2 w zakresie funkcji. Inwestor wybrał pełną, składaną deskę przy oknie. Pozostałe zmiany są propozycją.
+**20.12.2026 · Bramka 1 do akceptacji · Wersja funkcjonalna, nie do wykonania.**
 
-[Rzut i trzy stany użytkowe](01_funkcja/F-1.03_01_Rzut.pdf) · [Rozwinięcia ścian](01_funkcja/F-1.03_02_Rozwiniecia.pdf) · [Wyciąg instalacji](03_instalacje/wyciag_instalacji.md)
+[Rozwinięcia](01_funkcja/F-1.03_02_Rozwiniecia.pdf) · [Rzut i ergonomia](01_funkcja/F-1.03_01_Rzut.pdf) · [Przekroje i bilans RPral](01_funkcja/F-1.03_03_Przekroje_RPral.pdf) · [Wyciąg instalacji](03_instalacje/wyciag_instalacji.md)
 
-| Zakres | Stan |
+| Bramka | Zakres |
 |---|---|
-| Funkcja | Dwie pary PDF i DWG, A2, 1:20, w mm. Źródła w `pokoj.yaml`, bazie domu i `pt2/cad_pralnia_w3.py`. |
-| Wnętrze | Wcześniejsze wizualizacje są nieaktualne. Po akceptacji W3 zbudować scenę dla obu położeń deski. |
-| Instalacje | Zaktualizowano osie w bazie, nakładkę na rzucie i wyciąg. Starsze IE/IS, rendery i generatory W1/W2 nie stanowią podstawy wykonania W3. Projekt tras, wyposażenie szaf i podpisy pozostają otwarte. |
+| 1 · Funkcja | Trzy pary PDF i DWG, A2, 1:20, w mm. W4 zastępuje W3. Inwestor wybrał pełną deskę przy oknie i pozostawienie RPral na SW09 przy wejściu. Wielkość obudowy i detale zabudowy pozostają propozycją. |
+| 2 · Wnętrze | Poprzednie wizualizacje są nieaktualne. Po akceptacji funkcji pokazać otwarte półki, odbiór zrzutu, oba położenia deski i suszarki oraz dostęp do instalacji. |
+| 3 · Instalacje | Zaktualizowano bazę, osie GN3, GN4, ZA01 i oświetlenia półki, nakładkę oraz wyciąg. Starsze arkusze IE/IS i generatory W1/W2 pozostają nieaktualne. Wymagane uzgodnienia branżowe, projekt tras i aparatury. |
 
-## Jak pracować w tym układzie
+## Rejestr zmian 1.03-W4
 
-1. **Od wejścia do blatu.** Po lewej 95 cm szafy technicznej, następnie 95 cm blatu, 127 cm na dwa urządzenia i 21,9 cm na pion z rewizją. Razem 338,9 cm. Nie stawiać kosza na podłodze przed szafą. Kosz z holu można odłożyć na wysokości 90 cm.
-2. **Odbiór i podział.** Odbiornik WK-01 zawieszony 55 cm nad blatem. Otworzyć przednią klapę i wyjąć odzież do wkładu bez zdejmowania odbiornika. Brudne rzeczy podawać we wkładzie, a powierzchnię przed składaniem oczyścić. Na górze kolorowe i czarne, niżej białe i sportowe. Cztery niezależne wkłady, każdy o gabarycie 38 × 42 × 29 cm, ok. 46 l brutto. Założenie użytkowe ok. 40 l na wkład. Pojemność potwierdzić po doborze prowadnic.
-3. **Pranie i suszenie.** Wyjąć jeden wkład i zamknąć wysuw. Stanąć przy styku urządzeń. Otworzyć drzwiczki, cofając się w stronę złożonej deski, następnie podejść pomiędzy skrzydła. Pralka po lewej, suszarka po prawej, patrząc na zabudowę. Podesty +45 cm pozostają propozycją warunkową. Pod nimi zamykana szuflada na chemię i druga na suche akcesoria. Nad AGD półka +137 cm na lekkie rzeczy, szafki od +195 cm tylko na rzadko używane zapasy.
-4. **Pranie delikatne.** Po lewej od zsypu pięć prętów po 48 cm, łącznie 2,4 m na drobiazgi. Pełny wsad przewidziano do suszarki bębnowej. Pręty schować przed wykorzystaniem całego blatu.
-5. **Składanie i prasowanie.** Odłożyć całą czystą partię, zamknąć oba bębny, rozłożyć deskę 124 × 40 cm. Szeroki koniec przy GN6, czubek w kierunku okna. Przewód zostaje przy prawej ścianie. Po pracy żelazko odłączyć i schować po ostygnięciu. Podnieść i zablokować deskę na ścianie. Odzież można składać na całym blacie 95 × 64 cm.
+Patrząc na SW09 od strony przeciwległej ściany, od wejścia ku oknu mamy 950 + 989 + 1270 + 180 = 3389 mm. Pozostają dwa gniazda na ścianie deski, okno FIX, brak zlewu i pełna wysokość pomieszczenia. Układ przejścia do sypialni pozostaje bez zmian.
 
-## Porównanie i rejestr zmian 1.03-W3
+| Element | W3 z 19.12 | W4 z 20.12 |
+|---|---|---|
+| Blat | 950 × 640 | Jeden odcinek 1939 × 640 × 32 na +900 nad CO02 i sortownikiem, aż do pralki. Przy dostępie do rozdzielnicy utrzymać blat pusty. |
+| Rozdzielnica | Wysoka szafa techniczna szer. 950 | RPral nad blatem na tej samej ścianie. Obudowa szer. 550, osobne pole pomocnicze nad nią. Pełny bok gł. 540 od strony suszenia. |
+| CO02 | Wspólna zabudowa techniczna | Własny wypinany panel pod blatem. Na rozdzielacz 12 pętli z LS02 przyjęto 860 × 135 × 700, od +140 do +840. Pod spodem blatu na +868 zostaje 28 mm. |
+| Sortowanie | Moduł 950 | Moduł 989. Cztery niezależne wkłady 380 × 420 × 290, ok. 40 l użytkowo każdy. U góry kolorowe i czarne, niżej białe i sportowe. |
+| Pion i AGD | 219 przy oknie | 180 na KS1. Pralka i suszarka przesunięte o 39 ku oknu. Od osi DN110 do ściany 85, promień 55 i założone 40 na osłonę z izolacją. Panel PR1 szer. 230 od strony okna. |
+| Nad AGD | Półka i szafki | Trzy otwarte półki szer. 1250 na trzech pionowych szynach. Poziomy +1600, +1920 i +2240. LED pod dolną. Najwyższa na lekkie zapasy. |
+| Zsyp WK-01 | Odbiornik z klapą | Niezależna obudowa z płyty 18 mm o rzucie 450 × 490. Spód +1450, dostęp z przodu do +1880, 550 nad blatem. |
+| Suszenie ręczne | Pręty | [Gimi Brio 60 Super](https://www.rywalki.pl/suszarka-scienna-skladana-60-cm-id-2083) pomiędzy przegrodą i zsypem, szer. 600, wysięg 470, oś +1620. Luzy boczne 52 i 45. Do krawędzi blatu 170. Tylko odwirowane drobiazgi bez kapania. |
 
-| Próba lub decyzja | W2 | W3 | Przyczyna i adresat |
-|---|---|---|---|
-| Głębokość zabudowy AGD | 660 mm | 730 mm | Miejsce na drzwi i przewody. Stolarz oraz dostawca AGD sprawdzą wnęki. |
-| Przejście przy zamkniętym AGD | 865 mm | 1160 mm | Zysk 295 mm ze złożenia deski mimo pogłębienia AGD. |
-| Otwarte bębny | ok. 350 mm przy tych samych gabarytach referencyjnych | min. 715 mm | Dla W2 obliczono 13200 − 11675 − 70 − 1105. W3 zmienia kolejność urządzeń i oddaje środek na przeładunek. |
-| Prasowanie | 865 mm wg obrysu W2 | 780 mm | Jedna osoba. Z otwartą suszarką zostałoby tylko 335 mm. Nie łączyć obu czynności. |
-| Pełna głębokość blatu | 384 mm szerokości obok kosza od strony wejścia | 950 mm | Odbiornik z klapą zamiast kosza na blacie. Do akceptacji użytkownika i dostawcy zsypu. |
-| Sortowanie | Dwa wspólne wysuwy | Cztery osobne | Po wysunięciu jednego o 450 pozostaje 880 mm z 1330 mm. |
-| Serwis | Wysuwne stelaże | Proponowane stałe podesty, dostęp przez R07 i wypinane szuflady | Nie zakłada się wirowania na prowadnicach. Rozwiązanie wymaga akceptacji inwestora, producenta i konstruktora. |
-| Elektryka | GN54 za otwartym skrzydłem, GN6 w obrysie deski, GN5 pod prętami | Poza kolizjami, GN3 i GN4 pod właściwym AGD, ZA01 pod pralką | WE sprawdzi miejsce na wtyczki za wypinanymi szufladami, odseparowanie od wody i przebieg przewodów. |
-| Woda | PR1 za AGD | PR1 przy KS1 od strony okna | IS zweryfikuje wysokość +1100, długość węży i realny dostęp przez zdejmowany panel o szerokości 230 mm. |
+## Kolejność pracy i przejścia
 
-## Co potwierdzić przed wykonaniem
+1. Odebrać odzież z klapy do wkładu, podzielić pranie. Przy blacie zostaje 1330 mm, po wysunięciu jednego kosza o 450 pozostaje 880. Wyjąć wkład i zamknąć wysuw.
+2. Pralka jest po lewej od suszarki. Przy zamkniętym AGD pozostaje 1160 mm. Ze złożoną deską otworzyć bębny na zewnątrz i stanąć pomiędzy skrzydłami. Przy 90° najmniejsze przejście ma 715 mm.
+3. Drobne rzeczy rozwiesić nad blatem. Przed składaniem schować suszarkę ścienną i oczyścić blat. Do prasowania zamknąć oba bębny i rozłożyć deskę 1240 × 400 na +900 przy oknie, szerokim końcem przy GN6. Zostaje 780 mm. **Otwarta suszarka bębnowa i rozłożona deska zostawiają 335 mm. Tych czynności nie można łączyć.** Po ostudzeniu żelazka złożyć i zablokować deskę.
+4. Przed serwisem usunąć odzież i kosze z blatu. Dostęp do RPral od przodu z zawiasem od SW10. Dostęp do CO02 pod blatem po zdjęciu oddzielnego panelu.
 
-- **Inwestor i stolarz.** Rekomenduję próbę 1:1 z własnym koszem, żelazkiem i wieszakami. Sprawdzić +900 blatu i deski, dostęp do klapy +1450, zasięg do prętów +1750, miejsce na żelazko i szerokość ramy po złożeniu do 80 mm. Okucie z blokadą i zamocowanie do SW11 bez bruzd do doboru. Deska podnoszona jest jedynym nowym elementem na tej ścianie oprócz dwóch ustalonych gniazd.
-- **Konstruktor i dostawca zsypu.** Potwierdzić grubość SW09 (R-B02), otwór WK-01 Ø300 w osi 11920, −6760 i sposób zamknięcia wrzutni podczas odbioru. Bez zgody nie wykonywać otworu. Odbiornik wymaga próby z pościelą i rozwiązania dostępu do zatoru.
-- **Dostawca AGD.** Karty referencyjne [Bosch WGB2440EPL](https://media3.bosch-home.com/Documents/specsheet/pl-PL/WGB2440EPL.pdf) i [Bosch WQB245ASPL](https://media3.bosch-home.com/Documents/specsheet/pl-PL/WQB245ASPL.pdf) zastępują do pomiaru oznaczenia WGB244A0PL i WQB245B0PL. Zakup pozostaje otwarty. Sprawdzić dopuszczenie podestów, mocowania, drgania, wentylację, filtr, geometrię zawiasów i możliwość zdjęcia urządzeń. Brak potwierdzenia oznacza konieczność korekty projektu przed produkcją.
-- **WE i IS.** Uzgodnić odrębne komory CO02 i RPral, przegrodę, wentylację, głębokość i dostęp do aparatów oraz rewizji KS1. Zweryfikować wymiar obudowy rozdzielnicy względem katalogu, odprowadzenie skroplin, WP1 i odstęp podłogówki od zabudowy i wpustu. Sprawdzić zasadność KT02 w oknie FIX. Bez zlewu i bez kucia ścian nośnych.
+## RPral · warunki utrzymania lokalizacji
+
+Pierwotna E14.4 rev2 przewidywała 11 × 24 M i gabaryt 900 × 2000 × 250. Opis W3 nie rozstrzygał faktycznego zapotrzebowania. W4 przyjmuje natynkową [Hager FWB72M2](https://hager.com/pl/katalog/produkt/fwb72m2-fwb-rozdz-kompl-7rz-182-m-ii-kl-n-t), szer. 550 × wys. 1100 × gł. 165, IP44, od +1000 do +2100. Stelaż 185 daje łączną głębokość 350 i cofnięcie frontu o 290 względem blatu. Bez kucia ścian.
+
+- Z E14.4 przyjęto orientacyjnie 117 M, w tym trzy moduły [boneIO](https://boneio.eu/pl/docs/esp/products/esp_32_10/overview) po 12 M w grupach IO. Uwzględniono dodatkowe 2 M na proponowany DIM2 gabinetu. Wstępny układ rzędów 24 / 20 / 16 / 12 / 12 / 17 / 18 daje 119 z 182 M. Wolne 63 M to 34,6%. Dodatkowe 8 M obniży rezerwę do 30,2%. Pierwszy rząd ma tylko 2 M luzu i wymaga przegrupowania względem zalecenia 20% na rząd w E14.4.
+- Bilans nie uwzględnia wszystkich zacisków, przegród ani pola pomocniczego. Na LZ1 i baterie zarezerwowano osobno 550 × 350 × 450 od +2150 do +2600. Przed doborem potwierdzić dostęp do obsługi na wysokości, ciężar, chłodzenie, separację obwodów, promienie gięcia, przejścia kabli, rezerwy i autonomię. W razie braku miejsca zwiększyć obudowę i ponownie sprawdzić suszarkę ścienną.
+- [PN-HD 60364-7-701](https://sklep.pkn.pl/pn-hd-60364-7-701-2025-02e.html) dotyczy lokalizacji z wanną lub prysznicem. W pralni brak obu. Projektant elektryczny z projektantem sanitarnym ocenią ryzyko wycieku, rozbryzgów i kondensacji oraz dobiorą ochronę z uwzględnieniem [wpływów zewnętrznych](https://download.se.com/files?p_Doc_Ref=Electrical_installation_guide#page=165). Wywiew W-1.03 50 m³/h, TH01, WP1, ZA01, przegroda i deklaracja IP44 obudowy nie potwierdzają bezpieczeństwa zabudowy. Brak pomiarów wilgotności. Sprawdzić dostęp nad blatem, szczelność przepustów, kierunek otwierania i właściwe przepisy według Q-K1. **Do czasu weryfikacji przez uprawnionych projektantów nie zamawiać obudowy ani zabudowy.**
+
+## Pozostałe warunki do potwierdzenia
+
+- **IS** sprawdzi rzeczywiste wymiary CO02 z armaturą, łuki rur i dojście od frontu na podstawie [poradnika KAN-therm, s. 89](https://kan-therm.com/media/2025/05/www-KAN_poradnik-OP-2026-V2.pdf#page=89). Zweryfikuje KS1, rewizję PR1 na +1100, długości węży, skropliny, wpust i wyłączenia podłogówki.
+- **Konstruktor i dostawcy** sprawdzą SW09 (R-B02), mocowania półek, deski i suszarki, otwór WK-01 Ø300 w osi 11920, −6760 wg P-105 oraz blokadę wrzutni przy odbiorze i dostęp do zatoru. Otwór wymaga zgody konstruktora.
+- **Dostawca AGD** potwierdzi stałe podesty +450, drgania, mocowanie, wentylację, filtr, zawiasy, gniazda za wyjmowanymi szufladami i drogę demontażu. Wymiary referencyjne według [Bosch WGB2440EPL](https://media3.bosch-home.com/Documents/specsheet/pl-PL/WGB2440EPL.pdf) i [Bosch WQB245ASPL](https://media3.bosch-home.com/Documents/specsheet/pl-PL/WQB245ASPL.pdf). Zakup otwarty.
+- **Inwestor i stolarz** sprawdzą w próbie 1:1 zasięg do klapy, prętów i półek oraz wygodę blatu i deski na +900. Rekomendowana próba z własnym koszem, pościelą i żelazkiem.
 
 ## Podstawa i kontrola
 
-PW K K-2, W01, PB O3 i D2, `budynek.yaml`, `architektura.yaml` (tynk 15 mm), P-105 oraz wyciąg instalacji. W świetle 1970 × 3389 mm, ok. 6,68 m², wysokość 2800 mm. Bez obniżenia sufitu. Pozostałe wymiary są założeniami W3.
+PW K K-2, W01, PB O3 i D2, baza budynku i architektury z tynkiem 15 mm. W świetle 1970 × 3389 × 2800 mm, ok. 6,68 m². Bez obniżenia sufitu. Pozostałe wymiary bez wskazanej karty są założeniami W4. Model przyjmuje osobę Ø600 i odsunięcie osi zawiasu bębna 220 mm. Nie przeprowadzono pomiarów na budowie ani prób fizycznych.
 
-Model scenariuszy uwzględnia obrys osoby Ø600, próbę wejścia, sortowanie, przeładunek przy 90°, prasowanie i dojście do okna. Oś zawiasu bębna odsunięta o 220 mm to założenie. Nie wykonano pomiaru w budynku ani prób fizycznych. Kontrola rysunkowa objęła 60 wymiarów i oględziny obu wydruków. `scal_dom.py --model` zakończony, uwagi KT-15 i KT-16 dotyczą ogrodu. Regresje w `Srodowisko/testy/test_pralnia_w3.py`. Brak pełnego przeliczenia BIM i publikacji całego domu.
+Źródła w `pokoj.yaml`, bazie domu, `pt2/pralnia_funkcja.py` i `pt2/cad_pralnia_funkcja.py`. Kontrola obejmuje 102 wymiary, oględziny trzech PDF i 15 testów `test_pralnia_funkcja.py`. Synchronizacja `scal_dom.py --model` wykonana z uwagami ogrodu KT-15 i KT-16. Zbiorcza kontrola ergonomii 23/24 z warunkiem dla spiżarni. Bez pełnej przebudowy BIM i publikacji całego domu.

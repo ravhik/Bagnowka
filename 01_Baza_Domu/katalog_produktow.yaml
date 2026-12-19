@@ -573,12 +573,14 @@ produkty:
   EL-SZAF-RPRAL:
     kat: Rozdzielnice
     prod: Hager
-    model: Univers FW324F / szafa w zintegrowanej zabudowie technicznej pralni (900×2000×250)
-    wym: 900×250×2000
-    mat: stal RAL 9010 + front meblowy rewizyjny F1 z wentylacją
+    model: univers FW FWB72M2, 7×26 M, IP44, II klasa
+    wym: 550×165×1100
+    rzedy: 7
+    miejsca: 26
+    mat: obudowa natynkowa z drzwiami stalowymi
     cena_pln: 4200
-    status: proponowany
-    zrodlo: 'PT02: SW10 nośna 240 mm → obudowa licowana z zabudową pralni'
+    status: W4 do weryfikacji WE, budżet historyczny bez wyceny nadstawki
+    zrodlo: https://hager.com/pl/katalog/produkt/fwb72m2-fwb-rozdz-kompl-7rz-182-m-ii-kl-n-t
   EL-RACK-22U:
     kat: Teletechnika
     prod: Lanberg / Rittal
@@ -690,12 +692,12 @@ produkty:
   HVAC-CO02:
     kat: Ogrzewanie
     prod: KAN-therm
-    model: Rozdzielacz InoxFlow 13-obw. + listwa LS02 + szafka podtynkowa 1150×750×120 w przedściance GK 12 cm (lub natynkowa)
-    wym: 1150×120×750
-    mat: stal nierdzewna + drzwiczki zlicowane lakierowane jak ściana
+    model: InoxFlow 12 obwodów, LS02, rezerwa montażowa pod blatem do doboru IS
+    wym: 860×135×700
+    mat: stal nierdzewna, panel zdejmowany
     cena_pln: 3400
-    status: proponowany
-    zrodlo: PW IS E1 / PT-01 (1.03 ściana wsch. SW11)
+    status: W4 założenie gabarytu i dotychczasowy budżet, sprawdzić armaturę i wysokość podejść
+    zrodlo: ogrzewanie_co.yaml oraz poradnik KAN-therm OP 2026 s. 89, wariant bez grupy mieszającej
   HVAC-REKUP:
     kat: Rekuperacja
     prod: Zehnder

@@ -73,12 +73,14 @@ poddasze_pd10:
   tolerancja_lica: 2
   droznosc_O8: "Środek O8 w IFC wolny od ścian PZ6, próba na wysokości +1400."
 
-pralnia_w3:
-  zrodlo: "Założenia ergonomii 1.03 W3. Przejście wg uklady-funkcjonalne, osoba Ø600 wg scenariuszy domu. Pozostałe wartości projektowe, do próby 1:1."
+pralnia:
+  rezerwa_din_proc: 30
+  ks_otulina_i_plyta: 40
+  zrodlo: "Założenia ergonomii 1.03 W4. Przejście wg uklady-funkcjonalne, osoba Ø600 wg scenariuszy domu. Pozostałe wartości projektowe, do próby 1:1."
   droga: 900
   osoba: 600
   prasowanie: 750
-  czynny_blat: [900, 600, 500]
+  czynny_blat: [1900, 600, 500]
   zawias_od_osi: 220
   luz_gniazda: 100
 

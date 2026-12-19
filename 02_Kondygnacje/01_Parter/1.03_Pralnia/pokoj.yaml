@@ -2,7 +2,7 @@ pomieszczenie: '1.03'
 nazwa: Pralnia
 kondygnacja: Parter
 powierzchnia_m2: 6.68
-status: W3_DO_AKCEPTACJI (funkcja, koordynacja, deska składana przy oknie)
+status: W4_DO_AKCEPTACJI (ciągły blat, RPral warunkowo nad CO02 przy wejściu)
 posadzka:
   kod: P1
   mat: gres
@@ -16,34 +16,38 @@ posadzka:
   - -4915
   opis: Gres rektyfikowany 120×60 mat R10 ciepły piaskowy ze spadkiem do wpustu WP1 (ochrona przy pralkach i CO02)
 meble:
-  R-TECH:
-  - '1.03'
-  - szafa_el_zab
-  - 11675
-  - -8304
-  - 280
-  - 950
-  - 2800
-  - E
-  - Pionowa szafa techniczna przy wejściu na SW09 (95×28×280 cm, bez przebijania działówki 12 cm!): dół CO02 (12 obw. + LS02) + szczelna przegroda wodoodporna + góra RPral (Hager Univers 800×1400×250, 5 szyn DIN) z wentylacją
-  - I
-  - EL-SZAF-RPRAL
-  R02: ['1.03', sortownik_2x2, 11675, -7354, 640, 950, 900, E, 'Blat 950 × 640 nad 4 indywidualnymi koszami. Odbiornik WK-01 zawieszony nad blatem.', I, na wymiar]
-  R01: ['1.03', pralka_susz, 11675, -6404, 730, 1270, 2800, E, 'Pralka po lewej od strony blatu, suszarka po prawej przy oknie, podesty +450, szuflady i górne szafki od +1950.', I, AGD-PRALKA + AGD-SUSZARKA]
-  R00: ['1.03', obudowa_ks, 11675, -5134, 730, 219, 2800, E, 'KS1 i dojście serwisowe od strony R07. Nie zamykać na stałe.', I, na wymiar]
-  R07: ['1.03', reg_polki, 12405, -5134, 230, 219, 2300, S, 'Zdejmowana maskownica PR1 i rewizja do +1350. Wyżej płytkie półki na klamerki i szczotki.', II, na wymiar]
+  R-TECH: ['1.03', rewizja_co, 11675, -8304, 640, 950, 900, E, 'CO02 i LS02 pod wspólnym blatem. Panel wypinany w całości. RPral nad blatem na SW09.', I, HVAC-CO02]
+  R02: ['1.03', sortownik_2x2, 11675, -7354, 640, 989, 900, E, 'Cztery wyjmowane wkłady. Jeden blat od drzwi do AGD nad CO02 i sortownikiem.', I, na wymiar]
+  R01: ['1.03', pralka_susz, 11675, -6365, 730, 1270, 2800, E, 'Pralka po lewej i suszarka przy obudowie KS1. Podesty +450, szuflady i otwarte półki na szynach.', I, AGD-PRALKA + AGD-SUSZARKA]
+  R00: ['1.03', obudowa_ks, 11675, -5095, 730, 180, 2800, E, 'Pas techniczny KS1 bez regału. Zdejmowana osłona, rewizja od strony R07 do sprawdzenia.', I, na wymiar]
+  R07: ['1.03', rewizja_pr1, 12405, -5095, 230, 180, 1350, S, 'Zdejmowany panel PR1 przy oknie. Bez półek.', II, na wymiar]
   R06: ['1.03', deska_pras, 13565, -6220, 80, 1240, 1300, W, 'Rzut po złożeniu. Deska 1240 × 400 na ramie przy SW11, zawias wzdłuż długiej krawędzi, bez nóg w przejściu.', II, na wymiar]
-funkcja_w3:
-  zrodlo: 'Założenia funkcjonalne W3 do uzgodnienia, wymiary w mm. Oś WK-01 z P-105. Deska składana przy oknie wg wyboru inwestora.'
-  zsyp: {os: [11920, -6760], fi: 300, odbiornik: [450, 450], spod: 1450, gora: 1880}
-  suszenie: {y: [-7310, -7030], z: 1750, wysieg: 480, prety: 5}
+funkcja_pralni:
+  zrodlo: 'W4, wymiary w mm. Założenia do uzgodnienia z WE i IS. WK-01 wg P-105, deska składana przy oknie i RPral na SW09 wg inwestora.'
+  zsyp: {os: [11920, -6760], fi: 300, odbiornik: [450, 490], plyta: 18, spod: 1450, gora: 1880}
+  suszenie:
+    model: Gimi Brio 60 Super
+    zrodlo: https://www.rywalki.pl/suszarka-scienna-skladana-60-cm-id-2083
+    y: [-7630, -7030]
+    z: 1620
+    wysokosc: 190
+    wysieg: 470
   blat: {gr: 32, kosze: [[Kolorowe, Czarne], [Białe, Sportowe]], wysuw: 450, wklad: [380, 420, 290]}
   agd:
     podest: 450
     rezerwa_tyl: 70
-    polka: 1370
-    szafki: 1950
-    glebokosc_szafek: 360
-    pralka: {os: -6090, produkt: AGD-PRALKA}
-    suszarka: {os: -5460, produkt: AGD-SUSZARKA}
+    polki: [1600, 1920, 2240]
+    glebokosc_polek: 350
+    grubosc: 25
+    szyny_y: [-6240, -5730, -5220]
+    pralka: {os: -6051, produkt: AGD-PRALKA}
+    suszarka: {os: -5421, produkt: AGD-SUSZARKA}
   deska: {gora: 900, szerokosc: 400, odsuniecie_osi: 60}
+  technika:
+    rpral: EL-SZAF-RPRAL
+    przegroda: [11675, -7700, 975, 12215, -7682, 2600]
+    nadstawka: [11675, -8264, 2150, 12025, -7714, 2600]
+    opis: 'Pole pomocnicze LZ1 i baterii poza DIN, rezerwa przestrzeni do weryfikacji. Niezależny stelaż instalacyjny za RPral gł. 185. Zawias od SW10. Oddzielny pełny bok od prania.'
+    zrodlo: 'E14.4 rev2, rzędy 1–11, zachowano orientacyjne szerokości. Dodatkowe 2 M na DIM2 z gabinetu. Suma bez zacisków, przegród i pola pomocniczego.'
+    grupy_din: {wejscie: 8, P1: 8, P2: 8, P3: 7, B1: 4, B2: 9, IO1_DIM1: 14, IO2: 12, IO3: 12, SELV: 17, PWM: 18, DIM2: 2}
+    rzedy: [[wejscie, P1, P2], [P3, B1, B2], [IO1_DIM1, DIM2], [IO2], [IO3], [SELV], [PWM]]
