@@ -129,11 +129,11 @@ posadzki_pom:
     - 1200
     - 600
     fuga: 2
-    kierunek: N-S, spadek lokalny 1% do wpustu WP1
+    kierunek: N-S, spadek lokalny 1% w strefie mokrej do wpustu WP1 (HL510NPr suchy syfon)
     start:
     - 11675
     - -4915
-    opis: Gres rektyfikowany 120×60 mat R10 ze spadkiem do wpustu WP1
+    opis: Gres rektyfikowany 120×60 mat R10 ciepły piaskowy ze spadkiem do wpustu WP1 w strefie mokrej (z dala od RPral)
   '1.04':
     kod: P3
     mat: panel
@@ -644,6 +644,17 @@ produkty:
     cena_pln: 6200
     status: proponowany — cena orientacyjna, założenie
     zrodlo: koncepcja 1.04 rev. 2 2026-12-19
+  MEB-ZABTV-GAB:
+    kat: Meble
+    prod: na wymiar
+    model: Zabudowa za TV 65″ — połączona bokiem z witryną, stoi na blacie komód, góra w linii witryny +2,20; rama ukryta
+      50 kotwiona do SW11, wycięcie 900×450 na uchwyt i puszki, kable → przepust w blacie; profil LED W2 (halo, krawędź górna
+      i płd.) z zasilaczem lokalnym
+    wym: 1670×1500×69
+    mat: MDF 19 lakier supermat F4 kaszmir (jak komody i witryna)
+    cena_pln: 2600
+    status: proponowany — cena orientacyjna, założenie
+    zrodlo: uwaga inwestora do koncepcji 1.04 rev. 2 (zabudowa spójna z meblami obok)
   MEB-STOLIK-GAB:
     kat: Meble
     prod: gotowy / na wymiar
@@ -657,21 +668,30 @@ produkty:
   RTV-TV65:
     kat: RTV
     prod: do wyboru
-    model: TV 65″ na zabudowie z płyt z LED (gabinet 1.04, ściana zach. nad komodami), uchwyt płaski VESA w wycięciu zabudowy
+    model: TV 65″ na zabudowie MEB-ZABTV-GAB (gabinet 1.04, ściana zach. nad komodami), uchwyt płaski VESA w wycięciu zabudowy
     wym: ok. 1446×832×45 — do potwierdzenia z kartą producenta
     mat: —
     cena_pln: 5000
     status: wytyczna inwestora 2026-12-19; cena orientacyjna — założenie
     zrodlo: uwaga inwestora do koncepcji 1.04 rev. 1
-  AKU-PANEL-GAB:
+  OSL-SCIANA-GAB:
     kat: Wykończenia
-    prod: do wyboru (filc PET z recyklingu)
-    model: Panele akustyczne filc PET 24 mm z frezami pionowymi co 100 — za biurkiem 1800×1200 i nad kanapą 1650×600
-    wym: 1800×1200×24 + 1650×600×24
-    mat: filc PET, akcent gabinetu 7B8978
-    cena_pln: 2400
-    status: proponowany — założenie
-    zrodlo: koncepcja 1.04 2026-12-19
+    prod: na wymiar (laminat Fenix NTM na MDF)
+    model: Osłona ściany pod biurkiem — stopy przy wyprostowanych nogach (uwaga inwestora rev. 2)
+    wym: 1850×600×13
+    mat: MDF 12 + Fenix NTM supermat antracyt (np. Grigio Londra — do potwierdzenia wzornikiem), krawędzie R 2
+    cena_pln: 1200
+    status: proponowany — cena orientacyjna, założenie
+    zrodlo: koncepcja 1.04 rev. 3 2026-12-19
+  DEK-GALERIA-GAB:
+    kat: Dekoracje
+    prod: do wyboru (ramy alu + passe-partout, wydruk fotograficzny)
+    model: Galeria 3 zdjęć 50×70 (tryptyk) nad kanapą, szkło akrylowe antyrefleksyjne, zawieszki z blokadą
+    wym: 3 × 500×700×25
+    mat: rama alu czarna 20, passe-partout 80, akryl AR
+    cena_pln: 1500
+    status: proponowany — cena orientacyjna, założenie
+    zrodlo: koncepcja 1.04 rev. 3 2026-12-19
   URZ-DRUK3D-P1S:
     kat: Urządzenia
     prod: Bambu Lab
@@ -1064,84 +1084,103 @@ meble:
   - '1.03'
   - obudowa_ks
   - 11675
-  - -5120
-  - 345
-  - 205
+  - -5135
+  - 355
+  - 220
   - 2800
   - E
-  - Obudowa GK pionu KS1 Ø110 z drzwiczkami rewizyjnymi zlicowanymi
-  - I
-  - na wymiar
-  R01:
-  - '1.03'
-  - pralka_susz
-  - 11678
-  - -5740
-  - 620
-  - 600
-  - 1750
-  - E
-  - Słupek Bosch Serie 8 pralka + łącznik wysuwny + suszarka bębnowa
-  - I
-  - AGD-PRALKA
-  R03:
-  - '1.03'
-  - szafa_gosp
-  - 11678
-  - -6440
-  - 600
-  - 700
-  - 2200
-  - E
-  - 'Szafa gospodarcza 70 cm (P-105 zamieniona z R02!): mop, odkurzacz GN5, deska, chemia'
-  - II
-  - na wymiar
-  R02:
-  - '1.03'
-  - zrzut_kosz
-  - 11678
-  - -7360
-  - 600
-  - 920
-  - 900
-  - E
-  - Stacja segregacji i kosze pod NOWĄ osią zrzutu WK-01 Ø300 (11920, -6760 wg PD09 P-105) + blat B1
+  - Obudowa pionu KS1 Ø110 (11900, -5000) zintegrowana z zabudową R04 (rewizja dostępna z szafki pod zlewem)
   - I
   - na wymiar
   R04:
   - '1.03'
   - zlew_gosp
-  - 12925
-  - -6150
-  - 600
-  - 1100
-  - 900
-  - W
-  - Szafka ze zlewem gospodarczym BLANCO ZG1 i blatem B1 (przed przedścianką SW11, 136 mm od O3)
+  - 11675
+  - -5835
+  - 640
+  - 920
+  - 2800
+  - E
+  - Zabudowa zlewowa 92 cm przy pionie KS1 i oknie O3: zlew gospodarczy BLANCO LEMIS 50×40 (stal szczotk.) + bateria z wyciąganą
+      wylewką + przyłącza PR1/GN3/GN4 dostępne z szafki + szafka górna do +280 z LED i relingiem ociekowym
   - I
   - SAN-ZLEW-PRAL
+  R01:
+  - '1.03'
+  - pralka_susz
+  - 11675
+  - -6475
+  - 640
+  - 640
+  - 2800
+  - E
+  - Słupek AGD Bosch Serie 8 (pralka + wysuwny łącznik na kosz + suszarka bębnowa + szafka górna do +280 cm, czujnik zalania
+    ZA01 w cokole)
+  - I
+  - AGD-PRALKA
+  R02:
+  - '1.03'
+  - zrzut_kosz
+  - 11675
+  - -7035
+  - 640
+  - 560
+  - 2800
+  - E
+  - Stacja odbioru zsypu WK-01 Ø300 (PD10 oś 11920, -6760): 2 wysuwane kosze segregacyjne pod wylotem + płytsza szafka 24
+      cm na detergenty przed wyciszoną rurą zsypową
+  - I
+  - na wymiar
+  R03:
+  - '1.03'
+  - szafa_gosp
+  - 11675
+  - -7555
+  - 640
+  - 520
+  - 2800
+  - E
+  - Wysoka szafa gospodarcza 52×64×280 cm: ładowarka odkurzacza pionowego GN5, mop/wiadro, składana deska do prasowania, rozkładana
+      suszarka, półki na zapasy (+49 cm luzu przed RPral!)
+  - II
+  - na wymiar
   R05:
   - '1.03'
   - przedscianka_co
-  - 13525
+  - 13520
   - -8304
-  - 120
-  - 3380
+  - 125
+  - 3389
   - 2800
   - W
-  - Przedścianka techniczna GK 120 mm na nośnej SW11 ze zlicowaną szafką CO02 (13 obw.) + LS02
+  - Ciągła przedścianka techniczna GK H2 gr. 125 mm na nośnej SW11 (bez kucia!) ze zlicowaną szafką rozdzielacza CO02 (13
+    obw.) + listwą LS02 (100% dostępu serwisowego!)
   - I
   - HVAC-CO02
+  R06:
+  - '1.03'
+  - blat_skladany
+  - 13480
+  - -6000
+  - 40
+  - 950
+  - 1780
+  - W
+  - Składany ścienny blat dębowy 95×45 cm do prasowania/składania (h+90, złożony 4 cm) + reling stal szczotkowana na koszule
+    (h+175) + gniazdo żelazka GN54
+  - II
+  - na wymiar
   RPral:
   - '1.03'
   - szafa_el_zab
-  - 11720
+  - 11700
   - -8304
   - 900
   - 260
-  - 2300
+  - 2800
   - N
-  - Rozdzielnica RPral (Hager Univers 900×2000×250) zlicowana w zabudowie technicznej z wentylacją (SW10)
+  - Rozdzielnica RPral (Hager Univers 900×2000×250 na cokole +30 cm) w zlicowanej zabudowie meblowej do +280 cm z kratkami
+    wentylacyjnymi i pełnym otwarciem drzwi (>100°)
   - I
   - EL-SZAF-RPRAL
   O01:
@@ -1991,46 +2030,46 @@ sanitarne:
     zrodlo: P4 F — ZGODA Z-4
   PR1:
     pom: '1.03'
-    opis: Pralka Bosch Serie 8 (podejście podtynkowe z zaworem)
+    opis: Pralka Bosch Serie 8 (podejście podtynkowe z zaworem w szafce zlewowej R04 obok słupka AGD)
     xy:
-    - 11680
-    - -5440
-    h: 900
+    - 11685
+    - -5800
+    h: 550
     dn: 50
     zw: true
     cw: false
     cyrk: false
-    dl_kan_m: 0.6
+    dl_kan_m: 0.9
     pion: KS1
-    zrodlo: PW IS + PT02
+    zrodlo: PW IS + 1.03 W1
   ZG1:
     pom: '1.03'
-    opis: Zlew gospodarczy w pralni (przed przedścianką SW11)
+    opis: Zlew gospodarczy BLANCO LEMIS 50×40 na ścianie W przy pionie KS1 (najkrótsze podejście DN50!)
     xy:
-    - 13510
-    - -5550
+    - 11685
+    - -5500
     h: 500
     dn: 50
     zw: true
     cw: true
     cyrk: false
-    dl_kan_m: 2.3
+    dl_kan_m: 0.6
     pion: KS1
-    zrodlo: PW IS + PT02
+    zrodlo: PW IS + 1.03 W1
   WP1:
     pom: '1.03'
-    opis: Wpust podłogowy HL510NPr Ø50 suchy syfon
+    opis: Wpust podłogowy HL510NPr Ø50 suchy syfon w strefie mokrej przed pralką/zlewem (z dala od RPral!)
     xy:
-    - 12850
-    - -7650
+    - 12820
+    - -6150
     h: 0
     dn: 50
     zw: false
     cw: false
     cyrk: false
-    dl_kan_m: 2.9
+    dl_kan_m: 1.5
     pion: KS1
-    zrodlo: PW IS
+    zrodlo: PW IS + 1.03 W1
   U1A:
     pom: '1.05'
     opis: Umywalka Corian zach. ZATW. (blat 196, bateria Hansgrohe Talis E 110 stal szczotkowana)
@@ -2296,18 +2335,19 @@ ogrzewanie:
     pom: '1.03'
     typ: podlogowe
     rozstaw: 150
-    pow_m2: 4.32
-    dl_m: 30.8
-    q_w: 137
+    pow_m2: 3.45
+    dl_m: 28.5
+    q_w: 155
     chlodz: false
     ts: TS03
     listwa: LS02.Z6
     strefa_rect:
-    - 12320
-    - -7950
-    - 13450
-    - -5000
-    uwagi: CO02 w przedściance SW11 (PT-01)
+    - 12415
+    - -7920
+    - 13420
+    - -5020
+    uwagi: Pralnia W1 — cała otwarta posadzka przejścia 120,5 cm aż do okna O3 (0 rur pod R01–R04 i RPral; CO02 w przedściance
+      SW11)
   CO02.03:
     rozdz: CO02
     pom: '1.04'

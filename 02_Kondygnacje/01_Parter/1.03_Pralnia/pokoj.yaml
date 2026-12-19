@@ -1,8 +1,8 @@
 pomieszczenie: '1.03'
 nazwa: Pralnia
 kondygnacja: Parter
-powierzchnia_m2: null
-status: SZKIC_PT02 (zsynchronizowana z PD09 WK-01)
+powierzchnia_m2: 6.68
+status: PROJEKT_W1 (ciąg W 64 cm + przejście 120,5 cm + odsłonięte O3 + zlicowane CO02/RPral + zsyp WK-01 PD10)
 posadzka:
   kod: P1
   mat: gres
@@ -10,93 +10,105 @@ posadzka:
   - 1200
   - 600
   fuga: 2
-  kierunek: N-S, spadek lokalny 1% do wpustu WP1
+  kierunek: N-S, spadek lokalny 1% w strefie mokrej do wpustu WP1 (HL510NPr suchy syfon)
   start:
   - 11675
   - -4915
-  opis: Gres rektyfikowany 120×60 mat R10 ze spadkiem do wpustu WP1
+  opis: Gres rektyfikowany 120×60 mat R10 ciepły piaskowy ze spadkiem do wpustu WP1 w strefie mokrej (z dala od RPral)
 meble:
   R00:
   - '1.03'
   - obudowa_ks
   - 11675
-  - -5120
-  - 345
-  - 205
+  - -5135
+  - 355
+  - 220
   - 2800
   - E
-  - Obudowa GK pionu KS1 Ø110 z drzwiczkami rewizyjnymi zlicowanymi
-  - I
-  - na wymiar
-  R01:
-  - '1.03'
-  - pralka_susz
-  - 11678
-  - -5740
-  - 620
-  - 600
-  - 1750
-  - E
-  - Słupek Bosch Serie 8 pralka + łącznik wysuwny + suszarka bębnowa
-  - I
-  - AGD-PRALKA
-  R03:
-  - '1.03'
-  - szafa_gosp
-  - 11678
-  - -6440
-  - 600
-  - 700
-  - 2200
-  - E
-  - 'Szafa gospodarcza 70 cm (P-105 zamieniona z R02!): mop, odkurzacz GN5, deska, chemia'
-  - II
-  - na wymiar
-  R02:
-  - '1.03'
-  - zrzut_kosz
-  - 11678
-  - -7360
-  - 600
-  - 920
-  - 900
-  - E
-  - Stacja segregacji i kosze pod NOWĄ osią zrzutu WK-01 Ø300 (11920, -6760 wg PD09 P-105) + blat B1
+  - Obudowa pionu KS1 Ø110 (11900, -5000) zintegrowana z zabudową R04 (rewizja dostępna z szafki pod zlewem)
   - I
   - na wymiar
   R04:
   - '1.03'
   - zlew_gosp
-  - 12925
-  - -6150
-  - 600
-  - 1100
-  - 900
-  - W
-  - Szafka ze zlewem gospodarczym BLANCO ZG1 i blatem B1 (przed przedścianką SW11, 136 mm od O3)
+  - 11675
+  - -5835
+  - 640
+  - 920
+  - 2800
+  - E
+  - Zabudowa zlewowa 92 cm przy pionie KS1 i oknie O3: zlew gospodarczy BLANCO LEMIS 50×40 (stal szczotk.) + bateria z wyciąganą wylewką + przyłącza PR1/GN3/GN4 dostępne z szafki + szafka górna do +280 z LED i relingiem ociekowym
   - I
   - SAN-ZLEW-PRAL
+  R01:
+  - '1.03'
+  - pralka_susz
+  - 11675
+  - -6475
+  - 640
+  - 640
+  - 2800
+  - E
+  - Słupek AGD Bosch Serie 8 (pralka + wysuwny łącznik na kosz + suszarka bębnowa + szafka górna do +280 cm, czujnik zalania ZA01 w cokole)
+  - I
+  - AGD-PRALKA
+  R02:
+  - '1.03'
+  - zrzut_kosz
+  - 11675
+  - -7035
+  - 640
+  - 560
+  - 2800
+  - E
+  - Stacja odbioru zsypu WK-01 Ø300 (PD10 oś 11920, -6760): 2 wysuwane kosze segregacyjne pod wylotem + płytsza szafka 24 cm na detergenty przed wyciszoną rurą zsypową
+  - I
+  - na wymiar
+  R03:
+  - '1.03'
+  - szafa_gosp
+  - 11675
+  - -7555
+  - 640
+  - 520
+  - 2800
+  - E
+  - Wysoka szafa gospodarcza 52×64×280 cm: ładowarka odkurzacza pionowego GN5, mop/wiadro, składana deska do prasowania, rozkładana suszarka, półki na zapasy (+49 cm luzu przed RPral!)
+  - II
+  - na wymiar
   R05:
   - '1.03'
   - przedscianka_co
-  - 13525
+  - 13520
   - -8304
-  - 120
-  - 3380
+  - 125
+  - 3389
   - 2800
   - W
-  - Przedścianka techniczna GK 120 mm na nośnej SW11 ze zlicowaną szafką CO02 (13 obw.) + LS02
+  - Ciągła przedścianka techniczna GK H2 gr. 125 mm na nośnej SW11 (bez kucia!) ze zlicowaną szafką rozdzielacza CO02 (13 obw.) + listwą LS02 (100% dostępu serwisowego!)
   - I
   - HVAC-CO02
+  R06:
+  - '1.03'
+  - blat_skladany
+  - 13480
+  - -6000
+  - 40
+  - 950
+  - 1780
+  - W
+  - Składany ścienny blat dębowy 95×45 cm do prasowania/składania (h+90, złożony 4 cm) + reling stal szczotkowana na koszule (h+175) + gniazdo żelazka GN54
+  - II
+  - na wymiar
   RPral:
   - '1.03'
   - szafa_el_zab
-  - 11720
+  - 11700
   - -8304
   - 900
   - 260
-  - 2300
+  - 2800
   - N
-  - Rozdzielnica RPral (Hager Univers 900×2000×250) zlicowana w zabudowie technicznej z wentylacją (SW10)
+  - Rozdzielnica RPral (Hager Univers 900×2000×250 na cokole +30 cm) w zlicowanej zabudowie meblowej do +280 cm z kratkami wentylacyjnymi i pełnym otwarciem drzwi (>100°)
   - I
   - EL-SZAF-RPRAL
