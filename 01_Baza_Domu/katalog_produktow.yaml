@@ -348,7 +348,7 @@ produkty:
   MEB-WITRYNA-LEGO:
     kat: Meble
     prod: na wymiar
-    model: Witryna na modele LEGO Technic 1:8 w narożniku przy O4 (blenda 40), połączona bokiem z komodą — dno ekspozycji dąb w linii blatu +0,70, 6 poziomów co 243, półki ESG 8, drzwi VSG 33.1 z filtrem UV w ramie alu czarnej, zamek, uszczelka, LED W1 4000 K CRI ≥ 95 pod półkami, 2 szuflady w linii szuflad komody, cokół cofnięty 80
+    model: Witryna na modele LEGO Technic 1:8 w narożniku przy O4 (blenda 40), połączona bokiem z komodą — dno ekspozycji dąb w linii blatu +0,70, 6 poziomów co 243, półki ESG 8, drzwi VSG 33.1 z filtrem UV w ramie alu czarnej, zamek, uszczelka, LED G5 4000 K CRI ≥ 95 pod półkami, 2 szuflady w linii szuflad komody, cokół cofnięty 80
     wym: 800×450×2200 + blenda 40
     mat: F4 kaszmir, plecy antracyt supermat, dno dąb F2, szkło
     cena_pln: 6500
@@ -366,7 +366,7 @@ produkty:
   MEB-ZABTV-GAB:
     kat: Meble
     prod: na wymiar
-    model: Zabudowa za TV 65″ — połączona bokiem z witryną, stoi na blacie komody, góra w linii witryny +2,20; rama ukryta 50 kotwiona do SW11, wycięcie 900×450 na uchwyt i puszki, kable → przepust w blacie; profil LED W2 (halo, krawędź górna i płd.) z zasilaczem lokalnym
+    model: Zabudowa za TV 65″ — połączona bokiem z witryną, stoi na blacie komody, góra w linii witryny +2,20; rama ukryta 50 kotwiona do SW11, wycięcie 900×450 na uchwyt i puszki, kable → przepust w blacie; profil LED G6 (halo, krawędź górna i płd.) z zasilaczem lokalnym
     wym: 1800×1500×69
     mat: MDF 19 ryflowany (frezy pionowe 8 × 4 co 50) lakier supermat F4 kaszmir (jak komoda i witryna)
     cena_pln: 3200
@@ -480,6 +480,15 @@ produkty:
     cena_pln: 420
     status: proponowany
     zrodlo: E4B Ł6 strefa 1 PN-HD 60364-7-701
+  OSW-G1-PLAFON:
+    kat: Oswietlenie
+    prod: do wyboru
+    model: Oprawa natynkowa Ø 600 × 140, klosz lniany + dyfuzor opal, ≥ 5000 lm, 3000 K, CRI ≥ 90, UGR ≤ 19, ściemnianie trailing edge
+    wym: Ø600×140
+    mat: len, opal
+    cena_pln: 1200
+    status: proponowany
+    zrodlo: Gabinet 1.04 D2 (założenie ceny i strumienia, sprawdzić z DIM2 przed zakupem)
   OSW-AQ-LIN-G4:
     kat: Oswietlenie
     prod: AQForm

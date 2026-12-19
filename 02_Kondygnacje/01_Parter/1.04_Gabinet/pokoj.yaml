@@ -2,7 +2,7 @@ pomieszczenie: '1.04'
 nazwa: Gabinet / pokój gościnny
 kondygnacja: Parter
 powierzchnia_m2: null
-status: 'KONCEPCJA_DO_AKCEPTACJI rev. 4 (2026-12-19, po uwagach inwestora do rev. 3: klawisze światła i żaluzji w jednej ramce przy wejściu, gniazda biurka w ramce poziomej, cały osprzęt na nowo; z rev. 3: witryna, komoda 3 × 600 i ryflowana zabudowa TV jako jeden mebel; galeria zdjęć nad kanapą; bez paneli, karniszy, zasłon i osłony ściany; kwiatek na biurku; GN7 / LAN01 poza strefą stóp)'
+status: 'ZATWIERDZONY rev. 4 — BRAMKI 1 i 2 (2026-12-20), BRAMKA 3 DO UZGODNIEŃ BRANŻOWYCH (po uwagach inwestora do rev. 3: klawisze światła i żaluzji w jednej ramce przy wejściu, gniazda biurka w ramce poziomej, cały osprzęt na nowo; z rev. 3: witryna, komoda 3 × 600 i ryflowana zabudowa TV jako jeden mebel; galeria zdjęć nad kanapą; bez paneli, karniszy, zasłon i osłony ściany; kwiatek na biurku; GN7 / LAN01 poza strefą stóp)'
 posadzka:
   kod: P3
   mat: panel
@@ -140,4 +140,9 @@ koncepcja_2026_12_19:
     D13: kwiatek na biurku zamiast fikusa przy kanapie
     D14: klawisze światła (KL3) i żaluzji (KL3-ROL, każde okno osobno) w jednej ramce poziomej przy wejściu; bez stacji na ścianie przy biurku; GN7 w ramce poziomej 4× w linii z LAN01; czujniki TS04 / TH08 z GN53 i LN01 na osi wejścia x 15,13
     D15: opcja — blok 2 × 230 V + USB-C na blacie pod monitorem, zasilany z listwy w koszu (wyposażenie biurka, można dokupić później)
-  bramka_3_propozycje: gab_dane.RAMKI (10 ramek Simon 55 Line, wszystkie poziome, osie +0,30 / +0,70 / +1,05 / +1,50) i gab_dane.PUNKTY — 27 punktów (w tym błędy bazy N1, N2, TS04, GN53 — reguła KP-01/KP-02) oraz 8 usuniętych; ID i adresy sprawdzone wobec całego domu (reguła G-10); punkty_parter_baza.json bez zmian do akceptacji
+  bramka_3:
+    status: opracowana 2026-12-20, do uzgodnień branżowych
+    zrodlo: Srodowisko/narzedzia/pt2/gab_instalacje.py (rysunki cad_gabinet_inst.py, ESPHome gab_esphome.py, test Srodowisko/testy/test_gab_instalacje.py)
+    arkusze: [03_instalacje/IE-1.04_Elektryka_SmartHome, 03_instalacje/IE-1.04_02_Schemat_polaczen, 03_instalacje/IS-1.04_Sanitarne_CO_Wentylacja]
+    punkty: gab_dane.RAMKI (10 ramek) i gab_dane.PUNKTY (27 punktów) wpisane do punkty_parter_baza.json
+    D16: otwarta — rezerwa pod klimatyzację na ścianie wsch.

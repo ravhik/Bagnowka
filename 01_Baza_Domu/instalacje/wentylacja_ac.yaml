@@ -1,15 +1,15 @@
 wentylacja:
   N-1.04:
     xy:
-    - 15600
-    - -5810
+    - 15150
+    - -4800
     xy_is:
     - 15600
     - -5600
     q: 60
     rury: 2
-    trasa_m: 16.5
-    uwaga: Oś między oprawami G1a/G1b (≥400 mm), z dala od biurka
+    trasa_m: 16.9
+    uwaga: Przed oknem O4, 0,99 m od oprawy G1, strumień na szybę; otwór Ø150 w płycie przed betonowaniem (P-164, IS-1.04)
   N-1.07:
     xy:
     - 14860

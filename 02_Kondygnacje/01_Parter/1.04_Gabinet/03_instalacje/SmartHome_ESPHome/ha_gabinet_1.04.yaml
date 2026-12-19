@@ -1,0 +1,113 @@
+# ha_gabinet_1.04.yaml — WYGENEROWANE (Srodowisko/narzedzia/pt2/gab_esphome.py), część pokoju 1.04. Nie edytować ręcznie.
+# Sceny i automatyzacje L2 gabinetu. Klawisze działają bez tego pliku (L1 w modułach RPral). Encje drukarki P1S, TH08 i pompy ciepła — nazwy do sprawdzenia po integracji.
+scene:
+- id: gabinet_praca
+  name: Gabinet — Praca
+  entities:
+    light.dim2_o1_g1:
+      state: 'on'
+      brightness: 204
+    light.rpral_io1_1_04_g6_halo_tv:
+      state: 'off'
+- id: gabinet_wideorozmowa
+  name: Gabinet — Wideorozmowa
+  entities:
+    light.dim2_o1_g1:
+      state: 'on'
+      brightness: 178
+    light.rpral_pwm2_1_04_g5_witryna_lego:
+      state: 'on'
+      brightness: 76
+    light.rpral_io1_1_04_g6_halo_tv:
+      state: 'off'
+- id: gabinet_wieczor
+  name: Gabinet — Wieczór
+  entities:
+    light.dim2_o1_g1:
+      state: 'on'
+      brightness: 76
+    light.rpral_pwm2_1_04_g5_witryna_lego:
+      state: 'on'
+      brightness: 102
+    light.rpral_io1_1_04_g6_halo_tv:
+      state: 'on'
+    light.rpral_io1_1_04_gn8a_lampka:
+      state: 'on'
+- id: gabinet_tv_film
+  name: Gabinet — TV / film
+  entities:
+    light.dim2_o1_g1:
+      state: 'off'
+    light.rpral_pwm2_1_04_g5_witryna_lego:
+      state: 'on'
+      brightness: 51
+    light.rpral_io1_1_04_g6_halo_tv:
+      state: 'on'
+    cover.rpral_io3_1_04_n1:
+      state: closed
+    cover.rpral_io3_1_04_n2:
+      state: closed
+- id: gabinet_dobranoc
+  name: Gabinet — Dobranoc
+  entities:
+    light.dim2_o1_g1:
+      state: 'off'
+    light.rpral_pwm2_1_04_g5_witryna_lego:
+      state: 'off'
+    light.rpral_io1_1_04_g6_halo_tv:
+      state: 'off'
+    light.rpral_io1_1_04_gn8a_lampka:
+      state: 'off'
+    cover.rpral_io3_1_04_n1:
+      state: closed
+    cover.rpral_io3_1_04_n2:
+      state: closed
+- id: gabinet_wyjscie_z_pokoju
+  name: Gabinet — Wyjście z pokoju
+  entities:
+    light.dim2_o1_g1:
+      state: 'off'
+    light.rpral_pwm2_1_04_g5_witryna_lego:
+      state: 'off'
+    light.rpral_io1_1_04_g6_halo_tv:
+      state: 'off'
+    light.rpral_io1_1_04_gn8a_lampka:
+      state: 'off'
+automation:
+- id: gabinet_co2
+  alias: 'Gabinet — CO2 > 1000 ppm: wyższy bieg rekuperacji'
+  trigger:
+  - platform: numeric_state
+    entity_id: sensor.th08_co2
+    above: 1000
+    for: 00:05:00
+  action:
+  - service: fan.set_percentage
+    target:
+      entity_id: fan.rekuperator
+    data:
+      percentage: 75
+- id: gabinet_drukarka_ok
+  alias: 'Gabinet — drukarka: odcięcie po wydruku'
+  trigger:
+  - platform: state
+    entity_id: sensor.p1s_print_status
+    to: finish
+    for: 00:15:00
+  condition:
+  - condition: numeric_state
+    entity_id: sensor.p1s_nozzle_temperature
+    below: 50
+  action:
+  - service: switch.turn_off
+    target:
+      entity_id: switch.rpral_io1_1_04_gn3d_zezwolenie_drukarki_3d
+- id: gabinet_punkt_rosy
+  alias: 'Gabinet — chłodzenie: ostrzeżenie o punkcie rosy'
+  trigger:
+  - platform: template
+    value_template: '{{ states(''sensor.th08_punkt_rosy'')|float(0) + 2 > states(''sensor.pc_zasilanie_podlogi'')|float(99) }}'
+  action:
+  - service: climate.turn_off
+    target:
+      entity_id: climate.ls02_z1

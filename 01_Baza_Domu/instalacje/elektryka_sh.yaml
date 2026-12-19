@@ -100,10 +100,10 @@ smarthome_pt02:
 - szafa: RPral
   modul: RPral/IO1
   typ: boneIO ESP 32x10A (P-19)
-  zajetosc: DI 9/32 • DO 9/32
-  rez_pct: 71.9
+  zajetosc: DI 13/32 • DO 10/32
+  rez_pct: 59.4
   cel: OK (≥30%)
-  zakres: K1 wiatrołap, K4 korytarz, KN-P1/P2, Pr1 pralnia, G1/G4/LN01 gabinet
+  zakres: K1 wiatrołap, K4 korytarz, KN-P1/P2, Pr1 pralnia; 1.04 — DO06 G1 (SW1 DIM2), DO07 LN01/LN01b, DO09 GN8a, DO10 K-3D, DO11 G6; DI09 SATEL PIR02, DI10–DI13 gabinet
 - szafa: RPral
   modul: RPral/IO2
   typ: boneIO ESP 32x10A (P-19)
@@ -114,10 +114,10 @@ smarthome_pt02:
 - szafa: RPral
   modul: RPral/IO3
   typ: boneIO ESP 32x10A (P-19)
-  zajetosc: DI 9/32 • DO 8/32
-  rez_pct: 71.9
+  zajetosc: DI 11/32 • DO 8/32
+  rez_pct: 65.6
   cel: OK (≥30%)
-  zakres: Napędy N1/N2 (gabinet), N3/N4 (sypialnia), zrzut B2
+  zakres: Napędy N1/N2 (gabinet, DI01–DI04 osobno dla O3 i O4, DI10 Dobranoc), N3/N4 (sypialnia), DI09 WIATR, DI11 zrzut B2
 - szafa: RPral
   modul: RPral/PWM1
   typ: boneIO Dimmer LED 8CH
@@ -128,10 +128,10 @@ smarthome_pt02:
 - szafa: RPral
   modul: RPral/PWM2
   typ: boneIO Dimmer LED 8CH
-  zajetosc: CH 5/8 • IN 5/8
-  rez_pct: 37.5
+  zajetosc: CH 4/8 • IN 5/8
+  rez_pct: 50.0
   cel: OK (PT02!)
-  zakres: SM4 karnisz 1.07 (CH1), G3a/b 1.04 (CH2-3), SM7 TV 1.07 (CH4-5)
+  zakres: SM4 karnisz 1.07 (CH1), SM7 TV 1.07 (CH4-5), G5 witryna 1.04 (CH8); CH2-3 wolne po G3a/b. Baza punktów ma inny przydział K2, SM4 i SM7 — P-181
 - szafa: RPral
   modul: RPral/DIM1
   typ: Shelly Pro Dimmer 2PM
@@ -139,6 +139,13 @@ smarthome_pt02:
   rez_pct: 50.0
   cel: OK (≥30%)
   zakres: SM1 (SM1a–d) sypialnia dim-to-warm + O2 wolne
+- szafa: RPral
+  modul: RPral/DIM2
+  typ: Shelly Pro Dimmer 2PM
+  zajetosc: O 1/2 (G1 gabinet)
+  rez_pct: 50.0
+  cel: OK (≥30%)
+  zakres: G1 oprawa centralna 1.04 (SW1 ← IO1.DO06) + O2 wolne
 pytania_inwestora:
   krytyczne:
   - id: Q-K1

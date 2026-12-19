@@ -37,7 +37,8 @@ from model_pt2 import O, m, pts  # noqa: E402
 
 OUT = O / '_robocze' / 'dxf_pokoje'
 OUT.mkdir(parents=True, exist_ok=True)
-STADIUM = 'KONCEPCJA rev. 4 — BRAMKI 1 i 2 + NAKŁADKA SH — DO AKCEPTACJI'
+STADIUM = 'rev. 4 — BRAMKI 1 i 2 ZATWIERDZONE przez inwestora'
+DATA = '2026-12-20'                    # data wydania arkuszy gabinetu (tabelka); model domu ma własną datę
 H = D.H
 XF = D.XW + D.WD                      # lico frontów zabudowy ściany zach.
 
@@ -421,7 +422,7 @@ def legenda(r, sc):
         if kk:
             e.dxf.color = kk
         r.tekst(t, (x + 760, yy), 1.8, sc, 'ML', 'X-OPISY', rejestruj=False)
-    r.tekst('ID* (czerwony) — punkt nowy lub zmieniony: PROPOZYCJA do Bramki 3 (punkty usunięte z bazy — arkusz F-1.04_03); punkty_parter_baza.json bez zmian', (x + 40, y + 120), 1.8, sc, 'ML', 'X-OPISY', kolor=1, rejestruj=False)
+    r.tekst('ID* (czerwony) — punkt nowy lub zmieniony względem PT02, wprowadzony do bazy 2026-12-20 (usunięte — arkusz F-1.04_03); trasy i obwody — IE-1.04', (x + 40, y + 120), 1.8, sc, 'ML', 'X-OPISY', kolor=1, rejestruj=False)
     r.tekst('h — wysokość osi punktu od ±0,00 [m]; punkty bez h — w stropie +2,80 (puszki przed betonowaniem)', (x + 40, y - 100), 1.8, sc, 'ML', 'X-OPISY', rejestruj=False)
 
 
@@ -540,7 +541,7 @@ def arkusz_rzut():
     y2 = r.tabela(xb, 566, [('Scenariusz z ludźmi', 50), ('Jak działa w projekcie', 156), ('Wynik', 19)], [list(s) for s in SCENARIUSZE], h=h, pad=0.6,
                   tytul='ERGONOMIA — SCENARIUSZE UŻYTKOWANIA')
     r.tabela(xb, y2 - 4, [('Nr', 9), ('Decyzja', 74), ('Uzasadnienie, skutki', 122), ('Rekom.', 20)], [list(d) for d in DECYZJE], h=h, pad=0.6,
-             tytul='DECYZJE DO AKCEPTACJI INWESTORA')
+             tytul='DECYZJE INWESTORA — ZATWIERDZONE 2026-12-20 (D15 — do późniejszego wyboru)')
     return r
 
 
@@ -1226,7 +1227,7 @@ def detale_osprzetu(r):
 def arkusz_sh():
     sc = 20
     r = Rys('A1', 'F-1.04_03', '1.04 Gabinet — nakładka punktów EL / SH i logika Smart Home',
-            'Skala 1:20, detale 1:10 i 1:2 • osie ramek zwymiarowane od lic ścian [mm], h od ±0,00 • propozycja do Bramki 3 — punkty_parter_baza.json bez zmian do akceptacji',
+            'Skala 1:20, detale 1:10 i 1:2 • osie ramek zwymiarowane od lic ścian [mm], h od ±0,00 • trasy, kable i obwody: IE-1.04, schemat: IE-1.04_02',
             'Instalacje elektryczne i Smart Home', '1:20', m, stadium=STADIUM)
     r.rzutnia(22, 214, 330, 352, (15720, -5450), sc)
     r.polnoc(340, 556, 5.5)
@@ -1249,14 +1250,14 @@ def arkusz_sh():
              tytul='LOGIKA SMART HOME 1.04')
     rows = [[p[0] + ('*' if not p[7].startswith('bez zmian') else ''), f"{p[3] / 1000:.2f} / {p[4] / 1000:.2f} / {p[5] / 1000:.2f}".replace('.', ','), p[6], p[8], p[7]] for p in D.PUNKTY]
     y = r.tabela(358, 566, [('ID', 15), ('x / y / h [m]', 32), ('Punkt', 150), ('Sterowanie, obwód (propozycja)', 128), ('Zmiana względem bazy', 146)], rows, h=2.0, pad=0.5,
-                 tytul='PUNKTY 1.04 — PROPOZYCJA DO BRAMKI 3 (* nowy lub zmieniony)')
+                 tytul='PUNKTY 1.04 — STAN BAZY 2026-12-20 (* nowy lub zmieniony względem PT02)')
     yu = y - 12
     y = r.tabela(358, y - 5, [('Usunięty', 18), ('Dlaczego', 160)], [list(u) for u in D.USUNIETE], h=2.0, pad=0.5, tytul='PUNKTY BAZY USUNIĘTE (szare × na rzucie)')
     bil = [
         ['RPral/IO1 DO', '8 (G1a/b DO06, LN01 DO07, G4 DO08…)', 'DO08 zwolnione (G4); DO09 GN8a, DO10 GN3D, DO11 G6 (halo TV)', '10 / 32', '69 %'],
         ['RPral/IO1 DI', '9 (DI08 pralnia KL-1.03, DI09 SATEL PIR02)', 'DI10 KL3.k2, DI11 KL4.k2, DI12 CZ11; DI04 KL3.k1 i DI05 KL4.k1 bez zmian', '12 / 32', '62 %'],
         ['RPral/IO3 DI', '8 (DI09 WIATR, DI11 ZRZUT)', 'DI01/02 okno O3 ↑/↓, DI03/04 okno O4 ↑/↓ (wolne po karniszu N10), DI10 Dobranoc (KL4.k2)', '11 / 32', '66 %'],
-        ['RPral/PWM2 CH', '5 / 8 (SM4, G3a/b, SM7 — elektryka_sh.yaml)', 'G3a, G3b usunięte (okna bez karniszy); G5 witryna (CH3)', '4 / 8', '50 %'],
+        ['RPral/PWM2 CH', '5 / 8 (SM4, G3a/b, SM7 — elektryka_sh.yaml)', 'G3a, G3b usunięte (okna bez karniszy); G5 witryna (CH8)', '4 / 8 *', '50 %'],
         ['RPral/PWM2 IN', 'IN6 KL3.k4, IN7 KL4.k2', 'IN6 → KL3.k2 (Wieczór), IN7 KL4.k2 (Dobranoc)', 'bez zmian', '—'],
         ['RPral/DIM2 (nowy)', '—', 'Shelly Pro Dimmer 2PM: O1 G1, O2 rezerwa (D2)', '1 / 2', '50 %'],
         ['SATEL', 'Z03, Z04 (kontaktrony)', '+ strefa DET09 (Z42 — do potw.) + wyjście odcięcia GN3D', '—', 'wg centrali'],
@@ -1267,7 +1268,7 @@ def arkusz_sh():
     y = r.tabela(358, y - 5, [('Scena', 28), ('Wyzwalacz', 52), ('G1', 16), ('G5', 16), ('G6 TV', 16), ('Lampka GN8a', 18), ('LN01 + cokoły', 22), ('Żaluzje fasadowe N1/N2', 46), ('GN3D drukarka', 26), ('Wentylacja', 31)],
                  [list(x) for x in D.SCENY], h=2.0, pad=0.5, tytul='SCENY 1.04 (L2 Home Assistant; KL3, KL3-ROL i KL4 działają też bez HA i LAN — L1)')
     r.pakapit('Uwaga: przydział kanałów RPral/PWM2 w punkty_parter_baza.json (G3a/G3b na CH5, SM7 na CH6-7) jest niezgodny z elektryka_sh.yaml '
-              '(G3a/b CH2-3, SM7 CH4-5) — znane z koncepcji 1.07; tabela przyjmuje elektryka_sh.yaml. Ujednolicić w Bramce 3 dla 1.04 i 1.07 razem.', 552, yu, 276, 2.0)
+              '(G3a/b CH2-3, SM7 CH4-5) — dotyczy 1.01, 1.05, 1.07 i 1.08, rejestr P-181. G5 ma CH8, wolny w obu dokumentach.', 552, yu, 276, 2.0)
     detale_osprzetu(r)
     kl = [[f'{pid}.{q[0]}', q[3], q[4], q[5]] for pid, (_, kk) in D.KLAWISZE.items() for q in kk]
     r.tabela(656, 232, [('Klawisz', 18), ('Krótko', 52), ('Przytrzymanie (≥ 0,8 s)', 50), ('Wejście (RPral)', 50)], kl, h=2.0, pad=0.5, tytul='KLAWISZE — DZIAŁANIE LOKALNE (L1, bez HA i sieci)')
@@ -1275,6 +1276,10 @@ def arkusz_sh():
 
 
 def zapisz(r, nazwa):
+    stara = str(r.model.pr['projekt']['data'])                     # data arkusza zamiast daty modelu domu
+    for e in [*r.p.query('TEXT'), *(x for i in r.p.query('INSERT') for x in i.attribs)]:
+        if e.dxf.text == stara:
+            e.dxf.text = DATA
     f = OUT / f'{nazwa}.dxf'
     r.d.saveas(str(f))
     print('DXF', f)

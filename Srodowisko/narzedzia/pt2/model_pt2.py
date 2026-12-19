@@ -158,6 +158,8 @@ def map_oprawa_model(k, info):
         return 'OSW-J1-KLOSZ', 'Marset Ginger / Aromas Duna Ø60 dim-to-warm 22W 1800lm CRI>95'
     if k == 'Ku2':
         return 'OSW-KU2-TUBA', 'AQForm RAFTER slim 140 cm 24V 24W 2300lm 3000K CRI>90'
+    if k == 'G1':
+        return 'OSW-G1-PLAFON', 'Oprawa natynkowa Ø 600 lniana, ≥ 5000 lm 3000K CRI≥90, ściemniana (gabinet 1.04, model do wyboru)'
     if k == 'G4':
         return 'OSW-AQ-LIN-G4', 'AQForm SET RAW mini 115 cm UGR<16 18W 1950lm 3500K CRI>90'
     if k in ('SM2', 'SM3'):

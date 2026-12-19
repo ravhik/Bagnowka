@@ -2,33 +2,36 @@
 
 > Wygenerowano automatycznie przez `scal_dom.py` z centralnej bazy domu (`01_Baza_Domu/instalacje/`). **Nie edytuj tego pliku ręcznie.**
 
-## 1. Elektryka, oświetlenie i Smart Home (24 punktów)
+## 1. Elektryka, oświetlenie i Smart Home (27 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
 | `CAM02` | T | 17820, -3400, 2800 | SUFIT | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, strefa wejścia. |
-| `G1a` | L | 14800, -5810, 2800 | SUFIT | RPral | RPral-Q01 / IO1.DO06 | downlight 60° • Strefa regału i wejścia: 0,58 m przed frontem regału (14,22; y −4,79…−5,84), w linii G1b; y −5,81 = środek pasa krzesło (−5,16) – sofa (−6,47) |
-| `G1b` | L | 16400, -5810, 2800 | SUFIT | RPral | RPral-Q01 / IO1.DO06 | downlight 60° • Oś zestawu biurko – krzesło – sofa (x 16,36…16,47); nawiew 1.04 w osi, w połowie między G1a i G1b |
-| `G2` | L | 14030, -4030, 1100 | E | RPral | RPral-Q01 / stałe (kontaktron 24 V) | LED szafy; zasilacz 24 V 30 W w górnej blendzie, kontaktron |
-| `G3a` | L | 14540, -3850, 1100 | S | RPral | RPral-Q02 / PWM2.CH5 | profil LED • LED w maskownicy karnisza nad oknem płn. (D1): zasłona zamiast czarnej szyby |
-| `G3b` | L | 17550, -4700, 1100 | W | RPral | RPral-Q02 / PWM2.CH5 | profil LED • LED w maskownicy karnisza nad oknem wsch. (D1) |
-| `G4` | L | 16360, -4250, 2800 | SUFIT | RPral | RPral-Q01 / RPral/IO1.DO08 (KL3.k1 długo) | oprawa liniowa • Nad środkiem biurka (−3,92…−4,57), równolegle do monitora, przed użytkownikiem — odbicie oprawy w ekranie poza kątem widzenia; mikropryzmat UGR < 16 |
-| `GN51` | G | 14035, -6312, 300 | E | RPral | RPral-Q08 / — | Podwójne gniazdo przy RTV 1.04 |
-| `GN52` | G | 13920, -6040, 300 | E | RPral | RPral-Q08 / — | Podwójne gniazdo, ściana zachodnia 1.04 |
-| `GN53` | G | 15227, -7225, 300 | N | RPral | RPral-Q08 / — | Podwójne gniazdo przy wejściu 1.04 |
-| `GN7` | G | 16550, -3790, 300 | S | RPral | RPral-Q08 / — | Biurko: 4 × 2P+Z (ramka 4×) |
-| `GN8` | G | 17620, -6600, 750 | W | RPral | RPral-Q08 / — | Sofa / łóżko: 2P+Z + USB-C PD 45 W |
-| `HD04` | T | 14024, -5878, 1200 | E | lokalnie | — / przepust ekran ↔ szafka RTV | Lokalny przepust HDMI między ekranem i szafką w 1.04. |
-| `KL3` | K | 15100, -7340, 1050 | N | RPral | — (SELV 24 V z PS24) / k1→IO1.DI04; k2→IO3.DI01; k3→IO3.DI02; k4→PWM2.IN6 | Stacja 4-klaw. przy wejściu: k1 G1, k2 N1+N2 ↑, k3 N1+N2 ↓, k4 LED karnisza G3 [rev2] |
-| `KL4` | K | 17431, -5809, 700 | W | RPral | — (SELV 24 V z PS24) / k1→IO1.DI05; k2→PWM2.IN7 | Stacja 2-klaw. przy sofie: k1 G1, k2 LED karnisza G3 [rev2] |
-| `KT03` | T | 14920, -3540, 1100 | S | SATEL | — (SATEL) / Z03 | Kontaktron, okno północne. |
-| `KT04` | T | 17760, -5200, 1100 | W | SATEL | — (SATEL) / Z04 | Kontaktron, okno wschodnie. |
-| `LAN01` | T | 16200, -3790, 300 | S | RACK | — / SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby) | Biurko, dwa niezależne porty. |
-| `LAN08` | T | 14035, -5644, 300 | E | RACK | — / SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby) | Dwa niezależne porty RJ45 przy nowej lokalizacji RTV. |
-| `LN01` | L | 17620, -6900, 250 | W | RPral | RPral-Q01 / IO1.DO07 | nocna dopuszkowa • Ściana wsch. przy końcu sofy-łóżka, h 0,25 — nocna droga do drzwi i łazienki |
-| `N1` | K | 17605, -4730, 1100 | W | RPral | RPral-Q09 / IO3.DO01 ZAŁ / DO02 KIER | Żaluzja fasadowa okno wschodnie, napęd 230 V |
-| `N2` | K | 15660, -3800, 1100 | S | RPral | RPral-Q09 / IO3.DO03 ZAŁ / DO04 KIER | Żaluzja fasadowa okno północne, napęd 230 V |
-| `PNO01` | K | 16300, -6466, 200 | N | RPral | — (SELV 24 V z PS24) / IO1.DI08 | Czujnik ruchu przypodłogowy 12–24 V, wąskie pole, wyjście NO → LN01 |
-| `TS04` | H | 15100, -7040, 1500 | N | LS02 | — (24 V z LS) / → LS02 strefa Z1 (sterujący) | Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS02.Z1 (1.04) [rev2] |
+| `CZ11` | K | 16700, -5600, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / IO1.DI12 | Czujnik ruchu kierunkowy 24 V w stropie (nie-alarmowy), pole na podłogę przy boku łóżka / kanapy |
+| `DET09` | T | 14800, -6250, 2800 | SUFIT | SATEL | — (SATEL) / Z42 | Czujka dymu optyczna nad wnęką drukarki (≥ 1 m od nawiewu, ≥ 0,5 m od ścian i oprawy) |
+| `G1` | L | 15770, -5569, 2800 | SUFIT | RPral | RPral-Q01 / DIM2.O1 (SW1 ← IO1.DO06) | Oprawa centralna Ø 600, ściemniana, 3000 K, ≥ 5000 lm (puszka w stropie przed betonowaniem) |
+| `G5` | L | 13915, -4224, 2180 | E | RPral | RPral-Q02 / PWM2.CH8 | Wypust 24 V za wieńcem witryny → 6 profili LED pod półkami (≈ 35 W) |
+| `G6` | L | 13915, -4774, 400 | E | RPral | RPral-Q01 / IO1.DO11 | Wypust 230 V w komodzie M3 → zasilacz 24 V 30 W za rewizją → LED halo zabudowy TV |
+| `GN3D` | G | 13915, -5881, 350 | E | RPral | RPral-Q17 / K-3D ← IO1.DO10 i SATEL OUT7 (NC) | 2P+Z sterowane — drukarka 3D, we wnęce M1 obok drukarki (nie za nią), oznaczone |
+| `GN51` | G | 13915, -5824, 1350 | E | RPral | RPral-Q08 / — | RTV 3 × 2P+Z (ramka pozioma) w wycięciu zabudowy, obok uchwytu TV |
+| `GN53` | G | 15166, -7354, 300 | N | RPral | RPral-Q08 / — | 2P+Z ogólne przy wejściu (odkurzacz, sprzątanie, dodatkowy odbiornik) — jedyne gniazdo bez mebla przed sobą |
+| `GN7` | G | 17425, -3784, 300 | S | RPral | RPral-Q08 / — | 4 × 2P+Z w ramce POZIOMEJ 303 × 90 na ścianie za biurkiem → listwa w koszu kablowym, napęd biurka, 2 wolne |
+| `GN8` | G | 17625, -5840, 700 | W | RPral | RPral-Q08 / — | 2P+Z z USB-C (≥ 20 W) w jednym module, ramka pozioma z KL4 nad stoliczkiem / szafką nocną (puszka z przegrodą SELV / 230 V) |
+| `GN8a` | G | 17625, -5770, 300 | W | RPral | RPral-Q01 / IO1.DO09 | 2P+Z sterowane — lampka (oznaczone), za stoliczkiem / szafką, ramka pozioma z GN8b |
+| `GN8b` | G | 17625, -5840, 300 | W | RPral | RPral-Q08 / — | 2P+Z stałe za stoliczkiem / szafką: ładowarka gościa, napęd łóżka regulowanego w wariancie S |
+| `HD04` | T | 13915, -5524, 1150 | E | lokalnie | — / przepust ekran ↔ komoda M3 | Przepust w wycięciu zabudowy → przestrzeń 50 za zabudową → przepust 80 × 40 w blacie → komoda M3 (HDMI, zasilanie) |
+| `KL3` | K | 15094, -7354, 1050 | N | RPral | — (SELV 24 V z PS24) / k1→IO1.DI04; k2→IO1.DI10 + PWM2.IN6 | Moduł ŚWIATŁA przy wejściu, 2 duże klawisze, bliżej drzwi: k1 G1 (przytrzymanie — ściemnianie), k2 Wieczór (przytrzymanie — wyłącz wszystko) |
+| `KL3-ROL` | K | 15166, -7354, 1050 | N | RPral | — (SELV 24 V z PS24) / k1→IO3.DI01; k2→IO3.DI03; k3→IO3.DI02; k4→IO3.DI04 | Moduł ŻALUZJI FASADOWYCH przy wejściu, 4 klawisze: lewa kolumna okno O3 (N1) ↑/↓, prawa okno O4 (N2) ↑/↓ — jedna ramka z KL3 |
+| `KL4` | K | 17625, -5770, 700 | W | RPral | — (SELV 24 V z PS24) / k1→IO1.DI05; k2→IO1.DI11 + IO3.DI10 + PWM2.IN7 | 2 klawisze nad stoliczkiem / szafką nocną, od strony okna (97 mm wolnego od zagłówka wariantu S): k1 G1 (przytrzymanie — ściemnianie), k2 lampka GN8a (przytrzymanie — Dobranoc) |
+| `KT03` | T | 15150, -3540, 1100 | S | SATEL | — (SATEL) / Z03 | Kontaktron okna O4 |
+| `KT04` | T | 17760, -5200, 1100 | W | SATEL | — (SATEL) / Z04 | Kontaktron okna O3 |
+| `LAN01` | T | 17180, -3784, 300 | S | RACK | — / SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby) | 2 × RJ45 na ścianie za biurkiem, w jednej linii z GN7 (VLAN 20; port 2 — VLAN 60 serwer/laboratorium) |
+| `LAN08` | T | 13915, -5224, 1350 | E | RACK | — / SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby) | 2 × RJ45 za TV (TV, konsola / komputer), w linii z GN51 |
+| `LN01` | L | 15094, -7354, 300 | N | RPral | RPral-Q01 / IO1.DO07 | Oprawa nocna dopuszkowa w jednej ramce z GN53 — podłoga przy drzwiach (puszka z przegrodą, opis dwóch obwodów) |
+| `LN01b` | L | 13915, -5600, 150 | E | RPral | RPral-Q01 / IO1.DO07 | Wypust 230 V w cokole komód → zasilacz 24 V 30 W → LED nocny w cokołach komód i witryny |
+| `N1` | K | 17625, -4700, 2450 | W | RPral | RPral-Q09 / IO3.DO01 ZAŁ / DO02 KIER | Zasilanie żaluzji fasadowej O3 — puszka nad nadprożem przy ościeżu płn. |
+| `N2` | K | 14540, -3784, 2450 | S | RPral | RPral-Q09 / IO3.DO03 ZAŁ / DO04 KIER | Zasilanie żaluzji fasadowej O4 — puszka nad nadprożem przy ościeżu zach. (nad blendą witryny) |
+| `TH08` | H | 15094, -7354, 1500 | N | RPral | — (SELV 24 V z PS24) / GW-RPral (RS-485) | Czujnik CO2/RH/T (NDIR) Modbus RTU 24 V w jednej ramce z TS04 — kilka godzin pracy, wideorozmowy |
+| `TS04` | H | 15166, -7354, 1500 | N | LS02 | — (24 V z LS) / → LS02 strefa Z1 (sterujący) | Czujnik temperatury strefy LS02.Z1 w ramce czujników na osi wejścia (ściana wewn. od komunikacji 1.02, z dala od drukarki, komputera i słońca) |
 
 ## 2. Instalacje sanitarne WOD-KAN (0 przyborów)
 _Brak przyborów WOD-KAN w tym pomieszczeniu._
@@ -36,13 +39,13 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 ## 3. Ogrzewanie podłogowe / ścienne i chłodzenie (2 pętli)
 | Pętla | Rozdzielacz | Typ | Rozstaw | Dł. [m] | Moc [W] | Chłodzenie pasywne | Termostat |
 |---|---|---|---|---|---|---|---|
-| `CO02.03` | CO02 | podlogowe | 100 mm | 65.2 m | 279 W | TAK | TS04 (LS02.Z1) |
-| `CO02.04` | CO02 | podlogowe | 100 mm | 61.2 m | 279 W | TAK | TS04 (LS02.Z1) |
+| `CO02.03` | CO02 | podlogowe | 100 mm | 69.0 m | 290 W | TAK | TS04 (LS02.Z1) |
+| `CO02.04` | CO02 | podlogowe | 100 mm | 64.7 m | 264 W | TAK | TS04 (LS02.Z1) |
 
 ## 4. Wentylacja / Rekuperacja (1 punktów)
 | ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |
 |---|---|---|---|---|---|
-| `N-1.04` | Nawiew | 60 | 2 szt. | 15600, -5810 | Oś między oprawami G1a/G1b (≥400 mm), z dala od biurka |
+| `N-1.04` | Nawiew | 60 | 2 szt. | 15150, -4800 | Przed oknem O4, 0,99 m od oprawy G1, strumień na szybę; otwór Ø150 w płycie przed betonowaniem (P-164, IS-1.04) |
 
 ## 5. Połączenia z terenem i ogrodem — E6 rev. J, czeka na akceptację (2 punkty)
 > Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.

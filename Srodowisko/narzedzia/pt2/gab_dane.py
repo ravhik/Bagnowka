@@ -325,7 +325,7 @@ PUNKTY = [  # id, pom, rodzaj, x, y, h, opis, zmiana względem bazy, sterowanie 
     ("G1", "1.04", "oprawa", XC, YC, H, "oprawa centralna Ø 600, ściemniana, 3000 K, ≥ 5000 lm (puszka w stropie przed betonowaniem)",
      "NOWA w środku pokoju — zastępuje G1a, G1b i G4 (wytyczna inwestora)", "DIM2.O1 (nowy Shelly Pro Dimmer 2PM; O2 rezerwa) ← IO1.DO06 — lustro klawisza (L1)"),
     ("G5", "1.04", "LED", XW, (WY0 + WY1) / 2, 2180, "wypust 24 V za wieńcem witryny → 6 profili LED pod półkami (≈ 35 W)",
-     "NOWY — kanał zwolniony przez G3b; liczba kanałów PWM2 bez zmian", "PWM2.CH3 (reguła D2-A: 9 m, 1,5 A, ΔU 0,8 %)"),
+     "NOWY — kanał CH8 wolny w bazie punktów i w elektryka_sh.yaml (rev. 4: CH3 zajęty przez SM4)", "PWM2.CH8 (reguła D2-A: ΔU < 1 %)"),
     ("G6", "1.04", "LED", XW, M3[1] - 150, 400, "wypust 230 V w komodzie M3 → zasilacz 24 V 30 W za rewizją → LED halo zabudowy TV",
      "NOWY (preferencja: zabudowa TV z LED)", "IO1.DO11 (nowe), wł./wył. — reguła D2-B, jasność stała"),
     ("GN51", "1.04", "gniazdo", *poz("GN51"), "RTV 3 × 2P+Z (ramka pozioma) w wycięciu zabudowy, obok uchwytu TV",

@@ -152,8 +152,8 @@ oczekuj(f'G-08 gniazda i RJ45 za biurkiem poza strefą stóp {D.STOPY[0]}…{D.S
 # ---------------- G-10: ID i adresy wobec reszty domu
 R = S.parent
 ADR = re.compile(r'(?:(RPral|R-AUT|RG|RP1)[ /])?(IO\d|PWM\d|DIM\d)\.(DI|DO|IN|CH|O)(\d+)(?:[/–-](\d+))?')
-# znana rozbieżność dokumentów (STATUS 1.04, 1.07): baza punktów ma SM4 na PWM2.CH3-4, elektryka_sh.yaml — na CH1; ujednolicić w Bramce 3
-WYJATKI_ADR = {'RPral/PWM2.CH3'}
+# wyjątki od reguły G-10 (2026-12-20: brak — G5 przeniesione z PWM2.CH3 na wolny CH8)
+WYJATKI_ADR = set()
 
 
 def adresy(tekst, szafa=None):

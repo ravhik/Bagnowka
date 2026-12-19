@@ -1,7 +1,7 @@
 # 1.04 — Gabinet / pokój gościnny
 
-- **Status ogólny:** `KONCEPCJA_DO_AKCEPTACJI rev. 4` (2026-12-19). Gabinet programisty wg wytycznych inwestora z 2026-12-19. Pełni też rolę pokoju gościnnego (kanapa DL) i jest przygotowany na drugą sypialnię na starość (wariant S). Rev. 2 wprowadza uwagi inwestora do rev. 1, rev. 3 — uwagi do rev. 2 (dwie tury z 2026-12-19), rev. 4 — uwagi do rev. 3: cały osprzęt rozplanowany na nowo. Rejestr: P-162…P-175.
-- **Bramka 1 — Funkcja 2D (`01_funkcja/`):** **DO AKCEPTACJI.** Arkusze A1 w parach `.pdf` + `.dwg`:
+- **Status ogólny:** `BRAMKI 1 i 2 ZATWIERDZONE (rev. 4, 2026-12-20) • BRAMKA 3 DO UZGODNIEŃ BRANŻOWYCH`. Gabinet programisty wg wytycznych inwestora z 2026-12-19. Pełni też rolę pokoju gościnnego (kanapa DL) i jest przygotowany na drugą sypialnię na starość (wariant S). Rev. 2 wprowadza uwagi inwestora do rev. 1, rev. 3 — uwagi do rev. 2 (dwie tury z 2026-12-19), rev. 4 — uwagi do rev. 3: cały osprzęt rozplanowany na nowo. Rejestr: P-162…P-181.
+- **Bramka 1 — Funkcja 2D (`01_funkcja/`):** **ZATWIERDZONA** przez inwestora 2026-12-20. Arkusze A1 w parach `.pdf` + `.dwg`:
   - `F-1.04_01_Rzut` (1:20) zawiera:
     - rzut z kreskowaniem murów, zabudową, meblami i sprzętem,
     - łuki otwierania (drzwi, skrzydła okien, witryna, szuflady, drukarka),
@@ -16,7 +16,7 @@
     - detale osprzętu: S4 wejście, S5 przy kanapie / szafce nocnej, S6 za biurkiem (1:10), S7 klawisze z piktogramami (1:2) i tabelę działania każdego klawisza,
     - punkty usunięte, logikę L0/L1/L2, 9 scen i bilans modułów boneIO / SATEL;
   - `PT02-W03.pdf` — poprzedni szkic, zostaje do czasu akceptacji.
-- **Bramka 2 — Wnętrze 3D (`02_wnetrze/`):** **DO AKCEPTACJI.** Wizualizacje Cycles z tej samej geometrii co rysunki (`Srodowisko/narzedzia/pt2/gab_dane.py`). Modele szczegółowe są w `render_modele.py`:
+- **Bramka 2 — Wnętrze 3D (`02_wnetrze/`):** **ZATWIERDZONA** przez inwestora 2026-12-20. Wizualizacje Cycles z tej samej geometrii co rysunki (`Srodowisko/narzedzia/pt2/gab_dane.py`). Modele szczegółowe są w `render_modele.py`:
   - auta LEGO z przekrojów nadwozia z nadkolami, felgami, zaciskami i tabliczkami,
   - drukarka P1S z wnętrzem i AMS ze szpulami,
   - TV, fotel z giętym oparciem siatkowym, klawiatury z klawiszami,
@@ -38,7 +38,21 @@
   - `04k_Klawisze_Wejscie_Detal` — zbliżenie klawiszy przy wejściu: żaluzje (okno wsch. i płn.) i światło;
   - `04l_Gabinet_Kanapa_KL4_USB_Dzien` — przy kanapie: KL4 i gniazdo z USB-C w jednej ramce, pod nią gniazda lampki i stałe;
   - `08_Gabinet_104_Praca`, `08b_Gabinet_104_Tlo_Sofa` — poprzedni szkic PT02.
-- **Bramka 3 — Instalacje (`03_instalacje/`):** czeka na zamrożenie Bramek 1 i 2. Propozycja punktów jest w `gab_dane.PUNKTY` i na arkuszu `F-1.04_03`; `punkty_parter_baza.json` bez zmian.
+- **Bramka 3 — Instalacje (`03_instalacje/`):** **OPRACOWANA 2026-12-20, do uzgodnień branżowych** (projektant elektryki, projektant sanitarny, konstruktor). Arkusze w parach `.pdf` + `.dwg`:
+  - `IE-1.04_Elektryka_SmartHome` (A1, 1:20) — punkty, 8 wiązek przewodów, 28 kabli z długościami, 5 obwodów z obliczeniami, puszki, 15 tulei i otwór nawiewnika w stropie **do wykonania przed betonowaniem**;
+  - `IE-1.04_02_Schemat_polaczen` (A2) — schemat zasilania i zacisków RPral, kabel klawiszy żyła po żyle, odcięcie drukarki przez SATEL (L0), układ napędu żaluzji, próby odbiorowe;
+  - `IS-1.04_Sanitarne_CO_Wentylacja` (A1, 1:20) — rzeczywisty przebieg rur pętli CO02.03 i CO02.04, dojścia do rozdzielacza i kanały nawiewu (1:50), przekrój posadzki, nawiewnik, bilans ciepła i chłodu;
+  - `SmartHome_ESPHome/` — konfiguracje modułów RPral (IO1, IO3, PWM2) dla 1.04, sprawdzone poleceniem `esphome config` 2026.11.3, oraz sceny Home Assistant; nie były kompilowane ani uruchomione na sprzęcie;
+  - `wyciag_instalacji.md` — wyciąg z bazy domu.
+  Źródło: `Srodowisko/narzedzia/pt2/gab_instalacje.py` (obliczenia, trasy, zapis do bazy), `cad_gabinet_inst.py`, `gab_esphome.py`; test `Srodowisko/testy/test_gab_instalacje.py`.
+
+## Instalacje w skrócie (Bramka 3)
+- **Ogrzewanie:** dwie pętle PE-Xa 16×2 co 100 mm, 69,0 i 64,7 m, nastawy 1,12 i 1,02 l/min. Wchodzą progiem drzwi, nie przez ścianę nośną. Pod witryną i komodą nie ma rur.
+- **Moc:** 554 W bez mebli przy stracie 558 W. Z dywanem 12 mm i kanapą 483 W, czyli pełne 20 °C do ok. −16 °C na zewnątrz; przy −22 °C pusty pokój ma ok. 18,5 °C, a człowiek z komputerem pokrywają brak. Zalecany cienki dywan (R ≤ 0,05).
+- **Lato:** chłodzenie podłogą daje ok. 166 W, a zyski w dzień pracy to ok. 600 W (szacunek). Pokój przekroczy 26 °C — decyzja D16.
+- **Wentylacja:** 60 m³/h, 720 ppm CO2 przy jednej osobie, 853 ppm przy dwóch śpiących.
+- **Elektryka:** nowy obwód `RPral-Q17` (RCBO B10) dla drukarki 3D z przekaźnikiem K-3D; pozostałe obwody istniejące. Spadki napięcia ≤ 1,2 %.
+- **Wod-kan:** w pokoju nie ma przyborów ani rur.
 
 ## Osprzęt — gniazda, klawisze, czujniki (rev. 4)
 Źródło: `gab_dane.RAMKI`. Wszystkie ramki poziome, Simon 55 Line kaszmir, cztery wysokości osi w całym pokoju.
@@ -114,11 +128,16 @@
 - **D14** — klawisze światła i żaluzji w jednej ramce przy wejściu, każde okno osobno; bez stacji na ścianie przy biurku; gniazda biurka poziomo w linii z LAN (TAK).
 - **D15** — opcja: blok 2 × 230 V + USB-C na blacie pod monitorem, zasilany z listwy w koszu (można dokupić później; telefon i laptop ładuje USB-C monitora).
 
-## Błędy w bazie punktów wykryte przy projekcie (do poprawy w Bramce 3)
+- **D16 (otwarta)** — rezerwa pod klimatyzację: 2 peszle Ø40, przewód i odpływ skroplin w ociepleniu elewacji wsch., ok. 4 m od jednostki AC-Z (TAK — tania teraz, kucie elewacji później). Jednostka referencyjna MXZ-3F68 ma 3 porty, zajęte przez W2, W3 i W17 — przy zgodzie wybrać model 4-portowy przed zakupem.
+
+## Błędy w bazie punktów wykryte przy projekcie (1.04 poprawione 2026-12-20)
 - N1, N2 (zasilanie żaluzji fasadowych) h 1,10 w świetle okien O3 i O4 — reguła KP-01; propozycja: puszki nad nadprożem h 2,45.
 - TS04 15,10 / −7,04 i GN53 15,23 / −7,23 nie leżą na ścianie — KP-02; propozycja: ściana płd., oś wejścia x 15,13, h 1,50 i 0,30.
 - `IO1.DI08` przypisano dwa razy: PNO01 (1.04) i KL-1.03 (pralnia); propozycja: CZ11 zamiast PNO01 na IO1.DI12.
-- Przydział kanałów RPral/PWM2 w `punkty_parter_baza.json` (G3a/G3b CH5, SM7 CH6-7) jest niezgodny z `elektryka_sh.yaml` (G3a/b CH2-3, SM7 CH4-5). Problem znany z 1.07; ujednolicić w Bramce 3 dla 1.04 i 1.07 razem.
+- **Do rozstrzygnięcia poza gabinetem (P-181), przed prefabrykacją RPral:**
+  - `IO2.DI03–DI06` mają jednocześnie klawisze łazienki 1.05 (KL5, KL5-ROL) i klawisze przy łóżku 1.07 (KL6, KL7);
+  - `PWM1.CH3–CH4` mają jednocześnie LED łazienki 1.05 (Ł6-LED, Ł2) i WC 1.08 (WC2);
+  - `PWM2`: baza punktów i `elektryka_sh.yaml` podają różne kanały dla K2, SM4 i SM7. LED witryny G5 ma CH8, wolny w obu.
 
 ## Błędy rev. 3 poprawione w rev. 4
 Stała kontrola: reguły G-10 i G-11 w `Srodowisko/testy/test_gab_kolizje.py`.
@@ -136,9 +155,13 @@ Stała kontrola: reguły G-10 i G-11 w `Srodowisko/testy/test_gab_kolizje.py`.
 - Witryna i komoda: pomiar z natury, kotwienie do SW11; nośność półek ESG 8; szuflady z teczkami A4 — wysokość boków wg karty Blum.
 - Zdjęcia do galerii — wybór inwestora. Strefa stóp ± 450 od osi fotela to założenie.
 - Zaciemnienie żaluzjami fasadowymi (lamele zamknięte) — stopień zaciemnienia potwierdzić z kartą żaluzji przed zamówieniem.
-- Synchronizacja modelu domu (`scal_dom.py --model`) nie została uruchomiona 2026-12-19, bo w drzewie roboczym są niezatwierdzone zmiany innej sesji (pralnia 1.03: `parter_PT02.yaml`, `punkty_parter_baza.json`, `scal_dom.py`). Uruchomić po ich zatwierdzeniu.
+- Punkty, oprawy, pętle, nawiew i moduły RPral są w bazie domu, model zsynchronizowany 2026-12-20. Położenie RPral i CO02 pochodzi z modelu pralni 1.03, która jest jeszcze zmieniana — po jej zatwierdzeniu uruchomić `gab_instalacje.py --zapisz-baze`, `cad_gabinet_inst.py` i druk, długości przeliczą się same.
+- Konstruktor: otwór Ø150 i 15 tulei Ø32–Ø50 w stropie (tabela na IE-1.04), głębokość bruzd pionowych w ścianach zewnętrznych.
+- Projektant sanitarny: dojścia pętli w 1.02 i 1.03, nawiewnik 15,15 / −4,80, jastrych 77 mm. Projektant elektryki: obwód Q17, K-3D, pętla zwarcia (założono 0,5 Ω do RPral).
+- Poddasze: przewody i kanały 1.04 leżą w styropianie podłogi pokoju 2.04 — uwzględnić przed wylewką.
 
 ## Uwagi inwestora
+- 2026-12-20: rev. 4 zaakceptowana („ok”), zlecony projekt instalacji sanitarnych, elektrycznych i Smart Home — **Bramka 3**. Opcja D15 (blok gniazd na blacie) bez decyzji — można dodać później.
 - 2026-12-19 (do rev. 1): kanapa dosunięta do narożnika; przy kanapie stoliczek, nie szafka nocna, bliżej okna; łącznik światła bliżej okna, w wersji z łóżkiem 140 nad szafką nocną; na ścianie z witryną TV 65″ nad komodami; drukarka na podłodze albo w stabilnej szafie; najwyższa jakość modeli — **wprowadzone w rev. 2**.
 - 2026-12-19 (do rev. 2): zabudowa za TV spójna z meblami obok; zamiast zielonego panelu nad kanapą obrazy / zdjęcia; usunąć panel za monitorem; coś na ścianie przy biurku, bo stopy dotykają ściany — **wprowadzone w rev. 3**.
 - 2026-12-19 (do rev. 3): przycisk żaluzji zewnętrznych i oświetlenia przy wejściu; gniazda przy biurku w poziomie; przeanalizować rozmieszczenie wszystkich gniazd i włączników z uwzględnieniem Smart Home — **wprowadzone w rev. 4**.
