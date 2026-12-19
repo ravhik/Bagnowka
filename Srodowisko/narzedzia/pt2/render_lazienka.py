@@ -553,8 +553,10 @@ def powloka(M_):
     box("ZabE_prysznic", (ze["x_lico"], D.YS - 120, 0, D.XE, ze["y_split"], D.H_STROP), M_["gres_ew"], bevel=1.5)
     box("ZabE_WC_dol", (ze["x_lico"], ze["y_split"], 0, D.XE, ze["y1"], ze["z_wc_polka"]), M_["gres_ew"], bevel=1.5)
     box("ZabE_WC_polka", (ze["x_lico"] - 3, ze["y_split"], ze["z_wc_polka"] - 14, D.XE, ze["y1"], ze["z_wc_polka"] + 6), M_["gres_pod"], bevel=1.5)
-    # Zlicowana szafka dębowa nadstelażowa do samego sufitu podwieszanego (z = 1220..2645)
+    # Zlicowana szafka dębowa nadstelażowa nad otwartą półką odkładczą na telefon (+120..+136 cm!)
     ym = (ze["y_split"] + ze["y1"]) / 2.0
+    # Tylna ścianka i boki półki odkładczej (+1200..+1360) wyłożone gresem
+    box("ZabE_nisza_tyl", (D.XE - 25, ze["y_split"], ze["z_wc_polka"], D.XE, ze["y1"], ze["z_szafka0"]), M_["gres_ew"], bevel=0)
     box("ZabE_szafka_korp", (ze["x_lico"] + 20, ze["y_split"] + 6, ze["z_szafka0"], D.XE - 2, ze["y1"] - 6, ze["z_szafka1"]), M_["dab"], bevel=1.0)
     box("ZabE_front_S", (ze["x_lico"], ze["y_split"] + 4, ze["z_szafka0"], ze["x_lico"] + 19, ym - 2, ze["z_szafka1"]), M_["dab"], bevel=1.5)
     box("ZabE_front_N", (ze["x_lico"], ym + 2, ze["z_szafka0"], ze["x_lico"] + 19, ze["y1"] - 4, ze["z_szafka1"]), M_["dab"], bevel=1.5)
@@ -756,15 +758,21 @@ def strefa_wc(M_):
     _wygladz(o_rol)
     # Delikatny luźny listek papieru z przodu rolki
     box("Papier_listek", (xe - 131, y_r0 + 1, pz - 110, xe - 129.5, y_r1 - 1, pz - 16), M_["papier"], bevel=0)
+    # Gniazdo ładowarki do telefonu GN-WC (Simon 55 IP44 z klapką, 2P+Z + USB-C, w osi przycisku Geberit h=+105 cm!)
+    gnw = D.PUNKTY_EL["GN-WC"]
+    box("GNWC_ramka", (xe - 9, gnw["y"] - 43, gnw["z"] - 43, xe + 2, gnw["y"] + 43, gnw["z"] + 43), M_["osprzet"], bevel=1.5)
+    box("GNWC_klapka", (xe - 13, gnw["y"] - 26, gnw["z"] - 26, xe - 8, gnw["y"] + 26, gnw["z"] + 26), M_["osprzet"], bevel=1.2)
+    # Minimalistyczny mały dyfuzor zapachowy na półce odkładczej +120 cm (strona S półki — strona N wolna na telefon!)
+    walec("Polka_dyfuzor", (xe + 95, yc - 220), 26, D.ZAB_E["z_wc_polka"] + 6, D.ZAB_E["z_wc_polka"] + 82, M_["bursztyn"], os_="z", seg=24)
 
 
 # ====================================================================== 6. Zabudowa umywalkowa Corian 196 + gładka szafka lustrzana (ZERO LED na lustrze!)
 def zabudowa_umywalkowa(M_):
     u = D.UMYWALKA
     z_top_korp = u["z1"] - u["blat_gr"]
-    # Blendy boczne 15 mm + korpus poniżej mis Corian (ZERO przenikania drewna do mis!)
-    box("Umyw_blenda_W", (D.XW_G, u["y0"] + 15, u["z0"], u["x0"], u["y1"], z_top_korp), M_["dab"], bevel=0.5)
-    box("Umyw_blenda_E", (u["x1"], u["y0"] + 15, u["z0"], D.XE_G, u["y1"], z_top_korp), M_["dab"], bevel=0.5)
+    # Blendy boczne 40 mm po obu stronach szuflad (cofnięte o 4 mm od frontów = elegancka ramka dystansowa, ZERO kolizji!)
+    box("Umyw_blenda_W", (D.XW_G, u["y0"] + 4, u["z0"], u["x0"] - 2, u["y1"], z_top_korp), M_["dab"], bevel=1.0)
+    box("Umyw_blenda_E", (u["x1"] + 2, u["y0"] + 4, u["z0"], D.XE_G, u["y1"], z_top_korp), M_["dab"], bevel=1.0)
     box("Umyw_korpus", (u["x0"], u["y0"] + 20, u["z0"], u["x1"], u["y1"], z_top_korp - 125), M_["dab"], bevel=1.0)
     box("Umyw_bok_L", (u["x0"], u["y0"] + 20, z_top_korp - 125, u["x0"] + 22, u["y1"], z_top_korp), M_["dab"], bevel=0.5)
     box("Umyw_bok_P", (u["x1"] - 22, u["y0"] + 20, z_top_korp - 125, u["x1"], u["y1"], z_top_korp), M_["dab"], bevel=0.5)
@@ -857,10 +865,10 @@ def wieszaki_i_osprzet(M_, pora):
         if dlugosci[i] > 0:
             recznik_wiszacy(f"Recznik_kap_{i}", xw + 12, hy, wi["z_listwa"] + 8, dlugosci[i], 130, tkaniny[i], kier_x=1, seed=i * 2.3 + 0.5)
 
-    # 2 realistyczne ręczniki do rąk po obu stronach umywalki (haczyki stal szczotkowana)
+    # 2 realistyczne ręczniki do rąk WYŻEJ NAD BLATEM (h=+122 cm, dół ręcznika +91 cm > +85 cm blatu = ZERO kolizji z szufladami!)
     for k, (hx, hy, hz), sgn, sd in (("W", wi["recznik_rece_W"], 1, 1.1), ("E", wi["recznik_rece_E"], -1, 3.7)):
         walec(f"Haczyk_rece_{k}", (hy, hz), 9, hx, hx + sgn * 36, M_["armatura"], os_="x", seg=20)
-        recznik_wiszacy(f"Recznik_rece_{k}", hx, hy, hz + 6, 400, 105, M_["recz_k"], kier_x=sgn, seed=sd)
+        recznik_wiszacy(f"Recznik_rece_{k}", hx, hy, hz + 6, 310, 95, M_["recz_k"], kier_x=sgn, seed=sd)
 
     # Elegancka 2-krotna ramka pionowa przy drzwiach (KL5 4-klaw. + KL5-ROL góra/dół — BEZ TABLETU PN1!)
     kl = D.PUNKTY_EL["KL5"]

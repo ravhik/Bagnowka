@@ -2,7 +2,7 @@ pomieszczenie: '1.05'
 nazwa: Łazienka rodziców
 kondygnacja: Parter
 powierzchnia_m2: 6.75
-status: PROJEKT_W2 (Corian ZATW. + stal szczotkowana + sufit GK 2,66 z LED + Radaway DWJ + wnęka 179 cm)
+status: PROJEKT_W3 (Corian ZATW. + blendy 40 mm + BEZ CO ściennego + GN-WC ładowarka + gniazda ukryte przy lustrze)
 posadzka:
   kod: P5
   mat: plytka_laz
@@ -14,18 +14,18 @@ posadzka:
   start:
   - 15625
   - -10974
-  opis: Gres antypoślizgowy R10/B ciepły piaskowy 120×60; sufit podwieszany GK H2 na h=266 cm (decyzja inwestora dla 1.05)
+  opis: Gres antypoślizgowy R10/B ciepły piaskowy 120×60; ogrzewanie WYŁĄCZNIE podłogowe CO02.05 (5,75 m², T=100, 430 W); sufit podwieszany GK H2 h=266 cm
 meble:
   L01:
   - '1.05'
   - umyw_podw
-  - 15640
+  - 15625
   - -8154
-  - 1960
+  - 1990
   - 520
   - 850
   - S
-  - Zabudowa od ściany do ściany 196 cm (bez słupka), fornir dąb F2, 2×2 pełne szuflady, LED nocny Ł3 pod spodem + ZATWIERDZONY blat Corian Glacier White z 2 umywalkami (baterie Hansgrohe Talis E 110 stal szczotkowana) + szafka lustrzana 196×105 (gładkie lustra BEZ LED na szkle! LED Ł2d pod szafką + LED Ł2g w suficie GK nad szafką + ukryte gniazda 2×2 pod spodem i 2×1 wewnątrz)
+  - Zabudowa od ściany do ściany 199 cm z blendami bocznymi 40 mm (2×95,5 cm szuflady dąb F2 — ZERO kolizji ze ścianami/ręcznikami, ZERO gniazd w szafce pod umywalką!) + ZATWIERDZONY Corian Glacier White (baterie Hansgrohe stal szczotk.) + szafka lustrzana 196×105 (gładkie lustra, LED Ł2d pod + Ł2g sufit GK, ukryte gniazda 2×2 pod spodem GN50a/b + 2×1 wewnątrz po otwarciu drzwi GN89a/b)
   - II
   - SAN-UMYW-CORIAN196
   L02:
@@ -37,7 +37,7 @@ meble:
   - 1090
   - 2000
   - N
-  - Kabina Radaway Essenza Pro DWJ 179×200 (stal szczotkowana, szkło 8 mm: ścianka stała E 99 cm + drzwi uchylne W 80 cm na zawiasach szkło-szkło otwierane na zewnątrz bez kolizji z WC/ręcznikami), odpływ Viega 800, Raindance S 300 stal szczotk., wnęka LED SW14 OD ŚCIANY DO ŚCIANY 179×32×11 cm + pływający sufit GK z obwodowym LED 2700K
+  - Kabina Radaway Essenza Pro DWJ 179×200 (stal szczotkowana, szkło 8 mm: stała E 99 cm + drzwi uchylne W 80 cm na zawiasach szkło-szkło), odpływ Viega 800, Raindance S 300, wnęka LED SW14 OD ŚCIANY DO ŚCIANY 179×32×11 cm + pływający sufit GK z obwodowym LED 2700K
   - II
   - SAN-KABINA-RADAWAY-DWJ
   L03:
@@ -49,7 +49,7 @@ meble:
   - 1805
   - 2660
   - W
-  - Ciągła przedścianka instalacyjna E gł. 20 cm (bez kucia ściany nośnej SZ!): iBox/Raindance w kabinie + Geberit Duofix Sigma 112 (przycisk stal szczotkowana, półka +120 cm) + zlicowana szafka dębowa nadstelażowa do sufitu GK (h 122–264,5 cm)
+  - Ciągła przedścianka E gł. 20 cm (bez kucia SZ!): iBox + Geberit Duofix Sigma 112 (półka odkładcza +120..+136 cm na telefon przy GN-WC!) + szafka dębowa nadstelażowa do sufitu GK (+136..+264,5 cm)
   - I
   - SAN-STELAZ-WC
   L04:
@@ -61,7 +61,7 @@ meble:
   - 360
   - 415
   - W
-  - Miska WC Geberit Acanto rimless (gładka ceramika BEZ ryflowania, oś y=-9525) + bidetta Hansgrohe BD1 (stal szczotk.) + uchwyt papieru stal szczotk. + rezerwa GN90
+  - Miska WC Geberit Acanto rimless (gładka ceramika BEZ ryflowania) + bidetta Hansgrohe BD1 + uchwyt papieru stal szczotk. + gniazdo ładowarki tel. GN-WC (2P+Z+USB-C IP44 h+105) + rezerwa GN90
   - II
   - SAN-MISKA-WC-GEBERIT
   L05:
@@ -73,6 +73,6 @@ meble:
   - 360
   - 1700
   - E
-  - Rozszerzona listwa dębowa z 4 haczykami ze stali szczotkowanej (po rezygnacji z tabletu PN1; h+168 cm, bezpieczna strefa wiercenia nad CO02.06!) + 2 haczyki na ręczniki do rąk przy umywalce
+  - Listwa dębowa z 4 haczykami ze stali szczotkowanej na ścianie W (BEZ CO ściennego — pełna swoboda wiercenia!) + 2 haczyki na ręczniki do rąk WYŻEJ nad blatem (h+122 cm — dół ręcznika +90 cm > +85 cm blatu, ZERO kolizji z szufladami!)
   - II
   - proponowany

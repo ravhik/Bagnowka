@@ -157,7 +157,8 @@ posadzki_pom:
     start:
     - 15625
     - -10974
-    opis: Gres antypoślizgowy R10/B ciepły piaskowy 120×60; sufit podwieszany GK H2 na h=266 cm (decyzja inwestora dla 1.05)
+    opis: Gres antypoślizgowy R10/B ciepły piaskowy 120×60; ogrzewanie WYŁĄCZNIE podłogowe CO02.05 (5,75 m², T=100, 430 W);
+      sufit podwieszany GK H2 h=266 cm
   '1.06':
     kod: P3
     mat: panel
@@ -616,13 +617,13 @@ produkty:
   MEB-SOFA-GAB:
     kat: Meble
     prod: do wyboru (system DL z pojemnikiem na pościel)
-    model: Kanapa 3-osobowa rozkładana DL — spanie 2000×1450 równolegle do ściany łazienki; obrys po rozłożeniu = przyszłe
-      łóżko 140×200 (wariant S)
+    model: Kanapa 3-osobowa rozkładana DL w narożniku płd.-wsch. — spanie ok. 1960×1400 równolegle do ściany łazienki; obrys
+      po rozłożeniu = przyszłe łóżko 140×200 (wariant S)
     wym: 2050×990×850 (siedzisko 450)
     mat: bouclé jasne + poduszki w akcencie gabinetu 7B8978
     cena_pln: 5500
     status: proponowany — cena orientacyjna, założenie
-    zrodlo: koncepcja 1.04 2026-12-19 (gab_dane.py)
+    zrodlo: koncepcja 1.04 rev. 2 2026-12-19 (gab_dane.py)
   MEB-WITRYNA-LEGO:
     kat: Meble
     prod: na wymiar
@@ -636,22 +637,32 @@ produkty:
   MEB-KOMODA-GAB:
     kat: Meble
     prod: na wymiar
-    model: Komoda na dokumenty — M1 stanowisko drukarki (szuflada narzędzi + szczelna szuflada-suszarka 14 szpul), M2 teczki
-      zawieszkowe A4, M3 segregatory A4; push-to-open, cokół z LED nocnym
-    wym: 1600×450×780
+    model: Komody pod TV (lowboard) — M1 otwarta wnęka drukarki P1S (dno 36 na cokole pełnym, granit 30 + tłumiki, kotwienie
+      do SW11), M2 szuflada z AMS + szczelna szuflada filamentów, M3 szuflada + teczki A4; push-to-open, cokół z LED nocnym
+    wym: 1650×450×700
     mat: F4 kaszmir, blat dąb F2 25
-    cena_pln: 5800
+    cena_pln: 6200
     status: proponowany — cena orientacyjna, założenie
-    zrodlo: koncepcja 1.04 2026-12-19
+    zrodlo: koncepcja 1.04 rev. 2 2026-12-19
   MEB-STOLIK-GAB:
     kat: Meble
-    prod: na wymiar / gotowy
-    model: Stolik przy kanapie = przyszła szafka nocna, szuflada + półka, nóżki h 150
-    wym: 450×400×550
-    mat: F4 kaszmir
-    cena_pln: 900
+    prod: gotowy / na wymiar
+    model: Stoliczek przy kanapie Ø 400 × 500 — blat trawertyn Ś9, kolumna i podstawa stal czarna; przy oknie O3 (w wariancie
+      S w tym miejscu szafka nocna 380×380×500)
+    wym: Ø400×500
+    mat: trawertyn Ś9, stal czarna mat
+    cena_pln: 1200
     status: proponowany — założenie
-    zrodlo: koncepcja 1.04 2026-12-19
+    zrodlo: uwaga inwestora 2026-12-19 (stoliczek zamiast szafki nocnej przy kanapie)
+  RTV-TV65:
+    kat: RTV
+    prod: do wyboru
+    model: TV 65″ na zabudowie z płyt z LED (gabinet 1.04, ściana zach. nad komodami), uchwyt płaski VESA w wycięciu zabudowy
+    wym: ok. 1446×832×45 — do potwierdzenia z kartą producenta
+    mat: —
+    cena_pln: 5000
+    status: wytyczna inwestora 2026-12-19; cena orientacyjna — założenie
+    zrodlo: uwaga inwestora do koncepcji 1.04 rev. 1
   AKU-PANEL-GAB:
     kat: Wykończenia
     prod: do wyboru (filc PET z recyklingu)
@@ -1142,8 +1153,8 @@ meble:
   - 800
   - 750
   - S
-  - Biurko 180×80 z elektryczną regulacją 620…1270 (pamięć pozycji), blat dąb F2 25, kosz kablowy; monitor 49″ 32:9 na ramieniu
-    + lampka monitorowa, laptop na podstawce z lewej
+  - Biurko 180×80 z elektryczną regulacją 620…1270 (pamięć pozycji), blat dąb F2 25; monitor 49″ 32:9 na ramieniu + lampka
+    monitorowa, laptop na podstawce z lewej
   - I
   - MEB-BIURKO-GAB
   O02:
@@ -1153,7 +1164,7 @@ meble:
   - -5350
   - 700
   - 700
-  - 1250
+  - 1270
   - N
   - Fotel ergonomiczny na kółkach (siatka, zagłówek, podłokietniki 4D), kółka miękkie do paneli; oś fotela = oś monitora x
     16,675
@@ -1162,14 +1173,14 @@ meble:
   O03:
   - '1.04'
   - sofa_gosc
-  - 15050
-  - -7324
+  - 15560
+  - -7334
   - 2050
   - 990
   - 850
   - N
-  - Kanapa 3-os. rozkładana DL 2050×990 przy ścianie łazienki, spanie 2000×1450 (do y −5,85) = obrys przyszłego łóżka 140×200
-    (wariant S)
+  - Kanapa 3-os. rozkładana DL 2050×990 w narożniku płd.-wsch. (ściana łazienki), spanie ok. 1960×1400 (do y −5,88) = obrys
+    przyszłego łóżka 140×200 (wariant S)
   - II
   - MEB-SOFA-GAB
   O05:
@@ -1189,52 +1200,53 @@ meble:
   - '1.04'
   - komoda_rtv
   - 13915
-  - -6424
+  - -6454
   - 450
-  - 1600
-  - 780
+  - 1650
+  - 700
   - E
-  - Komoda na dokumenty 1600×450×780 — M1 drukarka 3D Bambu Lab P1S + AMS (góra +1,49) z szufladą-suszarką filamentów, M2
-    teczki A4, M3 segregatory; cokół z LED nocnym
+  - Komody pod TV 1650×450×700 — M1 otwarta wnęka drukarki P1S (dno 36 na cokole pełnym, granit 30, kotwienie do SW11), M2
+    szuflada z AMS + filamenty, M3 dokumenty A4; nad nimi TV 65″ na zabudowie z LED
   - II
   - MEB-KOMODA-GAB
   O08:
   - '1.04'
-  - szafka_noc
-  - 17150
-  - -7329
-  - 450
+  - stolik_pom
+  - 17205
+  - -5880
   - 400
-  - 550
+  - 400
+  - 500
   - N
-  - Stolik przy kanapie = przyszła szafka nocna (KL4, GN8, GN8a, LN01 przy nim), lampka nocna z abażurem
+  - Stoliczek Ø 400 × 500 (trawertyn, stal czarna) przy oknie O3 — w wariancie S w tym miejscu szafka nocna 380×380, nad nią
+    KL4
   - II
   - MEB-STOLIK-GAB
   O09:
   - '1.04'
   - dywan
-  - 14850
-  - -6800
+  - 15100
+  - -6650
   - 2000
-  - 1300
+  - 1200
   - 12
   - N
-  - Dywan wełniany 2000×1300 (poza strefą kółek fotela)
+  - Dywan wełniany 2000×1200 przed kanapą (poza strefą kółek fotela)
   - II
   - proponowany
   L01:
   - '1.05'
   - umyw_podw
-  - 15640
+  - 15625
   - -8154
-  - 1960
+  - 1990
   - 520
   - 850
   - S
-  - Zabudowa od ściany do ściany 196 cm (bez słupka), fornir dąb F2, 2×2 pełne szuflady, LED nocny Ł3 pod spodem + ZATWIERDZONY
-    blat Corian Glacier White z 2 umywalkami (baterie Hansgrohe Talis E 110 stal szczotkowana) + szafka lustrzana 196×105
-    (gładkie lustra BEZ LED na szkle! LED Ł2d pod szafką + LED Ł2g w suficie GK nad szafką + ukryte gniazda 2×2 pod spodem
-    i 2×1 wewnątrz)
+  - Zabudowa od ściany do ściany 199 cm z blendami bocznymi 40 mm (2×95,5 cm szuflady dąb F2 — ZERO kolizji ze ścianami/ręcznikami,
+    ZERO gniazd w szafce pod umywalką!) + ZATWIERDZONY Corian Glacier White (baterie Hansgrohe stal szczotk.) + szafka lustrzana
+    196×105 (gładkie lustra, LED Ł2d pod + Ł2g sufit GK, ukryte gniazda 2×2 pod spodem GN50a/b + 2×1 wewnątrz po otwarciu
+    drzwi GN89a/b)
   - II
   - SAN-UMYW-CORIAN196
   L02:
@@ -1246,9 +1258,9 @@ meble:
   - 1090
   - 2000
   - N
-  - Kabina Radaway Essenza Pro DWJ 179×200 (stal szczotkowana, szkło 8 mm: ścianka stała E 99 cm + drzwi uchylne W 80 cm na
-      zawiasach szkło-szkło otwierane na zewnątrz bez kolizji z WC/ręcznikami), odpływ Viega 800, Raindance S 300 stal szczotk.,
-      wnęka LED SW14 OD ŚCIANY DO ŚCIANY 179×32×11 cm + pływający sufit GK z obwodowym LED 2700K
+  - Kabina Radaway Essenza Pro DWJ 179×200 (stal szczotkowana, szkło 8 mm: stała E 99 cm + drzwi uchylne W 80 cm na zawiasach
+      szkło-szkło), odpływ Viega 800, Raindance S 300, wnęka LED SW14 OD ŚCIANY DO ŚCIANY 179×32×11 cm + pływający sufit GK
+      z obwodowym LED 2700K
   - II
   - SAN-KABINA-RADAWAY-DWJ
   L03:
@@ -1260,9 +1272,8 @@ meble:
   - 1805
   - 2660
   - W
-  - Ciągła przedścianka instalacyjna E gł. 20 cm (bez kucia ściany nośnej SZ!): iBox/Raindance w kabinie + Geberit Duofix
-      Sigma 112 (przycisk stal szczotkowana, półka +120 cm) + zlicowana szafka dębowa nadstelażowa do sufitu GK (h 122–264,5
-      cm)
+  - Ciągła przedścianka E gł. 20 cm (bez kucia SZ!): iBox + Geberit Duofix Sigma 112 (półka odkładcza +120..+136 cm na telefon
+      przy GN-WC!) + szafka dębowa nadstelażowa do sufitu GK (+136..+264,5 cm)
   - I
   - SAN-STELAZ-WC
   L04:
@@ -1274,8 +1285,8 @@ meble:
   - 360
   - 415
   - W
-  - Miska WC Geberit Acanto rimless (gładka ceramika BEZ ryflowania, oś y=-9525) + bidetta Hansgrohe BD1 (stal szczotk.) +
-    uchwyt papieru stal szczotk. + rezerwa GN90
+  - Miska WC Geberit Acanto rimless (gładka ceramika BEZ ryflowania) + bidetta Hansgrohe BD1 + uchwyt papieru stal szczotk.
+    + gniazdo ładowarki tel. GN-WC (2P+Z+USB-C IP44 h+105) + rezerwa GN90
   - II
   - SAN-MISKA-WC-GEBERIT
   L05:
@@ -1287,8 +1298,8 @@ meble:
   - 360
   - 1700
   - E
-  - Rozszerzona listwa dębowa z 4 haczykami ze stali szczotkowanej (po rezygnacji z tabletu PN1; h+168 cm, bezpieczna strefa
-    wiercenia nad CO02.06!) + 2 haczyki na ręczniki do rąk przy umywalce
+  - Listwa dębowa z 4 haczykami ze stali szczotkowanej na ścianie W (BEZ CO ściennego — pełna swoboda wiercenia!) + 2 haczyki
+    na ręczniki do rąk WYŻEJ nad blatem (h+122 cm — dół ręcznika +90 cm > +85 cm blatu, ZERO kolizji z szufladami!)
   - II
   - proponowany
   G01:
@@ -2336,36 +2347,19 @@ ogrzewanie:
     pom: '1.05'
     typ: podlogowe
     rozstaw: 100
-    pow_m2: 4.85
-    dl_m: 57.5
-    q_w: 250
+    pow_m2: 5.75
+    dl_m: 64.0
+    q_w: 430
     chlodz: false
     ts: TS05
     listwa: LS02.Z2
     strefa_rect:
-    - 15700
-    - -10900
-    - 17360
-    - -8220
-    uwagi: Łazienka — ślimak T=100 (strefa otwarta + posadzka kabiny 181×110 do odpływu Viega)
-  CO02.06:
-    rozdz: CO02
-    pom: '1.05'
-    typ: scienne
-    rozstaw: 100
-    pow_m2: 2.16
-    dl_m: 29.8
-    q_w: 205
-    chlodz: false
-    ts: TS05
-    listwa: LS02.Z2
-    strefa_rect:
-    - 15615
-    - -10930
-    - 15660
-    - -9480
-    uwagi: Ściana zach. SW15 — Strefa A w kabinie (-10930..-9930, h+30..+200) + Strefa B pod wieszakami (-9850..-9480, h+30..+155).
-      BEZPIECZNE WIERCENIE 4 wieszaków h+160..+205 cm!
+    - 15725
+    - -10870
+    - 17180
+    - -7740
+    uwagi: Łazienka — WYŁĄCZNIE podłogowe ślimak T=100 (cała posadzka w tym pod podwieszaną szafką i w kabinie; zrezygnowano
+      z pętli ściennej CO02.06 wg decyzji inwestora 2026-12-19 — zwalnia 1 obwód na CO02!)
   CO02.07:
     rozdz: CO02
     pom: '1.06'

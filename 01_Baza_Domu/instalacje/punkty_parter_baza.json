@@ -1191,20 +1191,6 @@
       "rev2",
       "—"
     ],
-    "GN9": [
-      "1.05",
-      "G",
-      15880,
-      -7634,
-      500,
-      "—",
-      "RPral-Q10",
-      "C035",
-      "Podwójne gniazdo 2P+Z IP44 w szafce podumywalkowej (strefa 3)",
-      "RPral",
-      "PT02-W1",
-      "—"
-    ],
     "GN10": [
       "1.07",
       "G",
@@ -4172,6 +4158,20 @@
       "RPral",
       "Decyzja W2 2026-12-19",
       "—"
+    ],
+    "GN-WC": [
+      "1.05",
+      "G",
+      17415,
+      -9265,
+      1050,
+      "—",
+      "RPral-Q10",
+      "D-GNWC",
+      "Gniazdo 2P+Z + USB-C IP44 z klapką przy sedesie (ładowarka do telefonu, na przedściance E w osi przycisku Geberit, pod półką odkładczą +120 cm, strefa 3 >115 cm od wejścia kabiny)",
+      "RPral",
+      "Decyzja W3 2026-12-19",
+      "Zasilanie z obwodu gniazd RPral-Q10 (RCD 30 mA)"
     ]
   },
   "oprawy": {

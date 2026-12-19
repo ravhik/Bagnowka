@@ -7,11 +7,11 @@
 |---|---|---|---|---|---|---|
 | `AU03` | T | 16980, -10250, 2660 | SUFIT | AUDIO-1.14 | — / wzmacniacz strefowy RACK 1.14 (AirPlay 2 / Spotify Connect) | Głośnik sufitowy stereo-single IP65 z backboxem akustycznym w suficie GK nad prysznicem (sterowanie z telefonu) |
 | `CAM03` | T | 17910, -9970, 2800 | SUFIT | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, bok wschodni. |
+| `GN-WC` | G | 17415, -9265, 1050 | W | RPral | RPral-Q10 / — | Gniazdo 2P+Z + USB-C IP44 z klapką przy sedesie (ładowarka do telefonu, na przedściance E w osi przycisku Geberit, pod półką odkładczą +120 cm, strefa 3 >115 cm od wejścia kabiny) |
 | `GN50a` | G | 15820, -7740, 1150 | S | RPral | RPral-Q10 / — | 2×2P+Z IP44 UKRYTE od spodu szafki lustrzanej — strona LEWA (strefa 3) |
 | `GN50b` | G | 17420, -7740, 1150 | S | RPral | RPral-Q10 / — | 2×2P+Z IP44 UKRYTE od spodu szafki lustrzanej — strona PRAWA (strefa 3) |
 | `GN89a` | G | 15880, -7634, 1350 | S | RPral | RPral-Q10 / stałe | 1×2P+Z IP44 WEWNĄTRZ szafki lustrzanej — strona LEWA (szczoteczka/golarka) |
 | `GN89b` | G | 17360, -7634, 1350 | S | RPral | RPral-Q10 / stałe | 1×2P+Z IP44 WEWNĄTRZ szafki lustrzanej — strona PRAWA (szczoteczka/golarka) |
-| `GN9` | G | 15880, -7634, 500 | S | RPral | RPral-Q10 / — | Podwójne gniazdo 2P+Z IP44 w szafce podumywalkowej (strefa 3) |
 | `GN90` | G | 17430, -9320, 400 | W | RPral | RPral-Q10 / stałe | Rezerwa IP44 pod deskę myjącą w przedściance WC |
 | `KL5` | K | 15625, -9370, 1050 | E | RPral | — (SELV 24 V z PS24) / IO2.DI01-04 | Przycisk 4-klaw. monostabilny (zamiast tabletu PN1): k1 Dzień/Główne, k2 Relaks (+dł. mata W1), k3 Noc LED, k4 Audio/BOOST |
 | `KL5-ROL` | K | 15625, -9370, 1121 | E | RPral | — (SELV 24 V z PS24) / IO2.DI05-06 | Przycisk 2-klaw. góra/dół (w 1 ramce z KL5): roleta/żaluzja okna O3-1.05 — lokalnie na BoneIO |
@@ -40,11 +40,10 @@
 | `U1B` | Umywalka Corian wsch. ZATW. (blat 196, bateria Hansgrohe Talis E 110 stal szczotkowana) | DN40 | TAK / TAK / TAK | 550 | Kolektor K2 | Spotkanie 09.11.2026 + Decyzja W2 2026-12-19 |
 | `WC1` | Miska WC Geberit Acanto gładka rimless na stelażu Duofix Sigma 112 (przedścianka 20 cm) | DN110 | TAK / — / — | 1000 | Kolektor K2 | PW IS + Decyzja W2 2026-12-19 |
 
-## 3. Ogrzewanie podłogowe / ścienne i chłodzenie (2 pętli)
+## 3. Ogrzewanie podłogowe / ścienne i chłodzenie (1 pętli)
 | Pętla | Rozdzielacz | Typ | Rozstaw | Dł. [m] | Moc [W] | Chłodzenie pasywne | Termostat |
 |---|---|---|---|---|---|---|---|
-| `CO02.05` | CO02 | podlogowe | 100 mm | 57.5 m | 250 W | NIE | TS05 (LS02.Z2) |
-| `CO02.06` | CO02 | scienne | 100 mm | 29.8 m | 205 W | NIE | TS05 (LS02.Z2) |
+| `CO02.05` | CO02 | podlogowe | 100 mm | 64.0 m | 430 W | NIE | TS05 (LS02.Z2) |
 
 ## 4. Wentylacja / Rekuperacja (1 punktów)
 | ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |
