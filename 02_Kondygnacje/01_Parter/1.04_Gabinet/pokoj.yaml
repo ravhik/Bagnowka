@@ -2,7 +2,7 @@ pomieszczenie: '1.04'
 nazwa: Gabinet / pokój gościnny
 kondygnacja: Parter
 powierzchnia_m2: null
-status: 'KONCEPCJA_DO_AKCEPTACJI rev. 3 (2026-12-19, po uwagach inwestora do rev. 2: witryna, komoda 3 × 600 i ryflowana zabudowa TV jako jeden mebel; galeria zdjęć nad kanapą; bez paneli, karniszy, zasłon i osłony ściany; kwiatek na biurku; GN7 / LAN01 poza strefą stóp)'
+status: 'KONCEPCJA_DO_AKCEPTACJI rev. 4 (2026-12-19, po uwagach inwestora do rev. 3: klawisze światła i żaluzji w jednej ramce przy wejściu, gniazda biurka w ramce poziomej, cały osprzęt na nowo; z rev. 3: witryna, komoda 3 × 600 i ryflowana zabudowa TV jako jeden mebel; galeria zdjęć nad kanapą; bez paneli, karniszy, zasłon i osłony ściany; kwiatek na biurku; GN7 / LAN01 poza strefą stóp)'
 posadzka:
   kod: P3
   mat: panel
@@ -61,7 +61,7 @@ meble:
   - 800
   - 2200
   - E
-  - Witryna LEGO 800×450×2200 + blenda 40 w narożniku przy O4 (model domu — uproszczenie regałem), połączona bokiem z komodą; dno ekspozycji dąb w linii blatu +0,70, 6 poziomów co 243, drzwi VSG z filtrem UV, LED W1 4000 K CRI ≥ 95
+  - Witryna LEGO 800×450×2200 + blenda 40 w narożniku przy O4 (model domu — uproszczenie regałem), połączona bokiem z komodą; dno ekspozycji dąb w linii blatu +0,70, 6 poziomów co 243, drzwi VSG z filtrem UV, LED G5 4000 K CRI ≥ 95
   - II
   - MEB-WITRYNA-LEGO
   O06:
@@ -73,7 +73,7 @@ meble:
   - 1800
   - 700
   - E
-  - Komoda pod TV 1800×450×700 = 3 × 600, połączona bokiem z witryną — M1 otwarta wnęka drukarki P1S wyłożona antracytem (dno 36 na cokole pełnym cofniętym 80, granit 30, kotwienie do SW11), M2 szuflada z AMS + filamenty, M3 dokumenty A4; szuflady w jednej linii; nad nią TV 65″ na ryflowanej zabudowie F4 z LED W2
+  - Komoda pod TV 1800×450×700 = 3 × 600, połączona bokiem z witryną — M1 otwarta wnęka drukarki P1S wyłożona antracytem (dno 36 na cokole pełnym cofniętym 80, granit 30, kotwienie do SW11), M2 szuflada z AMS + filamenty, M3 dokumenty A4; szuflady w jednej linii; nad nią TV 65″ na ryflowanej zabudowie F4 z LED G6
   - II
   - MEB-KOMODA-GAB
   O08:
@@ -101,17 +101,18 @@ meble:
   - II
   - proponowany
 koncepcja_2026_12_19:
-  rewizja: 3 (uwagi inwestora do rev. 1 i rev. 2 z 2026-12-19)
+  rewizja: 4 (uwagi inwestora do rev. 1, rev. 2 i rev. 3 z 2026-12-19)
   zrodlo_geometrii: Srodowisko/narzedzia/pt2/gab_dane.py (rysunki cad_gabinet.py, wizualizacje render_gabinet.py + render_modele.py, test Srodowisko/testy/test_gab_kolizje.py)
   arkusze: [01_funkcja/F-1.04_01_Rzut, 01_funkcja/F-1.04_02_Rozwiniecia, 01_funkcja/F-1.04_03_SmartHome]
-  wizualizacje: [04a_Gabinet_Biurko_Dzien, 04b_Gabinet_Sciana_TV_Witryna_Wieczor, 04c_Gabinet_Kanapa_Tlo_Rozmow, 04d_Gabinet_Goscie_Noc, 04e_Gabinet_Stanowisko_Wieczor, 04f_Wariant_S_Sypialnia_Wieczor, 04g_Witryna_LEGO_Detal, 04h_Wneka_Drukarki_Dzien, 04i_Biurko_Gniazda_Dzien]
+  wizualizacje: [04a_Gabinet_Biurko_Dzien, 04b_Gabinet_Sciana_TV_Witryna_Wieczor, 04c_Gabinet_Kanapa_Tlo_Rozmow, 04d_Gabinet_Goscie_Noc, 04e_Gabinet_Stanowisko_Wieczor, 04f_Wariant_S_Sypialnia_Wieczor, 04g_Witryna_LEGO_Detal, 04h_Wneka_Drukarki_Dzien, 04i_Biurko_Gniazda_Dzien, 04j_Gabinet_Wejscie_Osprzet_Dzien, 04k_Klawisze_Wejscie_Detal, 04l_Gabinet_Kanapa_KL4_USB_Dzien]
   wytyczne_inwestora_2026_12_19: gabinet programisty; kanapa rozkładana przy ścianie łazienki, na starość druga sypialnia z łóżkiem 140 (szafka nocna z łącznikiem światła górnego, lampka ze światłem nocnym); biurko 180×80, monitor panoramiczny + laptop, fotel ergonomiczny; oświetlenie centralne + lampka na monitorze; komoda na dokumenty przy ścianie pralni; drukarka Bambu Lab P1S; podświetlana witryna na największe auta LEGO; roślina
   uwagi_inwestora_do_rev1: kanapa dosunięta do narożnika; przy kanapie stoliczek zamiast szafki nocnej, bliżej okna; łącznik światła bliżej okna — w wersji z łóżkiem 140 nad szafką nocną; na ścianie z witryną TV 65″ nad komodami; drukarka na podłodze albo w stabilnej szafie (podłoże, które nie buja się); najwyższa jakość modeli
   uwagi_inwestora_do_rev2: dopracować zabudowę za TV — spójna z meblami obok; zamiast zielonego panelu nad kanapą obrazy / zdjęcia; usunąć panel za monitorem; coś na ścianie przy biurku — stopy często dotykają ściany; (cz. 2) usunąć osłonę ściany pod biurkiem, karnisze i zasłony (pokój ma żaluzje fasadowe — nic w oknach); kwiat przy kanapie nie pasuje — lepsze miejsce; poprawić design komody i zabudowy TV
+  uwagi_inwestora_do_rev3: przycisk żaluzji zewnętrznych i oświetlenia przy wejściu; gniazda przy biurku w poziomie; przeanalizować i poprawnie rozmieścić wszystkie gniazda i łączniki z uwzględnieniem Smart Home
   elementy_poza_modelem_domu:
     KWI: kwiatek na biurku (pilea / zamiokulkas, doniczka Ø 140, wys. ok. 0,43 m), prawy tylny narożnik blatu
     OBR: galeria 3 zdjęć 50×70 (tryptyk) nad kanapą, x 15,775…17,395, h 1,05…1,75; ramy alu czarne 20, passe-partout 80, akryl AR (wariant S — bez szkła)
-    PTV: zabudowa za TV 1800×1500 (MDF 19 ryflowany, frezy co 50, lakier F4 kaszmir, na ramie 50) połączona bokiem z witryną, od blatu komody do +2,20; LED W2 na krawędzi górnej i płd.
+    PTV: zabudowa za TV 1800×1500 (MDF 19 ryflowany, frezy co 50, lakier F4 kaszmir, na ramie 50) połączona bokiem z witryną, od blatu komody do +2,20; LED G6 na krawędzi górnej i płd.
     TV: TV 65″ (ok. 1446×832×45), środek ekranu +1,30
     DRK: drukarka 3D Bambu Lab P1S we wnęce M1 komody (wyłożenie antracyt) na płycie granitowej 30 i tłumikach; AMS w szufladzie M2
     G1: oprawa centralna Ø 600 ściemniana (zastępuje G1a, G1b, G4)
@@ -131,10 +132,12 @@ koncepcja_2026_12_19:
     D5: okna O3, O4 bez karniszy, maskownic i zasłon — żaluzje fasadowe N1, N2; G3a i G3b usunięte (PWM2 4 / 8, rezerwa 50 %)
     D6: okna O4 zawiasy zach., O3 zawiasy płd.
     D7: nawiew N-1.04 przesunięty do 15,15 / −4,80 (zmiana dla projektanta wentylacji)
-    D8: drukarka we wnęce komód na sztywnym podłożu + GN3D sterowane + czujka dymu DET08 z odcięciem L0
-    D9: zabudowa TV z MDF ryflowanego F4 kaszmir połączona bokiem z witryną (jedna linia +2,20), LED W2 halo na krawędzi górnej i płd. (wł./wył., zasilacz lokalny); alternatywa — gładki panel antracyt
+    D8: drukarka we wnęce komód na sztywnym podłożu + GN3D sterowane + czujka dymu DET09 z odcięciem L0
+    D9: zabudowa TV z MDF ryflowanego F4 kaszmir połączona bokiem z witryną (jedna linia +2,20), LED G6 halo na krawędzi górnej i płd. (wł./wył., zasilacz lokalny); alternatywa — gładki panel antracyt
     D10: bez osłony ściany pod biurkiem; GN7 / LAN01 przy prowadnicy kabli, poza strefą stóp (reguła G-08); ściana farbą klasy 1
     D11: galeria 3 zdjęć 50×70 nad kanapą zamiast panelu akustycznego; panel za monitorem usunięty (opcja — zdjęcia drukowane na panelach akustycznych)
     D12: witryna w narożniku (blenda 40) i komoda 3 × 600 jako jeden mebel — szuflady w jednej linii, dno ekspozycji dąb w linii blatu +0,70, cokół cofnięty 80, wnęka drukarki w antracycie (reguła G-09)
     D13: kwiatek na biurku zamiast fikusa przy kanapie
-  bramka_3_propozycje: gab_dane.PUNKTY — 25 punktów (w tym błędy bazy N1, N2, TS04 — reguła KP-01/KP-02) i 9 usuniętych (z G3a); punkty_parter_baza.json bez zmian do akceptacji
+    D14: klawisze światła (KL3) i żaluzji (KL3-ROL, każde okno osobno) w jednej ramce poziomej przy wejściu; bez stacji na ścianie przy biurku; GN7 w ramce poziomej 4× w linii z LAN01; czujniki TS04 / TH08 z GN53 i LN01 na osi wejścia x 15,13
+    D15: opcja — blok 2 × 230 V + USB-C na blacie pod monitorem, zasilany z listwy w koszu (wyposażenie biurka, można dokupić później)
+  bramka_3_propozycje: gab_dane.RAMKI (10 ramek Simon 55 Line, wszystkie poziome, osie +0,30 / +0,70 / +1,05 / +1,50) i gab_dane.PUNKTY — 27 punktów (w tym błędy bazy N1, N2, TS04, GN53 — reguła KP-01/KP-02) oraz 8 usuniętych; ID i adresy sprawdzone wobec całego domu (reguła G-10); punkty_parter_baza.json bez zmian do akceptacji

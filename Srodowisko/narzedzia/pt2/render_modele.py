@@ -574,3 +574,163 @@ def szafka_nocna(M, Mm, b):
     kostka("SZN_korpus", (x0 + 19, y0, z0, x1, y1, z1), M["kaszmir"], bevel=2)
     kostka("SZN_wneka", (x0 + 1, y0 + 18, z0 + 18, x0 + 19, y1 - 18, z0 + 170), M["antracyt"], bevel=0)
     kostka("SZN_szuflada", (x0, y0 + 1.5, z0 + 175, x0 + 19, y1 - 1.5, z1 - 2), M["kaszmir"], bevel=1)
+
+
+# ====================================================================== osprzęt Simon 55 Line (gab_dane.RAMKI, rev. 4)
+_WYJ = {"S": ((-1, 0), (0, 1)), "N": ((1, 0), (0, -1)), "E": ((0, -1), (-1, 0)), "W": ((0, 1), (1, 0))}   # ściana: (prawo patrzącego, od ściany)
+
+
+def _macierz(sc, x, y, h):
+    """Układ lokalny ramki: x — w prawo (patrząc na ścianę), y — w górę, z — od ściany do pokoju; początek w środku ramki na licu [mm]."""
+    from mathutils import Matrix
+    (px, py), (nx, ny) = _WYJ[sc]
+    return Matrix(((px, 0, nx, x * MM), (py, 0, ny, y * MM), (0, 1, 0, h * MM), (0, 0, 0, 1)))
+
+
+def _zaokr(w, h, r, n=6):
+    out = []
+    for cx, cy, a0 in ((w / 2 - r, h / 2 - r, 0), (-w / 2 + r, h / 2 - r, 90), (-w / 2 + r, -h / 2 + r, 180), (w / 2 - r, -h / 2 + r, 270)):
+        out += [(cx + r * math.cos(math.radians(a0 + 90 * i / n)), cy + r * math.sin(math.radians(a0 + 90 * i / n))) for i in range(n + 1)]
+    return out
+
+
+def plytka(name, T, c, w, h, d0, d1, m, r=3.0, faza=.8, otwory=()):
+    """Płytka o zaokrąglonych narożach z miękką krawędzią czołową; otwory — [(cx, cy, szer., wys., promień, od d)] wycinane na wylot lub do d."""
+    ring = []
+    for d, ins in ((d0, 0), (d1 - faza, 0), (d1 - faza * .3, faza * .3), (d1, faza)):
+        ring.append([(c[0] + x, c[1] + y, d) for x, y in _zaokr(w - 2 * ins, h - 2 * ins, max(r - ins, .3))])
+    k = len(ring[0])
+    vs = [v for q in ring for v in q]
+    fs = [tuple(range(k))[::-1], tuple(range(3 * k, 4 * k))]
+    for j in range(3):
+        fs += [(j * k + i, j * k + (i + 1) % k, (j + 1) * k + (i + 1) % k, (j + 1) * k + i) for i in range(k)]
+    o = siatka(name, vs, fs, m, gladko=False)
+    o.matrix_world = T
+    for i, (cx, cy, sw, sh, sr, sd) in enumerate(otwory):
+        pk = _zaokr(sw, sh, min(sr, sw / 2 - .01, sh / 2 - .01), 12)
+        n = len(pk)
+        t = siatka(f"{name}_wyc{i}", [(cx + x, cy + y, d) for d in (sd, d1 + 5) for x, y in pk],
+                   [tuple(range(n))[::-1], tuple(range(n, 2 * n))] + [(a, (a + 1) % n, n + (a + 1) % n, n + a) for a in range(n)], m, gladko=False)
+        t.matrix_world = T
+        t.hide_render, t.display_type = True, "WIRE"
+        b = o.modifiers.new(f"Wyc{i}", "BOOLEAN")
+        b.operation, b.object, b.solver = "DIFFERENCE", t, "EXACT"
+    return o
+
+
+def _plaski(name, T, pkt, d, m, gr=.06):
+    """Nadruk / ciemne dno: wielokąt pkt [(x, y)] na głębokości d, grubość gr."""
+    n = len(pkt)
+    o = siatka(name, [(x, y, z) for z in (d, d + gr) for x, y in pkt],
+               [tuple(range(n))[::-1], tuple(range(n, 2 * n))] + [(a, (a + 1) % n, n + (a + 1) % n, n + a) for a in range(n)], m, gladko=False)
+    o.matrix_world = T
+    return o
+
+
+def kabel_gladki(name, pts, gr, m):
+    """Przewód przez punkty [mm] — krzywa Beziera z automatycznymi uchwytami."""
+    cu = bpy.data.curves.new(name, "CURVE")
+    cu.dimensions, cu.bevel_depth, cu.bevel_resolution, cu.resolution_u = "3D", gr * MM, 4, 16
+    sp = cu.splines.new("BEZIER")
+    sp.bezier_points.add(len(pts) - 1)
+    for q, p in zip(sp.bezier_points, pts):
+        q.co = tuple(v * MM for v in p)
+        q.handle_left_type = q.handle_right_type = "AUTO"
+    o = bpy.data.objects.new(name, cu)
+    bpy.context.collection.objects.link(o)
+    o.data.materials.append(m)
+    return o
+
+
+def osprzet(M, Mm, D, noc=False, ukryte=False):
+    """Wszystkie ramki z gab_dane.RAMKI: płytka 90 × n, moduły 55 × 55 co 71 — klawisze z piktogramami, gniazda 2P+Z z bolcem (GN8 z USB-C),
+    2 × RJ45, czujniki, oprawa nocna."""
+    os_m, ciemny = M["osprzet"], Mm["czern_lego"]
+    nadruk = RS.lakier("Nadruk klawiszy", "4A4642", .6, ziarno=0)
+    mat_b = RS.lakier("Dyfuzor oprawy nocnej", "F3EEE4", .35, ziarno=0)
+    for rid, sc, oska, h, mod, wid, _ in D.RAMKI:
+        if not wid and not ukryte:
+            continue
+        ax, lico, s = D.SCIANA[sc]
+        x, y = (oska, lico) if ax == "x" else (lico, oska)
+        T = _macierz(sc, x, y, h)
+        n = len(mod)
+        cu = [((i - (n - 1) / 2) * D.MODUL) for i in range(n)]
+        plytka(rid, T, (0, 0), D.RAMKA_SZER[n], D.RAMKA_H, 0, D.RAMKA_GL, os_m, r=4, faza=1.4, otwory=[(u, 0, 56, 56, 2.5, 1.2) for u in cu])
+        for i, (pid, u) in enumerate(zip(mod, cu)):
+            nm = f"{rid}_{i}_{pid}"
+            _plaski(nm + "_dno", T, [(u + a, b) for a, b in _zaokr(55.8, 55.8, 2.2)], 1.21, ciemny)
+            if pid in D.KLAWISZE:
+                (ko, wi), kl = D.KLAWISZE[pid]
+                kw, kh = (55 - .8 * (ko - 1)) / ko, (55 - .8 * (wi - 1)) / wi
+                for j, q in enumerate(kl):
+                    cx, cy = u - 27.5 + kw / 2 + (j % ko) * (kw + .8), 27.5 - kh / 2 - (j // ko) * (kh + .8)
+                    plytka(f"{nm}_k{j}", T, (cx, cy), kw, kh, 1.3, 9.4, os_m, r=1.6, faza=1.0)
+                    dz = 2.6 if q[2] else 0
+                    for p_, pg in enumerate(D.ikona(q[1])):
+                        _plaski(f"{nm}_ik{j}_{p_}", T, [(cx + a, cy + dz + b) for a, b in pg], 9.4, nadruk)
+                    if q[2]:
+                        tx = bpy.data.curves.new(f"{nm}_t{j}", "FONT")
+                        tx.body, tx.size, tx.align_x, tx.align_y, tx.extrude = q[2], 4.4 * MM, "CENTER", "CENTER", .00003
+                        to = bpy.data.objects.new(f"{nm}_t{j}", tx)
+                        bpy.context.collection.objects.link(to)
+                        from mathutils import Matrix
+                        to.matrix_world = T @ Matrix.Translation((cx * MM, (cy - 7.6) * MM, 9.45 * MM))
+                        to.data.materials.append(nadruk)
+            elif pid.startswith("GN"):
+                usb = pid == "GN8"
+                cy = 5.5 if usb else 0
+                ot = [(u, cy, 39.4, 39.4, 19.7, 1.6)] + ([(u, -20.8, 9.4, 3.6, 1.8, 4.0)] if usb else [])
+                plytka(nm, T, (u, 0), 55, 55, 1.3, 9.4, os_m, r=2.2, faza=.9, otwory=ot)
+                for du in (-9.5, 9.5):
+                    _plaski(f"{nm}_o{du}", T, [(u + du + a, cy + b) for a, b in _zaokr(5.2, 5.2, 2.59)], 1.62, ciemny)
+                b = siatka(nm + "_bolec", [(u + 2.4 * math.cos(q) * w, cy + 10.5 + 2.4 * math.sin(q) * w, d) for d, w in ((1.6, 1), (8.0, 1), (9.2, .5))
+                                          for q in (2 * math.pi * a / 20 for a in range(20))],
+                           [tuple(range(40, 60))] + [(j * 20 + a, j * 20 + (a + 1) % 20, j * 20 + 20 + (a + 1) % 20, j * 20 + 20 + a) for j in range(2) for a in range(20)],
+                           Mm["chrom"])
+                b.matrix_world = T
+                if usb:
+                    _plaski(nm + "_usb", T, [(u + a, -20.8 + b_) for a, b_ in _zaokr(9.0, 3.2, 1.55)], 4.1, ciemny)
+                    _plaski(nm + "_usbj", T, [(u + a, -20.8 + b_) for a, b_ in _zaokr(6.6, .9, .4)], 4.2, Mm["chrom"], .8)
+                if pid == "GN8a":                                     # oznaczenie gniazda sterowanego — mały piktogram lampki
+                    for p_, pg in enumerate(D.ikona("lampka")):
+                        _plaski(f"{nm}_ik{p_}", T, [(u + 21.5 + a * .55, -21.5 + b_ * .55) for a, b_ in pg], 9.4, nadruk)
+            elif pid.startswith("LAN"):
+                plytka(nm, T, (u, 0), 55, 55, 1.3, 9.4, os_m, r=2.2, faza=.9, otwory=[(u + du, 0, 15, 13, .8, 3.0) for du in (-11, 11)])
+                for du in (-11, 11):
+                    _plaski(f"{nm}_rj{du}", T, [(u + du + a, b_) for a, b_ in _zaokr(14.6, 12.6, .6)], 3.05, ciemny)
+                    for q in range(8):                                # styki
+                        _plaski(f"{nm}_st{du}_{q}", T, [(u + du - 4.4 + q * 1.2 + a, 2.0 + b_) for a, b_ in ((0, 0), (.5, 0), (.5, 4), (0, 4))], 3.2, Mm["felga_zloto"], .4)
+                _plaski(nm + "_pole", T, [(u + a, 15.5 + b_) for a, b_ in _zaokr(38, 6, 1)], 9.4, mat_b)
+            elif pid == "LN01":
+                plytka(nm, T, (u, 0), 55, 55, 1.3, 9.4, os_m, r=2.2, faza=.9, otwory=[(u, 0, 44, 44, 2, 4.0)])
+                plytka(nm + "_dyf", T, (u, 0), 43.6, 43.6, 4.0, 8.2, M["led_nocny"] if noc else mat_b, r=2, faza=.6)
+            else:                                                     # TS04 — zaślepka z mikroszczelinami, TH08 — kratka czujnika CO2
+                sz = [(u + du, 0, 2.2, 20, 1.1, 5.0) for du in (-12, -6, 0, 6, 12)] if pid.startswith("TH") else [(u + du, -19, 10, 1.4, .7, 6.0) for du in (-6.5, 6.5)]
+                plytka(nm, T, (u, 0), 55, 55, 1.3, 9.4, os_m, r=2.2, faza=.9, otwory=sz)
+                for q, (a0, b0, w, hh, *_r) in enumerate(sz):
+                    _plaski(f"{nm}_sz{q}", T, [(a0 + a, b0 + b_) for a, b_ in _zaokr(w - .2, hh - .2, .5)], 5.05 if pid.startswith("TH") else 6.05, ciemny)
+
+
+def wtyczki_biurko(M, Mm, D, px, py):
+    """Dwie wtyczki w GN7 (listwa w koszu, napęd biurka) i dwa przewody RJ45 — do prowadnicy kabli w (px, py), dalej w górę do kosza."""
+    g = [q for q in D.moduly(D.ramka_punktu("GN7"))][:2]
+    for i, (_, x, y, h) in enumerate(g):
+        walec_os(f"WT_{i}", (x, y - 2, h), (x, y - 30, h), 18.6, M["czarny"], seg=40)
+        walec_os(f"WT_{i}b", (x, y - 30, h), (x, y - 38, h), 13, M["czarny"], seg=32)
+        kabel_gladki(f"WT_{i}k", [(x, y - 34, h - 12), (x - 4, y - 44, h - 60), (x - 30 - 20 * i, y - 62, h - 105 - 22 * i), (px + 22, py + 12, h - 70), (px + 4, py + 6, h + 60),
+                                  (px, py, h + 200)], 3.6, M["czarny"])
+    _, x, y, h = D.moduly(D.ramka_punktu("LAN01"))[0]
+    for i, du in enumerate((-11, 11)):
+        RS.box(f"RJ_{i}", (x + du - 5.8, y - 26, h - 4.5, x + du + 5.8, y - 4, h + 4), Mm["guma"], bevel=1)
+        kabel_gladki(f"RJ_{i}k", [(x + du, y - 24, h), (x + du + 2, y - 48, h - 14), (x + du + 22, y - 66, h - 60 - 10 * i), (px - 14, py + 8, h - 40), (px - 8, py + 4, h + 70),
+                                  (px - 6, py, h + 200)], 2.7, Mm["ams_szary"])
+
+
+def klamka(M, Mm, x, y, z, w=1):
+    """Klamka drzwi na okrągłej rozecie (czarny mat): rozeta Ø 52, szyjka, dźwignia 125 w kierunku w·x; y — lico skrzydła od strony pokoju (+y)."""
+    walec_os("KLA_rozeta", (x, y, z), (x, y + 8, z), 26, M["czarny_sat"], seg=48)
+    walec_os("KLA_szyjka", (x, y + 8, z), (x, y + 46, z), 9, M["czarny_sat"], seg=32)
+    b = (min(x - 10 * w, x + 125 * w), y + 40, z - 9, max(x - 10 * w, x + 125 * w), y + 54, z + 9)
+    kostka("KLA_dzwignia", b, M["czarny_sat"], bevel=3.5, seg=4)
+    walec_os("KLA_rozeta2", (x, y, z - 90), (x, y + 8, z - 90), 26, M["czarny_sat"], seg=48)          # rozeta klucza / WC

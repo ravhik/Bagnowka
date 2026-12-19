@@ -245,24 +245,23 @@ def powloka(M_):
     RS.box("Sciana_S_nad", (a0, -7900, zd, a1, D.YS, Hh), T, bevel=0)
     RS.box("Drzwi", (a0 + 40, -7410, 0, a1 - 40, -7370, zd - 20), M_["biel"], bevel=2)
     for nm, bb in (("Oscieznica_L", (a0, -7609, 0, a0 + 42, D.YS, zd)), ("Oscieznica_P", (a1 - 42, -7609, 0, a1, D.YS, zd)),
-                   ("Oscieznica_G", (a0, -7609, zd - 22, a1, D.YS, zd))):
+                   ("Oscieznica_G", (a0 + 42, -7609, zd - 22, a1 - 42, D.YS, zd))):
         RS.box(nm, bb, M_["biel"], bevel=1)
     RS.box("Opaska", (a0 - 60, D.YS, 0, a1 + 60, D.YS + 12, zd + 60), M_["biel"], bevel=1).hide_render = True
     RS.box("Korytarz_tlo", (13300, -8300, 0, 18200, -7900, Hh), T, bevel=0)
-    RS.box("Klamka", (a1 - 120, -7368, 1020, a1 - 100, -7340, 1040), M_["czarny"], bevel=1)
-    RS.box("Klamka2", (a1 - 240, -7350, 1020, a1 - 100, -7340, 1040), M_["czarny"], bevel=1)
+    RMod.klamka(M_, None, a1 - 100, -7370, 1030, w=-1)
     # okna RU (Woodec Turner Oak): rama 80 + skrzydło, szyba
     fr = M_["woodec"]
     for k, (ax0, ax1) in enumerate(((x0, x0 + 110), (x1 - 110, x1))):
         RS.box(f"O4_rama{k}", (ax0, -3700, 0, ax1, -3600, zt), fr)
-    RS.box("O4_rama_g", (x0, -3700, zt - 110, x1, -3600, zt), fr)
-    RS.box("O4_rama_d", (x0, -3700, 0, x1, -3600, 90), fr)
+    RS.box("O4_rama_g", (x0 + 110, -3700, zt - 110, x1 - 110, -3600, zt), fr)
+    RS.box("O4_rama_d", (x0 + 110, -3700, 0, x1 - 110, -3600, 90), fr)
     RS.box("O4_szyba", (x0 + 110, -3654, 90, x1 - 110, -3648, zt - 110), M_["szyba"], bevel=0)
     RS.box("O4_klamka", (x1 - 150, -3605, 1180, x1 - 130, -3570, 1330), M_["czarny"], bevel=1)
     for k, (ay0, ay1) in enumerate(((y0, y0 + 110), (y1 - 110, y1))):
         RS.box(f"O3_rama{k}", (17690, ay0, 0, 17790, ay1, zt), fr)
-    RS.box("O3_rama_g", (17690, y0, zt - 110, 17790, y1, zt), fr)
-    RS.box("O3_rama_d", (17690, y0, 0, 17790, y1, 90), fr)
+    RS.box("O3_rama_g", (17690, y0 + 110, zt - 110, 17790, y1 - 110, zt), fr)
+    RS.box("O3_rama_d", (17690, y0 + 110, 0, 17790, y1 - 110, 90), fr)
     RS.box("O3_szyba", (17736, y0 + 110, 90, 17742, y1 - 110, zt - 110), M_["szyba"], bevel=0)
     RS.box("O3_klamka", (17650, y1 - 150, 1180, 17690, y1 - 130, 1330), M_["czarny"], bevel=1)
 
@@ -338,7 +337,8 @@ def kanapa(M_, tryb):
             o.rotation_euler = (math.radians(-10), 0, 0)
     if tryb != "goscie":
         for k, (xx, m) in enumerate(((x0 + 380, "poduszka_gab"), (x1 - 380, "poduszka_len"), (x1 - 640, "poduszka_gab"))):
-            o = RS.miekki(f"SOF_poduszka{k}", (xx - 220, y0 + 420, 475, xx + 220, y0 + 540, 890), M_[m], r=70, seg=6, subsurf=1, disp=.006, disp_skala=.1)
+            dy = 120 if k == 2 else 0                              # trzecia poduszka przed drugą — bryły nie przenikają się
+            o = RS.miekki(f"SOF_poduszka{k}", (xx - 220, y0 + 420 + dy, 475, xx + 220, y0 + 540 + dy, 890 - dy * .4), M_[m], r=70, seg=6, subsurf=1, disp=.006, disp_skala=.1)
             o.rotation_euler = (math.radians(-16), 0, math.radians(6 * (1 if k % 2 else -1)))
     else:                                                        # rozłożona DL: część wysuwana + materac + pościel
         RS.miekki("SOF_wysuw", (x0 + 30, y1 - 10, 25, x1 - 30, D.SY1R, 400), M_["boucle"], r=30, seg=4)
@@ -353,9 +353,9 @@ def kanapa(M_, tryb):
 def lampka(M_, b):
     x0, y0, z0, x1, y1, z1 = b
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    RS.walec("LMN_podstawa", (cx, cy), 70, z0, z0 + 180, M_["ceramika"], seg=40)
+    RS.walec("LMN_podstawa", (cx, cy), 56, z0, z0 + 180, M_["ceramika"], seg=40)
     RS.walec("LMN_trzon", (cx, cy), 8, z0 + 180, z0 + 260, M_["mosiadz"], seg=12)
-    o = RS.walec("LMN_klosz", (cx, cy), 125, z0 + 250, z1, M_["len"], seg=48)
+    o = RS.walec("LMN_klosz", (cx, cy), 100, z0 + 250, z1, M_["len"], seg=48)
     sol = o.modifiers.new("Gr", "SOLIDIFY")
     sol.thickness = .002
     import bmesh                                                  # otwarty klosz: usuń dno i górę (normalne pionowe)
@@ -394,7 +394,7 @@ def fikus_duzy(M_, cx, cy, wys, seed=21):
     kor.location = Vector((cx * MM, cy * MM, 0))
 
 
-WLACZONE = {"dzien": (), "wieczor": ("W1", "W2", "LMP"), "noc": ("SMN",), "tv": ("W2", "SMN")}
+WLACZONE = {"dzien": (), "wieczor": ("G5", "G6", "LMP"), "noc": ("SMN",), "tv": ("G6", "SMN")}
 
 
 def lowboard(M_, wysun=0):
@@ -464,9 +464,9 @@ def scena(pora, tryb, opcje=()):
             continue
         if t == "led":
             on = any(k.startswith(p) for p in wl)
-            m = (M_["led4k"] if k.startswith("W1") else M_["led_nocny"] if k.startswith("SMN") else M_["led"]) if on else M_["led_off"]
+            m = (M_["led4k"] if k.startswith("G5") else M_["led_nocny"] if k.startswith("SMN") else M_["led"]) if on else M_["led_off"]
             RS.box(k, b, m, bevel=0)
-            if k.startswith("W1"):                                # obudowa alu profilu LED
+            if k.startswith("G5"):                                # obudowa alu profilu LED
                 RS.box(k + "_prof", (b[0] - 3, b[1], b[5], b[3] + 3, b[4], b[5] + 4), M_["alu"], bevel=0)
         elif t == "blat":
             RS.box(k, b, M_["dab_blat_y" if k.startswith("KOM") else "dab_blat"], bevel=3)
@@ -540,32 +540,11 @@ def scena(pora, tryb, opcje=()):
     RMod.kwiatek(M_, Mm, D.KWI[0], D.KWI[1], D.BH, D.KWI[3])
     if pora in ("noc", "tv"):
         zaluzje(M_)
-    # osprzęt Simon 55 na licach (wg gab_dane.PUNKTY): ramka + klawisz / gniazdo
-    for p in D.PUNKTY:
-        pid, x, y, h, rodz = p[0], p[3], p[4], p[5], p[2]
-        if h >= 2700 or pid.startswith(("KT", "W", "LN01b", "HD04", "GN51", "LAN08", "GN3D", "N")):
-            continue
-        if pid in ("GN7", "LAN01"):                               # na ścianie za biurkiem, przy prowadnicy kabli
-            yo = D.YN
-            hz = 150 if pid == "GN7" else 40                      # GN7 — ramka pionowa 4-krotna
-            RS.box(pid, (x - 40, yo - 9, h - hz, x + 40, yo, h + hz), M_["osprzet"], bevel=1)
-            for j in range(4 if pid == "GN7" else 2):
-                zc = h - hz + 37 + j * 75 if pid == "GN7" else h
-                xc = x if pid == "GN7" else x - 16 + 32 * j
-                if pid == "GN7":
-                    RS.walec(f"{pid}_g{j}", (xc, zc), 22, yo - 12, yo - 8, M_["osprzet"], os_="y", seg=24)
-                else:
-                    RS.box(f"{pid}_rj{j}", (xc - 7, yo - 10, h - 6, xc + 7, yo - 9, h + 6), M_["czarny"], bevel=0)
-            continue
-        hw, hh = (40, 76) if pid == "GN8" else (40, 40)
-        if abs(y - D.YS) < 5:
-            RS.box(pid, (x - hw, y, h - hh, x + hw, y + 9, h + hh), M_["osprzet"], bevel=1)
-        elif abs(x - D.XE) < 5:
-            RS.box(pid, (x - 9, y - hw, h - hh, x, y + hw, h + hh), M_["osprzet"] if pid != "LN01" else M_["led_nocny"], bevel=1)
-        elif abs(x - D.XW) < 5:
-            RS.box(pid, (x, y - hw, h - hh, x + 9, y + hw, h + hh), M_["osprzet"], bevel=1)
-    RS.box("LN01", (15100, D.YS, 215, 15160, D.YS + 6, 285), M_["led_nocny"] if pora == "noc" else M_["osprzet"], bevel=1)
-    RS.walec("DET08", D.DET, 50, D.H - 45, D.H, M_["biel"], seg=32)
+    # osprzęt Simon 55 Line z gab_dane.RAMKI (rev. 4): ramki poziome, klawisze z piktogramami, gniazda, RJ45, czujniki, oprawa nocna
+    RMod.osprzet(M_, Mm, D, noc=pora == "noc")
+    sp = E["BRK-sp"]["b"]
+    RMod.wtyczki_biurko(M_, Mm, D, (sp[0] + sp[3]) / 2, (sp[1] + sp[4]) / 2)
+    RS.walec("DET09", D.DET, 50, D.H - 45, D.H, M_["biel"], seg=32)
     RS.walec("CZ11", D.CZ, 35, D.H - 30, D.H, M_["biel"], seg=32)
     RS.box("N104", (D.NAWIEW[0] - 110, D.NAWIEW[1] - 110, D.H - 6, D.NAWIEW[0] + 110, D.NAWIEW[1] + 110, D.H), M_["biel"], bevel=2)
     RS.swiat("dzien" if pora == "dzien" else "wieczor" if pora == "wieczor" else "noc")
@@ -631,7 +610,7 @@ def swiatla(pora, tryb, opcje=()):
         if pora == "tv":
             area("TV_s", (D.XW + 160, D.TVY, D.TVZ), (D.XW + 3000, D.TVY, D.TVZ - 200), D.TVW - 20, D.TVH - 20, 22, (0.85, 0.62, 0.45))
     if pora == "noc":
-        area("LN01_s", (15130, D.YS + 20, 250), (15130, D.YS + 900, 0), 60, 40, 1.4)
+        area("LN01_s", (D.poz("LN01")[0], D.YS + 20, D.poz("LN01")[2]), (D.poz("LN01")[0], D.YS + 900, 0), 44, 44, 1.4)
         for nm, (ya, yb) in (("K", (D.LY0, D.LY1)), ("W", (D.WY0, D.WY1))):
             area(f"SMN_{nm}", (XF - D.CR + 13, (ya + yb) / 2, 88), (XF - D.CR + 13, (ya + yb) / 2, 0), 15, yb - ya - 80, 2.2)
         punkt("LMN_s", (lmn[0], lmn[1], zl), 1.2, r=.04)
@@ -642,13 +621,16 @@ BALANS = {"dzien": (5450, 12), "wieczor": (3600, -35), "noc": (3300, -40), "tv":
 KADRY = {  # nazwa: (oko, cel, ogniskowa, pora, tryb, korekta EV, opcje)
     "04a_Gabinet_Biurko_Dzien": ((14650, -6950, 1500), (16700, -4100, 1150), 19, "dzien", "dzien", 0.0, ()),
     "04b_Gabinet_Sciana_TV_Witryna_Wieczor": ((17050, -6200, 1450), (14100, -5250, 1150), 19, "wieczor", "dzien", 0.0, ()),
-    "04c_Gabinet_Kanapa_Tlo_Rozmow": ((16675, -4300, 1280), (16450, -7354, 980), 21, "dzien", "dzien", .45, ()),
+    "04c_Gabinet_Kanapa_Tlo_Rozmow": ((16675, -4300, 1280), (16450, -7354, 980), 21, "dzien", "dzien", .85, ()),
     "04d_Gabinet_Goscie_Noc": ((14700, -4300, 1600), (16800, -6600, 400), 19, "noc", "goscie", 0.0, ()),
     "04e_Gabinet_Stanowisko_Wieczor": ((15700, -5700, 1450), (16750, -3900, 1050), 22, "wieczor", "dzien", 0.0, ()),
     "04f_Wariant_S_Sypialnia_Wieczor": ((14550, -5000, 1550), (17300, -6200, 650), 19, "tv", "sypialnia", 0.0, ()),
     "04g_Witryna_LEGO_Detal": ((15350, -4540, 1400), (14140, -4224, 1250), 30, "wieczor", "dzien", 0.0, ()),
     "04h_Wneka_Drukarki_Dzien": ((15250, -6600, 1050), (14150, -6000, 380), 24, "dzien", "dzien", .9, ("ams", "druk")),
-    "04i_Biurko_Gniazda_Dzien": ((16700, -5300, 800), (17250, -3784, 320), 18, "dzien", "dzien", .35, ("bez_fotela",)),
+    "04i_Biurko_Gniazda_Dzien": ((17250, -4600, 540), (17335, -3784, 360), 23, "dzien", "dzien", 1.9, ("bez_fotela",)),
+    "04j_Gabinet_Wejscie_Osprzet_Dzien": ((15560, -5250, 1350), (15080, -7354, 1010), 26, "dzien", "dzien", 1.15, ("bez_fotela",)),
+    "04k_Klawisze_Wejscie_Detal": ((15235, -6900, 1130), (15130, -7354, 1050), 46, "dzien", "dzien", 1.6, ("bez_fotela",)),
+    "04l_Gabinet_Kanapa_KL4_USB_Dzien": ((16350, -6250, 1150), (17625, -5740, 640), 27, "dzien", "dzien", .9, ("bez_fotela",)),
 }
 
 
