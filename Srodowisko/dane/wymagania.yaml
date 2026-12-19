@@ -61,3 +61,14 @@ gniazda:                   # minimalna liczba gniazd (zestawów): N SEP-E-002 �
   "1.09": {min: 4, zrodlo: "N SEP-E-002: pokój 12–20 m² ≥ 4 (salon 19,84 m²); > 20 m² ≥ 5"}
   "1.11": {min: 5, zrodlo: "N SEP-E-002: kuchnia ≥ 5 ogólnych + urządzenia"}
 wysokosci: {"EL-KL": [900, 1200], "EL-GN2-blat": [1000, 1150], "EL-PANEL-10": [1300, 1600]}
+
+poddasze_pd10:
+  zrodlo: "Założenia projektowe PD10, oswietlenie/SKILL.md, teletechnika/SKILL.md, E4B"
+  oprawa_nawiew: 400
+  oprawa_czujka: 500
+  oprawa_fotel: 600
+  dym_wentylacja: 1000
+  promien_anemostatu: 83
+  promien_osoby: 300
+  tolerancja_lica: 2
+  droznosc_O8: "Środek O8 w IFC wolny od ścian PZ6, próba na wysokości +1400."

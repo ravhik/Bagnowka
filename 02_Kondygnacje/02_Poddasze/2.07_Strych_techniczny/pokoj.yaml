@@ -1,5 +1,170 @@
 pomieszczenie: '2.07'
-nazwa: Strych techniczny (Zehnder Q600, RP1)
+nazwa: Strych techniczny
 kondygnacja: Poddasze
-status: BAZA_PD09 (oczekuje na przegląd po parterze)
-zrodlo_archiwum: Bagnowka_Archiwum/v1_przed_restrukturyzacja/Poddasze PD09
+rewizja: PD10
+status: Do akceptacji • koordynacja, bez zgody na realizację
+meble:
+  VAC: [odkurzacz, 5380, -11230, 260, 270, 1210, S, Stacja piętra • GN47, 1500]
+  G03: [otwarte, 4200, -13000, 4650, 450, 735, N, 6 pól • 18 poziomów • regulacja 32, null]
+wentylacja:
+  W-2.07: [5700, -11110]
+punkty:
+  PG2b:
+    xyz: [6670, -11420, 1735]
+    grupa: L
+    obwod: RP1-Q03
+    ster: IO2.DO06
+    kabel: [C185, 'YDYp 3×1,5', '6']
+    funkcja: Oprawa magazynku pod skosem (1/3), home-run
+    oprawa: [600, 7.5, 4000 K, ≥ 80, IP20]
+  PG2a:
+    xyz: [5250, -11420, 1735]
+    grupa: L
+    obwod: RP1-Q03
+    ster: IO2.DO06
+    kabel: [C359, 'YDYp 3×1,5', '3']
+    funkcja: Oprawa magazynku (2/3)
+    bylo_PD09: [5210, -11420, 1735]
+    cel: Korytarz obsługi VAC, odsunięcie od CZ6 i wywiewu. Niski profil na skosie.
+    oprawa: [600, 7.5, 4000 K, ≥ 80, IP20]
+  PG2c:
+    xyz: [8020, -11420, 1735]
+    grupa: L
+    obwod: RP1-Q03
+    ster: IO2.DO06
+    kabel: [C360, 'YDYp 3×1,5', '3']
+    funkcja: Oprawa magazynku (3/3)
+    bylo_PD09: [8080, -11650, 1603]
+    cel: Przed RP1, od strony obsługi. Bez cienia od głowy na dole obudowy.
+    oprawa: [600, 7.5, 4000 K, ≥ 80, IP20]
+  KL14:
+    xyz: [5240, -10797, 1050]
+    grupa: K
+    obwod: — (SELV 24 V z PS24)
+    ster: k1→IO2.DI01
+    kabel: [C141, U/UTP Cat.6, '6']
+    funkcja: 'Przycisk 1-klaw.: PG2'
+    bylo_PD09: [5240, -10947, 1050]
+    cel: Po stronie klamki od holu. Strefa niska, światło przed wejściem na strych.
+  CZ6:
+    xyz: [4650, -11580, 1643]
+    grupa: K
+    obwod: — (SELV 24 V z PS24)
+    ster: IO2.DI08
+    kabel: [C186, U/UTP Cat.6, '7']
+    funkcja: Czujnik obecności PIR/HF 24 V DC, wyjście NO → PG2
+  GN47:
+    xyz: [5780, -10947, 1200]
+    grupa: G
+    obwod: RP1-Q04
+    ster: —
+    kabel: [C192, 'YDYp 3×2,5', '5']
+    funkcja: Ładowanie VAC i rezerwa obok bazy. Wspólna trasa C192.
+  GN49:
+    xyz: [6870, -10947, 850]
+    grupa: G
+    obwod: RP1-Q04
+    ster: —
+    kabel: [C197, 'YDYp 3×2,5', '5']
+    funkcja: Gniazdo serwisowe przy RP1 / AHU
+  GN65:
+    xyz: [6100, -10947, 850]
+    grupa: G
+    obwod: RP1-Q04
+    ster: —
+    kabel: [C402, 'YDYp 3×2,5', '5']
+    funkcja: Gniazdo serwisowe magazynku (zachód)
+    bylo_PD09: [4550, -13035, 782]
+    cel: Przeniesione zza regału na dostępne lico między VAC a RP1.
+  GN46:
+    xyz: [4050, -10947, 1120]
+    grupa: G
+    obwod: RP1-Q10
+    ster: —
+    kabel: [C191, 'YDYp 3×2,5', '9']
+    funkcja: Rekuperator AHU, gniazdo 2P+Z (B1)
+  W18:
+    xyz: [8850, -10947, 1160]
+    grupa: G
+    obwod: RP1-Q03
+    ster: RP1/IO2.DO07; KL23.k3
+    kabel: [C193, 'YDYp 3×1,5', '5']
+    funkcja: PDLC • serwis na ścianie północnej
+  PS24-RP1:
+    xyz: [7500, -11010, 1050]
+    grupa: T
+    obwod: RP1-Q11
+    ster: —
+    kabel: [PD6-PS, —, —]
+    funkcja: Zasilacz 24 V DC 10 A + DC-UPS + akumulator 7 Ah
+  ZRZUT-RP1:
+    xyz: [7750, -11010, 1100]
+    grupa: T
+    obwod: —
+    ster: RG/IO2.DO01 → K-B2 RP1 • także PMS 22 kW st. 7 (praca sieciowa) [rev2]
+    kabel: [C190, 'YTKSY 2×2×0,8', '20']
+    funkcja: 'Linia ZRZUT 24 V (fail-safe) RG → RP1: cewka K-B2 + wejście IO2.DI13'
+  LS03:
+    xyz: [9180, -11790, 830]
+    grupa: T
+    obwod: RP1-Q12
+    ster: Modbus → GW-RP1 (C431)
+    kabel: [C299, 'YDYp 3×1,5', '5']
+    funkcja: Listwa strefowa 230/24 V (8 stref, siłowniki NO 24 V) przy rozdzielaczu CO03
+  CO03:
+    xyz: [9180, -12090, 610]
+    grupa: T
+    obwod: —
+    ster: siłowniki ← LS03
+    kabel: [PD6-CO, —, —]
+    funkcja: Rozdzielacz CO podłogówki, siłowniki NO 24 V na każdej pętli strefy
+  C431:
+    xyz: [9180, -12230, 560]
+    grupa: T
+    obwod: —
+    ster: GW-RP1
+    kabel: [C431, U/UTP Cat.6, '5']
+    funkcja: Magistrala RS-485 LS03 ↔ GW-RP1
+  HV02:
+    xyz: [3770, -11170, 925]
+    grupa: T
+    obwod: —
+    ster: GW-RP1 (RS-485); STOP ← SATEL OUT5 (C433)
+    kabel: [C301 C433, U/UTP Cat.6, '8']
+    funkcja: 'Rekuperator AHU: Modbus RTU + wejście STOP (pożar/kominek)'
+  DET08:
+    xyz: [7300, -11800, 1516]
+    grupa: T
+    obwod: — (SATEL)
+    ster: Z48
+    kabel: [C439, 'YTDY 6×0,5', '14']
+    funkcja: 'Czujka ciepła klasy A2 4-przewodowa — magazynek / serwis 2.07; uzasadnienie: urządzenia AHU, RP1, transformator PDLC i wzmacniacz
+      audio w pomieszczeniu bez stałego pobytu (czujka ciepła — mniej fałszywych alarmów od kurzu) [rev2] • identyfikować przez PD/DET08'
+    bylo_PD09: [7000, -11800, 1516]
+    cel: Na skosie poza oświetleniem i wyciągiem, miejsce do potwierdzenia po wyborze czujki.
+  UP-RP1:
+    xyz: [8300, -11010, 1050]
+    grupa: T
+    obwod: —
+    ster: SW-DIN-RP1 → SW-A / SW-B (RSTP); VLAN 10/30
+    kabel: [C189 C437, U/UTP Cat.6, '18']
+    funkcja: Uplinki switcha DIN RP1
+  GN87:
+    xyz: [5640, -10947, 1050]
+    grupa: G
+    obwod: RP1-Q04
+    ster: stałe
+    kabel: [C192, 'YDYp 3×2,5', pomiar]
+    funkcja: Ładowanie VAC i rezerwa obok bazy. Wspólna trasa C192.
+projekt:
+  temat: Dostęp serwisowy pod niską połacią
+  wykonczenie: G03 otwarty regał z sześcioma polami, pudełka do przodu. Posadzka P4 do potwierdzenia. Q600 filtrami na wschód. Panele RP1 zdejmowane
+    od środka, bez naruszania SP08.
+  scenariusz: Z holu włączyć lampy przed wejściem. Do wniesienia Q600 wymagana próba szablonem. Nie składować pudła przed RP1 ani przy CO03. Brak
+    pełnej wysokości stojącej przy tablicy jest blokadą wykonania.
+  sterowanie: KL14 i CZ6 do PG2. Ręczne włączenie ma priorytet na czas serwisu. GN46 dedykowane, nie wyłączać sceną piętra. DET08 do SATEL, HV02
+    ze sprzętowym STOP wg uzgodnień.
+  koordynacja: Wywiew przy wejściu na polu technicznym. Filtry od wschodu. Syfon i spadek kondensatu wymagają uzgodnienia. Dodać nadzór wycieku
+    pod centralą po rezerwacji wejścia. Bez chłodzenia posadzki.
+  widok: Południe • niski regał G03
+  elementy: [G03]

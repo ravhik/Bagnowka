@@ -1,15 +1,17 @@
 import bpy as b, sys, json, math
 from mathutils import Vector
 from pathlib import Path
-R=Path(__file__).resolve().parents[3]; O=R/'Poddasze PD09'; V=O/'Wizualizacje'
+R=Path(__file__).resolve().parents[3]; O=R/('Srodowisko/_build/pd10' if 'pd10' in sys.argv else 'Poddasze PD09'); V=O/'Wizualizacje'
 import os
 
 args=sys.argv[sys.argv.index('--')+1:]; final='final' in args
-Y=json.loads((O/'Model_PD09.json').read_text('utf8'))
+Y=json.loads((O/('Model_PD10.json' if 'pd10' in args else 'Model_PD09.json')).read_text('utf8'))
 b.ops.wm.read_factory_settings(use_empty=True)
 s=b.context.scene;s.render.engine='CYCLES';s.cycles.samples=28 if final else 6;s.cycles.use_denoising=True
 s.cycles.max_bounces=6;s.cycles.transparent_max_bounces=10;s.cycles.sample_clamp_indirect=7
 s.render.resolution_x=1200 if final else 560;s.render.resolution_y=840 if final else 392;s.render.resolution_percentage=100
+if 'pd10' in args and final:
+ s.render.resolution_x=1600;s.render.resolution_y=1120;s.cycles.samples=24
 s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGB'
 try:
  pref=b.context.preferences.addons['cycles'].preferences;pref.compute_device_type='CUDA';pref.get_devices()

@@ -1,4 +1,19 @@
-# 2.02 — Pokój dziecka 1 (zachód)
+# 2.02 · Pokój córki • rysunek
 
-- **Status:** `BAZA_PD09` (do weryfikacji i scalenia z parterem po zamknięciu parteru)
-- **Baza odniesienia:** archiwum `Poddasze PD09` (zsyp `WK-01` zsynchronizowany na `11920, -6760`).
+PD10 · 19.12.2026 · do oceny inwestora. Brak zgody na realizację.
+
+| Bramka | Zakres | Status |
+|---|---|---|
+| 1 · Funkcja | [Rzut i rozwinięcia](01_funkcja/F-2.02.pdf) oraz [DWG](01_funkcja/F-2.02.dwg) | Do akceptacji |
+| 2 · Wnętrze | [Wizualizacje](02_wnetrze/) i [karta pokoju](../Poddasze_PD10.pdf#page=3) | Propozycja zależna od bramki 1 |
+| 3 · Instalacje | [IE](03_instalacje/IE-2.02.pdf), [IS](03_instalacje/IS-2.02.pdf), pary DWG i [wyciąg](03_instalacje/wyciag_instalacji.md) | Koordynacja przed zamrożeniem wnętrza |
+
+## Przed akceptacją
+
+Potwierdzić stronę piszącą, zasięg skrzydła O8 i wysokość fotela. Wybrać oprawę do rysowania po próbie na A3.
+
+## Rejestr PD10
+
+Rysunek przy oknie, sen po przeciwnej stronie. Nawiew obok wejścia odsunięty od szafy. Rozdzielić strugę ku O8 i w środek pokoju, poza poduszką i fotelem. GN36 oraz dwa porty LAN04 na dostępnym pasie nad blatem. Zasilacz szafy za rewizją górnego pola.
+
+[Szczegóły i odpowiedzialność](../Koordynacja_PD10.md) · [Punkty, zmiany osi i kontrole](../Zestawienia_PD10.xlsx).

@@ -1,4 +1,8 @@
-from inst_pd import *
+import os
+if os.environ.get('BAG_PD10')=='1':
+ from punkty_pd10 import *
+else:
+ from inst_pd import *
 from bagnowka.ifc_budynek import IfcBudynek
 from bagnowka.ifc import guid
 import sys
@@ -10,7 +14,7 @@ def build():
   if (e.Tag or '').startswith('SUF-'):e.Name=e.Tag+' Okładzina bezpośrednia jętek • H2500 do sprawdzenia'
  f.element('IfcPlate','USERDEFINED','PD-RP-F','Zdejmowane panele RP1 • 2.07',f.rep(rp),pom='2.07',dane=dict(Zrodlo='PD09 • P-93'))
  for k,v in localpanels.items():
-  f.element('IfcCovering','CEILING','SUF-PD09-'+k,'Płaskie pole instalacyjne',f.rep([v]),pom=room(int(k[0])),dane=dict(Zrodlo='PD09'))
+  f.element('IfcCovering','CEILING','SUF-'+Y['rewizja']+'-'+k,'Płaskie pole instalacyjne',f.rep([v]),pom=room(int(k[0])),dane=dict(Zrodlo=Y["rewizja"]))
  from collections import defaultdict
  systems=defaultdict(list)
  for k,cc in parts.items():
@@ -21,7 +25,7 @@ def build():
   if cl=='IfcSanitaryTerminal':systems['KS'].append(a)
  for k,o in V.items():
   i=int(o['pom'][3]);x,y=o['xy'];z=3230+H(x,y,i)
-  a=f.element('IfcAirTerminal','DIFFUSER',k,o['rodzaj'],f.rep(przesun(term[k],(0,0,3230))),pom=room(i),dane=dict(Strumien_m3h=o['q'],Zrodlo='IS + PD09'))
+  a=f.element('IfcAirTerminal','DIFFUSER',k,o['rodzaj'],f.rep(przesun(term[k],(0,0,3230))),pom=room(i),dane=dict(Strumien_m3h=o['q'],Zrodlo='IS + '+Y['rewizja']))
   systems['WM'].append(a)
  for k,a in pts.items():
   if k=='CO03':
@@ -35,20 +39,20 @@ def build():
   if k.startswith(('W1','HD')):cl='IfcJunctionBox'
   if k.startswith(('PIR','DET','OKD','ZA')):cl='IfcSensor'
   cc=sym.get(k,[walec(x,y,z-8,z+8,8,'SZARY')])
-  meta=dict(Zrodlo='rev2 + E4B/E5 + PD09',Adres=addr,Obwod=c,Kabel=kab,Model='symbol koordynacyjny')
+  meta=dict(Zrodlo='rev2 + E4B/E5 + '+Y['rewizja'],Adres=addr,Obwod=c,Kabel=kab,Model='symbol koordynacyjny')
   if cl=='IfcOutlet':meta['Rozdzielnica']=c.split('-Q')[0]
   if cl=='IfcLightFixture':meta['Sterowanie']=addr
   e=f.element(cl,'USERDEFINED',k,opis,f.rep(przesun(cc,(0,0,3230))),pom=room(i),dane=meta)
   systems[g].append(e)
  for g,v in systems.items():
-  s=f.run('system.add_system',f.f,ifc_class='IfcDistributionSystem');s.Name='PD09 / '+g;s.GlobalId=guid('sys',s.Name)
+  s=f.run('system.add_system',f.f,ifc_class='IfcDistributionSystem');s.Name=Y['rewizja']+' / '+g;s.GlobalId=guid('sys',s.Name)
   f.run('system.assign_system',f.f,products=v,system=s)
- f.zapisz(O/'IFC/Bagnowka_PD09.ifc')
+ f.zapisz(O/('IFC/Bagnowka_'+Y['rewizja']+'.ifc'))
 def check():
  import ifcopenshell.validate as va
 
  from collections import Counter
- f=I.open(str(O/'IFC/Bagnowka_PD09.ifc'))
+ f=I.open(str(O/('IFC/Bagnowka_'+Y['rewizja']+'.ifc')))
  tags=[e.Tag for e in f.by_type('IfcElement')]
  print(len(tags),Counter(tags).most_common(8),flush=True)
  a=va.json_logger();va.validate(f,a,express_rules=True)

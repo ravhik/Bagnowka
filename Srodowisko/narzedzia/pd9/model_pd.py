@@ -1,6 +1,7 @@
 import os
 variantB=True
-os.environ['BAG_PILOT']='Poddasze PD09'
+pd10=os.environ.get('BAG_PD10')=='1'
+os.environ['BAG_PILOT']='Srodowisko/_build/pd10' if pd10 else 'Poddasze PD09'
 from bagnowka import sciezki as S
 from bagnowka.model import Model
 from bagnowka.budynek import Budynek,wiel
@@ -13,7 +14,7 @@ S.katalogi()
 O=S.PILOT
 R=S.PROJEKT/'Projekt wykonawczy rev2/Zestawienia'
 E=S.PROJEKT/'Projekt wnetrz/CSV'
-IS=S.PROJEKT/'Projekt sanitarny'
+IS=S.PROJEKT/('00_Wejscie/Projekt sanitarny' if pd10 else 'Projekt sanitarny')
 def rows(p):
  with open(p,encoding='utf-8-sig',newline='') as f:return list(csv.reader(f,delimiter=';'))
 def table(n,h,data):
@@ -21,9 +22,14 @@ def table(n,h,data):
   w=csv.writer(f,delimiter=';');w.writerow(h.split('|') if type(h)==str else h);w.writerows(data)
 def js(n,x): (O/(n+'.json')).write_text(json.dumps(x,ensure_ascii=False,indent=1,default=str),'utf8')
 Y=yaml.safe_load((S.DANE/'poddasze_PD09.yaml').read_text('utf8'))
+if pd10:
+ from dane_pd10 import scal
+ Y,pokoje=scal(Y)
 m=Model(wariant='F')
-m.pr['projekt'].update(rewizja='PD09',data=Y['data'],faza='Poddasze • koordynacja')
+m.pr['projekt'].update(rewizja=Y['rewizja'],data=Y['data'],faza='Poddasze • koordynacja')
 B=Budynek(m)
+if pd10:
+ assert B.d==yaml.safe_load((S.PROJEKT/'01_Baza_Domu/budynek.yaml').read_text('utf8')), 'Niezgodność modelu i bazy'
 B.da['slupki']['Sd-2'][2]=Y['slup']
 for win in Y["pomin_okna"]:del B.d["okna_dachowe"][win]
 rooms={int(k[-1]):p for k,p in B.pomieszczenia.items() if k.startswith('2.')}
@@ -31,7 +37,7 @@ hole=box(*B.d['strop_otwor'])
 rooms[1]=rooms[1].difference(hole)
 M=Y['meble'];eq=B.d['instalacje']['urzadzenia']
 ins=json.loads((IS/'_generator/inst.json').read_text('utf8'))
-V={('N-' if a['rodzaj']=='nawiew' else 'W-')+a['pom']:a for a in ins['vent'] if a['pom'].startswith('2')}
+V={('N-' if a['rodzaj']=='nawiew' else 'W-')+a['pom']:a.copy() for a in ins['vent'] if a['pom'].startswith('2')}
 V['W-2.03']['xy']=[10560,-7120]
 V['W-2.03S']['xy']=[8700,-8145]
 for k,xy in Y['wentylacja'].items():V[k]['xy']=xy

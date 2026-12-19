@@ -919,7 +919,9 @@ def zapasy(szer=540, gl=300, wys=260, rodzaj="sloiki", ziarno=1, **_):
             h = {"sloiki": rnd.choice((120, 150, 175)), "puszki": 112, "butelki": rnd.choice((250, 270, 290))}[rodzaj]
             h = min(h, wys)
             m = rnd.choice(mt)
-            for y in range(int(gl // (2 * b + 12))):
+            # W wąskiej niszy P-DRZ1 mieści się jeden rząd, bez kolejnej
+            # szczeliny między rzędami. Pusta lista dawała wadliwą mapę IFC.
+            for y in range(max(int(gl >= 2 * r + 8), int(gl // (2 * b + 12)))):
                 yy = -gl + r + 8 + y * (2 * b + 12)
                 if yy + r > 0:
                     break

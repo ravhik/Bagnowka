@@ -1,0 +1,19 @@
+# 2.03 · Łazienka z sauną
+
+PD10 · 19.12.2026 · do oceny inwestora. Brak zgody na realizację.
+
+| Bramka | Zakres | Status |
+|---|---|---|
+| 1 · Funkcja | [Rzut i rozwinięcia](01_funkcja/F-2.03.pdf) oraz [DWG](01_funkcja/F-2.03.dwg) | Do akceptacji |
+| 2 · Wnętrze | [Wizualizacje](02_wnetrze/) i [karta pokoju](../Poddasze_PD10.pdf#page=4) | Propozycja zależna od bramki 1 |
+| 3 · Instalacje | [IE](03_instalacje/IE-2.03.pdf), [IS](03_instalacje/IS-2.03.pdf), pary DWG i [wyciąg](03_instalacje/wyciag_instalacji.md) | Koordynacja przed zamrożeniem wnętrza |
+
+## Przed akceptacją
+
+Wstrzymać zamówienie sauny. Uzgodnić dopływ powietrza, strefy mokre, CO03.06, rzędne KS1 i przepust zsypu.
+
+## Rejestr PD10
+
+Poranna toaleta i strefa kąpieli. W-2.03 przy natrysku. Osobny niski wyciąg kabiny pod ławą. Dopływ nad piecem do projektu dostawcy. Nie chłodzić posadzki. TP06 w wymiennej rurce. ZA07 do SATEL, odcięcie wody niezależne od sieci.
+
+[Szczegóły i odpowiedzialność](../Koordynacja_PD10.md) · [Punkty, zmiany osi i kontrole](../Zestawienia_PD10.xlsx).

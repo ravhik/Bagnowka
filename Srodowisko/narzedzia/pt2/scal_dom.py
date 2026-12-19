@@ -225,7 +225,7 @@ def main():
     print(f"Scalono {len(pokoje)} pokoi parteru: {len(Y['meble'])} mebli, {len(Y['produkty'])} produktów, "
           f"{len(Y['sanitarne'])} pkt WOD-KAN, {len(Y['ogrzewanie'])} pętli CO, {len(Y['wentylacja'])} pkt wentylacji.")
     if args.model:
-        py_exe = str(ROOT / 'Srodowisko/.venv/Scripts/python.exe')
+        py_exe = sys.executable
         res = subprocess.run([py_exe, '-X', 'utf8', str(ROOT / 'Srodowisko/narzedzia/pt2/model_pt2.py')], check=True)
     T, S = TD.wczytaj()
     K = TD.kontrole(T)
@@ -233,6 +233,9 @@ def main():
     print(f"Teren i ogród ↔ dom: kontroli {len(K)} — OK {n['OK']}, UWAGA {n['UWAGA']}, NIE {n['NIE']}"
           + (" (" + ", ".join(r['nr'] for r in K if r['wynik'] == 'NIE') + ")" if n['NIE'] else ""))
     odswiez_wyciagi(Y, pokoje, (T, K))
+    if not args.tylko_ogrod:
+        subprocess.run([sys.executable, '-X', 'utf8',
+                        str(ROOT / 'Srodowisko/narzedzia/pd10/wyciagi.py')], check=True)
     print(f"Odświeżono wyciągi 03_instalacje/wyciag_instalacji.md dla {len(pokoje)} pomieszczeń parteru.")
     TD.zapisz_wyciag(T, S, K)
     print("Odświeżono wyciąg strefy 02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md.")

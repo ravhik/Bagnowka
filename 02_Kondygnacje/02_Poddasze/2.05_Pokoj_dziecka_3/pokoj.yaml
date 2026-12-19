@@ -1,0 +1,170 @@
+pomieszczenie: '2.05'
+nazwa: Pokój syna • zabawa
+kondygnacja: Poddasze
+rewizja: PD10
+status: Do akceptacji • koordynacja, bez zgody na realizację
+meble:
+  M01: [sen, 13705, -12630, 2090, 1480, 920, W, TARVA • dłuższy bok przy SP07 i zagłówek przy SP06, 1850]
+  M02: [szafa, 15640, -8850, 1770, 620, 2320, S, Garderoba we wnęce, 6100]
+  M04: [biurko, 16740, -11890, 720, 1670, 740, W, Prosty dębowy blat • szuflady przy południowym końcu, null]
+  M06: [gk, 16290, -12682, 1185, 692, 0, N, Obudowa Sd-2 w osi PW K. Rewizja od strony wolnego boku., null]
+  M08: [fotel, 16060, -11070, 570, 570, 920, E, Fotel obrotowy, 850]
+  M09: [dywan, 13990, -11065, 1970, 1290, 12, S, Tkanie • błękit, 490]
+  M07: [noc, 13700, -11130, 350, 380, 450, E, Przy zachodnim wezgłowiu, null]
+wentylacja:
+  N-2.05: [15100, -9140]
+punkty:
+  P6:
+    xyz: [15900, -8420, 2110]
+    grupa: L
+    obwod: RP1-Q03
+    ster: stałe (czujnik meblowy)
+    kabel: [C171, 'YDYp 3×1,5', '15']
+    funkcja: Szafa • kontaktron lokalny i zasilacz 30 W
+  LN05:
+    xyz: [13655, -10320, 250]
+    grupa: L
+    obwod: RP1-Q03
+    ster: IO2.DO04
+    kabel: [C395, 'YDYp 3×1,5', '11']
+    funkcja: Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K, przy łóżku; zasilanie z wyjścia DO [rev2]
+  KL21:
+    xyz: [13655, -10940, 700]
+    grupa: K
+    obwod: — (SELV 24 V z PS24)
+    ster: k1→IO2.DI04
+    kabel: [C174, U/UTP Cat.6, '9']
+    funkcja: 'Przycisk 1-klaw. przy łóżku: P5'
+    bylo_PD09: [13655, -11300, 745]
+    cel: Nad szafką h450 od strony poduszki, 230 poniżej gniazd. Sterowanie z łóżka.
+  KL22:
+    xyz: [13655, -10100, 1050]
+    grupa: K
+    obwod: — (SELV 24 V z PS24)
+    ster: k1→IO2.DI05
+    kabel: [C175, U/UTP Cat.6, '10']
+    funkcja: Stacja 1-klaw. • szyna
+  PNO05:
+    xyz: [13655, -10120, 200]
+    grupa: K
+    obwod: — (SELV 24 V z PS24)
+    ster: IO2.DI10
+    kabel: [C394, U/UTP Cat.6, '11']
+    funkcja: Czujnik ruchu przypodłogowy 12–24 V, wąskie pole, wyjście NO → LN05
+  GN41:
+    xyz: [17475, -11620, 920]
+    grupa: G
+    obwod: RP1-Q08
+    ster: —
+    kabel: [C172, 'YDYp 3×2,5', '14']
+    funkcja: 'Biurko: 4 × 2P+Z'
+    bylo_PD09: [17475, -10890, 920]
+    cel: Obok ekranu 580 mm, dostęp od góry blatu. Osobne ramki SELV i sieciowe. Zachować wolną przestrzeń na wtyki.
+  GN42:
+    xyz: [13655, -10940, 930]
+    grupa: G
+    obwod: RP1-Q08
+    ster: —
+    kabel: [C173, 'YDYp 3×2,5', '9']
+    funkcja: 'Nocne: 2 × 2P+Z + USB-C PD'
+    bylo_PD09: [13655, -11000, 895]
+    cel: Oś przy szafce nocnej poza obrysem ramy i poduszek. Oddzielna puszka nad klawiszem.
+  GN69:
+    xyz: [17475, -10430, 920]
+    grupa: G
+    obwod: RP1-Q08
+    ster: —
+    kabel: [C406, 'YDYp 3×2,5', '6']
+    funkcja: Rezerwa do ładowania przy północnym końcu blatu.
+    bylo_PD09: [17475, -11610, 920]
+    cel: Obok ekranu 580 mm, dostęp od góry blatu. Osobne ramki SELV i sieciowe. Zachować wolną przestrzeń na wtyki.
+  GN71:
+    xyz: [15200, -8898, 300]
+    grupa: G
+    obwod: RP1-Q08
+    ster: —
+    kabel: [C408, 'YDYp 3×2,5', '7']
+    funkcja: Podwójne, ściana północna
+  TS15:
+    xyz: [13655, -10250, 1500]
+    grupa: K
+    obwod: — (24 V z LS)
+    ster: → LS03 strefa Z4 (sterujący)
+    kabel: [C289, 'YTKSY 2×2×0,8', '10']
+    funkcja: Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z4 (2.05) [rev2]
+  KT17:
+    xyz: [17610, -9450, 2130]
+    grupa: T
+    obwod: — (SATEL)
+    ster: Z17
+    kabel: [C252, 'YTKSY 2×2×0,5', '28']
+    funkcja: Kontaktron O8 • górny profil
+  LAN06:
+    xyz: [17475, -11390, 920]
+    grupa: T
+    obwod: —
+    ster: 'SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)'
+    kabel: [C215 C216, U/UTP Cat.6, '28']
+    funkcja: Biurko, dwa niezależne porty.
+    bylo_PD09: [17475, -11200, 920]
+    cel: Obok ekranu 580 mm, dostęp od góry blatu. Osobne ramki SELV i sieciowe. Zachować wolną przestrzeń na wtyki.
+  P5a:
+    xyz: [14035, -9700, 2500]
+    grupa: L
+    obwod: RP1-Q03
+    ster: IO2.DO03 → DM2.2
+    kabel: [C170, 'YDYp 3×1,5', '14']
+    funkcja: SLV PURI • GU10 TE 3000 K • a
+    oprawa: [620, 7.0, 3000 K, ≥ 90, IP20]
+  P5b:
+    xyz: [14481, -9700, 2500]
+    grupa: L
+    obwod: RP1-Q03
+    ster: IO2.DO03 → DM2.2
+    kabel: [C170, 'YDYp 3×1,5', '14']
+    funkcja: SLV PURI • GU10 TE 3000 K • b
+    oprawa: [620, 7.0, 3000 K, ≥ 90, IP20]
+  P5c:
+    xyz: [14927, -9700, 2500]
+    grupa: L
+    obwod: RP1-Q03
+    ster: IO2.DO03 → DM2.2
+    kabel: [C170, 'YDYp 3×1,5', '14']
+    funkcja: SLV PURI • GU10 TE 3000 K • c
+    oprawa: [620, 7.0, 3000 K, ≥ 90, IP20]
+  P5d:
+    xyz: [15373, -9700, 2500]
+    grupa: L
+    obwod: RP1-Q03
+    ster: IO2.DO03 → DM2.2
+    kabel: [C170, 'YDYp 3×1,5', '14']
+    funkcja: SLV PURI • GU10 TE 3000 K • d
+    oprawa: [620, 7.0, 3000 K, ≥ 90, IP20]
+  P5e:
+    xyz: [15819, -9700, 2500]
+    grupa: L
+    obwod: RP1-Q03
+    ster: IO2.DO03 → DM2.2
+    kabel: [C170, 'YDYp 3×1,5', '14']
+    funkcja: SLV PURI • GU10 TE 3000 K • e
+    oprawa: [620, 7.0, 3000 K, ≥ 90, IP20]
+  P5f:
+    xyz: [16265, -9700, 2500]
+    grupa: L
+    obwod: RP1-Q03
+    ster: IO2.DO03 → DM2.2
+    kabel: [C170, 'YDYp 3×1,5', '14']
+    funkcja: SLV PURI • GU10 TE 3000 K • f
+    oprawa: [620, 7.0, 3000 K, ≥ 90, IP20]
+projekt:
+  temat: Zabawa w środku, biurko przy O8
+  wykonczenie: 'Błękit #758FA3 na wymiennych tekstyliach. M02 w całości we wnęce. Zabawki nisko, ciężkie elementy na dole, ograniczniki szuflad
+    i kotwienie do uzgodnienia. M06 osłania słup w położeniu K-4.'
+  scenariusz: Do M02 dojście przy otwartym skrzydle. Fotel nie stoi na torze szuflad przy końcu M04. Na start regulowane siedzisko i podnóżek.
+    Z czasem monitor na ramieniu bez przebudowy osprzętu. O8 zawias północny z ogranicznikiem.
+  sterowanie: KL22 i KL21 • szyna. PNO05 do LN05, P6 lokalnie z drzwi szafy. Gniazda z przesłonami. GN41 nad szufladami i GN69 przy O8, LAN06
+    pomiędzy nimi. Bez przewodów na dywanie.
+  koordynacja: Nawiew obok M02, na poziomym pasie po stronie O8. Kierunek do otwartej strefy, nie w stronę poduszki. Czujnik TS15 oddzielony wysokością
+    od przycisku. SP06 jest nośna, bez bruzd pod zestawy.
+  widok: Wschód • biurko i osłona Sd-2
+  elementy: [M04, M06, M08]

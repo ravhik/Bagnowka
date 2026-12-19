@@ -1,0 +1,99 @@
+"""Kontrola poddasza. Rezerwy ergonomiczne są założeniami, nie normą."""
+from san_pd10 import *
+from itertools import combinations
+from proby_pd10 import reg,proby,swiatlo
+
+miary={i:[] for i in rooms}
+def proba(i,n,v,opis):
+    miary[i].append([n,f'{round(v)} mm',opis])
+def X(k):return pole(M[k]).bounds[0]
+def Y0(k):return pole(M[k]).bounds[1]
+def U(k):return pole(M[k]).bounds[2]
+def V0(k):return pole(M[k]).bounds[3]
+proba(1,'Przejście za balustradą',Y0('H04')-rooms[1].bounds[1],'Przy poręczy bez półek. Dwie osoby idą kolejno.')
+proba(1,'D-2.03 przy 90°',-8544-810-rooms[1].bounds[1],'Dojście po stronie SP09 przy otwartej łazience.')
+for i,prefix in [(2,'D'),(4,'C'),(5,'M')]:
+    lozko=prefix+'01'
+    szafa=prefix+'02'
+    krzeslo=prefix+'08'
+    luz=pole(M[lozko]).distance(pole(M[szafa]))
+    proba(i,'Łóżko / szafa',luz,'Najkrótszy odstęp między obrysami przy zamkniętym froncie.')
+    proba(i,'Przy otwartym skrzydle',luz-M[szafa][4]/nmod(szafa),'Pełen wysięg jednego frontu 90°. Ciąg główny omija skraj łóżka.')
+    if i!=5:
+        g=box(X(lozko)+450,Y0(lozko)-600,U(lozko)-500,Y0(lozko))
+        proba(i,'Wysokość przy wstawaniu',minH(g,i),'Pas 600 przy dłuższym boku. Wstawać w stronę środka pokoju.')
+        proba(i,'Za fotelem do ramy',X(lozko)-U(krzeslo) if i==2 else X(krzeslo)-U(lozko),'Fotel w pozycji roboczej. Zachować wolną strefę za oparciem.')
+    else:
+        proba(i,'Blat / osłona M06',Y0('M04')-V0('M06'),'Luz po pozostawieniu Sd-2 na miejscu.')
+        proba(i,'Za fotelem do ściany',X(krzeslo)-rooms[i].bounds[0],'Pas na północ od łóżka. Nie dostawiać kontenera.')
+proba(3,'Wejście między A01 i N2',X('N2')-U('A01'),'Skrzydła prysznica składane do środka, brak kolizji z wejściem.')
+proba(3,'Dwie osoby • pas U3 / A06',X('A06')-U('U3')-400-600-600-600,'Po otwarciu obu mebli i odjęciu dwóch osób po 600. W osi wspólnego odcinka.')
+proba(3,'Dostęp do wrzutu',X('A06')-U('A01')-600,'Po otwarciu A06. Wrzut zabezpieczony, kosz w pralni 1.03.')
+proba(6,'Pole za bieżnią',box(*Y['gra']['tyl_biezni']).bounds[3]-V0('T01'),'Całą szerokość 1730 pozostawić pustą przed uruchomieniem.')
+proba(6,'Nad wyciągiem',min(H(x,y,6)-z for c in parts['T04'] for x,y,z in c.V),'Sprawdzić montaż głowicy i pełen skok. Blokada zamówienia do pomiaru.')
+proba(6,'Odstęp T04 / T01',X('T01')-U('T04'),'Nie odkładać obciążeń między urządzeniami.')
+proba(7,'Dostęp RP1 / G03',Y['technika']['RP1'][1]-V0('G03'),'Panele zdejmowane. Nie stawiać drabiny ani pojemników w przejściu.')
+proba(7,'H na osi obsługi',H(7900,-11700,7),'Brak pełnej wysokości. WE ocenia zmianę lokalizacji lub wydzielenie wnęki.')
+proba(7,'Q600 • od frontu do VAC',X('VAC')-Y['technika']['AHU'][3],'Sprawdzić wysuw filtrów i transport urządzenia z kartą producenta.')
+
+def kontrola():
+    wyniki=[]
+    def dodaj(gr,id,v,minim):
+        wyniki.append([gr,id,round(float(v),1),minim,'OK' if v>=minim else 'BŁĄD'])
+    for k,cc in parts.items():
+        i=M[k][0]
+        dodaj('skos',k,min(H(x,y,i)-z for c in cc for x,y,z in c.V),0)
+    for k,v in glowice.items():
+        i=pts[k][0]
+        for j,(x,y) in enumerate(v):
+            id=k+'-'+str(j+1)
+            dodaj('oprawa / sufit',id,H(x,y,i)-pts[k][4],-1)
+            for k1,a in V.items():
+                if a['pom']==room(i):dodaj('oprawa / wentylacja',id+' '+k1,math.dist([x,y],a['xy']),reg["oprawa_nawiew"])
+            for k1,(ii,u,v,h) in suf.items():
+                if i==ii and not k1.startswith('AU'):dodaj('oprawa / czujka i AP',id+' '+k1,math.dist([x,y],[u,v]),reg["oprawa_czujka"])
+            for k1,a in M.items():
+                if i==a[0] and a[1]=='fotel':dodaj('oprawa / fotel',id,Point(x,y).distance(pole(a).centroid),reg["oprawa_fotel"])
+    R=reg['promien_anemostatu']
+    for k,v in V.items():
+        if k.endswith('S'):continue
+        i=int(k[5])
+        x,y=v['xy']
+        dodaj('anemostat / płaszczyzna',k,min(H(x+dx,y+dy,i) for dx in [-R,R] for dy in [-R,R]),Y['sufity_lokalne'][i][4] if i>5 else 2500)
+        for k1,(ii,u,t,h) in suf.items():
+            if k1.startswith('DET'):dodaj('dym / wentylacja',k1+' '+k,math.dist([x,y],[u,t]),reg["dym_wentylacja"])
+    for k,(i,g,x,y,z,*_) in pts.items():
+        if k.startswith(('GN','KL','TS','LAN','TH','PN5','W16','KN')):
+            p=Point(x,y)
+            ii=1 if k in ('KL14','KL18','PN5','W16') else i
+            dodaj('lico ±2',k,reg['tolerancja_lica']-rooms[ii].boundary.distance(p),0)
+            for n,a in M.items():
+                if a[0]==ii and a[1] in ('szafa','sen','otwarte','gk','sauna','zrzut','pingpong') and z<(a[6] or 3000):
+                    dodaj('osprzęt / mebel',k+' '+n,p.distance(pole(a)),40)
+    for i,biurko,gn in [(2,'D03','GN36'),(4,'C03','GN39'),(5,'M04','GN41')]:
+        monitor=next(c for c in parts[biurko] if c.mat=='grafit' and c.bbox()[1][2]==1210)
+        a,b=monitor.bbox()
+        for k,cc in sym.items():
+            if pts[k][0]!=i or not (k.startswith('LAN') or k in (gn,'GN69')):continue
+            u,v=cc[0].bbox()
+            dodaj('ramka poza ekranem',k,max(u[1]-b[1],a[1]-v[1]),50)
+    for k,n in combinations(M,2):
+        if M[k][0]!=M[n][0] or 'dywan' in (M[k][1],M[n][1]) or {k,n}=={'U3','A09'}:continue
+        dodaj('obrysy',k+' '+n,-pole(M[k]).intersection(pole(M[n])).area,0)
+    for k,a in M.items():
+        if k!='T01':dodaj('pole za bieżnią',k,-pole(a).intersection(box(*Y['gra']['tyl_biezni'])).area,0)
+    for n,(i,z,p,l,doj) in co.items():
+        dodaj('ślimak w pokoju',n,int(rooms[i].covers(l)),1)
+        for k,a in M.items():
+            if i==a[0] and a[1] in ('szafa','sauna','zrzut','gk','prysznic','wanna','otwarte','stelaz','powrot','naroznik','gorilla','siedzisko'):
+                dodaj('rura / stała zabudowa',n+' '+k,l.distance(pole(a)),50)
+        for nr,(ii,_,_,ll,_) in co.items():
+            if nr>n and ii==i:dodaj('pola CO',n+' '+nr,l.distance(ll),100)
+    for k,xy in SYSTEM['odpływy'].items():
+        dodaj('odstęp osi od WK-01',k,LineString(xy).distance(Point(Y['zsyp']['os'])),250)
+    return wyniki
+if __name__=='__main__':
+    q=kontrola()
+    print(len(q),[w for w in q if w[-1]!='OK'])
+    print(list(proby()))
+    print(list(swiatlo()))

@@ -1,5 +1,178 @@
 pomieszczenie: '2.02'
-nazwa: Pokój dziecka 1 (zachód)
+nazwa: Pokój córki • rysunek
 kondygnacja: Poddasze
-status: BAZA_PD09 (oczekuje na przegląd po parterze)
-zrodlo_archiwum: Bagnowka_Archiwum/v1_przed_restrukturyzacja/Poddasze PD09
+rewizja: PD10
+status: Do akceptacji • koordynacja, bez zgody na realizację
+meble:
+  D01: [sen, 5500, -6180, 2090, 1480, 920, E, TARVA 202.499.43 • materac 140 × 200 i stelaż, 1850]
+  D02: [szafa, 5360, -8295, 2200, 620, 2370, N, Garderoba i szuflady, 7400]
+  D03: [biurko, 2800, -6800, 740, 1630, 740, E, Pracownia rysunku, 1850]
+  D04: [powrot, 3540, -5170, 1630, 520, 740, S, Papier i pastele • 4 szuflady, 4200]
+  D05: [naroznik, 2800, -5170, 740, 520, 740, S, Łącznik L pod skosem, 480]
+  D07: [noc, 7240, -6560, 350, 360, 450, W, Szafka nocna, 490]
+  D08: [fotel, 3690, -6370, 570, 570, 920, W, Fotel obrotowy, 850]
+  D09: [dywan, 4420, -7300, 2300, 1280, 12, S, Tkanie • glina, 750]
+wentylacja:
+  N-2.02: [4900, -7590]
+punkty:
+  P2:
+    xyz: [5600, -8220, 2120]
+    grupa: L
+    obwod: RP1-Q01
+    ster: stałe (czujnik meblowy)
+    kabel: [C145, 'YDYp 3×1,5', '10']
+    funkcja: Szafa • kontaktron lokalny i zasilacz 30 W
+  P2.02.2:
+    xyz: [4330, -5135, 93]
+    grupa: L
+    obwod: RP1-Q02
+    ster: PWM1.CH3
+    kabel: [C355, 'YDYp 3×2,5 (24 V DC)', '16']
+    funkcja: Akcent w meblu • długość wg PD09
+  LN03:
+    xyz: [7665, -6810, 250]
+    grupa: L
+    obwod: RP1-Q01
+    ster: IO1.DO05
+    kabel: [C391, 'YDYp 3×1,5', '11']
+    funkcja: Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K, przy łóżku; zasilanie z wyjścia DO [rev2]
+  KL16:
+    xyz: [7665, -6400, 700]
+    grupa: K
+    obwod: — (SELV 24 V z PS24)
+    ster: k1→IO1.DI03; k2→PWM1.IN1
+    kabel: [C148, U/UTP Cat.6, '9']
+    funkcja: 'Stacja 2-klaw. przy łóżku: k1 P02.1, k2 P2.02.2'
+    bylo_PD09: [7665, -6310, 700]
+    cel: Nad szafką h450 od strony poduszki, 230 poniżej gniazd. Sterowanie z łóżka.
+  KL17:
+    xyz: [5220, -8304, 1050]
+    grupa: K
+    obwod: — (SELV 24 V z PS24)
+    ster: k1→IO1.DI04; k2→PWM1.IN2
+    kabel: [C149, U/UTP Cat.6, '9']
+    funkcja: Stacja 2-klaw. • szyna i akcent
+  PNO03:
+    xyz: [7665, -7030, 200]
+    grupa: K
+    obwod: — (SELV 24 V z PS24)
+    ster: IO1.DI09
+    kabel: [C390, U/UTP Cat.6, '11']
+    funkcja: Czujnik ruchu przypodłogowy 12–24 V, wąskie pole, wyjście NO → LN03
+  GN36:
+    xyz: [2785, -5380, 920]
+    grupa: G
+    obwod: RP1-Q05
+    ster: —
+    kabel: [C146, 'YDYp 3×2,5', '14']
+    funkcja: 'Biurko: 4 × 2P+Z'
+    bylo_PD09: [2785, -6040, 920]
+    cel: Obok ekranu 580 mm, dostęp od góry blatu. Osobne ramki SELV i sieciowe. Zachować wolną przestrzeń na wtyki.
+  GN37:
+    xyz: [7665, -6400, 930]
+    grupa: G
+    obwod: RP1-Q05
+    ster: —
+    kabel: [C147, 'YDYp 3×2,5', '9']
+    funkcja: 'Nocne: 2 × 2P+Z + USB-C PD'
+    bylo_PD09: [7665, -6150, 915]
+    cel: Oś przy szafce nocnej poza obrysem ramy i poduszek. Oddzielna puszka nad klawiszem.
+  GN62:
+    xyz: [3790, -8304, 300]
+    grupa: G
+    obwod: RP1-Q05
+    ster: —
+    kabel: [C399, 'YDYp 3×2,5', '5']
+    funkcja: Podwójne przy wejściu
+  GN73:
+    xyz: [5210, -4619, 970]
+    grupa: G
+    obwod: RP1-Q05
+    ster: —
+    kabel: [C410, 'YDYp 3×2,5', '7']
+    funkcja: Podwójne, ściana północna
+  TS12:
+    xyz: [5200, -8304, 1500]
+    grupa: K
+    obwod: — (24 V z LS)
+    ster: → LS03 strefa Z1 (sterujący)
+    kabel: [C287, 'YTKSY 2×2×0,8', '12']
+    funkcja: Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z1 (2.02) [rev2]
+    bylo_PD09: [5300, -8304, 1500]
+    cel: Obok klamki, 160 przed bokiem szafy. Sprawdzić wpływ otwartych drzwi.
+  KT15:
+    xyz: [2670, -7410, 2130]
+    grupa: T
+    obwod: — (SATEL)
+    ster: Z15
+    kabel: [C250, 'YTKSY 2×2×0,5', '11']
+    funkcja: Kontaktron O8 • górny profil
+  LAN04:
+    xyz: [2785, -6500, 920]
+    grupa: T
+    obwod: —
+    ster: 'SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)'
+    kabel: [C211 C212, U/UTP Cat.6, '12']
+    funkcja: Biurko, dwa niezależne porty.
+    bylo_PD09: [2785, -6360, 920]
+    cel: Obok ekranu 580 mm, dostęp od góry blatu. Osobne ramki SELV i sieciowe. Zachować wolną przestrzeń na wtyki.
+  P02.1a:
+    xyz: [4005, -7050, 2500]
+    grupa: L
+    obwod: RP1-Q01
+    ster: IO1.DO04 → DM1.2
+    kabel: [C144, 'YDYp 3×1,5', '11']
+    funkcja: SLV PURI • GU10 TE 3000 K • a
+    oprawa: [620, 7.0, 3000 K, ≥ 90, IP20]
+  P02.1b:
+    xyz: [4551, -7050, 2500]
+    grupa: L
+    obwod: RP1-Q01
+    ster: IO1.DO04 → DM1.2
+    kabel: [C144, 'YDYp 3×1,5', '11']
+    funkcja: SLV PURI • GU10 TE 3000 K • b
+    oprawa: [620, 7.0, 3000 K, ≥ 90, IP20]
+  P02.1c:
+    xyz: [5097, -7050, 2500]
+    grupa: L
+    obwod: RP1-Q01
+    ster: IO1.DO04 → DM1.2
+    kabel: [C144, 'YDYp 3×1,5', '11']
+    funkcja: SLV PURI • GU10 TE 3000 K • c
+    oprawa: [620, 7.0, 3000 K, ≥ 90, IP20]
+  P02.1d:
+    xyz: [5643, -7050, 2500]
+    grupa: L
+    obwod: RP1-Q01
+    ster: IO1.DO04 → DM1.2
+    kabel: [C144, 'YDYp 3×1,5', '11']
+    funkcja: SLV PURI • GU10 TE 3000 K • d
+    oprawa: [620, 7.0, 3000 K, ≥ 90, IP20]
+  P02.1e:
+    xyz: [6189, -7050, 2500]
+    grupa: L
+    obwod: RP1-Q01
+    ster: IO1.DO04 → DM1.2
+    kabel: [C144, 'YDYp 3×1,5', '11']
+    funkcja: SLV PURI • GU10 TE 3000 K • e
+    oprawa: [620, 7.0, 3000 K, ≥ 90, IP20]
+  P02.1f:
+    xyz: [6735, -7050, 2500]
+    grupa: L
+    obwod: RP1-Q01
+    ster: IO1.DO04 → DM1.2
+    kabel: [C144, 'YDYp 3×1,5', '11']
+    funkcja: SLV PURI • GU10 TE 3000 K • f
+    oprawa: [620, 7.0, 3000 K, ≥ 90, IP20]
+projekt:
+  temat: Rysunek przy oknie, sen po przeciwnej stronie
+  wykonczenie: 'D03 i D04 tworzą L z miejscem na formaty A3. Wyższe pudła przy skosie poza linią wzroku. F4, pionowy dąb F2 i glina #B97662 w
+    tekstyliach. D02 dzielić na cztery pola po 550.'
+  scenariusz: Przy wysunięciu D04 o 420 pozostawić krzesło na osi ekranu. Do O8 dojście od strony drzwi. Zawias od południa, ogranicznik przed
+    D03. Dla nastolatki drugi ekran na ramieniu, bez przesuwania łóżka.
+  sterowanie: KL17 i KL16 • pierwszy szyna, drugi cokół D04. PNO03 do LN03, bez załączania głównego światła. Lampka przy łóżku niezależna w GN37,
+    lampka kreślarska po stronie przeciwnej do ręki piszącej.
+  koordynacja: Nawiew obok wejścia odsunięty od szafy. Rozdzielić strugę ku O8 i w środek pokoju, poza poduszką i fotelem. GN36 oraz dwa porty
+    LAN04 na dostępnym pasie nad blatem. Zasilacz szafy za rewizją górnego pola.
+  widok: Zachód • blat i skos
+  elementy: [D03, D05, D08]

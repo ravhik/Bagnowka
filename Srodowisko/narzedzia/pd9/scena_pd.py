@@ -1,4 +1,8 @@
-from inst_pd import *
+import os
+if os.environ.get('BAG_PD10')=='1':
+ from punkty_pd10 import *
+else:
+ from inst_pd import *
 mesh=[]
 def put(k,cc,off=0,mt=None):
  for a in cc:
@@ -6,7 +10,7 @@ def put(k,cc,off=0,mt=None):
   mat=mt or {'WOODEC':'dab','SZKLO':'szyba','F1':'len','CHROM_CZ':'metal','GRAFIT':'grafit','DREWNO':'dab','GK':'tynk','BIEL':'biel'}.get(a.mat,a.mat)
   mesh.append([k,mat,a.nazwa,((a.V-[0,0,off])/1000).round(6).tolist(),a.F.tolist()])
 import ifcopenshell as I,ifcopenshell.geom as geom
-f=I.open(str(O/'IFC/Bagnowka_PD09.ifc'));settings=geom.settings();settings.set('use-world-coords',True)
+f=I.open(str(O/('IFC/Bagnowka_'+Y['rewizja']+'.ifc')));settings=geom.settings();settings.set('use-world-coords',True)
 for e in f.by_type('IfcElement'):
  k=e.Tag or ''
  if not (k in B.sciany and B.sciany[k]['kond']==1 or k.startswith('T-1') or (k.startswith('Nw/') and ('-2.' in k or '(O9)' in k))):continue
@@ -44,8 +48,13 @@ for k,a in eq.items():
 for k,p in B.d['instalacje']['kanaly'].items():
  if p['kond']==1:put(k,[rura(p['pkt'],p['d']/2,'metal')],3230)
 put('Mur.2.07',[pudlo(2785,9275,-13034,-13011,0,823,'tynk')])
-M.update(Y['wariantA'])
-for k in Y['wariantA']:put('ALT.'+k,make(k))
+oryginal=M.copy()
+try:
+ M.update(Y['wariantA'])
+ for k in Y['wariantA']:put('ALT.'+k,make(k))
+finally:
+ M.clear()
+ M.update(oryginal)
 js('_robocze/siatki',mesh)
 print(len(mesh))
 

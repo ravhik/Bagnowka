@@ -1,0 +1,223 @@
+pomieszczenie: '2.03'
+nazwa: Łazienka z sauną
+kondygnacja: Poddasze
+rewizja: PD10
+status: Do akceptacji • koordynacja, bez zgody na realizację
+meble:
+  A01: [sauna, 7860, -8250, 2100, 1300, 2140, N, Sauna olchowa z wentylowaną opaską, 26000]
+  A02: [stelaz, 8700, -4819, 820, 200, 880, S, Stelaż niski 820 • czoło serwisowe, null]
+  WC3: [wc, 8925, -5359, 370, 540, 420, S, WC pod O10a, 1500]
+  W1: [wanna, 9850, -5990, 1700, 870, 600, S, B • RAVAK Freedom Wall II Tec • CC71C00000, null]
+  U3: [umywalka, 7820, -6900, 535, 2250, 870, E, Wisząca zabudowa od sauny do kolanka, 9200]
+  A06: [zrzut, 11675, -7060, 470, 600, 2080, W, Słupek ręcznikowy z wrzutem od środka łazienki, 5400]
+  A14: [przegroda, 11650, -7260, 500, 190, 2100, W, Wykończona gresem wnęka przy natrysku, 1400]
+  N2: [prysznic, 11140, -8280, 1000, 1000, 2140, W, Szkło składane do środka, 7500]
+  A09: [lustro, 7816, -6720, 35, 840, 830, E, Lustro zaokrąglone od 1050, 1700]
+  A11: [grzejnik, 12060, -6340, 80, 500, 1200, W, W14 • grzejnik między wanną i zsypem, 1200]
+  A12: [polka, 9850, -5120, 1700, 501, 600, S, Niska przedścianka techniczna równo z rantem, null]
+  A15: [roslina, 11770, -5660, 300, 300, 590, W, Kalatea kompaktowa • donica Ø220, null]
+wentylacja:
+  W-2.03: [11050, -7410]
+  W-2.03S: [8700, -8145]
+punkty:
+  ŁP2.03.02:
+    xyz: [11600, -7030, 2500]
+    grupa: L
+    obwod: RP1-Q01
+    ster: IO1.DO06 → DM3.1
+    kabel: [C150, 'YDYp 3×1,5', '12']
+    funkcja: Oprawa główna łazienki IP44 (1/3), home-run
+    oprawa: [1200, 15.0, 3000 K, ≥ 90, IP44]
+  ŁP2.03.03:
+    xyz: [10560, -7060, 2500]
+    grupa: L
+    obwod: RP1-Q01
+    ster: IO1.DO06 → DM3.1
+    kabel: [C362, 'YDYp 3×1,5', '3']
+    funkcja: Oprawa ogólna łazienki IP44 (2/3)
+    oprawa: [1200, 15.0, 3000 K, ≥ 90, IP44]
+  ŁP2.03.01:
+    xyz: [10560, -7690, 2500]
+    grupa: L
+    obwod: RP1-Q01
+    ster: IO1.DO06 → DM3.1
+    kabel: [C363, 'YDYp 3×1,5', '5']
+    funkcja: Oprawa ogólna łazienki IP44 (3/3)
+    oprawa: [1200, 15.0, 3000 K, ≥ 90, IP44]
+  ŁP2.03.04:
+    xyz: [7846, -6300, 1465]
+    grupa: L
+    obwod: RP1-Q01
+    ster: IO1.DO07
+    kabel: [C361, 'YDYp 4×1,5', '10']
+    funkcja: LED nad lustrem 230 V; mata W13 na osobnym wyjściu IO1.DO10 [rev2]
+    oprawa: [1320, 13.2, 3000 K, ≥ 90, IP44]
+  ŁP2.03.05:
+    xyz: [8090, -6300, 298]
+    grupa: L
+    obwod: RP1-Q02
+    ster: PWM1.CH1-2
+    kabel: [C152, 'YDYp 3×2,5 (24 V DC)', '11']
+    funkcja: Taśma LED CCT nocna w zabudowie, ≈2 m, ≤30 W, IP65
+  ŁP2.03.06:
+    xyz: [11730, -6760, 1304]
+    grupa: L
+    obwod: RP1-Q01
+    ster: IO1.DO08
+    kabel: [C364, 'YDYp 3×1,5', '11']
+    funkcja: Odcinek LED przy zabudowie, stały poziom; zasilacz 24 V 30 W w szafce łazienki (rewizja)
+  Sa1:
+    xyz: [8620, -7650, 817]
+    grupa: L
+    obwod: RP1-Q01
+    ster: IO1.DO09
+    kabel: [C153, 'YDYp 3×1,5', '7']
+    funkcja: LED pod ławką sauny IP67, ≤90 °C; zasilacz 24 V poza kabiną; w kabinie przewód silikonowy
+  KL18:
+    xyz: [11200, -8574, 1050]
+    grupa: K
+    obwod: — (SELV 24 V z PS24)
+    ster: k1→IO1.DI05; k2→IO1.DI06; k3→PWM1.IN3; k4→IO1.DI07
+    kabel: [C160, U/UTP Cat.6, '10']
+    funkcja: 'Stacja 4-klaw.: k1 ŁP-main, k2 lustro: krótko LED ŁP2.03.04, długo mata W13 (30 min), k3 ŁP2.03.05 / tryb, k4 ŁP2.03.06 [rev2]'
+  MW7:
+    xyz: [10050, -7480, 2500]
+    grupa: K
+    obwod: — (SELV 24 V z PS24)
+    ster: IO1.DI08 + PWM1.IN4
+    kabel: [C154, U/UTP Cat.6, '10']
+    funkcja: Obecność • sygnał do IO1 i PWM1. W AUTO uruchamia tylko cokół. Nie wygaszać ręcznie wybranej sceny.
+    bylo_PD09: [10075, -7240, 2500]
+    cel: Nad dojściem, czujnik z maską korytarza. Nie kończyć kąpieli od braku ruchu.
+  GN38:
+    xyz: [7815, -6800, 1070]
+    grupa: G
+    obwod: RP1-Q06
+    ster: —
+    kabel: [C155, 'YDYp 3×2,5', '8']
+    funkcja: Podwójne w zabudowie umywalkowej IP44
+    bylo_PD09: [7815, -6820, 975]
+    cel: Przy końcu blatu, 80 od lustra. Sprawdzić kołnierz opaski sauny i strefę.
+  GN61:
+    xyz: [7815, -5370, 1070]
+    grupa: G
+    obwod: RP1-Q06
+    ster: —
+    kabel: [C398, 'YDYp 3×2,5', '3']
+    funkcja: Podwójne IP44, ściana zachodnia łazienki
+    bylo_PD09: [7815, -5470, 1040]
+    cel: Przy odkładaniu, poza lustrem. Ładowarka poza mokrą osią umywalki.
+  W14:
+    xyz: [12165, -6090, 440]
+    grupa: G
+    obwod: RP1-Q13
+    ster: zezwolenie RP1/IO2.DO08
+    kabel: [C161, 'YDYp 3×2,5', '8']
+    funkcja: Grzejnik elektryczny łazienki 600 W (B2), termostat własny
+  W15:
+    xyz: [8040, -6950, 400]
+    grupa: G
+    obwod: RP1-Q21
+    ster: zrzut K-ZN1 (w RG-E na RG-Q02) ← RG/IO2.DO07 [rev2]
+    kabel: [C162, 5×4 do sterowania • odcinek pieca wg DTR, '7']
+    funkcja: Rezerwa SW60E 6 kW. Zmiana Q21 do weryfikacji WE.
+  W16:
+    xyz: [10700, -10797, 1500]
+    grupa: G
+    obwod: RP1-Q21
+    ster: SA-FB → IO2.DI11
+    kabel: [C163 C336, Peszel Ø32 + przewód producenta, '3']
+    funkcja: Sterownik sauny; SA-FB styk pracy → RP1 IO2.DI11
+    bylo_PD09: [9840, -6950, 1600]
+    cel: Na SP09 po suchej stronie, naprzeciw łazienki. Pełna posadzka przed panelem, poza balustradą. Sterowanie piecem wyłącznie lokalnie po
+      oględzinach kabiny.
+  W13:
+    xyz: [7815, -6300, 1450]
+    grupa: G
+    obwod: RP1-Q01
+    ster: IO1.DO10 (osobne wyjście) [rev2]
+    kabel: [C361, —, —]
+    funkcja: Mata antyparowa za lustrem — z puszki lustra ŁP2.03.04
+  TS13:
+    xyz: [10010, -8304, 1500]
+    grupa: K
+    obwod: — (24 V z LS)
+    ster: → LS03 strefa Z2 (sterujący)
+    kabel: [C159, 'YTKSY 2×2×0,8', '9']
+    funkcja: Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z2 (2.03) [rev2]
+  TP06:
+    xyz: [10500, -6400, -12]
+    grupa: K
+    obwod: —
+    ster: → TS13 wejście FS
+    kabel: [PD6-NTC, —, —]
+    funkcja: Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny
+  OKD01:
+    xyz: [8750, -5313, 2009]
+    grupa: T
+    obwod: — (SATEL)
+    ster: Z18
+    kabel: [C253, 'YTKSY 2×2×0,5', '21']
+    funkcja: Kontakt okna dachowego O10, zobacz widok dachu A03 na E07.
+  OKD02:
+    xyz: [10785, -5313, 2009]
+    grupa: T
+    obwod: — (SATEL)
+    ster: Z19
+    kabel: [C254, 'YTKSY 2×2×0,5', '23']
+    funkcja: Kontakt okna dachowego O10, zobacz widok dachu A03 na E07.
+  ZA07:
+    xyz: [8150, -6250, 0]
+    grupa: T
+    obwod: — (SATEL)
+    ster: Z40
+    kabel: [C276, 'YTDY 6×0,5', '18']
+    funkcja: Czujnik zalania, szafka umywalkowa; sygnał do odcięcia wody.
+    bylo_PD09: [8150, -6250, 10]
+    cel: Sonda na posadzce pod syfonem, dostęp po wysunięciu szuflady.
+  AU06:
+    xyz: [10110, -8040, 2500]
+    bylo_PD09: [10155, -7980, 2500]
+    cel: Poza drzwiami sauny i osią głównego światła.
+    grupa: T
+    obwod: —
+    ster: wzmacniacz strefowy AUDIO-2.07
+    kabel: [C232, 'OFC 2×1,5', '11']
+    funkcja: Głośnik, strefa 4, łazienka.
+  AU07:
+    xyz: [8460, -7600, 2020]
+    grupa: T
+    obwod: —
+    ster: wzmacniacz strefowy AUDIO-2.07
+    kabel: [C233, 'OFC 2×1,5', '8']
+    funkcja: Głośnik, strefa 4, sauna.
+  ŁP2.03.08:
+    xyz: [11640, -7690, 2500]
+    grupa: L
+    obwod: RP1-Q01
+    ster: IO1.DO06 → DM3.1
+    kabel: [PD2-ŁP2.03.08, 'YDYp 3×1,5', pomiar]
+    funkcja: downlight 60°
+    oprawa: [800, 10.0, 3000 K, ≥ 90, IP65]
+  PN5:
+    xyz: [11000, -10797, 1450]
+    grupa: K
+    obwod: PoE
+    ster: SW-A port otwarty
+    kabel: [PD2-PN5, U/UTP kat.6, pomiar]
+    funkcja: Panel PoE po suchej stronie
+    bylo_PD09: [9940, -8574, 1450]
+    cel: Na SP09 po suchej stronie, naprzeciw łazienki. Pełna posadzka przed panelem, poza balustradą. Sterowanie piecem wyłącznie lokalnie po
+      oględzinach kabiny.
+projekt:
+  temat: Poranna toaleta i strefa kąpieli
+  wykonczenie: U3 z otwartym końcem przy kolanku. Lustro z ogrzewaniem, syfon dostępny po wypięciu szuflady. Gres P5, Ś9 na ścianie wanny, olcha
+    w saunie. Front A06 od zachodu. Klapa zsypu zamykana przed dziećmi.
+  scenariusz: Osoba przy U3 i druga przy N2 mijają się przez środek. Szkło N2 składać do środka. Drzwi A01 na zewnątrz w stronę wolnego pola,
+    bez blokady. Nie lokować stołka na drodze do WC. Wstawanie z W1 przy południowym rancie.
+  sterowanie: KL18 na zewnątrz • 1 ogólne, 2 lustro i długie W13 z limitem 30 min, 3 cokół, 4 wnęka. MW7 tylko nocne przy AUTO. Panel PN5 i W16
+    na ścianie holu naprzeciw drzwi. W16 wyłącznie sterownik pieca, sygnał pracy do IO2.
+  koordynacja: W-2.03 przy natrysku. Osobny niski wyciąg kabiny pod ławą. Dopływ nad piecem do projektu dostawcy. Nie chłodzić posadzki. TP06
+    w wymiennej rurce. ZA07 do SATEL, odcięcie wody niezależne od sieci.
+  widok: Zachód • U3 i A01
+  elementy: [A01, U3, A09]

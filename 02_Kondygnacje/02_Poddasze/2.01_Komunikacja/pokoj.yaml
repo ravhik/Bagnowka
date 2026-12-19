@@ -1,5 +1,210 @@
 pomieszczenie: '2.01'
-nazwa: Komunikacja i schody (poddasze)
+nazwa: Hol i schody
 kondygnacja: Poddasze
-status: BAZA_PD09 (oczekuje na przegląd po parterze)
-zrodlo_archiwum: Bagnowka_Archiwum/v1_przed_restrukturyzacja/Poddasze PD09
+rewizja: PD10
+status: Do akceptacji • koordynacja, bez zgody na realizację
+meble:
+  H03: [siedzisko, 2800, -10060, 570, 1150, 430, E, Siedzisko z pełną zdejmowaną osłoną i rezerwą kanału, 3100]
+  H07: [oslona, 3135, -8900, 235, 310, 450, E, Powrót przy SP12a, 490]
+  H04: [balustrada, 5722, -9630, 4187, 50, 1100, S, Pionowa stal i pochwyt dębowy, 5400]
+  H05: [zamkniecie, 9910, -9578, 50, 1000, 1100, W, Powrót balustrady od holu, 1500]
+  H09: [oslona, 3135, -10778, 235, 708, 450, E, Dąb gładki • zdejmowany panel i peperomia, null]
+wentylacja: {}
+punkty:
+  K6a:
+    xyz: [4000, -9980, 2500]
+    grupa: L
+    obwod: RP1-Q01
+    ster: IO1.DO01 → DM1.1
+    kabel: [C137, 'YDYp 3×1,5', '9']
+    funkcja: Hol • oś K6, punkt 1 z 6
+    bylo_PD09: [4000, -9800, 2500]
+    cel: Rytm 1800, nad przejściem, 116 mm przed skosem od SP08. Dostęp z posadzki.
+    oprawa: [1100, 13.8, 3000 K, ≥ 90, IP20]
+  K6b:
+    xyz: [5800, -9980, 2500]
+    grupa: L
+    obwod: RP1-Q01
+    ster: IO1.DO01 → DM1.1
+    kabel: [C365, 'YDYp 3×1,5', '8']
+    funkcja: Hol • oś K6, punkt 2 z 6
+    bylo_PD09: [5800, -9800, 2500]
+    cel: Rytm 1800, nad przejściem, 116 mm przed skosem od SP08. Dostęp z posadzki.
+    oprawa: [1100, 13.8, 3000 K, ≥ 90, IP20]
+  K6c:
+    xyz: [7600, -9980, 2500]
+    grupa: L
+    obwod: RP1-Q01
+    ster: IO1.DO01 → DM1.1
+    kabel: [C138, 'YDYp 3×1,5', '3']
+    funkcja: Hol • oś K6, punkt 3 z 6
+    bylo_PD09: [7600, -9800, 2500]
+    cel: Rytm 1800, nad przejściem, 116 mm przed skosem od SP08. Dostęp z posadzki.
+    oprawa: [1100, 13.8, 3000 K, ≥ 90, IP20]
+  KN1a:
+    xyz: [5193, -8574, 300]
+    grupa: L
+    obwod: RP1-Q01
+    ster: IO1.DO02
+    kabel: [C366, 'YDYp 3×1,5', '9']
+    funkcja: Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K; zasilanie z wyjścia DO [rev2]
+    bylo_PD09: [5193, -8593, 300]
+    cel: Na licu ściany, poza biegiem i balustradą.
+  KN1b:
+    xyz: [6704, -10797, 300]
+    grupa: L
+    obwod: RP1-Q01
+    ster: IO1.DO02
+    kabel: [C368, 'YDYp 3×1,5', '5']
+    funkcja: Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K; zasilanie z wyjścia DO [rev2]
+    bylo_PD09: [6704, -10812, 300]
+    cel: Na licu ściany, poza biegiem i balustradą.
+  KN2a:
+    xyz: [11689, -8574, 300]
+    grupa: L
+    obwod: RP1-Q01
+    ster: IO1.DO03
+    kabel: [C367, 'YDYp 3×1,5', '10']
+    funkcja: Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K; zasilanie z wyjścia DO [rev2]
+    bylo_PD09: [11689, -8579, 300]
+    cel: Na licu ściany, poza biegiem i balustradą.
+  KN2b:
+    xyz: [10090, -10797, 300]
+    grupa: L
+    obwod: RP1-Q01
+    ster: IO1.DO03
+    kabel: [C369, 'YDYp 3×1,5', '6']
+    funkcja: Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K; zasilanie z wyjścia DO [rev2]
+  KL15:
+    xyz: [3930, -8574, 1050]
+    grupa: K
+    obwod: — (SELV 24 V z PS24)
+    ster: k1→IO1.DI01; k2→IO1.DI02
+    kabel: [C142, U/UTP Cat.6, '10']
+    funkcja: 'Stacja 2-klaw.: k1 K6, k2 KN1+KN2 ręcznie'
+  GN35:
+    xyz: [10250, -10797, 300]
+    grupa: G
+    obwod: RP1-Q04
+    ster: —
+    kabel: [C143, 'YDYp 3×2,5', '7']
+    funkcja: Rezerwa w holu poza siedziskiem • bez robota
+    bylo_PD09: [10000, -10797, 150]
+    cel: Sprzątanie przy wschodnim końcu schodów, bez kolizji z cokołem.
+  GN63:
+    xyz: [3850, -10797, 300]
+    grupa: G
+    obwod: RP1-Q04
+    ster: —
+    kabel: [C400, 'YDYp 3×2,5', '10']
+    funkcja: Podwójne gniazdo holu (strona 2.07)
+    bylo_PD09: [4080, -10797, 300]
+    cel: Przed zawiasem D-2.07, poniżej GN88.
+  GN64:
+    xyz: [3600, -8574, 300]
+    grupa: G
+    obwod: RP1-Q04
+    ster: —
+    kabel: [C401, 'YDYp 3×2,5', '3']
+    funkcja: Podwójne gniazdo holu (strona 2.02)
+  TS11:
+    xyz: [6350, -10797, 1500]
+    grupa: K
+    obwod: — (24 V z LS)
+    ster: → LS03 wejście czujnika niesterującego; jeśli listwa nie obsługuje — GW-RP1 (Modbus / 1-Wire)
+    kabel: [C429, 'YTKSY 2×2×0,8', '7']
+    funkcja: Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — POMIAROWY (2.01) [rev2]
+  PIR06:
+    xyz: [5400, -9310, 2500]
+    grupa: T
+    obwod: — (SATEL)
+    ster: Z27 → INT-ORS • IO1.DI10
+    kabel: [C263, 'YTDY 6×0,5', '13']
+    funkcja: Mini PIR alarmowy wpuszczany w sufit. Zachodni odcinek holu.
+    bylo_PD09: [5370, -9310, 2500]
+    cel: Podejście do schodów od 2.02. Maskować O8 i ruch na niższej kondygnacji.
+  PIR07:
+    xyz: [12000, -9260, 2500]
+    grupa: T
+    obwod: — (SATEL)
+    ster: Z45 → INT-ORS • IO1.DI11
+    kabel: [C384, 'YTDY 6×0,5', '20']
+    funkcja: Mini PIR alarmowy wpuszczany, wschodni odcinek holu. Niezależne wejście SATEL.
+    bylo_PD09: [11600, -9130, 2500]
+    cel: Przecina ruch 2.04/05 do schodów. Maskować drzwi łazienki i nie kierować na okna.
+  DET05:
+    xyz: [8500, -9950, 2500]
+    grupa: T
+    obwod: — (SATEL)
+    ster: Z32
+    kabel: [C268, 'YTDY 6×0,5', '17']
+    funkcja: Czujka dymu optyczna, hol piętra, sufit
+    bylo_PD09: [8140, -9850, 2500]
+    cel: Od strony pełnej posadzki, przy górnym holu, między oprawami. Sprawdzić kartę i dym testowy.
+  SY02:
+    xyz: [5820, -10780, 2105]
+    grupa: T
+    obwod: — (SATEL)
+    ster: OUT3
+    kabel: [C295, 'YTDY 6×0,5', '15']
+    funkcja: Sygnalizator wewnętrzny. Lokalizacja do uzgodnienia.
+  AP03:
+    xyz: [10300, -10000, 2500]
+    grupa: T
+    obwod: —
+    ster: SW-A PoE+; VLAN 10/20/30/50 (trunk)
+    kabel: [C200, U/UTP Cat.6, '18']
+    funkcja: Punkt dostępowy Wi-Fi PoE, hol piętra.
+    bylo_PD09: [8680, -9910, 2500]
+    cel: Na wschód od pustki schodów, między K6d/e. Dostęp z holu, poza pionem i RP1. Pomiar po zamknięciu drzwi.
+  K6d:
+    xyz: [9400, -9980, 2500]
+    grupa: L
+    obwod: RP1-Q01
+    ster: IO1.DO01 → DM1.1
+    kabel: [PD2-K6d, 'YDYp 3×1,5', pomiar]
+    funkcja: Hol • oś K6, punkt 4 z 6
+    bylo_PD09: [9400, -9800, 2500]
+    cel: Rytm 1800, nad przejściem, 116 mm przed skosem od SP08. Dostęp z posadzki.
+    oprawa: [1100, 13.8, 3000 K, ≥ 90, IP20]
+  K6e:
+    xyz: [11200, -9980, 2500]
+    grupa: L
+    obwod: RP1-Q01
+    ster: IO1.DO01 → DM1.1
+    kabel: [PD2-K6e, 'YDYp 3×1,5', pomiar]
+    funkcja: Hol • oś K6, punkt 5 z 6
+    bylo_PD09: [11200, -9800, 2500]
+    cel: Rytm 1800, nad przejściem, 116 mm przed skosem od SP08. Dostęp z posadzki.
+    oprawa: [1100, 13.8, 3000 K, ≥ 90, IP20]
+  K6f:
+    xyz: [13000, -9980, 2500]
+    grupa: L
+    obwod: RP1-Q01
+    ster: IO1.DO01 → DM1.1
+    kabel: [PD2-K6f, 'YDYp 3×1,5', pomiar]
+    funkcja: Hol • oś K6, punkt 6 z 6
+    bylo_PD09: [13000, -9800, 2500]
+    cel: Rytm 1800, nad przejściem, 116 mm przed skosem od SP08. Dostęp z posadzki.
+    oprawa: [1100, 13.8, 3000 K, ≥ 90, IP20]
+  GN88:
+    xyz: [3850, -10797, 770]
+    grupa: G
+    obwod: RP1-Q04
+    ster: stałe
+    kabel: [PD2-GN88, 'YDYp 3×2,5', pomiar]
+    funkcja: Czytanie
+    bylo_PD09: [3830, -10797, 770]
+    cel: Ładowanie obok H09, bez kabla w poprzek dojścia.
+projekt:
+  temat: Siedzisko przy O8, wolna droga nocna
+  wykonczenie: H03 na osi okna. Szałwia na zdejmowanej poduszce, gładki F2 na H09. Schowek pod siedziskiem pozostawić pusty dla kanału. Bez bazy
+    robota i bez lustra.
+  scenariusz: Opiekun idzie za dzieckiem od schodów do łazienki. Nie wstawiać konsoli przy H04. Przy D-2.03 stosować odbojnik poza pasem ruchu.
+    Otwarcie O8 sprawdzić z obniżonym siedziskiem lub dolnym polem stałym.
+  sterowanie: KL15.1 K6 • KL15.2 KN1+KN2. PIR06 i PIR07 wyzwalają tylko światło drogi nocnej. Nie wyłączać ręcznie włączonego K6. Przy awarii
+    PIR pozostaje klawisz.
+  koordynacja: AP03 dostępny z pełnej posadzki. Sprawdzić pokrycie przy biurkach i TV przy zamkniętych drzwiach. Bez drugiego AP przed pomiarem.
+    Transfer do 2.03 i 2.07, bez nawiewnika w holu.
+  widok: Południe • pas ruchu / H04
+  elementy: [H03, H09, H04]

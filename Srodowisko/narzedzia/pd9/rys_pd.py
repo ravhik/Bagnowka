@@ -1,4 +1,8 @@
-from inst_pd import *
+import os
+if os.environ.get('BAG_PD10')=='1':
+ from punkty_pd10 import *
+else:
+ from inst_pd import *
 from bagnowka.cad import Rys
 import sys
 A='A-SCIANA-PRZEKROJ';W='W-MEBLE';N='A-NAD';F='W-FRONTY';Z='W-ZABUDOWA';K='K-STREFA'

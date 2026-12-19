@@ -1,0 +1,75 @@
+# 2.03  /  Łazienka z sauną  /  PD10
+
+Wygenerowano z danych pokoju i PW IS. Propozycja do uzgodnień. X/Y w mm od osi 1/A, H od posadzki +3,23. Wysokości ujemne dotyczą warstw podłogi. Długości i kable z rev2/PD09 wymagają aktualnego pomiaru. Wspólne oznaczenia trasy przy reflektorach oznaczają jedno zasilanie szyny.
+
+## Elektryka, automatyka i teletechnika
+
+KL18 na zewnątrz • 1 ogólne, 2 lustro i długie W13 z limitem 30 min, 3 cokół, 4 wnęka. MW7 tylko nocne przy AUTO. Panel PN5 i W16 na ścianie holu naprzeciw drzwi. W16 wyłącznie sterownik pieca, sygnał pracy do IO2.
+
+| ID | X | Y | H | Obwód | Sterowanie | Kabel | Typ | Baza m | Funkcja |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ŁP2.03.02 | 11600 | -7030 | 2500 | RP1-Q01 | IO1.DO06 → DM3.1 | C150 | YDYp 3×1,5 | 12 | Oprawa główna łazienki IP44 (1/3), home-run |
+| ŁP2.03.03 | 10560 | -7060 | 2500 | RP1-Q01 | IO1.DO06 → DM3.1 | C362 | YDYp 3×1,5 | 3 | Oprawa ogólna łazienki IP44 (2/3) |
+| ŁP2.03.01 | 10560 | -7690 | 2500 | RP1-Q01 | IO1.DO06 → DM3.1 | C363 | YDYp 3×1,5 | 5 | Oprawa ogólna łazienki IP44 (3/3) |
+| ŁP2.03.04 | 7846 | -6300 | 1465 | RP1-Q01 | IO1.DO07 | C361 | YDYp 4×1,5 | 10 | LED nad lustrem 230 V; mata W13 na osobnym wyjściu IO1.DO10 [rev2] |
+| ŁP2.03.05 | 8090 | -6300 | 298 | RP1-Q02 | PWM1.CH1-2 | C152 | YDYp 3×2,5 (24 V DC) | 11 | Taśma LED CCT nocna w zabudowie, ≈2 m, ≤30 W, IP65 |
+| ŁP2.03.06 | 11730 | -6760 | 1304 | RP1-Q01 | IO1.DO08 | C364 | YDYp 3×1,5 | 11 | Odcinek LED przy zabudowie, stały poziom; zasilacz 24 V 30 W w szafce łazienki (rewizja) |
+| Sa1 | 8620 | -7650 | 817 | RP1-Q01 | IO1.DO09 | C153 | YDYp 3×1,5 | 7 | LED pod ławką sauny IP67, ≤90 °C; zasilacz 24 V poza kabiną; w kabinie przewód silikonowy |
+| KL18 | 11200 | -8574 | 1050 | — (SELV 24 V z PS24) | k1→IO1.DI05; k2→IO1.DI06; k3→PWM1.IN3; k4→IO1.DI07 | C160 | U/UTP Cat.6 | 10 | Stacja 4-klaw.: k1 ŁP-main, k2 lustro: krótko LED ŁP2.03.04, długo mata W13 (30 min), k3 ŁP2.03.05 / tryb, k4 ŁP2.03.06 [rev2] |
+| MW7 | 10050 | -7480 | 2500 | — (SELV 24 V z PS24) | IO1.DI08 + PWM1.IN4 | C154 | U/UTP Cat.6 | 10 | Obecność • sygnał do IO1 i PWM1. W AUTO uruchamia tylko cokół. Nie wygaszać ręcznie wybranej sceny. |
+| GN38 | 7815 | -6800 | 1070 | RP1-Q06 | — | C155 | YDYp 3×2,5 | 8 | Podwójne w zabudowie umywalkowej IP44 |
+| GN61 | 7815 | -5370 | 1070 | RP1-Q06 | — | C398 | YDYp 3×2,5 | 3 | Podwójne IP44, ściana zachodnia łazienki |
+| W14 | 12165 | -6090 | 440 | RP1-Q13 | zezwolenie RP1/IO2.DO08 | C161 | YDYp 3×2,5 | 8 | Grzejnik elektryczny łazienki 600 W (B2), termostat własny |
+| W15 | 8040 | -6950 | 400 | RP1-Q21 | zrzut K-ZN1 (w RG-E na RG-Q02) ← RG/IO2.DO07 [rev2] | C162 | 5×4 do sterowania • odcinek pieca wg DTR | 7 | Rezerwa SW60E 6 kW. Zmiana Q21 do weryfikacji WE. |
+| W16 | 10700 | -10797 | 1500 | RP1-Q21 | SA-FB → IO2.DI11 | C163 C336 | Peszel Ø32 + przewód producenta | 3 | Sterownik sauny; SA-FB styk pracy → RP1 IO2.DI11 |
+| W13 | 7815 | -6300 | 1450 | RP1-Q01 | IO1.DO10 (osobne wyjście) [rev2] | C361 | — | — | Mata antyparowa za lustrem — z puszki lustra ŁP2.03.04 |
+| TS13 | 10010 | -8304 | 1500 | — (24 V z LS) | → LS03 strefa Z2 (sterujący) | C159 | YTKSY 2×2×0,8 | 9 | Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z2 (2.03) [rev2] |
+| TP06 | 10500 | -6400 | -12 | — | → TS13 wejście FS | PD6-NTC | — | — | Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny |
+| OKD01 | 8750 | -5313 | 2009 | — (SATEL) | Z18 | C253 | YTKSY 2×2×0,5 | 21 | Kontakt okna dachowego O10, zobacz widok dachu A03 na E07. |
+| OKD02 | 10785 | -5313 | 2009 | — (SATEL) | Z19 | C254 | YTKSY 2×2×0,5 | 23 | Kontakt okna dachowego O10, zobacz widok dachu A03 na E07. |
+| ZA07 | 8150 | -6250 | 0 | — (SATEL) | Z40 | C276 | YTDY 6×0,5 | 18 | Czujnik zalania, szafka umywalkowa; sygnał do odcięcia wody. |
+| AU06 | 10110 | -8040 | 2500 | — | wzmacniacz strefowy AUDIO-2.07 | C232 | OFC 2×1,5 | 11 | Głośnik, strefa 4, łazienka. |
+| AU07 | 8460 | -7600 | 2020 | — | wzmacniacz strefowy AUDIO-2.07 | C233 | OFC 2×1,5 | 8 | Głośnik, strefa 4, sauna. |
+| ŁP2.03.08 | 11640 | -7690 | 2500 | RP1-Q01 | IO1.DO06 → DM3.1 | PD2-ŁP2.03.08 | YDYp 3×1,5 | pomiar | downlight 60° |
+| PN5 | 11000 | -10797 | 1450 | PoE | SW-A port otwarty | PD2-PN5 | U/UTP kat.6 | pomiar | Panel PoE po suchej stronie |
+
+## Zmiany położenia wobec PD09
+
+| ID | PD09 XYZ | PD10 XYZ | Powód |
+| --- | --- | --- | --- |
+| MW7 | [10075, -7240, 2500] | [10050, -7480, 2500] | Nad dojściem, czujnik z maską korytarza. Nie kończyć kąpieli od braku ruchu. |
+| GN38 | [7815, -6820, 975] | [7815, -6800, 1070] | Przy końcu blatu, 80 od lustra. Sprawdzić kołnierz opaski sauny i strefę. |
+| GN61 | [7815, -5470, 1040] | [7815, -5370, 1070] | Przy odkładaniu, poza lustrem. Ładowarka poza mokrą osią umywalki. |
+| W16 | [9840, -6950, 1600] | [10700, -10797, 1500] | Na SP09 po suchej stronie, naprzeciw łazienki. Pełna posadzka przed panelem, poza balustradą. Sterowanie piecem wyłącznie lokalnie po oględzinach kabiny. |
+| ZA07 | [8150, -6250, 10] | [8150, -6250, 0] | Sonda na posadzce pod syfonem, dostęp po wysunięciu szuflady. |
+| AU06 | [10155, -7980, 2500] | [10110, -8040, 2500] | Poza drzwiami sauny i osią głównego światła. |
+| PN5 | [9940, -8574, 1450] | [11000, -10797, 1450] | Na SP09 po suchej stronie, naprzeciw łazienki. Pełna posadzka przed panelem, poza balustradą. Sterowanie piecem wyłącznie lokalnie po oględzinach kabiny. |
+
+## Oświetlenie podstawowe i lustro
+
+| ID | lm | W | Barwa | Ra | IP |
+| --- | --- | --- | --- | --- | --- |
+| ŁP2.03.02 | 1200 | 15.0 | 3000 K | ≥ 90 | IP44 |
+| ŁP2.03.03 | 1200 | 15.0 | 3000 K | ≥ 90 | IP44 |
+| ŁP2.03.01 | 1200 | 15.0 | 3000 K | ≥ 90 | IP44 |
+| ŁP2.03.04 | 1320 | 13.2 | 3000 K | ≥ 90 | IP44 |
+| ŁP2.03.08 | 800 | 10.0 | 3000 K | ≥ 90 | IP65 |
+
+## Sanitarne
+
+W-2.03 przy natrysku. Osobny niski wyciąg kabiny pod ławą. Dopływ nad piecem do projektu dostawcy. Nie chłodzić posadzki. TP06 w wymiennej rurce. ZA07 do SATEL, odcięcie wody niezależne od sieci.
+
+| Terminal | PW XY | PD10 XY | m³/h | Przewody |
+| --- | --- | --- | --- | --- |
+| W-2.03 | [10300.0, -6400.0] | [11050, -7410] | 50 | 2 × Ø90 okrągła w poddaszu |
+| W-2.03S | [8700.0, -7300.0] | [8700, -8145] | 30 | 1 × Ø90 okrągła w poddaszu |
+
+Parametry odniesienia CO-02. Po zmianie geometrii pól wymagane obliczenia cieplne i hydrauliczne.
+
+| Pętla | Strefa PW | Rodzaj | Rozstaw mm | PW m | PW W | PW l/h | Chłodzenie |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| CO03.04 | TS13 | podłoga | 100 | 62.8 | 258 | 47.8 | nie |
+| CO03.05 | TS13 | podłoga | 100 | 62.7 | 258 | 47.8 | nie |
+| CO03.06 | TS13 | ściana | 100 | 29.4 | 101 | 17.4 | nie |
+
+Wanna W1, WC3, U3 i N2 do KS1. Zsyp WK-01 Ø300 w osi 11920 / −6760 zgodnej z 1.03. Rozdzielić od rur i przepustów. Nie uruchamiać sauny z HA.

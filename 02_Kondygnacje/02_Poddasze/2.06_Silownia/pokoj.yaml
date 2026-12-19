@@ -1,0 +1,208 @@
+pomieszczenie: '2.06'
+nazwa: Siłownia i gry
+kondygnacja: Poddasze
+rewizja: PD10
+status: Do akceptacji • koordynacja, bez zgody na realizację
+meble:
+  T01: [bieg, 12925, -16700, 730, 1630, 1380, S, Domyos T520B • kierunek południe, null]
+  T03: [hantle, 10160, -15910, 450, 1540, 952, E, Hantle i kettle przy zachodnim skosie, null]
+  T06: [pingpong, 9510, -11570, 1520, 600, 1725, S, TTT 130.2 • złożony bez siatki, null]
+  T07: [skrzynia, 9480, -12220, 500, 600, 400, E, Skrzynia • pozycja spoczynkowa, null]
+  T08: [grpark, 10670, -16150, 130, 2000, 390, N, Corength 2 m Ø28 • pozycja spoczynkowa, null]
+  T12: [b500, 11680, -14790, 350, 1300, 500, N, Bench 500 składana • ławka ruchoma, null]
+  T14: [regal, 10155, -13800, 300, 1440, 740, E, Woda i ręczniki od strony stołu, null]
+  T15: [ekran, 13200, -17155, 980, 90, 1830, N, TV 43″ na uchwycie • na wschód od O9, null]
+  T16: [lustro, 13700, -12880, 1600, 38, 1950, S, Lustro 1600 × 1830 z osłoną na czas gry, null]
+  T05: [futbol, 15470, -16940, 1210, 950, 800, N, Garlando F-1 • drążki teleskopowe, null]
+  T17: [gk, 13020, -12842, 425, 1895, 0, N, Osłona pionu • niezależne podparcie W17 do uzgodnienia, null]
+  T20: [talerze, 10165, -17060, 450, 1020, 560, E, 'Talerze, maty i rollery pod skosem', null]
+  T04: [gorilla, 11245, -16735, 560, 1200, 1950, N, 'Gorilla Sports 2974 • wyciąg górny i dolny, siedzisko na północ', null]
+wentylacja:
+  N-2.06: [13450, -13900]
+punkty:
+  Si1a:
+    xyz: [12710, -11920, 2650]
+    grupa: L
+    obwod: RP1-Q03
+    ster: IO2.DO05
+    kabel: [C176, 'YDYp 3×1,5', '12']
+    funkcja: SLV 1F • 2 × GU10 7 W
+    oprawa: [1240, 14.0, 3000 K, ≥ 90, IP20]
+  Si1b:
+    xyz: [14050, -15000, 2650]
+    grupa: L
+    obwod: RP1-Q03
+    ster: IO2.DO05
+    kabel: [C177, 'YDYp 3×1,5', '5']
+    funkcja: SLV 1F • 6 × GU10 7 W
+    oprawa: [3720, 42.0, 3000 K, ≥ 90, IP20]
+  Si2a:
+    xyz: [10410, -13760, 98]
+    grupa: L
+    obwod: RP1-Q02
+    ster: PWM2.CH2
+    kabel: [C178, 'YDYp 3×2,5 (24 V DC)', '13']
+    funkcja: Akcent w meblu • długość wg PD09
+  Si2b:
+    xyz: [10570, -15490, 122]
+    grupa: L
+    obwod: RP1-Q02
+    ster: PWM2.CH2
+    kabel: [C357, 'YDYp 2×2,5 (24 V, mostek)', '3']
+    funkcja: Akcent w meblu • długość wg PD09
+  Si2c:
+    xyz: [10410, -12930, 98]
+    grupa: L
+    obwod: RP1-Q02
+    ster: PWM2.CH2
+    kabel: [C358, 'YDYp 2×2,5 (24 V, mostek)', '10']
+    funkcja: Akcent w meblu • długość wg PD09
+  KL23:
+    xyz: [11700, -10947, 1050]
+    grupa: K
+    obwod: — (SELV 24 V z PS24)
+    ster: k1→IO2.DI06; k2→PWM2.IN3; k3→IO2.DI07
+    kabel: [C182, U/UTP Cat.6, '7']
+    funkcja: 'Stacja 3-klaw.: k1 Si1, k2 Si2, k3 PDLC W18'
+  GN44:
+    xyz: [13350, -17155, 1450]
+    grupa: G
+    obwod: RP1-Q09
+    ster: —
+    kabel: [C180, 'YDYp 3×2,5', '15']
+    funkcja: 'RTV: 2 × 2P+Z (pierwszy zestaw)'
+  GN66:
+    xyz: [14440, -17155, 300]
+    grupa: G
+    obwod: RP1-Q09
+    ster: —
+    kabel: [C403, 'YDYp 3×2,5', '4']
+    funkcja: 'RTV: 2 × 2P+Z (drugi zestaw)'
+  GN67:
+    xyz: [10125, -13760, 907]
+    grupa: G
+    obwod: RP1-Q09
+    ster: —
+    kabel: [C404, 'YDYp 3×2,5', '7']
+    funkcja: Podwójne naprzeciw RTV
+  GN68:
+    xyz: [10125, -16280, 800]
+    grupa: G
+    obwod: RP1-Q09
+    ster: —
+    kabel: [C405, 'YDYp 3×2,5', '5']
+    funkcja: Podwójne naprzeciw RTV (południe)
+  GN45:
+    xyz: [11220, -10947, 350]
+    grupa: G
+    obwod: RP1-Q09
+    ster: —
+    kabel: [C181, 'YDYp 3×2,5', '6']
+    funkcja: Baza robota (rezerwa), przy wejściu do siłowni
+    bylo_PD09: [9425, -11930, 300]
+    cel: Na prawo od złożonego stołu, przed wejściem w strefę ćwiczeń.
+  GN43:
+    xyz: [13780, -17155, 300]
+    grupa: G
+    obwod: RP1-Q14
+    ster: —
+    kabel: [C179, 'YDYp 3×2,5', '15']
+    funkcja: 'Bieżnia: gniazdo 2P+Z 16 A, obwód wydzielony B2'
+    bylo_PD09: [13900, -17155, 300]
+    cel: Obok bieżni po stronie TV, przewód wzdłuż cokołu poza pasem zejścia.
+  W17:
+    xyz: [14085, -12832, 2240]
+    grupa: G
+    obwod: z AC-Z
+    ster: —
+    kabel: [C183, 'H07RN-F 4G1,5 od AC-Z + rury Cu w otulinie', '8']
+    funkcja: Split na SP07 nad lustrem. Kierownica wzdłuż przejścia, uzgodnić AC-Z i skropliny.
+  N9:
+    xyz: [12840, -17200, 2070]
+    grupa: T
+    obwod: RP1-Q03
+    ster: RP1/IO2.DO07 → W18
+    kabel: [C184, —, —]
+    funkcja: Folia PDLC w glifie O9 (mleczna po wyłączeniu, przezierna po załączeniu)
+  TS16:
+    xyz: [11260, -10947, 1500]
+    grupa: K
+    obwod: — (24 V z LS)
+    ster: → LS03 strefa Z5 (sterujący)
+    kabel: [C411, 'YTKSY 2×2×0,8', '6']
+    funkcja: Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z5 (2.06) [rev2]
+  TH04:
+    xyz: [11390, -10947, 1500]
+    grupa: K
+    obwod: —
+    ster: GW-RP1 (RS-485)
+    kabel: [C286, U/UTP Cat.6, '9']
+    funkcja: Czujnik CO₂/RH/T (NDIR) Modbus RTU 24 V • identyfikować przez PD/TH04
+    bylo_PD09: [11440, -10947, 1500]
+    cel: Pomiar przy wejściu, z dala od W17 i okna. Poza obrysem T06 i słupem.
+  OKD04:
+    xyz: [16213, -14579, 1945]
+    grupa: T
+    obwod: — (SATEL)
+    ster: Z20
+    kabel: [C256, 'YTKSY 2×2×0,5', '31']
+    funkcja: Kontakt okna dachowego O10, zobacz widok dachu A03 na E07.
+  LAN07:
+    xyz: [13530, -17155, 1450]
+    grupa: T
+    obwod: —
+    ster: 'SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)'
+    kabel: [C217 C218, U/UTP Cat.6, '31']
+    funkcja: RTV, dwa niezależne porty.
+  HD03:
+    xyz: [13950, -17155, 1450]
+    grupa: G
+    obwod: —
+    ster: przepust ekran ↔ szafka RTV
+    kabel: [C219, Peszel Ø50 z pilotem, '3']
+    funkcja: Przepust TV do wylotu serwisowego przy GN66
+  AU08:
+    xyz: [13150, -15850, 2650]
+    grupa: T
+    obwod: —
+    ster: wzmacniacz strefowy AUDIO-2.07
+    kabel: [C234, 'OFC 2×1,5', '11']
+    funkcja: Głośnik, strefa 5, lewy.
+    bylo_PD09: [13160, -15800, 2650]
+    cel: Para przy osi TV, po wewnętrznej stronie szyn. Sprawdzić średnicę i kierunkowość.
+  AU09:
+    xyz: [13750, -15850, 2650]
+    grupa: T
+    obwod: —
+    ster: wzmacniacz strefowy AUDIO-2.07
+    kabel: [C235, 'OFC 2×1,5', '17']
+    funkcja: Głośnik, strefa 5, prawy.
+    bylo_PD09: [13740, -15800, 2650]
+    cel: Kanał wschodni symetryczny względem kalenicy, wewnątrz Si1b/c.
+  Si1c:
+    xyz: [12850, -15500, 2650]
+    grupa: L
+    obwod: RP1-Q03
+    ster: IO2.DO05
+    kabel: [PD2-Si1c, 'YDYp 3×1,5', pomiar]
+    funkcja: SLV 1F • 4 × GU10 7 W
+    oprawa: [2480, 28.0, 3000 K, ≥ 90, IP20]
+  CZ-PD6:
+    xyz: [12835, -13150, 2650]
+    grupa: K
+    obwod: PS24 • rezerwa
+    ster: IO2.DI16
+    kabel: [PD2-CZ-PD6, 24 V do doboru, pomiar]
+    funkcja: Obecność trening
+projekt:
+  temat: Trening bez przestawiania urządzeń
+  wykonczenie: T04 mechaniczny wg P-144. Guma na posadzce po kontroli oporu cieplnego. Dąb przy ręcznikach, grafit przy sprzęcie. Lustro T16 ze
+    ścięciem i osłoną. TV bez wnęki. Widok z T01 na ekran poza O9.
+  scenariusz: Bieg wyłącznie przy pustym polu za pasem. Wolny gryf i tenis to odrębne tryby. Bez wymogu przesuwania urządzeń do codziennego biegu.
+    Nie ćwiczyć nad głową pod szynami. O9 i kotwienie T04 wymagają próby przed zakupem.
+  sterowanie: KL23 • Si1, Si2, PDLC. CZ-PD6 tylko odczyt. Wyłączenie światła ręczne, bez automatycznego wygaszenia w treningu. GN43 osobno dla
+    T01. LAN07 i HD03 obok uchwytu, dostęp po odchyleniu TV.
+  koordynacja: Nawiew na otwarte pole przed bieżnią, poza osią głowy biegacza. W17 nad lustrem, serwis od dołu, potwierdzić strugę i skropliny.
+    Blokada chłodzenia podłogi od punktu rosy. Bez dodatkowego obwodu wyciągu.
+  widok: Południe • ekran, okno i skosy
+  elementy: [T04, T01, T15, T05, T20]

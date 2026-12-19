@@ -1,0 +1,176 @@
+pomieszczenie: '2.04'
+nazwa: Pokój syna • konstrukcje
+kondygnacja: Poddasze
+rewizja: PD10
+status: Do akceptacji • koordynacja, bez zgody na realizację
+meble:
+  C01: [sen, 12360, -6180, 2090, 1480, 920, W, TARVA 202.499.43 • materac 140 × 200 i stelaż, 1850]
+  C02: [szafa, 13720, -8740, 1680, 620, 2370, N, Wnęka • trzy pola, 5900]
+  C03: [biurko, 16720, -6800, 740, 1700, 740, W, Pracownia konstrukcji, 1850]
+  C04: [powrot, 14900, -5100, 1820, 450, 740, S, Płytkie szuflady modeli pod ciągłym skosem, 4850]
+  C05: [naroznik, 16720, -5100, 740, 450, 740, S, Łącznik L pod skosem, 480]
+  C07: [noc, 12350, -6560, 350, 360, 450, E, Szafka nocna, 490]
+  C08: [fotel, 16050, -6400, 570, 570, 920, E, Fotel obrotowy, 850]
+  C09: [dywan, 13300, -7650, 2400, 1600, 12, S, Tkanie • szałwia, 750]
+wentylacja:
+  N-2.04: [15100, -7580]
+punkty:
+  P4:
+    xyz: [14300, -8600, 2220]
+    grupa: L
+    obwod: RP1-Q03
+    ster: stałe (czujnik meblowy)
+    kabel: [C165, 'YDYp 3×1,5', '13']
+    funkcja: Szafa • kontaktron lokalny i zasilacz 30 W
+  P2.04.2:
+    xyz: [15700, -5065, 93]
+    grupa: L
+    obwod: RP1-Q02
+    ster: PWM2.CH1
+    kabel: [C356, 'YDYp 3×2,5 (24 V DC)', '16']
+    funkcja: Akcent w meblu • długość wg PD09
+  LN04:
+    xyz: [12315, -6810, 250]
+    grupa: L
+    obwod: RP1-Q03
+    ster: IO2.DO02
+    kabel: [C393, 'YDYp 3×1,5', '14']
+    funkcja: Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K, przy łóżku; zasilanie z wyjścia DO [rev2]
+  KL19:
+    xyz: [12315, -6400, 700]
+    grupa: K
+    obwod: — (SELV 24 V z PS24)
+    ster: k1→IO2.DI02; k2→PWM2.IN1
+    kabel: [C168, U/UTP Cat.6, '13']
+    funkcja: 'Stacja 2-klaw. przy łóżku: k1 P3, k2 P2.04.2'
+    bylo_PD09: [12315, -6360, 700]
+    cel: Nad szafką h450 od strony poduszki, 230 poniżej gniazd. Sterowanie z łóżka.
+  KL20:
+    xyz: [13550, -8068, 1050]
+    grupa: K
+    obwod: — (SELV 24 V z PS24)
+    ster: k1→IO2.DI03; k2→PWM2.IN2
+    kabel: [C169, U/UTP Cat.6, '12']
+    funkcja: Stacja 2-klaw. • szyna i akcent
+  PNO04:
+    xyz: [12315, -7030, 200]
+    grupa: K
+    obwod: — (SELV 24 V z PS24)
+    ster: IO2.DI09
+    kabel: [C392, U/UTP Cat.6, '13']
+    funkcja: Czujnik ruchu przypodłogowy 12–24 V, wąskie pole, wyjście NO → LN04
+  GN39:
+    xyz: [17475, -6500, 920]
+    grupa: G
+    obwod: RP1-Q07
+    ster: —
+    kabel: [C166, 'YDYp 3×2,5', '19']
+    funkcja: 'Biurko: 4 × 2P+Z'
+    bylo_PD09: [17475, -6030, 920]
+    cel: Obok ekranu 580 mm, dostęp od góry blatu. Osobne ramki SELV i sieciowe. Zachować wolną przestrzeń na wtyki.
+  GN40:
+    xyz: [12315, -6400, 930]
+    grupa: G
+    obwod: RP1-Q07
+    ster: —
+    kabel: [C167, 'YDYp 3×2,5', '13']
+    funkcja: 'Nocne: 2 × 2P+Z + USB-C PD'
+    bylo_PD09: [12315, -6150, 915]
+    cel: Oś przy szafce nocnej poza obrysem ramy i poduszek. Oddzielna puszka nad klawiszem.
+  GN70:
+    xyz: [15810, -8070, 300]
+    grupa: G
+    obwod: RP1-Q07
+    ster: —
+    kabel: [C407, 'YDYp 3×2,5', '3']
+    funkcja: Podwójne przy zabudowie (wschód)
+  GN72:
+    xyz: [16240, -4619, 945]
+    grupa: G
+    obwod: RP1-Q07
+    ster: —
+    kabel: [C409, 'YDYp 3×2,5', '6']
+    funkcja: Podwójne, ściana północna
+  TS14:
+    xyz: [13550, -8068, 1500]
+    grupa: K
+    obwod: — (24 V z LS)
+    ster: → LS03 strefa Z3 (sterujący)
+    kabel: [C288, 'YTKSY 2×2×0,8', '12']
+    funkcja: Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z3 (2.04) [rev2]
+  KT16:
+    xyz: [17610, -7390, 2130]
+    grupa: T
+    obwod: — (SATEL)
+    ster: Z16
+    kabel: [C251, 'YTKSY 2×2×0,5', '28']
+    funkcja: Kontaktron O8 • górny profil
+  LAN05:
+    xyz: [17475, -5400, 920]
+    grupa: T
+    obwod: —
+    ster: 'SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)'
+    kabel: [C213 C214, U/UTP Cat.6, '28']
+    funkcja: Biurko, dwa niezależne porty.
+    bylo_PD09: [17475, -6360, 920]
+    cel: Obok ekranu 580 mm, dostęp od góry blatu. Osobne ramki SELV i sieciowe. Zachować wolną przestrzeń na wtyki.
+  P3a:
+    xyz: [13335, -7090, 2500]
+    grupa: L
+    obwod: RP1-Q03
+    ster: IO2.DO01 → DM2.1
+    kabel: [C164, 'YDYp 3×1,5', '15']
+    funkcja: SLV PURI • GU10 TE 3000 K • a
+    oprawa: [620, 7.0, 3000 K, ≥ 90, IP20]
+  P3b:
+    xyz: [13881, -7090, 2500]
+    grupa: L
+    obwod: RP1-Q03
+    ster: IO2.DO01 → DM2.1
+    kabel: [C164, 'YDYp 3×1,5', '15']
+    funkcja: SLV PURI • GU10 TE 3000 K • b
+    oprawa: [620, 7.0, 3000 K, ≥ 90, IP20]
+  P3c:
+    xyz: [14427, -7090, 2500]
+    grupa: L
+    obwod: RP1-Q03
+    ster: IO2.DO01 → DM2.1
+    kabel: [C164, 'YDYp 3×1,5', '15']
+    funkcja: SLV PURI • GU10 TE 3000 K • c
+    oprawa: [620, 7.0, 3000 K, ≥ 90, IP20]
+  P3d:
+    xyz: [14973, -7090, 2500]
+    grupa: L
+    obwod: RP1-Q03
+    ster: IO2.DO01 → DM2.1
+    kabel: [C164, 'YDYp 3×1,5', '15']
+    funkcja: SLV PURI • GU10 TE 3000 K • d
+    oprawa: [620, 7.0, 3000 K, ≥ 90, IP20]
+  P3e:
+    xyz: [15519, -7090, 2500]
+    grupa: L
+    obwod: RP1-Q03
+    ster: IO2.DO01 → DM2.1
+    kabel: [C164, 'YDYp 3×1,5', '15']
+    funkcja: SLV PURI • GU10 TE 3000 K • e
+    oprawa: [620, 7.0, 3000 K, ≥ 90, IP20]
+  P3f:
+    xyz: [16065, -7090, 2500]
+    grupa: L
+    obwod: RP1-Q03
+    ster: IO2.DO01 → DM2.1
+    kabel: [C164, 'YDYp 3×1,5', '15']
+    funkcja: SLV PURI • GU10 TE 3000 K • f
+    oprawa: [620, 7.0, 3000 K, ≥ 90, IP20]
+projekt:
+  temat: Pracownia modeli i miejsce na podłodze
+  wykonczenie: 'C04 o głębokości 450 na konstrukcje i segregatory. Podział na trzy sekcje. C03 zostawić na komputer i pracę ręczną. Szałwia #829382,
+    F2 na blacie, F4 na pełnych frontach. Niskie szuflady dla dziecka.'
+  scenariusz: Druga osoba dochodzi do C02 poza krzesłem. O8 otwierać na zawiasie południowym z ogranicznikiem. C04 wysuwa się o 350. Przy zmianie
+    hobby płytki powrót staje się półką drukarki i książek.
+  sterowanie: KL20 na czole ściany przy klamce i KL19 przy łóżku • szyna oraz akcent C04. PNO04 steruje LN04. P4 z kontaktronem. Lampa do modeli
+    i komputer w GN39, dwa niezależne tory LAN05.
+  koordynacja: Nawiew przed C02 skierować wzdłuż sufitu ku wolnej podłodze, poza twarzą przy C03. Wersja P-110 bez O10c i OKD03 wymaga uzgodnienia
+    z PB. Pozostawienie okna wymaga przywrócenia kontaktronu.
+  widok: Wschód • pracownia
+  elementy: [C03, C05, C08]

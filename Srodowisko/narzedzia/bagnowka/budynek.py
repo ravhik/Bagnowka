@@ -229,7 +229,24 @@ class Budynek:
         else:
             z0 = R["strop"][1] if s["klasa"] in ("zewn", "nosna") else R["posadzka_pietra"]
             gr = s.get("gora")
-            if gr == "kolanko":
+            if k == "PZ6" and otw:
+                # IFC: odejmowanie otworów O8 od złożonej siatki pod koszem
+                # potrafi zostawić pełną ścianę. Rozdziel bryłę już u źródła.
+                for pole, dol, od, mat in (
+                    (g, z0, 400, "Ś1"),
+                    (self._powloka(k).intersection(box(*self._obrys_dachu())),
+                     R["wierzch_ocieplenia_parteru"], self.da["pokrycie_pion"] + 5, "TYNK_ZEWN"),
+                ):
+                    for o in otw:
+                        pas = self.otwor_pelny(o)
+                        fragment = pole.intersection(pas)
+                        parapet, nad = o["z"]
+                        if fragment.area > 1:
+                            cz.append(wyciag(fragment, dol, parapet, mat, nazwa="podokiennik"))
+                            cz.append(self.pod_dachem(fragment, nad, od, mat, nazwa="nad oknem"))
+                        pole = pole.difference(pas)
+                    cz.append(self.pod_dachem(pole, dol, od, mat, nazwa="pas międzyokienny"))
+            elif gr == "kolanko":
                 cz.append(wyciag(g, z0, R["wieniec_W2"][1], "Ś1", nazwa="mur z tynkiem"))
             elif gr == "sufit":
                 cz.append(wyciag(g, z0, R["posadzka_pietra"] + R["sufit_pietra"], "GK", nazwa="obudowa GK"))
@@ -237,7 +254,7 @@ class Budynek:
                 cz.append(wyciag(g, z0, gr, "Ś1", nazwa="mur z tynkiem"))
             else:
                 cz.append(self.pod_dachem(g, z0, 400 if s["klasa"] in ("zewn", "nosna") else self.da["grubosc_pion"], "GK" if s["klasa"] == "gk" else "Ś1", nazwa="mur z tynkiem"))
-            if not oc.is_empty:
+            if not oc.is_empty and not (k == "PZ6" and otw):
                 cz.append(self.pod_dachem(self._powloka(k).intersection(box(*self._obrys_dachu())), R["wierzch_ocieplenia_parteru"], self.da["pokrycie_pion"] + 5, "TYNK_ZEWN", nazwa="ocieplenie"))
         dl = sum(max(r[2] - r[0], r[3] - r[1]) for r in s["rdzen"])
         gb = min(s["rdzen"][0][2] - s["rdzen"][0][0], s["rdzen"][0][3] - s["rdzen"][0][1])

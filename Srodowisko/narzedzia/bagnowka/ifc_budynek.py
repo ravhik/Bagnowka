@@ -370,7 +370,7 @@ class IfcBudynek(Ifc):
                 self.pset(e, "Pset_WallCommon", IsExternal=False, LoadBearing=False, Reference="GK")
         for k, p in d["kanaly"].items():
             do(p["system"], self.element("IfcDuctSegment", "RIGIDSEGMENT", f"KAN-{k}", p["opis"], self.rep([rura(p["pkt"], p["d"] / 2, "SZARY", n=20, nazwa=k)]), pom=p["pom"], dane=dict(Zrodlo="PW IS wyd. 0", Srednica=int(p["d"]))))
-        ins = json.loads((S.PROJEKT / "Projekt sanitarny/_generator/inst.json").read_text(encoding="utf-8"))
+        ins = json.loads((S.PROJEKT / "00_Wejscie/Projekt sanitarny/_generator/inst.json").read_text(encoding="utf-8"))
         strefa = set(self.m.pom) | set(getattr(self.b, "migracja_instalacji", ()))
         for v in ins["vent"]:
             pom = v["pom"].rstrip("S")
