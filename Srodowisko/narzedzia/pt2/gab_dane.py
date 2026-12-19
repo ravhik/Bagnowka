@@ -1,0 +1,362 @@
+# -*- coding: utf-8 -*-
+"""Gabinet 1.04 (pokój programisty, gościnny, w przyszłości druga sypialnia) — koncepcja Bramki 1 i 2 z nakładką Smart Home,
+rev. 2 (2026-12-19, po uwagach inwestora do rev. 1). Jedno źródło geometrii dla rysunków (cad_gabinet.py), wizualizacji
+(render_gabinet.py, Blender) i testu (Srodowisko/testy/test_gab_kolizje.py). Czysty Python — czyta go też Python Blendera.
+
+Układ osi 1/A [mm], z od posadzki ±0,00. Lica ścian = budynek.yaml (rdzeń wg PW K) + tynk 15 mm. Wymiary sprzętu z kart
+producentów (LEGO, Bambu Lab) albo oznaczone jako „założenie” / „do potwierdzenia”.
+
+Wytyczne inwestora (2026-12-19): gabinet programisty; na ścianie od łazienki kanapa rozkładana dla gości, na starość druga sypialnia
+z łóżkiem 140 (szafka nocna z łącznikiem światła górnego, lampka ze światłem nocnym); biurko 180 × 80, monitor panoramiczny + laptop,
+fotel ergonomiczny na kółkach; oświetlenie centralne + lampka na monitorze; na ścianie od pralni komoda na dokumenty; drukarka 3D
+Bambu Lab P1S; podświetlana witryna na największe auta LEGO; roślina.
+Uwagi do rev. 1: kanapa dosunięta do narożnika; przy kanapie stoliczek (nie szafka nocna), bliżej okna; łącznik światła bliżej okna —
+w wersji z łóżkiem 140 nad szafką nocną; na ścianie z witryną TV 65″ nad komodami; drukarka na podłodze albo w stabilnej szafie
+(podłoże, które nie buja się podczas pracy); najwyższa jakość modeli.
+
+Rozwiązanie rev. 2:
+  • kanapa DL w narożniku płd.-wsch.; przy jej wsch. końcu, przy oknie O3, stoliczek Ø 400 — w wariancie S w tym samym miejscu
+    szafka nocna 380 × 380, nad nią KL4 (światło górne, lampka), GN8 z USB-C, za nią gniazdo lampki GN8a;
+  • ściana zach.: witryna LEGO przy oknie O4 + komody (lowboard 1650 × 450 × 700 na cokole, kotwione do SW11) z TV 65″ na zabudowie
+    z płyt z LED na obwodzie (preferencja inwestora z sypialni 1.07); drukarka P1S we wnęce komody M1 przy drzwiach — stoi na płycie
+    granitowej na sztywnym dnie korpusu, który stoi na posadzce i jest przykręcony do muru (nie buja się); AMS obok w szufladzie M2;
+  • łóżko wariantu S zagłówkiem do ściany wsch., bokiem przy ścianie łazienki — w obrysie rozłożonej kanapy.
+"""
+import math
+
+H = 2800                    # światło parteru (strop monolityczny, bez sufitu podwieszanego)
+XW = 13915                  # lico ściany zach. SW11 / SZ15 (rdzeń 13900 + 15)
+XE = 17625                  # lico ściany wsch. SZ17 (rdzeń 17640 − 15)
+YN = -3784                  # lico ściany płn. SZ16 (rdzeń −3769 − 15)
+YS = -7354                  # lico ściany płd. SW12 (rdzeń −7369 + 15) — od x 15,60 łazienka 1.05 (umywalki U1A/U1B za ścianą)
+XC, YC = (XW + XE) / 2, (YN + YS) / 2       # środek pokoju (15770, −5569) — oprawa G1
+
+# --- otwory (budynek.yaml; tu tylko odczyt)
+OKNO_O4 = (14600, 15700, 0, 2300)          # RU w ścianie płn. (x0, x1, z0, z1)
+OKNO_O3 = (-5669, -4769, 0, 2300)          # RU w ścianie wsch. (y0, y1, z0, z1)
+DRZWI = (14020, 14940, 0, 2080)            # D-1.04 z komunikacji 1.02, skrzydło 810 do pokoju
+ZAWIAS = (14075, -7384)                    # zawias przy ościeżu zach. (budynek.yaml), otwieranie na płn.
+SKRZYDLO = 810
+# PROPOZYCJA (stolarka Woodec, do potwierdzenia przy zamówieniu): O4 zawiasy zach. — otwarte skrzydło przy witrynie, nie w biurku;
+# O3 zawiasy płd. — otwarte skrzydło poza strefą fotela; przy otwarciu na oścież przesuwa się lekki stoliczek (uchył bez kolizji)
+ZAWIAS_O4 = (OKNO_O4[0] + 15, YN)          # skrzydło 1070, po otwarciu wzdłuż x ≈ 14,62…14,70
+ZAWIAS_O3 = (XE, OKNO_O3[0] + 15)          # skrzydło 870, po otwarciu wzdłuż y ≈ −5,57…−5,65
+
+# --- układ
+BX0, BX1, BY0, BY1 = 15775, 17575, -4640, -3840     # biurko 1800 × 800 (75 od ościeża O4, 50 od ściany wsch., 32 przed panelem)
+BH, BH_STOJ = 750, 1150                             # blat: siedząco / stojąco (stelaż elektryczny 620…1270)
+KRZ = (16675, -5000)                                # oś fotela = oś monitora
+WY0, WY1, WD, WH = -4784, -3984, 450, 2200          # witryna 800 × 450 × 2200; 200 od ściany płn. (pakiet zasłony)
+LY0, LY1, LD, LH = -6454, -4804, 450, 700           # komody (lowboard) 1650 × 450 × 700 na cokole 100, 120 przed otwartym skrzydłem drzwi
+M1 = (LY0, LY0 + 600)                               # wnęka drukarki P1S (otwarta), dno korpusu na cokole pełnym
+M2 = (LY0 + 600, LY0 + 1100)                        # szuflada z AMS + szuflada filamentów
+M3 = (LY0 + 1100, LY1)                              # dokumenty: szuflada + teczki zawieszkowe A4
+TVY = (LY0 + LY1) / 2                               # oś TV = oś komód (y −5629)
+TVW, TVH, TVZ = 1446, 832, 1300                     # TV 65″ (ok. 1446 × 832 × 45 — model do wyboru), środek ekranu +1,30
+PZ0, PZ1 = 760, 1840                                # zabudowa za TV (płyta na ramie 50, LED na 3 krawędziach)
+SX0, SX1, SY0, SD = 15560, 17610, YS + 20, 990      # kanapa DL 2050 × 990 w narożniku płd.-wsch.
+SY1 = SY0 + SD                                      # przód kanapy −6344
+SY1R = SY0 + 1450                                   # przód po rozłożeniu −5884 (spanie ok. 1960 × 1400)
+STO = (17405, -5680, 200, 500)                      # stoliczek przy kanapie (x, y, promień, wys.) — przy oknie O3
+SNY0, SNY1, SNX0, SNX1, SNH = -5894, -5514, 17225, 17605, 500   # wariant S: szafka nocna 380 × 380 × 500 w tym samym miejscu
+LOZ = (15525, YS, XE, -5894)                        # wariant S: łóżko 140 × 200 (rama 2100 × 1460) zagłówkiem do ściany wsch.
+LMN_S = (STO[0] + 20, STO[1] + 105)                 # lampka na stoliczku — po stronie okna (abażur Ø 250 nie zasłania KL4)
+LMN_N = ((SNX0 + SNX1) / 2, SNY1 - 110)             # lampka na szafce nocnej — po stronie okna (abażur 10 mm poza krawędź szafki)
+DON = (15365, -7180)                                # roślina przy zach. końcu kanapy (donica Ø 300)
+KAR_X1 = 15775                                      # maskownica karnisza od ściany zach. do lewej krawędzi biurka
+NAWIEW = (15150, -4800)                             # N-1.04 — PROPOZYCJA (było 15,60 / −5,81 — 0,30 m od oprawy G1)
+DET = (14800, -6250)                                # czujka dymu nad wnęką drukarki (SATEL, nowa strefa)
+CZ = (16700, -5600)                                 # czujnik ruchu kierunkowy w stropie (noc) — pole przy boku łóżka / kanapy
+
+# --- samochody LEGO Technic (wymiary modeli wg LEGO: dł. × szer. × wys. [mm]) — półki witryny od dołu
+AUTA = [  # id, model, dł, szer, wys, kolor (render), poziom półki [mm]
+    ("CAR1", "Bugatti Chiron 42083", 560, 320, 140, "bugatti", 558),
+    ("CAR2", "Lamborghini Sián FKP 37 42115", 600, 250, 130, "lambo", 818),
+    ("CAR3", "Ferrari Daytona SP3 42143", 590, 250, 140, "ferrari", 1088),
+    ("CAR4", "McLaren P1 42172", 590, 250, 140, "mclaren", 1358),
+    ("CAR5", "Porsche 911 GT3 RS 42056", 570, 250, 170, "porsche", 1628),
+    ("CAR6", "Koenigsegg Jesko Absolut 42173", 280, 130, 80, "koenigsegg", 1898),
+]
+POLKI = [540, 810, 1080, 1350, 1620, 1890]          # dno ekspozycji (płyta 18) i półki szklane ESG 8 mm; góra ekspozycji 2160
+P1S = (389, 389, 458)                                # karta Bambu Lab
+AMS = (368, 283, 224)
+
+
+def _box(id_, typ, mat, x0, y0, z0, x1, y1, z1, opis="", rzut=True, warstwa="W-ZABUDOWA"):
+    return dict(id=id_, typ=typ, mat=mat, b=(min(x0, x1), min(y0, y1), min(z0, z1), max(x0, x1), max(y0, y1), max(z0, z1)),
+                opis=opis, rzut=rzut, warstwa=warstwa)
+
+
+def elementy(tryb="dzien"):
+    """Elementy pokoju. tryb: 'dzien' (kanapa złożona) | 'goscie' (kanapa rozłożona z pościelą) | 'sypialnia' (wariant S — łóżko 140 × 200)."""
+    E = []
+    a = E.append
+    # ============================================================ 1. BIURKO — stelaż elektryczny, blat dąb 1800 × 800 × 25
+    a(_box("BRK", "blat", "dab_blat", BX0, BY0, BH - 25, BX1, BY1, BH,
+           "Biurko 1800 × 800, stelaż elektryczny 2-silnikowy (620…1270, pamięć pozycji), blat dąb F2 25 mm", warstwa="W-MEBLE"))
+    for k, x in (("L", BX0 + 90), ("P", BX1 - 160)):
+        a(_box(f"BRK-n{k}", "noga", "czarny", x, (BY0 + BY1) / 2 - 35, 40, x + 70, (BY0 + BY1) / 2 + 35, BH - 25, "kolumna stelaża", rzut=False, warstwa="W-MEBLE"))
+        a(_box(f"BRK-s{k}", "noga", "czarny", x - 5, BY0 + 40, 0, x + 75, BY1 - 40, 40, "stopa stelaża 720", rzut=False, warstwa="W-MEBLE"))
+    a(_box("BRK-b", "noga", "czarny", BX0 + 160, (BY0 + BY1) / 2 - 30, BH - 85, BX1 - 160, (BY0 + BY1) / 2 + 30, BH - 25, "rama stelaża", rzut=False, warstwa="W-MEBLE"))
+    a(_box("BRK-kosz", "kosz", "czarny", BX0 + 300, BY1 - 200, BH - 145, BX1 - 300, BY1 - 40, BH - 30, "kosz kablowy: listwa 6 × 230 V, stacja dokująca", rzut=False, warstwa="W-MEBLE"))
+    a(_box("BRK-sp", "kabel", "czarny", BX1 - 330, BY1 - 70, 0, BX1 - 290, BY1 - 30, BH - 145, "prowadnica kabli kosz → GN7 / LAN01", rzut=False, warstwa="W-MEBLE"))
+    a(_box("MON", "monitor", "ekran", KRZ[0] - 570, -4110, 830, KRZ[0] + 570, -3970, 1215,
+           "Monitor 49″ 32:9 zakrzywiony (np. Dell U4924DW: 1137 × 366 × 200 bez podstawy — do potwierdzenia), ramię VESA 100", warstwa="W-AGD"))
+    a(_box("MON-r", "noga", "czarny", KRZ[0] - 30, -3930, BH, KRZ[0] + 30, -3870, 1060, "ramię gazowe monitora", rzut=False, warstwa="W-AGD"))
+    a(_box("LMP", "lampka_mon", "czarny", KRZ[0] - 250, -4080, 1215, KRZ[0] + 250, -3990, 1245,
+           "Lampka monitorowa do ekranów zakrzywionych (np. BenQ ScreenBar Halo 2), USB-C z monitora", warstwa="O-OPRAWA"))
+    a(_box("LAP", "laptop", "alu", BX0 + 15, -4230, BH + 110, BX0 + 320, -4000, BH + 330, "Laptop 14–16″ na podstawce z lewej", rzut=False, warstwa="W-AGD"))
+    a(_box("LAP-p", "noga", "alu", BX0 + 50, -4200, BH, BX0 + 290, -4010, BH + 110, "podstawka laptopa", rzut=False, warstwa="W-AGD"))
+    a(_box("KLW", "klawiatura", "czarny", KRZ[0] - 220, -4470, BH + 3, KRZ[0] + 220, -4330, BH + 28, "klawiatura", rzut=False, warstwa="W-AGD"))
+    a(_box("MYS", "mysz", "czarny", KRZ[0] + 330, -4440, BH + 3, KRZ[0] + 395, -4320, BH + 41, "mysz", rzut=False, warstwa="W-AGD"))
+    a(_box("PDK", "podkladka", "filc_ciemny", KRZ[0] - 450, -4540, BH, KRZ[0] + 450, -4240, BH + 3, "podkładka filcowa 900 × 300", rzut=False, warstwa="W-AGD"))
+    a(_box("KRZ", "fotel", "siatka", KRZ[0] - 350, KRZ[1] - 350, 0, KRZ[0] + 350, KRZ[1] + 350, 1270,
+           "Fotel ergonomiczny na kółkach (siatka, regulacja lędźwi, podłokietniki 4D, zagłówek), kółka miękkie do paneli", warstwa="W-MEBLE"))
+    a(_box("PAK", "panel_ak", "filc_gab", BX0 + 25, YN - 24, 800, XE - 25, YN, 2000,
+           "Panel akustyczny za biurkiem: filc PET 24 mm (akcent gabinetu 7B8978), frezy pionowe co 100 — tłumi pogłos, tablica na notatki"))
+    for i in range(1, int((XE - 25 - BX0 - 25) / 100)):
+        x = BX0 + 25 + i * 100
+        a(_box(f"PAK-f{i}", "frez", "filc_ciemny", x - 1.5, YN - 25, 800, x + 1.5, YN - 20, 2000, "frez 3 mm", rzut=False))
+
+    # ============================================================ 2. ŚCIANA ZACH. (pralnia): witryna LEGO + komody z TV 65″, drukarka we wnęce M1
+    xf = XW + WD                                   # lico frontów zabudowy 14365
+    a(_box("WIT", "witryna", "kaszmir", XW, WY0, 100, xf, WY1, WH,
+           "Witryna LEGO 800 × 450 × 2200: korpus F4, plecy antracyt, 6 poziomów co 270, półki ESG 8, drzwi VSG 33.1 (filtr UV) w ramie alu czarnej, zamek, uszczelka, LED W1 pod półkami"))
+    a(_box("WIT-cok", "cokol", "cokol", XW, WY0 + 20, 0, xf - 50, WY1 - 20, 100, "cokół cofnięty 50 (wspólna linia z komodami)", rzut=False))
+    a(_box("WIT-bN", "bok", "kaszmir", XW, WY1 - 18, 100, xf - 22, WY1, WH, "bok płn. F4, fronty i drzwi nakładane", rzut=False))
+    a(_box("WIT-bS", "bok", "kaszmir", XW, WY0, 100, xf - 22, WY0 + 18, WH, "bok płd. F4", rzut=False))
+    a(_box("WIT-g", "polka", "kaszmir", XW, WY0 + 18, WH - 40, xf - 22, WY1 - 18, WH, "wieniec górny 40 (zasilanie LED, wentylacja)", rzut=False))
+    a(_box("WIT-pl", "plecy", "antracyt", XW, WY0 + 18, POLKI[0], XW + 18, WY1 - 18, WH - 40, "plecy ekspozycji — antracyt supermat", rzut=False))
+    for i, (z0, z1) in enumerate(((102, 318), (322, POLKI[0] - 2))):
+        a(_box(f"WIT-s{i}", "front", "kaszmir", xf - 19, WY0 + 1.5, z0, xf, WY1 - 1.5, z1, "szuflada F4 push-to-open (instrukcje, części)", rzut=False))
+    a(_box("WIT-p0", "polka", "kaszmir", XW + 18, WY0 + 18, POLKI[0], xf - 25, WY1 - 18, POLKI[0] + 18, "dno ekspozycji F4", rzut=False))
+    for i, z in enumerate(POLKI[1:], 1):
+        a(_box(f"WIT-p{i}", "polka_szklo", "szklo", XW + 18, WY0 + 18, z, xf - 30, WY1 - 18, z + 8, f"półka ESG 8 mm, h {z}", rzut=False))
+    for i, z in enumerate(POLKI[1:] + [WH - 40]):
+        a(_box(f"W1-{i}", "led", "led4k", xf - 60, WY0 + 30, z - 10, xf - 45, WY1 - 30, z, "W1 — profil LED pod półką, 4000 K, CRI ≥ 95, ściemniany", rzut=False, warstwa="O-LED"))
+    a(_box("WIT-d", "drzwi_szkl", "szyba_rama", xf - 22, WY0 + 2, POLKI[0] + 2, xf - 2, WY1 - 2, WH - 42, "drzwi VSG 33.1 w ramie alu 20 czarnej, zawiasy przy boku płn., zamek", rzut=False))
+    for nm, model, L, W, Hc, kol, z in AUTA:
+        yc = (WY0 + WY1) / 2 + (-150 if nm == "CAR6" else 0)
+        xc = XW + 18 + (xf - 30 - XW - 18) / 2
+        zb = z + (18 if nm == "CAR1" else 8)
+        a(_box(nm, "auto", kol, xc - W / 2, yc - L / 2, zb, xc + W / 2, yc + L / 2, zb + Hc, f"LEGO Technic {model}: {L} × {W} × {Hc}", rzut=False, warstwa="W-MEBLE"))
+    a(_box("SMN-W", "led", "led", xf - 55, WY0 + 40, 85, xf - 40, WY1 - 40, 100, "LN — LED nocny we wnęce cokołu witryny (ciąg z komodami)", rzut=False, warstwa="O-LED"))
+
+    # --- komody (lowboard) K: korpus F4, blat dąb, cokół pełny cofnięty z LED nocnym; kotwione do SW11
+    a(_box("KOM", "komoda", "kaszmir", XW, LY0, 100, xf, LY1, LH,
+           "Komody pod TV 1650 × 450 × 700: M1 wnęka drukarki P1S (stabilne dno na cokole pełnym, kotwienie do SW11), M2 szuflada z AMS + szuflada filamentów, M3 dokumenty (szuflada + teczki A4); blat dąb F2 25"))
+    a(_box("KOM-cok", "cokol", "cokol", XW, LY0 + 20, 0, xf - 50, LY1 - 20, 100, "cokół pełny 100 cofnięty 50, nóżki regulowane co 300 (pod drukarką — 4 nóżki stalowe)", rzut=False))
+    a(_box("KOM-bl", "blat", "dab_blat", XW, LY0, LH - 25, xf, LY1, LH, "blat dąb F2 25", rzut=False))
+    a(_box("KOM-M1-dno", "polka", "kaszmir", XW, M1[0] + 18, 100, xf - 2, M1[1] - 9, 136, "dno wnęki 36 (2 × 18 klejone) na cokole pełnym", rzut=False))
+    for nm, (ya, yb), fr in (("M2", M2, ((102, 376), (380, LH - 27))), ("M3", M3, ((102, 250), (254, LH - 27)))):
+        for j, (z0, z1) in enumerate(fr):
+            a(_box(f"KOM-{nm}-{j}", "front", "kaszmir", xf - 19, ya + 1.5, z0, xf, yb - 1.5, z1, f"front szuflady {nm}", rzut=False))
+    a(_box("KOM-M1-p", "przegroda", "kaszmir", XW, M1[1] - 9, 136, xf - 19, M1[1] + 9, LH - 25, "przegroda 18 (przepust rur PTFE do AMS)", rzut=False))
+    a(_box("SMN-K", "led", "led", xf - 55, LY0 + 40, 85, xf - 40, LY1 - 40, 100, "LN — LED nocny we wnęce cokołu komód (zasilacz 24 V za rewizją w cokole)", rzut=False, warstwa="O-LED"))
+    yp = (M1[0] + M1[1]) / 2
+    a(_box("DRK-pl", "plyta", "kamien", XW + 30, yp - 215, 136, XW + 450, yp + 215, 166, "płyta granitowa 420 × 430 × 30 na 4 podkładkach tłumiących", rzut=False, warstwa="W-AGD"))
+    a(_box("DRK", "drukarka", "drukarka", XW + 61, yp - P1S[1] / 2, 166, XW + 61 + P1S[0], yp + P1S[1] / 2, 166 + P1S[2],
+           "Drukarka 3D Bambu Lab P1S 389 × 389 × 458 (12,95 kg) we wnęce M1 na płycie granitowej; wylot wentylatora 60 mm od ściany", warstwa="W-AGD"))
+    ya = (M2[0] + M2[1]) / 2
+    a(_box("AMS", "ams", "ams", XW + 70, ya - AMS[0] / 2, 400, XW + 70 + AMS[1], ya + AMS[0] / 2, 400 + AMS[2],
+           "AMS 368 × 283 × 224 w górnej szufladzie M2 (pełny wysuw, ładowanie z góry), rury PTFE przez przegrodę do drukarki", rzut=False, warstwa="W-AGD"))
+    # zabudowa za TV + TV 65″
+    a(_box("PTV-ram", "rama", "cokol", XW, LY0 + 120, PZ0 + 120, XW + 50, LY1 - 120, PZ1 - 120, "rama ukryta 50 × 40 kotwiona do SW11", rzut=False))
+    a(_box("PTV", "panel", "akcent_gab_l", XW + 50, LY0, PZ0, XW + 69, LY1, PZ1,
+           "Zabudowa za TV 1650 × 1080: MDF 19 lakier supermat akcent gabinetu 7B8978 na ramie 50; wycięcie 900 × 450 na uchwyt i puszki; kable w przestrzeni 50 do komód"))
+    for k, (yy0, yy1, za, zb) in (("G", (LY0 + 30, LY1 - 30, PZ1 - 32, PZ1 - 26)), ("D", (LY0 + 30, LY1 - 30, PZ0 + 26, PZ0 + 32)),
+                                   ("L", (LY0 + 26, LY0 + 32, PZ0 + 30, PZ1 - 30))):
+        a(_box(f"W2-{k}", "led", "led", XW + 40, yy0, za, XW + 50, yy1, zb, "W2 — LED na tylnym obwodzie zabudowy TV (halo, 3 krawędzie), 2700 K", rzut=False, warstwa="O-LED"))
+    a(_box("TV", "tv", "ekran", XW + 104, TVY - TVW / 2, TVZ - TVH / 2, XW + 149, TVY + TVW / 2, TVZ + TVH / 2,
+           "TV 65″ (ok. 1446 × 832 × 45 — model do wyboru), uchwyt płaski VESA w wycięciu zabudowy, środek ekranu +1,30", warstwa="W-AGD"))
+
+    # ============================================================ 3. ŚCIANA PŁD. (łazienka): kanapa w narożniku, panel, roślina; stoliczek przy oknie
+    if tryb in ("dzien", "goscie"):
+        a(_box("SOF", "kanapa", "boucle", SX0, SY0, 0, SX1, SY1, 850,
+               "Kanapa 3-osobowa rozkładana DL 2050 × 990 w narożniku płd.-wsch., siedzisko h 450, spanie ok. 1960 × 1400, pojemnik na pościel; bouclé"))
+        if tryb == "goscie":
+            a(_box("SOF-R", "kanapa_roz", "boucle", SX0 + 20, SY1, 0, SX1 - 20, SY1R, 450, "część wysuwana DL (tryb gościnny)", rzut=False))
+        a(_box("STO", "stoliczek", "trawertyn", STO[0] - STO[2], STO[1] - STO[2], 0, STO[0] + STO[2], STO[1] + STO[2], STO[3],
+               "Stoliczek przy kanapie Ø 400 × 500: blat trawertyn Ś9 na czarnej kolumnie stalowej — w wariancie S miejsce szafki nocnej", warstwa="W-MEBLE"))
+        a(_box("LMN", "lampka", "len", LMN_S[0] - 100, LMN_S[1] - 100, STO[3], LMN_S[0] + 100, LMN_S[1] + 100, STO[3] + 420,
+               "Lampka z abażurem lnianym i trybem nocnym w gnieździe sterowanym GN8a (KL4.k2) — po stronie okna, nie zasłania KL4", warstwa="O-OPRAWA"))
+    else:
+        a(_box("LOZ", "lozko", "len_tap", LOZ[0], LOZ[1], 0, LOZ[2] - 80, LOZ[3], 550,
+               "WARIANT S: łóżko 140 × 200 (rama 2100 × 1460, materac h 0,50…0,55) zagłówkiem do ściany wsch., bokiem przy ścianie łazienki"))
+        a(_box("LOZ-z", "zaglowek", "len_tap", LOZ[2] - 80, LOZ[1], 0, LOZ[2], LOZ[3], 1000, "zagłówek tapicerowany h 1,00", rzut=False))
+        a(_box("SZN", "szafka_noc", "kaszmir", SNX0, SNY0, 150, SNX1, SNY1, SNH,
+               "WARIANT S: szafka nocna 380 × 380 × 500 przy oknie O3 (szuflada + półka, nóżki h 150), nad nią KL4, GN8", warstwa="W-MEBLE"))
+        a(_box("LMN", "lampka", "len", LMN_N[0] - 100, LMN_N[1] - 100, SNH, LMN_N[0] + 100, LMN_N[1] + 100, SNH + 420,
+               "Lampka nocna w gnieździe sterowanym GN8a — po stronie okna, łącznik KL4 od strony łóżka", warstwa="O-OPRAWA"))
+    a(_box("PSF", "panel_ak", "filc_gab", SX0 + 200, YS, 950, SX1 - 200, YS + 24, 1550,
+           "Panel akustyczny nad kanapą 1650 × 600, filc PET 24 — tło wideorozmów, w wariancie S osłona ściany przy łóżku"))
+    a(_box("DON", "roslina", "donica", DON[0] - 150, DON[1] - 150, 0, DON[0] + 150, DON[1] + 150, 1300,
+           "Roślina w donicy Ø 300 (np. fikus sprężysty, smukły pokrój), wys. ok. 1,3 m, przy zach. końcu kanapy", warstwa="W-MEBLE"))
+    a(_box("DYW", "dywan", "dywan", 15100, -6650, 0, 17100, -5450, 12, "Dywan wełniany 2000 × 1200 przed kanapą (poza strefą kółek fotela)", warstwa="W-MEBLE"))
+
+    # ============================================================ 4. OKNO O4 — maskownica karnisza z LED G3, zasłona lniana (pakiet zach.); oprawa centralna
+    a(_box("KAR", "maskownica", "sufit", XW, YN - 160, 2650, KAR_X1, YN, H, "Maskownica karnisza 1860 × 160 × 150, LED G3", rzut=False))
+    a(_box("G3", "led", "led", XW + 20, YN - 158, 2644, KAR_X1 - 20, YN - 150, 2650, "G3 — LED w maskownicy karnisza (2700 K, ściemniany)", rzut=False, warstwa="O-LED"))
+    a(_box("ZAS", "zaslona", "zaslona", 14100, YN - 140, 20, 14560, YN - 40, 2640, "pakiet zasłony lnianej (1 płat, zasuwany na wsch. po O4)", warstwa="W-MEBLE"))
+    a(_box("G1", "plafon", "len", XC - 300, YC - 300, H - 140, XC + 300, YC + 300, H,
+           "G1 — oprawa centralna natynkowa Ø 600 × 140, klosz lniany + dyfuzor opal, 3000 K, CRI ≥ 90, ≥ 5000 lm, UGR ≤ 19, ściemniana", rzut=False, warstwa="O-OPRAWA"))
+    return E
+
+
+# ============================================================ punkty instalacji — PROPOZYCJA do Bramki 3 (punkty_parter_baza.json bez zmian)
+KLY = -5800                                          # oś punktów przy stoliczku / szafce nocnej (pas ściany wsch. między kanapą / łóżkiem a oknem)
+PUNKTY = [  # id, pom, rodzaj, x, y, h, opis, zmiana względem bazy, sterowanie (propozycja)
+    ("G1", "1.04", "oprawa", XC, YC, H, "oprawa centralna Ø 600, ściemniana, 3000 K, ≥ 5000 lm (puszka w stropie przed betonowaniem)",
+     "NOWA w środku pokoju — zastępuje G1a, G1b i G4 (wytyczna inwestora)", "DIM2.O1 (nowy Shelly Pro Dimmer 2PM; O2 rezerwa) ← IO1.DO06 impuls (L1)"),
+    ("G3", "1.04", "LED", XW + 75, YN, 2700, "wypust 24 V LED w maskownicy karnisza O4 (narożnik zach.)",
+     "G3a: h 1,10 → 2,70 (w maskownicy); G3b USUNIĘTY (O3 bez karnisza)", "PWM2.CH2 (zasilacz w RPral, reguła D2-A, ΔU 0,6 %)"),
+    ("W1", "1.04", "LED", XW, (WY0 + WY1) / 2, 2180, "wypust 24 V za wieńcem witryny → 6 profili LED pod półkami (≈ 35 W)",
+     "NOWY — kanał zwolniony przez G3b; liczba kanałów PWM2 bez zmian", "PWM2.CH3 (reguła D2-A: 9 m, 1,5 A, ΔU 0,8 %)"),
+    ("W2", "1.04", "LED", XW, M3[1] - 150, 400, "wypust 230 V w komodzie M3 → zasilacz 24 V 30 W za rewizją → LED halo zabudowy TV",
+     "NOWY (preferencja: zabudowa TV z LED)", "IO1.DO11 (nowe), wł./wył. — reguła D2-B, jasność stała"),
+    ("GN51", "1.04", "gniazdo", XW, TVY - 300, 1350, "RTV 3 × 2P+Z w wycięciu zabudowy, obok uchwytu TV",
+     "14,04 / −6,31 h 0,30 → za TV h 1,35 (TV 65″ na ścianie zach.)", "RPral-Q08"),
+    ("LAN08", "1.04", "LAN", XW, TVY + 300, 1350, "2 × RJ45 za TV (TV, konsola / komputer)", "14,04 / −5,64 h 0,30 → za TV h 1,35", "SW-B"),
+    ("HD04", "1.04", "przepust", XW, TVY, 1150, "przepust w wycięciu zabudowy → przestrzeń 50 za zabudową → komody (HDMI, zasilanie)",
+     "y −5,88 h 1,20 → −5,63 h 1,15", "lokalnie"),
+    ("LN01", "1.04", "nocna", 15130, YS, 250, "oprawa nocna dopuszkowa h 0,25 przy drzwiach (pod KL3) — podłoga przy wejściu i zach. końcu kanapy",
+     "ściana wsch. y −6,90 → ściana płd. x 15,13", "IO1.DO07 (bez zmian) + CZ11, tylko noc"),
+    ("LN01b", "1.04", "LED", XW, -5600, 150, "wypust 230 V w cokole komód → zasilacz 24 V 30 W → LED nocny w cokołach komód i witryny",
+     "NOWY — przedłużenie grupy LN01 (droga nocna do drzwi), reguła D2-B", "IO1.DO07 (to samo wyjście co LN01)"),
+    ("CZ11", "1.04", "czujnik", CZ[0], CZ[1], H, "czujnik ruchu kierunkowy 24 V w stropie (nie-alarmowy), pole na podłogę przy boku łóżka / kanapy",
+     "NOWY — zastępuje PNO01 (przypodłogowy byłby za szafką nocną)", "IO1.DI08 (wejście PNO01)"),
+    ("KL3", "1.04", "łącznik", 15100, YS, 1050, "4 klawisze przy wejściu (strona klamki): k1 G1 (dł. — ściemnianie), k2 N1+N2 ↑, k3 ↓, k4 Wieczór (W1 + G3 + W2)",
+     "położenie bez zmian; k4: G3 → sceny", "k1 IO1.DI04 • k2/k3 IO3.DI01/02 • k4 PWM2.IN6"),
+    ("KL4", "1.04", "łącznik", XE, KLY, 800, "2 klawisze nad stoliczkiem / szafką nocną przy oknie: k1 G1 (dł. — 10 %), k2 lampka GN8a (dł. — Dobranoc)",
+     "17,43 / −5,81 h 0,70 → 17,62 / −5,80 h 0,80 (nad szafką nocną wariantu S — uwaga inwestora)", "k1 IO1.DI05 • k2 IO1.DI11 (nowe)"),
+    ("GN8", "1.04", "gniazdo", XE, KLY, 640, "2P+Z + USB-C PD 45 W (ramka pionowa) nad stoliczkiem / szafką nocną", "ściana wsch. y −6,60 h 0,75 → y −5,80 h 0,64", "RPral-Q08"),
+    ("GN8a", "1.04", "gniazdo", XE, KLY, 300, "2P+Z sterowane — lampka nocna (oznaczone), za stoliczkiem / szafką", "NOWE — „lampka ze światłem nocnym” z KL4 i w scenach",
+     "IO1.DO09 (nowe), obwód RPral-Q01 B10 ≤ styk 10 A"),
+    ("KL5", "1.04", "łącznik", XE, -4690, 1050, "4 klawisze przy biurku (pas ściany między biurkiem a O3): k1 G1, k2 N1+N2 ↑, k3 ↓, k4 W1 + G3",
+     "NOWY — sterowanie z fotela bez wstawania", "k1 IO1.DI12 • k2/k3 IO3.DI03/04 • k4 PWM2.IN7 (zwolnione przez KL4)"),
+    ("GN7", "1.04", "gniazdo", 17200, YN, 300, "4 × 2P+Z za biurkiem (prawa noga stelaża) → listwa w koszu kablowym", "x 16,55 → 17,20 (przy prowadnicy kabli)", "RPral-Q08"),
+    ("LAN01", "1.04", "LAN", 16950, YN, 300, "2 × RJ45 za biurkiem (VLAN 20; port 2 — VLAN 60 serwer/laboratorium)", "x 16,20 → 16,95", "SW-B"),
+    ("GN3D", "1.04", "gniazdo", XW, M1[1] - 50, 350, "2P+Z sterowane — drukarka 3D, we wnęce M1 obok drukarki (nie za nią), oznaczone",
+     "NOWE", "IO1.DO10 (nowe), obwód RPral-Q.. B10 + RCD 30 mA; L0: DET08 → SATEL → odcięcie"),
+    ("TS04", "1.04", "czujnik", 15600, YS, 1500, "czujnik temperatury strefy LS02.Z1 (ściana wewn., z dala od drukarki, komputera i słońca)",
+     "BŁĄD bazy: 15,10 / −7,04 nie leży na ścianie (KP-02) → ściana płd. nad końcem kanapy", "LS02.Z1"),
+    ("TH04", "1.04", "czujnik", 15600, YS, 1650, "czujnik CO2/RH/T (NDIR) Modbus RTU 24 V — kilka godzin pracy, wideorozmowy", "NOWY (jak TH02 w sypialni)",
+     "GW-RPral (RS-485) → HA: wzmożona wentylacja"),
+    ("DET08", "1.04", "czujka", DET[0], DET[1], H, "czujka dymu optyczna nad wnęką drukarki (≥ 1 m od nawiewu, ≥ 0,5 m od ścian i oprawy)",
+     "NOWA strefa SATEL", "SATEL Z48 (do potw.) → wyjście → odcięcie GN3D (L0)"),
+    ("N1", "1.04", "napęd", XE, -4700, 2450, "zasilanie żaluzji fasadowej O3 — puszka nad nadprożem przy ościeżu płn.",
+     "BŁĄD bazy: h 1,10, 39 mm od ościeża O3 (KP-01)", "IO3.DO01/02 (bez zmian)"),
+    ("N2", "1.04", "napęd", 14540, YN, 2450, "zasilanie żaluzji fasadowej O4 — puszka nad nadprożem przy ościeżu zach. (za pakietem zasłony)",
+     "BŁĄD bazy: h 1,10 w świetle okna O4 (KP-01)", "IO3.DO03/04 (bez zmian)"),
+    ("N-1.04", "1.04", "nawiew", NAWIEW[0], NAWIEW[1], H, "nawiew 60 m³/h przed oknem O4 (strumień na zimną szybę, nie na biurko ani kanapę)",
+     "15,60 / −5,81 → 15,15 / −4,80 — 0,30 m od G1 (wymóg ≥ 0,40); zmiana dla projektanta wentylacji", "WM (rekuperacja)"),
+    ("KT03", "1.04", "czujka", 15150, -3540, 1100, "kontaktron okna O4", "bez zmian", "SATEL Z03"),
+    ("KT04", "1.04", "czujka", 17760, -5200, 1100, "kontaktron okna O3", "bez zmian", "SATEL Z04"),
+]
+USUNIETE = [  # id, dlaczego
+    ("G1a", "zastąpiony oprawą centralną G1"), ("G1b", "zastąpiony oprawą centralną G1"), ("G4", "zastąpiona lampką monitorową (USB z monitora); IO1.DO08 wolne"),
+    ("G2", "brak szafy gościnnej — komody i pojemnik kanapy"), ("G3b", "O3 bez karnisza — żaluzja fasadowa N1; kanał PWM → W1"),
+    ("PNO01", "za szafką nocną nie widziałby podłogi — zastąpiony czujnikiem w stropie CZ11 (to samo wejście)"),
+    ("GN52", "za komodami i zabudową TV — gniazda w GN8, GN51 i we wnęce M1"), ("GN53", "za rośliną przy kanapie; gniazdo do odkurzacza — GN8 nad stoliczkiem"),
+]
+
+# ============================================================ Smart Home — logika (L0 sprzęt, L1 boneIO bez HA i LAN, L2 Home Assistant)
+LOGIKA = [
+    ("L0", "Czujka dymu DET08 → SATEL (strefa 24 h) → wyjście przekaźnikowe w RPral odcina obwód GN3D (drukarka) niezależnie od boneIO i HA; alarm i powiadomienie"),
+    ("L0", "Wiatr → żaluzje N1, N2 w górę i blokada (bez zmian)"),
+    ("L1", "KL3 / KL5: k1 G1 — krótko wł./wył., długo ściemnianie; k2/k3 żaluzje N1+N2 ↑/↓ (blokada kierunku 0,3 s); k4 Wieczór: W1 40 % + G3 40 % (+ W2 z KL3)"),
+    ("L1", "KL4 (nad stoliczkiem / szafką nocną): k1 G1 (długo — 10 %, światło nocne); k2 lampka GN8a; długo k2 — Dobranoc: wszystko wył., żaluzje w dół"),
+    ("L1", "CZ11 + zmierzch (czas z SNTP lub zegar boneIO): LN01 i LED nocny w cokołach (LN01b) na 2 min — droga z łóżka do drzwi"),
+    ("L2", "Drukarka P1S (integracja Bambu Lab, tryb LAN, VLAN 30): postęp i kamera w HA; druk ABS/ASA → rekuperacja bieg 2 i powiadomienie „uchyl O4”; "
+           "po wydruku i dyszy < 50 °C — GN3D wył. po 15 min"),
+    ("L2", "TV: włączenie TV (HDMI-CEC / integracja) → halo W2 wł., G1 ≤ 30 %, żaluzja N1 w dół przy słońcu (odbicie O3 w ekranie)"),
+    ("L2", "Praca: obecność przy biurku → żaluzje N1 śledzą słońce, G1 60 % gdy za ciemno; CO2 > 1000 ppm (TH04) → wentylacja +; Wideorozmowa: G1 70 %, W1 30 %"),
+    ("L2", "Goście: GN3D zablokowane, W1 i W2 wył. o 23:00; Sypialnia (wariant S): te same punkty — zmiana tylko w konfiguracji"),
+]
+SCENY = [  # scena, wyzwalacz, G1, G3, W1, W2 TV, lampka GN8a, LN01 + cokoły, żaluzje, GN3D, wentylacja
+    ("Praca", "KL5.k1 / obecność przy komputerze", "60–100 %", "—", "—", "—", "—", "—", "śledzenie słońca", "bez zmian", "CO2 > 1000 → bieg +"),
+    ("Wideorozmowa", "z komputera (HA)", "70 %", "—", "30 %", "—", "—", "—", "lamele 45°", "bez zmian", "bez zmian"),
+    ("Wieczór", "KL3.k4 / KL5.k4 / zmierzch", "30 %", "40 %", "40 %", "wł.", "wł.", "—", "w dół po zmierzchu", "bez zmian", "bez zmian"),
+    ("TV / film", "włączenie TV (CEC)", "≤ 30 %", "20 %", "20 %", "wł.", "—", "—", "w dół", "bez zmian", "bez zmian"),
+    ("Druk ABS/ASA", "start wydruku (Bambu, LAN)", "—", "—", "—", "—", "—", "—", "bez zmian", "wł.", "bieg 2 + „uchyl O4”"),
+    ("Goście / noc", "tryb gościnny (HA)", "KL4: 10 %", "—", "wył. 23:00", "wył. 23:00", "KL4.k2", "CZ11 → 2 min", "w dół", "zablokowane", "nocny cichy"),
+    ("Dobranoc", "KL4.k2 długo", "wył.", "wył.", "wył.", "wył.", "wył.", "auto (CZ11)", "w dół", "wył. po wydruku", "nocny cichy"),
+    ("Nikogo w domu", "SATEL uzbrojony", "wył.", "wył.", "wył.", "wył.", "wył.", "—", "ochrona przed słońcem", "wył. (gdy nie drukuje)", "ekonomiczny"),
+]
+
+# ============================================================ ergonomia — wymiary (projekt, wymaganie, źródło)
+OKO_Y, OKO_Z, EKRAN_Y = KRZ[1] + 50, 1240, -4110          # oko siedzącego (180 cm, siedzisko 470) i lico ekranu w osi
+OKO_LOZ = (XE - 420, -6650, 900)                           # oko osoby w łóżku (wariant S), pół-siedząco na poduszkach
+ERGONOMIA = [
+    ("Biurko → kanapa (strefa fotela: siadanie, odjazd, obrót)", BY0 - SY1, "≥ 1000", "miary.md: za krzesłem 60–75 + fotel"),
+    ("Biurko → rozłożona kanapa / łóżko wariantu S", BY0 - SY1R, "≥ 1000", "dojście do łóżka przy dosuniętym fotelu"),
+    ("Komody → zach. koniec kanapy (droga do drzwi)", SX0 - (XW + LD), "≥ 900", "przejście główne przez pokój"),
+    ("Przed szufladą komody (wysuw 450 + osoba)", SX0 - (XW + LD) - 450, "≥ 450", "osoba przy wysuniętej szufladzie"),
+    ("Skrzydło drzwi otwarte 90° → koniec komód", LY0 - (ZAWIAS[1] + SKRZYDLO), "≥ 100", "skrzydło nie uderza w komody (odbojnik w posadzce)"),
+    ("Skrzydło O4 otwarte (zawiasy zach.) → front witryny", ZAWIAS_O4[0] - (XW + WD), "≥ 200", "okno otwierane bez zdejmowania rzeczy"),
+    ("Biurko → ościeże O4", BX0 - OKNO_O4[1], "≥ 50", "maskownica kończy się na krawędzi biurka"),
+    ("Stoliczek → przód kanapy (w zasięgu ręki z siedziska)", (STO[1] - STO[2]) - SY1, "300–500", "miary.md: sofa – stolik 30–45"),
+    ("Stoliczek → rozłożona kanapa (zostaje na miejscu)", (STO[1] - STO[2]) - SY1R, "≥ 0", "stoliczek = stolik nocny gościa"),
+    ("KL4 nad szafką nocną wariantu S (oś łącznika w obrysie szafki)", KLY - SNY0, "40–340", "uwaga inwestora: łącznik nad szafką nocną"),
+    ("KL4 od ościeża O3 (lico tynku)", OKNO_O3[0] - KLY, "≥ 100", "ramka 81 mm, tynk na ościeżu"),
+    ("Abażur lampki → ramka KL4 (szafka nocna, widok z łóżka)", (LMN_N[1] - 125) - (KLY + 40), "≥ 0", "lampka nie zasłania łącznika"),
+    ("Abażur lampki → ramka KL4 (stoliczek)", (LMN_S[1] - 125) - (KLY + 40), "≥ 0", "lampka nie zasłania łącznika"),
+    ("Oko → ekran 49″ (siedząc)", abs(OKO_Y - EKRAN_Y), "700–1000", "karta monitora: 32:9, krzywizna 3800R"),
+    ("Oko siedzącego (+1,24) − górna krawędź ekranu", OKO_Z - 1215, "0–100", "ekran na wysokości oczu lub nieco niżej"),
+    ("Oko w łóżku → TV 65″ (wariant S / goście)", round(math.hypot(OKO_LOZ[0] - (XW + 149), OKO_LOZ[1] - TVY)), "2000–3500", "1,2–2,1 × przekątna 1,65 m"),
+    ("Nawiew N-1.04 → oprawa G1", round(math.hypot(NAWIEW[0] - XC, NAWIEW[1] - YC)), "≥ 400", "standard oświetlenia E4B"),
+    ("Czujka DET08 → nawiew", round(math.hypot(NAWIEW[0] - DET[0], NAWIEW[1] - DET[1])), "≥ 1000", "PN-EN 54 / karta czujki"),
+    ("Wnęka M1 — luz nad drukarką (pokrywa szklana)", (LH - 25) - (166 + P1S[2]), "≥ 40", "wentylacja wnęki; serwis pokrywy po wysunięciu drukarki"),
+    ("Witryna — światło półki (półka − szkło − LED)", 270 - 8 - 10, "≥ 220", "najwyższy model 170 (Porsche) + 50"),
+    ("Witryna — głębokość wewnętrzna", WD - 18 - 25 - 30, "≥ 350", "najszerszy model 320 (Bugatti z lusterkami) + 30"),
+]
+
+
+def swiatlo_punkt(x, y, z, zrodla, rho=.5, mf=.8, A=None):
+    """Natężenie w punkcie (metoda standardu E4B): E = I(γ)·cosθ/d² (rozsył cos^n), + składowa odbita ρ·Φ/((1 − ρ)·A), MF 0,8.
+    zrodla: [(x, y, z, Φ [lm], n)] — n = 1 lambertowski plafon. A — pole powierzchni pomieszczenia [m²]."""
+    A = A or (2 * (XE - XW) * (YN - YS) / 1e6 + 2 * H / 1000 * ((XE - XW) + (YN - YS)) / 1000)
+    e = 0.0
+    for xs, ys, zs, F, n in zrodla:
+        dx, dy, dz = (x - xs) / 1000, (y - ys) / 1000, (zs - z) / 1000
+        d2 = dx * dx + dy * dy + dz * dz
+        c = dz / math.sqrt(d2)
+        I0 = F * (n + 1) / (2 * math.pi)
+        e += I0 * c ** n * c / d2
+    odb = sum(F for *_, F, _ in zrodla) * rho / ((1 - rho) * A)
+    return mf * (e + odb), mf * e
+
+
+OBLICZENIA = [  # strefa, punkt (x, y, h), wymaganie (zalecenie), źródła
+    ("Biurko — klawiatura (G1 100 % + lampka monitorowa)", (KRZ[0], -4400, BH), "≥ 500 (PN-EN 12464-1, zalecenie)", "G1+LMP"),
+    ("Biurko — notatki obok klawiatury", (KRZ[0] + 450, -4400, BH), "≥ 300", "G1+LMP"),
+    ("Biurko — otoczenie (lewy koniec, sam G1)", (BX0 + 200, -4300, BH), "≥ 200 (dom; norma biurowa 300)", "G1"),
+    ("Środek pokoju (G1 100 %)", (XC, YC, 750), "≥ 200", "G1"),
+    ("Przód komód, wnęka drukarki (G1)", (XW + 600, -6150, 500), "≥ 200", "G1"),
+    ("Kanapa — siedzisko (G1 100 %; czytanie — lampka)", (16600, -6800, 650), "≥ 150", "G1"),
+]
+G1_LM = 5500                 # założenie doboru: plafon Ø 600, ≥ 5000 lm (ściemniany)
+LMP_E0, LMP_H, LMP_Y = 500, 1230, -4300     # lampka monitorowa wg karty: 500 lx pod osią przy 45 cm; optyka asymetryczna celuje 0,19 m przed ekran
+
+
+def oblicz():
+    """[(strefa, Em łącznie, Em bezpośrednie, wymaganie)]. G1 — lambertowski (n = 1), MF 0,8, odbicia ρ 0,5;
+    lampka monitorowa — listwa 500 mm = 5 źródeł cos⁴, skalibrowana do karty producenta (bez MF — wartość katalogowa)."""
+    g1 = (XC, YC, H - 140, G1_LM, 1)
+    out = []
+    for nazwa, (x, y, z), wym, zr in OBLICZENIA:
+        e, ed = swiatlo_punkt(x, y, z, [g1])
+        if "LMP" in zr:
+            h = (LMP_H - z) / 1000
+            f = lambda px, py: sum((h / math.sqrt(((px - KRZ[0] - dx) / 1000) ** 2 + ((py - LMP_Y) / 1000) ** 2 + h * h)) ** 7 for dx in (-200, -100, 0, 100, 200))
+            el = LMP_E0 * f(x, y) / f(KRZ[0], LMP_Y)
+            e, ed = e + el, ed + el
+        out.append((nazwa, round(e), round(ed), wym))
+    return out
+
+
+if __name__ == "__main__":
+    for r in oblicz():
+        print(r)
+    for k, v, w, z in ERGONOMIA:
+        print(f"{k}: {v} ({w})")

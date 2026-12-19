@@ -316,13 +316,13 @@ produkty:
     zrodlo: supialnia.pdf (wymiary zewn. do pomiaru z natury!)
   MEB-BIURKO-GAB:
     kat: Meble
-    prod: Posiadane (Rafał) / ref. Oakywood
-    model: Biurko 160×80×75 cm z elektryczną regulacją i organizacją kabli
-    wym: 1600×800×750
-    mat: dąb lity + stelaż antracyt
-    cena_pln: 0
-    status: posiadany
-    zrodlo: E2_meble.csv / Q12 (potwierdzić wymiary z natury!)
+    prod: np. Oakywood / stelaż 2-silnikowy (do wyboru)
+    model: Biurko 180×80 z elektryczną regulacją wysokości 620…1270 i pamięcią pozycji, kosz kablowy (gabinet 1.04 — wytyczna inwestora 2026-12-19; posiadane 160×80 zastąpione)
+    wym: 1800×800×750 (stojąco ok. 1150)
+    mat: blat dąb F2 25 mm + stelaż czarny mat
+    cena_pln: 5500
+    status: proponowany — cena orientacyjna, założenie
+    zrodlo: koncepcja 1.04 2026-12-19 (gab_dane.py)
   MEB-FOTEL-GAB:
     kat: Meble
     prod: Profim / Herman Miller
@@ -334,13 +334,94 @@ produkty:
     zrodlo: PT02 ergonomia pracy zdalnej 1.04
   MEB-SOFA-GAB:
     kat: Meble
-    prod: Innovation Living / Sits
-    model: Sofa rozkładana z funkcją spania codziennego 200×88 → 200×195 (stelaż włoski)
-    wym: 2000×880×840
-    mat: tkanina T2
-    cena_pln: 7800
-    status: proponowany
-    zrodlo: E2 1.04 (tryb gościnny)
+    prod: do wyboru (system DL z pojemnikiem na pościel)
+    model: Kanapa 3-osobowa rozkładana DL w narożniku płd.-wsch. — spanie ok. 1960×1400 równolegle do ściany łazienki; obrys po rozłożeniu = przyszłe łóżko 140×200 (wariant S)
+    wym: 2050×990×850 (siedzisko 450)
+    mat: bouclé jasne + poduszki w akcencie gabinetu 7B8978
+    cena_pln: 5500
+    status: proponowany — cena orientacyjna, założenie
+    zrodlo: koncepcja 1.04 rev. 2 2026-12-19 (gab_dane.py)
+  MEB-WITRYNA-LEGO:
+    kat: Meble
+    prod: na wymiar
+    model: Witryna na modele LEGO Technic 1:8 — 6 poziomów co 270, półki ESG 8, drzwi VSG 33.1 z filtrem UV w ramie alu czarnej, zamek, uszczelka, LED W1 4000 K CRI ≥ 95 pod półkami, 2 szuflady
+    wym: 800×450×2200
+    mat: F4 kaszmir, plecy antracyt supermat, szkło
+    cena_pln: 6500
+    status: proponowany — cena orientacyjna, założenie
+    zrodlo: koncepcja 1.04 2026-12-19; modele wg kart LEGO (42083, 42115, 42143, 42172, 42056, 42173)
+  MEB-KOMODA-GAB:
+    kat: Meble
+    prod: na wymiar
+    model: Komody pod TV (lowboard) — M1 otwarta wnęka drukarki P1S (dno 36 na cokole pełnym, granit 30 + tłumiki, kotwienie do SW11), M2 szuflada z AMS + szczelna szuflada filamentów, M3 szuflada + teczki A4; push-to-open, cokół z LED nocnym
+    wym: 1650×450×700
+    mat: F4 kaszmir, blat dąb F2 25
+    cena_pln: 6200
+    status: proponowany — cena orientacyjna, założenie
+    zrodlo: koncepcja 1.04 rev. 2 2026-12-19
+  MEB-STOLIK-GAB:
+    kat: Meble
+    prod: gotowy / na wymiar
+    model: Stoliczek przy kanapie Ø 400 × 500 — blat trawertyn Ś9, kolumna i podstawa stal czarna; przy oknie O3 (w wariancie S w tym miejscu szafka nocna 380×380×500)
+    wym: Ø400×500
+    mat: trawertyn Ś9, stal czarna mat
+    cena_pln: 1200
+    status: proponowany — założenie
+    zrodlo: uwaga inwestora 2026-12-19 (stoliczek zamiast szafki nocnej przy kanapie)
+  RTV-TV65:
+    kat: RTV
+    prod: do wyboru
+    model: TV 65″ na zabudowie z płyt z LED (gabinet 1.04, ściana zach. nad komodami), uchwyt płaski VESA w wycięciu zabudowy
+    wym: ok. 1446×832×45 — do potwierdzenia z kartą producenta
+    mat: —
+    cena_pln: 5000
+    status: wytyczna inwestora 2026-12-19; cena orientacyjna — założenie
+    zrodlo: uwaga inwestora do koncepcji 1.04 rev. 1
+  AKU-PANEL-GAB:
+    kat: Wykończenia
+    prod: do wyboru (filc PET z recyklingu)
+    model: Panele akustyczne filc PET 24 mm z frezami pionowymi co 100 — za biurkiem 1800×1200 i nad kanapą 1650×600
+    wym: 1800×1200×24 + 1650×600×24
+    mat: filc PET, akcent gabinetu 7B8978
+    cena_pln: 2400
+    status: proponowany — założenie
+    zrodlo: koncepcja 1.04 2026-12-19
+  URZ-DRUK3D-P1S:
+    kat: Urządzenia
+    prod: Bambu Lab
+    model: P1S (+ AMS) — posiadana / planowana przez inwestora; Wi-Fi 2,4 GHz, tryb LAN do Home Assistant
+    wym: 389×389×458 (+ AMS 368×283×224), 12,95 kg + 2,5 kg
+    mat: —
+    cena_pln: 0
+    status: wytyczna inwestora 2026-12-19
+    zrodlo: karta Bambu Lab (wiki.bambulab.com)
+  RTV-MON49:
+    kat: RTV
+    prod: np. Dell / Samsung
+    model: Monitor 49″ 32:9 zakrzywiony 5120×1440 (np. Dell U4924DW), matowy, ramię VESA 100
+    wym: ok. 1137×366×200 bez podstawy — do potwierdzenia z kartą
+    mat: —
+    cena_pln: 0
+    status: do wyboru przez inwestora
+    zrodlo: koncepcja 1.04 2026-12-19
+  OPR-LMP-MON:
+    kat: Oświetlenie
+    prod: np. BenQ
+    model: Lampka monitorowa do ekranów zakrzywionych (np. ScreenBar Halo 2) — światło na blat bez odbić + podświetlenie tła, USB-C
+    wym: ok. 500 mm
+    mat: —
+    cena_pln: 900
+    status: proponowany — założenie
+    zrodlo: wytyczna inwestora 2026-12-19 (lampka na monitorze)
+  OPR-G1-GAB:
+    kat: Oświetlenie
+    prod: do wyboru
+    model: Oprawa centralna natynkowa Ø 600 × 140, klosz lniany + dyfuzor opal, 3000 K, CRI ≥ 90, ≥ 5000 lm, UGR ≤ 19, ściemniana (opadające zbocze)
+    wym: Ø600×140
+    mat: len + opal
+    cena_pln: 1500
+    status: proponowany — parametry wymagane, model do wyboru
+    zrodlo: wytyczna inwestora 2026-12-19 (oświetlenie centralne); obliczenie gab_dane.oblicz()
   MEB-PUFA-WIAT:
     kat: Meble
     prod: Noti / Sits

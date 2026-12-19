@@ -2,7 +2,7 @@ pomieszczenie: '1.04'
 nazwa: Gabinet / pokój gościnny
 kondygnacja: Parter
 powierzchnia_m2: null
-status: SZKIC_PT02 (biurko 160×80 + sofa gościnna)
+status: 'KONCEPCJA_DO_AKCEPTACJI rev. 2 (2026-12-19, po uwagach inwestora: kanapa w narożniku ze stoliczkiem przy oknie = miejsce szafki nocnej wariantu S z KL4 nad nią; TV 65″ nad komodami przy witrynie; drukarka we wnęce komód na sztywnym podłożu)'
 posadzka:
   kod: P3
   mat: panel
@@ -19,131 +19,133 @@ meble:
   O01:
   - '1.04'
   - biurko
-  - 15620
-  - -4620
-  - 1600
+  - 15775
+  - -4640
+  - 1800
   - 800
   - 750
   - S
-  - Biurko Rafała 160×80×75 (ujednolicony gabaryt E2, do pomiaru z natury), 34″ + korytko kabli
+  - Biurko 180×80 z elektryczną regulacją 620…1270 (pamięć pozycji), blat dąb F2 25; monitor 49″ 32:9 na ramieniu + lampka monitorowa, laptop na podstawce z lewej
   - I
   - MEB-BIURKO-GAB
   O02:
   - '1.04'
   - fotel_biur
-  - 16100
-  - -5340
-  - 640
-  - 640
-  - 1060
+  - 16325
+  - -5350
+  - 700
+  - 700
+  - 1270
   - N
-  - Fotel ergonomiczny Profim AccisPro (szałwia)
+  - Fotel ergonomiczny na kółkach (siatka, zagłówek, podłokietniki 4D), kółka miękkie do paneli; oś fotela = oś monitora x 16,675
   - I
   - MEB-FOTEL-GAB
   O03:
   - '1.04'
   - sofa_gosc
-  - 15490
-  - -7350
-  - 2000
-  - 880
-  - 840
+  - 15560
+  - -7334
+  - 2050
+  - 990
+  - 850
   - N
-  - Sofa gościnna rozkładana 200×88 (po rozłożeniu 200×195 — sprawdzony tryb gościnny)
+  - Kanapa 3-os. rozkładana DL 2050×990 w narożniku płd.-wsch. (ściana łazienki), spanie ok. 1960×1400 (do y −5,88) = obrys przyszłego łóżka 140×200 (wariant S)
   - II
   - MEB-SOFA-GAB
   O05:
   - '1.04'
-  - szafa_pok
-  - 13916
-  - -4789
-  - 550
-  - 1000
-  - 2400
-  - E
-  - Szafa gościnna 100×55×240 (F1/F2) z LED G2 na kontaktronie
-  - II
-  - na wymiar
-  O06:
-  - '1.04'
   - regal_gab
-  - 13916
-  - -5940
-  - 340
-  - 1150
+  - 13915
+  - -4784
+  - 450
+  - 800
   - 2200
   - E
-  - 'Regał gabinetowy 115×34×220: dolna strefa zamknięta + otwarte półki (tło wideorozmów)'
+  - Witryna LEGO 800×450×2200 (model domu — uproszczenie regałem): 6 poziomów co 270, drzwi VSG z filtrem UV, LED W1 4000 K CRI ≥ 95
   - II
-  - na wymiar
-  O07:
+  - MEB-WITRYNA-LEGO
+  O06:
   - '1.04'
-  - panel_aku
-  - 13916
-  - -7100
-  - 45
-  - 1100
-  - 1800
+  - komoda_rtv
+  - 13915
+  - -6454
+  - 450
+  - 1650
+  - 700
   - E
-  - Panel akustyczny filcowo-tkaninowy w ramie dębowej (tło kamer i redukcja pogłosu)
+  - Komody pod TV 1650×450×700 — M1 otwarta wnęka drukarki P1S (dno 36 na cokole pełnym, granit 30, kotwienie do SW11), M2 szuflada z AMS + filamenty, M3 dokumenty A4; nad nimi TV 65″ na zabudowie z LED
   - II
-  - na wymiar
+  - MEB-KOMODA-GAB
   O08:
   - '1.04'
   - stolik_pom
-  - 14960
-  - -7300
-  - 450
-  - 450
+  - 17205
+  - -5880
+  - 400
+  - 400
   - 500
   - N
-  - Stolik pomocniczy dębowy Ø45 przy sofie gościnnej
+  - Stoliczek Ø 400 × 500 (trawertyn, stal czarna) przy oknie O3 — w wariancie S w tym miejscu szafka nocna 380×380, nad nią KL4
   - II
-  - na wymiar
+  - MEB-STOLIK-GAB
   O09:
   - '1.04'
   - dywan
-  - 15200
-  - -6400
-  - 2100
-  - 1500
+  - 15100
+  - -6650
+  - 2000
+  - 1200
   - 12
   - N
-  - Dywan wełniany tkany na płasko 210×150 (akustyka)
+  - Dywan wełniany 2000×1200 przed kanapą (poza strefą kółek fotela)
   - II
   - proponowany
 karnisze_extra:
   K-O4N:
     rect:
-    - 14250
-    - -3934
-    - 16050
+    - 13915
+    - -3944
+    - 15775
     - -3784
     z:
     - 2650
     - 2800
     pom: '1.04'
     zaslona:
-      od: 14270
-      do: 16030
-      pakiet_l: 280
-      pakiet_p: 280
-    led: G3a
+      od: 13935
+      do: 15755
+      pakiet_l: 460
+      pakiet_p: 0
+    led: G3
     naped: null
-  K-O3E:
-    rect:
-    - 17475
-    - -6019
-    - 17625
-    - -4419
-    z:
-    - 2650
-    - 2800
-    pom: '1.04'
-    zaslona:
-      od: -6000
-      do: -4440
-      pakiet_l: 260
-      pakiet_p: 260
-    led: G3b
-    naped: null
+koncepcja_2026_12_19:
+  rewizja: 2 (uwagi inwestora do rev. 1 z 2026-12-19)
+  zrodlo_geometrii: Srodowisko/narzedzia/pt2/gab_dane.py (rysunki cad_gabinet.py, wizualizacje render_gabinet.py + render_modele.py, test Srodowisko/testy/test_gab_kolizje.py)
+  arkusze: [01_funkcja/F-1.04_01_Rzut, 01_funkcja/F-1.04_02_Rozwiniecia, 01_funkcja/F-1.04_03_SmartHome]
+  wizualizacje: [04a_Gabinet_Biurko_Dzien, 04b_Gabinet_Sciana_TV_Witryna_Wieczor, 04c_Gabinet_Kanapa_Tlo_Rozmow, 04d_Gabinet_Goscie_Noc, 04e_Gabinet_Stanowisko_Wieczor, 04f_Wariant_S_Sypialnia_Wieczor, 04g_Witryna_LEGO_Detal, 04h_Wneka_Drukarki_Dzien]
+  wytyczne_inwestora_2026_12_19: gabinet programisty; kanapa rozkładana przy ścianie łazienki, na starość druga sypialnia z łóżkiem 140 (szafka nocna z łącznikiem światła górnego, lampka ze światłem nocnym); biurko 180×80, monitor panoramiczny + laptop, fotel ergonomiczny; oświetlenie centralne + lampka na monitorze; komoda na dokumenty przy ścianie pralni; drukarka Bambu Lab P1S; podświetlana witryna na największe auta LEGO; roślina
+  uwagi_inwestora_do_rev1: kanapa dosunięta do narożnika; przy kanapie stoliczek zamiast szafki nocnej, bliżej okna; łącznik światła bliżej okna — w wersji z łóżkiem 140 nad szafką nocną; na ścianie z witryną TV 65″ nad komodami; drukarka na podłodze albo w stabilnej szafie (podłoże, które nie buja się); najwyższa jakość modeli
+  elementy_poza_modelem_domu:
+    PAK: panel akustyczny filc PET 24 (7B8978) za biurkiem 1800×1200, h 0,80…2,00
+    PSF: panel akustyczny nad kanapą 1650×600, h 0,95…1,55
+    PTV: zabudowa za TV 1650×1080 (MDF 19 lakier 7B8978 na ramie 50), LED W2 na 3 krawędziach
+    TV: TV 65″ (ok. 1446×832×45), środek ekranu +1,30
+    DRK: drukarka 3D Bambu Lab P1S we wnęce M1 komód na płycie granitowej 30 i tłumikach; AMS w szufladzie M2
+    DON: roślina w donicy Ø 300 przy zach. końcu kanapy (fikus, ok. 1,3 m)
+    G1: oprawa centralna Ø 600 ściemniana (zastępuje G1a, G1b, G4)
+  zalozenia_do_potwierdzenia:
+    - łóżko w wariancie S przyjęte jako 140×200 (wytyczna mówi „140x120”) — 120×200 też się mieści; szafka nocna zachodzi 155 mm na pas okna O3 (uchył bez kolizji)
+    - modele LEGO wg kart producenta; Koenigsegg Jesko 42173 ma 28 cm (brak modelu 1:8)
+    - monitor 49″ 32:9, lampka monitorowa, TV 65″ — wybór inwestora; AMS obok drukarki (rury PTFE ≤ 1 m — wg instrukcji Bambu Lab)
+    - stolarka okien (Woodec): O4 zawiasy zach., O3 zawiasy płd.
+  decyzje_do_akceptacji:
+    D1: układ rev. 2 — biurko płn.-wsch.; ściana od pralni — witryna + komody z TV 65″; kanapa DL w narożniku płd.-wsch. ze stoliczkiem przy oknie
+    D2: oprawa centralna G1 ściemniana (nowy moduł DIM2 w RPral) + lampka monitorowa zamiast G1a, G1b, G4
+    D3: biurko z elektryczną regulacją wysokości
+    D4: witryna z LED 4000 K CRI ≥ 95, drzwi VSG z filtrem UV i zamkiem
+    D5: O3 bez zasłony (żaluzja fasadowa N1), karnisz z LED tylko nad O4; kanał PWM po G3b zasila witrynę
+    D6: okna O4 zawiasy zach., O3 zawiasy płd.
+    D7: nawiew N-1.04 przesunięty do 15,15 / −4,80 (zmiana dla projektanta wentylacji)
+    D8: drukarka we wnęce komód na sztywnym podłożu + GN3D sterowane + czujka dymu DET08 z odcięciem L0
+    D9: TV 65″ na zabudowie z płyt z LED W2 (wł./wył., zasilacz lokalny)
+  bramka_3_propozycje: gab_dane.PUNKTY — 26 punktów (w tym błędy bazy N1, N2, TS04 — reguła KP-01/KP-02) i 8 usuniętych; punkty_parter_baza.json bez zmian do akceptacji
