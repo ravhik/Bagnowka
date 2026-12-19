@@ -153,11 +153,11 @@ posadzki_pom:
     - 1200
     - 600
     fuga: 2
-    kierunek: E-W, spadek 1,5% w strefie kabiny do odpływu liniowego
+    kierunek: E-W (krótszy bok 60 cm wzdłuż Y), spadek 1,5% w strefie kabiny do odpływu liniowego Viega 800
     start:
-    - 15615
-    - -7624
-    opis: Gres antypoślizgowy R10/B ciepły piaskowy 120×60
+    - 15625
+    - -10974
+    opis: Gres antypoślizgowy R10/B ciepły piaskowy 120×60 (4 pełne rzędy ścienne + 40 cm góra = 280 cm)
   '1.06':
     kod: P3
     mat: panel
@@ -1154,61 +1154,67 @@ meble:
   L01:
   - '1.05'
   - umyw_podw
-  - 15720
-  - -8204
-  - 1800
-  - 578
+  - 15640
+  - -8154
+  - 1960
+  - 520
   - 850
   - S
-  - Szafka dębowa 180 (2×2 szufl., LED Ł3) + Corian 2 umywalki + szafka lustrzana 2×90 (LED Ł2, GN89) na płytce ryflowanej
+  - Zabudowa od ściany do ściany 196 cm (bez słupka!), fornir dąb F2, 2×2 pełne szuflady (bez półek), LED nocny Ł3 pod spodem
+    + blat Corian Glacier White z 2 zintegrowanymi umywalkami (wolny blat 27/38/27 cm) + szafka lustrzana 196×105 (3 pasy
+    LED Ł2, W1, GN89) na płytce ryflowanej
   - II
-  - SAN-UMYW-CORIAN180
+  - SAN-UMYW-CORIAN196
   L02:
   - '1.05'
   - kabina
-  - 16624
-  - -10982
-  - 1000
-  - 1000
-  - 2000
-  - W
-  - Kabina Radaway Essenza New KDJ 100×100 (drzwi uchylne), odpływ Viega, Raindance 300 + wnęka LED
+  - 15625
+  - -10974
+  - 1790
+  - 1090
+  - 2050
+  - N
+  - Zamknięta kabina przesuwna 179×109 netto (181×110 w tynku) na całą szerokość ściany S (stała tafla E 92,5 cm + drzwi przesuwne
+    W 89,5 cm, przejście ~80 cm, 0 kolizji z WC/drzwiami), odpływ liniowy Viega 800, Raindance S 300, długa wnęka LED SW14
+    120×32×11 cm (h+115..+147) + profil wtynkowy LED 10 mm w suficie
   - II
-  - SAN-KABINA-100
+  - SAN-KABINA-181x110
   L03:
   - '1.05'
   - stelaz_laz
-  - 17404
-  - -9900
-  - 220
-  - 720
-  - 2400
+  - 17415
+  - -10974
+  - 210
+  - 1805
+  - 2800
   - W
-  - Zabudowa stelaża Geberit Duofix Sigma (h 1200) + lekka szafka dębowa nadstelażowa (h 1200–2400)
+  - Ciągła przedścianka instalacyjna E gł. 20 cm (bez kucia ściany nośnej SZ!): iBox/Raindance w kabinie + Geberit Duofix
+      Sigma 112 (półka +120 cm) + zlicowana szafka dębowa nadstelażowa (h 122–265 cm)
   - I
   - SAN-STELAZ-WC
   L04:
   - '1.05'
   - wc
-  - 16844
-  - -9720
+  - 16855
+  - -9710
   - 560
   - 370
-  - 410
+  - 415
   - W
-  - Miska WC Villeroy & Boch Subway 2.0 + bidetta Hansgrohe BD1 (h 650)
+  - Miska WC Villeroy & Boch Subway 2.0 (oś y=-9525, po 36 cm do szkła i okna) + bidetta Hansgrohe BD1 (h+68) + rezerwa GN90
   - II
   - SAN-MISKA-WC
   L05:
   - '1.05'
   - wieszaki
-  - 15616
-  - -10820
-  - 90
-  - 840
+  - 15625
+  - -9845
+  - 60
+  - 290
   - 1700
   - E
-  - Strefa wieszaków poza pętlą ścienną CO02.06 (wg mapy bezpiecznego wiercenia)
+  - Listwa dębowa z 3 haczykami na ręczniki kąpielowe (h+168 cm, bezpieczna strefa wiercenia nad pętlą ścienną CO02.06 h+30..+155
+    cm) + 2 haczyki na ręczniki do rąk przy umywalce
   - II
   - proponowany
   G01:
@@ -1786,15 +1792,15 @@ wentylacja:
     uwaga: Wywiew pralni nad strefą wilgotną
   W-1.05:
     xy:
-    - 16300
-    - -9200
+    - 16150
+    - -9480
     xy_is:
     - 16300
     - -9200
     q: 60
     rury: 2
     trasa_m: 16.2
-    uwaga: Wywiew łazienki przed kabiną
+    uwaga: Wywiew łazienki bezpośrednio przed wejściem do kabiny 181×110 (≥500 mm od opraw i MW3)
   W-1.06:
     xy:
     - 16600
@@ -1959,7 +1965,7 @@ sanitarne:
     zrodlo: PW IS
   U1A:
     pom: '1.05'
-    opis: Umywalka Corian zach. (blat 180, bateria Hansgrohe)
+    opis: Umywalka Corian zach. (blat 196 od ściany do ściany, bateria Hansgrohe Talis E 110)
     xy:
     - 16170
     - -7640
@@ -1970,10 +1976,10 @@ sanitarne:
     cyrk: true
     dl_kan_m: 2.1
     pion: Kolektor K2
-    zrodlo: E5-05 WS-E5-36
+    zrodlo: E5-05 / Spotkanie 09.11.2026
   U1B:
     pom: '1.05'
-    opis: Umywalka Corian wsch. (blat 180, bateria Hansgrohe)
+    opis: Umywalka Corian wsch. (blat 196 od ściany do ściany, bateria Hansgrohe Talis E 110)
     xy:
     - 17070
     - -7640
@@ -1984,13 +1990,13 @@ sanitarne:
     cyrk: true
     dl_kan_m: 1.2
     pion: Kolektor K2
-    zrodlo: E5-05 WS-E5-36
+    zrodlo: E5-05 / Spotkanie 09.11.2026
   WC1:
     pom: '1.05'
-    opis: Miska WC V&B na stelażu Geberit Duofix z AAV
+    opis: Miska WC V&B Subway 2.0 na stelażu Geberit Duofix Sigma 112 (przedścianka 20 cm)
     xy:
-    - 17500
-    - -9535
+    - 17480
+    - -9525
     h: 1000
     dn: 110
     zw: true
@@ -2001,11 +2007,11 @@ sanitarne:
     zrodlo: PW IS + E5-05
   BD1:
     pom: '1.05'
-    opis: Bidetta podtynkowa Hansgrohe (ZW+CW)
+    opis: Bidetta podtynkowa Hansgrohe (ZW+CW, przedścianka WC)
     xy:
-    - 17600
-    - -9820
-    h: 650
+    - 17480
+    - -9760
+    h: 680
     dn: 0
     zw: true
     cw: true
@@ -2015,18 +2021,18 @@ sanitarne:
     zrodlo: E5-05 WS-E5-37
   N1:
     pom: '1.05'
-    opis: Kabina Radaway 100×100 + odpływ liniowy Viega + Raindance
+    opis: Kabina zamknięta przesuwna 181×110 (ściana S) + odpływ liniowy Viega 800 + Raindance S 300 (przedścianka E)
     xy:
-    - 17400
-    - -10480
-    h: 1000
+    - 17320
+    - -10430
+    h: 1150
     dn: 50
     zw: true
     cw: true
     cyrk: true
     dl_kan_m: 1.4
     pion: Kolektor K2
-    zrodlo: E5-05 K3
+    zrodlo: 00_Bagnówka (1).pdf + Spotkanie 09.11.2026
   WC2:
     pom: '1.08'
     opis: Miska WC V&B na stelażu Geberit Duofix z AAV
@@ -2273,35 +2279,36 @@ ogrzewanie:
     pom: '1.05'
     typ: podlogowe
     rozstaw: 100
-    pow_m2: 4.98
-    dl_m: 58.8
-    q_w: 256
+    pow_m2: 4.85
+    dl_m: 57.5
+    q_w: 250
     chlodz: false
     ts: TS05
     listwa: LS02.Z2
     strefa_rect:
     - 15700
     - -10900
-    - 17550
-    - -8250
-    uwagi: Łazienka — podłoga + strefa prysznica
+    - 17360
+    - -8220
+    uwagi: Łazienka — ślimak T=100 (strefa otwarta + posadzka kabiny 181×110 do odpływu Viega)
   CO02.06:
     rozdz: CO02
     pom: '1.05'
     typ: scienne
     rozstaw: 100
-    pow_m2: 3.79
-    dl_m: 46.9
-    q_w: 229
+    pow_m2: 2.08
+    dl_m: 28.5
+    q_w: 195
     chlodz: false
     ts: TS05
     listwa: LS02.Z2
     strefa_rect:
     - 15615
-    - -10400
-    - 15690
-    - -8400
-    uwagi: Ściana zach. SW13/SW15 (h +300..+1900) — ZAKAZ WIERCENIA!
+    - -10930
+    - 15660
+    - -9550
+    uwagi: Ściana zach. SW15 — Strefa A w kabinie (-10930..-9930, h+30..+200) + Strefa B pod wieszakami (-9850..-9550, h+30..+155).
+      BEZPIECZNE WIERCENIE wieszaków h+160..+205 cm!
   CO02.07:
     rozdz: CO02
     pom: '1.06'

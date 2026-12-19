@@ -85,7 +85,7 @@ sanitarne:
     zrodlo: PW IS
   U1A:
     pom: '1.05'
-    opis: Umywalka Corian zach. (blat 180, bateria Hansgrohe)
+    opis: Umywalka Corian zach. (blat 196 od ściany do ściany, bateria Hansgrohe Talis E 110)
     xy:
     - 16170
     - -7640
@@ -96,10 +96,10 @@ sanitarne:
     cyrk: true
     dl_kan_m: 2.1
     pion: Kolektor K2
-    zrodlo: E5-05 WS-E5-36
+    zrodlo: E5-05 / Spotkanie 09.11.2026
   U1B:
     pom: '1.05'
-    opis: Umywalka Corian wsch. (blat 180, bateria Hansgrohe)
+    opis: Umywalka Corian wsch. (blat 196 od ściany do ściany, bateria Hansgrohe Talis E 110)
     xy:
     - 17070
     - -7640
@@ -110,13 +110,13 @@ sanitarne:
     cyrk: true
     dl_kan_m: 1.2
     pion: Kolektor K2
-    zrodlo: E5-05 WS-E5-36
+    zrodlo: E5-05 / Spotkanie 09.11.2026
   WC1:
     pom: '1.05'
-    opis: Miska WC V&B na stelażu Geberit Duofix z AAV
+    opis: Miska WC V&B Subway 2.0 na stelażu Geberit Duofix Sigma 112 (przedścianka 20 cm)
     xy:
-    - 17500
-    - -9535
+    - 17480
+    - -9525
     h: 1000
     dn: 110
     zw: true
@@ -127,11 +127,11 @@ sanitarne:
     zrodlo: PW IS + E5-05
   BD1:
     pom: '1.05'
-    opis: Bidetta podtynkowa Hansgrohe (ZW+CW)
+    opis: Bidetta podtynkowa Hansgrohe (ZW+CW, przedścianka WC)
     xy:
-    - 17600
-    - -9820
-    h: 650
+    - 17480
+    - -9760
+    h: 680
     dn: 0
     zw: true
     cw: true
@@ -141,18 +141,18 @@ sanitarne:
     zrodlo: E5-05 WS-E5-37
   N1:
     pom: '1.05'
-    opis: Kabina Radaway 100×100 + odpływ liniowy Viega + Raindance
+    opis: Kabina zamknięta przesuwna 181×110 (ściana S) + odpływ liniowy Viega 800 + Raindance S 300 (przedścianka E)
     xy:
-    - 17400
-    - -10480
-    h: 1000
+    - 17320
+    - -10430
+    h: 1150
     dn: 50
     zw: true
     cw: true
     cyrk: true
     dl_kan_m: 1.4
     pion: Kolektor K2
-    zrodlo: E5-05 K3
+    zrodlo: 00_Bagnówka (1).pdf + Spotkanie 09.11.2026
   WC2:
     pom: '1.08'
     opis: Miska WC V&B na stelażu Geberit Duofix z AAV

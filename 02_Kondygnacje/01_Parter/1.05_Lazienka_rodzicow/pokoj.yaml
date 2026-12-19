@@ -1,8 +1,8 @@
 pomieszczenie: '1.05'
 nazwa: Łazienka rodziców
 kondygnacja: Parter
-powierzchnia_m2: null
-status: SZKIC_PT02 (Corian 180 + kabina 100×100)
+powierzchnia_m2: 6.75
+status: PROJEKT_W1 (Corian 196 2×2 szufl. + kabina 181×110 z wnęką LED SW14)
 posadzka:
   kod: P5
   mat: plytka_laz
@@ -10,69 +10,69 @@ posadzka:
   - 1200
   - 600
   fuga: 2
-  kierunek: E-W, spadek 1,5% w strefie kabiny do odpływu liniowego
+  kierunek: E-W (krótszy bok 60 cm wzdłuż Y), spadek 1,5% w strefie kabiny do odpływu liniowego Viega 800
   start:
-  - 15615
-  - -7624
-  opis: Gres antypoślizgowy R10/B ciepły piaskowy 120×60
+  - 15625
+  - -10974
+  opis: Gres antypoślizgowy R10/B ciepły piaskowy 120×60 (4 pełne rzędy ścienne + 40 cm góra = 280 cm)
 meble:
   L01:
   - '1.05'
   - umyw_podw
-  - 15720
-  - -8204
-  - 1800
-  - 578
+  - 15640
+  - -8154
+  - 1960
+  - 520
   - 850
   - S
-  - Szafka dębowa 180 (2×2 szufl., LED Ł3) + Corian 2 umywalki + szafka lustrzana 2×90 (LED Ł2, GN89) na płytce ryflowanej
+  - Zabudowa od ściany do ściany 196 cm (bez słupka!), fornir dąb F2, 2×2 pełne szuflady (bez półek), LED nocny Ł3 pod spodem + blat Corian Glacier White z 2 zintegrowanymi umywalkami (wolny blat 27/38/27 cm) + szafka lustrzana 196×105 (3 pasy LED Ł2, W1, GN89) na płytce ryflowanej
   - II
-  - SAN-UMYW-CORIAN180
+  - SAN-UMYW-CORIAN196
   L02:
   - '1.05'
   - kabina
-  - 16624
-  - -10982
-  - 1000
-  - 1000
-  - 2000
-  - W
-  - Kabina Radaway Essenza New KDJ 100×100 (drzwi uchylne), odpływ Viega, Raindance 300 + wnęka LED
+  - 15625
+  - -10974
+  - 1790
+  - 1090
+  - 2050
+  - N
+  - Zamknięta kabina przesuwna 179×109 netto (181×110 w tynku) na całą szerokość ściany S (stała tafla E 92,5 cm + drzwi przesuwne W 89,5 cm, przejście ~80 cm, 0 kolizji z WC/drzwiami), odpływ liniowy Viega 800, Raindance S 300, długa wnęka LED SW14 120×32×11 cm (h+115..+147) + profil wtynkowy LED 10 mm w suficie
   - II
-  - SAN-KABINA-100
+  - SAN-KABINA-181x110
   L03:
   - '1.05'
   - stelaz_laz
-  - 17404
-  - -9900
-  - 220
-  - 720
-  - 2400
+  - 17415
+  - -10974
+  - 210
+  - 1805
+  - 2800
   - W
-  - Zabudowa stelaża Geberit Duofix Sigma (h 1200) + lekka szafka dębowa nadstelażowa (h 1200–2400)
+  - Ciągła przedścianka instalacyjna E gł. 20 cm (bez kucia ściany nośnej SZ!): iBox/Raindance w kabinie + Geberit Duofix Sigma 112 (półka +120 cm) + zlicowana szafka dębowa nadstelażowa (h 122–265 cm)
   - I
   - SAN-STELAZ-WC
   L04:
   - '1.05'
   - wc
-  - 16844
-  - -9720
+  - 16855
+  - -9710
   - 560
   - 370
-  - 410
+  - 415
   - W
-  - Miska WC Villeroy & Boch Subway 2.0 + bidetta Hansgrohe BD1 (h 650)
+  - Miska WC Villeroy & Boch Subway 2.0 (oś y=-9525, po 36 cm do szkła i okna) + bidetta Hansgrohe BD1 (h+68) + rezerwa GN90
   - II
   - SAN-MISKA-WC
   L05:
   - '1.05'
   - wieszaki
-  - 15616
-  - -10820
-  - 90
-  - 840
+  - 15625
+  - -9845
+  - 60
+  - 290
   - 1700
   - E
-  - Strefa wieszaków poza pętlą ścienną CO02.06 (wg mapy bezpiecznego wiercenia)
+  - Listwa dębowa z 3 haczykami na ręczniki kąpielowe (h+168 cm, bezpieczna strefa wiercenia nad pętlą ścienną CO02.06 h+30..+155 cm) + 2 haczyki na ręczniki do rąk przy umywalce
   - II
   - proponowany

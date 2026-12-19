@@ -174,35 +174,35 @@ ogrzewanie:
     pom: '1.05'
     typ: podlogowe
     rozstaw: 100
-    pow_m2: 4.98
-    dl_m: 58.8
-    q_w: 256
+    pow_m2: 4.85
+    dl_m: 57.5
+    q_w: 250
     chlodz: false
     ts: TS05
     listwa: LS02.Z2
     strefa_rect:
     - 15700
     - -10900
-    - 17550
-    - -8250
-    uwagi: Łazienka — podłoga + strefa prysznica
+    - 17360
+    - -8220
+    uwagi: Łazienka — ślimak T=100 (strefa otwarta + posadzka kabiny 181×110 do odpływu Viega)
   CO02.06:
     rozdz: CO02
     pom: '1.05'
     typ: scienne
     rozstaw: 100
-    pow_m2: 3.79
-    dl_m: 46.9
-    q_w: 229
+    pow_m2: 2.08
+    dl_m: 28.5
+    q_w: 195
     chlodz: false
     ts: TS05
     listwa: LS02.Z2
     strefa_rect:
     - 15615
-    - -10400
-    - 15690
-    - -8400
-    uwagi: Ściana zach. SW13/SW15 (h +300..+1900) — ZAKAZ WIERCENIA!
+    - -10930
+    - 15660
+    - -9550
+    uwagi: Ściana zach. SW15 — Strefa A w kabinie (-10930..-9930, h+30..+200) + Strefa B pod wieszakami (-9850..-9550, h+30..+155). BEZPIECZNE WIERCENIE wieszaków h+160..+205 cm!
   CO02.07:
     rozdz: CO02
     pom: '1.06'

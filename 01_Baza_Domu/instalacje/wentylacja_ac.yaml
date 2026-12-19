@@ -67,15 +67,15 @@ wentylacja:
     uwaga: Wywiew pralni nad strefą wilgotną
   W-1.05:
     xy:
-    - 16300
-    - -9200
+    - 16150
+    - -9480
     xy_is:
     - 16300
     - -9200
     q: 60
     rury: 2
     trasa_m: 16.2
-    uwaga: Wywiew łazienki przed kabiną
+    uwaga: Wywiew łazienki bezpośrednio przed wejściem do kabiny 181×110 (≥500 mm od opraw i MW3)
   W-1.06:
     xy:
     - 16600
