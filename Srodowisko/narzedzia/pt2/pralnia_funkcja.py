@@ -65,7 +65,26 @@ class Pralnia:
 
     @property
     def top(self):
-        return self.shapes['R-TECH'].union(self.shapes['R02'])
+        return self.shapes['R02']
+
+    @property
+    def baskets(self):
+        cfg = self.f['blat']
+        w, d, h = map(int, self.catalog[cfg['kosz']]['wym'].split('×'))
+        x = self.top.bounds[2]-cfg['cofniecie']
+        for i, name in enumerate(cfg['kosze']):
+            y = self.top.bounds[1]+cfg['odstep']+i*(w+cfg['odstep'])
+            yield name, box(x-d,y,x,y+w), h
+
+    @property
+    def fronts(self):
+        cfg = self.f['technika']['szafka']
+        x = self.w+cfg['glebokosc']
+        y0 = self.s+cfg['blenda']+3
+        y1 = self.top.bounds[1]-cfg['bok']-3
+        span = (y1-y0-3)/2
+        t = cfg['front']
+        return [box(x,y0,x+span,y0+t),box(x,y1-t,x+span,y1)]
 
     @property
     def equipment(self):
@@ -86,7 +105,8 @@ class Pralnia:
         top = g['R02'].bounds[2]
         return dict(agd=folded-front, otwarte=folded-max(m[-1] for m in self.machines),
                     prasowanie=self.ironing.bounds[0]-front, blat=self.e-top,
-                    kosz=self.e-top-self.f['blat']['wysuw'], serwis=self.e-max(top,self.equipment['RPral']['box'][3]))
+                    kosz=self.e-max(v.bounds[2] for _,v,_ in self.baskets)-self.f['blat']['wyjecie'],
+                    serwis=self.e-top)
 
     def errors(self):
         g, f, lim = self.shapes, self.f, self.limits
@@ -111,11 +131,11 @@ class Pralnia:
         catcher = box(x-a/2, y-b/2, x+a/2, y+b/2)
         if not g['R02'].covers(catcher) or min(a,b) < z['fi'] or f['suszenie']['y'][1] >= catcher.bounds[1]:
             err.append('WK-01 poza R02 lub przy suszarce')
-        if any(v < minimum for v, minimum in zip([self.top.bounds[3]-self.s, self.rows['R02'][4],
+        if any(v < minimum for v, minimum in zip([self.top.bounds[3]-self.top.bounds[1], self.rows['R02'][4],
                 z['spod']-self.rows['R02'][6]], lim['czynny_blat'])):
             err.append('zajęty blat')
-        if (self.top.area != self.top.envelope.area or self.top.bounds[1] != self.s
-                or self.top.bounds[3] != g['R01'].bounds[1] or self.rows['R02'][6]!=self.rows['R-TECH'][6]):
+        if (self.top.area != self.top.envelope.area or self.top.bounds[1] != g['R-TECH'].bounds[3]
+                or self.top.bounds[3] != g['R01'].bounds[1] or self.top.bounds[2]!=g['R-TECH'].bounds[2]):
             err.append('przerwany blat')
         ks = self.b['instalacje']['piony']['KS1']['rury'][0]
         if not g['R00'].covers(Point(ks[:2]).buffer(ks[4]/2)) or ks[1]-ks[4]/2-g['R00'].bounds[1]<lim['ks_otulina_i_plyta']:
@@ -131,8 +151,36 @@ class Pralnia:
         if [yy-ry,xx-rx,zz-rz]!=list(map(int,panel['wym'].split('×'))):
             err.append('wymiar RPral')
         co=self.equipment['CO02']['box']
-        if co[5]>=self.rows['R02'][6]-f['blat']['gr'] or not g['R-TECH'].covers(box(*co[:2],*co[3:5])):
+        cfg=f['blat']
+        service=box(co[0],co[1],self.top.bounds[2],co[4])
+        zlim=self.rows['R02'][6]-cfg['gr']
+        if (co[5]>=zlim or not self.top.covers(service)
+                or co[4]>self.top.bounds[3]-cfg['bok'] or co[1]<=yy
+                or co[3]>=self.top.bounds[2]-cfg['wzmocnienie'][0]):
             err.append('CO02 poza rewizją')
+        for k in ('CO02','LS02','C430'):
+            px,py,pz=self.points[k][2:5]
+            if not (co[0]<=px<=co[3] and co[1]<=py<=co[4] and co[2]<=pz<=co[5]):
+                err.append(k+' poza CO02')
+        baskets=list(self.baskets)
+        prev=self.top.bounds[1]
+        for j,(_,basket,bh) in enumerate(baskets):
+            x0,y0,x1,y1=basket.bounds
+            if (not self.top.covers(basket) or y0-prev<lim['kosze_luz']
+                    or self.top.bounds[3]-cfg['bok']-y1<lim['kosze_luz']
+                    or x0-co[3]<lim['kosze_od_co'] or zlim-cfg['wzmocnienie'][1]-bh<lim['kosze_nad']):
+                err.append('luz kosza '+str(j+1))
+            prev=y1
+        if len(baskets)!=4 or baskets[0][1].intersects(service):
+            err.append('dostęp do CO02')
+        sc=tech['szafka']
+        if (ry<self.s+sc['blenda']+sc['bok'] or xx>=self.w+sc['glebokosc']-sc['front']
+                or rz<=sc['wieniec'] or zz>=sc['podzial'] or not g['R-TECH'].covers(box(rx,ry,xx,yy))):
+            err.append('RPral poza szafką')
+        if not (g['R00'].touches(g['R08']) and g['R08'].touches(g['R07'])
+                and g['R07'].bounds[1]<ks[1]<g['R07'].bounds[3]
+                and f['ks1']['rewizja_z']<self.water['PR1']['h']<self.rows['R07'][6]):
+            err.append('brak miejsca na rewizję KS1')
         dryer=f['suszenie']
         sy,ey=dryer['y']
         sep=tech['przegroda']
@@ -159,15 +207,24 @@ class Pralnia:
         entry = [(mid, self.s+r+1), (mid, end+400)]
         route('kosz do blatu', entry+[(12660,-6860)])
         route('rozwieszanie', entry+[(12670,-7000),(12670,-7630)])
-        # Otwarcie drzwi RPral w stronę SW10. Panel nad blatem, modelowana strefa serwisanta.
-        service = box(xx,ry,xx+yy-ry,ry+30)
-        route('serwis RPral',[(12680,-7570),(12680,-7170)], [service])
+        # Serwis po otwarciu meblowych frontów i drzwiczek RPral.
+        steel=box(xx,ry,xx+yy-ry,ry+25)
+        left,right=self.fronts
+        if left.intersects(steel) or right.intersects(steel) or right.intersects(g['R02']):
+            err.append('kolizja drzwi szafki')
+        # Obwiednia skrzydła D z rezerwą na grubość.
+        if min(Point(hx,hy).distance(v) for v in [left,right,steel]) < self.door['skrzydlo']['szer']+44:
+            err.append('front w ruchu wejścia')
+        route('szafka i RPral',[(12900,-7900),(12690,-7900)], [left,right,steel])
+        route('CO02',[(12700,co[1]),(12700,co[4])], [baskets[0][1]])
         route('żelazko', entry+[(12800,-6640),(12800,-5600)], [self.ironing])
-        for offset in (0, 1):
-            x0,y0,x1,y1 = g['R02'].bounds
-            yc = y0+(y1-y0)*(offset+.5)/2
-            drawer = box(x1, yc-230, x1+f['blat']['wysuw'], yc+230)
-            route('sortowanie', [(13120,-7070),(13120,yc)], [drawer])
+        for _,basket,_ in baskets:
+            x0,y0,x1,y1=basket.bounds
+            yc = (y0+y1)/2
+            shift=cfg['wyjecie']
+            if x0+shift<self.top.bounds[2]:
+                err.append('kosz pod blatem po wyjęciu')
+            route('sortowanie', [(13120,-7070),(13120,yc)], [box(x0,y0,x1+shift,y1)])
         doors = []
         swing = []
         bodies = []
@@ -217,11 +274,11 @@ def scenariusze_pralni(meble):
     m, lim = p.measures(), p.limits
     issues = p.errors()
     if issues:
-        raise ValueError('1.03 W4: '+', '.join(issues))
+        raise ValueError('1.03 W5: '+', '.join(issues))
     return [
         ['SC-05','1.03','Przeładunek, oba bębny otwarte do 90°',m['otwarte'],lim['osoba'],'OK',f"Deska złożona. Zamknięte AGD {m['agd']} mm, prasowanie {m['prasowanie']} mm."],
-        ['SC-06','1.03','Odbiór WK-01 i sortowanie przy jednym wysuwie',m['kosz'],lim['osoba'],'OK',f"Zamknięte kosze {m['blat']} mm."],
-        ['SC-07','1.03','Obsługa CO02 i RPral na SW09',m['serwis'],lim['droga'],'OK','Przed blatem. RPral warunkowo po ocenie WE.']]
+        ['SC-06','1.03','Odbiór WK-01 i wyjęcie kosza z posadzki',m['kosz'],lim['osoba'],'OK',f"Kosze pod blatem {m['blat']} mm."],
+        ['SC-07','1.03','Obsługa CO02 i RPral na SW09',m['serwis'],lim['droga'],'OK','CO02 po odstawieniu 3 koszy. RPral oddzielnie przy wejściu, do oceny WE.']]
 
 
 if __name__ == '__main__':

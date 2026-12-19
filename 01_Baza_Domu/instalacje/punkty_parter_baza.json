@@ -94,7 +94,7 @@
       "IO1.DO05",
       "RPral-Q01",
       "C013",
-      "Oprawa sufitowa natynkowa LED IP44 1200 lm 3000K (strefa blatu, zsypu i szafy CO02/RPral)",
+      "Oprawa sufitowa natynkowa LED IP44 1200 lm 3000K (strefa blatu, zsypu i szafki z RPral)",
       "RPral",
       "Pralnia 1.03 W2",
       "—"
@@ -1004,9 +1004,9 @@
       "—",
       "RPral-Q05",
       "C016",
-      "Pralka, dostęp przez wypinaną szufladę pod podestem od strony sortownika",
+      "Pralka, dostęp przez wypinaną szufladę pod podestem od strony koszy",
       "RPral",
-      "Pralnia W4 do uzgodnienia",
+      "Pralnia W5 do uzgodnienia",
       "Szyna B2: zrzut przy wyspie"
     ],
     "GN4": [
@@ -1020,7 +1020,7 @@
       "C017",
       "Suszarka, dostęp przez wypinaną szufladę pod podestem przy oknie",
       "RPral",
-      "Pralnia W4 do uzgodnienia",
+      "Pralnia W5 do uzgodnienia",
       "Szyna B2: zrzut przy wyspie"
     ],
     "GN5": [
@@ -1818,7 +1818,7 @@
       "—",
       "PS24 i DC-UPS RPral. Pole akumulatorów oddzielnie do uzgodnienia WE.",
       "RPral",
-      "Pralnia W4 do uzgodnienia",
+      "Pralnia W5 do uzgodnienia",
       "C339 zbędny (wewnątrz obudowy)"
     ],
     "W2": [
@@ -1860,7 +1860,7 @@
       "C447",
       "Linia ZRZUT 24V fail-safe RG → RPral (zarządzanie mocą 22 kW / EPS)",
       "RG",
-      "Pralnia W4 do uzgodnienia",
+      "Pralnia W5 do uzgodnienia",
       "—"
     ],
     "N1": [
@@ -2244,15 +2244,15 @@
     "LS02": [
       "1.03",
       "H",
-      12200,
-      -7830,
+      11745,
+      -6870,
       780,
       "Modbus → GW-RPral (C430)",
       "RPral-Q15",
       "C298",
       "Listwa LS02 w komorze CO02 pod blatem, położenie do potwierdzenia IS/WE.",
       "RPral",
-      "Pralnia W4 do uzgodnienia",
+      "Pralnia W5 do uzgodnienia",
       "PT-01: uzgodnić trasę z RPral"
     ],
     "CO01": [
@@ -2272,29 +2272,29 @@
     "CO02": [
       "1.03",
       "H",
-      12200,
-      -7830,
+      11745,
+      -6870,
       490,
       "siłowniki ← LS02",
       "—",
       "—",
-      "Rozdzielacz 12 obwodów pod blatem, pełna rewizja od przejścia.",
+      "Rozdzielacz 12 obwodów na SW09, za trzema koszami przy pralce. Panel zdejmowany.",
       "LS02",
-      "Pralnia W4 do uzgodnienia",
+      "Pralnia W5 do uzgodnienia",
       "PT-01: uzgodnić trasę C298/C430"
     ],
     "C430": [
       "1.03",
       "H",
-      12200,
-      -7830,
+      11745,
+      -6870,
       750,
       "GW-RPral",
       "—",
       "C430",
       "Odcinek RS-485 do LS02 z RPral na SW09. Przepust poza strefą armatury do uzgodnienia.",
       "RPral",
-      "Pralnia W4 do uzgodnienia",
+      "Pralnia W5 do uzgodnienia",
       "—"
     ],
     "HV01": [
@@ -2754,9 +2754,9 @@
       "Z34",
       "— (SATEL)",
       "C270",
-      "Czujnik zalania pod pralką od strony sortownika, odcięcie W7",
+      "Czujnik zalania pod pralką od strony koszy, odcięcie W7",
       "SATEL",
-      "Pralnia W4 do uzgodnienia",
+      "Pralnia W5 do uzgodnienia",
       "Zalanie → SATEL → W7 zamknięcie (sprzętowo)"
     ],
     "ZA02": [
@@ -3176,7 +3176,7 @@
       "C021 C022",
       "Uplinki switcha DIN RPral (2×Cat.6A RSTP → SW-A/SW-B w 1.14)",
       "RACK",
-      "Pralnia W4 do uzgodnienia",
+      "Pralnia W5 do uzgodnienia",
       "—"
     ],
     "UP-RG": [
@@ -4072,7 +4072,7 @@
       "—",
       "LED 3000 K CRI≥95 pod pierwszą regulowaną półką. Zachować zapas przewodu.",
       "RPral",
-      "Pralnia W4 do uzgodnienia",
+      "Pralnia W5 do uzgodnienia",
       "—"
     ],
     "KL-1.03": [

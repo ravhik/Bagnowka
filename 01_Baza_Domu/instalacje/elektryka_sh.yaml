@@ -197,7 +197,7 @@ pytania_inwestora:
     pytanie: Przyjęto Kierunek I (Ciepły Minimalizm Japandi z akcentem Modern Classic) spójny z P4 F i PD09.
   - id: Q-Z2
     temat: Synchronizacja pralni 1.03 z PD09
-    pytanie: WK-01 (11920, -6760) wg P-105. W4 przewiduje RPral przy wejściu na SW09. WE sprawdzi wilgoć, separację CO02, dostęp, temperaturę i rezerwę DIN wraz z DIM2 gabinetu.
+    pytanie: WK-01 (11920, -6760) wg P-105. W5 przewiduje RPral w szafce przy wejściu na SW09 i CO02 przy pralce. WE sprawdzi wilgoć, separację CO02, dostęp, temperaturę i rezerwę DIN wraz z DIM2 gabinetu.
   - id: Q-Z3
     temat: Rozwiązanie ergonomii 1.09 i balansu PWM/DIM
     pytanie: Przyjęto kompaktowy fotel 72×74 w nowej osi (przejście ≥72 cm), owalny stolik 115×65 oraz zbalansowanie kanałów

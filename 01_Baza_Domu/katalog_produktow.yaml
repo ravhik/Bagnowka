@@ -588,7 +588,7 @@ produkty:
     miejsca: 26
     mat: obudowa natynkowa z drzwiami stalowymi
     cena_pln: 4200
-    status: W4 do weryfikacji WE, budżet historyczny bez wyceny nadstawki
+    status: W5 do weryfikacji WE, budżet historyczny bez wyceny nadstawki
     zrodlo: https://hager.com/pl/katalog/produkt/fwb72m2-fwb-rozdz-kompl-7rz-182-m-ii-kl-n-t
   EL-RACK-22U:
     kat: Teletechnika
@@ -698,6 +698,15 @@ produkty:
     cena_pln: 1850
     status: proponowany
     zrodlo: PW IS CO01 (1.14 ściana SW01a REI 60 → natynkowa)
+  KOSZ-PRALNIA:
+    kat: Wyposażenie
+    prod: APPAT (oferta handlowa)
+    model: Kosz składany 60 l z uchwytami, obrócony krótszym bokiem do przejścia
+    wym: 300×400×500
+    mat: beżowy
+    wer: handlowe
+    status: W5 referencja, sprawdzić szerokość po napełnieniu
+    zrodlo: https://appat.pl/produkt/kosz-na-pranie-skladany-60-l-z-uchwytami-do-lazienki-ap-19148602849
   HVAC-CO02:
     kat: Ogrzewanie
     prod: KAN-therm
@@ -705,7 +714,7 @@ produkty:
     wym: 860×135×700
     mat: stal nierdzewna, panel zdejmowany
     cena_pln: 3400
-    status: W4 założenie gabarytu i dotychczasowy budżet, sprawdzić armaturę i wysokość podejść
+    status: W5 założenie gabarytu i dotychczasowy budżet, sprawdzić armaturę i wysokość podejść
     zrodlo: ogrzewanie_co.yaml oraz poradnik KAN-therm OP 2026 s. 89, wariant bez grupy mieszającej
   HVAC-REKUP:
     kat: Rekuperacja

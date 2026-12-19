@@ -43,7 +43,7 @@ sanitarne:
     zrodlo: P4 F — ZGODA Z-4
   PR1:
     pom: '1.03'
-    opis: Pralka i kondensat suszarki przy KS1. Zawór i syfon za zdejmowaną maskownicą R07 od strony okna. Sprawdzić długość węży i wysokość odpływu względem podestu.
+    opis: Pralka i kondensat suszarki przy KS1. Zawór i syfon za zdejmowaną maskownicą R07 od strony okna. Sprawdzić węże, wysokość odpływu i wyprowadzenie rewizji KS1 +300 do R07.
     xy:
     - 12520
     - -5025
@@ -54,7 +54,7 @@ sanitarne:
     cyrk: false
     dl_kan_m: 0.7
     pion: KS1
-    zrodlo: PW IS + założenie 1.03 W3 do uzgodnienia z IS
+    zrodlo: WK-01 i założenie 1.03 W5 do uzgodnienia z IS
   WP1:
     pom: '1.03'
     opis: Wpust podłogowy HL510NPr Ø50 suchy syfon w strefie mokrej przed pralką/suszarką (ochrona przy AGD i CO02)

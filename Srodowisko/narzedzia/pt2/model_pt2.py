@@ -190,7 +190,7 @@ def build_joinery_panels():
         pom, t, x, y, w0, d0, h, f, opis, etap, prod = a
         if t not in ('okladzina', 'okladzina_w3', 'konsola', 'konsola_w3', 'szafa_u', 'szafa_gosp', 'szafa_pok', 'szafa_gard', 'szafa_syp',
                      'blok_wiat', 'siedz_wneka', 'szafka_buty',
-                     'zrzut_kosz', 'sortownik_2x2', 'pralka_susz', 'rewizja_co', 'zlew_gosp', 'biurko', 'regal_gab', 'umyw_podw', 'stelaz_laz', 'stelaz_wc',
+                     'zrzut_kosz', 'blat_kosze', 'pralka_susz', 'szafa_pralni', 'zlew_gosp', 'biurko', 'regal_gab', 'umyw_podw', 'stelaz_laz', 'stelaz_wc',
                      'szafka_noc', 'komoda_rtv', 'sciana_tv75', 'umyw_wc', 'szafa_el_zab', 'przedscianka_co'):
             continue
         rot = {'S': 0, 'N': 180, 'E': 90, 'W': 270}[f]
@@ -265,19 +265,23 @@ def build_joinery_panels():
                     des(aa + 2, bb - 2, 0, 19, 2184, h - 3, mat_f, f'nadstawka-{j+1}')
                 else:
                     des(aa + 2, bb - 2, 0, 19, 103, h - 3, mat_f, f'front-{j+1}')
-        elif t == 'sortownik_2x2':
-            cfg = Y['funkcje_pom'][pom]['blat']
-            z = h - cfg['gr']
-            # Wspólny blat należy do R-TECH. R02 kończy się pod nim.
-            des(0, w, 50, d - 25, 0, 100, 'cokol', 'cokół')
-            for a in (0, w/2-9, w-18):
-                des(a, a+18, 22, d-25, 100, z, 'len', 'przegroda')
-            for i, row in enumerate(cfg['kosze']):
-                for j, nazwa in enumerate(row):
-                    x1 = j*w/2
-                    zm = (100+z)/2
-                    des(x1+1.5, x1+w/2-1.5, 0, 19, 103 if i else zm+1.5,
-                        zm-1.5 if i else z-4, 'len', 'kosz '+nazwa)
+        elif t == 'blat_kosze':
+            f = Y['funkcje_pom'][pom]
+            cfg = f['blat']
+            z = h-cfg['gr']
+            des(0, w, 0, d, z, h, 'dab', 'blat nad wolnymi koszami')
+            des(w-cfg['bok'], w, 0, d, 0, z, 'len', 'podpora przy pralce')
+            # Osłona zdejmowana od frontu, kanał WK-01 pozostaje niezależny.
+            ch = f['zsyp']
+            width, depth = ch['odbiornik']
+            c = ch['os'][1]-y
+            a, b = c-width/2, c+width/2
+            t_p = ch['plyta']
+            za, zb = ch['spod'], ch['gora']
+            for side in (a,b-t_p):
+                des(side,side+t_p,d-depth+t_p,d,za,M['R01'][6],'len','bok zsypu')
+            des(a,b,d-depth,d-depth+t_p,zb,M['R01'][6],'len','osłona rewizyjna WK-01')
+            des(a+2,b-2,d-depth,d-depth+t_p,za+3,zb-3,'len','klapa odbioru')
         elif t == 'pralka_susz' and pom == '1.03':
             ag = Y['funkcje_pom'][pom]['agd']
             for j in range(2):
@@ -350,24 +354,23 @@ def build_joinery_panels():
                 des(aa, aa + 18, 22, d, z0, zb, 'dab', 'bok WC')
             des(18, w - 18, 22, d - 15, z0, z0 + 18, 'dab', 'wieniec WC')
             des(2, w - 2, 0, 19, z0 + 2, zb - 3, 'dab', 'front szuflady WC')
-        elif t == 'rewizja_co':
-            f = Y['funkcje_pom'][pom]
-            z = h-f['blat']['gr']
-            des(0, w+M['R02'][5], 0, d, z, h, 'dab', 'wspólny blat CO02 i sortownika')
-            for a in (0, w-18):
-                des(a, a+18, 22, d-25, 0, z, 'len', 'bok rewizji')
-            des(2, w-2, 0, 19, 60, z-4, 'len', 'wypinany panel CO02')
-            # Osłona zdejmowana od frontu, kanał WK-01 pozostaje niezależny.
-            ch = f['zsyp']
-            width, depth = ch['odbiornik']
-            c = ch['os'][1]-y
-            a, b = c-width/2, c+width/2
-            t_p = ch['plyta']
-            za, zb = ch['spod'], ch['gora']
-            for side in (a,b-t_p):
-                des(side,side+t_p,d-depth+t_p,d,za,M['R01'][6],'len','bok zsypu')
-            des(a,b,d-depth,d-depth+t_p,zb,M['R01'][6],'len','osłona rewizyjna WK-01')
-            des(a+2,b-2,d-depth,d-depth+t_p,za+3,zb-3,'len','klapa odbioru')
+        elif t == 'szafa_pralni':
+            cfg = Y['funkcje_pom'][pom]['technika']['szafka']
+            a, b = cfg['blenda'], cfg['bok']
+            u, v = d-cfg['glebokosc'], cfg['front']
+            z, q, base = cfg['wieniec'], cfg['podzial'], cfg['cokol']
+            des(0, a, u, u+v, 0, h, 'len', 'blenda przy wejściu')
+            des(a, a+b, u+v+3, d, 0, h, 'len', 'bok przy wejściu')
+            des(w-b, w, 0, d, 0, h, 'len', 'pełny bok od prania')
+            des(a+b, w-b, u+50, d, 0, base, 'cokol', 'cokół szafki')
+            for pos in [base, z-b, h-b]:
+                des(a+b, w-b, u+v+3, d, pos, pos+b, 'len', 'wieniec '+str(pos))
+            for pos in cfg['polki']:
+                des(a+b+1, w-b-1, u+40, d-30, pos, pos+b, 'dab', 'suche akcesoria '+str(pos))
+            mid = (a+w-b)/2
+            for i, (start, end) in enumerate([(a+3, mid-1.5), (mid+1.5, w-b-3)]):
+                for lo, hi, name in [(base+3,z-2,'gospodarczy'),(z+2,q-1.5,'RPral'),(q+1.5,h-3,'techniczny')]:
+                    des(start, end, u, u+v, lo, hi, 'len', f'front {name} {i+1}')
         elif t == 'szafa_el_zab':
             # Zintegrowana zabudowa rewizyjna RPral na SW10 (boki + góra + 2 zlicowane drzwi rewizyjne z kratką went.)
             des(0, 18, 20, d, 0, h, 'biel', 'bok L zabudowy RPral')

@@ -882,7 +882,7 @@ produkty:
     miejsca: 26
     mat: obudowa natynkowa z drzwiami stalowymi
     cena_pln: 4200
-    status: W4 do weryfikacji WE, budżet historyczny bez wyceny nadstawki
+    status: W5 do weryfikacji WE, budżet historyczny bez wyceny nadstawki
     zrodlo: https://hager.com/pl/katalog/produkt/fwb72m2-fwb-rozdz-kompl-7rz-182-m-ii-kl-n-t
   EL-RACK-22U:
     kat: Teletechnika
@@ -992,6 +992,15 @@ produkty:
     cena_pln: 1850
     status: proponowany
     zrodlo: PW IS CO01 (1.14 ściana SW01a REI 60 → natynkowa)
+  KOSZ-PRALNIA:
+    kat: Wyposażenie
+    prod: APPAT (oferta handlowa)
+    model: Kosz składany 60 l z uchwytami, obrócony krótszym bokiem do przejścia
+    wym: 300×400×500
+    mat: beżowy
+    wer: handlowe
+    status: W5 referencja, sprawdzić szerokość po napełnieniu
+    zrodlo: https://appat.pl/produkt/kosz-na-pranie-skladany-60-l-z-uchwytami-do-lazienki-ap-19148602849
   HVAC-CO02:
     kat: Ogrzewanie
     prod: KAN-therm
@@ -999,7 +1008,7 @@ produkty:
     wym: 860×135×700
     mat: stal nierdzewna, panel zdejmowany
     cena_pln: 3400
-    status: W4 założenie gabarytu i dotychczasowy budżet, sprawdzić armaturę i wysokość podejść
+    status: W5 założenie gabarytu i dotychczasowy budżet, sprawdzić armaturę i wysokość podejść
     zrodlo: ogrzewanie_co.yaml oraz poradnik KAN-therm OP 2026 s. 89, wariant bez grupy mieszającej
   HVAC-REKUP:
     kat: Rekuperacja
@@ -1101,28 +1110,28 @@ meble:
   - na wymiar
   R-TECH:
   - '1.03'
-  - rewizja_co
+  - szafa_pralni
   - 11675
   - -8304
   - 640
-  - 950
-  - 900
+  - 640
+  - 2800
   - E
-  - CO02 i LS02 pod wspólnym blatem. Panel wypinany w całości. RPral nad blatem na SW09.
+  - Szafka gospodarcza gł. 410. Wydzielone pole RPral. Bok od suszenia do krawędzi blatu.
   - I
-  - HVAC-CO02
+  - EL-SZAF-RPRAL
   R02:
   - '1.03'
-  - sortownik_2x2
+  - blat_kosze
   - 11675
-  - -7354
+  - -7664
   - 640
-  - 989
+  - 1299
   - 900
   - E
-  - Cztery wyjmowane wkłady. Jeden blat od drzwi do AGD nad CO02 i sortownikiem.
+  - Blat od szafki do pralki, cztery kosze na posadzce. CO02 przy ścianie za trzema prawymi koszami.
   - I
-  - na wymiar
+  - HVAC-CO02
   R01:
   - '1.03'
   - pralka_susz
@@ -1140,11 +1149,23 @@ meble:
   - obudowa_ks
   - 11675
   - -5095
-  - 730
+  - 340
   - 180
   - 2800
   - E
-  - Pas techniczny KS1 bez regału. Zdejmowana osłona, rewizja od strony R07 do sprawdzenia.
+  - Osłona w narożniku za suszarką. Pion kanalizacyjny Ø110 z łazienki 2.03.
+  - I
+  - na wymiar
+  R08:
+  - '1.03'
+  - kanal_rewizji
+  - 12015
+  - -5095
+  - 390
+  - 180
+  - 1350
+  - S
+  - Niska osłona do R07. Oś czyszczaka +300 do uzgodnienia z IS.
   - I
   - na wymiar
   R07:
@@ -1156,7 +1177,7 @@ meble:
   - 180
   - 1350
   - S
-  - Zdejmowany panel PR1 przy oknie. Bez półek.
+  - Panel zdejmowany przy oknie. PR1 +1100, dostęp do rewizji KS1 +300 wymaga rozwiązania IS.
   - II
   - na wymiar
   R06:
@@ -1763,7 +1784,7 @@ meble:
   - gabaryt ref.
 funkcje_pom:
   '1.03':
-    zrodlo: W4, wymiary w mm. Założenia do uzgodnienia z WE i IS. WK-01 wg P-105, deska składana przy oknie i RPral na SW09
+    zrodlo: W5, wymiary w mm. Założenia do uzgodnienia z WE i IS. WK-01 wg P-105, deska składana przy oknie i RPral na SW09
       wg inwestora.
     zsyp:
       os:
@@ -1785,18 +1806,24 @@ funkcje_pom:
       z: 1620
       wysokosc: 190
       wysieg: 470
+    ks1:
+      rewizja_z: 300
+      zrodlo: PW IS WK-01, WK-02. Dostęp przez R07 z przedłużeniem do potwierdzenia przez IS.
     blat:
       gr: 32
+      bok: 18
+      wzmocnienie:
+      - 40
+      - 40
       kosze:
-      - - Kolorowe
-        - Czarne
-      - - Białe
-        - Sportowe
-      wysuw: 450
-      wklad:
-      - 380
-      - 420
-      - 290
+      - Sportowe
+      - Białe
+      - Czarne
+      - Kolorowe
+      kosz: KOSZ-PRALNIA
+      cofniecie: 25
+      odstep: 16
+      wyjecie: 450
     agd:
       podest: 450
       rezerwa_tyl: 70
@@ -1822,22 +1849,33 @@ funkcje_pom:
       odsuniecie_osi: 60
     technika:
       rpral: EL-SZAF-RPRAL
+      szafka:
+        glebokosc: 410
+        blenda: 20
+        bok: 18
+        front: 19
+        polki:
+        - 360
+        - 630
+        wieniec: 900
+        podzial: 2120
+        cokol: 80
       przegroda:
       - 11675
-      - -7700
-      - 975
-      - 12215
       - -7682
-      - 2600
+      - 0
+      - 12315
+      - -7664
+      - 2800
       nadstawka:
       - 11675
-      - -8264
+      - -8244
       - 2150
       - 12025
-      - -7714
+      - -7694
       - 2600
       opis: Pole pomocnicze LZ1 i baterii poza DIN, rezerwa przestrzeni do weryfikacji. Niezależny stelaż instalacyjny za
-        RPral gł. 185. Zawias od SW10. Oddzielny pełny bok od prania.
+        RPral gł. 185. Zawias od SW10. Osobne fronty do pola technicznego i suchych akcesoriów. Pełny bok od prania.
       zrodlo: E14.4 rev2, rzędy 1–11, zachowano orientacyjne szerokości. Dodatkowe 2 M na DIM2 z gabinetu. Suma bez zacisków,
         przegród i pola pomocniczego.
       grupy_din:
@@ -2107,8 +2145,8 @@ sanitarne:
     zrodlo: P4 F — ZGODA Z-4
   PR1:
     pom: '1.03'
-    opis: Pralka i kondensat suszarki przy KS1. Zawór i syfon za zdejmowaną maskownicą R07 od strony okna. Sprawdzić długość
-      węży i wysokość odpływu względem podestu.
+    opis: Pralka i kondensat suszarki przy KS1. Zawór i syfon za zdejmowaną maskownicą R07 od strony okna. Sprawdzić węże,
+      wysokość odpływu i wyprowadzenie rewizji KS1 +300 do R07.
     xy:
     - 12520
     - -5025
@@ -2119,7 +2157,7 @@ sanitarne:
     cyrk: false
     dl_kan_m: 0.7
     pion: KS1
-    zrodlo: PW IS + założenie 1.03 W3 do uzgodnienia z IS
+    zrodlo: WK-01 i założenie 1.03 W5 do uzgodnienia z IS
   WP1:
     pom: '1.03'
     opis: Wpust podłogowy HL510NPr Ø50 suchy syfon w strefie mokrej przed pralką/suszarką (ochrona przy AGD i CO02)
@@ -2410,7 +2448,7 @@ ogrzewanie:
     - -7920
     - 13520
     - -5020
-    uwagi: Pralnia W4 — CO02 pod blatem SW09. Długość i moc wstępne, zweryfikować dojścia po wysunięciu CO02 do rewizji.
+    uwagi: Pralnia W5 — CO02 na SW09 za koszami, oś Y -6870. Zweryfikować zasilanie i długości wszystkich 12 pętli po przesunięciu.
   CO02.03:
     rozdz: CO02
     pom: '1.04'
@@ -2789,8 +2827,8 @@ pytania_inwestora:
     pytanie: Przyjęto Kierunek I (Ciepły Minimalizm Japandi z akcentem Modern Classic) spójny z P4 F i PD09.
   - id: Q-Z2
     temat: Synchronizacja pralni 1.03 z PD09
-    pytanie: WK-01 (11920, -6760) wg P-105. W4 przewiduje RPral przy wejściu na SW09. WE sprawdzi wilgoć, separację CO02,
-      dostęp, temperaturę i rezerwę DIN wraz z DIM2 gabinetu.
+    pytanie: WK-01 (11920, -6760) wg P-105. W5 przewiduje RPral w szafce przy wejściu na SW09 i CO02 przy pralce. WE sprawdzi
+      wilgoć, separację CO02, dostęp, temperaturę i rezerwę DIN wraz z DIM2 gabinetu.
   - id: Q-Z3
     temat: Rozwiązanie ergonomii 1.09 i balansu PWM/DIM
     pytanie: Przyjęto kompaktowy fotel 72×74 w nowej osi (przejście ≥72 cm), owalny stolik 115×65 oraz zbalansowanie kanałów

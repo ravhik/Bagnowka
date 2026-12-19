@@ -24,10 +24,10 @@ class TestPralnia(unittest.TestCase):
     def test_scenariusze(self):
         self.assertEqual(self.p.errors(), [])
         self.assertEqual(self.p.measures(), dict(agd=1160, otwarte=715, prasowanie=780,
-                                               blat=1330, kosz=880, serwis=1330))
+                                               blat=1330, kosz=905, serwis=1330))
         self.assertEqual(self.p.ironing.bounds[0]-max(v[-1] for v in self.p.machines),335)
 
-    def test_blat_od_sciany(self):
+    def test_blat_od_szafki(self):
         self.p.rows['R-TECH'][4]=280
         self.assertIn('przerwany blat',self.p.errors())
 
@@ -67,9 +67,41 @@ class TestPralnia(unittest.TestCase):
         self.p.f['zsyp']['spod']=900
         self.assertIn('zajęty blat', self.p.errors())
 
-    def test_kolizja_wysuwu(self):
-        self.p.f['blat']['wysuw']=760
+    def test_wyjecie_kosza(self):
+        self.p.f['blat']['wyjecie']=760
         self.assertIn('droga sortowanie',self.p.errors())
+
+    def test_luz_pelnych_koszy(self):
+        self.p.catalog['KOSZ-PRALNIA']['wym']='310×400×500'
+        self.assertIn('luz kosza 4',self.p.errors())
+
+    def test_dostep_od_gory(self):
+        self.p.catalog['KOSZ-PRALNIA']['wym']='300×400×600'
+        self.assertIn('luz kosza 1',self.p.errors())
+
+    def test_wystajacy_rozdzielacz(self):
+        self.p.equipment['CO02']['box'][3]+=60
+        self.assertIn('luz kosza 2',self.p.errors())
+
+    def test_rewizja_po_odstawieniu_trzech(self):
+        self.p.equipment['CO02']['box'][1]-=80
+        self.assertIn('dostęp do CO02',self.p.errors())
+
+    def test_listwa_ma_isc_za_rozdzielaczem(self):
+        self.p.points['LS02'][2:4]=[12200,-7830]
+        self.assertIn('LS02 poza CO02',self.p.errors())
+
+    def test_strefa_gospodarcza(self):
+        self.p.f['technika']['szafka']['wieniec']=1100
+        self.assertIn('RPral poza szafką',self.p.errors())
+
+    def test_drzwiczki_i_wejscie(self):
+        self.p.f['technika']['szafka']['glebokosc']=750
+        self.assertIn('front w ruchu wejścia',self.p.errors())
+
+    def test_rewizja_ks1(self):
+        self.p.rows['R08'][4]-=50
+        self.assertIn('brak miejsca na rewizję KS1',self.p.errors())
 
     def test_odwrocone_drzwi(self):
         self.p.catalog['AGD-SUSZARKA']['zawias']='L'

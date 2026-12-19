@@ -134,7 +134,7 @@ ogrzewanie:
     - -7920
     - 13520
     - -5020
-    uwagi: Pralnia W4 — CO02 pod blatem SW09. Długość i moc wstępne, zweryfikować dojścia po wysunięciu CO02 do rewizji.
+    uwagi: Pralnia W5 — CO02 na SW09 za koszami, oś Y -6870. Zweryfikować zasilanie i długości wszystkich 12 pętli po przesunięciu.
   CO02.03:
     rozdz: CO02
     pom: '1.04'

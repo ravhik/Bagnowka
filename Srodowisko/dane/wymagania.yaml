@@ -76,11 +76,14 @@ poddasze_pd10:
 pralnia:
   rezerwa_din_proc: 30
   ks_otulina_i_plyta: 40
-  zrodlo: "Założenia ergonomii 1.03 W4. Przejście wg uklady-funkcjonalne, osoba Ø600 wg scenariuszy domu. Pozostałe wartości projektowe, do próby 1:1."
+  zrodlo: "Założenia ergonomii 1.03 W5. Osobna szafka przy wejściu, cztery kosze bez prowadnic wg decyzji o koszach na posadzce. Przejście wg uklady-funkcjonalne, osoba Ø600 wg scenariuszy domu. Pozostałe wartości projektowe, do próby 1:1."
   droga: 900
   osoba: 600
   prasowanie: 750
-  czynny_blat: [1900, 600, 500]
+  czynny_blat: [1250, 600, 500]
+  kosze_luz: 15
+  kosze_nad: 300
+  kosze_od_co: 50
   zawias_od_osi: 220
   luz_gniazda: 100
 

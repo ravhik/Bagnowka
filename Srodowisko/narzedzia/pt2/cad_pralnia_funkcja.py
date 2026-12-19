@@ -1,4 +1,4 @@
-"""Bramka 1 • W4. DXF do druku przez CADCraft, A2, 1:20, fit=false."""
+"""Bramka 1 • W5. DXF do druku przez CADCraft, A2, 1:20, fit=false."""
 import sys
 from types import SimpleNamespace
 from pathlib import Path
@@ -10,7 +10,7 @@ from bagnowka.cad import Rys
 from kontrola_rysunkow import sprawdz
 from pralnia_funkcja import Pralnia, ROOT, DATA, read
 
-OUT = ROOT / 'Srodowisko/_build/W4'
+OUT = ROOT / 'Srodowisko/_build/W5'
 P = Pralnia()
 G, F, M = P.shapes, P.f, P.measures()
 W, E, S, N = P.w, P.e, P.s, P.n
@@ -24,7 +24,7 @@ A, B, C = 116, 301, 486
 
 def sheet(i, title, caption):
     pr = read(DATA/'projekt.yaml')
-    pr['projekt'].update(rewizja='W4', data='2026-12-20')
+    pr['projekt'].update(rewizja='W5', data='2026-12-20')
     return Rys('A2', 'F-1.03-0'+str(i), 'Pralnia   /   '+title, caption, 'Wnętrza   /   funkcja',
                '1:20', SimpleNamespace(pr=pr), stadium='Bramka 1 — do uzgodnienia, nie do realizacji')
 
@@ -90,21 +90,31 @@ def plan(r,i,xc,title):
     fill(r,shift(box(hx-44,hy,hx,hy+rad)),LINEN,'A-STOLARKA')
     r.m.add_arc((hx+dx,hy),rad,90,180,dxfattribs={'layer':'A-OTWIERANIE'})
     write(13060,-8460,'D-1.03   /   80',1.9)
-    for key,color in [('R00',METAL),('R07',WOOD),('R01',LINEN),('R06',JADE)]:
+    for key,color in [('R00',METAL),('R08',LIGHT),('R07',WOOD),('R01',LINEN),('R06',JADE)]:
         fill(r,shift(G[key]),color)
     a=G['R01'].bounds[2]
     bx,by,ex,ey=G['R02'].bounds
     fill(r,shift(P.top),WOOD)
     line(r,W+dx,by,ex+dx,by,'W-FRONTY')
-    _,cy,_,_,cy1,_=P.equipment['CO02']['box']
+    cx,cy,_,cx1,cy1,_=P.equipment['CO02']['box']
     rx,ry,_,xx,yy,_=P.equipment['RPral']['box']
-    fill(r,shift(box(W,ry,xx,yy)),METAL)
-    line(r,rx+dx,ry,rx+dx,yy)
-    write(11875,(ry+yy)/2,'RPral',1.9,90)
-    write(12218,-7960,'CO02',1.8,90)
+    face=W+F['technika']['szafka']['glebokosc']
+    fill(r,shift(box(W,S,face,by)),LINEN)
+    if i!=1:
+        fill(r,shift(box(rx,ry,xx,yy)),METAL)
+        write((xx+rx)/2,(ry+yy)/2,'RPral',1.9,90)
+    else:
+        write((W+face)/2,(S+by)/2,'Szafka',2,90)
     if i==0:
         r.m.add_arc((xx+dx,ry),yy-ry,0,90,dxfattribs={'layer':'A-OTWIERANIE'})
         line(r,xx+dx,ry,xx+dx+yy-ry,ry,'A-OTWIERANIE')
+        for side,door_rect in enumerate(P.fronts):
+            x0,y0,x1,y1=door_rect.bounds
+            r.m.add_arc((x0,y1 if side else y0),x1-x0,270 if side else 0,360 if side else 90,dxfattribs={'layer':'A-OTWIERANIE'})
+            fill(r,door_rect,METAL)
+    if i==2:
+        fill(r,shift(box(cx,cy,cx1,cy1)),SEA,'S-WODKAN')
+        write((cx+cx1)/2,(cy+cy1)/2,'CO02   /   LS02',1.8,90,'S-WODKAN')
     sep=F['technika']['przegroda']
     fill(r,shift(box(*sep[:2],*sep[3:5])),INK)
     rack=F['suszenie']
@@ -116,7 +126,7 @@ def plan(r,i,xc,title):
         write(W+230,(sy+ey2)/2,'Suszenie',1.9)
     else:
         r.wielokat(shift(box(W,sy,W+80,ey2)),'W-FRONTY')
-    write(12100,-5025,'KS1',1.8)
+    write(12200,-5025,'KS1',1.8)
     circle(r,11900+dx,-5000,55,'S-KAN')
     for name,g,h,pivot,tip in P.machines:
         x,y=g.centroid.coords[0]
@@ -134,14 +144,15 @@ def plan(r,i,xc,title):
     circle(r,x+dx,y,Z['fi']/2,'K-STREFA')
     write(x,y,'WK-01',1.8)
     if i!=2:
-        write(12215,-6890,'1939 × 640',1.9,90)
+        write(12233,-6770,'1299 × 640',1.9,90)
         write(12520,-5025,'PR1',1.8)
     if i==0:
         person(r,12760,-5736,-1)
-        drawer=box(ex,by+10,ex+F['blat']['wysuw'],(by+ey)/2-10)
-        r.wielokat(drawer,'W-FRONTY')
-        write(drawer.centroid.x,drawer.centroid.y,'450')
-        write(13160,-6870,'880',2.4)
+        name,basket,_=list(P.baskets)[2]
+        basket=affinity.translate(basket,F['blat']['wyjecie'])
+        fill(r,basket,LINEN,'W-MEBLE')
+        write(basket.centroid.x,basket.centroid.y,'Kosz')
+        write(13160,basket.centroid.y,f"{M['kosz']:.0f}",2.4)
         write(13200,-5240,f"{M['otwarte']:.0f}",2.5)
         measure(r,[W,a,G['R06'].bounds[0],E],-4420,-4660)
         measure(r,[W,E],-4210,-4660)
@@ -176,7 +187,7 @@ def overlay(r,dx):
             x+=dx
             if k=='GN5':
                 circle(r,x,y,48,layer,25)
-                label(r,x+155,y+147,k,1.8,layer=layer)
+                label(r,x+282,y+147,k,1.8,layer=layer)
                 continue
             if k=='KT02':
                 circle(r,x,y+58,30,layer)
@@ -209,13 +220,13 @@ def plans():
     r.podzialka(32,24,20,2)
     r.tabela(32,116,[('Czynność',62),('Wolne [mm]',30),('Sposób użycia',82)],[
         ('Wejście z koszem',f"{M['blat']:.0f}",'Odłożyć kosz na blacie +900.'),
-        ('Sortowanie',f"{M['kosz']:.0f}",'Jeden wysuw 450, osoba Ø600.'),
+        ('Sortowanie',f"{M['kosz']:.0f}",'Jeden kosz przesunięty o 450, osoba Ø600.'),
         ('Przed bębnami',f"{M['agd']:.0f}",'Deska złożona, oba bębny zamknięte.'),
         ('Przeładunek',f"{M['otwarte']:.0f}",'Oba otwarte do 90°, zawiasy na zewnątrz.'),
         ('Prasowanie',f"{M['prasowanie']:.0f}",'Zamknąć bębny, opuścić deskę.'),
-        ('Serwis przy blacie',f"{M['serwis']:.0f}",'Blat pusty, otwarcie RPral w stronę SW10.')],2.25,2,'ERGONOMIA    /    założenia projektowe dla jednej osoby')
+        ('Serwis CO02',f"{M['serwis']:.0f}",'Odstawić trzy prawe kosze poza pralnię.')],2.25,2,'ERGONOMIA    /    założenia projektowe dla jednej osoby')
     panel(r,218,112,'Kolejność pracy')
-    r.pakapit('Blat 1939 × 640 biegnie od ściany przy wejściu do AGD. Wkłady wyjmuje się pojedynczo. Zamknąć wysuw przed przejściem do pralki. Mokre rzeczy przełożyć wprost do suszarki lub rozwiesić nad lewą częścią blatu.',218,101,166,2.45,inter=1.8)
+    r.pakapit('Od wejścia szafka gospodarcza z osobnym dostępem do RPral, dalej blat 1299 × 640 do samej pralki. Pod blatem cztery otwarte kosze na posadzce. Odzież można wkładać od góry. Wybrany kosz wyjąć i postawić przy pralce.',218,101,166,2.45,inter=1.8)
     r.pakapit('Przed prasowaniem wyjąć całą partię i zamknąć oba bębny. Przewód prowadzić po stronie GN6. Po ostygnięciu żelazka schować je w szufladzie pod suszarką. Blat pozostaje wolny na złożone rzeczy.',218,72,166,2.45,inter=1.8)
     tight=P.ironing.bounds[0]-max(m[-1] for m in P.machines)
     r.pt(f'Przy otwartej suszarce i opuszczonej desce zostaje tylko {tight:.0f} mm.',218,39,2.3,gr=True).rgb=BRICK
@@ -225,7 +236,7 @@ def plans():
         ('O-OPRAWA  /  O-LED','Pr1a, Pr1b, Pr-LED pod półką'),
         ('E-GNIAZDO  /  E-STEROWANIE','GN3–6, GN54, KL-1.03 z TS03 i TH01'),
         ('T-AUTOMATYKA  /  T-SSWIN','CZ1, TP07, ZA01, KT02 w ramie FIX do weryfikacji'),
-        ('S-WENTYLACJA  /  S-WODKAN','W-1.03, PR1, WP1. Trasy po uzgodnieniu branż.')],2.05,1.9,'KOORDYNACJA    /    aktualne osie W4')
+        ('S-WENTYLACJA  /  S-WODKAN','W-1.03, PR1, WP1, CO02 i LS02 przy SW09.')],2.05,1.9,'KOORDYNACJA    /    aktualne osie W5')
     r.pt('PW K K-2, W01, PB O3 i D2. Sprawdzić SW09 i otwór WK-01 przed realizacją.',32,39,2.05)
     return r
 
@@ -246,32 +257,31 @@ def elevations():
         r.wielokat(box(x,0,x+length,H),'A-SCIANA-WYKONCZ')
         line(r,x-80,0,x+length+80,0,'A-SCIANA-PRZEKROJ',50)
         label(r,x+length/2,-80,'±0,00',1.9)
-    # A • wspólny blat, wypinana rewizja i wydzielony bok rozdzielnicy.
-    fill(r,box(0,0,start,top-dz),LINEN)
-    for k in ['RPral','CO02']:
-        _,y0,z0,_,y1,z1=P.equipment[k]['box']
-        fill(r,box(y0-S,z0,y1-S,z1),LIGHT)
-        mid=(y1+y0)/2-S
-        label(r,mid,(z0+z1)/2,k,2.45,bold=True)
-        if k=='RPral':
-            label(r,mid,1430,'550 × 1100',1.9)
-            line(r,y1-S-45,1520,y1-S-45,1580,lw=45)
-        else:
-            label(r,mid,350,'Rewizja',2)
-    for key in ['nadstawka','przegroda']:
-        _,y0,z0,_,y1,z1=F['technika'][key]
-        fill(r,box(y0-S,z0,y1-S,z1),METAL)
-    label(r,315,2390,'LZ1 / BAT',2,bold=True)
-    label(r,315,2290,'rezerwa',1.8)
-    fill(r,box(start,0,end,top-dz),LINEN)
-    fill(r,box(0,top-dz,end,top),WOOD)
-    for i,group in enumerate(F['blat']['kosze']):
-        for j,k in enumerate(group):
-            x=start+(end-start)*(j+.5)/2
-            y=100+(top-dz-100)*(1.5-i)/2
-            fill(r,box(x-(end-start)/4+1.5,y-188,x+(end-start)/4-1.5,y+188),LINEN,'W-MEBLE',15)
-            line(r,x-72,y+142,x+72,y+142,'W-MEBLE',35)
-            label(r,x,y,k,1.9)
+    # A • widok dzienny. Fronty do techniki niezależne od półek.
+    sc=F['technika']['szafka']
+    fill(r,box(0,0,start,H),LINEN)
+    m=(sc['blenda']+start-sc['bok'])/2
+    for a,b in [(sc['blenda']+3,m-1.5),(m+1.5,start-sc['bok']-3)]:
+        for lo,hi in [(sc['cokol']+3,top-2),(top+2,sc['podzial']-1.5),(sc['podzial']+1.5,H-3)]:
+            fill(r,box(a,lo,b,hi),LINEN,lw=18)
+            x=a+30 if a>m else b-30
+            line(r,x,lo+100,x,lo+220,lw=40)
+    for z1 in [1000,2530]:
+        for y in range(z1,z1+85,21):
+            for x in (154,462):
+                line(r,x-90,y,x+90,y,lw=13)
+    fill(r,box(start,top-dz,end,top),WOOD)
+    fill(r,box(end-F['blat']['bok'],0,end,top-dz),LINEN)
+    _,a,z0,_,b,z1=P.equipment['CO02']['box']
+    fill(r,box(a-S,z0,b-S,z1),LIGHT)
+    label(r,(a+b)/2-S,691,'CO02   /   za koszami',1.9)
+    for i,(name,foot,bh) in enumerate(P.baskets):
+        a,b=foot.bounds[1]-S,foot.bounds[3]-S
+        x=(a+b)/2
+        fill(r,Polygon([(a+12,0),(b-12,0),(b,bh),(a,bh)]),LINEN,'W-MEBLE',15)
+        fill(r,box(a,bh-35,b,bh),[WOOD,METAL,INK,SEA][i],'W-MEBLE',13)
+        line(r,x-48,bh-85,x+48,bh-85,lw=45)
+        label(r,x,225,name,1.8)
     x=Z['os'][1]-S
     w=Z['odbiornik'][0]/2
     fill(r,box(x-w,Z['gora'],x+w,H),LINEN)
@@ -291,7 +301,7 @@ def elevations():
         if k=='GN5':
             circle(r,y-S,z,38,'E-GNIAZDO')
             label(r,y-S+130,z,k,1.8,layer='E-GNIAZDO')
-    label(r,1240,995,'1939 × 640',1.8,bold=True)
+    label(r,1240,995,'1299 × 640',1.8,bold=True)
     # Obwiednie z kart AGD. Panele i bębny poglądowo.
     pl=AG['podest']
     fill(r,box(end,0,last,pl),WOOD)
@@ -317,11 +327,13 @@ def elevations():
         for y in AG['szyny_y']:
             line(r,y-S-20,z1-10,y-S+20,z1-10,lw=30)
     line(r,end+25,AG['polki'][0]-15,last-25,AG['polki'][0]-15,'O-LED',45)
-    fill(r,box(last,0,L,H),METAL)
-    label(r,(last+L)/2,1710,'KS1  /  R07',1.9,90)
+    fill(r,box(last,0,L,1350),METAL)
+    label(r,(last+L)/2,708,'R07',1.9,90)
+    r.wielokat(box(last,1350,L,H),'W-FRONTY')
+    label(r,(last+L)/2,2120,'Pion Ø110',1.9,90)
     measure(r,[0,start,end,last,L],2990,H)
     measure(r,[0,L],3170,H)
-    measure(r,[0,top,1000,2100,2600,H],-180,0,True)
+    measure(r,[0,top,sc['podzial'],H],-180,0,True)
     measure(r,[0,pl,*AG['polki'],H],L+200,L,True)
     # B • deska podnoszona, okucia w obwiedni 80 mm, bez przedścianki.
     x0=6000+N-G['R06'].bounds[3]
@@ -352,10 +364,14 @@ def elevations():
     label(r,(gx+gx1)/2,1500,'O3   /   FIX',2.3,bold=True)
     label(r,(gx+gx1)/2,1400,'800 × 2300',1.9)
     left,right=G['R07'].bounds[0]+ox,G['R07'].bounds[2]+ox
+    fill(r,box(12000,1350,ox+G['R00'].bounds[2],H),LIGHT)
+    label(r,12175,2630,'KS1',1.9)
     fill(r,box(12000,0,left,pl+842),LINEN)
     label(r,(12000+left)/2,930,'Bok AGD')
     fill(r,box(left,0,right,1350),METAL)
     label(r,(left+right)/2,1090,'PR1',1.9)
+    line(r,left,675,right,675)
+    label(r,(left+right)/2,300,'KS1',1.8)
     for z1 in AG['polki']:
         fill(r,box(12015,z1,12000+AG['glebokosc_polek'],z1+AG['grubosc']),WOOD)
         line(r,12030,z1-120,12280,z1)
@@ -367,33 +383,33 @@ def elevations():
     measure(r,[0,1350,2300,H],11860,12000,True)
     panel(r,32,144,'Zabudowa zachodnia',212)
     r.tabela(32,134,[('Moduł',31),('Szer. × gł.',34),('Funkcja i dostęp',150)],[
-        ('Blat','1939 × 640','Jeden element gr. 32 na +900 od SW10 do AGD. Od spodu +868. Połączenie ze ścianą uszczelnić.'),
-        ('CO02','950 × 640','Panel wypinany. Pole rozdzielacza od +140 do +840. Zweryfikować dojścia rur i LS02.'),
-        ('R02','989 × 640','Cztery wysuwy 450, wkład 380 × 420 × 290. Jeden otwarty naraz.'),
+        ('R-TECH','640 × 410','Szafka przy wejściu. Bok gł. 640 od strony prania. Dolne półki na suche akcesoria, wyżej oddzielne pole RPral.'),
+        ('Blat','1299 × 640','Gr. 32 na +900. Pod spodem jeden otwór szer. 1281 bez cokołu. Przy krawędzi rezerwa na wzmocnienie.'),
+        ('Kosze','4 × 300','Każdy 300 × 400 × 500. Obudowa CO02 gł. 135 za koszami. Odstawić trzy od strony pralki do obsługi CO02.'),
         ('WK-01','450 × 490','Płyta meblowa 18 na niezależnym stelażu, zdejmowana od frontu. Klapa +1450 do +1880. Sprawdzić blokadę wrzutni.'),
         ('R01','1270 × 730','Podesty +450 do potwierdzenia. Trzy półki 1250 na szynach. Wysokości od posadzki do spodu półek.'),
-        ('KS1 / PR1','730 + 230','Pas gł. 180. Założono 40 od krawędzi rury do lica osłony. Sprawdzić otulinę i rewizję. Bez regału.')],2.15,2)
-    r.pt('Dąb na blacie i półkach. Płyta w kolorze lnu na zsypie, rewizji i szufladach.',32,35,2.25)
+        ('KS1 / PR1','730 + 230','Pion kanalizacyjny Ø110 w narożniku. Panel przy oknie do +1350. Rewizja +300 i PR1 +1100 wg arkusza 04.')],2.15,2)
+    r.pt('Dąb na blacie i półkach. Len na szafce, zsypie i szufladach pod AGD.',32,35,2.25)
     r.pt('Modele referencyjne   /   Bosch WGB2440EPL, WQB245ASPL i Gimi Brio 60 Super.',32,23,2.15)
     panel(r,260,144,'Suszenie i przechowywanie',132)
     r.pakapit('Suszarka harmonijkowa 600 × 470 między osłoną RPral a zsypem, środek +1620. Otwierać stopniowo, zaczynając od tylnych prętów. Nad blatem pozostaje 170 do przedniej krawędzi.',260,133,130,2.3,inter=1.8)
     r.pakapit('Przeznaczenie do odwirowanej odzieży. Zachować wolną strefę rozdzielnicy. Przed serwisem usunąć pranie i złożyć suszarkę.',260,94,130,2.3,inter=1.8)
     r.pakapit('Półki regulowane na trzech szynach. Dolna na rzeczy codzienne, wyższe na lekkie zapasy. LED pod dolną półką. Obciążenie i mocowanie do SW09 wg doboru systemu.',260,62,130,2.3,inter=1.8)
     panel(r,408,144,'Montaż i uzgodnienia',164)
-    r.pakapit('RPral pozostaje na SW09 nad CO02. Zmniejszenie do 550 × 1100 × 165 jest warunkowe. Patrz arkusz 03. Zabezpieczyć bok od strony suszarki i oddzielić instalacje. Nie zamawiać bez weryfikacji WE.',408,133,163,2.35,inter=1.8)
+    r.pakapit('RPral na SW09 za oddzielnymi frontami. Zmniejszenie do 550 × 1100 × 165 jest warunkowe. Patrz arkusz 03. Zabezpieczyć bok od strony suszarki i oddzielić instalacje. Nie zamawiać bez weryfikacji WE.',408,133,163,2.35,inter=1.8)
     r.pakapit('PR1 +1100 za panelem przy oknie. Sprawdzić obsługę i węże. Deska podnoszona z blokadą przy SW11, obwiednia złożona 80. Nie wykonywać bruzd w ścianie nośnej.',408,98,163,2.35,inter=1.8)
     return r
 
 
 def technical():
-    r=sheet(3,'RPral i dostęp do CO02','Ocena funkcjonalna W4   /   pionowe przekroje 1:20    /    wymiary w mm    /    warunkowa lokalizacja przy SW09, bez zgody na zamówienie')
+    r=sheet(3,'RPral i dostęp do CO02','Ocena funkcjonalna W5   /   pionowe przekroje 1:20    /    wymiary w mm    /    warunkowa lokalizacja przy SW09, bez zgody na zamówienie')
     top=P.rows['R02'][6]
     cfg=F['technika']
     rp=P.equipment['RPral']['box']
     co=P.equipment['CO02']['box']
     rack=F['suszenie']
     # Przekroje z osią głębokości od wykończonej ściany SW09.
-    for i,(cx,title) in enumerate([(93,'A    RPral i CO02'),(234,'B    Suszarka'),(375,'C    Zsyp'),(516,'D    AGD i szyny')]):
+    for i,(cx,title) in enumerate([(93,'A    Szafka i RPral'),(234,'B    Suszarka i kosz'),(375,'C    Zsyp i CO02'),(516,'D    AGD i szyny')]):
         o=4000*i
         panel(r,cx-62,376,title,124)
         r.rzutnia(cx-68,167,136,198,(o+655,1390),20)
@@ -405,25 +421,37 @@ def technical():
         line(r,o-135,H,o+E-W,H,'A-SCIANA-PRZEKROJ',40)
         line(r,o+E-W,0,o+E-W,H,'A-SCIANA-WYKONCZ')
         label(r,o+1540,96,'±0,00')
-        if i<3:
+        if i in (1,2):
             depth=G['R02'].bounds[2]-W
             fill(r,box(o,top-F['blat']['gr'],o+depth,top),WOOD)
-            line(r,o+depth-10,60,o+depth-10,top-32)
+            fill(r,box(o+depth-70,top-72,o+depth-30,top-32),METAL)
+            name,fp,bh=list(P.baskets)[0 if i==1 else 2]
+            x0,x1=o+fp.bounds[0]-W,o+fp.bounds[2]-W
+            fill(r,box(x0,0,x1,bh),LINEN)
+            line(r,x0,bh-35,x1,bh-35)
+            label(r,(x0+x1)/2,bh/2,'Kosz',2)
             measure(r,[o,o+depth,o+E-W],-185,0)
         if i==0:
-            for block,t in [(co,'CO02'),(rp,'RPral'),(cfg['nadstawka'],'LZ1 / BAT')]:
+            sc=cfg['szafka']
+            depth=sc['glebokosc']
+            fill(r,box(0,0,depth-22,sc['cokol']),METAL)
+            for z in [sc['cokol'],*sc['polki'],sc['wieniec']-18,H-18]:
+                fill(r,box(0,z,depth-22,z+18),WOOD)
+            for za,zb in [(sc['cokol'],top),(top,sc['podzial']),(sc['podzial'],H)]:
+                fill(r,box(depth-19,za+2,depth,zb-2),LINEN)
+            label(r,185,760,'Półki',1.9)
+            measure(r,[o,depth,E-W],-185,0)
+            for block,t in [(rp,'RPral'),(cfg['nadstawka'],'LZ1 / BAT')]:
                 a,_,c,b,_,d=block
                 fill(r,box(a-W,c,b-W,d),METAL if t!='RPral' else SEA)
                 label(r,(a+b)/2-W,(c+d)/2,t,1.9,90 if t!='LZ1 / BAT' else 0,bold=True)
             fill(r,box(0,rp[2],rp[0]-W,rp[5]),LIGHT)
             label(r,90,1530,'Stelaż',1.9,90)
             xx=rp[3]-W
-            r.wielokat(box(xx,rp[2],xx+rp[4]-rp[1],rp[5]),'W-FRONTY')
-            label(r,645,1570,'Otwarte',1.85)
-            measure(r,[0,co[2],co[5],rp[2],rp[5],2600,H],-242,-135,True)
-            measure(r,[0,rp[0]-W,xx,depth],3000,H)
-            label(r,1430,1450,'Pole obsługi',2.2,bold=True)
-            label(r,1450,1350,'bez składowania',1.85)
+            measure(r,[0,top,rp[2],rp[5],2600,H],-242,-135,True)
+            measure(r,[0,xx,depth],3000,H)
+            label(r,1210,1450,'Pole obsługi',2.2,bold=True)
+            label(r,1210,1350,'bez składowania',1.85)
         elif i==1:
             fill(r,box(o,rack['z']-95,o+55,rack['z']+95),METAL)
             for j in range(4):
@@ -433,13 +461,14 @@ def technical():
                     line(r,a,rack['z']+sign*65,b,rack['z']-sign*65)
             for j in (155,295,430):
                 line(r,o+j,rack['z']+65,o+j,top+125,'W-FRONTY')
-            for a in (100,484):
-                fill(r,box(o+160,a+30,o+580,a+320),LINEN)
-                label(r,o+370,a+170,'Wkład',1.8)
-            measure(r,[0,top,rack['z'],H],o-242,o-135,True)
+            measure(r,[0,bh,top,rack['z'],H],o-242,o-135,True)
+            label(r,o+343,658,'328',1.9)
             measure(r,[o,o+rack['wysieg'],o+depth],3000,H)
             label(r,o+1290,1530,'Suszenie',2.1,bold=True)
         elif i==2:
+            fill(r,box(o,co[2],o+co[3]-W,co[5]),SEA)
+            label(r,o+66,450,'CO02',1.9,90,bold=True)
+            label(r,o+1040,360,'Luz za koszem 80',1.95)
             x=o+Z['os'][0]-W
             d=Z['odbiornik'][1]
             fill(r,box(o,Z['spod'],o+d,H),LINEN)
@@ -474,12 +503,146 @@ def technical():
     r.pakapit('Założenia z E14.4 rev. 2 oraz 2 M na DIM2 gabinetu. Przy wymaganych 30% wolnych miejsc można dołożyć najwyżej 8 M. Tabela służy wyłącznie do oszacowania miejsca.',32,60,169,2.4,inter=1.8)
     r.pt('Odniesienie   /   Hager FWB72M2, 550 × 1100 × 165, IP44.',32,25,2.3)
     panel(r,216,158,'Warunki utrzymania RPral w pralni',172)
-    r.pakapit('Obudowa natynkowa na niezależnym stelażu. Lico cofnięte o 290 od krawędzi blatu. Zawias po stronie wejścia. Potwierdzić dostęp do aparatów, pełny kąt otwarcia oraz serwis nad blatem.',216,146,170,2.5,inter=1.8)
-    r.pakapit('Ciągły blat oddziela CO02 od elektryki. Pełny bok od suszarki od +975 do +2600, wysięg 540. Nie prowadzić rur za szafą. Projektanci WE i IS sprawdzą ryzyko rozbryzgu, awarii i kondensacji oraz dobór obudowy.',216,105,170,2.5,inter=1.8)
-    r.pakapit('Przed doborem sprawdzić wydzielone pole LZ1 i baterii, dostęp na wysokości, masę, temperaturę, wentylację i prowadzenie kabli. IP44 nie rozstrzyga kwestii skraplania pary. Zostawić wolny blat przed aparatami.',216,62,170,2.5,inter=1.8)
+    r.pakapit('Obudowa natynkowa na niezależnym stelażu. Przed RPral tylko otwierane fronty. Bez półek i blatu w świetle pola elektrycznego. Potwierdzić zawiasy, otwarcie obu par drzwi i wentylację.',216,146,170,2.5,inter=1.8)
+    r.pakapit('Pełny bok szafki od posadzki do sufitu oddziela RPral od suszenia. CO02 przy pralce. Nie prowadzić rur za szafą. Projektanci WE i IS sprawdzą ryzyko rozbryzgu, awarii i kondensacji oraz dobór obudowy.',216,105,170,2.5,inter=1.8)
+    r.pakapit('Przed doborem sprawdzić wydzielone pole LZ1 i baterii, dostęp na wysokości, masę, temperaturę, wentylację i prowadzenie kabli. IP44 nie rozstrzyga kwestii skraplania pary. Oddzielić dolne półki od części elektrycznej.',216,62,170,2.5,inter=1.8)
     panel(r,404,158,'Do sprawdzenia przed zamówieniem',167)
     r.pakapit('Rząd 1 ma tylko dwa wolne miejsca. Przed zatwierdzeniem wymagany rzeczywisty rozkład aparatów, stref zasilania oraz SELV, potwierdzenie rozstawu szyn i miejsca na kostki boneIO, zaciski, przewody i osłony.',404,146,167,2.45,inter=1.8)
     r.pakapit('Bilans nie potwierdza zgodności zestawu. Jeżeli weryfikacja cieplna, środowiskowa lub dostęp serwisowy wypadają negatywnie, wrócić do uzgodnień przed wykonaniem stolarki.',404,103,167,2.45,inter=1.8)
+    return r
+
+
+def service_views():
+    r=sheet(4,'Dostęp do instalacji','1.03    /    stan po otwarciu frontów i zdjęciu osłon    /    odległości od wykończonych ścian w mm    /    schemat do weryfikacji branżowej')
+    panel(r,32,376,'A    Wnętrze szafki przy wejściu')
+    panel(r,215,376,'B    Pod blatem od góry')
+    panel(r,398,376,'C    Pion kanalizacyjny przy oknie')
+    r.rzutnia(28,173,172,196,(970,1390),20)
+    cfg=F['technika']
+    sc=cfg['szafka']
+    start=G['R02'].bounds[1]-S
+    end=G['R01'].bounds[1]-S
+    top=P.rows['R02'][6]
+    line(r,-90,0,end+110,0,'A-SCIANA-PRZEKROJ',40)
+    fill(r,box(0,0,start,H),LINEN)
+    fill(r,box(sc['blenda']+18,top,start-18,H-18),LIGHT)
+    for z in [sc['cokol'],*sc['polki'],sc['wieniec']-18]:
+        fill(r,box(sc['blenda']+18,z,start-18,z+18),WOOD)
+    for z,t in [(225,'Ściereczki'),(490,'Woreczki'),(760,'Klamerki')]:
+        label(r,start/2,z,t,1.9)
+    for block,t in [(cfg['nadstawka'],'LZ1 / BAT'),(P.equipment['RPral']['box'],'RPral')]:
+        _,y0,z0,_,y1,z1=block
+        fill(r,box(y0-S,z0,y1-S,z1),SEA)
+        if t=='RPral':
+            for j,total in enumerate(P.din[0]):
+                v=z1-220-j*126
+                fill(r,box(y0-S+46,v,y1-S-46,v+75),LINEN)
+                fill(r,box(y0-S+46,v,y0-S+46+total*458/26,v+75),METAL,lw=13)
+            label(r,335,z1-81,t,2.1,bold=True)
+        else:
+            label(r,335,2420,t,2.1,bold=True)
+            label(r,335,2320,'rezerwa',1.8)
+    fill(r,box(start,top-32,end,top),WOOD)
+    fill(r,box(end-18,0,end,top-32),LINEN)
+    co=P.equipment['CO02']['box']
+    a,b=co[1]-S,co[4]-S
+    fill(r,box(a,co[2],b,co[5]),LIGHT)
+    label(r,(a+b)/2,740,'CO02   /   LS02',2,bold=True)
+    for z in (370,570):
+        fill(r,box(a+60,z,b-60,z+40),METAL)
+        for j in range(12):
+            x=a+104+j*59
+            line(r,x,z-40,x,z,lw=30)
+    label(r,(a+b)/2,229,'12 obwodów',1.9)
+    name,fp,h=next(P.baskets)
+    fill(r,box(fp.bounds[1]-S,0,fp.bounds[3]-S,h),LINEN)
+    label(r,fp.centroid.y-S,255,'1',2.2,bold=True)
+    label(r,1300,1230,'Wolny dostęp',2.35,bold=True)
+    label(r,1300,1120,'po odstawieniu koszy 2–4',1.9)
+    label(r,975,-76,'±0,00',1.9)
+    measure(r,[0,start,a,b,end],-260,0)
+    measure(r,[0,top,1000,2100,2600,H],-210,0,True)
+    measure(r,[0,co[2],co[5]],end+172,end,True)
+    measure(r,[0,start,end],2990,H)
+    # Dwa cięcia poziome z tym samym początkiem na SW10.
+    for j,(cy,title) in enumerate([(321,'Użytkowanie   /   cztery niezależne kosze'),(214,'Serwis   /   drzwi otwarte, trzy kosze poza pralnią')]):
+        o=4000+j*4000
+        r.pt(title,216,360-j*104,2.55,gr=True)
+        r.rzutnia(211,cy-53,174,88,(o+970,-410),20)
+        line(r,o,0,o+end,0,'A-SCIANA-WYKONCZ',40)
+        fill(r,box(o,-sc['glebokosc'],o+start,0),LINEN)
+        fill(r,box(o+start-18,-640,o+start,0),INK)
+        fill(r,box(o+end-18,-640,o+end,0),LINEN)
+        fill(r,box(o+a,-(co[3]-W),o+b,0),SEA)
+        label(r,o+(a+b)/2,-68,'CO02',1.9,bold=True)
+        r.wielokat(box(o+start,-640,o+end,0),'W-FRONTY')
+        label(r,o+315,-183,'Szafka',1.95,bold=True)
+        if j:
+            for leaf in P.fronts:
+                x,y,u,v=leaf.bounds
+                fill(r,box(o+y-S,W-u,o+v-S,W-x),METAL)
+            rp=P.equipment['RPral']['box']
+            fill(r,box(o+rp[1]-S,W-rp[3]-(rp[4]-rp[1]),o+rp[1]-S+20,W-rp[3]),JADE)
+            label(r,o+(a+b)/2,-440,'Rewizja od przodu',2.15,bold=True)
+            measure(r,[o,o+start,o+a,o+b,o+end],180,0)
+        else:
+            measure(r,[o,o+start,o+end-18],180,0)
+            measure(r,[-640,-135,0],o+end+170,o+end,True)
+        for i,(_,fp,_) in enumerate(P.baskets,1):
+            if j and i>1:
+                break
+            x,y,u,v=fp.bounds
+            fill(r,box(o+y-S,W-u,o+v-S,W-x),LINEN)
+            r.wielokat(box(o+y-S+22,W-u+22,o+v-S-22,W-x-22),'W-MEBLE')
+            label(r,o+(y+v)/2-S,W-(x+u)/2,str(i),2.3,bold=True)
+    o=12000
+    r.rzutnia(393,269,179,93,(o+970,-470),20)
+    r.pt('Rzut przy posadzce   /   stan projektowany',399,360,2.55,gr=True)
+    ks=P.b['instalacje']['piony']['KS1']['rury'][0]
+    for k,color in [('R00',METAL),('R08',LIGHT),('R07',SEA)]:
+        x,y,u,v=G[k].bounds
+        fill(r,box(o+x-W,y-N,o+u-W,v-N),color)
+    fill(r,Point(o+ks[0]-W,ks[1]-N).buffer(ks[4]/2),JADE)
+    line(r,o+ks[0]-W+55,ks[1]-N,o+845,ks[1]-N,'S-KAN',30)
+    label(r,o+845,-104,'?',2.2,bold=True)
+    fill(r,box(o,-790,o+730,-180),LINEN)
+    label(r,o+360,-485,'Suszarka',2.35,bold=True)
+    fill(r,box(o+985,0,o+1785,120),LIGHT,'A-STOLARKA')
+    label(r,o+1385,53,'O3  /  FIX',1.9)
+    label(r,o+1350,-355,'R07   /   od strony okna',1.9)
+    measure(r,[o,o+340,o+730,o+960],275,0)
+    measure(r,[-790,-180,0],o-180,o,True)
+    r.pt('Widok na ścianę północną po zdjęciu osłon i bez AGD',399,262,2.45,gr=True)
+    o=16000
+    r.rzutnia(393,164,179,92,(o+970,710),20)
+    fill(r,box(o,0,o+340,1510),METAL)
+    fill(r,box(o+340,0,o+730,1350),LIGHT)
+    fill(r,box(o+730,0,o+960,1350),SEA)
+    fill(r,box(o+170,0,o+280,1510),LIGHT,'S-KAN')
+    label(r,o+225,915,'Ø110',1.9,90)
+    for z,k in [(F['ks1']['rewizja_z'],'Rewizja KS1 do uzgodnienia'),(P.water['PR1']['h'],'PR1   /   zawór i syfon')]:
+        circle(r,o+845,z,58,'S-WODKAN')
+        label(r,o+1530,z,k,1.9,bold=True)
+    line(r,o+280,300,o+780,300,'S-KAN',25)
+    label(r,o+526,430,'wariant IS',1.8)
+    measure(r,[0,300,1100,1350],o-180,o,True)
+    panel(r,32,153,'01    Szafka gospodarcza')
+    panel(r,215,153,'02    Sortowanie i serwis')
+    panel(r,398,153,'03    Co oznacza KS1?')
+    for x,rows in [(32,[
+        'Szafka szer. 640 z blendą 20 od wejścia. Podział na suche akcesoria, RPral i rezerwę techniczną. Oddzielne pary frontów. Za drzwiami RPral zachować pustą przestrzeń dostępową.',
+        'Boki 18, fronty 19. Dwie regulowane półki na +360 i +630. Korpus gł. 410 cofnięty o 230 względem blatu. Bok przy praniu dochodzi do krawędzi blatu.',
+        'Sprawdzić zawiasy na próbce z drzwiami Hager, wentylację oraz pole LZ1 i baterii. Zostawić trwałe oznaczenie RPral. Bez środków płynnych w szafce.']),
+        (215,[
+        'Kosze 1–4 od wejścia. Sportowe, białe, czarne, kolorowe. Każdy po 300 × 400 × 500. Szczeliny 16, ostatnia 17. Po napełnieniu sprawdzić szerokość i uchwyty.',
+        'Przednia krawędź koszy cofnięta o 25. Za nimi 80 do CO02. Zostawić 40 × 40 na usztywnienie blatu przy froncie. Od góry kosza do wzmocnienia 328. Bez cokołu i prowadnic.',
+        'Do serwisu zdjąć osłonę CO02 po odstawieniu trzech koszy. Bez demontażu blatu. Sprawdzić armaturę, łuki rur i możliwość pracy w głębi wnęki.']),
+        (398,[
+        'Pion Ø110 odprowadza ścieki z łazienki 2.03 i ma wywiewkę ponad dachem. Wg PW IS WK-01 i WK-02 oś 11900, −5000. Nad +1350 tylko narożna osłona 340 × 180.',
+        'Rewizja na +300 jest za suszarką. Znak zapytania oznacza proponowane przedłużenie do panelu R07. Potrzebny detal projektanta IS. Sprawdzić kształtki, otulinę, narzędzia i czyszczenie bez odsuwania AGD.',
+        'Przyłącze PR1 powyżej rewizji, na +1100. Jeżeli nie da się zapewnić dostępu, zmienić detal przed zamówieniem podestów. Nie przesuwać pionu bez uzgodnień.'])]:
+        for y,txt in zip((141,110,80),rows):
+            r.pakapit(txt,x,y,163,2.4,inter=1.8)
     return r
 
 
@@ -487,7 +650,7 @@ def build():
     if P.errors():
         raise ValueError(P.errors())
     OUT.mkdir(exist_ok=True,parents=True)
-    for r in (plans(),elevations(),technical()):
+    for r in (plans(),elevations(),technical(),service_views()):
         path=OUT/(r.nr+'.dxf')
         r.d.saveas(path)
         errors, texts, dims=sprawdz(path)
