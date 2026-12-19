@@ -1,21 +1,23 @@
 # -*- coding: utf-8 -*-
-"""Wspólne dane geometrii, wyposażenia, płytek i instalacji dla Łazienki rodziców 1.05 — WERSJA 4 (SSOT).
+"""Wspólne dane geometrii, wyposażenia, płytek i instalacji dla Łazienki rodziców 1.05 — WERSJA 5 (SSOT).
 
 Korzystają z niego jednocześnie:
   - render_lazienka.py  (fotorealistyczne wizualizacje 3D Cycles GPU),
   - cad_lazienka.py     (rysunki wykonawcze 1:20 A2: F-1.05_01, F-1.05_02, IE-1.05, IS-1.05).
 
-Decyzje inwestora wdrożone w W4 (2026-12-19):
+Decyzje inwestora wdrożone w W4/W5 (2026-12-19):
   1. ZERO kolizji drzwi kabiny Radaway z wieszakami L05:
        - Kabina 3-elementowa Radaway Essenza Pro (179×200 cm, stal szczotkowana):
          stała tafla W (300 mm, osłania ręczniki!) + drzwi uchylne wahadłowe 180° (740 mm, zawias szkło-szkło
          x=16665 — 30 cm od ściany W i 20 cm od ręczników, 22 cm od WC!) + stała tafla E (750 mm ze wspornikiem).
-  2. Ergonomiczny papier toaletowy + czysta monolityczna zabudowa WC + ukryte gniazdko GN-WC:
-       - Usunięta otwarta półka nad Geberitem → szafka dębowa zlicowana od +122 do +264,5 cm (monolit!).
-       - Usunięte gniazdko z frontu zabudowy Geberit → GN-WC (2P+Z + USB-C IP44) przeniesione na dyskretny
-         PÓŁNOCNY BOK przedścianki (y=-9169, x=17515, h=+76 cm — niewidoczne z frontu, strefa 3!).
-       - Minimalistyczny stojak WC 3w1 ze stali szczotkowanej (papier na wyciągnięcie lewej ręki h+68 bez
-         skręcania tułowia + górna półeczka na telefon h+74 tuż przy gniazdku GN-WC + ukryta szczotka WC).
+  2. Czysta monolityczna zabudowa WC + ścienny uchwyt papieru z półeczką na telefon + ukryte GN-WC (BEZ stojaka!):
+       - Usunięta otwarta półka nad Geberitem → szafka dębowa zlicowana od +121,5 do +264,5 cm (monolit!).
+       - Usunięte gniazdko z frontu zabudowy Geberit → GN-WC (2P+Z + USB-C IP44) schowane na dyskretnym
+         PÓŁNOCNYM BOKU przedścianki (y=-9169, x=17515, h=+76 cm — niewidoczne z frontu, strefa 3!).
+       - ZERO stojaka na podłodze! Na froncie zabudowy Geberitu (po lewej od miski, y=-9255, h=+72 cm) solidny
+         ścienny uchwyt na papier ze stali szczotkowanej ze zintegrowaną górną półeczką na telefon (Keuco /
+         Hansgrohe AddStoris, 144×98 mm — 8 cm od ukrytego gniazda GN-WC za narożnikiem!) + podwieszana ścienna
+         szczotka WC ze stali szczotkowanej po prawej stronie miski pod bidettą (h=+13,5..43 cm, podłoga czysta!).
   3. Wnęka LED w suficie podwieszanym GK (+2,66 m) nad prysznicem WYŁĄCZNIE przy ścianie południowej SW14
      (sąsiadującej z garderobą 1.06 — 179 cm od ściany do ściany, idealnie w pionie nad wnęką kosmetyczną!).
 """
@@ -109,7 +111,7 @@ KABINA = {
     },
 }
 
-# ====================================================================== 4. Strefa WC + Bidetta + ergonomiczny stojak 3w1 + ukryte GN-WC z boku!
+# ====================================================================== 4. Strefa WC + Bidetta + ścienny uchwyt papieru z półeczką + podwieszana szczotka + ukryte GN-WC!
 WC = {
     "id": "L04",
     "model": "Geberit Acanto rimless (gładka ceramika) + Duofix Sigma 112 (monolit bez półki)",
@@ -120,9 +122,11 @@ WC = {
     "z_siedzisko": 415,
     "przycisk_z": 1050,
     "bidetta": {"x": ZAB_E["x_lico"], "y": -9760, "z": 680},
-    # Ergonomiczny stojak WC 3w1 ze stali szczotkowanej (lewa ręka w pozycji siedzącej — ZERO skręcania tułowia!):
-    # papier toaletowy h+68 cm + półeczka na telefon h+74 cm (tuż przy gniazdku GN-WC na boku przedścianki!) + szczotka WC
-    "stojak": {"x": 17180, "y": -9195, "z_papier": 680, "z_polka": 745},
+    # Ścienny uchwyt na papier ze stali szczotkowanej z górną półeczką na telefon (Keuco / Hansgrohe AddStoris)
+    # na froncie zabudowy Geberitu (po lewej od miski, 8 cm za rogiem od ukrytego gniazda GN-WC — BEZ stojaka na podłodze!)
+    "papier": {"x": ZAB_E["x_lico"], "y": -9255, "z_polka": 720, "z_papier": 645, "szer": 144, "gleb": 98},
+    # Podwieszana ścienna szczotka WC ze stali szczotkowanej (po prawej od miski pod bidettą, 13,5 cm nad posadzką!)
+    "szczotka": {"x": ZAB_E["x_lico"], "y": -9795, "z0": 135, "z1": 430},
 }
 
 # ====================================================================== 5. Zabudowa umywalkowa 199 cm (Corian ZATW. + blendy 40 mm!)
@@ -186,7 +190,7 @@ PUNKTY_EL = {
     "GN50b":  {"typ": "G",   "x": 17420, "y": -7740,  "z": 1150, "obw": "RPral-Q10", "kan": "stałe",       "opis": "2×2P+Z IP44 UKRYTE od spodu szafki lustrzanej — strona PRAWA (strefa 3)"},
     "GN89a":  {"typ": "G",   "x": 15880, "y": YN_G,   "z": 1350, "obw": "RPral-Q10", "kan": "stałe",       "opis": "1×2P+Z IP44 WEWNĄTRZ szafki lustrzanej (po otwarciu drzwi) — strona LEWA"},
     "GN89b":  {"typ": "G",   "x": 17360, "y": YN_G,   "z": 1350, "obw": "RPral-Q10", "kan": "stałe",       "opis": "1×2P+Z IP44 WEWNĄTRZ szafki lustrzanej (po otwarciu drzwi) — strona PRAWA"},
-    "GN-WC":  {"typ": "G",   "x": 17515, "y": -9169,  "z": 760,  "obw": "RPral-Q10", "kan": "stałe",       "opis": "Dyskretne gniazdo 2P+Z + USB-C IP44 NA BOKU N przedścianki WC (h+76, niewidoczne z frontu, przy półce tel. na stojaku!)"},
+    "GN-WC":  {"typ": "G",   "x": 17515, "y": -9169,  "z": 760,  "obw": "RPral-Q10", "kan": "stałe",       "opis": "Dyskretne gniazdo 2P+Z + USB-C IP44 NA BOKU N przedścianki WC (h+76, niewidoczne z frontu, tuż za rogiem przy półeczce tel. uchwytu papieru!)"},
     "GN90":   {"typ": "G",   "x": 17430, "y": -9320,  "z": 400,  "obw": "RPral-Q10", "kan": "stałe",       "opis": "Rezerwa IP44 pod deskę myjącą (ukryta w przedściance WC)"},
     "W1":     {"typ": "G",   "x": 16620, "y": YN_G,   "z": 1850, "obw": "RPral-Q03", "kan": "IO2.DO10",    "opis": "Mata antyparowa za lustrem (długie naciśnięcie KL5 k2 — 30 min)"},
     "KT05":   {"typ": "T",   "x": XE,    "y": -8750,  "z": 1150, "obw": "SATEL",     "kan": "Z05",         "opis": "Kontaktron okna O3-1.05"},
@@ -228,5 +232,5 @@ def sprawdz_kolizje_sufit():
 
 if __name__ == "__main__":
     bledy = sprawdz_kolizje_sufit()
-    print(f"1.05 W4: Radaway 3-cz. ({KABINA['x_stalaW1']-KABINA['x_stalaW0']}+{KABINA['x_drzwi1']-KABINA['x_drzwi0']}+{KABINA['x_stala1']-KABINA['x_stala0']} mm), luz od ręczników = 200 mm!")
+    print(f"1.05 W5: Radaway 3-cz. ({KABINA['x_stalaW1']-KABINA['x_stalaW0']}+{KABINA['x_drzwi1']-KABINA['x_drzwi0']}+{KABINA['x_stala1']-KABINA['x_stala0']} mm), luz od ręczników = 200 mm, BEZ stojaka WC!")
     print(f"Kontrola sufitu: {'OK (0 kolizji)' if not bledy else bledy}")

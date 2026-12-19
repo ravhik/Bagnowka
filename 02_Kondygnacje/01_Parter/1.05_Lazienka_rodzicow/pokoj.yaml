@@ -2,7 +2,7 @@ pomieszczenie: '1.05'
 nazwa: Łazienka rodziców
 kondygnacja: Parter
 powierzchnia_m2: 6.75
-status: PROJEKT_W4 (Radaway 3-cz. 0 kolizji + monolit WC + GN-WC na boku przedścianki + LED GK tylko ściana S)
+status: PROJEKT_W5 (Radaway 3-cz. 0 kolizji + monolit WC + papier z półką na Gebericie + GN-WC na boku N + LED GK tylko ściana S)
 posadzka:
   kod: P5
   mat: plytka_laz
@@ -61,7 +61,7 @@ meble:
   - 360
   - 415
   - W
-  - Miska WC Geberit Acanto rimless (gładka ceramika) + bidetta Hansgrohe BD1 + ergonomiczny stojak WC 3w1 ze stali szczotkowanej z lewej strony (papier h+68 bez skręcania tułowia + półeczka na tel. h+74 przy GN-WC + szczotka) + rezerwa GN90
+  - Miska WC Geberit Acanto rimless (gładka ceramika) + bidetta Hansgrohe BD1 + ścienny uchwyt papieru ze stali szczotkowanej z górną półeczką na telefon (Keuco / Hansgrohe AddStoris, na zabudowie Geberitu po lewej h+72 tuż przy bocznym GN-WC, BEZ stojaka na podłodze!) + podwieszana ścienna szczotka WC pod bidettą + rezerwa GN90
   - II
   - SAN-MISKA-WC-GEBERIT
   L05:

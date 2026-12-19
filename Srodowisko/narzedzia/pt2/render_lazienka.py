@@ -710,34 +710,36 @@ def strefa_wc(M_):
         (xe - 44, bd["y"], bd["z"] - 34),
     ], 5.0, M_["armatura"])
 
-    # ERGONOMICZNY ARCHITEKTONICZNY STOJAK WC 3w1 ZE STALI SZCZOTKOWANEJ (Keuco / Zack Linea):
-    # Stoi na wyciągnięcie lewej ręki obok WC (ZERO skręcania tułowia!) — papier h+68 + półeczka tel. h+74 + szczotka WC!
-    st = wc["stojak"]
-    sx, sy, zp, zt = st["x"], st["y"], st["z_papier"], st["z_polka"]
-    # Ciężka, płaska podstawa ze stali szczotkowanej (190×170×10 mm) + pionowy smukły słupek Ø14
-    box("Stojak_podstawa", (sx - 95, sy - 85, 0, sx + 95, sy + 85, 10), M_["armatura"], bevel=2.0)
-    box("Stojak_slupek", (sx + 48, sy - 10, 10, sx + 68, sy + 10, zt), M_["armatura"], bevel=2.0)
-    # Górna elegancka płaska półeczka odkładcza na telefon (170×115 mm na h=+74,5 cm — 10 cm od ukrytego gniazda GN-WC!)
-    box("Stojak_polka_tel", (sx - 85, sy - 58, zt - 6, sx + 85, sy + 58, zt + 2), M_["armatura"], bevel=2.0)
-    box("Stojak_polka_rant", (sx - 85, sy - 58, zt, sx + 85, sy - 52, zt + 9), M_["armatura"], bevel=1.0)
-    # Poziome ramię na papier toaletowy poniżej półeczki (h=+66 cm, skierowane do przodu w kier. W!)
-    rura_krzywa("Stojak_ramie_pap", [
-        (sx + 56, sy, zp), (sx - 70, sy, zp), (sx - 74, sy, zp + 12),
-    ], 4.5, M_["armatura"])
-    # Realistyczna rolka papieru (Ø106×96 mm) nasunięta na ramię stojaka (osiowo wzdłuż X!)
+    # ŚCIENNY UCHWYT PAPIERU TOALETOWEGO ZE STALI SZCZOTKOWANEJ Z PÓŁECZKĄ NA TELEFON (Keuco / Hansgrohe AddStoris):
+    # Zamontowany solidnie na froncie zabudowy Geberitu po lewej od miski (BEZ stojaka na podłodze!), 8 cm za rogiem od ukrytego GN-WC!
+    pa = wc["papier"]
+    py, zp, zt = pa["y"], pa["z_papier"], pa["z_polka"]
+    pw, pd = pa["szer"] / 2.0, pa["gleb"]
+    # Solidna płaska płyta montażowa przylegająca idealnie do płytek zabudowy Geberitu
+    box("Papier_plyta_tyl", (xe - 5, py - pw, zt - 38, xe + 2, py + pw, zt + 6), M_["armatura"], bevel=1.5)
+    # Górna elegancka płaska półeczka odkładcza na telefon (144×98 mm, h=+72 cm) z subtelnym przednim rantem i matową wkładką
+    box("Papier_polka_tel", (xe - pd, py - pw, zt - 4, xe - 4, py + pw, zt + 2), M_["armatura"], bevel=1.5)
+    box("Papier_polka_rant", (xe - pd, py - pw, zt + 1, xe - pd + 5, py + pw, zt + 7), M_["armatura"], bevel=1.0)
+    box("Papier_polka_mata", (xe - pd + 10, py - pw + 10, zt + 1.5, xe - 12, py + pw - 10, zt + 3.2), M_["stal_c"], bevel=0.5)
+    # Pionowe ramię boczne (od strony okna/północy) + poziomy płaski trzpień na rolkę otwarty od strony miski WC
+    box("Papier_ramie_pion", (xe - 56, py + pw - 16, zp - 10, xe - 40, py + pw - 6, zt - 3), M_["armatura"], bevel=1.5)
+    box("Papier_trzpień", (xe - 54, py - pw + 16, zp - 4, xe - 42, py + pw - 8, zp + 4), M_["armatura"], bevel=1.5)
+    box("Papier_stoper", (xe - 55, py - pw + 14, zp - 4, xe - 41, py - pw + 20, zp + 16), M_["armatura"], bevel=1.2)
+    # Realistyczna rolka papieru (Ø100×98 mm) nasunięta osiowo wzdłuż Y (równolegle do ściany Geberitu!)
     me_r = bpy.data.meshes.new("Papier_rolka_mesh")
     bm_r = bmesh.new()
-    x_r0, x_r1 = sx - 64, sx + 32
-    r_out, r_in = 52.0, 21.0
+    y_r0, y_r1 = py - 49, py + 49
+    xc_r, zc_r = xe - 48, zp - 18
+    r_out, r_in = 48.0, 20.0
     n_s = 36
     v_o0, v_o1, v_i0, v_i1 = [], [], [], []
     for i in range(n_s):
         a = 2.0 * math.pi * i / n_s
         ca, sa = math.cos(a), math.sin(a)
-        v_o0.append(bm_r.verts.new((x_r0 * MM, (sy + r_out * ca) * MM, (zp - 14 + r_out * sa) * MM)))
-        v_o1.append(bm_r.verts.new((x_r1 * MM, (sy + r_out * ca) * MM, (zp - 14 + r_out * sa) * MM)))
-        v_i0.append(bm_r.verts.new((x_r0 * MM, (sy + r_in * ca) * MM, (zp - 14 + r_in * sa) * MM)))
-        v_i1.append(bm_r.verts.new((x_r1 * MM, (sy + r_in * ca) * MM, (zp - 14 + r_in * sa) * MM)))
+        v_o0.append(bm_r.verts.new(((xc_r + r_out * ca) * MM, y_r0 * MM, (zc_r + r_out * sa) * MM)))
+        v_o1.append(bm_r.verts.new(((xc_r + r_out * ca) * MM, y_r1 * MM, (zc_r + r_out * sa) * MM)))
+        v_i0.append(bm_r.verts.new(((xc_r + r_in * ca) * MM, y_r0 * MM, (zc_r + r_in * sa) * MM)))
+        v_i1.append(bm_r.verts.new(((xc_r + r_in * ca) * MM, y_r1 * MM, (zc_r + r_in * sa) * MM)))
     for i in range(n_s):
         j = (i + 1) % n_s
         bm_r.faces.new([v_o0[i], v_o0[j], v_o1[j], v_o1[i]])
@@ -750,10 +752,16 @@ def strefa_wc(M_):
     bpy.context.collection.objects.link(o_rol)
     o_rol.data.materials.append(M_["papier"])
     _wygladz(o_rol)
-    box("Papier_listek", (x_r0 + 1, sy - 53, zp - 108, x_r1 - 1, sy - 51.5, zp - 16), M_["papier"], bevel=0)
-    # Zintegrowany smukły pojemnik na szczotkę WC u dołu stojaka (stal szczotkowana)
-    walec("Stojak_szczotka_poj", (sx - 28, sy + 18), 44, 10, 290, M_["armatura"], os_="z", seg=32)
-    walec("Stojak_szczotka_trzon", (sx - 28, sy + 18), 7, 290, 405, M_["armatura"], os_="z", seg=18)
+    box("Papier_listek", (xc_r - 49.5, y_r0 + 1, zc_r - 92, xc_r - 48.0, y_r1 - 1, zc_r - 2), M_["papier"], bevel=0)
+
+    # PODWIESZANA ŚCIENNA SZCZOTKA WC ZE STALI SZCZOTKOWANEJ (po prawej od miski, pod bidettą — 13,5 cm nad podłogą!)
+    sz = wc["szczotka"]
+    szy = sz["y"]
+    walec("Szczotka_roz", (szy, sz["z0"] + 130), 22, xe - 10, xe + 2, M_["armatura"], os_="x", seg=24)
+    box("Szczotka_uchw", (xe - 72, szy - 10, sz["z0"] + 124, xe - 8, szy + 10, sz["z0"] + 136), M_["armatura"], bevel=1.5)
+    walec("Szczotka_poj", (xe - 68, szy), 44, sz["z0"], sz["z0"] + 175, M_["armatura"], os_="z", seg=32)
+    walec("Szczotka_pokr", (xe - 68, szy), 45, sz["z0"] + 174, sz["z0"] + 186, M_["armatura"], os_="z", seg=32)
+    walec("Szczotka_trzon", (xe - 68, szy), 7, sz["z0"] + 184, sz["z1"], M_["armatura"], os_="z", seg=18)
 
     # DYSKRETNE GNIAZDO ŁADOWARKI GN-WC NA PÓŁNOCNYM BOKU PRZEDŚCIANKI (y = -9169, h = +76 cm — NIEWIDOCZNE Z FRONTU GEBERITU!)
     gnw = D.PUNKTY_EL["GN-WC"]

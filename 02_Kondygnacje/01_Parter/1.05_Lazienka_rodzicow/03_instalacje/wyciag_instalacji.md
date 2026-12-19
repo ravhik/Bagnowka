@@ -7,7 +7,7 @@
 |---|---|---|---|---|---|---|
 | `AU03` | T | 16980, -10250, 2660 | SUFIT | AUDIO-1.14 | — / wzmacniacz strefowy RACK 1.14 (AirPlay 2 / Spotify Connect) | Głośnik sufitowy stereo-single IP65 z backboxem akustycznym w suficie GK nad prysznicem (sterowanie z telefonu) |
 | `CAM03` | T | 17910, -9970, 2800 | SUFIT | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, bok wschodni. |
-| `GN-WC` | G | 17515, -9169, 760 | W | RPral | RPral-Q10 / — | Dyskretne gniazdo 2P+Z + USB-C IP44 z klapką NA PÓŁNOCNYM BOKU przedścianki WC (niewidoczne z frontu Geberitu!, h+76 tuż przy półce tel. na stojaku WC 3w1, strefa 3) |
+| `GN-WC` | G | 17515, -9169, 760 | W | RPral | RPral-Q10 / — | Dyskretne gniazdo 2P+Z + USB-C IP44 z klapką NA PÓŁNOCNYM BOKU przedścianki WC (niewidoczne z frontu Geberitu!, h+76 tuż za rogiem przy półeczce tel. w ściennym uchwycie papieru na Gebericie, strefa 3) |
 | `GN50a` | G | 15820, -7740, 1150 | S | RPral | RPral-Q10 / — | 2×2P+Z IP44 UKRYTE od spodu szafki lustrzanej — strona LEWA (strefa 3) |
 | `GN50b` | G | 17420, -7740, 1150 | S | RPral | RPral-Q10 / — | 2×2P+Z IP44 UKRYTE od spodu szafki lustrzanej — strona PRAWA (strefa 3) |
 | `GN89a` | G | 15880, -7634, 1350 | S | RPral | RPral-Q10 / stałe | 1×2P+Z IP44 WEWNĄTRZ szafki lustrzanej — strona LEWA (szczoteczka/golarka) |
