@@ -191,9 +191,9 @@ ogrzewanie:
     pom: '1.05'
     typ: scienne
     rozstaw: 100
-    pow_m2: 2.08
-    dl_m: 28.5
-    q_w: 195
+    pow_m2: 2.16
+    dl_m: 29.8
+    q_w: 205
     chlodz: false
     ts: TS05
     listwa: LS02.Z2
@@ -201,8 +201,8 @@ ogrzewanie:
     - 15615
     - -10930
     - 15660
-    - -9550
-    uwagi: Ściana zach. SW15 — Strefa A w kabinie (-10930..-9930, h+30..+200) + Strefa B pod wieszakami (-9850..-9550, h+30..+155). BEZPIECZNE WIERCENIE wieszaków h+160..+205 cm!
+    - -9480
+    uwagi: Ściana zach. SW15 — Strefa A w kabinie (-10930..-9930, h+30..+200) + Strefa B pod wieszakami (-9850..-9480, h+30..+155). BEZPIECZNE WIERCENIE 4 wieszaków h+160..+205 cm!
   CO02.07:
     rozdz: CO02
     pom: '1.06'

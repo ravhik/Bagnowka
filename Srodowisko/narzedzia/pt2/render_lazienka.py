@@ -1,13 +1,20 @@
 # -*- coding: utf-8 -*-
-"""Fotorealistyczne wizualizacje 3D Łazienki rodziców 1.05 — Blender 5.2 LTS, Cycles GPU (CUDA).
+"""Fotorealistyczne wizualizacje 3D Łazienki rodziców 1.05 — WERSJA 2 (Blender 5.2 LTS, Cycles GPU CUDA).
 
-Geometria 100% z laz_dane.py (SSOT wspólny z rysunkami cad_lazienka.py).
-Standard realizmu wg render_sypialnia.py (AgX, balans bieli, kamery poziome z shift_y, HDRI CC0 forest/night,
-prawdziwe płytki 120×60 z fugą 2 mm, frezowana płytka ryflowana 3D, Corian z wyfrezowanymi misami,
-fornir dąb F2 z porami, armatura Hansgrohe szczotkowany czarny chrom / stal, szkło hartowane + mleczne O3-1.05).
+100% zgodne z uwagami inwestora (2026-12-19) i SSOT laz_dane.py:
+  - Armatura, okucia, kabina Radaway, przycisk Geberit, wieszaki, uchwyt papieru: STAL SZCZOTKOWANA (PVD).
+  - Miska WC Geberit Acanto — idealnie gładka ceramika (ZERO ryflowania — gładka bryła lofted + Subsurf).
+  - Podwieszany sufit GK H2 (h=2660 mm) z pływającą obwodową szczeliną LED 2700K nad prysznicem (W+S+E)
+    oraz niszą LED 3000K w suficie nad szafką lustrzaną (Ł2g) + LED pod szafką lustrzaną (Ł2d); ZERO LED na lustrach!
+  - Wnęka w prysznicu SW14 OD ŚCIANY DO ŚCIANY (pełne 179×32×11 cm z ciągłym LED IP67).
+  - Kabina Radaway Essenza Pro DWJ (drzwi uchylne 80 cm na zawiasach szkło-szkło + ścianka stała 99 cm + skośny wspornik).
+  - Ręczniki: rzeźbiona tkanina z naturalnymi fałdami i zwisem z haczyka (bmesh draped cloth + Solidify + Subsurf).
+  - Elegancki minimalistyczny uchwyt papieru ze stali szczotkowanej + realistyczna rolka z luźnym listkiem.
+  - ZERO widocznych gniazd na ścianie pod szafką lustrzaną (ukryte 2×2 pod spodem + 2×1 w środku).
+  - Bez tabletu PN1 → elegancka 2-krotna ramka przycisków monostabilnych KL5 + KL5-ROL + 4 wieszaki L05.
 
 Uruchomienie:
-  blender.exe -b --factory-startup -P render_lazienka.py -- [kadr ...] [--s 160] [--w 1920]
+  blender.exe -b --factory-startup -P render_lazienka.py -- [kadr ...] [--s 120] [--w 1920]
 """
 import math
 import os
@@ -109,7 +116,7 @@ class M:
             b.inputs["Base Color"].default_value = (*rgb, 1)
         if powl:
             b.inputs["Coat Weight"].default_value = powl
-            b.inputs["Coat Roughness"].default_value = 0.08
+            b.inputs["Coat Roughness"].default_value = 0.07
         if sss:
             b.inputs["Subsurface Weight"].default_value = sss
             b.inputs["Subsurface Scale"].default_value = 0.008
@@ -124,22 +131,17 @@ class M:
 
 
 def gres_120x60(nazwa, hx_jasny, hx_ciemny, hx_fuga, os_sciany="xy", szorst=0.40):
-    """Płytka wielkoformatowa 120×60 cm (ciepły piaskowy wapień/trawertyn) z realną fugą 2 mm i delikatnym użyleniem."""
     m = M(nazwa)
-    # Dopasuj płaszczyznę tekstury Brick (używa osi X i Y wektora wejściowego)
-    if os_sciany == "xy":      # posadzka (X = 1200, Y = 600), wyrównana do startu płytki
-        przes = (-D.XW_G * MM, -D.YS_G * MM, 0)
-        obrot = (0, 0, 0)
-    elif os_sciany == "xz":    # ściany N i S (X = 1200, Z = 600)
-        przes = (-D.XW_G * MM, 0, 0)
-        obrot = (math.radians(90), 0, 0)
-    else:                      # ściany E i W (Y = 1200, Z = 600)
-        przes = (0, -D.YS_G * MM, 0)
-        obrot = (math.radians(90), 0, math.radians(90))
+    if os_sciany == "xy":
+        przes, obrot = (-D.XW_G * MM, -D.YS_G * MM, 0), (0, 0, 0)
+    elif os_sciany == "xz":
+        przes, obrot = (-D.XW_G * MM, 0, 0), (math.radians(90), 0, 0)
+    else:
+        przes, obrot = (0, -D.YS_G * MM, 0), (math.radians(90), 0, math.radians(90))
     vec_tile = m.poz(skala=(1, 1, 1), przes=przes, obrot=obrot)
 
     br = m.n("ShaderNodeTexBrick")
-    br.offset = 0.0            # układ prosty (rektyfikowany) bez przesunięcia!
+    br.offset = 0.0
     br.squash = 1.0
     br.inputs["Scale"].default_value = 1.0
     br.inputs["Brick Width"].default_value = 1.200
@@ -151,21 +153,17 @@ def gres_120x60(nazwa, hx_jasny, hx_ciemny, hx_fuga, os_sciany="xy", szorst=0.40
     br.inputs["Mortar"].default_value = (*lin(hx_fuga), 1)
     m.l(vec_tile, br.inputs["Vector"])
 
-    # Delikatne kamienne użylenie wapienia + mikrostruktura
-    p_stone = m.poz(skala=(2.2, 2.2, 5.5))
-    vein = m.szum(p_stone, 2.4, detal=7, rough=0.62)
+    vein = m.szum(m.poz(skala=(2.2, 2.2, 5.5)), 2.4, detal=7, rough=0.62)
     fine = m.szum(m.poz(), 95.0, detal=4, rough=0.6)
     stone_tint = m.rampa(vein, [(0.25, (0.90, 0.88, 0.85)), (0.55, (1.0, 1.0, 1.0)), (0.82, (1.04, 1.02, 0.99))])
     col = m.mnoz(br.outputs["Color"], stone_tint, 0.65)
 
-    # Połącz fugę (wgłębienie) z mikroporami kamienia na mapie Bump
     sub = m.n("ShaderNodeMath", operation="MULTIPLY_ADD")
     sub.inputs[1].default_value = -0.85
     m.l(br.outputs["Fac"], sub.inputs[0])
     m.l(fine, sub.inputs[2])
 
     b = m.bsdf(col, szorst=szorst, wyp=sub.outputs[0], wyp_s=0.14, wyp_d=0.0012, powl=0.10)
-    # Delikatna zmienność szorstkości na kamieniu
     r_map = m.rampa(vein, [(0.2, (szorst - 0.06,) * 3), (0.8, (szorst + 0.08,) * 3)])
     m.l(r_map, b.inputs["Roughness"])
     return m.m
@@ -188,14 +186,16 @@ def drewno(nazwa, hx, kier="z", szorst=0.42):
     return m.m
 
 
-def tkanina(nazwa, hx, sheen=0.45, skala=800, wyp=0.75, szorst=0.92):
+def tkanina_wafel(nazwa, hx, sheen=0.55, skala=520, wyp=0.95, szorst=0.94):
+    """Puszysta bawełna / len waflowy na ręczniki: wyraźny splot, miękki połysk włókien (sheen)."""
     m = M(nazwa)
     rgb = lin(hx)
-    s = m.szum(m.poz(), skala, 3, 0.65)
-    k = m.rampa(m.szum(m.poz(), skala * 0.25, 4, 0.6), [(0.3, mnoz_c(rgb, 0.86)), (0.7, mnoz_c(rgb, 1.08))])
-    b = m.bsdf(k, szorst=szorst, wyp=s, wyp_s=wyp, wyp_d=0.0016)
+    w1 = m.szum(m.poz((1.0, 1.0, 1.0)), skala, 4, 0.70)
+    w2 = m.szum(m.poz((2.0, 2.0, 2.0)), skala * 0.18, 4, 0.60)
+    k = m.rampa(w2, [(0.25, mnoz_c(rgb, 0.84)), (0.75, mnoz_c(rgb, 1.08))])
+    b = m.bsdf(k, szorst=szorst, wyp=w1, wyp_s=wyp, wyp_d=0.0022)
     b.inputs["Sheen Weight"].default_value = sheen
-    b.inputs["Sheen Roughness"].default_value = 0.45
+    b.inputs["Sheen Roughness"].default_value = 0.48
     return m.m
 
 
@@ -211,15 +211,17 @@ def lakier(nazwa, hx, szorst=0.45, powl=0.0, sss=0.0):
     m = M(nazwa)
     rgb = lin(hx)
     k = m.rampa(m.szum(m.poz(), 3.0, 4, 0.5), [(0.35, mnoz_c(rgb, 0.99)), (0.65, mnoz_c(rgb, 1.01))])
-    m.bsdf(k, szorst=szorst, powl=powl, sss=sss, wyp=m.szum(m.poz(), 2200, 2, 0.5), wyp_s=0.025, wyp_d=0.0002)
+    m.bsdf(k, szorst=szorst, powl=powl, sss=sss, wyp=m.szum(m.poz(), 2200, 2, 0.5), wyp_s=0.02, wyp_d=0.00018)
     return m.m
 
 
-def metal(nazwa, hx, szorst=0.24, met=0.96):
+def stal_szczotk(nazwa, hx="C6C3BC", szorst=0.22, met=0.97):
+    """Prawdziwa stal szczotkowana PVD (satynowa z kierunkowym rysowaniem)."""
     m = M(nazwa)
-    # Subtelne szczotkowanie metalu
-    brush = m.szum(m.poz((8, 120, 8)), 6.0, 3, 0.5)
-    m.bsdf(rgb=lin(hx), szorst=szorst, met=met, wyp=brush, wyp_s=0.03, wyp_d=0.0002)
+    brush = m.szum(m.poz((6, 180, 6)), 10.0, 4, 0.55)
+    b = m.bsdf(rgb=lin(hx), szorst=szorst, met=met, wyp=brush, wyp_s=0.045, wyp_d=0.00025)
+    r_map = m.rampa(brush, [(0.25, (szorst - 0.04,) * 3), (0.75, (szorst + 0.05,) * 3)])
+    m.l(r_map, b.inputs["Roughness"])
     return m.m
 
 
@@ -230,10 +232,10 @@ def szklo_czyste(nazwa="SzkloKabina"):
     x = m.n("ShaderNodeMixShader")
     lp = m.n("ShaderNodeLayerWeight")
     mx = m.n("ShaderNodeMath", operation="MULTIPLY")
-    g.inputs["Roughness"].default_value = 0.015
-    t.inputs[0].default_value = (0.91, 0.95, 0.94, 1)
+    g.inputs["Roughness"].default_value = 0.012
+    t.inputs[0].default_value = (0.91, 0.96, 0.95, 1)
     lp.inputs[0].default_value = 0.16
-    mx.inputs[1].default_value = 0.52
+    mx.inputs[1].default_value = 0.50
     m.l(lp.outputs["Fresnel"], mx.inputs[0])
     m.l(mx.outputs[0], x.inputs[0])
     m.l(t.outputs[0], x.inputs[1])
@@ -243,7 +245,6 @@ def szklo_czyste(nazwa="SzkloKabina"):
 
 
 def szklo_mleczne(nazwa="SzkloMleczne"):
-    """Mleczne szkło dolnej części okna O3-1.05 (0..+160 cm): miękko przepuszcza światło dzienne, chroni prywatność."""
     m = M(nazwa)
     b = m.n("ShaderNodeBsdfPrincipled")
     b.inputs["Base Color"].default_value = (0.92, 0.93, 0.92, 1)
@@ -289,40 +290,41 @@ def materialy(pora):
         "gres_ew":  gres_120x60("GresScianaEW", "DCD4C8", "D3CABC", "BEB6AA", "yz", szorst=0.38),
         "gres_wn":  gres_120x60("GresWneka", "C9BFAE", "BFB4A2", "A69C8E", "xz", szorst=0.36),
         "ryfel":    gres_120x60("PlytkaRyflowana", "D4CABB", "C9BEB0", "B5AA9B", "xz", szorst=0.36),
-        "sufit":    tynk("SufitBialy", "F3F0EA"),
+        "sufit":    tynk("SufitGK_H2", "F4F1EC"),
         "dab":      drewno("F2_DabFornir", "BC9467", "z", 0.42),
-        "dab_x":    drewno("F2_DabFornirX", "BC9467", "x", 0.42),
         "woodec":   drewno("WoodecTurnerOak", "B58858", "z", 0.56),
-        "corian":   lakier("CorianGlacierWhite", "F4F2EE", szorst=0.22, powl=0.22, sss=0.06),
-        "ceramika": lakier("CeramikaVB", "F7F6F4", szorst=0.07, powl=0.92),
-        "armatura": metal("HansgroheBrushedBlackChrome", "363432", szorst=0.24, met=0.95),
-        "chrom":    metal("StalSzczotk", "C6C3BE", szorst=0.22, met=0.96),
-        "lustro":   metal("LustroSrebrne", "ECEEEE", szorst=0.008, met=1.0),
+        "corian":   lakier("CorianGlacierWhite", "F5F3EF", szorst=0.20, powl=0.24, sss=0.06),
+        "ceramika": lakier("CeramikaGeberit", "F8F7F5", szorst=0.06, powl=0.95),
+        # ARMATURA I OKUCIA = STAL SZCZOTKOWANA (decyzja inwestora W2!)
+        "armatura": stal_szczotk("StalSzczotkowanaPVD", "C5C2BA", szorst=0.22, met=0.97),
+        "stal_c":   stal_szczotk("StalSzczotkowanaCiemn", "9A9790", szorst=0.26, met=0.95),
+        "lustro":   stal_szczotk("LustroSrebrne", "ECEEEE", szorst=0.006, met=1.0),
         "szklo":    szklo_czyste("SzkloKabina"),
         "szklo_o":  szklo_czyste("SzkloOknoGora"),
         "mleczne":  szklo_mleczne("SzkloMleczneO3"),
         "bursztyn": szklo_bursztyn("ButelkaBursztyn"),
         "osprzet":  lakier("Simon55Kaszmir", "DDD5C8", szorst=0.40),
-        "ekran_pn": lakier("TabletEkran", "1A1C1E", szorst=0.12, powl=0.9),
         "drzwi":    lakier("DrzwiKaszmir", "CFC6B8", szorst=0.48),
-        "recz_b":   tkanina("RecznikLenBez", "D8CFC2", sheen=0.50, skala=750, wyp=0.85),
-        "recz_s":   tkanina("RecznikOliwka", "8E9284", sheen=0.45, skala=750, wyp=0.85),
-        "recz_k":   tkanina("RecznikKrem", "EAE4DA", sheen=0.45, skala=820, wyp=0.75),
+        "recz_b":   tkanina_wafel("RecznikLenBez", "D8CFC2"),
+        "recz_s":   tkanina_wafel("RecznikOliwka", "8E9385"),
+        "recz_k":   tkanina_wafel("RecznikKrem", "EBE5DC"),
+        "recz_t":   tkanina_wafel("RecznikTaupe", "B4A99A"),
+        "papier":   lakier("PapierToaletowy", "F4F2EE", szorst=0.88),
+        "tektura":  lakier("TulejaTektura", "9E8970", szorst=0.85),
         "zielony":  lakier("Eukaliptus", "4D644B", szorst=0.52),
         "kamien_d": lakier("TacaTrawertyn", "CFC4B4", szorst=0.58),
-        # Emisje LED / opraw (wyłączony pas lustra w nocy = mleczny dyfuzor led_off, nie czarny!)
-        "led_lustro": lakier("DyfuzorLustroOff", "E4DED5", szorst=0.32) if noc else emisja("LED_Lustro", temp(3000), 0.5 if dzien else 9.0),
-        "led_noc":    emisja("LED_Noc", temp(2700), 0.3 if dzien else (11.0 if noc else 7.5)),
-        "led_wneka":  emisja("LED_Wneka", temp(2700), 0.4 if dzien else (7.5 if noc else 10.0)),
-        "led_sufit":  emisja("LED_Sufit", temp(2700), 0.4 if dzien else (5.0 if noc else 10.5)),
-        "led_off":    lakier("DyfuzorLED_Off", "E4DED5", szorst=0.35),
+        # Emisje LED / opraw (dyfuzory wyłączone = mleczny biały, nigdy czarny!)
+        "led_szafka": lakier("LED_SzafkaOff", "EAE5DC", 0.35) if noc else emisja("LED_Szafka3000K", temp(3000), 0.6 if dzien else 9.5),
+        "led_noc":    emisja("LED_Noc2700K", temp(2700), 0.3 if dzien else (11.5 if noc else 7.5)),
+        "led_wneka":  emisja("LED_Wneka2700K", temp(2700), 0.5 if dzien else (7.0 if noc else 10.5)),
+        "led_sufit":  emisja("LED_SufitKabina2700K", temp(2700), 0.4 if dzien else (4.5 if noc else 11.0)),
         "oczko_on":   emisja("OprawaOn", temp(3000), 22.0),
-        "oczko_off":  lakier("OprawaOff", "52504C", szorst=0.45),
-        "oprawa_ob":  lakier("ObudowaOprawy", "EFECE7", szorst=0.42),
+        "oczko_off":  lakier("OprawaOff", "5A5854", szorst=0.45),
+        "oprawa_ob":  lakier("RamkaGK", "F0EDE8", szorst=0.45),
     }
 
 
-# ====================================================================== 2. Prymitywy i rzeźba detali
+# ====================================================================== 2. Prymitywy i realistyczne bryły rzeźbione
 def _wygladz(o):
     for p in o.data.polygons:
         p.use_smooth = True
@@ -347,29 +349,6 @@ def box(name, b, m, bevel=1.5, seg=2):
     return o
 
 
-def miekki(name, b, m, r=18, seg=5, subsurf=1, disp=0.0, disp_skala=0.08):
-    o = box(name, b, m, bevel=0)
-    bv = o.modifiers.new("Bevel", "BEVEL")
-    bv.width = r * MM
-    bv.segments = seg
-    bv.limit_method = "NONE"
-    if subsurf:
-        sd = o.modifiers.new("Subsurf", "SUBSURF")
-        sd.levels = sd.render_levels = subsurf
-    if disp:
-        rm = o.modifiers.new("Remesh", "SUBSURF")
-        rm.subdivision_type = "SIMPLE"
-        rm.levels = rm.render_levels = 2
-        tx = bpy.data.textures.new(name + "_f", "CLOUDS")
-        tx.noise_scale = disp_skala
-        dp = o.modifiers.new("Displace", "DISPLACE")
-        dp.texture = tx
-        dp.strength = disp
-        dp.mid_level = 0.5
-    _wygladz(o)
-    return o
-
-
 def walec(name, c, r, a0, a1, m, os_="z", seg=36):
     dl = abs(a1 - a0)
     mid = (a0 + a1) / 2.0
@@ -390,6 +369,24 @@ def walec(name, c, r, a0, a1, m, os_="z", seg=36):
     return o
 
 
+def rura_krzywa(name, pkt_mm, r_mm, m, seg=12):
+    """Płynny przewód / wąż prysznicowy / wspornik z krzywej Beziera."""
+    cu = bpy.data.curves.new(name, "CURVE")
+    cu.dimensions = "3D"
+    cu.bevel_depth = r_mm * MM
+    cu.bevel_resolution = 5
+    sp = cu.splines.new("NURBS")
+    sp.points.add(len(pkt_mm) - 1)
+    for i, (px, py, pz) in enumerate(pkt_mm):
+        sp.points[i].co = (px * MM, py * MM, pz * MM, 1.0)
+    sp.use_endpoint_u = True
+    sp.order_u = min(4, len(pkt_mm))
+    o = bpy.data.objects.new(name, cu)
+    bpy.context.collection.objects.link(o)
+    o.data.materials.append(m)
+    return o
+
+
 def kula(name, loc, rx, ry, rz, m, seg=32):
     bpy.ops.mesh.primitive_uv_sphere_add(segments=seg, ring_count=20, radius=1.0, location=tuple(v * MM for v in loc))
     o = bpy.context.active_object
@@ -401,31 +398,101 @@ def kula(name, loc, rx, ry, rz, m, seg=32):
     return o
 
 
-# ====================================================================== 3. Powłoka architektoniczna, płytki, okno, drzwi
-def powloka(M_):
-    # Posadzka + sufit
-    box("Posadzka", (D.XW - 20, D.YS - 20, -30, D.XE + 20, D.YN + 20, 0), M_["gres_pod"], bevel=0)
-    box("Sufit", (D.XW - 40, D.YS - 40, D.H, D.XE + 40, D.YN + 40, D.H + 180), M_["sufit"], bevel=0)
+def recznik_wiszacy(name, x_wall, y_hook, z_hook, dlugosc, szer_dol, m, kier_x=1, seed=0):
+    """Prawdziwa rzeźbiona tkanina ręcznika wiszącego z haczyka: wąski uchwyt u góry,
+    naturalne pionowe fałdy rozszerzające się ku dołowi, miękki zwis grawitacyjny, Solidify + Subsurf!"""
+    nu, nv = 24, 28
+    me = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    grid = []
+    for iv in range(nv + 1):
+        v = iv / nv                                # 0 = haczyk (góra), 1 = dolna krawędź ręcznika
+        # Szerokość rozszerza się organicznie od 16 mm przy haczyku do szer_dol na dole
+        w_cur = 18.0 + (szer_dol - 18.0) * (1.0 - math.exp(-4.2 * v))
+        # Naturalne ugięcie dolnej krawędzi (środek wisi nieco niżej — grawitacja!)
+        z_cur = z_hook - v * dlugosc
+        row = []
+        for iu in range(nu + 1):
+            u = (iu / nu) * 2.0 - 1.0              # -1 .. +1
+            # Środkowa część na łuku spada lekko niżej przy krawędziach (naturalny trójkątny zwis)
+            z_sag = -22.0 * (v ** 1.3) * (1.0 - 0.65 * u * u)
+            # Organiczne pionowe fałdy (3 główne fałdy + subtelna asymetria)
+            amp = (6.0 + 26.0 * (v ** 0.75)) * (1.0 - 0.25 * u * u)
+            fold = (
+                math.sin(u * math.pi * 2.4 + seed * 1.7) * 0.65
+                + math.cos(u * math.pi * 4.1 - seed * 0.9) * 0.35
+            )
+            # Profil odstępu od ściany (odchodzi od ściany z lekkim wybrzuszeniem i wraca w dół)
+            dx_base = 34.0 + 22.0 * math.sin(v * math.pi * 0.85) + amp * (0.55 + 0.45 * fold)
+            # Lekki naturalny skręt/przechył w osi Y
+            dy = u * (w_cur * 0.5) + 8.0 * math.sin(v * 2.2 + seed) * v
+            px = x_wall + kier_x * dx_base
+            py = y_hook + dy
+            pz = z_cur + z_sag
+            row.append(bm.verts.new((px * MM, py * MM, pz * MM)))
+        grid.append(row)
 
-    # Ściana północna (SW12) — dół płytka gres, góra od +850 mm płytka ryflowana 3D!
+    for iv in range(nv):
+        for iu in range(nu):
+            bm.faces.new([grid[iv][iu], grid[iv][iu + 1], grid[iv + 1][iu + 1], grid[iv + 1][iu]])
+    bm.to_mesh(me)
+    bm.free()
+
+    o = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(o)
+    o.data.materials.append(m)
+    so = o.modifiers.new("Grubosc", "SOLIDIFY")
+    so.thickness = 4.2 * MM
+    so.offset = 0.0
+    sd = o.modifiers.new("Wygladz", "SUBSURF")
+    sd.levels = sd.render_levels = 2
+    _wygladz(o)
+    return o
+
+
+# ====================================================================== 3. Powłoka, sufit podwieszany GK H2 z wnękami LED, okno, drzwi
+def powloka(M_):
+    # Posadzka
+    box("Posadzka", (D.XW - 20, D.YS - 20, -30, D.XE + 20, D.YN + 20, 0), M_["gres_pod"], bevel=0)
+    # Strop żelbetowy górny (nad sufitem podwieszanym, h=2800 — widoczny w szczelinach świetlnych!)
+    box("Strop_gorny", (D.XW - 40, D.YS - 40, D.H_STROP - 25, D.XE + 40, D.YN + 40, D.H_STROP + 160), M_["sufit"], bevel=0)
+
+    # PODWIESZANY SUFIT GK H2 (h=2660 mm) Z 2 WNĘKAMI LED:
+    # 1) Nisza LED nad szafką lustrzaną N (y = -7790..-7634, pełna szer. 199 cm)
+    # 2) Pływająca wyspa GK nad prysznicem z obwodową szczeliną świetlną 95 mm wzdłuż ścian W, S i E!
+    sn = D.KABINA["sufit_nisza"]
+    sz = sn["szer_szczeliny"]       # 95 mm
+    z_gk = D.H                      # 2660 mm
+    z_top = D.H_STROP - 20          # 2780 mm
+
+    # Główna płyta sufitu podwieszanego GK (od niszy nad lustrem -7790 do linii kabiny -9920)
+    box("Sufit_GK_glowny", (D.XW - 10, sn["y_start"], z_gk, D.XE + 10, D.YN_G - 155, z_top), M_["sufit"], bevel=1.5)
+    # Pływająca płyta GK nad kabiną (odsunięta o 95 mm od ścian W, S i przedścianki E!)
+    box("Sufit_GK_prysznic", (D.XW_G + sz, D.YS_G + sz, z_gk, D.ZAB_E["x_lico"] - sz, sn["y_start"] + 5, z_top), M_["sufit"], bevel=1.5)
+    # Pasek sufitu nad przedścianką E w strefie kabiny (domknięty z boku)
+    box("Sufit_GK_nad_E", (D.ZAB_E["x_lico"], D.YS_G - 10, z_gk, D.XE + 10, sn["y_start"] + 5, z_top), M_["sufit"], bevel=1.0)
+
+    # Taśmy LED w szczelinach sufitowych GK:
+    # a) Nad szafką lustrzaną (Ł2g, 3000K — ukryta w rancie płyty GK przy y = -7790)
+    box("LED_L2g_profil", (D.XW_G + 20, D.YN_G - 152, z_gk + 12, D.XE_G - 20, D.YN_G - 135, z_gk + 24), M_["led_szafka"], bevel=0)
+    # b) Obwodowy klimatyczny LED 2700K w pływającym suficie prysznica (W + S + E!)
+    box("LED_Sufit_S", (D.XW_G + sz + 6, D.YS_G + sz - 14, z_gk + 12, D.ZAB_E["x_lico"] - sz - 6, D.YS_G + sz + 2, z_gk + 24), M_["led_sufit"], bevel=0)
+    box("LED_Sufit_W", (D.XW_G + sz - 14, D.YS_G + sz + 6, z_gk + 12, D.XW_G + sz + 2, sn["y_start"] - 10, z_gk + 24), M_["led_sufit"], bevel=0)
+    box("LED_Sufit_E", (D.ZAB_E["x_lico"] - sz - 2, D.YS_G + sz + 6, z_gk + 12, D.ZAB_E["x_lico"] - sz + 14, sn["y_start"] - 10, z_gk + 24), M_["led_sufit"], bevel=0)
+
+    # Ściana północna (SW12) — dół gres, góra od +850 do +2800 płytka ryflowana 3D!
     box("Sciana_N_dol", (D.XW, D.YN_G, 0, D.XE, D.YN + 240, 855), M_["gres_ns"], bevel=0)
-    box("Sciana_N_tlo", (D.XW, D.YN_G + 4, 850, D.XE, D.YN + 240, D.H), M_["ryfel"], bevel=0)
-    # Prawdziwe 3D żłobki (ryfle pionowe co 26 mm na ścianie północnej nad blatem)
-    rib_w = 18
-    step = 26
-    x = D.XW_G + 10
-    idx = 0
+    box("Sciana_N_tlo", (D.XW, D.YN_G + 4, 850, D.XE, D.YN + 240, D.H_STROP), M_["ryfel"], bevel=0)
     me = bpy.data.meshes.new("Ryfle_N_3D")
     bm = bmesh.new()
+    x = D.XW_G + 10
     while x < D.XE_G - 10:
-        # Półokrągły/ścięty żłobek wystający 5 mm przed tło
         bmesh.ops.create_cube(
             bm, size=1.0,
-            matrix=Matrix.Translation(((x) * MM, (D.YN_G + 2) * MM, 1825 * MM))
-            @ Matrix.Diagonal((rib_w * MM, 6 * MM, 1950 * MM, 1.0)),
+            matrix=Matrix.Translation((x * MM, (D.YN_G + 2) * MM, 1825 * MM))
+            @ Matrix.Diagonal((18 * MM, 6 * MM, 1950 * MM, 1.0)),
         )
-        x += step
-        idx += 1
+        x += 26
     bmesh.ops.bevel(bm, geom=list(bm.edges), offset=2.5 * MM, segments=2, affect="EDGES")
     bm.to_mesh(me)
     bm.free()
@@ -434,246 +501,301 @@ def powloka(M_):
     o_ryf.data.materials.append(M_["ryfel"])
     _wygladz(o_ryf)
 
-    # Ściana południowa (SW14) Z WYCIĘTĄ WNĘKĄ KOSMETYCZNĄ 120×32×11 cm!
+    # Ściana południowa (SW14) z WNĘKĄ OD ŚCIANY DO ŚCIANY (pełne 1790 mm: x = 15625..17415!)
     wn = D.KABINA["wneka"]
     box("Sciana_S_dol", (D.XW, D.YS - 120, 0, D.XE, D.YS_G, wn["z0"]), M_["gres_ns"], bevel=1.0)
-    box("Sciana_S_gora", (D.XW, D.YS - 120, wn["z1"], D.XE, D.YS_G, D.H), M_["gres_ns"], bevel=1.0)
-    box("Sciana_S_lewa", (D.XW, D.YS - 120, wn["z0"], wn["x0"], D.YS_G, wn["z1"]), M_["gres_ns"], bevel=1.0)
-    box("Sciana_S_prawa", (wn["x1"], D.YS - 120, wn["z0"], D.XE, D.YS_G, wn["z1"]), M_["gres_ns"], bevel=1.0)
-    # Plecy i okładzina wnęki (ciemniejszy ciepły kamień dla głębi!)
-    box("Wneka_plecy", (wn["x0"] - 10, wn["y0"] - 20, wn["z0"] - 10, wn["x1"] + 10, wn["y0"], wn["z1"] + 10), M_["gres_wn"], bevel=0)
-    box("Wneka_polka", (wn["x0"], wn["y0"], wn["z0"] - 12, wn["x1"], D.YS_G + 2, wn["z0"]), M_["gres_wn"], bevel=1.0)
-    box("Wneka_sufit", (wn["x0"], wn["y0"], wn["z1"], wn["x1"], D.YS_G + 2, wn["z1"] + 12), M_["gres_wn"], bevel=1.0)
-    # Listwa LED IP67 w górnej krawędzi wnęki
-    box("Wneka_LED_profil", (wn["x0"] + 15, D.YS_G - 28, wn["z1"] - 10, wn["x1"] - 15, D.YS_G - 14, wn["z1"]), M_["led_wneka"], bevel=0)
+    box("Sciana_S_gora", (D.XW, D.YS - 120, wn["z1"], D.XE, D.YS_G, D.H_STROP), M_["gres_ns"], bevel=1.0)
+    # Plecy, półka i sufit wnęki biegnącej od ściany W aż do przedścianki E!
+    box("Wneka_plecy", (wn["x0"] - 15, wn["y0"] - 20, wn["z0"] - 10, wn["x1"] + 15, wn["y0"], wn["z1"] + 10), M_["gres_wn"], bevel=0)
+    box("Wneka_polka", (wn["x0"] - 5, wn["y0"], wn["z0"] - 12, wn["x1"] + 5, D.YS_G + 2, wn["z0"]), M_["gres_wn"], bevel=1.0)
+    box("Wneka_sufit", (wn["x0"] - 5, wn["y0"], wn["z1"], wn["x1"] + 5, D.YS_G + 2, wn["z1"] + 12), M_["gres_wn"], bevel=1.0)
+    # Ciągły profil LED IP67 (177 cm od ściany do ściany!)
+    box("Wneka_LED_profil", (wn["x0"] + 8, D.YS_G - 26, wn["z1"] - 10, wn["x1"] - 8, D.YS_G - 12, wn["z1"]), M_["led_wneka"], bevel=0)
 
     # Ściana zachodnia (SW13/SW15) z otworem drzwi D-1.05 (-9249..-8329, h 2080)
     dr = D.DRZWI
-    box("Sciana_W_N", (D.XW - 135, dr["y1"], 0, D.XW_G, D.YN, D.H), M_["gres_ew"], bevel=1.0)
-    box("Sciana_W_S", (D.XW - 135, D.YS, 0, D.XW_G, dr["y0"], D.H), M_["gres_ew"], bevel=1.0)
-    box("Sciana_W_nad", (D.XW - 135, dr["y0"], dr["z1"], D.XW_G, dr["y1"], D.H), M_["gres_ew"], bevel=1.0)
-    # Drzwi D-1.05 zamknięte (ościeżnica kaszmir — słupki docięte pod nadprożem = ZERO nakładania narożników!)
+    box("Sciana_W_N", (D.XW - 135, dr["y1"], 0, D.XW_G, D.YN, D.H_STROP), M_["gres_ew"], bevel=1.0)
+    box("Sciana_W_S", (D.XW - 135, D.YS - 120, 0, D.XW_G, dr["y0"], D.H_STROP), M_["gres_ew"], bevel=1.0)
+    box("Sciana_W_nad", (D.XW - 135, dr["y0"], dr["z1"], D.XW_G, dr["y1"], D.H_STROP), M_["gres_ew"], bevel=1.0)
+    # Drzwi D-1.05 (ościeżnica bez nakładania narożników + klamka ze stali szczotkowanej!)
     box("Drzwi_osc_N", (D.XW - 135, dr["y1"] - 42, 0, D.XW_G + 14, dr["y1"] + 58, dr["z1"] - 42), M_["drzwi"], bevel=2.0)
     box("Drzwi_osc_S", (D.XW - 135, dr["y0"] - 58, 0, D.XW_G + 14, dr["y0"] + 42, dr["z1"] - 42), M_["drzwi"], bevel=2.0)
     box("Drzwi_osc_G", (D.XW - 135, dr["y0"] - 58, dr["z1"] - 42, D.XW_G + 14, dr["y1"] + 58, dr["z1"] + 58), M_["drzwi"], bevel=2.0)
     box("Drzwi_skrzydlo", (D.XW - 70, dr["y0"] + 44, 8, D.XW - 25, dr["y1"] - 44, dr["z1"] - 42), M_["drzwi"], bevel=2.0)
-    # Klamka + zamek WC
     walec("Drzwi_roz", (dr["y0"] + 100, 1020), 26, D.XW - 26, D.XW - 16, M_["armatura"], os_="x")
     walec("Drzwi_trz", (dr["y0"] + 100, 1020), 9, D.XW - 16, D.XW + 34, M_["armatura"], os_="x")
     box("Drzwi_klamka", (D.XW + 22, dr["y0"] + 90, 1012, D.XW + 38, dr["y0"] + 215, 1028), M_["armatura"], bevel=3.0)
     walec("Drzwi_wc_roz", (dr["y0"] + 100, 940), 22, D.XW - 26, D.XW - 16, M_["armatura"], os_="x")
     box("Drzwi_wc_pokr", (D.XW - 16, dr["y0"] + 94, 922, D.XW + 6, dr["y0"] + 106, 958), M_["armatura"], bevel=2.0)
 
-    # Ściana wschodnia (SZ, zewn.) z oknem O3-1.05 (-9169..-8329, z=0..2300)
+    # Ściana wschodnia (SZ) z oknem O3-1.05 (-9169..-8329, z=0..2300, mleczne do +1600)
     ok = D.OKNO
-    box("Sciana_E_N", (D.XE_G, ok["y1"], 0, D.XE + 260, D.YN, D.H), M_["gres_ew"], bevel=1.0)
-    box("Sciana_E_S", (D.XE_G, D.YS, 0, D.XE + 260, ok["y0"], D.H), M_["gres_ew"], bevel=1.0)
-    box("Sciana_E_nad", (D.XE_G, ok["y0"], ok["z1"], D.XE + 260, ok["y1"], D.H), M_["gres_ew"], bevel=1.0)
-    # Pełne glify okienne (okładzina ościeża od lica płytek do ramy Woodec — ZERO czarnych szczelin!)
+    box("Sciana_E_N", (D.XE_G, ok["y1"], 0, D.XE + 260, D.YN, D.H_STROP), M_["gres_ew"], bevel=1.0)
+    box("Sciana_E_S", (D.XE_G, D.YS - 120, 0, D.XE + 260, ok["y0"], D.H_STROP), M_["gres_ew"], bevel=1.0)
+    box("Sciana_E_nad", (D.XE_G, ok["y0"], ok["z1"], D.XE + 260, ok["y1"], D.H_STROP), M_["gres_ew"], bevel=1.0)
     ox0, ox1 = D.XE + 65, D.XE + 145
     box("Okno_glif_S", (D.XE_G, ok["y0"] - 12, 0, ox1, ok["y0"] + 6, ok["z1"]), M_["gres_ns"], bevel=0.5)
     box("Okno_glif_N", (D.XE_G, ok["y1"] - 6, 0, ox1, ok["y1"] + 12, ok["z1"]), M_["gres_ns"], bevel=0.5)
     box("Okno_glif_G", (D.XE_G, ok["y0"] - 12, ok["z1"] - 6, ox1, ok["y1"] + 12, ok["z1"] + 12), M_["gres_pod"], bevel=0.5)
     box("Okno_prog_D", (D.XE_G, ok["y0"] - 12, -12, ox1, ok["y1"] + 12, 8), M_["gres_pod"], bevel=0.5)
-    # Okno O3-1.05 — rama Woodec Turner Oak (słupki docięte między progiem a nadprożem = ZERO nakładania narożników!)
     r_gr = 68
     box("Okno_rama_L", (ox0, ok["y0"] - 4, r_gr, ox1, ok["y0"] + r_gr, ok["z1"] - r_gr), M_["woodec"], bevel=2.0)
     box("Okno_rama_P", (ox0, ok["y1"] - r_gr, r_gr, ox1, ok["y1"] + 4, ok["z1"] - r_gr), M_["woodec"], bevel=2.0)
     box("Okno_rama_D", (ox0, ok["y0"] - 4, -4, ox1, ok["y1"] + 4, r_gr), M_["woodec"], bevel=2.0)
     box("Okno_rama_G", (ox0, ok["y0"] - 4, ok["z1"] - r_gr, ox1, ok["y1"] + 4, ok["z1"] + 4), M_["woodec"], bevel=2.0)
-    # Szpros / granica szkła mlecznego na +1600 (delikatny profil 12 mm lub czysty szlif)
     box("Okno_szyba_mleczna", (ox0 + 32, ok["y0"] + r_gr, r_gr, ox0 + 46, ok["y1"] - r_gr, ok["z_mleczne"]), M_["mleczne"], bevel=0)
     box("Okno_szyba_gora", (ox0 + 34, ok["y0"] + r_gr, ok["z_mleczne"], ox0 + 44, ok["y1"] - r_gr, ok["z1"] - r_gr), M_["szklo_o"], bevel=0)
-    # Klamka okna
     box("Okno_klamka_b", (ox0 - 10, ok["y1"] - 42, 1080, ox0 + 2, ok["y1"] - 16, 1145), M_["armatura"], bevel=2.0)
     box("Okno_klamka_r", (ox0 - 38, ok["y1"] - 36, 1005, ox0 - 18, ok["y1"] - 22, 1122), M_["armatura"], bevel=2.0)
 
-    # Przedścianka instalacyjna E (x = 17415..17625, y = -10974..-9169)
+    # Przedścianka instalacyjna E (17415..17625, -10974..-9169) — dociągnięta pod sufit GK H2!
     ze = D.ZAB_E
-    # Część prysznicowa (pełna wysokość 0..2800)
-    box("ZabE_prysznic", (ze["x_lico"], D.YS_G, 0, D.XE, ze["y_split"], D.H), M_["gres_ew"], bevel=1.5)
-    # Część WC (Geberit 0..1200 + półka kamienna + zlicowana szafka dębowa 1220..2650 + blenda do sufitu)
+    box("ZabE_prysznic", (ze["x_lico"], D.YS - 120, 0, D.XE, ze["y_split"], D.H_STROP), M_["gres_ew"], bevel=1.5)
     box("ZabE_WC_dol", (ze["x_lico"], ze["y_split"], 0, D.XE, ze["y1"], ze["z_wc_polka"]), M_["gres_ew"], bevel=1.5)
     box("ZabE_WC_polka", (ze["x_lico"] - 3, ze["y_split"], ze["z_wc_polka"] - 14, D.XE, ze["y1"], ze["z_wc_polka"] + 6), M_["gres_pod"], bevel=1.5)
-    # Szafka nadstelażowa dąb F2 (2 fronty push-to-open, szczelina cieniowa 3 mm)
+    # Zlicowana szafka dębowa nadstelażowa do samego sufitu podwieszanego (z = 1220..2645)
     ym = (ze["y_split"] + ze["y1"]) / 2.0
     box("ZabE_szafka_korp", (ze["x_lico"] + 20, ze["y_split"] + 6, ze["z_szafka0"], D.XE - 2, ze["y1"] - 6, ze["z_szafka1"]), M_["dab"], bevel=1.0)
     box("ZabE_front_S", (ze["x_lico"], ze["y_split"] + 4, ze["z_szafka0"], ze["x_lico"] + 19, ym - 2, ze["z_szafka1"]), M_["dab"], bevel=1.5)
     box("ZabE_front_N", (ze["x_lico"], ym + 2, ze["z_szafka0"], ze["x_lico"] + 19, ze["y1"] - 4, ze["z_szafka1"]), M_["dab"], bevel=1.5)
-    # Nadstawka nad szafką do sufitu
-    box("ZabE_gora", (ze["x_lico"] + 12, ze["y_split"], ze["z_szafka1"] + 4, D.XE, ze["y1"], D.H), M_["gres_ew"], bevel=1.0)
 
 
-# ====================================================================== 4. Kabina 181×110, armatura, WC, Corian 196, dodatki
-def kabina_i_armatura(M_, pora):
+# ====================================================================== 4. Kabina Radaway Essenza Pro DWJ + armatura stal szczotkowana
+def kabina_radaway_i_armatura(M_):
     kb = D.KABINA
-    # Profil aluminiowy wtynkowy LED w suficie (10 mm, BEZ sufitu podwieszanego!)
-    ls = kb["led_sufit"]
-    box("Sufit_LED_profil", (ls["x0"] - 4, ls["y0"] - 4, ls["z0"] - 2, ls["x1"] + 4, ls["y1"] + 4, ls["z1"]), M_["armatura"], bevel=0)
-    box("Sufit_LED_dyfuzor", (ls["x0"], ls["y0"], ls["z0"] - 3, ls["x1"], ls["y1"], ls["z1"] - 1), M_["led_sufit"], bevel=0)
-
-    # Odpływ liniowy Viega Advantix Vario 800 mm (szczelina w posadzce)
-    od = kb["odplyw"]
-    box("Odplyw_ramka", (od["x0"], od["y0"], 0, od["x1"], od["y1"], 4), M_["armatura"], bevel=0.5)
-    box("Odplyw_ruszt", (od["x0"] + 6, od["y0"] + 6, 1, od["x1"] - 6, od["y1"] - 6, 5), M_["chrom"], bevel=0.5)
-
-    # Szkło kabiny przesuwnej 181×110 (y = -9884, h = 2050)
     ys = kb["y_szklo"]
-    # Stała tafla wschodnia (chroni strefę WC)
-    box("Kabina_stala", (kb["x_stala0"], ys - 4, 2, kb["x_stala1"] - 8, ys + 4, kb["z1"] - 24), M_["szklo"], bevel=0.5)
-    # Drzwi przesuwne zachodnie (lekko przesunięte o 18 mm na prowadnicy)
-    box("Kabina_drzwi", (kb["x_drzwi0"] + 8, ys + 12, 8, kb["x_drzwi1"], ys + 20, kb["z1"] - 32), M_["szklo"], bevel=0.5)
-    # Profile obwodowe + górna szyna przesuwna + rolki + pionowy pochwyt (szczotkowany czarny chrom)
-    box("Kabina_szyna_G", (kb["x0"], ys - 12, kb["z1"] - 26, kb["x1"], ys + 26, kb["z1"]), M_["armatura"], bevel=1.5)
-    box("Kabina_profil_W", (kb["x0"], ys - 10, 0, kb["x0"] + 16, ys + 24, kb["z1"]), M_["armatura"], bevel=1.0)
-    box("Kabina_profil_E", (kb["x1"] - 16, ys - 12, 0, kb["x1"], ys + 12, kb["z1"]), M_["armatura"], bevel=1.0)
-    box("Kabina_listwa_D", (kb["x0"], ys - 6, 0, kb["x1"], ys + 20, 12), M_["armatura"], bevel=1.0)
-    # Rolki górne drzwi przesuwnych
-    for rx in (kb["x_drzwi0"] + 110, kb["x_drzwi1"] - 110):
-        walec(f"Kabina_rolka_{rx}", (rx, kb["z1"] - 14), 16, ys + 6, ys + 28, M_["armatura"], os_="y", seg=24)
-    # Pionowy pochwyt drzwi po lewej stronie drzwi
-    hx = kb["x_drzwi0"] + 95
-    walec("Kabina_pochwyt_zew", (hx, ys + 52), 8, 860, 1240, M_["armatura"], os_="z", seg=20)
-    walec("Kabina_pochwyt_wew", (hx, ys - 18), 8, 860, 1240, M_["armatura"], os_="z", seg=20)
-    for hz in (900, 1200):
-        walec(f"Kabina_pochwyt_lac_{hz}", (hx, hz), 6, ys - 18, ys + 52, M_["armatura"], os_="y", seg=16)
 
-    # Hansgrohe Raindance S 300 + termostat ShowerSelect + słuchawka na drążku (na przedściance E)
+    # Odpływ liniowy Viega Advantix Vario 800 (stal szczotkowana)
+    od = kb["odplyw"]
+    box("Odplyw_ramka", (od["x0"], od["y0"], 0, od["x1"], od["y1"], 3), M_["stal_c"], bevel=0.5)
+    box("Odplyw_ruszt", (od["x0"] + 5, od["y0"] + 5, 1, od["x1"] - 5, od["y1"] - 5, 4), M_["armatura"], bevel=0.5)
+
+    # KABINA RADAWAY ESSENZA PRO DWJ (179×200 cm, BEZ górnej szyny przesuwnej — czyste szkło + zawiasy + wspornik!)
+    # 1) Stała tafla wschodnia (990 mm, x=16425..17415, z=0..2000)
+    box("Radaway_stala", (kb["x_stala0"] + 4, ys - 4, 4, kb["x_stala1"] - 10, ys + 4, kb["z1"]), M_["szklo"], bevel=0.5)
+    # Minimalistyczny profil przyścienny U po str. E + dolna listwa uszczelniająca
+    box("Radaway_profil_E", (kb["x1"] - 14, ys - 9, 0, kb["x1"] + 1, ys + 9, kb["z1"]), M_["armatura"], bevel=1.0)
+    box("Radaway_listwa_D", (kb["x0"], ys - 6, 0, kb["x1"], ys + 6, 9), M_["armatura"], bevel=1.0)
+    # 2) Drzwi uchylne zachodnie (800 mm, x=15633..16421, z=10..2000)
+    box("Radaway_drzwi", (kb["x_drzwi0"] + 8, ys - 4, 10, kb["x_drzwi1"] - 4, ys + 4, kb["z1"]), M_["szklo"], bevel=0.5)
+    # Przezroczysta magnetyczna listwa domykowa na ścianie W (dyskretny profil)
+    box("Radaway_profil_W", (kb["x0"] - 1, ys - 8, 0, kb["x0"] + 10, ys + 8, kb["z1"]), M_["armatura"], bevel=1.0)
+    # 3) 2 precyzyjne zawiasy szkło-szkło Radaway Essenza Pro (stal szczotkowana, płaskie od wewnątrz!)
+    xz = kb["x_zawias"]
+    for hz in (310, 1690):
+        box(f"Radaway_zawias_plyt_{hz}", (xz - 48, ys - 7, hz - 32, xz + 48, ys + 10, hz + 32), M_["armatura"], bevel=2.5)
+        walec(f"Radaway_zawias_os_{hz}", (xz, ys + 12), 11, hz - 34, hz + 34, M_["armatura"], os_="z", seg=24)
+    # 4) Wspornik skośny Radaway ze stali szczotkowanej (od górnego rogu ścianki stałej do ściany E!)
+    # Kątowy łącznik na szkle (x=16465, y=ys, z=1975) + rurka Ø14 do ściany E (x=17415, y=-10460, z=1975)
+    box("Radaway_wsp_uchw", (xz + 18, ys - 12, kb["z1"] - 42, xz + 66, ys + 12, kb["z1"] + 2), M_["armatura"], bevel=2.0)
+    rura_krzywa("Radaway_wspornik", [(xz + 42, ys - 8, kb["z1"] - 20), (D.ZAB_E["x_lico"] + 2, -10460, kb["z1"] - 20)], 7.5, M_["armatura"])
+    walec("Radaway_wsp_roz", (-10460, kb["z1"] - 20), 20, D.ZAB_E["x_lico"] - 12, D.ZAB_E["x_lico"] + 2, M_["armatura"], os_="x", seg=24)
+    # 5) Elegancki relingowy pochwyt drzwi uchylnych (stal szczotkowana) przy krawędzi W (x = 15715)
+    hx = kb["x_drzwi0"] + 90
+    walec("Radaway_pochwyt_zew", (hx, ys + 46), 8, 900, 1240, M_["armatura"], os_="z", seg=24)
+    walec("Radaway_pochwyt_wew", (hx, ys - 42), 8, 900, 1240, M_["armatura"], os_="z", seg=24)
+    for hz in (935, 1205):
+        walec(f"Radaway_pochwyt_dyst_{hz}", (hx, hz), 6, ys - 42, ys + 46, M_["armatura"], os_="y", seg=18)
+
+    # ARMATURA HANSGROHE ZE STALI SZCZOTKOWANEJ (Raindance S 300 + ShowerSelect + słuchawka z wężem!)
     des = kb["deszczownica"]
     xe = D.ZAB_E["x_lico"]
-    # Ramię ścienne z przedścianki E do głowicy Ø300
-    walec("Raindance_roz", (des["y"], des["z"] + 45), 32, xe - 10, xe + 2, M_["armatura"], os_="x", seg=28)
-    walec("Raindance_ramie", (des["y"], des["z"] + 45), 11, des["x"], xe, M_["armatura"], os_="x", seg=24)
-    walec("Raindance_kolanko", (des["x"], des["y"]), 11, des["z"], des["z"] + 50, M_["armatura"], os_="z", seg=24)
-    walec("Raindance_talerz", (des["x"], des["y"]), des["r"], des["z"] - 14, des["z"], M_["armatura"], os_="z", seg=48)
-    walec("Raindance_dysze", (des["x"], des["y"]), des["r"] - 10, des["z"] - 16, des["z"] - 13, M_["chrom"], os_="z", seg=48)
-    # Termostat podtynkowy Hansgrohe ShowerSelect S
+    walec("Raindance_roz", (des["y"], des["z"] + 45), 32, xe - 10, xe + 2, M_["armatura"], os_="x", seg=32)
+    walec("Raindance_ramie", (des["y"], des["z"] + 45), 11, des["x"], xe, M_["armatura"], os_="x", seg=28)
+    walec("Raindance_kolanko", (des["x"], des["y"]), 11, des["z"], des["z"] + 50, M_["armatura"], os_="z", seg=28)
+    walec("Raindance_talerz", (des["x"], des["y"]), des["r"], des["z"] - 14, des["z"], M_["armatura"], os_="z", seg=56)
+    walec("Raindance_dysze", (des["x"], des["y"]), des["r"] - 10, des["z"] - 16, des["z"] - 13, M_["stal_c"], os_="z", seg=56)
+
     bat = kb["bateria"]
-    box("Termostat_roz", (xe - 14, bat["y"] - 78, bat["z"] - 78, xe + 2, bat["y"] + 78, bat["z"] + 78), M_["armatura"], bevel=4.0)
-    walec("Termostat_pokr", (bat["y"], bat["z"] - 26), 24, xe - 48, xe - 12, M_["armatura"], os_="x", seg=28)
+    box("Termostat_roz", (xe - 13, bat["y"] - 78, bat["z"] - 78, xe + 2, bat["y"] + 78, bat["z"] + 78), M_["armatura"], bevel=4.0)
+    walec("Termostat_pokr", (bat["y"], bat["z"] - 26), 24, xe - 48, xe - 12, M_["armatura"], os_="x", seg=32)
     for dy in (-32, 32):
         walec(f"Termostat_przyc_{dy}", (bat["y"] + dy, bat["z"] + 34), 17, xe - 26, xe - 12, M_["armatura"], os_="x", seg=24)
-    # Drążek + słuchawka prysznicowa
-    sl = kb["sluchawka"]
-    walec("Drazek_pion", (xe - 52, sl["y"]), 10, sl["z0"], sl["z1"], M_["armatura"], os_="z", seg=20)
-    for sz in (sl["z0"] + 30, sl["z1"] - 30):
-        walec(f"Drazek_uchw_{sz}", (sl["y"], sz), 14, xe - 56, xe + 2, M_["armatura"], os_="x", seg=20)
-    walec("Sluchawka_trzon", (xe - 72, sl["y"]), 11, 1340, 1480, M_["armatura"], os_="z", seg=20)
-    walec("Sluchawka_glow", (xe - 78, sl["y"]), 48, 1480, 1502, M_["armatura"], os_="z", seg=28)
 
-    # Kosmetyki w podświetlanej wnęce SW14 (5 minimalistycznych butelek z pompką!)
+    sl = kb["sluchawka"]
+    walec("Drazek_pion", (xe - 52, sl["y"]), 10, sl["z0"], sl["z1"], M_["armatura"], os_="z", seg=24)
+    for sz in (sl["z0"] + 30, sl["z1"] - 30):
+        walec(f"Drazek_uchw_{sz}", (sl["y"], sz), 14, xe - 56, xe + 2, M_["armatura"], os_="x", seg=24)
+    walec("Sluchawka_trzon", (xe - 72, sl["y"]), 11, 1340, 1480, M_["armatura"], os_="z", seg=24)
+    walec("Sluchawka_glow", (xe - 78, sl["y"]), 48, 1480, 1502, M_["armatura"], os_="z", seg=32)
+    # Realistyczny zwisający wąż prysznicowy (stal szczotkowana!) od przyłącza ściennego do słuchawki
+    walec("Waz_przylacze", (sl["y"], 910), 18, xe - 26, xe + 2, M_["armatura"], os_="x", seg=20)
+    rura_krzywa("Waz_prysznicowy", [
+        (xe - 24, sl["y"], 910), (xe - 62, sl["y"] + 15, 760),
+        (xe - 78, sl["y"] + 10, 690), (xe - 72, sl["y"], 960), (xe - 72, sl["y"], 1345),
+    ], 6.5, M_["armatura"])
+
+    # Kosmetyki w długiej wnęce od ściany do ściany (179 cm — symetryczne minimalistyczne grupy!)
     wn = kb["wneka"]
     butelki = [
-        (16080, 36, 205, M_["bursztyn"]),
-        (16200, 34, 185, M_["bursztyn"]),
-        (16330, 32, 165, M_["kamien_d"]),
-        (16790, 36, 210, M_["bursztyn"]),
-        (16930, 30, 150, M_["osprzet"]),
+        (15890, 36, 205, M_["bursztyn"]),
+        (16015, 33, 180, M_["bursztyn"]),
+        (16145, 31, 155, M_["kamien_d"]),
+        (16920, 36, 210, M_["bursztyn"]),
+        (17060, 32, 165, M_["osprzet"]),
     ]
     for i, (bx, br, bh, bm_) in enumerate(butelki):
-        by = (wn["y0"] + D.YS_G) / 2.0 - 5
+        by = (wn["y0"] + D.YS_G) / 2.0 - 4
         walec(f"Butelka_{i}", (bx, by), br, wn["z0"] + 2, wn["z0"] + bh - 25, bm_, os_="z", seg=28)
         walec(f"Butelka_szyjka_{i}", (bx, by), 10, wn["z0"] + bh - 26, wn["z0"] + bh, M_["armatura"], os_="z", seg=16)
         box(f"Butelka_pompka_{i}", (bx - 5, by - 5, wn["z0"] + bh - 6, bx + 5, by + 26, wn["z0"] + bh + 2), M_["armatura"], bevel=1.5)
 
 
+# ====================================================================== 5. Strefa WC Geberit Acanto (100% GŁADKA!) + elegancki papier
 def strefa_wc(M_):
     wc = D.WC
     xe = wc["x_sciana"]
     yc = wc["y_os"]
-    # Miska WC Villeroy & Boch Subway 2.0 (jednolita D-kształtna bryła bmesh — ZERO nakładających się ścianek!)
-    def _d_bryla(nm, x_back, x_cyl, yc_, r, z0, z1, bev=6.0):
+
+    # GŁADKA MISKA GEBERIT ACANTO RIMLESS — gładka rzeźbiona bryła warstwowa (ZERO krawędziowego bevela = ZERO ryflowania!)
+    def _gladka_misa(nm, z_levels, x_back, mat, sub=2):
+        """Tworzy idealnie gładką ceramikę WC z kolejnych przekrojów D-kształtnych (x_back, x_front, ry, z)."""
         me = bpy.data.meshes.new(nm)
         bm = bmesh.new()
-        pts2d = [(x_back, yc_ - r), (x_cyl, yc_ - r)]
-        for i in range(1, 24):
-            a = -math.pi / 2.0 - math.pi * i / 24.0
-            pts2d.append((x_cyl + r * math.cos(a), yc_ + r * math.sin(a)))
-        pts2d.append((x_cyl, yc_ + r))
-        pts2d.append((x_back, yc_ + r))
-        v_bot = [bm.verts.new((px * MM, py * MM, z0 * MM)) for px, py in pts2d]
-        v_top = [bm.verts.new((px * MM, py * MM, z1 * MM)) for px, py in pts2d]
-        bm.faces.new(list(reversed(v_bot)))
-        bm.faces.new(v_top)
-        n = len(pts2d)
-        for i in range(n):
-            j = (i + 1) % n
-            bm.faces.new([v_bot[i], v_bot[j], v_top[j], v_top[i]])
-        bmesh.ops.bevel(bm, geom=list(bm.edges), offset=bev * MM, segments=3, affect="EDGES")
+        n_arc = 36
+        rings = []
+        for z_mm, x_f, ry in z_levels:
+            x_cyl = x_f + ry
+            pts2d = [(x_back, yc - ry), (x_cyl, yc - ry)]
+            for i in range(1, n_arc):
+                a = -math.pi / 2.0 - math.pi * i / n_arc
+                pts2d.append((x_cyl + ry * math.cos(a), yc + ry * math.sin(a)))
+            pts2d.append((x_cyl, yc + ry))
+            pts2d.append((x_back, yc + ry))
+            rings.append([bm.verts.new((px * MM, py * MM, z_mm * MM)) for px, py in pts2d])
+        n = len(rings[0])
+        for ir in range(len(rings) - 1):
+            for i in range(n):
+                j = (i + 1) % n
+                bm.faces.new([rings[ir][i], rings[ir][j], rings[ir + 1][j], rings[ir + 1][i]])
+        bm.faces.new(list(reversed(rings[0])))
+        bm.faces.new(rings[-1])
         bm.to_mesh(me)
         bm.free()
         o = bpy.data.objects.new(nm, me)
         bpy.context.collection.objects.link(o)
-        o.data.materials.append(M_["ceramika"])
+        o.data.materials.append(mat)
+        sd = o.modifiers.new("Smooth", "SUBSURF")
+        sd.levels = sd.render_levels = sub
         _wygladz(o)
         return o
 
-    _d_bryla("WC_misa", xe + 2, xe - 375, yc, 180, 145, wc["z_siedzisko"] - 18, bev=26.0)
-    _d_bryla("WC_deska", xe - 38, xe - 375, yc, 178, wc["z_siedzisko"] - 17, wc["z_siedzisko"] - 2, bev=4.5)
-    _d_bryla("WC_pokrywa", xe - 42, xe - 375, yc, 176, wc["z_siedzisko"] - 1, wc["z_siedzisko"] + 15, bev=4.5)
-    # Przycisk Geberit Sigma 30
-    box("Geberit_plytka", (xe - 12, yc - 123, wc["przycisk_z"] - 82, xe + 2, yc + 123, wc["przycisk_z"] + 82), M_["armatura"], bevel=3.0)
-    box("Geberit_przyc1", (xe - 16, yc - 92, wc["przycisk_z"] - 42, xe - 10, yc - 8, wc["przycisk_z"] + 42), M_["chrom"], bevel=2.0)
-    box("Geberit_przyc2", (xe - 16, yc + 10, wc["przycisk_z"] - 42, xe - 10, yc + 76, wc["przycisk_z"] + 42), M_["chrom"], bevel=2.0)
-    # Bidetta Hansgrohe S (strona S od miski)
+    # Miska: elegancko zwęża się u dołu jak prawdziwy Geberit Acanto / ONE
+    _gladka_misa("WC_Geberit_misa", [
+        (135, xe - 370, 125),
+        (165, xe - 455, 152),
+        (235, xe - 515, 173),
+        (345, xe - 530, 180),
+        (395, xe - 530, 180),
+        (402, xe - 524, 175),
+    ], xe + 4, M_["ceramika"], sub=2)
+    # Cienka, idealnie gładka deska slim + pokrywa Geberit
+    _gladka_misa("WC_Geberit_deska", [
+        (403, xe - 524, 175),
+        (409, xe - 528, 178),
+        (416, xe - 524, 175),
+    ], xe - 36, M_["ceramika"], sub=2)
+    _gladka_misa("WC_Geberit_pokrywa", [
+        (418, xe - 522, 174),
+        (425, xe - 526, 176),
+        (432, xe - 520, 172),
+    ], xe - 40, M_["ceramika"], sub=2)
+
+    # Przycisk Geberit Sigma 30 — STAL SZCZOTKOWANA!
+    box("Geberit_plytka", (xe - 11, yc - 123, wc["przycisk_z"] - 82, xe + 2, yc + 123, wc["przycisk_z"] + 82), M_["armatura"], bevel=2.5)
+    box("Geberit_przyc1", (xe - 15, yc - 92, wc["przycisk_z"] - 42, xe - 9, yc - 8, wc["przycisk_z"] + 42), M_["stal_c"], bevel=2.0)
+    box("Geberit_przyc2", (xe - 15, yc + 10, wc["przycisk_z"] - 42, xe - 9, yc + 76, wc["przycisk_z"] + 42), M_["stal_c"], bevel=2.0)
+
+    # Bidetta Hansgrohe S — STAL SZCZOTKOWANA (strona S od miski + subtelny wąż!)
     bd = wc["bidetta"]
-    box("Bidetta_roz", (xe - 14, bd["y"] - 34, bd["z"] - 34, xe + 2, bd["y"] + 34, bd["z"] + 34), M_["armatura"], bevel=3.0)
-    walec("Bidetta_raczka", (xe - 44, bd["y"]), 12, bd["z"] - 40, bd["z"] + 75, M_["armatura"], os_="z", seg=20)
-    # Uchwyt na papier (strona N od miski)
+    box("Bidetta_roz", (xe - 13, bd["y"] - 32, bd["z"] - 32, xe + 2, bd["y"] + 32, bd["z"] + 32), M_["armatura"], bevel=3.0)
+    walec("Bidetta_raczka", (xe - 44, bd["y"]), 11, bd["z"] - 35, bd["z"] + 78, M_["armatura"], os_="z", seg=24)
+    rura_krzywa("Bidetta_waz", [
+        (xe - 26, bd["y"], bd["z"] - 22), (xe - 52, bd["y"] - 10, bd["z"] - 140),
+        (xe - 44, bd["y"], bd["z"] - 34),
+    ], 5.0, M_["armatura"])
+
+    # ELEGANCKI MINIMALISTYCZNY UCHWYT PAPIERU TOALETOWEGO (Hansgrohe AddStoris stal szczotkowana!)
     pp = wc["papier"]
-    box("Papier_uchw", (xe - 68, pp["y"] - 68, pp["z"] - 6, xe + 2, pp["y"] + 68, pp["z"] + 6), M_["armatura"], bevel=2.0)
-    walec("Papier_rolka", (xe - 56, pp["z"] - 28), 54, pp["y"] - 50, pp["y"] + 50, M_["recz_k"], os_="y", seg=28)
-    # Drobny akcent na półce nad WC (+120 cm): kamienny wazonik z gałązkami eukaliptusa
-    vx, vy, vz = xe + 90, yc - 190, D.ZAB_E["z_wc_polka"] + 6
-    # Uwaga: półka jest nad zlicowaną częścią albo przed szafką — dajmy delikatny dyfuzor zapachowy na krawędzi półki (jeśli szafka jest cofnięta 12 mm lub na umywalce)
-    # Szafka nadstelażowa jest zlicowana z przedścianką, więc wazonik postawimy na blacie umywalki!
+    pz = pp["z"]
+    py = pp["y"]
+    # Cienka rozeta na płytce + gładkie zagięte ramię L ze stali szczotkowanej
+    box("Papier_rozeta", (xe - 8, py - 24, pz - 24, xe + 2, py + 24, pz + 24), M_["armatura"], bevel=2.0)
+    rura_krzywa("Papier_ramie", [
+        (xe - 4, py, pz),
+        (xe - 76, py, pz),
+        (xe - 78, py - 18, pz),
+        (xe - 78, py - 128, pz),
+        (xe - 78, py - 132, pz + 12),
+    ], 4.5, M_["armatura"])
+    # Realistyczna rolka papieru (Ø106×96 mm) z wydrążoną tuleją tekturową i naturalnym listkiem!
+    me_r = bpy.data.meshes.new("Papier_rolka_mesh")
+    bm_r = bmesh.new()
+    y_r0, y_r1 = py - 120, py - 24
+    r_out, r_in = 52.0, 21.0
+    n_s = 36
+    v_o0, v_o1, v_i0, v_i1 = [], [], [], []
+    for i in range(n_s):
+        a = 2.0 * math.pi * i / n_s
+        ca, sa = math.cos(a), math.sin(a)
+        v_o0.append(bm_r.verts.new(((xe - 78 + r_out * ca) * MM, y_r0 * MM, (pz - 14 + r_out * sa) * MM)))
+        v_o1.append(bm_r.verts.new(((xe - 78 + r_out * ca) * MM, y_r1 * MM, (pz - 14 + r_out * sa) * MM)))
+        v_i0.append(bm_r.verts.new(((xe - 78 + r_in * ca) * MM, y_r0 * MM, (pz - 14 + r_in * sa) * MM)))
+        v_i1.append(bm_r.verts.new(((xe - 78 + r_in * ca) * MM, y_r1 * MM, (pz - 14 + r_in * sa) * MM)))
+    for i in range(n_s):
+        j = (i + 1) % n_s
+        bm_r.faces.new([v_o0[i], v_o0[j], v_o1[j], v_o1[i]])
+        bm_r.faces.new([v_i0[j], v_i0[i], v_i1[i], v_i1[j]])
+        bm_r.faces.new([v_i0[i], v_o0[i], v_o0[j], v_i0[j]])
+        bm_r.faces.new([v_o1[i], v_i1[i], v_i1[j], v_o1[j]])
+    bm_r.to_mesh(me_r)
+    bm_r.free()
+    o_rol = bpy.data.objects.new("Papier_rolka", me_r)
+    bpy.context.collection.objects.link(o_rol)
+    o_rol.data.materials.append(M_["papier"])
+    _wygladz(o_rol)
+    # Delikatny luźny listek papieru z przodu rolki
+    box("Papier_listek", (xe - 131, y_r0 + 1, pz - 110, xe - 129.5, y_r1 - 1, pz - 16), M_["papier"], bevel=0)
 
 
+# ====================================================================== 6. Zabudowa umywalkowa Corian 196 + gładka szafka lustrzana (ZERO LED na lustrze!)
 def zabudowa_umywalkowa(M_):
     u = D.UMYWALKA
-    # Blendy boczne 15 mm (od ściany do ściany = 0 szczelin!)
-    box("Umyw_blenda_W", (D.XW_G, u["y0"] + 15, u["z0"], u["x0"], u["y1"], u["z1"] - u["blat_gr"]), M_["dab"], bevel=0.5)
-    box("Umyw_blenda_E", (u["x1"], u["y0"] + 15, u["z0"], D.XE_G, u["y1"], u["z1"] - u["blat_gr"]), M_["dab"], bevel=0.5)
-    # Korpus główny podwieszany (dąb F2) — góra Z=700 mm PONIŻEJ wyfrezowanych mis Corian (Z=725), ZERO przenikania drewna do mis!
     z_top_korp = u["z1"] - u["blat_gr"]
+    # Blendy boczne 15 mm + korpus poniżej mis Corian (ZERO przenikania drewna do mis!)
+    box("Umyw_blenda_W", (D.XW_G, u["y0"] + 15, u["z0"], u["x0"], u["y1"], z_top_korp), M_["dab"], bevel=0.5)
+    box("Umyw_blenda_E", (u["x1"], u["y0"] + 15, u["z0"], D.XE_G, u["y1"], z_top_korp), M_["dab"], bevel=0.5)
     box("Umyw_korpus", (u["x0"], u["y0"] + 20, u["z0"], u["x1"], u["y1"], z_top_korp - 125), M_["dab"], bevel=1.0)
-    # Boki korpusu dociągnięte do blatu po zewnętrznej (nie wchodzą pod misy)
     box("Umyw_bok_L", (u["x0"], u["y0"] + 20, z_top_korp - 125, u["x0"] + 22, u["y1"], z_top_korp), M_["dab"], bevel=0.5)
     box("Umyw_bok_P", (u["x1"] - 22, u["y0"] + 20, z_top_korp - 125, u["x1"], u["y1"], z_top_korp), M_["dab"], bevel=0.5)
 
-    # 2×2 PEŁNE SZUFLADY (2 kolumny × 980 mm × 2 rzędy — dokładnie wg decyzji inwestora!)
+    # 2×2 PEŁNE SZUFLADY dąb F2 z delikatnymi listwami uchwytowymi ze stali szczotkowanej!
     xm = (u["x0"] + u["x1"]) / 2.0
     zm = (u["z0"] + z_top_korp) / 2.0
-    fronty = [
+    for nm, fx0, fx1, fz0, fz1 in [
         ("Szufl_L_D", u["x0"] + 2,  xm - 2,      u["z0"] + 2, zm - 2),
         ("Szufl_L_G", u["x0"] + 2,  xm - 2,      zm + 2,      z_top_korp - 3),
         ("Szufl_P_D", xm + 2,       u["x1"] - 2, u["z0"] + 2, zm - 2),
         ("Szufl_P_G", xm + 2,       u["x1"] - 2, zm + 2,      z_top_korp - 3),
-    ]
-    for nm, fx0, fx1, fz0, fz1 in fronty:
+    ]:
         box(nm, (fx0, u["y0"], fz0, fx1, u["y0"] + 20, fz1), M_["dab"], bevel=1.8)
-        # Podfrezowany ciemny uchwyt krawędziowy u góry szuflady
-        box(nm + "_uchw", (fx0 + 18, u["y0"] + 2, fz1 - 14, fx1 - 18, u["y0"] + 18, fz1 - 2), M_["armatura"], bevel=0.5)
+        box(nm + "_uchw", (fx0 + 18, u["y0"] + 2, fz1 - 12, fx1 - 18, u["y0"] + 18, fz1 - 2), M_["stal_c"], bevel=0.5)
 
-    # LED nocny Ł3 pod szafką (schowany w spodnim cofnięciu 60 mm od frontu)
+    # LED nocny Ł3 pod szafką dębową
     box("LED_L3_profil", (u["x0"] + 30, u["y0"] + 55, u["z0"] - 8, u["x1"] - 30, u["y0"] + 72, u["z0"]), M_["led_noc"], bevel=0)
 
-    # ZINTEGROWANY BLAT CORIAN 196×52 cm Z 2 PRAWDZIWYMI WYFREZOWANYMI MISAMI!
-    # Budujemy blat z 5 fragmentów wokół 2 prostokątnych zagłębionych mis (520×340×125 mm)
-    # + zaoblone ścianki wewnętrzne i dno mis ze spadkiem + korek klik-klak Corian!
+    # ZATWIERDZONY BLAT CORIAN GLACIER WHITE 196×52 cm z 2 wyfrezowanymi misami + baterie STAL SZCZOTKOWANA!
     mw, md, mh = u["misa_w"], u["misa_d"], u["misa_h"]
-    y_m1 = u["y1"] - 105              # pas tylny 105 mm na baterię stojącą!
-    y_m0 = y_m1 - md                  # pas przedni ~75 mm
+    y_m1 = u["y1"] - 105
+    y_m0 = y_m1 - md
     z_top = u["z1"]
     z_bot = z_top - u["blat_gr"]
     axL, axR = u["osie_x"]
-    # Pasy pełnego blatu (przedni, tylny, lewy, środkowy, prawy)
     box("Corian_pas_tyl", (D.XW_G, y_m1, z_bot, D.XE_G, u["y1"], z_top), M_["corian"], bevel=2.0)
     box("Corian_pas_przod", (D.XW_G, u["y0"], z_bot, D.XE_G, y_m0, z_top), M_["corian"], bevel=2.0)
     box("Corian_deck_L", (D.XW_G, y_m0, z_bot, axL - mw / 2.0, y_m1, z_top), M_["corian"], bevel=1.5)
     box("Corian_deck_S", (axL + mw / 2.0, y_m0, z_bot, axR - mw / 2.0, y_m1, z_top), M_["corian"], bevel=1.5)
     box("Corian_deck_P", (axR + mw / 2.0, y_m0, z_bot, D.XE_G, y_m1, z_top), M_["corian"], bevel=1.5)
-    # Miseczki wgłębione (4 ścianki + dno + korek Corian + przelew)
     for i, ax in enumerate((axL, axR)):
         mx0, mx1 = ax - mw / 2.0, ax + mw / 2.0
         zd = z_top - mh
@@ -682,116 +804,97 @@ def zabudowa_umywalkowa(M_):
         box(f"Misa_{i}_P", (mx1 - 4, y_m0, zd, mx1 + 14, y_m1, z_top - 4), M_["corian"], bevel=3.0)
         box(f"Misa_{i}_T", (mx0, y_m1 - 4, zd, mx1, y_m1 + 14, z_top - 4), M_["corian"], bevel=3.0)
         box(f"Misa_{i}_F", (mx0, y_m0 - 14, zd, mx1, y_m0 + 4, z_top - 4), M_["corian"], bevel=3.0)
-        # Korek odpływowy
-        walec(f"Misa_{i}_korek", (ax, (y_m0 + y_m1) / 2.0 + 15), 24, zd - 1, zd + 3, M_["armatura"], os_="z", seg=28)
-
-        # Bateria stojąca Hansgrohe Talis E 110 (szczotkowany czarny chrom)
+        walec(f"Misa_{i}_korek", (ax, (y_m0 + y_m1) / 2.0 + 15), 24, zd - 1, zd + 3, M_["armatura"], os_="z", seg=32)
+        # Bateria stojąca Hansgrohe Talis E 110 — STAL SZCZOTKOWANA!
         by = u["y1"] - 56
-        walec(f"Bat_{i}_korpus", (ax, by), 21, z_top, z_top + 165, M_["armatura"], os_="z", seg=28)
+        walec(f"Bat_{i}_korpus", (ax, by), 21, z_top, z_top + 165, M_["armatura"], os_="z", seg=32)
         box(f"Bat_{i}_wylewka", (ax - 12, by - 128, z_top + 112, ax + 12, by, z_top + 132), M_["armatura"], bevel=4.0)
         box(f"Bat_{i}_dzwignia", (ax - 11, by - 78, z_top + 166, ax + 11, by + 16, z_top + 177), M_["armatura"], bevel=3.0)
 
-    # Szafka lustrzana 196×105 cm z 3 pionowymi pasami LED Ł2!
+    # SZAFKA LUSTRZANA 196×105 cm — 3 CZYSTE GŁADKIE TAFLE LUSTRZANE (ZERO LED NA SZKLE!)
+    # + LED POD SZAFKĄ (Ł2d) + ukryte gniazda od spodu (GN50a, GN50b — niewidoczne na ścianie!)
     lu = u["lustro"]
     box("Lustro_korpus", (lu["x0"], lu["y0"] + 18, lu["z0"], lu["x1"], lu["y1"], lu["z1"]), M_["dab"], bevel=1.0)
-    # 3 skrzydła lustrzane z minimalną fugą 2 mm
     w3 = (lu["x1"] - lu["x0"]) / 3.0
     for k in range(3):
-        lx0 = lu["x0"] + k * w3 + 1.5
-        lx1 = lu["x0"] + (k + 1) * w3 - 1.5
+        lx0 = lu["x0"] + k * w3 + 1.2
+        lx1 = lu["x0"] + (k + 1) * w3 - 1.2
         box(f"Lustro_tafla_{k}", (lx0, lu["y0"], lu["z0"], lx1, lu["y0"] + 16, lu["z1"]), M_["lustro"], bevel=0.8)
-    # 3 pionowe zlicowane pasy LED Ł2 (L, Ś, P)
-    for k, px in enumerate(lu["led_pasy_x"]):
-        box(f"Lustro_LED_{k}", (px - 11, lu["y0"] - 2, lu["z0"] + 35, px + 11, lu["y0"] + 3, lu["z1"] - 35), M_["led_lustro"], bevel=0)
+    # Listwa LED Ł2d wpuszczona w spód szafki lustrzanej (świeci w dół na blat Corian i ryfle!)
+    box("LED_L2d_profil", (lu["x0"] + 25, lu["led_dol_y"] - 8, lu["z0"] - 4, lu["x1"] - 25, lu["led_dol_y"] + 8, lu["z0"] + 2), M_["led_szafka"], bevel=0)
 
-    # Dekoracje na hojnych blatach Corian (27 / 38 / 27 cm)
-    # Środek (38 cm): kamienna taca + 2 butelki mydła bursztynowego + kubek na szczoteczki
+    # Dekoracje na blatach Corian (27 / 38 / 27 cm) — ZERO gniazd na płytce ryflowanej!
     cx = (axL + axR) / 2.0
     box("Blat_taca", (cx - 115, u["y1"] - 185, z_top, cx + 115, u["y1"] - 65, z_top + 14), M_["kamien_d"], bevel=3.0)
     walec("Blat_mydlo1", (cx - 55, u["y1"] - 125), 32, z_top + 14, z_top + 155, M_["bursztyn"], os_="z", seg=28)
     walec("Blat_mydlo1_p", (cx - 55, u["y1"] - 125), 9, z_top + 154, z_top + 185, M_["armatura"], os_="z", seg=16)
     walec("Blat_mydlo2", (cx + 25, u["y1"] - 125), 28, z_top + 14, z_top + 135, M_["bursztyn"], os_="z", seg=28)
     walec("Blat_kubek", (cx + 85, u["y1"] - 125), 28, z_top + 14, z_top + 108, M_["kamien_d"], os_="z", seg=28)
-    # Prawy blat (27 cm): zwinięty jasny ręcznik do rąk + ceramiczny wazonik z eukaliptusem
-    walec("Blat_recznik_P", (17460, u["y1"] - 220), 42, z_top, z_top + 145, M_["recz_k"], os_="z", seg=24)
-    # Lewy blat (27 cm): mały kamienny wazon z 3 gałązkami
+    # Prawy blat: miękko zwinięty ręcznik (warstwowy rulon z otworem)
+    walec("Blat_recznik_P", (17460, u["y1"] - 210), 40, z_top, z_top + 140, M_["recz_k"], os_="z", seg=32)
+    # Lewy blat: kamienny wazonik z eukaliptusem
     walec("Blat_wazon_L", (15770, u["y1"] - 130), 40, z_top, z_top + 140, M_["kamien_d"], os_="z", seg=28)
     for ang, dz in ((-0.18, 220), (0.06, 260), (0.24, 195)):
         o_g = walec(f"Galazka_{dz}", (15770, u["y1"] - 130), 3.5, z_top + 125, z_top + 125 + dz, M_["zielony"], os_="z", seg=10)
         o_g.rotation_euler = (ang * 0.7, ang, 0)
-        # Listki wzdłuż gałązki
         for h_l in range(40, dz - 10, 38):
             kula(f"Lisc_{dz}_{h_l}", (15770 + math.sin(ang) * h_l + (18 if h_l % 76 == 40 else -18),
                                       u["y1"] - 130 + math.cos(ang) * 14, z_top + 125 + h_l),
                  14, 6, 18, M_["zielony"], seg=12)
 
 
+# ====================================================================== 7. Realistyczne ręczniki, 4 wieszaki L05, KL5+KL5-ROL (BEZ PN1!)
 def wieszaki_i_osprzet(M_, pora):
-    # Listwa dębowa + 3 haczyki na ręczniki kąpielowe na ścianie W (h=+168 cm — bezpieczna strefa nad CO02.06!)
     wi = D.WIESZAKI
     xw = D.XW_G
-    box("Wieszak_listwa", (xw, wi["y0"], wi["z_listwa"] - 32, xw + 22, wi["y1"], wi["z_listwa"] + 32), M_["dab"], bevel=2.5)
-    tkaniny = [M_["recz_b"], M_["recz_s"], M_["recz_k"]]
+    # Rozszerzona dębowa listwa + 4 haczyki ze stali szczotkowanej (po usunięciu tabletu PN1!)
+    box("Wieszak_listwa", (xw, wi["y0"], wi["z_listwa"] - 30, xw + 20, wi["y1"], wi["z_listwa"] + 30), M_["dab"], bevel=2.5)
+    tkaniny = [M_["recz_b"], M_["recz_s"], M_["recz_k"], M_["recz_t"]]
+    dlugosci = [720, 770, 690, 0]   # 3 realistyczne ręczniki z naturalnymi fałdami + 1 wolny haczyk na szlafrok!
     for i, hy in enumerate(wi["haczyki_y"]):
-        walec(f"Haczyk_{i}", (hy, wi["z_listwa"]), 11, xw + 20, xw + 56, M_["armatura"], os_="x", seg=20)
-        walec(f"Haczyk_k_{i}", (hy, wi["z_listwa"]), 14, xw + 54, xw + 62, M_["armatura"], os_="x", seg=20)
-        # Naturalnie wiszący puszysty ręcznik kąpielowy (z=920..1675)
-        dl_r = 660 + i * 45
-        miekki(
-            f"Recznik_kap_{i}",
-            (xw + 24, hy - 44, wi["z_listwa"] - dl_r, xw + 82, hy + 44, wi["z_listwa"] - 5),
-            tkaniny[i], r=18, seg=4, subsurf=1, disp=0.008, disp_skala=0.09,
-        )
+        walec(f"Haczyk_{i}", (hy, wi["z_listwa"]), 9, xw + 18, xw + 52, M_["armatura"], os_="x", seg=24)
+        walec(f"Haczyk_k_{i}", (hy, wi["z_listwa"]), 12, xw + 50, xw + 58, M_["armatura"], os_="x", seg=24)
+        if dlugosci[i] > 0:
+            recznik_wiszacy(f"Recznik_kap_{i}", xw + 12, hy, wi["z_listwa"] + 8, dlugosci[i], 130, tkaniny[i], kier_x=1, seed=i * 2.3 + 0.5)
 
-    # 2 haczyki na ręczniki do rąk przy umywalce (W i E)
-    for k, (hx, hy, hz), sgn in (("W", wi["recznik_rece_W"], 1), ("E", wi["recznik_rece_E"], -1)):
-        walec(f"Haczyk_rece_{k}", (hy, hz), 10, hx, hx + sgn * 38, M_["armatura"], os_="x", seg=18)
-        miekki(
-            f"Recznik_rece_{k}",
-            (min(hx + sgn * 14, hx + sgn * 56), hy - 34, hz - 380, max(hx + sgn * 14, hx + sgn * 56), hy + 34, hz - 4),
-            M_["recz_k"], r=14, seg=4, subsurf=1, disp=0.006, disp_skala=0.08,
-        )
+    # 2 realistyczne ręczniki do rąk po obu stronach umywalki (haczyki stal szczotkowana)
+    for k, (hx, hy, hz), sgn, sd in (("W", wi["recznik_rece_W"], 1, 1.1), ("E", wi["recznik_rece_E"], -1, 3.7)):
+        walec(f"Haczyk_rece_{k}", (hy, hz), 9, hx, hx + sgn * 36, M_["armatura"], os_="x", seg=20)
+        recznik_wiszacy(f"Recznik_rece_{k}", hx, hy, hz + 6, 400, 105, M_["recz_k"], kier_x=sgn, seed=sd)
 
-    # Osprzęt ścienny (płaski, realistyczny, zlicowany z płytką!)
-    # KL5 (ściana W, y=-9385, z=1050)
+    # Elegancka 2-krotna ramka pionowa przy drzwiach (KL5 4-klaw. + KL5-ROL góra/dół — BEZ TABLETU PN1!)
     kl = D.PUNKTY_EL["KL5"]
-    box("KL5_ramka", (xw, kl["y"] - 43, kl["z"] - 43, xw + 9, kl["y"] + 43, kl["z"] + 43), M_["osprzet"], bevel=1.5)
-    for dy in (-22, 0, 22):
-        box(f"KL5_kl_{dy}", (xw + 8, kl["y"] + dy - 9, kl["z"] - 28, xw + 13, kl["y"] + dy + 9, kl["z"] + 28), M_["osprzet"], bevel=1.0)
+    kr = D.PUNKTY_EL["KL5-ROL"]
+    box("KL5_ramka_2x", (xw, kl["y"] - 43, kl["z"] - 43, xw + 8, kl["y"] + 43, kr["z"] + 43), M_["osprzet"], bevel=1.5)
+    # Dolny moduł KL5 (4 klawisze: 2×2)
+    for dy in (-18, 18):
+        for dz in (-16, 16):
+            box(f"KL5_kl_{dy}_{dz}", (xw + 7, kl["y"] + dy - 14, kl["z"] + dz - 13, xw + 12, kl["y"] + dy + 14, kl["z"] + dz + 13), M_["osprzet"], bevel=1.0)
+    # Górny moduł KL5-ROL (2 klawisze góra/dół rolety O3-1.05)
+    for dy in (-18, 18):
+        box(f"KL5R_kl_{dy}", (xw + 7, kr["y"] + dy - 14, kr["z"] - 26, xw + 12, kr["y"] + dy + 14, kr["z"] + 26), M_["osprzet"], bevel=1.0)
 
-    # PN1 (opcjonalny tablet PoE 8" w cienkiej ramce przy drzwiach)
-    pn = D.PUNKTY_EL["PN1"]
-    box("PN1_ramka", (xw, pn["y"] - 102, pn["z"] - 68, xw + 12, pn["y"] + 102, pn["z"] + 68), M_["armatura"], bevel=2.5)
-    box("PN1_ekran", (xw + 10, pn["y"] - 92, pn["z"] - 58, xw + 14, pn["y"] + 92, pn["z"] + 58), M_["ekran_pn"], bevel=0.5)
-
-    # TS05 (czujnik temp. podtynkowy na pasie W między umywalką a drzwiami!)
+    # TS05 (dyskretny czujnik temp. podtynkowy na pasie W między umywalką a drzwiami)
     ts = D.PUNKTY_EL["TS05"]
-    box("TS05_ramka", (xw, ts["y"] - 42, ts["z"] - 42, xw + 8, ts["y"] + 42, ts["z"] + 42), M_["osprzet"], bevel=1.5)
+    box("TS05_ramka", (xw, ts["y"] - 42, ts["z"] - 42, xw + 7, ts["y"] + 42, ts["z"] + 42), M_["osprzet"], bevel=1.5)
 
-    # GN50 (podwójne gniazdo IP44 z klapką nad prawym blatem Corian)
-    gn = D.PUNKTY_EL["GN50"]
-    box("GN50_ramka", (gn["x"] - 78, D.YN_G - 11, gn["z"] - 43, gn["x"] + 78, D.YN_G + 2, gn["z"] + 43), M_["osprzet"], bevel=1.5)
-    for dx in (-36, 36):
-        box(f"GN50_klapka_{dx}", (gn["x"] + dx - 26, D.YN_G - 15, gn["z"] - 26, gn["x"] + dx + 26, D.YN_G - 10, gn["z"] + 26), M_["osprzet"], bevel=1.2)
-
-    # Oprawy sufitowe natynkowe architektoniczne (BEZ sufitu podwieszanego! Cylinder Ø64×72 mm)
+    # Oprawy wpuszczane zlicowane z sufitem podwieszanym GK H2 (h=2660 mm — brak wystających tub!)
     oprawy_on = pora == "wieczor"
     for oid in ("Ł1a", "Ł1b", "Ł1c", "Ł6"):
         p = D.PUNKTY_EL[oid]
-        walec(f"Opr_{oid}_korp", (p["x"], p["y"]), 32, D.H - 72, D.H, M_["oprawa_ob"], os_="z", seg=32)
-        walec(f"Opr_{oid}_socz", (p["x"], p["y"]), 24, D.H - 73, D.H - 68, M_["oczko_on"] if oprawy_on else M_["oczko_off"], os_="z", seg=28)
+        walec(f"Opr_{oid}_ramka", (p["x"], p["y"]), 34, D.H - 4, D.H + 2, M_["oprawa_ob"], os_="z", seg=32)
+        walec(f"Opr_{oid}_socz", (p["x"], p["y"]), 24, D.H - 5, D.H - 1, M_["oczko_on"] if oprawy_on else M_["oczko_off"], os_="z", seg=28)
 
-    # Wywiew W-1.05 (minimalistyczny biały anemostat talerzowy Ø140)
+    # Wywiew W-1.05 + czujnik wilgoci RH05 + MW3 + głośnik IP65 AU03 (zlicowane w suficie GK!)
     w = D.WENT
-    walec("W105_talerz", (w["x"], w["y"]), 72, D.H - 14, D.H, M_["oprawa_ob"], os_="z", seg=36)
-    # Czujnik MW3 (dyskretny krążek Ø52) + Głośnik AU03 (siatka Ø160)
+    walec("W105_talerz", (w["x"], w["y"]), 72, D.H - 10, D.H, M_["oprawa_ob"], os_="z", seg=36)
     mw = D.PUNKTY_EL["MW3"]
-    walec("MW3_czujnik", (mw["x"], mw["y"]), 26, D.H - 10, D.H, M_["oprawa_ob"], os_="z", seg=28)
+    walec("MW3_czujnik", (mw["x"], mw["y"]), 24, D.H - 6, D.H, M_["oprawa_ob"], os_="z", seg=28)
     au = D.PUNKTY_EL["AU03"]
-    walec("AU03_glosnik", (au["x"], au["y"]), 80, D.H - 6, D.H, M_["oprawa_ob"], os_="z", seg=36)
+    walec("AU03_glosnik", (au["x"], au["y"]), 88, D.H - 4, D.H, M_["oprawa_ob"], os_="z", seg=36)
 
 
-# ====================================================================== 5. Światło (HDRI + realne oprawy + LED)
+# ====================================================================== 8. Światło (HDRI + realne oprawy + klimatyczne wnęki LED GK!)
 def swiat(pora):
     sc = bpy.context.scene
     w = bpy.data.worlds.new("Swiat")
@@ -844,7 +947,12 @@ def swiatla(pora):
         obj(nm, ld, loc)
 
     ok = D.OKNO
-    # Portal w oknie O3-1.05 + światło poranne/wschodnie w dzień
+    wn = D.KABINA["wneka"]
+    sn = D.KABINA["sufit_nisza"]
+    sz = sn["szer_szczeliny"]
+    u = D.UMYWALKA
+    lu = u["lustro"]
+
     if pora == "dzien":
         d = bpy.data.lights.new("Slonce", "SUN")
         d.energy = 4.2
@@ -852,80 +960,71 @@ def swiatla(pora):
         d.color = temp(5400)
         o = bpy.data.objects.new("Slonce", d)
         col.objects.link(o)
-        # Słońce od wschodu (okno E) pod kątem 30°
         o.rotation_euler = Vector((0.86, -0.25, 0.44)).to_track_quat("Z", "Y").to_euler()
         area("Portal_O3", (D.XE + 210, (ok["y0"] + ok["y1"]) / 2.0, 1150),
              (D.XW, (ok["y0"] + ok["y1"]) / 2.0, 1150), 820, 2250, 1.0, portal=True)
-        # Miękkie rozproszone światło dzienne z mlecznej szyby O3 (realistycznie symuluje dyfuzję matowego szkła)
         area("Dyfuzja_O3_dzien", (D.XE + 10, (ok["y0"] + ok["y1"]) / 2.0, 1100),
              (D.XW, (ok["y0"] + ok["y1"]) / 2.0, 1050), 740, 2100, 95.0, kol=temp(5500))
-        # Subtelne doświetlenie LED wnęki + lustra (minimalne)
-        wn = D.KABINA["wneka"]
-        area("LED_wneka_d", ((wn["x0"] + wn["x1"]) / 2.0, D.YS_G - 35, wn["z1"] - 14),
-             ((wn["x0"] + wn["x1"]) / 2.0, D.YS_G - 35, wn["z0"]), 1140, 22, 5.0, temp(2700))
+        # Subtelny akcent LED w pełnoszerokościowej wnęce SW14
+        area("LED_wneka_d", ((wn["x0"] + wn["x1"]) / 2.0, D.YS_G - 32, wn["z1"] - 14),
+             ((wn["x0"] + wn["x1"]) / 2.0, D.YS_G - 32, wn["z0"]), 1750, 24, 7.0, temp(2700))
         return
 
-    # Tryb WIECZÓR: wszystkie główne oprawy + lustro Ł2 + wnęka + sufit LED + podszafkowy Ł3
     if pora == "wieczor":
-        for oid, e, k in (("Ł1a", 28, 52), ("Ł1b", 28, 52), ("Ł1c", 36, 75), ("Ł6", 34, 72)):
+        # Wpuszczane oprawy sufitowe GK (łagodne, bez olśnienia)
+        for oid, e, k in (("Ł1a", 24, 54), ("Ł1b", 24, 54), ("Ł1c", 32, 74), ("Ł6", 20, 70)):
             p = D.PUNKTY_EL[oid]
-            spot(f"Sw_{oid}", (p["x"], p["y"], D.H - 78), e, kat=k, kol=temp(3000))
-        # 3 pionowe pasy LED lustra Ł2 (świecą na twarz/blat)
-        lu = D.UMYWALKA["lustro"]
-        for i, px in enumerate(lu["led_pasy_x"]):
-            area(f"Sw_L2_{i}", (px, lu["y0"] - 16, (lu["z0"] + lu["z1"]) / 2.0),
-                 (px, lu["y0"] - 900, (lu["z0"] + lu["z1"]) / 2.0), 22, 960, 11.0, temp(3000))
-        # Spójny LED sufitowy (myje ścianę S) + LED wnęki SW14
-        ls = D.KABINA["led_sufit"]
-        area("Sw_LED_sufit", ((ls["x0"] + ls["x1"]) / 2.0, (ls["y0"] + ls["y1"]) / 2.0, D.H - 18),
-             ((ls["x0"] + ls["x1"]) / 2.0, D.YS_G, 1400), 1380, 24, 24.0, temp(2700))
-        wn = D.KABINA["wneka"]
-        area("Sw_LED_wneka", ((wn["x0"] + wn["x1"]) / 2.0, D.YS_G - 35, wn["z1"] - 14),
-             ((wn["x0"] + wn["x1"]) / 2.0, D.YS_G - 35, wn["z0"]), 1150, 24, 16.0, temp(2700))
+            spot(f"Sw_{oid}", (p["x"], p["y"], D.H - 12), e, kat=k, kol=temp(3000))
+        # LED POD szafką lustrzaną (Ł2d, 3000K) — oświetla blat Corian i ryfle
+        area("Sw_L2d_pod", ((lu["x0"] + lu["x1"]) / 2.0, lu["led_dol_y"], lu["z0"] - 12),
+             ((lu["x0"] + lu["x1"]) / 2.0, lu["led_dol_y"], 850), 1900, 25, 22.0, temp(3000))
+        # LED W ZABUDOWIE SUFITU NAD szafką lustrzaną (Ł2g, 3000K) — myje górne ryfle 3D!
+        area("Sw_L2g_nad", (16620, D.YN_G - 95, D.H + 10),
+             (16620, D.YN_G, 2000), 1920, 30, 26.0, temp(3000))
+        # KLIMATYCZNY PŁYWAJĄCY SUFIT PRYSZNICA (obwodowa szczelina LED 2700K W+S+E — myje wszystkie 3 ściany kabiny!)
+        area("Sw_Sufit_S", ((D.XW_G + D.ZAB_E["x_lico"]) / 2.0, D.YS_G + 45, D.H + 15),
+             ((D.XW_G + D.ZAB_E["x_lico"]) / 2.0, D.YS_G, 1300), 1720, 35, 34.0, temp(2700))
+        area("Sw_Sufit_W", (D.XW_G + 45, -10440, D.H + 15),
+             (D.XW_G, -10440, 1300), 35, 980, 16.0, temp(2700))
+        area("Sw_Sufit_E", (D.ZAB_E["x_lico"] - 45, -10440, D.H + 15),
+             (D.ZAB_E["x_lico"], -10440, 1300), 35, 980, 16.0, temp(2700))
+        # Wnęka SW14 od ściany do ściany (179 cm LED IP67!)
+        area("Sw_LED_wneka", ((wn["x0"] + wn["x1"]) / 2.0, D.YS_G - 32, wn["z1"] - 14),
+             ((wn["x0"] + wn["x1"]) / 2.0, D.YS_G - 32, wn["z0"]), 1750, 24, 20.0, temp(2700))
         # Podszafkowy LED Ł3
-        u = D.UMYWALKA
         area("Sw_L3", ((u["x0"] + u["x1"]) / 2.0, u["y0"] + 65, u["z0"] - 14),
-             ((u["x0"] + u["x1"]) / 2.0, u["y0"] + 65, 0), 1860, 25, 14.0, temp(2700))
+             ((u["x0"] + u["x1"]) / 2.0, u["y0"] + 65, 0), 1860, 25, 15.0, temp(2700))
         return
 
-    # Tryb NOC: wyłącznie ciepłe światło nocne LED (Ł3 pod szafką + przygaszona wnęka + delikatna linia sufitu)
     if pora == "noc":
-        u = D.UMYWALKA
+        # Wyłącznie nastrojowe światło nocne LED 2600K (Ł3 + przygaszona wnęka + delikatna poświata sufitu prysznica)
         area("Sw_L3_noc", ((u["x0"] + u["x1"]) / 2.0, u["y0"] + 65, u["z0"] - 14),
              ((u["x0"] + u["x1"]) / 2.0, u["y0"] + 65, 0), 1860, 25, 22.0, temp(2600))
-        wn = D.KABINA["wneka"]
-        area("Sw_LED_wneka_noc", ((wn["x0"] + wn["x1"]) / 2.0, D.YS_G - 35, wn["z1"] - 14),
-             ((wn["x0"] + wn["x1"]) / 2.0, D.YS_G - 35, wn["z0"]), 1150, 24, 9.0, temp(2600))
-        ls = D.KABINA["led_sufit"]
-        area("Sw_LED_sufit_noc", ((ls["x0"] + ls["x1"]) / 2.0, (ls["y0"] + ls["y1"]) / 2.0, D.H - 18),
-             ((ls["x0"] + ls["x1"]) / 2.0, D.YS_G, 1400), 1380, 24, 5.5, temp(2600))
+        area("Sw_LED_wneka_noc", ((wn["x0"] + wn["x1"]) / 2.0, D.YS_G - 32, wn["z1"] - 14),
+             ((wn["x0"] + wn["x1"]) / 2.0, D.YS_G - 32, wn["z0"]), 1750, 24, 9.0, temp(2600))
+        area("Sw_Sufit_S_noc", ((D.XW_G + D.ZAB_E["x_lico"]) / 2.0, D.YS_G + 45, D.H + 15),
+             ((D.XW_G + D.ZAB_E["x_lico"]) / 2.0, D.YS_G, 1300), 1720, 35, 8.0, temp(2600))
 
 
-# ====================================================================== 6. Kadry i rendering
+# ====================================================================== 9. Kadry i rendering
 EV = {"dzien": 0.15, "wieczor": 0.45, "noc": 1.35}
 BALANS = {"dzien": (5450, 10), "wieczor": (3450, -32), "noc": (3250, -35)}
 
-# Kamera pozioma z shift_y (piony pionowe!); nazwa: (oko, cel, ogniskowa, pora, korekta EV)
 KADRY = {
-    # 1. Dzień: czysty widok sprzed kabiny (bez tafli szkła w kadrze!) — Corian 196, lustro, okno mleczne O3, WC
     "05a_Lazienka_Wejscie_Dzien": (
         (15920, -9820, 1440), (16750, -7850, 1150), 18, "dzien", 0.05,
     ),
-    # 2. Wieczór: widok na pełnoszerokościową kabinę 181×110, długą wnękę LED SW14, LED sufitowy i WC z bidettą
     "05b_Lazienka_Prysznic_Wneka_Wieczor": (
-        (15850, -8260, 1440), (16680, -10850, 1280), 18, "wieczor", 0.0,
+        (15850, -8260, 1420), (16680, -10850, 1280), 18, "wieczor", 0.0,
     ),
-    # 3. Wieczór: zbliżenie na zabudowę Corian 196 cm (blat z 2 stron, 2×2 szuflady, ryfle 3D, 3 pasy LED Ł2, LED Ł3)
     "05c_Lazienka_Umywalka_Corian_Wieczor": (
-        (16550, -9800, 1340), (16620, -7640, 1180), 20, "wieczor", 0.0,
+        (16550, -9800, 1340), (16620, -7640, 1200), 20, "wieczor", 0.0,
     ),
-    # 4. Noc: wyłącznie nastrojowe światło nocne LED (Ł3 pod szafką + delikatna poświata wnęki) — sprzed kabiny
     "05d_Lazienka_Noc_LED": (
         (15920, -9820, 1340), (16720, -7850, 960), 18, "noc", 0.15,
     ),
-    # 5. Dzień: ściana zachodnia — wejście przesuwne do kabiny, wieszaki L05 z ręcznikami, KL5/PN1/TS05, drzwi D-1.05
     "05e_Lazienka_Sciana_Wieszaki_Dzien": (
-        (17360, -8350, 1420), (15625, -9620, 1240), 19, "dzien", 0.1,
+        (17360, -8350, 1400), (15625, -9620, 1240), 19, "dzien", 0.10,
     ),
 }
 
@@ -945,7 +1044,7 @@ def scena(pora):
         pass
     M_ = materialy(pora)
     powloka(M_)
-    kabina_i_armatura(M_, pora)
+    kabina_radaway_i_armatura(M_)
     strefa_wc(M_)
     zabudowa_umywalkowa(M_)
     wieszaki_i_osprzet(M_, pora)
@@ -1008,7 +1107,7 @@ def render(nazwa, spp, szer):
 
 if __name__ == "__main__":
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    spp = int(argv[argv.index("--s") + 1]) if "--s" in argv else 160
+    spp = int(argv[argv.index("--s") + 1]) if "--s" in argv else 120
     szer = int(argv[argv.index("--w") + 1]) if "--w" in argv else 1920
     kadry = [a for a in argv if a in KADRY] or list(KADRY)
     for k in kadry:

@@ -85,7 +85,7 @@ sanitarne:
     zrodlo: PW IS
   U1A:
     pom: '1.05'
-    opis: Umywalka Corian zach. (blat 196 od ściany do ściany, bateria Hansgrohe Talis E 110)
+    opis: Umywalka Corian zach. ZATW. (blat 196, bateria Hansgrohe Talis E 110 stal szczotkowana)
     xy:
     - 16170
     - -7640
@@ -96,10 +96,10 @@ sanitarne:
     cyrk: true
     dl_kan_m: 2.1
     pion: Kolektor K2
-    zrodlo: E5-05 / Spotkanie 09.11.2026
+    zrodlo: Spotkanie 09.11.2026 + Decyzja W2 2026-12-19
   U1B:
     pom: '1.05'
-    opis: Umywalka Corian wsch. (blat 196 od ściany do ściany, bateria Hansgrohe Talis E 110)
+    opis: Umywalka Corian wsch. ZATW. (blat 196, bateria Hansgrohe Talis E 110 stal szczotkowana)
     xy:
     - 17070
     - -7640
@@ -110,10 +110,10 @@ sanitarne:
     cyrk: true
     dl_kan_m: 1.2
     pion: Kolektor K2
-    zrodlo: E5-05 / Spotkanie 09.11.2026
+    zrodlo: Spotkanie 09.11.2026 + Decyzja W2 2026-12-19
   WC1:
     pom: '1.05'
-    opis: Miska WC V&B Subway 2.0 na stelażu Geberit Duofix Sigma 112 (przedścianka 20 cm)
+    opis: Miska WC Geberit Acanto gładka rimless na stelażu Duofix Sigma 112 (przedścianka 20 cm)
     xy:
     - 17480
     - -9525
@@ -124,10 +124,10 @@ sanitarne:
     cyrk: false
     dl_kan_m: 1.8
     pion: Kolektor K2
-    zrodlo: PW IS + E5-05
+    zrodlo: PW IS + Decyzja W2 2026-12-19
   BD1:
     pom: '1.05'
-    opis: Bidetta podtynkowa Hansgrohe (ZW+CW, przedścianka WC)
+    opis: Bidetta podtynkowa Hansgrohe stal szczotkowana (ZW+CW, przedścianka WC)
     xy:
     - 17480
     - -9760
@@ -138,10 +138,10 @@ sanitarne:
     cyrk: false
     dl_kan_m: 0.0
     pion: —
-    zrodlo: E5-05 WS-E5-37
+    zrodlo: E5-05 + Decyzja W2 2026-12-19
   N1:
     pom: '1.05'
-    opis: Kabina zamknięta przesuwna 181×110 (ściana S) + odpływ liniowy Viega 800 + Raindance S 300 (przedścianka E)
+    opis: Kabina Radaway Essenza Pro DWJ 179×200 drzwi uchylne (stal szczotk.) + Viega 800 + Raindance S 300
     xy:
     - 17320
     - -10430
@@ -152,7 +152,7 @@ sanitarne:
     cyrk: true
     dl_kan_m: 1.4
     pion: Kolektor K2
-    zrodlo: 00_Bagnówka (1).pdf + Spotkanie 09.11.2026
+    zrodlo: 00_Bagnówka (1).pdf + Decyzja W2 2026-12-19
   WC2:
     pom: '1.08'
     opis: Miska WC V&B na stelażu Geberit Duofix z AAV

@@ -153,11 +153,11 @@ posadzki_pom:
     - 1200
     - 600
     fuga: 2
-    kierunek: E-W (krótszy bok 60 cm wzdłuż Y), spadek 1,5% w strefie kabiny do odpływu liniowego Viega 800
+    kierunek: E-W (krótszy bok 60 cm wzdłuż Y), spadek 1,5% w strefie kabiny do odpływu liniowego Viega 800 (stal szczotkowana)
     start:
     - 15625
     - -10974
-    opis: Gres antypoślizgowy R10/B ciepły piaskowy 120×60 (4 pełne rzędy ścienne + 40 cm góra = 280 cm)
+    opis: Gres antypoślizgowy R10/B ciepły piaskowy 120×60; sufit podwieszany GK H2 na h=266 cm (decyzja inwestora dla 1.05)
   '1.06':
     kod: P3
     mat: panel
@@ -596,13 +596,14 @@ produkty:
     zrodlo: supialnia.pdf (wymiary zewn. do pomiaru z natury!)
   MEB-BIURKO-GAB:
     kat: Meble
-    prod: Posiadane (Rafał) / ref. Oakywood
-    model: Biurko 160×80×75 cm z elektryczną regulacją i organizacją kabli
-    wym: 1600×800×750
-    mat: dąb lity + stelaż antracyt
-    cena_pln: 0
-    status: posiadany
-    zrodlo: E2_meble.csv / Q12 (potwierdzić wymiary z natury!)
+    prod: np. Oakywood / stelaż 2-silnikowy (do wyboru)
+    model: Biurko 180×80 z elektryczną regulacją wysokości 620…1270 i pamięcią pozycji, kosz kablowy (gabinet 1.04 — wytyczna
+      inwestora 2026-12-19; posiadane 160×80 zastąpione)
+    wym: 1800×800×750 (stojąco ok. 1150)
+    mat: blat dąb F2 25 mm + stelaż czarny mat
+    cena_pln: 5500
+    status: proponowany — cena orientacyjna, założenie
+    zrodlo: koncepcja 1.04 2026-12-19 (gab_dane.py)
   MEB-FOTEL-GAB:
     kat: Meble
     prod: Profim / Herman Miller
@@ -614,13 +615,90 @@ produkty:
     zrodlo: PT02 ergonomia pracy zdalnej 1.04
   MEB-SOFA-GAB:
     kat: Meble
-    prod: Innovation Living / Sits
-    model: Sofa rozkładana z funkcją spania codziennego 200×88 → 200×195 (stelaż włoski)
-    wym: 2000×880×840
-    mat: tkanina T2
-    cena_pln: 7800
-    status: proponowany
-    zrodlo: E2 1.04 (tryb gościnny)
+    prod: do wyboru (system DL z pojemnikiem na pościel)
+    model: Kanapa 3-osobowa rozkładana DL — spanie 2000×1450 równolegle do ściany łazienki; obrys po rozłożeniu = przyszłe
+      łóżko 140×200 (wariant S)
+    wym: 2050×990×850 (siedzisko 450)
+    mat: bouclé jasne + poduszki w akcencie gabinetu 7B8978
+    cena_pln: 5500
+    status: proponowany — cena orientacyjna, założenie
+    zrodlo: koncepcja 1.04 2026-12-19 (gab_dane.py)
+  MEB-WITRYNA-LEGO:
+    kat: Meble
+    prod: na wymiar
+    model: Witryna na modele LEGO Technic 1:8 — 6 poziomów co 270, półki ESG 8, drzwi VSG 33.1 z filtrem UV w ramie alu czarnej,
+      zamek, uszczelka, LED W1 4000 K CRI ≥ 95 pod półkami, 2 szuflady
+    wym: 800×450×2200
+    mat: F4 kaszmir, plecy antracyt supermat, szkło
+    cena_pln: 6500
+    status: proponowany — cena orientacyjna, założenie
+    zrodlo: koncepcja 1.04 2026-12-19; modele wg kart LEGO (42083, 42115, 42143, 42172, 42056, 42173)
+  MEB-KOMODA-GAB:
+    kat: Meble
+    prod: na wymiar
+    model: Komoda na dokumenty — M1 stanowisko drukarki (szuflada narzędzi + szczelna szuflada-suszarka 14 szpul), M2 teczki
+      zawieszkowe A4, M3 segregatory A4; push-to-open, cokół z LED nocnym
+    wym: 1600×450×780
+    mat: F4 kaszmir, blat dąb F2 25
+    cena_pln: 5800
+    status: proponowany — cena orientacyjna, założenie
+    zrodlo: koncepcja 1.04 2026-12-19
+  MEB-STOLIK-GAB:
+    kat: Meble
+    prod: na wymiar / gotowy
+    model: Stolik przy kanapie = przyszła szafka nocna, szuflada + półka, nóżki h 150
+    wym: 450×400×550
+    mat: F4 kaszmir
+    cena_pln: 900
+    status: proponowany — założenie
+    zrodlo: koncepcja 1.04 2026-12-19
+  AKU-PANEL-GAB:
+    kat: Wykończenia
+    prod: do wyboru (filc PET z recyklingu)
+    model: Panele akustyczne filc PET 24 mm z frezami pionowymi co 100 — za biurkiem 1800×1200 i nad kanapą 1650×600
+    wym: 1800×1200×24 + 1650×600×24
+    mat: filc PET, akcent gabinetu 7B8978
+    cena_pln: 2400
+    status: proponowany — założenie
+    zrodlo: koncepcja 1.04 2026-12-19
+  URZ-DRUK3D-P1S:
+    kat: Urządzenia
+    prod: Bambu Lab
+    model: P1S (+ AMS) — posiadana / planowana przez inwestora; Wi-Fi 2,4 GHz, tryb LAN do Home Assistant
+    wym: 389×389×458 (+ AMS 368×283×224), 12,95 kg + 2,5 kg
+    mat: —
+    cena_pln: 0
+    status: wytyczna inwestora 2026-12-19
+    zrodlo: karta Bambu Lab (wiki.bambulab.com)
+  RTV-MON49:
+    kat: RTV
+    prod: np. Dell / Samsung
+    model: Monitor 49″ 32:9 zakrzywiony 5120×1440 (np. Dell U4924DW), matowy, ramię VESA 100
+    wym: ok. 1137×366×200 bez podstawy — do potwierdzenia z kartą
+    mat: —
+    cena_pln: 0
+    status: do wyboru przez inwestora
+    zrodlo: koncepcja 1.04 2026-12-19
+  OPR-LMP-MON:
+    kat: Oświetlenie
+    prod: np. BenQ
+    model: Lampka monitorowa do ekranów zakrzywionych (np. ScreenBar Halo 2) — światło na blat bez odbić + podświetlenie tła,
+      USB-C
+    wym: ok. 500 mm
+    mat: —
+    cena_pln: 900
+    status: proponowany — założenie
+    zrodlo: wytyczna inwestora 2026-12-19 (lampka na monitorze)
+  OPR-G1-GAB:
+    kat: Oświetlenie
+    prod: do wyboru
+    model: Oprawa centralna natynkowa Ø 600 × 140, klosz lniany + dyfuzor opal, 3000 K, CRI ≥ 90, ≥ 5000 lm, UGR ≤ 19, ściemniana
+      (opadające zbocze)
+    wym: Ø600×140
+    mat: len + opal
+    cena_pln: 1500
+    status: proponowany — parametry wymagane, model do wyboru
+    zrodlo: wytyczna inwestora 2026-12-19 (oświetlenie centralne); obliczenie gab_dane.oblicz()
   MEB-PUFA-WIAT:
     kat: Meble
     prod: Noti / Sits
@@ -1058,97 +1136,90 @@ meble:
   O01:
   - '1.04'
   - biurko
-  - 15620
-  - -4620
-  - 1600
+  - 15775
+  - -4640
+  - 1800
   - 800
   - 750
   - S
-  - Biurko Rafała 160×80×75 (ujednolicony gabaryt E2, do pomiaru z natury), 34″ + korytko kabli
+  - Biurko 180×80 z elektryczną regulacją 620…1270 (pamięć pozycji), blat dąb F2 25, kosz kablowy; monitor 49″ 32:9 na ramieniu
+    + lampka monitorowa, laptop na podstawce z lewej
   - I
   - MEB-BIURKO-GAB
   O02:
   - '1.04'
   - fotel_biur
-  - 16100
-  - -5340
-  - 640
-  - 640
-  - 1060
+  - 16325
+  - -5350
+  - 700
+  - 700
+  - 1250
   - N
-  - Fotel ergonomiczny Profim AccisPro (szałwia)
+  - Fotel ergonomiczny na kółkach (siatka, zagłówek, podłokietniki 4D), kółka miękkie do paneli; oś fotela = oś monitora x
+    16,675
   - I
   - MEB-FOTEL-GAB
   O03:
   - '1.04'
   - sofa_gosc
-  - 15490
-  - -7350
-  - 2000
-  - 880
-  - 840
+  - 15050
+  - -7324
+  - 2050
+  - 990
+  - 850
   - N
-  - Sofa gościnna rozkładana 200×88 (po rozłożeniu 200×195 — sprawdzony tryb gościnny)
+  - Kanapa 3-os. rozkładana DL 2050×990 przy ścianie łazienki, spanie 2000×1450 (do y −5,85) = obrys przyszłego łóżka 140×200
+    (wariant S)
   - II
   - MEB-SOFA-GAB
   O05:
   - '1.04'
-  - szafa_pok
-  - 13916
-  - -4789
-  - 550
-  - 1000
-  - 2400
-  - E
-  - Szafa gościnna 100×55×240 (F1/F2) z LED G2 na kontaktronie
-  - II
-  - na wymiar
-  O06:
-  - '1.04'
   - regal_gab
-  - 13916
-  - -5940
-  - 340
-  - 1150
+  - 13915
+  - -4784
+  - 450
+  - 800
   - 2200
   - E
-  - 'Regał gabinetowy 115×34×220: dolna strefa zamknięta + otwarte półki (tło wideorozmów)'
+  - Witryna LEGO 800×450×2200 (model domu — uproszczenie regałem): 6 poziomów co 270, drzwi VSG z filtrem UV, LED W1 4000
+      K CRI ≥ 95
   - II
-  - na wymiar
-  O07:
+  - MEB-WITRYNA-LEGO
+  O06:
   - '1.04'
-  - panel_aku
-  - 13916
-  - -7100
-  - 45
-  - 1100
-  - 1800
+  - komoda_rtv
+  - 13915
+  - -6424
+  - 450
+  - 1600
+  - 780
   - E
-  - Panel akustyczny filcowo-tkaninowy w ramie dębowej (tło kamer i redukcja pogłosu)
+  - Komoda na dokumenty 1600×450×780 — M1 drukarka 3D Bambu Lab P1S + AMS (góra +1,49) z szufladą-suszarką filamentów, M2
+    teczki A4, M3 segregatory; cokół z LED nocnym
   - II
-  - na wymiar
+  - MEB-KOMODA-GAB
   O08:
   - '1.04'
-  - stolik_pom
-  - 14960
-  - -7300
+  - szafka_noc
+  - 17150
+  - -7329
   - 450
-  - 450
-  - 500
+  - 400
+  - 550
   - N
-  - Stolik pomocniczy dębowy Ø45 przy sofie gościnnej
+  - Stolik przy kanapie = przyszła szafka nocna (KL4, GN8, GN8a, LN01 przy nim), lampka nocna z abażurem
   - II
-  - na wymiar
+  - MEB-STOLIK-GAB
   O09:
   - '1.04'
   - dywan
-  - 15200
-  - -6400
-  - 2100
-  - 1500
+  - 14850
+  - -6800
+  - 2000
+  - 1300
   - 12
   - N
-  - Dywan wełniany tkany na płasko 210×150 (akustyka)
+  - Dywan wełniany 2000×1300 (poza strefą kółek fotela)
   - II
   - proponowany
   L01:
@@ -1160,9 +1231,10 @@ meble:
   - 520
   - 850
   - S
-  - Zabudowa od ściany do ściany 196 cm (bez słupka!), fornir dąb F2, 2×2 pełne szuflady (bez półek), LED nocny Ł3 pod spodem
-    + blat Corian Glacier White z 2 zintegrowanymi umywalkami (wolny blat 27/38/27 cm) + szafka lustrzana 196×105 (3 pasy
-    LED Ł2, W1, GN89) na płytce ryflowanej
+  - Zabudowa od ściany do ściany 196 cm (bez słupka), fornir dąb F2, 2×2 pełne szuflady, LED nocny Ł3 pod spodem + ZATWIERDZONY
+    blat Corian Glacier White z 2 umywalkami (baterie Hansgrohe Talis E 110 stal szczotkowana) + szafka lustrzana 196×105
+    (gładkie lustra BEZ LED na szkle! LED Ł2d pod szafką + LED Ł2g w suficie GK nad szafką + ukryte gniazda 2×2 pod spodem
+    i 2×1 wewnątrz)
   - II
   - SAN-UMYW-CORIAN196
   L02:
@@ -1172,13 +1244,13 @@ meble:
   - -10974
   - 1790
   - 1090
-  - 2050
+  - 2000
   - N
-  - Zamknięta kabina przesuwna 179×109 netto (181×110 w tynku) na całą szerokość ściany S (stała tafla E 92,5 cm + drzwi przesuwne
-    W 89,5 cm, przejście ~80 cm, 0 kolizji z WC/drzwiami), odpływ liniowy Viega 800, Raindance S 300, długa wnęka LED SW14
-    120×32×11 cm (h+115..+147) + profil wtynkowy LED 10 mm w suficie
+  - Kabina Radaway Essenza Pro DWJ 179×200 (stal szczotkowana, szkło 8 mm: ścianka stała E 99 cm + drzwi uchylne W 80 cm na
+      zawiasach szkło-szkło otwierane na zewnątrz bez kolizji z WC/ręcznikami), odpływ Viega 800, Raindance S 300 stal szczotk.,
+      wnęka LED SW14 OD ŚCIANY DO ŚCIANY 179×32×11 cm + pływający sufit GK z obwodowym LED 2700K
   - II
-  - SAN-KABINA-181x110
+  - SAN-KABINA-RADAWAY-DWJ
   L03:
   - '1.05'
   - stelaz_laz
@@ -1186,35 +1258,37 @@ meble:
   - -10974
   - 210
   - 1805
-  - 2800
+  - 2660
   - W
   - Ciągła przedścianka instalacyjna E gł. 20 cm (bez kucia ściany nośnej SZ!): iBox/Raindance w kabinie + Geberit Duofix
-      Sigma 112 (półka +120 cm) + zlicowana szafka dębowa nadstelażowa (h 122–265 cm)
+      Sigma 112 (przycisk stal szczotkowana, półka +120 cm) + zlicowana szafka dębowa nadstelażowa do sufitu GK (h 122–264,5
+      cm)
   - I
   - SAN-STELAZ-WC
   L04:
   - '1.05'
   - wc
-  - 16855
-  - -9710
-  - 560
-  - 370
+  - 16885
+  - -9705
+  - 530
+  - 360
   - 415
   - W
-  - Miska WC Villeroy & Boch Subway 2.0 (oś y=-9525, po 36 cm do szkła i okna) + bidetta Hansgrohe BD1 (h+68) + rezerwa GN90
+  - Miska WC Geberit Acanto rimless (gładka ceramika BEZ ryflowania, oś y=-9525) + bidetta Hansgrohe BD1 (stal szczotk.) +
+    uchwyt papieru stal szczotk. + rezerwa GN90
   - II
-  - SAN-MISKA-WC
+  - SAN-MISKA-WC-GEBERIT
   L05:
   - '1.05'
   - wieszaki
   - 15625
   - -9845
   - 60
-  - 290
+  - 360
   - 1700
   - E
-  - Listwa dębowa z 3 haczykami na ręczniki kąpielowe (h+168 cm, bezpieczna strefa wiercenia nad pętlą ścienną CO02.06 h+30..+155
-    cm) + 2 haczyki na ręczniki do rąk przy umywalce
+  - Rozszerzona listwa dębowa z 4 haczykami ze stali szczotkowanej (po rezygnacji z tabletu PN1; h+168 cm, bezpieczna strefa
+    wiercenia nad CO02.06!) + 2 haczyki na ręczniki do rąk przy umywalce
   - II
   - proponowany
   G01:
@@ -1674,37 +1748,20 @@ korekta_salon_109:
 karnisze_extra:
   K-O4N:
     rect:
-    - 14250
-    - -3934
-    - 16050
+    - 13915
+    - -3944
+    - 15775
     - -3784
     z:
     - 2650
     - 2800
     pom: '1.04'
     zaslona:
-      od: 14270
-      do: 16030
-      pakiet_l: 280
-      pakiet_p: 280
-    led: G3a
-    naped: null
-  K-O3E:
-    rect:
-    - 17475
-    - -6019
-    - 17625
-    - -4419
-    z:
-    - 2650
-    - 2800
-    pom: '1.04'
-    zaslona:
-      od: -6000
-      do: -4440
-      pakiet_l: 260
-      pakiet_p: 260
-    led: G3b
+      od: 13935
+      do: 15755
+      pakiet_l: 460
+      pakiet_p: 0
+    led: G3
     naped: null
   K-O4S:
     rect:
@@ -1965,7 +2022,7 @@ sanitarne:
     zrodlo: PW IS
   U1A:
     pom: '1.05'
-    opis: Umywalka Corian zach. (blat 196 od ściany do ściany, bateria Hansgrohe Talis E 110)
+    opis: Umywalka Corian zach. ZATW. (blat 196, bateria Hansgrohe Talis E 110 stal szczotkowana)
     xy:
     - 16170
     - -7640
@@ -1976,10 +2033,10 @@ sanitarne:
     cyrk: true
     dl_kan_m: 2.1
     pion: Kolektor K2
-    zrodlo: E5-05 / Spotkanie 09.11.2026
+    zrodlo: Spotkanie 09.11.2026 + Decyzja W2 2026-12-19
   U1B:
     pom: '1.05'
-    opis: Umywalka Corian wsch. (blat 196 od ściany do ściany, bateria Hansgrohe Talis E 110)
+    opis: Umywalka Corian wsch. ZATW. (blat 196, bateria Hansgrohe Talis E 110 stal szczotkowana)
     xy:
     - 17070
     - -7640
@@ -1990,10 +2047,10 @@ sanitarne:
     cyrk: true
     dl_kan_m: 1.2
     pion: Kolektor K2
-    zrodlo: E5-05 / Spotkanie 09.11.2026
+    zrodlo: Spotkanie 09.11.2026 + Decyzja W2 2026-12-19
   WC1:
     pom: '1.05'
-    opis: Miska WC V&B Subway 2.0 na stelażu Geberit Duofix Sigma 112 (przedścianka 20 cm)
+    opis: Miska WC Geberit Acanto gładka rimless na stelażu Duofix Sigma 112 (przedścianka 20 cm)
     xy:
     - 17480
     - -9525
@@ -2004,10 +2061,10 @@ sanitarne:
     cyrk: false
     dl_kan_m: 1.8
     pion: Kolektor K2
-    zrodlo: PW IS + E5-05
+    zrodlo: PW IS + Decyzja W2 2026-12-19
   BD1:
     pom: '1.05'
-    opis: Bidetta podtynkowa Hansgrohe (ZW+CW, przedścianka WC)
+    opis: Bidetta podtynkowa Hansgrohe stal szczotkowana (ZW+CW, przedścianka WC)
     xy:
     - 17480
     - -9760
@@ -2018,10 +2075,10 @@ sanitarne:
     cyrk: false
     dl_kan_m: 0.0
     pion: —
-    zrodlo: E5-05 WS-E5-37
+    zrodlo: E5-05 + Decyzja W2 2026-12-19
   N1:
     pom: '1.05'
-    opis: Kabina zamknięta przesuwna 181×110 (ściana S) + odpływ liniowy Viega 800 + Raindance S 300 (przedścianka E)
+    opis: Kabina Radaway Essenza Pro DWJ 179×200 drzwi uchylne (stal szczotk.) + Viega 800 + Raindance S 300
     xy:
     - 17320
     - -10430
@@ -2032,7 +2089,7 @@ sanitarne:
     cyrk: true
     dl_kan_m: 1.4
     pion: Kolektor K2
-    zrodlo: 00_Bagnówka (1).pdf + Spotkanie 09.11.2026
+    zrodlo: 00_Bagnówka (1).pdf + Decyzja W2 2026-12-19
   WC2:
     pom: '1.08'
     opis: Miska WC V&B na stelażu Geberit Duofix z AAV
@@ -2296,9 +2353,9 @@ ogrzewanie:
     pom: '1.05'
     typ: scienne
     rozstaw: 100
-    pow_m2: 2.08
-    dl_m: 28.5
-    q_w: 195
+    pow_m2: 2.16
+    dl_m: 29.8
+    q_w: 205
     chlodz: false
     ts: TS05
     listwa: LS02.Z2
@@ -2306,9 +2363,9 @@ ogrzewanie:
     - 15615
     - -10930
     - 15660
-    - -9550
-    uwagi: Ściana zach. SW15 — Strefa A w kabinie (-10930..-9930, h+30..+200) + Strefa B pod wieszakami (-9850..-9550, h+30..+155).
-      BEZPIECZNE WIERCENIE wieszaków h+160..+205 cm!
+    - -9480
+    uwagi: Ściana zach. SW15 — Strefa A w kabinie (-10930..-9930, h+30..+200) + Strefa B pod wieszakami (-9850..-9480, h+30..+155).
+      BEZPIECZNE WIERCENIE 4 wieszaków h+160..+205 cm!
   CO02.07:
     rozdz: CO02
     pom: '1.06'
