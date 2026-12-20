@@ -43,7 +43,7 @@ sanitarne:
     zrodlo: P4 F — ZGODA Z-4
   PR1:
     pom: '1.03'
-    opis: Pralka i kondensat suszarki przy KS1. Zawór i syfon za zdejmowaną maskownicą R07 od strony okna. Sprawdzić węże, wysokość odpływu i wyprowadzenie rewizji KS1 +300 do R07.
+    opis: Pralka i kondensat suszarki przy KS1. Zawór i syfon za zdejmowaną maskownicą R07 od strony okna. Węże z zapasem 700 mm na wysuw serwisowy tacy. Sprawdzić węże, wysokość odpływu i wyprowadzenie rewizji KS1 +300 do R07.
     xy:
     - 12520
     - -5025

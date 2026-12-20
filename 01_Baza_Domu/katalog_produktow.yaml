@@ -132,6 +132,8 @@ produkty:
     wym: 598×590×845
     zawias: L
     glebokosc_otwarte: 1090
+    glebokosc_z_drzwiami: 648
+    masa_kg: 75.6
     mat: biel / czarny panel
     cena_pln: 3600
     status: W3 referencyjny, budżet z W2 do weryfikacji
@@ -143,10 +145,22 @@ produkty:
     wym: 598×613×842
     zawias: P
     glebokosc_otwarte: 1105
+    glebokosc_z_drzwiami: 651
+    masa_kg: 56.8
     mat: biel / czarny panel
     cena_pln: 3900
     status: W3 referencyjny, budżet z W2 do weryfikacji
     zrodlo: https://media3.bosch-home.com/Documents/specsheet/pl-PL/WQB245ASPL.pdf
+  AGD-PROWADNICE:
+    kat: AGD
+    prod: Accuride
+    model: DZ9308-0026L, prowadnica z blokadą w obu położeniach (para na urządzenie)
+    wym: 660×19×76
+    wysuw: 660
+    nosnosc_kg: 227
+    mat: stal ocynkowana
+    status: W6 referencja do wysuwu serwisowego pralki i suszarki, dobór ślusarza, brak wyceny
+    zrodlo: 'https://uk.rs-online.com/web/p/rack-rails/8765875, wymiary i obciążenia serii https://www.albeco.com.pl/pl/katalog/preview/accuride_DP9301-epc.pdf'
   AGD-LODOWKA:
     kat: AGD
     prod: Haier

@@ -269,8 +269,23 @@ def build_joinery_panels():
             f = Y['funkcje_pom'][pom]
             cfg = f['blat']
             z = h-cfg['gr']
-            des(0, w, 0, d, z, h, 'dab', 'blat nad wolnymi koszami')
-            des(w-cfg['bok'], w, 0, d, 0, z, 'len', 'podpora przy pralce')
+            ab = f['agd']['blat']
+            des(0, w-cfg['bok'], 0, d, z, h, 'dab', 'blat nad wolnymi koszami')
+            # Wspólny bok niesie też blat nad pralką i suszarką.
+            des(w-cfg['bok'], w, d-ab['glebokosc_boku'], d, 0, ab['gora']-ab['gr'], 'len', 'bok przy pralce pod oba blaty')
+            # Otwarta szafka nad suszarką ścienną, bez frontów.
+            cb = f['wiszaca']
+            c0, c1 = (v-y for v in cb['y'])
+            z0, z1 = cb['z']
+            tp, cd = cb['plyta'], cb['glebokosc']
+            tyl = d-cb['plecy']
+            for side in (c0, c1-tp):
+                des(side, side+tp, d-cd, d, z0, z1, 'len', 'bok szafki otwartej')
+            for zz in (z0, z1-tp):
+                des(c0+tp, c1-tp, d-cd, tyl, zz, zz+tp, 'len', 'wieniec szafki otwartej')
+            des(c0+tp, c1-tp, tyl, d, z0, z1, 'len', 'plecy szafki otwartej')
+            for zz in cb['polki']:
+                des(c0+tp, c1-tp, d-cd+5, tyl, zz, zz+cb['polka_gr'], 'dab', f'półka szafki otwartej +{zz}')
             # Osłona zdejmowana od frontu, kanał WK-01 pozostaje niezależny.
             ch = f['zsyp']
             width, depth = ch['odbiornik']
@@ -284,9 +299,13 @@ def build_joinery_panels():
             des(a+2,b-2,d-depth,d-depth+t_p,za+3,zb-3,'len','klapa odbioru')
         elif t == 'pralka_susz' and pom == '1.03':
             ag = Y['funkcje_pom'][pom]['agd']
+            wt = ag['blat']
+            des(0, w, 0, d, wt['gora']-wt['gr'], wt['gora'], 'dab', 'blat nad pralką i suszarką')
+            des(w-wt['bok'], w, d-wt['glebokosc_boku'], d, ag['podest'], wt['gora']-wt['gr'], 'len', 'podpora blatu przy oknie')
             for j in range(2):
                 x1 = j*w/2
                 des(x1+2, x1+w/2-2, 0, 19, 100, ag['podest']-46, 'len', 'panel pod podestem')
+                des(x1+2, x1+w/2-2, 0, ag['wysuw']['czolo'], ag['podest']-42, ag['podest'], 'dab', 'czoło tacy wysuwnej')
             for z in ag['polki']:
                 des(10, w-10, d-ag['glebokosc_polek'], d-15, z, z+ag['grubosc'], 'dab', f'półka na szynach +{z}')
         elif t == 'zrzut_kosz':
@@ -365,6 +384,7 @@ def build_joinery_panels():
             des(a+b, w-b, u+50, d, 0, base, 'cokol', 'cokół szafki')
             for pos in [base, z-b, h-b]:
                 des(a+b, w-b, u+v+3, d, pos, pos+b, 'len', 'wieniec '+str(pos))
+            des(a+b, w-b, u+v+3, d, q-9, q+9, 'len', 'przegroda pozioma z przepustem kabli')
             for pos in cfg['polki']:
                 des(a+b+1, w-b-1, u+40, d-30, pos, pos+b, 'dab', 'suche akcesoria '+str(pos))
             mid = (a+w-b)/2

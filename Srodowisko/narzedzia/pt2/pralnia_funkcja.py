@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 import yaml
+from shapely import affinity
 from shapely.geometry import LineString, Point, box
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -84,7 +85,47 @@ class Pralnia:
         y1 = self.top.bounds[1]-cfg['bok']-3
         span = (y1-y0-3)/2
         t = cfg['front']
-        return [box(x,y0,x+span,y0+t),box(x,y1-t,x+span,y1)]
+        # Lewy front otwiera się do ściany SW10, prawy szerzej, przed wnękę nad blatem.
+        out = []
+        for pivot, sign, kat in zip((y0,y1),(1,-1),cfg['kat_otwarcia']):
+            closed = box(x-t, min(pivot,pivot+sign*span), x, max(pivot,pivot+sign*span))
+            out.append(affinity.rotate(closed, -sign*kat, origin=(x,pivot)))
+        return out
+
+    @property
+    def slides(self):
+        return self.catalog[self.f['agd']['wysuw']['prowadnica']]
+
+    @property
+    def pulled(self):
+        """Nazwa, korpus po wysunięciu, lico drzwi po wysunięciu, para nóżek przy czole tacy."""
+        cfg = self.f['agd']
+        travel = self.slides['wysuw']
+        front = self.shapes['R01'].bounds[2]+travel
+        for name, body, *_ in self.machines:
+            spec = self.catalog[cfg[name]['produkt']]
+            x0,y0,x1,y1 = body.bounds
+            leg = front-cfg['wysuw']['podpora_od_krawedzi']
+            yield (name, box(x0+travel,y0,x1+travel,y1), x0+travel+spec['glebokosc_z_drzwiami'],
+                   [Point(leg,y0+60),Point(leg,y1-60)])
+
+    def statecznosc(self, name):
+        """Moment trzymający do wywracającego bez nóżek i kotwy, obrót wokół przedniej krawędzi stelaża."""
+        cfg = self.f['agd']
+        w = cfg['wysuw']
+        depth = self.shapes['R01'].bounds[2]-self.w
+        edge = depth-w['czolo']
+        mass = {n:(self.catalog[cfg[n]['produkt']]['masa_kg'], b.centroid.x-self.w) for n,b,*_ in self.machines}
+        other = next(v for k,v in mass.items() if k!=name)
+        m, x = mass[name]
+        travel = self.slides['wysuw']
+        over = m*(x+travel-edge)+w['taca_kg']*(depth/2+travel-edge)
+        return (other[0]*(edge-other[1])+w['stelaz_kg']*(edge-depth/2)+w['taca_kg']*(edge-depth/2))/over
+
+    @property
+    def cabinet(self):
+        cfg = self.f['wiszaca']
+        return box(self.w, cfg['y'][0], self.w+cfg['glebokosc'], cfg['y'][1])
 
     @property
     def equipment(self):
@@ -106,7 +147,9 @@ class Pralnia:
         return dict(agd=folded-front, otwarte=folded-max(m[-1] for m in self.machines),
                     prasowanie=self.ironing.bounds[0]-front, blat=self.e-top,
                     kosz=self.e-max(v.bounds[2] for _,v,_ in self.baskets)-self.f['blat']['wyjecie'],
-                    serwis=self.e-top)
+                    serwis=self.e-top,
+                    wysuw=folded-max(v[2] for v in self.pulled),
+                    tyl=next(self.pulled)[1].bounds[0]-top)
 
     def errors(self):
         g, f, lim = self.shapes, self.f, self.limits
@@ -127,11 +170,11 @@ class Pralnia:
             err.append('R07 w świetle O3')
         z = f['zsyp']
         x, y = z['os']
-        a, b = z['odbiornik']
-        catcher = box(x-a/2, y-b/2, x+a/2, y+b/2)
+        a, b = z['odbiornik']       # szerokość wzdłuż ściany, głębokość
+        catcher = box(x-b/2, y-a/2, x+b/2, y+a/2)
         if not g['R02'].covers(catcher) or min(a,b) < z['fi'] or f['suszenie']['y'][1] >= catcher.bounds[1]:
             err.append('WK-01 poza R02 lub przy suszarce')
-        if any(v < minimum for v, minimum in zip([self.top.bounds[3]-self.top.bounds[1], self.rows['R02'][4],
+        if any(v < minimum for v, minimum in zip([self.top.bounds[3]-self.top.bounds[1]-f['blat']['bok'], self.rows['R02'][4],
                 z['spod']-self.rows['R02'][6]], lim['czynny_blat'])):
             err.append('zajęty blat')
         if (self.top.area != self.top.envelope.area or self.top.bounds[1] != g['R-TECH'].bounds[3]
@@ -189,6 +232,52 @@ class Pralnia:
             err.append('separacja suszarki i RPral')
         if xx+yy-ry>=self.e or dryer['wysieg']>self.rows['R02'][4]:
             err.append('wysięg nad przejściem')
+        # Otwarta szafka między boczną ścianą szafy a obudową zsypu, suszarka ścienna pod nią.
+        cab=f['wiszaca']
+        cy,cy1=cab['y']
+        cz,cz1=cab['z']
+        if not (sep[4]<=cy<=sy<ey<=cy1<=catcher.bounds[1]):
+            err.append('suszarka poza szafką wiszącą')
+        if cz-dryer['z']-dryer['wysokosc']/2<lim['nad_pretami'] or cz1>self.height or cab['glebokosc']>=self.rows['R02'][4]:
+            err.append('szafka wisząca')
+        if [cz,*cab['polki']]!=f['agd']['polki']:
+            err.append('linia półek')
+        # Blat nad AGD i wysuw serwisowy.
+        ag=f['agd']
+        wt=ag['blat']
+        under=wt['gora']-wt['gr']
+        if any(under-ag['podest']-h<lim['nad_agd'] for _,_,h,*_ in self.machines):
+            err.append('blat za nisko nad AGD')
+        if min(ag['polki'])-wt['gora']<lim['nad_blatem_agd']:
+            err.append('półka za nisko nad blatem AGD')
+        ys=sorted(v for _,b,*_ in self.machines for v in b.bounds[1::2])
+        left, right = g['R01'].bounds[1], g['R01'].bounds[3]-wt['bok']
+        if min(ys[0]-left, ys[2]-ys[1], right-ys[3])<lim['luz_agd']:
+            err.append('luz boczny AGD')
+        sl=self.slides
+        ln=int(sl['wym'].split('×')[0])
+        depth=g['R01'].bounds[2]-self.w
+        if ln+ag['wysuw']['czolo']+30>depth or wt['glebokosc_boku']>self.rows['R02'][4]:
+            err.append('prowadnice w podeście')
+        for name,body,tip,legs in self.pulled:
+            spec=self.catalog[ag[name]['produkt']]
+            if self.w+ag['rezerwa_tyl']+spec['glebokosc_z_drzwiami']>g['R01'].bounds[2]:
+                err.append('drzwi przed blatem '+name)
+            if sl['nosnosc_kg']<lim['zapas_prowadnic']*(spec['masa_kg']+ag['wysuw']['taca_kg']):
+                err.append('nośność prowadnic '+name)
+            if tip>=g['R06'].bounds[0] or any(body.intersects(g[k]) for k in ('R02','R07','R08','R06')):
+                err.append('wysuw zablokowany '+name)
+            wp=Point(self.water['WP1']['xy'])
+            if any(p.distance(wp)<120 for p in legs):
+                err.append('podpora na wpuście '+name)
+            if body.centroid.x>=legs[0].x:
+                err.append('podpora nie trzyma '+name)
+        if m['tyl']<lim['tyl_po_wysunieciu']:
+            err.append('brak dostępu za pralkę')
+        if sc['blenda']+3-sc['uchwyt']<lim['luz_uchwytu']:
+            err.append('uchwyt uderza w ścianę')
+        if self.points['KL-1.03'][2]-40-g['R-TECH'].bounds[2]<lim['klawisz_od_frontu']:
+            err.append('klawisz przy szafie')
         if not g['R07'].contains(Point(self.water['PR1']['xy'])):
             err.append('PR1 poza rewizją')
         r = lim['osoba']/2
@@ -215,8 +304,11 @@ class Pralnia:
         # Obwiednia skrzydła D z rezerwą na grubość.
         if min(Point(hx,hy).distance(v) for v in [left,right,steel]) < self.door['skrzydlo']['szer']+44:
             err.append('front w ruchu wejścia')
-        route('szafka i RPral',[(12900,-7900),(12690,-7900)], [left,right,steel])
+        route('szafka i RPral',[(12900,-7850),(12650,-7850)], [left,right,steel])
         route('CO02',[(12700,co[1]),(12700,co[4])], [baskets[0][1]])
+        # Przy wysuniętej pralce technik pracuje od strony wejścia.
+        out=next(self.pulled)
+        route('serwis AGD',entry+[(12900,-6700),(12600,-6700)],[box(*out[1].bounds[:2],out[2],out[1].bounds[3])])
         route('żelazko', entry+[(12800,-6640),(12800,-5600)], [self.ironing])
         for _,basket,_ in baskets:
             x0,y0,x1,y1=basket.bounds
@@ -274,11 +366,11 @@ def scenariusze_pralni(meble):
     m, lim = p.measures(), p.limits
     issues = p.errors()
     if issues:
-        raise ValueError('1.03 W5: '+', '.join(issues))
+        raise ValueError('1.03 W6: '+', '.join(issues))
     return [
         ['SC-05','1.03','Przeładunek, oba bębny otwarte do 90°',m['otwarte'],lim['osoba'],'OK',f"Deska złożona. Zamknięte AGD {m['agd']} mm, prasowanie {m['prasowanie']} mm."],
         ['SC-06','1.03','Odbiór WK-01 i wyjęcie kosza z posadzki',m['kosz'],lim['osoba'],'OK',f"Kosze pod blatem {m['blat']} mm."],
-        ['SC-07','1.03','Obsługa CO02 i RPral na SW09',m['serwis'],lim['droga'],'OK','CO02 po odstawieniu 3 koszy. RPral oddzielnie przy wejściu, do oceny WE.']]
+        ['SC-07','1.03','Obsługa CO02 i RPral na SW09',m['serwis'],lim['droga'],'OK',f"CO02 po odstawieniu 3 koszy. RPral oddzielnie przy wejściu, do oceny WE. Pralka wysuwana o {p.slides['wysuw']} mm, za nią {m['tyl']:.0f} mm od strony blatu."]]
 
 
 if __name__ == '__main__':

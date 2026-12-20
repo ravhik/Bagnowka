@@ -1,4 +1,4 @@
-"""W5 • materiały i powłoka rozwinięte na podstawie lokalnej sceny pralni W2."""
+"""W6 • materiały i powłoka rozwinięte na podstawie lokalnej sceny pralni W2."""
 import bpy
 import bmesh
 import math
@@ -8,7 +8,7 @@ from types import SimpleNamespace
 import json
 
 ROOT = Path(__file__).resolve().parents[3]
-OUT = ROOT/'Srodowisko/_build/W5/widoki'
+OUT = ROOT/'Srodowisko/_build/W6/widoki'
 D = SimpleNamespace(**json.loads((OUT/'scena.json').read_text('utf8')))
 POLYHAVEN = ROOT / "Srodowisko" / "biblioteka" / "zewnetrzne" / "polyhaven"
 HDRI = Path(bpy.utils.system_resource("DATAFILES")) / "studiolights" / "world"

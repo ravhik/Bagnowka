@@ -76,7 +76,7 @@ poddasze_pd10:
 pralnia:
   rezerwa_din_proc: 30
   ks_otulina_i_plyta: 40
-  zrodlo: "Założenia ergonomii 1.03 W5. Osobna szafka przy wejściu, cztery kosze bez prowadnic wg decyzji o koszach na posadzce. Przejście wg uklady-funkcjonalne, osoba Ø600 wg scenariuszy domu. Pozostałe wartości projektowe, do próby 1:1."
+  zrodlo: "Założenia ergonomii 1.03 W6. Osobna szafka przy wejściu, cztery kosze bez prowadnic wg decyzji o koszach na posadzce. Przejście wg uklady-funkcjonalne, osoba Ø600 wg scenariuszy domu. Pozostałe wartości projektowe, do próby 1:1."
   droga: 900
   osoba: 600
   prasowanie: 750
@@ -86,6 +86,14 @@ pralnia:
   kosze_od_co: 50
   zawias_od_osi: 220
   luz_gniazda: 100
+  nad_pretami: 120           # od góry suszarki ściennej do dna otwartej szafki
+  nad_agd: 20                # regulacja nóżek Bosch 12 + luz na wysuw
+  nad_blatem_agd: 300        # butelki na blacie +1350 pod pierwszą półką
+  luz_agd: 10                # między obudową a podpora blatu przy wysuwie
+  tyl_po_wysunieciu: 100     # szczelina na rękę za pralką od strony blatu
+  zapas_prowadnic: 2
+  luz_uchwytu: 5             # otwarty front szafy przy ścianie SW10
+  klawisz_od_frontu: 100
 
 poddasze_pd11:
   zrodlo: "PW IS CO-02 i opis §5.3, PW K-2 i K-18, karta PE-Xa 16x2, założenia projektowe PD11"

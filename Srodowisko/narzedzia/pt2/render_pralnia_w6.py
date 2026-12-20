@@ -1,5 +1,5 @@
-"""Blender 5.2 • pralnia W5. Najpierw uruchom pralnia_wiz.py w Pythonie projektu.
-blender -b --factory-startup --python-exit-code 1 -P render_pralnia_w5.py -- abcde 1920 144
+"""Blender 5.2 • pralnia W6. Najpierw uruchom pralnia_wiz.py w Pythonie projektu.
+blender -b --factory-startup --python-exit-code 1 -P render_pralnia_w6.py -- abcdefgh 1920 144
 """
 from pathlib import Path
 import sys
@@ -39,12 +39,12 @@ def mesh(n, pts, faces, m, thickness=0, smooth=True):
     return obj
 
 
-def loft(n, rings, m, thick=0, cap=False):
+def loft(n, rings, m, thick=0, cap=False, flat=False):
     k=len(rings[0])
     faces=[(i*k+j,i*k+(j+1)%k,(i+1)*k+(j+1)%k,(i+1)*k+j) for i in range(len(rings)-1) for j in range(k)]
     if cap:
         faces.extend([tuple(reversed(range(k))),tuple(range((len(rings)-1)*k,len(rings)*k))])
-    return mesh(n,[v for r in rings for v in r],faces,m,thick)
+    return mesh(n,[v for r in rings for v in r],faces,m,thick,not flat)
 
 
 def curve(n, pts, rad, m):
@@ -132,43 +132,51 @@ def szafka(service):
     sc=tech['szafka']
     _,a,_,b,h=D.meble['R-TECH']
     x=W+sc['glebokosc']
+    bl,t=sc['blenda'],sc['bok']
     panel('Bok od prania',tech['przegroda'])
-    panel('Blenda',(x-19,a,0,x,a+20,h))
-    panel('Bok',(W,a+20,0,x-22,a+38,h))
-    panel('Cokół',(W,a+38,0,x-50,b-18,80),'stal_c')
-    for z in (80,882,h-18,*sc['polki']):
-        panel('Półka',(W,a+38,z,x-40,b-18,z+18),'dab_blat' if z in sc['polki'] else 'korpus')
-    mid=(a+20+b-18)/2
-    for l,r,sign in [(a+23,mid-1.5,1),(mid+1.5,b-21,-1)]:
-        for i,(lo,hi) in enumerate([(83,898),(902,2118.5),(2121.5,h-3)]):
-            if service and i<2:
-                y=l if sign==1 else r
-                panel('Front otwarty',(x,min(y,y+19*sign),lo,x+r-l,max(y,y+19*sign),hi))
-                for z in [lo+95,hi-95]:
-                    panel('Zawias',(x-44,y-6,z-18,x+29,y+7,z+18),'stal')
-                rod('Uchwyt',(x+r-l-31,y-13*sign,lo+108),(x+r-l-31,y-13*sign,lo+232),5,'braz')
-                continue
+    panel('Blenda',(x-19,a,0,x,a+bl,h))
+    panel('Bok',(W,a+bl,0,x-22,a+bl+t,h))
+    panel('Cokół',(W,a+bl+t,0,x-50,b-t,sc['cokol']),'stal_c')
+    for z in (sc['cokol'],sc['wieniec']-t,h-t,*sc['polki']):
+        panel('Półka',(W,a+bl+t,z,x-40,b-t,z+t),'dab_blat' if z in sc['polki'] else 'korpus')
+    # Pozioma przegroda oddziela pole RPral od pola LZ1 i baterii.
+    panel('Przegroda pozioma',(W,a+bl+t,sc['podzial']-9,x-22,b-t,sc['podzial']+9),'korpus')
+    wys=sc['uchwyt']-5
+    y0,y1=a+bl+3,b-t-3
+    span=(y1-y0-3)/2
+    for pivot,sign,kat in zip((y0,y1),(1,-1),sc['kat_otwarcia']):
+        l,r=sorted((pivot,pivot+sign*span))
+        for i,(lo,hi) in enumerate([(sc['cokol']+3,sc['wieniec']-2),(sc['wieniec']+2,sc['podzial']-1.5),(sc['podzial']+1.5,h-3)]):
+            przed=set(bpy.data.objects)
             panel('Front',(x-19,l,lo,x,r,hi))
             y=(r-27 if sign==1 else l+27)
             z=lo+170 if i else hi-169
-            curve('Uchwyt',[(x,y,z-62),(x+24,y,z-62),(x+24,y,z+62),(x,y,z+62)],5,'braz')
+            curve('Uchwyt',[(x,y,z-62),(x+wys,y,z-62),(x+wys,y,z+62),(x,y,z+62)],5,'braz')
             if i:
                 for j in range(5):
                     p=lo+83+j*14 if i==1 else 2530+j*14
                     panel('Szczelina',(x,(l+r)/2-85,p,x+1,(l+r)/2+85,p+4),'stal_c',.4)
+                    panel('Szczelina',(x-20,(l+r)/2-85,p,x-19,(l+r)/2+85,p+4),'stal_c',.4)
+            if i==1 and sign==1:
+                label('RPral',x+1,r-145,1150,16,'braz')
+            if service and i<2:
+                for zz in [lo+95,(lo+hi)/2,hi-95]:
+                    walec('Puszka zawiasu',(pivot+sign*23,zz),17,x-21,x-19,C['stal'],'x',28)
+                    panel('Ramię zawiasu',(x-62,pivot+sign*3,zz-9,x-20,pivot+sign*14,zz+9),'stal')
+                obrot(przed,(x,pivot),-sign*kat)
     if service:
-        for j,z in enumerate([99,379,649]):
+        for j,z in enumerate([sc['cokol'],*sc['polki']]):
             for k in range(2+j%2):
-                linen(W+180,a+235,z+51*k,275,238,['tk_bez','szalwia','tk_biala'][(j+k)%3],j+k)
+                linen(W+342,a+245,z+t+1+51*k,275,290,['tk_bez','szalwia','tk_biala'][(j+k)%3],j+k)
+            pojemnik(W+342,b-150,z+t+1,160,92,188)
         elektryka()
-    else:
-        label('RPral',x+1,mid-145,1150,16,'braz')
 
 
 def blat(mode):
     x,a,u,b,h=D.meble['R02']
-    panel('Blat dębowy',(x,a,h-32,u,b,h),'dab_blat',2)
-    panel('Bok przy pralce',(x,b-18,0,u,b,868))
+    wt=D.f['agd']['blat']
+    panel('Blat dębowy',(x,a,h-32,u,b-18,h),'dab_blat',2)
+    panel('Bok przy pralce',(x,b-18,0,x+wt['glebokosc_boku'],b,wt['gora']-wt['gr']))
     panel('Profil',(u-70,a,828,u-30,b-18,868),'korpus')
     co=D.technika['CO02']
     x0,y0,z0,x1,y1,z1=co
@@ -189,7 +197,7 @@ def blat(mode):
     for y in (l,r-18):
         panel('Bok zsypu',(x,y,z,x+d-18,y+18,D.H))
     panel('Maskownica',(x+d-18,l,q,x+d,r,D.H))
-    panel('Dno',(x,l,z,x+d-18,r,z+18),'korpus')
+    panel('Dno',(x,l+18,z,x+d-18,r-18,z+18),'korpus')
     if mode=='detal':
         panel('Otwarta klapa',(x+d-18,l,q-24,x+d+q-z-20,r,q-6))
         for y in [l+21,r-21]:
@@ -202,6 +210,7 @@ def blat(mode):
         panel('Klapa',(x+d-18,l+2,z+3,x+d,r-2,q-3))
         curve('Uchwyt',[(x+d,center-80,z+52),(x+d+25,center-80,z+52),(x+d+25,center+80,z+52),(x+d,center+80,z+52)],5,'braz')
     suszenie(mode)
+    szafka_otwarta(mode)
     if mode not in ('detal','serwis'):
         for j,m in enumerate(['tk_bez','tk_biala','szalwia']):
             linen(x+399,a+275,h+j*51,355,276,m,j)
@@ -234,93 +243,245 @@ def suszenie(mode):
 
 
 
-def agd():
+def obrot(przed, pivot, kat):
+    """Obrót nowych obiektów wokół pionowej osi zawiasu. Układ XY w mm, kąt w stopniach."""
+    p=Vector((*pivot,0))*MM
+    M=Matrix.Translation(p)@Matrix.Rotation(math.radians(kat),4,'Z')@Matrix.Translation(-p)
+    bpy.context.view_layer.update()
+    for o in set(bpy.data.objects)-przed:
+        if o.parent is None:
+            o.matrix_world=M@o.matrix_world
+
+
+def splot(x,y,z,dx,dy,h):
+    """Pleciony kosz na półkę, wymiary połówkowe."""
+    for j in range(int(h/6.4)+1):
+        zz=z+j*6.4
+        pts=[(x+u*(dx+j*.55),y+v*(dy+j*.5),zz+1.4*cos(t*6)) for t in (i*pi/40 for i in range(81)) for u,v in [rounded(t,.23)]]
+        curve('Plecionka',pts,3.8,'wiklina')
+    for t in range(0,80,2):
+        u,v=rounded(t*pi/40,.23)
+        rod('Osnowa',(x+u*dx,y+v*dy,z),(x+u*(dx+13),y+v*(dy+12),z+h),3.6,'lamowka')
+
+
+def pojemnik(x,y,z,dx,dy,h,m='canvas'):
+    """Materiałowy pojemnik bez pokrywy z uchwytem od frontu."""
+    rings=[]
+    for j in range(13):
+        zz=z+h*j/12
+        rings.append([(x+u*(dx+1.5*sin(j*.8+k*.3)),y+v*(dy+1.5*cos(j*.6+k*.2)),zz+(1.8*sin(k*.5) if j==12 else 0))
+                      for k in range(64) for u,v in [rounded(k*pi/32,.2)]])
+    loft('Pojemnik',rings,m,3)
+    curve('Obszycie',rings[-1]+[rings[-1][0]],2.6,'lamowka')
+    mat.sterta_ubran('Zapas',x,y,z+h*.45,dx*.8,dy*.8,h*.62,C['tk_biala'],int(x+y)%7)
+    curve('Uchwyt',[(x+dx+3+9*sin(t*pi),y+34*cos(t*pi),z+h*.62-28*sin(t*pi)) for t in (j/16 for j in range(17))],5,'skora')
+
+
+def szafka_otwarta(mode):
+    cb=D.f['wiszaca']
+    (a,b),(z0,z1)=cb['y'],cb['z']
+    t,u=cb['plyta'],W+cb['glebokosc']
+    for y in (a,b-t):
+        panel('Bok szafki',(W,y,z0,u,y+t,z1))
+    for z in (z0,z1-t):
+        panel('Wieniec szafki',(W,a+t,z,u,b-t,z+t))
+    panel('Plecy szafki',(W,a+t,z0+t,W+cb['plecy'],b-t,z1-t),'kaszmir',.4)
+    for z in cb['polki']:
+        panel('Półka szafki',(W+cb['plecy'],a+t,z,u-5,b-t,z+cb['polka_gr']),'dab_blat')
+    # Poziom dolny na rzeczy codzienne, wyżej zapasy.
+    z=z0+t+1
+    for j in range(4):
+        linen(W+182,a+178,z+j*51,262-j*4,262,['tk_bez','tk_biala','szalwia','tk_biala'][j],j+3)
+    sloik(W+205,a+402,z)
+    for j in range(2):
+        bottle(W+190,a+500+j*88,z,203-j*14,('but_biala','but_ziel')[j],('STAIN','SOFT')[j])
+    z=cb['polki'][0]+cb['polka_gr']+1
+    pojemnik(W+180,a+186,z,132,143,188)
+    pojemnik(W+180,a+489,z,132,143,188)
+    z=cb['polki'][1]+cb['polka_gr']+1
+    splot(W+178,a+190,z,126,142,185)
+    for j in range(5):
+        linen(W+182,a+486,z+j*51,268-j*3,262,['tk_biala','tk_bez'][j%2],j+11)
+
+
+def sloik(x,y,z):
+    ring=lambda r,q:[(x+r*cos(k*pi/24),y+r*sin(k*pi/24),z+q) for k in range(48)]
+    loft('Słój',[ring(r,q) for r,q in [(1,2),(48,2),(52,8),(52,128),(45,142),(45,150)]],'szklo_o',2)
+    walec('Pokrywka',(x,y),47,z+149,z+163,C['dab_blat'],seg=48)
+    for j in range(26):
+        t=j*2.4
+        r=12+26*((j*7)%10)/10
+        q=z+12+(j%9)*12
+        rod('Klamerka',(x+r*cos(t)-9,y+r*sin(t)-22*cos(j),q),(x+r*cos(t)+9,y+r*sin(t)+22*cos(j),q+10),4.5,'dab_blat')
+
+
+def prowadnica(y,travel):
+    """Trzy człony prowadnicy w osi y. Przy wysunięciu 660 człon środkowy w połowie drogi."""
+    z=398
+    L=D.wysuw['prowadnica'][0]
+    x=W+40
+    for n,(dx,h,g) in enumerate([(0,76,19),(travel/2,56,13),(travel,36,7)]):
+        panel('Prowadnica',(x+dx,y-g/2,z-h/2,x+dx+L,y+g/2,z+h/2),'stal' if n!=1 else 'chrom',1.2)
+        for j in range(8):
+            walec('Śruba',(x+dx+45+j*80,z),4.5,y-g/2-.8,y+g/2+.8,C['stal_c'],'y',10)
+
+
+def maszyna(n,x0,y0,x1,y1,h,zp):
+    y=(y0+y1)/2
+    for px in (x0+43,x1-49):
+        for py in (y0+47,y1-47):
+            walec('Stopka',(px,py),20,zp,zp+19,C['epdm'])
+    top=zp+h
+    z=zp+365
+    panel('Pokrywa',(x0,y0,top-13,x1+2,y1,top),'agd_biel',3)
+    # Jednolity płaszcz, otwór okrągły i rzeczywista wnęka za szkłem.
+    def ring(r,d,square=False):
+        kat=[j*pi/60 for j in range(120)]
+        if not square:
+            return [(x1+d,y+r*cos(t),z+r*sin(t)) for t in kat]
+        w2,gora,dol=(y1-y0)/2,top-142-z,z-zp-16
+        pts=[]
+        for t in kat:
+            k=min(w2/max(.0001,abs(cos(t))), (gora if sin(t)>0 else dol)/max(.0001,abs(sin(t))))
+            pts.append([x1+d,y+k*cos(t),z+k*sin(t)])
+        # Najbliższy punkt przesunięty dokładnie w narożnik, bez ścięcia frontu.
+        for sy in (-1,1):
+            for zz in (gora,-dol):
+                naroznik=(y+sy*w2,z+zz)
+                i=min(range(120),key=lambda i:math.dist(pts[i][1:],naroznik))
+                pts[i][1:]=naroznik
+        return pts
+    for lo,hi in ((y0,y0+5),(y1-5,y1)):
+        panel('Bok '+n,(x0,lo,zp+16,x1-1,hi,top-143),'agd_biel',.6)
+        panel('Bok '+n,(x0,lo,top-143,x1-9,hi,top-13),'agd_biel',.6)
+    for lo,hi in ((y0-1.2,y0+2),(y1-2,y1+1.2)):
+        panel('Przetłoczenie',(x0+58,lo,zp+92,x1-96,hi,top-186),'agd_biel',1)
+    panel('Dno '+n,(x0,y0+4,zp+16,x1-4,y1-4,zp+24),'stal_c')
+    loft('Front',[ring(0,0,True),ring(212,0)],'agd_biel',flat=True)
+    loft('Rant',[ring(r,d) for r,d in [(230,0),(233,8),(233,24),(227,32),(207,35),(188,34),(175,20),(175,4)]],'agd_czern')
+    loft('Obręcz',[ring(233,9),ring(234,17),ring(232,23)],'stal')
+    loft('Fartuch gumowy',[ring(180,12),ring(168,-17),ring(158,-41),ring(164,-67)],'guma_beben')
+    loft('Bęben',[ring(166,-63),ring(188,-210)],'stal')
+    walec('Bęben',(y,z),190,x1-222,x1-211,C['stal'],'x',72)
+    for k in range(4):
+        for j in range(32):
+            t=pi*(j+k*.5)/16
+            rr=85+19*k
+            walec('Perforacja',(y+rr*cos(t),z+rr*sin(t)),4,x1-212,x1-210,C['stal_c'],'x',8)
+    for j in range(3):
+        t=pi*(j*2/3+.12)
+        walec('Zabierak',(y+155*cos(t),z+155*sin(t)),14,x1-202,x1-66,C['stal_c'],'x')
+    walec('Szkło',(y,z),187,x1+15,x1+20,C['szklo_agd'],'x',96)
+    panel('Panel',(x1-9,y0,top-142,x1+2,y1,top-14),'agd_biel',2)
+    panel('Display',(x1,y+42,top-121,x1+5,y1-16,top-32),'agd_czern')
+    panel('Szufladka',(x1,y0+8,top-133,x1+5,y-76,top-21),'agd_biel')
+    panel('Podchwyt',(x1+4,y0+33,top-130,x1+7,y-104,top-120),'stal_c')
+    walec('Wybierak',(y,top-77),40,x1,x1+28,C['stal'],'x',64)
+    walec('Wybierak',(y,top-77),37,x1+28,x1+30,C['agd_czern'],'x',64)
+    for j in range(13):
+        t=j*pi/12
+        rod('Skala',(x1+2,y+44*cos(t),top-77+44*sin(t)),(x1+2,y+49*cos(t),top-77+49*sin(t)),1,'stal_c')
+    label('Serie  8',x1+6,y-226,top-49,13)
+    label('1:36' if n=='pralka' else '0:48',x1+6,y+194,top-68,24,'oled')
+    label('40°    1000    ECO' if n=='pralka' else 'DRY    ECO',x1+6,y+139,top-99,9,'osprzet')
+    if n=='suszarka':
+        for j in range(6):
+            panel('Kratka',(x1,y-248,zp+45+j*10,x1+2,y+90,zp+49+j*10),'stal_c',.4)
+    else:
+        walec('Filtr',(y+199,zp+105),62,x1,x1+3,C['korpus'],'x',64)
+    # Tył z pokrywą serwisową i króćcami.
+    panel('Tył '+n,(x0-1,y0+4,zp+16,x0+4,y1-4,top-13),'din_szafa',1)
+    panel('Pokrywa serwisowa',(x0-5,y0+70,zp+120,x0,y1-70,zp+610),'din_szafa',4)
+    for py in (y0+85,y1-85):
+        for pz in (zp+140,zp+365,zp+590):
+            walec('Wkręt',(py,pz),6,x0-8,x0-4,C['stal_c'],'x',12)
+    walec('Króciec',(y+170,zp+690),17,x0-30,x0,C['osprzet'],'x',20)
+    walec('Spust',(y-150,zp+650),14,x0-26,x0,C['stal_c'],'x',20)
+
+
+def agd(mode):
     x,a,u,b,_=D.meble['R01']
     cfg=D.f['agd']
     zp=cfg['podest']
-    panel('Podest',(x,a,0,u-50,b,zp-42),'stal_c')
-    panel('Platforma',(x,a,zp-42,u,b,zp),'dab_blat')
-    for n,x0,y0,x1,y1,h in D.agd:
+    wt=cfg['blat']
+    cz=cfg['wysuw']['czolo']
+    sh=cfg['polki']
+    mid=(a+b)/2
+    # Stelaż podestu. Wierzch otwarty, urządzenia stoją na osobnych tacach.
+    for y0 in (a,b-18):
+        panel('Bok podestu',(x,y0,0,u-cz-1,y0+18,zp-44))
+    panel('Środek stelaża',(x,mid-10,0,u-62,mid+10,zp-44),'stal_c')
+    panel('Środek stelaża',(u-62,mid-10,99,u-cz-1,mid+10,zp-44),'stal_c')
+    panel('Cokół podestu',(u-62,a+18,0,u-44,b-18,97),'stal_c')
+    panel('Przekrycie szuflad',(x,a+18,334,u-cz-2,b-18,340),'stal_c')
+    panel('Rygiel',(u-cz-32,a+18,300,u-cz-3,b-18,332),'stal_c')
+    # Ten sam blat dębowy co nad rozdzielaczem.
+    panel('Blat nad AGD',(x,a,wt['gora']-wt['gr'],u,b,wt['gora']),'dab_blat',2)
+    panel('Podpora blatu',(x,b-wt['bok'],zp,x+wt['glebokosc_boku'],b,wt['gora']-wt['gr']))
+    for k,(n,x0,y0,x1,y1,h) in enumerate(D.agd):
         y=(y0+y1)/2
-        panel('Szuflada',(u-22,y-314,99,u,y+314,zp-46))
+        l,r=(a,mid) if k==0 else (mid,b)
+        panel('Szuflada',(u-22,l+3,99,u,r-3,zp-46))
         curve('Uchwyt',[(u,y-80,350),(u+26,y-80,350),(u+26,y+80,350),(u,y+80,350)],5,'braz')
-        for px in (x0+43,x1-49):
-            for py in (y0+47,y1-47):
-                walec('Stopka',(px,py),20,zp,zp+19,C['epdm'])
-        top=zp+h
-        z=zp+365
-        panel(n,(x0,y0,zp+16,x1-219,y1,top-12),'agd_biel',4)
-        panel('Pokrywa',(x0,y0,top-11,x1+2,y1,top),'agd_biel',3)
-        # Otwór okrągły i rzeczywista wnęka za szkłem.
-        def ring(r,d,square=False):
-            pts=[]
-            for j in range(120):
-                t=j*pi/60
-                k=r if not square else min((y1-y0)/2/max(.0001,abs(cos(t))), (top-142-z if sin(t)>0 else z-zp-16)/max(.0001,abs(sin(t))))
-                pts.append((x1+d,y+k*cos(t),z+k*sin(t)))
-            return pts
-        loft('Obudowa',[ring(0,-220,True),ring(0,-3,True),ring(0,0,True),ring(210,0)],'agd_biel')
-        loft('Rant',[ring(r,d) for r,d in [(230,0),(233,8),(233,24),(227,32),(207,35),(188,34),(175,20),(175,4)]],'agd_czern')
-        loft('Obręcz',[ring(233,9),ring(234,17),ring(232,23)],'stal')
-        loft('Fartuch gumowy',[ring(180,12),ring(168,-17),ring(158,-41),ring(164,-67)],'guma_beben')
-        loft('Bęben',[ring(166,-63),ring(188,-210)],'stal')
-        walec('Bęben',(y,z),190,x1-222,x1-211,C['stal'],'x',72)
-        for k in range(4):
-            for j in range(32):
-                t=pi*(j+k*.5)/16
-                rr=85+19*k
-                walec('Perforacja',(y+rr*cos(t),z+rr*sin(t)),4,x1-212,x1-210,C['stal_c'],'x',8)
-        for j in range(3):
-            t=pi*(j*2/3+.12)
-            walec('Zabierak',(y+155*cos(t),z+155*sin(t)),14,x1-202,x1-66,C['stal_c'],'x')
-        walec('Szkło',(y,z),187,x1+15,x1+20,C['szklo_agd'],'x',96)
-        panel('Panel',(x1-218,y0,top-141,x1+1,y1,top-13),'agd_biel',3)
-        panel('Display',(x1,y+42,top-121,x1+5,y1-16,top-32),'agd_czern')
-        panel('Szufladka',(x1,y0+8,top-133,x1+5,y-76,top-21),'agd_biel')
-        panel('Podchwyt',(x1+4,y0+33,top-130,x1+7,y-104,top-120),'stal_c')
-        walec('Wybierak',(y,top-77),40,x1,x1+28,C['stal'],'x',64)
-        walec('Wybierak',(y,top-77),37,x1+28,x1+30,C['agd_czern'],'x',64)
-        for j in range(13):
-            t=j*pi/12
-            rod('Skala',(x1+2,y+44*cos(t),top-77+44*sin(t)),(x1+2,y+49*cos(t),top-77+49*sin(t)),1,'stal_c')
-        label('Serie  8',x1+6,y-226,top-49,13)
-        label('1:36' if n=='pralka' else '0:48',x1+6,y+194,top-68,24,'oled')
-        label('40°    1000    ECO' if n=='pralka' else 'DRY    ECO',x1+6,y+139,top-99,9,'osprzet')
-        if n=='suszarka':
-            for j in range(6):
-                panel('Kratka',(x1,y-248,zp+45+j*10,x1+2,y+90,zp+49+j*10),'stal_c',.4)
-        else:
-            walec('Filtr',(y+199,zp+105),62,x1,x1+3,C['korpus'],'x',64)
+        dx=D.wysuw['droga'] if n==mode else 0
+        for yy in (l+34 if k==0 else l+24,r-24 if k==0 else r-34):
+            prowadnica(yy,dx)
+        panel('Taca',(x+46+dx,l+46,zp-9,u-cz+dx,r-46,zp-3),'stal')
+        for yy in (l+46,r-50):
+            panel('Ceownik tacy',(x+46+dx,yy,zp-44,u-cz+dx,yy+4,zp-9),'stal',.6)
+        panel('Wierzch tacy',(x+46+dx,l+(20 if k==0 else 3),zp-3,u-76+dx,r-(3 if k==0 else 20),zp),'stal_c',.5)
+        panel('Czoło tacy',(u-75+dx,l+1.5,zp-42,u+dx,r-1.5,zp),'dab_blat',2)
+        maszyna(n,x0+dx,y0,x1+dx,y1,h,zp)
+        if dx:
+            leg=u+dx-cfg['wysuw']['podpora_od_krawedzi']
+            for yy in (y0+60,y1-60):
+                panel('Gniazdo podpory',(leg-24,yy-24,zp-58,leg+24,yy+24,zp-42),'stal_c')
+                walec('Podpora',(leg,yy),14,38,zp-58,C['stal'],seg=28)
+                walec('Regulacja',(leg,yy),8,12,40,C['stal_c'],seg=20)
+                walec('Nakrętka',(leg,yy),15,34,44,C['stal_c'],seg=6)
+                walec('Stopa',(leg,yy),30,0,13,C['epdm'],seg=36)
+            rod('Stężenie podpór',(leg,y0+60,120),(leg,y1-60,120),7,'stal')
+            # Węże i przewód z zapasem na drogę tacy.
+            xr=x0+dx
+            def luk(name,p0,p1,nizej,rad,col,m=26):
+                pts=[]
+                for j in range(m+1):
+                    t=j/m
+                    pts.append(tuple((1-t)*p+t*q for p,q in zip(p0,p1)))
+                pts=[(px,py,pz-nizej*4*(j/m)*(1-j/m)) for j,(px,py,pz) in enumerate(pts)]
+                curve(name,pts,rad,col)
+            if n=='pralka':
+                luk('Wąż wody',(xr-28,y+170,zp+690),(W+45,y+238,1080),250,9,'osprzet')
+            luk('Odpływ',(xr-24,y-150,zp+650),(W+42,y+215,1010),330,12,'din_kanal')
+            luk('Przewód',(xr-4,y+60,zp+110),(W+60,y+20,zp+40),70,4,'epdm')
     for k in ('R00','R08','R07'):
         x0,y0,x1,y1,h=D.meble[k]
         panel('Osłona '+k,(x0,y0+2,0,x1-1,y1,h),'kaszmir',2)
         if k=='R07':
             for zl,zh in [(3,673),(676,1347)]:
                 panel('Panel rewizyjny',(x0+2,y0,zl,x1-2,y0+14,zh),'korpus')
+    lo,hi=sh[0]-130,sh[-1]+165
     for y in cfg['szyny_y']:
-        panel('Szyna',(W,y-11,1440,W+15,y+11,2450),'korpus',1)
-        for z in range(1460,2440,32):
+        panel('Szyna',(W,y-11,lo,W+15,y+11,hi),'korpus',1)
+        for z in range(lo+16,hi-14,32):
             panel('Perforacja',(W+15,y-2,z,W+16,y+2,z+13),'stal_c',.3)
-        for z in cfg['polki']:
+        for z in sh:
             panel('Podpora',(W+15,y-9,z-15,W+290,y+9,z),'osprzet',1)
             rod('Wspornik',(W+17,y,z-105),(W+250,y,z-10),6,'osprzet')
-    for z in cfg['polki']:
+    for z in sh:
         panel('Półka',(x+15,a+10,z,x+350,b-10,z+25),'dab_blat')
-    panel('Pr-LED',(x+300,a+25,1594,x+327,b-25,1600),'led_pr',1)
+    panel('Pr-LED',(x+300,a+25,sh[0]-6,x+327,b-25,sh[0]),'led_pr',1)
+    s1,s2,s3=(z+26 for z in sh)
     for j in range(4):
-        linen(x+180,a+310,1626+j*51,346-j*6,271,['tk_bez','tk_biala','szalwia','tk_biala'][j],j)
+        linen(x+180,a+310,s1+j*51,346-j*6,271,['tk_bez','tk_biala','szalwia','tk_biala'][j],j)
+    pojemnik(x+180,b-330,s1,130,205,178)
+    # Środki codzienne na nowym blacie, poza drogą wysuwu.
     for j,(col,title) in enumerate([('but_bursz','LINEN'),('but_biala','COTTON'),('but_bursz','WOOL')]):
-        bottle(x+214,b-420+j*89,1625,209-j*12,col,title)
+        bottle(x+150,b-390+j*89,wt['gora']+1,209-j*12,col,title)
     for j in range(3):
-        linen(x+192,b-314,1946+j*51,357,267,['tk_biala','tk_bez','tk_bez'][j],j+2)
+        linen(x+192,b-314,s2+j*51,357,267,['tk_biala','tk_bez','tk_bez'][j],j+2)
     for y in [a+292,a+713]:
-        for j in range(25):
-            z=2266+j*6.4
-            pts=[(x+185+u*(126+j*.55),y+v*(173+j*.5),z+1.4*cos(t*6)) for t in (i*pi/40 for i in range(81)) for u,v in [rounded(t,.23)]]
-            curve('Plecionka',pts,3.8,'lamowka')
-        for t in range(0,80,2):
-            u,v=rounded(t*pi/40,.23)
-            rod('Osnowa',(x+185+u*126,y+v*173,2266),(x+185+u*140,y+v*186,2420),4,'skora')
+        splot(x+185,y,s3,126,173,154)
     przed=set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=str(mat.POLYHAVEN/'potted_plant_04/potted_plant_04_1k.gltf'))
     plants=list(set(bpy.data.objects)-przed)
@@ -328,8 +489,8 @@ def agd():
     corners=[o.matrix_world@Vector(p) for o in plants if o.type=='MESH' for p in o.bound_box]
     if corners:
         ll,ur=[Vector([op(c[k] for c in corners) for k in range(3)]) for op in (min,max)]
-        fac=min(.264/(ur.z-ll.z),.33/(ur.x-ll.x))
-        shift=Vector((x+180,a+315,1945))*MM-fac*Vector(((ll.x+ur.x)/2,(ll.y+ur.y)/2,ll.z))
+        fac=min(.246/(ur.z-ll.z),.31/(ur.x-ll.x))
+        shift=Vector((x+180,a+315,s2-1))*MM-fac*Vector(((ll.x+ur.x)/2,(ll.y+ur.y)/2,ll.z))
         for o in plants:
             if o.parent is None:
                 o.location=o.location*fac+shift
@@ -405,6 +566,11 @@ def elektryka():
     x,a,z,u,b,h=D.technika['RPral']
     panel('Obudowa Hager',(x,a,z,u-40,b,h),'din_szafa',3)
     panel('Rama',(u-41,a+5,z+4,u-15,b-5,h-4),'osprzet',2)
+    # Maskownica wokół obudowy zamyka szczeliny do wnętrza szafy.
+    sc=D.f['technika']['szafka']
+    ya,yb=S+sc['blenda']+sc['bok'],D.f['technika']['przegroda'][1]
+    for box4 in [(ya,sc['wieniec'],yb,z-3),(ya,h+3,yb,sc['podzial']-9),(ya,z-3,a-2,h+3),(b+2,z-3,yb,h+3)]:
+        panel('Maskownica RPral',(u-40,box4[0],box4[1],u-24,box4[2],box4[3]),'korpus',.8)
     panel('Drzwi stalowe',(u-14,a,z,u+b-a-15,a+14,h),'korpus')
     panel('Wkład',(u+7,a+14,z+23,u+b-a-36,a+21,h-23),'din_szafa')
     for j in range(3):
@@ -469,9 +635,11 @@ def ogrzewanie():
 KADRY = {
     'a':('Wejscie',(13361,-8245,1440),(12455,-5900,1240),19,'dzien','wejscie',.41,.83),
     'b':('Zabudowa',(14480,-6610,1400),(11900,-6610,1400),19.6,'dzien','przekroj',.48,1.31),
-    'c':('Blat_i_zsyp',(13543,-6100,1280),(12050,-7060,1060),20,'wieczor','detal',-.12,1.01),
-    'd':('Serwis',(13540,-7740,1260),(11920,-7420,1090),18,'dzien','serwis',.12,.93),
+    'c':('Szafka_i_suszarka',(13560,-6330,1330),(12000,-7080,1190),18.5,'wieczor','detal',-.12,1.01),
+    'd':('Serwis_techniki',(13580,-7440,1290),(11920,-7560,1110),18,'dzien','serwis',.12,.93),
     'f':('Pralka_i_suszarka',(13555,-6760,1340),(12050,-5660,1190),20,'wieczor','agd',-.25,.82),
+    'g':('Serwis_pralki',(13500,-7560,1500),(12420,-6120,860),19,'dzien','pralka',.30,1.02),
+    'h':('Serwis_suszarki',(13500,-7360,1500),(12430,-5700,860),19,'dzien','suszarka',.30,1.02),
     'e':('Prasowanie',(12566,-7210,1420),(13266,-5420,1150),21,'dzien','prasowanie',.25,.83),
 }
 
@@ -498,11 +666,16 @@ def lighting(day,mode):
         bpy.context.collection.objects.link(ob)
         ob.rotation_euler=Vector((.56,.84,.42)).to_track_quat('Z','Y').to_euler()
         area('Portal',(13060,N+203,1150),(13060,S,1150),750,2200,1,5500,True)
-    if not day or mode in ('serwis','przekroj','wejscie','prasowanie'):
+    if not day or mode in ('serwis','przekroj','wejscie','prasowanie','pralka','suszarka'):
         for i in ('Pr1a','Pr1b'):
             p=D.PUNKTY_EL[i]
-            area(i,(p['x'],p['y'],D.H-41),(p['x'],p['y'],0),204,204,(13 if mode=='serwis' else 6) if day else 21,3550 if day else 3000)
-    area('Pr-LED',(11990,-5730,1589),(12140,-5730,1160),24,1190,3.4 if day else 7,3200)
+            area(i,(p['x'],p['y'],D.H-41),(p['x'],p['y'],0),204,204,(13 if mode=='serwis' else 10 if mode in ('pralka','suszarka') else 6) if day else 21,3550 if day else 3000)
+    if mode in ('pralka','suszarka'):
+        # Lampa serwisanta we wnęce za wysuniętym urządzeniem, poza projektem oświetlenia.
+        y=next((i[2]+i[4])/2 for i in D.agd if i[0]==mode)
+        area('Lampa serwisowa',(W+330,y,1290),(W+330,y,450),300,420,3,3600)
+    p=D.PUNKTY_EL['Pr-LED']
+    area('Pr-LED',(p['x'],p['y'],p['z']-11),(p['x']+150,p['y'],p['z']-440),1190,24,3.4 if day else 7,3200)
 
 
 def render(key,width,spp):
@@ -523,7 +696,7 @@ def render(key,width,spp):
     C.update(mat.materialy(hour))
     C.update(canvas=mat.tkanina_pbr('Płótno','C6B8A0',84),szalwia=mat.tkanina_pbr('Szałwia','748D86',132),
              lamowka=mat.tkanina_pbr('Obrzeże','9D8061',100),skora=mat.prosty('Skóra','875237',.56),
-             braz=mat.metal_szczotk('Brąz','866951',.29))
+             braz=mat.metal_szczotk('Brąz','866951',.29),wiklina=mat.tkanina_pbr('Wiklina','A98A63',90))
     if day:
         C['led_op']=mat.emisja_pbr('Oprawy',3550,3)
     mat.powloka(C)
@@ -539,7 +712,7 @@ def render(key,width,spp):
                 walec('Styk',(yy+dz,pt['z']),2.8,xx,xx+side,C['epdm'],'x')
     if day:
         mat.wstaw_zielen_za_oknem(C)
-    agd()
+    agd(mode)
     szafka(mode=='serwis')
     blat(mode)
     deska(mode=='prasowanie')
@@ -581,11 +754,11 @@ def render(key,width,spp):
     vs.exposure=ev
     vs.use_white_balance=True
     vs.white_balance_temperature=4200 if day else 3300
-    vs.white_balance_tint=4
+    vs.white_balance_tint=-5 if day else -13
     folder=OUT/str(width)
     folder.mkdir(exist_ok=True,parents=True)
     r.image_settings.file_format='PNG'
-    r.filepath=str(folder/f'W5_{key}_{name}.png')
+    r.filepath=str(folder/f'W6_{key}_{name}.png')
     bpy.ops.render.render(write_still=True)
     print('WYNIK',r.filepath,flush=True)
 

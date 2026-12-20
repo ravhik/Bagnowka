@@ -413,6 +413,8 @@ produkty:
     wym: 598×590×845
     zawias: L
     glebokosc_otwarte: 1090
+    glebokosc_z_drzwiami: 648
+    masa_kg: 75.6
     mat: biel / czarny panel
     cena_pln: 3600
     status: W3 referencyjny, budżet z W2 do weryfikacji
@@ -424,10 +426,22 @@ produkty:
     wym: 598×613×842
     zawias: P
     glebokosc_otwarte: 1105
+    glebokosc_z_drzwiami: 651
+    masa_kg: 56.8
     mat: biel / czarny panel
     cena_pln: 3900
     status: W3 referencyjny, budżet z W2 do weryfikacji
     zrodlo: https://media3.bosch-home.com/Documents/specsheet/pl-PL/WQB245ASPL.pdf
+  AGD-PROWADNICE:
+    kat: AGD
+    prod: Accuride
+    model: DZ9308-0026L, prowadnica z blokadą w obu położeniach (para na urządzenie)
+    wym: 660×19×76
+    wysuw: 660
+    nosnosc_kg: 227
+    mat: stal ocynkowana
+    status: W6 referencja do wysuwu serwisowego pralki i suszarki, dobór ślusarza, brak wyceny
+    zrodlo: https://uk.rs-online.com/web/p/rack-rails/8765875, wymiary i obciążenia serii https://www.albeco.com.pl/pl/katalog/preview/accuride_DP9301-epc.pdf
   AGD-LODOWKA:
     kat: AGD
     prod: Haier
@@ -1113,11 +1127,11 @@ meble:
   - szafa_pralni
   - 11675
   - -8304
-  - 640
+  - 600
   - 640
   - 2800
   - E
-  - Szafka gospodarcza gł. 410. Wydzielone pole RPral. Bok od suszenia do krawędzi blatu.
+  - Szafa gł. 600 zlicowana z blatem. Wydzielone pole RPral, niżej i wyżej schowki.
   - I
   - EL-SZAF-RPRAL
   R02:
@@ -1125,11 +1139,12 @@ meble:
   - blat_kosze
   - 11675
   - -7664
-  - 640
+  - 600
   - 1299
   - 900
   - E
-  - Blat od szafki do pralki, cztery kosze na posadzce. CO02 przy ścianie za trzema prawymi koszami.
+  - Blat gł. 600 od szafy do pralki, cztery kosze na posadzce. CO02 przy ścianie za trzema prawymi koszami. Nad blatem otwarta
+    szafka, pod nią suszarka ścienna.
   - I
   - HVAC-CO02
   R01:
@@ -1141,7 +1156,8 @@ meble:
   - 1270
   - 2800
   - E
-  - Pralka po lewej i suszarka przy obudowie KS1. Podesty +450, szuflady i otwarte półki na szynach.
+  - Pralka po lewej i suszarka przy obudowie KS1. Podest +450 z osobną tacą wysuwną pod każdym urządzeniem, szuflady, dębowy
+    blat na +1350, wyżej otwarte półki na szynach.
   - I
   - AGD-PRALKA + AGD-SUSZARKA
   R00:
@@ -1784,8 +1800,9 @@ meble:
   - gabaryt ref.
 funkcje_pom:
   '1.03':
-    zrodlo: W5, wymiary w mm. Założenia do uzgodnienia z WE i IS. WK-01 wg P-105, deska składana przy oknie i RPral na SW09
-      wg inwestora.
+    zrodlo: 'W6, wymiary w mm. Uwagi inwestora 2026-12-20: blat i szafa RPral gł. 600, blat nad AGD, otwarta szafka między
+      zsypem a szafą, suszarka ścienna pod nią, wysuw AGD do serwisu. Założenia do uzgodnienia z WE i IS. WK-01 wg P-105,
+      deska składana przy oknie i RPral na SW09 wg inwestora.'
     zsyp:
       os:
       - 11920
@@ -1801,11 +1818,27 @@ funkcje_pom:
       model: Gimi Brio 60 Super
       zrodlo: https://www.rywalki.pl/suszarka-scienna-skladana-60-cm-id-2083
       y:
-      - -7630
-      - -7030
-      z: 1620
+      - -7625
+      - -7025
+      z: 1440
       wysokosc: 190
       wysieg: 470
+    wiszaca:
+      y:
+      - -7662
+      - -6987
+      z:
+      - 1660
+      - 2800
+      glebokosc: 350
+      plyta: 18
+      plecy: 10
+      polki:
+      - 1960
+      - 2260
+      polka_gr: 25
+      zrodlo: Otwarta, bez frontów, wg inwestora. Poziomy wspólne z półkami nad AGD. Płyta o podwyższonej odporności na wilgoć,
+        dno pełne nad suszarką.
     ks1:
       rewizja_z: 300
       zrodlo: PW IS WK-01, WK-02. Dostęp przez R07 z przedłużeniem do potwierdzenia przez IS.
@@ -1821,16 +1854,29 @@ funkcje_pom:
       - Czarne
       - Kolorowe
       kosz: KOSZ-PRALNIA
-      cofniecie: 25
+      cofniecie: 15
       odstep: 16
       wyjecie: 450
     agd:
       podest: 450
       rezerwa_tyl: 70
+      blat:
+        gora: 1350
+        gr: 32
+        bok: 18
+        glebokosc_boku: 600
+      wysuw:
+        prowadnica: AGD-PROWADNICE
+        czolo: 22
+        taca_kg: 20
+        stelaz_kg: 35
+        podpora_od_krawedzi: 60
+        zrodlo: Założenie W6. Osobna taca na każde urządzenie, para prowadnic z blokadą, dwie opuszczane nóżki przy czole.
+          Stelaż kotwiony do SW09, dobór ślusarza.
       polki:
-      - 1600
-      - 1920
-      - 2240
+      - 1660
+      - 1960
+      - 2260
       glebokosc_polek: 350
       grubosc: 25
       szyny_y:
@@ -1841,7 +1887,7 @@ funkcje_pom:
         os: -6051
         produkt: AGD-PRALKA
       suszarka:
-        os: -5421
+        os: -5427
         produkt: AGD-SUSZARKA
     deska:
       gora: 900
@@ -1850,8 +1896,12 @@ funkcje_pom:
     technika:
       rpral: EL-SZAF-RPRAL
       szafka:
-        glebokosc: 410
-        blenda: 20
+        glebokosc: 600
+        blenda: 30
+        uchwyt: 25
+        kat_otwarcia:
+        - 90
+        - 155
         bok: 18
         front: 19
         polki:
@@ -1864,7 +1914,7 @@ funkcje_pom:
       - 11675
       - -7682
       - 0
-      - 12315
+      - 12275
       - -7664
       - 2800
       nadstawka:
@@ -2145,8 +2195,8 @@ sanitarne:
     zrodlo: P4 F — ZGODA Z-4
   PR1:
     pom: '1.03'
-    opis: Pralka i kondensat suszarki przy KS1. Zawór i syfon za zdejmowaną maskownicą R07 od strony okna. Sprawdzić węże,
-      wysokość odpływu i wyprowadzenie rewizji KS1 +300 do R07.
+    opis: Pralka i kondensat suszarki przy KS1. Zawór i syfon za zdejmowaną maskownicą R07 od strony okna. Węże z zapasem
+      700 mm na wysuw serwisowy tacy. Sprawdzić węże, wysokość odpływu i wyprowadzenie rewizji KS1 +300 do R07.
     xy:
     - 12520
     - -5025

@@ -24,7 +24,7 @@ class TestPralnia(unittest.TestCase):
     def test_scenariusze(self):
         self.assertEqual(self.p.errors(), [])
         self.assertEqual(self.p.measures(), dict(agd=1160, otwarte=715, prasowanie=780,
-                                               blat=1330, kosz=905, serwis=1330))
+                                               blat=1370, kosz=935, serwis=1370, wysuw=509, tyl=130))
         self.assertEqual(self.p.ironing.bounds[0]-max(v[-1] for v in self.p.machines),335)
 
     def test_blat_od_szafki(self):
@@ -119,6 +119,58 @@ class TestPralnia(unittest.TestCase):
     def test_przestawiony_zawor(self):
         self.p.water['PR1']['xy']=[11685,-5460]
         self.assertIn('PR1 poza rewizją',self.p.errors())
+
+    # W6, uwagi inwestora z 2026-12-20
+    def test_szafa_i_blat_600(self):
+        self.assertEqual((self.p.rows['R-TECH'][4],self.p.rows['R02'][4],
+                          self.p.f['technika']['szafka']['glebokosc']),(600,600,600))
+
+    def test_ten_sam_blat_nad_agd(self):
+        self.assertEqual(self.p.f['agd']['blat']['gr'],self.p.f['blat']['gr'])
+        self.p.f['agd']['blat']['gora']=1330
+        self.assertIn('blat za nisko nad AGD',self.p.errors())
+
+    def test_polka_nad_blatem(self):
+        self.p.f['agd']['polki'][0]=1600
+        errs=self.p.errors()
+        self.assertIn('półka za nisko nad blatem AGD',errs)
+        self.assertIn('linia półek',errs)
+
+    def test_suszarka_pod_szafka(self):
+        y,cab=self.p.f['suszenie']['y'],self.p.f['wiszaca']['y']
+        self.assertTrue(cab[0]<=y[0]<y[1]<=cab[1])
+        self.p.f['suszenie']['z']=1480
+        self.assertIn('szafka wisząca',self.p.errors())
+
+    def test_szafka_nie_wchodzi_w_zsyp(self):
+        self.p.f['wiszaca']['y'][1]=-6950
+        self.assertIn('suszarka poza szafką wiszącą',self.p.errors())
+
+    def test_dostep_za_wysunieta_pralke(self):
+        self.p.slides['wysuw']=600
+        self.assertIn('brak dostępu za pralkę',self.p.errors())
+
+    def test_slabe_prowadnice(self):
+        self.p.slides['nosnosc_kg']=150
+        self.assertIn('nośność prowadnic pralka',self.p.errors())
+
+    def test_podpora_na_wpuscie(self):
+        self.p.water['WP1']['xy']=[13005,-6290]
+        self.assertIn('podpora na wpuście pralka',self.p.errors())
+
+    def test_wysuw_wymaga_podpor(self):
+        # Bez podpór zapas poniżej 1,5, dlatego są elementem rozwiązania.
+        self.assertLess(self.p.statecznosc('pralka'),1.5)
+        self.p.f['agd']['wysuw']['podpora_od_krawedzi']=420
+        self.assertIn('podpora nie trzyma pralka',self.p.errors())
+
+    def test_uchwyt_przy_scianie(self):
+        self.p.f['technika']['szafka']['blenda']=20
+        self.assertIn('uchwyt uderza w ścianę',self.p.errors())
+
+    def test_prawy_front_szerzej_niz_90(self):
+        self.p.f['technika']['szafka']['kat_otwarcia']=[90,90]
+        self.assertIn('droga szafka i RPral',self.p.errors())
 
 
 if __name__ == '__main__':
