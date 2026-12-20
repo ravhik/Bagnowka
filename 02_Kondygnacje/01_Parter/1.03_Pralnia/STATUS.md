@@ -1,14 +1,31 @@
 # 1.03 · Pralnia W5
 
-**20.12.2026 · Bramka 1 do akceptacji · Wersja funkcjonalna, nie do wykonania.**
+**20.12.2026 · Bramka 2 · Wnętrze W5 do akceptacji · Opracowanie koncepcyjne.**
 
-[Rozwinięcia](01_funkcja/F-1.03_02_Rozwiniecia.pdf) · [Rzut i ergonomia](01_funkcja/F-1.03_01_Rzut.pdf) · [Przekroje i bilans RPral](01_funkcja/F-1.03_03_Przekroje_RPral.pdf) · [Szafka, kosze i dostęp do KS1](01_funkcja/F-1.03_04_Dostep_i_KS1.pdf) · [Wyciąg instalacji](03_instalacje/wyciag_instalacji.md)
+[Album wnętrza W5](02_wnetrze/W5/1.03_Pralnia_W5.pdf) · [Rozwinięcia](01_funkcja/F-1.03_02_Rozwiniecia.pdf) · [Rzut i ergonomia](01_funkcja/F-1.03_01_Rzut.pdf) · [Przekroje i bilans RPral](01_funkcja/F-1.03_03_Przekroje_RPral.pdf) · [Szafka, kosze i dostęp do KS1](01_funkcja/F-1.03_04_Dostep_i_KS1.pdf) · [Wyciąg instalacji](03_instalacje/wyciag_instalacji.md)
 
 | Bramka | Zakres |
 |---|---|
 | 1 · Funkcja | Cztery pary PDF i DWG, A2, 1:20, w mm. W5 zastępuje W4. Inwestor wybrał pełną deskę przy oknie i pozostawienie RPral na SW09 przy wejściu. Wielkość obudowy i detale zabudowy pozostają propozycją. |
-| 2 · Wnętrze | Poprzednie wizualizacje są nieaktualne. Po akceptacji funkcji pokazać otwarte półki, odbiór zrzutu, oba położenia deski i suszarki oraz dostęp do instalacji. |
+| 2 · Wnętrze | Na prośbę inwestora układ W5 przyjęto do wizualizacji. Obowiązuje wyłącznie zestaw w katalogu `02_wnetrze/W5/`. Wcześniejsze kadry w katalogu nadrzędnym są nieaktualne. |
 | 3 · Instalacje | Zaktualizowano bazę, osie CO02, LS02 i C430, nakładkę oraz wyciąg. Starsze arkusze IE/IS i generatory W1/W2 pozostają nieaktualne. Wymagane uzgodnienia branżowe, projekt tras i aparatury. |
+
+## Bramka 2 · Wizualizacje z 20.12.2026
+
+| Widok | Co ocenić |
+|---|---|
+| [Zabudowa na wprost](02_wnetrze/W5/W5_b_Zabudowa.png) | Proporcje szafki, blatu i AGD. Widok przekrojowy przez SW11, aby objąć całą ścianę. |
+| [Od wejścia](02_wnetrze/W5/W5_a_Wejscie.png) | Przejście do okna przy podniesionej desce. |
+| [Zsyp i suszarka](02_wnetrze/W5/W5_c_Blat_i_zsyp.png) | Klapa uniesiona, rozłożone pręty, cztery kosze na podłodze. |
+| [AGD wieczorem](02_wnetrze/W5/W5_f_Pralka_i_suszarka.png) | Regulowane półki na trzech szynach i światło pod dolną półką. |
+| [Prasowanie](02_wnetrze/W5/W5_e_Prasowanie.png) | Deska opuszczona, przewód od GN6 przy ścianie. |
+| [Dostęp serwisowy](02_wnetrze/W5/W5_d_Serwis.png) | Otwarte pola środkowe i dolne. Zdjęta osłona CO02, odsunięte kosze 2–4. |
+
+**Propozycja wykończenia.** Matowe fronty w odcieniu lnu, dąb na blacie, półkach i wykończeniu podestów, metalowe uchwyty w odcieniu brązu. Kosze z płótna z brązowymi uchwytami. Wkłady, dodatki i zieleń za oknem ilustrują skalę i kolorystykę. Przed zamówieniem sprawdzić próbkę frontu i drewna przy świetle dziennym i pod LED.
+
+**Granice opracowania.** Wygląd paneli AGD, okucia deski i klapy, szczeliny wentylacyjne oraz wnętrza techniczne mają charakter poglądowy. Aparaty pokazano według wstępnej zajętości siedmiu rzędów. Rysunki branżowe ustalą osprzęt, mocowania i trasy. Wizualizacje nie zmieniają wymiarów W5 ani wymagań odbiorowych.
+
+**Odtworzenie.** W `Srodowisko/narzedzia/pt2` uruchomić `pralnia_wiz.py` Pythonem projektu, następnie `render_pralnia_w5.py` w Blenderze 5.2 z argumentami `-- abcdef 1920 140`. Po oględzinach sześciu kadrów w buforze `Srodowisko/_build/W5/widoki/1920` uruchomić `pralnia_album.py --publikuj` Pythonem projektu. Kontrola zestawu w `Srodowisko/testy/test_pralnia_wiz.py`. Materiały dębu i modele roślin CC0 z lokalnej biblioteki Poly Haven.
 
 ## Rejestr zmian 1.03-W5
 

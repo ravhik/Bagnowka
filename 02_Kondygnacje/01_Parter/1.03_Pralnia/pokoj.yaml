@@ -2,7 +2,7 @@ pomieszczenie: '1.03'
 nazwa: Pralnia
 kondygnacja: Parter
 powierzchnia_m2: 6.68
-status: W5_DO_AKCEPTACJI (szafka gospodarcza z RPral, CO02 za wolnostojącymi koszami)
+status: W5_WNETRZE_DO_AKCEPTACJI (bramka 2, wizualizacje w 02_wnetrze/W5)
 posadzka:
   kod: P1
   mat: gres
