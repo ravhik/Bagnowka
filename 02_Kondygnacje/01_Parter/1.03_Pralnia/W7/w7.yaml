@@ -1,0 +1,92 @@
+# 1.03 Pralnia W7, etap 1 (koncepcja). Wymiary w mm, układ domu. Elementy bez zmian czytane z pokoj.yaml (W6).
+# Do akceptacji W7 nie zasila scal_dom.py: pokoj.yaml, katalog i baza instalacji pozostają w wersji W6.
+rewizja: W7
+etap: 1
+data: '2026-12-20'
+zrodlo: 'Wytyczne inwestora 2026-12-20 do rewizji W7.'
+
+warianty:          # przesuniecie = ruch lewego boku słupka ku zsypowi względem W6
+  A: {przesuniecie: 0, kosz: 300, co02: 0, opis: 'CO02, blat i cztery kosze bez zmian. Przerwa 152 przy zsypie na szafkę serwisową.'}
+  B: {przesuniecie: 55, kosz: 285, co02: 0, opis: 'Słupek do krawędzi CO02. Blat krótszy o 55, kosze na wymiar 285.'}
+  C: {przesuniecie: 152, kosz: 269, co02: -97, opis: 'Słupek bezpośrednio przy zsypie. CO02 przesunięty o 97, blat krótszy o 152, kosze na wymiar 269.'}
+wybrany: A
+
+slupek:
+  nisza: 620       # 598 + po 11 na stronę
+  bok: 18
+  glebokosc: 690   # lico korpusów pralki i suszarki
+  rezerwa_tyl: 100 # węże, przewody, rama
+  pralka: AGD-PRALKA
+  suszarka: AGD-SUSZARKA
+  lacznik: {model: 'Bosch WTZ27500 z wysuwaną półką', wym: [595, 574, 42], masa_kg: 4.5, cena: '412–459 zł',
+            zrodlo: 'https://media3.bosch-home.com/Documents/specsheet/pl-PL/WTZ27500.pdf'}
+  blenda: {spod: 1765, gora: 1877, wolne_cm2_min: 200}
+  szafka: {spod: 1880, plyta: 18, front: 19, polka: 2330}
+  bok_zdejmowany: [0, 1880]
+  odpowietrzenie_tyl: 60
+
+serwis:            # szafka między zsypem a słupkiem
+  dol: {glebokosc: 250, z: [900, 1450], tresc: 'zawór ZW +1150, syfon z wlotem +950'}
+  gora: {z: [1450, 1880], tresc: 'gniazda GN3 +1600 i GN4 +1720'}
+  odplyw_max: 1000 # karta Bosch: wąż 800–1000
+  zrodlo: 'https://media3.bosch-home.com/Documents/9001644033_A.pdf, s. 17'
+
+rama:              # koncepcja RS-1, bez weryfikacji konstruktora
+  plyta: [600, 640, 8]
+  mata: 2
+  kolo: [50, 25]
+  podnies: 8
+  masa_kg: 32
+  wysuw: 600
+  rozstaw_kol: [650, 540]
+  uchwyt_z: 900
+  srodek_pralki: 400   # założenie wysokości środka ciężkości od spodu urządzenia
+  srodek_suszarki: 420
+
+suszarki:
+  model: Foxydry Fold 60, wersja składana w dół, biała
+  szerokosc: 600
+  szerokosc_max: 620   # część sklepów podaje 62 cm
+  wysieg: 520          # 500 wg producenta + 20 na zawias, założenie
+  zlozona: 100
+  zwis: 570
+  ramka: 30
+  prety: 8
+  metry: 4.8
+  nosnosc_kg: 10
+  poziomy: [1000, 1850]
+  cena: 'od 390 zł'
+  zrodlo: 'https://www.foxydry.com/pl-pl/collections/wall-mounted-suszarka-na-pranie'
+
+polka_nad: {z: 2260, glebokosc: 300, grubosc: 30}
+
+polki_ks1:
+  x: [12015, 12640]
+  glebokosc: 180
+  grubosc: 30
+  poziomy: [850, 1250, 1620, 2000]
+  szersza: {z: 850, x0: 12205, glebokosc: 260}   # miejsce na stację parową, poza wysięgiem suszarek
+  chemia_od: 1600
+  stacja: {model: 'stacja parowa do 400 × 220, np. klasa Philips PerfectCare', wym: [400, 220, 290]}
+  nosnosc_kg: 30
+  rewizja_ks1: [11780, 12000, 150, 450]          # drzwiczki w osłonie pionu od strony suszarek
+
+deska:
+  model: Brabantia C z uchwytem Solid Steam Unit
+  blat: [1240, 450]
+  gora: 900
+  od_sciany: 120
+  y: [-6540, -5300]
+  stacja_y: [-5300, -5000]
+  zlozona: [490, 1600, 80]
+  przechowanie: {y0: -7130, glebokosc: 125, z: 250}
+  masa_kg: 8.4
+  cena: '557–699 zł'
+  wieszak: {model: Brabantia 385742, cena: '116–155 zł', zrodlo: 'https://www.ceneo.pl/7708763'}
+  zrodlo: 'https://www.ceneo.pl/98887988'
+  gn6: [13645, -5150, 1100]
+
+osoba: {wzrost: 1750, bark: 0.82, chwyt: 0.39, zrodlo: 'Proporcje przyjęte do obliczeń, do próby 1:1.'}
+
+progi: {droga: 900, osoba: 600, prasowanie: 750, luz_suszarki: 5, luz_nisza: 10, kosze_luz: 8, blat_min: 1100,
+        wywrocenie_stopnie: 10, sila_zapas: 3}
