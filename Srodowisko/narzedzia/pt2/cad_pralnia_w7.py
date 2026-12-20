@@ -1,4 +1,4 @@
-"""W7 etap 1 • DXF do druku przez CADCraft, A2, 1:20, fit=false. Arkusze 01, 02, 05 i 06."""
+"""W7 • DXF do druku przez CADCraft, A2, 1:20, fit=false. Arkusze 01, 02, 05 i 06, pozostałe w cad_pralnia_w7b.py."""
 from types import SimpleNamespace
 
 from shapely import affinity
@@ -27,7 +27,7 @@ def sheet(i, title, caption):
     pr = read(DATA/'projekt.yaml')
     pr['projekt'].update(rewizja='W7', data=K['data'])
     return Rys('A2', f'F-1.03-0{i}', 'Pralnia W7   /   '+title, caption, 'Wnętrza   /   funkcja', '1:20',
-               SimpleNamespace(pr=pr), stadium='Etap 1, koncepcja do akceptacji — nie do realizacji')
+               SimpleNamespace(pr=pr), stadium='Etap 2, do uzgodnień branżowych — nie do realizacji')
 
 
 def liczba(v, q=2):
@@ -72,14 +72,15 @@ def plan(r, i, xc, title):
     for _, b, _ in P.kosze:
         r.wielokat(rect(b, dx), 'W-FRONTY')
     r.wielokat(R('CO02'), 'S-WODKAN')
+    r.wielokat(R('przyłącze PR1'), 'S-WODKAN')
+    t((P.co02[0]+P.co02[3])/2, (P.co02[1]+P.co02[4])/2+190, 'CO02', 1.8, 90, 'S-WODKAN')
     r.wielokat(R('szafka otwarta'), 'W-FRONTY')
     z = P.f['zsyp']
     r.wielokat(R('zsyp'), 'W-FRONTY')
     circle(r, z['os'][0]+dx, z['os'][1], z['fi']/2, 'K-STREFA')
-    t(*z['os'], 'WK-01', 1.8)
+    t(z['os'][0]+45, z['os'][1]-45, 'WK-01', 1.8)
     t(12190, -7330, 'Blat  +900', 2, 90)
-    fill(r, R('szafka serwisowa, dół'), SEA)
-    t(11800, (P.zsyp[1]+P.y0)/2, 'PR1', 1.8)
+    t(11757, -6640, 'PR1', 1.8, 0, 'S-WODKAN')
     fill(r, R('lewy bok'), LINEN)
     if serwis:
         r.wielokat(R('prawy bok'), 'W-FRONTY')
@@ -93,7 +94,7 @@ def plan(r, i, xc, title):
         fill(r, box(P.lico-RA['plyta'][1]+dx+ox, P.os-300, P.lico+dx+ox+40, P.os+300), METAL)
     fill(r, g, SEA if serwis else LIGHT, 'W-MEBLE', 35)
     fill(r, box(P.lico+dx+ox, P.os-230, pr['drzwi']+dx+ox, P.os+230), METAL, 'W-MEBLE', 15)
-    t(g.centroid.x-dx, P.os+(120 if serwis else 60), 'SŁUPEK AGD', 2.1)
+    t(g.centroid.x-dx, P.os+(-90 if serwis else 60), 'SŁUPEK AGD', 2.1)
     if not serwis:
         t(g.centroid.x-dx, P.os-70, 'pralka + suszarka', 1.8)
     fill(r, rect(ST['osłona KS1'], dx), METAL)
@@ -114,13 +115,13 @@ def plan(r, i, xc, title):
             rad = A[k]['otwarte']-P.lico
             r.m.add_arc((P.lico+dx, piv), rad, a0, a0+90, dxfattribs={'layer': 'A-OTWIERANIE'})
             fill(r, box(P.lico+dx, piv-18, P.lico+rad+dx, piv+18), JADE, 'W-MEBLE')
-        fill(r, R('deska na wieszaku'), JADE, 'W-MEBLE')
-        t(13440, (ST['deska na wieszaku'][1]+ST['deska na wieszaku'][4])/2, 'Deska', 1.8, 90)
+        fill(r, R('deska złożona'), JADE, 'W-MEBLE')
+        t(13405, (ST['deska złożona'][1]+ST['deska złożona'][4])/2, 'Deska', 1.8, 90)
         r.wielokat(box(W+z['odbiornik'][1]+dx, P.zsyp[0], W+z['odbiornik'][1]+z['gora']-z['spod']+dx, P.zsyp[1]), 'A-OTWIERANIE')
         t(12440, z['os'][1], 'klapa', 1.8, 90)
         t(13260, P.os, f"{SC[3]['mm']}", 2.4)
-        t(12090, (P.yp+P.yk)/2, f'{P.strefa[0]:.0f}', 2.6)
-        t(12090, (P.yp+P.yk)/2-110, 'na suszarki', 1.8)
+        t(12130, (P.yp+P.yk)/2, f'{P.strefa[0]:.0f}', 2.6)
+        t(12130, (P.yp+P.yk)/2-110, 'na suszarki', 1.8)
         measure(r, base, -4420, -4660)
         measure(r, [W, K['polki_ks1']['x'][0], K['polki_ks1']['x'][1], P.window['rect'][2], E], -4210, -4660)
         measure(r, [S, TOP[1], P.y0, P.yp, P.yk, N], 11360, 11540, True)
@@ -138,18 +139,18 @@ def plan(r, i, xc, title):
         label(r, m, (yb+DE['stacja_y'][1])/2, 'Stacja', 1.8, 90, bold=True)
         osoba(r, (RACK[0]['otwarta'][3]+b[0])/2+dx, -5420, 0)
         t(W+265, -5420, 'Pranie', 2, 90)
-        gx, gy, _ = DE['gn6']
+        gx, gy, _ = K['punkty']['GN6']
         circle(r, gx-50+dx, gy, 45, 'E-GNIAZDO', 25)
-        t(12750, P.os+60, f"{b[0]-pr['drzwi']:.0f}", 2.4)
+        t(12750, P.os-110, f"{b[0]-pr['drzwi']:.0f}", 2.4)
         measure(r, [W+dx, RACK[0]['otwarta'][3]+dx, b[0]+dx, b[3]+dx, E+dx], -4420, -4660)
         measure(r, [S, P.yp, P.yk, N], 11360+dx, 11540+dx, True)
         measure(r, [S, ya, yb, DE['stacja_y'][1], N], 14080+dx, 13900+dx, True)
         measure(r, [W+dx, TOP[2]+dx, E+dx], -8700, -8559)
     else:
-        fill(r, R('deska na wieszaku'), JADE, 'W-MEBLE')
+        fill(r, R('deska złożona'), JADE, 'W-MEBLE')
         circle(r, wx+dx, wy, 65, 'S-WODKAN', 40)
         osoba(r, 12010+dx, -5560, 90)
-        line(r, 12010+dx, -5800, 12010+dx, -6120, 'K-STREFA', 40)
+        line(r, 12010+dx, -5860, 12010+dx, -6180, 'K-STREFA', 40)
         t(12760, -5490, 'wejście po', 1.8)
         t(12760, -5580, 'zdjęciu boku', 1.8)
         t(13330, P.os, f"{SC[9]['mm']}", 2.4)
@@ -159,39 +160,41 @@ def plan(r, i, xc, title):
 
 
 def plans():
-    r = sheet(1, 'Rzut funkcjonalny', '1.03    /    1970 × 3389 mm w tynku    /    wys. 2800    /    wymiary w mm    /    trzy stany tej samej pralni, wariant A')
+    r = sheet(1, 'Rzut funkcjonalny', '1.03    /    1970 × 3389 mm w tynku    /    wys. 2800    /    wymiary w mm    /    trzy stany tej samej pralni')
     for i, (xc, t) in enumerate([(116, '01    Pranie   /   suszarki i deska złożone'), (301, '02    Suszenie i prasowanie jednocześnie'),
                                  (486, '03    Serwis   /   wysunięty cały słupek')]):
         plan(r, i, xc, t)
     r.polnoc(563, 391, 6)
     r.podzialka(32, 18, 20, 2)
     b = P.bilans()
+    w, _, h = K['blat']['kosz']
     r.tabela(32, 117, [('Wymiar projektowy', 76), ('W7 [mm]', 24), ('Uwagi', 78)], [
-        ('Szerokość na suszarki, słupek – osłona KS1', f'{P.strefa[0]:.0f}', f'{P.strefa[1]:.0f} do ściany z oknem, powyżej 340 od ściany zachodniej'),
-        ('Słupek w zabudowie, szer. × gł. × wys.', f"{SL['nisza']+2*SL['bok']} × {SL['glebokosc']} × 2800", f"Wnęka {SL['nisza']}, po 11 luzu na stronę"),
+        ('Szerokość na suszarki, słupek – osłona KS1', f'{P.strefa[0]:.0f}', f"Suszarki {SU['szerokosc']}, po 7 luzu na stronę"),
+        ('Słupek w zabudowie, szer. × gł. × wys.', f"{P.yp-P.y0:.0f} × {SL['glebokosc']} × 2800", f"Wnęka {SL['nisza']}, po 9 luzu. Lewy bok wspólny z zsypem"),
         ('Pralka + łącznik + suszarka, wys.', f'{P.wysokosc_slupka}', '845 + 42 + 842, nóżki pralki na posadzce'),
         ('Panel suszarki / środek jej bębna', f"+{P.wysokosc_slupka-77} / +{A['suszarka']['box'][2]+365}", 'Dla osoby 175 cm na wysokości oczu i nieco nad łokciem'),
         ('Środek drzwi pralki', '+365', 'W W6 było +815. Skutek ustawienia na posadzce'),
         ('Pręty suszarek, dół / góra', f"+{RACK[0]['z']} / +{RACK[1]['z']}", f"Wysięg {SU['wysieg']}, złożone {SU['zlozona']}"),
-        ('Blat roboczy', f'{P.y0-TOP[1]:.0f} × 600', 'Bez zmian, cztery kosze 300 × 400 × 500'),
-        ('Półki KS1', '625 × 180', 'Dolna przy oknie 435 × 260 na stację parową')], 2.1, 1.7, 'NAJWAŻNIEJSZE WYMIARY')
+        ('Blat roboczy', f'{P.blat_dl:.0f} × 600', f'W W6 było 1281. Cztery kosze {w} × 400 × {h}'),
+        ('CO02, oś Y', f"{K['punkty']['CO02'][1]}".replace('-', '−'), 'W W6 było −6870. Przesunięty o 350 do szafy RPral')], 2.1, 1.7, 'NAJWAŻNIEJSZE WYMIARY')
     panel(r, 222, 112, 'Co się zmienia', 170)
     y = 101
-    for t in ('Pralka i suszarka stoją jedna na drugiej, tuż za zsypem. Przerwę 152 wypełnia szafka serwisowa: zawór i syfon niżej, gniazda wyżej. Przyłącze PR1 przechodzi tu spod okna, dzięki czemu wszystko odłączysz przed ruszeniem słupka.',
-              f'Za słupkiem zostaje {P.strefa[0]:.0f} na dwie niezależne suszarki ścienne. Prawy bok słupka jest zdejmowany, więc do tyłu urządzeń wchodzi się ze strefy suszenia.',
-              'Pion KS1 ma teraz drzwiczki od strony suszarek, dokładnie naprzeciw czyszczaka +300. Nie trzeba go przedłużać pod okno, jak w W6.',
-              'Przy rozłożonej desce drzwi pralki i suszarki muszą być zamknięte.'):
+    for t in ('Słupek stoi bezpośrednio przy zsypie i ma z nim wspólny bok. Woda, odpływ i gniazda są pod blatem, za koszem 4. Rozdzielacz CO02 przesunięto obok nich, do szafy RPral.',
+              f"Za słupkiem zostaje {P.strefa[0]:.0f} na dwie niezależne suszarki ścienne szerokości {SU['szerokosc']}. Prawy bok słupka jest zdejmowany. Po wysunięciu urządzeń do ich tyłu wchodzi się ze strefy suszenia.",
+              'Pion KS1 ma drzwiczki od strony suszarek, dokładnie naprzeciw czyszczaka +300.',
+              'Deska do prasowania stoi złożona obok okna, bez wieszaka. Rozkłada się w tym samym miejscu. Przy rozłożonej desce drzwi pralki i suszarki muszą być zamknięte.'):
         y = r.pakapit(t, 222, y, 166, 2.35, inter=1.7)-3
     r.tabela(404, 117, [('Porównanie', 58), ('W6', 56), ('W7', 58)], [
         ('Blat roboczy +900', liczba(b['blat6'])+' m²', liczba(b['blat7'])+' m²'),
         ('Blat nad AGD +1350', liczba(b['blat6_agd'])+' m²', 'brak'),
+        ('Cztery kosze', f"4 × {b['kosz6']:.0f} l", f"4 × {b['kosz7']:.0f} l"),
         ('Przechowywanie', liczba(b['v6'])+' m³', liczba(b['v7'])+' m³'),
-        ('Pręty do suszenia', liczba(b['suszenie6'], 1)+' m (6 prętów)', liczba(b['suszenie7'], 1)+' m (16 prętów)')], 2.1, 1.8, 'BILANS    /    obliczony z modelu')
+        ('Pręty do suszenia', liczba(b['suszenie6'], 1)+' m (6 prętów)', liczba(b['suszenie7'], 1)+' m (16 prętów)')], 2.1, 1.6, 'BILANS    /    obliczony z modelu')
     return r
 
 
 def elevations():
-    r = sheet(2, 'Rozwinięcia ścian', '1.03    /    poziom ±0,00 = gotowa posadzka    /    wymiary w mm    /    suszarki złożone, deska na wieszaku')
+    r = sheet(2, 'Rozwinięcia ścian', '1.03    /    poziom ±0,00 = gotowa posadzka    /    wymiary w mm    /    suszarki i deska złożone')
     L = N-S
     for xc, width, x, length, t in [(138, 222, 0, L, 'A    Zachód   /   ściana główna, od wejścia do okna'), (357, 210, 6000, L, 'B    Wschód   /   od okna do wejścia'),
                                     (523, 118, 12000, E-W, 'C    Północ   /   okno i półki KS1')]:
@@ -220,7 +223,7 @@ def elevations():
         fill(r, box(ca+18, z, cc-18, z+25), WOOD)
     label(r, (ca+cc)/2, 2480, 'Szafka otwarta', 1.9, bold=True)
     fill(r, v(ST['CO02']), LIGHT)
-    label(r, (P.co02[1]+P.co02[4])/2-S, 691, 'CO02   /   za koszami', 1.9)
+    label(r, (P.co02[1]+P.co02[4])/2-S, 700, 'CO02   /   za koszami', 1.9)
     for i, (n, b, _) in enumerate(P.kosze):
         x0, x1, h = b[1]-S, b[4]-S, b[5]
         fill(r, Polygon([(x0+12, 0), (x1-12, 0), (x1, h), (x0, h)]), LINEN, 'W-MEBLE', 15)
@@ -232,14 +235,8 @@ def elevations():
     fill(r, box(a, z['spod'], b, z['gora']), SEA)
     label(r, (a+b)/2, 2340, 'Zsyp WK-01', 2, 90, bold=True)
     label(r, (a+b)/2, 1670, 'Klapa', 2.1, bold=True)
-    # Szafka serwisowa w przerwie między zsypem a słupkiem.
-    s0, s1 = b, P.y0-S
-    sv = K['serwis']
-    fill(r, box(s0, z['gora'], s1, H), LINEN)
-    fill(r, box(s0, sv['gora']['z'][0], s1, z['gora']), LINEN)
-    fill(r, box(s0, sv['dol']['z'][0], s1, sv['dol']['z'][1]), SEA)
-    label(r, (s0+s1)/2, 1175, 'Woda', 1.9, 90, bold=True)
-    label(r, (s0+s1)/2, 1665, 'Gniazda', 1.9, 90, bold=True)
+    r.wielokat(v(ST['przyłącze PR1']), 'S-WODKAN')
+    label(r, (P.pr1[1]+P.pr1[4])/2-S, 700, 'PR1', 1.9, layer='S-WODKAN')
     for k in ('lewy bok', 'prawy bok'):
         fill(r, v(ST[k]), LINEN)
     n0, n1 = P.nl-S, P.np-S
@@ -282,11 +279,11 @@ def elevations():
     fill(r, box(y1, 0, L, H), METAL)
     label(r, (y1+L)/2, 1700, 'Osłona pionu KS1', 1.9, 90)
     label(r, (y1+L)/2, 420, 'rewizja +300', 1.8, 90)
-    gn = P.points['GN5']
-    circle(r, gn[3]-S, gn[4], 38, 'E-GNIAZDO')
-    label(r, gn[3]-S-145, gn[4], 'GN5', 1.8, layer='E-GNIAZDO')
-    measure(r, [0, start, s1, y0, y1, L], 2990, H)
-    measure(r, [start, P.zsyp[0]-S, s0, s1, n0, n1, y0], 3190, 3085)
+    gn = K['punkty']['GN5']
+    circle(r, gn[1]-S, gn[2], 38, 'E-GNIAZDO')
+    label(r, gn[1]-S-145, gn[2], 'GN5', 1.8, layer='E-GNIAZDO')
+    measure(r, [0, start, P.y0-S, y0, y1, L], 2990, H)
+    measure(r, [start, P.zsyp[0]-S, P.y0-S, n0, n1, y0], 3190, 3085)
     measure(r, [0, L], 3370, H)
     measure(r, [0, top, z['spod'], z['gora'], H], -180, 0, True)
     measure(r, [0, RACK[0]['z'], RACK[1]['z'], q['z'], H], L+200, L, True)
@@ -297,27 +294,27 @@ def elevations():
     r.wielokat(box(X(DE['stacja_y'][1]), 868, a, 880), 'W-FRONTY')
     for q0, q1 in ((a+250, b-260), (b-330, a+320)):
         line(r, q0, 0, q1, 862, 'W-FRONTY')
-    label(r, (a+b)/2+120, 960, 'Deska w użyciu   1240 × 450', 1.9)
+    label(r, (a+b)/2+190, 960, 'Deska w użyciu   1240 × 450', 1.9)
     q = P.deska_zlozona
     x0, x1 = X(q[4]), X(q[1])
     xm = (x0+x1)/2
-    fill(r, Polygon([(x0+20, q[2]+330), (x0+20, q[5]-250), (xm-95, q[5]-40), (xm, q[5]), (xm+95, q[5]-40), (x1-20, q[5]-250), (x1-20, q[2]+330)]), SEA, 'W-MEBLE')
-    r.wielokat(box(x0, q[2], x1, q[5]), 'W-FRONTY')
-    fill(r, box(x0+70, q[2], x1-70, q[2]+330), METAL, 'W-MEBLE')
-    fill(r, box(xm-95, q[5]-120, xm+95, q[5]+40), LINEN, 'W-MEBLE')
+    fill(r, Polygon([(x0+20, 332), (x0+20, 1330), (xm-90, 1560), (xm, 1600), (xm+90, 1560), (x1-20, 1330), (x1-20, 332)]), SEA, 'W-MEBLE')
+    r.wielokat(box(x0, 0, x1, q[5]), 'W-FRONTY')
+    fill(r, box(x0+70, 0, x1-70, 332), METAL, 'W-MEBLE')
     label(r, xm-55, 1180, 'Deska', 2.2, 90, bold=True)
-    label(r, xm+55, 1180, 'na wieszaku', 1.9, 90)
-    gx, gy, gz = DE['gn6']
+    label(r, xm+55, 1180, 'złożona, stoi', 1.9, 90)
+    gx, gy, gz = K['punkty']['GN6']
     circle(r, X(gy), gz, 42, 'E-GNIAZDO')
-    label(r, X(gy)+175, gz+95, f'GN6  +{gz}', 1.9, layer='E-GNIAZDO')
+    label(r, X(gy)+225, gz+10, f'GN6  +{gz}', 1.9, layer='E-GNIAZDO')
     gg = P.points['GN54']
     circle(r, X(gg[3]), gg[4], 42, 'E-GNIAZDO')
     label(r, X(gg[3])+60, gg[4]-100, f'GN54  +{gg[4]}', 1.8, layer='E-GNIAZDO')
     dd = P.door['skrzydlo']
     r.wielokat(box(X(dd['zawias'][1]+dd['szer']), 0, 6000+L, 2050), 'A-OTWIERANIE')
     label(r, 6000+L-400, 1450, 'D-1.03 otwarte 90°', 2, 90)
-    measure(r, [6000, X(DE['stacja_y'][1]), a, b, x0, x1, 6000+L], 2990, H)
-    measure(r, [0, 900, q[5], H], 5800, 6000, True)
+    measure(r, [6000, x0, x1, b, 6000+L], 2990, H)
+    measure(r, [a, b], 3190, H)
+    measure(r, [0, 900, 1600, H], 5800, 6000, True)
     # C • okno i półki.
     ox = 12000-W
     wi = P.window['rect']
@@ -343,15 +340,16 @@ def elevations():
         x = pk['x'][0]+ox+30+j*118
         fill(r, box(x, 1650, x+100, 1650+(300, 300, 255, 270, 220)[j]), (LIGHT, SEA, LINEN, LIGHT, SEA)[j], 'W-MEBLE')
     label(r, 12640, 1560, 'chemia od +1620', 1.9)
+    fill(r, box(ox+P.deska_zlozona[0], 0, ox+E, 1600), JADE, 'W-MEBLE')
     measure(r, [12000, pk['x'][0]+ox, pk['x'][1]+ox, gx0, gx1, 12000+E-W], 2990, H)
     measure(r, [0, *pk['poziomy'], H], 11860, 12000, True)
     r.tabela(32, 144, [('Element', 38), ('Wymiar', 36), ('Opis', 148)], [
-        ('Słupek AGD', '656 × 690', 'Dwa boki 18, lewy do sufitu, prawy zdejmowany do +1880. Pralka stoi własnymi nóżkami na posadzce, bo instrukcja Bosch zabrania stawiać kolumnę na podwyższeniu.'),
+        ('Słupek AGD', f"{P.yp-P.y0:.0f} × {SL['glebokosc']}", 'Lewy bok 18 do sufitu, wspólny z zsypem. Prawy 12, HPL kompakt, zdejmowany do +1880. Pralka stoi nóżkami na posadzce, bo instrukcja Bosch zabrania stawiać kolumnę na podwyższeniu.'),
         ('Łącznik', '595 × 574 × 42', 'Bosch WTZ27500 z wysuwaną półką na +845, niemal w linii blatu +900.'),
-        ('Blenda', '620 × 112', 'Szczeliny co najmniej 200 cm² nad suszarką. Z tyłu szafki 60 wolnego na odpływ ciepłego powietrza.'),
-        ('Szafka górna', '620 × 630 × 920', 'Zamknięta, dwoje drzwi, jedna półka. Dół w linii klapy zsypu na +1880. Zawieszona na SW09, nie na boku zdejmowanym.'),
-        ('Szafka serwisowa', '152 × 250 i 152 × 490', 'Dół +900 do +1450: zawór i syfon z wlotem +950. Góra +1450 do +1880: gniazda GN3 i GN4, oddzielone od wody.'),
-        ('Suszarki ścienne', f"600 × {SU['wysieg']}", f"Foxydry Fold 60, składane w dół. Każda {SU['prety']} prętów, {liczba(SU['metry'], 1)} m i {SU['nosnosc_kg']} kg. Nad nimi dębowa półka +2260 z LED."),
+        ('Blenda', f"{SL['nisza']} × 112", 'Szczeliny co najmniej 200 cm² nad suszarką. Z tyłu szafki 60 wolnego na odpływ ciepłego powietrza.'),
+        ('Szafka górna', f"{SL['nisza']} × 630 × 920", 'Zamknięta, dwoje drzwi, jedna półka. Dół w linii klapy zsypu na +1880. Zawieszona na SW09, nie na boku zdejmowanym.'),
+        ('Zsyp WK-01', '410 × 490', 'Oś i rura Ø300 bez zmian. Komora węższa o 40 z prawej, bo słupek daje jej bok. W świetle 392.'),
+        ('Suszarki ścienne', f"{SU['szerokosc']} × {SU['wysieg']}", f"Foxydry Fold 80, składane w dół. Każda {SU['prety']} prętów, {liczba(SU['metry'], 1)} m i {SU['nosnosc_kg']} kg. Nad nimi dębowa półka +2260 z LED."),
         ('Półki KS1', '625 × 180, gr. 30', 'Dąb, ukryte wsporniki w SZ14, zdejmowane. Dolna przy oknie 435 × 260. Do 30 kg na półkę, do potwierdzenia przez stolarza.')], 2.1, 1.7)
     panel(r, 266, 144, 'Wysokości dla osoby 175 cm', 130)
     y = 133
@@ -361,8 +359,8 @@ def elevations():
               'Osoby wyższe niż 1,80 m muszą uważać na ramkę górnej suszarki. Przed wierceniem sprawdzić wzrost najwyższego domownika.'):
         y = r.pakapit(t, 266, y, 128, 2.3, inter=1.7)-2.6
     panel(r, 408, 144, 'Spójność z W6', 164)
-    r.pakapit('Bez zmian: szafa z RPral, blat 1281 × 600, cztery kosze, CO02, otwarta szafka, zsyp, wpust WP1, okno i drzwi. Len, dąb i uchwyty w odcieniu mosiądzu jak w W6. Linia +1880 łączy klapę zsypu, szafkę serwisową i szafkę nad suszarką.', 408, 133, 163, 2.35, inter=1.8)
-    r.pakapit('GN6 proponujemy przesunąć z y −6400 na −5150, do stacji parowej. Przewód zostaje wtedy przy ścianie, poza przejściem.', 408, 98, 163, 2.35, inter=1.8)
+    r.pakapit('Bez zmian: szafa z RPral, otwarta szafka, oś zsypu, wpust WP1, okno i drzwi, cztery kosze pod blatem. Len, dąb i uchwyty w odcieniu mosiądzu jak w W6. Linia +1880 łączy klapę zsypu i szafkę nad suszarką.', 408, 133, 163, 2.35, inter=1.8)
+    r.pakapit('Zmiany na życzenie inwestora: CO02 bliżej szafy RPral, słupek przy zsypie, woda i gniazda za koszami, deska przy oknie bez wieszaka. GN6 przechodzi z y −6400 na −5520, GN5 z −6600 na −6690.', 408, 103, 163, 2.35, inter=1.8)
     return r
 
 
@@ -409,14 +407,13 @@ def mechanism():
     for o in (0, 4000):
         przekroj(r, o)
         fill(r, box(o+SL['odpowietrzenie_tyl'], sz['spod'], o+d, H), LINEN)
-        fill(r, box(o+d-19, bl['spod'], o+d, bl['gora']), WOOD)
+        fill(r, box(o+d-19, bl['spod'], o+d, bl['gora']), LINEN)
         label(r, o+370, 2350, 'Szafka', 2, bold=True)
     slupek(r, 0)
-    r.wielokat(box(0, 900, 60, 1450), 'S-WODKAN')
     label(r, 1290, 1820, 'szczeliny nad suszarką', 1.9)
     line(r, 700, 1820, 925, 1820)
-    label(r, 1290, 1180, 'zawór i syfon', 1.9, layer='S-WODKAN')
-    label(r, 1290, 1090, 'w szafce obok', 1.9, layer='S-WODKAN')
+    label(r, 1290, 1180, 'woda i gniazda', 1.9, layer='S-WODKAN')
+    label(r, 1290, 1090, 'obok, za koszem 4', 1.9, layer='S-WODKAN')
     label(r, 1290, 60, 'nóżki na posadzce', 1.9)
     measure(r, [0, pr[0]-W, d, A['pralka']['drzwi']-W, E-W], -185, 0)
     measure(r, [0, 845, 887, P.wysokosc_slupka, sz['spod'], H], -242, -135, True)
@@ -479,11 +476,11 @@ def mechanism():
         ('Rama RS-1 na zamówienie', 'płyta 8 mm, 4 koła opuszczane z przodu, brak wyceny', 'Do uzgodnienia z Bosch', 'Rozwiązanie docelowe po prototypie i obliczeniach konstruktora')], 1.95, 1.5, 'PRZEGLĄD ROZWIĄZAŃ    /    stan 20.12.2026')
     panel(r, 278, 164, 'Kolejność serwisu z ramą', 114)
     y = 154
-    for t in ('1.   Opróżnić bębny i zbiornik. Spuścić wodę filtrem pralki.', '2.   W szafce obok zamknąć zawór, wyjąć wtyczki, odpiąć wąż i odpływ.', '3.   Złożyć suszarki i deskę. Zdjąć prawy bok.',
+    for t in ('1.   Opróżnić bębny i zbiornik. Spuścić wodę filtrem pralki.', '2.   Wyjąć kosz 4 i osłonę. Zamknąć zawór, wyjąć wtyczki. Węże odpiąć, gdy brakuje zapasu.', '3.   Złożyć suszarki i deskę. Zdjąć prawy bok słupka.',
               '4.   Odpiąć kotwę słupka. Kluczem opuścić cztery koła.', '5.   Wysunąć w dwie osoby o 600, trzymać nie wyżej niż +900.', '6.   Podnieść koła, dopiero wtedy zaczynać pracę.'):
         y = r.pakapit(t, 278, y, 112, 2.25, inter=1.65)-2.2
     panel(r, 278, 92, 'Wariant bezpieczny, bez ramy', 114)
-    r.pakapit('Zgodny z instrukcją Bosch i niezależny od ramy. Zawory i wtyczki są dostępne bez ruszania słupka. Po zdjęciu prawego boku sięga się też w szczelinę 77–100 za urządzeniami. Gdy trzeba wysunąć pralkę, dwie osoby najpierw zdejmują suszarkę (56,8 kg), potem wysuwają samą pralkę. Wnęka ma od razu wymiar na ramę, można ją dodać później.', 278, 82, 112, 2.25, inter=1.65)
+    r.pakapit('Zgodny z instrukcją Bosch i niezależny od ramy. Zawór i wtyczki są za koszem 4, dostępne bez ruszania słupka. Po zdjęciu prawego boku sięga się też w szczelinę 77–100 za urządzeniami. Gdy trzeba wysunąć pralkę, dwie osoby najpierw zdejmują suszarkę (56,8 kg), potem wysuwają samą pralkę. Wnęka ma od razu wymiar na ramę, można ją dodać później.', 278, 82, 112, 2.25, inter=1.65)
     panel(r, 404, 194, 'Dlaczego nie na stałym podeście', 168)
     r.pakapit('Instrukcja suszarek Bosch: „Nie stawiać kolumny pralka-suszarka na podwyższeniu”. Tak samo Miele i Whirlpool. Dlatego w czasie prania koła nie mogą niczego nieść, pracują tylko podczas serwisu.', 404, 184, 166, 2.3, inter=1.65)
     r.pakapit('Płyta RS-1 leży płasko na posadzce, ale też podnosi słupek o 10 mm. Wymaga zgody Bosch. Bez niej obowiązuje wariant bez ramy.', 404, 160, 166, 2.3, inter=1.65)
@@ -535,39 +532,8 @@ def przekroj_suszenia(r, o, dolna, deska):
             line(r, m-s*175, 0, m+s*130, 862, 'W-MEBLE', 40)
 
 
-def mini(r, k, xc, dx):
-    """Rzut wariantu 1:50."""
-    p = PralniaW7(k)
-    s = p.stale
-    r.rzutnia(xc-28, 94, 56, 74, (12660+dx, -6600), 50)
-    for q in ('SW09', 'SZ14', 'SW10', 'SW11'):
-        for b in p.walls[q]['rdzen']:
-            g = box(*b).intersection(box(11540, -8400, 13760, -4760))
-            if g.area:
-                fill(r, affinity.translate(g, dx), (224, 224, 220), 'A-SCIANA-PRZEKROJ', 30)
-    f = lambda n, c: fill(r, rect(s[n], dx), c)
-    t = lambda x, y, txt, h: r.tekst(txt, (x+dx, y), h, 50, 'MC', 'X-OPISY', gr=True)
-    f('szafa RPral', LINEN)
-    f('blat', WOOD)
-    r.wielokat(rect(s['CO02'], dx), 'S-WODKAN')
-    r.wielokat(rect(s['zsyp'], dx), 'W-FRONTY')
-    if 'szafka serwisowa, dół' in s:
-        f('szafka serwisowa, dół', SEA)
-    f('lewy bok', LINEN)
-    f('prawy bok', LINEN)
-    fill(r, rect(p.agd['pralka']['box'], dx), LIGHT)
-    f('osłona KS1', METAL)
-    for n in ('półka KS1 1', 'półka KS1 5'):
-        f(n, WOOD)
-    fill(r, rect(next(iter(p.suszarki))['otwarta'], dx), WASH, 'W-MEBLE')
-    t(12450, (p.yp+p.yk)/2, f'{p.strefa[0]:.0f}', 2.3)
-    t(12050, -7300, f"{p.y0-p.g['R02'].bounds[1]:.0f}", 2.3)
-    t(12070, p.os, 'AGD', 2)
-    return p
-
-
 def ergonomics():
-    r = sheet(6, 'Suszenie, prasowanie i kolizje', '1.03    /    12 scenariuszy policzonych z modelu W7    /    przekroje 1:20, rzuty wariantów 1:50    /    wymiary w mm')
+    r = sheet(6, 'Suszenie, prasowanie i kolizje', '1.03    /    12 scenariuszy policzonych z modelu W7    /    przekroje 1:20    /    wymiary w mm')
     panel(r, 32, 376, 'A    Dwa poziomy prania i prasowanie', 160)
     r.rzutnia(26, 181, 172, 190, (960, 1385), 20)
     przekroj_suszenia(r, 0, True, True)
@@ -590,42 +556,42 @@ def ergonomics():
     rows = [(str(q['nr']), q['nazwa'], str(q['mm']), str(q['prog']), q['opis']) for q in P.scenariusze()]
     print('tabela scenariuszy do y =', round(r.tabela(396, 374, [('Nr', 9), ('Scenariusz', 43), ('Wolne', 16), ('Próg', 13), ('Ustalenie', 95)], rows, 2.3, 2.2,
                                                       'SCENARIUSZE    /    wszystkie spełnione, ograniczenia w ostatniej kolumnie')))
-    vs = {}
-    for i, (k, xc) in enumerate((('A', 60), ('B', 122), ('C', 184))):
-        r.pt(f'Wariant {k}'+('   polecany' if k == 'A' else ''), xc-28, 172, 2.6, gr=True)
-        vs[k] = mini(r, k, xc, 30000+5000*i)
-    r.tabela(32, 88, [('Wariant', 34), ('A', 48), ('B', 48), ('C', 52)], [
-        ('Strefa suszenia', *[f'{v.strefa[0]:.0f}' for v in vs.values()]),
-        ('Długość blatu', *[f"{v.y0-v.g['R02'].bounds[1]:.0f}" for v in vs.values()]),
-        ('Kosze', 'bez zmian, 300', 'na wymiar, 285', 'na wymiar, 269'),
-        ('Rozdzielacz CO02', 'bez zmian', 'bez zmian, na styk', 'przesunięty o 97, nowe podejścia 12 pętli'),
-        ('Zawory i gniazda', 'szafka 152 przy zsypie', 'szafka 97, za wąska na rękę', 'tylko za zdjętym bokiem'),
-        ('Pręty', '9,6 m', '9,6 m, większy luz', '9,6 m; ok. 12 m na wymiar')], 2.05, 1.5)
-    panel(r, 226, 168, 'Dlaczego wariant A', 158)
+    r.tabela(32, 168, [('Suszarka ścienna', 52), ('Szer. × wysięg', 30), ('Pręty', 28), ('Nośność', 20), ('Ocena w strefie 834', 52)], [
+        ('Foxydry Fold 80, w dół', '820 × 500', '8 szt., 6,4 m', '10 kg', 'Wybrana. Dwie sztuki, ok. 750 zł'),
+        ('Foxydry Fold 60, w dół', '620 × 500', '8 szt., 4,8 m', '10 kg', 'Rezerwa, gdyby 80 się nie zmieściła'),
+        ('Foxydry Hide 71', '710 × 350', '5 szt., 3,6 m', '25 kg', 'Mocniejsza, ale prawie o połowę krótsza'),
+        ('Juwel Ruck Zuck 80', '805 × 585', '7 szt., 5,2 m', '20 kg', 'Harmonijkowa, mocniejsza, krótsze pręty'),
+        ('Gimi Brio 60 z W6', '600 × 470', '6 szt., ok. 3,5 m', '10 kg', 'Usunięta')], 2.1, 1.9, 'WYBÓR SUSZAREK    /    dane z kart i ofert, stan 20.12.2026')
+    r.pakapit('Przed zamówieniem stolarki zmierzyć kupioną suszarkę. Na każdą stronę jest tylko 7 luzu. Jeżeli rama okaże się szersza niż 824, zamontować wersję 60. Kotwy dobrać do muru SW09 gr. 12 cm i pełnego obciążenia 10 kg na końcu ramion.', 32, 106, 180, 2.3, inter=1.7)
+    r.pakapit('Pod suszarkami nie ma zabudowy. Ścianę za praniem wykończyć farbą zmywalną o podwyższonej odporności na wilgoć.', 32, 84, 180, 2.3, inter=1.7)
+    panel(r, 226, 168, 'Kolejność codziennego użycia', 158)
     y = 157
-    for t in (f'Głównym konfliktem jest szerokość. Szafa 640, blat z czterema koszami 1281 i słupek 656 zostawiają {P.strefa[0]:.0f} do osłony pionu. Gotowe suszarki tego typu mają 60, 80, 100 lub 116 cm, więc poszerzenie o 55 lub 152 nie daje większego modelu.',
-              'Wariant C stawia słupek dosłownie przy zsypie, ale zabiera 15 cm blatu, wymaga przesunięcia rozdzielacza i usuwa wygodną szafkę z zaworami.',
-              'Wariant A nie rusza rozdzielacza ani koszy. Przerwa przy zsypie nie jest stracona, bo mieści szafkę potrzebną do bezpiecznego wysuwania słupka. Przyłącze pralki przenosi się w każdym wariancie.'):
+    for t in ('1.   Odebrać pranie z klapy zsypu, rozdzielić do koszy od lewej: sportowe, białe, czarne, kolorowe.',
+              '2.   Kosz postawić przed pralką. Po praniu wysunąć półkę łącznika, odstawić na niej miskę i przełożyć rzeczy do suszarki.',
+              '3.   Rzeczy delikatne powiesić obok. Najpierw górny poziom przy złożonym dolnym, potem dolny.',
+              '4.   Suche złożyć na blacie. Do prasowania wziąć deskę spod okna i rozłożyć ją na miejscu, nosem w stronę wejścia.'):
         y = r.pakapit(t, 226, y, 154, 2.35, inter=1.7)-3
     r.tabela(226, 88, [('Deska do prasowania', 48), ('Zajmuje', 24), ('Ocena', 86)], [
         ('Rama z W6, 1240 × 400', '460', 'Brak gotowego produktu. Długi bok przy ścianie, nie da się nałożyć koszuli'),
         ('Ścienna, np. Goodée 120 × 38', 'ok. 1280', 'Jeśli rozkłada się prostopadle, nie zmieści się naprzeciw słupka (1222). Oferta nie podaje kierunku'),
-        ('Klasyczna 124 × 45 na wieszaku', '570', 'Polecana. Cztery nogi, podstawa na stację, 8,4 kg, 557–699 zł')], 2.05, 1.5)
+        ('Klasyczna 124 × 45, stoi przy oknie', '570', 'Wybrana. Cztery nogi, podstawa na stację, 8,4 kg, 557–699 zł')], 2.05, 1.5)
     r.pt(f"Razem 16 prętów i {liczba(2*SU['metry'], 1)} m, po 10 kg na poziom.", 404, 92, 2.5, gr=True)
-    r.pakapit('To około połowa stojaka 18–20 m, czyli część wsadu 9 kg. Resztę suszy suszarka bębnowa. Podczas suszenia wywiew 50 m³/h w trybie BOOST.', 404, 86, 166, 2.25, inter=1.65)
+    r.pakapit('To około dwie trzecie stojaka 18–20 m. Pełny wsad 9 kg najlepiej podzielić między pręty i suszarkę bębnową. Podczas suszenia wywiew 50 m³/h w trybie BOOST.', 404, 86, 166, 2.25, inter=1.65)
     return r
 
 
-NAZWY = {'F-1.03-01': 'F-1.03_01_W7_Rzut', 'F-1.03-02': 'F-1.03_02_W7_Rozwiniecia',
-         'F-1.03-05': 'F-1.03_05_W7_Mechanizm_slupka', 'F-1.03-06': 'F-1.03_06_W7_Ergonomia_i_warianty'}
+NAZWY = {'F-1.03-01': 'F-1.03_01_W7_Rzut', 'F-1.03-02': 'F-1.03_02_W7_Rozwiniecia', 'F-1.03-03': 'F-1.03_03_W7_Przekroje',
+         'F-1.03-04': 'F-1.03_04_W7_Dostepy_serwisowe_i_KS1', 'F-1.03-05': 'F-1.03_05_W7_Mechanizm_slupka',
+         'F-1.03-06': 'F-1.03_06_W7_Suszenie_i_prasowanie', 'F-1.03-07': 'F-1.03_07_W7_Punkty_instalacyjne'}
 
 
 def build():
     if P.errors():
         raise ValueError(P.errors())
     OUT.mkdir(exist_ok=True, parents=True)
+    import cad_pralnia_w7b as b
     ile = 0
-    for r in (plans(), elevations(), mechanism(), ergonomics()):
+    for r in (plans(), elevations(), b.sections(), b.access(), mechanism(), ergonomics(), b.points()):
         path = OUT/(r.nr+'.dxf')
         r.d.saveas(path)
         errors, texts, dims = sprawdz(path)

@@ -16,7 +16,10 @@ def dane():
         raise ValueError(err)
     d = pralnia_wiz.dane()          # powłoka, punkty, szafa RPral i CO02 z W6
     a = p.agd
-    d['PUNKTY_EL']['GN6'] = dict(zip('xyz', p.c['deska']['gn6']))
+    for k in ('GN3', 'GN4', 'GN5', 'GN6'):
+        d['PUNKTY_EL'][k] = dict(zip('xyz', p.c['punkty'][k]))
+    d['technika']['CO02'] = list(p.co02)
+    d['meble'] = {'R-TECH': d['meble']['R-TECH']}
     d.update(stale={k: list(b) for k, b in p.stale.items()}, cfg=p.c, deska_otwarta=list(p.deska_otwarta),
              slupek=[(k, *v['box'][:2], *v['box'][3:5], v['h'], v['box'][2]) for k, v in a.items()],
              suszarki=[dict(z=s['z'], y=list(s['y'])) for s in p.suszarki],
@@ -33,12 +36,17 @@ def publikuj(width=1920):
     from cad_pralnia_w7 import NAZWY
     if json.loads((OUT/'widoki/scena.json').read_text('utf8')) != json.loads(json.dumps(dane())):
         raise ValueError('Zmieniono układ od eksportu do Blendera')
+    kadry = sorted((OUT/'widoki'/str(width)).glob('W7_*.png'))
+    if len(kadry) != 10:
+        raise ValueError(f'Oczekiwano 10 kadrów, jest {len(kadry)}')
+    for stary in [*(W7/'01_funkcja').glob('F-*'), *(W7/'02_wnetrze').glob('W7_*.png')]:
+        stary.unlink()
     for nr, nazwa in NAZWY.items():
         for ext in ('.dwg', '.pdf'):
             if (OUT/(nr+ext)).stat().st_mtime < (OUT/(nr+'.dxf')).stat().st_mtime:
                 raise ValueError(f'{nr}{ext} starszy niż DXF')
             shutil.copyfile(OUT/(nr+ext), W7/'01_funkcja'/(nazwa+ext))
-    for f in sorted((OUT/'widoki'/str(width)).glob('W7_*.png')):
+    for f in kadry:
         shutil.copyfile(f, W7/'02_wnetrze'/f.name)
         print(f.name)
 
