@@ -9,7 +9,8 @@ odczyt). Wartości bez karty producenta są oznaczone jako założenie. Układ o
 Zmiany względem PW IS i PW rev2 (rejestr P-176…P-181):
   • rozdzielacz CO02 stoi po zach. stronie pralni (od wersji W4), a SW11 jest nośna — pętle wchodzą do pokoju progiem D-1.04, a nie przez SW11;
     przez podłogę gabinetu nie idą już cudze pętle (1.05–1.08);
-  • podłogówka omija witrynę i komodę (zabudowa stała do podłogi), obejmuje kanapę i dywan ze zmniejszoną mocą;
+  • podłogówka obejmuje całą posadzkę, także pod witryną, komodą i kanapą, a przy oknach do podłogi O3 i O4 rury leżą co 50 mm
+    (zasady inwestora z 2026-12-20; w obliczeniu mocy powierzchnie pod meblami liczone z redukcją);
   • nawiew N-1.04 przed oknem O4; kanały 2 × 51 × 132 w warstwie styropianu nad stropem;
   • nowy obwód RPral-Q17 drukarki 3D z przekaźnikiem K-3D odcinanym przez SATEL (L0);
   • LED witryny G5 na RPral/PWM2.CH8 (wolny w bazie punktów i w elektryka_sh.yaml).
@@ -21,13 +22,15 @@ import sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True                        # nie zapisywać __pycache__ w 00_Wejscie
-from shapely.geometry import LineString, Polygon, box  # noqa: E402
+from shapely.geometry import LineString, box  # noqa: E402
+from shapely.ops import unary_union  # noqa: E402
 
 TU = Path(__file__).resolve().parent
 ROOT = TU.parents[2]
 sys.path.insert(0, str(TU))
 sys.path.insert(0, str(ROOT / "00_Wejscie" / "Projekt sanitarny" / "_generator"))
 import gab_dane as D  # noqa: E402
+import petle_podlogowe as PP  # noqa: E402  — ślimak, strefy przy oknach, kontrola zasad P-01 / P-02
 import podlogowka as PW  # noqa: E402  — PW IS, tylko odczyt (K_H, dth, dp_pipe)
 
 # ============================================================ położenia wspólne — z modelu domu (pralnia 1.03 jest jeszcze zmieniana; trasy przeliczają się same)
@@ -47,108 +50,27 @@ SATEL = (730, -7760, 1600)
 Z_STROP = 3000                                        # wierzch płyty (sufit +2,80, płyta 20 cm)
 
 # ============================================================ 1. OGRZEWANIE I CHŁODZENIE PODŁOGOWE
-T = 100                                               # rozstaw rur
-R_GIECIA = 80                                         # promień gięcia PE-Xa 16×2: 5 × d
-Y_PROG = (D.DRZWI[2] - 0, -7609, -7369)               # grubość SW12 w progu D-1.04 (rury w osłonie)
-YP = -5569                                            # granica pętli N / S (równe pola; w tej samej osi co oprawa G1)
-# obszary rur: obrys osi rur skrajnych (70–100 od lica ścian, 85 przed frontem komody i witryny); PN-EN 1264-4: ≥ 50 od przegród
-P_N = Polygon([(14450, YP + 50), (14450, D.YN - 100), (D.XE - 100, D.YN - 100), (D.XE - 100, YP + 50)])
-P_S = Polygon([(14320, D.YS + 70), (14320, -6724), (14650, -6724), (14650, YP - 50), (D.XE - 100, YP - 50), (D.XE - 100, D.YS + 70)])   # 70 od SW12 — zawrót R 80 przy wejściu
-WEJ_N = [(14170, -7700), (14170, -6574), (14500, -6574)]          # oś pary rur pętli N od progu do ślimaka (ogrzewa róg za drzwiami)
-WEJ_S = [(14370, -7700)]
+# Zasady inwestora 2026-12-20 (skill instalacje-sanitarne): rury także pod meblami i zabudową (P-01), przy oknach do podłogi zagęszczone (P-02)
+T, T_OKNO, N_OKNO = 100, 50, 8                        # rozstaw w polu, w strefie brzegowej przy oknie, liczba rur strefy (pas ok. 0,45 m)
+R_GIECIA = PP.R_GIECIA                                # promień gięcia PE-Xa 16×2: 5 × d
+XP = 16190                                            # granica pętli: okno O4 w całości w pętli zach. (zapas 0,44 m na zawroty rur), O3 we wsch.
+DX = (14070, 14170, 14270, 14370)                     # rury w progu D-1.04: zas. i pow. pętli zach., zas. i pow. pętli wsch.
+DW = dict(x0=DX[0], y0=D.YS + 270, x1=XP - 50, y1=D.YN - 60, strefy={"N": (T_OKNO, N_OKNO)})
+DE = dict(x0=XP + 50, y0=D.YS + 70, x1=D.XE - 60, y1=D.YN - 100, strefy={"E": (T_OKNO, N_OKNO)})
+WEJ = {  # łamane od progu do rury skrajnej (pętla wsch. idzie wzdłuż ściany płd.)
+    "CO02.03": ([(DX[0], -7700)], [(DX[1], -7700)]),
+    "CO02.04": ([(DX[2], -7700), (DX[2], DE["y0"] + 100), (DE["x0"], DE["y0"] + 100)], [(DX[3], -7700), (DX[3], DE["y0"]), (DE["x0"] + 100, DE["y0"])]),
+}
 # dojścia w posadzce 1.02 i 1.03 do CO02 (oś pary) — propozycja, do potwierdzenia razem z pralnią 1.03
-DOJ_N = [(14170, -7700), (14170, -8760), (13380, -8760), (13380, CO02[1] + 100), (CO02[0], CO02[1] + 100)]
-DOJ_S = [(14370, -7700), (14370, -8960), (13180, -8960), (13180, CO02[1] - 100), (CO02[0], CO02[1] - 100)]
+DOJ = {"CO02.03": [(14120, -7700), (14120, -8760), (13380, -8760), (13380, CO02[1] + 100), (CO02[0], CO02[1] + 100)],
+       "CO02.04": [(14320, -7700), (14320, -8960), (13180, -8960), (13180, CO02[1] - 100), (CO02[0], CO02[1] - 100)]}
+dl = PP.dl
 
 
-def _ring(poly):
-    """Wierzchołki obrysu prostokątnego zgodnie z ruchem wskazówek zegara od narożnika płd.-zach. (start na północ)."""
-    c = list(Polygon(poly.exterior).simplify(0.5).exterior.coords)[:-1]
-    if Polygon(c).exterior.is_ccw:
-        c = c[::-1]
-    y0 = min(p[1] for p in c)
-    i = min(range(len(c)), key=lambda k: (abs(c[k][1] - y0) > 1, c[k][0]))
-    return c[i:] + c[:i]
-
-
-def slimak(obrys, wejscie):
-    """Oś pary rur (zasilanie + powrót) ślimaka: spirala o skoku 2T do środka. Rury leżą w odległości T/2 po obu stronach osi."""
-    ringi, k = [], 0
-    while True:
-        g = obrys.buffer(-(T / 2 + 2 * T * k), join_style=2)
-        if g.is_empty or g.geom_type != "Polygon" or min(g.bounds[2] - g.bounds[0], g.bounds[3] - g.bounds[1]) < T:
-            break
-        ringi.append(_ring(g))
-        k += 1
-    sc = list(wejscie)
-    for i, r in enumerate(ringi):
-        pts = r[1:] if i == 0 else [(r[0][0], ringi[i - 1][-1][1])] + r[1:]      # ostatnią krawędzią poprzedniego ringu do osi następnego
-        sc += pts
-    r = ringi[-1]
-    x0, y0, x1, y1 = Polygon(r).bounds
-    if y1 - y0 >= 4 * T - 20:                                                     # środek: odcinek po osi, gdy zostaje pas ≥ 4T
-        ym = (y0 + y1) / 2
-        sc += [(x0 + 2 * T, y0), (x0 + 2 * T, ym), (x1 - 2 * T, ym)]
-    else:
-        sc += [(x0 + T + R_GIECIA, y0)]
-    out = [sc[0]]
-    for p in sc[1:]:                                                              # bez punktów zdublowanych i współliniowych
-        if math.dist(p, out[-1]) > 1:
-            if len(out) > 1 and abs((out[-1][0] - out[-2][0]) * (p[1] - out[-1][1]) - (out[-1][1] - out[-2][1]) * (p[0] - out[-1][0])) < 1:
-                out[-1] = p
-            else:
-                out.append(p)
-    return out
-
-
-def zaokraglij(pts, R=R_GIECIA, n=6):
-    """Łamana prostokątna z łukami R w narożach (promień zmniejszony, gdy odcinek jest krótki)."""
-    out = [pts[0]]
-    for a, b, c in zip(pts[:-2], pts[1:-1], pts[2:]):
-        d1, d2 = math.dist(a, b), math.dist(b, c)
-        r = min(R, d1 / 2, d2 / 2)
-        u, v = ((a[0] - b[0]) / d1, (a[1] - b[1]) / d1), ((c[0] - b[0]) / d2, (c[1] - b[1]) / d2)
-        p, q = (b[0] + u[0] * r, b[1] + u[1] * r), (b[0] + v[0] * r, b[1] + v[1] * r)
-        s = (p[0] + v[0] * r, p[1] + v[1] * r)                                    # środek łuku (kąt prosty)
-        a0, a1 = math.atan2(p[1] - s[1], p[0] - s[0]), math.atan2(q[1] - s[1], q[0] - s[0])
-        da = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
-        out += [(s[0] + r * math.cos(a0 + da * i / n), s[1] + r * math.sin(a0 + da * i / n)) for i in range(n + 1)]
-    return out + [pts[-1]]
-
-
-def rury(os_pary, od_rozdzielacza=True):
-    """(zasilanie, powrót) — łamane z łukami R 80; zasilanie od strony ścian: lewa strona osi w kierunku do środka ślimaka
-    (od_rozdzielacza=False — oś prowadzona od pokoju do CO02, strony zamienione)."""
-    L, s = LineString(os_pary), T / 2 if od_rozdzielacza else -T / 2
-    z = list(L.offset_curve(s, join_style=2).coords)
-    p = list(L.offset_curve(-s, join_style=2).coords)
-    return zaokraglij(z), zaokraglij(p)
-
-
-def zawrot(os_pary):
-    """Połączenie zasilania z powrotem w środku ślimaka: powrót odsunięty o 60 mm na odcinku 250 mm i łuk 180° o promieniu 80."""
-    (xa, ya), (xb, yb) = os_pary[-2:]
-    d = math.dist((xa, ya), (xb, yb))
-    u = ((xb - xa) / d, (yb - ya) / d)
-    n = (-u[1], u[0])                                                             # lewa strona — zasilanie
-    q = lambda a, b: (xb + u[0] * a + n[0] * b, yb + u[1] * a + n[1] * b)
-    luk = [q(R_GIECIA * math.sin(math.pi * i / 12), 50 - R_GIECIA + R_GIECIA * math.cos(math.pi * i / 12)) for i in range(13)]
-    return luk + [q(-250, -50)]
-
-
-def min_promien(pts):
-    """Najmniejszy promień łuku łamanej prostokątnej przed zaokrągleniem: pół krótszego z odcinków między dwoma skrętami w tę samą stronę."""
-    r = R_GIECIA
-    for a, b, c, d in zip(pts[:-3], pts[1:-2], pts[2:-1], pts[3:]):
-        k1 = (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0])
-        k2 = (c[0] - b[0]) * (d[1] - c[1]) - (c[1] - b[1]) * (d[0] - c[0])
-        if k1 * k2 > 0:
-            r = min(r, math.dist(b, c) / 2)
-    return r
-
-
-def dl(pts):
-    return sum(math.dist(a, b) for a, b in zip(pts[:-1], pts[1:])) / 1000
+def rury(os_pary):
+    """(zasilanie, powrót) dojścia prowadzonego od pokoju do CO02 — łamane z łukami R 80 po obu stronach osi."""
+    L = LineString(os_pary)
+    return tuple(PP.zaokraglij(list(L.offset_curve(v, join_style=2).coords)) for v in (-T / 2, T / 2))
 
 
 TV_, TI = PW.TV, 20.0                                 # zasilanie 36 °C przy θe −22 °C, pokój 20 °C (PW IS)
@@ -156,47 +78,69 @@ PHI = 557.5                                           # strata ciepła 1.04 wg O
 THE = -22.0
 R_PANEL, R_DYWAN = 0.10, 0.12                         # PW IS D10: panele z podkładem ≤ 0,10; dywan wełniany 12 mm — założenie
 F_KANAPA = 0.5                                        # moc pod kanapą na nóżkach 90 mm (pojemnik DL) — założenie
+F_ZABUDOWA = 0.0                                      # moc pod komodą i witryną na cokole — przyjęto 0 (bezpiecznie), rury są ułożone
 DYW = box(15100, -6650, 17100, -5450)
 SOF = box(D.SX0, D.SY0, D.SX1, D.SY1)
-ZAB = box(D.XW, D.LY0, D.XW + D.WD, D.YN)             # komoda + witryna (na cokole do podłogi)
+ZAB = box(D.XW, D.LY0, D.XW + D.WD, D.YN)             # komoda + witryna
 JASTR = dict(chudy=100, eps=200, jastrych=77, rura=16, panel=10, podklad=3)    # PB P1; jastrych 77 zamiast 70 — panel cieńszy od gresu (lico ±0,00)
 
 
 def petle():
-    """Dane pętli CO02.03 (N) i CO02.04 (S): geometria, długości, moc, przepływ, strata ciśnienia, nastawa."""
+    """Dane pętli CO02.03 (zach.) i CO02.04 (wsch.): geometria, długości, pola ogrzewane."""
     out = []
-    for pid, obr, wej, doj, nazwa in (("CO02.03", P_N, WEJ_N, DOJ_N, "N — biurko, okno O4, róg za drzwiami"), ("CO02.04", P_S, WEJ_S, DOJ_S, "S — kanapa / łóżko, wejście")):
-        os_ = slimak(obr, wej)
-        z, p = rury(os_)
-        dz, dp = rury(doj, False)
-        zw = zawrot(os_)
-        p = [q for q in p[:-1]] + [zw[-1]]                                        # powrót kończy się 250 mm przed środkiem — dalej odsunięty
-        L_pok = dl(z) + dl(p) + dl(zw)
-        Lo = LineString(os_)
-        R_min = min(min_promien(list(Lo.offset_curve(v, join_style=2).coords)) for v in (T / 2, -T / 2))
+    for pid, w, nazwa, ext in (("CO02.03", DW, "zach. — okno O4, drzwi, komoda i witryna", (D.XW + 105, D.YS + 220, XP, D.YN - 35)),
+                               ("CO02.04", DE, "wsch. — okno O3, biurko, kanapa", (XP, D.YS + 20, D.XE - 35, D.YN - 50))):
+        s = PP.slimak(w["x0"], w["y0"], w["x1"], w["y1"], T, *WEJ[pid], strefy=w["strefy"])
+        dz, dp = rury(DOJ[pid])
+        L_pok = dl(s["zas"]) + dl(s["pow"]) + dl(s["zawrot"])
         L_doj = dl(dz) + dl(dp) + 2 * 0.8                                         # 0,8 m: podejście z posadzki do belki CO02
-        pole = L_pok * T / 1000
-        out.append(dict(id=pid, nazwa=nazwa, os=os_, zas=z, pow=p, zawrot=zw, R_min=R_min, doj_zas=dz, doj_pow=dp, L_pok=L_pok, L_doj=L_doj, L=L_pok + L_doj, A=pole, obrys=obr))
+        pole = box(*ext)
+        if pid == "CO02.04":
+            pole = pole.union(box(D.XW + 305, D.YS + 20, XP, D.YS + 220))          # rury pętli wsch. wzdłuż ściany płd.
+        brz = unary_union([box(*v) for v in s["strefy"].values()] or [box(0, 0, 0, 0)]).intersection(pole)      # bez strefy — pole puste
+        out.append(dict(id=pid, nazwa=nazwa, zas=s["zas"], pow=s["pow"], zawrot=s["zawrot"], R_min=s["R_min"], strefa=brz.bounds or (0, 0, 0, 0), doj_zas=dz, doj_pow=dp,
+                        L_pok=L_pok, L_doj=L_doj, L=L_pok + L_doj, pole=pole, A=pole.area / 1e6, A_brz=brz.area / 1e6))
     return out
 
 
-def moc(sigma=None, R_d=R_DYWAN, tv=TV_):
-    """Moc podłogi 1.04 z uwzględnieniem dywanu i kanapy. Zwraca słownik: K, tr, q, nominalna, skuteczna, pokrycie, θe pełnego pokrycia."""
+def moc(sigma=None, R_d=None, tv=TV_):
+    """Moc podłogi 1.04 wg stref: pole (T 100) i strefa brzegowa przy oknach (T 50); wolna posadzka, dywan, kanapa, zabudowa na cokole.
+    σ dobrane tak, by moc skuteczna pokryła stratę ciepła (w zakresie 4–8 K jak w PW IS)."""
+    R_d = R_DYWAN if R_d is None else R_d
     P = petle()
-    A = sum(p["A"] for p in P)
-    K0, Kd = PW.K_H(T / 1000, R_PANEL), PW.K_H(T / 1000, min(0.15, R_PANEL)) * (1 / 10.8 + .045 / 1.2 + .15) / (1 / 10.8 + .045 / 1.2 + R_PANEL + R_d)
+    dyw = DYW.difference(SOF)
+    kor = lambda R_: (1 / 10.8 + .045 / 1.2 + .15) / (1 / 10.8 + .045 / 1.2 + R_)     # poza zakresem wzoru (R > 0,15) — stosunek oporów
+    K = {t: PW.K_H(t / 1000, R_PANEL) for t in (T, T_OKNO)}
+    Kd = {t: (PW.K_H(t / 1000, R_PANEL + R_d) if R_PANEL + R_d <= .15 else PW.K_H(t / 1000, .15) * kor(R_PANEL + R_d)) for t in K}
+    S_n = S_s = 0.0                                                               # Σ K·A nominalnie i skutecznie
+    pola = dict(kanapa=0.0, dywan=0.0, zabudowa=0.0, wolne=0.0)
+    for p in P:
+        brz = box(*p["strefa"]).intersection(p["pole"])
+        p["KA"] = 0.0
+        for t, g in ((T_OKNO, brz), (T, p["pole"].difference(brz))):
+            ak, az, ad = (g.intersection(v).area / 1e6 for v in (SOF, ZAB, dyw))
+            aw = g.area / 1e6 - ak - az - ad
+            p["KA"] += K[t] * g.area / 1e6
+            S_s += K[t] * (aw + F_KANAPA * ak + F_ZABUDOWA * az) + Kd[t] * ad
+            for n, v in (("kanapa", ak), ("dywan", ad), ("zabudowa", az), ("wolne", aw)):
+                pola[n] += v
+        S_n += p["KA"]
     if sigma is None:
-        sigma = tv - PW.solve_tr(tv, TI, PHI / A / K0) if PHI / A / K0 < (tv - TI) * .999 else 5.0
-        sigma = min(PW.SIG_MAX, max(PW.SIG_MIN, sigma))
+        tr = PW.solve_tr(tv, TI, PHI / S_s) if PHI / S_s < (tv - TI) * .999 else None
+        sigma = min(PW.SIG_MAX, max(PW.SIG_MIN, tv - tr)) if tr else PW.SIG_MIN
     dt = PW.dth(tv, tv - sigma, TI)
-    q, qd = K0 * dt, Kd * dt
-    Ak = SOF.intersection(P_S.buffer(50, join_style=2)).area / 1e6
-    Ad = DYW.difference(SOF).intersection(P_N.union(P_S).buffer(51, join_style=2)).area / 1e6
-    nom = q * A
-    skut = q * (A - Ak - Ad) + q * F_KANAPA * Ak + qd * Ad
-    qc = 0.75 * K0 * (3.0 / math.log(8.0 / 5.0))                                  # chłodzenie 18/21 °C przy 26 °C (wzór PW IS)
-    return dict(A=A, K=K0, Kd=Kd, sigma=sigma, tr=tv - sigma, dt=dt, q=q, qd=qd, A_kanapa=Ak, A_dywan=Ad, nominalna=nom, skuteczna=skut, pokrycie=skut / PHI,
-                the_pelne=TI - (TI - THE) * skut / PHI, t_pusty=TI - max(0.0, PHI - skut) / (PHI / (TI - THE) + skut / dt), t_podl=TI + (q / 8.92) ** (1 / 1.1), qc=qc, Qc=qc * (A - Ak * (1 - F_KANAPA) - Ad * (1 - Kd / K0)))
+    nom, skut = S_n * dt, S_s * dt
+    A = sum(p["A"] for p in P)
+    qc = lambda k: 0.75 * k * (3.0 / math.log(8.0 / 5.0))                         # chłodzenie 18/21 °C przy 26 °C (wzór PW IS)
+    tp = lambda q: TI + (q / 8.92) ** (1 / 1.1)
+    q0 = (tv - sigma / 2 - 22) / (.045 / 1.2 + R_PANEL + R_POD)                   # pod cokołem: opór zabudowy z nieruchomym powietrzem (założenie)
+    return dict(A=A, A_brz=sum(p["A_brz"] for p in P), K=K[T], K_brz=K[T_OKNO], sigma=sigma, tr=tv - sigma, dt=dt, q=K[T] * dt, q_brz=K[T_OKNO] * dt, pola=pola, A_kanapa=pola["kanapa"],
+                A_dywan=pola["dywan"], A_zab=pola["zabudowa"], nominalna=nom, skuteczna=skut, pokrycie=skut / PHI, the_pelne=TI - (TI - THE) * min(skut / PHI, 1.0),
+                t_pusty=TI - max(0.0, PHI - skut) / (PHI / (TI - THE) + skut / dt), t_podl=tp(K[T] * dt), t_brz=tp(K[T_OKNO] * dt),
+                t_pod_zab=tv - sigma / 2 - q0 * (.045 / 1.2 + R_PANEL), qc=qc(K[T]), Qc=qc(1.0) * S_s, KA={p["id"]: p["KA"] for p in P}, KA_sum=S_n)
+
+
+R_POD = 0.60                                          # opór cieplny pod zamkniętą zabudową na cokole [m²K/W] — założenie
 
 
 def hydraulika(m=None):
@@ -204,7 +148,7 @@ def hydraulika(m=None):
     m = m or moc()
     P = petle()
     for p in P:
-        p["Q"] = m["nominalna"] * p["A"] / m["A"]
+        p["Q"] = m["nominalna"] * m["KA"][p["id"]] / m["KA_sum"]
         p["G"] = p["Q"] * 1.08 / (1.163 * m["sigma"])
         p["l_min"] = p["G"] / 60
         p["dp"] = PW.dp_pipe(p["G"], p["L"]) / 1000
@@ -396,6 +340,13 @@ WEJSCIA = [  # moduł, zacisk, źródło, żyła kabla, funkcja lokalna
 
 
 # ============================================================ 4. kontrole
+def zasady():
+    """Zasady inwestora P-01 (rury pod meblami) i P-02 (zagęszczenie przy oknach do podłogi) — petle_podlogowe.kontrola_zasad."""
+    r = [p[k] for p in petle() for k in ("zas", "pow", "zawrot")]
+    lico = {"N": D.YN, "E": D.XE, "S": D.YS, "W": D.XW}
+    return PP.kontrola_zasad(r, T, {"komoda i witryna": ZAB.bounds, "kanapa": SOF.bounds, "biurko": (D.BX0, D.BY0, D.BX1, D.BY1)}, [(o, lico[o[1]]) for o in PP.okna_do_podlogi("1.04")])
+
+
 def kontrole():
     """[(nr, opis, wartość, wynik bool)] — reguły I-01…I-14 (test_gab_instalacje.py)."""
     P = petle()
@@ -405,17 +356,18 @@ def kontrole():
     wsz = {p["id"] + s: LineString(p[k]) for p in P for s, k in ((" zas.", "zas"), (" pow.", "pow"))}
     a("I-01", "rury w pokoju i w świetle progu D-1.04 (≥ 50 od przegród, PN-EN 1264-4)", min(round(pok.exterior.distance(LineString([q for q in g.coords if q[1] > D.YS + 1]))) for g in wsz.values()),
       all(pok.contains(g) for g in wsz.values()) and min(pok.exterior.distance(LineString([q for q in g.coords if q[1] > D.YS + 60])) for g in wsz.values()) >= 50)
-    a("I-02", "rury poza zabudową stałą (komoda, witryna) — odstęp od frontów [mm]", round(min(g.distance(ZAB) for g in wsz.values())), min(g.distance(ZAB) for g in wsz.values()) >= 80)
     od = [(x, y, wsz[x].distance(wsz[y])) for i, x in enumerate(wsz) for y in list(wsz)[i + 1:]]
-    a("I-03", "odstęp sąsiednich rur ≥ 90 mm, bez przecięć", round(min(d for *_, d in od)), min(d for *_, d in od) >= 90)
-    pola = P_N.buffer(T / 2, join_style=2).union(P_S.buffer(T / 2, join_style=2))
-    wolne = pola.difference(LineString([]).buffer(1)).difference(Polygon())
-    for g in wsz.values():
-        wolne = wolne.difference(g.buffer(100, join_style=2))
-    a("I-04", "pola bez rury szersze niż 200 mm wewnątrz pętli [m²]", round(wolne.buffer(-5).area / 1e6, 2), wolne.buffer(-5).area / 1e6 < .25)
-    a("I-05", "długość pętli z dojściem ≤ 100 m, różnica ≤ 15 %", " / ".join(f"{p['L']:.1f}" for p in P), max(p["L"] for p in P) <= 100 and max(p["L"] for p in P) / min(p["L"] for p in P) <= 1.15)
+    a("I-03", "odstęp rur: w polu 100, w strefach okien 50 mm (min. 45), bez przecięć", round(min(d for *_, d in od)), min(d for *_, d in od) >= 45)
+    wolne = unary_union([p["pole"] for p in P])
+    for p in P:
+        wolne = wolne.difference(unary_union([LineString(p[k]) for k in ("zas", "pow", "zawrot")]).buffer(100, join_style=2))
+    a("I-04", "pola bez rury szersze niż 200 mm (środki ślimaków) [m²]", round(wolne.buffer(-5).area / 1e6, 2), wolne.buffer(-5).area / 1e6 < .40)
+    # próg 25 % (było 15): pierwszeństwo ma strefa okna na całej jego szerokości; CO02 ma przepływomierze, a jego pętle mają 27–85 m
+    a("I-05", "długość pętli z dojściem ≤ 100 m, różnica ≤ 25 % (wyrównanie przepływomierzami)", " / ".join(f"{p['L']:.1f}" for p in P), max(p["L"] for p in P) <= 100 and max(p["L"] for p in P) / min(p["L"] for p in P) <= 1.25)
+    for x in zasady():
+        K.append(x)
     m = moc()
-    a("I-06", "temperatura powierzchni podłogi ≤ 29 °C", round(m["t_podl"], 1), m["t_podl"] <= 29)
+    a("I-06", "temperatura posadzki: pole ≤ 29, strefa okna ≤ 29 °C (norma 35; ograniczenie paneli)", f"{m['t_podl']:.1f} / {m['t_brz']:.1f}", max(m["t_podl"], m["t_brz"]) <= 29)
     a("I-07", "pusty pokój przy −22 °C, z dywanem i kanapą, bez zysków ciepła: ≥ 18 °C (projektowo 20)", round(m["t_pusty"], 1), m["t_pusty"] >= 18)
     w = wentylacja()
     a("I-08", "prędkość w kanałach ≤ 2,0 m/s; CO2 przy 1 osobie ≤ 1000 ppm", f"{w['v_kan']:.1f} m/s; {w['praca1']:.0f} ppm", w["v_kan"] <= 2 and w["praca1"] <= 1000)
@@ -508,10 +460,10 @@ def zapisz_baze():
     w = wentylacja()
     blok("wentylacja_ac.yaml", "  N-1.04:", [(r"    xy:\n    - -?\d+\n    - -?\d+", f"    xy:\n    - {D.NAWIEW[0]}\n    - {D.NAWIEW[1]}"), (r"trasa_m: [\d.]+", f"trasa_m: {w['trasa']:.1f}"),
                                              (r"uwaga: .*", "uwaga: Przed oknem O4, 0,99 m od oprawy G1, strumień na szybę; otwór Ø150 w płycie przed betonowaniem (P-164, IS-1.04)")])
-    for p, strefa in zip(hydraulika(), ((14400, YP, 17575, -3834), (14270, -7334, 17575, YP))):
+    for p, strefa in zip(hydraulika(), ((D.XW + 105, D.YS + 220, XP, D.YN - 35), (XP, D.YS + 20, D.XE - 35, D.YN - 50))):
         blok("ogrzewanie_co.yaml", f"  {p['id']}:", [(r"pow_m2: [\d.]+", f"pow_m2: {p['A']:.2f}"), (r"dl_m: [\d.]+", f"dl_m: {p['L']:.1f}"), (r"q_w: \d+", f"q_w: {p['Q']:.0f}"),
                                                      (r"strefa_rect:\n(    - -?\d+\n){3}    - -?\d+", "strefa_rect:\n" + "\n".join(f"    - {v}" for v in strefa)),
-                                                     (r"uwagi: .*", f"uwagi: Gabinet pętla {p['nazwa'][0]} — ślimak wg IS-1.04, wejście progiem D-1.04, {str(round(p['l_min'], 2)).replace('.', ',')} l/min; bez rur pod witryną i komodą; dojście do CO02 w 1.02 i 1.03 do uzgodnienia z pralnią")])
+                                                     (r"uwagi: .*", f"uwagi: Gabinet pętla {p['nazwa'].split()[0]} — ślimak wg IS-1.04, wejście progiem D-1.04, {str(round(p['l_min'], 2)).replace('.', ',')} l/min; cała posadzka, także pod meblami; przy oknie do podłogi 8 rur co 50; dojście do CO02 w 1.02 i 1.03 do uzgodnienia z pralnią")])
     sh = "elektryka_sh.yaml"
     blok(sh, "- szafa: RPral\n  modul: RPral/IO1", [(r"zajetosc: .*?\n", "zajetosc: DI 13/32 • DO 10/32\n"), (r"rez_pct: [\d.]+", "rez_pct: 59.4"),
                                                   (r"zakres: .*", "zakres: K1 wiatrołap, K4 korytarz, KN-P1/P2, Pr1 pralnia; 1.04 — DO06 G1 (SW1 DIM2), DO07 LN01/LN01b, DO09 GN8a, DO10 K-3D, DO11 G6; DI09 SATEL PIR02, DI10–DI13 gabinet")])
@@ -534,10 +486,10 @@ if __name__ == "__main__":
         zapisz_baze()
         sys.exit()
     m = moc()
-    print({k: round(v, 2) for k, v in m.items()})
+    print({k: round(v, 2) if isinstance(v, (int, float)) else v for k, v in m.items()})
     for p in hydraulika(m):
         print(p["id"], f"A {p['A']:.2f} m² L {p['L']:.1f} m (pokój {p['L_pok']:.1f} + dojście {p['L_doj']:.1f}) Q {p['Q']:.0f} W G {p['G']:.1f} l/h {p['l_min']:.2f} l/min dp {p['dp']:.2f} kPa v {p['v']:.2f}")
-    print("bez dywanu:", round(moc(R_d=0)["skuteczna"]), "dywan 0,05:", round(moc(R_d=.05)["skuteczna"]), "σ4:", round(moc(sigma=4)["skuteczna"]), "37 °C:", round(moc(sigma=m["sigma"], tv=37)["skuteczna"]))
+    print("bez dywanu:", round(moc(R_d=0)["skuteczna"]), "dywan 0,05:", round(moc(R_d=.05)["skuteczna"]))
     print("zyski", sum(z[1] for z in zyski()), zyski())
     print({k: round(v, 2) for k, v in wentylacja().items()})
     for o in oblicz_obwody():

@@ -29,7 +29,7 @@ Każdy pokój w `02_Kondygnacje/` przechodzi po kolei 3 bramki (zapisywane w `ST
 2. **Bramka 2 — Wnętrze 3D (`02_wnetrze/`)**: stylistyka, materiały, zabudowy, wizualizacje.
 3. **Bramka 3 — Instalacje (`03_instalacje/` → `01_Baza_Domu/instalacje/` → `03_Projekt_Techniczny_Domu/`)**: w `03_instalacje/` pokoju publikujemy automatyczny wyciąg `wyciag_instalacji.md` oraz **rozdzielone branżowo rysunki wykonawcze w parach `.pdf` + `.dwg`** (1:20 lub 1:25):
    - **Elektryka i Smart Home (`IE-*` / `P4-12`, `P4-13`)**: zwymiarowane osie opraw, wypustów LED, gniazd, łączników, czujników, tabela obwodów i kanałów BoneIO/SATEL,
-   - **Instalacje sanitarne (`IS-*` / `P4-14`)**: **rzeczywisty układ rur** — dwunitkowy (ślimakowy) układ podłogówki (zasilanie/powrót z wyłączeniami pod zabudowami i dylatacjami), rzeczywiste trasy hydrauliki WOD-KAN (ZW/CWU/CYR/kanalizacja wg PW IS) oraz kanałów wentylacji mechanicznej.
+   - **Instalacje sanitarne (`IS-*` / `P4-14`)**: **rzeczywisty układ rur** — dwunitkowy (ślimakowy) układ podłogówki (zasilanie/powrót **na całej posadzce, także pod meblami i zabudową**; przy oknach do podłogi rury zagęszczone — zasady inwestora P-01, P-02 w skillu `instalacje-sanitarne`), rzeczywiste trasy hydrauliki WOD-KAN (ZW/CWU/CYR/kanalizacja wg PW IS) oraz kanałów wentylacji mechanicznej.
    Po zamrożeniu pokoi scalamy instalacje zbiorcze kondygnacji (trasy główne, rozdzielnice, schematy jednokreskowe, bilanse) w `03_Projekt_Techniczny_Domu/`.
 
 Po zatwierdzeniu pokoju lub partii pokoi zapisz czysty commit w Gicie (np. `1.01/1.12: zatwierdzony układ Wersja 3`).
@@ -49,6 +49,7 @@ Przeczytaj właściwy `SKILL.md` przed pracą; zwykle potrzeba dwóch lub trzech
 | rendery | `wizualizacje-architektoniczne` |
 | oprawy, luksy, sceny | `oswietlenie` |
 | gniazda, obwody, rozdzielnice | `instalacje-elektryczne-pl` |
+| podłogówka, wentylacja, wod-kan, arkusze IS | `instalacje-sanitarne` |
 | boneIO, ESPHome, Home Assistant | `automatyka-boneio` |
 | LAN, PoE, SATEL, czujki, audio | `teletechnika` |
 | zmiana dotyczy więcej niż jednej branży | `koordynacja-miedzybranzowa` |

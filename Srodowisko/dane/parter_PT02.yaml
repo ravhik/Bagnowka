@@ -2454,37 +2454,37 @@ ogrzewanie:
     pom: '1.04'
     typ: podlogowe
     rozstaw: 100
-    pow_m2: 5.68
-    dl_m: 69.0
-    q_w: 290
+    pow_m2: 7.19
+    dl_m: 86.1
+    q_w: 372
     chlodz: true
     ts: TS04
     listwa: LS02.Z1
     strefa_rect:
-    - 14400
-    - -5569
-    - 17575
-    - -3834
-    uwagi: Gabinet pętla N — ślimak wg IS-1.04, wejście progiem D-1.04, 1,12 l/min; bez rur pod witryną i komodą; dojście
-      do CO02 w 1.02 i 1.03 do uzgodnienia z pralnią
+    - 14020
+    - -7134
+    - 16190
+    - -3819
+    uwagi: Gabinet pętla zach. — ślimak wg IS-1.04, wejście progiem D-1.04, 1,44 l/min; cała posadzka, także pod meblami;
+      przy oknie do podłogi 8 rur co 50; dojście do CO02 w 1.02 i 1.03 do uzgodnienia z pralnią
   CO02.04:
     rozdz: CO02
     pom: '1.04'
     typ: podlogowe
     rozstaw: 100
-    pow_m2: 5.17
-    dl_m: 64.7
-    q_w: 264
+    pow_m2: 5.29
+    dl_m: 72.2
+    q_w: 278
     chlodz: true
     ts: TS04
     listwa: LS02.Z1
     strefa_rect:
-    - 14270
+    - 16190
     - -7334
-    - 17575
-    - -5569
-    uwagi: Gabinet pętla S — ślimak wg IS-1.04, wejście progiem D-1.04, 1,02 l/min; bez rur pod witryną i komodą; dojście
-      do CO02 w 1.02 i 1.03 do uzgodnienia z pralnią
+    - 17590
+    - -3834
+    uwagi: Gabinet pętla wsch. — ślimak wg IS-1.04, wejście progiem D-1.04, 1,08 l/min; cała posadzka, także pod meblami;
+      przy oknie do podłogi 8 rur co 50; dojście do CO02 w 1.02 i 1.03 do uzgodnienia z pralnią
   CO02.05:
     rozdz: CO02
     pom: '1.05'

@@ -1,0 +1,35 @@
+---
+name: instalacje-sanitarne
+description: Instalacje sanitarne domu — ogrzewanie i chłodzenie podłogowe (pętle, rozstaw rur, strefy przy oknach do podłogi, rozdzielacze), wentylacja mechaniczna, wod-kan, bilans ciepła i chłodu. Używaj przy każdym arkuszu IS, pętli podłogówki, nawiewniku, podejściu wody lub kanalizacji, a także gdy zmienia się układ mebli, zabudowa albo okno do podłogi w pomieszczeniu z podłogówką.
+---
+
+# Instalacje sanitarne
+
+Projekt podpisuje projektant z uprawnieniami. Przygotuj rozwiązanie policzone i narysowane tak, żeby mógł je sprawdzić.
+
+## Zasady inwestora dla podłogówki (2026-12-20, obowiązują w każdym pomieszczeniu)
+1. **P-01: nie omijaj mebli.** Rury leżą na całej posadzce: pod szafami, zabudową na cokole, kanapą, łóżkiem, biurkiem, zabudową kuchenną. Nie wyłączaj pól „pod meble”, nawet gdy robi to PW IS albo `ogrzewanie_co.yaml`.
+2. **P-02: przy oknach do podłogi zagęść rury.** Dotyczy okien, przeszkleń HS / FIX i drzwi tarasowych od posadzki. Rozstaw co najmniej o połowę mniejszy niż w polu (200 → 100, 150 → 75, 100 → 50), pas min. 0,40 m, na **całej szerokości** okna. Zasilanie dochodzi do okna pierwszym zwojem.
+
+Rury omijają tylko to, co przechodzi przez posadzkę: piony, podejścia i wpusty kanalizacji, odpływ liniowy, komin, fundament kominka, a na poddaszu podciągi wystające ponad płytę. Każde inne wyłączenie wymaga zgody inwestora i wpisu w rejestrze.
+
+## Dane wejściowe
+- `01_Baza_Domu/instalacje/{ogrzewanie_co,wentylacja_ac,wod_kan}.yaml`; `budynek.yaml` (otwory, rozdzielacze CO, piony); `pokoj.yaml` (meble, posadzka).
+- PW IS `00_Wejscie/Projekt sanitarny` — tylko do odczytu. Straty ciepła: `_generator/ozc.json`; metoda PN-EN 1264-2: `_generator/podlogowka.py`.
+
+## Procedura
+1. Wypisz okna do podłogi: `petle_podlogowe.okna_do_podlogi('1.07')`. Wykaz całego domu i pomieszczenia do przerobienia: [references/podlogowka.md](references/podlogowka.md).
+2. Ułóż pętle funkcją `petle_podlogowe.slimak(...)` z parametrem `strefy`. Granicę między pętlami odsuń od krawędzi okna o ok. 0,4 m, bo przy granicy rury zawracają i zagęszczenie zanika.
+3. Policz moc osobno dla pola i strefy przy oknie. Rury są pod meblami, ale **moc pod nimi licz z redukcją**: zabudowa na cokole 0, meble na nóżkach 50 %, dywan przez opór R. Pokaż moc skuteczną i temperaturę pustego pokoju przy −22 °C.
+4. Sprawdź skutki P-01: posadzka pod zabudową na cokole nagrzewa się mocniej (w 1.04 ok. 32 °C przy −22 °C). Przy panelach i drewnie daj cokół z kratkami wentylacyjnymi i porównaj z kartą posadzki. Na arkuszu wpisz zakaz wiercenia w całej posadzce; zabudowę kotwić do ścian.
+5. Uruchom `petle_podlogowe.kontrola_zasad(...)` i dopisz ją do testu pokoju. Wzór: `gab_instalacje.zasady()` i `Srodowisko/testy/test_gab_instalacje.py`.
+6. Wpisz wynik do bazy, uruchom `scal_dom.py --model`, narysuj arkusz IS (wzór: `cad_gabinet_inst.arkusz_is`), zmiany względem PW IS dodaj do rejestru z adresatem IS.
+
+## Kryteria odbioru
+- P-01 i P-02 spełnione dla każdego mebla i każdego okna do podłogi; na arkuszu zaznaczona strefa przy oknie z liczbą rur i rozstawem.
+- Pętla z dojściem ≤ 100 m, promień gięcia ≥ 5 × d, rura ≥ 50 mm od przegród, brak przecięć; rury nie przechodzą przez ściany nośne poza otworami.
+- Temperatura posadzki ≤ 29 °C (łazienka 33 °C) i zgodna z kartą okładziny; przepływy i nastawy w tabeli.
+- Nawiew ≥ 0,5 m od ścian, ≥ 0,4 m od opraw, ≥ 1,0 m od czujek dymu.
+
+## Dokumentacja
+- [references/podlogowka.md](references/podlogowka.md) — okna do podłogi w domu, pomieszczenia do przerobienia, parametry i pułapki.

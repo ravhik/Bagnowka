@@ -4,7 +4,7 @@
 |---|---|
 | ustawienie mebla | gniazda, oprawy na osi, nawiew nad głową, PIR, zasięg drzwi, dywan robota |
 | model AGD | wnęka, wentylacja, gniazdo obok, podejścia, moc i obwód, front |
-| okno lub drzwi | karnisz, żaluzja i napęd, kontaktron, posadzka i próg, 1:8, oś zlewu |
+| okno lub drzwi | karnisz, żaluzja i napęd, kontaktron, posadzka i próg, 1:8, oś zlewu; przy oknie do podłogi strefa zagęszczonej podłogówki (P-02) |
 | szafkę | podejścia, gniazda, cokół LED, uchwyty w narożniku, blat i wycięcia |
 | oprawę | nawiew ≥ 0,4 m, czujka ≥ 0,5 m, nadciąg, kanał ściemniacza, scena |
 | moduł automatyki | obciążalność wyjścia, zabezpieczenie, miejsce na szynie, konfiguracja |

@@ -471,7 +471,7 @@ ERGONOMIA = [
     ("Biurko → rozłożona kanapa / łóżko wariantu S", BY0 - SY1R, "≥ 1000", "dojście do łóżka przy dosuniętym fotelu"),
     ("Komody → zach. koniec kanapy (droga do drzwi)", SX0 - (XW + LD), "≥ 900", "przejście główne przez pokój"),
     ("Przed szufladą komody (wysuw 450 + osoba)", SX0 - (XW + LD) - 450, "≥ 450", "osoba przy wysuniętej szufladzie"),
-    ("Skrzydło drzwi otwarte 90° → koniec komód", LY0 - (ZAWIAS[1] + SKRZYDLO), "≥ 100", "skrzydło nie uderza w komody (odbojnik w posadzce)"),
+    ("Skrzydło drzwi otwarte 90° → koniec komód", LY0 - (ZAWIAS[1] + SKRZYDLO), "≥ 100", "skrzydło nie uderza w komody (odbojnik klejony — w posadzce są rury)"),
     ("Skrzydło O4 otwarte (zawiasy zach.) → front witryny", ZAWIAS_O4[0] - (XW + WD), "≥ 200", "okno otwierane bez zdejmowania rzeczy"),
     ("Biurko → ościeże O4", BX0 - OKNO_O4[1], "≥ 50", "tynk ościeża nie styka się z blatem"),
     ("Witryna — blenda przy ścianie płn. (drzwi otwierane ≥ 90°)", BLN, "≥ 30", "zawiasy przy boku płn., rama drzwi nie uderza w ścianę"),

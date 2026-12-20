@@ -476,7 +476,7 @@ def arkusz_is():
     sc = 20
     M_, P = I.moc(), I.hydraulika()
     r = Rys('A1', 'IS-1.04', '1.04 Gabinet — ogrzewanie i chłodzenie podłogowe, wentylacja',
-            'Skala 1:20 (trasy 1:50, przekroje 1:5 i 1:10) • rzeczywisty przebieg rur PE-Xa 16×2 co 100 mm • w gabinecie nie ma wody ani kanalizacji',
+            'Skala 1:20 (trasy 1:50, przekroje 1:5 i 1:10) • rury PE-Xa 16×2 na całej posadzce, także pod meblami: co 100 mm, przy oknach do podłogi co 50 mm • bez wody i kanalizacji',
             'Instalacje sanitarne: ogrzewanie, chłodzenie, wentylacja', '1:20', m, stadium=STADIUM)
     r.rzutnia(22, 214, 330, 352, (15720, -5450), sc)
     r.polnoc(340, 556, 5.5)
@@ -484,20 +484,27 @@ def arkusz_is():
     podklad(r, sc, opisy=False)
     opisy_podkladu(r, sc, (16000, -8150), (14760, -7440))
     meble_kontur(r)
+    for p in P:                                                   # strefy zagęszczone przy oknach do podłogi
+        g = box(*p['strefa'])
+        r.wypelnij(g, (255, 236, 214))
+        r.wielokat(g, 'K-STREFA', linetype='KRESKOWA', lineweight=18)
     petle_rzut(r, sc)
     T = lambda t, p, h=1.8, **k: r.tekst(t, p, h, sc, k.pop('al', 'MC'), k.pop('w', 'X-OPISY'), tlo=k.pop('tlo', True), rejestruj=False, **k)
-    for p, q in zip(P, ((16420, -4620), (16000, -6420))):
-        T(f"{p['id']}  (strefa TS04, LS02.Z1)", (q[0], q[1] + 60), 2.2, gr=True)
-        T(f"T = 100, {L2(p['A'])} m², L = {L2(p['L'])} m, {L2(p['G'])} l/h = {L2(p['l_min'], 2)} l/min", (q[0], q[1] - 30))
-    T('witryna i komoda na cokole — bez rur', (14140, -5100), rot=90)
+    for p, q in zip(P, ((15100, -5560), (16760, -6130))):
+        T(p['id'], (q[0], q[1] + 130), 2.2, gr=True)
+        T(f"{L2(p['A'])} m², L = {L2(p['L'])} m", (q[0], q[1] + 40))
+        T(f"{L2(p['G'])} l/h = {L2(p['l_min'], 2)} l/min", (q[0], q[1] - 40))
+    T('witryna i komoda — rury także pod zabudową', (14215, -5100), rot=90)
+    T('STREFA OKNA O4: 8 rur co 50', (15150, -4330), kolor=30, gr=True)
+    T('STREFA OKNA O3: 8 rur co 50', (17085, -4900), kolor=30, gr=True, rot=90)
     # próg: dylatacja i osłony
     yd = (-7609 - 7369) / 2
     r.linia((14020, yd), (14940, yd), 'S-CO-DYL', lineweight=50)
-    for x in (14120, 14220, 14320, 14420):
+    for x in I.DX:
         r.wielokat(box(x - 14, yd - 150, x + 14, yd + 150), 'S-CO-DYL', lineweight=18)
     r.odnosnik((14640, yd), (15050, -7700), 'dylatacja w progu D-1.04, rury w osłonie 300 mm', sc)
-    r.odnosnik((14420, -7900), (15050, -7850), '4 rury do CO02 przez próg — nie przez SW11 (nośna)', sc)
-    for x, t in ((14120, 'Z3'), (14220, 'P3'), (14320, 'Z4'), (14420, 'P4')):
+    r.odnosnik((I.DX[3], -7900), (15050, -7850), '4 rury do CO02 przez próg — nie przez SW11 (nośna)', sc)
+    for x, t in zip(I.DX, ('Z3', 'P3', 'Z4', 'P4')):
         T(t, (x, -7980), kolor=1 if t[0] == 'Z' else 5)
     for q in I.petle():                                           # odcinki do progu
         for k, w in (('doj_zas', 'S-CO-ZAS'), ('doj_pow', 'S-CO-POW')):
@@ -512,21 +519,22 @@ def arkusz_is():
         r.linie(g.buffer(62, cap_style=2, join_style=2).exterior.intersection(box(13050, -8250, 18450, -2950)), 'S-WENT-KANAL', lineweight=18)
     r.m.add_circle((nx, ny), 110, dxfattribs={'layer': 'S-WENTYLACJA', 'lineweight': 35})
     r.m.add_circle((nx, ny), 62, dxfattribs={'layer': 'S-WENTYLACJA', 'lineweight': 25})
-    T('N-1.04  60 m³/h, Ø125', (nx - 60, ny + 330), kolor=142, gr=True)
+    T('N-1.04  60 m³/h, Ø125', (nx, ny - 190), kolor=142, gr=True)
     T('2 kanały 51 × 132 nad stropem', (13560, -5300), kolor=30)
     r.m.add_circle((15165.5, D.YS + 40), 32, dxfattribs={'layer': 'T-AUTOMATYKA', 'lineweight': 30})
-    T('TS04, TH08 h 1,50', (15330, -7210), kolor=94)
+    T('TS04, TH08 h 1,50', (15400, -7230), kolor=94)
     # D16 rezerwa klimatyzacji
     g = box(D.XE - 210, -7050, D.XE, -6250)
     r.wielokat(g, 'K-STREFA', linetype='KRESKOWA', lineweight=35)
     T('D16 rezerwa klimatyzacji h 2,45', (D.XE - 105, -6650), rot=90)
     W = r.wymiary
-    W([D.XW, D.XW + D.WD, 14450, 14550, 14650], -4050, sc, 'x', j='mm')
-    W([17425, 17525, D.XE], -4300, sc, 'x', j='mm')
-    W([D.YN, D.YN - 100, D.YN - 200], 17050, sc, 'y', j='mm')
-    W([D.YS, D.YS + 70, D.YS + 170], 16800, sc, 'y', j='mm')
-    W([-5519, -5619], 17250, sc, 'y', j='mm')
-    W([D.DRZWI[0], 14120, 14220, 14320, 14420, D.DRZWI[1]], -8330, sc, 'x', j='mm', strona=-1)
+    W([D.XW, *I.DX[:3]], -6750, sc, 'x', j='mm')
+    W([I.DW['x1'], I.DE['x0'], I.DE['x0'] + 100], -6850, sc, 'x', j='mm')
+    W([D.XE - 410, D.XE - 60, D.XE], -5900, sc, 'x', j='mm')                 # strefa O3: 8 rur co 50
+    W([D.YN, D.YN - 60, D.YN - 410], 14950, sc, 'y', j='mm')                 # strefa O4
+    W([D.YN, D.YN - 100, D.YN - 200], 16750, sc, 'y', j='mm')
+    W([D.YS, D.YS + 70, D.YS + 170, D.YS + 270], 15000, sc, 'y', j='mm')
+    W([D.DRZWI[0], *I.DX, D.DRZWI[1]], -8330, sc, 'x', j='mm', strona=-1)
     W([D.XW, nx, D.XE], -2950, sc, 'x', j='mm')
     W([D.YS, ny, D.YN], 18450, sc, 'y', j='mm')
     # ---------------- plan tras 1:50
@@ -537,8 +545,8 @@ def arkusz_is():
     from shapely.affinity import translate
     mv = lambda pts: [(a + dx, b) for a, b in pts]
     for q in I.petle():
-        for k, w in (('zas', 'S-CO-ZAS'), ('pow', 'S-CO-POW'), ('doj_zas', 'S-CO-ZAS'), ('doj_pow', 'S-CO-POW')):
-            r.lam(mv(q[k]), w, lineweight=18 if k in ('zas', 'pow') else 30)
+        for k, w in (('zas', 'S-CO-ZAS'), ('pow', 'S-CO-POW'), ('zawrot', 'S-CO-POW'), ('doj_zas', 'S-CO-ZAS'), ('doj_pow', 'S-CO-POW')):
+            r.lam(mv(q[k]), w, lineweight=30 if k.startswith('doj') else 18)
     r.wypelnij(box(dx + I.BOX_CO02[0], I.BOX_CO02[1], dx + I.BOX_CO02[3], I.BOX_CO02[4]), (250, 220, 200))
     r.wielokat(box(dx + I.BOX_CO02[0], I.BOX_CO02[1], dx + I.BOX_CO02[3], I.BOX_CO02[4]), 'S-CO-ZAS', lineweight=35)
     r.wielokat(box(dx + I.BOX_RPRAL[0], I.BOX_RPRAL[1], dx + I.BOX_RPRAL[3], I.BOX_RPRAL[4]), 'E-SILA', lineweight=35)
@@ -563,13 +571,14 @@ def arkusz_is():
     xt = 506
     rows = [[p['id'], p['nazwa'], L2(p['A'], 2), L2(p['L_pok']), L2(p['L_doj']), L2(p['L']), L2(p['Q'], 0), L2(p['G']), L2(p['l_min'], 2), L2(p['dp'], 2), L2(p['v'], 2)] for p in P]
     y = r.tabela(xt, 566, [('Pętla', 18), ('Obszar', 66), ('Pole [m²]', 20), ('L pokój', 19), ('L dojście', 21), ('L razem [m]', 25), ('Q [W]', 17), ('G [l/h]', 18), ('Nastawa [l/min]', 33), ('Δp [kPa]', 20), ('v [m/s]', 20)], rows, h=2.0, pad=.7,
-                 tytul='PĘTLE CO02.03 i CO02.04 — PE-Xa 16×2, T = 100 mm (PN-EN 1264-2, metoda PW IS)')
+                 tytul='PĘTLE CO02.03 i CO02.04 — PE-Xa 16×2, T = 100 mm, przy oknach do podłogi T = 50 mm (PN-EN 1264-2, metoda PW IS)')
     bil = [
         ['Strata ciepła pokoju przy −22 °C (OZC, PW IS)', f'{L2(I.PHI, 0)} W', '20 °C w pokoju'],
         ['Zasilanie / powrót, schłodzenie', f"{L2(I.TV_, 0)} / {L2(M_['tr'], 0)} °C, {L2(M_['sigma'])} K", 'krzywa grzewcza PC wg PW IS'],
-        ['Moc podłogi bez mebli', f"{L2(M_['nominalna'], 0)} W", f"{L2(M_['q'])} W/m², posadzka {L2(M_['t_podl'])} °C (≤ 29)"],
-        ['Moc z dywanem 12 mm i kanapą', f"{L2(M_['skuteczna'], 0)} W = {L2(M_['pokrycie'] * 100, 0)} %", f"dywan R {L2(I.R_DYWAN, 2)} na {L2(M_['A_dywan'])} m², kanapa −50 % na {L2(M_['A_kanapa'])} m² (założenia)"],
+        ['Moc podłogi bez mebli', f"{L2(M_['nominalna'], 0)} W", f"pole {L2(M_['q'])} W/m², {L2(M_['t_podl'])} °C; przy oknach {L2(M_['q_brz'])} W/m², {L2(M_['t_brz'])} °C na {L2(M_['A_brz'])} m² (≤ 29)"],
+        ['Moc z meblami i dywanem 12 mm', f"{L2(M_['skuteczna'], 0)} W = {L2(M_['pokrycie'] * 100, 0)} %", f"dywan R {L2(I.R_DYWAN, 2)} na {L2(M_['A_dywan'])} m², kanapa −50 % na {L2(M_['A_kanapa'])} m², pod komodą i witryną 0 W na {L2(M_['A_zab'])} m² (założenia)"],
         ['Pełne pokrycie strat bez zysków', f"do {L2(M_['the_pelne'], 0)} °C na zewnątrz", f"przy −22 °C pusty pokój ok. {L2(M_['t_pusty'])} °C; człowiek i komputer (ok. 325 W) pokrywają brak"],
+        ['Posadzka pod zabudową na cokole przy −22 °C', f"ok. {L2(M_['t_pod_zab'], 0)} °C", 'więcej niż zwykłe ograniczenie paneli (ok. 27–28 °C, sprawdzić kartę) — cokół komody i witryny z kratkami wentylacyjnymi'],
         ['Zalecenie: cienki dywan R ≤ 0,05', f"{L2(I.moc(R_d=.05)['skuteczna'], 0)} W", 'płasko tkany ok. 5 mm, bez podkładu filcowego'],
     ]
     y = r.tabela(xt, y - 5, [('Ogrzewanie', 78), ('Wartość', 58), ('Uwagi', 141)], bil, h=2.0, pad=.6, tytul='BILANS CIEPŁA')
@@ -587,16 +596,17 @@ def arkusz_is():
     ]
     y = r.tabela(xt, y - 5, [('Wentylacja', 44), ('Wartość', 58), ('Uwagi', 175)], wt, h=2.0, pad=.6, tytul='WENTYLACJA')
     yk = r.tabela(xt, y - 5, [('Reguła', 14), ('Kontrola automatyczna', 160), ('Wartość', 76), ('Wynik', 27)],
-                  [[a, b, str(c).replace('.', ','), 'UWAGA' if a == 'I-07' else 'OK' if d else 'NIE'] for a, b, c, d in I.kontrole() if a in ('I-01', 'I-02', 'I-03', 'I-05', 'I-06', 'I-07', 'I-08', 'I-09', 'I-15')], h=2.0, pad=.5, tytul='KONTROLE (gab_instalacje.kontrole)')
+                  [[a, b, str(c).replace('.', ','), 'OK' if d else 'NIE'] for a, b, c, d in I.kontrole() if a in ('I-01', 'I-03', 'I-05', 'I-06', 'P-01', 'P-02', 'I-07', 'I-08', 'I-09', 'I-15')], h=2.0, pad=.5, tytul='KONTROLE (gab_instalacje.kontrole)')
     uw = [
         '1. Pętle wchodzą progiem D-1.04. PW IS prowadził je i cztery cudze pętle przez ścianę nośną SW11, bo CO02 stał na tej ścianie. Teraz stoi po drugiej stronie pralni — dojścia w 1.02 i 1.03 uzgodnić z IS razem z projektem 1.03.',
-        '2. Rury omijają witrynę i komodę (85 mm przed frontem). W tym pasie i w całym polu pętli nie wiercić w posadzce; odbojnik drzwi kleić albo mocować do ściany.',
-        '3. Jastrych 77 mm zamiast 70 mm (PB): panel z podkładem ma 13 mm, gres w 1.02 — 20 mm; posadzki zlicują się na ±0,00. Nad rurą ≥ 45 mm.',
-        '4. Próba szczelności pętli 6 bar / 24 h przed zalaniem, 3 bar w czasie wylewania. Wygrzewanie wg PN-EN 1264-4. Panele przy wilgotności ≤ 1,8 % CM. Zdjęcia rur z miarką przed zalaniem.',
-        '5. Przepływomierze ustawić na podane l/min; siłowniki obu pętli na LS02.Z1 (czujnik TS04). Termostat nie ma nastawy na ścianie — nastawa z HA, działanie strefy bez HA.',
-        '6. Otwór Ø150 pod nawiewnik w płycie stropu — przed betonowaniem, zbrojenie wymianowe wg konstruktora (PW K). Zawór ≥ 0,5 m od ścian, 0,99 m od oprawy G1, 1,49 m od czujki DET09.',
-        '7. Wod-kan: brak przyborów i rur w 1.04 (PW IS WK-01). Po drugiej stronie SW12 są umywalki 1.05 — zdjęcia nad kanapą wieszać na kołkach do 40 mm.',
-        '8. D16 (do decyzji): rezerwa pod klimatyzację — 2 peszle Ø40, przewód 4G1,5 i odpływ skroplin Ø32 w ociepleniu elewacji wsch., od jednostki AC-Z (18,30 / −10,40), ok. 4 m. Jednostka referencyjna MXZ-3F68 ma 3 porty, zajęte przez W2, W3 i W17 — wybrać 4-portową przed zakupem.',
+        '2. Rury są na całej posadzce, także pod witryną, komodą i kanapą (zasada inwestora). Nigdzie nie wiercić w posadzce: zabudowę kotwić tylko do ściany, odbojnik drzwi kleić. W cokole komody i witryny kratki wentylacyjne.',
+        '3. Przy oknach do podłogi O3 i O4 strefa brzegowa: 8 rur co 50 mm, pierwsza 60 mm od lica ściany; zasilanie dochodzi do okna pierwszym zwojem. Przy ościeżach okien pas ma co najmniej 5 rur.',
+        '4. Jastrych 77 mm zamiast 70 mm (PB): panel z podkładem ma 13 mm, gres w 1.02 — 20 mm; posadzki zlicują się na ±0,00. Nad rurą ≥ 45 mm.',
+        '5. Próba szczelności pętli 6 bar / 24 h przed zalaniem, 3 bar w czasie wylewania. Wygrzewanie wg PN-EN 1264-4. Panele przy wilgotności ≤ 1,8 % CM. Zdjęcia rur z miarką przed zalaniem.',
+        '6. Przepływomierze ustawić na podane l/min; siłowniki obu pętli na LS02.Z1 (czujnik TS04). Termostat nie ma nastawy na ścianie — nastawa z HA, działanie strefy bez HA.',
+        '7. Otwór Ø150 pod nawiewnik w płycie stropu — przed betonowaniem, zbrojenie wymianowe wg konstruktora (PW K). Zawór ≥ 0,5 m od ścian, 0,99 m od oprawy G1, 1,49 m od czujki DET09.',
+        '8. Wod-kan: brak przyborów i rur w 1.04 (PW IS WK-01). Po drugiej stronie SW12 są umywalki 1.05 — zdjęcia nad kanapą wieszać na kołkach do 40 mm.',
+        '9. D16 (do decyzji): rezerwa pod klimatyzację — 2 peszle Ø40, przewód 4G1,5 i odpływ skroplin Ø32 w ociepleniu elewacji wsch., od jednostki AC-Z (18,30 / −10,40), ok. 4 m. Jednostka referencyjna MXZ-3F68 ma 3 porty, zajęte przez W2, W3 i W17 — wybrać 4-portową przed zakupem.',
     ]
     yy = yk - 8
     r.pt('UWAGI WYKONAWCZE', xt, yy, 2.5, gr=True)

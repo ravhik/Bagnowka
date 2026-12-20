@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Test Bramki 3 gabinetu 1.04 (gab_instalacje.py, gab_esphome.py) — 2026-12-20:
   I-01…I-15  kontrole obliczeniowe i geometryczne (rury, odstępy, promienie, obwody, kable, wiązki, zaciski);
+  P-01, P-02 zasady inwestora: rury także pod meblami, zagęszczone przy oknach do podłogi (petle_podlogowe.kontrola_zasad);
   I-20       baza domu (punkty_parter_baza.json, wentylacja_ac.yaml, ogrzewanie_co.yaml) zgodna z projektem pokoju — po zmianie
              w gab_dane.py lub w pralni uruchomić gab_instalacje.py --zapisz-baze i scal_dom.py --model;
   I-21       numery nowych kabli nie są użyte w innych pokojach;
@@ -71,10 +72,22 @@ kb = [k for k, g in belki.items() if g.buffer(75).contains(Point(D.NAWIEW))]
 oczekuj('I-23 otwór Ø150 pod nawiewnik poza belkami modelu domu', not kb, kb)
 
 # ---------------- celowe błędy
-zp = [dict(p) for p in I.petle()]
-a, b = LineString(zp[0]['zas']), LineString([(x + 60, y) for x, y in zp[0]['zas']])
-oczekuj('I-24 rury bliżej niż 90 mm wykryte', a.distance(b) < 90)
-oczekuj('I-24 za mały promień gięcia wykryty', I.min_promien([(0, 0), (0, 1000), (100, 1000), (100, 0)]) < I.R_GIECIA)
+PP = I.PP
+oczekuj('I-24 za mały promień gięcia wykryty', PP.min_promien([(0, 0), (0, 1000), (100, 1000), (100, 0)]) < PP.R_GIECIA)
+zle = lambda n: any(x[0] == n and not x[3] for x in I.zasady())
+dw, wej_ = dict(I.DW), dict(I.WEJ)
+I.DW['x1'] = D.OKNO_O4[1]                                  # pętla kończy się na krawędzi okna — rury zawracają przy ościeżu
+oczekuj('I-24 P-02: zagęszczenie zanikające przy krawędzi okna wykryte', zle('P-02'))
+I.DW.update(dw)
+I.DW['strefy'] = {}
+oczekuj('I-24 P-02: brak strefy zagęszczonej wykryty', zle('P-02'))
+I.DW.update(dw)
+I.DW['x0'], I.WEJ['CO02.03'] = 14450, ([(14450, -7700)], [(14550, -7700)])    # układ omijający witrynę i komodę (jak 2026-12-20 rano)
+oczekuj('I-24 P-01: omijanie zabudowy wykryte', zle('P-01'))
+I.DW.update(dw)
+I.WEJ.update(wej_)
+oczekuj('I-24 po przywróceniu danych zasady spełnione', not zle('P-01') and not zle('P-02'))
+oczekuj('I-24 okna do podłogi: salon, jadalnia i kuchnia nie są pominięte', all(PP.okna_do_podlogi(p) for p in ('1.04', '1.07', '1.09', '1.10', '1.11')))
 dyw = I.R_DYWAN, I.F_KANAPA
 I.F_KANAPA, PH = 0.0, I.PHI
 I.PHI = 700.0

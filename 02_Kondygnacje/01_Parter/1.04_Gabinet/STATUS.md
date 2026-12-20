@@ -1,6 +1,6 @@
 # 1.04 — Gabinet / pokój gościnny
 
-- **Status ogólny:** `BRAMKI 1 i 2 ZATWIERDZONE (rev. 4, 2026-12-20) • BRAMKA 3 DO UZGODNIEŃ BRANŻOWYCH`. Gabinet programisty wg wytycznych inwestora z 2026-12-19. Pełni też rolę pokoju gościnnego (kanapa DL) i jest przygotowany na drugą sypialnię na starość (wariant S). Rev. 2 wprowadza uwagi inwestora do rev. 1, rev. 3 — uwagi do rev. 2 (dwie tury z 2026-12-19), rev. 4 — uwagi do rev. 3: cały osprzęt rozplanowany na nowo. Rejestr: P-162…P-181.
+- **Status ogólny:** `BRAMKI 1 i 2 ZATWIERDZONE (rev. 4, 2026-12-20) • BRAMKA 3 DO UZGODNIEŃ BRANŻOWYCH`. Gabinet programisty wg wytycznych inwestora z 2026-12-19. Pełni też rolę pokoju gościnnego (kanapa DL) i jest przygotowany na drugą sypialnię na starość (wariant S). Rev. 2 wprowadza uwagi inwestora do rev. 1, rev. 3 — uwagi do rev. 2 (dwie tury z 2026-12-19), rev. 4 — uwagi do rev. 3: cały osprzęt rozplanowany na nowo. Rejestr: P-162…P-182.
 - **Bramka 1 — Funkcja 2D (`01_funkcja/`):** **ZATWIERDZONA** przez inwestora 2026-12-20. Arkusze A1 w parach `.pdf` + `.dwg`:
   - `F-1.04_01_Rzut` (1:20) zawiera:
     - rzut z kreskowaniem murów, zabudową, meblami i sprzętem,
@@ -47,9 +47,10 @@
   Źródło: `Srodowisko/narzedzia/pt2/gab_instalacje.py` (obliczenia, trasy, zapis do bazy), `cad_gabinet_inst.py`, `gab_esphome.py`; test `Srodowisko/testy/test_gab_instalacje.py`.
 
 ## Instalacje w skrócie (Bramka 3)
-- **Ogrzewanie:** dwie pętle PE-Xa 16×2 co 100 mm, 69,0 i 64,7 m, nastawy 1,12 i 1,02 l/min. Wchodzą progiem drzwi, nie przez ścianę nośną. Pod witryną i komodą nie ma rur.
-- **Moc:** 554 W bez mebli przy stracie 558 W. Z dywanem 12 mm i kanapą 483 W, czyli pełne 20 °C do ok. −16 °C na zewnątrz; przy −22 °C pusty pokój ma ok. 18,5 °C, a człowiek z komputerem pokrywają brak. Zalecany cienki dywan (R ≤ 0,05).
-- **Lato:** chłodzenie podłogą daje ok. 166 W, a zyski w dzień pracy to ok. 600 W (szacunek). Pokój przekroczy 26 °C — decyzja D16.
+- **Ogrzewanie (zasady inwestora z 2026-12-20):** rury PE-Xa 16×2 na całej posadzce, także pod witryną, komodą, kanapą i biurkiem, co 100 mm. Przy oknach do podłogi O3 i O4 strefa 8 rur co 50 mm. Dwie pętle: zach. 86,1 m i wsch. 72,2 m, nastawy 1,44 i 1,08 l/min. Wchodzą progiem drzwi, nie przez ścianę nośną.
+- **Moc:** 651 W bez mebli przy stracie 558 W. Z dywanem i meblami 518 W (pod komodą i witryną przyjęto 0 W), czyli pełne 20 °C do ok. −19 °C na zewnątrz; przy −22 °C pusty pokój ma ok. 19,2 °C.
+- **Skutek rur pod zabudową:** przy −22 °C posadzka pod komodą i witryną nagrzewa się do ok. 32 °C (szacunek), a panele mają zwykle granicę 27–28 °C. Cokół dostaje kratki wentylacyjne; granicę sprawdzić w karcie paneli. W całej posadzce zakaz wiercenia.
+- **Lato:** chłodzenie podłogą daje ok. 178 W, a zyski w dzień pracy to ok. 600 W (szacunek). Pokój przekroczy 26 °C — decyzja D16.
 - **Wentylacja:** 60 m³/h, 720 ppm CO2 przy jednej osobie, 853 ppm przy dwóch śpiących.
 - **Elektryka:** nowy obwód `RPral-Q17` (RCBO B10) dla drukarki 3D z przekaźnikiem K-3D; pozostałe obwody istniejące. Spadki napięcia ≤ 1,2 %.
 - **Wod-kan:** w pokoju nie ma przyborów ani rur.
@@ -161,6 +162,7 @@ Stała kontrola: reguły G-10 i G-11 w `Srodowisko/testy/test_gab_kolizje.py`.
 - Poddasze: przewody i kanały 1.04 leżą w styropianie podłogi pokoju 2.04 — uwzględnić przed wylewką.
 
 ## Uwagi inwestora
+- 2026-12-20 (do IS-1.04): nie omijać mebli w układzie podłogówki, przy oknach do podłogi zagęścić rury, zapisać w skillu dla pozostałych pomieszczeń — **wprowadzone**: IS-1.04, skill `instalacje-sanitarne` (zasady P-01, P-02).
 - 2026-12-20: rev. 4 zaakceptowana („ok”), zlecony projekt instalacji sanitarnych, elektrycznych i Smart Home — **Bramka 3**. Opcja D15 (blok gniazd na blacie) bez decyzji — można dodać później.
 - 2026-12-19 (do rev. 1): kanapa dosunięta do narożnika; przy kanapie stoliczek, nie szafka nocna, bliżej okna; łącznik światła bliżej okna, w wersji z łóżkiem 140 nad szafką nocną; na ścianie z witryną TV 65″ nad komodami; drukarka na podłodze albo w stabilnej szafie; najwyższa jakość modeli — **wprowadzone w rev. 2**.
 - 2026-12-19 (do rev. 2): zabudowa za TV spójna z meblami obok; zamiast zielonego panelu nad kanapą obrazy / zdjęcia; usunąć panel za monitorem; coś na ścianie przy biurku, bo stopy dotykają ściany — **wprowadzone w rev. 3**.
