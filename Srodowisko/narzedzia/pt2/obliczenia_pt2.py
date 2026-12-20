@@ -5,7 +5,7 @@
 - Weryfikacja spadków i rzędnych kanalizacji WOD-KAN (16 przyborów)
 - Obliczenia elektryczne: bilans faz L1/L2/L3 (stan rev2 vs skorygowany PT02), ΔU% (230V/400V/24V LED), bilans zasilaczy 24V
 - Analityczne obliczenia natężenia oświetlenia (PN-EN 12464-1, metoda sprawności — jawnie NIE DIALux!)
-- 24 scenariusze ergonomii i ruchu z ludźmi (potwierdzające naprawę 1.09, 1.04 tryb gościnny, 1.15 auta, serwis szaf)
+- Scenariusze ergonomii i ruchu z ludźmi, w tym 1.15 z obecnymi autami i dwoma EV
 - Pełna macierz identyfikowalności Smart Home + walidacja ESPHome (`uvx --offline esphome config`)
 """
 import csv, json, math, os, shutil, subprocess, sys
@@ -282,7 +282,7 @@ def calc_electrical_and_lighting():
     }
 
 
-# ------------------------------------------------------------------ 5. ERGONOMIA I 24 SCENARIUSZE RUCHU PT02
+# ------------------------------------------------------------------ 5. ERGONOMIA I SCENARIUSZE RUCHU PT02
 def calc_ergonomics():
     # Sprawdź geometryczne dystanse krytyczne (zwłaszcza naprawiony salon 1.09, 1.04 z rozłożoną sofą, 1.03, 1.05, 1.06, 1.15)
     # 1.09 Salon:
@@ -291,8 +291,7 @@ def calc_ergonomics():
     # 1.04 Gabinet:
     # Biurko O01: y=-4620..-3820 (d=800); Fotel O02: y=-5340; Sofa O03 rozłożona (2000×1950): y=-7350..-5400 -> przejście między fotelem/biurkiem a rozłożoną sofą = 780 mm!
     from pralnia_funkcja import scenariusze_pralni
-    # 1.15 Garaż:
-    # AUTO-A x=740..2800, AUTO-B x=3860..5900 -> między autami 1060 mm! Zach. od AUTO-A do ściany (135) = 605 mm (przy ZG2/W8); Wsch. od AUTO-B do REG-GAR (7100) = 1200 mm!
+    from garaz_g1 import scenarios
     scenariusze = [
         ['SC-01', '1.01', 'Wejście z zakupami przez Dz1 do 1.10/1.11',           1420, 900,  'OK', 'Swobodny pas 1,42 m między ścianą zach. a konsolą E01'],
         ['SC-02', '1.12', 'Powrót dzieci ze szkoły — śluza i szafy E10–E12',   1760, 1200, 'OK', 'Otwarte pole 176×116 cm w układzie U, drzwi na magnes'],
@@ -315,7 +314,7 @@ def calc_ergonomics():
         ['SC-21', '1.11', 'Jednoczesna praca 2 osób w kuchni (płyta + zlew + wyspa)', 1180, 1050, 'OK', 'P4 F: 118 cm między ciągiem KA a półwyspem KC; piekarnik Slide&Hide'],
         ['SC-22', '1.13', 'Wejście do spiżarni D4 z zakupami (Z-1: 849 mm / baza 699 mm)', 849, 750, 'WARUNKOWE (Z-1/Z-3)', 'Wymaga zgody Z-3 (pion S1) i Z-1 (otwór 95 cm); bez Z-1 światło 699 mm'],
         ['SC-23', '1.14', 'Obsługa serwisowa PC, CWU, CO01, R-AUT i RACK',     1020, 900,  'OK', 'Strefa centralna wolna ≥1,0 m, drzwi RACK 600 mm otwierają się na 120°'],
-        ['SC-24', '1.15', 'Parkowanie 2 aut, wysiadanie z fotelikami i serwis RG', 1060, 850, 'OK', '106 cm między autami, 120 cm do regału REG-GAR, 110 cm przed RG-E/RG-A'],
+        *scenarios(M,pts),
     ]
     save_csv(
         'Ergonomia_i_Ruch_PT02',

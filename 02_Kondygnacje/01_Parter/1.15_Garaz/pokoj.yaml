@@ -1,8 +1,8 @@
 pomieszczenie: '1.15'
 nazwa: Garaż dwustanowiskowy
 kondygnacja: Parter
-powierzchnia_m2: null
-status: SZKIC_PT02 (2 auta, RG-E/RG-A REI 60, PV/BESS, Wallbox)
+powierzchnia_m2: 49.02  # PB
+status: G1 — funkcja i wnętrze do uzgodnienia
 posadzka:
   kod: P4
   mat: gres_tech
@@ -55,12 +55,12 @@ meble:
   BESS:
   - '1.15'
   - bess
-  - 6360
-  - -6040
-  - 585
+  - 235
+  - -1220
   - 298
+  - 585
   - 1411
-  - N
+  - E
   - Magazyn energii BYD HVM 13,8/16,6 kWh LFP na posadzce (odstęp went. ≥10 cm)
   - II
   - EL-BESS
@@ -68,13 +68,13 @@ meble:
   - '1.15'
   - wallbox
   - 135
-  - -4550
+  - -4533
+  - 96
   - 146
-  - 251
-  - 1450
+  - 1451
   - E
-  - Wallbox Fronius Wattpilot Home 11 kW 3F + DLB (h +1200…+1450, kabel 5 m)
-  - II
+  - Wallbox Fronius Wattpilot Home 11 kW 3F + DLB (h +1200…+1451, kabel 5 m)
+  - I
   - EL-WALLBOX
   ZG2-M:
   - '1.15'
@@ -100,39 +100,30 @@ meble:
   - Półka odkładcza pod oknem podawczym O11 EI30 (h +900, na zakupy)
   - I
   - na wymiar
-  REG-GAR:
-  - '1.15'
-  - regal_gar
-  - 7100
-  - -3400
-  - 480
-  - 1800
-  - 2100
-  - W
-  - Regał garażowy stalowy 180×48×210 na narzędzia, opony i chemię (poza pasem otwierania drzwi auta)
-  - II
-  - proponowany
-  AUTO-A:
-  - '1.15'
-  - auto_suv
-  - 740
-  - -4820
-  - 2060
-  - 4680
-  - 1580
-  - N
-  - Stanowisko zach. — SUV rodzinny (4,68×2,06 z lusterkami, otwieranie drzwi ≥75 cm)
-  - I
-  - gabaryt ref.
-  AUTO-B:
-  - '1.15'
-  - auto_kombi
-  - 3860
-  - -4820
-  - 2040
-  - 4720
-  - 1480
-  - N
-  - Stanowisko wsch. — Kombi/Sedan (4,72×2,04 z lusterkami, przejście między autami 106 cm)
-  - I
-  - gabaryt ref.
+
+  W9-REZ: ['1.15', rezerwa_ev, 7440, -4530, 60, 160, 1280, W, 'Zaślepione wyprowadzenie W9, bez aparatu i ładowarki', I, rev2 W9 / G1]
+  AUTO-A: ['1.15', auto_suv, 820, -5147, 2040, 4397, 1674, N, 'Volkswagen Touran I GP z relingami, przód do bramy', I, VW GP]
+  AUTO-B: ['1.15', auto_kombi, 3780, -5315, 1960, 4365, 1455, N, 'Kia Rio III sedan 2013, przód do bramy', I, Kia UB]
+  WARSZTAT: ['1.15', stol_gar, 6985, -1585, 620, 1400, 900, W, 'Dębowy blat 40, szuflady 440 i wolna wnęka na kosiarkę, nad blatem perforacja i półka z lampą wtyczkową GN34', I, na wymiar]
+  KOSIARKA: ['1.15', kosiarka, 7045, -1090, 490, 850, 580, W, 'Kosiarka akumulatorowa, złożony uchwyt, pod blatem na platformie 508 × 860', I, referencyjna]
+  ROWER-1: ['1.15', rower, 6735, -2230, 870, 600, 1830, W, 'Rower 1 na tylnym kole, oddzielna blokowana podstawa jezdna', I, referencyjny]
+  ROWER-2: ['1.15', rower, 6735, -2870, 870, 600, 1830, W, 'Rower 2 na tylnym kole, oddzielna blokowana podstawa jezdna', I, referencyjny]
+  ROWER-3: ['1.15', rower, 6735, -3510, 870, 600, 1830, W, 'Rower 3 na tylnym kole, oddzielna blokowana podstawa jezdna', I, referencyjny]
+  ROWER-4: ['1.15', rower, 6735, -4150, 870, 600, 1830, W, 'Rower 4 na tylnym kole, oddzielna blokowana podstawa jezdna', I, referencyjny]
+
+garaz_g1:
+  auta: # Obrys w meble obejmuje lusterka. Ich rozpiętość i lakiery są założeniami.
+    AUTO-A:
+      szer_nadwozia: 1794
+      rozstaw_osi: 2678
+      kolor: 'B8C2C8'
+      zrodlo: https://www.volkswagen.co.uk/idhub/content/dam/onehub_pkw/importers/gb/downloads/brochures/used-cars/touran/touran-gp/vw-touran-gp-brochure-aug-2010.pdf#page=13
+    AUTO-B:
+      szer_nadwozia: 1720
+      rozstaw_osi: 2570
+      kolor: '204D6D'
+      zrodlo: https://worldwide.kia.com/en/brand/our-brand/heritage/vehicles/all-new-pride
+      osie: https://www.autocentrum.pl/dane-techniczne/kia/rio/iii/sedan/
+  ev_mm: [2000, 4550, 1750]  # założenie testowe na jedno auto z lusterkami
+  trasa_roweru: [6245, -510, 5300]  # oś pasa X, oś transferu Y, wyjazd X
+  materialy: 'P4, cokół 120, tynk złamana biel, lamperia szarozielona do +1150, grafit RAL 7016 i dąb. Założenie G1.'
