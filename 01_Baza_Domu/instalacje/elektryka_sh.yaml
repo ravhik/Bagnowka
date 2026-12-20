@@ -5,7 +5,7 @@ smarthome_pt02:
   zajetosc: DI 9/32 • DO 8/32
   rez_pct: 75.0
   cel: OK (≥30%)
-  zakres: 'Garaż Gr1–Gr3, brama W11, zewn., czujniki; E6 rev. J: DO03, DO04, DO06 zwolnione (oświetlenie ogrodu na RG/PWM1–3), DO05 = 230 V RG-Q12 do zasilaczy lokalnych LZ ogrodu (reguła D2)'
+  zakres: 'Garaż Gr1–Gr4, brama W11, zewn., czujniki; E6 rev. J: DO03, DO04, DO06 zwolnione (oświetlenie ogrodu na RG/PWM1–3), DO05 = 230 V RG-Q12 do zasilaczy lokalnych LZ ogrodu (reguła D2)'
 - szafa: RG-A
   modul: RG/IO2
   typ: boneIO ESP 32x10A (P-19)
@@ -158,8 +158,7 @@ pytania_inwestora:
     wplyw: Przy grubości 24 cm powtórzyć próby przejść i dobór zamocowań do SW09.
   - id: Q-K3
     temat: Lokalizacja rozdzielnic E15.1 vs E15.2
-    pytanie: Czy zatwierdzacie układ E15.1 (RG-E/A w garażu 1.15 + R-AUT w 1.14 — rekomendowany), czy E15.2 (jedna duża RG
-      w 1.14)?
+    pytanie: Czy przyjąć G3 na bazie E15.2 (RG-E, RG-A i R-AUT jako sekcje wspólnej RG w 1.14, obok SATEL i RACK 32U)?
     wplyw: Układ ścian technicznych 1.14 i 1.15 oraz trasy WLZ i obwodów.
   - id: Q-K4
     temat: Zgody konstrukcyjne i sanitarne Z-1..Z-10 + WK-01

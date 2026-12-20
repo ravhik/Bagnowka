@@ -1,9 +1,11 @@
-"""Garaż G2. Model pomocniczy, obwiednie ruchu i test porównawczy dwóch EV."""
+"""Garaż G3. Model pomocniczy, obwiednie ruchu i test porównawczy dwóch EV."""
 from itertools import combinations
 from math import atan2, cos, sin, ceil
 from shapely.affinity import affine_transform
 from pathlib import Path
 import json
+import csv
+import re
 
 import yaml
 from shapely.geometry import Point, LineString, box
@@ -11,10 +13,14 @@ from shapely.ops import unary_union
 
 ROOT = Path(__file__).resolve().parents[3]
 ROOM = ROOT/'02_Kondygnacje/01_Parter/1.15_Garaz'
-TMP = ROOT/'Srodowisko/_build/G2'
+TMP = ROOT/'Srodowisko/_build/G3'
 DATA = yaml.safe_load((ROOM/'pokoj.yaml').read_text('utf8'))
-G = DATA['garaz_g2']
-RULE = yaml.safe_load((ROOT/'Srodowisko/dane/wymagania.yaml').read_text('utf8'))['garaz_g2']
+G = DATA['garaz_g3']
+RULE = yaml.safe_load((ROOT/'Srodowisko/dane/wymagania.yaml').read_text('utf8'))['garaz_g3']
+TECH=ROOM.parent/'1.14_Pomieszczenie_techniczne'
+T=yaml.safe_load((TECH/'pokoj.yaml').read_text('utf8'))
+CONFIG=T['technika_g3']
+SOURCE=ROOT/'00_Wejscie/Projekt wykonawczy rev2'
 BIKES = [f'ROWER-{i}' for i in range(1,5)]
 
 
@@ -116,9 +122,9 @@ def check(meble, pts, ev=False):
     a,b = (items[k].bounds for k in G['auta'])
     values = dict(srodek=b[0]-a[2], wschod=min(meble[k][2] for k in BIKES)-b[2],
                   blat=b[1]-items['WARSZTAT'].bounds[3],
-                  regaly=a[1]-items['RG-E'].bounds[3]-42, zakupy=b[1]-items['O11-POL'].bounds[3],
+                  zakupy=b[1]-items['O11-POL'].bounds[3],
                   brama=min(a[0]-480,5980-b[2]), bess=items['AUTO-A'].distance(items['BESS']))
-    for key in ['srodek','blat','regaly','zakupy']:
+    for key in ['srodek','blat','zakupy']:
         require(values[key]>=RULE['droga'],key)
     require(min(values['brama'],values['bess'])>=RULE['wjazd'],'wjazd')
     for k,j in combinations(items,2):
@@ -134,14 +140,22 @@ def check(meble, pts, ev=False):
     bench=items['WARSZTAT']
     require(bench.bounds[0]+96<=x<=bench.bounds[2]-96 and y==bench.bounds[1] and
             meble['WARSZTAT'][6]<z<1170,'GN34 nad blatem')
-    require(3580<bench.bounds[0]<bench.bounds[2]<4680 and bench.bounds[1]==-6645,'wnęka')
-    for k in ('PS24-RG','UP-RG'):
-        require(items['RG-A'].covers(Point(*pts[k][2:4])),k+' poza RG-A')
+    require(3704<=bench.bounds[0]<bench.bounds[2]<=4680 and bench.bounds[1]==-6645,'wnęka')
     require(items['W10-INV'].covers(Point(*pts['W10'][2:4])),'W10 poza falownikiem')
     require(items['W10-INV'].distance(items['BESS'])>=RULE['luz_bess_pv'],'PV / BESS')
-    for k in ['RG-E','RG-A']:
-        left,_,right,front=items[k].bounds
-        clear(box(left,front,right,front+42+RULE['obsluga_rg']),[k],'serwis '+k)
+    require(items['W10-INV'].distance(bench)>=300,'W10 przy blacie')
+    require(items['ZG2-M'].bounds[:2]==(135,-6645),'zlew SW')
+    require(not {'RG-E','RG-A','RG'}.intersection(items),'rozdzielnica w garażu')
+    for k in ['BESS','W10-INV']:
+        left,back,right,front=items[k].bounds
+        require(back<=-6560 and meble[k][7]=='N','ściana południowa '+k)
+        clear(box(left,front,right,front+RULE['obsluga_pv']),[k],'serwis '+k)
+    require(min(items['BESS'].distance(items[k]) for k in G['auta'])>=1000,'BESS / auto')
+    for k,x in [('Gr1a',135),('Gr1b',7605)]:
+        px,py,pz=pts[k][2:5]
+        require(px==x and -1610<=py<=-615 and pz+50<G['brama']['spod'],k+' kinkiet')
+    require(pts['Gr4'][3]+46<G['brama']['do_y'] and pts['Gr4'][3]-46>-3680,'Gr4 / brama lub belka')
+    require(bench.covers(Point(*pts['GrW'][2:4])) and pts['GrW'][4]<min(G['polki']),'lampa warsztatu')
     require(values['wschod']>=RULE['pas_rowery'],'pas rowerów')
     walls=unary_union([box(5980,-135,8000,320),box(0,-135,480,320),
                        Point(6036,-190).buffer(26),box(7500,-5000,8000,-4173),
@@ -185,12 +199,11 @@ def check(meble, pts, ev=False):
     return values,errors
 
 
-def technical():
-    """Rzut wyposażenia 1.14. Badanie ciągłego pasa na ścianie na głębokość mniejszej szafy."""
+def technical(meble=None):
     fixed=yaml.safe_load((ROOT/'01_Baza_Domu/budynek.yaml').read_text('utf8'))['instalacje']['urzadzenia']
-    room=yaml.safe_load((ROOM.parent/'1.14_Pomieszczenie_techniczne/pokoj.yaml').read_text('utf8'))
-    obstacles={k:rect(v) for k,v in room['meble'].items()}
-    for key in ('PC','ZAS','BUF','ZM','SOL','WODA','CO01','RACK'):
+    meble=T['meble'] if meble is None else meble
+    obstacles={k:rect(v) for k,v in meble.items() if v[0]=='1.14'}
+    for key in ('PC','ZAS','BUF','ZM','SOL','WODA','CO01'):
         e=fixed[key]
         if 'walec' in e:
             x,y,z,d,h=e['walec']
@@ -199,25 +212,102 @@ def technical():
             x,y,z,X,Y,Z=e['box']
             shape=box(x,y,X,Y)
         obstacles[key]=shape.union(obstacles[key]) if key in obstacles else shape
-    # Lica z PW K i architektura.yaml po 15 mm tynku. Otwór D3 wyłączony.
-    wall_runs=[('SZ9',135,-9425,135,-7015,1),('SW01c',135,-7015,770,-7015,-1),
-               ('SW01a',1690,-7015,3585,-7015,-1),('SW03',3585,-8825,3585,-7015,-1),
-               ('SW05a',2485,-8825,3585,-8825,1),('uskok',2485,-9425,2485,-8825,-1),
-               ('SZ19/SZ8',135,-9425,2485,-9425,1)]
-    gaps={}
-    depth=min(DATA['meble'][k][5] for k in ('RG-E','RG-A'))
-    for key,x,y,X,Y,side in wall_runs:
-        axis=int(x==X)
-        strip=box(x,y,X+axis*depth*side,Y+(1-axis)*depth*side)
-        end=(X,Y)[axis]
-        start=(x,y)[axis]
-        space=0
-        for g in sorted((p.intersection(strip) for p in obstacles.values() if p.intersects(strip)),
-                        key=lambda r:r.bounds[axis]):
-            space=max(space,g.bounds[axis]-start)
-            start=max(start,g.bounds[axis+2])
-        gaps[key]=int(max(space,end-start))
-    return obstacles,gaps
+    return obstacles
+
+
+def technical_scenario(meble=None,pts=None):
+    # Lica z PW K i architektura.yaml po 15 mm tynku. Dostęp do RG przy zamkniętym D3.
+    obj=technical(meble)
+    pts=pts or json.loads((ROOT/'01_Baza_Domu/instalacje/punkty_parter_baza.json').read_text('utf8'))['punkty']
+    faults=[]
+    sweep_d3=Point(825,-6985).buffer(810).intersection(box(825,-7795,1635,-6985))
+    for k,j in combinations(obj,2):
+        if obj[k].intersection(obj[j]).area>0:
+            faults.append(k+' / '+j)
+    for k in ('RG','RACK','SATEL'):
+        a,b,c,d=obj[k].bounds
+        if a<135 or b<-9425 or d>-7015 or sweep_d3.intersects(obj[k]):
+            faults.append(k+' / ściana lub D3')
+        service=box(c,b,c+(RULE['obsluga_rg'] if k=='RG' else 700),d)
+        for j,g in obj.items():
+            if k!=j and service.intersection(g).area>.1:
+                faults.append('serwis '+k+' / '+j)
+    # Pasy serwisowe wg E15.2 mogą się pokrywać, ale muszą być wolne od urządzeń.
+    for k in ('PC','ZAS','BUF','SOL','CO01','WODA','ZM'):
+        a,b,c,d=obj[k].bounds
+        if k in ('ZM','CO01'):
+            zone=box(a,b-700,c,b)
+        elif k=='SOL':
+            zone=box(a,d,c,d+700)
+        elif k=='PC':
+            # CO01 przed północną krawędzią. Stanowisko 700 × 600 przesunięte
+            # 130 na południe. Sprawdzić również głębszy wariant PC wg E15.2.
+            zone=box(2830-700,b-130,a,d-130)
+        else:
+            zone=box(a-700,b,a,d)
+        for j,g in obj.items():
+            if k!=j and zone.intersection(g).area>.1:
+                faults.append('serwis '+k+' / '+j)
+    hinge=Point(obj['RACK'].bounds[2],obj['RACK'].bounds[3])
+    rack_door=hinge.buffer(600).intersection(box(hinge.x,hinge.y-600,hinge.x+600,hinge.y))
+    for k,g in obj.items():
+        if k!='RACK' and rack_door.intersection(g).area>.1:
+            faults.append('skrzydło RACK / '+k)
+    for key,target in [('UP-RG','RG'),('PS24-RG','RG'),('W20','RACK'),('SAT01','SATEL'),('SAT-AC','SATEL'),('SAT-ORS','SATEL'),('K-OK','RG'),('PS24-RA','RG')]:
+        if pts[key][0]!='1.14' or not obj[target].covers(Point(*pts[key][2:4])):
+            faults.append(key+' poza '+target)
+    gap=obj['ZM'].bounds[0]-obj['RG'].bounds[2]
+    return ['SC-23','1.14','Obsługa RG i RACK, D3 zamknięte',gap,RULE['obsluga_rg'],
+            'BŁĄD' if faults or gap<RULE['obsluga_rg'] else 'OK',
+            ', '.join(faults) or 'D3 nie uderza w RG, lecz wchodzi w jej pas obsługi. Fronty zdejmowane. Obsługa PC przesunięta o 130 mm z uwagi na CO01, do sprawdzenia z DTR.']
+
+
+def budget(cfg=CONFIG):
+    sizes={k+str(i):u for k,values in cfg['rev2'].items() for i,u in enumerate(values,1)}
+    sizes.update(cfg['dodatki'])
+    rows=[]
+    used=[]
+    for field,items in cfg['pola'].items():
+        if len(items)!=cfg['rg']['rzedy']:
+            raise ValueError('liczba rzędów')
+        for i,(ids,desc) in enumerate(items,1):
+            used.extend(ids.split())
+            count=sum(sizes[k] for k in ids.split())
+            if count>cfg['rg']['moduly']:
+                raise ValueError('przepełnienie DIN')
+            if 100*(cfg['rg']['moduly']-count)<RULE['rezerwa_rzad']*cfg['rg']['moduly']:
+                raise ValueError('rezerwa rzędu DIN')
+            rows.append((f'{field}{i:02}',ids,desc,count))
+    if sorted(used)!=sorted(sizes) or len(cfg['pola'])!=cfg['rg']['pola']:
+        raise ValueError('brak lub powielenie grupy')
+    slots=[n for u,c,_ in cfg['rack_u'] for n in range(u,u+c)]
+    rack=cfg['rack']
+    if min(slots)<1 or max(slots)>rack['U'] or len(slots)!=len(set(slots)):
+        raise ValueError('kolizja U')
+    with (SOURCE/'Zestawienia/Kable.csv').open(encoding='utf-8-sig') as f:
+        cables=[(r['Kabel'],r['Do']) for r in csv.DictReader(f,delimiter=';') if 'RACK' in r['Od'] and 'Cat' in r['Typ']]
+    cables.append(('D-WD1','WD1'))
+    n=sum(v[0] for v in cfg['poe_zalozenia_W'].values())
+    power=sum(q*w for q,w in cfg['poe_zalozenia_W'].values())
+    # Dwa lokalne uplinki RA nie zajmują patchpanelu. Uplinki A i B dla czterech szaf logicznych.
+    loads={'DIN':(sum(r[-1] for r in rows),len(rows)*cfg['rg']['moduly']),
+           'RACK':(len(slots),rack['U']),'PP':(len(cables),rack['pp']*rack['porty_pp']),
+           'SW-A':(n+4,rack['sw_a']),'SW-B':(len(cables)-n-6+4+9,rack['sw_b'])}
+    for key,(a,b) in loads.items():
+        if 100*(b-a)<RULE['rezerwa']*b:
+            raise ValueError('rezerwa '+key)
+    if 100*rack['poe_W']<power*(100+RULE['zapas_poe']):
+        raise ValueError('moc PoE')
+    return rows,loads,cables,power
+
+
+def audit_sources():
+    import pymupdf as pdf
+    for i,k in enumerate('EAR',1):
+        with pdf.open(next((SOURCE/'PDF').glob(f'E14-{i}*'))) as doc:
+            sizes=[24-int(v) for v in re.findall(r'rezerwa (\d+) mod',doc[0].get_text())]
+            if sizes!=CONFIG['rev2'][k]:
+                raise ValueError('zmiana E14 / '+k)
 
 
 def scenarios(meble,pts):
@@ -225,7 +315,7 @@ def scenarios(meble,pts):
     for ev in (False,True):
         v,bad=check(meble,pts,ev)
         rows.append(['SC-24E' if ev else 'SC-24','1.15','Dwa EV referencyjne' if ev else 'Touran i Rio sedan',
-                     min(v[k] for k in ('srodek','blat','regaly','zakupy')),RULE['droga'],
+                     min(v[k] for k in ('srodek','blat','zakupy')),RULE['droga'],
                      'BŁĄD' if bad else 'OK',', '.join(bad) if bad else f'Geometria {v}. Manewr rowerami warunkowy, próba 1:1.'])
     return rows
 
@@ -234,7 +324,10 @@ if __name__=='__main__':
     data=json.loads((ROOT/'Srodowisko/_build/parter/Model_PT02.json').read_text('utf8'))
     if DATA['meble']!={k:v for k,v in data['meble'].items() if v[0]=='1.15'}:
         raise ValueError('Przebuduj model PT02')
-    print('Wolne odcinki 1.14',technical()[1])
+    audit_sources()
+    print(budget()[1],budget()[3])
+    print(technical_scenario(data['meble'],data['punkty']))
+    if technical_scenario(data['meble'],data['punkty'])[5]!='OK': raise ValueError('1.14')
     rows=scenarios(data['meble'],data['punkty'])
     for row in rows:
         print(row)

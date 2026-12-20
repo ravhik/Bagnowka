@@ -168,7 +168,11 @@ def map_oprawa_model(k, info):
         return 'OSW-AQ-IP65', 'AQForm PET Aqua IP65 24V SELV 7W 620lm 3000K CRI>90'
     if k.startswith(('S1', 'S2', 'SM1')):
         return 'OSW-AQ-DL-DW', 'AQForm PET micro dim-to-warm 7,5W 600lm 2700→1800K CRI>95'
-    if k.startswith(('Gr', 'PG', 'Sp1')):
+    if (pom=='1.15' and k.startswith('Gr')) or (pom=='1.14' and k=='PG1'):
+        typ='K' if k.startswith('Gr1') else {'Gr3':'D','GrW':'W'}.get(k,'L')
+        pid='OSW-G3-'+typ
+        return pid,Y['produkty'][pid]['model']
+    if k.startswith(('PG', 'Sp1')):
         return 'OSW-TECH-LIN', 'Ledvance Damp Proof 120 cm IP65 24W 3000lm 4000K CRI>80'
     if any(t in str(info[1]).lower() for t in ('led', 'taśma', 'karnisz', 'cokół', 'lustro', 'schody', 'półk')):
         return 'OSW-LED-PRO', 'KLUŚ MICRO-ALU + Neonica COB 24V 9,6W/m CRI>95 2700K/CCT'

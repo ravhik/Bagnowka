@@ -1,8 +1,8 @@
 pomieszczenie: '1.14'
 nazwa: Pomieszczenie techniczne (maszynownia)
 kondygnacja: Parter
-powierzchnia_m2: null
-status: SZKIC_PT02 (PC 12 kW, CWU, BWT, RACK, R-AUT SZ9)
+powierzchnia_m2: 7.83  # PB
+status: G3 — wspólnie z 1.15, E15.2 do uzgodnienia
 posadzka:
   kod: P4
   mat: gres_tech
@@ -16,39 +16,68 @@ posadzka:
   - -9425
   opis: Gres techniczny antypoślizgowy R11 60×60 szary
 meble:
-  SATEL:
-  - '1.14'
-  - szafka_sat
-  - 135
-  - -8700
-  - 120
-  - 400
-  - 1900
-  - E
-  - Centrala SATEL INTEGRA 64 Plus (OPU-4 P natynkowa na SZ9, h +1500…+1900)
-  - I
-  - EL-SATEL-64
-  RAUT:
-  - '1.14'
-  - szafa_raut
-  - 135
-  - -8130
-  - 250
-  - 1100
-  - 1850
-  - E
-  - Rozdzielnica R-AUT (Hager Univers 1100×1450×250 natynkowa na SZ9, h +400…+1850 — 2×BoneIO 32x10A, 2×PWM, 3×DIM)
-  - I
-  - EL-SZAF-RAUT
-  RACK:
-  - '1.14'
-  - szafa_rack
-  - 135
-  - -9400
-  - 600
-  - 600
-  - 1500
-  - E
-  - Szafa teletechniczna RACK 19″ 22U 600×600×1100 (na stelażu/cokole +400 mm od zalania)
-  - I
-  - EL-RACK-22U
+  RG: ['1.14', szafa_rge, 135, -8130, 500, 1100, 2200, E, 'Wspólna szafa wolnostojąca, oddzielne sekcje RG-E, RG-A i R-AUT. 2 pola po 13 rzędów 24M, dostęp frontowy', I, EL-RG-G3]
+  SATEL: ['1.14', szafka_sat, 515, -8550, 120, 400, 1900, E, 'INTEGRA 64 Plus, natynkowo na ramie instalacyjnej z licem przy RG, +1500…1900', I, EL-SATEL-64]
+  RACK: ['1.14', szafa_rack, 135, -9180, 600, 600, 2000, E, 'RACK 19″ 32U na cokole +400, front na wschód, urządzenia płytkie', I, EL-RACK-G3]
+technika_g3:
+  rg: {pola: 2, rzedy: 13, moduly: 24, skok: 125, rezerwa_proc: 30, obsluga: 1000}
+  rack: {U: 32, cokół: 400, obsluga: 700, pp: 3, porty_pp: 24, sw_a: 48, sw_b: 48, poe_W: 480}
+  uwaga: Obudowy projektowe do potwierdzenia przez prefabrykatora i integratora. Wspólna szafa zachowuje oznaczenia sekcji i autonomię lokalną.
+  # Źródła rev2 E14.1–3, miejsca wykorzystane lub zarezerwowane celowo w kolejnych rzędach
+  rev2:
+    E: [17, 16, 17, 16, 16, 15, 17, 16, 17, 10]
+    A: [16, 14, 16, 17]
+    R: [8, 7, 7, 7, 8, 7, 7, 10, 16, 12, 19, 19]
+  # Szerokości uzupełniające w M. Pozycje z plusem obejmują rezerwę celową, nie wolne miejsce.
+  dodatki: {DIM34: 4, OG1: 7, OG2: 7, OG3: 7, ZAS: 8, OCHR: 4}
+  # Wiersze A01…13, B01…13. Jedna grupa RCD nie jest rozdzielana. E, A, R = E14.1, .2 i .3.
+  pola:
+    A:
+      - [E1, 'Rozłącznik, pomiar, SPD']
+      - [E2, 'Sieć, W10, bypass']
+      - [E3, 'EPS, agregat, pomiar B1']
+      - [E4, 'B1 • PC i odpływy']
+      - [E5, 'B1 • RACK, SATEL, garaż']
+      - [E6, 'N • odpływy, W8']
+      - [E7, 'N • W9 (8M), W6']
+      - [E8, 'N • teren i pergola']
+      - [E9, 'N • CEE, ogród']
+      - [E10, 'N • gniazda, rynny']
+      - [R6 R7, 'W4 i RA-N1']
+      - [R8, 'RA-N2, K-OK']
+      - [R1 ZAS, 'QS-RA i ZAS-G1 osobno']
+    B:
+      - [R2 R3, 'RA1 i RA2']
+      - [R4 R5, 'RA3 i RCBO']
+      - [R9, 'RA IO1, DIM1–2']
+      - [R10 DIM34, 'RA IO2, DIM3–4']
+      - [A1, 'RG IO1, TR-NAW']
+      - [R11, 'RA PWM1, PS24, GW']
+      - [R12, 'RA PWM2, UPS, SW, SPD']
+      - [A2, 'RG PS24, UPS, GW']
+      - [A3, 'RG IO2, SW-DIN']
+      - [A4, 'RG IO3, SPD sygnałów']
+      - [OG1 OCHR, 'RG PWM1 i ochrona 24 V']
+      - [OG2, 'RG PWM2']
+      - [OG3, 'RG PWM3']
+  # Pozycje od dołu, numer pierwszego U, liczba U, opis. Rezerwa poza listą.
+  rack_u:
+    - [1, 2, UPS online 2 kVA]
+    - [3, 2, 'Bateria UPS • rezerwa celowa']
+    - [5, 1, PDU]
+    - [7, 2, NVR lokalny]
+    - [9, 2, NAS]
+    - [11, 1, HA-SRV]
+    - [12, 2, 'Audio 1–3']
+    - [19, 1, 'SPD-ETH zewnętrzne']
+    - [20, 1, 'PP49–72']
+    - [21, 1, 'SW-B LAN 48']
+    - [22, 1, Organizator]
+    - [23, 1, 'PP25–48']
+    - [24, 1, 'SW-A PoE+ 48']
+    - [25, 1, Organizator]
+    - [26, 1, 'PP01–24']
+    - [27, 1, Router / firewall]
+    - [28, 1, Przełącznica FO i ONT]
+  wentylacja: panel dachowy poza przestrzenią U, wymagany dostęp od góry
+  poe_zalozenia_W: {AP: [4, 25], CAM: [7, 15], FT: [1, 12], PN: [4, 12], HA1: [1, 15], ZB: [1, 5], ANT2: [1, 12], WD1: [1, 15]}

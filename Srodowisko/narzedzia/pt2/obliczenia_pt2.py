@@ -195,7 +195,7 @@ def calc_electrical_and_lighting():
         # (obwod, opis, U_V, fazy, P_W, L_m, S_mm2, zabezp, cel_pct)
         # numer obwodu, zabezpieczenie, przekrój i moc wg rev2 (00_Wejscie/.../Zestawienia/Obwody.csv) — poprawione 2026-12-18 (kontrola KT-04:
         # było RG-Q04 → RPral, RG-Q07 → wallbox, RG-Q05 → pompa ciepła, RG-Q01 C25/6 mm², RA-Q21 2,5 mm²); długości L — założenia PT02
-        ('WLZ',    'Złącze ZK → RG-E (1.15)',               400, 3, 22000, 18, 16.0, '32A gG',  0.5),
+        ('WLZ',    'Złącze ZK → RG-E (1.14 G3, długości tras rev2 do korekty)',               400, 3, 22000, 18, 16.0, '32A gG',  0.5),
         ('RG-Q01', 'WLZ wewnętrzny RG-E → R-AUT (1.14), sekcja N', 400, 3, 18000, 12, 10.0, 'C40 3P',  1.0),
         ('RG-Q33', 'WLZ wewnętrzny RG-E → RPral (1.03), B1 + B2',  400, 3, 10000, 22,  6.0, 'C25 3P',  1.0),
         ('RG-Q03', 'Wallbox W8 (1.15, 11 kW 3F)',           400, 3, 11000,  9,  6.0, 'C20 3P',  3.0),
@@ -249,7 +249,7 @@ def calc_electrical_and_lighting():
     light_rows = []
     for pom in sorted(rooms):
         A = float(B.d['pomieszczenia'][pom]['pow_pb'])
-        ops = [v for k, v in oprawy_pt2.items() if v[0] == pom]
+        ops = [v for k, v in oprawy_pt2.items() if v[0] == pom and k!='GrW']  # zadaniowe osobno
         tot_lm = 0.0
         for op in ops:
             try:
@@ -291,7 +291,7 @@ def calc_ergonomics():
     # 1.04 Gabinet:
     # Biurko O01: y=-4620..-3820 (d=800); Fotel O02: y=-5340; Sofa O03 rozłożona (2000×1950): y=-7350..-5400 -> przejście między fotelem/biurkiem a rozłożoną sofą = 780 mm!
     from pralnia_funkcja import scenariusze_pralni
-    from garaz_g2 import scenarios
+    from garaz_g3 import scenarios, technical_scenario
     scenariusze = [
         ['SC-01', '1.01', 'Wejście z zakupami przez Dz1 do 1.10/1.11',           1420, 900,  'OK', 'Swobodny pas 1,42 m między ścianą zach. a konsolą E01'],
         ['SC-02', '1.12', 'Powrót dzieci ze szkoły — śluza i szafy E10–E12',   1760, 1200, 'OK', 'Otwarte pole 176×116 cm w układzie U, drzwi na magnes'],
@@ -313,7 +313,7 @@ def calc_ergonomics():
         ['SC-20', '1.10', 'Wyjazd robota Roborock z garażu ZS-3 bez przesuwania krzeseł', 3480, 1000, 'OK', 'P4 F: garaż w osi wolnego pasa 3,48 m'],
         ['SC-21', '1.11', 'Jednoczesna praca 2 osób w kuchni (płyta + zlew + wyspa)', 1180, 1050, 'OK', 'P4 F: 118 cm między ciągiem KA a półwyspem KC; piekarnik Slide&Hide'],
         ['SC-22', '1.13', 'Wejście do spiżarni D4 z zakupami (Z-1: 849 mm / baza 699 mm)', 849, 750, 'WARUNKOWE (Z-1/Z-3)', 'Wymaga zgody Z-3 (pion S1) i Z-1 (otwór 95 cm); bez Z-1 światło 699 mm'],
-        ['SC-23', '1.14', 'Obsługa serwisowa PC, CWU, CO01, R-AUT i RACK',     1020, 900,  'OK', 'Strefa centralna wolna ≥1,0 m, drzwi RACK 600 mm otwierają się na 120°'],
+        technical_scenario(M,pts),
         *scenarios(M,pts),
     ]
     save_csv(

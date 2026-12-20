@@ -232,7 +232,7 @@ pomieszczenia:                      # powierzchnie PB; wielokąty liczone z ukł
   "1.12": {nazwa: "Garderoba (śluza)", pow_pb: 5.46, punkt: [8000, -7400], wys: 2800, posadzka: P1}
   "1.13": {nazwa: Spiżarnia, pow_pb: 4.78, punkt: [5000, -7900], wys: 2800, posadzka: P1}
   "1.14": {nazwa: "Pom. techniczne", pow_pb: 7.83, punkt: [1500, -8200], wys: 2800, posadzka: P1}
-  "1.15": {nazwa: Garaż, pow_pb: 49.02, punkt: [3500, -3000], wys: 2800, posadzka: P1}
+  "1.15": {nazwa: Garaż, pow_pb: 49.02, punkt: [3500, -3000], wys: 2800, posadzka: PU-G}
   "2.01": {nazwa: Komunikacja, pow_pb: 18.89, punkt: [12000, -9700], wys: 2500, posadzka: P3}
   "2.02": {nazwa: "Pokój córki", pow_pb: 13.31, punkt: [5000, -6500], wys: 2500, posadzka: P3}
   "2.03": {nazwa: Łazienka, pow_pb: 11.87, punkt: [11000, -6500], wys: 2500, posadzka: P1}
@@ -256,7 +256,7 @@ instalacje:                         # elementy stałe instalacji sanitarnych i w
     ZAS:   {klasa: [IfcTank, STORAGE], kond: 0, pom: "1.14", walec: [3225, -8445, 0, 700, 1950], opis: "Zasobnik CWU 400 l", system: CWU}
     BUF:   {klasa: [IfcTank, STORAGE], kond: 0, pom: "1.14", walec: [3355, -7850, 900, 450, 1000], opis: "Bufor 100 l na ścianie", system: CO}
     ZM:    {klasa: [IfcFilter, WATERFILTER], kond: 0, pom: "1.14", box: [1730, -7530, 0, 2060, -7030, 1100], opis: "Zmiękczacz wody", system: ZW}
-    SOL:   {klasa: [IfcDistributionChamberElement, USERDEFINED], kond: 0, pom: "1.14", box: [1380, -9420, 350, 1980, -9220, 900], opis: "Kolektor sond SOL", system: CO}
+    SOL:   {klasa: [IfcDistributionChamberElement, USERDEFINED], kond: 0, pom: "1.14", box: [1000, -9420, 350, 1600, -9220, 900], opis: "Kolektor sond SOL, G3 do uzgodnienia z IS. Przepust SOL-IN bez zmian", system: CO}
     WODA:  {klasa: [IfcFlowMeter, WATERMETER], kond: 0, pom: "1.14", box: [2330, -9400, 250, 2480, -8840, 1500], opis: "Zestaw wodomierzowy", system: ZW}
     CO01:  {klasa: [IfcValve, REGULATING], kond: 0, pom: "1.14", box: [2125, -7130, 350, 2675, -7020, 1050], opis: "Rozdzielacz CO01, 6 obw.", system: CO}
     CO02:  {klasa: [IfcValve, REGULATING], kond: 0, pom: "1.03", box: [11675, -7300, 140, 11810, -6440, 840], opis: "CO02 za koszami W5, 12 obwodów, panel zdejmowany. Rezerwa do potwierdzenia IS", system: CO}
@@ -264,9 +264,8 @@ instalacje:                         # elementy stałe instalacji sanitarnych i w
     AHU:   {klasa: [IfcUnitaryEquipment, AIRHANDLER], kond: 1, pom: "2.07", box: [2790, -11560, 3430, 3360, -10960, 4280], opis: "Centrala wentylacyjna 600 m³/h (rzut wg PW IS; Q600 ma 725 × 570 — P-10)", system: WM}
     SN:    {klasa: [IfcDuctSilencer, RECTANGULAR], kond: 1, pom: "2.07", box: [3500, -11950, 3430, 4000, -11550, 3730], opis: "Skrzynka rozdzielcza nawiewu", system: WM}
     SW:    {klasa: [IfcDuctSilencer, RECTANGULAR], kond: 1, pom: "2.07", box: [3450, -12700, 3430, 3950, -12300, 3730], opis: "Skrzynka rozdzielcza wywiewu", system: WM}
-    R-AUT: {klasa: [IfcElectricDistributionBoard, DISTRIBUTIONBOARD], kond: 0, pom: "1.14", box: [135, -8130, 400, 385, -7030, 1850], opis: "Rozdzielnica R-AUT 1100 × 1450 × 250", system: EL}
-    RACK:  {klasa: [IfcCommunicationsAppliance, NETWORKAPPLIANCE], kond: 0, pom: "1.14", box: [140, -9400, 400, 740, -8800, 1500], opis: "Szafa RACK 22U", system: EL}
-    RG:    {klasa: [IfcElectricDistributionBoard, DISTRIBUTIONBOARD], kond: 0, pom: "1.15", box: [1780, -6645, 350, 2780, -6395, 2000], opis: "Rozdzielnica główna RG-E", system: EL}
+    RG:    {klasa: [IfcElectricDistributionBoard, DISTRIBUTIONBOARD], kond: 0, pom: "1.14", box: [135, -8130, 0, 635, -7030, 2200], opis: "G3 / E15.2 — sekcje RG-E, RG-A i R-AUT do uzgodnienia", system: EL}
+    RACK:  {klasa: [IfcCommunicationsAppliance, NETWORKAPPLIANCE], kond: 0, pom: "1.14", box: [135, -9180, 400, 735, -8580, 2000], opis: "G3 / RACK 32U, szafa referencyjna", system: EL}
     RPral: {klasa: [IfcElectricDistributionBoard, CONSUMERUNIT], kond: 0, pom: "1.03", box: [11860, -8244, 1000, 12025, -7694, 2100], opis: "RPral W5 na stelażu w szafce przy SW09, oddzielona od CO02. Hager FWB72M2 warunkowo, do oceny WE", system: EL}
     RP1:   {klasa: [IfcElectricDistributionBoard, CONSUMERUNIT], kond: 1, pom: "2.07", box: [7420, -11067, 3630, 8520, -10947, 4930], opis: "Podrozdzielnica piętra RP1", system: EL}
   piony:                            # rury [x, y, z0, z1, średnica]

@@ -2,68 +2,15 @@ pomieszczenie: '1.15'
 nazwa: Garaż dwustanowiskowy
 kondygnacja: Parter
 powierzchnia_m2: 49.02  # PB
-status: G2 — funkcja i wnętrze do uzgodnienia
+status: G3 — wspólna propozycja 1.14 i 1.15 do uzgodnienia
 posadzka:
-  kod: P4
-  mat: gres_tech
-  modul:
-  - 600
-  - 600
-  fuga: 3
-  kierunek: mrozoodporny R11, cokół z płytek 12 cm
-  start:
-  - 135
-  - -6745
-  opis: Gres techniczny mrozoodporny R11 60×60 (lub żywica epoksydowa — opcja)
+  kod: PU-G
+  mat: zywica_pu
+  opis: Poliuretan parkingowy z posypką kwarcową i warstwą odporną na UV, jasnoszary RAL 7035, bez podziału na płytki
+  kierunek: dylatacje wg projektu podłoża, ściany białe do posadzki
 meble:
-  RG-E:
-  - '1.15'
-  - szafa_rge
-  - 1780
-  - -6645
-  - 1000
-  - 250
-  - 2000
-  - N
-  - Rozdzielnica główna RG-E (Hager Univers 1000×1650×250 natynkowa na SW01a REI 60, h +350…+2000)
-  - I
-  - EL-SZAF-RGE
-  RG-A:
-  - '1.15'
-  - szafa_rga
-  - 2830
-  - -6645
-  - 750
-  - 200
-  - 1600
-  - N
-  - Rozdzielnica automatyki garażu RG-A (Hager Univers 750×1100×200 natynkowa, h +500…+1600)
-  - I
-  - EL-SZAF-RGA
-  W10-INV:
-  - '1.15'
-  - falownik
-  - 135
-  - -2048
-  - 244
-  - 528
-  - 1744
-  - E
-  - Falownik hybrydowy Fronius Symo GEN24 12/15 Plus (nad BESS, h +1860…+1744, do oceny WE i dostawcy)
-  - I
-  - EL-FALOWNIK
-  BESS:
-  - '1.15'
-  - bess
-  - 235
-  - -1220
-  - 298
-  - 585
-  - 1411
-  - E
-  - Magazyn energii BYD HVM 13,8/16,6 kWh LFP na posadzce (odstęp went. ≥10 cm)
-  - II
-  - EL-BESS
+  W10-INV: ['1.15', falownik, 2875, -6645, 529, 180, 1795, N, 'Fronius Symo GEN24 12.0 Plus SC, południe +1200…1795, referencyjny', I, EL-PV-G3]
+  BESS: ['1.15', bess, 1990, -6560, 585, 298, 1694, N, 'BYD HVM 16.6 z BCU 2.0 na posadzce przy SW01a, rezerwa', II, EL-BESS-G3]
   W8-EV:
   - '1.15'
   - wallbox
@@ -80,7 +27,7 @@ meble:
   - '1.15'
   - zlew_gar
   - 135
-  - -5850
+  - -6645
   - 450
   - 550
   - 850
@@ -101,17 +48,18 @@ meble:
   - I
   - na wymiar
 
-  W9-REZ: ['1.15', rezerwa_ev, 7440, -4860, 60, 160, 1280, W, 'Zaślepione wyprowadzenie W9, bez aparatu i ładowarki', I, rev2 W9 / G2]
+  W9-REZ: ['1.15', rezerwa_ev, 7440, -4860, 60, 160, 1280, W, 'Zaślepione wyprowadzenie W9, bez aparatu i ładowarki', I, rev2 W9 / G3]
   AUTO-A: ['1.15', auto_suv, 790, -5147, 2040, 4397, 1674, N, 'Volkswagen Touran I GP z relingami, przód do bramy', I, VW GP]
   AUTO-B: ['1.15', auto_kombi, 3740, -5175, 1960, 4365, 1455, N, 'Kia Rio III sedan 2013, przód do bramy', I, Kia UB]
-  WARSZTAT: ['1.15', stol_gar, 3630, -6645, 1000, 490, 900, N, 'Blat dębowy, imadło, szuflady i tablica narzędziowa. Dwie półki 1000 × 240, GN34 nad blatem.', I, na wymiar]
+  WARSZTAT: ['1.15', stol_gar, 3704, -6645, 976, 490, 900, N, 'Blat dębowy, imadło, szuflady i tablica narzędziowa. Dwie półki 976 × 240, GN34 nad blatem.', I, na wymiar]
+  SLUPEK: ['1.15', regal_gar, 5620, -6645, 550, 315, 2240, N, 'Regał dębowy na narzędzia z zamkniętym dołem, na wschód od O11', I, na wymiar]
   KOSIARKA: ['1.15', kosiarka, 6490, -705, 850, 490, 520, W, 'Luzem na kołach przy DG1, pałąk złożony', I, referencyjna]
   ROWER-1: ['1.15', rower, 6390, -2335, 1100, 1440, 970, SE, 'Rower 1 na dwóch kołach z własną podpórką, obrys rzutu ukośnego, przód SE', I, referencyjny]
   ROWER-2: ['1.15', rower, 6390, -3105, 1100, 1440, 970, SE, 'Rower 2 na dwóch kołach z własną podpórką, obrys rzutu ukośnego, przód SE', I, referencyjny]
   ROWER-3: ['1.15', rower, 6390, -3875, 1100, 1440, 970, SE, 'Rower 3 na dwóch kołach z własną podpórką, obrys rzutu ukośnego, przód SE', I, referencyjny]
   ROWER-4: ['1.15', rower, 6390, -4645, 1100, 1440, 970, SE, 'Rower 4 na dwóch kołach z własną podpórką, obrys rzutu ukośnego, przód SE', I, referencyjny]
 
-garaz_g2:
+garaz_g3:
   auta: # Obrys w meble obejmuje lusterka. Ich rozpiętość i lakiery są założeniami.
     AUTO-A:
       szer_nadwozia: 1794
@@ -133,4 +81,6 @@ garaz_g2:
     kierownica: 640
   przod_ev: -750
   polki: [1859, 2159]
-  materialy: 'P4, cokół 120, tynk złamana biel, lamperia szarozielona do +1150, grafit RAL 7016 i dąb. Założenie G2.'
+  materialy: 'Ściany w całości białe RAL 9016, żywica PU-G, dąb i grafit. Kolory do potwierdzenia na próbkach.'
+  brama: {szerokosc: 5500, od_y: -135, do_y: -2900, spod: 2360, zrodlo: 'DG1 PW K / E4B, zasięg z prowadnicą do potwierdzenia'}
+  warsztat: {oprawa: GrW, wylacznik: miejscowy, lm: 1400, K: 4000, CRI: 90, kat: 85, cel_lx: 500}

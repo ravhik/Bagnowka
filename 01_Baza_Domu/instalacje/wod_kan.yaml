@@ -199,13 +199,13 @@ sanitarne:
     pom: '1.15'
     opis: Zlew gospodarczy w garażu z CWU
     xy:
-    - 420
-    - -5600
+    - 135
+    - -6370
     h: 500
     dn: 50
     zw: true
     cw: true
     cyrk: false
-    dl_kan_m: 3.1
+    dl_kan_m: 3.92  # oszacowanie 3,10 + 0,82, do korekty IS po trasowaniu
     pion: Kolektor K1
-    zrodlo: PW IS D7
+    zrodlo: PW IS D7 / G3 założenie, podejścia w narożniku SW na licu zachodnim

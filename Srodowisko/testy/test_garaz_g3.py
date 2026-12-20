@@ -1,4 +1,4 @@
-"""Regresje G2 • obwiednie, ruch i jednostki punktów rev2."""
+"""Regresje G3 • obwiednie, ruch i jednostki punktów rev2."""
 from copy import deepcopy
 from pathlib import Path
 import json
@@ -6,7 +6,7 @@ import sys
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'narzedzia/pt2'))
-from garaz_g2 import DATA, ROOT, check, technical, G
+from garaz_g3 import DATA, ROOT, check, technical_scenario, G, T, CONFIG, budget, audit_sources
 
 
 class TestGaraz(unittest.TestCase):
@@ -43,7 +43,7 @@ class TestGaraz(unittest.TestCase):
         self.assertIn('ROWER-4 obrys',check(self.items,self.pts)[1])
 
     def test_zakupy_za_autem(self):
-        self.items['BESS'][2:4]=[5810,-6390]
+        self.items['BESS'][2:4]=[5810,-6000]
         self.assertIn('droga do domu / BESS',check(self.items,self.pts,True)[1])
 
     def test_warsztat(self):
@@ -60,17 +60,54 @@ class TestGaraz(unittest.TestCase):
         self.assertIn('ROWER-3 obrys',check(self.items,self.pts)[1])
 
     def test_przeniesienie_rozdzielnic(self):
-        _,gaps=technical()
-        self.assertEqual(max(gaps.values()),640)
-        self.assertLess(max(gaps.values()),min(self.items[k][4] for k in ('RG-E','RG-A')))
+        self.assertEqual(technical_scenario()[3:6],[1095,1000,'OK'])
         self.pts['UP-RG'][2]=900
-        self.assertIn('UP-RG poza RG-A',check(self.items,self.pts)[1])
+        self.assertIn('UP-RG poza RG',technical_scenario(pts=self.pts)[6])
+        moving=deepcopy(T['meble'])
+        moving['RACK'][3]-=150
+        self.assertIn('serwis RACK / SOL',technical_scenario(moving)[6])
+
+    def test_dostep_do_wodomierza(self):
+        from unittest.mock import patch
+        from shapely.affinity import translate
+        from garaz_g3 import technical
+        before=technical()
+        before['SOL']=translate(before['SOL'],xoff=380)
+        with patch('garaz_g3.technical',return_value=before):
+            self.assertIn('serwis WODA / SOL',technical_scenario()[6])
+
+    def test_bilans(self):
+        audit_sources()
+        rows,loads,cables,power=budget()
+        self.assertEqual(loads,{'DIN':(384,624),'PP':(46,72),'RACK':(22,32),'SW-A':(24,48),'SW-B':(33,48)})
+        self.assertEqual(power,312)
+        for key in ['pp','sw_b','poe_W']:
+            cfg=deepcopy(CONFIG)
+            cfg['rack'][key]=dict(pp=2,sw_b=40,poe_W=370)[key]
+            with self.assertRaises(ValueError):
+                budget(cfg)
+        cfg=deepcopy(CONFIG)
+        cfg['dodatki']['DIM34']=9
+        with self.assertRaisesRegex(ValueError,'DIN'):
+            budget(cfg)
+        cfg=deepcopy(CONFIG)
+        cfg['rack_u'].append([2,1,'UPS 2'])
+        with self.assertRaisesRegex(ValueError,'kolizja U'):
+            budget(cfg)
+
+    def test_swiatlo(self):
+        self.pts['Gr1a'][4]=2360
+        self.pts['Gr4'][3]=-2800
+        self.pts['GrW'][2]=4700
+        errors=check(self.items,self.pts)[1]
+        for name in ['Gr1a kinkiet','Gr4 / brama lub belka','lampa warsztatu']:
+            self.assertIn(name,errors)
 
     def test_przejscie_i_serwis(self):
         self.items['WARSZTAT'][2]=2800
         errors=check(self.items,self.pts)[1]
         self.assertIn('wnęka',errors)
-        self.assertIn('serwis RG-A / WARSZTAT',errors)
+        self.assertIn('W10 przy blacie',errors)
 
     def test_dluzszy_ev_ogranicza_warsztat(self):
         from unittest.mock import patch
@@ -80,7 +117,7 @@ class TestGaraz(unittest.TestCase):
             self.assertIn('blat',errors)
 
     def test_ruch_i_pv(self):
-        self.items['W10-INV'][3]+=90
+        self.items['W10-INV'][2]-=90
         self.items['ROWER-2'][3]+=160
         errors=check(self.items,self.pts)[1]
         self.assertIn('PV / BESS',errors)

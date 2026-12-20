@@ -27,7 +27,7 @@ zrodlo:
 
 # ------------------------------------------------------------------------------------------------ ELEKTRYKA I SMART HOME
 elektryka:
-  rozdzielnica: RG (1.15) — wszystkie obwody terenu wg rev2 (szyna N / B1); w PT02 RG-E / RG-A, wybór układu E15.1 / E15.2 — pytanie Q-K3
+  rozdzielnica: RG w 1.14 wg propozycji G3 (sekcje RG-E / RG-A, N / B1). Przepusty pozostają w 1.15. Długości E6 od starej RG do przeliczenia po Q-K3
   punkty:
     GN-W1: {rodzaj: gniazdo na elewacji, xy: [8080, -4000], h: 400, pom: '1.15', przepust: true, model: GN, obwod: [RG-Q14, RG-Q13], rev2: [GZ01, ŚW1], rejestr: [WE-E6-19, WE-E6-57],
             opis: "wnęka wejściowa, ściana boczna (lico garażu), na lewo od doświetla Dz1: podwójne IP44 z klapką; jedno stałe (RG-Q14), drugie sterowane — świąteczne (RG-Q13); rev. I: y −3,90 → −4,00 (poza trzpieniem T-0.3)"}

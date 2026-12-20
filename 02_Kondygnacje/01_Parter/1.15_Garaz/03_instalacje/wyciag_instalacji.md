@@ -11,20 +11,20 @@
 | `CAM07` | T | 7270, -750, 2800 | SUFIT | RACK | — / SW-A PoE; VLAN 40 | Kamera IP PoE, wnętrze garażu. |
 | `DET01` | T | 3470, -4930, 2800 | SUFIT | SATEL | — (SATEL) / Z28 | Czujka ciepła (klasa A2) w garażu, sufit, ≥ 50 cm od ścian |
 | `GN33` | G | 140, -3690, 1100 | E | RG | RG-Q16 / — | Gniazda garażu IP44: 2 × 2P+Z (lewa) |
-| `GN34` | G | 4335, -6645, 1100 | N | RG | RG-Q16 / — | Gniazda garażu IP44: 2 × 2P+Z (warsztat) |
-| `Gr1a` | L | 1820, -3200, 2800 | SUFIT | RG | RG-Q38 / IO1.DO01 | oprawa liniowa • Rząd płn.: między końcem otwartej bramy segmentowej (≈ −2,90) a podciągiem Poz-0.4 (−3,53); oś stanowiska A; w poprzek auta — światło na oba boki |
-| `Gr1b` | L | 5130, -3200, 2800 | SUFIT | RG | RG-Q38 / IO1.DO01 | oprawa liniowa • Rząd płn.; oś stanowiska B |
-| `Gr2a` | L | 1820, -4930, 2800 | SUFIT | RG | RG-Q38 / IO1.DO02 | oprawa liniowa • Rząd płd.: środek pasa podciąg (−3,77) – fronty szaf (−6,10); oś stanowiska A |
-| `Gr2b` | L | 5130, -4930, 2800 | SUFIT | RG | RG-Q38 / IO1.DO02 | oprawa liniowa • Rząd płd.; oś stanowiska B |
-| `Gr3` | L | 6970, -5460, 2800 | SUFIT | RG | RG-Q38 / IO1.DO01 | downlight 60° • Pas komunikacji wsch. (6,35…7,60) w osi drzwi do domu (−5,46) — próg i stopień |
+| `GN34` | G | 4390, -6645, 1100 | N | RG | RG-Q16 / — | Gniazda garażu IP44: 2 × 2P+Z (warsztat) |
+| `Gr1a` | L | 135, -1230, 2110 | E | RG | RG-Q38 / IO1.DO01 | kinkiet asymetryczny • Ściana pod poziomem otwartej bramy, oś 45° w dół ku przodowi auta, rozsył 90° |
+| `Gr1b` | L | 7605, -1230, 2110 | W | RG | RG-Q38 / IO1.DO01 | kinkiet asymetryczny • Ściana pod poziomem otwartej bramy, oś 45° w dół ku przodowi auta, rozsył 90° |
+| `Gr2a` | L | 1810, -4930, 2800 | SUFIT | RG | RG-Q38 / IO1.DO02 | oprawa liniowa • Tył stanowiska, oprawa natynkowa 110° |
+| `Gr2b` | L | 4720, -4930, 2800 | SUFIT | RG | RG-Q38 / IO1.DO02 | oprawa liniowa • Tył stanowiska, oprawa natynkowa 110° |
+| `Gr3` | L | 6970, -5460, 2800 | SUFIT | RG | RG-Q38 / IO1.DO01 | downlight 60° • Próg domu, oprawa natynkowa 60° |
+| `Gr4` | L | 3300, -3200, 2800 | SUFIT | RG | RG-Q38 / IO1.DO01 | oprawa liniowa • Środek za napędem, przed podciągiem, 110°. Zweryfikować koniec otwartej bramy |
+| `GrW` | L | 4192, -6473, 1832 | N | RG | RG-Q16 / łącznik miejscowy | listwa pod półką • Warsztat, rozsył 85°, łącznik na profilu zasilanym z GN34 |
 | `KL13` | K | 7480, -5860, 1050 | N | RG | — (SELV 24 V z PS24) / k1→IO1.DI02; k2→IO1.DI03 | Stacja 2-klaw.: k1 Gr1, k2 Gr2 |
 | `KT13` | T | -80, -3060, 1540 | E | SATEL | — (SATEL) / Z13 | Kontaktron, okno garażu. |
 | `PIR05` | T | 7150, -6030, 2400 | N | SATEL | — (SATEL) / Z26 | Czujka alarmowa PIR/dualna. Zweryfikować pole detekcji. |
-| `PS24-RG` | G | 3205, -6545, 1200 | N | RG | RG-Q37 / — | Zasilacz 24 V DC 10 A + DC-UPS + akumulator 7 Ah (RG-A) |
 | `SY01` | T | 7890, -700, 1100 | W | SATEL | — (SATEL) / OUT1/OUT2 | Sygnalizator zewnętrzny. Lokalizacja do uzgodnienia. |
 | `TS17` | H | 7600, -4950, 1500 | S | LS01 | 24 V LS / LS01.Z4 (propozycja P-151) | Termostat garażu CO01.04–06 (8–12 °C) |
-| `UP-RG` | T | 3140, -6545, 1100 | N | RACK | — / SW-DIN-RG → SW-A / SW-B (RSTP); VLAN 10/30 | Uplinki switcha DIN RG (RG-A) |
-| `W10` | G | 257, -1784, 1450 | E | RG | RG-Q19 / RG-Q22 / Modbus → GW-RG; EPS-STATUS/SOC-LOW/ALARM → RG IO2.DI01–03 | Falownik hybrydowy 3F + BESS LFP 15–20 kWh |
+| `W10` | G | 3140, -6555, 1500 | N | RG | RG-Q19 / RG-Q22 / Modbus → GW-RG; EPS-STATUS/SOC-LOW/ALARM → RG IO2.DI01–03 | Falownik hybrydowy 3F + BESS LFP 15–20 kWh |
 | `W11` | G | 3300, -2550, 2800 | SUFIT | RG | RG-Q39 / impuls RG/IO1.DO09; stan W11-S → IO1.DI05; KL12 | Napęd bramy garażowej 230 V (sufit, oś prowadnicy) |
 | `W12` | G | 141, -3960, 1100 | E | RG | RG-Q15 / — | Gniazdo 3F CEE 16 A 5P IP44 |
 | `W8` | G | 145, -4460, 1200 | E | RG | RG-Q03 / DLB z LM01: I(EV) ≤ 0,9×32 A − I(reszta) + W8-EN ← RG/IO2.DO06 [rev2] | Wallbox 11 kW 3F, OCPP 1.6J lokalnie, RDC-DD 6 mA |
@@ -33,7 +33,7 @@
 ## 2. Instalacje sanitarne WOD-KAN (1 przyborów)
 | ID | Przybór | DN [mm] | ZW / CW / Cyrk. | h [mm] | Pion | Źródło |
 |---|---|---|---|---|---|---|
-| `ZG2` | Zlew gospodarczy w garażu z CWU | DN50 | TAK / TAK / — | 500 | Kolektor K1 | PW IS D7 |
+| `ZG2` | Zlew gospodarczy w garażu z CWU | DN50 | TAK / TAK / — | 500 | Kolektor K1 | PW IS D7 / G3 założenie, podejścia w narożniku SW na licu zachodnim |
 
 ## 3. Ogrzewanie podłogowe / ścienne i chłodzenie (3 pętli)
 | Pętla | Rozdzielacz | Typ | Rozstaw | Dł. [m] | Moc [W] | Chłodzenie pasywne | Termostat |

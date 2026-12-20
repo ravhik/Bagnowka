@@ -542,7 +542,7 @@ produkty:
   OSW-TECH-LIN:
     kat: Oswietlenie
     prod: Lena Lighting / Ledvance
-    model: Damp Proof Compact 120 cm IP65 24W 3000 lm 4000K CRI>80 (garaż Gr1–Gr3, PG1, Sp1)
+    model: Damp Proof Compact 120 cm IP65 24W 3000 lm 4000K CRI>80 (Sp1, PG1 wg odrębnego doboru)
     wym: 1200×65×58
     mat: poliwęglan IP65
     cena_pln: 195
@@ -775,3 +775,66 @@ produkty:
     cena_pln: 3800
     status: proponowany
     zrodlo: rev2 W8 (garaż 1.15 ściana zach.)
+  EL-RG-G3:
+    kat: Rozdzielnice
+    prod: do wyboru
+    model: 'RG wolnostojąca 624M brutto, dwa pola z wydzieleniem sekcji'
+    wym: '1100×500×2200'
+    status: referencyjny G3
+    zrodlo: 'E15.2 / G3, obrys rezerwowy'
+  EL-RACK-G3:
+    kat: Teletechnika
+    prod: do wyboru
+    model: 'RACK 19″ 32U, dostęp frontowy, głębokość użytkowa do potwierdzenia'
+    wym: '600×600×1600'
+    status: referencyjny G3
+    zrodlo: 'G3, obrys rezerwowy'
+  EL-PV-G3:
+    kat: OZE_EV
+    prod: Fronius
+    model: 'Fronius Symo GEN24 12.0 Plus SC'
+    wym: '529×180×595'
+    status: referencyjny G3
+    zrodlo: 'https://www.fronius.com/en/help-center/solar-energy/products/solar-inverters/gen24/symo-gen24-plus/fronius-symo-gen24-12-0-plus-sc'
+  EL-BESS-G3:
+    kat: OZE_EV
+    prod: BYD
+    model: 'BYD Battery-Box Premium HVM 16.6 / BCU 2.0'
+    wym: '585×298×1694'
+    status: referencyjny G3
+    zrodlo: 'https://www.bydbatterybox.com/uploads/downloads/BCU2.0_BBOX_HVM_Datasheet_EN_V1.0_250328-67ee3a426f6ce.pdf'
+  PU-G:
+    kat: Posadzki
+    prod: Sikafloor
+    model: 'Sikafloor Traffic-2211 UV, parkingowy PU z kwarcem, kolor do potwierdzenia'
+    wym: '49,02 m² brutto'
+    status: referencyjny G3
+    zrodlo: 'https://pol.sika.com/dms/getdocument.get/605e4208-a2b4-40aa-bfb3-81e7d0398d2e/sikafloor-traffic-2211uv.pdf'
+  OSW-G3-K:
+    kat: Oświetlenie
+    prod: do wyboru
+    model: 'Kinkiet asymetryczny IP65 3400 lm 4000 K CRI ≥ 90'
+    wym: '900×100×100'
+    status: referencyjny G3
+    zrodlo: 'Założenie G3'
+  OSW-G3-L:
+    kat: Oświetlenie
+    prod: do wyboru
+    model: 'Liniowa natynkowa IP65 4000 lm 4000 K CRI ≥ 90'
+    wym: '1200×91×84'
+    status: referencyjny G3
+    zrodlo: 'Założenie G3'
+  OSW-G3-D:
+    kat: Oświetlenie
+    prod: do wyboru
+    model: 'Natynkowa IP65 800 lm 4000 K 60°'
+    wym: 'Ø136×114'
+    status: referencyjny G3
+    zrodlo: 'Założenie G3'
+  OSW-G3-W:
+    kat: Oświetlenie
+    prod: do wyboru
+    model: 'Listwa robocza 1400 lm 4000 K CRI ≥ 90 pod półką, łącznik miejscowy'
+    wym: '790×26×20'
+    status: referencyjny G3
+    zrodlo: 'Założenie G3'

@@ -1,23 +1,17 @@
-# Garaż dwustanowiskowy 1.15 • G2 • 20.12.2026
+# 1.15 • Garaż dwustanowiskowy • G3 • 20.12.2026
 
-**Wariant do uzgodnienia.** G2 zastępuje G1. Album i rzuty G1 oraz starsze materiały PT02 pozostają wyłącznie zapisem wcześniejszych propozycji.
+**Do uzgodnienia z inwestorem wspólnie z 1.14.** G3 zastępuje G2. Starsze materiały zachowano dla porównania.
 
-| Bramka | Stan | Pliki |
+| Bramka | Zakres | Pliki |
 |---|---|---|
-| 1. Funkcja | Korekta po uwagach inwestora | [Rzut i trzy rozwinięcia 1:25 na A1](01_funkcja/F-1.15_G2.pdf) · [DWG](01_funkcja/F-1.15_G2.dwg) |
-| 2. Wnętrze | Osiem ujęć, porównanie aut i analiza 1.14 | [Album G2](02_wnetrze/G2/Garaz_G2.pdf) · [Blender](02_wnetrze/G2/Garaz_G2.blend) |
-| 3. Instalacje | Koordynacja przed zamrożeniem układu | [Wyciąg PT02](03_instalacje/wyciag_instalacji.md) · [Rejestr G2](Rejestr_G2.md) |
+| 1. Funkcja | Rzut i trzy rozwinięcia 1:25 na A1 | [PDF](01_funkcja/F-1.15_G3.pdf) · [DWG](01_funkcja/F-1.15_G3.dwg) |
+| 2. Wnętrze | Dziesięć widoków, sprawdzenie EV i analiza szaf | [Album G3](02_wnetrze/G3/Garaz_G3.pdf) · [Blender](02_wnetrze/G3/Garaz_G3.blend) |
+| 3. Instalacje | Koordynacja przed zamrożeniem | [Wyciąg PT02](03_instalacje/wyciag_instalacji.md) · [Rejestr zmian i źródła](Rejestr_G3.md) |
 
-## Zmiany po uwagach inwestora
+## Decyzje
 
-Cztery rowery stoją ukośnie na dwóch kołach i własnych podpórkach przy ścianie wschodniej. Kosiarka stoi luzem przy bramie, obok pierwszego roweru. Warsztat i półki zajmują wnękę przy spiżarni i pomieszczeniu technicznym, między oknem podawczym a RG-A. Półka pod O11 pozostaje wolna na zakupy.
+1. **Q-K3.** Rekomenduję wspólną rozdzielnicę 624M w miejsce R-AUT w [pomieszczeniu technicznym](../1.14_Pomieszczenie_techniczne/STATUS.md). Tam również RACK 32U i osobna centrala SATEL. Ostateczny dobór po sprawdzeniu głębokości sprzętu, rozdziału sekcji i przebiegu tras.
+2. **Wygląd.** Białe ściany na pełną wysokość, jasnoszara posadzka poliuretanowa z kwarcem, dębowy warsztat przy O11, grafitowe szuflady i tablica. Kinkiety przy bramie i oddzielne światło pod półką. [Widok południa](02_wnetrze/G3/15e_Zaplecze.png) · [Warsztat](02_wnetrze/G3/15c_Warsztat.png) · [Brama po zmroku](02_wnetrze/G3/15i_Brama.png).
+3. **Użytkowanie.** Cztery rowery na podpórkach i kosiarka luzem po stronie wschodniej. W8 na zachodzie i przygotowanie W9 na wschodzie. Przy południowej ścianie magazyn i falownik, w narożniku SW zlew. Sprawdzić manewr rowerami przy ok. 12 mm luzu oraz parkowanie, otwieranie aut i ochronę magazynu. Wariant dwóch EV zakłada maksymalnie 4,50 m długości przy przyjętej pozycji parkowania.
 
-Rekomenduję pozostawienie obu rozdzielnic natynkowych przy drzwiach do 1.14. Obok siebie zajmują 1800 mm z przerwą. Największy wolny odcinek w maszynowni ma 640 mm. Falownik proponuję przenieść na zachód obok magazynu energii. W8 to jedyna ładowarka, W9 pozostaje zaślepione.
-
-## Warunki przyjęcia wariantu
-
-1. **Rowery i auta.** Sprawdzić na miejscu manewr z największą kierownicą przy obu zaparkowanych samochodach. Model dopuszcza boczne przestawienie roweru i daje tylko ok. 12 mm luzu przy mijaniu drugiej kierownicy. Nie potwierdzono swobodnego prowadzenia z rękami na obu chwytach. Do próby również kosiarka z koszem i złożonym pałąkiem, drzwi pasażerów i klapy.
-2. **Warsztat.** Proponuję mały blat 1000 × 490 mm na wysokości 900 mm. Przy pracy na całej szerokości lub otwartych szufladach dojście za Kią będzie ograniczone. Zachować wolną strefę przed szafami.
-3. **WE i PV.** Przed zgodą na W10 i BESS ocenić ochronę od uderzenia, dostęp, temperaturę, odległości od okna, prowadnic i urządzeń oraz przebiegi kabli. Zweryfikować otwieranie szaf i mocowania przy przegrodzie REI 60 bez kucia. Decyzja Q-K3 pozostaje otwarta.
-
-Bez zmian w wyposażeniu 1.14. Nie wydano nowych arkuszy IE/IS, schematów wewnętrznych szaf, zbiorczego IFC ani technicznych tomów domu.
+G3 wymaga uzgodnienia branżowego. Stare arkusze PT02 nie uwzględniają zmian G3.
