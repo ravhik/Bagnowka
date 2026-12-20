@@ -87,6 +87,11 @@ oczekuj('I-24 P-01: omijanie zabudowy wykryte', zle('P-01'))
 I.DW.update(dw)
 I.WEJ.update(wej_)
 oczekuj('I-24 po przywróceniu danych zasady spełnione', not zle('P-01') and not zle('P-02'))
+adr_pwm = lambda tekst: set(re.findall(r'PWM\d\.CH\d', tekst))
+adr_f = adr_pwm((Path(I.__file__).parent / 'cad_gabinet.py').read_text(encoding='utf8'))
+adr_p = {f'{m}.{k}' for m, k in re.findall(r'(PWM\d)\.(CH\d)', ' '.join(str(x) for x in I.KABLE))}
+oczekuj('I-25 adresy PWM na arkuszach F-1.04 = lista kabli', adr_f and adr_f <= adr_p, f'{adr_f} / {adr_p}')
+oczekuj('I-25 nieaktualny adres PWM wykryty', not adr_pwm('LED witryny (PWM2.CH3)') <= adr_p)
 oczekuj('I-24 okna do podłogi: salon, jadalnia i kuchnia nie są pominięte', all(PP.okna_do_podlogi(p) for p in ('1.04', '1.07', '1.09', '1.10', '1.11')))
 dyw = I.R_DYWAN, I.F_KANAPA
 I.F_KANAPA, PH = 0.0, I.PHI

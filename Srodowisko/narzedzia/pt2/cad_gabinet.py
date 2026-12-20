@@ -936,7 +936,7 @@ def detal_S1(r, o):
                      ((200, D.LH - 12), (560, zt - 340), 'dno ekspozycji dąb F2 25 — w linii blatu komody +0,70'),
                      ((440, D.ZS - 60), (560, zt - 460), 'szuflady F4 push-to-open — w linii szuflad komody'),
                      ((cr + 12, 92), (560, 160), 'LED nocny w cokole (grupa LN01)'),
-                     ((200, 50), (560, 80), 'cokół 100 cofnięty 80, nóżki regulowane')):
+                     ((200, 50), (560, 80), 'cokół 100 cofnięty 80, nóżki, kratki went.')):
         r.odnosnik(P(*p_), P(*q), t, s)
     r.wymiary([o[1] + z for z in (0, 100, D.ZS, D.LH, zp[1], zp[2])], o[0] - 300, s, 'y', odn=o[0] - 255, j='mm')
     r.wymiary([o[0] + x for x in (0, 18, 420, 450)], o[1] + zt + 30, s, 'x', odn=o[1] + zt, j='mm')
@@ -987,7 +987,7 @@ def detal_S2(r, o):
                      ((-3, 350), (560, 800), 'GN3D h 0,35 we wnęce obok drukarki (za płaszczyzną przekroju)'),
                      ((240, 157), (560, 590), 'płyta granitowa 30 na 4 podkładkach tłumiących'),
                      ((240, 118), (560, 520), 'dno 36 (2 × 18 klejone) — leży na cokole na całej powierzchni'),
-                     ((200, 50), (560, 450), 'cokół pełny 100 cofnięty 80, żebra co 300, nóżki stalowe'),
+                     ((200, 50), (560, 450), 'cokół pełny 100 cofnięty 80, żebra co 300, kratki went.'),
                      ((450 - D.CR + 12, 92), (560, 380), 'LED nocny w cokole (grupa LN01)'),
                      ((9, 640), (560, 300), 'plecy 18 kotwione do SW11 (2 kątowniki), wnęka wyłożona antracytem')):
         r.odnosnik(P(*p_), P(*q), t, s)
@@ -1040,7 +1040,7 @@ def detal_S3(r, o):
                      ((by1 - 200, D.BH), (1750, 1100), 'blat dąb 25: +0,75 siedząco / +1,15 stojąco (pamięć)'),
                      ((by0 + 120, D.BH - 90), (1750, 980), 'kosz kablowy: listwa, stacja dokująca'),
                      ((300, 230), (1750, 760), 'zasięg stóp przy nogach wyprostowanych (oś fotela ± 450)'),
-                     ((10, 300), (1750, 300), 'GN7 (ramka pozioma 4×) i LAN01 h 0,30 w jednej linii przy prowadnicy kabli — za płaszczyzną przekroju, poza strefą stóp')):
+                     ((10, 300), (1750, 300), 'GN7 (ramka 4×) i LAN01 h 0,30 przy prowadnicy kabli — poza strefą stóp')):
         r.odnosnik(P(*p_), P(*q), t, s)
     r.wymiary([o[1] + z for z in (0, 300, D.BH, 830, D.OKO_Z, 2000)], o[0] - 330, s, 'y', odn=o[0] - 255, j='mm')
     r.wymiary([o[0] + x for x in (0, by0, ey1, by1, oy)], o[1] - 160, s, 'x', odn=o[1], j='mm', strona=-1)
@@ -1082,7 +1082,7 @@ def arkusz_rozwiniecia():
     sw = [
         ['G1', 'oprawa centralna Ø 600, ściemniana (DIM2)', 'praca 100 %, wieczór 30 %, noc 10 %'],
         ['LMP', 'lampka monitorowa (USB-C z monitora)', 'praca — sterowana z monitora'],
-        ['G5', 'LED witryny 4000 K CRI ≥ 95 (PWM2.CH3)', 'wieczór 40 %, wideorozmowa 30 %'],
+        ['G5', 'LED witryny 4000 K CRI ≥ 95 (PWM2.CH8)', 'wieczór 40 %, wideorozmowa 30 %'],
         ['G6', 'LED halo zabudowy TV (krawędź górna i płd.), 2700 K, wł./wył.', 'TV, wieczór'],
         ['LN01', 'oprawa nocna przy drzwiach (w ramce z GN53) + LED w cokołach (CZ11)', 'noc — 2 min po ruchu'],
         ['GN8a', 'lampka nocna (gniazdo sterowane)', 'KL4.k2, Dobranoc — wył.'],
