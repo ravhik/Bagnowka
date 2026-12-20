@@ -10,8 +10,8 @@
 | `CAM01` | T | 50, 220, 2800 | SUFIT | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, podjazd i brama. |
 | `CAM07` | T | 7270, -750, 2800 | SUFIT | RACK | — / SW-A PoE; VLAN 40 | Kamera IP PoE, wnętrze garażu. |
 | `DET01` | T | 3470, -4930, 2800 | SUFIT | SATEL | — (SATEL) / Z28 | Czujka ciepła (klasa A2) w garażu, sufit, ≥ 50 cm od ścian |
-| `GN33` | G | 140, -2040, 1100 | E | RG | RG-Q16 / — | Gniazda garażu IP44: 2 × 2P+Z (lewa) |
-| `GN34` | G | 7600, -1330, 1100 | W | RG | RG-Q16 / — | Gniazda garażu IP44: 2 × 2P+Z (prawa) |
+| `GN33` | G | 140, -3690, 1100 | E | RG | RG-Q16 / — | Gniazda garażu IP44: 2 × 2P+Z (lewa) |
+| `GN34` | G | 4335, -6645, 1100 | N | RG | RG-Q16 / — | Gniazda garażu IP44: 2 × 2P+Z (warsztat) |
 | `Gr1a` | L | 1820, -3200, 2800 | SUFIT | RG | RG-Q38 / IO1.DO01 | oprawa liniowa • Rząd płn.: między końcem otwartej bramy segmentowej (≈ −2,90) a podciągiem Poz-0.4 (−3,53); oś stanowiska A; w poprzek auta — światło na oba boki |
 | `Gr1b` | L | 5130, -3200, 2800 | SUFIT | RG | RG-Q38 / IO1.DO01 | oprawa liniowa • Rząd płn.; oś stanowiska B |
 | `Gr2a` | L | 1820, -4930, 2800 | SUFIT | RG | RG-Q38 / IO1.DO02 | oprawa liniowa • Rząd płd.: środek pasa podciąg (−3,77) – fronty szaf (−6,10); oś stanowiska A |
@@ -23,12 +23,12 @@
 | `PS24-RG` | G | 3205, -6545, 1200 | N | RG | RG-Q37 / — | Zasilacz 24 V DC 10 A + DC-UPS + akumulator 7 Ah (RG-A) |
 | `SY01` | T | 7890, -700, 1100 | W | SATEL | — (SATEL) / OUT1/OUT2 | Sygnalizator zewnętrzny. Lokalizacja do uzgodnienia. |
 | `TS17` | H | 7600, -4950, 1500 | S | LS01 | 24 V LS / LS01.Z4 (propozycja P-151) | Termostat garażu CO01.04–06 (8–12 °C) |
-| `UP-RG` | T | 900, -6550, 1100 | E | RACK | — / SW-DIN-RG → SW-A / SW-B (RSTP); VLAN 10/30 | Uplinki switcha DIN RG (RG-A) |
-| `W10` | G | 4130, -6515, 1500 | N | RG | RG-Q19 / RG-Q22 / Modbus → GW-RG; EPS-STATUS/SOC-LOW/ALARM → RG IO2.DI01–03 | Falownik hybrydowy 3F + BESS LFP 15–20 kWh |
+| `UP-RG` | T | 3140, -6545, 1100 | N | RACK | — / SW-DIN-RG → SW-A / SW-B (RSTP); VLAN 10/30 | Uplinki switcha DIN RG (RG-A) |
+| `W10` | G | 257, -1784, 1450 | E | RG | RG-Q19 / RG-Q22 / Modbus → GW-RG; EPS-STATUS/SOC-LOW/ALARM → RG IO2.DI01–03 | Falownik hybrydowy 3F + BESS LFP 15–20 kWh |
 | `W11` | G | 3300, -2550, 2800 | SUFIT | RG | RG-Q39 / impuls RG/IO1.DO09; stan W11-S → IO1.DI05; KL12 | Napęd bramy garażowej 230 V (sufit, oś prowadnicy) |
-| `W12` | G | 141, -1720, 1100 | E | RG | RG-Q15 / — | Gniazdo 3F CEE 16 A 5P IP44 |
+| `W12` | G | 141, -3960, 1100 | E | RG | RG-Q15 / — | Gniazdo 3F CEE 16 A 5P IP44 |
 | `W8` | G | 145, -4460, 1200 | E | RG | RG-Q03 / DLB z LM01: I(EV) ≤ 0,9×32 A − I(reszta) + W8-EN ← RG/IO2.DO06 [rev2] | Wallbox 11 kW 3F, OCPP 1.6J lokalnie, RDC-DD 6 mA |
-| `W9` | G | 7500, -4450, 1200 | W | RG | RG-Q04 (rezerwa, bez aparatu) / — | Wallbox 2 — rezerwa: peszel Ø50 + pilot + Cat.6 w peszlu Ø25, puszka |
+| `W9` | G | 7500, -4780, 1200 | W | RG | RG-Q04 (rezerwa, bez aparatu) / — | Wallbox 2 — rezerwa: peszel Ø50 + pilot + Cat.6 w peszlu Ø25, puszka |
 
 ## 2. Instalacje sanitarne WOD-KAN (1 przyborów)
 | ID | Przybór | DN [mm] | ZW / CW / Cyrk. | h [mm] | Pion | Źródło |

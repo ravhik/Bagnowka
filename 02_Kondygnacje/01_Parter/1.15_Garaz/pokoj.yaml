@@ -2,7 +2,7 @@ pomieszczenie: '1.15'
 nazwa: Garaż dwustanowiskowy
 kondygnacja: Parter
 powierzchnia_m2: 49.02  # PB
-status: G1 — funkcja i wnętrze do uzgodnienia
+status: G2 — funkcja i wnętrze do uzgodnienia
 posadzka:
   kod: P4
   mat: gres_tech
@@ -43,13 +43,13 @@ meble:
   W10-INV:
   - '1.15'
   - falownik
-  - 3720
-  - -6645
-  - 528
+  - 135
+  - -2048
   - 244
-  - 1750
-  - N
-  - Falownik hybrydowy Fronius Symo GEN24 12/15 Plus (h +1150…+1750, strefa wentylacji 20 cm)
+  - 528
+  - 1744
+  - E
+  - Falownik hybrydowy Fronius Symo GEN24 12/15 Plus (nad BESS, h +1860…+1744, do oceny WE i dostawcy)
   - I
   - EL-FALOWNIK
   BESS:
@@ -101,17 +101,17 @@ meble:
   - I
   - na wymiar
 
-  W9-REZ: ['1.15', rezerwa_ev, 7440, -4530, 60, 160, 1280, W, 'Zaślepione wyprowadzenie W9, bez aparatu i ładowarki', I, rev2 W9 / G1]
-  AUTO-A: ['1.15', auto_suv, 820, -5147, 2040, 4397, 1674, N, 'Volkswagen Touran I GP z relingami, przód do bramy', I, VW GP]
-  AUTO-B: ['1.15', auto_kombi, 3780, -5315, 1960, 4365, 1455, N, 'Kia Rio III sedan 2013, przód do bramy', I, Kia UB]
-  WARSZTAT: ['1.15', stol_gar, 6985, -1585, 620, 1400, 900, W, 'Dębowy blat 40, szuflady 440 i wolna wnęka na kosiarkę, nad blatem perforacja i półka z lampą wtyczkową GN34', I, na wymiar]
-  KOSIARKA: ['1.15', kosiarka, 7045, -1090, 490, 850, 580, W, 'Kosiarka akumulatorowa, złożony uchwyt, pod blatem na platformie 508 × 860', I, referencyjna]
-  ROWER-1: ['1.15', rower, 6735, -2230, 870, 600, 1830, W, 'Rower 1 na tylnym kole, oddzielna blokowana podstawa jezdna', I, referencyjny]
-  ROWER-2: ['1.15', rower, 6735, -2870, 870, 600, 1830, W, 'Rower 2 na tylnym kole, oddzielna blokowana podstawa jezdna', I, referencyjny]
-  ROWER-3: ['1.15', rower, 6735, -3510, 870, 600, 1830, W, 'Rower 3 na tylnym kole, oddzielna blokowana podstawa jezdna', I, referencyjny]
-  ROWER-4: ['1.15', rower, 6735, -4150, 870, 600, 1830, W, 'Rower 4 na tylnym kole, oddzielna blokowana podstawa jezdna', I, referencyjny]
+  W9-REZ: ['1.15', rezerwa_ev, 7440, -4860, 60, 160, 1280, W, 'Zaślepione wyprowadzenie W9, bez aparatu i ładowarki', I, rev2 W9 / G2]
+  AUTO-A: ['1.15', auto_suv, 790, -5147, 2040, 4397, 1674, N, 'Volkswagen Touran I GP z relingami, przód do bramy', I, VW GP]
+  AUTO-B: ['1.15', auto_kombi, 3740, -5175, 1960, 4365, 1455, N, 'Kia Rio III sedan 2013, przód do bramy', I, Kia UB]
+  WARSZTAT: ['1.15', stol_gar, 3630, -6645, 1000, 490, 900, N, 'Blat dębowy, imadło, szuflady i tablica narzędziowa. Dwie półki 1000 × 240, GN34 nad blatem.', I, na wymiar]
+  KOSIARKA: ['1.15', kosiarka, 6490, -705, 850, 490, 520, W, 'Luzem na kołach przy DG1, pałąk złożony', I, referencyjna]
+  ROWER-1: ['1.15', rower, 6390, -2335, 1100, 1440, 970, SE, 'Rower 1 na dwóch kołach z własną podpórką, obrys rzutu ukośnego, przód SE', I, referencyjny]
+  ROWER-2: ['1.15', rower, 6390, -3105, 1100, 1440, 970, SE, 'Rower 2 na dwóch kołach z własną podpórką, obrys rzutu ukośnego, przód SE', I, referencyjny]
+  ROWER-3: ['1.15', rower, 6390, -3875, 1100, 1440, 970, SE, 'Rower 3 na dwóch kołach z własną podpórką, obrys rzutu ukośnego, przód SE', I, referencyjny]
+  ROWER-4: ['1.15', rower, 6390, -4645, 1100, 1440, 970, SE, 'Rower 4 na dwóch kołach z własną podpórką, obrys rzutu ukośnego, przód SE', I, referencyjny]
 
-garaz_g1:
+garaz_g2:
   auta: # Obrys w meble obejmuje lusterka. Ich rozpiętość i lakiery są założeniami.
     AUTO-A:
       szer_nadwozia: 1794
@@ -124,6 +124,13 @@ garaz_g1:
       kolor: '204D6D'
       zrodlo: https://worldwide.kia.com/en/brand/our-brand/heritage/vehicles/all-new-pride
       osie: https://www.autocentrum.pl/dane-techniczne/kia/rio/iii/sedan/
-  ev_mm: [2000, 4550, 1750]  # założenie testowe na jedno auto z lusterkami
-  trasa_roweru: [6245, -510, 5300]  # oś pasa X, oś transferu Y, wyjazd X
-  materialy: 'P4, cokół 120, tynk złamana biel, lamperia szarozielona do +1150, grafit RAL 7016 i dąb. Założenie G1.'
+  ev_mm: [2000, 4500, 1750]  # założenie testowe na jedno auto z lusterkami
+  rower: # założenie, mm. X i Y koła tylnego względem lewego górnego narożnika rzutu
+    tyl: [230, -295]
+    kierunek: [0.6, -0.8]
+    osie: 1064
+    promien: 350
+    kierownica: 640
+  przod_ev: -750
+  polki: [1859, 2159]
+  materialy: 'P4, cokół 120, tynk złamana biel, lamperia szarozielona do +1150, grafit RAL 7016 i dąb. Założenie G2.'

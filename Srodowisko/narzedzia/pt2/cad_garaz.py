@@ -1,4 +1,4 @@
-"""G1 • Rzut i trzy rozwinięcia. CADCraft MCP, ISO A1 poziomo, layout 1:1, fit=false."""
+"""G2 • Rzut i trzy rozwinięcia. CADCraft MCP, ISO A1 poziomo, layout 1:1, fit=false."""
 from types import SimpleNamespace
 import json
 import sys
@@ -6,7 +6,7 @@ import sys
 import yaml
 from shapely.geometry import box, Point, Polygon
 
-from garaz_g1 import TMP, ROOT, DATA, G, BIKES, rect, check
+from garaz_g2 import TMP, ROOT, DATA, G, BIKES, rect, check, axle, bicycle
 
 sys.path.insert(0,str(ROOT/'Srodowisko/narzedzia'))
 from bagnowka.cad import Rys
@@ -19,10 +19,10 @@ EV,err2=check(M,P,True)
 if err or err2:
     raise ValueError(err+err2)
 pr=yaml.safe_load((ROOT/'Srodowisko/dane/projekt.yaml').read_text('utf8'))
-pr['projekt'].update(rewizja='G1',data='2026-12-20')
+pr['projekt'].update(rewizja='G2',data='2026-12-20')
 r=Rys('A1','F-1.15','Garaż  /  Dwa stanowiska i warsztat',
       'Funkcja, przejścia i wyposażenie   •   wymiary w mm od lic wykończonych   •   PW K, PB, PT02 i rev2',
-      'Wnętrza   /   garaż','1:25',SimpleNamespace(pr=pr),'G1 — do uzgodnienia, nie do realizacji')
+      'Wnętrza   /   garaż','1:25',SimpleNamespace(pr=pr),'G2 — do uzgodnienia, nie do realizacji')
 mint=(208,231,223)
 steel=(218,227,233)
 wood=(239,220,192)
@@ -96,39 +96,38 @@ def plan():
             r.m.add_arc((cx-b,y+d-1530),1050,224,270,dxfattribs={'layer':'A-OTWIERANIE'})
             line(cx-b,y+d-1530,cx-b-750,y+d-2265,'W-FRONTY')
         elif k in BIKES:
-            fill(g,mint)
-            line(x+90,cy,x+w-65,cy)
-            line(x+85,y+10,x+85,y+d-10)
-            r.wielokat(box(x+155,cy-188,x+w-15,cy+188),'W-ZABUDOWA')
-            txt(cx,cy+48,'R0'+k[-1],2.5)
+            fill(bicycle(row),mint)
+            u,v=axle(row)
+            line(u-58,v,u+58,v)
+            line(u,v-58,u,v+58)
+            line(u-210,v+280,u+848,v-1131)
+            txt(u+173,v-198,'R0'+k[-1],2.2)
         elif k in ('W8-EV','W9-REZ'):
             fill(g,wood,'E-SILA')
         elif k=='KOSIARKA':
-            r.wielokat(g,'W-FRONTY')
-            txt(cx-134,cy,'Kosiarka',2.2,90)
+            fill(g,wood)
+            txt(cx,cy,'Kosiarka',2.2)
         else:
             fill(g,wood if k in ['WARSZTAT','O11-POL'] else grey,'W-ZABUDOWA')
             if k in ('RG-E','RG-A'):
+                fill(box(cx-50,y+d+20,cx-22,y+d+42),ink)
                 for j in [0,1]:
                     fill(box(x+j*w/2+20,y+d,x+(j+1)*w/2-20,y+d+20),steel)
             t={'W10-INV':'PV','O11-POL':'O11','WARSZTAT':'Blat','ZG2-M':'ZG2'}.get(k,k)
-            txt(cx-160 if k=='WARSZTAT' else cx,cy-445 if k=='WARSZTAT' else cy,t,2.1,90 if d>w else 0)
-    for x,y in [(3310,-3990),(6590,-1280),(3270,-5780)]:
+            txt(cx,cy,t,2.1,90 if d>w else 0)
+    for x,y in [(3310,-3990),(4140,-5715),(6060,-3410)]:
         fill(Point(x,y).buffer(300),mint,'K-STREFA')
         fill(Point(x,y).buffer(97),ink)
-    lane,cross,exit_x=G['trasa_roweru']
-    r.lam([(6735,-3850),(lane,-3850),(lane,-2780)],'K-STREFA',lineweight=45).rgb=ink
-    r.lam([(lane,-2490),(lane,cross),(exit_x,cross),(exit_x,60)],'K-STREFA',lineweight=45).rgb=ink
-    r.lam([(exit_x-90,-80),(exit_x,60),(exit_x+90,-80)],W,lineweight=50).rgb=ink
-    txt(lane+231,-2160,'Wyjazd rowerów',2.2,90)
+    r.lam([(6590,-1960),(6060,-1210),(6060,-560),(5670,110)],'K-STREFA',lineweight=40).rgb=ink
+    r.lam([(5660,-35),(5670,110),(5800,42)],W,lineweight=50).rgb=ink
     txt(2990,-373,'DG1   /   brama segmentowa 5500 × 2300',2.6)
     txt(7240,-5460,'Do domu',2.1)
     txt(1480,-6450,'1.14',2.3)
-    txt(382,-3630,'O2',2.2)
+    txt(382,-3490,'O2',2.2)
     for k in ['Gr1a','Gr1b','Gr2a','Gr2b','Gr3']:
         point(k,'O-OPRAWA',0,133)
-    for k in ['W8','W9','W11','GN33','GN34','W12']:
-        point(k,'E-GNIAZDO' if k.startswith('GN') else 'E-SILA',-241 if k in ['W9','GN34'] else 215,0)
+    for k in ['W8','W9','W10','W11','GN33','GN34','W12']:
+        point(k,'E-GNIAZDO' if k.startswith('GN') else 'E-SILA',-241 if k=='W9' else (0 if k=='GN34' else 245),137 if k=='GN34' else 0)
     for k in ['PIR05','DET01','KT13','BR01','BR02']:
         point(k,'T-SSWIN',-225 if k=='PIR05' else 50,148)
     point('TS17','T-AUTOMATYKA',-204,83)
@@ -141,9 +140,9 @@ def plan():
     dim([135,770,1690,4680,5600,6220,7605],-7230,-7000)
     dim([-6660,-4080,-2060,-135],-353,-120,True)
     dim([-6660,-135],-620,-120,True)
-    dim([-6060,-5000,-4173,-1585,-135],8930,7860,True)
-    dim([rect(M['RG-E']).bounds[3]+20,a[1],a[3],-135],1260,990,True)
-    dim([rect(M['O11-POL']).bounds[3],b[1],b[3],-135],4180,3900,True)
+    dim([-6060,-5000,-4173,-3500,-2730,-1960,-1190,-705,-135],8930,7860,True)
+    dim([rect(M['RG-E']).bounds[3]+42,a[1],a[3],-135],1260,990,True)
+    dim([rect(M['WARSZTAT']).bounds[3],b[1],b[3],-135],3890,3790,True)
 
 def wall(index,origin,name):
     x0=origin
@@ -158,35 +157,27 @@ def wall(index,origin,name):
     b(0,0,length,120,steel)
     r.rzedne(x0-450,[(0,'±0,00'),(1150,'+1,15'),(2800,'+2,80')],25)
     if index==0:
-        b(50,860,1400,40,wood)
-        b(65,0,45,860)
-        b(980,40,440,815)
-        for z in [245,420,605,747]:
-            line(origin+980,z,origin+1420,z)
-        b(70,1170,1350,665,steel)
-        b(50,1859,1400,32,wood)
-        txt(origin+721,1515,'Narzędzia i półka z lampą',2.4)
-        b(107,52,850,496)
-        for xc in [257,800]:
-            fill(Point(origin+xc,153).buffer(89),steel)
-        txt(origin+530,287,'Kosiarka',2.4)
-        b(1100,1055,182,91)
-        txt(origin+1180,1004,'GN34',1.8)
-        chain=[50,1450]
+        b(80,90,490,293)
+        for xc in [145,502]:
+            fill(Point(origin+xc,85).buffer(85),steel)
+        txt(origin+353,605,'Kosiarka',2.3)
+        chain=[80,570]
         for k in BIKES:
-            cx=-rect(M[k]).centroid.y-135
+            cx=-axle(M[k])[1]-135
             chain.append(cx)
-            b(cx-188,28,376,43)
-            b(cx-24,67,48,1762,steel)
-            b(cx-300,1300,600,34)
-            b(cx-66,610,132,161)
-            txt(origin+cx,993,'R0'+k[-1],1.9)
-        b(4235,1120,160,160)
-        txt(origin+4315,1420,'W9',2.4)
+            for u in [cx,cx+851]:
+                r.m.add_ellipse((origin+u,350),major_axis=(0,350),ratio=.8,dxfattribs={'layer':W})
+            r.lam([(origin+cx,350),(origin+cx+331,295),(origin+cx+717,738),
+                   (origin+cx+252,728),(origin+cx,350)],W)
+            line(origin+cx+220,880,origin+cx+331,295)
+            line(origin+cx+851,350,origin+cx+680,885)
+            txt(origin+cx+310,1050,'R0'+k[-1],2.1)
+        b(4565,1120,160,160)
+        txt(origin+4645,1420,'W9',2.4)
         b(4865,0,920,2080)
         txt(origin+5325,1100,'1.01',2.5)
-        dim([origin+i for i in chain+[4315,4865,5785]],-235,0)
-        dim([0,900,1830,2800],origin+length+310,origin+length,True)
+        dim([origin+i for i in chain+[4645,4865,5785]],-235,0)
+        dim([0,885,1200,2080,2800],origin+length+310,origin+length,True)
     if index==1:
         b(2580,1500,2020,800,steel)
         line(origin+3590,1500,origin+3590,2300)
@@ -195,20 +186,22 @@ def wall(index,origin,name):
         for radius in (182,200):
             r.m.add_circle((origin+2200,823),radius,dxfattribs={'layer':W})
         txt(origin+1085,1035,'ZG2')
+        b(4612,1150,528,594,steel)
+        txt(origin+4876,1450,'PV / W10',2.15)
         b(5440,0,585,1411)
         for z in range(200,1401,200):
             line(origin+5440,z,origin+6025,z)
         txt(origin+5732,685,'BESS',2.5)
         chain=[0]
-        for k in ['W8','GN33','W12']:
+        for k in ['W8','W12','GN33']:
             x=P[k][3]+6660
             chain.append(x)
             b(x-73,P[k][4],146,251 if k=='W8' else 82)
             txt(origin+x,523,k,2.2)
-        dim([origin+i for i in chain+[5440,6025,6525]],-235,0)
+        dim([origin+i for i in chain+[4612,5140,5440,6025,6525]],-235,0)
         dim([0,1200,1500,2300,2800],origin+length+310,origin+length,True)
     if index==2:
-        for k,z,t in [('RG-E',350,'RG-E'),('RG-A',500,'RG-A'),('W10-INV',1150,'PV')]:
+        for k,z,t in [('RG-E',350,'RG-E'),('RG-A',500,'RG-A')]:
             _,_,x,y,w,d,h=M[k][:7]
             b(7605-x-w,z,w,h-z,steel)
             txt(origin+7605-x-w/2,(h+z)/2,t,2.3)
@@ -216,14 +209,28 @@ def wall(index,origin,name):
                 mid=origin+7605-x-w/2
                 line(mid,z+35,mid,h-35)
                 b(mid-origin-55,z+180,22,125,grey)
+        b(2975,860,1000,40,wood)
+        b(2980,0,35,860,steel)
+        b(3585,0,35,860,steel)
+        b(2980,60,604,30,wood)
+        b(2980,445,604,30,wood)
+        b(3620,40,320,815,steel)
+        for z in [245,420,605,747]:
+            line(origin+3620,z,origin+3940,z)
+        b(2990,1170,970,665,steel)
+        for z in G['polki']:
+            b(2975,z,1000,32,wood)
+        txt(origin+3475,1500,'Narzędzia',2.3)
+        b(3174,1054,192,92)
+        txt(origin+3480,1100,'GN34',1.8)
         b(2005,910,920,1100)
         b(2090,990,750,935,steel)
         b(2005,864,920,36,wood)
         txt(origin+2465,1440,'O11',2.6)
         b(5915,0,920,2080)
         txt(origin+6375,1130,'1.14',2.6)
-        dim([origin+i for i in [0,2005,2925,3357,3885,4025,4775,4825,5825,5915,6835,7470]],-244,0)
-        dim([0,900,2010,2800],origin+length+304,origin+length,True)
+        dim([origin+i for i in [0,2005,2975,3975,4775,4825,5825,5915,6835,7470]],-244,0)
+        dim([0,900,1859,2159,2800],origin+length+304,origin+length,True)
 
 def report():
     title(30,166,'05   /   Kontrola przejść',184)
@@ -231,22 +238,24 @@ def report():
         ('srodek','Pomiędzy lusterkami'),('wschod','Od prawego lusterka do rowerów'),
         ('regaly','Do frontu RG-E'),('zakupy','Do półki pod O11'),
         ('brama','Mniejszy luz w otworze DG1'),('bess','Od obrysu A do BESS'),
-        ('wozek','Luz boczny platformy rowerowej')]]
+        ('blat','Od tyłu auta do blatu')]]
     r.tabela(30,155,[('Odległość w mm',100),('Dzisiaj',40),('Dwa EV',44)],rows,2.45,2.25)
-    r.pakapit('EV referencyjny ma 4550 × 2000 mm z lusterkami. Przód obu aut na Y = −870. Osie X = 1840 i 4760. Sprawdzić drzwi i porty wybranych modeli.',30,87,182,2.55,inter=1.65)
-    r.pakapit('Zakładana osoba Ø600. Drzwi kierowców otwierane pojedynczo na 750. Przed zakupem stojaków wykonać próbę ruchu z własnymi rowerami. Wymiar 870 obejmuje siodełko i kierownicę.',30,56,182,2.55,inter=1.65)
+    r.pakapit('EV referencyjny ma 4500 × 2000 mm z lusterkami. Przód obu aut na Y = −750. Osie X = 1810 i 4720. Sprawdzić drzwi i porty wybranych modeli.',30,87,182,2.55,inter=1.65)
+    r.pakapit('Zakładana osoba Ø600. Drzwi kierowców otwierane pojedynczo na 750. Rowery na obu kołach. Przy mijaniu kierownic luz ok. 12 mm. Przed akceptacją wykonać próbę 1 do 1 z własnymi rowerami.',30,56,182,2.55,inter=1.65)
     title(227,166,'06   /   Obsługa i etapy',189)
-    for y,t in [(152,'R01–R04   /   Oddzielne blokowane podstawy. Wysunąć zestaw w pas po prawej stronie Kii, przesunąć ku bramie, następnie przed maską w lewo. Sprowadzić rower na oba koła na podjeździe.'),
-                (121,'Warsztat   /   Blat 1400 × 620, h 900. Pod nim kosiarka ze złożonym pałąkiem na rolkach. Wysunąć na zachód, obrócić o 90° przed stołem. GN34 nad szufladami.'),
+    for y,t in [(152,'R01–R04   /   Podpórki własne. Osie tylnych kół X = 6620 co 770 wzdłuż ściany. Wycofać ukośnie, przestawić w bok i wyprowadzić tyłem. Kosiarka luzem przy DG1, pałąk złożony.'),
+                (121,'Warsztat   /   Wnęka przy O11. Blat 1000 × 490, h 900. Dwie półki nad tablicą i GN34 przy blacie. Odstęp od RG-A i od O11 po 50. Szafy natynkowe pozostają w garażu.'),
                 (91,'W8   /   Zachód, jedno urządzenie 11 kW z DLB. W9 na wschodzie to wyłącznie puszka, rura Ø50 z pilotem i Cat.6 w Ø25. Dobór osprzętu i trasy wymagają uzgodnienia WE.'),
-                (60,'BESS   /   Propozycja na ścianie zachodniej. Ochrona od uderzeń, mocowanie, odstępy i przewody do falownika do sprawdzenia wg DTR. Do pełnego serwisu zwolnić stanowisko A.'),
+                (60,'BESS i PV   /   Propozycja na ścianie zachodniej. Ochrona od uderzeń, mocowanie, odstępy i przewody do falownika do sprawdzenia wg DTR. Do pełnego serwisu zwolnić stanowisko A.'),
                 (31,'Nakładka punktów wg modelu PT02. Wymiary wyposażenia referencyjne. Dokument do akceptacji układu.')]:
         r.pakapit(t,227,y,186,2.48,inter=1.7)
     r.pakapit('P4   /   Gres techniczny R11 600 × 600, fuga 3. Cokół 120. Lamperia szarozielona do +1150. Tynk powyżej, grafit i dąb przy stole. Bez sufitu podwieszanego.',440,57,191,2.6,inter=1.8)
-    r.pakapit('W8 i W9 mają wysokość wyprowadzenia +1200. Lokalizacje warsztatu i przesunięcia GN33, GN34, W12 oraz W9 czekają na zatwierdzenie.',440,32,191,2.5,inter=1.7)
+    r.pakapit('W8 i W9 mają wysokość wyprowadzenia +1200. Lokalizacje warsztatu i przesunięcia GN33, GN34, W12 oraz W9 i W10 czekają na zatwierdzenie.',440,32,191,2.5,inter=1.7)
 
+building=yaml.safe_load((ROOT/'01_Baza_Domu/budynek.yaml').read_text('utf8'))
+assert building['otwory']['DG1']['rect']==[480,-120,5980,120]
 plan()
-for i,t in enumerate(['02   /   Wschód   •   warsztat i cztery rowery','03   /   Zachód   •   zlew i ładowanie','04   /   Południe   •   podawanie zakupów i rozdzielnice']):
+for i,t in enumerate(['02   /   Wschód   •   kosiarka i cztery rowery','03   /   Zachód   •   zlew i ładowanie','04   /   Południe   •   warsztat, O11 i rozdzielnice']):
     wall(i,14000+i*12000,t)
 report()
 path=TMP/(r.nr+'.dxf')

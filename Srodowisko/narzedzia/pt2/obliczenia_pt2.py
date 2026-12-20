@@ -291,7 +291,7 @@ def calc_ergonomics():
     # 1.04 Gabinet:
     # Biurko O01: y=-4620..-3820 (d=800); Fotel O02: y=-5340; Sofa O03 rozłożona (2000×1950): y=-7350..-5400 -> przejście między fotelem/biurkiem a rozłożoną sofą = 780 mm!
     from pralnia_funkcja import scenariusze_pralni
-    from garaz_g1 import scenarios
+    from garaz_g2 import scenarios
     scenariusze = [
         ['SC-01', '1.01', 'Wejście z zakupami przez Dz1 do 1.10/1.11',           1420, 900,  'OK', 'Swobodny pas 1,42 m między ścianą zach. a konsolą E01'],
         ['SC-02', '1.12', 'Powrót dzieci ze szkoły — śluza i szafy E10–E12',   1760, 1200, 'OK', 'Otwarte pole 176×116 cm w układzie U, drzwi na magnes'],

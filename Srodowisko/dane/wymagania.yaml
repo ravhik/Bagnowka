@@ -103,10 +103,13 @@ poddasze_pd11:
   rozdzial_EPS_mm: 35
   dojscia: "Kontrolować obie nitki od rozdzielacza i odcinki czynne. Omijać Poz-0.1 od wschodu. Bez przejścia przez SP01 lub SP06."
 
-garaz_g1:
-  zrodlo: "1.15 G1. Droga wg układy funkcjonalne, osoba wg scenariuszy domu. Pozostałe wartości są założeniami do próby na miejscu. Punkty 1.15 w mm wg rev2/Punkty.csv."
+garaz_g2:
+  zrodlo: "1.15 G2. Droga wg układy funkcjonalne, osoba wg scenariuszy domu. Pozostałe wartości są założeniami do próby na miejscu. Punkty 1.15 w mm wg rev2/Punkty.csv."
   droga: 900
   osoba: 600
   wjazd: 200
   drzwi: 750
-  luz_wozka: 50
+  min_luz_modelu: 10  # tylko geometria, poniżej 50 mm konieczna próba z użytkownikiem
+  pas_rowery: 600
+  obsluga_rg: 900
+  luz_bess_pv: 300  # założenie do potwierdzenia po wyborze urządzeń

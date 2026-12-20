@@ -1,29 +1,23 @@
-# 1.15 — Garaż dwustanowiskowy • G1 • 20.12.2026
+# Garaż dwustanowiskowy 1.15 • G2 • 20.12.2026
 
-**Do uzgodnienia z inwestorem.** Wariant G1 zastępuje szkic PT02 w tym pokoju. Pliki PT02-A02 i 15_Garaz_115 pozostają zapisem poprzedniego wariantu.
+**Wariant do uzgodnienia.** G2 zastępuje G1. Album i rzuty G1 oraz starsze materiały PT02 pozostają wyłącznie zapisem wcześniejszych propozycji.
 
-| Bramka | Stan | Materiały |
+| Bramka | Stan | Pliki |
 |---|---|---|
-| 1. Funkcja | Propozycja G1, oczekuje na decyzję | [Rzut, trzy rozwinięcia i tabela, A1 w skali 1:25](01_funkcja/F-1.15_G1.pdf) • [DWG](01_funkcja/F-1.15_G1.dwg) |
-| 2. Wnętrze | Wariant G1 do oceny razem z układem | [Album z tabelą dla EV](02_wnetrze/Garaz_G1.pdf) • [Scena Blender](02_wnetrze/Garaz_G1.blend) • PNG 15a–15g |
-| 3. Instalacje | Koordynacja, przed zamrożeniem układu | [Wyciąg PT02](03_instalacje/wyciag_instalacji.md) • [Rejestr zmian i warunki](Rejestr_G1.md) |
+| 1. Funkcja | Korekta po uwagach inwestora | [Rzut i trzy rozwinięcia 1:25 na A1](01_funkcja/F-1.15_G2.pdf) · [DWG](01_funkcja/F-1.15_G2.dwg) |
+| 2. Wnętrze | Osiem ujęć, porównanie aut i analiza 1.14 | [Album G2](02_wnetrze/G2/Garaz_G2.pdf) · [Blender](02_wnetrze/G2/Garaz_G2.blend) |
+| 3. Instalacje | Koordynacja przed zamrożeniem układu | [Wyciąg PT02](03_instalacje/wyciag_instalacji.md) · [Rejestr G2](Rejestr_G2.md) |
 
-## Proponowany układ
+## Zmiany po uwagach inwestora
 
-Auta stoją przodem do bramy. Patrząc od podjazdu, po lewej jest Kia Rio, a po prawej VW Touran. Cztery rowery zajmują wschodnią ścianę pomiędzy warsztatem a rezerwą W9. Każdy stoi pionowo na tylnym kole, na osobnej ruchomej podstawie z blokadą. Kosiarka ze złożonym pałąkiem mieści się na rolkach pod stołem. Stół, szuflady i tablica narzędziowa zastępują regał na wschodzie. Wariant nie zawiera osobnego miejsca na komplet opon.
+Cztery rowery stoją ukośnie na dwóch kołach i własnych podpórkach przy ścianie wschodniej. Kosiarka stoi luzem przy bramie, obok pierwszego roweru. Warsztat i półki zajmują wnękę przy spiżarni i pomieszczeniu technicznym, między oknem podawczym a RG-A. Półka pod O11 pozostaje wolna na zakupy.
 
-Zachowano zlew ZG2, okno podawcze O11 z półką, obie rozdzielnice natynkowe i falownik. W8 jest jedynym wallboxem. W9 na przeciwległej ścianie pozostaje zaślepione.
+Rekomenduję pozostawienie obu rozdzielnic natynkowych przy drzwiach do 1.14. Obok siebie zajmują 1800 mm z przerwą. Największy wolny odcinek w maszynowni ma 640 mm. Falownik proponuję przenieść na zachód obok magazynu energii. W8 to jedyna ładowarka, W9 pozostaje zaślepione.
 
-## Decyzje przed zatwierdzeniem
+## Warunki przyjęcia wariantu
 
-1. **Parkowanie.** Zalecam próbę na wyznaczonych osiach X = 1840 i 4760 mm z oboma autami. Sprawdzić generację Tourana, lusterka, wysiadanie z dziećmi i otwieranie bagażników. Warto zaznaczyć pozycje kół po próbie. Wymiary nadwozi i źródła są w [rejestrze](Rejestr_G1.md).
-2. **Rowery.** Rekomenduję zmierzyć największy rower z uchwytem i wypróbować jedną stabilną podstawę przed zamówieniem kompletu. Cały zestaw ma zmieścić się w 870 × 600 × 1830 mm. Przy szerokich kierownicach, wysokiej kierownicy lub siodle wymagany jest ponowny test. Wariant zakłada sprowadzanie na oba koła na podjeździe.
-3. **Warsztat.** Zalecam blat 1400 × 620 mm na wysokości 900 mm. Sprawdzić wymiary konkretnej kosiarki po złożeniu razem z koszem oraz możliwość wysunięcia jej przez front wnęki.
-4. **Technika.** Położenie magazynu energii przy wjeździe jest warunkowe. Przed akceptacją potrzebna ocena projektanta WE i dostawcy systemu. Potwierdzić ochronę przed uderzeniem, warunki termiczne, mocowanie, odległości, dojście i trasę do falownika. Bez tego nie zamawiać montażu według G1.
-5. **Wygląd.** Propozycja obejmuje P4, cokół 120 mm, zmywalną szarozieloną lamperię do +1150, jasny tynk, grafit i naturalny dąb. Warto porównać próbki na miejscu przy świetle 4000 K.
+1. **Rowery i auta.** Sprawdzić na miejscu manewr z największą kierownicą przy obu zaparkowanych samochodach. Model dopuszcza boczne przestawienie roweru i daje tylko ok. 12 mm luzu przy mijaniu drugiej kierownicy. Nie potwierdzono swobodnego prowadzenia z rękami na obu chwytach. Do próby również kosiarka z koszem i złożonym pałąkiem, drzwi pasażerów i klapy.
+2. **Warsztat.** Proponuję mały blat 1000 × 490 mm na wysokości 900 mm. Przy pracy na całej szerokości lub otwartych szufladach dojście za Kią będzie ograniczone. Zachować wolną strefę przed szafami.
+3. **WE i PV.** Przed zgodą na W10 i BESS ocenić ochronę od uderzenia, dostęp, temperaturę, odległości od okna, prowadnic i urządzeń oraz przebiegi kabli. Zweryfikować otwieranie szaf i mocowania przy przegrodzie REI 60 bez kucia. Decyzja Q-K3 pozostaje otwarta.
 
-## Granice opracowania
-
-G1 jest modelem pomieszczenia do ustalenia funkcji i wyglądu. Geometria nadwozi, osprzętu i wyposażenia jest autorska i poglądowa. W widokach 15b–15e ukryto samochody, w 15f dach i bramę. Stan otwarty i zamknięty bramy to osobne kolekcje w Blenderze. Szafy techniczne pokazano z zewnątrz. Nie wykonano ich wewnętrznych schematów ani doboru aparatów.
-
-Decyzja o przyjęciu G1 należy do inwestora. Nie wydano nowych arkuszy wykonawczych IE/IS, zbiorczego IFC ani aktualizacji technicznych tomów domu. Model G1 i jego generator dotyczą tego pomieszczenia. Ogólny renderer PT02 pozostaje poglądowy.
+Bez zmian w wyposażeniu 1.14. Nie wydano nowych arkuszy IE/IS, schematów wewnętrznych szaf, zbiorczego IFC ani technicznych tomów domu.

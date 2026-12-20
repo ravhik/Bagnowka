@@ -1,5 +1,5 @@
-"""G1. Blender 5.2 -b --factory-startup -P render_garaz.py -- [szerokość próbki kadry...].
-Wcześniej scal_dom.py --model oraz garaz_g1.py. Wszystkie odległości w mm.
+"""G2. Blender 5.2 -b --factory-startup -P render_garaz.py -- [szerokość próbki kadry...].
+Wcześniej scal_dom.py --model oraz garaz_g2.py. Wszystkie odległości w mm.
 """
 from pathlib import Path
 from math import sin, cos, pi, atan2, radians, hypot, sqrt
@@ -10,8 +10,9 @@ import bmesh
 from mathutils import Vector, Matrix
 
 ROOT = Path(__file__).resolve().parents[3]
-TMP = ROOT / 'Srodowisko/_build/G1'
-OUT = ROOT / '02_Kondygnacje/01_Parter/1.15_Garaz/02_wnetrze'
+TMP = ROOT / 'Srodowisko/_build/G2'
+OUT = ROOT / '02_Kondygnacje/01_Parter/1.15_Garaz/02_wnetrze/G2'
+OUT.mkdir(exist_ok=True)
 LIB = ROOT / 'Srodowisko/biblioteka/zewnetrzne/polyhaven'
 D = json.loads((ROOT/'Srodowisko/_build/parter/Model_PT02.json').read_text('utf8'))
 M, P = D['meble'], D['punkty']
@@ -28,7 +29,7 @@ for dev in cp.devices:
     dev.use = dev.type == 'CUDA'
 sc.cycles.device = 'GPU'
 sc.cycles.samples = samples
-sc.cycles.time_limit = 78 if width>=1920 else 0
+sc.cycles.time_limit = 60 if width>=1920 else 18
 sc.cycles.adaptive_threshold = .035
 sc.cycles.adaptive_min_samples = 6
 sc.cycles.sample_clamp_indirect = 5
@@ -442,25 +443,23 @@ def bike(i,color):
     key=f'ROWER-{i}'
     group(key)
     x,y,w,d,h=M[key][2:7]
-    cy=y+d/2
-    # Lokalny układ roweru po obrocie do pionu. Z = wzdłuż ramy.
-    X=x+w-365
+    spec=G['rower']
+    dx,dy=spec['kierunek']
+    origin=(x+spec['tyl'][0],y+d+spec['tyl'][1],spec['promien'])
     def p(u,v,t=0):
-        return X-v*min(1,(w-365-32)/523) if v>0 else X-v,cy+t,412+u
-    box((X,cy,57),(702,376,25),'line',9)
-    for s in (-1,1):
-        for t in (-1,1):
-            disc((X+s*285,cy+t*150,23),23,28,'tyre',1)
-        pipe([p(-330,-145,48*s),p(-215,-308,48*s),p(1080,-327,48*s),p(1170,-280,48*s)],14,'line')
-        box(p(1080,-310,s*58),(134,165,20),'black',10)
-    for u in [0,1064]:
+        return u,t,v
+    # Podpórka dwunożna przy suporcie, oba koła na posadzce.
+    for sign in (-1,1):
+        rod(p(386,-66),p(274,-343,sign*112),10,'line')
+        box(p(274,-344,sign*112),(42,31,12),'tyre',5)
+    for u in [0,spec["osie"]]:
         ring(p(u,0),329,21,'tyre',1,72)
         ring(p(u,0),309,9,'silver',1,72)
         ring(p(u,0),320,3,'grey',1,72)
         disc(p(u,0),26,116,'black',1)
         for j in range(32):
             a=j*TAU/32
-            rod((X-23*sin(a+.5),cy+(-1)**j*36,412+u+23*cos(a+.5)),(X-307*sin(a),cy,412+u+307*cos(a)),1.4)
+            rod(p(u+23*cos(a+.5),23*sin(a+.5),(-1)**j*36),p(u+307*cos(a),307*sin(a)),1.4)
         ring(p(u,0,62),73,8,'steel',1)
         box(p(u+200,208),(38,54,10),'amber',4)
     for s in (-1,1):
@@ -473,8 +472,8 @@ def bike(i,color):
                   ((310,363),(851,501),18),((909,363),(849,522),28)]:
         rod(p(*a),p(*b),r,color)
     rod(p(310,381),p(264,529),15,'steel')
-    oval(p(263,523),(62,142,146),'black')
-    oval(p(334,517),(163,48,70),'black')
+    oval(p(263,523),(146,142,62),'black')
+    oval(p(334,517),(163,48,47),'black')
     pipe([p(848,499),p(841,535),p(918,536)],16,'line')
     pipe([p(910,536,-290),p(937,502,-120),p(918,536,0),p(937,502,120),p(910,536,290)],12,'line')
     for s in [-1,1]:
@@ -482,16 +481,25 @@ def bike(i,color):
         rod(p(932,502,166*s),p(999,522,258*s),7,'steel')
         pipe([p(933,502,166*s),p(1045,486,106*s),p(1045,380,48*s),p(930,219,s*68)],3,'tyre')
         rod(p(414,-55,74*s),p(414+157*s,-55,74*s),15,'line')
-        box(p(414+157*s,-55,116*s),(74,90,25),'black',6)
+        box(p(414+157*s,-55,105*s),(74,77,25),'black',6)
     for u,z,r in [(414,-55,88),(0,0,48)]:
         ring(p(u,z,71),r,8,'line',1)
     for s in (-1,1):
         rod(p(0,48*s,71),p(414,-55+88*s,71),5,'steel')
-    label((x+120,cy,76),f'0{i}',46,'white',-pi/2)
+    transform(Matrix.Translation(v(origin)) @ Matrix.Rotation(atan2(dy,dx),4,'Z'))
+
+def transform(matrix):
+    bpy.context.view_layer.update()
+    root=add('Układ lokalny',None,None)
+    for o in list(col.objects):
+        if o!=root:
+            o.parent=root
+    root.matrix_world=matrix
 
 def bench():
     group('Warsztat')
-    x,y,w,d,h=M['WARSZTAT'][2:7]
+    X,Y,W,D,h=M['WARSZTAT'][2:7]
+    x,y,w,d=6985,-1585,620,1400
     box((x+w/2,y+d/2,h-20),(w,d,40),'oak',4)
     for yc in (y+25,y+d-25):
         for xc in (x+38,x+w-40):
@@ -526,13 +534,29 @@ def bench():
     for yc in [-1420,-346]:
         box((7510,yc,1816),(180,27,84),'line')
     box((7475,-884,1875),(255,1397,32),'oak',3)
+    box((7475,-884,2175),(255,1397,32),'oak',3)
+    for yc in [-1420,-346]:
+        box((7571,yc,2030),(31,28,260),'line')
+        box((7480,yc,2140),(186,28,33),'line')
     for i in range(5):
         yc=-1390+i*234
         box((7474,yc,1987),(211,218,191),'line',14)
         box((7474,yc,2075),(219,222,21),'black',5)
         box((7366,yc,1996),(12,104,37),'grey',6)
         label((7356,yc,1995),f'G / 0{i+1}',22,'white',-pi/2)
-    # Imadło, walizka i wkrętarka.
+    for j in range(3):
+        yc=-1250+j*367
+        box((7489,yc,2280),(197,330,173),'green',12)
+        box((7489,yc,2368),(204,338,22),'line',5)
+        box((7388,yc,2286),(11,118,35),'white',3)
+    for z in [111,475]:
+        box((7305,-659,z),(510,778,27),'oak',2)
+        for j in range(3):
+            yc=-919+j*258
+            box((7303,yc,z+104),(452,235,177),'grey',11)
+            box((7303,yc,z+197),(462,240,20),'black',6)
+            box((7074,yc,z+133),(22,116,29),'line',7)
+    # Imadło i wkrętarka.
     disc((7115,-1380,927),91,54,'blue',2)
     box((7115,-1380,991),(139,219,92),'blue',15)
     for yy in [-1461,-1310]:
@@ -556,10 +580,13 @@ def bench():
     task.energy=8
     task.color=(1,.83,.62)
     add('GN34 / blat',task,None).location=v((7387,-886,1826))
-    pipe([(7400,-1430,1844),(7550,-1549,1815),(7550,-1549,1165),(7520,-1379,1100)],5,'black')
-    disc((7519,-1379,1100),28,60,'black')
+    pipe([(7400,-1430,1844),(7550,-1549,1815),(7550,-1549,1165),(7530,-677,1147)],5,'black')
+    disc((7519,-677,1147),28,60,'black')
+    transform(Matrix.Translation(v((X,Y,0))) @ Matrix.Rotation(-pi/2,4,'Z') @
+              Matrix.Diagonal((D/w,W/d,1.,1.)) @ Matrix.Translation(v((-7605,1585,0))))
     group('Kosiarka')
-    x,y,w,d,h=M['KOSIARKA'][2:7]
+    X,Y,d,w,h=M['KOSIARKA'][2:7]
+    x=y=0
     cx=x+w/2
     for s in (-1,1):
         for yy,r in [(y+140,87),(y+693,106)]:
@@ -578,12 +605,7 @@ def bench():
         box((cx-166,y+679,135+i*21),(9,245,8),'grey')
     pipe([(cx,y+605,390),(cx,y+605,437),(cx,y+753,437),(cx,y+753,390)],14,'line')
 
-    for o in col.objects:
-        o.location.z+=.052
-    box((cx,y+d/2,43),(508,860,17),'line',5)
-    for yy in (y+75,y+775):
-        for xx in (cx-199,cx+199):
-            disc((xx,yy,19),19,26,'black',1)
+    transform(Matrix.Translation(v((X,Y+w,0))) @ Matrix.Rotation(-pi/2,4,'Z'))
 
 def shell():
     group('Architektura')
@@ -685,8 +707,12 @@ def electric():
     for key,z in [('RG-E',350),('RG-A',500),('W10-INV',1150)]:
         x,y,w,d,h=M[key][2:7]
         isrg=key.startswith('RG')
+        if not isrg:
+            group('Falownik')
+            X,Y,z=x,y,h-594
+            x,y,w,d=0,0,d,w
         c=x+w/2
-        for off in range(-120,132,44):
+        for off in (range(-120,132,44) if isrg else [-44,44]):
             rod((c+off,y+65,h),(c+off,y+65,2800),17,'grey')
         box((c,y+d/2,(h+z)/2),(w,d,h-z),'white' if isrg else 'line',7 if isrg else 46)
         if isrg:
@@ -705,7 +731,9 @@ def electric():
             disc((c,y+d+6,h-390),9,7,'on',1)
             label((c,y+d+5,h-501),'FRONIUS',31,'white',pi)
             for i in range(4):
-                pipe([(c-133+i*66,y+151,z),(c-133+i*66,y+151,980),(c-133+i*66,y,883)],11,'line')
+                pipe([(c-133+i*66,y+151,z),(c-133+i*66,y+151,z-125),(c-133+i*66,y,z-190)],11,'line')
+            transform(Matrix.Translation(v((X,Y+w,0))) @ Matrix.Rotation(-pi/2,4,'Z'))
+    group('Magazyn i osprzęt')
     x,y,w,d,h=M['BESS'][2:7]
     for i in range(7):
         box((x+w/2,y+d/2,104+i*200),(w,d,197),'white' if i<6 else 'line',9)
@@ -737,6 +765,10 @@ def electric():
             pipe([(217,y-159,708),(285,y-237,804),(278,y-243,1039)],10,'black')
             rod((278,y-243,1039),(218,y-243,1166),31,'black')
             disc((206,y-243,1166),39,96,'grey')
+        elif key=='GN34':
+            for j in [-49,49]:
+                box((x+j,y+21,z),(93,54,93),'line',7)
+                box((x+j,y+53,z),(80,16,74),'grey',6)
         elif key=='W9':
             box((7470,y,z),(60,160,160),'line',10)
             box((7437,y,z),(10,145,145),'white',6)
@@ -795,10 +827,11 @@ def lighting():
 
 shots={
     '15a_Wjazd':((3190,2660,1320),(3220,-3050,1150),21),
-    '15b_Rowery':((3520,-3800,1460),(7200,-2370,1150),23),
-    '15c_Warsztat':((4530,-1470,1290),(7350,-955,1040),24),
-    '15d_Wallbox':((2910,-2990,1460),(152,-4600,1250),25),
+    '15b_Rowery':((3380,-3750,1510),(7020,-2450,826),23),
+    '15c_Warsztat':((4530,-3400,1350),(4140,-6540,1190),24),
+    '15d_Wallbox':((3650,-3440,1450),(152,-3230,1240),20),
     '15e_Zaplecze':((3530,-1520,1440),(3750,-6580,1280),23),
+    '15h_Kosiarka':((4420,-1440,1250),(6800,-670,655),27),
     '15f_Uklad':((3870,-3400,11600),(3870,-3400,0),33),
     '15g_Wieczor':((7380,-5880,1550),(3400,-1970,1140),20),
 }
@@ -835,7 +868,7 @@ for name in shots:
     groups['Zamknięta'].hide_render=not night
     groups['Otwarta'].hide_render=night or top
     for key in G['auta']:
-        groups[key].hide_render=name[:3] in ['15b','15c','15d','15e']
+        groups[key].hide_render=name[:3] in ['15b','15c','15d','15e','15h']
     sun.hide_render=night or top
     bg.default_value=.02 if night else (1.3 if top else 1.6)
     sc.view_settings.exposure=.75 if night else (-.55 if top else .0)
@@ -851,6 +884,6 @@ for name in shots:
                 m.diffuse_color=m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value
         bpy.ops.file.pack_all()
         bpy.context.preferences.filepaths.save_version=0
-        bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'Garaz_G1.blend'),compress=True)
+        bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'Garaz_G2.blend'),compress=True)
     if render_frame:
         bpy.ops.render.render(write_still=True)

@@ -1545,29 +1545,29 @@
       "1.15",
       "G",
       140,
-      -2040,
+      -3690,
       1100,
       "—",
       "RG-Q16",
       "C135",
       "Gniazda garażu IP44: 2 × 2P+Z (lewa)",
       "RG",
-      "rev2 / G1 do uzgodnienia",
-      "—"
+      "rev2 / G2 do uzgodnienia",
+      "Pod O2 poza polem drzwi kierowcy, do próby z tylnymi drzwiami i przewodem."
     ],
     "GN34": [
       "1.15",
       "G",
-      7600,
-      -1330,
+      4335,
+      -6645,
       1100,
       "—",
       "RG-Q16",
       "C136",
-      "Gniazda garażu IP44: 2 × 2P+Z (prawa)",
+      "Gniazda garażu IP44: 2 × 2P+Z (warsztat)",
       "RG",
-      "rev2 / G1 do uzgodnienia",
-      "Pętla od GN33"
+      "rev2 / G2 do uzgodnienia",
+      "Nad blatem w południowej wnęce, przebieg C136 do korekty."
     ],
     "GN48": [
       "1.10",
@@ -1671,29 +1671,29 @@
       "1.15",
       "G",
       7500,
-      -4450,
+      -4780,
       1200,
       "—",
       "RG-Q04 (rezerwa, bez aparatu)",
       "C128 C303",
       "Wallbox 2 — rezerwa: peszel Ø50 + pilot + Cat.6 w peszlu Ø25, puszka",
       "RG",
-      "rev2 / G1 do uzgodnienia",
-      "Miejsce 4P+RCD typ B w RG-E zarezerwowane"
+      "rev2 / G2 do uzgodnienia",
+      "Miejsce 4P+RCD typ B w RG-E zarezerwowane. Puszka za stanowiskami rowerów. Po doborze EV sprawdzić obsługę i długości."
     ],
     "W10": [
       "1.15",
       "G",
-      4130,
-      -6515,
-      1500,
+      257,
+      -1784,
+      1450,
       "Modbus → GW-RG; EPS-STATUS/SOC-LOW/ALARM → RG IO2.DI01–03",
       "RG-Q19 / RG-Q22",
       "C129 C130 C131 C132 C342 C304",
       "Falownik hybrydowy 3F + BESS LFP 15–20 kWh",
       "RG",
-      "rev2",
-      "Y skorygowane z −6630 (lico ściany); x 3880–4380 z odstępami 300 mm wg DTR (E15.1) [rev2]"
+      "rev2 / G2 do uzgodnienia",
+      "Obok BESS, weryfikacja producenta, wentylacji, dostępu i ochrony od uderzeń przed decyzją."
     ],
     "W11": [
       "1.15",
@@ -1713,15 +1713,15 @@
       "1.15",
       "G",
       141,
-      -1720,
+      -3960,
       1100,
       "—",
       "RG-Q15",
       "C134",
       "Gniazdo 3F CEE 16 A 5P IP44",
       "RG",
-      "rev2 / G1 do uzgodnienia",
-      "—"
+      "rev2 / G2 do uzgodnienia",
+      "Pod O2 przy W8, do próby z tylnymi drzwiami i przewodem."
     ],
     "W19": [
       "1.10",
@@ -3182,16 +3182,16 @@
     "UP-RG": [
       "1.15",
       "T",
-      900,
-      -6550,
+      3140,
+      -6545,
       1100,
       "SW-DIN-RG → SW-A / SW-B (RSTP); VLAN 10/30",
       "—",
       "C440 C441",
       "Uplinki switcha DIN RG (RG-A)",
       "RACK",
-      "rev2",
-      "—"
+      "rev2 / G2 do uzgodnienia",
+      "Wewnątrz RG-A zgodnie z opisem, poprzedni punkt wypadał w drzwiach D-1.15b."
     ],
     "AU01": [
       "1.11",
