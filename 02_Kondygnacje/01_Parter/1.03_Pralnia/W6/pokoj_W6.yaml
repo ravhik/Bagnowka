@@ -1,0 +1,119 @@
+# 1.03 Pralnia W6 — ARCHIWUM (zastąpiona przez W7, akceptacja inwestora 2026-12-21).
+# Kopia pokoj.yaml z wersji W6 (commit dc4e173) oraz migawka punktów i wody pralni z bazy domu sprzed wpisania W7.
+# Czytają ją narzędzia projektowe W6 i W7 (pralnia_funkcja.Pralnia). Nie zasila scal_dom.py.
+pomieszczenie: '1.03'
+nazwa: Pralnia
+kondygnacja: Parter
+powierzchnia_m2: 6.68
+status: W6_WNETRZE_DO_AKCEPTACJI (bramka 2, wizualizacje W6_* w 02_wnetrze)
+posadzka:
+  kod: P1
+  mat: gres
+  modul:
+  - 1200
+  - 600
+  fuga: 2
+  kierunek: N-S, spadek lokalny 1% w strefie mokrej do wpustu WP1 (HL510NPr suchy syfon)
+  start:
+  - 11675
+  - -4915
+  opis: Gres rektyfikowany 120×60 mat R10 ciepły piaskowy ze spadkiem do wpustu WP1 (ochrona przy pralkach i CO02)
+meble:
+  R-TECH: ['1.03', szafa_pralni, 11675, -8304, 600, 640, 2800, E, 'Szafa gł. 600 zlicowana z blatem. Wydzielone pole RPral, niżej i wyżej schowki.', I, EL-SZAF-RPRAL]
+  R02: ['1.03', blat_kosze, 11675, -7664, 600, 1299, 900, E, 'Blat gł. 600 od szafy do pralki, cztery kosze na posadzce. CO02 przy ścianie za trzema prawymi koszami. Nad blatem otwarta szafka, pod nią suszarka ścienna.', I, HVAC-CO02]
+  R01: ['1.03', pralka_susz, 11675, -6365, 730, 1270, 2800, E, 'Pralka po lewej i suszarka przy obudowie KS1. Podest +450 z osobną tacą wysuwną pod każdym urządzeniem, szuflady, dębowy blat na +1350, wyżej otwarte półki na szynach.', I, AGD-PRALKA + AGD-SUSZARKA]
+  R00: ['1.03', obudowa_ks, 11675, -5095, 340, 180, 2800, E, 'Osłona w narożniku za suszarką. Pion kanalizacyjny Ø110 z łazienki 2.03.', I, na wymiar]
+  R08: ['1.03', kanal_rewizji, 12015, -5095, 390, 180, 1350, S, 'Niska osłona do R07. Oś czyszczaka +300 do uzgodnienia z IS.', I, na wymiar]
+  R07: ['1.03', rewizja_pr1, 12405, -5095, 230, 180, 1350, S, 'Panel zdejmowany przy oknie. PR1 +1100, dostęp do rewizji KS1 +300 wymaga rozwiązania IS.', II, na wymiar]
+  R06: ['1.03', deska_pras, 13565, -6220, 80, 1240, 1300, W, 'Rzut po złożeniu. Deska 1240 × 400 na ramie przy SW11, zawias wzdłuż długiej krawędzi, bez nóg w przejściu.', II, na wymiar]
+funkcja_pralni:
+  zrodlo: 'W6, wymiary w mm. Uwagi inwestora 2026-12-20: blat i szafa RPral gł. 600, blat nad AGD, otwarta szafka między zsypem a szafą, suszarka ścienna pod nią, wysuw AGD do serwisu. Założenia do uzgodnienia z WE i IS. WK-01 wg P-105, deska składana przy oknie i RPral na SW09 wg inwestora.'
+  zsyp: {os: [11920, -6760], fi: 300, odbiornik: [450, 490], plyta: 18, spod: 1450, gora: 1880}
+  suszenie:
+    model: Gimi Brio 60 Super
+    zrodlo: https://www.rywalki.pl/suszarka-scienna-skladana-60-cm-id-2083
+    y: [-7625, -7025]
+    z: 1440
+    wysokosc: 190
+    wysieg: 470
+  wiszaca: {y: [-7662, -6987], z: [1660, 2800], glebokosc: 350, plyta: 18, plecy: 10, polki: [1960, 2260], polka_gr: 25, zrodlo: 'Otwarta, bez frontów, wg inwestora. Poziomy wspólne z półkami nad AGD. Płyta o podwyższonej odporności na wilgoć, dno pełne nad suszarką.'}
+  ks1: {rewizja_z: 300, zrodlo: 'PW IS WK-01, WK-02. Dostęp przez R07 z przedłużeniem do potwierdzenia przez IS.'}
+  blat:
+    gr: 32
+    bok: 18
+    wzmocnienie: [40, 40]
+    kosze: [Sportowe, Białe, Czarne, Kolorowe]
+    kosz: KOSZ-PRALNIA
+    cofniecie: 15
+    odstep: 16
+    wyjecie: 450
+  agd:
+    podest: 450
+    rezerwa_tyl: 70
+    blat: {gora: 1350, gr: 32, bok: 18, glebokosc_boku: 600}
+    wysuw: {prowadnica: AGD-PROWADNICE, czolo: 22, taca_kg: 20, stelaz_kg: 35, podpora_od_krawedzi: 60, zrodlo: 'Założenie W6. Osobna taca na każde urządzenie, para prowadnic z blokadą, dwie opuszczane nóżki przy czole. Stelaż kotwiony do SW09, dobór ślusarza.'}
+    polki: [1660, 1960, 2260]
+    glebokosc_polek: 350
+    grubosc: 25
+    szyny_y: [-6240, -5730, -5220]
+    pralka: {os: -6051, produkt: AGD-PRALKA}
+    suszarka: {os: -5427, produkt: AGD-SUSZARKA}
+  deska: {gora: 900, szerokosc: 400, odsuniecie_osi: 60}
+  technika:
+    rpral: EL-SZAF-RPRAL
+    szafka: {glebokosc: 600, blenda: 30, uchwyt: 25, kat_otwarcia: [90, 155], bok: 18, front: 19, polki: [360, 630], wieniec: 900, podzial: 2120, cokol: 80}
+    przegroda: [11675, -7682, 0, 12275, -7664, 2800]
+    nadstawka: [11675, -8244, 2150, 12025, -7694, 2600]
+    opis: 'Pole pomocnicze LZ1 i baterii poza DIN, rezerwa przestrzeni do weryfikacji. Niezależny stelaż instalacyjny za RPral gł. 185. Zawias od SW10. Osobne fronty do pola technicznego i suchych akcesoriów. Pełny bok od prania.'
+    zrodlo: 'E14.4 rev2, rzędy 1–11, zachowano orientacyjne szerokości. Dodatkowe 2 M na DIM2 z gabinetu. Suma bez zacisków, przegród i pola pomocniczego.'
+    grupy_din: {wejscie: 8, P1: 8, P2: 8, P3: 7, B1: 4, B2: 9, IO1_DIM1: 14, IO2: 12, IO3: 12, SELV: 17, PWM: 18, DIM2: 2}
+    rzedy: [[wejscie, P1, P2], [P3, B1, B2], [IO1_DIM1, DIM2], [IO2], [IO3], [SELV], [PWM]]
+
+migawka_bazy_w6:   # punkty i woda 1.03 z 01_Baza_Domu przed wpisaniem W7 (2026-12-21)
+  punkty:
+    Pr1b: ['1.03', L, 12950, -7150, 2800, IO1.DO05, RPral-Q01, C013, 'Oprawa sufitowa natynkowa LED IP44 1200 lm 3000K (strefa blatu, zsypu i szafki z RPral)', RPral, Pralnia 1.03 W2, —]
+    Pr1a: ['1.03', L, 12950, -5650, 2800, IO1.DO05, RPral-Q01, C353, 'Oprawa sufitowa natynkowa LED IP44 1200 lm 3000K (strefa pralki, suszarki i deski)', RPral, Pralnia 1.03 W2, Mostek od Pr1b]
+    CZ1: ['1.03', K, 12950, -6400, 2800, IO1.DI07, — (SELV 24 V z PS24), C014, Czujnik obecności PIR/HF 24V DC na suficie (automatyczne światło przy wejściu z koszem), RPral, Pralnia 1.03 W2, —]
+    GN3: ['1.03', G, 11675, -6051, 320, —, RPral-Q05, C016, 'Pralka, dostęp przez wypinaną szufladę pod podestem od strony koszy. Wtyczkę wyjąć przed wysunięciem tacy.', RPral, Pralnia W6 do uzgodnienia, 'Szyna B2: zrzut przy wyspie']
+    GN4: ['1.03', G, 11675, -5427, 320, —, RPral-Q06, C017, 'Suszarka, dostęp przez wypinaną szufladę pod podestem przy oknie. Wtyczkę wyjąć przed wysunięciem tacy.', RPral, Pralnia W6 do uzgodnienia, 'Szyna B2: zrzut przy wyspie']
+    GN5: ['1.03', G, 11675, -6600, 1100, —, RPral-Q07, C018, 'Gniazdo nad blatem po stronie pralki, poza strefą prętów do suszenia', RPral, Pralnia 1.03 W3 do uzgodnienia, —]
+    GN6: ['1.03', G, 13645, -6400, 1100, —, RPral-Q07, C019, 'Podwójne gniazdo żelazka obok nasady składanej deski, poza jej ruchem', RPral, Pralnia 1.03 W3 do uzgodnienia, —]
+    GN54: ['1.03', G, 13645, -7300, 300, —, RPral-Q07, C374, Gniazdo gospodarcze poza otwartym skrzydłem D-1.03, RPral, Pralnia 1.03 W3 do uzgodnienia, —]
+    PS24-RPral: ['1.03', G, 11940, -8010, 1260, —, RPral-Q16, —, PS24 i DC-UPS RPral. Pole akumulatorów oddzielnie do uzgodnienia WE., RPral, Pralnia W5 do uzgodnienia, C339 zbędny (wewnątrz obudowy)]
+    ZRZUT-RPral: ['1.03', G, 11940, -7950, 1750, 'RG/IO2.DO01 → K-B2 RPral • także PMS 22 kW st. 7 (praca sieciowa) [rev2]', —, C447, Linia ZRZUT 24V fail-safe RG → RPral (zarządzanie mocą 22 kW / EPS), RG, Pralnia W5 do uzgodnienia, —]
+    TS03: ['1.03', H, 12460, -8304, 1480, → LS02 strefa Z6 (sterujący), — (24 V z LS), C425, Czujnik temp. podtynkowy na ścianie S (sterujący pętlą podłogową CO02.02 pralni), LS02, Pralnia 1.03 W2, 'Czujnik podłogowy TP07 → wejście NTC [rev2]']
+    TP07: ['1.03', H, 12850, -6650, 0, → TS03 wejście FS, —, —, Czujnik podłogowy NTC w rurce Ø16 (pętla CO02.02), TS03, Pralnia 1.03 W2, Rurka Ø16 od puszki TS03 do pętli pralni]
+    LS02: ['1.03', H, 11745, -6870, 780, Modbus → GW-RPral (C430), RPral-Q15, C298, 'Listwa LS02 w komorze CO02 pod blatem, położenie do potwierdzenia IS/WE.', RPral, Pralnia W5 do uzgodnienia, 'PT-01: uzgodnić trasę z RPral']
+    CO02: ['1.03', H, 11745, -6870, 490, siłowniki ← LS02, —, —, 'Rozdzielacz 12 obwodów na SW09, za trzema koszami przy pralce. Panel zdejmowany.', LS02, Pralnia W5 do uzgodnienia, 'PT-01: uzgodnić trasę C298/C430']
+    C430: ['1.03', H, 11745, -6870, 750, GW-RPral, —, C430, Odcinek RS-485 do LS02 z RPral na SW09. Przepust poza strefą armatury do uzgodnienia., RPral, Pralnia W5 do uzgodnienia, —]
+    TH01: ['1.03', H, 12460, -8304, 1560, GW-RPral (RS-485), —, C283, Czujnik RH/T Modbus RTU (auto-BOOST rekuperacji W-1.03 przy suszeniu prania!), RPral, Pralnia 1.03 W2, —]
+    KT02: ['1.03', T, 13060, -4780, 1100, Z02, — (SATEL), C237, Kontaktron okna północnego O3-1.03, SATEL, Pralnia 1.03 W2, —]
+    ZA01: ['1.03', T, 12050, -6051, 0, Z34, — (SATEL), C270, 'Czujnik zalania pod pralką od strony koszy, odcięcie W7', SATEL, Pralnia W5 do uzgodnienia, Zalanie → SATEL → W7 zamknięcie (sprzętowo)]
+    UP-RPral: ['1.03', T, 11940, -7950, 1210, 'SW-DIN-RPral port 7 → SW-A, port 8 → SW-B (RSTP); VLAN 10/30', —, C021 C022, Uplinki switcha DIN RPral (2×Cat.6A RSTP → SW-A/SW-B w 1.14), RACK, Pralnia W5 do uzgodnienia, —]
+    Pr-LED: ['1.03', LED, 11990, -5730, 1660, IO1.DO05/lok., RPral-Q01, —, 'LED 3000 K CRI≥95 pod pierwszą regulowaną półką +1660, oświetla blat nad AGD. Zachować zapas przewodu.', RPral, Pralnia W6 do uzgodnienia, —]
+    KL-1.03: ['1.03', K, 12460, -8304, 1050, IO1.DI08, SELV 24V, —, 'Przycisk 2-klaw. przy drzwiach po lewej (SW10): k1 ręczne Pr1/LED, k2 BOOST wentylacji', RPral, Pralnia 1.03 W2, —]
+  woda:
+    PR1:
+      pom: '1.03'
+      opis: Pralka i kondensat suszarki przy KS1. Zawór i syfon za zdejmowaną maskownicą R07 od strony okna. Węże z zapasem 700 mm na wysuw serwisowy tacy. Sprawdzić węże, wysokość odpływu i wyprowadzenie rewizji KS1 +300 do R07.
+      xy: [12520, -5025]
+      h: 1100
+      dn: 50
+      zw: true
+      cw: false
+      cyrk: false
+      dl_kan_m: 0.7
+      pion: KS1
+      zrodlo: WK-01 i założenie 1.03 W5 do uzgodnienia z IS
+    WP1:
+      pom: '1.03'
+      opis: Wpust podłogowy HL510NPr Ø50 suchy syfon w strefie mokrej przed pralką/suszarką (ochrona przy AGD i CO02)
+      xy: [12780, -6150]
+      h: 0
+      dn: 50
+      zw: false
+      cw: false
+      cyrk: false
+      dl_kan_m: 1.5
+      pion: KS1
+      zrodlo: PW IS + 1.03 W2

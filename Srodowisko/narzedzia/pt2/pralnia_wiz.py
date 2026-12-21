@@ -10,7 +10,7 @@ from pralnia_funkcja import Pralnia, ROOM, ROOT
 
 OUT = ROOT / 'Srodowisko/_build/W6/widoki'
 
-DEST = ROOM / '02_wnetrze'
+DEST = ROOM / 'W6/02_wnetrze'                    # W6 w archiwum, obowiązują kadry W7 w 02_wnetrze
 REW = 'W6'
 
 

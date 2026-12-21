@@ -5,7 +5,7 @@ from copy import deepcopy
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'narzedzia/pt2'))
-from pralnia_funkcja import Pralnia, DATA, read, scenariusze_pralni
+from pralnia_funkcja import Pralnia, DATA, ROOM, read, scenariusze_pralni
 
 
 class TestPralnia(unittest.TestCase):
@@ -17,8 +17,11 @@ class TestPralnia(unittest.TestCase):
         self.p = deepcopy(self.base)
 
     def test_scalenie(self):
+        """W6 jest w archiwum W6/pokoj_W6.yaml; model domu ma układ W7 z pokoj.yaml (akceptacja 2026-12-21)."""
         model = read(DATA/'parter_PT02.yaml')
-        self.assertEqual(self.p.f, model['funkcje_pom']['1.03'])
+        room = read(ROOM/'pokoj.yaml')
+        self.assertEqual(room['funkcja_pralni'], model['funkcje_pom']['1.03'])
+        self.assertNotEqual(self.p.f, model['funkcje_pom']['1.03'])
         self.assertEqual(len(scenariusze_pralni(model['meble'])), 3)
 
     def test_scenariusze(self):

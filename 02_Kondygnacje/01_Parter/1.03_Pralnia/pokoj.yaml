@@ -2,7 +2,7 @@ pomieszczenie: '1.03'
 nazwa: Pralnia
 kondygnacja: Parter
 powierzchnia_m2: 6.68
-status: W6_WNETRZE_DO_AKCEPTACJI (bramka 2, wizualizacje W6_* w 02_wnetrze)
+status: W7_ZATWIERDZONA (akceptacja inwestora 2026-12-21; bramka 1 i 2 — arkusze F-1.03_0x_W7 i kadry W7_* w 01_funkcja i 02_wnetrze; bramka 3 IE/IS do aktualizacji)
 posadzka:
   kod: P1
   mat: gres
@@ -17,23 +17,22 @@ posadzka:
   opis: Gres rektyfikowany 120×60 mat R10 ciepły piaskowy ze spadkiem do wpustu WP1 (ochrona przy pralkach i CO02)
 meble:
   R-TECH: ['1.03', szafa_pralni, 11675, -8304, 600, 640, 2800, E, 'Szafa gł. 600 zlicowana z blatem. Wydzielone pole RPral, niżej i wyżej schowki.', I, EL-SZAF-RPRAL]
-  R02: ['1.03', blat_kosze, 11675, -7664, 600, 1299, 900, E, 'Blat gł. 600 od szafy do pralki, cztery kosze na posadzce. CO02 przy ścianie za trzema prawymi koszami. Nad blatem otwarta szafka, pod nią suszarka ścienna.', I, HVAC-CO02]
-  R01: ['1.03', pralka_susz, 11675, -6365, 730, 1270, 2800, E, 'Pralka po lewej i suszarka przy obudowie KS1. Podest +450 z osobną tacą wysuwną pod każdym urządzeniem, szuflady, dębowy blat na +1350, wyżej otwarte półki na szynach.', I, AGD-PRALKA + AGD-SUSZARKA]
-  R00: ['1.03', obudowa_ks, 11675, -5095, 340, 180, 2800, E, 'Osłona w narożniku za suszarką. Pion kanalizacyjny Ø110 z łazienki 2.03.', I, na wymiar]
-  R08: ['1.03', kanal_rewizji, 12015, -5095, 390, 180, 1350, S, 'Niska osłona do R07. Oś czyszczaka +300 do uzgodnienia z IS.', I, na wymiar]
-  R07: ['1.03', rewizja_pr1, 12405, -5095, 230, 180, 1350, S, 'Panel zdejmowany przy oknie. PR1 +1100, dostęp do rewizji KS1 +300 wymaga rozwiązania IS.', II, na wymiar]
-  R06: ['1.03', deska_pras, 13565, -6220, 80, 1240, 1300, W, 'Rzut po złożeniu. Deska 1240 × 400 na ramie przy SW11, zawias wzdłuż długiej krawędzi, bez nóg w przejściu.', II, na wymiar]
+  R02: ['1.03', blat_kosze, 11675, -7664, 600, 1089, 900, E, 'Blat dąb gł. 600 od szafy RPral do słupka, cztery kosze 256 × 400 × 525 na posadzce. CO02 przy szafie RPral, PR1 i gniazda GN3/GN4 za koszem 4 pod zdejmowanymi osłonami. Nad blatem szafka otwarta i odbiór zsypu WK-01.', I, HVAC-CO02]
+  R01: ['1.03', pralka_susz, 11675, -6575, 690, 646, 2800, E, 'Słupek AGD: pralka na posadzce, łącznik Bosch WTZ27500 z wysuwaną półką, suszarka. Lewy bok 18 wspólny z zsypem, prawy HPL 12 zdejmowany do +1880, blenda wentylacyjna +1765…1877, szafka nad słupkiem od +1880. Bez podestu (instrukcja Bosch).', I, AGD-PRALKA + AGD-SUSZARKA + AGD-LACZNIK]
+  R09: ['1.03', suszarki_scienne, 11675, -5929, 520, 834, 2290, E, 'Strefa suszenia 834: dwie suszarki ścienne Foxydry Fold 80 składane w dół, ramiona na +1000 i +1850, nad nimi półka dębowa +2260 gł. 300.', II, SUSZ-FOXYDRY-80]
+  R00: ['1.03', obudowa_ks, 11675, -5095, 340, 180, 2800, E, 'Osłona w narożniku. Pion kanalizacyjny Ø110 z łazienki 2.03, rewizja KS1 drzwiczkami od strony suszarek.', I, na wymiar]
+  R07: ['1.03', polki_ks1, 12015, -5095, 625, 180, 2030, S, 'Półki dębowe przy osłonie KS1 na +850/1250/1620/2000, gł. 180; dolna poszerzona do 260 na stację parową, poza wysięgiem suszarek.', II, na wymiar]
+  R06: ['1.03', deska_wolna, 13475, -5425, 170, 490, 1600, W, 'Deska Brabantia C z podstawą na stację, złożona przy ścianie obok okna, bez wieszaka. Rozkładana w tym samym miejscu.', II, DESKA-BRABANTIA-C]
 funkcja_pralni:
-  zrodlo: 'W6, wymiary w mm. Uwagi inwestora 2026-12-20: blat i szafa RPral gł. 600, blat nad AGD, otwarta szafka między zsypem a szafą, suszarka ścienna pod nią, wysuw AGD do serwisu. Założenia do uzgodnienia z WE i IS. WK-01 wg P-105, deska składana przy oknie i RPral na SW09 wg inwestora.'
-  zsyp: {os: [11920, -6760], fi: 300, odbiornik: [450, 490], plyta: 18, spod: 1450, gora: 1880}
-  suszenie:
-    model: Gimi Brio 60 Super
-    zrodlo: https://www.rywalki.pl/suszarka-scienna-skladana-60-cm-id-2083
-    y: [-7625, -7025]
-    z: 1440
-    wysokosc: 190
-    wysieg: 470
-  wiszaca: {y: [-7662, -6987], z: [1660, 2800], glebokosc: 350, plyta: 18, plecy: 10, polki: [1960, 2260], polka_gr: 25, zrodlo: 'Otwarta, bez frontów, wg inwestora. Poziomy wspólne z półkami nad AGD. Płyta o podwyższonej odporności na wilgoć, dno pełne nad suszarką.'}
+  wersja: W7
+  zrodlo: 'W7, wymiary w mm. Zatwierdzona przez inwestora 2026-12-21 (etap 2 z 20.12.2026, RAPORT_W7.md). Elementy bez zmian względem W6: zsyp WK-01, osłona KS1, blat (konstrukcja), szafa RPral, szafka otwarta. Archiwum W6: W6/pokoj_W6.yaml.'
+  zsyp:
+    os: [11920, -6760]
+    fi: 300
+    odbiornik: [450, 490]
+    plyta: 18
+    spod: 1450
+    gora: 1880
   ks1: {rewizja_z: 300, zrodlo: 'PW IS WK-01, WK-02. Dostęp przez R07 z przedłużeniem do potwierdzenia przez IS.'}
   blat:
     gr: 32
@@ -44,24 +43,148 @@ funkcja_pralni:
     cofniecie: 15
     odstep: 16
     wyjecie: 450
-  agd:
-    podest: 450
-    rezerwa_tyl: 70
-    blat: {gora: 1350, gr: 32, bok: 18, glebokosc_boku: 600}
-    wysuw: {prowadnica: AGD-PROWADNICE, czolo: 22, taca_kg: 20, stelaz_kg: 35, podpora_od_krawedzi: 60, zrodlo: 'Założenie W6. Osobna taca na każde urządzenie, para prowadnic z blokadą, dwie opuszczane nóżki przy czole. Stelaż kotwiony do SW09, dobór ślusarza.'}
-    polki: [1660, 1960, 2260]
-    glebokosc_polek: 350
-    grubosc: 25
-    szyny_y: [-6240, -5730, -5220]
-    pralka: {os: -6051, produkt: AGD-PRALKA}
-    suszarka: {os: -5427, produkt: AGD-SUSZARKA}
-  deska: {gora: 900, szerokosc: 400, odsuniecie_osi: 60}
   technika:
     rpral: EL-SZAF-RPRAL
-    szafka: {glebokosc: 600, blenda: 30, uchwyt: 25, kat_otwarcia: [90, 155], bok: 18, front: 19, polki: [360, 630], wieniec: 900, podzial: 2120, cokol: 80}
+    szafka:
+      glebokosc: 600
+      blenda: 30
+      uchwyt: 25
+      kat_otwarcia: [90, 155]
+      bok: 18
+      front: 19
+      polki: [360, 630]
+      wieniec: 900
+      podzial: 2120
+      cokol: 80
     przegroda: [11675, -7682, 0, 12275, -7664, 2800]
     nadstawka: [11675, -8244, 2150, 12025, -7694, 2600]
-    opis: 'Pole pomocnicze LZ1 i baterii poza DIN, rezerwa przestrzeni do weryfikacji. Niezależny stelaż instalacyjny za RPral gł. 185. Zawias od SW10. Osobne fronty do pola technicznego i suchych akcesoriów. Pełny bok od prania.'
-    zrodlo: 'E14.4 rev2, rzędy 1–11, zachowano orientacyjne szerokości. Dodatkowe 2 M na DIM2 z gabinetu. Suma bez zacisków, przegród i pola pomocniczego.'
+    opis: Pole pomocnicze LZ1 i baterii poza DIN, rezerwa przestrzeni do weryfikacji. Niezależny stelaż instalacyjny za RPral gł. 185. Zawias od SW10. Osobne fronty do pola technicznego i suchych akcesoriów. Pełny bok od prania.
+    zrodlo: E14.4 rev2, rzędy 1–11, zachowano orientacyjne szerokości. Dodatkowe 2 M na DIM2 z gabinetu. Suma bez zacisków, przegród i pola pomocniczego.
     grupy_din: {wejscie: 8, P1: 8, P2: 8, P3: 7, B1: 4, B2: 9, IO1_DIM1: 14, IO2: 12, IO3: 12, SELV: 17, PWM: 18, DIM2: 2}
-    rzedy: [[wejscie, P1, P2], [P3, B1, B2], [IO1_DIM1, DIM2], [IO2], [IO3], [SELV], [PWM]]
+    rzedy:
+    - [wejscie, P1, P2]
+    - [P3, B1, B2]
+    - [IO1_DIM1, DIM2]
+    - [IO2]
+    - [IO3]
+    - [SELV]
+    - [PWM]
+  wiszaca:
+    y: [-7662, -6987]
+    z: [1660, 2800]
+    glebokosc: 350
+    plyta: 18
+    plecy: 10
+    polki: [1960, 2260]
+    polka_gr: 25
+    zrodlo: Otwarta, bez frontów, wg inwestora. Poziomy wspólne z półkami nad AGD. Płyta o podwyższonej odporności na wilgoć, dno pełne nad suszarką.
+  w7:   # układ W7 (dawniej W7/w7.yaml), czyta go pralnia_w7.PralniaW7
+    rewizja: W7
+    etap: 2
+    data: '2026-12-20'
+    zrodlo: 'Wytyczne inwestora 2026-12-20 oraz uwagi do etapu 1: woda i gniazda za koszami, CO02 bliżej szafy RPral, słupek bliżej zsypu, deska bez wieszaka, przy oknie. Reszta przyjęta.'
+
+    zsyp:
+      bok_od_osi: 185    # wspólny bok słupka i zsypu, 35 luzu od rury Ø300. Lewy bok zsypu bez zmian
+
+    slupek:
+      nisza: 616         # 598 + po 9 na stronę
+      bok: 18
+      bok_prawy: 12      # HPL kompakt, zdejmowany
+      glebokosc: 690     # lico korpusów pralki i suszarki
+      rezerwa_tyl: 100   # węże, przewody, rama
+      pralka: AGD-PRALKA
+      suszarka: AGD-SUSZARKA
+      lacznik: {model: 'Bosch WTZ27500 z wysuwaną półką', wym: [595, 574, 42], masa_kg: 4.5, cena: '412–459 zł',
+                zrodlo: 'https://media3.bosch-home.com/Documents/specsheet/pl-PL/WTZ27500.pdf'}
+      blenda: {spod: 1765, gora: 1877, wolne_cm2_min: 200}
+      szafka: {spod: 1880, plyta: 18, front: 19, polka: 2330}
+      bok_zdejmowany: [0, 1880]
+      odpowietrzenie_tyl: 60
+
+    blat:
+      kosz: [256, 400, 525]   # szer., gł., wys.; na wymiar, ok. 54 l
+      co02_przesuniecie: -350 # oś Y z −6870 na −7220, bliżej szafy RPral
+
+    przylacze:         # PR1 i gniazda za koszem 4, pod blatem
+      y: [-6780, -6590]
+      glebokosc: 165
+      oslona: {gr: 10, z: [100, 860]}   # dwie zdejmowane płyty, osobno nad CO02 i nad PR1
+      z: [380, 825]
+      zawor_z: 500
+      syfon_z: 600
+      polka_z: 670     # półka okapowa między wodą a gniazdami
+      gniazda_z: 755
+      petla_z: 850     # pętla węży za pralką, karta Bosch 800–1000
+      petla_zakres: [800, 1000]
+      przepust: [700, 100]   # wysokość osi i średnica otworu w lewym boku słupka
+      zrodlo: 'https://media3.bosch-home.com/Documents/9001644033_A.pdf, s. 17'
+
+    rama:              # koncepcja RS-1, bez weryfikacji konstruktora
+      plyta: [596, 640, 8]
+      mata: 2
+      kolo: [50, 25]
+      podnies: 8
+      masa_kg: 32
+      wysuw: 600
+      rozstaw_kol: [650, 536]
+      uchwyt_z: 900
+      srodek_pralki: 400   # założenie wysokości środka ciężkości od spodu urządzenia
+      srodek_suszarki: 420
+
+    suszarki:
+      model: Foxydry Fold 80, wersja składana w dół, biała
+      szerokosc: 820       # karta producenta dla wersji „Dół”
+      wysieg: 520          # 500 wg producenta + 20 na zawias, założenie
+      zlozona: 100
+      zwis: 520
+      ramka: 30
+      prety: 8
+      metry: 6.4
+      nosnosc_kg: 10
+      poziomy: [1000, 1850]
+      cena: '750 zł za dwie sztuki'
+      zrodlo: 'https://www.foxydry.com/pl-pl/products/foxydry-fold-skladana-suszarka-scienna'
+
+    polka_nad: {z: 2260, glebokosc: 300, grubosc: 30}
+
+    polki_ks1:
+      x: [12015, 12640]
+      glebokosc: 180
+      grubosc: 30
+      poziomy: [850, 1250, 1620, 2000]
+      szersza: {z: 850, x0: 12205, glebokosc: 260}   # miejsce na stację parową, poza wysięgiem suszarek
+      chemia_od: 1600
+      stacja: {model: 'stacja parowa do 400 × 220', wym: [400, 220, 290]}
+      nosnosc_kg: 30
+      rewizja_ks1: [11780, 12000, 150, 450]          # drzwiczki w osłonie pionu od strony suszarek
+
+    deska:
+      model: Brabantia C z podstawą na stację parową
+      blat: [1240, 450]
+      gora: 900
+      od_sciany: 120
+      y: [-6540, -5300]
+      stacja_y: [-5300, -5000]
+      zlozona: [490, 1600, 80]
+      przechowanie: {y0: -5425, glebokosc: 170, z: 0}   # stoi przy ścianie obok okna, bez wieszaka
+      masa_kg: 8.4
+      cena: '557–699 zł'
+      zrodlo: 'https://www.ceneo.pl/98887988'
+
+    punkty:            # przesunięte wobec W6, [x, y, z]
+      GN3: [11675, -6725, 755]
+      GN4: [11675, -6635, 755]
+      GN5: [11675, -6690, 1100]
+      GN6: [13645, -5520, 1100]
+      CO02: [11745, -7220, 490]
+      LS02: [11745, -7220, 780]
+      C430: [11745, -7220, 750]
+      PR1: [11715, -6685, 600]
+      Pr-LED1: [11990, -7325, 1654]
+      Pr-LED2: [11940, -5512, 2254]
+
+    osoba: {wzrost: 1750, bark: 0.82, chwyt: 0.39, zrodlo: 'Proporcje przyjęte do obliczeń, do próby 1:1.'}
+
+    progi: {droga: 900, osoba: 600, prasowanie: 750, luz_suszarki: 5, luz_nisza: 9, kosze_luz: 10, kosze_nad: 300, blat_min: 1080,
+            wywrocenie_stopnie: 10, sila_zapas: 3}

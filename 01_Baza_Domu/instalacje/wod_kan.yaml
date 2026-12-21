@@ -43,18 +43,18 @@ sanitarne:
     zrodlo: P4 F — ZGODA Z-4
   PR1:
     pom: '1.03'
-    opis: Pralka i kondensat suszarki przy KS1. Zawór i syfon za zdejmowaną maskownicą R07 od strony okna. Węże z zapasem 700 mm na wysuw serwisowy tacy. Sprawdzić węże, wysokość odpływu i wyprowadzenie rewizji KS1 +300 do R07.
+    opis: Pralka i kondensat suszarki. Zawór +500 i syfon +600 pod blatem za koszem 4, za zdejmowaną osłoną. Pętla węży za pralką +850 (karta Bosch 800–1000). Odpływ DN50 do kolektora KA pod posadzką wzdłuż SW09.
     xy:
-    - 12520
-    - -5025
-    h: 1100
+    - 11715
+    - -6685
+    h: 600
     dn: 50
     zw: true
     cw: false
     cyrk: false
     dl_kan_m: 0.7
     pion: KS1
-    zrodlo: WK-01 i założenie 1.03 W5 do uzgodnienia z IS
+    zrodlo: 1.03 W7 zatwierdzona 2026-12-21 (RAPORT_W7.md), trasa ZW i odejście DN50 do uzgodnienia z IS
   WP1:
     pom: '1.03'
     opis: Wpust podłogowy HL510NPr Ø50 suchy syfon w strefie mokrej przed pralką/suszarką (ochrona przy AGD i CO02)

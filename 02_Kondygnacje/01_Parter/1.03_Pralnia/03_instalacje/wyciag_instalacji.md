@@ -2,22 +2,23 @@
 
 > Wygenerowano automatycznie przez `scal_dom.py` z centralnej bazy domu (`01_Baza_Domu/instalacje/`). **Nie edytuj tego pliku ręcznie.**
 
-## 1. Elektryka, oświetlenie i Smart Home (21 punktów)
+## 1. Elektryka, oświetlenie i Smart Home (22 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
-| `C430` | H | 11745, -6870, 750 | E | RPral | — / GW-RPral | Odcinek RS-485 do LS02 z RPral na SW09. Przepust poza strefą armatury do uzgodnienia. |
-| `CO02` | H | 11745, -6870, 490 | E | LS02 | — / siłowniki ← LS02 | Rozdzielacz 12 obwodów na SW09, za trzema koszami przy pralce. Panel zdejmowany. |
+| `C430` | H | 11745, -7220, 750 | E | RPral | — / GW-RPral | Odcinek RS-485 do LS02 z RPral na SW09. Przepust poza strefą armatury do uzgodnienia. |
+| `CO02` | H | 11745, -7220, 490 | E | LS02 | — / siłowniki ← LS02 | Rozdzielacz 12 obwodów na SW09 przy szafie RPral, za koszami 1–2. Osłona zdejmowana. |
 | `CZ1` | K | 12950, -6400, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / IO1.DI07 | Czujnik obecności PIR/HF 24V DC na suficie (automatyczne światło przy wejściu z koszem) |
-| `GN3` | G | 11675, -6051, 320 | E | RPral | RPral-Q05 / — | Pralka, dostęp przez wypinaną szufladę pod podestem od strony koszy. Wtyczkę wyjąć przed wysunięciem tacy. |
-| `GN4` | G | 11675, -5427, 320 | E | RPral | RPral-Q06 / — | Suszarka, dostęp przez wypinaną szufladę pod podestem przy oknie. Wtyczkę wyjąć przed wysunięciem tacy. |
-| `GN5` | G | 11675, -6600, 1100 | E | RPral | RPral-Q07 / — | Gniazdo nad blatem po stronie pralki, poza strefą prętów do suszenia |
+| `GN3` | G | 11675, -6725, 755 | E | RPral | RPral-Q05 / — | Pralka. Pod blatem za koszem 4, nad półką okapową, IP44, RCBO. Dostęp po wyjęciu kosza 4 i zdjęciu osłony. |
+| `GN4` | G | 11675, -6635, 755 | E | RPral | RPral-Q06 / — | Suszarka. Pod blatem za koszem 4 obok GN3, IP44, RCBO. Dostęp jak do GN3. |
+| `GN5` | G | 11675, -6690, 1100 | E | RPral | RPral-Q07 / — | Gniazdo nad blatem przy zsypie, odsunięte od boku słupka AGD. |
 | `GN54` | G | 13645, -7300, 300 | W | RPral | RPral-Q07 / — | Gniazdo gospodarcze poza otwartym skrzydłem D-1.03 |
-| `GN6` | G | 13645, -6400, 1100 | W | RPral | RPral-Q07 / — | Podwójne gniazdo żelazka obok nasady składanej deski, poza jej ruchem |
+| `GN6` | G | 13645, -5520, 1100 | W | RPral | RPral-Q07 / — | Podwójne gniazdo stacji parowej obok okna, nad złożoną deską, poza jej ruchem. |
 | `KL-1.03` | K | 12460, -8304, 1050 | N | RPral | SELV 24V / IO1.DI08 | Przycisk 2-klaw. przy drzwiach po lewej (SW10): k1 ręczne Pr1/LED, k2 BOOST wentylacji |
 | `KT02` | T | 13060, -4780, 1100 | S | SATEL | — (SATEL) / Z02 | Kontaktron okna północnego O3-1.03 |
-| `LS02` | H | 11745, -6870, 780 | E | RPral | RPral-Q15 / Modbus → GW-RPral (C430) | Listwa LS02 w komorze CO02 pod blatem, położenie do potwierdzenia IS/WE. |
+| `LS02` | H | 11745, -7220, 780 | E | RPral | RPral-Q15 / Modbus → GW-RPral (C430) | Listwa LS02 w komorze CO02 pod blatem przy szafie RPral, położenie do potwierdzenia IS/WE. |
 | `PS24-RPral` | G | 11940, -8010, 1260 | E | RPral | RPral-Q16 / — | PS24 i DC-UPS RPral. Pole akumulatorów oddzielnie do uzgodnienia WE. |
-| `Pr-LED` | LED | 11990, -5730, 1660 | E | RPral | RPral-Q01 / IO1.DO05/lok. | LED 3000 K CRI≥95 pod pierwszą regulowaną półką +1660, oświetla blat nad AGD. Zachować zapas przewodu. |
+| `Pr-LED` | LED | 11990, -7325, 1654 | E | RPral | RPral-Q01 / IO1.DO05/lok. | LED 3000 K CRI≥95 pod szafką otwartą nad blatem, odcinek 600. Zasilacz lokalny wspólny z Pr-LED2. |
+| `Pr-LED2` | LED | 11940, -5512, 2254 | E | RPral | RPral-Q01 / IO1.DO05/lok. | LED 3000 K CRI≥95 pod półką +2260 nad suszarkami, odcinek 760. Wspólny obwód i zasilacz z Pr-LED. |
 | `Pr1a` | L | 12950, -5650, 2800 | SUFIT | RPral | RPral-Q01 / IO1.DO05 | Oprawa sufitowa natynkowa LED IP44 1200 lm 3000K (strefa pralki, suszarki i deski) |
 | `Pr1b` | L | 12950, -7150, 2800 | SUFIT | RPral | RPral-Q01 / IO1.DO05 | Oprawa sufitowa natynkowa LED IP44 1200 lm 3000K (strefa blatu, zsypu i szafki z RPral) |
 | `TH01` | H | 12460, -8304, 1560 | N | RPral | — / GW-RPral (RS-485) | Czujnik RH/T Modbus RTU (auto-BOOST rekuperacji W-1.03 przy suszeniu prania!) |
@@ -30,7 +31,7 @@
 ## 2. Instalacje sanitarne WOD-KAN (2 przyborów)
 | ID | Przybór | DN [mm] | ZW / CW / Cyrk. | h [mm] | Pion | Źródło |
 |---|---|---|---|---|---|---|
-| `PR1` | Pralka i kondensat suszarki przy KS1. Zawór i syfon za zdejmowaną maskownicą R07 od strony okna. Węże z zapasem 700 mm na wysuw serwisowy tacy. Sprawdzić węże, wysokość odpływu i wyprowadzenie rewizji KS1 +300 do R07. | DN50 | TAK / — / — | 1100 | KS1 | WK-01 i założenie 1.03 W5 do uzgodnienia z IS |
+| `PR1` | Pralka i kondensat suszarki. Zawór +500 i syfon +600 pod blatem za koszem 4, za zdejmowaną osłoną. Pętla węży za pralką +850 (karta Bosch 800–1000). Odpływ DN50 do kolektora KA pod posadzką wzdłuż SW09. | DN50 | TAK / — / — | 600 | KS1 | 1.03 W7 zatwierdzona 2026-12-21 (RAPORT_W7.md), trasa ZW i odejście DN50 do uzgodnienia z IS |
 | `WP1` | Wpust podłogowy HL510NPr Ø50 suchy syfon w strefie mokrej przed pralką/suszarką (ochrona przy AGD i CO02) | DN50 | — / — / — | 0 | KS1 | PW IS + 1.03 W2 |
 
 ## 3. Ogrzewanie podłogowe / ścienne i chłodzenie (1 pętli)

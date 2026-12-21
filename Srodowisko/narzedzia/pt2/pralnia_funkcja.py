@@ -1,4 +1,7 @@
-"""1.03 • obwiednie funkcji z danych domu i pomieszczenia. Wszystkie miary w mm."""
+"""1.03 • obwiednie funkcji W6 z archiwum W6/pokoj_W6.yaml (W6 zastąpiona przez W7 2026-12-21). Wszystkie miary w mm.
+
+Archiwum zawiera migawkę punktów i wody pralni sprzed wpisania W7 do bazy domu, więc kontrole W6 i porównania W6/W7
+liczą się na danych W6. Obowiązujący układ (W7) jest w pokoj.yaml → funkcja_pralni.w7 i w bazie instalacji."""
 import json
 from pathlib import Path
 
@@ -8,6 +11,7 @@ from shapely.geometry import LineString, Point, box
 
 ROOT = Path(__file__).resolve().parents[3]
 ROOM = ROOT / '02_Kondygnacje/01_Parter/1.03_Pralnia'
+W6 = ROOM / 'W6'
 BASE = ROOT / '01_Baza_Domu'
 DATA = ROOT / 'Srodowisko/dane'
 
@@ -23,7 +27,7 @@ def bounds(row):
 
 class Pralnia:
     def __init__(self):
-        room = read(ROOM / 'pokoj.yaml')
+        room = read(W6 / 'pokoj_W6.yaml')
         self.rows = room['meble']
         self.f = room['funkcja_pralni']
         self.limits = read(DATA / 'wymagania.yaml')['pralnia']
@@ -40,6 +44,9 @@ class Pralnia:
         self.window = self.b['otwory']['O3-1.03']
         self.points = json.loads((BASE / 'instalacje/punkty_parter_baza.json').read_text('utf8'))['punkty']
         self.water = read(BASE / 'instalacje/wod_kan.yaml')['sanitarne']
+        snap = room['migawka_bazy_w6']                          # punkty i woda 1.03 w stanie W6
+        self.points = {k: v for k, v in self.points.items() if v[0] != '1.03'} | snap['punkty']
+        self.water = self.water | snap['woda']
         self.vent = read(BASE / 'instalacje/wentylacja_ac.yaml')['wentylacja']['W-1.03']
 
     @property
@@ -360,17 +367,19 @@ class Pralnia:
 
 
 def scenariusze_pralni(meble):
-    p = Pralnia()
-    if any(meble[k] != v for k,v in p.rows.items()):
+    """Scenariusze 1.03 do zestawienia ergonomii domu — układ W7 z pokoj.yaml (zatwierdzony 2026-12-21)."""
+    from pralnia_w7 import PralniaW7
+    room = read(ROOM / 'pokoj.yaml')
+    if any(meble.get(k) != v for k, v in room['meble'].items()):
         raise ValueError('1.03 wymaga ponownego scalenia modelu')
-    m, lim = p.measures(), p.limits
-    issues = p.errors()
-    if issues:
-        raise ValueError('1.03 W6: '+', '.join(issues))
-    return [
-        ['SC-05','1.03','Przeładunek, oba bębny otwarte do 90°',m['otwarte'],lim['osoba'],'OK',f"Deska złożona. Zamknięte AGD {m['agd']} mm, prasowanie {m['prasowanie']} mm."],
-        ['SC-06','1.03','Odbiór WK-01 i wyjęcie kosza z posadzki',m['kosz'],lim['osoba'],'OK',f"Kosze pod blatem {m['blat']} mm."],
-        ['SC-07','1.03','Obsługa CO02 i RPral na SW09',m['serwis'],lim['droga'],'OK',f"CO02 po odstawieniu 3 koszy. RPral oddzielnie przy wejściu, do oceny WE. Pralka wysuwana o {p.slides['wysuw']} mm, za nią {m['tyl']:.0f} mm od strony blatu."]]
+    p = PralniaW7()
+    if issues := p.errors():
+        raise ValueError('1.03 W7: '+', '.join(issues))
+    sc = {q['nr']: q for q in p.scenariusze()}
+    row = lambda i, nr, txt: [i, '1.03', sc[nr]['nazwa'], sc[nr]['mm'], sc[nr]['prog'], 'OK', txt or sc[nr]['opis']]
+    return [row('SC-05', 3, 'Słupek W7: drzwi pralki i suszarki otwarte do 90°, deska złożona.'),
+            row('SC-06', 2, 'Odbiór z klapy WK-01 i kosze 256 × 400 × 525 pod blatem.'),
+            row('SC-07', 11, 'RPral, CO02 przy szafie i PR1 z gniazdami za koszem 4. Serwis słupka: ' + f"{sc[9]['mm']} mm przy wysuniętym słupku.")]
 
 
 if __name__ == '__main__':

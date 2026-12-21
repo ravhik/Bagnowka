@@ -1,6 +1,6 @@
 """1.03 W7 • geometria słupka AGD, suszarek, półek i przyłączy oraz 12 scenariuszy. Wymiary w mm.
 
-Dane w 1.03_Pralnia/W7/w7.yaml, elementy bez zmian z pokoj.yaml (W6). Nie zapisuje do bazy domu."""
+Układ W7 w 1.03_Pralnia/pokoj.yaml → funkcja_pralni.w7 (zatwierdzony 2026-12-21), elementy bez zmian i punkty sprzed W7 z archiwum W6."""
 import math
 from itertools import combinations
 
@@ -9,7 +9,6 @@ from shapely.ops import unary_union
 
 from pralnia_funkcja import ROOM, Pralnia, read
 
-W7 = ROOM/'W7'
 
 
 def styk(p, q):
@@ -20,7 +19,7 @@ def styk(p, q):
 class PralniaW7(Pralnia):
     def __init__(self):
         super().__init__()
-        self.c = read(W7/'w7.yaml')
+        self.c = read(ROOM/'pokoj.yaml')['funkcja_pralni']['w7']
         s = self.c['slupek']
         g = super().shapes
         self.g = {k: g[k] for k in ('R-TECH', 'R02', 'R00')}

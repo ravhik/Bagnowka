@@ -160,6 +160,32 @@ produkty:
     nosnosc_kg: 227
     mat: stal ocynkowana
     status: W6 referencja do wysuwu serwisowego pralki i suszarki, dobór ślusarza, brak wyceny
+  AGD-LACZNIK:
+    kat: AGD
+    prod: Bosch
+    model: WTZ27500, łącznik pralki i suszarki z wysuwaną półką
+    wym: 595×574×42
+    masa_kg: 4.5
+    cena: 412–459 zł
+    status: W7 zatwierdzona 2026-12-21, słupek AGD w 1.03
+    zrodlo: https://media3.bosch-home.com/Documents/specsheet/pl-PL/WTZ27500.pdf
+  SUSZ-FOXYDRY-80:
+    kat: Wyposażenie
+    prod: Foxydry
+    model: Fold 80, suszarka ścienna składana w dół, biała, 8 prętów (6,4 m), 10 kg
+    wym: 820×520×100
+    cena: ok. 375 zł za sztukę
+    status: W7 zatwierdzona 2026-12-21, dwie sztuki na +1000 i +1850; wysięg 500 wg producenta + 20 na zawias (założenie). Zmierzyć ramę przed zamówieniem stolarki.
+    zrodlo: https://www.foxydry.com/pl-pl/products/foxydry-fold-skladana-suszarka-scienna
+  DESKA-BRABANTIA-C:
+    kat: Wyposażenie
+    prod: Brabantia
+    model: deska do prasowania C 124 × 45 z podstawą na stację parową
+    wym: 1240×450×900
+    masa_kg: 8.4
+    cena: 557–699 zł
+    status: W7 zatwierdzona 2026-12-21, złożona stoi przy ścianie obok okna
+    zrodlo: https://www.ceneo.pl/98887988
     zrodlo: 'https://uk.rs-online.com/web/p/rack-rails/8765875, wymiary i obciążenia serii https://www.albeco.com.pl/pl/katalog/preview/accuride_DP9301-epc.pdf'
   AGD-LODOWKA:
     kat: AGD

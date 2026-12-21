@@ -185,6 +185,77 @@ for k, info in oprawy_pt1.items():
     oprawy_pt2[k] = list(info) + [pid, mdesc]
 
 
+# ---------------------------------------------------------------- 1.03 Pralnia W7 (zatwierdzona 2026-12-21)
+# Wymiary z pokoj.yaml → funkcja_pralni (klucze W6 bez zmian: blat, wiszaca, zsyp; układ W7 w podkluczu w7).
+# Układ lokalny formatek: x wzdłuż ściany od początku wiersza, y = 0 przy froncie, y = d przy ścianie.
+def pralnia_w7_blat(des, f, y, w, d, h):
+    """Blat do boku słupka, szafka otwarta, odbiór zsypu i zdejmowane osłony CO02/PR1 pod blatem."""
+    cfg, w7 = f['blat'], f['w7']
+    des(0, w, 0, d, h-cfg['gr'], h, 'dab', 'blat nad koszami')
+    cb = f['wiszaca']
+    c0, c1 = (v-y for v in cb['y'])
+    z0, z1 = cb['z']
+    tp, cd = cb['plyta'], cb['glebokosc']
+    tyl = d-cb['plecy']
+    for side in (c0, c1-tp):
+        des(side, side+tp, d-cd, d, z0, z1, 'len', 'bok szafki otwartej')
+    for zz in (z0, z1-tp):
+        des(c0+tp, c1-tp, d-cd, tyl, zz, zz+tp, 'len', 'wieniec szafki otwartej')
+    des(c0+tp, c1-tp, tyl, d, z0, z1, 'len', 'plecy szafki otwartej')
+    for zz in cb['polki']:
+        des(c0+tp, c1-tp, d-cd+5, tyl, zz, zz+cb['polka_gr'], 'dab', f'półka szafki otwartej +{zz}')
+    ch = f['zsyp']
+    width, depth = ch['odbiornik']
+    c = ch['os'][1]-y
+    a, b = c-width/2, min(c+w7['zsyp']['bok_od_osi'], w)      # prawą ścianką odbioru jest lewy bok słupka
+    t_p, za, zb = ch['plyta'], ch['spod'], ch['gora']
+    des(a, a+t_p, d-depth+t_p, d, za, f['technika']['przegroda'][5], 'len', 'bok zsypu')
+    des(a, b, d-depth, d-depth+t_p, zb, f['technika']['przegroda'][5], 'len', 'osłona rewizyjna WK-01')
+    des(a+2, b-2, d-depth, d-depth+t_p, za+3, zb-3, 'len', 'klapa odbioru')
+    p = w7['przylacze']
+    o = p['oslona']
+    yo = d-p['glebokosc']
+    s = p['y'][0]-y-5
+    des(2, s-1, yo-o['gr'], yo, o['z'][0], o['z'][1], 'len', 'osłona CO02 zdejmowana')
+    des(s+1, w-2, yo-o['gr'], yo, o['z'][0], o['z'][1], 'len', 'osłona PR1 i gniazd zdejmowana')
+    des(s+1, w-2, yo, d, p['polka_z'], p['polka_z']+18, 'len', 'półka okapowa między wodą a gniazdami')
+
+
+def pralnia_w7_slupek(des, f, w, d, h):
+    """Słupek AGD: boki, blenda wentylacyjna i szafka nad suszarką. Pralka, łącznik i suszarka to produkty."""
+    s = f['w7']['slupek']
+    b, bp = s['bok'], s['bok_prawy']
+    zd = s['bok_zdejmowany'][1]
+    des(0, b, 0, d, 0, h, 'len', 'lewy bok słupka, wspólny z zsypem')
+    des(w-bp, w, 0, d, 0, zd, 'len', 'prawy bok HPL 12 zdejmowany')
+    des(w-bp, w, 0, d, zd, h, 'len', 'prawy bok nad szafką')
+    bl, sz = s['blenda'], s['szafka']
+    tyl = d-s['odpowietrzenie_tyl']
+    des(b, w-bp, 0, sz['front'], bl['spod'], bl['gora'], 'len', 'blenda wentylacyjna')
+    des(b, w-bp, sz['front'], tyl, sz['spod'], sz['spod']+sz['plyta'], 'len', 'wieniec dolny szafki nad słupkiem')
+    des(b, w-bp, sz['front'], tyl, h-sz['plyta'], h, 'len', 'wieniec górny szafki nad słupkiem')
+    des(b, w-bp, sz['front']+5, tyl, sz['polka'], sz['polka']+sz['plyta'], 'len', f"półka szafki nad słupkiem +{sz['polka']}")
+    des(b+2, w-bp-2, 0, sz['front'], sz['spod']+3, h-3, 'len', 'front szafki nad słupkiem')
+
+
+def pralnia_w7_polki(des, f, t, w, d, h):
+    """Półka dębowa nad suszarkami ściennymi albo półki przy osłonie KS1 (dolna poszerzona na stację parową)."""
+    w7 = f['w7']
+    if t == 'suszarki_scienne':
+        q = w7['polka_nad']
+        des(0, w, d-q['glebokosc'], d, q['z'], q['z']+q['grubosc'], 'dab', f"półka nad suszarkami +{q['z']}")
+        return
+    p = w7['polki_ks1']
+    q, g = p['szersza'], p['grubosc']
+    for z in p['poziomy']:
+        if z == q['z']:
+            des(0, q['x0']-p['x'][0], 0, d, z, z+g, 'dab', f'półka KS1 +{z}')
+            des(q['x0']-p['x'][0], w, d-q['glebokosc'], d, z, z+g, 'dab', f'półka KS1 +{z} poszerzona na stację')
+        else:
+            des(0, w, 0, d, z, z+g, 'dab', f'półka KS1 +{z}')
+
+
+
 # Generator formatek stolarskich (w tym PEŁNE WNĘTRZA SZAF 1.06 i 1.12 oraz poprawione 1.03!) dla FreeCAD STEP/FCStd
 def build_joinery_panels():
     """Generuje wolne od przenikań formatki stolarskie (płyty 18/19/20 mm) w układzie światowym dla FreeCAD 1.1.4."""
@@ -194,7 +265,7 @@ def build_joinery_panels():
         pom, t, x, y, w0, d0, h, f, opis, etap, prod = a
         if t not in ('okladzina', 'okladzina_w3', 'konsola', 'konsola_w3', 'szafa_u', 'szafa_gosp', 'szafa_pok', 'szafa_gard', 'szafa_syp',
                      'blok_wiat', 'siedz_wneka', 'szafka_buty',
-                     'zrzut_kosz', 'blat_kosze', 'pralka_susz', 'szafa_pralni', 'zlew_gosp', 'biurko', 'regal_gab', 'umyw_podw', 'stelaz_laz', 'stelaz_wc',
+                     'zrzut_kosz', 'blat_kosze', 'pralka_susz', 'suszarki_scienne', 'polki_ks1', 'szafa_pralni', 'zlew_gosp', 'biurko', 'regal_gab', 'umyw_podw', 'stelaz_laz', 'stelaz_wc',
                      'szafka_noc', 'komoda_rtv', 'sciana_tv75', 'umyw_wc', 'szafa_el_zab', 'przedscianka_co'):
             continue
         rot = {'S': 0, 'N': 180, 'E': 90, 'W': 270}[f]
@@ -269,6 +340,12 @@ def build_joinery_panels():
                     des(aa + 2, bb - 2, 0, 19, 2184, h - 3, mat_f, f'nadstawka-{j+1}')
                 else:
                     des(aa + 2, bb - 2, 0, 19, 103, h - 3, mat_f, f'front-{j+1}')
+        elif t == 'blat_kosze' and Y['funkcje_pom'][pom].get('wersja') == 'W7':
+            pralnia_w7_blat(des, Y['funkcje_pom'][pom], y, w, d, h)
+        elif t == 'pralka_susz' and Y['funkcje_pom'].get(pom, {}).get('wersja') == 'W7':
+            pralnia_w7_slupek(des, Y['funkcje_pom'][pom], w, d, h)
+        elif t in ('suszarki_scienne', 'polki_ks1'):
+            pralnia_w7_polki(des, Y['funkcje_pom'][pom], t, w, d, h)
         elif t == 'blat_kosze':
             f = Y['funkcje_pom'][pom]
             cfg = f['blat']

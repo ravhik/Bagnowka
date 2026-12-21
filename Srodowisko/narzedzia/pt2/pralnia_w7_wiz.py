@@ -1,11 +1,13 @@
-"""Eksport sceny W7 do Blendera i kopiowanie obejrzanych arkuszy oraz kadrów do katalogu rewizji (--publikuj)."""
+"""Eksport sceny W7 do Blendera i kopiowanie obejrzanych arkuszy oraz kadrów do 01_funkcja i 02_wnetrze pralni (--publikuj).
+W7 jest wersją obowiązującą od 2026-12-21; usuwa tylko poprzednie pliki W7, nie rusza archiwum W6."""
 import argparse
 import json
 import shutil
 
 import pralnia_wiz
 from pralnia_funkcja import ROOT
-from pralnia_w7 import W7, PralniaW7
+from pralnia_funkcja import ROOM
+from pralnia_w7 import PralniaW7
 
 OUT = ROOT/'Srodowisko/_build/W7'
 
@@ -39,15 +41,15 @@ def publikuj(width=1920):
     kadry = sorted((OUT/'widoki'/str(width)).glob('W7_*.png'))
     if len(kadry) != 10:
         raise ValueError(f'Oczekiwano 10 kadrów, jest {len(kadry)}')
-    for stary in [*(W7/'01_funkcja').glob('F-*'), *(W7/'02_wnetrze').glob('W7_*.png')]:
+    for stary in [*(ROOM/'01_funkcja').glob('F-1.03_*_W7_*'), *(ROOM/'02_wnetrze').glob('W7_*.png')]:
         stary.unlink()
     for nr, nazwa in NAZWY.items():
         for ext in ('.dwg', '.pdf'):
             if (OUT/(nr+ext)).stat().st_mtime < (OUT/(nr+'.dxf')).stat().st_mtime:
                 raise ValueError(f'{nr}{ext} starszy niż DXF')
-            shutil.copyfile(OUT/(nr+ext), W7/'01_funkcja'/(nazwa+ext))
+            shutil.copyfile(OUT/(nr+ext), ROOM/'01_funkcja'/(nazwa+ext))
     for f in kadry:
-        shutil.copyfile(f, W7/'02_wnetrze'/f.name)
+        shutil.copyfile(f, ROOM/'02_wnetrze'/f.name)
         print(f.name)
 
 
