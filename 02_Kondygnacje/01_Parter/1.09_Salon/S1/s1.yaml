@@ -1,0 +1,75 @@
+# 1.09 Salon, koncepcja S1 etap 1. Wymiary w mm, układ domu. Ściany, okno, kominek i jadalnia z bazy domu.
+# S1 nie zasila jeszcze scal_dom.py, pokoj.yaml pozostaje w wersji PT02 do akceptacji.
+rewizja: S1
+etap: 1
+data: '2026-12-21'
+zrodlo: 'Ankieta 02 i 03, podsumowanie spotkania 09.11.2026 (wariant salonu 1, kominek v3), odpowiedzi inwestora 2026-12-21.'
+
+ustalenia:
+  zaslony: 'karnisz z LED i zasłony zostają mimo żaluzji fasadowej'
+  tv_max: 100
+  audio: 'dwie kolumny stereo i rezerwa na subwoofer'
+  meble: 'wszystkie nowe'
+  osoby: 5
+  sofa: 'modułowa, zaokrąglona, nowoczesna'
+
+drzwi_ru:            # skrzydło RU w przeszkleniu O5, zawias od strony FIX (do potwierdzenia)
+  zawias: [11935, -17305]
+  szer: 900
+
+sofa:
+  plecy_x: 9325
+  glebokosc: 970      # Saga: część główna 97 cm (karta układów Wanat)
+  y: [-17050, -13880]  # zestawienie 3 siedziska + otomana 317 × 167
+  szezlong: {dl: 1670, szer: 1030}
+  nogi: 120
+  siedzisko: 420
+  oparcie: [780, 980]   # bez zagłówka / z podniesionym zagłówkiem
+  miejsca: [-14380, -15040, -15700]   # osie miejsc siedzących na części prostej
+  oko: [520, 1050]                    # od pleców i nad posadzką, osoba 175 cm w głębokiej sofie
+
+fotelik: {xy: [10200, -13300], swieta_xy: [11500, -14150], wym: [720, 740, 780], oko: 1100, model: 'mały fotel kubełkowy, np. Noti Clapp 72 × 74'}
+pufa: {xy: [10150, -13350], d: 700, h: 430, model: 'pufa ze schowkiem na koce'}
+stolik: {xy: [11080, -15000], wym: [650, 1150, 380], model: 'owalny dąb 115 × 65'}
+dywan: {x: [9900, 11900], y: [-16560, -13560], gr: 12}   # 200 × 300, poza polem skrzydła RU
+
+tv:
+  os_y: -15060
+  wym: [2235, 1286, 90]
+  spod: 530          # oś ekranu +117 jak w PT02 (oko na sofie 105–115)
+  model: 'Hisense 100U7K, referencja wymiarów 100″'
+  zrodlo: 'https://www.displayspecifications.com/en/model/77633522'
+panel_tv: {y: [-16300, -13820], z: [520, 2380], gl: 70, kolor: sciana, led: [gora, dol]}
+rtv: {y: [-16300, -13820], gl: 450, h: 450, nogi: 100, cokol: 60, moduly: 4}
+kolumny: {y: [-16450, -13670], wym: [220, 330, 1000], od_sciany: 40}
+fikus: {xy: [13105, -16810], r: 300, donica: [460, 420]}   # r to korona, kolizje liczone dla donicy
+
+choinki:
+  A: {xy: [11470, -16690], d: 800, h: 2100, opis: 'przed przeszkleniem salonu, między szezlongiem a drzwiami tarasowymi'}
+  B: {xy: [9725, -13115], d: 900, h: 2100, opis: 'narożnik salonu przy oknie jadalni, wąska choinka'}
+
+kominek_strefa: 800   # wolne przed szybą, typowa strefa promieniowania wkładu, potwierdzić w karcie wkładu
+
+sofy:   # wym: długość wzdłuż ściany, wysięg otomany/szezlonga, głębokość części głównej; szer. otomany
+  - {kod: SAGA, model: 'Meble Wanat Saga', uklad: '3 siedziska + otomana (zestawienie 309–362 × 167)', wym: [3170, 1670, 970], otomana: 1030,
+     wys: '76–97', nogi: 'metalowe, wysokie', robot: true, zaglowki: true, modulowa: true,
+     cena: 'od 8 250 zł (układ 276 × 167); 317 × 167 wycena w salonie',
+     cechy: 'zaokrąglone boki, ruchome zagłówki, poduszki lędźwiowe, na nóżkach; producent polski, szyje na zamówienie',
+     gdzie: 'salony firmowe Meble Wanat (lista: meble-wanat.pl)',
+     url: 'https://meble-wanat.pl/saga-nowoczesna-sofa-z-funkcja-regulacji/', karta: 'https://meble-wanat.pl/wp-content/uploads/2025/08/Saga.pdf'}
+  - {kod: SOFIA, model: 'Westwing Sofia', uklad: 'moduły + moduł szezlonga 160 × 103', wym: [3190, 1600, 1030], otomana: 1030,
+     wys: '72', nogi: 'niskie, 2,5 cm', robot: false, zaglowki: false, modulowa: true,
+     cena: 'ok. 10 800 zł (zestaw narożny 4-os. 319 × 298); układ z szezlongiem do wyceny',
+     cechy: 'organiczne, obłe moduły; brak regulacji zagłówka',
+     gdzie: 'sklep internetowy Westwing, bezpłatne próbki tkanin',
+     url: 'https://www.westwing.pl/narozna-sofa-moduowa-sofia-4-osobowa-153741.html'}
+  - {kod: WOLKE, model: 'Westwing Wolke', uklad: '4-osobowa prosta, bez szezlonga', wym: [3430, 0, 1180], otomana: 0,
+     wys: '65', nogi: 'niskie, 2 cm', robot: false, zaglowki: false, modulowa: true,
+     cena: 'ok. 11 400 zł (4-os. 343 × 118)',
+     cechy: 'miękka, obła bryła, siedzisko 84 cm głębokości i 41 wysokości',
+     gdzie: 'sklep internetowy Westwing, bezpłatne próbki tkanin',
+     url: 'https://www.westwing.pl/wolke/'}
+
+robot: {przeswit: 100}   # Roborock pod meblami
+osoba: 600
+progi: {droga: 900, przejscie: 600, sofa_stolik: 400, kat_tv: 35, fov: [30, 40]}
