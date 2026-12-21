@@ -35,7 +35,7 @@ def materialy(pora):
         "podloga": RS.drewno("P2 deska dąb", "BC9A72", "x", .38, deska=(2000, 180)),
         "gres": RS.lakier("P1 gres jasny", "D9D3C9", .45, ziarno=.03),
         "spiek": RS.lakier("Spiek jasny", "E6E0D6", .32, ziarno=.05),
-        "boucle": RS.tkanina("Saga tkanina strukturalna", "D9D1C3", sheen=.5, skala=420, wyp=1.2, szorst=.95, plamy=.05),
+        "boucle": RS.tkanina("Sofia tkanina strukturalna", "D9D1C3", sheen=.5, skala=420, wyp=1.2, szorst=.95, plamy=.05),
         "fotel": RS.tkanina("Fotelik bouclé", "CBBCA6", sheen=.55, skala=380, wyp=1.4, szorst=.95, plamy=.05),
         "dab_x": RS.drewno("Dąb naturalny mat (x)", "C39C6E", "x", .42), "dab_y": RS.drewno("Dąb naturalny mat (y)", "C39C6E", "y", .42),
         "dab_perf": RS.drewno("Dąb perforowany", "A98560", "y", .5),
@@ -135,6 +135,35 @@ def sofa(M, zaglowki=(1, 1, 0)):
         o = RS.miekki(f"SAG_poduszka{k}", (x0 + 300, yy - 230, 445, x0 + 440, yy + 230, 880), M[m], r=80, seg=6, subsurf=1, disp=.006, disp_skala=.1)
         o.rotation_euler = (0, math.radians(-14), math.radians(kat))
     RS.plachta("SAG_pled", M["pled"], x0 + 1150, x0 + sz["dl"] - 40, y0 + 200, ya - 60, 470, 300, zwis=50, gr=8, fala=(260, 7), puch=4, seed=6, nogi=False)
+
+
+def sofa_sofia(M):
+    """Westwing Sofia z szezlongiem 4-os.: obłe moduły na nóżkach 25 mm, szezlong od okna, podłokietnik od jadalni, puf jako podnóżek."""
+    s = D["sofa"]
+    x0, (y0, y1) = s["plecy_x"], s["y"]
+    gl, nogi, op, pl = s["glebokosc"], s["nogi"], s["oparcie"][0], s["podlokietnik"]
+    for xx in (x0 + 90, x0 + gl - 110):
+        for yy in (y0 + 90, y0 + 1600, y1 - 110):
+            RS.walec(f"SOF_noga{xx}{yy}", (xx, yy), 22, 0, nogi, M["czarny"], seg=16)
+    RS.miekki("SOF_baza", (x0, y0, nogi, x0 + gl, y1, 300), M["boucle"], r=110, seg=8, subsurf=1)
+    RS.miekki("SOF_oparcie", (x0, y0, nogi, x0 + 270, y1 - pl + 60, op), M["boucle"], r=130, seg=8, subsurf=1)
+    RS.miekki("SOF_podlokietnik", (x0, y1 - pl, nogi, x0 + gl, y1, 600), M["boucle"], r=105, seg=8, subsurf=1)
+    yy = y0
+    for i, m_ in enumerate(s["moduly"]):
+        a, b = yy + (25 if i == 0 else 4), yy + m_ - (4 if i < len(s["moduly"]) - 1 else pl + 4)
+        RS.miekki(f"SOF_siedzisko{i}", (x0 + 240, a, 290, x0 + gl - 15, b, s["siedzisko"]), M["boucle"], r=95, seg=8, subsurf=1)
+        yy += m_
+    for k, (yc, m, kat) in enumerate(((y1 - pl - 330, "poduszka1", 8), (-15060, "poduszka2", -5), (y0 + 380, "poduszka2", 6))):
+        o = RS.miekki(f"SOF_poduszka{k}", (x0 + 270, yc - 230, s["siedzisko"], x0 + 400, yc + 230, s["siedzisko"] + 420), M[m], r=90, seg=6, subsurf=1, disp=.006, disp_skala=.1)
+        o.rotation_euler = (0, math.radians(-12), math.radians(kat))
+    RS.plachta("SOF_pled", M["pled"], x0 + 300, x0 + gl + 40, y0 + 120, y0 + 900, s["siedzisko"] + 25, 250, zwis=60, gr=8, fala=(260, 7), puch=4, seed=6, nogi=True)
+    p = D.get("podnozek")
+    if p:
+        (px, py), (w, d, h) = p["xy"], p["wym"]
+        for xx in (px - w / 2 + 90, px + w / 2 - 90):
+            for yy in (py - d / 2 + 90, py + d / 2 - 90):
+                RS.walec(f"PUF_noga{xx}{yy}", (xx, yy), 20, 0, nogi, M["czarny"], seg=16)
+        RS.miekki("PUF_Sofia", (px - w / 2, py - d / 2, nogi, px + w / 2, py + d / 2, h), M["boucle"], r=120, seg=8, subsurf=1)
 
 
 def fotelik(M, xy=None, kat=None):
@@ -329,7 +358,10 @@ def scena(pora, opcje=()):
     M = materialy(pora)
     powloka(M)
     dywan(M)
-    sofa(M, (1, 1, 1) if pora != "dzien" else (1, 0, 1))
+    if D["sofa"].get("model") == "SOFIA":
+        sofa_sofia(M)
+    else:
+        sofa(M, (1, 1, 1) if pora != "dzien" else (1, 0, 1))
     fotelik(M)
     stolik(M)
     strefa_tv(M, pora)

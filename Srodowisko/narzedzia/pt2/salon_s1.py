@@ -70,6 +70,15 @@ class Salon:
         return Point(p['xy']).buffer(p['d']/2, 48)
 
     @property
+    def podnozek(self):
+        """Puf Sofia przy szezlongu (podnóżek), zaokrąglony jak moduły sofy."""
+        p = self.c.get('podnozek')
+        if not p:
+            return None
+        g = self.prostokat(p['xy'], p['wym'][0], p['wym'][1])
+        return g.buffer(-120, join_style='round').buffer(120, join_style='round')
+
+    @property
     def stolik(self):
         s = self.c['stolik']
         x, y = s['xy']
@@ -150,7 +159,8 @@ class Salon:
         s = self.c['sofa']
         ox, oz = s['oko']
         out = [(f'sofa {i+1}', (s['plecy_x']+ox, y, oz)) for i, y in enumerate(s['miejsca'])]
-        out.append(('szezlong', (s['plecy_x']+ox, s['y'][0]+s['szezlong']['szer']/2, oz-60)))
+        if s.get('otomana', True):                                  # Saga: osobne miejsce na wysuniętej otomanie
+            out.append(('szezlong', (s['plecy_x']+ox, s['y'][0]+s['szezlong']['szer']/2, oz-60)))
         f = self.c['fotelik']
         a = math.radians(self.kat_fotela-90)
         out.append(('fotelik', (f['xy'][0]-math.cos(a)*120, f['xy'][1]-math.sin(a)*120, f['oko'])))
@@ -170,6 +180,8 @@ class Salon:
         prosta, sz, sofa = self.sofa
         out = {'sofa': sofa, 'stolik': self.stolik, 'szafka RTV': self.rtv, 'fikus': self.fikus, 'kominek': self.komin,
                'kolumna L': self.kolumny[1], 'kolumna P': self.kolumny[0]}
+        if self.podnozek is not None:
+            out['podnóżek'] = self.podnozek
         out['fotelik' if wariant == 'fotelik' else 'pufa'] = self.fotelik if wariant == 'fotelik' else self.pufa
         if choinka:
             out['choinka'] = self.choinka(choinka)
@@ -218,7 +230,7 @@ class Salon:
     DROGI = {
         'jadalnia – drzwi tarasowe': ((10700, -12300), (12360, -17250), 'droga'),
         'jadalnia – miejsce 1 na sofie': ((10300, -12300), (10420, -14380), 'przejscie'),
-        'jadalnia – koniec szezlonga': ((10700, -12300), (11050, -16535), 'przejscie'),
+        'jadalnia – koniec szezlonga': ((10700, -12300), None, 'przejscie'),     # cel z danych: przy podnóżku albo końcu otomany
     }
 
     TRASY = {
@@ -231,7 +243,7 @@ class Salon:
         lim = self.c['progi']
         out = []
         for k, (st, cel, prog) in self.DROGI.items():
-            out.append(dict(nazwa=k, mm=self.przepust(st, cel, p), prog=lim[prog]))
+            out.append(dict(nazwa=k, mm=self.przepust(st, cel or self.cel_szezlongu, p), prog=lim[prog]))
         prosta, sz, sofa = self.sofa
         out.append(dict(nazwa='sofa – stolik', mm=round(sofa.distance(self.stolik)), prog=lim['sofa_stolik']))
         S, W = self.strefa_kominka()
@@ -240,6 +252,15 @@ class Salon:
         mebel = min(g.distance(szyba) for k, g in p.items() if k != 'kominek')
         out.append(dict(nazwa='szyba kominka – najbliższy mebel', mm=round(mebel), prog=self.c['kominek_strefa']))
         return out
+
+    @property
+    def cel_szezlongu(self):
+        """Miejsce, z którego siada się na szezlong: obok podnóżka (Sofia) albo przy końcu otomany (Saga)."""
+        if self.podnozek is not None:
+            b = self.podnozek.bounds
+            return (b[2]+150, (b[1]+b[3])/2)
+        s = self.c['sofa']
+        return (s['plecy_x']+s['szezlong']['dl']+75, s['y'][0]+s['szezlong']['szer']/2)
 
     def kolizje(self, przeszkody):
         k = list(przeszkody.items())
@@ -278,24 +299,25 @@ class Salon:
             okno = g.intersects(box(self.okno_jad['rect'][0], self.okno_jad['rect'][1], self.okno_jad['rect'][2], self.okno_jad['rect'][3]+150))
             out[k] = dict(c=c, kolizje=kol, zaslona=bool(zas), drzwi=self.drzwi_max_kat(g), okno_jadalni=okno,
                           od_sofy=g.distance(self.sofa[2]), od_krzesel=min(g.distance(k) for k in self.stol_swieta[1]),
-                          drogi={n: self.przepust(st, cel, p) for n, (st, cel, _) in self.DROGI.items()})
+                          drogi={n: self.przepust(st, cel or self.cel_szezlongu, p) for n, (st, cel, _) in self.DROGI.items()})
         return out
 
     def dopasowanie_sof(self):
         """Każdy model w tym samym miejscu (od strony okna): przejścia, kolizje, kąt, robot."""
-        base = dict(self.c['sofa'])
+        base, pod = dict(self.c['sofa']), self.c.get('podnozek')
         out = []
         for m in self.c['sofy']:
             dl, wys, gl = m['wym']
             y0 = base['y'][0]
-            self.c['sofa'] = dict(base, y=[y0, y0+dl], glebokosc=gl,
+            self.c['podnozek'] = pod if m['kod'] == 'SOFIA' else None        # puf Sofia tylko w zestawie Sofia
+            self.c['sofa'] = dict(base, y=[y0, y0+dl], glebokosc=gl, otomana=bool(wys),
                                   szezlong={'dl': wys or gl, 'szer': m['otomana'] or 1})
             p = self.przeszkody('fotelik')
             r = {d['nazwa']: d['mm'] for d in self.scenariusze('fotelik')}
             out.append(dict(m, koniec=y0+dl, kolizje=self.kolizje(p), drogi=r,
                             do_choinki_B=round(self.sofa[2].distance(self.choinka('B'))),
                             miejsca=(3 if dl < 3000 else 4)+(0 if wys else 0)))
-        self.c['sofa'] = base
+        self.c['sofa'], self.c['podnozek'] = base, pod
         return out
 
     def drzwi_wolne(self, wariant='fotelik'):
@@ -307,23 +329,25 @@ class Salon:
         pu = {d['nazwa']: d['mm'] for d in self.scenariusze('pufa')}
         f = {r['miejsce']: r for r in self.film()}
         kat = max(r['kat'] for r in f.values())
+        os_ = min(f.values(), key=lambda r: r['kat'])            # miejsce na osi ekranu
         rtv = self.e-self.c['rtv']['gl']
         szuflada = round(rtv-400-self.stolik.bounds[2])
         zas = round(self.sofa[2].bounds[1]-self.karnisz['rect'][3])
         d = self.drzwi_wolne()
         L = self.c['progi']
         return [
-            (1, 'Film, 5 osób, ekran 100″', f"{f['sofa 2']['odl']/1000:.2f} m".replace('.', ','), '1,2–1,9 × przekątna',
-             f"Pole widzenia {f['sofa 2']['fov']:.0f}° ze środka sofy. Największy kąt do osi ekranu {kat:.0f}° (fotelik). Oś ekranu +"
+            (1, 'Film, 5 osób, ekran 100″', f"{os_['odl']/1000:.2f} m".replace('.', ','), '1,2–1,9 × przekątna',
+             f"Pole widzenia {os_['fov']:.0f}° z miejsca na osi ekranu. Największy kąt do osi ekranu {kat:.0f}° (fotelik). Oś ekranu +"
              + f"{self.tv_srodek[2]/1000:.2f}".replace('.', ',')),
             (2, 'Goście: jadalnia → drzwi tarasowe', sc['jadalnia – drzwi tarasowe'], L['droga'], f"Najwęższe między fotelikiem a narożnikiem kominka. Z pufą {pu['jadalnia – drzwi tarasowe']}"),
             (3, 'Dojście do miejsc na sofie', sc['jadalnia – miejsce 1 na sofie'], L['przejscie'], 'Między fotelikiem a stolikiem, bez przestawiania mebli'),
             (4, 'Sofa – stolik', sc['sofa – stolik'], '350–450', 'Stolik owalny, nogi mijają się bez zahaczania'),
             (5, 'Dokładanie drewna, szyba kominka', sc['szyba kominka – najbliższy mebel'], self.c['kominek_strefa'], 'Wolne przed szybą S. Strefę potwierdzić w karcie wkładu'),
             (6, 'Szuflada RTV otwarta 400', szuflada, 750, 'Między otwartą szufladą a stolikiem'),
-            (7, 'Zasłony: zasunięcie przy sofie', zas, 40, 'Otomana nie dotyka zasłony. Pakiet zasłony 520 przy ścianie zach.'),
+            (7, 'Zasłony: zasunięcie przy sofie', zas, 40, 'Szezlong nie dotyka zasłony. Pakiet zasłony 520 przy ścianie zach.'),
             (8, 'Drzwi tarasowe RU otwarte', f'{min(d, 90)}°', '90°', 'Skrzydło nie uderza w meble. Kierunek otwierania do potwierdzenia'),
-            (9, 'Robot sprzątający', '—', 'prześwit 100', 'Wjeżdża pod sofę Saga i fotelik na nóżkach. Szafka RTV na cokole cofniętym, odkurza się front'),
+            (9, 'Robot sprzątający', f"{self.c['sofa']['nogi']} pod sofą", 'prześwit 100',
+             'Sofia stoi na nóżkach 2,5 cm: robot jej nie podjedzie, sprząta wokół. Wjeżdża pod fotelik. Szafkę RTV na cokole odkurza tylko od frontu'),
         ]
 
     def errors(self):
@@ -366,7 +390,7 @@ class Salon:
         return dict(
             salon=list(self.poly.exterior.coords), jadalnia=list(self.jad.exterior.coords), H=self.h, E=self.e, S=self.s,
             W=self.arch['sciany']['SZ5']['rdzen'][0][2]+15, O5=self.okno, O6=self.okno_jad, kominek=self.kominek, karnisz=self.karnisz,
-            sofa=c['sofa'], fotelik=dict(c['fotelik'], kat=self.kat_fotela), pufa=c['pufa'], stolik=c['stolik'], dywan=c['dywan'],
+            sofa=c['sofa'], podnozek=c.get('podnozek'), fotelik=dict(c['fotelik'], kat=self.kat_fotela), pufa=c['pufa'], stolik=c['stolik'], dywan=c['dywan'],
             tv=c['tv'], panel=c['panel_tv'], rtv=c['rtv'], kolumny=c['kolumny'], fikus=c['fikus'], choinki=c['choinki'],
             drzwi_ru=c['drzwi_ru'], granica_p2=self.arch['posadzki']['P2']['granica_y'],
             stol=dict(xy=e['xy'], wym=self.kat[e['typ']]['wym']), krzesla=[[x, y] for x in (7500, 8250, 9000) for y in (-10880, -12340)],

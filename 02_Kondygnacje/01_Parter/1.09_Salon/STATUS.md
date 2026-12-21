@@ -8,4 +8,5 @@
 
 ## Uwagi inwestora (do wpisania / doprecyzowania)
 - 21.12.2026: karnisz z LED i zasłony zostają; TV do 100″ (85″ na start); zabudowa TV i dźwięk wg projektanta (2 kolumny + rezerwa subwoofera); wszystkie meble nowe; 5 miejsc; sofa modułowa, obła, nowoczesna; piąte miejsce: fotelik albo pufa; pokazać choinkę przy oknie jadalni.
-- Do decyzji po etapie 1: model sofy (rekomendacja Saga), fotelik czy pufa (rekomendacja fotelik), miejsce choinki (rekomendacja przy przeszkleniu), strona zawiasu RU.
+- 21.12.2026: wybrana sofa Westwing Sofia (sofa z szezlongiem 4-os. 340 × 103 + puf Sofia jako podnóżek). Fotelik przesunięty do podłokietnika sofy.
+- Do decyzji: fotelik czy pufa (rekomendacja fotelik), miejsce choinki (rekomendacja przy przeszkleniu), strona zawiasu RU, start etapu 2.

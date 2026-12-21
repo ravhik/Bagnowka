@@ -1,6 +1,6 @@
 # 1.09 · Salon S1, etap 1
 
-**21.12.2026 · Koncepcja do akceptacji, nie do realizacji.** Opiera się na ustaleniach z 21.12.2026. `pokoj.yaml`, baza domu i punkty instalacji pozostają w wersji PT02. Zmienią się dopiero w etapie 3, po akceptacji.
+**21.12.2026 · Koncepcja do akceptacji, nie do realizacji.** Opiera się na ustaleniach z 21.12.2026 i na wyborze sofy Westwing Sofia przez inwestora. `pokoj.yaml`, baza domu i punkty instalacji pozostają w wersji PT02. Zmienią się dopiero w etapie 3, po akceptacji.
 
 **Arkusze, każdy w PDF i DWG:**
 - [01 Rzut 1:20, przejścia i punkty instalacji](01_funkcja/F-1.09_01_S1_Rzut.pdf)
@@ -12,20 +12,20 @@
 - [b Ściana TV i kominek, dzień](02_wnetrze/S1_b_Sciana_TV_i_kominek_Dzien.png)
 - [c Wieczór, zasłona i LED](02_wnetrze/S1_c_Wieczor_Zaslona_LED.png)
 
-Dane: [s1.yaml](s1.yaml). Obliczenia: `Srodowisko/narzedzia/pt2/salon_s1.py`, 13 testów w `Srodowisko/testy/test_salon_s1.py`.
+Dane: [s1.yaml](s1.yaml). Obliczenia: `Srodowisko/narzedzia/pt2/salon_s1.py`, 15 testów w `Srodowisko/testy/test_salon_s1.py`.
 
 ## Układ
 
-Sofa stoi wzdłuż ściany zachodniej, z otomaną od strony okna. Telewizor jest na ścianie nośnej SW18, na płytkim panelu w kolorze ściany. Pod nim szafka RTV z dębu na cofniętym cokole, po bokach kolumny. Fikus stoi w narożniku przy oknie. Fotelik jest przy północnym końcu sofy, obrócony do ekranu. Między sofą a szafką stoi owalny stolik na dywanie 200 × 300. Kominek, okno i ściany zostają bez zmian.
+Sofa Sofia stoi wzdłuż ściany zachodniej. Szezlong ma od strony okna, a podłokietnik od strony jadalni. Puf Sofia stoi przed szezlongiem jako podnóżek. Telewizor wisi na ścianie nośnej SW18, na płytkim panelu w kolorze ściany. Pod nim jest szafka RTV z dębu na cofniętym cokole, po bokach stoją kolumny. Fikus stoi w narożniku przy oknie. Fotelik jest przy podłokietniku sofy, obrócony do ekranu. Między sofą a szafką stoi owalny stolik na dywanie 200 × 300. Kominek, okno i ściany zostają bez zmian.
 
 | Ustalenie | S1 |
 |---|---|
-| Karnisz z LED i zasłony zostają | Karnisz K-O5 bez zmian. Otomana stoi 105 mm od zasłony, więc zasłona zasuwa się bez zahaczania. |
+| Karnisz z LED i zasłony zostają | Karnisz K-O5 bez zmian. Szezlong stoi 55 mm od pasa zasłony, więc zasłona zasuwa się bez zahaczania. |
 | TV do 100″ | Panel 2480 × 1860 mieści 100″ (2235 × 1286) z zapasem 122 z każdej strony. 85″ na start mieści się bez zmian. |
-| Zabudowa TV i RTV | Panel 70 mm malowany na kolor ściany, LED na górnej i dolnej krawędzi. Szafka 2480 × 450 × 450, okleina dąb mat, bez frezów i lameli. Środkowe fronty perforowane na wzmacniacz Denon DRA-900H (434 × 339 × 151) i konsolę. |
+| Zabudowa TV i RTV | Panel 70 mm malowany na kolor ściany, LED na górnej i dolnej krawędzi. Szafka 2480 × 450 × 450, okleina dąb mat, bez frezów i lameli. Środkowe fronty są perforowane, za nimi wzmacniacz Denon DRA-900H (434 × 339 × 151) i konsola. |
 | Dźwięk | Dwie kolumny podłogowe na istniejących wylotach KG1 i KG2. Rezerwa na subwoofer przy kolumnie L. |
-| 5 osób | 3 na sofie, 1 na otomanie, 1 na foteliku. |
-| Sofa modułowa, obła | Rekomendacja: Saga, 3 siedziska + otomana, 317 × 167. |
+| 5 osób | 4 na sofie (2 na szezlongu, środek, miejsce przy podłokietniku) i 1 na foteliku. Puf to podnóżek albo szóste siedzisko. |
+| Sofa modułowa, obła | Westwing Sofia z szezlongiem 4-os. 340 × 103 i puf Sofia, wybór inwestora 21.12.2026. |
 
 ## Scenariusze
 
@@ -33,58 +33,59 @@ Najwęższe miejsce w mm, liczone z modelu na całej drodze, dla osoby o podanej
 
 | Nr | Scenariusz | Wynik | Próg | Uwagi |
 |---|---|---|---|---|
-| 1 | Film, 5 osób, 100″ | 3,44 m | 1,2–1,9 × przekątna (3,05–4,83 m) | Ze środka sofy pole widzenia 36°. Największy kąt do osi ekranu to 30° (fotelik). Oś ekranu +1,17. |
-| 2 | Goście: jadalnia → drzwi tarasowe | 1055 | 900 | Najwęższe między fotelikiem a narożnikiem kominka. Z pufą 1203. |
-| 3 | Dojście do miejsc na sofie | 898 | 600 | Między fotelikiem a stolikiem, bez przestawiania mebli. |
-| 4 | Sofa – stolik | 451 | 350–450 | |
-| 5 | Dokładanie drewna, wolne przed szybą | 1060 | 800 | Strefa 800 to założenie, do potwierdzenia w karcie wkładu. |
-| 6 | Szuflada RTV wysunięta o 400 | 1190 | 750 | Wolne do stolika. |
-| 7 | Zasunięcie zasłony | 105 | 40 | |
+| 1 | Film, 5 osób, 100″ | 3,41 m | 1,2–1,9 × przekątna (3,05–4,83 m) | Pole widzenia 33–36° ze wszystkich miejsc. Największy kąt do osi ekranu to 32° (fotelik). Oś ekranu +1,17. |
+| 2 | Goście: jadalnia → drzwi tarasowe | 922 | 900 | Najwęższe miejsce jest między fotelikiem a narożnikiem kominka. Z pufą zamiast fotelika 1070. |
+| 3 | Dojście do miejsc na sofie | 781 | 600 | Między fotelikiem a stolikiem, bez przestawiania mebli. |
+| 4 | Sofa – stolik | 440 | 350–450 | |
+| 5 | Dokładanie drewna, wolne przed szybą | 929 | 800 | Strefa 800 to założenie, do potwierdzenia w karcie wkładu. |
+| 6 | Szuflada RTV wysunięta o 400 | 1150 | 750 | Wolne do stolika. |
+| 7 | Zasunięcie zasłony | 55 | 40 | |
 | 8 | Drzwi tarasowe RU | 90° | 90° | Skrzydło nie zahacza o meble ani o dywan. Strona zawiasu do potwierdzenia. |
-| 9 | Robot sprzątający | — | prześwit 100 | Wjeżdża pod sofę Saga i fotelik na nóżkach. Szafkę RTV na cokole odkurza tylko od frontu. |
+| 9 | Robot sprzątający | 25 pod sofą | prześwit 100 | **Nie spełnia.** Sofia stoi na nóżkach 2,5 cm i robot jej nie podjedzie, sprząta wokół. Pod fotelik wjeżdża. Szafkę RTV na cokole odkurza tylko od frontu. |
 
-Pierwsze położenie fotelika (przy stoliku) zostawiało do sofy 430 mm. Pierwsza wersja dywanu wchodziła w pole skrzydła RU. Oba błędy pilnuje teraz kontrola w `salon_s1.py` i testy.
+## Sofa Sofia i co z niej wynika
 
-## Sofa: trzy modele
+| Element | Wymiar | Cena (21.12.2026) |
+|---|---|---|
+| [Sofa modułowa z szezlongiem Sofia, 4-os.](https://www.westwing.pl/szezlong-moduowy-sofia-151019.html) | 340 × 103 × 72, siedzisko 78 gł., 44 wys. | 8 449 zł |
+| [Puf Sofia](https://www.westwing.pl/puf-sofia-153746.html) | 96 × 75 × 45 | 2 479 zł |
 
-| Model | Wymiar na rzucie | Cena | Nóżki | Zagłówki | Uwagi |
-|---|---|---|---|---|---|
-| [Meble Wanat Saga](https://meble-wanat.pl/saga-nowoczesna-sofa-z-funkcja-regulacji/) | 317 × 167, gł. 97 ([karta układów](https://meble-wanat.pl/wp-content/uploads/2025/08/Saga.pdf)) | od 8 250 zł za układ 276 × 167. Układ 317 × 167 do wyceny. | metalowe, wysokie | tak | Zaokrąglone boki. Polski producent, szyje na zamówienie z wyborem tkaniny. Salony firmowe. |
-| [Westwing Sofia](https://www.westwing.pl/narozna-sofa-moduowa-sofia-4-osobowa-153741.html) | ok. 319 × 160 (założenie) | ok. 10 800 zł za zestaw narożny 319 × 298 | niskie, 2,5 cm | nie | Organiczne, obłe moduły, szezlong 160 × 103. Sklep internetowy. |
-| [Westwing Wolke](https://www.westwing.pl/wolke/) | 343 × 118 | ok. 11 400 zł za wersję 4-os. | niskie, 2 cm | nie | Bardzo głębokie siedzisko (84 cm), bez otomany. Sklep internetowy. |
+Szezlong Sofii nie wystaje przed sofę jak otomana. Jest w linii sofy, moduł ma 160 cm i siedzisko na całej szerokości. Dlatego głębszy wypoczynek przy oknie daje puf jako podnóżek. Względem rekomendowanej wcześniej Sagi:
+- sofa jest o 23 cm dłuższa, więc fotelik przesunąłem z boku sofy do jej podłokietnika. Przejście z jadalni na taras zmalało z 1055 do 922 mm, czyli nadal powyżej progu 900;
+- Sofia nie ma regulowanych zagłówków, o które prosiła ankieta. Oparcie ma stałą wysokość 72 cm;
+- na nóżkach 2,5 cm robot nie wjedzie pod sofę.
 
-Rekomenduję Sagę. Jako jedyna z trzech ma regulowane zagłówki i nóżki, o które prosiła ankieta, i robot wjedzie pod nią. Sofia mieści się, ale stoi prawie na podłodze i zostawia 400 mm do stolika. Wolke ma 343 cm, więc fotelik nie mieści się przy końcu sofy i zostaje tylko 250 mm do stolika (arkusz 03).
+Saga i Wolke zostały na arkuszu 03 do porównania.
 
 ## Piąte miejsce i choinka
 
 | Wariant | Wynik | Ocena |
 |---|---|---|
-| Fotelik (rekomendacja) | Przejście na taras 1055, do sofy 898 | Pełne oparcie. Siedzący patrzy na ekran pod kątem 30°. |
-| Pufa Ø700 ze schowkiem | Przejście na taras 1203, do sofy 898 | Lżejsza i schowa koce, ale siedzi się bez oparcia. Na film dla piątej osoby gorsza. |
-| Choinka przy przeszkleniu (rekomendacja) | Drzwi otwierają się do 90°, do drzwi 1055 | Zasłona się zasuwa, fikus zostaje. Choinka zajmuje miejsce przy końcu otomany (zostaje 125), więc siada się na nią od strony stolika. |
-| Choinka przy oknie jadalni | Do drzwi 1031, do sofy 750 | Na święta fotelik przechodzi pod kominek, przy stoliku. Gdy stół jest rozłożony, ostatnie krzesło ma do choinki tylko 85 mm. |
+| Fotelik (rekomendacja) | Przejście na taras 922, do sofy 781 | Ma pełne oparcie, ekran widać pod kątem 32°. |
+| Pufa Ø700 w tym samym miejscu | Przejście na taras 1070, do sofy 781 | Jest lżejsza, ale nie ma oparcia na film. |
+| Choinka przy przeszkleniu (rekomendacja), wąska Ø720 | Drzwi otwierają się do 90°, do drzwi 922 | Zasłona się zasuwa, fikus zostaje. Choinka stoi przy pufie, więc na szezlong siada się od strony stolika. |
+| Choinka przy oknie jadalni | Do drzwi 836, do sofy 781 | Na święta fotelik przechodzi pod kominek, przy stoliku. Wtedy przejście na taras ma 836 mm, poniżej 900, ale powyżej minimum 800. Przy rozłożonym stole ostatnie krzesło ma do choinki 85 mm. |
 
 ## Instalacje: co trzeba zmienić w etapie 3
 
-- S1a: oprawa nad środek stolika, nowa oś x 11 080, y −15 000 (dziś 11 250, −15 060).
-- GN-SUB: nowy punkt przy kolumnie L. Gniazdo 2P+Z i przewód RCA w peszlu Ø25 do szafki RTV.
+- S1a: oprawa nad środek stolika, nowa oś x 11 120, y −15 000 (dziś 11 250, −15 060).
+- GN-SUB: nowy punkt przy kolumnie L, gniazdo 2P+Z i przewód RCA w peszlu Ø25 do szafki RTV.
 - S4: LED na górnej i dolnej krawędzi panelu 2480 × 1860.
-- GN14, LAN03, HD02, GN15, KG1, KG2: bez zmian. Wyloty KG różnią się od osi kolumn o 45 i 35 mm, czyli mieszczą się w podstawie kolumny.
-- GN16, TH03, PIR03: zostają za fotelikiem i końcem sofy. Pole czujki PIR03 trzeba sprawdzić przy wyższym oparciu fotelika.
+- GN14, LAN03, HD02, GN15, KG1 i KG2 zostają bez zmian. Wyloty KG różnią się od osi kolumn o 45 i 35 mm, czyli mieszczą się w podstawie kolumny.
+- GN16, TH03 i PIR03 wypadają między podłokietnikiem sofy a fotelikiem. GN16 zostaje dostępne. Pole czujki PIR03 trzeba sprawdzić przy oparciu fotelika.
 
 ## Do decyzji
 
-1. Sofa: rekomenduję Sagę w układzie 3 siedziska + otomana. Warto ją obejrzeć w salonie Wanat i wycenić układ 317 × 167.
-2. Piąte miejsce: rekomenduję fotelik. Pufę można dokupić jako dodatkowe siedzisko dla gości.
-3. Choinka: rekomenduję miejsce przy przeszkleniu.
-4. Strona zawiasu skrzydła RU (przyjęto zawias od strony FIX).
+1. Piąte miejsce: rekomenduję fotelik.
+2. Choinka: rekomenduję miejsce przy przeszkleniu, choinkę wąską.
+3. Strona zawiasu skrzydła RU. Przyjąłem zawias od strony FIX.
+4. Czy przy Sofii bez regulacji zagłówków i bez przejazdu dla robota zostajemy przy niej? Tak zakłada S1.
 
 ## Czego nie zrobiono i czego nie sprawdzono
 
-- To etap 1. Nie powstały rendery etapu 2 ani arkusze IE/IS. Nie zmieniono `pokoj.yaml`, bazy domu ani punktów, nie uruchomiono `scal_dom.py`.
-- Wymiary Sagi pochodzą z karty układów producenta. Ceny dla układu 317 × 167 brak, wysokości nóżek nie podano. Że robot się pod nią zmieści, to założenie. Nie sprawdziłem, gdzie jest najbliższy salon Wanat.
-- Wymiar układu Sofii z szezlongiem nie jest podany w ofercie, przyjąłem 319 × 160. Ceny z ofert z 21.12.2026.
+- To etap 1. Nie powstały rendery etapu 2 ani arkusze IE/IS. Nie zmieniono `pokoj.yaml`, bazy domu ani punktów i nie uruchomiono dla salonu `scal_dom.py`.
+- Wymiary modułów Sofii pochodzą z kart Westwing (moduł z podłokietnikiem 95, środkowy 87, szezlong 160, głębokość 103). Długość 340 cm przyjąłem z oferty, podział na moduły z kart pojedynczych modułów.
 - Za wymiar 100″ przyjęto Hisense 100U7K (2235 × 1286 × 90, [displayspecifications.com](https://www.displayspecifications.com/en/model/77633522)). Konkretnego modelu nie wybrano.
-- Strefy 800 przed szybą kominka nie ma jeszcze w dokumentacji wkładu, potwierdzić w jego karcie.
+- Strefa 800 przed szybą kominka to założenie, do potwierdzenia w karcie wkładu.
 - Nie liczyłem akustyki (pogłos, odbicia od przeszklenia) ani oświetlenia (luksy). Nie sprawdziłem też odblasku okna na ekranie. Na wizualizacji a ekran odbija przeszklenie, w dzień pomogą żaluzja fasadowa albo zasłona.
 - Wizualizacje są wstępne, meble to uproszczone bryły w wymiarach z koncepcji. Nie modelowano kuchni i schodów, tło za oknem jest poglądowe.

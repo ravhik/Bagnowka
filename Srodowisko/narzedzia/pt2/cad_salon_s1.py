@@ -167,32 +167,48 @@ def karnisz(d, opis=True, zasuniete=False):
 
 
 def sofa(d, model=None, opis=True):
-    """Sofa Saga 3 siedziska + otomana; inne modele jako sam obrys."""
+    """Sofa wybrana (s1.yaml → sofa) z modułami, oparciem i podłokietnikiem; w porównaniu inne modele w tym samym miejscu."""
     s = dict(C['sofa'])
+    kod = model['kod'] if model else s['model']
     if model:
         dl, wys, gl = model['wym']
-        s = dict(s, y=[s['y'][0], s['y'][0]+dl], glebokosc=gl, szezlong={'dl': wys or gl, 'szer': model['otomana'] or 1})
+        s = dict(s, y=[s['y'][0], s['y'][0]+dl], glebokosc=gl, otomana=bool(wys), szezlong={'dl': wys or gl, 'szer': model['otomana'] or 1})
     x0, (y0, y1) = s['plecy_x'], s['y']
     gl, sz = s['glebokosc'], s['szezlong']
-    g = obla(unary_union([box(x0, y0, x0+gl, y1), box(x0, y0, x0+sz['dl'], y0+sz['szer'])]), 90)
+    ot = s.get('otomana', True) and sz['dl'] > gl
+    g = obla(unary_union([box(x0, y0, x0+gl, y1)] + ([box(x0, y0, x0+sz['dl'], y0+sz['szer'])] if ot else [])), 90 if kod != 'SOFIA' else 140)
     d.fill(g, TKANINA, 'W-MEBLE', 35)
-    oparcie = 200 if gl < 1100 else 260
+    oparcie = 250 if kod == 'SOFIA' else 200 if gl < 1100 else 260
     d.fill(obla(box(x0, y0+40, x0+oparcie, y1-40), 60), (222, 216, 204), 'W-MEBLE', 18)
-    if sz['dl'] > gl:
+    if ot:
         d.line((x0+oparcie, y0+sz['szer']), (x0+sz['dl']-120, y0+sz['szer']), 'W-MEBLE', 13)
-    bok = 250 if model is None or model['kod'] == 'SAGA' else 180
+    bok = 210 if kod == 'SOFIA' else 250 if kod == 'SAGA' else 180
     d.fill(obla(box(x0+oparcie, y1-bok, x0+gl-40, y1-30), 80), (222, 216, 204), 'W-MEBLE', 18)
-    yy = y0+(sz['szer'] if sz['dl'] > gl else 0)
-    n = 3 if (y1-bok-yy) < 2300 else 4
-    for i in range(1, n):
-        y = yy+(y1-bok-yy)*i/n
-        d.line((x0+oparcie, y), (x0+gl-60, y), 'W-MEBLE', 13)
-    if model is None or model.get('zaglowki'):
+    if kod == 'SOFIA' and not model:
+        yy = y0
+        for m_ in s['moduly'][:-1]:                                   # styki modułów: szezlong | środkowy | z podłokietnikiem
+            yy += m_
+            d.line((x0+oparcie, yy), (x0+gl-60, yy), 'W-MEBLE', 13)
+        n, yy = 0, y0
+    else:
+        yy = y0+(sz['szer'] if ot else 0)
+        n = 3 if (y1-bok-yy) < 2300 else 4
+        for i in range(1, n):
+            y = yy+(y1-bok-yy)*i/n
+            d.line((x0+oparcie, y), (x0+gl-60, y), 'W-MEBLE', 13)
+    if kod == 'SAGA':
         for i in range(n):
             y = yy+(y1-bok-yy)*(i+.5)/n
             d.fill(obla(box(x0+20, y-250, x0+150, y+250), 40), (210, 203, 190), 'W-MEBLE', 13)
+    if kod == 'SOFIA' and SA.podnozek is not None and (not model or model['kod'] == 'SOFIA'):
+        d.fill(SA.podnozek, TKANINA, 'W-MEBLE', 35)
+        d.poly(SA.podnozek.buffer(-60), 'W-MEBLE', 13)
+        if opis:
+            c = SA.podnozek.centroid
+            d.t(c.x, c.y, 'Puf Sofia', 1.8, 90, b=True)
     if opis:
-        d.t(x0+gl/2+60, (yy+y1-bok)/2-500, (model['model'] if model else 'Sofa Saga  317 × 167'), 2.0, 90, b=True)
+        nazwa = model['model'] if model else {'SOFIA': 'Sofa Sofia z szezlongiem  340 × 103', 'SAGA': 'Sofa Saga  317 × 167'}.get(kod, kod)
+        d.t(x0+gl/2+60, (y0+y1)/2-150, nazwa, 2.0, 90, b=True)
 
 
 def fotelik(d, xy=None, opis=True):
@@ -282,7 +298,7 @@ def osoby(d, wzrok=True):
         d.circ(x, y, 95, 'K-STREFA', 25)
         if wzrok:
             d.line((x+95, y+(ty-y)*95/max(1, tx-x)), (tx, ty), 'K-STREFA', 13)
-    x, y, _ = SA.miejsca()[1][1]
+    x, y, _ = min(SA.miejsca(), key=lambda q: abs(q[1][1]-ty))[1]      # klin pola widzenia z miejsca na osi ekranu
     for s in (-1, 1):
         d.line((x, y), (tx, ty+s*w/2), 'K-STREFA', 18)
 
@@ -316,8 +332,8 @@ def punkty(d, opis=True):
 def etykiety_punktow(d, pts):
     """Etykiety punktów: przesunięcia dobrane ręcznie do układu S1."""
     off = {'S1a': (0, 170), 'S1b': (0, -170), 'S2a': (0, -170), 'S2b': (0, 170), 'KL24': (-260, 0), 'PN3': (-240, 0),
-           'GN14': (-280, 0), 'GN15': (-280, -120), 'GN16': (220, -130), 'GN59': (230, 0), 'TS08': (-250, 300), 'TH03': (230, 120),
-           'TK01': (0, 170), 'PIR03': (240, -40), 'DET06': (0, -170), 'LAN03': (-280, 130), 'HD02': (-270, 110),
+           'GN14': (-280, 0), 'GN15': (-280, -120), 'GN16': (220, -60), 'GN59': (230, 0), 'TS08': (-250, 300), 'TH03': (230, 120),
+           'TK01': (0, 170), 'PIR03': (240, 40), 'DET06': (0, -170), 'LAN03': (-280, 130), 'HD02': (-270, 110),
            'KG1': (-240, 0), 'KG2': (-240, 0)}
     for k, x, y, lay in pts:
         if k in ('KG1', 'KG2'):
@@ -373,7 +389,7 @@ def odstep(d, a, b, txt=None, dx=0, dy=0, rot=None, h=2.0):
 
 # ------------------------------------------------------------------ arkusz 01
 def rzut():
-    r = sheet(1, 'Rzut, przejścia i punkty instalacji', '1.09    /    sofa Saga, fotelik, TV 100″    /    rzut 1:20    /    wymiary w mm')
+    r = sheet(1, 'Rzut, przejścia i punkty instalacji', '1.09    /    sofa Sofia z pufem, fotelik, TV 100″    /    rzut 1:20    /    wymiary w mm')
     widok = box(8640, -18040, 13900, -11560)
     r.rzutnia(24, 60, (widok.bounds[2]-widok.bounds[0])/20, (widok.bounds[3]-widok.bounds[1])/20,
               ((widok.bounds[0]+widok.bounds[2])/2, (widok.bounds[1]+widok.bounds[3])/2), 20)
@@ -392,36 +408,39 @@ def rzut():
           f"jadalnia → taras  {sc['jadalnia – drzwi tarasowe']}", (12560, -15520), 90)
     droga(d, [(10300, -12150), (10650, -13950), (10520, -14300)], f"do sofy  {sc['jadalnia – miejsce 1 na sofie']}", (10920, -12560), 0)
     odstep(d, p['fotelik'], p['kominek'], dx=-60, dy=60)
-    odstep(d, p['sofa'], p['stolik'], dy=110, rot=0)
     S, W = SA.strefa_kominka()
     d.t((S.bounds[0]+S.bounds[2])/2, S.bounds[1]+120, f"strefa przed szybą {C['kominek_strefa']}", 1.8)
     tx, ty, _ = SA.tv_srodek
-    x, y, _ = SA.miejsca()[1][1]
-    d.t(11900, ty-190, f"oko – ekran {pl(SA.film()[1]['odl']/1000)} m   /   {SA.film()[1]['fov']:.0f}°", 2.0, b=True, tlo=True)
+    sr = min(SA.film(), key=lambda q: q['kat'])
+    d.t(11900, ty-190, f"oko – ekran {pl(sr['odl']/1000)} m   /   {sr['fov']:.0f}°", 2.0, b=True, tlo=True)
     d.t(10230, -13480, f"{SA.film()[4]['kat']:.0f}° do osi", 1.8)
     # wymiary zewnętrzne
     o = SA.okno['rect']
     xs = o[0]+(o[2]-o[0])*SA.okno['podzial'][0]
     d.dim([WL, o[0], xs, o[2], EL], -17930, 'x', -17560)
     d.dim([WL, C['sofa']['plecy_x'], C['sofa']['plecy_x']+C['sofa']['glebokosc'], SA.stolik.bounds[0], SA.stolik.bounds[2], EL-C['rtv']['gl'], EL], C['stolik']['xy'][1], 'x')
-    d.dim([SL, C['sofa']['y'][0], C['sofa']['y'][0]+C['sofa']['szezlong']['szer'], C['sofa']['y'][1], -13185], 8740, 'y', 9020)
+    yy, mod = [C['sofa']['y'][0]], C['sofa'].get('moduly', [])
+    for m_ in mod:
+        yy.append(yy[-1]+m_)
+    d.dim([SL, *yy, -13185], 8740, 'y', 9020)
     d.dim([SL, C['panel_tv']['y'][0], C['tv']['os_y'], C['panel_tv']['y'][1], SA.kominek['zabudowa'][1]], 13800, 'y', 13640)
     # legenda i tabele
     tab = [(n, s, mm(w) if isinstance(w, (int, float)) else w, mm(pr) if isinstance(pr, (int, float)) else pr, u) for n, s, w, pr, u in SA.wiersze()]
     y = r.tabela(300, 384, [('Nr', 8), ('Scenariusz', 50), ('Wynik', 17), ('Próg', 25), ('Ustalenie', 182)], tab, 2.15, 1.5,
-                 'SCENARIUSZE    /    policzone z modelu S1, wszystkie spełnione')
+                 'SCENARIUSZE    /    policzone z modelu S1, wyjątek: robot pod sofą (nr 9)')
     f = SA.film()
     y = r.tabela(300, y-8, [('Miejsce', 30), ('Oko – ekran', 26), ('Kąt do osi', 24), ('Pole widzenia', 28)],
                  [(q['miejsce'], pl(q['odl']/1000)+' m', f"{q['kat']:.0f}°", f"{q['fov']:.0f}°") for q in f], 2.1, 1.4,
                  'FILM    /    TV 100″ 2235 × 1286, spód +530')
-    r.pakapit('Zalecenie THX dla kina domowego to pole widzenia ok. 36–40°. Z miejsc 1–3 jest 35–36°, z otomany i fotelika ekran nadal jest w polu ±30° od osi. Oko siedzącego na sofie przyjęto na +1050, osoba 175 cm.', 412, y+40, 170, 2.0, inter=1.55)
+    fv = sorted(round(q['fov']) for q in f)
+    r.pakapit(f'Zalecenie THX dla kina domowego to pole widzenia ok. 36–40°. Z miejsc na sofie jest {fv[1]}–{fv[-1]}°, na szezlongu i foteliku {fv[0]}–{fv[1]}°, ekran w polu ±{max(round(q["kat"]) for q in f)}° od osi. Oko siedzącego na sofie przyjęto na +1050, osoba 175 cm.', 412, y+40, 170, 2.0, inter=1.55)
     y = r.tabela(300, y-8, [('Punkt', 18), ('Stan', 30), ('Uwaga do etapu 3', 168)], [
-        ('S1a', 'przesunąć', 'Nad środek stolika, nowa oś x 11080, y −15000 (dziś 11250, −15060)'),
+        ('S1a', 'przesunąć', f"Nad środek stolika, nowa oś x {C['stolik']['xy'][0]:.0f}, y −{-C['stolik']['xy'][1]:.0f} (dziś 11250, −15060)"),
         ('GN14, LAN03, HD02', 'bez zmian', 'W szafce RTV, przepust HDMI za ekranem. Wzmacniacz i konsola w module z frontem perforowanym'),
         ('KG1, KG2', 'bez zmian', f"Wyloty pod kolumnami, osie przesunięte o {abs(C['kolumny']['y'][1]+13625):.0f} i {abs(C['kolumny']['y'][0]+16485):.0f}, mieszczą się w podstawie kolumny"),
         ('nowy GN-SUB', 'dodać', 'Rezerwa na subwoofer przy kolumnie L: gniazdo 2P+Z i przewód RCA w peszlu Ø25 do szafki RTV'),
         ('S4', 'zmienić opis', 'LED w panelu TV: górna i dolna krawędź panelu 2480 × 1860'),
-        ('GN16, TH03, PIR03', 'sprawdzić', 'Za fotelikiem i końcem sofy. Pole czujki PIR03 przy wyższym oparciu fotelika')],
+        ('GN16, TH03, PIR03', 'sprawdzić', 'Między podłokietnikiem sofy a fotelikiem, GN16 dostępne. Pole czujki PIR03 przy oparciu fotelika')],
         2.05, 1.4, 'NAKŁADKA PUNKTÓW    /    z bazy domu, zmiany dopiero w etapie 3')
     r.polnoc(40, 40)
     r.podzialka(60, 30, 20, 4)
@@ -585,10 +604,10 @@ def warianty():
           ('D    Choinka przy oknie jadalni', dict(wariant='fotelik', choinka='B', swieta=True))]
     ch_ = SA.choinki()
     opisy = {
-        0: [f"Przejście na taras {SA.scenariusze('fotelik')[0]['mm']}", f"Do sofy {SA.scenariusze('fotelik')[1]['mm']}", 'Pełne oparcie, ekran 30° od osi'],
+        0: [f"Przejście na taras {SA.scenariusze('fotelik')[0]['mm']}", f"Do sofy {SA.scenariusze('fotelik')[1]['mm']}", f"Pełne oparcie, ekran {[q for q in SA.film() if q['miejsce'] == 'fotelik'][0]['kat']:.0f}° od osi"],
         1: [f"Przejście na taras {SA.scenariusze('pufa')[0]['mm']}", f"Do sofy {SA.scenariusze('pufa')[1]['mm']}", 'Lżejsza, siedzi się bez oparcia'],
         2: [f"Do drzwi {ch_['A']['drogi']['jadalnia – drzwi tarasowe']}, drzwi {min(ch_['A']['drzwi'], 90)}°",
-            f"Koniec otomany zablokowany ({ch_['A']['drogi']['jadalnia – koniec szezlonga']})", 'Zasłona się zasuwa. Fikus zostaje'],
+            'Na szezlong siada się od strony stolika', 'Zasłona się zasuwa. Fikus zostaje'],
         3: [f"Do drzwi {ch_['B']['drogi']['jadalnia – drzwi tarasowe']}, do sofy {ch_['B']['drogi']['jadalnia – miejsce 1 na sofie']}",
             f"Do krzesła przy rozłożonym stole {ch_['B']['od_krzesel']:.0f}", 'Fotelik na święta przy stoliku'],
     }
@@ -606,13 +625,14 @@ def warianty():
     mods = SA.dopasowanie_sof()
     for i, m in enumerate(mods):
         x = 24+i*137
-        panel(r, x, 226, f"{'EFG'[i]}    {m['model']}", 128)
+        panel(r, x, 226, f"{'EFG'[i]}    {m['model']}" + ('   /   wybrana' if m.get('wybrana') else ''), 128)
         dx = (i+4)*8000
         r.rzutnia(x, 92, cw, ch, ((widok.bounds[0]+widok.bounds[2])/2+dx, (widok.bounds[1]+widok.bounds[3])/2), 50)
         d = D(r, dx, 0, 50)
         rzut_bazowy(d, widok, model=m, opisy=False)
         dr = m['drogi']
-        kol = 'fotelik nie mieści się przy końcu sofy, dojście do sofy zablokowane' if m['kolizje'] else 'brak kolizji'
+        kol = ('fotelik nie mieści się przy końcu sofy' if m['kolizje'] else
+               'fotelik odcina dojście do sofy' if dr['jadalnia – miejsce 1 na sofie'] < 600 else 'brak kolizji')
         yy = 86
         do_sofy = f", do sofy {dr['jadalnia – miejsce 1 na sofie']}" if not m['kolizje'] else ''
         for txt in (f"{m['wym'][0]/10:.0f} × {max(m['wym'][1], m['wym'][2])/10:.0f} cm, {m['uklad']}", f"sofa – stolik {dr['sofa – stolik']}{do_sofy}", kol):
@@ -621,7 +641,7 @@ def warianty():
     rows = [(m['model'], m['cena'], m['wys'], m['nogi'], 'tak' if m['zaglowki'] else 'nie', m['cechy'], m['gdzie']) for m in mods]
     r.tabela(436, 226, [('Model', 24), ('Cena', 36), ('Wys.', 14), ('Nóżki', 18), ('Zagł.', 10), ('Cechy', 38)],
              [q[:6] for q in rows], 1.9, 1.2, 'PORÓWNANIE    /    ceny z ofert 21.12.2026')
-    r.pakapit('Rekomendacja: Saga. Jedyna z trzech ma regulowane zagłówki i wysokie nóżki z ankiety, a robot wjedzie pod nią. Sofia i Wolke stoją prawie na podłodze. Wolke nie ma otomany i przy 343 cm zderza się z fotelikiem.', 436, 130, 136, 2.1, inter=1.55)
+    r.pakapit('Wybrana Sofia (decyzja inwestora 21.12.2026): sofa z szezlongiem 4-os. 340 × 103 i puf Sofia jako podnóżek. Bez regulacji zagłówków, nóżki 2,5 cm, więc robot nie wjedzie pod sofę. Fotelik stoi przy podłokietniku.', 436, 130, 136, 2.1, inter=1.55)
     r.pakapit('Choinka: rekomendacja C. Nie blokuje drzwi ani stołu. W D krzesło przy rozłożonym stole ma do choinki 85 mm.', 436, 106, 136, 2.1, inter=1.55)
     return r
 

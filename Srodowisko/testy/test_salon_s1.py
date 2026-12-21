@@ -45,6 +45,14 @@ class S1(unittest.TestCase):
         self.s.c['fotelik']['xy'] = [11250, -13990]                      # pierwsze, odrzucone położenie
         self.blad('jadalnia – miejsce 1 na sofie')
 
+    def test_fotelik_z_saga_przy_sofii(self):
+        self.s.c['fotelik']['xy'] = [10200, -13300]                      # miejsce z wariantu Saga — Sofia jest dłuższa o 230
+        self.blad('sofa × fotelik')
+
+    def test_fotelik_pod_kominkiem(self):
+        self.s.c['fotelik']['xy'] = [10900, -13400]
+        self.blad('szyba kominka')
+
     def test_tv_za_szeroki(self):
         self.s.c['tv']['wym'] = [2500, 1430, 90]
         self.blad('panel węższy')
@@ -74,9 +82,12 @@ class S1(unittest.TestCase):
 
     def test_sofy(self):
         m = {q['kod']: q for q in self.s.dopasowanie_sof()}
-        self.assertFalse(m['SAGA']['kolizje'])
-        self.assertTrue(m['WOLKE']['kolizje'])                            # 343 cm nie mieści fotelika przy końcu sofy
-        self.assertTrue(m['SAGA']['robot'] and m['SAGA']['zaglowki'])
+        self.assertEqual(self.s.c['sofa']['model'], 'SOFIA')               # wybór inwestora 2026-12-21
+        self.assertEqual(m['SOFIA']['wybrana'], '2026-12-21')
+        self.assertFalse(m['SOFIA']['kolizje'] or m['SAGA']['kolizje'])
+        self.assertEqual(m['WOLKE']['drogi']['jadalnia – miejsce 1 na sofie'], 0)   # Wolke odcina fotelikiem dojście do sofy
+        self.assertFalse(m['SOFIA']['robot'] or m['SOFIA']['zaglowki'])   # konsekwencje wyboru opisane w raporcie
+        self.assertEqual(len(self.s.c['sofa']['miejsca']), 4)
 
     def test_wymiar_sciany(self):
         s = self.s
