@@ -1,8 +1,8 @@
-# 1.09 Salon, koncepcja S1 etap 1. Wymiary w mm, układ domu. Ściany, okno, kominek i jadalnia z bazy domu.
-# S1 nie zasila jeszcze scal_dom.py, pokoj.yaml pozostaje w wersji PT02 do akceptacji.
+# 1.09 Salon, koncepcja S1 etap 2. Wymiary w mm, układ domu. Ściany, okno, kominek i jadalnia z bazy domu.
+# Uzgodnienia 22.12.2026. PIR03 i KL24 w bazie punktów. Wnętrze do odbioru.
 rewizja: S1
-etap: 1
-data: '2026-12-21'
+etap: 2
+data: '2026-12-22'
 zrodlo: 'Ankieta 02 i 03, podsumowanie spotkania 09.11.2026 (wariant salonu 1, kominek v3), odpowiedzi inwestora 2026-12-21.'
 
 ustalenia:
@@ -46,8 +46,8 @@ tv:
   spod: 530          # oś ekranu +117 jak w PT02 (oko na sofie 105–115)
   model: 'Hisense 100U7K, referencja wymiarów 100″'
   zrodlo: 'https://www.displayspecifications.com/en/model/77633522'
-panel_tv: {y: [-16300, -13820], z: [520, 2380], gl: 70, kolor: sciana, led: [gora, dol]}
-rtv: {y: [-16300, -13820], gl: 450, h: 450, nogi: 100, cokol: 60, moduly: 4}
+panel_tv: {y: [-16300, -13820], z: [490, 2050], gl: 70, kolor: mineralny_mat, led: [gora, dol]}
+rtv: {y: [-16300, -13820], gl: 450, h: 450, spod: 120, moduly: 4, front: 19, plyta: 18, fuga: 3, pod_blatem: 4, tyl: 25}
 kolumny: {y: [-16450, -13670], wym: [220, 330, 1000], od_sciany: 40}
 fikus: {xy: [13105, -16810], r: 300, donica: [460, 420]}   # r to korona, kolizje liczone dla donicy
 
@@ -80,3 +80,15 @@ sofy:   # wym: długość wzdłuż ściany, wysięg otomany/szezlonga, głęboko
 robot: {przeswit: 100}   # Roborock pod meblami
 osoba: 600
 progi: {droga: 900, przejscie: 600, sofa_stolik: 400, kat_tv: 35, fov: [30, 40]}
+
+oswietlenie:
+  # Założenia do doboru optyki i pomiaru na miejscu, wartości względne 0–1.
+  otwor: 36
+  zrodlo: 12
+  cofniecie: 40
+  wysokosc: 100
+  sceny: # S1, S2, S3, S4
+    Rozmowa: [0.45, 0.25, 0.35, 0.22]
+    Film: [0, 0, 0, 0.10]
+    Przejście: [0, 0.15, 0.10, 0]
+    Sprzątanie: [1, 1, 1, 1]

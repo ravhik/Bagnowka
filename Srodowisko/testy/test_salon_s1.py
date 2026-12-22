@@ -1,4 +1,4 @@
-"""Testy koncepcji salonu 1.09 S1, etap 1. Celowe błędy muszą zostać wykryte."""
+"""Testy koncepcji salonu 1.09 S1, etap 2. Celowe błędy muszą zostać wykryte."""
 import sys
 import unittest
 from pathlib import Path
@@ -93,6 +93,81 @@ class S1(unittest.TestCase):
         s = self.s
         self.assertEqual(s.e-(s.arch['sciany']['SZ5']['rdzen'][0][2]+15), 4170)
         self.assertEqual(round(s.n-s.s), 4725)
+
+
+class Koordynacja(unittest.TestCase):
+    def setUp(self):
+        from salon_kontrola import baza
+        self.s = Salon()
+        self.d = baza()
+
+    def sprawdz(self, fragment=None):
+        from salon_kontrola import kontrola
+        e = kontrola(self.s, self.d)
+        if fragment:
+            self.assertTrue(any(fragment in t for t in e), e)
+        else:
+            self.assertEqual(e, [])
+
+    def test_salon(self):
+        self.sprawdz()
+        from salon_kontrola import optyka
+        odbicia = optyka(self.s, self.s.punkty())
+        self.assertEqual(len(odbicia),20)
+        self.assertGreater(min(w[-1] for w in odbicia),1816)
+
+    def test_narozniki(self):
+        p = self.d['punkty']
+        p['PIR03'][2:4] = [9275,-13670]
+        p['KL24'][2:4] = [13445,-13100]
+        self.sprawdz('PIR03')
+        self.sprawdz('KL24 poza')
+
+    def test_dostep_klawiszy(self):
+        self.s.c['fotelik']['xy'] = [9760,-13000]
+        self.sprawdz('KL24 niedostępne')
+
+    def test_swiateczne_drzewko(self):
+        from shapely.geometry import Point
+        punkt = Point(9545,-12980).buffer(300)
+        self.assertTrue(self.s.choinka('A').disjoint(punkt))
+        self.assertTrue(self.s.choinka('B').intersects(punkt))
+
+    def test_odblask_i_olśnienie(self):
+        self.s.c['oswietlenie']['cofniecie'] = 5
+        self.sprawdz('widoczne źródło')
+        self.d['punkty']['S1a'][4] = 1800
+        self.sprawdz('odbicie')
+
+    def test_swiatlo(self):
+        p = self.d['punkty']
+        p['S2a'][3],p['S2b'][3] = -13760,-16360
+        self.sprawdz('nierównomiernie')
+        p['S2a'][5] = 'DIM1.O2 (S2)'
+        self.sprawdz('błędny kanał')
+        self.s.c['oswietlenie']['sceny']['Film'][1] = .2
+        self.sprawdz('Film')
+
+    def test_kolizje(self):
+        p = self.d['punkty']
+        p['HD02'][3] = -15370
+        p['DET06'][2:4] = [11600,-13690]
+        self.sprawdz('GN15')
+        self.sprawdz('DET06')
+
+    def test_rury(self):
+        from cad_salon_inst import zasady, petle, osie
+        from shapely.geometry import LineString
+        self.assertEqual(zasady(),[])
+        for q in petle().values():
+            self.assertLess(LineString(osie(q)).length,75000)
+
+    def test_stolarka(self):
+        r = self.s.c['rtv']
+        self.assertGreaterEqual(r['spod'],self.s.c['robot']['przeswit'])
+        self.assertEqual(r['h']-r['spod']-2*r['plyta'],294)
+        self.assertGreater(r['gl']-r['front']-r['tyl'],339)
+        self.assertEqual(r['pod_blatem'],4)
 
 
 if __name__ == '__main__':

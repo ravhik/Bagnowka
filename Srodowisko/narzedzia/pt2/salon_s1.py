@@ -173,7 +173,7 @@ class Salon:
         for n, (x, y, z) in self.miejsca():
             d = math.hypot(tx-x, ty-y)
             rows.append(dict(miejsce=n, odl=d, kat=abs(math.degrees(math.atan2(ty-y, tx-x))),
-                             fov=math.degrees(2*math.atan(w/2/d)), pion=math.degrees(math.atan2(tz-z, d))))
+                             fov=math.degrees(math.atan2(ty+w/2-y, tx-x)-math.atan2(ty-w/2-y, tx-x)), pion=math.degrees(math.atan2(tz-z, d))))
         return rows
 
     def przeszkody(self, wariant='fotelik', choinka=None, swieta=False):
@@ -185,8 +185,7 @@ class Salon:
         out['fotelik' if wariant == 'fotelik' else 'pufa'] = self.fotelik if wariant == 'fotelik' else self.pufa
         if choinka:
             out['choinka'] = self.choinka(choinka)
-            if choinka == 'A':
-                del out['fikus']
+
         if swieta:
             stol, kr = self.stol_swieta
             out['stół świąteczny'] = stol
@@ -347,7 +346,7 @@ class Salon:
             (7, 'Zasłony: zasunięcie przy sofie', zas, 40, 'Szezlong nie dotyka zasłony. Pakiet zasłony 520 przy ścianie zach.'),
             (8, 'Drzwi tarasowe RU otwarte', f'{min(d, 90)}°', '90°', 'Skrzydło nie uderza w meble. Kierunek otwierania do potwierdzenia'),
             (9, 'Robot sprzątający', f"{self.c['sofa']['nogi']} pod sofą", 'prześwit 100',
-             'Sofia stoi na nóżkach 2,5 cm: robot jej nie podjedzie, sprząta wokół. Wjeżdża pod fotelik. Szafkę RTV na cokole odkurza tylko od frontu'),
+             'Sofia stoi na nóżkach 2,5 cm: robot jej nie podjedzie, sprząta wokół. Wjeżdża pod fotelik. Pod RTV prześwit 120 mm'),
         ]
 
     def errors(self):
@@ -391,7 +390,7 @@ class Salon:
             salon=list(self.poly.exterior.coords), jadalnia=list(self.jad.exterior.coords), H=self.h, E=self.e, S=self.s,
             W=self.arch['sciany']['SZ5']['rdzen'][0][2]+15, O5=self.okno, O6=self.okno_jad, kominek=self.kominek, karnisz=self.karnisz,
             sofa=c['sofa'], podnozek=c.get('podnozek'), fotelik=dict(c['fotelik'], kat=self.kat_fotela), pufa=c['pufa'], stolik=c['stolik'], dywan=c['dywan'],
-            tv=c['tv'], panel=c['panel_tv'], rtv=c['rtv'], kolumny=c['kolumny'], fikus=c['fikus'], choinki=c['choinki'],
+            oswietlenie=c['oswietlenie'], tv=c['tv'], panel=c['panel_tv'], rtv=c['rtv'], kolumny=c['kolumny'], fikus=c['fikus'], choinki=c['choinki'],
             drzwi_ru=c['drzwi_ru'], granica_p2=self.arch['posadzki']['P2']['granica_y'],
             stol=dict(xy=e['xy'], wym=self.kat[e['typ']]['wym']), krzesla=[[x, y] for x in (7500, 8250, 9000) for y in (-10880, -12340)],
             krzeslo=self.kat['MEB-KRZ-JENNA']['wym'],

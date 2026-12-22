@@ -35,14 +35,9 @@ Y = yaml.safe_load((S.DANE / 'parter_PT02.yaml').read_text('utf8'))
 m = Model(wariant='F')
 m.pr['projekt'].update(rewizja=Y['rewizja'], data=Y['data'], faza=Y['faza'])
 
-# Korekta salonu 1.09 w pamięci modelu P4 F (likwidacja przewężenia 34,2 cm przy fotelu!)
-for el in m.elementy:
-    if el.id in ('S-FOTEL', 'S-STOLIK'):
-        new_xy = Y['korekta_salon_109'][el.id]['xy']
-        el.xyz = [new_xy[0], new_xy[1], el.xyz[2]]
-        el.rot = Y['korekta_salon_109'][el.id]['rot']
-        if hasattr(el, '_czesci'):
-            el._czesci = None
+if 'S1' in Y['korekta_salon_109']:
+    from salon_model import zastosuj
+    zastosuj(m)
 
 B = Budynek(m)
 for code, col in Y['paleta'].items():
@@ -166,6 +161,10 @@ def map_oprawa_model(k, info):
         return 'OSW-KINKIET-SYP', 'Aromas Endo / Chors kinkiet opal 6W 550lm 2700K CRI>90'
     if k == 'Ł6':
         return 'OSW-AQ-IP65', 'AQForm PET Aqua IP65 24V SELV 7W 620lm 3000K CRI>90'
+    if pom == '1.09':
+        if k in ('S3','S4'):
+            return 'LED-'+k, f'Profil LED 24 V, {info[2]}, {info[4]}, model do doboru'
+        return 'S1-'+k, f'Tuba natynkowa z przesłoną, {info[2]} lm, {info[3]}, {info[4]}, model do doboru'
     if k.startswith(('S1', 'S2', 'SM1')):
         return 'OSW-AQ-DL-DW', 'AQForm PET micro dim-to-warm 7,5W 600lm 2700→1800K CRI>95'
     if (pom=='1.15' and k.startswith('Gr')) or (pom=='1.14' and k=='PG1'):

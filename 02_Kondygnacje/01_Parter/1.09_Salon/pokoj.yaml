@@ -1,8 +1,8 @@
 pomieszczenie: '1.09'
 nazwa: Salon
 kondygnacja: Parter
-powierzchnia_m2: null
-status: SZKIC_PT02 (kominek v3 + fotel Noti Clapp 805 mm)
+powierzchnia_m2: 19.804  # wielokąt architektura.yaml
+status: S1 etap 2 do odbioru, koordynacja IE i IS
 posadzka:
   kod: P2
   mat: parkiet
@@ -16,26 +16,4 @@ posadzka:
   - -17305
   opis: Deska warstwowa dąb 14 mm klejona (Barlinek/Jawor), R≈0,11 ≤ 0,15 m²K/W
 meble: {}
-korekta_salon_109:
-  S-FOTEL:
-    xy:
-    - 11820
-    - -13760
-    rot: 318
-    wym:
-    - 720
-    - 740
-    - 780
-    powod: 'PT02: przesunięcie fotela z (12390, -14370) w strefę kominkowo-konwersacyjną + lżejszy model 72×74 (Noti Clapp)
-      — likwiduje krytyczne przewężenie 34,2 cm do szafki RTV (nowe przejście min. 72 cm!)'
-  S-STOLIK:
-    xy:
-    - 11180
-    - -15020
-    rot: 90
-    wym:
-    - 1150
-    - 650
-    - 380
-    powod: 'PT02: owalny stolik dębowy 115×65 cm z zaokrąglonymi narożnikami poprawia ciąg pieszy między sofą, fotelem i wyjściem
-      O5 (odstęp od szezlonga ≥ 25 cm)'
+wariant_salonu: S1  # S1/s1.yaml, wczytuje salon_model.korekta()

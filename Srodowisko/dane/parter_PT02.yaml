@@ -2271,26 +2271,148 @@ funkcje_pom:
 korekta_salon_109:
   S-FOTEL:
     xy:
-    - 11820
-    - -13760
-    rot: 318
+    - 10300
+    - -13200
+    rot: 50.358
     wym:
     - 720
     - 740
     - 780
-    powod: 'PT02: przesunięcie fotela z (12390, -14370) w strefę kominkowo-konwersacyjną + lżejszy model 72×74 (Noti Clapp)
-      — likwiduje krytyczne przewężenie 34,2 cm do szafki RTV (nowe przejście min. 72 cm!)'
   S-STOLIK:
     xy:
-    - 11180
-    - -15020
+    - 11120
+    - -15000
     rot: 90
     wym:
     - 1150
     - 650
     - 380
-    powod: 'PT02: owalny stolik dębowy 115×65 cm z zaokrąglonymi narożnikami poprawia ciąg pieszy między sofą, fotelem i wyjściem
-      O5 (odstęp od szezlonga ≥ 25 cm)'
+  S1:
+    sofa:
+      model: SOFIA
+      plecy_x: 9325
+      glebokosc: 1030
+      y:
+      - -17100
+      - -13700
+      szezlong:
+        dl: 1030
+        szer: 1600
+      otomana: false
+      moduly:
+      - 1600
+      - 870
+      - 930
+      podlokietnik: 210
+      nogi: 25
+      siedzisko: 440
+      oparcie:
+      - 720
+      - 720
+      miejsca:
+      - -16700
+      - -15900
+      - -15065
+      - -14270
+      oko:
+      - 550
+      - 1030
+    podnozek:
+      xy:
+      - 10760
+      - -16620
+      wym:
+      - 750
+      - 960
+      - 450
+      model: Puf Sofia 96 × 75 × 45, podnóżek przy szezlongu albo dodatkowe siedzisko
+      cena: 2 479 zł
+      url: https://www.westwing.pl/puf-sofia-153746.html
+    dywan:
+      x:
+      - 9900
+      - 11900
+      y:
+      - -16560
+      - -13560
+      gr: 12
+    rtv:
+      y:
+      - -16300
+      - -13820
+      gl: 450
+      h: 450
+      spod: 120
+      moduly: 4
+      front: 19
+      plyta: 18
+      fuga: 3
+      pod_blatem: 4
+      tyl: 25
+    panel_tv:
+      y:
+      - -16300
+      - -13820
+      z:
+      - 490
+      - 2050
+      gl: 70
+      kolor: mineralny_mat
+      led:
+      - gora
+      - dol
+    tv:
+      os_y: -15060
+      wym:
+      - 2235
+      - 1286
+      - 90
+      spod: 530
+      model: Hisense 100U7K, referencja wymiarów 100″
+      zrodlo: https://www.displayspecifications.com/en/model/77633522
+    kolumny:
+      y:
+      - -16450
+      - -13670
+      wym:
+      - 220
+      - 330
+      - 1000
+      od_sciany: 40
+    fikus:
+      xy:
+      - 13105
+      - -16810
+      r: 300
+      donica:
+      - 460
+      - 420
+    oswietlenie:
+      otwor: 36
+      zrodlo: 12
+      cofniecie: 40
+      wysokosc: 100
+      sceny:
+        Rozmowa:
+        - 0.45
+        - 0.25
+        - 0.35
+        - 0.22
+        Film:
+        - 0
+        - 0
+        - 0
+        - 0.1
+        Przejście:
+        - 0
+        - 0.15
+        - 0.1
+        - 0
+        Sprzątanie:
+        - 1
+        - 1
+        - 1
+        - 1
 karnisze_extra:
   K-O4S:
     rect:

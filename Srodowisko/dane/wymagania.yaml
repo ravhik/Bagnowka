@@ -8,7 +8,7 @@ oswietlenie:
     - ["Półwysep", "1.11", polwysep, 910, 300, 0.4]      # wolna część blatu — liczona z wariantu
     - ["Stół 200 × 100", "1.10", [6950, -12030, 8950, -11030], 750, 200, 0.4]
     - ["Oś komunikacji — posadzka", "1.10", [3300, -10550, 10350, -9600], 0, 100, 0.4]
-    - ["Stolik kawowy", "1.09", [10900, -15450, 11600, -14250], 400, 200, 0.4]
+    - ["Stolik kawowy", "1.09", [10795, -15575, 11445, -14425], 380, 200, 0.4]
     - ["Przed TV — posadzka", "1.09", [11600, -16300, 12995, -13800], 0, 100, 0.4]
   sceny_cele:
     "Pełne (Goście / sprzątanie)": null     # cele jak wyżej

@@ -1,12 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Wstępne wizualizacje salonu 1.09 S1, etap 1. Blender 5.2 LTS, Cycles GPU (CUDA).
-
-Geometria z Srodowisko/_build/S1/scena.json (eksport salon_s1.py — te same obrysy co rysunki F-1.09-01…03).
-Materiały, bryły, fikus, zasłona i świat — silnik render_sypialnia.py. Sofa Saga, fotelik, stolik, szafka RTV,
-panel TV, kolumny i kominek to bryły w wymiarach z karty producenta lub z koncepcji; tło za oknem poglądowe (HDRI CC0).
-
-Uruchomienie:  blender.exe -b --factory-startup --python-exit-code 1 -P render_salon_s1.py -- [kadr ...] [--s próbki] [--w szerokość]
-Wyniki: 02_Kondygnacje/01_Parter/1.09_Salon/S1/02_wnetrze."""
+"""Salon S1. Blender Cycles CUDA, geometria z salon_s1.py. Kadr d z odsłoniętym sprzętem."""
 import json
 import math
 import os
@@ -23,16 +16,53 @@ import render_sypialnia as RS  # noqa: E402
 ROOT = Path(__file__).resolve().parents[3]
 OUT = ROOT / "02_Kondygnacje" / "01_Parter" / "1.09_Salon" / "S1" / "02_wnetrze"
 D = json.loads((ROOT / "Srodowisko" / "_build" / "S1" / "scena.json").read_text("utf8"))
+PRE = ROOT / "Srodowisko/_build/S1"
 MM = 0.001
 H, XE, YS, XW = D["H"], D["E"], D["S"], D["W"]
 YN = -12613
+
+
+def fornir_rtv():
+    """F2 z lokalnych map Poly Haven CC0. Kierunek włókien po szerokości szafki."""
+    m = RS.M("F2 · dąb mat")
+    mapping = m.n("ShaderNodeMapping")
+    mapping.inputs["Scale"].default_value = (.65, .65, .65)
+    mapping.inputs["Rotation"].default_value = (math.pi/2, 0, 0)
+    m.l(m.n("ShaderNodeTexCoord").outputs["Object"], mapping.inputs["Vector"])
+
+    def mapa(typ):
+        plik = RS.ZEWN / "oak_veneer_01" / f"oak_veneer_01_{typ}_2k.jpg"
+        tex = m.n("ShaderNodeTexImage", projection="BOX", projection_blend=.18)
+        tex.image = bpy.data.images.load(str(plik), check_existing=True)
+        tex.image.colorspace_settings.name = "sRGB" if typ=="diff" else "Non-Color"
+        m.l(mapping.outputs[0], tex.inputs["Vector"])
+        return tex.outputs["Color"]
+
+    ton = m.n("ShaderNodeHueSaturation")
+    ton.inputs["Value"].default_value = .88
+    ton.inputs["Saturation"].default_value = .8
+    m.l(mapa("diff"), ton.inputs["Color"])
+    ao = m.n("ShaderNodeAmbientOcclusion", samples=8)
+    ao.inputs["Distance"].default_value = .2
+    m.l(ton.outputs[0], ao.inputs["Color"])
+    shader = m.bsdf(kol=m.mnoz(ton.outputs[0], ao.outputs["AO"], .22), powl=.08)
+    szorst = m.n("ShaderNodeMapRange")
+    szorst.inputs["To Min"].default_value = .28
+    szorst.inputs["To Max"].default_value = .56
+    m.l(mapa("rough"), szorst.inputs["Value"])
+    m.l(szorst.outputs[0], shader.inputs["Roughness"])
+    relief = m.n("ShaderNodeNormalMap")
+    relief.inputs["Strength"].default_value = .35
+    m.l(mapa("nor_gl"), relief.inputs["Color"])
+    m.l(relief.outputs[0], shader.inputs["Normal"])
+    return m.m
 
 
 def materialy(pora):
     M = RS.materialy("dzien" if pora == "dzien" else "wieczor")
     led = 7.0 if pora != "dzien" else .5
     M.update({
-        "podloga": RS.drewno("P2 deska dąb", "BC9A72", "x", .38, deska=(2000, 180)),
+        "podloga": RS.drewno("P2 deska dąb", "BC9A72", "y", .38, deska=(2000, 180)),
         "gres": RS.lakier("P1 gres jasny", "D9D3C9", .45, ziarno=.03),
         "spiek": RS.lakier("Spiek jasny", "E6E0D6", .32, ziarno=.05),
         "boucle": RS.tkanina("Sofia tkanina strukturalna", "D9D1C3", sheen=.5, skala=420, wyp=1.2, szorst=.95, plamy=.05),
@@ -52,11 +82,15 @@ def materialy(pora):
         "led_s3": RS.emisja("LED S3", RS.temp(2700), led), "led_s4": RS.emisja("LED S4", RS.temp(2700), led),
         "stol": RS.drewno("Stół dąb", "C39C6E", "x", .42),
     })
+    M["dab_y"] = fornir_rtv()
+    M["plotno"] = RS.tkanina("Siatka akustyczna taupe", "756454", skala=900, wyp=.6)
+    M["mineral"] = RS.tynk("Panel · ciepły mineralny mat", "C5BBAA")
+    M["szklo_cz"] = RS.lakier("Ekran satynowy", "101113", .24)
     return M
 
 
 # ====================================================================== powłoka
-def powloka(M):
+def powloka(M, pora):
     T = M["tynk"]
     RS.box("Posadzka_P2", (XW, YS, -40, XE, D["granica_p2"], 0), M["podloga"], bevel=0)
     RS.box("Posadzka_P1", (5575, D["granica_p2"], -40, 11525, -8574, 0), M["gres"], bevel=0)
@@ -82,7 +116,15 @@ def powloka(M):
     okno(M, "O6", o6[0], o6[2], -13320, 2300, podzial=.5)
     # na zewnątrz: taras przy salonie
     RS.box("Taras", (XW - 300, YS - 1900, -60, XE + 300, YS - 255, -20), M["taras"], bevel=0)
-    # dalej tło HDRI (poglądowe) — płaszczyzna trawy odbijała niebo jako blady pas
+    for x in (XW, XE-12):
+        RS.box("Listwa", (x, YS, 0, x+12, -13185, 65), T, 1)
+    if pora != "dzien":
+        return
+    RS.box("Trawnik", (-9000, -46000, -200, 32000, YS - 1900, -85), M["trawa"])
+    for i, x in enumerate((11000,)):
+        RS.gltf("tree_small_02", 4300 + i * 340, x, -25400 + i * 340, -100, i * 1.7)
+    for i, x in enumerate(range(6100, 18500, 1120)):
+        RS.gltf("shrub_04", 1900 + (i % 3) * 310, x, -22100 + (i % 2)*410, -100, i)
 
 
 def okno(M, nm, x0, x1, yc, zt, podzial=.5):
@@ -94,49 +136,22 @@ def okno(M, nm, x0, x1, yc, zt, podzial=.5):
     xs = x0 + (x1 - x0) * podzial
     RS.box(f"{nm}_slupek", (xs - 55, yc - 40, 0, xs + 55, yc + 40, zt), fr)
     for k, (a, b) in enumerate(((x0 + 90, xs - 55), (xs + 55, x1 - 90))):
+        for y in (yc+8, yc+34):
+            for x in (a, b-9):
+                RS.box("EPDM", (x, y, 30, x+9, y+5, zt-90), M["czarny"], 1)
+            for z in (30, zt-99):
+                RS.box("EPDM", (a, y, z, b, y+5, z+9), M["czarny"], 1)
         o = RS.box(f"Okno_szyba_{nm}{k}", (a, yc - 3, 30, b, yc + 3, zt - 90), M["szyba"], bevel=0)
         o.visible_shadow = False
     if nm == "O5":                                                # klamka skrzydła RU od strony salonu
-        RS.box("O5_klamka", (x1 - 170, yc + 40, 1050, x1 - 150, yc + 75, 1200), M["czarny"], bevel=1)
+        for x in (xs+55, x1-132):
+            RS.box("Profil RU", (x,yc+10,30,x+42,yc+59,zt-90),fr)
+        RS.box("Rozeta", (x1-129, yc+59, 1120, x1-99, yc+74, 1200), M["czarny"])
+        RS.walec("Trzpień", (x1-114,1160), 11, yc+74, yc+120, M["czarny"], "y")
+        RS.walec("Klamka", (x1-114, yc+120), 11, 1040,1170, M["czarny"])
 
 
 # ====================================================================== meble
-def sofa(M, zaglowki=(1, 1, 0)):
-    s = D["sofa"]
-    x0, (y0, y1) = s["plecy_x"], s["y"]
-    gl, sz = s["glebokosc"], s["szezlong"]
-    ya = y0 + sz["szer"]
-    bok = 250
-    for xx in (x0 + 70, x0 + gl - 90):
-        for yy in (y0 + 80, ya, y1 - 90):
-            RS.walec(f"SAG_noga{xx}{yy}", (xx, yy), 11, 0, 125, M["czarny"], seg=16)
-    for yy in (y0 + 80, ya - 90):
-        RS.walec(f"SAG_nogaO{yy}", (x0 + sz["dl"] - 110, yy), 11, 0, 125, M["czarny"], seg=16)
-    RS.miekki("SAG_rama", (x0, ya, 120, x0 + gl, y1, 300), M["boucle"], r=60, seg=6)
-    RS.miekki("SAG_rama_otomana", (x0, y0, 120, x0 + sz["dl"], ya + 40, 300), M["boucle"], r=90, seg=6)
-    RS.miekki("SAG_oparcie", (x0, y0 + 30, 300, x0 + 210, y1 - bok + 40, 700), M["boucle"], r=80, seg=6, subsurf=1)
-    RS.miekki("SAG_bok_N", (x0, y1 - bok, 120, x0 + gl, y1, 640), M["boucle"], r=110, seg=8, subsurf=1)
-    RS.miekki("SAG_bok_otomana", (x0 + 200, y0, 290, x0 + sz["dl"], y0 + 170, 520), M["boucle"], r=80, seg=8, subsurf=1)
-    RS.miekki("SAG_siedzisko_otomana", (x0 + 200, y0 + 160, 290, x0 + sz["dl"] - 10, ya + 20, 445), M["boucle"], r=60, seg=6, subsurf=1)
-    n = 3
-    for i in range(n):
-        a = ya + 10 + (y1 - bok - ya - 20) * i / n
-        b = ya + 10 + (y1 - bok - ya - 20) * (i + 1) / n
-        RS.miekki(f"SAG_siedzisko{i}", (x0 + 200, a + 4, 290, x0 + gl - 10, b - 4, 445), M["boucle"], r=60, seg=6, subsurf=1)
-        o = RS.miekki(f"SAG_poduszka_opar{i}", (x0 + 170, a + 10, 430, x0 + 340, b - 10, 790), M["boucle"], r=70, seg=6, subsurf=1)
-        o.rotation_euler = (0, math.radians(-9), 0)
-        z1 = 980 if zaglowki[i] else 800
-        o = RS.miekki(f"SAG_zaglowek{i}", (x0 + 70, a + 40, z1 - 200, x0 + 210, b - 40, z1), M["boucle"], r=60, seg=6, subsurf=1)
-    o = RS.miekki("SAG_poduszka_opar_ot", (x0 + 170, y0 + 180, 430, x0 + 340, ya - 10, 790), M["boucle"], r=70, seg=6, subsurf=1)
-    o.rotation_euler = (0, math.radians(-9), 0)
-    RS.miekki("SAG_zaglowek_ot", (x0 + 70, y0 + 210, 780, x0 + 210, ya - 40, 980), M["boucle"], r=60, seg=6, subsurf=1)
-    # poduszki dekoracyjne i pled na otomanie
-    for k, (yy, m, kat) in enumerate(((y1 - bok - 330, "poduszka1", 8), (y1 - bok - 640, "poduszka2", -6), (ya + 300, "poduszka2", 5))):
-        o = RS.miekki(f"SAG_poduszka{k}", (x0 + 300, yy - 230, 445, x0 + 440, yy + 230, 880), M[m], r=80, seg=6, subsurf=1, disp=.006, disp_skala=.1)
-        o.rotation_euler = (0, math.radians(-14), math.radians(kat))
-    RS.plachta("SAG_pled", M["pled"], x0 + 1150, x0 + sz["dl"] - 40, y0 + 200, ya - 60, 470, 300, zwis=50, gr=8, fala=(260, 7), puch=4, seed=6, nogi=False)
-
-
 def sofa_sofia(M):
     """Westwing Sofia z szezlongiem 4-os.: obłe moduły na nóżkach 25 mm, szezlong od okna, podłokietnik od jadalni, puf jako podnóżek."""
     s = D["sofa"]
@@ -211,19 +226,41 @@ def dywan(M):
 def strefa_tv(M, pora):
     p, r, t = D["panel"], D["rtv"], D["tv"]
     xr = XE - r["gl"]
-    c, n = r["cokol"], r["nogi"]
-    RS.box("RTV_cokol", (xr + c, r["y"][0] + 40, 0, XE, r["y"][1] - 40, n), M["tynk"], bevel=1)
-    RS.box("RTV_korpus", (xr + 18, r["y"][0], n, XE, r["y"][1], r["h"] - 18), M["dab_y"], bevel=1)
-    RS.box("RTV_blat", (xr, r["y"][0], r["h"] - 18, XE, r["y"][1], r["h"]), M["dab_y"], bevel=1.5)
-    m = (r["y"][1] - r["y"][0]) / r["moduly"]
-    for i in range(r["moduly"]):
-        a, b = r["y"][0] + m * i + 2, r["y"][0] + m * (i + 1) - 2
-        RS.box(f"RTV_front{i}", (xr, a, n + 3, xr + 18, b, r["h"] - 21), M["dab_perf"] if i in (1, 2) else M["dab_y"], bevel=1)
-    RS.box("PANEL_TV", (XE - p["gl"], p["y"][0], p["z"][0], XE, p["y"][1], p["z"][1]), M["tynk"], bevel=2)
+    n, h, ply = r["spod"], r["h"], r["plyta"]
+    y0, y1 = r["y"]
+    m = (y1-y0)/r["moduly"]
+    oak = M["dab_y"]
+    for z in (n, h-ply):
+        RS.box("RTV_plyta", (xr+20, y0, z, XE-r["tyl"], y1, z+ply), oak, 1.5)
+    for i in range(5):
+        a = min(y1-ply, max(y0, y0+m*i-ply/2))
+        RS.box("RTV_bok", (xr+20, a, n+ply, XE-r["tyl"], a+ply, h-ply), oak, 1)
+    for i in range(4):
+        a, b = y0+i*m+r["fuga"]/2, y0+(i+1)*m-r["fuga"]/2
+        if i in (1, 2):
+            yc = (a+b)/2
+            z = n+ply
+            if i == 1:
+                RS.box("Amplituner", (xr+34, yc-217, z+8, xr+373, yc+217, z+151), M["czarny"], 3)
+                for dy in (-161, 161):
+                    RS.walec("Regulator", (yc+dy, z+83), 31, xr+21, xr+34, M["kolumna"], "x")
+                RS.box("OLED", (xr+32, yc-81, z+66, xr+34, yc+81, z+115), M["szklo_cz"])
+                for j in range(8):
+                    RS.walec("Klawisz", (yc-70+j*20,z+40), 5, xr+30, xr+34, M["kolumna"], "x")
+            else:
+                RS.miekki("Konsola", (xr+42, yc-183, z, xr+282, yc+183, z+88), M["biel"], 18)
+                RS.miekki("Konsola szczelina", (xr+40, yc-184, z+28, xr+284, yc+184, z+60), M["czarny"], 12)
+            if OTWARTE:
+                continue
+        RS.box("RTV_front", (xr, a, n+2, xr+r["front"], b, h-ply-r["pod_blatem"]), M["plotno"] if i in (1, 2) else oak, 1)
+    RS.box("PANEL_TV", (XE-p["gl"], y0, p["z"][0], XE-p["gl"]+19, y1, p["z"][1]), M["mineral"], 3)
+    RS.box("PANEL_ruszt", (XE-p["gl"]+19, y0+55, p["z"][0]+55, XE, y1-55, p["z"][1]-55), M["cokol"])
+    if START:
+        t = dict(t, wym=[1890,1080,90], spod=t["spod"]+t["wym"][1]/2-540)
     tw = t["wym"]
     xt = XE - p["gl"] - tw[2]
     RS.box("TV_korpus", (xt + 6, t["os_y"] - tw[0] / 2, t["spod"], XE - p["gl"], t["os_y"] + tw[0] / 2, t["spod"] + tw[1]), M["czarny"], bevel=3)
-    RS.box("TV_ekran", (xt, t["os_y"] - tw[0] / 2 + 6, t["spod"] + 6, xt + 6, t["os_y"] + tw[0] / 2 - 6, t["spod"] + tw[1] - 6), M["szklo_cz"], bevel=0)
+    RS.box("TV_ekran", (xt, t["os_y"] - tw[0] / 2 + 6, t["spod"] + 6, xt + 6, t["os_y"] + tw[0] / 2 - 6, t["spod"] + tw[1] - 6), M["ekran_on"] if pora=="film" else M["szklo_cz"], bevel=0)
     kw, kd, kh = D["kolumny"]["wym"]
     for j, yc in enumerate(D["kolumny"]["y"]):
         x1 = XE - D["kolumny"]["od_sciany"]
@@ -278,9 +315,6 @@ def kominek(M, pora):
         cx, cy = (wx0 + wx1) / 2 + rnd.uniform(-120, 120), (wy0 + wy1) / 2 + rnd.uniform(-60, 60)
         o = RS.walec(f"KOM_polano{i}", (cy, z0 + 90 + i * 40), 45, cx - 220, cx + 220, M["polano"], os_="x", seg=20)
         o.rotation_euler = (0, math.radians(90), math.radians(rnd.uniform(-25, 25)))
-    if pora != "dzien":
-        RS.miekki("KOM_ogien", ((wx0 + wx1) / 2 - 220, (wy0 + wy1) / 2 - 120, z0 + 120, (wx0 + wx1) / 2 + 220, (wy0 + wy1) / 2 + 120, z0 + 420),
-                  M["ogien"], r=90, seg=6, subsurf=1, disp=.03, disp_skala=.08)
     pk = k["polka"]
     RS.box("KOM_polka", (x0, y0 - pk["wysuniecie"], pk["z"][0], x1, y0 + 20, pk["z"][1]), M["dab_x"], bevel=1.5)
     for i in range(3):                                            # polana we wnęce
@@ -294,7 +328,7 @@ def karnisz(M, pora):
     k = D["karnisz"]
     x0, y0, x1, y1 = k["rect"]
     RS.box("KAR_maskownica", (x0, y0 + 140, k["z"][0], x1, y1, H), M["biel"], bevel=1)
-    RS.box("KAR_LED", (x0 + 30, y0 + 120, k["z"][0] + 20, x1 - 30, y0 + 140, k["z"][0] + 30), M["led_s3"] if pora != "dzien" else M["led_off"], bevel=0)
+    RS.box("KAR_LED", (x0 + 30, y0 + 120, k["z"][0] + 20, x1 - 30, y0 + 140, k["z"][0] + 30), M["led_s3"] if pora == "wieczor" else M["led_off"], bevel=0)
     z = k["zaslona"]
     if pora == "dzien":
         RS.zaslona("ZAS_L", (z["od"], y0 + 20, 25, z["od"] + z["pakiet_l"], y0 + 110, k["z"][0]), M["zaslona"])
@@ -332,14 +366,38 @@ def sufit_i_osprzet(M, pora):
     P = D["punkty"]
     for k in ("S1a", "S1b", "S2a", "S2b"):
         x, y, _ = P[k]
-        RS.walec(k, (x, y), 45, H - 60, H, M["biel"], seg=32)
-        RS.walec(k + "_dyf", (x, y), 32, H - 62, H - 60, M["oczko_on"] if (pora != "dzien" and k.startswith("S2")) else M["oczko_off"], seg=32)
+        # Osłona natynkowa z rzeczywistym otworem oraz cofniętym źródłem.
+        ob = D["oswietlenie"]
+        z = H-ob["wysokosc"]
+        RS.walec(k, (x, y), 34, z+ob["cofniecie"], H, M["biel"])
+        RS.walec(k+"_LED", (x, y), ob["zrodlo"]/2, z+ob["cofniecie"]-1, z+ob["cofniecie"], M["oczko_on"] if pora=="wieczor" else M["oczko_off"])
+        for rad, mat in ((34, "biel"), (ob["otwor"]/2, "czarny")):
+            bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=rad*MM, depth=ob["cofniecie"]*MM,
+                end_fill_type="NOTHING", location=(x*MM,y*MM,(z+ob["cofniecie"]/2)*MM))
+            tube = bpy.context.object
+            tube.data.materials.append(M[mat])
+            if mat=="biel":
+                solid=tube.modifiers.new("Ścianka","SOLIDIFY")
+                solid.thickness=.0159
     for k in ("DET06",):
         x, y, _ = P[k]
         RS.walec(k, (x, y), 50, H - 45, H, M["biel"], seg=32)
     RS.walec("N109", (12300, -15060), 110, H - 8, H, M["biel"], seg=48)
     x, y, z = P["KL24"]
-    RS.box("KL24", (XE - 10, y - 120, z - 45, XE, y + 120, z + 45), M["osprzet"], bevel=2)
+    RS.box("KL24", (x,y-85,z-45,x+7,y+85,z+45), M["cokol"], 1)
+    for dy in (-54, 0, 54):
+        for dz in (-20, 20):
+            RS.box("Klawisz", (x+7,y+dy-26,z+dz-19,x+11,y+dy+26,z+dz+19), M["osprzet"], .8)
+    x,y,z = P["PIR03"]
+    RS.miekki("PIR03", (x-52,y-32,z-58,x,y+32,z+58), M["biel"], 13)
+    RS.miekki("Soczewka", (x-61,y-32,z-39,x-44,y+25,z+19), M["osprzet"], 8)
+    for k in ("TH03", "GN16", "GN59"):
+        x,y,z = P[k]
+        w = 43 if k=="TH03" else 80
+        RS.box(k, (x,y-w,z-42,x+9,y+w,z+42), M["osprzet"], 2)
+        if k!="TH03":
+            for j in (-36,36):
+                RS.walec("Gniazdo", (y+j,z), 21, x+9,x+11,M["kaszmir"],"x")
     x, y, z = P["PN3"]
     RS.box("PN3", (XE - 12, y - 130, z - 85, XE, y + 130, z + 85), M["szklo_cz"], bevel=3)
 
@@ -356,12 +414,9 @@ def scena(pora, opcje=()):
     assert any(d_.use for d_ in pr.devices)
     sc.cycles.device = "GPU"
     M = materialy(pora)
-    powloka(M)
+    powloka(M, pora)
     dywan(M)
-    if D["sofa"].get("model") == "SOFIA":
-        sofa_sofia(M)
-    else:
-        sofa(M, (1, 1, 1) if pora != "dzien" else (1, 0, 1))
+    sofa_sofia(M)
     fotelik(M)
     stolik(M)
     strefa_tv(M, pora)
@@ -370,7 +425,7 @@ def scena(pora, opcje=()):
     obrazy(M)
     jadalnia(M)
     sufit_i_osprzet(M, pora)
-    RS.swiat("dzien" if pora == "dzien" else "wieczor")
+    RS.swiat("seans" if pora=="film" else pora)
     swiatla(pora)
     return sc
 
@@ -395,7 +450,7 @@ def swiatla(pora):
     o6 = D["O6"]["rect"]
     if pora == "dzien":
         d = bpy.data.lights.new("Slonce", "SUN")
-        d.energy, d.angle, d.color = 3.6, math.radians(1.2), RS.temp(5200)
+        d.energy, d.angle, d.color = 1.8, math.radians(2.5), RS.temp(5200)
         o = bpy.data.objects.new("Slonce", d)
         col.objects.link(o)
         az, h = math.radians(205), math.radians(24)
@@ -422,32 +477,47 @@ def swiatla(pora):
 
     k = D["karnisz"]
     zk = k["z"][0] + 15
-    pas("S3_LED", (k["rect"][0] + 60, k["rect"][1] + 130, zk), (k["rect"][2] - 60, k["rect"][1] + 130, zk), ((k["rect"][0] + k["rect"][2]) / 2, k["rect"][1] + 40, 0), 20, 55)
+    a, b, c, e = D["oswietlenie"]["sceny"]["Film" if pora=="film" else "Rozmowa"]
+    if c:
+        pas("S3_LED", (XW+60, YS+130, zk), (XE-60, YS+130, zk), ((XW+XE)/2, YS+40, 0), 16, 68*c)
     p = D["panel"]
-    pas("S4_gora", (XE - 35, p["y"][0] + 60, p["z"][1] + 8), (XE - 35, p["y"][1] - 60, p["z"][1] + 8), (XE + 80, (p["y"][0] + p["y"][1]) / 2, H), 15, 26)
-    pas("S4_dol", (XE - 35, p["y"][0] + 60, p["z"][0] - 8), (XE - 35, p["y"][1] - 60, p["z"][0] - 8), (XE - 250, (p["y"][0] + p["y"][1]) / 2, 0), 15, 16)
-    for nm in ("S2a", "S2b"):
-        x, y, _ = D["punkty"][nm]
-        area(nm + "_s", (x, y, H - 64), (x, y, 0), 60, 60, 9, RS.temp(2700))
-    wx0, wy0, wx1, wy1 = D["kominek"]["wklad"]["rect"]
-    ld = bpy.data.lights.new("Ogien", "POINT")
-    ld.energy, ld.shadow_soft_size, ld.color = 60, .12, (1.0, .5, .2)
-    o = bpy.data.objects.new("Ogien", ld)
-    col.objects.link(o)
-    o.location = Vector(((wx0 + wx1) / 2 * MM, (wy0 + wy1) / 2 * MM, (D["kominek"]["wklad"]["z"][0] + 300) * MM))
+    for i, z in enumerate(p["z"]):
+        z += 20 if i==0 else -20
+        pas("S4", (XE-25,p["y"][0]+60,z), (XE-25,p["y"][1]-60,z), (XE+25,D["tv"]["os_y"],z+(90 if i else -90)), 12, (10 if pora=="film" else 26)*e, RS.temp(6500 if pora=="film" else 2700))
+    for k, scale in (("S1a",a),("S1b",a),("S2a",b),("S2b",b)):
+        if not scale:
+            continue
+        x,y,_ = D["punkty"][k]
+        ld=bpy.data.lights.new(k, "SPOT")
+        ld.energy=scale*(65 if k.startswith("S2") else 35)
+        ld.color=RS.temp(2400)
+        ld.spot_size=math.radians({"S1a":36,"S1b":30}.get(k,52))
+        ld.spot_blend=.85
+        ld.shadow_soft_size=.01
+        o=bpy.data.objects.new(k,ld)
+        col.objects.link(o)
+        o.location=Vector((x*MM,y*MM,(H-101)*MM))
+        if k=="S1b":
+            o.rotation_euler.x=math.radians(12)
 
 
-EV = {"dzien": 1.0, "wieczor": .0}
-BALANS = {"dzien": (5450, 12), "wieczor": (4100, -25)}
+EV = {"dzien": 1.18, "wieczor": .7, "film": 1.25}
+BALANS = {"film": (5200, 0), "dzien": (5450, 12), "wieczor": (3350, -14)}
 KADRY = {  # nazwa: (oko, cel, ogniskowa, pora, korekta EV)
-    "S1_a_Salon_od_jadalni_Dzien": ((10550, -12350, 1600), (11000, -16800, 1000), 17, "dzien", 0.0),
-    "S1_b_Sciana_TV_i_kominek_Dzien": ((9900, -15350, 1350), (13445, -14650, 1100), 17, "dzien", 0.0),
-    "S1_c_Wieczor_Zaslona_LED": ((12750, -12950, 1550), (10150, -16750, 850), 18, "wieczor", 0.0),
+    "S1_a_Salon_od_jadalni_Dzien": ((10740,-12160,1530),(11200,-16100,1030),20,"dzien",0),
+    "S1_b_Sciana_TV_i_kominek_Dzien": ((9570,-15700,1250),(13445,-14430,1160),21,"dzien",0),
+    "S1_c_Wieczor_Zaslona_LED": ((13060,-12890,1480),(10400,-16300,1050),21,"wieczor",0),
+    "S1_d_RTV_Serwis": ((11050,-16350,940),(13445,-15060,755),26,"dzien",0),
+    "S1_e_Film": ((9875,-15065,1030),(13445,-15060,1190),24,"film",0),
+    "S1_f_Rozmowa": ((9630,-16280,1280),(13445,-14560,1140),23,"wieczor",0),
 }
 
 
 def render(nazwa, spp, szer):
     oko, cel, f, pora, dev = KADRY[nazwa]
+    global OTWARTE, START
+    START = pora == "dzien"
+    OTWARTE = nazwa.startswith("S1_d")
     sc = scena(pora)
     cam = bpy.data.cameras.new(nazwa)
     cam.lens, cam.sensor_width, cam.clip_start = f, 36, .02
@@ -462,7 +532,8 @@ def render(nazwa, spp, szer):
     r = sc.render
     r.resolution_x, r.resolution_y, r.resolution_percentage = szer, int(szer * .75), 100
     cy = sc.cycles
-    cy.samples, cy.use_adaptive_sampling, cy.adaptive_threshold = spp, True, .01
+    cy.samples, cy.use_adaptive_sampling, cy.adaptive_threshold = spp, True, (.018 if nazwa.startswith("S1_f") else .045)
+    cy.adaptive_min_samples = 64 if nazwa.startswith("S1_f") else 12
     cy.use_denoising, cy.denoiser = True, "OPENIMAGEDENOISE"
     cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.transmission_bounces, cy.transparent_max_bounces = 10, 6, 4, 6, 16
     cy.sample_clamp_indirect = 6.0
@@ -474,7 +545,7 @@ def render(nazwa, spp, szer):
     vs.white_balance_temperature, vs.white_balance_tint = BALANS[pora]
     OUT.mkdir(parents=True, exist_ok=True)
     r.image_settings.file_format = "PNG"
-    r.filepath = str(OUT / f"{nazwa}{os.environ.get('SAL_SUFIKS', '')}.png")
+    r.filepath = str((PRE if szer < 1920 else OUT) / f"{nazwa}{os.environ.get('SAL_SUFIKS', '')}.png")
     bpy.ops.render.render(write_still=True)
     print("RENDER OK", r.filepath, flush=True)
 

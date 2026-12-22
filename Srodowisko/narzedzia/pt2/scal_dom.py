@@ -63,7 +63,10 @@ def scal_parter() -> tuple[dict, list[tuple[Path, dict]]]:
             posadzki_pom[kod] = py['posadzka']
         for mk, mv in (py.get('meble') or {}).items():
             meble[mk] = mv
-        if py.get('korekta_salon_109'):
+        if kod == '1.09' and py.get('wariant_salonu') == 'S1':
+            from salon_model import korekta
+            korekta_salon_109.update(korekta())
+        elif py.get('korekta_salon_109'):
             korekta_salon_109.update(py['korekta_salon_109'])
         if py.get('karnisze_extra'):
             karnisze_extra.update(py['karnisze_extra'])

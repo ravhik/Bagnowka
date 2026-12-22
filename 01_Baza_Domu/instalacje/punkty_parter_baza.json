@@ -270,15 +270,15 @@
     "S1a": [
       "1.09",
       "L",
-      11250,
-      -15060,
+      11120,
+      -15000,
       2800,
       "DIM1.O1 (S1)",
       "RA-Q01",
       "C065",
-      "Nad środkiem stolika kawowego, na osi TV; 0,9 m od głów na szezlongu",
+      "Oś owalu, tuba natynkowa z przesłoną, 24°.",
       "R-AUT",
-      "P4 F",
+      "S1 / 22.12.2026",
       ""
     ],
     "S1b": [
@@ -290,9 +290,9 @@
       "DIM1.O1 (S1)",
       "RA-Q01",
       "C066",
-      "Oś kominka (11,52…13,46); 0,29 m od lica — światło ślizgowe na okładzinie",
+      "Akcent na spiek kominka, wiązka 20° w stronę ściany, poza szybą.",
       "R-AUT",
-      "P4 F",
+      "S1 / 22.12.2026",
       ""
     ],
     "S3": [
@@ -313,14 +313,14 @@
       "1.09",
       "L",
       13420,
-      -16280,
-      2660,
+      -16240,
+      2030,
       "PWM2.CH3-4 (C)",
       "RA-Q01",
       "C347",
-      "Dwie linie LED we wnękach płytkiej zabudowy TV Ś8 (D2): górna świeci na ścianę do sufitu, dolna na szafkę RTV; 2 × 300 lm/m; w scenie Film tło za ekranem (bias light)",
+      "Zasilanie za panelem. Dwa ukryte profile 2360 mm po 300 lm/m na ścianę, góra i dół. Film 10%.",
       "R-AUT",
-      "P4 F",
+      "S1 / 22.12.2026",
       ""
     ],
     "J1": [
@@ -732,15 +732,15 @@
     "KL24": [
       "1.09",
       "K",
-      13445,
-      -13100,
+      9275,
+      -13335,
       1050,
       "k1→IO1.DI03; k2→IO1.DI04; k3→PWM2.IN1; k4→PWM2.IN2; k5→IO2.DI03; k6→IO2.DI04",
       "— (SELV 24 V z PS24)",
       "C416",
-      "Stacja 6-klaw. salonu (3×2) obok PN3: k1 S1, k2 S2, k3 S3, k4 S4, k5 N5+N6 otwórz, k6 N5+N6 zamknij",
+      "6 klawiszy na SZ4 od salonu, 150 mm od naroża przy jadalni. K1 S1, K2 S2, K3 S3, K4 S4, K5/K6 N5+N6 otwórz/zamknij.",
       "R-AUT",
-      "P4 F",
+      "S1 / 22.12.2026",
       ""
     ],
     "KL25": [
@@ -1270,9 +1270,9 @@
       "—",
       "RA-Q01",
       "C072 + C073",
-      "Tablet PoE 10″ (rezerwa 230 V), obok KL24",
+      "Tablet PoE 10″ z rezerwą 230 V po stronie TV. KL24 na przeciwległej ścianie.",
       "R-AUT",
-      "P4 F",
+      "S1 / 22.12.2026",
       ""
     ],
     "GN16": [
@@ -1294,13 +1294,13 @@
       "G",
       9275,
       -16700,
-      300,
+      900,
       "—",
       "RA-Q05",
       "C379",
-      "Gniazda przy sofie (południe): 2 × 2P+Z",
+      "Podwójne gniazdo ponad oparciem Sofii, dostęp od szezlonga.",
       "R-AUT",
-      "P4 F",
+      "S1 / 22.12.2026",
       ""
     ],
     "GN17": [
@@ -2110,9 +2110,9 @@
       "LS02.Z7 (propozycja P-152 dla CO02.12–13)",
       "— (24 V z LS)",
       "C074",
-      "Czujnik temperatury strefy salonu (sterujący LS01.Z1), za panelem PN3",
+      "Temperatura salonu przy PN3, CO02.12–13 na LS02.Z7 wg P-152.",
       "LS02",
-      "P4 F",
+      "S1 / 22.12.2026",
       "PT-07 / P-152: przełożyć C074 z LS01 na LS02"
     ],
     "TS09": [
@@ -2622,15 +2622,15 @@
     "PIR03": [
       "1.09",
       "T",
-      9275,
-      -13670,
+      13445,
+      -12713,
       2400,
       "Z24",
       "— (SATEL)",
       "C260",
-      "Czujka PIR/dualna na ścianie zach. salonu (pole do sprawdzenia)",
+      "SW18 przy kominku, 100 mm od lica. Oś ukośnie na zachód ku przejściu, sprawdzić maskowanie O5, wpływ ciepła i nawiewu.",
       "SATEL",
-      "P4 F",
+      "S1 / 22.12.2026",
       ""
     ],
     "PIR04": [
@@ -2720,15 +2720,15 @@
     "DET06": [
       "1.09",
       "T",
-      11600,
-      -13690,
+      10900,
+      -14050,
       2800,
       "Z33",
       "— (SATEL)",
       "C269",
-      "Czujka dymu + CO przy strefie kominka, sufit ≥ 1,5 m od paleniska",
+      "Z33 przy kominku. Odległość od obrysu wkładu w rzucie ≥ 1500 mm, typ i pozycja wg instrukcji czujki do weryfikacji.",
       "SATEL",
-      "P4 F",
+      "S1 / 22.12.2026",
       ""
     ],
     "DET07": [
@@ -2987,14 +2987,14 @@
       "1.09",
       "T",
       13445,
-      -15000,
+      -15200,
       300,
       "SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)",
       "—",
       "C208 + C209",
-      "RTV, dwa niezależne porty",
+      "Dwa porty RTV w strefie serwisowej, poza osią przegrody.",
       "RACK",
-      "P4 F",
+      "S1 / 22.12.2026",
       ""
     ],
     "LAN08": [
@@ -3029,14 +3029,14 @@
       "1.09",
       "T",
       13440,
-      -15370,
+      -14450,
       1200,
       "przepust ekran ↔ szafka RTV",
       "—",
       "C210",
-      "Przepust HDMI między ekranem a szafką RTV.",
+      "HDMI w demontowalnym panelu do szafki, oddzielnie od GN15. Uzgodnić z uchwytem TV.",
       "lokalnie",
-      "rev2",
+      "S1 / 22.12.2026",
       "—"
     ],
     "HD04": [
@@ -3491,28 +3491,28 @@
       "1.09",
       "L",
       12300,
-      -13760,
+      -14210,
       2800,
-      "DIM1.O2 (S2)",
+      "DIM2.O2 (S2)",
       "RA-Q01",
       "C067",
-      "x: połowa odstępu stolik–szafka RTV; y: oś TV + 1,30 = linia boku szafki RTV; 0,62 m od głowy w fotelu",
+      "Przejście przy RTV, optyka 36° cofnięta w matowej tulei. Wyłączona podczas filmu.",
       "R-AUT",
-      "P4 F",
+      "S1 / 22.12.2026",
       ""
     ],
     "S2b": [
       "1.09",
       "L",
       12300,
-      -16360,
+      -15910,
       2800,
-      "DIM1.O2 (S2)",
+      "DIM2.O2 (S2)",
       "RA-Q01",
       "D-S2b",
-      "Symetrycznie: oś TV − 1,30 = linia drugiego boku szafki",
+      "Przejście przy RTV, optyka 36° cofnięta w matowej tulei. Wyłączona podczas filmu.",
       "R-AUT",
-      "P4 F",
+      "S1 / 22.12.2026",
       ""
     ],
     "Ku6": [
@@ -4447,49 +4447,49 @@
       "1.09",
       "OSW-DL-24",
       600,
-      "wg DTR",
+      "24°",
       "2700 → 1800 K (dim-to-warm)",
       "≥ 95",
       "IP20",
       "DIM1.O1 (S1)",
       "RA-Q01",
-      "Nad środkiem stolika kawowego, na osi TV; 0,9 m od głów na szezlongu"
+      "Oś owalu, tuba natynkowa z przesłoną, 24°."
     ],
     "S1b": [
       "1.09",
       "OSW-SPOT-20",
       500,
-      "wg DTR",
+      "20°",
       "2700 K",
       "≥ 95",
       "IP20",
       "DIM1.O1 (S1)",
       "RA-Q01",
-      "Oś kominka (11,52…13,46); 0,29 m od lica — światło ślizgowe na okładzinie"
+      "Akcent na spiek kominka, wiązka 20° w stronę ściany, poza szybą."
     ],
     "S2a": [
       "1.09",
       "OSW-DL-36",
-      900,
-      "wg DTR",
+      1500,
+      "36°",
       "2700 → 1800 K (dim-to-warm)",
       "≥ 95",
       "IP20",
-      "DIM1.O2 (S2)",
+      "DIM2.O2 (S2)",
       "RA-Q01",
-      "x: połowa odstępu stolik–szafka RTV; y: oś TV + 1,30 = linia boku szafki RTV; 0,62 m od głowy w fotelu"
+      "Przejście przy RTV, optyka 36° cofnięta w matowej tulei. Wyłączona podczas filmu."
     ],
     "S2b": [
       "1.09",
       "OSW-DL-36",
-      900,
-      "wg DTR",
+      1500,
+      "36°",
       "2700 → 1800 K (dim-to-warm)",
       "≥ 95",
       "IP20",
-      "DIM1.O2 (S2)",
+      "DIM2.O2 (S2)",
       "RA-Q01",
-      "Symetrycznie: oś TV − 1,30 = linia drugiego boku szafki"
+      "Przejście przy RTV, optyka 36° cofnięta w matowej tulei. Wyłączona podczas filmu."
     ],
     "Sp1": [
       "1.13",
@@ -4554,14 +4554,14 @@
     "S4": [
       "1.09",
       "profil",
-      "600 lm/m",
+      "2 × 300 lm/m",
       "wg DTR",
       "2700–6500 K (Film: 6500 K 10 %)",
       "≥ 90",
       "IP20",
       "PWM2.CH3-4 (C)",
       "RA-Q01",
-      "Dwie linie LED we wnękach płytkiej zabudowy TV Ś8 (D2): górna świeci na ścianę do sufitu, dolna na szafkę RTV; 2 × 300 lm/m; w scenie Film tło za ekranem (bias light)"
+      "Zasilanie za panelem. Dwa ukryte profile 2360 mm po 300 lm/m na ścianę, góra i dół. Film 10%."
     ],
     "Sp2a": [
       "1.13",

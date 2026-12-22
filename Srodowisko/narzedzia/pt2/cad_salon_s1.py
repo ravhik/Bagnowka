@@ -1,5 +1,6 @@
-"""1.09 Salon S1, etap 1 • DXF do druku przez CADCraft, A2, fit=false.
+"""1.09 Salon S1, etap 2 • DXF do druku przez CADCraft, A2, fit=false.
 01 rzut 1:20 z przejściami i nakładką punktów, 02 ściana TV i narożnik kominka 1:20, 03 warianty i trzy sofy 1:50."""
+import sys
 import json
 import math
 from types import SimpleNamespace
@@ -34,7 +35,7 @@ def sheet(i, title, caption, skala='1:20'):
     pr = read(DATA/'projekt.yaml')
     pr['projekt'].update(rewizja='S1', data=C['data'])
     return Rys('A2', f'F-1.09-0{i}', 'Salon S1   /   '+title, caption, 'Wnętrza   /   funkcja', skala,
-               SimpleNamespace(pr=pr), stadium='Etap 1, koncepcja do akceptacji — nie do realizacji')
+               SimpleNamespace(pr=pr), stadium='Etap 2, koncepcja do akceptacji — nie do realizacji')
 
 
 def mm(v):
@@ -250,7 +251,7 @@ def strefa_tv(d, opis=True, punkty=True):
     p, r, t = C['panel_tv'], C['rtv'], C['tv']
     x = EL-r['gl']
     d.fill(box(x, r['y'][0], EL, r['y'][1]), WOOD, 'W-ZABUDOWA', 35)
-    d.poly(box(x+50, r['y'][0]+40, EL, r['y'][1]-40), 'A-NAD', 13)
+    d.line((EL-r['tyl'],r['y'][0]),(EL-r['tyl'],r['y'][1]),'A-NAD',13)
     for i in range(1, r['moduly']):
         y = r['y'][0]+(r['y'][1]-r['y'][0])*i/r['moduly']
         d.line((x, y), (EL, y), 'W-FRONTY', 13)
@@ -266,7 +267,7 @@ def strefa_tv(d, opis=True, punkty=True):
         d.poly(q, 'W-MEBLE', 13)
     if opis:
         d.t(x+85, r['y'][0]+420, 'Szafka RTV  dąb', 1.9, 90, b=True)
-        d.t(x+205, r['y'][0]+420, f"{mm(r['y'][1]-r['y'][0])} × {r['gl']} × {r['h']}", 1.8, 90)
+        d.t(x+205, r['y'][0]+420, f"{mm(r['y'][1]-r['y'][0])} × {r['gl']} × {r['h']-r['spod']}", 1.8, 90)
         d.t(x-150, r['y'][1]-560, 'TV 100″ na panelu', 1.9, 90, b=True)
         for g, n in zip(SA.kolumny, ('P', 'L')):
             c = g.centroid
@@ -326,14 +327,19 @@ def punkty(d, opis=True):
             d.line((x-90, y+90), (x+90, y-90), lay, 25)
         else:
             d.fill(box(x-55, y-55, x+55, y+55), (255, 255, 255), lay, 35)
+    from salon_kontrola import nawiew
+    nx,ny = nawiew()['xy']
+    d.circ(nx,ny,110,'S-WENTYLACJA',35)
+    d.t(nx,ny+180,'N-1.09',1.8,lay='S-WENTYLACJA')
+    d.line((EL-25,C['panel_tv']['y'][0]+60),(EL-25,C['panel_tv']['y'][1]-60),'O-LED',35)
     return out
 
 
 def etykiety_punktow(d, pts):
     """Etykiety punktów: przesunięcia dobrane ręcznie do układu S1."""
-    off = {'S1a': (0, 170), 'S1b': (0, -170), 'S2a': (0, -170), 'S2b': (0, 170), 'KL24': (-260, 0), 'PN3': (-240, 0),
-           'GN14': (-280, 0), 'GN15': (-280, -120), 'GN16': (220, -60), 'GN59': (230, 0), 'TS08': (-250, 300), 'TH03': (230, 120),
-           'TK01': (0, 170), 'PIR03': (240, 40), 'DET06': (0, -170), 'LAN03': (-280, 130), 'HD02': (-270, 110),
+    off = {'S1a': (0, 170), 'S1b': (0, -170), 'S2a': (0, -170), 'S2b': (0, 170), 'KL24': (220, 105), 'PN3': (-240, 0),
+           'GN14': (-280, 0), 'GN15': (-280, -120), 'GN16': (220, -60), 'GN59': (230, 0), 'TS08': (-255, -150), 'TH03': (230, 0),
+           'TK01': (0, 170), 'PIR03': (-220, -60), 'DET06': (0, -170), 'LAN03': (-280, 30), 'HD02': (-245, 60),
            'KG1': (-240, 0), 'KG2': (-240, 0)}
     for k, x, y, lay in pts:
         if k in ('KG1', 'KG2'):
@@ -405,8 +411,8 @@ def rzut():
     p = SA.przeszkody()
     sc = {q['nazwa']: q['mm'] for q in SA.scenariusze()}
     droga(d, [(10850, -12150), (11150, -13250), (12250, -13800), (12380, -14800), (12380, -16950)],
-          f"jadalnia → taras  {sc['jadalnia – drzwi tarasowe']}", (12560, -15520), 90)
-    droga(d, [(10300, -12150), (10650, -13950), (10520, -14300)], f"do sofy  {sc['jadalnia – miejsce 1 na sofie']}", (10920, -12560), 0)
+          f"jadalnia → taras  {sc['jadalnia – drzwi tarasowe']}", (12640, -15520), 90)
+    droga(d, [(10700,-12150),(11080,-13040),(11060,-13600),(10600,-13950),(10570,-14300)], f"do sofy  {sc['jadalnia – miejsce 1 na sofie']}", (10280, -12450), 0)
     odstep(d, p['fotelik'], p['kominek'], dx=-60, dy=60)
     S, W = SA.strefa_kominka()
     d.t((S.bounds[0]+S.bounds[2])/2, S.bounds[1]+120, f"strefa przed szybą {C['kominek_strefa']}", 1.8)
@@ -433,15 +439,41 @@ def rzut():
                  [(q['miejsce'], pl(q['odl']/1000)+' m', f"{q['kat']:.0f}°", f"{q['fov']:.0f}°") for q in f], 2.1, 1.4,
                  'FILM    /    TV 100″ 2235 × 1286, spód +530')
     fv = sorted(round(q['fov']) for q in f)
-    r.pakapit(f'Zalecenie THX dla kina domowego to pole widzenia ok. 36–40°. Z miejsc na sofie jest {fv[1]}–{fv[-1]}°, na szezlongu i foteliku {fv[0]}–{fv[1]}°, ekran w polu ±{max(round(q["kat"]) for q in f)}° od osi. Oko siedzącego na sofie przyjęto na +1050, osoba 175 cm.', 412, y+40, 170, 2.0, inter=1.55)
-    y = r.tabela(300, y-8, [('Punkt', 18), ('Stan', 30), ('Uwaga do etapu 3', 168)], [
-        ('S1a', 'przesunąć', f"Nad środek stolika, nowa oś x {C['stolik']['xy'][0]:.0f}, y −{-C['stolik']['xy'][1]:.0f} (dziś 11250, −15060)"),
-        ('GN14, LAN03, HD02', 'bez zmian', 'W szafce RTV, przepust HDMI za ekranem. Wzmacniacz i konsola w module z frontem perforowanym'),
-        ('KG1, KG2', 'bez zmian', f"Wyloty pod kolumnami, osie przesunięte o {abs(C['kolumny']['y'][1]+13625):.0f} i {abs(C['kolumny']['y'][0]+16485):.0f}, mieszczą się w podstawie kolumny"),
-        ('nowy GN-SUB', 'dodać', 'Rezerwa na subwoofer przy kolumnie L: gniazdo 2P+Z i przewód RCA w peszlu Ø25 do szafki RTV'),
-        ('S4', 'zmienić opis', 'LED w panelu TV: górna i dolna krawędź panelu 2480 × 1860'),
-        ('GN16, TH03, PIR03', 'sprawdzić', 'Między podłokietnikiem sofy a fotelikiem, GN16 dostępne. Pole czujki PIR03 przy oparciu fotelika')],
-        2.05, 1.4, 'NAKŁADKA PUNKTÓW    /    z bazy domu, zmiany dopiero w etapie 3')
+    r.pakapit(f'Kąty między krawędziami ekranu z pięciu miejsc wynoszą {fv[0]}–{fv[-1]}°. Oczy na sofie +1030, na fotelu +1100. W dzień zasłona lub żaluzja ogranicza odbicie O5. Przy filmie wyłączyć S1, S2 i S3.', 418, y+40, 160, 2.0, inter=1.55)
+    r.tabela(300, y-8, [('Punkt', 32), ('Położenie', 43), ('Koordynacja  /  mm od gotowych powierzchni', 204)], [
+        ('KL24', 'SZ4 od salonu', '150 od narożnika z jadalnią, h 1050. KL11 na sąsiednim licu. Przy stole 3400 za wsuniętymi krzesłami zostaje 605.'),
+        ('PIR03', 'SW18 przy kominku', '100 od lica obudowy, h 2400. Sprawdzić wpływ ciepła wkładu, nawiewu i słońca na miejscu.'),
+        ('S1a / S1b', 'stolik / kominek', 'Oś owalu i akcent na spieku powyżej szkła. Tuby z cofniętym źródłem.'),
+        ('S2a / S2b', 'przejście', 'Po obu stronach nawiewu, 850 od osi TV. DIM2.O2.'),
+        ('S3 / S4', 'karnisz / panel', 'Profile osłonięte. Film wyłącznie S4 na 10%.'),
+        ('GN14 / LAN03', 'za szafką', 'Osobne doprowadzenia w dwóch środkowych modułach. Dostęp po zdjęciu ramek.'),
+        ('GN15 / HD02', 'za ekranem', 'Rozsunięte o 900. Zweryfikować punkty pod uchwyt wybranego TV.'),
+        ('KG1 / KG2', 'kolumny', 'Wyloty w obrębie podstaw kolumn. Przyłącze subwoofera pozostaje rezerwą w szafce.')],
+        2.05, 1.4, 'NAKŁADKA PUNKTÓW    /    szczegóły na IE-1.09')
+    panel(r,300,182,'B    SZ4 od salonu   /   klawisze przy jadalni    1:20',135)
+    d2 = D(r, 30000, 30000)
+    r.rzutnia(291,33,130,143,(30130,31390),20)
+    # Oś pozioma rozwinięcia zachodniej ściany rośnie ku jadalni.
+    d2.poly(box(-1160,0,500,2800),'A-SCIANA-WYKONCZ',30)
+    d2.fill(box(-1160,25,-15,720), TKANINA, 'W-MEBLE',20)
+    d2.t(-595,340,'Sofia  /  oparcie',2)
+    for k,w,h,lay in [('KL24',170,90,'E-STEROWANIE'),('TH03',86,86,'T-AUTOMATYKA'),('GN16',160,84,'E-GNIAZDO')]:
+        _,y,z=SA.punkty()[k]
+        x=y+13685
+        d2.poly(box(x-w/2,z-h/2,x+w/2,z+h/2),lay,35)
+        if k=='KL24':
+            for dx in (-28,28):
+                d2.line((x+dx,z-h/2),(x+dx,z+h/2),lay)
+            d2.line((x-w/2,z),(x+w/2,z),lay)
+        d2.t(x-110,z,k,1.9,al='MR',b=True,lay=lay,tlo=True)
+    d2.dim([0,300,1050,1500,2800],850,'y',500)
+    d2.dim([350,500],1850,'x',1095)
+    d2.t(-340,2330,'Do jadalni  →',2.2,b=True)
+    d2.t(-340,2190,'KL11 na drugim licu',1.9)
+    d2.t(-715,90,'±0,00',1.9)
+    panel(r,445,182,'C    Dostęp do KL24',133)
+    r.pakapit('Klawisze na ścianie zachodniej, od strony salonu. Oś 150 mm od wykończonego narożnika. Ramka 170 × 90 jest założeniem. Na licu północnym pozostaje KL11. Przed osadzeniem obu puszek sprawdzić wymiary wybranego osprzętu i głębokość zabudowy.',445,170,130,2.1,inter=1.6)
+    r.pakapit('Dojście na co dzień od strony stołu, przy rozstawieniu świątecznym od strony okna jadalni. Zachować wolne miejsce przy podłokietniku. Wariant D z choinką na arkuszu 03 blokuje dostęp do klawiszy i odpada.',445,139,130,2.1,inter=1.6)
     r.polnoc(40, 40)
     r.podzialka(60, 30, 20, 4)
     return r
@@ -451,42 +483,32 @@ def rzut():
 def rozwiniecie():
     r = sheet(2, 'Ściana TV i narożnik kominka', '1.09    /    rozwinięcie ściany SW18 i lica kominka    /    1:20    /    wymiary w mm')
     H = SA.h
-    # Widok A: ściana TV (SW18) — oś pozioma = y domu (od okna do kominka), z = wysokość. Model: x' = y + 20000, y' = z + 30000.
+    # Widok A: ściana TV (SW18) — oś pozioma = od kominka do okna (widok na wschód), z = wysokość. Model: x' = y + 20000, y' = z + 30000.
     ox, oz = 20000+17305, 30000
-    X = lambda y: y+ox
+    X = lambda y: ox+SL-12613-y
     d = D(r)
-    panel(r, 24, 386, 'A    Ściana TV  SW18  od okna do kominka', 300)
+    panel(r, 24, 386, 'A    Ściana TV  SW18  od kominka do okna', 300)
     r.rzutnia(24, 205, 300, 176, (X(-14960), oz+1250), 20)
     d.poly(box(X(SL), oz, X(-12613), oz+H), 'A-SCIANA-WYKONCZ', 35)
-    d.fill(box(X(SL)-300, oz-150, X(-12613)+300, oz), MUR, 'A-SCIANA-PRZEKROJ', 35)
-    d.fill(box(X(SL)-300, oz+H, X(-12613)+300, oz+H+200), MUR, 'A-SCIANA-PRZEKROJ', 35)
+    d.fill(box(X(-12613)-300, oz-150, X(SL)+300, oz), MUR, 'A-SCIANA-PRZEKROJ', 35)
+    d.fill(box(X(-12613)-300, oz+H, X(SL)+300, oz+H+200), MUR, 'A-SCIANA-PRZEKROJ', 35)
     p, rt, t = C['panel_tv'], C['rtv'], C['tv']
     d.fill(box(X(p['y'][0]), oz+p['z'][0], X(p['y'][1]), oz+p['z'][1]), SCIANA, 'W-ZABUDOWA', 25)
-    for z in (p['z'][0]+12, p['z'][1]-12):
-        d.line((X(p['y'][0])+60, oz+z), (X(p['y'][1])-60, oz+z), 'O-LED', 50)
+    for z in (p['z'][0]+20, p['z'][1]-20):
+        d.line((X(p['y'][0])-60, oz+z), (X(p['y'][1])+60, oz+z), 'O-LED', 50)
     tw = t['wym']
     d.fill(box(X(t['os_y']-tw[0]/2), oz+t['spod'], X(t['os_y']+tw[0]/2), oz+t['spod']+tw[1]), INK, 'W-AGD', 25)
     d.t(X(t['os_y']), oz+t['spod']+tw[1]-230, 'TV 100″   2235 × 1286', 2.4, b=True, lay='X-OPISY', tlo=True)
-    # szafka RTV na cokole cofniętym
-    c, n = rt['cokol'], rt['nogi']
-    d.fill(box(X(rt['y'][0]+40), oz, X(rt['y'][1]-40), oz+n), (200, 192, 180), 'W-ZABUDOWA', 18)
-    d.fill(box(X(rt['y'][0]), oz+n, X(rt['y'][1]), oz+rt['h']), WOOD, 'W-ZABUDOWA', 35)
-    for i in range(1, rt['moduly']):
-        y = rt['y'][0]+(rt['y'][1]-rt['y'][0])*i/rt['moduly']
-        d.line((X(y), oz+n), (X(y), oz+rt['h']), 'W-FRONTY', 25)
+    d.poly(box(X(t['os_y'])-945,oz+633,X(t['os_y'])+945,oz+1713),'A-NAD',25,linetype='KRESKOWA',color=2)
+    d.t(X(t['os_y']), oz+830, '85″ na start   /   obrys orientacyjny', 1.9, b=True, tlo=True)
+    n = rt['spod']
     m = (rt['y'][1]-rt['y'][0])/rt['moduly']
-    for i in range(rt['moduly']):
+    d.fill(box(X(rt['y'][0]), oz+n, X(rt['y'][1]), oz+rt['h']), WOOD, 'W-ZABUDOWA', 35)
+    for i, nazwa in enumerate(('szuflada','amplituner','konsola','szuflada')):
         y = rt['y'][0]+m*(i+.5)
-        d.line((X(y)-140, oz+rt['h']-45), (X(y)+140, oz+rt['h']-45), 'W-FRONTY', 18)
-    for i in (1, 2):
-        y = rt['y'][0]+m*(i+.5)
-        for k in range(5):
-            for j in range(9):
-                d.circ(X(y)-240+j*60, oz+n+90+k*45, 9, 'W-FRONTY', 9)
-    d.t(X(rt['y'][0]+m*.5), oz+(n+rt['h'])/2-20, 'szuflada', 1.8)
-    d.t(X(rt['y'][0]+m*1.5), oz+n+40, 'wzmacniacz', 1.8)
-    d.t(X(rt['y'][0]+m*2.5), oz+n+40, 'konsola, router', 1.8)
-    d.t(X(rt['y'][0]+m*3.5), oz+(n+rt['h'])/2-20, 'szuflada', 1.8)
+        front = box(X(y)-m/2+rt['fuga']/2, oz+n+2, X(y)+m/2-rt['fuga']/2, oz+rt['h']-rt['plyta']-rt['pod_blatem'])
+        d.fill(front, (182,166,145) if i in (1,2) else WOOD,'W-FRONTY',18)
+        d.t(X(y), oz+n+60, nazwa, 1.8)
     kw, kd, kh = C['kolumny']['wym']
     for y in C['kolumny']['y']:
         d.fill(obla(box(X(y-kw/2), oz, X(y+kw/2), oz+kh), 30), CIEMNY, 'W-MEBLE', 25)
@@ -510,24 +532,24 @@ def rozwiniecie():
     d.pline(zs, 'W-MEBLE', 18)
     d.t(X(SL+300), oz+2450, 'zasłona', 1.8, 90)
     kx = X(-12613)
-    d.fill(box(kx-30, oz, kx, oz+H), SPIEK, 'W-ZABUDOWA', 18)
-    pn = {'KL24': (-13100, 1050, 160, 80), 'PN3': (-13380, 1450, 160, 250), 'TS08': (-13590, 1500, 80, 80), 'GN14': (-14670, 300, 290, 80),
-          'GN15': (-15350, 1200, 160, 80), 'LAN03': (-15000, 300, 160, 80), 'HD02': (-15370, 1200, 80, 80)}
+    d.fill(box(kx, oz, kx+30, oz+H), SPIEK, 'W-ZABUDOWA', 18)
+    pn = {'PIR03': (*SA.punkty()['PIR03'][1:], 64, 116), 'PN3': (-13380, 1450, 160, 250), 'TS08': (-13590, 1500, 80, 80), 'GN14': (-14670, 300, 290, 80),
+          'GN15': (-15350, 1200, 160, 80), 'LAN03': (*SA.punkty()['LAN03'][1:], 160, 80), 'HD02': (*SA.punkty()['HD02'][1:], 80, 80)}
     for nm, (y, z, w, h) in pn.items():
-        lay = 'E-STEROWANIE' if nm in ('KL24', 'PN3') else 'T-AUTOMATYKA' if nm in ('TS08', 'HD02') else 'T-LAN' if nm == 'LAN03' else 'E-GNIAZDO'
+        lay = 'T-SSWIN' if nm=='PIR03' else 'E-STEROWANIE' if nm in ('KL24', 'PN3') else 'T-AUTOMATYKA' if nm in ('TS08', 'HD02') else 'T-LAN' if nm == 'LAN03' else 'E-GNIAZDO'
         ukryty = nm in ('GN15', 'HD02', 'GN14', 'LAN03')
         d.poly(box(X(y)-w/2, oz+z-h/2, X(y)+w/2, oz+z+h/2), lay, 35, **({'linetype': 'KRESKOWA'} if ukryty else {}))
-    d.t(X(-13100)+260, oz+1050, 'KL24', 1.8, lay='E-STEROWANIE', b=True)
-    d.t(X(-13380)+270, oz+1450, 'PN3', 1.8, lay='E-STEROWANIE', b=True)
+    d.t(X(-13010), oz+2400, 'PIR03', 1.8, lay='T-SSWIN', b=True)
+    d.t(X(-13380)-280, oz+1450, 'PN3', 1.8, lay='E-STEROWANIE', b=True)
     d.t(X(-13590), oz+1500+150, 'TS08', 1.8, lay='T-AUTOMATYKA', b=True)
-    d.t(X(-14830), oz+200, 'za frontem GN14, LAN03', 1.8, lay='E-GNIAZDO', tlo=True)
-    d.t(X(-15360), oz+1000, 'za ekranem GN15, HD02', 1.8, lay='E-GNIAZDO', tlo=True)
+    d.t(X(-14970), oz+390, 'za frontem GN14, LAN03', 1.8, lay='E-GNIAZDO', tlo=True)
+    d.t(X(-14940), oz+1000, 'za ekranem GN15, HD02', 1.8, lay='E-GNIAZDO', tlo=True)
     d.r.wymiary([X(v) for v in (SL, C['kolumny']['y'][0]-kw/2, p['y'][0], t['os_y']-tw[0]/2, t['os_y'], t['os_y']+tw[0]/2, p['y'][1], C['kolumny']['y'][1]+kw/2, -12613)],
                 oz-280, 20, 'x', oz, 'mm')
     d.r.wymiary([X(v) for v in (SL, -12613)], oz-440, 20, 'x', None, 'mm')
-    d.r.wymiary([oz+v for v in (0, rt['nogi'], rt['h'], t['spod'], t['spod']+tw[1]/2, t['spod']+tw[1], p['z'][1], H)], X(-12613)+420, 20, 'y', X(-12613), 'mm')
-    d.r.wymiary([oz+v for v in (0, kh)], X(SL)-260, 20, 'y', X(SL), 'mm')
-    d.t(X(-12613)+590, oz+t['spod']+tw[1]/2+420, 'oś ekranu', 1.8, 90)
+    d.r.wymiary([oz+v for v in (0, rt['spod'], rt['h'], t['spod'], t['spod']+tw[1]/2, t['spod']+tw[1], p['z'][1], H)], X(SL)+420, 20, 'y', X(SL), 'mm')
+    d.r.wymiary([oz+v for v in (0, kh)], X(-12613)-260, 20, 'y', X(-12613), 'mm')
+    d.t(X(SL)+590, oz+t['spod']+tw[1]/2+420, 'oś ekranu', 1.8, 90)
     # Widok B: lico kominka od salonu (od zachodu x 11525 do SW18), model x' = x + 30000
     ox2 = 30000-11525+26000
     Xb = lambda x: x+ox2
@@ -569,27 +591,29 @@ def rozwiniecie():
     d.fill(box(cx-900, oz-150, cx+600, oz), MUR, 'A-SCIANA-PRZEKROJ', 35)
     d.fill(box(cx+600-p['gl'], oz+p['z'][0], cx+600, oz+p['z'][1]), SCIANA, 'W-ZABUDOWA', 25)
     d.fill(box(cx+600-p['gl']-tw[2], oz+t['spod'], cx+600-p['gl'], oz+t['spod']+tw[1]), INK, 'W-AGD', 25)
-    d.fill(box(cx+600-rt['gl'], oz+n, cx+600, oz+rt['h']), WOOD, 'W-ZABUDOWA', 35)
-    d.fill(box(cx+600-rt['gl']+c, oz, cx+600-20, oz+n), (200, 192, 180), 'W-ZABUDOWA', 18)
-    for z in (p['z'][0]+12, p['z'][1]-12):
-        d.circ(cx+600-p['gl']+15, oz+z, 12, 'O-LED', 35)
-    d.t(cx+600-rt['gl']/2, oz+(n+rt['h'])/2, 'szafka', 1.8, b=True)
-    lx = cx+600-p['gl']+15
-    for txt, z, tx in ((f'cokół cofnięty {c}', 50, cx+600-rt['gl']+c), ('LED góra', p['z'][1]-12, lx), ('LED dół', p['z'][0]+12, lx)):
-        d.t(cx-400, oz+z, txt, 1.8, al='MR')
-        d.line((cx-370, oz+z), (tx, oz+z), 'X-OPISY', 13)
+    front = cx+600-rt['gl']
+    for z in (n, rt['h']-rt['plyta']):
+        d.fill(box(front+20,oz+z,cx+600-rt['tyl'],oz+z+rt['plyta']), WOOD,'W-ZABUDOWA',25)
+    d.fill(box(front,oz+n+2,front+rt['front'],oz+rt['h']-22),CIEMNY,'W-FRONTY',25)
+    d.poly(box(front+34,oz+n+18,front+373,oz+n+169),'W-AGD',25)
+    d.t(front+195,oz+n+90,'AV',1.8)
+    for z in (p['z'][0]+20,p['z'][1]-20):
+        d.circ(cx+575,oz+z,9,'O-LED',35)
+    for txt,z,tx in [('prześwit 120',55,front),('LED góra',p['z'][1]-20,cx+575),('LED dół',p['z'][0]+20,cx+575)]:
+        d.t(cx-400,oz+z,txt,1.8,al='MR')
+        d.line((cx-370,oz+z),(tx,oz+z),'X-OPISY',13)
     d.t(cx+600-p['gl']-tw[2]-180, oz+t['spod']+tw[1]/2, 'TV', 1.8, 90, b=True)
-    r.wymiary([cx+600-rt['gl'], cx+600-rt['gl']+c, cx+600-p['gl']-tw[2], cx+600-p['gl'], cx+600], oz-330, 20, 'x', oz, 'mm')
-    r.wymiary([oz, oz+n, oz+rt['h'], oz+t['spod'], oz+p['z'][1]], cx-850, 20, 'y', cx+600-rt['gl'], 'mm')
+    r.wymiary([front, cx+600-p['gl']-tw[2], cx+600-p['gl'], cx+600], oz-330, 20, 'x', oz, 'mm')
+    r.wymiary([oz, oz+n, oz+rt['h'], oz+t['spod'], oz+p['z'][1]], cx-850, 20, 'y', front, 'mm')
     panel(r, 190, 186, 'Panel TV, szafka i dźwięk', 380)
     y = 176
     for txt in (
-            f"Panel TV: płyta MDF 70 mm na stelażu, malowana w kolorze ściany NCS S 1502-Y50R, {mm(p['y'][1]-p['y'][0])} × {mm(p['z'][1]-p['z'][0])}. Mieści TV 100″ z zapasem 120 z każdej strony. Uchwyt ścienny przez panel do muru SW18 (nośna, bez kucia, kołki chemiczne).",
-            'LED: dwie linie w szczelinach górnej i dolnej krawędzi panelu (obwód S4), światło na ścianę i na blat szafki. W scenie Film tło za ekranem 10–20 %.',
-            f"Szafka RTV: {mm(rt['y'][1]-rt['y'][0])} × {rt['gl']} × {rt['h']}, okleina dąb naturalny matowy, bez frezów i lameli. Cztery moduły: szuflady skrajne, środkowe fronty uchylne z perforacją na wzmacniacz Denon DRA-900H (434 × 339 × 151) i konsolę. Wentylacja przez perforację i szczelinę 20 mm z tyłu.",
-            f"Cokół cofnięty {c} mm, wysokość {n} mm, w kolorze ściany. Robot sprząta przed cokołem.",
-            'Dźwięk: dwie kolumny podłogowe 220 × 330 × 1000 na wylotach KG1 i KG2, 40 mm od ściany. Rezerwa na subwoofer przy kolumnie L (gniazdo i przewód RCA do szafki). Głośnik centralny niepotrzebny przy stereo.',
-            'Fikus w donicy Ø460 w narożniku przy oknie. Korona nie wchodzi w zasłonę ani w kolumnę P.'):
+            'Panel 2480 × 1560, od +490. Ciepły mat mineralny, próbka NCS S 2505-Y20R. Łączna grubość 70 z rusztem, cień na obwodzie. TV bez wnęki. Uchwyt do SW18 bez kucia, mocowanie do sprawdzenia przez konstruktora.',
+            'Oś TV +1173. Na początek ekran 85″, obrys poglądowy 1890 × 1080. Na rysunku rezerwa 100″, po 122,5 mm po bokach. Przed zamówieniem sprawdzić wymiary, rozstaw VESA, odsunięcie i gniazda.',
+            'S4 za krawędzią panelu. Profile 2 × 2360 skierować na ścianę. Osłonić diody także od strony fotela. Sprawdzić odbicie w blacie i obrazie po zmroku.',
+            'Wisząca szafka 2480 × 450 × 330 na +120. Cztery pola po 620. Fornir F2 dąb mat, poziomy rysunek, szuflady push-to-open. Fugi 3, pod blatem 4. Podparcie i kotwy wg obciążeń, pomiar z natury przed produkcją.',
+            'Dwie ramki z przepuszczalną tkaniną taupe, zdejmowane od przodu. Otwarty tył, szczelina 25. Przekrój przez amplituner 434 × 339 × 151. Prześwity i chłodzenie zatwierdzić wg DTR sprzętu. Nie zasłaniać wylotów.',
+            'Kolumny 220 × 330 × 1000. KG1 od kominka, KG2 od O5. Ewentualny subwoofer po próbie odsłuchowej. Przewód RCA i rezerwę zasilania wyprowadzić z szafki po wyborze miejsca.'):
         y = r.pakapit(txt, 190, y, 380, 2.2, inter=1.6)-2.4
     return r
 
@@ -609,7 +633,7 @@ def warianty():
         2: [f"Do drzwi {ch_['A']['drogi']['jadalnia – drzwi tarasowe']}, drzwi {min(ch_['A']['drzwi'], 90)}°",
             'Na szezlong siada się od strony stolika', 'Zasłona się zasuwa. Fikus zostaje'],
         3: [f"Do drzwi {ch_['B']['drogi']['jadalnia – drzwi tarasowe']}, do sofy {ch_['B']['drogi']['jadalnia – miejsce 1 na sofie']}",
-            f"Do krzesła przy rozłożonym stole {ch_['B']['od_krzesel']:.0f}", 'Fotelik na święta przy stoliku'],
+            f"Do krzesła przy rozłożonym stole {ch_['B']['od_krzesel']:.0f}", 'Odrzucony, brak dostępu do KL24'],
     }
     for i, (tyt, kw) in enumerate(sl):
         x = 24+i*137
@@ -642,7 +666,7 @@ def warianty():
     r.tabela(436, 226, [('Model', 24), ('Cena', 36), ('Wys.', 14), ('Nóżki', 18), ('Zagł.', 10), ('Cechy', 38)],
              [q[:6] for q in rows], 1.9, 1.2, 'PORÓWNANIE    /    ceny z ofert 21.12.2026')
     r.pakapit('Wybrana Sofia (decyzja inwestora 21.12.2026): sofa z szezlongiem 4-os. 340 × 103 i puf Sofia jako podnóżek. Bez regulacji zagłówków, nóżki 2,5 cm, więc robot nie wjedzie pod sofę. Fotelik stoi przy podłokietniku.', 436, 130, 136, 2.1, inter=1.55)
-    r.pakapit('Choinka: rekomendacja C. Nie blokuje drzwi ani stołu. W D krzesło przy rozłożonym stole ma do choinki 85 mm.', 436, 106, 136, 2.1, inter=1.55)
+    r.pakapit('Choinka: rekomendacja C. Nie blokuje drzwi ani stołu. W D choinka zasłania KL24 i dzieli ją tylko 85 mm od krzesła.', 436, 106, 136, 2.1, inter=1.55)
     return r
 
 
@@ -651,7 +675,7 @@ def build():
         raise ValueError(SA.errors())
     OUT.mkdir(exist_ok=True, parents=True)
     ile = 0
-    for r in (rzut(), rozwiniecie(), warianty()):
+    for r in ((rzut(),) if '--rzut' in sys.argv else (rzut(), rozwiniecie(), warianty())):
         path = OUT/(r.nr+'.dxf')
         r.d.saveas(path)
         errors, texts, dims = sprawdz(path)
@@ -667,7 +691,11 @@ def publikuj():
     import shutil
     dst = ROOT/'02_Kondygnacje/01_Parter/1.09_Salon/S1/01_funkcja'
     dst.mkdir(parents=True, exist_ok=True)
-    for nr, nazwa in NAZWY.items():
+    branże = {'IE-1.09':'IE-1.09_S1_Oswietlenie_i_sterowanie','IS-1.09':'IS-1.09_S1_Podlogowka_i_nawiew'}
+    for nr, nazwa in {**NAZWY,**branże}.items():
+        if nr in branże:
+            dst = ROOT/'02_Kondygnacje/01_Parter/1.09_Salon/S1/03_instalacje'
+            dst.mkdir(parents=True,exist_ok=True)
         dxf = OUT/f'{nr}.dxf'
         for ext in ('pdf', 'dwg'):
             src = OUT/f'{nr}.{ext}'
@@ -678,7 +706,6 @@ def publikuj():
 
 
 if __name__ == '__main__':
-    import sys
     if '--publikuj' in sys.argv:
         publikuj()
     else:

@@ -257,6 +257,9 @@ def calc_electrical_and_lighting():
             except Exception:
                 lm = 800.0
             tot_lm += lm
+        if pom == '1.09':
+            from salon_kontrola import Salon, baza, lumeny
+            tot_lm = lumeny(Salon(), baza())
         u = 0.60 if A >= 10 else 0.54
         mf = 0.80
         e_avg = (tot_lm * u * mf) / A if A > 0 else 0.0
@@ -285,9 +288,12 @@ def calc_electrical_and_lighting():
 # ------------------------------------------------------------------ 5. ERGONOMIA I SCENARIUSZE RUCHU PT02
 def calc_ergonomics():
     # Sprawdź geometryczne dystanse krytyczne (zwłaszcza naprawiony salon 1.09, 1.04 z rozłożoną sofą, 1.03, 1.05, 1.06, 1.15)
-    # 1.09 Salon:
-    # S-FOTEL środek (11820, -13760), wym 720x740 -> radius ~370 mm -> x_max ≈ 12190; S-RTV lico x=12995 -> przejście 805 mm!
-    # S-STOLIK środek (11180, -15020), wym 650(x)x1150(y) -> x_max = 11505 -> do S-RTV (12995) = 1490 mm; do S-SOFA siedzisko (10430) = 425 mm; do szezlonga = 250 mm!
+    from salon_kontrola import Salon, baza, kontrola
+    salon = Salon()
+    bledy = kontrola(salon, baza())
+    if bledy:
+        raise ValueError(bledy)
+    przejscie = salon.scenariusze()[0]
     # 1.04 Gabinet:
     # Biurko O01: y=-4620..-3820 (d=800); Fotel O02: y=-5340; Sofa O03 rozłożona (2000×1950): y=-7350..-5400 -> przejście między fotelem/biurkiem a rozłożoną sofą = 780 mm!
     from pralnia_funkcja import scenariusze_pralni
@@ -307,8 +313,8 @@ def calc_ergonomics():
         ['SC-14', '1.07', 'Przejście przy szafie kaszmirowej B01 (3,42 mb)',   1210, 900,  'OK', 'Pełne otwarcie frontów 60 cm + przejście z tyłu'],
         ['SC-15', '1.07', 'Dostęp do łóżka 180×200 z obu stron i do O4-S',      880, 650,  'OK', 'Przejście przy obu szafkach nocnych B03/B04 oraz 105 cm w nogach łóżka'],
         ['SC-16', '1.08', 'Korzystanie z WC W02 i umywalki 86 cm W03',          820, 750,  'OK', 'Komfortowe pole przed miską i umywalką przy drzwiach D-WC otw. na zewn.'],
-        ['SC-17', '1.09', 'Przejście przy fotelu obrotowym i stoliku do O5',    805, 600,  'OK', 'NAPRAWIONE PT02 (było 34,2 cm w PT01!): fotel 72×74 w (11820,-13760) + owalny stolik'],
-        ['SC-18', '1.09', 'Oglądanie TV 85–98″ (odległość oczu 3,4 m) + kominek', 1490, 900, 'OK', 'Brak odbić od okna O5 przy zasłonie, 587 mm gresu P1 przed paleniskiem'],
+        ['SC-17', '1.09', 'Jadalnia do O5 przy foteliku', przejscie['mm'], przejscie['prog'], 'OK', 'S1 / Sofia i podnóżek'],
+        ['SC-18', '1.09', 'Serwis RTV, szuflada otwarta', salon.wiersze()[5][2], 750, 'OK', 'S1 / wysuw 400'],
         ['SC-19', '1.10', 'Zajmowanie miejsc przy stole 200/340 i wyjście O6',  950, 800,  'OK', 'P4 F: oś stołu x=8250, wolny pas do tarasu między hokerami a stołem'],
         ['SC-20', '1.10', 'Wyjazd robota Roborock z garażu ZS-3 bez przesuwania krzeseł', 3480, 1000, 'OK', 'P4 F: garaż w osi wolnego pasa 3,48 m'],
         ['SC-21', '1.11', 'Jednoczesna praca 2 osób w kuchni (płyta + zlew + wyspa)', 1180, 1050, 'OK', 'P4 F: 118 cm między ciągiem KA a półwyspem KC; piekarnik Slide&Hide'],
