@@ -1,5 +1,7 @@
 ﻿# Salon 1.09 · S1 · 22.12.2026
 
+**Decyzja inwestora z 22.12.2026** — zatwierdzono funkcję i wnętrze S1 z wydania `65bf459`. Uzgodnienia wykonawcze IE i IS pozostają otwarte.
+
 [Album z rysunkami](Salon_S1.pdf) · [Dane wnętrza](s1.yaml) · [Wyciąg 26 punktów](../03_instalacje/wyciag_instalacji.md)
 
 Wizualizacje zajmują strony 1–6. Dalej są rzut, rozwinięcia, warianty, elektryka i instalacje sanitarne. Osobne pliki PDF i DWG są w katalogach [funkcji](01_funkcja) i [instalacji](03_instalacje). Do wydruku technicznego należy użyć A2 i skali 100%. Arkusz porównawczy ma skalę 1:50, pozostałe 1:20.
@@ -46,10 +48,11 @@ Nastawy są propozycją do uruchomienia. Dla filmu zalecam zacząć od minimum S
 | Wpis | Zmiana | Odpowiedzialność i stan |
 |---|---|---|
 | S1-01 | PIR03 ze ściany za sofą do naroża TV, KL24 od PN3 do SZ4. Bez zmiany wejść ani Z24. | Decyzja inwestora 22.12. Punkty w bazie. Próby instalatora SSWiN i automatyki pozostają otwarte. |
-| S1-02 | Zamiast cokołu szafka wisząca. Obniżony panel, mat mineralny, dwie ramki tekstylne. | Propozycja do akceptacji. Konstruktor i stolarz sprawdzają kotwy oraz obciążenie. |
+| S1-02 | Zamiast cokołu szafka wisząca. Obniżony panel, mat mineralny, dwie ramki tekstylne. | Inwestor zaakceptował koncepcję. Konstruktor i stolarz sprawdzają kotwy oraz obciążenie. |
 | S1-03 | S1a na oś owalu, S2 po 850 od nawiewu, S2 na DIM2.O2 zgodnie z wykazem rozdzielnicy, S4 za panelem. | Punkty i charakterystyki w bazie. DIM2 wykorzystuje 2 z 2 wyjść. Dla rezerwy ≥30% konieczna koordynacja dodatkowego modułu z projektantem rozdzielnicy. Scen nie wgrano do urządzeń. |
 | S1-04 | HD02 i GN15 rozsunięte z 20 do 900 mm. LAN03 odsunięty od przegrody. GN59 ponad oparciem. DET06 odsunięty od rzutu wkładu do ok. 1567 mm. | Zmiany koordynacyjne do potwierdzenia przez WE i SSWiN. Rezerwa subwoofera w RTV, dodatkowe gniazdo GN-SUB poza bazą do wyboru sprzętu i lokalizacji. |
 | S1-05 | Dwa ślimaki pod wyposażeniem i gęstszy pas przy O5. Nawiew 90 m³/h nad przejściem. | Rysunek koordynacyjny IS. Długości do granicy 1.10. Baza cieplna PT02 zachowana. Pełne dojścia, moc skuteczna z dywanem, temperatura deski i nastawy do przeliczenia przed realizacją. |
+| S1-06 | 22.12.2026 — inwestor zaakceptował układ, zabudowę RTV, koncepcję światła oraz lokalizacje PIR03 i KL24 z albumu S1. | Zamknięto bramki 1 i 2. Bramka 3 pozostaje otwarta. Akceptacja nie obejmuje wydania do montażu. |
 
 ## Kontrola wydania
 
