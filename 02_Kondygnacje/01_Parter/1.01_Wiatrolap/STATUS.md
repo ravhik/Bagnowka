@@ -12,6 +12,6 @@
 
 ## Komplet instalacji · 25.12.2026
 
-- Podłogówka: [CO-1.01](03_instalacje/CO-1.01_Podlogowka.pdf), pętle CO02.01. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania. Pętle na starszym arkuszu IS są nieaktualne.
+- Podłogówka: [CO-1.01](03_instalacje/CO-1.01_Podlogowka.pdf), pętle CO02.01, rewizja 1. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania. Pętle na starszym arkuszu IS są nieaktualne.
 - Woda, kanalizacja i rekuperacja: [IS-1.01 K1](03_instalacje/IS-1.01_K1_Woda_Kanalizacja_Rekuperacja.pdf). Trasy z tego arkusza są nadrzędne.
 - Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).

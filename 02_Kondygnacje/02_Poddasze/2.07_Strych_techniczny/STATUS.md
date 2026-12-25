@@ -28,6 +28,6 @@ Dostęp serwisowy pod niską połacią. Wywiew przy wejściu na polu technicznym
 
 ## Komplet instalacji · 25.12.2026
 
-- Podłogówka: [CO-2.07](03_instalacje/CO-2.07_Podlogowka.pdf), pętle CO03.14. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
+- Podłogówka: [CO-2.07](03_instalacje/CO-2.07_Podlogowka.pdf), pętle CO03.14, rewizja 1. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
 - Pola i dojścia CO03 z PD11 zastępuje arkusz CO. Woda, kanalizacja i wentylacja według arkusza IS.
 - Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).

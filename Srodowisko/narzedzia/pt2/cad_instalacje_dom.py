@@ -17,7 +17,7 @@ from pathlib import Path
 
 import yaml
 from shapely.geometry import LineString, Point, box
-from shapely.ops import unary_union
+from shapely.ops import substring, unary_union
 
 T_ = Path(__file__).resolve().parent
 sys.path[:0] = [str(T_), str(T_.parent)]
@@ -29,6 +29,7 @@ ROOT = PD.ROOT
 OUT = ROOT / "Srodowisko/_build/instalacje"
 BAZA = ROOT / "01_Baza_Domu/instalacje"
 DATA = "2026-12-25"
+REW = {"CO": "1"}                             # rewizja 1: jedna warstwa rur bez skrzyżowań, 1.14 bez podłogówki
 STADIUM = "BRAMKA 3 — PROJEKT INSTALACJI — DO UZGODNIEŃ BRANŻOWYCH"
 RZ = (24, 72, 536, 474)                      # rzutnia: x, y, szer., wys. [mm]
 XT, WT = 572, 259                            # kolumna tabel
@@ -40,9 +41,9 @@ Y = lambda f: yaml.safe_load((BAZA / f).read_text("utf8"))
 
 
 @lru_cache(None)
-def model():
+def model(rew="0"):
     m = copy.copy(Model(wariant="F"))
-    m.pr = {**m.pr, "projekt": dict(m.pr["projekt"], rewizja="0", data=DATA)}
+    m.pr = {**m.pr, "projekt": dict(m.pr["projekt"], rewizja=rew, data=DATA)}
     return m
 
 
@@ -73,7 +74,7 @@ def arkusz(rodzaj, pom, tytul, branza):
     x0, y0, x1, y1 = P.bounds
     sc = 20 if (x1 - x0) + 2300 <= RZ[2] * 20 and (y1 - y0) + 2300 <= RZ[3] * 20 else 25
     nr = f"{rodzaj}-{pom}"
-    r = Rys("A1", nr, f"{pom} {NAZWY[pom]} — {tytul}", f"1:{sc}   •   osie w mm od osi 1/A, y ujemne na południe   •   rzędne od ±0,00", branza, f"1:{sc}", model(), stadium=STADIUM)
+    r = Rys("A1", nr, f"{pom} {NAZWY[pom]} — {tytul}", f"1:{sc}   •   osie w mm od osi 1/A, y ujemne na południe   •   rzędne od ±0,00", branza, f"1:{sc}", model(REW.get(rodzaj, "0")), stadium=STADIUM)
     c = ((x0 + x1) / 2, (y0 + y1) / 2)
     r.rzutnia(*RZ, c, sc)
     r.polnoc(548, 530, 6)
@@ -168,23 +169,25 @@ def przejscia_wymiar(r, sc, pom, okno, S, DJ, P):
 def co(pom):
     M = dom(pom)
     S, DJ, O = M.petle(), M.dojscia(), M.obliczenia()
-    r, sc, P, okno = arkusz("CO", pom, "ogrzewanie podłogowe: pętle i dojścia", "Instalacje sanitarne — ogrzewanie")
+    r, sc, P, okno = arkusz("CO", pom, "dojścia pętli, bez podłogówki" if pom in M.D.get("bez_podlogowki", []) else "ogrzewanie podłogowe: pętle i dojścia", "Instalacje sanitarne — ogrzewanie")
     mur = podklad(r, sc, pom, okno)
     wlasne = [k for k, s in S.items() if pom in s["pom"]]
+    bez = pom in M.D.get("bez_podlogowki", [])
     r.wielokat(P, "A-SCIANA-WYKONCZ", lineweight=35)
     for k, s in S.items():
         mo = k in wlasne
-        for g, w in ((s["zas"], "S-CO-ZAS"), (s["pow"], "S-CO-POW")):
+        a, b = s["ciecie"]                                                      # początek i koniec pętli rysuje już dojście
+        for g, w in ((substring(s["zas"], a, s["zas"].length), "S-CO-ZAS"), (substring(s["pow"], 0, s["pow"].length - b), "S-CO-POW")):
             linia_tnij(r, g, okno, w, lineweight=35 if mo else 9)
         g = s["pole"].intersection(okno)
         if mo and not g.is_empty:
             r.wielokat(g, "S-CO-DYL", lineweight=13, linetype="KROPKOWA")
-    mag = pom[0] == "1" and magistrala(r, okno, sc, P)
+    mag = pom[0] == "1" and magistrala(r, okno, sc, P, True)
     tranzyt = []
     for k in S:
         z, p, _, w = DJ[k]
         for g, l in ((z, "S-CO-ZAS"), (p, "S-CO-POW")):
-            linia_tnij(r, g, okno, l, lineweight=25, linetype="KRESKOWA")
+            linia_tnij(r, g, okno, l, lineweight=35 if k in wlasne else 25)
         dl = z.intersection(P).length + p.intersection(P).length
         if dl > 200 or k in wlasne:
             tranzyt.append((k, dl))
@@ -223,26 +226,31 @@ def co(pom):
     r.wymiary([v for v in wy if y0 - 5 <= v <= y1 + 5], x0 - 620, sc, "y", odn=x0 - 300, j="mm")
     nazwy(r, sc, pom, okno)
     y = 556
-    y = r.tabela(XT, y, [("Pętla", 19), ("Pole m²", 17), ("T mm", 14), ("Pole m", 17), ("Dojście m", 21), ("Razem m", 19), ("l/min", 14), ("Δp kPa", 17), ("Moc W", 16), ("Straty W", 18), ("ts °C", 15), ("Zas./σ", 20), ("Obejmuje", 52)],
-                 [(k, L2(O[k]["A"]), S[k]["d"]["T"], L2(O[k]["L_pok"]), L2(O[k]["L_doj"]), L2(O[k]["L"]), L2(O[k]["lpm"], 2), L2(O[k]["dp"]), f"{O[k]['moc']:.0f}", f"{O[k]['phi']:.0f}", L2(O[k]["ts"]),
-                   f"36 / {O[k]['sig']:.0f} K", ", ".join(S[k]["pom"]) + " " + S[k]["d"].get("nazwa", "")) for k in wlasne], 2.2, 1.1, "Pętle w tym pomieszczeniu") - 7
-    phi, m, ms, zab = M.moc_skuteczna()[pom]
-    gz = M.D.get("grzejniki", {}).get(pom, 0)
-    y = r.tabela(XT, y, [("Bilans pomieszczenia przy −22 °C", 150), ("W", 30), ("Wynik", 79)],
-                 [("Straty ciepła (OZC z PW IS)", f"{phi:.0f}", ""), ("Moc całej posadzki przy zasilaniu 36 °C", f"{m:.0f}", "rury leżą na całej posadzce, zasada P-01"),
-                  (f"Moc bez {L2(zab)} m² pod stałą zabudową" + (f", z grzejnikiem {gz} W" if gz else ""), f"{ms:.0f}", "wystarcza" if ms >= phi else f"BRAK {phi - ms:.0f} W, decyzja inwestora")], 2.2, 1.1, "Moc") - 7
+    if bez:
+        phi, ms = 0, 0
+        y = r.pakapit("Pomieszczenie bez ogrzewania podłogowego, decyzja inwestora z 25.12.2026. Przez posadzkę przechodzą tylko pary rur z rozdzielacza CO01 do innych pomieszczeń. "
+                      f"Straty ciepła przy −22 °C wynoszą {PD.OZC[pom]['PHI']:.0f} W; czy pokryją je zyski z urządzeń i rur, sprawdzi projektant instalacji sanitarnych.", XT, y, WT, 2.5) - 7
+    else:
+        y = r.tabela(XT, y, [("Pętla", 19), ("Pole m²", 17), ("T mm", 14), ("Pole m", 17), ("Dojście m", 21), ("Razem m", 19), ("l/min", 14), ("Δp kPa", 17), ("Moc W", 16), ("Straty W", 18), ("ts °C", 15), ("Zas./σ", 20), ("Obejmuje", 52)],
+                     [(k, L2(O[k]["A"]), S[k]["d"]["T"], L2(O[k]["L_pok"]), L2(O[k]["L_doj"]), L2(O[k]["L"]), L2(O[k]["lpm"], 2), L2(O[k]["dp"]), f"{O[k]['moc']:.0f}", f"{O[k]['phi']:.0f}", L2(O[k]["ts"]),
+                       f"36 / {O[k]['sig']:.0f} K", ", ".join(S[k]["pom"]) + " " + S[k]["d"].get("nazwa", "")) for k in wlasne], 2.2, 1.1, "Pętle w tym pomieszczeniu") - 7
+        phi, m, ms, zab = M.moc_skuteczna()[pom]
+        gz = M.D.get("grzejniki", {}).get(pom, 0)
+        y = r.tabela(XT, y, [("Bilans pomieszczenia przy −22 °C", 150), ("W", 30), ("Wynik", 79)],
+                     [("Straty ciepła (OZC z PW IS)", f"{phi:.0f}", ""), ("Moc całej posadzki przy zasilaniu 36 °C", f"{m:.0f}", "rury leżą na całej posadzce, zasada P-01"),
+                      (f"Moc bez {L2(zab)} m² pod stałą zabudową" + (f", z grzejnikiem {gz} W" if gz else ""), f"{ms:.0f}", "wystarcza" if ms >= phi else f"BRAK {phi - ms:.0f} W, decyzja inwestora")], 2.2, 1.1, "Moc") - 7
     if tranzyt:
         obce = [k for k, d in tranzyt if d > 200 and k not in wlasne]
         if obce:
-            y = r.tabela(XT, y, [("Przez pokój przechodzą", 45), ("Do pomieszczenia", 107), ("Rury", 107)], [(k, ", ".join(f"{q} {NAZWY[q]}" for q in S[k]["pom"]), "2 × PE-Xa 16 × 2 w osłonie 25") for k in obce], 2.2, .9, "Dojścia pętli sąsiednich") - 7
+            y = r.tabela(XT, y, [("Przez pokój przechodzą", 45), ("Do pomieszczenia", 107), ("Rury", 107)], [(k, ", ".join(f"{q} {NAZWY[q]}" for q in S[k]["pom"]), "2 × PE-Xa 16 × 2") for k in obce], 2.2, .9, "Dojścia pętli sąsiednich") - 7
     if kon:
         y = r.tabela(XT, y, [("Miejsce", 50), ("Oś", 10), ("Pętla i współrzędna osi pary [mm]", 199)], [(n, o, ";  ".join(f"{k[2:]}: {v}" for k, v in sorted(q.items(), key=lambda a: a[1]))) for n, o, q in kon], 2.2, 1.1, "Przejścia rur") - 7
     par = pom[0] == "1"
-    lb = O[wlasne[0]]["R_lb"]
-    txt = [("Posadzka", ("Parter: płyta, EPS 200 mm, folia, jastrych 65–70 mm z rurą na spodzie. Dojścia pętli w EPS na −0,11, magistrala 26 × 3 na −0,15, woda na −0,205, kanalizacja pod płytą." if par else
-                         "Poddasze: strop, EPS 140 mm, folia, jastrych 70 mm z rurą na spodzie. Dojścia pętli i kanalizacja DN50 w EPS, bez skrzyżowań w jednym poziomie.")),
+    lb = O[wlasne[0]]["R_lb"] if wlasne else .02
+    txt = [("Posadzka", ("Parter: płyta, EPS 200 mm, folia, jastrych 65–70 mm z rurą na spodzie. Pętle i dojścia leżą w jednej warstwie. Niżej, w izolacji: magistrala 26 × 3 na −0,15 i woda na −0,205; kanalizacja pod płytą." if par else
+                         "Poddasze: strop, EPS 140 mm, folia, jastrych 70 mm z rurą na spodzie. Pętle i dojścia leżą w jednej warstwie, kanalizacja DN50 niżej, w EPS.")),
            ("Rury", f"PE-Xa 16 × 2 z barierą EVOH, jeden odcinek od belki do belki, łuki co najmniej R80, 50 mm od przegród. Czerwona linia to zasilanie, niebieska powrót. Opór posadzki przyjęty do obliczeń {L2(lb, 2)} m²K/W."),
-           ("Dojścia", "Pary co 100 mm, rury w parze co 40 mm, w osłonach 25. Linia kreskowa oznacza rurę pod jastrychem, w EPS. Przejścia tylko w progach drzwi i w tulejach ścian działowych, bez wiercenia ścian nośnych."),
+           ("Dojścia", "Rury pary co 50 mm, równolegle, obok pętli, nigdy pod nimi. Żadne dwie rury się nie krzyżują. W wiązkach, progach i tulejach rura w osłonie 25. Ściany nośne tylko w otworach drzwi, działowe w tulejach."),
            ("Zabudowa", "Rury leżą także pod meblami. Mebli i progów nie kotwić do posadzki. Szary kontur pokazuje meble."),
            ("Odbiór", "Próba 6 bar przez 24 h przed wylaniem, 3 bar podczas wylewania. Zdjęcia z miarką. Wygrzewanie jastrychu według protokołu.")]
     if any(o["pom"] == pom and "O" == n[0] and o["z"][0] < 100 for n, o in otwory(int(pom[0]) - 1).items()):
@@ -256,22 +264,21 @@ def co(pom):
         y = r.pakapit(s, XT + 40, y, WT - 42, 2.5) - 3
     if y < 70:
         raise ValueError(f"CO-{pom}: kolumna wchodzi na tabelkę, y={y:.0f}")
-    legenda(r, [("S-CO-ZAS", None, "zasilanie w jastrychu"), ("S-CO-POW", None, "powrót w jastrychu"), ("S-CO-ZAS", "KRESKOWA", "dojście w EPS, zasilanie"), ("S-CO-POW", "KRESKOWA", "dojście w EPS, powrót"),
-                ("S-CO-DYL", "KROPKOWA", "granica pola pętli"), ("K-KOLIZJA", "KRESKOWA", "miejsce bez rur")] + ([("S-CO-ZAS", "OSIOWA", "magistrala 26 × 3 do CO02")] if mag else []))
+    legenda(r, [("S-CO-ZAS", None, "zasilanie w jastrychu"), ("S-CO-POW", None, "powrót w jastrychu"), ("S-CO-DYL", "KROPKOWA", "granica pola pętli"), ("K-KOLIZJA", "KRESKOWA", "miejsce bez rur")] + ([("A-SCIANA-WYKONCZ", "OSIOWA", "magistrala 26 × 3, niżej w izolacji")] if mag else []))
     return r
 
 
-def magistrala(r, okno, sc, P):
+def magistrala(r, okno, sc, P, tlo=False):
     g, jest = LineString(trasy()["magistrala"]), False
-    for z, w in ((40, "S-CO-ZAS"), (-40, "S-CO-POW")):
+    for z, w in ((40, "S-CO-ZAS"), (-40, "S-CO-POW")):       # na arkuszach CO tylko tło: leży głębiej, w izolacji pod rurami pętli
         o = g.offset_curve(z, join_style=2)
         jest |= o.intersects(okno)
-        linia_tnij(r, o, okno, w, lineweight=50, linetype="OSIOWA")
+        linia_tnij(r, o, okno, *(("A-SCIANA-WYKONCZ",) if tlo else (w,)), linetype="OSIOWA", **(dict(lineweight=13, color=9) if tlo else dict(lineweight=50)))
     q = g.intersection(P)
     if q.length > 900:
         q = max(getattr(q, "geoms", [q]), key=lambda a: a.length)
         c = q.interpolate(.35, normalized=True)
-        r.opis(["magistrala CO 2 × 26 × 3, oś −0,15"], (c.x, c.y), sc, h=1.8, promien=6, w="S-CO-ZAS", gr1=False, maxr=40)
+        r.opis(["magistrala CO 2 × 26 × 3" + (" w izolacji, oś −0,15" if tlo else ", oś −0,15")], (c.x, c.y), sc, h=1.8, promien=6, w="A-POMIESZCZENIE" if tlo else "S-CO-ZAS", gr1=False, maxr=40)
     return jest
 
 

@@ -171,6 +171,6 @@ Stała kontrola: reguły G-10 i G-11 w `Srodowisko/testy/test_gab_kolizje.py`.
 
 ## Komplet instalacji · 25.12.2026
 
-- Podłogówka: [CO-1.04](03_instalacje/CO-1.04_Podlogowka.pdf), pętle CO02.03, CO02.04. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania. Pętle na starszym arkuszu IS są nieaktualne.
+- Podłogówka: [CO-1.04](03_instalacje/CO-1.04_Podlogowka.pdf), pętle CO02.03, CO02.04, rewizja 1. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania. Pętle na starszym arkuszu IS są nieaktualne.
 - Woda, kanalizacja i rekuperacja: [IS-1.04 K1](03_instalacje/IS-1.04_K1_Woda_Kanalizacja_Rekuperacja.pdf). Trasy z tego arkusza są nadrzędne.
 - Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).

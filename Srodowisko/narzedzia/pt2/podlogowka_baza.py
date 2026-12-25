@@ -9,7 +9,8 @@ import sys
 import podlogowka_dom as M
 
 PLIK = M.ROOT / "01_Baza_Domu/instalacje/ogrzewanie_co.yaml"
-NOWE = {"CO01.07": ("TS10", "LS01.Z3"), "CO01.08": ("nastawa ręczna", "bez siłownika"), "CO02.06": ("nastawa ręczna", "bez siłownika")}
+# CO01.06: w bazie trzecia pętla garażu, teraz spiżarnia — zmienia się czujnik i strefa listwy
+NOWE = {"CO01.06": ("TS10", "LS01.Z3"), "CO02.06": ("nastawa ręczna", "bez siłownika")}
 
 
 def wartosci():
@@ -36,6 +37,8 @@ def tekst():
             bl[k] = (f"  {k}:\n    rozdz: {k[:4]}\n    pom: x\n    typ: podlogowe\n    rozstaw: 0\n    pow_m2: 0\n    dl_m: 0\n    q_w: 0\n    chlodz: false\n    ts: {ts}\n    listwa: {ls}\n"
                      "    strefa_rect:\n    - 0\n    - 0\n    - 0\n    - 0\n    uwagi: x\n")
         b = bl[k]
+        if k in NOWE:
+            b = re.sub(r"(?m)^    ts: .*$", f"    ts: {NOWE[k][0]}", re.sub(r"(?m)^    listwa: .*$", f"    listwa: {NOWE[k][1]}", b))
         for p in ("rozstaw", "pow_m2", "dl_m", "q_w"):
             b = re.sub(rf"(?m)^    {p}: .*$", f"    {p}: {w[p]}", b)
         b = re.sub(r"(?m)^    pom: .*$", "    pom: " + (w["pom"] if "/" in w["pom"] else f"'{w['pom']}'"), b)

@@ -37,7 +37,7 @@
 
 ## Komplet instalacji · 25.12.2026
 
-- Podłogówka: [CO-1.05](03_instalacje/CO-1.05_Podlogowka.pdf), pętle CO02.05. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania. Pętle na starszym arkuszu IS są nieaktualne.
+- Podłogówka: [CO-1.05](03_instalacje/CO-1.05_Podlogowka.pdf), pętle CO02.05, rewizja 1. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania. Pętle na starszym arkuszu IS są nieaktualne.
 - Woda, kanalizacja i rekuperacja: [IS-1.05 K1](03_instalacje/IS-1.05_K1_Woda_Kanalizacja_Rekuperacja.pdf). Trasy z tego arkusza są nadrzędne.
 - Elektryka i Smart Home: [IE-1.05 K1](03_instalacje/IE-1.05_K1_Elektryka_SmartHome.pdf), komplet punktów.
 - **Do decyzji:** podłoga daje 272 W z potrzebnych 484 W przy −22 °C (P-184).

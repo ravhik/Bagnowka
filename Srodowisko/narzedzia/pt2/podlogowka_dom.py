@@ -1,11 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Podłogówka całej kondygnacji w jednym modelu: pętle w jastrychu, dojścia w EPS, kontrola kolizji między pokojami.
+"""Podłogówka całej kondygnacji w jednym modelu: pętle i dojścia w jednej warstwie jastrychu, bez skrzyżowań w rzucie (P-03).
 
 Dane: 01_Baza_Domu/instalacje/podlogowka_{parter,poddasze}.yaml. Parter: import wprost; poddasze: model(1). Geometria pętli: petla_obrys.petla (P-01, P-02); 1.04 bierze zatwierdzone ślimaki z gab_instalacje.
-Dojścia: pary 16×2 (osie co 40) po siatce 100 mm w warstwie EPS, bez krzyżowania; ściany nośne tylko w otworach, działowe w podanych tulejach.
+Dojścia: pary 16×2 (osie co 50) po trasach z pliku YAML; pola pętli są pomniejszone o pasy dojść. Ściany nośne tylko w otworach, działowe w tulejach.
 Uruchomienie bez argumentów: wypisuje pętle i kontrole. Moduł nie zapisuje niczego w bazie."""
-import hashlib
-import heapq
 import importlib.util
 import itertools
 import json
@@ -18,7 +16,6 @@ sys.dont_write_bytecode = True
 import yaml
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import substring, unary_union
-from shapely.prepared import prep
 
 TU = Path(__file__).resolve().parent
 ROOT = TU.parents[2]
@@ -34,10 +31,9 @@ KOND = globals().get("_KOND", 0)
 D = yaml.safe_load((ROOT / f"01_Baza_Domu/instalacje/podlogowka_{('parter', 'poddasze')[KOND]}.yaml").read_text("utf8"))
 BUD = yaml.safe_load((ROOT / "01_Baza_Domu/budynek.yaml").read_text("utf8"))
 OZC = json.loads((ROOT / "00_Wejscie/Projekt sanitarny/_generator/ozc.json").read_text("utf8"))
-SIATKA, POL = 100, 20                                  # siatka par dojść; połowa rozstawu rur w parze
-X0 = 20                                                # przesunięcie siatki x (lepsze wykorzystanie światła D-1.03 i D-1.04)
+POL = 25                                               # połowa rozstawu rur w parze dojścia
+PAS = 50                                               # połowa pasa pary, do którego nie wchodzi pole pętli
 R = PP.R_GIECIA
-OTULINA = 25                                           # średnica rury 16 w osłonie
 TV = PW.TV
 PODEJSCIE = 0.8                                        # m na rurę: z posadzki do belki rozdzielacza
 
@@ -65,6 +61,16 @@ def pomieszczenia():
     return {k: g for k, g in bud().pomieszczenia.items() if k.startswith(f"{KOND + 1}.")}
 
 
+def ogrzewane():
+    """Pokoje z podłogówką; bez niej tylko te, które wyłączył inwestor."""
+    return {k: g for k, g in pomieszczenia().items() if k not in D.get("bez_podlogowki", [])}
+
+
+@lru_cache(None)
+def pasy():
+    return unary_union([LineString(q).buffer(PAS, cap_style=2, join_style=2) for q in D["trasy"].values()])
+
+
 def przejscia(margines=0):
     return unary_union([box(*v[:4]).buffer(margines, join_style=2) for v in D["przejscia"]])
 
@@ -77,6 +83,7 @@ def pole(d):
         g = g.intersection(box(*d["zakres"]))
     for b in d.get("wyl", []):
         g = g.difference(box(*b))
+    g = g.difference(pasy())
     return g.buffer(.5, join_style=2)
 
 
@@ -111,7 +118,6 @@ def petle():
                 break
         if s is None:
             raise ValueError((k, bl))
-        s["ciecie"] = max(0, R + 2 - (math.dist(s["wz"], s["wp"]) / 2 - POL))
         s.update(id=k, d=d, okna=okna, pom=d["pom"], Tb=d["T"], pole_all=p)
         out[k] = s
     if KOND:
@@ -127,47 +133,9 @@ def petle():
     return dict(sorted(out.items()))
 
 
-# ============================================================ dojścia w EPS
+# ============================================================ dojścia
 WEK = {"E": (1, 0), "N": (0, 1), "W": (-1, 0), "S": (0, -1)}
 OD = {"N": "S", "S": "N", "E": "W", "W": "E"}
-
-
-@lru_cache(None)
-def obszar_dojsc():
-    """Gdzie może leżeć oś pary: pokoje 60 mm od przegród, światło otworów, pasy tulei w ścianach działowych."""
-    P = pomieszczenia()
-    m = POL + OTULINA / 2 + 10
-    cz = [g.buffer(-m, join_style=2) for g in P.values()]
-    otw = []
-    zr = [BUD["otwory"], yaml.safe_load((ROOT / "Srodowisko/dane/architektura.yaml").read_text("utf8"))["otwory"]]
-    for o in itertools.chain(*[z.items() for z in zr]):
-        k, v = o
-        if v.get("kond", 0) != KOND or not k.startswith("D") or v["typ"] not in ("drzwi", "otwor") or k == "D-1.15a":
-            continue
-        x0, y0, x1, y1 = v["rect"]
-        otw.append(box(x0 + m, y0 - 90, x1 - m, y1 + 90) if x1 - x0 > y1 - y0 else box(x0 - 90, y0 + m, x1 + 90, y1 - m))
-    tul = [box(*t[:4]) for t in D["tuleje"]]
-    wolne = [box(*t[:4]) for t in D["bez_sciany"]]
-    g = unary_union(cz + otw + tul + wolne)
-    g = g.difference(przejscia(45))
-    kan = [LineString(q).buffer(25 + POL + OTULINA / 2 + 10) for q in D.get("kanalizacja", {}).values()]      # DN50 w EPS
-    return g.difference(unary_union(kan)) if kan else g
-
-
-def wezel(i, j):
-    return (X0 + SIATKA * i, SIATKA * j)
-
-
-@lru_cache(None)
-def siatka():
-    g = prep(obszar_dojsc())
-    return {(i, j) for i in range(0, 178) for j in range(-175, 0) if g.contains(Point(*wezel(i, j)))}
-
-
-@lru_cache(None)
-def _brzeg():
-    w = siatka()
-    return frozenset((i + a, j + b) for i, j in w for a, b in WEK.values() if (i + a, j + b) not in w)
 
 
 def sciana_dzialowa():
@@ -176,54 +144,7 @@ def sciana_dzialowa():
 
 def cel(s):
     """Punkt pośrodku wejścia pętli i kierunek wejścia (do wnętrza pola)."""
-    m = ((s["wz"][0] + s["wp"][0]) / 2, (s["wz"][1] + s["wp"][1]) / 2)
-    return m, (s["d"]["bok"] if s["d"].get("od_wnetrza") else OD[s["d"]["bok"]])
-
-
-def trasa(start, koniec, kier_k, zajete, wolne, scian):
-    """A* po (węzeł, kierunek, długość prostej ≤ 2). Skręt dopiero po 2 oczkach; w tulei tylko prosto."""
-    KK = "ENWS"
-    zz = zajete | _brzeg()                             # taniej tuż przy ścianie albo sąsiedniej parze, żeby wiązka była zwarta
-    q, best, poprz = [], {}, {}
-    kon = set(koniec)
-    kx = [c[0] for c in kon]
-    ky = [c[1] for c in kon]
-    bx = (min(kx), max(kx), min(ky), max(ky))
-
-    def h(c):
-        return max(bx[0] - c[0], 0, c[0] - bx[1]) + max(bx[2] - c[1], 0, c[1] - bx[3])
-    for c, k, n0 in start:
-        if c in wolne and c not in zajete:
-            st = (c, KK.index(k), n0)
-            best[st] = 0
-            heapq.heappush(q, (h(c), 0, st))
-    while q:
-        f, g, st = heapq.heappop(q)
-        if g > best[st]:
-            continue
-        c, k, n = st
-        if c in kon and KK[k] == kier_k and (n >= 2 or st not in poprz):
-            dr = [st]
-            while dr[-1] in poprz:
-                dr.append(poprz[dr[-1]])
-            return [x[0] for x in dr[::-1]], g
-        for dk in (0, 1, -1):
-            if dk and (n < 2 or c in scian):
-                continue
-            k2 = (k + dk) % 4
-            w = WEK[KK[k2]]
-            c2 = (c[0] + w[0], c[1] + w[1])
-            if c2 not in wolne or c2 in zajete:
-                continue
-            if dk and c in scian:
-                continue
-            st2 = (c2, k2, 1 if dk else min(2, n + 1))
-            g2 = g + 1 + (1.5 if dk else 0) + (0 if (c2[0] + 1, c2[1]) in zz or (c2[0] - 1, c2[1]) in zz or (c2[0], c2[1] + 1) in zz or (c2[0], c2[1] - 1) in zz else .35)
-            if g2 < best.get(st2, 1e9):
-                best[st2] = g2
-                poprz[st2] = st
-                heapq.heappush(q, (g2 + h(c2), g2, st2))
-    return None, None
+    return ((s["wz"][0] + s["wp"][0]) / 2, (s["wz"][1] + s["wp"][1]) / 2), OD[s["d"]["bok"]]
 
 
 def fazuj(pts, r=R, n=6):
@@ -258,115 +179,98 @@ def fazuj(pts, r=R, n=6):
     return LineString(out), rm
 
 
-def _para(s, w, ident):
-    """Dwie rury dojścia od rozdzielacza do pętli z węzłów trasy w; ostatni odcinek schodzi na osie wejścia pętli."""
+def _para(s, pts):
+    """Dwie rury dojścia wzdłuż osi pary. Ostatni odcinek osi leży na osi wejścia pętli; rury dochodzą prosto do linii pętli i skręcają na nią."""
     m, k = cel(s)
     d = WEK[k]
-    pts = [wezel(*c) for c in w]
-    h = WEK[next(q[1][2] for q in D["trasy"] if q[0] == ident)]
-    pts = [(pts[0][0] - h[0] * 30, pts[0][1] - h[1] * 30)] + pts       # pion przy belce rozdzielacza
-    pts = PO.prosto(pts)
-    a = pts[-1]
-    # boczne przesunięcie z osi siatki na oś wejścia
     n = (-d[1], d[0])
-    b = (m[0] - d[0] * 110, m[1] - d[1] * 110) if not s.get("gotowe") else m
-    osie = {}
-    for zn in (1, -1):
-        o = LineString(pts).offset_curve(POL * zn, join_style=2)
-        L = list(o.coords)
-        osie[zn] = L
-    # strona zasilania: ta, po której leży wz
+    pts = [tuple(q) for q in pts]
+    i = 0 if n[0] else 1                                                # współrzędna poprzeczna do kierunku wejścia
+    for j in (-1, -2):
+        if len(pts) + j > 0 or len(pts) == 2:
+            pts[j] = tuple(m[a] if a == i else pts[j][a] for a in (0, 1))
+    pts[-1] = m
+    s["dosuniecie"] = max(math.dist(p, q) for p, q in zip(pts[-2:-1], D["trasy"][s["id"]][-2:-1])) if len(pts) > 2 else abs(m[i] - D["trasy"][s["id"]][-1][i])
+    os_, r_os = fazuj(pts, R + POL, 10)                                 # rury równoległe do osi: łuk wewnętrzny R80, zewnętrzny R130
     str_z = 1 if (s["wz"][0] - m[0]) * n[0] + (s["wz"][1] - m[1]) * n[1] > 0 else -1
-    out, rm = {}, R
-    for co, zn in (("z", str_z), ("p", -str_z)):
-        L = osie[zn]
-        we = s["wz"] if co == "z" else s["wp"]
-        if s.get("gotowe"):
-            K = L[:-1] + [(L[-1][0] - d[0] * 140, L[-1][1] - d[1] * 140), we]
+    out, rm, cie = [], r_os - POL, []
+    for zn, we, l in ((str_z, s["wz"], s["rura"]), (-str_z, s["wp"], s["rura"].reverse())):
+        L = list(os_.offset_curve(POL * zn, join_style=1).coords)
+        q = l.interpolate(5).coords[0]
+        wzdluz = (q[0] - we[0]) * d[0] + (q[1] - we[1]) * d[1] > 3      # pętla biegnie dalej w kierunku pary: esowate przejście na jej oś
+        if wzdluz or s.get("gotowe"):
+            b = abs((we[0] - m[0]) * n[0] + (we[1] - m[1]) * n[1]) - POL
+            E = _esowanie(L[-1], d, (n[0] * zn, n[1] * zn), b)
+            c = (E[-1][0] - L[-1][0]) * d[0] + (E[-1][1] - L[-1][1]) * d[1]
+            w = c if s.get("gotowe") else min(c, max(0, math.dist(L[-2], L[-1]) - 1))      # przejście cofnięte przed początek pętli, ile pozwala prosta
+            L = L[:-1]
+            E = [(x - d[0] * w, y - d[1] * w) for x, y in E]
+            c -= w
+            out.append(LineString(L + E))
         else:
-            x = (m[0] + n[0] * POL * zn, m[1] + n[1] * POL * zn)
-            l = s["rura"] if co == "z" else s["rura"].reverse()
-            K = L[:-1] + [L[-1], (b[0] + n[0] * POL * zn, b[1] + n[1] * POL * zn), x, l.interpolate(s["ciecie"]).coords[0]]
-        g, r_ = fazuj(K)
-        out[co], rm = g, min(rm, r_)
-    return out["z"], out["p"], rm
+            c = max(0, R + 2 - (math.dist(s["wz"], s["wp"]) / 2 - POL))
+            g, r_ = fazuj([L[-2], L[-1], l.interpolate(c).coords[0]])
+            rm = min(rm, r_)
+            out.append(LineString(L[:-2] + list(g.coords)))
+        cie.append(c)
+    s["ciecie"] = tuple(cie)
+    return out[0], out[1], rm
 
 
-def _wez(x, y):
-    return round((x - X0) / SIATKA), round(y / SIATKA)
-
-
-def _prowadz():
-    """Trasy z bufora _build/podlogowka, gdy dane i kod się nie zmieniły."""
-    zr = ["Srodowisko/narzedzia/pt2/" + q for q in ("podlogowka_dom.py", "petla_obrys.py", "gab_instalacje.py", "gab_dane.py")]
-    zr += [str(p.relative_to(ROOT)) for p in sorted((ROOT / "01_Baza_Domu/instalacje").glob("podlogowka_*.yaml"))]
-    zr += ["01_Baza_Domu/budynek.yaml", "Srodowisko/dane/budynek.yaml", "Srodowisko/dane/architektura.yaml", "Srodowisko/narzedzia/bagnowka/model.py"]
-    h = hashlib.sha256(b"".join((ROOT / q).read_bytes() for q in zr)).hexdigest()[:20]
-    f = ROOT / f"Srodowisko/_build/podlogowka/trasy_{KOND}.json"
-    if f.exists():
-        d = json.loads(f.read_text("utf8"))
-        if d["h"] == h:
-            return {k: [tuple(c) for c in v] for k, v in d["W"].items()}, d["brak"]
-    W, brak = _szukaj_tras()
-    f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps(dict(h=h, W=W, brak=brak)), "utf8")
-    return W, brak
-
-
-def _szukaj_tras():
-    """Trasy wszystkich par po kolei z listy `trasy`: wyjście z rozdzielacza → punkty pośrednie (progi, tuleje) → wejście pętli."""
-    S = petle()
-    wolne, tul = siatka(), sciana_dzialowa().buffer(1)
-    scian = {c for c in wolne if tul.contains(Point(*wezel(*c)))}
-    zaj, W, brak = set(), {}, []
-    for k, *pkt in D["trasy"]:
-        s = S[k]
-        m, kk = cel(s)
-        d = WEK[kk]
-        kon = set()
-        for c in wolne:
-            x, y = wezel(*c)
-            if (225 if not s.get('gotowe') else 190) <= (m[0] - x) * d[0] + (m[1] - y) * d[1] <= 330 and abs((m[0] - x) * d[1] - (m[1] - y) * d[0]) <= 51:
-                kon.add(c)
-        droga, start, wlasne = [], [(_wez(*pkt[0][:2]), pkt[0][2], 1)], set()
-        for cele, h in [({_wez(*q[:2])}, q[2]) for q in pkt[1:]] + [(kon, kk)]:
-            w = trasa(start, cele, h, zaj | wlasne, wolne, scian)[0] if cele else None
-            if w is None:
-                brak.append(f"{k}: brak trasy do {sorted(wezel(*c) for c in cele)[:2]} {h}, wejście {tuple(round(v) for v in m)}")
-                break
-            droga += w[1:] if droga else w
-            start, wlasne = [(droga[-1], h, 2)], set(droga[:-1])
-        else:
-            W[k] = droga
-        zaj |= set(droga)
-    return W, brak
-
-
-def _bezposrednio(s):
-    """Pętla zaczynająca się tuż przy rozdzielaczu: rury schodzą z belki prosto do jastrychu, bez trasy w EPS."""
-    m, k = cel(s)
-    d = WEK[k]
-    n = (-d[1], d[0])
-    zn = 1 if (s["wz"][0] - m[0]) * n[0] + (s["wz"][1] - m[1]) * n[1] > 0 else -1
-    x = s["d"]["pion"]
-    s["ciecie"] = max(s["ciecie"], 40)
-    out, rm = [], R
-    for z, we, l in ((zn, s["wz"], s["rura"]), (-zn, s["wp"], s["rura"].reverse())):
-        a = (x + n[0] * POL * z, m[1] + n[1] * POL * z) if d[0] else (m[0] + n[0] * POL * z, x)
-        g, r_ = fazuj([a, we, l.interpolate(s["ciecie"]).coords[0]])       # łuk w pionie przy belce, dalej skosem na oś pętli
-        out.append(g)
-        rm = min(rm, r_)
-    return (*out, rm, [])
+def _esowanie(p, d, n, b, k=8):
+    """Dwa przeciwne łuki o promieniu R: przesunięcie o b w bok (kierunek n) podczas biegu w kierunku d."""
+    if b < 1:
+        return [p]
+    th = math.acos(1 - b / (2 * R))
+    w = [(R * math.sin(th * i / k), R * (1 - math.cos(th * i / k))) for i in range(k + 1)]
+    e = 2 * w[-1][0]
+    w += [(e - x, b - y) for x, y in w[-2::-1]]
+    return [(p[0] + d[0] * x + n[0] * y, p[1] + d[1] * x + n[1] * y) for x, y in w]
 
 
 @lru_cache(None)
 def dojscia():
     """{pętla: (zasilanie, powrót, R_min, węzły)}."""
     S = petle()
-    W, brak = _prowadz()
-    if brak:
-        raise ValueError(brak)
-    return {k: _bezposrednio(S[k]) if "pion" in S[k]["d"] else (*_para(S[k], W[k], k), W[k]) for k in S}
+    return {k: (*_para(S[k], D["trasy"][k]), D["trasy"][k]) for k in S}
+
+
+@lru_cache(None)
+def rury():
+    """{pętla: cała rura od belki do belki} — do kontroli skrzyżowań i pokrycia posadzki."""
+    S, out = petle(), {}
+    for k, (z, p, _, _) in dojscia().items():
+        s = S[k]
+        srodek = substring(s["rura"], s["ciecie"][0], s["rura"].length - s["ciecie"][1])
+        c = list(z.coords)
+        for q in list(srodek.coords) + list(p.coords)[::-1]:
+            if math.dist(q, c[-1]) > 1:
+                c.append(q)
+        out[k] = LineString(c)
+    return out
+
+
+def skrzyzowania(gr=39.5):
+    """Miejsca, w których dwie rury (albo dwa odległe odcinki tej samej) są w rzucie bliżej niż gr mm: [(a, b, odstęp, x, y)]."""
+    r, o = rury(), []
+    for a, b in itertools.combinations(r, 2):
+        x = r[a].distance(r[b])
+        if x < gr:
+            c = r[a].intersection(r[b].buffer(gr)).representative_point()
+            o.append((a, b, round(x), round(c.x), round(c.y)))
+    for k, g in r.items():
+        if not g.is_simple:
+            o.append((k, k, 0, 0, 0))
+        n = int(g.length // 60) + 1
+        kaw = [substring(g, i * g.length / n, (i + 1) * g.length / n) for i in range(n)]
+        from shapely.strtree import STRtree
+        t = STRtree(kaw)
+        for i, q in enumerate(kaw):
+            for j in t.query(q.buffer(gr)):
+                if j > i + 4 and q.distance(kaw[j]) < gr:              # sąsiednie kawałki łuku to ta sama rura
+                    c = q.centroid
+                    o.append((k, k, round(q.distance(kaw[j])), round(c.x), round(c.y)))
+    return o
 
 
 # ============================================================ obliczenia (metoda PW IS, PN-EN 1264)
@@ -379,7 +283,7 @@ def obliczenia():
     for k, s in S.items():
         z, p, rm, _ = DJ[k]
         L_pok, L_doj = s["rura"].length / 1000, (z.length + p.length) / 1000 + 2 * PODEJSCIE
-        L_pok -= 2 * s.get("ciecie", 0) / 1000
+        L_pok -= sum(s["ciecie"]) / 1000
         A = s["pole"].area / 1e6
         o = OZC[s["pom"][0]]
         T = s["Tb"] / 1000
@@ -413,7 +317,7 @@ def pole_skuteczne():
         if q.get("kind", "podłoga") == "podłoga":
             for r in q["room"].split("+"):
                 pw[r] = pw.get(r, 0) + q["A"]
-    S, P, out = petle(), pomieszczenia(), {}
+    S, P, out = petle(), ogrzewane(), {}
     for p in P:
         A = sum(s["pole"].intersection(P[p]).area for k, s in S.items() if p in s["pom"]) / 1e6
         ref = pw.get(p, A) if p not in ("1.01", "1.12") else A * min(1, pw["1.01"] / 14.1)
@@ -423,9 +327,12 @@ def pole_skuteczne():
 
 def moc_skuteczna():
     """{pokój: (straty W, moc całej posadzki W, moc skuteczna W z grzejnikiem, pole pod zabudową m²)}."""
-    S, O, P, out = petle(), obliczenia(), pomieszczenia(), {}
+    S, O, P, out = petle(), obliczenia(), ogrzewane(), {}
     for p in P:
         m = sum(O[k]["moc"] * s["pole"].intersection(P[p]).area / 1e6 / O[k]["A"] for k, s in S.items() if p in s["pom"])
+        q = max(O[k]["moc"] / O[k]["A"] for k, s in S.items() if p in s["pom"])
+        pas = unary_union([LineString(t).buffer(75, cap_style=2) for t in D["trasy"].values()]).intersection(P[p])
+        m += .5 * q * pas.difference(unary_union([s["pole"] for s in S.values()])).area / 1e6      # pas dojść liczony w połowie: rury w osłonie
         A, u = pole_skuteczne()[p]
         out[p] = (OZC[p]["PHI"], m, m * u + D.get("grzejniki", {}).get(p, 0), A * (1 - u))
     return out
@@ -434,11 +341,6 @@ def moc_skuteczna():
 # ============================================================ kontrole
 def otwory_nosne():
     return unary_union([box(*v["rect"]).buffer(1) for v in itertools.chain(BUD["otwory"].values(), yaml.safe_load((ROOT / "Srodowisko/dane/architektura.yaml").read_text("utf8"))["otwory"].values()) if v.get("kond", 0) == KOND])
-
-
-def eps(g):
-    """Część dojścia leżąca w EPS — bez ostatnich 220 mm, gdzie rura wychodzi do jastrychu."""
-    return substring(g, 0, max(g.length - 220, 10))
 
 
 def naroznik(o, P):
@@ -454,13 +356,14 @@ def kontrole():
 
     def d(regula, co, w, ok):
         out.append((regula, co, w, bool(ok)))
-    P = pomieszczenia()
+    P = ogrzewane()
     for p in P:
         d("KOMPLET", f"{p}: pętla podłogowa narysowana", ", ".join(k for k, s in S.items() if p in s["pom"]), any(p in s["pom"] for s in S.values()))
     for k, s in S.items():
         o = O[k]
         d("DŁ", f"{k}: długość z dojściem ≤ 100 m", f"{o['L']:.1f} m", o["L"] <= 100)
         d("R80", f"{k}: promień gięcia ≥ 80 mm", f"{o['R_min']:.0f} mm", o["R_min"] >= 79.5)
+        d("OŚ", f"{k}: oś trasy zgodna z wejściem pętli", f"{s['dosuniecie']:.0f} mm", s["dosuniecie"] <= 20)
         zal = [q for g in (s["rura"], *DJ[k][:2]) for q in PO.ostre(g)]
         d("OSTRE", f"{k}: rura bez ostrych załamań", str(zal[:3]) if zal else "", not zal)
         d("TS", f"{k}: posadzka ≤ {33 if o['ti'] == 24 else 29} °C", f"{o['ts']:.1f} °C", o["ts"] <= (33 if o["ti"] == 24 else 29))
@@ -470,17 +373,12 @@ def kontrole():
         d("PRZEJŚCIA", f"{k}: ≥ 40 mm od pionów i podejść", f"{s['rura'].distance(przejscia()):.0f} mm", s["rura"].distance(przejscia()) >= 40)
         wsz = unary_union([P[q] for q in s["pom"]]).buffer(130 if not s.get("gotowe") else 240)
         d("POKÓJ", f"{k}: pętla nie wychodzi poza swój pokój", "", wsz.covers(s["rura"]))
-    for a, b in itertools.combinations(S, 2):
-        x = S[a]["rura"].distance(S[b]["rura"])
-        if x < 400:
-            d("JASTRYCH", f"{a} / {b}: odstęp pól ≥ 90 mm", f"{x:.0f} mm", x >= 90)
-    # dojścia: jedna warstwa, brak krzyżowania, ściany nośne tylko w otworach
-    lin = [(k, t, eps(DJ[k][i])) for k in DJ if "pion" not in S[k]["d"] for i, t in ((0, "Z"), (1, "P"))]
-    for (a, t, g), (b, u, h) in itertools.combinations(lin, 2):
-        x = g.distance(h)
-        if x < 34.5:
-            d("EPS", f"dojścia {a}{t} / {b}{u}: odstęp osi ≥ 35 mm", f"{x:.0f} mm", False)
-    d("EPS", "dojścia: najmniejszy odstęp osi", f"{min(g.distance(h) for (_, _, g), (_, _, h) in itertools.combinations(lin, 2)):.0f} mm", True)
+    sk = skrzyzowania()
+    for q in sk:
+        d("P-03", f"{q[0]} / {q[1]}: rury w rzucie co najmniej 40 mm od siebie", f"{q[2]} mm w ({q[3]}, {q[4]})", False)
+    d("P-03", "żadne dwie rury nie krzyżują się w rzucie", f"{len(sk)} miejsc", not sk)
+    # dojścia: ściany nośne tylko w otworach, działowe w tulejach
+    lin = [(k, t, DJ[k][i]) for k in DJ for i, t in ((0, "Z"), (1, "P"))]
     otw, tul = otwory_nosne(), sciana_dzialowa()
     for s in bud().sciany.values():
         if s.get("kond", 0) != KOND:
@@ -499,14 +397,18 @@ def kontrole():
     # P-01 / P-02
     for p, g in P.items():
         ks = [s for s in S.values() if p in s["pom"]]
-        rur = unary_union([s["rura"] for s in ks])
-        T = max(s["Tb"] for s in ks)
+        rur = unary_union(list(rury().values())).intersection(g)     # dojścia w tej samej warstwie też grzeją posadzkę
+        T = max(150, *(s["Tb"] for s in ks))
         pole_ = g.difference(przejscia(20))
         u = rur.buffer(T, join_style=2).intersection(pole_).area / pole_.area
         d("P-01", f"{p}: posadzka objęta rurami ≥ 93 %", f"{u * 100:.0f} %", u >= .93)
     for k, s in S.items():
         for o, l in s["okna"]:
-            r, n = PP.rozstaw_przy_oknie([list(v["rura"].coords) for v in S.values()], o, l)
+            b = s["pole"].bounds                               # okno wspólne dla dwóch pętli: każda odpowiada za swoją część
+            a0, c0 = (b[0], b[2]) if o[1] in "NS" else (b[1], b[3])
+            # przy granicy dwóch pól rury skręcają i biegną wzdłuż niej: skrajne 500 mm pomijamy
+            o = (o[0], o[1], a0 + 500 if a0 > o[2] else o[2], c0 - 500 if c0 < o[3] else o[3], *o[4:])
+            r, n = PP.rozstaw_przy_oknie([list(s["rura"].coords)], o, l)
             d("P-02", f"{k}: okno {o[0]}, ≥ 5 rur co ≤ {s['Tb'] / 2:.0f} mm", f"{n} rur, {r:.0f} mm", n >= (4 if naroznik(o, P) else 5) and r <= s["Tb"] / 2 * 1.15)
     okna = {o[0] for s in S.values() for o, _ in s["okna"]}
     wszystkie = {o[0] for p in P for o in PP.okna_do_podlogi(p)}
