@@ -20,7 +20,7 @@ KL23 • Si1, Si2, PDLC. CZ-PD6 tylko odczyt. Wyłączenie światła ręczne, be
 | GN68 | 10125 | -16280 | 800 | RP1-Q09 | — | C405 | YDYp 3×2,5 | 5 | Podwójne naprzeciw RTV (południe) |
 | GN45 | 11220 | -10947 | 350 | RP1-Q09 | — | C181 | YDYp 3×2,5 | 6 | Baza robota (rezerwa), przy wejściu do siłowni |
 | GN43 | 13780 | -17155 | 300 | RP1-Q14 | — | C179 | YDYp 3×2,5 | 15 | Bieżnia: gniazdo 2P+Z 16 A, obwód wydzielony B2 |
-| W17 | 14085 | -12832 | 2240 | z AC-Z | — | C183 | H07RN-F 4G1,5 od AC-Z + rury Cu w otulinie | 8 | Split na SP07 nad lustrem. Kierownica wzdłuż przejścia, uzgodnić AC-Z i skropliny. |
+| W17 | 14085 | -12832 | 2240 | z AC-Z | — | C183 | H07RN-F 4G1,5 od AC-Z + rury Cu w otulinie | 8 | Split na SP07 nad lustrem. Kierownica wzdłuż przejścia. Rury i skropliny według IS-K2. |
 | N9 | 12840 | -17200 | 2070 | RP1-Q03 | RP1/IO2.DO07 → W18 | C184 | — | — | Folia PDLC w glifie O9 (mleczna po wyłączeniu, przezierna po załączeniu) |
 | TS16 | 11260 | -10947 | 1500 | — (24 V z LS) | → LS03 strefa Z5 (sterujący) | C411 | YTKSY 2×2×0,8 | 6 | Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z5 (2.06) [rev2] |
 | TH04 | 11390 | -10947 | 1500 | — | GW-RP1 (RS-485) | C286 | U/UTP Cat.6 | 9 | Czujnik CO₂/RH/T (NDIR) Modbus RTU 24 V • identyfikować przez PD/TH04 |
@@ -74,7 +74,7 @@ Moc całej posadzki z dojściami 1201 W, straty pokoju 903 W.
 
 Szafa RP1 przy wejściu (P-197), rama i strefa obsługi na IS-08. Bez rur, kotew i zwykłej wylewki nad Poz-0.1.
 
-Nawiew na otwarte pole przed bieżnią, poza osią głowy biegacza. W17 nad lustrem, serwis od dołu, potwierdzić strugę i skropliny. Blokada chłodzenia podłogi od punktu rosy. Bez dodatkowego obwodu wyciągu. Szafa RP1 na ramie kotwionej do stropu przed wylewką, stopy między rurami CO-2.06. Przed szafą zostawić wolne 900 mm.
+Nawiew na otwarte pole przed bieżnią, poza osią głowy biegacza. W17 nad lustrem, serwis od dołu, skropliny na IS-K2. Blokada chłodzenia podłogi od punktu rosy. Bez dodatkowego obwodu wyciągu. Szafa RP1 na ramie kotwionej do stropu przed wylewką, stopy między rurami CO-2.06. Przed szafą zostawić wolne 900 mm.
 
 | Terminal | PW XY | PD10 XY | m³/h | Przewody |
 | --- | --- | --- | --- | --- |

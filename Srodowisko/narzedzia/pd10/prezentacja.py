@@ -11,7 +11,7 @@ DECYZJE = {
     3:'Wstrzymać zamówienie sauny. Uzgodnić dopływ powietrza, strefy mokre, rzędne KS1 i przepust zsypu.',
     4:'Potwierdzić z architektem wariant P-110 bez okna O10c i sprawdzić światło dzienne przed zmianą zamówienia okien.',
     5:'Pomierzyć Sd-2 z okładziną przed produkcją M06 i M04. Sprawdzić dostęp do klamki O8 z zamontowanym monitorem.',
-    6:'Uzgodnić z elektrykiem szafę RP1 przy wejściu. Wstrzymać zakup T04 do próby montażu i oceny stropu. Potwierdzić serwis W17 nad lustrem i odpływ skroplin.',
+    6:'Uzgodnić z elektrykiem szafę RP1 przy wejściu. Wstrzymać zakup T04 do próby montażu i oceny stropu. Sprawdzić dostęp serwisowy do W17 nad lustrem.',
     7:'Sprawdzić transport Q600 i wyjęcie filtrów.',
 }
 PARY={1:('Hol','Hol_Noc'),2:('Nauka','Lozko'),3:('Blat','Sauna'),4:('Nauka','Lozko'),

@@ -47,5 +47,5 @@ Punkty bez miejsca na arkuszu IE: CAM02 (1.04) i CAM06 (1.14), obie na elewacji.
 7. `obliczenia_pt2.py`, reguła SC-22: pion S1 nie leży już w 1.13.
 8. Z `funkcja_pralni.zrodlo` w `pokoj.yaml` 1.03 usunąć wzmiankę o katalogu W6, którego już nie ma (dane są w `Srodowisko/dane/pralnia_W6.yaml`).
 9. Szafę RP1 w 2.06 (P-197) i podział okien O8, O9 (P-196) ma już `budynek.yaml`; poprawić trasy kabli do RP1 w `elektryka_sh.yaml`.
-10. Dodać arkusz klimatyzacji domu: W2, W3, W17 (P-198).
+10. Klimatyzacja W2, W3, W17: [IS-K1](Klimatyzacja/IS-K1_Klimatyzacja_parter.pdf), [IS-K2](Klimatyzacja/IS-K2_Klimatyzacja_poddasze.pdf), [IS-K3](Klimatyzacja/IS-K3_Klimatyzacja_detale.pdf). Przed scaleniem: zgoda konstruktora na pięć otworów, obwód RPral-Q14 (producent podaje 25 A), odpływ Ø50 W2 pod płytą. Przy następnej publikacji ogrodu wpisać obrys AC-Z 840 × 330 mm, 100 mm od elewacji.
 11. `scal_dom.py --model` odświeży model i wyciągi, następnie kroki branżowe i publikacja.

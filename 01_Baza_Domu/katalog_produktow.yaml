@@ -768,7 +768,7 @@ produkty:
   HVAC-AC-Z:
     kat: Klimatyzacja
     prod: Mitsubishi Electric
-    model: MXZ-3F68VF3 multi-split + 2× MSZ-AP25VGK (W2 1.07) / MSZ-AP35VGK (W3 1.10) — ref.
+    model: MXZ-3F68VF3 + MSZ-AP25VGK (W2 1.07), MSZ-AP50VGK (W3 1.10), MSZ-AP35VGK (W17 2.06); dane w klimatyzacja.yaml
     wym: 798×219×299 (jedn. wew.)
     mat: ABS biały mat
     cena_pln: 14500

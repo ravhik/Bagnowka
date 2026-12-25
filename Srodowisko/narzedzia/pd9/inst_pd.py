@@ -98,7 +98,7 @@ for k,a in P.items():
  if k in ('KL17','KL20','KL22'):
   a[3]={'KL17':'Stacja 2-klaw. • szyna i akcent','KL20':'Stacja 2-klaw. • szyna i akcent','KL22':'Stacja 1-klaw. • szyna'}[k]
  if k=='W15':a[3]='SW60E • 6 kW • Q21 do korekty'
- if k=='W17':a[3]='Daikin FTXF25F • SP07 • przyłącze i zgodność AC-Z do zatwierdzenia'
+ if k=='W17':a[3]='Mitsubishi MSZ-AP35VGK • SP07 • rury i skropliny według IS-K2'
  if k=='W18':a[3]='PDLC • serwis na ścianie północnej'
  if k in ('P2.02.2','P2.04.2','Si2a','Si2b','Si2c'):a[3]='Akcent w meblu • długość wg PD09'
  if k=='GN87':a[3]='Druga pozycja w zestawie GN47 • bez dodatkowej trasy'

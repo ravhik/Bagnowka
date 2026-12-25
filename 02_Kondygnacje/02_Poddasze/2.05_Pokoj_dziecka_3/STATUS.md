@@ -16,7 +16,7 @@ Pomierzyć Sd-2 z okładziną przed produkcją M06 i M04. Sprawdzić dostęp do 
 
 O8 ma stałe dolne pole do H 900 i skrzydło nad nim (P-196). Zabawa w środku, biurko przy O8. Nawiew obok M02, na poziomym pasie po stronie O8. Kierunek do otwartej strefy, nie w stronę poduszki. Czujnik TS15 oddzielony wysokością od przycisku. SP06 jest nośna, bez bruzd pod zestawy.
 
-Instalacje sanitarne: Nawiew 40 m³/h. Zweryfikować opór wykończenia i dodatkowe dywany przed zamrożeniem układu.
+Instalacje sanitarne: Nawiew 40 m³/h. Zweryfikować opór wykończenia i dodatkowe dywany przed zamrożeniem układu. Pod posadzką biegną rury klimatyzacji i skropliny W17, trasa na [IS-K2](../../Klimatyzacja/IS-K2_Klimatyzacja_poddasze.pdf).
 
 [Uzgodnienia sanitarne](../Uzgodnienia_PD11.md) · [Koordynacja wnętrz i elektryki](../Koordynacja_PD10.md) · [Punkty i kontrole](../Zestawienia_PD10.xlsx) · [Obliczenia](../Obliczenia_PD11.xlsx)
 

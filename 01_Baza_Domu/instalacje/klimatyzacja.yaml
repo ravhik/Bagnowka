@@ -1,0 +1,49 @@
+# Klimatyzacja domu: jedna jednostka zewnętrzna AC-Z i trzy ścienne (P-198, P-207). SSOT dla pt2/klimatyzacja.py i arkuszy IS-K1…K3.
+# Osie w mm od 1/A, y ujemne na południe; z od ±0,00 parteru. h: oś jednostki nad posadzką swojej kondygnacji.
+zrodla:
+  AC-Z: "Mitsubishi Electric, OBH790: wymiary i odstępy str. 23, limity rur str. 32, dane elektryczne str. 18; poziom mocy akustycznej: katalog Multisplit 2025"
+  kombinacja: "Mitsubishi Electric, Planungshandbuch MXZ-F, str. 59: 25+35+50 dopuszczone, podział mocy przy pracy trzech naraz; OBH790N str. 5: MSZ-AP25/35/50 z MXZ-3F68VF3"
+  wewn: "Mitsubishi Electric, instrukcja montażu MSZ-AP22–50VGK, rozdz. 1-3 i 1-4; seria MSZ-AP na liście zgodności MXZ-3F68"
+jednostka_zewn:
+  model: "Mitsubishi Electric MXZ-3F68VF3"
+  nastepca: "MXZ-3F68VF5 z jednostkami MSZ-AY25/35/50; seria MSZ-AP nie jest na liście VF5"
+  box: [18180, -10835, 18510, -9965]       # 840 + 30 (zawory po stronie płn.) × 330, 100 mm od lica elewacji
+  z: [450, 1160]
+  chlod_kW: 6.8
+  chlod_max_kW: 8.4
+  pobor_kW: 1.84
+  prad_A: 8.0                              # przy 230 V
+  prad_max_A: 18
+  podzial_kW: {W2: 1.55, W17: 2.16, W3: 3.09}   # trzy jednostki naraz
+  R32_kg: 2.4                              # górna wartość z katalogów, do sprawdzenia na tabliczce
+  zabezpieczenie_A: 25
+  masa_kg: 58
+  LwA: 63
+  czynnik: "R32, do 2,4 kg, bez dopełniania do 60 m"
+  limity: {razem_m: 60, jednostka_m: 25, wysokosc_m: 15, luki: 25}
+jednostki:                                 # wym: szer., gł., wys.; kier: kierunek nawiewu
+  W2:  {pom: "1.07", kond: 0, model: "MSZ-AP25VGK", kW: 2.5, xy: [14860, -10034], h: 2350, kier: S, wym: [798, 219, 299], kabel: C057}
+  W3:  {pom: "1.10", kond: 0, model: "MSZ-AP50VGK", kW: 5.0, xy: [11525, -10984], h: 2350, kier: W, wym: [798, 219, 299], kabel: C075}
+  W17: {pom: "2.06", kond: 1, model: "MSZ-AP35VGK", kW: 3.5, xy: [14085, -12832], h: 2240, kier: S, wym: [798, 219, 299], kabel: C183}
+rury: {ciecz: 6.35, gaz: 9.52, izolacja: 9, wiazka: 90, promien: 100}      # wiązka: dwie rury w izolacji i kabel 4G1,5 obok siebie
+trasy:                                     # bruzda → izolacja podłogi poddasza (z 3000–3140) → otwór w PZ6 → bruzda w ociepleniu → AC-Z
+  W3:
+    bruzda: {sciana: SW19a, xy: [11600, -11450], z: [2350, 2800]}
+    strop: {xy: [11600, -11450], d: 100}
+    podloga: [[11600, -11450], [11600, -11200], [16700, -11200], [16700, -9840], [17730, -9840]]
+  W2:
+    bruzda: {sciana: SW17, xy: [15330, -9960], z: [2350, 2800]}
+    strop: {xy: [15330, -9960], d: 100}
+    podloga: [[15330, -9960], [15330, -9750], [17730, -9750]]
+  W17:
+    bruzda: {sciana: SP07, xy: [14560, -12757], z: [3060, 5470]}
+    podloga: [[14560, -12757], [14560, -12600], [16900, -12600], [16900, -9950], [17730, -9950]]
+otwory:                                    # do zgody konstruktora; w PZ6 pod oknem O8-2.05, spadek 1 % na zewnątrz
+  PZ6-A: {xy: [17610, -9795], d: 110, z: 3065, dla: "W2 i W3"}
+  PZ6-B: {xy: [17610, -9950], d: 90, z: 3060, dla: "W17 ze skroplinami"}
+  SP06:  {xy: [13550, -11200], d: 100, z: 3060, dla: "W3"}
+elewacja: {x: 18000, y: [-9950, -9750], z: [1000, 3065], glebokosc: 60}
+skropliny:                                 # grawitacyjnie, bez pompek
+  W2:  {rura: "PVC 32, spadek min. 2 %", pkt: [[15259, -9960], [15540, -9960], [15540, -10060]], z: [2190, 2170], syfon: [15540, -10060, 500], kanal: [[15540, -10060], [16150, -10060]], do: "KA-W pod płytą, DN50, syfon suchy w SW15"}
+  W3:  {rura: "PVC 32", pkt: [[11525, -10640], [11780, -10640]], z: [2190, 2180], syfon: [11780, -10640, 1300], do: "podejście WC2 DN110, syfon suchy w szafce W01 w 1.08"}
+  W17: {rura: "PVC 32, spadek min. 1 %", pkt: [[14560, -12757], [14560, -12600], [16900, -12600], [16900, -9950], [17730, -9950]], z: [3120, 3055], do: "wylot z siatką nad opaską żwirową przy AC-Z"}

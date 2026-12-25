@@ -481,6 +481,12 @@ def is_(pom):
            ("Woda", "PE-RT/Al/PE w otulinie, w ociepleniu podłogi pod dojściami ogrzewania. Rury wody krzyżują dojścia pętli niżej o 95 mm. Gdzie krzyżują się dwie rury wody, jedna schodzi na −0,245. Woda nie przechodzi przez ściany nośne poza drzwiami. Próba 10 bar przed zakryciem."),
            ("Kanalizacja", "PVC-U pod płytą, spadek co najmniej 2%. Przejścia przez płytę szczelne. Próba przed zasypaniem."),
            ("Ogrzewanie", f"Pętle i dojścia pokazuje arkusz CO-{pom}.")]
+    klima = {"1.05": "Odpływ skroplin W2, Ø50 pod płytą do KA-W, ułożyć przed betonowaniem. Jednostka AC-Z wisi na zewnątrz ściany wschodniej.",
+             "1.07": "Jednostka W2 nad drzwiami. Syfon suchy skroplin w ścianie SW15, H 500, z dostępem.",
+             "1.08": "Skropliny W3 wchodzą przez ścianę do szafki W01, syfon suchy H 1300, dalej do podejścia WC.",
+             "1.09": "Salon chłodzi jednostka W3 w jadalni.", "1.10": "Jednostka W3 na ścianie WC, chłodzi całą strefę dzienną."}
+    if pom in klima:
+        txt.insert(0, ("Klimatyzacja", klima[pom] + " Rury, otwory i detale: arkusze IS-K1, IS-K2 i IS-K3."))
     if pom == "1.11":
         txt.insert(0, ("Okap", "Wyrzut na dach, decyzja inwestora z 25.12.2026. Wentylator na dachu, 400 m³/h, w rurze Ø150 ok. 6,3 m/s. Przepust Ø220 w stropie w osi 2870 / −12270 wykonać przed betonowaniem, za zgodą konstruktora. Dalej Ø200 przez strych 2.07 i obudowę SP12b w holu. Nawiew KN-1.11 otwiera się razem z okapem. Przy paleniu w kominku TK01 blokuje okap. Kanału okapu nie łączyć z rekuperacją."))
     if not zaw:

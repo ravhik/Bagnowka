@@ -11,7 +11,7 @@
 | Miejsce | Wysokość w miejscu obsługi | Ocena |
 |---|---:|---|
 | Strych 2.07 | 1574 mm | Brak możliwości pracy na stojąco. Odrzucone. |
-| Lico obudowy komina T17 w 2.06 | 2640 mm | Za obudową są przewód dymowy i odpływ skroplin W17. Odrzucone. |
+| Lico obudowy komina T17 w 2.06 | 2640 mm | Za obudową jest przewód dymowy. Odrzucone. |
 | Szafa przy wejściu do 2.06 | 2235 mm od X 11900 | **Przyjęte.** Zajmuje ok. 0,28 m². |
 
 K-3/K-4 i [model dachu](../../01_Baza_Domu/budynek.yaml) dają pod główną połacią H = 3430 − 0,57735 × |Y + 8485|, a w skrzydle H = 3130 − 0,57735 × |X − 13450|. Gotowe lico skosu zmierzyć po montażu więźby.
@@ -68,7 +68,7 @@ Chłodzenie wyłącznie w 2.01, 2.02, 2.04, 2.05 i 2.06. Moc jawna około 1,11 k
 
 Dla U3 trasa 5085 mm i spadek 101,7 mm przy 2% wymagają oceny napowietrzenia i przejścia na DN50. U3 i WC3 prowadzić powyżej podłogi w dostępnej zabudowie. Dla N2 zajętość w pionie pozostawia przy KS1 teoretyczne 34 mm nad stropem do spodu przewodu. Koniecznie sprawdzić kielich, syfon i rzeczywisty trójnik. W1 i N2 wymagają uzgodnienia kolejności wpięć i kształtek wielowlotowych. Osi z arkusza nie traktować jako ostatecznych rzędnych trójników. Zsyp WK-01 zachowuje oś X 11920 / Y −6760 z pralni 1.03. Nie naruszać stropu bez zgody WK.
 
-[IS-11](Detale_PD11/IS-11.pdf) zawiera gałęzie powietrzne oraz dojścia skroplin. Osie kanałów to przebiegi wiązek do potwierdzenia w przekrojach. Sprawdzić rozstaw krokwi, wysokość skrzynek i przepusty bez przecinania elementów nośnych i bez dodawania sufitów podwieszanych. Dla W17 i AHU pokazano odcinki do punktów koordynacji. Odbiorniki skroplin, rzędne grawitacyjne, syfony, rewizje i przerwy powietrzne pozostają do rozwiązania. Nie prowadzić skroplin do kanału dymowego.
+[IS-11](Detale_PD11/IS-11.pdf) zawiera gałęzie powietrzne oraz dojścia skroplin. Osie kanałów to przebiegi wiązek do potwierdzenia w przekrojach. Sprawdzić rozstaw krokwi, wysokość skrzynek i przepusty bez przecinania elementów nośnych i bez dodawania sufitów podwieszanych. Skropliny W17 biegną w podłodze 2.05 do elewacji wschodniej, [IS-K2](../Klimatyzacja/IS-K2_Klimatyzacja_poddasze.pdf). Dla AHU pokazano odcinek do punktu koordynacji, jego odbiornik, syfon i przerwa powietrzna pozostają do rozwiązania.
 
 ## 6. Warunki zwolnienia do realizacji i odbiór
 

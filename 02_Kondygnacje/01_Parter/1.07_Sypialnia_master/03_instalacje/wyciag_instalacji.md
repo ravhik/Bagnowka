@@ -34,7 +34,7 @@
 | `SM7` | L | 13740, -16090, 1500 | E | RPral | RPral-Q02 / RPral/PWM2.CH6-7 (KL8.k2 dwuklik) | profil LED • Zabudowa TV Ś8 jak w salonie (D2): LED góra + dół, tło do oglądania TV z łóżka |
 | `TH02` | H | 14650, -13560, 1500 | W | RPral | — / GW-RPral (RS-485) | Czujnik CO₂/RH/T (NDIR) Modbus RTU 24 V |
 | `TS06` | H | 15450, -11510, 1500 | W | LS02 | — (24 V z LS) / → LS02 strefa Z3 (sterujący) | Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS02.Z3 (1.07 + 1.06) [rev2] |
-| `W2` | G | 14596, -10069, 2300 | S | RPral | z AC-Z / — | Jedn. wewn. klimatyzacji (przejście sypialni): puszka + peszel Ø32 do AC-Z (Cu + 4G1,5 + skropliny) |
+| `W2` | G | 14860, -10034, 2350 | S | RPral | z AC-Z / — | Jedn. wewn. klimatyzacji nad D-1.07; rury, kabel 4G1,5 i skropliny według IS-K1 |
 
 ## 2. Instalacje sanitarne WOD-KAN (0 przyborów)
 _Brak przyborów WOD-KAN w tym pomieszczeniu._

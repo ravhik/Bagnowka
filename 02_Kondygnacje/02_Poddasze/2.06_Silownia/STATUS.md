@@ -10,11 +10,11 @@
 
 ## Przed akceptacją
 
-Wstrzymać zakup T04 do próby montażu i oceny stropu. Ramę szafy RP1 uzgodnić z elektrykiem i konstruktorem przed wylewką. Potwierdzić serwis W17 nad lustrem i odpływ skroplin.
+Wstrzymać zakup T04 do próby montażu i oceny stropu. Ramę szafy RP1 uzgodnić z elektrykiem i konstruktorem przed wylewką. Sprawdzić dostęp serwisowy do W17 nad lustrem.
 
 ## Ustalenia
 
-Szafa RP1 stoi przy wejściu, dostęp od wschodu, przed nią stale wolne 900 mm (P-197). Klimatyzator W17 zostaje (P-198). O9 ma w części otwieranej stałe dolne pole do H 900 (P-196). Trening bez przestawiania urządzeń. Nawiew na otwarte pole przed bieżnią, poza osią głowy biegacza. W17 nad lustrem, serwis od dołu, potwierdzić strugę i skropliny. Blokada chłodzenia podłogi od punktu rosy. Bez dodatkowego obwodu wyciągu.
+Szafa RP1 stoi przy wejściu, dostęp od wschodu, przed nią stale wolne 900 mm (P-197). Klimatyzator W17 zostaje (P-198). O9 ma w części otwieranej stałe dolne pole do H 900 (P-196). Trening bez przestawiania urządzeń. Nawiew na otwarte pole przed bieżnią, poza osią głowy biegacza. W17 nad lustrem, serwis od dołu, rury i skropliny według [IS-K2](../../Klimatyzacja/IS-K2_Klimatyzacja_poddasze.pdf). Blokada chłodzenia podłogi od punktu rosy. Bez dodatkowego obwodu wyciągu.
 
 Instalacje sanitarne: Nawiew 60 m³/h. Nad nadciągiem Poz-0.1 bez rur i kotew. Opór posadzki sportowej do 0,08 m²K/W. T04 to propozycja przesunięcia o 120 mm na wschód. Szczegóły na IS-08.
 

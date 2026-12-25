@@ -11,14 +11,14 @@ Oznaczenia: **TAK** zaakceptowane przez inwestora, **CZĘŚĆ** zaakceptowane ty
 | Pomieszczenie | Funkcja i wnętrze | Instalacje | Czego brakuje |
 |---|---|---|---|
 | 1.01 Wiatrołap | TAK, 18.12 | wystarczą | przegląd inwestora |
-| 1.02 Komunikacja | NIE | po decyzji o drzwiach WC | brak wizualizacji, sprzeczne drzwi WC |
+| 1.02 Komunikacja | NIE | wystarczą | brak wizualizacji, akceptacja układu |
 | 1.03 Pralnia | TAK, 21.12 | wystarczą | zgoda Bosch na ramę RS-1 albo wariant bez ramy, adresy RPral |
 | 1.04 Gabinet | TAK, 20.12 | wystarczą | gniazda na blacie (D15) |
 | 1.05 Łazienka rodziców | TAK, 19.12 | wystarczą | konflikty adresów RPral |
 | 1.06 Garderoba rodziców | CZĘŚĆ (D1) | punkty z gwiazdką nie są w bazie | akceptacja razem z 1.07, jedna wizualizacja |
 | 1.07 Sypialnia | CZĘŚĆ (D1, D2) | punkty z gwiazdką nie są w bazie | D3–D5, ściana TV, wymiary łóżka Tapirobek |
-| 1.08 WC gościnne | NIE | po decyzji o drzwiach | drzwi, mata lustra, wysokość szafki |
-| 1.09 Salon | TAK, 22.12 | po uzgodnieniach | model wkładu kominkowego, zawias O5, trasy klimatyzacji |
+| 1.08 WC gościnne | CZĘŚĆ (drzwi) | wystarczą | mata lustra, wysokość szafki |
+| 1.09 Salon | TAK, 22.12 | po uzgodnieniach | model wkładu kominkowego, zawias O5 |
 | 1.10 Jadalnia i schody | TAK, 18.12 | po decyzjach | woda dla robota, granica posadzek |
 | 1.11 Kuchnia | TAK, 18.12 | po decyzjach | przepust okapu, filtr i bateria, model lodówki |
 | 1.12 Garderoba wejściowa | TAK, 18.12 | wystarczą | przegląd inwestora |
@@ -30,7 +30,7 @@ Oznaczenia: **TAK** zaakceptowane przez inwestora, **CZĘŚĆ** zaakceptowane ty
 | 2.03 Łazienka z sauną | NIE | niewystarczające | sauna i jej wentylacja, strefy ochronne, odpływy |
 | 2.04 Pokój syna | NIE | po akceptacji | rezygnacja z okna O10c |
 | 2.05 Pokój syna | NIE | po akceptacji | obudowa słupa |
-| 2.06 Siłownia | NIE | po decyzjach | wyciąg T04 i strop, odpływ skroplin W17, ocena szafy RP1 przez elektryka |
+| 2.06 Siłownia | NIE | po decyzjach | wyciąg T04 i strop, ocena szafy RP1 przez elektryka |
 | 2.07 Strych techniczny | NIE | po akceptacji | transport centrali Q600, odpływ skroplin, zawory CO03 |
 | Ogród i teren (E6 rev. J) | NIE | po akceptacji | winorośl a pies, drzewo przed oknem 1.04, nawiezienie terenu |
 
@@ -39,9 +39,9 @@ Oznaczenia: **TAK** zaakceptowane przez inwestora, **CZĘŚĆ** zaakceptowane ty
 1. **Całe poddasze** (PD10 i PD11). Układ pokoi dzieci, siłowni i łazienki to propozycja. Zainteresowania dzieci (rysunek, konstrukcje, zabawa) i lista sprzętu wymagają potwierdzenia.
 2. **Hurtowe arkusze instalacji z 25.12.2026.** Dotyczy arkuszy IE K1 i IS K1 parteru oraz CO dla całego domu. Położenia gniazd, klawiszy i czujek nie były omawiane pokój po pokoju. Inwestor poprawiał sam przebieg podłogówki, pion S1 i miejsce CO01.
 3. **Garaż G3.** Układ to propozycja. Pomieszczenie techniczne T1 inwestor przyjął 25.12.2026.
-4. **Hol 1.02 i WC 1.08.** Powstały równolegle i sobie przeczą.
+4. **Hol 1.02 i WC 1.08.** Powstały równolegle. Drzwi WC ujednolicone 25.12.2026 (P-206).
 5. **Spiżarnia v4** po zatwierdzeniu kuchni: proste półki bez szuflad.
-6. **Klimatyzacja.** Ankieta mówiła tylko o strefie dziennej. Projekt elektryczny dodał jednostki w sypialni (W2) i siłowni (W17). Inwestor potwierdził je 25.12.2026.
+6. **Klimatyzacja.** Ankieta mówiła tylko o strefie dziennej. Projekt elektryczny dodał jednostki w sypialni (W2) i siłowni (W17). Inwestor potwierdził je 25.12.2026. Projekt: [IS-K1, IS-K2, IS-K3](Klimatyzacja/IS-K1_Klimatyzacja_parter.pdf).
 7. **Ogród rev. J**, w tym oświetlenie i nawadnianie.
 8. **Sceny świetlne.** Logika scen (P4-13, S1, PD10) nie była przechodzona scenariuszami dnia. Audyt Smart Home odłożono do końca projektu wnętrz.
 
@@ -50,9 +50,9 @@ Oznaczenia: **TAK** zaakceptowane przez inwestora, **CZĘŚĆ** zaakceptowane ty
 | # | Problem | Co zrobić |
 |---|---|---|
 | B1 | **Okna O8 i O9 na poddaszu**: poprawione w bazie i na arkuszach, stałe dolne pole do H 900. Zmiana wobec projektu budowlanego. | Projektant PB potwierdza przed zamówieniem okien. |
-| B2 | **Drzwi WC 1.08**: arkusz F-1.02 ma drzwi przesuwne po ścianie holu, F-1.08 rozwierne do holu. Przy otwartym skrzydle w holu zostaje 530 mm. | Wybrać jedne i poprawić oba arkusze oraz bazę. |
+| B2 | **Drzwi WC 1.08**: rozwiązane, zwykłe rozwierne do holu na F-1.02 i F-1.08 (P-206). | Zawiasy o kącie 180°, żeby skrzydło kłaść na ścianie holu. |
 | B3 | **Arkusze IS-2.01…2.07**: poprawione, bez rur ogrzewania. | Zamknięte. |
-| B4 | **Klimatyzacja nie ma projektu.** Są punkty W2, W3, W17 i zasilanie, ale brak rysunku rur chłodniczych, odpływu skroplin i doboru mocy. | Arkusz klimatyzacji domu przed betonowaniem stropu. |
+| B4 | **Klimatyzacja**: projekt wykonany, arkusze IS-K1…K3 (P-207…P-210). | Zgoda konstruktora na otwory, przeliczenie obwodu Q14 (producent podaje 25 A), odcinek Ø50 dla W2 przed płytą na gruncie. |
 | B5 | **Garaż**: jest tylko czujka ciepła DET01. Według WT 2002, które obowiązują tę budowę, czujki dymu i tlenku węgla przy magazynie energii nie są wymagane. | Zalecane mimo to: magazyn energii i auto w jednym pomieszczeniu. Sprawdzić też, czy ocieplenie ściany przy falowniku jest niepalne. |
 | B6 | **F-1.15 i elewacja pod O11** nie pokazują rozdzielacza CO01 ani listwy LS01. | Uzupełnić rysunek i dostęp serwisowy pod półką. |
 | B7 | **RP1**: przeniesiona do szafy w siłowni, arkusze poprawione. | Ocena elektryka i konstruktora (kotwy ramy). |
@@ -101,7 +101,7 @@ Lista kroków samego scalenia: [Komplet_instalacji](Komplet_instalacji.md).
 
 | # | Pytanie | Rekomendacja |
 |---|---|---|
-| 24 | WC 1.08: drzwi przesuwne czy rozwierne, mata lustra, szafka do sufitu? | Przesuwne, bez maty, szafka do 2400 mm. |
+| 24 | WC 1.08: mata lustra, szafka do sufitu? Drzwi rozstrzygnięte: zwykłe rozwierne (P-206). | Bez maty, szafka do 2400 mm. |
 | 25 | Sypialnia: ściana TV, boazeria za łóżkiem, kinkiety (D3–D5)? | Akceptacja po zmierzeniu łóżka Tapirobek. |
 | 26 | Siłownia: czy lista sprzętu (bieżnia, wyciąg, lustro, stół do tenisa, piłkarzyki) jest prawdziwa? | Potwierdzić przed oceną stropu przez konstruktora. |
 | 27 | Pokoje dzieci: wiek przy przeprowadzce, zainteresowania, strona pisząca, biurka na start? | Pokój najmłodszego na początku prostszy, instalacje docelowe. |
@@ -112,7 +112,7 @@ Lista kroków samego scalenia: [Komplet_instalacji](Komplet_instalacji.md).
 ## 5. Czego potrzeba od projektantów
 
 - **Konstruktor:** otwór 700 × 250 pod O11, otwór 320 × 250 nad 1.14, tuleje i otwór Ø150 nad 1.04, przepust okapu Ø220, zsyp Ø300, nadproża Z-1 i Z-2, okno O1, obciążenie siłowni, grubość ściany SW09.
-- **Sanitarny:** pompa P1, straty ciepła po zmianach, bilans powietrza, odpływy łazienki 2.03 do pionu KS1, klimatyzacja, sauna.
+- **Sanitarny:** pompa P1, straty ciepła po zmianach, bilans powietrza, odpływy łazienki 2.03 do pionu KS1, dobór i skropliny klimatyzacji, sauna.
 - **Elektryk:** szafa RP1 w 2.06, strefy ochronne łazienek, schematy po przeniesieniu listew i adresów, bilans mocy przy przyłączu 22 kW, czujki.
 - **Projektant PB i rzeczoznawca ppoż.:** okna O8, O9 i O10c, okno O11 EI 30, magazyn energii w garażu, przeciwpożarowy wyłącznik prądu.
 - **Kominiarz:** komin i powietrze do kominka.
@@ -122,7 +122,7 @@ Lista kroków samego scalenia: [Komplet_instalacji](Komplet_instalacji.md).
 1. Zapytania do konstruktora z rozdziału 5, bo blokują budowę.
 2. Przegląd z inwestorem: 1.02 z 1.08, potem 1.06 z 1.07, 1.13, 1.14 z 1.15.
 3. Poddasze pokój po pokoju, od łazienki 2.03 i strychu 2.07.
-4. Klimatyzacja, sauna i jeden bilans powietrza.
+4. Uzgodnienie klimatyzacji, sauna i jeden bilans powietrza.
 5. Przegląd gniazd, klawiszy i scen w całym domu według scenariuszy dnia.
 6. Ogród, aktualny kosztorys, scalenie.
 

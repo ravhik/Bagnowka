@@ -48,7 +48,7 @@ for i,p in pokoje.items():
             if k in L:glowice[k]=[(x,y)]
             else:suf[k]=(i,x,y,z)
         elif k=='W17':
-            sym[k]=[pudlo(x-385,x+385,y-225,y,z-143,z+143,'len',r=20),pudlo(x-320,x+320,y-226,y-221,z-116,z-81,'metal')]
+            sym[k]=[pudlo(x-399,x+399,y-219,y,z-149,z+150,'len',r=20),pudlo(x-330,x+330,y-220,y-215,z-122,z-87,'metal')]
         elif k.startswith(('GN','KL','LAN','TH','TS','HD','PN5','W16','LN','KN','PNO')):
             dx,dy=(9,35) if x in (2785,17475,7665,12315,13655,7815,10125) else (35,9)
             sym[k]=[pudlo(x-dx,x+dx,y-dy,y+dy,z-35,z+35,'len',r=3)]

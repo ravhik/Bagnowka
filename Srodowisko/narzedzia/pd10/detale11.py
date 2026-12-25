@@ -51,7 +51,7 @@ def serwis():
     r.wymiary([e(-12850),e(-12710),e(-11790),e(-11750)],-430,20,'x',-230,j='mm',minseg=30)
     y=tab(r,487,548,'03    /    Porównanie lokalizacji • wysokość w miejscu obsługi','Rozwiązanie|H mm|Wniosek',[107,40,187],[
         ['Strych 2.07','1574','Brak wysokości do pracy na stojąco. Odrzucone.'],
-        ['Obudowa komina T17','2640','Wysokość dobra, ale za obudową są przewód dymowy i skropliny W17. Odrzucone.'],
+        ['Obudowa komina T17','2640','Wysokość dobra, ale za obudową jest przewód dymowy. Odrzucone.'],
         ['Szafa przy wejściu 2.06','2235','Od X 11900. Przed szafą 1320 wolnego do obudowy T17. Przyjęte, P-197.']])
     for t,txt in [('04    /    Szafa RP1','Zamykana obudowa 1100 × 250 × 1300, dół H300, góra H1600. X 11450–11700, Y −12850…−11750. Drzwi na klucz, blacha, krawędzie zaokrąglone, odporna na uderzenia piłką. Bez wycięcia w SP08. Zastępuje decyzję P-93, inwestor przyjął ją 25.12.2026. Do oceny WE.'),
         ('05    /    Rama i podłogówka','Rama na czterech stopach 80 × 80 kotwionych do stropu przed ułożeniem rur i wylewki. Osie X 11490 i 11660, Y −11790 i −12710. Od krawędzi stopy do osi rury CO-2.06 zostaje 62 i 45 mm. Kotwy i nośność sprawdza WK. Po wylewce nie wiercić w tym polu.'),
@@ -180,7 +180,7 @@ def wm():
     for k,w,l in sieci():
         if w=='S-KAN' and k in SYSTEM['skropliny']:
             r.linie(l,w,lineweight=50)
-            r.opis(k+' / skropliny',l.coords[-1],25,2.2,w)
+            r.opis(k+' / skropliny',l.interpolate(.62,normalized=True).coords[0] if k=='W17' else l.coords[-1],25,2.2,w)
         if w!='S-WENT-KANAL':continue
         if not k.startswith(('W-','N-')):
             r.linie(l,w,lineweight=35)
@@ -208,7 +208,7 @@ def wm():
         ('03    /    Przestrzeń techniczna','Osie wiązek do uzgodnienia z więźbą. Rozdzielić wysokości przy skrzyżowaniach. Nie umieszczać kanałów w stropie ani pod nadciągiem. Uzgodnić przejścia przez SP01 i dach z WK. Bez podwieszeń. Nie ciąć elementów więźby.'),
         ('04    /    Centrala','Q600 w 2.07. Wywiew sauny w stali do miejsca o potwierdzonej temperaturze. Wymaga zgody producenta centrali. Zweryfikować 505 m³/h przy rzeczywistych oporach, tłumiki, czerpnię i wyrzutnię.'),
         ('05    /    Skropliny centrali','Z AHU do punktu przy X 4080 i Y −11810. Przewidzieć syfon kulowy, dostęp od strony filtrów i odbiór z przerwą powietrzną. Potwierdzić pion lub trasę do kanalizacji. Bez odpływu na posadzkę.'),
-        ('06    /    Split W17','Od X 14085, Y −12832 do szachtu przy X 13100, Y −12370. Sprawdzić trasę obok komina, spadek, czyszczenie, odbiornik i dostęp do filtrów od przodu. Nie włączać do komina.'),
+        ('06    /    Split W17','W bruździe SP07 do podłogi 2.05, dalej w ociepleniu do ściany wschodniej przy Y −10025. PVC 32, spadek co najmniej 1 %, wylot nad opaską żwirową. Szczegóły na IS-K2 i IS-K3.'),
         ('07    /    Odbiór','Próba wodna obu odpływów, regulacja anemostatów przy zamkniętych drzwiach, odczyt na każdej gałęzi, pomiar hałasu i temperatury pod ławą. Odbiorniki skroplin wymagają potwierdzenia przed montażem.')]:
         y=dodaj(r,649,y,t,b,172)
     assert y>60,y

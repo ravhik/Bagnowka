@@ -14,7 +14,7 @@ meble:
   T15: [ekran, 13200, -17155, 980, 90, 1830, N, TV 43″ na uchwycie • na wschód od O9, null]
   T16: [lustro, 13700, -12880, 1600, 38, 1950, S, Lustro 1600 × 1830 z osłoną na czas gry, null]
   T05: [futbol, 15470, -16940, 1210, 950, 800, N, Garlando F-1 • drążki teleskopowe, null]
-  T17: [gk, 13020, -12842, 425, 1895, 0, N, Osłona pionu • niezależne podparcie W17 do uzgodnienia, null]
+  T17: [gk, 13020, -12842, 425, 1895, 0, N, Osłona komina i pionu, null]
   T20: [talerze, 10165, -17060, 450, 1020, 560, E, 'Talerze, maty i rollery pod skosem', null]
   T04: [gorilla, 11245, -16735, 560, 1200, 1950, N, 'Gorilla Sports 2974 • wyciąg górny i dolny, siedzisko na północ', null]
 wentylacja:
@@ -116,7 +116,7 @@ punkty:
     obwod: z AC-Z
     ster: —
     kabel: [C183, 'H07RN-F 4G1,5 od AC-Z + rury Cu w otulinie', '8']
-    funkcja: Split na SP07 nad lustrem. Kierownica wzdłuż przejścia, uzgodnić AC-Z i skropliny.
+    funkcja: Split na SP07 nad lustrem. Kierownica wzdłuż przejścia. Rury i skropliny według IS-K2.
   N9:
     xyz: [12840, -17200, 2070]
     grupa: T
@@ -230,7 +230,7 @@ projekt:
     Nie ćwiczyć nad głową pod szynami. O9 i kotwienie T04 wymagają próby przed zakupem.
   sterowanie: KL23 • Si1, Si2, PDLC. CZ-PD6 tylko odczyt. Wyłączenie światła ręczne, bez automatycznego wygaszenia w treningu. GN43 osobno dla
     T01. LAN07 i HD03 obok uchwytu, dostęp po odchyleniu TV.
-  koordynacja: Nawiew na otwarte pole przed bieżnią, poza osią głowy biegacza. W17 nad lustrem, serwis od dołu, potwierdzić strugę i skropliny.
+  koordynacja: Nawiew na otwarte pole przed bieżnią, poza osią głowy biegacza. W17 nad lustrem, serwis od dołu, skropliny na IS-K2.
     Blokada chłodzenia podłogi od punktu rosy. Bez dodatkowego obwodu wyciągu. Szafa RP1 na ramie
     kotwionej do stropu przed wylewką, stopy między rurami CO-2.06. Przed szafą zostawić wolne 900 mm.
   widok: Południe • ekran, okno i skosy

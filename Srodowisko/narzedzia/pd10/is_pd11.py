@@ -80,8 +80,8 @@ lok={
 2:'Wiązka wody od pionu S1 idzie przez zachodnią część progu D-2.02, w izolacji, poniżej rur ogrzewania. Sprawdzić przekrój nad skrzyżowaniem i miejsce przy stopie słupa Sd-1.',
 3:'Sonda TP06* do korekty na X 10480, Y −6660 w rurce wymiennej. W14 uzupełnia moc podłogówki, jego położenie wymaga sprawdzenia stref ochronnych. Bez chłodzenia podłogi. Sauna na IS-09, przybory i odpływy na IS-10.',
 4:'W pokoju jest tylko nawiew. Strugę skierować wzdłuż sufitu ku wolnej podłodze, poza twarzą przy biurku C03.',
-5:'W pokoju jest tylko nawiew, na poziomym pasie sufitu obok M02. Strugę skierować do otwartej strefy, nie w stronę poduszki.',
-6:'Nawiew poza osią głowy biegacza. Skropliny W17 do szachtu przy kominie, trasa na IS-11. Szafa RP1 stoi poza szachtem komina i skroplin. T04* to propozycja przesunięcia o 120 mm na wschód. Szczegóły na IS-08.',
+5:'W pokoju jest tylko nawiew, na poziomym pasie sufitu obok M02. Strugę skierować do otwartej strefy, nie w stronę poduszki. Pod posadzką biegną rury klimatyzacji i skropliny W17, trasa na IS-K2. W ich pasie nie kotwić w stropie.',
+6:'Nawiew poza osią głowy biegacza. Skropliny W17 w podłodze 2.05 do elewacji wschodniej, trasa na IS-K2. Szafa RP1 stoi poza szachtem komina. T04* to propozycja przesunięcia o 120 mm na wschód. Szczegóły na IS-08.',
 7:'CO03 po stronie technicznej, ściana SP10 zostaje. Dostęp do centrali Q600 i rozdzielacza musi być możliwy bez rozbierania regału G03. Rozdzielnica RP1 stoi w 2.06. Kanał okapu Ø200 wchodzi z kuchni przez przepust Ø220, idzie przy ścianie zachodniej do obudowy SP12b i na dach. Zostawić dostęp do rewizji i wyłącznika wentylatora.'}
 def pokoj(i):
     sk=25 if i in (1,6) else 20
@@ -121,7 +121,7 @@ def pokoj(i):
         w=sorted({q[1+j] for q in vs}); l0,h0=((x,u),(y,v))[j]
         w=[q for q in w if q-l0>sk*7 and h0-q>sk*7]
         if w:r.wymiary([l0,*[q for n,q in enumerate(w) if n==0 or q-w[n-1]>sk*7],h0],(y-400) if j==0 else u+400,sk,t,y if j==0 else u,j='mm')
-    mini(r,30000,31,'02    /    Woda, odpływy i powietrze na całym poddaszu    •    1:100')
+    mini(r,60000,31,'02    /    Woda, odpływy i powietrze na całym poddaszu    •    1:100')
     xx=527
     z=548
     if vs:z=tab(r,xx,z,'03    /    Wentylacja • zawory i gałęzie','ID|X|Y|m³/h|Liczba Ø90',[68,57,57,45,65],vs)

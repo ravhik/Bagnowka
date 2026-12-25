@@ -2,6 +2,7 @@
 
 - **Status ogólny:** `K1_DO_AKCEPTACJI`
 - **Bramka 1 — Funkcja 2D:** [F-1.02_01_K1](01_funkcja/F-1.02_01_K1_Rzut.pdf) z parą DWG, do akceptacji.
+- **Drzwi WC:** zwykłe rozwierne do holu, zawiasy 180° (P-206, 25.12.2026).
 - **Bramka 2 — Wnętrze 3D:** wizualizacji nie wykonano.
 - **Bramka 3 — Instalacje:** arkusze niżej, do uzgodnień branżowych.
 

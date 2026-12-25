@@ -33,6 +33,8 @@ warstwy:
   T-AUTOMATYKA: [94, 30, CONTINUOUS, "Czujniki i automatyka"]
   T-OPIS: [150, 18, CONTINUOUS, "Opisy teletechniki"]
   S-WENTYLACJA: [142, 30, CONTINUOUS, "Nawiewniki, wywiewniki, okap"]
+  S-KLIMA: [200, 40, CONTINUOUS, "Klimatyzacja: jednostki i wiązki rur chłodniczych"]
+  S-SKROPLINY: [34, 30, KRESKOWA, "Odpływ skroplin klimatyzacji"]
   S-WENT-KANAL: [30, 25, KRESKOWA, "Kanały wentylacyjne płaskie 51x132 w stropie"]
   S-WODKAN: [94, 30, CONTINUOUS, "Podejścia wod-kan"]
   S-WOD-ZW: [3, 30, CONTINUOUS, "Instalacja wody zimnej (ZW)"]
