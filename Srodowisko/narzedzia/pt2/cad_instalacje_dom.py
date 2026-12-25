@@ -243,7 +243,7 @@ def co(pom):
         gz = M.D.get("grzejniki", {}).get(pom, 0)
         y = r.tabela(XT, y, [("Bilans pomieszczenia przy −22 °C", 150), ("W", 30), ("Wynik", 79)],
                      [("Straty ciepła (OZC z PW IS)", f"{phi:.0f}", ""), ("Moc całej posadzki przy zasilaniu 36 °C", f"{m:.0f}", "rury leżą na całej posadzce, zasada P-01"),
-                      (f"Moc bez {L2(zab)} m² pod stałą zabudową" + (f", z grzejnikiem {gz} W" if gz else ""), f"{ms:.0f}", "wystarcza" if ms >= phi else f"BRAK {phi - ms:.0f} W, decyzja inwestora")], 2.2, 1.1, "Moc") - 7
+                      (f"Moc bez {L2(zab)} m² pod stałą zabudową" + (f", z grzejnikiem {gz} W" if gz else ""), f"{ms:.0f}", "wystarcza" if ms >= phi else f"mniej o {phi - ms:.0f} W; inwestor przyjął bez dogrzewania (P-184)" if pom in M.D.get("moc_przyjeta", []) else f"BRAK {phi - ms:.0f} W")], 2.2, 1.1, "Moc") - 7
     if tranzyt:
         obce = [k for k, d in tranzyt if d > 200 and k not in wlasne]
         if obce:
@@ -262,7 +262,7 @@ def co(pom):
     if any(o["pom"] == pom and "O" == n[0] and o["z"][0] < 100 for n, o in otwory(int(pom[0]) - 1).items()):
         txt.insert(2, ("Okno do podłogi", "Przy przeszkleniu rozstaw zmniejszony do połowy albo mniej w pasie co najmniej 0,40 m, zasilanie dochodzi najpierw pod szybę. Zasada P-02."))
     if phi > ms:
-        txt.insert(0, ("Brak mocy", f"Po rezygnacji z ogrzewania ściennego podłoga pokrywa {100 * ms / phi:.0f}% strat przy −22 °C i temperaturze 24 °C w pokoju. Sposób uzupełnienia wymaga decyzji inwestora."))
+        txt.insert(0, ("Moc podłogi", f"Po rezygnacji z ogrzewania ściennego podłoga pokrywa {100 * ms / phi:.0f}% strat przy −22 °C i temperaturze 24 °C w pokoju. Inwestor przyjął to 25.12.2026, bez dogrzewania (P-184)."))
     for t, s in txt:
         if y < 84:
             raise ValueError(f"CO-{pom}: brak miejsca na opis")

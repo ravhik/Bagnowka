@@ -67,3 +67,5 @@ rozdzielacze:
 # Szafka CO01 we wnęce ocieplenia pod oknem O11, od strony garażu (P-193). Wymiar do potwierdzenia u producenta: 8 obwodów, KAN SWNE albo równoważna.
 szafki:
   CO01: [4715, -6760, 5565, -6640]
+# Pokoje, w których inwestor przyjął moc samej podłogi poniżej strat z OZC, bez dogrzewania (P-184, 25.12.2026).
+moc_przyjeta: ["1.05", "1.08"]
