@@ -7,7 +7,7 @@ def tranzyt():
     belka(r,25)
     for k,color in [('Z',30),('P',155)]:
         r.lam([(x,-s) for x,s in C['magistrale_co'][k]],ZAS if k=='Z' else POW,color=color,lineweight=60)
-    r.tekst('S1-G',(5510,-8660),2.3,25,gr=True,tlo=True)
+    r.tekst('S1',(3010,-8560),2.3,25,gr=True,tlo=True)
     r.tekst('2 × 26 × 3',(6820,-11170),2.2,25,gr=True,tlo=True)
     for k,(a,f,b) in tr.items():
         for v in co.pole(k):
@@ -29,7 +29,7 @@ def tranzyt():
                 ('05    /    Rozdział poziomów','Rury w izolacji poniżej jastrychu. Krzyżowania ze ślimakiem dopuszczalne tylko po rozdzieleniu wysokościowym. W strefie zmiany wysokości utrzymać promienie gięcia. Nie łączyć rur w podłodze.'),
                 ('06    /    Obowiązuje zakaz','Poz-0.1 i Poz-0.3 pozostają bez instalacji w posadzce. Pomarańczowy pas w sali pokazuje Poz-0.1. Obejście końca od wschodu. Zatrzymać prace przy rozbieżności z geodezją.')]:
         y=dodaj(r,649,y,t,b,172)
-    y=dodaj(r,649,y,'07    /    Odcinek od S1-G','Grube linie, pomarańczowa i turkusowa • para 26 × 3 w górnym pasie izolacji. Odcinek pod D-2.07. Uzgodnić przepust i wydzielenie dwóch dodatkowych rur w S1-G. Osie łamane do rozwinięcia z kształtkami i gięciami.',172)
+    y=dodaj(r,649,y,'07    /    Odcinek od S1','Grube linie, pomarańczowa i turkusowa • para 26 × 3 w górnym pasie izolacji. Odcinek pod D-2.07. Pion S1 z 1.14 we wnęce SP12a, pięć rur, otwór 320 × 250 do zgody WK. Osie łamane do rozwinięcia z kształtkami i gięciami.',172)
     assert y>63,y
     koniec(r)
 
@@ -181,7 +181,7 @@ def woda():
         r.m.add_circle((off+11920,-6760),150,dxfattribs={'layer':'K-KOLIZJA'})
         r.opis('WK-01',(off+11920,-6760),20)
         if j==0:
-            r.opis('S1-G',(5450,-8730),20)
+            r.opis('S1',(4370,-8980),20)
             for x in (4370,4300,4230):r.m.add_circle((x,-8460),32,dxfattribs={'layer':'S-WOD-ZW'})
             r.tekst('próg D-2.02',(4670,-8020),2.1,20,tlo=True)
         else:
@@ -203,7 +203,7 @@ def woda():
         ['ZW','25 × 2,5','0,36 l/s','Zielony. Odejście do WC tylko ZW.'],
         ['CWU','20 × 2','0,30 l/s','Czerwony. W1, N2, U3.'],
         ['CYR','16 × 2','40,9 l/h','Fioletowy. Powrót z rejonu W1.']])
-    for t,b in [('05    /    Przejście przez drzwi','Wiązka S1-G przez próg D-2.02 na zachód od Sd-1. Przejście do łazienki przez SP02 przy Y −6590, poza sauną. Unikać kucia SP01. Przewody wody nad podejściami CO w EPS. Sprawdzić izolację cieplną, akustyczną i miejsce nad łukami.'),
+    for t,b in [('05    /    Przejście przez drzwi','Wiązka S1 z wnęki SP12a przez próg D-2.02 na zachód od Sd-1. Przejście do łazienki przez SP02 przy Y −6590, poza sauną. Unikać kucia SP01. Przewody wody nad podejściami CO w EPS. Sprawdzić izolację cieplną, akustyczną i miejsce nad łukami.'),
         ('06    /    Podejścia','Przewody pokazano osiowo z odsunięciem graficznym. W rejonie U3, WC3 i W1 wyprowadzenia na trójnikach dostępnych od strony zabudowy. W rejonie A14 rozdzielić wodę i odpływ natrysku w pionie. Zawory i rewizje utrzymać poza obrysem zsypu.'),
         ('07    /    KS1 • kontrola wysokości','U3 ma ponad 5 m do pionu. Przewidzieć DN50 po sprawdzeniu napowietrzenia i miejsca w przedściance. Oś początkowa za szufladą poniżej syfonu. WC3 za stelażem. Osi z tabeli nie stosować jako gotowych rzędnych trójników. Zestawić rzeczywiste wysokości korpusów.'),
         ('08    /    Natrysk i wanna','Dla N2 przy osi −105 i DN50 teoretyczny spód rury przy pionie wypada ok. 34 mm nad płytą. Rezerwa bez kielicha i maty. Zweryfikować odpływ liniowy, syfon i pion. W1 ze zdejmowaną rewizją, sprawdzić rzędną fabryczną. Nie nacinać stropu.'),

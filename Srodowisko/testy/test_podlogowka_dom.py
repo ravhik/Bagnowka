@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "Srodowisko/narzedzia/pt2"))
 import cad_instalacje_dom as C  # noqa: E402
+import cad_pion_s1 as S1  # noqa: E402
 import petla_obrys as PO  # noqa: E402
 import podlogowka_dom as M  # noqa: E402
 from shapely.geometry import LineString  # noqa: E402
@@ -28,7 +29,7 @@ class Podlogowka(unittest.TestCase):
 
     def test_kazdy_pokoj_ma_petle(self):
         p = {q for k in (0, 1) for s in M.model(k).petle().values() for q in s["pom"]}
-        self.assertEqual(p, set(C.NAZWY) - {"1.14"})                    # 1.14 bez podłogówki, decyzja inwestora 25.12.2026
+        self.assertEqual(p, set(C.NAZWY) - {"1.13", "1.14"})            # bez pętli, decyzje inwestora 25.12.2026
 
     def test_bez_skrzyzowan_w_rzucie(self):
         """P-03: wszystkie rury od belki do belki, także dojścia do innych pokoi."""
@@ -44,6 +45,31 @@ class Podlogowka(unittest.TestCase):
 
     def test_garaz_rzadziej(self):
         self.assertTrue(all(s["Tb"] == 300 for s in M.petle().values() if "1.15" in s["pom"]))
+
+    def test_co01_pod_oknem_o11(self):
+        """P-193: pięć par z garażu przechodzi przez światło O11, a dalej przez otwór D4; żadna przez mur nośny."""
+        o = C.otwory(0)
+        for n in ("O11", "D4"):
+            b = C.box(*o[n]["rect"])
+            k = [q for q, (z, p, *_) in M.dojscia().items() if z.intersects(b) and p.intersects(b)]
+            self.assertEqual(sorted(k), ["CO01.01", "CO01.02", "CO01.03", "CO01.07", "CO01.08"])
+
+    def test_pion_s1(self):
+        """P-192: pion w 1.14 i we wnęce SP12a holu, poza belkami, trzpieniami i spiżarnią."""
+        b = M.BUD
+        s = b["instalacje"]["piony"]["S1"]
+        otwor = C.box(*s["obudowa"])
+        self.assertTrue(M.pomieszczenia()["1.14"].buffer(5).covers(otwor))
+        self.assertTrue(C.box(2785, -8885, 3113, -8574).buffer(1).covers(otwor))
+        self.assertTrue(all(otwor.buffer(-1).covers(C.Point(x, y).buffer(d / 2 - 2)) for x, y, _, _, d in s["rury"]))
+        for i, (x, y, *_, d) in enumerate(s["rury"]):
+            for u, v, *_, e in s["rury"][i + 1:]:
+                self.assertGreaterEqual(C.math.dist((x, y), (u, v)), (d + e) / 2)
+        for v in [q["rect"] for q in b["belki"].values()] + [q for k in b["trzpienie"].values() for r in k.values() for q in (r if isinstance(r[0], list) else [r])]:
+            self.assertFalse(otwor.intersects(C.box(*v)), v)
+        self.assertEqual(S1.kontrola(), [])
+        for k, g in C.kanaly().items():
+            self.assertGreaterEqual(min(q.distance(otwor) for q in g), 66, k)
 
     def test_trasy(self):
         self.assertEqual(C.kontrola_tras(), [])

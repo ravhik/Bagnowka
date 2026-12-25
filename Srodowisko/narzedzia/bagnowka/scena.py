@@ -35,7 +35,7 @@ def zapisz(model, plik, pomin=()):
     # wypełnienia przekroju dla rzutu z góry (cięcie +2,25): mury oraz wysoka zabudowa
     wys = unary_union([unary_union([c.sylwetka("z") for c in e.czesci if c.V[:, 2].max() > 2250 and "skrzydło" not in c.nazwa and "pochwyt" not in c.nazwa]).envelope for e in model.elementy if e.grupa == "zabudowa" and e.id.startswith(("KB-", "KK-")) and e.bbox()[1][2] > 2250 and e.id not in ("KB-2", "KB-G")] + [box(4720, -9615, 5520, -9596)])
     wys = unary_union([wys, box(3761, -9615, 4720, -8975), box(5640, -9615, 6480, -8975), box(2635, -9475, 2803, -8975), box(2803, -9375, 3761, -8975)]).difference(model.obrys_scian(2240))
-    wys = unary_union([wys, *[c.sylwetka("z") for i in ("EKR-N", "EKR-K", "S1-OB") for e in model.elementy if e.id == i for c in e.czesci]])
+    wys = unary_union([wys, *[c.sylwetka("z") for i in ("EKR-N", "EKR-K") for e in model.elementy if e.id == i for c in e.czesci]])
     mur = unary_union([model.obrys_scian(2240).buffer(60, join_style="mitre").buffer(-60, join_style="mitre")])
     okna = [box(*o["rect"]) for o in model.ar["otwory"].values() if o["typ"] not in ("otwor", "drzwi")]
     ram = unary_union([c.sylwetka("z") for e in model.elementy if e.grupa == "stolarka" for c in e.czesci if c.nazwa == "rama"])

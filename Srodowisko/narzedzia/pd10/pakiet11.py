@@ -54,8 +54,8 @@ def publ():
         for g,lit,l in zip(v,'ZP',[tr[k][0],tr[k][2]]):
             for j,(xx,ss) in enumerate([*g,l.coords[-1]],1):osie.append([k,lit,j,xx,-ss])
     for n,v in C['magistrale_co'].items():
-        for j,(xx,ss) in enumerate(v,1):osie.append(['S1-G',n,j,xx,-ss])
-    ark('Dojścia XY','Pętla|Od CO03 do pola lub S1-G do CO03|Nr|X mm|Y mm',osie,[17,39,14,19,19])
+        for j,(xx,ss) in enumerate(v,1):osie.append(['S1',n,j,xx,-ss])
+    ark('Dojścia XY','Pętla|Od CO03 do pola lub S1 do CO03|Nr|X mm|Y mm',osie,[17,39,14,19,19])
     ark('KS1','ID|DN PW|Start X|Start Y|L rzutu mm|Spadek %|Różnica mm|Oś przyboru H mm|Oś koniec H|Z koniec|Spód ponad stropem mm',
         [[k,next(a['dn'] for a in ins['fix'] if a['id']==k),*v[0],LineString(v).length,2,LineString(v).length*.02,C['os_odplywu'][k],
           C['os_odplywu'][k]-LineString(v).length*.02,3230+C['os_odplywu'][k]-LineString(v).length*.02,

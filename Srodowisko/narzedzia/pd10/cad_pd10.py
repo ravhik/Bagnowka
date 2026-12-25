@@ -132,7 +132,7 @@ def san(r,i):
         r.m.add_circle(Y['zsyp']['os'],150,dxfattribs={'layer':'S-KAN'})
         r.opis('WK-01',Y['zsyp']['os'],SK)
     if i==1:
-        punkt(r,'S1-G',5450,-8730,'S-WOD-ZW')
+        punkt(r,'S1',2940,-8690,'S-WOD-ZW')
         xx=sum(SYSTEM['dylatacja_holu'])/2
         r.linia((xx,-9630),(xx,-10797),'S-CO-DYL')
         r.opis('DYL / 300',(xx,-10450),SK,2.1,'S-CO-DYL')

@@ -29,7 +29,7 @@ WID.update({
     "D2": ("D  W2: od kuchni, widok na wschód", (5158, -10500), 270, 2685, 640, (0, 240), ()),
     "E1": ("E  W1: od jadalni, widok na zachód", (4982, -13185), 90, 2685, 1155, (240, 0), BEZ_H),
     "E2": ("E  W2: od jadalni, widok na zachód", (5177, -13185), 90, 2685, 960, (240, 0), BEZ_H),
-    "Q1": ("W  Ściana zachodnia: regał", (3735, -8825), 90, 1810, 700, (120, 240), ("B-P", "PN1", "SKRZ1", "PE1", "PN-1", "P-KOSZE1", "P-WARZ1", "S1-OB", "S1-OG")),
+    "Q1": ("W  Ściana zachodnia: regał", (3735, -8825), 90, 1810, 700, (120, 240), ("B-P", "PN1", "SKRZ1", "PE1", "PN-1", "P-KOSZE1", "P-WARZ1")),
     "Q2": ("N  Ściana północna: okno O11 i blat", (3735, -7015), 0, 2570, 900, (120, 240), ("PE-1", "P-MIKRO", "P-CHLOD")),
     "Q3": ("E  Ściana wschodnia: urządzenia", (6305, -7015), 270, 1810, 700, (240, 120), ("PN2", "PN-3")),
     "Q4": ("S  Ściana południowa: wejście i pion S1", (6305, -8825), 180, 2570, 420, (240, 120), ()),

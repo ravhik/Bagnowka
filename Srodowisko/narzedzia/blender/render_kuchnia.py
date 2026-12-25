@@ -342,7 +342,7 @@ def emisja(mats, pora, scena_n, sn=None):
 # ---------------------------------------------------------------- rzut z góry
 def rzut_gora():
     """Cięcie +2,25: usunięte elementy nad płaszczyzną, ciemne wypełnienie murów, jasne wypełnienie wysokiej zabudowy."""
-    for n in ("STROP", "K-O5", "K-OKAP", "Ku2", "J1", "Poz-0.5", "S1-OG"):
+    for n in ("STROP", "K-O5", "K-OKAP", "Ku2", "J1", "Poz-0.5"):
         if n in bpy.data.objects:
             bpy.data.objects.remove(bpy.data.objects[n])
     for o in list(bpy.data.objects):

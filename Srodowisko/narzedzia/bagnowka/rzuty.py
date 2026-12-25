@@ -221,7 +221,7 @@ def zabudowy(r, m, skala, wyp=True):
                 continue
             r.lam([(a, b), (a + 40, b), (a + 40, b + w), (a, b + w)], "A-STOLARKA", True)
             r.m.add_arc((a, b), w, 0, 90, dxfattribs={"layer": "A-OTWIERANIE"})
-    for p in [e.id for e in m.elementy if e.id in ("EKR-1", "EKR-2", "S1-OB")]:
+    for p in [e.id for e in m.elementy if e.id in ("EKR-1", "EKR-2")]:
         g = m.el(p).czesci[0].sylwetka("z")
         r.wypelnij(g, (214, 214, 212))
         r.linie(g.boundary, "W-ZABUDOWA", lineweight=35)

@@ -30,7 +30,7 @@ zabudowa_v4:
     - 'NAPRZECIWKO OKNA O11 NIC NIE STOI — 100% wolny blat przeładunkowy przed oknem'
     - 'ZERO martwych narożników: ciągła otwarta półka podblatowa PB-U (+45 cm) bez słupków i przegród w OBU narożnikach NW i NE'
     - 'Mikrofalówka na prostej półce regału zachodniego PW-2 (+123 cm, gniazdo GN29 z tyłu)'
-    - 'W pełni zagospodarowana strefa przy drzwiach (wnęka na składany stołek-drabinkę + listwa z haczykami na torby + 3 płytkie półeczki dębowe nad pionem S1 + 6 wąskich półek dębowych w tunelu drzwi pivotowych)'
+    - 'W pełni zagospodarowana strefa przy drzwiach (wnęka na składany stołek-drabinkę + listwa z haczykami na torby + 3 płytkie półeczki dębowe 54 × 13 cm + 6 wąskich półek dębowych w tunelu drzwi pivotowych)'
   sciana_zachodnia_PW:
     wymiary_mm: '1795 × 415 × 2480 (3 moduły 65 + 65 + 49,5 cm, ZERO szuflad)'
     moduly:
@@ -53,5 +53,5 @@ zabudowa_v4:
     pod_blatem: 'Chłodziarka podblatowa 55×58×85 przy wejściu wsch. + ciągła otwarta półka podblatowa PB-U (+45 cm) w kształcie U/L bez słupków w obu narożnikach NW i NE! Pod oknem na podłodze: 4 wyjmowane skrzynki drewniane na warzywa/owoce; na półce: kosze wiklinowe, garnki, formy, akcesoria AGD'
     polki_gorne: '3 półki dębowe PE1 (+156/+190/+224 cm, LED Sp2a) + 1 ciągła półka dębowa PN0 od PW nad oknem O11 do PE1 (+206 cm, LED Sp2b)'
   strefa_przy_drzwiach:
-    sciana_poludniowa_wew: 'Pas 56,5 cm między PW-1 a otworem D4 (x=4155..4720): na obudowie pionu S1 drzwiczki rewizyjne + włącznik KL-Sp (+110 cm) + dębowa listwa z 3 czarnymi haczykami na torby/fartuchy (+136 cm); obok w niszy 22,5×13 cm na dole składany 2-stopniowy stołek-drabinka, a wyżej 5 płytkich półeczek dębowych (+91/+123/+156/+190/+224 cm, zlicowanych z PW-1) na folie, worki, klipsy i przyprawy'
+    sciana_poludniowa_wew: 'Pas 56,5 cm między PW-1 a otworem D4 (x=4155..4720), bez pionu S1 (P-192): na ścianie włącznik KL-Sp (+110 cm) i dębowa listwa z 3 czarnymi haczykami na torby/fartuchy (+136 cm); przy PW-1 składany 2-stopniowy stołek-drabinka, nad nim 2 krótkie półeczki (+91/+123), wyżej 3 półeczki 54 × 13 cm (+156/+190/+224), zlicowane z PW-1'
     tunel_drzwi_pivot: 'Po prawej od osi pivotu (x=5685..5862): 6 wąskich półek dębowych dostępnych od kuchni po otwarciu drzwi (książki kucharskie, przyprawy, oliwy)'

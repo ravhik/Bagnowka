@@ -157,14 +157,12 @@ okladziny:                 # płyty na ścianach i lekkie ścianki: rect w rzuci
   O-S7c: {pom: "1.11", rect: [2803, -8995, 3761, -8975], z: [910, 1560], mat: "Ś9", opis: "pas w kąciku kawowym — ściana płn."}
   O-S7d: {pom: "1.11", rect: [2655, -9475, 2803, -9455], z: [910, 1560], mat: "Ś9", opis: "okładzina trzpienia T-0.2 — czoło"}
   O-S7e: {pom: "1.11", rect: [2783, -9455, 2803, -8975], z: [910, 1560], mat: "Ś9", opis: "okładzina trzpienia T-0.2 — bok"}
-  S1-OB: {pom: "1.13", rect: [4385, -8825, 4700, -8695], z: [0, 2350], mat: GK, opis: "obudowa pionu S1 po przesunięciu (P-47), z rewizją w dolnej strefie"}
-  S1-OG: {pom: "1.13", rect: [4385, -8825, 5600, -8660], z: [2350, 2800], mat: GK, opis: "obudowa odsadzki pionu S1 pod stropem, nad drzwiami"}
   PB-BP: {pom: "1.13", rect: [5725, -8233, 6305, -8215], z: [0, 890], mat: F3, opis: "przegroda oddzielająca chłodziarkę podblatową od otwartych półek narożnych"}
-  PS-W: {pom: "1.13", rect: [4400, -8695, 4685, -8677], z: [1360, 1440], mat: F2, opis: "strefa przy drzwiach: dębowa listwa na obudowie pionu S1 z 3 haczykami na torby i fartuchy"}
-  PS-H1: {pom: "1.13", rect: [4445, -8677, 4457, -8648], z: [1385, 1415], mat: CZARNY, opis: "haczyk 1 na torby"}
-  PS-H2: {pom: "1.13", rect: [4537, -8677, 4549, -8648], z: [1385, 1415], mat: CZARNY, opis: "haczyk 2 na torby"}
-  PS-H3: {pom: "1.13", rect: [4629, -8677, 4641, -8648], z: [1385, 1415], mat: CZARNY, opis: "haczyk 3 na fartuch"}
-  PS-S1: {pom: "1.13", rect: [4175, -8810, 4200, -8705], z: [0, 740], mat: DAB_LITY, opis: "składany 2-stopniowy stołek-drabinka w niszy przy drzwiach obok pionu S1 — bok L"}
+  PS-W: {pom: "1.13", rect: [4400, -8825, 4685, -8807], z: [1360, 1440], mat: F2, opis: "strefa przy drzwiach: dębowa listwa na ścianie z 3 haczykami na torby i fartuchy"}
+  PS-H1: {pom: "1.13", rect: [4445, -8807, 4457, -8778], z: [1385, 1415], mat: CZARNY, opis: "haczyk 1 na torby"}
+  PS-H2: {pom: "1.13", rect: [4537, -8807, 4549, -8778], z: [1385, 1415], mat: CZARNY, opis: "haczyk 2 na torby"}
+  PS-H3: {pom: "1.13", rect: [4629, -8807, 4641, -8778], z: [1385, 1415], mat: CZARNY, opis: "haczyk 3 na fartuch"}
+  PS-S1: {pom: "1.13", rect: [4175, -8810, 4200, -8705], z: [0, 740], mat: DAB_LITY, opis: "składany 2-stopniowy stołek-drabinka przy drzwiach, obok PW-1 — bok L"}
   PS-S2: {pom: "1.13", rect: [4350, -8810, 4375, -8705], z: [0, 740], mat: DAB_LITY, opis: "składany 2-stopniowy stołek-drabinka — bok P"}
   PS-S3: {pom: "1.13", rect: [4200, -8800, 4350, -8715], z: [240, 265], mat: DAB_LITY, opis: "stołek-drabinka — stopień dolny"}
   PS-S4: {pom: "1.13", rect: [4200, -8800, 4350, -8715], z: [520, 545], mat: DAB_LITY, opis: "stołek-drabinka — stopień górny"}
@@ -173,7 +171,8 @@ polki:                     # półki otwarte spiżarni — proste półki, zero 
   PB-U: {pom: "1.13", nr: "32", poly: [[3740, -7015], [6305, -7015], [6305, -8215], [5725, -8215], [5725, -7495], [4155, -7495], [4155, -7515], [3740, -7515]], z: [450], grub: 18, mat: F3, opis: "Ciągła otwarta półka podblatowa (ZERO przegród w obu narożnikach NW i NE — pełny dostęp!)"}
   PN0: {pom: "1.13", rect: [4155, -7275, 6005, -7015], z: [2060], grub: 18, mat: F2, led: Sp2b, opis: "Półka dębowa od regału PW nad oknem O11 do PE1 z profilem LED Sp2b"}
   PE1: {pom: "1.13", rect: [6005, -8825, 6305, -7015], z: [1560, 1900, 2240], grub: 18, mat: F2, led: Sp2a, opis: "3 półki dębowe nad blatem wschodnim (gł. 30, LED Sp2a pod dolną)"}
-  PS-P: {pom: "1.13", nr: "39", rect: [4158, -8825, 4382, -8698], z: [892, 1228, 1560, 1900, 2240], grub: 18, mat: F2, opis: "Strefa przy drzwiach: 5 płytkich półeczek dębowych w niszy obok pionu S1 (22,4 × 13 cm, zlicowane z półkami PW-1) na folie, worki, przyprawy"}
+  PS-P: {pom: "1.13", nr: "39", rect: [4158, -8825, 4382, -8698], z: [892, 1228], grub: 18, mat: F2, opis: "Strefa przy drzwiach: 2 dolne półeczki dębowe obok PW-1 (22,4 × 13 cm) na folie, worki, przyprawy"}
+  PS-G: {pom: "1.13", rect: [4158, -8825, 4700, -8698], z: [1560, 1900, 2240], grub: 18, mat: F2, opis: "Strefa przy drzwiach: 3 górne półeczki dębowe na całą szerokość pasa (54 × 13 cm), po usunięciu pionu S1"}
 
 skrzynki:                  # 4 wyjmowane skrzynki ażurowe na warzywa/owoce pod blatem północnym (od PW do narożnika NE)
   - {pom: "1.13", rect: [4200, -7470, 4540, -7070], z: [20, 320]}

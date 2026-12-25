@@ -29,7 +29,7 @@ ROOT = PD.ROOT
 OUT = ROOT / "Srodowisko/_build/instalacje"
 BAZA = ROOT / "01_Baza_Domu/instalacje"
 DATA = "2026-12-25"
-REW = {"CO": "1"}                             # rewizja 1: jedna warstwa rur bez skrzyżowań, 1.14 bez podłogówki
+REW = {"CO": "2", "IS": "1"}                  # CO rew. 2 i IS rew. 1: rozdzielacz CO01 w garażu pod O11, pion S1 z 1.14 do wnęki SP12a, 1.13 bez pętli
 STADIUM = "BRAMKA 3 — PROJEKT INSTALACJI — DO UZGODNIEŃ BRANŻOWYCH"
 RZ = (24, 72, 536, 474)                      # rzutnia: x, y, szer., wys. [mm]
 XT, WT = 572, 259                            # kolumna tabel
@@ -169,7 +169,7 @@ def przejscia_wymiar(r, sc, pom, okno, S, DJ, P):
 def co(pom):
     M = dom(pom)
     S, DJ, O = M.petle(), M.dojscia(), M.obliczenia()
-    r, sc, P, okno = arkusz("CO", pom, "dojścia pętli, bez podłogówki" if pom in M.D.get("bez_podlogowki", []) else "ogrzewanie podłogowe: pętle i dojścia", "Instalacje sanitarne — ogrzewanie")
+    r, sc, P, okno = arkusz("CO", pom, {"1.13": "dojścia pętli, bez podłogówki", "1.14": "magistrale i pion S1, bez podłogówki"}[pom] if pom in M.D.get("bez_podlogowki", []) else "ogrzewanie podłogowe: pętle i dojścia", "Instalacje sanitarne — ogrzewanie")
     mur = podklad(r, sc, pom, okno)
     wlasne = [k for k, s in S.items() if pom in s["pom"]]
     bez = pom in M.D.get("bez_podlogowki", [])
@@ -182,7 +182,8 @@ def co(pom):
         g = s["pole"].intersection(okno)
         if mo and not g.is_empty:
             r.wielokat(g, "S-CO-DYL", lineweight=13, linetype="KROPKOWA")
-    mag = pom[0] == "1" and magistrala(r, okno, sc, P, True)
+    mag = magistrala(r, okno, sc, P, True, int(pom[0]) - 1)
+    pion_s1(r, okno, sc)
     tranzyt = []
     for k in S:
         z, p, _, w = DJ[k]
@@ -214,6 +215,8 @@ def co(pom):
                 r.opis([f"→ {k}" if k not in wlasne else k], (c.x, c.y), sc, h=1.8, promien=1.5, w="S-CO-POW", gr1=False, maxr=30)
     for n, (x, y) in M.D["rozdzielacze"].items():
         if okno.contains(Point(x, y)):
+            if n in M.D.get("szafki", {}):
+                r.wielokat(box(*M.D["szafki"][n]), "S-CO-ZAS", lineweight=35)
             r.opis([n], (x, y), sc, h=2.6, promien=3, w="S-CO-ZAS", maxr=30)
     # łańcuchy: lico ściany → skrajne osie każdej pętli
     x0, y0, x1, y1 = P.bounds
@@ -228,8 +231,10 @@ def co(pom):
     y = 556
     if bez:
         phi, ms = 0, 0
-        y = r.pakapit("Pomieszczenie bez ogrzewania podłogowego, decyzja inwestora z 25.12.2026. Przez posadzkę przechodzą tylko pary rur z rozdzielacza CO01 do innych pomieszczeń. "
-                      f"Straty ciepła przy −22 °C wynoszą {PD.OZC[pom]['PHI']:.0f} W; czy pokryją je zyski z urządzeń i rur, sprawdzi projektant instalacji sanitarnych.", XT, y, WT, 2.5) - 7
+        opis = {"1.13": "Przez posadzkę przechodzi pięć par rur z rozdzielacza CO01 w garażu: kuchnia, jadalnia, salon i komunikacja przy jadalni. Pary w otulinie, żeby nie grzały zapasów.",
+                "1.14": "W posadzce nie ma rur pętli. W izolacji leżą tylko magistrale do CO01 i CO02. Pion S1 wychodzi przez strop do wnęki SP12a w holu 2.01."}[pom]
+        y = r.pakapit("Pomieszczenie bez ogrzewania podłogowego, decyzja inwestora z 25.12.2026. " + opis +
+                      f" Straty ciepła przy −22 °C wynoszą {PD.OZC[pom]['PHI']:.0f} W; czy pokryją je zyski z urządzeń i rur, sprawdzi projektant instalacji sanitarnych.", XT, y, WT, 2.5) - 7
     else:
         y = r.tabela(XT, y, [("Pętla", 19), ("Pole m²", 17), ("T mm", 14), ("Pole m", 17), ("Dojście m", 21), ("Razem m", 19), ("l/min", 14), ("Δp kPa", 17), ("Moc W", 16), ("Straty W", 18), ("ts °C", 15), ("Zas./σ", 20), ("Obejmuje", 52)],
                      [(k, L2(O[k]["A"]), S[k]["d"]["T"], L2(O[k]["L_pok"]), L2(O[k]["L_doj"]), L2(O[k]["L"]), L2(O[k]["lpm"], 2), L2(O[k]["dp"]), f"{O[k]['moc']:.0f}", f"{O[k]['phi']:.0f}", L2(O[k]["ts"]),
@@ -247,10 +252,11 @@ def co(pom):
         y = r.tabela(XT, y, [("Miejsce", 50), ("Oś", 10), ("Pętla i współrzędna osi pary [mm]", 199)], [(n, o, ";  ".join(f"{k[2:]}: {v}" for k, v in sorted(q.items(), key=lambda a: a[1]))) for n, o, q in kon], 2.2, 1.1, "Przejścia rur") - 7
     par = pom[0] == "1"
     lb = O[wlasne[0]]["R_lb"] if wlasne else .02
-    txt = [("Posadzka", ("Parter: płyta, EPS 200 mm, folia, jastrych 65–70 mm z rurą na spodzie. Pętle i dojścia leżą w jednej warstwie. Niżej, w izolacji: magistrala 26 × 3 na −0,15 i woda na −0,205; kanalizacja pod płytą." if par else
+    txt = [("Posadzka", ("Parter: płyta, EPS 200 mm, folia, jastrych 65–70 mm z rurą na spodzie. Pętle i dojścia leżą w jednej warstwie. Niżej, w izolacji: magistrale 26 × 3 na −0,15 i woda na −0,205; kanalizacja pod płytą." if par else
                          "Poddasze: strop, EPS 140 mm, folia, jastrych 70 mm z rurą na spodzie. Pętle i dojścia leżą w jednej warstwie, kanalizacja DN50 niżej, w EPS.")),
            ("Rury", f"PE-Xa 16 × 2 z barierą EVOH, jeden odcinek od belki do belki, łuki co najmniej R80, 50 mm od przegród. Czerwona linia to zasilanie, niebieska powrót. Opór posadzki przyjęty do obliczeń {L2(lb, 2)} m²K/W."),
-           ("Dojścia", "Rury pary co 50 mm, równolegle, obok pętli, nigdy pod nimi. Żadne dwie rury się nie krzyżują. W wiązkach, progach i tulejach rura w osłonie 25. Ściany nośne tylko w otworach drzwi, działowe w tulejach."),
+           ("Dojścia", "Rury pary co 50 mm, równolegle, obok pętli, nigdy pod nimi. Żadne dwie rury się nie krzyżują. W wiązkach, progach i tulejach rura w osłonie 25. Ściany nośne tylko w otworach drzwi, działowe w tulejach."
+             + (" Wyjątek: mur pod oknem O11. Otwór 700 × 250 od wieńca fundamentowego do wierzchu jastrychu zostawić przy murowaniu, rury w osłonach, uszczelnienie w klasie ogniowej ściany. Wymaga zgody konstruktora." if pom in ("1.13", "1.15") else "")),
            ("Zabudowa", "Rury leżą także pod meblami. Mebli i progów nie kotwić do posadzki. Szary kontur pokazuje meble."),
            ("Odbiór", "Próba 6 bar przez 24 h przed wylaniem, 3 bar podczas wylewania. Zdjęcia z miarką. Wygrzewanie jastrychu według protokołu.")]
     if any(o["pom"] == pom and "O" == n[0] and o["z"][0] < 100 for n, o in otwory(int(pom[0]) - 1).items()):
@@ -268,18 +274,38 @@ def co(pom):
     return r
 
 
-def magistrala(r, okno, sc, P, tlo=False):
-    g, jest = LineString(trasy()["magistrala"]), False
-    for z, w in ((40, "S-CO-ZAS"), (-40, "S-CO-POW")):       # na arkuszach CO tylko tło: leży głębiej, w izolacji pod rurami pętli
-        o = g.offset_curve(z, join_style=2)
-        jest |= o.intersects(okno)
-        linia_tnij(r, o, okno, *(("A-SCIANA-WYKONCZ",) if tlo else (w,)), linetype="OSIOWA", **(dict(lineweight=13, color=9) if tlo else dict(lineweight=50)))
-    q = g.intersection(P)
-    if q.length > 900:
-        q = max(getattr(q, "geoms", [q]), key=lambda a: a.length)
-        c = q.interpolate(.35, normalized=True)
-        r.opis(["magistrala CO 2 × 26 × 3" + (" w izolacji, oś −0,15" if tlo else ", oś −0,15")], (c.x, c.y), sc, h=1.8, promien=6, w="A-POMIESZCZENIE" if tlo else "S-CO-ZAS", gr1=False, maxr=40)
+def magistrale(kond):
+    """[(nazwa, oś pary, półrozstaw)] przewodów 26 × 3 w izolacji podłogi."""
+    if kond:
+        m = Y("poddasze_co_PD11.yaml")["magistrale_co"]
+        return [("CO03", {w: LineString([(x, -s) for x, s in m[k]]) for k, w in (("Z", "S-CO-ZAS"), ("P", "S-CO-POW"))})]
+    return [(n, {w: LineString(trasy()[k]).offset_curve(d, join_style=2) for d, w in ((40, "S-CO-ZAS"), (-40, "S-CO-POW"))}) for n, k in (("CO02", "magistrala"), ("CO01", "magistrala_co01"))]
+
+
+def magistrala(r, okno, sc, P, tlo=False, kond=0):
+    jest = False
+    for n, rury in magistrale(kond):
+        for w, o in rury.items():                            # na arkuszach CO tylko tło: leży głębiej, w izolacji pod rurami pętli
+            jest |= o.intersects(okno)
+            linia_tnij(r, o, okno, *(("A-SCIANA-WYKONCZ",) if tlo else (w,)), linetype="OSIOWA", **(dict(lineweight=13, color=9) if tlo else dict(lineweight=50)))
+        q = rury["S-CO-ZAS"].intersection(P)
+        if q.length > 900:
+            q = max(getattr(q, "geoms", [q]), key=lambda a: a.length)
+            c = q.interpolate(.35, normalized=True)
+            r.opis([f"magistrala {n} 2 × 26 × 3" + ("" if kond else " w izolacji, oś −0,15" if tlo else ", oś −0,15")], (c.x, c.y), sc, h=1.8, promien=6, w="A-POMIESZCZENIE" if tlo else "S-CO-ZAS", gr1=False, maxr=40)
     return jest
+
+
+def pion_s1(r, okno, sc):
+    """Pion S1 (P-192): pięć rur w otworze stropu nad 1.14, na poddaszu we wnęce SP12a holu."""
+    s = PD.BUD["instalacje"]["piony"]["S1"]
+    b = box(*s["obudowa"])
+    if not okno.contains(b):
+        return
+    r.wielokat(b, "K-KOLIZJA", lineweight=25, linetype="KRESKOWA")
+    for (x, y, _, _, d), w in zip(s["rury"], ("S-CO-ZAS", "S-CO-POW", "S-WOD-ZW", "S-WOD-CWU", "S-WOD-CYR")):
+        r.m.add_circle((x, y), d / 2, dxfattribs={"layer": w, "lineweight": 35})
+    r.opis(["Pion S1", "2 × 26 × 3, ZW 25, CWU 20, CYR 16"], b.centroid.coords[0], sc, h=2.0, promien=8, w="S-CO-ZAS", maxr=60)
 
 
 def legenda(r, poz):
@@ -352,9 +378,9 @@ def kontrola_tras():
             if d > 130:
                 bl.append(f"{q['id']}: koniec {d:.0f} mm od {q['do']}")
     for k, s in SAN.items():
-        w = {q["w"] for q in T["rury"] if q["do"] in (k, {"U1B": "U1A", "BD1": "WC1", "ZS1": "-", "WP2": "-"}.get(k))}
+        w = {q["w"] for q in T["rury"] if k == q.get("przez") or q["do"] in (k, {"U1B": "U1A", "BD1": "WC1", "ZS1": "-", "WP2": "-"}.get(k))}
         for pole, wa in (("zw", "S-WOD-ZW"), ("cw", "S-WOD-CWU")):
-            if s[pole] and wa not in w and k not in ("ZS1", "RB1", "BD1"):
+            if s[pole] and wa not in w and k not in ("ZS1", "BD1"):
                 bl.append(f"{k}: brak {wa}")
     for k, v in WEN.items():
         if k.startswith("KN"):
@@ -368,7 +394,8 @@ def kontrola_tras():
             d = min(l.distance(Point(p[2], p[3])) for l in kanaly()[k])
             if p[4] >= 2790 and d < 66 + 34 and i not in T["kabel_bokiem"]:
                 bl.append(f"{k}: kanał nad puszką {i} ({d:.0f} mm od osi)")
-    g = LineString(T["magistrala"]).buffer(75, cap_style=2, join_style=2)
+    g = unary_union([LineString(T[k]).buffer(75, cap_style=2, join_style=2) for k in ("magistrala", "magistrala_co01")])
+    otw11 = box(*otwory(0)["O11"]["rect"])
     dr = unary_union([box(*v["rect"]).buffer(15) for n, v in otwory(0).items() if n.startswith("D")])
     M = PD.model(0)
     for q in T["rury"]:
@@ -380,7 +407,7 @@ def kontrola_tras():
         if box(*v[:4]).intersection(g).area > 50:
             bl.append(f"magistrala × {v[4]}")
     for sc_, q in sciany(0):
-        if q.intersection(g).difference(dr).area > 50:
+        if q.intersection(g).difference(dr).difference(otw11).area > 50:
             nr = sc_.get("id") or next((a for a, z in M.bud().sciany.items() if z is sc_), "?")
             if nr not in T.get("magistrala_dzialowki", []):
                 bl.append(f"magistrala przez ścianę {nr}")
@@ -392,6 +419,7 @@ def is_(pom):
     r, sc, P, okno = arkusz("IS", pom, "woda, kanalizacja i rekuperacja", "Instalacje sanitarne i wentylacja")
     podklad(r, sc, pom, okno)
     mag = magistrala(r, okno, sc, P)
+    pion_s1(r, okno, sc)
     r.wielokat(P, "A-SCIANA-WYKONCZ", lineweight=35)
     rury, kan = [], []
     for q in T["rury"]:

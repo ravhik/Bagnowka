@@ -28,6 +28,7 @@ Siedzisko przy O8, wolna droga nocna. AP03 dostępny z pełnej posadzki. Sprawdz
 
 ## Komplet instalacji · 25.12.2026
 
-- Podłogówka: [CO-2.01](03_instalacje/CO-2.01_Podlogowka.pdf), pętle CO03.01, rewizja 1. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
+- Podłogówka: [CO-2.01](03_instalacje/CO-2.01_Podlogowka.pdf), pętle CO03.01, rewizja 2. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
+- Pion S1 wchodzi do wnęki SP12a z kotłowni 1.14 (P-192): [IS-S1](03_instalacje/IS-S1_Pion_S1.pdf).
 - Pola i dojścia CO03 z PD11 zastępuje arkusz CO. Woda, kanalizacja i wentylacja według arkusza IS.
 - Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).

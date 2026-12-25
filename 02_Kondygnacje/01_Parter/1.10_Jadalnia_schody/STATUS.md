@@ -9,7 +9,7 @@
 
 ## Komplet instalacji · 25.12.2026
 
-- Podłogówka: [CO-1.10](03_instalacje/CO-1.10_Podlogowka.pdf), pętle CO01.01, CO01.02, rewizja 1. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
+- Podłogówka: [CO-1.10](03_instalacje/CO-1.10_Podlogowka.pdf), pętle CO01.01, CO01.02, rewizja 2. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
 - Woda, kanalizacja i rekuperacja: [IS-1.10 K1](03_instalacje/IS-1.10_K1_Woda_Kanalizacja_Rekuperacja.pdf). Trasy z tego arkusza są nadrzędne.
 - Elektryka i Smart Home: [IE-1.10 K1](03_instalacje/IE-1.10_K1_Elektryka_SmartHome.pdf), komplet punktów.
 - Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).

@@ -3939,15 +3939,15 @@
       "1.13",
       "K",
       4620,
-      -8695,
+      -8825,
       1100,
       "k1→IO1.DI09 (równolegle z CZ4)",
       "— (SELV 24 V z PS24)",
       "C108-NEW",
-      "Przycisk 1-klawiszowy 24 V na licu obudowy pionu S1 przy wejściu (poza strefą skrzydła pivotowego): ręczne zał./wył. Sp1+Sp2",
+      "Przycisk 1-klawiszowy 24 V na ścianie SW05a przy wejściu (poza strefą skrzydła pivotowego): ręczne zał./wył. Sp1+Sp2",
       "R-AUT",
       "Spiżarnia v4",
-      "Dodany dla wygody obok czujnika CZ4 na froncie obudowy S1; nie koliduje ze skrzydłem pivotowym (oś x=5639)"
+      "Dodany dla wygody obok czujnika CZ4 na ścianie SW05a (P-192, bez pionu S1); nie koliduje ze skrzydłem pivotowym (oś x=5639)"
     ],
     "Ł6-LED": [
       "1.05",

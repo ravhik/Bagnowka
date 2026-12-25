@@ -13,7 +13,9 @@ Projekt podpisuje projektant z uprawnieniami. Przygotuj rozwiązanie policzone i
 
 **P-03: jedna warstwa, zero skrzyżowań (uwaga inwestora 2026-12-25).** Pętle i dojścia do innych pokoi leżą obok siebie w jastrychu; żadne dwie rury nie krzyżują się w rzucie, także na różnych poziomach. Najpierw poprowadź pary dojść (`trasy` w YAML), potem pętle w wolnym polu. Kontrola: `podlogowka_dom.skrzyzowania()`.
 
-**Bez ogrzewania ściennego (decyzja inwestora 2026-12-25).** Każdy pokój poza 1.14 ma pętlę podłogową i arkusz `CO-x.xx`; garaż rzadziej, co 300 mm. Dane całego domu: `01_Baza_Domu/instalacje/podlogowka_{parter,poddasze}.yaml` i `trasy_parter.yaml`; obliczenia i kontrole: `podlogowka_dom.py`; arkusze: `cad_instalacje_dom.py`, druk `cadcraft_arkusze.py`; test: `test_podlogowka_dom.py`. Zmiana jednej pętli lub ściany wymaga ponownej kontroli całej kondygnacji.
+**Pion S1 i CO01 (decyzje inwestora 2026-12-25, P-192…P-194).** Pion S1 idzie z kotłowni 1.14 do wnęki SP12a w holu 2.01; nigdy przez spiżarnię 1.13. Rozdzielacz CO01 stoi w garażu pod oknem O11, rury idą przez mur podokienny i spiżarnię (D4) do kuchni, jadalni i salonu oraz przez D-1.15a do wiatrołapu i garderoby. Dane: `pion_s1.yaml`, `podlogowka_parter.yaml`; arkusz `cad_pion_s1.py`.
+
+**Bez ogrzewania ściennego (decyzja inwestora 2026-12-25).** Każdy pokój poza 1.13 i 1.14 ma pętlę podłogową i arkusz `CO-x.xx`; garaż rzadziej, co 300 mm. Dane całego domu: `01_Baza_Domu/instalacje/podlogowka_{parter,poddasze}.yaml` i `trasy_parter.yaml`; obliczenia i kontrole: `podlogowka_dom.py`; arkusze: `cad_instalacje_dom.py`, druk `cadcraft_arkusze.py`; test: `test_podlogowka_dom.py`. Zmiana jednej pętli lub ściany wymaga ponownej kontroli całej kondygnacji.
 
 Rury omijają tylko to, co przechodzi przez posadzkę: piony, podejścia i wpusty kanalizacji, odpływ liniowy, komin, fundament kominka, a na poddaszu podciągi wystające ponad płytę. Każde inne wyłączenie wymaga zgody inwestora i wpisu w rejestrze.
 
