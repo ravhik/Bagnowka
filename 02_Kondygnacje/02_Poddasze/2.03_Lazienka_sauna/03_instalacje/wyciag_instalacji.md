@@ -55,18 +55,22 @@ KL18 na zewnątrz • 1 ogólne, 2 lustro i długie W13 z limitem 30 min, 3 cok�
 | ŁP2.03.04 | 1320 | 13.2 | 3000 K | ≥ 90 | IP44 |
 | ŁP2.03.08 | 800 | 10.0 | 3000 K | ≥ 90 | IP65 |
 
-## Sanitarne PD11
+## Ogrzewanie podłogowe
 
-[Arkusze PD11](../../Instalacje_PD11.pdf) · [Bilans i osie](../../Obliczenia_PD11.xlsx). W obszarze instalacji sanitarnych PD11 zastępuje PD10. Warianty urządzeń wymagają uzgodnienia.
+Obowiązuje arkusz CO-2.03. Wartości z tego samego modelu.
 
-| CO03 | T mm | Długość m | Przepływ l/min | ΔT K | Δp kPa | Moc otwarta W |
+| Pętla | T mm | Długość m | Przepływ l/min | ΔT K | Δp kPa | Moc pola W |
 | --- | --- | --- | --- | --- | --- | --- |
-| 04 | 100 | 30.43 | 0.526 | 3 | 0.5 | 101.9 |
-| 05 | 105 | 33.2 | 0.503 | 3 | 0.52 | 97.4 |
+| CO03.04 | 125 | 90.4 | 1.13 | 4 | 5.6 | 362 |
+| CO03.05 | 105 | 85.9 | 1.25 | 4 | 6.4 | 421 |
 
-Wariant PD11 zastępuje W-02 po akceptacji. N-SA 25 i W-SA 30 m³/h, łazienka 75 m³/h. W-SA X 9550, Y −8145, H315. TP06 na X 10480, Y −6660. Bez .06 na ścianie w obliczeniu. W14 wymagany do bilansu.
+Moc całej posadzki z dojściami 784 W, straty pokoju 616 W.
 
-### Dane odniesienia PD10 i PW IS sprzed korekty
+## Woda, kanalizacja i wentylacja PD11
+
+[Arkusze](../../Instalacje_PD11.pdf) · [Osie i podejścia](../../Obliczenia_PD11.xlsx). Warianty urządzeń wymagają uzgodnienia.
+
+Wariant do akceptacji: N-SA 25 i W-SA 30 m³/h, łazienka 75 m³/h. W-SA X 9550, Y −8145, H315. TP06 na X 10480, Y −6660. W14 potrzebny do bilansu ciepła.
 
 W-2.03 przy natrysku. Osobny niski wyciąg kabiny pod ławą. Dopływ nad piecem do projektu dostawcy. Nie chłodzić posadzki. TP06 w wymiennej rurce. ZA07 do SATEL, odcięcie wody niezależne od sieci.
 
@@ -74,13 +78,5 @@ W-2.03 przy natrysku. Osobny niski wyciąg kabiny pod ławą. Dopływ nad piecem
 | --- | --- | --- | --- | --- |
 | W-2.03 | [10300.0, -6400.0] | [11050, -7410] | 50 | 2 × Ø90 okrągła w poddaszu |
 | W-2.03S | [8700.0, -7300.0] | [8700, -8145] | 30 | 1 × Ø90 okrągła w poddaszu |
-
-Parametry odniesienia CO-02. Po zmianie geometrii pól wymagane obliczenia cieplne i hydrauliczne.
-
-| Pętla | Strefa PW | Rodzaj | Rozstaw mm | PW m | PW W | PW l/h | Chłodzenie |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| CO03.04 | TS13 | podłoga | 100 | 62.8 | 258 | 47.8 | nie |
-| CO03.05 | TS13 | podłoga | 100 | 62.7 | 258 | 47.8 | nie |
-| CO03.06 | TS13 | ściana | 100 | 29.4 | 101 | 17.4 | nie |
 
 Wanna W1, WC3, U3 i N2 do KS1. Zsyp WK-01 Ø300 w osi 11920 / −6760 zgodnej z 1.03. Rozdzielić od rur i przepustów. Nie uruchamiać sauny z HA.

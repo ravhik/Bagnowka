@@ -48,26 +48,23 @@ KL22 i KL21 • szyna. PNO05 do LN05, P6 lokalnie z drzwi szafy. Gniazda z przes
 | P5e | 620 | 7.0 | 3000 K | ≥ 90 | IP20 |
 | P5f | 620 | 7.0 | 3000 K | ≥ 90 | IP20 |
 
-## Sanitarne PD11
+## Ogrzewanie podłogowe
 
-[Arkusze PD11](../../Instalacje_PD11.pdf) · [Bilans i osie](../../Obliczenia_PD11.xlsx). W obszarze instalacji sanitarnych PD11 zastępuje PD10. Warianty urządzeń wymagają uzgodnienia.
+Obowiązuje arkusz CO-2.05. Wartości z tego samego modelu.
 
-| CO03 | T mm | Długość m | Przepływ l/min | ΔT K | Δp kPa | Moc otwarta W |
+| Pętla | T mm | Długość m | Przepływ l/min | ΔT K | Δp kPa | Moc pola W |
 | --- | --- | --- | --- | --- | --- | --- |
-| 09 | 140 | 60.1 | 0.562 | 7 | 1.06 | 254.2 |
-| 10 | 155 | 42.66 | 0.525 | 5 | 0.7 | 169.5 |
+| CO03.09 | 150 | 66.5 | 0.6 | 8 | 1.2 | 305 |
+| CO03.10 | 150 | 60.6 | 0.6 | 8 | 1.1 | 266 |
 
-### Dane odniesienia PD10 i PW IS sprzed korekty
+Moc całej posadzki z dojściami 574 W, straty pokoju 410 W.
+
+## Woda, kanalizacja i wentylacja PD11
+
+[Arkusze](../../Instalacje_PD11.pdf) · [Osie i podejścia](../../Obliczenia_PD11.xlsx). Warianty urządzeń wymagają uzgodnienia.
 
 Nawiew obok M02, na poziomym pasie po stronie O8. Kierunek do otwartej strefy, nie w stronę poduszki. Czujnik TS15 oddzielony wysokością od przycisku. SP06 jest nośna, bez bruzd pod zestawy.
 
 | Terminal | PW XY | PD10 XY | m³/h | Przewody |
 | --- | --- | --- | --- | --- |
 | N-2.05 | [15800.0, -10400.0] | [15100, -9140] | 40 | 2 × Ø90 okrągła w poddaszu |
-
-Parametry odniesienia CO-02. Po zmianie geometrii pól wymagane obliczenia cieplne i hydrauliczne.
-
-| Pętla | Strefa PW | Rodzaj | Rozstaw mm | PW m | PW W | PW l/h | Chłodzenie |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| CO03.09 | TS15 | podłoga | 150 | 63.2 | 205 | 23.8 | tak |
-| CO03.10 | TS15 | podłoga | 150 | 59.9 | 205 | 23.8 | tak |

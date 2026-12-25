@@ -14,6 +14,7 @@ def scal(y):
     assert set(pokoje)==set(range(1,8))
     y.update(rewizja='PD10', data='2026-12-19', meble={}, wentylacja={}, osie={})
     baza = yaml.safe_load((ROOT/'01_Baza_Domu/budynek.yaml').read_text('utf8'))
+    y['technika']['RP1'] = baza['instalacje']['urzadzenia']['RP1']['box']
     y['slup'] = baza['dach']['slupki']['Sd-2'][2]
     for i, p in pokoje.items():
         assert p['pomieszczenie']==f'2.0{i}' and p['rewizja']=='PD10'

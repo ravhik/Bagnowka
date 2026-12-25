@@ -1,6 +1,6 @@
 # Audyt przed scaleniem projektu domu
 
-25.12.2026. Audyt tylko do odczytu: żaden projekt nie został zmieniony, scalenia nie wykonano.
+25.12.2026. Scalenia nie wykonano. Odpowiedzi inwestora na pytania 1–5 i 23 są już w projektach (rozdział 4).
 
 **Wynik.** Każde z 22 pomieszczeń ma rysunek funkcji, elektryki ze Smart Home, wody z rekuperacją i ogrzewania. Komplet rysunków nie oznacza jednak gotowości. Inwestor zaakceptował funkcję i wnętrze 8 pomieszczeń. 14 pozostałych czeka na decyzję. Żadna instalacja w pokojach nie przeszła uzgodnień branżowych. Do scalenia całego domu brakuje decyzji z rozdziału 4 i poprawek z rozdziału 3.
 
@@ -13,25 +13,25 @@ Oznaczenia: **TAK** zaakceptowane przez inwestora, **CZĘŚĆ** zaakceptowane ty
 | 1.01 Wiatrołap | TAK, 18.12 | wystarczą | przegląd inwestora |
 | 1.02 Komunikacja | NIE | po decyzji o drzwiach WC | brak wizualizacji, sprzeczne drzwi WC |
 | 1.03 Pralnia | TAK, 21.12 | wystarczą | zgoda Bosch na ramę RS-1 albo wariant bez ramy, adresy RPral |
-| 1.04 Gabinet | TAK, 20.12 | po decyzji D16 | rezerwa klimatyzacji (D16), gniazda na blacie (D15) |
+| 1.04 Gabinet | TAK, 20.12 | wystarczą | gniazda na blacie (D15) |
 | 1.05 Łazienka rodziców | TAK, 19.12 | wystarczą | konflikty adresów RPral |
 | 1.06 Garderoba rodziców | CZĘŚĆ (D1) | punkty z gwiazdką nie są w bazie | akceptacja razem z 1.07, jedna wizualizacja |
 | 1.07 Sypialnia | CZĘŚĆ (D1, D2) | punkty z gwiazdką nie są w bazie | D3–D5, ściana TV, wymiary łóżka Tapirobek |
 | 1.08 WC gościnne | NIE | po decyzji o drzwiach | drzwi, mata lustra, wysokość szafki |
-| 1.09 Salon | TAK, 22.12 | po uzgodnieniach | wkład kominkowy, zawias O5, trasy klimatyzacji |
-| 1.10 Jadalnia i schody | TAK, 18.12 | po decyzjach | woda dla robota, klimatyzator W3, granica posadzek |
+| 1.09 Salon | TAK, 22.12 | po uzgodnieniach | model wkładu kominkowego, zawias O5, trasy klimatyzacji |
+| 1.10 Jadalnia i schody | TAK, 18.12 | po decyzjach | woda dla robota, granica posadzek |
 | 1.11 Kuchnia | TAK, 18.12 | po decyzjach | okap Z-7, filtr i bateria, model lodówki |
 | 1.12 Garderoba wejściowa | TAK, 18.12 | wystarczą | przegląd inwestora |
 | 1.13 Spiżarnia | NIE (układ v4) | po zgodach | szerokość drzwi Z-1, wywiew Z-6, okno O11 |
 | 1.14 Pomieszczenie techniczne | NIE (T1) | wstępne | zgoda na wspólną rozdzielnicę, pompa P1 do przeliczenia |
 | 1.15 Garaż | NIE (G3) | wstępne | rzut F nie pokazuje rozdzielacza CO01, czujki przy magazynie energii |
-| 2.01 Hol | NIE | po decyzji o oknach | okno O8 nad siedziskiem, balustrada |
-| 2.02 Pokój córki | NIE | po akceptacji | hobby i strona pisząca, okno O8 |
+| 2.01 Hol | NIE | po akceptacji | balustrada |
+| 2.02 Pokój córki | NIE | po akceptacji | hobby i strona pisząca |
 | 2.03 Łazienka z sauną | NIE | niewystarczające | sauna i jej wentylacja, strefy ochronne, odpływy, przepust zsypu |
-| 2.04 Pokój syna | NIE | po akceptacji | rezygnacja z okna O10c, okno O8 |
-| 2.05 Pokój syna | NIE | po akceptacji | obudowa słupa, okno O8 |
-| 2.06 Siłownia | NIE | po decyzjach | wyciąg T04 i strop, odpływ skroplin W17, miejsce na RP1 |
-| 2.07 Strych techniczny | NIE | niewystarczające | RP1 stoi pod skosem, przed nią tylko 1574 mm wysokości |
+| 2.04 Pokój syna | NIE | po akceptacji | rezygnacja z okna O10c |
+| 2.05 Pokój syna | NIE | po akceptacji | obudowa słupa |
+| 2.06 Siłownia | NIE | po decyzjach | wyciąg T04 i strop, odpływ skroplin W17, ocena szafy RP1 przez elektryka |
+| 2.07 Strych techniczny | NIE | po akceptacji | transport centrali Q600, odpływ skroplin, zawory CO03 |
 | Ogród i teren (E6 rev. J) | NIE | po akceptacji | winorośl a pies, drzewo przed oknem 1.04, nawiezienie terenu |
 
 ## 2. Co powstało bez nadzoru inwestora
@@ -41,7 +41,7 @@ Oznaczenia: **TAK** zaakceptowane przez inwestora, **CZĘŚĆ** zaakceptowane ty
 3. **Pomieszczenie techniczne T1 i garaż G3.** Wspólna rozdzielnica, szafa RACK 42U i zamiana SATEL 64 Plus na 128 Plus to propozycje.
 4. **Hol 1.02 i WC 1.08.** Powstały równolegle i sobie przeczą.
 5. **Spiżarnia v4** po zatwierdzeniu kuchni: proste półki bez szuflad.
-6. **Klimatyzacja.** Ankieta mówiła tylko o strefie dziennej. Projekt elektryczny dodał jednostki w sypialni (W2) i siłowni (W17).
+6. **Klimatyzacja.** Ankieta mówiła tylko o strefie dziennej. Projekt elektryczny dodał jednostki w sypialni (W2) i siłowni (W17). Inwestor potwierdził je 25.12.2026.
 7. **Ogród rev. J**, w tym oświetlenie i nawadnianie.
 8. **Sceny świetlne.** Logika scen (P4-13, S1, PD10) nie była przechodzona scenariuszami dnia. Audyt Smart Home odłożono do końca projektu wnętrz.
 
@@ -49,13 +49,13 @@ Oznaczenia: **TAK** zaakceptowane przez inwestora, **CZĘŚĆ** zaakceptowane ty
 
 | # | Problem | Co zrobić |
 |---|---|---|
-| B1 | **Okna O8 na poddaszu (2.01, 2.02, 2.04, 2.05)** są rozwierno-uchylne, z parapetem 0,30 m nad podłogą. Warunki techniczne wymagają 0,85 m (WT 2002 § 301, WT 2026 § 329) albo balustrady lub stałego dolnego pola ze szkłem o podwyższonej wytrzymałości. WT 2026 liczy wysokość od podwyższenia pod oknem, czyli w holu od siedziska H03. | Dolne pole stałe albo balustrada. Decyduje projektant PB przed zamówieniem okien. W domu będzie małe dziecko. |
+| B1 | **Okna O8 i O9 na poddaszu**: poprawione w bazie i na arkuszach, stałe dolne pole do H 900. Zmiana wobec projektu budowlanego. | Projektant PB potwierdza przed zamówieniem okien. |
 | B2 | **Drzwi WC 1.08**: arkusz F-1.02 ma drzwi przesuwne po ścianie holu, F-1.08 rozwierne do holu. Przy otwartym skrzydle w holu zostaje 530 mm. | Wybrać jedne i poprawić oba arkusze oraz bazę. |
-| B3 | **Arkusze IS-2.01…2.07** nadal pokazują pętle PD11 (np. w 2.03 30 i 33 m), a obowiązujące CO-2.xx mają inne (90 i 86 m). Wykonawca dostałby dwa różne rysunki rur. | Przedrukować IS-2.xx bez pętli. |
+| B3 | **Arkusze IS-2.01…2.07**: poprawione, bez rur ogrzewania. | Zamknięte. |
 | B4 | **Klimatyzacja nie ma projektu.** Są punkty W2, W3, W17 i zasilanie, ale brak rysunku rur chłodniczych, odpływu skroplin i doboru mocy. | Arkusz klimatyzacji domu przed betonowaniem stropu. |
-| B5 | **Garaż**: jest tylko czujka ciepła DET01. WT 2026 § 317 wymaga przy magazynie energii do 30 kWh czujki dymu i czujki tlenku węgla, a § 305 czujki dymu przy falowniku. | Dodać czujki. Sprawdzić też, czy ocieplenie ściany przy falowniku jest niepalne. |
+| B5 | **Garaż**: jest tylko czujka ciepła DET01. Według WT 2002, które obowiązują tę budowę, czujki dymu i tlenku węgla przy magazynie energii nie są wymagane. | Zalecane mimo to: magazyn energii i auto w jednym pomieszczeniu. Sprawdzić też, czy ocieplenie ściany przy falowniku jest niepalne. |
 | B6 | **F-1.15 i elewacja pod O11** nie pokazują rozdzielacza CO01 ani listwy LS01. | Uzupełnić rysunek i dostęp serwisowy pod półką. |
-| B7 | **RP1 na strychu** nie ma wysokości do obsługi. F-2.07 ucina też widok tej tablicy na brzegu arkusza. | Przenieść RP1 (pytanie 5) i poprawić arkusz. |
+| B7 | **RP1**: przeniesiona do szafy w siłowni, arkusze poprawione. | Ocena elektryka i konstruktora (kotwy ramy). |
 | B8 | **Adresy w RPral** powtarzają się w 1.05, 1.07 i 1.08 (P-181). Ściemniacze DM1–DM3 poddasza mają 16,7 % rezerwy zamiast 30 %. | Jeden przydział dla całej szafy, czwarty ściemniacz. |
 | B9 | **Bilans rekuperacji**: 480 m³/h w projekcie, 505 po dodaniu wentylacji sauny, do tego 50 zamiast 20 m³/h w spiżarni (Z-6). | Jeden bilans i dobór centrali. |
 | B10 | **Kosztorys PT02 jest nieaktualny**: szafa 22U, SATEL 64 i stara sofa. | Nowe zestawienie po decyzjach. |
@@ -64,15 +64,21 @@ Lista kroków samego scalenia: [Komplet_instalacji](Komplet_instalacji.md).
 
 ## 4. Pytania do inwestora
 
+### Rozstrzygnięte 25.12.2026
+
+| # | Decyzja | Wpis |
+|---|---|---|
+| 1 | Wniosek o pozwolenie z 24.10.2026, obowiązują WT 2002. | P-195 |
+| 2 | Okna O8: stałe dolne pole. Tak samo okno O9 w siłowni. | P-196 |
+| 3 | Klimatyzacja w salonie (ze strefą dzienną), sypialni i siłowni. Bez rezerw w innych pokojach. | P-198 |
+| 4 | Kominek bez rozprowadzania gorącego powietrza. Zostaje wybór wkładu i komina. | P-199 |
+| 5 | Rozdzielnica RP1 w szafie w siłowni. | P-197 |
+| 23 | Budżet na razie nieistotny, standard umiarkowany. | P-200 |
+
 ### Przed fundamentem, murowaniem i betonowaniem stropu
 
 | # | Pytanie | Rekomendacja |
 |---|---|---|
-| 1 | Kiedy złożono wniosek o pozwolenie na budowę: przed 1.12.2026 czy później? Od tego zależy, które warunki techniczne obowiązują. | Podać datę. Do tego czasu projektować według ostrzejszych. |
-| 2 | Okna O8 na poddaszu: stałe pole na dole czy balustrada? | Stałe dolne pole, góra otwierana. |
-| 3 | Które pokoje mają mieć klimatyzację? Gabinet w dzień pracy przekroczy 26 °C, pokoje dzieci są pod dachem. | Zostawić W2, W3, W17 i położyć rury w rezerwie do 1.04 oraz trzech pokoi dzieci. Potrzebna większa jednostka zewnętrzna, bo obecna ma 3 porty. |
-| 4 | Kominek: jaki wkład i komin? W ankiecie zaznaczono ogrzewanie ciepłym powietrzem z kominka, w projekcie go nie ma. | Bez rozprowadzania powietrza, bo dom ma podłogówkę i rekuperację. Wkład szczelny z powietrzem z zewnątrz, wybrany przed betonowaniem. |
-| 5 | Czy przenieść rozdzielnicę RP1 ze strychu do zamykanej szafy w siłowni 2.06? To zmienia wcześniejszą decyzję P-93. | Tak, po ocenie elektryka. |
 | 6 | Czy akceptujecie pomieszczenie techniczne T1: rozdzielnica główna w 1.14, RACK 42U, SATEL 128 Plus? | Tak. Garaż zyskuje miejsce, a skrzynki są razem. |
 | 7 | Okap: wyrzut na dach z otworem w stropie czy pochłaniacz z filtrem? | Wyrzut, bo gotujecie codziennie. Bez zgody konstruktora pochłaniacz. |
 | 8 | Drzwi do spiżarni: otwór 95 zamiast 80 cm (Z-1)? | Tak. Przejście 85 cm z torbami. |
@@ -100,7 +106,6 @@ Lista kroków samego scalenia: [Komplet_instalacji](Komplet_instalacji.md).
 
 | # | Pytanie | Rekomendacja |
 |---|---|---|
-| 23 | **Budżet.** W ankiecie 400–500 tys. zł na wykończenie całego domu. Same produkty z katalogu to ok. 358 tys. zł, bez robocizny, a ten katalog zawiera też pompę ciepła, rekuperację i magazyn energii. | Rozdzielić budżet instalacji i wnętrz, zrobić wycenę przed zamówieniami i ustalić, co zostaje na później. |
 | 24 | WC 1.08: drzwi przesuwne czy rozwierne, mata lustra, szafka do sufitu? | Przesuwne, bez maty, szafka do 2400 mm. |
 | 25 | Sypialnia: ściana TV, boazeria za łóżkiem, kinkiety (D3–D5)? | Akceptacja po zmierzeniu łóżka Tapirobek. |
 | 26 | Siłownia: czy lista sprzętu (bieżnia, wyciąg, lustro, stół do tenisa, piłkarzyki) jest prawdziwa? | Potwierdzić przed oceną stropu przez konstruktora. |
@@ -113,13 +118,13 @@ Lista kroków samego scalenia: [Komplet_instalacji](Komplet_instalacji.md).
 
 - **Konstruktor:** otwór 700 × 250 pod O11, otwór 320 × 250 nad 1.14, tuleje i otwór Ø150 nad 1.04, przepust okapu, zsyp, nadproża Z-1 i Z-2, okno O1, obciążenie siłowni, grubość ściany SW09.
 - **Sanitarny:** pompa P1, straty ciepła po zmianach, bilans powietrza, odpływy łazienki 2.03 do pionu KS1, klimatyzacja, sauna.
-- **Elektryk:** RP1, strefy ochronne łazienek, schematy po przeniesieniu listew i adresów, bilans mocy przy przyłączu 22 kW, czujki.
-- **Projektant PB i rzeczoznawca ppoż.:** okna O8 i O10c, okno O11 EI 30, magazyn energii w garażu, przeciwpożarowy wyłącznik prądu.
+- **Elektryk:** szafa RP1 w 2.06, strefy ochronne łazienek, schematy po przeniesieniu listew i adresów, bilans mocy przy przyłączu 22 kW, czujki.
+- **Projektant PB i rzeczoznawca ppoż.:** okna O8, O9 i O10c, okno O11 EI 30, magazyn energii w garażu, przeciwpożarowy wyłącznik prądu.
 - **Kominiarz:** komin i powietrze do kominka.
 
 ## 6. Proponowana kolejność
 
-1. Pytania 1–10 i zapytania do konstruktora, bo blokują budowę.
+1. Pytania 6–10 i zapytania do konstruktora, bo blokują budowę.
 2. Przegląd z inwestorem: 1.02 z 1.08, potem 1.06 z 1.07, 1.13, 1.14 z 1.15.
 3. Poddasze pokój po pokoju, od łazienki 2.03 i strychu 2.07.
 4. Klimatyzacja, sauna i jeden bilans powietrza.

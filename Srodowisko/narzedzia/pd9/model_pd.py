@@ -585,10 +585,11 @@ def make(k):
  elif t=='odkurzacz':p(0,w,0,d,0,80,'grafit');pipe([(130,100,68),(130,230,1100)],24);cyl(130,170,910,1210,82)
  return [a.T(rotm('z',rot),[x+M[k][4]/2,y+M[k][5]/2,0]) for a in przesun(o,(-w/2,-d/2,0))]
 for k,bb in Y['technika'].items():
- eq[k]['box']=bb;eq[k]['opis']={'AHU':'Q600 • rezerwa 725 × 570 × 850','RP1':'RP1 • wyłącznie od 2.07 przy pełnej SP08'}.get(k,eq[k]['opis'])+' • PD09 do uzgodnienia'
+ eq[k]['box']=bb;eq[k]['opis']={'AHU':'Q600 • rezerwa 725 × 570 × 850','RP1':'RP1 • szafa przy wejściu do 2.06, obsługa od wschodu' if pd10 else 'RP1 • wyłącznie od 2.07 przy pełnej SP08'}.get(k,eq[k]['opis'])+' • PD09 do uzgodnienia'
 for k,pts_ in Y['kanaly'].items():
  B.d['instalacje']['kanaly'][k].update(pkt=pts_,opis=k+' • korekta PD09 warunkowa')
 for k,t_ in [(3,'P5'),(7,'P4')]: B.d['pomieszczenia'][room(k)]['posadzka']=t_
+for t_ in sorted({str(p_['posadzka']) for p_ in B.d['pomieszczenia'].values()}):m.mat.setdefault(t_,{**m.mat['P1'],'nazwa':'Posadzka '+t_+' wg budynek.yaml'})
 parts={k:make(k) for k in M}
 
 for code,col in Y['paleta'].items():m.mat[code]=dict(rgb=list(bytes.fromhex(str(col))),nazwa=code,szklo=code in ('szklo','szyba'))
@@ -598,3 +599,12 @@ for j in range(2):
  l=7350+550*j
  rp.extend([pudlo(l,l+548,-11216,-11197,3480,4780,'len',r=3),pudlo(l+480-430*j,l+501-430*j,-11228,-11216,4050,4170,'metal')])
  for z in [3570,3590,4680,4700]:rp.append(pudlo(l+114,l+424,-11218,-11216,z,z+6,'grafit'))
+if pd10:
+ # P-197: front na wschód, rama na dwóch parach stóp między rurami CO-2.06
+ x_,y_,z_,u_,v_,w_=Y['technika']['RP1'];rp=[]
+ for j in range(2):
+  l=y_+550*j
+  rp.extend([pudlo(u_,u_+19,l+1,l+549,z_,w_,'len',r=3),pudlo(u_+19,u_+31,l+480-430*j,l+501-430*j,z_+570,z_+690,'metal')])
+  for z in [z_+90,z_+110,w_-100,w_-80]:rp.append(pudlo(u_+19,u_+21,l+114,l+424,z,z+6,'grafit'))
+ for sy in (-11790,-12710):
+  for sx in (11490,11660):rp.extend([pudlo(sx-20,sx+20,sy-20,sy+20,3230,z_,'grafit'),pudlo(sx-40,sx+40,sy-40,sy+40,3230,3236,'grafit')])

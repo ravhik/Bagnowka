@@ -10,13 +10,13 @@
 
 ## Przed akceptacją
 
-Uzgodnić otwieranie O8 nad H03 i detal balustrady. Wykonać pomiar Wi-Fi po zamontowaniu drzwi.
+Uzgodnić detal balustrady i podział O8 z projektantem PB. Wykonać pomiar Wi-Fi po zamontowaniu drzwi.
 
 ## Ustalenia
 
-Siedzisko przy O8, wolna droga nocna. AP03 dostępny z pełnej posadzki. Sprawdzić pokrycie przy biurkach i TV przy zamkniętych drzwiach. Bez drugiego AP przed pomiarem. Transfer do 2.03 i 2.07, bez nawiewnika w holu.
+O8 ma stałe dolne pole do H 900. Nad siedziskiem H03 skrzydło tylko uchylne, pełne otwarcie kluczem do mycia (P-196). Siedzisko przy O8, wolna droga nocna. AP03 dostępny z pełnej posadzki. Sprawdzić pokrycie przy biurkach i TV przy zamkniętych drzwiach. Bez drugiego AP przed pomiarem. Transfer do 2.03 i 2.07, bez nawiewnika w holu.
 
-Instalacje sanitarne: CO03.01 · Dwa pola połączone szeregowo. Przed wylewką ustalić podział jastrychu w X 8160 i osłony w progach.
+Instalacje sanitarne: Woda z pionu S1 idzie pod podłogą do łazienki 2.03. Hol bez nawiewnika. Dylatację i osłony rur w progach ustalić przed wylewką.
 
 [Uzgodnienia sanitarne](../Uzgodnienia_PD11.md) · [Koordynacja wnętrz i elektryki](../Koordynacja_PD10.md) · [Punkty i kontrole](../Zestawienia_PD10.xlsx) · [Obliczenia](../Obliczenia_PD11.xlsx)
 
@@ -24,5 +24,5 @@ Instalacje sanitarne: CO03.01 · Dwa pola połączone szeregowo. Przed wylewką 
 
 - Podłogówka: [CO-2.01](03_instalacje/CO-2.01_Podlogowka.pdf), pętle CO03.01, rewizja 2. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
 - Pion S1 wchodzi do wnęki SP12a z kotłowni 1.14 (P-192): [IS-S1](03_instalacje/IS-S1_Pion_S1.pdf).
-- Pola i dojścia CO03 z PD11 zastępuje arkusz CO. Woda, kanalizacja i wentylacja według arkusza IS.
-- Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).
+- Woda, kanalizacja i wentylacja: [IS-2.01](03_instalacje/IS-2.01.pdf), rewizja 2, bez rur ogrzewania.
+- Zestawienie pokoi: [Komplet_instalacji](../../Komplet_instalacji.md).

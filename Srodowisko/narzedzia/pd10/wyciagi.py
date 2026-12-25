@@ -7,11 +7,13 @@ def tabela(kol,wiersze):
                       for r in [kol,['---']*len(kol),*wiersze]])+'\n'
 
 def odswiez():
-    import obieg as pd11
-    r=pd11.hydraulika(pd11.zbuduj())
+    import sys
+    sys.path.insert(0,str(ROOT/'Srodowisko/narzedzia/pt2'))
+    import podlogowka_dom
+    PO=podlogowka_dom.model(1)
+    r,gdzie,moc=PO.obliczenia(),PO.petle(),PO.moc_skuteczna()
     y,pokoje=scal(yaml.safe_load((ROOT/'Srodowisko/dane/poddasze_PD09.yaml').read_text('utf8')))
     inst=json.loads((IS/'inst.json').read_text('utf8'))
-    co=json.loads((IS/'podlogowka.json').read_text('utf8'))
     OUT.mkdir(exist_ok=True,parents=True)
     (OUT/'Pokoje_PD10.json').write_text(json.dumps(pokoje,indent=2,ensure_ascii=False),'utf8')
     for i,p in pokoje.items():
@@ -25,16 +27,17 @@ def odswiez():
         s+=tabela(['ID','PD09 XYZ','PD10 XYZ','Powód'],[[k,a['bylo_PD09'],a['xyz'],a['cel']] for k,a in p['punkty'].items() if 'cel' in a])
         s+='\n## Oświetlenie podstawowe i lustro\n\n'
         s+=tabela(['ID','lm','W','Barwa','Ra','IP'],[[k,*a['oprawa']] for k,a in p['punkty'].items() if 'oprawa' in a])
-        s+='\n## Sanitarne PD11\n\n[Arkusze PD11](../../Instalacje_PD11.pdf) · [Bilans i osie](../../Obliczenia_PD11.xlsx). W obszarze instalacji sanitarnych PD11 zastępuje PD10. Warianty urządzeń wymagają uzgodnienia.\n\n'
-        s+=tabela(['CO03','T mm','Długość m','Przepływ l/min','ΔT K','Δp kPa','Moc otwarta W'],[[n,a['T'],round(a['L'],2),round(a['lpm'],3),a['dt'],round(a['op'],2),round(a['cap'],1)] for n,a in r.items() if a['i']==i])
-        if i==3:s+='\nWariant PD11 zastępuje W-02 po akceptacji. N-SA 25 i W-SA 30 m³/h, łazienka 75 m³/h. W-SA X 9550, Y −8145, H315. TP06 na X 10480, Y −6660. Bez .06 na ścianie w obliczeniu. W14 wymagany do bilansu.\n'
-        if i in (6,7):s+='\nIS-08 obejmuje wariant przeniesienia RP1 do sali i T04 o 120 na wschód. Poz-0.1 bez rur. CO03 obsługiwany z 2.07. Stare położenie RP1 w IE wymaga zmiany po zatwierdzeniu.\n'
-        s+='\n### Dane odniesienia PD10 i PW IS sprzed korekty\n\n'+p['projekt']['koordynacja']+'\n\n'
+        s+='\n## Ogrzewanie podłogowe\n\nObowiązuje arkusz CO-'+kod+'. Wartości z tego samego modelu.\n\n'
+        s+=tabela(['Pętla','T mm','Długość m','Przepływ l/min','ΔT K','Δp kPa','Moc pola W'],[[n,a['T'],round(a['L'],1),round(a['lpm'],2),a['sig'],round(a['dp'],1),round(a['moc'])] for n,a in r.items() if kod in gdzie[n]['pom']])
+        s+=f'\nMoc całej posadzki z dojściami {moc[kod][1]:.0f} W, straty pokoju {moc[kod][0]:.0f} W.\n'
+        s+='\n## Woda, kanalizacja i wentylacja PD11\n\n[Arkusze](../../Instalacje_PD11.pdf) · [Osie i podejścia](../../Obliczenia_PD11.xlsx). Warianty urządzeń wymagają uzgodnienia.\n'
+        if i==3:s+='\nWariant do akceptacji: N-SA 25 i W-SA 30 m³/h, łazienka 75 m³/h. W-SA X 9550, Y −8145, H315. TP06 na X 10480, Y −6660. W14 potrzebny do bilansu ciepła.\n'
+        if i==6:s+='\nSzafa RP1 przy wejściu (P-197), rama i strefa obsługi na IS-08. Bez rur, kotew i zwykłej wylewki nad Poz-0.1.\n'
+        if i==7:s+='\nRP1 jest w 2.06. CO03 obsługiwany od strony strychu, IS-08.\n'
+        s+='\n'+p['projekt']['koordynacja']+'\n\n'
         if p['wentylacja']:
             s+=tabela(['Terminal','PW XY','PD10 XY','m³/h','Przewody'],[[k,a['xy'],v,a['q'],str(a['rury'])+' × '+a['typ']] for k,v in p['wentylacja'].items() for a in inst['vent'] if a['pom']==k[2:]])
-        s+='\nParametry odniesienia CO-02. Po zmianie geometrii pól wymagane obliczenia cieplne i hydrauliczne.\n\n'
-        s+=tabela(['Pętla','Strefa PW','Rodzaj','Rozstaw mm','PW m','PW W','PW l/h','Chłodzenie'],[[a['id'],a['zone'],a['kind'],round(a['T']*1000),a['L'],a['Q'],a['flow'],'tak' if a['cool'] else 'nie'] for a in co['loops'] if a['room']==kod])
-        if i in (1,7):s+='\nTS11 w rev2 jest pomiarowy. Podział CO03.01 i .14 oraz sterowanie LS03 wymagają uzgodnienia, szczególnie wykluczenie .14 z chłodzenia.\n'
+        if i in (1,7):s+='\nTS11 w rev2 jest pomiarowy. Podział CO03.01 i CO03.14 oraz sterowanie LS03 wymagają uzgodnienia, szczególnie wykluczenie strychu z chłodzenia.\n'
         if i==3:s+='\nWanna W1, WC3, U3 i N2 do KS1. Zsyp WK-01 Ø300 w osi 11920 / −6760 zgodnej z 1.03. Rozdzielić od rur i przepustów. Nie uruchamiać sauny z HA.\n'
         (DIR[i]/'03_instalacje/wyciag_instalacji.md').write_text(s,'utf8')
     print(f"PD10 • {len(pokoje)} pokoi i {len(y['osie'])} punktów")

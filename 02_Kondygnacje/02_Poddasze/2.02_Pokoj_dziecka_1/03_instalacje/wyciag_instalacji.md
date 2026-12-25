@@ -49,26 +49,23 @@ KL17 i KL16 • pierwszy szyna, drugi cokół D04. PNO03 do LN03, bez załączan
 | P02.1e | 620 | 7.0 | 3000 K | ≥ 90 | IP20 |
 | P02.1f | 620 | 7.0 | 3000 K | ≥ 90 | IP20 |
 
-## Sanitarne PD11
+## Ogrzewanie podłogowe
 
-[Arkusze PD11](../../Instalacje_PD11.pdf) · [Bilans i osie](../../Obliczenia_PD11.xlsx). W obszarze instalacji sanitarnych PD11 zastępuje PD10. Warianty urządzeń wymagają uzgodnienia.
+Obowiązuje arkusz CO-2.02. Wartości z tego samego modelu.
 
-| CO03 | T mm | Długość m | Przepływ l/min | ΔT K | Δp kPa | Moc otwarta W |
+| Pętla | T mm | Długość m | Przepływ l/min | ΔT K | Δp kPa | Moc pola W |
 | --- | --- | --- | --- | --- | --- | --- |
-| 02 | 130 | 66.08 | 0.588 | 7 | 1.22 | 265.9 |
-| 03 | 145 | 66.18 | 0.62 | 7 | 1.28 | 280.3 |
+| CO03.02 | 150 | 74.6 | 0.6 | 8 | 1.4 | 334 |
+| CO03.03 | 150 | 75.3 | 0.6 | 8 | 1.4 | 338 |
 
-### Dane odniesienia PD10 i PW IS sprzed korekty
+Moc całej posadzki z dojściami 673 W, straty pokoju 526 W.
+
+## Woda, kanalizacja i wentylacja PD11
+
+[Arkusze](../../Instalacje_PD11.pdf) · [Osie i podejścia](../../Obliczenia_PD11.xlsx). Warianty urządzeń wymagają uzgodnienia.
 
 Nawiew obok wejścia odsunięty od szafy. Rozdzielić strugę ku O8 i w środek pokoju, poza poduszką i fotelem. GN36 oraz dwa porty LAN04 na dostępnym pasie nad blatem. Zasilacz szafy za rewizją górnego pola.
 
 | Terminal | PW XY | PD10 XY | m³/h | Przewody |
 | --- | --- | --- | --- | --- |
 | N-2.02 | [5000.0, -6200.0] | [4900, -7590] | 40 | 2 × Ø90 okrągła w poddaszu |
-
-Parametry odniesienia CO-02. Po zmianie geometrii pól wymagane obliczenia cieplne i hydrauliczne.
-
-| Pętla | Strefa PW | Rodzaj | Rozstaw mm | PW m | PW W | PW l/h | Chłodzenie |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| CO03.02 | TS12 | podłoga | 150 | 74.3 | 263 | 30.5 | tak |
-| CO03.03 | TS12 | podłoga | 150 | 69.1 | 263 | 30.5 | tak |

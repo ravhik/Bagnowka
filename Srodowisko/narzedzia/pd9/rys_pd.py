@@ -52,10 +52,10 @@ def structure(r,sc,i=0):
   r.wielokat(hole,'A-SCHODY')
   for j in range(16):r.linia((5722+260*j,-9578),(5722+260*j,-8578),'A-SCHODY')
   r.lam([(9550,-9100),(6010,-9100),(6220,-9000)],'A-SCHODY')
- if i in (0,7):
+ if i in (0,6,7):
   for k,o in eq.items():
-   if o['pom']=='2.07':
-    x,y,z,u,v,h=o['box'];p=box(x,y,u,v);r.wielokat(p,Z);r.tekst(k,p.centroid.coords[0],1.9,sc,gr=True,tlo=True)
+   if o['pom'] in (('2.06','2.07') if i==0 else (room(i),)):
+    x,y,z,u,v,h=o['box'];p=box(x,y,u,v);r.wielokat(p,Z);r.tekst(k,((x+u)/2,v-130) if k=='RP1' else p.centroid.coords[0],1.9,sc,gr=True,tlo=True)
 def furnish(r,sc,i,style):
  for k,a in sorted(M.items(),key=lambda z:z[1][1] not in ('mata','dywan')):
   if i and i!=a[0]:continue

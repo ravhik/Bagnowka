@@ -464,7 +464,7 @@ def arkusz_detale():
     cr = [[q[0], f'{q[1]} W', q[2]] for q in Z] + [
         ['Razem zyski', f'{sz} W', 'szacunek — dzień pracy w upale'],
         ['Chłodzenie pasywne podłogą (18 / 21 °C, 26 °C w pokoju)', f"{L2(M_['Qc'], 0)} W", f"{L2(M_['qc'])} W/m², szacunek; zasilanie ≥ punkt rosy + 2 K (TH08)"],
-        ['Niedobór', f"{sz - M_['Qc']:.0f} W", 'pokój przekroczy 26 °C — decyzja D16: rezerwa pod jednostkę klimatyzacji']]
+        ['Niedobór', f"{sz - M_['Qc']:.0f} W", 'pokój przekroczy 26 °C; bez klimatyzacji, decyzja inwestora 25.12.2026 (P-198)']]
     y = r.tabela(xt, 372, [('Chłodzenie', 98), ('Wartość', 28), ('Podstawa', 151)], cr, h=2.0, pad=.6, tytul='BILANS CHŁODU')
     w = I.wentylacja()
     wt = [
@@ -481,7 +481,7 @@ def arkusz_detale():
         '3. Siłowniki pętli CO02.03 i CO02.04 na LS02.Z1 (czujnik TS04). Nastawa z HA, działanie strefy bez HA.',
         '4. Otwór Ø150 pod nawiewnik w płycie stropu — przed betonowaniem, zbrojenie wymianowe wg konstruktora (PW K). Zawór ≥ 0,5 m od ścian, 0,99 m od oprawy G1, 1,49 m od czujki DET09.',
         '5. Brak przyborów i rur wody w 1.04. Po drugiej stronie SW12 są umywalki 1.05 — zdjęcia nad kanapą wieszać na kołkach do 40 mm.',
-        '6. D16 (do decyzji): rezerwa pod klimatyzację — 2 peszle Ø40, przewód 4G1,5 i odpływ skroplin Ø32 w ociepleniu elewacji wsch., od jednostki AC-Z (18,30 / −10,40), ok. 4 m. Jednostka referencyjna MXZ-3F68 ma 3 porty, zajęte przez W2, W3 i W17 — wybrać 4-portową przed zakupem.',
+        '6. Bez klimatyzacji i bez rezerwy pod nią (P-198). W upały zamykać żaluzje O3 i O4, wietrzyć nocą.',
     ):
         y = r.pakapit(t, xt, y, 277, 2.0) - 1.6
     return r, y

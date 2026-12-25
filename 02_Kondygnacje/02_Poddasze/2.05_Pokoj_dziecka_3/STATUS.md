@@ -14,14 +14,14 @@ Pomierzyć Sd-2 z okładziną przed produkcją M06 i M04. Sprawdzić dostęp do 
 
 ## Ustalenia
 
-Zabawa w środku, biurko przy O8. Nawiew obok M02, na poziomym pasie po stronie O8. Kierunek do otwartej strefy, nie w stronę poduszki. Czujnik TS15 oddzielony wysokością od przycisku. SP06 jest nośna, bez bruzd pod zestawy.
+O8 ma stałe dolne pole do H 900 i skrzydło nad nim (P-196). Zabawa w środku, biurko przy O8. Nawiew obok M02, na poziomym pasie po stronie O8. Kierunek do otwartej strefy, nie w stronę poduszki. Czujnik TS15 oddzielony wysokością od przycisku. SP06 jest nośna, bez bruzd pod zestawy.
 
-Instalacje sanitarne: CO03.09 i .10 · Przy obciążeniu 410 W obliczono 424 W. Zweryfikować opór wykończenia oraz dodatkowe dywany przed zamrożeniem układu.
+Instalacje sanitarne: Nawiew 40 m³/h. Zweryfikować opór wykończenia i dodatkowe dywany przed zamrożeniem układu.
 
 [Uzgodnienia sanitarne](../Uzgodnienia_PD11.md) · [Koordynacja wnętrz i elektryki](../Koordynacja_PD10.md) · [Punkty i kontrole](../Zestawienia_PD10.xlsx) · [Obliczenia](../Obliczenia_PD11.xlsx)
 
 ## Komplet instalacji · 25.12.2026
 
 - Podłogówka: [CO-2.05](03_instalacje/CO-2.05_Podlogowka.pdf), pętle CO03.09, CO03.10, rewizja 2. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
-- Pola i dojścia CO03 z PD11 zastępuje arkusz CO. Woda, kanalizacja i wentylacja według arkusza IS.
-- Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).
+- Woda, kanalizacja i wentylacja: [IS-2.05](03_instalacje/IS-2.05.pdf), rewizja 2, bez rur ogrzewania.
+- Zestawienie pokoi: [Komplet_instalacji](../../Komplet_instalacji.md).

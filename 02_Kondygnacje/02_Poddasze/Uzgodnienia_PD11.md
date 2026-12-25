@@ -1,23 +1,22 @@
 # Bagnówka · Sanitarne poddasza PD11
 
-19.12.2026 · Wydanie koordynacyjne do decyzji inwestora i sprawdzenia branżowego. **Wstrzymać montaż do zamknięcia warunków z rozdziału 6.** Rewizja zastępuje sanitarną część PD10. Pozostałe rysunki wnętrz, elektryka i modele 3D nadal dokumentują wariant PD10. Nowe położenia RP1, T04, TP06, rozwiązanie kabiny i zmiana W-02 są propozycjami. Prace dotyczą siedmiu pomieszczeń poddasza. Audyt Smart Home odłożony do zakończenia projektu wnętrz.
+25.12.2026 · Wydanie koordynacyjne do sprawdzenia branżowego. **Wstrzymać montaż do zamknięcia warunków z rozdziału 6.** Obejmuje wodę, kanalizację, wentylację i saunę. Podłogówkę pokazują arkusze `CO-2.xx`. Szafa RP1 jest przyjęta (P-197). Położenia T04 i TP06, rozwiązanie kabiny i zmiana W-02 są propozycjami. Prace dotyczą siedmiu pomieszczeń poddasza. Audyt Smart Home odłożony do zakończenia projektu wnętrz.
 
-[12 arkuszy A1](Instalacje_PD11.pdf) · [11 tabel i rejestr kontroli](Obliczenia_PD11.xlsx) · [Arkusze wspólne PDF i DWG](Detale_PD11/) · [Dane PD11](../../01_Baza_Domu/instalacje/poddasze_co_PD11.yaml)
+[11 arkuszy A1](Instalacje_PD11.pdf) · [Tabele](Obliczenia_PD11.xlsx) · [Arkusze wspólne PDF i DWG](Detale_PD11/) · [Dane PD11](../../01_Baza_Domu/instalacje/poddasze_co_PD11.yaml)
 
-## 1. RP1 i CO03 · rekomendacja do akceptacji
+## 1. RP1 i CO03 · rozwiązanie przyjęte 25.12.2026
 
-**Zachować SP10, pozostawić CO03 od strony strychu i wydzielić zamykaną szafę elektryczną wewnątrz siłowni, z dostępem od wschodu.** Wariant na [IS-08](Detale_PD11/IS-08.pdf) rozdziela obsługę wody i elektryki. Pozwala stanąć przy aparatach pod wyższą częścią połaci, bez otwierania przejścia od strony holu. Kosztem jest zajęcie ok. 0,28 m² na samą obudowę i konieczność pozostawienia wolnego przejścia po stronie drzwi.
+**RP1 stoi w zamykanej szafie wewnątrz siłowni 2.06, z dostępem od wschodu. CO03 zostaje na SP10 od strony strychu.** Zmienia to decyzję P-93. Szczegóły na [IS-08](Detale_PD11/IS-08.pdf).
 
-| Wariant | Wysokość z modelu dachu | Ocena |
+| Miejsce | Wysokość w miejscu obsługi | Ocena |
 |---|---:|---|
-| Obecna RP1 w 2.07 | 1574 mm na osi obsługi | Nie rekomenduję prefabrykacji. |
-| Zamiana RP1 i CO03 na SP10 | 1476 mm w połowie długości obecnego CO03, 1158 mm przy końcu południowym | Dostęp do elektryki pozostałby pod skosem. CO od strony siłowni kolidowałby z ustawieniem T06 i T07. |
-| SP10 o 1000 mm na zachód | Bez zysku wysokości przy tym samym Y | Zysk powierzchni ok. 2,1 m², głównie niski klin. Kolizja z G03 i potrzeba przebudowy połączenia działówek. Zostawić jako możliwość, gdyby brakowało miejsca na sprzęt. |
-| Szafa w 2.06, front skierowany na wschód | 2120 mm przy froncie, od 2235 mm w polu próby | Najkorzystniejszy dostęp stojący. Zamykana obudowa, panele zdejmowane, osłona od uderzeń i doprowadzenie kabli górą. |
+| Strych 2.07 | 1574 mm | Brak możliwości pracy na stojąco. Odrzucone. |
+| Lico obudowy komina T17 w 2.06 | 2640 mm | Za obudową są przewód dymowy i odpływ skroplin W17. Odrzucone. |
+| Szafa przy wejściu do 2.06 | 2235 mm od X 11900 | **Przyjęte.** Zajmuje ok. 0,28 m². |
 
-K-3/K-4 i [model dachu](../../01_Baza_Domu/budynek.yaml) dają pod główną połacią H = 3430 − 0,57735 × |Y + 8485|. W skrzydle stosuje się też wysokość H = 3130 − 0,57735 × |X − 13450|, z uwzględnieniem zasięgu połaci. Na zachód od kalenicy przesunięcie SP10 nie poprawia wysokości. Obliczenie obejmuje przyjętą grubość warstw dachu. Zweryfikować gotowe lico po montażu więźby.
+K-3/K-4 i [model dachu](../../01_Baza_Domu/budynek.yaml) dają pod główną połacią H = 3430 − 0,57735 × |Y + 8485|, a w skrzydle H = 3130 − 0,57735 × |X − 13450|. Gotowe lico skosu zmierzyć po montażu więźby.
 
-Obrys RP1* X 11450–11700, Y −12850…−11750. Pole próby 700 × 1100 od X 11900, poza łukiem drzwi, z niewielką rezerwą wzdłużną. **To obrys sprawdzony geometrycznie.** WE ma jeszcze ocenić dostęp przy zdjętych panelach, warunki wyjścia, obudowę, ochronę przed uszkodzeniem, wentylację oraz podparcie bez kotwienia w pętlach. W razie niespełnienia tych warunków rozważyć większą szafę techniczną w innym miejscu o pełnej wysokości. Poprzednia decyzja P-93 pozostaje w mocy do akceptacji zmiany. Nie przewiduję kucia SP08 ani wnęki w ścianie nośnej.
+Obrys szafy X 11450–11700, Y −12850…−11750, H 300–1600. Przed nią 1320 mm do obudowy T17. Rama stoi na czterech stopach 80 × 80 kotwionych do stropu przed ułożeniem rur i wylewki. Od krawędzi stopy do osi rury zostaje 45 i 62 mm. WE ocenia dostęp przy otwartych drzwiach szafy, drogę wyjścia, obudowę odporną na uderzenia, chłodzenie i trasy kabli. WK ocenia kotwy. Bez kucia SP08.
 
 CO03 pozostaje na SP10 z dostępem od 2.07. Kontrola przepływomierzy i odpowietrzanie wymagają tu schylenia. Przy południowym końcu szafki od góry obudowy do skosu zostaje ok. 108 mm. Przed zamówieniem sprawdzić dostęp do zaworów i nastaw z położenia klęczącego, rzeczywiste wymiary grupy przyłączeniowej, kierunek wyjścia oraz możliwość demontażu belek. W razie niedostatecznego dostępu preferować korektę szafki ku północy i ponownie rozprowadzić podejścia. Nie zakładać, że dowolny zestaw 14-obwodowy mieści się w 1100 × 700 × 110.
 
@@ -25,37 +24,31 @@ CO03 pozostaje na SP10 z dostępem od 2.07. Kontrola przepływomierzy i odpowiet
 
 T04 to [Gorilla Sports 2974, wyciąg górny i dolny z siedziskiem](https://www.gorillasports.pl/wyciag-atlas-treningowy-do-sciany%2C3%2C4590%2C2974), mechaniczny przyrząd na obciążenia według P-144. Wymiary z karty 1200 × 560 × 1950. Wcześniejsze 52 mm to zapas **nad uproszczonym modelem górnej rolki**. Na całym prostopadłościanie o wysokości 1950 ten zapas nie występuje. Przesunięcie o 120 mm w stronę środka dachu daje ok. 69 mm więcej i pozostawia 1000 mm do T01. Sprawdzić położenie najwyższych elementów na rzeczywistym przyrządzie, ruch drążka, wniesienie, obciążenie i mocowanie. Oba obrysy T04 są wyłączone z rur. Nie przesunąć urządzenia na wolny pas 1730 × 2000 za bieżnią.
 
-**Korekta błędu PD10.** Wcześniejszy ślimak .13 i dojścia .11 oraz .12 wchodziły na rzut belki. Obecny układ stosuje zakaz z PW IS §5.3 także do wszystkich dojść. Źródła geometrii to [PW konstrukcji, K-2 i K-18](../../00_Wejscie/PW%20konstrukcji.pdf#page=28), architektura.yaml i CO-02. Belka 240 × 400 na osi G ma wierzch +3,20, strop +3,00, gotowa posadzka +3,23. W pasie nad belką pozostaje tylko 30 mm na wszystkie warstwy. Po odjęciu 20 mm wykończenia pozostaje 10 mm. Zaprojektować lokalny detal podłoża z WK i dostawcą posadzki. Bez rur, bruzd, wierceń i zakładania standardowej wylewki nad belką.
+**Nadciąg.** Belka 240 × 400 na osi G ma wierzch +3,20, strop +3,00, gotowa posadzka +3,23 ([PW konstrukcji, K-2 i K-18](../../00_Wejscie/PW%20konstrukcji.pdf#page=28)). Nad belką zostaje 30 mm na wszystkie warstwy, po odjęciu 20 mm wykończenia tylko 10 mm. Zaprojektować lokalny detal podłoża z WK i dostawcą posadzki. Bez rur, bruzd, wierceń i zwykłej wylewki nad belką.
 
 - Obrys bazowy X 9140–13780 i Y −13440…−13200. Ponieważ K-18 podaje długość całkowitą 4820, do testu przyjęto poszerzoną obwiednię X 8880–13960. Przed robotami wyznaczyć rzeczywiste końce z geodetą.
-- Po stronie północnej cztery rury omijają belkę w pasie pomiędzy SP07 i Poz-0.1. Osie Y −12930, −12980, −13030, −13080. Przy obrysie izolacji Ø32 mm zajmują 182 mm z ok. 368 mm. Po bokach zostaje ok. 82 i 104 mm.
-- Oś G przecinają wyłącznie podejścia na wschód od końca belki. X 14150 i 14200 dla .11 oraz 16620 i 16670 dla .12. Najmniejsza odległość osi od obwiedni chronionej to 120 mm. Południowe pola pracują osobno od .13a i .13b po północnej stronie.
+- Przejścia rur obok belki pokazuje arkusz [CO-2.06](2.06_Silownia/03_instalacje/CO-2.06_Podlogowka.pdf).
 - Szczeliny przy obu krawędziach pasa, dylatacje progowe oraz podział holu w X 8160 skoordynować z dostawcą jastrychu. Założenie PD11 dla przejścia przez szczelinę to elastyczna tuleja długości co najmniej 300 mm z osią w szczelinie. Na dwóch bliskich krawędziach wykonać jedną dłuższą osłonę z zapasem 150 mm z każdej strony. Sprawdzić przekrój i średnicę po wyborze systemu. Nie prowadzić odcinków grzejnych przez szczeliny.
 
-## 3. Podłogówka · wynik obliczeń
+## 3. Podłogówka i przewody główne
 
-[IS-00](Detale_PD11/IS-00.pdf) pokazuje obie nitki w izolacji, a arkusze pokojowe pokazują pola w jastrychu i dojścia przypisane do danego pomieszczenia. Ślimaki w holu oraz dwa pola północne sali są połączone szeregowo. W każdym z tych obiegów gorąca woda ogrzewa najpierw pole a. W polu b kierunek montażu jest odwrócony. Barwy rozróżniają obie części ciągłej rury. Unikać złącz w podłodze.
+Obowiązują arkusze `CO-2.xx` rew. 2 w pokojach. Rury leżą w jednej warstwie jastrychu, żadne się nie krzyżują. Moc dla zasilania 36 °C. Moc skuteczna pomija pole pod stałą zabudową, a w 2.03 zawiera grzejnik W14.
 
-| Pokój | Pętle CO03 | Pow. czynna m² | OZC PW W | Moc otwarta W | Przepływ l/h | Długość m |
-|---|---|---:|---:|---:|---:|---:|
-| 2.01 | .01 | 9,11 | 319,5 | 371,2 | 43,1 | 82,59 |
-| 2.02 | .02 i .03 | 13,15 | 526,0 | 546,1 | 72,5 | 132,26 |
-| 2.03 | .04 i .05 | 3,47 | 616,4 | 199,3 | 61,7 | 63,64 |
-| 2.04 | .07 i .08 | 14,04 | 526,5 | 567,0 | 75,2 | 133,27 |
-| 2.05 | .09 i .10 | 10,00 | 409,7 | 423,7 | 65,2 | 102,76 |
-| 2.06 | .11, .12 i .13 | 20,19 | 902,9 | 922,1 | 133,8 | 204,67 |
-| 2.07 | .14 | 5,23 | 204,6 | 305,5 | 35,5 | 41,23 |
-| **Suma** | **13 aktywnych** | **75,19** | **3505,6** | **3334,8** | **486,9** | **760,42** |
+| Pokój | Pętle CO03 | Straty W | Długość pętli m | Moc całej posadzki W | Moc skuteczna W |
+|---|---|---:|---:|---:|---:|
+| 2.01 | .01 | 320 | 47 | 461 | 461 |
+| 2.02 | .02, .03 | 526 | 75 / 75 | 673 | 635 |
+| 2.03 | .04, .05 | 616 | 90 / 86 | 784 | 1128 |
+| 2.04 | .07, .08 | 526 | 75 / 90 | 718 | 686 |
+| 2.05 | .09, .10 | 410 | 67 / 61 | 574 | 556 |
+| 2.06 | .11, .12, .13 | 903 | 78 / 80 / 31 | 1201 | 1201 |
+| 2.07 | .14 | 205 | 55 | 595 | 595 |
 
-Pętla .06 ścienna pozostaje rezerwą bez podłączenia. W łazience brakuje 417 W. Decyzja D11 w „00_Decyzje_i_zalozenia.md” zachowuje elektryczny W14 o mocy 600 W. Proponuję oprzeć na nim uzupełnienie mocy i wyeliminować ryzykowne pole ścienne za osprzętem oraz natryskiem. Nie zwalniać obecnego położenia W14 obok wanny do montażu bez sprawdzenia stref i dopuszczenia konkretnego urządzenia. Jeśli W14 odpadnie, zastępcze źródło minimum 417 W lub nowy projekt ścienny są konieczne przed zatwierdzeniem. Moc sauny nie wchodzi do bilansu.
+W łazience 2.03 W14 jest potrzebny. Nie zwalniać jego położenia obok wanny do montażu bez sprawdzenia stref ochronnych i dopuszczenia konkretnego urządzenia. Moc sauny nie wchodzi do bilansu.
 
-**Warstwy i gięcie.** Przyjąłem PE-Xa 16 × 2, łuki osi R82 i poszerzone nawroty. Dla referencyjnej [Uponor Comfort Pipe PLUS 16 × 2](https://www.uponor.com/getmedia/46f14c5d-7bea-49d5-b7e7-634ee6b95bca/ST1801ICUponor-Comfort-Pipe-PLUS16x20?disposition=attachment&sitename=Italy) karta podaje minimum 80 mm. Sprawdzić z DTR rzeczywiście zamawianej rury i temperaturą montażu. Przykładowy przekrój do weryfikacji to strop +3,000, podejścia w dolnym pasie EPS na osi +3,030, magistrale i woda lokalnie w wyższym pasie w okolicy +3,095, góra EPS +3,140, rura grzejna na osi +3,148, góra jastrychu +3,210 i posadzka +3,230. Na przejściu z EPS do pola wykonać łagodną zmianę poziomu poza krawędzią ściany. Nie ściskać izolacji. Sprawdzić obciążenie i podparcie jastrychu nad wiązkami. Rysunki są trasowaniem w rzucie, bez ostatecznego rozwinięcia pionów, gięć przestrzennych i króćców szafki.
+W siłowni wybrać cienką posadzkę sportową o oporze całego zestawu do 0,08 m²K/W i miejscowo zabezpieczyć strefy odkładania ciężarów. Ponowić obliczenia dla rzeczywistych mat, dywanów i łóżek z zamkniętym spodem.
 
-[Obliczenia PD11](Obliczenia_PD11.xlsx) korzystają z funkcji oryginalnego projektu sanitarnego i obciążeń ozc.json. Powierzchnia czynna to suma pasów po pół rozstawu od geometrycznej osi pola. Ta metoda ostrożnie pomija dojścia i łączniki między polami. Przyjęto 36°C na zasilaniu i ΔT od 3 do 8 K. Dla krótkich pętli łazienki ΔT 3 K poprawia nastawialność. Odcinek .12 ma 91,31 m z przyjętym dodatkiem na wyprowadzenia. Pomiar powykonawczy i długości z oznaczeń na rurach mają pierwszeństwo. Tabele zawierają parametry w stanie otwartym. Kolumna czasu otwarcia to iloraz zapotrzebowania i mocy, ograniczony do 100%. Nie programować według niej automatyki.
-
-**Warunek mocy w siłowni.** Dla łącznego oporu okładziny i podkładu R = 0,08 m²K/W moc wynosi 922 W, przy 0,10 spada do ok. 850 W, przy 0,15 do ok. 710 W. Polecam cienką posadzkę sportową z deklarowanym R całego zestawu do 0,08 i miejscowe zabezpieczenia stref odkładania ciężarów. Ponowić obliczenia dla faktycznego pokrycia matami, dywanów i łóżek z zamkniętym spodem. Wartości dla holu, strychu i pokojów są w tabeli „Obiegi”. Wymagane sprawdzenie aktualnego OZC po zmianach okien, materiałów i wentylacji.
-
-**Przewody główne.** Dwie osie 26 × 3 z pionu S1 we wnęce SP12a przez D-2.07, łącznie ok. 18,1 m w rzucie. Pion S1 wychodzi z kotłowni 1.14 (P-192): para CO, ZW, CWU i CYR, układ rur na [IS-S1](2.01_Komunikacja/03_instalacje/IS-S1_Pion_S1.pdf). Otwór w stropie 320 × 250 wymaga zgody WK. Spadki ciśnienia w następnych zdaniach liczono dla poprzedniej trasy 15,18 m; po zmianie sprawdzić ponownie. Wstępny wymagany spadek na pętlach z regulacją ok. 5,78 kPa, a z prostym odcinkiem od S1 ok. 7,96 kPa. Po dodaniu przepływów parteru z PW 799,7 l/h otrzymujemy 1,287 m³/h, bardzo blisko projektowego punktu P1 1,3 m³/h. Wymaga sprawdzenia aktualnego parteru, oporów pionu, armatury, bufora, kształtek, korpusu rozdzielacza i całej charakterystyki. Przepływomierze muszą umożliwić odczyt i regulację także przy 0,50 l/min. Przy doborze porównać np. [typoszereg Uponor Vario S](https://brandportal.uponor.com/m/659ec092a8afbdbe/original/Uponor-SF-Vario-S-rozdzielacze-2024-PL-1160691.pdf), weryfikując gabaryt i zakres roboczy.
+**Przewody główne.** Dwie osie 26 × 3 z pionu S1 we wnęce SP12a przez D-2.07, łącznie ok. 18,1 m w rzucie. Pion S1 wychodzi z kotłowni 1.14 (P-192): para CO, ZW, CWU i CYR, układ rur na [IS-S1](2.01_Komunikacja/03_instalacje/IS-S1_Pion_S1.pdf). Otwór w stropie 320 × 250 wymaga zgody WK. Spadek ciśnienia pionu i pompę P1 przeliczyć przy scaleniu. Wymaga sprawdzenia aktualnego parteru, oporów pionu, armatury, bufora, kształtek, korpusu rozdzielacza i całej charakterystyki. Przepływomierze muszą umożliwić odczyt i regulację także przy 0,50 l/min. Przy doborze porównać np. [typoszereg Uponor Vario S](https://brandportal.uponor.com/m/659ec092a8afbdbe/original/Uponor-SF-Vario-S-rozdzielacze-2024-PL-1160691.pdf), weryfikując gabaryt i zakres roboczy.
 
 Chłodzenie wyłącznie w 2.01, 2.02, 2.04, 2.05 i 2.06. Moc jawna około 1,11 kW przy 18/21°C i powietrzu 26°C. To punkt obliczeniowy. Minimalną temperaturę podnieść do najwyższego punktu rosy aktywnych stref z rezerwą 2 K, jeśli wymaga tego wilgotność. Przy braku wiarygodnego pomiaru chłodzenie zablokować. Zapewnić niezależne odłączenie .14 od chłodzenia pomimo wspólnego TS11 w PW.
 
@@ -81,10 +74,10 @@ Dla U3 trasa 5085 mm i spadek 101,7 mm przy 2% wymagają oceny napowietrzenia i 
 
 | Odpowiedzialny | Przed wykonaniem | Dokument odbioru |
 |---|---|---|
-| Inwestor i architekt | Zmiana P-93, ustawienie T04, wykończenie podłogi, ławy i przeszklenie | Akceptacja wariantu |
+| Inwestor i architekt | Ustawienie T04, wykończenie podłogi, ławy i przeszklenie | Akceptacja wariantu |
 | WK i wykonawca podłoży | Pomiar belki i stropu. Zaprojektować podparcie SP08 i SP10 nad grupami rur, przejście SP02, szczeliny, otwór pionu S1 i WK-01 | Uzgodnione przekroje, szablon i obmiar |
 | WS | OZC po zamrożeniu wnętrz, R okładzin, rozdzielacz, pompa, cyrkulacja, wpięcia KS1, skropliny, spręż i temperatura wentylacji | Obliczenia końcowe i dobór z DTR |
-| WE | Lokalizacja i zasilanie RP1, strefy mokre i W14, ochrona i sterownik sauny | Projekt branżowy i protokół pomiarów |
+| WE | Obudowa i zasilanie RP1, strefy mokre i W14, ochrona i sterownik sauny | Projekt branżowy i protokół pomiarów |
 | Instalator i WS | Osobno wypłukać i odpowietrzyć pętle, wykonać próbę szczelności wg systemu przed wylewką, zapisać długości i fotografie. Wygrzewać wg receptury jastrychu. Sprawdzić każdy zawór, chłodzenie, wilgoć i odprowadzenie wody | Protokoły, nastawy końcowe i dokumentacja powykonawcza |
 
-Kontrole automatyczne obejmują 1106 warunków geometrii oraz obliczeń. Osobno przetestowano błędne przejście przez nadciąg, rozdział warstw w rzucie, przeszkody, bilanse i położenie drzwi. Model nie wykazuje pełnej bezkolizyjności trójwymiarowej. Nie przeprowadzono odbioru na budowie ani testów urządzeń. Podpisy projektantów i sprawdzających pozostają puste.
+Testy: `Srodowisko/testy/test_pd11.py` i `test_podlogowka_dom.py`. Model nie wykazuje pełnej bezkolizyjności trójwymiarowej. Nie przeprowadzono odbioru na budowie ani testów urządzeń. Podpisy projektantów i sprawdzających pozostają puste.

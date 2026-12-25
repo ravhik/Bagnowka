@@ -10,18 +10,18 @@
 
 ## Przed akceptacją
 
-Wstrzymać zamówienie sauny. Uzgodnić dopływ powietrza, strefy mokre, CO03.06, rzędne KS1 i przepust zsypu.
+Wstrzymać zamówienie sauny. Uzgodnić dopływ powietrza, strefy mokre, rzędne KS1 i przepust zsypu.
 
 ## Ustalenia
 
 Poranna toaleta i strefa kąpieli. W-2.03 przy natrysku. Osobny niski wyciąg kabiny pod ławą. Dopływ nad piecem do projektu dostawcy. Nie chłodzić posadzki. TP06 w wymiennej rurce. ZA07 do SATEL, odcięcie wody niezależne od sieci.
 
-Instalacje sanitarne: CO03.04 i .05 · Brakujące 417 W przewidziano z W14 po potwierdzeniu stref ochronnych. .06 w rezerwie. Do decyzji sauna 6 kW i korekta W-02. Sprawdzić odpływy przy KS1. Szczegóły na IS-09–11.
+Instalacje sanitarne: Podłoga daje 528 W z 616 W strat poza stałą zabudową. Resztę pokrywa grzejnik W14, po sprawdzeniu stref ochronnych. Do decyzji sauna 6 kW i korekta W-02. Sprawdzić odpływy przy KS1. Szczegóły na IS-09, IS-10 i IS-11.
 
 [Uzgodnienia sanitarne](../Uzgodnienia_PD11.md) · [Koordynacja wnętrz i elektryki](../Koordynacja_PD10.md) · [Punkty i kontrole](../Zestawienia_PD10.xlsx) · [Obliczenia](../Obliczenia_PD11.xlsx)
 
 ## Komplet instalacji · 25.12.2026
 
 - Podłogówka: [CO-2.03](03_instalacje/CO-2.03_Podlogowka.pdf), pętle CO03.04, CO03.05, rewizja 2. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
-- Pola i dojścia CO03 z PD11 zastępuje arkusz CO. Woda, kanalizacja i wentylacja według arkusza IS.
-- Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).
+- Woda, kanalizacja i wentylacja: [IS-2.03](03_instalacje/IS-2.03.pdf), rewizja 2, bez rur ogrzewania.
+- Zestawienie pokoi: [Komplet_instalacji](../../Komplet_instalacji.md).

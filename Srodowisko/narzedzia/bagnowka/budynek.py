@@ -338,9 +338,11 @@ class Budynek:
             p = self.obrys_trapezu(o, 12)
             xs = x0 + (x1 - x0) * o["podzial"][0]
             for a1, b1 in ((x0, xs), (xs, x1)):
-                q = p.intersection(box(a1, 0, b1, 9999))
-                cz.append(wyciag(q.difference(q.buffer(-70, join_style="mitre")), f0, f1, "WOODEC", "xz", nazwa="rama"))
-                cz.append(wyciag(q.buffer(-60, join_style="mitre"), (f0 + f1) / 2 - 14, (f0 + f1) / 2 + 14, "SZKLO", "xz", nazwa="pakiet szybowy"))
+                sl = o.get("slemie") if a1 == xs else None               # stałe pole tylko pod częścią otwieraną
+                for d0, d1 in (((0, sl), (sl, 9999)) if sl else ((0, 9999),)):
+                    q = p.intersection(box(a1, d0, b1, d1))
+                    cz.append(wyciag(q.difference(q.buffer(-70, join_style="mitre")), f0, f1, "WOODEC", "xz", nazwa="rama"))
+                    cz.append(wyciag(q.buffer(-60, join_style="mitre"), (f0 + f1) / 2 - 14, (f0 + f1) / 2 + 14, "SZKLO", "xz", nazwa="pakiet szybowy"))
             return cz
         u, dl = a + 12, b - a - 24
         for i, p in enumerate(o["podzial"]):
@@ -350,6 +352,8 @@ class Budynek:
             pelne = o["typ"] == "drzwi_wej" and i == 1
             for (q0, q1), (zz0, zz1) in (((w0, w0 + r), (z0, z1 - 12)), ((w1 - r, w1), (z0, z1 - 12)), ((w0 + r, w1 - r), (z0, z0 + r)), ((w0 + r, w1 - r), (z1 - 12 - r, z1 - 12))):
                 bx(q0, q1, zz0, zz1, f0 + 4 * i, f1 - 4 * i, "WOODEC", "rama", r=2)
+            if o.get("slemie"):                                      # stałe pole na dole, skrzydło nad słupkiem poziomym
+                bx(w0 + r, w1 - r, o["slemie"] - r, o["slemie"] + r, f0 + 4 * i, f1 - 4 * i, "WOODEC", "ślemię", r=2)
             m = (f0 + f1) / 2
             bx(w0 + r - 12, w1 - r + 12, z0 + r - 12, z1 - r, m - (30 if pelne else 14), m + (30 if pelne else 14), "F2" if pelne else "SZKLO", "skrzydło pełne" if pelne else "pakiet szybowy")
         return cz

@@ -14,14 +14,14 @@ Potwierdzić z architektem wariant P-110 bez okna O10c i sprawdzić światło dz
 
 ## Ustalenia
 
-Pracownia modeli i miejsce na podłodze. Nawiew przed C02 skierować wzdłuż sufitu ku wolnej podłodze, poza twarzą przy C03. Wersja P-110 bez O10c i OKD03 wymaga uzgodnienia z PB. Pozostawienie okna wymaga przywrócenia kontaktronu.
+O8 ma stałe dolne pole do H 900 i skrzydło nad nim (P-196). Pracownia modeli i miejsce na podłodze. Nawiew przed C02 skierować wzdłuż sufitu ku wolnej podłodze, poza twarzą przy C03. Wersja P-110 bez O10c i OKD03 wymaga uzgodnienia z PB. Pozostawienie okna wymaga przywrócenia kontaktronu.
 
-Instalacje sanitarne: CO03.07 i .08 · Potwierdzić opór cieplny posadzki wraz z podkładem i położenie zakrytych stref łóżka. Zachować rozdział ogrzewania od dojść w izolacji.
+Instalacje sanitarne: Nawiew 40 m³/h. Potwierdzić opór cieplny posadzki wraz z podkładem.
 
 [Uzgodnienia sanitarne](../Uzgodnienia_PD11.md) · [Koordynacja wnętrz i elektryki](../Koordynacja_PD10.md) · [Punkty i kontrole](../Zestawienia_PD10.xlsx) · [Obliczenia](../Obliczenia_PD11.xlsx)
 
 ## Komplet instalacji · 25.12.2026
 
 - Podłogówka: [CO-2.04](03_instalacje/CO-2.04_Podlogowka.pdf), pętle CO03.07, CO03.08, rewizja 2. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
-- Pola i dojścia CO03 z PD11 zastępuje arkusz CO. Woda, kanalizacja i wentylacja według arkusza IS.
-- Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).
+- Woda, kanalizacja i wentylacja: [IS-2.04](03_instalacje/IS-2.04.pdf), rewizja 2, bez rur ogrzewania.
+- Zestawienie pokoi: [Komplet_instalacji](../../Komplet_instalacji.md).

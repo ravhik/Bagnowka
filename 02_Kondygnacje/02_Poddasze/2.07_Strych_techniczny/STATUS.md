@@ -10,18 +10,18 @@
 
 ## Przed akceptacją
 
-Wstrzymać montaż RP1. Przenieść tablicę w miejsce o pełnej wysokości obsługi. Sprawdzić transport Q600 i wyjęcie filtrów.
+Sprawdzić transport Q600 i wyjęcie filtrów.
 
 ## Ustalenia
 
-Dostęp serwisowy pod niską połacią. Wywiew przy wejściu na polu technicznym. Filtry od wschodu. Syfon i spadek kondensatu wymagają uzgodnienia. Dodać nadzór wycieku pod centralą po rezerwacji wejścia. Bez chłodzenia posadzki.
+Rozdzielnica RP1 jest w siłowni 2.06 (P-197). Dostęp serwisowy pod niską połacią. Wywiew przy wejściu na polu technicznym. Filtry od wschodu. Syfon i spadek kondensatu wymagają uzgodnienia. Dodać nadzór wycieku pod centralą po rezerwacji wejścia. Bez chłodzenia posadzki.
 
-Instalacje sanitarne: CO03.14 · Ogrzewanie bez chłodzenia. Rekomendacja utrzymania SP10 i obsługi CO03 od strony strychu. Potwierdzić gabaryt rozdzielacza i dostęp do zaworów. Przeniesienie RP1 wymaga zmiany P-93. Porównanie na IS-08.
+Instalacje sanitarne: CO03 na SP10, obsługa od strony strychu. Potwierdzić gabaryt rozdzielacza i dostęp do zaworów. Bez chłodzenia posadzki.
 
 [Uzgodnienia sanitarne](../Uzgodnienia_PD11.md) · [Koordynacja wnętrz i elektryki](../Koordynacja_PD10.md) · [Punkty i kontrole](../Zestawienia_PD10.xlsx) · [Obliczenia](../Obliczenia_PD11.xlsx)
 
 ## Komplet instalacji · 25.12.2026
 
 - Podłogówka: [CO-2.07](03_instalacje/CO-2.07_Podlogowka.pdf), pętle CO03.14, rewizja 2. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
-- Pola i dojścia CO03 z PD11 zastępuje arkusz CO. Woda, kanalizacja i wentylacja według arkusza IS.
-- Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).
+- Woda, kanalizacja i wentylacja: [IS-2.07](03_instalacje/IS-2.07.pdf), rewizja 2, bez rur ogrzewania.
+- Zestawienie pokoi: [Komplet_instalacji](../../Komplet_instalacji.md).

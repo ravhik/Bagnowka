@@ -55,17 +55,16 @@ def publikuj():
     assert all(a[-1]=='OK' for a in wyniki+ruch)
     ifc=json.loads((OUT/'Kontrola/IFC.json').read_text('utf8'))
     assert not ifc['EXPRESS'] and all(ifc['IDS'].values()) and not ifc['braki'] and not ifc['powtorzone']
-    arkusz('Założenia','PD10  •  19.12.2026|Koordynacja, bez zgody na realizację',[
-        ['Ważne','Sanitarne przed korektą. Dla ogrzewania, wody, wentylacji i wariantu RP1 obowiązują Obliczenia_PD11.xlsx oraz Instalacje_PD11.pdf. Dane PD10 o trasach i mocach są historyczne.'],
+    arkusz('Założenia','PD10  •  25.12.2026|Koordynacja, bez zgody na realizację',[
+        ['Ważne','Podłogówka wyłącznie na arkuszach CO-2.xx. Woda i wentylacja: Obliczenia_PD11.xlsx oraz Instalacje_PD11.pdf.'],
         *SYSTEM['zrodla'].items(),
         ['Układ','X w prawo, Y do góry od 1/A. H od wykończonej posadzki piętra +3,23. Współrzędne w mm. Przy meblach podano narożnik min X i min Y.'],
         ['RP1','Moce bazowe według rev2. Zmiany P-124 i P-144. Prąd orientacyjny dla cos φ = 1. Bez współczynnika jednoczesności. Dobór po DTR, pomiarach i weryfikacji ochrony.'],
         ['Punkty','PD/ przed identyfikatorem poddasza. Nie sumować powtórzonych kabli grup i szyn. Pomiar trasy po wytyczeniu przepustów. Strefy i porty bez numeru pozostają do przypisania.'],
         ['Fazy RP1','Suma arytmetyczna przy równym podziale Q21. '+', '.join(f'{f} = {sum(r[-2]*(1/3 if r[2]=="L1-L3" else 1) for r in bilans() if r[2] in (f,"L1-L3")):.2f} kW' for f in ('L1','L2','L3'))+'. Przed zamknięciem WE sprawdzić jednoczesność i całą RG.'],
         ['Światło','Model cos^n 100° i szyny 60°, MF 0,80, bez odbić, przeszkód i światła dziennego. Siatka 11 × 11 w lokalnym polu. Przy nauce lampa 1100 lm / 100° na wysokości 500 lub 750 mm nad środkiem zadania. U3 bez wkładu lustra. Wymaga LDT/IES i pomiaru.'],
-        ['Wstrzymano','RP1 pod skosem, CO03.06, wentylację i zasilanie sauny, osprzęt stref mokrych i zamówienie T04. Przed realizacją przeczytać Koordynacja_PD10.md.'],
+        ['Wstrzymano','Prefabrykację RP1 do oceny WE, wentylację i zasilanie sauny, osprzęt stref mokrych i zamówienie T04. Przed realizacją przeczytać Koordynacja_PD10.md.'],
         ['Ruch','Największa średnica w teście 400–1300 mm co 10 mm obejmuje ograniczenie od punktów startu i końca. Model dysku, wejście po przekroczeniu progu. Nie jest to zmierzona szerokość drzwi ani test wysokości.'],
-        ['CO','Rozstaw i dane PW przed odjęciem zabudów. L PD10 = długość osi ślimaka + podwójne dojście do pola. Bez promieni gięcia i pionów. Nie zamawiać wg tej długości.'],
         ['Geometria','Odległości mm, przy obrysach ujemne pole przenikania w mm². Dla lica podano niewykorzystaną tolerancję, dla testu zawierania 1 = spełniony.'],
         ['IFC','Koordynacyjny P4 F z poddaszem PD10. Tylko branżowe punkty i gabaryty, bez pełnego trasowania w 3D. Parter odniesienia nie zastępuje PT02.'],
     ],[24,113])
@@ -90,8 +89,6 @@ def publikuj():
     arkusz('Ergonomia','Pokój|Próba|Wynik|Uwagi',[[room(i),*a] for i,r in miary.items() for a in r],[15,45,20,85])
     arkusz('Powietrze','ID|Rodzaj|m³/h|Ø90|X PW|Y PW|X PD10|Y PD10|H|Oś trasy m',[
         [k,a['rodzaj'],a['q'],a['rury'],*next(v['xy'] for v in ins['vent'] if v['pom']==a['pom']),*a['xy'],315 if k.endswith('S') else round(H(*a['xy'],int(k[5]))),round(LineString(SYSTEM['wentylacja'][k]+[a['xy']]).length/1000,2)] for k,a in V.items()],[21,18,14,12,14,14,14,14,14,20])
-    arkusz('CO03','ID|Pokój|Strefa PW|Typ|T mm|W PW|l/h PW|Chł.|m PW|m spirali|m dojścia|m PD10',[
-        [a['id'],a['room'],a['zone'],a['kind'],round(a['T']*1000),a['Q'],a['flow'],'tak' if a['cool'] else 'nie',a['L'],*([round(w/1000,2) for w in (co[k][3].length,co[k][4].length,co[k][3].length+2*co[k][4].length)] if k in co else ['ściana','WS','WS'])] for k,a in obwody.items()],[17,14,17,17,13,14,14,13,12,15,15,16])
     arkusz('Podejścia KS1','ID|X PW|Y PW|X PD10|Y PD10|DN PW|mm trasy|mm przy 2%|Oś w rzucie PD10',[
         [k,*a['xy'],*q[0],a['dn'],round(LineString(q).length),round(LineString(q).length*.02,1),str(q)] for k,q in SYSTEM['odpływy'].items() for a in ins['fix'] if a['id']==k],[16,14,14,14,14,14,18,20,72])
     arkusz('Geometria','Kontrola|ID|Wynik|Minimum|Ocena',wyniki,[40,35,20,21,17])

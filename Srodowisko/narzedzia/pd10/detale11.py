@@ -1,38 +1,5 @@
 """Rozwinięcia i plany zbiorcze do rewizji sanitarnej."""
 from is_pd11 import *
-def tranzyt():
-    r=rys('IS-00','CO03   /   zasilanie i powrót w EPS','1:25')
-    r.rzutnia(26,22,614,534,(10100,-10850),25)
-    structure(r,25)
-    belka(r,25)
-    for k,color in [('Z',30),('P',155)]:
-        r.lam([(x,-s) for x,s in C['magistrale_co'][k]],ZAS if k=='Z' else POW,color=color,lineweight=60)
-    r.tekst('S1',(3010,-8560),2.3,25,gr=True,tlo=True)
-    r.tekst('2 × 26 × 3',(6820,-11170),2.2,25,gr=True,tlo=True)
-    for k,(a,f,b) in tr.items():
-        for v in co.pole(k):
-            g=xy(LineString(co.spirala(*v))).envelope
-            r.wielokat(g,N)
-            et(r,g,'.'+k,25)
-        for g,w,t in [(a,ZAS,'Z'),(b,POW,'P')]:
-            lin(r,g,w,lw=30)
-            x,s=g.coords[-1]
-            r.m.add_circle((x,-s),31,dxfattribs={'layer':w})
-            r.opis(k+t,(x,-s),25,2.1,w)
-    r.pt('Z   /   od rozdzielacza',649,547,3.8,gr=True,kolor=1)
-    r.pt('P   /   do rozdzielacza',649,536,3.8,gr=True,kolor=5)
-    y=tab(r,649,520,'01     /     Podejścia PE-Xa 16 × 2','Nr|Pokój|Z m|P m|S Z|S P',[19,31,26,26,36,36],
-          [[k,room(a['i']),pl(a['Lz']),pl(a['Lp']),int(tr[k][0].coords[0][1]),int(tr[k][2].coords[0][1])]for k,a in h.items()])
-    for t,b in [('02    /    Oznaczenia','S = odległość od A na południe, Y = −S. W tabeli osie wyjść z szafki od strony EPS. Zachód X 9160, wschód X 9275. Rzuty pokojów IS-2.01–07 pokazują ślimaki w wyższej warstwie.'),
-                ('03    /    Rozdzielacz','CO03 na SP10 od strychu. 13 pętli aktywnych, .06 jako rezerwa bez rury. Rozstaw w EPS od 35. Rozwinięcie z króćców na dwa rzędy wg szablonu dostawcy. Pozostawić dostęp do spustów.'),
-                ('04    /    Przepusty','SP08 • 18 rur do holu. SP10 • 6 rur do sali. Zaprojektować przejścia systemowe wraz z podparciem przegród przed murowaniem. Szczegóły IS-08. Ściany nośne poza trasą.'),
-                ('05    /    Rozdział poziomów','Rury w izolacji poniżej jastrychu. Krzyżowania ze ślimakiem dopuszczalne tylko po rozdzieleniu wysokościowym. W strefie zmiany wysokości utrzymać promienie gięcia. Nie łączyć rur w podłodze.'),
-                ('06    /    Obowiązuje zakaz','Poz-0.1 i Poz-0.3 pozostają bez instalacji w posadzce. Pomarańczowy pas w sali pokazuje Poz-0.1. Obejście końca od wschodu. Zatrzymać prace przy rozbieżności z geodezją.')]:
-        y=dodaj(r,649,y,t,b,172)
-    y=dodaj(r,649,y,'07    /    Odcinek od S1','Grube linie, pomarańczowa i turkusowa • para 26 × 3 w górnym pasie izolacji. Odcinek pod D-2.07. Pion S1 z 1.14 we wnęce SP12a, pięć rur, otwór 320 × 250 do zgody WK. Osie łamane do rozwinięcia z kształtkami i gięciami.',172)
-    assert y>63,y
-    koniec(r)
-
 def wycinek(r,b,off,sk):
     for g in rooms.values():
         r.linie(translate(g.boundary.intersection(b),xoff=off),A)
@@ -42,72 +9,62 @@ def wycinek(r,b,off,sk):
             q=box(*rect).intersection(b)
             if q.area:r.wypelnij(translate(q,xoff=off),(111,120,119))
 def serwis():
-    r=rys('IS-08','Rozdzielacze i obejście nadciągu','1:20 / 1:10')
-    r.pt('01   /   Zachowana SP10, szafa RP1* dostępna od wschodu    •    1:20',32,547,3.6,gr=True)
+    r=rys('IS-08','Szafa RP1, rozdzielacz CO03 i nadciąg','1:20')
+    r.pt('01   /   Rzut    •    szafa RP1 w 2.06, dostęp od wschodu    •    1:20',32,547,3.6,gr=True)
     b=box(7190,-13850,15190,-9760)
     wycinek(r,b,0,20)
     r.rzutnia(30,311,443,229,(11200,-11800),20)
-    for key,id in [('CO03','CO03'),('RP1_propozycja','RP1*'),('serwis','SERWIS')]:
+    for key,id in [('CO03','CO03'),('RP1','RP1'),('serwis','SERWIS')]:
         g=xy(box(*C[key]))
         r.wypelnij(g,(232,241,222) if key=='serwis' else (247,221,176))
         r.wielokat(g,Z)
         r.tekst(id,g.centroid.coords[0],2.35,20,rot=90,gr=True)
+    st=C['RP1_stopy'];a=st['plyta']/2
+    for x in st['x']:
+        for y in st['y']:r.wielokat(box(x-a,-y-a,x+a,-y+a),'K-KOLIZJA')
     for n in ('T06','T07','T14','T17','G03'):
         q=pole(M[n]).intersection(b)
         r.wielokat(q,N)
         et(r,q,n)
-    for a in (0,1000):
-        x=9350-a
-        r.linia((x,-10947),(x,-13035),DYL)
-        r.tekst('SP10' if not a else 'wariant −1 m',(x-310,-11850),2.15,20,rot=90,tlo=True)
     r.lam([(12765-810*math.cos(j),-10917-810*math.sin(j))for j in np.linspace(0,math.pi/2,36)],'A-OTWIERANIE')
     r.linia((12765,-10917),(12765,-11727),'A-STOLARKA')
-    for x in [11493,11666]:
-        r.linia((x,-12920),(x,-13120),DYL)
-    r.tekst('H 2100',(11666,-13040),2.15,20,rot=0,tlo=True)
-    r.wymiary([11450,11700,12600,13020],-11590,20,'x',-11750,j='mm')
-    r.wymiary([8350,9350],-10630,20,'x',-10932,j='mm')
+    r.wymiary([11450,11700,13020],-11590,20,'x',-11750,j='mm')
+    r.wymiary([-12850,-11750,-10947],11250,20,'y',11450,j='mm')
     belka(r)
-    r.pt('02   /   Obejście G od wschodu w warstwie technicznej    •    1:10',32,298,3.6,gr=True)
+    r.pt('02   /   Widok szafy od wschodu    •    1:20    •    H od gotowej posadzki',32,298,3.6,gr=True)
     off=30000
-    r.rzutnia(29,125,441,165,(off+13850,-13220),10)
-    b=box(11700,-13950,16000,-12500)
-    wycinek(r,b,off,10)
-    for k in ('11','12'):
-        for lab,g,w in [('Z',tr[k][0],ZAS),('P',tr[k][2],POW)]:
-            r.linie(translate(xy(g).intersection(b),xoff=off),w,lineweight=40)
-            y=next(y for x,y in C['dojscia'][k][int(lab=='P')] if 12900<=y<=13100)
-            r.tekst(k+lab,(off+12250,-y),2.1,10,w=w,tlo=True)
-    beam=box(off+11800,-13440,off+13780,-13200)
-    r.wypelnij(beam,(255,223,191))
-    r.wielokat(beam,'K-KOLIZJA')
-    et(r,beam,'24 × 40   /   +3,20',10)
-    r.wielokat(box(off+13780,-13440,off+13960,-13200),DYL)
-    r.wymiary([off+13780,off+13960,off+14150,off+14200],-13780,10,'x',-13440,j='mm')
-    r.wymiary([-13440,-13200,-13080,-12930,-12832],off+15300,10,'y',off+14600,j='mm')
-    r.tekst('11 P     X 14150',(off+14150,-13560),2,10,rot=90,tlo=True)
-    r.tekst('11 Z     X 14200',(off+14200,-13560),2,10,rot=90,tlo=True)
-    r.tekst('12 Z i P dalej na wschód',(off+15100,-12720),2.15,10,gr=True,tlo=True)
-    y=tab(r,487,548,'03    /    Porównanie lokalizacji • H w osi obsługi','Rozwiązanie|H mm|Wniosek',[107,40,187],[
-        ['RP1 w PD10','1574','2.07 przy Y −11700. Brak miejsca do pracy stojącej.'],
-        ['RP1 zamiast CO03','1476','Przy Y −11870. Wzdłuż szafki na południe wysokość spada do 1158.'],
-        ['SP10 o metr na zachód','1476','Ta sama połać. Przyrost powierzchni ok. 2,1 m² kosztem regału.'],
-        ['RP1* przy wejściu','2235','Od X 11900, szafa boczna dostępna od wschodu. Przy licu X 11700 wysokość 2120.']])
-    for t,txt in [('04    /    Zalecany wariant do decyzji','Zachować ścianę. CO03 na SP10 po stronie 2.07. RP1* w niezależnej zamykanej obudowie 1100 × 250 × 1300, dół H300, góra H1600. X 11450–11700, Y −12850…−11750. Brak wycięcia w SP08. Wariant zmienia decyzję P-93 dopiero po zgodzie inwestora i WE.'),
-        ('05    /    Obsługa i bezpieczeństwo','Od czoła do osłony pionu 1320. Początek pola 23 mm za zasięgiem skrzydła. Pole próby 700 × 1100 od X 11900. Panele zdejmowane, dostęp na klucz. Bez skrzydła w przejściu, bez wiercenia w rurach. Do uzgodnienia z WE szerokość pracy, utrzymanie wyjścia, zabezpieczenie od uderzeń, chłodzenie i doprowadzenie kabli od góry.'),
-        ('06    /    SP08 i SP10','SP08 na poziomie EPS w trzech grupach, osie X 7720–7870, 8100–8200 i 8500–9050. SP10 w osi Y −12060…−12260. Zakresy podają skrajne osie. Dodać obrysy osłon. Zaprojektować lokalne nadproża lub niezależny ruszt działówki nad przejściami z WK. Nie podcinać gotowych ścian.'),
-        ('07    /    Poziomy wg K-2 i K-18','Strop +3,00. EPS 140, jastrych 70, wykończenie 20. Nad Poz-0.1 zostaje 30 do podłogi i tylko 10 pod okładziną. Wykluczyć tam rury i tradycyjny jastrych. Zaprojektować mostek wykończeniowy i dylatacje krawędzi z WK oraz dostawcą posadzki sportowej.'),
-        ('08    /    Trasy przy osi G','Pas między SP07 i nadciągiem ma ok. 368. Cztery rury osiowo co 50, oś najbliższa nadciągu Y −13080. Przy obwiedni 32 mm na rurę zostaje 104 od betonu. Pętle .11 i .12 przechodzą przez granice pól w elastycznych osłonach. Uzgodnić położenie po pomiarze końców belki.'),
-        ('09    /    T04 • przyrząd treningowy','Proponowane +120 w kierunku kalenicy. Obrys X 11365–11925, Y −16735…−15535. Do bieżni 1000. Zapas nad głowicą modelu ok. 121 zamiast 52. Sprawdzić cały skok i dobór kotew na miejscu. Bez rur w sumie obu obrysów.')]:
+    r.rzutnia(29,125,441,165,(off,1100),20)
+    def e(y):return off+(y+12300)
+    r.linia((off-2200,0),(off+1900,0),A)
+    r.wielokat(box(e(-12850),300,e(-11750),1600),Z)
+    for j in (0,1):r.wielokat(box(e(-12850)+550*j+4,304,e(-12850)+550*(j+1)-4,1596),W)
+    for y in st['y']:
+        r.wielokat(box(e(-y)-20,0,e(-y)+20,300),W)
+        r.wielokat(box(e(-y)-a,-230,e(-y)+a,-224),'K-KOLIZJA')
+        r.linia((e(-y),-224),(e(-y),0),W)
+    r.linia((off-2200,-230),(off+1900,-230),N)
+    r.tekst('wierzch stropu −230',(off-1700,-300),2.2,20)
+    r.linia((off-2200,H(11700,-12300,6)),(off+1900,H(11700,-12300,6)),N)
+    r.tekst('skos nad licem szafy H '+str(round(H(11700,-12300,6))),(off-1500,H(11700,-12300,6)+60),2.2,20)
+    et(r,box(e(-12850),300,e(-11750),1600),'RP1',20)
+    r.wymiary([0,300,1600,round(H(11700,-12300,6))],off-800,20,'y',off-550,j='mm')
+    r.wymiary([e(-12850),e(-12710),e(-11790),e(-11750)],-430,20,'x',-230,j='mm',minseg=30)
+    y=tab(r,487,548,'03    /    Porównanie lokalizacji • wysokość w miejscu obsługi','Rozwiązanie|H mm|Wniosek',[107,40,187],[
+        ['Strych 2.07','1574','Brak wysokości do pracy na stojąco. Odrzucone.'],
+        ['Obudowa komina T17','2640','Wysokość dobra, ale za obudową są przewód dymowy i skropliny W17. Odrzucone.'],
+        ['Szafa przy wejściu 2.06','2235','Od X 11900. Przed szafą 1320 wolnego do obudowy T17. Przyjęte, P-197.']])
+    for t,txt in [('04    /    Szafa RP1','Zamykana obudowa 1100 × 250 × 1300, dół H300, góra H1600. X 11450–11700, Y −12850…−11750. Drzwi na klucz, blacha, krawędzie zaokrąglone, odporna na uderzenia piłką. Bez wycięcia w SP08. Zastępuje decyzję P-93, inwestor przyjął ją 25.12.2026. Do oceny WE.'),
+        ('05    /    Rama i podłogówka','Rama na czterech stopach 80 × 80 kotwionych do stropu przed ułożeniem rur i wylewki. Osie X 11490 i 11660, Y −11790 i −12710. Od krawędzi stopy do osi rury CO-2.06 zostaje 62 i 45 mm. Kotwy i nośność sprawdza WK. Po wylewce nie wiercić w tym polu.'),
+        ('06    /    Obsługa','Przed szafą zostawić wolne 900 mm na całej szerokości. Nie stawiać tam ławki, skrzyni ani stołu. Skrzydło D-2.06 nie dochodzi do szafy. Stół T06 wyjeżdża wzdłuż ściany drzwi.'),
+        ('07    /    Kable','Kable z parteru i z pokoi doprowadzić przed wylewką, w izolacji poniżej rur ogrzewania albo po skosie do góry szafy. Trasę i przepusty wybiera WE z WK. Długości z rev2 zmierzyć od nowa. Zasilanie 230 V oddzielić od SELV, LAN i SATEL.'),
+        ('08    /    Rozdzielacz CO03','Zostaje na SP10 od strony strychu. Obsługa w pozycji klęczącej. Potwierdzić gabaryt zestawu i dostęp do zaworów u producenta. Rury i przepusty pokazują arkusze CO-2.06 i CO-2.07.'),
+        ('09    /    Nadciąg Poz-0.1','Wierzch +3,20, gotowa posadzka +3,23. Nad belką bez rur, kotew i zwykłej wylewki. Zaprojektować detal wykończenia i dylatacje krawędzi z WK oraz dostawcą posadzki.'),
+        ('10    /    T04 • przyrząd treningowy','Propozycja przesunięcia o 120 mm na wschód. Obrys X 11365–11925, Y −16735…−15535. Do bieżni 1000. Sprawdzić montaż, skok i kotwy.')]:
         y=dodaj(r,487,y,t,txt,330)
     assert y>62,y
-    dodaj(r,31,109,'10    /    Osie przeprawy przez pas nadciągu','Południowe pola zasilane przez obejście wschodnie. Oś .11P X 14150 i .11Z X 14200. .12P X 16620 i .12Z X 16670. Linia kreskowa od X 13780 do X 13960 to dodatkowa rezerwa związana z długością całkowitą belki 4820 na K-18. Jej rzeczywisty zasięg sprawdzić w naturze.',436)
-    dodaj(r,31,63,'11    /    Przed przykryciem','Wykonać zdjęcie z miarą oraz odnotować osie rur i krawędzie nadciągu względem 1/A. Na podstawie pomiaru uaktualnić strefy zakazu wiercenia w sali i położenie szczelin przed układaniem wykładziny.',436)
     koniec(r)
 
-if __name__=='__main__':
-    if os.getenv('PD_DET','all') in ('all','co'):tranzyt()
-    if os.getenv('PD_DET','all') in ('all','co','08'):serwis()
+if __name__=='__main__' and os.getenv('PD_DET','all') in ('all','08'):serwis()
 
 def sauna():
     r=rys('IS-09','Sauna A01   /   wentylacja i układ kabiny','1:10')

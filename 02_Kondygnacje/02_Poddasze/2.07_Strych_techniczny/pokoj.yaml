@@ -35,7 +35,7 @@ punkty:
     kabel: [C360, 'YDYp 3×1,5', '3']
     funkcja: Oprawa magazynku (3/3)
     bylo_PD09: [8080, -11650, 1603]
-    cel: Przed RP1, od strony obsługi. Bez cienia od głowy na dole obudowy.
+    cel: Światło przed CO03 i wschodnią częścią regału.
     oprawa: [600, 7.5, 4000 K, ≥ 80, IP20]
   KL14:
     xyz: [5240, -10797, 1050]
@@ -66,7 +66,7 @@ punkty:
     obwod: RP1-Q04
     ster: —
     kabel: [C197, 'YDYp 3×2,5', '5']
-    funkcja: Gniazdo serwisowe przy RP1 / AHU
+    funkcja: Gniazdo serwisowe przy AHU i CO03
   GN65:
     xyz: [6100, -10947, 850]
     grupa: G
@@ -75,7 +75,7 @@ punkty:
     kabel: [C402, 'YDYp 3×2,5', '5']
     funkcja: Gniazdo serwisowe magazynku (zachód)
     bylo_PD09: [4550, -13035, 782]
-    cel: Przeniesione zza regału na dostępne lico między VAC a RP1.
+    cel: Przeniesione zza regału na dostępne lico na wschód od VAC.
   GN46:
     xyz: [4050, -10947, 1120]
     grupa: G
@@ -90,20 +90,6 @@ punkty:
     ster: RP1/IO2.DO07; KL23.k3
     kabel: [C193, 'YDYp 3×1,5', '5']
     funkcja: PDLC • serwis na ścianie północnej
-  PS24-RP1:
-    xyz: [7500, -11010, 1050]
-    grupa: T
-    obwod: RP1-Q11
-    ster: —
-    kabel: [PD6-PS, —, —]
-    funkcja: Zasilacz 24 V DC 10 A + DC-UPS + akumulator 7 Ah
-  ZRZUT-RP1:
-    xyz: [7750, -11010, 1100]
-    grupa: T
-    obwod: —
-    ster: RG/IO2.DO01 → K-B2 RP1 • także PMS 22 kW st. 7 (praca sieciowa) [rev2]
-    kabel: [C190, 'YTKSY 2×2×0,8', '20']
-    funkcja: 'Linia ZRZUT 24 V (fail-safe) RG → RP1: cewka K-B2 + wejście IO2.DI13'
   LS03:
     xyz: [9180, -11790, 830]
     grupa: T
@@ -138,17 +124,10 @@ punkty:
     obwod: — (SATEL)
     ster: Z48
     kabel: [C439, 'YTDY 6×0,5', '14']
-    funkcja: 'Czujka ciepła klasy A2 4-przewodowa — magazynek / serwis 2.07; uzasadnienie: urządzenia AHU, RP1, transformator PDLC i wzmacniacz
+    funkcja: 'Czujka ciepła klasy A2 4-przewodowa — magazynek / serwis 2.07; uzasadnienie: urządzenia AHU, transformator PDLC i wzmacniacz
       audio w pomieszczeniu bez stałego pobytu (czujka ciepła — mniej fałszywych alarmów od kurzu) [rev2] • identyfikować przez PD/DET08'
     bylo_PD09: [7000, -11800, 1516]
     cel: Na skosie poza oświetleniem i wyciągiem, miejsce do potwierdzenia po wyborze czujki.
-  UP-RP1:
-    xyz: [8300, -11010, 1050]
-    grupa: T
-    obwod: —
-    ster: SW-DIN-RP1 → SW-A / SW-B (RSTP); VLAN 10/30
-    kabel: [C189 C437, U/UTP Cat.6, '18']
-    funkcja: Uplinki switcha DIN RP1
   GN87:
     xyz: [5640, -10947, 1050]
     grupa: G
@@ -158,10 +137,10 @@ punkty:
     funkcja: Ładowanie VAC i rezerwa obok bazy. Wspólna trasa C192.
 projekt:
   temat: Dostęp serwisowy pod niską połacią
-  wykonczenie: G03 otwarty regał z sześcioma polami, pudełka do przodu. Posadzka P4 do potwierdzenia. Q600 filtrami na wschód. Panele RP1 zdejmowane
-    od środka, bez naruszania SP08.
-  scenariusz: Z holu włączyć lampy przed wejściem. Do wniesienia Q600 wymagana próba szablonem. Nie składować pudła przed RP1 ani przy CO03. Brak
-    pełnej wysokości stojącej przy tablicy jest blokadą wykonania.
+  wykonczenie: G03 otwarty regał z sześcioma polami, pudełka do przodu. Posadzka P4 do potwierdzenia. Q600 filtrami na wschód. Ściana północna
+    na wschód od VAC wolna.
+  scenariusz: Z holu włączyć lampy przed wejściem. Do wniesienia Q600 wymagana próba szablonem. Nie składować pudeł przy CO03. Rozdzielnica RP1
+    jest w siłowni 2.06.
   sterowanie: KL14 i CZ6 do PG2. Ręczne włączenie ma priorytet na czas serwisu. GN46 dedykowane, nie wyłączać sceną piętra. DET08 do SATEL, HV02
     ze sprzętowym STOP wg uzgodnień.
   koordynacja: Wywiew przy wejściu na polu technicznym. Filtry od wschodu. Syfon i spadek kondensatu wymagają uzgodnienia. Dodać nadzór wycieku

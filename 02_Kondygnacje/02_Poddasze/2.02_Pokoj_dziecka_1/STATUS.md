@@ -14,14 +14,14 @@ Potwierdzić stronę piszącą, zasięg skrzydła O8 i wysokość fotela. Wybra�
 
 ## Ustalenia
 
-Rysunek przy oknie, sen po przeciwnej stronie. Nawiew obok wejścia odsunięty od szafy. Rozdzielić strugę ku O8 i w środek pokoju, poza poduszką i fotelem. GN36 oraz dwa porty LAN04 na dostępnym pasie nad blatem. Zasilacz szafy za rewizją górnego pola.
+O8 ma stałe dolne pole do H 900 i skrzydło nad nim (P-196). Rysunek przy oknie, sen po przeciwnej stronie. Nawiew obok wejścia odsunięty od szafy. Rozdzielić strugę ku O8 i w środek pokoju, poza poduszką i fotelem. GN36 oraz dwa porty LAN04 na dostępnym pasie nad blatem. Zasilacz szafy za rewizją górnego pola.
 
-Instalacje sanitarne: CO03.02 i .03 · Sprawdzić skrzyżowanie z izolowanymi przewodami wody w przekroju D-2.02 oraz przepust SP02.
+Instalacje sanitarne: Nawiew 40 m³/h. Sprawdzić skrzyżowanie wody i rur ogrzewania w przekroju D-2.02 oraz przepust SP02.
 
 [Uzgodnienia sanitarne](../Uzgodnienia_PD11.md) · [Koordynacja wnętrz i elektryki](../Koordynacja_PD10.md) · [Punkty i kontrole](../Zestawienia_PD10.xlsx) · [Obliczenia](../Obliczenia_PD11.xlsx)
 
 ## Komplet instalacji · 25.12.2026
 
 - Podłogówka: [CO-2.02](03_instalacje/CO-2.02_Podlogowka.pdf), pętle CO03.02, CO03.03, rewizja 2. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
-- Pola i dojścia CO03 z PD11 zastępuje arkusz CO. Woda, kanalizacja i wentylacja według arkusza IS.
-- Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).
+- Woda, kanalizacja i wentylacja: [IS-2.02](03_instalacje/IS-2.02.pdf), rewizja 2, bez rur ogrzewania.
+- Zestawienie pokoi: [Komplet_instalacji](../../Komplet_instalacji.md).

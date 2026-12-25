@@ -42,7 +42,7 @@ for k,a in sym.items():put('OS.'+k,a)
 for k,a in V.items():
  x,y=a['xy'];z=H(x,y,int(a['pom'][3]));put(k,term[k])
 for k,a in eq.items():
- if a['pom']!='2.07':continue
+ if a['pom']!='2.07' and k!='RP1':continue
  x,y,z,u,v,w=a['box'];put(k,[pudlo(x,u,y,v,z,w,'len',r=6)],3230)
  if k=='RP1':put('PD-RP-F',rp,3230)
 for k,p in B.d['instalacje']['kanaly'].items():

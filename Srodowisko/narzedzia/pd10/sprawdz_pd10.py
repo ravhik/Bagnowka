@@ -32,8 +32,10 @@ proba(3,'Dostęp do wrzutu',X('A06')-U('A01')-600,'Po otwarciu A06. Wrzut zabezp
 proba(6,'Pole za bieżnią',box(*Y['gra']['tyl_biezni']).bounds[3]-V0('T01'),'Całą szerokość 1730 pozostawić pustą przed uruchomieniem.')
 proba(6,'Nad wyciągiem',min(H(x,y,6)-z for c in parts['T04'] for x,y,z in c.V),'Sprawdzić montaż głowicy i pełen skok. Blokada zamówienia do pomiaru.')
 proba(6,'Odstęp T04 / T01',X('T01')-U('T04'),'Nie odkładać obciążeń między urządzeniami.')
-proba(7,'Dostęp RP1 / G03',Y['technika']['RP1'][1]-V0('G03'),'Panele zdejmowane. Nie stawiać drabiny ani pojemników w przejściu.')
-proba(7,'H na osi obsługi',H(7900,-11700,7),'Brak pełnej wysokości. WE ocenia zmianę lokalizacji lub wydzielenie wnęki.')
+RP=box(*[Y['technika']['RP1'][j] for j in (0,1,3,4)])
+proba(6,'Wolne przed RP1',X('T17')-RP.bounds[2],'Obsługa od wschodu, drzwi na klucz. Nie stawiać tu sprzętu.')
+proba(6,'Wysokość przed RP1',H(RP.bounds[2]+200,-12300,6),'W osi 200 przed szafą. Dalej na wschód wyżej.')
+proba(6,'Wysunięcie T06 przed szafą',Y0('T06')-RP.bounds[3],'Stół wyjeżdża na wschód wzdłuż ściany drzwi.')
 proba(7,'Q600 • od frontu do VAC',X('VAC')-Y['technika']['AHU'][3],'Sprawdzić wysuw filtrów i transport urządzenia z kartą producenta.')
 
 def kontrola():
@@ -80,6 +82,11 @@ def kontrola():
     for k,n in combinations(M,2):
         if M[k][0]!=M[n][0] or 'dywan' in (M[k][1],M[n][1]) or {k,n}=={'U3','A09'}:continue
         dodaj('obrysy',k+' '+n,-pole(M[k]).intersection(pole(M[n])).area,0)
+    for k,a in M.items():
+        if a[0]==6:dodaj('szafa RP1 / wyposażenie',k,RP.distance(pole(a)),100)
+    dodaj('szafa RP1 / skrzydło D-2.06','RP1',RP.distance(Point(12765,-10917)),810)
+    dodaj('szafa RP1 / wysokość obsługi','H',H(RP.bounds[2]+200,-12300,6),2200)
+    dodaj('szafa RP1 / skos','RP1',H(RP.bounds[0],-12300,6)-(Y['technika']['RP1'][5]-3230),100)
     for k,a in M.items():
         if k!='T01':dodaj('pole za bieżnią',k,-pole(a).intersection(box(*Y['gra']['tyl_biezni'])).area,0)
     for n,(i,z,p,l,doj) in co.items():

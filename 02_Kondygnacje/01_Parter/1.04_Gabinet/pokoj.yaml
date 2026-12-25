@@ -145,4 +145,4 @@ koncepcja_2026_12_19:
     zrodlo: Srodowisko/narzedzia/pt2/gab_instalacje.py (rysunki cad_gabinet_inst.py, ESPHome gab_esphome.py, test Srodowisko/testy/test_gab_instalacje.py)
     arkusze: [03_instalacje/IE-1.04_Elektryka_SmartHome, 03_instalacje/IE-1.04_02_Schemat_polaczen, 03_instalacje/IS-1.04_Sanitarne_CO_Wentylacja]
     punkty: gab_dane.RAMKI (10 ramek) i gab_dane.PUNKTY (27 punktów) wpisane do punkty_parter_baza.json
-    D16: otwarta — rezerwa pod klimatyzację na ścianie wsch.
+    D16: zamknięta 2026-12-25 — bez klimatyzacji i rezerwy (P-198)

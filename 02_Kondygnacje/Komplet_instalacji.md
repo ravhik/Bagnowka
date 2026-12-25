@@ -38,12 +38,14 @@ Punkty bez miejsca na arkuszu IE: CAM02 (1.04) i CAM06 (1.14), obie na elewacji.
 
 ## Kolejność przy scaleniu
 
-1. Decyzje inwestora: otwarte akceptacje z tabeli. P-184 zamknięte: 1.05 i 1.08 bez dogrzewania.
+1. Decyzje inwestora: otwarte akceptacje z tabeli i pytania z [audytu](Audyt_przed_scaleniem.md). P-184 zamknięte: 1.05 i 1.08 bez dogrzewania.
 2. Konstruktor: otwór w murze pod O11 (700 × 250) i otwór w stropie nad 1.14 (320 × 250), oba przed murowaniem i betonowaniem.
 3. `podlogowka_baza.py` wpisze pętle do `ogrzewanie_co.yaml`. CO01.06, .07 i .08 to dawne CO02.01, .12 i .13.
 4. Siłowniki tych trzech pętli przenieść z LS02 na LS01, a listwę LS01 do garażu. Strefy listwy i C074 zapisać w `elektryka_sh.yaml`.
 5. W `budynek.yaml` wpisać CO01 w 1.15 pod O11 i CO02 na oś y −7220, potem uruchomić `gab_instalacje.py`.
-6. Maszynownia T1 ma już CO01 w garażu i podejścia pionu S1. Po punkcie 3 przeliczyć pompę P1 w `bilans_t1.py`. W bilansie T1 i w `Obliczenia_PD11.xlsx` zmienić nazwę S1-G na S1.
+6. Maszynownia T1 ma już CO01 w garażu i podejścia pionu S1. Po punkcie 3 przeliczyć pompę P1 w `bilans_t1.py`. W bilansie T1 zmienić nazwę S1-G na S1.
 7. `obliczenia_pt2.py`, reguła SC-22: pion S1 nie leży już w 1.13.
 8. Z `funkcja_pralni.zrodlo` w `pokoj.yaml` 1.03 usunąć wzmiankę o katalogu W6, którego już nie ma (dane są w `Srodowisko/dane/pralnia_W6.yaml`).
-9. `scal_dom.py --model` odświeży model i wyciągi, następnie kroki branżowe i publikacja.
+9. Szafę RP1 w 2.06 (P-197) i podział okien O8, O9 (P-196) ma już `budynek.yaml`; poprawić trasy kabli do RP1 w `elektryka_sh.yaml`.
+10. Dodać arkusz klimatyzacji domu: W2, W3, W17 (P-198).
+11. `scal_dom.py --model` odświeży model i wyciągi, następnie kroki branżowe i publikacja.

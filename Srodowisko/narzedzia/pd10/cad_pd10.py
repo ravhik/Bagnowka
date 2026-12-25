@@ -5,6 +5,9 @@ from shapely import MultiPoint
 from shapely.affinity import translate
 
 SK=25
+import copy as _cp
+m=_cp.copy(m)
+m.pr={**m.pr,'projekt':dict(m.pr['projekt'],rewizja='PD10 / 2',data='2026-12-25')}
 title={'F':'Funkcja i rozwinięcie','IE':'Elektryka i Smart Home','IS':'Sanitarne i chłodzenie'}
 def lab(k):
     if k.startswith(('KT','OKD','PIR','DET','ZA','SY')):return 'T-SSWIN'
@@ -67,7 +70,7 @@ def elewacja(r,i,pr,drugi=False):
         if side=='Zachód':return b-y
         if side=='Wschód':return v-b
         return a-x if side=='Północ' else u-a
-    dl=v-y if side!='Południe' else u-x
+    dl=v-y if side in ('Zachód','Wschód') else u-x
     def wysok(t):
         a,b={'Zachód':(x,y+t),'Wschód':(u,v-t),'Południe':(u-t,y),'Północ':(x+t,v)}[side]
         return H(X('M06') if i==5 and side=='Wschód' else a,b,i)
@@ -81,9 +84,17 @@ def elewacja(r,i,pr,drugi=False):
         dol,gora=[z-3230 for z in o['z']]
         w0,w1=o.get('trapez',[gora-dol]*2)
         r.lam([(aa,dol),(bb,dol),(bb,dol+w1),(aa,dol+w0)],'A-STOLARKA',zam=True)
+        if 'slemie' in o:
+            sl=o['slemie']-3230;q0,q1=aa,bb
+            if 'trapez' in o:                                   # stałe pole tylko pod częścią otwieraną
+                q0=proj(a+(c-a)*o['podzial'][0],b)
+                r.linia((q0,dol),(q0,dol+w0+(w1-w0)*o['podzial'][0]),'A-STOLARKA')
+            r.linia((q0,sl),(q1,sl),'A-STOLARKA',lineweight=50)
+            r.tekst('pole stałe do H '+str(sl),((q0+q1)/2,(dol+sl)/2),1.9,SK,tlo=True)
+            r.tekst('uchylne, klucz' if i==1 else 'otwierane',((q0+q1)/2,sl+150),1.9,SK,tlo=True)
     wys=[0]
     if drugi and i==7:
-        for key in ('AHU','RP1','CO03'):
+        for key in ('AHU','CO03'):
             a,b,z,c,d,h=Y['technika'][key]
             r.wielokat(box(a-x,z-3230,c-x,h-3230),W)
             r.tekst(key,((a+c)/2-x,(z+h)/2-3230),2,SK)
@@ -98,16 +109,16 @@ def elewacja(r,i,pr,drugi=False):
         wys.append(max(t.bbox()[1][2] for t in parts[k]))
     r.wymiary([0,dl],-230,SK,odn=0,j='mm')
     r.wymiary([*wys,round(wysok(0))],-370,SK,'y',0,j='mm',minseg=105)
-    r.tekst('±0,00',(-650,0),2.1,SK)
+    r.tekst('±0,00',(-430,-95),2.1,SK)
     if drugi:
         for e in r.m:
             if e.dxf.handle not in przed:e.translate(off,0,0)
     split=i not in (1,6)
-    if i==7 and drugi:
+    if i in (1,7) and drugi:
         r.rzutnia(510,95,315,151,(off+dl/2,1350),SK)
-        r.pt('04    /    Północ    •    centrala, VAC i rozdzielnica',521,249,3,gr=True)
+        r.pt('04    /    '+('Północ    •    centrala, VAC i rozdzielacz' if i==7 else 'Zachód    •    okno O8 nad siedziskiem H03'),521,249,3,gr=True)
         return
-    r.rzutnia(275 if drugi else 28,16,235 if split and i!=7 else 480,151,(off+dl/2,1350),SK)
+    r.rzutnia(275 if drugi else 28,16,(260 if drugi else 235) if split and i!=7 else 480,151,(off+dl/2-(180 if i==1 else 0),1350),SK)
     r.pt(('04    /    ' if drugi else '02    /    ')+pr['widok']+'    •    wybrane elementy    /    ±0,00 = +3,23 budynku',276 if drugi else 30,172,3,gr=True)
 
 def san(r,i):
@@ -170,7 +181,7 @@ def arkusz(i,typ):
     r.pt('N',482,556,3,gr=True)
     r.podzialka(32,548,SK,3)
     x,y,u,v=rooms[i].bounds
-    r.rzutnia(23,180,495,350,((x+u)/2,(y+v)/2-(440 if i==3 else 0)),SK)
+    r.rzutnia(23,180,495,350,((x+u)/2-(180 if i==1 else 0),(y+v)/2-(440 if i==3 else 0)),SK)
     if i==3 and typ!='IS':
         r.wielokat(box(9410,-10932,11900,-10812),A)
         r.tekst('SP09   /   od strony holu',(10800,-11080),2,SK)
@@ -191,7 +202,7 @@ def arkusz(i,typ):
         if i==3:
             r.lam([(9770+700*math.cos(t),-6950+700*math.sin(t)) for t in np.linspace(math.pi/2,math.pi,28)],'A-OTWIERANIE')
         elewacja(r,i,pr)
-        dodatkowe={2:('Południe • D02',['D02']),3:('Wschód • A06 i N2',['A06','A11','A14','N2']),4:('Południe • C02',['C02']),5:('Północ • M02',['M02']),7:('Północ • VAC',['VAC'])}
+        dodatkowe={1:('Zachód • O8',['H03','H07','H09']),2:('Południe • D02',['D02']),3:('Wschód • A06 i N2',['A06','A11','A14','N2']),4:('Południe • C02',['C02']),5:('Północ • M02',['M02']),7:('Północ • VAC',['VAC'])}
         if i in dodatkowe:
             nazwa,lista=dodatkowe[i]
             elewacja(r,i,dict(widok=nazwa,elementy=lista),True)

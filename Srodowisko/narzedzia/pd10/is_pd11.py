@@ -1,19 +1,13 @@
 """Wydanie sanitarne PD11. Uruchom przez buduj.py is_pd11."""
 from rys_pd import *
 from san_pd10 import trasy,SYSTEM
-import obieg as co
-from shapely.ops import substring
 from shapely.affinity import scale,translate
 from copy import copy
 from pathlib import Path
-C=co.C
-tr=co.zbuduj()
-h=co.hydraulika(tr)
-qa=co.kontrole(tr,h)
-assert all(row[-1]=='OK' for row in qa)
+C=yaml.safe_load((ROOT/'01_Baza_Domu/instalacje/poddasze_co_PD11.yaml').read_text('utf8'))
 m=copy(m)
-m.pr={**m.pr,'projekt':dict(m.pr['projekt'],rewizja='PD11')}
-ZAS,POW,DYL='S-CO-ZAS','S-CO-POW','S-CO-DYL'
+m.pr={**m.pr,'projekt':dict(m.pr['projekt'],rewizja='PD11 / 2',data='2026-12-25')}
+DYL='S-CO-DYL'
 def xy(g,off=0):return translate(scale(g,1,-1,origin=(0,0)),xoff=off)
 def pl(v,d=2):return f'{v:.{d}f}'.replace('.',',')
 def rys(n,t,s):
@@ -35,15 +29,6 @@ def belka(r,sk=20,off=0):
     r.wielokat(b,'K-KOLIZJA')
     et(r,b,'POZ-0.1    /    +3,20    •    BEZ RUR',sk)
     r.wielokat(xy(box(*C['obwiednia_K18']).buffer(100,join_style=2),off),DYL)
-def granice(r,i):
-    if i==1:r.linia((8160,-9630),(8160,-10797),DYL,lineweight=50)
-    if i==6:
-        r.linia((10125,-13200),(16790,-13200),DYL,lineweight=50)
-        r.linia((10125,-13440),(16790,-13440),DYL,lineweight=50)
-    for o in B.otwory.values():
-        if o['kond']!=1 or 'skrzydlo' not in o or (i!=1 and o['pom']!=room(i)):continue
-        x,y,u,v=o['rect']
-        r.linia((x,(y+v)/2),(u,(y+v)/2),DYL) if u-x>v-y else r.linia(((x+u)/2,y),((x+u)/2,v),DYL)
 def opis_pom(r,i,g,sk):
     for k,a in M.items():
         if a[0]!=i or a[1] in ('dywan','noc','roslina'):continue
@@ -51,7 +36,7 @@ def opis_pom(r,i,g,sk):
         if k=='T04':b=translate(b,xoff=C['T04_dx'])
         r.wielokat(b,N)
     if i==6:
-        for key,label in [('RP1_propozycja','RP1*'),('serwis','SERWIS')]:
+        for key,label in [('RP1','RP1'),('serwis','SERWIS')]:
             b=xy(box(*C[key]))
             r.wielokat(b,'K-STREFA')
             et(r,b,label,sk,a=1.9)
@@ -64,20 +49,6 @@ def opis_pom(r,i,g,sk):
             r.m.add_circle((x,-s),150 if k=='WK-01' else 24,dxfattribs={'layer':'K-KOLIZJA'})
             r.opis(k,(x,-s),sk,2.1,'K-KOLIZJA')
         r.tekst('A01  /  IS-09',(8860,-7500),2.6,sk,gr=True,tlo=True)
-    granice(r,i)
-def pole_grz(r,k,sk):
-    z,a,p=tr[k]
-    cut=a.length/2
-    if k=='01':cut=a.project(Point(8160,10540))
-    if k=='13':cut=a.project(Point(11600,11060))
-    for j,l in enumerate([substring(a,0,cut),substring(a,cut,a.length)]):lin(r,l,[ZAS,POW][j],lw=32)
-    for j,b in enumerate([z,p]):
-        x,s=b.coords[-1]
-        r.m.add_circle((x,-s),29,dxfattribs={'layer':[ZAS,POW][j]})
-    for n,v in C['pola'].items():
-        if n[:2]==k:
-            g=xy(LineString(co.spirala(*v))).envelope
-            et(r,g,'CO03.'+n,sk,a=2.55)
 def sieci():
     for k,w,l in trasy():
         if w.startswith('S-WOD-') or k in C['wentylacja']:continue
@@ -94,38 +65,30 @@ def sieci():
             yield k,'S-WOD-CWU',cw
         if k=='magistrala':yield k,'S-WOD-CYR',l.offset_curve(140)
 
-def mini(r,off,x0,tyt,i,san=False):
+def mini(r,off,x0,tyt):
     for j,b in rooms.items():
         r.linie(translate(b.boundary,xoff=off),'A-SCIANA-PRZEKROJ')
-    if not san:
-        for k,(z,a,p) in tr.items():
-            for g,w in [(z,ZAS),(p,POW)]:lin(r,g,w if co.numer(k)==i else N,off,30 if co.numer(k)==i else 9)
-            if co.numer(k)==i:
-                for v in co.pole(k):r.wielokat(xy(LineString(co.spirala(*v)).envelope,off),DYL)
-        r.wielokat(xy(box(*C['nadciag']),off),'K-KOLIZJA')
-        r.tekst('CO03',(off+8100,-12300),2.3,100,tlo=True)
-    else:
-        for k,w,l in sieci():
-            r.linie(translate(l,xoff=off),w)
-            if w=='S-WENT-KANAL' and k.startswith(('N-','W-')):
-                a,b=l.coords[-1]
-                r.m.add_circle((off+a,b),112,dxfattribs={'layer':'S-WENTYLACJA'})
-    r.rzutnia(x0,23,214,158,(off+10100,-10800),100)
+    for k,w,l in sieci():
+        r.linie(translate(l,xoff=off),w)
+        if w=='S-WENT-KANAL' and k.startswith(('N-','W-')):
+            a,b=l.coords[-1]
+            r.m.add_circle((off+a,b),112,dxfattribs={'layer':'S-WENTYLACJA'})
+    r.rzutnia(x0,23,458,158,(off+10100,-10800),100)
     r.pt(tyt,x0,190,3.1,gr=True)
 lok={
-1:'Rozdzielenie jastrychu przy X 8160. Dwa ślimaki szeregowe, jedno przejście mostka Y −10540 w tulei. Obejście otworu schodowego od południa. Nie kotwić balustrady po stronie rur. W holu przyjęto zachowawczo R = 0,10.',
-2:'Szafa D02 i powrót blatu D04 wyłączone. Podejścia na wschód od słupa przy drzwiach. Przed wylewką potwierdzić rozstaw ościeży i położenie stopy słupa. Nie mocować ogranicznika drzwi w polu grzejnym.',
-3:'W1, WC3, U3, sauna, N2 i zsyp poza polem. TP06* do korekty na X 10480, Y −6660 w rurce wymiennej. CO03.06 ścienna wstrzymana. W14 ma pokryć brakującą moc po zatwierdzeniu położenia. Bez chłodzenia. Sauna na IS-09, przybory na IS-10.',
-4:'Trasy przez D-2.04. Para .08 w dolnej warstwie pod polem .07. Omijać SP06 i kotwy C02. Przeliczyć straty po ostatecznej decyzji o oknie O10c. Zachować wolną strefę pod montaż regału.',
-5:'Rury wchodzą przez D-2.05, bez przebić przez SP06. Zostawić całe pole M06 przy Sd-2 i wnękę M02 bez rury grzejnej. Nie prowadzić odgałęzienia pod słupem.',
-6:'Pętle .11 i .12 tylko od wschodu za Poz-0.1. .13a i .13b połączone wzdłuż SP09. Bez trasy pod T04 w obu położeniach. RP1* i T04* to warianty do zgody, szczegóły na IS-08. Wymaga posadzki o łącznym R do 0,08 m²K/W.',
-7:'CO03 po stronie technicznej, zachowana ściana SP10. Rezerwa G03 i Q600. Zdemontowanie kolizyjnych elementów nie może być warunkiem serwisu. Obecne RP1 tylko jako odniesienie, wariant na IS-08. .14 wyłącznie ogrzewanie.'}
+1:'Hol nie ma nawiewnika. Powietrze z pokoi płynie przez hol do łazienki i schodami na parter. Wnęka SP12a mieści pion S1 z kotłowni, szczegóły na IS-S1. Kanał pod siedziskiem H03 dostępny po zdjęciu lica.',
+2:'Wiązka wody od pionu S1 idzie przez zachodnią część progu D-2.02, w izolacji, poniżej rur ogrzewania. Sprawdzić przekrój nad skrzyżowaniem i miejsce przy stopie słupa Sd-1.',
+3:'Sonda TP06* do korekty na X 10480, Y −6660 w rurce wymiennej. W14 uzupełnia moc podłogówki, jego położenie wymaga sprawdzenia stref ochronnych. Bez chłodzenia podłogi. Sauna na IS-09, przybory i odpływy na IS-10.',
+4:'W pokoju jest tylko nawiew. Strugę skierować wzdłuż sufitu ku wolnej podłodze, poza twarzą przy biurku C03.',
+5:'W pokoju jest tylko nawiew, na poziomym pasie sufitu obok M02. Strugę skierować do otwartej strefy, nie w stronę poduszki.',
+6:'Nawiew poza osią głowy biegacza. Skropliny W17 do szachtu przy kominie, trasa na IS-11. Szafa RP1 stoi poza szachtem komina i skroplin. T04* to propozycja przesunięcia o 120 mm na wschód. Szczegóły na IS-08.',
+7:'CO03 po stronie technicznej, ściana SP10 zostaje. Dostęp do centrali Q600 i rozdzielacza musi być możliwy bez rozbierania regału G03. Rozdzielnica RP1 stoi w 2.06.'}
 def pokoj(i):
     sk=25 if i in (1,6) else 20
-    r=rys('IS-'+room(i),pokoje[i]['nazwa']+'   /   CO03 i instalacje',f'1:{sk} + 1:100')
+    r=rys('IS-'+room(i),pokoje[i]['nazwa']+'   /   Woda, kanalizacja, wentylacja',f'1:{sk} + 1:100')
     x,y,u,v=rooms[i].bounds
     g=rooms[i].buffer(300,join_style=2)
-    r.pt('01     /     Pole grzejne i podejścia     •     1:'+str(sk),30,548,3.5,gr=True)
+    r.pt('01     /     Woda, odpływy i powietrze     •     1:'+str(sk),30,548,3.5,gr=True)
     r.podzialka(394,545,sk,2)
     r.rzutnia(26,202,496,333,((x+u)/2,(y+v)/2),sk)
     structure(r,sk,i)
@@ -135,45 +98,40 @@ def pokoj(i):
                 b=box(*rect).intersection(g)
                 if b.area:r.kreskuj(b,'MUR',sk)
     opis_pom(r,i,g,sk)
-    kl=[k for k in tr if co.numer(k)==i]
-    for k in kl:
-        z,a,p=tr[k]
-        for b,w in [(z,ZAS),(p,POW)]:r.linie(xy(b).intersection(g),w,lineweight=18)
-        pole_grz(r,k,sk)
-    for j,(b,c) in enumerate([(x,u),(y,v)]):
-        q=[b,c]
-        for k in kl:
-            for t in co.pole(k):
-                bb=xy(LineString(co.spirala(*t))).bounds
-                q.extend([bb[j],bb[j+2]])
-        cuts=[b]
-        for vv in sorted(q):
-            if vv-cuts[-1]>sk*7 and c-vv>sk*7:cuts.append(vv)
-        for mm,dist in [(cuts+[c],400),([b,c],610)]:
-            r.wymiary(mm,v+dist if j==0 else x-dist,sk,'xy'[j],v if not j else x,j='mm')
-    mini(r,30000,31,'02    /    Trasy do rozdzielacza    •    1:100',i)
-    mini(r,60000,275,'03    /    Woda i powietrze    •    1:100',i,True)
-    xx=527
-    z=tab(r,xx,548,'04    /    Długości geometryczne i przepływy w stanie otwartym','CO03|T mm|Z m|Pole m|P m|Razem m|ΔT K|l/min|Δp kPa',[27,40,30,34,30,39,26,28,38],
-        [[k,h[k]['T'],*[pl(h[k][n]) for n in ('Lz','Ls','Lp','L')],h[k]['dt'],pl(h[k]['lpm']),pl(h[k]['op'])]for k in kl])
-    z=tab(r,xx,z,'05    /    Osie skrajne i wejścia do pól w mm','Pole|X min|Y min|X maks.|Y maks.|Z • X / Y|P • X / Y',[26,33,33,35,34,65,66],
-        [[n,*map(int,xy(LineString(co.spirala(*t))).bounds),*[f'{int(a)} / {int(-b)}' for a,b in (co.spirala(*t)[0],co.spirala(*t)[-1])]]for n,t in C['pola'].items() if n[:2] in kl])
-    if i in (1,6):z=dodaj(r,xx,z,'Układ szeregowy','W polu b kierunek przepływu jest odwrotny względem tabeli osi. Odcinek od końca a do końca b łączy oba ślimaki. Wspólna regulacja jednym przepływomierzem.')
-    bil=list(co.bilans(h))[i-1]
-    z=tab(r,xx,z,'06    /    Bilans obliczeniowy • parametry robocze, przyjęte obciążenie wg OZC PW','OZC W|Pole m²|Moc W|Brak W|l/h|Chłód W|Razem m',[41,41,41,40,42,44,43],[[pl(v,1 if j!=1 else 2) for j,v in enumerate(bil[1:8])]])
-    z=dodaj(r,xx,z,'Warunki lokalne',lok[i])
+    for k,w,l in sieci():
+        q=l.intersection(box(x-300,y-300,u+300,v+300) if i==1 else g)
+        if q.is_empty:continue
+        r.linie(q,w,lineweight=30)
+        a,b=l.coords[-1]
+        if w=='S-WENT-KANAL' and k.startswith(('N-','W-')) and rooms[i].covers(Point(a,b)):
+            for d in (83,59):r.m.add_circle((a,b),d,dxfattribs={'layer':'S-WENTYLACJA'})
+            r.opis(k,(a,b),sk,2.3,'S-WENTYLACJA')
+        elif w in ('S-KAN','S-WOD-ZW') and k in ('U3','WC3','W1','N2','W17','AHU') and rooms[i].covers(Point(l.coords[0] if w=='S-KAN' else (a,b))):
+            r.opis(k+(' / odpływ' if w=='S-KAN' else ' / woda'),l.coords[0] if w=='S-KAN' else (a,b),sk,2.2,w)
+    for mm,dist in [([x,u],400)]:r.wymiary(mm,v+dist,sk,'x',v,j='mm')
+    r.wymiary([y,v],x-400,sk,'y',x,j='mm')
     vs=[[k,*a['xy'],a['q'],a['rury']]for k,a in V.items() if int(k[5])==i]
     if i==3:
         vs=[]
         for k,key,cnt in [('N-2.03S*','doplyw',1),('W-2.03S*','wyciag',1),('W-2.03*','lazienka',3)]:
             a=C['sauna'][key]
             vs.append([k,a[0],-a[1],a[3],cnt])
-    if vs:
-        z=tab(r,xx,z,'07    /    Wentylacja • zawory i gałęzie zgodnie z W-02 po korekcie osi','ID|X|Y|m³/h|Liczba Ø90',[68,57,57,45,65],vs)
-    for t,b in [('Odczyt','Czerwona linia przedstawia część od zasilania, niebieska od powrotu. Obie tworzą jeden ciąg bez złącz w posadzce. Cienkie dojścia w EPS, grubsza spirala w jastrychu. Inne pary tranzytowe na IS-00. Wymiary od osi 1/A.'),
-                ('Wykonanie po uzgodnieniu','PE-Xa 16 × 2. Łuki osi R82, rozstaw bazowy T z korektą na nawrotach. Długość całkowita zawiera 1,60 m na pion i podłączenie. Przejścia przez dylatacje i progi w osłonach. Sprawdzić warstwy, oznaczyć strefy bez wiercenia.'),
-                ('Nastawy','Zasilanie 36°C. Δp obejmuje rurę z założonym dodatkiem miejscowym 20%. Nastawy zaworów i rozdzielacza w tabelach PD11. Ogrzewanie oraz chłodzenie wymagają oddzielnych nastaw i blokady kondensacji.'),
-                ('Przed zakryciem','Uzgodnić przepusty w SP08 i SP10, poziomy krzyżowania oraz rozkład szczelin z wykonawcą jastrychu. Próba szczelności i zdjęcia z miarą przed wylaniem. Podstawa PW K-2, K-18, CO-02 i pomieszczenia PD10.')]:
+    for j,t in enumerate('xy'):
+        w=sorted({q[1+j] for q in vs}); l0,h0=((x,u),(y,v))[j]
+        w=[q for q in w if q-l0>sk*7 and h0-q>sk*7]
+        if w:r.wymiary([l0,*[q for n,q in enumerate(w) if n==0 or q-w[n-1]>sk*7],h0],(y-400) if j==0 else u+400,sk,t,y if j==0 else u,j='mm')
+    mini(r,30000,31,'02    /    Woda, odpływy i powietrze na całym poddaszu    •    1:100')
+    xx=527
+    z=548
+    if vs:z=tab(r,xx,z,'03    /    Wentylacja • zawory i gałęzie','ID|X|Y|m³/h|Liczba Ø90',[68,57,57,45,65],vs)
+    if i==3:
+        rows=[[k,next(a['dn'] for a in ins['fix'] if a['id']==k),*q[0],round(LineString(q).length)] for k,q in SYSTEM['odpływy'].items()]
+        z=tab(r,xx,z,'04    /    Odpływy do pionu KS1','ID|DN PW|X|Y|L rzutu mm',[68,57,57,57,60],rows)
+    z=dodaj(r,xx,z,'Warunki lokalne',lok[i])
+    for t,b in [('Ogrzewanie podłogowe','Przebieg pętli, dojścia, długości i moc pokazuje wyłącznie arkusz CO-'+room(i)+'. Tu nie ma rur ogrzewania.'),
+                ('Odczyt','ZW zielona, CWU czerwona, CYR fioletowa, odpływy brązowe. Linie wentylacji to osie wiązek. Wymiary w mm od osi 1/A, H od gotowej posadzki.'),
+                ('Przed wykonaniem','Sprawdzić w przekroju skrzyżowania wody, kanałów i rur ogrzewania. Bez otworów w konstrukcji bez zgody konstruktora i bez sufitów podwieszanych. Dostęp do rewizji i zaworów ma zostać wolny.'),
+                ('Przed zakryciem','Próba szczelności wody, próba odpływów i zdjęcia z miarą. Regulacja przepływów powietrza przy zamkniętych drzwiach. Podstawa PW K-3, K-4, WK-02, W-02 i arkusze PD11.')]:
         z=dodaj(r,xx,z,t,b)
     assert z>62,z
     koniec(r)

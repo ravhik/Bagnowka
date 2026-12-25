@@ -16,8 +16,11 @@ Każdy arkusz ma obok plik DWG.
 - 22.12.2026 — wariant S1, PIR przy styku kominka i ściany TV, klawisze przy jadalni. Prosta zabudowa, dyskretne światło bez olśnienia.
 - 22.12.2026 — akceptacja koncepcji S1 z albumu w wersji Git `65bf459`. Oznaczenie „do akceptacji” na arkuszach S1 pochodzi sprzed tej decyzji.
 
+- 25.12.2026 — klimatyzator W3 w jadalni, na ścianie WC, chłodzi salon i całą strefę dzienną (P-198). Kominek bez rozprowadzania gorącego powietrza, szczelny wkład z powietrzem z zewnątrz (P-199).
+
 ## Do koordynacji
 
+- Wybrać model wkładu i komin przed betonowaniem.
 - Przy stole rozłożonym do 3400 mm sprawdzić dostęp do KL24 z zajętym skrajnym krzesłem. Wąską choinkę zaleca się ustawić przy O5. Przy O6 blokowałaby obsługę KL24.
 - Potwierdzić mocowanie RTV i wentylację sprzętu, dobrać oprawy i sprawdzić olśnienie. Wykonać próbę PIR03 przy pracującym kominku i nawiewie. Uzgodnić rezerwę DIM2 oraz pełne trasy i obliczenia ogrzewania zgodnie z raportem S1.
 

@@ -201,7 +201,7 @@ projekt:
   wykonczenie: H03 na osi okna. Szałwia na zdejmowanej poduszce, gładki F2 na H09. Schowek pod siedziskiem pozostawić pusty dla kanału. Bez bazy
     robota i bez lustra.
   scenariusz: Opiekun idzie za dzieckiem od schodów do łazienki. Nie wstawiać konsoli przy H04. Przy D-2.03 stosować odbojnik poza pasem ruchu.
-    Otwarcie O8 sprawdzić z obniżonym siedziskiem lub dolnym polem stałym.
+    O8 ma stałe dolne pole do H 900. Nad siedziskiem skrzydło tylko uchylne, pełne otwarcie kluczem do mycia.
   sterowanie: KL15.1 K6 • KL15.2 KN1+KN2. PIR06 i PIR07 wyzwalają tylko światło drogi nocnej. Nie wyłączać ręcznie włączonego K6. Przy awarii
     PIR pozostaje klawisz.
   koordynacja: AP03 dostępny z pełnej posadzki. Sprawdzić pokrycie przy biurkach i TV przy zamkniętych drzwiach. Bez drugiego AP przed pomiarem.

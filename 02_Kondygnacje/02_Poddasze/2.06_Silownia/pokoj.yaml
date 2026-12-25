@@ -194,15 +194,44 @@ punkty:
     ster: IO2.DI16
     kabel: [PD2-CZ-PD6, 24 V do doboru, pomiar]
     funkcja: Obecność trening
+  PS24-RP1:
+    xyz: [11600, -12100, 900]
+    grupa: T
+    obwod: RP1-Q11
+    ster: —
+    kabel: [PD6-PS, —, —]
+    funkcja: Zasilacz 24 V DC 10 A + DC-UPS + akumulator 7 Ah
+    bylo_PD09: [7750, -10997, 1300]
+    cel: W szafie RP1 przy wejściu do 2.06 (P-197). Długość kabla do ponownego pomiaru.
+  ZRZUT-RP1:
+    xyz: [11600, -12300, 1000]
+    grupa: T
+    obwod: —
+    ster: RG/IO2.DO01 → K-B2 RP1 • także PMS 22 kW st. 7 (praca sieciowa) [rev2]
+    kabel: [C190, 'YTKSY 2×2×0,8', '20']
+    funkcja: 'Linia ZRZUT 24 V (fail-safe) RG → RP1: cewka K-B2 + wejście IO2.DI13'
+    bylo_PD09: [8060, -10997, 1400]
+    cel: W szafie RP1 przy wejściu do 2.06 (P-197). Długość kabla do ponownego pomiaru.
+  UP-RP1:
+    xyz: [11600, -12500, 1100]
+    grupa: T
+    obwod: —
+    ster: SW-DIN-RP1 → SW-A / SW-B (RSTP); VLAN 10/30
+    kabel: [C189 C437, U/UTP Cat.6, '18']
+    funkcja: Uplinki switcha DIN RP1
+    bylo_PD09: [7900, -10997, 1350]
+    cel: W szafie RP1 przy wejściu do 2.06 (P-197). Długość kabla do ponownego pomiaru.
 projekt:
   temat: Trening bez przestawiania urządzeń
   wykonczenie: T04 mechaniczny wg P-144. Guma na posadzce po kontroli oporu cieplnego. Dąb przy ręcznikach, grafit przy sprzęcie. Lustro T16 ze
-    ścięciem i osłoną. TV bez wnęki. Widok z T01 na ekran poza O9.
+    ścięciem i osłoną. TV bez wnęki. Widok z T01 na ekran poza O9. RP1 w zamykanej
+    szafie z blachy, kolor jak ściana, zaokrąglone krawędzie.
   scenariusz: Bieg wyłącznie przy pustym polu za pasem. Wolny gryf i tenis to odrębne tryby. Bez wymogu przesuwania urządzeń do codziennego biegu.
     Nie ćwiczyć nad głową pod szynami. O9 i kotwienie T04 wymagają próby przed zakupem.
   sterowanie: KL23 • Si1, Si2, PDLC. CZ-PD6 tylko odczyt. Wyłączenie światła ręczne, bez automatycznego wygaszenia w treningu. GN43 osobno dla
     T01. LAN07 i HD03 obok uchwytu, dostęp po odchyleniu TV.
   koordynacja: Nawiew na otwarte pole przed bieżnią, poza osią głowy biegacza. W17 nad lustrem, serwis od dołu, potwierdzić strugę i skropliny.
-    Blokada chłodzenia podłogi od punktu rosy. Bez dodatkowego obwodu wyciągu.
+    Blokada chłodzenia podłogi od punktu rosy. Bez dodatkowego obwodu wyciągu. Szafa RP1 na ramie
+    kotwionej do stropu przed wylewką, stopy między rurami CO-2.06. Przed szafą zostawić wolne 900 mm.
   widok: Południe • ekran, okno i skosy
   elementy: [T04, T01, T15, T05, T20]

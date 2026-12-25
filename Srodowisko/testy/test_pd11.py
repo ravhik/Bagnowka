@@ -1,36 +1,14 @@
-"""Regresje całego obiegu CO03 i uzgodnień instalacyjnych poddasza."""
+"""Regresje wody, sauny, szafy RP1 i okien poddasza. Podłogówka: test_podlogowka_dom.py."""
 import sys,unittest,math
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'narzedzia/pd10'))
-from obieg import *
+import yaml
+from shapely.geometry import LineString,box
+from dane_pd10 import ROOT
+C=yaml.safe_load((ROOT/'01_Baza_Domu/instalacje/poddasze_co_PD11.yaml').read_text('utf8'))
+BUD=yaml.safe_load((ROOT/'01_Baza_Domu/budynek.yaml').read_text('utf8'))
 
 class PD11(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.tr=zbuduj()
-        cls.r=hydraulika(cls.tr)
-
-    def test_warunki(self):
-        self.assertEqual([a for a in kontrole(self.tr,self.r) if a[-1]!='OK'],[])
-
-    def test_przeciecie_dojscia_nadciagiem(self):
-        t=self.tr.copy()
-        for idx in (0,1,2):
-            a=list(self.tr['11'])
-            a[idx]=LineString([(10800,12000),(10800,15300)])
-            t['11']=tuple(a)
-            self.assertTrue(any(x[0]=='Oś / obwiednia_K18' and x[-1]=='BŁĄD' for x in kontrole(t,self.r)))
-
-    def test_przeprawa_i_warstwa(self):
-        pas=LineString([(8000,13320),(18000,13320)])
-        xs=[a.intersection(pas).x for v in self.tr.values() for a in v if a.intersects(pas)]
-        self.assertEqual(sorted(xs),[14150,14200,16620,16670])
-        for k,(z,s,p) in self.tr.items():
-            self.assertEqual(z.coords[-1],s.coords[0])
-            self.assertEqual(s.coords[-1],p.coords[-1])
-            self.assertGreaterEqual(z.distance(p),REG['rozdzial_EPS_mm'])
-        with self.assertRaises(ValueError):luk([(1,1),(200,1),(200,200)],70)
-
     def test_sciany_i_piony(self):
         b=yaml.safe_load((ROOT/'01_Baza_Domu/budynek.yaml').read_text('utf8'))
         zw=LineString(C['woda']['magistrala'])
@@ -54,11 +32,21 @@ class PD11(unittest.TestCase):
         self.assertGreaterEqual(3130-(13450-b.bounds[0])*math.tan(math.pi/6),2200)
         self.assertGreaterEqual(12925-11805-C['T04_dx'],1000)
 
-    def test_bilans(self):
-        self.assertEqual(len(self.r),13)
-        for i,phi,_,cap,br,*reszta in bilans(self.r):
-            if i==3:self.assertLess(br,H['W14'])
-            else:self.assertGreater(cap,phi)
-            if i in (3,7):self.assertEqual(reszta[1],0)
+    def test_okna_nisko_nad_podloga(self):
+        # P-196, WT 2002 § 301: poniżej 0,85 m tylko pole stałe
+        for k,o in BUD['otwory'].items():
+            if o['kond']==1 and o['typ']=='okno' and 'RU' in o['podtyp'] and o['z'][0]-3230<850:
+                self.assertGreaterEqual(o.get('slemie',0)-3230,850,k)
+
+    def test_szafa_RP1(self):
+        x,y,z,u,v,h=BUD['instalacje']['urzadzenia']['RP1']['box']
+        self.assertEqual([x,-v,u,-y],C['RP1'])
+        sys.path.insert(0,str(ROOT/'Srodowisko/narzedzia/pt2'))
+        import podlogowka_dom
+        st=C['RP1_stopy'];a=st['plyta']/2
+        for rura in podlogowka_dom.model(1).rury().values():
+            for sx in st['x']:
+                for sy in st['y']:
+                    self.assertGreaterEqual(rura.distance(box(sx-a,-sy-a,sx+a,-sy+a)),45)
 
 if __name__=='__main__':unittest.main()

@@ -48,7 +48,7 @@
 - **Ogrzewanie (zasady inwestora z 2026-12-20):** rury PE-Xa 16×2 na całej posadzce, także pod witryną, komodą, kanapą i biurkiem. Przy oknach do podłogi O3 i O4 rury zagęszczone. Dwie pętle, z dojściami 85 i 71 m. Przebieg i rozstaw na `CO-1.04`.
 - **Moc:** 569 W przy stracie 558 W dla −22 °C.
 - **Skutek rur pod zabudową:** przy −22 °C posadzka pod komodą i witryną nagrzewa się do ok. 32 °C (szacunek), a panele mają zwykle granicę 27–28 °C. Cokół dostaje kratki wentylacyjne; granicę sprawdzić w karcie paneli. W całej posadzce zakaz wiercenia.
-- **Lato:** chłodzenie podłogą daje ok. 178 W, a zyski w dzień pracy to ok. 600 W (szacunek). Pokój przekroczy 26 °C — decyzja D16.
+- **Lato:** chłodzenie podłogą daje ok. 178 W, a zyski w dzień pracy to ok. 600 W (szacunek). W upały pokój przekroczy 26 °C. Inwestor przyjął to 25.12.2026 (D16, bez klimatyzacji).
 - **Wentylacja:** 60 m³/h, 720 ppm CO2 przy jednej osobie, 853 ppm przy dwóch śpiących.
 - **Elektryka:** nowy obwód `RPral-Q17` (RCBO B10) dla drukarki 3D z przekaźnikiem K-3D; pozostałe obwody istniejące. Spadki napięcia ≤ 1,2 %.
 - **Wod-kan:** w pokoju nie ma przyborów ani rur.
@@ -127,7 +127,7 @@
 - **D14** — klawisze światła i żaluzji w jednej ramce przy wejściu, każde okno osobno; bez stacji na ścianie przy biurku; gniazda biurka poziomo w linii z LAN (TAK).
 - **D15** — opcja: blok 2 × 230 V + USB-C na blacie pod monitorem, zasilany z listwy w koszu (można dokupić później; telefon i laptop ładuje USB-C monitora).
 
-- **D16 (otwarta)** — rezerwa pod klimatyzację: 2 peszle Ø40, przewód i odpływ skroplin w ociepleniu elewacji wsch., ok. 4 m od jednostki AC-Z (TAK — tania teraz, kucie elewacji później). Jednostka referencyjna MXZ-3F68 ma 3 porty, zajęte przez W2, W3 i W17 — przy zgodzie wybrać model 4-portowy przed zakupem.
+- **D16** — bez klimatyzacji i bez rezerwy w gabinecie, decyzja inwestora 25.12.2026 „na razie” (P-198). Przy późniejszej zmianie rury pójdą po elewacji.
 
 ## Błędy w bazie punktów wykryte przy projekcie (1.04 poprawione 2026-12-20)
 - N1, N2 (zasilanie żaluzji fasadowych) h 1,10 w świetle okien O3 i O4 — reguła KP-01; propozycja: puszki nad nadprożem h 2,45.

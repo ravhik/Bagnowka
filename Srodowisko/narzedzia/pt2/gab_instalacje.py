@@ -157,7 +157,7 @@ def hydraulika(m=None):
 
 
 def zyski():
-    """Zyski ciepła w upalny dzień pracy [W] — szacunek (założenia w opisie), do decyzji D16."""
+    """Zyski ciepła w upalny dzień pracy [W] — szacunek (założenia w opisie); D16 zamknięta, P-198."""
     szklo = lambda w, h: (w - .22) * (h - .22)
     s3, s4 = szklo(.9, 2.3), szklo(1.1, 2.3)
     return [

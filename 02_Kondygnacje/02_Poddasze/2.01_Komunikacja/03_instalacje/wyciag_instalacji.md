@@ -62,23 +62,21 @@ KL15.1 K6 • KL15.2 KN1+KN2. PIR06 i PIR07 wyzwalają tylko światło drogi noc
 | K6e | 1100 | 13.8 | 3000 K | ≥ 90 | IP20 |
 | K6f | 1100 | 13.8 | 3000 K | ≥ 90 | IP20 |
 
-## Sanitarne PD11
+## Ogrzewanie podłogowe
 
-[Arkusze PD11](../../Instalacje_PD11.pdf) · [Bilans i osie](../../Obliczenia_PD11.xlsx). W obszarze instalacji sanitarnych PD11 zastępuje PD10. Warianty urządzeń wymagają uzgodnienia.
+Obowiązuje arkusz CO-2.01. Wartości z tego samego modelu.
 
-| CO03 | T mm | Długość m | Przepływ l/min | ΔT K | Δp kPa | Moc otwarta W |
+| Pętla | T mm | Długość m | Przepływ l/min | ΔT K | Δp kPa | Moc pola W |
 | --- | --- | --- | --- | --- | --- | --- |
-| 01 | 120/120 | 82.59 | 0.718 | 8 | 1.86 | 371.2 |
+| CO03.01 | 150 | 47.2 | 1.08 | 4 | 2.7 | 279 |
 
-### Dane odniesienia PD10 i PW IS sprzed korekty
+Moc całej posadzki z dojściami 461 W, straty pokoju 320 W.
+
+## Woda, kanalizacja i wentylacja PD11
+
+[Arkusze](../../Instalacje_PD11.pdf) · [Osie i podejścia](../../Obliczenia_PD11.xlsx). Warianty urządzeń wymagają uzgodnienia.
 
 AP03 dostępny z pełnej posadzki. Sprawdzić pokrycie przy biurkach i TV przy zamkniętych drzwiach. Bez drugiego AP przed pomiarem. Transfer do 2.03 i 2.07, bez nawiewnika w holu.
 
 
-Parametry odniesienia CO-02. Po zmianie geometrii pól wymagane obliczenia cieplne i hydrauliczne.
-
-| Pętla | Strefa PW | Rodzaj | Rozstaw mm | PW m | PW W | PW l/h | Chłodzenie |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| CO03.01 | TS11 | podłoga | 200 | 89.4 | 320 | 37.1 | tak |
-
-TS11 w rev2 jest pomiarowy. Podział CO03.01 i .14 oraz sterowanie LS03 wymagają uzgodnienia, szczególnie wykluczenie .14 z chłodzenia.
+TS11 w rev2 jest pomiarowy. Podział CO03.01 i CO03.14 oraz sterowanie LS03 wymagają uzgodnienia, szczególnie wykluczenie strychu z chłodzenia.
