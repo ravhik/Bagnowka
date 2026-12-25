@@ -1,16 +1,25 @@
-# Ustawienia i lista kontrolna
+# Ustawienia, zasoby PBR i lista kontrolna realizmu
 
-| Pora | Ekspozycja (EV) | Balans bieli | Światło |
+## 1. Ustawienia Cycles GPU (GTX 1660 Ti 6 GB)
+- Urządzenie: **CUDA** (OptiX odrzucony na sterowniku 561.17).
+- Zarządzanie kolorem: `AgX`, look `AgX - Medium High Contrast`, `OPENIMAGEDENOISE`.
+- Próbki: podgląd roboczy `48–64 spp` (`1200 px`), finał `140–220 spp` (`1920 px`, `adaptive_threshold = 0.01`, `sample_clamp_indirect = 5.0`).
+
+| Pora | Ekspozycja (EV) | Balans bieli | Światło i kontrast |
 |---|---|---|---|
-| dzień | −0,95 + korekta widoku | 5450 K, tint 17 | słońce 5200 K + HDRI |
-| wieczór | +2,15 | 3700 K, tint ujemny | tylko oprawy projektu, poziomy ze sceny |
-| spiżarnia (sztuczne) | +1,0 | 4500 K | Sp1, Sp2 |
-| makieta z góry | −0,35 | 5450 K | miękkie słońce |
+| dzień (okno) | `-0,65` .. `-0,35` | `5450 K`, tint `0..8` | Słońce kierunkowe (`SUN 5200K`) + `Portal` w oknie + HDRI z zielenią 3D za oknem; ZERO płaskich paneli zalewających cienie |
+| wieczór | `-0,10` .. `+0,35` | `3800–4300 K` | Wyłącznie oprawy projektu i profile LED (kierunkowe `SPOT`/`AREA` o realnej szerokości), wyraźny kontrast światła i cienia |
+| serwis (otwarte szafy) | `-0,30` .. `0,00` | `4800 K` | Światło dzienne + realne oprawy sufitowe pokoju |
 
-Widoki V01–V10 i GORA są zdefiniowane w `render.py` (`WIDOKI`).
+## 2. Lokalne zasoby PBR i 3D CC0 (do wykorzystania w scenach)
+- **Drewno PBR 2K:** `Srodowisko/biblioteka/zewnetrzne/polyhaven/oak_veneer_01/` (`oak_veneer_01_diff_2k.jpg`, `oak_veneer_01_nor_gl_2k.jpg`, `oak_veneer_01_rough_2k.jpg`) — używać z `Box`/`UV` mapowaniem zorientowanym wzdłuż słoja każdego elementu.
+- **Zieleń 3D za oknem:** `Srodowisko/biblioteka/zewnetrzne/polyhaven/tree_small_02/`, `shrub_04/` (import `gltf` za szybą + płaszczyzna trawnika/ogrodu — eliminuje sztuczne tło z HDRI!).
+- **Dekoracje CC0:** `potted_plant_04`, `ceramic_vase_02`, `wooden_cutting_board`.
 
-**Oceń wzrokowo:** czy piony są pionowe · czy fugi, uchwyty i szczeliny są widoczne · czy drewno ma skalę usłojenia (nie powtarza się, biegnie wzdłuż elementu) · czy cień i światło mają źródło · czy przedmioty stoją, a nie wiszą · czy tło za oknem nie wygląda jak makieta · czy czerń nie jest dziurą, a biel plamą.
-
-**Znane poprawki z pilotażu:** zielona dominanta od ogrodu → tint 17; pomarańczowy wieczór → balans 3700 K; żywopłot z bryły wyglądał sztucznie → osobne liście; membrana głośnika zasłonięta krążkiem → pierścień z otworem.
-
-**Sprzęt:** GTX 1660 Ti 6 GB. CUDA działa; OptiX odmawia kompilacji ze sterownikiem 561.17 (aktualizacja sterownika to decyzja użytkownika). Widok 1920 px / 220 próbek: ok. 2–5 min.
+## 3. Bezwzględna lista kontrolna przed oddaniem renderu
+1. **Brak kanciastych brył:** ubrania, ręczniki, kosze, deski, żelazka, AGD, armatura, rozdzielnice i rozdzielacze CO mają realistyczny detal i fazy krawędzi.
+2. **Głębia i cienie kontaktowe:** widoczny `Ambient Occlusion` w narożnikach ścian, przy cokole, pod szafkami i w szczelinach `2–3 mm` między frontami.
+3. **Brak przepaleń:** białe/beżowe ściany i fronty nie zlewają się w jedną jasną plamę; widać fakturę tynku, fugi płytek i usłojenie drewna.
+4. **Szkło i odbicia:** szyba pralki/suszarki pokazuje przyciemnione wnętrze bębna (nie odbija jak lustro!), szyby okienne mają uszczelki EPDM i naturalne odbicie.
+5. **Kadrowanie:** pionowe piony, brak uciętych lub zasłaniających obiektyw drzwi/ścian, pełna widoczność pokazywanego rozwiązania.
+6. **Zgodność 1:1 z SSOT i wymaganiami inwestora:** każdy mebel, punkt elektryczny, sanitarny i otwór dokładnie w pozycji z rysunków CAD.
