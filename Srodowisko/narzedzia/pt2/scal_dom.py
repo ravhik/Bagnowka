@@ -38,9 +38,28 @@ def load_yaml(p: Path) -> dict:
     return yaml.safe_load(p.read_text('utf8')) or {}
 
 
+class KatalogLoader(yaml.SafeLoader):
+    """Duplikat m.in. pola źródła w YAML domyślnie nadpisuje poprawną wartość."""
+    def construct_mapping(self, node, deep=False):
+        seen = set()
+        for key, _ in node.value:
+            if key.value in seen:
+                raise ValueError(f'Katalog • powtórzone pole {key.value} w wierszu {key.start_mark.line+1}')
+            seen.add(key.value)
+        return super().construct_mapping(node, deep=deep)
+
+
+def katalog_z_tekstu(raw: str) -> dict:
+    kat = yaml.load(raw, Loader=KatalogLoader)
+    for symbol, produkt in kat['produkty'].items():
+        if not str(produkt.get('zrodlo') or '').strip():
+            raise ValueError(f'Katalog • {symbol} bez źródła')
+    return kat
+
+
 def scal_parter() -> tuple[dict, list[tuple[Path, dict]]]:
     std = load_yaml(D_BAZA / 'standardy.yaml')
-    kat = load_yaml(D_BAZA / 'katalog_produktow.yaml')
+    kat = katalog_z_tekstu((D_BAZA / 'katalog_produktow.yaml').read_text('utf8'))
     wk = load_yaml(D_INST / 'wod_kan.yaml')
     co = load_yaml(D_INST / 'ogrzewanie_co.yaml')
     wm = load_yaml(D_INST / 'wentylacja_ac.yaml')
@@ -148,7 +167,8 @@ def odswiez_wyciagi(Y: dict, pokoje: list[tuple[Path, dict]], teren: tuple | Non
                    "|---|---|---|---|---|---|---|"]
             for k, v in san_pts:
                 yn = lambda b: 'TAK' if b else '—'
-                md.append(f"| `{k}` | {v['opis']} | DN{v['dn']} | {yn(v['zw'])} / {yn(v['cw'])} / {yn(v['cyrk'])} | {v['h']} | {v['pion']} | {v['zrodlo']} |")
+                dn = '—' if kod=='1.14' and not v['dn'] else f"DN{v['dn']}"
+                md.append(f"| `{k}` | {v['opis']} | {dn} | {yn(v['zw'])} / {yn(v['cw'])} / {yn(v['cyrk'])} | {v['h']} | {v['pion']} | {v['zrodlo']} |")
         else:
             md.append("_Brak przyborów WOD-KAN w tym pomieszczeniu._")
 
@@ -159,7 +179,14 @@ def odswiez_wyciagi(Y: dict, pokoje: list[tuple[Path, dict]], teren: tuple | Non
             for cid, c in co_pts:
                 md.append(f"| `{cid}` | {c['rozdz']} | {c['typ']} | {c['rozstaw']} mm | {c['dl_m']} m | {c['q_w']} W | {'TAK' if c.get('chlodz') else 'NIE'} | {c['ts']} ({c['listwa']}) |")
         else:
-            md.append("_Brak pętli CO._")
+            md.append("_Brak pętli CO._" if kod!='1.14' else "_PW IS nie przewiduje własnej pętli grzewczej w 1.14._")
+        if kod=='1.14' and 'CO01' in pts:
+            links = [(k, c) for k, c in sorted(Y['ogrzewanie'].items()) if c['rozdz']=='CO01']
+            md.extend(["", f"### Rozdzielacz CO01 w 1.14 zasilający inne pomieszczenia ({len(links)} pętli)", "",
+                       "| Pętla | Pokój | Moc | Długość PW | Sterowanie | Chłodzenie |","|---|---|---|---|---|---|"])
+            for cid, c in links:
+                md.append(f"| `{cid}` | {c['pom']} | {c['q_w']} W | {c['dl_m']} m | {c['ts']} • {c['listwa']} | {'TAK' if c.get('chlodz') else 'NIE'} |")
+            md.extend(["",f"Razem **{sum(c['q_w'] for _,c in links)} W**. Odcinki od szafki i podział stref wg [IS-1.14](IS-1.14_T1.pdf). Długości końcowe po wyznaczeniu całych pętli w pokojach."])
 
         md.append(f"\n## 4. Wentylacja / Rekuperacja ({len(wm_pts)} punktów)")
         if wm_pts:

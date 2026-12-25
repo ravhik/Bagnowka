@@ -10,7 +10,7 @@ import podlogowka_dom as M
 
 PLIK = M.ROOT / "01_Baza_Domu/instalacje/ogrzewanie_co.yaml"
 # P-193, P-194: pętle przeniesione z CO02 zachowują czujnik, strefę i chłodzenie; numery w STARE znikają z bazy
-STARE = {"CO02.01": "CO01.06", "CO02.12": "CO01.07", "CO02.13": "CO01.08"}
+STARE = {"CO02.01": ("CO01.06", "LS01.Z5"), "CO02.12": ("CO01.07", "LS01.Z1"), "CO02.13": ("CO01.08", "LS01.Z1")}
 NOWE = {"CO02.06": ("nastawa ręczna", "bez siłownika")}
 
 
@@ -32,9 +32,9 @@ def tekst():
     t = t.replace("\r\n", "\n")
     bl = re.split(r"(?m)^(?=  CO0\d\.\d\d:\n)", t)
     glowa, bl = bl[0], {re.match(r"  (CO0\d\.\d\d)", b).group(1): b for b in bl[1:]}
-    for a, b in STARE.items():
+    for a, (b, ls) in STARE.items():
         if a in bl:
-            bl[b] = re.sub(r"(?m)^    listwa: .*$", "    listwa: LS01, strefa do nadania", bl.pop(a).replace(a, b).replace("rozdz: CO02", "rozdz: CO01"))
+            bl[b] = re.sub(r"(?m)^    listwa: .*$", f"    listwa: {ls}", bl.pop(a).replace(a, b).replace("rozdz: CO02", "rozdz: CO01"))
     for k, w in wartosci().items():
         if k not in bl:
             ts, ls = NOWE[k]

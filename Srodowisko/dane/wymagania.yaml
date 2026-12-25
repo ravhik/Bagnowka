@@ -1,4 +1,9 @@
 # Wymagania sprawdzane automatycznie (narzedzia/bagnowka/kontrola.py, oswietlenie.py). Każde ma źródło. Wartości w mm, lx.
+komunikacja_parteru:
+  korytarz_mm: 1200  # cel projektowy dla stałego przejścia w 1.02
+  glowna_droga_mm: 900  # .claude/skills/uklady-funkcjonalne/SKILL.md
+  droga_z_taca_mm: 750  # bagnowka/scenariusze.py
+  dostep_do_kl24_mm: 600  # sylwetka w scenariuszu S1
 oswietlenie:
   wsp_utrzymania: 0.8
   wsp_odbicia: 0.5
@@ -118,3 +123,18 @@ garaz_g3:
   rezerwa_rzad: 20  # rev2 E14 i E15.2, niezależnie od 30% w całej RG
   zapas_poe: 25
   luz_bess_pv: 300  # założenie do potwierdzenia po wyborze urządzeń
+
+technika_t1:
+  # DTR S1156 s. 6, E15.2, D1–D3, P-19, próba projektowa T1
+  serwis_pc: 800
+  bok_pc: 50
+  solanka_od_szaf: 1000
+  odstep_woda_sondy: 650
+  wolne_proc: 30
+  pojemnosc_rzedu: 24
+  osoba: 600
+  swiatlo_d3: 800
+  czujka_lampa: 500
+  oprawa_went: 400
+  cwu_przewoz: 700
+  zapas_poe_proc: 25

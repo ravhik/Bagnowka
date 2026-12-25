@@ -100,22 +100,22 @@ smarthome_pt02:
 - szafa: RPral
   modul: RPral/IO1
   typ: boneIO ESP 32x10A (P-19)
-  zajetosc: DI 13/32 • DO 10/32
-  rez_pct: 59.4
+  zajetosc: DI 14/32 • DO 10/32
+  rez_pct: 56.2
   cel: OK (≥30%)
-  zakres: K1 wiatrołap, K4 korytarz, KN-P1/P2, Pr1 pralnia; 1.04 — DO06 G1 (SW1 DIM2), DO07 LN01/LN01b, DO09 GN8a, DO10 K-3D, DO11 G6; DI09 SATEL PIR02, DI10–DI13 gabinet
+  zakres: K1 wiatrołap, K4 korytarz, KN-P1/P2, Pr1 pralnia; 1.04 — DO06 G1 (SW1 DIM2), DO07 LN01/LN01b, DO09 GN8a, DO10 K-3D, DO11 G6; DI09 SATEL PIR02, DI10–DI13 gabinet, DI14 BOOST pralni
 - szafa: RPral
   modul: RPral/IO2
   typ: boneIO ESP 32x10A (P-19)
-  zajetosc: DI 13/32 • DO 10/32
-  rez_pct: 59.4
+  zajetosc: DI 17/32 • DO 10/32
+  rez_pct: 46.9
   cel: OK (≥30%)
-  zakres: Ł1/Ł2/W1 łazienka 1.05, Ga3 garderoba, SM2/3/5/LN02 sypialnia, WC1/3
+  zakres: 'DI01–06 łazienka 1.05, DI07 i DI12–17 sypialnia, DI08 i DI11 WC, DI09 garderoba, DI10 MW3; DO: Ł1/W1 łazienka, Ga3 garderoba, SM1/2/3/5/9 sypialnia, WC1/3'
 - szafa: RPral
   modul: RPral/IO3
   typ: boneIO ESP 32x10A (P-19)
-  zajetosc: DI 11/32 • DO 8/32
-  rez_pct: 65.6
+  zajetosc: DI 10/32 • DO 8/32
+  rez_pct: 68.8
   cel: OK (≥30%)
   zakres: Napędy N1/N2 (gabinet, DI01–DI04 osobno dla O3 i O4, DI10 Dobranoc), N3/N4 (sypialnia), DI09 WIATR, DI11 zrzut B2
 - szafa: RPral
@@ -123,15 +123,22 @@ smarthome_pt02:
   typ: boneIO Dimmer LED 8CH
   zajetosc: CH 5/8 • IN 5/8
   rez_pct: 37.5
-  cel: OK (PT02!)
-  zakres: Ł3 (CH1-2), WC2 (CH3-4), K2 lustra 1.01 (CH5 przeniesione z PWM2!)
+  cel: OK (≥30%)
+  zakres: Ł3 (CH1-2), WC2 (CH3-4), Ł6-LED (CH5); IN1 i IN5 KL5, IN2 KL9, IN3 MW3, IN4 MW4
 - szafa: RPral
   modul: RPral/PWM2
   typ: boneIO Dimmer LED 8CH
-  zajetosc: CH 4/8 • IN 5/8
+  zajetosc: CH 4/8 • IN 4/8
   rez_pct: 50.0
-  cel: OK (PT02!)
-  zakres: SM4 karnisz 1.07 (CH1), SM7 TV 1.07 (CH4-5), G5 witryna 1.04 (CH8); CH2-3 wolne po G3a/b. Baza punktów ma inny przydział K2, SM4 i SM7 — P-181
+  cel: OK (≥30%)
+  zakres: K2 lustra 1.01 (CH1-2), Ł2 lustro 1.05 (CH3), G5 witryna 1.04 (CH8); IN1 KL1, IN5 MW1, IN6–7 gabinet
+- szafa: RPral
+  modul: RPral/PWM3
+  typ: boneIO Dimmer LED 8CH
+  zajetosc: CH 4/8 • IN 2/8
+  rez_pct: 50.0
+  cel: OK (≥30%)
+  zakres: 'Sypialnia 1.07: SM4 karnisz (CH1-2), SM7 TV (CH3), SM8 boazeria (CH4); IN1 KL8, IN2 KL6 i KL7. Nowy moduł, P-211'
 - szafa: RPral
   modul: RPral/DIM1
   typ: Shelly Pro Dimmer 2PM
@@ -158,8 +165,8 @@ pytania_inwestora:
     wplyw: Przy grubości 24 cm powtórzyć próby przejść i dobór zamocowań do SW09.
   - id: Q-K3
     temat: Lokalizacja rozdzielnic E15.1 vs E15.2
-    pytanie: Czy przyjąć G3 na bazie E15.2 (RG-E, RG-A i R-AUT jako sekcje wspólnej RG w 1.14, obok SATEL i RACK 32U)?
-    wplyw: Układ ścian technicznych 1.14 i 1.15 oraz trasy WLZ i obwodów.
+    pytanie: Czy przyjąć T1 wg E15.2 w 1.14 (RG 672 M, RACK 42U, osobna rama SATEL z zamianą 64 Plus na 128 Plus, chłodzenie techniczne)?
+    wplyw: Układ 1.14 i 1.15, trasy WLZ i obwodów. T1 proponuje R-AUT/PWM3 dla kuchni, DIM4 dla S2 i IO2.DI09/10 dla tac wg arkusza 24. Po akceptacji zaktualizować 1.09–11 i firmware.
   - id: Q-K4
     temat: Zgody konstrukcyjne i sanitarne Z-1..Z-10 + WK-01
     pytanie: 'Zlecenie projektantom IS/WK pisemnego zatwierdzenia: przesunięcia pionu S1 (Z-3 — blokada drzwi D4!), poszerzenia

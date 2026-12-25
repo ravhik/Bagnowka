@@ -195,7 +195,7 @@ def calc_electrical_and_lighting():
         # (obwod, opis, U_V, fazy, P_W, L_m, S_mm2, zabezp, cel_pct)
         # numer obwodu, zabezpieczenie, przekrój i moc wg rev2 (00_Wejscie/.../Zestawienia/Obwody.csv) — poprawione 2026-12-18 (kontrola KT-04:
         # było RG-Q04 → RPral, RG-Q07 → wallbox, RG-Q05 → pompa ciepła, RG-Q01 C25/6 mm², RA-Q21 2,5 mm²); długości L — założenia PT02
-        ('WLZ',    'Złącze ZK → RG-E (1.14 G3, długości tras rev2 do korekty)',               400, 3, 22000, 18, 16.0, '32A gG',  0.5),
+        ('WLZ',    'Złącze ZK → RG-E (1.14 T1, długości tras rev2 do korekty)',               400, 3, 22000, 18, 16.0, '32A gG',  0.5),
         ('RG-Q01', 'WLZ wewnętrzny RG-E → R-AUT (1.14), sekcja N', 400, 3, 18000, 12, 10.0, 'C40 3P',  1.0),
         ('RG-Q33', 'WLZ wewnętrzny RG-E → RPral (1.03), B1 + B2',  400, 3, 10000, 22,  6.0, 'C25 3P',  1.0),
         ('RG-Q03', 'Wallbox W8 (1.15, 11 kW 3F)',           400, 3, 11000,  9,  6.0, 'C20 3P',  3.0),
@@ -298,11 +298,12 @@ def calc_ergonomics():
     # Biurko O01: y=-4620..-3820 (d=800); Fotel O02: y=-5340; Sofa O03 rozłożona (2000×1950): y=-7350..-5400 -> przejście między fotelem/biurkiem a rozłożoną sofą = 780 mm!
     from pralnia_funkcja import scenariusze_pralni
     from garaz_g3 import scenarios, technical_scenario
+    from komunikacja import Komunikacja
     scenariusze = [
         ['SC-01', '1.01', 'Wejście z zakupami przez Dz1 do 1.10/1.11',           1420, 900,  'OK', 'Swobodny pas 1,42 m między ścianą zach. a konsolą E01'],
         ['SC-02', '1.12', 'Powrót dzieci ze szkoły — śluza i szafy E10–E12',   1760, 1200, 'OK', 'Otwarte pole 176×116 cm w układzie U, drzwi na magnes'],
         ['SC-03', '1.01/1.15', 'Przejście z garażu D-1.15a do kuchni',          950, 800,  'OK', 'Bezpośrednia trasa 1.15 → 1.01 → 1.10 → 1.11'],
-        ['SC-04', '1.02', 'Komunikacja dzienna / nocna w holu 1.02',           1320, 1200, 'OK', 'Brak przeszkód meblowych, ciągły gres P1'],
+        *Komunikacja().project_rows(),
         *scenariusze_pralni(M),
         ['SC-08', '1.04', 'Praca przy biurku 160×80 (odsunięcie fotela O02)',  1180, 900,  'OK', 'Pełna strefa obrotu fotela ergonomicznego i dostęp do regału O06'],
         ['SC-09', '1.04', 'Wideokonferencja (tło O06+O07, brak olśnienia O4)',  980, 800,  'OK', 'Okna bokiem do monitora, dolna część O06 zamknięta, panel akustyczny O07'],
@@ -315,10 +316,9 @@ def calc_ergonomics():
         ['SC-16', '1.08', 'Korzystanie z WC W02 i umywalki 86 cm W03',          820, 750,  'OK', 'Komfortowe pole przed miską i umywalką przy drzwiach D-WC otw. na zewn.'],
         ['SC-17', '1.09', 'Jadalnia do O5 przy foteliku', przejscie['mm'], przejscie['prog'], 'OK', 'S1 / Sofia i podnóżek'],
         ['SC-18', '1.09', 'Serwis RTV, szuflada otwarta', salon.wiersze()[5][2], 750, 'OK', 'S1 / wysuw 400'],
-        ['SC-19', '1.10', 'Zajmowanie miejsc przy stole 200/340 i wyjście O6',  950, 800,  'OK', 'P4 F: oś stołu x=8250, wolny pas do tarasu między hokerami a stołem'],
         ['SC-20', '1.10', 'Wyjazd robota Roborock z garażu ZS-3 bez przesuwania krzeseł', 3480, 1000, 'OK', 'P4 F: garaż w osi wolnego pasa 3,48 m'],
         ['SC-21', '1.11', 'Jednoczesna praca 2 osób w kuchni (płyta + zlew + wyspa)', 1180, 1050, 'OK', 'P4 F: 118 cm między ciągiem KA a półwyspem KC; piekarnik Slide&Hide'],
-        ['SC-22', '1.13', 'Wejście do spiżarni D4 z zakupami (Z-1: 849 mm / baza 699 mm)', 849, 750, 'WARUNKOWE (Z-1/Z-3)', 'Wymaga zgody Z-3 (pion S1) i Z-1 (otwór 95 cm); bez Z-1 światło 699 mm'],
+        ['SC-22', '1.13', 'Wejście do spiżarni D4 z zakupami (otwór 95 cm, P-203)', 860, 750, 'WARUNKOWE (Z-1)', 'Otwór 95 cm przyjęty przez inwestora, potwierdza projektant PB; pion S1 poza spiżarnią (P-192)'],
         technical_scenario(M,pts),
         *scenarios(M,pts),
     ]
@@ -611,10 +611,19 @@ def export_product_and_cost_tables():
                 8 if pid == 'SH-BONEIO-32' else (4 if pid == 'SH-BONEIO-PWM' else (
                     4 if pid == 'SH-SHELLY-DIM' else (42 if pid == 'OSW-AQ-DL-3000' else (
                         10 if pid == 'OSW-AQ-DL-DW' else (85 if pid == 'EL-SIMON55' else 1))))))))
+        if pid in {"EL-RG-G3", "EL-RACK-G3", "EL-RACK-22U", "EL-SZAF-RGE", "EL-SZAF-RGA", "EL-SZAF-RAUT", "EL-SATEL-64"}:
+            qty = 0  # wariant T1 do uzgodnień, stare obudowy i centrala poza tym zestawieniem
+        # Pozycje T1. Liczby dla całego parteru obejmują istniejące RPral i proponowane PWM3/DIM4.
+        if pid in ('SH-BONEIO-32', 'SH-BONEIO-PWM','SH-SHELLY-DIM'):
+            prefix = {'SH-BONEIO-32':'IO','SH-BONEIO-PWM':'PWM','SH-SHELLY-DIM':'DIM'}[pid]
+            pral = sum(x['modul'].startswith('RPral/'+prefix) for x in Y['smarthome_pt02'])
+            qty = pral + {'IO':5, 'PWM':6, 'DIM':4}[prefix]
+        qty = {'IT-AMP-T1':3, 'IT-SW-DIN-T1':2}.get(pid,qty)
         c_unit = int(v.get('cena_pln', 0))
         c_tot = c_unit * qty
         tot_cost += c_tot
-        prod_rows.append([pid, v['kat'], v['prod'], v['model'], v['wym'], v['mat'], qty, 'szt.', c_unit, c_tot, v['status'], v['zrodlo']])
+        net = (c_unit, c_tot) if 'cena_pln' in v else ('brak wyceny', '—')
+        prod_rows.append([pid, v['kat'], v['prod'], v['model'], v['wym'], v.get('mat', 'do potwierdzenia'), qty, 'szt.', *net, v['status'], v['zrodlo']])
     save_csv(
         'Produkty_i_Kosztorys_PT02',
         'ID|Kategoria|Producent|Model|Wymiary mm|Materiał|Ilość|J.m.|Cena orient. PLN|Wartość orient. PLN|Status wyboru|Źródło',
@@ -633,7 +642,14 @@ def export_product_and_cost_tables():
 
 
 if __name__ == '__main__':
+    from technika_t1 import distribution, spatial, heat
+    from bilans_t1 import verify
+    faults = spatial()
+    if faults:
+        raise ValueError(faults)
     h_res = calc_heating()
+    h_res['T1_P1_l_h'] = round(sum(heat()['flows']),1)
+    h_res['T1_szafy'] = distribution()[2]
     v_res = calc_ventilation()
     s_res = calc_sanitary()
     e_res = calc_electrical_and_lighting()
@@ -644,7 +660,7 @@ if __name__ == '__main__':
         'ogrzewanie': h_res, 'rekuperacja': v_res, 'sanitarne': s_res,
         'elektryka_oswietlenie': e_res, 'ergonomia': erg_res,
         'esphome_walidacja': {k: v.get('ok') for k, v in sh_res.items()},
-        'produkty': p_res,
+        'produkty': p_res, 'technika_T1': verify(),
     }
     save_json('podsumowanie_obliczen_PT02', summary, KONT_DIR)
     print(json.dumps(summary, ensure_ascii=False, indent=2))

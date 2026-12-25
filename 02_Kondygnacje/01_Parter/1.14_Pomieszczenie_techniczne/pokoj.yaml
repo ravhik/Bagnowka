@@ -2,7 +2,7 @@ pomieszczenie: '1.14'
 nazwa: Pomieszczenie techniczne (maszynownia)
 kondygnacja: Parter
 powierzchnia_m2: 7.83  # PB
-status: G3 — wspólnie z 1.15, E15.2 do uzgodnienia
+status: T1 • E15.2 rozwinięcie G3 do decyzji, bez zgody na montaż
 posadzka:
   kod: P4
   mat: gres_tech
@@ -16,9 +16,10 @@ posadzka:
   - -9425
   opis: Gres techniczny antypoślizgowy R11 60×60 szary
 meble:
-  RG: ['1.14', szafa_rge, 135, -8130, 500, 1100, 2200, E, 'Wspólna szafa wolnostojąca, oddzielne sekcje RG-E, RG-A i R-AUT. 2 pola po 13 rzędów 24M, dostęp frontowy', I, EL-RG-G3]
-  SATEL: ['1.14', szafka_sat, 515, -8550, 120, 400, 1900, E, 'INTEGRA 64 Plus, natynkowo na ramie instalacyjnej z licem przy RG, +1500…1900', I, EL-SATEL-64]
-  RACK: ['1.14', szafa_rack, 135, -9180, 600, 600, 2000, E, 'RACK 19″ 32U na cokole +400, front na wschód, urządzenia płytkie', I, EL-RACK-G3]
+  RG: ['1.14', szafa_rge, 135, -8230, 500, 1200, 2350, E, 'T1 sekcje RG-E, RG-A i R-AUT, dwa pola 600 po 14×24 M. Fronty zdejmowane', I, EL-RG-T1]
+  SATEL: ['1.14', szafka_sat, 485, -8570, 150, 330, 2360, E, 'T1 rama wolnostojąca, trzy poziomy obudów, miejsce P04 od dołu', I, EL-SAT-T1]
+  RACK: ['1.14', szafa_rack, 135, -9190, 700, 600, 2250, E, 'T1 42U + cokół 200, front demontowalny, górny wywiew', I, EL-RACK-T1]
+# Bazowe grupy E14 i porównanie historyczne G3. Aktualny wariant poniżej.
 technika_g3:
   rg: {pola: 2, rzedy: 13, moduly: 24, skok: 125, rezerwa_proc: 30, obsluga: 1000}
   rack: {U: 32, cokół: 400, obsluga: 700, pp: 3, porty_pp: 24, sw_a: 48, sw_b: 48, poe_W: 480}
@@ -81,3 +82,201 @@ technika_g3:
     - [28, 1, Przełącznica FO i ONT]
   wentylacja: panel dachowy poza przestrzenią U, wymagany dostęp od góry
   poe_zalozenia_W: {AP: [4, 25], CAM: [7, 15], FT: [1, 12], PN: [4, 12], HA1: [1, 15], ZB: [1, 5], ANT2: [1, 12], WD1: [1, 15]}
+
+technika_t1:
+  # Obwiednie koordynacyjne, XYZ w mm. Osiem urządzeń głównych i szafy w budynek.yaml.
+  pomocnicze:
+    NW-CO: [2370, -7380, 1710, 2690, -7060, 2270, naczynie CO 25 l]
+    NW-DZ: [1895, -9310, 2020, 2315, -8890, 2530, naczynie solanki 50 l na wsporniku]
+    NW-W: [3150, -8770, 1780, 3470, -8450, 2340, naczynie przepływowe CWU 25 l]
+    HX: [3000, -7825, 1770, 3350, -7275, 2340, wymiennik i grupa pasywna]
+    P1: [2730, -7270, 1720, 3080, -7030, 2270, pompa wtórna i rozdział]
+    CYR: [3280, -8310, 1790, 3550, -7920, 2330, mieszanie i powrót CWU]
+    QS-PC: [2555, -7115, 1365, 2715, -7015, 1575, rozłącznik serwisowy W5]
+    OC: [2350, -7395, 1600, 2960, -7015, 1630, taca i osłona IP nad panelem północnym]
+    OD: [870, -9425, 0, 890, -9195, 2080, pełny ekran boczny solanki]
+    TD: [1000, -9420, 0, 1600, -9220, 60, taca sześciu przejść z uszczelnieniami]
+    GN31: [2355, -7115, 1370, 2535, -7015, 1490, podwójne z klapą]
+    GN30: [2760, -7115, 1370, 2870, -7015, 1490, z klapą]
+    PC-AUT: [2800, -7115, 1130, 2890, -7015, 1290, puszka serwisowa]
+    M1: [2110, -7190, 0, 2290, -7030, 60, przejście magistrali CO01 w posadzkę]
+    AC-T: [960, -9420, 2170, 1830, -9120, 2540, rezerwa całorocznego chłodzenia]
+    DZ-F: [1040, -9420, 1190, 1580, -9210, 1660, filtr płukanie i zawór bezpieczeństwa]
+    T02: [2785, -8820, 2600, 3105, -8740, 2800, cztery osłony 75 do uzgodnienia z WK]
+  # Widok od dołu, numer U, wysokość, opis, głębokość urządzenia (limit z założenia lub karta).
+  rack_u:
+    - [1, 2, UPS online 2 kVA, 410]
+    - [3, 2, Bateria BP A48R, 510]
+    - [5, 1, PDU 1 • UPS 12 gniazd, 180]
+    - [6, 1, PDU 2 • audio N, 180]
+    - [7, 2, NVR ONVIF RAID1, 450]
+    - [9, 1, NAS RS422+, 328]
+    - [10, 1, HA / MQTT na SSD, 300]
+    - [12, 2, Amp 1 • kuchnia, 190]
+    - [14, 2, Amp 2 • łazienka, 190]
+    - [16, 2, Amp 3 • jadalnia, 190]
+    - [18, 1, Wentylacja audio, 300]
+    - [21, 1, SPD LAN • 16 torów, 180]
+    - [22, 1, PP49–72, 180]
+    - [23, 1, SW-B • LAN 48, 440]
+    - [24, 1, Organizator, 100]
+    - [25, 1, PP25–48, 180]
+    - [26, 1, SW-A • PoE 48, 400]
+    - [27, 1, Organizator, 100]
+    - [28, 1, PP01–24, 180]
+    - [29, 1, Router / firewall, 350]
+    - [30, 1, Przełącznica FO + ONT, 300]
+    - [31, 1, Alarm T/RH i wentylatory, 200]
+  rack: {U: 42, cokół: 200, front: 100, front_U1_4: 50, tyl: 130, tyl_UPS: 200, poe_W: 600, sw_a: 48, sw_b: 48, pp: 3, porty_pp: 24}
+  # Rozszerzenia względem 26 grup G3. Pozycje rezerwowane celowo wliczone w zajętość.
+  din:
+    A06: [3, T1-QT chłód]
+    A08: [3, T1-QA audio]
+    A10: [4, zasilanie KD]
+    A12: [6, sprzętowe blokady PC]
+    A11: [3, RA-Q29 półwysep]
+    A14: [19, 'K-N5…8 i przekaźniki pośrednie']
+    B07: [-4, przeniesienie SW do B12]
+    B09: [2, szerszy SW]
+    B14: [10, LZ2 i ochrona 24 V]
+    B11: [8, RA PWM3 i przegroda]
+    B12: [12, SG i EVU oraz SW-RA]
+    B13: [10, punkt rosy i dwa alarmy tac]
+  # Numery to grupy z G3. Poniżej kolejność montażu, główne odłączenie A01 na +1400.
+  montaz_od_gory:
+    A: [A14, A08, A09, A10, A04, A01, A02, A03, A05, A06, A07, A11, A12, A13]
+    B: [B14, B11, B12, B13, B01, B02, B03, B04, B05, B09, B10, B06, B07, B08]
+  osie_od_dolu:
+    A: [360, 490, 620, 750, 880, 1010, 1140, 1270, 1400, 1530, 1660, 1790, 1920, 2070]
+    B: [320, 455, 590, 740, 890, 1040, 1190, 1340, 1490, 1640, 1790, 1940, 2090, 2240]
+  # Korytarze poziome mierzone po osi w mm. Punkty krańcowe wymagają tras pionowych do króćców.
+  trasy:
+    DZ1: [2590, 82, [[1910,-9360],[1910,-8135],[2860,-8135],[2860,-7335],[3452,-7335]]]
+    DZ2: [2590, 82, [[2020,-9360],[2020,-8260],[3220,-8260],[3220,-7665],[3452,-7665]]]
+    CO-Z: [2690, 66, [[3452,-7255],[3452,-7160],[2010,-7160]]]
+    CO-P: [2690, 66, [[3452,-7740],[3280,-7740],[3280,-7260],[2010,-7260]]]
+    BUF-Z: [2380, 64, [[2290,-7410],[2920,-7410],[2920,-7195]]]
+    BUF-P: [2380, 64, [[2290,-7500],[2770,-7500]]]
+    P1-Z: [2380, 64, [[3000,-7235],[3000,-7500],[2870,-7500],[2870,-7870],[3500,-7870],[3500,-8660],[3720,-8660]]]
+    P1-P: [2380, 64, [[2770,-7660],[2770,-7960],[3410,-7960],[3410,-8750],[3720,-8750]]]
+    ZW: [2320, 52, [[2380,-8900],[2380,-7980],[1705,-7980],[1705,-7360]]]
+    ZM-W: [2230, 52, [[1705,-7560],[1705,-7860],[3070,-7860],[3070,-8390],[3530,-8390],[3530,-8700],[3720,-8700]]]
+    CWU: [2140, 60, [[2980,-8310],[2980,-8375],[3500,-8375],[3500,-8410],[3720,-8410]]]
+    CYR: [2050, 48, [[3110,-8280],[3110,-8339],[3560,-8339],[3560,-8760],[3720,-8760]]]
+    ZAS-Z: [1660, 62, [[3452,-7590],[3030,-7590],[3030,-8200]]]
+    ZAS-P: [1660, 62, [[3452,-7740],[3120,-7740],[3120,-8200]]]
+    SKR: [2150, 32, [[1800,-9215],[1850,-9215],[1850,-8860],[2250,-8860]]]
+    ZG2-Z: [-100, 40, [[1950,-7140],[945,-7140],[945,-6600]]]
+    ZG2-C: [-150, 40, [[3150,-8050],[1020,-8050],[1020,-6600]]]
+    CO01-Z: [2310, 46, [[2810,-7220],[2318,-7220]]]
+    CO01-P: [2310, 46, [[2980,-7140],[2318,-7140]]]
+    OGR: [-380, 40, [[2370,-9240],[2370,-9500],[400,-9500],[400,-9900]]]
+    DOL: [-480, 40, [[2410,-9160],[2410,-9580],[700,-9580],[700,-9900]]]
+    KB: [-280, 110, [[420,-6500],[420,-7000],[2000,-7000],[2000,-9150],[3800,-9150]]]
+    TR-114: [3050, 204, [[2900,-9760],[2900,-9310],[2600,-9310],[2600,-7770],[2750,-7470]]]
+    W-114: [3050, 132, [[3000,-8000],[3125,-8075],[3225,-8075],[3225,-9950]]]
+    WM: [-650, 63, [[2390,-8890],[2390,-9030],[0,-9030]]]
+    T01-E: [2700, 90, [[460,-7600],[460,-8660],[3030,-8660],[3030,-8775]]]
+    T01-T: [2700, 90, [[240,-8300],[240,-8775],[2820,-8775]]]
+  # Podejścia XYZ. Końce w obwiedniach złączy wymagają szablonu danej serii.
+  spadek_skr: 0.02
+  trojniki: {NW-DZ: SOL-P, NW-W: CW-Z, DZ-F: SOL-Z}
+  podejscia:
+    NW-C: [CO-P, NW-CO, [[2708,-7260,2690],[2708,-7340,2690],[2708,-7340,1680],[2530,-7340,1680],[2530,-7220,1680],[2530,-7220,1710]]]
+    XL1: [CO-Z, PC, [[3452,-7255,1500],[3452,-7255,2690]]]
+    XL6: [DZ1, PC, [[3452,-7335,1500],[3452,-7335,2590]]]
+    XL9: [ZAS-Z, PC, [[3452,-7590,1500],[3452,-7590,1660]]]
+    XL7: [DZ2, PC, [[3452,-7665,1500],[3452,-7665,2590]]]
+    XL2: [CO-P, PC, [[3452,-7740,1500],[3452,-7740,2690]]]
+    BUF-Z: [CO-Z, BUF, [[2010,-7160,2690],[2010,-7160,2644]]]
+    BUF-P: [CO-P, BUF, [[2010,-7260,2690],[2010,-7260,2644]]]
+    BUF-1: [BUF-Z, BUF, [[2290,-7410,2380],[2240,-7410,2380]]]
+    BUF-2: [BUF-P, BUF, [[2290,-7500,2380],[2190,-7500,2380]]]
+    ZAS-1: [ZAS-Z, ZAS, [[3030,-8200,1660],[3030,-8200,1610]]]
+    ZAS-2: [ZAS-P, ZAS, [[3120,-8200,1660],[3120,-8200,1610]]]
+    SOL-Z: [DZ1, SOL, [[1910,-9360,2590],[1910,-9360,1030],[1550,-9330,1030],[1550,-9330,777]]]
+    SOL-P: [DZ2, SOL, [[2020,-9360,2590],[2020,-9360,1130],[2020,-9240,1130],[1280,-9240,1130],[1280,-9240,540],[1280,-9330,540]]]
+    WM-1: [ZW, WODA, [[2380,-8900,2320],[2380,-8900,1460]]]
+    ZM-1: [ZW, ZM, [[1705,-7360,2320],[1705,-7360,1470],[1705,-7070,1470],[1705,-7070,970],[1830,-7070,970],[1830,-7120,970]]]
+    ZM-2: [ZM-W, ZM, [[1705,-7560,2230],[1705,-7560,1370],[1705,-7150,1370],[1705,-7150,950],[1730,-7150,950]]]
+    W-C: [CWU, ZAS, [[2980,-8310,2140],[2980,-8310,1610]]]
+    W-P: [CYR, CYR, [[3110,-8280,2050],[3280,-8280,2050]]]
+    SKR-1: [SKR, AC-T, [[1800,-9215,2170],[1800,-9215,2150]]]
+    SKR-2: [SKR, WODA, [[2250,-8860,2134],[2250,-8860,490],[2340,-8860,490]]]
+    ROZ-Z: [CO01-Z, M1, [[2318,-7220,2310],[2318,-7220,1540],[2160,-7220,1540],[2160,-7070,1540],[2160,-7070,30]]]
+    ROZ-P: [CO01-P, M1, [[2318,-7140,2310],[2318,-7140,1480],[2240,-7150,1480],[2240,-7150,30]]]
+    LIST-Z: [CO01-Z, P1, [[2810,-7220,2310],[2810,-7220,2270]]]
+    LIST-P: [CO01-P, P1, [[2980,-7140,2310],[2980,-7140,2270]]]
+    NW-DZ: [DZ2, NW-DZ, [[2020,-9360,1320],[2130,-9360,1320],[2130,-9360,2190],[2130,-9090,2190]]]
+    CW-Z: [ZM-W, ZAS, [[3530,-8540,2230],[3503,-8540,2230],[3503,-8540,1695],[3300,-8540,1695],[3300,-8540,1610]]]
+    NW-W: [ZM-W, NW-W, [[3300,-8540,1695],[3300,-8540,1780]]]
+    CYR-Z: [CYR, ZAS, [[3110,-8280,2050],[3110,-8280,1610]]]
+    HX-1: [DZ1, HX, [[3145,-7335,2590],[3145,-7335,2340]]]
+    HX-2: [DZ2, HX, [[3220,-7665,2590],[3220,-7665,2340]]]
+    HX-Z: [P1-Z, HX, [[3060,-7870,2380],[3060,-7700,2380],[3060,-7700,2340]]]
+    HX-P: [P1-P, HX, [[3310,-7960,2380],[3310,-7960,2470],[3310,-7570,2470],[3310,-7570,2340]]]
+    P1-Z: [BUF-Z, P1, [[2920,-7195,2380],[2920,-7195,2270]]]
+    P1-A: [P1-Z, P1, [[3000,-7235,2380],[3000,-7235,2270]]]
+    P1-B: [P1-P, P1, [[2770,-7660,2380],[2770,-7660,2180],[2850,-7660,2180],[2850,-7270,2180]]]
+    P1-P: [BUF-P, P1, [[2770,-7500,2380],[2770,-7500,2470],[3050,-7500,2470],[3050,-7140,2470],[3050,-7140,2270]]]
+    DZ-F: [DZ1, DZ-F, [[1550,-9330,1030],[1550,-9330,1190]]]
+  doba: {cwu_kWh: 15, cwu_kW: 10, limit_kW: 12, cop: 4.5, brine_l_s: 0.67}
+  kamery: {liczba: 7, Mbps: 4, dni: 30, narzut: 1.2}
+  satel:
+    centrala: 128
+    ekspandery: 7
+    # Kaseta pasywna bez transformatora. Lico z zewnątrz 330 × 405. U i V liczone od lewego górnego narożnika.
+    kaseta:
+      E01: [20, 17, 80, 57]
+      E02: [125, 17, 80, 57]
+      E03: [230, 17, 80, 57]
+      ORS: [98, 102, 122, 93]
+      E04: [20, 223, 80, 57]
+      E05: [125, 223, 80, 57]
+      E06: [230, 223, 80, 57]
+      E07: [20, 308, 80, 57]
+      ETHM: [153, 308, 140, 68]
+    # Pomiar dozoru i szczytu po podłączeniu urządzeń. Parametry dodatkowego alarmu to założenia próbne T1.
+    zasilanie: {bateria_Ah: 17, udzial: 0.8, h: 12, alarm_h: 0.25, alarm_A: 2, limit_A: 2}
+    wyjscia_w7: [7, 8]
+    syrena: [1, 2]
+    pir: [4, 6, 9]
+    dodatkowe:
+      Z52: [TMP-M, T1-05a, Sabotaż obudowy centrali]
+      Z53: [TMP-E, T1-05b, Sabotaż kasety INT-E / INT-ORS]
+      Z54: [TMP-KD, T1-05c, Sabotaż obudowy kontroli dostępu]
+      Z55: [PS-ERR, T1-05d, Suma awarii zasilania pomocniczego. Identyfikacja na zasilaczu]
+  # Budżet projektowy. Moce realne i krótkotrwałe do pomiaru, nie wartości znamionowe.
+  energia:
+    UPS_W: 1600
+    W20_W: 1200
+    sprawnosc_PoE: 0.90
+    sprawnosc_UPS: 0.89
+    ladowanie_W: 150
+    IT_W: {SW-A: 60, SW-B: 50, GW_ONT: 30, HA: 25, NVR: 100, NAS: 60, panel_T: 30}
+    cieplo_W: {RG_i_SAT: 210, PC_i_CWU: 240, audio: 120, oswietlenie: 73}
+    chlodzenie_jawne_W: 1750
+    UPS_min: 15
+    UPS_E13: [300, 60]
+    # PowerWalker, Product Backup Time / VFI 2000 CRM LCD. Obciążenie W oraz minuty bez BP i z jednym BP A48R-8x9Ah.
+    BP: 1
+    UPS_tabela: [[300, 37, 151.6], [700, 13, 59.6], [750, 11.5, 55.55], [800, 10.76, 51.5]]
+  sw_din:
+    RG: [IO1, IO2, IO3, PWM1, PWM2, PWM3, GW-RG, RA-DIM3, RA-DIM4, C440, C441]
+    RA: [IO1, IO2, PWM1, PWM2, PWM3, GW-RA, DIM1, DIM2, C300, UP-RA-A, UP-RA-B]
+  # Propozycja alokacji wyłącznie w T1. Nie zmienia zamrożonych kart innych pokoi.
+  pwm_t1:
+    R-AUT/PWM1:
+      kanaly: ['J2a', 'J2b', J3]
+      wejscia: {1: KL10.2, 2: KL11.2, 4: MW5}
+    R-AUT/PWM2:
+      kanaly: [S3-C, S3-W, S4-C, S4-W]
+      wejscia: {1: KL24.3, 2: KL24.4}
+    R-AUT/PWM3:
+      kanaly: [Ku2, Ku3a, Ku3b, Ku6]
+      wejscia: {1: KL25.2, 2: KL25.3, 3: KL25.4 i KL26.2}
+  przydzial_t1:
+    R-AUT/DIM1: [S1, O1, IO1.DO07]
+    R-AUT/DIM2: [J1, O1, IO1.DO09]
+    R-AUT/DIM3: [J4, O1, IO1.DO12]
+    R-AUT/DIM4: [S2, O1, IO1.DO08]

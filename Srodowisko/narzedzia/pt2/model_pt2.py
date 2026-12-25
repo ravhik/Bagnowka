@@ -167,7 +167,7 @@ def map_oprawa_model(k, info):
         return 'S1-'+k, f'Tuba natynkowa z przesłoną, {info[2]} lm, {info[3]}, {info[4]}, model do doboru'
     if k.startswith(('S1', 'S2', 'SM1')):
         return 'OSW-AQ-DL-DW', 'AQForm PET micro dim-to-warm 7,5W 600lm 2700→1800K CRI>95'
-    if (pom=='1.15' and k.startswith('Gr')) or (pom=='1.14' and k=='PG1'):
+    if (pom=='1.15' and k.startswith('Gr')) or (pom=='1.14' and k in ('PG1','PG2')):
         typ='K' if k.startswith('Gr1') else {'Gr3':'D','GrW':'W'}.get(k,'L')
         pid='OSW-G3-'+typ
         return pid,Y['produkty'][pid]['model']

@@ -465,11 +465,11 @@ def zapisz_baze():
                                                      (r"strefa_rect:\n(    - -?\d+\n){3}    - -?\d+", "strefa_rect:\n" + "\n".join(f"    - {v}" for v in strefa)),
                                                      (r"uwagi: .*", f"uwagi: Gabinet pętla {p['nazwa'].split()[0]} — ślimak wg IS-1.04, wejście progiem D-1.04, {str(round(p['l_min'], 2)).replace('.', ',')} l/min; cała posadzka, także pod meblami; przy oknie do podłogi 8 rur co 50; dojście do CO02 w 1.02 i 1.03 do uzgodnienia z pralnią")])
     sh = "elektryka_sh.yaml"
-    blok(sh, "- szafa: RPral\n  modul: RPral/IO1", [(r"zajetosc: .*?\n", "zajetosc: DI 13/32 • DO 10/32\n"), (r"rez_pct: [\d.]+", "rez_pct: 59.4"),
-                                                  (r"zakres: .*", "zakres: K1 wiatrołap, K4 korytarz, KN-P1/P2, Pr1 pralnia; 1.04 — DO06 G1 (SW1 DIM2), DO07 LN01/LN01b, DO09 GN8a, DO10 K-3D, DO11 G6; DI09 SATEL PIR02, DI10–DI13 gabinet")])
-    blok(sh, "- szafa: RPral\n  modul: RPral/IO3", [(r"zajetosc: .*?\n", "zajetosc: DI 11/32 • DO 8/32\n"), (r"rez_pct: [\d.]+", "rez_pct: 65.6"),
+    blok(sh, "- szafa: RPral\n  modul: RPral/IO1", [(r"zajetosc: .*?\n", "zajetosc: DI 14/32 • DO 10/32\n"), (r"rez_pct: [\d.]+", "rez_pct: 56.2"),
+                                                  (r"zakres: .*", "zakres: K1 wiatrołap, K4 korytarz, KN-P1/P2, Pr1 pralnia; 1.04 — DO06 G1 (SW1 DIM2), DO07 LN01/LN01b, DO09 GN8a, DO10 K-3D, DO11 G6; DI09 SATEL PIR02, DI10–DI13 gabinet, DI14 BOOST pralni")])
+    blok(sh, "- szafa: RPral\n  modul: RPral/IO3", [(r"zajetosc: .*?\n", "zajetosc: DI 10/32 • DO 8/32\n"), (r"rez_pct: [\d.]+", "rez_pct: 68.8"),
                                                   (r"zakres: .*", "zakres: Napędy N1/N2 (gabinet, DI01–DI04 osobno dla O3 i O4, DI10 Dobranoc), N3/N4 (sypialnia), DI09 WIATR, DI11 zrzut B2")])
-    blok(sh, "- szafa: RPral\n  modul: RPral/PWM2", [(r"zajetosc: .*?\n", "zajetosc: CH 4/8 • IN 5/8\n"), (r"rez_pct: [\d.]+", "rez_pct: 50.0"), (r"zakres: .*", "zakres: SM4 karnisz 1.07 (CH1), SM7 TV 1.07 (CH4-5), G5 witryna 1.04 (CH8); CH2-3 wolne po G3a/b. Baza punktów ma inny przydział K2, SM4 i SM7 — P-181")])
+    blok(sh, "- szafa: RPral\n  modul: RPral/PWM2", [(r"zajetosc: .*?\n", "zajetosc: CH 4/8 • IN 4/8\n"), (r"rez_pct: [\d.]+", "rez_pct: 50.0"), (r"zakres: .*", "zakres: K2 lustra 1.01 (CH1-2), Ł2 lustro 1.05 (CH3), G5 witryna 1.04 (CH8); IN1 KL1, IN5 MW1, IN6–7 gabinet")])
     g = inst / sh
     t = g.read_bytes().decode("utf-8")
     if "modul: RPral/DIM2" not in t:

@@ -13,7 +13,7 @@
 | `GN89a` | G | 15880, -7634, 1350 | S | RPral | RPral-Q10 / stałe | 1×2P+Z IP44 WEWNĄTRZ szafki lustrzanej — strona LEWA (szczoteczka/golarka) |
 | `GN89b` | G | 17360, -7634, 1350 | S | RPral | RPral-Q10 / stałe | 1×2P+Z IP44 WEWNĄTRZ szafki lustrzanej — strona PRAWA (szczoteczka/golarka) |
 | `GN90` | G | 17430, -9320, 400 | W | RPral | RPral-Q10 / stałe | Rezerwa IP44 pod deskę myjącą w przedściance WC |
-| `KL5` | K | 15625, -9370, 1050 | E | RPral | — (SELV 24 V z PS24) / IO2.DI01-04 | Przycisk 4-klaw. monostabilny (zamiast tabletu PN1): k1 Dzień/Główne, k2 Relaks (+dł. mata W1), k3 Noc LED, k4 Audio/BOOST |
+| `KL5` | K | 15625, -9370, 1050 | E | RPral | — (SELV 24 V z PS24) / k1→IO2.DI01; k2→IO2.DI02 + PWM1.IN1; k3→IO2.DI03 + PWM1.IN5; k4→IO2.DI04 | Przycisk 4-klaw. monostabilny (zamiast tabletu PN1): k1 Dzień/Główne, k2 Relaks (+dł. mata W1), k3 Noc LED, k4 Audio/BOOST |
 | `KL5-ROL` | K | 15625, -9370, 1121 | E | RPral | — (SELV 24 V z PS24) / IO2.DI05-06 | Przycisk 2-klaw. góra/dół (w 1 ramce z KL5): roleta/żaluzja okna O3-1.05 — lokalnie na BoneIO |
 | `KT05` | T | 17760, -8670, 1100 | W | SATEL | — (SATEL) / Z05 | Kontaktron, okno łazienki. |
 | `MW3` | K | 16150, -8760, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / IO2.DI10 + PWM1.IN3 | Czujnik obecności mmWave/HF 24 V DC sufitowy (≥55 cm od Ł1a/Ł1c i W-1.05) |
@@ -25,11 +25,11 @@
 | `Ł1a` | L | 16170, -8100, 2660 | SUFIT | RPral | RPral-Q03 / IO2.DO01 | Oprawa wpuszczana w sufit GK H2 IP44 36° (oś umywalki W) |
 | `Ł1b` | L | 17070, -8100, 2660 | SUFIT | RPral | RPral-Q03 / IO2.DO01 | Oprawa wpuszczana w sufit GK H2 IP44 36° (oś umywalki E) |
 | `Ł1c` | L | 16550, -9150, 2660 | SUFIT | RPral | RPral-Q03 / IO2.DO01 | Oprawa wpuszczana w sufit GK H2 IP44 60° (strefa centralna) |
-| `Ł2d` | L | 16620, -7755, 1150 | S | RPral | RPral-Q02 / PWM1.CH4 | Taśma LED 3000K CRI≥95 POD szafką lustrzaną 196 cm (gładkie lustra bez LED na szkle!) |
-| `Ł2g` | L | 16620, -7720, 2660 | SUFIT | RPral | RPral-Q02 / PWM1.CH4 | Taśma LED 3000K CRI≥95 w zabudowie sufitu GK NAD szafką lustrzaną 196 cm |
+| `Ł2d` | L | 16620, -7755, 1150 | S | RPral | RPral-Q02 / PWM2.CH3 | Taśma LED 3000K CRI≥95 POD szafką lustrzaną 196 cm (gładkie lustra bez LED na szkle!) |
+| `Ł2g` | L | 16620, -7720, 2660 | SUFIT | RPral | RPral-Q02 / PWM2.CH3 | Taśma LED 3000K CRI≥95 w zabudowie sufitu GK NAD szafką lustrzaną 196 cm |
 | `Ł3` | L | 16620, -8120, 250 | S | RPral | RPral-Q02 / PWM1.CH1-2 | Taśma LED CCT nocna pod szafką umywalkową 196 cm (h+25), ≈1,9 m, IP65 |
 | `Ł6` | L | 16170, -10430, 2660 | SUFIT | RPral | RPral-Q03 / IO2.DO01 | Oprawa wpuszczana w sufit GK IP65 24V SELV 60° (kabina W) |
-| `Ł6-LED` | L | 16520, -10920, 2660 | SUFIT | RPral | RPral-Q02 / PWM1.CH3 | Klimatyczny LED 2700K TYLKO przy ścianie S (SW14, od garderoby 1.06): nisza sufitu GK 179 cm + wnęka kosmetyczna 179 cm IP67 (24V SELV) |
+| `Ł6-LED` | L | 16520, -10920, 2660 | SUFIT | RPral | RPral-Q02 / PWM1.CH5 | Klimatyczny LED 2700K TYLKO przy ścianie S (SW14, od garderoby 1.06): nisza sufitu GK 179 cm + wnęka kosmetyczna 179 cm IP67 (24V SELV) |
 
 ## 2. Instalacje sanitarne WOD-KAN (5 przyborów)
 | ID | Przybór | DN [mm] | ZW / CW / Cyrk. | h [mm] | Pion | Źródło |
@@ -43,7 +43,7 @@
 ## 3. Ogrzewanie podłogowe / ścienne i chłodzenie (1 pętli)
 | Pętla | Rozdzielacz | Typ | Rozstaw | Dł. [m] | Moc [W] | Chłodzenie pasywne | Termostat |
 |---|---|---|---|---|---|---|---|
-| `CO02.05` | CO02 | podlogowe | 100 mm | 64.0 m | 430 W | NIE | TS05 (LS02.Z2) |
+| `CO02.05` | CO02 | podlogowe | 100 mm | 80.1 m | 484 W | NIE | TS05 (LS02.Z2) |
 
 ## 4. Wentylacja / Rekuperacja (1 punktów)
 | ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |

@@ -655,7 +655,7 @@ def build_rzut_101_112():
         'UWAGI WYKONAWCZE I ODNIESIENIA DO PROJEKTÓW BRANŻOWYCH:\n'
         '1. Wymiary w mm w świetle wykończonych tynków (15 mm) i gotowej posadzki ±0,00 (P1 gres 1200×600). Pomiar z natury przed produkcją zabudów.\n'
         '2. Nakładka punktów EL/SH/WENT na osobnych warstwach CAD (do wyłączania w DWG). Za lustrem W-K2 jest WYŁĄCZNIE wypust kablowy 24 V DC (bez gniazda 230 V).\n'
-        '3. Odrębne arkusze wykonawcze branżowe w 03_instalacje/: IE-1.01_1.12 (Elektryka/SH) oraz IS-1.01_1.12 (Sanitarne: podłogówka CO02.01, ZW, wentylacja).'
+        '3. Odrębne arkusze wykonawcze branżowe w 03_instalacje/: IE-1.01_1.12 (Elektryka/SH), CO-1.01 i CO-1.12 (podłogówka) oraz IS-1.01 K1 i IS-1.12 K1 (woda, wentylacja).'
     )
     r.pakapit(uw, 388, y_t - 4, 194, 1.85)
 
@@ -856,7 +856,7 @@ def build_elektryka_101_112():
         'WYTYCZNE ELEKTRYCZNE I SMART HOME: '
         '1. Brak sufitów podwieszanych (strop żelbetowy h=+2800 mm): wypusty K1a–d, Śl1, MW1, CZ3 wykonać przed tynkami w osiach x=10700 (1.01) i x=8010 (1.12). '
         '2. Za lustrem 2 (W-K2, d. kod GN86) NIE MA gniazda wtyczkowego 230 V — wyprowadzić wyłącznie przewód 24 V DC z zasilacza w rozdzielnicy RPral (obw. RPral-Q02 / PWM2) w płytkiej puszce łączeniowej do profili LED obu luster. '
-        '3. Instalacje sanitarne (ogrzewanie podłogowe CO02.01, hydraulika ZW/KA, wentylacja) pokazano na odrębnym arkuszu IS-1.01_1.12.'
+        '3. Instalacje sanitarne pokazano na arkuszach CO-1.01, CO-1.12, IS-1.01 K1 i IS-1.12 K1.'
     )
     r.pakapit(uw_e, 22, 33, 336, 1.75)
 
@@ -881,7 +881,7 @@ def build_elektryka_101_112():
         'CZ3': 'Czujnik obecności PIR/HF 24 V → Śl1',
         'GN1': 'Gniazdo 2P+Z 16 A na panelu SW09 pod konsolą E01',
         'GN26': 'Gniazdo 2P+Z 16 A w dolnej szafce pod siedziskiem E12c',
-        'TS01': 'Czujnik temp. / termostat strefy LS02.Z5 (1.01+1.12)',
+        'TS01': 'Czujnik temp. / termostat strefy LS01.Z5 (1.01+1.12)',
         'TP01': 'Czujnik podłogowy NTC w rurce Ø16 do TS01',
         'PIR01': 'Czujka alarmowa PIR/dualna SATEL (narożnik N-E)',
         'MAN01': 'Manipulator alarmowy SATEL (wewnątrz szafy E12a)',
@@ -899,7 +899,7 @@ def build_elektryka_101_112():
         disp_id = 'W-K2*' if pid == 'GN86' else pid
         h_txt = 'sufit' if p['z'] >= 2750 else ('podł.' if p['z'] == 0 else f"+{p['z']}")
         obw = p['obwod'].replace('— (SELV 24 V z PS24)', 'SELV 24V').replace('— (SATEL)', 'SATEL').replace('— (12 V z zasilacza buforowego SATEL)', '12V SATEL').replace('— (24 V z LS)', '24V LS')
-        mod_k = p['kanal'].replace('k1→IO1.DI01; k2→PWM2.IN1', 'DI01 / PWM2.IN1').replace('→ LS02 strefa Z5 (sterujący)', 'LS02.Z5').replace('kontroler wejścia (SATEL ACCO-KLCDR lub czytnik SIP) w 1.14', 'ACCO 1.14').replace('Wiegand → kontroler w 1.14', 'Wiegand').replace('stałe (kontaktron 24 V)', '24V kontr.')
+        mod_k = p['kanal'].replace('k1→IO1.DI01; k2→PWM2.IN1', 'DI01 / PWM2.IN1').replace('→ LS01 strefa Z5 (sterujący)', 'LS01.Z5').replace('kontroler wejścia (SATEL ACCO-KLCDR lub czytnik SIP) w 1.14', 'ACCO 1.14').replace('Wiegand → kontroler w 1.14', 'Wiegand').replace('stałe (kontaktron 24 V)', '24V kontr.')
         rows.append((disp_id, p['pom'], h_txt, p['rozdz'], obw[:12], mod_k[:18], short_desc[pid]))
 
     y_t = r.tabela(
@@ -1132,5 +1132,5 @@ if __name__ == '__main__':
     f1 = build_rzut_101_112()
     f2 = build_rozwiniecia_101_112()
     f3 = build_elektryka_101_112()
-    f4 = build_sanitarne_101_112()
-    print(f'CAD POKOJE OK:\n  {f1}\n  {f2}\n  {f3}\n  {f4}')
+    # Dawny arkusz IS-1.01_1.12 zastąpiły CO-1.01 i IS-1.01 K1 (cad_instalacje_dom.py)
+    print(f'CAD POKOJE OK:\n  {f1}\n  {f2}\n  {f3}')

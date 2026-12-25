@@ -43,10 +43,11 @@
 | `Z1` | Zlewozmywak BLANCO ETAGON 700-U + filtr Morion | DN50 | TAK / TAK / TAK | 500 | Kolektor K1 | P4 F / E5 |
 | `ZM1` | Zmywarka Bosch 60 (przyłącze w szafce zlewowej) | DN50 | TAK / — / — | 500 | Z1 | P4 F / E5 |
 
-## 3. Ogrzewanie podłogowe / ścienne i chłodzenie (1 pętli)
+## 3. Ogrzewanie podłogowe / ścienne i chłodzenie (2 pętli)
 | Pętla | Rozdzielacz | Typ | Rozstaw | Dł. [m] | Moc [W] | Chłodzenie pasywne | Termostat |
 |---|---|---|---|---|---|---|---|
-| `CO01.03` | CO01 | podlogowe | 150 mm | 74.6 m | 464 W | TAK | TS10 (LS01.Z3) |
+| `CO01.01` | CO01 | podlogowe | 200 mm | 93.2 m | 413 W | TAK | TS09 (LS01.Z2) |
+| `CO01.03` | CO01 | podlogowe | 200 mm | 77.4 m | 388 W | TAK | TS10 (LS01.Z3) |
 
 ## 4. Wentylacja / Rekuperacja (2 punktów)
 | ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |

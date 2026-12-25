@@ -20,8 +20,10 @@
 ## 2. Instalacje sanitarne WOD-KAN (0 przyborów)
 _Brak przyborów WOD-KAN w tym pomieszczeniu._
 
-## 3. Ogrzewanie podłogowe / ścienne i chłodzenie (0 pętli)
-_Brak pętli CO._
+## 3. Ogrzewanie podłogowe / ścienne i chłodzenie (1 pętli)
+| Pętla | Rozdzielacz | Typ | Rozstaw | Dł. [m] | Moc [W] | Chłodzenie pasywne | Termostat |
+|---|---|---|---|---|---|---|---|
+| `CO02.06` | CO02 | podlogowe | 150 mm | 24.5 m | 17 W | NIE | nastawa ręczna (bez siłownika) |
 
 ## 4. Wentylacja / Rekuperacja (0 punktów)
 _Brak punktów wentylacyjnych._

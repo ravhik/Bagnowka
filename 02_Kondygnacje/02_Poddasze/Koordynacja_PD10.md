@@ -51,7 +51,7 @@ Zestawy GN36, GN39 i GN41 z czterema gniazdami na H920 oraz LAN04–06 z dwoma n
 
 Suma przyjętych mocy RP1 wynosi 17,3 kW. Zmiany P-124 obejmują Q03 na 0,4 kW i Q21 na 6 kW. P-144 usuwa QT i GN-T04. Przy równym podziale Q21 na trzy fazy suma arytmetyczna wynosi odpowiednio 5,60 / 7,00 / 4,70 kW. Do analizy WE przeniesienie Q07 1 kW z L2 na L3 dałoby 5,60 / 6,00 / 5,70 kW. Nie zmieniono przypisań w rev2. Decyzję podjąć po sprawdzeniu całego domu, szyn zasilania i scenariuszy jednoczesności z piecem, bieżnią i grzejnikiem. Nie dobierać aparatów z tych sum. WE sprawdza prądy rozruchowe, obciążalność, spadki napięć, ochronę, selektywność, RCD, bilans termiczny i pojemność obudowy.
 
-Tabela „Rezerwa” pokazuje kanały w grupach funkcjonalnych. Z pięcioma odbiorami na sześciu kanałach DM1–3 wolne jest 16,7%. **Przewidzieć czwarty dwukanałowy ściemniacz**, co daje trzy wolne kanały na osiem, czyli 37,5%. Sprawdzić również przestrzeń modułową, zasilacze, UPS, PoE oraz zapas wejść i wyjść po dopisaniu nadzoru wycieków. Założenie 264 modułów z P-131 wymaga ponownego rozrysowania. Danych historycznych o długościach wspólnych szyn i mostków nie sumować jako odrębnych kabli.
+Tabela „Rezerwa” pokazuje kanały w grupach funkcjonalnych. Pięć grup światła zajmuje pięć z ośmiu kanałów DM1–4, wolne są trzy, czyli 37,5%. Czwarty dwukanałowy ściemniacz jest w projekcie (P-212). Sprawdzić również przestrzeń modułową, zasilacze, UPS, PoE oraz zapas wejść i wyjść po dopisaniu nadzoru wycieków. Założenie 264 modułów z P-131 wymaga ponownego rozrysowania. Danych historycznych o długościach wspólnych szyn i mostków nie sumować jako odrębnych kabli.
 
 ### Funkcje miejscowe i sceny
 

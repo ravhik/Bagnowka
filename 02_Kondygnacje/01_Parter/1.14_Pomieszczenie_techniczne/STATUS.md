@@ -12,7 +12,7 @@
 ## Warunki
 
 - Dane T1 są w `pokoj.yaml`. Każdy PDF ma obok DWG.
-- Pompa P1 jest dobrana wstępnie na 1,6 m³/h przy 3,8 m. Po przeniesieniu trzech pętli z CO02 na CO01 trzeba przeliczyć przepływy, opory i nastawy przed zamówieniem.
+- Pompa P1: 1,6 m³/h przy 3,8 m. Obliczeniowo 1,50 m³/h: CO01 516, CO02 396, CO03 585 l/h (P-214). Punkt pracy potwierdza projektant sanitarny.
 - Przed betonowaniem konstruktor potwierdza otwór pionu S1 320 × 250 w stropie.
 
 ## Komplet instalacji · 25.12.2026

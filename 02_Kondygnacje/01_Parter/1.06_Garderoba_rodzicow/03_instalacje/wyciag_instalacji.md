@@ -5,11 +5,11 @@
 ## 1. Elektryka, oświetlenie i Smart Home (8 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
-| `CZ2` | K | 16000, -11630, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / IO2.DI09 | Czujnik obecności PIR/HF 24 V DC, wyjście NO → Ga3 |
-| `GN55` | G | 16539, -11299, 300 | S | RPral | RPral-Q13 / — | Gniazdo 2P+Z w garderobie |
-| `GN56` | G | 16560, -13251, 1100 | N | RPral | RPral-Q13 / — | Drugie gniazdo w garderobie (żelazko parowe) |
+| `CZ2` | K | 16000, -12284, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / IO2.DI09 | czujnik obecności garderoby w osi przejścia |
+| `GN55` | G | 16539, -11134, 1100 | S | RPral | RPral-Q13 / — | gniazdo w zabudowie G02 (otwarta, nad szufladami) |
+| `GN56` | G | 16560, -13434, 1100 | N | RPral | RPral-Q13 / — | gniazdo (żelazko parowe) na ścianie meblowej w G01 |
 | `Ga1` | L | 15910, -11220, 1100 | S | RPral | RPral-Q03 / stałe (kontaktrony 24 V) | LED szaf garderoby; zasilacz 24 V 60 W w górnej blendzie, kontaktrony |
-| `Ga2` | L | 15910, -13250, 1100 | N | RPral | RPral-Q03 / stałe (kontaktrony 24 V) | LED zabudowy przeciwległej (z zasilacza Ga1) |
+| `Ga2` | L | 15910, -13434, 1100 | N | RPral | RPral-Q03 / stałe (kontaktrony 24 V) | zasilanie LED G01 z zasilacza Ga1 |
 | `Ga3a` | L | 16140, -12230, 2800 | SUFIT | RPral | RPral-Q03 / IO2.DO03 | downlight 60° • Oś przejścia garderoby (fronty −11,80 / −12,68) = oś drzwi z sypialni; 0,44 m od frontów — światło na fronty i półki; wywiew między oprawami |
 | `Ga3b` | L | 17120, -12230, 2800 | SUFIT | RPral | RPral-Q03 / IO2.DO03 | downlight 60° • Oś przejścia, symetrycznie do wywiewu (0,52 m); przy oknie wsch. |
 | `KT06` | T | 17760, -12240, 1100 | W | SATEL | — (SATEL) / Z06 | Kontaktron, okno garderoby. |
@@ -20,7 +20,7 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 ## 3. Ogrzewanie podłogowe / ścienne i chłodzenie (1 pętli)
 | Pętla | Rozdzielacz | Typ | Rozstaw | Dł. [m] | Moc [W] | Chłodzenie pasywne | Termostat |
 |---|---|---|---|---|---|---|---|
-| `CO02.07` | CO02 | podlogowe | 200 mm | 35.7 m | 140 W | NIE | TS06 (LS02.Z3) |
+| `CO02.07` | CO02 | podlogowe | 150 mm | 52.4 m | 140 W | NIE | TS06 (LS02.Z3) |
 
 ## 4. Wentylacja / Rekuperacja (1 punktów)
 | ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |

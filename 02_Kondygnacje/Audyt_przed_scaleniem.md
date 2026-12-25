@@ -12,19 +12,19 @@ Oznaczenia: **TAK** zaakceptowane przez inwestora, **CZĘŚĆ** zaakceptowane ty
 |---|---|---|---|
 | 1.01 Wiatrołap | TAK, 18.12 | wystarczą | przegląd inwestora |
 | 1.02 Komunikacja | NIE | wystarczą | brak wizualizacji, akceptacja układu |
-| 1.03 Pralnia | TAK, 21.12 | wystarczą | zgoda Bosch na ramę RS-1 albo wariant bez ramy, adresy RPral |
+| 1.03 Pralnia | TAK, 21.12 | wystarczą | zgoda Bosch na ramę RS-1 albo wariant bez ramy |
 | 1.04 Gabinet | TAK, 20.12 | wystarczą | gniazda na blacie (D15) |
-| 1.05 Łazienka rodziców | TAK, 19.12 | wystarczą | konflikty adresów RPral |
-| 1.06 Garderoba rodziców | CZĘŚĆ (D1) | punkty z gwiazdką nie są w bazie | akceptacja razem z 1.07, jedna wizualizacja |
-| 1.07 Sypialnia | CZĘŚĆ (D1, D2) | punkty z gwiazdką nie są w bazie | D3–D5, ściana TV, wymiary łóżka Tapirobek |
+| 1.05 Łazienka rodziców | TAK, 19.12 | wystarczą | adresy sprawdza elektryk (P-211) |
+| 1.06 Garderoba rodziców | CZĘŚĆ (D1) | punkty w bazie jako propozycja (P-213) | akceptacja razem z 1.07, jedna wizualizacja |
+| 1.07 Sypialnia | CZĘŚĆ (D1, D2) | punkty w bazie jako propozycja (P-213) | D3–D5, ściana TV, wymiary łóżka Tapirobek |
 | 1.08 WC gościnne | CZĘŚĆ (drzwi) | wystarczą | mata lustra, wysokość szafki |
 | 1.09 Salon | TAK, 22.12 | po uzgodnieniach | model wkładu kominkowego, zawias O5 |
 | 1.10 Jadalnia i schody | TAK, 18.12 | po decyzjach | woda dla robota, granica posadzek |
 | 1.11 Kuchnia | TAK, 18.12 | po decyzjach | przepust okapu, filtr i bateria, model lodówki |
 | 1.12 Garderoba wejściowa | TAK, 18.12 | wystarczą | przegląd inwestora |
 | 1.13 Spiżarnia | NIE (układ v4) | po zgodach | akceptacja układu v4, wywiew Z-6, okno O11 |
-| 1.14 Pomieszczenie techniczne | CZĘŚĆ (T1) | wstępne | pompa P1 do przeliczenia |
-| 1.15 Garaż | NIE (G3) | wstępne | rzut F nie pokazuje rozdzielacza CO01, czujki przy magazynie energii |
+| 1.14 Pomieszczenie techniczne | CZĘŚĆ (T1) | wstępne | pompa P1 przeliczona (P-214), potwierdza projektant sanitarny |
+| 1.15 Garaż | NIE (G3) | wstępne | czujki przy magazynie energii |
 | 2.01 Hol | NIE | po akceptacji | balustrada |
 | 2.02 Pokój córki | NIE | po akceptacji | hobby i strona pisząca |
 | 2.03 Łazienka z sauną | NIE | niewystarczające | sauna i jej wentylacja, strefy ochronne, odpływy |
@@ -54,9 +54,9 @@ Oznaczenia: **TAK** zaakceptowane przez inwestora, **CZĘŚĆ** zaakceptowane ty
 | B3 | **Arkusze IS-2.01…2.07**: poprawione, bez rur ogrzewania. | Zamknięte. |
 | B4 | **Klimatyzacja**: projekt wykonany, arkusze IS-K1…K3 (P-207…P-210). | Zgoda konstruktora na otwory, przeliczenie obwodu Q14 (producent podaje 25 A), odcinek Ø50 dla W2 przed płytą na gruncie. |
 | B5 | **Garaż**: jest tylko czujka ciepła DET01. Według WT 2002, które obowiązują tę budowę, czujki dymu i tlenku węgla przy magazynie energii nie są wymagane. | Zalecane mimo to: magazyn energii i auto w jednym pomieszczeniu. Sprawdzić też, czy ocieplenie ściany przy falowniku jest niepalne. |
-| B6 | **F-1.15 i elewacja pod O11** nie pokazują rozdzielacza CO01 ani listwy LS01. | Uzupełnić rysunek i dostęp serwisowy pod półką. |
+| B6 | **F-1.15 i elewacja pod O11**: rozdzielacz CO01 z listwą LS01 jest na rzucie i na ścianie południowej. | Zamknięte na rysunku; otwór pod O11 potwierdza konstruktor (K-06). |
 | B7 | **RP1**: przeniesiona do szafy w siłowni, arkusze poprawione. | Ocena elektryka i konstruktora (kotwy ramy). |
-| B8 | **Adresy w RPral** powtarzają się w 1.05, 1.07 i 1.08 (P-181). Ściemniacze DM1–DM3 poddasza mają 16,7 % rezerwy zamiast 30 %. | Jeden przydział dla całej szafy, czwarty ściemniacz. |
+| B8 | **Adresy w RPral**: jeden przydział bez powtórzeń, trzeci moduł ściemniaczy PWM3 (P-211). Poddasze ma cztery ściemniacze, wolne 37,5 % (P-212). | Sprawdza elektryk przed prefabrykacją szaf. |
 | B9 | **Bilans rekuperacji**: 480 m³/h w projekcie, 505 po dodaniu wentylacji sauny, do tego 50 zamiast 20 m³/h w spiżarni (Z-6). | Jeden bilans i dobór centrali. |
 | B10 | **Kosztorys PT02 jest nieaktualny**: szafa 22U, SATEL 64 i stara sofa. | Nowe zestawienie po decyzjach. |
 
@@ -111,7 +111,7 @@ Lista kroków samego scalenia: [Komplet_instalacji](Komplet_instalacji.md).
 
 ## 5. Czego potrzeba od projektantów
 
-- **Konstruktor:** otwór 700 × 250 pod O11, otwór 320 × 250 nad 1.14, tuleje i otwór Ø150 nad 1.04, przepust okapu Ø220, zsyp Ø300, nadproża Z-1 i Z-2, okno O1, obciążenie siłowni, grubość ściany SW09.
+- **Konstruktor** ([gotowa lista 19 pytań](Pytania_do_konstruktora.md)): otwór 700 × 250 pod O11, otwór 320 × 250 nad 1.14, tuleje i otwór Ø150 nad 1.04, przepust okapu Ø220, zsyp Ø300, nadproża Z-1 i Z-2, okno O1, obciążenie siłowni, grubość ściany SW09.
 - **Sanitarny:** pompa P1, straty ciepła po zmianach, bilans powietrza, odpływy łazienki 2.03 do pionu KS1, dobór i skropliny klimatyzacji, sauna.
 - **Elektryk:** szafa RP1 w 2.06, strefy ochronne łazienek, schematy po przeniesieniu listew i adresów, bilans mocy przy przyłączu 22 kW, czujki.
 - **Projektant PB i rzeczoznawca ppoż.:** okna O8, O9 i O10c, okno O11 EI 30, magazyn energii w garażu, przeciwpożarowy wyłącznik prądu.

@@ -2,45 +2,65 @@
 
 > Wygenerowano automatycznie przez `scal_dom.py` z centralnej bazy domu (`01_Baza_Domu/instalacje/`). **Nie edytuj tego pliku ręcznie.**
 
-## 1. Elektryka, oświetlenie i Smart Home (27 punktów)
+## 1. Elektryka, oświetlenie i Smart Home (32 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
+| `AC-T` | G | 1180, -9390, 2470 | N | RG | T1-QT / regulator lokalny | Rezerwa chłodzenia technicznego poza EPS, punkt koordynacyjny |
+| `AU-AC` | G | 600, -8830, 1000 | E | RG | T1-QA / ręczne odłączenie | Audio 1–3 poza UPS i EPS, osobna PDU N |
 | `CAM06` | T | -210, -9550, 2800 | SUFIT | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, dojście zachodnie. |
-| `CO01` | H | 2400, -7085, 1100 | S | LS01 | — / siłowniki ← LS01 | Rozdzielacz CO podłogówki, siłowniki NO 24 V na każdej pętli strefy |
-| `CZ5` | K | 1250, -7550, 2800 | SUFIT | R-AUT | — (SELV 24 V z PS24) / IO1.DI10 | Czujnik obecności PIR/HF 24 V DC, wyjście NO → PG1 |
-| `DET02` | T | 1720, -7770, 2800 | SUFIT | SATEL | — (SATEL) / Z29 | Czujka dymu optyczna, pom. techniczne, sufit |
-| `GN30` | G | 2240, -7040, 1200 | S | R-AUT | RA-Q11 / IO2.DO09 | Pompka cyrkulacji CWU, gniazdo sterowane IO2.DO09 |
-| `GN31` | G | 1870, -7040, 1200 | S | R-AUT | RA-Q11 / — | Zmiękczacz wody: 2 × 2P+Z |
+| `CZ5` | K | 1250, -7480, 2800 | SUFIT | R-AUT | — (SELV 24 V z PS24) / IO1.DI10 | Czujnik obecności PIR/HF 24 V DC, wyjście NO → PG1 |
+| `DET02` | T | 1500, -8140, 2800 | SUFIT | SATEL | — (SATEL) / Z29 | Czujka dymu optyczna, pom. techniczne, sufit |
+| `DOL` | G | 2300, -9100, 1040 | W | RG | RG-Q18 / IO3.DO09 przez separację | Dolewka z przerwą powietrzną przy ZD. Odpływ sezonowy ZS1 osobno |
+| `GN30` | G | 2815, -7070, 1430 | S | R-AUT | RA-Q11 / IO2.DO09 | Pompka cyrkulacji CWU, gniazdo sterowane IO2.DO09 |
+| `GN31` | G | 2445, -7070, 1430 | S | R-AUT | RA-Q11 / — | Zmiękczacz wody: 2 × 2P+Z |
 | `GN32` | G | 635, -8400, 1100 | E | R-AUT | RA-Q12 / — | Gniazdo serwisowe 2P+Z |
-| `HV01` | H | 3360, -7290, 1100 | W | R-AUT | — / GW-RA (RS-485); SG1/SG2/EVU ← RG/IO2.DO03–05 | Pompa ciepła: Modbus RTU + SG-Ready (2 styki) + EVU + zapotrzebowanie CO |
-| `ISP01` | T | 830, -9130, 1100 | N | RACK | — / ONT → router/firewall | Wejście światłowodu z granicy działki do ONT w RACK. |
+| `HV01` | H | 3140, -7400, 1450 | S | R-AUT | — / T1 C300 TCP przez SW-DIN-RA, RG/IO2.DO03–05 SG A/B, EVU przez styki separowane | Strefa zacisków PC, dostęp z przodu. S1156-13 Modbus TCP, SG Ready, blokada i C432. Potwierdzić wejścia i dodatkowe pary T1. |
+| `ISP01` | T | 520, -8950, 150 | E | RACK | — / ONT → router/firewall | C307 w posadzce z osi 830/−9130 do rewizji cokołu. Przełącznica u góry RACK. |
 | `K-OK` | H | 430, -7780, 1100 | E | R-AUT | RA-Q25 / styk pomocniczy → IO1.DI12 | Stycznik okapu 20 A, cewka 24 V DC (w R-AUT) |
-| `LS01` | H | 2810, -7050, 1100 | S | R-AUT | RA-Q10 / Modbus/API → GW-RA; ECO ← RA lokalnie; zapotrzebowanie → C432 do PC | Listwa strefowa 230/24 V (8 stref, siłowniki NO 24 V) przy rozdzielaczu CO01 |
-| `MAN02` | T | 635, -8320, 1350 | E | SATEL | — (SATEL) / magistrala KPD | Manipulator serwisowy. |
-| `PC-AUT` | G | 3360, -7390, 1200 | W | R-AUT | RA-Q10 / — | Automatyka PC + pompy obiegowe + LS01 (B1) |
-| `PG1` | L | 2230, -7850, 2800 | SUFIT | R-AUT | RA-Q02 / IO1.DO05 | oprawa liniowa • G3, oś N–S, przed urządzeniami, poza podciągiem Poz-0.5. Sprawdzić światło pionowe na frontach RG i RACK |
+| `KD-T` | T | 580, -8410, 2130 | E | SATEL | T1-KD / KD01 / KD02 | Kontroler dostępu, bufor 12 V i separacja rygla |
+| `MAN02` | T | 635, -8400, 1350 | E | SATEL | — (SATEL) / magistrala KPD | Manipulator serwisowy. |
+| `PC-AUT` | G | 2845, -7070, 1210 | S | R-AUT | RA-Q10 / — | Automatyka PC + pompy obiegowe + LS01 (B1) |
+| `PG1` | L | 2300, -8000, 2800 | SUFIT | R-AUT | RA-Q02 / IO1.DO05 | Linia N–S nad polem pracy, PG2 osobno z łącznikiem ręcznym. |
+| `PG2` | L | 1590, -8950, 2800 | SUFIT | R-AUT | RA-Q02 / Ł-T1 ręcznie | Oświetlenie robocze 4000 lm IP65, oś W–E |
 | `PS24-RA` | G | 265, -7580, 1200 | E | R-AUT | RA-Q13 / — | Zasilacz 24 V DC 10 A + DC-UPS + akumulator 7 Ah (R-AUT) |
 | `PS24-RG` | G | 390, -7900, 800 | E | RG | RG-Q37 / — | Zasilacz 24 V DC 10 A + DC-UPS + akumulator 7 Ah (RG-A) |
-| `SAT-AC` | G | 575, -8390, 1570 | E | RG | RG-Q36 / — | Zasilanie obudowy SATEL (transformator 40 VA + akumulator 17 Ah) |
-| `SAT-ORS` | T | 575, -8250, 1690 | E | SATEL | — / OUT4 → RPral IO1.DI09 (PIR02); OUT6 → RP1 IO1.DI10/11 (PIR06/07); OUT5 → HV02 STOP | INT-ORS: wyjścia przekaźnikowe SATEL → wejścia rozdzielnic (PIR-LOG, ZRZUT alarm, STOP AHU) |
-| `SAT01` | T | 575, -8350, 1700 | E | SATEL | — (SATEL) / centrala | Centrala INTEGRA 64 Plus z akumulatorem 17 Ah; integracja z HA wyłącznie przez ETHM-1 Plus (C305, LAN, VLAN 30); INT-RS Plus nie stosuje się [rev2] |
+| `SAT-AC` | G | 575, -8390, 1570 | E | RG | RG-Q36 / — | SATEL OMI-4 75 VA i 17 Ah do potwierdzenia po bilansie, zmiana z 40 VA rev2 |
+| `SAT-ORS` | T | 575, -8400, 650 | E | SATEL | — / T1 OUT4 PIR02, OUT5 STOP AHU, OUT6 PIR06, OUT9 PIR07 | INT-ORS do rozdzielnic. Niezależne przekaźniki i wejścia RP1 dla PIR06/07. |
+| `SAT01` | T | 575, -8400, 1700 | E | SATEL | — (SATEL) / centrala | T1 rekomendacja INTEGRA 128 Plus + 7 INT-E, bateria po bilansie, ETHM-1 Plus C305 VLAN 30. Zmiana 64 Plus do akceptacji. |
+| `TH-R` | T | 800, -8700, 1800 | E | RACK | W20 / RACK I/O | Temperatura i RH przy wlocie, drugie T przy wyrzucie, alarm lokalny |
 | `UP-RG` | T | 490, -7960, 850 | E | RACK | — / SW-DIN-RG → SW-A / SW-B (RSTP); VLAN 10/30 | Uplinki switcha DIN RG (RG-A) |
 | `W20` | G | 350, -8900, 520 | E | RG | RG-Q35 / — | RACK: UPS online 2 kVA (wejście z RG-Q35) |
-| `W5` | G | 3480, -7390, 1200 | W | RG | RG-Q31 / — | Pompa ciepła — sprężarka 3F (B1, EPS), ≤ 6 kW el. |
-| `W6` | G | 3480, -7720, 1200 | W | RG | RG-Q05 / EVU + zrzut K-ZN2 ← RG/IO2.DO08 [rev2] | Grzałka szczytowa PC / zasobnika 3F 6–9 kW (N, poza EPS) |
-| `W7` | G | 2250, -9300, 1300 | N | SATEL | SATEL-OUT1 (bateria SATEL) / SATEL OUT1/OUT2; krańcówki → R-AUT IO2.DI07/DI08 i SATEL Z49 | Zawór główny wody z napędem 12 V DC (2 krańcówki) — w zestawie wodomierzowym przyłącza wody, wnęka w narożniku płd.-wsch. [rev2] |
-| `WM` | H | 2250, -9000, 550 | W | RG | — (SELV 24 V z PS24) / IO3.DI01 | Wodomierz główny z nadajnikiem impulsów — zestaw wodomierzowy przyłącza wody, wnęka w narożniku płd.-wsch. [rev2] |
-| `ZA06` | T | 3160, -7980, 0 | W | SATEL | — (SATEL) / Z39 | Czujnik zalania, technologia wody; sygnał do odcięcia wody. |
+| `W5` | G | 2635, -7070, 1470 | S | RG | RG-Q31 / — | Pompa ciepła — sprężarka 3F (B1, EPS), ≤ 6 kW el. |
+| `W6` | G | 400, -7360, 900 | E | RG | RG-Q05 / EVU + zrzut K-ZN2 ← RG/IO2.DO08 [rev2] | W6 na N. C117 pozostawić odłączony w RG. Rezerwa 6 kW do uzgodnienia z NIBE, bez drugiego zasilania pompy. |
+| `W7` | G | 2300, -9300, 1300 | N | SATEL | T1 bufor 12 V SATEL / interfejs W7 / T1 osobne OUT7/8 przez interfejs napędu, krańcówki R-AUT IO2.DI07/08 i Z49 | Zawór główny wody z napędem 12 V DC (2 krańcówki) — w zestawie wodomierzowym przyłącza wody, wnęka w narożniku płd.-wsch. [rev2] |
+| `WM` | H | 2300, -9000, 550 | W | RG | — (SELV 24 V z PS24) / IO3.DI01 | Wodomierz główny z nadajnikiem impulsów — zestaw wodomierzowy przyłącza wody, wnęka w narożniku płd.-wsch. [rev2] |
+| `ZA06` | T | 2750, -8070, 0 | N | SATEL | — (SATEL) / Z39 | Czujnik zalania, technologia wody; sygnał do odcięcia wody. |
 | `ZA08` | T | 2000, -9250, 0 | N | SATEL | — (SATEL) / Z41 | Czujnik zalania, przyłącze wody i kolektor sond; sygnał do odcięcia wody. |
+| `Ł-T1` | K | 635, -8400, 1220 | E | R-AUT | RA-Q02 / PG2 ręcznie | Łącznik bistabilny w oddzielnej puszce na ramie |
 
 ## 2. Instalacje sanitarne WOD-KAN (2 przyborów)
 | ID | Przybór | DN [mm] | ZW / CW / Cyrk. | h [mm] | Pion | Źródło |
 |---|---|---|---|---|---|---|
 | `WP2` | Wpust podłogowy HL510NPr Ø50 (PC, zmiękczacz, zawór bezp.) | DN50 | — / — / — | 0 | Kolektor K1 | PW IS |
-| `ZS1` | Zawór czerpalny serwisowy + napełnianie CO + wyjście ogród | DN0 | TAK / — / — | 500 | — | PW IS |
+| `ZS1` | Zawór czerpalny serwisowy + napełnianie CO + wyjście ogród | — | TAK / — / — | 500 | — | PW IS, korekta osi T1 na panel WODA. Napełnianie z zabezpieczeniem wg ryzyka. |
 
 ## 3. Ogrzewanie podłogowe / ścienne i chłodzenie (0 pętli)
-_Brak pętli CO._
+_PW IS nie przewiduje własnej pętli grzewczej w 1.14._
+
+### Rozdzielacz CO01 w 1.14 zasilający inne pomieszczenia (8 pętli)
+
+| Pętla | Pokój | Moc | Długość PW | Sterowanie | Chłodzenie |
+|---|---|---|---|---|---|
+| `CO01.01` | 1.10/1.11 | 413 W | 93.2 m | TS09 • LS01.Z2 | TAK |
+| `CO01.02` | 1.10 | 253 W | 52.8 m | TS09 • LS01.Z2 | TAK |
+| `CO01.03` | 1.11 | 388 W | 77.4 m | TS10 • LS01.Z3 | TAK |
+| `CO01.04` | 1.15 | 1013 W | 83.6 m | TS17 • LS01.Z4 | NIE |
+| `CO01.05` | 1.15 | 946 W | 73.9 m | TS17 • LS01.Z4 | NIE |
+| `CO01.06` | 1.01/1.12 | 341 W | 99.8 m | TS01 • LS01.Z5 | TAK |
+| `CO01.07` | 1.09 | 330 W | 96.6 m | TS08 • LS01.Z1 | TAK |
+| `CO01.08` | 1.09 | 386 W | 95.0 m | TS08 • LS01.Z1 | TAK |
+
+Razem **4070 W**. Odcinki od szafki i podział stref wg [IS-1.14](IS-1.14_T1.pdf). Długości końcowe po wyznaczeniu całych pętli w pokojach.
 
 ## 4. Wentylacja / Rekuperacja (1 punktów)
 | ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |

@@ -33,6 +33,13 @@ def arkusz(t,kol,data,szer):
     ws.page_setup.fitToHeight=0
     ws.print_title_rows='1:1'
 
+def m_rp1(a):
+    """Szacunek długości kabla do szafy RP1 (P-197): trasa prostopadła, zejścia pionowe, 10% i 1 m w szafie. Kable niewchodzące do RP1: „—”."""
+    if 'RP1' not in a['obwod']+a['ster'] and not a['ster'].startswith(('IO','PWM')):
+        return '—'
+    x,y,z=a['xyz']
+    return round(((abs(x-11575)+abs(y+12300)+abs(z)+950)*1.1+1000)/1000)
+
 def kanaly():
     for k,a in rekord.items():
         i=pts[k][0]
@@ -68,9 +75,9 @@ def publikuj():
         ['Geometria','Odległości mm, przy obrysach ujemne pole przenikania w mm². Dla lica podano niewykorzystaną tolerancję, dla testu zawierania 1 = spełniony.'],
         ['IFC','Koordynacyjny P4 F z poddaszem PD10. Tylko branżowe punkty i gabaryty, bez pełnego trasowania w 3D. Parter odniesienia nie zastępuje PT02.'],
     ],[24,113])
-    arkusz('Punkty','Pokój|ID PD|X|Y|H|Obwód|Sterowanie|Kabel|Typ|m baza|Funkcja|Uzasadnienie zmiany',[
-         [room(pts[k][0]),k,*a['xyz'],a['obwod'],a['ster'],*a['kabel'],a['funkcja'],a.get('cel','Zachowana oś PD09')] for k,a in rekord.items()],
-         [13,20,12,12,12,23,42,19,25,12,55,43])
+    arkusz('Punkty','Pokój|ID PD|X|Y|H|Obwód|Sterowanie|Kabel|Typ|m rev2|m do RP1|Funkcja|Uzasadnienie zmiany',[
+         [room(pts[k][0]),k,*a['xyz'],a['obwod'],a['ster'],*a['kabel'],m_rp1(a),a['funkcja'],a.get('cel','Zachowana oś PD09')] for k,a in rekord.items()],
+         [13,20,12,12,12,23,42,19,25,12,12,55,43])
     arkusz('Rejestr do rev3','Pokój|ID|PD09 X|Y|Z|PD10 X|Y|Z|Powód • wniosek do WE i automatyki',[
          [room(pts[k][0]),k,*a['bylo_PD09'],*a['xyz'],a['cel']] for k,a in rekord.items() if 'cel' in a],[13,19,12,12,12,12,12,12,75])
     arkusz('Obwody RP1','Obwód|Szyna|Faza|Odbiór|Aparat rev2|RCD rev2|Kabel rev2|kW rev2|kW PD10|A orient.',list(bilans()),[18,12,13,48,20,27,24,14,14,15])
@@ -79,7 +86,7 @@ def publikuj():
             [[k,t,n,m,m-n,round(100*(m-n)/m,1),uw] for k,t,n,m,uw in [
             ('IO1','DI',11,24,'rev2'),('IO1','DO',10,16,'rev2'),('IO2','DI',14,24,'DI16 obecność sali'),('IO2','DO',8,16,'rev2'),
             ('PWM1','IN',4,8,'rev2'),('PWM1','CH',3,8,'dwa kanały cokołu'),('PWM2','IN',3,8,'rev2'),('PWM2','CH',2,8,'Si2 razem'),
-            ('DM1–3','DIM',5,6,'Poniżej 30%. Nie zatwierdzać.'),('DM1–4','DIM',5,8,'Rekomendacja. Czwarty moduł dwukanałowy, budżet miejsca i ciepła do WE.')]],
+            ('DM1–4','DIM',5,8,'Cztery moduły dwukanałowe, DM3.2 i DM4 wolne (P-212). Miejsce i ciepło w szafie sprawdza elektryk.')]],
             [19,16,16,16,16,17,68])
     arkusz('Oprawy','Pokój|ID|lm|W|K|Ra|IP|Sterowanie|Obwód',[[room(pts[k][0]),k,*a,*pts[k][5:7]] for k,a in L.items()],[12,21,12,12,15,12,12,36,19])
     arkusz('Światło','Pokój|Strefa|H mm|Em lx|Emin lx|U0|Em lx / 500 mm|Emin lx / 500 mm|U0 / 500 mm|Em lx / 750 mm|Emin lx / 750 mm|U0 / 750 mm',list(swiatlo()),[13,22,12,12,12,11,16,16,15,16,16,15])

@@ -25,7 +25,7 @@ meble:
   R06: ['1.03', deska_wolna, 13475, -5425, 170, 490, 1600, W, 'Deska Brabantia C z podstawą na stację, złożona przy ścianie obok okna, bez wieszaka. Rozkładana w tym samym miejscu.', II, DESKA-BRABANTIA-C]
 funkcja_pralni:
   wersja: W7
-  zrodlo: 'W7, wymiary w mm. Zatwierdzona przez inwestora 2026-12-21 (etap 2 z 20.12.2026, RAPORT_W7.md). Elementy bez zmian względem W6: zsyp WK-01, osłona KS1, blat (konstrukcja), szafa RPral, szafka otwarta. Archiwum W6: W6/pokoj_W6.yaml.'
+  zrodlo: 'W7, wymiary w mm. Zatwierdzona przez inwestora 2026-12-21 (etap 2 z 20.12.2026, RAPORT_W7.md). Elementy bez zmian względem W6: zsyp WK-01, osłona KS1, blat (konstrukcja), szafa RPral, szafka otwarta. Dane W6: Srodowisko/dane/pralnia_W6.yaml.'
   zsyp:
     os: [11920, -6760]
     fi: 300
@@ -60,7 +60,7 @@ funkcja_pralni:
     nadstawka: [11675, -8244, 2150, 12025, -7694, 2600]
     opis: Pole pomocnicze LZ1 i baterii poza DIN, rezerwa przestrzeni do weryfikacji. Niezależny stelaż instalacyjny za RPral gł. 185. Zawias od SW10. Osobne fronty do pola technicznego i suchych akcesoriów. Pełny bok od prania.
     zrodlo: E14.4 rev2, rzędy 1–11, zachowano orientacyjne szerokości. Dodatkowe 2 M na DIM2 z gabinetu. Suma bez zacisków, przegród i pola pomocniczego.
-    grupy_din: {wejscie: 8, P1: 8, P2: 8, P3: 7, B1: 4, B2: 9, IO1_DIM1: 14, IO2: 12, IO3: 12, SELV: 17, PWM: 18, DIM2: 2}
+    grupy_din: {wejscie: 8, P1: 8, P2: 8, P3: 7, B1: 4, B2: 9, IO1_DIM1: 14, IO2: 12, IO3: 12, SELV: 17, PWM: 21, DIM2: 2}
     rzedy:
     - [wejscie, P1, P2]
     - [P3, B1, B2]

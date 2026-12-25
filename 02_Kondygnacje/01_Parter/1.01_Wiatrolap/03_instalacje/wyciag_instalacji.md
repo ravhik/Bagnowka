@@ -21,7 +21,7 @@
 | `MW1` | K | 10700, -6000, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / IO1.DI06 + PWM2.IN5 | Czujnik obecności mmWave/HF 24 V DC, sufitowy na osi x 10,70 w połowie między K1a i K1b (600 mm odstępu) → K1/K2 dzień-noc |
 | `PIR01` | T | 11460, -4960, 2600 | S | SATEL | — (SATEL) / Z22 | Czujka alarmowa PIR/dualna SATEL Z22 w narożniku płn.-wsch. nad Dz1 i konsolą (h +2600, poza lustrami, pole na Dz1/D-1.15a/E06) |
 | `TP01` | H | 10700, -6300, 0 | W | TS01 | — / → TS01 wejście FS | Czujnik podłogowy NTC w rurce osłonowej Ø16 zaślepionej od puszki TS01 do wolnej posadzki 1.01 |
-| `TS01` | H | 11380, -4915, 1500 | S | LS02 | — (24 V z LS) / → LS02 strefa Z5 (sterujący) | Czujnik temp. / termostat pod zaślepką na pionowej osi nad KL1 (x 11,38, h +1500) — STERUJĄCY strefą LS02.Z5 (1.01 + 1.12) |
+| `TS01` | H | 11380, -4915, 1500 | S | LS01 | — (24 V z LS) / → LS01 strefa Z5 (sterujący) | Czujnik temp. / termostat pod zaślepką na pionowej osi nad KL1 (x 11,38, h +1500) — STERUJĄCY strefą LS01.Z5 (1.01 + 1.12) |
 
 ## 2. Instalacje sanitarne WOD-KAN (0 przyborów)
 _Brak przyborów WOD-KAN w tym pomieszczeniu._
@@ -29,7 +29,7 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 ## 3. Ogrzewanie podłogowe / ścienne i chłodzenie (1 pętli)
 | Pętla | Rozdzielacz | Typ | Rozstaw | Dł. [m] | Moc [W] | Chłodzenie pasywne | Termostat |
 |---|---|---|---|---|---|---|---|
-| `CO02.01` | CO02 | podlogowe | 200 mm | 66.5 m | 341 W | TAK | TS01 (LS02.Z5) |
+| `CO01.06` | CO01 | podlogowe | 200 mm | 99.8 m | 341 W | TAK | TS01 (LS01.Z5) |
 
 ## 4. Wentylacja / Rekuperacja (1 punktów)
 | ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |

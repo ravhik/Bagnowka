@@ -39,13 +39,10 @@ Punkty bez miejsca na arkuszu IE: CAM02 (1.04) i CAM06 (1.14), obie na elewacji.
 ## Kolejność przy scaleniu
 
 1. Decyzje inwestora: otwarte akceptacje z tabeli i pytania z [audytu](Audyt_przed_scaleniem.md). P-184 zamknięte: 1.05 i 1.08 bez dogrzewania.
-2. Konstruktor: otwór w murze pod O11 (700 × 250) i otwór w stropie nad 1.14 (320 × 250), przepust okapu Ø220 (P-202), zsyp WK-01 (P-204) i nadproże drzwi spiżarni 95 cm (P-203), wszystko przed murowaniem i betonowaniem.
-3. `podlogowka_baza.py` wpisze pętle do `ogrzewanie_co.yaml`. CO01.06, .07 i .08 to dawne CO02.01, .12 i .13.
-4. Siłowniki tych trzech pętli przenieść z LS02 na LS01, a listwę LS01 do garażu. Strefy listwy i C074 zapisać w `elektryka_sh.yaml`.
-5. W `budynek.yaml` wpisać CO01 w 1.15 pod O11 i CO02 na oś y −7220, potem uruchomić `gab_instalacje.py`.
-6. Maszynownia T1 ma już CO01 w garażu i podejścia pionu S1. Po punkcie 3 przeliczyć pompę P1 w `bilans_t1.py`. W bilansie T1 zmienić nazwę S1-G na S1.
-7. `obliczenia_pt2.py`, reguła SC-22: pion S1 nie leży już w 1.13.
-8. Z `funkcja_pralni.zrodlo` w `pokoj.yaml` 1.03 usunąć wzmiankę o katalogu W6, którego już nie ma (dane są w `Srodowisko/dane/pralnia_W6.yaml`).
-9. Szafę RP1 w 2.06 (P-197) i podział okien O8, O9 (P-196) ma już `budynek.yaml`; poprawić trasy kabli do RP1 w `elektryka_sh.yaml`.
-10. Klimatyzacja W2, W3, W17: [IS-K1](Klimatyzacja/IS-K1_Klimatyzacja_parter.pdf), [IS-K2](Klimatyzacja/IS-K2_Klimatyzacja_poddasze.pdf), [IS-K3](Klimatyzacja/IS-K3_Klimatyzacja_detale.pdf). Przed scaleniem: zgoda konstruktora na pięć otworów, obwód RPral-Q14 (producent podaje 25 A), odpływ Ø50 W2 pod płytą. Przy następnej publikacji ogrodu wpisać obrys AC-Z 840 × 330 mm, 100 mm od elewacji.
-11. `scal_dom.py --model` odświeży model i wyciągi, następnie kroki branżowe i publikacja.
+2. Konstruktor ([lista pytań](Pytania_do_konstruktora.md)): otwór w murze pod O11 (700 × 250) i otwór w stropie nad 1.14 (320 × 250), przepust okapu Ø220 (P-202), zsyp WK-01 (P-204) i nadproże drzwi spiżarni 95 cm (P-203), wszystko przed murowaniem i betonowaniem.
+3. Wykonane 25.12.2026: pętle w `ogrzewanie_co.yaml`, listwa LS01 i rozdzielacz CO01 w garażu, przydział adresów RPral (P-211), pompa P1 (P-214), punkty 1.06 i 1.07 jako propozycja (P-213). Po zmianie w sypialni uruchomić `syp_baza.py`, kontrola adresów: `adresy.py`.
+4. Kable siłowników trzech pętli, C074 i C423 prowadzić do LS01 w garażu.
+5. Kable poddasza prowadzić do RP1 w 2.06. Szacunek długości jest w `Zestawienia_PD10.xlsx`, długości do zamówienia z pomiaru.
+6. `obliczenia_pt2.py`, reguła SC-22: pion S1 nie leży już w 1.13, przejście D4 ma 86 cm.
+7. Klimatyzacja W2, W3, W17: [IS-K1](Klimatyzacja/IS-K1_Klimatyzacja_parter.pdf), [IS-K2](Klimatyzacja/IS-K2_Klimatyzacja_poddasze.pdf), [IS-K3](Klimatyzacja/IS-K3_Klimatyzacja_detale.pdf). Przed scaleniem: zgoda konstruktora na pięć otworów, obwód RPral-Q14 (producent podaje 25 A), odpływ Ø50 W2 pod płytą. Przy następnej publikacji ogrodu wpisać obrys AC-Z 840 × 330 mm, 100 mm od elewacji.
+8. `scal_dom.py --model` odświeży model i wyciągi, następnie kroki branżowe i publikacja.

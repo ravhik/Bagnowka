@@ -160,6 +160,7 @@ produkty:
     nosnosc_kg: 227
     mat: stal ocynkowana
     status: W6 referencja do wysuwu serwisowego pralki i suszarki, dobór ślusarza, brak wyceny
+    zrodlo: 'https://uk.rs-online.com/web/p/rack-rails/8765875, wymiary i obciążenia serii https://www.albeco.com.pl/pl/katalog/preview/accuride_DP9301-epc.pdf'
   AGD-LACZNIK:
     kat: AGD
     prod: Bosch
@@ -186,7 +187,6 @@ produkty:
     cena: 557–699 zł
     status: W7 zatwierdzona 2026-12-21, złożona stoi przy ścianie obok okna
     zrodlo: https://www.ceneo.pl/98887988
-    zrodlo: 'https://uk.rs-online.com/web/p/rack-rails/8765875, wymiary i obciążenia serii https://www.albeco.com.pl/pl/katalog/preview/accuride_DP9301-epc.pdf'
   AGD-LODOWKA:
     kat: AGD
     prod: Haier
@@ -693,51 +693,6 @@ produkty:
     cena_pln: 920
     status: wybrany
     zrodlo: rev2 / katalog.yaml
-  HVAC-PC-12:
-    kat: Ogrzewanie
-    prod: Vaillant / NIBE
-    model: Vaillant flexoTHERM exclusive VWF 117/4 12 kW (solanka–woda, chłodzenie pasywne) — ref.
-    wym: 595×600×1250
-    mat: stal biała RAL 9003
-    cena_pln: 38000
-    status: proponowany
-    zrodlo: PW IS D1 (12 kW, 3×100 m sond)
-  HVAC-CWU-400:
-    kat: Ogrzewanie
-    prod: Vaillant / Galmet
-    model: Zasobnik CWU 400 l z dużą wężownicą pod PC (Ø700×1850)
-    wym: 700×700×1850
-    mat: stal/izolacja EPS biała
-    cena_pln: 6200
-    status: proponowany
-    zrodlo: PW IS / budynek.yaml l. 254
-  HVAC-BUF-100:
-    kat: Ogrzewanie
-    prod: Galmet / Vaillant
-    model: Bufor CO wiszący 100 l (Ø450×1000)
-    wym: 450×450×1000
-    mat: stal biała
-    cena_pln: 2400
-    status: proponowany
-    zrodlo: PW IS / budynek.yaml l. 255
-  HVAC-ZMIEKCZ:
-    kat: Sanitarne
-    prod: Viessmann / BWT
-    model: BWT Perla Silk M / Aquahome 20-N (330×500×1100)
-    wym: 330×500×1100
-    mat: ABS biały/grafit
-    cena_pln: 4200
-    status: proponowany
-    zrodlo: PW IS / budynek.yaml l. 256
-  HVAC-CO01:
-    kat: Ogrzewanie
-    prod: KAN-therm
-    model: Rozdzielacz InoxFlow 6-obw. z przepływomierzami + siłowniki 24V NC + szafka natynkowa 550×700×120
-    wym: 550×120×700
-    mat: stal nierdzewna + szafka RAL 9003
-    cena_pln: 1850
-    status: proponowany
-    zrodlo: PW IS CO01 (1.14 ściana SW01a REI 60 → natynkowa)
   KOSZ-PRALNIA:
     kat: Wyposażenie
     prod: APPAT (oferta handlowa)
@@ -864,3 +819,155 @@ produkty:
     wym: '790×26×20'
     status: referencyjny G3
     zrodlo: 'Założenie G3'
+  HVAC-PC-12:
+    kat: Technika T1
+    prod: NIBE
+    model: S1156-13 3×400 V, klasa 12 kW D1, limit do potwierdzenia
+    wym: 600×622×1500
+    mat: stal
+    status: T1 do uzgodnienia, bez wyceny
+    zrodlo: PW IS D1 (3×100 m sond) i https://www.nibe.eu/pl/pl/produkty/pompy-ciepla/gruntowe-pompy-ciepla/s1156
+  HVAC-CWU-400:
+    kat: Technika T1
+    prod: Chełchowski
+    model: INOX 400 l z wężownicą 4,5 m², wymiar przybliżony
+    wym: Ø700×1610
+    mat: INOX
+    status: T1 do uzgodnienia, bez wyceny
+    zrodlo: https://hurtownia-pomp.pl/pl/p/Zasobnik-400L-z-powiekszona-wezownica-do-pomp-ciepla-ze-stali-nierdzewnej-Chelchowski-/2459
+  HVAC-BUF-100:
+    kat: Technika T1
+    prod: Atlantic
+    model: BT 100 ref. 074896 grzanie i chłodzenie
+    wym: Ø523×994
+    mat: stal
+    status: T1 do uzgodnienia, bez wyceny
+    zrodlo: https://ik.pl/pliki/ATLANTIC/GA-Polska-2025-Karta-katalogowa-BT.pdf
+  HVAC-ZMIEKCZ:
+    kat: Technika T1
+    prod: Ecoperla
+    model: Softcab 35 po analizie twardości i przepływu
+    wym: 320×510×1145
+    mat: ABS
+    status: T1 do uzgodnienia, bez wyceny
+    zrodlo: https://www.ecoperla.com/wp-content/uploads/files/pl/ecoperla-softcab-instrukcja.pdf#page=7
+  HVAC-CO01:
+    kat: Technika T1
+    prod: KAN-therm
+    model: SWNE-10, InoxFlow z SET na 6 pętli, NO 24 V
+    wym: 650×110×585
+    mat: stal
+    status: T1 do uzgodnienia, bez wyceny
+    zrodlo: https://kan-therm.com/media/2025/05/www-Poradnik-PiW-PL-2026-V3.pdf#page=140
+  EL-RG-T1:
+    kat: Technika T1
+    prod: prefabrykacja
+    model: 2 sekcje 600, 2×14×24 M, przegrody i zdejmowane osłony
+    wym: 1200×500×2350
+    mat: stal
+    status: T1 do uzgodnienia, bez wyceny
+    zrodlo: T1 wg E14, E15.2 i G3
+  EL-SAT-T1:
+    kat: Technika T1
+    prod: SATEL
+    model: rama z obudowami OMI-4 lub równoważnymi i panelem obsługi
+    wym: 330×150×2360
+    mat: stal
+    status: T1 do uzgodnienia, bez wyceny
+    zrodlo: https://www.satel.pl/produkty/sswin/obudowy/metalowe-z-transformatorem/omi-4/
+  EL-128-T1:
+    kat: Technika T1
+    prod: SATEL
+    model: INTEGRA 128 Plus + ETHM-1 Plus + 7×INT-E + INT-ORS, centrala i kaseta osobno
+    wym: w ramie EL-SAT-T1
+    mat: płytki i moduły
+    status: Zmiana EL-SATEL-64 jedynie w wariancie T1, wymaga zgody
+    zrodlo: https://www.satel.pl/produkty/sswin/integra/plyty-glowne-integra/integra-128-plus/
+  EL-RACK-T1:
+    kat: Technika T1
+    prod: dobór integratora
+    model: 42U, gł. 700, szyny do krótkich urządzeń, cokół 200
+    wym: 600×700×2250
+    mat: stal
+    status: T1 do uzgodnienia, bez wyceny
+    zrodlo: T1 wg E13.1, sprawdzić DTR szyn, nośność, obieg powietrza
+  IT-UPS-T1:
+    kat: Technika T1
+    prod: PowerWalker
+    model: VFI 2000 CRM LCD 10122001, 1600 W online, karta AS400 10120515
+    wym: 19″ 2U gł. 410, 19 kg
+    mat: stal
+    status: T1 do uzgodnienia, bez wyceny
+    zrodlo: https://powerwalker.com/product/10122001/
+  IT-EBM-T1:
+    kat: Technika T1
+    prod: PowerWalker
+    model: BP A48R-8x9Ah 10134014, 48 V
+    wym: 19″ 2U gł. 510, 29 kg
+    mat: stal
+    status: T1 z UPS 10122001, próba czasu podtrzymania i doładowania
+    zrodlo: https://powerwalker.com/product/10134014/
+  IT-SW-DIN-T1:
+    kat: Technika T1
+    prod: Moxa
+    model: 2 × EDS-516A, 16 portów 10/100, RSTP
+    wym: 94×142,7×135
+    mat: metal
+    status: T1 do uzgodnienia z integratorem, tylko dla automatyki
+    zrodlo: https://www.moxa.com/en/products/industrial-network-infrastructure/ethernet-switches/layer-2-managed-switches/eds-516a-series/eds-516a
+  EL-LZ2-T1:
+    kat: Technika T1
+    prod: MEAN WELL
+    model: HDR-150-24, 24 V 6,25 A, 6 M
+    wym: 105×54,5×90
+    mat: tworzywo
+    status: T1 z redukcją mocy wg temperatury i kontrolą spadku napięcia
+    zrodlo: https://www.meanwell.com/Upload/PDF/HDR-150/HDR-150-SPEC.PDF
+  IT-NAS-T1:
+    kat: Technika T1
+    prod: Synology
+    model: RS422+ cztery kieszenie
+    wym: 478×327,5×44
+    mat: stal
+    status: T1 do uzgodnienia, bez wyceny
+    zrodlo: https://www.synology.com/en-eu/products/RS422%2B
+  IT-NVR-T1:
+    kat: Technika T1
+    prod: dobór integratora
+    model: NVR lokalny ONVIF S/T, preferencja T, 2 × 16 TB RAID 1, min. 7 kanałów
+    wym: maks. 19″ 2U gł. 450
+    mat: stal
+    status: T1 do uzgodnienia, bez wyceny
+    zrodlo: E13.1 rev2, test zgodności modelu i firmware w https://www.onvif.org/conformant-products/
+  IT-POE-T1:
+    kat: Technika T1
+    prod: Ubiquiti
+    model: USW-Pro-48-POE 600 W
+    wym: 442×400×44
+    mat: stal
+    status: T1 do uzgodnienia, bez wyceny
+    zrodlo: https://techspecs.ui.com/unifi/switching/usw-pro-48-poe
+  IT-AMP-T1:
+    kat: Technika T1
+    prod: WiiM
+    model: Amp • komplet 3 szt. z Ethernetem
+    wym: 3 × 217×190×64
+    mat: metal
+    status: T1 do uzgodnienia, bez wyceny
+    zrodlo: https://www.wiimhome.com/wiimamp
+  HVAC-DZ-NW-T1:
+    kat: Technika T1
+    prod: Reflex
+    model: S 50 8209500 na platformie w pozycji stojącej
+    wym: Ø415×468
+    mat: stal
+    status: T1 po obliczeniu roztworu, sprawdzeniu podpór i ciśnienia wstępnego
+    zrodlo: https://reflex-winkelmann.com/pl/produkty/8209500
+  HVAC-P1-T1:
+    kat: Technika T1
+    prod: Wilo
+    model: Stratos PICO 25/0,5-6 BT 4244404, Δp-c po weryfikacji charakterystyki
+    wym: DN25, długość 180 mm
+    mat: żeliwo
+    status: T1 sprawdzić punkt pracy przy 1,6 m³/h, izolację i pracę w chłodzeniu
+    zrodlo: https://wilo.com/pl/pl/Produkty-i-zastosowania/pl/produkty/stratos-pico_id331/4244404

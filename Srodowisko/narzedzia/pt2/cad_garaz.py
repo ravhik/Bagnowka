@@ -19,7 +19,7 @@ EV,err2=check(M,P,True)
 if err or err2:
     raise ValueError(err+err2)
 pr=yaml.safe_load((ROOT/'Srodowisko/dane/projekt.yaml').read_text('utf8'))
-pr['projekt'].update(rewizja='G3',data='2026-12-20')
+pr['projekt'].update(rewizja='G3',data='2026-12-25')
 r=Rys('A1','F-1.15','Garaż  /  Dwa stanowiska i warsztat',
       'Funkcja, przejścia i wyposażenie   •   wymiary w mm od lic wykończonych   •   PW K, PB, PT02 i rev2',
       'Wnętrza   /   garaż','1:25',SimpleNamespace(pr=pr),'G3 — do uzgodnienia, nie do realizacji')
@@ -121,6 +121,9 @@ def plan():
             t={'W10-INV':'PV','O11-POL':'O11','WARSZTAT':'Stół','SLUPEK':'Regał','ZG2-M':'ZG2'}.get(k,k)
             if k=='W10-INV': continue
             txt(cx,cy+(113 if k=='WARSZTAT' else 0),t,2.1,90 if d>w else 0)
+    q=building['instalacje']['urzadzenia']['CO01']['box']
+    fill(box(q[0],q[1],q[3],q[4]),steel,'W-ZABUDOWA')
+    txt((q[0]+q[3])/2,-6860,'CO01 / LS01',2)
     for x,y in [(3310,-3990),(4140,-5715),(6060,-3410)]:
         fill(Point(x,y).buffer(300),mint,'K-STREFA')
         fill(Point(x,y).buffer(97),ink)
@@ -239,6 +242,11 @@ def wall(index,origin,name):
         b(2005,910,920,1100)
         b(2090,990,750,935,steel)
         b(2005,864,920,36,wood)
+        # rozdzielacz CO01 z listwą LS01 we wnęce pod O11 (P-193), odbicie: u = 7605 − x
+        q=building['instalacje']['urzadzenia']['CO01']['box']
+        b(7605-q[3],q[2],q[3]-q[0],q[5]-q[2],steel)
+        txt(origin+7605-(q[0]+q[3])/2,560,'CO01 + LS01',2.3)
+        txt(origin+7605-(q[0]+q[3])/2,400,'850 × 700 × 110',1.8)
         txt(origin+2465,1440,'O11',2.6)
         b(5915,0,920,2080)
         txt(origin+6375,1130,'1.14',2.6)
@@ -257,7 +265,7 @@ def report():
     r.pakapit('Zakładana osoba Ø600. Drzwi kierowców otwierane pojedynczo na 750. Rowery na obu kołach. Przy mijaniu kierownic luz ok. 12 mm. Przed akceptacją wykonać próbę 1 do 1 z własnymi rowerami.',30,56,182,2.55,inter=1.65)
     title(227,166,'06   /   Obsługa i etapy',189)
     for y,t in [(152,'R01–R04   /   Podpórki własne. Osie tylnych kół X = 6620 co 770 wzdłuż ściany. Wycofać ukośnie, przestawić w bok i wyprowadzić tyłem. Kosiarka luzem przy DG1, pałąk złożony.'),
-                (121,'Warsztat   /   Blat 976 × 490 na +900. Dwie półki nad tablicą, GrW pod dolną. GN34 na +1100. Regał 550 × 315. RG i RACK w 1.14 wg F-1.14.'),
+                (121,'Warsztat   /   Blat 976 × 490 na +900. Dwie półki nad tablicą, GrW pod dolną. GN34 na +1100. Pod półką O11 szafka CO01 z LS01, przed nią 700 wolne do obsługi. Regał 550 × 315. RG i RACK w 1.14 wg F-1.14.'),
                 (91,'W8   /   Zachód, jedno urządzenie 11 kW z DLB. W9 na wschodzie to wyłącznie puszka, rura Ø50 z pilotem i Cat.6 w Ø25. Dobór osprzętu i trasy wymagają uzgodnienia WE.'),
                 (60,'BESS i PV   /   Ściana południowa. Ochrona od uderzeń, mocowanie, odstępy i przewody do falownika do sprawdzenia wg DTR. Do pełnego serwisu zwolnić stanowisko A.'),
                 (31,'Nakładka punktów wg modelu PT02. Wymiary wyposażenia referencyjne. Dokument do akceptacji układu.')]:

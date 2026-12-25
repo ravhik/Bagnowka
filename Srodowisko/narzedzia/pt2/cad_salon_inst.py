@@ -58,7 +58,7 @@ def ie():
         if k=='KL24':
             ster='K1–K6 wg tabeli poniżej'
         elif k=='TS08':
-            ster='LS02.Z7 wg P-152'
+            ster='LS01.Z1, pętle CO01.07 i CO01.08'
         elif k=='CAM05':
             ster='SW-A PoE + SPD-ETH / VLAN 40'
         elif k=='LAN03':

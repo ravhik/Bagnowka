@@ -1,8 +1,8 @@
 pomieszczenie: '1.02'
 nazwa: Komunikacja
 kondygnacja: Parter
-powierzchnia_m2: null
-status: SZKIC_PT02 (do przeglądu uwag)
+powierzchnia_m2: 6.78  # powierzchnia PB w budynek.yaml
+status: Bramka 1 — optymalizacja komunikacji do akceptacji
 posadzka:
   kod: P1
   mat: gres
@@ -16,3 +16,15 @@ posadzka:
   - -13185
   opis: Gres rektyfikowany 120×60 mat R10 — ciągłość fug z 1.01/1.10
 meble: {}
+komunikacja:
+  rewizja: K1
+  # Wysunięcie krzesła od stołu w stosunku do pozycji zapisanej w modelu.
+  wysuniecie_krzesla_mm: 120
+  stol_rozlozony:
+    przesun_x_mm: -400
+    przesun_y_mm: 210
+    miejsca_na_dlugim_boku: 5
+    miejsce_u_szczytu: false
+  drzwi_wc:
+    # Zwykłe drzwi rozwierne do holu (P-206). Zawias wschodni, skrzydło otwiera się do 180° na ścianę holu.
+    otwarcie_max_st: 180

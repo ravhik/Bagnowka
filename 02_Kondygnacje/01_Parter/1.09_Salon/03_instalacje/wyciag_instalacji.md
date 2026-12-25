@@ -30,7 +30,7 @@
 | `S4` | L | 13420, -16240, 2030 | W | R-AUT | RA-Q01 / PWM2.CH3-4 (C) | Zasilanie za panelem. Dwa ukryte profile 2360 mm po 300 lm/m na ścianę, góra i dół. Film 10%. |
 | `TH03` | H | 9275, -13400, 1500 | E | R-AUT | — / GW-R-AUT (RS-485) | Czujnik CO₂/RH/T (Modbus RTU) na ścianie zach., nad końcem sofy |
 | `TK01` | H | 13260, -12299, 2300 | S | R-AUT | — (24 V PS24-RA) / w szereg z cewką K-OK; stan → IO1.DI11 | Termostat bimetaliczny NC 24 V przy czopuchu kominka (próg 60 °C): rozwiera cewkę K-OK okapu |
-| `TS08` | H | 13445, -13590, 1500 | W | LS02 | — (24 V z LS) / LS02.Z7 (propozycja P-152 dla CO02.12–13) | Temperatura salonu przy PN3, CO02.12–13 na LS02.Z7 wg P-152. |
+| `TS08` | H | 13445, -13590, 1500 | W | LS01 | — (24 V z LS) / → LS01 strefa Z1 (sterujący) | Temperatura salonu przy PN3, pętle CO01.07 i CO01.08. |
 
 ## 2. Instalacje sanitarne WOD-KAN (0 przyborów)
 _Brak przyborów WOD-KAN w tym pomieszczeniu._
@@ -38,8 +38,8 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 ## 3. Ogrzewanie podłogowe / ścienne i chłodzenie (2 pętli)
 | Pętla | Rozdzielacz | Typ | Rozstaw | Dł. [m] | Moc [W] | Chłodzenie pasywne | Termostat |
 |---|---|---|---|---|---|---|---|
-| `CO02.12` | CO02 | podlogowe | 150 mm | 82.1 m | 358 W | TAK | TS08 (LS02.Z7) |
-| `CO02.13` | CO02 | podlogowe | 150 mm | 77.1 m | 358 W | TAK | TS08 (LS02.Z7) |
+| `CO01.07` | CO01 | podlogowe | 135 mm | 96.6 m | 330 W | TAK | TS08 (LS01.Z1) |
+| `CO01.08` | CO01 | podlogowe | 215 mm | 95.0 m | 386 W | TAK | TS08 (LS01.Z1) |
 
 ## 4. Wentylacja / Rekuperacja (1 punktów)
 | ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |

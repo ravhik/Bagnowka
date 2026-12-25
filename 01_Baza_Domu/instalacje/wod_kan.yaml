@@ -185,8 +185,8 @@ sanitarne:
     pom: '1.14'
     opis: Zawór czerpalny serwisowy + napełnianie CO + wyjście ogród
     xy:
-    - 2400
-    - -8700
+    - 2300
+    - -8930
     h: 500
     dn: 0
     zw: true
@@ -194,7 +194,7 @@ sanitarne:
     cyrk: false
     dl_kan_m: 0.0
     pion: —
-    zrodlo: PW IS
+    zrodlo: PW IS, korekta osi T1 na panel WODA. Napełnianie z zabezpieczeniem wg ryzyka.
   ZG2:
     pom: '1.15'
     opis: Zlew gospodarczy w garażu z CWU

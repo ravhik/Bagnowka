@@ -33,7 +33,7 @@
 
 ## Błędy w bazie punktów wykryte przy projekcie (do poprawy w Bramce 3)
 - KL8 w świetle drzwi D-1.07; N4 i N3 w świetle / przy ościeżu okna O4; TH02 nie leży na ścianie. Nowa reguła KP-01/KP-02 (`Srodowisko/narzedzia/pt2/kontrola_punktow.py`, test `Srodowisko/testy/test_kontrola_punktow.py`) wykrywa ten typ błędu. W innych pomieszczeniach znalazła także KL2 (1.02, w świetle D-1.07) oraz N1 i N2 (1.04, w świetle okien).
-- Niespójność kanałów RPral/PWM2: w `punkty_parter_baza.json` SM4 ma CH3-4, SM7 CH6-7, a w `elektryka_sh.yaml` SM4 CH1, SM7 CH4-5. Do uzgodnienia w Bramce 3. Propozycja: SM7 na jednym kanale 2700 K, SM8 na zwolnionym kanale — liczba kanałów bez zmian.
+- Kanały (P-211): moduł RPral/PWM3, SM4 CH1–2, SM7 CH3, SM8 CH4; KL6 IO2.DI14–15, KL7 IO2.DI16, PNO-S IO2.DI17. Punkty są w bazie jako propozycja do D3–D5 (P-213).
 
 ## Do potwierdzenia przed produkcją
 - Wymiary posiadanego łóżka Tapirobek (pomiar z natury) i prześwit pod łóżkiem dla robota sprzątającego.

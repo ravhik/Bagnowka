@@ -1,140 +1,157 @@
 ogrzewanie:
   CO01.01:
     rozdz: CO01
-    pom: '1.10'
+    pom: 1.10/1.11
     typ: podlogowe
-    rozstaw: 150
-    pow_m2: 10.62
-    dl_m: 90.5
-    q_w: 295
+    rozstaw: 200
+    pow_m2: 11.59
+    dl_m: 93.2
+    q_w: 413
     chlodz: true
     ts: TS09
     listwa: LS01.Z2
     strefa_rect:
-    - 6500
-    - -13100
-    - 9000
-    - -11000
-    uwagi: 'Z-10: bez pętli pod ZS'
+    - 5830
+    - -13160
+    - 8980
+    - -9480
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.10, dane podlogowka_parter.yaml'
   CO01.02:
     rozdz: CO01
     pom: '1.10'
     typ: podlogowe
-    rozstaw: 150
-    pow_m2: 10.62
-    dl_m: 85.4
-    q_w: 295
+    rozstaw: 200
+    pow_m2: 6.98
+    dl_m: 52.8
+    q_w: 253
     chlodz: true
     ts: TS09
     listwa: LS01.Z2
     strefa_rect:
-    - 9000
-    - -12500
-    - 11450
-    - -8700
-    uwagi: Strefa komunikacji i jadalni
+    - 9405
+    - -12430
+    - 11370
+    - -8599
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.10, dane podlogowka_parter.yaml'
   CO01.03:
     rozdz: CO01
     pom: '1.11'
     typ: podlogowe
-    rozstaw: 150
-    pow_m2: 10.12
-    dl_m: 74.6
-    q_w: 464
+    rozstaw: 200
+    pow_m2: 11.75
+    dl_m: 77.4
+    q_w: 388
     chlodz: true
     ts: TS10
     listwa: LS01.Z3
     strefa_rect:
-    - 3300
-    - -13100
-    - 6400
-    - -9650
-    uwagi: 'Z-10: bez pętli pod KA/KB/KC'
+    - 2660
+    - -13160
+    - 5780
+    - -9040
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.11, dane podlogowka_parter.yaml'
   CO01.04:
     rozdz: CO01
     pom: '1.15'
     typ: podlogowe
-    rozstaw: 200
-    pow_m2: 15.19
-    dl_m: 84.8
-    q_w: 653
+    rozstaw: 300
+    pow_m2: 23.42
+    dl_m: 83.6
+    q_w: 1013
     chlodz: false
     ts: TS17
     listwa: LS01.Z4
     strefa_rect:
-    - 300
-    - -6400
-    - 2600
-    - -250
-    uwagi: 'Garaż 8–12 °C (PT-07: TS17)'
+    - 159
+    - -6590
+    - 3800
+    - -159
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.15, dane podlogowka_parter.yaml'
   CO01.05:
     rozdz: CO01
     pom: '1.15'
     typ: podlogowe
-    rozstaw: 200
-    pow_m2: 15.19
-    dl_m: 79.6
-    q_w: 653
+    rozstaw: 300
+    pow_m2: 21.85
+    dl_m: 73.9
+    q_w: 946
     chlodz: false
     ts: TS17
     listwa: LS01.Z4
     strefa_rect:
-    - 2650
-    - -6400
-    - 5050
-    - -250
-    uwagi: Garaż 8–12 °C
+    - 3800
+    - -6430
+    - 7470
+    - -159
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.15, dane podlogowka_parter.yaml'
   CO01.06:
     rozdz: CO01
-    pom: '1.15'
-    typ: podlogowe
-    rozstaw: 200
-    pow_m2: 15.19
-    dl_m: 79.2
-    q_w: 653
-    chlodz: false
-    ts: TS17
-    listwa: LS01.Z4
-    strefa_rect:
-    - 5100
-    - -5950
-    - 7450
-    - -250
-    uwagi: Garaż 8–12 °C
-  CO02.01:
-    rozdz: CO02
     pom: 1.01/1.12
     typ: podlogowe
     rozstaw: 200
-    pow_m2: 11.94
-    dl_m: 66.5
+    pow_m2: 13.87
+    dl_m: 99.8
     q_w: 341
     chlodz: true
     ts: TS01
-    listwa: LS02.Z5
+    listwa: LS01.Z5
     strefa_rect:
-    - 7250
-    - -8250
-    - 11400
-    - -5000
-    uwagi: Bez pętli pod E10–E12
+    - 6599
+    - -8549
+    - 11500
+    - -4939
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.01, dane podlogowka_parter.yaml'
+  CO01.07:
+    rozdz: CO01
+    pom: '1.09'
+    typ: podlogowe
+    rozstaw: 135
+    pow_m2: 8.44
+    dl_m: 96.6
+    q_w: 330
+    chlodz: true
+    ts: TS08
+    listwa: LS01.Z1
+    strefa_rect:
+    - 9030
+    - -17280
+    - 11290
+    - -12605
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.09, dane podlogowka_parter.yaml'
+  CO01.08:
+    rozdz: CO01
+    pom: '1.09'
+    typ: podlogowe
+    rozstaw: 215
+    pow_m2: 9.88
+    dl_m: 95.0
+    q_w: 386
+    chlodz: true
+    ts: TS08
+    listwa: LS01.Z1
+    strefa_rect:
+    - 11290
+    - -17280
+    - 13420
+    - -12640
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.09, dane podlogowka_parter.yaml'
   CO02.02:
     rozdz: CO02
     pom: '1.03'
     typ: podlogowe
     rozstaw: 150
-    pow_m2: 3.65
-    dl_m: 29.8
-    q_w: 162
+    pow_m2: 3.48
+    dl_m: 31.4
+    q_w: 137
     chlodz: false
     ts: TS03
     listwa: LS02.Z6
     strefa_rect:
-    - 12420
-    - -7920
-    - 13520
-    - -5020
-    uwagi: Pralnia W7 (2026-12-21) — CO02 na SW09 przy szafie RPral, oś Y −7220 (było −6870). Przeliczyć dojścia i nastawy wszystkich 12 pętli; rury także pod słupkiem AGD, ominąć odejście DN50 i wpust.
+    - 11699
+    - -6860
+    - 13621
+    - -4939
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.03, dane podlogowka_parter.yaml'
   CO02.03:
     rozdz: CO02
     pom: '1.04'
@@ -174,134 +191,101 @@ ogrzewanie:
     pom: '1.05'
     typ: podlogowe
     rozstaw: 100
-    pow_m2: 5.75
-    dl_m: 64.0
-    q_w: 430
+    pow_m2: 5.87
+    dl_m: 80.1
+    q_w: 484
     chlodz: false
     ts: TS05
     listwa: LS02.Z2
     strefa_rect:
-    - 15725
-    - -10870
-    - 17180
-    - -7740
-    uwagi: Łazienka — WYŁĄCZNIE podłogowe ślimak T=100 (cała posadzka w tym pod podwieszaną szafką i w kabinie; zrezygnowano z pętli ściennej CO02.06 wg decyzji inwestora 2026-12-19 — zwalnia 1 obwód na CO02!)
+    - 15639
+    - -10959
+    - 17601
+    - -7649
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.05, dane podlogowka_parter.yaml'
+  CO02.06:
+    rozdz: CO02
+    pom: '1.02'
+    typ: podlogowe
+    rozstaw: 150
+    pow_m2: 2.34
+    dl_m: 24.5
+    q_w: 17
+    chlodz: false
+    ts: nastawa ręczna
+    listwa: bez siłownika
+    strefa_rect:
+    - 11575
+    - -9834
+    - 14390
+    - -8620
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.02, dane podlogowka_parter.yaml'
   CO02.07:
     rozdz: CO02
     pom: '1.06'
     typ: podlogowe
-    rozstaw: 200
-    pow_m2: 3.8
-    dl_m: 35.7
+    rozstaw: 150
+    pow_m2: 4.49
+    dl_m: 52.4
     q_w: 140
     chlodz: false
     ts: TS06
     listwa: LS02.Z3
     strefa_rect:
-    - 15680
-    - -12700
-    - 17550
-    - -11780
-    uwagi: Pas wolny między G01 a G02
+    - 15605
+    - -13409
+    - 17601
+    - -11159
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.06, dane podlogowka_parter.yaml'
   CO02.08:
     rozdz: CO02
     pom: '1.07'
     typ: podlogowe
     rozstaw: 150
-    pow_m2: 9.71
-    dl_m: 84.7
-    q_w: 289
+    pow_m2: 9.44
+    dl_m: 76.0
+    q_w: 290
     chlodz: true
     ts: TS06
     listwa: LS02.Z3
     strefa_rect:
-    - 14300
-    - -15300
-    - 17550
-    - -13550
-    uwagi: Sypialnia pętla N (bez B01)
+    - 13850
+    - -14900
+    - 17601
+    - -10059
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.07, dane podlogowka_parter.yaml'
   CO02.09:
     rozdz: CO02
     pom: '1.07'
     typ: podlogowe
     rozstaw: 150
-    pow_m2: 9.71
-    dl_m: 74.7
-    q_w: 289
+    pow_m2: 9.34
+    dl_m: 91.7
+    q_w: 287
     chlodz: true
     ts: TS06
     listwa: LS02.Z3
     strefa_rect:
-    - 14100
-    - -17220
-    - 17550
-    - -15350
-    uwagi: Sypialnia pętla S
+    - 13679
+    - -17281
+    - 17601
+    - -14900
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.07, dane podlogowka_parter.yaml'
   CO02.10:
     rozdz: CO02
     pom: '1.08'
     typ: podlogowe
     rozstaw: 100
-    pow_m2: 1.68
-    dl_m: 26.6
-    q_w: 87
+    pow_m2: 2.59
+    dl_m: 29.1
+    q_w: 245
     chlodz: false
     ts: TS07
     listwa: LS02.Z4
     strefa_rect:
-    - 12000
-    - -11200
-    - 13400
-    - -10100
-    uwagi: WC gościnne — podłoga
-  CO02.11:
-    rozdz: CO02
-    pom: '1.08'
-    typ: scienne
-    rozstaw: 100
-    pow_m2: 2.63
-    dl_m: 36.1
-    q_w: 159
-    chlodz: false
-    ts: TS07
-    listwa: LS02.Z4
-    strefa_rect:
-    - 13380
-    - -11550
-    - 13445
-    - -10100
-    uwagi: Ściana wsch. SW18 (h +300..+1800) — ZAKAZ WIERCENIA (poza strefą GN91)!
-  CO02.12:
-    rozdz: CO02
-    pom: '1.09'
-    typ: podlogowe
-    rozstaw: 150
-    pow_m2: 9.24
-    dl_m: 82.1
-    q_w: 358
-    chlodz: true
-    ts: TS08
-    listwa: LS02.Z7
-    strefa_rect:
-    - 9350
-    - -15250
-    - 13350
-    - -13250
-    uwagi: 'Salon N — P-152: C074 na LS02.Z7'
-  CO02.13:
-    rozdz: CO02
-    pom: '1.09'
-    typ: podlogowe
-    rozstaw: 150
-    pow_m2: 9.24
-    dl_m: 77.1
-    q_w: 358
-    chlodz: true
-    ts: TS08
-    listwa: LS02.Z7
-    strefa_rect:
-    - 9350
-    - -17220
-    - 13350
-    - -15300
-    uwagi: Salon S — pod deską P2 (R=0,11 ≤ 0,15)
+    - 11699
+    - -11619
+    - 13421
+    - -10059
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.08, dane podlogowka_parter.yaml'
+  # CO02.11 usunięta (decyzja inwestora 2026-12-22: żadnych pętli ściennych, tylko podłogówka)

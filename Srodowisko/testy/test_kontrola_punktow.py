@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Test reguły KP-01/KP-02 (Srodowisko/narzedzia/pt2/kontrola_punktow.py): punkt instalacyjny ścienny nie może leżeć w świetle otworu
 i musi leżeć na licu ściany albo zabudowy. Przypadki wzięte z koncepcji sypialni 1.07 (2026-12-18):
-  • w bazie punkty_parter_baza.json reguła MUSI wykryć KL8 i N4 (KP-01) oraz TH02 (KP-02);
+  • położenia rev2 KL8 i N4 (KP-01) oraz TH02 (KP-02) reguła MUSI wykryć, w bazie po P-213 nie może ich być;
   • propozycje syp_dane.PUNKTY (z zabudowami koncepcji jako licami i ścianami SW15/SW16 zastąpionymi zabudową) MUSZĄ przejść bez ustaleń;
   • ustalenia KP-01 dla całego parteru są drukowane informacyjnie (do Bramki 3 innych pomieszczeń).
 Danych projektu nie zmienia. Uruchomienie: Srodowisko\\.venv\\Scripts\\python.exe -X utf8 Srodowisko\\testy\\test_kontrola_punktow.py (kod 1 przy błędzie)."""
@@ -31,9 +31,11 @@ def oczekuj(opis, warunek, szczegoly=''):
 baza = [(k, a[2], a[3], a[4]) for k, a in pts.items() if a[0] in ('1.06', '1.07')]
 w = KP.sprawdz(baza, dodatkowe=[box(*e['b'][:2], *e['b'][3:5]) for e in D.elementy() if e['rzut']])
 ids = {(r[0], r[1]) for r in w}
-oczekuj('baza: KL8 w świetle drzwi D-1.07 (KP-01)', ('KL8', 'KP-01') in ids, w)
-oczekuj('baza: N4 w świetle okna O4 (KP-01)', ('N4', 'KP-01') in ids, w)
-oczekuj('baza: TH02 poza ścianą i zabudową (KP-02)', ('TH02', 'KP-02') in ids, w)
+oczekuj('baza: KL8, N4 i TH02 na nowych położeniach bez ustaleń (P-213)', not {r[0] for r in w} & {'KL8', 'N4', 'TH02'}, w)
+stare = {(r[0], r[1]) for r in KP.sprawdz([('KL8', 15150, -10040, 1050), ('N4', 14373, -17256, 1100), ('TH02', 14650, -13560, 1500)], dodatkowe=[box(*e['b'][:2], *e['b'][3:5]) for e in D.elementy() if e['rzut']])}
+oczekuj('położenia rev2: KL8 w świetle drzwi D-1.07 (KP-01)', ('KL8', 'KP-01') in stare, stare)
+oczekuj('położenia rev2: N4 w świetle okna O4 (KP-01)', ('N4', 'KP-01') in stare, stare)
+oczekuj('położenia rev2: TH02 poza ścianą i zabudową (KP-02)', ('TH02', 'KP-02') in stare, stare)
 oczekuj('baza: kontaktrony KT06/KT07 pominięte (montaż w ramie okna)', not any(r[0].startswith('KT') for r in w), w)
 
 prop = [(p[0], p[3], p[4], p[5]) for p in D.PUNKTY if p[2] != 'usunięty']

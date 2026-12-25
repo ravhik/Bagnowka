@@ -203,7 +203,7 @@ def technical(meble=None):
     fixed=yaml.safe_load((ROOT/'01_Baza_Domu/budynek.yaml').read_text('utf8'))['instalacje']['urzadzenia']
     meble=T['meble'] if meble is None else meble
     obstacles={k:rect(v) for k,v in meble.items() if v[0]=='1.14'}
-    for key in ('PC','ZAS','BUF','ZM','SOL','WODA','CO01'):
+    for key in ('PC','ZAS','BUF','ZM','SOL','WODA'):
         e=fixed[key]
         if 'walec' in e:
             x,y,z,d,h=e['walec']
@@ -216,50 +216,14 @@ def technical(meble=None):
 
 
 def technical_scenario(meble=None,pts=None):
-    # Lica z PW K i architektura.yaml po 15 mm tynku. Dostęp do RG przy zamkniętym D3.
+    # T1 uwzględnia położenie zawieszonych urządzeń w pionie.
+    from technika_t1 import spatial
     obj=technical(meble)
-    pts=pts or json.loads((ROOT/'01_Baza_Domu/instalacje/punkty_parter_baza.json').read_text('utf8'))['punkty']
-    faults=[]
-    sweep_d3=Point(825,-6985).buffer(810).intersection(box(825,-7795,1635,-6985))
-    for k,j in combinations(obj,2):
-        if obj[k].intersection(obj[j]).area>0:
-            faults.append(k+' / '+j)
-    for k in ('RG','RACK','SATEL'):
-        a,b,c,d=obj[k].bounds
-        if a<135 or b<-9425 or d>-7015 or sweep_d3.intersects(obj[k]):
-            faults.append(k+' / ściana lub D3')
-        service=box(c,b,c+(RULE['obsluga_rg'] if k=='RG' else 700),d)
-        for j,g in obj.items():
-            if k!=j and service.intersection(g).area>.1:
-                faults.append('serwis '+k+' / '+j)
-    # Pasy serwisowe wg E15.2 mogą się pokrywać, ale muszą być wolne od urządzeń.
-    for k in ('PC','ZAS','BUF','SOL','CO01','WODA','ZM'):
-        a,b,c,d=obj[k].bounds
-        if k in ('ZM','CO01'):
-            zone=box(a,b-700,c,b)
-        elif k=='SOL':
-            zone=box(a,d,c,d+700)
-        elif k=='PC':
-            # CO01 przed północną krawędzią. Stanowisko 700 × 600 przesunięte
-            # 130 na południe. Sprawdzić również głębszy wariant PC wg E15.2.
-            zone=box(2830-700,b-130,a,d-130)
-        else:
-            zone=box(a-700,b,a,d)
-        for j,g in obj.items():
-            if k!=j and zone.intersection(g).area>.1:
-                faults.append('serwis '+k+' / '+j)
-    hinge=Point(obj['RACK'].bounds[2],obj['RACK'].bounds[3])
-    rack_door=hinge.buffer(600).intersection(box(hinge.x,hinge.y-600,hinge.x+600,hinge.y))
-    for k,g in obj.items():
-        if k!='RACK' and rack_door.intersection(g).area>.1:
-            faults.append('skrzydło RACK / '+k)
-    for key,target in [('UP-RG','RG'),('PS24-RG','RG'),('W20','RACK'),('SAT01','SATEL'),('SAT-AC','SATEL'),('SAT-ORS','SATEL'),('K-OK','RG'),('PS24-RA','RG')]:
-        if pts[key][0]!='1.14' or not obj[target].covers(Point(*pts[key][2:4])):
-            faults.append(key+' poza '+target)
+    faults=spatial(obj,pts) if pts is not None else spatial(obj)
     gap=obj['ZM'].bounds[0]-obj['RG'].bounds[2]
     return ['SC-23','1.14','Obsługa RG i RACK, D3 zamknięte',gap,RULE['obsluga_rg'],
             'BŁĄD' if faults or gap<RULE['obsluga_rg'] else 'OK',
-            ', '.join(faults) or 'D3 nie uderza w RG, lecz wchodzi w jej pas obsługi. Fronty zdejmowane. Obsługa PC przesunięta o 130 mm z uwagi na CO01, do sprawdzenia z DTR.']
+            ', '.join(faults) or 'T1. RG ze zdejmowanymi panelami, PC 800 na całym froncie. Strefy obsługiwane kolejno.']
 
 
 def budget(cfg=CONFIG):
