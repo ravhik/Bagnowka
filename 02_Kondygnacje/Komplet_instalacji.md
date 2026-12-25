@@ -2,6 +2,8 @@
 
 25.12.2026. Scalenia nie wykonano. Rejestr zmian: P-183…P-194 w `Srodowisko/dane/projekt.yaml`.
 
+Ocena gotowości pokoi, braki i pytania do inwestora: [Audyt przed scaleniem](Audyt_przed_scaleniem.md).
+
 | Pokój | Funkcja | Pętle | Długość z dojściem m | Moc / straty W | Elektryka i Smart Home | Woda, kanalizacja, rekuperacja |
 |---|---|---|---|---|---|---|
 | 1.01 Wiatrołap | zatwierdzona | CO01.06 | 100 | 369 / 319 | IE-1.01_1.12_Elektryka_SmartHome | IS-1.01_K1_Woda_Kanalizacja_Rekuperacja |
