@@ -21,6 +21,7 @@
 
 ## Otwarte
 
+- Zsyp WK-01 potwierdzony przez inwestora 25.12.2026 (P-204). Zgoda konstruktora na otwór przed betonowaniem stropu.
 - Rama serwisowa RS-1 to tylko koncepcja i wymaga zgody Bosch. Bez niej obowiązuje wariant bez ramy (RAPORT_W7.md).
 - Przed zamówieniem stolarki zmierzyć ramę suszarki Foxydry, bo luz wynosi 7 mm na stronę.
 

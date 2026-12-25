@@ -1,6 +1,6 @@
 # 1.14 • Pomieszczenie techniczne • T1 • 25.12.2026
 
-**Do uzgodnienia z inwestorem i branżami.** Zasada układu: technika elektryczna i sieć na ścianie zachodniej, pompa i woda na wschodzie i południu.
+**Układ T1 przyjęty przez inwestora 25.12.2026 (P-201). Do uzgodnienia z branżami.** Zasada układu: technika elektryczna i sieć na ścianie zachodniej, pompa i woda na wschodzie i południu.
 
 | Bramka | Zakres | Pliki |
 |---|---|---|

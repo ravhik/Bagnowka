@@ -82,7 +82,7 @@ lok={
 4:'W pokoju jest tylko nawiew. Strugę skierować wzdłuż sufitu ku wolnej podłodze, poza twarzą przy biurku C03.',
 5:'W pokoju jest tylko nawiew, na poziomym pasie sufitu obok M02. Strugę skierować do otwartej strefy, nie w stronę poduszki.',
 6:'Nawiew poza osią głowy biegacza. Skropliny W17 do szachtu przy kominie, trasa na IS-11. Szafa RP1 stoi poza szachtem komina i skroplin. T04* to propozycja przesunięcia o 120 mm na wschód. Szczegóły na IS-08.',
-7:'CO03 po stronie technicznej, ściana SP10 zostaje. Dostęp do centrali Q600 i rozdzielacza musi być możliwy bez rozbierania regału G03. Rozdzielnica RP1 stoi w 2.06.'}
+7:'CO03 po stronie technicznej, ściana SP10 zostaje. Dostęp do centrali Q600 i rozdzielacza musi być możliwy bez rozbierania regału G03. Rozdzielnica RP1 stoi w 2.06. Kanał okapu Ø200 wchodzi z kuchni przez przepust Ø220, idzie przy ścianie zachodniej do obudowy SP12b i na dach. Zostawić dostęp do rewizji i wyłącznika wentylatora.'}
 def pokoj(i):
     sk=25 if i in (1,6) else 20
     r=rys('IS-'+room(i),pokoje[i]['nazwa']+'   /   Woda, kanalizacja, wentylacja',f'1:{sk} + 1:100')
@@ -108,6 +108,7 @@ def pokoj(i):
             r.opis(k,(a,b),sk,2.3,'S-WENTYLACJA')
         elif w in ('S-KAN','S-WOD-ZW') and k in ('U3','WC3','W1','N2','W17','AHU') and rooms[i].covers(Point(l.coords[0] if w=='S-KAN' else (a,b))):
             r.opis(k+(' / odpływ' if w=='S-KAN' else ' / woda'),l.coords[0] if w=='S-KAN' else (a,b),sk,2.2,w)
+    if i==7:r.opis('OKAP Ø200',(2910,-12270),sk,2.3,'S-WENT-KANAL')
     for mm,dist in [([x,u],400)]:r.wymiary(mm,v+dist,sk,'x',v,j='mm')
     r.wymiary([y,v],x-400,sk,'y',x,j='mm')
     vs=[[k,*a['xy'],a['q'],a['rury']]for k,a in V.items() if int(k[5])==i]

@@ -10,7 +10,7 @@
 
 ## Przed akceptacją
 
-Wstrzymać zamówienie sauny. Uzgodnić dopływ powietrza, strefy mokre, rzędne KS1 i przepust zsypu.
+Wstrzymać zamówienie sauny. Uzgodnić dopływ powietrza, strefy mokre i rzędne KS1. Zsyp Ø300 potwierdzony przez inwestora (P-204): klapa zamykana przed dzieckiem, zgoda konstruktora na otwór.
 
 ## Ustalenia
 

@@ -38,6 +38,16 @@ class PD11(unittest.TestCase):
             if o['kond']==1 and o['typ']=='okno' and 'RU' in o['podtyp'] and o['z'][0]-3230<850:
                 self.assertGreaterEqual(o.get('slemie',0)-3230,850,k)
 
+    def test_kanal_okapu(self):
+        # P-202: przepust ma pole bez rur, a kanał nie wchodzi w centralę ani skrzynki
+        u=BUD['instalacje'];K=u['kanaly']['OKAP']
+        P=yaml.safe_load((ROOT/'01_Baza_Domu/instalacje/podlogowka_poddasze.yaml').read_text('utf8'))['przejscia']
+        self.assertTrue(any(box(*v[:4]).covers(LineString([K['pkt'][0][:2],[2870,-12270]])) for v in P))
+        trasa=LineString([q[:2] for q in K['pkt']]).buffer(K['d']/2)
+        for n in ('AHU','SN','SW','CO03'):
+            x,y,_,x2,y2,_=u['urzadzenia'][n]['box']
+            self.assertFalse(trasa.intersects(box(x,y,x2,y2)),n)
+
     def test_szafa_RP1(self):
         x,y,z,u,v,h=BUD['instalacje']['urzadzenia']['RP1']['box']
         self.assertEqual([x,-v,u,-y],C['RP1'])

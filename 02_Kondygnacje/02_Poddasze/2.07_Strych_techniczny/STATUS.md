@@ -10,11 +10,11 @@
 
 ## Przed akceptacją
 
-Sprawdzić transport Q600 i wyjęcie filtrów.
+Sprawdzić transport Q600 i wyjęcie filtrów oraz miejsce na izolację kanału okapu przy ścianie zachodniej.
 
 ## Ustalenia
 
-Rozdzielnica RP1 jest w siłowni 2.06 (P-197). Dostęp serwisowy pod niską połacią. Wywiew przy wejściu na polu technicznym. Filtry od wschodu. Syfon i spadek kondensatu wymagają uzgodnienia. Dodać nadzór wycieku pod centralą po rezerwacji wejścia. Bez chłodzenia posadzki.
+Kanał okapu Ø200 z kuchni idzie przy ścianie zachodniej do obudowy SP12b w holu i na dach (P-202). Pętla CO03.14 omija przepust. Rozdzielnica RP1 jest w siłowni 2.06 (P-197). Dostęp serwisowy pod niską połacią. Wywiew przy wejściu na polu technicznym. Filtry od wschodu. Syfon i spadek kondensatu wymagają uzgodnienia. Dodać nadzór wycieku pod centralą po rezerwacji wejścia. Bez chłodzenia posadzki.
 
 Instalacje sanitarne: CO03 na SP10, obsługa od strony strychu. Potwierdzić gabaryt rozdzielacza i dostęp do zaworów. Bez chłodzenia posadzki.
 
@@ -22,6 +22,6 @@ Instalacje sanitarne: CO03 na SP10, obsługa od strony strychu. Potwierdzić gab
 
 ## Komplet instalacji · 25.12.2026
 
-- Podłogówka: [CO-2.07](03_instalacje/CO-2.07_Podlogowka.pdf), pętle CO03.14, rewizja 2. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
+- Podłogówka: [CO-2.07](03_instalacje/CO-2.07_Podlogowka.pdf), pętle CO03.14, rewizja 3. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
 - Woda, kanalizacja i wentylacja: [IS-2.07](03_instalacje/IS-2.07.pdf), rewizja 2, bez rur ogrzewania.
 - Zestawienie pokoi: [Komplet_instalacji](../../Komplet_instalacji.md).

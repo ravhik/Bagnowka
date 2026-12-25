@@ -1,6 +1,6 @@
 # 1.15 • Garaż dwustanowiskowy • G3 • 20.12.2026
 
-**Do uzgodnienia z inwestorem wspólnie z 1.14.**
+**Układ G3 do akceptacji inwestora. Rozdzielnica w 1.14 przyjęta.**
 
 | Bramka | Zakres | Pliki |
 |---|---|---|
@@ -10,7 +10,7 @@
 
 ## Decyzje
 
-1. **Q-K3.** Rekomenduję wspólną rozdzielnicę 672M w miejsce R-AUT w [pomieszczeniu technicznym](../1.14_Pomieszczenie_techniczne/STATUS.md). Tam również RACK 42U i osobna centrala SATEL. Ostateczny dobór po sprawdzeniu głębokości sprzętu, rozdziału sekcji i przebiegu tras.
+1. **Q-K3, przyjęte 25.12.2026 (P-201).** Wspólna rozdzielnica 672M w miejsce R-AUT w [pomieszczeniu technicznym](../1.14_Pomieszczenie_techniczne/STATUS.md). Tam również RACK 42U i osobna centrala SATEL. Ostateczny dobór po sprawdzeniu głębokości sprzętu, rozdziału sekcji i przebiegu tras.
 2. **Wygląd.** Białe ściany na pełną wysokość, jasnoszara posadzka poliuretanowa z kwarcem, dębowy warsztat przy O11, grafitowe szuflady i tablica. Kinkiety przy bramie i oddzielne światło pod półką. [Widok południa](02_wnetrze/G3/15e_Zaplecze.png) · [Warsztat](02_wnetrze/G3/15c_Warsztat.png) · [Brama po zmroku](02_wnetrze/G3/15i_Brama.png).
 3. **Użytkowanie.** Cztery rowery na podpórkach i kosiarka luzem po stronie wschodniej. W8 na zachodzie i przygotowanie W9 na wschodzie. Przy południowej ścianie magazyn i falownik, w narożniku SW zlew. Sprawdzić manewr rowerami przy ok. 12 mm luzu oraz parkowanie, otwieranie aut i ochronę magazynu. Wariant dwóch EV zakłada maksymalnie 4,50 m długości przy przyjętej pozycji parkowania.
 

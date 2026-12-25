@@ -8,7 +8,7 @@ zgody:
     podstawa: "PW K pkt 4.3.3: ściany 12 cm są nienośne, 3 cm szczeliny pod stropem. Nadproże w ściance do sprawdzenia."
     rekomendacja: "Wykonać otwór 95 × 222 od razu przy murowaniu"
     alternatywa: "Otwór 80 cm wg PB, te same meble i drzwi: przejście 70 cm, jedna osoba z wolnymi rękami"
-    baza: "narysowany otwór 80 cm (stan bez zgody)"
+    baza: "otwór 95 cm, decyzja inwestora 25.12.2026 (P-203); zmiana wobec PB czeka na podpis projektanta"
     termin: "przed murowaniem ścianek działowych"
   - id: Z-2
     sprawa: "Wnęka na lodówkę w ściance SW05a: otwór 90 × 222 (x 3,78–4,68), zamknięcie od spiżarni 2 cm"
@@ -56,13 +56,13 @@ zgody:
     baza: "20 m³/h wg PW IS"
     termin: "przed zamówieniem centrali i kanałów"
   - id: Z-7
-    sprawa: "Okap: przepust Ø220 w stropie i czerpnia Ø180 w ścianie zachodniej"
+    sprawa: "Okap: przepust Ø220 w stropie i otwór Ø180 na nawiew Ø160 w ścianie zachodniej"
     kto: "konstruktor; projektant wentylacji"
     dlaczego: "Wyciąg 400–600 m³/h wymaga dopływu powietrza i otworów, których nie ma na K-2."
     podstawa: "rejestr P-33, P-34; WT 2026 § 151 ust. 3"
     rekomendacja: "Wyciąg na zewnątrz z nawiewem kompensacyjnym i blokadą przy paleniu w kominku"
     alternatywa: "Okap w trybie pochłaniacza z filtrem węglowym w tej samej obudowie — bez otworów"
-    baza: "obudowa okapu taka sama w obu rozwiązaniach"
+    baza: "wyrzut na dach, decyzja inwestora 25.12.2026 (P-202); czeka na zgodę konstruktora na przepust"
     termin: "przed zbrojeniem stropu"
   - id: Z-8
     sprawa: "Trzpień T-0.2 w narożu kuchni (24 × 60 cm)"

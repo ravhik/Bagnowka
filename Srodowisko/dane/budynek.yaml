@@ -260,10 +260,10 @@ instalacje:                         # elementy stałe instalacji sanitarnych i w
     WODA:  {klasa: [IfcFlowMeter, WATERMETER], kond: 0, pom: "1.14", box: [2330, -9400, 250, 2480, -8840, 1500], opis: "Zestaw wodomierzowy", system: ZW}
     CO01:  {klasa: [IfcValve, REGULATING], kond: 0, pom: "1.14", box: [2125, -7130, 350, 2675, -7020, 1050], opis: "Rozdzielacz CO01, 6 obw.", system: CO}
     CO02:  {klasa: [IfcValve, REGULATING], kond: 0, pom: "1.03", box: [11675, -7300, 140, 11810, -6440, 840], opis: "CO02 za koszami W5, 12 obwodów, panel zdejmowany. Rezerwa do potwierdzenia IS", system: CO}
-    CO03:  {klasa: [IfcValve, REGULATING], kond: 1, pom: "2.07", box: [9165, -12650, 3580, 9275, -11550, 4280], opis: "Rozdzielacz CO03", system: CO}
-    AHU:   {klasa: [IfcUnitaryEquipment, AIRHANDLER], kond: 1, pom: "2.07", box: [2790, -11560, 3430, 3360, -10960, 4280], opis: "Centrala wentylacyjna 600 m³/h (rzut wg PW IS; Q600 ma 725 × 570 — P-10)", system: WM}
-    SN:    {klasa: [IfcDuctSilencer, RECTANGULAR], kond: 1, pom: "2.07", box: [3500, -11950, 3430, 4000, -11550, 3730], opis: "Skrzynka rozdzielcza nawiewu", system: WM}
-    SW:    {klasa: [IfcDuctSilencer, RECTANGULAR], kond: 1, pom: "2.07", box: [3450, -12700, 3430, 3950, -12300, 3730], opis: "Skrzynka rozdzielcza wywiewu", system: WM}
+    CO03:  {klasa: [IfcValve, REGULATING], kond: 1, pom: "2.07", box: [9165, -12420, 3580, 9275, -11320, 4280], opis: "Rozdzielacz CO03", system: CO}
+    AHU:   {klasa: [IfcUnitaryEquipment, AIRHANDLER], kond: 1, pom: "2.07", box: [3200, -11715, 3430, 3770, -10990, 4280], opis: "Centrala wentylacyjna 600 m³/h (rzut wg PW IS; Q600 ma 725 × 570 — P-10)", system: WM}
+    SN:    {klasa: [IfcDuctSilencer, RECTANGULAR], kond: 1, pom: "2.07", box: [3460, -12260, 3430, 3960, -11860, 3730], opis: "Skrzynka rozdzielcza nawiewu", system: WM}
+    SW:    {klasa: [IfcDuctSilencer, RECTANGULAR], kond: 1, pom: "2.07", box: [3450, -12920, 3430, 3950, -12520, 3730], opis: "Skrzynka rozdzielcza wywiewu", system: WM}
     RG:    {klasa: [IfcElectricDistributionBoard, DISTRIBUTIONBOARD], kond: 0, pom: "1.14", box: [135, -8130, 0, 635, -7030, 2200], opis: "G3 / E15.2 — sekcje RG-E, RG-A i R-AUT do uzgodnienia", system: EL}
     RACK:  {klasa: [IfcCommunicationsAppliance, NETWORKAPPLIANCE], kond: 0, pom: "1.14", box: [135, -9180, 400, 735, -8580, 2000], opis: "G3 / RACK 32U, szafa referencyjna", system: EL}
     RPral: {klasa: [IfcElectricDistributionBoard, CONSUMERUNIT], kond: 0, pom: "1.03", box: [11860, -8244, 1000, 12025, -7694, 2100], opis: "RPral W5 na stelażu w szafce przy SW09, oddzielona od CO02. Hager FWB72M2 warunkowo, do oceny WE", system: EL}
@@ -273,9 +273,9 @@ instalacje:                         # elementy stałe instalacji sanitarnych i w
     S1:    {rury: [[2820, -8690, 2450, 3090, 64], [2885, -8620, 2380, 3090, 64], [2940, -8690, 2230, 3090, 52], [3010, -8615, 2140, 3090, 60], [3075, -8615, 2050, 3090, 48]], obudowa: [2785, -8825, 3105, -8575], obudowa_z: [2800, 3000], kond: 0, pom: "1.14", system: ZW, opis: "Pion S1: 2 × 26 × 3 do CO03, ZW 25, CWU 20, CYR 16. Otwór w stropie 320 × 250 wspólny z przepustem kablowym T02, do zatwierdzenia przez konstruktora"}
     KS1:   {rury: [[11900, -5000, -900, 7900, 110]], kond: 0, pom: "1.03", system: KS, opis: "Pion kanalizacyjny KS1 DN100 (Ø110) z wywiewką, rewizja +300 wg WK-01"}
   kanaly:                           # łamane [x, y, z]; d — średnica
-    OKAP:  {d: 200, kond: 1, pom: "2.07", pkt: [[2910, -12270, 3010], [2910, -12270, 3600], [2920, -10000, 3700], [2920, -10000, 5300], [3030, -9030, 6400], [3030, -9030, 7500]], system: OKAP, opis: "Wywiew okapu Ø200 na dach (trasa PW IS, pion w osi płyty — WS-E5-35)"}
-    CZERP: {d: 250, kond: 1, pom: "2.07", pkt: [[2300, -12000, 4000], [3000, -12000, 4000], [3000, -11560, 4000]], system: WM, opis: "Czerpnia ścienna Ø250"}
-    WYRZ:  {d: 250, kond: 1, pom: "2.07", pkt: [[3200, -10960, 4100], [3200, -9800, 5300], [3030, -8190, 6300], [3030, -8190, 7550]], system: WM, opis: "Wyrzutnia dachowa Ø250"}
+    OKAP:  {d: 200, kond: 1, pom: "2.07", pkt: [[2910, -12270, 3010], [2910, -12270, 3700], [2910, -10265, 3700], [2910, -10265, 7500]], system: OKAP, opis: "Wyrzut okapu Ø200 na dach, omija centralę, pion w obudowie SP12b (P-202)"}
+    CZERP: {d: 250, kond: 1, pom: "2.07", pkt: [[2300, -12000, 4150], [3110, -12000, 4150], [3200, -11420, 4150]], system: WM, opis: "Czerpnia ścienna Ø250"}
+    WYRZ:  {d: 250, kond: 1, pom: "2.07", pkt: [[3380, -11120, 4300], [2950, -11120, 4450], [2950, -10640, 4450], [2950, -10640, 7550]], system: WM, opis: "Wyrzutnia dachowa Ø250"}
     KOMINEK: {d: 120, kond: 0, pom: "1.09", pkt: [[13000, -17900, -150], [13000, -12900, -150], [12100, -12400, -150], [12100, -12400, 420]], system: KOMINEK, opis: "Powietrze do kominka Ø120 pod posadzką (PB A01)"}
 
 roznice_znane:

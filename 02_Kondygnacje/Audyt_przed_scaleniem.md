@@ -1,6 +1,6 @@
 # Audyt przed scaleniem projektu domu
 
-25.12.2026. Scalenia nie wykonano. Odpowiedzi inwestora na pytania 1–5 i 23 są już w projektach (rozdział 4).
+25.12.2026. Scalenia nie wykonano. Odpowiedzi inwestora na pytania 1–10 i 23 są już w projektach (rozdział 4).
 
 **Wynik.** Każde z 22 pomieszczeń ma rysunek funkcji, elektryki ze Smart Home, wody z rekuperacją i ogrzewania. Komplet rysunków nie oznacza jednak gotowości. Inwestor zaakceptował funkcję i wnętrze 8 pomieszczeń. 14 pozostałych czeka na decyzję. Żadna instalacja w pokojach nie przeszła uzgodnień branżowych. Do scalenia całego domu brakuje decyzji z rozdziału 4 i poprawek z rozdziału 3.
 
@@ -20,14 +20,14 @@ Oznaczenia: **TAK** zaakceptowane przez inwestora, **CZĘŚĆ** zaakceptowane ty
 | 1.08 WC gościnne | NIE | po decyzji o drzwiach | drzwi, mata lustra, wysokość szafki |
 | 1.09 Salon | TAK, 22.12 | po uzgodnieniach | model wkładu kominkowego, zawias O5, trasy klimatyzacji |
 | 1.10 Jadalnia i schody | TAK, 18.12 | po decyzjach | woda dla robota, granica posadzek |
-| 1.11 Kuchnia | TAK, 18.12 | po decyzjach | okap Z-7, filtr i bateria, model lodówki |
+| 1.11 Kuchnia | TAK, 18.12 | po decyzjach | przepust okapu, filtr i bateria, model lodówki |
 | 1.12 Garderoba wejściowa | TAK, 18.12 | wystarczą | przegląd inwestora |
-| 1.13 Spiżarnia | NIE (układ v4) | po zgodach | szerokość drzwi Z-1, wywiew Z-6, okno O11 |
-| 1.14 Pomieszczenie techniczne | NIE (T1) | wstępne | zgoda na wspólną rozdzielnicę, pompa P1 do przeliczenia |
+| 1.13 Spiżarnia | NIE (układ v4) | po zgodach | akceptacja układu v4, wywiew Z-6, okno O11 |
+| 1.14 Pomieszczenie techniczne | CZĘŚĆ (T1) | wstępne | pompa P1 do przeliczenia |
 | 1.15 Garaż | NIE (G3) | wstępne | rzut F nie pokazuje rozdzielacza CO01, czujki przy magazynie energii |
 | 2.01 Hol | NIE | po akceptacji | balustrada |
 | 2.02 Pokój córki | NIE | po akceptacji | hobby i strona pisząca |
-| 2.03 Łazienka z sauną | NIE | niewystarczające | sauna i jej wentylacja, strefy ochronne, odpływy, przepust zsypu |
+| 2.03 Łazienka z sauną | NIE | niewystarczające | sauna i jej wentylacja, strefy ochronne, odpływy |
 | 2.04 Pokój syna | NIE | po akceptacji | rezygnacja z okna O10c |
 | 2.05 Pokój syna | NIE | po akceptacji | obudowa słupa |
 | 2.06 Siłownia | NIE | po decyzjach | wyciąg T04 i strop, odpływ skroplin W17, ocena szafy RP1 przez elektryka |
@@ -38,7 +38,7 @@ Oznaczenia: **TAK** zaakceptowane przez inwestora, **CZĘŚĆ** zaakceptowane ty
 
 1. **Całe poddasze** (PD10 i PD11). Układ pokoi dzieci, siłowni i łazienki to propozycja. Zainteresowania dzieci (rysunek, konstrukcje, zabawa) i lista sprzętu wymagają potwierdzenia.
 2. **Hurtowe arkusze instalacji z 25.12.2026.** Dotyczy arkuszy IE K1 i IS K1 parteru oraz CO dla całego domu. Położenia gniazd, klawiszy i czujek nie były omawiane pokój po pokoju. Inwestor poprawiał sam przebieg podłogówki, pion S1 i miejsce CO01.
-3. **Pomieszczenie techniczne T1 i garaż G3.** Wspólna rozdzielnica, szafa RACK 42U i zamiana SATEL 64 Plus na 128 Plus to propozycje.
+3. **Garaż G3.** Układ to propozycja. Pomieszczenie techniczne T1 inwestor przyjął 25.12.2026.
 4. **Hol 1.02 i WC 1.08.** Powstały równolegle i sobie przeczą.
 5. **Spiżarnia v4** po zatwierdzeniu kuchni: proste półki bez szuflad.
 6. **Klimatyzacja.** Ankieta mówiła tylko o strefie dziennej. Projekt elektryczny dodał jednostki w sypialni (W2) i siłowni (W17). Inwestor potwierdził je 25.12.2026.
@@ -69,21 +69,16 @@ Lista kroków samego scalenia: [Komplet_instalacji](Komplet_instalacji.md).
 | # | Decyzja | Wpis |
 |---|---|---|
 | 1 | Wniosek o pozwolenie z 24.10.2026, obowiązują WT 2002. | P-195 |
-| 2 | Okna O8: stałe dolne pole. Tak samo okno O9 w siłowni. | P-196 |
+| 2 | Okna O8: stałe dolne pole. Tak samo okno O9 w siłowni, potwierdzone. | P-196 |
 | 3 | Klimatyzacja w salonie (ze strefą dzienną), sypialni i siłowni. Bez rezerw w innych pokojach. | P-198 |
 | 4 | Kominek bez rozprowadzania gorącego powietrza. Zostaje wybór wkładu i komina. | P-199 |
 | 5 | Rozdzielnica RP1 w szafie w siłowni. | P-197 |
+| 6 | Pomieszczenie techniczne T1: rozdzielnica główna w 1.14, RACK 42U, SATEL 128 Plus. | P-201 |
+| 7 | Okap z wyrzutem na dach. | P-202 |
+| 8 | Drzwi do spiżarni: otwór 95 cm. | P-203 |
+| 9 | Zsyp na pranie z 2.03 do pralni. | P-204 |
+| 10 | Radon: według inwestora badania były, a konstrukcja je uwzględnia. W plikach projektu nie ma o tym wzmianki, trzeba dołączyć wynik. | P-205 |
 | 23 | Budżet na razie nieistotny, standard umiarkowany. | P-200 |
-
-### Przed fundamentem, murowaniem i betonowaniem stropu
-
-| # | Pytanie | Rekomendacja |
-|---|---|---|
-| 6 | Czy akceptujecie pomieszczenie techniczne T1: rozdzielnica główna w 1.14, RACK 42U, SATEL 128 Plus? | Tak. Garaż zyskuje miejsce, a skrzynki są razem. |
-| 7 | Okap: wyrzut na dach z otworem w stropie czy pochłaniacz z filtrem? | Wyrzut, bo gotujecie codziennie. Bez zgody konstruktora pochłaniacz. |
-| 8 | Drzwi do spiżarni: otwór 95 zamiast 80 cm (Z-1)? | Tak. Przejście 85 cm z torbami. |
-| 9 | Zsyp na pranie z 2.03 do pralni: potwierdzacie? Potrzebny otwór w stropie i klapa zabezpieczona przed dzieckiem. | Tak, jeśli zgodzi się konstruktor. |
-| 10 | Czy działka była badana pod kątem radonu? W projekcie nie ma o tym ani słowa. | Zapytać projektanta PB. Szczelna izolacja pod płytą i na przepustach kosztuje mało tylko teraz. |
 
 ### Przed wylewkami, tynkami i zakupem okien
 
@@ -116,7 +111,7 @@ Lista kroków samego scalenia: [Komplet_instalacji](Komplet_instalacji.md).
 
 ## 5. Czego potrzeba od projektantów
 
-- **Konstruktor:** otwór 700 × 250 pod O11, otwór 320 × 250 nad 1.14, tuleje i otwór Ø150 nad 1.04, przepust okapu, zsyp, nadproża Z-1 i Z-2, okno O1, obciążenie siłowni, grubość ściany SW09.
+- **Konstruktor:** otwór 700 × 250 pod O11, otwór 320 × 250 nad 1.14, tuleje i otwór Ø150 nad 1.04, przepust okapu Ø220, zsyp Ø300, nadproża Z-1 i Z-2, okno O1, obciążenie siłowni, grubość ściany SW09.
 - **Sanitarny:** pompa P1, straty ciepła po zmianach, bilans powietrza, odpływy łazienki 2.03 do pionu KS1, klimatyzacja, sauna.
 - **Elektryk:** szafa RP1 w 2.06, strefy ochronne łazienek, schematy po przeniesieniu listew i adresów, bilans mocy przy przyłączu 22 kW, czujki.
 - **Projektant PB i rzeczoznawca ppoż.:** okna O8, O9 i O10c, okno O11 EI 30, magazyn energii w garażu, przeciwpożarowy wyłącznik prądu.
@@ -124,7 +119,7 @@ Lista kroków samego scalenia: [Komplet_instalacji](Komplet_instalacji.md).
 
 ## 6. Proponowana kolejność
 
-1. Pytania 6–10 i zapytania do konstruktora, bo blokują budowę.
+1. Zapytania do konstruktora z rozdziału 5, bo blokują budowę.
 2. Przegląd z inwestorem: 1.02 z 1.08, potem 1.06 z 1.07, 1.13, 1.14 z 1.15.
 3. Poddasze pokój po pokoju, od łazienki 2.03 i strychu 2.07.
 4. Klimatyzacja, sauna i jeden bilans powietrza.

@@ -42,7 +42,7 @@ Obowiązują arkusze `CO-2.xx` rew. 2 w pokojach. Rury leżą w jednej warstwie 
 | 2.04 | .07, .08 | 526 | 75 / 90 | 718 | 686 |
 | 2.05 | .09, .10 | 410 | 67 / 61 | 574 | 556 |
 | 2.06 | .11, .12, .13 | 903 | 78 / 80 / 31 | 1201 | 1201 |
-| 2.07 | .14 | 205 | 55 | 595 | 595 |
+| 2.07 | .14 | 205 | 54 | 587 | 587 |
 
 W łazience 2.03 W14 jest potrzebny. Nie zwalniać jego położenia obok wanny do montażu bez sprawdzenia stref ochronnych i dopuszczenia konkretnego urządzenia. Moc sauny nie wchodzi do bilansu.
 

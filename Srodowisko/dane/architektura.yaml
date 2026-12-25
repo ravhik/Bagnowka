@@ -28,7 +28,7 @@ sciany:                     # klasa: zewn | nosna | dzialowa | komin
   SW03: {opis: "1.14 | 1.13", klasa: dzialowa, rdzen: [[3600, -8840, 3720, -7000]], ociep: [], mat: [SILIKAT]}
   SW04: {opis: "1.13 | 1.12", klasa: nosna, rdzen: [[6320, -8559, 6560, -6400], [6320, -8840, 6440, -8559]], ociep: [], mat: [SILIKAT]}
   SW05a: {opis: "1.11 | 1.14, 1.13 (zach. od D4)", klasa: dzialowa, rdzen: [[2620, -8960, 4720, -8840], [2500, -9440, 2620, -8840]], ociep: [], mat: [SILIKAT]}
-  SW05b: {opis: "1.11 | 1.13 (wsch. od D4)", klasa: dzialowa, rdzen: [[5520, -8960, 6440, -8840]], ociep: [], mat: [SILIKAT]}
+  SW05b: {opis: "1.11 | 1.13 (wsch. od D4)", klasa: dzialowa, rdzen: [[5670, -8960, 6440, -8840]], ociep: [], mat: [SILIKAT]}
   T-0.2: {opis: "Trzpień żelbetowy T-0.2 24 × 60 (PW K K-2, K-11) — wystaje 14,8 cm w kuchnię", klasa: trzpien, rdzen: [[2527, -9440, 2768, -8840]], ociep: [], mat: [ZELBET]}
   SW06: {opis: "1.12 | schody", klasa: nosna, rdzen: [[6560, -8559, 9900, -8319]], ociep: [], mat: [SILIKAT]}
   SW10: {opis: "1.03 | 1.02", klasa: nosna, rdzen: [[11540, -8559, 12620, -8319]], ociep: [], mat: [SILIKAT]}
@@ -44,7 +44,7 @@ otwory:                     # rect — otwór w murze; z — [dół, góra] od �
   O6: {typ: przeszklenie, podtyp: HS, rect: [5820, -13440, 8820, -13200], z: [0, 2300], pom: "1.10", strona: S, rama: [-13440, -13360], podzial: [0.5, 0.5], uwagi: "HS 2-dzielne; przesuwne skrzydło zachodnie (PB A06, A07)"}
   O5: {typ: przeszklenie, podtyp: "FIX + RU", rect: [10105, -17560, 12860, -17320], z: [0, 2300], pom: "1.09", strona: S, rama: [-17560, -17480], podzial: [0.637, 0.363], uwagi: "PB 1,755 + 1,00"}
   O11: {typ: okno_wewn, podtyp: R, rect: [4680, -7000, 5600, -6760], z: [910, 2010], pom: "1.13", strona: N, rama: [-6920, -6840], podzial: [1.0], uwagi: "rozwierne do garażu, klamka dwustronna, szklenie bezpieczne"}
-  D4: {typ: otwor, podtyp: "drzwi ukryte w zabudowie", rect: [4720, -8960, 5520, -8840], z: [0, 2220], pom: "1.13", strona: S, uwagi: "nadproże podniesione +2,05 → +2,22 (WK-E5-40); skrzydło zawieszone w licu zabudowy wysokiej (KB-2), otwierane do tunelu — P3"}
+  D4: {typ: otwor, podtyp: "drzwi ukryte w zabudowie", rect: [4720, -8960, 5670, -8840], z: [0, 2220], pom: "1.13", strona: S, uwagi: "otwór 95 × 222, decyzja inwestora 25.12.2026 (P-203), w PB 80 cm; nadproże +2,22; skrzydło zawieszone w licu zabudowy wysokiej (KB-2), otwierane do tunelu — P3"}
   D-WC: {typ: drzwi, podtyp: "D5 80 × 205", rect: [12440, -10019, 13360, -9899], z: [0, 2080], pom: "1.08", strona: N, skrzydlo: {zawias: [13305, -9914], szer: 810, kat: 90, os: "y+"}, uwagi: "poza zakresem — tło"}
 
 belki:

@@ -3,12 +3,12 @@
 - **Status ogólny:** `ZATWIERDZONE_BRAMKA_1_I_2` (opracowanie `P4 F` zintegrowane do projektu domu 18.12.2026)
 - **Bramka 1 — Funkcja 2D (`01_funkcja/`):** **ZATWIERDZONA** (`P4-02`, `P4-03`, `P4-04`, `P4-08`, `P4-11` w parach `.pdf` + `.dwg` + `23_rzut_P4_F.png`; spiżarnię pokazuje `F-1.13`) — układ `P4 F`: ciąg okienny ze zlewem `BLANCO ETAGON 700-U` + filtr `Aquaphor Morion` + zmywarka + indukcja + okap dachowy, półwysep z blatem kamiennym `B1` (`Technistone Noble Ivory White`) i 3 hokerami, wysoka zabudowa kaszmirowa z piekarnikiem `NEFF Slide&Hide`, lodówką `Haier 70` bez blendy, kącikiem kawowym i ukrytymi drzwiami do spiżarni (otwierane do wewnątrz).
 - **Bramka 2 — Wnętrze 3D (`02_wnetrze/`):** **ZATWIERDZONA** (komplet 12 ujęć z `P4 F`: `01_kuchnia_od_jadalni.png`, `03_wysoka_zabudowa.png`, `04_wejscie_do_kuchni.png`, `05_polwysep_bok_kamienny.png`, `06_polwysep_od_stolu.png`, `07_polwysep_od_zlewu.png`, `08_zaslona_zsunieta.png`, `09_zaslona_rozsunieta.png`, `10_kacik_kawowy.png`, `12c_spizarnia_i_piekarnik_otwarte.png`, `20_szuflady.png`, `21_wieczor_gotowanie.png`).
-- **Bramka 3 — Instalacje (`03_instalacje/`):** arkusze K1 niżej. Obwody i sceny oświetlenia: [P4-13](03_instalacje/P4-13_Oswietlenie_Sterowanie.pdf). Do potwierdzenia przy scalaniu: kompensacja okapu `Z-7`, bateria `BLANCO CATRIS-S` i `Aquaphor`.
+- **Bramka 3 — Instalacje (`03_instalacje/`):** arkusze K1 niżej. Obwody i sceny oświetlenia: [P4-13](03_instalacje/P4-13_Oswietlenie_Sterowanie.pdf). Okap z wyrzutem na dach (P-202): przepust Ø220 w stropie przed betonowaniem, za zgodą konstruktora. Do potwierdzenia przy scalaniu: bateria `BLANCO CATRIS-S` i `Aquaphor`.
 - **Źródło geometrii SSOT:** `Srodowisko/dane/zabudowy.yaml`, `wyposazenie.yaml` (wariant `F`).
 
 ## Komplet instalacji · 25.12.2026
 
-- Podłogówka: [CO-1.11](03_instalacje/CO-1.11_Podlogowka.pdf), pętle CO01.01, CO01.03, rewizja 2. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
+- Podłogówka: [CO-1.11](03_instalacje/CO-1.11_Podlogowka.pdf), pętle CO01.01, CO01.03, rewizja 3. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
 - Woda, kanalizacja i rekuperacja: [IS-1.11 K1](03_instalacje/IS-1.11_K1_Woda_Kanalizacja_Rekuperacja.pdf). Trasy z tego arkusza są nadrzędne.
 - Elektryka i Smart Home: [IE-1.11 K1](03_instalacje/IE-1.11_K1_Elektryka_SmartHome.pdf), komplet punktów.
 - Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).

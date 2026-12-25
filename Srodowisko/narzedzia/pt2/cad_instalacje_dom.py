@@ -30,6 +30,7 @@ OUT = ROOT / "Srodowisko/_build/instalacje"
 BAZA = ROOT / "01_Baza_Domu/instalacje"
 DATA = "2026-12-25"
 REW = {"CO": "2", "IS": "1"}                  # CO rew. 2 i IS rew. 1: rozdzielacz CO01 w garażu pod O11, pion S1 z 1.14 do wnęki SP12a, 1.13 bez pętli
+REW_ARK = {**{f"CO-{p}": "3" for p in ("1.01", "1.10", "1.11", "1.12", "1.13", "1.14", "2.01", "2.07")}, **{f"IS-{p}": "2" for p in ("1.01", "1.10", "1.11", "1.12", "1.13", "1.14", "1.15")}, "IE-1.10": "1", "IE-1.11": "1"}                                 # późniejsze rewizje pojedynczych arkuszy: P-202 okap, P-203 otwór D4
 STADIUM = "BRAMKA 3 — PROJEKT INSTALACJI — DO UZGODNIEŃ BRANŻOWYCH"
 RZ = (24, 72, 536, 474)                      # rzutnia: x, y, szer., wys. [mm]
 XT, WT = 572, 259                            # kolumna tabel
@@ -74,7 +75,7 @@ def arkusz(rodzaj, pom, tytul, branza):
     x0, y0, x1, y1 = P.bounds
     sc = 20 if (x1 - x0) + 2300 <= RZ[2] * 20 and (y1 - y0) + 2300 <= RZ[3] * 20 else 25
     nr = f"{rodzaj}-{pom}"
-    r = Rys("A1", nr, f"{pom} {NAZWY[pom]} — {tytul}", f"1:{sc}   •   osie w mm od osi 1/A, y ujemne na południe   •   rzędne od ±0,00", branza, f"1:{sc}", model(REW.get(rodzaj, "0")), stadium=STADIUM)
+    r = Rys("A1", nr, f"{pom} {NAZWY[pom]} — {tytul}", f"1:{sc}   •   osie w mm od osi 1/A, y ujemne na południe   •   rzędne od ±0,00", branza, f"1:{sc}", model(REW_ARK.get(nr, REW.get(rodzaj, "0"))), stadium=STADIUM)
     c = ((x0 + x1) / 2, (y0 + y1) / 2)
     r.rzutnia(*RZ, c, sc)
     r.polnoc(548, 530, 6)
@@ -336,6 +337,7 @@ def kanaly():
     return out
 
 
+OKAP = (2870, -12270)                        # oś przepustu okapu w stropie (P-34, P-202)
 SKRZYNKI = [Point(3725, -11325).buffer(700), Point(3725, -12525).buffer(1000)]
 
 
@@ -443,6 +445,14 @@ def is_(pom):
         x0, y0, x1, y1 = P.bounds
         r.wymiary([x0, v["xy"][0], x1], y1 + 560, sc, "x", odn=y1 + 300, j="mm")
         r.wymiary([y0, v["xy"][1], y1], x0 - 620, sc, "y", odn=x0 - 300, j="mm")
+    if pom == "1.11":                                            # okap: wyrzut na dach i nawiew kompensacyjny (P-202, Z-7)
+        kn = WEN["KN-1.11"]
+        for c, d in ((OKAP, 110), (OKAP, 75)):
+            r.m.add_circle(c, d, dxfattribs={"layer": "S-WENTYLACJA", "lineweight": 40})
+        r.opis(["Okap  wyrzut na dach", "rura Ø150, przepust Ø220"], OKAP, sc, h=2.2, promien=7, w="S-WENTYLACJA")
+        r.wielokat(box(2380, kn["xy"][1] - 80, kn["xy"][0], kn["xy"][1] + 80), "S-WENTYLACJA", lineweight=40)
+        r.opis(["KN-1.11  nawiew Ø160", "h 2450, otwór Ø180"], (kn["xy"][0], kn["xy"][1]), sc, h=2.2, promien=6, w="S-WENTYLACJA")
+        r.wymiary([P.bounds[1], kn["xy"][1], OKAP[1], P.bounds[3]], P.bounds[0] - 860, sc, "y", odn=P.bounds[0] - 300, j="mm")
     prz = [(k, s) for k, s in SAN.items() if s["pom"] == pom]
     for k, s in prz:
         r.m.add_circle(s["xy"], 45, dxfattribs={"layer": "S-WODKAN", "lineweight": 40})
@@ -471,6 +481,8 @@ def is_(pom):
            ("Woda", "PE-RT/Al/PE w otulinie, w ociepleniu podłogi pod dojściami ogrzewania. Rury wody krzyżują dojścia pętli niżej o 95 mm. Gdzie krzyżują się dwie rury wody, jedna schodzi na −0,245. Woda nie przechodzi przez ściany nośne poza drzwiami. Próba 10 bar przed zakryciem."),
            ("Kanalizacja", "PVC-U pod płytą, spadek co najmniej 2%. Przejścia przez płytę szczelne. Próba przed zasypaniem."),
            ("Ogrzewanie", f"Pętle i dojścia pokazuje arkusz CO-{pom}.")]
+    if pom == "1.11":
+        txt.insert(0, ("Okap", "Wyrzut na dach, decyzja inwestora z 25.12.2026. Wentylator na dachu, 400 m³/h, w rurze Ø150 ok. 6,3 m/s. Przepust Ø220 w stropie w osi 2870 / −12270 wykonać przed betonowaniem, za zgodą konstruktora. Dalej Ø200 przez strych 2.07 i obudowę SP12b w holu. Nawiew KN-1.11 otwiera się razem z okapem. Przy paleniu w kominku TK01 blokuje okap. Kanału okapu nie łączyć z rekuperacją."))
     if not zaw:
         txt.insert(0, ("Wymiana powietrza", {"1.02": "Pokój przepływowy bez zaworu. Powietrze z nawiewów 1.04, 1.07, 1.09 i 1.10 przechodzi do wywiewów pralni, łazienki i WC przez podcięcia drzwi 15–20 mm albo kratki co najmniej 100 cm².",
                                          "1.12": "Bez zaworu w tym pomieszczeniu.", "1.15": "Garaż ma wentylację grawitacyjną według PW IS: nawiew szczelinami w bramie, wywiew Ø150 ponad dach. Nie jest połączony z rekuperacją domu. Drzwi do domu szczelne EI30."}.get(pom, "Bez zaworu w tym pomieszczeniu.")))
