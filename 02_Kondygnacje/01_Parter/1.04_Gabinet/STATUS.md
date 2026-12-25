@@ -168,3 +168,9 @@ Stała kontrola: reguły G-10 i G-11 w `Srodowisko/testy/test_gab_kolizje.py`.
 - 2026-12-19 (do rev. 2): zabudowa za TV spójna z meblami obok; zamiast zielonego panelu nad kanapą obrazy / zdjęcia; usunąć panel za monitorem; coś na ścianie przy biurku, bo stopy dotykają ściany — **wprowadzone w rev. 3**.
 - 2026-12-19 (do rev. 3): przycisk żaluzji zewnętrznych i oświetlenia przy wejściu; gniazda przy biurku w poziomie; przeanalizować rozmieszczenie wszystkich gniazd i włączników z uwzględnieniem Smart Home — **wprowadzone w rev. 4**.
 - 2026-12-19 (do rev. 2, druga tura): usunąć osłonę ściany pod biurkiem; usunąć karnisze — pokój ma żaluzje fasadowe, nic w oknach; kwiat przy kanapie nie pasuje — znaleźć lepsze miejsce; poprawić design komody i zabudowy TV — **wprowadzone w rev. 3**.
+
+## Komplet instalacji · 25.12.2026
+
+- Podłogówka: [CO-1.04](03_instalacje/CO-1.04_Podlogowka.pdf), pętle CO02.03, CO02.04. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania. Pętle na starszym arkuszu IS są nieaktualne.
+- Woda, kanalizacja i rekuperacja: [IS-1.04 K1](03_instalacje/IS-1.04_K1_Woda_Kanalizacja_Rekuperacja.pdf). Trasy z tego arkusza są nadrzędne.
+- Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).

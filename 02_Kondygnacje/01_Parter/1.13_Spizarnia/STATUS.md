@@ -16,3 +16,9 @@
   - `IE-1.13_Elektryka_SmartHome.{pdf,dwg}` (`GN29` za mikrofalówką `+1340` `RA-Q27`, `GN28` AirFryer `RA-Q26`, `GN83` blat wsch. `RA-Q26`, `GN27` chłodziarka `RA-Q08`, ciągły LED `Sp2b` od `PW` przez `O11` do `PE1`, LED `Sp2a`, przycisk `KL-Sp` na froncie obudowy `S1` równolegle z `CZ4`),
   - `IS-1.13_Sanitarne_Wentylacja.{pdf,dwg}` (pomieszczenie chłodne bez pętli CO, przesunięcie pionu `S1` `Z-3`, wywiew `W-1.13` `50 m³/h` `2×51×132` w rogu NE nad AirFryerem `Z-6`),
   - `wyciag_instalacji.md`.
+
+## Komplet instalacji · 25.12.2026
+
+- Podłogówka: [CO-1.13](03_instalacje/CO-1.13_Podlogowka.pdf), pętle CO01.07. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
+- Woda, kanalizacja i rekuperacja: [IS-1.13 K1](03_instalacje/IS-1.13_K1_Woda_Kanalizacja_Rekuperacja.pdf). Trasy z tego arkusza są nadrzędne.
+- Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).

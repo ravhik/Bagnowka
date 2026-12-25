@@ -25,3 +25,9 @@ Pomierzyć Sd-2 z okładziną przed produkcją M06 i M04. Sprawdzić dostęp do 
 Zabawa w środku, biurko przy O8. Nawiew obok M02, na poziomym pasie po stronie O8. Kierunek do otwartej strefy, nie w stronę poduszki. Czujnik TS15 oddzielony wysokością od przycisku. SP06 jest nośna, bez bruzd pod zestawy.
 
 [Szczegóły i odpowiedzialność](../Koordynacja_PD10.md) · [Punkty, zmiany osi i kontrole](../Zestawienia_PD10.xlsx).
+
+## Komplet instalacji · 25.12.2026
+
+- Podłogówka: [CO-2.05](03_instalacje/CO-2.05_Podlogowka.pdf), pętle CO03.09, CO03.10. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
+- Pola i dojścia CO03 z PD11 zastępuje arkusz CO. Woda, kanalizacja i wentylacja według arkusza IS.
+- Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).

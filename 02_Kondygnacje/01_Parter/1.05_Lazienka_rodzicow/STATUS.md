@@ -34,3 +34,11 @@
   - **Wewnątrz szafki z lustrami (po otwarciu drzwi):** po `1×2P+Z IP44` z każdej strony (`GN89a` L, `GN89b` P).
   - **Przy sedesie na ładowarkę do telefonu (`GN-WC`):** dyskretnie na północnym boku przedścianki Geberitu (`h = +76 cm`, tuż przy półce na telefon na stojaku 3w1). Plus ukryta rezerwa `GN90` (`h +40`) pod deskę myjącą.
 - **Armatura stal szczotkowana (PVD), gładki Geberit Acanto, wnęka `SW14` 179 cm od ściany do ściany, sufit GK `+2,66 m` z niszą LED nad lustrem i nad ścianą prysznica `SW14`, Smart Home bez tabletu `PN1` (`KL5` + `KL5-ROL`, `RH05` auto-BOOST, `AU03` IP65 z telefonu).**
+
+## Komplet instalacji · 25.12.2026
+
+- Podłogówka: [CO-1.05](03_instalacje/CO-1.05_Podlogowka.pdf), pętle CO02.05. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania. Pętle na starszym arkuszu IS są nieaktualne.
+- Woda, kanalizacja i rekuperacja: [IS-1.05 K1](03_instalacje/IS-1.05_K1_Woda_Kanalizacja_Rekuperacja.pdf). Trasy z tego arkusza są nadrzędne.
+- Elektryka i Smart Home: [IE-1.05 K1](03_instalacje/IE-1.05_K1_Elektryka_SmartHome.pdf), komplet punktów.
+- **Do decyzji:** podłoga daje 272 W z potrzebnych 484 W przy −22 °C (P-184).
+- Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).

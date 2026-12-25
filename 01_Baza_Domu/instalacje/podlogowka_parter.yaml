@@ -1,0 +1,70 @@
+# Podłogówka parteru: pola pętli i korytarze dojść. SSOT dla podlogowka_dom.py (arkusze IS-x.xx, ogrzewanie_co.yaml, kontrole kolizji).
+# mm, osie 1/A, y ujemne na południe. Zasady inwestora P-01 / P-02 (skill instalacje-sanitarne). Ogrzewania ściennego nie ma.
+# wx, wy — granice przedziałów siatki rur; [granica, rozstaw] = rozstaw przedziału kończącego się na tej granicy. T — rozstaw podstawowy.
+# od_wnetrza — para dochodzi pod własnym polem i wychodzi przy ścianie; pion — pętla prosto z rozdzielacza, bez trasy w EPS.
+# wej — punkt wejścia pary do pola, bok — ściana, od której wchodzi. zakres — część pokoju (dwie pętle w jednym pokoju).
+petle:
+  CO02.01: {pom: ["1.01", "1.12"], T: 200, wx: [6599, [7899, 160], [9521, 200], [9719, 100], [11110, 170], [11500, 65]], wy: [-8549, [-8279, 135], [-6539, 220], [-6341, 100], [-5419, 230], [-4939, 80]], laczniki: [[8060, -6560, 8820, -6320]], wej: [11500, -7200], bok: E, nazwa: wiatrołap i śluza}
+  CO02.02: {pom: ["1.03"], T: 150, wx: [11699, 13321, [13621, 50]], wy: [-8279, -5389, [-4939, 75]], wej: [11800, -6850], bok: W, pion: 11740, nazwa: pralnia}
+  CO02.05: {pom: ["1.05"], T: 100, wx: [15639, [17201, 105], [17601, 50]], wy: [-10959, [-9400, 104], [-9000, 50], [-7649, 95]], granice: [[15900, -9400, 17700, -9400]], wyl: [[17205, -10984, 17640, -9410]], wej: [15639, -8800], bok: W, nazwa: łazienka}
+  CO02.06: {pom: ["1.02"], T: 150, wx: [11550, [12570, 170], [12880, 155], [13939, 135], 15441], wy: [-9859, -8599, -7649], wej: [12725, -8599], bok: N, nazwa: komunikacja}
+  CO02.07: {pom: ["1.06"], T: 150, wx: [15605, 17151, [17601, 75]], wy: [-13409, -11159], wej: [15605, -12250], bok: W, nazwa: garderoba}
+  CO02.08: {pom: ["1.07"], T: 150, zakres: [13600, -14800, 17700, -10000], wx: [13679, 15424, 17601], wy: [-14800, -13409, -10059], wej: [14700, -10059], bok: N, nazwa: sypialnia płn.}
+  CO02.09: {pom: ["1.07"], T: 150, zakres: [13600, -17400, 17700, -14800], wx: [13679, [14381, 117], [17601, 160]], wy: [-17281, [-16831, 75], [-14800, 160]], wej: [13900, -14800], bok: N, nazwa: sypialnia płd.}
+  CO02.10: {pom: ["1.08"], T: 100, wx: [11699, [13421, 92]], wy: [-11619, [-10059, 120]], wej: [12900, -10059], bok: N, nazwa: WC}
+  CO02.12: {pom: ["1.09"], T: 150, zakres: [9000, -15000, 13500, -12500], wx: [9030, 9300, 13420], wy: [-15000, -13210, -12605], wej: [11000, -12605], bok: N, nazwa: salon płn.}
+  CO02.13: {pom: ["1.09"], T: 150, zakres: [9000, -17400, 13500, -15000], wx: [9300, 13420], wy: [-17280, [-16830, 75], -15000], wej: [11200, -15000], bok: N, nazwa: salon płd.}
+  CO01.01: {pom: ["1.10", "1.11"], T: 200, zakres: [5400, -13200, 9005, -10400], wx: [5400, [5880, 80], 8590, [8980, 65]], wy: [-13160, [-12680, 80], -10400], wej: [6000, -10400], bok: N, nazwa: jadalnia i przejście do kuchni}
+  CO01.02: {pom: ["1.10"], T: 200, zakres: [6400, -12600, 11600, -8500], wx: [6480, 9005, 11500], wy: [-12555, -10400, -8599], wej: [6480, -9500], bok: W, nazwa: komunikacja przy jadalni, wyl: [[6400, -13200, 9005, -10400]]}
+  CO01.03: {pom: ["1.11"], T: 200, wx: [2660, [3130, 235], [3450, 80], 5400, 6430], wy: [-13160, [-12680, 80], -10400, -9480, -9000], wej: [3300, -9000], bok: N, nazwa: kuchnia, wyl: [[5400, -13200, 6500, -10400]]}
+  CO01.04: {pom: ["1.15"], T: 200, zakres: [100, -6700, 2650, -100], wx: [159, 2650], wy: [-6635, -159], wej: [1200, -6635], bok: S, nazwa: garaż zach.}
+  CO01.05: {pom: ["1.15"], T: 200, zakres: [2650, -6700, 5100, -100], wx: [2650, 5100], wy: [-6635, -159], wej: [2900, -6635], bok: S, od_wnetrza: true, nazwa: garaż środek}
+  CO01.06: {pom: ["1.15"], T: 200, zakres: [5100, -6700, 7700, -100], wx: [5100, [6195, 220], [7440, 180]], wy: [-6635, -6035, [-159, 190]], wej: [5150, -6635], bok: S, od_wnetrza: true, nazwa: garaż wsch.}
+  CO01.07: {pom: ["1.13"], T: 150, wx: [3760, 6280], wy: [-8800, -7040], wej: [3760, -8300], bok: W, nazwa: spiżarnia}
+  CO01.08: {pom: ["1.14"], T: 150, wx: [159, 2461, 3561], wy: [-9401, -8801, -7039], wej: [2700, -7039], bok: N, pion: -7065, nazwa: maszynownia}
+# Pola bez rur: tylko to, co przechodzi przez posadzkę (P-01). [x0, y0, x1, y1, opis]
+przejscia:
+  - [11825, -5075, 11975, -4925, "pion KS1 DN100"]
+  - [12700, -6230, 12860, -6070, "wpust WP1 DN50"]
+  - [17280, -10984, 17626, -10024, "odpływ N1"]
+  - [17426, -10024, 17626, -9470, "stelaż i odejście WC1 DN110"]
+  - [11674, -10610, 11845, -10450, "odejście WC2 DN110"]
+  - [11525, -12613, 13445, -11794, "fundament kominka"]
+  - [9400, -9578, 9882, -8574, "podstawa biegu schodów"]
+  - [2850, -11250, 2950, -11150, "podejście Z1 DN50"]
+  - [2850, -10600, 2950, -10500, "podejście ZM1 DN50"]
+  - [4385, -8825, 4700, -8695, "pion S1"]
+  - [1920, -8680, 2080, -8520, "wpust WP2 DN50"]
+  - [1000, -9425, 1600, -9280, "przejścia sześciu rur solanki"]
+  - [2330, -8950, 2450, -8830, "wejście wody PE40"]
+# Dojścia w EPS. Przegrody działowe wolno przejść tuleją w podanych pasach, ściany nośne tylko w otworach drzwi.
+tuleje:
+  - [11470, -7700, 11730, -5000, "SW09"]
+  - [3580, -8800, 3740, -7100, "SW03"]
+  - [2800, -9060, 4300, -8740, "SW05a"]
+  - [5560, -9060, 6300, -8740, "SW05b"]
+# Połączenia pokoi bez ściany: 1.01–1.10, 1.02–1.10, 1.09–1.10, 1.10–1.11.
+bez_sciany: [[9980, -8700, 11450, -8450], [11400, -9820, 11640, -8640], [9340, -12720, 11450, -12450], [6350, -13120, 6560, -9040]]
+# Kolejność prowadzenia par: [pętla, wyjście z rozdzielacza, punkty pośrednie…] — x, y, kierunek. Pary co 100, rury w parze co 40.
+trasy:
+  - [CO02.03, [11920, -6900, E], [13420, -8500, S]]
+  - [CO02.04, [11920, -7000, E], [13320, -8500, S]]
+  - [CO02.05, [11920, -7100, E], [13220, -8500, S]]
+  - [CO02.07, [11920, -7200, E], [13120, -8500, S], [15020, -9900, S]]
+  - [CO02.08, [11920, -7300, E], [13020, -8500, S]]
+  - [CO02.09, [11920, -7400, E], [12920, -8500, S], [14420, -9900, S]]
+  - [CO02.10, [11920, -7500, E], [12820, -8500, S]]
+  - [CO02.06, [11920, -7600, E]]
+  - [CO02.13, [11720, -7500, W], [11420, -8600, S]]
+  - [CO02.12, [11720, -7400, W], [11320, -8600, S]]
+  - [CO02.01, [11720, -7200, W]]
+  - [CO01.07, [2820, -7100, S]]
+  - [CO01.03, [2720, -7100, S]]
+  - [CO01.02, [2620, -7100, S], [3120, -8900, S]]
+  - [CO01.01, [2520, -7100, S], [3020, -8900, S]]
+  - [CO01.05, [2220, -7100, S], [1520, -6800, N]]
+  - [CO01.06, [2320, -7100, S], [1420, -6800, N]]
+  - [CO01.04, [2420, -7100, S]]
+rozdzielacze:
+  CO02: [11740, -7220]
+  CO01: [2450, -7070]

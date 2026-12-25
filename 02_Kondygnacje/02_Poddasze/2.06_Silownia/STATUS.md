@@ -25,3 +25,9 @@ Wstrzymać zakup T04 do próby montażu i oceny stropu. Potwierdzić serwis W17 
 Trening bez przestawiania urządzeń. Nawiew na otwarte pole przed bieżnią, poza osią głowy biegacza. W17 nad lustrem, serwis od dołu, potwierdzić strugę i skropliny. Blokada chłodzenia podłogi od punktu rosy. Bez dodatkowego obwodu wyciągu.
 
 [Szczegóły i odpowiedzialność](../Koordynacja_PD10.md) · [Punkty, zmiany osi i kontrole](../Zestawienia_PD10.xlsx).
+
+## Komplet instalacji · 25.12.2026
+
+- Podłogówka: [CO-2.06](03_instalacje/CO-2.06_Podlogowka.pdf), pętle CO03.11, CO03.12, CO03.13. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
+- Pola i dojścia CO03 z PD11 zastępuje arkusz CO. Woda, kanalizacja i wentylacja według arkusza IS.
+- Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).

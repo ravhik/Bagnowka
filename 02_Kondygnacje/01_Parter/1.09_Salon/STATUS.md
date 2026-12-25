@@ -20,3 +20,10 @@ Każdy z pięciu arkuszy ma obok plik DWG. Bieżące rysunki i obrazy są w fold
 
 - Przy stole rozłożonym do 3400 mm sprawdzić dostęp do KL24 z zajętym skrajnym krzesłem. Wąską choinkę zaleca się ustawić przy O5. Przy O6 blokowałaby obsługę KL24.
 - Potwierdzić mocowanie RTV i wentylację sprzętu, dobrać oprawy i sprawdzić olśnienie. Wykonać próbę PIR03 przy pracującym kominku i nawiewie. Uzgodnić rezerwę DIM2 oraz pełne trasy i obliczenia ogrzewania zgodnie z raportem S1.
+
+## Komplet instalacji · 25.12.2026
+
+- Podłogówka: [CO-1.09](03_instalacje/CO-1.09_Podlogowka.pdf), pętle CO02.12, CO02.13. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania. Pętle na starszym arkuszu IS są nieaktualne.
+- Woda, kanalizacja i rekuperacja: [IS-1.09 K1](03_instalacje/IS-1.09_K1_Woda_Kanalizacja_Rekuperacja.pdf). Trasy z tego arkusza są nadrzędne.
+- Elektryka i Smart Home: [IE-1.09 K1](03_instalacje/IE-1.09_K1_Elektryka_SmartHome.pdf), komplet punktów.
+- Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).

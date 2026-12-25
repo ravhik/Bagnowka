@@ -11,6 +11,8 @@ Projekt podpisuje projektant z uprawnieniami. Przygotuj rozwiązanie policzone i
 1. **P-01: nie omijaj mebli.** Rury leżą na całej posadzce: pod szafami, zabudową na cokole, kanapą, łóżkiem, biurkiem, zabudową kuchenną. Nie wyłączaj pól „pod meble”, nawet gdy robi to PW IS albo `ogrzewanie_co.yaml`.
 2. **P-02: przy oknach do podłogi zagęść rury.** Dotyczy okien, przeszkleń HS / FIX i drzwi tarasowych od posadzki. Rozstaw co najmniej o połowę mniejszy niż w polu (200 → 100, 150 → 75, 100 → 50), pas min. 0,40 m, na **całej szerokości** okna. Zasilanie dochodzi do okna pierwszym zwojem.
 
+**Bez ogrzewania ściennego (decyzja inwestora 2026-12-25).** Każdy pokój ma pętlę podłogową i arkusz `CO-x.xx`. Dane całego domu: `01_Baza_Domu/instalacje/podlogowka_{parter,poddasze}.yaml` i `trasy_parter.yaml`; obliczenia i kontrole: `podlogowka_dom.py`; arkusze: `cad_instalacje_dom.py`, druk `cadcraft_arkusze.py`; test: `test_podlogowka_dom.py`. Zmiana jednej pętli lub ściany wymaga ponownej kontroli całej kondygnacji.
+
 Rury omijają tylko to, co przechodzi przez posadzkę: piony, podejścia i wpusty kanalizacji, odpływ liniowy, komin, fundament kominka, a na poddaszu podciągi wystające ponad płytę. Każde inne wyłączenie wymaga zgody inwestora i wpisu w rejestrze.
 
 ## Dane wejściowe

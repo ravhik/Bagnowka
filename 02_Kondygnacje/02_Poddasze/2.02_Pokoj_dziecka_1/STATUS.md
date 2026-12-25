@@ -25,3 +25,9 @@ Potwierdzić stronę piszącą, zasięg skrzydła O8 i wysokość fotela. Wybra�
 Rysunek przy oknie, sen po przeciwnej stronie. Nawiew obok wejścia odsunięty od szafy. Rozdzielić strugę ku O8 i w środek pokoju, poza poduszką i fotelem. GN36 oraz dwa porty LAN04 na dostępnym pasie nad blatem. Zasilacz szafy za rewizją górnego pola.
 
 [Szczegóły i odpowiedzialność](../Koordynacja_PD10.md) · [Punkty, zmiany osi i kontrole](../Zestawienia_PD10.xlsx).
+
+## Komplet instalacji · 25.12.2026
+
+- Podłogówka: [CO-2.02](03_instalacje/CO-2.02_Podlogowka.pdf), pętle CO03.02, CO03.03. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
+- Pola i dojścia CO03 z PD11 zastępuje arkusz CO. Woda, kanalizacja i wentylacja według arkusza IS.
+- Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).

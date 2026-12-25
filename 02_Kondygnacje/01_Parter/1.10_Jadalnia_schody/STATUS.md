@@ -6,3 +6,10 @@
 - **Bramka 3 — Instalacje (`03_instalacje/`):** **SKOORDYNOWANA POKOJOWO (DO SCALENIA DOMU)** — opublikowane arkusze wykonawcze `P4-12_Punkty_Elektryczne.{pdf,dwg}`, `P4-13_Oswietlenie_Sterowanie.{pdf,dwg}`, `P4-14_WodKan_Wentylacja.{pdf,dwg}` + `wyciag_instalacji.md` + konfiguracje BoneIO/ESPHome `P4 F` (do potwierdzenia przy scalaniu: woda/odpływ robota `Z-4` oraz klimatyzator `W3`).
 - **Źródło geometrii SSOT:** `Srodowisko/dane/zabudowy.yaml`, `wyposazenie.yaml`, `architektura.yaml` (wariant `F`); bryły stolarskie FreeCAD/STEP (`ZS.FCStd`, `ZS.step`) w archiwum `Pilotaz P4 projekt docelowy/Stolarka CAD/`.
 - **Uwaga koordynacyjna:** przejście z `1.10`/`1.02` do `1.01 Wiatrołap` zamyka teraz zatwierdzona **przeszklona ścianka loftowa do sufitu (`E06`)** w czarnej ramie (spójna z czarną balustradą schodów i lampą nad półwyspem). Ostateczną decyzję dot. granicy płytek P1 / deski P2 w jadalni można ew. zweryfikować przy omawianiu Salonu `1.09`.
+
+## Komplet instalacji · 25.12.2026
+
+- Podłogówka: [CO-1.10](03_instalacje/CO-1.10_Podlogowka.pdf), pętle CO01.01, CO01.02. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
+- Woda, kanalizacja i rekuperacja: [IS-1.10 K1](03_instalacje/IS-1.10_K1_Woda_Kanalizacja_Rekuperacja.pdf). Trasy z tego arkusza są nadrzędne.
+- Elektryka i Smart Home: [IE-1.10 K1](03_instalacje/IE-1.10_K1_Elektryka_SmartHome.pdf), komplet punktów.
+- Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).

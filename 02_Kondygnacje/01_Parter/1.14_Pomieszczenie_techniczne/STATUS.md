@@ -15,3 +15,9 @@
 - Od strony wodomierza poprzedni kolektor SOL ograniczał dostęp do 350. Przesunięto obrys o 380 na zachód, X = 1000…1600. Do zestawu wodomierzowego pozostaje 730. Przepust SOL-IN pozostaje na X = 1400. Strefy obsługi mogą być używane kolejno. Sprawdzić przebieg sześciu rur sond, armaturę, dostęp do WP2, ochronę od wycieku i prowadzenie wody poza szafami.
 - CO01 wchodzi w północny skraj pasa przed pompą. Przyjęto stanowisko serwisanta 700 × 600 przesunięte o 130 na południe. Sprawdzono miejsce również dla wysunięcia frontu PC do X = 2830 według E15.2. Pełny dostęp na całej szerokości frontu wymaga potwierdzenia po wyborze PC. Jeśli producent go wymaga, przesunąć CO01 w koordynacji z IS.
 - PG1 ma 4000 lm i pozostaje na dotychczasowym obwodzie. Sprawdzić światło pionowe i zacienienie wnętrza szafy przez serwisanta. Nie przewidywać rur nad urządzeniami elektrycznymi. Uzgodnić wentylację i temperaturę pracy szaf, ochronę przeciwpożarową i wymagania producentów przed zamówieniem.
+
+## Komplet instalacji · 25.12.2026
+
+- Podłogówka: [CO-1.14](03_instalacje/CO-1.14_Podlogowka.pdf), pętle CO01.08. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
+- Woda, kanalizacja i rekuperacja: [IS-1.14 K1](03_instalacje/IS-1.14_K1_Woda_Kanalizacja_Rekuperacja.pdf). Trasy z tego arkusza są nadrzędne.
+- Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).
