@@ -62,11 +62,11 @@ def text(page,x,y,s,size=11,bold=False,color=dark,w=188,h=36):
 def sheet(i):
     page=doc.new_page(width=1024,height=536)
     page.draw_rect(page.rect,color=None,fill=paper)
-    text(page,819,22,'BAGNÓWKA    /    1.14 + 1.15',10,True,teal)
+    text(page,819,22,'BAGNÓWKA    /    1.15',10,True,teal)
     line(page,819,48,1004)
     line(page,819,485,1004)
     text(page,819,499,'G3    /    Do uzgodnienia',9,True,teal)
-    text(page,975,499,f'{i:02} / 14',9,True,teal,w=42)
+    text(page,975,499,f'{i:02} / 11',9,True,teal,w=42)
     return page
 
 for i,(key,title,side,description,number,note) in enumerate(pages,1):
@@ -103,95 +103,7 @@ for j,(key,name) in enumerate([('srodek','Pomiędzy lusterkami'),('wschod','Od p
         text(page,x,y+9,str(int(values[key])),14,True,teal,w=78)
 line(page,43,449,752)
 text(page,43,469,'Szczegóły wymiarowe zawiera rysunek F-1.15. Sprawdzenie obrysów nie obejmuje tolerancji parkowania.',10,w=710)
-page=sheet(12)
-obs=technical()
-text(page,819,65,'WSPÓLNA LOKALIZACJA',9,True,rust)
-text(page,819,90,'Szafy poza\ngarażem',23,True,w=195,h=80)
-text(page,819,184,'Proponuję zastąpić trzy obudowy jedną wspólną rozdzielnicą RG. Zachowujemy osobne sekcje zasilania i automatyki. RACK i centrala SATEL pozostają oddzielnie.',11.2,h=150)
-line(page,819,337,1004)
-text(page,819,351,'1095 mm',19,True,teal)
-text(page,819,389,'Od frontu RG do zmiękczacza. Proponuję zdejmowane osłony. Kolektor sond przesunięty o 38 cm dla dostępu do wodomierza.',10.1,h=95)
-text(page,38,28,'Pomieszczenie techniczne 1.14',23,True,w=740,h=44)
-text(page,40,74,'Propozycja E15.2 z rozbudowaną szafą sieciową',12,color=teal,w=755)
-def xy(x,y):
-    return 40+(x-135)*.126,138+(-7015-y)*.126
-outline=[(1690,-7015),(3585,-7015),(3585,-8825),(2485,-8825),(2485,-9425),
-         (135,-9425),(135,-7015),(770,-7015)]
-page.draw_polyline([xy(*p) for p in outline],color=dark,width=3,closePath=False)
-page.draw_line(xy(825,-7015),xy(825,-7795),color=rust,width=1.5)
-page.draw_sector(xy(825,-7015),xy(825,-7795),90,fullSector=False,color=rust,width=.6)
-text(page,xy(770,-7015)[0],117,'Do garażu',10,True,rust,w=100)
-for name,shape in obs.items():
-    label={'SATEL':'SAT','RG':'RG','WODA':'ZW','CO01':'CO01'}.get(name,name)
-    c=shape.centroid
-    face=(.91,.8,.65) if name in ['SATEL','RG','RACK'] else (.78,.87,.85)
-    page.draw_polyline([xy(*p) for p in shape.exterior.coords],color=teal,fill=face,width=.9)
-    xx,yy=xy(c.x,c.y)
-    if name in ['SATEL','WODA']:
-        page.insert_text((xx+3,yy+len(label)*3),label,fontsize=9,fontname='Semibold',color=dark,rotate=90)
-    else:
-        text(page,xx-len(label)*2.8,yy-6,label,9,True,w=56,h=18)
-
-a,b=xy(635,-7220),xy(1730,-7220)
-page.draw_line(a,b,color=rust,width=1.6)
-text(page,a[0]+54,a[1]+3,'1095 mm',10,True,rust,w=75)
-text(page,500,118,'Ściana zachodnia',14,True,w=297)
-for i,(k,label) in enumerate([('RG','1100 × 500 × 2200'),('SATEL','400 × 120 × 400'),('RACK','600 × 600 × 1600'),('Cokół pod RACK','400'),('Pas przed RG','1000'),('Pas przed RACK','700')]):
-    y=160+i*33
-    line(page,500,y-5,766)
-    text(page,500,y,k,11,w=140)
-    text(page,628,y,label,11,True,teal,w=149)
-text(page,500,367,'Szerokość × głębokość × wysokość w mm. Dostęp od wschodu. Przy serwisie RG zamknąć drzwi D3, które po otwarciu zajmują część przejścia.',10.6,w=258,h=86)
-text(page,40,469,'Rzut wg modelu domu. Brąz oznacza szafy i centralę alarmową, zieleń urządzenia sanitarne. Zobacz F-1.14.',10,w=753)
-rows,loads,cables,power=budget()
-page=sheet(13)
-text(page,819,65,'BILANS APARATURY',9,True,rust)
-text(page,819,90,'Dwa pola\npo 312M',23,True,w=195,h=80)
-text(page,819,184,'W trzech sekcjach rev2 zajęto 347 miejsc. Doliczam 37 na sterowanie ogrodem, zasilanie, ochronę i ściemniacze. Rezerwa na W9 mieści się już w rev2.',11.2,h=150)
-line(page,819,337,1004)
-text(page,819,351,'38,5% wolne',19,True,teal)
-text(page,819,389,'To zapas dla całej szafy. Przed zamówieniem potrzebny jest rysunek prefabrykatora z listwami, prowadzeniem kabli i chłodzeniem.',10.1,h=95)
-text(page,38,28,'Rozdzielnica wspólna dla domu i garażu',23,True,w=750,h=50)
-text(page,40,77,'Każdy wiersz to 24 miejsca modułowe. Kolorem oznaczono zajętość z rezerwami celowymi.',11.6,color=teal,w=740)
-for index,title in enumerate(['A   /   Zasilanie i odpływy','B   /   Automatyka i zasilacze']):
-    x=40+index*386
-    text(page,x,117,title,13,True,w=340)
-    for j,(k,_,desc,v) in enumerate(rows[13*index:13*index+13]):
-        y=157+23*j
-        text(page,x,y,k,9.5,True,rust)
-        text(page,x+32,y,desc,9.5,w=164)
-        for z in range(24):
-            u=x+193+z*5
-            page.draw_rect((u,y+2,u+4,y+12),fill=(teal if index else rust) if z<v else (.82,.85,.82),color=None)
-        text(page,x+323,y,str(v),9.5,True,w=27)
-line(page,40,461,765)
-text(page,40,473,'384 z 624M   /   Identyfikatory grup i podział na sekcje na arkuszu F-1.14. Obudowa projektowa 110 × 50 × 220 cm.',10,w=750)
-page=sheet(14)
-text(page,819,65,'SIEĆ DOMOWA',9,True,rust)
-text(page,819,90,'RACK 19″\n32U',23,True,w=195,h=80)
-text(page,819,184,'Szafa obok centrali SATEL. Ciężki UPS na dole, rejestrator i serwer pośrodku, sieć u góry. Trzy panele po 24 porty pozwolą zakończyć 46 torów i rozbudować instalację.',11.2,h=150)
-line(page,819,337,1004)
-text(page,819,351,'10U wolne',19,True,teal)
-text(page,819,389,'Wentylacja w dachu szafy. Przed zakupem sprawdzić głębokość urządzeń wraz z wtykami, masę UPS i dostęp serwisowy.',10.1,h=95)
-text(page,38,28,'Od światłowodu do rejestratora',23,True,w=750,h=45)
-text(page,40,76,'Numeracja od dołu. Jasne pola pozostają wolne.',11.5,color=teal,w=740)
-for u in range(1,33):
-    y=485-u*11.4
-    page.draw_rect((40,y,355,y+11),fill=(.88,.89,.86),color=None)
-    text(page,46,y-1,f'{u:02}',7.9,True,w=28,h=13)
-for u,n,t in CONFIG['rack_u']:
-    y=485-(u+n-1)*11.4
-    page.draw_rect((73,y,355,y+n*11.4-1),fill=(.74,.84,.8) if u>=19 else (.92,.81,.68),color=None)
-    text(page,82,y-1+(n-1)*5.7,t,8.35,True,w=268,h=15)
-for i,(name,desc) in enumerate([
-    ('01    /    Router i przełączniki','Światłowód i ONT w U28, router w U27. SW-A przeznaczony głównie dla PoE+, SW-B dla LAN. Każdy po 48 portów RJ45.'),
-    ('02    /    Kamery i zasilanie','NVR zajmuje U07–08. Budżet 20 odbiorników PoE oszacowano na 312 W. Założenie dla SW-A to 480 W, do weryfikacji po wyborze urządzeń.'),
-    ('03    /    Rozbudowa','Wolne U06, U14–18, U29–32. Przy 48 gniazdach paneli zostałyby tylko dwa wolne. Przy 72 zostaje 26. Lista torów w Bilans_G3.md.')]):
-    y=122+i*126
-    line(page,398,y-9,760)
-    text(page,398,y,name,13,True,teal,w=374)
-    text(page,398,y+30,desc,11.3,w=350,h=83)
-doc.set_toc([[1,t.replace('\n',' '),i] for i,(_,t,*_) in enumerate(pages,1)]+[[1,'Dwa auta elektryczne',11],[1,'Analiza 1.14',12],[1,'Rozdzielnica',13],[1,'RACK',14]])
+doc.set_toc([[1,t.replace('\n',' '),i] for i,(_,t,*_) in enumerate(pages,1)]+[[1,'Dwa auta elektryczne',11]])
 doc.subset_fonts()
 doc.save(folder/'Garaz_G3.pdf',deflate=True,garbage=4)
 for i,page in enumerate(doc,1):

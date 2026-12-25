@@ -4,7 +4,7 @@
 
 [Album z rysunkami](Salon_S1.pdf) · [Dane wnętrza](s1.yaml) · [Wyciąg 26 punktów](../03_instalacje/wyciag_instalacji.md)
 
-Wizualizacje zajmują strony 1–6. Dalej są rzut, rozwinięcia, warianty, elektryka i instalacje sanitarne. Osobne pliki PDF i DWG są w katalogach [funkcji](01_funkcja) i [instalacji](03_instalacje). Do wydruku technicznego należy użyć A2 i skali 100%. Arkusz porównawczy ma skalę 1:50, pozostałe 1:20.
+Wizualizacje zajmują strony 1–6. Dalej są rzut, rozwinięcia, warianty i elektryka. Podłogówkę, wodę i rekuperację pokazują arkusze CO-1.09 i IS-1.09 K1 w katalogu pokoju. Osobne pliki PDF i DWG są w katalogach [funkcji](01_funkcja) i [instalacji](03_instalacje). Do wydruku technicznego należy użyć A2 i skali 100%. Arkusz porównawczy ma skalę 1:50, pozostałe 1:20.
 
 ## Ściana TV
 
@@ -58,4 +58,4 @@ Nastawy są propozycją do uruchomienia. Dla filmu zalecam zacząć od minimum S
 
 Model i obliczenia PT02 wykonano. 24 testy S1 przeszły, podobnie obie walidacje referencyjnych konfiguracji ESPHome. Wszystkie pięć rysunków bez uwag kontroli DXF, druk CADCraft bez dopasowania. Obejrzano arkusze i sześć kadrów. Poza salonem pozostają dwie uwagi ogrodu KT-15 i KT-16 oraz warunkowy scenariusz spiżarni SC-22. Nie opublikowano nowego wydania zbiorczego domu, IFC, rozkroju ani dokumentacji do montażu.
 
-Źródła projektu obejmują [ustalenia i referencje z etapu 1](RAPORT_S1_etap_1.md), geometrię architektura.yaml, dane punktów i wentylacji z bazy domu, wymagania.yaml oraz OZC z projektu sanitarnego. Odtworzenie przez salon_s1.py, scal_dom.py --model, obliczenia_pt2.py i test_salon_s1.py. Arkusze generują cad_salon_s1.py i cad_salon_inst.py. Po wydruku przez CADCraft użyć cad_salon_s1.py --publikuj. Kadry tworzy render_salon_s1.py w Blenderze, a album składa album_salon.py.
+Źródła projektu obejmują ustalenia z etapu 1 zapisane w s1.yaml, geometrię architektura.yaml, dane punktów i wentylacji z bazy domu, wymagania.yaml oraz OZC z projektu sanitarnego. Odtworzenie przez salon_s1.py, scal_dom.py --model, obliczenia_pt2.py i test_salon_s1.py. Arkusze generują cad_salon_s1.py i cad_salon_inst.py. Po wydruku przez CADCraft użyć cad_salon_s1.py --publikuj. Kadry tworzy render_salon_s1.py w Blenderze, a album składa album_salon.py.

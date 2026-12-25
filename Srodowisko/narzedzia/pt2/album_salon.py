@@ -37,9 +37,9 @@ def album():
         pg.draw_line((921,511),(1160,511),color=miedz,width=.6)
         txt(536,liczba,21,'G',miedz)
         txt(589,opis,13)
-        txt(741,'DO ODBIORU     /     22.12.2026',10,'B',miedz,h=40)
+        txt(741,'ZATWIERDZONE     /     22.12.2026',10,'B',miedz,h=40)
         pg.insert_text((32,57),f'W N Ę T R Z A      /      S A L O N                                        0{i}     —     06',fontname='B',fontsize=11,color=ziel)
-        pg.insert_text((32,777),'Koncepcja do uzgodnienia     /     Wizualizacja poglądowa     /     Dokumentacja wymiarowa na arkuszach 7–11',fontname='A',fontsize=11,color=ziel)
+        pg.insert_text((32,777),'Koncepcja zatwierdzona     /     Wizualizacja poglądowa     /     Dokumentacja wymiarowa na arkuszach 7–10',fontname='A',fontsize=11,color=ziel)
         toc.append([1,title,i])
     for sub in ('01_funkcja','03_instalacje'):
         for p in sorted((folder/sub).glob('*.pdf')):
@@ -47,7 +47,7 @@ def album():
                 assert len(ark)==1 and abs(ark[0].rect.width-1684)<1
                 doc.insert_pdf(ark)
                 toc.append([1,p.stem.replace('_',' '),len(doc)])
-    assert len(doc)==11
+    assert len(doc)==10
     doc.set_toc(toc)
     doc.subset_fonts()
     doc.save(folder/'Salon_S1.pdf',deflate=True,garbage=4)

@@ -17,7 +17,7 @@ class TestPralnia(unittest.TestCase):
         self.p = deepcopy(self.base)
 
     def test_scalenie(self):
-        """W6 jest w archiwum W6/pokoj_W6.yaml; model domu ma układ W7 z pokoj.yaml (akceptacja 2026-12-21)."""
+        """W6 jest tylko migawką porównawczą Srodowisko/dane/pralnia_W6.yaml; model domu ma układ W7 z pokoj.yaml (akceptacja 2026-12-21)."""
         model = read(DATA/'parter_PT02.yaml')
         room = read(ROOM/'pokoj.yaml')
         self.assertEqual(room['funkcja_pralni'], model['funkcje_pom']['1.03'])

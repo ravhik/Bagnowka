@@ -71,7 +71,7 @@ Suma wynosi {power} W. Z narzutem 25% potrzeba {power*5//4} W. Wstępny wybór t
     for i,(tag,to) in enumerate(cables,1):
         add(f'| PP{i:02} | {tag} | {to} |')
     add('| PP47–72 | — | wolne |')
-    (TECH/'01_funkcja/Bilans_G3.md').write_text('\n'.join(result)+'\n','utf8')
+    (TECH.parents[2]/'Srodowisko/_build/Bilans_G3.md').write_text('\n'.join(result)+'\n','utf8')
 
 
 if __name__=='__main__':

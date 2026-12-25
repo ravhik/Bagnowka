@@ -6,8 +6,8 @@ from pathlib import Path
 
 PT = Path(__file__).resolve().parents[1]/'narzedzia/pt2'
 sys.path.insert(0, str(PT))
-from pralnia_funkcja import Pralnia
-from pralnia_wiz import DEST, kadry, sprawdz_zestaw
+from pralnia_funkcja import Pralnia, ROOM
+from pralnia_wiz import kadry, sprawdz_zestaw
 
 
 class KadryPralni(unittest.TestCase):
@@ -42,8 +42,11 @@ class KadryPralni(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Niespójny zestaw'):
                 sprawdz_zestaw(path)
 
-    def test_opublikowane_pliki(self):
-        sprawdz_zestaw(DEST)
+    def test_tylko_obowiazujace_kadry(self):
+        # W pokoju zostają wyłącznie kadry zatwierdzonej W7.
+        names = [f.name for f in (ROOM/'02_wnetrze').glob('*.png')]
+        self.assertEqual(len(names), 10)
+        self.assertTrue(all(n.startswith('W7_') for n in names), names)
 
 
 if __name__ == '__main__':

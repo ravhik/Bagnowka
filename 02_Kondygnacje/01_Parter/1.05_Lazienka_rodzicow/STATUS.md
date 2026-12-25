@@ -7,9 +7,9 @@
 
 | Bramka | Katalog | Stan | Główne pliki |
 |---|---|---|---|
-| **1. Funkcja 2D** | `01_funkcja/` | **Gotowe do akceptacji (W5)** | `F-1.05_01_Rzut.{pdf,dwg}`, `F-1.05_02_Rozwiniecia.{pdf,dwg}` (1:20 A2) |
-| **2. Wnętrze 3D** | `02_wnetrze/` | **Gotowe do akceptacji (W5)** | `05a_Lazienka_Wejscie_Dzien.png`, `05b_Lazienka_Prysznic_Wneka_Wieczor.png`, `05c_Lazienka_Umywalka_Corian_Wieczor.png`, `05d_Lazienka_Noc_LED.png`, `05e_Lazienka_Sciana_Wieszaki_Dzien.png` |
-| **3. Instalacje** | `03_instalacje/` | **Gotowe do akceptacji (W5)** | `IE-1.05_Elektryka_SmartHome.{pdf,dwg}`, `IS-1.05_Sanitarne_CO_Wentylacja.{pdf,dwg}`, `wyciag_instalacji.md` |
+| **1. Funkcja 2D** | `01_funkcja/` | **Zatwierdzone (W5)** | `F-1.05_01_Rzut.{pdf,dwg}`, `F-1.05_02_Rozwiniecia.{pdf,dwg}` (1:20 A2) |
+| **2. Wnętrze 3D** | `02_wnetrze/` | **Zatwierdzone (W5)** | `05a_Lazienka_Wejscie_Dzien.png`, `05b_Lazienka_Prysznic_Wneka_Wieczor.png`, `05c_Lazienka_Umywalka_Corian_Wieczor.png`, `05d_Lazienka_Noc_LED.png`, `05e_Lazienka_Sciana_Wieszaki_Dzien.png` |
+| **3. Instalacje** | `03_instalacje/` | **Do uzgodnień branżowych** | `CO-1.05_Podlogowka`, `IE-1.05_K1`, `IS-1.05_K1`, `IE-1.05_Elektryka_SmartHome` (strefy ochronne i oprawy), `wyciag_instalacji.md` |
 
 ## Zatwierdzone i wdrożone rozwiązania (Wersja 5)
 - **Kabina prysznicowa `Radaway Essenza Pro DWJ+S` 3-częściowa (`30 + 74 + 75 cm`) — ZERO kolizji z wieszakami na ręczniki:**
@@ -24,7 +24,7 @@
   - Usunięto boczne szczeliny LED na ścianach W i E w kabinie — ciągła nisza LED `Ł6-LED` (`179 cm` od ściany do ściany, 2700 K, IP67, 24 V SELV) biegnie wyłącznie wzdłuż ściany `SW14` dokładnie nad wnęką kosmetyczną `179 × 32 cm`, myjąc światłem płytki i tworząc spójną linię z wnęką.
 - **Ogrzewanie WYŁĄCZNIE podłogowe `CO02.05` (BRAK ogrzewania ściennego!)**:
   - Usunięto pętlę ścienną `CO02.06` pochodzącą ze starego projektu `PW IS / CO-01` → **pełna swoboda wiercenia na ścianie zachodniej `SW15`** i **1 dodatkowy wolny obwód rezerwy** na rozdzielaczu `CO02` w pralni `1.03`.
-  - Pętla podłogowa `CO02.05` (`T=100 mm`, PEX 16×2, `L ≈ 64 m`) obejmuje całą posadzkę **`5,75 m²`** (w tym pod podwieszaną szafką `+25 cm` oraz posadzkę kabiny do odpływu Viega) → moc **`~430 W`** z dużym zapasem pokrywa obliczeniowe zapotrzebowanie łazienki (`~300 W` przy `-22°C`).
+  - Pętla podłogowa `CO02.05` obejmuje całą posadzkę, także pod podwieszaną szafką i w kabinie do odpływu Viega. Z dojściem 80 m, 272 W. Przebieg na `CO-1.05`.
 - **Zabudowa umywalkowa Corian `199 cm` ZATWIERDZONA + blendy boczne `40 mm` + ręczniki ponad blatem**:
   - Szuflady `2×2` dąb `F2` (`2 × 95,5 cm`) ujęte po obu stronach **blendami bocznymi `40 mm`** (zero tarcia o ściany/ościeżnice).
   - Haczyki na ręczniki do rąk przeniesione **wyżej nad blat (`h = +122 cm`)** → dolna krawędź ręcznika kończy się na `+91 cm` (`6 cm` nad blatem Corian `+85 cm` i `8,6 cm` nad górną szufladą) — **ZERO kolizji przy pełnym wysuwie szuflad!**
@@ -37,7 +37,7 @@
 
 ## Komplet instalacji · 25.12.2026
 
-- Podłogówka: [CO-1.05](03_instalacje/CO-1.05_Podlogowka.pdf), pętle CO02.05, rewizja 2. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania. Pętle na starszym arkuszu IS są nieaktualne.
+- Podłogówka: [CO-1.05](03_instalacje/CO-1.05_Podlogowka.pdf), pętle CO02.05, rewizja 2. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
 - Woda, kanalizacja i rekuperacja: [IS-1.05 K1](03_instalacje/IS-1.05_K1_Woda_Kanalizacja_Rekuperacja.pdf). Trasy z tego arkusza są nadrzędne.
 - Elektryka i Smart Home: [IE-1.05 K1](03_instalacje/IE-1.05_K1_Elektryka_SmartHome.pdf), komplet punktów.
 - Moc: podłoga daje 272 W z potrzebnych 484 W przy −22 °C. Inwestor przyjął to 25.12.2026, bez dogrzewania (P-184).

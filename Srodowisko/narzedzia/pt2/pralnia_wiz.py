@@ -10,7 +10,7 @@ from pralnia_funkcja import Pralnia, ROOM, ROOT
 
 OUT = ROOT / 'Srodowisko/_build/W6/widoki'
 
-DEST = ROOM / 'W6/02_wnetrze'                    # W6 w archiwum, obowiązują kadry W7 w 02_wnetrze
+DEST = ROOT / 'Srodowisko/_build/W6/kadry'        # W6 zastąpiona, w pokoju są tylko kadry W7
 REW = 'W6'
 
 
@@ -38,6 +38,7 @@ def publikuj(width=1920):
     sprawdz_zestaw(src, width)
     if json.loads((OUT/'scena.json').read_text('utf8')) != json.loads(json.dumps(dane())):
         raise ValueError('Zmieniono układ od eksportu do Blendera')
+    DEST.mkdir(parents=True, exist_ok=True)
     for old in DEST.glob(f'{REW}_*.png'):
         old.unlink()
     for name in sorted(kadry()):

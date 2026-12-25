@@ -15,7 +15,6 @@
     - nakładkę punktów z osiami ramek zwymiarowanymi od lic ścian i tabelę 27 punktów (sterowanie, zmiana względem bazy),
     - detale osprzętu: S4 wejście, S5 przy kanapie / szafce nocnej, S6 za biurkiem (1:10), S7 klawisze z piktogramami (1:2) i tabelę działania każdego klawisza,
     - punkty usunięte, logikę L0/L1/L2, 9 scen i bilans modułów boneIO / SATEL;
-  - `PT02-W03.pdf` — poprzedni szkic, zostaje do czasu akceptacji.
 - **Bramka 2 — Wnętrze 3D (`02_wnetrze/`):** **ZATWIERDZONA** przez inwestora 2026-12-20. Wizualizacje Cycles z tej samej geometrii co rysunki (`Srodowisko/narzedzia/pt2/gab_dane.py`). Modele szczegółowe są w `render_modele.py`:
   - auta LEGO z przekrojów nadwozia z nadkolami, felgami, zaciskami i tabliczkami,
   - drukarka P1S z wnętrzem i AMS ze szpulami,
@@ -37,18 +36,17 @@
   - `04j_Gabinet_Wejscie_Osprzet_Dzien` — ściana przy wejściu: trzy ramki na jednej osi przy klamce (bez fotela);
   - `04k_Klawisze_Wejscie_Detal` — zbliżenie klawiszy przy wejściu: żaluzje (okno wsch. i płn.) i światło;
   - `04l_Gabinet_Kanapa_KL4_USB_Dzien` — przy kanapie: KL4 i gniazdo z USB-C w jednej ramce, pod nią gniazda lampki i stałe;
-  - `08_Gabinet_104_Praca`, `08b_Gabinet_104_Tlo_Sofa` — poprzedni szkic PT02.
 - **Bramka 3 — Instalacje (`03_instalacje/`):** **OPRACOWANA 2026-12-20, do uzgodnień branżowych** (projektant elektryki, projektant sanitarny, konstruktor). Arkusze w parach `.pdf` + `.dwg`:
   - `IE-1.04_Elektryka_SmartHome` (A1, 1:20) — punkty, 8 wiązek przewodów, 28 kabli z długościami, 5 obwodów z obliczeniami, puszki, 15 tulei i otwór nawiewnika w stropie **do wykonania przed betonowaniem**;
   - `IE-1.04_02_Schemat_polaczen` (A2) — schemat zasilania i zacisków RPral, kabel klawiszy żyła po żyle, odcięcie drukarki przez SATEL (L0), układ napędu żaluzji, próby odbiorowe;
-  - `IS-1.04_Sanitarne_CO_Wentylacja` (A1, 1:20) — rzeczywisty przebieg rur pętli CO02.03 i CO02.04, dojścia do rozdzielacza i kanały nawiewu (1:50), przekrój posadzki, nawiewnik, bilans ciepła i chłodu;
+  - `CO-1.04_Podlogowka` (pętle CO02.03 i CO02.04 z dojściami), `IS-1.04_K1` (kanały wentylacji) i `IS-1.04_02_Detale_Chlodzenie_Wentylacja` (przekrój posadzki 1:5, nawiewnik 1:10, bilans chłodu);
   - `SmartHome_ESPHome/` — konfiguracje modułów RPral (IO1, IO3, PWM2) dla 1.04, sprawdzone poleceniem `esphome config` 2026.11.3, oraz sceny Home Assistant; nie były kompilowane ani uruchomione na sprzęcie;
   - `wyciag_instalacji.md` — wyciąg z bazy domu.
   Źródło: `Srodowisko/narzedzia/pt2/gab_instalacje.py` (obliczenia, trasy, zapis do bazy), `cad_gabinet_inst.py`, `gab_esphome.py`; test `Srodowisko/testy/test_gab_instalacje.py`.
 
 ## Instalacje w skrócie (Bramka 3)
-- **Ogrzewanie (zasady inwestora z 2026-12-20):** rury PE-Xa 16×2 na całej posadzce, także pod witryną, komodą, kanapą i biurkiem, co 100 mm. Przy oknach do podłogi O3 i O4 strefa 8 rur co 50 mm. Dwie pętle: zach. 86,1 m i wsch. 72,2 m, nastawy 1,44 i 1,08 l/min. Wchodzą progiem drzwi, nie przez ścianę nośną.
-- **Moc:** 651 W bez mebli przy stracie 558 W. Z dywanem i meblami 518 W (pod komodą i witryną przyjęto 0 W), czyli pełne 20 °C do ok. −19 °C na zewnątrz; przy −22 °C pusty pokój ma ok. 19,2 °C.
+- **Ogrzewanie (zasady inwestora z 2026-12-20):** rury PE-Xa 16×2 na całej posadzce, także pod witryną, komodą, kanapą i biurkiem. Przy oknach do podłogi O3 i O4 rury zagęszczone. Dwie pętle, z dojściami 85 i 71 m. Przebieg i rozstaw na `CO-1.04`.
+- **Moc:** 569 W przy stracie 558 W dla −22 °C.
 - **Skutek rur pod zabudową:** przy −22 °C posadzka pod komodą i witryną nagrzewa się do ok. 32 °C (szacunek), a panele mają zwykle granicę 27–28 °C. Cokół dostaje kratki wentylacyjne; granicę sprawdzić w karcie paneli. W całej posadzce zakaz wiercenia.
 - **Lato:** chłodzenie podłogą daje ok. 178 W, a zyski w dzień pracy to ok. 600 W (szacunek). Pokój przekroczy 26 °C — decyzja D16.
 - **Wentylacja:** 60 m³/h, 720 ppm CO2 przy jednej osobie, 853 ppm przy dwóch śpiących.
@@ -140,13 +138,6 @@
   - `PWM1.CH3–CH4` mają jednocześnie LED łazienki 1.05 (Ł6-LED, Ł2) i WC 1.08 (WC2);
   - `PWM2`: baza punktów i `elektryka_sh.yaml` podają różne kanały dla K2, SM4 i SM7. LED witryny G5 ma CH8, wolny w obu.
 
-## Błędy rev. 3 poprawione w rev. 4
-Stała kontrola: reguły G-10 i G-11 w `Srodowisko/testy/test_gab_kolizje.py`.
-- ID zajęte w innych pokojach: KL5 (1.05), TH04 (2.06), DET08 i linia Z48 (2.07), witryna i halo TV jako W1 / W2 (1.05 / 1.07) → KL3-ROL, TH08, DET09 i Z42, G5, G6.
-- „Wieczór” był podłączony tylko do PWM2, a halo TV i lampka są na IO1 — bez sieci scena by nie zadziałała; teraz styk równolegle na oba moduły (jak KL6.k2 w 1.07).
-- Ramka GN3D zachodziła 4 mm na przegrodę wnęki drukarki.
-- W pokoju nie było ani jednego wolnego gniazda dostępnego bez sięgania za mebel — przywrócone GN53.
-
 ## Do potwierdzenia przed produkcją
 - Osprzęt Simon 55: gniazdo 2P+Z z USB-C w jednym module, klawisze 2- i 4-krotne 24 V z piktogramami, zaślepki dla czujników — dostępność w kolorze kaszmir. Puszki z przegrodą, gdzie SELV sąsiaduje z 230 V (KL4 | GN8).
 - Linia SATEL Z42 dla DET09 — w dokumentach projektu wolna, potwierdzić z konfiguracją centrali.
@@ -162,7 +153,7 @@ Stała kontrola: reguły G-10 i G-11 w `Srodowisko/testy/test_gab_kolizje.py`.
 - Poddasze: przewody i kanały 1.04 leżą w styropianie podłogi pokoju 2.04 — uwzględnić przed wylewką.
 
 ## Uwagi inwestora
-- 2026-12-20 (do IS-1.04): nie omijać mebli w układzie podłogówki, przy oknach do podłogi zagęścić rury, zapisać w skillu dla pozostałych pomieszczeń — **wprowadzone**: IS-1.04, skill `instalacje-sanitarne` (zasady P-01, P-02).
+- 2026-12-20: nie omijać mebli w układzie podłogówki, przy oknach do podłogi zagęścić rury. Zasady P-01 i P-02 w skillu `instalacje-sanitarne`, zastosowane na `CO-1.04`.
 - 2026-12-20: rev. 4 zaakceptowana („ok”), zlecony projekt instalacji sanitarnych, elektrycznych i Smart Home — **Bramka 3**. Opcja D15 (blok gniazd na blacie) bez decyzji — można dodać później.
 - 2026-12-19 (do rev. 1): kanapa dosunięta do narożnika; przy kanapie stoliczek, nie szafka nocna, bliżej okna; łącznik światła bliżej okna, w wersji z łóżkiem 140 nad szafką nocną; na ścianie z witryną TV 65″ nad komodami; drukarka na podłodze albo w stabilnej szafie; najwyższa jakość modeli — **wprowadzone w rev. 2**.
 - 2026-12-19 (do rev. 2): zabudowa za TV spójna z meblami obok; zamiast zielonego panelu nad kanapą obrazy / zdjęcia; usunąć panel za monitorem; coś na ścianie przy biurku, bo stopy dotykają ściany — **wprowadzone w rev. 3**.
@@ -171,6 +162,6 @@ Stała kontrola: reguły G-10 i G-11 w `Srodowisko/testy/test_gab_kolizje.py`.
 
 ## Komplet instalacji · 25.12.2026
 
-- Podłogówka: [CO-1.04](03_instalacje/CO-1.04_Podlogowka.pdf), pętle CO02.03, CO02.04, rewizja 2. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania. Pętle na starszym arkuszu IS są nieaktualne.
+- Podłogówka: [CO-1.04](03_instalacje/CO-1.04_Podlogowka.pdf), pętle CO02.03, CO02.04, rewizja 2. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
 - Woda, kanalizacja i rekuperacja: [IS-1.04 K1](03_instalacje/IS-1.04_K1_Woda_Kanalizacja_Rekuperacja.pdf). Trasy z tego arkusza są nadrzędne.
 - Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).

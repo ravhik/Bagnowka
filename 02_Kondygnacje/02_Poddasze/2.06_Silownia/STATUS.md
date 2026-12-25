@@ -1,14 +1,6 @@
 # 2.06 · Siłownia i gry
 
-## PD11 · 19.12.2026 · Rejestr zmian
-
-CO03.11 i .12 · Obejście nadciągu od wschodu. .13 · Dwa pola po północnej stronie. Potwierdzić przekrój posadzki, opór do 0,08 m²K/W i ochronę rur przy mocowaniach. T04 to przyrząd treningowy. Propozycja przesunięcia o 120 mm na wschód oraz osobnej szafy RP1 przy wejściu na IS-08.
-
-[Uzgodnienia](../Uzgodnienia_PD11.md) · [Arkusze sanitarne](../Instalacje_PD11.pdf#page=7) · [Obliczenia](../Obliczenia_PD11.xlsx). IS według PD11. Funkcja i IE według PD10. Do uzgodnienia, bez zwolnienia do montażu.
-
-## Podstawa PD10
-
-PD10 · 19.12.2026 · do oceny inwestora. Brak zgody na realizację.
+**Do oceny inwestora. Brak zgody na realizację.** Funkcja, wnętrze i elektryka z PD10, instalacje sanitarne z PD11, podłogówka z 25.12.2026.
 
 | Bramka | Zakres | Status |
 |---|---|---|
@@ -20,11 +12,13 @@ PD10 · 19.12.2026 · do oceny inwestora. Brak zgody na realizację.
 
 Wstrzymać zakup T04 do próby montażu i oceny stropu. Potwierdzić serwis W17 nad lustrem i odpływ skroplin.
 
-## Rejestr PD10
+## Ustalenia
 
 Trening bez przestawiania urządzeń. Nawiew na otwarte pole przed bieżnią, poza osią głowy biegacza. W17 nad lustrem, serwis od dołu, potwierdzić strugę i skropliny. Blokada chłodzenia podłogi od punktu rosy. Bez dodatkowego obwodu wyciągu.
 
-[Szczegóły i odpowiedzialność](../Koordynacja_PD10.md) · [Punkty, zmiany osi i kontrole](../Zestawienia_PD10.xlsx).
+Instalacje sanitarne: CO03.11 i .12 · Obejście nadciągu od wschodu. .13 · Dwa pola po północnej stronie. Potwierdzić przekrój posadzki, opór do 0,08 m²K/W i ochronę rur przy mocowaniach. T04 to przyrząd treningowy. Propozycja przesunięcia o 120 mm na wschód oraz osobnej szafy RP1 przy wejściu na IS-08.
+
+[Uzgodnienia sanitarne](../Uzgodnienia_PD11.md) · [Koordynacja wnętrz i elektryki](../Koordynacja_PD10.md) · [Punkty i kontrole](../Zestawienia_PD10.xlsx) · [Obliczenia](../Obliczenia_PD11.xlsx)
 
 ## Komplet instalacji · 25.12.2026
 

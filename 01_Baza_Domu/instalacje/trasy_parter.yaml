@@ -54,5 +54,5 @@ kabel_bokiem: {AU02: "głośnik kuchni, 6 mm od kanału N-1.10, przepust w płyc
 # Magistrale parteru: pary PE-Xa 26 × 3 co 80 mm w otulinie 9 mm, oś pary na −0,15, pod dojściami pętli (−0,11). CO02: y −8560, przejście 1.13 → 1.11 w świetle D4, koniec przy CO02 y −7220.
 # CO01: rozdzielacz w garażu pod oknem O11 (P-193), przejście przez mur podokienny razem z dojściami pętli. SW03 (1.14 / 1.13) w tulei.
 magistrala: [[3675, -8560], [5300, -8560], [5300, -9680], [13180, -9680], [13180, -7220], [11740, -7220]]
-magistrala_co01: [[2690, -7110], [4760, -7110], [4760, -6700]]
+magistrala_co01: [[2160, -7110], [4760, -7110], [4760, -6700]]
 magistrala_dzialowki: [SW03]

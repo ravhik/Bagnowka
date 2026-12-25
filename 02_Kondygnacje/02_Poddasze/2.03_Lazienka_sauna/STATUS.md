@@ -1,14 +1,6 @@
 # 2.03 · Łazienka z sauną
 
-## PD11 · 19.12.2026 · Rejestr zmian
-
-CO03.04 i .05 · Brakujące 417 W przewidziano z W14 po potwierdzeniu stref ochronnych. .06 w rezerwie. Do decyzji sauna 6 kW i korekta W-02. Sprawdzić odpływy przy KS1. Szczegóły na IS-09–11.
-
-[Uzgodnienia](../Uzgodnienia_PD11.md) · [Arkusze sanitarne](../Instalacje_PD11.pdf#page=4) · [Obliczenia](../Obliczenia_PD11.xlsx). IS według PD11. Funkcja i IE według PD10. Do uzgodnienia, bez zwolnienia do montażu.
-
-## Podstawa PD10
-
-PD10 · 19.12.2026 · do oceny inwestora. Brak zgody na realizację.
+**Do oceny inwestora. Brak zgody na realizację.** Funkcja, wnętrze i elektryka z PD10, instalacje sanitarne z PD11, podłogówka z 25.12.2026.
 
 | Bramka | Zakres | Status |
 |---|---|---|
@@ -20,11 +12,13 @@ PD10 · 19.12.2026 · do oceny inwestora. Brak zgody na realizację.
 
 Wstrzymać zamówienie sauny. Uzgodnić dopływ powietrza, strefy mokre, CO03.06, rzędne KS1 i przepust zsypu.
 
-## Rejestr PD10
+## Ustalenia
 
 Poranna toaleta i strefa kąpieli. W-2.03 przy natrysku. Osobny niski wyciąg kabiny pod ławą. Dopływ nad piecem do projektu dostawcy. Nie chłodzić posadzki. TP06 w wymiennej rurce. ZA07 do SATEL, odcięcie wody niezależne od sieci.
 
-[Szczegóły i odpowiedzialność](../Koordynacja_PD10.md) · [Punkty, zmiany osi i kontrole](../Zestawienia_PD10.xlsx).
+Instalacje sanitarne: CO03.04 i .05 · Brakujące 417 W przewidziano z W14 po potwierdzeniu stref ochronnych. .06 w rezerwie. Do decyzji sauna 6 kW i korekta W-02. Sprawdzić odpływy przy KS1. Szczegóły na IS-09–11.
+
+[Uzgodnienia sanitarne](../Uzgodnienia_PD11.md) · [Koordynacja wnętrz i elektryki](../Koordynacja_PD10.md) · [Punkty i kontrole](../Zestawienia_PD10.xlsx) · [Obliczenia](../Obliczenia_PD11.xlsx)
 
 ## Komplet instalacji · 25.12.2026
 

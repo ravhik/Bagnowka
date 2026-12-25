@@ -8,10 +8,10 @@
   - `06b_Wiatrolap_Zabudowa_W3.png`
 - **Bramka 3 — Instalacje (`03_instalacje/`):** **SKOORDYNOWANA POKOJOWO — ROZDZIELONA BRANŻOWO (DO SCALENIA DOMU)**:
   - Elektryka i Smart Home: `IE-1.01_1.12_Elektryka_SmartHome.{pdf,dwg}` (1:20) — oś sufitu `x=10700`, `GN1` pod konsolą, `KN-P1` w strefie bezpiecznej, `W-K2` (d. `GN86`) wyłącznie jako wypust kablowy 24 V DC bez gniazda 230 V, `KL1`/`TS01` przy `Dz1`, `PIR01` w narożniku N-E, `MAN01` w szafie `E12a`.
-  - Instalacje sanitarne (CO / WOD-KAN / Wentylacja): `IS-1.01_1.12_Sanitarne_CO_Wentylacja.{pdf,dwg}` (1:20) — rzeczywisty, ciągły ślimak bifilarny `CO02.01` (`T=15 cm`, `L=55,3 m`, bez stref zabudów), rzeczywista trasa `ZW 16×2` do pralki `PR1`, magistrala `ZW/CWU/KA Ø110` za `SW06`, kanały wentylacji `51×132` do `W-1.01`/`W-1.12`.
+  - Ogrzewanie, woda, kanalizacja i rekuperacja: arkusze `CO-1.01` i `IS-1.01_K1`, opis niżej.
 
 ## Komplet instalacji · 25.12.2026
 
-- Podłogówka: [CO-1.01](03_instalacje/CO-1.01_Podlogowka.pdf), pętle CO01.06, rewizja 2. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania. Pętle na starszym arkuszu IS są nieaktualne.
+- Podłogówka: [CO-1.01](03_instalacje/CO-1.01_Podlogowka.pdf), pętle CO01.06, rewizja 2. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
 - Woda, kanalizacja i rekuperacja: [IS-1.01 K1](03_instalacje/IS-1.01_K1_Woda_Kanalizacja_Rekuperacja.pdf). Trasy z tego arkusza są nadrzędne.
 - Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).

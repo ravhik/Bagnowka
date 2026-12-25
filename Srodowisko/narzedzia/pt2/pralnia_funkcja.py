@@ -1,4 +1,4 @@
-"""1.03 • obwiednie funkcji W6 z archiwum W6/pokoj_W6.yaml (W6 zastąpiona przez W7 2026-12-21). Wszystkie miary w mm.
+"""1.03 • obwiednie funkcji W6 z migawki Srodowisko/dane/pralnia_W6.yaml (W6 zastąpiona przez W7 2026-12-21). Wszystkie miary w mm.
 
 Archiwum zawiera migawkę punktów i wody pralni sprzed wpisania W7 do bazy domu, więc kontrole W6 i porównania W6/W7
 liczą się na danych W6. Obowiązujący układ (W7) jest w pokoj.yaml → funkcja_pralni.w7 i w bazie instalacji."""
@@ -11,7 +11,6 @@ from shapely.geometry import LineString, Point, box
 
 ROOT = Path(__file__).resolve().parents[3]
 ROOM = ROOT / '02_Kondygnacje/01_Parter/1.03_Pralnia'
-W6 = ROOM / 'W6'
 BASE = ROOT / '01_Baza_Domu'
 DATA = ROOT / 'Srodowisko/dane'
 
@@ -27,7 +26,7 @@ def bounds(row):
 
 class Pralnia:
     def __init__(self):
-        room = read(W6 / 'pokoj_W6.yaml')
+        room = read(DATA / 'pralnia_W6.yaml')
         self.rows = room['meble']
         self.f = room['funkcja_pralni']
         self.limits = read(DATA / 'wymagania.yaml')['pralnia']

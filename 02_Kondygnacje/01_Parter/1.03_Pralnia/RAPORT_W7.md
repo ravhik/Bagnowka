@@ -2,7 +2,7 @@
 
 **20.12.2026 · Etap 2 · Dokumentacja do uzgodnień branżowych, nie do realizacji.** Uwzględnia uwagi inwestora do etapu 1.
 
-**21.12.2026 · Zatwierdzona przez inwestora.** W7 jest w `pokoj.yaml` i w bazie instalacji domu, W6 w archiwum `W6/`. Arkusze i kadry poniżej pochodzą z 20.12.2026. Na arkuszu 07 zdanie „Zmiany nie są jeszcze wpisane do bazy domu” jest już nieaktualne.
+**21.12.2026 · Zatwierdzona przez inwestora.** W7 jest w `pokoj.yaml` i w bazie instalacji domu. Arkusze i kadry poniżej pochodzą z 20.12.2026. Na arkuszu 07 zdanie „Zmiany nie są jeszcze wpisane do bazy domu” jest już nieaktualne.
 
 **Arkusze, każdy w PDF i DWG:**
 - [01 Rzut](01_funkcja/F-1.03_01_W7_Rzut.pdf)

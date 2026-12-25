@@ -41,7 +41,7 @@ W8 na zachodzie jest jedynym wallboxem, 11 kW z ograniczaniem dynamicznym. Na ws
 
 Przy południowej ścianie przewidziano stojący [BYD HVM 16.6 z BCU 2.0](https://www.bydbatterybox.com/uploads/downloads/BCU2.0_BBOX_HVM_Datasheet_EN_V1.0_250328-67ee3a426f6ce.pdf) oraz ścienny [Fronius Symo GEN24 12.0 Plus SC](https://www.fronius.com/en/help-center/solar-energy/products/solar-inverters/gen24/symo-gen24-plus/fronius-symo-gen24-12-0-plus-sc). Obrysy referencyjne o wymiarach szer. × gł. × wys. odpowiednio 585 × 298 × 1694 i 529 × 180 × 595. Bateria przewidziana na drugi etap. Od D3 do baterii, między urządzeniami oraz do warsztatu po 300. Przyjęto pas obsługi 1000 oraz 500 nad i pod falownikiem wg założeń E15.2. Dla EV zapas ponad przyjęte 1000 wynosi zaledwie 12. Przed montażem sprawdzić zgodność urządzeń i oprogramowania, moc i tryb EPS, ochronę od uderzenia, dostęp, temperaturę, obciążenie podłoża, odległości od drewna i drzwi, detekcję, ochronę pożarową, trasę DC, rozłączanie i połączenia wyrównawcze. W razie wymagań większych od założeń zmienić układ.
 
-[Bilans i wykaz portów](../1.14_Pomieszczenie_techniczne/01_funkcja/Bilans_G3.md) uzasadnia wspólną RG i osobną szafę sieciową w 1.14. Decyzja Q-K3 pozostaje otwarta. [Status 1.14](../1.14_Pomieszczenie_techniczne/STATUS.md) opisuje przesunięcie SOL i ograniczenia serwisu.
+[Arkusz IE-1.14](../1.14_Pomieszczenie_techniczne/03_instalacje/IE-1.14_T1.pdf) uzasadnia wspólną RG i osobną szafę sieciową w 1.14. Decyzja Q-K3 pozostaje otwarta. [Status 1.14](../1.14_Pomieszczenie_techniczne/STATUS.md) opisuje przesunięcie SOL i ograniczenia serwisu.
 
 ## Kontrola i zakres wydania
 

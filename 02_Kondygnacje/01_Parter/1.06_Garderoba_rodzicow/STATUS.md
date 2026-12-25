@@ -1,9 +1,9 @@
 # 1.06 — Garderoba rodziców
 
 - **Status ogólny:** `D1_PRZYJĘTA — KONCEPCJA_DO_AKCEPTACJI` (2026-12-19). Inwestor przyjął **D1**: ścianki działowe przy garderobie zastąpione zabudową meblową, tak jak w wiatrołapie 1.01/1.12 (P-145). Wprowadzone do modelu domu: `budynek.yaml` (SW16 usunięta, SW15 skrócona do odcinka przy łazience, D-1.06 kasetowe w ścianie meblowej, granice 1.06 | 1.07) i `pokoj.yaml` (G01, G02 na docelowych pozycjach, ściany meblowe ZG-S, ZG-W1, ZG-W2). Obrys garderoby z modelu: 4,73 m².
-- **Bramka 1 — Funkcja 2D (`01_funkcja/`):** **DO AKCEPTACJI.** Arkusze wspólne z sypialnią 1.07: `F-1.06_1.07_01_Rzut` (1:20) i `F-1.06_1.07_02_Rozwiniecia` (1:25, widoki E, F, G) w parach `.pdf` + `.dwg`; `PT02-W05.pdf` — poprzedni szkic.
-- **Bramka 2 — Wnętrze 3D (`02_wnetrze/`):** **DO AKCEPTACJI.** `06a_Garderoba_Wieczor` — otwarte zabudowy G01/G02 z LED pod półkami; `09_Garderoba_106_Otwarta` — poprzedni szkic.
-- **Bramka 3 — Instalacje (`03_instalacje/`):** czeka na zamrożenie Bramek 1 i 2. Propozycje: GN55 h 1,10 w G02 (przy h 0,30 byłoby za cokołem), GN56 i Ga2 na ścianie meblowej ZG-S, CZ2 w osi przejścia (dziś nad zabudową G02 — zasłonięty).
+- **Bramka 1 — Funkcja 2D (`01_funkcja/`):** **DO AKCEPTACJI.** Arkusze wspólne z sypialnią 1.07: `F-1.06_1.07_01_Rzut` (1:20) i `F-1.06_1.07_02_Rozwiniecia` (1:25, widoki E, F, G) w parach `.pdf` + `.dwg`.
+- **Bramka 2 — Wnętrze 3D (`02_wnetrze/`):** **DO AKCEPTACJI.** `06a_Garderoba_Wieczor` — otwarte zabudowy G01/G02 z LED pod półkami.
+- **Bramka 3 — Instalacje (`03_instalacje/`):** arkusze K1 niżej, do uzgodnień po akceptacji Bramek 1 i 2. Propozycje: GN55 h 1,10 w G02 (przy h 0,30 byłoby za cokołem), GN56 i Ga2 na ścianie meblowej ZG-S, CZ2 w osi przejścia (dziś nad zabudową G02 — zasłonięty).
 
 ## Ściany murowane czy zabudowa? — wybrana zabudowa meblowa (D1 przyjęta 2026-12-19)
 | | Ścianki murowane wg PB | Zabudowa meblowa (propozycja) |
@@ -24,9 +24,6 @@ Zostają murowane: SW14 (do łazienki 1.05) i SW15 przy łazience (y −11,12…
 - **ZG-S** (gr. 60: 18 + wełna 24 + 18) od sypialni, plecy G01.
 - **G01** (płd.) 2060 × 600, otwarta: drążki podwójne | drążek długi | 4 szuflady F4 + półki, LED Ga2.
 - **G02** (płn.) 2060 × 600, otwarta: półki na buty | 4 szuflady + półki | drążek długi, LED Ga1.
-
-## Uwagi inwestora (do wpisania / doprecyzowania)
-- _(Wpisz tutaj decyzje i poprawki dla tego pomieszczenia)_
 
 ## Komplet instalacji · 25.12.2026
 

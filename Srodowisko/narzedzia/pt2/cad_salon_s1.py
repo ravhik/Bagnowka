@@ -691,7 +691,7 @@ def publikuj():
     import shutil
     dst = ROOT/'02_Kondygnacje/01_Parter/1.09_Salon/S1/01_funkcja'
     dst.mkdir(parents=True, exist_ok=True)
-    branże = {'IE-1.09':'IE-1.09_S1_Oswietlenie_i_sterowanie','IS-1.09':'IS-1.09_S1_Podlogowka_i_nawiew'}
+    branże = {'IE-1.09':'IE-1.09_S1_Oswietlenie_i_sterowanie'}     # podłogówka i nawiew: CO-1.09 i IS-1.09 K1
     for nr, nazwa in {**NAZWY,**branże}.items():
         if nr in branże:
             dst = ROOT/'02_Kondygnacje/01_Parter/1.09_Salon/S1/03_instalacje'

@@ -1,12 +1,9 @@
 # 1.02 — Komunikacja
 
-- **Status ogólny:** `SZKIC_PT02 (do przeglądu uwag)`
-- **Bramka 1 — Funkcja 2D (`01_funkcja/`):** szkic bazowy PT02 / P4 F
-- **Bramka 2 — Wnętrze 3D (`02_wnetrze/`):** szkic bazowy PT02
-- **Bramka 3 — Instalacje (`03_instalacje/`):** oczekuje na zamrożenie Bramki 1 i 2 (wyciąg bazowy wygenerowany)
-
-## Uwagi inwestora (do wpisania / doprecyzowania)
-- _(Wpisz tutaj decyzje i poprawki dla tego pomieszczenia)_
+- **Status ogólny:** `K1_DO_AKCEPTACJI`
+- **Bramka 1 — Funkcja 2D:** [F-1.02_01_K1](01_funkcja/F-1.02_01_K1_Rzut.pdf) z parą DWG, do akceptacji.
+- **Bramka 2 — Wnętrze 3D:** wizualizacji nie wykonano.
+- **Bramka 3 — Instalacje:** arkusze niżej, do uzgodnień branżowych.
 
 ## Komplet instalacji · 25.12.2026
 

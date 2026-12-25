@@ -1,6 +1,6 @@
 # 1.03 · Pralnia W7
 
-**21.12.2026 · W7 zatwierdzona przez inwestora · Bramka 1 i 2 zamknięte · Bramka 3 do aktualizacji.**
+**21.12.2026 · W7 zatwierdzona przez inwestora · Bramka 1 i 2 zamknięte · Bramka 3 do uzgodnień branżowych.**
 
 [Raport W7](RAPORT_W7.md) · [Rzut](01_funkcja/F-1.03_01_W7_Rzut.pdf) · [Rozwinięcia](01_funkcja/F-1.03_02_W7_Rozwiniecia.pdf) · [Przekroje](01_funkcja/F-1.03_03_W7_Przekroje.pdf) · [Dostępy serwisowe i KS1](01_funkcja/F-1.03_04_W7_Dostepy_serwisowe_i_KS1.pdf) · [Mechanizm słupka](01_funkcja/F-1.03_05_W7_Mechanizm_slupka.pdf) · [Suszenie i prasowanie](01_funkcja/F-1.03_06_W7_Suszenie_i_prasowanie.pdf) · [Punkty instalacyjne](01_funkcja/F-1.03_07_W7_Punkty_instalacyjne.pdf) · [Wyciąg instalacji](03_instalacje/wyciag_instalacji.md)
 
@@ -8,7 +8,7 @@
 |---|---|
 | 1 · Funkcja | Siedem par PDF i DWG `F-1.03_0x_W7_*` w `01_funkcja/`, A2, 1:20, z 20.12.2026. Zatwierdzone. |
 | 2 · Wnętrze | Dziesięć kadrów `W7_a`…`W7_j` w `02_wnetrze/`. Zatwierdzone. |
-| 3 · Instalacje | Punkty W7 są w bazie domu, wyciąg odświeżony przez `scal_dom.py --model`. Arkusze `IE-1.03` i `IS-1.03` pochodzą z wersji W1/W2 i są nieaktualne, trzeba je wykonać od nowa. |
+| 3 · Instalacje | Arkusze `CO-1.03`, `IE-1.03_K1` i `IS-1.03_K1` z 25.12.2026, do uzgodnień branżowych. |
 
 ## Co wpisano do modelu domu (21.12.2026)
 
@@ -21,18 +21,12 @@
 
 ## Otwarte
 
-- Arkusze IE-1.03 i IS-1.03 dla W7. Dotyczą obwodów gniazd za koszem 4, Pr-LED2 z zasilaczem lokalnym, tras do CO02 na nowej osi, przyłącza PR1 i odejścia DN50 oraz pętli CO02.02 także pod słupkiem.
 - Rama serwisowa RS-1 to tylko koncepcja i wymaga zgody Bosch. Bez niej obowiązuje wariant bez ramy (RAPORT_W7.md).
 - Przed zamówieniem stolarki zmierzyć ramę suszarki Foxydry, bo luz wynosi 7 mm na stronę.
-- W `02_wnetrze/` i `03_instalacje/` leżą niezapisane zmiany sprzed 20.12.2026 z innej sesji: kadry `03a`–`03e`, `W5_*` i arkusze IE/IS z generatora W2. Nie są częścią W7 i czekają na decyzję, czy je usunąć.
-
-## Archiwum
-
-`W6/`: arkusze, kadry, status i `pokoj_W6.yaml` z migawką punktów sprzed W7. Czytają je narzędzia W6 i W7 do porównań.
 
 ## Komplet instalacji · 25.12.2026
 
-- Podłogówka: [CO-1.03](03_instalacje/CO-1.03_Podlogowka.pdf), pętle CO02.02, rewizja 2. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania. Pętle na starszym arkuszu IS są nieaktualne.
+- Podłogówka: [CO-1.03](03_instalacje/CO-1.03_Podlogowka.pdf), pętle CO02.02, rewizja 2. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
 - Woda, kanalizacja i rekuperacja: [IS-1.03 K1](03_instalacje/IS-1.03_K1_Woda_Kanalizacja_Rekuperacja.pdf). Trasy z tego arkusza są nadrzędne.
 - Elektryka i Smart Home: [IE-1.03 K1](03_instalacje/IE-1.03_K1_Elektryka_SmartHome.pdf), komplet punktów.
 - Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).

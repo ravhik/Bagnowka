@@ -4,15 +4,13 @@
 - **Bramka 1 — Funkcja 2D (`01_funkcja/`):** **DO AKCEPTACJI.** Arkusze A1 w parach `.pdf` + `.dwg` (wspólne z garderobą 1.06):
   - `F-1.06_1.07_01_Rzut` (1:20): rzut z kreskowaniem murów, zabudowami, łukami otwierania drzwi i skrzydeł szafy, wymiarami w mm, oś TV = oś łóżka, droga nocna, nakładka punktów EL/SH (zmiany oznaczone `*`), zestawienie 19 pozycji, ergonomia (wymiary i 9 scenariuszy z ludźmi), tabela decyzji;
   - `F-1.06_1.07_02_Rozwiniecia` (1:25): widoki A (ściana TV + szafa), A1 (szafa — wnętrze), B (ściana łóżka), C (okno, karnisz), D (ściana płn.), E (przejście — drzwi kasetowe i lustro), F/G (zabudowy garderoby) + detale: S1 krawędź boazerii z LED (1:5), S2 zabudowa TV i konsola (1:10), S3 cokół szafy z LED nocnym (1:5);
-  - `PT02-W05.pdf` — poprzedni szkic, zostaje do czasu akceptacji.
 - **Bramka 2 — Wnętrze 3D (`02_wnetrze/`):** **DO AKCEPTACJI.** Wizualizacje Cycles rev. 4 (fotorealizm: fornir dębu z porami, podłoga z desek P3, tkaniny, roślina z osobnych liści, HDRI CC0 za oknem — tło poglądowe, kamery poziome z przesunięciem obiektywu, balans bieli jak w aparacie), z tej samej geometrii co rysunki (`Srodowisko/narzedzia/pt2/syp_dane.py`):
   - `07a_Sypialnia_Sciana_TV_Wieczor` — ściana TV wieczorem: halo zabudowy dosuniętej do szafy, konsola „lewitująca” od zasłon do szafy, roślina na konsoli;
   - `07f_Sciana_TV_Seans` — seans: włączony TV, halo SM7 jako światło tła, LED nocny w cokole;
   - `07b_Sypialnia_Lozko_Wieczor` — boazeria z LED SM8, kinkiety, wiszące szafki nocne;
   - `07c_Przejscie_LED_nocny` — noc: LED w cokole szafy i pod konsolą (PIR08);
   - `07d_Sypialnia_Dzien`, `07e_Przejscie_Szafa_Dzien` — dzień;
-  - `02_Sypialnia_Dzien`, `02b_Sypialnia_TV_Wieczor` — poprzedni szkic PT02.
-- **Bramka 3 — Instalacje (`03_instalacje/`):** czeka na zamrożenie Bramek 1 i 2. Propozycje zmian 29 punktów są w `syp_dane.PUNKTY` i na rzucie; `punkty_parter_baza.json` bez zmian.
+- **Bramka 3 — Instalacje (`03_instalacje/`):** arkusze K1 niżej, do uzgodnień po akceptacji Bramek 1 i 2. Propozycje zmian 29 punktów są w `syp_dane.PUNKTY` i na rzucie; `punkty_parter_baza.json` bez zmian.
 
 ## Rozwiązanie (skrót)
 - **Ściana TV (rev. 4, decyzje inwestora 2026-12-19):**
@@ -41,9 +39,6 @@
 - Wymiary posiadanego łóżka Tapirobek (pomiar z natury) i prześwit pod łóżkiem dla robota sprzątającego.
 - Model TV Sony (BRAVIA 7 / 8), wymiary i rozstaw VESA z karty producenta.
 - Nośność kotew szafek nocnych (SZ17) oraz ramy zabudowy TV i uchwytu TV (SW18); regał kotwiony przeciw wywróceniu.
-
-## Uwagi inwestora (do wpisania / doprecyzowania)
-- _(Wpisz tutaj decyzje i poprawki dla tego pomieszczenia)_
 
 ## Komplet instalacji · 25.12.2026
 

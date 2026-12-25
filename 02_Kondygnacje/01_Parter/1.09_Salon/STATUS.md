@@ -1,20 +1,20 @@
-﻿# 1.09 — Salon S1
+# 1.09 — Salon S1
 
-**22.12.2026 · Inwestor zaakceptował wariant S1, etap 2. Bramki 1 i 2 zamknięte.** [Album 11 stron](S1/Salon_S1.pdf) · [Raport i rejestr zmian](S1/RAPORT_S1_etap_2.md)
+**22.12.2026 · Inwestor zaakceptował wariant S1, etap 2. Bramki 1 i 2 zamknięte.** [Album 10 stron](S1/Salon_S1.pdf) · [Raport i rejestr zmian](S1/RAPORT_S1_etap_2.md)
 
 | Etap | Bieżące opracowanie | Stan |
 |---|---|---|
 | Funkcja | [Rzut i klawisze](S1/01_funkcja/F-1.09_01_S1_Rzut.pdf), [ściana TV](S1/01_funkcja/F-1.09_02_S1_Sciana_TV_i_kominek.pdf), [warianty](S1/01_funkcja/F-1.09_03_S1_Warianty_i_sofy.pdf) | Zatwierdzono układ z sofą Sofia, podnóżkiem i fotelikiem przy podłokietniku. Zawias O5 od FIX do potwierdzenia. |
 | Wnętrze | [6 widoków](S1/02_wnetrze) | Zatwierdzono wiszącą szafkę RTV, matowy panel TV i koncepcję oświetlenia z czterema scenami. |
-| Instalacje | [IE](S1/03_instalacje/IE-1.09_S1_Oswietlenie_i_sterowanie.pdf), [IS](S1/03_instalacje/IS-1.09_S1_Podlogowka_i_nawiew.pdf), [wyciąg](03_instalacje/wyciag_instalacji.md) | Uzgodniono położenie PIR03 i KL24. Bramka 3 otwarta do zakończenia koordynacji branżowej. Bez zgody na montaż. |
+| Instalacje | [Oświetlenie i sterowanie S1](S1/03_instalacje/IE-1.09_S1_Oswietlenie_i_sterowanie.pdf), [punkty K1](03_instalacje/IE-1.09_K1_Elektryka_SmartHome.pdf), [podłogówka](03_instalacje/CO-1.09_Podlogowka.pdf), [woda i rekuperacja K1](03_instalacje/IS-1.09_K1_Woda_Kanalizacja_Rekuperacja.pdf) | Uzgodniono położenie PIR03 i KL24. Bramka 3 otwarta do zakończenia koordynacji branżowej. Bez zgody na montaż. |
 
-Każdy z pięciu arkuszy ma obok plik DWG. Bieżące rysunki i obrazy są w folderze S1. Wcześniejsze pliki PT02 w głównych katalogach pokoju oraz raport z 21.12 dokumentują poprzedni stan.
+Każdy arkusz ma obok plik DWG.
 
 ## Ustalenia inwestora
 
 - 21.12.2026 — pięć miejsc, nowe meble, Sofia 340 × 103 z szezlongiem od strony okna i podnóżkiem, TV 85″ na start z rezerwą na 100″, stereo, rezerwa subwoofera, karnisz LED z zasłoną i żaluzja.
 - 22.12.2026 — wariant S1, PIR przy styku kominka i ściany TV, klawisze przy jadalni. Prosta zabudowa, dyskretne światło bez olśnienia.
-- 22.12.2026 — akceptacja koncepcji S1 z albumu w wersji Git `65bf459`. Oznaczenia „do odbioru” i „do akceptacji” w plikach dotyczą wydania sprzed decyzji inwestora.
+- 22.12.2026 — akceptacja koncepcji S1 z albumu w wersji Git `65bf459`. Oznaczenie „do akceptacji” na arkuszach S1 pochodzi sprzed tej decyzji.
 
 ## Do koordynacji
 
@@ -23,7 +23,7 @@ Każdy z pięciu arkuszy ma obok plik DWG. Bieżące rysunki i obrazy są w fold
 
 ## Komplet instalacji · 25.12.2026
 
-- Podłogówka: [CO-1.09](03_instalacje/CO-1.09_Podlogowka.pdf), pętle CO01.07, CO01.08, rewizja 2. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania. Pętle na starszym arkuszu IS są nieaktualne.
+- Podłogówka: [CO-1.09](03_instalacje/CO-1.09_Podlogowka.pdf), pętle CO01.07, CO01.08, rewizja 2. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
 - Woda, kanalizacja i rekuperacja: [IS-1.09 K1](03_instalacje/IS-1.09_K1_Woda_Kanalizacja_Rekuperacja.pdf). Trasy z tego arkusza są nadrzędne.
 - Elektryka i Smart Home: [IE-1.09 K1](03_instalacje/IE-1.09_K1_Elektryka_SmartHome.pdf), komplet punktów.
 - Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).

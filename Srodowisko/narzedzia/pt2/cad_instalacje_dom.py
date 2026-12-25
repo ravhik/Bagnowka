@@ -616,7 +616,7 @@ def ie(pom):
     uw = {"1.03": "GN3 i GN4 wymagają IP44 i dostępu po wyjęciu kosza 4. Pr-LED i Pr-LED2 mają wspólny zasilacz lokalny. PS24 z wentylacją szafy.",
           "1.06": "Punkty z gwiazdką to propozycje do koncepcji D3–D5, baza domu jeszcze ich nie zawiera.", "1.07": "Punkty z gwiazdką to propozycje do koncepcji D3–D5, baza domu jeszcze ich nie zawiera. PNO-S wymaga nowego wejścia DI z rezerwy.",
           "1.09": "Arkusz uzupełnia IE-1.09 S1 o gniazda, sieć, napędy i trasy. Oprawy i sceny według S1.", "1.05": "Arkusz pokazuje komplet punktów z bazy razem z sondą podłogową TP02 i kamerą CAM03. Strefy ochronne i szczegóły opraw według IE-1.05. Adresy RPral według P-181 do rozstrzygnięcia.",
-          "1.10": "Komplet 32 punktów z bazy. Uzupełnia P4-12 i P4-13, na których brakuje 18 z nich.", "1.11": "Komplet 31 punktów z bazy. Uzupełnia P4-12 i P4-13, na których brakuje pięciu z nich.",
+          "1.10": "Komplet 32 punktów z bazy. Obwody i sceny oświetlenia oraz obliczenia światła według P4-13.", "1.11": "Komplet 31 punktów z bazy. Obwody i sceny oświetlenia oraz obliczenia światła według P4-13.",
           "1.15": "W8 zasilić po wyborze ładowarki. W9 to rezerwa bez aparatu. Osprzęt garażu IP44.", "1.02": "KL2 steruje K4 i KN-P2. DET07 i PIR02 na SATEL, działają bez sieci domowej."}[pom]
     for t, s in (("Trasy", "Przewody na płycie stropu w ociepleniu, wiązki 230 V i słaboprądowe rozdzielone o 120 mm, zejścia pionowo do puszek. Bez poziomych bruzd w ścianach nośnych."), ("Działanie", "Klawisze 24 V i logika lokalna boneIO działają bez Home Assistant."), ("Uwagi", uw)):
         r.pt(t, XT, y - 2.2, 2.2, gr=True)
