@@ -31,3 +31,4 @@ Instalacje sanitarne: CO03 na 13 obwodów w szafce 1000 × 500 × 150 na SP10 (P
 - Miejsce na walizki i rzeczy sezonowe, bez zastawiania dojścia do centrali (P-223).
 - Klawisz Wietrzenie z kuchni steruje centralą przewodem C483. Do Zehnder ComfoAir Q600 trzeba dokupić puszkę Option Box, wejście „bathroom switch”, przewód do 30 m (P-231).
 - Bilans domu 505/505 m³/h, centrala Q600 wykorzystana w 84 % (P-237).
+- Układ strychu przyjęty, poprawić tylko lampy i osprzęt. Lampy PG2a–c i czujki CZ6, DET08 są w jednej linii na skosie, co 1 m, środek na osi RP1. Gniazda na H 1050: ramka potrójna między VAC a RP1 i GN49 po drugiej stronie szafy. Czujnik TS18 przy drzwiach, na osi KL14. Zasilacz W18 w RP1 (P-254).

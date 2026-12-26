@@ -41,7 +41,7 @@ Obliczenie w tabeli „Światło” wykorzystuje bezpośredni rozsył cosⁿ, ws
 | Biurka w tej samej kolejności | 43 / 13 · 19 / 6 · 31 / 9 | Niezależne, regulowane lampy po stronie przeciwnej do ręki piszącej. Ramię wyprowadzić nad środek pola roboczego 520 × 780, poza linią wzroku. |
 | 2.03 środek i blat | 151 / 98 · 18 / 13 | Przy lustrze źródło ŁP2.03.04 1320 lm podzielone na dwa pionowe odcinki z rozproszeniem. Sprawdzić na twarzy i na blacie. Gdy blat pozostaje ciemny, skorygować optykę i położenie oprawy przy U3 przed wierceniem. |
 | 2.06 trening | 247 / 70 | U0 ok. 0,28. Do poprawy rozkład przez skierowanie skrajnych głowic w ciemniejsze pola. Sprawdzić z ławki i bieżni, bez odbicia w lustrze i TV. |
-| 2.07 serwis | 84 / 50 | Trzy oprawy natynkowe na skosie: PG2a przy centrali, PG2b przed RP1, PG2c przed CO03. Szafę RP1 oświetla PG2b, do dłuższej pracy przy aparatach dodać lampę przenośną. |
+| 2.07 serwis | 69 / 56 | Trzy oprawy natynkowe i dwie czujki w jednej linii na skosie, co 1 m, środek na osi RP1 (P-254). Szafę RP1 oświetla PG2b, do dłuższej pracy przy aparatach dodać lampę przenośną. |
 
 Przy strumieniu 1100 lm i wysokości 500 nad blatem obliczone średnie wynoszą 847, 824 i 836 lx, U0 około 0,42. Po podniesieniu źródła do 750 wynoszą 515, 492 i 504 lx, U0 około 0,61–0,62. Proponuję regulowany model o zapasie strumienia, z przysłoniętym źródłem. Dążyć do około 500 lx w zadaniu i U0 ≥ 0,60 jako założenia projektowego. Przy C03 sprawdzić dodatkowo oświetlenie drobnego modelu od strony użytkownika. Jeśli źródło na tej wysokości jest widoczne w ekranie, zastosować szerszą asymetryczną optykę i ponowić pomiar.
 

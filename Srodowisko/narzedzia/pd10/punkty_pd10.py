@@ -69,6 +69,9 @@ for i,p in pokoje.items():
                     else:
                         sym[k].append(walec_x(jy,z,x-12,x+12,23,'len'))
                         for j in [-9,9]:sym[k].append(walec_x(jy+j,z,x-13,x+13,3,'grafit'))
+            if i==7 and k.startswith('GN'):     # P-254: moduły 71 w jednej ramce, płasko przy ścianie
+                sym[k]=[pudlo(x-35.5,x+35.5,y-9,y,z-40,z+40,'len',r=1),walec_y(x,z,y-10,y-8,22,'len'),walec_y(x,z,y-10.5,y-9,19,'metal')]+[walec_y(x+j,z,y-11,y-10,3,'grafit') for j in (-9,9)]
+            elif i==7 and k.startswith('TS'):sym[k]=[pudlo(x-40,x+40,y-6,y,z-40,z+40,'len',r=2)]
             if k.startswith(('LN','KN')):sym[k].append(pudlo(x-dx-1,x+dx+1,y-dy-1,y+dy+1,z-19,z-10,'swiatlo'))
         elif k.startswith(('KT','OKD','ZA','SY','N9')):
             sym[k]=[pudlo(x-14,x+14,y-14,y+14,z-14,z+14,'len',r=2)]

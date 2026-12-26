@@ -45,24 +45,24 @@ punkty:
     funkcja: Oprawa natynkowa na skosie przed RP1
     oprawa: [600, 7.5, 4000 K, ≥ 80, IP20]
   PG2a:
-    xyz: [4400, -11330, 1787]
+    xyz: [4625, -11420, 1735]
     grupa: L
     obwod: RP1-Q03
     ster: IO2.DO06
     kabel: [C359, 'YDYp 3×1,5', '3']
     funkcja: Oprawa natynkowa przy wejściu, przed centralą
     bylo_PD09: [5210, -11420, 1735]
-    cel: Przy wejściu, świeci na otwarte drzwi centrali i filtry (P-252). Niski profil na skosie.
+    cel: W jednej linii na skosie, co 1000 z czujkami, środek na osi szafy RP1 (P-254).
     oprawa: [600, 7.5, 4000 K, ≥ 80, IP20]
   PG2c:
-    xyz: [8200, -11420, 1735]
+    xyz: [8625, -11420, 1735]
     grupa: L
     obwod: RP1-Q03
     ster: IO2.DO06
     kabel: [C360, 'YDYp 3×1,5', '3']
     funkcja: Oprawa natynkowa na skosie przed CO03
     bylo_PD09: [8080, -11650, 1603]
-    cel: Światło przed RP1, CO03 i wschodnią częścią regału (P-253).
+    cel: W jednej linii na skosie, co 1000 z czujkami, środek na osi szafy RP1 (P-254).
     oprawa: [600, 7.5, 4000 K, ≥ 80, IP20]
   KL14:
     xyz: [5240, -10797, 1050]
@@ -74,37 +74,41 @@ punkty:
     bylo_PD09: [5240, -10947, 1050]
     cel: Po stronie klamki od holu. Strefa niska, światło przed wejściem na strych.
   CZ6:
-    xyz: [5000, -11580, 1643]
+    xyz: [5625, -11420, 1735]
     grupa: K
     obwod: — (SELV 24 V z PS24)
     ster: IO2.DI08
     kabel: [C186, U/UTP Cat.6, '7']
     funkcja: Czujnik obecności PIR/HF 24 V DC, wyjście NO → PG2
+    bylo_PD09: [5000, -11580, 1643]
+    cel: W jednej linii na skosie, co 1000 z czujkami, środek na osi szafy RP1 (P-254).
   GN47:
-    xyz: [5780, -10947, 1200]
+    xyz: [5870, -10947, 1050]
     grupa: G
     obwod: RP1-Q04
     ster: —
     kabel: [C192, 'YDYp 3×2,5', '5']
     funkcja: Ładowanie VAC i rezerwa obok bazy. Wspólna trasa C192.
+    bylo_PD09: [5780, -10947, 1200]
+    cel: Ramka potrójna z GN87, GN47 i GN65 między stacją VAC a szafą RP1, oś 5870, H 1050 (P-254).
   GN49:
-    xyz: [7350, -10947, 850]
+    xyz: [7380, -10947, 1050]
     grupa: G
     obwod: RP1-Q04
     ster: —
     kabel: [C197, 'YDYp 3×2,5', '5']
     funkcja: Gniazdo serwisowe przy AHU i CO03
     bylo_PD09: [6870, -10947, 850]
-    cel: Na wschód od szafy RP1, w zasięgu CO03.
+    cel: Symetrycznie do ramki po drugiej stronie RP1, H 1050 (P-254).
   GN65:
-    xyz: [5950, -10947, 850]
+    xyz: [5941, -10947, 1050]
     grupa: G
     obwod: RP1-Q04
     ster: —
     kabel: [C402, 'YDYp 3×2,5', '5']
     funkcja: Gniazdo serwisowe magazynku (zachód)
     bylo_PD09: [4550, -13035, 782]
-    cel: Na zachód od szafy RP1, obok VAC.
+    cel: Ramka potrójna z GN87, GN47 i GN65 między stacją VAC a szafą RP1, oś 5870, H 1050 (P-254).
   GN46:
     xyz: [4050, -10947, 1120]
     grupa: G
@@ -113,12 +117,14 @@ punkty:
     kabel: [C191, 'YDYp 3×2,5', '9']
     funkcja: 'Rekuperator AHU, gniazdo 2P+Z (B1). RCBO B16 A typ A, bo centrala z nagrzewnicą wstępną bierze 12,7 A (P-244)'
   W18:
-    xyz: [8850, -10947, 1160]
+    xyz: [6500, -11030, 600]
     grupa: G
     obwod: RP1-Q03
     ster: RP1/IO2.DO07; KL23.k3
-    kabel: [C193, 'YDYp 3×1,5', '5']
-    funkcja: PDLC • serwis na ścianie północnej
+    kabel: [PD6-W18, —, —]
+    funkcja: Zasilacz folii PDLC okna O9, w szafie RP1
+    bylo_PD09: [8850, -10947, 1160]
+    cel: W szafie RP1, rząd L6, bez osobnej skrzynki na ścianie (P-254). Wersja na szynę DIN do potwierdzenia przy wyborze folii.
   LS03:
     xyz: [9180, -11920, 900]
     grupa: T
@@ -150,7 +156,7 @@ punkty:
     kabel: [C301 C433 C483, U/UTP Cat.6, '8']
     funkcja: 'Rekuperator AHU: Modbus RTU + wejście STOP (pożar/kominek) + puszka Option Box z wejściem przełącznika (styk bez napięcia, przewód do 30 m)'
   DET08:
-    xyz: [7300, -11800, 1516]
+    xyz: [7625, -11420, 1735]
     grupa: T
     obwod: — (SATEL)
     ster: Z48
@@ -158,21 +164,25 @@ punkty:
     funkcja: 'Czujka ciepła klasy A2 4-przewodowa — magazynek / serwis 2.07; uzasadnienie: urządzenia AHU, transformator PDLC i wzmacniacz
       audio w pomieszczeniu bez stałego pobytu (czujka ciepła — mniej fałszywych alarmów od kurzu) [rev2] • identyfikować przez PD/DET08'
     bylo_PD09: [7000, -11800, 1516]
-    cel: Na skosie poza oświetleniem i wyciągiem, miejsce do potwierdzenia po wyborze czujki.
+    cel: W jednej linii na skosie, co 1000 z czujkami, środek na osi szafy RP1 (P-254). Miejsce do potwierdzenia z kartą czujki.
   GN87:
-    xyz: [5640, -10947, 1050]
+    xyz: [5799, -10947, 1050]
     grupa: G
     obwod: RP1-Q04
     ster: stałe
     kabel: [C192, 'YDYp 3×2,5', pomiar]
     funkcja: Ładowanie VAC i rezerwa obok bazy. Wspólna trasa C192.
+    bylo_PD09: [5640, -10947, 1050]
+    cel: Ramka potrójna z GN87, GN47 i GN65 między stacją VAC a szafą RP1, oś 5870, H 1050 (P-254).
   TS18:
-    xyz: [5950, -10947, 1500]
+    xyz: [5240, -10947, 1500]
     grupa: K
     obwod: — (24 V z LS)
     ster: → LS03 strefa Z7 (sterujący, tylko grzanie)
     kabel: [PD2-TS18, 'YTKSY 2×2×0,8', pomiar]
     funkcja: Czujnik temperatury strychu, strefa LS03.Z7 (pętla CO03.14), nastawa 16 °C, chłodzenie zablokowane na stałe
+    bylo_PD09: [5950, -10947, 1500]
+    cel: Przy drzwiach, na osi klawisza KL14, z dala od ciepła szafy RP1. Czujnik w puszce pod płaską zaślepką (P-254).
 projekt:
   temat: Dostęp serwisowy pod niską połacią
   wykonczenie: 'Rekuperacja za jedną białą ścianą-szafą od podłogi do skosu. Szafy RP1 i CO03 w tym samym białym macie. G03 otwarty regał, pudełka do przodu. Posadzka P4 do potwierdzenia.'

@@ -5,6 +5,20 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'narzedzia/pt2'))
 import technika_t2 as T2
 
 class Strych(unittest.TestCase):
+    def test_porzadek_osprzetu_strychu(self):
+        """P-254: lampy i czujki 2.07 w jednej linii i rytmie, gniazda na jednej wysokości."""
+        import yaml
+        from pathlib import Path
+        p = next((Path(__file__).resolve().parents[2] / "02_Kondygnacje/02_Poddasze").glob("2.07*/pokoj.yaml"))
+        P = {k: a["xyz"] for k, a in yaml.safe_load(p.read_text(encoding="utf8"))["punkty"].items()}
+        x = [P[k][0] for k in ("PG2a", "CZ6", "PG2b", "DET08", "PG2c")]
+        self.assertEqual({b - a for a, b in zip(x, x[1:])}, {1000})
+        self.assertEqual(len({tuple(P[k][1:]) for k in ("PG2a", "CZ6", "PG2b", "DET08", "PG2c")}), 1)
+        rp = T2.T["RP1"]["box"]
+        self.assertEqual(P["PG2b"][0], (rp[0] + rp[3]) / 2)
+        self.assertEqual({P[k][2] for k in ("GN87", "GN47", "GN65", "GN49")}, {1050})
+        self.assertEqual(rp[0] - P["GN47"][0], P["GN49"][0] - rp[3])
+
     def test_kontrole(self):
         self.assertEqual([q for q in T2.kontrole() if not q[4]],[])
 
