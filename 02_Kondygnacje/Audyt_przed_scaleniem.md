@@ -110,7 +110,7 @@ Lista kroków samego scalenia: [Komplet_instalacji](Komplet_instalacji.md).
 
 ## 5. Czego potrzeba od projektantów
 
-- **Konstruktor** ([gotowa lista 23 pytań](Pytania_do_konstruktora.md), [rzut otworów](Otwory/OT-1_Otwory_strop_i_sciany.pdf)): otwór 700 × 250 pod O11, otwór 320 × 250 nad 1.14, tuleje i otwór Ø150 nad 1.04, przepust okapu Ø220, zsyp Ø300, nadproża Z-1 i Z-2, okno O1, obciążenie siłowni, grubość ściany SW09.
+- **Konstruktor** ([gotowa lista 23 pytań](Pytania_do_konstruktora.md), [rzut otworów](Otwory/OT-1_Otwory_strop_i_sciany.pdf)): otwór 700 × 250 pod O11, otwór 475 × 150 nad 1.14, tuleje i otwór Ø150 nad 1.04, przepust okapu Ø220, zsyp Ø300, nadproża Z-1 i Z-2, okno O1, obciążenie siłowni, grubość ściany SW09.
 - **Sanitarny:** pompa P1, straty ciepła po zmianach, bilans powietrza, odpływy łazienki 2.03 do pionu KS1, dobór i skropliny klimatyzacji, sauna.
 - **Elektryk:** szafa RP1 na ścianie strychu, strefy ochronne łazienek, schematy po przeniesieniu listew i adresów, bilans mocy przy przyłączu 22 kW, czujki.
 - **Projektant PB i rzeczoznawca ppoż.:** okna O8, O9 i O10c, okno O11 EI 30, magazyn energii w garażu, przeciwpożarowy wyłącznik prądu.

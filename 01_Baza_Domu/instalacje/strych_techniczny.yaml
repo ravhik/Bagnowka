@@ -57,8 +57,6 @@ zabudowa:
   drzwi: {y: [-11790, -10990], h: [10, 1480], zawias: S}      # jedno skrzydło 800 przed centralą; otwarte 90° mieści się pod skosem
   podzial_y: -12400                                 # dwa panele zdejmowane przed skrzynkami
   luz_skosu: 10
-# Belka przy suficie na ścianie z drzwiami (P-252): światło LED, kable do RP1, CO03 i osprzętu. Zaczyna się za drzwiami.
-belka: {x: [5110, 9271], y: [-11197, -10949], h: 1760, led_y: -11160, led_x: [[5150, 7180], [7220, 9230]], W_m: 10, lm_m: 1000}
 serwis_centrali: {filtr: [500, 190, 28], wymiennik: [500, 360, 480]}      # długość wysuwu, szerokość, wysokość; odczyt z rysunków instrukcji, ok.
 rozdzielacz:
   box: [9125, -12420, 300, 9275, -11420, 800]
@@ -69,10 +67,9 @@ rozdzielacz:
   LS03: [9180, -11920, 900]
   serwis: [8125, -12420, 9125, -11420]
 RP1:
-  box: [6100, -11112, 430, 7150, -10947, 1530]      # natynkowo na pełnej ścianie SP08 (silikat 120), bez wnęki i otworu; drzwi pod skosem (P-251)
+  box: [6100, -11112, 430, 7150, -10947, 1530]      # natynkowo na pełnej ścianie SP08 (silikat 120), bez wnęki, nad nią szczelina na kable; drzwi pod skosem (P-251)
   drzwi: 525                                        # skrzydło; przy otwieraniu róg dochodzi do y −11637
-  cokol: [6100, -11112, 0, 7150, -10947, 430]       # osłona kabli pod szafą, płyta czołowa zdejmowana
-  przepusty: [6200, -11000, 7050, -10950]           # jeden rząd rur osłonowych z podłogi, przy ścianie
+  oslona: [6100, -11112, 1533, 7150, -10947]        # płyta od szafy do skosu, za nią kable z góry; od dołu nic nie wchodzi (P-253)
   serwis: [6100, -12112, 7150, -11112]              # 1 m w strychu przed szafą
   pola: 4
   rzedy: 7

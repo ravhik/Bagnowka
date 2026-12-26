@@ -1,0 +1,42 @@
+# Trasy kabli poddasza (P-253). Mm; x, y od 1/A, h od gotowej posadzki +3,23. Kontrole: Srodowisko/narzedzia/pt2/kable_poddasza.py.
+# Zasada: w podłodze poddasza nie ma kabli. Wszystko idzie nad sufitem i schodzi w ścianach do gniazd i łączników.
+srednice:                                 # szerokość × wysokość, mm; wartości katalogowe zaokrąglone w górę
+  "YDYp 3×1,5": [10, 5.5]
+  "YDYp 3×2,5": [12, 6.5]
+  "YDYp 3×2,5 (24 V DC)": [12, 6.5]
+  "YDYp 2×2,5 (24 V, mostek)": [9, 6.5]
+  "YDYp 4×1,5": [13, 5.5]
+  "U/UTP Cat.6": [6.5, 6.5]
+  "U/UTP kat.6": [6.5, 6.5]
+  "YTKSY 2×2×0,8": [6.5, 6.5]
+  "YTKSY 2×2×0,5": [5.5, 5.5]
+  "YTDY 6×0,5": [5, 5]
+  "OFC 2×1,5": [8, 5]
+  "24 V do doboru": [6.5, 6.5]
+  "5×4 do sterowania • odcinek pieca wg DTR": [15, 15]
+  "Peszel Ø32 + przewód producenta": [32, 32]
+wlz: {C188: [YDY 5×10, 20]}               # zasilanie RP1 z RG, rev2
+# Z kotłowni: poszerzona część otworu S1, dalej szczeliną między dwiema deskami jętki J-1 przy X 3180 (deski 50, odstęp 80).
+wejscie:
+  otwor: [3115, -8715, 3255, -8585]       # w stropie, na wschód od rur; w 1.14 kable skręcają na północ nad podejściami rur
+  szczelina: [3140, -8715, 3220, -8645]   # w pionie SP12a i w jętce
+  jetka_x: 3180
+koryto:                                   # dwa koryta 60 na jętkach, odstęp 5: od południa 230 V, od północy 24 V i sygnały; [y0, y1]
+  h: [2692, 2752]
+  odcinki:
+    zach: {x: [3140, 5600], "230": [-9550, -9450], selv: [-9445, -9345]}      # węższe przy kanale wyrzutu
+    wsch: {x: [5600, 13300], "230": [-9550, -9450], selv: [-9445, -9295]}
+galezie:                                  # odejścia od koryt wzdłuż jętek, pod kanałami: [x, y, h], wiązka szer. × wys.; dalej w pustce rusztu CD
+  "2.02": {pkt: [[6030, -9440, 2650], [6030, -7300, 2650]], wym: [100, 50]}
+  "2.03": {pkt: [[9770, -9440, 2650], [9770, -7300, 2650]], wym: [100, 50]}
+  "2.04": {pkt: [[12740, -9440, 2650], [12740, -7700, 2650], [12740, -7300, 2650]], wym: [120, 50]}
+  "2.05": {pkt: [[12740, -7700, 2720], [14940, -7700, 2720], [14940, -7700, 2600], [14940, -9400, 2600]], wym: [100, 50]}
+  "2.06": {pkt: [[12890, -9440, 2720], [12890, -11050, 2720], [12890, -13000, 2720]], wym: [100, 50]}
+# Zejście do RP1: pod skosem w pustce rusztu CD, dwiema warstwami, po obu stronach jętki X 6780; potem szczeliną nad ścianą SP08 do osłony nad szafą.
+zejscie_RP1:
+  "230": [6100, 6690]
+  selv: [6870, 7150]
+  warstwy: 2
+  pustka: 27                              # wysokość profilu CD 60 × 27
+  szczelina_SP08: [6100, -10932, 7150, -10812]   # mur zakończyć 60 niżej niż skos, wypełnić wełną i masą akustyczną
+  szczelina_h: 60

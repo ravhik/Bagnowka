@@ -80,8 +80,8 @@ def woda():
         r.m.add_circle((off+11920,-6760),150,dxfattribs={'layer':'K-KOLIZJA'})
         r.opis('WK-01',(off+11920,-6760),20)
         if j==0:
-            r.opis('S1',(4370,-8980),20)
-            for x in (4370,4300,4230):r.m.add_circle((x,-8460),32,dxfattribs={'layer':'S-WOD-ZW'})
+            r.opis('S1',(4410,-8980),20)
+            for x in (4410,4340,4270):r.m.add_circle((x,-8460),32,dxfattribs={'layer':'S-WOD-ZW'})
             r.tekst('próg D-2.02',(4670,-8020),2.1,20,tlo=True)
         else:
             for k,v in SYSTEM['odpływy'].items():
@@ -104,7 +104,7 @@ def woda():
         ['CYR','16 × 2','40,9 l/h','Fioletowy. Powrót z rejonu W1.']])
     for t,b in [('05    /    Przejście przez drzwi','Wiązka S1 z wnęki SP12a przez próg D-2.02 na zachód od Sd-1. Przejście do łazienki przez SP02 przy Y −6590, poza sauną. Unikać kucia SP01. Przewody wody nad podejściami CO w EPS. Sprawdzić izolację cieplną, akustyczną i miejsce nad łukami.'),
         ('06    /    Podejścia','Przewody pokazano osiowo z odsunięciem graficznym. W rejonie U3, WC3 i W1 wyprowadzenia na trójnikach dostępnych od strony zabudowy. W rejonie A14 rozdzielić wodę i odpływ natrysku w pionie. Zawory i rewizje utrzymać poza obrysem zsypu.'),
-        ('07    /    KS1 • kontrola wysokości','U3 ma ponad 5 m do pionu. Przewidzieć DN50 po sprawdzeniu napowietrzenia i miejsca w przedściance. Oś początkowa za szufladą poniżej syfonu. WC3 za stelażem. Osi z tabeli nie stosować jako gotowych rzędnych trójników. Zestawić rzeczywiste wysokości korpusów.'),
+        ('07    /    KS1 • kontrola wysokości','U3 i WC3 idą za ścianką kolankową SP11a, na Y −4450 (P-253). U3 ma 6,2 m, dlatego DN75 i zawór napowietrzający w szafce. Pion KS1 na H 0 do 600 przechodzi w przedściance A12 za ściankę i dalej na dach, wywiewka na Y −4450. Zostawić rewizję 300 × 300 w ściance. Osi z tabeli nie stosować jako gotowych rzędnych trójników.'),
         ('08    /    Natrysk i wanna','Dla N2 przy osi −119 i DN50 teoretyczny spód rury przy pionie wypada ok. 20 mm nad płytą. Rezerwa bez kielicha i maty. Zweryfikować odpływ liniowy, syfon i pion. W1 ze zdejmowaną rewizją, sprawdzić rzędną fabryczną. Nie nacinać stropu.'),
         ('09    /    Wstrzymane do uzgodnienia','Zsyp Ø300 na osi 11920 / −6760 zgodnej z pralnią. Otwór zatwierdza WK. Ustalić konstrukcję przejścia, zabezpieczenie klapy i dojście do koszy. Próba jednoczesnego zrzutu wody i szczelności instalacji przed zabudową. Skropliny na IS-11.')]:
         y=dodaj(r,512,y,t,b,304)

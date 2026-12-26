@@ -43,8 +43,6 @@ for i,p in pokoje.items():
                 cc.extend([walec(u,v,z-85,z-28,10,'metal'),walec(u,v,z-178,z-80,46,'grafit'),walec(u,v,z-181,z-178,34,'swiatlo')])
             sym[k]=cc
             glowice[k]=g
-        elif k in ('PG2b','PG2c'):                    # P-252: LED w belce, bryła w technika_t2
-            sym[k]=[pudlo(x-1000,x+1000,y-8,y+8,z+3,z+11,'swiatlo')];glowice[k]=[(x-700,y),(x,y),(x+700,y)]
         elif k.startswith(('K6','PG2','AP','PIR','DET','AU','MW','CZ')) or k in L and z>=1700:
             r=90 if k.startswith(('AP','AU')) else 58 if k in L else 43
             mat='swiatlo' if k in L else 'kaszmir'

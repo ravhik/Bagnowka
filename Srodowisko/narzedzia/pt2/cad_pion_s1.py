@@ -74,8 +74,7 @@ def rzut(r, kond, okno, sc, dx, meble=False):
 def przekroje(r, sc, dx, opis=True, otulina=True):
     r.wielokat(translate(OTW, dx), "K-KOLIZJA", lineweight=35, linetype="KRESKOWA")
     x0, y0, x1, y1 = D["kable_T02"]
-    for i in range(4):
-        r.m.add_circle((dx + x0 + (x1 - x0) * (i + .5) / 4, (y0 + y1) / 2), 37.5, dxfattribs={"layer": "E-TRASA", "lineweight": 18})
+    r.wielokat(translate(box(x0, y0, x1, y1), dx), "E-TRASA", lineweight=35)
     for k, (x, y, _, _, d) in zip(W, S1["rury"]):
         r.m.add_circle((x + dx, y), d / 2, dxfattribs={"layer": W[k], "lineweight": 35})
         r.m.add_circle((x + dx, y), {"ZW": 12.5, "CWU": 10, "CYR": 8}.get(k, 13), dxfattribs={"layer": W[k], "lineweight": 18})
@@ -120,7 +119,7 @@ def arkusz():
     for k, (z, d, p) in D["podejscia"].items():
         r.linie(translate(LineString(p), dx), W[k], lineweight=40)
     przekroje(r, 20, dx)
-    r.opis(["Otwór w stropie", "320 × 250"], (dx + 2800, -8800), 20, h=2.0, promien=6, w="K-KOLIZJA", maxr=60)
+    r.opis(["Otwór w stropie", "475 × 150"], (dx + 2800, -8800), 20, h=2.0, promien=6, w="K-KOLIZJA", maxr=60)
     # 03 — wnęka 1:5
     dx = 60000
     okno = box(2560, -9010, 3330, -8420)
@@ -130,18 +129,18 @@ def arkusz():
     przekroje(r, 5, dx)
     for k, (x, y, *_), o in zip(W, S1["rury"], ((-22, -14), (0, 0), (0, 0), (0, 0), (0, 0))):
         r.tekst(k, (dx + x, y), 1.8, 5, w="X-OPISY", gr=True, tlo=True)
-    r.tekst("osłony kablowe T02 (projekt T1)", (dx + 2945, -8840), 1.9, 5, w="E-TRASA", tlo=True)
+    r.tekst("kable poddasza (P-253)", (dx + 3195, -8755), 1.9, 5, w="E-TRASA", tlo=True)
     r.m.add_circle((dx + 3060, -8690), 12.5, dxfattribs={"layer": "S-KAN", "lineweight": 25})
     r.tekst("SKR", (dx + 3060, -8713), 1.8, 5, w="X-OPISY", tlo=True)
     xs, ys = [q[0] for q in S1["rury"]], sorted({q[1] for q in S1["rury"]})
-    r.wymiary([dx + v for v in [2770, 2785, *xs, 3105, 3113]][1:-1], -8480, 5, "x", odn=-8575, j="mm")
-    r.wymiary([-8825, *ys, -8575], dx + 2640, 5, "y", odn=dx + 2785, j="mm")
+    r.wymiary([dx + v for v in [2770, 2785, *xs, 3260, 3113]][1:-1], -8480, 5, "x", odn=-8575, j="mm")
+    r.wymiary([-8725, *ys, -8575], dx + 2640, 5, "y", odn=dx + 2785, j="mm")
     # 04 — przekrój 1:20, x–z w miejscu pionu
     dx = 90000
     r.pt("04   Przekrój przez pion, widok na północ   1:20", 222, 326, 3.4, gr=True)
     r.rzutnia(218, 118, 200, 202, (dx + 3100, 1900), 20)
     for g, m in ((box(3600, 0, 3720, 2800), "SILIKAT"), (box(2300, 2800, 4300, 3000), "ZELBET"), (box(2530, 3000, 2770, 3880), "SILIKAT")):
-        for h in ([g.difference(box(2785, 2790, 3105, 3010))] if m == "ZELBET" else [g]):
+        for h in ([g.difference(box(2785, 2790, 3260, 3010))] if m == "ZELBET" else [g]):
             for h in getattr(h, "geoms", [h]):
                 r.wypelnij(translate(h, dx), (232, 230, 226))
                 r.wielokat(translate(h, dx), "A-SCIANA-PRZEKROJ", lineweight=35)
@@ -168,12 +167,12 @@ def arkusz():
     y = r.tabela(X, 548, [("Rura", 22), ("Wymiar", 62), ("Ø z otuliną", 32), ("X", 28), ("Y", 28), ("Poziom w 1.14", 40), ("Prowadzi do", 175)],
                  [(k, D["rury"][k], d, x, y_, f"+{z0}", D["cel"][k]) for k, (x, y_, z0, _, d) in zip(W, S1["rury"])], 2.4, 1.3, "Rury w pionie, osie w mm") - 9
     L = {n: sum(abs(b[0] - a[0]) + abs(b[1] - a[1]) for a, b in zip(q, q[1:])) / 1000 for n, q in Y("poddasze_co_PD11.yaml")["magistrale_co"].items()}
-    for t, s in (("Przebieg", "Rury wychodzą z kotłowni 1.14 pionowo przez strop i wchodzą do obudowanej wnęki SP12a w holu 2.01. Od wnęki biegną w izolacji podłogi: para 26 × 3 przez drzwi D-2.07, dalej po ścianach strychu na H 100 i 180 do rozdzielacza CO03 (P-248), woda przez drzwi D-2.02 i ściankę SP02 do łazienki 2.03."),
+    for t, s in (("Przebieg", "Rury wychodzą z kotłowni 1.14 pionowo przez strop i wchodzą do obudowanej wnęki SP12a w holu 2.01. Od wnęki biegną w izolacji podłogi: para 26 × 3 dalej w podłodze holu i tuleją pod SP08 do rozdzielacza CO03 (P-252), woda przez drzwi D-2.02 i ściankę SP02 do łazienki 2.03."),
                  ("Spiżarnia", "Pion, obudowa i odsadzka nad drzwiami znikają z 1.13. Otwór 300 × 250 przy (5450; −8730) z PW IS nie jest potrzebny."),
-                 ("Otwór w stropie", "Prostokąt X 2785…3105, Y −8825…−8575, wspólny z czterema osłonami kablowymi Ø75 projektu T1. Leży poza belkami Poz-0.3 i Poz-0.5 oraz trzpieniem T-0.2. Zostawić przed betonowaniem. Zbrojenie krawędzi i zgodę określa konstruktor."),
-                 ("Kable i woda", "Kable prowadzić w południowej części otworu, rury w północnej. Rozdzielić płytą. Osłony T02 przesunąć o 15 mm na wschód, żeby zmieściły się w otworze. Pod rurami nie prowadzić koryt bez osłony."),
+                 ("Otwór w stropie", "Prostokąt X 2785…3260, Y −8725…−8575, wspólny z kablami. Leży poza belkami Poz-0.3 i Poz-0.5 oraz trzpieniem T-0.2. Zostawić przed betonowaniem. Zbrojenie krawędzi i zgodę określa konstruktor."),
+                 ("Kable i woda", "Kable idą na wschód od rur, X 3115 do 3255, i dalej w górę szczeliną 80 w jętce X 3180 (P-253, IS-15). Poprzednie miejsce zasłaniało pięć rur i kanał wyrzutu. Rozdzielić płytą. Pod stropem 1.14 kable skręcają na północ, nad podejściami rur (najwyższe ma wierzch na +2492). W projekcie T1 przesunąć osłony T02."),
                  ("Podejścia w 1.14", "Odgałęzienia od przewodów projektu T1. Para CO dochodzi od północy nad rurami wody, na +2450 i +2380. Trasy trzeba wpisać do projektu T1."),
-                 ("Kanały", "Kanały W-1.01 i W-1.14 przesunięte o 75 mm na wschód, poza otwór. Rury poddasza leżą nad kanałami: kanał 51 mm, nad nim rura w otulinie, razem do 115 mm w izolacji 140 mm."),
+                 ("Kanały", "Kanał W-1.14 skręca przed otworem, na Y −8792, W-1.01 za nim, na Y −8640. Krzyżują się dwa razy. Rury poddasza leżą nad kanałami: kanał 51 mm, nad nim rura w otulinie, razem do 115 mm w izolacji 140 mm."),
                  ("Kanał TR-114", "Wariant transferu z projektu T1 krzyżuje rury w holu. Załamanie kanału przesunąć z Y −9070 na −9310, wtedy odstęp w rzucie wynosi co najmniej 70 mm."),
                  ("Rewizja", "W pionie SP12a biegną też cztery kanały wentylacji (P-250, IS-13). Zostawić dwie rewizje 300 × 300 na H 400. Skropliny wyrzutu SKR Ø25 schodzą przez otwór do syfonu w 1.14. Dać zawory odcinające każdej rury w 1.14."),
                  ("Uszczelnienie", "Po montażu przejście przez strop uszczelnić akustycznie. Otulina bez przerw. Rur nie zalewać na sztywno."),

@@ -1,6 +1,6 @@
 # PD10 · Uzgodnienia międzybranżowe i próby odbiorowe
 
-> Aktualizacja z 26.12.2026: siedzisko w holu (P-242), tunel i pion kanałów (P-250), szafa RP1 natynkowa (P-251), ściana-szafa rekuperacji, belka z LED, magistrala CO w podłodze (P-252), centrala i skrzynki (P-244), okna O8 i O9 (P-196), klimatyzacja (P-198). Woda, wentylacja i sauna: [PD11](Uzgodnienia_PD11.md). Podłogówka: arkusze `CO-2.xx`.
+> Aktualizacja z 26.12.2026: siedzisko w holu (P-242), tunel i pion kanałów (P-250), szafa RP1 natynkowa (P-251), ściana-szafa rekuperacji i magistrala CO w podłodze (P-252), trasy kabli i odpływy za ścianką kolankową (P-253), centrala i skrzynki (P-244), okna O8 i O9 (P-196), klimatyzacja (P-198). Woda, wentylacja i sauna: [PD11](Uzgodnienia_PD11.md). Podłogówka: arkusze `CO-2.xx`.
 
 **19.12.2026 · Wersja do decyzji inwestora.** Wszelkie proponowane wymiary, czasy, poziomy oświetlenia i progi sterowania poniżej są założeniami PD10, o ile nie podano innego źródła. Wymiary podano w mm od gotowych powierzchni. Zespół projektowy powinien wprowadzić zatwierdzone zmiany do kolejnych rewizji branżowych. Nie przenosić do wykonania niesprawdzonych pozycji z zestawień rev2.
 
@@ -11,7 +11,7 @@
 | Zamrożenie funkcji | Inwestor i architekt wnętrz | Przejść kolejno 7 kart. Potwierdzić H03, hobby dzieci, rodzaj wanny przyściennej, układ sprzętu i rezygnację z O10c z P-110. Architekt sprawdza skutki dla projektu i doświetlenia 2.04. W razie zachowania okna wraca także OKD03. |
 | Zamówienie stolarki i mebli | Architekt, stolarz, konstruktor | Na budowie pomierzyć skosy, grubość wykończenia, podział i otwarcia O8 i O9 (stałe dolne pole do H 900), położenie Sd-2 oraz ościeża. Sprawdzić szablon monitora, skrzydło, uchwyty, kąt otwarcia i dostęp do szyby. |
 | Przepusty i warstwy | Konstruktor WK i projektant sanitarny WS | Wykazać wysokości i kolejność przejść rur, kanałów, skroplin i zsypu. Nie naruszać belek, słupów, przegród nośnych i REI 60. Zapewnić dostęp do rewizji. |
-| Prefabrykacja RP1 | Projektant elektryczny WE | Miejsce z 26.12.2026 (P-251): natynkowo na ścianie SP08 w strychu 2.07, H 430–1530, kable w cokole, według [IS-08](Detale_PD11/IS-08.pdf). Przed prefabrykacją WE sprawdza temperaturę w szafie, układ aparatów i trasy kabli. Rury kablowe pod szafą ułożyć przed wylewką. |
+| Prefabrykacja RP1 | Projektant elektryczny WE | Miejsce z 26.12.2026 (P-251): natynkowo na ścianie SP08 w strychu 2.07, H 430–1530, kable od góry (IS-15), według [IS-08](Detale_PD11/IS-08.pdf). Przed prefabrykacją WE sprawdza temperaturę w szafie, układ aparatów i trasy kabli. Nad szafą mur SP08 zakończyć 60 mm niżej na długości 1050. |
 | Instalacje sauny | Dostawca, WS, WE | Uzgodnić DTR pieca, dokładny przekrój kabiny, zabezpieczenie termiczne, zasilanie, położenie czujnika i nawiew. Sprawdzić łącznie saunę, prysznic i wannę. |
 | Zakup T04 i bieżni | Inwestor, WK, dostawca | Potwierdzić obciążenia skupione i dynamiczne, drgania, skok linki, wymagane pola bezpieczeństwa i obrót urządzenia przy montażu. Kotwy wolno wyznaczyć po skoordynowaniu z rurami. |
 | Uruchomienie | WE, WS i integrator | Zakończyć obliczenia oraz próby elektryczne, hydrauliczne i automatyki przy braku sieci. Sporządzić protokół pomiarów, wykaz urządzeń i ostateczne przypisania. |
@@ -41,7 +41,7 @@ Obliczenie w tabeli „Światło” wykorzystuje bezpośredni rozsył cosⁿ, ws
 | Biurka w tej samej kolejności | 43 / 13 · 19 / 6 · 31 / 9 | Niezależne, regulowane lampy po stronie przeciwnej do ręki piszącej. Ramię wyprowadzić nad środek pola roboczego 520 × 780, poza linią wzroku. |
 | 2.03 środek i blat | 151 / 98 · 18 / 13 | Przy lustrze źródło ŁP2.03.04 1320 lm podzielone na dwa pionowe odcinki z rozproszeniem. Sprawdzić na twarzy i na blacie. Gdy blat pozostaje ciemny, skorygować optykę i położenie oprawy przy U3 przed wierceniem. |
 | 2.06 trening | 247 / 70 | U0 ok. 0,28. Do poprawy rozkład przez skierowanie skrajnych głowic w ciemniejsze pola. Sprawdzić z ławki i bieżni, bez odbicia w lustrze i TV. |
-| 2.07 serwis | 84 / 50 | PG2b i PG2c to LED w belce przy suficie, PG2a świeci na drzwi centrali. Model punktowy zastępuje LED trzema punktami na odcinek. Szafę RP1 oświetla LED z góry od frontu, do dłuższej pracy przy aparatach dodać lampę przenośną. |
+| 2.07 serwis | 84 / 50 | Trzy oprawy natynkowe na skosie: PG2a przy centrali, PG2b przed RP1, PG2c przed CO03. Szafę RP1 oświetla PG2b, do dłuższej pracy przy aparatach dodać lampę przenośną. |
 
 Przy strumieniu 1100 lm i wysokości 500 nad blatem obliczone średnie wynoszą 847, 824 i 836 lx, U0 około 0,42. Po podniesieniu źródła do 750 wynoszą 515, 492 i 504 lx, U0 około 0,61–0,62. Proponuję regulowany model o zapasie strumienia, z przysłoniętym źródłem. Dążyć do około 500 lx w zadaniu i U0 ≥ 0,60 jako założenia projektowego. Przy C03 sprawdzić dodatkowo oświetlenie drobnego modelu od strony użytkownika. Jeśli źródło na tej wysokości jest widoczne w ekranie, zastosować szerszą asymetryczną optykę i ponowić pomiar.
 

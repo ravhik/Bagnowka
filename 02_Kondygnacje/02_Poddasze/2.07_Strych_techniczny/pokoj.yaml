@@ -37,13 +37,13 @@ punkty:
     bylo_PD09: [7900, -10997, 1350]
     cel: W szafie RP1, natynkowej w strychu (P-251). Długość kabla do ponownego pomiaru.
   PG2b:
-    xyz: [6165, -11160, 1760]
+    xyz: [6625, -11420, 1735]
     grupa: L
     obwod: RP1-Q03
     ster: IO2.DO06
     kabel: [C185, 'YDYp 3×1,5', '6']
-    funkcja: 'LED w belce przy suficie, część zachodnia 2,03 m, profil z mlecznym kloszem, 24 V 10 W/m; zasilacz 24 V 60 W w belce nad RP1'
-    oprawa: [2030, 20.3, 4000 K, ≥ 90, IP20]
+    funkcja: Oprawa natynkowa na skosie przed RP1
+    oprawa: [600, 7.5, 4000 K, ≥ 80, IP20]
   PG2a:
     xyz: [4400, -11330, 1787]
     grupa: L
@@ -55,15 +55,15 @@ punkty:
     cel: Przy wejściu, świeci na otwarte drzwi centrali i filtry (P-252). Niski profil na skosie.
     oprawa: [600, 7.5, 4000 K, ≥ 80, IP20]
   PG2c:
-    xyz: [8225, -11160, 1760]
+    xyz: [8200, -11420, 1735]
     grupa: L
     obwod: RP1-Q03
     ster: IO2.DO06
     kabel: [C360, 'YDYp 3×1,5', '3']
-    funkcja: LED w belce przy suficie, część wschodnia 2,01 m, z zasilacza PG2b
+    funkcja: Oprawa natynkowa na skosie przed CO03
     bylo_PD09: [8080, -11650, 1603]
-    cel: Światło przed RP1, CO03 i wschodnią częścią regału (P-252).
-    oprawa: [2010, 20.1, 4000 K, ≥ 90, IP20]
+    cel: Światło przed RP1, CO03 i wschodnią częścią regału (P-253).
+    oprawa: [600, 7.5, 4000 K, ≥ 80, IP20]
   KL14:
     xyz: [5240, -10797, 1050]
     grupa: K
@@ -175,11 +175,11 @@ punkty:
     funkcja: Czujnik temperatury strychu, strefa LS03.Z7 (pętla CO03.14), nastawa 16 °C, chłodzenie zablokowane na stałe
 projekt:
   temat: Dostęp serwisowy pod niską połacią
-  wykonczenie: 'Rekuperacja za jedną białą ścianą-szafą od podłogi do skosu. Na ścianie z drzwiami belka z LED przy suficie. Szafy RP1 i CO03 w tym samym białym macie. G03 otwarty regał, pudełka do przodu. Posadzka P4 do potwierdzenia.'
+  wykonczenie: 'Rekuperacja za jedną białą ścianą-szafą od podłogi do skosu. Szafy RP1 i CO03 w tym samym białym macie. G03 otwarty regał, pudełka do przodu. Posadzka P4 do potwierdzenia.'
   scenariusz: Z holu włączyć lampy przed wejściem. Do wniesienia Q600 wymagana próba szablonem. Nie składować pudeł przy CO03. Rozdzielnicę RP1
     obsługuje się tutaj, przed nią stale 1 m wolnego.
   sterowanie: KL14 i CZ6 do PG2. Ręczne włączenie ma priorytet na czas serwisu. GN46 dedykowane, nie wyłączać sceną piętra. DET08 do SATEL, HV02
     ze sprzętowym STOP wg uzgodnień.
-  koordynacja: 'Centrala Q600 ERV za drzwiami 800, przed nimi 1 m wolnego. Serwis na IS-14. CO03 w szafce na SP10, magistrala CO tylko w podłodze. Szafa RP1 natynkowa na SP08, kable górą w belce. Bez chłodzenia posadzki.'
+  koordynacja: 'Centrala Q600 ERV za drzwiami 800, przed nimi 1 m wolnego. Serwis na IS-14. CO03 w szafce na SP10, magistrala CO tylko w podłodze. Szafa RP1 natynkowa na SP08, kable wchodzą od góry, IS-15. Bez chłodzenia posadzki.'
   widok: Południe • niski regał G03
   elementy: [G03]

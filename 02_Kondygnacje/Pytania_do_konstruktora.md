@@ -10,7 +10,7 @@ Wymiary w mm. Osie x i y liczone od osi 1/A, y ujemne na południe. Wysokość z
 
 | Nr | Czego dotyczy | Położenie | Arkusz | Pytanie | Zgoda | Odpowiedź |
 |---|---|---|---|---|---|---|
-| K-01 | Otwór 320 × 250 w stropie nad 1.14: pion ogrzewania i wody oraz kable | x 2785–3105, y −8825…−8575 | IS-S1 | Czy otwór jest dopuszczalny i jak dozbroić krawędzie? Czy otwór 300 × 250 z projektu sanitarnego można pominąć? | Z-3 |  |
+| K-01 | Otwór 475 × 150 w stropie nad 1.14: pion ogrzewania i wody oraz kable | x 2785–3260, y −8725…−8575 | IS-S1 | Czy otwór jest dopuszczalny i jak dozbroić krawędzie? Czy otwór 300 × 250 z projektu sanitarnego można pominąć? | Z-3 |  |
 | K-02 | Przepust Ø220 na okap | oś 2910 / −12270 | IS-1.11, IS-2.07 | Czy położenie jest dopuszczalne względem belek i zbrojenia? | Z-7 |  |
 | K-03 | Zsyp prania Ø300 z łazienki 2.03 do pralni 1.03 | oś 11920 / −6760 | F-1.03_01, F-2.03 | Czy otwór jest dopuszczalny? Jakie dozbrojenie? | Z-14 |  |
 | K-04 | Dwie tuleje Ø100 na klimatyzację | osie 11600 / −11450 i 15330 / −9960 | IS-K1, IS-K2 | Czy położenie jest dopuszczalne? Druga tuleja jest blisko ściany SW17. | Z-12 |  |

@@ -71,7 +71,6 @@ for k,v in Y['oprawy'].items():
    ob.location=(xx/1000,(lo+135+j*(hi-lo-270)/(num-1))/1000,2.452)
    ob.rotation_euler.x=.20*(-1)**j;ob.rotation_euler.y=.28*(-1)**j
  if i in (6,7):a.color=(1,.87,.72)
- if k in ('PG2b','PG2c') and os.getenv('BAG_PD10')=='1':a.shape='RECTANGLE';a.size=2.0;a.size_y=.018;lights.pop();a.energy=13;lights.append((a,13));o.location.z=z/1000-.004
 for k,(i,g,x,y,z,*_) in Y['punkty'].items():
  if not k.startswith(('KN','LN','KC')):continue
  a=b.data.lights.new(k,'AREA');a.shape='DISK';a.size=.07;a.color=(1,.55,.19);lights.append((a,.68))
@@ -129,7 +128,6 @@ cams={
 '07_Filtry_Detal':((4.6,-11.52,1.36),(3.8,-11.34,1.03)),
 '07_Zabudowa':((6.55,-11.75,1.38),(4.1,-11.85,1.02)),
 '07_Calosc':((8.75,-11.5,1.52),(4.3,-11.72,1.0)),
-'07_Belka':((4.32,-11.32,1.52),(8.6,-11.62,1.05)),
 '07_Wymiennik':((5.3,-11.75,1.25),(3.9,-11.3,.78)),
 '07_Skrzynki':((6.75,-11.5,1.38),(3.9,-12.35,.55))}
 cams['06_Szyny']=((14.82,-16.57,1.34),(13.1,-13.68,2.08))
@@ -157,7 +155,7 @@ cams.update({
 '09_Bieg':((13.29,-15.75,1.83),(13.03,-17.16,1.51)),
 '09_Sila_Rzut':cams['06_Rzut'],'09_Tenis_Rzut':cams['06_Rzut'],'09_Gra_Rzut':cams['06_Rzut'],'09_Bieg_Rzut':cams['06_Rzut'],'09_Gryf_Rzut':cams['06_Rzut']})
 def camera(k,data):
- pos,aim,*scale=data;d=b.data.cameras.new(k);ob=add(b.data.objects.new(k,d));ob.location=pos;d.lens=17 if k in ("07_CO03","07_Skrzynki","07_Filtry_Detal","07_Zabudowa","07_Calosc","07_Belka","07_Wymiennik","07_RP1","07_RP1_Otwarte","01_RP1","01_RP1_Otwarte") else 21;d.clip_start=.035
+ pos,aim,*scale=data;d=b.data.cameras.new(k);ob=add(b.data.objects.new(k,d));ob.location=pos;d.lens=17 if k in ("07_CO03","07_Skrzynki","07_Filtry_Detal","07_Zabudowa","07_Calosc","07_Wymiennik","07_RP1","07_RP1_Otwarte","01_RP1","01_RP1_Otwarte") else 21;d.clip_start=.035
  if k in ('03_WC','03_Reczniki','06_Gra','06_Ciezary','06_Orbitrek','06_Calosc','09_Tenis','09_Wejscie','09_Gra','09_Sila','09_W17','09_TenisBok','05_Wejscie'):d.lens=18
  if scale:d.type='ORTHO';d.ortho_scale=scale[0]
  else:
@@ -205,7 +203,7 @@ def state(k):
    for ob in c.objects:ob.hide_render=k=='07_Skrzynki' or ('skrzydlo' in ob.name)!=k.startswith(('07_Filtry','07_Wymiennik'))
   if name=='EQ.K-FCO':c.hide_render=k=='07_CO03'
   if name=='W-2.07':c.hide_render=k=='07_Skrzynki'
-  if name in ('VAC','OS.VAC'):c.hide_render=k in ('07_RP1','07_RP1_Otwarte','07_Filtry','07_Skrzynki','07_Zabudowa','07_Belka')
+  if name in ('VAC','OS.VAC'):c.hide_render=k in ('07_RP1','07_RP1_Otwarte','07_Filtry','07_Skrzynki','07_Zabudowa')
   if name=='EQ.AHU':
    for ob in c.objects:
     ob.hide_render=k.startswith(('07_Filtry','07_Wymiennik')) and 'wizjer' in ob.name or k.startswith('07_Filtry') and 'zaślepka' in ob.name or k=='07_Wymiennik' and 'pokrywa' in ob.name

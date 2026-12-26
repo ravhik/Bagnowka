@@ -68,10 +68,27 @@ class Strych(unittest.TestCase):
             self.assertIn('RP1: róg drzwi pod skosem przy otwieraniu',{k[0] for k in T2.kontrole() if not k[4]})
         finally:b[:]=stare
 
-    def test_rury_kablowe_rp1_obok_podlogowki(self):
-        import podlogowka_dom as D
-        D=D.model(1);x0,y0,x1,y1=T2.T['RP1']['przepusty'];g=T2.box(x0,y0,x1,y1)
-        for k,l in D.rury().items():self.assertGreaterEqual(l.distance(g)-8,20,k)
+    def test_kable_poddasza(self):
+        # P-253: kable mieszczą się na trasie i omijają kanały, jętki i ściany nośne; błędna trasa jest wykrywana
+        import kable_poddasza as K
+        self.assertEqual([q for q in K.kontrole() if q[2]<q[3]],[])
+        s=K.K['wejscie']['szczelina'];st=list(s);p=K.K['galezie']['2.05']['pkt'];sp=[list(q) for q in p]
+        try:
+            s[:]=[2900,-8715,2980,-8645]                     # dawne miejsce, w kanale wyrzutu
+            self.assertTrue([q for q in K.kontrole() if q[2]<q[3] and 'EHA' in q[1]])
+            s[:]=st;p[:]=[[12740,-7700,2650],[15320,-7700,2700],[15320,-9400,2700]]
+            self.assertTrue([q for q in K.kontrole() if q[2]<q[3] and 'N-2.04' in q[1]])
+        finally:s[:]=st;p[:]=sp
+
+    def test_odplywy_pod_jastrychem(self):
+        # P-253: odpływ wanny leżał w jastrychu
+        import warstwa_podlogi as W
+        P=W.C.Y('poddasze_co_PD11.yaml');stare=W.C.Y
+        Q=dict(P,os_odplywu=dict(P['os_odplywu'],W1=-60))
+        try:
+            W.C.Y=lambda n:Q if n=='poddasze_co_PD11.yaml' else stare(n)
+            self.assertTrue([q for q in W.odplywy() if q[2]<q[3]])
+        finally:W.C.Y=stare
 
     def test_wykrywa_zabudowe_w_drzwiach_i_nieotwierane_drzwi(self):
         # P-252: ściana-szafa nie zasłania drzwi do strychu, jej skrzydło otwiera się pod skosem

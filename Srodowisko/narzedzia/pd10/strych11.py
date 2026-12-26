@@ -1,4 +1,4 @@
-"""IS-08 szafa RP1 i rozdzielacz CO03, IS-12 centrala, skrzynki i kanały strychu 2.07, IS-13 kanały nad sufitem poddasza, IS-14 zabudowa kanałów i serwis centrali. Dane: strych_techniczny.yaml."""
+"""IS-08 szafa RP1 i rozdzielacz CO03, IS-12 centrala, skrzynki i kanały strychu 2.07, IS-13 kanały nad sufitem poddasza, IS-14 zabudowa kanałów i serwis centrali, IS-15 trasy kabli. Dane: strych_techniczny.yaml."""
 from is_pd11 import *
 from shapely import MultiPoint
 import technika_t2 as T2
@@ -59,7 +59,7 @@ def szafa():
     for sx,kat in ((x0,1),(x1,-1)):
         r.linia((sx,y0),(sx,y0-525),'A-STOLARKA')
         r.lam([(sx+kat*525*math.sin(t),y0-525*math.cos(t)) for t in np.linspace(0,math.pi/2,24)],'A-OTWIERANIE')
-    q=T['RP1']['przepusty'];r.wielokat(box(*q),'E-TRASA');r.opis('rury kablowe',(x0+300,-10975),20,2,'E-TRASA',maxr=40)
+    r.opis('kable od góry',(x0+300,-10975),20,2,'E-TRASA',maxr=40)
     for n in ('G03','VAC'):
         g=pole(M[n]).intersection(b);r.wielokat(g,N);et(r,g,n,a=1.9)
     for k in ('KL14','TS11','KN1b','GN65','GN49','GN47','LS03'):
@@ -75,16 +75,14 @@ def szafa():
     skos_l(r,off,-13035,-9580)
     r.wielokat(box(yy(-10932),0,yy(-10812),T2.skos(-10872)),A);r.kreskuj(box(yy(-10932),0,yy(-10812),T2.skos(-10932)),'MUR',20)
     r.wypelnij(box(yy(y0),z0,yy(y1),z1),(247,221,176));r.wielokat(box(yy(y0),z0,yy(y1),z1),Z);r.tekst('RP1',(yy((y0+y1)/2),(z0+z1)/2),2.3,20,gr=True,rot=90)
-    r.wielokat(box(yy(y0),0,yy(y1),z0),W)
     r.linia((yy(y0-525),z1),(yy(y0),z1),'A-STOLARKA');r.linia((yy(y0-525),z0),(yy(y0-525),z1),'A-STOLARKA');r.linia((yy(y0-525),z0),(yy(y0),z0),'A-STOLARKA')
-    BE=T['belka'];r.wielokat(box(yy(BE['y'][0]),BE['h'],yy(BE['y'][1]),BE['h']+16),Z);r.linia((yy(BE['y'][0]),BE['h']),(yy(BE['y'][0]),T2.skos(BE['y'][0])-10),Z);r.wypelnij(box(yy(BE['led_y'])-11,BE['h'],yy(BE['led_y'])+11,BE['h']+14),(250,205,90))
-    r.linia((yy(y0),z1),(yy(y0),BE['h']),W);r.lam([(yy(BE['led_y']),BE['h']),(yy(BE['led_y'])-420,BE['h']-900)],'A-OTWIERANIE')
-    r.lam([(yy(-10975),-90),(yy(-10975),z0)],'E-TRASA')
+    r.lam([(yy(y0),z1),(yy(y0),T2.skos(y0)-8)],W)
+    r.lam([(yy(-10960),z1),(yy(-10960),T2.skos(-10960)+18),(yy(-10330),T2.skos(-10330)+18)],'E-TRASA');r.opis('kable w ruszcie pod skosem',(yy(-10600),T2.skos(-10600)+18),20,2,'E-TRASA',maxr=40)
     r.wielokat(box(yy(-13000),0,yy(-12550),735),W);r.tekst('G03',(yy(-12775),340),2.2,20)
     czlowiek(r,yy(-11900),0,20,1,h=1440);r.tekst('na stołku',(yy(-11900),-60),2,20)
     r.wielokat(box(yy(-9630),0,yy(-9580),1100),W)
     r.tekst('HOL 2.01',(yy(-10180),1500),2.4,20,gr=True);r.tekst('STRYCH 2.07',(yy(-12050),1560),2.4,20,gr=True)
-    r.wymiary([0,z0,z1,BE['h']],yy(-13230),20,'y',yy(-13035),j='mm')
+    r.wymiary([0,z0,z1],yy(-13230),20,'y',yy(-13035),j='mm')
     r.wymiary([yy(-12550),yy(y0-525),yy(y0),yy(-10947),yy(-10797),yy(-9630)],-190,20,'x',0,j='mm',minseg=60)
     r.wymiary([0,round(T2.skos(y0-400))],yy(-9330),20,'y',yy(y0-400),j='mm')
     # 03 widok od holu z rozkładem aparatów
@@ -126,10 +124,10 @@ def szafa():
         ['W miejscu CO03','1690','Odrzucone. Szafa schodzi do H 260–1360 i trzeba przenieść rozdzielacz, wysokości nie przybywa.'],
         ['Hol 2.01','2330 do 2500','Odrzucone przez inwestora 26.12.2026.']])
     for t,txt in [('06    /    Szafa',f'Hager univers FWB74S, obudowa natynkowa 1050 × 1100, głębokość po zamontowaniu 165, 7 rzędów, 336 modułów, II klasa. Zajęte {zaj}, wolne {round((poj-zaj)/poj*100)} %. Dół H {z0}, góra H {z1}. Lewa połowa 230 V, prawa SELV, przegroda między nimi. Obwód Q10 centrali B16.'),
-        ('07    /    Ściana i mocowanie','SP08 to pełny mur z silikatu 120, bez wnęki, otworu i bruzd. Szafa wisi na czterech kotwach do silikatu według karty producenta kotew, na taśmie tłumiącej, żeby styczniki nie przenosiły dźwięku do holu. Dobór kotew sprawdza wykonawca po zważeniu wyposażonej szafy.'),
-        ('08    /    Drzwi i skos',f'Dwa skrzydła po 525. Przy otwieraniu róg skrzydła dochodzi do Y {y0-525}, skos ma tam {round(T2.skos(y0-525))}, czyli {round(T2.skos(y0-525)-z1)} nad drzwiami. Szafy nie podnosić. Spód belki jest 230 nad drzwiami.'),
-        ('09    /    Kable','Od dołu: rury osłonowe w jednym rzędzie, X 6200 do 7050, 3 do 53 od ściany, w cokole pod szafą, ułożyć przed wylewką. Od góry: kable idą w belce przy suficie i schodzą do szafy za płytą nad drzwiami, po ciepłej stronie paroizolacji.'),
-        ('10    /    Belka z LED',f"Belka 248 głębokości, spód H {T['belka']['h']}, od drzwi do SP10. W spodzie profil LED z mlecznym kloszem, 4,04 m, 24 V, 10 W/m, 4000 K, przed licem szafy, więc świeci na aparaty przy otwartych drzwiach. Zasilacz 60 W w belce nad RP1, dostęp od spodu."),
+        ('07    /    Ściana i mocowanie','SP08 to pełny mur z silikatu 120, bez wnęki i bruzd. Nad szafą mur kończy się 60 niżej niż skos, tędy wchodzą kable. Szafa wisi na czterech kotwach do silikatu według karty producenta kotew, na taśmie tłumiącej, żeby styczniki nie przenosiły dźwięku do holu. Dobór kotew sprawdza wykonawca po zważeniu wyposażonej szafy.'),
+        ('08    /    Drzwi i skos',f'Dwa skrzydła po 525. Przy otwieraniu róg skrzydła dochodzi do Y {y0-525}, skos ma tam {round(T2.skos(y0-525))}, czyli {round(T2.skos(y0-525)-z1)} nad drzwiami. Szafy nie podnosić.'),
+        ('09    /    Kable','Wszystkie wchodzą od góry, za zdejmowaną płytą nad szafą. W podłodze strychu nie ma kabli. Z holu schodzą w ruszcie pod skosem, po ciepłej stronie paroizolacji: 230 V przy X 6100 do 6690, 24 V przy X 6870 do 7150. Trasy i przekroje na IS-15.'),
+        ('10    /    Światło','Trzy oprawy natynkowe 600 na skosie: PG2a przy centrali, PG2b przed RP1, PG2c przed CO03. Bez belki i bez taśm LED (P-253).'),
         ('11    /    Praca przy szafie',f'Przed szafą {round(y0+12550)} wolnego do regału G03, przy otwartych drzwiach {round(y0-525+12550)}. 400 przed szafą jest {round(T2.skos(y0-400))} wysokości, więc dorosły przy szafie się pochyla. Dłuższe prace na stołku, rzędy są na H {z0} do {z1}. WE sprawdza temperaturę w szafie.'),
         ('12    /    Rozdzielacz CO03','13 obwodów, szafka 1000 × 500 × 150 na SP10, dół H 300, białe drzwiczki od posadzki do H 800. Obwody biorą 0,6 do 1,3 l/min, dlatego skala przepływomierzy 0–2,5 l/min. Zawory kulowe, odpowietrzniki i spusty na obu belkach. Praca na siedząco lub w klęku, przed szafką 1 m wolnego.'),
         ('13    /    Woda i prąd','Od rozdzielacza do szafy RP1 jest 2 m w poziomie. Magistrala CO 2 × 26 × 3 leży w izolacji podłogi: holem, potem tuleją pod SP08 przy X 7520 do 7680 i pod szafkę. Na ścianach strychu nie ma rur (P-252).')]:
@@ -145,9 +143,9 @@ def strych():
     rzut2(r,b,10)
     s=obrys(r,[*T['centrala']['serwis'][:2],0,*T['centrala']['serwis'][2:],0],'K-STREFA',kol=(232,241,222))
     r.tekst('SERWIS CENTRALI 1000',(4500,-11060),2.4,10,gr=True)
-    for q in T2.panele()+T2.belka()[:1]:
+    for q in T2.panele():
         g=T2.rzut(T2.gabaryt(q)).intersection(b)
-        if g.area:r.wypelnij(g,(60,68,66) if 'belka' not in q[0] else (170,176,174));r.wielokat(g,W)
+        if g.area:r.wypelnij(g,(60,68,66));r.wielokat(g,W)
     for k in ('WG','WP','NP','AHU'):
         v=T['centrala'] if k=='AHU' else T['skrzynki'][k]
         g=obrys(r,v['box'],Z,kol={'W':(250,226,208),'N':(214,230,243),'A':(236,236,232)}[k[0]])
@@ -374,10 +372,91 @@ def serwis():
         ('08    /    Miejsce przy filtrach',f'Filtry są na H {z1-118}, na wysokości rąk. Osoba stoi w miejscu, gdzie skos ma {round(T2.skos(-11200))} mm. Front centrali jest 366 mm za licem szafy. Filtr wysuwa się na ok. 500 mm, przed centralą wolne jest 1610 mm, producent wymaga 1000. Drzwi D-2.07 są obok, stare filtry od razu do worka.'),
         ('09    /    Wymiennik • przegląd co 4 lata • serwisant','1. Wizjer, tryb serwisowy, wyłączyć zasilanie wtyczką GN46. 2. Odkręcić 3 śruby i zdjąć pokrywę, odstawić pod ścianę SP08. 3. Wyciągnąć wymiennik za taśmę, nie ciąć jej. 4. Kąpiel i płukanie wodą do 40 °C, bez detergentów, łazienka 2.03 jest na tym samym piętrze. 5. Przy okazji obejrzeć wentylatory.'),
         ('10    /    Skrzynki i kanały','Za P2 i P3 są trzy skrzynki ComfoWell. NP jest dostępna wprost, do WP sięga się obok niej z odległości ok. 0,6 m, dlatego regulację przepływów wykonać przed zamknięciem zabudowy. Rewizja okapu to korek trójnika na osi X 3558, pod centralą, za D1.'),
-        ('11    /    Wywiew strychu','Zawór W-2.07, 30 m³/h, jest w panelu P3 na H 720. Rura Ø90 ma ok. 1,3 m i cała leży za szafą. Dawnej rury pod skosem i jej obudowy nie ma. Belka nad drzwiami RP1 nie może prowadzić kanału do centrali, bo między nimi są drzwi do strychu, a sufit ma tam 2009.'),
+        ('11    /    Wywiew strychu','Zawór W-2.07, 30 m³/h, jest w panelu P3 na H 720. Rura Ø90 ma ok. 1,3 m i cała leży za szafą. Dawnej rury pod skosem i jej obudowy nie ma.'),
         ('12    /    Wniesienie centrali','Kolejność: rama, centrala, kanały, próba szczelności i regulacja, na końcu panele. Zabudowa nie opiera się o centralę ani o kanały, między nimi 5 mm lub więcej, żeby nie przenosić drgań.'),
         ('13    /    Źródła i dokładność','Zehnder ComfoAir Q: instrukcja użytkownika p. 5 i 5.5.3, instrukcja instalatora p. 8.3. Wymiary filtra i wymiennika oraz układ zaślepek odczytano z rysunków, są przybliżone. Przed wykonaniem paneli zmierzyć zamontowaną centralę.')]:
         y=dodaj(r,400,y,t,txt,415)
+    assert y>62,y
+    koniec(r)
+def kable():
+    """IS-15: trasy kabli nad sufitem, przekrój koryt i zejście do RP1 (P-253)."""
+    import kable_poddasza as KP
+    K=KP.K;L=K['koryto'];E=K['wejscie'];Zs=K['zejscie_RP1']
+    r=rys('IS-15','Trasy kabli poddasza   /   z kotłowni do sufitu holu i do szafy RP1','1:5 do 1:40')
+    r.pt('01   /   Rzut nad sufitem    •    1:40    •    kable czerwone 230 V, niebieskie 24 V i sygnały, szare kanały powietrza',32,547,3.5,gr=True)
+    b=box(2350,-14300,16000,-7000)
+    r.rzutnia(26,355,345,184,(9180,-10650),40)
+    rzut2(r,b,40)
+    for k,(p,rr) in T2.wszystkie().items():
+        if k in ('ODA','ETA','SUP','W-2.07'):continue
+        for q in wiel(LineString([q[:2] for q in p]).buffer(rr,cap_style=2,join_style=1)):r.wielokat(q,N)
+    for x in B.d['dach']['krokwie']['K-1']['x']:
+        if x<13460:
+            for d in (-90,40):r.wielokat(box(x+d,-10330,x+d+50,-6640),'A-OTWIERANIE')
+    for v in L['odcinki'].values():
+        for t,kol in (('230',1),('selv',5)):
+            r.wielokat(box(v['x'][0],v[t][0],v['x'][1],v[t][1]),'E-TRASA' if t=='230' else 'T-LAN',color=kol,lineweight=50)
+    for k,v in K['galezie'].items():
+        w=v['wym'][0]/4
+        for d,kol in ((w,1),(-w,5)):r.linie(LineString([q[:2] for q in v['pkt']]).offset_curve(d),'E-TRASA' if kol==1 else 'T-LAN',color=kol,lineweight=50)
+        x,y,_=v['pkt'][-1];r.opis(['do '+k,f'{len(KP.przez(k))} kabli'],(x,y),40,2.1,Z,maxr=45)
+    for t,kol in (('230',1),('selv',5)):
+        g=box(Zs[t][0],-10932,Zs[t][1],-9450);r.wielokat(g,'E-TRASA' if kol==1 else 'T-LAN',color=kol,lineweight=35)
+    obrys(r,T['RP1']['box'],Z,kol=(247,221,176));r.opis('RP1',(6625,-11030),40,2.3,Z,maxr=45)
+    o=E['otwor'];r.wielokat(box(*o),'K-KOLIZJA');r.opis(['kable z kotłowni','otwór S1'],(3185,-8650),40,2.1,'K-KOLIZJA',maxr=45)
+    # 02 wnęka SP12a
+    off=60000
+    r.pt('02   /   Pion SP12a, przekrój na H 1500    •    1:5',32,340,3.5,gr=True)
+    r.rzutnia(26,232,210,96,(off+3225,-8735),5)
+    rzut2(r,box(2650,-9000,3900,-8400),5,off)
+    przetnij(r,off,2,1500,5)
+    s=E['szczelina'];g=box(off+s[0],s[1],off+s[2],s[3]);r.wypelnij(g,(255,214,170));r.wielokat(g,'E-TRASA',lineweight=35);r.opis([f"kable, {len(KP.przez('wejscie'))+1} szt."],(off+3180,-8690),5,2.1,'E-TRASA',maxr=45)
+    for x0 in (3090,3220):r.wielokat(box(off+x0,-8885,off+x0+50,-8574),'A-OTWIERANIE')
+    r.wymiary([off+q for q in (2785,s[0],s[2],3678)],-8940,5,'x',-8885,j='mm')
+    # 03 koryta
+    off=90000
+    r.pt('03   /   Koryta nad sufitem, przekrój przy X 5000    •    1:5',250,340,3.5,gr=True)
+    r.rzutnia(244,232,150,96,(off-9330,2720),5)
+    przekroj_dachu(r,off,5000,-9800,-8800)
+    przetnij(r,off,0,5000,5)
+    v=L['odcinki']['zach']
+    for t,kol,n in (('230',1,'230 V'),('selv',5,'24 V')):
+        a,c=v[t];r.wielokat(box(off+a,L['h'][0],off+c,L['h'][1]),'E-TRASA' if kol==1 else 'T-LAN',color=kol,lineweight=50);r.tekst(n,(off+(a+c)/2,sum(L['h'])/2),2.1,5,gr=True)
+    r.wymiary([off+q for q in (*v['230'],v['selv'][1])],2600,5,'x',2690,j='mm')
+    # 04 zejście do szafy
+    off=30000
+    r.pt('04   /   Zejście do RP1, przekrój przy X 6400    •    1:20',32,217,3.5,gr=True)
+    r.rzutnia(26,40,215,166,(off-10650,1500),20)
+    yy=lambda q:off+q;x0,y0,z0,x1,y1,z1=T['RP1']['box']
+    r.linia((yy(-12600),0),(yy(-9000),0),A);skos_l(r,off,-12600,-9000)
+    g=box(yy(-10932),0,yy(-10812),T2.skos(-10932)-60);r.wielokat(g,A);r.kreskuj(g,'MUR',20)
+    r.wypelnij(box(yy(y0),z0,yy(y1),z1),(247,221,176));r.wielokat(box(yy(y0),z0,yy(y1),z1),Z);r.tekst('RP1',(yy(y0/2+y1/2),1000),2.3,20,gr=True,rot=90)
+    r.lam([(yy(y0),z1),(yy(y0),T2.skos(y0)-8)],W)
+    k_=lambda y_:T2.skos(y_)+16
+    ye=-9820
+    r.lam([(yy(-9500),2722),(yy(-9560),2722),(yy(ye),k_(ye)),(yy(-10960),k_(-10960)),(yy(-10975),1900),(yy(-10975),z1)],'E-TRASA',lineweight=50)
+    r.wielokat(box(yy(-9550),2692,yy(-9345),2752),Z);r.opis('koryta',(yy(-9450),2752),20,2.1,Z,maxr=40)
+    r.opis(['mur kończy się 60 niżej','wełna i masa akustyczna'],(yy(-10870),T2.skos(-10932)-30),20,2.1,'K-KOLIZJA',maxr=50)
+    r.tekst('HOL 2.01',(yy(-9900),1300),2.4,20,gr=True);r.tekst('STRYCH 2.07',(yy(-11900),900),2.4,20,gr=True)
+    r.wymiary([0,z0,z1,round(T2.skos(y0))],yy(-12400),20,'y',yy(y0),j='mm')
+    q_=[]
+    for k in K['galezie']:
+        z=KP.przez(k);q_.append([k,str(len(z)),str(sum(c[5]=='230' for c in z)),str(sum(c[5]=='selv' for c in z))])
+    y=tab(r,410,548,'05    /    Ile kabli','Pokój|Razem|230 V|24 V, LAN, SATEL',[60,60,60,100],q_)
+    w=KP.kontrole();f=lambda t:min(q[2] for q in w if t in q[1])
+    y=tab(r,410,y,'06    /    Czy się mieszczą','Miejsce|Kabli|Wypełnienie albo zapas',[130,60,150],[
+        ['Otwór S1, 140 × 130',str(len(KP.przez('wejscie'))+1),f"{40-f('otwór S1'):.0f} % z dopuszczonych 40 %"],
+        ['Koryto 230 V, 100 × 60',str(len(KP.przekroje()['wsch','230'])),f"{50-f('koryto 230 wsch'):.0f} % z dopuszczonych 50 %"],
+        ['Koryto 24 V, 150 × 60',str(len(KP.przekroje()['wsch','selv'])),f"{50-f('koryto selv wsch'):.0f} % z dopuszczonych 50 %"],
+        ['Zejście 230 V, pas 590',str(len(KP.przez('230'))),f"dwie warstwy, zapas {f('230: '):.0f} mm"],
+        ['Zejście 24 V, pas 280',str(len(KP.przez('selv'))),f"dwie warstwy, zapas {f('selv: '):.0f} mm"]])
+    for t,txt in [('07    /    Zasada','W podłodze poddasza nie ma kabli zasilających ani sterowniczych, poza rurką sondy TP06 i czujnikiem zalania. Wszystkie idą nad sufitem holu i schodzą w ścianach działowych, pionowo nad gniazdem lub łącznikiem. Ścian nośnych nie kuć.'),
+        ('08    /    Z kotłowni','Kable wychodzą z 1.14 wschodnią częścią otworu S1, X 3115 do 3255. We wnęce SP12a stoją między kanałem wyrzutu i nawiewem poddasza, dalej idą odstępem 80 między deskami jętki X 3180, pod kanałem wyrzutu, do koryt. W tym odstępie nie dawać przewiązki między Y −9550 a −8645.'),
+        ('09    /    Koryta','Dwa koryta metalowe na jętkach, osobno 230 V i sygnały, połączone z PE. Koryto sygnałowe za kanałem wyrzutu, od X 5600, ma 150. Dostęp przez klapę w holu. Odejścia do pokoi idą wzdłuż jętek, pod rurami powietrza, nad ścianą SP01. Do 2.05 nad ścianką działową SP05, bez wiercenia ściany nośnej SP06.'),
+        ('10    /    Zejście do RP1','Kable leżą w ruszcie CD 60 × 27 pod skosem, płasko w dwóch warstwach, po ciepłej stronie paroizolacji. Nie przebijać folii. Przy X 6780 jest jętka, dlatego 230 V i 24 V schodzą po jej dwóch stronach. Rusztu w tym pasie nie skręcać wkrętami dłuższymi niż 25.'),
+        ('11    /    Do sprawdzenia przez WE','Obciążalność kabli ułożonych w grupie i przy wełnie. Obwody grzewcze, sauna Q21 i W14, ułożyć przy brzegu pasa. Przekrój WLZ 5 × 10 według rev2. Klasa reakcji na ogień według projektu. Długości do zamówienia z pomiaru na budowie.'),
+        ('12    /    Założenia','Średnice kabli według typowych wartości katalogowych, zaokrąglone w górę. Wypełnienie 40 i 50 % to założenie projektowe z miejscem na dołożenie kabli. Ostatni odcinek od wiązki do punktu prowadzi elektryk, nie był sprawdzany w 3D.')]:
+        y=dodaj(r,410,y,t,txt,405)
     assert y>62,y
     koniec(r)
 if __name__=='__main__':
@@ -386,3 +465,4 @@ if __name__=='__main__':
     if d in ('all','12'):strych()
     if d in ('all','13'):nad_sufitem()
     if d in ('all','14'):serwis()
+    if d in ('all','15'):kable()

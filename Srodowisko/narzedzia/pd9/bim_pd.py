@@ -12,11 +12,11 @@ def build():
  f=IfcBudynek(m,B)
  for e in f.f.by_type('IfcElement'):
   if (e.Tag or '').startswith('SUF-'):e.Name=e.Tag+' Okładzina bezpośrednia jętek • H2500 do sprawdzenia'
- f.element('IfcPlate','USERDEFINED','PD-RP-F','Szafa RP1 natynkowa z cokołem kabli',f.rep(rp),pom=eq['RP1']['pom'],dane=dict(Zrodlo='P-251'))
+ f.element('IfcPlate','USERDEFINED','PD-RP-F','Szafa RP1 natynkowa z osłoną kabli',f.rep(rp),pom=eq['RP1']['pom'],dane=dict(Zrodlo='P-251'))
  for k,v in localpanels.items():
   f.element('IfcCovering','CEILING','SUF-'+Y['rewizja']+'-'+k,'Płaskie pole instalacyjne',f.rep([v]),pom=room(int(k[0])),dane=dict(Zrodlo=Y["rewizja"]))
  if os.environ.get('BAG_PD10')=='1':
-  for t_,n_,kk in (('OB-2.07','Ściana-szafa rekuperacji, drzwi i panele zdejmowane','K-ZAB'),('BEL-2.07','Belka przy suficie z LED i kablami','K-BEL'),('FCO-2.07','Front szafki rozdzielacza CO03','K-FCO')):
+  for t_,n_,kk in (('OB-2.07','Ściana-szafa rekuperacji, drzwi i panele zdejmowane','K-ZAB'),('FCO-2.07','Front szafki rozdzielacza CO03','K-FCO')):
    f.element('IfcCovering','CLADDING',t_,n_,f.rep(przesun([q for q in BRYLY[kk] if q.nazwa!='LED'],(0,0,3230))),pom=room(7),dane=dict(Zrodlo='P-252'))
  from collections import defaultdict
  systems=defaultdict(list)

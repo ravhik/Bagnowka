@@ -186,13 +186,9 @@ def kontrole():
     dodaj("RP1: wolne przy otwartych drzwiach", "do regału G03", y0 - E["drzwi"] + 12550, 800)
     dodaj("RP1: wysokość obsługującego", "400 przed szafą", skos(y0 - 400), 1650)
     dodaj("RP1: rzędy w zasięgu", "400 do 1700", min(z0 - 400, 1700 - z1), 0)
-    pas = box(E["przepusty"][0], E["przepusty"][1], E["przepusty"][2], E["przepusty"][3])
-    dodaj("RP1: rury kablowe w cokole", "obrys", 1 if rzut(E["cokol"]).covers(pas) else -1, 0)
     dodaj("RP1 / CO03", "odstęp od wody", rzut(E["box"]).distance(rzut(R["box"])), 1500)
     d = BUD["otwory"]["D-2.07"]["rect"]
     dodaj("RP1 / D-2.07", "odstęp od drzwi", x0 - d[2], 500)
-    for pet, tr in czytaj(INST / "podlogowka_poddasze.yaml")["trasy"].items():
-        dodaj("RP1 / rury CO", pet, LineString(tr).distance(pas) - 33, 20)
     zaj, poj = zajetosc()
     dodaj("RP1: wolne moduły ≥ 30 %", f"{poj - zaj} z {poj}", (poj - zaj) / poj * 100, 30)
     for k, r in T["rp1_rzedy"].items():
@@ -208,18 +204,14 @@ def kontrole():
         for k in ("WP", "NP", "WG"):
             b = bryly[k]
             dodaj("skrzynka / panel zabudowy", f"{k} / {q[0]}", max(max(g[i] - b[i + 3], b[i] - g[i + 3]) for i in range(3)), 10)
-    # P-252: jedna płaszczyzna zabudowy przed drzwiami do strychu, skrzydło otwiera się pod skosem, belka nie obniża przejścia
-    Z, B = T["zabudowa"], T["belka"]
+    # P-252: jedna płaszczyzna zabudowy przed drzwiami do strychu, skrzydło otwiera się pod skosem
+    Z = T["zabudowa"]
     d0 = BUD["otwory"]["D-2.07"]["rect"]
     dodaj("zabudowa nie wchodzi w otwór D-2.07", "mm", d0[0] - Z["front_x"][1], 15)
     dr = Z["drzwi"]
     dodaj("drzwi centrali pod skosem po otwarciu", "mm", skos(dr["y"][0]) - dr["h"][1], 30)
     dodaj("drzwi centrali: światło na centralę", "mm", min(C["box"][1] - dr["y"][0], dr["y"][1] - C["box"][4] + 1), 0)
     dodaj("drzwi centrali: skrzydło w głębi strychu", "do VAC", 5380 - Z["front_x"][1] - (dr["y"][1] - dr["y"][0]), 400)
-    dodaj("belka poza otworem D-2.07", "mm", B["x"][0] - d0[2], 20)
-    dodaj("belka nad drzwiami RP1", "mm", B["h"] - z1, 60)
-    dodaj("belka: wysokość w świetle", "mm", B["h"], 1750)
-    dodaj("belka: miejsce na kable i zasilacz LED", "mm", skos(B["y"][0]) - B["h"], 80)
     s = T["serwis_centrali"]
     for k in ("filtr", "wymiennik"):
         dodaj("wysuw w strefie serwisu", k, 5380 - C["box"][3] - s[k][0] - 500, 0)     # 500 na osobę, dalej stacja VAC
@@ -242,17 +234,6 @@ def panele():
             ("listwa N", "yz", trap(d1 + 4, -10949, h0), f0, f1),
             ("komora N", "yz", trap(m + 2, d0 - 4, h0), f0, f1),
             ("komora S", "yz", trap(-13031, m - 2, h0), f0, f1)]
-
-
-def belka():
-    """Belka przy suficie na ścianie SP08 (P-252): czoło, spód ze szczeliną LED, bok przy drzwiach."""
-    B, lz = T["belka"], T["zabudowa"]["luz_skosu"]
-    (x0, x1), (y0, y1), h, l = B["x"], B["y"], B["h"], B["led_y"]
-    pr = lambda a, b, c, d: [(a, c), (b, c), (b, d), (a, d)]
-    return [("belka czoło", "xz", pr(x0, x1, h, skos(y0) - lz), y0, y0 + 16),
-            ("belka spód przód", "xy", pr(x0, x1, y0 + 17, l - 11), h, h + 16),
-            ("belka spód tył", "xy", pr(x0, x1, l + 11, y1), h, h + 16),
-            ("belka bok", "yz", [(y0 + 17, h + 17), (y1, h + 17), (y1, skos(y1) - lz), (y0 + 17, skos(y0 + 17) - lz)], x0, x0 + 16)]
 
 
 def gabaryt(p):
@@ -377,21 +358,15 @@ def bryly():
     c.append(pudlo(f1 + 1, f1 + 3, d1 - 60, d1 - 34, 960, 1100, "grafit", r=1, nazwa="panel drzwi centrali uchwyt"))
     c += [pudlo(f1 + 2, f1 + 2 + d1 - d0, d0, d0 + 16, h0, h1, "biel", r=2, nazwa="skrzydlo centrali")]
     out["K-DRZ"], c = c, []
-    B = T["belka"]
-    out["K-BEL"] = [wyciag(w, a, b, "biel", plaszcz=pl, nazwa=n) for n, pl, w, a, b in belka()]
-    out["K-BEL"] += [pudlo(a, b, B["led_y"] - 9, B["led_y"] + 9, B["h"] + 2, B["h"] + 12, "swiatlo", r=0, nazwa="LED") for a, b in B["led_x"]]
     # --- RP1 natynkowa: rysowana licem na północ i obrócona o 180°; y1 to lico drzwi
     x0, y0, z0, x1, y1, z1 = T["RP1"]["box"]
     lico_d, y1 = y1, y1 - 20
     p(x0, x1, y0, y0 + 4, z0, z1, "biel", 1)
     for a, b, d, e in ((x0, x0 + 4, z0, z1), (x1 - 4, x1, z0, z1), (x0, x1, z0, z0 + 4), (x0, x1, z1 - 4, z1), ((x0 + x1) / 2 - 2, (x0 + x1) / 2 + 2, z0, z1)):
         p(a, b, y0, y1, d, e, "biel", 0)
-    # cokół kablowy pod szafą i koryto kabli lamp nad szafą
-    for a, b in ((x0, x0 + 16), (x1 - 16, x1)):
-        p(a, b, y0, lico_d - 18, 0, z0 - 2, "biel", 0)
+    # osłona kabli od szafy do skosu, dwie płyty zdejmowane
     for a, b in ((x0, (x0 + x1) / 2 - 1), ((x0 + x1) / 2 + 1, x1)):
-        c.append(pudlo(a, b, lico_d - 18, lico_d - 2, 8, z0 - 3, "biel", r=2, nazwa="cokół kabli"))
-    c.append(pudlo(x0, x1, y0, lico_d - 2, z1 + 3, T["belka"]["h"] - 2, "biel", r=1, nazwa="osłona kabli do belki"))
+        c.append(wyciag([(y0, z1 + 3), (lico_d - 2, z1 + 3), (lico_d - 2, skos(y0) - 8), (y0, skos(-10947) - 8)], a, b, "biel", plaszcz="yz", nazwa="osłona kabli RP1"))
     pol, hr = (x1 - x0) / 2, (z1 - z0 - 60) / 7
     for strona, prawy in (("L", x1 - 15), ("P", x0 + pol - 15)):              # przed obrotem lewa połowa leży od wschodu, po obrocie od zachodu
         for r in range(7):

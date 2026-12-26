@@ -14,7 +14,7 @@ meble:
   N2: [prysznic, 11140, -8280, 1000, 1000, 2140, W, Szkło składane do środka, 7500]
   A09: [lustro, 7816, -6720, 35, 840, 830, E, Lustro zaokrąglone od 1050, 1700]
   A11: [grzejnik, 12060, -6340, 80, 500, 1200, W, W14 • grzejnik między wanną i zsypem, 1200]
-  A12: [polka, 9850, -5120, 1700, 501, 600, S, Niska przedścianka techniczna równo z rantem, null]
+  A12: [polka, 9850, -5120, 2315, 501, 600, S, Niska przedścianka techniczna równo z rantem • do SP03 kryje pion KS1, null]
   A15: [roslina, 11770, -5660, 300, 300, 590, W, Kalatea kompaktowa • donica Ø220, null]
 wentylacja:
   W-2.03: [11050, -7410]

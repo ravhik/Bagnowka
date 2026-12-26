@@ -41,3 +41,6 @@ Rury omijają tylko to, co przechodzi przez posadzkę: piony, podejścia i wpust
 
 ## Dokumentacja
 - [references/podlogowka.md](references/podlogowka.md) — okna do podłogi w domu, pomieszczenia do przerobienia, parametry i pułapki.
+
+## Kontrola przewodów (P-253)
+Kable zajmują miejsce tak jak rury i kanały. Przed słowem „bez kolizji” uruchom `technika_t2.py`, `warstwa_podlogi.py` (stos w izolacji 140 mm, odpływy ze spadkiem) i `kable_poddasza.py` (przekroje, wypełnienie koryt, zejście do RP1). Trasy kabli: `01_Baza_Domu/instalacje/kable_poddasza.yaml`, arkusz IS-15. Kształtek, kielichów i ostatniego odcinka kabla skrypty nie sprawdzają; napisz to w raporcie.

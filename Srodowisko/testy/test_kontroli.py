@@ -139,8 +139,8 @@ def pion_w_drzwiach():
     d = Path(tempfile.mkdtemp()) / "dane"
     shutil.copytree(SC.DANE, d)
     b = (d / "budynek.yaml").read_text(encoding="utf-8")
-    assert b.count("obudowa: [2785, -8825, 3105, -8575], obudowa_z: [2800, 3000]") == 1
-    (d / "budynek.yaml").write_text(b.replace("obudowa: [2785, -8825, 3105, -8575], obudowa_z: [2800, 3000]", "obudowa: [5300, -8825, 5650, -8600], obudowa_z: [0, 2350]"), encoding="utf-8")
+    assert b.count("obudowa: [2785, -8725, 3260, -8575], obudowa_z: [2800, 3000]") == 1
+    (d / "budynek.yaml").write_text(b.replace("obudowa: [2785, -8725, 3260, -8575], obudowa_z: [2800, 3000]", "obudowa: [5300, -8825, 5650, -8600], obudowa_z: [0, 2350]"), encoding="utf-8")
     stare, SC.DANE = SC.DANE, d
     try:
         k = K.Kontrola(Model())

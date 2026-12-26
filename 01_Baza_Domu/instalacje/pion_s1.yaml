@@ -9,5 +9,5 @@ podejscia:
   CYR:  [2050, 48, [[3110, -8339], [3075, -8339], [3075, -8615]]]
 rury: {CO-Z: "PE-Xa / PE-RT-Al 26 × 3", CO-P: "PE-Xa / PE-RT-Al 26 × 3", ZW: "25 × 2,5", CWU: "20 × 2", CYR: "16 × 2"}
 cel: {CO-Z: "CO03, 2.07", CO-P: "CO03, 2.07", ZW: "łazienka 2.03", CWU: "łazienka 2.03", CYR: "łazienka 2.03"}
-# Cztery osłony kablowe Ø75 projektu T1 w tym samym otworze, przesunięte o 15 mm z [2770, -8815, 3100, -8735]: [x0, y0, x1, y1]
-kable_T02: [2785, -8820, 3105, -8740]
+# Cztery osłony kablowe Ø75 projektu T1 w tym samym otworze, przesunięte na wschód z [2770, -8815, 3100, -8735], wejście w szczelinę jętki X 3180: [x0, y0, x1, y1]
+kable_T02: [3115, -8715, 3255, -8585]     # P-253: na wschód od rur; poprzednie miejsce zasłaniały rury i kanał wyrzutu

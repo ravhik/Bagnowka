@@ -80,4 +80,4 @@ W-2.03 przy natrysku. Osobny niski wyciąg kabiny pod ławą. Dopływ nad piecem
 | W-2.03 | [10300.0, -6400.0] | [11050, -7410] | 50 | 2 × Ø90 okrągła w poddaszu |
 | W-2.03S | [8700.0, -7300.0] | [9550, -8145] | 30 | 1 × Ø90 okrągła w poddaszu |
 
-Wanna W1, WC3, U3 i N2 do KS1. Zsyp WK-01 Ø300 w osi 11920 / −6760 zgodnej z 1.03. Rozdzielić od rur i przepustów. Nie uruchamiać sauny z HA.
+Wanna W1, WC3, U3 i N2 do KS1. U3 i WC3 za ścianką kolankową (P-253). Zsyp WK-01 Ø300 w osi 11920 / −6760 zgodnej z 1.03. Rozdzielić od rur i przepustów. Nie uruchamiać sauny z HA.
