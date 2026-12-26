@@ -1,25 +1,28 @@
 # -*- coding: utf-8 -*-
-"""Wspólne dane geometrii, wyposażenia, płytek, ergonomii i instalacji dla WC gościnnego 1.08 — WERSJA 4 FINAL (spójna z 1.05).
+"""Wspólne dane geometrii, wyposażenia, płytek, ergonomii i instalacji dla WC gościnnego 1.08 — WERSJA 9 FINAL (okrągłe ścięte lustro przy narożniku E + płytki do +120 cm + bateria nablatowa, spójna z 1.05).
 
-Czysta, proporcjonalna, ponadczasowa architektura wnętrz spójna 1:1 z Łazienką rodziców 1.05 (W5):
-  - Posadzka P5 i ściany: ciepły piaskowy gres wielkoformatowy 120×60 (R10/B, fuga 2 mm).
-  - Strefa umywalkowa na ścianie S (96 cm, x=12475..13435, oś U2=13010 — z 57 cm strefą relingu ręcznika między WC a umywalką!):
-    * Portal pionowych płytek ryflowanych 3D (identycznych z 1.05!) od konsoli (+785) do sufitu (+2775), ujęty w świetlną
-      ramę Γ LED 2700K: pionowa linia światła (x=12464, +850..+2775 — bez ogonka pod szafką!) + górny pas myjący ryfle.
-    * Ultrasmukła, lewitująca (+55 cm nad posadzką!) konsola 96 cm (łączna wys. tylko 30 cm!):
-      monoblok Corian Glacier White (gr. 6,5 cm, +785..+850) ze zintegrowaną misą + PODTYNKOWA bateria ścienna Hansgrohe
-      (stal szczotkowana PVD, mieszacz po PRAWEJ ręce stojącego!) + smukła 24 cm bezuchwytowa szuflada dąb F2
-      (wewnętrzny organizer gościnny: chusteczki, zapas mydła, środki higieniczne) + ciągły LED nocny WC2a (+54,5 cm).
-    * Designerskie, bezramowe lustro — CZYSTY PÓŁOKRĄG 180° (R=69 cm, wys. 138 cm: +117..+255 cm) wychodzący prosto
-      ze ściany bocznej E z aksamitnym HALO LED 3000K (w osi umywalki aż 46,7 cm nad blatem i 31,7 cm nad baterią!).
-    * W 57 cm strefie gładkiego gresu między konsolą a zabudową WC: elegancki poziomy reling 30 cm ze stali szczotkowanej
-      (h=+92 cm) na ręcznik do rąk w zasięgu ręki + dyskretne gniazdo GN13 IP44 nisko na h=+35 cm (czysta ściana!).
-  - Strefa WC na ścianie W (monolit 1:1 jak nad WC w 1.05):
+Ponadczasowa, przytulna, butikowa architektura wnętrz spójna z Łazienką rodziców 1.05 (W5):
+  - Posadzka P5 i okładziny ścienne DO WYSOKOŚCI ZABUDOWY GEBERITU (+120 cm = 2 pełne płyty 120×60 poziomo bez docinek!):
+    * 0..+120 cm na wszystkich ścianach: ciepły piaskowy gres wielkoformatowy 120×60 (R10/B, fuga 2 mm) — jednolita linia
+      horyzontu +120 cm obiegająca całe pomieszczenie i idealnie zlicowana z płytkami na stelażu Geberit!
+    * +120..+280 cm: aksamitna, matowa zmywalna farba ceramiczna w ciepłym odcieniu piaskowego kaszmiru (lekkość i przytulność!).
+  - Strefa umywalkowa na ścianie S (konsola 96 cm + bateria nablatowa + okrągłe ścięte lustro przylegające do narożnika E):
+    * Ultrasmukła, lewitująca konsola 96 cm (+54,5..+85 cm = 30 cm wys.): monoblok Corian Glacier White (gr. 6,5 cm)
+      ze zintegrowaną misą + STOJĄCA BATERIA NABLATOWA Hansgrohe stal szczotkowana PVD (jak w 1.05 — 100% czysta ściana!)
+      + 24 cm bezuchwytowa szuflada dąb F2 (organizer gościnny) + LED nocny WC2a (+54,5 cm).
+    * DESIGNERSKIE OKRĄGŁE LUSTRO ŚCIĘTE PRZY NAROŻNIKU E (Ø 112 cm, R=56 cm, ścięte NIE przez środek!):
+      - Środek koła: x=13035 (praktycznie w osi baterii 13010!), z=+1780 mm → dół na +122 cm (2 cm nad linią płytek +120 cm,
+        37 cm nad blatem Corian i 19,5 cm nad baterią nablatową — ZERO chlapania!), góra +234 cm (46 cm oddechu od sufitu!).
+      - Prosta ścięta krawędź (wys. 78,4 cm, 40 cm od środka koła = 71,4% promienia — ucięte 16 cm) przylega idealnie do
+        narożnika ściany wschodniej E (x=13435); szerokość całkowita lustra = 96 cm (CO DO MILIMETRA równo z konsolą!).
+      - Jedwabiste, ściemniane obwodowe HALO LED 3000K (WC3, PWM1.CH4) na gładkiej, aksamitnej malowanej ścianie!
+    * W 57 cm strefie między konsolą a zabudową WC: poziomy reling 30 cm ze stali szczotkowanej (AK3, +92 cm — na płytkach!)
+      na ręcznik do rąk + dyskretne gniazdo GN13 IP44 nisko na h=+35 cm.
+  - Strefa WC na ścianie W (czysty monolit BEZ LED-a nad Geberitem!):
     * 0..1200 mm: gładki piaskowy gres 120×60 + przycisk Geberit Sigma 30 stal szczotk. + gładka miska Geberit Acanto rimless
-      (bez bidetty wg 09.11.2026) + ścienny uchwyt papieru z półeczką na tel. i podwieszana szczotka WC (PVD jak w 1.05!).
-    * +1200..+1226 mm: architektoniczna szczelina cieniowa 26 mm z ukrytym ciepłym LED 2700K (lewitująca szafka nad Geberitem!).
-    * +1226..+2785 mm: CZYSTY MONOLIT 3-frontowej szafki dębowej F2 tip-on DO SUFITU (115×156×22 cm, 5 półek na środki czystości,
-      zapas 30+ rolek papieru i ręczniki gościnne — bez kurzącej się otwartej półki!).
+      (bez bidetty wg 09.11.2026) + ścienny uchwyt papieru z półeczką na tel. i podwieszana szczotka WC (PVD jak w 1.05).
+    * +1204..+2785 mm: bezpośredni, czysty styk stolarski 4 mm (BEZ świecącej szczeliny LED!) + monolityczna 3-frontowa
+      szafka dębowa F2 tip-on DO SUFITU (115×158×22 cm, 5 półek na środki czystości, zapas 30+ rolek papieru i ręczniki).
   - WYŁĄCZNIE podłogówka CO02.10 (brak pętli ściennych), strop monolityczny +2800 mm (bez sufitu podwieszanego).
 """
 import math
@@ -58,30 +61,19 @@ DRZWI = {
 OKNA = []
 
 # ====================================================================== 2. Posadzka i okładziny ścienne (identyczne z 1.05!)
+H_PLYTKI = 1200            # wysokość płytek gresowych na WSZYSTKICH ścianach = równo z płytkami na zabudowie Geberitu!
+
 POSADZKA = {
     "kod": "P5",
     "modul": (1200, 600),
     "fuga": 2,
-    "kierunek": "N-S, płytki 120×60 ciepły piaskowy R10/B (identyczne z 1.05)",
+    "kierunek": "N-S, płytki 120×60 ciepły piaskowy R10/B (identyczne z 1.05; na ścianach do h=+120 cm równo z Geberitem, wyżej farba ceramiczna piaskowy kaszmir)",
     "start": (XW_G, YN_G),
-    "opis": "Gres antypoślizgowy R10/B ciepły piaskowy 120×60 (fuga 2 mm)",
+    "opis": "Gres antypoślizgowy R10/B ciepły piaskowy 120×60 (fuga 2 mm); okładzina ścienna 0..+120 cm",
 }
 
-# Architektoniczny portal pionowych ryfli 3D na ścianie S (96 cm w strefie umywalki, x=12475..13435, od 0 do +2775 mm)
-# oddzielony od gładkiego gresu wbudowaną PIONOWĄ LINIĄ ŚWIATŁA LED 2700K (x=12465, od +40 do +2775 mm)!
-RYFLE_S = {
-    "x0": 12475, "x1": XE_G,     # szerokość portalu = 960 mm (równo z konsolą umywalkową W03!)
-    "z0": 785, "z1": 2775,       # ryfle 3D od konsoli Corian (+785) do górnej szczeliny LED (+2775); pod szafką gładki gres!
-    "grub": 18,
-    "ryfel_skok": 26,
-    "led_vert_x": 12464,         # pionowa wbudowana linia światła LED 2700K (od blatu +850 do +2775 — ramka Γ!)
-    "led_vert_z0": 850,
-    "led_top_z": 2782,
-    "opis": "Architektoniczny portal pionowych ryfli 3D (96×199 cm, identyczne z 1.05) w świetlnej ramie Γ LED 2700K (+85..+278)",
-}
-
-# ====================================================================== 3. Wyposażenie i zabudowy W3 (PREMIUM, spójne z 1.05)
-# W01: Monolityczna zabudowa ściany W z Geberitem DO SUFITU (jak nad WC w 1.05!) + szczelina LED +120..+122,5 cm
+# ====================================================================== 3. Wyposażenie i zabudowy W6 (czysty minimalizm + lustro narożne S+E)
+# W01: Monolityczna zabudowa ściany W z Geberitem DO SUFITU — CZYSTY STYK 4 mm BEZ LED-a nad Geberitem!
 ZAB_WC = {
     "id": "W01",
     "x0": XW_G, "x1": 11905,            # głębokość 220 mm (jednolita, spokojna płaszczyzna całej ściany W!)
@@ -89,14 +81,13 @@ ZAB_WC = {
     "y0": -11194, "y1": YN_G,           # szerokość strefy zabudowy WC i szafki: 1150 mm (od ściany N do -11194)
     "y_bok_s0": YS_G, "y_bok_s1": -11194,  # gładka ściana w piaskowym gresie 120×60 (czysta strefa bez kolizji!)
     "z_stelaz": 1200,                   # dół w piaskowym gresie 120×60 (100% jak w 1.05!)
-    "z_szczelina0": 1200, "z_szczelina1": 1226,  # 26 mm architektoniczna szczelina cieniowa z ukrytym ciepłym LED 2700K!
-    "z_szafka0": 1226, "z_szafka1": 2785,  # CZYSTY MONOLIT 3-frontowej szafki dębowej F2 tip-on DO SUFITU (115×156×22 cm!)
+    "z_szafka0": 1204, "z_szafka1": 2785,  # czysty styk stolarski 4 mm (BEZ LED-a!) + 3-frontowa szafka dąb F2 do sufitu (115×158×22 cm)
     "z_sufit": H,
-    "fronty_n": 3,                      # 3 równiutkie bezuchwytowe fronty dębowe po 38,2 cm tip-on (bez otwartej półki!)
-    "polki_z": [1244, 1550, 1855, 2160, 2465],  # 5 półek (dolna już na +124 cm w idealnym zasięgu ręki!)
+    "fronty_n": 3,                      # 3 równiutkie bezuchwytowe fronty dębowe po 38,2 cm tip-on
+    "polki_z": [1222, 1534, 1846, 2158, 2470],  # 5 półek (dolna już na +122,2 cm w idealnym zasięgu ręki!)
     "y_os": -10550,                     # oś miski WC (zgodna z podejściem WC2 DN110 w trasy_parter.yaml!; 506 mm od N!)
     "przycisk_z": 1050,
-    "opis": "Monolityczna zabudowa Geberit (gł. 22 cm, 1:1 jak w 1.05): gres 120×60 (0–120) + szczelina LED 2700K (+120..122,6) + 3-frontowa szafka dąb F2 tip-on do sufitu (+122,6..278,5, 5 półek na środki czystości, zapas 30+ rolek papieru i ręczniki)",
+    "opis": "Monolityczna zabudowa Geberit (gł. 22 cm, BEZ LED-a nad Geberitem): gres 120×60 (0–120) + czysty styk 4 mm + 3-frontowa szafka dąb F2 tip-on do sufitu (+120,4..278,5, 5 półek na środki czystości, zapas 30+ rolek papieru i ręczniki)",
     "ref": "SAN-STELAZ-WC",
 }
 
@@ -122,25 +113,27 @@ UMYWALKA = {
     "blat_gr": 65,                      # rzeźbiarski monoblok Corian Glacier White 65 mm (+785..+850) z zintegrowaną misą!
     "z_szafka0": 545, "z_szafka1": 785, # ultralekka, lewitująca 24 cm bryła dąb F2 (54,5 cm wolnej przestrzeni pod spodem!)
     "z_blat0": 785, "z_blat1": 850,
-    "x_os": 13010,                      # oś umywalki i wylewki podtynkowej = dokładna oś podejścia U2 w trasy_parter.yaml!
-    "misa_w": 520, "misa_d": 320, "misa_h": 125,  # bezspoinowo zintegrowana misa Corian (1:1 jak w 1.05!)
-    "bateria_typ": "podtynkowa",        # bateria ścienna podtynkowa Hansgrohe (stal szczotk., mieszacz po PRAWEJ ręce x=12905!)
-    "bateria_z": 1000,
-    "mieszacz_x": 12905,                # -105 mm od osi wylewki = dokładnie pod PRAWĄ ręką stojącego twarzą do ściany S!
-    "opis": "Ultrasmukła lewitująca konsola 96 cm (wys. tylko 30 cm, +54,5 cm nad podłogą!): monoblok Corian Glacier White + bateria podtynkowa ścienna Hansgrohe stal szczotk. (mieszacz po prawej!) + 24 cm szuflada dąb F2 (organizer gościnny) + LED WC2a (+54,5 cm)",
+    "x_os": 13010,                      # oś umywalki i baterii nablatowej = dokładna oś podejścia U2 w trasy_parter.yaml!
+    "misa_w": 520, "misa_d": 292, "misa_h": 125,  # bezspoinowo zintegrowana misa Corian (96 mm półka tylna pod baterię nablatową!)
+    "bateria_typ": "nablatowa",         # stojąca bateria nablatowa Hansgrohe Finoris / Rebris S (stal szczotk. PVD jak w 1.05!)
+    "bateria_y": YS_G + 52,             # 52 mm od ściany S (swobodny ruch dźwigni, 100% czysta gładka ściana!)
+    "bateria_h": 175,                   # wys. całkowita 17,5 cm (+850..+1025 mm -> 12,5 cm czystego luzu pod lustrem +115 cm!)
+    "opis": "Ultrasmukła lewitująca konsola 96 cm (wys. 30 cm, +54,5 cm nad podłogą!): monoblok Corian Glacier White + stojąca bateria nablatowa Hansgrohe stal szczotk. PVD (jak w 1.05!) + 24 cm szuflada dąb F2 (organizer gościnny) + LED WC2a (+54,5 cm)",
     "ref": "SAN-UMYW-CORIAN96",
 }
 
-# Designerskie bezramowe lustro — CZYSTY PÓŁOKRĄG 180° (R=69 cm) wychodzący prosto ze ściany E + HALO LED 3000K!
+# DESIGNERSKIE BEZRAMOWE OKRĄGŁE LUSTRO ŚCIĘTE (Ø 112 cm, R=56 cm, ścięte NIE przez środek — prosta krawędź przylega do narożnika ściany E!)
+# Całe lustro na gładkiej malowanej ścianie (+122..+234 cm, 2 cm nad linią płytek +120 cm, 37 cm nad blatem Corian — ZERO chlapania!)
 LUSTRO = {
     "id": "WC3",
-    "x0": 12745, "x1": XE_G,            # czysty półokrąg R=690 mm wychodzący wprost ze ściany E (13435)!
-    "x_arc": XE_G,                      # średnica na ścianie E (x=13435) — 100% czysta, ponadczasowa geometria półkola!
+    "x0": 12475, "x1": XE_G,            # szer. całkowita 960 mm = CO DO MILIMETRA równo z lewitującą konsolą 96 cm!
+    "xc": 13035, "zc": 1780,            # środek koła R=560 mm: 400 mm od ściany E (71,4% R -> ucięte 16 cm przy narożniku, NIE przez środek!)
+    "r": 560,                           # średnica Ø 112 cm (prosta krawędź przy narożniku E ma wys. 78,4 cm: +138,8..+217,2 cm!)
     "x_os": 13010,
-    "z0": 1170, "z1": 2550,             # wysokość 1380 mm (środek +1860; w osi U2: +131,7..+240,3 cm = 46,7 cm nad blatem i 31,7 cm nad baterią!)
-    "zc": 1860, "r_arch": 690,
-    "typ": "czysty_polokrag_ze_sciany_E_halo",
-    "opis": "Bezramowe lustro designerskie — czysty półokrąg 180° (R=69 cm, wys. 138 cm: +117..+255) wychodzący ze ściany E z miękkim HALO LED 3000K CRI≥95 (w osi umywalki 46,7 cm nad blatem — ZERO chlapania!)",
+    "z0": 1220, "z1": 2340,             # 2 cm nad linią płytek +120 cm (bez uskoku!), 37 cm nad blatem, 19,5 cm nad baterią, 46 cm do sufitu!
+    "dystans": 22,                      # 22 mm dystansu od malowanej ściany S na jedwabiste obwodowe HALO LED 3000K!
+    "typ": "okragle_sciete_przy_narozniku_E_halo",
+    "opis": "Designerskie bezramowe lustro okrągłe ścięte (Ø 112 cm, R=56 cm, ścięte 16 cm od krawędzi — NIE przez środek; prosta ścięta krawędź przylega do narożnika ściany E, szer. 96 cm równo z konsolą, h=+122..+234 cm na malowanej ścianie nad płytkami +120 cm!) z ściemnianym HALO LED 3000K (PWM1.CH4)",
 }
 
 # Akcesoria — STAL SZCZOTKOWANA PVD (100% identyczne z zatwierdzoną 1.05, ręcznik w 57 cm strefie między umywalką a WC!)
@@ -165,18 +158,16 @@ PUNKTY_EL = [
      "opis": "Downlight dark-light 36° 3000K CRI≥90 IP44 (oś umywalki 13010, 14 cm przed konsolą)"},
     {"id": "WC2a", "grupa": "L", "xy": (12950, -11280), "z": 545,  "norm": "S",     "obwod": "RPral-Q02 / PWM1.CH3",
      "opis": "Ciągły LED 2700K IP65 pod lewitującą konsolą 96 cm (+54,5 cm) — efekt lewitacji + scena nocna 15% z MW4"},
-    {"id": "WC2b", "grupa": "L", "xy": (12464, -11620), "z": 1800, "norm": "N",     "obwod": "RPral-Q02 / PWM1.CH4",
-     "opis": "Architektoniczny LED 2700K: świetlna rama Γ przy ryflach 3D (pion +85..+278 + góra +278) + szczelina pod szafką Geberitu (+121)"},
-    {"id": "WC3",  "grupa": "L", "xy": (13010, -11600), "z": 1860, "norm": "N",     "obwod": "RPral-Q03 / IO2.DO08",
-     "opis": "Bezramowe lustro półokrągłe 180° (R=69 cm ze ściany E, +117..+255) z miękkim HALO LED 3000K CRI≥95"},
+    {"id": "WC3",  "grupa": "L", "xy": (13035, -11600), "z": 1780, "norm": "N",     "obwod": "RPral-Q02 / PWM1.CH4",
+     "opis": "Bezramowe lustro okrągłe ścięte Ø 112 cm (prosta krawędź przy narożniku E, szer. 96 cm, +122..+234) z ściemnianym HALO LED 3000K"},
     {"id": "GN13", "grupa": "G", "xy": (12205, -11634), "z": 350,  "norm": "N",     "obwod": "RPral-Q13 / —",
-     "opis": "Dyskretne gniazdo serwisowe IP44 (Simon 55 Line kaszmir) nisko na gładkim gresie ściany S (h=+35 cm — czysta ściana pod relingiem!)"},
+     "opis": "Dyskretne gniazdo serwisowe IP44 (Simon 55 Line kaszmir) nisko na gładkim gresie ściany S (h=+35 cm — pod relingiem AK3)"},
     {"id": "GN91", "grupa": "G", "xy": (12050, -10044), "z": 450,  "norm": "S",     "obwod": "RPral-Q13 / stałe",
      "opis": "Rezerwa IP44 (np. deska myjąca / serwis) — dyskretnie na ścianie N obok zabudowy W01"},
     {"id": "KL9",  "grupa": "K", "xy": (12320, -10044), "z": 1050, "norm": "S",     "obwod": "SELV 24V / IO2.DI08, PWM1.IN2",
-     "opis": "Przycisk 2-klaw. Simon 55 Line kaszmir: k1 Dzień (WC1+WC3+WC2b), k2 Nastrój SPA LED (WC2a+WC2b+WC3, ściemnianie)"},
+     "opis": "Przycisk 2-klaw. Simon 55 Line kaszmir: k1 Dzień (WC1+WC3 100%), k2 Nastrój SPA LED (WC2a+WC3 ściemniane PWM1.CH3-4)"},
     {"id": "MW4",  "grupa": "K", "xy": (12220, -10420), "z": 2800, "norm": "SUFIT", "obwod": "SELV 24V / IO2.DI11, PWM1.IN4",
-     "opis": "Czujnik obecności mmWave/HF 24V DC (puszka Ø60) — automat dzień (WC1+WC3+WC2b) / noc (WC2a 15% + szczelina WC2b)"},
+     "opis": "Czujnik obecności mmWave/HF 24V DC (puszka Ø60) — automat dzień (WC1+WC3 100%) / noc (WC2a 15% + delikatne HALO WC3 12%)"},
     {"id": "TS07", "grupa": "H", "xy": (12320, -10044), "z": 1450, "norm": "S",     "obwod": "24V / LS02.Z4",
      "opis": "Czujnik temp. pod zaślepką w osi z KL9 (steruje wyłącznie podłogówką CO02.10)"},
     {"id": "TP03", "grupa": "H", "xy": (12300, -11030), "z": 0,    "norm": "N",     "obwod": "NTC / → TS07 FS",
@@ -189,7 +180,7 @@ PUNKTY_EL = [
 WOD_KAN = [
     {"id": "WC2", "nazwa": "Miska WC Geberit Acanto + Duofix Sigma", "xy": (11780, -10550), "h": 1000, "dn": 110,
      "zw": True, "cw": False, "cyrk": False, "pion": "Kolektor K2 / KS1"},
-    {"id": "U2",  "nazwa": "Umywalka Corian 96 cm + bateria podtynkowa", "xy": (13010, -11620), "h": 550,  "dn": 40,
+    {"id": "U2",  "nazwa": "Umywalka Corian 96 cm + bateria nablatowa stojąca", "xy": (13010, -11620), "h": 550,  "dn": 40,
      "zw": True, "cw": True,  "cyrk": True,  "pion": "Kolektor K2 / KS1"},
 ]
 
@@ -232,9 +223,7 @@ def tabela_ergonomii():
     oddech_wc_konsola = UMYWALKA["x0"] - ZAB_WC["x_lico"]
     wc_do_konsoli_y = WC["y0"] - UMYWALKA["y1"]
     przed_umyw_net = YN_G - UMYWALKA["y1"]
-    # Przerwa lustra półokrągłego R=690 (środek x=13435, z=1860) dokładnie w osi umywalki x=13010:
-    dz_os = math.sqrt(LUSTRO["r_arch"] ** 2 - (LUSTRO["x_arc"] - UMYWALKA["x_os"]) ** 2)
-    przerwa_lustro_os = int(round((LUSTRO["zc"] - dz_os) - UMYWALKA["z_blat1"]))
+    przerwa_lustro = LUSTRO["z0"] - UMYWALKA["z_blat1"]
     recznik_do_wc = int(round(WC["y0"] - (YS_G + 90)))
     wc1_do_wyw = int(round(math.hypot(13010 - WYWIEW["xy"][0], -11050 - WYWIEW["xy"][1])))
     return [
@@ -244,7 +233,7 @@ def tabela_ergonomii():
         ("Wolny oddech między zabudową WC ↔ konsolą 96 cm", f"{oddech_wc_konsola} mm (strefa relingu AK3)", "≥ 400 mm (0 kolizji!)", "OK"),
         ("Odstęp bok WC ↔ front konsoli umywalkowej", f"{wc_do_konsoli_y} mm", "≥ 200 mm", "OK"),
         ("Strefa stania przed umywalką (do ściany N)", f"{przed_umyw_net} mm", "≥ 700 mm", "OK"),
-        ("Przerwa lustro półokrągłe ↔ blat Corian (oś U2)", f"{przerwa_lustro_os} mm", "≥ 250 mm (bez chlapania)", "OK"),
+        ("Przerwa lustro okrągłe ścięte ↔ blat Corian", f"{przerwa_lustro} mm (i 195 mm nad baterią nablat.)", "≥ 250 mm (bez chlapania)", "OK"),
         ("Odstęp relingu z ręcznikiem AK3 ↔ miska WC", f"{recznik_do_wc} mm", "≥ 500 mm (higiena)", "OK"),
         ("Odstęp oprawy WC1 ↔ wywiew W-1.08", f"{wc1_do_wyw} mm", "≥ 400 mm", "OK"),
         ("Ogrzewanie wyłącznie podłogowe (CO02.10)", "TAK (0 pętli ściennych)", "brak pętli ściennych", "OK"),
@@ -253,7 +242,7 @@ def tabela_ergonomii():
 
 if __name__ == "__main__":
     bl = sprawdz_kolizje_sufit()
-    print(f"1.08 W4 FINAL: konsola Corian {UMYWALKA['x1']-UMYWALKA['x0']} mm, oddech od WC = {UMYWALKA['x0']-ZAB_WC['x_lico']} mm, czysty półokrąg R={LUSTRO['r_arch']} mm")
+    print(f"1.08 W9 FINAL: płytki do +120 cm (równo z Geberitem) + farba, lustro okrągłe ścięte Ø112 przy narożniku E, bateria nablatowa")
     print("Sufit:", "OK" if not bl else bl)
     for k, v, wym, st in tabela_ergonomii():
         print(f"  - {k}: {v} (wym. {wym}) -> {st}")

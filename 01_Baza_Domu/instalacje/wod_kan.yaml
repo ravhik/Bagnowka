@@ -155,7 +155,7 @@ sanitarne:
     zrodlo: PW IS + E5-06 + W2 2026-12-25
   U2:
     pom: '1.08'
-    opis: Umywalka Corian Glacier White (konsola 96 cm, bateria podtynkowa, oś 13010)
+    opis: Umywalka Corian Glacier White (konsola 96 cm, bateria nablatowa stojąca PVD, oś 13010)
     xy:
     - 13010
     - -11620

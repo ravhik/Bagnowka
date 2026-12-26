@@ -12,14 +12,14 @@
 | `TP03` | H | 12300, -11030, 0 | N | TS07 | — / → TS07 wejście FS | Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny |
 | `TS07` | H | 12320, -10044, 1450 | S | LS02 | — (24 V z LS) / → LS02 strefa Z4 (sterujący) | Czujnik temperatury / termostat ukryty w puszce pod zaślepką (w osi z KL9) — STERUJĄCY strefę LS02.Z4 (1.08, wyłącznie podłogówka CO02.10) |
 | `WC1` | L | 13010, -11050, 2800 | SUFIT | RPral | RPral-Q03 / IO2.DO08 | downlight 36° • Oś umywalki (blat 153 cm, oś 13,01); 0,14 m przed krawędzią blatu — umywalka i twarz przy lustrze; nie nad głową na WC |
-| `WC2` | L | 12950, -11280, 545 | N | RPral | RPral-Q02 / PWM1.CH3-4 | LED 2700K 2-strefowy (CH3: WC2a pod lewitującą konsolą 96 cm h+545 IP65 nocny; CH4: WC2b ramka Γ przy ryflach +850..+2780 + szczelina pod szafką Geberitu h+1210), ≤30 W |
-| `WC3` | L | 13010, -11600, 1860 | N | RPral | RPral-Q03 / IO2.DO08 | Bezramowe lustro półokrągłe 180° (R=69 cm, +117..+255) wychodzące wprost ze ściany E (46,7 cm nad blatem i 31,7 cm nad baterią w osi U2!) z miękkim HALO LED 3000K CRI≥95 |
+| `WC2` | L | 12950, -11280, 545 | N | RPral | RPral-Q02 / PWM1.CH3-4 | LED 2700K/3000K 2-strefowy (CH3: WC2a pod lewitującą konsolą 96 cm h+545 IP65 nocny; CH4: WC3 ściemniane obwodowe HALO LED za okrągłym ściętym lustrem Ø112 przy narożniku E, BEZ LED nad Geberitem!), ≤30 W |
+| `WC3` | L | 13035, -11600, 1780 | N | RPral | RPral-Q02 / PWM1.CH4 | Designerskie bezramowe lustro okrągłe ścięte Ø 112 cm (R=56 cm, ścięte 16 cm NIE przez środek — prosta krawędź przylega do narożnika ściany E, szer. 96 cm równo z konsolą, +122..+234 cm na malowanej ścianie 2 cm nad płytkami — ZERO chlapania!) z ściemnianym HALO LED 3000K CRI≥95 |
 | `ZA03` | T | 13000, -11430, 0 | N | SATEL | — (SATEL) / Z36 | Czujnik zalania, umywalka; sygnał do odcięcia wody. |
 
 ## 2. Instalacje sanitarne WOD-KAN (2 przyborów)
 | ID | Przybór | DN [mm] | ZW / CW / Cyrk. | h [mm] | Pion | Źródło |
 |---|---|---|---|---|---|---|
-| `U2` | Umywalka Corian Glacier White (konsola 96 cm, bateria podtynkowa, oś 13010) | DN40 | TAK / TAK / TAK | 550 | Kolektor K2 | E5-06 WS-E5-38 + W3 2026-12-25 |
+| `U2` | Umywalka Corian Glacier White (konsola 96 cm, bateria nablatowa stojąca PVD, oś 13010) | DN40 | TAK / TAK / TAK | 550 | Kolektor K2 | E5-06 WS-E5-38 + W3 2026-12-25 |
 | `WC2` | Miska WC Geberit Acanto rimless (gładka ceramika jak w 1.05) na stelażu Geberit Duofix z AAV | DN110 | TAK / — / — | 1000 | Kolektor K2 | PW IS + E5-06 + W2 2026-12-25 |
 
 ## 3. Ogrzewanie podłogowe / ścienne i chłodzenie (1 pętli)

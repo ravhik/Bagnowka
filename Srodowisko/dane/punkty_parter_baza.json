@@ -262,9 +262,9 @@
       "PWM1.CH3-4",
       "RPral-Q02",
       "C061",
-      "LED 2700K 2-strefowy (CH3: WC2a pod lewitującą konsolą 96 cm h+545 IP65 nocny; CH4: WC2b ramka Γ przy ryflach +850..+2780 + szczelina pod szafką Geberitu h+1210), ≤30 W",
+      "LED 2700K/3000K 2-strefowy (CH3: WC2a pod lewitującą konsolą 96 cm h+545 IP65 nocny; CH4: WC3 ściemniane obwodowe HALO LED za okrągłym ściętym lustrem Ø112 przy narożniku E, BEZ LED nad Geberitem!), ≤30 W",
       "RPral",
-      "W4 2026-12-26",
+      "W9 2026-12-26",
       "Spójny z 1.05, bez sufitu podwieszanego"
     ],
     "S1a": [
@@ -3756,16 +3756,16 @@
     "WC3": [
       "1.08",
       "L",
-      13010,
+      13035,
       -11600,
-      1860,
-      "IO2.DO08",
-      "RPral-Q03",
+      1780,
+      "PWM1.CH4",
+      "RPral-Q02",
       "D-WC3",
-      "Bezramowe lustro półokrągłe 180° (R=69 cm, +117..+255) wychodzące wprost ze ściany E (46,7 cm nad blatem i 31,7 cm nad baterią w osi U2!) z miękkim HALO LED 3000K CRI≥95",
+      "Designerskie bezramowe lustro okrągłe ścięte Ø 112 cm (R=56 cm, ścięte 16 cm NIE przez środek — prosta krawędź przylega do narożnika ściany E, szer. 96 cm równo z konsolą, +122..+234 cm na malowanej ścianie 2 cm nad płytkami — ZERO chlapania!) z ściemnianym HALO LED 3000K CRI≥95",
       "RPral",
-      "W4 2026-12-26",
-      "P-160: LED z WC1; mata lustra niepotrzebna w WC bez prysznica"
+      "W9 2026-12-26",
+      "Ściemniane na PWM1.CH4 (dzień 100%, wieczór SPA 75%, noc 12%); mata grzewcza niepotrzebna w WC bez prysznica"
     ],
     "Gr4": [
       "1.15",
@@ -5083,15 +5083,15 @@
     ],
     "WC3": [
       "1.08",
-      "Lustro półokrągłe 180° R69 ze ściany E HALO LED",
-      "1600",
-      "16,0",
+      "Lustro okrągłe ścięte Ø112 (szer. 96 przy E) HALO LED",
+      "1800",
+      "18,0",
       "3000 K",
       "≥ 95",
       "IP44",
-      "IO2.DO08",
-      "RPral-Q03",
-      "Bezramowe lustro — czysty półokrąg 180° R=69 cm ze ściany E (h 1,17–2,55, 46,7 cm nad blatem w osi U2) z obwodowym HALO LED"
+      "PWM1.CH4",
+      "RPral-Q02",
+      "Designerskie bezramowe okrągłe lustro Ø 112 cm ścięte 16 cm przy narożniku E (h +1,22..+2,34 na malowanej ścianie nad płytkami) z ściemnianym HALO LED"
     ],
     "WC1": [
       "1.08",
@@ -5295,7 +5295,7 @@
       "IP65/IP44",
       "PWM1.CH3-4",
       "RPral-Q02",
-      "LED 2700K 2-strefowy: CH3 pod konsolą 96 cm (nocny IP65) + CH4 pionowa linia LED przy ryflach, górny pas ryfli i szczelina pod szafką Geberitu, ≤30 W"
+      "LED 2700K/3000K 2-strefowy: CH3 pod konsolą 96 cm (nocny IP65) + CH4 ściemniane obwodowe HALO LED za okrągłym ściętym lustrem Ø112 przy E (bez LED nad Geberitem), ≤30 W"
     ],
     "Śl2": [
       "1.12",

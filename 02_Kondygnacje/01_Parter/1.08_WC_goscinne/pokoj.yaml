@@ -2,7 +2,7 @@ pomieszczenie: '1.08'
 nazwa: WC gościnne
 kondygnacja: Parter
 powierzchnia_m2: 2.85
-status: "PROJEKT_W4 (FINAL, 100% spójny z 1.05: lewitująca konsola Corian 96 cm / 30 cm wys. + bateria podtynkowa + czysty półokrąg R69 HALO + reling AK3 w strefie 57 cm + ramka Γ LED ryfli + monolit Geberit ze szczeliną LED)"
+status: "PROJEKT_W9 (FINAL, przytulny minimalizm spójny z 1.05: płytki piaskowy gres 120×60 na ścianach tylko do +120 cm równo z Geberitem + wyżej farba kaszmir, lewitująca konsola Corian 96 cm + stojąca bateria nablatowa PVD + okrągłe ścięte lustro Ø112 przy narożniku E z HALO LED + reling AK3 + czysty monolit Geberit bez LED-a)"
 posadzka:
   kod: P5
   mat: plytka_laz
@@ -25,7 +25,7 @@ meble:
   - 1150
   - 2800
   - E
-  - "Monolityczna zabudowa Geberit (gł. 22 cm, 1:1 jak nad WC w 1.05): gres 120×60 (0–120) + architektoniczna szczelina LED 2700K (+120..122,6) + 3-frontowa szafka dąb F2 tip-on do sufitu (+122,6..278,5, 5 półek na środki czystości, zapas 30+ rolek papieru i ręczniki)"
+  - "Monolityczna zabudowa Geberit (gł. 22 cm, BEZ LED-a nad Geberitem): gres 120×60 (0–120) + czysty styk stolarski 4 mm + 3-frontowa szafka dąb F2 tip-on do sufitu (+120,4..278,5, 5 półek na środki czystości, zapas 30+ rolek papieru i ręczniki)"
   - I
   - SAN-STELAZ-WC
   W02:
@@ -49,6 +49,6 @@ meble:
   - 440
   - 850
   - N
-  - "Ultrasmukła lewitująca konsola 96 cm (wys. 30 cm, +54,5 cm nad podłogą!): monoblok Corian Glacier White + bateria podtynkowa ścienna Hansgrohe stal szczotk. (mieszacz po prawej!) + 24 cm szuflada dąb F2 (organizer gościnny) + LED WC2a + portal ryfli 3D w ramce Γ LED WC2b + bezramowe lustro półokrągłe 180° R=69 cm HALO LED WC3 + poziomy reling 30 cm AK3 w 57 cm strefie gładkiego gresu"
+  - "Ultrasmukła lewitująca konsola 96 cm (wys. 30 cm, +54,5 cm nad podłogą!): monoblok Corian Glacier White + stojąca bateria nablatowa Hansgrohe stal szczotk. PVD (jak w 1.05!) + 24 cm szuflada dąb F2 (organizer gościnny) + LED WC2a + płytki do +120 cm i aksamitna farba kaszmir wyżej + bezramowe okrągłe lustro ścięte Ø112 cm (prosta krawędź przy narożniku E, szer. 96 cm, +122..+234 cm, ściemniane HALO LED WC3) + poziomy reling 30 cm AK3 w 57 cm strefie"
   - I
   - SAN-UMYW-CORIAN96

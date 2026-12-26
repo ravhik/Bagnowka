@@ -975,7 +975,7 @@ produkty:
   SH-PANEL-8:
     kat: SmartHome
     prod: ALLNET / EVI
-    model: EVI-YZ08P 8″ PoE podtynkowy w ramce 206×131 (HA1 w ZS-0)
+    model: EVI-YZ08P 8″ PoE podtynkowy w ramce 206×131 (HA1 na ścianie WC od jadalni)
     wym: 200×25×125
     mat: szkło + czarne aluminium
     cena_pln: 1350
@@ -1726,9 +1726,8 @@ meble:
   - 1150
   - 2800
   - E
-  - 'Monolityczna zabudowa Geberit (gł. 22 cm, 1:1 jak nad WC w 1.05): gres 120×60 (0–120) + architektoniczna szczelina LED
-    2700K (+120..122,6) + 3-frontowa szafka dąb F2 tip-on do sufitu (+122,6..278,5, 5 półek na środki czystości, zapas 30+
-    rolek papieru i ręczniki)'
+  - 'Monolityczna zabudowa Geberit (gł. 22 cm, BEZ LED-a nad Geberitem): gres 120×60 (0–120) + czysty styk stolarski 4 mm
+    + 3-frontowa szafka dąb F2 tip-on do sufitu (+120,4..278,5, 5 półek na środki czystości, zapas 30+ rolek papieru i ręczniki)'
   - I
   - SAN-STELAZ-WC
   W02:
@@ -1753,10 +1752,10 @@ meble:
   - 440
   - 850
   - N
-  - 'Ultrasmukła lewitująca konsola 96 cm (wys. 30 cm, +54,5 cm nad podłogą!): monoblok Corian Glacier White + bateria podtynkowa
-    ścienna Hansgrohe stal szczotk. (mieszacz po prawej!) + 24 cm szuflada dąb F2 (organizer gościnny) + LED WC2a + portal
-    ryfli 3D w ramce Γ LED WC2b + bezramowe lustro półokrągłe 180° R=69 cm HALO LED WC3 + poziomy reling 30 cm AK3 w 57 cm
-    strefie gładkiego gresu'
+  - 'Ultrasmukła lewitująca konsola 96 cm (wys. 30 cm, +54,5 cm nad podłogą!): monoblok Corian Glacier White + stojąca bateria
+    nablatowa Hansgrohe stal szczotk. PVD (jak w 1.05!) + 24 cm szuflada dąb F2 (organizer gościnny) + LED WC2a + płytki do
+    +120 cm i aksamitna farba kaszmir wyżej + bezramowe okrągłe lustro ścięte Ø112 cm (prosta krawędź przy narożniku E, szer.
+    96 cm, +122..+234 cm, ściemniane HALO LED WC3) + poziomy reling 30 cm AK3 w 57 cm strefie'
   - I
   - SAN-UMYW-CORIAN96
   E10a:
@@ -2867,7 +2866,7 @@ sanitarne:
     zrodlo: PW IS + E5-06 + W2 2026-12-25
   U2:
     pom: '1.08'
-    opis: Umywalka Corian Glacier White (konsola 96 cm, bateria podtynkowa, oś 13010)
+    opis: Umywalka Corian Glacier White (konsola 96 cm, bateria nablatowa stojąca PVD, oś 13010)
     xy:
     - 13010
     - -11620
@@ -2965,7 +2964,7 @@ ogrzewanie:
     dl_m: 77.4
     q_w: 388
     chlodz: true
-    ts: TS10
+    ts: TS09
     listwa: LS01.Z3
     strefa_rect:
     - 2660
@@ -3270,17 +3269,18 @@ smarthome_pt02:
 - szafa: R-AUT
   modul: R-AUT/IO1
   typ: boneIO ESP 32x10A
-  zajetosc: DI 13/32 • DO 12/32
-  rez_pct: 59.4
+  zajetosc: DI 15/32 • DO 13/32
+  rez_pct: 53.1
   cel: OK (≥30%)
-  zakres: Kuchnia Ku1/Ku4, śluza Śl1, spiżarnia Sp1/Sp2, PG1, LZ-S/J
+  zakres: Kuchnia Ku1/Ku4, śluza Śl1, spiżarnia Sp1/Sp2, PG1, LZ-S/J; DI14 i DI15 klawisze KL25, DO15 wietrzenie HV02 (P-231)
 - szafa: R-AUT
   modul: R-AUT/IO2
   typ: boneIO ESP 32x10A
-  zajetosc: DI 8/32 • DO 11/32
-  rez_pct: 65.6
+  zajetosc: DI 12/32 • DO 11/32
+  rez_pct: 62.5
   cel: OK (≥30%)
-  zakres: Napędy N5–N8, cyrkulacja CWU GN30, WS02, W7, gniazda na lampki GN84 i GN85 (P-216)
+  zakres: Napędy N5–N8, cyrkulacja CWU GN30, WS02, W7, DI09 i DI10 tace, DI11 KL25.k3, DI12 KT09 (P-231), gniazda na lampki
+    GN84 i GN85 (P-216)
 - szafa: R-AUT
   modul: R-AUT/PWM1
   typ: boneIO Dimmer LED 8CH
@@ -3319,11 +3319,12 @@ smarthome_pt02:
 - szafa: RPral
   modul: RPral/IO1
   typ: boneIO ESP 32x10A (P-19)
-  zajetosc: DI 19/32 • DO 10/32
-  rez_pct: 40.6
+  zajetosc: DI 15/32 • DO 10/32
+  rez_pct: 53.1
   cel: OK (≥30%)
   zakres: K1 wiatrołap, K4 korytarz, KN-P1/P2, Pr1 pralnia; 1.04 — DO06 G1 (SW1 DIM2), DO07 LN01/LN01b, DO09 GN8a, DO10 K-3D,
-    DO11 G6; DI09 SATEL PIR02, DI10–DI13 gabinet, DI14 BOOST pralni, DI15–DI19 łączniki KL27 i KL28 oraz czujnik holu 1.02
+    DO11 G6; DI09 SATEL PIR02, DI10–DI13 gabinet, DI14 BOOST pralni, DI15 klawisz KL27, DI16 i DI17 czujniki MW6 i MW2 holu
+    1.02
 - szafa: RPral
   modul: RPral/IO2
   typ: boneIO ESP 32x10A (P-19)

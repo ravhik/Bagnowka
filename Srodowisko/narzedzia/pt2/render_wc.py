@@ -259,6 +259,7 @@ def materialy(pora):
         "gres_ew":  gres_120x60("GresScianaEW", "DCD4C8", "D3CABC", "BEB6AA", "yz", szorst=0.38),
         "ryfel":    gres_120x60("PlytkaRyflowana", "D4CABB", "C9BEB0", "B5AA9B", "xz", szorst=0.36),
         "sufit":    tynk("SufitMonolit", "F4F1EC"),
+        "farba_sc": tynk("FarbaScianaKaszmir", "E5DDD1"),
         "dab":      drewno("F2_DabFornir", "BC9467", "z", 0.42),
         "dab_poz":  drewno("F2_DabPoziom", "BC9467", "y", 0.44),
         "corian":   lakier("CorianGlacierWhite", "F5F3EF", szorst=0.20, powl=0.24, sss=0.06, ao=0.10),
@@ -479,16 +480,25 @@ def rolka_papieru(name, xc, yc, zc, r_out, r_in, wys, m_pap, m_tekt, os_="z", li
 
 # ====================================================================== 3. Powłoka pomieszczenia i ściany 1.08
 def powloka(M_):
+    hp = D.H_PLYTKI  # 1200 mm — jednolita linia płytek na wszystkich ścianach równo z zabudową Geberitu!
+    # Cieniutki uskok 5 mm między płytką (0..1200) a gładką matową malowaną ścianą (+1200..+2800) + estetyczna listwa 2 mm
     box("Posadzka", (D.XW - 20, D.YS - 20, -30, D.XE + 20, D.YN + 20, 0), M_["gres_pod"], bevel=0)
     box("Sufit_monolit", (D.XW - 40, D.YS - 40, D.H, D.XE + 40, D.YN + 40, D.H + 140), M_["sufit"], bevel=0)
-    box("Sciana_W_mur", (D.XW - 135, D.YS - 120, 0, D.XW_G, D.YN + 120, D.H), M_["gres_ew"], bevel=0)
-    box("Sciana_E", (D.XE_G, D.YS - 120, 0, D.XE + 180, D.YN + 120, D.H), M_["gres_ew"], bevel=0)
+    box("Sciana_W_mur", (D.XW - 135, D.YS - 120, 0, D.XW_G, D.YN + 120, D.H), M_["farba_sc"], bevel=0)
 
-    # Ściana N z drzwiami D-WC (kaszmir + klamka stal szczotkowana)
+    # Ściana E (SW18): 0..1200 piaskowy gres 120×60 + powyżej +1200 ciepła, aksamitna malowana ściana!
+    box("Sciana_E_gres", (D.XE_G, D.YS - 120, 0, D.XE + 180, D.YN + 120, hp), M_["gres_ew"], bevel=1.2)
+    box("Sciana_E_farba", (D.XE_G + 6, D.YS - 120, hp, D.XE + 180, D.YN + 120, D.H), M_["farba_sc"], bevel=0.0)
+    box("Listwa_E_120", (D.XE_G - 0.5, D.YS_G, hp - 1, D.XE_G + 7, D.YN_G, hp + 2), M_["armatura"], bevel=0.4)
+
+    # Ściana N z drzwiami D-WC (kaszmir + klamka stal szczotkowana): gres 0..1200, wyżej ciepła matowa farba!
     dr = D.DRZWI
-    box("Sciana_N_W", (D.XW, D.YN_G, 0, dr["x0"], D.YN + 140, D.H), M_["gres_ns"], bevel=1.0)
-    box("Sciana_N_E", (dr["x1"], D.YN_G, 0, D.XE, D.YN + 140, D.H), M_["gres_ns"], bevel=1.0)
-    box("Sciana_N_nad", (dr["x0"], D.YN_G, dr["z1"], dr["x1"], D.YN + 140, D.H), M_["gres_ns"], bevel=1.0)
+    box("Sciana_N_W_gres", (D.XW, D.YN_G, 0, dr["x0"], D.YN + 140, hp), M_["gres_ns"], bevel=1.0)
+    box("Sciana_N_W_farba", (D.XW, D.YN_G + 6, hp, dr["x0"], D.YN + 140, D.H), M_["farba_sc"], bevel=0.0)
+    box("Listwa_NW_120", (D.ZAB_WC["x_lico"], D.YN_G - 0.5, hp - 1, dr["x0"], D.YN_G + 7, hp + 2), M_["armatura"], bevel=0.4)
+    box("Sciana_N_E_gres", (dr["x1"], D.YN_G, 0, D.XE, D.YN + 140, hp), M_["gres_ns"], bevel=1.0)
+    box("Sciana_N_E_farba", (dr["x1"], D.YN_G + 6, hp, D.XE, D.YN + 140, D.H), M_["farba_sc"], bevel=0.0)
+    box("Sciana_N_nad", (dr["x0"], D.YN_G + 6, dr["z1"], dr["x1"], D.YN + 140, D.H), M_["farba_sc"], bevel=0.0)
     box("Drzwi_osc_W", (dr["x0"] - 48, D.YN_G - 14, 0, dr["x0"] + 42, D.YN + 135, dr["z1"] - 42), M_["drzwi"], bevel=2.0)
     box("Drzwi_osc_E", (dr["x1"] - 42, D.YN_G - 14, 0, dr["x1"] + 48, D.YN + 135, dr["z1"] - 42), M_["drzwi"], bevel=2.0)
     box("Drzwi_osc_G", (dr["x0"] - 48, D.YN_G - 14, dr["z1"] - 42, dr["x1"] + 48, D.YN + 135, dr["z1"] + 54), M_["drzwi"], bevel=2.0)
@@ -500,57 +510,27 @@ def powloka(M_):
     walec("Drzwi_wc_roz", (kx, 940), 21, D.YN + 14, D.YN + 23, M_["armatura"], os_="y")
     box("Drzwi_wc_pokr", (kx - 6, D.YN - 4, 924, kx + 6, D.YN + 16, 956), M_["armatura"], bevel=2.0)
 
-    # Ściana S (SW19b) — czysta 2-strefowa kompozycja:
-    # 1) Lewa strefa (x=11905..12456) i dół pod konsolą (0..785): spokojny, gładki piaskowy gres 120×60 (łatwe mycie!)
-    # 2) Wbudowana PIONOWA LINIA ŚWIATŁA LED 2700K (x=12456..12472, z=24..2775 mm) w profilu aluminiowym!
-    # 3) Prawa strefa nad konsolą (96 cm, x=12475..13435, z=785..2775): pionowe ryfle 3D + górny LED myjący ryfle!
-    ry = D.RYFLE_S
-    box("Sciana_S_gres_L", (D.XW, D.YS - 120, 0, ry["x0"] - 18, D.YS_G + 6, D.H), M_["gres_ns"], bevel=0.8)
-    box("Sciana_S_gres_D", (ry["x0"] - 20, D.YS - 120, 0, D.XE, D.YS_G + 6, ry["z0"] + 6), M_["gres_ns"], bevel=0.0)
-    box("Sciana_S_tlo_R", (ry["x0"] - 20, D.YS - 120, ry["z0"], D.XE, D.YS_G - 2, D.H), M_["ryfel"], bevel=0)
-
-    # Pionowy wpuszczany profil LED 2700K — CZYSTA RAMKA ŚWIETLNA Γ (od blatu Corian +850 do +2775, ZERO ogonka pod szafką!)
-    box("LED_Vert_ramka", (ry["x0"] - 18, D.YS_G - 2, ry["led_vert_z0"], ry["x0"] - 1, D.YS_G + 10, D.H), M_["stal_c"], bevel=0)
-    box("LED_Vert_pasek", (ry["x0"] - 15, D.YS_G + 4, ry["led_vert_z0"] + 2, ry["x0"] - 4, D.YS_G + 11, ry["z1"]), M_["led_arch"], bevel=0)
-
-    # Pionowe ryfle 3D (96 cm od podłogi 0 do +2775 mm!)
-    me = bpy.data.meshes.new("Ryfle_S_3D")
-    bm = bmesh.new()
-    rz_h = ry["z1"] - ry["z0"]
-    rz_mid = (ry["z0"] + ry["z1"]) * 0.5
-    x = ry["x0"] + 12
-    while x < ry["x1"] - 8:
-        bmesh.ops.create_cube(
-            bm, size=1.0,
-            matrix=Matrix.Translation((x * MM, (D.YS_G + 5) * MM, rz_mid * MM))
-            @ Matrix.Diagonal((18 * MM, 10 * MM, rz_h * MM, 1.0)),
-        )
-        x += ry["ryfel_skok"]
-    bmesh.ops.bevel(bm, geom=list(bm.edges), offset=2.8 * MM, segments=2, affect="EDGES")
-    bm.to_mesh(me)
-    bm.free()
-    o_ryf = bpy.data.objects.new("Ryfle_S_3D", me)
-    bpy.context.collection.objects.link(o_ryf)
-    o_ryf.data.materials.append(M_["ryfel"])
-    _wygladz(o_ryf)
-
-    # Górny minimalistyczny profil przyścienny LED 2700K na szczycie portalu ryfli (+2778..+2800)
-    box("LED_Ryfel_obud", (ry["x0"] - 18, D.YS_G + 14, 2776, ry["x1"], D.YS_G + 34, D.H), M_["oprawa_ob"], bevel=0.8)
-    box("LED_Ryfel_pasek", (ry["x0"] - 4, D.YS_G + 4, 2778, ry["x1"] - 8, D.YS_G + 15, 2790), M_["led_arch"], bevel=0)
+    # Ściana S (SW19b): 0..1200 piaskowy gres 120×60 (chroni konsolę, baterię nablatową i ręcznik AK3!)
+    # +1200..+2800 ciepła aksamitna matowa ściana (idealne, czyste tło dla okrągłego ściętego lustra z HALO LED!).
+    box("Sciana_S_gres", (D.XW, D.YS - 120, 0, D.XE, D.YS_G, hp), M_["gres_ns"], bevel=1.2)
+    box("Sciana_S_farba", (D.XW, D.YS - 120, hp, D.XE, D.YS_G - 6, D.H), M_["farba_sc"], bevel=0.0)
+    box("Listwa_S_120", (D.ZAB_WC["x_lico"], D.YS_G - 7, hp - 1, D.XE_G, D.YS_G + 0.5, hp + 2), M_["armatura"], bevel=0.4)
 
 
-# ====================================================================== 4. Monolityczna zabudowa Geberit (1:1 jak w 1.05!) + szczelina LED
+# ====================================================================== 4. Monolityczna zabudowa Geberit — CZYSTY STYK 4 mm BEZ LED-a!
 def zabudowa_wc(M_, otwarta=False):
     z = D.ZAB_WC
     xl = z["x_lico"]  # 11905
+    hp = D.H_PLYTKI   # 1200 mm
 
-    # Ciągła gładka ścianka gresowa od S do -11194 (zero uskoków!)
-    box("ZabW_bok_S", (D.XW_G, z["y_bok_s0"], 0, xl, z["y_bok_s1"], D.H), M_["gres_ew"], bevel=1.0)
-    # Dolna zabudowa Geberit (0..1200) w gładkim piaskowym gresie 120×60 (ZERO kasetek/dziur w płytce!)
-    box("ZabW_Geberit_dol", (D.XW_G, z["y0"], 0, xl, z["y1"], z["z_stelaz"]), M_["gres_ew"], bevel=1.5)
-    # Architektoniczna cofnięta szczelina cieniowa (+1200..+1226) z ukrytym ciepłym LED 2700K pod lewitującą szafką!
-    box("ZabW_szczelina_tyl", (D.XW_G, z["y0"], z["z_szczelina0"], xl - 32, z["y1"], z["z_szczelina1"]), M_["blenda_c"], bevel=0)
-    box("LED_Geberit_szczelina", (xl - 26, z["y0"] + 16, z["z_szczelina1"] - 7, xl - 14, z["y1"] - 16, z["z_szczelina1"]), M_["led_arch"], bevel=0)
+    # Ścianka boczna W od S do -11194: gres 0..1200 (równo z Geberitem!), wyżej ciepła matowa farba!
+    box("ZabW_bok_S_gres", (D.XW_G, z["y_bok_s0"], 0, xl, z["y_bok_s1"], hp), M_["gres_ew"], bevel=1.2)
+    box("ZabW_bok_S_farba", (D.XW_G, z["y_bok_s0"], hp, xl - 6, z["y_bok_s1"], D.H), M_["farba_sc"], bevel=0.0)
+    box("Listwa_WS_120", (xl - 7, z["y_bok_s0"], hp - 1, xl + 0.5, z["y_bok_s1"], hp + 2), M_["armatura"], bevel=0.4)
+    # Dolna zabudowa Geberit (0..1200) w gładkim piaskowym gresie 120×60
+    box("ZabW_Geberit_dol", (D.XW_G, z["y0"], 0, xl, z["y1"], z["z_stelaz"]), M_["gres_ew"], bevel=1.2)
+    # Czysta, cienka 4 mm spoina cieniowa (+1200..+1204) — BEZ LED-a nad Geberitem!
+    box("ZabW_spoina_cien", (D.XW_G, z["y0"], z["z_stelaz"], xl - 14, z["y1"], z["z_szafka0"]), M_["blenda_c"], bevel=0)
 
     # CZYSTY MONOLIT 3-frontowej szafki dębowej F2 tip-on DO SUFITU (+1226..+2785, 5 półek!)
     s0, s1 = z["z_szafka0"], z["z_szafka1"]
@@ -706,9 +686,9 @@ def zabudowa_umywalkowa(M_):
     # LED nocny WC2a pod całą lewitującą konsolą 96 cm (+440 mm)!
     box("LED_WC2a_profil", (u["szafka_x0"] + 24, u["y1"] - 82, u["z_szafka0"] - 8, u["szafka_x1"] - 24, u["y1"] - 64, u["z_szafka0"]), M_["led_noc"], bevel=0)
 
-    # Monoblok CORIAN GLACIER WHITE 96×44×6,5 cm (+785..+850) ze zintegrowaną bezspoinowo misą!
+    # Monoblok CORIAN GLACIER WHITE 96×44×6,5 cm (+785..+850) ze zintegrowaną bezspoinowo misą + tylna półka 96 mm pod baterię nablatową!
     mw, md, mh = u["misa_w"], u["misa_d"], u["misa_h"]
-    y_m0 = u["y0"] + 58           # wąski pas tylny (bateria jest PODTYNKOWA ścienna — zero dziur w blacie!)
+    y_m0 = u["y0"] + 96           # 96 mm tylna półka na stojącą baterię nablatową (100% spójnie z 1.05!)
     y_m1 = y_m0 + md
     z_top = u["z_blat1"]          # 850
     z_bot = u["z_blat0"]          # 785
@@ -727,22 +707,64 @@ def zabudowa_umywalkowa(M_):
     box("Misa_F", (mx0, y_m1 - 4, zd, mx1, y_m1 + 14, z_top - 4), M_["corian"], bevel=3.0)
     walec("Misa_korek", (ax, (y_m0 + y_m1) / 2.0), 23, zd - 1, zd + 3, M_["armatura"], os_="z", seg=32)
 
-    # PODTYNKOWA BATERIA ŚCIENNA HANSGROHE (stal szczotkowana PVD — mieszacz po PRAWEJ ręce stojącego x=12905!)
-    bz = u["bateria_z"]           # +1000 mm
-    mx = u["mieszacz_x"]          # 12905 (-105 mm od osi = prawa ręka osoby stojącej przed umywalką!)
-    by_s = D.YS_G + 8
-    walec("Bat_roz_wyl", (ax, bz), 30, by_s, by_s + 12, M_["armatura"], os_="y", seg=32)
-    walec("Bat_wylewka", (ax, bz), 11, by_s + 10, by_s + 210, M_["armatura"], os_="y", seg=28)
-    walec("Bat_perlator", (ax, by_s + 196), 10, bz - 16, bz, M_["armatura"], os_="z", seg=24)
-    walec("Bat_roz_miesz", (mx, bz), 30, by_s, by_s + 12, M_["armatura"], os_="y", seg=32)
-    walec("Bat_miesz_korp", (mx, bz), 19, by_s + 10, by_s + 52, M_["armatura"], os_="y", seg=28)
-    walec("Bat_dzwignia", (mx, by_s + 44), 6.5, bz, bz + 74, M_["armatura"], os_="z", seg=20)
+    # STOJĄCA BATERIA NABLATOWA HANSGROHE FINORIS / REBRIS S (stal szczotkowana PVD — jak w 1.05, 100% czysta ściana!)
+    by_b = u["bateria_y"]         # YS_G + 52 (-11582 mm)
+    walec("Bat_podstawa", (ax, by_b), 24, z_top - 1, z_top + 6, M_["armatura"], os_="z", seg=36)
+    walec("Bat_korpus", (ax, by_b), 19, z_top + 4, z_top + 158, M_["armatura"], os_="z", seg=36)
+    walec("Bat_glowica", (ax, by_b), 18.5, z_top + 156, z_top + 170, M_["stal_c"], os_="z", seg=36)
+    # Smukła pozioma wylewka z lekko wyprofilowanym perlatorem skierowanym w misę
+    box("Bat_wylewka", (ax - 9, by_b + 8, z_top + 114, ax + 9, by_b + 148, z_top + 128), M_["armatura"], bevel=4.5, seg=3)
+    walec("Bat_perlator", (ax, by_b + 136), 8.5, z_top + 105, z_top + 116, M_["armatura"], os_="z", seg=24)
+    # Minimalistyczna dźwignia na górze korpusu
+    box("Bat_dzwignia", (ax - 10, by_b - 12, z_top + 168, ax + 10, by_b + 64, z_top + 175), M_["armatura"], bevel=2.5, seg=2)
 
-    # DESIGNERSKIE BEZRAMOWE LUSTRO — CZYSTY PÓŁOKRĄG 180° (R=74 cm) WYCHODZĄCY ZE ŚCIANY E + HALO LED 3000K!
+    # DESIGNERSKIE BEZRAMOWE LUSTRO OKRĄGŁE ŚCIĘTE (Ø 112 cm, R=56 cm, ścięte NIE przez środek!)
+    # Prosta ścięta krawędź (40 cm od środka = 71,4% R) przylega idealnie do narożnika ściany E (x=XE_G+6 na malowanej ścianie)!
     ls = D.LUSTRO
-    ly0 = D.YS_G + D.RYFLE_S["grub"] + 22  # 22 mm dystansu od ryfli na aksamitną poświatę HALO LED!
-    czysty_polokrag_halo("WC3_Halo_LED", ls["x1"], ly0 - 16, ly0 - 2, ls["zc"], ls["r_arch"] - 18, 22, M_["led_halo"], segs=72)
-    czysty_polokrag_plyta("WC3_Tafla", ls["x1"], ly0, ly0 + 6, ls["zc"], ls["r_arch"], M_["lustro"], segs=72)
+    xc, zc, rad = ls["xc"], ls["zc"], ls["r"]
+    x_wall_e = D.XE_G + 6   # lico malowanej ściany E (+1200..+2800) — prosta krawędź lustra przylega dokładnie do narożnika!
+    y_wall_s = D.YS_G - 6   # lico malowanej ściany S (+1200..+2800)
+    d_m = ls["dystans"]     # 22 mm dystansu od malowanej ściany S
+    t_m = 6                 # 6 mm kryształowe bezramowe szkło
+
+    def _clipped_circle_pts(xc_, zc_, r_, x_cut, segs=96):
+        """Okrąg ścięty pionową prostą krawędzią x=x_cut (x_cut > xc_ -> ucięta prawa część przy narożniku E)."""
+        cos_a = max(-1.0, min(1.0, (x_cut - xc_) / r_))
+        a_cut = math.acos(cos_a)  # np. ~44° -> pełny łuk od +a_cut do 2*pi - a_cut (~272°!)
+        pts = []
+        for i in range(segs + 1):
+            a = a_cut + (2.0 * math.pi - 2.0 * a_cut) * i / segs
+            pts.append((xc_ + r_ * math.cos(a), zc_ + r_ * math.sin(a)))
+        return pts
+
+    def _plyta_sciete_kolo(nm, xc_, zc_, r_, x_cut, y_b, y_f, mat):
+        pts = _clipped_circle_pts(xc_, zc_, r_, x_cut)
+        bm = bmesh.new()
+        vb = [bm.verts.new((px * MM, y_b * MM, pz * MM)) for px, pz in pts]
+        vf = [bm.verts.new((px * MM, y_f * MM, pz * MM)) for px, pz in pts]
+        bm.faces.new(vf)
+        bm.faces.new(list(reversed(vb)))
+        n = len(pts)
+        for i in range(n):
+            j = (i + 1) % n
+            bm.faces.new([vf[i], vb[i], vb[j], vf[j]])
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        me = bpy.data.meshes.new(nm)
+        bm.to_mesh(me)
+        bm.free()
+        o = bpy.data.objects.new(nm, me)
+        bpy.context.collection.objects.link(o)
+        o.data.materials.append(mat)
+        for p in o.data.polygons:
+            p.use_smooth = False
+        return o
+
+    y_b = y_wall_s + d_m
+    # Bezramowa kryształowa tafla ściętego okręgu (100% płaskie odbicie, prosta krawędź dokładnie przy narożniku E!)
+    _plyta_sciete_kolo("WC3_Tafla_ScieteKolo", xc, zc, rad, x_wall_e, y_b, y_b + t_m, M_["lustro"])
+    # Cofnięty o 20 mm obwodowy dyfuzor HALO LED 3000K + cofnięty o 42 mm dystans montażowy
+    _plyta_sciete_kolo("WC3_Halo_LED", xc, zc, rad - 20, x_wall_e - 8, y_wall_s + 5, y_b - 2, M_["led_halo"])
+    _plyta_sciete_kolo("WC3_Dystans", xc, zc, rad - 44, x_wall_e - 18, y_wall_s, y_b - 1, M_["blenda_c"])
 
     # Minimalistyczna dekoracja na lewej krawędzi monobloku Corian (spójna z 1.05 — bez kaktusów i bibelotów!)
     tx = 12610
@@ -756,8 +778,8 @@ def zabudowa_umywalkowa(M_):
 def akcesoria_i_osprzet(M_, pora):
     # AK3: Elegancki poziomy reling 30 cm ze stali szczotkowanej PVD na gładkim gresie ściany S (h=+92 cm, obok umywalki!)
     ak3 = D.AKCESORIA[2]
-    y_s = D.YS_G + 6
-    y_bar = y_s + 62
+    y_s = D.YS_G - 1
+    y_bar = D.YS_G + 62
     for tag, rx in (("L", ak3["x0"]), ("P", ak3["x1"])):
         walec(f"Reling_roz_{tag}", (rx, ak3["z"]), 19, y_s, y_s + 9, M_["armatura"], os_="y", seg=28)
         walec(f"Reling_wsp_{tag}", (rx, ak3["z"]), 7, y_s + 7, y_bar, M_["armatura"], os_="y", seg=20)
@@ -765,8 +787,8 @@ def akcesoria_i_osprzet(M_, pora):
     recznik_na_relingu("AK3_recznik", ak3["x0"] + 38, ak3["x1"] - 38, y_bar, ak3["z"], 335, 315, M_["recz_k"])
 
     # GN13: dyskretne gniazdo serwisowe IP44 (Simon 55 Line kaszmir) NISKO na h=+35 cm (czysta ściana nad relingiem!)
-    box("GN13_ramka", (12205 - 42, D.YS_G + 5, 350 - 42, 12205 + 42, D.YS_G + 13, 350 + 42), M_["osprzet"], bevel=1.5)
-    box("GN13_klapka", (12205 - 26, D.YS_G + 12, 350 - 26, 12205 + 26, D.YS_G + 17, 350 + 26), M_["osprzet"], bevel=1.0)
+    box("GN13_ramka", (12205 - 42, D.YS_G - 1, 350 - 42, 12205 + 42, D.YS_G + 8, 350 + 42), M_["osprzet"], bevel=1.5)
+    box("GN13_klapka", (12205 - 26, D.YS_G + 7, 350 - 26, 12205 + 26, D.YS_G + 12, 350 + 26), M_["osprzet"], bevel=1.0)
 
     # Ściana N: GN91 (+45), KL9 (+105), TS07 (+145)
     box("GN91_ramka", (12050 - 42, D.YN_G - 8, 450 - 42, 12050 + 42, D.YN_G + 1, 450 + 42), M_["osprzet"], bevel=1.5)
@@ -774,7 +796,7 @@ def akcesoria_i_osprzet(M_, pora):
     box("KL9_ramka", (12320 - 42, D.YN_G - 8, 1050 - 42, 12320 + 42, D.YN_G + 1, 1050 + 42), M_["osprzet"], bevel=1.5)
     for dx in (-18, 18):
         box(f"KL9_kl_{dx}", (12320 + dx - 14, D.YN_G - 12, 1050 - 26, 12320 + dx + 14, D.YN_G - 7, 1050 + 26), M_["osprzet"], bevel=1.0)
-    box("TS07_ramka", (12320 - 42, D.YN_G - 8, 1450 - 42, 12320 + 42, D.YN_G + 1, 1450 + 42), M_["osprzet"], bevel=1.5)
+    box("TS07_ramka", (12320 - 42, D.YN_G - 2, 1450 - 42, 12320 + 42, D.YN_G + 7, 1450 + 42), M_["osprzet"], bevel=1.5)
 
     # Sufit monolityczny (+2800 mm): downlight WC1, anemostat W-1.08, czujnik MW4
     oprawa_on = pora in ("dzien", "wieczor")
@@ -823,50 +845,45 @@ def swiatla(pora):
         o.rotation_euler = (Vector([v * MM for v in tgt]) - o.location).to_track_quat("-Z", "Y").to_euler()
 
     u = D.UMYWALKA
-    z = D.ZAB_WC
     ls = D.LUSTRO
-    ry = D.RYFLE_S
-    ly_back = D.YS_G + ry["grub"] + 12
+    xc, zc, rad = ls["xc"], ls["zc"], ls["r"]
+    x_wall_e = D.XE_G + 6
+    y_wall_s = D.YS_G - 6
 
-    def halo_polokrag(en, kol):
-        """Aksamitna, równomierna poświata HALO LED za całym czystym półokręgiem 180° (R=74 cm)."""
-        r_h = ls["r_arch"] - 85
-        for ang_deg in (102, 121, 141, 160, 180, 200, 219, 239, 258):
-            a = math.radians(ang_deg)
-            hx = ls["x_arc"] + r_h * math.cos(a)
-            hz = ls["zc"] + r_h * math.sin(a)
-            area(f"Sw_Halo_{ang_deg}", (hx, ly_back + 6, hz), (hx, D.YS_G - 220, hz), 55, 165, en * 0.36, kol=kol)
+    def halo_sciete_kolo(en, kol):
+        """100% JEDWABIŚCIE GŁADKIE obwodowe HALO LED za ściętym okręgiem Ø 112 cm (22 gęste segmenty co ~12°!)."""
+        r_l = rad - 68.0
+        a_cut = math.acos(max(-1.0, min(1.0, (x_wall_e - 28.0 - xc) / r_l)))
+        a_start = a_cut + 0.06
+        a_end = 2.0 * math.pi - a_cut - 0.06
+        n_seg = 22
+        for i in range(n_seg):
+            a = a_start + (a_end - a_start) * (i + 0.5) / n_seg
+            hx = xc + r_l * math.cos(a)
+            hz = zc + r_l * math.sin(a)
+            area(f"Sw_Halo_C_{i}", (hx, y_wall_s + 12, hz), (hx + 55 * math.cos(a), y_wall_s - 240, hz + 55 * math.sin(a)), 50, 110, en * 0.125, kol=kol)
 
     if pora == "dzien":
-        spot("Sw_WC1", (13010, -11050, D.H - 14), (13010, -11350, 850), 52.0, kat=66, kol=temp(3000))
-        area("Sw_Fill_Sufit", (12560, -10600, D.H - 25), (12450, -10900, 900), 850, 850, 20.0, kol=temp(3800))
-        halo_polokrag(13.0, temp(3000))
-        # Pionowa linia światła LED (ramka Γ od blatu +850 do +2775 — zero ogonka pod szafką!)
-        area("Sw_LED_Vert", (ry["led_vert_x"], D.YS_G + 20, 1810), (ry["led_vert_x"], -10400, 1810), 20, 1880, 15.0, kol=temp(2700))
-        area("Sw_Ryfel_Top", ((ry["x0"] + ry["x1"]) * 0.5, D.YS_G + 24, 2772), ((ry["x0"] + ry["x1"]) * 0.5, D.YS_G, 1400), 920, 24, 18.0, kol=temp(2700))
-        area("Sw_Geb_Szcz", (z["x_lico"] - 12, (z["y0"] + z["y1"]) * 0.5, z["z_szczelina0"] + 6), (z["x_lico"] + 240, (z["y0"] + z["y1"]) * 0.5, 450), 1080, 18, 12.0, kol=temp(2700))
-        area("Sw_WC2a_Pod", ((u["szafka_x0"] + u["szafka_x1"]) * 0.5, u["y1"] - 72, u["z_szafka0"] - 14), ((u["szafka_x0"] + u["szafka_x1"]) * 0.5, u["y1"] - 72, 0), 880, 26, 11.0, kol=temp(2700))
+        spot("Sw_WC1", (13010, -11050, D.H - 14), (13010, -11350, 850), 58.0, kat=68, kol=temp(3000))
+        area("Sw_Fill_Sufit", (12560, -10600, D.H - 25), (12380, -10850, 900), 900, 900, 28.0, kol=temp(3800))
+        halo_sciete_kolo(13.0, temp(3000))
+        area("Sw_WC2a_Pod", ((u["szafka_x0"] + u["szafka_x1"]) * 0.5, u["y1"] - 72, u["z_szafka0"] - 14), ((u["szafka_x0"] + u["szafka_x1"]) * 0.5, u["y1"] - 72, 0), 880, 26, 13.0, kol=temp(2700))
         return
 
     if pora == "wieczor":
-        spot("Sw_WC1", (13010, -11050, D.H - 14), (13010, -11350, 850), 15.0, kat=54, kol=temp(3000))
-        halo_polokrag(22.0, temp(3000))
-        area("Sw_LED_Vert", (ry["led_vert_x"], D.YS_G + 20, 1810), (ry["led_vert_x"], -10400, 1810), 20, 1880, 24.0, kol=temp(2700))
-        area("Sw_Ryfel_Top", ((ry["x0"] + ry["x1"]) * 0.5, D.YS_G + 24, 2772), ((ry["x0"] + ry["x1"]) * 0.5, D.YS_G, 1400), 920, 26, 34.0, kol=temp(2700))
-        area("Sw_Geb_Szcz", (z["x_lico"] - 12, (z["y0"] + z["y1"]) * 0.5, z["z_szczelina0"] + 6), (z["x_lico"] + 240, (z["y0"] + z["y1"]) * 0.5, 450), 1080, 18, 18.0, kol=temp(2700))
-        area("Sw_WC2a_Pod", ((u["szafka_x0"] + u["szafka_x1"]) * 0.5, u["y1"] - 72, u["z_szafka0"] - 14), ((u["szafka_x0"] + u["szafka_x1"]) * 0.5, u["y1"] - 72, 0), 880, 26, 18.0, kol=temp(2700))
+        spot("Sw_WC1", (13010, -11050, D.H - 14), (13010, -11350, 850), 26.0, kat=62, kol=temp(3000))
+        area("Sw_Fill_Wieczor", (12560, -10600, D.H - 25), (12560, -11200, 1100), 850, 850, 10.0, kol=temp(3000))
+        halo_sciete_kolo(24.0, temp(3000))
+        area("Sw_WC2a_Pod", ((u["szafka_x0"] + u["szafka_x1"]) * 0.5, u["y1"] - 72, u["z_szafka0"] - 14), ((u["szafka_x0"] + u["szafka_x1"]) * 0.5, u["y1"] - 72, 0), 880, 26, 22.0, kol=temp(2700))
         return
 
     if pora == "noc":
-        area("Sw_WC2a_Noc", ((u["szafka_x0"] + u["szafka_x1"]) * 0.5, u["y1"] - 72, u["z_szafka0"] - 14), ((u["szafka_x0"] + u["szafka_x1"]) * 0.5, u["y1"] - 72, 0), 880, 26, 14.0, kol=temp(2600))
-        area("Sw_LED_Vert_Noc", (ry["led_vert_x"], D.YS_G + 20, 1810), (ry["led_vert_x"], -10400, 1810), 20, 1880, 14.0, kol=temp(2600))
-        area("Sw_Ryfel_Noc", ((ry["x0"] + ry["x1"]) * 0.5, D.YS_G + 24, 2772), ((ry["x0"] + ry["x1"]) * 0.5, D.YS_G, 1400), 920, 26, 12.0, kol=temp(2600))
-        area("Sw_Geb_Noc", (z["x_lico"] - 12, (z["y0"] + z["y1"]) * 0.5, z["z_szczelina0"] + 6), (z["x_lico"] + 240, (z["y0"] + z["y1"]) * 0.5, 450), 1080, 18, 11.0, kol=temp(2600))
-        halo_polokrag(8.0, temp(2700))
+        area("Sw_WC2a_Noc", ((u["szafka_x0"] + u["szafka_x1"]) * 0.5, u["y1"] - 72, u["z_szafka0"] - 14), ((u["szafka_x0"] + u["szafka_x1"]) * 0.5, u["y1"] - 72, 0), 880, 26, 18.0, kol=temp(2600))
+        halo_sciete_kolo(12.0, temp(2700))
 
 
 # ====================================================================== 9. Kadry (pionowe linie przez shift_y!) i rendering
-EV = {"dzien": -0.15, "wieczor": -0.20, "noc": -0.45}
+EV = {"dzien": -0.15, "wieczor": -0.05, "noc": -0.40}
 BALANS = {"dzien": (3650, -18), "wieczor": (3350, -28), "noc": (3200, -32)}
 
 KADRY = {
@@ -874,7 +891,7 @@ KADRY = {
         (13350, -10110, 1380), (12320, -11220, 1150), 16, "dzien", False, 0.0,
     ),
     "02_WC_Umywalka_Lustro_Wieczor": (
-        (12720, -10110, 1320), (12720, -11630, 1240), 16.5, "wieczor", False, 0.0,
+        (12700, -10110, 1340), (12700, -11630, 1280), 16.5, "wieczor", False, 0.0,
     ),
     "03_WC_Zabudowa_Geberit_Dzien": (
         (13350, -10850, 1360), (11860, -10560, 1240), 17, "dzien", False, 0.0,
