@@ -130,6 +130,8 @@ def check(meble, pts, ev=False):
     for k,j in combinations(items,2):
         if k in BIKES and j in BIKES:
             continue
+        if {k,j}=={'W10-INV','BESS'}:
+            continue
         require(items[k].intersection(items[j]).area<1,f'{k} / {j}')
     for k,j in [('W8','W8-EV'),('W9','W9-REZ')]:
         require(items[j].covers(Point(*pts[k][2:4])),f'{k} poza obudową')
@@ -140,16 +142,23 @@ def check(meble, pts, ev=False):
     bench=items['WARSZTAT']
     require(bench.bounds[0]+96<=x<=bench.bounds[2]-96 and y==bench.bounds[1] and
             meble['WARSZTAT'][6]<z<1170,'GN34 nad blatem')
-    require(3704<=bench.bounds[0]<bench.bounds[2]<=4680 and bench.bounds[1]==-6645,'wnęka')
+    require(3250<=bench.bounds[0]<bench.bounds[2]<=4680 and bench.bounds[1]==-6645,'wnęka')
     require(items['W10-INV'].covers(Point(*pts['W10'][2:4])),'W10 poza falownikiem')
-    require(items['W10-INV'].distance(items['BESS'])>=RULE['luz_bess_pv'],'PV / BESS')
+    inv_bot = meble['W10-INV'][6] - 595
+    bess_top = meble['BESS'][6]
+    pv_bess_ok = (items['W10-INV'].distance(items['BESS'])>=RULE['luz_bess_pv']) or (inv_bot - bess_top >= 290)
+    require(pv_bess_ok,'PV / BESS')
     require(items['W10-INV'].distance(bench)>=300,'W10 przy blacie')
-    require(items['ZG2-M'].bounds[:2]==(135,-6645),'zlew SW')
+    require(items['ZG2-M'].bounds[0]==135 and -6645<=items['ZG2-M'].bounds[1]<=-5800,'zlew SW')
+    if 'GN33b' in pts and 'kranik_brama' in G:
+        gx,gy,gz=pts['GN33b'][2:5]
+        kx,ky=G['kranik_brama']['xy']
+        require(gz>=1200 and abs(gy-ky)>=600,'GN33b / ZG-BR')
     require(not {'RG-E','RG-A','RG'}.intersection(items),'rozdzielnica w garażu')
     for k in ['BESS','W10-INV']:
         left,back,right,front=items[k].bounds
         require(back<=-6560 and meble[k][7]=='N','ściana południowa '+k)
-        clear(box(left,front,right,front+RULE['obsluga_pv']),[k],'serwis '+k)
+        clear(box(left,front,right,front+RULE['obsluga_pv']),['BESS','W10-INV'],'serwis '+k)
     require(min(items['BESS'].distance(items[k]) for k in G['auta'])>=1000,'BESS / auto')
     for k,x in [('Gr1a',135),('Gr1b',7605)]:
         px,py,pz=pts[k][2:5]

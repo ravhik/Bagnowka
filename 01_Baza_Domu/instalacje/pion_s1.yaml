@@ -2,11 +2,11 @@
 # Położenie i średnice rur: budynek.yaml, instalacje.piony.S1. Trasy na poddaszu: poddasze_co_PD11.yaml (woda, magistrale_co). Tu tylko podejścia w 1.14.
 # Podejścia pod stropem 1.14 od przewodów projektu T1: poziom osi mm, średnica z otuliną, łamana (x, y).
 podejscia:
-  CO-Z: [2450, 64, [[3500, -8640], [3500, -8450], [2820, -8450], [2820, -8690]]]
-  CO-P: [2380, 64, [[3410, -8620], [3410, -8520], [2885, -8520], [2885, -8620]]]
-  ZW:   [2230, 52, [[3070, -8390], [2940, -8390], [2940, -8690]]]
-  CWU:  [2140, 60, [[3010, -8375], [3010, -8615]]]
-  CYR:  [2050, 48, [[3110, -8339], [3075, -8339], [3075, -8615]]]
+  CO-Z: [2450, 64, [[3455, -8770], [2820, -8770], [2820, -8690]]]
+  CO-P: [2380, 64, [[3545, -8770], [2860, -8770], [2860, -8620], [2885, -8620]]]
+  ZW:   [2230, 52, [[3545, -8770], [2940, -8770], [2940, -8690]]]
+  CWU:  [2140, 60, [[3545, -8770], [3010, -8770], [3010, -8615]]]
+  CYR:  [2050, 48, [[3545, -8770], [3075, -8770], [3075, -8615]]]
 rury: {CO-Z: "PE-Xa / PE-RT-Al 26 × 3", CO-P: "PE-Xa / PE-RT-Al 26 × 3", ZW: "25 × 2,5", CWU: "20 × 2", CYR: "16 × 2"}
 cel: {CO-Z: "CO03, 2.07", CO-P: "CO03, 2.07", ZW: "łazienka 2.03", CWU: "łazienka 2.03", CYR: "łazienka 2.03"}
 # Cztery osłony kablowe Ø75 projektu T1 w tym samym otworze, przesunięte na wschód z [2770, -8815, 3100, -8735], wejście w szczelinę jętki X 3180: [x0, y0, x1, y1]

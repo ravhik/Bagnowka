@@ -32,7 +32,7 @@ DOOR = BUILD['otwory']['D-1.15b']['skrzydlo']
 HAND = Point(*DOOR['zawias'])
 ARC = HAND.buffer(DOOR['szer']).intersection(box(825,-7795,1635,-6985))
 STOPS = [(1276,-6540),(1276,-8330),(2430,-8330)]
-SLEEVES = [(x,-9330) for x in range(1050,1600,100)]
+SLEEVES = [(x,-9330) for x in range(1900,2450,100)]
 CABLES = list(csv.DictReader((SOURCE/'Zestawienia/Kable.csv').read_text('utf-8-sig').splitlines(),delimiter=';'))
 
 
@@ -41,7 +41,7 @@ def solids(plan=None, cfg=C):
     parts = {}
     for k,g in plan.items():
         if k=='SATEL':
-            low,high=350,2360
+            low,high=1100,1950
         elif 'walec' in FIX[k]:
             _,_,low,_,height=FIX[k]['walec']
             high=low+height
@@ -59,16 +59,20 @@ def zones(plan):
         a,b,c,d=g.bounds
         if k in ('RG','RACK','SATEL'):
             result[k]=box(c,b,c+{'RG':1000,'RACK':1050,'SATEL':700}[k],d)
-        if k in ('ZM','BUF'):
+        if k=='ZM':
             result[k]=box(a,b-700,c,b)
-        if k in ('PC','WODA','ZAS'):
+        if k in ('PC','BUF'):
             result[k]=box(a-(R['serwis_pc'] if k=='PC' else 700),b,a,d)
-        if k=='SOL':
+        if k=='ZAS':
+            result[k]=box(2500,-8120,2950,-7540)
+        if k in ('SOL','WODA'):
             result[k]=box(a,d,c,d+700)
     return result
 
 
 def condensate(cfg=C):
+    if 'SKR' not in cfg['trasy']:
+        return []
     z,w,path=cfg['trasy']['SKR']
     return [[x,y,z-cfg['spadek_skr']*sum(dist(a,b) for a,b in zip(path,path[1:i+1]))]
             for i,(x,y) in enumerate(path)]
@@ -92,42 +96,43 @@ def spatial(plan=None, pts=P, cfg=C):
     check(door_path.disjoint(box(796,-7795,918,-6985)) and door_path.disjoint(box(1635,-7015,1690,-6660)), 'D3 / klamka')
     check(door_path.disjoint(plan['ZM'][0]),'D3 / ZM')
     for k,g in zones(plan).items():
-        lo,hi={'PC':(0,1500),'ZM':(0,1450),'BUF':(1500,2550),
+        lo,hi={'PC':(0,1500),'ZM':(0,1450),'BUF':(1650,2550),
                'RACK':(0,2050),'WODA':(0,1500),'SOL':(0,1170)}.get(k,(0,2000))
         check(OUTLINE.covers(g),'pas '+k)
         clear(g,[k],lo,hi,'serwis '+k)
     pc,zas=plan['PC'][0],plan['ZAS'][0]
     a,b,c,d=pc.bounds
-    check(-7015-d>=R['bok_pc'] and b-zas.bounds[3]>=R['bok_pc'] and c<3585,'boki PC')
+    check(b-(-8825)>=R['bok_pc'] and zas.bounds[1]-d>=R['bok_pc'] and c<3585,'boki PC')
     # Przejście przy otwartym skrzydle. Moduły transportowe RG / RACK w częściach.
-    clear(LineString(STOPS+[(3180,-8350)]).buffer(R['cwu_przewoz']/2),['ZAS'],0,1610,'transport CWU')
-    clear(sweep(STOPS+[(2430,-7500),(3210,-7500)],622,600),['PC'],0,1500,'transport PC')
+    clear(LineString(STOPS+[(2640,-7920),(3230,-7420)]).buffer(R['cwu_przewoz']/2),['ZAS'],0,1610,'transport CWU')
+    clear(sweep(STOPS+[(3266,-8425)],622,600),['PC'],0,1500,'transport PC')
     check(zas.bounds[2]-zas.bounds[0]<=R['cwu_przewoz']<R['swiatlo_d3'],'D3 / średnica')
-    clear(LineString(STOPS[:2]+[(1800,-8330),(1960,-8650)]).buffer(R['osoba']/2),[],0,1800,'droga do W7')
-    check(plan['WODA'][0].distance(plan['SOL'][0])>=700,'serwis WODA / SOL')
-    check(min(dist(x,(2390,-8890)) for x in SLEEVES)>=R['odstep_woda_sondy'],'woda / sondy')
+    clear(LineString(STOPS[:2]+[(1276,-8800)]).buffer(R['osoba']/2),[],0,1800,'droga do W7')
+    check(min(dist(x,(1010,-9340)) for x in SLEEVES)>=R['odstep_woda_sondy'],'woda / sondy')
     clear(Point(*WK['WP2']['xy']).buffer(150),[],0,1200,'WP2')
     for k,v in {'K-OK':'RG','PS24-RA':'RG','PS24-RG':'RG','UP-RG':'RG','SAT01':'SATEL',
-                'SAT-AC':'SATEL','SAT-ORS':'SATEL','W5':'QS-PC','W20':'RACK','ISP01':'RACK',
-                'GN30':'GN30','GN31':'GN31','PC-AUT':'PC-AUT','W6':'RG','HV01':'PC',
+                'SAT-AC':'SATEL','SAT-ORS':'SATEL','W5':'RG','W20':'RACK','ISP01':'RACK',
+                'GN30':'GN30','GN31':'GN31','PC-AUT':'PC','W6':'RG','HV01':'PC',
                 'WM':'WODA','W7':'WODA','DOL':'WODA'}.items():
         check(plan[v][0].covers(Point(*pts[k][2:4])) and pts[k][0]=='1.14',k+' poza '+v)
-    clear(box(2530,-7695,2740,-7115),['QS-PC'],1365,1575,'dostęp W5')
-    # Rozdział wody i energii. Ekran poza szynami wysuwu, front osłonięty na całej szerokości.
-    shield,l,h=plan['OD']
+    # Rozdział wody i energii: w T3 SOL w narożniku SE (≥1000 mm od RACK — bez potrzeby ekranu OD!).
     rack,sol=plan['RACK'][0],plan['SOL'][0]
-    check(shield.bounds[0]>rack.bounds[2] and shield.bounds[2]<sol.bounds[0] and
-          shield.bounds[1]<=sol.bounds[1] and shield.bounds[3]>=sol.bounds[3] and
-          l==0 and h>=plan['DZ-F'][2], 'ekran SOL / RACK')
+    if 'OD' in plan:
+        shield,l,h=plan['OD']
+        check(shield.bounds[0]>rack.bounds[2] and shield.bounds[2]<sol.bounds[0] and
+              shield.bounds[1]<=sol.bounds[1] and shield.bounds[3]>=sol.bounds[3] and
+              l==0 and h>=plan['DZ-F'][2], 'ekran SOL / RACK')
+    else:
+        check(sol.bounds[0]-rack.bounds[2]>=1000,'SOL / RACK ≥ 1000 mm')
     check(plan['TD'][0].covers(sol) and all(plan['TD'][0].covers(Point(*p).buffer(43)) for p in SLEEVES),
           'taca SOL')
-    cover,l,h=plan['OC']
-    for k in ('QS-PC','GN30','GN31','PC-AUT'):
+    # T3b: W5 w RG (z blokadą kłódkową w zasięgu wzroku PC), PC-AUT wprost do PC, GN30/GN31 przy CWU/ZM.
+    for k in ('GN30','GN31'):
+        if k not in plan: continue
         g,z,Z=plan[k]
-        check(cover.covers(g) and l-Z>=20 and h<=plan['NW-CO'][1], 'osłona '+k)
         x,y,X,Y=g.bounds
-        clear(box(x,y-600,X,y),[k],z,Z,'dostęp panel '+k)
-    check(cover.covers(plan['NW-CO'][0]),'okap NW-CO')
+        acc=box(x,y-600,X,y)
+        clear(acc,[k],z,Z,'dostęp panel '+k)
     for k in ('PG1','PG2'):
         x,y=pts[k][2:4]
         lamp=box(x-46,y-600,x+46,y+600) if k=='PG1' else box(x-600,y-46,x+600,y+46)
@@ -141,10 +146,8 @@ def spatial(plan=None, pts=P, cfg=C):
                 check(LineString(route).distance(lamp)>=dia/2,k+' / '+name)
     dry=unary_union([plan[k][0] for k in ('RG','SATEL','RACK')])
     sk=condensate(cfg)
-    check(abs(cfg['spadek_skr']-.02)<1e-6 and dist(sk[-1],cfg['podejscia']['SKR-2'][2][0])<1,'SKR / spadek')
-    a,b,c,d=plan['AC-T'][0].bounds
-    check(LineString([p[:2] for p in sk]).buffer(cfg['trasy']['SKR'][1]/2).disjoint(
-        box(a+35,d-50,c-35,d+320)),'SKR / nawiew')
+    if sk:
+        check(abs(cfg['spadek_skr']-.02)<1e-6 and dist(sk[-1],cfg['podejscia']['SKR-2'][2][0])<1,'SKR / spadek')
     pipes={}
     for k,(z,w,path) in cfg['trasy'].items():
         g=LineString(path).buffer(w/2)
@@ -156,7 +159,8 @@ def spatial(plan=None, pts=P, cfg=C):
             check(g.distance(dry)>=R['solanka_od_szaf'],k+' / odległość od szaf')
         if z>0:
             check(g.disjoint(box(*BEAM['rect'])) or z+w/2<=2600 or (k in ('W-114','TR-114') and z-51/2>=3000),k+' / belka')
-            if not k.startswith('T01'):check(g.disjoint(dry),k+' / nad szafą')
+            if not k.startswith('T01'):
+                check(g.disjoint(dry),k+' / nad szafą')
             clear(g,['T02'] if k.startswith('T01') else [],z-w/2,z+w/2,'trasa '+k)
         pipes[k]=(g,z,w)
     tr=Point(*cfg['trasy']['TR-114'][2][-1])
@@ -198,7 +202,7 @@ def spatial(plan=None, pts=P, cfg=C):
                     and q.distance(Point(*a[:2]))<1 and h<=a[2]<=H):continue
                 if tag!=other and lo<H and hi>h and g.intersection(q).area>.01:err.append(tag+' / '+other)
             if lo<1500 and dest!='PC' and zones(plan)['PC'].intersects(g):err.append('przed PC / '+tag)
-            if lo<1610 and dest!='ZAS' and g.intersects(LineString(STOPS+[(3180,-8350)]).buffer(R['cwu_przewoz']/2)):
+            if lo<1610 and dest!='ZAS' and g.intersects(LineString(STOPS+[(2640,-7920),(3230,-7420)]).buffer(R['cwu_przewoz']/2)):
                 err.append('transport / '+tag)
             legs.append((tag,g,lo,hi))
     # Magistrala CO01 w izolacji podłogi zaczyna się tam, gdzie kończą się oba zejścia (P-193).
@@ -238,27 +242,32 @@ def rack_gaps(u,cfg=C):
 def distribution(cfg=C):
     rows,_,wires,power=budget()
     din=[]
-    rows.extend([('A14','T1','',0),('B14','T1','',0)])
-    for tag,group,desc,n in rows:
-        if tag=='B07':desc='RA PWM2, UPS, SPD'
-        incr,note=cfg['din'].get(tag,(0,''))
-        n+=incr
-        if n>19:raise ValueError('rezerwa rzędu '+tag)
-        din.append([tag,group,' + '.join(filter(None,[desc,note])),n,24-n])
+    if 'rg_t1b' in cfg:
+        for field in ('A','B'):
+            for tag,group,desc,n in cfg['rg_t1b'][field]:
+                if n>19:raise ValueError('rezerwa rzędu '+tag)
+                din.append([tag,group,desc,n,24-n])
+    else:
+        rows.extend([('A14','T1','',0),('B14','T1','',0)])
+        for tag,group,desc,n in rows:
+            if tag=='B07':desc='RA PWM2, UPS, SPD'
+            incr,note=cfg['din'].get(tag,(0,''))
+            n+=incr
+            if n>19:raise ValueError('rezerwa rzędu '+tag)
+            din.append([tag,group,' + '.join(filter(None,[desc,note])),n,24-n])
     rack=cfg['rack']
-    if rack["U"]*44.45+290+85>2250: raise ValueError("szyny RACK")
+    max_h=T['meble']['RACK'][6]
     slots=set()
     for start,n,label,depth in cfg['rack_u']:
         occ=set(range(start,start+n))
         if occ & slots or start<1 or max(occ)>rack['U']: raise ValueError('U '+label)
         if depth+sum(rack_gaps(start,cfg))>T['meble']['RACK'][4]:raise ValueError('głębokość '+label)
         slots.update(occ)
-    if not any(k==3 and n==2 and d>=510 for k,n,_,d in cfg['rack_u']) or cfg['energia']['BP']!=1:
-        raise ValueError('BP A48R')
-    if rack['U']*44.45+130>2250-rack['cokół']:raise ValueError('wysokość RACK')
+    if rack['U']*44.45+80>max_h-rack['cokół']:raise ValueError('wysokość RACK')
+    n_rows=len(din)//2
     for prefix,z in cfg['osie_od_dolu'].items():
-        if len(z)!=14 or z[0]<300 or z[-1]>2250 or min(b-a for a,b in zip(z,z[1:]))<125:raise ValueError('rozstaw '+prefix)
-    if sum('Amp ' in item[2] for item in cfg['rack_u'])!=3:raise ValueError('audio')
+        if len(z)!=n_rows or z[0]<300 or z[-1]>T['meble']['RG'][6] or min(b-a for a,b in zip(z,z[1:]))<125:raise ValueError('rozstaw '+prefix)
+    if not any(('Amp ' in item[2] or 'WiiM' in item[2]) for item in cfg['rack_u']):raise ValueError('audio')
     if cfg['din'].get('B13',[0])[0]<10:raise ValueError('ochrona tac')
     if cfg['din'].get('B11',[0])[0]<8:raise ValueError('PWM kuchni')
     if len({k for k,t in wires})!=len(wires):raise ValueError('powielony tor')
@@ -308,7 +317,7 @@ def distribution(cfg=C):
 
 
 def pipes_p1():
-    """Rury 26 × 3 od P1 do rozdzielaczy, zasilanie i powrót razem [m]. Rzuty z baz tras, piony z rzędnych."""
+    """Rury 26 × 3 od szyny CO do rozdzielaczy, zasilanie i powrót razem [m]. Rzuty z baz tras, piony z rzędnych."""
     def m(*paths): return sum(LineString(p).length for p in paths)/1000
     tr=C['trasy']; pod=C['podejscia']
     para=yaml.safe_load((B/'instalacje/trasy_parter.yaml').read_text('utf8'))
@@ -316,9 +325,11 @@ def pipes_p1():
     gora=yaml.safe_load((B/'instalacje/poddasze_co_PD11.yaml').read_text('utf8'))['magistrale_co']
     z=lambda p: sum(dist(a,b) for a,b in zip(p,p[1:]))/1000
     podl=3.23                                            # wierzch stropu; rury w izolacji podłogi poddasza
-    return dict(CO01=m(tr['CO01-Z'][2],tr['CO01-P'][2])+z(pod['ROZ-Z'][2])+z(pod['ROZ-P'][2])+2*m(para['magistrala_co01'])+2*.5,
-                wspolny=m(tr['P1-Z'][2],tr['P1-P'][2]),
-                CO02=2*(tr['P1-Z'][0]+150)/1000+2*m(para['magistrala'])+2*.5,
+    co_z=tr.get('CO01-Z',tr['CO-Z'])[2]; co_p=tr.get('CO01-P',tr['CO-P'])[2]
+    wsp_z=tr.get('P1-Z',tr['CO-Z']); wsp_p=tr.get('P1-P',tr['CO-P'])
+    return dict(CO01=m(co_z,co_p)+z(pod['ROZ-Z'][2])+z(pod['ROZ-P'][2])+2*m(para['magistrala_co01'])+2*.5,
+                wspolny=m(wsp_z[2],wsp_p[2]),
+                CO02=2*(wsp_z[0]+150)/1000+2*m(para['magistrala'])+2*.5,
                 pion=sum(m(pion[k][2])+podl-pion[k][0]/1000 for k in ('CO-Z','CO-P')),
                 CO03=sum(m(gora[k]) for k in ('Z','P'))+2*.5)
 

@@ -2,24 +2,17 @@ smarthome_pt02:
 - szafa: RG-A
   modul: RG/IO1
   typ: boneIO ESP 32x10A (P-19)
-  zajetosc: DI 9/32 • DO 8/32
-  rez_pct: 75.0
+  zajetosc: DI 10/32 • DO 10/32
+  rez_pct: 68.8
   cel: OK (≥30%)
-  zakres: 'Garaż Gr1–Gr4, brama W11, zewn., czujniki; E6 rev. J: DO03, DO04, DO06 zwolnione (oświetlenie ogrodu na RG/PWM1–3), DO05 = 230 V RG-Q12 do zasilaczy lokalnych LZ ogrodu (reguła D2)'
+  zakres: 'Garaż Gr1–Gr4, brama W11, zewn., czujniki, wodomierz WM (DI10), DOL/DZ-P (DO11–12 po scaleniu RG/IO3 w T1B); E6: DO05 = 230 V RG-Q12 do LZ ogrodu'
 - szafa: RG-A
   modul: RG/IO2
   typ: boneIO ESP 32x10A (P-19)
-  zajetosc: DI 7/32 • DO 9/32
-  rez_pct: 71.9
+  zajetosc: DI 7/32 • DO 15/32
+  rez_pct: 53.1
   cel: OK (≥30%)
-  zakres: Zrzuty K-ZN1..3 (22 kW), SG-Ready PC, EPS/SOC
-- szafa: RG-A
-  modul: RG/IO3
-  typ: boneIO ESP 32x10A (P-19)
-  zajetosc: DI 1/32 • DO 8/32
-  rez_pct: 75.0
-  cel: OK (≥30%)
-  zakres: 'Wodomierz WM, nawadnianie/ogród, rezerwa; E6: 6 sekcji nawadniania — DO07, DO08 (NAW7, NAW8) zwolnione'
+  zakres: 'Zrzuty K-ZN1..3 (22 kW), SG-Ready PC, EPS/SOC + 6 sekcji nawadniania NAW1–6 przez TR-NAW 24 V AC (przeniesione ze zlikwidowanego RG/IO3 w T1B; nadal >53% rezerwy!)'
 - szafa: RG-A
   modul: RG/GW
   typ: Bramka RS-485 Modbus RTU

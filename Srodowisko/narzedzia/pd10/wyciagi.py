@@ -24,7 +24,7 @@ def odswiez():
         s+=tabela(['ID','X','Y','H','Obwód','Sterowanie','Kabel','Typ','Baza m','Funkcja'],
                   [[k,*a['xyz'],a['obwod'],a['ster'],*a['kabel'],a['funkcja']] for k,a in p['punkty'].items()])
         s+='\n## Zmiany położenia wobec PD09\n\n'
-        s+=tabela(['ID','PD09 XYZ','PD10 XYZ','Powód'],[[k,a['bylo_PD09'],a['xyz'],a['cel']] for k,a in p['punkty'].items() if 'cel' in a])
+        s+=tabela(['ID','PD09 XYZ','PD10 XYZ','Powód'],[[k,a.get('bylo_PD09','nowy'),a['xyz'],a['cel']] for k,a in p['punkty'].items() if 'cel' in a])
         s+='\n## Oświetlenie podstawowe i lustro\n\n'
         s+=tabela(['ID','lm','W','Barwa','Ra','IP'],[[k,*a['oprawa']] for k,a in p['punkty'].items() if 'oprawa' in a])
         s+='\n## Ogrzewanie podłogowe\n\nObowiązuje arkusz CO-'+kod+'. Wartości z tego samego modelu.\n\n'

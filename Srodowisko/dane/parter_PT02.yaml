@@ -270,7 +270,8 @@ posadzki_pom:
   '1.15':
     kod: PU-G
     mat: zywica_pu
-    opis: Poliuretan parkingowy z posypką kwarcową i warstwą odporną na UV, jasnoszary RAL 7035, bez podziału na płytki
+    opis: Poliuretan parkingowy z posypką kwarcową i warstwą odporną na UV, jasnoszary RAL 7035, minimalny spadek ok. 0,5%
+      do bramy DG1 (odwodnienie liniowe przed bramą), bez podziału na płytki
     kierunek: dylatacje wg projektu podłoża, ściany białe do posadzki
 produkty:
   SAN-UMYW-CORIAN180:
@@ -1853,60 +1854,64 @@ meble:
   - '1.14'
   - szafa_rge
   - 135
-  - -8230
-  - 500
-  - 1200
-  - 2350
+  - -8140
+  - 280
+  - 1100
+  - 1950
   - E
-  - T1 sekcje RG-E, RG-A i R-AUT, dwa pola 600 po 14×24 M. Fronty zdejmowane
+  - T3 odchudzona 576 M (2 pola × 12×24 M, gł. 280, wys. 1950 — bez drabiny, rezerwa 31,4%, 2 szerokie kanały pionowe na 110
+    kabli)
   - I
   - EL-RG-T1
   SATEL:
   - '1.14'
   - szafka_sat
-  - 485
-  - -8570
-  - 150
-  - 330
-  - 2360
+  - 135
+  - -8580
+  - 160
+  - 400
+  - 1950
   - E
-  - T1 rama wolnostojąca, trzy poziomy obudów, miejsce P04 od dołu
+  - T3 JEDNA spójna zamykana szafa stalowa SATEL+KD (400×850×160, z=1100..1950 — zlicowana górą z RG, kanał 120×60 na 54 kable)
   - I
   - EL-SAT-T1
   RACK:
   - '1.14'
   - szafa_rack
   - 135
-  - -9190
-  - 700
+  - -9220
   - 600
-  - 2250
+  - 600
+  - 1120
   - E
-  - T1 42U + cokół 200, front demontowalny, górny wywiew
+  - T3 kompaktowa szafa 22U (600×600×1060 + cokół 60, wys. 1120 — bez pustej dziury, 31,8% rezerwy z zaślepkami went., kanał
+    150×80 na 51 kabli)
   - I
   - EL-RACK-T1
   W10-INV:
   - '1.15'
   - falownik
-  - 2875
+  - 1860
   - -6645
   - 529
   - 180
-  - 1795
+  - 2355
   - N
-  - Fronius Symo GEN24 12.0 Plus SC, południe +1200…1795, referencyjny
+  - Fronius Symo GEN24 12.0 Plus SC (z=1760..2355 pionowo nad BYD 13.8 — zwarta kolumna 80 cm, wyłącznik DC +1830 w zasięgu
+    ręki, zapas +299 mm na 6. moduł 16,6 kWh)
   - I
   - EL-PV-G3
   BESS:
   - '1.15'
   - bess
-  - 1990
+  - 1832
   - -6560
   - 585
   - 298
-  - 1694
+  - 1461
   - N
-  - BYD HVM 16.6 z BCU 2.0 na posadzce przy SW01a, rezerwa
+  - BYD HVM 13.8 (5 modułów + BCU 2.0, wys. 1461; rezerwa +299 mm pod falownikiem na 6. moduł do 16,6 kWh) na posadzce w kolumnie
+    z Fronius + klejony odbojnik kół
   - II
   - EL-BESS-G3
   W8-EV:
@@ -1926,11 +1931,12 @@ meble:
   - zlew_gar
   - 135
   - -6645
-  - 450
-  - 550
+  - 500
+  - 800
   - 850
   - E
-  - Zlew gospodarczy stalowy 55×45 z baterią CWU (ZG2)
+  - Zabudowana szafka podzlewowa narożna wodoodporna 80×50 w samym rogu SW (komora przesunięta 15 cm od ściany płd., fartuch
+    zmywalny na 2 ścianach, słuchawka CWU P-221, G5)
   - I
   - SAN-ZLEW-GAR
   O11-POL:
@@ -1938,11 +1944,12 @@ meble:
   - polka_gar
   - 4680
   - -6645
-  - 920
-  - 320
+  - 940
+  - 490
   - 900
   - N
-  - Półka odkładcza pod oknem podawczym O11 EI30 (h +900, na zakupy)
+  - Ciągły dębowy blat pod oknem O11 (+900) z wolną przestrzenią pod spodem na wsuwane skrzynki narzędziowe i natychmiastowym
+    dostępem do CO01+LS01; nad oknem otwarta półka
   - I
   - na wymiar
   W9-REZ:
@@ -1956,7 +1963,7 @@ meble:
   - W
   - Zaślepione wyprowadzenie W9, bez aparatu i ładowarki
   - I
-  - rev2 W9 / G3
+  - rev2 W9 / G6
   AUTO-A:
   - '1.15'
   - auto_suv
@@ -1978,19 +1985,20 @@ meble:
   - 4365
   - 1455
   - N
-  - Kia Rio III sedan 2013, przód do bramy
+  - Kia Rio III sedan 2012, przód do bramy
   - I
   - Kia UB
   WARSZTAT:
   - '1.15'
   - stol_gar
-  - 3704
+  - 3280
   - -6645
-  - 976
+  - 1400
   - 490
   - 900
   - N
-  - Blat dębowy, imadło, szuflady i tablica narzędziowa. Dwie półki 976 × 240, GN34 nad blatem.
+  - Szeroki stół warsztatowy 140 cm (2,34 m ciągłego blatu z O11!) ze zwykłymi otwartymi półkami góra/dół, strefą myjki/drabiny
+    54 cm na zachód i jedną wspólną linią górnej półki +204 cm
   - I
   - na wymiar
   SLUPEK:
@@ -1998,11 +2006,12 @@ meble:
   - regal_gar
   - 5620
   - -6645
-  - 550
-  - 315
-  - 2240
+  - 580
+  - 490
+  - 2280
   - N
-  - Regał dębowy na narzędzia z zamkniętym dołem, na wschód od O11
+  - Otwarty regał gospodarczy gł. 49 cm bez drzwi (półki dębowe na stalowej ramie w 100% zlicowane z półkami warsztatu i górną
+    linią +204 cm, zamykane pojemniki)
   - I
   - na wymiar
   KOSIARKA:
@@ -2882,10 +2891,10 @@ sanitarne:
     zrodlo: E5-06 WS-E5-38 + W3 2026-12-25
   WP2:
     pom: '1.14'
-    opis: Wpust podłogowy HL510NPr Ø50 (PC, zmiękczacz, zawór bezp.)
+    opis: Wpust podłogowy HL510NPr Ø50 w centrum strefy mokrej (PC, CWU, zmiękczacz, WODA, SOL)
     xy:
-    - 2000
-    - -8600
+    - 2250
+    - -8300
     h: 0
     dn: 50
     zw: false
@@ -2893,35 +2902,54 @@ sanitarne:
     cyrk: false
     dl_kan_m: 1.5
     pion: Kolektor K1
-    zrodlo: PW IS
+    zrodlo: PW IS / T2
   ZS1:
     pom: '1.14'
-    opis: Zawór czerpalny serwisowy + napełnianie CO + wyjście ogród
+    opis: Zawór czerpalny serwisowy + napełnianie CO + wyjście ogród z podlicznikiem ogrodowym WM-OG (stacja WODA na ścianie
+      płd., przed zmiękczaczem)
     xy:
-    - 2300
-    - -8930
-    h: 500
+    - 1480
+    - -9335
+    h: 1240
     dn: 0
     zw: true
     cw: false
     cyrk: false
     dl_kan_m: 0.0
     pion: —
-    zrodlo: PW IS, korekta osi T1 na panel WODA. Napełnianie z zabezpieczeniem wg ryzyka.
+    zrodlo: PW IS / T5 Opcja A na przestronnej stacji WODA 76 cm (ściana płd., podlicznik WM-OG poziomo przed ZM). Napełnianie
+      z zabezpieczeniem wg ryzyka.
   ZG2:
     pom: '1.15'
-    opis: Zlew gospodarczy w garażu z CWU
+    opis: Zlew gospodarczy w garażu w zabudowanej szafce narożnej 80×50 w samym rogu SW z CWU i wyciąganą słuchawką (P-221,
+      G5)
     xy:
     - 135
-    - -6370
+    - -6270
     h: 500
     dn: 50
     zw: true
     cw: true
     cyrk: false
-    dl_kan_m: 3.92
+    dl_kan_m: 3.1
     pion: Kolektor K1
-    zrodlo: PW IS D7 / G3 założenie, podejścia w narożniku SW na licu zachodnim
+    zrodlo: PW IS D7 / G5 (szafka narożna 80×50 w rogu SW, komora przesunięta 15 cm od ściany płd., fartuch zmywalny na 2
+      ścianach)
+  ZG-BR:
+    pom: '1.15'
+    opis: Kranik czerpalny wody surowej (sprzed zmiękczacza) przy bramie garażowej z szybkozłączką pod wąż/myjkę, zawór odcinający
+      i spustowy w 1.14
+    xy:
+    - 135
+    - -980
+    h: 600
+    dn: 0
+    zw: true
+    cw: false
+    cyrk: false
+    dl_kan_m: 0.0
+    pion: —
+    zrodlo: Decyzja inwestora G4 26.12.2026 (ściana zach. 85 cm od bramy DG1; ≥ 70 cm od gniazda GN33b h+1250)
 ogrzewanie:
   CO01.01:
     rozdz: CO01
@@ -2929,7 +2957,7 @@ ogrzewanie:
     typ: podlogowe
     rozstaw: 200
     pow_m2: 11.59
-    dl_m: 93.2
+    dl_m: 92.9
     q_w: 413
     chlodz: true
     ts: TS09
@@ -2946,7 +2974,7 @@ ogrzewanie:
     typ: podlogowe
     rozstaw: 200
     pow_m2: 6.98
-    dl_m: 52.8
+    dl_m: 52.5
     q_w: 253
     chlodz: true
     ts: TS09
@@ -2962,9 +2990,9 @@ ogrzewanie:
     pom: '1.11'
     typ: podlogowe
     rozstaw: 200
-    pow_m2: 11.75
-    dl_m: 77.4
-    q_w: 388
+    pow_m2: 11.83
+    dl_m: 79.2
+    q_w: 389
     chlodz: true
     ts: TS09
     listwa: LS01.Z3
@@ -3031,7 +3059,7 @@ ogrzewanie:
     typ: podlogowe
     rozstaw: 135
     pow_m2: 8.44
-    dl_m: 96.6
+    dl_m: 96.2
     q_w: 330
     chlodz: true
     ts: TS08
@@ -3048,7 +3076,7 @@ ogrzewanie:
     typ: podlogowe
     rozstaw: 215
     pow_m2: 9.88
-    dl_m: 95.0
+    dl_m: 94.7
     q_w: 386
     chlodz: true
     ts: TS08
@@ -3218,25 +3246,19 @@ smarthome_pt02:
 - szafa: RG-A
   modul: RG/IO1
   typ: boneIO ESP 32x10A (P-19)
-  zajetosc: DI 9/32 • DO 8/32
-  rez_pct: 75.0
+  zajetosc: DI 10/32 • DO 10/32
+  rez_pct: 68.8
   cel: OK (≥30%)
-  zakres: 'Garaż Gr1–Gr4, brama W11, zewn., czujniki; E6 rev. J: DO03, DO04, DO06 zwolnione (oświetlenie ogrodu na RG/PWM1–3),
-    DO05 = 230 V RG-Q12 do zasilaczy lokalnych LZ ogrodu (reguła D2)'
+  zakres: 'Garaż Gr1–Gr4, brama W11, zewn., czujniki, wodomierz WM (DI10), DOL/DZ-P (DO11–12 po scaleniu RG/IO3 w T1B); E6:
+    DO05 = 230 V RG-Q12 do LZ ogrodu'
 - szafa: RG-A
   modul: RG/IO2
   typ: boneIO ESP 32x10A (P-19)
-  zajetosc: DI 7/32 • DO 9/32
-  rez_pct: 71.9
+  zajetosc: DI 7/32 • DO 15/32
+  rez_pct: 53.1
   cel: OK (≥30%)
-  zakres: Zrzuty K-ZN1..3 (22 kW), SG-Ready PC, EPS/SOC
-- szafa: RG-A
-  modul: RG/IO3
-  typ: boneIO ESP 32x10A (P-19)
-  zajetosc: DI 1/32 • DO 8/32
-  rez_pct: 75.0
-  cel: OK (≥30%)
-  zakres: 'Wodomierz WM, nawadnianie/ogród, rezerwa; E6: 6 sekcji nawadniania — DO07, DO08 (NAW7, NAW8) zwolnione'
+  zakres: Zrzuty K-ZN1..3 (22 kW), SG-Ready PC, EPS/SOC + 6 sekcji nawadniania NAW1–6 przez TR-NAW 24 V AC (przeniesione ze
+    zlikwidowanego RG/IO3 w T1B; nadal >53% rezerwy!)
 - szafa: RG-A
   modul: RG/GW
   typ: Bramka RS-485 Modbus RTU

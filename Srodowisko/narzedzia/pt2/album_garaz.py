@@ -12,7 +12,7 @@ if errors or errors2:
     raise ValueError(errors+errors2)
 fonts=Path('C:/Windows/Fonts')
 doc=pdf.open()
-doc.set_metadata({'title':'Garaż dwustanowiskowy • Bagnówka 1.15','subject':'Wnętrze G3 do uzgodnienia'})
+doc.set_metadata({'title':'Garaż dwustanowiskowy • Bagnówka 1.15 (G7)','subject':'Wnętrze G7 zatwierdzone 26.12.2026'})
 dark=(.083,.177,.169)
 teal=(.119,.333,.30)
 rust=(.61,.285,.13)
@@ -30,24 +30,24 @@ pages=[
  ('h','Kosiarka\nprzy bramie','Wjazd',
   'Kosiarka stoi luzem na posadzce we wschodnim narożniku. Przy otwartej bramie można wysunąć ją przed maskę Kii. Pałąk rozkłada się na podjeździe.',
   '85 × 49 cm','Przyjęte wymiary po złożeniu uchwytu. Zmierzyć rzeczywistą szerokość po kołach i rozstaw prowadnic bramy.'),
- ('c','Warsztat\ni półki','Wnęka przy spiżarni',
-  'Dębowy blat z imadłem znajduje się obok okna O11. Nad nim są dwie półki i tablica na narzędzia. Na drugiej stronie okna staną regał i pojemniki.',
-  '97,6 × 49 cm','Wymiary blatu na wysokości 90 cm. Za Kią zostaje 98 cm do jego krawędzi. Lampę pod półką zasila gniazdo GN34.'),
- ('d','Pierwszy\nwallbox','Zachód',
-  'W8 obok stanowiska Tourana. Przewód odwieszony na uchwyt pozostawia wolną posadzkę. Przed wyborem auta trzeba sprawdzić zasięg przewodu do portu.',
-  '11 kW','Założenie z rev2 z dynamicznym ograniczaniem mocy. W10 obok magazynu energii. W9 na wschodzie pozostaje rezerwą.'),
- ('e','Zakupy\ni technika','Południe',
-  'Pod oknem O11 znajduje się półka na zakupy. Obok warsztatu stoi magazyn energii. Falownik zawieszony jest w odstępie 30 cm od obu stref.',
-  f"{int(now['zakupy'])} mm",'Od tyłu Kii do krawędzi półki. Przed magazynem przy Touranie jest 1115 mm. Sprawdzić ochronę przed uderzeniem.'),
+ ('c','Warsztat\ni półki','Ściana południowa',
+  'Otwarty warsztat 140 cm bez drzwiczek, tablica narzędziowa i ciągły blat dębowy 2,34 m do okna O11. Jedna ciągła górna półka +2040 z pojemnikami łączy regał, O11, warsztat i wnękę gospodarczą.',
+  '140 × 49 cm','Wymiary blatu warsztatu na wysokości 90 cm. Pod O11 wolna przestrzeń na wsuwane skrzynki i szybki dostęp do szafki CO01+LS01. GN34 +1100 i LED GrW.'),
+ ('d','Wallbox\ni kranik','Zachód',
+  'W8 obok stanowiska Tourana z odwieszonym przewodem. Przy bramie kranik wody surowej ZG-BR (+600) do mycia podjazdu i garażu, a w bezpiecznej odległości 74 cm podniesione gniazdo IP54 GN33b (+1250).',
+  '11 kW','Założenie z rev2 z dynamicznym ograniczaniem mocy (DLB). Wszystkie gniazda robocze garażu podniesione (GN33/W12 na +1200). W9 na wschodzie pozostaje rezerwą.'),
+ ('e','PV, BESS\ni zaplecze','Południe',
+  'Fronius GEN24 12.0 Plus wisi pionowo nad BYD HVM 13.8 kWh na jednej niepalnej płycie 80 cm (zapas +299 mm na 6. moduł 16,6 kWh). Obok wnęka gospodarcza 54 cm na myjkę i drabinę.',
+  f"{int(now['zakupy'])} mm",'Od tyłu Kii do krawędzi półki pod O11. Przed magazynem przy Touranie jest 1115 mm + klejony odbojnik kół na posadzce. Połać S: 15–16 paneli (7,2–8,0 kWp).'),
  ('g','Powrót\nwieczorem','Od drzwi domu',
   'Białe ściany na całej wysokości odbijają światło. Na posadzce proponuję jasnoszarą żywicę poliuretanową z kwarcem i warstwą odporną na UV.',
   '4000 K','Założona barwa światła. Cel dla blatu to 500 lx. GrW pod dolną półką ma własny włącznik i świeci bezpośrednio na stół.'),
  ('i','Otwarta\nbrama','Światło przy wjeździe',
   'Kinkiety Gr1a i Gr1b kierują światło w dół od ścian bocznych. Oprawa Gr4 nad przejściem znajduje się za otwartym płatem, przed podciągiem.',
   '200 mm','Zapas nad kinkietami do spodu bramy. Szacunek dla całego garażu to 144–192 lx. Potrzebne pliki fotometryczne i pomiar prowadnic.'),
- ('j','Zlew przy\ndrzwiach','Narożnik SW',
-  'Komora ze stali przy zachodniej ścianie dosunięta do narożnika. Otwarty spód ułatwi mycie posadzki. Drzwi do 1.14 otwierają się w głąb maszynowni.',
-  '55 × 45 cm','Krawędź zlewu na wysokości 85 cm. Odpływ i podejścia wody wymagają ponownego wytyczenia po przeniesieniu zlewu.'),
+ ('j','Zlew w rogu\nSW','Narożnik SW',
+  'Wodoodporna szafka grafitowa 80 × 50 × 85 cm dosunięta do narożnika SW, z komorą odsuniętą 15 cm od ściany płd., baterią z wyciąganą wylewką i opaską ochronną na obu ścianach.',
+  '80 × 50 cm','Krawędź zlewu na wysokości 85 cm. Drzwi do maszynowni 1.14 otwierają się do środka 1.14. Zlew podłączony do ZW, CWU i odpływu DN50 pod płytą.'),
 ]
 def line(page,x,y,x2):
     page.draw_line((x,y),(x2,y),color=(.69,.75,.70),width=.7)
@@ -65,7 +65,7 @@ def sheet(i):
     text(page,819,22,'BAGNÓWKA    /    1.15',10,True,teal)
     line(page,819,48,1004)
     line(page,819,485,1004)
-    text(page,819,499,'G3    /    Do uzgodnienia',9,True,teal)
+    text(page,819,499,'G7    /    Zatwierdzony',9,True,teal)
     text(page,975,499,f'{i:02} / 11',9,True,teal,w=42)
     return page
 

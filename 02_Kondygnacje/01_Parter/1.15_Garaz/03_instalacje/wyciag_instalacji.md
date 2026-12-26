@@ -2,7 +2,7 @@
 
 > Wygenerowano automatycznie przez `scal_dom.py` z centralnej bazy domu (`01_Baza_Domu/instalacje/`). **Nie edytuj tego pliku ręcznie.**
 
-## 1. Elektryka, oświetlenie i Smart Home (27 punktów)
+## 1. Elektryka, oświetlenie i Smart Home (28 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
 | `AGR` | G | -340, -7400, 1200 | N | RG | RG-Q21 / styk obecności napięcia → RG/IO1.DI09 | Gniazdo wejściowe agregatu CEE 32 A 5P IP67 (męskie) na elewacji zachodniej, przepust wprost za RG |
@@ -12,31 +12,33 @@
 | `CAM07` | T | 7270, -750, 2800 | SUFIT | RACK | — / SW-A PoE; VLAN 40 | Kamera IP PoE, wnętrze garażu. |
 | `CO01` | H | 5140, -6700, 450 | N | LS01 | — / siłowniki ← LS01 | Rozdzielacz CO podłogówki, 8 obwodów, siłowniki NO 24 V, we wnęce pod oknem O11 |
 | `DET01` | T | 3470, -4930, 2800 | SUFIT | SATEL | — (SATEL) / Z28 | Czujka ciepła (klasa A2) w garażu, sufit, ≥ 50 cm od ścian |
-| `GN33` | G | 140, -3690, 1100 | E | RG | RG-Q16 / — | Gniazda garażu IP44: 2 × 2P+Z (lewa) |
-| `GN34` | G | 4390, -6645, 1100 | N | RG | RG-Q16 / — | Gniazda garażu IP44: 2 × 2P+Z (warsztat) |
+| `GN33` | G | 140, -3690, 1200 | E | RG | RG-Q16 / — | Gniazda garażu IP54: 2 × 2P+Z (ściana zach., h +1200 — praktyka garażowa) |
+| `GN33b` | G | 140, -1720, 1250 | E | RG | RG-Q16 / — | Gniazda przy bramie IP54: 2 × 2P+Z (myjka/odkurzacz; 74 cm i +65 cm od kranika ZG-BR) |
+| `GN34` | G | 3980, -6645, 1100 | N | RG | RG-Q16 / — | Gniazda garażu IP44: 2 × 2P+Z (warsztat) |
 | `Gr1a` | L | 135, -1230, 2110 | E | RG | RG-Q38 / IO1.DO01 | kinkiet asymetryczny • Ściana pod poziomem otwartej bramy, oś 45° w dół ku przodowi auta, rozsył 90° |
 | `Gr1b` | L | 7605, -1230, 2110 | W | RG | RG-Q38 / IO1.DO01 | kinkiet asymetryczny • Ściana pod poziomem otwartej bramy, oś 45° w dół ku przodowi auta, rozsył 90° |
 | `Gr2a` | L | 1810, -4930, 2800 | SUFIT | RG | RG-Q38 / IO1.DO02 | oprawa liniowa • Tył stanowiska, oprawa natynkowa 110° |
 | `Gr2b` | L | 4720, -4930, 2800 | SUFIT | RG | RG-Q38 / IO1.DO02 | oprawa liniowa • Tył stanowiska, oprawa natynkowa 110° |
 | `Gr3` | L | 6970, -5460, 2800 | SUFIT | RG | RG-Q38 / IO1.DO01 | downlight 60° • Próg domu, oprawa natynkowa 60° |
 | `Gr4` | L | 3300, -3200, 2800 | SUFIT | RG | RG-Q38 / IO1.DO01 | oprawa liniowa • Środek za napędem, przed podciągiem, 110°. Zweryfikować koniec otwartej bramy |
-| `GrW` | L | 4192, -6473, 1832 | N | RG | RG-Q16 / łącznik miejscowy | listwa pod półką • Warsztat, rozsył 85°, łącznik na profilu zasilanym z GN34 |
+| `GrW` | L | 3980, -6450, 1790 | N | RG | RG-Q16 / łącznik miejscowy | listwa pod półką • Warsztat, rozsył 85°, łącznik na profilu zasilanym z GN34 |
 | `KL13` | K | 7480, -5860, 1050 | N | RG | — (SELV 24 V z PS24) / k1→IO1.DI02; k2→IO1.DI03 | Stacja 2-klaw.: k1 Gr1, k2 Gr2 |
 | `KT13` | T | -80, -3060, 1540 | E | SATEL | — (SATEL) / Z13 | Kontaktron, okno garażu. |
 | `LS01` | H | 5140, -6700, 860 | N | R-AUT | RA-Q10 / Modbus/API → GW-RA; ECO ← RA lokalnie; zapotrzebowanie → C432 do PC | Listwa strefowa 24 V, 8 stref (siłowniki NO 24 V), w szafce CO01 pod oknem O11 |
 | `PIR05` | T | 7150, -6030, 2400 | N | SATEL | — (SATEL) / Z26 | Czujka alarmowa PIR/dualna. Zweryfikować pole detekcji. |
 | `SY01` | T | 7890, -700, 1100 | W | SATEL | — (SATEL) / OUT1/OUT2 | Sygnalizator zewnętrzny. Lokalizacja do uzgodnienia. |
 | `TS17` | H | 6700, -6060, 1500 | N | LS01 | 24 V LS / → LS01 strefa Z4 (sterujący) | Czujnik temperatury w puszce pod zaślepką ze szczelinami, bez pokrętła i nastawy na miejscu, na ścianie południowej garażu, między PIR05 a regałem; strefa LS01.Z4, 8–12 °C |
-| `W10` | G | 3140, -6555, 1500 | N | RG | RG-Q19 / RG-Q22 / Modbus → GW-RG; EPS-STATUS/SOC-LOW/ALARM → RG IO2.DI01–03 | Falownik hybrydowy 3F + BESS LFP 15–20 kWh |
+| `W10` | G | 2124, -6555, 2050 | N | RG | RG-Q19 / RG-Q22 / Modbus → GW-RG; EPS-STATUS/SOC-LOW/ALARM → RG IO2.DI01–03 | Falownik hybrydowy 3F 12 kW (2 MPPT: 15-16 pan. S 7,2-8,0 kWp + rez. W) + BESS LFP 13,8 kWh (rez. 16,6) |
 | `W11` | G | 3300, -2550, 2800 | SUFIT | RG | RG-Q39 / impuls RG/IO1.DO09; stan W11-S → IO1.DI05; KL12 | Napęd bramy garażowej 230 V (sufit, oś prowadnicy) |
-| `W12` | G | 141, -3960, 1100 | E | RG | RG-Q15 / — | Gniazdo 3F CEE 16 A 5P IP44 |
+| `W12` | G | 141, -3960, 1200 | E | RG | RG-Q15 / — | Gniazdo 3F CEE 16 A 5P IP44 (h +1200 — praktyka garażowa) |
 | `W8` | G | 145, -4460, 1200 | E | RG | RG-Q03 / DLB z LM01: I(EV) ≤ 0,9×32 A − I(reszta) + W8-EN ← RG/IO2.DO06 [rev2] | Wallbox 11 kW 3F, OCPP 1.6J lokalnie, RDC-DD 6 mA |
 | `W9` | G | 7500, -4780, 1200 | W | RG | RG-Q04 (rezerwa, bez aparatu) / — | Wallbox 2 — rezerwa: peszel Ø50 + pilot + Cat.6 w peszlu Ø25, puszka |
 
-## 2. Instalacje sanitarne WOD-KAN (1 przyborów)
+## 2. Instalacje sanitarne WOD-KAN (2 przyborów)
 | ID | Przybór | DN [mm] | ZW / CW / Cyrk. | h [mm] | Pion | Źródło |
 |---|---|---|---|---|---|---|
-| `ZG2` | Zlew gospodarczy w garażu z CWU | DN50 | TAK / TAK / — | 500 | Kolektor K1 | PW IS D7 / G3 założenie, podejścia w narożniku SW na licu zachodnim |
+| `ZG-BR` | Kranik czerpalny wody surowej (sprzed zmiękczacza) przy bramie garażowej z szybkozłączką pod wąż/myjkę, zawór odcinający i spustowy w 1.14 | DN0 | TAK / — / — | 600 | — | Decyzja inwestora G4 26.12.2026 (ściana zach. 85 cm od bramy DG1; ≥ 70 cm od gniazda GN33b h+1250) |
+| `ZG2` | Zlew gospodarczy w garażu w zabudowanej szafce narożnej 80×50 w samym rogu SW z CWU i wyciąganą słuchawką (P-221, G5) | DN50 | TAK / TAK / — | 500 | Kolektor K1 | PW IS D7 / G5 (szafka narożna 80×50 w rogu SW, komora przesunięta 15 cm od ściany płd., fartuch zmywalny na 2 ścianach) |
 
 ## 3. Ogrzewanie podłogowe / ścienne i chłodzenie (2 pętli)
 | Pętla | Rozdzielacz | Typ | Rozstaw | Dł. [m] | Moc [W] | Chłodzenie pasywne | Termostat |

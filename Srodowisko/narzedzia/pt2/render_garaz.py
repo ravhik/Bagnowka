@@ -508,13 +508,16 @@ def bench():
             box((xc,yc,449),(42,42,822),'line',4)
             disc((xc,yc,20),26,40,'black',2)
     for yc in [-1568,-202]:
-        box((7468,yc,1570),(257,28,1330),'oak',2)
+        box((7468,yc,1425),(257,28,1050),'oak',2)
     box((7588,-885,1038),(28,1340,268),'oak',2)
-    box((7305,-1340,455),(535,443,790),'line',6)
-    for z,b in [(161,173),(340,175),(516,170),(670,130),(795,114)]:
-        box((7025,-1340,z),(26,435,b),'graphite',4)
-        box((7003,-1340,z+b/2-22),(28,387,19),'steel',4)
-        box((7009,-1203,z),(7,75,27),'white',2)
+    # Otwarte półki dolne BEZ DRZWI po całej szerokości warsztatu (G6 — zgodnie z życzeniem inwestora!)
+    for z in [135,500]:
+        box((7305,-885,z),(510,1320,28),'oak',2)
+        for j in range(4):
+            yc=-1370+j*322
+            box((7303,yc,z+104),(440,265,177),'graphite',11)
+            box((7303,yc,z+197),(450,270,20),'black',6)
+            box((7078,yc,z+133),(22,116,29),'line',7)
     box((7575,-884,1502),(35,1350,665),'line',6)
     for i in range(33):
         for j in range(16):
@@ -536,31 +539,14 @@ def bench():
         disc((7510,yc,1490),18,362,'oak',2)
         box((7510,yc,1660),(59,130,54),'steel',8)
         disc((7510,yc,1358),21,120,'black',2)
-    for yc in [-1420,-346]:
-        box((7510,yc,1816),(180,27,84),'line')
-    box((7475,-884,1875),(255,1397,32),'oak',3)
-    box((7475,-884,2175),(255,1397,32),'oak',3)
-    for yc in [-1420,-346]:
-        box((7571,yc,2030),(31,28,260),'line')
-        box((7480,yc,2140),(186,28,33),'line')
-    for i in range(5):
-        yc=-1390+i*234
-        box((7474,yc,1987),(211,218,191),'line',14)
-        box((7474,yc,2075),(219,222,21),'black',5)
-        box((7366,yc,1996),(12,104,37),'grey',6)
-        label((7356,yc,1995),f'G / 0{i+1}',22,'white',-pi/2)
-    for j in range(3):
-        yc=-1250+j*367
-        box((7489,yc,2280),(197,330,173),'grey',12)
-        box((7489,yc,2368),(204,338,22),'line',5)
-        box((7388,yc,2286),(11,118,35),'white',3)
-    for z in [111,475]:
-        box((7305,-659,z),(510,778,27),'oak',2)
-        for j in range(3):
-            yc=-919+j*258
-            box((7303,yc,z+104),(452,235,177),'graphite',11)
-            box((7303,yc,z+197),(462,240,20),'black',6)
-            box((7074,yc,z+133),(22,116,29),'line',7)
+    # JEDNA wspólna linia górnej półki +2040 mm (gł. 340 mm) z zamykanymi pojemnikami — bez uskoków!
+    box((7431,-884,2040),(340,1397,28),'oak',3)
+    for yc in (-1568,-202):
+        box((7431,yc,1930),(340,24,220),'line',2)
+    for j in range(4):
+        yc=-1370+j*322
+        box((7425,yc,2142),(280,255,175),'grey' if j%2 else 'graphite',10)
+        box((7425,yc,2234),(290,262,16),'black',4)
     # Imadło i wkrętarka.
     disc((7115,-1380,927),91,54,'blue',2)
     box((7115,-1380,991),(139,219,92),'blue',15)
@@ -575,16 +561,16 @@ def bench():
     disc((7355,-414,1105),50,174,'green',1)
     disc((7355,-530,1105),36,60,'black',1)
     disc((7355,-591,1105),6,70,'steel',1)
-    # Lokalna oprawa wtyczkowa na spodzie półki.
-    box((7387,-886,1844),(33,1130,21),'line',4)
-    box((7387,-886,1832),(26,1110,4),'lamp')
+    # Lokalna oprawa LED pod szafką górną (GrW)
+    box((7387,-886,1800),(33,1130,21),'line',4)
+    box((7387,-886,1788),(26,1110,4),'lamp')
     task=bpy.data.lights.new('GN34 / blat','AREA')
     task.shape='RECTANGLE'
     task.size=.03
     task.size_y=1.1
     task.energy=18
     task.color=(1,.875,.72)
-    add('GN34 / blat',task,None).location=v((7387,-886,1826))
+    add('GN34 / blat',task,None).location=v((7387,-886,1780))
     pipe([(7400,-1430,1844),(7540,-1549,1815),(7540,-1549,1165),(7520,-677,1147)],4,'black')
     disc((7519,-677,1147),28,60,'black')
     box((7358,-1395,1840),(24,49,20),'black',4)
@@ -695,73 +681,134 @@ def shell():
 
 def electric():
     group('Energia')
-    x,y,w,d,h=M['W10-INV'][2:7]
-    c=x+w/2
-    z=h-595
-    for off in [-44,44]:
-        rod((c+off,y+45,h),(c+off,y+45,2800),16,'white')
-    box((c,y+28,z+290),(415,65,521),'line',12)
-    box((c,y+d/2,(h+z)/2),(w,d,h-z),'graphite',42)
+    # Zwarta, pionowa kolumna PV + BESS (szer. tylko 80 cm zamiast 155 cm!) na niepalnej płycie grafitowej RAL 7016!
+    x_inv,y_inv,w_inv,d_inv,h_inv=M['W10-INV'][2:7]
+    c=x_inv+w_inv/2
+    z_inv=h_inv-595
+    box((c,-6650,1225),(800,22,2450),'graphite',3)
+    box((c,-6640,2455),(808,28,12),'line',2)
+    # Jeden czysty pionowy kanał kablowy (30 cm między BYD a Fronius + pion do sufitu)
+    box((c,y_inv+18,2575),(120,42,450),'line',3)
+    box((c,y_inv+18,1610),(120,42,320),'line',3)
+    box((c,y_inv+32,z_inv+290),(415,65,521),'line',12)
+    box((c,y_inv+d_inv/2+10,(h_inv+z_inv)/2),(w_inv,d_inv,h_inv-z_inv),'graphite',42)
     for i in range(17):
-        box((c,y+d-5,h-65-i*14),(401,24,7),'black')
-    box((c,y+d,h-390),(344,6,104),'black')
-    disc((c,y+d+6,h-390),9,7,'on',1)
-    label((c,y+d+5,h-501),'FRONIUS',31,'white',pi)
-    for i in range(4):
-        pipe([(c-133+i*66,y+103,z),(c-133+i*66,y+103,z-125),(c-133+i*66,y,z-190)],11,'line')
+        box((c,y_inv+d_inv+5,h_inv-65-i*14),(401,24,7),'black')
+    box((c,y_inv+d_inv+10,h_inv-390),(344,6,104),'black')
+    disc((c,y_inv+d_inv+16,h_inv-390),9,7,'on',1)
+    label((c,y_inv+d_inv+15,h_inv-501),'FRONIUS',31,'white',pi)
+    # BYD HVM 13.8 (5 modułów + BCU 2.0 = 1461 mm; +299 mm czystego zapasu pod falownikiem na 6. moduł 16.6 kWh!)
     x,y,w,d,h=M['BESS'][2:7]
-    for i in range(6):
+    for i in range(5):
         box((x+w/2,y+d/2,179+i*233),(w,d,230),'white',8)
         box((x+w/2,y+d,170+i*233),(145,5,14),'grey',2)
     box((x+w/2,y+d/2,31),(w-44,d-33,62),'line',6)
-    box((x+w/2,y+d/2,1578),(w,d,232),'graphite',9)
-    label((x+w/2,y+d+2,1590),'BYD',46,'white',pi)
-    disc((x+505,y+d,1590),10,8,'on',1)
+    box((x+w/2,y+d/2,1345),(w,d,232),'graphite',9)
+    label((x+w/2,y+d+2,1357),'BYD 13.8',38,'white',pi)
+    disc((x+505,y+d,1357),10,8,'on',1)
+    # Klejony gumowy odbojnik kół dla auta A przed kolumną PV/BESS (bez wiercenia w podłodze!)
+    box((1810,-5520,38),(1650,145,76),'rubber',14)
+    for sx in (-520,0,520):
+        box((1810+sx,-5445,44),(180,10,32),'amber',2)
     group('Narzędzia i okno podawcze')
+    # Otwarty regał gospodarczy SLUPEK gł. 490 mm BEZ DRZWI — wszystkie półki (135/500/900/1280/1660/2040) zlicowane w jednej linii z warsztatem!
     x,y,w,d,h=M['SLUPEK'][2:7]
-    box((x+w/2,y+18,h/2),(w,28,h),'graphite')
-    for s in (x+10,x+w-10):
-        box((s,y+d/2,h/2),(20,d,h),'oak')
-    for z in [87,880,1220,1550,1880,2228]:
-        box((x+w/2,y+d/2,z),(w-40,d,24),'oak')
-    for i in range(2):
-        xx=x+148+i*254
-        box((xx,y+d-9,485),(251,19,765),'graphite',2)
-        box((xx+(1-i*2)*102,y+d+9,765),(10,22,144),'steel',3)
-    for z in [895,1235,1565,1895]:
-        for i in range(2):
-            xx=x+150+i*250
-            box((xx,y+160,z+100),(220,258,198),'grey' if z>1400 else 'line',16)
-            box((xx,y+160,z+200),(229,264,16),'graphite',5)
-            box((xx,y+290,z+121),(107,8,42),'white',4)
-            label((xx,y+296,z+121),f'T / {1+i+2*((z-895)//330):02}',24,'line',pi)
-    box((5140,-6635,2115),(940,38,190),'oak')
-    box((5140,-6530,2190),(946,236,32),'oak',3)
-    for xx in (4730,5550):
-        box((xx,-6540,2104),(20,177,146),'graphite',3)
+    for sx in (x+18,x+w-18):
+        for sy in (y+20,y+d-20):
+            box((sx,sy,1140),(32,32,2280),'line',3)
+    for z in [135,500,886,1280,1660,2040]:
+        box((x+w/2,y+d/2,z),(w-12,d-8,28),'oak',2)
+        if z>=135:
+            for i in range(2):
+                xx=x+152+i*276
+                box((xx,y+d/2+25,z+102),(242,360,175),'grey' if (i+(z//380))%2 else 'graphite',10)
+                box((xx,y+d/2+25,z+194),(250,368,16),'black',4)
+                box((xx,y+d/2+208,z+125),(88,12,24),'line',4)
+    # JEDNA CIĄGŁA GÓRNA PÓŁKA +2040 mm nad oknem O11 z zamykanymi pojemnikami (zlicowana 1:1 ze słupkiem i warsztatem!)
+    box((5150,-6475,2040),(940,340,28),'oak',3)
     for i in range(3):
-        box((4870+i*266,-6540,2290),(235,175,155),'line',8)
-        box((4870+i*266,-6540,2367),(237,178,14),'grey',4)
+        xx=4845+i*305
+        box((xx,-6470,2142),(255,280,175),'graphite' if i%2 else 'grey',10)
+        box((xx,-6470,2234),(264,288,16),'black',4)
+    # Strefa sprzętu wysokiego między warsztatem a PV/BESS (x=2720..3260, z zachowaniem ≥30 cm luzu chłodzenia do Fronius/BYD!)
+    # Ciągła górna półka +2040 mm (spina cały ciąg 3,48 m w JEDNĄ linię!) + 2 zamykane pojemniki
+    box((3000,-6475,2040),(560,340,28),'oak',3)
+    box((2732,-6475,1930),(24,340,220),'line',2)
+    for i in range(2):
+        xx=2865+i*265
+        box((xx,-6470,2142),(235,280,175),'grey' if i else 'graphite',10)
+        box((xx,-6470,2234),(244,288,16),'black',4)
+    # Szyna wieszakowa na sprzęt długi (z=1600): składana drabina aluminiowa + szczotka/miotła
+    box((3000,-6628,1600),(500,26,52),'line',3)
+    # Składana drabina aluminiowa na hakach (x=2820..3050, z=840..1920)
+    for lx in (2830,3050):
+        box((lx,-6575,1380),(24,52,1080),'silver',3)
+    for lz in (940,1180,1420,1660):
+        box((2940,-6575,lz),(210,48,18),'silver',2)
+    box((2940,-6575,1860),(210,58,28),'black',3)
+    # Szczotka garażowa na haku (x=3165)
+    disc((3165,-6590,1320),12,1150,'oak',2)
+    box((3165,-6580,740),(210,56,42),'oak',4)
+    box((3165,-6580,695),(215,58,52),'black',3)
+    # Myjka ciśnieniowa / odkurzacz warsztatowy na posadzce (x=2820..3140, z=0..690)
+    box((2980,-6435,340),(290,270,560),'amber',24)
+    box((2980,-6435,500),(300,278,190),'line',18)
+    box((2980,-6535,660),(210,36,130),'black',8)
+    for wx in (2825,3135):
+        disc((wx,-6435,95),92,38,'tyre',0)
+        disc((wx+(20 if wx>3000 else -20),-6435,95),44,6,'amber',0)
+    # Ciągły blat pod oknem O11 (+900) + WOLNA PRZESTRZEŃ pod spodem na wsuwane skrzynki narzędziowe i pełny dostęp do CO01+LS01!
     x,y,w,d,h=M['O11-POL'][2:7]
-    box((x+w/2,y+d/2,h-18),(w,d,36),'oak',3)
-    for xc in [x+77,x+w-77]:
-        pipe([(xc,y+10,600),(xc,y+272,854),(xc,y+8,854)],14,'line')
+    box((x+w/2,y+d/2,h-20),(w,d,40),'oak',3)
+    # Natynkowa metalowa szafka rozdzielacza CO01+LS01 widoczna czysto na tylnej ścianie (gł. 140 mm)
+    box((x+w/2,y+70,500),(850,140,700),'white',3)
+    box((x+w/2,y+142,500),(790,6,640),'silver',2)
+    label((x+w/2,y+147,500),'CO01  /  LS01',24,'grey',pi)
+    # Dwa wsuwane słupki modułowych skrzynek narzędziowych (Qbrick / L-BOXX) na wolnej podłodze pod blatem!
+    for sx in (x+250,x+690):
+        # Platforma jezdna na kółkach + 2 skrzynki narzędziowe (wysuwane w 1 s do serwisu CO01!)
+        box((sx,y+320,38),(380,310,22),'black',4)
+        for kx in (-145,145):
+            for ky in (-110,110):
+                disc((sx+kx,y+320+ky,16),16,18,'rubber',0)
+        for j,(zh,bh) in enumerate([(165,220),(395,210)]):
+            box((sx,y+320,zh),(375,300,bh),'line',10)
+            box((sx,y+320,zh+bh/2-12),(382,306,24),'graphite',6)
+            for cx_l in (-125,125):
+                box((sx+cx_l,y+474,zh+bh/2-28),(28,12,48),'red',3)
+            box((sx,y+472,zh+25),(110,16,18),'black',4)
+    # Zabudowana stacja mycia ZG2-M (G5 — szafka narożna 80×50 W SAMYM ROGU SW, komora przesunięta 15 cm od ściany płd., fartuch na 2 ścianach!)
     x,y,w,d,h=M['ZG2-M'][2:7]
-    box((x+220,y+275,614),(408,518,53),'steel',24)
-    for s in [-1,1]:
-        box((x+225+s*209,y+275,725),(30,550,238),'steel',12)
-        box((x+225,y+275+s*260,725),(446,30,238),'steel',12)
-    disc((380,-6370,643),48,8,'grey',2)
-    ring((380,-6370,650),36,4,'steel',2)
-    pipe([(380,-6370,601),(380,-6370,380),(297,-6370,350),(270,-6370,500),(135,-6370,500)],24,'white')
-    for yy in [-6540,-6200]:
-        pipe([(140,yy,615),(475,yy,581),(140,yy,343),(140,yy,613)],14,'steel')
-        disc((154,yy,495),23,35,'steel')
-        pipe([(192,yy,495),(192,yy,604),(185,yy,746)],8,'steel')
-    disc((182,-6370,866),30,43,'steel',2)
-    rod((175,-6370,1081),(175,-6450,1081),14,'steel')
-    pipe([(175,-6370,835),(175,-6370,1090),(196,-6370,1138),(268,-6370,1151),(344,-6370,1110),(344,-6370,1050)],15)
-    for key in ['GN33','GN34','W12','W8','W9','TS17','KL13']:
+    cy=y+d/2
+    basin_y=y+440
+    # Zmywalny grafitowy fartuch ścienny na OBU ścianach narożnika SW (zachodniej + południowej, z=850..1450)
+    box((x+12,cy+10,1150),(20,d+20,600),'graphite',2)
+    box((x+w/2+10,y+12,1150),(w+20,20,600),'graphite',2)
+    # Wodoodporna szafka podzlewowa narożna 500×800×850 w graficie + cokół + blat dębowy
+    box((x+w/2,cy,42),(w-30,d-20,84),'black',2)
+    box((x+w/2,cy,455),(w-16,d,742),'line',3)
+    for i in range(2):
+        yy=y+200+i*400
+        box((x+w-4,yy,455),(20,390,725),'graphite',2)
+        box((x+w+12,yy+(1-i*2)*155,700),(22,10,140),'steel',3)
+    # Blat z wpuszczoną głęboką komorą stalową (przesunięta 15 cm od ściany południowej dla wygody łokcia i odkładania mydła!)
+    box((x+w/2,cy,842),(w+10,d+10,36),'oak',3)
+    box((x+w/2+15,basin_y,852),(380,460,24),'steel',6)
+    box((x+w/2+15,basin_y,848),(340,420,28),'grey',6)
+    disc((x+w/2+15,basin_y,838),36,8,'black',2)
+    # Wysoka bateria z wyciąganą słuchawką prysznicową do mycia łap psa (P-221)
+    disc((x+55,basin_y,872),28,36,'steel',2)
+    pipe([(x+55,basin_y,880),(x+55,basin_y,1140),(x+95,basin_y,1215),(x+210,basin_y,1225),(x+285,basin_y,1170),(x+285,basin_y,1100)],14,'steel')
+    disc((x+285,basin_y,1095),22,38,'graphite',2)
+    rod((x+55,basin_y,950),(x+55,basin_y-75,950),11,'steel')
+    # Kranik wody surowej przy bramie ZG-BR (ściana zach., y=-980, h=+600, szybkozłączka do węża/myjki!)
+    kx,ky,kz=G['kranik_brama']['xy'][0],G['kranik_brama']['xy'][1],G['kranik_brama']['h']
+    disc((kx+8,ky,kz),26,16,'steel',0)
+    pipe([(kx+10,ky,kz),(kx+105,ky,kz),(kx+122,ky,kz-35)],12,'steel')
+    box((kx+68,ky,kz+32),(55,16,14),'blue',3)
+    disc((kx+122,ky,kz-52),15,28,'amber',2)
+    for key in ['GN33','GN33b','GN34','W12','W8','W9','TS17','KL13']:
+        if key not in P: continue
         x,y,z=P[key][2:5]
         if key=='W8':
             box((183,y,1325),(96,146,251),'line',28)
@@ -857,7 +904,7 @@ def lighting():
     return bg.inputs[1],ob
 
 shots={
-    '15j_Naroznik':((2820,-4210,1350),(575,-6340,992),26),
+    '15j_Naroznik':((2700,-4250,1380),(420,-5920,1020),25),
     '15i_Brama':((3870,-6060,1470),(3870,-280,1350),19),
     '15a_Wjazd':((3190,2660,1320),(3220,-3050,1150),21),
     '15b_Rowery':((3380,-3750,1510),(7020,-2450,826),23),

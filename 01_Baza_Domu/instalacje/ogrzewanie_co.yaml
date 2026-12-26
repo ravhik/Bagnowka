@@ -5,7 +5,7 @@ ogrzewanie:
     typ: podlogowe
     rozstaw: 200
     pow_m2: 11.59
-    dl_m: 93.2
+    dl_m: 92.9
     q_w: 413
     chlodz: true
     ts: TS09
@@ -22,7 +22,7 @@ ogrzewanie:
     typ: podlogowe
     rozstaw: 200
     pow_m2: 6.98
-    dl_m: 52.8
+    dl_m: 52.5
     q_w: 253
     chlodz: true
     ts: TS09
@@ -38,9 +38,9 @@ ogrzewanie:
     pom: '1.11'
     typ: podlogowe
     rozstaw: 200
-    pow_m2: 11.75
-    dl_m: 77.4
-    q_w: 388
+    pow_m2: 11.83
+    dl_m: 79.2
+    q_w: 389
     chlodz: true
     ts: TS09
     listwa: LS01.Z3
@@ -107,7 +107,7 @@ ogrzewanie:
     typ: podlogowe
     rozstaw: 135
     pow_m2: 8.44
-    dl_m: 96.6
+    dl_m: 96.2
     q_w: 330
     chlodz: true
     ts: TS08
@@ -124,7 +124,7 @@ ogrzewanie:
     typ: podlogowe
     rozstaw: 215
     pow_m2: 9.88
-    dl_m: 95.0
+    dl_m: 94.7
     q_w: 386
     chlodz: true
     ts: TS08

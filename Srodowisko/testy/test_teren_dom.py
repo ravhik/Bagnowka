@@ -65,7 +65,7 @@ T["wod_kan"]["nawadnianie"]["S2"]["q"] = 2.80
 oczekuj("sekcja S2 ponad wydajność pompy wykryta", T, "KT-02", "NIE")
 
 T = copy.deepcopy(T0)
-T["dolne_zrodlo_pc"]["przejscie_do_domu"]["xy"] = [2300, -9900]
+T["dolne_zrodlo_pc"]["przejscie_do_domu"]["xy"] = [4200, -9900]
 oczekuj("przejście solanki obok kolektora SOL wykryte", T, "KT-07", "NIE")
 
 T = copy.deepcopy(T0)

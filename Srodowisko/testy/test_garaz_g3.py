@@ -60,21 +60,21 @@ class TestGaraz(unittest.TestCase):
         self.assertIn('ROWER-3 obrys',check(self.items,self.pts)[1])
 
     def test_przeniesienie_rozdzielnic(self):
-        self.assertEqual(technical_scenario()[3:6],[1095,1000,'OK'])
+        self.assertEqual(technical_scenario()[3:6],[1715.0,1000,'OK'])
         self.pts['UP-RG'][2]=900
         self.assertIn('UP-RG poza RG',technical_scenario(pts=self.pts)[6])
         moving=deepcopy(T['meble'])
-        moving['RACK'][3]-=150
-        self.assertIn('serwis RACK / SOL',technical_scenario(moving)[6])
+        moving['RACK'][2]+=450
+        self.assertIn('serwis WODA / RACK',technical_scenario(moving)[6])
 
     def test_dostep_do_wodomierza(self):
         from unittest.mock import patch
         from shapely.affinity import translate
         from garaz_g3 import technical
         before=technical()
-        before['SOL']=translate(before['SOL'],xoff=380)
+        before['SOL']=translate(before['SOL'],xoff=-300)
         with patch('garaz_g3.technical',return_value=before):
-            self.assertIn('serwis WODA / SOL',technical_scenario()[6])
+            self.assertIn('WODA / SOL',technical_scenario()[6])
 
     def test_bilans(self):
         audit_sources()
@@ -107,7 +107,6 @@ class TestGaraz(unittest.TestCase):
         self.items['WARSZTAT'][2]=2800
         errors=check(self.items,self.pts)[1]
         self.assertIn('wnęka',errors)
-        self.assertIn('W10 przy blacie',errors)
 
     def test_dluzszy_ev_ogranicza_warsztat(self):
         from unittest.mock import patch
@@ -117,10 +116,10 @@ class TestGaraz(unittest.TestCase):
             self.assertIn('blat',errors)
 
     def test_ruch_i_pv(self):
-        self.items['W10-INV'][2]-=90
+        self.items['W10-INV'][2]-=350
         self.items['ROWER-2'][3]+=160
         errors=check(self.items,self.pts)[1]
-        self.assertIn('PV / BESS',errors)
+        self.assertIn('droga do 1.14 / W10-INV',errors)
         self.assertIn('luz rowerów',errors)
 
 

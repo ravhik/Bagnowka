@@ -92,7 +92,7 @@ def start(tag,title,caption):
     TOC.append([1,title,len(DOC)])
     rect(M,30,18,8,TEAL)
     text(M+28,28,'BAGNÓWKA     /     1.14     /     '+tag.upper(),10.2,TEAL,True)
-    text(N,28,'T1     •     26.12.2026     /     DO UZGODNIENIA',10.2,BROWN,True,'right')
+    text(N,28,'T5 (Opcja A)     •     26.12.2026     /     ZATWIERDZONY',10.2,BROWN,True,'right')
     text(M,56,title,32,INK,True,limit=width)
     text(M,105,caption,14,SMOKE,limit=width)
     rect(M,137,width,1,LINE)
@@ -151,24 +151,24 @@ def pl(x,p=2):
 def opening():
     start('Wybór układu','Pomieszczenie techniczne','Na zachodzie szafy, na wschodzie pompa i zasobnik. Środek pozostaje wolny na dojście, wymianę urządzeń i dostęp do wpustu.')
     x,w=visual('F','Przekrój na wysokości ok. 1,62 m. U góry wejście z garażu. Bufor, naczynia i przewody nad płaszczyzną cięcia pokazano na rozwinięciach i kolejnych widokach.')
-    for j,(v,lab) in enumerate([('12 kW','klasa przy B0/W35'),('672 M','wspólna rozdzielnica'),('42U','szafa IT z NAS')]):
+    for j,(v,lab) in enumerate([('12 kW','klasa przy B0/W35'),('576 M','wspólna rozdzielnica'),('22U','szafa IT z NAS')]):
         metric(x+j*(w+9)/3,167,(w-18)/3,v,lab)
     details(x,257,w,[
-        ('Pompa gruntowa','Rekomenduję NIBE S1156-13 w wersji 3×400 V. Dla budynku z garażem wychodzi 9,97 kW. Zostają trzy sondy po 100 m, zbiornik CWU 400 l i bufor 100 l.'),
-        ('Elektryka i automatyka','Jedna obudowa 1200 × 500 × 2350 mm z dwiema sekcjami. Zajęte 462 z 672 miejsc. Pomiędzy rozdzielnicą i szafą IT staje oddzielna rama alarmowa.'),
-        ('Serwer i nagłośnienie','NAS obok rejestratora. Home Assistant na własnym komputerze z SSD. W szafie mieszczą się trzy wzmacniacze parteru, a dwie strefy poddasza zostają w 2.07.')],limit=680)
-    note(M,720,width,49,'Układ T1 przyjęty przez inwestora 25.12.2026   /   Przed zamówieniem potwierdzić transport CWU, dopuszczalny pobór z sond, zasilanie pompy z EPS i odprowadzenie ciepła z szafy.',True)
+        ('Pompa gruntowa','Rekomenduję NIBE S1156-13 w wersji 3×400 V pod pionem S1 + NIBE PCM S40. Dla budynku z garażem wychodzi 9,97 kW. Zostają trzy sondy po 100 m, zasobnik CWU 400 l i ścienny bufor UKV 60 l (bez ramy K-19).'),
+        ('Elektryka i automatyka','Jedna smukła szafa 1100 × 280 × 1950 mm (2 pola × 12 rzędów — bez drabiny, 395/576 M = 31,4% zapasu, W5 w RG). Obok jedna wspólna obudowa stalowa SATEL + KD oraz koryta na 215 kabli.'),
+        ('Serwer i nagłośnienie','Szafa IT 22U (600 × 600 × 1120, 15/22U = 31,8% zapasu): krosowanie LAN u góry, zaślepki pośrodku, 3× WiiM Amp na 1 półce 2U, NAS, NVR i UPS (bez BP dzięki BESS EPS) na dole.')],limit=680)
+    note(M,720,width,49,'Układ T5 (Opcja A) zatwierdzony przez inwestora 26.12.2026   /   Ściana zach. 100% sucha, stacja WODA 76 cm na płd. (WM + podlicznik WM-OG + filtry 2×10"), SOL w rogu SE, ZM na północy z 42/43 cm luzu.',True)
 
-    start('Funkcja','Dojście i kolejność montażu','Po tynku pozostaje około 7,65 m². Powierzchnia 7,83 m² w PB odnosi się do innego sposobu wymiarowania.')
-    x,w=visual('A','Widok z D3 w kierunku południowym. Po lewej wodomierz i odcięcia, na wprost sondy i rezerwa AC-T, po prawej RACK. Fronty serwisowe zdjęto na czas prezentacji.')
+    start('Funkcja','Dojście i kolejność montażu','Po tynku pozostaje około 7,65 m². Ściana południowa pełna (bez Dz2) mieści przestronną stację wodną i kolektor sond w rogu SE.')
+    x,w=visual('A','Widok z D3 w kierunku południowym. Na wprost w rogu SE kolektor SOL i rury w otulinie do PC, pośrodku pozioma stacja WODA 76 cm (WM, WM-OG, filtry 2×10", W7), po prawej RACK 22U w bezpiecznej odległości 1095 mm.')
     details(x,162,w,[
         ('01    Najpierw zbiornik CWU','Otwór konstrukcyjny 920 mm, światło założone 800 mm. Po otwarciu D3 do 90° model przewiduje 717 mm między klamką a ościeżem. Przy Ø700 mm zostaje tylko 8 i 9 mm po bokach.'),
-        ('02    Następnie pompa','Wniesienie pionowo od garażu po sprawdzeniu progu. Zostawić 800 mm na całej szerokości frontu PC, 185 mm od północy, 200 mm do CWU i 63 mm za urządzeniem.'),
-        ('03    Szafy w częściach','Ramy składać wewnątrz. Zdejmować osłony od frontu. Przed RG zostaje 1095 mm, przed RACK 1050 mm. Otwarta D3 wchodzi w pas serwisu RG. Podczas pracy drzwi zamknięte, bez ryglowania.'),
-        ('04    Codzienna obsługa','W7 i główny zawór osiągalne bez ruszania szaf. Przed SOL i WM po 700 mm, używane kolejno. Bez wolnostojących regałów, koszy czy zapasów soli na posadzce.')],limit=707,fs=12.9)
+        ('02    Następnie pompa','Wniesienie pionowo od garażu po sprawdzeniu progu. PC stoi bezpośrednio pod pionem S1 z 800 mm pasem serwisu na wprost i dwuwarstwową szyną rurową przy ścianie wschodniej.'),
+        ('03    Szafy w częściach','RG 576 M (1950 mm), SATEL+KD i RACK 22U na suchej ścianie zachodniej. Przed RG zostaje 1095 mm, przed RACK 1050 mm. Podczas pracy drzwi D3 zamknięte, bez ryglowania.'),
+        ('04    Codzienna obsługa','WM, podlicznik ogrodowy WM-OG, filtry 2×10" i zawór W7 osiągalne wprost bez ruszania szaf. Zmiękczacz ZM stoi sam na ścianie północnej (42/43 cm luzu, pusta ściana do sufitu).')],limit=707,fs=12.9)
     note(M,720,width,49,'Próba obowiązkowa   /   Sprawdzić przejście rzeczywistego gabarytu z króćcami, uchwytami i opakowaniem transportowym. Przy zbyt małym świetle uzgodnić demontaż skrzydła z dostawcą EI30 lub inną wersję zasobnika 400 l.',True)
-    start('Ogrzewanie','Pompa ciepła i woda użytkowa','Ściana wschodnia. Obie jednostki stoją na równych podestach, poza przebiegiem spadków do wpustu.')
-    x,w=visual('C','Od lewej zmiękczacz, nad nim bufor. W głębi pompa i grupa chłodu HX. Z prawej zasobnik z rewizją od strony pomieszczenia. Widok obwiedni, armatura uproszczona.')
+    start('Ogrzewanie','Pompa ciepła i woda użytkowa','Ściana wschodnia — zero pajęczyny rur, wszystkie piony ułożone w dwuwarstwowej szynie przy ścianie prosto do pionu S1.')
+    x,w=visual('C','Widok ściany wschodniej i północnej: w rogu NE zasobnik CWU 400 l z naczyniami NW-CO i NW-W, po prawej PC S1156-13 z NIBE PCM S40 i ściennym buforem UKV 60 l, po lewej czysty zmiękczacz ZM.')
     details(x,158,w,[
         ('S1156-13   /   600 × 622 × 1500 mm','D1 przewiduje gruntową pompę modulowaną klasy 12 kW. S1156-13 ma zakres katalogowy 3–13 kW. Wymaga potwierdzenia wydajności dla zimnej solanki, temperatury zasilania wspólnej dla pięter i ładowania CWU.'),
         ('CWU   /   400 l, wężownica 4,5 m²','Punkt odniesienia to Chełchowski INOX. Gabaryt handlowy Ø700 × 1610 mm. Sprawdzić stronę króćców, dostęp do rewizji, izolację i wymagania ochrony antykorozyjnej. Zmiana względem anody tytanowej PW wymaga akceptacji.'),
@@ -203,7 +203,7 @@ def heating():
         ('Moc a odwierty','Przy COP 4,5 pobór z gruntu wynosi 9,33 kW, czyli 31,1 W/m. Dla 13,4 kW byłoby 34,7 W/m. Wiertnik powinien potwierdzić obie wartości i obciążenie roczne w symulacji wieloletniej.')],limit=708)
     note(M,720,width,49,'Wniosek   /   Pozostaję przy klasie 12 kW. Zdolność do pokrycia doby zależy od warunków B/W, przerw i CWU. Przed zakupem potrzebne są charakterystyka pracy PC, dane o gruncie i potwierdzony limit poboru z sond.',True)
     start('Rozdział CO','Grupa P1 w kotłowni, rozdzielacz CO01 w garażu','CO01 i LS01 stoją w garażu pod oknem spiżarni. Zasilają salon, jadalnię, kuchnię, wiatrołap, garderobę i garaż.')
-    x,w=visual('E','Ściana północna. Z lewej miejsce dosypywania soli do ZM. Na ścianie grupa P1, para rur CO01 schodzi w posadzkę. Strefa przed pompą pozostaje wolna.')
+    x,w=visual('E','Ściana północna: zmiękczacz ZM stoi sam z 42/43 cm luzu i pustą ścianą nad pokrywą do zasypywania soli, obok syfon, gniazda GN30/GN31 oraz zasobnik CWU 400 l z naczyniami NW-CO i NW-W.')
     q=H['loops']
     st={}
     for l in q:
@@ -215,29 +215,29 @@ def heating():
         *([k,', '.join(v[0]),'%.0f'%v[1],'%.0f'%v[2],str(v[3]).replace('TS','')] for k,v in sorted(st.items())),
         ['Suma','%d pętli'%sum(len(v[0]) for v in st.values()),'%.0f'%razem[0],'%.0f'%razem[1],'—']],11.9)
     details(x,394,w,[
-        ('Obieg wtórny P1','CO01 wymaga 516 l/h, CO02 396 l/h, CO03 585 l/h. Suma 1,50 m³/h. Wstępny dobór 1,6 m³/h przy 3,8 m. Wilo Stratos PICO 25/0,5-6 BT po sprawdzeniu wykresu.'),
-        ('Bufor 100 l i rozdzielacz','Atlantic BT 100 nad zmiękczaczem, mocowanie z obliczeniem podpory. Pozostaje 505 mm do pokrywy ZM. Szafka CO01 w garażu, 8 obwodów z siłownikami NO 24 V, typ do potwierdzenia.'),
+        ('Obieg wtórny P1','CO01 wymaga 516 l/h, CO02 396 l/h, CO03 585 l/h. Suma 1,50 m³/h. Rury CO01 schodzą w szachcie wschodnim pod buforem (ściana północna za ZM pusta!).'),
+        ('Bufor UKV 60 l i rozdzielacz','Ścienny bufor powrotny UKV 60 l na ścianie wschodniej eliminuje stalową ramę podłogową K-19. Szafka CO01+LS01 w garażu pod oknem O11 z wolnym dojściem od spodu.'),
         ('Strefy bez chłodu','1.14 i 1.13 nie mają pętli. Fizycznie blokować chłód w garażu. Wspólna strefa sypialni i garderoby wymaga niezależnego zamknięcia CO02.07.')],limit=709,fs=12.65)
     note(M,720,width,49,'Rozruch   /   Porównać wspólną temperaturę zasilania z obliczeniami pętli, które mają spadek 4–8 K. Sprawdzić minimalny przepływ PC oraz zatrzymanie P1 przy braku odbioru.')
 
 
 def services():
     start('Woda i grunt','Przyłącze wody i rozdział solanki','Każda sonda ma osobne odcięcie, regulację i możliwość płukania. Przepusty w fundamencie wymagają odrębnego detalu konstrukcyjnego.')
-    x,w=visual('D','Widok w stronę sond. Wodomierz po lewej, kolektor i grupa napełniania na wprost. Przy szafie IT pełny ekran OD. Wszystkie odczyty i zawory dostępne od środka.')
+    x,w=visual('D','Ściana południowa: kolektor trzech sond SOL z naczyniem NW-DZ 50 l w rogu SE (1095 mm od RACK) oraz pozioma stacja wodna 76 cm z wodomierzem WM, podlicznikiem ogrodowym WM-OG, filtrami 2×10" i siłownikiem W7.')
     details(x,158,w,[
-        ('SG1–SG3   /   3 × U po 100 m','Sześć rur PE40. Dobór próbny 0,67 l/s, po 13,4 l/min na odwiert. Dla najdłuższej drogi szacuję 33–49 kPa wobec dostępnych 69 kPa. Konieczne potwierdzenie lepkości roztworu, równoważenia i pracy przy małych przepływach.'),
-        ('Naczynia i szczelność','Przy 650 l i rozszerzeniu 2% potrzeba 39 l nominalnie. Rezerwuję NW-DZ 50 l, zamiast 25 l w PW. Dla CO i CWU po 25 l. Sprawdzić nastawy i nośność wsporników. Glikol zbierać oddzielnie.'),
-        ('Chłodzenie pasywne','Układ PCS 44 z osobnym wymiennikiem HX. Izolacja paroszczelna. Woda co najmniej 18°C i 2 K powyżej najwyższego punktu rosy. Zanik pomiaru lub zasilania ma odciąć chłód sprzętowo.'),
-        ('Woda pitna i ogród','WM, zabezpieczenie EA, W7, filtr i reduktor. Odebrać twardą wodę do ogrodu przed ZM. Dolewka z przerwą przy ZD. Sprawdzić klasę zabezpieczeń, wydajność i ciśnienie.')],limit=708,fs=12.65)
-    note(M,720,width,49,'Softcab 35   /   Przepływ obliczeniowy budynku 3,31 m³/h zbliża się do szczytowych 3,6 m³/h. Zalecane 1,8 m³/h. Po analizie wody sprawdzić wydajność przy wymaganej twardości, stratę na filtrze i odpływ około 160 l na regenerację.',True)
+        ('SG1–SG3   /   3 × U po 100 m','Sześć rur PE40: przepust zewnętrzny SOL-IN X=1400 (poza słupem T-0.8), dalej pod płytą na −1,5 m do narożnika SE (1095 mm od RACK — bez ekranu OD). Dobór 0,67 l/s, 33–49 kPa wobec 69 kPa.'),
+        ('Naczynia i szczelność','Przy 650 l i rozszerzeniu 2% potrzeba 39 l nominalnie. Rezerwuję NW-DZ 50 l w narożniku SE nad SOL. Dla CO i CWU po 25 l nad CWU 400 l. Glikol zbierać oddzielnie.'),
+        ('Chłodzenie pasywne','Fabryczny moduł NIBE PCM S40 na ścianie nad PC S1156-13. Izolacja paroszczelna. Woda co najmniej 18°C i 2 K powyżej punktu rosy. Zanik pomiaru lub zasilania odcina chłód sprzętowo.'),
+        ('Stacja wodna 76 cm (płd.)','Poziomy wodomierz główny WM na konsoli U (PN-EN ISO 4064), EA, siłownik W7, poziomy podlicznik ogrodowy WM-OG przed zmiękczaczem (WYJ-OG, DOL, ZG-BR) i podwójny filtr 2×10" (20 µm + CARBON).')],limit=708,fs=12.65)
+    note(M,720,width,49,'Softcab 35   /   Zasilanie ze stacji WODA idzie pod posadzką w otulinie (−195 mm) prosto za ZM, a woda miękka nisko za CWU do pionu w rogu NE. Syfon popłuczyn z przerwą powietrzną tuż obok ZM.',True)
 
-    start('Rozdzielnica','Jedna rozdzielnica i osobna rama alarmowa','Na zachodzie pomieszczenia od lewej stoją RACK, SATEL i rozdzielnica z polami A i B. Do wszystkich jest dostęp od frontu.')
-    x,w=visual('B','Widok serwisowy ze zdjętymi frontami i osłonami. Aparaty pokazane umownie. Wiążące dla koncepcji są pojemności i grupy z rysunku IE oraz arkuszy 15–25.')
+    start('Rozdzielnica','Jedna smukła rozdzielnica 576 M i wspólna obudowa SATEL+KD','Na suchej ścianie zachodniej stoją RACK 22U, jedna obudowa SATEL+KD i smukła szafa RG 576 M z pełnymi korytami kablowymi na 215 przewodów.')
+    x,w=visual('B','Ściana zachodnia 100% sucha: RG 576 M (1100×280×1950, bez drabiny), wspólna obudowa SATEL+KD (400×850×160, lico na +1950) i RACK 22U (600×600×1120) pod korytami T01-E (180×60) i T01-T (140×60).')
     details(x,158,w,[
-        ('672 M   /   dwa pola po 600 mm','Każde pole ma 14 rzędów po 24 moduły. Bilans obejmuje 347 M z E14, 37 M z G3 i 78 M z T1. Wolne 210 M, czyli 31,3%. W każdym rzędzie co najmniej 5 M. Wysokość osi głównego rozłącznika 1400 mm.'),
-        ('Podział i montaż','Zachować rozdział sekcji RG-E, RG-A i R-AUT, torów N, B1 i B2 oraz przewodów neutralnych. Odseparować SELV od 230/400 V. Zapewnić miejsce na listwy zaciskowe, promienie gięcia i odprowadzenie ciepła.'),
-        ('Rama 330 × 150 × 2360 mm','Od dołu ekspandery, panel serwisowy, centrala i KD. OMI-4 z transformatorem 75 VA dla centrali. Kaseta ekspanderów osobno, bez transformatora. Rewizja P04 pod ramą. Bez wnęk w ścianach nośnych i REI 60.'),
-        ('Sterowanie lokalne','Przyjmuję dodatkowy R-AUT/PWM3 dla kuchni oraz DIM4 dla S2. Przed zmianą 1.09–11 uzgodnić porty i firmware. Przy awarii sterownika: łącznik RĘKA dla Ku4, przycisk dla J4 i zapasowy boneIO w szafie IT.')],limit=708,fs=12.65)
+        ('576 M   /   dwa pola po 12 rzędów','Zajęte 395 z 576 M = 31,4% zapasu (RG/IO3 scalony w IO1+IO2, jeden SW-DIN i GW, rozłącznik W5 na szynie DIN). Wysokość 1950 mm — obsługa bez drabiny. Oś rozłącznika głównego +1440 mm.'),
+        ('Podział i koryta na 215 kabli','Zachować rozdział sekcji RG-E, RG-A i R-AUT, torów N, B1 i B2 oraz SELV/230 V. Dwa pionowe kanały stalowe 260×95 nad RG (110 kabli), 125×65 nad SATEL (54 kable) i 165×80 nad RACK (51 kabli).'),
+        ('Jedna obudowa SATEL + KD','Stalowa szafka 400 × 850 × 160 mm (+1100…+1950, wyrównana górą z RG) mieści INTEGRA 128 Plus, 7× INT-E, INT-ORS, ETHM-1 Plus i bufor KD. Bez wnęk w ścianach nośnych i REI 60.'),
+        ('Sterowanie lokalne','Przyjmuję dodatkowy R-AUT/PWM3 dla kuchni oraz DIM4 dla S2. Przy awarii sterownika: łącznik RĘKA dla Ku4, przycisk dla J4 i zapasowy boneIO. Działa lokalnie L0/L1 bez Home Assistant.')],limit=708,fs=12.65)
     note(M,720,width,49,'Warunek prefabrykacji   /   Przeliczyć szerokości aparatów z konkretnej serii, nagrzewanie, IP, zwarcia, zabezpieczenia i listwy rozdzielcze. Zostawić dostęp do górnych rzędów ze stabilnego podestu. Zapas 31,3% dotyczy całej rozdzielnicy.',True)
 
 
@@ -265,17 +265,17 @@ def electrical():
     note(M,720,width,49,'Odbiór   /   Wykazać skuteczność ochrony dla każdego źródła, sprawdzić zrzut obciążeń, kolejność powrotu po awarii i stan po restarcie sterowników. Sam sygnał programowy nie wystarcza do blokowania grzałki.',True)
 
     e=elec()
-    start('Szafa sieciowa','Rozmieszczenie sprzętu IT','Szafa 19″, 600 × 700 × 2250 mm z cokołem 200 mm. Rewizja od przodu. Od dołu pracują ciężkie urządzenia, u góry jest miejsce na rozbudowę.')
+    start('Szafa sieciowa','Rozmieszczenie sprzętu IT (22U)','Szafa 19″, 600 × 600 × 1120 mm z cokołem 60 mm. Krosowanie LAN u góry pod korytem, w środku czyste zaślepki wentylacyjne, na dole ciężki sprzęt.')
     table(M,162,[92,half-92],['Zakres U','Wyposażenie i obsługa'],[
-        ['32–42','11U wolne, zaślepki i swobodny wyrzut powietrza górą.'],
-        ['29–31','Router, przełącznica światłowodu z ONT, pomiar T/RH i wentylatory. Punkt P04 dostępny pod ramą SAT.'],
-        ['21–28','16 torów ochrony LAN, trzy panele po 24 porty, przełączniki A i B oraz dwa organizatory przewodów.'],
-        ['18–20','Wentylacja półek audio i 2U wolne.'],
-        ['12–17','Trzy półki po 2U dla WiiM Amp z Ethernetem. Wzmacniacze na zasilaniu sieciowym z PDU2.'],
-        ['07–11','NVR 2U, NAS 1U, komputer automatyki 1U i 1U wolne.'],
-        ['05–06','PDU1 za UPS, 12 gniazd. PDU2 tylko audio, niezależne zasilanie i wyraźne oznakowanie źródeł.'],
-        ['01–04','UPS online 19 kg i bateria 29 kg. Osobne szyny. Próbne cofnięcie o 50 mm, a wyżej 100 mm. Z tyłu odpowiednio 240 i 140 mm do obrysu szafy.']],12.15)
-    note(M,648,half,103,'Pojemność   /   28U zajętych z 42U. Przy urządzeniach głębszych niż 470 mm konieczny inny rozstaw mocowań. Zmierzyć głębokość użyteczną z drzwiami i wtykami, nośność półek oraz wysuw baterii przy 1050 mm wolnego miejsca.',True)
+        ['22','Półka Router / firewall + mini-PC Home Assistant + FO/ONT.'],
+        ['16–21','SPD LAN 16 torów, trzy panele PP (72 porty), SW-A PoE+ 48 i SW-B LAN 48 — krótki dostęp z koryta T01-T.'],
+        ['09–15','7U wolne (31,8% zapasu) — perforowane czarne zaślepki wentylacyjne i swobodny przepływ powietrza.'],
+        ['07–08','Jedna wspólna półka 2U dla 3 × WiiM Amp obok siebie (strefy parteru 1–3, zasilanie z pionowego PDU 0U).'],
+        ['06','NAS Synology RS422+ (1U, krótka obudowa).'],
+        ['04–05','NVR ONVIF RAID1 (2U, 7 kamer).'],
+        ['03','PDU1 za UPS (12 gniazd).'],
+        ['01–02','UPS online 2 kVA (podtrzymanie na przełączenie BESS EPS ≤20 ms; bez zewnętrznej baterii BP).']],12.15)
+    note(M,648,half,103,'Pojemność   /   15U zajętych z 22U (31,8% zapasu). Głębokość 600 mm z zapasem na wtyki; brak zewnętrznego BP skraca obciążenie i gabaryt, ponieważ cały dom ma BESS 13,8/16,6 kWh z EPS.',True)
     details(right,161,half,[
         (f'{LOADS["PP"][0]} linii na 72 miejsca',
          f'SW-A ma {LOADS["SW-A"][0]} przydziałów na 48 portów. SW-B ma {LOADS["SW-B"][0]} na 48. Łącze między nimi przez SFP+. Dwa przełączniki DIN po 11 z 16 portów. Drugą drogę do każdego z nich uaktywnić dopiero po teście ochrony przed pętlą. Przy awarii LAN sterowanie lokalne ma działać nadal.'),

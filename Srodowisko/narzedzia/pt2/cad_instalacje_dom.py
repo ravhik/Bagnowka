@@ -597,8 +597,11 @@ def ie(pom):
     for n, v in PD.BUD["belki"].items():
         b = box(*v["rect"])
         if pom[0] == "1" and b.intersects(P):
-            r.wielokat(b.intersection(okno), "A-NAD", lineweight=25)
-            r.tekst(f"{n}, {v['rodzaj'].split(', ')[-1]}", (b.centroid.x, b.bounds[1] + 330), 1.8, sc, w="A-NAD", rot=90, tlo=True)
+            bi = b.intersection(okno)
+            r.wielokat(bi, "A-NAD", lineweight=25)
+            bp = b.intersection(P)
+            cy = bp.centroid.y if not bp.is_empty else bi.centroid.y
+            r.tekst(f"{n}, {v['rodzaj'].split(', ')[-1]}", (bi.centroid.x, cy), 1.8, sc, w="A-NAD", rot=90, tlo=True)
     L = punkty(pom)
     wia, dokad = WIAZKI[pom]
     W = LineString(wia)
@@ -662,7 +665,7 @@ def ie(pom):
           "1.06": "Komplet punktów wg rev. 8 (26.12.2026, P-240): LED pod wszystkimi półkami G01 i G02, 16 taśm, ok. 75 W, zasilacz 24 V 100 W na górnej półce G02. Zasilacz i lampy Ga3a/Ga3b załącza to samo wyjście IO2.DO03 od czujnika CZ2. Oprawy i CZ2 natynkowe pod stropem +2,80 m. Gniazda GN55 (G02) i GN56 (G01) h +1,20 nad blatem szuflad; GN56 i Ga2 na ścianie meblowej ZG-S.", "1.07": "Komplet punktów wg zatwierdzonej koncepcji rev. 6 (26.12.2026), P-211, P-229 i P-231: oprawy SM1a–SM1d natynkowe pod stropem +2,80 m, PWM3 w RPral (SM4, SM7 2700 K, SM8), TH02 ukryty od spodu płyty TV PTV (+0,60 m), TS06 dyskretny w kolorze tynku na SW15, PN2 usunięty.",
           "1.09": "GN85 na lampki świąteczne włącza scena przez przekaźnik 16 A (P-216). Arkusz uzupełnia IE-1.09 S1 o gniazda, sieć, napędy i trasy. Oprawy i sceny według S1.", "1.05": "Arkusz pokazuje komplet punktów z bazy razem z sondą podłogową TP02 i kamerą CAM03. Strefy ochronne i szczegóły opraw według IE-1.05. Adresy RPral według P-211.",
           "1.10": "GN84 na lampki świąteczne włącza scena przez przekaźnik 16 A (P-216). HA1 to główny panel domu, także domofon furtki (P-233). KL25: Gotowanie, Nastrój, Osłony, Wietrzenie (P-231). N7 nie zjeżdża przy otwartych drzwiach tarasowych. Komplet punktów z bazy. Obwody i sceny oświetlenia oraz obliczenia światła według P4-13.", "1.11": "Komplet punktów z bazy. KL26: k1 Gotowanie, k2 wyłącz kuchnię. Temperaturę strefy dziennej mierzą TS08 i TS09, tu tylko czujnik podłogowy TP05. Obwody i sceny oświetlenia oraz obliczenia światła według P4-13.",
-          "1.15": "AGR: gniazdo agregatu na elewacji zachodniej za RG, z przełącznikiem QS-B2 i blokadą mechaniczną (P-217), miejsce potwierdza WE. W8 zasilić po wyborze ładowarki. W9 to rezerwa bez aparatu. Osprzęt garażu IP44.", "1.02": "Ruch (MW2 lub MW6): w dzień K4, w nocy KN-P2. KL27 krótko: K4 zał./wył., automat wraca, gdy hol jest pusty. KL27 przytrzymany: stałe świecenie do kolejnego naciśnięcia, najwyżej 4 h. Tablet: to samo, wyłączenie czujników, godziny nocy, czas świecenia. PR2 i PR28: puszki z zaślepką i przewodem na przyszłe klawisze. Próg jasności czujników ustawić przy odbiorze. DET07 i PIR02 na SATEL, działają bez sieci domowej. Dobór ochrony potwierdza projektant elektryk."}[pom]
+          "1.15": "Wariant G7 zatwierdzony 26.12.2026: Fronius GEN24 12.0 Plus pionowo nad BYD HVM 13.8 (płyta 80 cm). Gniazda robocze podniesione (GN33/W12 +1200, GN33b +1250 IP54 ≥74 cm od ZG-BR). AGR na elewacji zach. za RG (QS-B2, P-217). W8 11 kW z DLB, W9 rezerwa.", "1.02": "Ruch (MW2 lub MW6): w dzień K4, w nocy KN-P2. KL27 krótko: K4 zał./wył., automat wraca, gdy hol jest pusty. KL27 przytrzymany: stałe świecenie do kolejnego naciśnięcia, najwyżej 4 h. Tablet: to samo, wyłączenie czujników, godziny nocy, czas świecenia. PR2 i PR28: puszki z zaślepką i przewodem na przyszłe klawisze. Próg jasności czujników ustawić przy odbiorze. DET07 i PIR02 na SATEL, działają bez sieci domowej. Dobór ochrony potwierdza projektant elektryk."}[pom]
     if pom in DOL:
         for t, s in (("Górą", "Oświetlenie, łączniki, czujniki: z RPral przez dwa otwory w stropie pod wnęką A14 łazienki 2.03, dalej w styropianie podłogi 2.04 i holu 2.01. Ściana 2.03 / 2.04 w tulejach, ściany nośne tylko progami drzwi. Kanały wentylacji omijać z wierzchu."),
                      ("Sufit", "Sufit podwieszany GK na +2,70 m w strefie korytarza i wnęki (x 11,525…15,465; pustka 100 mm kryje podciąg Poz-0.2 spód +2,75 bez wiercenia w belce — P-232). Oprawy K4b–K4d i czujniki MW2/MW6 podtynkowe w GK; K4a (węzeł wejścia +2,80) natynkowa. Okablowanie w pustce GK; łączniki 12–15,5 cm od ościeża/narożnika."),

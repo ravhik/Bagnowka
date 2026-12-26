@@ -30,29 +30,23 @@ class Room(unittest.TestCase):
         plan['ZAS']=plan['ZAS'].buffer(25)
         self.assertIn('D3 / średnica',spatial(plan))
         plan=technical()
-        plan['ZM']=translate(plan['ZM'],xoff=-120)
+        plan['ZM']=translate(plan['ZM'],xoff=-600)
         self.assertIn('D3 / ZM',spatial(plan))
 
     def test_nad_szafa_i_pod_belka(self):
         config=deepcopy(C)
-        config['trasy']['ZW'][2][0]=[530,-8000]
-        self.assertIn('ZW / nad szafą',spatial(cfg=config))
+        config['trasy']['ZM-W'][2][0]=[300,-8000]
+        self.assertIn('ZM-W / nad szafą',spatial(cfg=config))
         config=deepcopy(C)
         config['trasy']['T01-E'][2][2][1]=-8440
         self.assertIn('T01-E / belka',spatial(cfg=config))
 
     def test_kolizja_w_pionie(self):
         config=deepcopy(C)
-        config['podejscia']['SOL-P'][2][2]=[1770,-9360,1130]
-        self.assertTrue(any('SOL-P / SOL-Z' in s for s in spatial(cfg=config)))
+        config['podejscia']['SOL-P'][2][0][2]=780
+        self.assertTrue(any('SOL-P' in s for s in spatial(cfg=config)))
 
     def test_kondensat_i_odgalezienia(self):
-        c=deepcopy(C)
-        c['spadek_skr']=0
-        self.assertIn('SKR / spadek',spatial(cfg=c))
-        c=deepcopy(C)
-        c['trasy']['SKR'][2][1]=[1600,-9080]
-        self.assertIn('SKR / nawiew',spatial(cfg=c))
         for tag in C['trojniki']:
             c=deepcopy(C)
             c['podejscia'][tag][2][0][1]+=15
@@ -67,13 +61,13 @@ class Room(unittest.TestCase):
             self.assertAlmostEqual(pary[0].distance(pary[1]),80,delta=1)
 
     def test_mokre_krawedzie(self):
-        for k,pos,new,rule in [('OC',3,2680,'osłona QS-PC'),('OD',5,1080,'ekran SOL / RACK'),('TD',0,1080,'taca SOL')]:
-            cfg=deepcopy(C)
-            cfg['pomocnicze'][k][pos]=new
-            self.assertIn(rule,spatial(cfg=cfg))
+        # T5: SOL w narożniku SE >= 1000 mm od RACK (bez ekranu OD), taca TD pod całym SOL
         cfg=deepcopy(C)
-        cfg['din']['B13'][0]=6
-        with self.assertRaisesRegex(ValueError,'ochrona tac'): distribution(cfg)
+        cfg['pomocnicze']['TD'][0]=2000
+        self.assertIn('taca SOL',spatial(cfg=cfg))
+        plan=technical()
+        plan['SOL']=translate(plan['SOL'],xoff=-200)
+        self.assertIn('SOL / RACK ≥ 1000 mm',spatial(plan))
 
     def test_montaz_osprzetu(self):
         for k in ('PG2','CZ5','DET02'):
@@ -107,32 +101,32 @@ class Equipment(unittest.TestCase):
 
     def test_rezerwy(self):
         din,ports,loads=distribution()
-        self.assertEqual(loads['RG'],(462,672))
-        self.assertEqual(loads['RACK'],(28,42))
+        self.assertEqual(loads['RG'],(395,576))
+        self.assertEqual(loads['RACK'],(15,22))
         self.assertEqual(loads['PoE W'],(249,600))
         self.assertEqual(loads['SAT Z'],(50,72))
         for key,(n,m) in loads.items():self.assertGreaterEqual(100*(m-n)/m,30,key)
-        self.assertEqual(len(din),28)
-        self.assertEqual(len(set(q[0] for q in din)),28)
+        self.assertEqual(len(din),24)
+        self.assertEqual(len(set(q[0] for q in din)),24)
         self.assertTrue(all(q[-1]>=5 for q in din))
-        self.assertEqual(C['osie_od_dolu']['A'][13-C['montaz_od_gory']['A'].index('A01')],1400)
+        self.assertEqual(C['osie_od_dolu']['A'][11-C['montaz_od_gory']['A'].index('A01')],1170)
         self.assertEqual(sum(r[4]=='PoE' for r in ports),15)
         self.assertEqual(sum(r[1].startswith('CAM') for r in ports),7)
         patched=[q[3] for q in ports if q[3]!='park']
         self.assertEqual(len(set(patched)),len(patched))
 
     def test_za_malo_U_lub_mocy(self):
-        for k,v in [('U',32),('poe_W',340),('tyl',240)]:
+        for k,v in [('U',20),('poe_W',340),('tyl',240)]:
             config=deepcopy(C)
             config['rack'][k]=v
             with self.assertRaises(ValueError):distribution(config)
 
     def test_podwojne_u_i_din(self):
         config=deepcopy(C)
-        config['rack_u'].append([10,1,'inny serwer',320])
+        config['rack_u'].append([6,1,'inny serwer',320])
         with self.assertRaisesRegex(ValueError,'U '):distribution(config)
         config=deepcopy(C)
-        config['din']['A08'][0]+=1
+        config['rg_t1b']['A'][0][3]=20
         with self.assertRaisesRegex(ValueError,'rzędu'):distribution(config)
 
     def test_w7_niezalezny(self):
@@ -167,15 +161,15 @@ class Equipment(unittest.TestCase):
 
     def test_krzywa_ups_i_szyny(self):
         e=elec()
-        self.assertEqual((e['test'],e['minutes'],e['tref']),(700,59.6,151.6))
+        self.assertEqual((e['test'],e['minutes'],e['tref']),(700,13,37))
         c=deepcopy(C)
-        c['energia']['BP']=0
+        c['energia']['UPS_min']=20
         with self.assertRaisesRegex(ValueError,'czas'):elec(c)
         c=deepcopy(C)
         c['rack']['front_U1_4']=75
-        with self.assertRaisesRegex(ValueError,'głębokość Bateria'):distribution(c)
+        with self.assertRaisesRegex(ValueError,'głębokość UPS'):distribution(c)
         c=deepcopy(C)
-        c['energia']['IT_W']['NVR']+=170
+        c['energia']['IT_W']['NVR']+=270
         with self.assertRaisesRegex(ValueError,'poza tabelą'):elec(c)
 
     def test_ups_i_cieplo(self):

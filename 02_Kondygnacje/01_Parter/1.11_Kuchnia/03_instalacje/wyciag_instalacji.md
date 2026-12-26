@@ -45,8 +45,8 @@
 ## 3. Ogrzewanie podłogowe / ścienne i chłodzenie (2 pętli)
 | Pętla | Rozdzielacz | Typ | Rozstaw | Dł. [m] | Moc [W] | Chłodzenie pasywne | Termostat |
 |---|---|---|---|---|---|---|---|
-| `CO01.01` | CO01 | podlogowe | 200 mm | 93.2 m | 413 W | TAK | TS09 (LS01.Z2) |
-| `CO01.03` | CO01 | podlogowe | 200 mm | 77.4 m | 388 W | TAK | TS09 (LS01.Z3) |
+| `CO01.01` | CO01 | podlogowe | 200 mm | 92.9 m | 413 W | TAK | TS09 (LS01.Z2) |
+| `CO01.03` | CO01 | podlogowe | 200 mm | 79.2 m | 389 W | TAK | TS09 (LS01.Z3) |
 
 ## 4. Wentylacja / Rekuperacja (2 punktów)
 | ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |

@@ -295,26 +295,28 @@ def shell():
 def west():
     group('02  Strefa sucha')
     a,b,c,d,z,Z=B['RG']
-    block(a,b,z,c-58,d,Z,'duct',4)
+    n_rows=len(data['din'])//2
+    col_w=(d-b)/2
+    block(a,b,z,c-48,d,Z,'duct',4)
     for y in [b+18,(b+d)/2,d-18]:
-        box((c-37,y,1220),(61,28,2240),'white',3)
-    for y in [b+299,d-299]:
-        box((c-23,y,138),(47,569,250),'white')
-        tag(c+2,y,141,'PE   /   GSU' if y<b+600 else '24 V   /   DC UPS',21,'line',1)
+        box((c-32,y,(z+Z)/2),(52,28,Z-z-40),'white',3)
+    for y in [b+col_w/2,d-col_w/2]:
+        box((c-20,y,138),(40,col_w-30,250),'white')
+        tag(c+2,y,141,'PE   /   GSU' if y<b+col_w else '24 V   /   DC UPS',19,'line',1)
     for i,(tagid,codes,name,n,free) in enumerate(data['din']):
-        y=b+84+600*(i//14)
-        z=C['osie_od_dolu'][tagid[0]][13-i%14]
-        box((c-36,y+216,z),(45,551,122),'white',2)
-        box((c-13,y+216,z),(8,436,61),'black')
-        tag(c-7,y-28,z,tagid,15,'line',1)
-        if tagid.startswith('B') and tagid not in ('B01','B02'):
+        y=b+60+col_w*(i//n_rows)
+        z=C['osie_od_dolu'][tagid[0]][n_rows-1-i%n_rows]
+        box((c-30,y+216,z),(40,490,118),'white',2)
+        box((c-11,y+216,z),(8,436,61),'black')
+        tag(c-6,y-24,z,tagid,14,'line',1)
+        if tagid.startswith('B') and tagid not in ('B01','B02','B03'):
             n1=12 if 'IO' in name else 7
             box((c-4,y+n1*9,z),(23,18*n1-2,102),'graphite',3)
             for s in [-39,39]:
                 box((c+8,y+n1*9,z+s),(12,18*n1-6,17),'green')
                 for t in range(n1*2):
                     disc((c+15,y+4.5+9*t,z+s),2.6,3,'steel')
-            tag(c+10,y+n1*9,z,'boneIO' if 'IO' in name or 'PWM' in name else 'LZ2' if tagid=='B14' else 'SELV',19,'white',1)
+            tag(c+10,y+n1*9,z,'boneIO' if 'IO' in name or 'PWM' in name else 'SELV',18,'white',1)
             for t in range(5):disc((c+10,y+8,z-17+t*8),1.6,3,'on')
         else:n1=0
         for j in range(n1,n):
@@ -326,60 +328,88 @@ def west():
         for j in range(free):
             box((c-5,y+9+18*(j+n),z),(20,17.5,64),'duct')
         box((c-11,y+210,z-46),(7,415,19),'white')
-        tag(c-6,y+210,z-46,codes,13,'line',1)
+        tag(c-6,y+210,z-46,codes,12,'line',1)
+    # T3: JEDNA spójna zamykana szafa stalowa SATEL+KD (400×850×160, z=1100..1950 — zlicowana górą z RG!)
     a,b,c,d,z,Z=B['SATEL']
-    for y in [b+15,d-15]:
-        box((c-120,y,1175),(36,24,2350),'steel')
-    for z,t in [(380,'I/O    |    INT-E'),(1500,'SATEL    |    INTEGRA'),(1930,'KD    |    ENTRY')]:
-        block(c-124,b,z,c-12,d,z+405,'white',4)
-        block(c-12,b+3,z+3,c,d-3,z+402,'warm',3)
-        tag(c+1,-8405,z+318,t,18,'grey',1)
-        disc((c+3,b+32,z+182),10,8,'steel')
-    box((c-70,-8405,1130),(128,320,660),'pu')
+    cy=(b+d)/2
+    block(a,b+4,z,c-14,d-4,Z,'white',4)
+    block(c-14,b+8,z+4,c,d-8,Z-4,'warm',3)
+    tag(c+2,cy,Z-120,'SATEL   |   INTEGRA  +  KD',16,'grey',1)
+    disc((c+3,b+35,(z+Z)/2),10,8,'steel')
     for k in ['GN32','MAN02','Ł-T1']:
         x,y,z=P[k][2:5]
-        box((x,y,z),(46,162 if k=='MAN02' else 85,91),'white',6)
+        box((x+23,y,z),(46,162 if k=='MAN02' else 85,91),'white',6)
         if k=='MAN02':
-            box((x+24,y,z),(5,151,78),'glass',4)
-            tag(x+28,y,z,'SATEL',19,'on',1)
-        if k=='GN32':disc((x+23,y,z),26,5,'grey')
+            box((x+47,y,z),(5,151,78),'glass',4)
+            tag(x+51,y,z,'SATEL',19,'on',1)
+        if k=='GN32':disc((x+46,y,z),26,5,'grey')
+    # T3: kompaktowa szafa RACK 22U (600×600×1120 mm, cokół 60 mm — bez czarnej dziury, z zaślepkami wentylacyjnymi w strefie rezerwy!)
     a,b,c,d,z,Z=B['RACK']
     block(a,b,0,c,d,z,'dark')
-    block(a,b,z,c-88,d,Z,'line',5)
-    for y in [b+28,d-28]:box((c-45,y,(z+Z)/2),(90,56,Z-z),'graphite',2)
+    block(a,b,z,c-68,d,Z,'line',5)
+    for y in [b+28,d-28]:box((c-35,y,(z+Z)/2),(70,56,Z-z),'graphite',2)
+    occupied=set()
     for u,n,t,depth in C['rack_u']:
+        occupied.update(range(u,u+n))
         y=(b+d)/2
-        q=290+(u-1+n/2)*44.45
-        c=B['RACK'][2]-(12 if u<=4 else 62)
-        box((c-63,y,q),(50,481,n*44.45-2),'silver' if u in (7,23,26) else 'graphite',2)
-        tag(c-36,y+150,q,t.split(' ')[0],10,'black' if u in (7,23,26) else 'white',1)
-        if u in (22,23,25,26,28):
+        q=z+38+(u-1+n/2)*44.45
+        cx=B['RACK'][2]-(12 if u<=3 else 48)
+        box((cx-45,y,q),(50,481,n*44.45-2),'silver' if u in (4,18,20) else 'graphite',2)
+        tag(cx-18,y+145,q,t.split(' ')[0],10,'black' if u in (4,18,20) else 'white',1)
+        if u in (17,18,19,20,21):
             for i in range(24):
-                for v0 in ([q+8,q-8] if u in (23,26) else [q]):
+                for v0 in ([q+8,q-8] if u in (18,20) else [q]):
                     yy=y-205+i*14
-                    box((c-36,yy,v0),(6,12,12),'black')
-                    if (i+u)%5:disc((c-32,yy,v0+5),1.25,2,'on')
-            if u in (22,25):
+                    box((cx-18,yy,v0),(6,12,12),'black')
+                    if (i+u)%5:disc((cx-14,yy,v0+5),1.25,2,'on')
+            if u in (17,19):
                 for i in range(21):
                     yy=y-205+i*14
-                    elbow([(c-34,yy,q),(c+12,yy,q),(c+12,yy,q+39),(c-34,yy,q+39)],2.5,'sky' if i%4 else 'amber')
-        elif u in (7,9):
-            for i in (range(4) if u==9 else (0,1)):
+                    elbow([(cx-16,yy,q),(cx+16,yy,q),(cx+16,yy,q+39),(cx-16,yy,q+39)],2.5,'sky' if i%4 else 'amber')
+        elif u in (4,6):
+            for i in (range(4) if u==6 else (0,1)):
                 yy=y-172+114*i
-                box((c-31,yy,q),(13,110,37),'dark',2)
-                box((c-23,yy,q-5),(7,88,10),'grey')
-                disc((c-21,yy+48,q+9),2.2,2,'on')
-        elif u in (12,14,16):
-            box((c-37,y,q),(56,217,64),'silver',6)
-            disc((c-8,y+65,q),20,12,'steel')
-            disc((c+1,y-79,q),2,3,'on')
-            tag(c-7,y-10,q,'STREFA '+str((u-10)//2),14,'dark',1)
+                box((cx-13,yy,q),(13,110,37),'dark',2)
+                box((cx-5,yy,q-5),(7,88,10),'grey')
+                disc((cx-3,yy+48,q+9),2.2,2,'on')
+        elif 'WiiM' in t:
+            for idx,oy in enumerate((-155,0,155)):
+                box((cx-20,y+oy,q),(56,142,60),'silver',5)
+                disc((cx+9,y+oy+40,q),16,10,'steel')
+                disc((cx+11,y+oy-45,q),2,3,'on')
+                tag(cx+10,y+oy-8,q,'S'+str(idx+1),13,'dark',1)
         else:
-            for i in range(27):box((c-36,y-191+i*6,q),(3,3,22),'black')
-            disc((c-36,y+189,q),3,3,'on')
-    for y in [-7390,-7650,-8050,-8770]:
-        for i in range(10):
-            elbow([(295+18*i,y,2700),(295+18*i,y,2560),(390+18*i,y,2470),(390+18*i,y,2210)],7,'grey' if i%2 else 'dark')
+            for i in range(27):box((cx-18,y-191+i*6,q),(3,3,22),'black')
+            disc((cx-18,y+189,q),3,3,'on')
+    # Estetyczne zaślepki wentylacyjne 1U w wolnych slotach rezerwy (U9..U15) — koniec z pustą dziurą!
+    for u in range(1,C['rack']['U']+1):
+        if u in occupied: continue
+        y=(b+d)/2
+        q=z+38+(u-0.5)*44.45
+        cx=B['RACK'][2]-48
+        box((cx-36,y,q),(22,481,42),'graphite',2)
+        for s in range(-180,181,30):
+            box((cx-24,y+s,q),(4,18,16),'dark',1)
+    # T3: REALISTYCZNE SZEROKIE KANAŁY PIONOWE I WIĄZKI na 215 przewodów (110 do RG, 54 do SATEL, 51 do RACK)!
+    # 1) Nad RG: 2 pełne stalowe kanały/koryta pionowe (po 260×95 mm) z gęstymi wiązkami WLZ 5×16, 5×10, YDY i SELV!
+    for yc in (-7320,-7860):
+        box((245,yc,2325),(95,260,750),'steel',3)
+        box((295,yc,2325),(8,248,740),'duct',2)
+        # Widoczne gęste wiązki wchodzące u góry z koryta sufitowego T01-E (realna skala 110 kabli!)
+        for j in range(11):
+            yy=yc-110+j*22
+            rad=11 if j<2 else (8 if j<6 else 6)
+            col='black' if j<2 else ('grey' if j<8 else 'sky')
+            elbow([(255,yy,2695),(430,yy,2695)],rad,col)
+    # 2) Nad SATEL (54 kable YTDY/YTKSY): kanał stalowy 120×65 mm do koryta T01-T
+    box((215,-8380,2325),(65,125,750),'steel',3)
+    for j in range(6):
+        elbow([(215,-8420+j*16,2695),(250,-8420+j*16,2695)],6,'white' if j%2 else 'grey')
+    # 3) Nad RACK (51 kabli UTP Cat.6 + audio + FO): szeroki kanał stalowy 160×80 mm prosto z dachu RACK do T01-T!
+    box((250,-8920,1905),(80,165,1570),'steel',3)
+    box((292,-8920,1905),(8,155,1550),'graphite',2)
+    for j in range(8):
+        elbow([(250,-8985+j*18,2695),(250,-8985+j*18,2730)],5,'sky' if j%3 else 'amber')
 
 def hydro():
     group('03  Zrodlo ciepla')
@@ -417,11 +447,11 @@ def hydro():
                 u,v,h=C['podejscia'][n][2][-1]
                 disc((u,v,h+13),28,32,'brass',2)
         else:
-            box((x,b-2,2190),(150,18,55),'line',3)
-            tag(x,b-13,2190,'BT    100 L',18)
-            for xx in [1770,2250]:
-                box((xx,-7055,2150),(30,70,1140),'steel')
-                for zz in (1680,2610):box((xx,-7210,zz),(35,333,27),'steel')
+            box((a-3,y,2170),(18,140,52),'line',3)
+            tag(a-14,y,2170,'UKV  60 L',16,'white',-1)
+            for zz in (1960,2380):
+                box((3565,y,zz),(30,360,36),'steel')
+                rod((x,y,zz),(3575,y,zz),14,'steel')
     a,b,c,d,z,Z=B['ZM']
     x=(a+c)/2
     block(a,b,8,c,d,Z-105,'white',19)
@@ -429,24 +459,24 @@ def hydro():
     block(a,b,Z-68,c,d,Z,'graphite',8)
     box((x,b-2,Z-140),(226,39,86),'glass',7)
     tag(x,b-24,Z-140,'SOFT   /   35',23,'on')
-    for k in ['P1','HX','CYR']:                    # CO01 i LS01 są w garażu (P-193)
-        a,b,c,d,z,Z=B[k]
-        if k=='P1':
-            block(a,b+35,z,c,d,Z,'duct',9)
-            for i in range(2):
-                xx=a+88+i*161
-                disc((xx,b+80,(z+Z)/2),29,Z-z,'foam',2)
-                disc((xx,b+45,(z+Z)/2),64,122,'red' if i else 'graphite',1)
-                disc((xx,b-22,(z+Z)/2),48,18,'black',1)
-                tag(xx,b-33,1978,'AUTO',16,'on')
-        else:
-            block(a+38,b,z,c,d,Z,'foam',22)
-            box((a+26,(b+d)/2,(Z+z)/2),(36,195,132),'line',7)
-            tag(a+5,(b+d)/2,(Z+z)/2,k,32,'white',-1)
-            for yy in (b+62,d-62):
-                disc((a+100,yy,z-77),21,170,'brass',2)
-                disc((a+100,yy,z-86),31,56,'steel',2)
-                box((a+64,yy,z-82),(20,17,80),'red' if yy==b+62 else 'blue')
+    # T2: fabryczny moduł chłodzenia pasywnego NIBE PCM S40 dopasowany stylistycznie nad pompą PC!
+    a,b,c,d,z,Z=B['HX']
+    y=(b+d)/2
+    block(a+24,b,z,c,d,Z,'duct',8)
+    block(a,b,z,a+28,d,Z-145,'white',5)
+    block(a+1,b,Z-144,a+28,d,Z,'glass',5)
+    tag(a-4,y,Z-72,'NIBE   PCM S40',17,'white',-1)
+    for zz in (z+90,Z-90):
+        rod((c,b+70,zz),(3585,b+70,zz),12,'steel')
+        rod((c,d-70,zz),(3585,d-70,zz),12,'steel')
+    # Kompaktowa pompa cyrkulacji CWU i zawór mieszający przy CWU (bez wielkiej czarnej skrzyni!)
+    a,b,c,d,z,Z=B['CYR']
+    y=(b+d)/2; cx=(a+c)/2; cz=(z+Z)/2
+    disc((cx,y,cz),44,95,'red',0)
+    disc((cx-48,y,cz),34,14,'black',0)
+    tag(cx-58,y,cz,'CYR',12,'on',-1)
+    disc((cx,y,cz+65),18,70,'brass',2)
+    disc((cx,y,cz-65),18,70,'brass',2)
     for k,col in [('NW-W','white'),('NW-CO','red'),('NW-DZ','green')]:
         a,b,c,d,z,Z=B[k]
         x=(a+c)*.5
@@ -462,16 +492,12 @@ def hydro():
             ring((x,y,z+302),206,5,'silver',2)
             box((x,d+3,z+292),(146,19,64),'line',3)
             tag(x,d+14,z+292,'S    /    50 L',18,'white',2)
-
             continue
-        disc((x,y,z+280),139,319,col,2)
+        disc((x,y,z+250),139,260,col,2)
         for q in (z+120,Z-120):oval((x,y,q),(278,278,162),col)
-        ring((x,y,z+280),139,6,'steel',2)
+        ring((x,y,z+250),139,6,'steel',2)
         disc((x,y,z+20),19,70,'brass',2)
-        back=(x,-7015,z+280) if k=='NW-CO' else (x,-9425,z+280) if k=='NW-DZ' else (3585,y,z+280)
-        rod((x,y,z+280),back,18,'steel')
-
-
+        rod((x,y,z+250),(x,-7015,z+250),16,'steel')
 
     for k,(z,w,path) in C['trasy'].items():
         if z>2800 or z<0:continue
@@ -479,35 +505,51 @@ def hydro():
             for (x,y),(X,Y) in zip(path,path[1:]):
                 box(((x+X)/2,(y+Y)/2,z),(abs(x-X)+w,abs(y-Y)+w,78),'steel',2)
         else:
-            m='foam' if k.startswith(('DZ','P1','CO','BUF')) else 'duct'
-            elbow(data['skr'] if k=='SKR' else [(x,y,z) for x,y in path],w/2,m)
+            m='foam' if k.startswith(('DZ','CO')) else 'duct'
+            elbow([(x,y,z) for x,y in path],w/2,m)
     group('Piony i podparcia')
     for link_id,(k,dest,path) in C['podejscia'].items():
+        if C['trasy'][k][0]<0:
+            # Podejścia z posadzki rysujemy od z=0 w pełnej otulinie!
+            w=C['trasy'][k][1]*.5
+            p2=[[x,y,max(0,z)] for x,y,z in path]
+            if p2[0]!=p2[-1]: elbow(p2,w,'duct')
+            continue
         w=C['trasy'][k][1]*.5
-        m='foam' if k.startswith(('CO','P1','DZ','BUF')) else 'duct'
+        m='foam' if k.startswith(('CO','DZ')) else 'duct'
         elbow(path,w,m)
         if link_id.startswith('XL'):
-            x,y,_=path[0]
-            disc((x,y,1545),w+2,24,'steel',2)
+            x,y,_=path[-1]
+            disc((x,y,1515),w+2,24,'steel',2)
         for a,b in zip(path,path[1:]):
             if a[:2]!=b[:2] or abs(a[2]-b[2])<540:continue
             x,y=a[:2]
-            for z in range(min(a[2],b[2])+234,max(a[2],b[2])-70,745):
+            for z in range(int(min(a[2],b[2]))+234,int(max(a[2],b[2]))-70,745):
                 pts=[(x,-7015,z),(x,-9425,z),(3585,y,z),(2485,y,z)]
                 q=min(pts[:3+(y<-8825)],key=lambda p:(p[0]-x)**2+(p[1]-y)**2)
                 if (q[0]-x)**2+(q[1]-y)**2<630**2:
                     rod(q,(x,y,z),7,'steel')
                     disc((x,y,z),w+2,17,'steel',2)
-    for k in ('DZ1','DZ2','CO-Z','CO-P','BUF-Z','P1-Z','P1-P','ZW','ZM-W','SKR'):
+    # T2: estetyczne pionowe szyny montażowe C-profil przy ścianie wschodniej i północnej (zero zwisających prętów ze środka sufitu!)
+    for yy in (-7350,-7900,-8450):
+        box((3580,yy,2230),(16,32,680),'steel',2)
+    for xx in (3200,):
+        box((xx,-7020,2340),(32,16,420),'steel',2)
+    for k in ('DZ1','DZ2','CO-Z','CO-P','ZM-W','CWU','CYR'):
+        if k not in C['trasy']:continue
         z,w,trace=C['trasy'][k]
         for (x,y),(X,Y) in zip(trace,trace[1:]):
-            if hypot(x-X,y-Y)<600:continue
+            if hypot(x-X,y-Y)<400:continue
             u,t=(x+X)/2,(y+Y)/2
-            rod((u,t,z),(u,t,2800),5,'steel')
-            disc((u,t,z),w*.5+3,19,'steel',0 if y==Y else 1)
+            pts=[(u,-7015,z),(u,-9425,z),(3585,t,z),(2485,t,z)]
+            q=min(pts[:3+(t<-8825)],key=lambda p:(p[0]-u)**2+(p[1]-t)**2)
+            if (q[0]-u)**2+(q[1]-t)**2<260**2:
+                rod(q,(u,t,z),6,'steel')
+                disc((u,t,z),w*.5+3,18,'steel',0 if y==Y else 1)
 
 def south():
     group('04  Kolektor i przylacze')
+    # Kolektor solanki SOL w SAMYM NAROŻNIKU SE (T3: x=1850..2450, środek 2150, 1115 mm od RACK — bez ekranu OD!)
     for i,(x,y) in enumerate(data['sleeves']):
         z=540+(i%2)*237
         disc((x,y,z/2),30,z,'foam',2)
@@ -517,68 +559,94 @@ def south():
         box((x,y+68,z-115),(64,19,19),'red' if i%2 else 'blue',4)
         tag(x,y+34,172,'S'+str(1+i//2),21,'white',2)
     for z in (540,777):
-        disc((1300,-9330,z),44,597,'foam')
-        for x in (1030,1290,1560):disc((x,-9330,z),48,22,'steel')
-    for x in (1310,1560):
-        for z in (540,777,1200,1600):
+        disc((2150,-9330,z),44,600,'foam')
+        for x in (1880,2150,2410):disc((x,-9330,z),48,22,'steel')
+    for x in (1940,2360):
+        for z in (540,777,1200,1580):
             rod((x,-9420,z),(x,-9330,z),14,'steel')
-        if x==1310:elbow([(x,-9330,1200),(x,-9330,1170),(x,-9240,1170),(x,-9240,1130)],15,'brass')
-    for x in (1170,1350,1510):
-        disc((x,-9330,1400),23,408,'brass',2)
-        disc((x,-9266,1440),50,73,'steel',1)
-        disc((x,-9225,1440),44,12,'white',1)
-        rod((x,-9217,1440),(x-14,-9217,1463),3,'black')
-        box((x,-9270,1240),(77,24,17),'red')
-    for z in (1200,1600):disc((1350,-9330,z),19,458,'steel')
-    a,b,c,d,z,Z=B['AC-T']
-    block(a,b,z,c,d,Z,'white',26)
-    block(a+40,d-6,z+30,c-40,d+5,z+90,'grey',5)
-    for h in (47,67):box(((a+c)/2,d+15,z+h),(760,30,4),'white')
-    tag(a+154,d+3,z+229,'AC   /   TECH',23,'grey',2)
-    disc((2390,-8900,284),23,568,'steel',2)
-    elbow([(2390,-8900,545),(2390,-9340,545),(2390,-9340,1330),(2390,-9070,1330),(2390,-9070,1460),
-           (2380,-8900,1460)],21,'brass')
-    for z,m in [(302,'red'),(755,'blue'),(1004,'grey'),(1280,'black')]:
-        x,y=2390,-9340 if z>302 else -8900
-        disc((x,y,z),39,96,'steel',2)
-        box((x-56,y,z),(48,104,54),m,7)
-    for y in (-9020,-9180):
-        disc((2350,y,545),65,98,'steel')
-        disc((2299,y,545),56,13,'white')
-        tag(2291,y,545,'01352',22,'black',-1)
-    disc((2380,-9180,358),44,245,'blue',2)
-    tag(2333,-9180,345,'FILTER',16,'white',-1)
+    for x in (1980,2150,2320):
+        disc((x,-9330,1380),23,400,'brass',2)
+        disc((x,-9266,1420),50,73,'steel',1)
+        disc((x,-9225,1420),44,12,'white',1)
+        rod((x,-9217,1420),(x-14,-9217,1443),3,'black')
+        box((x,-9270,1220),(77,24,17),'red')
+    for z in (1200,1580):disc((2150,-9330,z),19,458,'steel')
+    # T5 (Opcja A): PRZESTRONNA STACJA WODY 76 cm na ścianie POŁUDNIOWEJ (x=960..1720, poza strefą RACK!)
+    # Realistyczny model wodomierzy Apator Powogaz JS/Smart+ na nierdzewnych konsolach U ze śrubunkami mosiężnymi i czytelnym liczydłem!
+    def water_meter(mx, my, mz, code, valve_mat='red', has_pulse=False):
+        # Nierdzewna konsola wodomierzowa U przykręcona do ściany y=-9425
+        box((mx,-9418,mz),(215,14,48),'steel',2)
+        for sx in (-92,92):
+            box((mx+sx,(my-9415)/2,mz),(14,abs(my+9415)+10,44),'steel',2)
+            # Mosiężny śrubunek sześciokątny + uszczelka
+            disc((mx+sx,my,mz),26,28,'brass',0)
+            disc((mx+sx*0.72,my,mz),22,22,'steel',0)
+        # Mosiężny korpus wodomierza (poziomy odlew z kołnierzami)
+        disc((mx,my,mz),24,116,'brass',0)
+        disc((mx,my,mz+12),34,58,'brass',2)
+        # Niebieski kołnierz plombowany + cylindryczna obudowa liczydła
+        disc((mx,my,mz+42),37,26,'blue',2)
+        # Pochylona ku przodowi (płn.) tarcza liczydła w szkle z bębenkami cyfr i czerwoną wskazówką!
+        disc((mx,my+10,mz+54),33,10,'white',2)
+        ring((mx,my+10,mz+58),34,4,'blue',2)
+        box((mx,my+28,mz+44),(44,18,22),'white',2)
+        tag(mx,my+40,mz+46,code,11,'black',2)
+        # Zawór kulowy odcinający przed konsolą
+        disc((mx-112,my,mz),22,38,'brass',0)
+        box((mx-112,my+32,mz+12),(52,14,14),valve_mat,3)
+        if has_pulse:
+            # Nakładka impulsowa na wodomierz główny (WM -> RG/IO1)
+            box((mx+28,my+18,mz+50),(20,24,26),'graphite',3)
+    # 1) Zaizolowany pion PE40 z posadzki (x=990) + zawór główny kulowy (+520)
+    disc((990,-9340,460),24,920,'duct',2)
+    disc((990,-9340,520),28,64,'brass',2)
+    box((990,-9292,520),(58,20,16),'red',3)
+    # 2) Pozioma konsola główna (+920, x=990..1690) w otulinie
+    elbow([(990,-9340,920),(1690,-9340,920)],22,'duct')
+    water_meter(1140,-9340,920,'WM  00142','red',True)
+    # Zawór antyskażeniowy EA + elektrozawór W7 (niebieski siłownik, x=1285)
+    disc((1285,-9340,920),24,56,'brass',0)
+    box((1285,-9298,958),(50,46,52),'blue',6)
+    # 3) Gałąź OGRODOWA / GARAŻOWA sprzed zmiękczacza (+1260, x=1355..1640): POZIOMY PODLICZNIK OGRODOWY WM-OG!
+    elbow([(1355,-9340,920),(1355,-9340,1260),(1640,-9340,1260),(1640,-9340,0)],20,'duct')
+    water_meter(1495,-9340,1260,'OG  00018','green',False)
+    box((1640,-9296,1135),(42,42,42),'black',5)
+    # 4) PODWÓJNY FILTR NARUROWY 2×10" przed zmiękczaczem (x=1455: mechaniczny 20 µm + x=1580: węgiel aktywny, klosze w dół!)
+    for fx,ftxt in [(1455,'20 um'),(1580,'CARBON')]:
+        box((fx,-9392,940),(76,60,36),'steel',2)
+        disc((fx,-9340,920),34,54,'blue',2)
+        disc((fx,-9340,775),42,235,'blue',2)
+        ring((fx,-9340,895),44,10,'black',2)
+        tag(fx,-9292,775,ftxt,13,'white',2)
+    # 5) Zaizolowane zejście wody przefiltrowanej do posadzki (x=1690 -> pod posadzką -195 prosto do ZM na północy!)
+    disc((1690,-9340,460),24,920,'duct',2)
+    # Dyskretny syfon popłuczyn z przerwą powietrzną obok ZM (ściana północna x=2040, z=450)
+    disc((2040,-7055,225),22,450,'duct',2)
+    disc((2040,-7055,465),34,42,'white',2)
+    elbow([(2040,-7055,485),(2040,-7055,620),(2130,-7055,620)],12,'black')
     for k in ['ZA06','ZA08']:
-        x,y=P[k][2:4]
-        disc((x,y,10),34,20,'warm',2)
+        if k in P:
+            x,y=P[k][2:4]
+            disc((x,y,10),34,20,'warm',2)
     group('Osłony i sygnalizacja tac')
-    a,b,c,d,z,Z=B['OD']
-    block(a,b,z,c,d,Z,'duct',8)
-    block(a+2,d-9,z+38,c-2,d+1,Z-38,'line',4)
-    for k in ['TD','OC']:
-        a,b,c,d,z,Z=B[k]
-        block(a,b,z,c,d,z+7,'steel',3)
-        for xx in (a+3,c-3):block(xx-3,b,z+5,xx+3,d,Z,'steel',2)
-        for yy in (b+3,d-3):block(a,yy-3,z+5,c,yy+3,Z,'steel',2)
-        if k=='OC':
-            box(((a+c)/2,b,z+13),(c-a-10,15,20),'line',7)
-            box(((a+c)/2,b-7,z+13),(c-a-32,3,7),'amber',1)
-        disc((a+32,b+29,z+12),17,10,'black',2)
-    for k in ['GN30','GN31','W5','PC-AUT']:
+    if 'OD' in B:
+        a,b,c,d,z,Z=B['OD']
+        block(a,b,z,c,d,Z,'duct',8)
+        block(a+2,d-9,z+38,c-2,d+1,Z-38,'line',4)
+    a,b,c,d,z,Z=B['TD']
+    block(a,b,z,c,d,z+7,'steel',3)
+    for xx in (a+3,c-3):block(xx-3,b,z+5,xx+3,d,Z,'steel',2)
+    for yy in (b+3,d-3):block(a,yy-3,z+5,c,yy+3,Z,'steel',2)
+    disc((a+32,b+29,z+12),17,10,'black',2)
+    # T3b: ściana południowa w 100% czysta! GN30 i GN31 piętrowo przy ZM/CWU (W5 z blokadą w RG, PC-AUT wprost do PC).
+    for k in ['GN30','GN31']:
         x,y,z=P[k][2:5]
-        if k=='W5':
-            box((x,-7065,z),(160,100,210),'white',6)
-            box((x,-7115,z),(123,9,123),'amber',4)
-            disc((x,-7130,z),42,25,'red',1)
-            box((x,-7151,z),(17,18,81),'red',5)
-            tag(x,-7117,z+81,'W5    /    PC',17,'line')
-            continue
         n=2 if k=='GN31' else 1
-        box((x,-7045,z),(85*n,58,120 if k=='PC-AUT' else 93),'white',3)
+        box((x,-7045,z),(85*n,58,93),'white',3)
         for ix in range(n):
             u=x+85*(ix-(n-1)/2)
             box((u,-7082,z),(76,26,76),'grey',5)
-            tag(u,-7097,z,k,13,'white')
+            tag(u,-7097,z,k,13,'white',0)
 
 shell()
 west()
@@ -592,13 +660,13 @@ mat('cut_ink','123335',light=.74)
 mat('cut_paper','E7EDE9',light=1.15)
 for x,y,X,Y in data['walls']:
     block(x,y,1620,X,Y,1623,'cut_wall',0)
-for k,name in [('RACK','RACK   /   42 U'),('RG','RG   /   672 M'),('SATEL','SAT')]:
+for k,name in [('RACK','RACK   /   22 U'),('RG','RG   /   576 M'),('SATEL','SAT')]:
     a,b,c,d,_,_=B[k]
     block(a,b,1620,c,d,1622,'cut_dark',0)
     for i in range(2 if k=='RG' else 1):
-        cy=b+300+i*600 if k=='RG' else .5*(b+d)
-        box(((a+c)/2,cy,1622.5),(c-a-16,584 if k=='RG' else d-b-16,1),'cut_pale' if k!='RACK' else 'cut_ink',0)
-        t=label(((a+c)/2,cy,1624),('A' if not i else 'B')+'   /   336 M' if k=='RG' else name,59 if k!='SATEL' else 48,'cut_ink' if k!='RACK' else 'cut_paper')
+        cy=b+(d-b)/4+i*(d-b)/2 if k=='RG' else .5*(b+d)
+        box(((a+c)/2,cy,1622.5),(c-a-16,(d-b)/2-16 if k=='RG' else d-b-16,1),'cut_pale' if k!='RACK' else 'cut_ink',0)
+        t=label(((a+c)/2,cy,1624),('A' if not i else 'B')+'   /   288 M' if k=='RG' else name,52 if k!='SATEL' else 44,'cut_ink' if k!='RACK' else 'cut_paper')
         t.rotation_euler=(0,0,pi/2)
 block(798,-7795,1620,854,-6985,1622,'cut_pale',0)
 sc.world=bpy.data.worlds.new('Wnetrze')
@@ -607,11 +675,11 @@ sc.view_settings.exposure=-.25
 cam=bpy.data.cameras.new('T1')
 sc.camera=o=add('Punkt obserwacji',cam,None)
 cam.clip_start=.025
-views={'A':((1250,-7160,1510),(1780,-8850,1510),18,-.12),
+views={'A':((1250,-7160,1510),(1820,-9150,1400),18,-.10),
        'B':((2670,-8180,1460),(425,-8120,1460),19,-.059),
-       'C':((1080,-8550,1450),(3090,-7660,1450),19,-.08),
+       'C':((1050,-8150,1460),(3300,-8050,1460),18,-.06),
        'D':((1560,-7290,1400),(1700,-9430,1400),19,-.038),
-       'E':((2290,-8700,1270),(2220,-7050,1270),21,-.055),
+       'E':((2250,-8850,1360),(2250,-7050,1360),19,-.04),
        'F':((1800,-8170,7500),(1800,-8170,0),25,0)}
 for key in args[2:] or views:
     eye,target,cam.lens,cam.shift_y=views[key]

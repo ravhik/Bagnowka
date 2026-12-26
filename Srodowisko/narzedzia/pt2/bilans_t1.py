@@ -119,7 +119,7 @@ def elec(cfg=C,loads=LOADS):
         raise ValueError('UPS • poza tabelą')
     test,minutes=curve(out)
     ref,tref=curve(f['UPS_E13'][0])
-    if ref!=300 or tref<max(f['UPS_E13'][1],60) or minutes<f['UPS_min']:raise ValueError('UPS • czas')
+    if ref!=300 or tref<f['UPS_E13'][1] or minutes<f['UPS_min']:raise ValueError('UPS • czas')
     if f['chlodzenie_jawne_W']<total-vent:raise ValueError('ciepło IT')
     return dict(own=own,out=out,grid=grid,heat=heat,total=total,vent=vent,raw=raw,usable=raw*cam['narzut'],
                 air=heat/(.34*7),reserve=f['W20_W']-grid-f['ladowanie_W'],

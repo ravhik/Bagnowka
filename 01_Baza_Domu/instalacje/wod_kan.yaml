@@ -169,10 +169,10 @@ sanitarne:
     zrodlo: E5-06 WS-E5-38 + W3 2026-12-25
   WP2:
     pom: '1.14'
-    opis: Wpust podłogowy HL510NPr Ø50 (PC, zmiękczacz, zawór bezp.)
+    opis: Wpust podłogowy HL510NPr Ø50 w centrum strefy mokrej (PC, CWU, zmiękczacz, WODA, SOL)
     xy:
-    - 2000
-    - -8600
+    - 2250
+    - -8300
     h: 0
     dn: 50
     zw: false
@@ -180,32 +180,46 @@ sanitarne:
     cyrk: false
     dl_kan_m: 1.5
     pion: Kolektor K1
-    zrodlo: PW IS
+    zrodlo: PW IS / T2
   ZS1:
     pom: '1.14'
-    opis: Zawór czerpalny serwisowy + napełnianie CO + wyjście ogród
+    opis: Zawór czerpalny serwisowy + napełnianie CO + wyjście ogród z podlicznikiem ogrodowym WM-OG (stacja WODA na ścianie płd., przed zmiękczaczem)
     xy:
-    - 2300
-    - -8930
-    h: 500
+    - 1480
+    - -9335
+    h: 1240
     dn: 0
     zw: true
     cw: false
     cyrk: false
     dl_kan_m: 0.0
     pion: —
-    zrodlo: PW IS, korekta osi T1 na panel WODA. Napełnianie z zabezpieczeniem wg ryzyka.
+    zrodlo: PW IS / T5 Opcja A na przestronnej stacji WODA 76 cm (ściana płd., podlicznik WM-OG poziomo przed ZM). Napełnianie z zabezpieczeniem wg ryzyka.
   ZG2:
     pom: '1.15'
-    opis: Zlew gospodarczy w garażu z CWU
+    opis: Zlew gospodarczy w garażu w zabudowanej szafce narożnej 80×50 w samym rogu SW z CWU i wyciąganą słuchawką (P-221, G5)
     xy:
     - 135
-    - -6370
+    - -6270
     h: 500
     dn: 50
     zw: true
     cw: true
     cyrk: false
-    dl_kan_m: 3.92  # oszacowanie 3,10 + 0,82, do korekty IS po trasowaniu
+    dl_kan_m: 3.1
     pion: Kolektor K1
-    zrodlo: PW IS D7 / G3 założenie, podejścia w narożniku SW na licu zachodnim
+    zrodlo: PW IS D7 / G5 (szafka narożna 80×50 w rogu SW, komora przesunięta 15 cm od ściany płd., fartuch zmywalny na 2 ścianach)
+  ZG-BR:
+    pom: '1.15'
+    opis: Kranik czerpalny wody surowej (sprzed zmiękczacza) przy bramie garażowej z szybkozłączką pod wąż/myjkę, zawór odcinający i spustowy w 1.14
+    xy:
+    - 135
+    - -980
+    h: 600
+    dn: 0
+    zw: true
+    cw: false
+    cyrk: false
+    dl_kan_m: 0.0
+    pion: —
+    zrodlo: Decyzja inwestora G4 26.12.2026 (ściana zach. 85 cm od bramy DG1; ≥ 70 cm od gniazda GN33b h+1250)

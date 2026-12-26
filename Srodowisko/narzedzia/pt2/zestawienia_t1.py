@@ -35,9 +35,9 @@ KABLE={r['Kabel']:r for r in CABLES}
 OBWODY=list(csv.DictReader((SOURCE/'Zestawienia/Obwody.csv').read_text('utf-8-sig').splitlines(),delimiter=';'))
 PROD=yaml.safe_load((B/'katalog_produktow.yaml').read_text('utf8'))['produkty']
 ROLE={k:P[k] for k in P if P[k][0]=='1.14'}
-MACHINE={'RG':'szafa RG-E / RG-A / R-AUT, pola A i B','SATEL':'rama SATEL z panelem i KD','RACK':'IT z cokołem 200',
-         'PC':'S1156-13, front zachodni','ZAS':'CWU, oś 3180 / −8350','BUF':'bufor nad zmiękczaczem',
-         'ZM':'zmiękczacz','SOL':'kolektor trzech sond','WODA':'wodomierz i odcięcia'}
+MACHINE={'RG':'szafa RG-E / RG-A / R-AUT 576 M (280×1100×1950)','SATEL':'jedna obudowa stalowa SATEL + KD (400×850×160)','RACK':'szafa IT 22U 600×600×1120 (cokół 60)',
+         'PC':'S1156-13, front zachodni pod pionem S1','ZAS':'CWU 400 l, narożnik NE (3230 / −7420)','BUF':'bufor powrotny ścienny UKV 60 l (bez ramy K-19)',
+         'ZM':'zmiękczacz Softcab 35 na ścianie płn. (42/43 cm luzu)','SOL':'kolektor trzech sond w narożniku SE (1095 mm od RACK)','WODA':'stacja wodna 76 cm na ścianie płd. (WM + WM-OG + filtry 2×10")'}
 MACHINE.update({k:v[-1] for k,v in C['pomocnicze'].items()})
 
 
@@ -204,7 +204,7 @@ def smart():
           'Zasób|Zajęte|Pojemność|Wolne|Wolne %|Wymagane %|Uwagi',[19,16,16,16,18,18,66],
           [(k,n,m,m-n,100*(m-n)/m,30,v) for (k,(n,m)),v in zip(LOADS.items(),[
               'E14.1–3 + korekty G3 i T1. Osobno pole zacisków, listwy PE i N, kanały kablowe i przegrody.',
-              '42U, półki audio po 2U. Pierwsze U od +290.',
+              '22U (600×600×1120, cokół 60), 3× WiiM Amp na 1 półce 2U (U7–8), krosowanie U16–22, wolne U9–15.',
               '3 panele po 24 tory. Porty lokalne bez PP.',
               f"{sum(q[4]=='PoE' for q in PORTS)} aktywnych przewodów PoE i 4 łącza do szaf.",
               'Bez portów SFP+ na połączenia między switchami.',
@@ -213,17 +213,18 @@ def smart():
               ('SPD LAN',9,16,7,43.75,30,'U21. Zewnętrzne C201, C220–225, C309, C330. Skuteczna ochrona przy wprowadzeniu, ocena odległości do GSU.'),
               ('INT-ORS',5,8,3,37.5,30,'Proponowane przekaźniki nr 1–4 i 6. W7 na płycie przez odrębny interfejs.'),
               ('SAT OUT płyta',6,16,10,62.5,30,'SY01 dwa, SY02 jeden, W7 dwa, reset DET jeden. Obciążalność wg toru.')],color=DARK)
-    sheet('16 RG','Rozdzielnica wspólna   /   1200 × 500 × 2350',
-          'Kolejność od góry, osie od ±0,00. A po południowej stronie, B bliżej D3. E / A / R oznaczają grupy E14.1 / E14.2 / E14.3. Zachować rozdział neutralnych i źródeł oraz izolację SELV.',
+    n_r=len(C['osie_od_dolu']['A'])
+    sheet('16 RG','Rozdzielnica wspólna 576 M   /   1100 × 280 × 1950',
+          'Kolejność od góry (12 rzędów × 24 M, osie +360…+1845 — bez drabiny). A po południowej stronie, B bliżej D3. E / A / R oznaczają grupy E14.1 / E14.2 / E14.3. RG/IO3 (A4) scalone w RG/IO1+IO2.',
           'Rząd|Oś Z|Grupy|Przeznaczenie|G3 M|T1 dod. M|Razem M|Wolne M|Wolne %',[13,14,24,64,13,14,14,14,15],
-          [(id,C['osie_od_dolu'][id[0]][13-i%14],group,desc,n-C['din'].get(id,[0])[0],C['din'].get(id,[0])[0],n,free,free*100/24)
+          [(id,C['osie_od_dolu'][id[0]][n_r-1-i%n_r],group,desc,n-C['din'].get(id,[0])[0],C['din'].get(id,[0])[0],n,free,free*100/24)
            for i,(id,group,desc,n,free) in enumerate(DIN)])
-    sheet('17 Szafa IT','Szafa sieciowa   /   600 × 700 × 2250',
-          'U od dołu. Cokół 200, U1–4 osobne mocowania 50 od frontu, dalej 100. Tył min. 130, UPS min. 200. Luz to różnica do wymiaru zewnętrznego. Sprawdzić drzwi, złącza BP i dostęp przy wysuwie 29 kg do przodu.',
+    sheet('17 Szafa IT','Szafa sieciowa 22U   /   600 × 600 × 1120',
+          'U od dołu. Cokół 60 mm, U1–4 mocowania 40 od frontu, wyżej 50. Tył min. 100, UPS 140. Krosowanie LAN/SW na górze (U16–22), 7U zaślepek wentylacyjnych (U9–15), audio/serwery/UPS na dole.',
           'Od U|Do U|Wys. U|Funkcja|Gł. mm|Dodatkowy luz mm|Z dolne|Z górne|Tor zasilania',[12,12,12,40,13,21,16,16,31],
-          [(u,u+n-1,n,t,d,700-sum(rack_gaps(u))-d if d else None,290+(u-1)*44.45,290+(u+n-1)*44.45,
-            'T1-QA • N' if u in (6,12,14,16) else 'W20 • B1' if u==1 else 'UPS • PDU1' if u in (5,7,9,10,18,23,26,29,30,31) else '48 V • tylko 10122001' if u==3 else '—')
-           for u,n,t,d in sorted(C['rack_u']+[[11,1,'Wolne',0],[19,2,'Wolne',0],[32,11,'Wolne',0]],reverse=True)])
+          [(u,u+n-1,n,t,d,600-sum(rack_gaps(u))-d if d else None,110+(u-1)*44.45,110+(u+n-1)*44.45,
+            'T1-QA • N (PDU 0U)' if u==7 else 'W20 • B1' if u==1 else 'UPS • PDU1' if u in (3,4,6,18,20,22) else '—')
+           for u,n,t,d in sorted(C['rack_u']+[[9,7,'Wolne (zaślepki wentylacyjne)',0]],reverse=True)])
     lines=[]
     ext={'C201','C309','C330',*(f'C{i}' for i in range(220,226))}
     kspd=0

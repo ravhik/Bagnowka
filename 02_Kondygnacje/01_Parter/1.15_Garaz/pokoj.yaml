@@ -2,15 +2,15 @@ pomieszczenie: '1.15'
 nazwa: Garaż dwustanowiskowy
 kondygnacja: Parter
 powierzchnia_m2: 49.02  # PB
-status: G3 — wspólna propozycja 1.14 i 1.15 do uzgodnienia
+status: G7 — projekt wykonawczy (ciągła górna półka +204 cm z pojemnikami w jednej linii, otwarty regał SLUPEK 49 cm, otwarte półki warsztatu, strefa myjki/drabiny obok PV/BESS, wolne CO01 na skrzynki, narożny zlew 80×50)
 posadzka:
   kod: PU-G
   mat: zywica_pu
-  opis: Poliuretan parkingowy z posypką kwarcową i warstwą odporną na UV, jasnoszary RAL 7035, bez podziału na płytki
+  opis: Poliuretan parkingowy z posypką kwarcową i warstwą odporną na UV, jasnoszary RAL 7035, minimalny spadek ok. 0,5% do bramy DG1 (odwodnienie liniowe przed bramą), bez podziału na płytki
   kierunek: dylatacje wg projektu podłoża, ściany białe do posadzki
 meble:
-  W10-INV: ['1.15', falownik, 2875, -6645, 529, 180, 1795, N, 'Fronius Symo GEN24 12.0 Plus SC, południe +1200…1795, referencyjny', I, EL-PV-G3]
-  BESS: ['1.15', bess, 1990, -6560, 585, 298, 1694, N, 'BYD HVM 16.6 z BCU 2.0 na posadzce przy SW01a, rezerwa', II, EL-BESS-G3]
+  W10-INV: ['1.15', falownik, 1860, -6645, 529, 180, 2355, N, 'Fronius Symo GEN24 12.0 Plus SC (z=1760..2355 pionowo nad BYD 13.8 — zwarta kolumna 80 cm, wyłącznik DC +1830 w zasięgu ręki, zapas +299 mm na 6. moduł 16,6 kWh)', I, EL-PV-G3]
+  BESS: ['1.15', bess, 1832, -6560, 585, 298, 1461, N, 'BYD HVM 13.8 (5 modułów + BCU 2.0, wys. 1461; rezerwa +299 mm pod falownikiem na 6. moduł do 16,6 kWh) na posadzce w kolumnie z Fronius + klejony odbojnik kół', II, EL-BESS-G3]
   W8-EV:
   - '1.15'
   - wallbox
@@ -28,11 +28,11 @@ meble:
   - zlew_gar
   - 135
   - -6645
-  - 450
-  - 550
+  - 500
+  - 800
   - 850
   - E
-  - Zlew gospodarczy stalowy 55×45 z baterią CWU (ZG2)
+  - Zabudowana szafka podzlewowa narożna wodoodporna 80×50 w samym rogu SW (komora przesunięta 15 cm od ściany płd., fartuch zmywalny na 2 ścianach, słuchawka CWU P-221, G5)
   - I
   - SAN-ZLEW-GAR
   O11-POL:
@@ -40,19 +40,19 @@ meble:
   - polka_gar
   - 4680
   - -6645
-  - 920
-  - 320
+  - 940
+  - 490
   - 900
   - N
-  - Półka odkładcza pod oknem podawczym O11 EI30 (h +900, na zakupy)
+  - Ciągły dębowy blat pod oknem O11 (+900) z wolną przestrzenią pod spodem na wsuwane skrzynki narzędziowe i natychmiastowym dostępem do CO01+LS01; nad oknem otwarta półka
   - I
   - na wymiar
 
-  W9-REZ: ['1.15', rezerwa_ev, 7440, -4860, 60, 160, 1280, W, 'Zaślepione wyprowadzenie W9, bez aparatu i ładowarki', I, rev2 W9 / G3]
+  W9-REZ: ['1.15', rezerwa_ev, 7440, -4860, 60, 160, 1280, W, 'Zaślepione wyprowadzenie W9, bez aparatu i ładowarki', I, rev2 W9 / G6]
   AUTO-A: ['1.15', auto_suv, 790, -5147, 2040, 4397, 1674, N, 'Volkswagen Touran I GP z relingami, przód do bramy', I, VW GP]
-  AUTO-B: ['1.15', auto_kombi, 3740, -5175, 1960, 4365, 1455, N, 'Kia Rio III sedan 2013, przód do bramy', I, Kia UB]
-  WARSZTAT: ['1.15', stol_gar, 3704, -6645, 976, 490, 900, N, 'Blat dębowy, imadło, szuflady i tablica narzędziowa. Dwie półki 976 × 240, GN34 nad blatem.', I, na wymiar]
-  SLUPEK: ['1.15', regal_gar, 5620, -6645, 550, 315, 2240, N, 'Regał dębowy na narzędzia z zamkniętym dołem, na wschód od O11', I, na wymiar]
+  AUTO-B: ['1.15', auto_kombi, 3740, -5175, 1960, 4365, 1455, N, 'Kia Rio III sedan 2012, przód do bramy', I, Kia UB]
+  WARSZTAT: ['1.15', stol_gar, 3280, -6645, 1400, 490, 900, N, 'Szeroki stół warsztatowy 140 cm (2,34 m ciągłego blatu z O11!) ze zwykłymi otwartymi półkami góra/dół, strefą myjki/drabiny 54 cm na zachód i jedną wspólną linią górnej półki +204 cm', I, na wymiar]
+  SLUPEK: ['1.15', regal_gar, 5620, -6645, 580, 490, 2280, N, 'Otwarty regał gospodarczy gł. 49 cm bez drzwi (półki dębowe na stalowej ramie w 100% zlicowane z półkami warsztatu i górną linią +204 cm, zamykane pojemniki)', I, na wymiar]
   KOSIARKA: ['1.15', kosiarka, 6490, -705, 850, 490, 520, W, 'Luzem na kołach przy DG1, pałąk złożony', I, referencyjna]
   ROWER-1: ['1.15', rower, 6390, -2335, 1100, 1440, 970, SE, 'Rower 1 na dwóch kołach z własną podpórką, obrys rzutu ukośnego, przód SE', I, referencyjny]
   ROWER-2: ['1.15', rower, 6390, -3105, 1100, 1440, 970, SE, 'Rower 2 na dwóch kołach z własną podpórką, obrys rzutu ukośnego, przód SE', I, referencyjny]
@@ -80,7 +80,13 @@ garaz_g3:
     promien: 350
     kierownica: 640
   przod_ev: -750
-  polki: [1859, 2159]
-  materialy: 'Ściany w całości białe RAL 9016, żywica PU-G, dąb i grafit. Kolory do potwierdzenia na próbkach.'
+  polki: [1810, 2240]
+  materialy: 'Ściany w całości białe RAL 9016, żywica PU-G, dąb i grafit RAL 7016, niepalna grafitowa płyta za PV/BESS. Kolory do potwierdzenia na próbkach.'
   brama: {szerokosc: 5500, od_y: -135, do_y: -2900, spod: 2360, zrodlo: 'DG1 PW K / E4B, zasięg z prowadnicą do potwierdzenia'}
   warsztat: {oprawa: GrW, wylacznik: miejscowy, lm: 1400, K: 4000, CRI: 90, kat: 85, cel_lx: 500}
+  pv_bess:
+    polac_S_panele: '15–16 szt. w poziomie (1762×1134 mm, 450–500 Wp) = 7,2–8,0 kWp (po odliczeniu kosza skrzydła oraz wyjść OKAP i WYRZ na połaci S)'
+    polac_W_rezerwa: '8 szt. na czystej połaci zach. skrzydła (bez okien/komina) = +3,6–4,0 kWp (razem do 11–12 kWp na 2 MPPT)'
+    falownik: 'Fronius Symo GEN24 12.0 Plus SC (2 MPPT, 12 kW pełnego backupu EPS B1)'
+    bess: 'BYD Battery-Box Premium HVM 13.8 kWh (5 modułów + BCU 2.0, 1461 mm; rezerwa +233 mm na 6. moduł do 16,6 kWh)'
+  kranik_brama: {id: ZG-BR, xy: [135, -980], h: 600, zrodlo_wody: 'woda surowa sprzed zmiękczacza, zawór odcinający/spustowy w 1.14'}

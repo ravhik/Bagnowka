@@ -19,8 +19,8 @@ LA,LB,LP=(LOADS[k][0] for k in ('SW-A','SW-B','PP'))
 
 
 def begin(name,title,branch):
-    d.r=Rys('A1',name,title,'1.14   /   przepływy i połączenia funkcjonalne   •   identyfikatory wg rev2 i T1   •   wielkości urządzeń wg rzutów',
-            branch,'schemat',d.SimpleNamespace(pr=d.pr),'T1   /   do uzgodnienia, wstrzymać montaż')
+    d.r=Rys('A1',name,title,'1.14   /   przepływy i połączenia funkcjonalne   •   identyfikatory wg rev2 i T5   •   wielkości urządzeń wg rzutów',
+            branch,'schemat',d.SimpleNamespace(pr=d.pr),'T5 (Opcja A) • zatwierdzony')
     d.r.rzutnia(28,78,795,480,(425.5*S,318*S),S)
 
 
@@ -93,14 +93,14 @@ def hydraulic():
     row(1,'Ogrzewanie   /   sprzęgło czterokróćcowe, własna pompa jednostki i pompa instalacji rozdzielone hydraulicznie',[
         'PC • XL1 / zasilanie obiegu grzewczego',
         'Ochrona CO / ZB 2,5 bar, T, p, powietrze',
-        'BUF • 100 l / czujnik, izolacja paroszczelna',
+        'BUF • UKV 60 l / ścienny bufor powrotny (bez K-19)',
         'P1 / Δp-c • 1,6 m³/h przy 3,8 m',
         'Rozdział / równoważenie, odcięcia, pomiar',
         'CO01 + CO02 + CO03 / 8 + 9 + 13 czynnych pętli'],red,'S-CO-ZAS','CO-Z|pierwotny|wtórny|32×3|26×3')
     row(2,'Powrót CO   /   ochrona wymiennika i wspólny powrót wężownicy, ciśnienia sprawdzić przed rozruchem',[
         'CO01, CO02, CO03 / powrót z pomieszczeń',
         'Zbiór powrotów / pomiar, spust, wyrównanie',
-        'BUF • 100 l / do dolnego króćca strony wtórnej',
+        'BUF • UKV 60 l / szeregowy na powrocie CO',
         'Powrót pierwotny / NW-CO 25 l przy obiegu PC',
         'Węzeł XL2 / powrót CWU, filtr magnetyczny',
         'PC • XL2 / obieg zamknięty wody'],navy,'S-CO-POW','26×3|32×3|CO-P|trójnik|28')
@@ -112,9 +112,9 @@ def hydraulic():
         'Węzeł XL2 / wpięcie zgodnie z DTR'],red,'S-CO-ZAS','28|ZAS-Z|ZAS-P|XL2')
     row(4,'Chłodzenie pasywne   /   dwa obiegi rozdzielone wymiennikiem, kierunki i armatura przełączająca według DTR modułu',[
         'SOL • gałąź chłodu / przepływ przez sondy',
-        'PCS 44 • strona DZ / pompa i sterowanie wg DTR',
-        'HX • oddzielny / solanka || woda, próba szczelności',
-        'PCS • strona CO / mieszanie, pompa, zawór NC',
+        'NIBE PCM S40 / moduł chłodu pasywnego nad PC',
+        'HX • wymiennik / w module PCM S40, izolacja paroszcz.',
+        'Obieg CO / mieszanie, pompa, zawór przełącz.',
         'Obieg chłodu / czujnik zasilania i kontrola rosy',
         'Tylko uprawnione pętle / blokady stref bez chłodu'],aqua,'S-CO-POW','solanka|solanka|woda|T min.|RH',True)
     row(5,'Woda zimna   /   dostęp do wodomierza, ręczne odcięcie, zamknięcie W7 niezależne od HA i Internetu',[
@@ -122,7 +122,7 @@ def hydraulic():
         'Konsola / wodomierz z impulsem, odcięcie',
         'Ochrona zwrotna / EA wg PW, sprawdzić kategorię',
         'W7 / napęd, dwie krańcówki, ręczny',
-        'Filtr i regulator / manometry, gałąź sezonowa',
+        'WM-OG + 2×10" / podlicznik ogrodu, filtry 20µm+CARBON',
         'ZM • obejście / zasilanie ZW domu i ZAS'],navy,'S-WOD-ZW','ZW|impuls|Z49|0,92 l/s|do ZM')
     row(6,'Woda ciepła   /   rozbiór oraz dwa powroty cyrkulacji z równoważeniem, higiena i ochrona przed poparzeniem do uzgodnienia',[
         'ZW za ZM / zawory serwisowe i zwrotny',
@@ -146,17 +146,17 @@ def hydraulic():
 def electric():
     begin('IE2-1.14','Sterowanie i zasilanie   /   zależności','Elektryka i Smart Home')
     row(0,'Rozdzielnica na zachodzie   /   A i B to pola obudowy, N i B1/B2 to nazwy szyn zasilania z rev2',[
-        'RG • 672 M / 2 × 14 × 24, zajęte 462 M',
+        'RG • 576 M / 2 × 12 × 24, zajęte 395 M (31,4%)',
         'RG-E / źródła, pomiary, ochrona i zrzut',
-        'RG-A / 3 IO, 3 PWM, DC-UPS i komunikacja',
+        'RG-A / 2 IO (scalone), 3 PWM, DC-UPS',
         'R-AUT / 2 IO, 3 PWM, 4 DIM, DC-UPS',
-        'Rama SATEL / oddzielnie od pól RG i RACK'],grey,'E-SILA','x|x|x|x')
+        'SATEL + KD / jedna obudowa stalowa przy RG'],grey,'E-SILA','x|x|x|x')
     row(1,'Tor pompy   /   B1 z EPS, bez dopuszczenia grzałki oporowej na zasilaniu awaryjnym',[
         'RG-E • B1 / RG-Q31, C16 wg rev2 do oceny',
         'W5 • C116 / 5×4, 3×400 V wg rev2',
-        'QS-PC / rozłącznik blokowany',
+        'W5 • DIN w RG / rozłącznik blokowany w RG',
         'NIBE S1156-13 / zgodność z EPS po próbie',
-        'W6 • C117 / rezerwa N, na razie bez napięcia'],gold,'E-SILA','WE|1470|DTR|x')
+        'W6 • C117 / rezerwa N, na razie bez napięcia'],gold,'E-SILA','WE|1170|DTR|x')
     row(2,'Sygnały do PC   /   styki SG i EVU bezpotencjałowe i odseparowane, zakres interfejsu do potwierdzenia przez NIBE',[
         'RG IO2.DO03 / blokada EVU, osobna para',
         'DO04 i DO05 / SG-A i SG-B, dwie pary C418',
@@ -165,15 +165,15 @@ def electric():
         'C300 • LAN / Modbus TCP z sieci automatyki'],violet,'T-AUTOMATYKA','x|x|x|x')
     row(3,'Zasilanie urządzeń IT   /   UPS za B1, audio i klimatyzator techniczny oddzielnie poza EPS',[
         'RG-Q35 • L2 / B1, limit obliczeniowy 1200 W',
-        'W20 • C196 / UPS 2 kVA, 1600 W + BP',
-        'PDU1 / 60 min przy 300 W wg E13.1',
+        'W20 • C196 / UPS 2 kVA, 1600 W (BESS EPS ≤20ms)',
+        'PDU1 • 22U / 13 min bufora przed EPS',
         f"IT • {elec()['out']:.0f} W /"
         ' LAN, HA, NVR, NAS, alarm T/RH',
-        'T1-QA • PDU2 N / trzy wzmacniacze bez UPS',
-        'T1-QT • N / AC-T, regulator niezależny'],gold,'E-SILA','230 V|UPS|230 V|x|x')
+        'T1-QA • PDU 0U / 3× WiiM Amp (półka 2U)',
+        'T1-QT • N / rezerwa chłodzenia techn.'],gold,'E-SILA','230 V|UPS|230 V|x|x')
     row(4,'Sieć strukturalna   /   zdalny dostęp po VPN, reguły między sieciami oraz kopie bezpieczeństwa pod kontrolą właściciela',[
         'P04 • C307 / światłowód w rewizji cokołu',
-        'FO + ONT / półka U30, łuk wg operatora',
+        'FO + ONT / półka U22 + HA mini-PC',
         'Router / zapora, VLAN, lokalne DNS i NTP',
         f'SW-B • 48 / {LB} portów, NAS, NVR, HA, audio',
         f'SW-A • PoE 48 / {LA} portów, budżet 600 W',

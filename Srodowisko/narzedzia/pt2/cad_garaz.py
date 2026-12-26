@@ -19,10 +19,10 @@ EV,err2=check(M,P,True)
 if err or err2:
     raise ValueError(err+err2)
 pr=yaml.safe_load((ROOT/'Srodowisko/dane/projekt.yaml').read_text('utf8'))
-pr['projekt'].update(rewizja='G3',data='2026-12-25')
-r=Rys('A1','F-1.15','Garaż  /  Dwa stanowiska i warsztat',
-      'Funkcja, przejścia i wyposażenie   •   wymiary w mm od lic wykończonych   •   PW K, PB, PT02 i rev2',
-      'Wnętrza   /   garaż','1:25',SimpleNamespace(pr=pr),'G3 — do uzgodnienia, nie do realizacji')
+pr['projekt'].update(rewizja='G7',data='2026-12-26')
+r=Rys('A1','F-1.15','Garaż  /  Wariant G7 — dwa auta, otwarta zabudowa płd., PV/BESS, zlew SW i kranik',
+      'Funkcja, przejścia i wyposażenie   •   wymiary w mm od lic wykończonych   •   PW K, PB, PT02 i G7',
+      'Wnętrza   /   garaż','1:25',SimpleNamespace(pr=pr),'G7 — projekt zatwierdzony przez inwestora 26.12.2026')
 mint=(208,231,223)
 steel=(218,227,233)
 wood=(239,220,192)
@@ -138,8 +138,13 @@ def plan():
     point('GrW','O-LED',-245,-68)
     for k in ['Gr4','Gr2a','Gr2b','Gr3']:
         point(k,'O-OPRAWA',0,133)
-    for k in ['W8','W9','W10','W11','GN33','GN34','W12']:
+    for k in ['W8','W9','W10','W11','GN33','GN33b','GN34','W12']:
+        if k not in P: continue
         point(k,'E-GNIAZDO' if k.startswith('GN') else 'E-SILA',-241 if k=='W9' else (0 if k=='GN34' else 245),-158 if k=='GN34' else 0)
+    if 'kranik_brama' in G:
+        kx,ky=G['kranik_brama']['xy']
+        r.m.add_circle((kx+45,ky),38,dxfattribs={'layer':'S-WOD-ZW'}).rgb=blue
+        txt(kx+245,ky,'ZG-BR',1.9,layer='S-WOD-ZW')
     for k in ['PIR05','DET01','KT13','BR01','BR02']:
         point(k,'T-SSWIN',-225 if k=='PIR05' else 50,148)
     point('TS17','T-AUTOMATYKA',-20,140)
@@ -196,62 +201,77 @@ def wall(index,origin,name):
         b(2580,1500,2020,800,steel)
         line(origin+3590,1500,origin+3590,2300)
         txt(origin+3590,1900,'O2',2.5)
-        b(15,590,550,260,steel)
-        b(258,850,42,235)
-        txt(origin+280,1260,'ZG2')
+        # Szafka zlewu ZG2-M dosunięta do narożnika SW (800×500×850, y=-6645..-5845 -> x_wall=15..815)
+        b(15,0,800,850,steel)
+        b(15,850,800,400,grey)
+        b(495,850,42,360)
+        txt(origin+415,1340,'ZG2 (80×50 w narożniku SW)')
+        # Kranik wody surowej ZG-BR przy bramie (y=-980 -> x=5680, h=+600)
+        b(5640,560,80,80,mint)
+        txt(origin+5680,450,'ZG-BR +600',1.9)
         for radius in (182,200):
             r.m.add_circle((origin+2200,823),radius,dxfattribs={'layer':W})
         chain=[0]
-        for k in ['W8','W12','GN33']:
+        for k in ['W8','W12','GN33','GN33b']:
+            if k not in P: continue
             x=P[k][3]+6660
             chain.append(x)
             b(x-73,P[k][4],146,251 if k=='W8' else 82)
-            txt(origin+x,523,k,2.2)
-        dim([origin+i for i in sorted(chain+[565,2580,4600,5430,6525])],-235,0)
-        dim([0,1200,1500,2300,2800],origin+length+310,origin+length,True)
+            txt(origin+x,P[k][4]+(180 if k!='W8' else -220),k,2.0)
+        dim([origin+i for i in sorted(chain+[15,815,2580,4600,5680,6525])],-235,0)
+        dim([0,600,850,1200,1500,2300,2800],origin+length+310,origin+length,True)
     if index==2:
-        b(4201,1200,529,595,steel)
-        txt(origin+4465,1500,'PV / W10',2.1)
-        b(5030,0,585,1694,steel)
-        for z in range(233,1620,233):
-            line(origin+5030,z,origin+5615,z)
-        txt(origin+5323,754,'BESS',2.4)
-        b(7020,590,450,260,steel)
-        txt(origin+7245,1060,'ZG2')
-        b(1435,0,550,2240,wood)
-        b(1455,45,510,835,steel)
-        for z in [900,1200,1500,1800]:
-            b(1455,z,510,276)
-        b(1995,2174,940,32,wood)
-        b(2925,860,976,40,wood)
-        b(2930,0,35,860,steel)
-        b(3535,0,35,860,steel)
-        for z in [60,445]:
-            b(2930,z,604,30,wood)
-        b(3570,40,320,815,steel)
-        for z in [245,420,605,747]:
-            line(origin+3570,z,origin+3890,z)
-        b(2940,1170,946,665,steel)
-        for z in G['polki']:
-            b(2925,z,976,32,wood)
-        b(3018,1830,790,20,mint)
-        txt(origin+3413,1710,'GrW',2)
-        txt(origin+3413,1400,'Narzędzia',2.3)
-        b(3119,1054,192,92)
-        txt(origin+3480,1100,'GN34',1.8)
-        b(2005,910,920,1100)
-        b(2090,990,750,935,steel)
-        b(2005,864,920,36,wood)
-        # rozdzielacz CO01 z listwą LS01 we wnęce pod O11 (P-193), odbicie: u = 7605 − x
+        # G7: Jedna ciągła półka +2040 z pojemnikami, otwarte regały bez drzwiczek, wnęka gosp. 54 cm, PV nad BESS na płycie 80 cm
+        # Płyta niepalna 800 mm (x=1860..2660 -> x_wall=4945..5745): BYD na dole, Fronius PIONOWO nad BYD (+299 mm rezerwy)
+        b(4945,0,800,2420,grey)
+        b(5052,0,585,1461,steel)
+        for z in range(233,1380,233):
+            line(origin+5052,z,origin+5637,z)
+        txt(origin+5345,720,'BYD HVM 13.8',2.1)
+        b(5080,1760,529,595,steel)
+        txt(origin+5345,2058,'Fronius 12kW',2.0)
+        # Wnęka gospodarcza 54 cm (x=2720..3260 -> x_wall=4345..4885): myjka + drabina/szczotka
+        b(4420,0,360,820,steel)
+        txt(origin+4600,410,'Myjka',1.9)
+        b(4390,1050,450,820,grey)
+        txt(origin+4615,1460,'Drabina',1.9)
+        # Otwarty regał SLUPEK bez drzwiczek (x=5620..6200 -> x_wall=1405..1985, pełna głębokość 490)
+        b(1405,0,35,2080,steel)
+        b(1950,0,35,2080,steel)
+        for z in [135,500,886,1280,1660]:
+            b(1440,z,510,30,wood)
+        txt(origin+1695,1090,'Regał otwarty',1.9)
+        # Otwarty warsztat 140 cm bez drzwiczek (x=3280..4680 -> x_wall=2925..4325)
+        b(2925,860,1400,40,wood)
+        b(2925,0,35,860,steel)
+        b(4290,0,35,860,steel)
+        for z in [135,500]:
+            b(2960,z,1330,30,wood)
+        b(2945,1050,1360,580,steel)
+        b(2925,1660,1400,30,wood)
+        b(3230,1640,790,20,mint)
+        txt(origin+3625,1550,'GrW',1.9)
+        txt(origin+3625,1340,'Tablica narzędzi 140 cm',2.1)
+        b(3530,1054,192,92)
+        txt(origin+3625,990,'GN34 +1100',1.8)
+        # Jedna ciągła górna półka na +2040 mm (x=2720..6200 -> x_wall=1405..4885) z zamykanymi pojemnikami
+        b(1405,2040,3480,35,wood)
+        for px in range(1450,4700,440):
+            b(px,2075,380,260,steel)
+        txt(origin+3145,2205,'Ciągła górna półka +2040 z zamykanymi pojemnikami',2.0)
+        # O11 + ciągły blat 2,34 m + wolny dół na skrzynki i dostęp 1 s do CO01+LS01
+        b(1985,910,940,1100)
+        b(2070,990,770,935,steel)
+        b(1985,860,940,40,wood)
         q=building['instalacje']['urzadzenia']['CO01']['box']
         b(7605-q[3],q[2],q[3]-q[0],q[5]-q[2],steel)
-        txt(origin+7605-(q[0]+q[3])/2,560,'CO01 + LS01',2.3)
-        txt(origin+7605-(q[0]+q[3])/2,400,'850 × 700 × 110',1.8)
-        txt(origin+2465,1440,'O11',2.6)
+        txt(origin+7605-(q[0]+q[3])/2,560,'CO01 + LS01',2.1)
+        txt(origin+7605-(q[0]+q[3])/2,390,'(wolny dół / skrzynki)',1.8)
+        txt(origin+2465,1440,'O11',2.5)
         b(5915,0,920,2080)
-        txt(origin+6375,1130,'1.14',2.6)
-        dim([origin+i for i in [0,1435,2005,2925,3901,4201,4730,5030,5615,5915,6835,7470]],-244,0)
-        dim([0,900,1859,2159,2800],origin+length+304,origin+length,True)
+        txt(origin+6375,1130,'1.14',2.5)
+        dim([origin+i for i in [0,1405,1985,2925,4325,4885,4945,5745,5915,6835,7470]],-244,0)
+        dim([0,900,1461,1760,2040,2355,2800],origin+length+304,origin+length,True)
 
 def report():
     title(30,166,'05   /   Kontrola przejść',184)
@@ -263,20 +283,20 @@ def report():
     r.tabela(30,155,[('Odległość w mm',100),('Dzisiaj',40),('Dwa EV',44)],rows,2.45,2.25)
     r.pakapit('EV referencyjny ma 4500 × 2000 mm z lusterkami. Przód obu aut na Y = −750. Osie X = 1810 i 4720. Sprawdzić drzwi i porty wybranych modeli.',30,87,182,2.55,inter=1.65)
     r.pakapit('Zakładana osoba Ø600. Drzwi kierowców otwierane pojedynczo na 750. Rowery na obu kołach. Przy mijaniu kierownic luz ok. 12 mm. Przed akceptacją wykonać próbę 1 do 1 z własnymi rowerami.',30,56,182,2.55,inter=1.65)
-    title(227,166,'06   /   Obsługa i etapy',189)
+    title(227,166,'06   /   Obsługa i etapy (G7)',189)
     for y,t in [(152,'R01–R04   /   Podpórki własne. Osie tylnych kół X = 6620 co 770 wzdłuż ściany. Wycofać ukośnie, przestawić w bok i wyprowadzić tyłem. Kosiarka luzem przy DG1, pałąk złożony.'),
-                (121,'Warsztat   /   Blat 976 × 490 na +900. Dwie półki nad tablicą, GrW pod dolną. GN34 na +1100. Pod półką O11 szafka CO01 z LS01, przed nią 700 wolne do obsługi. Regał 550 × 315. RG i RACK w 1.14 wg F-1.14.'),
-                (91,'W8   /   Zachód, jedno urządzenie 11 kW z DLB. W9 na wschodzie to wyłącznie puszka, rura Ø50 z pilotem i Cat.6 w Ø25. Dobór osprzętu i trasy wymagają uzgodnienia WE.'),
-                (60,'BESS i PV   /   Ściana południowa. Ochrona od uderzeń, mocowanie, odstępy i przewody do falownika do sprawdzenia wg DTR. Do pełnego serwisu zwolnić stanowisko A.'),
-                (31,'Nakładka punktów wg modelu PT02. Wymiary wyposażenia referencyjne. Dokument do akceptacji układu.')]:
+                (121,'Zabudowa płd. 3,48 m   /   Otwarte półki bez drzwiczek + jedna ciągła półka +2040 z pojemnikami. Regał 580 × 490, blat 2,34 m (O11 940 + warsztat 1400), wolny dół pod O11 (skrzynki + dostęp CO01+LS01), wnęka gosp. 54 cm (myjka, drabina).'),
+                (91,'W8, ZG-BR i gniazda   /   W8 zachód 11 kW z DLB; W9 wschód rezerwa. Zlew ZG2-M 80×50 w narożniku SW. Kranik ZG-BR przy bramie (y=-980, h+600), gniazdo IP54 GN33b (y=-1720, h+1250; ≥74 cm od kranika). GN33/W12 na +1200.'),
+                (60,'PV i BESS   /   Połać S: 15–16 pan. (7,2–8,0 kWp) + rez. W 8 pan. (+3,6–4,0 kWp). Fronius GEN24 12.0 Plus pionowo nad BYD HVM 13.8 (zapas +299 mm na 16.6) na płycie niepalnej 80 cm + klejony odbojnik kół. W 1.14 RG 576 M i RACK 22U.'),
+                (31,'Nakładka punktów wg modelu PT02. Wymiary wyposażenia referencyjne. Układ G7 zatwierdzony przez inwestora 26.12.2026.')]:
         r.pakapit(t,227,y,186,2.48,inter=1.7)
     r.pakapit('PU-G   /   Szara posadzka poliuretanowa z kwarcem. Ściany białe na pełną wysokość, dąb i grafit w zabudowie. O11 i jego otwarcie sprawdzić z dostawcą stolarki EI30.',440,57,191,2.6,inter=1.8)
-    r.pakapit('Gr1a i Gr1b na +2110 poniżej DG1. Gr4 poza płatem. Zlew ZG2 w narożniku SW. Podejścia do koordynacji IS. Zakaz wiercenia w posadzce.',440,32,191,2.5,inter=1.7)
+    r.pakapit('Gr1a i Gr1b na +2110 poniżej DG1. Gr4 poza płatem. Zlew ZG2-M 80×50 w narożniku SW. Podejścia do koordynacji IS. Zakaz wiercenia w posadzce.',440,32,191,2.5,inter=1.7)
 
 building=yaml.safe_load((ROOT/'01_Baza_Domu/budynek.yaml').read_text('utf8'))
 assert building['otwory']['DG1']['rect']==[480,-120,5980,120]
 plan()
-for i,t in enumerate(['02   /   Wschód   •   kosiarka i cztery rowery','03   /   Zachód   •   zlew i ładowanie','04   /   Południe   •   warsztat, O11 i PV']):
+for i,t in enumerate(['02   /   Wschód   •   kosiarka i cztery rowery','03   /   Zachód   •   zlew SW, ładowanie i kranik','04   /   Południe   •   otwarta zabudowa 3,48 m, O11 i PV/BESS']):
     wall(i,14000+i*12000,t)
 report()
 path=TMP/(r.nr+'.dxf')
@@ -285,125 +305,4 @@ issues,n,dimensions=sprawdz(path)
 print(n,dimensions,issues)
 if issues:
     raise SystemExit(1)
-
-# Drugi arkusz • ten sam układ współrzędnych domu i arkusz A1.
-from garaz_g3 import technical, technical_scenario, budget, CONFIG, audit_sources
-audit_sources()
-assert technical_scenario(pts=P)[5]=='OK'
-rows,loads,cables,power=budget()
-r=Rys('A1','F-1.14','Maszynownia  /  Rozdzielnica i RACK',
-      'Wspólny wariant z F-1.15   •   wymiary w mm od lic wykończonych   •   PW K, PB, PT02 i rev2',
-      'Koordynacja   /   technika','1:25',SimpleNamespace(pr=pr),'G3 — do uzgodnienia, nie do realizacji')
-title(30,548,'01   /   Pomieszczenie 1.14 i wejście z garażu',229)
-r.rzutnia(28,370,230,167,(1800,-8120),25)
-r.polnoc(244,521)
-r.podzialka(61,365,25,2)
-for coords in [(-120,-9680,135,-6660),(135,-7015,770,-6660),(1690,-7015,3585,-6660),
-               (135,-9680,2485,-9425),(2485,-9680,2620,-8825),(2620,-8960,3585,-8825),
-               (3585,-8960,3720,-6660)]:
-    g=box(*coords)
-    r.kreskuj(g,'SILIKAT',25)
-    r.wielokat(g,'A-SCIANA-PRZEKROJ')
-txt(1230,-6850,'D3 / 1.15',2.4)
-for k,g in technical().items():
-    x,y=g.centroid.coords[0]
-    fill(g,wood if k in ['RG','SATEL','RACK'] else steel)
-    txt(x,y+(126 if k=="RACK" else 0),k,2.4,90 if k in ['SATEL','WODA'] else 0)
-    if k in ['RG','RACK','SATEL']:
-        a,b,c,d=g.bounds
-        extent=1000 if k=='RG' else 700
-        r.wielokat(box(c,b,c+extent,d),'K-STREFA')
-        line(c,b,c,d,'W-FRONTY')
-        if k!='SATEL':
-            dim([c,c+extent],b+100,b+25)
-line(825,-6985,825,-7795,'A-STOLARKA')
-r.m.add_arc((825,-6985),810,270,360,dxfattribs={'layer':'A-OTWIERANIE'})
-dim([135,770,1690,3585],-6470,-6660)
-dim([135,735,1000,1600,2485,3585],-9890,-9680)
-dim([-9425,-9180,-8580,-8130,-7030],-345,-120,True)
-dim([-9425,-7015],-580,-120,True)
-dim([-9425,-8825,-7015],3980,3720,True)
-dim([635,1730],-7260,-7180)
-r.wielokat(box(2130,-7750,2960,-7150),'K-STREFA')
-r.wielokat(box(1630,-9400,2330,-8840),'K-STREFA')
-r.wielokat(box(1000,-9220,1600,-8520),'K-STREFA')
-dim([1630,2330],-9010,-8900)
-r.wielokat(box(1930,-8670,2070,-8530),'W-MEBLE')
-txt(2000,-8440,'WP2',1.9)
-r.m.add_arc((735,-8580),600,270,360,dxfattribs={'layer':'A-OTWIERANIE'})
-line(735,-8580,1335,-8580,'A-STOLARKA')
-point('PG1','O-OPRAWA',180)
-r.wielokat(box(2184,-8450,2276,-7250),'O-OPRAWA')
-point('CZ5','E-STEROWANIE',-198)
-point('W20','E-SILA',105,-97)
-point('DET02','T-SSWIN',16,112)
-point('ISP01','T-LAN',179,211)
-line(830,-9090,934,-8970,'T-LAN')
-point('GN32','E-GNIAZDO',202)
-point('MAN02','T-SSWIN',256,60)
-point('K-OK','T-AUTOMATYKA',-133,-90)
-title(287,548,'02   /   Ściana zachodnia • widok od wschodu',206)
-xo=12000
-r.rzutnia(290,368,202,166,(xo+1205,1275),25)
-fill(box(xo,0,xo+2410,2800),(252,252,250))
-r.rzedne(xo-475,[(0,'±0,00'),(400,'+0,40'),(2000,'+2,00'),(2200,'+2,20'),(2800,'+2,80')],25)
-fill(box(xo+245,0,xo+845,400),steel)
-fill(box(xo+245,400,xo+845,2000),grey)
-for u,n,t in CONFIG['rack_u']:
-    bottom=488+(u-1)*44.45
-    fill(box(xo+302,bottom,xo+788,bottom+n*44.45),mint if u>=19 else wood)
-txt(xo+545,205,'RACK 32U',2.2)
-fill(box(xo+875,1500,xo+1275,1900),steel)
-txt(xo+1075,1700,'SATEL')
-for key in ['GN32','MAN02']:
-    cy=P[key][4]
-    fill(box(xo+1000,cy-45,xo+1150,cy+45))
-    txt(xo+1075,cy,key,1.8)
-fill(box(xo+1295,0,xo+2395,2200))
-for j,(code,ids,t,n) in enumerate(rows):
-    a=xo+1354+546*(j//13)
-    b=1790-125*(j%13)
-    fill(box(a,b,a+432,b+95),(255,255,255))
-    fill(box(a,b,a+n*18,b+95),wood if j<13 else mint)
-    txt(a+216,b+47,code,1.85)
-txt(xo+1845,2045,'RG   /   LZ',2.35)
-txt(xo+1845,145,'Rezerwa tras',2.05)
-dim([xo+i for i in [0,245,845,1295,2395]],-245,0)
-dim([0,1100,1500,1900,2200,2800],xo+2670,xo+2410,True)
-
-title(515,548,'03   /   Bilans miejsca   •   zapas liczony od pojemności',299)
-r.tabela(515,534,[('Zasób',72),('Zajęte',52),('Razem',56),('Wolne',56),('Wolne %',63)],
-         [(k,a,b,b-a,f'{100*(b-a)/b:.1f}'.replace('.',',')) for k,(a,b) in loads.items()],3,3)
-for y,t in [(463,'RG  /  Propozycja E15.2 zamiast trzech osobnych obudów. Wydzielone sekcje RG-E, RG-A i R-AUT. Wymiary zewnętrzne 1100 × 500 × 2200 mm. Bez wnęki i kucia SZ9.'),
-            (433,'SATEL  /  Centrala osobno na ramie, lico w osi RG. Pomiędzy szafami 450 mm na obudowę 400. RACK na cokole 400. Wymiar projektowy 600 × 600 × 1600 mm.'),
-            (403,'Obsługa od wschodu. Linia przerywana oznacza pas dla serwisanta. D3 otwierają się do środka. Przed serwisem RG zamknąć D3. Prześwit skrzydło – korpus 190 mm. Pole przy PC odsunięte o 130 od narożnika ze względu na CO01.'),
-            (373,'Weryfikacja obudów przed zamówieniem obejmuje przewody, dostęp do tyłu urządzeń, temperaturę, wilgotność i ochronę przed zalaniem. Źródła i założenia w Bilans_G3.md.')]:
-    r.pakapit(t,515,y,293,3.05,inter=1.65)
-title(30,332,'04   /   Pole A   •   zasilanie i odpływy',230)
-title(287,332,'05   /   Pole B   •   automatyka i zasilacze',230)
-for j,x in enumerate([30,287]):
-    r.tabela(x,318,[('Rząd',22),('Źródło',42),('Grupa funkcjonalna',112),('M',24),('Luz',30)],
-             [(k,ids,t,n,24-n) for k,ids,t,n in rows[13*j:13*j+13]],2.95,3.7)
-title(546,332,'06   /   RACK   •   19 cali, numeracja od dołu',268)
-r.tabela(546,318,[('Pozycja',46),('Liczba U',41),('Urządzenie lub rezerwa celowa',181)],
-         [(f'U{u:02}'+(f'–{u+n-1:02}' if n>1 else ''),n,t) for u,n,t in CONFIG['rack_u'][::-1]],2.85,3.25)
-r.pakapit('Wolne 10U   /   U06, U14–18 i U29–32. Wentylacja dachowa poza szynami. PDU oraz miejsce na baterię wliczone do zajętości.',546,128,265,3,inter=1.62)
-r.pakapit('PoE+   /   20 odbiorników, szacunkowo 312 W. Założenie dla SW-A wynosi 480 W. Oba przełączniki mają po 48 portów RJ45 i osobny tor SFP.',546,99,265,3,inter=1.62)
-for x,t,notes in [(30,'07   /   Podstawa bilansu',[
-    'Rewizja 2   /   E14.1 (E) 157M, E14.2 (A) 63M, E14.3 (R) 127M. Razem 347M. Oznaczenia E1…R12 odnoszą się do rzędów źródłowych. W9 ma 8M na przyszłą ładowarkę.',
-    'Dodatki   /   3 × 7M PWM ogrodu, 8M na zasilacz, 4M na ochronę i 4M na DIM3 oraz rezerwę DIM4. Razem 37M. Zapas 30% dotyczy całej szafy.',
-    'Podział funkcjonalny do uzgodnienia z projektantem WE. Nie zmieniono połączeń, selektywności ani adresacji. Nie zamawiać wg tego arkusza.']),
-    (287,'08   /   Warunki przyjęcia wariantu',[
-    'Dwa pola po 13 rzędów 24M. Skok 125 mm jest założeniem. Dla automatyki zweryfikować wtyki, promienie gięcia, kanały kablowe i odstępy. Dopuścić zmienny rozstaw rzędów.',
-    'Wolne 575 mm wysokości brutto na cokół, listwy, GSU, prowadzenie przewodów i osprzęt poza DIN. Potwierdzić miejsce na zasilanie buforowe i separację obwodów.',
-    'RACK   /   Wymagane płytkie urządzenia, obsługa od frontu i weryfikacja dojścia do światłowodu. Kontrola pionów i tras wodnych przed montażem.'])]:
-    title(x,150,t,230)
-    for i,note in enumerate(notes):
-        r.pakapit(note,x,135-i*38,225,3.05,inter=1.68)
-r.pakapit('PG1   /   4000 lm, 4000 K. Kierunek N–S. Sprawdzić oświetlenie pionowe na frontach szaf. SOL przesunięty o 380 na zachód. Woda ma 700 na obsługę. Zakaz wiercenia w posadzce.',546,61,99,2.8,inter=1.6)
-path=TMP/(r.nr+'.dxf')
-r.d.saveas(path)
-issues,n,dimensions=sprawdz(path)
-print(n,dimensions,issues)
-if issues:
-    raise SystemExit(1)
+# Arkusz F-1.14 generowany jest wyłącznie przez cad_t1.py (T5 / Opcja A).

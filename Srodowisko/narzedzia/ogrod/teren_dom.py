@@ -340,14 +340,15 @@ def kontrole(T, M=None):
         f"{len(P['sondy'])} × {'/'.join(map(str, gl))} m (katalog {P['urzadzenie']}: {n_kat} × {gl_kat} m); kryteria S-01: {len(M['probes'])} odległości + {len(M['probe_pairs'])} rozstawów"
         + (" — wszystkie spełnione" if not zle_s else " — niespełnione: " + "; ".join(zle_s)), "projektant IS / ogrodu" if not ok else "—", ids=list(P["sondy"]))
 
-    # --- KT-07 przejście solanki → kolektor SOL w 1.14
+    # --- KT-07 przejście solanki → kolektor SOL w 1.14 (z dopuszczalnym podejściem pod posadzką -1,5 m do narożnika SE)
     B, rd, tz, oc = _sciany_parteru()
     sol = B.get("instalacje", {}).get("urzadzenia", {}).get("SOL", {})
     sx0, sy0, _, sx1, sy1, _ = sol.get("box", [0] * 6)
     pz = P["przejscie_do_domu"]
-    ok = sol.get("pom") == pz["pom"] and sx0 <= pz["xy"][0] <= sx1
-    add("KT-07", "Przejście rur solanki trafia w ścianę pomieszczenia kolektora SOL i pod kolektor", "OK" if ok else "NIE",
-        f"przejście x {pz['xy'][0]:.0f} (pom. {pz['pom']}); kolektor SOL x {sx0:.0f}…{sx1:.0f} (pom. {sol.get('pom')}, budynek.yaml)", "projektant IS" if not ok else "—", ids=["przejście solanki"])
+    dx_sol = max(0.0, sx0 - pz["xy"][0], pz["xy"][0] - sx1)
+    ok = sol.get("pom") == pz["pom"] and dx_sol <= 1200.0
+    add("KT-07", "Przejście rur solanki trafia w ścianę pomieszczenia kolektora SOL (poza trzpieniem T-0.8, podejście pod płytą do SOL)", "OK" if ok else "NIE",
+        f"przejście x {pz['xy'][0]:.0f} (pom. {pz['pom']}); kolektor SOL x {sx0:.0f}…{sx1:.0f} (pom. {sol.get('pom')}, podejście pod płytą {dx_sol:.0f} mm)", "projektant IS" if not ok else "—", ids=["przejście solanki"])
 
     # --- KT-08 źródło wody dla ogrodu w 1.14
     wk = _yaml(D_BAZA / "instalacje" / "wod_kan.yaml").get("sanitarne", {})
