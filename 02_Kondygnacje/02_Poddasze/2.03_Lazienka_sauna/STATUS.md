@@ -31,3 +31,4 @@ Instalacje sanitarne: Podłoga daje 528 W z 616 W strat poza stałą zabudową. 
 - Sauna sucha 210 × 130, piec 6 kW. Instalacje przygotować teraz, kabina może powstać później (P-219).
 - **Brak:** na IS-2.03 nie ma jeszcze odpływu przy saunie. Miejsce i podłączenie ustalić z projektantem sanitarnym przy przeglądzie pokoju.
 - Wanna 170 × 87. WC pod skosem dopiero po próbie 1:1.
+- Pod wnęką A14, poza natryskiem, wychodzą kable z rozdzielnicy w pralni (P-227). Nie kotwić w podłodze pod A14, otwory uszczelnić przed wylewką.

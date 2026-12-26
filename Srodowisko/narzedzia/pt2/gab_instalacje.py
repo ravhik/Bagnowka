@@ -194,16 +194,16 @@ RHO = 0.0225                                          # Ω·mm²/m (obwody.py)
 ZS0 = 0.5                                             # pętla zwarcia do RPral [Ω] — założenie jak w obwody.py; zmierzyć
 IZ = {1.5: 16.5, 2.5: 23.0}                           # sposób B2, PVC, 30 °C (references/normy.md)
 OBWODY = [  # id, szyna/faza, zabezpieczenie, RCD, przewód, odbiory 1.04, P [kW] w 1.04, granica ΔU [%], status
-    ("RPral-Q01", "B1 / L1", "B10", "P1: RCD 40 A 30 mA typ A", "YDYp 3×1,5", "G1 przez DIM2, LN01, LN01b, GN8a (lampka)", .14, 2, "istniejący (oświetlenie 1.01–1.04)"),
-    ("RPral-Q02", "B1 / L2", "B6", "P2: RCD 40 A 30 mA typ A", "H07V-K 1,5 → zasilacz LZ1 24 V; dalej YDYp 3×2,5 (24 V DC)", "G5 LED witryny 35 W (zasilacz 60 W po karniszach G3)", .04, 3, "istniejący (zasilacze LZ1)"),
+    ("RPral-Q01", "B1 / L1", "RCBO B10", "RCBO 30 mA typ A (P-227)", "YDYp 3×1,5", "G1 przez DIM2, LN01, LN01b, GN8a (lampka)", .14, 2, "istniejący (oświetlenie 1.01–1.04)"),
+    ("RPral-Q02", "B1 / L2", "RCBO B6", "RCBO 30 mA typ A (P-227)", "H07V-K 1,5 → zasilacz LZ1 24 V; dalej YDYp 3×2,5 (24 V DC)", "G5 LED witryny 35 W (zasilacz 60 W po karniszach G3)", .04, 3, "istniejący (zasilacze LZ1)"),
     ("RPral-Q08", "B1 / L1", "B16", "P2: RCD 40 A 30 mA typ A", "YDYp 3×2,5", "GN7 (4), GN8, GN8b, GN51 (3), GN53 — 10 gniazd, 5 punktów", 2.0, 4, "istniejący, tylko gabinet"),
     ("RPral-Q09", "B1 / L1", "B10", "P3: RCD 40 A 30 mA typ A", "YDYp 4×1,5", "napędy żaluzji N1, N2", .30, 4, "istniejący (napędy N1–N4)"),
     ("RPral-Q17", "B1 / L2", "RCBO B10", "RCBO 30 mA typ A", "YDYp 3×2,5", "GN3D drukarka 3D przez K-3D i IO1.DO10", 1.0, 4, "NOWY — RCBO 2 M + K-3D 1 M w RPral"),
 ]
 
 # ============================================================ kable: id, typ, od, punkt, wiązka, węzły trasy w rzucie, obwód, status
-_E = [RPRAL[:2], (14050, YE)]
-_S = [(RPRAL[0], YSG), (14200, YSG)]
+_E = [RPRAL[:2], (11740, YE), (11740, -7075), (12560, -7075), (12560, YE), (14050, YE)]      # otwór nad RPral i podłoga 2.04 (P-227)
+_S = [(RPRAL[0], YSG), (11860, YSG), (11860, -7195), (12440, -7195), (12440, YSG), (14200, YSG)]
 _N14 = [(11940, YSG)]                               # z 1.14 trasą T03 przez 1.02
 _P = {p[0]: (p[3], p[4], p[5]) for p in D.PUNKTY}
 

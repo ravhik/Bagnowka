@@ -100,10 +100,10 @@ smarthome_pt02:
 - szafa: RPral
   modul: RPral/IO1
   typ: boneIO ESP 32x10A (P-19)
-  zajetosc: DI 14/32 • DO 10/32
-  rez_pct: 56.2
+  zajetosc: DI 17/32 • DO 10/32
+  rez_pct: 46.9
   cel: OK (≥30%)
-  zakres: K1 wiatrołap, K4 korytarz, KN-P1/P2, Pr1 pralnia; 1.04 — DO06 G1 (SW1 DIM2), DO07 LN01/LN01b, DO09 GN8a, DO10 K-3D, DO11 G6; DI09 SATEL PIR02, DI10–DI13 gabinet, DI14 BOOST pralni
+  zakres: K1 wiatrołap, K4 korytarz, KN-P1/P2, Pr1 pralnia; 1.04 — DO06 G1 (SW1 DIM2), DO07 LN01/LN01b, DO09 GN8a, DO10 K-3D, DO11 G6; DI09 SATEL PIR02, DI10–DI13 gabinet, DI14 BOOST pralni, DI15–DI17 drugi łącznik i czujnik holu 1.02
 - szafa: RPral
   modul: RPral/IO2
   typ: boneIO ESP 32x10A (P-19)
@@ -153,6 +153,14 @@ smarthome_pt02:
   rez_pct: 50.0
   cel: OK (≥30%)
   zakres: G1 oprawa centralna 1.04 (SW1 ← IO1.DO06) + O2 wolne
+# Zmiany względem Obwody.csv i Kable.csv rev2 (P-227). Dobór potwierdza projektant elektryk.
+obwody_zmiany:
+  RPral-Q01: {Zabezp.: RCBO B10, RCD / grupa: "własna, 30 mA typ A (P-227)"}
+  RPral-Q02: {Zabezp.: RCBO B6, RCD / grupa: "własna, 30 mA typ A (P-227)"}
+  RPral-Q03: {Zabezp.: RCBO B10, RCD / grupa: "własna, 30 mA typ A (P-227)"}
+kable_nowe:
+  C478: U/UTP Cat.6
+  C479: U/UTP Cat.6
 pytania_inwestora:
   krytyczne:
   - id: Q-K1

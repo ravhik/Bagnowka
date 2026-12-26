@@ -253,12 +253,12 @@ def arkusz_schemat():
         r.pt(t, x, 371.5, 1.8)
     L((x0, 370), (296, 370), lw=13)
     G = [
-        ('Q01', 'B10', 'RCD P1', [('IO1.DO06 → SW1', ('DIM2.O1', 'Shelly Pro Dimmer 2PM'), 'C023', 'G1 oprawa centralna, ściemniana'),
+        ('Q01', 'RCBO B10', '30 mA typ A, P-227', [('IO1.DO06 → SW1', ('DIM2.O1', 'Shelly Pro Dimmer 2PM'), 'C023', 'G1 oprawa centralna, ściemniana'),
                                   ('IO1.DO07', None, 'C387', 'LN01 oprawa nocna przy drzwiach'),
                                   ('', ('24 V 30 W', 'zasilacz w M3'), 'C471', 'LN01b LED nocny w cokołach'),
                                   ('IO1.DO09', None, 'C472', 'GN8a gniazdo lampki'),
                                   ('IO1.DO11', ('24 V 30 W', 'zasilacz w M3'), 'C470', 'G6 LED halo zabudowy TV')]),
-        ('Q02', 'B6', 'RCD P2', [('PWM2.CH8', ('LZ1 24 V 60 W', 'zasilacz w RPral'), 'C452', 'G5 LED witryny 4000 K, 35 W')]),
+        ('Q02', 'RCBO B6', '30 mA typ A, P-227', [('PWM2.CH8', ('LZ1 24 V 60 W', 'zasilacz w RPral'), 'C452', 'G5 LED witryny 4000 K, 35 W')]),
         ('Q08', 'B16', 'RCD P2', [('—', None, 'C026', 'GN7 biurko 4 × 2P+Z'), ('—', None, 'C027, C473', 'GN8 z USB-C → GN8b'), ('—', None, 'C373, C371', 'GN53 przy wejściu → GN51 za TV (3 × 2P+Z)')]),
         ('Q09', 'B10', 'RCD P3', [('IO3.DO01 + DO02', ('ZAŁ + KIER', 'układ w p. 4'), 'C029', 'N1 żaluzja fasadowa O3 (wsch.)'), ('IO3.DO03 + DO04', ('ZAŁ + KIER', 'układ w p. 4'), 'C030', 'N2 żaluzja fasadowa O4 (płn.)')]),
         ('Q17', 'RCBO B10', '30 mA typ A, NOWY', [('IO1.DO10 → cewka', ('K-3D', 'przekaźnik 20 A, 24 V DC'), 'C474', 'GN3D drukarka 3D')]),
@@ -363,11 +363,11 @@ def arkusz_schemat():
         ['ruch pod CZ11 w nocy / w dzień', 'LN01 i cokoły na 2 min / brak reakcji'],
         ['zanik i powrót zasilania', 'światła wyłączone, żaluzje nie ruszają same'],
     ], h=2.0, pad=.5, tytul='5. PRÓBY ODBIOROWE SMART HOME')
-    bil = [['IO1 wejścia', 'DI10, DI11, DI12, DI13', '12 / 32', '62 %'], ['IO1 wyjścia', 'DO08 zwolnione; DO09, DO10, DO11', '10 / 32', '69 %'], ['IO3 wejścia', 'DI03, DI04, DI10', '8 / 32', '75 %'],
-           ['PWM2 kanały', 'CH8 dla G5', '4 / 8', '50 %'], ['DIM2', 'O1', '1 / 2', '50 %'], ['szyna DIN', 'Q17 2 M + K-3D 1 M w rzędzie 2; PWM3 7 M dla sypialni (P-211)', '129 / 182 M', '29 % *']]
+    bil = [['IO1 wejścia', 'DI10, DI11, DI12, DI13; hol DI15–DI17', '15 / 32', '53 %'], ['IO1 wyjścia', 'DO08 zwolnione; DO09, DO10, DO11', '10 / 32', '69 %'], ['IO3 wejścia', 'DI03, DI04, DI10', '8 / 32', '75 %'],
+           ['PWM2 kanały', 'CH8 dla G5', '4 / 8', '50 %'], ['DIM2', 'O1', '1 / 2', '50 %'], ['szyna DIN', 'Q17 2 M + K-3D 1 M w rzędzie 2; PWM3 7 M (P-211), RCBO oświetlenia 3 M (P-227)', '132 / 182 M', '27 % *']]
     yb = r.tabela(xw, 150, [('Moduł RPral', 34), ('Zmiana 1.04', 84), ('Po zmianie', 28), ('Rezerwa', 26)], bil, h=2.0, pad=.5, tytul='6. BILANS MODUŁÓW')
-    r.pakapit('Zajętość modułów z bazy punktów po uporządkowaniu adresów (P-211). * Szyna DIN: do wymaganych 30 % brakuje 2 M. '
-              'Prefabrykator RPral dobiera obudowę o rząd większą albo węższe aparaty (P-226).', xw, yb - 3, 172, 2.0)
+    r.pakapit('Zajętość modułów z bazy punktów po uporządkowaniu adresów (P-211). * Szyna DIN: do wymaganych 30 % brakuje 5 M. '
+              'Prefabrykator RPral dobiera obudowę o rząd większą albo węższe aparaty (P-226, P-227).', xw, yb - 3, 172, 2.0)
     return r
 
 
@@ -488,7 +488,7 @@ def arkusz_detale():
 
 
 if __name__ == '__main__':
-    CG.DATA = '2026-12-20'
+    CG.DATA = '2026-12-26'
     zapisz(arkusz_ie(), 'IE-1.04_Elektryka_SmartHome')
     CG.DATA = '2026-12-26'
     zapisz(arkusz_schemat(), 'IE-1.04_02_Schemat_polaczen')

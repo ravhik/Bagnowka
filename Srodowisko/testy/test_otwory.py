@@ -4,6 +4,9 @@ import sys
 import unittest
 from pathlib import Path
 
+from shapely.geometry import LineString, Point, box
+from shapely.ops import unary_union
+
 R = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(R / "Srodowisko/narzedzia"), str(R / "Srodowisko/narzedzia/pt2")]
 import cad_otwory as O
@@ -35,6 +38,32 @@ class Otwory(unittest.TestCase):
         r = C.otwory(0)["D-1.07"]["rect"]
         for k in ("KL2", "TS02"):
             self.assertFalse(r[0] - 60 < P[k][2] < r[2] + 60, k)
+
+    def test_hol_oswietlenie_osobno_od_gniazd(self):
+        """P-227: oświetlenie z własną ochroną, gniazda poza wiązką w stropie i przy ścianie, dwa miejsca sterowania."""
+        obw = C.rev2()[1]
+        for q in ("RPral-Q01", "RPral-Q02", "RPral-Q03"):
+            self.assertIn("własna", obw[q]["RCD / grupa"], q)
+        mur = unary_union([g for _, g in C.sciany(0)])
+        for k in ("GN2", "GN60"):
+            self.assertLess(mur.distance(Point(P[k][2:4])), 40, k)
+            self.assertLess(min(LineString(q).distance(Point(P[k][2:4])) for q in C.DOL["1.02"]), 5, k)
+        self.assertGreater(Point(P["GN60"][2:4]).distance(Point(P["KN-P2"][2:4])), 200)
+        self.assertEqual({v[5].count("IO1.DI") for k, v in P.items() if k in ("KL2", "KL27")}, {2})
+
+    def test_wyjscie_kabli_rpral(self):
+        """Otwory nad RPral poza natryskiem 2.03; wiązki z RPral przecinają ściany nośne poddasza tylko w progach."""
+        import yaml
+        m = yaml.safe_load(next((R / "02_Kondygnacje/02_Poddasze").glob("2.03*/pokoj.yaml")).read_text("utf8"))["meble"]["N2"]
+        natrysk = box(m[1], m[2], m[1] + m[3], m[2] + m[4])
+        for q in C.OTWORY_RPRAL.values():
+            self.assertGreater(box(*q).distance(natrysk), 30)
+        drzwi = unary_union([box(*v["rect"]) for v in C.otwory(1).values()])
+        nosne = unary_union([g for s, g in C.sciany(1) if s["klasa"] == "nosna"]).difference(drzwi)
+        for k, (w, d) in C.WIAZKI.items():
+            if "RPral" in d:
+                for g in (LineString(w), LineString(w).offset_curve(120)):
+                    self.assertFalse(g.intersects(nosne), k)
 
     def test_lampki_ze_sceny(self):
         self.assertEqual([P["GN84"][5], P["GN85"][5]], ["IO2.DO10", "IO2.DO11"])

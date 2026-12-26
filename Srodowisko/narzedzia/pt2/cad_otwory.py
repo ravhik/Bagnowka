@@ -56,6 +56,8 @@ def otwory():
     a("S7", "komin kominka, wymiar po wyborze systemu", "do ustalenia", (x0 + x1) / 2, (y0 + y1) / 2, box(x0, y0, x1, y1), "strop", "K-21")
     for i, k in enumerate((k for k in we if k != "KN-1.11"), 8):
         a(f"S{i}", f"zawór wentylacji {k}", "Ø150" if k == "N-1.04" else "Ø150*", *we[k]["xy"], kolo(*we[k]["xy"], 150), "strop", "K-05")
+    for k, q in C.OTWORY_RPRAL.items():
+        a(f"S{sum(p[6] == 'strop' for p in o) + 1}", f"kable z rozdzielnicy RPral, {k}", "100 × 150", (q[0] + q[2]) / 2, (q[1] + q[3]) / 2, box(*q), "strop", "K-23")
     r = AR["otwory"]["O11"]["rect"]
     m = (r[0] + r[2]) / 2
     a("M1", "rury podłogówki pod oknem O11", "700 × 250", m, (r[1] + r[3]) / 2, box(m - 350, r[1], m + 350, r[3]), "SW01, od wieńca fundamentowego", "K-06")
@@ -130,7 +132,7 @@ def kontrola():
 
 # ============================================================ arkusze
 def ark(nr, tytul):
-    r = C.Rys("A1", nr, tytul, "1:50   •   osie w mm od osi 1/A, y ujemne na południe   •   rzędne od ±0,00", "Koordynacja — materiał dla konstruktora", "1:50", C.model("0"), stadium="KOORDYNACJA — DO UZGODNIENIA")
+    r = C.Rys("A1", nr, tytul, "1:50   •   osie w mm od osi 1/A, y ujemne na południe   •   rzędne od ±0,00", "Koordynacja — materiał dla konstruktora", "1:50", C.model("1"), stadium="KOORDYNACJA — DO UZGODNIENIA")
     r.rzutnia(24, 82, 404, 470, (9050, -8800), SC)
     r.polnoc(412, 538, 6)
     r.podzialka(30, 66, SC, 5)
@@ -200,7 +202,7 @@ def ot1():
     yt = r.tabela(X, 556, kol, [(nr, co, wym, x, y, bl(g) if gdzie == "strop" else "—", gdzie, pyt) for nr, co, wym, x, y, g, gdzie, pyt in O], 2.2, .75, "Otwory, osie w mm") - 7
     noty(r, yt, [("Oznaczenia", "Czerwone: otwory w stropie. Zielone: otwory w ścianach, M na parterze, P na poddaszu. Przerywane: belki z PW K. Szare pola: trzpienie."),
                  ("Gwiazdka", "Średnica założona, do potwierdzenia przez projektanta sanitarnego. Dla zaworów przyjęto jak w N-1.04: otwór Ø150 pod zawór Ø125."),
-                 ("Kable", "Tuleje Ø32–Ø50 pokazuje OT-2, przejścia rur przez fundamenty OT-3."),
+                 ("Kable", "S21 i S22 to wyjście kabli z rozdzielnicy w pralni, pod suchą wnęką A14 łazienki 2.03, poza natryskiem. Tuleje Ø32–Ø50 pokazuje OT-2, przejścia rur przez fundamenty OT-3."),
                  ("Zbrojenie", "Dozbrojenie krawędzi, dopuszczalne położenie i kolejność prac określa konstruktor. Bez jego zgody nie wykonywać otworów.")])
     return r
 

@@ -29,3 +29,4 @@ Instalacje sanitarne: Nawiew 40 m³/h. Potwierdzić opór cieplny posadzki wraz 
 ## Decyzje inwestora · 26.12.2026
 
 - Bez okna dachowego O10c, jeżeli projektant potwierdzi doświetlenie (P-219).
+- W styropianie podłogi, w pasie od łazienki do drzwi, biegną kable parteru z rozdzielnicy w pralni (P-227). Nie kotwić w podłodze.

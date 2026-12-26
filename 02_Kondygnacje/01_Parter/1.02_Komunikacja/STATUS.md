@@ -16,3 +16,5 @@
 ## Decyzje inwestora · 26.12.2026
 
 - Klawisze KL2 i czujnik TS02 są na ścianie między drzwiami WC a drzwiami sypialni, po stronie klamki (P-215).
+- Oświetlenie i gniazda rozdzielone (P-227): oświetlenie stropem, gniazda GN2 i GN60 kablem w podłodze pralni. Oświetlenie ma własną ochronę różnicowoprądową.
+- Drugi łącznik KL27 przy wejściu od wiatrołapu i czujnik obecności MW2 (P-227).

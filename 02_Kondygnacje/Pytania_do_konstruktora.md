@@ -17,6 +17,7 @@ Wymiary w mm. Osie x i y liczone od osi 1/A, y ujemne na południe. Wysokość z
 | K-05 | Otwory pod 13 zaworów wentylacji Ø150 i około 80 tulei Ø32–Ø50 na kable | tabele na OT-1 (S8–S20) i OT-2 | OT-1, OT-2, IE-1.04 | Czy taka liczba otworów jest dopuszczalna i jaki minimalny odstęp między nimi? Średnica Ø150 poza gabinetem to założenie. | — |  |
 | K-20 | Pion kanalizacji KS1 w stropie oraz rury pod posadzką przecinające ławy | strop: 11900 / −5000; ławy: 18 miejsc w tabeli na OT-3 | OT-1, OT-3 | Na jakim poziomie jest wierzch ław i ścian fundamentowych? Gdzie zostawić tuleje? **Potrzebne najwcześniej, przed betonowaniem fundamentów.** | — |  |
 | K-21 | Komin kominka w stropie | oś 13260 / −12079 | OT-1 | Jakie wymiary otworu i jaki odstęp zbrojenia od komina po wyborze systemu? | — |  |
+| K-23 | Dwa otwory 100 × 150 na kable z rozdzielnicy w pralni 1.03 | osie 11740 / −7165 i 11890 / −7165, odstęp 50 mm (S21, S22) | OT-1 | Czy dwa otwory obok siebie, ok. 180 mm od otworu zsypu, są dopuszczalne? Jakie dozbrojenie? Czy lepszy jest jeden wspólny otwór? | — |  |
 
 ## B. Przed murowaniem i zbrojeniem ścian
 

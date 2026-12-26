@@ -30,7 +30,7 @@ OUT = ROOT / "Srodowisko/_build/instalacje"
 BAZA = ROOT / "01_Baza_Domu/instalacje"
 DATA = "2026-12-26"
 REW = {"CO": "2", "IS": "1"}                  # CO rew. 2 i IS rew. 1: rozdzielacz CO01 w garażu pod O11, pion S1 z 1.14 do wnęki SP12a, 1.13 bez pętli
-REW_ARK = {**{f"CO-{p}": "3" for p in ("1.01", "1.10", "1.11", "1.12", "1.13", "1.14", "2.01", "2.07")}, **{f"IS-{p}": "2" for p in ("1.01", "1.10", "1.12", "1.13", "1.14", "1.15")}, "IS-1.11": "3", "IE-1.02": "1", "IE-1.09": "1", "IE-1.10": "2", "IE-1.11": "1", "IE-1.15": "1"}                                 # późniejsze rewizje pojedynczych arkuszy: P-202 okap, P-203 otwór D4
+REW_ARK = {**{f"CO-{p}": "3" for p in ("1.01", "1.10", "1.11", "1.12", "1.13", "1.14", "2.01", "2.07")}, **{f"IS-{p}": "2" for p in ("1.01", "1.10", "1.12", "1.13", "1.14", "1.15")}, "IS-1.11": "3", "IE-1.02": "2", "IE-1.03": "1", "IE-1.05": "1", "IE-1.06": "1", "IE-1.07": "1", "IE-1.09": "1", "IE-1.10": "2", "IE-1.11": "1", "IE-1.15": "1"}                                 # późniejsze rewizje pojedynczych arkuszy: P-202 okap, P-203 otwór D4
 STADIUM = "BRAMKA 3 — PROJEKT INSTALACJI — DO UZGODNIEŃ BRANŻOWYCH"
 RZ = (24, 72, 536, 474)                      # rzutnia: x, y, szer., wys. [mm]
 XT, WT = 572, 259                            # kolumna tabel
@@ -316,6 +316,8 @@ def legenda(r, poz):
         k = {"layer": w, "lineweight": 35}
         if lt:
             k["linetype"] = lt
+        if t == "kabel gniazd w podłodze pralni":
+            k["color"] = 94
         r.p.add_line((a, b), (a + 14, b), dxfattribs=k)
         r.pt(t, a + 17, b - 1, 2.0)
 
@@ -502,12 +504,18 @@ def is_(pom):
 
 
 # ============================================================ IE — elektryka i Smart Home
-WIAZKI = {"1.02": ([(15600, -8750), (12200, -8750), (12200, -7980), (11940, -7980)], "RPral w 1.03"),
-          "1.03": ([(12250, -4980), (12250, -7980), (11940, -7980)], "RPral, szafa SW09"),
-          "1.06": ([(17500, -12500), (15250, -12500), (15250, -8750)], "RPral w 1.03"),
-          "1.07": ([(15250, -17050), (15250, -8750)], "RPral w 1.03"),
+# Wyjście kabli z RPral przez strop: dwa otwory pod suchą wnęką A14 łazienki 2.03, dalej podłogą 2.04 i progami D-2.04, D-2.05 (P-227).
+OTWORY_RPRAL = {"230 V": (11690, -7240, 11790, -7090), "24 V, LAN i alarm": (11840, -7240, 11940, -7090)}
+GORA = [(12560, -9330), (12560, -7075), (11740, -7075), (11740, -7970), (11940, -7970)]
+# Gniazda holu: kabel w pralni na podkładzie pod EPS parteru (oś −0,28), pod rurami; przez ścianę na wprost gniazda, Ø25.
+DOL = {"1.02": [[(11940, -7970), (11940, -8260), (13610, -8260), (13610, -7900), (13915, -7900)], [(12470, -8260), (12470, -8590)]]}
+ODNOGI = {"1.02": [[(12560, -9330), (10680, -9330)]]}
+WIAZKI = {"1.02": ([(15400, -9330), *GORA], "RPral w 1.03"),
+          "1.03": ([(12560, -4980), *GORA[1:]], "RPral, szafa SW09"),
+          "1.06": ([(17500, -12500), (15250, -12500), (15250, -9330), *GORA], "RPral w 1.03"),
+          "1.07": ([(15250, -17050), (15250, -9330), *GORA], "RPral w 1.03"),
           "1.09": ([(10250, -17150), (10250, -11600)], "RG i RACK w 1.14, DIN dawnej R-AUT"),
-          "1.05": ([(16340, -10500), (16340, -8750), (12200, -8750)], "RPral w 1.03"),
+          "1.05": ([(16340, -10500), (16340, -9330), *GORA], "RPral w 1.03"),
           "1.10": ([(11200, -10600), (3500, -10600), (3500, -8600)], "RG i RACK w 1.14"),
           "1.11": ([(6300, -10600), (3500, -10600), (3500, -8600)], "RG i RACK w 1.14"),
           "1.15": ([(6900, -5250), (700, -5250), (700, -7300)], "RG i RACK w 1.14")}
@@ -517,7 +525,11 @@ WIAZKI = {"1.02": ([(15600, -8750), (12200, -8750), (12200, -7980), (11940, -798
 def rev2():
     b = ROOT / "00_Wejscie/Projekt wykonawczy rev2/Zestawienia"
     c = lambda f: list(csv.DictReader((b / f).open(encoding="utf-8-sig"), delimiter=";"))
-    return {q["Kabel"]: q for q in c("Kable.csv")}, {q["Obwód"]: q for q in c("Obwody.csv")}
+    k, o, zm = {q["Kabel"]: q for q in c("Kable.csv")}, {q["Obwód"]: q for q in c("Obwody.csv")}, Y("elektryka_sh.yaml")
+    k.update({n: {"Typ": t} for n, t in zm["kable_nowe"].items()})
+    for n, v in zm["obwody_zmiany"].items():
+        o[n].update(v)
+    return k, o
 
 
 def punkty(pom):
@@ -584,14 +596,23 @@ def ie(pom):
     L = punkty(pom)
     wia, dokad = WIAZKI[pom]
     W = LineString(wia)
-    r.linie(W.intersection(okno), "E-TRASA", lineweight=60)
-    r.linie(W.offset_curve(120).intersection(okno), "T-LAN", lineweight=50, linetype="KRESKOWA")
+    WE = [W] + [LineString(q) for q in ODNOGI.get(pom, [])]
+    WS = [q.offset_curve(120) for q in WE]
+    for q in WE:
+        r.linie(q.intersection(okno), "E-TRASA", lineweight=60)
+    for q in WS:
+        r.linie(q.intersection(okno), "T-LAN", lineweight=50, linetype="KRESKOWA")
+    for q in DOL.get(pom, []):
+        r.linie(LineString(q).intersection(okno), "E-GNIAZDO", lineweight=50, linetype="KRESKOWA", color=94)
+    if "RPral" in dokad:
+        for q in OTWORY_RPRAL.values():
+            r.wielokat(box(*q).intersection(okno), "K-KOLIZJA", lineweight=35)
     ob = [Point(p["x"], p["y"]).buffer(60) for p in L.values()]
     for p in L.values():
-        if p["h"] == 0 or p["kab"] in ("—",) or not okno.contains(Point(p["x"], p["y"])):
+        if p["h"] == 0 or p["kab"] in ("—",) or not okno.contains(Point(p["x"], p["y"])) or (pom in DOL and p["g"] == "G"):
             continue
-        sel = p["g"] in ("T", "H") or p["id"].startswith(("KL", "CZ", "PIR", "PNO"))
-        w = W.offset_curve(120) if sel else W
+        sel = p["g"] in ("T", "H") or p["id"].startswith(("KL", "CZ", "MW", "PIR", "PNO"))
+        w = min(WS if sel else WE, key=lambda q: q.distance(Point(p["x"], p["y"])))
         q = w.interpolate(w.project(Point(p["x"], p["y"])))
         g = LineString([(p["x"], p["y"]), (p["x"], q.y), (q.x, q.y)] if abs(q.x - p["x"]) > 1 and abs(q.y - p["y"]) > 1 else [(p["x"], p["y"]), (q.x, q.y)])
         r.linie(g, "T-LAN" if sel else "E-TRASA", lineweight=13, linetype="KRESKOWA")
@@ -630,18 +651,23 @@ def ie(pom):
     y = r.tabela(XT, y, [("ID", 19), ("X / Y mm", 28), ("h", 10), ("Obwód", 19), ("Kabel", 39), ("Sterowanie", 48), ("Opis", 96)], wi, h, .55, f"Punkty, {len(wi)} szt.") - 6
     ob = sorted({p["obw"].split()[0] for p in L.values() if p["obw"].split()[0] in OBW} | {q for p in L.values() for q in p["obw"].replace("/", " ").split() if q in OBW})
     if ob:
-        y = r.tabela(XT, y, [("Obwód", 26), ("Odbiór", 96), ("Zabezpieczenie", 30), ("Ochrona RCD", 48), ("Przewód", 34), ("P kW", 25)], [(q, OBW[q]["Odbiór"].replace(" [rev2]", ""), OBW[q]["Zabezp."], OBW[q]["RCD / grupa"], OBW[q]["Kabel"], OBW[q]["P [kW]"]) for q in ob], h, .55, "Obwody rev2") - 5
+        y = r.tabela(XT, y, [("Obwód", 26), ("Odbiór", 96), ("Zabezpieczenie", 30), ("Ochrona RCD", 48), ("Przewód", 34), ("P kW", 25)], [(q, OBW[q]["Odbiór"].replace(" [rev2]", ""), OBW[q]["Zabezp."], OBW[q]["RCD / grupa"], OBW[q]["Kabel"], OBW[q]["P [kW]"]) for q in ob], h, .55, "Obwody, rev2 ze zmianami P-227") - 5
     uw = {"1.03": "GN3 i GN4 wymagają IP44 i dostępu po wyjęciu kosza 4. Pr-LED i Pr-LED2 mają wspólny zasilacz lokalny. PS24 z wentylacją szafy.",
           "1.06": "Punkty z gwiazdką to propozycje do koncepcji D3–D5. Są w bazie domu, mogą się zmienić po akceptacji pokoju.", "1.07": "Punkty z gwiazdką to propozycje do koncepcji D3–D5. Są w bazie domu, mogą się zmienić po akceptacji pokoju. Adresy według P-211, PWM3 to nowy moduł w RPral.",
           "1.09": "GN85 na lampki świąteczne włącza scena przez przekaźnik 16 A (P-216). Arkusz uzupełnia IE-1.09 S1 o gniazda, sieć, napędy i trasy. Oprawy i sceny według S1.", "1.05": "Arkusz pokazuje komplet punktów z bazy razem z sondą podłogową TP02 i kamerą CAM03. Strefy ochronne i szczegóły opraw według IE-1.05. Adresy RPral według P-211.",
           "1.10": "GN84 na lampki świąteczne włącza scena przez przekaźnik 16 A (P-216). WD1 to sama puszka z przewodem. Komplet 32 punktów z bazy. Obwody i sceny oświetlenia oraz obliczenia światła według P4-13.", "1.11": "Komplet 31 punktów z bazy. Obwody i sceny oświetlenia oraz obliczenia światła według P4-13.",
-          "1.15": "AGR: gniazdo agregatu na elewacji zachodniej za RG, z przełącznikiem QS-B2 i blokadą mechaniczną (P-217), miejsce potwierdza WE. W8 zasilić po wyborze ładowarki. W9 to rezerwa bez aparatu. Osprzęt garażu IP44.", "1.02": "KL2 i TS02 przeniesione na ścianę po stronie klamki drzwi sypialni (P-215). KL2 steruje K4 i KN-P2. DET07 i PIR02 na SATEL, działają bez sieci domowej."}[pom]
+          "1.15": "AGR: gniazdo agregatu na elewacji zachodniej za RG, z przełącznikiem QS-B2 i blokadą mechaniczną (P-217), miejsce potwierdza WE. W8 zasilić po wyborze ładowarki. W9 to rezerwa bez aparatu. Osprzęt garażu IP44.", "1.02": "KL27 przy wejściu i KL2 przy sypialni sterują tym samym: K4 i KN-P2. MW2 włącza K4 w dzień, KN-P2 w nocy, próg jasności ustawić przy odbiorze. DET07 i PIR02 na SATEL, działają bez sieci domowej. Dobór ochrony potwierdza projektant elektryk."}[pom]
+    if pom in DOL:
+        for t, s in (("Górą", "Oświetlenie, łączniki, czujniki: z RPral przez dwa otwory w stropie pod wnęką A14 łazienki 2.03, dalej w styropianie podłogi 2.04 i holu 2.01. Ściana 2.03 / 2.04 w tulejach, ściany nośne tylko progami drzwi. Kanały wentylacji omijać z wierzchu."),
+                     ("Dołem", "Gniazda GN2 i GN60: w pralni na podkładzie pod styropianem, oś −0,28, w peszlu Ø25, pod rurami wody i ogrzewania. Potem pionowo do +0,30 i przez ścianę na wprost gniazda, wiercenie Ø25 bez bruzdy poziomej. GN2 i GN60 osobnymi kablami, puszki po obu stronach ściany przesunąć.")):
+            r.pt(t, XT, y - 2.2, 2.2, gr=True)
+            y = r.pakapit(s, XT + 26, y, WT - 28, 1.9) - 1.6
     for t, s in (("Trasy", "Przewody na płycie stropu w ociepleniu, wiązki 230 V i słaboprądowe rozdzielone o 120 mm, zejścia pionowo do puszek. Bez poziomych bruzd w ścianach nośnych."), ("Działanie", "Klawisze 24 V i logika lokalna boneIO działają bez Home Assistant."), ("Uwagi", uw)):
         r.pt(t, XT, y - 2.2, 2.2, gr=True)
         y = r.pakapit(s, XT + 26, y, WT - 28, 1.9) - 1.6
     if y < 69:
         raise ValueError(f"IE-{pom}: kolumna wchodzi na tabelkę, y={y:.0f}")
-    legenda(r, [("E-TRASA", None, "wiązka 230 V na stropie"), ("T-LAN", "KRESKOWA", "wiązka 24 V, LAN, SATEL"), ("O-OPRAWA", None, "oprawa"), ("O-LED", None, "wypust LED"), ("E-GNIAZDO", None, "gniazdo"), ("T-SSWIN", None, "alarm")])
+    legenda(r, [("E-TRASA", None, "wiązka 230 V na stropie" if pom not in DOL else "oświetlenie 230 V, na stropie"), ("T-LAN", "KRESKOWA", "wiązka 24 V, LAN, SATEL"), ("O-OPRAWA", None, "oprawa"), ("O-LED", None, "wypust LED"), ("E-GNIAZDO", None, "gniazdo"), ("T-SSWIN", None, "alarm")] + ([("K-KOLIZJA", None, "otwór w stropie nad RPral")] if "RPral" in dokad else []) + ([("E-GNIAZDO", "KRESKOWA", "kabel gniazd w podłodze pralni")] if pom in DOL else []))
     return r
 
 
