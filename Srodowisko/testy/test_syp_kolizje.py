@@ -76,7 +76,7 @@ GAR = [e for e in E if e['id'].startswith(('G01-', 'G02-'))]
 POL = [e['b'] for e in GAR if e['typ'] == 'polka' and e['b'][2] > 1100]
 LED = [e['b'] for e in GAR if e['typ'] == 'led']
 bez = [b for b in POL if not any(l[5] == b[2] and b[0] <= l[0] and l[3] <= b[3] and b[1] <= l[1] and l[4] <= b[4] for l in LED)]
-oczekuj('K-07 garderoba: bez drążków, 24 szuflady, LED pod każdą z 24 półek', not bez and len(POL) == 24 and sum(e['typ'] == 'front' for e in GAR) == 24 and not any(e['typ'] == 'drazek' for e in GAR), (len(POL), bez))
+oczekuj('K-07 garderoba: bez drążków, 2 moduły na stronę, 16 szuflad, LED pod każdą z 16 półek', not bez and len(POL) == 16 and sum(e['typ'] == 'front' for e in GAR) == 16 and not any(e['typ'] == 'drazek' for e in GAR), (len(POL), bez))
 oczekuj('K-08 garderoba: LED ≤ 80 % zasilacza 100 W, punkty nad blatem', D.garderoba_led()[1] <= 80 and all(p[5] - 45 >= 1088 for p in D.PUNKTY if p[0] in ('GN55', 'GN56', 'Ga1', 'Ga2')), D.garderoba_led())
 print('\nWYNIK:', 'wszystko poprawne' if not bledy else f'BŁĘDY: {bledy}')
 sys.exit(1 if bledy else 0)

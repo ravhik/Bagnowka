@@ -30,7 +30,7 @@ from cad_pokoje import _arc_pts, _draw_hanger_bar, _draw_view_marker, _sym_czujn
 from model_pt2 import O, m, pts  # noqa: E402
 import copy as _c
 m = _c.copy(m)
-m.pr = {**m.pr, 'projekt': {**m.pr['projekt'], 'data': '2026-12-26', 'rewizja': '8'}}
+m.pr = {**m.pr, 'projekt': {**m.pr['projekt'], 'data': '2026-12-26', 'rewizja': '9'}}
 
 OUT = O / '_robocze' / 'dxf_pokoje'
 OUT.mkdir(parents=True, exist_ok=True)
@@ -62,8 +62,8 @@ ZESTAWIENIE = [  # nr, element, wymiary [mm], materiał i uwagi
     (14, 'Ściana ZG-W + narożnik R150', 'gr. 100, 0…2800', 'zamiast SW15 przy garderobie: od przejścia dąb F2, kieszeń drzwi 800, lustro; narożnik R = 150 mm w kolorze ściany, na styku z dębem szczelina cienia 3 mm; TS06 dyskretny w murowanej SW15'),
     (15, 'Ściana ZG-S (gładka)', 'gr. 100, 0…2800', 'zamiast SW16: od łóżka gładka płyta GK malowana jak ściany, bez dębu i bez LED (40 + rdzeń 60 z wełną 24), od garderoby plecy G01; obraz 700 × 900'),
     (16, 'Drzwi do garderoby', '800 × 2100, światło 760', 'kasetowe (wytyczna) bezprzylgowe dąb F2, kaseta meblowa z domykiem w ZG-W (przesunięte 90 mm na N dla łuku R150)'),
-    (17, 'Zabudowa G01 (płd.)', '2060 × 600 × 2780', 'otwarta, 3 moduły: na dole 4 szuflady F4 (0,09–1,06), wyżej półki 1,40 / 1,75 / 2,10 / 2,40 cofnięte 80, LED pod każdą (Ga2)'),
-    (18, 'Zabudowa G02 (płn.)', '2060 × 600 × 2780', 'otwarta, 3 moduły: na dole 4 szuflady F4 (0,09–1,06), wyżej półki 1,40 / 1,75 / 2,10 / 2,40 cofnięte 80, LED pod każdą (Ga1)'),
+    (17, 'Zabudowa G01 (płd.)', '2060 × 600 × 2780', 'otwarta, 2 moduły po ok. 1 m: na dole 4 szuflady F4 (0,09–1,06), prowadnice do frontów szer. 1 m, wyżej półki 25 mm 1,40 / 1,75 / 2,10 / 2,40 cofnięte 80, LED pod każdą (Ga2)'),
+    (18, 'Zabudowa G02 (płn.)', '2060 × 600 × 2780', 'otwarta, 2 moduły po ok. 1 m: na dole 4 szuflady F4 (0,09–1,06), prowadnice do frontów szer. 1 m, wyżej półki 25 mm 1,40 / 1,75 / 2,10 / 2,40 cofnięte 80, LED pod każdą (Ga1)'),
     (19, 'Lustro w przejściu', '600 × 1900, h +250', 'na ścianie meblowej ZG-W, naprzeciw szafy (134 mm od łuku R150)'),
     (20, 'Soundbar pod TV', 'ok. 1150 × 110 × 65 — do potw.', 'np. Sony BRAVIA Theatre Bar 8 / Sonos Arc Ultra, czarny mat; stojący na blacie konsoli F4 w osi TV (z +480…+545), GN58 + HDMI eARC z HD01'),
 ]

@@ -8,7 +8,7 @@ import sys
 import syp_dane as D
 from adresy import PUNKTY, ROOT
 
-REW = "1.06 / 1.07 rev. 7 (26.12.2026, P-240)"
+REW = "1.06 / 1.07 rev. 8 (26.12.2026, P-240)"
 RODZAJ = {"kinkiet": "L", "LED": "L", "downlight": "L", "czujnik": "K", "gniazdo": "G", "łącznik": "K", "przepust": "T", "napęd": "K"}
 SELV = "— (SELV 24 V z PS24)"
 # id: (sterowanie, obwód, kabel) — tylko punkty, których nie było w bazie albo które zmieniły kanał

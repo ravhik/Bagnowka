@@ -171,10 +171,10 @@ def elementy():
     a(_box("LUS", "lustro", "lustro", PART_W[0] - 6, -13250, 250, PART_W[0], -12650, 2150, "Lustro 600 × 1900 na ścianie dębowej przejścia (naprzeciw szafy, 134 mm od łuku R=150)", rzut=False))
     # G01 — płd. 2060 × 600: szuflady na dole, półki z LED wyżej
     g01 = (PART_W[1], PART_S[1], XE, PART_S[1] + 600)
-    a(_box("G01", "szafa_gard", "dab_jasny", g01[0], g01[1], 0, g01[2], g01[3], 2780, "G01 — zabudowa otwarta płd. 2060 × 600, 3 moduły: na dole po 4 szuflady F4, wyżej 4 półki podświetlone LED (Ga2)"))
+    a(_box("G01", "szafa_gard", "dab_jasny", g01[0], g01[1], 0, g01[2], g01[3], 2780, "G01 — zabudowa otwarta płd. 2060 × 600, 2 moduły po ok. 1 m: na dole po 4 szerokie szuflady F4, wyżej 4 półki podświetlone LED (Ga2)"))
     _wnetrze(E, "G01", g01, front="N")
     g02 = (PART_W[1], YG_N - 600, XE, YG_N)
-    a(_box("G02", "szafa_gard", "dab_jasny", g02[0], g02[1], 0, g02[2], g02[3], 2780, "G02 — zabudowa otwarta płn. 2060 × 600, 3 moduły: na dole po 4 szuflady F4, wyżej 4 półki podświetlone LED (Ga1)"))
+    a(_box("G02", "szafa_gard", "dab_jasny", g02[0], g02[1], 0, g02[2], g02[3], 2780, "G02 — zabudowa otwarta płn. 2060 × 600, 2 moduły po ok. 1 m: na dole po 4 szerokie szuflady F4, wyżej 4 półki podświetlone LED (Ga1)"))
     _wnetrze(E, "G02", g02, front="S")
     return E
 
@@ -186,12 +186,13 @@ GARD_LED_W_M = 4.8                                            # taśma 24 V, 300
 
 
 def _wnetrze(E, nm, g, front):
-    """Wnętrze zabudowy garderoby (inwestor 2026-12-26): 3 równe moduły, na dole po 4 szuflady, wyżej półki z LED pod każdą. Bez drążków (są w szafie SZ-P)."""
+    """Wnętrze zabudowy garderoby (inwestor 2026-12-26): 2 równe moduły, na dole po 4 szuflady, wyżej półki z LED pod każdą. Bez drążków (są w szafie SZ-P)."""
     x0, y0, x1, y1 = g
     yf = y1 if front == "N" else y0          # lico frontu (strona przejścia garderoby)
     yb = y0 if front == "N" else y1
     sg = 1 if front == "N" else -1
-    n, wm = 3, (x1 - 18 - x0) / 3            # przegrody 18, ostatnia przy oknie
+    n = 2                                    # inwestor 2026-12-26: dwa szerokie segmenty zamiast trzech
+    wm = (x1 - 18 - x0) / n                  # przegrody 18, ostatnia przy oknie
     pas = lambda od, do: sorted((yf - sg * od, yf - sg * do))      # odległości od lica w głąb zabudowy
     p0, p1 = sorted((yb + sg * 20, yf - sg * GARD_COF))
     for k in range(n):
@@ -202,29 +203,29 @@ def _wnetrze(E, nm, g, front):
             E.append(_box(f"{nm}-sz{k}{i}", "front", "kaszmir", xa + 20, pas(0, 18)[0], za, xb - 2, pas(0, 18)[1], zb, "szuflada F4", rzut=False))
         E.append(_box(f"{nm}-bl{k}", "polka", "dab_jasny", xa + 18, min(yb, yf), 1066, xb, max(yb, yf), 1088, "blat nad szufladami", rzut=False))
         for q, zp in enumerate(GARD_POLKI):
-            E.append(_box(f"{nm}-po{k}{zp}", "polka", "dab_jasny", xa + 18, p0, zp, xb, p1, zp + 20, "półka", rzut=False))
+            E.append(_box(f"{nm}-po{k}{zp}", "polka", "dab_jasny", xa + 18, p0, zp, xb, p1, zp + 25, "półka 25", rzut=False))
             ya, yb_ = pas(GARD_COF + 20, GARD_COF + 32)
             E.append(_box(f"{nm}-led{k}{q}", "led", "led4k", xa + 30, ya, zp - 8, xb - 12, yb_, zp, f"LED {'Ga2' if nm == 'G01' else 'Ga1'} pod półką", rzut=False, warstwa="O-LED"))
-        for q, zp in enumerate((1088, 1420, 1770, 2120)):          # rzeczy na półkach: złożone ubrania, buty, pudełka
+        for q, zp in enumerate((1088, 1425, 1775, 2125)):          # rzeczy na półkach: złożone ubrania, buty, pudełka
             h0 = GARD_POLKI[q] - zp
             los = lambda j: ((j * 37 + k * 23 + q * 17 + (5 if nm == "G01" else 0)) % 10) / 10
-            if q == 0 and k == 1:
+            if q == 0 and k == 0:
                 continue                                           # wolny blat przy gnieździe
-            if q == 1 and k == (0 if nm == "G02" else 2):          # buty
-                for j in range(4):
-                    xc = xa + 50 + j * 152
+            if q == 1 and k == (0 if nm == "G02" else 1):          # buty
+                for j in range(6):
+                    xc = xa + 60 + j * 155
                     for m in (0, 1):
                         ys = sorted((yf - sg * (GARD_COF + 40), yf - sg * (GARD_COF + 310)))
-                        E.append(_box(f"{nm}-but{k}{j}{m}", "but", ("czarny", "tk1", "welur", "czarny")[j], xc + m * 66, ys[0], zp, xc + m * 66 + 58, ys[1], zp + 95, "buty", rzut=False))
+                        E.append(_box(f"{nm}-but{k}{j}{m}", "but", ("czarny", "tk1", "welur")[j % 3], xc + m * 66, ys[0], zp, xc + m * 66 + 58, ys[1], zp + 95, "buty", rzut=False))
                 continue
-            if q == 3 and k != 1:                                  # pudełka na rzeczy sezonowe
-                for j in range(2):
-                    xc = xa + 45 + j * 300
+            if q == 3 and k == 1:                                  # pudełka na rzeczy sezonowe
+                for j in range(3):
+                    xc = xa + 65 + j * 312
                     ys = sorted((yf - sg * (GARD_COF + 45), yf - sg * (GARD_COF + 400)))
                     E.append(_box(f"{nm}-pud{k}{j}", "pudelko", ("tk1", "tk3")[(j + k) % 2], xc, ys[0], zp, xc + 275, ys[1], zp + 190, "pudełko", rzut=False))
                 continue
-            for j in range(2):
-                xc, w = xa + 48 + j * 305, 262
+            for j in range(3):
+                xc, w = xa + 70 + j * 315, 262
                 ys = sorted((yf - sg * (GARD_COF + 50), yf - sg * (GARD_COF + 390)))
                 for m in range(min(3 + int(los(j) * 4), int((h0 - 70) / 42))):
                     dx = 5 * ((j + m * 3 + k) % 3)
@@ -265,8 +266,8 @@ PUNKTY = [  # id, pom, rodzaj, x, y, h, opis, zmiana względem punkty_parter_baz
     ("N4", "1.07", "napęd", XW + 80, YS + 80, 2700, "zasilanie napędu karnisza w maskownicy (narożnik zach.)", "BŁĄD bazy: h 1,10 w świetle okna O4"),
     ("SM1c", "1.07", "downlight", 14920, OS + 1000, H, "tuba natynkowa 60°, wys. ok. 120 mm", "x 14,86 → 14,92, y −14,28 → −14,40 (oś łóżka + 1,00)"),
     ("SM1d", "1.07", "downlight", 14920, OS - 1000, H, "tuba natynkowa 60°, wys. ok. 120 mm", "x 14,86 → 14,92, y −16,27 → −16,40 (oś łóżka − 1,00)"),
-    ("GN55", "1.06", "gniazdo", 16539, YG_N, 1200, "gniazdo w zabudowie G02 (otwarta, nad szufladami)", "h 0,30 → 1,20 — za cokołem byłoby niedostępne"),
-    ("GN56", "1.06", "gniazdo", 16560, PART_S[1], 1200, "gniazdo (żelazko parowe) na ścianie meblowej w G01", "SW16 zastąpiona zabudową: y −13,25 → −13,43"),
+    ("GN55", "1.06", "gniazdo", 16450, YG_N, 1200, "gniazdo w zabudowie G02 (otwarta, nad szufladami)", "h 0,30 → 1,20 — za cokołem byłoby niedostępne"),
+    ("GN56", "1.06", "gniazdo", 16450, PART_S[1], 1200, "gniazdo (żelazko parowe) na ścianie meblowej w G01", "SW16 zastąpiona zabudową: y −13,25 → −13,43"),
     ("Ga1", "1.06", "LED", 15910, YG_N, 1200, "LED pod półkami G02, 3000 K; zasilacz 24 V 100 W na górnej półce G02 zasila G02 i G01; załączany razem z Ga3 czujnikiem CZ2", "kontaktrony → CZ2 (zabudowa otwarta), 60 → 100 W"),
     ("Ga2", "1.06", "LED", 15910, PART_S[1], 1200, "LED pod półkami G01, 24 V z zasilacza Ga1", "jw. — na ścianę meblową"),
     ("CZ2", "1.06", "czujnik", 16000, -12284, H, "czujnik obecności garderoby w osi przejścia, natynkowy", "y −11,63 (nad zabudową G02 — zasłonięty) → −12,28"),

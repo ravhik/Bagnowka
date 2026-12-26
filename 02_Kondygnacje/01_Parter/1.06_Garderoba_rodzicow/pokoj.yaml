@@ -25,7 +25,7 @@ meble:
   - 600
   - 2780
   - N
-  - 'Zabudowa otwarta płd. 2,06 mb (dąb jasny): 3 moduły, na dole po 4 szuflady F4, wyżej 4 półki z LED Ga2 — na ścianie meblowej ZG-S (D1)'
+  - 'Zabudowa otwarta płd. 2,06 mb (dąb jasny): 2 moduły po ok. 1 m, na dole po 4 szuflady F4, wyżej 4 półki z LED Ga2 — na ścianie meblowej ZG-S (D1)'
   - II
   - na wymiar
   G02:
@@ -37,7 +37,7 @@ meble:
   - 600
   - 2780
   - S
-  - 'Zabudowa otwarta płn. 2,06 mb przy SW14: 3 moduły, na dole po 4 szuflady F4, wyżej 4 półki z LED Ga1'
+  - 'Zabudowa otwarta płn. 2,06 mb przy SW14: 2 moduły po ok. 1 m, na dole po 4 szuflady F4, wyżej 4 półki z LED Ga1'
   - II
   - na wymiar
   ZG-S:
@@ -87,7 +87,7 @@ koncepcja_2026_12_18:
     SW14 i SW15 przy łazience zostają murowane. Garderoba 4,74 m² (było 4,44), przejście 1100 (było 1008). Wymaga akceptacji
     inwestora, informacji autora PB i potwierdzenia z PW K, że ścianki są nienośne; po akceptacji — zmiana budynek.yaml i pozycji G01/G02.
   meble_po_akceptacji:
-    G01: [15565, -13434, 2060, 600, 2780, N, 'otwarta, dąb jasny: 3 moduły, na dole po 4 szuflady F4, wyżej 4 półki z LED Ga2']
-    G02: [15565, -11734, 2060, 600, 2780, S, 'otwarta: 3 moduły, na dole po 4 szuflady F4, wyżej 4 półki z LED Ga1']
+    G01: [15565, -13434, 2060, 600, 2780, N, 'otwarta, dąb jasny: 2 moduły po ok. 1 m, na dole po 4 szuflady F4, wyżej 4 półki z LED Ga2']
+    G02: [15565, -11734, 2060, 600, 2780, S, 'otwarta: 2 moduły po ok. 1 m, na dole po 4 szuflady F4, wyżej 4 półki z LED Ga1']
   drzwi_D-1.06: 'kasetowe 800 × 2100 bezprzylgowe dąb F2 w ścianie meblowej ZG-W, światło 760 (y −12,554…−11,794, przesunięte 90 mm na N dla zaoblonego narożnika R=150 mm)'
   punkty_bramka_3: 'komplet w punkty_parter_baza.json (D1–D5, P-229, P-231): GN55 w G02, GN56 i Ga2 na ZG-S, h 1,20 (P-240), CZ2 i Ga3a/Ga3b natynkowe w osi przejścia'
