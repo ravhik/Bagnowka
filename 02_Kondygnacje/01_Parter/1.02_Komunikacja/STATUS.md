@@ -1,15 +1,15 @@
 # 1.02 — Komunikacja
 
-- **Status ogólny:** `K1_DO_AKCEPTACJI`
-- **Bramka 1 — Funkcja 2D:** [F-1.02_01_K1](01_funkcja/F-1.02_01_K1_Rzut.pdf) z parą DWG, do akceptacji.
+- **Status ogólny:** `ZATWIERDZONY` (2026-12-26 — wszystkie 3 bramki zatwierdzone przez inwestora, w tym P-232: sufit podwieszany GK `+2,70 m` kryjący podciąg `Poz-0.2` oraz łączniki `12–15,5 cm` od ościeża/narożnika).
+- **Bramka 1 — Funkcja 2D:** [F-1.02_01_K1](01_funkcja/F-1.02_01_K1_Rzut.pdf) z parą DWG — **ZATWIERDZONA**.
 - **Drzwi WC:** zwykłe rozwierne do holu, zawiasy 180° (P-206, 25.12.2026).
-- **Bramka 2 — Wnętrze 3D:** **komplet 4 wizualizacji Cycles GPU 1920×1440 px (`26.12.2026`, rewizja z sufitem GK +2,70 m)**, spójny materiałowo z zatwierdzonym parterem (`1.01`, `1.05`, `1.08`, `1.10`) i wszystkimi decyzjami `P-206`, `P-215`, `P-227`, `P-228`, `P-230`, `P-232`, do akceptacji:
+- **Bramka 2 — Wnętrze 3D:** **komplet 4 wizualizacji Cycles GPU 1920×1440 px (`26.12.2026`, rewizja z sufitem GK +2,70 m)**, spójny materiałowo z zatwierdzonym parterem (`1.01`, `1.05`, `1.08`, `1.10`) i wszystkimi decyzjami `P-206`, `P-215`, `P-227`, `P-228`, `P-230`, `P-232` — **ZATWIERDZONA**:
   - [01_Hol_Widok_Od_Salonu_Dzien.png](02_wnetrze/01_Hol_Widok_Od_Salonu_Dzien.png) — główna oś holu na wschód (gładki sufit podwieszany GK `+2,70 m` ukrywający całkowicie podciąg `Poz-0.2`, podtynkowe oprawy dark-light `K4b`/`K4c`, ścianka loftowa `E06`, `KL27` 15 cm od narożnika wejścia, drzwi kaszmir + stal PVD, odbojnik `D-WC` 180°),
   - [02_Hol_Widok_Na_Wiatrolap_i_Schody_Dzien.png](02_wnetrze/02_Hol_Widok_Na_Wiatrolap_i_Schody_Dzien.png) — widok zwrotny z czystym uskokiem `10 cm` sufitu GK na portalu (`+2,70 → +2,80 m`), dębowe schody `ZS` i przeszklenie loftowe `E06` do wiatrołapu `1.01`,
   - [03_Hol_Wneka_Gabinet_Wieczor.png](02_wnetrze/03_Hol_Wneka_Gabinet_Wieczor.png) — wieczorne światło `3000 K` (podtynkowa `K4d` w gładkim suficie GK `+2,70 m`), wnęka przy gabinecie `1.04`, relief Japandi w dębowej ramie nad `KN-P2` i `GN60`, puszka `PR28` przysunięta na standardowe `15,5 cm` od ościeża `D-1.04`,
   - [04_Hol_Scena_Nocna_KNP2.png](02_wnetrze/04_Hol_Scena_Nocna_KNP2.png) — scena nocna ruchu (`P-230`): oprawy sufitowe wyłączone, aktywna wyłącznie lampka nocna `KN-P2` (`2700 K`, +30 cm) + podświetlenie stopni `J2`.
   - Generator 3D: `Srodowisko/narzedzia/pt2/render_komunikacja.py`.
-- **Bramka 3 — Instalacje:** arkusze niżej, do uzgodnień branżowych.
+- **Bramka 3 — Instalacje:** arkusze niżej — **ZATWIERDZONE** (do końcowego podpisu branżowego).
 
 ## Komplet instalacji · 25.12.2026
 
