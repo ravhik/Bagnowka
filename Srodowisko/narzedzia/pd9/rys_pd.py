@@ -45,8 +45,8 @@ def structure(r,sc,i=0):
  for k,o in B.d['okna_dachowe'].items():
   p=box(*o['rect'])
   if region.intersects(p):r.wielokat(p,N);r.wielokat(p.buffer(-65,join_style=2),N)
- if i==7 and pd10:                                             # P-251: zabudowa kanałów z paneli
-  for q in technika_t2.panele():
+ if i==7 and pd10:                                             # P-252: ściana-szafa rekuperacji i belka
+  for q in technika_t2.panele()+technika_t2.belka()[1:2]:
    g=technika_t2.rzut(technika_t2.gabaryt(q));r.wypelnij(g,(196,201,199));r.wielokat(g,'W-MEBLE')
  for x,y in B.da['slupki']['Sd-2']:
   if region.contains(Point(x,y)):r.wypelnij(box(x-60,y-60,x+60,y+60),(66,47,38))

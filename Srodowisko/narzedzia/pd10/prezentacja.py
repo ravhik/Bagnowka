@@ -15,7 +15,7 @@ DECYZJE = {
     7:'Sprawdzić szablonem wniesienie Q600. Potwierdzić warstwę pod krokwiami na rury Ø90.',
 }
 PARY={1:('Okno','Hol'),2:('Nauka','Lozko'),3:('Blat','Sauna'),4:('Nauka','Lozko'),
-      5:('Nauka','Wejscie'),6:('Wejscie','W17'),7:('Zabudowa','Filtry')}
+      5:('Nauka','Wejscie'),6:('Wejscie','W17'),7:('Zabudowa','Belka')}
 POKOJE={i:yaml.safe_load((r/'pokoj.yaml').read_text('utf8')) for i,r in sorted(DIR.items())}
 W=load_workbook(POD/'Zestawienia_PD10.xlsx',data_only=True)
 D=pdf.open()

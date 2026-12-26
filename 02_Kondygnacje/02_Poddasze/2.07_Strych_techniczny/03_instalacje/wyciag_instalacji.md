@@ -11,11 +11,11 @@ KL14 i CZ6 do PG2. Ręczne włączenie ma priorytet na czas serwisu. GN46 dedyko
 | PS24-RP1 | 6900 | -11030 | 1300 | RP1-Q11 | — | PD6-PS | — | — | Zasilacz 24 V DC 10 A + DC-UPS + akumulator 7 Ah |
 | ZRZUT-RP1 | 6850 | -11030 | 1450 | — | RG/IO2.DO01 → K-B2 RP1 • także PMS 22 kW st. 7 (praca sieciowa) [rev2] | C190 | YTKSY 2×2×0,8 | 20 | Linia ZRZUT 24 V (fail-safe) RG → RP1: cewka K-B2 + wejście IO2.DI13 |
 | UP-RP1 | 6300 | -11030 | 1300 | — | SW-DIN-RP1 → SW-A / SW-B (RSTP); VLAN 10/30 | C189 C437 | U/UTP Cat.6 | 18 | Uplinki switcha DIN RP1 |
-| PG2b | 6670 | -11420 | 1735 | RP1-Q03 | IO2.DO06 | C185 | YDYp 3×1,5 | 6 | Oprawa magazynku pod skosem (1/3), home-run |
-| PG2a | 5250 | -11420 | 1735 | RP1-Q03 | IO2.DO06 | C359 | YDYp 3×1,5 | 3 | Oprawa magazynku (2/3) |
-| PG2c | 8020 | -11420 | 1735 | RP1-Q03 | IO2.DO06 | C360 | YDYp 3×1,5 | 3 | Oprawa magazynku (3/3) |
+| PG2b | 6165 | -11160 | 1760 | RP1-Q03 | IO2.DO06 | C185 | YDYp 3×1,5 | 6 | LED w belce przy suficie, część zachodnia 2,03 m, profil z mlecznym kloszem, 24 V 10 W/m; zasilacz 24 V 60 W w belce nad RP1 |
+| PG2a | 4400 | -11330 | 1787 | RP1-Q03 | IO2.DO06 | C359 | YDYp 3×1,5 | 3 | Oprawa natynkowa przy wejściu, przed centralą |
+| PG2c | 8225 | -11160 | 1760 | RP1-Q03 | IO2.DO06 | C360 | YDYp 3×1,5 | 3 | LED w belce przy suficie, część wschodnia 2,01 m, z zasilacza PG2b |
 | KL14 | 5240 | -10797 | 1050 | — (SELV 24 V z PS24) | k1→IO2.DI01 | C141 | U/UTP Cat.6 | 6 | Przycisk 1-klaw.: PG2 |
-| CZ6 | 4650 | -11580 | 1643 | — (SELV 24 V z PS24) | IO2.DI08 | C186 | U/UTP Cat.6 | 7 | Czujnik obecności PIR/HF 24 V DC, wyjście NO → PG2 |
+| CZ6 | 5000 | -11580 | 1643 | — (SELV 24 V z PS24) | IO2.DI08 | C186 | U/UTP Cat.6 | 7 | Czujnik obecności PIR/HF 24 V DC, wyjście NO → PG2 |
 | GN47 | 5780 | -10947 | 1200 | RP1-Q04 | — | C192 | YDYp 3×2,5 | 5 | Ładowanie VAC i rezerwa obok bazy. Wspólna trasa C192. |
 | GN49 | 7350 | -10947 | 850 | RP1-Q04 | — | C197 | YDYp 3×2,5 | 5 | Gniazdo serwisowe przy AHU i CO03 |
 | GN65 | 5950 | -10947 | 850 | RP1-Q04 | — | C402 | YDYp 3×2,5 | 5 | Gniazdo serwisowe magazynku (zachód) |
@@ -36,8 +36,8 @@ KL14 i CZ6 do PG2. Ręczne włączenie ma priorytet na czas serwisu. GN46 dedyko
 | PS24-RP1 | [7750, -10997, 1300] | [6900, -11030, 1300] | W szafie RP1, natynkowej w strychu (P-251). Długość kabla do ponownego pomiaru. |
 | ZRZUT-RP1 | [8060, -10997, 1400] | [6850, -11030, 1450] | W szafie RP1, natynkowej w strychu (P-251). Długość kabla do ponownego pomiaru. |
 | UP-RP1 | [7900, -10997, 1350] | [6300, -11030, 1300] | W szafie RP1, natynkowej w strychu (P-251). Długość kabla do ponownego pomiaru. |
-| PG2a | [5210, -11420, 1735] | [5250, -11420, 1735] | Korytarz obsługi VAC, odsunięcie od CZ6 i wywiewu. Niski profil na skosie. |
-| PG2c | [8080, -11650, 1603] | [8020, -11420, 1735] | Światło przed CO03 i wschodnią częścią regału. |
+| PG2a | [5210, -11420, 1735] | [4400, -11330, 1787] | Przy wejściu, świeci na otwarte drzwi centrali i filtry (P-252). Niski profil na skosie. |
+| PG2c | [8080, -11650, 1603] | [8225, -11160, 1760] | Światło przed RP1, CO03 i wschodnią częścią regału (P-252). |
 | KL14 | [5240, -10947, 1050] | [5240, -10797, 1050] | Po stronie klamki od holu. Strefa niska, światło przed wejściem na strych. |
 | GN49 | [6870, -10947, 850] | [7350, -10947, 850] | Na wschód od szafy RP1, w zasięgu CO03. |
 | GN65 | [4550, -13035, 782] | [5950, -10947, 850] | Na zachód od szafy RP1, obok VAC. |
@@ -48,9 +48,9 @@ KL14 i CZ6 do PG2. Ręczne włączenie ma priorytet na czas serwisu. GN46 dedyko
 
 | ID | lm | W | Barwa | Ra | IP |
 | --- | --- | --- | --- | --- | --- |
-| PG2b | 600 | 7.5 | 4000 K | ≥ 80 | IP20 |
+| PG2b | 2030 | 20.3 | 4000 K | ≥ 90 | IP20 |
 | PG2a | 600 | 7.5 | 4000 K | ≥ 80 | IP20 |
-| PG2c | 600 | 7.5 | 4000 K | ≥ 80 | IP20 |
+| PG2c | 2010 | 20.1 | 4000 K | ≥ 90 | IP20 |
 
 ## Ogrzewanie podłogowe
 
@@ -66,14 +66,14 @@ Moc całej posadzki z dojściami 450 W, straty pokoju 205 W.
 
 [Arkusze](../../Instalacje_PD11.pdf) · [Osie i podejścia](../../Obliczenia_PD11.xlsx). Warianty urządzeń wymagają uzgodnienia.
 
-Szafa RP1 natynkowa na ścianie SP08 w strychu (P-251), IS-08.
+Szafa RP1 natynkowa na ścianie SP08 w strychu (P-251), kable górą w belce z LED (P-252), IS-08.
 
 CO03 obsługiwany od strony strychu, IS-08. Centrala, skrzynki i kanały IS-12, serwis i zabudowa IS-14.
 
-Centrala Q600 ERV, przed nią 1 m wolnego. Kanały i trzy skrzynki za panelami, serwis na IS-14. CO03 w szafce na SP10. Szafa RP1 natynkowa na SP08, przed nią 1 m wolnego. Bez chłodzenia posadzki.
+Centrala Q600 ERV za drzwiami 800, przed nimi 1 m wolnego. Serwis na IS-14. CO03 w szafce na SP10, magistrala CO tylko w podłodze. Szafa RP1 natynkowa na SP08, kable górą w belce. Bez chłodzenia posadzki.
 
 | Terminal | PW XY | PD10 XY | m³/h | Przewody |
 | --- | --- | --- | --- | --- |
-| W-2.07 | [6000.0, -12300.0] | [7000, -12880] | 30 | 1 × Ø90 okrągła w poddaszu |
+| W-2.07 | [6000.0, -12300.0] | [4136, -12620] | 30 | 1 × Ø90 okrągła w poddaszu |
 
 TS11 steruje strefą Z6 holu (CO03.01), TS18 strefą Z7 strychu (CO03.14) bez chłodzenia (P-246). Osiem wyjść LS03: zajęte Z1–Z7, wolne Z8.

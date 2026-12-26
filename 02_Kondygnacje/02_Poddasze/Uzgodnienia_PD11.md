@@ -6,7 +6,7 @@
 
 ## 1. Strych techniczny: RP1, centrala i CO03 · 26.12.2026
 
-**RP1 wisi natynkowo na pełnej ścianie SP08 w strychu 2.07, od holu jest gładka ściana** (P-250, P-251, polecenia inwestora). Ściana ma 120 mm, szafa 165, więc wnęka była błędem. Zabudowa kanałów i serwis centrali: [IS-14](Detale_PD11/IS-14.pdf). Szczegóły na [IS-08](Detale_PD11/IS-08.pdf), centrala i skrzynki na [IS-12](Detale_PD11/IS-12.pdf), dane i kontrole w [strych_techniczny.yaml](../../01_Baza_Domu/instalacje/strych_techniczny.yaml).
+**RP1 wisi natynkowo na pełnej ścianie SP08 w strychu 2.07, od holu jest gładka ściana** (P-250, P-251, polecenia inwestora). Ściana ma 120 mm, szafa 165, więc wnęka była błędem. Całą rekuperację zamyka jedna ściana-szafa, na ścianie z drzwiami jest belka z LED i kablami, magistrala CO leży tylko w podłodze (P-252): [IS-14](Detale_PD11/IS-14.pdf). Szczegóły na [IS-08](Detale_PD11/IS-08.pdf), centrala i skrzynki na [IS-12](Detale_PD11/IS-12.pdf), dane i kontrole w [strych_techniczny.yaml](../../01_Baza_Domu/instalacje/strych_techniczny.yaml).
 
 | Miejsce szafy | Wysokość w miejscu obsługi | Ocena |
 |---|---:|---|
@@ -14,7 +14,7 @@
 | Wewnątrz strychu 2.07 | 1570 do 1980 mm | Brak miejsca na stojącą osobę. Odrzucone. |
 | Siłownia 2.06 | 2235 mm | Szafa wolnostojąca obok sprzętu. Zastąpione. |
 
-- **RP1:** gabaryt według Hager univers FWB74S, natynkowa, 1050 × 1100 × 165, 336 modułów, zajęte 202, wolne 40 %. X 6100–7150, H 430–1530. Otwarte skrzydło 525 ma 80 mm zapasu pod skosem. Przed szafą 1438 mm do regału, przy otwartych drzwiach 913 mm. Wysokość 400 mm przed szafą 1682, dłuższa praca na stołku. Bez wnęki, otworu i kucia. Pod szafą cokół z rurami kablowymi, magistrala CO omija je od strony strychu. WE sprawdza temperaturę w szafie, selektywność i układ aparatów.
+- **RP1:** gabaryt według Hager univers FWB74S, natynkowa, 1050 × 1100 × 165, 336 modułów, zajęte 202, wolne 40 %. X 6100–7150, H 430–1530. Otwarte skrzydło 525 ma 80 mm zapasu pod skosem. Przed szafą 1438 mm do regału, przy otwartych drzwiach 913 mm. Wysokość 400 mm przed szafą 1682, dłuższa praca na stołku. Bez wnęki, otworu i kucia. Pod szafą cokół z rurami kablowymi, kable górą z belki. WE sprawdza temperaturę w szafie, selektywność i układ aparatów.
 - **Centrala:** ComfoAir Q600 ERV, orientacja L, na ramie podłogowej H 330 bez kotew (pod nią przechodzą trzy kanały), 1 m wolnego przed frontem. Wymiennik entalpiczny nie potrzebuje odpływu skroplin. Obwód RP1-Q10 zmieniony z B10 na B16, bo z nagrzewnicą wstępną centrala bierze 12,7 A (P-244).
 - **Skrzynki:** cztery zestawy ComfoWell 520 z tłumikami. WP 210, NP 300, WG 190 i NG 205 m³/h, najwyżej 10 przyłączy na płytę. WS sprawdza spręż i hałas przy 505 m³/h.
 - **CO03:** 13 obwodów, szafka 1000 × 500 × 150 na SP10, przepływomierze 0–2,5 l/min (P-245). Przed szafką 1 m wolnego, praca w klęku.
@@ -50,7 +50,7 @@ W łazience 2.03 W14 jest potrzebny. Nie zwalniać jego położenia obok wanny d
 
 W siłowni wybrać cienką posadzkę sportową o oporze całego zestawu do 0,08 m²K/W i miejscowo zabezpieczyć strefy odkładania ciężarów. Ponowić obliczenia dla rzeczywistych mat, dywanów i łóżek z zamkniętym spodem.
 
-**Przewody główne.** Dwie osie 26 × 3 z pionu S1 we wnęce SP12a przez próg D-2.07 i dalej po ścianach strychu na H 100 i 180, łącznie ok. 18,2 m w rzucie. Pion S1 wychodzi z kotłowni 1.14 (P-192): para CO, ZW, CWU i CYR, układ rur na [IS-S1](2.01_Komunikacja/03_instalacje/IS-S1_Pion_S1.pdf). Otwór w stropie 320 × 250 wymaga zgody WK. Spadek ciśnienia pionu i pompę P1 przeliczyć przy scaleniu. Wymaga sprawdzenia aktualnego parteru, oporów pionu, armatury, bufora, kształtek, korpusu rozdzielacza i całej charakterystyki. Przepływomierze muszą umożliwić odczyt i regulację także przy 0,60 l/min. Przy doborze porównać np. [typoszereg Uponor Vario S](https://brandportal.uponor.com/m/659ec092a8afbdbe/original/Uponor-SF-Vario-S-rozdzielacze-2024-PL-1160691.pdf), weryfikując gabaryt i zakres roboczy.
+**Przewody główne.** Dwie osie 26 × 3 z pionu S1 we wnęce SP12a w izolacji podłogi holem, tuleją pod SP08 przy X 7600 i pod szafkę CO03 (P-252), łącznie ok. 18,4 m w rzucie. Pion S1 wychodzi z kotłowni 1.14 (P-192): para CO, ZW, CWU i CYR, układ rur na [IS-S1](2.01_Komunikacja/03_instalacje/IS-S1_Pion_S1.pdf). Otwór w stropie 320 × 250 wymaga zgody WK. Spadek ciśnienia pionu i pompę P1 przeliczyć przy scaleniu. Wymaga sprawdzenia aktualnego parteru, oporów pionu, armatury, bufora, kształtek, korpusu rozdzielacza i całej charakterystyki. Przepływomierze muszą umożliwić odczyt i regulację także przy 0,60 l/min. Przy doborze porównać np. [typoszereg Uponor Vario S](https://brandportal.uponor.com/m/659ec092a8afbdbe/original/Uponor-SF-Vario-S-rozdzielacze-2024-PL-1160691.pdf), weryfikując gabaryt i zakres roboczy.
 
 Chłodzenie wyłącznie w 2.01, 2.02, 2.04, 2.05 i 2.06. Moc jawna około 1,11 kW przy 18/21°C i powietrzu 26°C. To punkt obliczeniowy. Minimalną temperaturę podnieść do najwyższego punktu rosy aktywnych stref z rezerwą 2 K, jeśli wymaga tego wilgotność. Przy braku wiarygodnego pomiaru chłodzenie zablokować. Hol ma własną strefę LS03.Z6 z czujnikiem TS11, strych strefę Z7 z czujnikiem TS18 i stałą blokadą chłodzenia (P-246).
 

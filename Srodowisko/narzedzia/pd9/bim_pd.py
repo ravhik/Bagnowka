@@ -16,7 +16,8 @@ def build():
  for k,v in localpanels.items():
   f.element('IfcCovering','CEILING','SUF-'+Y['rewizja']+'-'+k,'Płaskie pole instalacyjne',f.rep([v]),pom=room(int(k[0])),dane=dict(Zrodlo=Y["rewizja"]))
  if os.environ.get('BAG_PD10')=='1':
-  f.element('IfcCovering','CLADDING','OB-2.07','Zabudowa techniczna strychu, panele zdejmowane',f.rep(przesun(BRYLY['K-ZAB'],(0,0,3230))),pom=room(7),dane=dict(Zrodlo='P-251'))
+  for t_,n_,kk in (('OB-2.07','Ściana-szafa rekuperacji, drzwi i panele zdejmowane','K-ZAB'),('BEL-2.07','Belka przy suficie z LED i kablami','K-BEL'),('FCO-2.07','Front szafki rozdzielacza CO03','K-FCO')):
+   f.element('IfcCovering','CLADDING',t_,n_,f.rep(przesun([q for q in BRYLY[kk] if q.nazwa!='LED'],(0,0,3230))),pom=room(7),dane=dict(Zrodlo='P-252'))
  from collections import defaultdict
  systems=defaultdict(list)
  for k,cc in parts.items():

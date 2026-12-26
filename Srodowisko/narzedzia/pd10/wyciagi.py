@@ -33,7 +33,7 @@ def odswiez():
         s+='\n## Woda, kanalizacja i wentylacja PD11\n\n[Arkusze](../../Instalacje_PD11.pdf) · [Osie i podejścia](../../Obliczenia_PD11.xlsx). Warianty urządzeń wymagają uzgodnienia.\n'
         if i==3:s+='\nPowietrze (P-237): N-SA 25 i W-SA 30 m³/h, łazienka 75 m³/h; tabela podaje wartości PW. Wpust WP3 przy kabinie X 9990, Y −6700, DN50 (P-236). W-SA X 9550, Y −8145, H315. TP06 na X 10480, Y −6660. W14 potrzebny do bilansu ciepła.\n'
         if i==6:s+='\nBez rur, kotew i zwykłej wylewki nad Poz-0.1.\n'
-        if i==7:s+='\nSzafa RP1 natynkowa na ścianie SP08 w strychu (P-251), IS-08.\n'
+        if i==7:s+='\nSzafa RP1 natynkowa na ścianie SP08 w strychu (P-251), kable górą w belce z LED (P-252), IS-08.\n'
         if i==7:s+='\nCO03 obsługiwany od strony strychu, IS-08. Centrala, skrzynki i kanały IS-12, serwis i zabudowa IS-14.\n'
         s+='\n'+p['projekt']['koordynacja']+'\n\n'
         if p['wentylacja']:

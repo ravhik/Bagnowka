@@ -17,7 +17,7 @@ W tej sesji uruchomiono interpreter Python 3.13 z bibliotekami środowiska proje
 2. Przygotować folder `Wizualizacje` i wyrenderować w Blenderze 5.2 LTS z Cycles. Ścieżka instalacji według BLENDER_PATH projektu. Poniższe argumenty po nazwie programu odtwarzają listę kamer. Grupa 09 pochodzi z numeracji PD09 i oznacza siłownię 2.06.
 
 ```text
---background --python Srodowisko/narzedzia/pd9/render_pd.py -- 00_Rzut,01_Hol,01_Okno,01_Czytanie,07_RP1,07_RP1_Otwarte,01_Hol_Noc,02_Lozko,02_Nauka,03_Wejscie,03_Sauna,03_Blat,03_Natrysk,04_Lozko,04_Nauka,04_Wejscie,05_Lozko,05_Nauka,05_Wejscie,09_Sila,09_W17,09_Wejscie,07_Filtry,07_Skrzynki,07_CO03,07_Polki pd10 final save
+--background --python Srodowisko/narzedzia/pd9/render_pd.py -- 00_Rzut,01_Hol,01_Okno,01_Czytanie,07_Calosc,07_Belka,07_Zabudowa,07_RP1,07_RP1_Otwarte,01_Hol_Noc,02_Lozko,02_Nauka,03_Wejscie,03_Sauna,03_Blat,03_Natrysk,04_Lozko,04_Nauka,04_Wejscie,05_Lozko,05_Nauka,05_Wejscie,09_Sila,09_W17,09_Wejscie,07_Filtry,07_Skrzynki,07_CO03,07_Polki pd10 final save
 ```
 
 3. Obejrzeć widoki, porównać okna PZ6, położenie opraw i terminali z rzutami. Następnie wykonać poniższe polecenia. Plików STATUS.md drugie polecenie nie nadpisuje, prowadzi się je ręcznie.

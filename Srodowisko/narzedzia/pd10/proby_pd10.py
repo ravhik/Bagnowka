@@ -19,12 +19,12 @@ def proby():
         (5,'Od drzwi do poduszki, fotel zajęty',(14100,-9500),(14500,-10700),[Point(16345,-10785).buffer(300)]),
         (6,'Do pasa przy rozłożonej ławce',(12300,-11350),(13290,-14620),[]),
         (6,'Z wejścia do wyciągu przy wyłączonej bieżni',(12300,-11350),(11520,-15120),[]),
-        (7,'Filtry Q600, dostęp od wschodu',(4630,-11380),(4210,-11420),[]),
+        (7,'Filtry Q600, dostęp od wschodu',(4630,-11380),(4500,-11420),[]),
         (6,'Do W17 od wejścia',(12300,-11350),(12300,-12300),[]),
         (7,'Do CO03, przed regałem',(4630,-11380),(8700,-11870),[])]
     for i,opis,start,end,przeszkody in przypadki:
         g=rooms[i].difference(unary_union(przeszkody+[pole(a) for a in M.values() if a[0]==i and a[1] not in ('dywan','lustro','ekran')]))
-        g=g.difference(unary_union([box(x,y,u,v) for k,(x,y,z,u,v,h) in Y['technika'].items() if i==7]+[box(2785,-13035,4570,-11800)]*(i==7)))      # P-251: RP1 natynkowa, zabudowa kanałów
+        g=g.difference(unary_union([box(x,y,u,v) for k,(x,y,z,u,v,h) in Y['technika'].items() if i==7]+[box(2785,-13035,4136,-10947)]*(i==7)))      # P-252: ściana-szafa rekuperacji
         def test(r):
             return any(a.covers(Point(*start)) and a.covers(Point(*end)) for a in wiel(g.buffer(-r)))
         szer=max([w for w in range(400,1301,10) if test(w/2)],default=0)

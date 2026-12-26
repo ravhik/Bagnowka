@@ -96,10 +96,10 @@ def elewacja(r,i,pr,drugi=False):
     if drugi and i==7:
         import technika_t2
         for key,cz in technika_t2.bryly().items():
-            if key not in ('AHU','CO03','K-ZAB','K-LCO'):continue       # kanały są za panelami (P-251), pokazuje je IS-12
+            if key not in ('K-FCO','K-ZAB','K-BEL'):continue       # centrala i kanały są za ścianą-szafą (P-252), pokazuje je IS-12
             byly=set()
             for c in cz:
-                if key=='K-ZAB' and ('obudow' in c.nazwa or 'E' in c.nazwa):continue
+                if c.nazwa=='LED':continue
                 pol=MultiPoint([(proj(a,b),z) for a,b,z in c.V]).convex_hull.intersection(box(0,0,dl,2100)).simplify(4)
                 if pol.area<1900 or pol.bounds in byly:continue
                 byly.add(pol.bounds);r.wielokat(pol,'W-MEBLE' if key[1]=='-' else W)
@@ -134,7 +134,7 @@ def elewacja(r,i,pr,drugi=False):
     split=i not in (1,6)
     if i in (1,7) and drugi:
         r.rzutnia(510,95,315,151,(off+dl/2,1350),SK)
-        r.pt('04    /    '+('Północ    •    centrala, VAC, szafa RP1 i rozdzielacz' if i==7 else 'Zachód    •    okno O8 nad siedziskiem H03'),521,249,3,gr=True)
+        r.pt('04    /    '+('Północ    •    ściana-szafa, VAC, RP1, belka LED, CO03' if i==7 else 'Zachód    •    okno O8 nad siedziskiem H03'),521,249,3,gr=True)
         return
     r.rzutnia(275 if drugi else 28,16,(260 if drugi else 235) if split and i!=7 else 480,151,(off+dl/2-(180 if i==1 else 0),1350),SK)
     r.pt(('04    /    ' if drugi else '02    /    ')+pr['widok']+'    •    wybrane elementy    /    ±0,00 = +3,23 budynku',276 if drugi else 30,172,3,gr=True)

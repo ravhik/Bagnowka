@@ -35,6 +35,8 @@ for _p in ("1.01", "1.03", "1.04", "1.05", "1.06", "1.07", "1.08", "1.09", "1.10
     REW_ARK[f"IS-{_p}"] = str(int(REW_ARK.get(f"IS-{_p}", REW["IS"])) + 1)
 for _r in ("IS-1.02", "IS-1.03", "IS-1.08", "IS-1.10", "IS-1.11", *(f"CO-2.0{_i}" for _i in range(1, 8))):      # P-247…P-249: kanał W-1.03, wyrzut okapu, podłogówka poddasza drzwiami
     REW_ARK[_r] = str(int(REW_ARK.get(_r, REW[_r[:2]])) + 1)
+for _r in ("CO-2.01", "CO-2.07", *(f"IS-{_i}" for _i in ("1.01", "1.03", "1.04", "1.05", "1.06", "1.07", "1.08", "1.09", "1.10", "1.11", "1.12", "1.14"))):      # P-252: magistrala CO holem, skrzynki przesunięte na zachód
+    REW_ARK[_r] = str(int(REW_ARK.get(_r, REW[_r[:2]])) + 1)
 STADIUM = "BRAMKA 3 — PROJEKT INSTALACJI — DO UZGODNIEŃ BRANŻOWYCH"
 RZ = (24, 72, 536, 474)                      # rzutnia: x, y, szer., wys. [mm]
 XT, WT = 572, 259                            # kolumna tabel
@@ -272,7 +274,7 @@ def co(pom):
     if pom == "2.06":
         txt.insert(1, ("Nadciąg Poz-0.1", "Nad belką zostaje 30 mm, więc rury jej nie przekraczają. Trzy pary na południe omijają ją od zachodu, w tunelu za ścianką SP11b. Przez północną część siłowni idą też pary do 2.03, 2.04 i 2.05, dalej drzwiami D-2.06."))
     if pom in ("2.01", "2.07"):
-        txt.insert(1, ("Przewody główne", "2 × 26 × 3 z pionu S1 idą w izolacji przez próg D-2.07 i dalej po ścianach strychu, H 100 i 180, do rozdzielacza. W podłodze strychu krzyżują się po dwa kanały wentylacji i nie ma miejsca na te rury (P-248)."))
+        txt.insert(1, ("Przewody główne", "2 × 26 × 3 z pionu S1 idą w izolacji podłogi holem, potem tuleją pod ścianą działową SP08 przy X 7600 i pod szafkę CO03. Bez złączy, nic nie biegnie po ścianach strychu. Otwór 160 × 60 przy stropie zostawić przy murowaniu (P-252)."))
     if phi > ms:
         txt.insert(0, ("Moc podłogi", f"Po rezygnacji z ogrzewania ściennego podłoga pokrywa {100 * ms / phi:.0f}% strat przy −22 °C i temperaturze 24 °C w pokoju. Inwestor przyjął to 25.12.2026, bez dogrzewania (P-184)."))
     for t, s in txt:
@@ -282,7 +284,7 @@ def co(pom):
         y = r.pakapit(s, XT + 40, y, WT - 42, 2.5) - 3
     if y < 70:
         raise ValueError(f"CO-{pom}: kolumna wchodzi na tabelkę, y={y:.0f}")
-    legenda(r, [("S-CO-ZAS", None, "zasilanie w jastrychu"), ("S-CO-POW", None, "powrót w jastrychu"), ("S-CO-DYL", "KROPKOWA", "granica pola pętli"), ("K-KOLIZJA", "KRESKOWA", "miejsce bez rur")] + ([("A-SCIANA-WYKONCZ", "OSIOWA", "magistrala 26 × 3, w 2.07 na ścianach" if pom[0] == "2" else "magistrala 26 × 3, niżej w izolacji")] if mag else []))
+    legenda(r, [("S-CO-ZAS", None, "zasilanie w jastrychu"), ("S-CO-POW", None, "powrót w jastrychu"), ("S-CO-DYL", "KROPKOWA", "granica pola pętli"), ("K-KOLIZJA", "KRESKOWA", "miejsce bez rur")] + ([("A-SCIANA-WYKONCZ", "OSIOWA", "magistrala 26 × 3, niżej w izolacji")] if mag else []))
     return r
 
 
@@ -304,7 +306,7 @@ def magistrala(r, okno, sc, P, tlo=False, kond=0):
         if q.length > 900:
             q = max(getattr(q, "geoms", [q]), key=lambda a: a.length)
             c = q.interpolate(.62 if kond and P.bounds[1] < -12000 else .35, normalized=True)
-            r.opis([f"magistrala {n} 2 × 26 × 3" + (" na ścianach 2.07, H 100 i 180" if kond else " w izolacji, oś −0,15" if tlo else ", oś −0,15")], (c.x, c.y), sc, h=1.8, promien=6, w="A-POMIESZCZENIE" if tlo else "S-CO-ZAS", gr1=False, maxr=40)
+            r.opis([f"magistrala {n} 2 × 26 × 3" + (" w izolacji podłogi" if kond else " w izolacji, oś −0,15" if tlo else ", oś −0,15")], (c.x, c.y), sc, h=1.8, promien=6, w="A-POMIESZCZENIE" if tlo else "S-CO-ZAS", gr1=False, maxr=40)
     return jest
 
 
@@ -351,7 +353,7 @@ def kanaly():
 
 
 OKAP = tuple(PD.BUD["instalacje"]["kanaly"]["OKAP"]["pkt"][0][:2])   # oś przepustu okapu w stropie (P-34, P-202)
-SKRZYNKI = [Point(q).buffer(r) for q, r in (((4028, -11980), 420), ((3388, -11980), 420), ((3313, -12698), 620))]   # NP, WP, WG (P-244)
+SKRZYNKI = [Point(q).buffer(r) for q, r in (((3842, -11980), 420), ((3273, -11980), 420), ((3100, -12698), 620))]   # NP, WP, WG (P-252)
 
 
 def kontrola_kanalow():

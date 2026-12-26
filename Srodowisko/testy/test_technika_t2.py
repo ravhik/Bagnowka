@@ -73,6 +73,16 @@ class Strych(unittest.TestCase):
         D=D.model(1);x0,y0,x1,y1=T2.T['RP1']['przepusty'];g=T2.box(x0,y0,x1,y1)
         for k,l in D.rury().items():self.assertGreaterEqual(l.distance(g)-8,20,k)
 
+    def test_wykrywa_zabudowe_w_drzwiach_i_nieotwierane_drzwi(self):
+        # P-252: ściana-szafa nie zasłania drzwi do strychu, jej skrzydło otwiera się pod skosem
+        Z=T2.T['zabudowa'];f=list(Z['front_x']);h=Z['drzwi']['h'][1]
+        try:
+            Z['front_x']=[4180,4196]
+            self.assertIn('zabudowa nie wchodzi w otwór D-2.07',{k[0] for k in T2.kontrole() if not k[4]})
+            Z['front_x']=f;Z['drzwi']['h'][1]=1600
+            self.assertIn('drzwi centrali pod skosem po otwarciu',{k[0] for k in T2.kontrole() if not k[4]})
+        finally:Z['front_x']=f;Z['drzwi']['h'][1]=h
+
     def test_serwis_centrali_bez_kolizji(self):
         # P-251: wysunięte filtry, wymiennik i osoba nie przenikają paneli ani skosu
         for k,cz in T2.bryly_serwis().items():
@@ -83,7 +93,7 @@ class Strych(unittest.TestCase):
         # P-248: skrzyżowania w izolacji podłogi mieszczą się w 140 mm; dawna trasa magistrali jest wykrywana
         import warstwa_podlogi as W
         self.assertEqual([k for k in W.kontrole() if not k[1]],[])
-        P=W.C.Y('poddasze_co_PD11.yaml');P=dict(P,magistrale_co={'Z':[[4840,9100],[4840,11200],[8970,11200]],'P':[[4900,9040],[4900,11140],[9040,11140]]},magistrala_natynkowa={'od_x':9280,'h':[100,180]})
+        P=W.C.Y('poddasze_co_PD11.yaml');P=dict(P,magistrale_co={'Z':[[4840,9100],[4840,11200],[8970,11200]],'P':[[4900,9040],[4900,11140],[9040,11140]]})
         stare=W.C.Y;W.przewody.cache_clear()
         try:
             W.C.Y=lambda n:P if n=='poddasze_co_PD11.yaml' else stare(n)

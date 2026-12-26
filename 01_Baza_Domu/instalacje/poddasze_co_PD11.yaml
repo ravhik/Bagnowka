@@ -29,8 +29,7 @@ dn_dodatkowe: {WP3: 50}
 
 # Osie rozdzielcze CO03 26×3 od pionu S1 we wnęce SP12a (P-192).
 magistrale_co:
-  Z: [[2820,8690],[2820,9100],[4988,9100],[4988,11045],[9180,11045],[9180,11420]]
-  P: [[2885,8620],[2885,9040],[5048,9040],[5048,10985],[9240,10985],[9240,11360]]
-# Za progiem D-2.07 magistrala wychodzi z podłogi i biegnie po ścianach SP08 i SP10 pod szafą RP1, bez złączy (P-248).
-# W podłodze strychu krzyżują się po dwa kanały parteru i na trzecią rurę nie ma miejsca.
-magistrala_natynkowa: {od_x: 5078, h: [100, 180], otulina: 20}
+  Z: [[2820,8690],[2820,9100],[5200,9100],[5200,10065],[7570,10065],[7570,11465],[9180,11465],[9180,11490]]
+  P: [[2885,8620],[2885,9040],[5260,9040],[5260,9995],[7630,9995],[7630,11405],[9240,11405],[9240,11490]]
+# Cała magistrala leży w izolacji podłogi: holem, potem tuleją pod ścianą SP08 i pod szafkę CO03. Nic nie biegnie po ścianach strychu (P-252).
+przejscie_SP08: {x: [7520, 7680], opis: "otwór 160 × 60 w ścianie działowej przy stropie, zostawić przy murowaniu"}

@@ -38,6 +38,7 @@ proba(7,'Wysokość przed RP1',H(6625,RP.bounds[1]-400,7),'W osi 400 przed szaf�
 proba(7,'Przy otwartych drzwiach RP1',RP.bounds[1]-V0('G03')-525,'Dwa skrzydła po 525 otwarte pod kątem 90°.')
 proba(7,'Wolne przed CO03',Y['technika']['CO03'][0]-U('G03'),'Praca w klęku, G03 nie zasłania szafki.')
 proba(7,'Wysokość przy centrali',H(4200,-11100,7),'W osi serwisu 1000 przed frontem.')
+proba(7,'Od ściany-szafy do VAC',X('VAC')-4136,'Drzwi centrali 800 otwierają się do końca, zostaje przejście.')
 proba(7,'Q600 • od frontu do VAC',X('VAC')-Y['technika']['AHU'][3],'Sprawdzić wysuw filtrów i transport urządzenia z kartą producenta.')
 
 def kontrola():

@@ -52,6 +52,7 @@ if os.environ.get('BAG_PD10')=='1':
  for k,cc in BRYLY.items():
   if k.startswith('K-'):put('EQ.'+k,cc)
  for k,cc in technika_t2.bryly_serwis().items():put('SERW.'+k,cc)
+if os.environ.get('BAG_PD10')=='1':put('Posadzka.prog207',[pudlo(4160,5080,-10947,-10797,-35,0,'kamien')])
 put('Mur.2.07',[pudlo(2785,9275,-13034,-13011,0,823,'tynk')])
 oryginal=M.copy()
 try:
