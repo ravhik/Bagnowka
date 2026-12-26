@@ -7,6 +7,9 @@ import random
 import sys
 from pathlib import Path
 
+if "--factory-startup" not in sys.argv:                 # bez tego read_factory_settings wyłącza dodatki i Blender kasuje biblioteki Bonsai
+    sys.exit("Uruchomić: blender -b --factory-startup -P render_salon_s1.py -- [kadry]")
+
 import bpy
 from mathutils import Vector
 
