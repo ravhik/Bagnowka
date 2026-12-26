@@ -23,7 +23,7 @@ KL18 na zewnątrz • 1 ogólne, 2 lustro i długie W13 z limitem 30 min, 3 cok�
 | W15 | 8040 | -6950 | 400 | RP1-Q21 | zrzut K-ZN1 (w RG-E na RG-Q02) ← RG/IO2.DO07 [rev2] | C162 | 5×4 do sterowania • odcinek pieca wg DTR | 7 | Rezerwa SW60E 6 kW. Zmiana Q21 do weryfikacji WE. |
 | W16 | 10700 | -10797 | 1500 | RP1-Q21 | SA-FB → IO2.DI11 | C163 C336 | Peszel Ø32 + przewód producenta | 3 | Sterownik sauny; SA-FB styk pracy → RP1 IO2.DI11 |
 | W13 | 7815 | -6300 | 1450 | RP1-Q01 | IO1.DO10 (osobne wyjście) [rev2] | C361 | — | — | Mata antyparowa za lustrem — z puszki lustra ŁP2.03.04 |
-| TS13 | 10010 | -8304 | 1500 | — (24 V z LS) | → LS03 strefa Z2 (sterujący) | C159 | YTKSY 2×2×0,8 | 9 | Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z2 (2.03) [rev2] |
+| TS13 | 7815 | -5550 | 1500 | — (24 V z LS) | → LS03 strefa Z2 (sterujący) | C159 | YTKSY 2×2×0,8 | 9 | Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z2 (2.03) [rev2] |
 | TP06 | 10500 | -6400 | -12 | — | → TS13 wejście FS | PD6-NTC | — | — | Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny |
 | OKD01 | 8750 | -5313 | 2009 | — (SATEL) | Z18 | C253 | YTKSY 2×2×0,5 | 21 | Kontakt okna dachowego O10, zobacz widok dachu A03 na E07. |
 | OKD02 | 10785 | -5313 | 2009 | — (SATEL) | Z19 | C254 | YTKSY 2×2×0,5 | 23 | Kontakt okna dachowego O10, zobacz widok dachu A03 na E07. |
@@ -41,6 +41,7 @@ KL18 na zewnątrz • 1 ogólne, 2 lustro i długie W13 z limitem 30 min, 3 cok�
 | GN38 | [7815, -6820, 975] | [7815, -6800, 1070] | Przy końcu blatu, 80 od lustra. Sprawdzić kołnierz opaski sauny i strefę. |
 | GN61 | [7815, -5470, 1040] | [7815, -5370, 1070] | Przy odkładaniu, poza lustrem. Ładowarka poza mokrą osią umywalki. |
 | W16 | [9840, -6950, 1600] | [10700, -10797, 1500] | Na SP09 po suchej stronie, naprzeciw łazienki. Pełna posadzka przed panelem, poza balustradą. Sterowanie piecem wyłącznie lokalnie po oględzinach kabiny. |
+| TS13 | [10010, -8304, 1500] | [7815, -5550, 1500] | Ściana działowa przy lustrze, 1,35 m od sauny. Poprzednie miejsce było w szczelinie między sauną a drzwiami (P-238). |
 | ZA07 | [8150, -6250, 10] | [8150, -6250, 0] | Sonda na posadzce pod syfonem, dostęp po wysunięciu szuflady. |
 | AU06 | [10155, -7980, 2500] | [10110, -8040, 2500] | Poza drzwiami sauny i osią głównego światła. |
 | PN5 | [9940, -8574, 1450] | [11000, -10797, 1450] | Na SP09 po suchej stronie, naprzeciw łazienki. Pełna posadzka przed panelem, poza balustradą. Sterowanie piecem wyłącznie lokalnie po oględzinach kabiny. |
@@ -61,22 +62,22 @@ Obowiązuje arkusz CO-2.03. Wartości z tego samego modelu.
 
 | Pętla | T mm | Długość m | Przepływ l/min | ΔT K | Δp kPa | Moc pola W |
 | --- | --- | --- | --- | --- | --- | --- |
-| CO03.04 | 125 | 90.4 | 1.13 | 4 | 5.6 | 362 |
-| CO03.05 | 105 | 85.9 | 1.25 | 4 | 6.4 | 421 |
+| CO03.04 | 125 | 89.2 | 1.13 | 4 | 5.5 | 359 |
+| CO03.05 | 105 | 84.7 | 1.25 | 4 | 6.3 | 419 |
 
-Moc całej posadzki z dojściami 784 W, straty pokoju 616 W.
+Moc całej posadzki z dojściami 779 W, straty pokoju 616 W.
 
 ## Woda, kanalizacja i wentylacja PD11
 
 [Arkusze](../../Instalacje_PD11.pdf) · [Osie i podejścia](../../Obliczenia_PD11.xlsx). Warianty urządzeń wymagają uzgodnienia.
 
-Wariant do akceptacji: N-SA 25 i W-SA 30 m³/h, łazienka 75 m³/h. W-SA X 9550, Y −8145, H315. TP06 na X 10480, Y −6660. W14 potrzebny do bilansu ciepła.
+Powietrze (P-237): N-SA 25 i W-SA 30 m³/h, łazienka 75 m³/h; tabela podaje wartości PW. Wpust WP3 przy kabinie X 9990, Y −6700, DN50 (P-236). W-SA X 9550, Y −8145, H315. TP06 na X 10480, Y −6660. W14 potrzebny do bilansu ciepła.
 
 W-2.03 przy natrysku. Osobny niski wyciąg kabiny pod ławą. Dopływ nad piecem do projektu dostawcy. Nie chłodzić posadzki. TP06 w wymiennej rurce. ZA07 do SATEL, odcięcie wody niezależne od sieci.
 
 | Terminal | PW XY | PD10 XY | m³/h | Przewody |
 | --- | --- | --- | --- | --- |
 | W-2.03 | [10300.0, -6400.0] | [11050, -7410] | 50 | 2 × Ø90 okrągła w poddaszu |
-| W-2.03S | [8700.0, -7300.0] | [8700, -8145] | 30 | 1 × Ø90 okrągła w poddaszu |
+| W-2.03S | [8700.0, -7300.0] | [9550, -8145] | 30 | 1 × Ø90 okrągła w poddaszu |
 
 Wanna W1, WC3, U3 i N2 do KS1. Zsyp WK-01 Ø300 w osi 11920 / −6760 zgodnej z 1.03. Rozdzielić od rur i przepustów. Nie uruchamiać sauny z HA.

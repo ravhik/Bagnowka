@@ -81,7 +81,7 @@ Dla SATEL i integracji stosować tymczasowe identyfikatory PD/DET08 i PD/TH04. W
 
 ## 5. Wentylacja, chłodzenie i ciepło
 
-- PW IS daje 40 m³/h do każdego pokoju dzieci i 60 do siłowni. Wywiew 50 z łazienki, 30 z sauny oraz 30 ze strychu. Różnica 180 − 110 = 70 m³/h przechodzi przez hol i schody w kierunku parteru. Łącznie 480/480 m³/h dla domu według danych wejściowych. Nie dodawać anemostatu w holu bez zmiany bilansu.
+- PW IS daje 40 m³/h do każdego pokoju dzieci i 60 do siłowni. W PW wywiew 50 z łazienki, 30 z sauny oraz 30 ze strychu. Różnica 180 − 110 = 70 m³/h przechodzi przez hol i schody w kierunku parteru. Łącznie 480/480 m³/h dla domu według PW, po zmianach 505/505 (P-237, wentylacja_ac.yaml). Nie dodawać anemostatu w holu bez zmiany bilansu.
 - Przy roboczym ograniczeniu prędkości transferu do 1 m/s potrzeba netto około 111 cm² dla 40 m³/h, 167 cm² dla 60, 222 cm² dla 80 przez drzwi łazienki i 83 cm² dla 30. Obliczono jako Q/3600/v. Sprawdzić rzeczywiste pole czynne, opór akustyczny i wymagania dla drzwi. Zmierzyć przepływy przy zamkniętych skrzydłach oraz podczas pracy sauny.
 - Oś każdego anemostatu zestawiono ze źródłem W-02 w „Powietrzu”. W pokojach kierować nawiew po suficie ku otwartej podłodze, poza twarzą przy biurku i poduszką. W 2.05 korekta na poziomy pas obok M02. W 2.06 struga poza głową biegacza. W 2.07 sprawdzić detal osadzenia na skosie. Sprawdzić straty ciśnienia, hałas i przestrzeń skrzynek. Nie przewidziano podwieszenia dla ukrycia kanałów.
 - W17 na SP07 nad lustrem, oś H2240. Jednostka 798 × 299 × 219, dolna krawędź na 2090, 140 nad górą lustra, 144 do skosu. Rury i skropliny według [IS-K2](../Klimatyzacja/IS-K2_Klimatyzacja_poddasze.pdf). Skropliny AHU kończą się w punkcie koordynacji. Projekt WS musi potwierdzić ich odbiornik, zabezpieczenie przed zapachami, rzędne i spadki oraz próbę wodną.
@@ -100,6 +100,7 @@ Trasa ZW/CWU i powrotu CYR przyjęta w rzucie jako układ magistralny z odejści
 | WC3 | 110 | 2910 | 58,2 |
 | W1 | 50 | 1266 | 25,3 |
 | N2 | 50 | 3278 | 65,6 |
+| WP3, wpust przy saunie | 50 | 3376 | 67,5 |
 
 Długa gałąź U3 wymaga weryfikacji średnicy, napowietrzenia, czyszczenia i możliwości prowadzenia w przedściance. Dla WC3 doliczyć średnicę zewnętrzną i kształtki do różnicy poziomów. Nie zakładać, że wszystko mieści się w jastrychu. Zweryfikować wpięcia na różnych rzędnych, podejście odwodnienia N2 oraz hydroizolację. Przed zakryciem przeprowadzić próby szczelności i odpływu, także przy jednoczesnym użyciu. Pod AHU proponuję dodatkowy czujnik zalania po potwierdzeniu wolnego wejścia.
 

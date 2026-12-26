@@ -24,6 +24,9 @@ from shapely.geometry import LineString, Polygon, box
 
 from bagnowka.cad import Rys
 from model_pt2 import B, M, O, Y, m, pts
+import copy as _c
+m = _c.copy(m)
+m.pr = {**m.pr, 'projekt': {**m.pr['projekt'], 'data': '2026-12-26', 'rewizja': '4'}}
 
 OUT_DXF = O / '_robocze' / 'dxf_pokoje'
 OUT_DXF.mkdir(parents=True, exist_ok=True)
@@ -375,7 +378,7 @@ def _draw_arch_bg_101_112(r, sc, detailed=True, show_led_sw09=True, extend_south
     _draw_door_swing(r, (11493, -8319), 950, 180, 90)
     if detailed:
         r.lam(_arc_pts(11493, -8269, 950, 180, 90, 24), 'K-STREFA', zam=False, linetype='KRESKOWA', lineweight=13)
-        r.tekst('zasięg R=950 (+240 mm)', (11030, -7640), 1.55, sc, 'MC', 'K-STREFA', tlo=True)
+        r.tekst('zasięg R=950 (+240 mm)', (11230, -7770), 1.55, sc, 'MC', 'K-STREFA', tlo=True)
 
     r.wielokat(box(6860, -6460, 8855, -6435), 'A-NAD', linetype='KRESKOWA', lineweight=13)
     r.wypelnij(box(7260, -6445, 8290, -6405), (225, 220, 212) if detailed else (240, 240, 240), w='W-WYPELNIENIE')
@@ -474,7 +477,7 @@ def _draw_el_overlay_101_112(r, sc, mode='funkcja', include_vent=True):
     if mode == 'elektryka':
         r.linia((10700, -4915), (10700, -8304), 'A-OSIE', lineweight=9)
         r.linia((8010, -6445), (8010, -7724), 'A-OSIE', lineweight=9)
-        r.lam([(8750, -5620), (10700, -5400), (10700, -6600), (10700, -7850)], 'O-OBWOD', linetype='KRESKOWA', lineweight=13)
+        r.lam([(8750, -5620), (10700, -5400), (10700, -6600), (10700, -7625)], 'O-OBWOD', linetype='KRESKOWA', lineweight=13)
         r.linia((7180, -7710), (9320, -7710), 'O-LED', linetype='KRESKOWA', lineweight=35)
         r.linia((7175, -6580), (7175, -7710), 'O-LED', linetype='KRESKOWA', lineweight=35)
         r.linia((8870, -7700), (8870, -6800), 'O-LED', linetype='KRESKOWA', lineweight=35)
@@ -761,7 +764,7 @@ def build_rozwiniecia_101_112():
     _draw_elev_swing(r, oxB + 36, 8, oxB + 978, 2764, hinge_side='L')
     r.wypelnij(box(oxB + 918, 920, oxB + 934, 1240), (20, 20, 20), w='A-STOLARKA')
     r.tekst('DRZWI 950×2760', (oxB + 507, 1750), 1.8, sc, 'MC', 'X-OPISY', gr=True, tlo=True)
-    r.tekst('(światło 910, otw. do 1.02)', (oxB + 507, 1620), 1.55, sc, 'MC', 'X-OPISY', tlo=True)
+    r.tekst('(światło 910, otw. do 1.01)', (oxB + 507, 1620), 1.55, sc, 'MC', 'X-OPISY', tlo=True)
     r.tekst('WITRYNA FIX', (oxB + 1303, 1750), 1.7, sc, 'MC', 'X-OPISY', gr=True, tlo=True)
     r.tekst('585×2760', (oxB + 1303, 1620), 1.55, sc, 'MC', 'X-OPISY', tlo=True)
     r.wymiary([oxB, oxB + 32, oxB + 982, oxB + 1014, oxB + 1593, oxB + 1625], -260, sc, 'x', 0, 'mm', strona=-1)
@@ -802,7 +805,7 @@ def build_rozwiniecia_101_112():
     tab_wyk = [
         ('Widok A — ściana SW09', 'Fornir dąb nat. mat (fuga 3 mm na +2100); 2 lustra 4 mm bezpieczne + LED 24 V K2 (wyłącznie wypust kablowy 24 V W-K2 za lustrem 2 — BEZ gniazda 230 V, zasilacz w RPral). Gniazdo GN1 h+300 pod konsolą; nocna KN-P1 h+300; PIR01 h+2600.'),
         ('Widok A — konsola E01', '1100×235×150 mm, fornir dąb nat., ukryty wspornik stalowy, 2 szuflady Tip-On, zlicowana z Dz1. Nad konsolą na ścianie płn. w jednej osi (x=11380): KL1 h+1100. Czujnik temperatury TS01 h+1500 w dębowym polu za lustrem 1100, przed zasięgiem drzwi loftowych.'),
-        ('Widok B — ścianka E06', 'Alu-stal slim 32×48 mm RAL 9005 mat, szkło bezpieczne ESG 8 / VSG 44.2 Optiwhite, szprosy 18 mm (+700/+1400/+2100). Drzwi 950×2760 otwierane do holu 1.02.'),
+        ('Widok B — ścianka E06', 'Alu-stal slim 32×48 mm RAL 9005 mat, szkło bezpieczne ESG 8 / VSG 44.2 Optiwhite, szprosy 18 mm (+700/+1400/+2100). Drzwi 950×2760 otwierane do wiatrołapu 1.01.'),
         ('Widok C — szafa E12a/b', 'Fornir dąb nat. 19 mm, łuk gięty R=240 mm, uchwyty czarne mat +960..+1260. Wewnątrz skrzydła 3: manipulator alarmowy SATEL MAN01 h+1450 (magistrala KPD przez tył szafy).'),
     ]
     r.tabela(22, 126, [('Widok / strefa', 54), ('Specyfikacja materiałowo-montażowa i koordynacja osprzętu', 318)], tab_wyk, h=1.95, pad=0.95, tytul='WYTYCZNE WYKONAWCZE ROZWINIĘĆ ŚCIAN (1.01 + 1.12)')
@@ -836,13 +839,13 @@ def build_elektryka_101_112():
     # Pełne łańcuchy wymiarowe wyłącznie do osi punktów elektrycznych/SH/SSWiN
     W = r.wymiary
     W([6575, 7875, 8010, 8750, 9900, 10700, 11380, 11525], -4220, sc, 'x', -4660, 'mm', strona=1)
-    W([-8304, -7850, -6600, -6000, -5400, -4915], 11900, sc, 'y', 11660, 'mm', strona=-1)
+    W([-8304, -7625, -6600, -6000, -5400, -4915], 11900, sc, 'y', 11660, 'mm', strona=-1)
     W([-8304, -7412, -6565, -5805, -4915], 12160, sc, 'y', 11660, 'mm', strona=-1)
     W([-8304, -7090, -6650, -6120, -5620, -4915], 6100, sc, 'y', 6320, 'mm', strona=1)
 
     r.pt('LEGENDA SYMBOLI ELEKTRYCZNYCH I SMART HOME (PN-EN 60617):', 22, 61, 2.1, gr=True)
     leg_items = [
-        ('O-OPRAWA', 'Oprawa sufitowa LED (downlight 60°: K1a–d, Śl1) / oprawa nocna dopuszkowa (KN-P1)', 22, 54),
+        ('O-OPRAWA', 'Tuba natynkowa LED 60° (K1a–d, Śl1) / oprawa nocna dopuszkowa (KN-P1)', 22, 54),
         ('O-LED', 'Profil LED 24 V (K2, Śl2) oraz wypust kablowy 24 V DC za lustrem (W-K2 — BEZ gniazda 230 V!)', 22, 47),
         ('E-GNIAZDO', 'Gniazdo wtyczkowe 230 V 2P+Z 16 A (wyłącznie GN1 pod konsolą oraz GN26 w zabudowie E12c)', 22, 40),
         ('E-STEROWANIE', 'Przycisk monostabilny SELV 24 V (KL1 2-klaw. przy Dz1, KL12 1-klaw. brama przy D-1.15a)', 192, 54),
@@ -855,7 +858,7 @@ def build_elektryka_101_112():
 
     uw_e = (
         'WYTYCZNE ELEKTRYCZNE I SMART HOME: '
-        '1. Brak sufitów podwieszanych (strop żelbetowy h=+2800 mm): wypusty K1a–d, Śl1, MW1, CZ3 wykonać przed tynkami w osiach x=10700 (1.01) i x=8010 (1.12). '
+        '1. Brak sufitów podwieszanych (strop żelbetowy h=+2800 mm): lampy i czujniki K1a–d, Śl1, MW1, CZ3 natynkowe, bez puszek w stropie; kable przez otwory Ø25 wykonać przed tynkami w osiach x=10700 (1.01) i x=8010 (1.12). '
         '2. Za lustrem 2 (W-K2, d. kod GN86) NIE MA gniazda wtyczkowego 230 V — wyprowadzić wyłącznie przewód 24 V DC z zasilacza w rozdzielnicy RPral (obw. RPral-Q02 / PWM2) w płytkiej puszce łączeniowej do profili LED obu luster. '
         '3. Instalacje sanitarne pokazano na arkuszach CO-1.01, CO-1.12, IS-1.01 K1 i IS-1.12 K1.'
     )
@@ -867,14 +870,14 @@ def build_elektryka_101_112():
         'TS01', 'TP01', 'PIR01', 'MAN01', 'KT01', 'KT14', 'KD01', 'KD02',
     ]
     short_desc = {
-        'K1a': 'Downlight 60° sufitowy — próg Dz1 i konsola E01',
-        'K1b': 'Downlight 60° sufitowy — oś lustra 1100 mm i E12a',
-        'K1c': 'Downlight 60° sufitowy — przejście przy ściance E06',
-        'K1d': 'Downlight 60° sufitowy — przedsionek garażu D-1.15a',
+        'K1a': 'Tuba natynkowa 60° — próg Dz1 i konsola E01',
+        'K1b': 'Tuba natynkowa 60° — oś lustra 1100 mm i E12a',
+        'K1c': 'Tuba natynkowa 60° — przed ścianką E06, poza łukiem drzwi',
+        'K1d': 'Tuba natynkowa 60° — przedsionek garażu D-1.15a',
         'K2': 'Profile LED 24 V w wnękach obu luster SW09 (2700–3000 K)',
         'GN86': 'Wypust kablowy 24 V DC za lustrem 2 (BEZ gniazda 230 V!)',
         'KN-P1': 'Oprawa nocna dopuszkowa 230 V (panel dąb SW09)',
-        'Śl1': 'Downlight 60° sufitowy — środek garderoby 1.12',
+        'Śl1': 'Tuba natynkowa 60° — środek garderoby 1.12',
         'Śl2': 'Profile LED 24 V w szafach E10/E11/E12c (kontaktrony)',
         'KL1': 'Stacja 2-klaw. przy Dz1: k1 K1/Wyjście, k2 K2',
         'KL12': 'Przycisk 1-klaw. przy D-1.15a: impuls bramy W11',

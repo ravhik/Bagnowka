@@ -746,7 +746,7 @@ punkty:
   z: 2800
   rot: 0
   mont: sufit
-  opis: Głośnik, strefa 1, lewy
+  opis: Głośnik natynkowy, strefa 1, lewy
   rozdz: AUDIO-1.14
   obwod: —
   kabel: C227
@@ -763,7 +763,7 @@ punkty:
   z: 2800
   rot: 0
   mont: sufit
-  opis: Głośnik, strefa 1, prawy
+  opis: Głośnik natynkowy, strefa 1, prawy
   rozdz: AUDIO-1.14
   obwod: —
   kabel: C228
@@ -859,8 +859,7 @@ punkty:
   ster: —
   zrodlo: P2 / Spiżarnia v3
 oprawy:
-- {id: Ku1e, typ: OSW-DL-36, pom: "1.11", xy: [3000, -9600], z: 2800, rot: 0, lm: 900, rozsyl: 36, cct: 3000 K, cri: "≥ 95, R9 > 50", ster: IO1.DO01 (Ku1), obwod: RA-Q02, opis: "Linia blatu x 3,00, rytm ok. 0,70 m; 12,5 cm przed licem szafki kącika kawowego (w E5 wypadała nad szafką)", zrodlo: pilotaż P1}
-- {id: Ku1d, typ: OSW-DL-36, pom: "1.11", xy: [3000, -10270], z: 2800, rot: 0, lm: 900, rozsyl: 36, cct: 3000 K, cri: "≥ 95, R9 > 50", ster: IO1.DO01 (Ku1), obwod: RA-Q02, opis: "Linia blatu; oś modułu zmywarki (−9,97…−10,57)", zrodlo: E4B}
+- {id: Ku1d, typ: OSW-DL-36, pom: "1.11", xy: [3000, -10030], z: 2800, rot: 0, lm: 900, rozsyl: 36, cct: 3000 K, cri: "≥ 95, R9 > 50", ster: IO1.DO01 (Ku1), obwod: RA-Q02, opis: "Linia blatu przy zmywarce; 3 cm poza klapą szafek kącika kawowego", zrodlo: P-234}
 - {id: Ku1c, typ: OSW-DL-36, pom: "1.11", xy: [3000, -10970], z: 2800, rot: 0, lm: 900, rozsyl: 36, cct: 3000 K, cri: "≥ 95, R9 > 50", ster: IO1.DO01 (Ku1), obwod: RA-Q02, opis: "Linia blatu; oś zlewu 80 = oś okna O1", zrodlo: E4B}
 - {id: Ku1b, typ: OSW-DL-36, pom: "1.11", xy: [3000, -11670], z: 2800, rot: 0, lm: 900, rozsyl: 36, cct: 3000 K, cri: "≥ 95, R9 > 50", ster: IO1.DO01 (Ku1), obwod: RA-Q02, opis: "Linia blatu; oś szafki 60 między zlewem a płytą — główny blat roboczy", zrodlo: E4B}
 - {id: Ku1a, typ: OSW-DL-36, pom: "1.11", xy: [3000, -12870], z: 2800, rot: 0, lm: 900, rozsyl: 36, cct: 3000 K, cri: "≥ 95, R9 > 50", ster: IO1.DO01 (Ku1), obwod: RA-Q02, opis: "Linia blatu; oś szafki 60 przy płycie od płd.; nad płytą (−11,97…−12,57) tylko światło okapu", zrodlo: E4B}
@@ -992,8 +991,8 @@ wentylacja:
   xy: [4200, -10800]
   z: 2800
   rodzaj: wywiew
-  q: 110
-  zrodlo: PW IS
+  q: 80
+  zrodlo: P-237
 - id: N-1.10
   typ: TE-NAWIEW
   pom: '1.10'
@@ -1017,7 +1016,7 @@ wentylacja:
   z: 2800
   rodzaj: wywiew
   q: 50
-  zrodlo: PW IS / Z-6 (Spiżarnia v3)
+  zrodlo: P-237
 - id: KN-1.11
   typ: TE-KN-160
   pom: '1.11'
@@ -1132,10 +1131,10 @@ obwody:
 - {id: RA-Q29, board: R-AUT, bus: N, phase: L2, load: "Półwysep GN25 + GN81", prot: B16, rcd: RA-N1, cable: "YDYp 3×2,5", p_kw: 2.0}
 sceny:
   "Pełne (Goście / sprzątanie)": {}
-  Gotowanie: {Ku6: 1, Ku1a: 1, Ku1b: 1, Ku1c: 1, Ku1d: 1, Ku1e: 1, Ku2: 1, Ku4a: 1, Ku4b: 1, J4a: 0.6, J4b: 0.6, J4c: 0.6, J4d: 0.6, J1: 0.3, J3: 0.4, S1a: 0, S1b: 0, S2a: 0, S2b: 0, S3: 0.3, S4: 0, Ku3: 0, J2: 0.3}
-  Kolacja: {Ku6: 0.4, Ku1a: 0, Ku1b: 0, Ku1c: 0, Ku1d: 0, Ku1e: 0, Ku2: 0.2, Ku3: 0.3, Ku4a: 0, Ku4b: 0, J4a: 0, J4b: 0, J4c: 0, J4d: 0, J1: 0.6, J3: 0.4, S1a: 0.35, S1b: 0.35, S2a: 0, S2b: 0, S3: 0.4, S4: 0.3, J2: 0.3}
-  Film: {Ku6: 0, Ku1a: 0, Ku1b: 0, Ku1c: 0, Ku1d: 0, Ku1e: 0, Ku2: 0, Ku4a: 0, Ku4b: 0, J4a: 0, J4b: 0, J4c: 0, J4d: 0, J1: 0, J3: 0, S1a: 0, S1b: 0, S2a: 0, S2b: 0, S3: 0, S4: 0.1, Ku3: 0.1, J2: 0.1}
-  Noc: {Ku6: 0, Ku1a: 0, Ku1b: 0, Ku1c: 0, Ku1d: 0, Ku1e: 0, Ku2: 0, Ku4a: 0, Ku4b: 0, J4a: 0, J4b: 0, J4c: 0, J4d: 0, J1: 0, J3: 0, S1a: 0, S1b: 0, S2a: 0, S2b: 0, S3: 0, S4: 0, Ku3: 0.3, J2: 0.1}
+  Gotowanie: {Ku6: 1, Ku1a: 1, Ku1b: 1, Ku1c: 1, Ku1d: 1, Ku2: 1, Ku4a: 1, Ku4b: 1, J4a: 0.6, J4b: 0.6, J4c: 0.6, J4d: 0.6, J1: 0.3, J3: 0.4, S1a: 0, S1b: 0, S2a: 0, S2b: 0, S3: 0.3, S4: 0, Ku3: 0, J2: 0.3}
+  Kolacja: {Ku6: 0.4, Ku1a: 0, Ku1b: 0, Ku1c: 0, Ku1d: 0, Ku2: 0.2, Ku3: 0.3, Ku4a: 0, Ku4b: 0, J4a: 0, J4b: 0, J4c: 0, J4d: 0, J1: 0.6, J3: 0.4, S1a: 0.35, S1b: 0.35, S2a: 0, S2b: 0, S3: 0.4, S4: 0.3, J2: 0.3}
+  Film: {Ku6: 0, Ku1a: 0, Ku1b: 0, Ku1c: 0, Ku1d: 0, Ku2: 0, Ku4a: 0, Ku4b: 0, J4a: 0, J4b: 0, J4c: 0, J4d: 0, J1: 0, J3: 0, S1a: 0, S1b: 0, S2a: 0, S2b: 0, S3: 0, S4: 0.1, Ku3: 0.1, J2: 0.1}
+  Noc: {Ku6: 0, Ku1a: 0, Ku1b: 0, Ku1c: 0, Ku1d: 0, Ku2: 0, Ku4a: 0, Ku4b: 0, J4a: 0, J4b: 0, J4c: 0, J4d: 0, J1: 0, J3: 0, S1a: 0, S1b: 0, S2a: 0, S2b: 0, S3: 0, S4: 0, Ku3: 0.3, J2: 0.1}
 moduly_io:
 - {module: R-AUT/IO1, assign: "DO01 Ku1; DO03 Śl1; DO04 Sp1; DO05 PG1; DO06 Sp2; DO07 DIM1.SW1 (S1); DO08 DIM1.SW2 (S2); DO09 DIM2.SW1 (J1); DO10 LZ-S 230 V; DO11 LZ-J 230 V; DO12 DIM3.SW1 (J4); DO13 Ku4; DO15 Wietrzenie HV02; DI01 KL10.k1; DI02 KL11.k1; DI03 KL24.k1; DI04 KL24.k2; DI05 KL25.k1 + KL26.k1; DI06 KL26.k2; DI07 MW5; DI08 CZ3; DI09 CZ4 + KL-Sp.k1; DI10 CZ5; DI11 TK01; DI12 K-OK; DI13 PP-OK; DI14 KL25.k4; DI15 KL25.k2", used: DI 15 / DO 13, cap: DI 32 / DO 32, free: DI 17 / DO 19, rev2: false}
 - {module: R-AUT/IO2, assign: "DO01 N5 ZAŁ; DO02 N5 KIER; DO03 N6 ZAŁ; DO04 N6 KIER; DO05 N7 ZAŁ; DO06 N7 KIER; DO07 N8 ZAŁ; DO08 N8 KIER; DO09 GN30 pompka CWU; DI01 KL11.k3; DI02 KL11.k4; DI03 KL24.k5; DI04 KL24.k6; DI05 WIATR (WS02); DI06 UPS-OK; DI07 W7 zamknięty; DI08 W7 otwarty; DI11 KL25.k3; DI12 KT09", used: DI 10 / DO 9, cap: DI 32 / DO 32, free: DI 22 / DO 23, rev2: false}
@@ -1166,8 +1165,7 @@ podlaczenia:                # funkcja i sposób podłączenia punktów (uzupełn
   Ku1c: {kabel: C087, przewod: "YDYp 3×1,5", dl_m: 9, od: R-AUT, podl: "230 V, zasilacz w oprawie, przekaźnik IO1.DO01"}
   Ku1b: {kabel: C345, przewod: "YDYp 3×1,5", dl_m: 2, od: Ku1c, podl: "230 V, przelotowo z Ku1c"}
   Ku1a: {kabel: C344, przewod: "YDYp 3×1,5", dl_m: 3, od: Ku1b, podl: "230 V, przelotowo z Ku1b"}
-  Ku1d: {kabel: C457 (nowy), przewod: "YDYp 3×1,5", dl_m: 2, od: Ku1c, podl: "230 V, przelotowo z Ku1c"}
-  Ku1e: {kabel: C458 (nowy), przewod: "YDYp 3×1,5", dl_m: 2, od: Ku1d, podl: "230 V, przelotowo z Ku1d"}
+  Ku1d: {kabel: C457 (nowy), przewod: "YDYp 3×1,5", dl_m: 3, od: Ku1c, podl: "230 V, przelotowo z Ku1c"}
   Ku2: {kabel: C088, przewod: "YDYp 3×2,5 (24 V DC)", dl_m: 13, od: R-AUT, podl: "24 V PWM z R-AUT (zasilacz LZ2); dwie żyły wykorzystane, w lampie tylko taśma bez sterownika"}
   Ku4a: {kabel: C459 (nowy), przewod: "YDYp 3×1,5", dl_m: 9, od: R-AUT, podl: "230 V, przekaźnik IO1.DO13 (bez ściemniania)"}
   Ku4b: {kabel: C460 (nowy), przewod: "YDYp 3×1,5", dl_m: 2, od: Ku4a, podl: "230 V, przelotowo z Ku4a"}

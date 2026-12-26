@@ -1471,17 +1471,18 @@ for k, a in MODEL['punkty'].items():
             link_obj(lo, 'Swiatla')
             lights.append((ld, ld.energy, pom, k))
         elif z >= 2550 and k not in ('S3', 'J3', 'SM4', 'G3a', 'G3b'):
-            # Realistyczny downlight wpuszczany AQForm dark-light Ø82 (biały pierścień + ciemna przesłona + świecąca soczewka!)
-            add_cyl('Oprawy', f'Op_{k}_ram', xm, ym, 2.796, 0.044, 0.008, 'biel', segs=24)
-            add_cyl('Oprawy', f'Op_{k}_dark', xm, ym, 2.794, 0.032, 0.006, 'antracyt', segs=24)
-            add_cyl('Oprawy', f'Op_{k}_led', xm, ym, 2.795, 0.022, 0.004, 'swiatlo', segs=20)
+            # Tuba natynkowa Ø 83 × 120 (P-229): biała obudowa, ciemna przesłona, cofnięte źródło; w 1.05 oprawa wpuszczana w GK
+            dz = 0.0 if pom == '1.05' else 0.112
+            add_cyl('Oprawy', f'Op_{k}_ram', xm, ym, 2.796 - dz / 2, 0.044, 0.008 + dz, 'biel', segs=24)
+            add_cyl('Oprawy', f'Op_{k}_dark', xm, ym, 2.791 - dz, 0.032, 0.006, 'antracyt', segs=24)
+            add_cyl('Oprawy', f'Op_{k}_led', xm, ym, 2.789 - dz, 0.022, 0.004, 'swiatlo', segs=20)
             ld = b.data.lights.new(f'L_{k}', 'AREA')
             ld.shape = 'DISK'
             ld.size = 0.14
             ld.energy = 15.0 if pom in ('1.09', '1.07') else 18.0
             ld.color = (1.0, 0.78, 0.54) if pom in ('1.09', '1.07') else (1.0, 0.84, 0.65)
             lo = b.data.objects.new(f'L_{k}', ld)
-            lo.location = (xm, ym, 2.77)
+            lo.location = (xm, ym, 2.77 - dz)
             link_obj(lo, 'Swiatla')
             lights.append((ld, ld.energy, pom, k))
     else:

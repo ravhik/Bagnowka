@@ -6,9 +6,10 @@ from copy import copy
 from pathlib import Path
 C=yaml.safe_load((ROOT/'01_Baza_Domu/instalacje/poddasze_co_PD11.yaml').read_text('utf8'))
 m=copy(m)
-m.pr={**m.pr,'projekt':dict(m.pr['projekt'],rewizja='PD11 / 2',data='2026-12-25')}
+m.pr={**m.pr,'projekt':dict(m.pr['projekt'],rewizja='PD11 / 3',data='2026-12-26')}
 DYL='S-CO-DYL'
 def xy(g,off=0):return translate(scale(g,1,-1,origin=(0,0)),xoff=off)
+def DN(k):return C['dn_dodatkowe'].get(k) or next(a['dn'] for a in ins['fix'] if a['id']==k)
 def pl(v,d=2):return f'{v:.{d}f}'.replace('.',',')
 def rys(n,t,s):
     return Rys('A1',n,t,'PODDASZE     /     PD11     •     od 1/A w mm     /     rzędne od ±0,00 domu     /     góra rzutu wg PW K-3','Instalacje sanitarne',s,m,'Uzgodnienia — nie do montażu')
@@ -78,7 +79,7 @@ def mini(r,off,x0,tyt):
 lok={
 1:'Hol nie ma nawiewnika. Powietrze z pokoi płynie przez hol do łazienki i schodami na parter. Wnęka SP12a mieści pion S1 z kotłowni, szczegóły na IS-S1. Kanał pod siedziskiem H03 dostępny po zdjęciu lica.',
 2:'Wiązka wody od pionu S1 idzie przez zachodnią część progu D-2.02, w izolacji, poniżej rur ogrzewania. Sprawdzić przekrój nad skrzyżowaniem i miejsce przy stopie słupa Sd-1.',
-3:'Sonda TP06* do korekty na X 10480, Y −6660 w rurce wymiennej. W14 uzupełnia moc podłogówki, jego położenie wymaga sprawdzenia stref ochronnych. Bez chłodzenia podłogi. Sauna na IS-09, przybory i odpływy na IS-10.',
+3:'Sonda TP06* do korekty na X 10480, Y −6660 w rurce wymiennej. W14 uzupełnia moc podłogówki, jego położenie wymaga sprawdzenia stref ochronnych. Bez chłodzenia podłogi. Sauna na IS-09, przybory i odpływy na IS-10. WP3 to wpust podłogowy DN50 przy kabinie, z zamknięciem mechanicznym przeciw wysychaniu. Włączony do rury natrysku. Posadzka kabiny ze spadkiem do drzwi, posadzka przed kabiną ze spadkiem do wpustu. Woda do natrysku leży na płycie, pod odpływem.',
 4:'W pokoju jest tylko nawiew. Strugę skierować wzdłuż sufitu ku wolnej podłodze, poza twarzą przy biurku C03.',
 5:'W pokoju jest tylko nawiew, na poziomym pasie sufitu obok M02. Strugę skierować do otwartej strefy, nie w stronę poduszki. Pod posadzką biegną rury klimatyzacji i skropliny W17, trasa na IS-K2. W ich pasie nie kotwić w stropie.',
 6:'Nawiew poza osią głowy biegacza. Skropliny W17 w podłodze 2.05 do elewacji wschodniej, trasa na IS-K2. Szafa RP1 stoi poza szachtem komina. T04* to propozycja przesunięcia o 120 mm na wschód. Szczegóły na IS-08.',
@@ -106,7 +107,7 @@ def pokoj(i):
         if w=='S-WENT-KANAL' and k.startswith(('N-','W-')) and rooms[i].covers(Point(a,b)):
             for d in (83,59):r.m.add_circle((a,b),d,dxfattribs={'layer':'S-WENTYLACJA'})
             r.opis(k,(a,b),sk,2.3,'S-WENTYLACJA')
-        elif w in ('S-KAN','S-WOD-ZW') and k in ('U3','WC3','W1','N2','W17','AHU') and rooms[i].covers(Point(l.coords[0] if w=='S-KAN' else (a,b))):
+        elif w in ('S-KAN','S-WOD-ZW') and k in ('U3','WC3','W1','N2','WP3','W17','AHU') and rooms[i].covers(Point(l.coords[0] if w=='S-KAN' else (a,b))):
             r.opis(k+(' / odpływ' if w=='S-KAN' else ' / woda'),l.coords[0] if w=='S-KAN' else (a,b),sk,2.2,w)
     if i==7:r.opis('OKAP Ø200',(2910,-12270),sk,2.3,'S-WENT-KANAL')
     for mm,dist in [([x,u],400)]:r.wymiary(mm,v+dist,sk,'x',v,j='mm')
@@ -126,7 +127,7 @@ def pokoj(i):
     z=548
     if vs:z=tab(r,xx,z,'03    /    Wentylacja • zawory i gałęzie','ID|X|Y|m³/h|Liczba Ø90',[68,57,57,45,65],vs)
     if i==3:
-        rows=[[k,next(a['dn'] for a in ins['fix'] if a['id']==k),*q[0],round(LineString(q).length)] for k,q in SYSTEM['odpływy'].items()]
+        rows=[[k,DN(k),*q[0],round(LineString(q).length)] for k,q in SYSTEM['odpływy'].items()]
         z=tab(r,xx,z,'04    /    Odpływy do pionu KS1','ID|DN PW|X|Y|L rzutu mm',[68,57,57,57,60],rows)
     z=dodaj(r,xx,z,'Warunki lokalne',lok[i])
     for t,b in [('Ogrzewanie podłogowe','Przebieg pętli, dojścia, długości i moc pokazuje wyłącznie arkusz CO-'+room(i)+'. Tu nie ma rur ogrzewania.'),

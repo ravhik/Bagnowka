@@ -112,7 +112,7 @@ def sauna():
     for t,b in [('04    /    Dobór pieca','Kabina olchowa 2100 × 1300 × 2140, wewnątrz 1900 × 1100 × 2020. Kubatura netto 4,22 m³. Szyba 690 × 1880 daje po korekcie 5,78 m³. Harvia The Wall SW60E 6 kW dla 5–8 m³. Przy zwiększeniu przeszklenia ponowić dobór.'),
         ('05    /    Zabezpieczenia','Oś pieca na zachodniej ścianie. Stosować fabryczne mocowanie i odległości z instrukcji zestawu. Obrys 380 × 260 × 610. Rezerwa od kamieni do sufitu ok. 1310. Barierka i oparcie nie mogą naruszyć strefy pieca. Bez zamka na drzwiach. Potwierdzić wysunięcie króćców i montaż czujnika.'),
         ('06    /    Powietrze świeże','Czujnik i wlot na tej samej ścianie. Rozstaw poziomy 660. Nawiew kierunkowy od czujnika przy wymaganym odstępie 500. Zawór 360° niedopuszczalny w tej lokalizacji. Nie kierować na głowę ani na czujnik. Zastępuje niski otwór z W-02 po akceptacji WS.'),
-        ('07    /    Bilans proponowany','Nawiew 25 i wyciąg 30 m³/h daje wywiew ok. 7,1 wymiany/h dla kubatury rzeczywistej. Transfer 5 z łazienki. Łazienka 75, łącznie pobiera z holu 80. Cały dom 505/505 zamiast 480/480 m³/h. Wymaga weryfikacji sprężu centrali i rezerwy króćców.'),
+        ('07    /    Bilans proponowany','Nawiew 25 i wyciąg 30 m³/h daje wywiew ok. 7,1 wymiany/h dla kubatury rzeczywistej. Transfer 5 z łazienki. Łazienka 75, łącznie pobiera z holu 80. Cały dom 505/505 m³/h (P-237). Wymaga weryfikacji sprężu centrali i rezerwy króćców.'),
         ('08    /    Materiały i odbiór','Nie podłączać gorącej gałęzi wprost do przewodu z tworzywa. Uzgodnić odcinek stalowy, izolację i dopuszczenie centrali. Test na rozgrzanej kabinie, kontrola temperatury, kierunku strugi i osuszania. W razie braku dopuszczenia wydzielić osobny wyciąg i zbilansować ponownie.'),
         ('09    /    Obsługa','W16 po suchej stronie, autonomiczne zabezpieczenia producenta. Bez startu zdalnego. Po kąpieli przewietrzyć do wyschnięcia, pozostawić otwarte drzwi. Zdejmowane ławy i stopnie, serwis wyciągu pod ławą. Sprawdzić dostęp do Sa1, temperaturę i przydatność AU07.'),
         ('10    /    Źródła','Harvia SW60E, instrukcja The Wall §3.4.2 oraz rys. 5–7. Harvia Support, wentylacja sauny i montaż czujnika. Dokładne odnośniki i warunki uruchomienia w raporcie PD11.')]:
@@ -148,10 +148,10 @@ def woda():
             r.opis('KS1',(off+11900,-5000),20)
             r.tekst('Rezerwa pionu 1.03 / 2.03',(off+6050,-5840),2.6,20,gr=True)
             r.tekst('U3 i WC3 nad posadzką',(off+6050,-6110),2.45,20)
-            r.tekst('N2 i W1 w warstwach podłogi',(off+6050,-6340),2.45,20)
+            r.tekst('N2, W1 i WP3 w warstwach podłogi',(off+6050,-6340),2.45,20)
     rows=[]
     for k,v in SYSTEM['odpływy'].items():
-        dn=next(a['dn']for a in ins['fix']if a['id']==k)
+        dn=DN(k)
         l=LineString(v).length
         z=C['os_odplywu'][k]
         rows.append([k,dn,round(l),pl(l*.02,1),z,pl(z-l*.02,1),pl(3230+z-l*.02,1)])
@@ -163,7 +163,7 @@ def woda():
     for t,b in [('05    /    Przejście przez drzwi','Wiązka S1 z wnęki SP12a przez próg D-2.02 na zachód od Sd-1. Przejście do łazienki przez SP02 przy Y −6590, poza sauną. Unikać kucia SP01. Przewody wody nad podejściami CO w EPS. Sprawdzić izolację cieplną, akustyczną i miejsce nad łukami.'),
         ('06    /    Podejścia','Przewody pokazano osiowo z odsunięciem graficznym. W rejonie U3, WC3 i W1 wyprowadzenia na trójnikach dostępnych od strony zabudowy. W rejonie A14 rozdzielić wodę i odpływ natrysku w pionie. Zawory i rewizje utrzymać poza obrysem zsypu.'),
         ('07    /    KS1 • kontrola wysokości','U3 ma ponad 5 m do pionu. Przewidzieć DN50 po sprawdzeniu napowietrzenia i miejsca w przedściance. Oś początkowa za szufladą poniżej syfonu. WC3 za stelażem. Osi z tabeli nie stosować jako gotowych rzędnych trójników. Zestawić rzeczywiste wysokości korpusów.'),
-        ('08    /    Natrysk i wanna','Dla N2 przy osi −105 i DN50 teoretyczny spód rury przy pionie wypada ok. 34 mm nad płytą. Rezerwa bez kielicha i maty. Zweryfikować odpływ liniowy, syfon i pion. W1 ze zdejmowaną rewizją, sprawdzić rzędną fabryczną. Nie nacinać stropu.'),
+        ('08    /    Natrysk i wanna','Dla N2 przy osi −119 i DN50 teoretyczny spód rury przy pionie wypada ok. 20 mm nad płytą. Rezerwa bez kielicha i maty. Zweryfikować odpływ liniowy, syfon i pion. W1 ze zdejmowaną rewizją, sprawdzić rzędną fabryczną. Nie nacinać stropu.'),
         ('09    /    Wstrzymane do uzgodnienia','Zsyp Ø300 na osi 11920 / −6760 zgodnej z pralnią. Otwór zatwierdza WK. Ustalić konstrukcję przejścia, zabezpieczenie klapy i dojście do koszy. Próba jednoczesnego zrzutu wody i szczelności instalacji przed zabudową. Skropliny na IS-11.')]:
         y=dodaj(r,512,y,t,b,304)
     assert y>60,y

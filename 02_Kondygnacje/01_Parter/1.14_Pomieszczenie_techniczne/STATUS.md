@@ -28,3 +28,4 @@
 - Album i zestawienia: [Album T1](Maszynownia_1.14_T1.pdf), [Zestawienia T1](Zestawienia_T1.xlsx).
 - Wyjście IO1.DO15 z przekaźnikiem pośrednim podaje sygnał wietrzenia do rekuperatora, przewód C483 (P-231).
 - Przekaźnik otwierania drzwi domu i sterownik czytnika są w maszynowni, nie na zewnątrz (P-233).
+- W R-AUT łącznik RĘKA dla kuchni i przycisk dla przejścia przy schodach. W szafie IT leży zapasowy boneIO ESP 32x10A z kopią programów (P-235).

@@ -30,7 +30,7 @@ OUT = ROOT / "Srodowisko/_build/instalacje"
 BAZA = ROOT / "01_Baza_Domu/instalacje"
 DATA = "2026-12-26"
 REW = {"CO": "2", "IS": "1"}                  # CO rew. 2 i IS rew. 1: rozdzielacz CO01 w garażu pod O11, pion S1 z 1.14 do wnęki SP12a, 1.13 bez pętli
-REW_ARK = {**{f"CO-{p}": "3" for p in ("1.01", "1.10", "1.11", "1.12", "1.13", "1.14", "2.01", "2.07")}, **{f"IS-{p}": "2" for p in ("1.01", "1.10", "1.12", "1.13", "1.14", "1.15")}, "IS-1.11": "3", "IE-1.02": "6", "IE-1.03": "1", "IE-1.05": "1", "IE-1.06": "1", "IE-1.07": "2", "IE-1.09": "2", "IE-1.10": "4", "IE-1.11": "2", "IE-1.15": "2"}                                 # późniejsze rewizje pojedynczych arkuszy: P-202 okap, P-203 otwór D4
+REW_ARK = {**{f"CO-{p}": "3" for p in ("1.01", "1.10", "1.11", "1.12", "1.13", "1.14", "2.01", "2.07")}, **{f"IS-{p}": "2" for p in ("1.01", "1.10", "1.12", "1.13", "1.14", "1.15")}, "IS-1.11": "4", "IS-1.07": "2", "CO-2.03": "3", "IE-1.02": "6", "IE-1.03": "2", "IE-1.05": "1", "IE-1.06": "2", "IE-1.07": "3", "IE-1.09": "2", "IE-1.10": "5", "IE-1.11": "3", "IE-1.15": "2"}                                 # późniejsze rewizje pojedynczych arkuszy: P-202 okap, P-203 otwór D4
 STADIUM = "BRAMKA 3 — PROJEKT INSTALACJI — DO UZGODNIEŃ BRANŻOWYCH"
 RZ = (24, 72, 536, 474)                      # rzutnia: x, y, szer., wys. [mm]
 XT, WT = 572, 259                            # kolumna tabel
@@ -657,7 +657,7 @@ def ie(pom):
     ob = sorted({p["obw"].split()[0] for p in L.values() if p["obw"].split()[0] in OBW} | {q for p in L.values() for q in p["obw"].replace("/", " ").split() if q in OBW})
     if ob:
         y = r.tabela(XT, y, [("Obwód", 26), ("Odbiór", 96), ("Zabezpieczenie", 30), ("Ochrona RCD", 48), ("Przewód", 34), ("P kW", 25)], [(q, OBW[q]["Odbiór"].replace(" [rev2]", ""), OBW[q]["Zabezp."], OBW[q]["RCD / grupa"], OBW[q]["Kabel"], OBW[q]["P [kW]"]) for q in ob], h, .55, "Obwody, rev2 ze zmianami P-227") - 5
-    uw = {"1.03": "GN3 i GN4 wymagają IP44 i dostępu po wyjęciu kosza 4. Pr-LED i Pr-LED2 mają wspólny zasilacz lokalny. PS24 z wentylacją szafy.",
+    uw = {"1.03": "GN3 i GN4 wymagają IP44 i dostępu po wyjęciu kosza 4. Pr-LED i Pr-LED2 mają wspólny zasilacz lokalny. PS24 z wentylacją szafy. W RPral dwa łączniki RĘKA, po 1 M: hol K4 równolegle do IO1.DO02 i łazienka Ł1 równolegle do IO2.DO01, na wypadek awarii sterownika (P-235).",
           "1.06": "Punkty z gwiazdką to propozycje do koncepcji D3–D5. Są w bazie domu, mogą się zmienić po akceptacji pokoju.", "1.07": "Punkty z gwiazdką to propozycje do koncepcji D3–D5. Są w bazie domu, mogą się zmienić po akceptacji pokoju. Adresy według P-211, PWM3 to nowy moduł w RPral.",
           "1.09": "GN85 na lampki świąteczne włącza scena przez przekaźnik 16 A (P-216). Arkusz uzupełnia IE-1.09 S1 o gniazda, sieć, napędy i trasy. Oprawy i sceny według S1.", "1.05": "Arkusz pokazuje komplet punktów z bazy razem z sondą podłogową TP02 i kamerą CAM03. Strefy ochronne i szczegóły opraw według IE-1.05. Adresy RPral według P-211.",
           "1.10": "GN84 na lampki świąteczne włącza scena przez przekaźnik 16 A (P-216). HA1 to główny panel domu, także domofon furtki (P-233). KL25: Gotowanie, Nastrój, Osłony, Wietrzenie (P-231). N7 nie zjeżdża przy otwartych drzwiach tarasowych. Komplet punktów z bazy. Obwody i sceny oświetlenia oraz obliczenia światła według P4-13.", "1.11": "Komplet punktów z bazy. KL26: k1 Gotowanie, k2 wyłącz kuchnię. Temperaturę strefy dziennej mierzą TS08 i TS09, tu tylko czujnik podłogowy TP05. Obwody i sceny oświetlenia oraz obliczenia światła według P4-13.",

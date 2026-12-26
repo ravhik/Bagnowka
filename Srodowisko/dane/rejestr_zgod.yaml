@@ -51,9 +51,9 @@ zgody:
     kto: "projektant wentylacji"
     dlaczego: "AirFryer i mikrofalówka oddają do ok. 2 kW w 4,8 m²."
     podstawa: "PW IS: 20 m³/h; dopływ szczeliną 10 mm pod drzwiami, 79 cm²"
-    rekomendacja: "Nawiewnik regulowany z przełączaniem na 50 m³/h"
+    rekomendacja: "Stałe 50 m³/h, kuchnia 80 zamiast 110, razem bez zmian (P-237)"
     alternatywa: "20 m³/h bez zmian; AirFryer używany przy uchylonych drzwiach albo na blacie przy płycie pod okapem (GN23)"
-    baza: "20 m³/h wg PW IS"
+    baza: "50 m³/h, bilans domu 505/505 (P-237)"
     termin: "przed zamówieniem centrali i kanałów"
   - id: Z-7
     sprawa: "Okap: przepust Ø220 w stropie i otwór Ø180 na nawiew Ø160 w ścianie zachodniej"

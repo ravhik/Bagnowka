@@ -13,7 +13,7 @@ meble:
   D08: [fotel, 3690, -6370, 570, 570, 920, W, Fotel obrotowy, 850]
   D09: [dywan, 4420, -7300, 2300, 1280, 12, S, Tkanie • glina, 750]
 wentylacja:
-  N-2.02: [4900, -7590]
+  N-2.02: [4300, -7590]
 punkty:
   P2:
     xyz: [5600, -8220, 2120]

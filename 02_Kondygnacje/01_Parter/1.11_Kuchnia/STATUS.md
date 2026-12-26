@@ -15,8 +15,11 @@
 
 ## Decyzje inwestora · 26.12.2026
 
-- Podłoga: płytki (P-220). Oś przepustu okapu 2910 / −12270, [IS-1.11 K1](03_instalacje/IS-1.11_K1_Woda_Kanalizacja_Rekuperacja.pdf) rewizja 3 (P-225).
+- Podłoga: płytki (P-220). Oś przepustu okapu 2910 / −12270, [IS-1.11 K1](03_instalacje/IS-1.11_K1_Woda_Kanalizacja_Rekuperacja.pdf) rewizja 4 (P-225).
 - Włącznik KL25 przy schodach steruje kuchnią i jadalnią, KL26 przy drzwiach tarasowych ma dwa klawisze: Gotowanie i wyłączenie kuchni (P-231).
 - Klawisz Wietrzenie włącza 3. bieg rekuperatora na 30 minut (P-231).
 - W kuchni nie ma czujnika temperatury w ścianie, tylko czujnik podłogowy TP05 (P-231).
 - Dzwonek furtki i drzwi słychać w głośnikach kuchni i tarasu, w nocy tylko na panelu i telefonach. Godziny 22–7 to założenie (P-233).
+- Lampy i czujniki pod sufitem natynkowe, tuby ok. 12 cm. W stropie tylko otwory na kable (P-234). Lampa nad kącikiem kawowym usunięta, bo zahaczała o klapę szafki. Blat ma obliczeniowo ok. 780 lx, równomierność 0,61.
+- Rekuperacja: wywiew 80 m³/h, 3 kanały (P-237).
+- Lampy Ku4 można zapalić łącznikiem RĘKA w R-AUT, gdy zawiedzie sterownik (P-235).

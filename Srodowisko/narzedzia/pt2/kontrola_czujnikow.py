@@ -81,6 +81,55 @@ def sprawdz(P):
     return out
 
 
+
+def sprawdz_poddasze(pokoje=None, bud=None):
+    """Te same reguły dla TS12–TS16 (P-238). pokoje: {'2.03': pokoj.yaml, …}."""
+    import math
+
+    import yaml
+    czyt = lambda p: yaml.safe_load(p.read_text(encoding='utf8'))
+    bud = bud or czyt(ROOT / '01_Baza_Domu/budynek.yaml')
+    pokoje = pokoje or {p.parent.name[:4]: czyt(p) for p in sorted((ROOT / '02_Kondygnacje/02_Poddasze').glob('2.0*/pokoj.yaml'))}
+    pr = lambda r: box(min(r[0], r[2]), min(r[1], r[3]), max(r[0], r[2]), max(r[1], r[3]))
+    okna = {k: pr(o['rect']) for k, o in bud['otwory'].items() if o['kond'] == 1 and o['typ'] == 'okno'}
+    zewn = unary_union([pr(r) for s in bud['sciany'].values() if s['kond'] == 1 and s['klasa'] == 'zewn' for r in s['rdzen']])
+    limity = {'sauna': 1000, 'grzejnik': 1000, 'prysznic': 500, 'lustro': 300}
+    out = []
+    for pom, y in pokoje.items():
+        for k, a in y['punkty'].items():
+            if not k.startswith('TS') or k == 'TS11':                         # TS11 tylko mierzy
+                continue
+            q, z = Point(a['xyz'][:2]), a['xyz'][2]
+            d = lambda opis, reg='CT-03': out.append((k, reg, opis))
+            if not 1450 <= z <= 1500:
+                d(f'oś {z} mm', 'CT-02')
+            if q.distance(zewn) < 60:
+                d('ściana zewnętrzna', 'CT-01')
+            for n, b in okna.items():
+                if q.distance(b) < 1000:
+                    d(f'{n} w odległości {q.distance(b):.0f} mm (< 1000)')
+            for n, m in y['meble'].items():
+                b = box(m[1], m[2], m[1] + m[3], m[2] + m[4])
+                if q.distance(b) < limity.get(m[0], 0):
+                    d(f'{n} w odległości {q.distance(b):.0f} mm (< {limity[m[0]]})')
+                if m[5] > z and b.buffer(-1).intersects(q.buffer(20)):
+                    d(f'za meblem {n}', 'CT-04')
+            for n, xy in (y.get('wentylacja') or {}).items():
+                if n.startswith('N-') and math.dist(xy, a['xyz'][:2]) < 1000:
+                    d(f'nawiew {n} obok')
+            for n, p in y['punkty'].items():
+                if n.startswith('W17') and math.dist(p['xyz'][:2], a['xyz'][:2]) < 800:
+                    d(f'klimatyzator {n} obok')
+            for n, o in bud['otwory'].items():
+                s = o.get('skrzydlo')
+                if o['kond'] != 1 or not s:
+                    continue
+                (zx, zy), L, (ex, ey) = s['zawias'], s['szer'], {'N': (0, 1), 'S': (0, -1), 'E': (1, 0), 'W': (-1, 0)}[s['kier']]
+                if LineString([(zx, zy), (zx + ex * L, zy + ey * L)]).distance(q) < 100:
+                    d(f'za otwartym skrzydłem {n}', 'CT-04')
+    return out
+
+
 if __name__ == '__main__':
     P = json.loads(BAZA.read_text(encoding='utf8'))['punkty']
     w = sprawdz(P)

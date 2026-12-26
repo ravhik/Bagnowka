@@ -68,4 +68,4 @@ Nawiew obok wejścia odsunięty od szafy. Rozdzielić strugę ku O8 i w środek 
 
 | Terminal | PW XY | PD10 XY | m³/h | Przewody |
 | --- | --- | --- | --- | --- |
-| N-2.02 | [5000.0, -6200.0] | [4900, -7590] | 40 | 2 × Ø90 okrągła w poddaszu |
+| N-2.02 | [5000.0, -6200.0] | [4300, -7590] | 40 | 2 × Ø90 okrągła w poddaszu |

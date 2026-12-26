@@ -374,9 +374,9 @@
       "IO1.DO01 (Ku1)",
       "RA-Q02",
       "C087",
-      "Linia blatu; oś zlewu 80 = oś okna O1",
+      "Tuba natynkowa, wys. ok. 120 mm. Linia blatu; oś zlewu 80 = oś okna O1",
       "R-AUT",
-      "P4 F",
+      "P-234",
       "230 V, zasilacz w oprawie, przekaźnik IO1.DO01"
     ],
     "Ku1b": [
@@ -388,9 +388,9 @@
       "IO1.DO01 (Ku1)",
       "RA-Q02",
       "C345",
-      "Linia blatu; oś szafki 60 między zlewem a płytą — główny blat roboczy",
+      "Tuba natynkowa, wys. ok. 120 mm. Linia blatu; oś szafki 60 między zlewem a płytą — główny blat roboczy",
       "R-AUT",
-      "P4 F",
+      "P-234",
       "230 V, przelotowo z Ku1c"
     ],
     "Ku1a": [
@@ -402,9 +402,9 @@
       "IO1.DO01 (Ku1)",
       "RA-Q02",
       "C344",
-      "Linia blatu; oś szafki 60 przy płycie od płd.; nad płytą (−11,97…−12,57) tylko światło okapu",
+      "Tuba natynkowa, wys. ok. 120 mm. Linia blatu; oś szafki 60 przy płycie od płd.; nad płytą (−11,97…−12,57) tylko światło okapu",
       "R-AUT",
-      "P4 F",
+      "P-234",
       "230 V, przelotowo z Ku1b"
     ],
     "Ku2": [
@@ -444,9 +444,9 @@
       "IO1.DO03",
       "RA-Q02",
       "C102",
-      "downlight 60° • Geometryczny środek pola manewrowego garderoby 1.12 (oś x 8,01; 440 mm od CZ3, 410 mm od wywiewu W-1.12)",
+      "tuba natynkowa 60°, wys. ok. 120 mm • Geometryczny środek pola manewrowego garderoby 1.12 (oś x 8,01; 440 mm od CZ3, 410 mm od wywiewu W-1.12)",
       "R-AUT",
-      "Wersja 3 v5",
+      "P-234",
       "—"
     ],
     "Śl2": [
@@ -850,7 +850,7 @@
       "IO1.DI06 + PWM2.IN5",
       "— (SELV 24 V z PS24)",
       "C004",
-      "Czujnik obecności mmWave/HF 24 V DC, sufitowy na osi x 10,70 w połowie między K1a i K1b (600 mm odstępu) → K1/K2 dzień-noc",
+      "Czujnik obecności mmWave/HF 24 V DC, natynkowy sufitowy na osi x 10,70 w połowie między K1a i K1b (600 mm odstępu) → K1/K2 dzień-noc",
       "RPral",
       "Wersja 3 v5",
       "—"
@@ -878,7 +878,7 @@
       "IO2.DI09",
       "— (SELV 24 V z PS24)",
       "C043",
-      "czujnik obecności garderoby w osi przejścia",
+      "czujnik obecności garderoby w osi przejścia, natynkowy",
       "RPral",
       "1.06 / 1.07 rev. 4, propozycja D3–D5",
       "—"
@@ -920,7 +920,7 @@
       "IO2.DI12",
       "— (SELV 24 V z PS24)",
       "C385",
-      "PIR kierunkowy (nie-alarmowy) przejścia sypialni 24 V, NO → SM5",
+      "PIR kierunkowy (nie-alarmowy) przejścia sypialni 24 V, NO → SM5, natynkowy",
       "RPral",
       "rev2",
       "—"
@@ -934,7 +934,7 @@
       "IO1.DI07 + PWM1.IN4",
       "— (SELV 24 V z PS24)",
       "C080",
-      "Czujnik obecności mmWave/HF 24 V DC, wyjście NO, regulacja zasięgu i progu jasności, puszka sufitowa Ø60 → J2 schody dzień-noc",
+      "Czujnik obecności mmWave/HF 24 V DC, wyjście NO, regulacja zasięgu i progu jasności, natynkowy na suficie → J2 schody dzień-noc",
       "R-AUT",
       "PT01 (korekta)",
       ""
@@ -948,7 +948,7 @@
       "IO1.DI08",
       "— (SELV 24 V z PS24)",
       "C104",
-      "Czujnik obecności PIR/HF 24 V DC sufitowy na osi garderoby x 8,01 (tuż za linią drzwi przesuwnych E13) → Śl1",
+      "Czujnik obecności PIR/HF 24 V DC natynkowy sufitowy na osi garderoby x 8,01 (tuż za linią drzwi przesuwnych E13) → Śl1",
       "R-AUT",
       "Wersja 3 v5",
       "—"
@@ -3216,7 +3216,7 @@
       "wzmacniacz strefowy AUDIO-1.14",
       "—",
       "C227",
-      "Głośnik, strefa 1, lewy",
+      "Głośnik natynkowy sufitowy, strefa 1, lewy",
       "AUDIO-1.14",
       "P4 F",
       "OFC 2 × 1,5 do wzmacniacza strefowego; gong furtki i drzwi (P-233)"
@@ -3230,7 +3230,7 @@
       "wzmacniacz strefowy AUDIO-1.14",
       "—",
       "C228",
-      "Głośnik, strefa 1, prawy",
+      "Głośnik natynkowy sufitowy, strefa 1, prawy",
       "AUDIO-1.14",
       "P4 F",
       "OFC 2 × 1,5 do wzmacniacza strefowego; gong furtki i drzwi (P-233)"
@@ -3375,32 +3375,18 @@
       "Spiżarnia v3",
       "wtyczka"
     ],
-    "Ku1e": [
-      "1.11",
-      "L",
-      3000,
-      -9600,
-      2800,
-      "IO1.DO01 (Ku1)",
-      "RA-Q02",
-      "C458",
-      "Linia blatu x 3,00, rytm ok. 0,70 m; 12,5 cm przed licem szafki kącika kawowego (w E5 wypadała nad szafką)",
-      "R-AUT",
-      "P4 F",
-      "230 V, przelotowo z Ku1d"
-    ],
     "Ku1d": [
       "1.11",
       "L",
       3000,
-      -10270,
+      -10030,
       2800,
       "IO1.DO01 (Ku1)",
       "RA-Q02",
       "C457",
-      "Linia blatu; oś modułu zmywarki (−9,97…−10,57)",
+      "Tuba natynkowa, wys. ok. 120 mm. Linia blatu przy zmywarce; 3 cm poza klapą szafek kącika kawowego",
       "R-AUT",
-      "P4 F",
+      "P-234",
       "230 V, przelotowo z Ku1c"
     ],
     "Ku4a": [
@@ -3412,9 +3398,9 @@
       "IO1.DO13 (Ku4)",
       "RA-Q01",
       "C459",
-      "Oś komunikacji y −10,07, rytm 1,50 m; 0,46 m przed frontami piekarnika i lodówki; w jednej linii z wywiewem 1.11 (x 4,20)",
+      "Tuba natynkowa, wys. ok. 120 mm. Oś komunikacji y −10,07, rytm 1,50 m; 0,46 m przed frontami piekarnika i lodówki; w jednej linii z wywiewem 1.11 (x 4,20)",
       "R-AUT",
-      "P4 F",
+      "P-234",
       "230 V, przekaźnik IO1.DO13 (bez ściemniania)"
     ],
     "Ku4b": [
@@ -3426,9 +3412,9 @@
       "IO1.DO13 (Ku4)",
       "RA-Q01",
       "C460",
-      "Oś komunikacji, rytm 1,50 m — przy wejściu z płn. i końcu półwyspu",
+      "Tuba natynkowa, wys. ok. 120 mm. Oś komunikacji, rytm 1,50 m — przy wejściu z płn. i końcu półwyspu",
       "R-AUT",
-      "P4 F",
+      "P-234",
       "230 V, przelotowo z Ku4a"
     ],
     "J4a": [
@@ -3440,9 +3426,9 @@
       "DIM3.O1 (J4)",
       "RA-Q01",
       "D-J4a",
-      "Oś komunikacji, rytm 1,50 m — jeden ciąg z Ku4a i Ku4b",
+      "Tuba natynkowa, wys. ok. 120 mm. Oś komunikacji, rytm 1,50 m — jeden ciąg z Ku4a i Ku4b",
       "R-AUT",
-      "P4 F",
+      "P-234",
       ""
     ],
     "J4b": [
@@ -3454,9 +3440,9 @@
       "DIM3.O1 (J4)",
       "RA-Q01",
       "D-J4b",
-      "Oś komunikacji, rytm 1,50 m; między J4a i J4b nawiew 1.10",
+      "Tuba natynkowa, wys. ok. 120 mm. Oś komunikacji, rytm 1,50 m; między J4a i J4b nawiew 1.10",
       "R-AUT",
-      "P4 F",
+      "P-234",
       ""
     ],
     "J4c": [
@@ -3468,9 +3454,9 @@
       "DIM3.O1 (J4)",
       "RA-Q01",
       "D-J4c",
-      "Oś komunikacji, rytm 1,50 m — 0,32 m za pierwszym stopniem: oświetla wejście na schody",
+      "Tuba natynkowa, wys. ok. 120 mm. Oś komunikacji, rytm 1,50 m — 0,32 m za pierwszym stopniem: oświetla wejście na schody",
       "R-AUT",
-      "P4 F",
+      "P-234",
       ""
     ],
     "J4d": [
@@ -3482,9 +3468,9 @@
       "DIM3.O1 (J4)",
       "RA-Q01",
       "D-J4d",
-      "Przejście jadalnia–salon: 0,60 m od ściany WC (11,54); wolna także przy stole rozłożonym do 340 cm (koniec 10,25)",
+      "Tuba natynkowa, wys. ok. 120 mm. Przejście jadalnia–salon: 0,60 m od ściany WC (11,54); wolna także przy stole rozłożonym do 340 cm (koniec 10,25)",
       "R-AUT",
-      "P4 F",
+      "P-234",
       ""
     ],
     "S2a": [
@@ -3552,9 +3538,9 @@
       "IO1.DO01",
       "RPral-Q01",
       "C001",
-      "downlight 60° • Oś sufitu wiatrołapu x 10,70 (między E12a a SW09); 0,49 m od ściany Dz1 — próg, konsola E01 i twarz wchodzącego",
+      "tuba natynkowa 60°, wys. ok. 120 mm • Oś sufitu wiatrołapu x 10,70 (między E12a a SW09); 0,49 m od ściany Dz1 — próg, konsola E01 i twarz wchodzącego",
       "RPral",
-      "Wersja 3 v5",
+      "P-234",
       "—"
     ],
     "K1b": [
@@ -3566,23 +3552,23 @@
       "IO1.DO01",
       "RPral-Q01",
       "D-K1b",
-      "downlight 60° • Oś sufitu x 10,70, y −6,60 — naprzeciw dużego lustra 1100 mm i frontu szafy E12a (rytm 1200 mm)",
+      "tuba natynkowa 60°, wys. ok. 120 mm • Oś sufitu x 10,70, y −6,60 — naprzeciw dużego lustra 1100 mm i frontu szafy E12a (rytm 1200 mm)",
       "RPral",
-      "Wersja 3 v5",
+      "P-234",
       "—"
     ],
     "K1c": [
       "1.01",
       "L",
       10700,
-      -7850,
+      -7625,
       2800,
       "IO1.DO01",
       "RPral-Q01",
       "D-K1c",
-      "downlight 60° • Oś sufitu x 10,70, y −7,85 — strefa przejścia przy ściance loftowej E06 (rytm 1250 mm; wywiew W-1.01 w połowie)",
+      "tuba natynkowa 60°, wys. ok. 120 mm • Oś sufitu x 10,70, y −7,625: poza łukiem drzwi loftowych E06 (R 950, wys. 2760) i 0,40 m od wywiewu W-1.01",
       "RPral",
-      "Wersja 3 v5",
+      "P-234",
       "—"
     ],
     "K1d": [
@@ -3594,9 +3580,9 @@
       "IO1.DO01",
       "RPral-Q01",
       "D-K1d",
-      "downlight 60° • Środek przedsionka do garażu D-1.15a (między SW02, Dz1 i szafką na buty E12b z łukiem R240)",
+      "tuba natynkowa 60°, wys. ok. 120 mm • Środek przedsionka do garażu D-1.15a (między SW02, Dz1 i szafką na buty E12b z łukiem R240)",
       "RPral",
-      "Wersja 3 v5",
+      "P-234",
       "—"
     ],
     "Ł1a": [
@@ -3664,9 +3650,9 @@
       "IO2.DO03",
       "RPral-Q03",
       "C354",
-      "downlight 60° • Oś przejścia garderoby (fronty −11,80 / −12,68) = oś drzwi z sypialni; 0,44 m od frontów — światło na fronty i półki; wywiew między oprawami",
+      "tuba natynkowa 60°, wys. ok. 120 mm • Oś przejścia garderoby (fronty −11,80 / −12,68) = oś drzwi z sypialni; 0,44 m od frontów — światło na fronty i półki; wywiew między oprawami",
       "RPral",
-      "E4B / PT01",
+      "P-234",
       "—"
     ],
     "Ga3b": [
@@ -3678,49 +3664,49 @@
       "IO2.DO03",
       "RPral-Q03",
       "D-Ga3b",
-      "downlight 60° • Oś przejścia, symetrycznie do wywiewu (0,52 m); przy oknie wsch.",
+      "tuba natynkowa 60°, wys. ok. 120 mm • Oś przejścia, symetrycznie do wywiewu (0,52 m); przy oknie wsch.",
       "RPral",
-      "E4B / PT01",
+      "P-234",
       "—"
     ],
     "SM1a": [
       "1.07",
       "L",
-      14860,
+      14920,
       -10850,
       2800,
       "DIM1.O1 (SW1 ← IO2.DO09)",
       "RPral-Q03",
       "C044",
-      "downlight 60° • Wspólna oś przejścia i pasa przed łóżkiem x 14,86: środek przejścia front szafy (14,37) – ściana (15,46) = 14,92, środek pasa komoda (14,14) – łóżko (15,46) = 14,80; 0,85 m za drzwiami",
+      "tuba natynkowa 60°, wys. ok. 120 mm • Oś przejścia x 14,92 między szafą (14,37) a ścianą (15,46); poza zasięgiem skrzydeł szafy (14,82); 0,85 m za drzwiami",
       "RPral",
-      "E4B / PT01",
+      "P-234",
       "—"
     ],
     "SM1b": [
       "1.07",
       "L",
-      14860,
+      14920,
       -12240,
       2800,
       "DIM1.O1 (SW1 ← IO2.DO09)",
       "RPral-Q03",
       "D-SM1b",
-      "downlight 60° • Oś przejścia; y = oś drzwi do garderoby (−11,83…−12,64)",
+      "tuba natynkowa 60°, wys. ok. 120 mm • Oś przejścia; y = oś drzwi do garderoby (−11,83…−12,64)",
       "RPral",
-      "E4B / PT01",
+      "P-234",
       "—"
     ],
     "SM1c": [
       "1.07",
       "L",
-      14860,
+      14920,
       -14400,
       2800,
       "DIM1.O1 (SW1 ← IO2.DO09)",
       "RPral-Q03",
       "D-SM1c",
-      "downlight w strop (puszka przed betonowaniem)",
+      "tuba natynkowa 60°, wys. ok. 120 mm",
       "RPral",
       "1.06 / 1.07 rev. 4, propozycja D3–D5",
       "—"
@@ -3728,13 +3714,13 @@
     "SM1d": [
       "1.07",
       "L",
-      14860,
+      14920,
       -16400,
       2800,
       "DIM1.O1 (SW1 ← IO2.DO09)",
       "RPral-Q03",
       "D-SM1d",
-      "downlight w strop",
+      "tuba natynkowa 60°, wys. ok. 120 mm",
       "RPral",
       "1.06 / 1.07 rev. 4, propozycja D3–D5",
       "—"
@@ -3929,7 +3915,7 @@
       1100,
       "k1→IO1.DI09 (równolegle z CZ4)",
       "— (SELV 24 V z PS24)",
-      "C108-NEW",
+      "C484",
       "Przycisk 1-klawiszowy 24 V na ścianie SW05a przy wejściu (poza strefą skrzydła pivotowego): ręczne zał./wył. Sp1+Sp2",
       "R-AUT",
       "Spiżarnia v4",
@@ -4455,18 +4441,6 @@
     ]
   },
   "oprawy": {
-    "Ku1e": [
-      "1.11",
-      "OSW-DL-36",
-      900,
-      "wg DTR",
-      "3000 K",
-      "≥ 95, R9 > 50",
-      "IP20",
-      "IO1.DO01 (Ku1)",
-      "RA-Q02",
-      "Linia blatu x 3,00, rytm ok. 0,70 m; 12,5 cm przed licem szafki kącika kawowego (w E5 wypadała nad szafką)"
-    ],
     "Ku1d": [
       "1.11",
       "OSW-DL-36",
@@ -4477,7 +4451,7 @@
       "IP20",
       "IO1.DO01 (Ku1)",
       "RA-Q02",
-      "Linia blatu; oś modułu zmywarki (−9,97…−10,57)"
+      "Linia blatu przy zmywarce; 3 cm poza klapą szafek kącika kawowego"
     ],
     "Ku1c": [
       "1.11",
@@ -4769,7 +4743,7 @@
     ],
     "K1a": [
       "1.01",
-      "downlight 60°",
+      "tuba natynkowa 60°",
       "800",
       "10,0",
       "3000 K",
@@ -4781,7 +4755,7 @@
     ],
     "K1b": [
       "1.01",
-      "downlight 60°",
+      "tuba natynkowa 60°",
       "800",
       "10,0",
       "3000 K",
@@ -4793,7 +4767,7 @@
     ],
     "K1c": [
       "1.01",
-      "downlight 60°",
+      "tuba natynkowa 60°",
       "800",
       "10,0",
       "3000 K",
@@ -4801,11 +4775,11 @@
       "IP20",
       "IO1.DO01",
       "RPral-Q01",
-      "Oś drzwi, rytm 1,30 m; pufa (−7,21…−7,65) i przejście do holu; wywiew 1.01 (−7,40) w osi między K1b i K1c"
+      "Oś drzwi; pufa (−7,21…−7,65) i dojście do holu; poza łukiem skrzydła E06, 0,40 m od wywiewu W-1.01 (−7,225)"
     ],
     "K1d": [
       "1.01",
-      "downlight 60°",
+      "tuba natynkowa 60°",
       "700",
       "8,8",
       "3000 K",
@@ -4973,7 +4947,7 @@
     ],
     "Ga3a": [
       "1.06",
-      "downlight 60°",
+      "tuba natynkowa 60°",
       "800",
       "10,0",
       "3000 K",
@@ -4985,7 +4959,7 @@
     ],
     "Ga3b": [
       "1.06",
-      "downlight 60°",
+      "tuba natynkowa 60°",
       "800",
       "10,0",
       "3000 K",
@@ -4997,7 +4971,7 @@
     ],
     "SM1a": [
       "1.07",
-      "downlight 60°",
+      "tuba natynkowa 60°",
       "700",
       "8,8",
       "2700 → 1800 K (dim-to-warm)",
@@ -5005,11 +4979,11 @@
       "IP20",
       "DIM1.O1 (SW1 ← IO2.DO09)",
       "RPral-Q03",
-      "Wspólna oś przejścia i pasa przed łóżkiem x 14,86: środek przejścia front szafy (14,37) – ściana (15,46) = 14,92, środek pasa komoda (14,14) – łóżko (15,46) = 14,80; 0,85 m za drzwiami"
+      "Oś przejścia x 14,92 między szafą (14,37) a ścianą (15,46); poza zasięgiem skrzydeł szafy; 0,85 m za drzwiami"
     ],
     "SM1b": [
       "1.07",
-      "downlight 60°",
+      "tuba natynkowa 60°",
       "700",
       "8,8",
       "2700 → 1800 K (dim-to-warm)",
@@ -5021,7 +4995,7 @@
     ],
     "SM1c": [
       "1.07",
-      "downlight 60°",
+      "tuba natynkowa 60°",
       "700",
       "8,8",
       "2700 → 1800 K (dim-to-warm)",
@@ -5033,7 +5007,7 @@
     ],
     "SM1d": [
       "1.07",
-      "downlight 60°",
+      "tuba natynkowa 60°",
       "700",
       "8,8",
       "2700 → 1800 K (dim-to-warm)",
@@ -5093,7 +5067,7 @@
     ],
     "Śl1": [
       "1.12",
-      "downlight 60°",
+      "tuba natynkowa 60°",
       "1800",
       "22,5",
       "3000 K",

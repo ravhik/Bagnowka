@@ -18,7 +18,7 @@ meble:
   A15: [roslina, 11770, -5660, 300, 300, 590, W, Kalatea kompaktowa • donica Ø220, null]
 wentylacja:
   W-2.03: [11050, -7410]
-  W-2.03S: [8700, -8145]
+  W-2.03S: [9550, -8145]
 punkty:
   ŁP2.03.02:
     xyz: [11600, -7030, 2500]
@@ -139,12 +139,14 @@ punkty:
     kabel: [C361, —, —]
     funkcja: Mata antyparowa za lustrem — z puszki lustra ŁP2.03.04
   TS13:
-    xyz: [10010, -8304, 1500]
+    xyz: [7815, -5550, 1500]
     grupa: K
     obwod: — (24 V z LS)
     ster: → LS03 strefa Z2 (sterujący)
     kabel: [C159, 'YTKSY 2×2×0,8', '9']
     funkcja: Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z2 (2.03) [rev2]
+    bylo_PD09: [10010, -8304, 1500]
+    cel: Ściana działowa przy lustrze, 1,35 m od sauny. Poprzednie miejsce było w szczelinie między sauną a drzwiami (P-238).
   TP06:
     xyz: [10500, -6400, -12]
     grupa: K

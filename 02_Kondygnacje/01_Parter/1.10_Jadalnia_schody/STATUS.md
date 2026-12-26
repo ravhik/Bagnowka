@@ -27,3 +27,5 @@
 - Czujnik temperatury ukryty w puszce za zaślepką ze szczelinami, bez pokrętła (P-231): TS09 na ścianie WC. Strefa dzienna grzeje według średniej z TS08 i TS09, co listwa LS01 musi obsłużyć.
 - Programy sterowania: [SmartHome_ESPHome](03_instalacje/SmartHome_ESPHome). Skompilowane, nie sprawdzone na urządzeniach.
 - Panel HA1 jest też domofonem furtki: obraz, rozmowa, przycisk otwarcia. Musi mieć mikrofon i głośnik. Puszka WD1 usunięta razem z przewodem (P-233).
+- Lampy i czujniki pod sufitem natynkowe, tuby ok. 12 cm. W stropie tylko otwory na kable (P-234).
+- Przejście przy schodach można zapalić przyciskiem RĘKA w R-AUT, gdy zawiedzie sterownik (P-235).

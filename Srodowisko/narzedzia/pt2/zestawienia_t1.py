@@ -428,7 +428,7 @@ CHECKS=[
  ('K09','WS','CWU','Próba wydatku dwóch deszczownic, czasu dogrzania i cyrkulacji. Uzgodnić ochronę przeciwoparzeniową, higienę, temperatury i reżim okresowy.'),
  ('K10','WS','WM / W7','Próba ciśnienia dynamicznego z filtrem i ZM, dobór zabezpieczenia przed przepływem zwrotnym i dostęp do plomb oraz obejścia serwisowego.'),
  ('K11','WS','Odpływy','Zalać posadzkę próbnie. Kontrola spadków i szczelności, próba popłuczyn, skroplin i odwodnienia ZS1. Brak drogi glikolu do kanalizacji.'),
- ('K12','WS','Wentylacja','30 m³/h do wywiewu z zamkniętymi D3. Transfer czysty, brak przepływu z garażu. Test dźwięku i bilansu 480/480.'),
+ ('K12','WS','Wentylacja','30 m³/h do wywiewu z zamkniętymi D3. Transfer czysty, brak przepływu z garażu. Test dźwięku i bilansu 505/505, bez kabiny sauny 480/480.'),
  ('K13','WE','Projekt ochrony','Schemat jednokreskowy, zwarcia, selektywność, PE, GSU, rozdział neutralnych, RCD, SPD, obciążalność, spadki i warunki wyłączenia dla sieci i EPS.'),
  ('K14','WE / WS','W5, W6 i RA-Q10','Potwierdzić schemat z NIBE. Na EPS brak grzania oporowego również po restarcie i w trybie awaryjnym. Obwody oznaczone i odłączalne.'),
  ('K15','WE','Prefabrykacja','Rysunek aparatów i zacisków, zapas, straty cieplne, dostęp do baterii, opis rozłączników, próby producenta szafy i pomiary odbiorcze.'),
@@ -441,6 +441,7 @@ CHECKS=[
  ('K22','IT','Monitoring','Weryfikacja pola kamer w nocy, masek prywatności, braku ruchu kamer do Internetu, eksportu nagrania i rzeczywistej retencji.'),
  ('K23','IT / audio','Nagłośnienie','Polaryzacja, impedancja, tryb mono AU03 bez mostkowania. Niezależne próby stref i grupowania również po zaniku Internetu.'),
  ('K24','SH','L0 i L1','Odciąć HA, potem LAN. Sprawdzić przyciski, blokady napędów, światło, alarm, ogrzewanie, limit poboru i powrót zasilania bez samoczynnego otwarcia W7.'),
+ ('K27','WE / SH','Awaria sterownika','Wyłączyć kolejno RPral/IO1, RPral/IO2 i R-AUT/IO1. Zapalić ręcznie hol, łazienkę, kuchnię i przejście przy schodach. Wgrać program do zapasowego boneIO i sprawdzić zamianę.'),
  ('K26','WS / WE','OC, TD i OD','Sprawdzić szczelność obu tac, próbę z właściwym medium, alarm oraz przerwę czujnika, osłonę pełną i odprowadzenie kontrolowane przy ściągniętym napięciu. Ocena IP w stanie pracy.'),
  ('K25','IT / WS','Ciepło','Obciążenie równoczesne, pomiar T/RH na wlocie i wylocie, zabrudzenie filtra, awaria AC-T, zrzut poza EPS, skropliny i alarm lokalny.')
 ]

@@ -163,6 +163,14 @@ kontrola_dostepu:
   zamowic_z_drzwiami: [zamek motoryczny, przepust kablowy, miejsce i podejście pod czytnik]
   sprawdzic: ["powrót muzyki po gongu na wzmacniaczach WiiM", "działanie czytnika bez internetu wg karty producenta", "wejście przy uzbrojonym alarmie z instalatorem SATEL"]
   przyklad_czytnika: "ekey xLine z klawiaturą; integracja https://www.home-assistant.io/integrations/ekeybionyx/"
+# Światło przy awarii sterownika (P-235). Łączniki w rozdzielnicach, normalnie wyłączone, opis: RĘKA.
+awaria_sterownika:
+  zapas: {typ: boneIO ESP 32x10A, szt: 1, miejsce: "szafa IT w 1.14, opisane pudełko", programy: "kopie ESPHome wszystkich modułów na NAS i na nośniku w szafie IT", zamiana: "wgrać program uszkodzonego modułu, przełożyć złącza"}
+  reka:
+    K4:  {szafa: RPral, rownolegle: IO1.DO02, obwod: RPral-Q01, aparat: "łącznik 1P 16 A, 1 M", swiatlo: hol 1.02}
+    Ł1:  {szafa: RPral, rownolegle: IO2.DO01, obwod: RPral-Q03, aparat: "łącznik 1P 16 A, 1 M", swiatlo: łazienka 1.05}
+    Ku4: {szafa: R-AUT, rownolegle: IO1.DO13, obwod: RA-Q01, aparat: "łącznik 1P 16 A, 1 M", swiatlo: kuchnia 1.11}
+    J4:  {szafa: R-AUT, rownolegle: IO1.DO12, obwod: RA-Q01, aparat: "przycisk 1 NO, 1 M, na wejście SW1 ściemniacza", swiatlo: "przejście i schody 1.10; działa, gdy sprawny jest ściemniacz DIM3"}
 # Zmiany względem Obwody.csv i Kable.csv rev2 (P-227). Dobór potwierdza projektant elektryk.
 obwody_zmiany:
   RA-Q01: {Odbiór: "Oświetlenie 1.09/1.10: S1, S2, J1, LZ-S, LZ-J, panel HA1 (rezerwa)"}
@@ -177,6 +185,7 @@ kable_nowe:
   C481: YDYp 3×1,5
   C482: U/UTP Cat.6
   C483: YTKSY 2×2×0,8
+  C484: U/UTP Cat.6
 pytania_inwestora:
   krytyczne:
   - id: Q-K1

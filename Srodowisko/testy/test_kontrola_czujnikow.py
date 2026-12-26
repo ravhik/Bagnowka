@@ -31,6 +31,14 @@ class Czujniki(unittest.TestCase):
         z[3] = -10300
         self.assertIn('TS09', {w[0] for w in KC.sprawdz({**P, 'TS09': z})})
 
+    def test_poddasze(self):
+        """P-238: TS13 stał w szczelinie między sauną a drzwiami."""
+        import yaml
+        self.assertEqual(KC.sprawdz_poddasze(), [])
+        y = yaml.safe_load(next((S.parent / '02_Kondygnacje/02_Poddasze').glob('2.03*/pokoj.yaml')).read_text(encoding='utf8'))
+        y['punkty']['TS13']['xyz'] = [10010, -8304, 1500]
+        self.assertTrue(any('A01' in w[2] for w in KC.sprawdz_poddasze({'2.03': y})))
+
     def test_panele(self):
         self.assertEqual(P['HA1'][2:5], [11525, -10500, 1450])
         self.assertFalse({'PN2', 'PN3', 'HA1-R', 'TS10'} & set(P))

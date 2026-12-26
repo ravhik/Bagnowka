@@ -438,7 +438,7 @@ def swiatla(scena_n):
             m = math.log(.5) / math.log(math.cos(math.radians(q["rozsyl"] / 2)))
             I0 = q["lm"] * p * .8 * (m + 1) / (2 * math.pi)
             cel = [v * MM for v in q["cel"]] if q.get("cel") else (x, y, 0)
-            lampa(q["id"], "SPOT", (x, y, z - .03), 4 * math.pi * I0 / 683, kel, cel, spot_size=math.radians(min(165, q["rozsyl"] * 2.1)), spot_blend=1.0, shadow_soft_size=.03)
+            lampa(q["id"], "SPOT", (x, y, z - .124), 4 * math.pi * I0 / 683, kel, cel, spot_size=math.radians(min(165, q["rozsyl"] * 2.1)), spot_blend=1.0, shadow_soft_size=.03)
         else:
             dl = {"OSW-LIN-160": 1.58, "OSW-LIN-150": 1.48, "OSW-LIN-130": 1.28, "OSW-TUBA-140": 1.38, "OSW-TUBA-130": 1.28, "OSW-KLOSZ-60": .47, "OSW-NAT-56": .54}[q["typ"]]
             r = math.radians(q["rot"])

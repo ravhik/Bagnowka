@@ -10,7 +10,7 @@
   - `07b_Sypialnia_Lozko_Wieczor` — boazeria z LED SM8, kinkiety, wiszące szafki nocne;
   - `07c_Przejscie_LED_nocny` — noc: LED w cokole szafy i pod konsolą (PIR08);
   - `07d_Sypialnia_Dzien`, `07e_Przejscie_Szafa_Dzien` — dzień;
-- **Bramka 3 — Instalacje (`03_instalacje/`):** arkusze K1 niżej, do uzgodnień po akceptacji Bramek 1 i 2. Propozycje zmian 29 punktów są w `syp_dane.PUNKTY` i na rzucie; `punkty_parter_baza.json` bez zmian.
+- **Bramka 3 — Instalacje (`03_instalacje/`):** arkusze K1 niżej, do uzgodnień po akceptacji Bramek 1 i 2. Propozycje zmian 29 punktów są w `syp_dane.PUNKTY`, na rzucie i w bazie punktów.
 
 ## Rozwiązanie (skrót)
 - **Ściana TV (rev. 4, decyzje inwestora 2026-12-19):**
@@ -52,3 +52,4 @@
 
 - Tablet PN2 usunięty razem z przewodem, bez zaślepki (P-231).
 - Czujnik temperatury ukryty w puszce za zaślepką ze szczelinami, bez pokrętła (P-231): TS06 w murowanej ścianie SW15.
+- Lampy i czujniki pod sufitem natynkowe, tuby ok. 12 cm. W stropie tylko otwory na kable (P-234). Rząd lamp odsunięty od skrzydeł szafy na X 14920. Nawiew N-1.07 w tej samej linii.

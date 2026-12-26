@@ -18,9 +18,9 @@ def publ():
         ['Ograniczenia','Bez sprawdzenia DTR, przejść, próby wodnej, pełnego sprężu i projektu ochrony elektrycznej nie zwalniać do realizacji.']
         ],[31,115])
     ark('KS1','ID|DN PW|Start X|Start Y|L rzutu mm|Spadek %|Różnica mm|Oś przyboru H mm|Oś koniec H|Z koniec|Spód ponad stropem mm',
-        [[k,next(a['dn'] for a in ins['fix'] if a['id']==k),*v[0],LineString(v).length,2,LineString(v).length*.02,C['os_odplywu'][k],
+        [[k,DN(k),*v[0],LineString(v).length,2,LineString(v).length*.02,C['os_odplywu'][k],
           C['os_odplywu'][k]-LineString(v).length*.02,3230+C['os_odplywu'][k]-LineString(v).length*.02,
-          230+C['os_odplywu'][k]-LineString(v).length*.02-next(a['dn']for a in ins['fix']if a['id']==k)/2]for k,v in SYSTEM['odpływy'].items()],
+          230+C['os_odplywu'][k]-LineString(v).length*.02-DN(k)/2]for k,v in SYSTEM['odpływy'].items()],
         [12,12,15,15,16,14,15,16,15,15,23])
     ark('Osie instalacji','Gałąź|Warstwa|L rzutu m|Współrzędne X,Y w mm • przebiegi wiązek bez pionów i kształtek',
         [[n,w,g.length/1000,' → '.join(f'{round(x)},{round(y)}'for x,y in g.simplify(12).coords)] for n,w,g in sieci()],[23,28,16,92])

@@ -132,7 +132,7 @@ def kontrola():
 
 # ============================================================ arkusze
 def ark(nr, tytul):
-    r = C.Rys("A1", nr, tytul, "1:50   •   osie w mm od osi 1/A, y ujemne na południe   •   rzędne od ±0,00", "Koordynacja — materiał dla konstruktora", "1:50", C.model("4"), stadium="KOORDYNACJA — DO UZGODNIENIA")
+    r = C.Rys("A1", nr, tytul, "1:50   •   osie w mm od osi 1/A, y ujemne na południe   •   rzędne od ±0,00", "Koordynacja — materiał dla konstruktora", "1:50", C.model("5"), stadium="KOORDYNACJA — DO UZGODNIENIA")
     r.rzutnia(24, 82, 404, 470, (9050, -8800), SC)
     r.polnoc(412, 538, 6)
     r.podzialka(30, 66, SC, 5)
@@ -232,7 +232,7 @@ def ot2():
                            ("Lampy", "Lampy i czujniki są natynkowe, bez puszek w betonie (P-229). Potrzebny jest tylko otwór na kabel. Można go wywiercić po betonowaniu, jeśli konstruktor na to pozwoli (K-05)."),
                            ("Gabinet 1.04", "Tuleje T1–T15 według IE-1.04, razem z zejściami do gniazd i łączników."),
                            ("Czego brakuje", "Zejść kabli do gniazd i łączników w pozostałych pokojach jeszcze nie rozmieszczono. Będą przy ścianach. Garaż ma osobny stropodach, bez tych tulei. Kamery na elewacji i lampa schodów J2 dostają kable przez ścianę."),
-                           ("WC 1.08", "Dwa punkty według bieżącej bazy, projekt pokoju jest w toku.")])
+                           ("WC 1.08", "Dwa punkty według bazy domu.")])
     return r
 
 

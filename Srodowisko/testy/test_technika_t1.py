@@ -107,7 +107,7 @@ class Equipment(unittest.TestCase):
 
     def test_rezerwy(self):
         din,ports,loads=distribution()
-        self.assertEqual(loads['RG'],(460,672))
+        self.assertEqual(loads['RG'],(462,672))
         self.assertEqual(loads['RACK'],(28,42))
         self.assertEqual(loads['PoE W'],(249,600))
         self.assertEqual(loads['SAT Z'],(50,72))

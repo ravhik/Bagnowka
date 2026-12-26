@@ -29,7 +29,8 @@ woda:
   W1: [[10330,4930],[10330,5120]]
   WC3: [[9110,4930],[9110,4710]]
 # Osie odpływów przy przyborach, lokalne do gotowej posadzki. Założenie.
-os_odplywu: {U3: 410, WC3: 210, W1: -60, N2: -105}
+os_odplywu: {U3: 410, WC3: 210, W1: -60, N2: -119, WP3: -117}  # N2 i WP3 w EPS pod rurami CO (spód jastrychu -90)
+dn_dodatkowe: {WP3: 50}
 
 # Osie rozdzielcze CO03 26×3 od pionu S1 we wnęce SP12a (P-192).
 magistrale_co:

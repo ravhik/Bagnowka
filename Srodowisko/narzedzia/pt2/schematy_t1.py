@@ -146,7 +146,7 @@ def hydraulic():
 def electric():
     begin('IE2-1.14','Sterowanie i zasilanie   /   zależności','Elektryka i Smart Home')
     row(0,'Rozdzielnica na zachodzie   /   A i B to pola obudowy, N i B1/B2 to nazwy szyn zasilania z rev2',[
-        'RG • 672 M / 2 × 14 × 24, zajęte 460 M',
+        'RG • 672 M / 2 × 14 × 24, zajęte 462 M',
         'RG-E / źródła, pomiary, ochrona i zrzut',
         'RG-A / 3 IO, 3 PWM, DC-UPS i komunikacja',
         'R-AUT / 2 IO, 3 PWM, 4 DIM, DC-UPS',

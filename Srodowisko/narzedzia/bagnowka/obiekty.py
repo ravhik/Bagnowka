@@ -396,13 +396,14 @@ def _pierscien(r1, r0, z0, z1, mat, **kw):
 
 @ob("OSW-DL-36", "OSW-DL-60", "OSW-DL-24")
 def downlight(**_):
-    return [_pierscien(41.5, 33, -3, 0, "CZARNY", nazwa="pierścień"), toczony(0, 0, [(33, -2), (33, 60), (20, 92), (.02, 92)], "CZARNY", n=28, nazwa="odbłyśnik", plan=False, widok=False),
-            walec(0, 0, 45, 48, 18, "LED", n=20, nazwa="LED", widok=False)]
+    """Tuba natynkowa Ø 83 × 120 z cofniętym źródłem (P-229: parter bez puszek w stropie)."""
+    return [_pierscien(41.5, 33, -120, 0, "BIEL", nazwa="obudowa"), walec(0, 0, -72, -68, 33, "CZARNY", n=28, nazwa="przesłona", plan=False, widok=False),
+            walec(0, 0, -76, -72, 20, "LED", n=20, nazwa="LED", widok=False)]
 
 
 @ob("OSW-SPOT-20")
 def spot(**_):
-    return [_pierscien(41.5, 30, -3, 0, "CZARNY", nazwa="pierścień"), walec(0, 0, 20, 107, 28, "CZARNY", nazwa="głowica", plan=False, widok=False), walec(0, 6, 18, 21, 17, "LED", n=20, widok=False)]
+    return [_pierscien(41.5, 30, -120, 0, "BIEL", nazwa="obudowa"), walec(0, 0, -62, -58, 30, "CZARNY", nazwa="głowica", plan=False, widok=False), walec(0, 6, -66, -62, 17, "LED", n=20, widok=False)]
 
 
 @ob("OSW-TUBA-140", "OSW-TUBA-130")
@@ -523,7 +524,7 @@ def zalanie(**_):
 
 @ob("TT-GLOSNIK-200")
 def glosnik(**_):
-    return [walec(0, 0, -5, 0, 115, "BIEL", n=48, nazwa="maskownica"), walec(0, 0, 0, 95, 98, "CZARNY", nazwa="kosz", plan=False, widok=False)]
+    return [walec(0, 0, -95, 0, 115, "BIEL", n=48, nazwa="obudowa natynkowa"), walec(0, 0, -98, -95, 104, "GRAFIT", n=48, nazwa="maskownica", plan=False)]
 
 
 @ob("TT-AP")

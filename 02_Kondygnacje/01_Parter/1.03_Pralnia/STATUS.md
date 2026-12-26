@@ -37,3 +37,7 @@
 - Kable z RPral idą górą szafki do dwóch otworów w stropie przy ścianie z wiatrołapem, osie 11740 i 11890 / −7165 (P-227, OT-1). Stolarz musi zostawić na nie miejsce za plecami najwyższej półki szafki otwartej i przepust w przegrodzie szafy.
 - W podłodze pralni pod styropianem leżą kable gniazd holu GN2 i GN60.
 - Obudowa RPral potrzebuje dodatkowego rzędu: wolne 27 % zamiast 30 %.
+
+## Decyzje inwestora · 26.12.2026
+
+- W RPral dwa łączniki RĘKA: hol i łazienka 1.05. Zapalają światło, gdy zawiedzie sterownik (P-235).

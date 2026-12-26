@@ -26,3 +26,5 @@
 ## Decyzje inwestora · 26.12.2026
 
 - Panel HA1 nie wisi już obok spiżarni, w stałym panelu jest tylko włącznik KL25 (P-231).
+- Wywiew 50 m³/h na stałe, 2 kanały (P-237).
+- Włącznik KL-Sp na skrętce U/UTP Cat.6 zamiast YDYp, kabel C484 (P-234).

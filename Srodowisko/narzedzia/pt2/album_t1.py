@@ -155,7 +155,7 @@ def opening():
         metric(x+j*(w+9)/3,167,(w-18)/3,v,lab)
     details(x,257,w,[
         ('Pompa gruntowa','Rekomenduję NIBE S1156-13 w wersji 3×400 V. Dla budynku z garażem wychodzi 9,97 kW. Zostają trzy sondy po 100 m, zbiornik CWU 400 l i bufor 100 l.'),
-        ('Elektryka i automatyka','Jedna obudowa 1200 × 500 × 2350 mm z dwiema sekcjami. Zajęte 460 z 672 miejsc. Pomiędzy rozdzielnicą i szafą IT staje oddzielna rama alarmowa.'),
+        ('Elektryka i automatyka','Jedna obudowa 1200 × 500 × 2350 mm z dwiema sekcjami. Zajęte 462 z 672 miejsc. Pomiędzy rozdzielnicą i szafą IT staje oddzielna rama alarmowa.'),
         ('Serwer i nagłośnienie','NAS obok rejestratora. Home Assistant na własnym komputerze z SSD. W szafie mieszczą się trzy wzmacniacze parteru, a dwie strefy poddasza zostają w 2.07.')],limit=680)
     note(M,720,width,49,'Układ T1 przyjęty przez inwestora 25.12.2026   /   Przed zamówieniem potwierdzić transport CWU, dopuszczalny pobór z sond, zasilanie pompy z EPS i odprowadzenie ciepła z szafy.',True)
 
@@ -234,11 +234,11 @@ def services():
     start('Rozdzielnica','Jedna rozdzielnica i osobna rama alarmowa','Na zachodzie pomieszczenia od lewej stoją RACK, SATEL i rozdzielnica z polami A i B. Do wszystkich jest dostęp od frontu.')
     x,w=visual('B','Widok serwisowy ze zdjętymi frontami i osłonami. Aparaty pokazane umownie. Wiążące dla koncepcji są pojemności i grupy z rysunku IE oraz arkuszy 15–25.')
     details(x,158,w,[
-        ('672 M   /   dwa pola po 600 mm','Każde pole ma 14 rzędów po 24 moduły. Bilans obejmuje 347 M z E14, 37 M z G3 i 76 M z T1. Wolne 212 M, czyli 31,5%. W każdym rzędzie co najmniej 5 M. Wysokość osi głównego rozłącznika 1400 mm.'),
+        ('672 M   /   dwa pola po 600 mm','Każde pole ma 14 rzędów po 24 moduły. Bilans obejmuje 347 M z E14, 37 M z G3 i 78 M z T1. Wolne 210 M, czyli 31,3%. W każdym rzędzie co najmniej 5 M. Wysokość osi głównego rozłącznika 1400 mm.'),
         ('Podział i montaż','Zachować rozdział sekcji RG-E, RG-A i R-AUT, torów N, B1 i B2 oraz przewodów neutralnych. Odseparować SELV od 230/400 V. Zapewnić miejsce na listwy zaciskowe, promienie gięcia i odprowadzenie ciepła.'),
         ('Rama 330 × 150 × 2360 mm','Od dołu ekspandery, panel serwisowy, centrala i KD. OMI-4 z transformatorem 75 VA dla centrali. Kaseta ekspanderów osobno, bez transformatora. Rewizja P04 pod ramą. Bez wnęk w ścianach nośnych i REI 60.'),
-        ('Sterowanie lokalne','Przyjmuję dodatkowy R-AUT/PWM3 dla kuchni oraz DIM4 dla S2. Pozwala to odtworzyć zapas na modułach. Przed zmianą 1.09–11 uzgodnić porty i firmware.')],limit=708,fs=12.65)
-    note(M,720,width,49,'Warunek prefabrykacji   /   Przeliczyć szerokości aparatów z konkretnej serii, nagrzewanie, IP, zwarcia, zabezpieczenia i listwy rozdzielcze. Zostawić dostęp do górnych rzędów ze stabilnego podestu. Zapas 31,5% dotyczy całej rozdzielnicy.',True)
+        ('Sterowanie lokalne','Przyjmuję dodatkowy R-AUT/PWM3 dla kuchni oraz DIM4 dla S2. Przed zmianą 1.09–11 uzgodnić porty i firmware. Przy awarii sterownika: łącznik RĘKA dla Ku4, przycisk dla J4 i zapasowy boneIO w szafie IT.')],limit=708,fs=12.65)
+    note(M,720,width,49,'Warunek prefabrykacji   /   Przeliczyć szerokości aparatów z konkretnej serii, nagrzewanie, IP, zwarcia, zabezpieczenia i listwy rozdzielcze. Zostawić dostęp do górnych rzędów ze stabilnego podestu. Zapas 31,3% dotyczy całej rozdzielnicy.',True)
 
 
 def electrical():

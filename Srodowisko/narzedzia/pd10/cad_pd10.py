@@ -7,7 +7,7 @@ from shapely.affinity import translate
 SK=25
 import copy as _cp
 m=_cp.copy(m)
-m.pr={**m.pr,'projekt':dict(m.pr['projekt'],rewizja='PD10 / 2',data='2026-12-25')}
+m.pr={**m.pr,'projekt':dict(m.pr['projekt'],rewizja='PD10 / 3',data='2026-12-26')}
 title={'F':'Funkcja i rozwinięcie','IE':'Elektryka i Smart Home','IS':'Sanitarne i chłodzenie'}
 def lab(k):
     if k.startswith(('KT','OKD','PIR','DET','ZA','SY')):return 'T-SSWIN'

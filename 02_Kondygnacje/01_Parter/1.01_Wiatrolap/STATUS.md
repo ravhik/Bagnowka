@@ -22,3 +22,4 @@
 - Drzwi domu otwiera odcisk palca, w zapasie kod, telefon i klucz. Zamek rygluje się sam, od środka zawsze działa klamka (P-233).
 - Razem z drzwiami zamówić zamek motoryczny 12 V, przepust kablowy i przewód do czytnika. Czytnik wisi na elewacji po stronie klamki, 15 cm od otworu, 1,2 m nad podłogą, więc otwarte drzwi go nie zasłaniają. Model czytnika do doboru (P-233).
 - Z panelu i telefonu drzwi domu otwierają się tylko po podaniu kodu (P-233).
+- Lampy i czujniki pod sufitem natynkowe, tuby ok. 12 cm. W stropie tylko otwory na kable (P-234). Lampa K1c przesunięta poza tor drzwi loftowych.

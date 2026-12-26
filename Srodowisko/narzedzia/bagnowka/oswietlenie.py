@@ -30,7 +30,7 @@ class Oswietlenie:
             if o.get("cel"):
                 d = np.array(o["cel"], float) - np.array([x, y, o["z"]], float)
                 ax = tuple(d / np.linalg.norm(d))
-            return [(x, y, o["z"], p * o["lm"] * (m + 1) / (2 * math.pi), m, ax)]
+            return [(x, y, o["z"] - (0 if o["id"] == "okap" else 72), p * o["lm"] * (m + 1) / (2 * math.pi), m, ax)]
         dl = {"OSW-LIN-160": 1600, "OSW-LIN-150": 1500, "OSW-LIN-130": 1300, "OSW-TUBA-140": 1400, "OSW-TUBA-130": 1300, "OSW-KLOSZ-60": 470, "OSW-NAT-56": 560}[o["typ"]]
         m = {"OSW-LIN-160": 1.2, "OSW-LIN-150": 2.0, "OSW-LIN-130": 1.2, "OSW-TUBA-140": 1.2, "OSW-TUBA-130": 1.2, "OSW-KLOSZ-60": 1.1, "OSW-NAT-56": 1.0}[o["typ"]]
         a = math.radians(o["rot"])

@@ -528,7 +528,7 @@ def gen_08():
 def gen_09():
     doc = fitz.open()
     h = cover_html('09', 'Projekt rekuperacji i wentylacji mechanicznej (Zehnder ComfoAir Q600)',
-                   'Zweryfikowany bilans powietrza 300/370 m³/h (dom 480/480), kanały płaskie 51×132, straty Δp i bezpieczeństwo kominka',
+                   'Zweryfikowany bilans powietrza 300/370 m³/h (dom 505/505), kanały płaskie 51×132, straty Δp i bezpieczeństwo kominka',
                    ['Wektorowy rzut instalacji rekuperacji i klimatyzacji PT02-H01 (1:50).',
                     'Zweryfikowany bilans powietrza parteru, poddasza i całego budynku (transfer 70 m³/h przez schody 1.10).',
                     'Obliczenia prędkości (1,03–1,54 m/s) i strat ciśnienia kanałów płaskich 51×132 (max 26,7 Pa vs 200 Pa Q600).',
@@ -734,7 +734,7 @@ def gen_15_xlsx():
         ['Wyposażenie i zabudowy', f"{len(MODEL['meble'])} elementów katalogowych; 24 zabudowy FreeCAD (348 formatek, 0 kolizji)"],
         ['Katalog produktów (orient.)', f"{OBL_SUM['produkty']['produkty_kat']} pozycji rynkowych; orientacyjna wartość katalogowa = {OBL_SUM['produkty']['szacunek_katalogowy_pln']:,.0f} PLN (bez robocizny — do wyceny)".replace(',', ' ')],
         ['Ogrzewanie (19 pętli)', f"Moc {OBL_SUM['ogrzewanie']['moc_calkowita_W']} W, dł. PEX {OBL_SUM['ogrzewanie']['dlugosc_rur_m']} m, max Δp = {OBL_SUM['ogrzewanie']['max_dp_kPa']} kPa, chłodz. ≥ 18,0 °C"],
-        ['Rekuperacja (Zehnder Q600)', f"Parter 300/370 m³/h (dom 480/480), max Δp kanału 51×132 = {OBL_SUM['rekuperacja']['max_dp_kanalu_Pa']} Pa"],
+        ['Rekuperacja (Zehnder Q600)', f"Parter 300/370 m³/h (dom 505/505), max Δp kanału 51×132 = {OBL_SUM['rekuperacja']['max_dp_kanalu_Pa']} Pa"],
         ['WOD-KAN (16 przyborów)', f"Spadki zweryfikowane: {OBL_SUM['sanitarne']['spadki_ok']}/{OBL_SUM['sanitarne']['przybory']} w warstwie 270 mm"],
         ['Elektryka i Oświetlenie', f"Spadki ΔU%: {OBL_SUM['elektryka_oswietlenie']['spadki_ok']}/{OBL_SUM['elektryka_oswietlenie']['spadki_total']} OK; 76 opraw; DIALux NIE wykonano"],
         ['Smart Home (292 pkt)', 'Rezerwy PWM 37,5% (≥30%); ESPHome 2026.11.3: 2/2 pliki VALID'],
@@ -885,7 +885,7 @@ SPIS KOMPLETNEGO OPRACOWANIA (18 TOMÓW):
   06_Projekt_Oswietlenia_PT02.pdf                       — 76 opraw, rzut sufitów (L01), analiza EN 12464-1 (bez DIALux!)
   07_Projekt_Instalacji_WOD_KAN_PT02.pdf                — Trasy WOD-KAN (S01), 16 przyborów, spadki, kolizja S1/D4 (Z-3)
   08_Projekt_Ogrzewania_i_Chlodzenia_PT02.pdf           — 19 pętli (C01), Darcy-Weisbach, chłodzenie >=18°C, zakazy wiercenia
-  09_Projekt_Rekuperacji_i_Wentylacji_PT02.pdf          — Zehnder Q600 (H01), 300/370 (480/480), kanały 51×132, KN-1.11/PP-OK
+  09_Projekt_Rekuperacji_i_Wentylacji_PT02.pdf          — Zehnder Q600 (H01), 300/370 (505/505), kanały 51×132, KN-1.11/PP-OK
   10_Projekt_Klimatyzacji_PT02.pdf                      — Mitsubishi MSZ-AP (W2, W3), ergonomia nawiewu, skropliny
   11_Projekt_Instalacji_Elektrycznej_PT02.pdf           — Elektryka (G01, D01), bilans faz 22 kW (PT-08), 17 spadków ΔU%
   12_Projekt_SmartHome_PT02.pdf                         — BoneIO/ESPHome/HA/SATEL, rezerwy PWM 37,5%, walidacja ESPHome OK

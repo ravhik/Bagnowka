@@ -453,12 +453,12 @@ def powloka(M_):
 
 
 def oprawy_i_osprzet(M_, pora, dodatkowe=()):
-    """Oczka downlightów w stropie (SM1a–d, Ga3a/b) i osprzęt Simon 55 na widocznych licach (wg syp_dane.PUNKTY)."""
+    """Tuby natynkowe Ø 86 × 120 (SM1a–d, Ga3a/b) i osprzęt Simon 55 na widocznych licach (wg syp_dane.PUNKTY)."""
     on = pora == "wieczor"
-    for k, (x, y) in {"SM1a": (14860, -10850), "SM1b": (14860, -12240), "SM1c": (14860, D.OS + 1000), "SM1d": (14860, D.OS - 1000),
+    for k, (x, y) in {"SM1a": (14920, -10850), "SM1b": (14920, -12240), "SM1c": (14920, D.OS + 1000), "SM1d": (14920, D.OS - 1000),
                       "Ga3a": (16140, -12230), "Ga3b": (17120, -12230)}.items():
-        walec(f"{k}_ring", (x, y), 46, D.H - 5, D.H, M_["biel"])
-        walec(f"{k}_lico", (x, y), 33, D.H - 7, D.H - 5, M_["oczko_on"] if on or ("SM1" in dodatkowe and k in ("SM1a", "SM1b")) else M_["oczko_off"])
+        walec(f"{k}_ring", (x, y), 43, D.H - 120, D.H, M_["biel"])
+        walec(f"{k}_lico", (x, y), 33, D.H - 122, D.H - 120, M_["oczko_on"] if on or ("SM1" in dodatkowe and k in ("SM1a", "SM1b")) else M_["oczko_off"])
     for p in D.PUNKTY:
         pid, x, y, h = p[0], p[3], p[4], p[5]
         if pid not in ("GN10", "GN11", "KL6", "KL7", "KL8", "TH02"):
@@ -611,7 +611,7 @@ def swiatla(pora, dodatkowe=()):
         area("Portal_O8", (17810, (D.OKNO_O8[0] + D.OKNO_O8[1]) / 2, 1150), (16000, (D.OKNO_O8[0] + D.OKNO_O8[1]) / 2, 1150), 800, 2300, 1, portal=True)
         if "SM1" in dodatkowe:                              # przejście bez okna: downlighty SM1a/b włączone także w dzień
             for k, y in (("a", -10850), ("b", -12240)):
-                spot(f"SM1{k}", (14860, y, D.H - 12), 9.0)
+                spot(f"SM1{k}", (14920, y, D.H - 124), 9.0)
         return
     wieczor = pora == "wieczor"
     if pora in ("wieczor", "seans"):                       # SM7: halo zabudowy TV — taśma na tylnym obwodzie świeci na ścianę (3 krawędzie)
@@ -622,7 +622,7 @@ def swiatla(pora, dodatkowe=()):
         pas("SM7_L", (x, P0, Z0), (x, P0, Z1), (D.XW, P0 - 400, (Z0 + Z1) / 2), 12, 5 * f)
     if wieczor:
         for k, y in (("a", -10850), ("b", -12240), ("c", D.OS + 1000), ("d", D.OS - 1000)):
-            spot(f"SM1{k}", (14860, y, D.H - 12), 5.0)
+            spot(f"SM1{k}", (14920, y, D.H - 124), 5.0)
         for k, s in (("N", 1), ("S", -1)):
             yc = D.OS + s * 1493
             spot(f"KK-{k}-swiatlo", (D.XE - 310, yc, 1088), 6.0, kat=80)

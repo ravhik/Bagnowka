@@ -57,7 +57,7 @@ Oznaczenia: **TAK** zaakceptowane przez inwestora, **CZĘŚĆ** zaakceptowane ty
 | B6 | **F-1.15 i elewacja pod O11**: rozdzielacz CO01 z listwą LS01 jest na rzucie i na ścianie południowej. | Zamknięte na rysunku; otwór pod O11 potwierdza konstruktor (K-06). |
 | B7 | **RP1**: przeniesiona do szafy w siłowni, arkusze poprawione. | Ocena elektryka i konstruktora (kotwy ramy). |
 | B8 | **Adresy w RPral**: jeden przydział bez powtórzeń, trzeci moduł ściemniaczy PWM3 (P-211). Poddasze ma cztery ściemniacze, wolne 37,5 % (P-212). | Sprawdza elektryk przed prefabrykacją szaf. |
-| B9 | **Bilans rekuperacji**: 480 m³/h w projekcie, 505 po dodaniu wentylacji sauny, do tego 50 zamiast 20 m³/h w spiżarni (Z-6). | Jeden bilans i dobór centrali. |
+| B9 | **Bilans rekuperacji** — zrobiony: 505/505 m³/h (P-237). | Opory i nastawy liczy projektant sanitarny. |
 | B10 | **Kosztorys PT02 jest nieaktualny**: szafa 22U, SATEL 64 i stara sofa. | Nowe zestawienie po decyzjach. |
 
 Lista kroków samego scalenia: [Komplet_instalacji](Komplet_instalacji.md).
@@ -121,7 +121,7 @@ Lista kroków samego scalenia: [Komplet_instalacji](Komplet_instalacji.md).
 1. Zapytania do konstruktora z rozdziału 5, bo blokują budowę.
 2. Przegląd z inwestorem: 1.02 z 1.08, potem 1.06 z 1.07, 1.13, 1.14 z 1.15.
 3. Poddasze pokój po pokoju, od łazienki 2.03 i strychu 2.07.
-4. Uzgodnienie klimatyzacji, sauna i jeden bilans powietrza.
+4. Uzgodnienie klimatyzacji i sauny. Bilans powietrza jest jeden: 505/505 m³/h (P-237).
 5. Przegląd gniazd, klawiszy i scen w całym domu według scenariuszy dnia.
 6. Ogród, aktualny kosztorys, scalenie.
 
@@ -131,18 +131,6 @@ Sprawdzono: listy plików i statusy 22 pokoi, rejestr zmian, zgody Z-1…, ankie
 
 Nie sprawdzono: wszystkich arkuszy instalacji po kolei, obliczeń od nowa, plików DWG, wizualizacji, cen, kart produktów ani zgodności z normami spoza katalogu. Wnioski z przepisów potwierdza projektant z uprawnieniami.
 
-## Lampy natynkowe (P-229) · co poprawić w pokojach
+## Lampy natynkowe (P-229, P-234)
 
-Hol 1.02 jest poprawiony. Salon, gabinet, pralnia, spiżarnia, kotłownia i garaż mają już lampy natynkowe. Łazienka 1.05 zostaje z wpuszczanymi, bo ma sufit GK.
-
-| Pokój | Lampy | Co zrobić |
-|---|---|---|
-| 1.01 | K1a–K1d | K1c w torze drzwi loftowych do sufitu, przesunąć na y ok. −7550. Na rozwinięciu poprawić opis: drzwi otwierają się do wiatrołapu, jak na rzucie, a nie do holu |
-| 1.06 | Ga3a, Ga3b | zmienić typ, zabudowa bez drzwi |
-| 1.07 | SM1a–SM1d | SM1b może zahaczać o skrzydło szafy, SM1a ma mały zapas; przesunąć rząd na x ok. 14920 |
-| 1.08 | WC1 | zmienić typ w trwającym projekcie WC |
-| 1.10 | J4a–J4d | zmienić typ |
-| 1.11 | Ku1a–Ku1e, Ku4a, Ku4b, głośniki AU01 i AU02 | Ku1e koliduje z klapą szafki nad kącikiem kawowym, usunąć po sprawdzeniu światła albo przenieść; głośniki natynkowe |
-| 1.12 | Śl1 | zmienić typ |
-
-Czujniki w tych pokojach też zmienić na natynkowe. Wizualizacje pokazują jeszcze lampy wpuszczane.
+Lampy, głośniki i czujniki są natynkowe w całym parterze poza łazienką 1.05 i holem 1.02, które mają sufit GK. W WC 1.08 lampa WC1 jest jeszcze opisana jako wpuszczana, do poprawy przy następnej rewizji arkusza.

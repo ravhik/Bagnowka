@@ -31,7 +31,7 @@ def odswiez():
         s+=tabela(['Pętla','T mm','Długość m','Przepływ l/min','ΔT K','Δp kPa','Moc pola W'],[[n,a['T'],round(a['L'],1),round(a['lpm'],2),a['sig'],round(a['dp'],1),round(a['moc'])] for n,a in r.items() if kod in gdzie[n]['pom']])
         s+=f'\nMoc całej posadzki z dojściami {moc[kod][1]:.0f} W, straty pokoju {moc[kod][0]:.0f} W.\n'
         s+='\n## Woda, kanalizacja i wentylacja PD11\n\n[Arkusze](../../Instalacje_PD11.pdf) · [Osie i podejścia](../../Obliczenia_PD11.xlsx). Warianty urządzeń wymagają uzgodnienia.\n'
-        if i==3:s+='\nWariant do akceptacji: N-SA 25 i W-SA 30 m³/h, łazienka 75 m³/h. W-SA X 9550, Y −8145, H315. TP06 na X 10480, Y −6660. W14 potrzebny do bilansu ciepła.\n'
+        if i==3:s+='\nPowietrze (P-237): N-SA 25 i W-SA 30 m³/h, łazienka 75 m³/h; tabela podaje wartości PW. Wpust WP3 przy kabinie X 9990, Y −6700, DN50 (P-236). W-SA X 9550, Y −8145, H315. TP06 na X 10480, Y −6660. W14 potrzebny do bilansu ciepła.\n'
         if i==6:s+='\nSzafa RP1 przy wejściu (P-197), rama i strefa obsługi na IS-08. Bez rur, kotew i zwykłej wylewki nad Poz-0.1.\n'
         if i==7:s+='\nRP1 jest w 2.06. CO03 obsługiwany od strony strychu, IS-08.\n'
         s+='\n'+p['projekt']['koordynacja']+'\n\n'

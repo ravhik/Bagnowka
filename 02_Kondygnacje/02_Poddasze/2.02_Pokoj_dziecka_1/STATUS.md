@@ -25,3 +25,7 @@ Instalacje sanitarne: Nawiew 40 m³/h. Sprawdzić skrzyżowanie wody i rur ogrze
 - Podłogówka: [CO-2.02](03_instalacje/CO-2.02_Podlogowka.pdf), pętle CO03.02, CO03.03, rewizja 2. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
 - Woda, kanalizacja i wentylacja: [IS-2.02](03_instalacje/IS-2.02.pdf), rewizja 2, bez rur ogrzewania.
 - Zestawienie pokoi: [Komplet_instalacji](../../Komplet_instalacji.md).
+
+## Decyzje inwestora · 26.12.2026
+
+- Nawiew N-2.02 przesunięty o 60 cm na zachód, żeby nie dmuchał na czujnik temperatury TS12 (P-238).

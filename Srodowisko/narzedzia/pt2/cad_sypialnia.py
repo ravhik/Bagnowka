@@ -28,6 +28,9 @@ import syp_dane as D  # noqa: E402
 from bagnowka.cad import Rys  # noqa: E402
 from cad_pokoje import _arc_pts, _draw_hanger_bar, _draw_view_marker, _sym_czujnik, _sym_gniazdo, _sym_lacznik, _sym_oprawa, _sym_wypust24  # noqa: E402
 from model_pt2 import O, m, pts  # noqa: E402
+import copy as _c
+m = _c.copy(m)
+m.pr = {**m.pr, 'projekt': {**m.pr['projekt'], 'data': '2026-12-26', 'rewizja': '5'}}
 
 OUT = O / '_robocze' / 'dxf_pokoje'
 OUT.mkdir(parents=True, exist_ok=True)
@@ -351,7 +354,7 @@ def kierunek(x, y):
 def symbol(r, p, sc):
     x, y, t, k, opis = p['x'], p['y'], p['typ'], p['id'], p['opis'].lower()
     a = kierunek(x, y)
-    if t in ('Ld',) or (t == 'L' and 'downlight' in opis):
+    if t in ('Ld',) or (t == 'L' and 'natynkow' in opis):
         _sym_oprawa(r, x, y, sc)
     elif t == 'Lk' or (t == 'L' and 'kinkiet' in opis):
         _sym_oprawa(r, x, y, sc, night=True)
@@ -392,7 +395,7 @@ LEG0 = (40000, 0)
 
 def legenda(r, sc):
     x, y = LEG0
-    poz = [('downlight w stropie', lambda q: _sym_oprawa(r, q[0], q[1], sc)), ('kinkiet', lambda q: _sym_oprawa(r, q[0], q[1], sc, night=True)),
+    poz = [('lampa natynkowa', lambda q: _sym_oprawa(r, q[0], q[1], sc)), ('kinkiet', lambda q: _sym_oprawa(r, q[0], q[1], sc, night=True)),
            ('wypust LED 24 V / 230 V', lambda q: _sym_wypust24(r, q[0], q[1], sc)), ('gniazdo 230 V', lambda q: _sym_gniazdo(r, q[0], q[1], sc, 0)),
            ('łącznik / stacja klawiszy', lambda q: _sym_lacznik(r, q[0], q[1], sc, 2, 0)), ('czujnik', lambda q: _sym_czujnik(r, q[0], q[1], sc, '', 'T-AUTOMATYKA'))]
     for i, (t, f) in enumerate(poz):
@@ -408,8 +411,8 @@ def legenda(r, sc):
         if kk:
             e.dxf.color = kk
         r.tekst(t, (x + 760, yy), 1.8, sc, 'ML', 'X-OPISY', rejestruj=False)
-    r.tekst('ID* (czerwony) — punkt zmieniony lub nowy: PROPOZYCJA do Bramki 3; baza punkty_parter_baza.json bez zmian', (x + 40, y - 20), 1.8, sc, 'ML', 'X-OPISY', kolor=1, rejestruj=False)
-    r.tekst('h — wysokość osi punktu od ±0,00 [m]; punkty bez h — w stropie +2,80 (puszki przed betonowaniem)', (x + 40, y - 220), 1.8, sc, 'ML', 'X-OPISY', rejestruj=False)
+    r.tekst('ID* (czerwony) — punkt zmieniony lub nowy: zapisany w bazie domu, do akceptacji inwestora', (x + 40, y - 20), 1.8, sc, 'ML', 'X-OPISY', kolor=1, rejestruj=False)
+    r.tekst('h — wysokość osi punktu od ±0,00 [m]; punkty bez h — natynkowe pod stropem +2,80, kabel przez otwór Ø25', (x + 40, y - 220), 1.8, sc, 'ML', 'X-OPISY', rejestruj=False)
 
 
 SCENARIUSZE = [
@@ -471,7 +474,7 @@ def arkusz_rzut():
              tytul='ERGONOMIA — SCENARIUSZE UŻYTKOWANIA')
     zm = [[p[0], f"{p[3] / 1000:.2f} / {p[4] / 1000:.2f} / {p[5] / 1000:.2f}".replace('.', ','), p[7]] for p in D.PUNKTY]
     y2 = r.tabela(xb, 562, [('ID', 16), ('x / y / h [m]', 40), ('Zmiana względem bazy punktów — propozycja do Bramki 3', 182)], zm, h=h, pad=0.55,
-                  tytul='NAKŁADKA PUNKTÓW — ZMIANY (baza BEZ zmian)')
+                  tytul='NAKŁADKA PUNKTÓW — ZMIANY WZGLĘDEM REV2')
     r.tabela(xb, y2 - 5, [('Nr', 10), ('Decyzja', 62), ('Uzasadnienie, skutki', 140), ('Rekom.', 26)], [list(d) for d in DECYZJE], h=h, pad=0.7,
              tytul='DECYZJE DO AKCEPTACJI INWESTORA')
     return r
@@ -887,7 +890,7 @@ def arkusz_rozwiniecia():
     ]
     y = r.tabela(24, 196, [('Materiał (kierunek K1 Japandi)', 84), ('Gdzie', 146)], mat, h=2.0, pad=0.7, tytul='MATERIAŁY I WYKOŃCZENIA')
     sw = [
-        ['SM1a–d', 'downlighty w stropie (puszki przed betonowaniem)', 'dzień, sprzątanie'],
+        ['SM1a–d', 'tuby natynkowe, wys. ok. 120 mm', 'dzień, sprzątanie'],
         ['SM2, SM3', 'kinkiety, ruchoma głowica + światło w górę', 'czytanie, wieczór'],
         ['SM4', 'LED w maskownicy karnisza, ściemniany', 'wieczór 30 %'],
         ['SM7', 'LED halo na obwodzie zabudowy TV, 2700 K, ściemniany', 'TV 20 %, wieczór 40 %'],

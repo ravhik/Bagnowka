@@ -138,7 +138,7 @@ technika_t1:
     A14: [19, 'K-N5…8 i przekaźniki pośrednie']
     B07: [-4, przeniesienie SW do B12]
     B09: [2, szerszy SW]
-    B14: [10, LZ2 i ochrona 24 V]
+    B14: [12, 'LZ2, ochrona 24 V, RĘKA J4 i Ku4']
     B11: [8, RA PWM3 i przegroda]
     B12: [12, SG i EVU oraz SW-RA]
     B13: [10, punkt rosy i dwa alarmy tac]

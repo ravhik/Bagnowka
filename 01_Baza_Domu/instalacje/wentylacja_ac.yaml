@@ -12,7 +12,7 @@ wentylacja:
     uwaga: Przed oknem O4, 0,99 m od oprawy G1, strumień na szybę; otwór Ø150 w płycie przed betonowaniem (P-164, IS-1.04)
   N-1.07:
     xy:
-    - 14860
+    - 14920
     - -15280
     xy_is:
     - 15600
@@ -53,7 +53,7 @@ wentylacja:
     q: 20
     rury: 1
     trasa_m: 11.2
-    uwaga: Wywiew ze strefy wejściowej — na osi sufitu x=10700, w połowie między K1b i K1c (odstęp 625 mm)
+    uwaga: Wywiew ze strefy wejściowej — na osi sufitu x=10700, 0,40 m od K1c
   W-1.03:
     xy:
     - 13000
@@ -105,10 +105,10 @@ wentylacja:
     xy_is:
     - 4200
     - -10800
-    q: 110
-    rury: 4
+    q: 80
+    rury: 3
     trasa_m: 6.8
-    uwaga: Wywiew główny kuchni (3–4 kanały 51×132 dla v ≤ 2,3 m/s)
+    uwaga: Wywiew kuchni, 3 kanały 51×132. Razem ze spiżarnią 130 m³/h jak w PW IS (P-237); opary znad płyty zabiera okap
   W-1.12:
     xy:
     - 8010
@@ -130,7 +130,7 @@ wentylacja:
     q: 50
     rury: 2
     trasa_m: 8.6
-    uwaga: 'Bezpośrednio nad AirFryerem w rogu wsch. NE (propozycja Z-6: 50 m³/h, 2 kanały 51×132 w stropie; okno O11 wolne!)'
+    uwaga: 'Bezpośrednio nad AirFryerem w rogu wsch. NE (stałe 50 m³/h, 2 kanały 51×132 nad stropem, P-237; okno O11 wolne)'
   W-1.14:
     xy:
     - 3000
@@ -153,3 +153,11 @@ wentylacja:
     rury: 1
     trasa_m: 0.6
     uwaga: Kompensacja okapu Ø160 w ścianie zach. h +2450 z przepustnicą PP-OK i blokadą kominka TK01 (Z-7)
+# Jeden bilans domu (P-237), sprawdza test_rekuperacja.py. Wartości największe, m³/h.
+bilans_domu:
+  nawiew: {parter: 300, poddasze: 180, sauna: 25, razem: 505}
+  wywiew: {parter: 370, lazienka_2.03: 75, sauna: 30, strych_2.07: 30, razem: 505}
+  schodami_na_parter: 70
+  centrala: {model: Zehnder ComfoAir Q600, wydajnosc: 600, wykorzystanie_proc: 84}
+  bez_kabiny: "do czasu montażu kabiny zawory sauny zamknięte, łazienka 2.03: 50 m³/h, dom 480/480"
+  zwiekszenie: "centrala przyspiesza dla całego domu; w 1.05 z 60 do ok. 71 m³/h"
