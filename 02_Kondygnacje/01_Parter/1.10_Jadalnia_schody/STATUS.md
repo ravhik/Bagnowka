@@ -19,10 +19,11 @@
 
 - Podłoga: płytki. Stacja robota ze stałą wodą i odpływem (P-220), Z-4 czeka na projektanta sanitarnego.
 - Gniazdo GN84 na lampki świąteczne włącza scena (P-216).
-- Obraz z furtki na panelu HA1, w miejscu WD1 sam przewód. Miski psa przy ścianie WC (P-221).
+- Miski psa przy ścianie WC (P-221).
 - Mocowania bramek na dole i na górze schodów (P-218): [WZ-1](../../Wzmocnienia/WZ-1_Wzmocnienia_i_bramki.pdf).
 - Główny panel HA1 na ścianie WC od jadalni, 1450 mm nad podłogą. Przy schodach zostaje tylko włącznik KL25 (P-231).
 - KL25 ma cztery klawisze: Gotowanie, Nastrój, Osłony, Wietrzenie. Działają bez sieci, wyjątkiem jest lampa nad stołem po krótkim naciśnięciu Nastroju: włącza ją Home Assistant (P-231).
 - Żaluzja N7 nie zjeżdża przy otwartych drzwiach tarasowych (P-231).
 - Czujnik temperatury ukryty w puszce za zaślepką ze szczelinami, bez pokrętła (P-231): TS09 na ścianie WC. Strefa dzienna grzeje według średniej z TS08 i TS09, co listwa LS01 musi obsłużyć.
 - Programy sterowania: [SmartHome_ESPHome](03_instalacje/SmartHome_ESPHome). Skompilowane, nie sprawdzone na urządzeniach.
+- Panel HA1 jest też domofonem furtki: obraz, rozmowa, przycisk otwarcia. Musi mieć mikrofon i głośnik. Puszka WD1 usunięta razem z przewodem (P-233).

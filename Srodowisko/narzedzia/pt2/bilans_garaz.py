@@ -55,9 +55,9 @@ Wolne U06, U14–18 i U29–32. Wentylator zajmujący dodatkowe 1U obniżyłby z
 
 ### Porty i zasilanie
 
-Wykaz Kable.csv zawiera 45 torów Cat.6 od RACK. Doliczono rezerwę WD1 z bazy punktów. Dla 46 torów i 30% wolnych potrzeba 66 portów, czyli trzech paneli 24-portowych. Poniżej zaproponowano numerację w kolejności wykazu, bez zmian identyfikatorów źródłowych.
+Od RACK wychodzi {len(cables)} torów Cat.6. Przy 30% wolnych potrzeba {-(-len(cables)*10//7)} portów, czyli trzech paneli 24-portowych. Poniżej zaproponowano numerację w kolejności wykazu, bez zmian identyfikatorów źródłowych.
 
-SW-A obejmuje 20 urządzeń z założonym PoE oraz cztery uplinki. SW-B obejmuje 20 pozostałych torów, cztery uplinki i dziewięć połączeń lokalnych (router, HA, NVR, NAS, UPS, trzy audio, serwis). Po dwie linie z RG, RPral i RP1 ujęto w panelach. Dwa uplinki sekcji RA w 1.14 przyjęto lokalnie poza panelem. Łącze między switchami wymaga niezależnych gniazd SFP. Tory rezerwowe W9 i WD1 pozostają nieaktywne. Typ interfejsu urządzenia, PoE, VLAN, RSTP i zabezpieczenia zewnętrzne potwierdzić przed krosowaniem.
+SW-A obejmuje {loads['SW-A'][0]-4} urządzeń z założonym PoE oraz cztery uplinki. SW-B obejmuje 20 pozostałych torów, cztery uplinki i dziewięć połączeń lokalnych (router, HA, NVR, NAS, UPS, trzy audio, serwis). Po dwie linie z RG, RPral i RP1 ujęto w panelach. Dwa uplinki sekcji RA w 1.14 przyjęto lokalnie poza panelem. Łącze między switchami wymaga niezależnych gniazd SFP. Tor rezerwowy W9 pozostaje nieaktywny. Typ interfejsu urządzenia, PoE, VLAN, RSTP i zabezpieczenia zewnętrzne potwierdzić przed krosowaniem.
 
 | Odbiornik | Liczba | Założenie W/szt. | Razem W |
 |---|---:|---:|---:|""")
@@ -70,7 +70,7 @@ Suma wynosi {power} W. Z narzutem 25% potrzeba {power*5//4} W. Wstępny wybór t
 |---|---|---|""")
     for i,(tag,to) in enumerate(cables,1):
         add(f'| PP{i:02} | {tag} | {to} |')
-    add('| PP47–72 | — | wolne |')
+    add(f'| PP{len(cables)+1}–72 | — | wolne |')
     (TECH.parents[2]/'Srodowisko/_build/Bilans_G3.md').write_text('\n'.join(result)+'\n','utf8')
 
 

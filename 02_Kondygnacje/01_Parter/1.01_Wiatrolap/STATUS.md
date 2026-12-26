@@ -19,3 +19,6 @@
 ## Decyzje inwestora · 26.12.2026
 
 - Czujnik temperatury ukryty w puszce za zaślepką ze szczelinami, bez pokrętła (P-231): TS01 w dębowym polu ściany z lustrami, poza zasięgiem otwartych drzwi loftowych.
+- Drzwi domu otwiera odcisk palca, w zapasie kod, telefon i klucz. Zamek rygluje się sam, od środka zawsze działa klamka (P-233).
+- Razem z drzwiami zamówić zamek motoryczny 12 V, przepust kablowy i przewód do czytnika. Czytnik wisi na elewacji po stronie klamki, 15 cm od otworu, 1,2 m nad podłogą, więc otwarte drzwi go nie zasłaniają. Model czytnika do doboru (P-233).
+- Z panelu i telefonu drzwi domu otwierają się tylko po podaniu kodu (P-233).

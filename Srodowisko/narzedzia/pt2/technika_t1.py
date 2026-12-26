@@ -270,7 +270,7 @@ def distribution(cfg=C):
         if side:counts[side]+=1
         ports.append((cable,target,vlan,(side+str(counts[side]).zfill(2)) if side else 'park',poe))
     for k,t in wires:
-        if t in ('WD1','W9'):add(k,t,'—','')
+        if t=='W9':add(k,t,'—','')
         elif t.startswith('UP-'):add(k,t,'trunk','A' if k in ('C021','C189','C440') else 'B')
         elif t.startswith('LAN'):add(k,t,'60' if k=='C204' else '20','B')
         elif t in ('SAT01','W8','W10'):add(k,t,'30','B')

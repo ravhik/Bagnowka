@@ -19,3 +19,4 @@
 - Włącznik KL25 przy schodach steruje kuchnią i jadalnią, KL26 przy drzwiach tarasowych ma dwa klawisze: Gotowanie i wyłączenie kuchni (P-231).
 - Klawisz Wietrzenie włącza 3. bieg rekuperatora na 30 minut (P-231).
 - W kuchni nie ma czujnika temperatury w ścianie, tylko czujnik podłogowy TP05 (P-231).
+- Dzwonek furtki i drzwi słychać w głośnikach kuchni i tarasu, w nocy tylko na panelu i telefonach. Godziny 22–7 to założenie (P-233).

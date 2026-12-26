@@ -552,7 +552,7 @@ def _draw_el_overlay_101_112(r, sc, mode='funkcja', include_vent=True):
 
         for pid, code, dx, dy, al in [
             ('KD01', 'KD', 85, 55, 'BL'),
-            ('KD02', 'ZM', -85, 55, 'BR'),
+            ('KD02', 'ZM', 0, -90, 'TC'),
             ('KT01', 'KT', 0, -90, 'TC'),
             ('KT14', 'KT', -100, 0, 'MR'),
         ]:
@@ -888,7 +888,7 @@ def build_elektryka_101_112():
         'MAN01': 'Manipulator alarmowy SATEL (wewnątrz szafy E12a)',
         'KT01': 'Kontaktron drzwi wejściowych Dz1 (SATEL Z01)',
         'KT14': 'Kontaktron drzwi garażowych D-1.15a (SATEL Z14)',
-        'KD01': 'Czytnik RFID/PIN z domofonem przy Dz1',
+        'KD01': 'Czytnik linii papilarnych z klawiaturą i dzwonkiem przy Dz1',
         'KD02': 'Zamek motoryczny Dz1 12 V + przepust drzwiowy',
     }
     pk_map = _pk_101_112()

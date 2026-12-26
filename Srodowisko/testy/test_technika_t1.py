@@ -109,7 +109,7 @@ class Equipment(unittest.TestCase):
         din,ports,loads=distribution()
         self.assertEqual(loads['RG'],(460,672))
         self.assertEqual(loads['RACK'],(28,42))
-        self.assertEqual(loads['PoE W'],(264,600))
+        self.assertEqual(loads['PoE W'],(249,600))
         self.assertEqual(loads['SAT Z'],(50,72))
         for key,(n,m) in loads.items():self.assertGreaterEqual(100*(m-n)/m,30,key)
         self.assertEqual(len(din),28)
@@ -175,7 +175,7 @@ class Equipment(unittest.TestCase):
         c['rack']['front_U1_4']=75
         with self.assertRaisesRegex(ValueError,'głębokość Bateria'):distribution(c)
         c=deepcopy(C)
-        c['energia']['IT_W']['NVR']+=155
+        c['energia']['IT_W']['NVR']+=170
         with self.assertRaisesRegex(ValueError,'poza tabelą'):elec(c)
 
     def test_ups_i_cieplo(self):

@@ -206,9 +206,9 @@ def smart():
               'E14.1–3 + korekty G3 i T1. Osobno pole zacisków, listwy PE i N, kanały kablowe i przegrody.',
               '42U, półki audio po 2U. Pierwsze U od +290.',
               '3 panele po 24 tory. Porty lokalne bez PP.',
-              '19 aktywnych przewodów PoE i 4 łącza do szaf.',
+              f"{sum(q[4]=='PoE' for q in PORTS)} aktywnych przewodów PoE i 4 łącza do szaf.",
               'Bez portów SFP+ na połączenia między switchami.',
-              'Moc z rezerwą WD1. Warunek dodatkowy +25% daje 390 W.',
+              f"Warunek dodatkowy +25% daje {ceil(LOADS['PoE W'][0]*1.25)} W.",
               '46 z E13.2 oraz cztery sygnały pomocnicze.'])]+[
               ('SPD LAN',9,16,7,43.75,30,'U21. Zewnętrzne C201, C220–225, C309, C330. Skuteczna ochrona przy wprowadzeniu, ocena odległości do GSU.'),
               ('INT-ORS',5,8,3,37.5,30,'Proponowane przekaźniki nr 1–4 i 6. W7 na płycie przez odrębny interfejs.'),
@@ -232,10 +232,10 @@ def smart():
         pp=f'PP{1+(i-1)//24} / {(i-1)%24+1:02}' if k!='lok.' else '—'
         if k in ext:kspd+=1
         g=next((group for group in CONFIG['poe_zalozenia_W'] if t.startswith(group)),None)
-        load=CONFIG['poe_zalozenia_W'][g][1] if g and (poe or t=='WD1') else 0
-        lines.append((pp,k,t,wire.get('Pom.','1.10' if k=='D-WD1' else '1.14'),sw,v,
+        load=CONFIG['poe_zalozenia_W'][g][1] if g and poe else 0
+        lines.append((pp,k,t,wire.get('Pom.','1.14'),sw,v,
                       'SPD-%02d'%kspd if k in ext else '—',load,float(wire['L [m]']) if wire else None,
-                      'monitor SIP w rezerwie' if t=='WD1' else 'pilot W9, bez aktywnego portu' if t=='W9' else 'laboratorium w gabinecie' if k=='C204' else wire.get('Typ','lokalny')))
+                      'pilot W9, bez aktywnego portu' if t=='W9' else 'laboratorium w gabinecie' if k=='C204' else wire.get('Typ','lokalny')))
     assert sum(r[7] for r in lines)==LOADS['PoE W'][0]
     sheet('18 Porty','PP i przełączniki   /   przydział logiczny',
           'Długości źródłowe rev2, bez patchcordów. Poza tabelą łącze SFP+ A ↔ B i ONT → WAN routera. RSTP dopiero po teście zgodności. Nie łączyć obu dróg do jednego switcha DIN bez ochrony przed pętlą.',
@@ -348,8 +348,7 @@ def cabling():
         ('T1-15','UPS AS400','RG IO2.DI06','para SELV, wg DTR',5,'UPS-OK wg E13.1. Interfejs separowany, sprawdzić logikę zaniku i przerwy. Karta AS400 w jedynym slocie.'),
         ('T1-16','UPS','host IT','USB lub RS232',2,'Nadzór lokalny i zamknięcie NAS. Test współpracy sterownika, karty AS400 i zainstalowanych wersji. Ethernet UPS rezerwowy.'),
         ('C461','R-AUT PWM3','Ku6','24 V wg D2',None,'Uzupełnienie PT02, sprawdzić spadek i długość.'),
-        ('D-TS17','LS01','TS17','24 V LS, wg DTR',None,'Garaż G3, osobna strefa Z4. Trasa przez uzgodnione uszczelnienie.'),
-        ('D-WD1','RACK','WD1','Cat.6 rezerwa',None,'Monitor SIP. Przewód bez aktywnego portu, moc zarezerwowana.')]:
+        ('D-TS17','LS01','TS17','24 V LS, wg DTR',None,'Garaż G3, osobna strefa Z4. Trasa przez uzgodnione uszczelnienie.')]:
         wires.append([id,src,dest,t,None,l,ceil(l*1.12) if l else None,detail])
     listed={q[0] for q in wires}
     for target,r in P.items():
@@ -384,7 +383,7 @@ def energy():
     sheet('26 Bilans IT','Moc, temperatura i zapisy kamer',
           'Założenia do pomiaru, równoczesna praca. Wartości użytkowe na wyjściu UPS i wydzielanie ciepła w pomieszczeniu są liczone osobno. Sprawdzić również ładowanie baterii po powrocie sieci.',
           'Zagadnienie|Wielkość|Jedn.|Jak liczono lub jak zweryfikować',[40,18,16,101],
-          [('PoE • '+k,n*w,'W',f'{n} szt. × {w} W, uwzględniono także rezerwę WD1.') for k,(n,w) in CONFIG['poe_zalozenia_W'].items()]+
+          [('PoE • '+k,n*w,'W',f'{n} szt. × {w} W.') for k,(n,w) in CONFIG['poe_zalozenia_W'].items()]+
           [('RACK • '+k,w,'W','Założona moc własna. Sprawdzić w konfiguracji końcowej.') for k,w in p['IT_W'].items()]+[
            ('PoE po stronie odbiorów',e['poe'],'W','Na zewnątrz 1.14. Limit sprzętowy 600 W nie jest mocą gwarantowaną w trybie UPS.'),
            ('UPS wyjście',e['out'],'W','Własne IT + PoE / 0,90. W20 bez wzmacniaczy.'),

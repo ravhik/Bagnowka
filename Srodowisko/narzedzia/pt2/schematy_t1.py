@@ -1,6 +1,7 @@
 """Schematy funkcjonalne T1 w przestrzeni modelu, do wydruku A1 z CADCraft."""
 from math import hypot
 import cad_t1 as d
+from bilans_t1 import LOADS, elec
 from bagnowka.cad import Rys, szer
 
 S=d.S
@@ -14,6 +15,7 @@ grey=(94,109,119)
 tints={red:(252,234,228),navy:(225,239,250),aqua:(220,242,235),gold:(251,239,212),
        violet:(239,235,248),grey:(235,238,240)}
 layer='X-OPISY'
+LA,LB,LP=(LOADS[k][0] for k in ('SW-A','SW-B','PP'))
 
 
 def begin(name,title,branch):
@@ -165,16 +167,17 @@ def electric():
         'RG-Q35 • L2 / B1, limit obliczeniowy 1200 W',
         'W20 • C196 / UPS 2 kVA, 1600 W + BP',
         'PDU1 / 60 min przy 300 W wg E13.1',
-        'IT • 702 W / LAN, HA, NVR, NAS, alarm T/RH',
+        f"IT • {elec()['out']:.0f} W /"
+        ' LAN, HA, NVR, NAS, alarm T/RH',
         'T1-QA • PDU2 N / trzy wzmacniacze bez UPS',
         'T1-QT • N / AC-T, regulator niezależny'],gold,'E-SILA','230 V|UPS|230 V|x|x')
     row(4,'Sieć strukturalna   /   zdalny dostęp po VPN, reguły między sieciami oraz kopie bezpieczeństwa pod kontrolą właściciela',[
         'P04 • C307 / światłowód w rewizji cokołu',
         'FO + ONT / półka U30, łuk wg operatora',
         'Router / zapora, VLAN, lokalne DNS i NTP',
-        'SW-B • 48 / 33 porty, NAS, NVR, HA, audio',
-        'SW-A • PoE 48 / 23 porty, budżet 600 W',
-        'PP01–72 / 46 torów, ochrona 9 zewnętrznych'],navy,'T-LAN','FO|WAN|trunk|SFP+|PoE')
+        f'SW-B • 48 / {LB} portów, NAS, NVR, HA, audio',
+        f'SW-A • PoE 48 / {LA} portów, budżet 600 W',
+        f'PP01–72 / {LP} torów, ochrona 9 zewnętrznych'],navy,'T-LAN','FO|WAN|trunk|SFP+|PoE')
     row(5,'Odcięcie wody   /   próba każdego wejścia z baterii przy działającej syrenie, bez HA i LAN',[
         'ZA01–08 / 1.14 • ZA06 i ZA08 przy wodzie',
         'Z34–41 / przewodowe, alarm niezależny',

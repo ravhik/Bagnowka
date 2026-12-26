@@ -277,12 +277,12 @@ def electrical():
         ['01–04','UPS online 19 kg i bateria 29 kg. Osobne szyny. Próbne cofnięcie o 50 mm, a wyżej 100 mm. Z tyłu odpowiednio 240 i 140 mm do obrysu szafy.']],12.15)
     note(M,648,half,103,'Pojemność   /   28U zajętych z 42U. Przy urządzeniach głębszych niż 470 mm konieczny inny rozstaw mocowań. Zmierzyć głębokość użyteczną z drzwiami i wtykami, nośność półek oraz wysuw baterii przy 1050 mm wolnego miejsca.',True)
     details(right,161,half,[
-        ('46 linii na 72 miejsca',
-         'SW-A ma 23 przydziały na 48 portów. SW-B ma 33 na 48. Łącze między nimi przez SFP+. Dwa przełączniki DIN po 11 z 16 portów. Drugą drogę do każdego z nich uaktywnić dopiero po teście ochrony przed pętlą. Przy awarii LAN sterowanie lokalne ma działać nadal.'),
+        (f'{LOADS["PP"][0]} linii na 72 miejsca',
+         f'SW-A ma {LOADS["SW-A"][0]} przydziałów na 48 portów. SW-B ma {LOADS["SW-B"][0]} na 48. Łącze między nimi przez SFP+. Dwa przełączniki DIN po 11 z 16 portów. Drugą drogę do każdego z nich uaktywnić dopiero po teście ochrony przed pętlą. Przy awarii LAN sterowanie lokalne ma działać nadal.'),
         ('Sieci i dostęp',
          '10 zarządzanie, 20 dom, 30 automatyka, 40 kamery i wideodomofon, 60 serwery. Oddzielić gości. Zezwolić jedynie na wymagane połączenia. Bez bezpośredniego dostępu z Internetu do kamer, NAS i Home Assistant. Dostęp zdalny przez VPN.'),
-        ('PoE   /   312 W na 600 W',
-         '19 urządzeń aktywnych i zapas dla monitora WD1. Wśród odbiorników cztery punkty Wi-Fi, siedem kamer, furtka, panele i bramki. Dla dziewięciu torów wychodzących poza budynek sprawdzić ochronę przepięciową, uziemienie, ekran i koordynację na obu końcach.'),
+        (f'PoE   /   {-(-LOADS["PoE W"][0]*5//4)} W na 600 W',
+         '15 urządzeń z zasilaniem PoE. Wśród odbiorników cztery punkty Wi-Fi, siedem kamer, furtka, panel i bramki. Dla dziewięciu torów wychodzących poza budynek sprawdzić ochronę przepięciową, uziemienie, ekran i koordynację na obu końcach.'),
         ('Oświetlenie   /   cyfry z arkuszy 24, 25 i 31',
          'Pięć modułów boneIO ESP 32×10 A ma 80 wspólnych zacisków. Każda para wyjść ma jedno źródło. Dla siłowników, bram, gniazd i wejść różnych urządzeń potrzebne są odpowiednie stopnie pośrednie. Przekaźnikami sterują lokalne wejścia i reguły.')],limit=750,fs=13.05)
 
@@ -295,12 +295,12 @@ def electrical():
         ('Monitoring   /   U7–8',
          'CAM01–06 na zewnątrz i CAM07 w garażu. NVR z ONVIF S/T i dwoma dyskami, np. 2 × 16 TB w RAID 1. Przy 4 Mbit/s na kamerę przez 30 dni potrzeba 9,07 TB. Z narzutem 10,89 TB. Zapewnić przynajmniej 12 TB użytecznie i zmierzyć zapis po zmroku.'),
         ('Multiroom   /   U12–17',
-         'AU01–02 kuchnia stereo, AU03 łazienka z sygnałem mono na jednym kanale, AU04–05 jadalnia stereo. Nie łączyć końcówek mocy. Strefy 4 i 5 zostają w 2.07. Amplituner kina w salonie pracuje lokalnie, niezależnie od tych pięciu stref.')],limit=709,fs=12.85)
+         'AU01–02 kuchnia stereo, AU03 łazienka z sygnałem mono na jednym kanale, AU04–05 taras stereo. Nie łączyć końcówek mocy. Strefy 4 i 5 zostają w 2.07. Amplituner kina w salonie pracuje lokalnie, niezależnie od tych pięciu stref.')],limit=709,fs=12.85)
     details(right,245,half,[
         ('W20   /   PowerWalker 2 kVA, 1600 W',
          'VFI 2000 CRM LCD z jednym BP A48R. Według tabeli przy 300 W czas rośnie z 37 do 151,6 min. Przy 750 W z baterią wynosi 55,55 min. Wymagam dwóch prób, 60 min przy 300 W oraz 15 min przy rzeczywistym obciążeniu. Zmierzyć też czas doładowania.'),
         ('Rezerwa mocy i wyłączenie',
-         'Przy 89% sprawności i 150 W na ładowanie przewiduję ok. 938 W z budżetu 1200 W. AS400 zgłasza stan UPS do RG IO2.DI06. Przećwiczyć bezpieczne wyłączenie NAS przez lokalny interfejs. Audio i AC-T z osobnych obwodów poza EPS.'),
+         f'Przy 89% sprawności i 150 W na ładowanie przewiduję ok. {elec()["grid"]+150:.0f} W z budżetu 1200 W. AS400 zgłasza stan UPS do RG IO2.DI06. Przećwiczyć bezpieczne wyłączenie NAS przez lokalny interfejs. Audio i AC-T z osobnych obwodów poza EPS.'),
         ('Chłodzenie techniczne',
          'Przy wzroście o 7 K szafa potrzebuje około 200 m³/h przez urządzenia. Wywiew budynku 30 m³/h odbierze przy 5 K tylko 51 W. Potrzebny niezależny układ chłodzenia z pracą zimą i alarmem temperatury. Przy zaniku sieci odłączać obciążenia przed przegrzaniem.')],limit=709,fs=12.85)
     note(M,720,width,49,'Ochrona danych   /   Dyski lustrzane nie zastąpią kopii poza szafą. Uzależniam umieszczenie NAS w 1.14 od próby chłodzenia, alarmu przecieku, odtworzenia danych i kontrolowanego wyłączenia przy zaniku zasilania.',True)

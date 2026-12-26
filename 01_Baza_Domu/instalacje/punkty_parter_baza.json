@@ -1343,7 +1343,7 @@
       "Główny panel Home Assistant 8″ PoE (200 × 125) na ścianie WC od strony jadalni; 230 V w puszce jako rezerwa",
       "R-AUT",
       "P-231",
-      "RJ45 PoE; 230 V zakończone w puszce jako rezerwa"
+      "RJ45 PoE; 230 V zakończone w puszce jako rezerwa. Panel z mikrofonem i głośnikiem: obraz i rozmowa z furtką, przycisk otwarcia furtki (P-233)"
     ],
     "GN18": [
       "1.11",
@@ -2006,30 +2006,30 @@
     "KD02": [
       "1.01",
       "K",
-      9300,
+      10165,
       -4760,
       1050,
-      "kontroler wejścia (SATEL ACCO-KLCDR lub czytnik SIP) w 1.14",
+      "kontroler KD-T",
       "— (12 V z zasilacza buforowego SATEL)",
       "C293",
-      "Zamek motoryczny Dz1 12 V + przepust drzwiowy",
+      "Zamek motoryczny Dz1 12 V + przepust drzwiowy; sam rygluje po zamknięciu, od środka zawsze otwiera klamka, z zewnątrz klucz",
       "SATEL",
-      "rev2",
-      "—"
+      "P-233",
+      "Zaczep w słupku między doświetlem a skrzydłem; przepust kablowy po stronie zawiasów"
     ],
     "KD01": [
       "1.01",
       "K",
-      11200,
-      -4580,
+      9130,
+      -4460,
       1200,
-      "Wiegand → kontroler w 1.14",
+      "kontroler KD-T",
       "—",
       "C292",
-      "Czytnik RFID/PIN przy Dz1 (zintegrowany z domofonem FT-W)",
+      "Czytnik linii papilarnych z klawiaturą i przyciskiem dzwonka przy Dz1; model do doboru razem z drzwiami",
       "SATEL",
-      "rev2",
-      "—"
+      "P-233",
+      "Na elewacji po stronie klamki, 150 mm od otworu, poza zasięgiem skrzydła. Przekaźnik otwarcia w 1.14, nie w czytniku. Działa bez internetu i Home Assistant"
     ],
     "TS01": [
       "1.01",
@@ -3219,7 +3219,7 @@
       "Głośnik, strefa 1, lewy",
       "AUDIO-1.14",
       "P4 F",
-      "OFC 2 × 1,5 do wzmacniacza strefowego"
+      "OFC 2 × 1,5 do wzmacniacza strefowego; gong furtki i drzwi (P-233)"
     ],
     "AU02": [
       "1.11",
@@ -3233,7 +3233,7 @@
       "Głośnik, strefa 1, prawy",
       "AUDIO-1.14",
       "P4 F",
-      "OFC 2 × 1,5 do wzmacniacza strefowego"
+      "OFC 2 × 1,5 do wzmacniacza strefowego; gong furtki i drzwi (P-233)"
     ],
     "AU03": [
       "1.05",
@@ -3261,7 +3261,7 @@
       "Głośnik, strefa 3, taras L.",
       "AUDIO-1.14",
       "rev2",
-      "—"
+      "gong furtki i drzwi (P-233)"
     ],
     "AU05": [
       "1.10",
@@ -3275,7 +3275,7 @@
       "Głośnik, strefa 3, taras P.",
       "AUDIO-1.14",
       "rev2",
-      "—"
+      "gong furtki i drzwi (P-233)"
     ],
     "WM": [
       "1.14",
@@ -3921,20 +3921,6 @@
       "D01 / PT01",
       "P-161"
     ],
-    "WD1": [
-      "1.10",
-      "T",
-      11525,
-      -10900,
-      1450,
-      "PoE (rezerwa)",
-      "LAN",
-      "D-WD1",
-      "Rezerwa: puszka i przewód na monitor SIP obok HA1, obraz z furtki na panelu HA1",
-      "RACK",
-      "P-231",
-      "P-161"
-    ],
     "KL-Sp": [
       "1.13",
       "K",
@@ -4378,7 +4364,7 @@
       "KD01 / KD02",
       "T1-KD",
       "C292 C293",
-      "Kontroler dostępu, bufor 12 V i separacja rygla",
+      "Kontroler dostępu i jednostka czytnika linii papilarnych, bufor 12 V i separacja rygla",
       "SATEL",
       "T1 do uzgodnienia",
       "—"

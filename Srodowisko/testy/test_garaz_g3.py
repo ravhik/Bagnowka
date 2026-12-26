@@ -79,11 +79,11 @@ class TestGaraz(unittest.TestCase):
     def test_bilans(self):
         audit_sources()
         rows,loads,cables,power=budget()
-        self.assertEqual(loads,{'DIN':(384,624),'PP':(42,72),'RACK':(22,32),'SW-A':(20,48),'SW-B':(33,48)})
-        self.assertEqual(power,264)
+        self.assertEqual(loads,{'DIN':(384,624),'PP':(41,72),'RACK':(22,32),'SW-A':(19,48),'SW-B':(33,48)})
+        self.assertEqual(power,249)
         for key in ['pp','sw_b','poe_W']:
             cfg=deepcopy(CONFIG)
-            cfg['rack'][key]=dict(pp=2,sw_b=40,poe_W=310)[key]
+            cfg['rack'][key]=dict(pp=2,sw_b=40,poe_W=300)[key]
             with self.assertRaises(ValueError):
                 budget(cfg)
         cfg=deepcopy(CONFIG)

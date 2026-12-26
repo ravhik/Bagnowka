@@ -42,3 +42,4 @@
 - Bez winorośli. Rysunki E6 rev. J jeszcze ją pokazują, zniknie w następnej rewizji.
 - Podniesienie terenu o 0,4–0,6 m po zgodzie projektanta.
 - Bez drzewa przed oknem gabinetu (wariant W4). Rysunki E6 rev. J jeszcze je pokazują, zniknie w następnej rewizji.
+- Furtkę domownik otwiera kodem lub telefonem, gościom otwiera się z panelu albo telefonu, można nadać kod czasowy. Stacja w słupku potrzebuje klawiatury kodowej (P-233).

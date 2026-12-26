@@ -1,5 +1,45 @@
 # ha_automatyzacje.yaml — WYGENEROWANE z Srodowisko/dane (narzedzia/automatyka.py). Nie edytować ręcznie: zmienić dane i wygenerować ponownie.
 # Dołączyć w Home Assistant: automation: !include ha_automatyzacje.yaml. Nazwy encji sprawdzić po adopcji urządzeń.
+- id: gong_domofonu
+  alias: 'Domofon: gong w kuchni i na tarasie, telefony'
+  mode: restart
+  description: P-233. Nazwy encji i pliki dźwięku ustawić po doborze stacji i czytnika.
+    Muzyka powinna wrócić po gongu, sprawdzić na wzmacniaczach WiiM. W nocy (założenie
+    22–7) tylko panel i telefony.
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.furtka_dzwonek
+    to: 'on'
+    id: furtka
+  - trigger: state
+    entity_id: binary_sensor.drzwi_dzwonek
+    to: 'on'
+    id: drzwi
+  actions:
+  - event: dzwonek_domofonu
+    event_data:
+      miejsce: '{{ trigger.id }}'
+  - action: notify.domownicy
+    continue_on_error: true
+    data:
+      title: Domofon
+      message: '{{ ''Ktoś dzwoni do furtki'' if trigger.id == ''furtka'' else ''Ktoś
+        dzwoni do drzwi'' }}'
+  - if:
+    - condition: time
+      after: 07:00:00
+      before: '22:00:00'
+    then:
+    - action: media_player.play_media
+      continue_on_error: true
+      target:
+        entity_id:
+        - media_player.wiim_kuchnia
+        - media_player.wiim_taras
+      data:
+        announce: true
+        media_content_type: music
+        media_content_id: media-source://media_source/local/gong_{{ trigger.id }}.mp3
 - id: nastroj_j1
   alias: 'Nastrój: lampa nad stołem razem z LED kuchni'
   mode: restart

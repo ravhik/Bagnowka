@@ -519,7 +519,16 @@ def sceny(m):
 
 def automatyzacje():
     """Dodatki Home Assistant; bez nich działają wszystkie klawisze, brakuje tylko J1 po krótkim k2 i wietrzenia z czujników."""
-    A = [dict(id="nastroj_j1", alias="Nastrój: lampa nad stołem razem z LED kuchni", mode="restart",
+    glosniki = ["media_player.wiim_kuchnia", "media_player.wiim_taras"]
+    A = [dict(id="gong_domofonu", alias="Domofon: gong w kuchni i na tarasie, telefony", mode="restart",
+              description="P-233. Nazwy encji i pliki dźwięku ustawić po doborze stacji i czytnika. Muzyka powinna wrócić po gongu, sprawdzić na wzmacniaczach WiiM. W nocy (założenie 22–7) tylko panel i telefony.",
+              triggers=[dict(trigger="state", entity_id="binary_sensor.furtka_dzwonek", to="on", id="furtka"), dict(trigger="state", entity_id="binary_sensor.drzwi_dzwonek", to="on", id="drzwi")],
+              actions=[dict(event="dzwonek_domofonu", event_data=dict(miejsce="{{ trigger.id }}")),
+                       dict(action="notify.domownicy", continue_on_error=True, data=dict(title="Domofon", message="{{ 'Ktoś dzwoni do furtki' if trigger.id == 'furtka' else 'Ktoś dzwoni do drzwi' }}")),
+                       {"if": [dict(condition="time", after="07:00:00", before="22:00:00")],
+                        "then": [dict(action="media_player.play_media", continue_on_error=True, target=dict(entity_id=glosniki),
+                                      data=dict(announce=True, media_content_type="music", media_content_id="media-source://media_source/local/gong_{{ trigger.id }}.mp3"))]}]),
+         dict(id="nastroj_j1", alias="Nastrój: lampa nad stołem razem z LED kuchni", mode="restart",
               triggers=[dict(trigger="event", event_type="esphome.nastroj_jadalni")],
               actions=[{"if": [dict(condition="template", value_template="{{ trigger.event.data.stan == 'on' }}")],
                         "then": [dict(action="light.turn_on", target=dict(entity_id="light.dim2_o1_j1"), data=dict(brightness_pct=60))],

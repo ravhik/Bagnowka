@@ -41,6 +41,19 @@ class Czujniki(unittest.TestCase):
             self.assertIn(a, P['KL25'][5])
         self.assertNotIn('k5', P['KL25'][5])
 
+    def test_czytnik_i_zamek_drzwi_wejsciowych(self):
+        """P-233: czytnik w murze po stronie klamki, poza łukiem skrzydła; zamek przy krawędzi skrzydła."""
+        import yaml
+        d = yaml.safe_load((S.parent / '01_Baza_Domu/budynek.yaml').read_text(encoding='utf8'))['otwory']['Dz1']
+        zx, zy = d['skrzydlo']['zawias']
+        szer = d['skrzydlo']['szer']
+        def dobry(x, y):
+            return ((x - zx) ** 2 + (y - zy) ** 2) ** .5 > szer + 300 and not d['rect'][0] - 100 < x < d['rect'][2] + 100
+        self.assertTrue(dobry(*P['KD01'][2:4]))
+        self.assertFalse(dobry(11200, -4580))                      # położenie z rev2, zasłonięte otwartymi drzwiami
+        self.assertLess(abs(P['KD02'][2] - (zx - szer)), 80)
+        self.assertGreater(abs(9300 - (zx - szer)), 80)            # położenie z rev2, przy doświetlu
+
 
 if __name__ == '__main__':
     unittest.main()

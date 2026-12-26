@@ -153,6 +153,16 @@ smarthome_pt02:
   rez_pct: 50.0
   cel: OK (≥30%)
   zakres: G1 oprawa centralna 1.04 (SW1 ← IO1.DO06) + O2 wolne
+# Domofon i kontrola dostępu, decyzja inwestora 26.12.2026 (P-233). Modele do doboru.
+kontrola_dostepu:
+  domofon: {stacja: FT/VD, panel: HA1, telefony: "dzwonią równolegle, także przy awarii Home Assistant (SIP lub aplikacja stacji)", rozmowa: "mikrofon i głośnik panelu HA1"}
+  gong: {glosniki: [AU01, AU02, AU04, AU05], zrodlo: "ha_automatyzacje.yaml", noc: "22:00–7:00 tylko panel i telefony (założenie)", brak_pradu: "wzmacniacze poza UPS, zostają panel i telefony"}
+  furtka: {domownicy: "kod na stacji lub telefon", goscie: "panel HA1, telefon, kod czasowy", zapas: klucz}
+  drzwi_Dz1: {domownicy: "odcisk palca (KD01)", zapas: "kod, telefon, klucz", od_srodka: "klamka zawsze, także bez prądu", zdalnie: "z panelu i telefonu tylko po podaniu kodu", zamek: "KD02, rygluje się sam po zamknięciu"}
+  zakazy: ["otwieranie samym zbliżeniem telefonu", "przekaźnik otwarcia na zewnątrz domu"]
+  zamowic_z_drzwiami: [zamek motoryczny, przepust kablowy, miejsce i podejście pod czytnik]
+  sprawdzic: ["powrót muzyki po gongu na wzmacniaczach WiiM", "działanie czytnika bez internetu wg karty producenta", "wejście przy uzbrojonym alarmie z instalatorem SATEL"]
+  przyklad_czytnika: "ekey xLine z klawiaturą; integracja https://www.home-assistant.io/integrations/ekeybionyx/"
 # Zmiany względem Obwody.csv i Kable.csv rev2 (P-227). Dobór potwierdza projektant elektryk.
 obwody_zmiany:
   RA-Q01: {Odbiór: "Oświetlenie 1.09/1.10: S1, S2, J1, LZ-S, LZ-J, panel HA1 (rezerwa)"}
