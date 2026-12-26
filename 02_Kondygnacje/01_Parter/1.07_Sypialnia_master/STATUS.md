@@ -22,7 +22,7 @@
 - **Ściana z boku łóżka (`ZG-S`):** gładka, w kolorze ściany, `0…2800`, płyta GK na zabudowie garderoby, bez dębu i bez LED. Narożnik `R = 150 mm` też w kolorze ściany. Dąb `ZG-W` zaczyna się za narożnikiem, od strony przejścia, przy szczelinie cienia 3 mm. Na ścianie jeden obraz `700 × 900` (do wyboru). Drzwi kasetowe `D-1.06` bez zmian.
 - **Szafa SZ-P** w przejściu: 6 skrzydeł `560` F4 otwieranych + stała blenda `100` z łącznikiem `KL8`. LED nocny biegnie jedną linią przez cokoły szafy i konsoli (`SM5a/c`, `PIR08`).
 - **TV Sony BRAVIA 75″**, oś ekranu `+1,25`. Odległość oczu z łóżka `3,48 m`, kąt `27°`; nogi łóżka → konsola `1460`.
-- **Za łóżkiem dębowe lamele `BZ-E` `h 1,30`:** listwy `30 × 18` co `45` na ciemnej płycie, razem `40 mm`, bez filcu, wieniec z LED `SM8`. Nad szafkami gładkie pola na gniazda i łączniki (`+0,56…+0,78`), pod kinkietami gładkie klocki. Dekor ten sam co płyta za TV.
+- **Za łóżkiem dębowe lamele `BZ-E` `h 1,30`:** listwy `30 × 18` co `45` na ciemnej płycie, razem `40 mm`, bez filcu, wieniec z LED `SM8`. Nad szafkami gładkie pola na gniazda i łączniki (`+0,54…+0,78`), pod kinkietami gładkie klocki. Dekor ten sam co płyta za TV.
 - **Szafki nocne wiszące** (`h +0,25…+0,55`) z LED nocnym `SM9` i czujnikiem ruchu `PNO` pod spodem, działają tylko nocą. Nad nimi **kinkiety** z ruchomą głowicą do czytania i światłem w górę, `h 1,15`.
 - **Karnisz** w maskownicy od ściany do ściany, LED `SM4` ściemniany, zasłony zaciemniające, napęd `N4`.
 

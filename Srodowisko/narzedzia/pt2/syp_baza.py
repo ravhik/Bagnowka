@@ -1,6 +1,6 @@
 """Wpisuje punkty sypialni 1.07 i garderoby 1.06 z syp_dane.PUNKTY do punkty_parter_baza.json (idempotentnie).
 
-Położenia są propozycją do decyzji D3–D5. Adresy wejść i wyjść: P-211. Użycie: syp_baza.py [--sprawdz]
+Położenia według przyjętych decyzji D1–D5. Adresy wejść i wyjść: P-211. Użycie: syp_baza.py [--sprawdz]
 """
 import json
 import sys
@@ -8,7 +8,7 @@ import sys
 import syp_dane as D
 from adresy import PUNKTY, ROOT
 
-REW = "1.06 / 1.07 rev. 4, propozycja D3–D5"
+REW = "1.06 / 1.07 rev. 6 (26.12.2026, P-239)"
 RODZAJ = {"kinkiet": "L", "LED": "L", "downlight": "L", "czujnik": "K", "gniazdo": "G", "łącznik": "K", "przepust": "T", "napęd": "K"}
 SELV = "— (SELV 24 V z PS24)"
 # id: (sterowanie, obwód, kabel) — tylko punkty, których nie było w bazie albo które zmieniły kanał

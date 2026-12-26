@@ -638,7 +638,7 @@ def build_room_furniture():
     # Kolekcje sterowalne do otwierania szaf i rozdzielnic!
     for k, a in MODEL['meble'].items():
         pom, t, x, y, w0, d0, h, f, opis, etap, prod = a
-        rot = {'S': 0, 'N': 180, 'E': 90, 'W': 270}[f]
+        rot = {'S': 0, 'N': 180, 'E': 90, 'W': 270}.get(f, 0)      # kierunki skośne (rowery w garażu, np. SE): obrys jest już ukośny, bez obrotu
         w, d = (d0, w0) if rot % 180 else (w0, d0)
         cn = f'Meb_{pom.replace(".", "_")}'
 

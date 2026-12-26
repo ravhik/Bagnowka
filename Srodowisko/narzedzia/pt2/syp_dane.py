@@ -105,8 +105,8 @@ def elementy():
     y_lam = [YS + (Y_ZGS - YS - (n_lam * 45 - 15)) / 2 + 45 * q for q in range(n_lam)]
     wyc = {q: [] for q in range(n_lam)}                 # wycięcia lameli: gładkie pole osprzętu nad szafką i klocek pod kinkiet, zawsze do krawędzi lameli
     for k, yc in (("N", OS + 1493), ("S", OS - 1493)):
-        for nm, pol, z0, z1, op in (("pole", 250, 560, 780, "gładkie pole nad szafką: gniazda i łączniki"), ("kk", 50, 1100, 1220, "gładki klocek pod kinkiet")):
-            traf = [q for q, y in enumerate(y_lam) if y + 30 > yc - pol and y < yc + pol]
+        for nm, pol, z0, z1, op in (("pole", 250, 540, 780, "gładkie pole nad szafką: gniazda i łączniki"), ("kk", 50, 1100, 1220, "gładki klocek pod kinkiet")):
+            traf = [q for q, y in enumerate(y_lam) if y + 45 > yc - pol and y - 15 < yc + pol]
             a(_box(f"LAM-{nm}{k}", "boazeria", "dab", XE - 40, y_lam[traf[0]], z0, XE - 22, y_lam[traf[-1]] + 30, z1, op, rzut=False))
             for q in traf:
                 wyc[q].append((z0, z1))

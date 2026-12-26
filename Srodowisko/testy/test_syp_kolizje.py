@@ -5,7 +5,9 @@ znalezionych 2026-12-18 (pakiet zasłony wchodził w panel TV, donica w zasłon�
         zastąpione zabudową wg decyzji D1);
   K-02  elementy nie nachodzą na siebie w 3D (poza świadomymi wyjątkami: skrzydło drzwi kasetowych w kieszeni ściany meblowej);
   K-03  wymiary ergonomiczne syp_dane.ERGONOMIA spełniają wymagania;
-  K-04  celowo wstawiony element w murze i nakładające się bryły są wykrywane.
+  K-04  celowo wstawiony element w murze i nakładające się bryły są wykrywane;
+  K-05  drzwi D-1.06 w budynek.yaml (otwór i kieszeń) leżą tam, gdzie w syp_dane (rozbieżność 90 mm znaleziona 2026-12-26);
+  K-06  gniazda, łączniki i kinkiety przy łóżku leżą w całości na gładkich polach lameli, nie na szczelinach.
 Danych projektu nie zmienia. Uruchomienie: Srodowisko\\.venv\\Scripts\\python.exe -X utf8 Srodowisko\\testy\\test_syp_kolizje.py (kod 1 przy błędzie)."""
 import sys
 from pathlib import Path
@@ -22,7 +24,8 @@ import syp_dane as D  # noqa: E402
 MURY = unary_union([b.buffer(15, join_style=2) for k, _, w, b in OG.sciany_parteru() if k != 'SW16']).difference(box(15400, -13600, 15700, -11119))
 POMIN_MUR = ('dywan', 'led', 'frez', 'ubranie', 'but', 'czujnik', 'drzwi', 'lustro', 'rama', 'plecy')
 POMIN_3D = ('dywan', 'obrys', 'led', 'ubranie', 'but', 'ksiazka', 'dekor', 'frez', 'uchwyt')
-WYJATKI = {frozenset(p) for p in (('ZG-W', 'DRZ-G'), ('ZG-W2', 'DRZ-G'))}
+WYJATKI = {frozenset(p) for p in (('ZG-W', 'DRZ-G'), ('ZG-W2', 'DRZ-G'),
+                                       ('ZG-NAROZ', 'G01'))}   # narożnik ma wycięcie pod G01 (render: naroznik_r, rzut: poly_nr), nachodzi tylko obrys prostokątny
 bledy = []
 
 
@@ -61,5 +64,13 @@ zly = [dict(id='TEST-MUR', typ='szafa', b=(D.XW - 100, -15000, 0, D.XW + 300, -1
        dict(id='TEST-A', typ='szafa', b=(14000, -15000, 0, 14300, -14800, 900)), dict(id='TEST-B', typ='szafa', b=(14200, -14900, 500, 14400, -14700, 1200))]
 oczekuj('K-04 celowy element w murze wykryty', any(i == 'TEST-MUR' for i, _ in k01(zly)))
 oczekuj('K-04 celowe nakładanie brył wykryte', any({'TEST-A', 'TEST-B'} == {a, b} for a, b, _ in k02(zly)))
+import yaml  # noqa: E402
+
+d106 = yaml.safe_load((S.parent / '01_Baza_Domu' / 'budynek.yaml').read_text('utf8'))['otwory']['D-1.06']
+oczekuj('K-05 D-1.06: otwór i kieszeń zgodne z budynek.yaml', (d106['rect'][1], d106['rect'][3]) == D.DRZWI_G and (d106['kieszen'][1], d106['kieszen'][3]) == D.KIESZEN, (d106['rect'], d106['kieszen'], D.DRZWI_G, D.KIESZEN))
+POLA = [e['b'] for e in E if e['id'].startswith('LAM-')]
+OSPRZET = {'GN10': 152, 'GN11': 152, 'KL6': 81, 'KL7': 81, 'SM2': 80, 'SM3': 80}
+poza = [p[0] for p in D.PUNKTY if p[0] in OSPRZET and not any(b[1] <= p[4] - OSPRZET[p[0]] / 2 and p[4] + OSPRZET[p[0]] / 2 <= b[4] and b[2] <= p[5] - 40 and p[5] + 40 <= b[5] for b in POLA)]
+oczekuj('K-06 osprzęt przy łóżku na gładkich polach lameli', not poza, poza)
 print('\nWYNIK:', 'wszystko poprawne' if not bledy else f'BŁĘDY: {bledy}')
 sys.exit(1 if bledy else 0)

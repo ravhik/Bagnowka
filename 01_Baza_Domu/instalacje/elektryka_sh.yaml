@@ -138,7 +138,7 @@ smarthome_pt02:
   zajetosc: CH 4/8 • IN 2/8
   rez_pct: 50.0
   cel: OK (≥30%)
-  zakres: 'Sypialnia 1.07: SM4 karnisz (CH1-2), SM7 TV (CH3), SM8 boazeria (CH4); IN1 KL8, IN2 KL6 i KL7. Nowy moduł, P-211'
+  zakres: 'Sypialnia 1.07: SM4 karnisz (CH1-2), SM7 TV (CH3), SM8 lamele (CH4); IN1 KL8, IN2 KL6 i KL7. Nowy moduł, P-211'
 - szafa: RPral
   modul: RPral/DIM1
   typ: Shelly Pro Dimmer 2PM

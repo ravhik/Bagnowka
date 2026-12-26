@@ -52,7 +52,7 @@ ZESTAWIENIE = [  # nr, element, wymiary [mm], materiał i uwagi
     (4, 'Konsola stojąca od zasłon do szafy', f'{D.K1 - D.K0:.0f} × 350 × 480', 'cokół 100 cofnięty 80 z LED SM5c — efekt lewitacji; korpus i fronty F4 push-to-open 3 × 575 + 3 × 626 (złącze w osi TV i łóżka); blat F4 do ściany zakrywa kanał kablowy 40; koniec płd. 30 mm przed pakietem zasłony'),
     (5, 'TV Sony BRAVIA 75″', 'ok. 1674 × 964 × 50 — do potw.', 'model do wyboru (BRAVIA 7 / BRAVIA 8); uchwyt płaski VESA 300 × 300 (do potw.) w wycięciu zabudowy; tył TV 35 mm od zabudowy — miejsce na Ambilight DIY z GN12; oś h +1,25; oczy → ekran 3,48 m'),
     (6, 'Roślina na konsoli', 'doniczka Ø ok. 260, wys. ok. 0,8 m', 'np. fikus sprężysty — na końcu konsoli przy oknie (najlepsze światło), poza pakietem zasłony (decyzja inwestora)'),
-    (7, 'Lamele za łóżkiem BZ-E', f'h 1300, gr. 40; {D.Y_ZGS - D.YS}', 'listwy pionowe 30 × 18 co 45 (przerwa 15) w dekorze F2 jak płyta TV, ciemna płyta 10 na listwach 12, bez filcu; wieniec 40 × 20 z LED SM8; nad szafkami gładkie pola na gniazda i łączniki (+0,56…+0,78), klocki pod kinkiety'),
+    (7, 'Lamele za łóżkiem BZ-E', f'h 1300, gr. 40; {D.Y_ZGS - D.YS}', 'listwy pionowe 30 × 18 co 45 (przerwa 15) w dekorze F2 jak płyta TV, ciemna płyta 10 na listwach 12, bez filcu; wieniec 40 × 20 z LED SM8; nad szafkami gładkie pola na gniazda i łączniki (+0,54…+0,78), klocki pod kinkiety'),
     (8, 'Łóżko Tapirobek 180 × 200', '2120 × 1960, zagłówek h 1150', 'posiadane — tkanina Fargotex Zoya 40266, nóżki czarne; wymiary do pomiaru z natury'),
     (9, 'Szafki nocne wiszące × 2', '500 × 400 × 300, h +250…+550', '2 szuflady F4 tip-on, korpus dąb F2; pod spodem LED nocny SM9 i czujnik ruchu PNO; zasilacz 24 V 15 W w szafce'),
     (10, 'Kinkiety × 2', 'oś szafki, h +1150', 'LED z ruchomą głowicą do czytania + światło w górę, 2700 K, CRI ≥ 90, ściemniane — model do wyboru (czarny / mosiądz)'),
@@ -102,7 +102,7 @@ def sciany():
 
 
 def tynk(r, a, b):
-    g = LineString([a, b]).difference(unary_union(OTWORY + [box(15465, -12644, 15565, -11884)]).buffer(16))
+    g = LineString([a, b]).difference(unary_union(OTWORY + [box(D.PART_W[0], D.DRZWI_G[0], D.PART_W[1], D.DRZWI_G[1])]).buffer(16))
     r.linie(g, 'A-SCIANA-WYKONCZ', lineweight=25)
 
 
@@ -920,7 +920,7 @@ def arkusz_rozwiniecia():
           '2. Panel TV, lamele i ściany meblowe na listwach — kable 24 V i 230 V w przestrzeni za okładziną, bez bruzd w murze nośnym SW18. '
           '3. Szafki nocne wiszące: kotwy chemiczne w SZ17 (nośność do potwierdzenia). Konsola stoi na nóżkach regulowanych; rama zabudowy TV i uchwyt TV kotwione do SW18. '
           '4. Ściany meblowe ZG-W i ZG-S: od posadzki do stropu, uszczelki akustyczne, ZG-S z wełną 24 mm. '
-          '5. Podłogówka: pętla bez rur pod cokołami zabudów G01, G02 i szafy (wyłączenie — Bramka 3). '
+          '5. Podłogówka na całej posadzce, także pod zabudowami: nie wiercić w posadzce, zabudowy kotwić do ścian (CO-1.06, CO-1.07). '
           '6. Ściana TV symetryczna do osi TV i łóżka; moduł lameli 45 bez docinania przy bokach; pola osprzętu i klocki kinkietów kończą się na krawędziach lameli. Pomiar łóżka przed zamówieniem lameli.')
     r.pakapit(uw, 644, 196, 184, 2.0)
     return r
