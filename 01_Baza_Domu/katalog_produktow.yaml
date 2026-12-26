@@ -496,7 +496,7 @@ produkty:
   OSW-AQ-DL-DW:
     kat: Oswietlenie
     prod: AQForm
-    model: PET micro / SQUARES next LED wpuszczany dark-light 7,5W 600 lm 2700→1800K dim-to-warm CRI>95
+    model: tuba natynkowa dark-light, model do wyboru, 7,5W 600 lm 2700→1800K dim-to-warm CRI>95
     wym: Ø82×95
     mat: aluminium biały mat
     cena_pln: 480
@@ -505,12 +505,21 @@ produkty:
   OSW-AQ-DL-3000:
     kat: Oswietlenie
     prod: AQForm
+    model: PET next LED surface (PE0814), tuba natynkowa 36°/60°, 9 W, 850 lm, 3000 K, CRI ≥ 90 — odmianę potwierdzić w karcie
+    wym: wys. 120 lub 200, średnica do potwierdzenia
+    mat: aluminium biały mat
+    cena_pln: 360
+    status: proponowany
+    zrodlo: P-229, K1/K4/J4/Ku1/Ku4/Ga3/Śl1/WC1; wysokość wg salonled.pl; cena z wersji wpuszczanej, do aktualizacji
+  OSW-AQ-DL-GK:
+    kat: Oswietlenie
+    prod: AQForm
     model: PET next LED wpuszczany dark-light 36°/60° 9W 850 lm 3000K CRI>90 IP20/IP44
     wym: Ø82×95
     mat: aluminium biały mat
     cena_pln: 360
     status: proponowany
-    zrodlo: E4B K1/K4/J4/Ku1/Ku4/G1/Ga3/Ł1/WC1
+    zrodlo: E4B Ł1, tylko sufit GK w 1.05
   OSW-AQ-IP65:
     kat: Oswietlenie
     prod: AQForm

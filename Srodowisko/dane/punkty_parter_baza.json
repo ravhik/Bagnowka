@@ -38,7 +38,7 @@
       "IO1.DO02",
       "RPral-Q01",
       "C007",
-      "downlight 60° • Węzeł: oś wejścia (x 10,68) × oś korytarza (y −9,21 = środek pasa −8,56…−9,86) — wejście, korytarz, schody, jadalnia",
+      "tuba natynkowa 60°, wys. ok. 120 mm • Węzeł: oś wejścia (x 10,68) × oś korytarza (y −9,21 = środek pasa −8,56…−9,86) — wejście, korytarz, schody, jadalnia",
       "RPral",
       "E4B / PT01",
       "—"
@@ -52,7 +52,7 @@
       "IO1.DO02",
       "RPral-Q01",
       "C346",
-      "downlight 60° • Oś korytarza, środek pola sufitu między wejściem a podciągiem Poz-0.2",
+      "tuba natynkowa 60°, wys. ok. 120 mm • Oś korytarza, środek pola sufitu między wejściem a podciągiem Poz-0.2",
       "RPral",
       "P-228",
       "Mostek od K4a"
@@ -66,7 +66,7 @@
       "IO1.DO02",
       "RPral-Q01",
       "C008",
-      "downlight 60° • Oś korytarza, środek pola sufitu między podciągiem Poz-0.2 a ścianą łazienki 1.05",
+      "tuba natynkowa 60°, wys. ok. 120 mm • Oś korytarza, środek pola sufitu między podciągiem Poz-0.2 a ścianą łazienki 1.05",
       "RPral",
       "P-228",
       "Mostek od K4b"
@@ -80,7 +80,7 @@
       "IO1.DO02",
       "RPral-Q01",
       "C481",
-      "downlight 60° • Wnęka przy drzwiach gabinetu, w linii z K4c",
+      "tuba natynkowa 60°, wys. ok. 120 mm • Wnęka przy drzwiach gabinetu, w linii z K4c",
       "RPral",
       "P-228",
       "Mostek od K4c"
@@ -640,7 +640,7 @@
       "IO1.DI17",
       "— (SELV 24 V z PS24)",
       "C479",
-      "Czujnik obecności mmWave/HF 24 V DC, wyjście NO, regulacja zasięgu i progu jasności, puszka sufitowa Ø60 → K4 dzień, KN-P2 noc",
+      "Czujnik obecności mmWave/HF 24 V DC, wyjście NO, regulacja zasięgu i progu jasności, obudowa natynkowa → K4 dzień, KN-P2 noc",
       "RPral",
       "P-228",
       "Zasięg ustawić tak, aby nie reagował na ruch za drzwiami"
@@ -2656,7 +2656,7 @@
       "Z23",
       "— (SATEL)",
       "C259",
-      "Mini PIR alarmowy wpuszczany w sufit. Pole ruchu w poprzek wyjścia z 1.04.",
+      "Mini PIR alarmowy natynkowy na suficie. Pole ruchu w poprzek wyjścia z 1.04.",
       "SATEL",
       "P-228",
       "—"

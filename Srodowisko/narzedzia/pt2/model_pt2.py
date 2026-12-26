@@ -166,7 +166,7 @@ def map_oprawa_model(k, info):
             return 'LED-'+k, f'Profil LED 24 V, {info[2]}, {info[4]}, model do doboru'
         return 'S1-'+k, f'Tuba natynkowa z przesłoną, {info[2]} lm, {info[3]}, {info[4]}, model do doboru'
     if k.startswith(('S1', 'S2', 'SM1')):
-        return 'OSW-AQ-DL-DW', 'AQForm PET micro dim-to-warm 7,5W 600lm 2700→1800K CRI>95'
+        return 'OSW-AQ-DL-DW', 'Tuba natynkowa dim-to-warm, model do wyboru, 7,5W 600lm 2700→1800K CRI>95'
     if (pom=='1.15' and k.startswith('Gr')) or (pom=='1.14' and k in ('PG1','PG2')):
         typ='K' if k.startswith('Gr1') else {'Gr3':'D','GrW':'W'}.get(k,'L')
         pid='OSW-G3-'+typ
@@ -175,7 +175,9 @@ def map_oprawa_model(k, info):
         return 'OSW-TECH-LIN', 'Ledvance Damp Proof 120 cm IP65 24W 3000lm 4000K CRI>80'
     if any(t in str(info[1]).lower() for t in ('led', 'taśma', 'karnisz', 'cokół', 'lustro', 'schody', 'półk')):
         return 'OSW-LED-PRO', 'KLUŚ MICRO-ALU + Neonica COB 24V 9,6W/m CRI>95 2700K/CCT'
-    return 'OSW-AQ-DL-3000', 'AQForm PET next LED dark-light 9W 850lm 3000K CRI>90'
+    if pom == '1.05':
+        return 'OSW-AQ-DL-GK', 'AQForm PET next LED wpuszczany w sufit GK 9W 850lm 3000K CRI>90'
+    return 'OSW-AQ-DL-3000', 'AQForm PET next LED surface, tuba natynkowa 9W 850lm 3000K CRI>90'
 
 
 oprawy_pt2 = {}

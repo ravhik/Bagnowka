@@ -19,4 +19,4 @@
 - Oświetlenie i gniazda rozdzielone (P-227): oświetlenie stropem, gniazda GN2 i GN60 kablem w podłodze pralni. Oświetlenie ma własną ochronę różnicowoprądową.
 - Łączniki w trzech miejscach: przy wiatrołapie, sypialni i gabinecie (KL27, KL2, KL28). Czujnik obecności MW2 (P-227, P-228).
 - Lampy sufitowe na środkach pól po obu stronach podciągu, dodatkowa we wnęce przy gabinecie (P-228).
-- Bez sufitu podwieszanego. Podciąg Poz-0.2 wystaje 5 cm i zostaje widoczny. Lampy wpuszczane potrzebują puszek w stropie przed betonowaniem.
+- Bez sufitu podwieszanego. Podciąg Poz-0.2 wystaje 5 cm i zostaje widoczny. Lampy i czujniki natynkowe, bez puszek w betonie (P-229).

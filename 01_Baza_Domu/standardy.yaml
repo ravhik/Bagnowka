@@ -15,7 +15,7 @@ kierunki_stylistyczne:
     materialy: P1 gres 120×60 ciepły beż (fuga 2 mm); P2 deska dąb 14 mm (1.09); P3 panele dąb AC5 (1.04/1.06/1.07); P5 gres
       R10/B (1.05/1.08); F4 kaszmir supermat; F2 dąb pionowe usłojenie; B1 Technistone Noble Ivory White; Ś9 spiek trawertyn;
       armatura stal szczotkowana / czarny chrom; osprzęt Simon 55 Line kaszmir/piaskowy.
-    oswietlenie: 'Warstwowe: wpuszczane dark-light AQForm 2700–3000K CRI≥95, dim-to-warm w salonie i sypialni, mleczne kinkiety
+    oswietlenie: 'Warstwowe: natynkowe tuby dark-light AQForm 2700–3000K CRI≥95, dim-to-warm w salonie i sypialni, mleczne kinkiety
       szklane, płaska lniana oprawa Ø60 nad stołem, smukła tuba 24V nad półwyspem, dyskretny LED wyłącznie w karniszach, cokołach,
       lustrach, panelach TV i stopniach.'
     koszt_zlozonosc: Średni–wyższy (optymalny stosunek trwałości do budżetu Etap I ≤ 500 tys. zł); wysoka ponadczasowość i
@@ -98,6 +98,7 @@ paleta:
   szafa_biala: EFECE7
 zasady_stale:
 - Brak sufitów podwieszanych na parterze (h = 2800 mm, strop monolityczny).
+- 'Pod stropem bez sufitu podwieszanego tylko lampy i czujniki natynkowe, bez puszek zatopionych w betonie (inwestor, 26.12.2026, P-229). Wyjątek: łazienka 1.05 z sufitem GK.'
 - 'Taśmy LED wyłącznie w zatwierdzonych strefach: karnisze, zabudowy, cokoły, witryna, lustra, panele TV, wnęka kabiny, stopnie,
   szafy garderób.'
 - Telewizory (1.09 i 1.07) bez wnęk, na płytkim panelu dębowym z LED.

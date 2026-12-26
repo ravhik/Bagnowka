@@ -1,6 +1,7 @@
 # Standard oświetlenia Bagnówki (E4B, zaakceptowany)
 
-- Bez sufitów podwieszanych. Puszki wtapiane w strop — wymiary muszą trafić na budowę przed betonowaniem.
+- Bez sufitów podwieszanych. Lampy i czujniki tylko natynkowe, bez puszek w betonie (inwestor, 26.12.2026, P-229). Wyjątek: sufit GK w 1.05.
+- Tuba wystaje ok. 120 mm: sprawdź skrzydła szaf, klapy i drzwi sięgające powyżej +2,65.
 - LED tylko w maskownicach karniszy (D1 15 × 15), zabudowie TV, witrynie, cokole, pod półkami i noskami stopni.
 - Barwa: strefa dzienna 2700–3000 K (J1, S1a, S2 dim-to-warm do 1800 K), spiżarnia 4000 K; CRI ≥ 90 (blat, stół ≥ 95).
 - Profil opal, brak widocznych punktów.

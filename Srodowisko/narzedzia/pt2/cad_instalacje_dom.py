@@ -30,7 +30,7 @@ OUT = ROOT / "Srodowisko/_build/instalacje"
 BAZA = ROOT / "01_Baza_Domu/instalacje"
 DATA = "2026-12-26"
 REW = {"CO": "2", "IS": "1"}                  # CO rew. 2 i IS rew. 1: rozdzielacz CO01 w garażu pod O11, pion S1 z 1.14 do wnęki SP12a, 1.13 bez pętli
-REW_ARK = {**{f"CO-{p}": "3" for p in ("1.01", "1.10", "1.11", "1.12", "1.13", "1.14", "2.01", "2.07")}, **{f"IS-{p}": "2" for p in ("1.01", "1.10", "1.12", "1.13", "1.14", "1.15")}, "IS-1.11": "3", "IE-1.02": "3", "IE-1.03": "1", "IE-1.05": "1", "IE-1.06": "1", "IE-1.07": "1", "IE-1.09": "1", "IE-1.10": "2", "IE-1.11": "1", "IE-1.15": "1"}                                 # późniejsze rewizje pojedynczych arkuszy: P-202 okap, P-203 otwór D4
+REW_ARK = {**{f"CO-{p}": "3" for p in ("1.01", "1.10", "1.11", "1.12", "1.13", "1.14", "2.01", "2.07")}, **{f"IS-{p}": "2" for p in ("1.01", "1.10", "1.12", "1.13", "1.14", "1.15")}, "IS-1.11": "3", "IE-1.02": "4", "IE-1.03": "1", "IE-1.05": "1", "IE-1.06": "1", "IE-1.07": "1", "IE-1.09": "1", "IE-1.10": "2", "IE-1.11": "1", "IE-1.15": "1"}                                 # późniejsze rewizje pojedynczych arkuszy: P-202 okap, P-203 otwór D4
 STADIUM = "BRAMKA 3 — PROJEKT INSTALACJI — DO UZGODNIEŃ BRANŻOWYCH"
 RZ = (24, 72, 536, 474)                      # rzutnia: x, y, szer., wys. [mm]
 XT, WT = 572, 259                            # kolumna tabel
@@ -664,7 +664,7 @@ def ie(pom):
           "1.15": "AGR: gniazdo agregatu na elewacji zachodniej za RG, z przełącznikiem QS-B2 i blokadą mechaniczną (P-217), miejsce potwierdza WE. W8 zasilić po wyborze ładowarki. W9 to rezerwa bez aparatu. Osprzęt garażu IP44.", "1.02": "KL27 przy wejściu, KL2 przy sypialni i KL28 przy gabinecie sterują tym samym: K4 i KN-P2. MW2 włącza K4 w dzień, KN-P2 w nocy, próg jasności ustawić przy odbiorze. DET07 i PIR02 na SATEL, działają bez sieci domowej. Dobór ochrony potwierdza projektant elektryk."}[pom]
     if pom in DOL:
         for t, s in (("Górą", "Oświetlenie, łączniki, czujniki: z RPral przez dwa otwory w stropie pod wnęką A14 łazienki 2.03, dalej w styropianie podłogi 2.04 i holu 2.01. Ściana 2.03 / 2.04 w tulejach, ściany nośne tylko progami drzwi. Kanały wentylacji omijać z wierzchu."),
-                     ("Sufit", "Bez sufitu podwieszanego. Podciąg Poz-0.2 wystaje 5 cm pod strop i zostaje widoczny. Lampy K4 wpuszczane w puszkach zatopionych w stropie, przed betonowaniem, za zgodą konstruktora. Bez puszek w podciągu."),
+                     ("Sufit", "Bez sufitu podwieszanego. Podciąg Poz-0.2 wystaje 5 cm pod strop i zostaje widoczny. Lampy, czujniki i punkt Wi-Fi natynkowe, bez puszek w betonie (P-229). Kabel przez jeden otwór pod podstawą lampy. Bez otworów w podciągu."),
                      ("Dołem", "Gniazda GN2 i GN60: w pralni na podkładzie pod styropianem, oś −0,28, w peszlu Ø25, pod rurami wody i ogrzewania. Potem pionowo do +0,30 i przez ścianę na wprost gniazda, wiercenie Ø25 bez bruzdy poziomej. GN2 i GN60 osobnymi kablami, puszki po obu stronach ściany przesunąć.")):
             r.pt(t, XT, y - 2.2, 2.2, gr=True)
             y = r.pakapit(s, XT + 26, y, WT - 28, 1.9) - 1.6

@@ -130,3 +130,19 @@ Lista kroków samego scalenia: [Komplet_instalacji](Komplet_instalacji.md).
 Sprawdzono: listy plików i statusy 22 pokoi, rejestr zmian, zgody Z-1…, ankiety i ustalenia z 9.11.2026, przepisy z `Srodowisko/normy`. Obejrzano rzuty funkcji pokoi niezatwierdzonych i sześć przykładowych arkuszy instalacji (IE-1.02, IE-1.07, IE-1.15, IS-1.10, IE-2.03, IS-2.03).
 
 Nie sprawdzono: wszystkich arkuszy instalacji po kolei, obliczeń od nowa, plików DWG, wizualizacji, cen, kart produktów ani zgodności z normami spoza katalogu. Wnioski z przepisów potwierdza projektant z uprawnieniami.
+
+## Lampy natynkowe (P-229) · co poprawić w pokojach
+
+Hol 1.02 jest poprawiony. Salon, gabinet, pralnia, spiżarnia, kotłownia i garaż mają już lampy natynkowe. Łazienka 1.05 zostaje z wpuszczanymi, bo ma sufit GK.
+
+| Pokój | Lampy | Co zrobić |
+|---|---|---|
+| 1.01 | K1a–K1d | K1c w torze drzwi loftowych do sufitu, przesunąć na y ok. −7550. Na rozwinięciu poprawić opis: drzwi otwierają się do wiatrołapu, jak na rzucie, a nie do holu |
+| 1.06 | Ga3a, Ga3b | zmienić typ, zabudowa bez drzwi |
+| 1.07 | SM1a–SM1d | SM1b może zahaczać o skrzydło szafy, SM1a ma mały zapas; przesunąć rząd na x ok. 14920 |
+| 1.08 | WC1 | zmienić typ w trwającym projekcie WC |
+| 1.10 | J4a–J4d | zmienić typ |
+| 1.11 | Ku1a–Ku1e, Ku4a, Ku4b, głośniki AU01 i AU02 | Ku1e koliduje z klapą szafki nad kącikiem kawowym, usunąć po sprawdzeniu światła albo przenieść; głośniki natynkowe |
+| 1.12 | Śl1 | zmienić typ |
+
+Czujniki w tych pokojach też zmienić na natynkowe. Wizualizacje pokazują jeszcze lampy wpuszczane.
