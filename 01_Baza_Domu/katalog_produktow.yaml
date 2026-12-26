@@ -510,7 +510,7 @@ produkty:
     mat: aluminium biały mat
     cena_pln: 360
     status: proponowany
-    zrodlo: P-229, K1/K4/J4/Ku1/Ku4/Ga3/Śl1/WC1; wysokość wg salonled.pl; cena z wersji wpuszczanej, do aktualizacji
+    zrodlo: P-229, K1/K4/J4/Ku1/Ku4/Ga3/Śl1; wysokość wg salonled.pl; cena z wersji wpuszczanej, do aktualizacji
   OSW-AQ-DL-GK:
     kat: Oswietlenie
     prod: AQForm
@@ -519,7 +519,7 @@ produkty:
     mat: aluminium biały mat
     cena_pln: 360
     status: proponowany
-    zrodlo: E4B Ł1, tylko sufit GK w 1.05
+    zrodlo: E4B Ł1 i WC1 (P-241), sufity GK w 1.05 i 1.08
   OSW-AQ-IP65:
     kat: Oswietlenie
     prod: AQForm

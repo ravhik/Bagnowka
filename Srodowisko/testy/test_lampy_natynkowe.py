@@ -27,6 +27,15 @@ class Lampy(unittest.TestCase):
             self.assertIn('natynkow', P[k][8], k)
             self.assertNotIn('puszka', P[k][8], k)
 
+    def test_wc_sufit_gk(self):
+        import wc_dane as D
+        self.assertEqual(D.H, 2660)
+        for k in ('WC1', 'MW4'):
+            self.assertEqual(P[k][4], D.H, k)
+            self.assertIn('wpuszczan', P[k][8], k)
+        self.assertLess(D.ZAB_WC['z_szafka1'], D.H)
+        self.assertLess(D.ZAB_WC['polki_z'][-1] + 250, D.ZAB_WC['z_szafka1'])
+
     def test_drzwi_loftowe_E06(self):
         self.assertGreaterEqual(luz_skrzydla(LAMPY['K1c'], (11493, -8269), 950), LUZ)
         self.assertLess(luz_skrzydla((10700, -7850), (11493, -8269), 950), 0)           # poprzednie miejsce

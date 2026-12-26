@@ -175,7 +175,7 @@ def map_oprawa_model(k, info):
         return 'OSW-TECH-LIN', 'Ledvance Damp Proof 120 cm IP65 24W 3000lm 4000K CRI>80'
     if any(t in str(info[1]).lower() for t in ('led', 'taśma', 'karnisz', 'cokół', 'lustro', 'schody', 'półk')):
         return 'OSW-LED-PRO', 'KLUŚ MICRO-ALU + Neonica COB 24V 9,6W/m CRI>95 2700K/CCT'
-    if pom == '1.05':
+    if pom in ('1.05', '1.08'):
         return 'OSW-AQ-DL-GK', 'AQForm PET next LED wpuszczany w sufit GK 9W 850lm 3000K CRI>90'
     return 'OSW-AQ-DL-3000', 'AQForm PET next LED surface, tuba natynkowa 9W 850lm 3000K CRI>90'
 

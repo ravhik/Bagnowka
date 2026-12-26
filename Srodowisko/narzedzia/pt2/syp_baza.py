@@ -8,7 +8,7 @@ import sys
 import syp_dane as D
 from adresy import PUNKTY, ROOT
 
-REW = "1.06 / 1.07 rev. 6 (26.12.2026, P-239)"
+REW = "1.06 / 1.07 rev. 7 (26.12.2026, P-240)"
 RODZAJ = {"kinkiet": "L", "LED": "L", "downlight": "L", "czujnik": "K", "gniazdo": "G", "łącznik": "K", "przepust": "T", "napęd": "K"}
 SELV = "— (SELV 24 V z PS24)"
 # id: (sterowanie, obwód, kabel) — tylko punkty, których nie było w bazie albo które zmieniły kanał
@@ -18,6 +18,8 @@ STER = {
     "SM8": ("RPral/PWM3.CH4", "RPral-Q02", "D-SM8"),
     "SM9N": ("IO2.DO07", "RPral-Q03", "C389"),
     "SM9S": ("IO2.DO07", "RPral-Q03", "D-SM9S"),
+    "Ga1": ("IO2.DO03 (razem z Ga3a/b, CZ2)", "RPral-Q03", "C041"),
+    "Ga2": ("24 V z zasilacza Ga1 (IO2.DO03)", "RPral-Q03", "C042"),
     "SM10": ("stałe (kontaktrony 24 V)", "RPral-Q03", "D-SM10"),
     "PNO-N": ("IO2.DI13", SELV, "C388"),
     "PNO-S": ("IO2.DI17", SELV, "D-PNO-S"),
@@ -49,6 +51,8 @@ def tekst():
     op.pop("LN02", None)
     for k in ("SM4", "SM7"):
         op[k][7] = STER[k][0]
+    for k in ("Ga1", "Ga2"):
+        op[k][7], op[k][9] = STER[k][0], next(p[6] for p in D.PUNKTY if p[0] == k)
     nl = "\r\n" if "\r\n" in raw else "\n"
     return json.dumps(d, ensure_ascii=False, indent=2).replace("\n", nl) + (nl if raw.endswith("\n") else "")
 

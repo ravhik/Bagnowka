@@ -481,9 +481,9 @@ def rolka_papieru(name, xc, yc, zc, r_out, r_in, wys, m_pap, m_tekt, os_="z", li
 # ====================================================================== 3. Powłoka pomieszczenia i ściany 1.08
 def powloka(M_):
     hp = D.H_PLYTKI  # 1200 mm — jednolita linia płytek na wszystkich ścianach równo z zabudową Geberitu!
-    # Cieniutki uskok 5 mm między płytką (0..1200) a gładką matową malowaną ścianą (+1200..+2800) + estetyczna listwa 2 mm
+    # Cieniutki uskok 5 mm między płytką (0..1200) a gładką matową malowaną ścianą (+1200..+2660) + estetyczna listwa 2 mm
     box("Posadzka", (D.XW - 20, D.YS - 20, -30, D.XE + 20, D.YN + 20, 0), M_["gres_pod"], bevel=0)
-    box("Sufit_monolit", (D.XW - 40, D.YS - 40, D.H, D.XE + 40, D.YN + 40, D.H + 140), M_["sufit"], bevel=0)
+    box("Sufit_GK", (D.XW - 40, D.YS - 40, D.H, D.XE + 40, D.YN + 40, D.H + 140), M_["sufit"], bevel=0)
     box("Sciana_W_mur", (D.XW - 135, D.YS - 120, 0, D.XW_G, D.YN + 120, D.H), M_["farba_sc"], bevel=0)
 
     # Ściana E (SW18): 0..1200 piaskowy gres 120×60 + powyżej +1200 ciepła, aksamitna malowana ściana!
@@ -511,7 +511,7 @@ def powloka(M_):
     box("Drzwi_wc_pokr", (kx - 6, D.YN - 4, 924, kx + 6, D.YN + 16, 956), M_["armatura"], bevel=2.0)
 
     # Ściana S (SW19b): 0..1200 piaskowy gres 120×60 (chroni konsolę, baterię nablatową i ręcznik AK3!)
-    # +1200..+2800 ciepła aksamitna matowa ściana (idealne, czyste tło dla okrągłego ściętego lustra z HALO LED!).
+    # +1200..+2660 ciepła aksamitna matowa ściana (idealne, czyste tło dla okrągłego ściętego lustra z HALO LED!).
     box("Sciana_S_gres", (D.XW, D.YS - 120, 0, D.XE, D.YS_G, hp), M_["gres_ns"], bevel=1.2)
     box("Sciana_S_farba", (D.XW, D.YS - 120, hp, D.XE, D.YS_G - 6, D.H), M_["farba_sc"], bevel=0.0)
     box("Listwa_S_120", (D.ZAB_WC["x_lico"], D.YS_G - 7, hp - 1, D.XE_G, D.YS_G + 0.5, hp + 2), M_["armatura"], bevel=0.4)
@@ -532,7 +532,7 @@ def zabudowa_wc(M_, otwarta=False):
     # Czysta, cienka 4 mm spoina cieniowa (+1200..+1204) — BEZ LED-a nad Geberitem!
     box("ZabW_spoina_cien", (D.XW_G, z["y0"], z["z_stelaz"], xl - 14, z["y1"], z["z_szafka0"]), M_["blenda_c"], bevel=0)
 
-    # CZYSTY MONOLIT 3-frontowej szafki dębowej F2 tip-on DO SUFITU (+1226..+2785, 5 półek!)
+    # CZYSTY MONOLIT 3-frontowej szafki dębowej F2 tip-on DO SUFITU (+1204..+2645, 5 półek!)
     s0, s1 = z["z_szafka0"], z["z_szafka1"]
     box("ZabW_blenda_G", (D.XW_G, z["y0"] + 8, s1, xl - 24, z["y1"] - 8, D.H), M_["blenda_c"], bevel=0)
     box("ZabW_korp_plecy", (D.XW_G, z["y0"], s0, D.XW_G + 18, z["y1"], s1), M_["dab"], bevel=0)
@@ -722,8 +722,8 @@ def zabudowa_umywalkowa(M_):
     # Prosta ścięta krawędź (40 cm od środka = 71,4% R) przylega idealnie do narożnika ściany E (x=XE_G+6 na malowanej ścianie)!
     ls = D.LUSTRO
     xc, zc, rad = ls["xc"], ls["zc"], ls["r"]
-    x_wall_e = D.XE_G + 6   # lico malowanej ściany E (+1200..+2800) — prosta krawędź lustra przylega dokładnie do narożnika!
-    y_wall_s = D.YS_G - 6   # lico malowanej ściany S (+1200..+2800)
+    x_wall_e = D.XE_G + 6   # lico malowanej ściany E (+1200..+2660) — prosta krawędź lustra przylega dokładnie do narożnika!
+    y_wall_s = D.YS_G - 6   # lico malowanej ściany S (+1200..+2660)
     d_m = ls["dystans"]     # 22 mm dystansu od malowanej ściany S
     t_m = 6                 # 6 mm kryształowe bezramowe szkło
 
@@ -798,9 +798,9 @@ def akcesoria_i_osprzet(M_, pora):
         box(f"KL9_kl_{dx}", (12320 + dx - 14, D.YN_G - 12, 1050 - 26, 12320 + dx + 14, D.YN_G - 7, 1050 + 26), M_["osprzet"], bevel=1.0)
     box("TS07_ramka", (12320 - 42, D.YN_G - 2, 1450 - 42, 12320 + 42, D.YN_G + 7, 1450 + 42), M_["osprzet"], bevel=1.5)
 
-    # Sufit monolityczny (+2800 mm): downlight WC1, anemostat W-1.08, czujnik MW4
+    # Sufit GK (+2660 mm): lampa wpuszczana WC1, anemostat W-1.08, czujnik MW4
     oprawa_on = pora in ("dzien", "wieczor")
-    walec("WC1_ramka", (13010, -11050), 36, D.H - 4, D.H + 2, M_["oprawa_ob"], os_="z", seg=32)
+    walec("WC1_ramka", (13010, -11050), 41, D.H - 3, D.H + 2, M_["oprawa_ob"], os_="z", seg=32)
     walec("WC1_socz", (13010, -11050), 25, D.H - 5, D.H - 1, M_["oczko_on"] if oprawa_on else M_["oczko_off"], os_="z", seg=28)
     walec("W108_anemostat", (12600, -10700), 72, D.H - 10, D.H, M_["oprawa_ob"], os_="z", seg=36)
     walec("MW4_czujnik", (12220, -10420), 24, D.H - 6, D.H, M_["oprawa_ob"], os_="z", seg=28)

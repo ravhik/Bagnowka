@@ -30,11 +30,11 @@ from cad_pokoje import _arc_pts, _draw_hanger_bar, _draw_view_marker, _sym_czujn
 from model_pt2 import O, m, pts  # noqa: E402
 import copy as _c
 m = _c.copy(m)
-m.pr = {**m.pr, 'projekt': {**m.pr['projekt'], 'data': '2026-12-26', 'rewizja': '7'}}
+m.pr = {**m.pr, 'projekt': {**m.pr['projekt'], 'data': '2026-12-26', 'rewizja': '8'}}
 
 OUT = O / '_robocze' / 'dxf_pokoje'
 OUT.mkdir(parents=True, exist_ok=True)
-STADIUM = 'BRAMKI 1 i 2 — DECYZJE D1–D5 PRZYJĘTE (P-239)'
+STADIUM = 'BRAMKI 1 i 2 — DECYZJE D1–D5 PRZYJĘTE (P-239, P-240)'
 H = D.H
 
 KOL = {  # wypełnienia [RGB] — jasne odcienie materiałów, czytelne w druku
@@ -62,8 +62,8 @@ ZESTAWIENIE = [  # nr, element, wymiary [mm], materiał i uwagi
     (14, 'Ściana ZG-W + narożnik R150', 'gr. 100, 0…2800', 'zamiast SW15 przy garderobie: od przejścia dąb F2, kieszeń drzwi 800, lustro; narożnik R = 150 mm w kolorze ściany, na styku z dębem szczelina cienia 3 mm; TS06 dyskretny w murowanej SW15'),
     (15, 'Ściana ZG-S (gładka)', 'gr. 100, 0…2800', 'zamiast SW16: od łóżka gładka płyta GK malowana jak ściany, bez dębu i bez LED (40 + rdzeń 60 z wełną 24), od garderoby plecy G01; obraz 700 × 900'),
     (16, 'Drzwi do garderoby', '800 × 2100, światło 760', 'kasetowe (wytyczna) bezprzylgowe dąb F2, kaseta meblowa z domykiem w ZG-W (przesunięte 90 mm na N dla łuku R150)'),
-    (17, 'Zabudowa G01 (płd.)', '2060 × 600 × 2780', 'otwarta, dąb jasny: drążki podwójne | drążek długi | 4 szuflady F4 + półki; LED Ga2 pod półkami'),
-    (18, 'Zabudowa G02 (płn.)', '2060 × 600 × 2780', 'otwarta: półki na buty | 4 szuflady + półki | drążek długi; LED Ga1'),
+    (17, 'Zabudowa G01 (płd.)', '2060 × 600 × 2780', 'otwarta, 3 moduły: na dole 4 szuflady F4 (0,09–1,06), wyżej półki 1,40 / 1,75 / 2,10 / 2,40 cofnięte 80, LED pod każdą (Ga2)'),
+    (18, 'Zabudowa G02 (płn.)', '2060 × 600 × 2780', 'otwarta, 3 moduły: na dole 4 szuflady F4 (0,09–1,06), wyżej półki 1,40 / 1,75 / 2,10 / 2,40 cofnięte 80, LED pod każdą (Ga1)'),
     (19, 'Lustro w przejściu', '600 × 1900, h +250', 'na ścianie meblowej ZG-W, naprzeciw szafy (134 mm od łuku R150)'),
     (20, 'Soundbar pod TV', 'ok. 1150 × 110 × 65 — do potw.', 'np. Sony BRAVIA Theatre Bar 8 / Sonos Arc Ultra, czarny mat; stojący na blacie konsoli F4 w osi TV (z +480…+545), GN58 + HDMI eARC z HD01'),
 ]
@@ -169,20 +169,16 @@ def garderoba_rzut(r, sc, nm, g, front):
     sg = 1 if front == 'N' else -1
     E = {e['id']: e for e in D.elementy()}
     prz = sorted(E[k]['b'][0] for k in E if k.startswith(f'{nm}-p') and E[k]['typ'] == 'przegroda') + [x1]
-    typy = ['drazki2', 'drazek', 'szuflady'] if nm == 'G01' else ['buty', 'szuflady', 'drazek']
-    for xa, xb, t in zip(prz[:-1], prz[1:], typy):
+    for xa, xb in zip(prz[:-1], prz[1:]):
         r.linia((xa, y0), (xa, y1), 'W-ZABUDOWA', lineweight=18)
-        if t.startswith('drazek') or t == 'drazki2':
-            _draw_hanger_bar(r, xa + 18, y0, xb, y1, horizontal=True)
-        elif t == 'szuflady':
-            r.wielokat(box(xa + 20, min(yf, yf + sg * 500), xb - 2, max(yf, yf + sg * 500)), 'K-STREFA', linetype='KRESKOWA', lineweight=9)
-            r.tekst('wysuw szuflad 500', ((xa + xb) / 2, yf + sg * 250), 1.8, sc, 'MC', 'K-STREFA', tlo=True)
-        else:
-            for k in range(4):
-                yy = y0 + (y1 - y0) * (k + 1) / 5
-                r.linia((xa + 30, yy), (xb - 30, yy), 'W-FRONTY', lineweight=9)
-        r.tekst({'drazki2': 'drążki podwójne', 'drazek': 'drążek długi', 'szuflady': 'szuflady + półki', 'buty': 'półki na buty'}[t],
-                ((xa + xb) / 2, (y0 + y1) / 2 - sg * 130), 1.8, sc, 'MC', 'X-OPISY', tlo=True)
+        if xb - xa < 100:
+            continue
+        r.wielokat(box(xa + 20, min(yf, yf + sg * 500), xb - 2, max(yf, yf + sg * 500)), 'K-STREFA', linetype='KRESKOWA', lineweight=9)
+        r.tekst('wysuw szuflad 500', ((xa + xb) / 2, yf + sg * 250), 1.8, sc, 'MC', 'K-STREFA', tlo=True)
+        yp = yf - sg * D.GARD_COF
+        r.linia((xa + 18, yp), (xb, yp), 'W-FRONTY', linetype='KRESKOWA', lineweight=13)
+        r.linia((xa + 30, yp - sg * 26), (xb - 12, yp - sg * 26), 'O-LED', lineweight=25, color=30)
+        r.tekst('szuflady + półki LED', ((xa + xb) / 2, (y0 + y1) / 2 - sg * 130), 1.8, sc, 'MC', 'X-OPISY', tlo=True)
 
 
 def meble_rzut(r, sc):
@@ -552,7 +548,7 @@ def wymiary_widoku(k):
     ZD = {
         'A': [0, 100, 480, 600, 768, 1732, 2300, 2650, H], 'B': [0, 250, 550, 650, 700, 1150, 1300, 2650, H], 'C': [0, 250, 550, 2300, 2650, H],
         'D': [0, 250, 550, 1300, H], 'E': [0, 250, 2100, 2150, H], 'A1': [0, 80, 600, 850, 1200, 2270, 2380, H],
-        'F': [0, 80, 1062, 1250, 2280, 2400, H], 'G': [0, 80, 1062, 1850, 2150, 2280, 2400, H],
+        'F': [0, 80, 330, 574, 818, 1088, 1400, 1750, 2100, 2400, H], 'G': [0, 80, 330, 574, 818, 1088, 1400, 1750, 2100, 2400, H],
     }[k]
     return sorted(set(round(u) for u in UD if 0 <= u <= L)), ZD
 
@@ -902,7 +898,7 @@ def arkusz_rozwiniecia():
         ['Tynk NCS S 1502-Y50R, sufit biały', 'ściany, w tym gładka ZG-S z narożnikiem R150 (GK), za płytą TV i w przejściu, strop +2,80 bez sufitu podwieszanego'],
         ['P3 panel dąb AC5 10 mm', 'posadzka 1.06 i 1.07 bezprogowo, mata pod podłogówkę'],
         ['Tkaniny', 'łóżko Zoya 40266 (greige), zasłony len + blackout, dywan wełna'],
-        ['Metal / RTV', 'kinkiety czarny mat / mosiądz szczotkowany; drążki czarne; TV 75″ + soundbar czarny mat'],
+        ['Metal / RTV', 'kinkiety czarny mat / mosiądz szczotkowany; drążki w szafie SZ-P czarne; TV 75″ + soundbar czarny mat'],
     ]
     y = r.tabela(24, 196, [('Materiał (kierunek K1 Japandi)', 84), ('Gdzie', 146)], mat, h=2.0, pad=0.7, tytul='MATERIAŁY I WYKOŃCZENIA')
     sw = [
@@ -913,7 +909,8 @@ def arkusz_rozwiniecia():
         ['SM8', 'LED w wieńcu lameli za łóżkiem', 'wieczór 40 %, TV 15 %'],
         ['SM5', 'LED nocny: cokoły szafy i konsoli (PIR08)', 'noc 10 %, 22:00–6:00'],
         ['SM9N/S', 'LED pod szafkami nocnymi (PNO-N/S)', 'noc — wstawanie z łóżka'],
-        ['SM10, Ga1–Ga3', 'szafa i garderoba: LED wnętrza (kontaktrony), sufit CZ2', 'automatycznie'],
+        ['SM10', 'szafa w przejściu: LED wnętrza, kontaktrony skrzydeł', 'automatycznie'],
+        ['Ga1–Ga3', 'garderoba: LED pod półkami i lampy sufitowe, czujnik CZ2', 'automatycznie'],
     ]
     r.tabela(262, 196, [('Grupa', 28), ('Oświetlenie (koncepcja; obwody i reguła D2 — Bramka 3)', 122), ('Scena', 46)], sw, h=2.0, pad=0.7, tytul='OŚWIETLENIE I SCENY')
     uw = ('UWAGI WYKONAWCZE. 1. Wymiary łóżka (posiadane) i TV Sony 75″ oraz uchwytu VESA do potwierdzenia przed produkcją panelu TV. '

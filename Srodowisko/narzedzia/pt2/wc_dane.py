@@ -5,14 +5,14 @@ Ponadczasowa, przytulna, butikowa architektura wnętrz spójna z Łazienką rodz
   - Posadzka P5 i okładziny ścienne DO WYSOKOŚCI ZABUDOWY GEBERITU (+120 cm = 2 pełne płyty 120×60 poziomo bez docinek!):
     * 0..+120 cm na wszystkich ścianach: ciepły piaskowy gres wielkoformatowy 120×60 (R10/B, fuga 2 mm) — jednolita linia
       horyzontu +120 cm obiegająca całe pomieszczenie i idealnie zlicowana z płytkami na stelażu Geberit!
-    * +120..+280 cm: aksamitna, matowa zmywalna farba ceramiczna w ciepłym odcieniu piaskowego kaszmiru (lekkość i przytulność!).
+    * +120..+266 cm: aksamitna, matowa zmywalna farba ceramiczna w ciepłym odcieniu piaskowego kaszmiru (lekkość i przytulność!).
   - Strefa umywalkowa na ścianie S (konsola 96 cm + bateria nablatowa + okrągłe ścięte lustro przylegające do narożnika E):
     * Ultrasmukła, lewitująca konsola 96 cm (+54,5..+85 cm = 30 cm wys.): monoblok Corian Glacier White (gr. 6,5 cm)
       ze zintegrowaną misą + STOJĄCA BATERIA NABLATOWA Hansgrohe stal szczotkowana PVD (jak w 1.05 — 100% czysta ściana!)
       + 24 cm bezuchwytowa szuflada dąb F2 (organizer gościnny) + LED nocny WC2a (+54,5 cm).
     * DESIGNERSKIE OKRĄGŁE LUSTRO ŚCIĘTE PRZY NAROŻNIKU E (Ø 112 cm, R=56 cm, ścięte NIE przez środek!):
       - Środek koła: x=13035 (praktycznie w osi baterii 13010!), z=+1780 mm → dół na +122 cm (2 cm nad linią płytek +120 cm,
-        37 cm nad blatem Corian i 19,5 cm nad baterią nablatową — ZERO chlapania!), góra +234 cm (46 cm oddechu od sufitu!).
+        37 cm nad blatem Corian i 19,5 cm nad baterią nablatową — ZERO chlapania!), góra +234 cm (32 cm oddechu od sufitu!).
       - Prosta ścięta krawędź (wys. 78,4 cm, 40 cm od środka koła = 71,4% promienia — ucięte 16 cm) przylega idealnie do
         narożnika ściany wschodniej E (x=13435); szerokość całkowita lustra = 96 cm (CO DO MILIMETRA równo z konsolą!).
       - Jedwabiste, ściemniane obwodowe HALO LED 3000K (WC3, PWM1.CH4) na gładkiej, aksamitnej malowanej ścianie!
@@ -21,16 +21,16 @@ Ponadczasowa, przytulna, butikowa architektura wnętrz spójna z Łazienką rodz
   - Strefa WC na ścianie W (czysty monolit BEZ LED-a nad Geberitem!):
     * 0..1200 mm: gładki piaskowy gres 120×60 + przycisk Geberit Sigma 30 stal szczotk. + gładka miska Geberit Acanto rimless
       (bez bidetty wg 09.11.2026) + ścienny uchwyt papieru z półeczką na tel. i podwieszana szczotka WC (PVD jak w 1.05).
-    * +1204..+2785 mm: bezpośredni, czysty styk stolarski 4 mm (BEZ świecącej szczeliny LED!) + monolityczna 3-frontowa
-      szafka dębowa F2 tip-on DO SUFITU (115×158×22 cm, 5 półek na środki czystości, zapas 30+ rolek papieru i ręczniki).
-  - WYŁĄCZNIE podłogówka CO02.10 (brak pętli ściennych), strop monolityczny +2800 mm (bez sufitu podwieszanego).
+    * +1204..+2645 mm: bezpośredni, czysty styk stolarski 4 mm (BEZ świecącej szczeliny LED!) + monolityczna 3-frontowa
+      szafka dębowa F2 tip-on DO SUFITU (115×144×22 cm, 5 półek na środki czystości, zapas 30+ rolek papieru i ręczniki).
+  - WYŁĄCZNIE podłogówka CO02.10 (brak pętli ściennych), sufit podwieszany GK H2 +2660 mm (P-241, jak w 1.05), lampa WC1 i czujnik MW4 wpuszczane.
 """
 import math
 
 # ====================================================================== 1. Geometria pomieszczenia (mm, układ osi 1/A)
 XW, XE = 11675, 13445      # szerokość w świetle tynków = 1770 mm
 YS, YN = -11644, -10034    # długość w świetle tynków   = 1610 mm
-H = 2800                   # wysokość w świetle (bez sufitu podwieszanego!)
+H = 2660                   # sufit podwieszany GK H2 +2,66 m jak w 1.05 (P-241), strop +2,80 m, pustka 140 mm
 T_PL = 10
 
 XW_G = XW + T_PL           # 11685 (lico płytek W — za przedścianką W01)
@@ -81,13 +81,13 @@ ZAB_WC = {
     "y0": -11194, "y1": YN_G,           # szerokość strefy zabudowy WC i szafki: 1150 mm (od ściany N do -11194)
     "y_bok_s0": YS_G, "y_bok_s1": -11194,  # gładka ściana w piaskowym gresie 120×60 (czysta strefa bez kolizji!)
     "z_stelaz": 1200,                   # dół w piaskowym gresie 120×60 (100% jak w 1.05!)
-    "z_szafka0": 1204, "z_szafka1": 2785,  # czysty styk stolarski 4 mm (BEZ LED-a!) + 3-frontowa szafka dąb F2 do sufitu (115×158×22 cm)
+    "z_szafka0": 1204, "z_szafka1": 2645,  # czysty styk stolarski 4 mm (BEZ LED-a!) + 3-frontowa szafka dąb F2 do sufitu (115×144×22 cm)
     "z_sufit": H,
     "fronty_n": 3,                      # 3 równiutkie bezuchwytowe fronty dębowe po 38,2 cm tip-on
-    "polki_z": [1222, 1534, 1846, 2158, 2470],  # 5 półek (dolna już na +122,2 cm w idealnym zasięgu ręki!)
+    "polki_z": [1222, 1503, 1784, 2065, 2346],  # 5 półek (dolna już na +122,2 cm w idealnym zasięgu ręki!)
     "y_os": -10550,                     # oś miski WC (zgodna z podejściem WC2 DN110 w trasy_parter.yaml!; 506 mm od N!)
     "przycisk_z": 1050,
-    "opis": "Monolityczna zabudowa Geberit (gł. 22 cm, BEZ LED-a nad Geberitem): gres 120×60 (0–120) + czysty styk 4 mm + 3-frontowa szafka dąb F2 tip-on do sufitu (+120,4..278,5, 5 półek na środki czystości, zapas 30+ rolek papieru i ręczniki)",
+    "opis": "Monolityczna zabudowa Geberit (gł. 22 cm, BEZ LED-a nad Geberitem): gres 120×60 (0–120) + czysty styk 4 mm + 3-frontowa szafka dąb F2 tip-on do sufitu (+120,4..264,5, 5 półek na środki czystości, zapas 30+ rolek papieru i ręczniki)",
     "ref": "SAN-STELAZ-WC",
 }
 
@@ -130,7 +130,7 @@ LUSTRO = {
     "xc": 13035, "zc": 1780,            # środek koła R=560 mm: 400 mm od ściany E (71,4% R -> ucięte 16 cm przy narożniku, NIE przez środek!)
     "r": 560,                           # średnica Ø 112 cm (prosta krawędź przy narożniku E ma wys. 78,4 cm: +138,8..+217,2 cm!)
     "x_os": 13010,
-    "z0": 1220, "z1": 2340,             # 2 cm nad linią płytek +120 cm (bez uskoku!), 37 cm nad blatem, 19,5 cm nad baterią, 46 cm do sufitu!
+    "z0": 1220, "z1": 2340,             # 2 cm nad linią płytek +120 cm (bez uskoku!), 37 cm nad blatem, 19,5 cm nad baterią, 32 cm do sufitu!
     "dystans": 22,                      # 22 mm dystansu od malowanej ściany S na jedwabiste obwodowe HALO LED 3000K!
     "typ": "okragle_sciete_przy_narozniku_E_halo",
     "opis": "Designerskie bezramowe lustro okrągłe ścięte (Ø 112 cm, R=56 cm, ścięte 16 cm od krawędzi — NIE przez środek; prosta ścięta krawędź przylega do narożnika ściany E, szer. 96 cm równo z konsolą, h=+122..+234 cm na malowanej ścianie nad płytkami +120 cm!) z ściemnianym HALO LED 3000K (PWM1.CH4)",
@@ -154,8 +154,8 @@ AKCESORIA = [
 
 # ====================================================================== 4. Punkty elektryczne, oświetlenie i Smart Home
 PUNKTY_EL = [
-    {"id": "WC1",  "grupa": "L", "xy": (13010, -11050), "z": 2800, "norm": "SUFIT", "obwod": "RPral-Q03 / IO2.DO08",
-     "opis": "Downlight dark-light 36° 3000K CRI≥90 IP44 (oś umywalki 13010, 14 cm przed konsolą)"},
+    {"id": "WC1",  "grupa": "L", "xy": (13010, -11050), "z": 2660, "norm": "SUFIT", "obwod": "RPral-Q03 / IO2.DO08",
+     "opis": "Lampa wpuszczana w sufit GK, dark-light 36° 3000K CRI≥90 IP44, gł. ≤75 mm (oś umywalki 13010, 14 cm przed konsolą)"},
     {"id": "WC2a", "grupa": "L", "xy": (12950, -11280), "z": 545,  "norm": "S",     "obwod": "RPral-Q02 / PWM1.CH3",
      "opis": "Ciągły LED 2700K IP65 pod lewitującą konsolą 96 cm (+54,5 cm) — efekt lewitacji + scena nocna 15% z MW4"},
     {"id": "WC3",  "grupa": "L", "xy": (13035, -11600), "z": 1780, "norm": "N",     "obwod": "RPral-Q02 / PWM1.CH4",
@@ -166,8 +166,8 @@ PUNKTY_EL = [
      "opis": "Rezerwa IP44 (np. deska myjąca / serwis) — dyskretnie na ścianie N obok zabudowy W01"},
     {"id": "KL9",  "grupa": "K", "xy": (12320, -10044), "z": 1050, "norm": "S",     "obwod": "SELV 24V / IO2.DI08, PWM1.IN2",
      "opis": "Przycisk 2-klaw. Simon 55 Line kaszmir: k1 Dzień (WC1+WC3 100%), k2 Nastrój SPA LED (WC2a+WC3 ściemniane PWM1.CH3-4)"},
-    {"id": "MW4",  "grupa": "K", "xy": (12220, -10420), "z": 2800, "norm": "SUFIT", "obwod": "SELV 24V / IO2.DI11, PWM1.IN4",
-     "opis": "Czujnik obecności mmWave/HF 24V DC (puszka Ø60) — automat dzień (WC1+WC3 100%) / noc (WC2a 15% + delikatne HALO WC3 12%)"},
+    {"id": "MW4",  "grupa": "K", "xy": (12220, -10420), "z": 2660, "norm": "SUFIT", "obwod": "SELV 24V / IO2.DI11, PWM1.IN4",
+     "opis": "Czujnik obecności mmWave/HF 24V DC wpuszczany w sufit GK — automat dzień (WC1+WC3 100%) / noc (WC2a 15% + delikatne HALO WC3 12%)"},
     {"id": "TS07", "grupa": "H", "xy": (12320, -10044), "z": 1450, "norm": "S",     "obwod": "24V / LS02.Z4",
      "opis": "Czujnik temp. pod zaślepką w osi z KL9 (steruje wyłącznie podłogówką CO02.10)"},
     {"id": "TP03", "grupa": "H", "xy": (12300, -11030), "z": 0,    "norm": "N",     "obwod": "NTC / → TS07 FS",
@@ -198,7 +198,7 @@ WYWIEW = {
     "q_m3h": 40,
     "kanaly": 2,
     "wym_kan": "51×132 mm (2 szt.)",
-    "uwaga": "Anemostat wywiewny Ø125 matowy biały, strop +2800 mm",
+    "uwaga": "Anemostat wywiewny Ø125 matowy biały w suficie GK +2660 mm",
 }
 
 

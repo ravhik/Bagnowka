@@ -15,9 +15,9 @@ Oznaczenia: **TAK** zaakceptowane przez inwestora, **CZĘŚĆ** zaakceptowane ty
 | 1.03 Pralnia | TAK, 21.12 | wystarczą | zgoda Bosch na ramę RS-1 albo wariant bez ramy |
 | 1.04 Gabinet | TAK, 20.12 | wystarczą | gniazda na blacie (D15) |
 | 1.05 Łazienka rodziców | TAK, 19.12 | wystarczą | adresy sprawdza elektryk (P-211) |
-| 1.06 Garderoba rodziców | CZĘŚĆ (D1) | punkty w bazie jako propozycja (P-213) | akceptacja razem z 1.07, jedna wizualizacja |
-| 1.07 Sypialnia | CZĘŚĆ (D1, D2) | punkty w bazie jako propozycja (P-213) | D3–D5, ściana TV, wymiary łóżka Tapirobek |
-| 1.08 WC gościnne | CZĘŚĆ (drzwi) | wystarczą | mata lustra, wysokość szafki |
+| 1.06 Garderoba rodziców | do akceptacji (rev. 7) | wystarczą | szuflady i półki z LED po uwagach inwestora (P-240) |
+| 1.07 Sypialnia | TAK, 26.12 | wystarczą | pomiar łóżka przed zamówieniem lameli |
+| 1.08 WC gościnne | TAK, 26.12 | wystarczą | sufit GK +2,66 m i lampa wpuszczana (P-241) |
 | 1.09 Salon | TAK, 22.12 | po uzgodnieniach | model wkładu kominkowego, zawias O5 |
 | 1.10 Jadalnia i schody | TAK, 18.12 | po decyzjach | woda dla robota, granica posadzek |
 | 1.11 Kuchnia | TAK, 18.12 | po decyzjach | przepust okapu, filtr i bateria, model lodówki |
@@ -94,7 +94,7 @@ Lista kroków samego scalenia: [Komplet_instalacji](Komplet_instalacji.md).
 | 20 | Lampki świąteczne włączane sceną, bez kolejnych okien. | P-216 |
 | 21 | Obraz z furtki na panelu przy schodach. | P-221 |
 | 22 | Gniazdo i przewód do agregatu na elewacji zachodniej. | P-217 |
-| 24 | WC 1.08 bez maty lustra, szafka do 2400 mm. Trwający projekt WC ma szafkę do sufitu, trzeba go dopasować. | P-222 |
+| 24 | WC 1.08 bez maty lustra, szafka do 2400 mm. Zmienione w zatwierdzonej W9: szafka do sufitu. | P-222 |
 | 29 | Walizki na strychu 2.07 i na regale G03. | P-223 |
 | 30 | Ogród bez winorośli, bez drzewa przed oknem gabinetu, teren po zgodzie projektanta. | P-224 |
 
@@ -133,4 +133,4 @@ Nie sprawdzono: wszystkich arkuszy instalacji po kolei, obliczeń od nowa, plik�
 
 ## Lampy natynkowe (P-229, P-234)
 
-Lampy, głośniki i czujniki są natynkowe w całym parterze poza łazienką 1.05 i holem 1.02, które mają sufit GK. W WC 1.08 lampa WC1 jest jeszcze opisana jako wpuszczana, do poprawy przy następnej rewizji arkusza.
+Lampy, głośniki i czujniki są natynkowe w całym parterze poza łazienką 1.05, holem 1.02 i WC 1.08, które mają sufit GK (P-241).

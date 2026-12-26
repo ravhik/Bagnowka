@@ -11,9 +11,9 @@ Ocena gotowości pokoi, braki i pytania do inwestora: [Audyt przed scaleniem](Au
 | 1.03 Pralnia | zatwierdzona | CO02.02 | 31 | 257 / 137 | IE-1.03_K1_Elektryka_SmartHome | IS-1.03_K1_Woda_Kanalizacja_Rekuperacja |
 | 1.04 Gabinet | zatwierdzona | CO02.03, CO02.04 | 85; 71 | 569 / 558 | IE-1.04_02_Schemat_polaczen, IE-1.04_Elektryka_SmartHome | IS-1.04_K1_Woda_Kanalizacja_Rekuperacja, IS-1.04_02_Detale_Chlodzenie_Wentylacja |
 | 1.05 Łazienka rodziców | zatwierdzona | CO02.05 | 80 | 272 / 484 (przyjęte, P-184) | IE-1.05_Elektryka_SmartHome, IE-1.05_K1_Elektryka_SmartHome | IS-1.05_K1_Woda_Kanalizacja_Rekuperacja |
-| 1.06 Garderoba rodziców | D3–D5 do akceptacji | CO02.07 | 52 | 146 / 140 | IE-1.06_K1_Elektryka_SmartHome | IS-1.06_K1_Woda_Kanalizacja_Rekuperacja |
-| 1.07 Sypialnia | D3–D5 do akceptacji | CO02.08, CO02.09 | 76; 92 | 743 / 578 | IE-1.07_K1_Elektryka_SmartHome | IS-1.07_K1_Woda_Kanalizacja_Rekuperacja |
-| 1.08 WC gościnne | W1 do akceptacji | CO02.10 | 29 | 92 / 245 (przyjęte, P-184) | IE-1.08_Elektryka_SmartHome | IS-1.08_K1_Woda_Kanalizacja_Rekuperacja |
+| 1.06 Garderoba rodziców | rev. 7 do akceptacji | CO02.07 | 52 | 146 / 140 | IE-1.06_K1_Elektryka_SmartHome | IS-1.06_K1_Woda_Kanalizacja_Rekuperacja |
+| 1.07 Sypialnia | zatwierdzona | CO02.08, CO02.09 | 76; 92 | 743 / 578 | IE-1.07_K1_Elektryka_SmartHome | IS-1.07_K1_Woda_Kanalizacja_Rekuperacja |
+| 1.08 WC gościnne | zatwierdzone | CO02.10 | 29 | 92 / 245 (przyjęte, P-184) | IE-1.08_Elektryka_SmartHome | IS-1.08_K1_Woda_Kanalizacja_Rekuperacja |
 | 1.09 Salon | zatwierdzona | CO01.07, CO01.08 | 97; 95 | 722 / 716 | IE-1.09_K1_Elektryka_SmartHome | IS-1.09_K1_Woda_Kanalizacja_Rekuperacja |
 | 1.10 Jadalnia i schody | zatwierdzona | CO01.01, CO01.02 | 93; 53 | 899 / 590 | IE-1.10_K1_Elektryka_SmartHome, P4-13_Oswietlenie_Sterowanie | IS-1.10_K1_Woda_Kanalizacja_Rekuperacja |
 | 1.11 Kuchnia | zatwierdzona | CO01.01, CO01.03 | 93; 77 | 517 / 464 | IE-1.11_K1_Elektryka_SmartHome, P4-13_Oswietlenie_Sterowanie | IS-1.11_K1_Woda_Kanalizacja_Rekuperacja |

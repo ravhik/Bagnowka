@@ -677,7 +677,7 @@ def swiatla(pora, dodatkowe=()):
         area("SM4", (15640, D.YS + 154, 2640), (15640, D.YS + 154, 0), 3900, 20, 22)
         area("Ga3", (16600, -12280, 2780), (16600, -12280, 0), 1200, 200, 16, temp(3000))
         for k, yy in (("G01", -12804), ("G02", -11764)):
-            area(f"Ga_{k}", (16600, yy, 2380), (16600, yy, 0), 1900, 30, 9, temp(3000))
+            area(f"Ga_{k}", (16600, yy, 2380), (16600, yy, 0), 1900, 30, 3, temp(3000))
     area("SM5a", (D.XW + 555, -11764, 70), (D.XW + 555, -11764, 0), 20, 3400, 6 if wieczor else 14)
     kl = D.K1 - D.K0 - 120
     area("SM5c", (D.XW + 282, (D.K0 + D.K1) / 2, 90), (D.XW + 282, (D.K0 + D.K1) / 2, 0), 20, kl, (4 if wieczor else 8) * kl / 2480)
@@ -758,6 +758,8 @@ def scena(pora, dodatkowe=()):
             xc = (x0 + x1) / 2
             miekki(k, (xc - 9, y0, z0, xc + 9, y1, z1 - 25), M_.get(e["mat"], M_["tk2"]), r=8, seg=3, disp=.006, disp_skala=.05)
             walec(k + "_wieszak", ((y0 + y1) / 2, z1 - 12), 2.5, xc - 2, xc + 2, M_["czarny"], os_="x", seg=8)
+        elif t in ("zlozone", "but", "pudelko"):          # rzeczy na półkach: miękkie krawędzie
+            miekki(k, e["b"], M_.get(e["mat"], M_["tk2"]), r={"zlozone": 14, "but": 24}.get(t, 6), seg=4)
         elif e["mat"] == "dab_jasny" and t in ("przegroda",):
             box(k, e["b"], M_["dab_jasny_z"])
         else:

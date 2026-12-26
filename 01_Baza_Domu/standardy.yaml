@@ -97,8 +97,8 @@ paleta:
   szafa_ral7035: D4D8D5
   szafa_biala: EFECE7
 zasady_stale:
-- Brak sufitów podwieszanych w strefie dziennej i pokojach parteru (h = 2800 mm, strop monolityczny). Wyjątki zatwierdzone przez inwestora: łazienka 1.05 (sufit GK +2660 mm) oraz korytarz 1.02 Komunikacja (sufit GK +2700 mm ukrywający podciąg Poz-0.2, decyzja P-232, 26.12.2026).
-- 'Pod stropem bez sufitu podwieszanego tylko lampy i czujniki natynkowe, bez puszek zatopionych w betonie (inwestor, 26.12.2026, P-229). Wyjątki z sufitem GK: łazienka 1.05 (+2660 mm) i korytarz 1.02 (+2700 mm, P-232).'
+- Brak sufitów podwieszanych w strefie dziennej i pokojach parteru (h = 2800 mm, strop monolityczny). Wyjątki zatwierdzone przez inwestora: łazienka 1.05 (sufit GK +2660 mm) oraz korytarz 1.02 Komunikacja (sufit GK +2700 mm ukrywający podciąg Poz-0.2, decyzja P-232, 26.12.2026), WC gościnne 1.08 (sufit GK +2660 mm, P-241, 26.12.2026).
+- 'Pod stropem bez sufitu podwieszanego tylko lampy i czujniki natynkowe, bez puszek zatopionych w betonie (inwestor, 26.12.2026, P-229). Wyjątki z sufitem GK: łazienka 1.05 (+2660 mm) i korytarz 1.02 (+2700 mm, P-232) i WC 1.08 (+2660 mm, P-241).'
 - 'Czujniki temperatury są ukryte w puszkach, bez pokręteł; ogrzewanie działa samo (inwestor, 26.12.2026, P-231). Miejsce: ściana wewnętrzna, oś 1,45–1,50 m, poza słońcem, nawiewem i strumieniem klimatyzatora, co najmniej 0,3 m od paneli i gniazd 230 V na tej wysokości, 0,5 m od rozdzielnic i TV, 1 m od okien i drzwi zewnętrznych, 2 m od szyby kominka, nigdy za meblem, zasłoną ani otwartym skrzydłem drzwi. Wartości są założeniem projektu, kontrola: kontrola_czujnikow.py.'
 - 'Montaż czujnika: zaślepka ze szczelinami, element pomiarowy przy zaślepce, puszka izolowana od muru, peszel uszczelniony od strony kabla, bez 230 V w puszce. Po montażu porównać każdy czujnik z termometrem wzorcowym na środku pokoju i wpisać korektę.'
 - 'Salon, jadalnia i kuchnia to jedna przestrzeń: wspólna nastawa, strefy LS01.Z1–Z3 sterowane średnią z TS08 i TS09. Gdy jeden czujnik zawiedzie, działa drugi. Funkcję potwierdzić przy doborze LS01.'

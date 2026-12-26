@@ -1,10 +1,10 @@
 # 1.07 — Sypialnia rodziców
 
-- **Status ogólny:** `DECYZJE D1–D5 PRZYJĘTE` (2026-12-26, rev. 6, P-239). Końcowe wizualizacje i arkusze rev. 7 do obejrzenia przez inwestora. Strop monolityczny `+2,80 m`, oprawy natynkowe `h = 120 mm` (P-229), `TS06` w murowanej `SW15`, bez tabletu `PN2` (P-231).
-- **Bramka 1 — Funkcja 2D (`01_funkcja/`):** decyzje przyjęte. Arkusze A1 w parach `.pdf` + `.dwg` (wspólne z garderobą 1.06):
+- **Status ogólny:** `ZATWIERDZONY` przez inwestora 26.12.2026 (rev. 6, P-239). Strop monolityczny `+2,80 m`, oprawy natynkowe `h = 120 mm` (P-229), `TS06` w murowanej `SW15`, bez tabletu `PN2` (P-231).
+- **Bramka 1 — Funkcja 2D (`01_funkcja/`):** **ZATWIERDZONA.** Arkusze A1 w parach `.pdf` + `.dwg` (wspólne z garderobą 1.06):
   - `F-1.06_1.07_01_Rzut` (1:20): rzut z kreskowaniem murów, zabudowami, łukami otwierania drzwi i skrzydeł szafy, wymiarami w mm, oś TV = oś łóżka, droga nocna, komplet punktów EL/SH wg SSOT, zestawienie 19 pozycji, ergonomia (wymiary i 9 scenariuszy z ludźmi), tabela przyjętych decyzji `D1–D5`;
   - `F-1.06_1.07_02_Rozwiniecia` (1:25): widoki A (ściana TV + szafa), A1 (szafa — wnętrze), B (ściana łóżka), C (okno, karnisz), D (ściana płn.), E (przejście — drzwi kasetowe i lustro), F/G (zabudowy garderoby) + detale: S1 wieniec lameli z LED (1:5), S2 zabudowa TV i konsola (1:10), S3 cokół szafy z LED nocnym (1:5);
-- **Bramka 2 — Wnętrze 3D (`02_wnetrze/`):** 6 wizualizacji Cycles 1920 px z tej samej geometrii co rysunki (`Srodowisko/narzedzia/pt2/syp_dane.py`):
+- **Bramka 2 — Wnętrze 3D (`02_wnetrze/`):** **ZATWIERDZONA.** 6 wizualizacji Cycles 1920 px z tej samej geometrii co rysunki (`Srodowisko/narzedzia/pt2/syp_dane.py`):
   - `07a_Sypialnia_Sciana_TV_Wieczor` — ściana TV wieczorem: halo zabudowy dosuniętej do szafy, konsola „lewitująca” od zasłon do szafy, roślina na konsoli;
   - `07f_Sciana_TV_Seans` — seans: włączony TV (kadr kinowy o zmierzchu), halo SM7 jako światło tła, LED nocny w cokole;
   - `07b_Sypialnia_Lozko_Wieczor` — lamele z LED SM8, gładka ściana z boku z obrazem, kinkiety, wiszące szafki nocne;

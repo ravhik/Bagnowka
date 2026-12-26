@@ -4,7 +4,7 @@
 Wszystkie wymiary i pozycje pochodzą wyłącznie ze wspólnego SSOT: wc_dane.py + model_pt2.py.
 Arkusze:
   1. F-1.08_01_Rzut.dxf               (01_funkcja — rzut 1:20, płytki do +120 cm + farba, ścięty okrąg Ø112 przy E, konsola 96 cm + bat. nablatowa)
-  2. F-1.08_02_Rozwiniecia.dxf        (01_funkcja — 4 rozwinięcia ścian A/B/C/D od ±0,00 do +2,80 m, linia płytek +120 cm, ścięty okrąg Ø112, monolit W01)
+  2. F-1.08_02_Rozwiniecia.dxf        (01_funkcja — 4 rozwinięcia ścian A/B/C/D od ±0,00 do +2,66 m, linia płytek +120 cm, ścięty okrąg Ø112, monolit W01)
   3. IE-1.08_Elektryka_SmartHome.dxf  (03_instalacje — elektryka, 2-strefowy ściemniany LED WC2a/WC3, Smart Home, tabela obwodów)
 
 Nadrzędne arkusze instalacji sanitarnych i podłogówki: CO-1.08_Podlogowka (rew. 2), IS-1.08_K1 (rew. 1).
@@ -36,7 +36,7 @@ import wc_dane as D
 from model_pt2 import O, m as _m_base
 
 m = copy.copy(_m_base)
-m.pr = {**_m_base.pr, 'projekt': {**_m_base.pr.get('projekt', {}), 'data': '2026-12-26', 'rewizja': 'W9'}}
+m.pr = {**_m_base.pr, 'projekt': {**_m_base.pr.get('projekt', {}), 'data': '2026-12-26', 'rewizja': 'W10'}}
 
 OUT_DXF = O / '_robocze' / 'dxf_wc'
 OUT_DXF.mkdir(parents=True, exist_ok=True)
@@ -272,11 +272,11 @@ def build_rzut_108():
         316, 396,
         [('ID', 16), ('Wym. [cm]', 28), ('Wyposażenie, materiały i spójność z 1.05 Łazienką rodziców (W9 FINAL)', 224)],
         [
-            ('W01', '22×115×280', 'Monolityczna zabudowa Geberit (BEZ LED-a nad Geberitem): gres 120×60 (0–120) + czysty styk 4 mm + 3-frontowa szafka dąb F2 tip-on do sufitu (+120,4..278,5, 5 półek na środki czystości, zapas 30+ rolek papieru i ręczniki)'),
+            ('W01', '22×115×266', 'Monolityczna zabudowa Geberit (BEZ LED-a nad Geberitem): gres 120×60 (0–120) + czysty styk 4 mm + 3-frontowa szafka dąb F2 tip-on do sufitu (+120,4..264,5, 5 półek na środki czystości, zapas 30+ rolek papieru i ręczniki)'),
             ('W02', '53×36×41,5', 'Miska WC Geberit Acanto rimless (gładka ceramika jak w 1.05, bez bidetty wg 09.11.2026) + przycisk Sigma 30 stal szczotkowana'),
             ('W03', '96×44×30', 'Ultrasmukła lewitująca konsola (+54,5 cm nad podłogą!): monoblok Corian (gr. 6,5 cm, oś U2=13010) + stojąca BATERIA NABLATOWA stal szczotk. PVD (jak w 1.05!) + 24 cm szuflada dąb F2 (organizer) + LED WC2a (+54,5)'),
             ('WC3', 'Okrąg Ø112', 'Designerskie bezramowe lustro okrągłe ścięte (R=56 cm, ścięte 16 cm NIE przez środek — prosta krawędź przylega do narożnika E, szer. 96 cm równo z konsolą, h=+122..+234 cm nad płytkami!) + ściemniane HALO LED 3000K'),
-            ('Płytki/Farba', '0..120 / +120..280', 'Ciepły piaskowy gres 120×60 na posadzce i WSZYSTKICH ścianach DO WYSOKOŚCI +120 cm (równo z płytkami Geberitu, listwa PVD 2 mm) + wyżej aksamitna zmywalna farba ceramiczna piaskowy kaszmir!'),
+            ('Płytki/Farba', '0..120 / +120..266', 'Ciepły piaskowy gres 120×60 na posadzce i WSZYSTKICH ścianach DO WYSOKOŚCI +120 cm (równo z płytkami Geberitu, listwa PVD 2 mm) + wyżej aksamitna zmywalna farba ceramiczna piaskowy kaszmir!'),
             ('AK1–4', 'Stal szczotk.', 'Uchwyt papieru z półką (W01, +72), podwieszana szczotka WC (W01), poziomy reling 30 cm z ręcznikiem (ściana S, +92 w strefie 57 cm!), taca 1.05'),
         ],
         h=1.60, pad=0.58, tytul='ZESTAWIENIE WYPOSAŻENIA I WYKOŃCZEŃ — 1.08 WC GOŚCINNE (W9 FINAL)',
@@ -309,7 +309,7 @@ def _draw_elev_frame(r, ox, oy, w, h, title, sub, sc):
     r.wielokat(box(ox, oy, ox + w, oy + h), 'A-SCIANA-PRZEKROJ', lineweight=35)
     r.linia((ox - 120, oy), (ox + w + 120, oy), 'A-SCIANA-PRZEKROJ', lineweight=45)
     _draw_rzedna(r, ox - 80, oy, 0.0, sc, side=-1)
-    _draw_rzedna(r, ox - 80, oy + h, 2.80, sc, side=-1)
+    _draw_rzedna(r, ox - 80, oy + h, h / 1000, sc, side=-1)
     _mtekst(r, title, (ox + w / 2, oy + h + 165), 2.1, sc, 'MC', 'X-TYTUL', gr=True)
     _mtekst(r, sub, (ox + w / 2, oy + h + 85), 1.30, sc, 'MC', 'X-OPISY')
 
@@ -319,14 +319,14 @@ def build_rozwiniecia_108():
     r = Rys(
         'A2', 'F-1.08-02',
         '1.08 WC gościnne — Rozwinięcia ścian A / B / C / D (W9 FINAL — płytki +120 cm + ścięty okrąg Ø112)',
-        'Skala 1:20 • Rzędne od ±0,00 do +2,80 m • Płytki 120×60 do +120 cm + farba kaszmir, konsola 96 + bat. nablatowa, ścięty okrąg Ø112, monolit W01',
+        'Skala 1:20 • Rzędne od ±0,00 do +2,66 m • Płytki 120×60 do +120 cm + farba kaszmir, konsola 96 + bat. nablatowa, ścięty okrąg Ø112, monolit W01',
         'Architektura wnętrz — rozwinięcia ścian', '1:20', m,
         stadium='BRAMKA 1 — PROJEKT FUNKCJONALNY W9',
     )
     _ensure_layers(r)
     W_EW = D.XE_G - D.XW_G   # 1750
     W_NS = D.YN_G - D.YS_G   # 1590
-    H = D.H                  # 2800
+    H = D.H                  # 2660
     HP = D.H_PLYTKI          # 1200 mm — linia płytek na wszystkich ścianach!
 
     ax, ay = 0, 3550
@@ -339,14 +339,14 @@ def build_rozwiniecia_108():
     z = D.ZAB_WC
     sx0, sx1 = ax + (z['y0'] - D.YS_G), ax + (z['y1'] - D.YS_G)  # +440..+1590
     wcos = ax + (z['y_os'] - D.YS_G)
-    # Lewa strefa: gres 0..1200 + farba kaszmir +1200..2800
+    # Lewa strefa: gres 0..1200 + farba kaszmir +1200..2660
     r.wypelnij(box(ax, ay, sx0, ay + HP), (224, 218, 206), w='W-WYPELNIENIE')
     r.wielokat(box(ax, ay, sx0, ay + HP), 'A-WYPOSAZ', lineweight=18)
     r.linia((ax, ay + HP), (sx0, ay + HP), 'A-SCIANA-WYKONCZ', lineweight=22)
     # Dół Geberit (0..1200)
     r.wypelnij(box(sx0, ay, sx1, ay + z['z_stelaz']), (224, 218, 206), w='W-WYPELNIENIE')
     r.wielokat(box(sx0, ay, sx1, ay + z['z_stelaz']), 'A-WYPOSAZ', lineweight=25)
-    # Monolityczna 3-frontowa szafka dębowa F2 (+1204..+2785, 5 półek — czysty styk 4 mm, BEZ LED-a!)
+    # Monolityczna 3-frontowa szafka dębowa F2 (+1204..+2645, 5 półek — czysty styk 4 mm, BEZ LED-a!)
     r.wypelnij(box(sx0, ay + z['z_szafka0'], sx1, ay + z['z_szafka1']), (206, 174, 134), w='W-WYPELNIENIE')
     r.wielokat(box(sx0, ay + z['z_szafka0'], sx1, ay + z['z_szafka1']), 'A-WYPOSAZ', lineweight=25)
     w_tot = sx1 - sx0
@@ -354,7 +354,7 @@ def build_rozwiniecia_108():
         r.linia((sx0 + k * w_tot / 3.0, ay + z['z_szafka0']), (sx0 + k * w_tot / 3.0, ay + z['z_szafka1']), 'A-WYPOSAZ', lineweight=15)
     for pz in z['polki_z'][1:]:
         r.linia((sx0 + 20, ay + pz), (sx1 - 20, ay + pz), 'A-SIATKA', linetype='KRESKOWA', lineweight=9)
-    _mtekst(r, 'Monolit dąb F2 • 3 fronty tip-on\n(+120,4..+278,5 • czysty styk 4 mm)\n5 półek: chemia + 30+ rolek papieru', ((sx0 + sx1) / 2, ay + 2040), 1.2, sc, 'MC', 'X-OPISY', tlo=True)
+    _mtekst(r, 'Monolit dąb F2 • 3 fronty tip-on\n(+120,4..+264,5 • czysty styk 4 mm)\n5 półek: chemia + 30+ rolek papieru', ((sx0 + sx1) / 2, ay + 2040), 1.2, sc, 'MC', 'X-OPISY', tlo=True)
     r.wielokat(box(wcos - 123, ay + z['przycisk_z'] - 82, wcos + 123, ay + z['przycisk_z'] + 82), 'A-WYPOSAZ', lineweight=18)
     r.wypelnij(_rect_r(wcos - 180, ay + 135, wcos + 180, ay + 415, 65), (252, 252, 250), w='W-WYPELNIENIE')
     r.wielokat(_rect_r(wcos - 180, ay + 135, wcos + 180, ay + 415, 65), 'A-WYPOSAZ', lineweight=25)
@@ -364,9 +364,9 @@ def build_rozwiniecia_108():
     r.wielokat(box(ak1x - 44, ay + 135, ak1x + 44, ay + 430), 'A-WYPOSAZ', lineweight=18)
     _mtekst(r, 'AK2', (ak1x, ay + 490), 1.0, sc, 'MC', 'X-OPISY', tlo=True)
     r.wymiary([ax, sx0, ak1x, wcos, sx1], ay - 160, sc, 'x', ay, 'mm', strona=-1)
-    r.wymiary([ay, ay + 415, ay + 1200, ay + 2785, ay + H], ax + W_NS + 140, sc, 'y', ax + W_NS, 'mm', strona=-1)
+    r.wymiary([ay, ay + 415, ay + 1200, ay + z['z_szafka1'], ay + H], ax + W_NS + 140, sc, 'y', ax + W_NS, 'mm', strona=-1)
 
-    # B: ściana S (SW19b) — gres 0..+120 cm + farba +120..+280 cm + okrągłe ścięte lustro Ø112 przy narożniku E + bateria nablatowa
+    # B: ściana S (SW19b) — gres 0..+120 cm + farba +120..+266 cm + okrągłe ścięte lustro Ø112 przy narożniku E + bateria nablatowa
     _draw_elev_frame(r, bx, by, W_EW, H, 'WIDOK B — Ściana południowa (SW19b)', 'Gres 0..+120 + farba wyżej + konsola 96 + bat. nablatowa + ścięty okrąg Ø112 przy E + AK3 + GN13', sc)
     _bx = lambda x: bx + (D.XE_G - x)
     r.wypelnij(box(bx, by, bx + W_EW, by + HP), (236, 231, 222), w='W-WYPELNIENIE')
@@ -424,7 +424,7 @@ def build_rozwiniecia_108():
     r.wypelnij(box(cx + W_NS - 440, cy + u['z_blat0'], cx + W_NS, cy + u['z_blat1']), (252, 250, 247), w='W-WYPELNIENIE')
     r.wielokat(box(cx + W_NS - 440, cy + u['z_blat0'], cx + W_NS, cy + u['z_blat1']), 'A-WYPOSAZ', lineweight=20)
     r.wielokat(box(cx + W_NS - 72, cy + 850, cx + W_NS - 34, cy + 1025), 'A-WYPOSAZ', lineweight=18)
-    _mtekst(r, 'Gres 120×60: 0..+120 cm (równo z Geberitem)\nFarba ceramiczna kaszmir: +120..+280 cm\nBRAK pętli ściennych (wyłącznie CO02.10)', (cx + 620, cy + 1900), 1.30, sc, 'MC', 'X-OPISY', tlo=True)
+    _mtekst(r, 'Gres 120×60: 0..+120 cm (równo z Geberitem)\nFarba ceramiczna kaszmir: +120..+266 cm\nBRAK pętli ściennych (wyłącznie CO02.10)', (cx + 620, cy + 1900), 1.30, sc, 'MC', 'X-OPISY', tlo=True)
     r.wymiary([cx, cx + W_NS - 440, cx + W_NS], cy - 160, sc, 'x', cy, 'mm', strona=-1)
     r.wymiary([cy, cy + u['z_szafka0'], cy + 850, cy + HP, cy + H], cx + W_NS + 140, sc, 'y', cx + W_NS, 'mm', strona=-1)
 
@@ -441,8 +441,8 @@ def build_rozwiniecia_108():
     _mtekst(r, 'D-WC (D5)\n80×205\n(na zewn.)', ((drx0 + drx1) / 2, dy + 1400), 1.3, sc, 'MC', 'A-STOLARKA', tlo=True)
     r.wypelnij(box(dx, dy, dx + 220, dy + 1200), (224, 218, 206), w='W-WYPELNIENIE')
     r.wielokat(box(dx, dy, dx + 220, dy + 1200), 'A-WYPOSAZ', lineweight=18)
-    r.wypelnij(box(dx, dy + 1204, dx + 220, dy + 2785), (206, 174, 134), w='W-WYPELNIENIE')
-    r.wielokat(box(dx, dy + 1204, dx + 220, dy + 2785), 'A-WYPOSAZ', lineweight=18)
+    r.wypelnij(box(dx, dy + 1204, dx + 220, dy + D.ZAB_WC['z_szafka1']), (206, 174, 134), w='W-WYPELNIENIE')
+    r.wielokat(box(dx, dy + 1204, dx + 220, dy + D.ZAB_WC['z_szafka1']), 'A-WYPOSAZ', lineweight=18)
     gn91x, kl9x = dx + (12050 - D.XW_G), dx + (12320 - D.XW_G)
     _sym_gniazdo(r, gn91x, dy + 450, sc, angle_deg=90)
     _mtekst(r, 'GN91\n(+45)', (gn91x, dy + 570), 1.05, sc, 'MC', 'E-GNIAZDO', tlo=True)
@@ -469,10 +469,10 @@ def build_rozwiniecia_108():
         344, y_t - 8,
         [('Element', 44), ('Wysokość montażu od gotowej posadzki ±0,00 [mm]', 196)],
         [
-            ('Okładzina ścienna', 'gres piaskowy 120×60: 0..+1200 (listwa 2 mm PVD); farba ceramiczna kaszmir: +1200..+2800'),
+            ('Okładzina ścienna', 'gres piaskowy 120×60: 0..+1200 (listwa 2 mm PVD); farba ceramiczna kaszmir: +1200..+2660'),
             ('Miska Geberit Acanto', 'górna krawędź ceramiki +415 (podwieszana +135)'),
             ('Przycisk Sigma 30', 'oś +1050 (stal szczotkowana); gres 0..+1200, czysty styk 4 mm (BEZ LED-a!)'),
-            ('Monolit dąb F2 W01', '+1204..+2785 (3 fronty tip-on, 5 półek: +122,2/+153,4/+184,6/+215,8/+247)'),
+            ('Monolit dąb F2 W01', '+1204..+2645 (3 fronty tip-on, 5 półek: +122,2/+150,3/+178,4/+206,5/+234,6)'),
             ('Konsola Corian / Szafka', 'Corian +785..+850 (gr. 65); szafka 24 cm F2: +545..+785 (organizer gościnny); LED WC2a: +545'),
             ('Bateria nablatowa', 'stojąca na tylnej półce Corianu (oś U2=13010, +850..+1025, stal szczotk. PVD — czysta ściana!)'),
             ('Lustro ścięty okrąg WC3', '+1220..+2340 (Ø 112 cm, ścięte 16 cm przy narożniku E, szer. 96 cm; 2 cm nad płytkami, 37 cm nad blatem!)'),
@@ -528,7 +528,7 @@ def build_elektryka_108():
         316, y_t - 6,
         [('Funkcja SH', 34), ('Logika autonomiczna L0 / L1 (BoneIO / PWM1.CH3-4 / LS02 / SATEL)', 234)],
         [
-            ('Tryb dzień', 'MW4 (obecność) → WC1 (downlight 36°) + WC3 (obwodowe HALO ściętego okręgu Ø112 100%), zwłoka 3 min'),
+            ('Tryb dzień', 'MW4 (obecność) → WC1 (lampa wpuszczana 36°) + WC3 (obwodowe HALO ściętego okręgu Ø112 100%), zwłoka 3 min'),
             ('Tryb wieczór', 'KL9 k2 (krótkie) → nastrój SPA: WC2a (pod konsolą 65%) + WC3 (HALO ściętego okręgu Ø112 75%), bez oczka WC1'),
             ('Tryb noc', 'MW4 (22:00–06:30) → wyłącznie WC2a (LED 2700K pod konsolą 15%) + subtelne HALO WC3 (12%) — nie razi oczu'),
             ('KL9 (2-klaw.)', 'k1: wymuszenie dzień (WC1+WC3) | k2: nastrój SPA LED / przytrzymanie: płynne ściemnianie PWM1.CH3-4'),
@@ -541,7 +541,7 @@ def build_elektryka_108():
 
     r.pt('LEGENDA WARSTW IE-1.08 (W9 FINAL):', 22, 54, 1.85, gr=True)
     for lay, txt, lx, ly in [
-        ('O-OPRAWA', 'WC1 — downlight dark-light 36° 3000K IP44 (oś umywalki 13010)', 22, 47),
+        ('O-OPRAWA', 'WC1 — lampa wpuszczana w sufit GK +2,66 m, dark-light 36° 3000K IP44 (oś umywalki 13010)', 22, 47),
         ('O-LED', 'WC2a (pod konsolą +54,5, PWM1.CH3) | WC3 (ściemniane obwodowe HALO ściętego okręgu Ø112 przy E, PWM1.CH4 — BEZ LED nad Geberitem!)', 22, 40),
         ('E-GNIAZDO', 'GN13 (dyskretne gniazdo S h+35 pod relingiem!) / GN91 (rezerwa ściana N) — oba IP44', 22, 33),
         ('T-AUTOMATYKA', 'KL9, MW4, TS07, TP03 (SELV 24 V) | T-SSWIN: ZA03 (SATEL Z36)', 22, 26),
