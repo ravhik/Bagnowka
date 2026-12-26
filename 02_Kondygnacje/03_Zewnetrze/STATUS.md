@@ -28,7 +28,7 @@
 - **Pismo na arkuszach E6 (KT-16):** 2164 z 3675 napisów ma 1,2–1,7 mm, a standard rysunków domu wymaga ≥ 1,8 mm. Podniesienie pisma wymaga nowego układu arkuszy.
   **Rekomendacja:** plany 1:100 (E6-01…03, 05, 06) na A1, tabele i legendy na osobnym arkuszu zestawień; ok. 1 dzień pracy z ponownym drukiem i kontrolą.
 - **Akceptacja E6 rev. I** — potem wdrożenie pozostałych zmian WE/WS/WK z rejestru do tomów PT02 (elektryka, WOD-KAN, CO) i konfiguracji ESPHome modułów RG/PWM1–3.
-- Sprawy otwarte z opracowania: `teren.yaml` → `do_potwierdzenia`. Wśród nich: winogrona a pies (JRT); świdośliwa W1 a światło w oknie 1.04; zgoda projektanta PB na nawiezienie ogrodu; nośność pergoli i płyty pod jacuzzi; model KL-T i zasilaczy 24 V.
+- Sprawy otwarte z opracowania: `teren.yaml` → `do_potwierdzenia`. Wśród nich: zgoda projektanta PB na nawiezienie ogrodu; nośność pergoli i płyty pod jacuzzi; model KL-T i zasilaczy 24 V.
 
 ## Czego nie zrobiono
 - Wizualizacje (84) są z rev. H i nie były renderowane ponownie. Generator `e6_viz.py` wymaga Pythona z modułem `bpy`, którego nie ma w `Srodowisko/.venv`. Dom na obrazach ma obrys z PB A01, różnice lica wynoszą do 13 cm.
@@ -41,4 +41,4 @@
 
 - Bez winorośli. Rysunki E6 rev. J jeszcze ją pokazują, zniknie w następnej rewizji.
 - Podniesienie terenu o 0,4–0,6 m po zgodzie projektanta.
-- Drzewo przed oknem gabinetu: **wybór otwarty**. Wariant W2 nie spełnia warunków z opracowania, bo korona wrasta w grab F2 i wychodzi nad ulicę.
+- Bez drzewa przed oknem gabinetu (wariant W4). Rysunki E6 rev. J jeszcze je pokazują, zniknie w następnej rewizji.

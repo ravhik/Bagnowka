@@ -35,4 +35,4 @@ Każdy arkusz ma obok plik DWG.
 ## Decyzje inwestora · 26.12.2026
 
 - Podłoga: deska (P-220). Gniazdo GN85 na lampki świąteczne włącza scena (P-216).
-- Miejsce legowiska psa: do wskazania przez inwestora (P-221).
+- Legowisko psa odłożone, psa na razie nie ma (P-221).

@@ -89,26 +89,24 @@ Lista kroków samego scalenia: [Komplet_instalacji](Komplet_instalacji.md).
 | 14 | Pokój 2.04 bez okna O10c, jeżeli projektant potwierdzi doświetlenie. | P-219 |
 | 15 | Płytki w kuchni i jadalni, deska w salonie. | P-220 |
 | 16 | Stacja robota ze stałą wodą i odpływem. | P-220 |
-| 17 | Miski przy ścianie WC, mycie łap w garażu. Legowisko nadal otwarte. | P-221 |
+| 17 | Miski przy ścianie WC, mycie łap w garażu. Psa na razie nie ma, legowisko odłożone. | P-221 |
 | 18, 19 | Mocowania bramek i wzmocnienia pod uchwyty: [WZ-1](Wzmocnienia/WZ-1_Wzmocnienia_i_bramki.pdf). | P-218 |
 | 20 | Lampki świąteczne włączane sceną, bez kolejnych okien. | P-216 |
 | 21 | Obraz z furtki na panelu przy schodach. | P-221 |
 | 22 | Gniazdo i przewód do agregatu na elewacji zachodniej. | P-217 |
 | 24 | WC 1.08 bez maty lustra, szafka do 2400 mm. Trwający projekt WC ma szafkę do sufitu, trzeba go dopasować. | P-222 |
 | 29 | Walizki na strychu 2.07 i na regale G03. | P-223 |
-| 30 | Ogród bez winorośli, teren po zgodzie projektanta. Drzewo wraca do wyboru. | P-224 |
+| 30 | Ogród bez winorośli, bez drzewa przed oknem gabinetu, teren po zgodzie projektanta. | P-224 |
 
 ### Nadal otwarte
 
 | # | Pytanie | Rekomendacja |
 |---|---|---|
 | 13 | WC w 2.03 pod skosem, ok. 1,62 m wysokości przy przedniej krawędzi miski. | Próba 1:1 przed akceptacją. |
-| 17 | Gdzie legowisko psa? | Ustalić na rzucie salonu S1. |
 | 25 | Sypialnia: ściana TV, boazeria za łóżkiem, kinkiety (D3–D5)? | Akceptacja po zmierzeniu łóżka Tapirobek. |
 | 26 | Siłownia: czy lista sprzętu (bieżnia, wyciąg, lustro, stół do tenisa, piłkarzyki) jest prawdziwa? | Potwierdzić przed oceną stropu przez konstruktora. |
 | 27 | Pokoje dzieci: wiek przy przeprowadzce, zainteresowania, strona pisząca, biurka na start? | Pokój najmłodszego na początku prostszy, instalacje docelowe. |
 | 28 | Wymiary z natury: łóżko, biurko, lodówka (tabliczka), rowery, oba auta. | Zmierzyć w jeden dzień i wpisać do bazy. |
-| 30 | Drzewo przed oknem gabinetu. Zalecany wcześniej wariant W2 odpada: korona wrasta w grab i wychodzi nad ulicę. | W4, bez drzewa w tym miejscu: pełne światło w gabinecie. |
 
 ## 5. Czego potrzeba od projektantów
 
