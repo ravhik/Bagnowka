@@ -68,19 +68,21 @@ light:
 
 binary_sensor:
   - platform: gpio
-    name: "KL25.k1 Kuchnia (krotko Ku1 lub dlugo Ku4)"
+    name: "KL25.k1 Gotowanie (Ku1 + Ku4, dlugo: wylacz)"
     pin: {number: GPIO34, mode: INPUT}
     on_click:
       - min_length: 50ms
         max_length: 450ms
         then:
           - light.toggle: light_ku1
+          - light.toggle: light_ku4
       - min_length: 500ms
         max_length: 2000ms
         then:
-          - light.toggle: light_ku4
+          - light.turn_off: light_ku1
+          - light.turn_off: light_ku4
   - platform: gpio
-    name: "KL25.k4 Wyłącz kuchnię (lokalnie bez HA)"
+    name: "KL26.k2 Wyłącz kuchnię (lokalnie bez HA)"
     pin: {number: GPIO35, mode: INPUT}
     on_press:
       - light.turn_off: light_ku1

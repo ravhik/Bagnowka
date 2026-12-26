@@ -414,7 +414,7 @@ def gen_04():
                     'Wektorowe rozwinięcia ścian 1:20 (PT02-R01 i PT02-R02) wymiarowane od gotowej posadzki ±0,00.',
                     'Specyfikacja posadzek P1–P5, oporów cieplnych R ≤ 0,15 m²K/W, dylatacji P1/P2 i hydroizolacji.'])
     R_MAP = {'P1': 0.01, 'P2': 0.11, 'P3': 0.08, 'P4': 0.01, 'P5': 0.01}
-    prows = [[pom, pi['kod'], f"{pi['modul'][0]}×{pi['modul'][1]} mm", f"{pi.get('fuga', 0)} mm", f"{R_MAP.get(pi['kod'], 0.01):.2f} m²K/W", pi['opis']]
+    prows = [[pom, pi['kod'], f"{pi['modul'][0]}×{pi['modul'][1]} mm" if pi.get('modul') else 'bezszwowa', f"{pi.get('fuga', 0)} mm", f"{R_MAP.get(pi['kod'], 0.01):.2f} m²K/W", pi['opis']]
              for pom, pi in sorted(Y['posadzki_pom'].items())]
     det = [
         ['Połączenie P1/P2 w 1.09 (y=-13200)', 'Dylatacja kompensacyjna z profilem mosiężnym/korkowym 4 mm (587 mm przed szybą kominka v3); poziom gotowy ±0,00 zrównany klejem/podkładem.'],
@@ -747,7 +747,7 @@ def gen_15_xlsx():
     for k, pi in sorted(Y['posadzki_pom'].items()):
         ar = MODEL['pomieszczenia'].get(k, {}).get('pole_m2', '—')
         nm = MODEL['pomieszczenia'].get(k, {}).get('nazwa', k)
-        pom_rows.append([k, nm, ar, pi['kod'], f"{pi['modul'][0]}×{pi['modul'][1]}", pi.get('fuga', 0), R_MAP.get(pi['kod'], 0.01), pi['opis']])
+        pom_rows.append([k, nm, ar, pi['kod'], f"{pi['modul'][0]}×{pi['modul'][1]}" if pi.get('modul') else 'bezszwowa', pi.get('fuga', 0), R_MAP.get(pi['kod'], 0.01), pi['opis']])
     add_sheet('01_Pomieszczenia_Posadzki', ['Nr', 'Nazwa', 'Pow. m²', 'Posadzka', 'Format mm', 'Fuga mm', 'R m²K/W', 'Opis wykończenia'], pom_rows)
 
     csv_tabs = [

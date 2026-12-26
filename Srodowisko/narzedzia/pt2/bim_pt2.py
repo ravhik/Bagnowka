@@ -54,7 +54,7 @@ def build():
         }.get(t, ('IfcFurniture', 'USERDEFINED'))
         p_info = Y['produkty'].get(prod_id, {})
         e = f.element(
-            cl, pr, k, opis, f.rep(cc), pom=pom,
+            cl, pr, k, str(opis), f.rep(cc), pom=pom,
             dane=dict(
                 Zrodlo=p_info.get('zrodlo', 'PT02'),
                 Producent=p_info.get('prod', 'na wymiar'),

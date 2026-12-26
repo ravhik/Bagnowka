@@ -41,6 +41,9 @@ ZELBET: {nazwa: "Żelbet", ncs: "—", rgb: [190, 190, 186], szorst: 0.9, kresk:
 TYNK_ZEWN: {nazwa: "Wyprawa elewacyjna 2 cm", ncs: "—", rgb: [238, 236, 230], szorst: 0.95}
 MIEDZ: {nazwa: "Miedź / mosiądz", ncs: "—", rgb: [184, 115, 70], szorst: 0.35, met: 1.0}
 P3: {nazwa: "Panele laminowane 8–10 mm (pokoje)", ncs: "dąb", rgb: [188, 154, 114], szorst: 0.5, wzor: deska, modul: [1380, 190], grub: 10}
+P4: {nazwa: "Gres techniczny R11 60 × 60, fuga 3 mm, cokół 100 (1.14)", ncs: "≈ NCS S 2502-Y", rgb: [195, 193, 188], szorst: 0.55, wzor: plytka, modul: [600, 600], grub: 10}
+P5: {nazwa: "Posadzka poliuretanowa PU-G jasnoszara z kwarcem, antypoślizgowa (1.15)", ncs: "≈ RAL 7035", rgb: [200, 203, 202], szorst: 0.5, grub: 4}
+PU-G: {nazwa: "Posadzka poliuretanowa PU-G jasnoszara z kwarcem, antypoślizgowa (1.15)", ncs: "≈ RAL 7035", rgb: [200, 203, 202], szorst: 0.5, grub: 4}
 GK: {nazwa: "Płyta GK 12,5 mm na stelażu", ncs: "NCS S 0500-N", rgb: [240, 238, 234], szorst: 0.9}
 DACH: {nazwa: "Blacha na rąbek stojący, łaty, papa, OSB", ncs: "RAL 7016", rgb: [72, 78, 84], szorst: 0.42, met: 0.55}
 DREWNO: {nazwa: "Drewno konstrukcyjne C24", ncs: "—", rgb: [206, 170, 118], szorst: 0.8}

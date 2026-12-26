@@ -285,27 +285,28 @@ def build_all_18_sheets():
     # Rzeczywista siatka modułów posadzek w każdym pomieszczeniu!
     for k, poly in rooms.items():
         pi = Y['posadzki_pom'][k]
-        mw, md = pi['modul']
-        minx, miny, maxx, maxy = poly.bounds
-        step_x = mw if k not in ('1.09', '1.07') else md
-        step_y = md if k not in ('1.09', '1.07') else mw
-        def _draw_cut(g):
-            if g.is_empty:
-                return
-            if g.geom_type == 'LineString' and len(g.coords) >= 2:
-                _line(r, g.coords[0], g.coords[-1], N, col=(175, 168, 155))
-            elif g.geom_type == 'MultiLineString':
-                for sub in g.geoms:
-                    if len(sub.coords) >= 2:
-                        _line(r, sub.coords[0], sub.coords[-1], N, col=(175, 168, 155))
-        x_cur = math.floor(minx / step_x) * step_x
-        while x_cur <= maxx:
-            _draw_cut(LineString([(x_cur, miny), (x_cur, maxy)]).intersection(poly))
-            x_cur += step_x
-        y_cur = math.floor(miny / step_y) * step_y
-        while y_cur <= maxy:
-            _draw_cut(LineString([(minx, y_cur), (maxx, y_cur)]).intersection(poly))
-            y_cur += step_y
+        if 'modul' in pi and pi['modul']:
+            mw, md = pi['modul']
+            minx, miny, maxx, maxy = poly.bounds
+            step_x = mw if k not in ('1.09', '1.07') else md
+            step_y = md if k not in ('1.09', '1.07') else mw
+            def _draw_cut(g):
+                if g.is_empty:
+                    return
+                if g.geom_type == 'LineString' and len(g.coords) >= 2:
+                    _line(r, g.coords[0], g.coords[-1], N, col=(175, 168, 155))
+                elif g.geom_type == 'MultiLineString':
+                    for sub in g.geoms:
+                        if len(sub.coords) >= 2:
+                            _line(r, sub.coords[0], sub.coords[-1], N, col=(175, 168, 155))
+            x_cur = math.floor(minx / step_x) * step_x
+            while x_cur <= maxx:
+                _draw_cut(LineString([(x_cur, miny), (x_cur, maxy)]).intersection(poly))
+                x_cur += step_x
+            y_cur = math.floor(miny / step_y) * step_y
+            while y_cur <= maxy:
+                _draw_cut(LineString([(minx, y_cur), (maxx, y_cur)]).intersection(poly))
+                y_cur += step_y
         c = poly.representative_point()
         r.opis(f"{k} {pi['kod']}", (c.x, c.y), 50, h=1.95, promien=0, gr1=True, tlo=True, pole=vp_all)
     # Wyraźna linia granicy P1/P2 w 1.09 na y=-13200

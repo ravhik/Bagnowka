@@ -253,11 +253,11 @@ class Ifc:
                          ("rozsyl", "Kat_rozsylu"), ("cct", "Barwa"), ("cri", "CRI"), ("uklad", "Uklad_frontow"), ("ciag", "Ciag"), ("medium", "Medium")):
                 if isinstance(md, dict) and md.get(a) not in (None, ""):
                     dane[b] = md[a]
-            if e.typ and not (e.grupa == "oswietlenie" and md.get("zwis")):
+            if e.typ and e.typ in self.m.kat and not (e.grupa == "oswietlenie" and md.get("zwis")):
                 t, mp = self.typ(e)
                 self.element(*e.ifc, e.id, e.nazwa, self.mapowana(mp), e.xyz, e.rot, e.pom or None, dane, t)
             else:
-                t = self.typ(e)[0] if e.typ else None
+                t = self.typ(e)[0] if (e.typ and e.typ in self.m.kat) else None
                 self.element(*e.ifc, e.id, e.nazwa, self.siatki(bez_led(e.id, e.czesci)), pom=e.pom or None, dane=dane, typ=None if t is None else t)
 
     def led_i_napedy(self):
@@ -265,8 +265,9 @@ class Ifc:
         el = {e.id: e for e in self.m.elementy}
         for l in self.m.inst["led"]:
             if l["id"] not in self.prod:
-                cz = [c for k, v in LED_W.items() if v == l["id"] for c in el[k].czesci if c.mat == "LED"]
-                self.element("IfcLightFixture", "USERDEFINED", l["id"], l["opis"][:80], self.siatki(cz), pom=l["pom"], dane=dict(Obwod=l["obwod"], Sterowanie=l["ster"], Strumien_lm_m=l["lm_m"], Barwa=l["cct"], CRI=l["cri"], Opis=l["opis"]))
+                cz = [c for k, v in LED_W.items() if v == l["id"] and k in el for c in el[k].czesci if c.mat == "LED"]
+                if cz:
+                    self.element("IfcLightFixture", "USERDEFINED", l["id"], l["opis"][:80], self.siatki(cz), pom=l["pom"], dane=dict(Obwod=l["obwod"], Sterowanie=l["ster"], Strumien_lm_m=l["lm_m"], Barwa=l["cct"], CRI=l["cri"], Opis=l["opis"]))
         for n in self.m.inst["napedy"]:
             x, y = n["xy"]
             self.element("IfcActuator", "ELECTRICACTUATOR", n["id"], n["opis"][:80], self.siatki([pudlo(x - 150, x + 150, y - 30, y + 30, 2700, 2760, "GRAFIT", nazwa="napęd")]), pom=n["pom"],
@@ -276,7 +277,7 @@ class Ifc:
         """Obwody elektryczne i instalacje jako IfcDistributionSystem."""
         S_ = {}
         for q in self.m.inst["led"] + self.m.inst["napedy"]:
-            if q["id"] not in {e.id for e in self.m.elementy}:
+            if q["id"] in self.prod and q["id"] not in {e.id for e in self.m.elementy}:
                 S_.setdefault(("ELECTRICAL", q["obwod"]), []).append(self.prod[q["id"]])
         for e in self.m.elementy:
             o = e.meta.get("obwod") if isinstance(e.meta, dict) else None

@@ -245,6 +245,18 @@ def publikuj_z_buildu() -> None:
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, dst)
             copied += 1
+    for sub, pat, dst_sub in [
+        ('PDF', 'PT02-*.pdf', '05_Koordynacja_BIM_CAD/Arkusze_CAD_PDF'),
+        ('DWG', 'PT02-*.dwg', '05_Koordynacja_BIM_CAD/Arkusze_CAD_DWG'),
+        ('Automatyka', 'pt02_*.yaml', '04_SmartHome_i_Teletechnika'),
+    ]:
+        sdir = src18 / sub
+        if sdir.exists():
+            ddir = D_TECH / dst_sub
+            ddir.mkdir(parents=True, exist_ok=True)
+            for f in sorted(sdir.glob(pat)):
+                shutil.copy2(f, ddir / f.name)
+                copied += 1
     print(f"Opublikowano {copied} plików do 03_Projekt_Techniczny_Domu/")
 
 
