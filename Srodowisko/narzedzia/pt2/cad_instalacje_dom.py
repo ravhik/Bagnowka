@@ -624,7 +624,7 @@ def ie(pom):
     for p in L.values():
         symbol(r, sc, p, P)
     x0, y0, x1, y1 = P.bounds
-    sc_ = lambda p: p["h"] < 2790
+    sc_ = lambda p: p["h"] < 2650
     lic = {0: [], 90: [], 180: [], 270: []}
     for p in L.values():
         if sc_(p) and P.exterior.distance(Point(p["x"], p["y"])) < 160 and x0 - 160 < p["x"] < x1 + 160 and y0 - 160 < p["y"] < y1 + 160:
@@ -664,7 +664,7 @@ def ie(pom):
           "1.15": "AGR: gniazdo agregatu na elewacji zachodniej za RG, z przełącznikiem QS-B2 i blokadą mechaniczną (P-217), miejsce potwierdza WE. W8 zasilić po wyborze ładowarki. W9 to rezerwa bez aparatu. Osprzęt garażu IP44.", "1.02": "Ruch (MW2 lub MW6): w dzień K4, w nocy KN-P2. KL27 krótko: K4 zał./wył., automat wraca, gdy hol jest pusty. KL27 przytrzymany: stałe świecenie do kolejnego naciśnięcia, najwyżej 4 h. Tablet: to samo, wyłączenie czujników, godziny nocy, czas świecenia. PR2 i PR28: puszki z zaślepką i przewodem na przyszłe klawisze. Próg jasności czujników ustawić przy odbiorze. DET07 i PIR02 na SATEL, działają bez sieci domowej. Dobór ochrony potwierdza projektant elektryk."}[pom]
     if pom in DOL:
         for t, s in (("Górą", "Oświetlenie, łączniki, czujniki: z RPral przez dwa otwory w stropie pod wnęką A14 łazienki 2.03, dalej w styropianie podłogi 2.04 i holu 2.01. Ściana 2.03 / 2.04 w tulejach, ściany nośne tylko progami drzwi. Kanały wentylacji omijać z wierzchu."),
-                     ("Sufit", "Bez sufitu podwieszanego. Podciąg Poz-0.2 wystaje 5 cm pod strop i zostaje widoczny. Lampy, czujniki i punkt Wi-Fi natynkowe, bez puszek w betonie (P-229). Kabel przez jeden otwór pod podstawą lampy. Bez otworów w podciągu."),
+                     ("Sufit", "Sufit podwieszany GK na +2,70 m w strefie korytarza i wnęki (x 11,525…15,465; pustka 100 mm kryje podciąg Poz-0.2 spód +2,75 bez wiercenia w belce — P-232). Oprawy K4b–K4d i czujniki MW2/MW6 podtynkowe w GK; K4a (węzeł wejścia +2,80) natynkowa. Okablowanie w pustce GK; łączniki 12–15,5 cm od ościeża/narożnika."),
                      ("Dołem", "Gniazda GN2 i GN60: w pralni na podkładzie pod styropianem, oś −0,28, w peszlu Ø25, pod rurami wody i ogrzewania. Potem pionowo do +0,30 i przez ścianę na wprost gniazda, wiercenie Ø25 bez bruzdy poziomej. GN2 i GN60 osobnymi kablami, puszki po obu stronach ściany przesunąć.")):
             r.pt(t, XT, y - 2.2, 2.2, gr=True)
             y = r.pakapit(s, XT + 26, y, WT - 28, 1.9) - 1.6

@@ -62,14 +62,18 @@ class Otwory(unittest.TestCase):
             self.assertTrue(any(pole.covers(LineString([P[m][2:4], p])) for m in ("MW2", "MW6")), nazwa)
 
     def test_lampy_holu(self):
-        """P-228: lampy co najmniej 0,45 m od ścian i 0,5 m od podciągu, żaden punkt sufitu w podciągu."""
+        """P-228 / P-232: lampy >= 0,45 m od ścian i >= 0,5 m od podciągu, żaden punkt sufitu GK pod podciągiem; łączniki w standardzie 120–180 mm od drzwi/narożnika."""
         hol, belka = C.dom("1.02").pomieszczenia()["1.02"], O.belki()["Poz-0.2"]
         for k in ("K4b", "K4c", "K4d"):
             self.assertGreaterEqual(hol.exterior.distance(Point(P[k][2:4])), 450, k)
             self.assertGreaterEqual(belka.distance(Point(P[k][2:4])), 500, k)
         for k, v in P.items():
-            if v[0] == "1.02" and v[4] >= 2790:
+            if v[0] == "1.02" and v[4] >= 2650:
                 self.assertGreater(belka.distance(Point(v[2:4])), 100, k)
+        # Standardowa odległość łączników od krawędzi otworu drzwiowego / narożnika wejścia (120–180 mm)
+        self.assertTrue(120 <= P["KL27"][2] - 11525 <= 180, "KL27 od narożnika wejścia")
+        self.assertTrue(120 <= P["PR28"][2] - 14940 <= 180, "PR28 od ościeża D-1.04")
+        self.assertTrue(120 <= 14360 - P["PR2"][2] <= 180, "PR2 od ościeża D-1.07")
 
     def test_wyjscie_kabli_rpral(self):
         """Otwory nad RPral poza natryskiem 2.03; wiązki z RPral przecinają ściany nośne poddasza tylko w progach."""

@@ -2,11 +2,11 @@
 """Fotorealistyczne wizualizacje 3D Cycles GPU dla Komunikacji / Holu 1.02 (Parter, K1).
 
 Spójne w 100% z zatwierdzonymi pomieszczeniami parteru (1.01 Wiatrołap, 1.05 Łazienka, 1.08 WC W9, 1.09/1.10 Salon/Jadalnia)
-oraz wszystkimi decyzjami inwestora z 26.12.2026 (P-206, P-215, P-227, P-228, P-229, P-230):
-  - Strop monolityczny +2800 mm BEZ sufitu podwieszanego; widoczny podciąg Poz-0.2 (+2750 mm, wystaje 5 cm).
-  - Wyłącznie oprawy i czujniki NATYNKOWE (K4a–K4d tuby dark-light 60° h=120 mm, MW2, MW6, PIR02, AP02, DET07).
+oraz wszystkimi decyzjami inwestora z 26.12.2026 (P-206, P-215, P-227, P-228, P-230, P-232):
+  - Sufit podwieszany GK na +2700 mm w strefie korytarza i wnęki (x 11525..15465, pustka 100 mm) ukrywający całkowicie podciąg Poz-0.2 (+2750 mm).
+  - W suficie GK +2700 mm oprawy podtynkowe dark-light K4b–K4d i podtynkowe czujniki MW2/MW6 (K4a w węźle wejścia +2800 mm natynkowa).
   - Lampka nocna ścienna KN-P2 (+300 mm we wnęce przy gabinecie, 2700 K).
-  - Osprzęt podtynkowy Simon 55 Line kaszmir: KL27, GN2, GN60, PR2, TS02, PR28.
+  - Osprzęt podtynkowy Simon 55 Line kaszmir w standardzie 12–15,5 cm od ościeża/narożnika: KL27 (11675), PR2/TS02 (14240), PR28 (15095), GN2, GN60.
   - Posadzka P1 gres rektyfikowany 120×60 ciepły beż mat R10 (ciągły z 1.01 i 1.10).
   - Ściany ciepły tynk/farba NCS S 1502-Y50R (#ECE5DC), drzwi supermat kaszmir z klamkami stal szczotkowana PVD.
   - Przeszklona ścianka loftowa E06 do wiatrołapu 1.01 (z widocznym zaoblonym dębem F2 za szkłem) oraz dębowe schody ZS w tle.
@@ -28,11 +28,12 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 MM = 0.001
 
 # Geometria 1.02 z modelu (budynek.yaml + komunikacja.py, mm)
-H = 2800
+H = 2800          # strop monolityczny w strefie dziennej / wejściu (x < 11525)
+H_GK = 2700       # sufit podwieszany GK w korytarzu i wnęce (P-232 — kryje podciąg Poz-0.2 +2750!)
 Y_S = -9885       # ściana południowa holu (WC + sypialnia)
 Y_N = -8574       # ściana północna głównego korytarza (pralnia)
 Y_WN_N = -7624    # ściana północna wnęki przy gabinecie 1.04
-X_W = 11525       # granica holu z węzłem wejściowym (E06 / schody)
+X_W = 11525       # granica holu z węzłem wejściowym (portal sufitu GK / E06 / schody)
 X_WN_W = 13915    # zachodnia ściana wnęki przy gabinecie (SW12)
 X_E = 15465       # wschodnia ściana holu (drzwi do łazienki 1.05)
 
@@ -387,8 +388,10 @@ def architektura(M_):
     box("Sciana_Klatka_N", (5600, -8560, 0, 9900, -8320, H + 2800), M_["sciana"], bevel=0)
     box("Sciana_Klatka_W", (5500, -13500, 0, 5720, -8300, H + 2800), M_["sciana"], bevel=0)
 
-    # WIDOCZNY PODCIĄG Poz-0.2 (x=13460..13640, y=-9885..-8574, spód +2750 mm — wystaje 5 cm wg decyzji P-229!)
-    box("Podciag_Poz02", (13460, Y_S + 0.5, 2750, 13640, Y_N - 0.5, H - 0.5), M_["sufit"], bevel=2.0)
+    # SUFIT PODWIESZANY GK +2700 mm (P-232: gładka jednolita płaszczyzna w korytarzu i wnęce, całkowicie kryje podciąg Poz-0.2!)
+    # Na linii portalu wejściowego x = 11525 czysty uskok pionowy 10 cm (+2700 -> +2800 mm); bevel=0 dla idealnie gładkiego styku z wnęką.
+    box("Sufit_GK_Hol", (X_W, Y_S + 0.5, H_GK, X_E - 0.5, Y_N, H - 0.5), M_["sufit"], bevel=0)
+    box("Sufit_GK_Wneka", (X_WN_W + 0.5, Y_N, H_GK, X_E - 0.5, Y_WN_N - 0.5, H - 0.5), M_["sufit"], bevel=0)
 
     # --- ŚCIANA POŁUDNIOWA HOLU (y = Y_S = -9885, x = 11525 .. 15465): drzwi D-WC (12440..13360) i D-1.07 (14360..15280)
     box("Sc_S_1", (11525, Y_S - 135, 0, 12440, Y_S, H), M_["sciana"], bevel=1.0)
@@ -519,23 +522,27 @@ def architektura(M_):
 def instalacje_102(M_, pora):
     noc = pora == "noc"
 
-    # 4 natynkowe tuby dark-light AQForm (wys. 120 mm, Ø 68 mm, biały mat — P-228, P-229!)
+    # K4a (węzeł wejścia x=10680, poza sufitem GK -> strop +2800 mm): biała tuba natynkowa dark-light h=120 mm
+    walec("K4a_korp", (10680, -9210), 34, H - 120, H - 0.5, M_["oprawa"], os_="z", seg=36)
+    walec("K4a_wn",   (10680, -9210), 28, H - 121, H - 96, M_["tuba_wn"], os_="z", seg=32)
+    walec("K4a_socz", (10680, -9210), 22, H - 98, H - 92, M_["tuba_off"] if noc else M_["tuba_led"], os_="z", seg=28)
+
+    # K4b, K4c, K4d (w suficie podwieszanym GK +2700 mm — P-232): smukłe oprawy podtynkowe dark-light (cienka biała ramka + czarna przesłona)
     for pid, x, y in [
-        ("K4a", 10680, -9210),
         ("K4b", 12490, -9210),
         ("K4c", 14550, -9210),
         ("K4d", 14550, -8100),
     ]:
-        walec(f"{pid}_korp", (x, y), 34, H - 120, H, M_["oprawa"], os_="z", seg=36)
-        walec(f"{pid}_wn",   (x, y), 28, H - 121, H - 96, M_["tuba_wn"], os_="z", seg=32)
-        walec(f"{pid}_socz", (x, y), 22, H - 98, H - 92, M_["tuba_off"] if noc else M_["tuba_led"], os_="z", seg=28)
+        walec(f"{pid}_ramka", (x, y), 44, H_GK - 3.2, H_GK - 0.3, M_["oprawa"], os_="z", seg=40)
+        walec(f"{pid}_wn",    (x, y), 32, H_GK - 4.0, H_GK - 1.5, M_["tuba_wn"], os_="z", seg=36)
+        walec(f"{pid}_socz",  (x, y), 22, H_GK - 4.5, H_GK - 2.6, M_["tuba_off"] if noc else M_["tuba_led"], os_="z", seg=32)
 
-    # Natynkowe czujniki sufitowe (bez puszek w betonie — P-229!)
-    walec("DET07_czujka", (11820, -9210), 48, H - 34, H, M_["czujnik"], os_="z", seg=36)
-    walec("MW2_czujnik",  (12980, -9210), 34, H - 26, H, M_["czujnik"], os_="z", seg=32)
-    walec("AP02_unifi",   (13990, -9210), 80, H - 28, H, M_["czujnik"], os_="z", seg=40)
-    box("PIR02_czujnik",  (14550 - 22, -8655 - 22, H - 24, 14550 + 22, -8655 + 22, H), M_["czujnik"], bevel=4.0)
-    walec("MW6_czujnik",  (14950, -8655), 34, H - 26, H, M_["czujnik"], os_="z", seg=32)
+    # Czujniki i AP w/na suficie GK +2700 mm (MW2/MW6 podtynkowe płaskie w GK, DET07/PIR02/AP02 na płaszczyźnie +2700 mm)
+    walec("DET07_czujka", (11820, -9210), 46, H_GK - 30, H_GK - 0.3, M_["czujnik"], os_="z", seg=36)
+    walec("MW2_czujnik",  (12980, -9210), 30, H_GK - 5,  H_GK - 0.3, M_["czujnik"], os_="z", seg=32)
+    walec("AP02_unifi",   (13990, -9210), 78, H_GK - 26, H_GK - 0.3, M_["czujnik"], os_="z", seg=40)
+    box("PIR02_czujnik",  (14550 - 20, -8655 - 20, H_GK - 22, 14550 + 20, -8655 + 20, H_GK - 0.3), M_["czujnik"], bevel=4.0)
+    walec("MW6_czujnik",  (14950, -8655), 30, H_GK - 5,  H_GK - 0.3, M_["czujnik"], os_="z", seg=32)
 
     # Lampka nocna ścienna KN-P2 (x=13915, y=-8219, z=+300 mm, normalna E — wpuszczana 80×80 mm z ciepłą szczeliną 2700 K!)
     box("KNP2_ramka", (X_WN_W - 1, -8219 - 41, 300 - 41, X_WN_W + 7, -8219 + 41, 300 + 41), M_["osprzet"], bevel=1.5)
@@ -566,12 +573,13 @@ def instalacje_102(M_, pora):
                 walec(f"{nm}_p2", (y + 9.5, z), 2.3, x + 7.5, x + 9.2, M_["tuba_wn"], os_="x", seg=12)
                 walec(f"{nm}_pe", (y, z + 10), 2.2, x + 7.5, x + 13, M_["stal_pvd"], os_="x", seg=12)
 
-    osprzet_sc("KL27", "S", 11700, Y_N,    1050, "klaw")
+    # Standardowe odległości od drzwi / narożnika (12–15,5 cm od ościeża, P-232)
+    osprzet_sc("KL27", "S", 11675, Y_N,    1050, "klaw")
     osprzet_sc("GN2",  "S", 12470, Y_N,     300, "gn")
     osprzet_sc("GN60", "E", X_WN_W, -7900,  300, "gn")
     osprzet_sc("PR2",  "N", 14240, Y_S,    1050, "zaslepka")
     osprzet_sc("TS02", "N", 14240, Y_S,    1500, "ts")
-    osprzet_sc("PR28", "S", 15270, Y_WN_N, 1050, "zaslepka")
+    osprzet_sc("PR28", "S", 15095, Y_WN_N, 1050, "zaslepka")
 
 
 # ====================================================================== 5. Światło (dzień / wieczór / noc KN-P2)
@@ -611,27 +619,32 @@ def swiatla(pora):
         o = obj(nm, ld, loc)
         o.rotation_euler = (Vector([v * MM for v in tgt]) - o.location).to_track_quat("-Z", "Y").to_euler()
 
-    tuby = [("K4a", 10680, -9210), ("K4b", 12490, -9210), ("K4c", 14550, -9210), ("K4d", 14550, -8100)]
+    tuby = [
+        ("K4a", 10680, -9210, H - 125),
+        ("K4b", 12490, -9210, H_GK - 18),
+        ("K4c", 14550, -9210, H_GK - 18),
+        ("K4d", 14550, -8100, H_GK - 18),
+    ]
 
     if pora == "dzien":
-        # Naturalne światło dzienne z jadalni (O6 HS) i z wiatrołapu (przez szkło loftowe E06!) + delikatnie włączone tuby K4
+        # Naturalne światło dzienne z jadalni (O6 HS) i z wiatrołapu (przez szkło loftowe E06!) + delikatnie włączone oprawy K4
         area("Sw_Dzien_Jadalnia", (8600, -12400, 1450), (11600, -9200, 950), 3400, 1800, 235.0, kol=temp(5000))
         area("Sw_Dzien_Wiatrolap", (10550, -6400, 1600), (10800, -9000, 1000), 1400, 1600, 95.0, kol=temp(4800))
-        for pid, x, y in tuby:
+        for pid, x, y, z_sw in tuby:
             en = 82.0 if pid in ("K4c", "K4d") else 52.0
-            spot(f"Sw_{pid}", (x, y, H - 125), (x, y, 0), en, kat=68, kol=temp(3050))
-        area("Sw_Fill_Hol", (13800, -9150, H - 60), (13800, -9150, 0), 3200, 800, 32.0, kol=temp(3800))
+            spot(f"Sw_{pid}", (x, y, z_sw), (x, y, 0), en, kat=68, kol=temp(3050))
+        area("Sw_Fill_Hol", (13800, -9150, H_GK - 50), (13800, -9150, 0), 3200, 800, 32.0, kol=temp(3800))
         return
 
     if pora == "wieczor":
         # Pełne wieczorne oświetlenie architektoniczne 3000 K (K4a-K4d ~160 lx) z miękkim modelunkiem stożków 60°
-        for pid, x, y in tuby:
+        for pid, x, y, z_sw in tuby:
             en = 175.0 if pid in ("K4c", "K4d") else 135.0
-            spot(f"Sw_{pid}", (x, y, H - 125), (x, y, 0), en, kat=64, kol=temp(3000))
+            spot(f"Sw_{pid}", (x, y, z_sw), (x, y, 0), en, kat=64, kol=temp(3000))
         # Delikatne podświetlenie obrazu od K4d + ciepła poświata lampki nocnej KN-P2
-        spot("Sw_Obraz_akc", (14580, -8100, H - 130), (X_WN_W, -8100, 1680), 42.0, kat=48, kol=temp(2950))
+        spot("Sw_Obraz_akc", (14580, -8100, H_GK - 25), (X_WN_W, -8100, 1680), 42.0, kat=48, kol=temp(2950))
         spot("Sw_KNP2_wiecz", (X_WN_W + 18, -8219, 305), (X_WN_W + 780, -8219, 0), 12.0, kat=105, kol=temp(2700))
-        area("Sw_Wiecz_Bounce", (14550, -8700, H - 80), (14550, -8700, 0), 1400, 1800, 22.0, kol=temp(3000))
+        area("Sw_Wiecz_Bounce", (14550, -8700, H_GK - 50), (14550, -8700, 0), 1400, 1800, 22.0, kol=temp(3000))
         area("Sw_Jad_Wiecz", (8600, -11200, 2400), (11200, -9200, 900), 2000, 1400, 68.0, kol=temp(2850))
         return
 

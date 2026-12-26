@@ -3,10 +3,10 @@
 - **Status ogólny:** `K1_DO_AKCEPTACJI`
 - **Bramka 1 — Funkcja 2D:** [F-1.02_01_K1](01_funkcja/F-1.02_01_K1_Rzut.pdf) z parą DWG, do akceptacji.
 - **Drzwi WC:** zwykłe rozwierne do holu, zawiasy 180° (P-206, 25.12.2026).
-- **Bramka 2 — Wnętrze 3D:** **komplet 4 wizualizacji Cycles GPU 1920×1440 px (`26.12.2026`)**, spójny materiałowo z zatwierdzonym parterem (`1.01`, `1.05`, `1.08`, `1.10`) i wszystkimi decyzjami `P-206`, `P-215`, `P-227`–`P-230`, do akceptacji:
-  - [01_Hol_Widok_Od_Salonu_Dzien.png](02_wnetrze/01_Hol_Widok_Od_Salonu_Dzien.png) — główna oś holu na wschód (ścianka loftowa `E06`, podciąg `Poz-0.2` +275 cm, natynkowe `K4b`/`K4c`/czujniki, drzwi kaszmir + stal PVD, odbojnik `D-WC` 180°),
-  - [02_Hol_Widok_Na_Wiatrolap_i_Schody_Dzien.png](02_wnetrze/02_Hol_Widok_Na_Wiatrolap_i_Schody_Dzien.png) — widok zwrotny na dębowe schody `ZS` i przeszklenie loftowe `E06` do wiatrołapu `1.01`,
-  - [03_Hol_Wneka_Gabinet_Wieczor.png](02_wnetrze/03_Hol_Wneka_Gabinet_Wieczor.png) — wieczorne światło `3000 K` (`K4d` + `K4c`), wnęka przy gabinecie `1.04`, relief Japandi w dębowej ramie nad `KN-P2` i `GN60`, puszka `PR28`,
+- **Bramka 2 — Wnętrze 3D:** **komplet 4 wizualizacji Cycles GPU 1920×1440 px (`26.12.2026`, rewizja z sufitem GK +2,70 m)**, spójny materiałowo z zatwierdzonym parterem (`1.01`, `1.05`, `1.08`, `1.10`) i wszystkimi decyzjami `P-206`, `P-215`, `P-227`, `P-228`, `P-230`, `P-232`, do akceptacji:
+  - [01_Hol_Widok_Od_Salonu_Dzien.png](02_wnetrze/01_Hol_Widok_Od_Salonu_Dzien.png) — główna oś holu na wschód (gładki sufit podwieszany GK `+2,70 m` ukrywający całkowicie podciąg `Poz-0.2`, podtynkowe oprawy dark-light `K4b`/`K4c`, ścianka loftowa `E06`, `KL27` 15 cm od narożnika wejścia, drzwi kaszmir + stal PVD, odbojnik `D-WC` 180°),
+  - [02_Hol_Widok_Na_Wiatrolap_i_Schody_Dzien.png](02_wnetrze/02_Hol_Widok_Na_Wiatrolap_i_Schody_Dzien.png) — widok zwrotny z czystym uskokiem `10 cm` sufitu GK na portalu (`+2,70 → +2,80 m`), dębowe schody `ZS` i przeszklenie loftowe `E06` do wiatrołapu `1.01`,
+  - [03_Hol_Wneka_Gabinet_Wieczor.png](02_wnetrze/03_Hol_Wneka_Gabinet_Wieczor.png) — wieczorne światło `3000 K` (podtynkowa `K4d` w gładkim suficie GK `+2,70 m`), wnęka przy gabinecie `1.04`, relief Japandi w dębowej ramie nad `KN-P2` i `GN60`, puszka `PR28` przysunięta na standardowe `15,5 cm` od ościeża `D-1.04`,
   - [04_Hol_Scena_Nocna_KNP2.png](02_wnetrze/04_Hol_Scena_Nocna_KNP2.png) — scena nocna ruchu (`P-230`): oprawy sufitowe wyłączone, aktywna wyłącznie lampka nocna `KN-P2` (`2700 K`, +30 cm) + podświetlenie stopni `J2`.
   - Generator 3D: `Srodowisko/narzedzia/pt2/render_komunikacja.py`.
 - **Bramka 3 — Instalacje:** arkusze niżej, do uzgodnień branżowych.
@@ -27,4 +27,5 @@
 - Przy sypialni i gabinecie puszki z zaślepką i przewodem, PR2 i PR28, na przyszłe klawisze (P-230).
 - Program holu: [rpral-io1_1.02.yaml](03_instalacje/SmartHome_ESPHome/rpral-io1_1.02.yaml), działa bez sieci i bez Home Assistant.
 - Lampy sufitowe na środkach pól po obu stronach podciągu, dodatkowa we wnęce przy gabinecie (P-228).
-- Bez sufitu podwieszanego. Podciąg Poz-0.2 wystaje 5 cm i zostaje widoczny. Lampy i czujniki natynkowe, bez puszek w betonie (P-229).
+- ~~Bez sufitu podwieszanego. Podciąg Poz-0.2 wystaje 5 cm i zostaje widoczny (P-229)~~ → **Zmiana decyzji inwestora (`P-232`, 26.12.2026):** **sufit podwieszany GK na `+2,70 m`** w strefie korytarza i wnęki (`x = 11525…15465`, pustka `100 mm`) ukrywający całkowicie podciąg `Poz-0.2` (`+2,75 m`) bez wiercenia w belce; czysty uskok `10 cm` na portalu wejściowym `x = 11525` do stropu `+2,80 m` przy ściance loftowej `E06`. Oprawy `K4b–K4d` i czujniki `MW2/MW6` podtynkowe w GK; `K4a` (węzeł wejścia `+2,80 m`) natynkowa.
+- **Odległość łączników od drzwi (`P-232`, standard polski 12–15,5 cm od ościeża / ~10 cm od opaski):** `PR28` przysunięta na `x = 15095` (`15,5 cm` od otworu `D-1.04`), `KL27` na `x = 11675` (`15,0 cm` od narożnika wejścia z wiatrołapu `E06`), `PR2/TS02` na `x = 14240` (`12,0 cm` od otworu `D-1.07` z zapasem od odłożonego skrzydła `D-WC` 180°).

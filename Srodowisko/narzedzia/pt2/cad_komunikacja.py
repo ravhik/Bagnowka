@@ -107,7 +107,9 @@ def plan(r, k):
         r.tekst(label, pos, 2.05, SC, gr=True, tlo=True, rejestruj=False)
     b = yaml.safe_load((ROOT / '01_Baza_Domu/budynek.yaml').read_text('utf8'))['belki']['Poz-0.2']['rect']
     r.wielokat(box(*b), 'A-NAD')
-    r.tekst('Poz-0.2, spód +2,75', ((b[0] + b[2]) / 2, -9560), 1.8, SC, w='A-NAD', rot=90, tlo=True, rejestruj=False)
+    r.tekst('Poz-0.2 (+2,75) ukryty w GK +2,70', ((b[0] + b[2]) / 2, -9220), 1.8, SC, w='A-NAD', rot=90, tlo=True, rejestruj=False)
+    r.linia((11525, -9885), (11525, -8574), 'A-NAD', linetype='KRESKOWA', lineweight=25)
+    r.tekst('SUFIT GK +2,70 →', (11610, -9770), 1.8, SC, w='A-NAD', al='L', tlo=True, rejestruj=False)
     point_overlay(r, k)
     r.wymiary([-9884.5, -8573.5], 11670, SC, 'y', 11710, 'mm')
     r.wymiary([table.bounds[0], table.bounds[2]], -12085, SC, 'x', table.bounds[1], 'mm')
@@ -128,13 +130,15 @@ def door_detail(r, k):
         rect(opening[0], 0, opening[2], 2080).union(rect(bedroom[0], 0, bedroom[2], 2080)))
     fill(r, wall, WALL, 'A-SCIANA-PRZEKROJ')
     fill(r, rect(x0, 10, x1, 2060), SLIDE, 'A-STOLARKA')
+    r.linia((11675 + dx, dy + 2700), (15465 + dx, dy + 2700), 'A-NAD', linetype='KRESKOWA', lineweight=25)
+    r.tekst('SUFIT PODWIESZANY GK +2,70 (KRYJE Poz-0.2 +2,75)', (13570 + dx, dy + 2750), 1.8, SC, w='A-NAD')
     r.tekst('D-WC', (12890 + dx, dy + 850), 2.3, SC)
     r.tekst('SKRZYDŁO 180°', (13710 + dx, dy + 850), 2, SC)
     r.tekst('D-1.07', (14810 + dx, dy + 850), 2.3, SC)
     r.tekst('±0,00 P1', (11720 + dx, dy - 145), 2, SC, al='L')
     r.wymiary([opening[0] + dx, opening[2] + dx], dy + 2270, SC, 'x', dy + 2080, 'mm')
     r.wymiary([opening[2] + dx, x1 + dx, bedroom[0] + dx], dy + 2280, SC, 'x', dy + 2080, 'mm')
-    r.wymiary([dy, dy + 2080, dy + 2800], 15350 + dx, SC, 'y', 15280 + dx, 'mm')
+    r.wymiary([dy, dy + 2080, dy + 2700, dy + 2800], 15350 + dx, SC, 'y', 15280 + dx, 'mm')
 
 
 def main():

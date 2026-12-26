@@ -28,3 +28,9 @@ komunikacja:
   drzwi_wc:
     # Zwykłe drzwi rozwierne do holu (P-206). Zawias wschodni, skrzydło otwiera się do 180° na ścianę holu.
     otwarcie_max_st: 180
+  sufit_gk:
+    # Decyzja inwestora P-232 (26.12.2026): sufit podwieszany GK +2700 mm ukrywający podciąg Poz-0.2 (spód +2750 mm).
+    poziom_mm: 2700
+    pustka_mm: 100
+    strefa_x_mm: [11525, 15465]
+    oprawy_w_gk: [K4b, K4c, K4d]
