@@ -12,12 +12,11 @@ def build():
  f=IfcBudynek(m,B)
  for e in f.f.by_type('IfcElement'):
   if (e.Tag or '').startswith('SUF-'):e.Name=e.Tag+' Okładzina bezpośrednia jętek • H2500 do sprawdzenia'
- f.element('IfcPlate','USERDEFINED','PD-RP-F','Drzwi i rama szafy RP1',f.rep(rp),pom=eq['RP1']['pom'],dane=dict(Zrodlo='P-250'))
+ f.element('IfcPlate','USERDEFINED','PD-RP-F','Szafa RP1 natynkowa z cokołem kabli',f.rep(rp),pom=eq['RP1']['pom'],dane=dict(Zrodlo='P-251'))
  for k,v in localpanels.items():
   f.element('IfcCovering','CEILING','SUF-'+Y['rewizja']+'-'+k,'Płaskie pole instalacyjne',f.rep([v]),pom=room(int(k[0])),dane=dict(Zrodlo=Y["rewizja"]))
  if os.environ.get('BAG_PD10')=='1':
-  # P-250: od holu wnękę RP1 zamyka 2 × GK 12,5 w licu ściany
-  f.element('IfcCovering','CLADDING','OB-RP1','Zamknięcie wnęki RP1 od holu, 2 × GK 12,5',f.rep([pudlo(6080,7170,-10822,-10797,3230,5239,'GK',r=0)]),pom=room(1),dane=dict(Zrodlo='P-250'))
+  f.element('IfcCovering','CLADDING','OB-2.07','Zabudowa techniczna strychu, panele zdejmowane',f.rep(przesun(BRYLY['K-ZAB'],(0,0,3230))),pom=room(7),dane=dict(Zrodlo='P-251'))
  from collections import defaultdict
  systems=defaultdict(list)
  for k,cc in parts.items():

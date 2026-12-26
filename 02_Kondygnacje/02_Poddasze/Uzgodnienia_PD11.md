@@ -1,12 +1,12 @@
 # Bagnówka · Sanitarne poddasza PD11
 
-26.12.2026 · Wydanie koordynacyjne do sprawdzenia branżowego. **Wstrzymać montaż do zamknięcia warunków z rozdziału 6.** Obejmuje wodę, kanalizację, wentylację i saunę. Podłogówkę pokazują arkusze `CO-2.xx`. Szafa RP1 jest w strychu 2.07 (P-250). Położenia T04 i TP06, rozwiązanie kabiny i zmiana W-02 są propozycjami. Prace dotyczą siedmiu pomieszczeń poddasza. Audyt Smart Home odłożony do zakończenia projektu wnętrz.
+26.12.2026 · Wydanie koordynacyjne do sprawdzenia branżowego. **Wstrzymać montaż do zamknięcia warunków z rozdziału 6.** Obejmuje wodę, kanalizację, wentylację i saunę. Podłogówkę pokazują arkusze `CO-2.xx`. Szafa RP1 jest w strychu 2.07 (P-251). Położenia T04 i TP06, rozwiązanie kabiny i zmiana W-02 są propozycjami. Prace dotyczą siedmiu pomieszczeń poddasza. Audyt Smart Home odłożony do zakończenia projektu wnętrz.
 
 [13 arkuszy A1](Instalacje_PD11.pdf) · [Tabele](Obliczenia_PD11.xlsx) · [Arkusze wspólne PDF i DWG](Detale_PD11/) · [Dane PD11](../../01_Baza_Domu/instalacje/poddasze_co_PD11.yaml)
 
 ## 1. Strych techniczny: RP1, centrala i CO03 · 26.12.2026
 
-**RP1 stoi we wnęce ściany działowej SP08, drzwi otwierają się do strychu 2.07, od holu jest gładka ściana** (P-250, polecenie inwestora). Szczegóły na [IS-08](Detale_PD11/IS-08.pdf), centrala i skrzynki na [IS-12](Detale_PD11/IS-12.pdf), dane i kontrole w [strych_techniczny.yaml](../../01_Baza_Domu/instalacje/strych_techniczny.yaml).
+**RP1 wisi natynkowo na pełnej ścianie SP08 w strychu 2.07, od holu jest gładka ściana** (P-250, P-251, polecenia inwestora). Ściana ma 120 mm, szafa 165, więc wnęka była błędem. Zabudowa kanałów i serwis centrali: [IS-14](Detale_PD11/IS-14.pdf). Szczegóły na [IS-08](Detale_PD11/IS-08.pdf), centrala i skrzynki na [IS-12](Detale_PD11/IS-12.pdf), dane i kontrole w [strych_techniczny.yaml](../../01_Baza_Domu/instalacje/strych_techniczny.yaml).
 
 | Miejsce szafy | Wysokość w miejscu obsługi | Ocena |
 |---|---:|---|
@@ -14,7 +14,7 @@
 | Wewnątrz strychu 2.07 | 1570 do 1980 mm | Brak miejsca na stojącą osobę. Odrzucone. |
 | Siłownia 2.06 | 2235 mm | Szafa wolnostojąca obok sprzętu. Zastąpione. |
 
-- **RP1:** gabaryt według Hager univers FWB74S 1050 × 1100 × 161, 336 modułów, zajęte 202, wolne 40 %. X 6100–7150, H 580–1680. Przed szafą 1567 mm do regału, przy otwartych drzwiach 1042 mm. Wysokość 400 mm przed szafą 1757, dłuższa praca na stołku. Od holu wnękę zamykają 2 płyty GK 12,5. Otwór X 6080–7170 od stropu do skosu zostawić przy murowaniu, bez kucia. WE sprawdza temperaturę w szafie, selektywność i układ aparatów.
+- **RP1:** gabaryt według Hager univers FWB74S, natynkowa, 1050 × 1100 × 165, 336 modułów, zajęte 202, wolne 40 %. X 6100–7150, H 430–1530. Otwarte skrzydło 525 ma 80 mm zapasu pod skosem. Przed szafą 1438 mm do regału, przy otwartych drzwiach 913 mm. Wysokość 400 mm przed szafą 1682, dłuższa praca na stołku. Bez wnęki, otworu i kucia. Pod szafą cokół z rurami kablowymi, magistrala CO omija je od strony strychu. WE sprawdza temperaturę w szafie, selektywność i układ aparatów.
 - **Centrala:** ComfoAir Q600 ERV, orientacja L, na ramie podłogowej H 330 bez kotew (pod nią przechodzą trzy kanały), 1 m wolnego przed frontem. Wymiennik entalpiczny nie potrzebuje odpływu skroplin. Obwód RP1-Q10 zmieniony z B10 na B16, bo z nagrzewnicą wstępną centrala bierze 12,7 A (P-244).
 - **Skrzynki:** cztery zestawy ComfoWell 520 z tłumikami. WP 210, NP 300, WG 190 i NG 205 m³/h, najwyżej 10 przyłączy na płytę. WS sprawdza spręż i hałas przy 505 m³/h.
 - **CO03:** 13 obwodów, szafka 1000 × 500 × 150 na SP10, przepływomierze 0–2,5 l/min (P-245). Przed szafką 1 m wolnego, praca w klęku.

@@ -7,7 +7,7 @@ def proby():
     # Użytkownik przy szafce lub biurku reprezentowany przez zajęty mebel / koło.
     przypadki=[
         (1,'Noc z 2.02 do łazienki przy otwartych drzwiach',(4620,-8960),(10700,-8960),[box(10132,-9354,10178,-8574)]),
-        (7,'Strych przy otwartych drzwiach szafy RP1',(4630,-11380),(8700,-11870),[box(6097,-11508,6103,-10983),box(7147,-11508,7153,-10983)]),
+        (7,'Strych przy otwartych drzwiach szafy RP1',(4630,-11380),(8700,-11870),[box(6097,-11637,6103,-11112),box(7147,-11637,7153,-11112)]),
         (1,'Z siedziska do 2.05, osoba na podeście',(4000,-9620),(13000,-9470),[Point(5200,-9030).buffer(300)]),
         (2,'Od drzwi do łóżka z zajętym biurkiem',(4640,-7900),(6700,-6810),[Point(3980,-6085).buffer(300)]),
         (2,'Po papier przy otwartych szufladach',(4640,-7900),(4740,-5990),[box(3540,-5590,5170,-5170)]),
@@ -24,7 +24,7 @@ def proby():
         (7,'Do CO03, przed regałem',(4630,-11380),(8700,-11870),[])]
     for i,opis,start,end,przeszkody in przypadki:
         g=rooms[i].difference(unary_union(przeszkody+[pole(a) for a in M.values() if a[0]==i and a[1] not in ('dywan','lustro','ekran')]))
-        g=g.difference(unary_union([box(x,y,u,v) for k,(x,y,z,u,v,h) in Y['technika'].items() if k!='RP1' and i==7]))
+        g=g.difference(unary_union([box(x,y,u,v) for k,(x,y,z,u,v,h) in Y['technika'].items() if i==7]+[box(2785,-13035,4570,-11800)]*(i==7)))      # P-251: RP1 natynkowa, zabudowa kanałów
         def test(r):
             return any(a.covers(Point(*start)) and a.covers(Point(*end)) for a in wiel(g.buffer(-r)))
         szer=max([w for w in range(400,1301,10) if test(w/2)],default=0)

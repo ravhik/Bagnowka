@@ -96,12 +96,13 @@ def elewacja(r,i,pr,drugi=False):
     if drugi and i==7:
         import technika_t2
         for key,cz in technika_t2.bryly().items():
-            if key in ('RP1','WG','NG'):continue
+            if key not in ('AHU','CO03','K-ZAB','K-LCO'):continue       # kanały są za panelami (P-251), pokazuje je IS-12
             byly=set()
             for c in cz:
+                if key=='K-ZAB' and ('obudow' in c.nazwa or 'E' in c.nazwa):continue
                 pol=MultiPoint([(proj(a,b),z) for a,b,z in c.V]).convex_hull.intersection(box(0,0,dl,2100)).simplify(4)
                 if pol.area<1900 or pol.bounds in byly:continue
-                byly.add(pol.bounds);r.wielokat(pol,'S-WENT-KANAL' if key[1]=='-' else W)
+                byly.add(pol.bounds);r.wielokat(pol,'W-MEBLE' if key[1]=='-' else W)
         for key in ('AHU','CO03'):
             a,b,z,c,d,h=Y['technika'][key]
             r.tekst(key,((a+c)/2-x,(z+h)/2-3230),2,SK,gr=True,tlo=True)

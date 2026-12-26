@@ -24,6 +24,7 @@ def contour(h):
  return p0
 allroom=unary_union(list(rooms.values()))
 levels=[800,1000,1200,1400,1600,1800,2000,2100,2200,2400,2500]
+import technika_t2
 def structure(r,sc,i=0):
  region=rooms[i].buffer(320,join_style=2) if i else box(2000,-18100,18400,-3400)
  for k,s in B.sciany.items():
@@ -44,6 +45,9 @@ def structure(r,sc,i=0):
  for k,o in B.d['okna_dachowe'].items():
   p=box(*o['rect'])
   if region.intersects(p):r.wielokat(p,N);r.wielokat(p.buffer(-65,join_style=2),N)
+ if i==7 and pd10:                                             # P-251: zabudowa kanałów z paneli
+  for q in technika_t2.panele():
+   g=technika_t2.rzut(technika_t2.gabaryt(q));r.wypelnij(g,(196,201,199));r.wielokat(g,'W-MEBLE')
  for x,y in B.da['slupki']['Sd-2']:
   if region.contains(Point(x,y)):r.wypelnij(box(x-60,y-60,x+60,y+60),(66,47,38))
  for a in B.da['komin']['rdzen']:

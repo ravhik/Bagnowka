@@ -34,11 +34,11 @@ def arkusz(t,kol,data,szer):
     ws.print_title_rows='1:1'
 
 def m_rp1(a):
-    """Szacunek długości kabla do szafy RP1 (P-250): trasa prostopadła, zejścia pionowe, 10% i 1 m w szafie. Kable niewchodzące do RP1: „—”."""
+    """Szacunek długości kabla do szafy RP1 (P-251): trasa prostopadła, zejścia pionowe, 10% i 1 m w szafie. Kable niewchodzące do RP1: „—”."""
     if 'RP1' not in a['obwod']+a['ster'] and not a['ster'].startswith(('IO','PWM')):
         return '—'
     x,y,z=a['xyz']
-    return round(((abs(x-6625)+abs(y+10880)+abs(z)+950)*1.1+1000)/1000)
+    return round(((abs(x-6625)+abs(y+11030)+abs(z)+950)*1.1+1000)/1000)
 
 def kanaly():
     for k,a in rekord.items():

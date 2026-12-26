@@ -159,15 +159,13 @@ def make(k):
     a=119+124*l;z=[770,1100,1440][j]
     cyl(a,95,z,z+159+l*40,34,['mech','len','glina'][(l+j)%3]);cyl(a,95,z+159+l*40,z+185+l*40,17,'mosiadz')
  elif t=='siedzisko':
-  # H03 (P-250): siedzisko nad tunelem kanałów, od ściany strychu do pionu SP12a. Lokalnie x wzdłuż ściany (0 = południe), y od lica w głąb.
+  # H03 (P-250, P-251): siedzisko nad tunelem kanałów, od ściany strychu do pionu SP12a. Lokalnie x wzdłuż ściany (0 = południe), y od lica w głąb.
   # Blat na H 340 to przedłużenie parapetu O8; za materacem zostaje półka 200.
   mt=d-206
   p(4,w-4,48,66,0,80,'grafit')
   p(20,w-20,40,48,58,70,'swiatlo')
   p(0,w,22,d,318,336,'kaszmir');p(0,w,0,30,336,344,'dab');p(0,w,30,d,336,340,'kaszmir')
-  for j in range(3):
-   l=w/3*j;e=w/3*(j+1)
-   des(l+2,e-2,3,22,84,316,'kaszmir','front')
+  des(2,w-2,3,22,84,316,'kaszmir','płyta czołowa')     # P-251: stała zabudowa, jedna płyta bez podziału
   # Materac w dwóch częściach.
   for q,e in ((3,w/2-2),(w/2+2,w-3)):u(q,e,6,mt,344,432,'len',26)
   # Oparcia przy obu bokach i luźne poduszki.
@@ -397,7 +395,7 @@ def make(k):
    a=(w-19)*j/pola
    des(a,a+19,0,d,0,h,'len','bok')
    if j<pola:
-    for z in [55,369,710]:des(a+19,a+(w-19)/pola,0,d,z,z+25,'dab','półka')
+    for z in [55,369,h-25]:des(a+19,a+(w-19)/pola,0,d,z,z+25,'dab','półka')
     for l in [60,400]:
      p(a+l,a+l+300,14,414,81,302,'kaszmir',9)
      p(a+l+99,a+l+201,9,15,212,237,'grafit',4)
@@ -595,7 +593,7 @@ def make(k):
  elif t=='odkurzacz':p(0,w,0,d,0,80,'grafit');pipe([(130,100,68),(130,230,1100)],24);cyl(130,170,910,1210,82)
  return [a.T(rotm('z',rot),[x+M[k][4]/2,y+M[k][5]/2,0]) for a in przesun(o,(-w/2,-d/2,0))]
 for k,bb in Y['technika'].items():
- eq[k]['box']=bb;eq[k]['opis']={'AHU':'Q600 • rezerwa 725 × 570 × 850','RP1':'RP1 • we wnęce ściany SP08, drzwi od strychu, univers 336 M' if pd10 else 'RP1 • wyłącznie od 2.07 przy pełnej SP08'}.get(k,eq[k]['opis'])+' • PD09 do uzgodnienia'
+ eq[k]['box']=bb;eq[k]['opis']={'AHU':'Q600 • rezerwa 725 × 570 × 850','RP1':'RP1 • natynkowa na ścianie SP08 w strychu, univers 336 M' if pd10 else 'RP1 • wyłącznie od 2.07 przy pełnej SP08'}.get(k,eq[k]['opis'])+' • PD09 do uzgodnienia'
 for k,pts_ in Y['kanaly'].items():
  B.d['instalacje']['kanaly'][k].update(pkt=pts_,opis=k+' • korekta PD09 warunkowa')
 for k,t_ in [(3,'P5'),(7,'P4')]: B.d['pomieszczenia'][room(k)]['posadzka']=t_

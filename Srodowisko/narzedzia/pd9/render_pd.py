@@ -56,13 +56,6 @@ for k,t,n,v,f in json.loads((O/'_robocze/siatki.json').read_text('utf8')):
  if len(f)<60:
   be=ob.modifiers.new('Krawędź','BEVEL');be.width=.0018;be.segments=2
 def add(obj):s.collection.objects.link(obj);return obj
-if 'EQ.RP1' in coll:
- # Wnęka szafy RP1 w ścianie SP08 od strony strychu (P-250)
- b.ops.mesh.primitive_cube_add(size=1,location=(6.625,-10.903,1.13));q=b.context.object;q.scale=(1.05,.162,1.1);q.hide_render=True;q.display_type='WIRE'
- for name,c in coll.items():
-  if name=='Mur.SP08':
-   for ob in c.objects:
-    bo=ob.modifiers.new('RP1','BOOLEAN');bo.object=q;bo.operation='DIFFERENCE'
 lights=[]
 for k,v in Y['oprawy'].items():
  i,g,x,y,z,*_=Y['punkty'][k]
@@ -93,8 +86,8 @@ cams={
 '01_Rzut':((8.1,-9.6,15),(8.1,-9.6,0),11.5),
 '01_Okno':((5.62,-9.98,1.45),(3.05,-9.62,.82)),
 '01_Czytanie':((4.55,-10.45,1.38),(3.15,-9.1,.72)),
-'07_RP1':((5.55,-12.2,1.12),(6.75,-10.95,1.05)),
-'07_RP1_Otwarte':((6.45,-12.45,1.05),(6.64,-10.9,1.08)),
+'07_RP1':((5.35,-12.25,1.02),(6.75,-10.95,.9)),
+'07_RP1_Otwarte':((5.95,-12.45,.98),(6.62,-11.05,.93)),
 '01_Detal':((4.49,-8.71,1.21),(3.13,-9.87,.76)),
 '01_Hol':((12.9,-9.5,1.56),(6.1,-9.48,1.36)),
 '01_Wejscie':((5.3,-9.1,1.52),(10,-9.9,1.32)),
@@ -131,7 +124,10 @@ cams={
 '07_Wejscie':((4.62,-10.93,1.55),(6.55,-12,.93)),
 '07_CO03':((7.35,-11.55,1.3),(9.2,-11.95,.62)),
 '07_Polki':((4.4,-11.28,1.45),(6.71,-12.86,.52)),
-'07_Filtry':((5.35,-11.15,1.5),(3.5,-11.85,.72)),
+'07_Filtry':((5.95,-11.68,1.4),(3.95,-11.38,1.0)),
+'07_Filtry_Detal':((4.6,-11.52,1.36),(3.8,-11.34,1.03)),
+'07_Zabudowa':((5.72,-11.95,1.24),(3.9,-11.68,.8)),
+'07_Wymiennik':((5.3,-11.75,1.25),(3.9,-11.3,.78)),
 '07_Skrzynki':((6.75,-11.5,1.38),(3.9,-12.35,.55))}
 cams['06_Szyny']=((14.82,-16.57,1.34),(13.1,-13.68,2.08))
 cams['06_Gra']=((12.64,-13.44,1.63),(11.48,-12.1,.88))
@@ -158,7 +154,7 @@ cams.update({
 '09_Bieg':((13.29,-15.75,1.83),(13.03,-17.16,1.51)),
 '09_Sila_Rzut':cams['06_Rzut'],'09_Tenis_Rzut':cams['06_Rzut'],'09_Gra_Rzut':cams['06_Rzut'],'09_Bieg_Rzut':cams['06_Rzut'],'09_Gryf_Rzut':cams['06_Rzut']})
 def camera(k,data):
- pos,aim,*scale=data;d=b.data.cameras.new(k);ob=add(b.data.objects.new(k,d));ob.location=pos;d.lens=17 if k in ("07_CO03","07_Skrzynki","07_Filtry","01_RP1","01_RP1_Otwarte") else 21;d.clip_start=.035
+ pos,aim,*scale=data;d=b.data.cameras.new(k);ob=add(b.data.objects.new(k,d));ob.location=pos;d.lens=17 if k in ("07_CO03","07_Skrzynki","07_Filtry_Detal","07_Zabudowa","07_Wymiennik","07_RP1","07_RP1_Otwarte","01_RP1","01_RP1_Otwarte") else 21;d.clip_start=.035
  if k in ('03_WC','03_Reczniki','06_Gra','06_Ciezary','06_Orbitrek','06_Calosc','09_Tenis','09_Wejscie','09_Gra','09_Sila','09_W17','09_TenisBok','05_Wejscie'):d.lens=18
  if scale:d.type='ORTHO';d.ortho_scale=scale[0]
  else:
@@ -199,6 +195,12 @@ def state(k):
     if name=='A06' and max(v.co.x for v in ob.data.vertices)<11.703 and max(v.co.z for v in ob.data.vertices)<1.02:ob.hide_render=k=='03_Zsyp'
     if name=='U3' and min(v.co.x for v in ob.data.vertices)>8.322 and max(v.co.z for v in ob.data.vertices)<.84:ob.hide_render=k=='03_Szuflady'
     if name=='U3' and any(t in ob.name for t in ['wysuwu','skrzynki','dno']):ob.location.x=.26 if k=='03_Szuflady' else 0
+  if name.startswith('SERW.'):c.hide_render=not (k.startswith('07_Filtry') and name[-1]=='F' or k=='07_Filtry' and name[-1]=='K' or k=='07_Wymiennik' and name[-1]=='W')
+  if name=='EQ.K-ZAB':c.hide_render=k=='07_Skrzynki'
+  if name in ('VAC','OS.VAC'):c.hide_render=k in ('07_RP1','07_RP1_Otwarte','07_Filtry','07_Skrzynki')
+  if name=='EQ.AHU':
+   for ob in c.objects:
+    ob.hide_render=k.startswith(('07_Filtry','07_Wymiennik')) and 'wizjer' in ob.name or k.startswith('07_Filtry') and 'zaślepka' in ob.name or k=='07_Wymiennik' and 'pokrywa' in ob.name
   if name=='EQ.RP1':
    for ob in c.objects:
     if 'front' in ob.name:ob.hide_render='Otwarte' in k

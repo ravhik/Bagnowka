@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Strych techniczny 2.07 i szafa RP1 (P-242…P-246): kontrole i bryły do sceny. Dane: strych_techniczny.yaml.
+"""Strych techniczny 2.07 i szafa RP1 (P-242…P-251): kontrole i bryły do sceny. Dane: strych_techniczny.yaml.
 technika_t2.py wypisuje wyniki kontroli."""
 import math
 import sys
@@ -177,28 +177,85 @@ def kontrole():
     dodaj("każda gałąź ma skrzynkę", "gałęzie", -len(trasy ^ set(gal)) - (len(gal) - len(set(gal))), 0)
     # RP1
     x0, y0, z0, x1, y1, z1 = E["box"]
-    dodaj("RP1: skos nad licem szafy", "H", skos(y0) - z1, 100)
-    dodaj("RP1: drzwi otwierają się w 2.07", "wnęka 2.01 zamknięta", -10797 - y1, 25)
+    # P-251: szafa natynkowa na pełnej ścianie 120 mm, drzwi muszą się otworzyć pod skosem
+    dodaj("RP1: natynkowo, nie wchodzi w ścianę SP08", "tył szafy", -10947 - y1, 0)
+    dodaj("RP1: głębokość jak u producenta", "165", y1 - y0, 165)
+    dodaj("RP1: róg drzwi pod skosem przy otwieraniu", "pion", skos(y0 - E["drzwi"]) - z1, 60)
+    dodaj("RP1: skrzydło = pół szafy", "mm", E["drzwi"] - (x1 - x0) / 2, 0)
     dodaj("RP1: wolne przed szafą", "do regału G03", y0 + 12550, 1000)
-    dodaj("RP1: wysokość obsługującego", "400 przed szafą", skos(y0 - 400), 1700)
+    dodaj("RP1: wolne przy otwartych drzwiach", "do regału G03", y0 - E["drzwi"] + 12550, 800)
+    dodaj("RP1: wysokość obsługującego", "400 przed szafą", skos(y0 - 400), 1650)
     dodaj("RP1: rzędy w zasięgu", "400 do 1700", min(z0 - 400, 1700 - z1), 0)
-    dodaj("RP1: wystaje w 2.07", "≤ 40", 40 - (-10947 - y0), 0)
+    pas = box(E["przepusty"][0], E["przepusty"][1], E["przepusty"][2], E["przepusty"][3])
+    dodaj("RP1: rury kablowe w cokole", "obrys", 1 if rzut(E["cokol"]).covers(pas) else -1, 0)
+    r_co = 13 + czytaj(INST / "poddasze_co_PD11.yaml")["magistrala_natynkowa"]["otulina"]
+    dodaj("RP1: magistrala CO przed rurami kablowymi", "luz", E["odsadzka_co"]["od_sciany"] - (-10947 - E["przepusty"][1]), 5)
+    dodaj("RP1: magistrala CO za płytą cokołu", "luz", 165 - 16 - E["odsadzka_co"]["od_sciany"] - 2 * r_co, 10)
     dodaj("RP1 / CO03", "odstęp od wody", rzut(E["box"]).distance(rzut(R["box"])), 1500)
     d = BUD["otwory"]["D-2.07"]["rect"]
     dodaj("RP1 / D-2.07", "odstęp od drzwi", x0 - d[2], 500)
     for pet, tr in czytaj(INST / "podlogowka_poddasze.yaml")["trasy"].items():
-        dodaj("RP1 / rury CO", pet, LineString(tr).distance(box(E["otwor"][0], -10947, E["otwor"][2], -10797)), 100)
+        dodaj("RP1 / rury CO", pet, LineString(tr).distance(pas) - 33, 20)
     zaj, poj = zajetosc()
     dodaj("RP1: wolne moduły ≥ 30 %", f"{poj - zaj} z {poj}", (poj - zaj) / poj * 100, 30)
     for k, r in T["rp1_rzedy"].items():
         dodaj("RP1: rząd ≤ 24 M", k, 24 - sum(q[1] for q in r), 0)
     dodaj("RP1-Q10 dla centrali", "B16", 16 - C["prad_A"], 0)
+    # Zabudowa techniczna i serwis centrali (P-251)
+    for q in panele():
+        g = gabaryt(q)
+        for k, (pkt, r) in wszystkie().items():
+            if (k in o or k == "W-2.07") and (k, q[0]) != ("W-2.07", "komora E2"):      # rura przechodzi przez wycięcie panelu
+                p_ = list(probki(pkt))[:-6] if k == "W-2.07" else list(probki(pkt))      # koniec rury wchodzi w zawór w obudowie
+                dodaj("kanał / panel zabudowy", f"{k} / {q[0]}", min(do_bryly(p, g) for p in p_) - r, 5)
+        for k in ("WP", "NP", "WG"):
+            b = bryly[k]
+            dodaj("skrzynka / panel zabudowy", f"{k} / {q[0]}", max(max(g[i] - b[i + 3], b[i] - g[i + 3]) for i in range(3)), 20)
+    L = T["listwa_co"]
+    dodaj("listwa CO zakrywa rury", "głębokość", L["od_sciany"] - 8 - 2 * r_co, 10)
+    dodaj("listwa CO zakrywa rury", "wysokość", L["h"] - max(czytaj(INST / "poddasze_co_PD11.yaml")["magistrala_natynkowa"]["h"]) - r_co, 10)
+    s = T["serwis_centrali"]
+    for k in ("filtr", "wymiennik"):
+        dodaj("wysuw w strefie serwisu", k, C["serwis"][2] - T["zabudowa"]["front_x"][1] - s[k][0] - 400, 0)     # 400 na osobę
+    dodaj("wysokość osoby przy filtrach", "y −11200", skos(-11200), 1800)
+    dodaj("regał G03 pod obudową rury", "luz", T["zabudowa"]["listwa"]["h"] - 680, 5)
     # CO03
     n = sum("szereg" not in q for q in czytaj(INST / "podlogowka_poddasze.yaml")["petle"].values())
     dodaj("CO03: obwody", f"{n} obwodów", -abs(R["obwody"] - n), 0)
     dodaj("CO03: rozdzielacz w szafce", "długość", R["box"][4] - R["box"][1] - R["dlugosc"], 80)
     dodaj("CO03: LS03 pod skosem", "h", skos(R["box"][1]) - R["LS03"][2] - 60, 100)
     return w
+
+
+def panele():
+    """Stała zabudowa techniczna (P-251): [(nazwa, płaszczyzna, wielokąt, a0, a1)], yz → wzdłuż x, xz → wzdłuż y, xy → wzdłuż h."""
+    Z, c = T["zabudowa"], T["centrala"]["box"]
+    lz, (f0, f1), (n0, n1), (w0, w1) = Z["luz_skosu"], Z["front_x"], Z["polnoc_y"], Z["wschod_x"]
+    trap = lambda a, b, h: [(a, h), (b, h), (b, skos(b) - lz), (a, skos(a) - lz)]
+    pr = lambda a, b, h, g: [(a, h), (b, h), (b, g), (a, g)]
+    p, m = -10951, -11375
+    o = [("cokół centrali", "yz", pr(n1, p, 10, c[2] - 12), f0, f1),
+         ("bok S", "yz", pr(n1, c[1] - 4, c[2] - 8, c[5] + 16), f0, f1),
+         ("bok N", "yz", pr(c[4] + 4, p, c[2] - 8, c[5] + 16), f0, f1),
+         ("nad centralą S", "yz", trap(n1, m - 2, c[5] + 20), f0, f1),
+         ("nad centralą N", "yz", trap(m + 2, p, c[5] + 20), f0, f1),
+         ("komora N", "xz", pr(f1, w1, 10, skos(n0) - lz), n0, n1),
+         ("komora E1", "yz", trap(-12398, n0, 10), w0, w1),
+         ("komora E2", "yz", [(-13030, 10), (-12402, 10), (-12402, skos(-12402) - lz), (-12878, skos(-12878) - lz), (-12878, Z["listwa"]["h"] - 4), (-13030, Z["listwa"]["h"] - 4)], w0, w1)]     # wycięcie na obudowę rury, panel schodzi bez jej ruszania
+    L = Z["listwa"]
+    (y0, y1), (x0, x1), k = L["y"], L["x"], L["podzial"]
+    for i in range(k):
+        a, b = x0 + (x1 - x0) * i / k, x0 + (x1 - x0) * (i + 1) / k
+        o.append((f"obudowa rury {i + 1}", "yz", pr(y0, y1, L["h"], skos(y0) - lz), a + 1, b - 1))
+    o.append(("spód obudowy", "xy", [(x0, -13031), (x1, -13031), (x1, y0), (x0, y0)], L["h"], L["h"] + 16))
+    return o
+
+
+def gabaryt(p):
+    """Prostopadłościan opisany na panelu, układ jak box."""
+    _, pl, w, a, b = p
+    u, v = [q[0] for q in w], [q[1] for q in w]
+    return {"yz": (a, min(u), min(v), b, max(u), max(v)), "xz": (min(u), a, min(v), max(u), b, max(v)), "xy": (min(u), min(v), a, max(u), max(v), b)}[pl]
 
 
 def zajetosc():
@@ -208,18 +265,23 @@ def zajetosc():
 
 # ============================================================ bryły do sceny (h od posadzki)
 def bryly():
-    from bagnowka.ksztalt import pudlo, rura, walec, walec_x
+    from bagnowka.ksztalt import pudlo, rotm, rura, walec, walec_x, wyciag
     out = {}
     c = []
     p = lambda a, b, d, e, z, v, m, r=2: c.append(pudlo(a, b, d, e, z, v, m, r=r))
-    # --- centrala
+    # --- centrala: korpus, pokrywa na 3 śruby, wizjer uchylny, dwie zaślepki filtrów pod skosem
     x0, y0, z0, x1, y1, z1 = T["centrala"]["box"]
+    ym, zf = (y0 + y1) / 2, z1 - 118
     p(x0, x1 - 40, y0, y1, z0, z1 - 41, "biel", 14)
     p(x1 - 44, x1 - 6, y0 + 4, y1 - 4, z0 + 6, z1 - 190, "biel", 12)
-    p(x1 - 44, x1, y0 + 4, y1 - 4, z1 - 184, z1 - 45, "grafit", 14)
-    p(x1 - 2, x1 + 2, (y0 + y1) / 2 - 60, (y0 + y1) / 2 + 60, z1 - 150, z1 - 85, "ekran", 2)
-    for s in (y0 + 175, y1 - 175):
-        p(x1 - 8, x1 - 1, s - 125, s + 125, z0 + 560, z0 + 612, "len", 5)
+    c[-1].nazwa = "pokrywa"
+    p(x1 - 42, x1 - 34, y0 + 4, y1 - 4, z1 - 186, z1 - 45, "antracyt", 2)
+    p(x1 - 34, x1 - 24, ym - 62, ym + 62, z1 - 168, z1 - 58, "ekran", 2)
+    for s, kat in ((ym - 200, 32), (ym + 200, -32)):
+        c.append(pudlo(-34, -14, -95, 95, -21, 21, "grafit", r=5, nazwa="zaślepka").T(rotm("x", kat), (x1, s, zf)))
+        c.append(pudlo(-35, -33, -92, 92, -17, 17, "ekran", r=0, nazwa="szczelina").T(rotm("x", kat), (x1, s, zf)))
+    c.append(pudlo(x1 - 10, x1, y0 + 4, y1 - 4, z1 - 184, z1 - 45, "grafit", r=4, nazwa="wizjer"))
+    c.append(pudlo(x1 - 1, x1 + 1, ym - 60, ym + 60, z1 - 150, z1 - 85, "ekran", r=0, nazwa="wizjer"))
     for a, b in T["centrala"]["nogi"]:
         p(a, a + 40, b, b + 40, 0, z0 - 1, "metal")
         p(a, a + 40, y0 - 40, y1, z0 - 17, z0 - 1, "metal")
@@ -266,8 +328,9 @@ def bryly():
         out["K-" + k] = [rura([tuple(q) for q in w], 45, "len", n=16) for w in r]
     mg = czytaj(INST / "poddasze_co_PD11.yaml")
     r = 13 + mg["magistrala_natynkowa"]["otulina"]
+    od, ods = T["RP1"]["odsadzka_co"]["x"], T["RP1"]["odsadzka_co"]["od_sciany"]
     for (x, y), h, kol, yk in (((4988, -11045), mg["magistrala_natynkowa"]["h"][0], "terakota", -11530), ((5048, -10985), mg["magistrala_natynkowa"]["h"][1], "akcent5", -11470)):
-        c.append(rura([(5110, y, -120), (5110, y, h), (5150, -10947 - r - 8, h), (9275 - r - 8, -10947 - r - 8, h), (9275 - r - 8, yk, h)], r, "antracyt", n=16))
+        c.append(rura([(5110, y, -120), (5110, y, h), (5150, -10947 - r - 8, h), (od[0], -10947 - r - 8, h), (od[0] + 80, -10947 - r - ods, h), (od[1] - 80, -10947 - r - ods, h), (od[1], -10947 - r - 8, h), (9275 - r - 8, -10947 - r - 8, h), (9275 - r - 8, yk, h)], r, "antracyt", n=16))
     out["K-CO"], c = c, []
     kx0, ky0, kx1, ky1 = T["nad_sufitem"]["klapa"]
     p(kx0, kx1, ky0, ky1, 2497, 2499, "grafit", 0)                     # szczelina klapy w suficie holu
@@ -303,13 +366,23 @@ def bryly():
     for i in range(8):
         p(x1 - 72, x1 - 69, b - 130 + 34 * i, b - 124 + 34 * i, h + 18, h + 24, "zielony", 0)
     out["CO03"], c = c, []
-    # --- RP1: korpus w ścianie, ramka i drzwi w strychu; rysowane licem na północ i obrócone o 180°
+    out["K-ZAB"] = [wyciag(w, a, b, "biel", plaszcz=pl, nazwa="panel " + n) for n, pl, w, a, b in panele()]
+    for a, b, d, f in T["listwa_co"]["odcinki"]:
+        p(a, d, b, f, 2, T["listwa_co"]["h"], "biel", 3)
+    out["K-LCO"], c = c, []
+    # --- RP1 natynkowa: rysowana licem na północ i obrócona o 180°; y1 to lico drzwi
     x0, y0, z0, x1, y1, z1 = T["RP1"]["box"]
+    lico_d, y1 = y1, y1 - 20
     p(x0, x1, y0, y0 + 4, z0, z1, "biel", 1)
     for a, b, d, e in ((x0, x0 + 4, z0, z1), (x1 - 4, x1, z0, z1), (x0, x1, z0, z0 + 4), (x0, x1, z1 - 4, z1), ((x0 + x1) / 2 - 2, (x0 + x1) / 2 + 2, z0, z1)):
-        p(a, b, y0, y1 - 2, d, e, "biel", 0)
-    for a, b, d, e in ((x0 - 20, x1 + 20, z1, z1 + 20), (x0 - 20, x1 + 20, z0 - 20, z0), (x0 - 20, x0, z0, z1), (x1, x1 + 20, z0, z1)):
-        p(a, b, y1 - 2, y1 + 6, d, e, "len", 2)
+        p(a, b, y0, y1, d, e, "biel", 0)
+    # cokół kablowy pod szafą i koryto kabli lamp nad szafą
+    for a, b in ((x0, x0 + 16), (x1 - 16, x1)):
+        p(a, b, y0, lico_d - 18, 0, z0 - 2, "biel", 0)
+    for a, b in ((x0, (x0 + x1) / 2 - 1), ((x0 + x1) / 2 + 1, x1)):
+        c.append(pudlo(a, b, lico_d - 18, lico_d - 2, 8, z0 - 3, "biel", r=2, nazwa="cokół kabli"))
+    for s in (x0 + 180, x1 - 180):
+        c.append(pudlo(s - 60, s + 60, y0, y0 + 60, z1, round(skos(-10947 - 60)) - 6, "biel", r=2, nazwa="koryto"))
     pol, hr = (x1 - x0) / 2, (z1 - z0 - 60) / 7
     for strona, prawy in (("L", x1 - 15), ("P", x0 + pol - 15)):              # przed obrotem lewa połowa leży od wschodu, po obrocie od zachodu
         for r in range(7):
@@ -328,12 +401,59 @@ def bryly():
                 q -= 20.6 * mod
     for i in range(2):
         a = x0 + i * pol
-        c.append(pudlo(a + 3, a + pol - 3, y1 + 4, y1 + 20, z0 + 3, z1 - 3, "len", r=3, nazwa="front"))
+        c.append(pudlo(a + 3, a + pol - 3, y1 + 2, y1 + 20, z0 + 3, z1 - 3, "biel", r=3, nazwa="front"))
         s = x0 if i == 0 else x1
-        c.append(pudlo(s - 8, s + 8, y1 + 8, y1 + 8 + pol, z0 + 3, z1 - 3, "len", r=3, nazwa="skrzydlo"))
+        c.append(pudlo(s - 8, s + 8, y1 + 20, y1 + 20 + pol - 3, z0 + 3, z1 - 3, "biel", r=3, nazwa="skrzydlo"))
     c.append(walec_y((x0 + x1) / 2 + 60, z0 + 560, y1 + 20, y1 + 24, 13, "metal", nazwa="front"))
-    out["RP1"] = [q.T([[-1, 0, 0], [0, -1, 0], [0, 0, 1]], [x0 + x1, y0 + y1, 0]) for q in c]
+    out["RP1"] = [q.T([[-1, 0, 0], [0, -1, 0], [0, 0, 1]], [x0 + x1, y0 + lico_d, 0]) for q in c]
     return out
+
+
+def bryly_serwis():
+    """Stany serwisowe centrali do kadrów i arkusza IS-14: F — wymiana filtrów, W — wyjęty wymiennik. Wymiary filtra i wymiennika odczytane z rysunków instrukcji."""
+    from bagnowka.ksztalt import pudlo, rotm, rura, toczony, wyciag
+    x0, y0, z0, x1, y1, z1 = T["centrala"]["box"]
+    ym, zf = (y0 + y1) / 2, z1 - 118
+    F, W, K = [], [], []
+    # wizjer odchylony do przodu na dolnej krawędzi
+    wiz = pudlo(-10, 0, y0 + 4, y1 - 4, 0, 139, "grafit", r=4).T(rotm("y", 65), (x1 + 6, 0, z1 - 184))
+    F.append(wiz)
+    W.append(wiz.kopia())
+    dl, sz, gr = T["serwis_centrali"]["filtr"]
+    for s, kat, wys in ((ym - 200, 32, 170), (ym + 200, -32, dl - 40)):
+        R = rotm("x", kat)
+        zes = [pudlo(wys - dl, wys, -sz / 2, sz / 2, -gr / 2, gr / 2, "biel", r=2)]
+        zes += [pudlo(wys - 1, wys + 3, -sz / 2, sz / 2, -gr / 2, gr / 2, "len", r=1), pudlo(wys + 2, wys + 26, -22, 22, -1, 1, "terakota", r=0)]
+        for i in range(12):
+            a = wys - 30 - 36 * i
+            if a > 20:
+                zes.append(pudlo(a - 4, a, -sz / 2 + 8, sz / 2 - 8, gr / 2 - 1, gr / 2 + 2, "len", r=0))
+        F += [q.T(R, (x1, s, zf)) for q in zes]
+    # wymiennik wysunięty do przodu, gniazdo w korpusie, pokrywa odstawiona pod ścianę
+    dl, sz, wy = T["serwis_centrali"]["wymiennik"]
+    zm = z0 + 330
+    hx = lambda d=0: [(ym - sz / 2 + d, zm - wy / 4), (ym, zm - wy / 2 + d), (ym + sz / 2 - d, zm - wy / 4), (ym + sz / 2 - d, zm + wy / 4), (ym, zm + wy / 2 - d), (ym - sz / 2 + d, zm + wy / 4)]
+    W.append(pudlo(x1 - 41, x1 - 38, y0 + 14, y1 - 14, z0 + 14, z1 - 194, "grafit", r=0))
+    W.append(wyciag(hx(-6), x1 - 38, x1 - 36, "ekran", plaszcz="yz"))
+    a = x1 + 40
+    W.append(wyciag(hx(), a, a + dl, "len", plaszcz="yz"))
+    for q in (a - 1, a + dl):
+        W.append(wyciag(hx(-4), q, q + 8, "biel", plaszcz="yz"))
+    for i in range(24):
+        W.append(wyciag(hx(-1), a + 18 + 20 * i, a + 21 + 20 * i, "kaszmir", plaszcz="yz"))
+    W.append(pudlo(a + dl + 8, a + dl + 12, ym - 18, ym + 18, zm - 150, zm + 150, "grafit", r=1))
+    W.append(pudlo(x1 + 110, x1 + 110 + 717, -10991, -10953, 4, 4 + z1 - 196 - z0, "biel", r=12))
+    # osoba 170 cm: bryła poglądowa
+    X, Y = x1 + 770, -11150
+    kap = lambda pk, r: K.append(rura(pk, r, "akcent3", n=20, gladz=6))
+    for s in (-1, 1):
+        kap([(X + 20, Y + s * 95, 50), (X + 5, Y + s * 95, 480), (X + 20, Y + s * 85, 880)], [48] * 7 + [72] * 7)
+        K.append(pudlo(X - 170, X + 70, Y + s * 95 - 45, Y + s * 95 + 45, 0, 75, "grafit", r=26))
+        kap([(X + 10, Y + s * 205, 1375), (X - 40, Y + s * 235, 1110), (X - 270, Y + s * 118 + 20, 1075)], 40)
+        K.append(toczony(0, 0, [(max(.5, 47 * math.sin(t * math.pi / 12)), -47 * math.cos(t * math.pi / 12)) for t in range(13)], "akcent3", n=20).T(None, (X - 290, Y + s * 112 + 20, 1075)))
+    K.append(toczony(0, 0, [(.5, 830), (120, 840), (158, 900), (150, 1060), (182, 1300), (168, 1400), (70, 1450), (52, 1470), (50, 1510), (.5, 1511)], "akcent3", n=32).T([[.68, 0, 0], [0, 1.1, 0], [0, 0, 1]], (X + 15, Y, 0)))
+    K.append(toczony(0, 0, [(max(.5, 84 * math.sin(t * math.pi / 16)), -112 * math.cos(t * math.pi / 16)) for t in range(17)], "akcent3", n=28).T(None, (X, Y, 1588)))
+    return {"F": F, "W": W, "K": K}
 
 
 if __name__ == "__main__":

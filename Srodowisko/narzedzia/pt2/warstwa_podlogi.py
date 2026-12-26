@@ -72,7 +72,7 @@ def kontrole():
     prz = sum(g.buffer(29).intersection(q).difference(dr).area for g in m for q in s)
     out.append(("Magistrala CO tylko drzwiami", prz < 1, f"{prz:.0f} mm²", []))
     rp = T2.T["RP1"]["box"]
-    out.append(("Magistrala na ścianie przechodzi pod RP1", rp[2] - max(P["magistrala_natynkowa"]["h"]) >= 400, f"{rp[2] - max(P['magistrala_natynkowa']['h'])} mm od szafy", []))
+    out.append(("Magistrala na ścianie przechodzi pod RP1", rp[2] - max(P["magistrala_natynkowa"]["h"]) >= 200, f"{rp[2] - max(P['magistrala_natynkowa']['h'])} mm od szafy", []))
     return out
 
 

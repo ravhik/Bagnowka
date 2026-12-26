@@ -1,9 +1,9 @@
-"""IS-08 szafa RP1 i rozdzielacz CO03, IS-12 centrala, skrzynki i kanały strychu 2.07, IS-13 kanały nad sufitem poddasza. Dane: strych_techniczny.yaml."""
+"""IS-08 szafa RP1 i rozdzielacz CO03, IS-12 centrala, skrzynki i kanały strychu 2.07, IS-13 kanały nad sufitem poddasza, IS-14 zabudowa kanałów i serwis centrali. Dane: strych_techniczny.yaml."""
 from is_pd11 import *
 from shapely import MultiPoint
 import technika_t2 as T2
 T=T2.T
-BR=T2.bryly()
+BR=T2.bryly();SV=T2.bryly_serwis()
 
 def rzut2(r,b,sk,off=0):
     """Ściany w wycinku b."""
@@ -25,10 +25,11 @@ def czlowiek(r,x,z,sk,kier=1,h=1750):
     r.m.add_circle((x,z+1640*s),105*s,dxfattribs={'layer':N})
     r.lam([(x-60*s,z),(x-70*s,z+850*s),(x-110*s,z+1420*s),(x-40*s,z+1525*s),(x+70*s,z+1430*s),(x+90*s,z+880*s),(x+70*s,z)],N,zam=True)
     r.lam([(x+kier*40*s,z+1400*s),(x+kier*230*s,z+1130*s),(x+kier*480*s,z+1330*s)],N)
-def widok(r,k,os_,off,sk,war=W):
+def widok(r,k,os_,off,sk,war=W,bez=(),cz=None):
     """Rzut równoległy brył k na płaszczyznę pionową; os_ 0 — od południa (x), 1 — od wschodu (y)."""
     vis=set()
-    for c in BR[k]:
+    for c in cz if cz is not None else BR[k]:
+        if any(q in c.nazwa for q in bez):continue
         if c.mat=='len' and k in T['skrzynki']:continue
         g=MultiPoint([(q[os_]+off,q[2]) for q in c.V]).convex_hull.simplify(3)
         if g.area<900 or g.bounds in vis:continue
@@ -39,7 +40,7 @@ def skos_l(r,off,y0,y1):
     return p
 
 def szafa():
-    r=rys('IS-08','Szafa RP1 w ścianie strychu i rozdzielacz CO03','1:5 do 1:20')
+    r=rys('IS-08','Szafa RP1 na ścianie strychu i rozdzielacz CO03','1:5 do 1:20')
     x0,y0,z0,x1,y1,z1=T['RP1']['box']
     # 01 rzut
     b=box(5250,-13100,9500,-9450)
@@ -58,13 +59,13 @@ def szafa():
     for sx,kat in ((x0,1),(x1,-1)):
         r.linia((sx,y0),(sx,y0-525),'A-STOLARKA')
         r.lam([(sx+kat*525*math.sin(t),y0-525*math.cos(t)) for t in np.linspace(0,math.pi/2,24)],'A-OTWIERANIE')
-    r.wielokat(box(x0-20,-10822,x1+20,-10797),A)
+    q=T['RP1']['przepusty'];r.wielokat(box(*q),'E-TRASA');r.opis('rury kablowe',(x0+300,-10975),20,2,'E-TRASA',maxr=40)
     for n in ('G03','VAC'):
         g=pole(M[n]).intersection(b);r.wielokat(g,N);et(r,g,n,a=1.9)
     for k in ('KL14','TS11','KN1b','GN65','GN49','GN47','LS03'):
         r.opis(k,tuple(pts[k][2:4]),20,2,'E-STEROWANIE',maxr=26)
     r.wymiary([5250,x0,x1,9125,9275],-9330,20,'x',y1,j='mm')
-    r.wymiary([-12550,-10983,-10797,-9630],5130,20,'y',5250,j='mm')
+    r.wymiary([-12550,y0-525,y0,-10947],5130,20,'y',5250,j='mm')
     # 02 przekrój
     off=30000
     r.pt('02   /   Przekrój przez RP1, widok na wschód    •    1:20',268,547,3.5,gr=True)
@@ -72,23 +73,23 @@ def szafa():
     yy=lambda q:off+q
     r.linia((yy(-13035),0),(yy(-9580),0),A);r.linia((yy(-13035),0),(yy(-13035),803),A)
     skos_l(r,off,-13035,-9580)
-    otw=T['RP1']['otwor']
-    for a,c in ((0,z0),(z1,T2.skos(-10872))):
-        g=box(yy(-10932),a,yy(-10812),c);r.wielokat(g,A)
-        r.wypelnij(g,(228,224,214))
-    r.wypelnij(box(yy(y0),z0,yy(y1),z1),(247,221,176));r.wielokat(box(yy(y0),z0,yy(y1),z1),Z)
-    r.wielokat(box(yy(-13000),0,yy(-12550),735),W);r.tekst('G03',(yy(-12775),360),2.2,20)
-    r.wypelnij(box(yy(-10822),0,yy(-10797),T2.skos(-10822)),(228,224,214));r.wielokat(box(yy(-10822),0,yy(-10797),T2.skos(-10822)),A)
-    czlowiek(r,yy(-11480),0,20,1,h=1690)
+    r.wielokat(box(yy(-10932),0,yy(-10812),T2.skos(-10872)),A);r.kreskuj(box(yy(-10932),0,yy(-10812),T2.skos(-10932)),'MUR',20)
+    r.wypelnij(box(yy(y0),z0,yy(y1),z1),(247,221,176));r.wielokat(box(yy(y0),z0,yy(y1),z1),Z);r.tekst('RP1',(yy((y0+y1)/2),(z0+z1)/2),2.3,20,gr=True,rot=90)
+    r.wielokat(box(yy(y0),0,yy(y1),z0),W)
+    r.linia((yy(y0-525),z1),(yy(y0),z1),'A-STOLARKA');r.linia((yy(y0-525),z0),(yy(y0-525),z1),'A-STOLARKA');r.linia((yy(y0-525),z0),(yy(y0),z0),'A-STOLARKA')
+    for h in (100,180):r.m.add_circle((yy(-10947-58-33),h),33,dxfattribs={'layer':'S-CO-ZAS'})
+    r.lam([(yy(-10975),-90),(yy(-10975),z0)],'E-TRASA')
+    r.wielokat(box(yy(-13000),0,yy(-12550),680),W);r.tekst('G03',(yy(-12775),340),2.2,20)
+    czlowiek(r,yy(-11900),0,20,1,h=1440);r.tekst('na stołku',(yy(-11900),-60),2,20)
     r.wielokat(box(yy(-9630),0,yy(-9580),1100),W)
-    r.tekst('HOL 2.01',(yy(-10180),1500),2.4,20,gr=True);r.tekst('STRYCH 2.07',(yy(-12350),1000),2.4,20,gr=True)
-    r.wymiary([0,z0,z1,round(T2.skos(-10947))],yy(-13230),20,'y',yy(-13035),j='mm')
-    r.wymiary([yy(-12550),yy(-10983),yy(-10797),yy(-9630)],-190,20,'x',0,j='mm')
+    r.tekst('HOL 2.01',(yy(-10180),1500),2.4,20,gr=True);r.tekst('STRYCH 2.07',(yy(-12050),1560),2.4,20,gr=True)
+    r.wymiary([0,z0,z1,round(T2.skos(y0-525))],yy(-13230),20,'y',yy(-13035),j='mm')
+    r.wymiary([yy(-12550),yy(y0-525),yy(y0),yy(-10947),yy(-10797),yy(-9630)],-190,20,'x',0,j='mm',minseg=60)
     r.wymiary([0,round(T2.skos(y0-400))],yy(-9330),20,'y',yy(y0-400),j='mm')
     # 03 widok od holu z rozkładem aparatów
     off=60000
     r.pt('03   /   Widok ze strychu bez drzwi, rozkład rzędów    •    1:5',32,340,3.5,gr=True)
-    r.rzutnia(26,60,236,272,(off+545,1220),5)
+    r.rzutnia(26,60,236,272,(off+545,(z0+z1)/2+90),5)
     X_=lambda q:off+(q-6100)                      # patrząc na północ zachód jest po lewej
     r.wielokat(box(X_(x0),z0,X_(x1),z1),Z)
     rz=T['rp1_rzedy'];hr=(z1-z0-60)/7
@@ -118,16 +119,18 @@ def szafa():
     r.wymiary([0,yb[2],yb[5],round(T2.skos(yb[1]))],off-12750,10,'y',off-12600,j='mm')
     r.wymiary([off+yb[1],off+yb[4]],-130,10,'x',0,j='mm')
     zaj,poj=T2.zajetosc()
-    y=tab(r,487,548,'05    /    Gdzie szafa RP1 • ocena trzech miejsc','Miejsce|Wysokość przed szafą|Ocena',[92,58,184],[
-        ['Strych 2.07, ściana od holu',f'{round(T2.skos(y0-400))} do {round(T2.skos(y0))}','Przyjęte. Najwyższa ściana strychu, od holu gładko, CO03 zostaje na miejscu.'],
-        ['Strych 2.07, w miejscu CO03','1160 do 1980','Odrzucone. Skos obniża szafę do H 200–1300, rozdzielacz trzeba by przenieść.'],
-        ['Hol 2.01','2330 do 2500','Odrzucone przez inwestora 26.12.2026. Drzwi szafy na korytarzu.']])
-    for t,txt in [('06    /    Szafa',f'Wzór gabarytu Hager univers FWB74S 1050 × 1100 × 161, 7 rzędów, 336 modułów, II klasa. Zajęte {zaj}, wolne {round((poj-zaj)/poj*100)} %. Dół H {z0}, góra H {z1}. Dwoje drzwi z zamkiem otwiera się do strychu. Lewa połowa 230 V, prawa SELV, przegroda między nimi. Obwód Q10 centrali B16.'),
-        ('07    /    Otwór w ścianie','SP08 to ściana działowa bez obciążeń. Otwór od stropu do skosu, X 6080 do 7170, zostawić przy murowaniu. Bez kucia. Od holu zamknąć dwiema płytami GK 12,5 w licu ściany, z siatką na stykach. Szafę zamocować na ramie stalowej do posadzki i murowanych boków.'),
-        ('08    /    Kable','Kable z parteru i pokoi wchodzą od dołu w grubości ściany pod szafą, przed wylewką. Kable lamp schodzą od góry w ruszcie płyty GK, po ciepłej stronie paroizolacji, nie w wełnie. 230 V i SELV w osobnych połowach. Zapas 1 m na każdym kablu.'),
-        ('09    /    Montaż i serwis','Przed szafą 1567 wolnego do regału G03, przy otwartych drzwiach 1042. Wysokość 400 przed szafą to 1757, więc wysoka osoba lekko się pochyla. Dłuższe prace na stołku, dlatego rzędy są na H 580 do 1680. Na podstawie sumy strat aparatów WE sprawdza temperaturę w szafie.'),
+    y=tab(r,487,548,'05    /    Gdzie szafa RP1 • ocena miejsc','Miejsce|Wysokość 400 przed szafą|Ocena',[92,58,184],[
+        ['Na ścianie od holu',str(round(T2.skos(y0-400))),'Przyjęte. Najwyższa ściana strychu, obie połówki drzwi otwierają się do końca.'],
+        ['We wnęce tej ściany','1757','Odrzucone. Ściana ma 120 mm, szafa 165. To obudowa natynkowa.'],
+        ['W miejscu CO03','1690','Odrzucone. Szafa schodzi do H 260–1360 i trzeba przenieść rozdzielacz, wysokości nie przybywa.'],
+        ['Hol 2.01','2330 do 2500','Odrzucone przez inwestora 26.12.2026.']])
+    for t,txt in [('06    /    Szafa',f'Hager univers FWB74S, obudowa natynkowa 1050 × 1100, głębokość po zamontowaniu 165, 7 rzędów, 336 modułów, II klasa. Zajęte {zaj}, wolne {round((poj-zaj)/poj*100)} %. Dół H {z0}, góra H {z1}. Lewa połowa 230 V, prawa SELV, przegroda między nimi. Obwód Q10 centrali B16.'),
+        ('07    /    Ściana i mocowanie','SP08 to pełny mur z silikatu 120, bez wnęki, otworu i bruzd. Szafa wisi na czterech kotwach do silikatu według karty producenta kotew, na taśmie tłumiącej, żeby styczniki nie przenosiły dźwięku do holu. Dobór kotew sprawdza wykonawca po zważeniu wyposażonej szafy.'),
+        ('08    /    Drzwi i skos',f'Dwa skrzydła po 525. Przy otwieraniu róg skrzydła dochodzi do Y {y0-525}, skos ma tam {round(T2.skos(y0-525))}, czyli {round(T2.skos(y0-525)-z1)} nad drzwiami. Szafy nie podnosić. Oprawa PG2b na skosie jest nad łukiem drzwi.'),
+        ('09    /    Kable','Pod szafą cokół tej samej szerokości i głębokości, płyta czołowa zdejmowana. Rury osłonowe w jednym rzędzie, X 6200 do 7050, 3 do 53 od ściany, ułożyć przed wylewką. Magistrala CO omija je od strony strychu, bez złączy, za blachą oddzielającą. Kable lamp schodzą dwoma korytkami od skosu, po ciepłej stronie paroizolacji.'),
+        ('09a    /    Praca przy szafie',f'Przed szafą {round(y0+12550)} wolnego do regału G03, przy otwartych drzwiach {round(y0-525+12550)}. 400 przed szafą jest {round(T2.skos(y0-400))} wysokości, więc dorosły przy szafie się pochyla. Dłuższe prace na stołku, rzędy są na H {z0} do {z1}. WE sprawdza temperaturę w szafie.'),
         ('10    /    Rozdzielacz CO03','13 obwodów, szafka 1000 × 500 × 150 na SP10, dół H 300. Obwody biorą 0,6 do 1,3 l/min, dlatego skala przepływomierzy 0–2,5 l/min. Zawory kulowe, odpowietrzniki i spusty na obu belkach. Praca na siedząco lub w klęku, przed szafką 1 m wolnego.'),
-        ('11    /    Woda i prąd','Od rozdzielacza do szafy RP1 jest 2 m w poziomie. Magistrala CO 2 × 26 × 3 biegnie po ścianie strychu na H 100 i 180, 400 mm pod szafą, bez złączy na tym odcinku. W podłodze nie ma na nią miejsca, bo krzyżują się tam po dwa kanały parteru (P-248).')]:
+        ('11    /    Woda i prąd','Od rozdzielacza do szafy RP1 jest 2 m w poziomie. Magistrala CO 2 × 26 × 3 biegnie po ścianie strychu na H 100 i 180, w białej listwie osłonowej, a pod szafą w cokole. W podłodze nie ma na nią miejsca, bo krzyżują się tam po dwa kanały parteru (P-248).')]:
         y=dodaj(r,487,y,t,txt,330)
     assert y>62,y
     koniec(r)
@@ -140,6 +143,9 @@ def strych():
     rzut2(r,b,10)
     s=obrys(r,[*T['centrala']['serwis'][:2],0,*T['centrala']['serwis'][2:],0],'K-STREFA',kol=(232,241,222))
     r.tekst('SERWIS CENTRALI 1000',(4500,-11060),2.4,10,gr=True)
+    for q in T2.panele():
+        g=T2.rzut(T2.gabaryt(q)).intersection(b)
+        if g.area:r.wypelnij(g,(120,128,126));r.wielokat(g,W)
     for k in ('WG','WP','NP','AHU'):
         v=T['centrala'] if k=='AHU' else T['skrzynki'][k]
         g=obrys(r,v['box'],Z,kol={'W':(250,226,208),'N':(214,230,243),'A':(236,236,232)}[k[0]])
@@ -173,7 +179,7 @@ def strych():
     r.pt('03   /   Widok od południa    •    1:20',206,192,3.5,gr=True)
     r.rzutnia(200,40,172,145,(off+4350,900),20)
     r.linia((off+2785,0),(off+5900,0),A);r.linia((off+2785,0),(off+2785,1900),A)
-    for k in ('WG','WP','NP','AHU','K-SUP','K-ETA','K-ODA','K-SUP-P','K-ETA-P','K-OKAP','K-W-2.07'):widok(r,k,0,off,20,'S-WENT-KANAL' if k[1]=='-' else W)
+    for k in ('WG','WP','NP','AHU','K-SUP','K-ETA','K-ODA','K-SUP-P','K-ETA-P','K-OKAP'):widok(r,k,0,off,20,'S-WENT-KANAL' if k[1]=='-' else W)
     r.wymiary([0,290,809,ce[5]],off+5850,20,'y',off+4296,j='mm')
     r.wymiary([off+2785,off+3184,off+4250],-130,20,'x',0,j='mm')
     pl2=lambda q:pl(q,1)
@@ -182,11 +188,11 @@ def strych():
         [[k,a['opis'],a['q'],a['plaskie'],a['okragle'],' × '.join(str(a['box'][j+3]-a['box'][j]) for j in range(3))] for k,a in T['skrzynki'].items()])
     y=tab(r,385,y,'05    /    Kanały','ID|Przebieg|Ø|m³/h|m/s|Izolacja|Długość m',[30,190,28,36,32,50,54],
         [[k,a['opis'],a['d'],a['q'],pl2(v(a['q'],a['d'])),str(a['iz'])+' mm' if a['iz'] else 'bez',pl2(sum(math.dist(p,q) for p,q in zip(a['pkt'],a['pkt'][1:]))/1000)] for k,a in T['kanaly'].items()])
-    for t,txt in [('06    /    Centrala','Zehnder ComfoAir Q600 ERV, orientacja L, 725 × 570 × 850, 50 kg. Rama podłogowa H 330 na podkładkach, bez kotew w stropie, nogi 40 × 40 poza kanałami. Wymiennik entalpiczny nie potrzebuje odpływu skroplin, oba króćce zaślepić. Filtry i wymiennik wychodzą od wschodu, wolny 1 m.'),
+    for t,txt in [('06    /    Centrala','Zehnder ComfoAir Q600 ERV, orientacja L, 725 × 570 × 850, 50 kg. Rama podłogowa H 330 na podkładkach, bez kotew w stropie, nogi 40 × 40 poza kanałami. Wymiennik entalpiczny nie potrzebuje odpływu skroplin, oba króćce zaślepić. Filtry i wymiennik wychodzą od wschodu, wolny 1 m. Panele zabudowy i serwis pokazuje IS-14.'),
         ('07    /    Zasilanie i sterowanie','GN46 na obwodzie RP1-Q10 z RCBO B16 typ A. Nagrzewnica wstępna z centralą bierze 12,7 A, dawne B10 było za małe. Modbus, STOP z SATEL i Wietrzenie doprowadzone do HV02 przy froncie.'),
-        ('08    /    Skrzynki','Każda płyta ma najwyżej 10 przyłączy. WP i NP stoją płytą na posadzce, kanały płaskie schodzą wprost w ocieplenie podłogi. WG ma kanały parteru i jedną rurę Ø90 do wywiewu strychu. Skrzynka NG poddasza jest nad sufitem holu, IS-13.'),
+        ('08    /    Skrzynki','Każda płyta ma najwyżej 10 przyłączy. WP i NP stoją płytą na posadzce, kanały płaskie schodzą wprost w ocieplenie podłogi. WG ma kanały parteru i jedną rurę Ø90 do wywiewu strychu, w obudowie w kącie skosu. Skrzynka NG poddasza jest nad sufitem holu, IS-13.'),
         ('09    /    Poddasze','Nawiew SUP-P Ø160 i wywiew ETA-P Ø125 schodzą przy ścianie zachodniej, przechodzą pod centralą i razem z wyrzutem i okapem wchodzą na H 10 do 310 przez SP08 do tunelu w siedzisku holu. Żaden kanał nie leży w skosie ani w wełnie. Dalszy bieg na IS-13.'),
-        ('10    /    Czerpnia i wyrzut','Czerpnia w ścianie zachodniej, oś H 920. Wyrzut i okap idą tunelem, pionem SP12a i nad sufitem na dach, 3 m od krawędzi (WT 2002 § 152 ust. 12). Klapa rewizyjna okapu w poziomie przy X 2895, przed wejściem pod centralę.'),
+        ('10    /    Czerpnia i wyrzut','Czerpnia w ścianie zachodniej, oś H 920. Wyrzut i okap idą tunelem, pionem SP12a i nad sufitem na dach, 3 m od krawędzi (WT 2002 § 152 ust. 12). Rewizja okapu: korek trójnika na osi X 3558, za zdejmowanym cokołem centrali.'),
         ('11    /    Do sprawdzenia przez WS','Straty ciśnienia sieci przy 505 m³/h, regulacja i hałas. Sposób podparcia skrzynek. Klapy pożarowe nie są przewidziane, dom jest jedną strefą.'),
         ('12    /    Źródła','Instrukcja instalatora ComfoAir Q oraz karta ComfoWell 520 firmy Zehnder. Położenie króćców centrali odczytano z rysunku, dokładność 10 mm.')]:
         y=dodaj(r,385,y,t,txt,430)
@@ -301,7 +307,7 @@ def nad_sufitem():
         [[k,a['opis'].split(':')[0].split(',')[0],a['q'],a['d'],pl2(a['q']/3600/(math.pi*(a['d']/2000)**2)),pl2(dl(a['pkt']))] for k,a in T['kanaly'].items() if k in ('SUP-P','ETA-P','EHA','OKAP')]+
         [[k,'skrzynka NG' if k!='W-2.03S' else 'trójnik na ETA-P, stal',{'N-2.03S':25,'W-2.03S':30}.get(k) or V[k]['q'],f'{len(p)} × 90' if len(p)>1 else 90,pl2(({'N-2.03S':25,'W-2.03S':30}.get(k) or V[k]['q'])/len(p)/3600/(math.pi*.0375**2)),' / '.join(pl2(dl(q)) for q in p)] for k,p in T['rury90'].items() if k!='W-2.07'])
     for t,txt in [('07    /    Droga kanałów','Ze strychu 2.07 przez ścianę SP08 na H 10 do 310, tunelem w siedzisku pod oknem O8, potem w górę pionem SP12a w rogu holu i między jętkami do wolnej przestrzeni pod kalenicą. Wierzch jętek H 2690, spód płatwi 3370. Wełna i paroizolacja biegną po połaci nad rurami, więc przestrzeń jest ciepła.'),
-        ('08    /    Tunel i pion','Tunel 895 × 340, blat na H 340 jest przedłużeniem parapetu O8, front H03 zdejmowany na całej długości. Pion 908 × 326 od posadzki do sufitu, nie zasłania okna. Płyta GK na ruszcie CW 15 i wełna 30 w wolnych polach, dwie rewizje 300 × 300 na H 400. Skropliny z wyrzutu Ø25 otworem S1 do 1.14, oś 3060 / −8690.'),
+        ('08    /    Tunel i pion','Tunel 895 × 340, blat na H 340 jest przedłużeniem parapetu O8, H03 to stała zabudowa z jednym gładkim frontem. Awaryjnie odkręca się blat pod materacem. Pion 908 × 326 od posadzki do sufitu, nie zasłania okna. Płyta GK na ruszcie CW 15 i wełna 30 w wolnych polach, dwie rewizje 300 × 300 na H 400. Skropliny z wyrzutu Ø25 otworem S1 do 1.14, oś 3060 / −8690.'),
         ('09    /    Skrzynka NG i klapa','ComfoWell 520 z tłumikiem, 807 × 233 × 536, stoi bokiem na podeście z OSB 22 na jętkach. Płyta przyłączy od północy. Klapa 600 × 600 w suficie holu między krokwiami X 10680 i 11630. Z drabiny sięga się do przepustnic, pokrywy i rur.'),
         ('10    /    Przejście przez dach','Tylko dwa: EHA i okap, z kołnierzem na membranie i paroizolacji. Oba co najmniej 3 m od każdej krawędzi dachu, pod którą są okna. Rury w izolacji do końca. Wyrzut ma w tunelu spadek 1 % do odskraplacza pod pionem.'),
         ('11    /    Wymagania','Nie ciąć jętek, krokwi ani wieńca. Przejścia przez ściany działowe w tulejach z wełną. Przez SP01 rury idą nad wieńcem, H od 2600. Rury Ø90 z atestem do nawiewu, łuki co najmniej R 150, opaski i taśma. Od sauny do ETA-P stal.'),
@@ -309,8 +315,72 @@ def nad_sufitem():
         y=dodaj(r,385,y,t,txt,430)
     assert y>62,y
     koniec(r)
+def serwis():
+    r=rys('IS-14','Zabudowa kanałów i serwis centrali','1:20')
+    ce=T['centrala']['box'];x0,y0,z0,x1,y1,z1=ce;P={q[0]:q for q in T2.panele()}
+    r.pt('01   /   Rzut zabudowy    •    1:20',32,547,3.5,gr=True)
+    b=box(2350,-13250,6300,-10650)
+    r.rzutnia(26,405,205,136,(4350,-11900),20)
+    rzut2(r,b,20)
+    g=obrys(r,[*T['centrala']['serwis'][:2],0,*T['centrala']['serwis'][2:],0],'K-STREFA',kol=(232,241,222));r.tekst('WOLNE 1000',(4280,-11350),2.3,20,gr=True)
+    for k in ('AHU','WP','NP','WG'):
+        g=obrys(r,(T['centrala'] if k=='AHU' else T['skrzynki'][k])['box'],N);r.tekst('Q600' if k=='AHU' else k,g.centroid.coords[0],2.3,20,gr=True)
+    for q in P.values():
+        g=T2.rzut(T2.gabaryt(q)).intersection(b);r.wypelnij(g,(60,68,66));r.wielokat(g,Z)
+    for n,p_ in (('P3',(4180,-11808)),('P4',(4562,-12100)),('P5',(4562,-12720)),('P6',(5900,-12955)),('P1, P2',(3780,-11020))):r.opis(n,p_,20,2.3,Z,maxr=30)
+    r.wymiary([2785,3772,4570],-13370,20,'x',-13035,j='mm');r.wymiary([-13035,-11816,-10947],6150,20,'y',4570,j='mm')
+    # 02 widok od wschodu z panelami
+    off=30000
+    r.pt('02   /   Widok zabudowy od wschodu    •    1:20',240,547,3.5,gr=True)
+    r.rzutnia(236,405,142,136,(off-11900,1050),20)
+    r.linia((off-13035,0),(off-10947,0),A);r.linia((off-13035,0),(off-13035,803),A);skos_l(r,off,-13035,-10947);r.linia((off-10947,0),(off-10947,2009),A)
+    widok(r,'AHU',1,off,20,N,bez=('nogi',));widok(r,'K-ZAB',1,off,20,Z,bez=('komora N','spód'))
+    for n,(yy_,h) in {'P1':(-11380,160),'P2':(-11600,1400),'P2 ':(-11160,1450),'P4':(-12100,650),'P5':(-12720,420),'P6':(-12860,790)}.items():r.tekst(n,(off+yy_,h),2.4,20,gr=True,tlo=True)
+    r.wymiary([0,318,1200,round(T2.skos(-10947))],off-10760,20,'y',off-10947,j='mm');r.wymiary([off-13035,off-12400,off-11816,off-10947],-130,20,'x',0,j='mm')
+    # 03 wymiana filtrów
+    def przekroj(off):
+        r.linia((off+2785,0),(off+5700,0),A);r.linia((off+2785,0),(off+2785,1850),A)
+        r.linia((off+2785,round(T2.skos(-11200))),(off+5700,round(T2.skos(-11200))),A)
+        widok(r,'AHU',0,off,20,W,bez=('wizjer','zaślepka','szczelina'))
+        for n in ('cokół centrali','nad centralą N'):r.wielokat(box(off+P[n][3],min(q[1] for q in P[n][2]),off+P[n][4],max(q[1] for q in P[n][2]) if 'cok' in n else T2.skos(-11200)-10),Z)
+    off=60000
+    r.pt('03   /   Wymiana filtrów, przekrój Y −11200    •    1:20',32,392,3.5,gr=True)
+    r.rzutnia(26,262,170,122,(off+4300,1010),20);przekroj(off)
+    widok(r,'AHU',0,off,20,Z,cz=SV['F']);czlowiek(r,off+x1+770,0,20,-1,h=1700)
+    r.wymiary([off+x1,off+x1+T['serwis_centrali']['filtr'][0],off+x1+1000],-130,20,'x',0,j='mm')
+    r.wymiary([0,z1-118,round(T2.skos(-11200))],off+5400,20,'y',off+4900,j='mm')
+    r.tekst('filtr ok. 500',(off+4020,z1-10),2,20,tlo=True)
+    # 04 wymiennik
+    off=90000
+    r.pt('04   /   Wyjęcie wymiennika, przekrój Y −11200    •    1:20',206,392,3.5,gr=True)
+    r.rzutnia(200,262,178,122,(off+4300,1010),20);przekroj(off)
+    widok(r,'AHU',0,off,20,Z,cz=SV['W'][1:-1]);czlowiek(r,off+x1+950,0,20,-1,h=1150);r.tekst('w klęku',(off+x1+950,-60),2,20)
+    dl=T['serwis_centrali']['wymiennik'][0]
+    r.wymiary([off+x1,off+x1+40+dl],-150,20,'x',0,j='mm')
+    r.wymiary([0,z0+330,round(T2.skos(-11200))],off+5550,20,'y',off+4900,j='mm')
+    y=tab(r,32,240,'05    /    Panele, płyta wodoodporna 16 mm, biały mat','Nr|Co zakrywa|Wymiar mm|Kiedy zdjąć',[20,132,72,120],[
+        ['P1','cokół pod centralą','866 × 308','korek rewizji okapu, kanały pod centralą'],
+        ['P2','kanały nad centralą, 2 szt.','425 × do 789','dostęp do bezpiecznika centrali, kanały'],
+        ['P3','komora skrzynek od północy','782 × '+str(round(T2.skos(-11816)-20)),'przepustnice i czyszczenie NP'],
+        ['P4','komora skrzynek od wschodu','582 × do '+str(round(T2.skos(-11816)-20)),'WP, WG i kanał wywiewu'],
+        ['P5','komora przy ściance kolankowej','628 × do '+str(round(T2.skos(-12402)-20)),'WG, rura wywiewu strychu'],
+        ['P6','rura Ø90 w kącie skosu, 3 odcinki','4717 × 183 × 151','wymiana rury; zawór W-2.07 od przodu']])
+    r.pt('06   /   Zasada',32,y-2,2.8,gr=True)
+    y=dodaj(r,32,y-8,'','Wizjer, filtry i front centrali są stale odkryte. Do wymiany filtrów nie zdejmuje się żadnego panelu. Panele na zamkach ćwierćobrotowych, najcięższy zdejmuje jedna osoba. Styki z posadzką i skosem 10 mm zapewniają dopływ powietrza.',335)
+    y=548
+    for t,txt in [('07    /    Wymiana filtrów • co 6 miesięcy • samodzielnie','1. Otworzyć przyciemniony wizjer na froncie centrali. 2. Na wyświetlaczu wybrać CHANGE, centrala sama zatrzyma wentylację. Nie odłączać zasilania. 3. Wyjąć dwie zaślepki. 4. Wysunąć stare filtry prosto do siebie. 5. Wsunąć nowe, strzałką do góry, nawiewny i wywiewny na swoje miejsca. 6. Założyć zaślepki do kliknięcia. 7. Potwierdzić CONFIRM i zamknąć wizjer.'),
+        ('08    /    Miejsce przy filtrach',f'Filtry są na H {z1-118}, na wysokości rąk. Osoba stoi w miejscu, gdzie skos ma {round(T2.skos(-11200))} mm. Filtr wysuwa się na ok. 500 mm, wolne jest 1000 mm, tyle wymaga producent. Drzwi D-2.07 są obok, stare filtry od razu do worka.'),
+        ('09    /    Wymiennik • przegląd co 4 lata • serwisant','1. Wizjer, tryb serwisowy, wyłączyć zasilanie wtyczką GN46. 2. Odkręcić 3 śruby i zdjąć pokrywę, odstawić pod ścianę SP08. 3. Wyciągnąć wymiennik za taśmę, nie ciąć jej. 4. Kąpiel i płukanie wodą do 40 °C, bez detergentów, łazienka 2.03 jest na tym samym piętrze. 5. Przy okazji obejrzeć wentylatory.'),
+        ('10    /    Skrzynki i kanały','Za P3, P4 i P5 są trzy skrzynki ComfoWell. NP jest dostępna wprost. Do WP sięga się przez P4 z odległości ok. 0,9 m, nad skrzynką WG; regulację przepływów wykonać przed zamknięciem zabudowy. Rewizja okapu to korek trójnika na osi X 3558, zaraz za P1.'),
+        ('11    /    Biała rura Ø90','Wywiew strychu W-2.07, 30 m³/h. Biegnie teraz w kącie skosu i ścianki kolankowej, w obudowie na całej długości ściany. Zawór jest z przodu obudowy przy X 7000. Regał G03 ma wysokość 680 i mieści się pod obudową.'),
+        ('12    /    Wniesienie centrali','Kolejność: rama, centrala, kanały, próba szczelności i regulacja, na końcu panele. Zabudowa nie opiera się o centralę ani o kanały, między nimi 5 mm lub więcej, żeby nie przenosić drgań.'),
+        ('13    /    Źródła i dokładność','Zehnder ComfoAir Q: instrukcja użytkownika p. 5 i 5.5.3, instrukcja instalatora p. 8.3. Wymiary filtra i wymiennika oraz układ zaślepek odczytano z rysunków, są przybliżone. Przed wykonaniem paneli zmierzyć zamontowaną centralę.')]:
+        y=dodaj(r,400,y,t,txt,415)
+    assert y>62,y
+    koniec(r)
 if __name__=='__main__':
     d=os.getenv('PD_DET','all')
     if d in ('all','08'):szafa()
     if d in ('all','12'):strych()
     if d in ('all','13'):nad_sufitem()
+    if d in ('all','14'):serwis()

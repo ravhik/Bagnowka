@@ -8,9 +8,9 @@ KL14 i CZ6 do PG2. Ręczne włączenie ma priorytet na czas serwisu. GN46 dedyko
 
 | ID | X | Y | H | Obwód | Sterowanie | Kabel | Typ | Baza m | Funkcja |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| PS24-RP1 | 6900 | -10900 | 1400 | RP1-Q11 | — | PD6-PS | — | — | Zasilacz 24 V DC 10 A + DC-UPS + akumulator 7 Ah |
-| ZRZUT-RP1 | 6850 | -10900 | 1600 | — | RG/IO2.DO01 → K-B2 RP1 • także PMS 22 kW st. 7 (praca sieciowa) [rev2] | C190 | YTKSY 2×2×0,8 | 20 | Linia ZRZUT 24 V (fail-safe) RG → RP1: cewka K-B2 + wejście IO2.DI13 |
-| UP-RP1 | 6300 | -10900 | 1400 | — | SW-DIN-RP1 → SW-A / SW-B (RSTP); VLAN 10/30 | C189 C437 | U/UTP Cat.6 | 18 | Uplinki switcha DIN RP1 |
+| PS24-RP1 | 6900 | -11030 | 1300 | RP1-Q11 | — | PD6-PS | — | — | Zasilacz 24 V DC 10 A + DC-UPS + akumulator 7 Ah |
+| ZRZUT-RP1 | 6850 | -11030 | 1450 | — | RG/IO2.DO01 → K-B2 RP1 • także PMS 22 kW st. 7 (praca sieciowa) [rev2] | C190 | YTKSY 2×2×0,8 | 20 | Linia ZRZUT 24 V (fail-safe) RG → RP1: cewka K-B2 + wejście IO2.DI13 |
+| UP-RP1 | 6300 | -11030 | 1300 | — | SW-DIN-RP1 → SW-A / SW-B (RSTP); VLAN 10/30 | C189 C437 | U/UTP Cat.6 | 18 | Uplinki switcha DIN RP1 |
 | PG2b | 6670 | -11420 | 1735 | RP1-Q03 | IO2.DO06 | C185 | YDYp 3×1,5 | 6 | Oprawa magazynku pod skosem (1/3), home-run |
 | PG2a | 5250 | -11420 | 1735 | RP1-Q03 | IO2.DO06 | C359 | YDYp 3×1,5 | 3 | Oprawa magazynku (2/3) |
 | PG2c | 8020 | -11420 | 1735 | RP1-Q03 | IO2.DO06 | C360 | YDYp 3×1,5 | 3 | Oprawa magazynku (3/3) |
@@ -24,7 +24,7 @@ KL14 i CZ6 do PG2. Ręczne włączenie ma priorytet na czas serwisu. GN46 dedyko
 | LS03 | 9180 | -11920 | 900 | RP1-Q12 | Modbus → GW-RP1 (C431) | C299 | YDYp 3×1,5 | 5 | Listwa strefowa 230/24 V (8 stref, siłowniki NO 24 V) przy rozdzielaczu CO03 |
 | CO03 | 9180 | -11920 | 610 | — | siłowniki ← LS03 | PD6-CO | — | — | Rozdzielacz 13 obwodów, przepływomierze 0–2,5 l/min, siłowniki NO 24 V na każdej pętli strefy |
 | C431 | 9180 | -12050 | 900 | — | GW-RP1 | C431 | U/UTP Cat.6 | 5 | Magistrala RS-485 LS03 ↔ GW-RP1 |
-| HV02 | 3770 | -11170 | 925 | — | GW-RP1 (RS-485); STOP ← SATEL OUT5 (C433); WIETRZENIE ← R-AUT/IO1.DO15 (C483) | C301 C433 C483 | U/UTP Cat.6 | 8 | Rekuperator AHU: Modbus RTU + wejście STOP (pożar/kominek) + puszka Option Box z wejściem przełącznika (styk bez napięcia, przewód do 30 m) |
+| HV02 | 3900 | -10947 | 1120 | — | GW-RP1 (RS-485); STOP ← SATEL OUT5 (C433); WIETRZENIE ← R-AUT/IO1.DO15 (C483) | C301 C433 C483 | U/UTP Cat.6 | 8 | Rekuperator AHU: Modbus RTU + wejście STOP (pożar/kominek) + puszka Option Box z wejściem przełącznika (styk bez napięcia, przewód do 30 m) |
 | DET08 | 7300 | -11800 | 1516 | — (SATEL) | Z48 | C439 | YTDY 6×0,5 | 14 | Czujka ciepła klasy A2 4-przewodowa — magazynek / serwis 2.07; uzasadnienie: urządzenia AHU, transformator PDLC i wzmacniacz audio w pomieszczeniu bez stałego pobytu (czujka ciepła — mniej fałszywych alarmów od kurzu) [rev2] • identyfikować przez PD/DET08 |
 | GN87 | 5640 | -10947 | 1050 | RP1-Q04 | stałe | C192 | YDYp 3×2,5 | pomiar | Ładowanie VAC i rezerwa obok bazy. Wspólna trasa C192. |
 | TS18 | 5950 | -10947 | 1500 | — (24 V z LS) | → LS03 strefa Z7 (sterujący, tylko grzanie) | PD2-TS18 | YTKSY 2×2×0,8 | pomiar | Czujnik temperatury strychu, strefa LS03.Z7 (pętla CO03.14), nastawa 16 °C, chłodzenie zablokowane na stałe |
@@ -33,9 +33,9 @@ KL14 i CZ6 do PG2. Ręczne włączenie ma priorytet na czas serwisu. GN46 dedyko
 
 | ID | PD09 XYZ | PD10 XYZ | Powód |
 | --- | --- | --- | --- |
-| PS24-RP1 | [7750, -10997, 1300] | [6900, -10900, 1400] | W szafie RP1, drzwi od strychu (P-250). Długość kabla do ponownego pomiaru. |
-| ZRZUT-RP1 | [8060, -10997, 1400] | [6850, -10900, 1600] | W szafie RP1, drzwi od strychu (P-250). Długość kabla do ponownego pomiaru. |
-| UP-RP1 | [7900, -10997, 1350] | [6300, -10900, 1400] | W szafie RP1, drzwi od strychu (P-250). Długość kabla do ponownego pomiaru. |
+| PS24-RP1 | [7750, -10997, 1300] | [6900, -11030, 1300] | W szafie RP1, natynkowej w strychu (P-251). Długość kabla do ponownego pomiaru. |
+| ZRZUT-RP1 | [8060, -10997, 1400] | [6850, -11030, 1450] | W szafie RP1, natynkowej w strychu (P-251). Długość kabla do ponownego pomiaru. |
+| UP-RP1 | [7900, -10997, 1350] | [6300, -11030, 1300] | W szafie RP1, natynkowej w strychu (P-251). Długość kabla do ponownego pomiaru. |
 | PG2a | [5210, -11420, 1735] | [5250, -11420, 1735] | Korytarz obsługi VAC, odsunięcie od CZ6 i wywiewu. Niski profil na skosie. |
 | PG2c | [8080, -11650, 1603] | [8020, -11420, 1735] | Światło przed CO03 i wschodnią częścią regału. |
 | KL14 | [5240, -10947, 1050] | [5240, -10797, 1050] | Po stronie klamki od holu. Strefa niska, światło przed wejściem na strych. |
@@ -66,14 +66,14 @@ Moc całej posadzki z dojściami 450 W, straty pokoju 205 W.
 
 [Arkusze](../../Instalacje_PD11.pdf) · [Osie i podejścia](../../Obliczenia_PD11.xlsx). Warianty urządzeń wymagają uzgodnienia.
 
-Szafa RP1 we wnęce ściany SP08, drzwi do strychu (P-250), IS-08.
+Szafa RP1 natynkowa na ścianie SP08 w strychu (P-251), IS-08.
 
-CO03 obsługiwany od strony strychu, IS-08. Centrala, skrzynki i kanały IS-12.
+CO03 obsługiwany od strony strychu, IS-08. Centrala, skrzynki i kanały IS-12, serwis i zabudowa IS-14.
 
-Centrala Q600 ERV bez odpływu skroplin, przed nią 1 m wolnego, pod nią kanały do tunelu w siedzisku holu. Trzy skrzynki ComfoWell 520 z tłumikami. CO03 w szafce na SP10. Szafa RP1 we wnęce SP08, przed nią 1 m wolnego. Bez chłodzenia posadzki.
+Centrala Q600 ERV, przed nią 1 m wolnego. Kanały i trzy skrzynki za panelami, serwis na IS-14. CO03 w szafce na SP10. Szafa RP1 natynkowa na SP08, przed nią 1 m wolnego. Bez chłodzenia posadzki.
 
 | Terminal | PW XY | PD10 XY | m³/h | Przewody |
 | --- | --- | --- | --- | --- |
-| W-2.07 | [6000.0, -12300.0] | [7000, -12560] | 30 | 1 × Ø90 okrągła w poddaszu |
+| W-2.07 | [6000.0, -12300.0] | [7000, -12880] | 30 | 1 × Ø90 okrągła w poddaszu |
 
 TS11 steruje strefą Z6 holu (CO03.01), TS18 strefą Z7 strychu (CO03.14) bez chłodzenia (P-246). Osiem wyjść LS03: zajęte Z1–Z7, wolne Z8.

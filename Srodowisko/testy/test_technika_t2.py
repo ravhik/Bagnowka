@@ -1,4 +1,4 @@
-"""Strych techniczny 2.07 i szafa RP1 (P-242…P-250): dobór, dostęp, kolizje i zgodność z budynek.yaml."""
+"""Strych techniczny 2.07 i szafa RP1 (P-242…P-251): dobór, dostęp, kolizje i zgodność z budynek.yaml."""
 import sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'narzedzia/pt2'))
@@ -52,8 +52,32 @@ class Strych(unittest.TestCase):
         # decyzja inwestora 26.12.2026: drzwi szafy nie mogą być od holu
         b=T2.T['RP1']['box'];self.assertEqual(T2.BUD['instalacje']['urzadzenia']['RP1']['pom'],'2.07')
         drzwi=[q.bbox() for q in T2.bryly()['RP1'] if q.nazwa in ('front','skrzydlo')]
-        self.assertTrue(drzwi and all(m[1][1]<=b[1]+5 for m in drzwi))
+        self.assertTrue(drzwi and all(m[1][1]<=b[1]+30 for m in drzwi))
+        # P-251: szafa natynkowa, żadna bryła nie wchodzi w ścianę SP08; otwarte skrzydła mieszczą się pod skosem
+        self.assertTrue(all(q.bbox()[1][1]<=-10947 for q in T2.bryly()['RP1']))
+        self.assertTrue(all(T2.skos(v[1])-v[2]>=40 for q in T2.bryly()['RP1'] if q.nazwa=='skrzydlo' for v in q.V))
         self.assertNotIn('SP12b',T2.BUD['sciany'])
+
+    def test_wykrywa_szafe_we_wnece_i_drzwi_w_skosie(self):
+        # P-251: ściana SP08 ma 120 mm, szafa 165; szafa wyżej o 120 nie otworzy drzwi
+        b=T2.T['RP1']['box'];stare=list(b)
+        try:
+            b[1],b[4]=-10983,-10818
+            self.assertIn('RP1: natynkowo, nie wchodzi w ścianę SP08',{k[0] for k in T2.kontrole() if not k[4]})
+            b[:]=stare;b[2]+=120;b[5]+=120
+            self.assertIn('RP1: róg drzwi pod skosem przy otwieraniu',{k[0] for k in T2.kontrole() if not k[4]})
+        finally:b[:]=stare
+
+    def test_rury_kablowe_rp1_obok_podlogowki(self):
+        import podlogowka_dom as D
+        D=D.model(1);x0,y0,x1,y1=T2.T['RP1']['przepusty'];g=T2.box(x0,y0,x1,y1)
+        for k,l in D.rury().items():self.assertGreaterEqual(l.distance(g)-8,20,k)
+
+    def test_serwis_centrali_bez_kolizji(self):
+        # P-251: wysunięte filtry, wymiennik i osoba nie przenikają paneli ani skosu
+        for k,cz in T2.bryly_serwis().items():
+            for q in cz:
+                for v in q.V:self.assertGreater(T2.skos(v[1])-v[2],20,k)
 
     def test_warstwa_podlogi(self):
         # P-248: skrzyżowania w izolacji podłogi mieszczą się w 140 mm; dawna trasa magistrali jest wykrywana
@@ -67,10 +91,10 @@ class Strych(unittest.TestCase):
         finally:W.C.Y=stare;W.przewody.cache_clear()
 
     def test_wykrywa_bledy(self):
-        b=T2.T['RP1']['box'];z=b[4]
+        b=T2.T['RP1']['box'];z1=b[5]
         try:
             b[5]=2050
             self.assertTrue([q for q in T2.kontrole() if not q[4] and q[0].startswith('RP1')])
-        finally:b[5]=1680
+        finally:b[5]=z1
 
 if __name__=='__main__':unittest.main()

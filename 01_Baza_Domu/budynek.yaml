@@ -268,7 +268,7 @@ instalacje:                         # elementy stałe instalacji sanitarnych i w
     RG:    {klasa: [IfcElectricDistributionBoard, DISTRIBUTIONBOARD], kond: 0, pom: "1.14", box: [135, -8230, 0, 635, -7030, 2350], opis: "T1 / E15.2 do uzgodnienia, 672 M, dwa pola", system: EL}
     RACK:  {klasa: [IfcCommunicationsAppliance, NETWORKAPPLIANCE], kond: 0, pom: "1.14", box: [135, -9190, 200, 835, -8590, 2250], opis: "T1 42U na cokole 200 z rewizją FO", system: EL}
     RPral: {klasa: [IfcElectricDistributionBoard, CONSUMERUNIT], kond: 0, pom: "1.03", box: [11860, -8244, 1000, 12025, -7694, 2100], opis: "RPral W5 na stelażu w szafce przy SW09, oddzielona od CO02. Hager FWB72M2 warunkowo, do oceny WE", system: EL}
-    RP1:   {klasa: [IfcElectricDistributionBoard, CONSUMERUNIT], kond: 1, pom: "2.07", box: [6100, -10983, 3810, 7150, -10822, 4910], opis: "Podrozdzielnica piętra RP1 we wnęce ściany działowej SP08, drzwi od strychu 2.07, od holu gładka ściana, univers 1050 × 1100 × 161, 336 M (P-250)", system: EL}
+    RP1:   {klasa: [IfcElectricDistributionBoard, CONSUMERUNIT], kond: 1, pom: "2.07", box: [6100, -11112, 3660, 7150, -10947, 4760], opis: "Podrozdzielnica piętra RP1, natynkowa na ścianie SP08 od strony strychu 2.07, univers 1050 × 1100 × 165, 336 M, H 430–1530, kable w cokole (P-251)", system: EL}
   piony:                            # rury [x, y, z0, z1, średnica]
     # Pion S1 wg inwestora 25.12.2026 (P-192): z 1.14 wprost do wnęki SP12a w holu 2.01. Kolejno: CO-Z, CO-P, ZW, CWU, CYR; średnice z otuliną.
     S1:    {rury: [[2820, -8690, 2450, 3090, 64], [2885, -8620, 2380, 3090, 64], [2940, -8690, 2230, 3090, 52], [3010, -8615, 2140, 3090, 60], [3075, -8615, 2050, 3090, 48]], obudowa: [2785, -8825, 3105, -8575], obudowa_z: [2800, 3000], kond: 0, pom: "1.14", system: ZW, opis: "Pion S1: 2 × 26 × 3 do CO03, ZW 25, CWU 20, CYR 16. Otwór w stropie 320 × 250 wspólny z przepustem kablowym T02, do zatwierdzenia przez konstruktora"}
@@ -289,7 +289,7 @@ instalacje:                         # elementy stałe instalacji sanitarnych i w
     R-N-2.06a: {d: 90, kond: 1, pom: "2.06", pkt: [[10585, -8369, 6402], [10585, -8250, 6402], [12300, -8250, 6402], [13000, -8020, 6160], [13760, -8020, 6160], [13760, -8700, 5970], [13760, -12900, 5970], [13400, -13500, 5970], [13400, -13900, 5970], [13400, -13900, 5895]], system: WM, opis: "Rura Ø90 N-2.06 (P-247)"}
     R-N-2.06b: {d: 90, kond: 1, pom: "2.06", pkt: [[10585, -8369, 6300], [10585, -8250, 6300], [12300, -8250, 6300], [13000, -8020, 6065], [13860, -8020, 6065], [13860, -8700, 5970], [13860, -13000, 5970], [13500, -13600, 5970], [13500, -13900, 5970], [13500, -13900, 5895]], system: WM, opis: "Rura Ø90 N-2.06 (P-247)"}
     R-W-2.03S: {d: 90, kond: 1, pom: "2.03", pkt: [[9470, -7880, 6020], [9470, -7960, 5830], [9470, -8145, 5830], [9470, -8145, 3545], [9550, -8145, 3545]], system: WM, opis: "Rura Ø90 W-2.03S (P-247)"}
-    R-W-2.07: {d: 90, kond: 1, pom: "2.07", pkt: [[3572, -12690, 3520], [3572, -12690, 4100], [7000, -12690, 4100], [7000, -12560, 4100]], system: WM, opis: "Rura Ø90 W-2.07 (P-247)"}
+    R-W-2.07: {d: 90, kond: 1, pom: "2.07", pkt: [[3572, -12690, 3520], [3572, -12690, 3830], [3700, -12965, 3995], [7000, -12965, 3995], [7000, -12884, 4015]], system: WM, opis: "Rura Ø90 W-2.07 (P-247)"}
     KOMINEK: {d: 120, kond: 0, pom: "1.09", pkt: [[13000, -17900, -150], [13000, -12900, -150], [12100, -12400, -150], [12100, -12400, 420]], system: KOMINEK, opis: "Powietrze do kominka Ø120 pod posadzką (PB A01)"}
 
 roznice_znane:

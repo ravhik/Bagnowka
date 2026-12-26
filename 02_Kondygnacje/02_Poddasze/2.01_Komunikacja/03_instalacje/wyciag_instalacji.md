@@ -31,7 +31,7 @@ KL15.1 K6 • KL15.2 krótko KN1+KN2, długo kinkiety KC1 i cokół H03.1. PIR06
 | GN88 | 3800 | -10797 | 600 | RP1-Q04 | stałe | PD2-GN88 | YDYp 3×2,5 | pomiar | 2P+Z z USB-C PD 30 W przy siedzisku |
 | KC1a | 3160 | -8900 | 1250 | RP1-Q01 | IO1.DO12 | PD2-KC1a | YDYp 3×1,5 | pomiar | Kinkiet do czytania z ruchomą głowicą 5 W, 2700 K, 350 lm, własny wyłącznik na oprawie, na obudowie pionu, między kanałami |
 | KC1b | 3160 | -10797 | 1250 | RP1-Q01 | IO1.DO12 | PD2-KC1b | YDYp 3×1,5 | pomiar | Kinkiet do czytania z ruchomą głowicą 5 W, 2700 K, 350 lm, własny wyłącznik na oprawie, południowy koniec siedziska |
-| H03.1 | 3653 | -9848 | 60 | RP1-Q01 | IO1.DO12 | PD2-H031 | YDYp 3×1,5 | pomiar | LED w cokole siedziska 1,9 m, 24 V 4,8 W/m, 2700 K, zasilacz 15 W za zdejmowanym frontem, świeci razem z KC1 |
+| H03.1 | 3653 | -9848 | 60 | RP1-Q01 | IO1.DO12 | PD2-H031 | YDYp 3×1,5 | pomiar | LED w cokole siedziska 1,9 m, 24 V 4,8 W/m, 2700 K, zasilacz 15 W za rewizją pionu na H 400, świeci razem z KC1 |
 
 ## Zmiany położenia wobec PD09
 
@@ -82,7 +82,7 @@ Moc całej posadzki z dojściami 505 W, straty pokoju 320 W.
 
 [Arkusze](../../Instalacje_PD11.pdf) · [Osie i podejścia](../../Obliczenia_PD11.xlsx). Warianty urządzeń wymagają uzgodnienia.
 
-Szafa RP1 otwiera się w strychu 2.07. W siedzisku H03 i pionie SP12a biegną kanały (IS-13), front zdejmowany. AP03 dostępny z pełnej posadzki. Sprawdzić pokrycie przy biurkach i TV przy zamkniętych drzwiach. Bez drugiego AP przed pomiarem. Transfer do 2.03 i 2.07, bez nawiewnika w holu.
+Szafa RP1 otwiera się w strychu 2.07. W siedzisku H03 i pionie SP12a biegną kanały (IS-13), zabudowa jest stała. AP03 dostępny z pełnej posadzki. Sprawdzić pokrycie przy biurkach i TV przy zamkniętych drzwiach. Bez drugiego AP przed pomiarem. Transfer do 2.03 i 2.07, bez nawiewnika w holu.
 
 
 TS11 steruje strefą Z6 holu (CO03.01), TS18 strefą Z7 strychu (CO03.14) bez chłodzenia (P-246). Osiem wyjść LS03: zajęte Z1–Z7, wolne Z8.

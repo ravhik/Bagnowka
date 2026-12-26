@@ -92,7 +92,7 @@ def kontrola():
             if a[0]==7 and k!='RP1':dodaj('strych • urządzenie / wyposażenie',k+' '+n,box(x,y,u,v).distance(pole(a)),100)
     for k,(i,g,x,y,z,*_) in pts.items():
         if i==7 and k not in ('PS24-RP1','ZRZUT-RP1','UP-RP1') and y>-11000:
-            dodaj('RP1 / osprzęt na ścianie',k,box(6080,560,7170,1700).distance(Point(x,z)),100)
+            dodaj('RP1 / osprzęt na ścianie',k,box(6100,0,7150,1530).distance(Point(x,z)),100)
     dodaj('H03 / przejście do drzwi 2.02',"D-2.02",4160-U('H03'),400)
     dodaj('H03 / okno O8','stałe pole ponad siedziskiem',900-M['H03'][6],400)
     for k,a in M.items():

@@ -1,10 +1,11 @@
-# Strych techniczny 2.07, kanały nad sufitem poddasza i szafa RP1 (P-242…P-250). Mm; x, y od 1/A (y ujemne na południe), h od gotowej posadzki +3,23.
+# Strych techniczny 2.07, kanały nad sufitem poddasza i szafa RP1 (P-242…P-251). Mm; x, y od 1/A (y ujemne na południe), h od gotowej posadzki +3,23.
 # Kontrole i bryły: Srodowisko/narzedzia/pt2/technika_t2.py, test: Srodowisko/testy/test_technika_t2.py.
 zrodla:
   centrala: "Zehnder ComfoAir Q, instrukcja instalatora: 725 × 570 × 850, 50 kg, króćce Ø180 wewn. / Ø200 zewn., 1 m wolnego przed frontem, moc 350 W, z nagrzewnicą wstępną 2620 W / 12,7 A"
   skrzynki: "Zehnder ComfoWell 520, karta 2024: tłumik CW-S 506 × 536 × 232,5; skrzynka CW-D 233 × 536 × 259; płyta CW-M 10 przyłączy; płyta końcowa CW-P 42; zalecane do 400 m³/h"
   rozdzielacz: "gabaryt wg Caleffi 668…S1, 13 wyjść: 900 mm, rozstaw 50, belki co 195; szafka 1000 × 500 × 110–150"
-  RP1: "Hager univers FWB74S: 1050 × 1100 × 161, 7 rzędów, 4 pola, 336 M, II klasa"
+  RP1: "Hager univers FWB74S, obudowa natynkowa: 1050 × 1100 × 161, po zamontowaniu 165, 7 rzędów, 4 pola, 336 M, IP44, II klasa"
+  serwis_centrali: "Zehnder ComfoAir Q, instrukcja użytkownika 5.5.3 i instalatora 8.3: filtry co 6 miesięcy, wymiennik co 4 lata, 1 m przed frontem"
 centrala:
   box: [3200, -11715, 330, 3770, -10990, 1180]     # front na wschód, rama h 330 bez kotew: pod centralą przechodzą trzy kanały (P-250)
   wersja: "ERV (wymiennik entalpiczny), nagrzewnica wstępna, orientacja L"
@@ -23,9 +24,9 @@ skrzynki:
 kanaly:
   ODA: {d: 200, iz: 25, q: 505, pkt: [[3623, -11125, 1180], [3623, -11125, 1620], [2950, -11125, 1620], [2950, -11620, 1407], [2950, -12000, 920], [2300, -12000, 920]], opis: "czerpnia ścienna, izolacja paroszczelna"}
   EHA: {d: 200, iz: 25, q: 505, pkt: [[3338, -11125, 1180], [3338, -11125, 1320], [2920, -11125, 1320], [2920, -11125, 157], [2920, -8729, 135], [2920, -8729, 2825], [2920, -9165, 2825], [5430, -9165, 2825], [5430, -9165, 4320]], opis: "wyrzut: tunel pod oknem, pion SP12a, nad jętki, dach; izolacja paroszczelna, spadek 1 % do odskraplacza pod pionem, skropliny Ø25 otworem S1 do 1.14"}
-  OKAP: {d: 200, iz: 5, q: 400, pkt: [[2910, -12270, -220], [2910, -12270, 115], [2895, -11900, 115], [2895, -11595, 115], [3558, -11595, 115], [3558, -8729, 137], [3558, -8729, 2825], [3558, -8890, 2825], [6330, -8890, 2825], [6330, -8890, 4320]], opis: "okap kuchni: tunel, pion SP12a, dach; wentylator na dachu, rewizja w 2.07"}
+  OKAP: {d: 200, iz: 5, q: 400, pkt: [[2910, -12270, -220], [2910, -12270, 115], [2895, -11900, 115], [2895, -11595, 115], [3558, -11595, 115], [3558, -8729, 137], [3558, -8729, 2825], [3558, -8890, 2825], [6330, -8890, 2825], [6330, -8890, 4320]], opis: "okap kuchni: tunel, pion SP12a, dach; wentylator na dachu, rewizja: korek trójnika X 3558 za cokołem centrali"}
   ETA: {d: 200, iz: 0, q: 505, pkt: [[3338, -11580, 1180], [3338, -11580, 1350], [3338, -11780, 1330], [3388, -11980, 1000], [3388, -12270, 1000], [4400, -12270, 1000], [4400, -12270, 200], [4400, -12698, 200], [4250, -12698, 200]], opis: "wywiew: trójnik ETA-P, trójnik nad WP, dalej do WG"}
-  SUP: {d: 200, iz: 0, q: 505, pkt: [[3623, -11580, 1180], [3623, -11580, 1350], [3623, -11780, 1330], [4028, -11980, 1000], [4028, -11980, 809]], opis: "nawiew: trójnik SUP-P, dalej do NP"}
+  SUP: {d: 200, iz: 0, q: 505, pkt: [[3623, -11580, 1180], [3623, -11580, 1350], [3623, -11780, 1330], [3623, -11980, 1225], [4028, -11980, 1225], [4028, -11980, 809]], opis: "nawiew: trójnik SUP-P, dalej do NP"}
   SUP-P: {d: 160, iz: 0, q: 205, pkt: [[3623, -11580, 1275], [3623, -11365, 1275], [2953, -11365, 1275], [2953, -11365, 90], [3358, -11365, 90], [3358, -8659, 90], [3358, -8659, 2790], [3358, -8080, 2790], [7300, -8080, 2790], [7700, -8720, 2790], [9300, -8720, 2790], [9650, -8485, 2970], [9850, -8485, 2970]], opis: "nawiew poddasza do skrzynki NG"}
   ETA-P: {d: 125, iz: 0, q: 105, pkt: [[3338, -11580, 1260], [3117, -11580, 1260], [3117, -11580, 900], [3117, -11365, 900], [3117, -11365, 247], [3358, -11365, 247], [3358, -8816, 247], [3358, -8816, 2960], [3358, -7880, 2960], [3700, -7880, 2790], [11050, -7880, 2790], [11050, -7410, 2600], [11050, -7410, 2510]], opis: "wywiew łazienki 2.03 i sauny, tłumik Ø125 L 1000 przy X 6000–7000"}
 # Rury elastyczne Ø90 od skrzynki NG i trójnik sauny. Każda rura osobno; skrajne punkty nad zaworem.
@@ -40,16 +41,25 @@ rury90:
   N-2.06: [[[10585, -8369, 3172], [10585, -8250, 3172], [12300, -8250, 3172], [13000, -8020, 2930], [13760, -8020, 2930], [13760, -8700, 2740], [13760, -12900, 2740], [13400, -13500, 2740], [13400, -13900, 2740], [13400, -13900, 2665]],
            [[10585, -8369, 3070], [10585, -8250, 3070], [12300, -8250, 3070], [13000, -8020, 2835], [13860, -8020, 2835], [13860, -8700, 2740], [13860, -13000, 2740], [13500, -13600, 2740], [13500, -13900, 2740], [13500, -13900, 2665]]]
   W-2.03S: [[[9470, -7880, 2790], [9470, -7960, 2600], [9470, -8145, 2600], [9470, -8145, 315], [9550, -8145, 315]]]
-  W-2.07: [[[3572, -12690, 290], [3572, -12690, 870], [7000, -12690, 870], [7000, -12560, 870]]]
+  W-2.07: [[[3572, -12690, 290], [3572, -12690, 600], [3700, -12965, 765], [7000, -12965, 765], [7000, -12884, 785]]]
 # Zawory na końcu rury, nie w suficie: [x, y, h].
-zawory_boczne: {W-2.07: [7000, -12560, 870]}
+zawory_boczne: {W-2.07: [7000, -12880, 785]}
 nad_sufitem:
   jetki: {b: 180, h: [2500, 2690], y: [-10330, -6640]}   # 2 × 50 × 180 przy krokwi 80, osie jak K-1
   klapa: [10800, -9180, 11400, -8580]                    # 600 × 600 w suficie holu, między jętkami, tuż przy skrzynce NG
-  tunel: {x: [2785, 3680], y: [-10797, -8885], wierzch: 340, plyta: 22}     # siedzisko H03, wierzch równo z parapetem O8, front zdejmowany
+  tunel: {x: [2785, 3680], y: [-10797, -8885], wierzch: 340, plyta: 22}     # siedzisko H03, wierzch równo z parapetem O8, stała zabudowa
   pion: {x: [2785, 3678], y: [-8885, -8574]}             # wnętrze SP12a, od posadzki do sufitu
   sciany_h: {SP01: 2600}                                 # wierzch wieńca +5,83; pozostałe ściany nośne do połaci
   wyrzutnie: {min_od_krawedzi: 3000, krawedzie: "zachodnia X 2310 nad O8, południowa Y −13510 nad O6 i O7, północna Y −3460"}
+# Stała zabudowa z paneli 16 mm na zamkach ćwierćobrotowych (P-251). Kanały i skrzynki za panelami, front centrali odkryty.
+zabudowa:
+  front_x: [3772, 3788]                             # płaszczyzna przy froncie centrali
+  polnoc_y: [-11816, -11800]                        # panel komory skrzynek, X 3788–4570
+  wschod_x: [4554, 4570]                            # dwa panele do ścianki kolankowej
+  listwa: {y: [-12896, -12880], h: 690, x: [4554, 9271], podzial: 3}      # obudowa rury W-2.07 w kącie skosu i ścianki
+  luz_skosu: 10
+listwa_co: {od_sciany: 90, h: 225, odcinki: [[5090, -11037, 6098, -10949], [7152, -11037, 9273, -10949], [9185, -11418, 9273, -11039]]}     # biała osłona magistrali CO przy podłodze
+serwis_centrali: {filtr: [500, 190, 28], wymiennik: [500, 360, 480]}      # długość wysuwu, szerokość, wysokość; odczyt z rysunków instrukcji, ok.
 rozdzielacz:
   box: [9125, -12420, 300, 9275, -11420, 800]
   obwody: 13
@@ -59,9 +69,12 @@ rozdzielacz:
   LS03: [9180, -11920, 900]
   serwis: [8125, -12420, 9125, -11420]
 RP1:
-  box: [6100, -10983, 580, 7150, -10822, 1680]      # wnęka w ścianie działowej SP08, drzwi w strychu 2.07; od holu zamknięta 2 × GK 12,5 w licu ściany (P-250)
-  otwor: [6080, 0, 7170, 2009]                      # x0, h0, x1, h1: otwór w murze od stropu do skosu, wypełnienie GK na profilach
-  serwis: [6100, -11983, 7150, -10983]              # 1 m w strychu przed szafą
+  box: [6100, -11112, 430, 7150, -10947, 1530]      # natynkowo na pełnej ścianie SP08 (silikat 120), bez wnęki i otworu; drzwi pod skosem (P-251)
+  drzwi: 525                                        # skrzydło; przy otwieraniu róg dochodzi do y −11637
+  cokol: [6100, -11112, 0, 7150, -10947, 430]       # osłona kabli pod szafą, płyta czołowa zdejmowana
+  przepusty: [6200, -11000, 7050, -10950]           # jeden rząd rur osłonowych z podłogi, przy ścianie
+  odsadzka_co: {x: [6104, 7146], od_sciany: 58}     # magistrala CO omija rury kablowe od strony strychu
+  serwis: [6100, -12112, 7150, -11112]              # 1 m w strychu przed szafą
   pola: 4
   rzedy: 7
   modulow: 336
