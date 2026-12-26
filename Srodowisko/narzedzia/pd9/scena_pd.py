@@ -47,7 +47,7 @@ for k,a in eq.items():
  x,y,z,u,v,w=a['box'];put(k,[pudlo(x,u,y,v,z,w,'len',r=6)],3230)
  if k=='RP1':put('PD-RP-F',rp,3230)
 for k,p in B.d['instalacje']['kanaly'].items():
- if p['kond']==1 and not (os.environ.get('BAG_PD10')=='1' and k!='OKAP'):put(k,[rura(p['pkt'],p['d']/2,'ocynk')],3230)
+ if p['kond']==1 and os.environ.get('BAG_PD10')!='1':put(k,[rura(p['pkt'],p['d']/2,'ocynk')],3230)
 if os.environ.get('BAG_PD10')=='1':
  for k,cc in BRYLY.items():
   if k.startswith('K-'):put('EQ.'+k,cc)

@@ -16,9 +16,11 @@ class PD11(unittest.TestCase):
         from shapely.geometry import LineString, box
         r = Path(__file__).resolve().parents[2] / "01_Baza_Domu"
         kom = [box(*q) for q in yaml.safe_load((r / "budynek.yaml").read_text("utf8"))["dach"]["komin"]["rdzen"]]
-        went = yaml.safe_load((r / "instalacje/poddasze_co_PD11.yaml").read_text("utf8"))["wentylacja"]
+        T = yaml.safe_load((r / "instalacje/strych_techniczny.yaml").read_text("utf8"))
+        went = {k: q for k, v in T["rury90"].items() for q in v}
+        went |= {k: v["pkt"] for k, v in T["kanaly"].items()}
         for k, q in went.items():
-            l = LineString([(x, -abs(y)) for x, y in q])
+            l = LineString([p[:2] for p in q])
             self.assertGreaterEqual(min(l.distance(b) for b in kom) - 45, 150, k)
 
     def test_sciany_i_piony(self):
@@ -53,7 +55,7 @@ class PD11(unittest.TestCase):
         # P-202: przepust ma pole bez rur, a kanał nie wchodzi w centralę ani skrzynki
         u=BUD['instalacje'];K=u['kanaly']['OKAP']
         P=yaml.safe_load((ROOT/'01_Baza_Domu/instalacje/podlogowka_poddasze.yaml').read_text('utf8'))['przejscia']
-        self.assertTrue(any(box(*v[:4]).covers(LineString([K['pkt'][0][:2],[2870,-12270]])) for v in P))
+        self.assertTrue(any(box(*v[:4]).covers(LineString([K['pkt'][0][:2],[2910,-12270]])) for v in P))
         trasa=LineString([q[:2] for q in K['pkt']]).buffer(K['d']/2)
         for n in ('AHU','WP','NP','WG','NG','CO03'):
             x,y,_,x2,y2,_=u['urzadzenia'][n]['box']

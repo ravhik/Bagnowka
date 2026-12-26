@@ -22,6 +22,6 @@ Instalacje sanitarne: Nawiew 40 m³/h. Zweryfikować opór wykończenia i dodatk
 
 ## Komplet instalacji · 25.12.2026
 
-- Podłogówka: [CO-2.05](03_instalacje/CO-2.05_Podlogowka.pdf), pętle CO03.09, CO03.10, rewizja 2. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
+- Podłogówka: [CO-2.05](03_instalacje/CO-2.05_Podlogowka.pdf), pętle CO03.09, CO03.10, rewizja 3. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
 - Woda, kanalizacja i wentylacja: [IS-2.05](03_instalacje/IS-2.05.pdf), rewizja 2, bez rur ogrzewania.
 - Zestawienie pokoi: [Komplet_instalacji](../../Komplet_instalacji.md).

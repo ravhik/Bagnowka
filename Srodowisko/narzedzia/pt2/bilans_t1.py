@@ -148,7 +148,8 @@ def transfer(cfg=C):
     gora=yaml.safe_load((ROOT/'01_Baza_Domu/instalacje/poddasze_co_PD11.yaml').read_text('utf8'))['magistrale_co']
     for k,line in gora.items():
         measures.append((trial.distance(LineString([(x,-y) for x,y in line])),'magistrala CO03',k))
-    for k,_,_,s in list(wb['Osie instalacji'].values)[1:]:
+    for k,w,_,s in list(wb['Osie instalacji'].values)[1:]:
+        if w=='S-WENT-KANAL':continue                    # P-247: kanały poddasza biegną w obudowie i nad sufitem, nie w podłodze
         pts=[list(map(int,p)) for p in re.findall(r'(\d+),(-?\d+)',s)]
         if len(pts)>1:measures.append((trial.distance(LineString(pts)),'osie',k))
     wb.close()

@@ -54,6 +54,7 @@ def structure(r,sc,i=0):
   r.lam([(9550,-9100),(6010,-9100),(6220,-9000)],'A-SCHODY')
  if i in (0,1,6,7):
   for k,o in eq.items():
+   if k=='NG' and os.environ.get('BAG_PD10')=='1':continue      # nad sufitem holu, IS-13
    if o['kond']==1 and (i==0 or o['pom']==room(i)):
     x,y,z,u,v,h=o['box'];p=box(x,y,u,v);r.wielokat(p,Z);r.tekst(k, p.centroid.coords[0],1.9,sc,gr=True,tlo=True)
 def furnish(r,sc,i,style):

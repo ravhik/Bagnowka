@@ -36,12 +36,26 @@ class Podlogowka(unittest.TestCase):
         for k in (0, 1):
             r = list(M.model(k).rury().items())
             self.assertEqual([a for a, g in r if not g.is_simple], [])
-            self.assertEqual([(a, b) for i, (a, g) in enumerate(r) for b, h in r[i + 1:] if g.distance(h) < 39.5], [])
+            szereg = {frozenset((q, s["d"]["szereg"])) for q, s in M.model(k).petle().items() if "szereg" in s["d"]}      # stykają się w złączu
+            self.assertEqual([(a, b) for i, (a, g) in enumerate(r) for b, h in r[i + 1:] if g.distance(h) < 39.5 and frozenset((a, b)) not in szereg], [])
+            self.assertEqual(M.model(k).skrzyzowania(), [])
 
     def test_wykrywa_skrzyzowanie(self):
         x = {"A": LineString([(0, 0), (1000, 0)]), "B": LineString([(500, -300), (500, 300)])}
         with mock.patch.object(M, "rury", lambda: x):
             self.assertTrue(M.skrzyzowania())
+
+    def test_dojscia_poddasza_drzwiami(self):
+        """P-249: hol i pokój 2.02 przez D-2.07, reszta przez siłownię i D-2.06; południe siłowni tunelem za ścianką."""
+        P = M.model(1)
+        o = P.BUD["otwory"]
+        for n, k in (("D-2.07", {"01", "02", "03", "06"}), ("D-2.06", {"04", "05", "07", "08", "09", "10"})):
+            b = C.box(*o[n]["rect"])
+            self.assertEqual({q[-2:] for q, (z, p, *_) in P.dojscia().items() if z.intersects(b) and p.intersects(b)}, k)
+        belka = C.box(*next(v[:4] for v in P.D["przejscia"] if "Poz-0.1" in v[4]))
+        for q, (z, p, *_) in P.dojscia().items():
+            self.assertFalse(z.intersects(belka) or p.intersects(belka), q)
+        self.assertEqual(P.obwody(), 13)
 
     def test_garaz_rzadziej(self):
         self.assertTrue(all(s["Tb"] == 300 for s in M.petle().values() if "1.15" in s["pom"]))

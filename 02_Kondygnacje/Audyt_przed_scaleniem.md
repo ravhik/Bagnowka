@@ -31,7 +31,7 @@ Oznaczenia: **TAK** zaakceptowane przez inwestora, **CZĘŚĆ** zaakceptowane ty
 | 2.04 Pokój syna | NIE | po akceptacji | rezygnacja z okna O10c |
 | 2.05 Pokój syna | NIE | po akceptacji | obudowa słupa |
 | 2.06 Siłownia | NIE | po decyzjach | wyciąg T04 i strop, lista sprzętu |
-| 2.07 Strych techniczny | NIE | po akceptacji | wniesienie centrali Q600, warstwa pod krokwiami na rury Ø90 |
+| 2.07 Strych techniczny | NIE | po akceptacji | wniesienie centrali Q600; kanały na jętkach i dwa przejścia przez dach (K-24, K-25) |
 | Ogród i teren (E6 rev. J) | NIE | po akceptacji | winorośl a pies, drzewo przed oknem 1.04, nawiezienie terenu |
 
 ## 2. Co powstało bez nadzoru inwestora

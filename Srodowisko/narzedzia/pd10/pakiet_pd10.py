@@ -98,7 +98,7 @@ def publikuj():
     arkusz('Ruch','Pokój|Sytuacja|Start|Koniec|Dysk mm|Próba 600',ruch,[11,62,23,23,16,18])
     arkusz('Ergonomia','Pokój|Próba|Wynik|Uwagi',[[room(i),*a] for i,r in miary.items() for a in r],[15,45,20,85])
     arkusz('Powietrze','ID|Rodzaj|m³/h|Ø90|X PW|Y PW|X PD10|Y PD10|H|Oś trasy m',[
-        [k,a['rodzaj'],a['q'],a['rury'],*next(v['xy'] for v in ins['vent'] if v['pom']==a['pom']),*a['xy'],315 if k.endswith('S') else round(H(*a['xy'],int(k[5]))),round(LineString(SYSTEM['wentylacja'][k]+[a['xy']]).length/1000,2)] for k,a in V.items()],[21,18,14,12,14,14,14,14,14,20])
+        [k,a['rodzaj'],a['q'],a['rury'],*next(v['xy'] for v in ins['vent'] if v['pom']==a['pom']),*a['xy'],315 if k.endswith('S') else BOCZNE[k][2] if k in BOCZNE else round(H(*a['xy'],int(k[5]))),round(LineString(next(l for n,_,l in trasy() if n==k)).length/1000,2)] for k,a in V.items()],[21,18,14,12,14,14,14,14,14,20])
     arkusz('Podejścia KS1','ID|X PW|Y PW|X PD10|Y PD10|DN PW|mm trasy|mm przy 2%|Oś w rzucie PD10',[
         [k,*a['xy'],*q[0],a['dn'],round(LineString(q).length),round(LineString(q).length*.02,1),str(q)] for k,q in SYSTEM['odpływy'].items() for a in ins['fix'] if a['id']==k],[16,14,14,14,14,14,18,20,72])
     arkusz('Geometria','Kontrola|ID|Wynik|Minimum|Ocena',wyniki,[40,35,20,21,17])

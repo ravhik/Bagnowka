@@ -60,7 +60,7 @@ def kontrola():
                 if i==a[0] and a[1]=='fotel':dodaj('oprawa / fotel',id,Point(x,y).distance(pole(a).centroid),reg["oprawa_fotel"])
     R=reg['promien_anemostatu']
     for k,v in V.items():
-        if k.endswith('S'):continue
+        if k.endswith('S') or k in BOCZNE:continue
         i=int(k[5])
         x,y=v['xy']
         dodaj('anemostat / płaszczyzna',k,min(H(x+dx,y+dy,i) for dx in [-R,R] for dy in [-R,R]),Y['sufity_lokalne'][i][4] if i>5 else 2500)

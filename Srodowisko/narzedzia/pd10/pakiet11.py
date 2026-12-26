@@ -11,7 +11,7 @@ def ark(n,k,wiersze,w):
     x.arkusz(n,k,[[round(a,3)if isinstance(a,float) else a for a in row] for row in wiersze],w)
 def publ():
     ark('PD11','Bagnówka  /  26.12.2026|Sanitarne poddasza bez ogrzewania podłogowego • projekt do uzgodnień',[
-        ['Zakres','IS-2.xx woda, odpływy i powietrze w pokojach, IS-08 szafa RP1 i CO03, IS-09 sauna, IS-10 WOD-KAN, IS-11 wentylacja, IS-12 strych techniczny.'],
+        ['Zakres','IS-2.xx woda, odpływy i powietrze w pokojach, IS-08 szafa RP1 i CO03, IS-09 sauna, IS-10 WOD-KAN, IS-11 wentylacja, IS-12 strych techniczny, IS-13 kanały nad sufitem.'],
         ['Ogrzewanie','Pętle, dojścia, moc i nastawy są wyłącznie na arkuszach CO-2.01…CO-2.07 rew. 2.'],
         ['Źródła','K-2 i K-18, budynek.yaml, dane pokoi PD10, WK-02, W-02.'],
         ['Osie','X/Y zgodne z 1/A w mm.'],
@@ -28,7 +28,7 @@ def publ():
     for k,w,g in sieci():
         if w!='S-WENT-KANAL' or k[:2]not in ('N-','W-'):continue
         q={'N-2.03S':25,'W-2.03':75}.get(k,V.get(k,{}).get('q'))
-        n=math.ceil(q/30)
+        n=1 if k=='W-2.03' else math.ceil(q/30)      # W-2.03: jeden kanał ETA-P Ø125
         wm.append([k,*g.coords[-1],V.get(k,{}).get('q',0),q,n,q/n,g.length/1000,g.length*n/1000])
     ark('Powietrze','ID|X|Y|PW m³/h|PD11 m³/h|Tory|m³/h na tor|Oś m|Tory m w rzucie',wm,[20,14,14,14,15,13,16,14,18])
     dest=POD/'Obliczenia_PD11.xlsx'
@@ -36,7 +36,7 @@ def publ():
     print(len(x.wb.sheetnames),'tabel')
     laczny=pdf.open()
     toc=[]
-    for n in [*[room(i) for i in range(1,8)],'08','09','10','11','12']:
+    for n in [*[room(i) for i in range(1,8)],'08','09','10','11','12','13']:
         nr='IS-'+n
         folder=(DIR[int(n[-1])]/'03_instalacje' if n.startswith('2.') else POD/'Detale_PD11')
         folder.mkdir(exist_ok=True)
@@ -53,7 +53,7 @@ def publ():
                 if u.intersects(v):
                     assert (u&v).get_area()<=min(u.get_area(),v.get_area())*.32,(nr,i,j)
             laczny.insert_pdf(doc)
-            opis=pokoje[int(n[-1])]['nazwa'] if n.startswith('2.') else {'08':'RP1 i CO03','09':'Sauna','10':'Woda i kanalizacja','11':'Wentylacja i skropliny','12':'Strych techniczny'}[n]
+            opis=pokoje[int(n[-1])]['nazwa'] if n.startswith('2.') else {'08':'RP1 i CO03','09':'Sauna','10':'Woda i kanalizacja','11':'Wentylacja i skropliny','12':'Strych techniczny','13':'Kanały nad sufitem'}[n]
             toc.append([1,nr+'    /    '+opis,len(laczny)])
     laczny.set_toc(toc)
     laczny.save(POD/'Instalacje_PD11.pdf',garbage=4,deflate=True)

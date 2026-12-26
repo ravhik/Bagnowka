@@ -56,11 +56,11 @@ Obowiązuje arkusz CO-2.06. Wartości z tego samego modelu.
 
 | Pętla | T mm | Długość m | Przepływ l/min | ΔT K | Δp kPa | Moc pola W |
 | --- | --- | --- | --- | --- | --- | --- |
-| CO03.11 | 200 | 77.7 | 0.72 | 8 | 1.8 | 484 |
-| CO03.12 | 200 | 80.1 | 0.7 | 8 | 1.8 | 471 |
-| CO03.13 | 200 | 30.7 | 0.6 | 8 | 0.6 | 216 |
+| CO03.11 | 200 | 74.7 | 0.75 | 8 | 1.8 | 479 |
+| CO03.12 | 200 | 90.3 | 1.34 | 8 | 7.5 | 467 |
+| CO03.13 | 200 | 90.3 | 1.34 | 8 | 7.5 | 163 |
 
-Moc całej posadzki z dojściami 1201 W, straty pokoju 903 W.
+Moc całej posadzki z dojściami 1158 W, straty pokoju 903 W.
 
 ## Woda, kanalizacja i wentylacja PD11
 

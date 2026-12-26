@@ -232,7 +232,23 @@ def _esowanie(p, d, n, b, k=8):
 def dojscia():
     """{pętla: (zasilanie, powrót, R_min, węzły)}."""
     S = petle()
-    return {k: (*_para(S[k], D["trasy"][k]), D["trasy"][k]) for k in S}
+    out = {k: (*_para(S[k], D["trasy"][k]), D["trasy"][k]) for k in S}
+    for k, s in S.items():
+        if s["d"].get("szereg"):                      # dwie pętle na jednym obwodzie: powrót pierwszej skręca w zasilanie drugiej
+            n = s["d"]["szereg"]
+            (z, p, r, t), (z2, p2, r2, t2) = out[k], out[n]
+            x, y = z2.coords[-1][0], p.coords[0][1]
+            x = max(q[0] for q in list(z2.coords)[:len(z2.coords) // 2] + [z2.interpolate(.6, normalized=True).coords[0]])
+            p = LineString([(x + R, y)] + [q for q in p.coords if q[0] > x + R + 1])
+            luk = [(x + R * (1 - math.sin(a)), y - R * (1 - math.cos(a))) for a in (math.pi / 2 * i / 8 for i in range(9))]
+            z2 = LineString([*luk, *[q for q in z2.coords if q[1] < y - R - 1 and q[0] > x - 1]])
+            out[k], out[n] = (z, p, r, t), (z2, p2, r2, t2)
+    return out
+
+
+def obwody():
+    """Liczba wyjść rozdzielaczy: pętle w szeregu zajmują jedno."""
+    return len(petle()) - sum("szereg" in s["d"] for s in petle().values())
 
 
 @lru_cache(None)
@@ -255,6 +271,11 @@ def skrzyzowania(gr=39.5):
     r, o = rury(), []
     for a, b in itertools.combinations(r, 2):
         x = r[a].distance(r[b])
+        sz = {q: d["szereg"] for q, d in D["petle"].items() if "szereg" in d}
+        if b == sz.get(a) or a == sz.get(b):                                  # rury jednego obwodu stykają się w miejscu połączenia
+            k = b if b in sz else a
+            wezel = Point(dojscia()[k][1].coords[0]).buffer(170)
+            x = r[a].difference(wezel).distance(r[b].difference(wezel))
         if x < gr:
             c = r[a].intersection(r[b].buffer(gr)).representative_point()
             o.append((a, b, round(x), round(c.x), round(c.y)))
@@ -284,6 +305,8 @@ def obliczenia():
         z, p, rm, _ = DJ[k]
         L_pok, L_doj = s["rura"].length / 1000, (z.length + p.length) / 1000 + 2 * PODEJSCIE
         L_pok -= sum(s["ciecie"]) / 1000
+        if s["d"].get("szereg") or k in [q["d"].get("szereg") for q in S.values()]:
+            L_doj -= PODEJSCIE                                         # jedna z dwóch rur nie idzie do rozdzielacza
         A = s["pole"].area / 1e6
         o = OZC[s["pom"][0]]
         T = s["Tb"] / 1000
@@ -305,6 +328,12 @@ def obliczenia():
         Q = min(moc, max(phi, 1))
         G = max(Q * 1.08 / (1.163 * sig), 36.)         # kg/h; dodatek 8 % na dół jak w PD11, minimum nastawy 0,6 l/min
         wyn[k] = dict(R_lb=R_lb, L_pok=L_pok, L_doj=L_doj, L=L_pok + L_doj, A=A, T=s["Tb"], ti=o["ti"], phi=phi, moc=moc, sig=sig, ts=ts, ts_max=ts_max, G=G, lpm=G / 60, dp=PW.dp_pipe(G, L_pok + L_doj) / 1000 * 1.2, R_min=min(rm, s["R_min"]))
+    for k, s in S.items():
+        if s["d"].get("szereg"):
+            a, b = wyn[k], wyn[s["d"]["szereg"]]
+            L, G = a["L"] + b["L"], a["G"] + b["G"]
+            for o in (a, b):
+                o.update(L=L, G=G, lpm=G / 60, dp=PW.dp_pipe(G, L) / 1000 * 1.2)
     return wyn
 
 
@@ -386,7 +415,7 @@ def kontrole():
         r = unary_union([box(*q) for q in s["rdzen"]])
         for k, t, g in lin:
             x = g.intersection(r.difference(otw))
-            if x.length > 1 and not (s["klasa"] == "dzialowa" and tul.buffer(2).covers(x)):
+            if x.length > 1 and not (s["klasa"] in ("dzialowa", "gk") and tul.buffer(2).covers(x)):
                 d("ŚCIANA", f"dojście {k}{t} przez {s.get('opis', '')} ({s['klasa']})", f"{x.length:.0f} mm", False)
     for k, t, g in lin:
         x = g.distance(przejscia())

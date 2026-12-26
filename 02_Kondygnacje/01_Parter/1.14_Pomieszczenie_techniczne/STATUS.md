@@ -12,7 +12,7 @@
 ## Warunki
 
 - Dane T1 są w `pokoj.yaml`. Każdy PDF ma obok DWG.
-- Pompa P1: 1,6 m³/h przy 3,8 m. Obliczeniowo 1,50 m³/h: CO01 516, CO02 396, CO03 585 l/h (P-214). Punkt pracy potwierdza projektant sanitarny.
+- Pompa P1: 1,6 m³/h przy 3,8 m. Obliczeniowo 1,51 m³/h: CO01 516, CO02 396, CO03 596 l/h (P-214, P-249; na IS-1.14_T1 jeszcze 585, dobór bez zmian). Punkt pracy potwierdza projektant sanitarny.
 - Przed betonowaniem konstruktor potwierdza otwór pionu S1 320 × 250 w stropie.
 
 ## Komplet instalacji · 25.12.2026

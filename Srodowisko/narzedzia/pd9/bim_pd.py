@@ -15,6 +15,9 @@ def build():
  f.element('IfcPlate','USERDEFINED','PD-RP-F','Drzwi i rama szafy RP1',f.rep(rp),pom=eq['RP1']['pom'],dane=dict(Zrodlo='P-243'))
  for k,v in localpanels.items():
   f.element('IfcCovering','CEILING','SUF-'+Y['rewizja']+'-'+k,'Płaskie pole instalacyjne',f.rep([v]),pom=room(int(k[0])),dane=dict(Zrodlo=Y["rewizja"]))
+ if os.environ.get('BAG_PD10')=='1':
+  import technika_t2
+  f.element('IfcCovering','CLADDING','OB-2.01','Obudowa kanałów nad siedziskiem H03, spód +2205',f.rep(przesun(technika_t2.obudowa_siedziska(),(0,0,3230))),pom=room(1),dane=dict(Zrodlo='P-247'))
  from collections import defaultdict
  systems=defaultdict(list)
  for k,cc in parts.items():

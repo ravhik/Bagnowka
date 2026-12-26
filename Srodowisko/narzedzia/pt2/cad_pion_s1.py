@@ -163,7 +163,7 @@ def arkusz():
     y = r.tabela(X, 548, [("Rura", 22), ("Wymiar", 62), ("Ø z otuliną", 32), ("X", 28), ("Y", 28), ("Poziom w 1.14", 40), ("Prowadzi do", 175)],
                  [(k, D["rury"][k], d, x, y_, f"+{z0}", D["cel"][k]) for k, (x, y_, z0, _, d) in zip(W, S1["rury"])], 2.4, 1.3, "Rury w pionie, osie w mm") - 9
     L = {n: sum(abs(b[0] - a[0]) + abs(b[1] - a[1]) for a, b in zip(q, q[1:])) / 1000 for n, q in Y("poddasze_co_PD11.yaml")["magistrale_co"].items()}
-    for t, s in (("Przebieg", "Rury wychodzą z kotłowni 1.14 pionowo przez strop i wchodzą do obudowanej wnęki SP12a w holu 2.01. Od wnęki biegną w izolacji podłogi: para 26 × 3 przez drzwi D-2.07 do rozdzielacza CO03, woda przez drzwi D-2.02 i ściankę SP02 do łazienki 2.03."),
+    for t, s in (("Przebieg", "Rury wychodzą z kotłowni 1.14 pionowo przez strop i wchodzą do obudowanej wnęki SP12a w holu 2.01. Od wnęki biegną w izolacji podłogi: para 26 × 3 przez drzwi D-2.07, dalej po ścianach strychu na H 100 i 180 do rozdzielacza CO03 (P-248), woda przez drzwi D-2.02 i ściankę SP02 do łazienki 2.03."),
                  ("Spiżarnia", "Pion, obudowa i odsadzka nad drzwiami znikają z 1.13. Otwór 300 × 250 przy (5450; −8730) z PW IS nie jest potrzebny."),
                  ("Otwór w stropie", "Prostokąt X 2785…3105, Y −8825…−8575, wspólny z czterema osłonami kablowymi Ø75 projektu T1. Leży poza belkami Poz-0.3 i Poz-0.5 oraz trzpieniem T-0.2. Zostawić przed betonowaniem. Zbrojenie krawędzi i zgodę określa konstruktor."),
                  ("Kable i woda", "Kable prowadzić w południowej części otworu, rury w północnej. Rozdzielić płytą. Osłony T02 przesunąć o 15 mm na wschód, żeby zmieściły się w otworze. Pod rurami nie prowadzić koryt bez osłony."),

@@ -125,7 +125,7 @@ def wm():
             r.opis(k+' / skropliny',l.interpolate(.62,normalized=True).coords[0] if k=='W17' else l.coords[-1],25,2.2,w)
         if w!='S-WENT-KANAL':continue
         if not k.startswith(('W-','N-')):
-            r.linie(l,w,lineweight=35)
+            r.linie(l,w,color=5 if k=='SUP-P' else 30 if k!='OKAP' else 8,lineweight=35)
             r.opis(k,l.coords[0],25,2.1,w)
             continue
         col=5 if k.startswith('N-') else 30
@@ -144,12 +144,12 @@ def wm():
     for k,w,g in sieci():
         if w!='S-WENT-KANAL' or k[:2] not in ('W-','N-'):continue
         q={'N-2.03S':25,'W-2.03':75}.get(k,V.get(k,{}).get('q'))
-        rows.append([k,q,math.ceil(q/30),pl(g.length/1000)])
-    y=tab(r,649,520,'01     /     Osie w rzucie bez pionów','ID|m³/h|Tory|L osi m',[55,39,33,45],rows)
+        rows.append([k,q,'Ø125' if k=='W-2.03' else f'{math.ceil(q/30)} × Ø90',pl(g.length/1000)])
+    y=tab(r,649,520,'01     /     Osie w rzucie bez pionów','ID|m³/h|Rury|L osi m',[55,39,33,45],rows)
     for t,b in [('02    /    Zmiana W-02','Wariant A01 z osobnym nawiewem świeżym 25 i wyciągiem 30 m³/h w saunie. Wyciąg łazienki 75 m³/h. Pozostałe wartości z PW. Z 2.01 do parteru schodami nadal 70 m³/h.'),
-        ('03    /    Przestrzeń techniczna','Osie wiązek do uzgodnienia z więźbą. Rozdzielić wysokości przy skrzyżowaniach. Nie umieszczać kanałów w stropie ani pod nadciągiem. Uzgodnić przejścia przez SP01 i dach z WK. Bez podwieszeń. Nie ciąć elementów więźby.'),
+        ('03    /    Przestrzeń techniczna','Kanały leżą w wolnej przestrzeni nad jętkami, pod kalenicą. Nie ma ich w skosie ani w wełnie. Droga ze strychu, przekroje i klapa na IS-13. Przejścia przez dach uzgodnić z WK. Nie ciąć elementów więźby.'),
         ('04    /    Centrala','Q600 ERV w 2.07, bez odpływu skroplin. Wywiew sauny w stali do miejsca o potwierdzonej temperaturze. Wymaga zgody producenta centrali. Zweryfikować 505 m³/h przy rzeczywistych oporach, tłumiki, czerpnię i wyrzutnię.'),
-        ('05    /    Skrzynki','Cztery zestawy ComfoWell 520 z tłumikami: WP i NP dla parteru, WG dla parteru i poddasza, NG dla poddasza. Dobór, rzut i widoki na IS-12.'),
+        ('05    /    Skrzynki','Cztery zestawy ComfoWell 520 z tłumikami. W strychu WP, NP i WG dla parteru, IS-12. Nad sufitem holu NG dla poddasza, IS-13.'),
         ('06    /    Split W17','W bruździe SP07 do podłogi 2.05, dalej w ociepleniu do ściany wschodniej przy Y −10025. PVC 32, spadek co najmniej 1 %, wylot nad opaską żwirową. Szczegóły na IS-K2 i IS-K3.'),
         ('07    /    Odbiór','Próba wodna odpływu W17, regulacja anemostatów przy zamkniętych drzwiach, odczyt na każdej gałęzi, pomiar hałasu i temperatury pod ławą. Odbiornik skroplin W17 potwierdzić przed montażem.')]:
         y=dodaj(r,649,y,t,b,172)

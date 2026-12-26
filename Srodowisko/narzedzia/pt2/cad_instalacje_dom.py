@@ -33,6 +33,8 @@ REW = {"CO": "2", "IS": "1"}                  # CO rew. 2 i IS rew. 1: rozdziela
 REW_ARK = {**{f"CO-{p}": "3" for p in ("1.01", "1.10", "1.11", "1.12", "1.13", "1.14", "2.01")}, "CO-2.07": "4", **{f"IS-{p}": "2" for p in ("1.01", "1.10", "1.12", "1.13", "1.14", "1.15")}, "IS-1.11": "4", "IS-1.07": "3", "CO-2.03": "3", "IE-1.02": "6", "IE-1.03": "2", "IE-1.05": "1", "IE-1.06": "6", "CO-1.06": "3", "IS-1.06": "2", "CO-1.07": "3", "IE-1.07": "6", "IE-1.09": "2", "IE-1.10": "5", "IE-1.11": "3", "IE-1.15": "2"}                                 # późniejsze rewizje pojedynczych arkuszy: P-202 okap, P-203 otwór D4, D1–D5 + rev. 5
 for _p in ("1.01", "1.03", "1.04", "1.05", "1.06", "1.07", "1.08", "1.09", "1.10", "1.11", "1.12", "1.14"):      # P-244: nowe skrzynki w 2.07, inne długości i początki kanałów
     REW_ARK[f"IS-{_p}"] = str(int(REW_ARK.get(f"IS-{_p}", REW["IS"])) + 1)
+for _r in ("IS-1.02", "IS-1.03", "IS-1.08", "IS-1.10", "IS-1.11", *(f"CO-2.0{_i}" for _i in range(1, 8))):      # P-247…P-249: kanał W-1.03, wyrzut okapu, podłogówka poddasza drzwiami
+    REW_ARK[_r] = str(int(REW_ARK.get(_r, REW[_r[:2]])) + 1)
 STADIUM = "BRAMKA 3 — PROJEKT INSTALACJI — DO UZGODNIEŃ BRANŻOWYCH"
 RZ = (24, 72, 536, 474)                      # rzutnia: x, y, szer., wys. [mm]
 XT, WT = 572, 259                            # kolumna tabel
@@ -229,7 +231,7 @@ def co(pom):
         wx += [b[0], b[2]]
         wy += [b[1], b[3]]
     r.wymiary([v for v in wx if x0 - 5 <= v <= x1 + 5], y1 + 560, sc, "x", odn=y1 + 300, j="mm")
-    r.wymiary([v for v in wy if y0 - 5 <= v <= y1 + 5], x0 - 620, sc, "y", odn=x0 - 300, j="mm")
+    r.wymiary([v for v in wy if y0 - 5 <= v <= y1 + 5], x0 - 620, sc, "y", odn=x0 - 300, j="mm", **({"minseg": 30} if pom == "2.01" else {}))
     nazwy(r, sc, pom, okno)
     y = 556
     if bez:
@@ -264,6 +266,13 @@ def co(pom):
            ("Odbiór", "Próba 6 bar przez 24 h przed wylaniem, 3 bar podczas wylewania. Zdjęcia z miarką. Wygrzewanie jastrychu według protokołu.")]
     if any(o["pom"] == pom and "O" == n[0] and o["z"][0] < 100 for n, o in otwory(int(pom[0]) - 1).items()):
         txt.insert(2, ("Okno do podłogi", "Przy przeszkleniu rozstaw zmniejszony do połowy albo mniej w pasie co najmniej 0,40 m, zasilanie dochodzi najpierw pod szybę. Zasada P-02."))
+    for k in wlasne:
+        if "szereg" in S[k]["d"]:
+            txt.insert(1, ("Jeden obwód", f"{k} i {S[k]['d']['szereg']} leżą w szeregu: powrót pierwszej pętli przechodzi bez złączki w zasilanie drugiej. Rozdzielacz ma 13 obwodów na 14 pętli. Długość, przepływ i opór w tabeli dotyczą całego obwodu."))
+    if pom == "2.06":
+        txt.insert(1, ("Nadciąg Poz-0.1", "Nad belką zostaje 30 mm, więc rury jej nie przekraczają. Trzy pary na południe omijają ją od zachodu, w tunelu za ścianką SP11b. Przez północną część siłowni idą też pary do 2.03, 2.04 i 2.05, dalej drzwiami D-2.06."))
+    if pom in ("2.01", "2.07"):
+        txt.insert(1, ("Przewody główne", "2 × 26 × 3 z pionu S1 idą w izolacji przez próg D-2.07 i dalej po ścianach strychu, H 100 i 180, do rozdzielacza. W podłodze strychu krzyżują się po dwa kanały wentylacji i nie ma miejsca na te rury (P-248)."))
     if phi > ms:
         txt.insert(0, ("Moc podłogi", f"Po rezygnacji z ogrzewania ściennego podłoga pokrywa {100 * ms / phi:.0f}% strat przy −22 °C i temperaturze 24 °C w pokoju. Inwestor przyjął to 25.12.2026, bez dogrzewania (P-184)."))
     for t, s in txt:
@@ -273,7 +282,7 @@ def co(pom):
         y = r.pakapit(s, XT + 40, y, WT - 42, 2.5) - 3
     if y < 70:
         raise ValueError(f"CO-{pom}: kolumna wchodzi na tabelkę, y={y:.0f}")
-    legenda(r, [("S-CO-ZAS", None, "zasilanie w jastrychu"), ("S-CO-POW", None, "powrót w jastrychu"), ("S-CO-DYL", "KROPKOWA", "granica pola pętli"), ("K-KOLIZJA", "KRESKOWA", "miejsce bez rur")] + ([("A-SCIANA-WYKONCZ", "OSIOWA", "magistrala 26 × 3, niżej w izolacji")] if mag else []))
+    legenda(r, [("S-CO-ZAS", None, "zasilanie w jastrychu"), ("S-CO-POW", None, "powrót w jastrychu"), ("S-CO-DYL", "KROPKOWA", "granica pola pętli"), ("K-KOLIZJA", "KRESKOWA", "miejsce bez rur")] + ([("A-SCIANA-WYKONCZ", "OSIOWA", "magistrala 26 × 3, w 2.07 na ścianach" if pom[0] == "2" else "magistrala 26 × 3, niżej w izolacji")] if mag else []))
     return r
 
 
@@ -294,8 +303,8 @@ def magistrala(r, okno, sc, P, tlo=False, kond=0):
         q = rury["S-CO-ZAS"].intersection(P)
         if q.length > 900:
             q = max(getattr(q, "geoms", [q]), key=lambda a: a.length)
-            c = q.interpolate(.35, normalized=True)
-            r.opis([f"magistrala {n} 2 × 26 × 3" + ("" if kond else " w izolacji, oś −0,15" if tlo else ", oś −0,15")], (c.x, c.y), sc, h=1.8, promien=6, w="A-POMIESZCZENIE" if tlo else "S-CO-ZAS", gr1=False, maxr=40)
+            c = q.interpolate(.62 if kond and P.bounds[1] < -12000 else .35, normalized=True)
+            r.opis([f"magistrala {n} 2 × 26 × 3" + (" na ścianach 2.07, H 100 i 180" if kond else " w izolacji, oś −0,15" if tlo else ", oś −0,15")], (c.x, c.y), sc, h=1.8, promien=6, w="A-POMIESZCZENIE" if tlo else "S-CO-ZAS", gr1=False, maxr=40)
     return jest
 
 
@@ -492,7 +501,7 @@ def is_(pom):
     if pom in klima:
         txt.insert(0, ("Klimatyzacja", klima[pom] + " Rury, otwory i detale: arkusze IS-K1, IS-K2 i IS-K3."))
     if pom == "1.11":
-        txt.insert(0, ("Okap", "Wyrzut na dach, decyzja inwestora z 25.12.2026. Wentylator na dachu, 400 m³/h, w rurze Ø150 ok. 6,3 m/s. Przepust Ø220 w stropie w osi 2910 / −12270 wykonać przed betonowaniem, za zgodą konstruktora. Dalej Ø200 przez strych 2.07 i obudowę SP12b w holu. Nawiew KN-1.11 otwiera się razem z okapem. Przy paleniu w kominku TK01 blokuje okap. Kanału okapu nie łączyć z rekuperacją."))
+        txt.insert(0, ("Okap", "Wyrzut na dach, decyzja inwestora z 25.12.2026. Wentylator na dachu, 400 m³/h, w rurze Ø150 ok. 6,3 m/s. Przepust Ø220 w stropie w osi 2910 / −12270 wykonać przed betonowaniem, za zgodą konstruktora. Dalej Ø200 przez strych 2.07, obudowę SP12b i nad sufitem holu, wylot 3 m od krawędzi dachu (IS-13). Nawiew KN-1.11 otwiera się razem z okapem. Przy paleniu w kominku TK01 blokuje okap. Kanału okapu nie łączyć z rekuperacją."))
     if not zaw:
         txt.insert(0, ("Wymiana powietrza", {"1.02": "Pokój przepływowy bez zaworu. Powietrze z nawiewów 1.04, 1.07, 1.09 i 1.10 przechodzi do wywiewów pralni, łazienki i WC przez podcięcia drzwi 15–20 mm albo kratki co najmniej 100 cm².",
                                          "1.12": "Bez zaworu w tym pomieszczeniu.", "1.15": "Garaż ma wentylację grawitacyjną według PW IS: nawiew szczelinami w bramie, wywiew Ø150 ponad dach. Nie jest połączony z rekuperacją domu. Drzwi do domu szczelne EI30."}.get(pom, "Bez zaworu w tym pomieszczeniu.")))

@@ -119,6 +119,12 @@ def elewacja(r,i,pr,drugi=False):
         for q in (0,1):r.wielokat(box(proj(c,b)+(c-a)/2*q,z-3230,proj(c,b)+(c-a)/2*(q+1),h-3230),W)
         r.tekst('RP1',(proj((a+c)/2,b),(z+h)/2-3130),2.2,SK,gr=True,tlo=True)
         wys.extend([z-3230,h-3230])
+    if i==1 and side=='Zachód':                                # P-247: obudowa kanałów nad siedziskiem
+        import technika_t2
+        sp=technika_t2.spod_obudowy;q_=technika_t2.T['nad_sufitem']['obudowa']['skos_do']
+        r.lam([(proj(3680,b),sp(b)) for b in (y,q_-.1,q_,v)],W)
+        r.tekst('obudowa kanałów',(dl/2+120,2350),2,SK,gr=True,tlo=True)
+        wys.append(technika_t2.T['nad_sufitem']['obudowa']['spod'])
     r.wymiary([0,dl],-230,SK,odn=0,j='mm')
     r.wymiary([*wys,round(wysok(0))],-370,SK,'y',0,j='mm',minseg=105)
     r.tekst('±0,00',(-430,-95),2.1,SK)
@@ -159,6 +165,11 @@ def san(r,i):
         xx=sum(SYSTEM['dylatacja_holu'])/2
         r.linia((xx,-9630),(xx,-10797),'S-CO-DYL')
         r.opis('DYL / 300',(xx,-10450),SK,2.1,'S-CO-DYL')
+    if i==1:
+        import technika_t2
+        N_=technika_t2.T['nad_sufitem'];q=N_['klapa'];o=N_['obudowa']
+        r.wielokat(box(*q),'S-WENTYLACJA');r.opis(['Klapa 600 × 600','skrzynka NG'],((q[0]+q[2])/2,(q[1]+q[3])/2),SK,2.1,'S-WENTYLACJA')
+        r.wielokat(box(o['x'][0],o['y'][0],o['x'][1],o['y'][1]),'S-WENTYLACJA')
     for k,a in V.items():
         if i==int(k[5]):punkt(r,k,*a['xy'],'S-WENTYLACJA')
     # Korytarze na całej kondygnacji, osobno gałęzie powietrzne i dojścia CO.

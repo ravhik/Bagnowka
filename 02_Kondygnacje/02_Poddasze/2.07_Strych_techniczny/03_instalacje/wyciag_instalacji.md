@@ -52,9 +52,9 @@ Obowiązuje arkusz CO-2.07. Wartości z tego samego modelu.
 
 | Pętla | T mm | Długość m | Przepływ l/min | ΔT K | Δp kPa | Moc pola W |
 | --- | --- | --- | --- | --- | --- | --- |
-| CO03.14 | 200 | 45.6 | 0.6 | 8 | 0.9 | 450 |
+| CO03.14 | 200 | 40.8 | 0.6 | 8 | 0.8 | 388 |
 
-Moc całej posadzki z dojściami 494 W, straty pokoju 205 W.
+Moc całej posadzki z dojściami 450 W, straty pokoju 205 W.
 
 ## Woda, kanalizacja i wentylacja PD11
 
@@ -66,6 +66,6 @@ Centrala Q600 ERV bez odpływu skroplin, oba króćce zaślepione. Przed central
 
 | Terminal | PW XY | PD10 XY | m³/h | Przewody |
 | --- | --- | --- | --- | --- |
-| W-2.07 | [6000.0, -12300.0] | [5700, -11110] | 30 | 1 × Ø90 okrągła w poddaszu |
+| W-2.07 | [6000.0, -12300.0] | [7000, -12560] | 30 | 1 × Ø90 okrągła w poddaszu |
 
 TS11 steruje strefą Z6 holu (CO03.01), TS18 strefą Z7 strychu (CO03.14) bez chłodzenia (P-246). Osiem wyjść LS03: zajęte Z1–Z7, wolne Z8.

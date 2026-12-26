@@ -5,6 +5,7 @@ from shapely.ops import unary_union
 from shapely.geometry import LineString
 
 pts, sym, L, term, suf, rekord = {}, {}, {}, {}, {}, {}
+BOCZNE = yaml.safe_load((ROOT/'01_Baza_Domu/instalacje/strych_techniczny.yaml').read_text('utf8'))['zawory_boczne']
 
 def przyleganie(x,y,z,i,cc):
     dx=(H(x+1,y,i)-H(x-1,y,i))/2
@@ -15,7 +16,9 @@ def przyleganie(x,y,z,i,cc):
 for k,a in V.items():
     i=int(a['pom'][3])
     x,y=a['xy']
-    if k.endswith('S'):
+    if k in BOCZNE:
+        term[k]=[walec_y(x,BOCZNE[k][2],y-4,y+12,62,'len'),walec_y(x,BOCZNE[k][2],y+12,y+16,45,'metal')]
+    elif k.endswith('S'):
         term[k]=[walec_y(x,315,y-9,y+9,73,'metal')]
     else:
         term[k]=przyleganie(x,y,H(x,y,i),i,[walec(0,0,-12,0,83,'len'),walec(0,0,-14,-12,72,'metal'),walec(0,0,-16,-14,64,'len')])

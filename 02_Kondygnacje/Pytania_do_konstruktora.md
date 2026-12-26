@@ -43,6 +43,8 @@ Wymiary w mm. Osie x i y liczone od osi 1/A, y ujemne na południe. Wysokość z
 | K-17 | Nadciąg Poz-0.1: nad belką zostaje 30 mm na wszystkie warstwy podłogi | wierzch belki +3,20, posadzka +3,23 | CO-2.06; PW K: K-2, K-18 | Jaki detal podłogi nad belką jest dopuszczalny i czy długość 4820 to rzeczywiste końce belki? | — |  |
 | K-18 | Jednostka zewnętrzna klimatyzacji AC-Z, 58 kg | elewacja wschodnia, y −10835…−9965, z +0,45…+1,16 | IS-K3 | Czy konsolę można kotwić przez ocieplenie do ściany, czy lepiej ustawić ją na fundamencie? | — |  |
 | K-19 | Bufor 100 l zawieszony w 1.14 | oś 2010 / −7320, z +1,65…+2,64 | IS-1.14_T1 | Czy ściana przeniesie bufor z wodą, czy potrzebna jest rama do podłogi? | — |  |
+| K-24 | Kanały rekuperacji i skrzynka 807 × 233 × 536 na jętkach nad holem i pokojami 2.02–2.04 | podest z płyty OSB x 9700–10720, y −9000…−8000, h 2690 nad posadzką poddasza; razem ok. 60 kg | IS-13 | Czy jętki 2 × 50 × 180 przeniosą skrzynkę, kanały i osobę sięgającą z drabiny? Czy wymiary i położenie jętek i słupków Sd-1 są ostateczne? | — |  |
+| K-25 | Dwa przejścia przez dach: wyrzut Ø250 i okap Ø210 | osie 5430 / −9165 i 6330 / −8890, między krokwiami | IS-13 | Czy oba otwory mieszczą się między krokwiami i czy potrzebne są wymiany? | — |  |
 
 ## Co dołączyć do wysyłki
 

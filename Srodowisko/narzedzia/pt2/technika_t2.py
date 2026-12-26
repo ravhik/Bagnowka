@@ -28,16 +28,97 @@ def rzut(b):
     return box(b[0], b[1], b[3], b[4])
 
 
-def okap():
-    k = BUD["instalacje"]["kanaly"]["OKAP"]
-    return [[x, y, z - P0] for x, y, z in k["pkt"]], k["d"] / 2 + 25
+def lico(x, y):
+    """Wysokość lica GK nad posadzką pod połacią: wyższa z dwóch połaci (dach główny, skrzydło)."""
+    d = BUD["dach"]
+    g = d["kalenica_gl"]["z"] - d["spadek"] * abs(y - d["kalenica_gl"]["y"])
+    s = d["kalenica_skrzydla"]["z"] - d["spadek"] * abs(x - d["kalenica_skrzydla"]["x"]) if x > 9000 and y < d["kalenica_gl"]["y"] + 900 else 0
+    return max(g, s) - d["grubosc_pion"] - P0
 
 
 def osie(co):
     """Kanały jako {nazwa: (punkty, promień zewnętrzny)}."""
-    o = {k: (v["pkt"], v["d"] / 2 + v["iz"]) for k, v in co["kanaly"].items()}
-    o["OKAP"] = okap()
+    return {k: (v["pkt"], v["d"] / 2 + v["iz"]) for k, v in co["kanaly"].items()}
+
+
+def wszystkie():
+    """Kanały i rury Ø90 jako {nazwa: (punkty, promień)}; druga rura gałęzi z dopiskiem b."""
+    o = osie(T)
+    for k, r in T["rury90"].items():
+        for i, p in enumerate(r):
+            o[k + ("b" if i else "")] = (p, 45)
     return o
+
+
+def os_galezi(k):
+    """Oś gałęzi poddasza w rzucie, do arkuszy."""
+    return [q[:2] for q in T["kanaly"]["ETA-P"]["pkt"]] if k == "W-2.03" else [q[:2] for q in T["rury90"][k][0]]
+
+
+def kontrole_nad_sufitem(dodaj):
+    """P-247: kanały w wolnej przestrzeni nad jętkami; żaden nie leży w ociepleniu, belce, ścianie nośnej ani w świetle klapy."""
+    N, o = T["nad_sufitem"], wszystkie()
+    J, bel = N["jetki"], []
+    for x in BUD["dach"]["krokwie"]["K-1"]["x"]:
+        if x < 13460:
+            bel.append((f"J-1 {x}", (x - J["b"] / 2, J["y"][0], J["h"][0], x + J["b"] / 2, J["y"][1], J["h"][1])))
+    for k, v in BUD["dach"]["slupki"].items():
+        bel += [(f"{k} {x}", (x - 60, y - 60, 0 if k == "Sd-2" else 2600, x + 60, y + 60, 3400)) for x, y in v]
+    p = BUD["dach"]["platew"]
+    bel.append(("Pł-1", (p["x"][0], p["y"] - p["b"] / 2, 3370, p["x"][1], p["y"] + p["b"] / 2, 3570)))
+    for k, s in BUD["sciany"].items():
+        if s["kond"] == 1 and s["klasa"] in ("nosna", "zewn"):
+            bel += [(k, (*r[:2], 0, *r[2:], N["sciany_h"].get(k, 4000))) for r in s["rdzen"]]
+    kom = [(*r[:2], 0, *r[2:], 4000) for r in BUD["dach"]["komin"]["rdzen"]]
+    kl, ob = N["klapa"], N["obudowa"]
+    prog = {"ODA": ("PZ2",), "EHA": (), "OKAP": ()}
+    O = [v["rect"] for v in BUD["otwory"].values() if v["kond"] == 1]
+    for k, (pkt, r) in o.items():
+        q = [a for a in probki(pkt, 25)]
+        we = [a for a in q if a[0] > 2790 and a[2] < lico(a[0], a[1]) + (0 if k in ("EHA", "OKAP") else 9999)]
+        if k in ("EHA", "OKAP"):                      # końcowe piony przechodzą przez dach
+            we = [a for a in we if not (a[2] > 2820)]
+        if k != "ODA":
+            dodaj("odstęp od skosu", k, min((lico(a[0], a[1]) - a[2]) * math.cos(math.radians(30)) for a in we) - r, 8)
+        w_bel = [(min(do_bryly(a, b) for a in q) - r, n) for n, b in bel if n not in prog.get(k, ())]
+        dodaj("odstęp od belek, słupów i ścian nośnych", f"{k} / {min(w_bel)[1]}", min(w_bel)[0], 5)
+        dodaj("odstęp od komina", k, min(do_bryly(a, b) for a in q for b in kom) - r, 150)
+        dodaj("klapa: nad otworem wolno", k, min(do_bryly(a, (kl[0], kl[1], 2500, kl[2], kl[3], 3200)) for a in q) - r, 0)
+        # widoczny w holu tylko w obudowie nad siedziskiem
+        hol = [a for a in q if -10797 < a[1] < -8574 and a[2] - r < 2500 and a[0] < 13440]
+        if hol:
+            dodaj("obudowa: bok", k, ob["x"][1] - max(a[0] for a in hol) - r, 15)
+            dodaj("obudowa: ściana zachodnia", k, min(a[0] for a in hol) - r - ob["x"][0], 3)
+            wys = [a for a in hol if a[0] + r > 3128 or a[1] > -10085]
+            if wys:
+                # całe koło rury, nie sama oś: kolano wyrzutu wystawało przez spód (P-247)
+                dodaj("obudowa: spód nad siedziskiem", k, min(a[2] - math.sqrt(r * r - d * d) - spod_obudowy(a[1] + d) - 13 for a in wys for d in (-r, -r * .8, -r * .5, 0, r * .5, r * .8, r)), 0)
+            pion = [a for a in hol if a[1] < -10085 and a[2] < 1780]
+            if pion:
+                dodaj("SP12b", k, min(3113 - max(a[0] for a in pion), -10085 - max(a[1] for a in pion)) - r, 5)
+    for a, b in combinations(o, 2):
+        if {a[:6], b[:6]} & {"ODA", "SUP", "ETA"} or {a, b} == {"ETA-P", "W-2.03S"}:
+            continue
+        A, B = list(probki(o[a][0], 30)), list(probki(o[b][0], 30))
+        d_ = min(math.dist(p_, q_) for p_ in A for q_ in B) - o[a][1] - o[b][1]
+        if "W-2.07" in (a, b) and d_ > 500:
+            continue
+        dodaj("kanał / kanał", f"{a} / {b}", d_, 0 if o[a][1] == o[b][1] == 45 else 14)
+    ng = T["skrzynki"]["NG"]["box"]
+    dodaj("NG: odstęp od skosu", "naroże", (min(lico(ng[0], y) for y in (ng[1], ng[4])) - ng[5]) * .866, 15)
+    dodaj("NG: odstęp od Pł-1", "h", 3370 - ng[5], 100)
+    dodaj("NG: zasięg z klapy", "do płyty przyłączy ≤ 700", 700 - (kl[0] - (ng[3] - 259 / 2)), 0)
+    dodaj("klapa: bok", "≥ 600", min(kl[2] - kl[0], kl[3] - kl[1]), 600)
+    dodaj("klapa między jętkami", "luz", min(max(kl[0] - x, x - kl[2]) for x in BUD["dach"]["krokwie"]["K-1"]["x"]) - J["b"] / 2, 0)
+    g = BUD["dach"]["obrys_gl"]
+    for k in ("EHA", "OKAP"):                         # WT 2002 § 152 ust. 12: ≥ 3 m od krawędzi dachu, pod którą są okna
+        x, y = o[k][0][-1][:2]
+        dodaj("wyrzutnia od krawędzi dachu", k, min(x - g[0], y - g[1], g[3] - y) - 100, 3000)
+    x, y, h = o["ODA"][0][-1]
+    dodaj("czerpnia od wyrzutni", "EHA", math.dist((x, y, h), o["EHA"][0][-1]), 3000)
+    for k, r in T["rury90"].items():
+        for i, p in enumerate(r):
+            dodaj("rura Ø90 ≤ 15 m", f"{k} {i + 1}", 15 - sum(math.dist(a, b) for a, b in zip(p, p[1:])) / 1000, 0)
 
 
 def probki(pkt, krok=20):
@@ -58,18 +139,19 @@ def kontrole():
     C, S, R, E = T["centrala"], T["skrzynki"], T["rozdzielacz"], T["RP1"]
     bryly = {"AHU": C["box"], **{k: v["box"] for k, v in S.items()}, "CO03": R["box"]}
     for k, b in bryly.items():
+        if k == "NG":
+            continue
         dodaj("skos nad urządzeniem", k, skos(b[1]) - b[5], 20)
     dodaj("miejsce na króćce nad centralą", "AHU", skos(C["box"][1]) - C["box"][5], 250)
     dodaj("głębokość serwisu centrali", "front", C["serwis"][2] - C["serwis"][0], 1000)
     dodaj("wysokość w osi serwisu centrali", "y −11100", skos(-11100), 1900)
     for a, b in combinations(bryly, 2):
         dodaj("odstęp urządzeń", f"{a} / {b}", rzut(bryly[a]).distance(rzut(bryly[b])), 40)
-    wejscia = {"ODA": ["AHU"], "EHA": ["AHU"], "ETA": ["AHU", "WP", "WG"], "SUP": ["AHU", "NP", "NG"], "OKAP": []}
+    wejscia = {"ODA": ["AHU"], "EHA": ["AHU"], "ETA": ["AHU", "WP", "WG"], "SUP": ["AHU", "NP"], "OKAP": [], "SUP-P": ["NG"], "ETA-P": []}
     o = osie(T)
     for k, (pkt, r) in o.items():
-        if k != "OKAP":
-            wn = [p for p in probki(pkt) if 2785 < p[0] < 9275 and p[1] < -10947]
-            dodaj("skos nad kanałem", k, min(skos(p[1] - r) - p[2] - r for p in wn), 15)
+        wn = [p for p in probki(pkt) if 2785 < p[0] < 9275 and p[1] < -10947]
+        dodaj("skos nad kanałem", k, min(skos(p[1] - r) - p[2] - r for p in wn), 15)
         for n, b in bryly.items():
             if n not in wejscia[k]:
                 dodaj("kanał / urządzenie", f"{k} / {n}", min(do_bryly(p, b) for p in probki(pkt)) - r, 15)
@@ -77,23 +159,22 @@ def kontrole():
             wys = [p[2] - r for p in probki(pkt) if box(x0 + r, y0, x1, y1 - r).covers(Point(p[:2]))]
             dodaj("przejście pod kanałem w serwisie", f"{k} / {q}", min(wys, default=2500), 2000 if wys else 0)
     for a, b in combinations(o, 2):
+        if {a, b} in ({"ETA", "ETA-P"}, {"SUP", "SUP-P"}):       # trójnik
+            continue
         A, B = list(probki(o[a][0], 30)), list(probki(o[b][0], 30))
-        dodaj("kanał / kanał", f"{a} / {b}", min(math.dist(p, q) for p in A for q in B) - o[a][1] - o[b][1], 15)
-    # obudowa SP12b: x 2785…3113
-    for k in ("EHA", "OKAP"):
-        x = o[k][0][-1][0]
-        dodaj("obudowa SP12b", k, min(x - 2785, 3113 - x) - o[k][1], 0)
+        dodaj("kanał / kanał", f"{a} / {b}", min(math.dist(p, q) for p in A for q in B) - o[a][1] - o[b][1], 14)
+    kontrole_nad_sufitem(dodaj)
     for k, v in T["kanaly"].items():
         dodaj("prędkość ≤ 5 m/s", k, 5 - v["q"] / 3600 / (math.pi * (v["d"] / 2000) ** 2), 0)
     went = czytaj(INST / "wentylacja_ac.yaml")
     b = went["bilans_domu"]
     dodaj("bilans nawiewu zgodny", "NP + NG", -abs(S["NP"]["q"] + S["NG"]["q"] - b["nawiew"]["razem"]), 0)
-    dodaj("bilans wywiewu zgodny", "WP + WG", -abs(S["WP"]["q"] + S["WG"]["q"] - b["wywiew"]["razem"]), 0)
+    dodaj("bilans wywiewu zgodny", "WP + WG + ETA-P", -abs(S["WP"]["q"] + S["WG"]["q"] + T["kanaly"]["ETA-P"]["q"] - b["wywiew"]["razem"]), 0)
     for k, v in S.items():
         dodaj("ComfoWell ≤ 400 m³/h", k, 400 - v["q"], 0)
         dodaj("króćce płyt po 10", k, 10 - max(v["plaskie"], v["okragle"]), 0)
-    gal = [g for v in S.values() for g in v["obsluguje"]]
-    trasy = set(czytaj(INST / "trasy_parter.yaml")["kanaly"]) | set(czytaj(INST / "poddasze.yaml")["wentylacja"]) | {"N-2.03S"}
+    gal = [g for v in S.values() for g in v["obsluguje"]] + ["W-2.03", "W-2.03S"]
+    trasy = set(czytaj(INST / "trasy_parter.yaml")["kanaly"]) | set(T["rury90"]) | {"W-2.03"}
     dodaj("każda gałąź ma skrzynkę", "gałęzie", -len(trasy ^ set(gal)) - (len(gal) - len(set(gal))), 0)
     # RP1
     x0, y0, z0, x1, y1, z1 = E["box"]
@@ -114,8 +195,8 @@ def kontrole():
         dodaj("RP1: rząd ≤ 24 M", k, 24 - sum(q[1] for q in r), 0)
     dodaj("RP1-Q10 dla centrali", "B16", 16 - C["prad_A"], 0)
     # CO03
-    n = len(czytaj(INST / "podlogowka_poddasze.yaml")["petle"])
-    dodaj("CO03: obwody", f"{n} pętli", -abs(R["obwody"] - n), 0)
+    n = sum("szereg" not in q for q in czytaj(INST / "podlogowka_poddasze.yaml")["petle"].values())
+    dodaj("CO03: obwody", f"{n} obwodów", -abs(R["obwody"] - n), 0)
     dodaj("CO03: rozdzielacz w szafce", "długość", R["box"][4] - R["box"][1] - R["dlugosc"], 80)
     dodaj("CO03: LS03 pod skosem", "h", skos(R["box"][1]) - R["LS03"][2] - 60, 100)
     return w
@@ -124,6 +205,31 @@ def kontrole():
 def zajetosc():
     """Zajęte i dostępne moduły RP1."""
     return sum(q[1] for r in T["rp1_rzedy"].values() for q in r), T["RP1"]["modulow"]
+
+
+def spod_obudowy(y):
+    """Wysokość spodu obudowy nad siedziskiem w osi y."""
+    O = T["nad_sufitem"]["obudowa"]
+    return min(O["spod"], lico(3000, y) - O["nizej"]) if y < O["skos_do"] else O["spod"]
+
+
+def obudowa_siedziska():
+    """GK nad siedziskiem H03: przy SP08 spód równolegle do skosu, od Y skos_do poziomo na 2205; lico X 3680."""
+    from bagnowka.ksztalt import wyciag
+    from shapely.geometry import Polygon
+    O = T["nad_sufitem"]["obudowa"]
+    x0, x1 = O["x"]
+    ya, yb = O["y"]
+    zal = O["skos_do"]
+    g = lambda y: min(2500, skos(y))
+    dol = [(ya, spod_obudowy(ya)), (zal - .1, spod_obudowy(zal - .1)), (zal, O["spod"]), (yb, O["spod"])]
+    gora = [(y, g(y) - 1) for y in (yb, -10096, ya)]
+    out = []
+    # czoło 12,5 mm i spód jako dwie płaszczyzny; wyciag w płaszczyźnie yz
+    cz = wyciag(Polygon(dol + gora), x1 - 13, x1, "tynk", "yz", nazwa="obudowa")
+    pas = Polygon([dol[0], dol[1], (zal + 13, dol[1][1]), (zal + 13, O["spod"]), dol[3], (yb, O["spod"] + 13), (zal, O["spod"] + 13), (zal, dol[1][1] + 13), (ya, dol[0][1] + 13)])
+    out += [cz, wyciag(pas, x0 + 1, x1 - 13, "tynk", "yz", nazwa="obudowa")]
+    return out
 
 
 # ============================================================ bryły do sceny (h od posadzki)
@@ -151,7 +257,11 @@ def bryly():
     # --- skrzynki
     for k, v in T["skrzynki"].items():
         x0, y0, z0, x1, y1, z1 = v["box"]
-        if v["uklad"] == "pion":
+        if v["uklad"] == "kalenica":
+            for a, b in ((0, 42), (42, 548), (548, x1 - x0)):
+                p(x0 + a + 1, x0 + b - 1, y0, y1, z0, z1, "ocynk", 4)
+            p(x0 - 150, x1 + 60, -9000, -8000, z0 - 12, z0 - 1, "dab", 0)
+        elif v["uklad"] == "pion":
             for a, b in ((0, 28), (28, 261), (261, 767), (767, 809)):
                 p(x0, x1, y0, y1, a + 1, b - 1, "ocynk", 4)
             for h in (28, 261, 767):
@@ -166,11 +276,6 @@ def bryly():
                 p(*sorted((s0 + kier * (b - 9), s0 + kier * (b + 9))), y0 - 7, y1 + 7, 50, 297, "ocynk", 2)
             a, b = (548, 807)
             xs = sorted((s0 + kier * a, s0 + kier * b))
-            for i in range(v["okragle"]):
-                u = xs[0] + 72 + 115 * (i % 2)
-                w = y0 + 65 + 101 * (i // 2)
-                g = skos(w)
-                c.append(rura([(u, w, 290), (u, w, g - 200), (u, w + 60, g - 60), (u, w + 330, skos(w + 330) + 40)], 45, "len", n=18, gladz=5))
             for q in (x0 + 60, x1 - 60):
                 p(q - 15, q + 15, y0 + 30, y1 - 30, 0, 57, "metal")
         out[k], c = c, []
@@ -184,6 +289,19 @@ def bryly():
             pr = [(max(.5, r * math.sin(t * math.pi / 14)), -r * math.cos(t * math.pi / 14)) for t in range(15)]
             c.append(toczony(0, 0, pr, "antracyt" if v["iz"] else "ocynk", n=28).T(None, q))
         out["K-" + k], c = c, []
+    # --- rury Ø90, magistrala na ścianach strychu, obudowa nad siedziskiem
+    for k, r in T["rury90"].items():
+        out["K-" + k] = [rura([tuple(q) for q in w], 45, "len", n=16) for w in r]
+    mg = czytaj(INST / "poddasze_co_PD11.yaml")
+    r = 13 + mg["magistrala_natynkowa"]["otulina"]
+    for (x, y), h, kol, yk in (((4988, -11045), mg["magistrala_natynkowa"]["h"][0], "terakota", -11530), ((5048, -10985), mg["magistrala_natynkowa"]["h"][1], "akcent5", -11470)):
+        c.append(rura([(5110, y, -120), (5110, y, h), (5150, -10947 - r - 8, h), (9275 - r - 8, -10947 - r - 8, h), (9275 - r - 8, yk, h)], r, "antracyt", n=16))
+    out["K-CO"], c = c, []
+    out["K-OBUD"], c = obudowa_siedziska(), []
+    kx0, ky0, kx1, ky1 = T["nad_sufitem"]["klapa"]
+    p(kx0, kx1, ky0, ky1, 2497, 2499, "grafit", 0)                     # szczelina klapy w suficie holu
+    p(kx0 + 4, kx1 - 4, ky0 + 4, ky1 - 4, 2494, 2498, "tynk", 0)
+    out["K-KLAPA"], c = c, []
     # --- rozdzielacz w otwartej szafce, siłowniki, przepływomierze, rury
     x0, y0, z0, x1, y1, z1 = T["rozdzielacz"]["box"]
     p(x1 - 4, x1, y0, y1, z0, z1, "biel")

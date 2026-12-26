@@ -62,10 +62,10 @@ Obowiązuje arkusz CO-2.03. Wartości z tego samego modelu.
 
 | Pętla | T mm | Długość m | Przepływ l/min | ΔT K | Δp kPa | Moc pola W |
 | --- | --- | --- | --- | --- | --- | --- |
-| CO03.04 | 125 | 89.2 | 1.13 | 4 | 5.5 | 359 |
-| CO03.05 | 105 | 84.7 | 1.25 | 4 | 6.3 | 419 |
+| CO03.04 | 125 | 79.7 | 1.13 | 4 | 4.9 | 356 |
+| CO03.05 | 105 | 87.4 | 1.26 | 4 | 6.5 | 419 |
 
-Moc całej posadzki z dojściami 779 W, straty pokoju 616 W.
+Moc całej posadzki z dojściami 778 W, straty pokoju 616 W.
 
 ## Woda, kanalizacja i wentylacja PD11
 

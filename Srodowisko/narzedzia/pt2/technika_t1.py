@@ -333,8 +333,13 @@ def heat():
     hours=co*24/f['limit_kW']+f['cwu_kWh']/f['cwu_kW']
     def tab(m,listwa):
         o,s=m.obliczenia(),m.petle()
-        return [(k,'/'.join(s[k]['pom']),o[k]['L'],o[k]['phi'],listwa(k),o[k]['G']/.994/60,o[k]['dp'],o[k]['sig'],o[k]['T'],o[k]['A'],o[k]['moc'],o[k]['ts'])
-                for k in sorted(o)]
+        szereg={}                                        # pętle w szeregu to jeden obwód: L, przepływ i opór są już wspólne
+        for k in s:
+            if 'szereg' in s[k]['d']:szereg.setdefault(s[k]['d']['szereg'],[]).append(k)
+        obce={b for v in szereg.values() for b in v}
+        suma=lambda k,c:o[k][c]+sum(o[b][c] for b in szereg.get(k,[]))
+        return [(k,'/'.join(s[k]['pom']),o[k]['L'],suma(k,'phi'),listwa(k),o[k]['G']/.994/60,o[k]['dp'],o[k]['sig'],o[k]['T'],suma(k,'A'),suma(k,'moc'),o[k]['ts'])
+                for k in sorted(o) if k not in obce]
     loops=tab(M.model(0),lambda k:CO[k]['listwa'])
     upper=tab(M.model(1),lambda k:'LS03')
     flows=[sum(l[5]*60 for l in loops+upper if l[0].startswith(k)) for k in ('CO01','CO02','CO03')]

@@ -10,19 +10,19 @@
 
 ## Przed akceptacją
 
-Ocenić siedzisko H03 i położenie szafy RP1. Uzgodnić detal balustrady i podział O8 z projektantem PB. Wykonać pomiar Wi-Fi po zamontowaniu drzwi.
+Ocenić siedzisko H03, obudowę nad nim, klapę w suficie i położenie szafy RP1. Uzgodnić detal balustrady i podział O8 z projektantem PB. Wykonać pomiar Wi-Fi po zamontowaniu drzwi.
 
 ## Ustalenia
 
 O8 ma stałe dolne pole do H 900. Nad siedziskiem H03 skrzydło tylko uchylne, pełne otwarcie kluczem do mycia (P-196). Siedzisko na całą szerokość 2223, trzy szuflady, materac 90, dwa kinkiety i LED w cokole (P-242). Szafa RP1 w ścianie strychu, drzwi na klucz od holu, przed nią 1167 mm wolnego (P-243): [IS-08](../Detale_PD11/IS-08.pdf). AP03 dostępny z pełnej posadzki. Sprawdzić pokrycie przy biurkach i TV przy zamkniętych drzwiach. Bez drugiego AP przed pomiarem. Transfer do 2.03 i 2.07, bez nawiewnika w holu.
 
-Instalacje sanitarne: Woda z pionu S1 idzie pod podłogą do łazienki 2.03. Hol bez nawiewnika. Dylatację i osłony rur w progach ustalić przed wylewką.
+Instalacje sanitarne: Woda z pionu S1 idzie pod podłogą do łazienki 2.03. Hol bez nawiewnika. Kanały rekuperacji i okapu idą w obudowie nad siedziskiem (spód H 2205, przy ścianie strychu 1645–2075) i nad sufitem. Klapa 600 × 600 w suficie daje dostęp do skrzynki NG (P-247): [IS-13](../Detale_PD11/IS-13.pdf). Dylatację i osłony rur w progach ustalić przed wylewką.
 
 [Uzgodnienia sanitarne](../Uzgodnienia_PD11.md) · [Koordynacja wnętrz i elektryki](../Koordynacja_PD10.md) · [Punkty i kontrole](../Zestawienia_PD10.xlsx) · [Obliczenia](../Obliczenia_PD11.xlsx)
 
 ## Komplet instalacji · 25.12.2026
 
-- Podłogówka: [CO-2.01](03_instalacje/CO-2.01_Podlogowka.pdf), pętle CO03.01, rewizja 3. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
+- Podłogówka: [CO-2.01](03_instalacje/CO-2.01_Podlogowka.pdf), pętle CO03.01 i CO03.06, rewizja 4. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
 - Pion S1 wchodzi do wnęki SP12a z kotłowni 1.14 (P-192): [IS-S1](03_instalacje/IS-S1_Pion_S1.pdf).
 - Woda, kanalizacja i wentylacja: [IS-2.01](03_instalacje/IS-2.01.pdf), rewizja 2, bez rur ogrzewania.
 - Zestawienie pokoi: [Komplet_instalacji](../../Komplet_instalacji.md).
