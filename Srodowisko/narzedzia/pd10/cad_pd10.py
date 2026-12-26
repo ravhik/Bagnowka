@@ -94,10 +94,17 @@ def elewacja(r,i,pr,drugi=False):
             r.tekst('uchylne, klucz' if i==1 else 'otwierane',((q0+q1)/2,sl+150),1.9,SK,tlo=True)
     wys=[0]
     if drugi and i==7:
+        import technika_t2
+        for key,cz in technika_t2.bryly().items():
+            if key in ('RP1','WG','NG'):continue
+            byly=set()
+            for c in cz:
+                pol=MultiPoint([(proj(a,b),z) for a,b,z in c.V]).convex_hull.intersection(box(0,0,dl,2100)).simplify(4)
+                if pol.area<1900 or pol.bounds in byly:continue
+                byly.add(pol.bounds);r.wielokat(pol,'S-WENT-KANAL' if key[1]=='-' else W)
         for key in ('AHU','CO03'):
             a,b,z,c,d,h=Y['technika'][key]
-            r.wielokat(box(a-x,z-3230,c-x,h-3230),W)
-            r.tekst(key,((a+c)/2-x,(z+h)/2-3230),2,SK)
+            r.tekst(key,((a+c)/2-x,(z+h)/2-3230),2,SK,gr=True,tlo=True)
             wys.extend([z-3230,h-3230])
     for k in pr['elementy']:
         drawn=set()
@@ -107,6 +114,11 @@ def elewacja(r,i,pr,drugi=False):
             drawn.add(pol.bounds)
             r.wielokat(pol,'W-MEBLE')
         wys.append(max(t.bbox()[1][2] for t in parts[k]))
+    if i==1 and side=='Południe':
+        a,b,z,c,d,h=Y['technika']['RP1']
+        for q in (0,1):r.wielokat(box(proj(c,b)+(c-a)/2*q,z-3230,proj(c,b)+(c-a)/2*(q+1),h-3230),W)
+        r.tekst('RP1',(proj((a+c)/2,b),(z+h)/2-3130),2.2,SK,gr=True,tlo=True)
+        wys.extend([z-3230,h-3230])
     r.wymiary([0,dl],-230,SK,odn=0,j='mm')
     r.wymiary([*wys,round(wysok(0))],-370,SK,'y',0,j='mm',minseg=105)
     r.tekst('±0,00',(-430,-95),2.1,SK)
@@ -202,7 +214,7 @@ def arkusz(i,typ):
         if i==3:
             r.lam([(9770+700*math.cos(t),-6950+700*math.sin(t)) for t in np.linspace(math.pi/2,math.pi,28)],'A-OTWIERANIE')
         elewacja(r,i,pr)
-        dodatkowe={1:('Zachód • O8',['H03','H07','H09']),2:('Południe • D02',['D02']),3:('Wschód • A06 i N2',['A06','A11','A14','N2']),4:('Południe • C02',['C02']),5:('Północ • M02',['M02']),7:('Północ • VAC',['VAC'])}
+        dodatkowe={1:('Zachód • O8',['H03']),2:('Południe • D02',['D02']),3:('Wschód • A06 i N2',['A06','A11','A14','N2']),4:('Południe • C02',['C02']),5:('Północ • M02',['M02']),7:('Północ • VAC',['VAC'])}
         if i in dodatkowe:
             nazwa,lista=dodatkowe[i]
             elewacja(r,i,dict(widok=nazwa,elementy=lista),True)
@@ -212,8 +224,13 @@ def arkusz(i,typ):
             r.linia((xx,yy),(a,b),'K-KOLIZJA',lineweight=70)
         r.pt('CO03.06   /   wstrzymać odcinki ścienne z PW przy GN38 i N2. Uzgodnić nowe pole z WS.',32,193,2.45,gr=True)
     if typ!='IS':
+        # Symbole zajmują miejsce, zanim powstaną opisy
+        for k,a in pts.items():
+            if (a[0]==i or i==1 and k in ('KL14','KL18','PN5','W16')) and not k.endswith('-RP1'):
+                r.zajete+=[box(q[0]-52,q[1]-52,q[0]+52,q[1]+52) for q in glowice.get(k,[a[2:4]])]
         for k,a in pts.items():
             if a[0]!=i and not (i==1 and k in ('KL14','KL18','PN5','W16')):continue
+            if k.endswith('-RP1'):continue   # wewnątrz szafy, w tabeli
             for j,(xx,yy) in enumerate(glowice.get(k,[a[2:4]])):
                 punkt(r,k,xx,yy,lab(k),typ=='IE' and j==0)
             if k in Y['szyny_sala']:

@@ -12,7 +12,7 @@ def build():
  f=IfcBudynek(m,B)
  for e in f.f.by_type('IfcElement'):
   if (e.Tag or '').startswith('SUF-'):e.Name=e.Tag+' Okładzina bezpośrednia jętek • H2500 do sprawdzenia'
- f.element('IfcPlate','USERDEFINED','PD-RP-F','Drzwi i rama szafy RP1',f.rep(rp),pom=eq['RP1']['pom'],dane=dict(Zrodlo='P-197'))
+ f.element('IfcPlate','USERDEFINED','PD-RP-F','Drzwi i rama szafy RP1',f.rep(rp),pom=eq['RP1']['pom'],dane=dict(Zrodlo='P-243'))
  for k,v in localpanels.items():
   f.element('IfcCovering','CEILING','SUF-'+Y['rewizja']+'-'+k,'Płaskie pole instalacyjne',f.rep([v]),pom=room(int(k[0])),dane=dict(Zrodlo=Y["rewizja"]))
  from collections import defaultdict

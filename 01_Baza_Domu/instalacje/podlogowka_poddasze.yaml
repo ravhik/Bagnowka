@@ -13,7 +13,7 @@ petle:
   CO03.11: {pom: ["2.06"], T: 200, zakres: [10100, -17200, 13700, -13490], wx: [10150, 13700], wy: [-17130, -13500], wej: [13700, -13600], bok: E, nazwa: siłownia zach.}
   CO03.12: {pom: ["2.06"], T: 200, zakres: [13700, -17200, 16800, -12800], wx: [13700, 14160, 16766], wy: [-17130, -13700, -13064, [-12858, 103]], wej: [14160, -12960], bok: W, nazwa: siłownia wsch.}
   CO03.13: {pom: ["2.06"], T: 200, zakres: [9400, -13100, 13460, -10900], wx: [9450, 10330, 13040, 13420], wy: [-12880, -12200, -10972], wej: [9450, -11800], bok: W, nazwa: siłownia płn.}
-  CO03.14: {pom: ["2.07"], T: 200, wx: [2810, 8060, 9000], wy: [-13010, -12510, -10972], wej: [9000, -12760], bok: E, nazwa: strych}
+  CO03.14: {pom: ["2.07"], T: 200, wx: [2810, 8060, 9000], wy: [-13010, -12510, -10972], wyl: [[2700, -13100, 4400, -11790]], wej: [9000, -12760], bok: E, nazwa: strych}
 # Pola bez rur: to, co przechodzi przez posadzkę, otwór schodów oraz podciągi wystające nad płytę (P-01).
 przejscia:
   - [5642, -9658, 9989, -8528, "otwór schodów z balustradą"]
@@ -22,6 +22,7 @@ przejscia:
   - [2785, -8735, 3105, -8575, "pion S1"]
   - [11830, -6850, 12010, -6670, "zsyp WK-01"]
   - [2785, -12400, 3040, -12140, "kanał okapu Ø200, przepust Ø220"]
+  - [2785, -13035, 4350, -11840, "przejścia 26 kanałów płaskich i skrzynki WP, NP, WG (P-244)"]
   - [11835, -5065, 11965, -4935, "pion KS1"]
   - [10770, -5430, 10830, -5370, "odpływ wanny W1"]
   - [11580, -8120, 11720, -7980, "odpływ natrysku N2 DN50"]

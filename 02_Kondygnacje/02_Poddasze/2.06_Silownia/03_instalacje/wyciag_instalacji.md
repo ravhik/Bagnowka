@@ -31,9 +31,6 @@ KL23 • Si1, Si2, PDLC. CZ-PD6 tylko odczyt. Wyłączenie światła ręczne, be
 | AU09 | 13750 | -15850 | 2650 | — | wzmacniacz strefowy AUDIO-2.07 | C235 | OFC 2×1,5 | 17 | Głośnik, strefa 5, prawy. |
 | Si1c | 12850 | -15500 | 2650 | RP1-Q03 | IO2.DO05 | PD2-Si1c | YDYp 3×1,5 | pomiar | SLV 1F • 4 × GU10 7 W |
 | CZ-PD6 | 12835 | -13150 | 2650 | PS24 • rezerwa | IO2.DI16 | PD2-CZ-PD6 | 24 V do doboru | pomiar | Obecność trening |
-| PS24-RP1 | 11600 | -12100 | 900 | RP1-Q11 | — | PD6-PS | — | — | Zasilacz 24 V DC 10 A + DC-UPS + akumulator 7 Ah |
-| ZRZUT-RP1 | 11600 | -12300 | 1000 | — | RG/IO2.DO01 → K-B2 RP1 • także PMS 22 kW st. 7 (praca sieciowa) [rev2] | C190 | YTKSY 2×2×0,8 | 20 | Linia ZRZUT 24 V (fail-safe) RG → RP1: cewka K-B2 + wejście IO2.DI13 |
-| UP-RP1 | 11600 | -12500 | 1100 | — | SW-DIN-RP1 → SW-A / SW-B (RSTP); VLAN 10/30 | C189 C437 | U/UTP Cat.6 | 18 | Uplinki switcha DIN RP1 |
 
 ## Zmiany położenia wobec PD09
 
@@ -44,9 +41,6 @@ KL23 • Si1, Si2, PDLC. CZ-PD6 tylko odczyt. Wyłączenie światła ręczne, be
 | TH04 | [11440, -10947, 1500] | [11390, -10947, 1500] | Pomiar przy wejściu, z dala od W17 i okna. Poza obrysem T06 i słupem. |
 | AU08 | [13160, -15800, 2650] | [13150, -15850, 2650] | Para przy osi TV, po wewnętrznej stronie szyn. Sprawdzić średnicę i kierunkowość. |
 | AU09 | [13740, -15800, 2650] | [13750, -15850, 2650] | Kanał wschodni symetryczny względem kalenicy, wewnątrz Si1b/c. |
-| PS24-RP1 | [7750, -10997, 1300] | [11600, -12100, 900] | W szafie RP1 przy wejściu do 2.06 (P-197). Długość kabla do ponownego pomiaru. |
-| ZRZUT-RP1 | [8060, -10997, 1400] | [11600, -12300, 1000] | W szafie RP1 przy wejściu do 2.06 (P-197). Długość kabla do ponownego pomiaru. |
-| UP-RP1 | [7900, -10997, 1350] | [11600, -12500, 1100] | W szafie RP1 przy wejściu do 2.06 (P-197). Długość kabla do ponownego pomiaru. |
 
 ## Oświetlenie podstawowe i lustro
 
@@ -72,9 +66,9 @@ Moc całej posadzki z dojściami 1201 W, straty pokoju 903 W.
 
 [Arkusze](../../Instalacje_PD11.pdf) · [Osie i podejścia](../../Obliczenia_PD11.xlsx). Warianty urządzeń wymagają uzgodnienia.
 
-Szafa RP1 przy wejściu (P-197), rama i strefa obsługi na IS-08. Bez rur, kotew i zwykłej wylewki nad Poz-0.1.
+Bez rur, kotew i zwykłej wylewki nad Poz-0.1.
 
-Nawiew na otwarte pole przed bieżnią, poza osią głowy biegacza. W17 nad lustrem, serwis od dołu, skropliny na IS-K2. Blokada chłodzenia podłogi od punktu rosy. Bez dodatkowego obwodu wyciągu. Szafa RP1 na ramie kotwionej do stropu przed wylewką, stopy między rurami CO-2.06. Przed szafą zostawić wolne 900 mm.
+Nawiew na otwarte pole przed bieżnią, poza osią głowy biegacza. W17 nad lustrem, serwis od dołu, skropliny na IS-K2. Blokada chłodzenia podłogi od punktu rosy. Bez dodatkowego obwodu wyciągu. Rozdzielnica RP1 jest w ścianie strychu, obsługa z holu (P-243).
 
 | Terminal | PW XY | PD10 XY | m³/h | Przewody |
 | --- | --- | --- | --- | --- |

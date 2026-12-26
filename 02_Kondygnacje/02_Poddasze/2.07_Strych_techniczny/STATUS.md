@@ -10,19 +10,19 @@
 
 ## Przed akceptacją
 
-Sprawdzić transport Q600 i wyjęcie filtrów oraz miejsce na izolację kanału okapu przy ścianie zachodniej.
+Sprawdzić szablonem wniesienie Q600. Potwierdzić z projektantem dachu warstwę 107 mm pod krokwiami na rury Ø90.
 
 ## Ustalenia
 
-Kanał okapu Ø200 z kuchni idzie przy ścianie zachodniej do obudowy SP12b w holu i na dach (P-202). Pętla CO03.14 omija przepust. Rozdzielnica RP1 jest w siłowni 2.06 (P-197). Dostęp serwisowy pod niską połacią. Wywiew przy wejściu na polu technicznym. Filtry od wschodu. Syfon i spadek kondensatu wymagają uzgodnienia. Dodać nadzór wycieku pod centralą po rezerwacji wejścia. Bez chłodzenia posadzki.
+Kanał okapu Ø200 z kuchni idzie przy ścianie zachodniej do obudowy SP12b w holu i na dach (P-202). Pętla CO03.14 omija przepusty kanałów. Centrala Q600 ERV na ramie, cztery skrzynki ComfoWell 520 z tłumikami i kanały Ø200 (P-244): [IS-12](../Detale_PD11/IS-12.pdf). Rozdzielnica RP1 w ścianie SP08, obsługa z holu (P-243). Dostęp serwisowy pod niską połacią. Wywiew przy wejściu na polu technicznym. Filtry od wschodu. Centrala nie ma odpływu skroplin. Bez chłodzenia posadzki.
 
-Instalacje sanitarne: CO03 na SP10, obsługa od strony strychu. Potwierdzić gabaryt rozdzielacza i dostęp do zaworów. Bez chłodzenia posadzki.
+Instalacje sanitarne: CO03 na 13 obwodów w szafce 1000 × 500 × 150 na SP10 (P-245): [IS-08](../Detale_PD11/IS-08.pdf). Strefa LS03.Z7 z czujnikiem TS18, tylko grzanie (P-246). Bez chłodzenia posadzki.
 
 [Uzgodnienia sanitarne](../Uzgodnienia_PD11.md) · [Koordynacja wnętrz i elektryki](../Koordynacja_PD10.md) · [Punkty i kontrole](../Zestawienia_PD10.xlsx) · [Obliczenia](../Obliczenia_PD11.xlsx)
 
 ## Komplet instalacji · 25.12.2026
 
-- Podłogówka: [CO-2.07](03_instalacje/CO-2.07_Podlogowka.pdf), pętle CO03.14, rewizja 3. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
+- Podłogówka: [CO-2.07](03_instalacje/CO-2.07_Podlogowka.pdf), pętle CO03.14, rewizja 4. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
 - Woda, kanalizacja i wentylacja: [IS-2.07](03_instalacje/IS-2.07.pdf), rewizja 2, bez rur ogrzewania.
 - Zestawienie pokoi: [Komplet_instalacji](../../Komplet_instalacji.md).
 

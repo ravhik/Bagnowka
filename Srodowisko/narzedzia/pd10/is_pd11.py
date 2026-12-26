@@ -37,10 +37,6 @@ def opis_pom(r,i,g,sk):
         if k=='T04':b=translate(b,xoff=C['T04_dx'])
         r.wielokat(b,N)
     if i==6:
-        for key,label in [('RP1','RP1'),('serwis','SERWIS')]:
-            b=xy(box(*C[key]))
-            r.wielokat(b,'K-STREFA')
-            et(r,b,label,sk,a=1.9)
         b=translate(pole(M['T04']),xoff=120)
         et(r,b,'T04*',sk)
         belka(r,sk)
@@ -77,13 +73,13 @@ def mini(r,off,x0,tyt):
     r.rzutnia(x0,23,458,158,(off+10100,-10800),100)
     r.pt(tyt,x0,190,3.1,gr=True)
 lok={
-1:'Hol nie ma nawiewnika. Powietrze z pokoi płynie przez hol do łazienki i schodami na parter. Wnęka SP12a mieści pion S1 z kotłowni, szczegóły na IS-S1. Kanał pod siedziskiem H03 dostępny po zdjęciu lica.',
+1:'Hol nie ma nawiewnika. Powietrze z pokoi płynie przez hol do łazienki i schodami na parter. Wnęka SP12a mieści pion S1 z kotłowni, szczegóły na IS-S1. Obudowa SP12b mieści kanał okapu i wyrzutnię. Siedzisko H03 nie zasłania rewizji obu obudów.',
 2:'Wiązka wody od pionu S1 idzie przez zachodnią część progu D-2.02, w izolacji, poniżej rur ogrzewania. Sprawdzić przekrój nad skrzyżowaniem i miejsce przy stopie słupa Sd-1.',
 3:'Sonda TP06* do korekty na X 10480, Y −6660 w rurce wymiennej. W14 uzupełnia moc podłogówki, jego położenie wymaga sprawdzenia stref ochronnych. Bez chłodzenia podłogi. Sauna na IS-09, przybory i odpływy na IS-10. WP3 to wpust podłogowy DN50 przy kabinie, z zamknięciem mechanicznym przeciw wysychaniu. Włączony do rury natrysku. Posadzka kabiny ze spadkiem do drzwi, posadzka przed kabiną ze spadkiem do wpustu. Woda do natrysku leży na płycie, pod odpływem.',
 4:'W pokoju jest tylko nawiew. Strugę skierować wzdłuż sufitu ku wolnej podłodze, poza twarzą przy biurku C03.',
 5:'W pokoju jest tylko nawiew, na poziomym pasie sufitu obok M02. Strugę skierować do otwartej strefy, nie w stronę poduszki. Pod posadzką biegną rury klimatyzacji i skropliny W17, trasa na IS-K2. W ich pasie nie kotwić w stropie.',
-6:'Nawiew poza osią głowy biegacza. Skropliny W17 w podłodze 2.05 do elewacji wschodniej, trasa na IS-K2. Szafa RP1 stoi poza szachtem komina. T04* to propozycja przesunięcia o 120 mm na wschód. Szczegóły na IS-08.',
-7:'CO03 po stronie technicznej, ściana SP10 zostaje. Dostęp do centrali Q600 i rozdzielacza musi być możliwy bez rozbierania regału G03. Rozdzielnica RP1 stoi w 2.06. Kanał okapu Ø200 wchodzi z kuchni przez przepust Ø220, idzie przy ścianie zachodniej do obudowy SP12b i na dach. Zostawić dostęp do rewizji i wyłącznika wentylatora.'}
+6:'Nawiew poza osią głowy biegacza. Skropliny W17 w podłodze 2.05 do elewacji wschodniej, trasa na IS-K2. T04* to propozycja przesunięcia o 120 mm na wschód.',
+7:'Centrala Q600 ERV stoi na ramie przy ścianie zachodniej, przed nią 1 m wolnego. Cztery skrzynki ComfoWell 520 z tłumikami i kanały Ø200 pokazuje IS-12. Rozdzielacz CO03 na SP10 i tył szafy RP1 pokazuje IS-08. Kanał okapu Ø200 wchodzi z kuchni przez przepust Ø220, idzie przy ścianie zachodniej do obudowy SP12b i na dach. Kanały płaskie parteru schodzą przez posadzkę pod skrzynkami.'}
 def pokoj(i):
     sk=25 if i in (1,6) else 20
     r=rys('IS-'+room(i),pokoje[i]['nazwa']+'   /   Woda, kanalizacja, wentylacja',f'1:{sk} + 1:100')
@@ -109,7 +105,12 @@ def pokoj(i):
             r.opis(k,(a,b),sk,2.3,'S-WENTYLACJA')
         elif w in ('S-KAN','S-WOD-ZW') and k in ('U3','WC3','W1','N2','WP3','W17','AHU') and rooms[i].covers(Point(l.coords[0] if w=='S-KAN' else (a,b))):
             r.opis(k+(' / odpływ' if w=='S-KAN' else ' / woda'),l.coords[0] if w=='S-KAN' else (a,b),sk,2.2,w)
-    if i==7:r.opis('OKAP Ø200',(2910,-12270),sk,2.3,'S-WENT-KANAL')
+    if i==7:
+        r.opis('OKAP Ø200',(2910,-12270),sk,2.3,'S-WENT-KANAL')
+        import technika_t2 as T2
+        for kk,vv in T2.T['kanaly'].items():
+            l=LineString([q[:2] for q in vv['pkt']]).intersection(box(2785,-13035,9275,-10947))
+            r.linie(l,'S-WENT-KANAL',lineweight=60)
     for mm,dist in [([x,u],400)]:r.wymiary(mm,v+dist,sk,'x',v,j='mm')
     r.wymiary([y,v],x-400,sk,'y',x,j='mm')
     vs=[[k,*a['xy'],a['q'],a['rury']]for k,a in V.items() if int(k[5])==i]

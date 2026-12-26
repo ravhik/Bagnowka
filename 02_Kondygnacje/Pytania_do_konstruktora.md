@@ -39,8 +39,8 @@ Wymiary w mm. Osie x i y liczone od osi 1/A, y ujemne na południe. Wysokość z
 | Nr | Czego dotyczy | Położenie | Arkusz | Pytanie | Zgoda | Odpowiedź |
 |---|---|---|---|---|---|---|
 | K-15 | Siłownia 2.06: obciążenie stropu | bieżnia, wyciąg T04 (1200 × 560 × 1950), stół i ciężary | F-2.06 | Jakie obciążenie użytkowe i skupione przyjęto? Czy strop przenosi obciążenia dynamiczne? Masy sprzętu inwestor poda po potwierdzeniu listy. | Z-15 |  |
-| K-16 | Kotwy wyciągu T04 i ramy szafy elektrycznej RP1 | rama RP1: cztery stopy 80 × 80, osie x 11490 i 11660, y −12710 i −11790 | IS-08 | Jaka głębokość kotew jest bezpieczna? Najmniejszy odstęp od osi rur wynosi 45 mm. | Z-15 |  |
-| K-17 | Nadciąg Poz-0.1: nad belką zostaje 30 mm na wszystkie warstwy podłogi | wierzch belki +3,20, posadzka +3,23 | IS-08, CO-2.06; PW K: K-2, K-18 | Jaki detal podłogi nad belką jest dopuszczalny i czy długość 4820 to rzeczywiste końce belki? | — |  |
+| K-16 | Kotwy wyciągu T04 | stopy według karty przyrządu | F-2.06 | Jaka głębokość kotew jest bezpieczna? Najmniejszy odstęp od osi rur wynosi 45 mm. | Z-15 |  |
+| K-17 | Nadciąg Poz-0.1: nad belką zostaje 30 mm na wszystkie warstwy podłogi | wierzch belki +3,20, posadzka +3,23 | CO-2.06; PW K: K-2, K-18 | Jaki detal podłogi nad belką jest dopuszczalny i czy długość 4820 to rzeczywiste końce belki? | — |  |
 | K-18 | Jednostka zewnętrzna klimatyzacji AC-Z, 58 kg | elewacja wschodnia, y −10835…−9965, z +0,45…+1,16 | IS-K3 | Czy konsolę można kotwić przez ocieplenie do ściany, czy lepiej ustawić ją na fundamencie? | — |  |
 | K-19 | Bufor 100 l zawieszony w 1.14 | oś 2010 / −7320, z +1,65…+2,64 | IS-1.14_T1 | Czy ściana przeniesie bufor z wodą, czy potrzebna jest rama do podłogi? | — |  |
 

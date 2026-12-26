@@ -34,11 +34,11 @@ def arkusz(t,kol,data,szer):
     ws.print_title_rows='1:1'
 
 def m_rp1(a):
-    """Szacunek długości kabla do szafy RP1 (P-197): trasa prostopadła, zejścia pionowe, 10% i 1 m w szafie. Kable niewchodzące do RP1: „—”."""
+    """Szacunek długości kabla do szafy RP1 (P-243): trasa prostopadła, zejścia pionowe, 10% i 1 m w szafie. Kable niewchodzące do RP1: „—”."""
     if 'RP1' not in a['obwod']+a['ster'] and not a['ster'].startswith(('IO','PWM')):
         return '—'
     x,y,z=a['xyz']
-    return round(((abs(x-11575)+abs(y+12300)+abs(z)+950)*1.1+1000)/1000)
+    return round(((abs(x-6625)+abs(y+10880)+abs(z)+950)*1.1+1000)/1000)
 
 def kanaly():
     for k,a in rekord.items():
@@ -53,6 +53,9 @@ def bilans():
         moc={'RP1-Q03':.4,'RP1-Q21':6}.get(a[0],prow)
         I=moc*1000/(math.sqrt(3)*400 if a[2]=='L1-L3' else 230)
         odb=a[3] if a[0]!='RP1-Q21' else 'Sauna • propozycja SW60E. Aparaty w kolumnach rev2 do ponownego doboru.'
+        if a[0]=='RP1-Q10':
+            # P-244: centrala z nagrzewnicą wstępną 2620 W, 12,7 A wg instrukcji Zehnder
+            a=[*a[:4],'RCBO B16 typ A (rev2: B10)',*a[5:]];moc=2.62;I=12.7
         yield [*a[:3],odb,*a[4:7],prow,moc,round(I,2)]
 
 def publikuj():
@@ -62,7 +65,7 @@ def publikuj():
     assert all(a[-1]=='OK' for a in wyniki+ruch)
     ifc=json.loads((OUT/'Kontrola/IFC.json').read_text('utf8'))
     assert not ifc['EXPRESS'] and all(ifc['IDS'].values()) and not ifc['braki'] and not ifc['powtorzone']
-    arkusz('Założenia','PD10  •  25.12.2026|Koordynacja, bez zgody na realizację',[
+    arkusz('Założenia','PD10  •  26.12.2026|Koordynacja, bez zgody na realizację',[
         ['Ważne','Podłogówka wyłącznie na arkuszach CO-2.xx. Woda i wentylacja: Obliczenia_PD11.xlsx oraz Instalacje_PD11.pdf.'],
         *SYSTEM['zrodla'].items(),
         ['Układ','X w prawo, Y do góry od 1/A. H od wykończonej posadzki piętra +3,23. Współrzędne w mm. Przy meblach podano narożnik min X i min Y.'],

@@ -43,10 +43,14 @@ for k,a in V.items():
  x,y=a['xy'];z=H(x,y,int(a['pom'][3]));put(k,term[k])
 for k,a in eq.items():
  if a['pom']!='2.07' and k!='RP1':continue
+ if os.environ.get('BAG_PD10')=='1':put('EQ.'+k,BRYLY[k]);continue
  x,y,z,u,v,w=a['box'];put(k,[pudlo(x,u,y,v,z,w,'len',r=6)],3230)
  if k=='RP1':put('PD-RP-F',rp,3230)
 for k,p in B.d['instalacje']['kanaly'].items():
- if p['kond']==1:put(k,[rura(p['pkt'],p['d']/2,'metal')],3230)
+ if p['kond']==1 and not (os.environ.get('BAG_PD10')=='1' and k!='OKAP'):put(k,[rura(p['pkt'],p['d']/2,'ocynk')],3230)
+if os.environ.get('BAG_PD10')=='1':
+ for k,cc in BRYLY.items():
+  if k.startswith('K-'):put('EQ.'+k,cc)
 put('Mur.2.07',[pudlo(2785,9275,-13034,-13011,0,823,'tynk')])
 oryginal=M.copy()
 try:

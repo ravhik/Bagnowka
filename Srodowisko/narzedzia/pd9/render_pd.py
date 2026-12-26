@@ -33,7 +33,7 @@ def mat(k):
   bs.inputs['Metallic'].default_value=.9;bs.inputs['Roughness'].default_value=.045;mix.inputs[0].default_value=.93 if k=='szyba' else .8
   link(bs.outputs[0],mix.inputs[1]);link(trans.outputs[0],mix.inputs[2]);link(mix.outputs[0],nodes.get('Material Output').inputs[0])
  if k=='swiatlo':bs.inputs['Emission Color'].default_value=(1,.72,.44,1);bs.inputs['Emission Strength'].default_value=4
- if k in ('metal','lustro','ekran','mosiadz'):
+ if k in ('metal','ocynk','lustro','ekran','mosiadz'):
   bs.inputs['Metallic'].default_value=1 if k=='lustro' else .56;bs.inputs['Roughness'].default_value=.04 if k=='lustro' else .29
  if k in ('dab','olcha','parkiet','kamien','tynk','korek','len','guma') or k.startswith('akcent'):
   co=nodes.new('ShaderNodeTexCoord');vec=co.outputs['Object'];tex=nodes.new('ShaderNodeTexNoise');tex.inputs['Scale'].default_value=9 if k=='kamien' else 170;link(vec,tex.inputs[0]);f=tex.outputs[0]
@@ -56,6 +56,13 @@ for k,t,n,v,f in json.loads((O/'_robocze/siatki.json').read_text('utf8')):
  if len(f)<60:
   be=ob.modifiers.new('Krawędź','BEVEL');be.width=.0018;be.segments=2
 def add(obj):s.collection.objects.link(obj);return obj
+if 'EQ.RP1' in coll:
+ # Wnęka szafy RP1 w ścianie SP08 (P-243)
+ b.ops.mesh.primitive_cube_add(size=1,location=(6.625,-10.8795,1.25));q=b.context.object;q.scale=(1.05,.166,1.1);q.hide_render=True;q.display_type='WIRE'
+ for name,c in coll.items():
+  if name=='Mur.SP08':
+   for ob in c.objects:
+    bo=ob.modifiers.new('RP1','BOOLEAN');bo.object=q;bo.operation='DIFFERENCE'
 lights=[]
 for k,v in Y['oprawy'].items():
  i,g,x,y,z,*_=Y['punkty'][k]
@@ -72,7 +79,7 @@ for k,v in Y['oprawy'].items():
    ob.rotation_euler.x=.20*(-1)**j;ob.rotation_euler.y=.28*(-1)**j
  if i in (6,7):a.color=(1,.87,.72)
 for k,(i,g,x,y,z,*_) in Y['punkty'].items():
- if not k.startswith(('KN','LN')):continue
+ if not k.startswith(('KN','LN','KC')):continue
  a=b.data.lights.new(k,'AREA');a.shape='DISK';a.size=.07;a.color=(1,.55,.19);lights.append((a,.68))
  o=add(b.data.objects.new(k,a));dx=(-.07 if i==2 else .07) if i!=1 else 0
  o.location=(x/1000+dx,y/1000+(.08 if y<-9500 else -.08) if i==1 else y/1000,z/1000-.04)
@@ -84,7 +91,10 @@ for name,loc,aim,w,z in [('Lustro',(7.902,-6.31,1.49),(8.64,-6.31,1.39),.72,7),(
 cams={
 '00_Rzut':((10,-10.65,27),(10,-10.65,0),20.8),
 '01_Rzut':((8.1,-9.6,15),(8.1,-9.6,0),11.5),
-'01_Okno':((5.1,-9.42,1.42),(3,-9.55,.95)),
+'01_Okno':((5.62,-9.98,1.45),(3.05,-9.62,.82)),
+'01_Czytanie':((4.55,-10.45,1.38),(3.15,-9.1,.72)),
+'01_RP1':((5.05,-9.8,1.5),(6.8,-10.85,1.2)),
+'01_RP1_Otwarte':((6.35,-9.72,1.5),(6.66,-10.9,1.24)),
 '01_Detal':((4.49,-8.71,1.21),(3.13,-9.87,.76)),
 '01_Hol':((12.9,-9.5,1.56),(6.1,-9.48,1.36)),
 '01_Wejscie':((5.3,-9.1,1.52),(10,-9.9,1.32)),
@@ -119,9 +129,10 @@ cams={
 '06_Hantle':((11.92,-16.44,1.55),(10.63,-14.72,.87)),
 '07_Rzut':((6,-12,12),(6,-12,0),7.2),
 '07_Wejscie':((4.62,-10.93,1.55),(6.55,-12,.93)),
-'07_RP1':((6.31,-11.93,1.23),(7.88,-11.08,1.01)),
+'07_CO03':((7.35,-11.55,1.3),(9.2,-11.95,.62)),
 '07_Polki':((4.4,-11.28,1.45),(6.71,-12.86,.52)),
-'07_Filtry':((5.11,-11.88,1.32),(3.54,-11.51,.79))}
+'07_Filtry':((5.35,-11.15,1.5),(3.5,-11.85,.72)),
+'07_Skrzynki':((6.75,-11.5,1.38),(3.9,-12.35,.55))}
 cams['06_Szyny']=((14.82,-16.57,1.34),(13.1,-13.68,2.08))
 cams['06_Gra']=((12.64,-13.44,1.63),(11.48,-12.1,.88))
 cams['06_Widok']=((14.295,-15.92,1.85),(13.53,-17.16,1.62))
@@ -147,7 +158,7 @@ cams.update({
 '09_Bieg':((13.29,-15.75,1.83),(13.03,-17.16,1.51)),
 '09_Sila_Rzut':cams['06_Rzut'],'09_Tenis_Rzut':cams['06_Rzut'],'09_Gra_Rzut':cams['06_Rzut'],'09_Bieg_Rzut':cams['06_Rzut'],'09_Gryf_Rzut':cams['06_Rzut']})
 def camera(k,data):
- pos,aim,*scale=data;d=b.data.cameras.new(k);ob=add(b.data.objects.new(k,d));ob.location=pos;d.lens=17 if k=="07_RP1" else 21;d.clip_start=.035
+ pos,aim,*scale=data;d=b.data.cameras.new(k);ob=add(b.data.objects.new(k,d));ob.location=pos;d.lens=17 if k in ("07_CO03","07_Skrzynki","07_Filtry","01_RP1","01_RP1_Otwarte") else 21;d.clip_start=.035
  if k in ('03_WC','03_Reczniki','06_Gra','06_Ciezary','06_Orbitrek','06_Calosc','09_Tenis','09_Wejscie','09_Gra','09_Sila','09_W17','09_TenisBok','05_Wejscie'):d.lens=18
  if scale:d.type='ORTHO';d.ortho_scale=scale[0]
  else:
@@ -160,7 +171,7 @@ def state(k):
  if night:s.view_settings.exposure=1.12
  if k.endswith('_Noc'):sky.inputs[1].default_value=.032; s.view_settings.exposure=2.2
  for a,e in lights:
-  n=a.name;low=n.startswith(('KN','LN'))
+  n=a.name;low=n.startswith(('KN','LN','KC'))
   mult=(1 if low else 0) if k.endswith('_Noc') else 0 if low else (.8 if n=='K7' else .2 if n.startswith(('K6','ŁP','P5','P02.1','P3')) else .54 if 'Nauka' in k else 0) if night else .70
   a.energy=e*mult
  sa.energy=0 if k.endswith('_Noc') else 9
@@ -173,7 +184,7 @@ def state(k):
   c.hide_viewport=c.hide_render
   if name=='T01' and os.getenv('BAG_PD09B')=='1':
    for ob in c.objects:ob.location.x=-1.05 if k=='06C_Rzut' else 0
-  if name in ('H03','H07','H09'):
+  if name in ('H07','H09'):
    for ob in c.objects:
     if 'oryginal' not in ob:ob['oryginal']=ob.data.materials[0].name
     m0=ob['oryginal']
@@ -188,6 +199,10 @@ def state(k):
     if name=='A06' and max(v.co.x for v in ob.data.vertices)<11.703 and max(v.co.z for v in ob.data.vertices)<1.02:ob.hide_render=k=='03_Zsyp'
     if name=='U3' and min(v.co.x for v in ob.data.vertices)>8.322 and max(v.co.z for v in ob.data.vertices)<.84:ob.hide_render=k=='03_Szuflady'
     if name=='U3' and any(t in ob.name for t in ['wysuwu','skrzynki','dno']):ob.location.x=.26 if k=='03_Szuflady' else 0
+  if name=='EQ.RP1':
+   for ob in c.objects:
+    if 'front' in ob.name:ob.hide_render='Otwarte' in k
+    if 'skrzydlo' in ob.name:ob.hide_render='Otwarte' not in k
   if name=='M04':
    for ob in c.objects:
     if 'wysuwu' in ob.name or 'front' in ob.name or 'dno' in ob.name or 'uchwyt' in ob.name:

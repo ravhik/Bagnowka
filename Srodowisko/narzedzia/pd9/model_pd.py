@@ -53,13 +53,15 @@ def room(i):return '2.0'+str(i)
 def H(x,y,i):
  lim=2500 if i<=5 else Y['sufity_lokalne'][i][4] if flat[i].covers(Point(x,y)) else 9999
  return min(lim,B.z_dach(x,y)-B.da['grubosc_pion']-3230)
+OBRYS_SIEDZISKA=unary_union([box(3128,-10797,3680,-8574),box(2785,-10070,3680,-8900)])
 def pole(a):
- x,y,w,d=a[2:6];return box(x,y,x+w,y+d)
+ x,y,w,d=a[2:6];g=box(x,y,x+w,y+d)
+ return g.intersection(OBRYS_SIEDZISKA) if a[1]=='siedzisko' and pd10 else g
 def minH(g,i):
  return min(H(x,y,i) for p in wiel(g) for x,y in p.segmentize(30).exterior.coords)
 def fmt(a):return ' × '.join(str(round(t)) for t in a)
 def nmod(k):
- a=M[k];return {'D02':4,'C02':3,'M02':3,'C04':3,'G02':3,'H03':1,'H06':1,'H07':1,'A06':1,'U3':3,'M05':1}.get(k,2)
+ a=M[k];return {'D02':4,'C02':3,'M02':3,'C04':3,'G02':3,'H03':3,'H06':1,'H07':1,'A06':1,'U3':3,'M05':1}.get(k,2)
 def typ(k):
  a=M[k];return a[1] in ('siedzisko','oslona','komoda','szafa','powrot','niska','umywalka','zrzut','noc') 
 cuts=[]
@@ -158,21 +160,36 @@ def make(k):
     a=119+124*l;z=[770,1100,1440][j]
     cyl(a,95,z,z+159+l*40,34,['mech','len','glina'][(l+j)%3]);cyl(a,95,z+159+l*40,z+185+l*40,17,'mosiadz')
  elif t=='siedzisko':
-  # Pod O8 tylko niski korpus. Cała nakładka jest zdejmowana do otwarcia okna.
-  des(0,w,0,d,236,270,'dab','blat')
-  for a in (0,w-18):des(a,a+18,36,d-12,0,236,'dab','bok')
-  # Pełne zdejmowane lico. Bez przegród w rezerwie pod blatem.
-  des(2,w-2,9,28,21,234,'dab','front')
-
-  p(3,w-3,32,70,0,20,'antracyt')
-  for l in (39,d-54):p(21,w-21,l,l+20,215,235,'metal')
-  u(11,w-11,4,d-13,271,430,'akcent4',51)
-  for z in [308,397]:ring(10,w-10,3,d-12,z,z+4,3,'len',51)
-  # Dwie boczne poduchy i kontrastowy wałek. Zdejmowane razem z siedziskiem.
-  for l in (26,w-180):
-   u(l,l+154,65,521,432,775,'len',67)
-  o.append(walec_y(245,513,81,490,82,'glina',n=48))
-  for l in (91,473):o.append(walec_y(245,513,l,l+5,83,'len',n=48))
+  # H03 (P-242): siedzisko od ściany do ściany pod O8. Lokalnie x wzdłuż ściany, y od lica w głąb.
+  # Rogi za obudowami pionów SP12a / SP12b są wolne: tam korpus ma tylko 552 mm głębokości.
+  gl=552;a0=727;a1=w-326
+  obrys=unary_union([box(0,0,w,gl),box(a0,0,a1,d)])
+  p(4,w-4,48,66,0,80,'grafit')
+  p(20,w-20,40,48,58,70,'swiatlo')
+  o.append(wyciag(obrys.difference(box(-5,-5,w+5,22)).buffer(-1),318,336,'kaszmir'))
+  p(0,w,0,30,336,344,'dab')
+  for l in (0,round(w/3)-9,round(2*w/3)-9,w-18):des(l,l+18,24,gl-6,80,318,'len','bok')
+  for j in range(3):
+   l=round(w/3*j);e=round(w/3*(j+1))
+   des(l+2,e-2,3,22,84,316,'kaszmir','front')
+   p((l+e)/2-90,(l+e)/2+90,1,4,302,316,'grafit',1,'uchwyt')
+   des(l+32,e-32,40,500,96,108,'len','dno')
+   for q in (l+32,e-44):des(q,q+12,40,500,108,262,'len','bok wysuwu')
+  # Materac w trzech częściach, podział zgodny z szufladami i wnęką okna.
+  for q,e,g in ((3,a0-2,gl-6),(a0+2,a1-2,d-8),(a1+2,w-3,gl-6)):u(q,e,6,g,344,432,'len',26)
+  # Oparcia przy ścianach bocznych, pochylone, i luźne poduszki.
+  for q,e in ((8,150),(w-150,w-8)):u(q,e,30,gl-14,434,905,'akcent4',52)
+  for q,yy,s,kat,m0 in ((236,300,430,14,'len'),(330,250,340,20,'glina'),(w-236,300,430,-14,'len'),(w-420,430,330,-24,'akcent3')):
+   c0=poducha(-s/2,s/2,-62,62,0,s,m0,r=58,puch=16)
+   o.append(c0.T(np.array(rotm('z',90-kat))@np.array(rotm('x',-14 if q<w/2 else -14)),[q,yy,436]))
+  # Pled przełożony przez krawędź i taca z książkami.
+  q=a1-330
+  p(q,q+300,-7,330,433,441,'akcent1',3);p(q,q+300,-9,-1,205,440,'akcent1',3)
+  for j in range(9):p(q+8+j*33,q+16+j*33,-8,-3,170,207,'akcent1',1)
+  q=a0+260
+  p(q,q+330,250,470,434,446,'dab',4)
+  for j,(m0,s) in enumerate((('akcent5',0),('len',9),('terakota',-6))):p(q+30+s,q+190+s,275+s,400+s,446+j*17,461+j*17,m0,1)
+  o.append(toczony(q+262,360,[(0,446),(34,446),(39,470),(39,524),(35,524),(35,452),(0,452)],'kaszmir',n=36))
  elif t=='oslona':
   des(0,w,0,d,420,450,'dab','blat')
   for a in [0,w-18]:des(a,a+18,30,d-24,0,420,'dab','bok')
@@ -383,11 +400,12 @@ def make(k):
   p(300,520,-10,0,620,766,'mosiadz',6)
   for a,r in [(366,39),(460,27)]:o.append(walec_y(a,693,-17,-10,r,'metal',n=40))
  elif t=='otwarte':
-  for j in range(7):
-   a=(w-19)*j/6
+  pola=max(1,round(w/775))
+  for j in range(pola+1):
+   a=(w-19)*j/pola
    des(a,a+19,0,d,0,h,'len','bok')
-   if j<6:
-    for z in [55,369,710]:des(a+19,a+(w-19)/6,0,d,z,z+25,'dab','półka')
+   if j<pola:
+    for z in [55,369,710]:des(a+19,a+(w-19)/pola,0,d,z,z+25,'dab','półka')
     for l in [60,400]:
      p(a+l,a+l+300,14,414,81,302,'kaszmir',9)
      p(a+l+99,a+l+201,9,15,212,237,'grafit',4)
@@ -585,7 +603,7 @@ def make(k):
  elif t=='odkurzacz':p(0,w,0,d,0,80,'grafit');pipe([(130,100,68),(130,230,1100)],24);cyl(130,170,910,1210,82)
  return [a.T(rotm('z',rot),[x+M[k][4]/2,y+M[k][5]/2,0]) for a in przesun(o,(-w/2,-d/2,0))]
 for k,bb in Y['technika'].items():
- eq[k]['box']=bb;eq[k]['opis']={'AHU':'Q600 • rezerwa 725 × 570 × 850','RP1':'RP1 • szafa przy wejściu do 2.06, obsługa od wschodu' if pd10 else 'RP1 • wyłącznie od 2.07 przy pełnej SP08'}.get(k,eq[k]['opis'])+' • PD09 do uzgodnienia'
+ eq[k]['box']=bb;eq[k]['opis']={'AHU':'Q600 • rezerwa 725 × 570 × 850','RP1':'RP1 • w ścianie SP08, drzwi od holu, univers 336 M' if pd10 else 'RP1 • wyłącznie od 2.07 przy pełnej SP08'}.get(k,eq[k]['opis'])+' • PD09 do uzgodnienia'
 for k,pts_ in Y['kanaly'].items():
  B.d['instalacje']['kanaly'][k].update(pkt=pts_,opis=k+' • korekta PD09 warunkowa')
 for k,t_ in [(3,'P5'),(7,'P4')]: B.d['pomieszczenia'][room(k)]['posadzka']=t_
@@ -600,11 +618,6 @@ for j in range(2):
  rp.extend([pudlo(l,l+548,-11216,-11197,3480,4780,'len',r=3),pudlo(l+480-430*j,l+501-430*j,-11228,-11216,4050,4170,'metal')])
  for z in [3570,3590,4680,4700]:rp.append(pudlo(l+114,l+424,-11218,-11216,z,z+6,'grafit'))
 if pd10:
- # P-197: front na wschód, rama na dwóch parach stóp między rurami CO-2.06
- x_,y_,z_,u_,v_,w_=Y['technika']['RP1'];rp=[]
- for j in range(2):
-  l=y_+550*j
-  rp.extend([pudlo(u_,u_+19,l+1,l+549,z_,w_,'len',r=3),pudlo(u_+19,u_+31,l+480-430*j,l+501-430*j,z_+570,z_+690,'metal')])
-  for z in [z_+90,z_+110,w_-100,w_-80]:rp.append(pudlo(u_+19,u_+21,l+114,l+424,z,z+6,'grafit'))
- for sy in (-11790,-12710):
-  for sx in (11490,11660):rp.extend([pudlo(sx-20,sx+20,sy-20,sy+20,3230,z_,'grafit'),pudlo(sx-40,sx+40,sy-40,sy+40,3230,3236,'grafit')])
+ import sys as _s;_s.path.insert(0,str(Path(__file__).resolve().parents[1]/'pt2'))
+ import technika_t2
+ BRYLY=technika_t2.bryly();rp=przesun([q for q in BRYLY['RP1'] if q.nazwa!='skrzydlo'],(0,0,3230))

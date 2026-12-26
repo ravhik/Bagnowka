@@ -6,16 +6,16 @@ from openpyxl import load_workbook
 from dane_pd10 import POD, DIR, OUT
 
 DECYZJE = {
-    1:'Uzgodnić detal balustrady. O8 ma stałe dolne pole do H 900, nad siedziskiem tylko uchylne. Wykonać pomiar Wi-Fi po zamontowaniu drzwi.',
+    1:'Ocenić siedzisko przy oknie i szafę RP1 w ścianie. Uzgodnić detal balustrady. O8 ma stałe dolne pole do H 900, nad siedziskiem tylko uchylne. Wykonać pomiar Wi-Fi po zamontowaniu drzwi.',
     2:'Potwierdzić stronę piszącą, zasięg skrzydła O8 i wysokość fotela. Wybrać oprawę do rysowania po próbie na A3.',
     3:'Wstrzymać zamówienie sauny. Uzgodnić dopływ powietrza, strefy mokre, rzędne KS1 i przepust zsypu.',
     4:'Potwierdzić z architektem wariant P-110 bez okna O10c i sprawdzić światło dzienne przed zmianą zamówienia okien.',
     5:'Pomierzyć Sd-2 z okładziną przed produkcją M06 i M04. Sprawdzić dostęp do klamki O8 z zamontowanym monitorem.',
-    6:'Uzgodnić z elektrykiem szafę RP1 przy wejściu. Wstrzymać zakup T04 do próby montażu i oceny stropu. Sprawdzić dostęp serwisowy do W17 nad lustrem.',
-    7:'Sprawdzić transport Q600 i wyjęcie filtrów.',
+    6:'Wstrzymać zakup T04 do próby montażu i oceny stropu. Sprawdzić dostęp serwisowy do W17 nad lustrem.',
+    7:'Sprawdzić szablonem wniesienie Q600. Potwierdzić warstwę pod krokwiami na rury Ø90.',
 }
-PARY={1:('Hol','Hol_Noc'),2:('Nauka','Lozko'),3:('Blat','Sauna'),4:('Nauka','Lozko'),
-      5:('Nauka','Wejscie'),6:('Wejscie','W17'),7:('Filtry','Polki')}
+PARY={1:('Okno','RP1'),2:('Nauka','Lozko'),3:('Blat','Sauna'),4:('Nauka','Lozko'),
+      5:('Nauka','Wejscie'),6:('Wejscie','W17'),7:('Filtry','CO03')}
 POKOJE={i:yaml.safe_load((r/'pokoj.yaml').read_text('utf8')) for i,r in sorted(DIR.items())}
 W=load_workbook(POD/'Zestawienia_PD10.xlsx',data_only=True)
 D=pdf.open()
@@ -35,7 +35,7 @@ def strona(nazwa):
     a.draw_rect(a.rect,fill=tlo,color=None)
     for k,j in [('reg','arial'),('bold','arialbd')]:
         a.insert_font(fontname=k,fontfile='C:/Windows/Fonts/'+j+'.ttf')
-    napis(39,23,730,21,'B A G N Ó W K A     /     P O D D A S Z E                                       P D 1 0     •     2 5 . 1 2 . 2 0 2 6',11,True)
+    napis(39,23,730,21,'B A G N Ó W K A     /     P O D D A S Z E                                       P D 1 0     •     2 6 . 1 2 . 2 0 2 6',11,True)
     napis(849,23,242,22,'DO UZGODNIEŃ     /     '+str(len(D)).zfill(2),11,True,ochra)
     a.draw_line((39,48),(1061,48),color=tusz,width=.6)
     a.draw_line((39,736),(1061,736),color=tusz,width=.6)

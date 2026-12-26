@@ -1,24 +1,24 @@
 # Bagnówka · Sanitarne poddasza PD11
 
-25.12.2026 · Wydanie koordynacyjne do sprawdzenia branżowego. **Wstrzymać montaż do zamknięcia warunków z rozdziału 6.** Obejmuje wodę, kanalizację, wentylację i saunę. Podłogówkę pokazują arkusze `CO-2.xx`. Szafa RP1 jest przyjęta (P-197). Położenia T04 i TP06, rozwiązanie kabiny i zmiana W-02 są propozycjami. Prace dotyczą siedmiu pomieszczeń poddasza. Audyt Smart Home odłożony do zakończenia projektu wnętrz.
+25.12.2026 · Wydanie koordynacyjne do sprawdzenia branżowego. **Wstrzymać montaż do zamknięcia warunków z rozdziału 6.** Obejmuje wodę, kanalizację, wentylację i saunę. Podłogówkę pokazują arkusze `CO-2.xx`. Szafa RP1 jest w ścianie strychu (P-243). Położenia T04 i TP06, rozwiązanie kabiny i zmiana W-02 są propozycjami. Prace dotyczą siedmiu pomieszczeń poddasza. Audyt Smart Home odłożony do zakończenia projektu wnętrz.
 
-[11 arkuszy A1](Instalacje_PD11.pdf) · [Tabele](Obliczenia_PD11.xlsx) · [Arkusze wspólne PDF i DWG](Detale_PD11/) · [Dane PD11](../../01_Baza_Domu/instalacje/poddasze_co_PD11.yaml)
+[12 arkuszy A1](Instalacje_PD11.pdf) · [Tabele](Obliczenia_PD11.xlsx) · [Arkusze wspólne PDF i DWG](Detale_PD11/) · [Dane PD11](../../01_Baza_Domu/instalacje/poddasze_co_PD11.yaml)
 
-## 1. RP1 i CO03 · rozwiązanie przyjęte 25.12.2026
+## 1. Strych techniczny: RP1, centrala i CO03 · 26.12.2026
 
-**RP1 stoi w zamykanej szafie wewnątrz siłowni 2.06, z dostępem od wschodu. CO03 zostaje na SP10 od strony strychu.** Zmienia to decyzję P-93. Szczegóły na [IS-08](Detale_PD11/IS-08.pdf).
+**RP1 stoi we wnęce ściany działowej SP08 między strychem a holem, drzwi otwierają się od holu** (P-243, zastępuje P-197). Szczegóły na [IS-08](Detale_PD11/IS-08.pdf), centrala i skrzynki na [IS-12](Detale_PD11/IS-12.pdf), dane i kontrole w [strych_techniczny.yaml](../../01_Baza_Domu/instalacje/strych_techniczny.yaml).
 
-| Miejsce | Wysokość w miejscu obsługi | Ocena |
+| Miejsce szafy | Wysokość w miejscu obsługi | Ocena |
 |---|---:|---|
-| Strych 2.07 | 1574 mm | Brak możliwości pracy na stojąco. Odrzucone. |
-| Lico obudowy komina T17 w 2.06 | 2640 mm | Za obudową jest przewód dymowy. Odrzucone. |
-| Szafa przy wejściu do 2.06 | 2235 mm od X 11900 | **Przyjęte.** Zajmuje ok. 0,28 m². |
+| Ściana strychu, obsługa z holu | 2330 do 2500 mm | **Przyjęte.** |
+| Wewnątrz strychu 2.07 | 1570 do 1980 mm | Brak miejsca na stojącą osobę. Odrzucone. |
+| Siłownia 2.06 | 2235 mm | Szafa wolnostojąca obok sprzętu. Zastąpione. |
 
-K-3/K-4 i [model dachu](../../01_Baza_Domu/budynek.yaml) dają pod główną połacią H = 3430 − 0,57735 × |Y + 8485|, a w skrzydle H = 3130 − 0,57735 × |X − 13450|. Gotowe lico skosu zmierzyć po montażu więźby.
-
-Obrys szafy X 11450–11700, Y −12850…−11750, H 300–1600. Przed nią 1320 mm do obudowy T17. Rama stoi na czterech stopach 80 × 80 kotwionych do stropu przed ułożeniem rur i wylewki. Od krawędzi stopy do osi rury zostaje 45 i 62 mm. WE ocenia dostęp przy otwartych drzwiach szafy, drogę wyjścia, obudowę odporną na uderzenia, chłodzenie i trasy kabli. WK ocenia kotwy. Bez kucia SP08.
-
-CO03 pozostaje na SP10 z dostępem od 2.07. Kontrola przepływomierzy i odpowietrzanie wymagają tu schylenia. Przy południowym końcu szafki od góry obudowy do skosu zostaje ok. 108 mm. Przed zamówieniem sprawdzić dostęp do zaworów i nastaw z położenia klęczącego, rzeczywiste wymiary grupy przyłączeniowej, kierunek wyjścia oraz możliwość demontażu belek. W razie niedostatecznego dostępu preferować korektę szafki ku północy i ponownie rozprowadzić podejścia. Nie zakładać, że dowolny zestaw 14-obwodowy mieści się w 1100 × 700 × 110.
+- **RP1:** gabaryt według Hager univers FWB74S 1050 × 1100 × 161, 336 modułów, zajęte 202, wolne 40 %. X 6100–7150, H 700–1800. Przed szafą 1167 mm do balustrady, przy otwartych drzwiach 640 mm. Otwór X 6080–7170 od stropu do skosu zostawić przy murowaniu, bez kucia. WE sprawdza temperaturę w szafie, selektywność i układ aparatów.
+- **Centrala:** ComfoAir Q600 ERV, orientacja L, na ramie podłogowej bez kotew, 1 m wolnego przed frontem. Wymiennik entalpiczny nie potrzebuje odpływu skroplin. Obwód RP1-Q10 zmieniony z B10 na B16, bo z nagrzewnicą wstępną centrala bierze 12,7 A (P-244).
+- **Skrzynki:** cztery zestawy ComfoWell 520 z tłumikami. WP 210, NP 300, WG 295 i NG 205 m³/h, najwyżej 10 przyłączy na płytę. WS sprawdza spręż i hałas przy 505 m³/h.
+- **CO03:** 13 obwodów, szafka 1000 × 500 × 150 na SP10, przepływomierze 0–2,5 l/min (P-245). Przed szafką 1 m wolnego, praca w klęku.
+- **Rury Ø90 poddasza** mają iść w warstwie ok. 107 mm pod krokwiami. Grubość tej warstwy i ciągłość paroizolacji potwierdza projektant dachu przed zamówieniem.
 
 ## 2. Siłownia · urządzenie T04 i nadciąg Poz-0.1
 
@@ -42,7 +42,7 @@ Obowiązują arkusze `CO-2.xx` rew. 2 w pokojach. Rury leżą w jednej warstwie 
 | 2.04 | .07, .08 | 526 | 75 / 90 | 718 | 686 |
 | 2.05 | .09, .10 | 410 | 67 / 61 | 574 | 556 |
 | 2.06 | .11, .12, .13 | 903 | 78 / 80 / 31 | 1201 | 1201 |
-| 2.07 | .14 | 205 | 54 | 587 | 587 |
+| 2.07 | .14 | 205 | 46 | 494 | 494 |
 
 W łazience 2.03 W14 jest potrzebny. Nie zwalniać jego położenia obok wanny do montażu bez sprawdzenia stref ochronnych i dopuszczenia konkretnego urządzenia. Moc sauny nie wchodzi do bilansu.
 
@@ -50,7 +50,7 @@ W siłowni wybrać cienką posadzkę sportową o oporze całego zestawu do 0,08 
 
 **Przewody główne.** Dwie osie 26 × 3 z pionu S1 we wnęce SP12a przez D-2.07, łącznie ok. 18,1 m w rzucie. Pion S1 wychodzi z kotłowni 1.14 (P-192): para CO, ZW, CWU i CYR, układ rur na [IS-S1](2.01_Komunikacja/03_instalacje/IS-S1_Pion_S1.pdf). Otwór w stropie 320 × 250 wymaga zgody WK. Spadek ciśnienia pionu i pompę P1 przeliczyć przy scaleniu. Wymaga sprawdzenia aktualnego parteru, oporów pionu, armatury, bufora, kształtek, korpusu rozdzielacza i całej charakterystyki. Przepływomierze muszą umożliwić odczyt i regulację także przy 0,50 l/min. Przy doborze porównać np. [typoszereg Uponor Vario S](https://brandportal.uponor.com/m/659ec092a8afbdbe/original/Uponor-SF-Vario-S-rozdzielacze-2024-PL-1160691.pdf), weryfikując gabaryt i zakres roboczy.
 
-Chłodzenie wyłącznie w 2.01, 2.02, 2.04, 2.05 i 2.06. Moc jawna około 1,11 kW przy 18/21°C i powietrzu 26°C. To punkt obliczeniowy. Minimalną temperaturę podnieść do najwyższego punktu rosy aktywnych stref z rezerwą 2 K, jeśli wymaga tego wilgotność. Przy braku wiarygodnego pomiaru chłodzenie zablokować. Zapewnić niezależne odłączenie .14 od chłodzenia pomimo wspólnego TS11 w PW.
+Chłodzenie wyłącznie w 2.01, 2.02, 2.04, 2.05 i 2.06. Moc jawna około 1,11 kW przy 18/21°C i powietrzu 26°C. To punkt obliczeniowy. Minimalną temperaturę podnieść do najwyższego punktu rosy aktywnych stref z rezerwą 2 K, jeśli wymaga tego wilgotność. Przy braku wiarygodnego pomiaru chłodzenie zablokować. Hol ma własną strefę LS03.Z6 z czujnikiem TS11, strych strefę Z7 z czujnikiem TS18 i stałą blokadą chłodzenia (P-246).
 
 ## 4. Sauna · zalecany wariant
 
@@ -68,7 +68,7 @@ Chłodzenie wyłącznie w 2.01, 2.02, 2.04, 2.05 i 2.06. Moc jawna około 1,11 k
 
 Dla U3 trasa 5085 mm i spadek 101,7 mm przy 2% wymagają oceny napowietrzenia i przejścia na DN50. U3 i WC3 prowadzić powyżej podłogi w dostępnej zabudowie. Wpust WP3 przy kabinie sauny (X 9990, Y −6700, DN50, zamknięcie mechaniczne) łączy się z rurą N2 przy X 11500 (P-236). Osie startowe N2 −119 i WP3 −117, żeby rury leżały w izolacji pod ogrzewaniem. Przy KS1 zostaje teoretyczne 20 mm nad stropem do spodu przewodu. Koniecznie sprawdzić kielich, syfon i rzeczywisty trójnik. W1 i N2 wymagają uzgodnienia kolejności wpięć i kształtek wielowlotowych. Osi z arkusza nie traktować jako ostatecznych rzędnych trójników. Zsyp WK-01 zachowuje oś X 11920 / Y −6760 z pralni 1.03. Nie naruszać stropu bez zgody WK.
 
-[IS-11](Detale_PD11/IS-11.pdf) zawiera gałęzie powietrzne oraz dojścia skroplin. Osie kanałów to przebiegi wiązek do potwierdzenia w przekrojach. Sprawdzić rozstaw krokwi, wysokość skrzynek i przepusty bez przecinania elementów nośnych i bez dodawania sufitów podwieszanych. Skropliny W17 biegną w podłodze 2.05 do elewacji wschodniej, [IS-K2](../Klimatyzacja/IS-K2_Klimatyzacja_poddasze.pdf). Dla AHU pokazano odcinek do punktu koordynacji, jego odbiornik, syfon i przerwa powietrzna pozostają do rozwiązania.
+[IS-11](Detale_PD11/IS-11.pdf) zawiera gałęzie powietrzne oraz skropliny W17. Osie kanałów to przebiegi wiązek do potwierdzenia w przekrojach. Sprawdzić rozstaw krokwi, wysokość skrzynek i przepusty bez przecinania elementów nośnych i bez dodawania sufitów podwieszanych. Skropliny W17 biegną w podłodze 2.05 do elewacji wschodniej, [IS-K2](../Klimatyzacja/IS-K2_Klimatyzacja_poddasze.pdf). Dla AHU pokazano odcinek do punktu koordynacji, jego odbiornik, syfon i przerwa powietrzna pozostają do rozwiązania.
 
 ## 6. Warunki zwolnienia do realizacji i odbiór
 

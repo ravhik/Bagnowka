@@ -33,9 +33,11 @@ proba(6,'Pole za bieżnią',box(*Y['gra']['tyl_biezni']).bounds[3]-V0('T01'),'Ca
 proba(6,'Nad wyciągiem',min(H(x,y,6)-z for c in parts['T04'] for x,y,z in c.V),'Sprawdzić montaż głowicy i pełen skok. Blokada zamówienia do pomiaru.')
 proba(6,'Odstęp T04 / T01',X('T01')-U('T04'),'Nie odkładać obciążeń między urządzeniami.')
 RP=box(*[Y['technika']['RP1'][j] for j in (0,1,3,4)])
-proba(6,'Wolne przed RP1',X('T17')-RP.bounds[2],'Obsługa od wschodu, drzwi na klucz. Nie stawiać tu sprzętu.')
-proba(6,'Wysokość przed RP1',H(RP.bounds[2]+200,-12300,6),'W osi 200 przed szafą. Dalej na wschód wyżej.')
-proba(6,'Wysunięcie T06 przed szafą',Y0('T06')-RP.bounds[3],'Stół wyjeżdża na wschód wzdłuż ściany drzwi.')
+proba(1,'Wolne przed RP1',Y0('H04')-RP.bounds[3],'Obsługa z holu na stojąco, drzwi na klucz.')
+proba(1,'Wysokość przed RP1',H(6625,RP.bounds[3]+400,1),'W osi 400 przed szafą. Dalej na północ 2500.')
+proba(1,'Przy otwartych drzwiach RP1',Y0('H04')-RP.bounds[3]-525,'Dwa skrzydła po 525 otwarte pod kątem 90°.')
+proba(7,'Wolne przed CO03',Y['technika']['CO03'][0]-U('G03'),'Praca w klęku, G03 nie zasłania szafki.')
+proba(7,'Wysokość przy centrali',H(4200,-11100,7),'W osi serwisu 1000 przed frontem.')
 proba(7,'Q600 • od frontu do VAC',X('VAC')-Y['technika']['AHU'][3],'Sprawdzić wysuw filtrów i transport urządzenia z kartą producenta.')
 
 def kontrola():
@@ -82,17 +84,23 @@ def kontrola():
     for k,n in combinations(M,2):
         if M[k][0]!=M[n][0] or 'dywan' in (M[k][1],M[n][1]) or {k,n}=={'U3','A09'}:continue
         dodaj('obrysy',k+' '+n,-pole(M[k]).intersection(pole(M[n])).area,0)
-    for k,a in M.items():
-        if a[0]==6:dodaj('szafa RP1 / wyposażenie',k,RP.distance(pole(a)),100)
-    dodaj('szafa RP1 / skrzydło D-2.06','RP1',RP.distance(Point(12765,-10917)),810)
-    dodaj('szafa RP1 / wysokość obsługi','H',H(RP.bounds[2]+200,-12300,6),2200)
-    dodaj('szafa RP1 / skos','RP1',H(RP.bounds[0],-12300,6)-(Y['technika']['RP1'][5]-3230),100)
+    import technika_t2
+    for gr,co_,v,minim,ok in technika_t2.kontrole():
+        wyniki.append(['strych • '+gr,co_,v,minim,'OK' if ok else 'BŁĄD'])
+    for k,(x,y,z0,u,v,z1) in Y['technika'].items():
+        for n,a in M.items():
+            if a[0]==7 and k!='RP1':dodaj('strych • urządzenie / wyposażenie',k+' '+n,box(x,y,u,v).distance(pole(a)),100)
+    for k,(i,g,x,y,z,*_) in pts.items():
+        if i==1 and k not in ('PS24-RP1','ZRZUT-RP1','UP-RP1') and y<-10700:
+            dodaj('RP1 / osprzęt na ścianie',k,box(6080,680,7170,1820).distance(Point(x,z)),100)
+    dodaj('H03 / przejście do drzwi 2.02',"D-2.02",4160-U('H03'),400)
+    dodaj('H03 / okno O8','stałe pole ponad siedziskiem',900-M['H03'][6],400)
     for k,a in M.items():
         if k!='T01':dodaj('pole za bieżnią',k,-pole(a).intersection(box(*Y['gra']['tyl_biezni'])).area,0)
     for n,(i,z,p,l,doj) in co.items():
         dodaj('ślimak w pokoju',n,int(rooms[i].covers(l)),1)
         for k,a in M.items():
-            if i==a[0] and a[1] in ('szafa','sauna','zrzut','gk','prysznic','wanna','otwarte','stelaz','powrot','naroznik','gorilla','siedzisko'):
+            if i==a[0] and a[1] in ('szafa','sauna','zrzut','gk','prysznic','wanna','otwarte','stelaz','powrot','naroznik','gorilla'):
                 dodaj('rura / stała zabudowa',n+' '+k,l.distance(pole(a)),50)
         for nr,(ii,_,_,ll,_) in co.items():
             if nr>n and ii==i:dodaj('pola CO',n+' '+nr,l.distance(ll),100)

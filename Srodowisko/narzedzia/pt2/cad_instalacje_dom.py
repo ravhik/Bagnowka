@@ -30,7 +30,9 @@ OUT = ROOT / "Srodowisko/_build/instalacje"
 BAZA = ROOT / "01_Baza_Domu/instalacje"
 DATA = "2026-12-26"
 REW = {"CO": "2", "IS": "1"}                  # CO rew. 2 i IS rew. 1: rozdzielacz CO01 w garażu pod O11, pion S1 z 1.14 do wnęki SP12a, 1.13 bez pętli
-REW_ARK = {**{f"CO-{p}": "3" for p in ("1.01", "1.10", "1.11", "1.12", "1.13", "1.14", "2.01", "2.07")}, **{f"IS-{p}": "2" for p in ("1.01", "1.10", "1.12", "1.13", "1.14", "1.15")}, "IS-1.11": "4", "IS-1.07": "3", "CO-2.03": "3", "IE-1.02": "6", "IE-1.03": "2", "IE-1.05": "1", "IE-1.06": "6", "CO-1.06": "3", "IS-1.06": "2", "CO-1.07": "3", "IE-1.07": "6", "IE-1.09": "2", "IE-1.10": "5", "IE-1.11": "3", "IE-1.15": "2"}                                 # późniejsze rewizje pojedynczych arkuszy: P-202 okap, P-203 otwór D4, D1–D5 + rev. 5
+REW_ARK = {**{f"CO-{p}": "3" for p in ("1.01", "1.10", "1.11", "1.12", "1.13", "1.14", "2.01")}, "CO-2.07": "4", **{f"IS-{p}": "2" for p in ("1.01", "1.10", "1.12", "1.13", "1.14", "1.15")}, "IS-1.11": "4", "IS-1.07": "3", "CO-2.03": "3", "IE-1.02": "6", "IE-1.03": "2", "IE-1.05": "1", "IE-1.06": "6", "CO-1.06": "3", "IS-1.06": "2", "CO-1.07": "3", "IE-1.07": "6", "IE-1.09": "2", "IE-1.10": "5", "IE-1.11": "3", "IE-1.15": "2"}                                 # późniejsze rewizje pojedynczych arkuszy: P-202 okap, P-203 otwór D4, D1–D5 + rev. 5
+for _p in ("1.01", "1.03", "1.04", "1.05", "1.06", "1.07", "1.08", "1.09", "1.10", "1.11", "1.12", "1.14"):      # P-244: nowe skrzynki w 2.07, inne długości i początki kanałów
+    REW_ARK[f"IS-{_p}"] = str(int(REW_ARK.get(f"IS-{_p}", REW["IS"])) + 1)
 STADIUM = "BRAMKA 3 — PROJEKT INSTALACJI — DO UZGODNIEŃ BRANŻOWYCH"
 RZ = (24, 72, 536, 474)                      # rzutnia: x, y, szer., wys. [mm]
 XT, WT = 572, 259                            # kolumna tabel
@@ -340,7 +342,7 @@ def kanaly():
 
 
 OKAP = tuple(PD.BUD["instalacje"]["kanaly"]["OKAP"]["pkt"][0][:2])   # oś przepustu okapu w stropie (P-34, P-202)
-SKRZYNKI = [Point(3725, -11325).buffer(700), Point(3725, -12525).buffer(1000)]
+SKRZYNKI = [Point(q).buffer(r) for q, r in (((4028, -11980), 420), ((3388, -11980), 420), ((3313, -12698), 620))]   # NP, WP, WG (P-244)
 
 
 def kontrola_kanalow():
@@ -350,7 +352,7 @@ def kontrola_kanalow():
     for v in M.D["przejscia"]:
         b = box(*v[:4]).buffer(-50 if "Poz-0.1" in v[4] else 0, join_style=2)          # w podłogówce obwiednia belki ma zapas 50
         for k, g in pas:
-            if g.intersection(b).area > 50 and not (k == "N-1.09" and "Poz-0.1" in v[4]):
+            if "skrzynki" not in v[4] and g.intersection(b).area > 50 and not (k == "N-1.09" and "Poz-0.1" in v[4]):
                 bl.append(f"{k} × {v[4]}")
     drzwi = unary_union([box(*v["rect"]).buffer(15) for n, v in otwory(1).items() if n.startswith("D")])
     for s, g in sciany(1):
@@ -490,7 +492,7 @@ def is_(pom):
     if pom in klima:
         txt.insert(0, ("Klimatyzacja", klima[pom] + " Rury, otwory i detale: arkusze IS-K1, IS-K2 i IS-K3."))
     if pom == "1.11":
-        txt.insert(0, ("Okap", "Wyrzut na dach, decyzja inwestora z 25.12.2026. Wentylator na dachu, 400 m³/h, w rurze Ø150 ok. 6,3 m/s. Przepust Ø220 w stropie w osi 2870 / −12270 wykonać przed betonowaniem, za zgodą konstruktora. Dalej Ø200 przez strych 2.07 i obudowę SP12b w holu. Nawiew KN-1.11 otwiera się razem z okapem. Przy paleniu w kominku TK01 blokuje okap. Kanału okapu nie łączyć z rekuperacją."))
+        txt.insert(0, ("Okap", "Wyrzut na dach, decyzja inwestora z 25.12.2026. Wentylator na dachu, 400 m³/h, w rurze Ø150 ok. 6,3 m/s. Przepust Ø220 w stropie w osi 2910 / −12270 wykonać przed betonowaniem, za zgodą konstruktora. Dalej Ø200 przez strych 2.07 i obudowę SP12b w holu. Nawiew KN-1.11 otwiera się razem z okapem. Przy paleniu w kominku TK01 blokuje okap. Kanału okapu nie łączyć z rekuperacją."))
     if not zaw:
         txt.insert(0, ("Wymiana powietrza", {"1.02": "Pokój przepływowy bez zaworu. Powietrze z nawiewów 1.04, 1.07, 1.09 i 1.10 przechodzi do wywiewów pralni, łazienki i WC przez podcięcia drzwi 15–20 mm albo kratki co najmniej 100 cm².",
                                          "1.12": "Bez zaworu w tym pomieszczeniu.", "1.15": "Garaż ma wentylację grawitacyjną według PW IS: nawiew szczelinami w bramie, wywiew Ø150 ponad dach. Nie jest połączony z rekuperacją domu. Drzwi do domu szczelne EI30."}.get(pom, "Bez zaworu w tym pomieszczeniu.")))

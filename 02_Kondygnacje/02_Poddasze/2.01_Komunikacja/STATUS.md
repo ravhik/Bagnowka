@@ -10,11 +10,11 @@
 
 ## Przed akceptacją
 
-Uzgodnić detal balustrady i podział O8 z projektantem PB. Wykonać pomiar Wi-Fi po zamontowaniu drzwi.
+Ocenić siedzisko H03 i położenie szafy RP1. Uzgodnić detal balustrady i podział O8 z projektantem PB. Wykonać pomiar Wi-Fi po zamontowaniu drzwi.
 
 ## Ustalenia
 
-O8 ma stałe dolne pole do H 900. Nad siedziskiem H03 skrzydło tylko uchylne, pełne otwarcie kluczem do mycia (P-196). Siedzisko przy O8, wolna droga nocna. AP03 dostępny z pełnej posadzki. Sprawdzić pokrycie przy biurkach i TV przy zamkniętych drzwiach. Bez drugiego AP przed pomiarem. Transfer do 2.03 i 2.07, bez nawiewnika w holu.
+O8 ma stałe dolne pole do H 900. Nad siedziskiem H03 skrzydło tylko uchylne, pełne otwarcie kluczem do mycia (P-196). Siedzisko na całą szerokość 2223, trzy szuflady, materac 90, dwa kinkiety i LED w cokole (P-242). Szafa RP1 w ścianie strychu, drzwi na klucz od holu, przed nią 1167 mm wolnego (P-243): [IS-08](../Detale_PD11/IS-08.pdf). AP03 dostępny z pełnej posadzki. Sprawdzić pokrycie przy biurkach i TV przy zamkniętych drzwiach. Bez drugiego AP przed pomiarem. Transfer do 2.03 i 2.07, bez nawiewnika w holu.
 
 Instalacje sanitarne: Woda z pionu S1 idzie pod podłogą do łazienki 2.03. Hol bez nawiewnika. Dylatację i osłony rur w progach ustalić przed wylewką.
 
@@ -29,4 +29,5 @@ Instalacje sanitarne: Woda z pionu S1 idzie pod podłogą do łazienki 2.03. Hol
 
 ## Decyzje inwestora · 26.12.2026
 
+- Przytulne, nowoczesne siedzisko przy oknie (P-242). Rozdzielnica zabrana z siłowni (P-243).
 - Mocowanie bramki na górze schodów (P-218): [WZ-1](../../Wzmocnienia/WZ-1_Wzmocnienia_i_bramki.pdf).

@@ -485,7 +485,7 @@ def build_all_18_sheets():
     _draw_furniture(r, 50, 'BG', reg_all)
     pen = [
         ('P1: WK-01 Ø300 (P-105)', (11920, -6760), (242, 182, 165)),
-        ('P2: OKAP Ø220 (Z-7)', (2870, -12270), (242, 182, 165)),
+        ('P2: OKAP Ø220 (Z-7)', (2910, -12270), (242, 182, 165)),
         ('P3: S1 strop (Z-3)', (4500, -8770), (242, 182, 165)),
         ('P4: KS1 DN110', (11900, -5000), (210, 224, 238)),
         ('W1: Przedścianka CO02', (13585, -6750), (210, 236, 205)),
@@ -499,7 +499,7 @@ def build_all_18_sheets():
         r.opis(lbl, xy, 50, h=1.85, promien=3.0, gr1=True, tlo=True, pole=vp_all)
     r.tabela(408, 392, [('Kod', 20), ('Wymiar mm', 34), ('Branża', 24), ('Wymagana zgoda / warunek', 94)],
              [('WK-01', 'Ø300 strop', 'WK/IS', 'Nowa oś PD09 (11920,-6760) — zgoda WK'),
-              ('OKAP', 'Ø220 strop', 'WK/WM', 'Oś płyty (2870,-12270) — zgoda Z-7'),
+              ('OKAP', 'Ø220 strop', 'WK/WM', 'Oś płyty (2910,-12270) — zgoda Z-7'),
               ('KN-1.11', 'Ø180 ściana', 'WK/WM', 'Czerpnia h+2450 z PP-OK — zgoda Z-7'),
               ('S1', '315×130', 'IS', 'Przesunięcie na zach. od D4 — KRYTYCZNE Z-3'),
               ('R05', '120×3380', 'AW/IS', 'Przedścianka GK pod CO02 (nie kuć w nośnej SW11!)'),

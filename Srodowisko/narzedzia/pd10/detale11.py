@@ -8,64 +8,6 @@ def wycinek(r,b,off,sk):
         for rect in a['rdzen']:
             q=box(*rect).intersection(b)
             if q.area:r.wypelnij(translate(q,xoff=off),(111,120,119))
-def serwis():
-    r=rys('IS-08','Szafa RP1, rozdzielacz CO03 i nadciąg','1:20')
-    r.pt('01   /   Rzut    •    szafa RP1 w 2.06, dostęp od wschodu    •    1:20',32,547,3.6,gr=True)
-    b=box(7190,-13850,15190,-9760)
-    wycinek(r,b,0,20)
-    r.rzutnia(30,311,443,229,(11200,-11800),20)
-    for key,id in [('CO03','CO03'),('RP1','RP1'),('serwis','SERWIS')]:
-        g=xy(box(*C[key]))
-        r.wypelnij(g,(232,241,222) if key=='serwis' else (247,221,176))
-        r.wielokat(g,Z)
-        r.tekst(id,g.centroid.coords[0],2.35,20,rot=90,gr=True)
-    st=C['RP1_stopy'];a=st['plyta']/2
-    for x in st['x']:
-        for y in st['y']:r.wielokat(box(x-a,-y-a,x+a,-y+a),'K-KOLIZJA')
-    for n in ('T06','T07','T14','T17','G03'):
-        q=pole(M[n]).intersection(b)
-        r.wielokat(q,N)
-        et(r,q,n)
-    r.lam([(12765-810*math.cos(j),-10917-810*math.sin(j))for j in np.linspace(0,math.pi/2,36)],'A-OTWIERANIE')
-    r.linia((12765,-10917),(12765,-11727),'A-STOLARKA')
-    r.wymiary([11450,11700,13020],-11590,20,'x',-11750,j='mm')
-    r.wymiary([-12850,-11750,-10947],11250,20,'y',11450,j='mm')
-    belka(r)
-    r.pt('02   /   Widok szafy od wschodu    •    1:20    •    H od gotowej posadzki',32,298,3.6,gr=True)
-    off=30000
-    r.rzutnia(29,125,441,165,(off,1100),20)
-    def e(y):return off+(y+12300)
-    r.linia((off-2200,0),(off+1900,0),A)
-    r.wielokat(box(e(-12850),300,e(-11750),1600),Z)
-    for j in (0,1):r.wielokat(box(e(-12850)+550*j+4,304,e(-12850)+550*(j+1)-4,1596),W)
-    for y in st['y']:
-        r.wielokat(box(e(-y)-20,0,e(-y)+20,300),W)
-        r.wielokat(box(e(-y)-a,-230,e(-y)+a,-224),'K-KOLIZJA')
-        r.linia((e(-y),-224),(e(-y),0),W)
-    r.linia((off-2200,-230),(off+1900,-230),N)
-    r.tekst('wierzch stropu −230',(off-1700,-300),2.2,20)
-    r.linia((off-2200,H(11700,-12300,6)),(off+1900,H(11700,-12300,6)),N)
-    r.tekst('skos nad licem szafy H '+str(round(H(11700,-12300,6))),(off-1500,H(11700,-12300,6)+60),2.2,20)
-    et(r,box(e(-12850),300,e(-11750),1600),'RP1',20)
-    r.wymiary([0,300,1600,round(H(11700,-12300,6))],off-800,20,'y',off-550,j='mm')
-    r.wymiary([e(-12850),e(-12710),e(-11790),e(-11750)],-430,20,'x',-230,j='mm',minseg=30)
-    y=tab(r,487,548,'03    /    Porównanie lokalizacji • wysokość w miejscu obsługi','Rozwiązanie|H mm|Wniosek',[107,40,187],[
-        ['Strych 2.07','1574','Brak wysokości do pracy na stojąco. Odrzucone.'],
-        ['Obudowa komina T17','2640','Wysokość dobra, ale za obudową jest przewód dymowy. Odrzucone.'],
-        ['Szafa przy wejściu 2.06','2235','Od X 11900. Przed szafą 1320 wolnego do obudowy T17. Przyjęte, P-197.']])
-    for t,txt in [('04    /    Szafa RP1','Zamykana obudowa 1100 × 250 × 1300, dół H300, góra H1600. X 11450–11700, Y −12850…−11750. Drzwi na klucz, blacha, krawędzie zaokrąglone, odporna na uderzenia piłką. Bez wycięcia w SP08. Zastępuje decyzję P-93, inwestor przyjął ją 25.12.2026. Do oceny WE.'),
-        ('05    /    Rama i podłogówka','Rama na czterech stopach 80 × 80 kotwionych do stropu przed ułożeniem rur i wylewki. Osie X 11490 i 11660, Y −11790 i −12710. Od krawędzi stopy do osi rury CO-2.06 zostaje 62 i 45 mm. Kotwy i nośność sprawdza WK. Po wylewce nie wiercić w tym polu.'),
-        ('06    /    Obsługa','Przed szafą zostawić wolne 900 mm na całej szerokości. Nie stawiać tam ławki, skrzyni ani stołu. Skrzydło D-2.06 nie dochodzi do szafy. Stół T06 wyjeżdża wzdłuż ściany drzwi.'),
-        ('07    /    Kable','Kable z parteru i z pokoi doprowadzić przed wylewką, w izolacji poniżej rur ogrzewania albo po skosie do góry szafy. Trasę i przepusty wybiera WE z WK. Długości z rev2 zmierzyć od nowa. Zasilanie 230 V oddzielić od SELV, LAN i SATEL.'),
-        ('08    /    Rozdzielacz CO03','Zostaje na SP10 od strony strychu. Obsługa w pozycji klęczącej. Potwierdzić gabaryt zestawu i dostęp do zaworów u producenta. Rury i przepusty pokazują arkusze CO-2.06 i CO-2.07.'),
-        ('09    /    Nadciąg Poz-0.1','Wierzch +3,20, gotowa posadzka +3,23. Nad belką bez rur, kotew i zwykłej wylewki. Zaprojektować detal wykończenia i dylatacje krawędzi z WK oraz dostawcą posadzki.'),
-        ('10    /    T04 • przyrząd treningowy','Propozycja przesunięcia o 120 mm na wschód. Obrys X 11365–11925, Y −16735…−15535. Do bieżni 1000. Sprawdzić montaż, skok i kotwy.')]:
-        y=dodaj(r,487,y,t,txt,330)
-    assert y>62,y
-    koniec(r)
-
-if __name__=='__main__' and os.getenv('PD_DET','all') in ('all','08'):serwis()
-
 def sauna():
     r=rys('IS-09','Sauna A01   /   wentylacja i układ kabiny','1:10')
     r.pt('01    /    Rzut A01    •    1:10    •    X, Y w układzie domu',31,548,3.55,gr=True)
@@ -206,10 +148,10 @@ def wm():
     y=tab(r,649,520,'01     /     Osie w rzucie bez pionów','ID|m³/h|Tory|L osi m',[55,39,33,45],rows)
     for t,b in [('02    /    Zmiana W-02','Wariant A01 z osobnym nawiewem świeżym 25 i wyciągiem 30 m³/h w saunie. Wyciąg łazienki 75 m³/h. Pozostałe wartości z PW. Z 2.01 do parteru schodami nadal 70 m³/h.'),
         ('03    /    Przestrzeń techniczna','Osie wiązek do uzgodnienia z więźbą. Rozdzielić wysokości przy skrzyżowaniach. Nie umieszczać kanałów w stropie ani pod nadciągiem. Uzgodnić przejścia przez SP01 i dach z WK. Bez podwieszeń. Nie ciąć elementów więźby.'),
-        ('04    /    Centrala','Q600 w 2.07. Wywiew sauny w stali do miejsca o potwierdzonej temperaturze. Wymaga zgody producenta centrali. Zweryfikować 505 m³/h przy rzeczywistych oporach, tłumiki, czerpnię i wyrzutnię.'),
-        ('05    /    Skropliny centrali','Z AHU do punktu przy X 4080 i Y −11810. Przewidzieć syfon kulowy, dostęp od strony filtrów i odbiór z przerwą powietrzną. Potwierdzić pion lub trasę do kanalizacji. Bez odpływu na posadzkę.'),
+        ('04    /    Centrala','Q600 ERV w 2.07, bez odpływu skroplin. Wywiew sauny w stali do miejsca o potwierdzonej temperaturze. Wymaga zgody producenta centrali. Zweryfikować 505 m³/h przy rzeczywistych oporach, tłumiki, czerpnię i wyrzutnię.'),
+        ('05    /    Skrzynki','Cztery zestawy ComfoWell 520 z tłumikami: WP i NP dla parteru, WG dla parteru i poddasza, NG dla poddasza. Dobór, rzut i widoki na IS-12.'),
         ('06    /    Split W17','W bruździe SP07 do podłogi 2.05, dalej w ociepleniu do ściany wschodniej przy Y −10025. PVC 32, spadek co najmniej 1 %, wylot nad opaską żwirową. Szczegóły na IS-K2 i IS-K3.'),
-        ('07    /    Odbiór','Próba wodna obu odpływów, regulacja anemostatów przy zamkniętych drzwiach, odczyt na każdej gałęzi, pomiar hałasu i temperatury pod ławą. Odbiorniki skroplin wymagają potwierdzenia przed montażem.')]:
+        ('07    /    Odbiór','Próba wodna odpływu W17, regulacja anemostatów przy zamkniętych drzwiach, odczyt na każdej gałęzi, pomiar hałasu i temperatury pod ławą. Odbiornik skroplin W17 potwierdzić przed montażem.')]:
         y=dodaj(r,649,y,t,b,172)
     assert y>60,y
     koniec(r)

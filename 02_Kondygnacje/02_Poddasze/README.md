@@ -1,14 +1,16 @@
 # Bagnówka · Poddasze PD11
 
-[Woda, wentylacja i sauna · 11 arkuszy A1](Instalacje_PD11.pdf) · [Obliczenia](Obliczenia_PD11.xlsx) · [Uzgodnienia i warunki realizacji](Uzgodnienia_PD11.md)
+[Woda, wentylacja i sauna · 12 arkuszy A1](Instalacje_PD11.pdf) · [Obliczenia](Obliczenia_PD11.xlsx) · [Uzgodnienia i warunki realizacji](Uzgodnienia_PD11.md)
 
-## Stan na 25.12.2026
+## Stan na 26.12.2026
 
 - Okna O8 i O9 mają stałe dolne pole do H 900 (P-196).
-- Rozdzielnica RP1 stoi w szafie w siłowni 2.06 (P-197): [IS-08](Detale_PD11/IS-08.pdf).
+- Rozdzielnica RP1 jest w ścianie strychu, drzwi od holu (P-243): [IS-08](Detale_PD11/IS-08.pdf).
+- Centrala Q600, skrzynki i kanały na strychu (P-244): [IS-12](Detale_PD11/IS-12.pdf).
+- Przy oknie w holu siedzisko od ściany do ściany z kinkietami i szufladami (P-242).
 - Klimatyzacja na poddaszu tylko w siłowni, W17 (P-198).
 - Podłogówkę pokazują wyłącznie arkusze `CO-2.xx` w pokojach, pion [IS-S1](2.01_Komunikacja/03_instalacje/IS-S1_Pion_S1.pdf).
-- Arkusze wspólne w [Detale_PD11](Detale_PD11/): IS-08 szafa RP1 i nadciąg, [IS-09](Detale_PD11/IS-09.pdf) sauna, IS-10 woda i kanalizacja, IS-11 wentylacja i skropliny.
+- Arkusze wspólne w [Detale_PD11](Detale_PD11/): IS-08 szafa RP1 i CO03, [IS-09](Detale_PD11/IS-09.pdf) sauna, IS-10 woda i kanalizacja, IS-11 wentylacja i skropliny, IS-12 strych techniczny.
 
 Położenie T04 i sauna czekają na decyzję.
 
@@ -26,13 +28,13 @@ Wprowadzono numerację z PB A02 i bazy domu. Poprzednie nazwy katalogów przypis
 
 | Wpis | Pokój i status | Arkusze | Punkty IE | Wyposażenie | Najważniejsza decyzja PD10 |
 |---|---|---:|---:|---:|---|
-| PD10-01 | [2.01 Hol i schody](2.01_Komunikacja/STATUS.md) | 1–3 | 21 | 5 | Oś oświetlenia po stronie przejścia, AP03 nad posadzką i nocna droga do łazienki |
+| PD10-01 | [2.01 Hol i schody](2.01_Komunikacja/STATUS.md) | 1–3 | 27 | 3 | Kąt do czytania przy O8, szafa RP1 w ścianie, oś oświetlenia po stronie przejścia, AP03 nad posadzką i nocna droga do łazienki |
 | PD10-02 | [2.02 Rysunek](2.02_Pokoj_dziecka_1/STATUS.md) | 4–6 | 19 | 8 | Blaty w L, praca na A3 i dostęp do zasilania z boku monitora |
 | PD10-03 | [2.03 Łazienka z sauną](2.03_Lazienka_sauna/STATUS.md) | 7–9 | 24 | 12 | Oddzielne wywiewy, zsyp do pralni i sterowanie po stronie holu |
 | PD10-04 | [2.04 Konstrukcje](2.04_Pokoj_dziecka_2/STATUS.md) | 10–12 | 19 | 8 | Pracownia modeli, dostęp do półek obok zajętego fotela, bez O10c według P-110 |
 | PD10-05 | [2.05 Zabawa](2.05_Pokoj_dziecka_3/STATUS.md) | 13–15 | 18 | 7 | Słup pozostaje według K-4, skorygowana zabudowa i nawiew poza skosem |
-| PD10-06 | [2.06 Siłownia i gry](2.06_Silownia/STATUS.md) | 16–18 | 26 | 13 | Wariant P-144, wyciąg mechaniczny, wolna strefa za pasem, klimatyzator nad lustrem i szafa RP1 przy wejściu |
-| PD10-07 | [2.07 Strych](2.07_Strych_techniczny/STATUS.md) | 19–21 | 16 | 2 | Regał G03 i dostęp do filtrów od wschodu. CO03 od strony strychu |
+| PD10-06 | [2.06 Siłownia i gry](2.06_Silownia/STATUS.md) | 16–18 | 23 | 13 | Wariant P-144, wyciąg mechaniczny, wolna strefa za pasem i klimatyzator nad lustrem |
+| PD10-07 | [2.07 Strych](2.07_Strych_techniczny/STATUS.md) | 19–21 | 17 | 2 | Centrala Q600 z czterema skrzynkami, CO03 w szafce, regał G03 na trzy pola |
 
 W każdym katalogu znajdują się źródłowy `pokoj.yaml`, arkusz funkcji z nakładką instalacji, widoki wnętrza, dwa arkusze branżowe i wyciąg instalacji. Otwierając PDF zbiorczy, korzystaj z zakładek. Do wydruku A1 wybierz rozmiar rzeczywisty 100%. Główne rzuty i rozwinięcia mają skalę 1:25. Pomocnicze schematy tras czytaj według oznaczenia przy widoku. Do koordynacji używaj wymiarów i współrzędnych z tabel.
 

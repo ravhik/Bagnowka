@@ -1,0 +1,57 @@
+# Strych techniczny 2.07 i szafa RP1 (P-242…P-246). Mm; x, y od 1/A (y ujemne na południe), h od gotowej posadzki +3,23.
+# Kontrole i bryły: Srodowisko/narzedzia/pt2/technika_t2.py, test: Srodowisko/testy/test_technika_t2.py.
+zrodla:
+  centrala: "Zehnder ComfoAir Q, instrukcja instalatora: 725 × 570 × 850, 50 kg, króćce Ø180 wewn. / Ø200 zewn., 1 m wolnego przed frontem, moc 350 W, z nagrzewnicą wstępną 2620 W / 12,7 A"
+  skrzynki: "Zehnder ComfoWell 520, karta 2024: tłumik CW-S 506 × 536 × 232,5; skrzynka CW-D 233 × 536 × 259; płyta CW-M 10 przyłączy; płyta końcowa CW-P 42; zalecane do 400 m³/h"
+  rozdzielacz: "gabaryt wg Caleffi 668…S1, 13 wyjść: 900 mm, rozstaw 50, belki co 195; szafka 1000 × 500 × 110–150"
+  RP1: "Hager univers FWB74S: 1050 × 1100 × 161, 7 rzędów, 4 pola, 336 M, II klasa"
+centrala:
+  box: [3200, -11715, 200, 3770, -10990, 1050]     # front na wschód, rama podłogowa h 200 bez kotew
+  wersja: "ERV (wymiennik entalpiczny), nagrzewnica wstępna, orientacja L"
+  krocce: {ETA: [3338, -11580], EHA: [3338, -11125], SUP: [3623, -11580], ODA: [3623, -11125]}   # z rysunku instrukcji, ±10 mm
+  serwis: [3770, -11715, 4770, -10947]             # 1 m przed frontem, filtry i wymiennik
+  moc_W: 2620
+  prad_A: 12.7
+# Zestawy ComfoWell 520. pion — tłumik nad skrzynką; poziom — tłumik i skrzynki w osi x.
+skrzynki:
+  WP: {uklad: pion, box: [3120, -12110, 0, 3656, -11850, 809], q: 210, plaskie: 9, okragle: 0, obsluguje: [W-1.01, W-1.11, W-1.12, W-1.13, W-1.14], opis: "wywiew parteru, część północna"}
+  NP: {uklad: pion, box: [3760, -12110, 0, 4296, -11850, 809], q: 300, plaskie: 10, okragle: 0, obsluguje: [N-1.04, N-1.07, N-1.09, N-1.10], opis: "nawiew parteru"}
+  WG: {uklad: poziom, box: [3184, -12966, 0, 4250, -12430, 290], q: 295, plaskie: 7, okragle: 5, obsluguje: [W-1.03, W-1.05, W-1.06, W-1.08, W-2.03, W-2.03S, W-2.07], opis: "wywiew parteru, część wschodnia, i poddasza"}
+  NG: {uklad: poziom, box: [4830, -12966, 0, 5657, -12430, 290], q: 205, plaskie: 0, okragle: 9, obsluguje: [N-2.02, N-2.04, N-2.05, N-2.06, N-2.03S], opis: "nawiew poddasza i sauny"}
+# Kanały Ø200 (r zewn. z izolacją). Punkty [x, y, h].
+kanaly:
+  ODA: {d: 200, iz: 25, q: 505, pkt: [[3623, -11125, 1050], [3623, -11125, 1560], [2950, -11125, 1560], [2950, -11620, 1395], [2950, -12000, 920], [2300, -12000, 920]], opis: "czerpnia ścienna, izolacja paroszczelna"}
+  EHA: {d: 200, iz: 25, q: 505, pkt: [[3338, -11125, 1050], [3338, -11125, 1220], [2950, -11125, 1220], [2950, -10640, 1220], [2950, -10640, 4320]], opis: "wyrzut w obudowie SP12b na dach, izolacja paroszczelna, spadek do centrali"}
+  ETA: {d: 200, iz: 0, q: 505, pkt: [[3338, -11580, 1050], [3338, -11580, 1220], [3388, -11980, 1000], [3388, -12270, 1000], [4400, -12270, 1000], [4400, -12270, 200], [4400, -12698, 200], [4250, -12698, 200]], opis: "wywiew: trójnik nad WP, dalej do WG"}
+  SUP: {d: 200, iz: 0, q: 505, pkt: [[3623, -11580, 1050], [3623, -11580, 1220], [4028, -11980, 1000], [4680, -11980, 1000], [4680, -12270, 1000], [4680, -12270, 200], [4680, -12698, 200], [4830, -12698, 200]], opis: "nawiew: trójnik nad NP, dalej do NG"}
+rozdzielacz:
+  box: [9125, -12420, 300, 9275, -11420, 800]
+  obwody: 13
+  dlugosc: 900
+  przeplyw_l_min: [0, 2.5]                          # pętle biorą 0,5–1,1 l/min, skala 1–5 l/min jest za gruba
+  opis: "rozdzielacz ze stali nierdzewnej, 13 obwodów, przepływomierze 0–2,5 l/min, wkładki pod siłowniki NO 24 V, zawory kulowe 1″, odpowietrzniki i spusty; szafka 1000 × 500 × 150"
+  LS03: [9180, -11920, 900]
+  serwis: [8125, -12420, 9125, -11420]
+RP1:
+  box: [6100, -10962, 700, 7150, -10797, 1800]      # wnęka w ścianie działowej SP08, drzwi licem w holu 2.01
+  otwor: [6080, 0, 7170, 2009]                      # x0, h0, x1, h1: otwór w murze od stropu do skosu, wypełnienie GK na profilach
+  serwis: [6100, -10797, 7150, -9630]               # pas holu do balustrady H04
+  pola: 4
+  rzedy: 7
+  modulow: 336
+# Rzędy RP1: lewa połowa 230 V (24 M), prawa połowa SELV 24 V (24 M). [aparat, moduły]
+rp1_rzedy:
+  L1: [["zaciski N / PE / L odpływów", 24]]
+  L2: [["QS 63 A", 4], ["SPD T2", 4], ["QS-N 40 A", 4], ["RCD sauna 25/30", 4], ["Q21 B16 3P", 3]]
+  L3: [["RCD R1", 4], ["Q01", 1], ["Q07", 1], ["Q08", 1], ["Q09", 1], ["RCD R2", 4], ["Q02", 1], ["Q04", 1]]
+  L4: [["RCD R3", 4], ["Q03", 1], ["Q05", 1], ["Q06", 1], ["Q10 B16", 2], ["Q11", 2], ["Q12", 2]]
+  L5: [["K-B2 40 A", 3], ["Q13", 2], ["Q14", 2], ["DM1–DM4", 12]]
+  L6: [["IO1  24 DI / 16 DO", 12]]
+  L7: [["IO2  24 DI / 16 DO", 12]]
+  P1: [["zaciski SELV i magistral", 24]]
+  P2: [["PS24 10 A", 4], ["DC-UPS", 3], ["F 24 V", 4], ["SW-DIN", 4], ["GW", 2]]
+  P3: [["PWM1", 9], ["PWM2", 9]]
+  P4: [["LZ3 zasilacze LED (płyta)", 16]]
+  P5: [["akumulator 7 Ah (półka)", 14]]
+  P6: []
+  P7: []

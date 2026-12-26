@@ -49,6 +49,11 @@ for i,p in pokoje.items():
             else:suf[k]=(i,x,y,z)
         elif k=='W17':
             sym[k]=[pudlo(x-399,x+399,y-219,y,z-149,z+150,'len',r=20),pudlo(x-330,x+330,y-220,y-215,z-122,z-87,'metal')]
+        elif k.startswith('KC'):
+            # Kinkiet do czytania: rozeta na ścianie, ramię i kierowana głowica
+            s=-1 if y>-9500 else 1
+            sym[k]=[walec_y(x,z,*sorted((y,y+s*22)),42,'len'),rura([(x,y+s*20,z),(x,y+s*95,z+10),(x,y+s*130,z-20)],6,'mosiadz'),
+                    walec(x,y+s*132,z-105,z-18,24,'len',r2=20),walec(x,y+s*132,z-108,z-104,20,'swiatlo')]
         elif k.startswith(('GN','KL','LAN','TH','TS','HD','PN5','W16','LN','KN','PNO')):
             dx,dy=(9,35) if x in (2785,17475,7665,12315,13655,7815,10125) else (35,9)
             sym[k]=[pudlo(x-dx,x+dx,y-dy,y+dy,z-35,z+35,'len',r=3)]

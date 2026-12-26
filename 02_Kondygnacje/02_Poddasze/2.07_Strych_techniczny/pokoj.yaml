@@ -5,7 +5,7 @@ rewizja: PD10
 status: Do akceptacji • koordynacja, bez zgody na realizację
 meble:
   VAC: [odkurzacz, 5380, -11230, 260, 270, 1210, S, Stacja piętra • GN47, 1500]
-  G03: [otwarte, 4200, -13000, 4650, 450, 735, N, 6 pól • 18 poziomów • regulacja 32, null]
+  G03: [otwarte, 5800, -13000, 2250, 450, 735, N, 3 pola • 9 poziomów • regulacja 32, null]
 wentylacja:
   W-2.07: [5700, -11110]
 punkty:
@@ -61,28 +61,30 @@ punkty:
     kabel: [C192, 'YDYp 3×2,5', '5']
     funkcja: Ładowanie VAC i rezerwa obok bazy. Wspólna trasa C192.
   GN49:
-    xyz: [6870, -10947, 850]
+    xyz: [7350, -10947, 850]
     grupa: G
     obwod: RP1-Q04
     ster: —
     kabel: [C197, 'YDYp 3×2,5', '5']
     funkcja: Gniazdo serwisowe przy AHU i CO03
+    bylo_PD09: [6870, -10947, 850]
+    cel: Na wschód od szafy RP1, w zasięgu CO03.
   GN65:
-    xyz: [6100, -10947, 850]
+    xyz: [5950, -10947, 850]
     grupa: G
     obwod: RP1-Q04
     ster: —
     kabel: [C402, 'YDYp 3×2,5', '5']
     funkcja: Gniazdo serwisowe magazynku (zachód)
     bylo_PD09: [4550, -13035, 782]
-    cel: Przeniesione zza regału na dostępne lico na wschód od VAC.
+    cel: Na zachód od szafy RP1, obok VAC.
   GN46:
     xyz: [4050, -10947, 1120]
     grupa: G
     obwod: RP1-Q10
     ster: —
     kabel: [C191, 'YDYp 3×2,5', '9']
-    funkcja: Rekuperator AHU, gniazdo 2P+Z (B1)
+    funkcja: 'Rekuperator AHU, gniazdo 2P+Z (B1). RCBO B16 A typ A, bo centrala z nagrzewnicą wstępną bierze 12,7 A (P-244)'
   W18:
     xyz: [8850, -10947, 1160]
     grupa: G
@@ -91,21 +93,23 @@ punkty:
     kabel: [C193, 'YDYp 3×1,5', '5']
     funkcja: PDLC • serwis na ścianie północnej
   LS03:
-    xyz: [9180, -11790, 830]
+    xyz: [9180, -11920, 900]
     grupa: T
     obwod: RP1-Q12
     ster: Modbus → GW-RP1 (C431)
     kabel: [C299, 'YDYp 3×1,5', '5']
     funkcja: Listwa strefowa 230/24 V (8 stref, siłowniki NO 24 V) przy rozdzielaczu CO03
+    bylo_PD09: [9180, -11790, 830]
+    cel: Nad szafką CO03.
   CO03:
-    xyz: [9180, -12090, 610]
+    xyz: [9180, -11920, 610]
     grupa: T
     obwod: —
     ster: siłowniki ← LS03
     kabel: [PD6-CO, —, —]
-    funkcja: Rozdzielacz CO podłogówki, siłowniki NO 24 V na każdej pętli strefy
+    funkcja: Rozdzielacz 13 obwodów, przepływomierze 0–2,5 l/min, siłowniki NO 24 V na każdej pętli strefy
   C431:
-    xyz: [9180, -12230, 560]
+    xyz: [9180, -12050, 900]
     grupa: T
     obwod: —
     ster: GW-RP1
@@ -135,15 +139,21 @@ punkty:
     ster: stałe
     kabel: [C192, 'YDYp 3×2,5', pomiar]
     funkcja: Ładowanie VAC i rezerwa obok bazy. Wspólna trasa C192.
+  TS18:
+    xyz: [5950, -10947, 1500]
+    grupa: K
+    obwod: — (24 V z LS)
+    ster: → LS03 strefa Z7 (sterujący, tylko grzanie)
+    kabel: [PD2-TS18, 'YTKSY 2×2×0,8', pomiar]
+    funkcja: Czujnik temperatury strychu, strefa LS03.Z7 (pętla CO03.14), nastawa 16 °C, chłodzenie zablokowane na stałe
 projekt:
   temat: Dostęp serwisowy pod niską połacią
-  wykonczenie: G03 otwarty regał z sześcioma polami, pudełka do przodu. Posadzka P4 do potwierdzenia. Q600 filtrami na wschód. Ściana północna
+  wykonczenie: G03 otwarty regał z trzema polami, pudełka do przodu. Posadzka P4 do potwierdzenia. Q600 filtrami na wschód. Ściana północna
     na wschód od VAC wolna.
-  scenariusz: Z holu włączyć lampy przed wejściem. Do wniesienia Q600 wymagana próba szablonem. Nie składować pudeł przy CO03. Rozdzielnica RP1
-    jest w siłowni 2.06.
+  scenariusz: Z holu włączyć lampy przed wejściem. Do wniesienia Q600 wymagana próba szablonem. Nie składować pudeł przy CO03. Rozdzielnicę RP1
+    obsługuje się z holu.
   sterowanie: KL14 i CZ6 do PG2. Ręczne włączenie ma priorytet na czas serwisu. GN46 dedykowane, nie wyłączać sceną piętra. DET08 do SATEL, HV02
     ze sprzętowym STOP wg uzgodnień.
-  koordynacja: Wywiew przy wejściu na polu technicznym. Filtry od wschodu. Syfon i spadek kondensatu wymagają uzgodnienia. Dodać nadzór wycieku
-    pod centralą po rezerwacji wejścia. Bez chłodzenia posadzki.
+  koordynacja: 'Centrala Q600 ERV bez odpływu skroplin, oba króćce zaślepione. Przed centralą 1 m wolnego. Cztery skrzynki ComfoWell 520 z tłumikami przy ścianie południowo-zachodniej. CO03 w szafce na SP10. Tył szafy RP1 zamknięty panelem rewizyjnym. Bez chłodzenia posadzki.'
   widok: Południe • niski regał G03
   elementy: [G03]
