@@ -2,7 +2,7 @@ pomieszczenie: '1.06'
 nazwa: Garderoba rodziców
 kondygnacja: Parter
 powierzchnia_m2: null
-status: 'D1 PRZYJĘTA 2026-12-19 — garderoba w zabudowie meblowej (ZG-W, ZG-S zamiast SW15/SW16); Bramki 1 i 2 do akceptacji'
+status: 'ZATWIERDZONY (2026-12-26 — D1–D5 przyjęte: garderoba w zabudowie meblowej ZG-W/ZG-S, oprawy natynkowe P-229, wszystkie 3 bramki)'
 posadzka:
   kod: P3
   mat: panel
@@ -43,37 +43,37 @@ meble:
   ZG-S:
   - '1.06'
   - okladzina
-  - 15565
-  - -13494
-  - 2060
-  - 60
+  - 15615
+  - -13534
+  - 2010
+  - 100
   - 2800
   - S
-  - 'Ściana meblowa ZG-S gr. 60 (18 + wełna 24 + 18) zamiast SW16 — od sypialni boazeria BZ, od garderoby plecy G01 (D1)'
+  - 'Ściana garderoby ZG-S gr. 100 (okładzina GK 40 w kolorze ściany + rdzeń 60 z wełną 24) 0…2800 mm, narożnik R=150 mm (P-239)'
   - II
   - na wymiar
   ZG-W1:
   - '1.06'
   - okladzina
   - 15465
-  - -13494
+  - -13384
   - 100
-  - 850
+  - 830
   - 2800
   - W
-  - 'Ściana meblowa ZG-W gr. 100 (dąb F2 od przejścia) — odcinek płd. z kieszenią drzwi kasetowych i lustrem 600 × 1900 (D1)'
+  - 'Ściana meblowa ZG-W gr. 100 (dąb F2 od przejścia) — odcinek płd. od łuku R=150 z kieszenią drzwi kasetowych i lustrem 600 × 1900 (rev. 5)'
   - II
   - na wymiar
   ZG-W2:
   - '1.06'
   - okladzina
   - 15465
-  - -11884
+  - -11794
   - 100
-  - 750
+  - 675
   - 2800
   - W
-  - 'Ściana meblowa ZG-W — odcinek płn. do muru SW15 przy łazience (D1)'
+  - 'Ściana meblowa ZG-W — odcinek płn. do muru SW15 przy łazience (rev. 5)'
   - II
   - na wymiar
 koncepcja_2026_12_18:
@@ -83,11 +83,11 @@ koncepcja_2026_12_18:
   decyzja_D1_status: przyjęta przez inwestora 2026-12-19 (P-145) — wprowadzona do budynek.yaml i meble G01, G02, ZG-S, ZG-W1, ZG-W2
   decyzja_D1: >-
     Ścianki SW16 i SW15 (odcinek przy garderobie, y −13,48…−11,12) zastąpione ścianami meblowymi ZG-S (gr. 60: 18 + wełna 24 + 18,
-    od sypialni boazeria BZ) i ZG-W (gr. 100: 18 + 64 + 18, od przejścia dąb F2, kieszeń drzwi kasetowych 800, lustro 600 × 1900).
+    od sypialni gładka w kolorze ściany) i ZG-W (gr. 100: 18 + 64 + 18, od przejścia dąb F2, kieszeń drzwi kasetowych 800, lustro 600 × 1900).
     SW14 i SW15 przy łazience zostają murowane. Garderoba 4,74 m² (było 4,44), przejście 1100 (było 1008). Wymaga akceptacji
     inwestora, informacji autora PB i potwierdzenia z PW K, że ścianki są nienośne; po akceptacji — zmiana budynek.yaml i pozycji G01/G02.
   meble_po_akceptacji:
     G01: [15565, -13434, 2060, 600, 2780, N, 'otwarta, dąb jasny: drążki podwójne | drążek długi | 4 szuflady F4 + półki, LED Ga2']
     G02: [15565, -11734, 2060, 600, 2780, S, 'otwarta: półki na buty | 4 szuflady + półki | drążek długi, LED Ga1']
-  drzwi_D-1.06: kasetowe 800 × 2100 bezprzylgowe dąb F2 w ścianie meblowej ZG-W, światło 760 (y −12,64…−11,88) — wytyczna inwestora
-  punkty_bramka_3: GN55 h 1,10 w G02, GN56 i Ga2 na ZG-S, CZ2 w osi przejścia (y −12,28) — syp_dane.PUNKTY
+  drzwi_D-1.06: 'kasetowe 800 × 2100 bezprzylgowe dąb F2 w ścianie meblowej ZG-W, światło 760 (y −12,554…−11,794, przesunięte 90 mm na N dla zaoblonego narożnika R=150 mm)'
+  punkty_bramka_3: 'komplet w punkty_parter_baza.json (D1–D5, P-229, P-231): GN55 h 1,10 w G02, GN56 i Ga2 na ZG-S, CZ2 i Ga3a/Ga3b natynkowe w osi przejścia'

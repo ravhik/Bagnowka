@@ -2,7 +2,7 @@ pomieszczenie: '1.07'
 nazwa: Sypialnia rodziców
 kondygnacja: Parter
 powierzchnia_m2: null
-status: 'KONCEPCJA_DO_AKCEPTACJI (2026-12-19: D1 i D2 przyjęte; ściana TV rev. 4 — konsola od zasłon do szafy, roślina na konsoli, zabudowa TV połączona z szafą)'
+status: 'ZATWIERDZONY (2026-12-26 — D1–D5 przyjęte przez inwestora, strop +2,80 m z oprawami natynkowymi P-229, TS06/PN2 wg P-231, wszystkie 3 bramki)'
 posadzka:
   kod: P3
   mat: panel
@@ -37,7 +37,7 @@ meble:
   - 1960
   - 1150
   - W
-  - Łóżko Tapirobek 180×200 (Zoya 40266) w osi ściany wsch. y −15,40 = oś TV, zagłówkiem do boazerii BZ
+  - Łóżko Tapirobek 180×200 (Zoya 40266) w osi ściany wsch. y −15,40 = oś TV, zagłówkiem do lameli BZ
   - I
   - MEB-LOZKO-SYP
   B03:
@@ -73,7 +73,7 @@ meble:
   - 1700
   - 2200
   - E
-  - TV Sony BRAVIA 75″ (oś +1,25) na zabudowie z płyt 2400 × 1700 (akcent 98A196) z halo LED SM7, uchwyt ukryty w wycięciu, Ambilight DIY z GN12
+  - 'TV Sony BRAVIA 75″ (oś +1,25) + soundbar na konsoli (1150 × 110 × 65) na dębowej płycie F2 (3088 × 1700) z halo LED SM7 2700 K, uchwyt ukryty w wycięciu, Ambilight DIY z GN12, TH02 ukryty od spodu płyty (rev. 5)'
   - II
   - RTV-TV75
   B07:
@@ -123,15 +123,18 @@ koncepcja_2026_12_18:
   arkusze: [01_funkcja/F-1.06_1.07_01_Rzut, 01_funkcja/F-1.06_1.07_02_Rozwiniecia]
   wizualizacje: [07a_Sypialnia_Sciana_TV_Wieczor, 07f_Sciana_TV_Seans, 07b_Sypialnia_Lozko_Wieczor, 07c_Przejscie_LED_nocny, 07d_Sypialnia_Dzien, 07e_Przejscie_Szafa_Dzien]
   elementy_poza_modelem_domu:
-    PTV: zabudowa za TV 3088 × 1700 × 69 (MDF lakier 98A196 na ramie 50) połączona bokiem płn. z szafą SZ-P, LED SM7 na tylnym obwodzie (3 krawędzie, halo), wycięcie 900 × 450 na uchwyt
+    PTV: 'zabudowa za TV 3088 × 1700 × 69 (dąb F2 fornir / Woodec Turner Oak pionowy na ramie 50) połączona bokiem płn. z szafą SZ-P, LED SM7 2700 K na 3 krawędziach (halo, 15 cm przerwy na końcu płn. pod ukryty TH02), wycięcie 900 × 450 na uchwyt'
+    SB-TV: 'soundbar pod TV (ok. 1150 × 110 × 65, czarny mat) stojący na blacie konsoli F4 w osi TV (z +480…+545)'
+    ZG-NAROZ: 'narożnik R = 150 mm 0…2800 mm w kolorze ściany, szczelina cienia 3 mm na styku z dębem ZG-W'
     DON-K: roślina w doniczce na konsoli przy oknie (fikus, ok. 0,8 m) — zamiast rośliny na podłodze
-    BZ: boazeria dąb F2 h 1300 gr. 40 za łóżkiem (ściana wsch. + płn.), LED SM8 w górnej krawędzi
+    BZ: 'lamele 30 × 18 co 45 w dekorze F2, h 1300, gr. 40 za łóżkiem (ściana wsch. BZ-E), bez filcu, wieniec z LED SM8, gładkie pola pod osprzęt'
+    ZG-S: 'ściana z boku łóżka gładka w kolorze ściany 0…2800 mm, bez dębu i LED, obraz 700 × 900'
     KK: kinkiety z ruchomą głowicą h 1150 na osiach szafek nocnych
-    SZP-bok: bok szafy od sypialni F4 kaszmir
+    SZP-bok: bok szafy od sypialni F4 kaszmir (czysty — TH02 ukryty pod PTV)
   decyzje_do_akceptacji:
     D1: PRZYJĘTA 2026-12-19 (P-145) — garderoba w zabudowie meblowej, wprowadzone do budynek.yaml i 1.06/pokoj.yaml
     D2: PRZYJĘTA 2026-12-19 (P-146) — drzwi D-1.07 z zawiasami po stronie wsch., wprowadzone do budynek.yaml
-    D3: boazeria dębowa z LED zamiast tapety za łóżkiem
-    D4: ściana TV rev. 4 — konsola od zasłon do szafy, roślina na konsoli, zabudowa z płyt 98A196 z halo LED połączona bokiem z szafą (decyzje inwestora 2026-12-19, P-147)
-    D5: kinkiety z ruchomą głowicą + LED nocny pod szafkami z czujnikami ruchu (zastępuje LN02, PNO02)
-  bramka_3_propozycje: syp_dane.PUNKTY — 29 zmian punktów (w tym 4 błędy bazy KL8, TH02, N3, N4 — reguła KP-01/KP-02); punkty_parter_baza.json bez zmian do akceptacji
+    D3: 'PRZYJĘTA 2026-12-26 (P-239) — dębowe lamele h 1300 z LED SM8 za łóżkiem, ściana z boku gładka w kolorze ściany'
+    D4: 'PRZYJĘTA 2026-12-26 (P-239) — płyta drewnopodobna za TV w dekorze lameli, halo LED SM7, połączona bokiem z szafą'
+    D5: 'PRZYJĘTA 2026-12-26 — kinkiety z ruchomą głowicą + LED nocny SM9N/S pod szafkami z czujnikami ruchu PNO-N/S (zastępują LN02, PNO02)'
+  bramka_3_propozycje: 'ZATWIERDZONE i w pełni zsynchronizowane w punkty_parter_baza.json (D1–D5, P-211, P-213, P-229 tuby natynkowe, P-231 TS06 i usunięty PN2; 0 błędów KP-01/KP-02/CT)'

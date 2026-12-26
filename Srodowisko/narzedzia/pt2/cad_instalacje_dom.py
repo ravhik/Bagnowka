@@ -30,7 +30,7 @@ OUT = ROOT / "Srodowisko/_build/instalacje"
 BAZA = ROOT / "01_Baza_Domu/instalacje"
 DATA = "2026-12-26"
 REW = {"CO": "2", "IS": "1"}                  # CO rew. 2 i IS rew. 1: rozdzielacz CO01 w garażu pod O11, pion S1 z 1.14 do wnęki SP12a, 1.13 bez pętli
-REW_ARK = {**{f"CO-{p}": "3" for p in ("1.01", "1.10", "1.11", "1.12", "1.13", "1.14", "2.01", "2.07")}, **{f"IS-{p}": "2" for p in ("1.01", "1.10", "1.12", "1.13", "1.14", "1.15")}, "IS-1.11": "4", "IS-1.07": "2", "CO-2.03": "3", "IE-1.02": "6", "IE-1.03": "2", "IE-1.05": "1", "IE-1.06": "2", "IE-1.07": "3", "IE-1.09": "2", "IE-1.10": "5", "IE-1.11": "3", "IE-1.15": "2"}                                 # późniejsze rewizje pojedynczych arkuszy: P-202 okap, P-203 otwór D4
+REW_ARK = {**{f"CO-{p}": "3" for p in ("1.01", "1.10", "1.11", "1.12", "1.13", "1.14", "2.01", "2.07")}, **{f"IS-{p}": "2" for p in ("1.01", "1.10", "1.12", "1.13", "1.14", "1.15")}, "IS-1.11": "4", "IS-1.07": "2", "CO-2.03": "3", "IE-1.02": "6", "IE-1.03": "2", "IE-1.05": "1", "IE-1.06": "4", "IE-1.07": "6", "IE-1.09": "2", "IE-1.10": "5", "IE-1.11": "3", "IE-1.15": "2"}                                 # późniejsze rewizje pojedynczych arkuszy: P-202 okap, P-203 otwór D4, D1–D5 + rev. 5
 STADIUM = "BRAMKA 3 — PROJEKT INSTALACJI — DO UZGODNIEŃ BRANŻOWYCH"
 RZ = (24, 72, 536, 474)                      # rzutnia: x, y, szer., wys. [mm]
 XT, WT = 572, 259                            # kolumna tabel
@@ -534,19 +534,7 @@ def rev2():
 
 def punkty(pom):
     pt = json.loads((BAZA / "punkty_parter_baza.json").read_text("utf8"))["punkty"]
-    out = {k: dict(id=k, g=v[1], x=v[2], y=v[3], h=v[4], ster=v[5], obw=v[6], kab=v[7], opis=v[8], nowy=False) for k, v in pt.items() if v[0] == pom}
-    if pom in ("1.06", "1.07"):
-        import syp_dane as SD
-        G = {"kinkiet": "L", "LED": "LED", "downlight": "L", "czujnik": "K", "gniazdo": "G", "łącznik": "K", "przepust": "T", "napęd": "K"}
-        for i, p, t, x, y, h, op, zm in SD.PUNKTY:
-            if p != pom:
-                continue
-            if t == "usunięty":
-                out.pop(i, None)
-                continue
-            s = out.get(i, dict(ster="do przydziału", obw="RPral-Q03" if t in ("LED", "czujnik") else "—", kab="nowy"))
-            out[i] = {**s, "id": i, "g": G[t], "x": x, "y": y, "h": h, "opis": op, "nowy": True}
-    return out
+    return {k: dict(id=k, g=v[1], x=v[2], y=v[3], h=v[4], ster=v[5], obw=v[6], kab=v[7], opis=v[8], nowy=False) for k, v in pt.items() if v[0] == pom}
 
 
 def symbol(r, sc, p, P):
@@ -658,7 +646,7 @@ def ie(pom):
     if ob:
         y = r.tabela(XT, y, [("Obwód", 26), ("Odbiór", 96), ("Zabezpieczenie", 30), ("Ochrona RCD", 48), ("Przewód", 34), ("P kW", 25)], [(q, OBW[q]["Odbiór"].replace(" [rev2]", ""), OBW[q]["Zabezp."], OBW[q]["RCD / grupa"], OBW[q]["Kabel"], OBW[q]["P [kW]"]) for q in ob], h, .55, "Obwody, rev2 ze zmianami P-227") - 5
     uw = {"1.03": "GN3 i GN4 wymagają IP44 i dostępu po wyjęciu kosza 4. Pr-LED i Pr-LED2 mają wspólny zasilacz lokalny. PS24 z wentylacją szafy. W RPral dwa łączniki RĘKA, po 1 M: hol K4 równolegle do IO1.DO02 i łazienka Ł1 równolegle do IO2.DO01, na wypadek awarii sterownika (P-235).",
-          "1.06": "Punkty z gwiazdką to propozycje do koncepcji D3–D5. Są w bazie domu, mogą się zmienić po akceptacji pokoju.", "1.07": "Punkty z gwiazdką to propozycje do koncepcji D3–D5. Są w bazie domu, mogą się zmienić po akceptacji pokoju. Adresy według P-211, PWM3 to nowy moduł w RPral.",
+          "1.06": "Komplet punktów wg zatwierdzonej koncepcji D1–D5 (26.12.2026) i P-229: oprawy Ga3a/Ga3b i czujnik CZ2 natynkowe pod stropem +2,80 m. Gniazdo GN55 h +1,10 w G02; GN56 i Ga2 na ścianie meblowej ZG-S.", "1.07": "Komplet punktów wg zatwierdzonej koncepcji rev. 5 (26.12.2026), P-211, P-229 i P-231: oprawy SM1a–SM1d natynkowe pod stropem +2,80 m, PWM3 w RPral (SM4, SM7 2700 K, SM8), TH02 ukryty od spodu płyty TV PTV (+0,60 m), TS06 dyskretny w kolorze tynku na SW15, PN2 usunięty.",
           "1.09": "GN85 na lampki świąteczne włącza scena przez przekaźnik 16 A (P-216). Arkusz uzupełnia IE-1.09 S1 o gniazda, sieć, napędy i trasy. Oprawy i sceny według S1.", "1.05": "Arkusz pokazuje komplet punktów z bazy razem z sondą podłogową TP02 i kamerą CAM03. Strefy ochronne i szczegóły opraw według IE-1.05. Adresy RPral według P-211.",
           "1.10": "GN84 na lampki świąteczne włącza scena przez przekaźnik 16 A (P-216). HA1 to główny panel domu, także domofon furtki (P-233). KL25: Gotowanie, Nastrój, Osłony, Wietrzenie (P-231). N7 nie zjeżdża przy otwartych drzwiach tarasowych. Komplet punktów z bazy. Obwody i sceny oświetlenia oraz obliczenia światła według P4-13.", "1.11": "Komplet punktów z bazy. KL26: k1 Gotowanie, k2 wyłącz kuchnię. Temperaturę strefy dziennej mierzą TS08 i TS09, tu tylko czujnik podłogowy TP05. Obwody i sceny oświetlenia oraz obliczenia światła według P4-13.",
           "1.15": "AGR: gniazdo agregatu na elewacji zachodniej za RG, z przełącznikiem QS-B2 i blokadą mechaniczną (P-217), miejsce potwierdza WE. W8 zasilić po wyborze ładowarki. W9 to rezerwa bez aparatu. Osprzęt garażu IP44.", "1.02": "Ruch (MW2 lub MW6): w dzień K4, w nocy KN-P2. KL27 krótko: K4 zał./wył., automat wraca, gdy hol jest pusty. KL27 przytrzymany: stałe świecenie do kolejnego naciśnięcia, najwyżej 4 h. Tablet: to samo, wyłączenie czujników, godziny nocy, czas świecenia. PR2 i PR28: puszki z zaślepką i przewodem na przyszłe klawisze. Próg jasności czujników ustawić przy odbiorze. DET07 i PIR02 na SATEL, działają bez sieci domowej. Dobór ochrony potwierdza projektant elektryk."}[pom]

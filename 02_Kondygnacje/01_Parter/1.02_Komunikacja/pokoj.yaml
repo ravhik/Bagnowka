@@ -2,7 +2,7 @@ pomieszczenie: '1.02'
 nazwa: Komunikacja
 kondygnacja: Parter
 powierzchnia_m2: 6.78  # powierzchnia PB w budynek.yaml
-status: ZATWIERDZONY (2026-12-26 — K1 + P-232: sufit GK +2,70 m, łączniki 12–15,5 cm, wszystkie 3 bramki)
+status: 'ZATWIERDZONY (2026-12-26 — K1 + P-232: sufit GK +2,70 m, łączniki 12–15,5 cm, wszystkie 3 bramki)'
 posadzka:
   kod: P1
   mat: gres

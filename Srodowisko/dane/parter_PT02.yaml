@@ -1596,37 +1596,39 @@ meble:
   ZG-S:
   - '1.06'
   - okladzina
-  - 15565
-  - -13494
-  - 2060
-  - 60
+  - 15615
+  - -13534
+  - 2010
+  - 100
   - 2800
   - S
-  - Ściana meblowa ZG-S gr. 60 (18 + wełna 24 + 18) zamiast SW16 — od sypialni boazeria BZ, od garderoby plecy G01 (D1)
+  - Pełnowysokościowa dębowa ściana garderoby ZG-S gr. 100 (okładzina dąb F2 40 + rdzeń 60 z wełną 24) 0…2800 mm, płynny zaoblony
+    narożnik R=150 mm w ZG-W (rev. 5)
   - II
   - na wymiar
   ZG-W1:
   - '1.06'
   - okladzina
   - 15465
-  - -13494
+  - -13384
   - 100
-  - 850
+  - 830
   - 2800
   - W
-  - Ściana meblowa ZG-W gr. 100 (dąb F2 od przejścia) — odcinek płd. z kieszenią drzwi kasetowych i lustrem 600 × 1900 (D1)
+  - Ściana meblowa ZG-W gr. 100 (dąb F2 od przejścia) — odcinek płd. od łuku R=150 z kieszenią drzwi kasetowych i lustrem
+    600 × 1900 (rev. 5)
   - II
   - na wymiar
   ZG-W2:
   - '1.06'
   - okladzina
   - 15465
-  - -11884
+  - -11794
   - 100
-  - 750
+  - 675
   - 2800
   - W
-  - Ściana meblowa ZG-W — odcinek płn. do muru SW15 przy łazience (D1)
+  - Ściana meblowa ZG-W — odcinek płn. do muru SW15 przy łazience (rev. 5)
   - II
   - na wymiar
   B01:
@@ -1688,8 +1690,8 @@ meble:
   - 1700
   - 2200
   - E
-  - TV Sony BRAVIA 75″ (oś +1,25) na zabudowie z płyt 2400 × 1700 (akcent 98A196) z halo LED SM7, uchwyt ukryty w wycięciu,
-    Ambilight DIY z GN12
+  - TV Sony BRAVIA 75″ (oś +1,25) + soundbar na konsoli (1150 × 110 × 65) na dębowej płycie F2 (3088 × 1700) z halo LED SM7
+    2700 K, uchwyt ukryty w wycięciu, Ambilight DIY z GN12, TH02 ukryty od spodu płyty (rev. 5)
   - II
   - RTV-TV75
   B07:
@@ -2685,7 +2687,7 @@ wentylacja:
     q: 50
     rury: 2
     trasa_m: 8.6
-    uwaga: 'Bezpośrednio nad AirFryerem w rogu wsch. NE (stałe 50 m³/h, 2 kanały 51×132 nad stropem, P-237; okno O11 wolne)'
+    uwaga: Bezpośrednio nad AirFryerem w rogu wsch. NE (stałe 50 m³/h, 2 kanały 51×132 nad stropem, P-237; okno O11 wolne)
   W-1.14:
     xy:
     - 3000

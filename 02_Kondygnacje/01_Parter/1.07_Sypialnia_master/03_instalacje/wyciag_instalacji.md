@@ -2,7 +2,7 @@
 
 > Wygenerowano automatycznie przez `scal_dom.py` z centralnej bazy domu (`01_Baza_Domu/instalacje/`). **Nie edytuj tego pliku ręcznie.**
 
-## 1. Elektryka, oświetlenie i Smart Home (34 punktów)
+## 1. Elektryka, oświetlenie i Smart Home (33 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
 | `CAM04` | T | 17910, -17660, 2800 | SUFIT | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, ogród południowy. |
@@ -19,25 +19,24 @@
 | `LAN02` | T | 13680, -15000, 300 | E | RACK | — / SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby) | RTV, dwa niezależne porty. |
 | `N3` | K | 16260, -17305, 2450 | N | RPral | RPral-Q09 / IO3.DO05 ZAŁ / DO06 KIER | zasilanie żaluzji fasadowej — puszka nad nadprożem przy ościeżu wsch. |
 | `N4` | K | 13735, -17225, 2700 | SUFIT | RPral | RPral-Q09 / IO3.DO07 ZAŁ / DO08 KIER | zasilanie napędu karnisza w maskownicy (narożnik zach.) |
-| `PIR08` | K | 14797, -12891, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / IO2.DI12 | PIR kierunkowy (nie-alarmowy) przejścia sypialni 24 V, NO → SM5 |
-| `PN2` | G | 15450, -11090, 1450 | W | RPral | RPral-Q03 / — | Tablet PoE 8–10″ w puszce głębokiej (rezerwa 230 V) |
+| `PIR08` | K | 14797, -12891, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / IO2.DI12 | PIR kierunkowy (nie-alarmowy) przejścia sypialni 24 V, NO → SM5, natynkowy |
 | `PNO-N` | K | 17195, -13907, 240 | W | RPral | — (SELV 24 V z PS24) / IO2.DI13 | czujnik ruchu 24 V pod szafką płn. (wąskie pole, w dół na podłogę) |
 | `PNO-S` | K | 17195, -16893, 240 | N | RPral | — (SELV 24 V z PS24) / IO2.DI17 | czujnik ruchu 24 V pod szafką płd. |
 | `SM10` | L | 13955, -12900, 2760 | SUFIT | RPral | RPral-Q03 / stałe (kontaktrony 24 V) | LED wnętrza szafy 3000 K; zasilacz w górnej blendzie, kontaktrony — jak Ga1 |
-| `SM1a` | L | 14860, -10850, 2800 | SUFIT | RPral | RPral-Q03 / DIM1.O1 (SW1 ← IO2.DO09) | downlight 60° • Wspólna oś przejścia i pasa przed łóżkiem x 14,86: środek przejścia front szafy (14,37) – ściana (15,46) = 14,92, środek pasa komoda (14,14) – łóżko (15,46) = 14,80; 0,85 m za drzwiami |
-| `SM1b` | L | 14860, -12240, 2800 | SUFIT | RPral | RPral-Q03 / DIM1.O1 (SW1 ← IO2.DO09) | downlight 60° • Oś przejścia; y = oś drzwi do garderoby (−11,83…−12,64) |
-| `SM1c` | L | 14860, -14400, 2800 | SUFIT | RPral | RPral-Q03 / DIM1.O1 (SW1 ← IO2.DO09) | downlight w strop (puszka przed betonowaniem) |
-| `SM1d` | L | 14860, -16400, 2800 | SUFIT | RPral | RPral-Q03 / DIM1.O1 (SW1 ← IO2.DO09) | downlight w strop |
+| `SM1a` | L | 14920, -10850, 2800 | SUFIT | RPral | RPral-Q03 / DIM1.O1 (SW1 ← IO2.DO09) | tuba natynkowa 60°, wys. ok. 120 mm • Oś przejścia x 14,92 między szafą (14,37) a ścianą (15,46); poza zasięgiem skrzydeł szafy (14,82); 0,85 m za drzwiami |
+| `SM1b` | L | 14920, -12240, 2800 | SUFIT | RPral | RPral-Q03 / DIM1.O1 (SW1 ← IO2.DO09) | tuba natynkowa 60°, wys. ok. 120 mm • Oś przejścia; y = oś drzwi do garderoby (−11,83…−12,64) |
+| `SM1c` | L | 14920, -14400, 2800 | SUFIT | RPral | RPral-Q03 / DIM1.O1 (SW1 ← IO2.DO09) | tuba natynkowa 60°, wys. ok. 120 mm |
+| `SM1d` | L | 14920, -16400, 2800 | SUFIT | RPral | RPral-Q03 / DIM1.O1 (SW1 ← IO2.DO09) | tuba natynkowa 60°, wys. ok. 120 mm |
 | `SM2` | L | 17585, -13907, 1150 | W | RPral | RPral-Q03 / IO2.DO04 | kinkiet przy łóżku płn.: ruchoma głowica do czytania + światło w górę, 2700 K, CRI ≥ 90 |
 | `SM3` | L | 17585, -16893, 1150 | W | RPral | RPral-Q03 / IO2.DO05 | kinkiet przy łóżku płd. |
 | `SM4` | L | 17605, -17150, 2645 | W | RPral | RPral-Q02 / RPral/PWM3.CH1-2 | LED w maskownicy karnisza od ściany do ściany (ściemniany) |
 | `SM5` | L | 14238, -10127, 1100 | S | RPral | RPral-Q03 / IO2.DO06 | LED nocny: cokół szafy SM5a + cokół konsoli SM5c (jedna linia), jeden zasilacz, PIR08 |
 | `SM7` | L | 13655, -14300, 700 | E | RPral | RPral-Q02 / RPral/PWM3.CH3 (KL8.k2 dwuklik) | LED halo na obwodzie zabudowy TV, 2700 K, ściemniany; wypust 24 V za zabudową |
-| `SM8` | L | 17585, -13554, 1250 | W | RPral | RPral-Q02 / RPral/PWM3.CH4 | LED w górnej krawędzi boazerii za łóżkiem + ściana płn., ściemniany |
+| `SM8` | L | 17585, -13554, 1250 | W | RPral | RPral-Q02 / RPral/PWM3.CH4 | LED w górnej krawędzi boazerii za łóżkiem (ściana wschodnia BZ-E), ściemniany |
 | `SM9N` | L | 17585, -13907, 400 | W | RPral | RPral-Q03 / IO2.DO07 | wypust 230 V za szafką płn. → zasilacz 24 V 15 W w szafce → LED pod szafką |
 | `SM9S` | L | 17585, -16893, 400 | W | RPral | RPral-Q03 / IO2.DO07 | wypust 230 V za szafką płd. → zasilacz w szafce → LED pod szafką |
-| `TH02` | H | 14105, -13512, 1500 | E | RPral | — / GW-RPral (RS-485) | czujnik CO₂/RH/T na boku szafy od sypialni (obok regału) |
-| `TS06` | H | 15465, -11510, 1500 | W | LS02 | — (24 V z LS) / → LS02 strefa Z3 (sterujący) | czujnik temperatury Z3 w ścianie meblowej przejścia (puszka w przestrzeni 64 mm) |
+| `TH02` | H | 13715, -13620, 600 | E | RPral | — / GW-RPral (RS-485) | Czujnik CO₂/RH/T ukryty dyskretnie od spodu dębowej płyty TV PTV (skraj płn. przy szafie SZ-P, 94 cm od ekranu TV, niewidoczny z pokoju) |
+| `TS06` | H | 15465, -11050, 1480 | W | LS02 | — (24 V z LS) / → LS02 strefa Z3 (sterujący) | Czujnik temperatury w zlicowanej bezramkowej osłonie szczelinowej malowanej w kolorze tynku NCS S 1502-Y50R (dyskretny, w przejściu na murowanej SW15, poza skrzydłem D-1.07); strefa LS02.Z3 |
 | `W2` | G | 14860, -10034, 2350 | S | RPral | z AC-Z / — | Jedn. wewn. klimatyzacji nad D-1.07; rury, kabel 4G1,5 i skropliny według IS-K1 |
 
 ## 2. Instalacje sanitarne WOD-KAN (0 przyborów)
@@ -52,7 +51,7 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 ## 4. Wentylacja / Rekuperacja (1 punktów)
 | ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |
 |---|---|---|---|---|---|
-| `N-1.07` | Nawiew | 60 | 2 szt. | 14860, -15280 | Między SM1c i SM1d — strumień przed łóżkiem, nie na śpiących |
+| `N-1.07` | Nawiew | 60 | 2 szt. | 14920, -15280 | Między SM1c i SM1d — strumień przed łóżkiem, nie na śpiących |
 
 ## 5. Połączenia z terenem i ogrodem — E6 rev. J, czeka na akceptację (0 punktów)
 _Brak przyłączy terenu w tym pomieszczeniu._

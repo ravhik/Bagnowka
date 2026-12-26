@@ -5,11 +5,11 @@
 Układ osi 1/A [mm], z od posadzki ±0,00. Lica ścian = budynek.yaml (rdzeń wg PW K) + tynk 15 mm. Wymiary mebli i sprzętu bez karty
 producenta oznaczone w opisie jako „założenie” albo „do potwierdzenia”.
 
-Decyzje projektowe (do akceptacji inwestora):
-  • ściana zachodnia = jedna linia zabudowy: szafa w przejściu (kaszmir F4, skrzydła otwierane — wytyczna inwestora) → dębowy panel TV
-    od szafy do okna (bez wnęki — zasada domu) → wisząca konsola F4 pod TV; wspólna linia LED nocnego przy podłodze (cokół szafy + spód konsoli);
-  • łóżko i TV w jednej osi y = −15,40 = oś ściany wschodniej (symetria boazerii i szafek nocnych);
-  • za łóżkiem dębowa boazeria h 1,30 z LED w górnej krawędzi (światło na ścianę) — owinięta na ścianę płn. sypialni;
+Decyzje projektowe (przyjęte przez inwestora 2026-12-26, rev. 6):
+  • ściana zachodnia = jedna linia zabudowy: szafa w przejściu (kaszmir F4, skrzydła otwierane — wytyczna inwestora) → płyta drewnopodobna za TV
+    dosunięta do szafy (bez wnęki — zasada domu) → stojąca konsola F4 pod TV; wspólna linia LED nocnego przy podłodze (cokół szafy + spód konsoli);
+  • łóżko i TV w jednej osi y = −15,40 = oś ściany wschodniej (symetria szafek nocnych);
+  • za łóżkiem dębowe lamele h 1,30 z LED w wieńcu (światło na ścianę), bez filcu; ściana z boku łóżka gładka w kolorze ściany (P-239);
   • szafki nocne wiszące z szufladami, pod spodem LED nocny włączany czujnikiem ruchu; nad nimi kinkiety z ruchomą głowicą;
   • garderoba 1.06: ścianki SW16 i odcinek SW15 przy garderobie zastąpione zabudową meblową (jak w wiatrołapie 1.01/1.12),
     drzwi kasetowe chowane w zabudowie; SW14 (łazienka) i odcinek SW15 przy łazience zostają murowane.
@@ -35,11 +35,13 @@ ZAWIAS_D107_PB = (14415, YNP)              # budynek.yaml: zawias przy ościeżu
 ZAWIAS_D107 = (15225, YNP)                 # PROPOZYCJA: zawias przy ościeżu wsch., skrzydło 810 otwierane do przejścia, opiera się przy SW15
 BLENDA_N = 100                             # stała blenda szafy przy wejściu (puszka KL8 w blendzie, strona klamki)
 
-# --- garderoba: zabudowa zamiast ścianek SW16 i SW15 (odcinek przy garderobie)
-PART_W = (XP, XP + 100)                    # ściana meblowa od przejścia: 2 × 18 mm + kieszeń drzwi 64 mm
-PART_S = (YR, YR + 60)                     # ściana meblowa od sypialni: 2 × 18 mm + 24 mm wełny
-DRZWI_G = (-12644, -11884)                 # otwór drzwi kasetowych w świetle (760 mm), oś przejścia garderoby
-KIESZEN = (-13464, -12644)                 # kieszeń skrzydła 800 mm w ścianie meblowej (system z prowadnicą górną — do doboru)
+# --- garderoba: zabudowa zamiast ścianek SW16 i SW15 (odcinek przy garderobie) + zaoblony narożnik R = 150 mm (rev. 5)
+ZG_R = 150                                  # promień zaoblonego narożnika garderoby, w kolorze ściany (rev. 6)
+Y_ZGS = YR - 40                             # lico południowe gładkiej ściany garderoby od strony łóżka
+PART_W = (XP, XP + 100)                     # ściana meblowa od przejścia: 2 × 18 mm + kieszeń drzwi 64 mm
+PART_S = (YR, YR + 60)                      # rdzeń ściany meblowej od sypialni (z okładziną GK 40 mm → łączna grubość 100 mm)
+DRZWI_G = (-12554, -11794)                  # otwór drzwi kasetowych w świetle (760 mm), przesunięty 90 mm na N dla łuku R=150
+KIESZEN = (-13374, -12554)                  # kieszeń skrzydła 800 mm w ścianie meblowej (10 mm przed początkiem łuku R=150)
 
 
 def _box(id_, typ, mat, x0, y0, z0, x1, y1, z1, opis="", rzut=True, warstwa="W-ZABUDOWA"):
@@ -78,16 +80,18 @@ def elementy():
     for i, (ya, yb) in enumerate(zip(kr[:-1], kr[1:])):
         a(_box(f"KTV-F{i + 1}", "front", "kaszmir", XW + KD - 19, ya + 1.5, CH + 2, XW + KD, yb - 1.5, KH - 21, f"front F4 {yb - ya - 3:.0f} × 357, push-to-open", rzut=False))
     a(_box("SM5c", "led", "led", XW + KD - CR + 5, K0 + 60, CH - 8, XW + KD - CR + 20, K1 - 60, CH, "SM5c — LED nocny we wnęce cokołu konsoli (linia z cokołem szafy, PIR08)", rzut=False, warstwa="O-LED"))
-    # zabudowa za TV: od krawędzi płd. (halo) do boku szafy; rama ukryta 50 + płyta MDF 19 lakier supermat; wycięcie 900 × 450 na uchwyt
+    # zabudowa za TV (rev. 5): płyta drewnopodobna / fornir dąb F2 od krawędzi płd. (halo) do boku szafy; rama ukryta 50 + płyta 19; wycięcie 900 × 450 na uchwyt
     P0, P1, PZ0, PZ1 = OS - 1200, YR - 18, 600, 2300
     a(_box("PTV-ram", "rama", "cokol", XW, P0 + 120, PZ0 + 120, XW + 50, P1 - 10, PZ1 - 120, "rama ukryta z listew 50 × 40 (kotwy do SW18)", rzut=False))
-    a(_box("PTV", "panel", "akcent_syp", XW + 50, P0, PZ0, XW + 69, P1, PZ1,
-           f"Zabudowa za TV {P1 - P0:.0f} × 1700 połączona bokiem z szafą SZ-P, płyta MDF 19 lakier supermat 98A196 na ramie 50; styk płyt za TV (y {(OS + 600) / 1000:.2f}); wycięcie 900 × 450 na uchwyt i puszki".replace(".", ",", 1)))
-    for k, (ya, yb, za, zb) in (("G", (P0 + 30, P1 - 30, PZ1 - 32, PZ1 - 26)), ("D", (P0 + 30, P1 - 30, PZ0 + 26, PZ0 + 32)),
+    a(_box("PTV", "panel", "dab", XW + 50, P0, PZ0, XW + 69, P1, PZ1,
+           f"Zabudowa za TV {P1 - P0:.0f} × 1700 połączona bokiem z szafą SZ-P, płyta dąb F2 (fornir / Woodec Turner Oak, usłojenie pionowe) na ramie 50; styk płyt za TV (y {(OS + 600) / 1000:.2f}); wycięcie 900 × 450 na uchwyt i puszki".replace(".", ",", 1)))
+    for k, (ya, yb, za, zb) in (("G", (P0 + 30, P1 - 30, PZ1 - 32, PZ1 - 26)), ("D", (P0 + 30, P1 - 165, PZ0 + 26, PZ0 + 32)),
                                  ("L", (P0 + 26, P0 + 32, PZ0 + 30, PZ1 - 30))):
-        a(_box(f"SM7-{k}", "led", "led", XW + 40, ya, za, XW + 50, yb, zb, "SM7 — LED na tylnym obwodzie zabudowy TV (halo na ścianie, 3 krawędzie), 2700 K, ściemniany", rzut=False, warstwa="O-LED"))
+        a(_box(f"SM7-{k}", "led", "led", XW + 40, ya, za, XW + 50, yb, zb, "SM7 — LED na tylnym obwodzie zabudowy TV (halo na ścianie, 3 krawędzie; przerwa 15 cm na końcu płn. pod ukryty TH02), 2700 K, ściemniany", rzut=False, warstwa="O-LED"))
     a(_box("TV", "tv", "szklo_cz", XW + 104, OS - 837, 768, XW + 154, OS + 837, 1732,
            "TV Sony BRAVIA 75″ (ok. 1674 × 964 × 50 — do potwierdzenia), uchwyt płaski VESA w wycięciu zabudowy (niewidoczny), szczelina 35 mm na Ambilight DIY, oś h +1250", warstwa="W-AGD"))
+    a(_box("SB-TV", "soundbar", "czarny", XW + 140, OS - 575, KH, XW + 250, OS + 575, KH + 65,
+           "Soundbar pod TV (np. Sony BRAVIA Theatre Bar 8 / Sonos Arc Ultra, ok. 1150 × 110 × 65, czarny mat) stojący na blacie konsoli F4 w osi TV; zasilanie GN58 + HDMI eARC z HD01", warstwa="W-AGD"))
     # roślina na konsoli przy oknie (najlepsze światło), poza pakietem zasłony; dekoracja na końcu przy szafie
     a(_box("DON-K", "roslina_k", "donica", XW + 60, K0 + 130, KH, XW + 320, K0 + 390, KH + 800, "Roślina doniczkowa na konsoli przy oknie: doniczka ceramiczna Ø ok. 260, wys. z rośliną ok. 0,8 m", warstwa="W-MEBLE"))
     a(_box("DEK-waz", "dekor", "donica", XW + 90, K1 - 260, KH, XW + 210, K1 - 140, KH + 300, "wazon ceramiczny", rzut=False))
@@ -95,14 +99,29 @@ def elementy():
         z0 = KH + (0, 40, 72)[j]
         a(_box(f"DEK-k{j}", "ksiazka", kol_, XW + 60, K1 - 560 + j * 6, z0, XW + 280, K1 - 330 - j * 8, z0 + h_, "książki", rzut=False))
 
-    # ============================================================ 3. ŚCIANA ZA ŁÓŻKIEM — boazeria dąb h 1,30 + LED, owinięta na ścianę płn.
-    a(_box("BZ-E", "boazeria", "dab", XE - 40, YS, 40, XE, YR - 40, 1300, "Boazeria za łóżkiem: fornir dąb F2, h 1300, gr. 40, pola = krawędzie łóżka i szafek"))
-    a(_box("BZ-N", "boazeria", "dab", XP, YR - 40, 40, XE - 40, YR, 1300, "Boazeria na ścianie płn. sypialni (lico zabudowy garderoby), ciągła z BZ-E"))
-    a(_box("BZ-cok", "cokol", "cokol", XE - 30, YS, 0, XE, YR - 40, 40, "cień 40 mm", rzut=False))
-    a(_box("SM8-E", "led", "led", XE - 30, YS + 20, 1300, XE - 10, YR - 60, 1306, "SM8 — LED w górnej krawędzi boazerii, światło na ścianę (ściemniane)", rzut=False, warstwa="O-LED"))
-    a(_box("SM8-N", "led", "led", XP + 20, YR - 30, 1300, XE - 60, YR - 10, 1306, "SM8 — ciąg na ścianie płn.", rzut=False, warstwa="O-LED"))
-    for yf in (OS + 980, OS - 980):          # frezy na krawędziach łóżka
-        a(_box(f"BZ-frez{yf}", "frez", "cokol", XE - 44, yf - 2, 40, XE - 39, yf + 2, 1300, "frez 4 mm", rzut=False))
+    # ============================================================ 3. ŚCIANA ZA ŁÓŻKIEM (rev. 6, P-239) — lamele dąb F2 30 × 18 co 45, h 1,30, wieniec z LED SM8; bez filcu
+    a(_box("BZ-E", "boazeria", "lam_tlo", XE - 22, YS, 40, XE, Y_ZGS, 1280, "Lamele za łóżkiem: listwy pionowe 30 × 18 co 45 w dekorze F2 na ciemnej płycie 10 i listwach 12 (razem 40), h 1300, bez filcu; gładkie pola pod osprzęt"))
+    n_lam = int((Y_ZGS - YS + 15) // 45)
+    y_lam = [YS + (Y_ZGS - YS - (n_lam * 45 - 15)) / 2 + 45 * q for q in range(n_lam)]
+    wyc = {q: [] for q in range(n_lam)}                 # wycięcia lameli: gładkie pole osprzętu nad szafką i klocek pod kinkiet, zawsze do krawędzi lameli
+    for k, yc in (("N", OS + 1493), ("S", OS - 1493)):
+        for nm, pol, z0, z1, op in (("pole", 250, 560, 780, "gładkie pole nad szafką: gniazda i łączniki"), ("kk", 50, 1100, 1220, "gładki klocek pod kinkiet")):
+            traf = [q for q, y in enumerate(y_lam) if y + 30 > yc - pol and y < yc + pol]
+            a(_box(f"LAM-{nm}{k}", "boazeria", "dab", XE - 40, y_lam[traf[0]], z0, XE - 22, y_lam[traf[-1]] + 30, z1, op, rzut=False))
+            for q in traf:
+                wyc[q].append((z0, z1))
+    for q, y in enumerate(y_lam):
+        z = 40
+        for z0, z1 in sorted(wyc[q]) + [(1280, 1280)]:
+            a(_box(f"LAM{q}-{z}", "lamela", "dab", XE - 40, y, z, XE - 22, y + 30, z0, "lamela 30 × 18", rzut=False))
+            z = z1
+    a(_box("LAM-w", "boazeria", "dab", XE - 40, YS, 1280, XE, Y_ZGS, 1300, "wieniec 40 × 20 z profilem LED, zamyka lamele od góry (kurz)", rzut=False))
+    a(_box("BZ-cok", "cokol", "cokol", XE - 30, YS, 0, XE, Y_ZGS, 40, "cień 40 mm", rzut=False))
+    a(_box("SM8-E", "led", "led", XE - 30, YS + 20, 1300, XE - 10, Y_ZGS - 20, 1306, "SM8 — LED w wieńcu lameli za łóżkiem, światło na ścianę (ściemniane)", rzut=False, warstwa="O-LED"))
+    # ściana z boku: jeden większy obraz na gładkiej ścianie (dekoracja, do wyboru przez inwestora)
+    a(_box("OBR-r", "obraz", "dab", 16250, Y_ZGS - 22, 1000, 16950, Y_ZGS, 1900, "obraz 700 × 900 w ramie dąb", rzut=False))
+    a(_box("OBR-p", "obraz", "biel", 16265, Y_ZGS - 24, 1015, 16935, Y_ZGS - 22, 1885, "passe-partout", rzut=False))
+    a(_box("OBR", "obraz", "len", 16345, Y_ZGS - 26, 1115, 16855, Y_ZGS - 24, 1785, "grafika", rzut=False))
 
     # ============================================================ 4. ŁÓŻKO Tapirobek 180 × 200 (posiadane) + szafki nocne wiszące
     xl0, xl1 = XE - 40 - 2120, XE - 40
@@ -124,7 +143,7 @@ def elementy():
         a(_box(f"SM9{k}", "led", "led", XE - 420, ya + 20, 244, XE - 70, yb - 20, 250, f"SM9{k} — LED nocny pod szafką, czujnik ruchu PNO-{k} (tylko noc, 2 min)", rzut=False, warstwa="O-LED"))
         a(_box(f"PNO-{k}", "czujnik", "czarny", XE - 440, (ya + yb) / 2 - 15, 236, XE - 420, (ya + yb) / 2 + 15, 250, f"PNO-{k} — czujnik ruchu przypodłogowy pod szafką (wąskie pole)", rzut=False, warstwa="T-AUTOMATYKA"))
         yc = (ya + yb) / 2
-        # kinkiet z ruchomą głowicą na boazerii: płytka + ramię + głowica
+        # kinkiet z ruchomą głowicą na klocku w lamelach: płytka + ramię + głowica
         a(_box(f"KK-{k}", "kinkiet", "czarny", XE - 50, yc - 40, 1120, XE - 40, yc + 40, 1200, f"{'SM2' if k == 'N' else 'SM3'} — kinkiet LED z ruchomą głowicą do czytania + rozproszone światło w górę, 2700 K, CRI ≥ 90, ściemniany — model do wyboru", rzut=False, warstwa="O-OPRAWA"))
         a(_box(f"KK-{k}-r", "kinkiet", "czarny", XE - 300, yc - 8, 1180, XE - 50, yc + 8, 1192, "ramię 250", rzut=False, warstwa="O-OPRAWA"))
         a(_box(f"KK-{k}-g", "kinkiet", "mosiadz", XE - 340, yc - 45, 1090, XE - 280, yc + 45, 1190, "głowica", rzut=False, warstwa="O-OPRAWA"))
@@ -137,14 +156,19 @@ def elementy():
     a(_box("ZAS-L", "zaslona", "zaslona", XW + 20, YS + 40, 20, 14240, YS + 140, 2640, "pakiet zasłony zach. (zaciemniająca, len)", warstwa="W-MEBLE"))
     a(_box("ZAS-P", "zaslona", "zaslona", 16180, YS + 40, 20, 16820, YS + 140, 2640, "pakiet zasłony wsch.", warstwa="W-MEBLE"))
 
-    # ============================================================ 6. GARDEROBA 1.06 — ściany meblowe + zabudowa G01, G02
-    a(_box("ZG-W", "sciana_mebl", "dab", PART_W[0], YR, 0, PART_W[1], DRZWI_G[0], H, "Ściana meblowa od przejścia: dąb F2 od strony przejścia, kieszeń drzwi 800 (zamiast SW15 przy garderobie)"))
-    a(_box("ZG-W2", "sciana_mebl", "dab", PART_W[0], DRZWI_G[1], 0, PART_W[1], -11119, H, "ściana meblowa — odcinek płn. do muru SW15 przy łazience"))
+    # ============================================================ 6. GARDEROBA 1.06 — od przejścia dąb, od łóżka gładka ściana w kolorze ściany z narożnikiem R = 150 mm; G01, G02
+    a(_box("ZG-W", "sciana_mebl", "dab", PART_W[0], Y_ZGS + ZG_R, 40, PART_W[1], DRZWI_G[0], H, "Ściana meblowa od przejścia: dąb F2 0…2800, kieszeń drzwi 800 (zamiast SW15 przy garderobie)"))
+    a(_box("ZG-W-cok", "cokol", "cokol", PART_W[0] + 10, Y_ZGS + ZG_R, 0, PART_W[0] + 18, DRZWI_G[0], 40, "cień cokołowy 40 mm (tylko płyta czołowa, kieszeń drzwi wolna)", rzut=False))
+    a(_box("ZG-W2", "sciana_mebl", "dab", PART_W[0], DRZWI_G[1], 40, PART_W[1], -11119, H, "ściana meblowa — odcinek płn. do muru SW15 przy łazience"))
+    a(_box("ZG-W2-cok", "cokol", "cokol", PART_W[0] + 10, DRZWI_G[1], 0, PART_W[0] + 18, -11119, 40, "cień cokołowy 40 mm (tylko płyta czołowa)", rzut=False))
     a(_box("ZG-W3", "nadproze", "dab", PART_W[0], DRZWI_G[0], 2120, PART_W[1], DRZWI_G[1], H, "nadstawka nad drzwiami (prowadnica górna)", rzut=False))
-    a(_box("ZG-S", "sciana_mebl", "biel", PART_W[1], PART_S[0], 0, XE, PART_S[1], H, "Ściana meblowa od sypialni: 2 × 18 + wełna 24 (zamiast SW16), od sypialni boazeria BZ-N"))
+    a(_box("ZG-NAROZ", "naroznik_r", "tynk", PART_W[0], Y_ZGS, 0, PART_W[0] + ZG_R, Y_ZGS + ZG_R, H, "Zaoblony narożnik R = 150 mm w kolorze ściany (0…2800 mm), szczelina cienia 3 mm na styku z dębem ZG-W"))
+    a(_box("ZG-FR", "frez", "cokol", PART_W[0] - 1, Y_ZGS + ZG_R - 1, 40, PART_W[0] + 4, Y_ZGS + ZG_R + 2, H, "szczelina cienia 3 mm: dąb | ściana", rzut=False))
+    a(_box("ZG-S", "sciana_mebl", "tynk", PART_W[0] + ZG_R, Y_ZGS, 40, XE, PART_S[1], H, "Gładka ściana garderoby od strony łóżka (0…2800 mm, gr. 100: płyta GK malowana jak ściany + wełna 24 + plecy G01)"))
+    a(_box("ZG-S-cok", "cokol", "cokol", PART_W[0] + ZG_R, Y_ZGS + 10, 0, XE, PART_S[1], 40, "cień cokołowy 40 mm", rzut=False))
     a(_box("DRZ-G", "drzwi", "dab", PART_W[0] + 20, DRZWI_G[0] - 20, 0, PART_W[0] + 60, DRZWI_G[1] + 20, 2100,
            "Drzwi kasetowe do garderoby 800 × 2100, bezprzylgowe dąb F2, chowane w ścianie meblowej (wytyczna inwestora)", warstwa="A-STOLARKA"))
-    a(_box("LUS", "lustro", "lustro", PART_W[0] - 6, -13340, 250, PART_W[0], -12740, 2150, "Lustro 600 × 1900 na ścianie dębowej przejścia (naprzeciw szafy)", rzut=False))
+    a(_box("LUS", "lustro", "lustro", PART_W[0] - 6, -13250, 250, PART_W[0], -12650, 2150, "Lustro 600 × 1900 na ścianie dębowej przejścia (naprzeciw szafy, 134 mm od łuku R=150)", rzut=False))
     # G01 — płd. 2060 × 600: drążki podwójne | drążek długi | szuflady + półki
     g01 = (PART_W[1], PART_S[1], XE, PART_S[1] + 600)
     a(_box("G01", "szafa_gard", "dab_jasny", g01[0], g01[1], 0, g01[2], g01[3], 2780, "G01 — zabudowa otwarta płd. 2060 × 600: drążki podwójne | drążek długi | szuflady + półki, LED Ga2"))
@@ -213,21 +237,21 @@ PUNKTY = [  # id, pom, rodzaj, x, y, h, opis, zmiana względem punkty_parter_baz
     ("SM4", "1.07", "LED", XE - 20, YS + 155, 2645, "LED w maskownicy karnisza od ściany do ściany (ściemniany)", "maskownica 13,66…17,63 (było 13,86…17,42)"),
     ("SM5", "1.07", "LED", 14238, -10127, 1100, "LED nocny: cokół szafy SM5a + cokół konsoli SM5c (jedna linia), jeden zasilacz, PIR08", "dodany odcinek SM5c we wnęce cokołu konsoli"),
     ("SM7", "1.07", "LED", XW, OS + 1100, 700, "LED halo na obwodzie zabudowy TV, 2700 K, ściemniany; wypust 24 V za zabudową", "1 kanał 2700 K zamiast 2 (CCT); efekt kinowy daje Ambilight DIY z GN12"),
-    ("SM8", "1.07", "LED", XE - 40, YR - 60, 1250, "LED w górnej krawędzi boazerii za łóżkiem + ściana płn., ściemniany", "NOWY — kanał zwolniony przez SM7"),
+    ("SM8", "1.07", "LED", XE - 40, Y_ZGS - 20, 1250, "LED w wieńcu lameli za łóżkiem (ściana wschodnia), ściemniany", "NOWY — kanał zwolniony przez SM7"),
     ("SM9N", "1.07", "LED", XE - 40, YC_N, 400, "wypust 230 V za szafką płn. → zasilacz 24 V 15 W w szafce → LED pod szafką", "NOWY — zastępuje LN02 (wyjście LN02)"),
     ("SM9S", "1.07", "LED", XE - 40, YC_S, 400, "wypust 230 V za szafką płd. → zasilacz w szafce → LED pod szafką", "NOWY — to samo wyjście co SM9N"),
     ("PNO-N", "1.07", "czujnik", XE - 430, YC_N, 240, "czujnik ruchu 24 V pod szafką płn. (wąskie pole, w dół na podłogę)", "NOWY — zastępuje PNO02 (wejście PNO02)"),
     ("PNO-S", "1.07", "czujnik", XE - 430, YC_S, 240, "czujnik ruchu 24 V pod szafką płd.", "NOWY — nowe wejście DI (rezerwa RPral/IO2)"),
     ("SM10", "1.07", "LED", XW + 300, -12900, 2760, "LED wnętrza szafy 3000 K; zasilacz w górnej blendzie, kontaktrony — jak Ga1", "NOWY"),
-    ("GN10", "1.07", "gniazdo", XE - 40, YC_N + 170, 650, "2 × 2P+Z + USB-C nad szafką płn., w boazerii", "h 0,75 → 0,65; nad szafką"),
-    ("GN11", "1.07", "gniazdo", XE - 40, YC_S - 170, 650, "2 × 2P+Z + USB-C nad szafką płd., w boazerii", "h 0,75 → 0,65; y −16,51 → nad szafką"),
+    ("GN10", "1.07", "gniazdo", XE - 40, YC_N + 170, 650, "2 × 2P+Z + USB-C nad szafką płn., w gładkim polu lameli", "h 0,75 → 0,65; nad szafką"),
+    ("GN11", "1.07", "gniazdo", XE - 40, YC_S - 170, 650, "2 × 2P+Z + USB-C nad szafką płd., w gładkim polu lameli", "h 0,75 → 0,65; y −16,51 → nad szafką"),
     ("KL6", "1.07", "łącznik", XE - 40, YC_N - 170, 700, "2 klawisze nad szafką od strony łóżka: SM2, scena Dobranoc", "h 0,70; y −13,73 → −14,08"),
     ("KL7", "1.07", "łącznik", XE - 40, YC_S + 170, 700, "2 klawisze nad szafką od strony łóżka: SM3, scena Dobranoc", "y −16,87 → −16,72"),
     ("KL8", "1.07", "łącznik", XW + 600, YNP - BLENDA_N / 2, 1050, "4 klawisze przy wejściu, w stałej blendzie szafy (strona klamki D-1.07)", "BŁĄD bazy: x 15,15 w świetle drzwi 14,36…15,28"),
     ("GN58", "1.07", "gniazdo", XW, OS - 1100, 300, "2 × 2P+Z w przestrzeni kablowej konsoli (soundbar, ładowarki)", "z narożnika za donicą (zasłonięte) do konsoli"),
     ("GN12", "1.07", "gniazdo", XW, OS - 300, 1250, "RTV 3 × 2P+Z na ścianie w wycięciu zabudowy, obok uchwytu (TV, Ambilight DIY)", "y −15,25 → −15,70; h 1,20 → 1,25"),
     ("HD01", "1.07", "przepust", XW, OS + 300, 1250, "przepust w wycięciu zabudowy → przestrzeń za zabudową → konsola (HDMI, zasilanie)", "y −15,37 → −15,10"),
-    ("TH02", "1.07", "czujnik", 14105, YR - 18, 1500, "czujnik CO₂/RH/T na boku szafy od sypialni (obok regału)", "BŁĄD bazy: punkt 14,65/−13,56 nie leży na ścianie"),
+    ("TH02", "1.07", "czujnik", XW + 60, YR - 126, 600, "czujnik CO₂/RH/T ukryty od spodu płyty TV PTV (skraj płn. przy szafie, 94 cm od TV, niewidoczny z pokoju)", "ukryty od spodu zabudowy TV (rev. 5 — czysty bok szafy SZ-P)"),
     ("N3", "1.07", "napęd", 16260, YS, 2450, "zasilanie żaluzji fasadowej — puszka nad nadprożem przy ościeżu wsch.", "BŁĄD bazy: h 1,10, 20 mm od ościeża O4 (KP-01)"),
     ("N4", "1.07", "napęd", XW + 80, YS + 80, 2700, "zasilanie napędu karnisza w maskownicy (narożnik zach.)", "BŁĄD bazy: h 1,10 w świetle okna O4"),
     ("SM1c", "1.07", "downlight", 14920, OS + 1000, H, "tuba natynkowa 60°, wys. ok. 120 mm", "x 14,86 → 14,92, y −14,28 → −14,40 (oś łóżka + 1,00)"),
@@ -236,7 +260,7 @@ PUNKTY = [  # id, pom, rodzaj, x, y, h, opis, zmiana względem punkty_parter_baz
     ("GN56", "1.06", "gniazdo", 16560, PART_S[1], 1100, "gniazdo (żelazko parowe) na ścianie meblowej w G01", "SW16 zastąpiona zabudową: y −13,25 → −13,43"),
     ("Ga2", "1.06", "LED", 15910, PART_S[1], 1100, "zasilanie LED G01 z zasilacza Ga1", "jw. — na ścianę meblową"),
     ("CZ2", "1.06", "czujnik", 16000, -12284, H, "czujnik obecności garderoby w osi przejścia, natynkowy", "y −11,63 (nad zabudową G02 — zasłonięty) → −12,28"),
-    ("TS06", "1.07", "czujnik", XP, -11050, 1500, "Czujnik temperatury w puszce pod zaślepką ze szczelinami, bez pokrętła i nastawy na miejscu, w murowanej SW15, poza skrzydłem D-1.07; strefa LS02.Z3", "y −11,51 (kieszeń drzwi i pustka) → −11,05"),
+    ("TS06", "1.07", "czujnik", XP, -11050, 1480, "Czujnik temperatury w zlicowanej bezramkowej osłonie szczelinowej w kolorze tynku NCS S 1502-Y50R (dyskretny, w przejściu na murowanej SW15, poza skrzydłem D-1.07); strefa LS02.Z3", "dyskretna osłona w kolorze ściany w przejściu SW15 (P-231 / rev. 5)"),
     ("LN02", "1.07", "usunięty", 16450, -13480, 250, "nocna dopuszkowa na SW16", "USUNIĘTA — zastępują ją SM9N/SM9S"),
     ("PNO02", "1.07", "usunięty", 15600, -16175, 200, "czujnik przy nogach łóżka", "USUNIĘTY — zastępują go PNO-N/PNO-S"),
 ]
@@ -245,7 +269,7 @@ ERGONOMIA = [  # kryterium, projekt [mm], wymagane, źródło wymagania
     ("Przejście przy szafie (przód szafy → ściana SW15)", XP - (XW + 600), "≥ 900", "skill ergonomia-wnetrz (ciąg komunikacyjny)"),
     ("Przejście przy otwartym skrzydle szafy 560", XP - (XW + 600) - 560, "≥ 600", "przejście boczne"),
     ("Szafa ↔ otwarte drzwi D-1.07 (zawiasy wsch.)", ZAWIAS_D107[0] - (XW + 600) - 44, "≥ 900", "wejście przy otwartych drzwiach"),
-    ("Strona łóżka płn. (łóżko → boazeria BZ-N)", (YR - 40) - (OS + 980), "≥ 700", "dojście do łóżka"),
+    ("Strona łóżka płn. (łóżko → gładka ściana ZG-S)", (YR - 40) - (OS + 980), "≥ 700", "dojście do łóżka"),
     ("Strona łóżka płd. (łóżko → zasłony)", (OS - 980) - (YS + 140), "≥ 700", "dojście do łóżka i okna"),
     ("Nogi łóżka → konsola TV", (XE - 40 - 2120) - (XW + 350), "≥ 900", "ciąg przed łóżkiem"),
     ("Przejście garderoby (G01 ↔ G02)", (YG_N - 600) - (PART_S[1] + 600), "≥ 1000", "szuflady 500 + osoba"),

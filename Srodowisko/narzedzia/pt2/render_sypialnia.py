@@ -212,18 +212,34 @@ def emisja(nazwa, kolor, moc):
 
 
 def ekran_on():
-    """Włączony ekran TV (kadr seansu): pejzaż o zmierzchu — gradient pionowy + chmury, emisja (współrzędne Generated)."""
+    """Włączony ekran TV (kadr seansu): stonowany kinowy pejzaż górski o zmierzchu (ciepły horyzont + ciemne sylwetki)."""
     m = M("EkranOn")
-    tc, sx, nz, mx = m.n("ShaderNodeTexCoord"), m.n("ShaderNodeSeparateXYZ"), m.n("ShaderNodeTexNoise"), m.n("ShaderNodeMath", operation="MULTIPLY_ADD")
+    tc = m.n("ShaderNodeTexCoord")
+    sx = m.n("ShaderNodeSeparateXYZ")
     m.l(tc.outputs["Generated"], sx.inputs[0])
-    nz.inputs["Scale"].default_value = 4.0
-    m.l(tc.outputs["Generated"], nz.inputs["Vector"])
-    mx.inputs[1].default_value = .10
-    m.l(nz.outputs["Fac"], mx.inputs[0])
-    m.l(sx.outputs[2], mx.inputs[2])
-    k = m.rampa(mx.outputs[0], [(0.0, (.02, .03, .02)), (.30, (.06, .08, .04)), (.42, (.95, .42, .12)), (.55, (.85, .55, .35)), (.75, (.25, .35, .65)), (1.0, (.05, .12, .35))])
+    # Horyzont z miękkim pasmem gór (szum 1D wzdłuż Y ekranu)
+    nz_g = m.n("ShaderNodeTexNoise")
+    nz_g.inputs["Scale"].default_value = 3.2
+    nz_g.inputs["Detail"].default_value = 4.5
+    nz_g.inputs["Roughness"].default_value = 0.55
+    m.l(tc.outputs["Generated"], nz_g.inputs["Vector"])
+    mul_g = m.n("ShaderNodeMath", operation="MULTIPLY")
+    mul_g.inputs[1].default_value = 0.16
+    m.l(nz_g.outputs["Fac"], mul_g.inputs[0])
+    sub_z = m.n("ShaderNodeMath", operation="SUBTRACT")
+    m.l(sx.outputs[2], sub_z.inputs[0])
+    m.l(mul_g.outputs[0], sub_z.inputs[1])
+    k = m.rampa(sub_z.outputs[0], [
+        (0.00, (0.010, 0.012, 0.016)),
+        (0.24, (0.025, 0.028, 0.036)),
+        (0.32, (0.280, 0.120, 0.045)),
+        (0.42, (0.580, 0.300, 0.130)),
+        (0.56, (0.160, 0.145, 0.180)),
+        (0.76, (0.045, 0.062, 0.105)),
+        (1.00, (0.015, 0.024, 0.048)),
+    ])
     e = m.n("ShaderNodeEmission")
-    e.inputs[1].default_value = 1.0
+    e.inputs[1].default_value = 0.85
     m.l(k, e.inputs[0])
     m.l(e.outputs[0], m.out.inputs[0])
     return m.m
@@ -248,7 +264,7 @@ def materialy(pora):
         "tynk": tynk("Tynk NCS S 1502-Y50R", "ECE5DC"), "sufit": tynk("Sufit", "F4F1EC"),
         "kaszmir": lakier("F4 kaszmir supermat", "BEB1A0", .52), "biel": lakier("Korpus biały", "EFECE7", .55),
         "akcent_syp": lakier("Akcent 98A196", "98A196", .55), "cokol": lakier("Cokół czarny mat", "3A3836", .6),
-        "dab": drewno("F2 dąb fornir", "C39C6E", "z", .45), "dab_jasny": drewno("Dąb jasny laminat", "CFAE85", "x", .5), "dab_jasny_z": drewno("Dąb jasny laminat (pion)", "CFAE85", "z", .5),
+        "lam_tlo": lakier("Tło lameli", "4A3D31", .7), "dab": drewno("F2 dąb fornir", "C39C6E", "z", .45), "dab_jasny": drewno("Dąb jasny laminat", "CFAE85", "x", .5), "dab_jasny_z": drewno("Dąb jasny laminat (pion)", "CFAE85", "z", .5),
         "podloga": drewno("P3 panel dąb", "BC9A72", "y", .38, deska=(1380, 190)), "woodec": drewno("Woodec Turner Oak", "B78B5C", "z", .6),
         "welur": tkanina("Zoya 40266 welur", "B8ADA0", sheen=.85, skala=1400, wyp=.35, szorst=.85),
         "posciel": tkanina("Pościel perkal", "F2EEE8", sheen=.15, skala=700, wyp=.25, plamy=.03),
@@ -257,6 +273,7 @@ def materialy(pora):
         "dywan": tkanina("Dywan wełna", "DCD4C7", sheen=.6, skala=260, wyp=1.2, plamy=.05),
         "zaslona": tkanina("Zasłona len blackout", "D6CCBE", sheen=.35, skala=500, wyp=.6, transl=.25),
         "czarny": metal("Czarny mat", "2A2B2E", .45, .3), "mosiadz": metal("Mosiądz szczotkowany", "B99968", .32),
+        "tk_sb": tkanina("Siatka soundbara", "18191C", sheen=.12, skala=2200, wyp=.35, szorst=.88, plamy=.02),
         "lustro": metal("Lustro", "E6E8E8", .02), "szklo_cz": lakier("Ekran TV wyłączony", "0B0C0E", .08, powl=1.0, ziarno=0),
         "donica": lakier("Ceramika", "B68A6A", .65), "osprzet": lakier("Simon 55 kaszmir", "E2DACB", .45),
         "tk1": tkanina("Tk1", "8E8A84"), "tk2": tkanina("Tk2", "D9D2C7"), "tk3": tkanina("Tk3", "5E6B74"),
@@ -430,8 +447,13 @@ def powloka(M_):
     box("SZ17_O8_nad", (D.XE, D.OKNO_O8[0], D.OKNO_O8[3], 18000, D.OKNO_O8[1], Hh), T, bevel=0)
     box("SZ17_S", (D.XE, -17600, 0, 18000, D.OKNO_O8[0], Hh), T, bevel=0)
     box("O8_szyba", (17760, D.OKNO_O8[0] + 60, 60, 17766, D.OKNO_O8[1] - 60, D.OKNO_O8[3] - 60), M_["szyba"], bevel=0)
-    for k, (ya, yb, za, zb) in enumerate(((D.OKNO_O8[0], D.OKNO_O8[0] + 60, 0, D.OKNO_O8[3]), (D.OKNO_O8[1] - 60, D.OKNO_O8[1], 0, D.OKNO_O8[3]),
-                                          (D.OKNO_O8[0], D.OKNO_O8[1], 0, 60), (D.OKNO_O8[0], D.OKNO_O8[1], D.OKNO_O8[3] - 60, D.OKNO_O8[3]))):
+    # Słupki pionowe skrócone do 60 .. z1-60 -> zero Z-fightingu w narożnikach ramy O8!
+    for k, (ya, yb, za, zb) in enumerate((
+        (D.OKNO_O8[0], D.OKNO_O8[0] + 60, 60, D.OKNO_O8[3] - 60),
+        (D.OKNO_O8[1] - 60, D.OKNO_O8[1], 60, D.OKNO_O8[3] - 60),
+        (D.OKNO_O8[0], D.OKNO_O8[1], 0, 60),
+        (D.OKNO_O8[0], D.OKNO_O8[1], D.OKNO_O8[3] - 60, D.OKNO_O8[3]),
+    )):
         box(f"O8_rama{k}", (17730, ya, za, 17800, yb, zb), M_["woodec"])
     x0, x1, _, z1 = D.OKNO_O4
     box("SZ_S_W", (13300, -17700, 0, x0, D.YS, Hh), T, bevel=0)
@@ -439,8 +461,9 @@ def powloka(M_):
     box("SZ_S_nad", (x0, -17700, z1, x1, D.YS, Hh), T, bevel=0)
     box("O4_szyba_W", (x0 + 70, -17452, 40, (x0 + x1) / 2 - 40, -17446, z1 - 70), M_["szyba"], bevel=0)
     box("O4_szyba_E", ((x0 + x1) / 2 + 40, -17432, 40, x1 - 70, -17426, z1 - 70), M_["szyba"], bevel=0)
+    # Słupki pionowe O4 skrócone do 40 .. z1-70 -> zero Z-fightingu na styku z progiem i nadprożem!
     for k, (xa, xb) in enumerate(((x0, x0 + 70), ((x0 + x1) / 2 - 45, (x0 + x1) / 2 + 45), (x1 - 70, x1))):
-        box(f"O4_rama{k}", (xa, -17480, 0, xb, -17400, z1), M_["woodec"])
+        box(f"O4_rama{k}", (xa, -17480, 40, xb, -17400, z1 - 70), M_["woodec"])
     box("O4_rama_g", (x0, -17480, z1 - 70, x1, -17400, z1), M_["woodec"])
     box("O4_prog", (x0, -17480, 0, x1, -17400, 40), M_["woodec"])
     a0, a1, _, zd = D.DRZWI_D107
@@ -453,23 +476,46 @@ def powloka(M_):
 
 
 def oprawy_i_osprzet(M_, pora, dodatkowe=()):
-    """Tuby natynkowe Ø 86 × 120 (SM1a–d, Ga3a/b) i osprzęt Simon 55 na widocznych licach (wg syp_dane.PUNKTY)."""
+    """Tuby natynkowe dark-light Ø 72 × 120 (SM1a–d, Ga3a/b — P-229) i osprzęt Simon 55 na widocznych licach (TH02 ukryty pod PTV!)."""
     on = pora == "wieczor"
     for k, (x, y) in {"SM1a": (14920, -10850), "SM1b": (14920, -12240), "SM1c": (14920, D.OS + 1000), "SM1d": (14920, D.OS - 1000),
                       "Ga3a": (16140, -12230), "Ga3b": (17120, -12230)}.items():
-        walec(f"{k}_ring", (x, y), 43, D.H - 120, D.H, M_["biel"])
-        walec(f"{k}_lico", (x, y), 33, D.H - 122, D.H - 120, M_["oczko_on"] if on or ("SM1" in dodatkowe and k in ("SM1a", "SM1b")) else M_["oczko_off"])
+        walec(f"{k}_ring", (x, y), 36, D.H - 120, D.H - 0.5, M_["biel"])
+        walec(f"{k}_wn",   (x, y), 29, D.H - 121, D.H - 96,  M_["czarny"])
+        walec(f"{k}_lico", (x, y), 22, D.H - 98,  D.H - 92,  M_["oczko_on"] if on or ("SM1" in dodatkowe and k in ("SM1a", "SM1b")) else M_["oczko_off"])
     for p in D.PUNKTY:
         pid, x, y, h = p[0], p[3], p[4], p[5]
-        if pid not in ("GN10", "GN11", "KL6", "KL7", "KL8", "TH02"):
+        if pid not in ("GN10", "GN11", "KL6", "KL7", "KL8"):
             continue
         w = 152 if pid.startswith("GN") else 81
-        if pid == "TH02":
-            box(pid, (x - 40, y - 10, h - 40, x + 40, y, h + 40), M_["osprzet"], bevel=1)
-        elif pid == "KL8":
+        if pid == "KL8":
             box(pid, (x, y - w / 2, h - 40, x + 9, y + w / 2, h + 40), M_["osprzet"], bevel=1)
         else:
             box(pid, (x - 9, y - w / 2, h - 40, x, y + w / 2, h + 40), M_["osprzet"], bevel=1)
+
+
+def naroznik_r(name, x0, y0, r, z0, z1, m, x_wew, y_wew, seg=40):
+    """Płynny zaoblony narożnik ćwierćwalcowy (SW: od (x0, y0+r) do (x0+r, y0)) z wycięciem pod G01 i gładkim cieniowaniem łuku."""
+    cx, cy = x0 + r, y0 + r
+    pts2d = [(cx + r * math.cos(math.pi + 0.5 * math.pi * i / seg), cy + r * math.sin(math.pi + 0.5 * math.pi * i / seg)) for i in range(seg + 1)]
+    # zamknięcie tylne bez kolizji z G01 (x_wew, y_wew)
+    pts2d += [(cx, y_wew), (x_wew, y_wew), (x_wew, cy)]
+    n = len(pts2d)
+    vs = [(px * MM, py * MM, z0 * MM) for px, py in pts2d] + [(px * MM, py * MM, z1 * MM) for px, py in pts2d]
+    fs = []
+    for i in range(n):
+        j = (i + 1) % n
+        fs.append((i, j, n + j, n + i))
+    fs.append(tuple(range(n - 1, -1, -1)))
+    fs.append(tuple(range(n, 2 * n)))
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(vs, [], fs)
+    for idx, poly in enumerate(me.polygons):
+        poly.use_smooth = idx < seg
+    o = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(o)
+    o.data.materials.append(m)
+    return o
 
 
 def kinkiet(M_, k, E):
@@ -618,7 +664,7 @@ def swiatla(pora, dodatkowe=()):
         f = 1.0 if wieczor else .7
         x, P0, P1, Z0, Z1 = D.XW + 44, D.OS - 1170, D.YR - 48, 630, 2270
         pas("SM7_G", (x, P0, Z1), (x, P1, Z1), (D.XW, (P0 + P1) / 2, Z1 + 400), 12, 9 * f)
-        pas("SM7_D", (x, P0, Z0), (x, P1, Z0), (D.XW, (P0 + P1) / 2, Z0 - 400), 12, 6.5 * f)
+        pas("SM7_D", (x, P0, Z0), (x, P1 - 130, Z0), (D.XW, (P0 + P1 - 130) / 2, Z0 - 400), 12, 6.2 * f)
         pas("SM7_L", (x, P0, Z0), (x, P0, Z1), (D.XW, P0 - 400, (Z0 + Z1) / 2), 12, 5 * f)
     if wieczor:
         for k, y in (("a", -10850), ("b", -12240), ("c", D.OS + 1000), ("d", D.OS - 1000)):
@@ -627,8 +673,7 @@ def swiatla(pora, dodatkowe=()):
             yc = D.OS + s * 1493
             spot(f"KK-{k}-swiatlo", (D.XE - 310, yc, 1088), 6.0, kat=80)
             area(f"KK-{k}-gora", (D.XE - 60, yc, 1215), (D.XE - 60, yc, 1800), 60, 60, 1.2)
-        area("SM8_E", (D.XE - 20, D.OS, 1310), (D.XE - 20, D.OS, 2800), 30, 3800, 10)
-        area("SM8_N", (16500, D.YR - 20, 1310), (16500, D.YR - 20, 2800), 2100, 30, 6)
+        area("SM8_E", (D.XE - 20, (D.YS + D.Y_ZGS) / 2, 1310), (D.XE - 20, (D.YS + D.Y_ZGS) / 2, 2800), 30, D.Y_ZGS - D.YS - 40, 10)
         area("SM4", (15640, D.YS + 154, 2640), (15640, D.YS + 154, 0), 3900, 20, 22)
         area("Ga3", (16600, -12280, 2780), (16600, -12280, 0), 1200, 200, 16, temp(3000))
         for k, yy in (("G01", -12804), ("G02", -11764)):
@@ -688,6 +733,16 @@ def scena(pora, dodatkowe=()):
             box(k, e["b"], M_["led"] if any(k.startswith(p) for p in wl) else M_["led_off"], bevel=0)
         elif t == "tv":
             box(k, e["b"], M_["ekran_on"] if pora == "seans" else M_["szklo_cz"], bevel=4, seg=3)
+        elif t == "soundbar":
+            x0, y0, z0, x1, y1, z1 = e["b"]
+            miekki(k, (x0, y0, z0, x1, y1, z1), M_["czarny"], r=14, seg=4)
+            box(k + "_siatka", (x1 - 3, y0 + 18, z0 + 12, x1 + 1, y1 - 18, z1 - 12), M_["tk_sb"], bevel=2, seg=2)
+            box(k + "_dioda", (x1, (y0 + y1) / 2 - 4, z0 + 28, x1 + 1.5, (y0 + y1) / 2 + 4, z0 + 32), M_["led"] if pora in ("wieczor", "seans") else M_["led_off"], bevel=0)
+        elif t == "naroznik_r":
+            naroznik_r(k, D.PART_W[0], D.Y_ZGS, D.ZG_R, 40, D.H, M_["tynk"], D.PART_W[1], D.PART_S[1], seg=44)
+            naroznik_r(k + "_cok", D.PART_W[0] + 10, D.Y_ZGS + 10, D.ZG_R - 10, 0, 40, M_["cokol"], D.PART_W[1], D.PART_S[1], seg=32)
+        elif k in ("ZG-W", "ZG-S"):
+            box(k, e["b"], M_.get(e["mat"], M_["dab"]), bevel=0)
         elif t == "zaslona":
             zaslona(k, e["b"], M_["zaslona"])
         elif t in ("roslina", "roslina_k"):
