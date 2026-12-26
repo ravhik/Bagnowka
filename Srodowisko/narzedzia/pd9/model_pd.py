@@ -60,14 +60,17 @@ def minH(g,i):
  return min(H(x,y,i) for p in wiel(g) for x,y in p.segmentize(30).exterior.coords)
 def fmt(a):return ' × '.join(str(round(t)) for t in a)
 def nmod(k):
- a=M[k];return {'D02':4,'C02':3,'M02':3,'C04':3,'G02':3,'H03':3,'H06':1,'H07':1,'A06':1,'U3':3,'M05':1,**({'C07':1} if pd10 else {})}.get(k,2)
+ a=M[k];return {'D02':4,'C02':3,'M02':3,'C04':3,'G02':3,'H03':3,'H06':1,'H07':1,'A06':1,'U3':3,'M05':1,**({'C07':1,'C02':4,'C04':2} if pd10 else {})}.get(k,2)
 def typ(k):
  a=M[k];return a[1] in ('siedzisko','oslona','komoda','szafa','powrot','niska','umywalka','zrzut','noc') 
 cuts=[]
 def make(k):
  i,t,x,y,w,d,h,f,name,cost=M[k]
  col='akcent'+str(i);o=[]
- def p(a,b,c,e,z,v,mat='dab',r=1,n=''):o.append(pudlo(a,b,c,e,z,v,mat,r=r,nazwa=n))
+ syn4=pd10 and i==4                                 # P-256: jasny dąb i stalowe uchwyty w 2.04
+ def p(a,b,c,e,z,v,mat='dab',r=1,n=''):
+  if syn4:mat='dab_j' if mat=='dab' else 'uchwyt_s' if mat=='metal' and ('uchwyt' in n or 'chwyt' in n) else mat
+  o.append(pudlo(a,b,c,e,z,v,mat,r=r,nazwa=n))
  def u(a,b,c,e,z,v,mat,r):o.append(poducha(a,b,c,e,z,v,mat,r=r,puch=4))
  def cyl(a,b,c,e,r,mat='metal'):o.append(walec(a,b,c,e,r,mat,n=20))
  def pipe(pts,r=10,mat='metal'):o.append(rura(pts,r,mat))
@@ -80,7 +83,7 @@ def make(k):
  if t=='bieg':rot=180 if f=='N' else 0
  if t=='orbitrek':rot=90 if f=='N' else 270
  if t in ('ekran','otwarte','witryna') and f=='N':rot=180
- syn=pd10 and i==4                                  # P-255: pokój 2.04, błękit i dekor drewna, LEGO
+ syn=pd10 and i==4                                  # P-256: pokój 2.04, biel, granat i jasny dąb jak podłoga
  if rot%180:w,d=d,w
  def des(a,b,c,e,z,v,mat,label):
   p(a,b,c,e,z,v,mat,1,label);cuts.append([k,1,label,b-a,e-c,v-z,mat])
@@ -217,6 +220,43 @@ def make(k):
   p(10,w-20,12,d-12,0,50,'grafit')
   for j in range(5):cyl(158,123+j*121,403,619,39,'mech');cyl(158,123+j*121,619,655,22,'metal')
   for j in range(3):u(33,264,911,1330,405+85*j,486+85*j,'len',23)
+ elif syn and t=='szafa':
+  # P-256: szafa od ściany do ściany wnęki. Dwa moduły: wieszak i półki, pod każdym dwie szuflady. Czoło 10 mm za licem ściany.
+  m=(w-40)/2
+  p(0,w,55,73,0,80,'front_j',0,'cokół')
+  for a in (0,w-20):p(a,a+19,1,40,0,h,'front_j',0,'listwa przyścienna')
+  p(20,w-20,1,20,2432,h,'front_j',0,'listwa sufitowa')
+  for j in (0,1):
+   a=20+j*m;c=a+m
+   for q in (a,c-18):des(q,q+18,21,d-10,80,2430,'front_j','bok')
+   for z in (80,664,2412):des(a+18,c-18,21,d-18,z,z+18,'front_j','wieniec')
+   des(a+18,c-18,d-18,d-10,80,2430,'front_j','plecy')
+   for z in (84,376):
+    des(a+1.5,c-1.5,1,20,z,z+289,'granat_m','czoło szuflady');p(a+m/2-90,a+m/2+90,-13,1,z+240,z+250,'metal',3,'chwyt szuflady')
+    for q in (a+31,c-47):des(q,q+16,24,545,z+25,z+225,'len','bok wysuwu')
+    for q in (24,529):des(a+47,c-47,q,q+16,z+25,z+225,'len','czoło skrzynki')
+    des(a+47,c-47,40,529,z+25,z+37,'len','dno')
+   for q in (0,1):
+    des(a+q*m/2+1.5,a+(q+1)*m/2-1.5,1,20,668,2428,'front_j','front drzwi')
+    x0=a+m/2+(26 if q else -36);p(x0,x0+10,-15,1,1000,1240,'metal',3,'uchwyt')
+   if j==0:                                          # wieszak: drążek przestawny 1500 / 1750 / 2000
+    des(a+18,c-18,40,d-20,2060,2078,'front_j','półka')
+    pipe([(a+18,d/2,1750),(c-18,d/2,1750)],13)
+    for q in range(11):
+     x0=a+75+q*66;p(x0,x0+34,120,560,1080+q%3*70,1690,['len','akcent4','granat_m','lego_k','biel'][q%5],12)
+     pipe([(x0+17,d/2,1690),(x0+17,d/2,1765)],3)
+   else:
+    for z in (1010,1330,1650,1970):des(a+18,c-18,40,d-20,z,z+18,'front_j','półka')
+    for q,z in enumerate((684,1030,1350,1670)):
+     for r0 in range(3):
+      for s0 in range(3-(q+r0)%2):p(a+45+r0*270,a+275+r0*270,110,500,z+s0*52,z+s0*52+46,['akcent4','len','granat_m','biel','lego_k'][(q+r0+s0)%5],14)
+ elif t=='oparcie':
+  # P-256: tapicerowane panele przy łóżku, pionowe pola na płycie z listwą do zdejmowania.
+  wzd=w>d;L=max(w,d);n=round(L/255)
+  for j in range(n):
+   a,c=j*L/n+1,(j+1)*L/n-1
+   if wzd:p(a,c,d-18,d,290,h-6,'front_j',0,'płyta');u(a,c,0,d-18,284,h,'tapicer',20)
+   else:p(0,18,a,c,290,h-6,'front_j',0,'płyta');u(18,w,a,c,284,h,'tapicer',20)
  elif typ(k):
   n=nmod(k);L=w/n;z0=300 if t=='umywalka' else 100
   def board(a,b,c,e,z,v,mat,label):
@@ -224,7 +264,7 @@ def make(k):
   for j in range(n):
    a=j*L;b=a+L;top=h-30 if t=='powrot' else h-(20 if t in ('umywalka','zrzut') else 0)
    if z0==100:board(a,b,50,d-25,0,z0,'grafit','cokół')
-   for q in (a,b-18):board(q,q+18,20,d-25,z0,top,'dab' if syn and t!='szafa' else 'len','bok')
+   for q in (a,b-18):board(q,q+18,20,d-25,z0,top,'front_j' if syn else 'len','bok')
    for q in (z0,top-18):
     if t not in ('zrzut','umywalka'):board(a+18,b-18,20,d-33,q,q+18,'len','wieniec')
    board(a+18,b-18,d-33,d-25,z0,top,'len','plecy')
@@ -240,16 +280,16 @@ def make(k):
     heights=[z0+1.5,top-4]
     if t in ('niska','noc','umywalka','powrot'):heights.insert(1,(z0+top)/2)
     for q,(z,v) in enumerate(zip(heights,heights[1:])):
-     board(a+1.5,b-1.5,0,19,z+(1.5 if q else 0),v-(1.5 if q<len(heights)-2 else 0),('dab' if t=='szafa' and j==1 else 'blekit') if syn else 'dab' if t=='zrzut' or (t=='szafa' and j==0) else 'kaszmir','front')
+     board(a+1.5,b-1.5,0,19,z+(1.5 if q else 0),v-(1.5 if q<len(heights)-2 else 0),'granat_m' if syn else 'dab' if t=='zrzut' or (t=='szafa' and j==0) else 'kaszmir','front')
      if t=='powrot' or k=='A10':
       lo=z+30;hi=v-27;r=Y['wysuw'][k]+24
       for l in [a+31,b-47]:board(l,l+16,24,r,lo,hi,'dab','bok wysuwu')
       for l in [24,r-16]:board(a+47,b-47,l,l+16,lo,hi,'dab','czoło skrzynki')
       board(a+47,b-47,40,r-16,lo,lo+12,'len','dno')
-      p(a+L/2-72,a+L/2+72,-13,0,v-41,v-31,'dab',3,'uchwyt')
+      p(a+L/2-72,a+L/2+72,-13,0,v-41,v-31,'metal' if syn else 'dab',3,'uchwyt')
      if t=='szafa':p(b-42,b-28,-17,0,840,1200,'metal',3,'uchwyt')
    if t=='powrot' and j==0:
-    board(0,w,0,d,710,740,'dab','blat')
+    board(0,w,0,d,710,740,'dab_j' if syn else 'dab','blat')
     if i!=5 and not syn:p(65,w-65,31,42,87,98,'swiatlo')
     for l in range(0 if syn else 3):p(w/2-145,w/2+125,198,d-89,h+26*l,h+25+26*l,[col,'len','glina'][l],4)
     for l in range(0 if k=='M03' or syn else 6):
@@ -257,7 +297,9 @@ def make(k):
      p(a,a+27,d-253,d-55,h,h+190+l%3*32,[col,'len','dab','glina'][l%4],2)
      p(a+3,a+24,d-255,d-253,h+32,h+45,'len')
    if t=='noc':
-    if syn:p(70,230,60,280,h,h+22,'lego_k',0);p(82,222,72,262,h+22,h+36,'len',0);p(w/2-60,w/2+60,-13,0,h-60,h-50,'dab',3,'uchwyt')
+    if syn:p(70,230,60,280,h,h+22,'lego_k',0);p(82,222,72,262,h+22,h+36,'len',0);p(w/2-60,w/2+60,-13,0,h-60,h-50,'metal',3,'uchwyt')
+    if syn:         # P-256: lampka stojąca, nic na ścianie
+     cyl(268,250,h,h+16,62,'biel');cyl(268,250,h+16,h+250,6,'metal');o.append(toczony(268,250,[(0,h+338),(34,h+334),(70,h+300),(88,h+240),(85,h+240),(66,h+296),(0,h+326)],'biel',n=40));cyl(268,250,h+256,h+300,26,'swiatlo')
     for v in range(0 if syn else 3):p(56,269,51,294,h+v*26,h+v*26+25,[col,'len','glina'][v])
     if not syn:cyl(160,170,h+78,h+88,45,'metal');cyl(160,170,h+88,h+246,9);cyl(160,170,h+221,h+339,77,'len')
  elif t=='sen':
@@ -280,9 +322,10 @@ def make(k):
     o.append(wyciag(g,-24,-22,col if not j else 'korek').T(rotm('y',-90),[0,0,0]))
     for l in range(4):p(24,26,b+74+l*59,b+94+l*59,1085,1162+l*25,'glina' if j else 'dab')
   for a in [0,w-55]:
-   for b in [0,d-55]:p(a,a+55,b,b+55,0,920 if a==0 else 320)
+   for b in [0,d-55]:p(a,a+55,b,b+55,0,920 if a==0 and not syn else 320)
   for b in (0,d-32):p(0,w,b,b+32,200,320)
-  for v in (475,655,840):p(0,34,40,d-40,v,v+78)
+  for v in () if syn else (475,655,840):p(0,34,40,d-40,v,v+78)
+  if syn:p(0,30,40,d-40,200,320)
   p(w-30,w,40,d-40,200,320)
   u(53,w-37,40,d-40,267,466,'biel',55);u(550,w-25,10,d-10,440,555,'len',50)
   u(1480,1930,1,d-1,541,585,col,18)
@@ -306,7 +349,7 @@ def make(k):
   cyl(w/2,d/2,h-28,h,167,'dab');p(68,254,60,293,h,h+28,col)
  elif t in ('biurko','naroznik'):
   def slab(a,b,c,e,z,v,label):
-   p(a,b,c,e,z,v,'dab',3,label);cuts.append([k,1,label,b-a,e-c,v-z,'dab'])
+   p(a,b,c,e,z,v,'dab_j' if syn else 'dab',3,label);cuts.append([k,1,label,b-a,e-c,v-z,'dab_j' if syn else 'dab'])
   slab(0,w,0,d,710,740,'blat')
   if t=='naroznik':
    slab(27,w-27,45,63,0,710,'podpora')
@@ -330,7 +373,7 @@ def make(k):
   p(525,910,187,317,740,756,'len');p(920,1240,210,420,741,763,col)
   cyl(198,466,740,755,87);pipe([(198,466,750),(171,507,1195),(359,378,1230)],9)
   cyl(359,378,1130,1230,70,col)
-  if syn:des(140,w-140,d-190,d,1350,1374,'dab','półka na modele')
+  if syn:des(140,w-140,d-190,d,1350,1374,'dab_j','półka na modele')
   else:p(140,w-140,d-18,d,1025,1350,'korek',9)
   for j in range(0 if syn else 3):p(183,w-183,d-21,d-18,1270+18*j,1274+18*j,'dab')
   for j in range(4):cyl(1080+j*28,d-76,740,870+23*j,11,'metal' if j==0 else col)
@@ -404,17 +447,18 @@ def make(k):
      p(a+l,a+l+300,14,414,81,302,'kaszmir',9)
      p(a+l+99,a+l+201,9,15,212,237,'grafit',4)
  elif t=='witryna':
-  # P-255: gablota na modele. Dół dwie szuflady, góra drzwi szklane, pionowe LED przy frontach.
-  for a in (0,w-18):des(a,a+18,20,d,0,h,'dab','bok')
-  des(18,w-18,d-10,d,80,h,'blekit','plecy');p(18,w-18,50,68,0,80,'grafit')
-  for z in (80,502,880,1240,1660,h-18):des(18,w-18,22,d-10,z,z+18,'dab','półka')
-  for z in (82,293):
-   des(2,w-2,0,19,z,z+208,'blekit','front');p(w/2-72,w/2+72,-13,0,z+180,z+190,'dab',3,'uchwyt')
-   for a in (31,w-47):des(a,a+16,24,d-40,z+30,z+180,'len','bok wysuwu')
-   des(47,w-47,24,d-40,z+30,z+42,'len','dno')
+  # P-256: niska gablota pod skosem, między łóżkiem a biurkiem. Dół dwie szuflady, wyżej szkło, LED pod wieńcem.
+  for a in (0,w-18):des(a,a+18,20,d,0,h,'front_j','bok')
+  des(18,w-18,d-10,d,80,h,'tapicer','plecy');p(18,w-18,50,68,0,80,'grafit')
+  for z in (80,330,h-18):des(18,w-18,22,d-10,z,z+18,'front_j','wieniec')
+  p(19,w-19,40,d-12,724,732,'szklo',0,'półka szklana')
   for j in (0,1):
-   p(2+j*w/2,w/2-2+j*w/2,4,8,506,h-2,'szklo',0,'drzwi szklane');p(w/2-26+j*40,w/2-14+j*40,-10,4,1150,1290,'dab',3,'uchwyt')
-  for a in (20,w-28):p(a,a+8,26,34,524,h-22,'swiatlo')
+   a=j*w/2
+   des(a+2,a+w/2-2,0,19,82,336,'granat_m','front');p(a+w/4-72,a+w/4+72,-13,0,295,305,'metal',3,'uchwyt')
+   for q in (a+31,a+w/2-47):des(q,q+16,24,d-40,105,270,'len','bok wysuwu')
+   des(a+47,a+w/2-47,24,d-40,105,117,'len','dno')
+   p(a+2,a+w/2-2,4,8,340,h-2,'szklo',0,'drzwi szklane');p(w/2-26+j*40,w/2-14+j*40,-10,4,680,800,'metal',3,'uchwyt')
+  p(30,w-30,26,36,h-26,h-19,'swiatlo')
  elif t=='roslina':
   o.append(toczony(150,150,[(0,0),(90,0),(110,222),(0,222)],'glina',n=40))
   for j in range(12):

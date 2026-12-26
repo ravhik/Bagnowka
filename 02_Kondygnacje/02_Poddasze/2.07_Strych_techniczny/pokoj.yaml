@@ -65,14 +65,14 @@ punkty:
     cel: W jednej linii na skosie, co 1000 z czujkami, środek na osi szafy RP1 (P-254).
     oprawa: [600, 7.5, 4000 K, ≥ 80, IP20]
   KL14:
-    xyz: [5240, -10797, 1050]
+    xyz: [5240, -10797, 1100]
     grupa: K
     obwod: — (SELV 24 V z PS24)
     ster: k1→IO2.DI01
     kabel: [C141, U/UTP Cat.6, '6']
     funkcja: 'Przycisk 1-klaw.: PG2'
     bylo_PD09: [5240, -10947, 1050]
-    cel: Po stronie klamki od holu. Strefa niska, światło przed wejściem na strych.
+    cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   CZ6:
     xyz: [5625, -11420, 1735]
     grupa: K

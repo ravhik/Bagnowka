@@ -22,62 +22,68 @@ punkty:
     kabel: [C171, 'YDYp 3×1,5', '15']
     funkcja: Szafa • kontaktron lokalny i zasilacz 30 W
   LN05:
-    xyz: [13655, -10320, 250]
+    xyz: [13655, -10480, 300]
     grupa: L
     obwod: RP1-Q03
     ster: IO2.DO04
     kabel: [C395, 'YDYp 3×1,5', '11']
     funkcja: Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K, przy łóżku; zasilanie z wyjścia DO [rev2]
+    bylo_PD09: [13655, -10320, 250]
+    cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   KL21:
-    xyz: [13655, -10940, 700]
+    xyz: [13655, -10940, 1100]
     grupa: K
     obwod: — (SELV 24 V z PS24)
     ster: k1→IO2.DI04
     kabel: [C174, U/UTP Cat.6, '9']
     funkcja: 'Przycisk 1-klaw. przy łóżku: P5'
     bylo_PD09: [13655, -11300, 745]
-    cel: Nad szafką h450 od strony poduszki, 230 poniżej gniazd. Sterowanie z łóżka.
+    cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   KL22:
-    xyz: [13655, -10100, 1050]
+    xyz: [13655, -10100, 1100]
     grupa: K
     obwod: — (SELV 24 V z PS24)
     ster: k1→IO2.DI05
     kabel: [C175, U/UTP Cat.6, '10']
     funkcja: Stacja 1-klaw. • szyna
+    bylo_PD09: [13655, -10100, 1050]
+    cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   PNO05:
-    xyz: [13655, -10120, 200]
+    xyz: [13655, -10310, 300]
     grupa: K
     obwod: — (SELV 24 V z PS24)
     ster: IO2.DI10
     kabel: [C394, U/UTP Cat.6, '11']
     funkcja: Czujnik ruchu przypodłogowy 12–24 V, wąskie pole, wyjście NO → LN05
+    bylo_PD09: [13655, -10120, 200]
+    cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   GN41:
-    xyz: [17475, -11620, 920]
+    xyz: [17475, -11200, 300]
     grupa: G
     obwod: RP1-Q08
     ster: —
     kabel: [C172, 'YDYp 3×2,5', '14']
     funkcja: 'Biurko: 4 × 2P+Z'
     bylo_PD09: [17475, -10890, 920]
-    cel: Obok ekranu 580 mm, dostęp od góry blatu. Osobne ramki SELV i sieciowe. Zachować wolną przestrzeń na wtyki.
+    cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   GN42:
-    xyz: [13655, -10940, 930]
+    xyz: [13655, -10650, 300]
     grupa: G
     obwod: RP1-Q08
     ster: —
     kabel: [C173, 'YDYp 3×2,5', '9']
     funkcja: 'Nocne: 2 × 2P+Z + USB-C PD'
     bylo_PD09: [13655, -11000, 895]
-    cel: Oś przy szafce nocnej poza obrysem ramy i poduszek. Oddzielna puszka nad klawiszem.
+    cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   GN69:
-    xyz: [17475, -10430, 920]
+    xyz: [17475, -10430, 300]
     grupa: G
     obwod: RP1-Q08
     ster: —
     kabel: [C406, 'YDYp 3×2,5', '6']
     funkcja: Rezerwa do ładowania przy północnym końcu blatu.
     bylo_PD09: [17475, -11610, 920]
-    cel: Obok ekranu 580 mm, dostęp od góry blatu. Osobne ramki SELV i sieciowe. Zachować wolną przestrzeń na wtyki.
+    cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   GN71:
     xyz: [15200, -8898, 300]
     grupa: G
@@ -100,14 +106,14 @@ punkty:
     kabel: [C252, 'YTKSY 2×2×0,5', '28']
     funkcja: Kontaktron O8 • górny profil
   LAN06:
-    xyz: [17475, -11390, 920]
+    xyz: [17475, -10960, 300]
     grupa: T
     obwod: —
     ster: 'SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)'
     kabel: [C215 C216, U/UTP Cat.6, '28']
     funkcja: Biurko, dwa niezależne porty.
     bylo_PD09: [17475, -11200, 920]
-    cel: Obok ekranu 580 mm, dostęp od góry blatu. Osobne ramki SELV i sieciowe. Zachować wolną przestrzeń na wtyki.
+    cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   P5a:
     xyz: [14035, -9700, 2500]
     grupa: L
@@ -162,8 +168,7 @@ projekt:
     i kotwienie do uzgodnienia. M06 osłania słup w położeniu K-4.'
   scenariusz: Do M02 dojście przy otwartym skrzydle. Fotel nie stoi na torze szuflad przy końcu M04. Na start regulowane siedzisko i podnóżek.
     Z czasem monitor na ramieniu bez przebudowy osprzętu. O8 zawias północny z ogranicznikiem.
-  sterowanie: KL22 i KL21 • szyna. PNO05 do LN05, P6 lokalnie z drzwi szafy. Gniazda z przesłonami. GN41 nad szufladami i GN69 przy O8, LAN06
-    pomiędzy nimi. Bez przewodów na dywanie.
+  sterowanie: KL22 i KL21 • szyna. PNO05 do LN05, P6 lokalnie z drzwi szafy. Gniazda z przesłonami. GN41, LAN06 i GN69 pod blatem na H 300, poza szufladami. Bez przewodów na dywanie.
   koordynacja: Nawiew obok M02, na poziomym pasie po stronie O8. Kierunek do otwartej strefy, nie w stronę poduszki. Czujnik TS15 oddzielony wysokością
     od przycisku. SP06 jest nośna, bez bruzd pod zestawy.
   widok: Wschód • biurko i osłona Sd-2

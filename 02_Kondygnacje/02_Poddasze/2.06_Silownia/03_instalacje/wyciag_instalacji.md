@@ -13,12 +13,12 @@ KL23 • Si1, Si2, PDLC. CZ-PD6 tylko odczyt. Wyłączenie światła ręczne, be
 | Si2a | 10410 | -13760 | 98 | RP1-Q02 | PWM2.CH2 | C178 | YDYp 3×2,5 (24 V DC) | 13 | Akcent w meblu • długość wg PD09 |
 | Si2b | 10570 | -15490 | 122 | RP1-Q02 | PWM2.CH2 | C357 | YDYp 2×2,5 (24 V, mostek) | 3 | Akcent w meblu • długość wg PD09 |
 | Si2c | 10410 | -12930 | 98 | RP1-Q02 | PWM2.CH2 | C358 | YDYp 2×2,5 (24 V, mostek) | 10 | Akcent w meblu • długość wg PD09 |
-| KL23 | 11700 | -10947 | 1050 | — (SELV 24 V z PS24) | k1→IO2.DI06; k2→PWM2.IN3; k3→IO2.DI07 | C182 | U/UTP Cat.6 | 7 | Stacja 3-klaw.: k1 Si1, k2 Si2, k3 PDLC W18 |
+| KL23 | 11700 | -10947 | 1100 | — (SELV 24 V z PS24) | k1→IO2.DI06; k2→PWM2.IN3; k3→IO2.DI07 | C182 | U/UTP Cat.6 | 7 | Stacja 3-klaw.: k1 Si1, k2 Si2, k3 PDLC W18 |
 | GN44 | 13350 | -17155 | 1450 | RP1-Q09 | — | C180 | YDYp 3×2,5 | 15 | RTV: 2 × 2P+Z (pierwszy zestaw) |
 | GN66 | 14440 | -17155 | 300 | RP1-Q09 | — | C403 | YDYp 3×2,5 | 4 | RTV: 2 × 2P+Z (drugi zestaw) |
-| GN67 | 10125 | -13760 | 907 | RP1-Q09 | — | C404 | YDYp 3×2,5 | 7 | Podwójne naprzeciw RTV |
-| GN68 | 10125 | -16280 | 800 | RP1-Q09 | — | C405 | YDYp 3×2,5 | 5 | Podwójne naprzeciw RTV (południe) |
-| GN45 | 11220 | -10947 | 350 | RP1-Q09 | — | C181 | YDYp 3×2,5 | 6 | Baza robota (rezerwa), przy wejściu do siłowni |
+| GN67 | 10125 | -14085 | 300 | RP1-Q09 | — | C404 | YDYp 3×2,5 | 7 | Podwójne naprzeciw RTV |
+| GN68 | 10125 | -15975 | 300 | RP1-Q09 | — | C405 | YDYp 3×2,5 | 5 | Podwójne naprzeciw RTV (południe) |
+| GN45 | 11220 | -10947 | 300 | RP1-Q09 | — | C181 | YDYp 3×2,5 | 6 | Baza robota (rezerwa), przy wejściu do siłowni |
 | GN43 | 13780 | -17155 | 300 | RP1-Q14 | — | C179 | YDYp 3×2,5 | 15 | Bieżnia: gniazdo 2P+Z 16 A, obwód wydzielony B2 |
 | W17 | 14085 | -12832 | 2240 | z AC-Z | — | C183 | H07RN-F 4G1,5 od AC-Z + rury Cu w otulinie | 8 | Split na SP07 nad lustrem. Kierownica wzdłuż przejścia. Rury i skropliny według IS-K2. |
 | N9 | 12840 | -17200 | 2070 | RP1-Q03 | RP1/IO2.DO07 → W18 | C184 | — | — | Folia PDLC w glifie O9 (mleczna po wyłączeniu, przezierna po załączeniu) |
@@ -36,7 +36,10 @@ KL23 • Si1, Si2, PDLC. CZ-PD6 tylko odczyt. Wyłączenie światła ręczne, be
 
 | ID | PD09 XYZ | PD10 XYZ | Powód |
 | --- | --- | --- | --- |
-| GN45 | [9425, -11930, 300] | [11220, -10947, 350] | Na prawo od złożonego stołu, przed wejściem w strefę ćwiczeń. |
+| KL23 | [11700, -10947, 1050] | [11700, -10947, 1100] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
+| GN67 | [10125, -13760, 907] | [10125, -14085, 300] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
+| GN68 | [10125, -16280, 800] | [10125, -15975, 300] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
+| GN45 | [9425, -11930, 300] | [11220, -10947, 300] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
 | GN43 | [13900, -17155, 300] | [13780, -17155, 300] | Obok bieżni po stronie TV, przewód wzdłuż cokołu poza pasem zejścia. |
 | TH04 | [11440, -10947, 1500] | [11390, -10947, 1500] | Pomiar przy wejściu, z dala od W17 i okna. Poza obrysem T06 i słupem. |
 | AU08 | [13160, -15800, 2650] | [13150, -15850, 2650] | Para przy osi TV, po wewnętrznej stronie szyn. Sprawdzić średnicę i kierunkowość. |

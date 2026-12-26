@@ -14,7 +14,7 @@ KL14 i CZ6 do PG2. Ręczne włączenie ma priorytet na czas serwisu. GN46 dedyko
 | PG2b | 6625 | -11420 | 1735 | RP1-Q03 | IO2.DO06 | C185 | YDYp 3×1,5 | 6 | Oprawa natynkowa na skosie przed RP1 |
 | PG2a | 4625 | -11420 | 1735 | RP1-Q03 | IO2.DO06 | C359 | YDYp 3×1,5 | 3 | Oprawa natynkowa przy wejściu, przed centralą |
 | PG2c | 8625 | -11420 | 1735 | RP1-Q03 | IO2.DO06 | C360 | YDYp 3×1,5 | 3 | Oprawa natynkowa na skosie przed CO03 |
-| KL14 | 5240 | -10797 | 1050 | — (SELV 24 V z PS24) | k1→IO2.DI01 | C141 | U/UTP Cat.6 | 6 | Przycisk 1-klaw.: PG2 |
+| KL14 | 5240 | -10797 | 1100 | — (SELV 24 V z PS24) | k1→IO2.DI01 | C141 | U/UTP Cat.6 | 6 | Przycisk 1-klaw.: PG2 |
 | CZ6 | 5625 | -11420 | 1735 | — (SELV 24 V z PS24) | IO2.DI08 | C186 | U/UTP Cat.6 | 7 | Czujnik obecności PIR/HF 24 V DC, wyjście NO → PG2 |
 | GN47 | 5870 | -10947 | 1050 | RP1-Q04 | — | C192 | YDYp 3×2,5 | 5 | Ładowanie VAC i rezerwa obok bazy. Wspólna trasa C192. |
 | GN49 | 7380 | -10947 | 1050 | RP1-Q04 | — | C197 | YDYp 3×2,5 | 5 | Gniazdo serwisowe przy AHU i CO03 |
@@ -38,7 +38,7 @@ KL14 i CZ6 do PG2. Ręczne włączenie ma priorytet na czas serwisu. GN46 dedyko
 | UP-RP1 | [7900, -10997, 1350] | [6300, -11030, 1300] | W szafie RP1, natynkowej w strychu (P-251). Długość kabla do ponownego pomiaru. |
 | PG2a | [5210, -11420, 1735] | [4625, -11420, 1735] | W jednej linii na skosie, co 1000 z czujkami, środek na osi szafy RP1 (P-254). |
 | PG2c | [8080, -11650, 1603] | [8625, -11420, 1735] | W jednej linii na skosie, co 1000 z czujkami, środek na osi szafy RP1 (P-254). |
-| KL14 | [5240, -10947, 1050] | [5240, -10797, 1050] | Po stronie klamki od holu. Strefa niska, światło przed wejściem na strych. |
+| KL14 | [5240, -10947, 1050] | [5240, -10797, 1100] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
 | CZ6 | [5000, -11580, 1643] | [5625, -11420, 1735] | W jednej linii na skosie, co 1000 z czujkami, środek na osi szafy RP1 (P-254). |
 | GN47 | [5780, -10947, 1200] | [5870, -10947, 1050] | Ramka potrójna z GN87, GN47 i GN65 między stacją VAC a szafą RP1, oś 5870, H 1050 (P-254). |
 | GN49 | [6870, -10947, 850] | [7380, -10947, 1050] | Symetrycznie do ramki po drugiej stronie RP1, H 1050 (P-254). |

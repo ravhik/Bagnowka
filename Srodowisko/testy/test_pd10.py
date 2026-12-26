@@ -44,18 +44,18 @@ class Poddasze(unittest.TestCase):
         finally:a['xy']=xy
 
     def test_wykrywa_gniazdo_za_ekranem(self):
-        cc=sym['GN36']
+        cc=sym['GN36'];pt=pts['GN36'];pts['GN36']=(*pt[:4],920,*pt[5:])     # reguła dotyczy gniazd nad blatem
         try:
-            sym['GN36']=[q.T(None,[0,-660,0]) for q in cc]
+            sym['GN36']=[q.T(None,[0,400,0]) for q in cc]
             self.assertTrue(any(r[0]=='ramka poza ekranem' and r[-1]=='BŁĄD' for r in kontrola()))
-        finally:sym['GN36']=cc
+        finally:sym['GN36']=cc;pts['GN36']=pt
 
-    def test_wykrywa_niestandardowa_wysokosc_204(self):
-        # P-255: gniazda i łączniki w 2.04 tylko na H 300 i 1050
-        stary=pts['KL19'];pts['KL19']=(*stary[:4],700,*stary[5:])
-        try:self.assertTrue(any(r[:2]==['2.04 wysokość osprzętu','KL19'] and r[-1]=='BŁĄD' for r in kontrola()))
+    def test_wykrywa_niestandardowa_wysokosc(self):
+        # P-256: gniazda H 300, włączniki H 1100
+        stary=pts['KL19'];pts['KL19']=(*stary[:4],1050,*stary[5:])
+        try:self.assertTrue(any(r[:2]==['wysokość osprzętu','KL19'] and r[-1]=='BŁĄD' for r in kontrola()))
         finally:pts['KL19']=stary
-        self.assertFalse(any(r[0]=='2.04 wysokość osprzętu' and r[-1]!='OK' for r in kontrola()))
+        self.assertFalse(any(r[0]=='wysokość osprzętu' and r[-1]!='OK' for r in kontrola()))
 
     def test_wnekowa_polka(self):
         self.assertTrue(zapasy(180,105,200,'sloiki',81))

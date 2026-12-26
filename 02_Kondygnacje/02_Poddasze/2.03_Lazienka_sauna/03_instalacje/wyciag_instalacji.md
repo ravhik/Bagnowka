@@ -15,7 +15,7 @@ KL18 na zewnątrz • 1 ogólne, 2 lustro i długie W13 z limitem 30 min, 3 cok�
 | ŁP2.03.05 | 8090 | -6300 | 298 | RP1-Q02 | PWM1.CH1-2 | C152 | YDYp 3×2,5 (24 V DC) | 11 | Taśma LED CCT nocna w zabudowie, ≈2 m, ≤30 W, IP65 |
 | ŁP2.03.06 | 11730 | -6760 | 1304 | RP1-Q01 | IO1.DO08 | C364 | YDYp 3×1,5 | 11 | Odcinek LED przy zabudowie, stały poziom; zasilacz 24 V 30 W w szafce łazienki (rewizja) |
 | Sa1 | 8620 | -7650 | 817 | RP1-Q01 | IO1.DO09 | C153 | YDYp 3×1,5 | 7 | LED pod ławką sauny IP67, ≤90 °C; zasilacz 24 V poza kabiną; w kabinie przewód silikonowy |
-| KL18 | 11200 | -8574 | 1050 | — (SELV 24 V z PS24) | k1→IO1.DI05; k2→IO1.DI06; k3→PWM1.IN3; k4→IO1.DI07 | C160 | U/UTP Cat.6 | 10 | Stacja 4-klaw.: k1 ŁP-main, k2 lustro: krótko LED ŁP2.03.04, długo mata W13 (30 min), k3 ŁP2.03.05 / tryb, k4 ŁP2.03.06 [rev2] |
+| KL18 | 11200 | -8574 | 1100 | — (SELV 24 V z PS24) | k1→IO1.DI05; k2→IO1.DI06; k3→PWM1.IN3; k4→IO1.DI07 | C160 | U/UTP Cat.6 | 10 | Stacja 4-klaw.: k1 ŁP-main, k2 lustro: krótko LED ŁP2.03.04, długo mata W13 (30 min), k3 ŁP2.03.05 / tryb, k4 ŁP2.03.06 [rev2] |
 | MW7 | 10050 | -7480 | 2500 | — (SELV 24 V z PS24) | IO1.DI08 + PWM1.IN4 | C154 | U/UTP Cat.6 | 10 | Obecność • sygnał do IO1 i PWM1. W AUTO uruchamia tylko cokół. Nie wygaszać ręcznie wybranej sceny. |
 | GN38 | 7815 | -6800 | 1070 | RP1-Q06 | — | C155 | YDYp 3×2,5 | 8 | Podwójne w zabudowie umywalkowej IP44 |
 | GN61 | 7815 | -5370 | 1070 | RP1-Q06 | — | C398 | YDYp 3×2,5 | 3 | Podwójne IP44, ściana zachodnia łazienki |
@@ -37,6 +37,7 @@ KL18 na zewnątrz • 1 ogólne, 2 lustro i długie W13 z limitem 30 min, 3 cok�
 
 | ID | PD09 XYZ | PD10 XYZ | Powód |
 | --- | --- | --- | --- |
+| KL18 | [11200, -8574, 1050] | [11200, -8574, 1100] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
 | MW7 | [10075, -7240, 2500] | [10050, -7480, 2500] | Nad dojściem, czujnik z maską korytarza. Nie kończyć kąpieli od braku ruchu. |
 | GN38 | [7815, -6820, 975] | [7815, -6800, 1070] | Przy końcu blatu, 80 od lustra. Sprawdzić kołnierz opaski sauny i strefę. |
 | GN61 | [7815, -5470, 1040] | [7815, -5370, 1070] | Przy odkładaniu, poza lustrem. Ładowarka poza mokrą osią umywalki. |

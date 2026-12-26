@@ -41,12 +41,12 @@ def mat(k):
  if k=='swiatlo':bs.inputs['Emission Color'].default_value=(1,.72,.44,1);bs.inputs['Emission Strength'].default_value=4
  if k in ('metal','ocynk','lustro','ekran','mosiadz'):
   bs.inputs['Metallic'].default_value=1 if k=='lustro' else .56;bs.inputs['Roughness'].default_value=.04 if k=='lustro' else .29
- if k in ('dab','olcha','parkiet','kamien','tynk','korek','len','guma') or k.startswith('akcent'):
+ if k in ('dab','olcha','parkiet','kamien','tynk','korek','len','guma','dab_j','tapicer') or k.startswith('akcent'):
   co=nodes.new('ShaderNodeTexCoord');vec=co.outputs['Object'];tex=nodes.new('ShaderNodeTexNoise');tex.inputs['Scale'].default_value=9 if k=='kamien' else 170;link(vec,tex.inputs[0]);f=tex.outputs[0]
-  if k in ('dab','olcha','parkiet'):
+  if k in ('dab','olcha','parkiet','dab_j'):
    im=nodes.new('ShaderNodeTexImage');im.image=b.data.images.load(str(R/'Srodowisko/biblioteka/zewnetrzne/polyhaven/oak_veneer_01/oak_veneer_01_diff_2k.jpg'),check_existing=True);im.projection='BOX'
    sc=nodes.new('ShaderNodeVectorMath');sc.operation='SCALE';sc.inputs['Scale'].default_value=.58;link(vec,sc.inputs[0]);link(sc.outputs[0],im.inputs[0]);f=im.outputs[0]
-  mix=nodes.new('ShaderNodeMixRGB');mix.inputs[0].default_value=.43 if k in ('dab','olcha','parkiet') else .09;mix.inputs[1].default_value=c;link(f,mix.inputs[2]);color=mix.outputs[0]
+  mix=nodes.new('ShaderNodeMixRGB');mix.inputs[0].default_value=.2 if k=='dab_j' else .43 if k in ('dab','olcha','parkiet') else .09;mix.inputs[1].default_value=c;link(f,mix.inputs[2]);color=mix.outputs[0]
   if k in ('parkiet','kamien'):
    br=nodes.new('ShaderNodeTexBrick');link(vec,br.inputs[0]);br.inputs['Scale'].default_value=1; br.inputs['Brick Width'].default_value=1.292 if k=='parkiet' else 1.2;br.inputs['Row Height'].default_value=.193 if k=='parkiet' else .6;br.inputs['Mortar Size'].default_value=.001
    if k=='kamien':br.offset=0
@@ -81,9 +81,9 @@ for k,(i,g,x,y,z,*_) in Y['punkty'].items():
  if not k.startswith(('KN','LN','KC')):continue
  a=b.data.lights.new(k,'AREA');a.shape='DISK';a.size=.07;a.color=(1,.55,.19);lights.append((a,.68))
  o=add(b.data.objects.new(k,a));dx=(-.07 if i==2 else .07) if i!=1 else 0
- if k=='KC04':a.energy=4;o.location=(x/1000+.296,y/1000+.134,z/1000+.06);lights[-1]=(a,2.2);continue
  o.location=(x/1000+dx,y/1000+(.08 if y<-9500 else -.08) if i==1 else y/1000,z/1000-.04)
 
+a=b.data.lights.new('KC204','AREA');a.shape='DISK';a.size=.1;a.color=(1,.62,.3);lights.append((a,2.2));add(b.data.objects.new('KC204',a)).location=(12.6,-6.292,.69)     # P-256: lampka stojąca na C07
 sa=b.data.lights.new('Sa1','AREA');sa.shape='RECTANGLE';sa.size=1.5;sa.size_y=.03;sa.energy=10;sa.color=(1,.6,.32);so=add(b.data.objects.new('Sa1',sa));so.location=(8.9,-7.59,.8);so.rotation_euler.x=1.15
 for name,loc,aim,w,z in [('Lustro',(7.902,-6.31,1.49),(8.64,-6.31,1.39),.72,7),('Półka',(11.735,-6.76,1.29),(11.65,-6.76,.94),.48,2),('Cokół',(8.23,-6.31,.27),(8.37,-6.31,.05),.86,2)]:
  a=b.data.lights.new(name,'AREA');a.shape='RECTANGLE';a.size=w;a.size_y=.04;a.energy=z;a.color=(1,.76,.53);lights.append((a,z))
@@ -143,8 +143,10 @@ cams['06_Widok']=((14.295,-15.92,1.85),(13.53,-17.16,1.62))
 cams['05_Szuflady']=((15.33,-10.65,1.24),(16.98,-11.28,.8))
 cams['02_Szyna']=((3.11,-5.52,1.31),(5.63,-7.12,2.1))
 cams['04_Szyna']=((17.05,-5.59,1.27),(14.43,-7.17,2.07))
-cams['04_Szafa']=((13.0,-5.75,1.5),(15.35,-8.0,1.12))
-cams['04_Kinkiet']=((13.75,-6.95,1.3),(12.4,-6.1,.98))
+cams['04_Szafa']=((14.75,-5.35,1.45),(14.5,-8.0,1.2))
+cams['04_Szafa_Otwarte']=cams['04_Szafa']
+cams['04_Witryna']=((14.35,-7.75,1.5),(15.25,-4.9,.95))
+cams['04_Oparcie']=((14.75,-7.35,1.45),(12.6,-5.2,.95))
 cams['04_Wieczor']=((15.9,-7.1,1.5),(12.9,-6.2,1.1))
 cams['04_Tapeta']=((15.75,-6.55,1.45),(12.3,-6.5,1.3))
 cams['05_Szyna']=((17.0,-11.08,1.32),(14.66,-9.62,2.04))
@@ -174,11 +176,11 @@ def camera(k,data):
  ob.rotation_euler=(Vector(aim)-Vector(pos)).to_track_quat('-Z','Y').to_euler()
  return ob
 if any('04_' in a_ for a_ in args) or args[0]=='all':
- # P-255: modele aut LEGO z gabinetu, w witrynie C06 i na C04
+ # P-255: modele aut LEGO z gabinetu, w witrynie C06, na C04 i na półce
  sys.path.insert(0,str(R/'Srodowisko/narzedzia/pt2'))
  import render_sypialnia as RS, render_modele as RM
  Mm=RM.materialy_modeli();LK={n_:RS.lakier('Lakier '+n_,c_,.28,powl=.4) for n_,c_ in [('porsche','E0683C'),('bugatti','1E4E9C'),('bugatti2','0F2347'),('koenigsegg','F1F1EC'),('mclaren','F2B705')]}
- for nm,kol,pos,kat,L_ in [('A1','porsche',(15.865,-7.91,.898),90,.50),('A2','bugatti',(15.865,-7.91,1.678),90,.50),('A3','koenigsegg',(15.865,-7.91,.52),90,.48),('A4','mclaren',(16.12,-4.87,.74),70,.36),('A5','porsche',(17.375,-6.4,1.374),180,.27),('A6','koenigsegg',(17.375,-5.98,1.374),180,.27),('A7','bugatti',(17.375,-5.56,1.374),180,.27)]:
+ for nm,kol,pos,kat,L_ in [('A1','porsche',(14.92,-4.87,.349),90,.46),('A3','koenigsegg',(15.16,-4.87,.733),90,.46),('A4','mclaren',(16.45,-4.87,.74),70,.36),('A5','porsche',(17.375,-6.4,1.374),180,.27),('A6','koenigsegg',(17.375,-5.98,1.374),180,.27),('A7','bugatti',(17.375,-5.56,1.374),180,.27)]:
   przed=set(b.data.objects);w_=L_*430;RM.auto_lego(LK,Mm,nm,(-w_/2,-L_*500,0,w_/2,L_*500,L_*262),kol)
   em=add(b.data.objects.new('LEGO '+nm,None));em.location=pos;em.rotation_euler.z=math.radians(kat)
   for ob in set(b.data.objects)-przed-{em}:
@@ -191,7 +193,7 @@ def state(k):
  for a,e in lights:
   n=a.name;low=n.startswith(('KN','LN','KC'))
   mult=(1 if low else 0) if k.endswith('_Noc') else 0 if low else (.8 if n=='K7' else .2 if n.startswith(('K6','ŁP','P5','P02.1','P3')) else .54 if 'Nauka' in k else 0) if night else .70
-  if n=='KC04':mult=1.6 if night else .5
+  if n=='KC204':mult=1.6 if night else .5
   a.energy=e*mult
  sa.energy=0 if k.endswith('_Noc') else 9
  mats['swiatlo'].node_tree.nodes.get('Principled BSDF').inputs['Emission Strength'].default_value=.06 if k.endswith('_Noc') else 3.5

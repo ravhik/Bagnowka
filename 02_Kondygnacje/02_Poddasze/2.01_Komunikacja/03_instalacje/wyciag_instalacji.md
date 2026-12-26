@@ -15,9 +15,9 @@ KL15.1 K6 • KL15.2 krótko KN1+KN2, długo kinkiety KC1 i cokół H03.1. PIR06
 | KN1b | 7350 | -10797 | 300 | RP1-Q01 | IO1.DO02 | C368 | YDYp 3×1,5 | 5 | Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K; zasilanie z wyjścia DO [rev2] |
 | KN2a | 11689 | -8574 | 300 | RP1-Q01 | IO1.DO03 | C367 | YDYp 3×1,5 | 10 | Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K; zasilanie z wyjścia DO [rev2] |
 | KN2b | 10090 | -10797 | 300 | RP1-Q01 | IO1.DO03 | C369 | YDYp 3×1,5 | 6 | Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K; zasilanie z wyjścia DO [rev2] |
-| KL15 | 3930 | -8574 | 1050 | — (SELV 24 V z PS24) | k1→IO1.DI01; k2→IO1.DI02 (krótko KN1+KN2, długo KC1) | C142 | U/UTP Cat.6 | 10 | Stacja 2-klaw.: k1 K6, k2 krótko KN1+KN2, długo kinkiety KC1 |
+| KL15 | 3930 | -8574 | 1100 | — (SELV 24 V z PS24) | k1→IO1.DI01; k2→IO1.DI02 (krótko KN1+KN2, długo KC1) | C142 | U/UTP Cat.6 | 10 | Stacja 2-klaw.: k1 K6, k2 krótko KN1+KN2, długo kinkiety KC1 |
 | GN35 | 10250 | -10797 | 300 | RP1-Q04 | — | C143 | YDYp 3×2,5 | 7 | Rezerwa w holu poza siedziskiem • bez robota |
-| GN63 | 3850 | -10797 | 300 | RP1-Q04 | — | C400 | YDYp 3×2,5 | 10 | Podwójne gniazdo holu (strona 2.07) |
+| GN63 | 3850 | -10797 | 300 | RP1-Q04 | — | C400 | YDYp 3×2,5 | 10 | Przy siedzisku: 2P+Z i 2P+Z z USB-C PD 30 W |
 | GN64 | 3800 | -8574 | 300 | RP1-Q04 | — | C401 | YDYp 3×2,5 | 3 | Podwójne gniazdo holu (strona 2.02) |
 | TS11 | 5560 | -10797 | 1500 | — (24 V z LS) | → LS03 strefa Z6 (sterujący) | C429 | YTKSY 2×2×0,8 | 7 | Czujnik temperatury ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z6 (2.01, pętla CO03.01) |
 | PIR06 | 5400 | -9310 | 2500 | — (SATEL) | Z27 → INT-ORS • IO1.DI10 | C263 | YTDY 6×0,5 | 13 | Mini PIR alarmowy wpuszczany w sufit. Zachodni odcinek holu. |
@@ -28,7 +28,6 @@ KL15.1 K6 • KL15.2 krótko KN1+KN2, długo kinkiety KC1 i cokół H03.1. PIR06
 | K6d | 9400 | -9980 | 2500 | RP1-Q01 | IO1.DO01 → DM1.1 | PD2-K6d | YDYp 3×1,5 | pomiar | Hol • oś K6, punkt 4 z 6 |
 | K6e | 11200 | -9980 | 2500 | RP1-Q01 | IO1.DO01 → DM1.1 | PD2-K6e | YDYp 3×1,5 | pomiar | Hol • oś K6, punkt 5 z 6 |
 | K6f | 13000 | -9980 | 2500 | RP1-Q01 | IO1.DO01 → DM1.1 | PD2-K6f | YDYp 3×1,5 | pomiar | Hol • oś K6, punkt 6 z 6 |
-| GN88 | 3800 | -10797 | 600 | RP1-Q04 | stałe | PD2-GN88 | YDYp 3×2,5 | pomiar | 2P+Z z USB-C PD 30 W przy siedzisku |
 | KC1a | 3160 | -8900 | 1250 | RP1-Q01 | IO1.DO12 | PD2-KC1a | YDYp 3×1,5 | pomiar | Kinkiet do czytania z ruchomą głowicą 5 W, 2700 K, 350 lm, własny wyłącznik na oprawie, na obudowie pionu, między kanałami |
 | KC1b | 3160 | -10797 | 1250 | RP1-Q01 | IO1.DO12 | PD2-KC1b | YDYp 3×1,5 | pomiar | Kinkiet do czytania z ruchomą głowicą 5 W, 2700 K, 350 lm, własny wyłącznik na oprawie, południowy koniec siedziska |
 | H03.1 | 3653 | -9848 | 60 | RP1-Q01 | IO1.DO12 | PD2-H031 | YDYp 3×1,5 | pomiar | LED w cokole siedziska 1,9 m, 24 V 4,8 W/m, 2700 K, zasilacz 15 W za rewizją pionu na H 400, świeci razem z KC1 |
@@ -43,8 +42,9 @@ KL15.1 K6 • KL15.2 krótko KN1+KN2, długo kinkiety KC1 i cokół H03.1. PIR06
 | KN1a | [5193, -8593, 300] | [5193, -8574, 300] | Na licu ściany, poza biegiem i balustradą. |
 | KN1b | [6704, -10812, 300] | [7350, -10797, 300] | Na wschód od szafy RP1. |
 | KN2a | [11689, -8579, 300] | [11689, -8574, 300] | Na licu ściany, poza biegiem i balustradą. |
+| KL15 | [3930, -8574, 1050] | [3930, -8574, 1100] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
 | GN35 | [10000, -10797, 150] | [10250, -10797, 300] | Sprzątanie przy wschodnim końcu schodów, bez kolizji z cokołem. |
-| GN63 | [4080, -10797, 300] | [3850, -10797, 300] | Przed zawiasem D-2.07, poniżej GN88. |
+| GN63 | [4080, -10797, 300] | [3850, -10797, 300] | Przed zawiasem D-2.07 (P-256). |
 | GN64 | [3600, -8574, 300] | [3800, -8574, 300] | Obok siedziska H03, wtyczka dostępna. |
 | TS11 | [6350, -10797, 1500] | [5560, -10797, 1500] | Przy drzwiach strychu, na pełnej ścianie, z dala od wnęki RP1. |
 | PIR06 | [5370, -9310, 2500] | [5400, -9310, 2500] | Podejście do schodów od 2.02. Maskować O8 i ruch na niższej kondygnacji. |
@@ -54,7 +54,6 @@ KL15.1 K6 • KL15.2 krótko KN1+KN2, długo kinkiety KC1 i cokół H03.1. PIR06
 | K6d | [9400, -9800, 2500] | [9400, -9980, 2500] | Rytm 1800, nad przejściem, 116 mm przed skosem od SP08. Dostęp z posadzki. |
 | K6e | [11200, -9800, 2500] | [11200, -9980, 2500] | Rytm 1800, nad przejściem, 116 mm przed skosem od SP08. Dostęp z posadzki. |
 | K6f | [13000, -9800, 2500] | [13000, -9980, 2500] | Rytm 1800, nad przejściem, 116 mm przed skosem od SP08. Dostęp z posadzki. |
-| GN88 | [3830, -10797, 770] | [3800, -10797, 600] | Ładowanie przy siedzisku H03, w zasięgu ręki. |
 
 ## Oświetlenie podstawowe i lustro
 

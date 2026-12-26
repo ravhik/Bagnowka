@@ -4,22 +4,22 @@ Wygenerowano z danych pokoju i PW IS. Propozycja do uzgodnień. X/Y w mm od osi 
 
 ## Elektryka, automatyka i teletechnika
 
-KL22 i KL21 • szyna. PNO05 do LN05, P6 lokalnie z drzwi szafy. Gniazda z przesłonami. GN41 nad szufladami i GN69 przy O8, LAN06 pomiędzy nimi. Bez przewodów na dywanie.
+KL22 i KL21 • szyna. PNO05 do LN05, P6 lokalnie z drzwi szafy. Gniazda z przesłonami. GN41, LAN06 i GN69 pod blatem na H 300, poza szufladami. Bez przewodów na dywanie.
 
 | ID | X | Y | H | Obwód | Sterowanie | Kabel | Typ | Baza m | Funkcja |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | P6 | 15900 | -8420 | 2110 | RP1-Q03 | stałe (czujnik meblowy) | C171 | YDYp 3×1,5 | 15 | Szafa • kontaktron lokalny i zasilacz 30 W |
-| LN05 | 13655 | -10320 | 250 | RP1-Q03 | IO2.DO04 | C395 | YDYp 3×1,5 | 11 | Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K, przy łóżku; zasilanie z wyjścia DO [rev2] |
-| KL21 | 13655 | -10940 | 700 | — (SELV 24 V z PS24) | k1→IO2.DI04 | C174 | U/UTP Cat.6 | 9 | Przycisk 1-klaw. przy łóżku: P5 |
-| KL22 | 13655 | -10100 | 1050 | — (SELV 24 V z PS24) | k1→IO2.DI05 | C175 | U/UTP Cat.6 | 10 | Stacja 1-klaw. • szyna |
-| PNO05 | 13655 | -10120 | 200 | — (SELV 24 V z PS24) | IO2.DI10 | C394 | U/UTP Cat.6 | 11 | Czujnik ruchu przypodłogowy 12–24 V, wąskie pole, wyjście NO → LN05 |
-| GN41 | 17475 | -11620 | 920 | RP1-Q08 | — | C172 | YDYp 3×2,5 | 14 | Biurko: 4 × 2P+Z |
-| GN42 | 13655 | -10940 | 930 | RP1-Q08 | — | C173 | YDYp 3×2,5 | 9 | Nocne: 2 × 2P+Z + USB-C PD |
-| GN69 | 17475 | -10430 | 920 | RP1-Q08 | — | C406 | YDYp 3×2,5 | 6 | Rezerwa do ładowania przy północnym końcu blatu. |
+| LN05 | 13655 | -10480 | 300 | RP1-Q03 | IO2.DO04 | C395 | YDYp 3×1,5 | 11 | Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K, przy łóżku; zasilanie z wyjścia DO [rev2] |
+| KL21 | 13655 | -10940 | 1100 | — (SELV 24 V z PS24) | k1→IO2.DI04 | C174 | U/UTP Cat.6 | 9 | Przycisk 1-klaw. przy łóżku: P5 |
+| KL22 | 13655 | -10100 | 1100 | — (SELV 24 V z PS24) | k1→IO2.DI05 | C175 | U/UTP Cat.6 | 10 | Stacja 1-klaw. • szyna |
+| PNO05 | 13655 | -10310 | 300 | — (SELV 24 V z PS24) | IO2.DI10 | C394 | U/UTP Cat.6 | 11 | Czujnik ruchu przypodłogowy 12–24 V, wąskie pole, wyjście NO → LN05 |
+| GN41 | 17475 | -11200 | 300 | RP1-Q08 | — | C172 | YDYp 3×2,5 | 14 | Biurko: 4 × 2P+Z |
+| GN42 | 13655 | -10650 | 300 | RP1-Q08 | — | C173 | YDYp 3×2,5 | 9 | Nocne: 2 × 2P+Z + USB-C PD |
+| GN69 | 17475 | -10430 | 300 | RP1-Q08 | — | C406 | YDYp 3×2,5 | 6 | Rezerwa do ładowania przy północnym końcu blatu. |
 | GN71 | 15200 | -8898 | 300 | RP1-Q08 | — | C408 | YDYp 3×2,5 | 7 | Podwójne, ściana północna |
 | TS15 | 13655 | -10250 | 1500 | — (24 V z LS) | → LS03 strefa Z4 (sterujący) | C289 | YTKSY 2×2×0,8 | 10 | Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z4 (2.05) [rev2] |
 | KT17 | 17610 | -9450 | 2130 | — (SATEL) | Z17 | C252 | YTKSY 2×2×0,5 | 28 | Kontaktron O8 • górny profil |
-| LAN06 | 17475 | -11390 | 920 | — | SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby) | C215 C216 | U/UTP Cat.6 | 28 | Biurko, dwa niezależne porty. |
+| LAN06 | 17475 | -10960 | 300 | — | SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby) | C215 C216 | U/UTP Cat.6 | 28 | Biurko, dwa niezależne porty. |
 | P5a | 14035 | -9700 | 2500 | RP1-Q03 | IO2.DO03 → DM2.2 | C170 | YDYp 3×1,5 | 14 | SLV PURI • GU10 TE 3000 K • a |
 | P5b | 14481 | -9700 | 2500 | RP1-Q03 | IO2.DO03 → DM2.2 | C170 | YDYp 3×1,5 | 14 | SLV PURI • GU10 TE 3000 K • b |
 | P5c | 14927 | -9700 | 2500 | RP1-Q03 | IO2.DO03 → DM2.2 | C170 | YDYp 3×1,5 | 14 | SLV PURI • GU10 TE 3000 K • c |
@@ -31,11 +31,14 @@ KL22 i KL21 • szyna. PNO05 do LN05, P6 lokalnie z drzwi szafy. Gniazda z przes
 
 | ID | PD09 XYZ | PD10 XYZ | Powód |
 | --- | --- | --- | --- |
-| KL21 | [13655, -11300, 745] | [13655, -10940, 700] | Nad szafką h450 od strony poduszki, 230 poniżej gniazd. Sterowanie z łóżka. |
-| GN41 | [17475, -10890, 920] | [17475, -11620, 920] | Obok ekranu 580 mm, dostęp od góry blatu. Osobne ramki SELV i sieciowe. Zachować wolną przestrzeń na wtyki. |
-| GN42 | [13655, -11000, 895] | [13655, -10940, 930] | Oś przy szafce nocnej poza obrysem ramy i poduszek. Oddzielna puszka nad klawiszem. |
-| GN69 | [17475, -11610, 920] | [17475, -10430, 920] | Obok ekranu 580 mm, dostęp od góry blatu. Osobne ramki SELV i sieciowe. Zachować wolną przestrzeń na wtyki. |
-| LAN06 | [17475, -11200, 920] | [17475, -11390, 920] | Obok ekranu 580 mm, dostęp od góry blatu. Osobne ramki SELV i sieciowe. Zachować wolną przestrzeń na wtyki. |
+| LN05 | [13655, -10320, 250] | [13655, -10480, 300] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
+| KL21 | [13655, -11300, 745] | [13655, -10940, 1100] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
+| KL22 | [13655, -10100, 1050] | [13655, -10100, 1100] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
+| PNO05 | [13655, -10120, 200] | [13655, -10310, 300] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
+| GN41 | [17475, -10890, 920] | [17475, -11200, 300] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
+| GN42 | [13655, -11000, 895] | [13655, -10650, 300] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
+| GN69 | [17475, -11610, 920] | [17475, -10430, 300] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
+| LAN06 | [17475, -11200, 920] | [17475, -10960, 300] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
 
 ## Oświetlenie podstawowe i lustro
 

@@ -30,53 +30,59 @@ punkty:
     kabel: [C355, 'YDYp 3×2,5 (24 V DC)', '16']
     funkcja: Akcent w meblu • długość wg PD09
   LN03:
-    xyz: [7665, -6810, 250]
+    xyz: [7665, -6830, 300]
     grupa: L
     obwod: RP1-Q01
     ster: IO1.DO05
     kabel: [C391, 'YDYp 3×1,5', '11']
     funkcja: Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K, przy łóżku; zasilanie z wyjścia DO [rev2]
+    bylo_PD09: [7665, -6810, 250]
+    cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   KL16:
-    xyz: [7665, -6400, 700]
+    xyz: [7665, -6400, 1100]
     grupa: K
     obwod: — (SELV 24 V z PS24)
     ster: k1→IO1.DI03; k2→PWM1.IN1
     kabel: [C148, U/UTP Cat.6, '9']
     funkcja: 'Stacja 2-klaw. przy łóżku: k1 P02.1, k2 P2.02.2'
     bylo_PD09: [7665, -6310, 700]
-    cel: Nad szafką h450 od strony poduszki, 230 poniżej gniazd. Sterowanie z łóżka.
+    cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   KL17:
-    xyz: [5220, -8304, 1050]
+    xyz: [5220, -8304, 1100]
     grupa: K
     obwod: — (SELV 24 V z PS24)
     ster: k1→IO1.DI04; k2→PWM1.IN2
     kabel: [C149, U/UTP Cat.6, '9']
     funkcja: Stacja 2-klaw. • szyna i akcent
+    bylo_PD09: [5220, -8304, 1050]
+    cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   PNO03:
-    xyz: [7665, -7030, 200]
+    xyz: [7665, -7000, 300]
     grupa: K
     obwod: — (SELV 24 V z PS24)
     ster: IO1.DI09
     kabel: [C390, U/UTP Cat.6, '11']
     funkcja: Czujnik ruchu przypodłogowy 12–24 V, wąskie pole, wyjście NO → LN03
+    bylo_PD09: [7665, -7030, 200]
+    cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   GN36:
-    xyz: [2785, -5380, 920]
+    xyz: [2785, -6280, 300]
     grupa: G
     obwod: RP1-Q05
     ster: —
     kabel: [C146, 'YDYp 3×2,5', '14']
     funkcja: 'Biurko: 4 × 2P+Z'
     bylo_PD09: [2785, -6040, 920]
-    cel: Obok ekranu 580 mm, dostęp od góry blatu. Osobne ramki SELV i sieciowe. Zachować wolną przestrzeń na wtyki.
+    cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   GN37:
-    xyz: [7665, -6400, 930]
+    xyz: [7665, -6660, 300]
     grupa: G
     obwod: RP1-Q05
     ster: —
     kabel: [C147, 'YDYp 3×2,5', '9']
     funkcja: 'Nocne: 2 × 2P+Z + USB-C PD'
     bylo_PD09: [7665, -6150, 915]
-    cel: Oś przy szafce nocnej poza obrysem ramy i poduszek. Oddzielna puszka nad klawiszem.
+    cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   GN62:
     xyz: [3790, -8304, 300]
     grupa: G
@@ -85,12 +91,14 @@ punkty:
     kabel: [C399, 'YDYp 3×2,5', '5']
     funkcja: Podwójne przy wejściu
   GN73:
-    xyz: [5210, -4619, 970]
+    xyz: [5335, -4619, 300]
     grupa: G
     obwod: RP1-Q05
     ster: —
     kabel: [C410, 'YDYp 3×2,5', '7']
     funkcja: Podwójne, ściana północna
+    bylo_PD09: [5210, -4619, 970]
+    cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   TS12:
     xyz: [5200, -8304, 1500]
     grupa: K
@@ -108,14 +116,14 @@ punkty:
     kabel: [C250, 'YTKSY 2×2×0,5', '11']
     funkcja: Kontaktron O8 • górny profil
   LAN04:
-    xyz: [2785, -6500, 920]
+    xyz: [2785, -6540, 300]
     grupa: T
     obwod: —
     ster: 'SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)'
     kabel: [C211 C212, U/UTP Cat.6, '12']
     funkcja: Biurko, dwa niezależne porty.
     bylo_PD09: [2785, -6360, 920]
-    cel: Obok ekranu 580 mm, dostęp od góry blatu. Osobne ramki SELV i sieciowe. Zachować wolną przestrzeń na wtyki.
+    cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   P02.1a:
     xyz: [4005, -7050, 2500]
     grupa: L
@@ -173,6 +181,6 @@ projekt:
   sterowanie: KL17 i KL16 • pierwszy szyna, drugi cokół D04. PNO03 do LN03, bez załączania głównego światła. Lampka przy łóżku niezależna w GN37,
     lampka kreślarska po stronie przeciwnej do ręki piszącej.
   koordynacja: Nawiew obok wejścia odsunięty od szafy. Rozdzielić strugę ku O8 i w środek pokoju, poza poduszką i fotelem. GN36 oraz dwa porty
-    LAN04 na dostępnym pasie nad blatem. Zasilacz szafy za rewizją górnego pola.
+    LAN04 pod blatem na H 300. Zasilacz szafy za rewizją górnego pola.
   widok: Zachód • blat i skos
   elementy: [D03, D05, D08]

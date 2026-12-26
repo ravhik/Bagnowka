@@ -58,12 +58,14 @@ punkty:
     kabel: [C358, 'YDYp 2×2,5 (24 V, mostek)', '10']
     funkcja: Akcent w meblu • długość wg PD09
   KL23:
-    xyz: [11700, -10947, 1050]
+    xyz: [11700, -10947, 1100]
     grupa: K
     obwod: — (SELV 24 V z PS24)
     ster: k1→IO2.DI06; k2→PWM2.IN3; k3→IO2.DI07
     kabel: [C182, U/UTP Cat.6, '7']
     funkcja: 'Stacja 3-klaw.: k1 Si1, k2 Si2, k3 PDLC W18'
+    bylo_PD09: [11700, -10947, 1050]
+    cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   GN44:
     xyz: [13350, -17155, 1450]
     grupa: G
@@ -79,28 +81,32 @@ punkty:
     kabel: [C403, 'YDYp 3×2,5', '4']
     funkcja: 'RTV: 2 × 2P+Z (drugi zestaw)'
   GN67:
-    xyz: [10125, -13760, 907]
+    xyz: [10125, -14085, 300]
     grupa: G
     obwod: RP1-Q09
     ster: —
     kabel: [C404, 'YDYp 3×2,5', '7']
     funkcja: Podwójne naprzeciw RTV
+    bylo_PD09: [10125, -13760, 907]
+    cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   GN68:
-    xyz: [10125, -16280, 800]
+    xyz: [10125, -15975, 300]
     grupa: G
     obwod: RP1-Q09
     ster: —
     kabel: [C405, 'YDYp 3×2,5', '5']
     funkcja: Podwójne naprzeciw RTV (południe)
+    bylo_PD09: [10125, -16280, 800]
+    cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   GN45:
-    xyz: [11220, -10947, 350]
+    xyz: [11220, -10947, 300]
     grupa: G
     obwod: RP1-Q09
     ster: —
     kabel: [C181, 'YDYp 3×2,5', '6']
     funkcja: Baza robota (rezerwa), przy wejściu do siłowni
     bylo_PD09: [9425, -11930, 300]
-    cel: Na prawo od złożonego stołu, przed wejściem w strefę ćwiczeń.
+    cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   GN43:
     xyz: [13780, -17155, 300]
     grupa: G

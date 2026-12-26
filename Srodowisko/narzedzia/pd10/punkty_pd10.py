@@ -37,10 +37,10 @@ for i,p in pokoje.items():
                 g=[(X,round(j)) for j in np.linspace(lo+135,hi-135,n)]
             else:
                 _,lo,hi,_,*_=Y['szyny'][k[:-1]]
-                cc=[pudlo(lo,hi,y-17,y+17,z-29,z,'len')] if k.endswith('a') else []
+                cc=[pudlo(lo,hi,y-17,y+17,z-29,z,'biel' if i==4 else 'len')] if k.endswith('a') else []
                 g=[(x,y)]
             for u,v in g:
-                cc.extend([walec(u,v,z-85,z-28,10,'metal'),walec(u,v,z-178,z-80,46,'grafit'),walec(u,v,z-181,z-178,34,'swiatlo')])
+                cc.extend([walec(u,v,z-85,z-28,10,'biel' if i==4 else 'metal'),walec(u,v,z-178,z-80,46,'biel' if i==4 else 'grafit'),walec(u,v,z-181,z-178,34,'swiatlo')])
             sym[k]=cc
             glowice[k]=g
         elif k.startswith(('K6','PG2','AP','PIR','DET','AU','MW','CZ')) or k in L and z>=1700:
@@ -52,11 +52,6 @@ for i,p in pokoje.items():
             else:suf[k]=(i,x,y,z)
         elif k=='W17':
             sym[k]=[pudlo(x-399,x+399,y-219,y,z-149,z+150,'len',r=20),pudlo(x-330,x+330,y-220,y-215,z-122,z-87,'metal')]
-        elif k=='KC04':
-            # P-255: kinkiet przy łóżku. Rozeta na osi włączników, giętkie ramię, mała głowica nad poduszką.
-            sym[k]=[walec_x(y,z,x,x+24,42,'len'),walec_x(y,z,x+24,x+30,14,'metal'),
-                    rura([(x+20,y,z),(x+90,y+6,z+30),(x+170,y+40,z+130),(x+240,y+90,z+180),(x+290,y+130,z+165)],6,'metal',gladz=6),
-                    walec(x+296,y+134,z+70,z+165,36,'granat',r2=20),walec(x+296,y+134,z+66,z+72,31,'swiatlo')]
         elif k.startswith('KC'):
             # Kinkiet do czytania: rozeta na ścianie, ramię i kierowana głowica
             s=-1 if y>-9500 else 1
@@ -68,7 +63,7 @@ for i,p in pokoje.items():
             if k in ('GN36','GN39','GN41','GN69','LAN04','LAN05','LAN06'):
                 cnt=4 if k in ('GN36','GN39','GN41') else 2
                 d=cnt*36+4
-                sym[k]=[pudlo(x-10,x+10,y-d,y+d,z-42,z+42,'kaszmir',r=4)]
+                sym[k]=[pudlo(x-10,x+10,y-d,y+d,z-42,z+42,'len',r=4)]
                 for jy in np.linspace(y-36*(cnt-1),y+36*(cnt-1),cnt):
                     if k.startswith('LAN'):sym[k].append(pudlo(x-12,x+12,jy-14,jy+14,z-12,z+12,'grafit'))
                     else:

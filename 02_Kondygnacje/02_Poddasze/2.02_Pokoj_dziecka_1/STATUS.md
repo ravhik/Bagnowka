@@ -14,7 +14,7 @@ Potwierdzić stronę piszącą, zasięg skrzydła O8 i wysokość fotela. Wybra�
 
 ## Ustalenia
 
-O8 ma stałe dolne pole do H 900 i skrzydło nad nim (P-196). Rysunek przy oknie, sen po przeciwnej stronie. Nawiew obok wejścia odsunięty od szafy. Rozdzielić strugę ku O8 i w środek pokoju, poza poduszką i fotelem. GN36 oraz dwa porty LAN04 na dostępnym pasie nad blatem. Zasilacz szafy za rewizją górnego pola.
+O8 ma stałe dolne pole do H 900 i skrzydło nad nim (P-196). Rysunek przy oknie, sen po przeciwnej stronie. Nawiew obok wejścia odsunięty od szafy. Rozdzielić strugę ku O8 i w środek pokoju, poza poduszką i fotelem. GN36 oraz dwa porty LAN04 pod blatem na H 300. Zasilacz szafy za rewizją górnego pola.
 
 Instalacje sanitarne: Nawiew 40 m³/h. Sprawdzić skrzyżowanie wody i rur ogrzewania w przekroju D-2.02 oraz przepust SP02.
 

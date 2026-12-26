@@ -1,8 +1,8 @@
-"""Wyposażenie 2.04 dla chłopca, który buduje z LEGO (P-255): kolory, tapeta i budowle do wizualizacji. Mm, osie budynku, h od posadzki."""
+"""Wyposażenie 2.04 dla chłopca, który buduje z LEGO (P-255, P-256): kolory, tapeta i budowle do wizualizacji. Mm, osie budynku, h od posadzki."""
 import numpy as np
 from bagnowka.ksztalt import Czesc, pudlo, walec, wyciag
 
-PALETA = dict(akcent4='5f8db0', blekit='8fb6d0', blekit_j='c3d8e4', lego_cz='c4281c', lego_n='1e5aa8', lego_z='f2c01e', lego_b='f1f1ec', lego_ziel='4b9f4a', lego_szary='9ba19d', lego_k='e0683c')
+PALETA = dict(akcent4='6f8798', front_j='ebe9e3', granat_m='48647c', uchwyt_s='c4c6c5', dab_j='cdae86', tapicer='8495a0', lego_cz='c4281c', lego_n='1e5aa8', lego_z='f2c01e', lego_b='f1f1ec', lego_ziel='4b9f4a', lego_szary='9ba19d', lego_k='e0683c')
 
 
 def razem(cc):
@@ -59,7 +59,7 @@ def plyta(x, y, z, n, kol):
 def lego():
     """Miasto na blacie C04, budowa na dywanie i budynki w witrynie; auta dokłada render_pd.py."""
     o = []
-    x, y, z = 14960, -5065, 740
+    x, y, z = 15490, -5065, 740
     o += plyta(x, y, z, 48, 'lego_ziel') + plyta(x + 386, y, z, 48, 'lego_szary')
     o += dom(x + 24, y + 176, z + 3, 18, 14, 18, ['lego_cz', 'lego_b'])
     o += dom(x + 216, y + 200, z + 3, 14, 12, 26, ['lego_n', 'lego_z'])
@@ -72,9 +72,8 @@ def lego():
     o += plyta(x, y, z, 32, 'lego_szary') + dom(x + 40, y + 60, z + 3, 20, 16, 9, ['lego_k', 'lego_b'])
     for i, k in enumerate(['lego_cz', 'lego_z', 'lego_n', 'lego_ziel', 'lego_b', 'lego_k', 'lego_n', 'lego_z']):
         o += klocek(x + 300 + 47 * (i % 4), y - 30 + 61 * (i // 4) + 11 * (i % 3), z, 4, 2, k, 9.6, True)
-    # witryna: budynki na półkach obok aut
-    o += dom(15560, -7985, 1258, 16, 14, 22, ['lego_z', 'lego_cz'])
-    o += dom(15760, -7985, 1258, 14, 14, 16, ['lego_b', 'lego_n']) + dom(15950, -7985, 1258, 18, 14, 25, ['lego_k', 'lego_b'])
+    # witryna C06: budynki obok aut
+    o += dom(15235, -4960, 349, 18, 14, 24, ['lego_z', 'lego_n']) + dom(14650, -4960, 733, 18, 14, 22, ['lego_b', 'lego_k'])
     return razem(o)
 
 

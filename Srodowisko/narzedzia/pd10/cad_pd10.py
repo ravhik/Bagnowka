@@ -152,7 +152,7 @@ def elewacja(r,i,pr,drugi=False):
         r.rzutnia(510,95,315,151,(off+dl/2,1350),SK)
         r.pt('04    /    '+('Północ    •    ściana-szafa, VAC, RP1, CO03' if i==7 else 'Zachód    •    okno O8 nad siedziskiem H03'),521,249,3,gr=True)
         return
-    r.rzutnia(275 if drugi else 28,16,(260 if drugi else 235) if split and i!=7 else 480,151,(off+dl/2-(180 if i==1 else 0),1350),SK)
+    r.rzutnia(275 if drugi else 28,16,(260 if drugi else 235) if split and i!=7 else 480,151,(off+dl/2-(180 if i==1 or i==4 and not drugi else 0),1350),SK)
     r.pt(('04    /    ' if drugi else '02    /    ')+pr['widok']+'    •    wybrane elementy    /    ±0,00 = +3,23 budynku',276 if drugi else 30,172,3,gr=True)
 
 def san(r,i):
@@ -241,11 +241,11 @@ def arkusz(i,typ):
         if i==3:
             r.lam([(9770+700*math.cos(t),-6950+700*math.sin(t)) for t in np.linspace(math.pi/2,math.pi,28)],'A-OTWIERANIE')
         elewacja(r,i,pr)
-        dodatkowe={1:('Zachód • O8',['H03']),2:('Południe • D02',['D02']),3:('Wschód • A06 i N2',['A06','A11','A14','N2']),4:('Południe • C02 i C06',['C02','C06']),5:('Północ • M02',['M02']),7:('Północ • VAC',['VAC'])}
+        dodatkowe={1:('Zachód • O8',['H03']),2:('Południe • D02',['D02']),3:('Wschód • A06 i N2',['A06','A11','A14','N2']),4:('Południe • szafa C02',['C02']),5:('Północ • M02',['M02']),7:('Północ • VAC',['VAC'])}
         if i in dodatkowe:
             nazwa,lista=dodatkowe[i]
             elewacja(r,i,dict(widok=nazwa,elementy=lista),True)
-        if i==4:elewacja(r,i,dict(widok='Zachód • tapeta, łóżko, kinkiet',elementy=['C01','C07']),3)
+        if i==4:elewacja(r,i,dict(widok='Zachód • tapeta, oparcie, łóżko',elementy=['C01','C07','C10']),3)
     if typ=='IS':san(r,i)
     if typ=='IS' and i==3:
         for xx,yy,a,b in [(7860,-6900,7860,-6450),(11400,-8140,12100,-8140)]:

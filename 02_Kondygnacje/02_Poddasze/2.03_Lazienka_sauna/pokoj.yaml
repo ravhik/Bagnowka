@@ -74,12 +74,14 @@ punkty:
     kabel: [C153, 'YDYp 3×1,5', '7']
     funkcja: LED pod ławką sauny IP67, ≤90 °C; zasilacz 24 V poza kabiną; w kabinie przewód silikonowy
   KL18:
-    xyz: [11200, -8574, 1050]
+    xyz: [11200, -8574, 1100]
     grupa: K
     obwod: — (SELV 24 V z PS24)
     ster: k1→IO1.DI05; k2→IO1.DI06; k3→PWM1.IN3; k4→IO1.DI07
     kabel: [C160, U/UTP Cat.6, '10']
     funkcja: 'Stacja 4-klaw.: k1 ŁP-main, k2 lustro: krótko LED ŁP2.03.04, długo mata W13 (30 min), k3 ŁP2.03.05 / tryb, k4 ŁP2.03.06 [rev2]'
+    bylo_PD09: [11200, -8574, 1050]
+    cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   MW7:
     xyz: [10050, -7480, 2500]
     grupa: K
