@@ -363,7 +363,7 @@ def arkusz_schemat():
         ['ruch pod CZ11 w nocy / w dzień', 'LN01 i cokoły na 2 min / brak reakcji'],
         ['zanik i powrót zasilania', 'światła wyłączone, żaluzje nie ruszają same'],
     ], h=2.0, pad=.5, tytul='5. PRÓBY ODBIOROWE SMART HOME')
-    bil = [['IO1 wejścia', 'DI10, DI11, DI12, DI13; hol DI15–DI19', '17 / 32', '47 %'], ['IO1 wyjścia', 'DO08 zwolnione; DO09, DO10, DO11', '10 / 32', '69 %'], ['IO3 wejścia', 'DI03, DI04, DI10', '8 / 32', '75 %'],
+    bil = [['IO1 wejścia', 'DI10, DI11, DI12, DI13; hol DI15–DI17', '15 / 32', '53 %'], ['IO1 wyjścia', 'DO08 zwolnione; DO09, DO10, DO11', '10 / 32', '69 %'], ['IO3 wejścia', 'DI03, DI04, DI10', '8 / 32', '75 %'],
            ['PWM2 kanały', 'CH8 dla G5', '4 / 8', '50 %'], ['DIM2', 'O1', '1 / 2', '50 %'], ['szyna DIN', 'Q17 2 M + K-3D 1 M w rzędzie 2; PWM3 7 M (P-211), RCBO oświetlenia 3 M (P-227)', '132 / 182 M', '27 % *']]
     yb = r.tabela(xw, 150, [('Moduł RPral', 34), ('Zmiana 1.04', 84), ('Po zmianie', 28), ('Rezerwa', 26)], bil, h=2.0, pad=.5, tytul='6. BILANS MODUŁÓW')
     r.pakapit('Zajętość modułów z bazy punktów po uporządkowaniu adresów (P-211). * Szyna DIN: do wymaganych 30 % brakuje 5 M. '

@@ -36,11 +36,11 @@ class Otwory(unittest.TestCase):
 
     def test_kl2_ts02_poza_drzwiami(self):
         r = C.otwory(0)["D-1.07"]["rect"]
-        for k in ("KL2", "TS02"):
+        for k in ("PR2", "TS02"):
             self.assertFalse(r[0] - 60 < P[k][2] < r[2] + 60, k)
 
     def test_hol_oswietlenie_osobno_od_gniazd(self):
-        """P-227: oświetlenie z własną ochroną, gniazda poza wiązką w stropie i przy ścianie, dwa miejsca sterowania."""
+        """P-227: oświetlenie z własną ochroną, gniazda poza wiązką w stropie i przy ścianie."""
         obw = C.rev2()[1]
         for q in ("RPral-Q01", "RPral-Q02", "RPral-Q03"):
             self.assertIn("własna", obw[q]["RCD / grupa"], q)
@@ -49,7 +49,17 @@ class Otwory(unittest.TestCase):
             self.assertLess(mur.distance(Point(P[k][2:4])), 40, k)
             self.assertLess(min(LineString(q).distance(Point(P[k][2:4])) for q in C.DOL["1.02"]), 5, k)
         self.assertGreater(Point(P["GN60"][2:4]).distance(Point(P["KN-P2"][2:4])), 200)
-        self.assertEqual({v[5].count("IO1.DI") for k, v in P.items() if k in ("KL2", "KL27", "KL28")}, {2})
+
+    def test_sterowanie_holu(self):
+        """P-230: jeden klawisz, dwa czujniki, dwie puszki rezerwowe; każde drzwi holu widzi czujnik; konfiguracja zgodna z bazą."""
+        import hol_esphome as H
+        hol = [k for k, v in P.items() if v[0] == "1.02"]
+        self.assertEqual([k for k in hol if k.startswith("KL")], ["KL27"])
+        self.assertEqual({k for k in hol if k.startswith("PR")}, {"PR2", "PR28"})
+        self.assertFalse(H.zgodnosc(H.konfiguracja()))
+        pole = C.dom("1.02").pomieszczenia()["1.02"].buffer(5)
+        for nazwa, p in (("gabinet", (14480, -7700)), ("sypialnia", (14820, -9800)), ("łazienka", (15400, -8790)), ("pralnia", (13080, -8650)), ("WC", (12900, -9800))):
+            self.assertTrue(any(pole.covers(LineString([P[m][2:4], p])) for m in ("MW2", "MW6")), nazwa)
 
     def test_lampy_holu(self):
         """P-228: lampy co najmniej 0,45 m od ścian i 0,5 m od podciągu, żaden punkt sufitu w podciągu."""

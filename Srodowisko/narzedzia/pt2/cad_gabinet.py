@@ -1255,7 +1255,7 @@ def arkusz_sh():
     y = r.tabela(358, y - 5, [('Usunięty', 18), ('Dlaczego', 160)], [list(u) for u in D.USUNIETE], h=2.0, pad=0.5, tytul='PUNKTY BAZY USUNIĘTE (szare × na rzucie)')
     bil = [
         ['RPral/IO1 DO', '8 (G1a/b DO06, LN01 DO07, G4 DO08…)', 'DO08 zwolnione (G4); DO09 GN8a, DO10 GN3D, DO11 G6 (halo TV)', '10 / 32', '69 %'],
-        ['RPral/IO1 DI', '9 (DI08 pralnia KL-1.03, DI09 SATEL PIR02)', 'DI10 KL3.k2, DI11 KL4.k2, DI12 CZ11; DI04 KL3.k1 i DI05 KL4.k1 bez zmian; DI15–DI19 hol 1.02', '17 / 32', '47 %'],
+        ['RPral/IO1 DI', '9 (DI08 pralnia KL-1.03, DI09 SATEL PIR02)', 'DI10 KL3.k2, DI11 KL4.k2, DI12 CZ11; DI04 KL3.k1 i DI05 KL4.k1 bez zmian; DI15–DI17 hol 1.02', '15 / 32', '53 %'],
         ['RPral/IO3 DI', '8 (DI09 WIATR, DI11 ZRZUT)', 'DI01/02 okno O3 ↑/↓, DI03/04 okno O4 ↑/↓ (wolne po karniszu N10), DI10 Dobranoc (KL4.k2)', '8 / 32', '75 %'],
         ['RPral/PWM2 CH', '5 / 8 (SM4, G3a/b, SM7 — elektryka_sh.yaml)', 'G3a, G3b usunięte (okna bez karniszy); G5 witryna (CH8)', '4 / 8 *', '50 %'],
         ['RPral/PWM2 IN', 'IN6 KL3.k4, IN7 KL4.k2', 'IN6 → KL3.k2 (Wieczór), IN7 KL4.k2 (Dobranoc)', 'bez zmian', '—'],

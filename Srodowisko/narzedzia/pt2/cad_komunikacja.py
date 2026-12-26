@@ -61,9 +61,9 @@ def doors(r, k):
 
 def point_overlay(r, k):
     layers = {'L': 'O-OPRAWA', 'G': 'E-GNIAZDO', 'K': 'E-STEROWANIE', 'H': 'T-AUTOMATYKA'}
-    offsets = {'DET07': (0, -180), 'AP02': (0, 130), 'PIR02': (230, 0), 'K4c': (170, 130), 'K4d': (170, 130), 'KL28': (-40, 160),
+    offsets = {'DET07': (0, -180), 'AP02': (0, 130), 'PIR02': (230, 0), 'K4c': (170, 130), 'K4d': (170, 130), 'PR28': (-40, 160), 'MW6': (120, 130),
                'K4b': (0, 130), 'KL24': (220, -60), 'GN60': (220, 25),
-               'TS02': (-160, -140), 'KL2': (75, 120), 'KN-P2': (290, -90)}
+               'TS02': (-160, -140), 'PR2': (75, 120), 'KN-P2': (290, -90)}
     for key, entry in k.points.items():
         room, group, x, y, z = entry[:5]
         if room != '1.02' and key not in ('KL24', 'KL9'):

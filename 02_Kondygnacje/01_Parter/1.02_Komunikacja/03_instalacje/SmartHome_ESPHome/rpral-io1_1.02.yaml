@@ -1,0 +1,261 @@
+# rpral-io1_1.02.yaml — WYGENEROWANE (Srodowisko/narzedzia/pt2/hol_esphome.py), część holu 1.02. Nie edytować ręcznie.
+# RPral/IO1: hol 1.02 — lampy, lampka nocna, klawisz, czujniki
+# Sprzęt: boneIO ESP 32x10A, płytka v0.7; mapa zacisków i paczki z boneio-32x10_switches_v0_7.yaml (packages-v2.1.0). Wersję płytki sprawdzić na dostarczonym urządzeniu.
+substitutions:
+  name: rpral-io1
+  friendly_name: RPral IO1
+  serial_prefix: esp
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  on_boot:
+    - priority: 1001
+      then:
+        - lambda: |-
+            gpio_reset_pin((gpio_num_t)14);
+            gpio_reset_pin((gpio_num_t)15);
+
+esp32:
+  board: nodemcu-32s
+  framework:
+    type: esp-idf
+
+ethernet:
+  id: eth
+  type: LAN8720
+  mdc_pin: GPIO23
+  mdio_pin: GPIO18
+  clk:
+    pin: GPIO0
+    mode: CLK_EXT_IN
+  phy_addr: 1
+  power_pin: GPIO16
+
+packages:
+  boneio:
+    url: https://github.com/boneIO-eu/esphome
+    ref: packages-v2.1.0
+    files:
+      - packages/devices/buzzer.yaml
+      - packages/devices/serial_no.yaml
+      - packages/devices_v0_7/display.yaml
+      - packages/devices_v0_7/i2c.yaml
+      - packages/devices_v0_7-v0_9/ina219.yaml
+      - packages/devices_v0_7-v0_9/lm75b.yaml
+      - packages/devices_v0_7-v0_9/pcf.yaml
+      - packages/boards/output/out01_02.yaml
+      - packages/boards/output/out03_04.yaml
+
+logger:
+api:
+  reboot_timeout: 0s                        # sterowanie lokalne działa bez Home Assistant i bez sieci
+  encryption:
+    key: !secret api_key_rpral_io1
+ota:
+  - platform: esphome
+    password: !secret ota_rpral_io1
+time:
+  - platform: homeassistant
+    id: czas
+    timezone: Europe/Warsaw
+
+globals:
+  - id: tryb                                 # 0 automat, 1 ręcznie włączone, 2 ręcznie wyłączone, 3 stałe świecenie
+    type: int
+    restore_value: no                        # po zaniku zasilania wraca automat
+    initial_value: "0"
+
+number:                                      # nastawy z tabletu, pamiętane w module
+  - platform: template
+    name: "1.02 Hol — noc od godziny"
+    id: noc_od
+    optimistic: true
+    restore_value: true
+    initial_value: 22
+    min_value: 18
+    max_value: 23
+    step: 1
+  - platform: template
+    name: "1.02 Hol — noc do godziny"
+    id: noc_do
+    optimistic: true
+    restore_value: true
+    initial_value: 6
+    min_value: 4
+    max_value: 10
+    step: 1
+  - platform: template
+    name: "1.02 Hol — świecenie po wyjściu [s]"
+    id: czas_swiecenia
+    optimistic: true
+    restore_value: true
+    initial_value: 60
+    min_value: 15
+    max_value: 600
+    step: 15
+
+switch:
+  - platform: template
+    name: "1.02 Hol — czujniki wyłączone"
+    id: blokada
+    optimistic: true
+    restore_mode: ALWAYS_OFF
+    on_turn_on:
+      - if:
+          condition:
+            lambda: return id(tryb) == 0;
+          then:
+            - light.turn_off: k4
+            - light.turn_off: kn_p2
+  - platform: template
+    name: "1.02 Hol — stałe świecenie"
+    id: stale
+    lambda: return id(tryb) == 3;
+    turn_on_action:
+      - script.execute: stale_wlacz
+    turn_off_action:
+      - script.execute: zgas
+
+light:
+  - platform: binary                         # DO02
+    name: "1.02 K4 — lampy sufitowe"
+    id: k4
+    output: out_02
+    restore_mode: ALWAYS_OFF
+  - platform: binary                         # DO04
+    name: "1.02 KN-P2 — lampka nocna"
+    id: kn_p2
+    output: out_04
+    restore_mode: ALWAYS_OFF
+
+script:
+  - id: ruch                                 # wejście do holu w trybie automatycznym
+    then:
+      - if:
+          condition:
+            lambda: return id(tryb) == 0 && !id(blokada).state;
+          then:
+            - if:
+                condition:                   # bez poprawnego zegara: pełne światło
+                  lambda: |-
+                    auto t = id(czas).now();
+                    return t.is_valid() && (t.hour >= (int) id(noc_od).state || t.hour < (int) id(noc_do).state);
+                then:
+                  - light.turn_on: kn_p2
+                else:
+                  - light.turn_on: k4
+  - id: pusto                                # nikogo nie ma: koniec trybu ręcznego
+    then:
+      - if:
+          condition:
+            lambda: return id(tryb) != 3;
+          then:
+            - lambda: id(tryb) = 0;
+            - light.turn_off: k4
+            - light.turn_off: kn_p2
+  - id: klik
+    then:
+      - if:
+          condition:
+            light.is_on: k4
+          then:
+            - script.execute: zgas
+          else:
+            - lambda: id(tryb) = 1;
+            - light.turn_on: k4
+            - light.turn_off: kn_p2
+            - script.execute: reczny_koniec
+  - id: zgas
+    then:
+      - script.stop: stale_koniec
+      - script.stop: reczny_koniec
+      - light.turn_off: k4
+      - light.turn_off: kn_p2
+      - lambda: "id(tryb) = id(obecnosc).state ? 2 : 0;"
+  - id: reczny_koniec                        # czujnik milczy, np. przy świetle dziennym
+    mode: restart
+    then:
+      - delay: 10min
+      - if:
+          condition:
+            lambda: return id(tryb) == 1 && !id(obecnosc).state;
+          then:
+            - script.execute: pusto
+  - id: stale_wlacz
+    then:
+      - script.stop: reczny_koniec
+      - lambda: id(tryb) = 3;
+      - light.turn_off: kn_p2
+      - light.turn_off: k4                   # mignięcie = potwierdzenie
+      - delay: 300ms
+      - light.turn_on: k4
+      - script.execute: stale_koniec
+  - id: stale_koniec
+    mode: restart
+    then:
+      - delay: 4h
+      - lambda: id(tryb) = 1;
+      - if:
+          condition:
+            lambda: return !id(obecnosc).state;
+          then:
+            - script.execute: pusto
+
+binary_sensor:
+  - platform: template
+    name: "1.02 Hol — obecność"
+    id: obecnosc
+    device_class: occupancy
+    lambda: return id(mw2).state || id(mw6).state;
+    filters:
+      - delayed_off: !lambda "return (uint32_t) (id(czas_swiecenia).state * 1000);"
+    on_press:
+      - script.execute: ruch
+    on_release:
+      - script.execute: pusto
+  - platform: gpio
+    name: "KL27 — krótko: lampy, przytrzymanie: stałe świecenie"
+    id: kl27
+    pin:
+      pcf8574: pcf_inputs_15to28
+      number: 6
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    on_multi_click:
+      - timing: [ON for at most 0.5s, OFF for at least 0.1s]
+        then:
+          - script.execute: klik
+      - timing: [ON for at least 0.8s]
+        then:
+          - if:
+              condition:
+                lambda: return id(tryb) == 3;
+              then:
+                - script.execute: zgas
+              else:
+                - script.execute: stale_wlacz
+  - platform: gpio
+    name: "MW2 — korytarz"
+    id: mw2
+    pin:
+      pcf8574: pcf_inputs_15to28
+      number: 4
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    device_class: occupancy
+  - platform: gpio
+    name: "MW6 — wnęka przy gabinecie"
+    id: mw6
+    pin:
+      pcf8574: pcf_inputs_15to28
+      number: 5
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    device_class: occupancy

@@ -589,18 +589,18 @@
       "Wersja 3 v5",
       "—"
     ],
-    "KL2": [
+    "PR2": [
       "1.02",
-      "K",
+      "T",
       14240,
       -9870,
       1050,
-      "k1→IO1.DI02; k2→IO1.DI03",
-      "— (SELV 24 V z PS24)",
+      "— (rezerwa)",
+      "—",
       "C011",
-      "Stacja 2-klaw.: k1 K4, k2 KN-P2 ręcznie",
+      "Rezerwa pod klawisz: puszka z zaślepką i przewód, końce otwarte i opisane w RPral",
       "RPral",
-      "P-215",
+      "P-230",
       "Między drzwiami WC odłożonymi na ścianę a drzwiami sypialni, po stronie klamki"
     ],
     "KL27": [
@@ -609,26 +609,26 @@
       11700,
       -8590,
       1050,
-      "k1→IO1.DI15; k2→IO1.DI16",
+      "IO1.DI15",
       "— (SELV 24 V z PS24)",
       "C478",
-      "Stacja 2-klaw. przy wejściu do holu od wiatrołapu: k1 K4, k2 KN-P2, jak KL2",
+      "Klawisz 1-klaw. przy wejściu od wiatrołapu: krótko K4 zał./wył., przytrzymanie = stałe świecenie do 4 h",
       "RPral",
-      "P-227",
+      "P-230",
       "—"
     ],
-    "KL28": [
+    "PR28": [
       "1.02",
-      "K",
+      "T",
       15270,
       -7640,
       1050,
-      "k1→IO1.DI18; k2→IO1.DI19",
-      "— (SELV 24 V z PS24)",
+      "— (rezerwa)",
+      "—",
       "C480",
-      "Stacja 2-klaw. przy drzwiach gabinetu, strona klamki: k1 K4, k2 KN-P2, jak KL2",
+      "Rezerwa pod klawisz: puszka z zaślepką i przewód, końce otwarte i opisane w RPral",
       "RPral",
-      "P-228",
+      "P-230",
       "—"
     ],
     "MW2": [
@@ -642,7 +642,21 @@
       "C479",
       "Czujnik obecności mmWave/HF 24 V DC, wyjście NO, regulacja zasięgu i progu jasności, obudowa natynkowa → K4 dzień, KN-P2 noc",
       "RPral",
-      "P-228",
+      "P-230",
+      "Zasięg ustawić tak, aby nie reagował na ruch za drzwiami"
+    ],
+    "MW6": [
+      "1.02",
+      "K",
+      14950,
+      -8655,
+      2800,
+      "IO1.DI16",
+      "— (SELV 24 V z PS24)",
+      "C482",
+      "Czujnik obecności mmWave/HF 24 V DC natynkowy we wnęce przy gabinecie, jak MW2",
+      "RPral",
+      "P-230",
       "Zasięg ustawić tak, aby nie reagował na ruch za drzwiami"
     ],
     "KL3": [
