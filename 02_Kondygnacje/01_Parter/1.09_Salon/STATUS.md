@@ -36,3 +36,5 @@ Każdy arkusz ma obok plik DWG.
 
 - Podłoga: deska (P-220). Gniazdo GN85 na lampki świąteczne włącza scena (P-216).
 - Legowisko psa odłożone, psa na razie nie ma (P-221).
+- Tablet PN3 przy telewizorze usunięty razem z przewodem, bez zaślepki. Główny panel domu wisi na ścianie WC od jadalni (P-231).
+- Czujnik temperatury ukryty w puszce za zaślepką ze szczelinami, bez pokrętła (P-231): TS08 na ścianie zachodniej, ponad 2 m od wkładu kominka. Ściana jest zewnętrzna, więc puszkę trzeba uszczelnić i ocieplić od tyłu.

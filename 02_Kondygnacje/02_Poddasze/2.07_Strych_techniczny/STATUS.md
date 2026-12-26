@@ -29,3 +29,4 @@ Instalacje sanitarne: CO03 na SP10, obsługa od strony strychu. Potwierdzić gab
 ## Decyzje inwestora · 26.12.2026
 
 - Miejsce na walizki i rzeczy sezonowe, bez zastawiania dojścia do centrali (P-223).
+- Klawisz Wietrzenie z kuchni steruje centralą przewodem C483. Do Zehnder ComfoAir Q600 trzeba dokupić puszkę Option Box, wejście „bathroom switch”, przewód do 30 m (P-231).

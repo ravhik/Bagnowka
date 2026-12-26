@@ -1,0 +1,52 @@
+# ha_automatyzacje.yaml — WYGENEROWANE z Srodowisko/dane (narzedzia/automatyka.py). Nie edytować ręcznie: zmienić dane i wygenerować ponownie.
+# Dołączyć w Home Assistant: automation: !include ha_automatyzacje.yaml. Nazwy encji sprawdzić po adopcji urządzeń.
+- id: nastroj_j1
+  alias: 'Nastrój: lampa nad stołem razem z LED kuchni'
+  mode: restart
+  triggers:
+  - trigger: event
+    event_type: esphome.nastroj_jadalni
+  actions:
+  - if:
+    - condition: template
+      value_template: '{{ trigger.event.data.stan == ''on'' }}'
+    then:
+    - action: light.turn_on
+      target:
+        entity_id: light.dim2_o1_j1
+      data:
+        brightness_pct: 60
+    else:
+    - action: light.turn_off
+      target:
+        entity_id: light.dim2_o1_j1
+- id: wietrzenie_auto
+  alias: 'Wietrzenie: wilgotność lub CO₂ w strefie dziennej'
+  mode: single
+  description: TH03. Progi 65 % i 1000 ppm to założenie, ustawić po pierwszych tygodniach.
+    Moduł kończy wietrzenie sam po 30 min; sprawdzenie co 30 min przedłuża je, gdy
+    powietrze nadal jest złe.
+  triggers:
+  - trigger: numeric_state
+    entity_id: sensor.th03_wilgotnosc
+    above: 65
+    for: 00:03:00
+  - trigger: numeric_state
+    entity_id: sensor.th03_co2
+    above: 1000
+    for: 00:05:00
+  - trigger: time_pattern
+    minutes: /30
+  conditions:
+  - condition: or
+    conditions:
+    - condition: numeric_state
+      entity_id: sensor.th03_wilgotnosc
+      above: 65
+    - condition: numeric_state
+      entity_id: sensor.th03_co2
+      above: 1000
+  actions:
+  - action: switch.turn_on
+    target:
+      entity_id: switch.r_aut_io1_wietrzenie_rekuperator_na_3_biegu

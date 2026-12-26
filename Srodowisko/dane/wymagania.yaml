@@ -60,7 +60,7 @@ odstepy:                   # [grupa A (prefiksy id), grupa B, minimum w rzucie, 
   - [["GN23", "GN24", "GN80"], ["K-ZLEW"], 600, "gniazda blatowe ≥ 60 cm od krawędzi komory (zalecenie)"]
   - [["TH03", "TS08"], ["KOMINEK"], 450, "czujniki z dala od źródła ciepła"]
   - [["D-MISKI", "D-LEGOWISKO"], ["Z-STACJA"], 1500, "P2: stacja robota nie przy miskach ani legowisku (założenie 1,5 m)"]
-  - [["TS10"], ["K-PLYTA", "K-PIEK"], 1000, "czujnik strefy z dala od źródeł ciepła"]
+  - [["TS08"], ["KOMINEK"], 2000, "czujnik sterujący ogrzewaniem z dala od kominka (P-231)"]
 glowy: {promien: 600, zrodlo: "E4B: bez opraw punktowych nad głowami siedzących", miejsca: [[9930, -16200], [9930, -15100], [9930, -14200], [10700, -16200], [12390, -14370], [7200, -10700], [7950, -10700], [8700, -10700], [7200, -12360], [7950, -12360], [8700, -12360], [5900, -11150], [5900, -11800], [5900, -12450]]}
 gniazda:                   # minimalna liczba gniazd (zestawów): N SEP-E-002 — zalecenie stowarzyszeniowe
   "1.09": {min: 4, zrodlo: "N SEP-E-002: pokój 12–20 m² ≥ 4 (salon 19,84 m²); > 20 m² ≥ 5"}

@@ -51,17 +51,17 @@ smarthome_pt02:
 - szafa: R-AUT
   modul: R-AUT/IO1
   typ: boneIO ESP 32x10A
-  zajetosc: DI 13/32 • DO 12/32
-  rez_pct: 59.4
+  zajetosc: DI 15/32 • DO 13/32
+  rez_pct: 53.1
   cel: OK (≥30%)
-  zakres: Kuchnia Ku1/Ku4, śluza Śl1, spiżarnia Sp1/Sp2, PG1, LZ-S/J
+  zakres: Kuchnia Ku1/Ku4, śluza Śl1, spiżarnia Sp1/Sp2, PG1, LZ-S/J; DI14 i DI15 klawisze KL25, DO15 wietrzenie HV02 (P-231)
 - szafa: R-AUT
   modul: R-AUT/IO2
   typ: boneIO ESP 32x10A
-  zajetosc: DI 8/32 • DO 11/32
-  rez_pct: 65.6
+  zajetosc: DI 12/32 • DO 11/32
+  rez_pct: 62.5
   cel: OK (≥30%)
-  zakres: Napędy N5–N8, cyrkulacja CWU GN30, WS02, W7, gniazda na lampki GN84 i GN85 (P-216)
+  zakres: Napędy N5–N8, cyrkulacja CWU GN30, WS02, W7, DI09 i DI10 tace, DI11 KL25.k3, DI12 KT09 (P-231), gniazda na lampki GN84 i GN85 (P-216)
 - szafa: R-AUT
   modul: R-AUT/PWM1
   typ: boneIO Dimmer LED 8CH
@@ -155,15 +155,18 @@ smarthome_pt02:
   zakres: G1 oprawa centralna 1.04 (SW1 ← IO1.DO06) + O2 wolne
 # Zmiany względem Obwody.csv i Kable.csv rev2 (P-227). Dobór potwierdza projektant elektryk.
 obwody_zmiany:
+  RA-Q01: {Odbiór: "Oświetlenie 1.09/1.10: S1, S2, J1, LZ-S, LZ-J, panel HA1 (rezerwa)"}
+  RA-Q02: {Odbiór: "Oświetlenie 1.11–1.14: Ku1, Ku2, Śl, Sp, PG1"}
   RPral-Q01: {Zabezp.: RCBO B10, RCD / grupa: "własna, 30 mA typ A (P-227)"}
   RPral-Q02: {Zabezp.: RCBO B6, RCD / grupa: "własna, 30 mA typ A (P-227)"}
-  RPral-Q03: {Zabezp.: RCBO B10, RCD / grupa: "własna, 30 mA typ A (P-227)"}
+  RPral-Q03: {Odbiór: Oświetlenie 1.05–1.08, Zabezp.: RCBO B10, RCD / grupa: "własna, 30 mA typ A (P-227)"}
 kable_nowe:
   C478: U/UTP Cat.6
   C479: U/UTP Cat.6
   C480: U/UTP Cat.6
   C481: YDYp 3×1,5
   C482: U/UTP Cat.6
+  C483: YTKSY 2×2×0,8
 pytania_inwestora:
   krytyczne:
   - id: Q-K1

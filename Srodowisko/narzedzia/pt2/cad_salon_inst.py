@@ -82,14 +82,14 @@ def ie():
     for line in [
         'S1 i S2 natynkowe, obudowa biała, matowy czarny raster wewnątrz. CRI ≥ 95, 2700 K, przy ściemnianiu do 1800 K poza S1b. Dobór do TE po próbie migotania. Profile LED 24 V, CRI ≥ 90, diody niewidoczne z fotela i sofy.',
         'Otwór Ø36, źródło Ø12 cofnięte 40. Granica widoczności 31° od osi. Wymaga potwierdzenia na próbce i z pliku IES. Film przy zasłoniętym O5. S4 ustawić od minimum, do 10%, bez jasnego odbicia na blacie.',
-        'PIR03 na SW18, bez mocowania do obudowy kominka. Sprawdzić detekcję z rozgrzanym wkładem, słońcem i nawiewem. DET06 i PIR03 do doboru wg DTR. PN3 zostaje przy TV. Bez kucia SW18.']:
+        'PIR03 na SW18, bez mocowania do obudowy kominka. Sprawdzić detekcję z rozgrzanym wkładem, słońcem i nawiewem. DET06 i PIR03 do doboru wg DTR. Bez tabletu przy TV, główny panel HA1 jest na ścianie WC. TS08 na ścianie zachodniej, średnia z TS09. Bez kucia SW18.']:
         y=r.pakapit(line,298,y-5,278,2.05,inter=1.5)
     print('IE koniec tekstu',y)
     r.tabela(298,126,[('Układ',43),('Czynność odbiorowa',238)],[
         ('S1 / S2','Z każdego miejsca sprawdzić brak widoku diod oraz ich odbić na wyłączonym TV. Powtórzyć na najniższej stabilnej nastawie.'),
         ('S3 / S4','Zasłona otwarta i zamknięta. Sprawdzić ciągłość światła i możliwość wymiany zasilacza.'),
         ('PIR03 / Z24','Przejść od O5 i jadalni przy odkrytym oknie, z ruchem zasłon i z rozgrzanym wkładem. Zweryfikować maskę wg DTR.'),
-        ('KL24 / PN3','Sprawdzić wszystkie pary wejście–wyjście przy odłączonym LAN i HA oraz po powrocie napięcia.'),
+        ('KL24','Sprawdzić wszystkie pary wejście–wyjście przy odłączonym LAN i HA oraz po powrocie napięcia.'),
         ('RTV','Potwierdzić miejsce na wtyki za amplitunerem. Przewody sygnałowe i 230 V prowadzić oddzielnie.'),
         ('Zasilanie','Przed odbiorem pomiary ochronne, potwierdzenie obciążeń, kompatybilności ściemniaczy oraz zapasu kanałów.')],
         2.0,1.25,'ODBIÓR NA MIEJSCU    /    do wykonania po doborze sprzętu')

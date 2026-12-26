@@ -236,7 +236,7 @@ PUNKTY = [  # id, pom, rodzaj, x, y, h, opis, zmiana względem punkty_parter_baz
     ("GN56", "1.06", "gniazdo", 16560, PART_S[1], 1100, "gniazdo (żelazko parowe) na ścianie meblowej w G01", "SW16 zastąpiona zabudową: y −13,25 → −13,43"),
     ("Ga2", "1.06", "LED", 15910, PART_S[1], 1100, "zasilanie LED G01 z zasilacza Ga1", "jw. — na ścianę meblową"),
     ("CZ2", "1.06", "czujnik", 16000, -12284, H, "czujnik obecności garderoby w osi przejścia", "y −11,63 (nad zabudową G02 — zasłonięty) → −12,28"),
-    ("TS06", "1.07", "czujnik", XP, -11510, 1500, "czujnik temperatury Z3 w ścianie meblowej przejścia (puszka w przestrzeni 64 mm)", "bez zmiany położenia; ściana meblowa zamiast muru"),
+    ("TS06", "1.07", "czujnik", XP, -11050, 1500, "Czujnik temperatury w puszce pod zaślepką ze szczelinami, bez pokrętła i nastawy na miejscu, w murowanej SW15, poza skrzydłem D-1.07; strefa LS02.Z3", "y −11,51 (kieszeń drzwi i pustka) → −11,05"),
     ("LN02", "1.07", "usunięty", 16450, -13480, 250, "nocna dopuszkowa na SW16", "USUNIĘTA — zastępują ją SM9N/SM9S"),
     ("PNO02", "1.07", "usunięty", 15600, -16175, 200, "czujnik przy nogach łóżka", "USUNIĘTY — zastępują go PNO-N/PNO-S"),
 ]

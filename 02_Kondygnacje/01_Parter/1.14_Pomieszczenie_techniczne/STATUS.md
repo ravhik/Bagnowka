@@ -26,3 +26,4 @@
 
 - Gniazdo agregatu na elewacji zachodniej za RG, sam przewód i gniazdo (P-217). Miejsce potwierdza elektryk, pokazuje je [IE-1.15 K1](../1.15_Garaz/03_instalacje/IE-1.15_K1_Elektryka_SmartHome.pdf).
 - Album i zestawienia: [Album T1](Maszynownia_1.14_T1.pdf), [Zestawienia T1](Zestawienia_T1.xlsx).
+- Wyjście IO1.DO15 z przekaźnikiem pośrednim podaje sygnał wietrzenia do rekuperatora, przewód C483 (P-231).

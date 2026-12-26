@@ -109,20 +109,20 @@ class Equipment(unittest.TestCase):
         din,ports,loads=distribution()
         self.assertEqual(loads['RG'],(460,672))
         self.assertEqual(loads['RACK'],(28,42))
-        self.assertEqual(loads['PoE W'],(312,600))
+        self.assertEqual(loads['PoE W'],(264,600))
         self.assertEqual(loads['SAT Z'],(50,72))
         for key,(n,m) in loads.items():self.assertGreaterEqual(100*(m-n)/m,30,key)
         self.assertEqual(len(din),28)
         self.assertEqual(len(set(q[0] for q in din)),28)
         self.assertTrue(all(q[-1]>=5 for q in din))
         self.assertEqual(C['osie_od_dolu']['A'][13-C['montaz_od_gory']['A'].index('A01')],1400)
-        self.assertEqual(sum(r[4]=='PoE' for r in ports),19)
+        self.assertEqual(sum(r[4]=='PoE' for r in ports),15)
         self.assertEqual(sum(r[1].startswith('CAM') for r in ports),7)
         patched=[q[3] for q in ports if q[3]!='park']
         self.assertEqual(len(set(patched)),len(patched))
 
     def test_za_malo_U_lub_mocy(self):
-        for k,v in [('U',32),('poe_W',410),('tyl',240)]:
+        for k,v in [('U',32),('poe_W',340),('tyl',240)]:
             config=deepcopy(C)
             config['rack'][k]=v
             with self.assertRaises(ValueError):distribution(config)
@@ -167,7 +167,7 @@ class Equipment(unittest.TestCase):
 
     def test_krzywa_ups_i_szyny(self):
         e=elec()
-        self.assertEqual((e['test'],e['minutes'],e['tref']),(750,55.55,151.6))
+        self.assertEqual((e['test'],e['minutes'],e['tref']),(700,59.6,151.6))
         c=deepcopy(C)
         c['energia']['BP']=0
         with self.assertRaisesRegex(ValueError,'czas'):elec(c)
@@ -175,7 +175,7 @@ class Equipment(unittest.TestCase):
         c['rack']['front_U1_4']=75
         with self.assertRaisesRegex(ValueError,'głębokość Bateria'):distribution(c)
         c=deepcopy(C)
-        c['energia']['IT_W']['NVR']+=105
+        c['energia']['IT_W']['NVR']+=155
         with self.assertRaisesRegex(ValueError,'poza tabelą'):elec(c)
 
     def test_ups_i_cieplo(self):

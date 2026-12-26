@@ -47,7 +47,7 @@ punkty:
   rot: 270
   mont: sciana
   par: {klaw: 6}
-  opis: 'Stacja 6-klaw. salonu (3×2) obok PN3: k1 S1, k2 S2, k3 S3, k4 S4, k5 N5+N6 otwórz, k6 N5+N6 zamknij'
+  opis: "Stacja 6-klaw. salonu (3×2): k1 S1, k2 S2, k3 S3, k4 S4, k5 N5+N6 otwórz, k6 N5+N6 zamknij"
   rozdz: R-AUT
   obwod: — (SELV 24 V z PS24)
   kabel: C416
@@ -65,14 +65,14 @@ punkty:
   rot: 0
   mont: sciana
   par: {klaw: 4, mat: OSP_PIASEK, kolumny: 1}
-  opis: 'Włącznik 4-klaw. w stałym panelu przy schodach: k1 robocze Ku1 (przytrzymanie: główne Ku4), k2 półwysep Ku2 (przytrzymanie: ściemnianie), k3 dekoracyjne Ku6 (przytrzymanie: cokół Ku3), k4 wyłącz kuchnię'
+  opis: "Włącznik 4-klaw. przy wejściu do kuchni, w stałym panelu przy schodach: k1 Gotowanie (Ku1 + Ku4 + Ku2; przytrzymanie: cała kuchnia wył.), k2 Nastrój (Ku6 + Ku3 i lampa J1; przytrzymanie: ściemnianie J1), k3 Osłony jadalni N7 + N8 (w ruchu: stop), k4 Wietrzenie 30 min (przytrzymanie: koniec)"
   rozdz: R-AUT
   obwod: — (SELV 24 V z PS24)
   kabel: C417
   przewod: U/UTP Cat.6
   od: R-AUT
   dl_m: '12'
-  ster: k1→IO1.DI05; k2→PWM1.IN3; k3→PWM1.IN5; k4→IO1.DI06; k4→PWM1.IN6
+  ster: "k1→IO1.DI05; k1→PWM1.IN3; k2→PWM1.IN5; k2→IO1.DI15; k3→IO2.DI11; k4→IO1.DI14"
   zrodlo: P2
 - id: MW5
   typ: TT-OBECNOSC
@@ -160,23 +160,6 @@ punkty:
   dl_m: '2'
   ster: —
   zrodlo: rev2
-- id: PN3
-  typ: EL-PANEL-10
-  pom: '1.09'
-  br: gniazda
-  xy: [13445, -13380]
-  z: 1450
-  rot: 270
-  mont: sciana
-  opis: Tablet PoE 10″ (rezerwa 230 V), obok KL24
-  rozdz: R-AUT
-  obwod: RA-Q01
-  kabel: C072 + C073
-  przewod: YDYp 3×1,5 + U/UTP Cat.6
-  od: R-AUT + RACK
-  dl_m: '24'
-  ster: —
-  zrodlo: rev2
 - id: GN16
   typ: EL-GN2
   pom: '1.09'
@@ -232,20 +215,19 @@ punkty:
   typ: EL-PANEL-8
   pom: '1.10'
   br: gniazda
-  xy: [6600, -9615]
-  z: 1440
-  rot: 0
+  xy: [11525, -10500]
+  z: 1450
+  rot: 270
   mont: sciana
-  opis: 'Główny panel Home Assistant 8″ PoE (200 × 125) wpuszczony w stały panel przy schodach; 230 V w puszce jako rezerwa'
+  opis: "Główny panel Home Assistant 8″ PoE (200 × 125) na ścianie WC od strony jadalni; 230 V w puszce jako rezerwa"
   rozdz: R-AUT
-  obwod: RA-Q02
-  kabel: C099 + C100
+  obwod: "RA-Q01"
+  kabel: "C084 + C448"
   przewod: YDYp 3×1,5 + U/UTP Cat.6
   od: R-AUT + RACK
-  dl_m: '12'
+  dl_m: "18"
   ster: —
-  zrodlo: P2 (miejsce i kable dawnego PN4)
-  par: {wpust: true}
+  zrodlo: "P-231"
 - id: GN18
   typ: EL-GN1
   pom: '1.11'
@@ -454,11 +436,11 @@ punkty:
   typ: EL-CZUJNIK
   pom: '1.09'
   br: hvac
-  xy: [13445, -13590]
+  xy: [9275, -13560]
   z: 1500
-  rot: 270
+  rot: 90
   mont: sciana
-  opis: Czujnik temperatury strefy salonu (sterujący LS01.Z1), za panelem PN3
+  opis: "Czujnik temperatury w puszce pod zaślepką ze szczelinami, bez pokrętła i nastawy na miejscu, ściana zachodnia salonu, LS01.Z1"
   rozdz: LS01
   obwod: — (24 V z LS)
   kabel: C074
@@ -466,41 +448,24 @@ punkty:
   od: LS01
   dl_m: '24'
   ster: → LS01 strefa Z1 (sterujący)
-  zrodlo: pilotaż
+  zrodlo: "P-231"
 - id: TS09
   typ: EL-CZUJNIK
   pom: '1.10'
   br: hvac
-  xy: [11525, -10300]
+  xy: [11525, -10100]
   z: 1500
   rot: 270
   mont: sciana
-  opis: Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS01.Z2 (1.10)
+  opis: "Czujnik temperatury w puszce pod zaślepką ze szczelinami, bez pokrętła i nastawy na miejscu, nad KL10, LS01.Z2 i Z3"
   rozdz: LS01
   obwod: — (24 V z LS)
   kabel: C428
   przewod: YTKSY 2×2×0,8
   od: LS01
   dl_m: '18'
-  ster: → LS01 strefa Z2 (sterujący)
-  zrodlo: rev2
-- id: TS10
-  typ: EL-CZUJNIK
-  pom: '1.11'
-  br: hvac
-  xy: [4414, -13185]
-  z: 1500
-  rot: 180
-  mont: sciana
-  opis: Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS01.Z3 (1.11)
-  rozdz: LS01
-  obwod: — (24 V z LS)
-  kabel: C101
-  przewod: YTKSY 2×2×0,8
-  od: LS01
-  dl_m: '15'
-  ster: → LS01 strefa Z3 (sterujący)
-  zrodlo: P2 (poprzednie miejsce zajęła zabudowa)
+  ster: "→ LS01 strefy Z2 i Z3 (sterujący)"
+  zrodlo: "P-231"
 - id: TH03
   typ: EL-CZUJNIK
   pom: '1.09'
@@ -833,32 +798,15 @@ punkty:
   rot: 180
   mont: sciana
   par: {klaw: 2}
-  opis: 'Włącznik 2-klaw. przy drzwiach tarasowych O7 (strona klamki): k1 robocze Ku1, k2 wyłącz kuchnię'
+  opis: "Włącznik 2-klaw. przy drzwiach tarasowych O7 (strona klamki): k1 Gotowanie jak KL25.k1, k2 wyłącz kuchnię"
   rozdz: R-AUT
   obwod: — (SELV 24 V z PS24)
   kabel: C465 (nowy)
   przewod: U/UTP Cat.6
   od: KL25
   dl_m: '9'
-  ster: k1→IO1.DI05; k2→IO1.DI06; k2→PWM1.IN6 (styki równolegle z KL25.k1 i k4)
+  ster: "k1→IO1.DI05; k1→PWM1.IN3; k2→IO1.DI06; k2→PWM1.IN6 (k1 równolegle z KL25.k1)"
   zrodlo: P2
-- id: HA1-R
-  typ: EL-ZASLEPKA
-  pom: '1.10'
-  br: lan
-  xy: [11525, -10500]
-  z: 1450
-  rot: 270
-  mont: sciana
-  opis: 'Dawne miejsce HA1: puszka z zaślepką — rezerwa okablowania'
-  rozdz: R-AUT
-  obwod: RA-Q01
-  kabel: C084 + C448
-  przewod: U/UTP Cat.6 + YDYp 3×1,5
-  od: R-AUT + RACK
-  dl_m: '18'
-  ster: —
-  zrodlo: P2 (miejsce i kable dawnego PN4)
 - id: GN81
   typ: EL-GN2
   pom: '1.11'
@@ -1154,7 +1102,7 @@ napedy:
   obwod: RA-Q06
   kabel: C085
   przewod: YDYp 4×1,5
-  uwagi: 'WIATR → podnieś i blokuj; przycisk KL11.k3/k4; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s'
+  uwagi: 'WIATR → podnieś i blokuj; przyciski KL11.k3/k4 i KL25.k3; KT09 otwarte → nie opuszczaj; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s'
 - id: N8
   pom: '1.10'
   opis: 'Karnisz elektryczny jadalni, napęd nad filarem między półwyspem a oknem, 230 V'
@@ -1163,10 +1111,10 @@ napedy:
   obwod: RA-Q06
   kabel: C086
   przewod: YDYp 4×1,5
-  uwagi: 'karnisz; przycisk KL11.k3/k4; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s'
+  uwagi: 'karnisz; przyciski KL11.k3/k4 i KL25.k3; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s'
 obwody:
-- {id: RA-Q01, board: R-AUT, bus: B1, phase: L1, load: "Oświetlenie 1.09–1.11: S1, S2, J1, Ku4, J4, LZ-S (S3, S4), LZ-J (J2), PN3 (rezerwa), HA1-R", prot: B10, rcd: RA1 (RCD 4P 40 A typ A 30 mA), cable: "YDYp 3×1,5", p_kw: 0.6}
-- {id: RA-Q02, board: R-AUT, bus: B1, phase: L2, load: "Oświetlenie 1.11–1.14: Ku1, Śl1, Sp1, Sp2, PG1, HA1 (rezerwa)", prot: B10, rcd: RA2, cable: "YDYp 3×1,5", p_kw: 0.4}
+- {id: RA-Q01, board: R-AUT, bus: B1, phase: L1, load: "Oświetlenie 1.09–1.11: S1, S2, J1, Ku4, J4, LZ-S (S3, S4), LZ-J (J2), HA1 (rezerwa)", prot: B10, rcd: RA1 (RCD 4P 40 A typ A 30 mA), cable: "YDYp 3×1,5", p_kw: 0.6}
+- {id: RA-Q02, board: R-AUT, bus: B1, phase: L2, load: "Oświetlenie 1.11–1.14: Ku1, Śl1, Sp1, Sp2, PG1", prot: B10, rcd: RA2, cable: "YDYp 3×1,5", p_kw: 0.4}
 - {id: RA-Q03, board: R-AUT, bus: B1, phase: L3, load: "LZ2 — zasilacz LED 24 V grupy A, 150 W (J3, Ku2, Ku3, Ku6) w przedziale R-AUT", prot: B6, rcd: RA3, cable: H07V-K (wewn.), p_kw: 0.15}
 - {id: RA-Q04, board: R-AUT, bus: B1, phase: L3, load: "Gniazda RTV salonu GN14, GN15", prot: B16, rcd: RA2, cable: "YDYp 3×2,5", p_kw: 1.0}
 - {id: RA-Q05, board: R-AUT, bus: B1, phase: L1, load: "Gniazda salonu GN16, GN59; stacja robota GN17, odkurzacz GN82", prot: B16, rcd: RA2, cable: "YDYp 3×2,5", p_kw: 2.4}
@@ -1189,9 +1137,9 @@ sceny:
   Film: {Ku6: 0, Ku1a: 0, Ku1b: 0, Ku1c: 0, Ku1d: 0, Ku1e: 0, Ku2: 0, Ku4a: 0, Ku4b: 0, J4a: 0, J4b: 0, J4c: 0, J4d: 0, J1: 0, J3: 0, S1a: 0, S1b: 0, S2a: 0, S2b: 0, S3: 0, S4: 0.1, Ku3: 0.1, J2: 0.1}
   Noc: {Ku6: 0, Ku1a: 0, Ku1b: 0, Ku1c: 0, Ku1d: 0, Ku1e: 0, Ku2: 0, Ku4a: 0, Ku4b: 0, J4a: 0, J4b: 0, J4c: 0, J4d: 0, J1: 0, J3: 0, S1a: 0, S1b: 0, S2a: 0, S2b: 0, S3: 0, S4: 0, Ku3: 0.3, J2: 0.1}
 moduly_io:
-- {module: R-AUT/IO1, assign: "DO01 Ku1; DO03 Śl1; DO04 Sp1; DO05 PG1; DO06 Sp2; DO07 DIM1.SW1 (S1); DO08 DIM1.SW2 (S2); DO09 DIM2.SW1 (J1); DO10 LZ-S 230 V; DO11 LZ-J 230 V; DO12 DIM3.SW1 (J4); DO13 Ku4; DI01 KL10.k1; DI02 KL11.k1; DI03 KL24.k1; DI04 KL24.k2; DI05 KL25.k1 + KL26.k1; DI06 KL25.k4 + KL26.k2; DI07 MW5; DI08 CZ3; DI09 CZ4; DI10 CZ5; DI11 TK01; DI12 K-OK; DI13 PP-OK", used: DI 13 / DO 12, cap: DI 32 / DO 32, free: DI 19 / DO 20, rev2: false}
-- {module: R-AUT/IO2, assign: "DO01 N5 ZAŁ; DO02 N5 KIER; DO03 N6 ZAŁ; DO04 N6 KIER; DO05 N7 ZAŁ; DO06 N7 KIER; DO07 N8 ZAŁ; DO08 N8 KIER; DO09 GN30 pompka CWU; DI01 KL11.k3; DI02 KL11.k4; DI03 KL24.k5; DI04 KL24.k6; DI05 WIATR (WS02); DI06 UPS-OK; DI07 W7 zamknięty; DI08 W7 otwarty", used: DI 8 / DO 9, cap: DI 32 / DO 32, free: DI 24 / DO 23, rev2: false}
-- {module: R-AUT/PWM1, assign: "CH1-2 J2 → LZ-J; CH3 J3; CH4-5 Ku3; CH6 Ku2; CH7 Ku6; IN1 KL10.k2; IN2 KL11.k2; IN3 KL25.k2; IN4 MW5; IN5 KL25.k3; IN6 KL25.k4 + KL26.k2", used: CH 7 / IN 6, cap: CH 8 / IN 8, free: CH 1 / IN 2, rev2: false}
+- {module: R-AUT/IO1, assign: "DO01 Ku1; DO03 Śl1; DO04 Sp1; DO05 PG1; DO06 Sp2; DO07 DIM1.SW1 (S1); DO08 DIM1.SW2 (S2); DO09 DIM2.SW1 (J1); DO10 LZ-S 230 V; DO11 LZ-J 230 V; DO12 DIM3.SW1 (J4); DO13 Ku4; DO15 Wietrzenie HV02; DI01 KL10.k1; DI02 KL11.k1; DI03 KL24.k1; DI04 KL24.k2; DI05 KL25.k1 + KL26.k1; DI06 KL26.k2; DI07 MW5; DI08 CZ3; DI09 CZ4 + KL-Sp.k1; DI10 CZ5; DI11 TK01; DI12 K-OK; DI13 PP-OK; DI14 KL25.k4; DI15 KL25.k2", used: DI 15 / DO 13, cap: DI 32 / DO 32, free: DI 17 / DO 19, rev2: false}
+- {module: R-AUT/IO2, assign: "DO01 N5 ZAŁ; DO02 N5 KIER; DO03 N6 ZAŁ; DO04 N6 KIER; DO05 N7 ZAŁ; DO06 N7 KIER; DO07 N8 ZAŁ; DO08 N8 KIER; DO09 GN30 pompka CWU; DI01 KL11.k3; DI02 KL11.k4; DI03 KL24.k5; DI04 KL24.k6; DI05 WIATR (WS02); DI06 UPS-OK; DI07 W7 zamknięty; DI08 W7 otwarty; DI11 KL25.k3; DI12 KT09", used: DI 10 / DO 9, cap: DI 32 / DO 32, free: DI 22 / DO 23, rev2: false}
+- {module: R-AUT/PWM1, assign: "CH1-2 J2 → LZ-J; CH3 J3; CH4-5 Ku3; CH6 Ku2; CH7 Ku6; IN1 KL10.k2; IN2 KL11.k2; IN3 KL25.k1 + KL26.k1; IN4 MW5; IN5 KL25.k2; IN6 KL26.k2", used: CH 7 / IN 6, cap: CH 8 / IN 8, free: CH 1 / IN 2, rev2: false}
 - {module: R-AUT/PWM2, assign: "CH1-2 S3 → LZ-S; CH3-4 S4 → LZ-S; IN1 KL24.k3; IN2 KL24.k4", used: CH 4 / IN 2, cap: CH 8 / IN 8, free: CH 4 / IN 6, rev2: false}
 - {module: R-AUT/DIM1, assign: "O1 S1; O2 S2", used: O 2, cap: O 2, free: O 0, rev2: false}
 - {module: R-AUT/DIM2, assign: "O1 J1", used: O 1, cap: O 2, free: O 1, rev2: false}
@@ -1208,8 +1156,7 @@ podlaczenia:                # funkcja i sposób podłączenia punktów (uzupełn
   GN25: {funkcja: "gniazda półwyspu od hokerów + USB-C", podl: "wtyczka; przewód w rurze pod posadzką do szafki KC-3"}
   GN80: {funkcja: czajnik, podl: wtyczka}
   W4: {funkcja: płyta indukcyjna 3F, podl: "puszka z listwą zaciskową 5 × 4 mm²; podłączenie stałe, odłącznik = wyłącznik RA-Q21"}
-  KL25: {funkcja: "k1 robocze Ku1 (przytrzymanie: główne Ku4), k2 półwysep Ku2 (przytrzymanie: ściemnianie), k3 dekoracyjne Ku6 (przytrzymanie: nocne Ku3 30 %), k4 wyłącz kuchnię", podl: "styki NO do wejść 24 V; k4 na dwa moduły (IO1.DI06 i PWM1.IN6), wspólny zasilacz PS24"}
-  TS10: {funkcja: termostat strefy podłogowej LS01.Z3, podl: "listwa LS01, 24 V"}
+  KL25: {funkcja: "k1 Gotowanie, k2 Nastrój, k3 Osłony jadalni, k4 Wietrzenie", podl: "styki NO do wejść 24 V; k1 i k2 na dwa moduły, wspólny zasilacz PS24"}
   KT10: {funkcja: ochrona szkła O1 (okno stałe), podl: "czujka zbicia szkła, linia Z10, 2 × 2 × 0,5"}
   KT11: {funkcja: kontaktron drzwi tarasowych O7, podl: linia Z11}
   DET04: {funkcja: czujka ciepła A2R, podl: "linia Z31, 12 V"}
@@ -1226,10 +1173,10 @@ podlaczenia:                # funkcja i sposób podłączenia punktów (uzupełn
   Ku4b: {kabel: C460 (nowy), przewod: "YDYp 3×1,5", dl_m: 2, od: Ku4a, podl: "230 V, przelotowo z Ku4a"}
   Ku3: {kabel: C089, przewod: "YDYp 3×2,5 (24 V DC)", dl_m: 15, od: R-AUT, podl: "24 V PWM z R-AUT (zasilacz LZ2); złącze w szafce KA-6"}
   Ku6: {kabel: C461 (nowy), przewod: "YDYp 3×1,5 (24 V DC)", dl_m: 8, od: R-AUT, podl: "24 V PWM z R-AUT; wyjście w ścianie płn. za szafką KK-1, h 240"}
-  TP05: {kabel: "—", przewod: "NTC w rurce Ø16", dl_m: "—", od: TS10, obwod: "— (24 V z LS)", rozdz: LS01, xy: [4010, -11170], ster: "→ TS10 wejście FS", funkcja: "czujnik podłogowy strefy LS01.Z3, wymienny", podl: "rurka osłonowa Ø16 z puszki TS10 między pętle, koniec zaślepiony"}
+  TP05: {kabel: "—", przewod: "NTC w rurce Ø16", dl_m: "—", od: LS01, obwod: "— (24 V z LS)", rozdz: LS01, xy: [4010, -11170], ster: "→ LS01 wejście FS strefy Z3", funkcja: "czujnik podłogowy strefy LS01.Z3, wymienny", podl: "rurka osłonowa Ø16 z szafki CO01 równolegle do rur, koniec zaślepiony"}
   KN-1.11: {kabel: C462 (nowy), przewod: "YDYp 4×1,5", dl_m: 12, od: R-AUT, obwod: RA-Q25, rozdz: R-AUT, ster: "przekaźnik prądowy PP-OK (próg 0,15 A na C095) → siłownik; stan → IO1.DI13", funkcja: "przepustnica nawiewu kompensacyjnego, otwarta tylko przy pracującym wentylatorze okapu", podl: "siłownik 230 V ze sprężyną zamykającą; styk NO przekaźnika PP-OK w R-AUT"}
   W-OK: {kabel: C463 (nowy), przewod: "YDYp 5×1,5", dl_m: 14, od: GN22, obwod: RA-Q25, rozdz: R-AUT, ster: "regulator w okapie; zasilanie przez K-OK", funkcja: "wentylator dachowy okapu 400–600 m³/h", podl: "puszka w poddaszu 2.07, wyłącznik serwisowy przy wentylatorze"}
-  KL26: {funkcja: "k1 robocze Ku1 (przytrzymanie: główne Ku4), k2 wyłącz kuchnię — przy wyjściu na taras", podl: "styki równolegle z KL25.k1 i k4, Cat.6"}
+  KL26: {funkcja: "k1 Gotowanie (przytrzymanie: cała kuchnia wył.), k2 wyłącz kuchnię — przy wyjściu na taras", podl: "styki równolegle z KL25.k1, Cat.6"}
   HA1: {funkcja: "główny tablet Home Assistant: sceny, osłony, jasność, ogrzewanie", podl: "RJ45 PoE; 230 V zakończone w puszce jako rezerwa"}
   GN81: {funkcja: "małe AGD półwyspu: opiekacz, blender", podl: "wtyczka; puszki na ścianie płd., przewód C466 w bruździe"}
   GN17: {funkcja: "stacja robota ok. 1,3 kW (mycie ciepłą wodą, suszenie)", podl: "wtyczka, pętla przewodu 1,2 m do wysunięcia płyty"}

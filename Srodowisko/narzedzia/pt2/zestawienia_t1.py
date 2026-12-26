@@ -211,7 +211,7 @@ def smart():
               'Moc z rezerwą WD1. Warunek dodatkowy +25% daje 390 W.',
               '46 z E13.2 oraz cztery sygnały pomocnicze.'])]+[
               ('SPD LAN',9,16,7,43.75,30,'U21. Zewnętrzne C201, C220–225, C309, C330. Skuteczna ochrona przy wprowadzeniu, ocena odległości do GSU.'),
-              ('INT-ORS',4,8,4,50,30,'Proponowane przekaźniki nr 1–4. W7 na płycie przez odrębny interfejs.'),
+              ('INT-ORS',5,8,3,37.5,30,'Proponowane przekaźniki nr 1–4 i 6. W7 na płycie przez odrębny interfejs.'),
               ('SAT OUT płyta',6,16,10,62.5,30,'SY01 dwa, SY02 jeden, W7 dwa, reset DET jeden. Obciążalność wg toru.')],color=DARK)
     sheet('16 RG','Rozdzielnica wspólna   /   1200 × 500 × 2350',
           'Kolejność od góry, osie od ±0,00. A po południowej stronie, B bliżej D3. E / A / R oznaczają grupy E14.1 / E14.2 / E14.3. Zachować rozdział neutralnych i źródeł oraz izolację SELV.',
@@ -257,6 +257,7 @@ def smart():
               ('OUT7','Płyta + interfejs','W7 zamknij','T1-06','Z34–41 → odcięcie do 15 s, Z49, brak otwarcia po restarcie.'),
               ('OUT8','Płyta + interfejs','W7 otwórz','T1-06','Wzajemna blokada kierunków, czas i krańcówki wg napędu. Ręczne obejście mechaniczne.'),
               ('OUT9','INT-ORS 4','PIR07 → RP1.DI11','C397/2','Oddzielny styk i oddzielna para.'),
+              ('OUT11','INT-ORS 6','KT09 → R-AUT IO2.DI12','w szafie','Drzwi tarasowe jadalni zamknięte = styk zwarty. Otwarte: żaluzja N7 nie zjeżdża (P-231).'),
               ('OUT10','Płyta + interfejs','Reset DET','lokalny','Wyłącznie po rozpoznaniu alarmu, zgodnie z DTR czujek 4-przewodowych.'),
               ('W7 stan','Odrębne tory','Z49 oraz RA DI07/08','C120','Krańcówki przez styki separowane. Rozbieżność stanów i brak domknięcia zgłaszane lokalnie.')])
     sheet('21 Osie IE','Osie punktów i interfejsów w 1.14',
@@ -316,7 +317,7 @@ def cabling():
        'C432':'Wyłącznie przez wejście AUX ze zgodną funkcją. Zabezpieczyć przepływ w ECO.',
        'C449':'Połączenie wewnętrzne sekcji N. Zweryfikować przypisanie obu WLZ.',
        'C450':'Połączenie wewnętrzne sekcji B1. Nie mostkować szyn neutralnych.',
-       'C074':'LS01 w garażu, strefa Z1, TS08 salon (P-214).',
+       'C074':'LS01 w garażu, strefa Z1, TS08 salon, ściana zachodnia (P-214, P-231).',
        'C433':'STOP rekuperacji z dedykowanego styku SATEL po uzgodnieniu scenariusza.'}
     wires=[]
     for k,r in KABLE.items():

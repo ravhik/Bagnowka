@@ -398,8 +398,6 @@ def sufit_i_osprzet(M, pora):
         if k!="TH03":
             for j in (-36,36):
                 RS.walec("Gniazdo", (y+j,z), 21, x+9,x+11,M["kaszmir"],"x")
-    x, y, z = P["PN3"]
-    RS.box("PN3", (XE - 12, y - 130, z - 85, XE, y + 130, z + 85), M["szklo_cz"], bevel=3)
 
 
 def scena(pora, opcje=()):

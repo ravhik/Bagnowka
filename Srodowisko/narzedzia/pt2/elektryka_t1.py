@@ -16,8 +16,8 @@ def channels():
         ('RG/IO2','DI06'):'UPS-OK W20, PowerWalker przez AS400, T1-15',
         ('RG/IO2','DO03'):'EVU z osobnego styku T1-07',('RG/IO2','DO04'):'SG-A, para C418',
         ('RG/IO2','DO05'):'SG-B, para C418',('RG/IO3','DO09'):'DOL przez separację',
-        ('R-AUT/IO1','DI09'):'CZ4 i KL-Sp równolegle',('R-AUT/IO1','DI05'):'KL25.1 i KL26.1',
-        ('R-AUT/IO1','DI06'):'KL25.4 i KL26.2, również RA PWM3 przez odseparowany styk',
+        ('R-AUT/IO1','DI09'):'CZ4 i KL-Sp równolegle',('R-AUT/IO1','DI05'):'KL25.1 i KL26.1, również RA PWM3',
+        ('R-AUT/IO1','DI06'):'KL26.2, również RA PWM3 przez odseparowany styk',
         ('R-AUT/IO2','DO09'):'GN30 poprzez stopień dopasowany do zabezpieczenia',
     }
     for r in io:
@@ -34,6 +34,8 @@ def channels():
                  ['R-AUT/IO2','DI10','Alarm tacy TD, przy SOL','T1-14b • odseparowany styk'],
                  ['R-AUT/IO1','DO12','DIM3.SW1 (J4)','T1, dwuklik KL10.1 wg P-158'],
                  ['R-AUT/IO1','DO13','Ku4','PT02'],['R-AUT/IO1','DI13','Stan KN-1.11','PT02'],
+                 ['R-AUT/IO1','DI14','KL25.4 wietrzenie','P-231'],['R-AUT/IO1','DI15','KL25.2, ściemnianie J1','P-231'],['R-AUT/IO1','DO15','Wietrzenie HV02, przekaźnik 24 V, C483','P-231'],
+                 ['R-AUT/IO2','DI11','KL25.3 osłony jadalni','P-231'],['R-AUT/IO2','DI12','KT09 z INT-ORS, blokada N7','P-231'],
                  ['R-AUT/IO2','DO10','GN84 przez przekaźnik 16 A','P-216'],['R-AUT/IO2','DO11','GN85 przez przekaźnik 16 A','P-216']])
     for name,d in C['pwm_t1'].items():
         for i,k in enumerate(d['kanaly'],1):rows.append([name,'CH%d'%i,k,'T1 do uzgodnienia z 1.09–11'])
@@ -60,7 +62,8 @@ def contacts(rows=None):
                       7:('RA-Q01','L1 • B10 / RA1','SW1 z tej samej fazy co L danego Shelly. Potwierdzić wersję 2PM.'),
                       9:('RA-Q01','L1 • B10 / RA1','DIM2.SW1 i LZ-S. Potwierdzić prąd załączenia LZ-S.'),
                       11:('RA-Q01','L1 • B10 / RA1','LZ-J i DIM3.SW1. Potwierdzić prąd załączenia LZ-J.'),
-                      13:('RA-Q01','L1 • B10 / RA1','Ku4 wg PT02. Sprawdzić rzeczywistą fazę RA1.')},
+                      13:('RA-Q01','L1 • B10 / RA1','Ku4 wg PT02. Sprawdzić rzeczywistą fazę RA1.'),
+                      15:('PS24-RA','24 V DC','Przekaźnik pośredni wietrzenia, styk bez napięcia do Option Box HV02 (C483, P-231).')},
         'R-AUT/IO2':{**{i:('PS24-RA','24 V DC','Sterowanie K-N%d. RA-Q06 poprzez blokadę sprzętową i ograniczenie czasu. Odwrócenie po zatrzymaniu.'%(5+i//2)) for i in [1,3,5,7]},
                      9:('PS24-RA','24 V DC','Przekaźniki do GN30 z RA-Q11 i GN84 z RA-Q05. GN31 stale, bez przekaźnika.'),
                      11:('PS24-RA','24 V DC','Przekaźnik do GN85 z RA-Q05, lampki świąteczne.')},

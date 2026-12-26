@@ -187,13 +187,40 @@ def io1(m, P, sp):
     output: out_{d[2:]}
     restore_mode: ALWAYS_ON
 """
+    t += """  - platform: output                       # DO15: przekaźnik pośredni 24 V, styk bez napięcia do puszki Option Box rekuperatora (C483)
+    name: "Wietrzenie — rekuperator na 3. biegu"
+    id: wietrzenie
+    output: out_15
+    restore_mode: ALWAYS_OFF
+    on_turn_on:                              # także po załączeniu z HA (wilgotność, CO₂): zawsze kończy się samo
+      - script.execute: koniec_wietrzenia
+    on_turn_off:
+      - script.stop: koniec_wietrzenia
+
+script:
+  - id: koniec_wietrzenia
+    mode: restart
+    then:
+      - delay: 30min
+      - switch.turn_off: wietrzenie
+"""
     lus = lambda s: f"    on_press:\n      - switch.turn_on: {s}\n    on_release:\n      - switch.turn_off: {s}\n"
     ob = lambda *l: "    on_press:\n" + "".join(f"      - light.turn_on: {x}\n" for x in l) + "    on_release:\n" + "".join(f"      - light.turn_off: {x}\n" for x in l)
     t += "\nbinary_sensor:\n"
     t += wej(sp, "M-IO", 1, "KL10.k1 — J1", "kl10_k1", lus("sw_j1")) + wej(sp, "M-IO", 2, "KL11.k1 — J1", "kl11_k1", lus("sw_j1"))
     t += wej(sp, "M-IO", 3, "KL24.k1 — S1", "kl24_k1", lus("sw_s1")) + wej(sp, "M-IO", 4, "KL24.k2 — S2", "kl24_k2", lus("sw_s2"))
-    t += wej(sp, "M-IO", 5, "KL25.k1 + KL26.k1 — robocze Ku1, przytrzymanie: główne Ku4", "kl25_k1", krotko_dlugo("light.toggle: ku1", "light.toggle: ku4"))      # KL26: styki równolegle na tych samych wejściach
-    t += wej(sp, "M-IO", 6, "KL25.k4 + KL26.k2 — wyłącz kuchnię", "kl25_k4", """    on_press:                                # Ku2, Ku3, Ku6 gasi ten sam styk podłączony do PWM1.IN6 — bez sieci
+    t += wej(sp, "M-IO", 5, "KL25.k1 + KL26.k1 — Gotowanie: Ku1 + Ku4, przytrzymanie: wyłącz kuchnię", "kl25_k1", krotko_dlugo("""if:
+              condition:
+                or:
+                  - light.is_on: ku1
+                  - light.is_on: ku4
+              then:
+                - light.turn_off: ku1
+                - light.turn_off: ku4
+              else:
+                - light.turn_on: ku1
+                - light.turn_on: ku4""", "light.turn_off: ku1\n          - light.turn_off: ku4"))      # KL26: styki równolegle na tych samych wejściach
+    t += wej(sp, "M-IO", 6, "KL26.k2 — wyłącz kuchnię", "kl26_k2", """    on_press:                                # Ku2, Ku3, Ku6 gasi ten sam styk podłączony do PWM1.IN6 — bez sieci
       - light.turn_off: ku1
       - light.turn_off: ku4
 """)
@@ -202,6 +229,14 @@ def io1(m, P, sp):
         t += wej(sp, "M-IO", n, f"{c} — obecność", c.lower(), ob(*l), "[delayed_off: 120s]", "    device_class: occupancy\n")
     t += wej(sp, "M-IO", 11, "TK01 — czopuch kominka < 60 °C", "tk01") + wej(sp, "M-IO", 12, "K-OK — okap zezwolony", "k_ok")
     t += wej(sp, "M-IO", 13, "PP-OK — okap pracuje, nawiew KN otwarty", "pp_ok", extra="    device_class: running\n")
+    t += wej(sp, "M-IO", 14, "KL25.k4 — Wietrzenie 30 min, przytrzymanie: koniec", "kl25_k4", krotko_dlugo("switch.turn_on: wietrzenie\n          - script.execute: koniec_wietrzenia", "switch.turn_off: wietrzenie"))
+    t += wej(sp, "M-IO", 15, "KL25.k2 — Nastrój: przytrzymanie ściemnia J1", "kl25_k2", """    on_multi_click:                          # krótko: Ku6 i Ku3 w PWM1, J1 dołącza przez HA (ha_automatyzacje.yaml); lustro na DIM2.SW1 tylko przy przytrzymaniu
+      - timing: [ON for at least 0.6s]
+        then:
+          - switch.turn_on: sw_j1
+    on_release:
+      - switch.turn_off: sw_j1
+""")
     t += "# Blokada okapu przy paleniu w kominku jest sprzętowa (TK01 NC w szeregu z cewką K-OK); Nawiew KN-1.11 otwiera przekaźnik prądowy PP-OK. DI11–DI13 służą wyłącznie do odczytu stanu.\n"
     return io(1, p, sp, t, "oświetlenie 1.09–1.14, zasilacze LED, odczyt blokady okapu")
 
@@ -211,6 +246,10 @@ def io2(m, P, sp):
     t = """
 globals:
   - id: wiatr_blokada
+    type: bool
+    restore_value: no
+    initial_value: "false"
+  - id: taras_zamkniety                      # brak sygnału z SATEL = drzwi traktowane jako otwarte, N7 nie zjedzie za wychodzącym
     type: bool
     restore_value: no
     initial_value: "false"
@@ -242,7 +281,7 @@ cover:
     for n in m.inst["napedy"]:
         i, fas = n["id"].lower(), "WIATR" in n["uwagi"]
         ruch = lambda kier, wc: "".join(f"{wc}- {x}\n" for x in (f"switch.turn_off: {i}_zal", "delay: 300ms", f"switch.turn_{kier}: {i}_kier", "delay: 300ms", f"switch.turn_on: {i}_zal"))
-        zam = ("      - if:\n          condition:\n            lambda: return !id(wiatr_blokada);\n          then:\n" + ruch("on", "            ") + f"          else:\n            - cover.stop: {i}\n") if fas else ruch("on", "      ")
+        zam = (f"      - if:\n          condition:\n            lambda: return !id(wiatr_blokada){' && id(taras_zamkniety)' if i == 'n7' else ''};\n          then:\n" + ruch("on", "            ") + f"          else:\n            - cover.stop: {i}\n") if fas else ruch("on", "      ")
         t += f"""  - platform: time_based                   # {n['opis']}; {n['obwod']}, {n['kabel']}
     name: "{n['id']} — {n['opis'].split(',')[0]}"
     id: {i}
@@ -259,6 +298,32 @@ cover:
     for nr, kl, g, ak in ((1, "KL11.k3", ("n7", "n8"), "open"), (2, "KL11.k4", ("n7", "n8"), "close"), (3, "KL24.k5", ("n5", "n6"), "open"), (4, "KL24.k6", ("n5", "n6"), "close")):
         t += wej(sp, "M-IO", nr, f"{kl} — {' + '.join(x.upper() for x in g)} {'otwórz' if ak == 'open' else 'zamknij'}, w ruchu: stop", kl.lower().replace(".", "_"),
                  "    on_press:\n" + "".join(f"      - if:\n          condition:\n            lambda: return id({x}).current_operation != esphome::cover::COVER_OPERATION_IDLE;\n          then:\n            - cover.stop: {x}\n          else:\n            - cover.{ak}: {x}\n" for x in g))
+    t += wej(sp, "M-IO", 11, "KL25.k3 — Osłony jadalni N7 + N8 w górę i w dół, w ruchu: stop", "kl25_k3", krotko_dlugo("""if:
+              condition:
+                lambda: return id(n7).current_operation != esphome::cover::COVER_OPERATION_IDLE || id(n8).current_operation != esphome::cover::COVER_OPERATION_IDLE;
+              then:
+                - cover.stop: n7
+                - cover.stop: n8
+              else:
+                - if:
+                    condition:
+                      lambda: return id(n8).position > 0.5f;   # kierunek według zasłony N8: żaluzję N7 może zatrzymać wiatr albo otwarte drzwi
+                    then:
+                      - cover.close: n7
+                      - cover.close: n8
+                    else:
+                      - cover.open: n7
+                      - cover.open: n8""", "cover.stop: n7\n          - cover.stop: n8"))
+    t += wej(sp, "M-IO", 12, "KT09 — drzwi tarasowe jadalni zamknięte (SATEL, styk przekaźnika)", "kt09", """    on_press:
+      - lambda: id(taras_zamkniety) = true;
+    on_release:                              # otwarcie w czasie opuszczania zatrzymuje żaluzję
+      - lambda: id(taras_zamkniety) = false;
+      - if:
+          condition:
+            lambda: return id(n7).current_operation == esphome::cover::COVER_OPERATION_CLOSING;
+          then:
+            - cover.stop: n7
+""")
     fas = [n["id"].lower() for n in m.inst["napedy"] if "WIATR" in n["uwagi"]]
     t += wej(sp, "M-IO", 5, "WIATR — WS02", "wiatr", "    on_press:\n      - lambda: id(wiatr_blokada) = true;\n" + "".join(f"      - cover.open: {x}\n" for x in fas) + "    on_release:\n      - lambda: id(wiatr_blokada) = false;\n",
              "[delayed_on: 1s, delayed_off: 15min]", "    device_class: safety\n")
@@ -376,15 +441,31 @@ def pwm1(P, sp):
     t = para("wy_j2", 1, 2) + para("wy_ku3", 4, 5) + glob("j2", "j3", "ku2")
     t += "\nlight:\n" + swiatlo("j2", "J2 — stopnie", "wy_j2") + swiatlo("j3", "J3 — zasłona HS", "ch3") + swiatlo("ku3", "Ku3 — cokoły", "wy_ku3") + swiatlo("ku2", "Ku2 — półwysep", "ch6") + swiatlo("ku6", "Ku6 — kącik kawowy", "ch7")
     t += "\nbinary_sensor:\n" + k(1, "KL10.k2 — J2", "kl10_k2", "j2") + k(2, "KL11.k2 — J3", "kl11_k2", "j3") 
-    t += k(3, "KL25.k2 — półwysep Ku2", "kl25_k2", "ku2")
-    t += wej(sp, "M-PWM", 5, "KL25.k3 — dekoracyjne Ku6, przytrzymanie: nocne Ku3 30 %", "kl25_k3", krotko_dlugo("light.toggle: ku6", """if:
-              condition:
-                light.is_on: ku3
+    t += wej(sp, "M-PWM", 3, "KL25.k1 + KL26.k1 — Gotowanie: Ku2 pełne, przytrzymanie: wyłącz LED kuchni", "kl25_k1", krotko_dlugo("""if:
+              condition:                     # przygaszony Ku2 (Nastrój, Kolacja) najpierw rozjaśnia się do pełna, razem z Ku1 i Ku4
+                lambda: return id(ku2).remote_values.is_on() && id(ku2).remote_values.get_brightness() > 0.9f;
               then:
-                - light.turn_off: ku3
+                - light.turn_off: ku2
               else:
-                - light.turn_on: {id: ku3, brightness: 0.3}"""))
-    t += wej(sp, "M-PWM", 6, "KL25.k4 + KL26.k2 — wyłącz kuchnię (24 V)", "kl25_k4", "    on_press:\n      - light.turn_off: ku2\n      - light.turn_off: ku3\n      - light.turn_off: ku6\n")
+                - light.turn_on: {id: ku2, brightness: 1.0}""", "light.turn_off: ku2\n          - light.turn_off: ku3\n          - light.turn_off: ku6"))
+    t += wej(sp, "M-PWM", 5, "KL25.k2 — Nastrój: Ku6 + Ku3 30 %, J1 przez HA", "kl25_k2", """    on_multi_click:                          # przytrzymanie obsługuje IO1.DI15 (ściemnianie J1)
+      - timing: [ON for at most 0.5s, OFF for at least 0.1s]
+        then:
+          - if:
+              condition:
+                or:
+                  - light.is_on: ku6
+                  - light.is_on: ku3
+              then:
+                - light.turn_off: ku6
+                - light.turn_off: ku3
+                - homeassistant.event: {event: esphome.nastroj_jadalni, data: {stan: "off"}}
+              else:
+                - light.turn_on: ku6
+                - light.turn_on: {id: ku3, brightness: 0.3}
+                - homeassistant.event: {event: esphome.nastroj_jadalni, data: {stan: "on"}}
+""")
+    t += wej(sp, "M-PWM", 6, "KL26.k2 — wyłącz kuchnię (24 V)", "kl26_k2", "    on_press:\n      - light.turn_off: ku2\n      - light.turn_off: ku3\n      - light.turn_off: ku6\n")
     t += wej(sp, "M-PWM", 4, "MW5 — schody", "mw5", """    on_press:                                # próg jasności ustawiony w czujniku; noc 22–6: 10 %, poza tym i bez zegara: 30 % (sceny E4B)
       - light.turn_on:
           id: j2
@@ -436,6 +517,22 @@ def sceny(m):
     return NAG.format(plik="ha_sceny.yaml") + "# Dołączyć w Home Assistant: scene: !include ha_sceny.yaml. Nazwy encji sprawdzić po adopcji urządzeń.\n" + yaml.dump(out, allow_unicode=True, sort_keys=False)
 
 
+def automatyzacje():
+    """Dodatki Home Assistant; bez nich działają wszystkie klawisze, brakuje tylko J1 po krótkim k2 i wietrzenia z czujników."""
+    A = [dict(id="nastroj_j1", alias="Nastrój: lampa nad stołem razem z LED kuchni", mode="restart",
+              triggers=[dict(trigger="event", event_type="esphome.nastroj_jadalni")],
+              actions=[{"if": [dict(condition="template", value_template="{{ trigger.event.data.stan == 'on' }}")],
+                        "then": [dict(action="light.turn_on", target=dict(entity_id="light.dim2_o1_j1"), data=dict(brightness_pct=60))],
+                        "else": [dict(action="light.turn_off", target=dict(entity_id="light.dim2_o1_j1"))]}]),
+         dict(id="wietrzenie_auto", alias="Wietrzenie: wilgotność lub CO₂ w strefie dziennej", mode="single",
+              description="TH03. Progi 65 % i 1000 ppm to założenie, ustawić po pierwszych tygodniach. Moduł kończy wietrzenie sam po 30 min; sprawdzenie co 30 min przedłuża je, gdy powietrze nadal jest złe.",
+              triggers=[dict(trigger="numeric_state", entity_id="sensor.th03_wilgotnosc", above=65, **{"for": "00:03:00"}),
+                        dict(trigger="numeric_state", entity_id="sensor.th03_co2", above=1000, **{"for": "00:05:00"}), dict(trigger="time_pattern", minutes="/30")],
+              conditions=[dict(condition="or", conditions=[dict(condition="numeric_state", entity_id="sensor.th03_wilgotnosc", above=65), dict(condition="numeric_state", entity_id="sensor.th03_co2", above=1000)])],
+              actions=[dict(action="switch.turn_on", target=dict(entity_id="switch.r_aut_io1_wietrzenie_rekuperator_na_3_biegu"))])]
+    return NAG.format(plik="ha_automatyzacje.yaml") + "# Dołączyć w Home Assistant: automation: !include ha_automatyzacje.yaml. Nazwy encji sprawdzić po adopcji urządzeń.\n" + yaml.dump(A, allow_unicode=True, sort_keys=False)
+
+
 def main():
     S.katalogi()
     m = Model()
@@ -443,7 +540,12 @@ def main():
     P, K = przydzial(m.inst), S.WYJ["auto"]
     w = kontrole(m, P, sp)
     pl = {"r-aut-io1.yaml": io1(m, P, sp), "r-aut-io2.yaml": io2(m, P, sp), "r-aut-pwm1.yaml": pwm1(P, sp), "r-aut-pwm2.yaml": pwm2(P, sp)}
-    for n, t in {**pl, "ha_sceny.yaml": sceny(m)}.items():
+    for n, t in pl.items():                                                      # `esphome config` nie sprawdza C++; resztka szablonu Pythona wychodziła dopiero w kompilacji
+        reszt = re.findall(r"\{'[^\n]*|\{(?!name}|friendly_name})[A-Za-z_]\w*(?:\[[^\]\n]*\])?\}", t)
+        w.append([n, "bez resztek szablonu", "; ".join(reszt[:3]) or "brak", "BŁĄD" if reszt else "OK"])
+    n7 = pl["r-aut-io2.yaml"].split("id: n7\n", 1)[-1].split("close_action:", 1)[-1].split("stop_action:", 1)[0]
+    w.append(["N7", "zjazd tylko przy zamkniętych drzwiach tarasowych", "warunek taras_zamkniety w close_action", "OK" if "&& id(taras_zamkniety)" in n7 else "BŁĄD"])
+    for n, t in {**pl, "ha_sceny.yaml": sceny(m), "ha_automatyzacje.yaml": automatyzacje()}.items():
         (K / n).write_text(t, encoding="utf-8", newline="\n")
     (K / "secrets.przyklad.yaml").write_text("# Skopiować do secrets.yaml i wpisać własne wartości (klucz API: 32 bajty base64). Pliku secrets.yaml nie przekazywać z dokumentacją.\n" + "".join(
         f'api_key_{u}: "WPISAC — openssl rand -base64 32"\nota_{u}: "WPISAC"\n' for u in ("io1", "io2", "pwm1", "pwm2")), encoding="utf-8")

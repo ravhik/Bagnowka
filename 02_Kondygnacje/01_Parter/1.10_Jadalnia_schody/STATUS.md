@@ -1,8 +1,8 @@
 # 1.10 — Jadalnia i schody
 
 - **Status ogólny:** `ZATWIERDZONE_BRAMKA_1_I_2` (opracowanie `P4 F` zintegrowane do projektu domu 18.12.2026)
-- **Bramka 1 — Funkcja 2D (`01_funkcja/`):** **ZATWIERDZONA** (`P4-02`, `P4-08`, `P4-11` w parach `.pdf` + `.dwg` + `23_rzut_P4_F.png`; spiżarnię pokazuje `F-1.13`) — stół dębowy rozkładany `200→340×100 cm` + 6 krzeseł, schody z ażurową czarną balustradą i dębową poręczą, zabudowa pod schodami `ZS` (z wnęką na stację robota Roborock `RB1` i panelem 8″ `HA1`).
-- **Bramka 2 — Wnętrze 3D (`02_wnetrze/`):** **ZATWIERDZONA** (komplet 7 ujęć dziennych i wieczornych z `P4 F`: `01_kuchnia_od_jadalni.png`, `02_kuchnia_i_schody.png`, `14_panel_tablet_wlacznik.png`, `16a_elewacja.png`, `17a_robot_jadalnia.png`, `17b_robot_wyjazd.png`, `22_wieczor_kolacja.png`).
+- **Bramka 1 — Funkcja 2D (`01_funkcja/`):** **ZATWIERDZONA** (`P4-02`, `P4-08`, `P4-11` w parach `.pdf` + `.dwg` + `23_rzut_P4_F.png`; spiżarnię pokazuje `F-1.13`) — stół dębowy rozkładany `200→340×100 cm` + 6 krzeseł, schody z ażurową czarną balustradą i dębową poręczą, zabudowa pod schodami `ZS` (z wnęką na stację robota Roborock `RB1` i włącznikiem `KL25`).
+- **Bramka 2 — Wnętrze 3D (`02_wnetrze/`):** **ZATWIERDZONA** (komplet 7 ujęć dziennych i wieczornych z `P4 F`: `01_kuchnia_od_jadalni.png`, `02_kuchnia_i_schody.png`, `14_panel_wlacznik.png`, `16a_elewacja.png`, `17a_robot_jadalnia.png`, `17b_robot_wyjazd.png`, `22_wieczor_kolacja.png`).
 - **Bramka 3 — Instalacje (`03_instalacje/`):** arkusze K1 niżej. Obwody i sceny oświetlenia: [P4-13](03_instalacje/P4-13_Oswietlenie_Sterowanie.pdf). Do potwierdzenia przy scalaniu: woda i odpływ robota `Z-4`. Klimatyzator `W3` na ścianie WC zostaje, dmucha w stronę salonu (P-198).
 - **Źródło geometrii SSOT:** `Srodowisko/dane/zabudowy.yaml`, `wyposazenie.yaml`, `architektura.yaml` (wariant `F`).
 - **Uwaga koordynacyjna:** przejście z `1.10`/`1.02` do `1.01 Wiatrołap` zamyka teraz zatwierdzona **przeszklona ścianka loftowa do sufitu (`E06`)** w czarnej ramie (spójna z czarną balustradą schodów i lampą nad półwyspem). Ostateczną decyzję dot. granicy płytek P1 / deski P2 w jadalni można ew. zweryfikować przy omawianiu Salonu `1.09`.
@@ -21,3 +21,8 @@
 - Gniazdo GN84 na lampki świąteczne włącza scena (P-216).
 - Obraz z furtki na panelu HA1, w miejscu WD1 sam przewód. Miski psa przy ścianie WC (P-221).
 - Mocowania bramek na dole i na górze schodów (P-218): [WZ-1](../../Wzmocnienia/WZ-1_Wzmocnienia_i_bramki.pdf).
+- Główny panel HA1 na ścianie WC od jadalni, 1450 mm nad podłogą. Przy schodach zostaje tylko włącznik KL25 (P-231).
+- KL25 ma cztery klawisze: Gotowanie, Nastrój, Osłony, Wietrzenie. Działają bez sieci, wyjątkiem jest lampa nad stołem po krótkim naciśnięciu Nastroju: włącza ją Home Assistant (P-231).
+- Żaluzja N7 nie zjeżdża przy otwartych drzwiach tarasowych (P-231).
+- Czujnik temperatury ukryty w puszce za zaślepką ze szczelinami, bez pokrętła (P-231): TS09 na ścianie WC. Strefa dzienna grzeje według średniej z TS08 i TS09, co listwa LS01 musi obsłużyć.
+- Programy sterowania: [SmartHome_ESPHome](03_instalacje/SmartHome_ESPHome). Skompilowane, nie sprawdzone na urządzeniach.

@@ -115,9 +115,9 @@ punkty:
     xyz: [3770, -11170, 925]
     grupa: T
     obwod: —
-    ster: GW-RP1 (RS-485); STOP ← SATEL OUT5 (C433)
-    kabel: [C301 C433, U/UTP Cat.6, '8']
-    funkcja: 'Rekuperator AHU: Modbus RTU + wejście STOP (pożar/kominek)'
+    ster: GW-RP1 (RS-485); STOP ← SATEL OUT5 (C433); WIETRZENIE ← R-AUT/IO1.DO15 (C483)
+    kabel: [C301 C433 C483, U/UTP Cat.6, '8']
+    funkcja: 'Rekuperator AHU: Modbus RTU + wejście STOP (pożar/kominek) + puszka Option Box z wejściem przełącznika (styk bez napięcia, przewód do 30 m)'
   DET08:
     xyz: [7300, -11800, 1516]
     grupa: T

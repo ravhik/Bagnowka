@@ -337,8 +337,8 @@ def punkty(d, opis=True):
 
 def etykiety_punktow(d, pts):
     """Etykiety punktów: przesunięcia dobrane ręcznie do układu S1."""
-    off = {'S1a': (0, 170), 'S1b': (0, -170), 'S2a': (0, -170), 'S2b': (0, 170), 'KL24': (220, 105), 'PN3': (-240, 0),
-           'GN14': (-280, 0), 'GN15': (-280, -120), 'GN16': (220, -60), 'GN59': (230, 0), 'TS08': (-255, -150), 'TH03': (230, 0),
+    off = {'S1a': (0, 170), 'S1b': (0, -170), 'S2a': (0, -170), 'S2b': (0, 170), 'KL24': (220, 105), 
+           'GN14': (-280, 0), 'GN15': (-280, -120), 'GN16': (220, -60), 'GN59': (230, 0), 'TS08': (255, -20), 'TH03': (230, 0),
            'TK01': (0, 170), 'PIR03': (-220, -60), 'DET06': (0, -170), 'LAN03': (-280, 30), 'HD02': (-245, 60),
            'KG1': (-240, 0), 'KG2': (-240, 0)}
     for k, x, y, lay in pts:
@@ -533,15 +533,13 @@ def rozwiniecie():
     d.t(X(SL+300), oz+2450, 'zasłona', 1.8, 90)
     kx = X(-12613)
     d.fill(box(kx, oz, kx+30, oz+H), SPIEK, 'W-ZABUDOWA', 18)
-    pn = {'PIR03': (*SA.punkty()['PIR03'][1:], 64, 116), 'PN3': (-13380, 1450, 160, 250), 'TS08': (-13590, 1500, 80, 80), 'GN14': (-14670, 300, 290, 80),
+    pn = {'PIR03': (*SA.punkty()['PIR03'][1:], 64, 116), 'GN14': (-14670, 300, 290, 80),
           'GN15': (-15350, 1200, 160, 80), 'LAN03': (*SA.punkty()['LAN03'][1:], 160, 80), 'HD02': (*SA.punkty()['HD02'][1:], 80, 80)}
     for nm, (y, z, w, h) in pn.items():
-        lay = 'T-SSWIN' if nm=='PIR03' else 'E-STEROWANIE' if nm in ('KL24', 'PN3') else 'T-AUTOMATYKA' if nm in ('TS08', 'HD02') else 'T-LAN' if nm == 'LAN03' else 'E-GNIAZDO'
+        lay = 'T-SSWIN' if nm=='PIR03' else 'E-STEROWANIE' if nm == 'KL24' else 'T-AUTOMATYKA' if nm == 'HD02' else 'T-LAN' if nm == 'LAN03' else 'E-GNIAZDO'
         ukryty = nm in ('GN15', 'HD02', 'GN14', 'LAN03')
         d.poly(box(X(y)-w/2, oz+z-h/2, X(y)+w/2, oz+z+h/2), lay, 35, **({'linetype': 'KRESKOWA'} if ukryty else {}))
     d.t(X(-13010), oz+2400, 'PIR03', 1.8, lay='T-SSWIN', b=True)
-    d.t(X(-13380)-280, oz+1450, 'PN3', 1.8, lay='E-STEROWANIE', b=True)
-    d.t(X(-13590), oz+1500+150, 'TS08', 1.8, lay='T-AUTOMATYKA', b=True)
     d.t(X(-14970), oz+390, 'za frontem GN14, LAN03', 1.8, lay='E-GNIAZDO', tlo=True)
     d.t(X(-14940), oz+1000, 'za ekranem GN15, HD02', 1.8, lay='E-GNIAZDO', tlo=True)
     d.r.wymiary([X(v) for v in (SL, C['kolumny']['y'][0]-kw/2, p['y'][0], t['os_y']-tw[0]/2, t['os_y'], t['os_y']+tw[0]/2, p['y'][1], C['kolumny']['y'][1]+kw/2, -12613)],

@@ -82,7 +82,7 @@ ciagi:
     panele:
       - {id: KB-KR, x: [2269, 2569], y: [-556, -550], z: [22, 78], mat: COK, opis: "kratka cokołowa 30 × 5,6 — powietrze do piekarnika"}
       - {id: KB-G, x: [2701, 2719], y: [-580, -564], z: [2222, 2780], mat: F4, opis: "bok blendy nad biegiem schodów — zamyka krawędź słupka"}
-  ZS:                        # P4: dębowa zabudowa schodów wg szkicu inwestora: panel z tabletem, garaż robota, szafa, moduł uniwersalny, końcówka
+  ZS:                        # P4: dębowa zabudowa schodów wg szkicu inwestora: panel z włącznikiem, garaż robota, szafa, moduł uniwersalny, końcówka
     nazwa: "Zabudowa pod schodami"
     pom: "1.10"
     pocz: [6480, -8596]
@@ -93,7 +93,7 @@ ciagi:
     frez: [890, 910]
     skos: {z0: 2236.05, spadek: 0.730769, z_max: 2780, listwa: F2}     # 19/26 równolegle do biegu, 1,2 cm pod spodem płyty
     moduly:
-      - {id: ZS-0, nr: "16", x: 0, szer: 240, uklad: PANI, wnetrze: HPL_C, kanal: 120, polka_z: 910, opis: "Stały panel 24: tablet 8″ i włącznik; za nim kanał instalacyjny 12 cm z zasilaczem LZ-J, głębiej schowek z dostępem z szafki obok", zawartosc: [{co: "kanał: zasilacz LZ-J, puszki"}, {co: "schowek boczny 22 × 84 × 110: papier, torby"}]}
+      - {id: ZS-0, nr: "16", x: 0, szer: 240, uklad: PANI, wnetrze: HPL_C, kanal: 120, polka_z: 910, opis: "Stały panel 24: włącznik KL25; za nim kanał instalacyjny 12 cm z zasilaczem LZ-J, głębiej schowek z dostępem z szafki obok", zawartosc: [{co: "kanał: zasilacz LZ-J, puszki"}, {co: "schowek boczny 22 × 84 × 110: papier, torby"}]}
       - {id: ZS-3, nr: "17", x: 240, szer: 600, uklad: SR, wnetrze: HPL_C, zawias: L, podzial: [890, 910], gl_polki: 560, opis: "Garaż robota: otwór 60 × 15 na całą szerokość, stacja na płycie wysuwnej; wyżej osobna szafka", otwor: [600, 150], polki: [], zawartosc: [{co: "stacja robota z opróżnianiem, myciem i suszeniem mopów; woda i odpływ"}, {co: "szafka wyżej: worki, filtry, narzędzia"}]}
       - {id: ZS-1, nr: "18", x: 840, szer: 600, uklad: SD, zawias: P, polki: [420, 800], polki_x: [300], gl_polki: 500, opis: "Szafa gospodarcza: odkurzacz, mop, deska do prasowania, półki na środki czystości", zawartosc: [{co: "odkurzacz pionowy na wieszaku (GN82), mop, deska do prasowania"}, {co: "środki czystości — zamykane przed dziećmi"}]}
       - {id: ZS-4, nr: "19", x: 1440, szer: 1200, uklad: UNI, przegroda: 600, gl_polki: 560, polki: [400, 680], hpl: 12, rama: {szer: 45, koniec: 1045}, opis: "Moduł uniwersalny 120: dziś szafka z półkami, w przyszłości wnęka na legowisko", zawartosc: [{co: "obuwie sezonowe, torby, plecaki"}, {co: "pojemniki na kółkach: dekoracje, zabawki"}]}

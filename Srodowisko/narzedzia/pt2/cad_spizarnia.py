@@ -50,7 +50,7 @@ def _mtekst(r, txt, pos, h, sc, al='MC', w='X-OPISY', gr=False, tlo=False, rot=0
 def _pk_113():
     out = {}
     for pid, a in pts.items():
-        if a[0] == '1.13' or pid in ('KL25', 'HA1'):
+        if a[0] == '1.13' or pid == 'KL25':
             out[pid] = {
                 'id': pid, 'pom': a[0], 'typ': a[1],
                 'x': a[2], 'y': a[3], 'z': a[4],
@@ -241,8 +241,7 @@ def _draw_el_overlay_113(r, sc, mode='funkcja', include_vent=True):
     r.tekst('KL-Sp h+1100' if mode == 'elektryka' else 'KL-Sp', (p['x'] - 60, p['y'] + 165), 1.4, sc, 'BR', 'E-STEROWANIE', gr=True, tlo=True)
 
     _sym_lacznik(r, 6570, -9615, sc, klaw=2, angle_deg=270)
-    _sym_czujnik(r, 6650, -9655, sc, code='HA', layer='T-AUTOMATYKA')
-    r.tekst('KL25 + HA1 (ZS-0, bez kolizji z pivotem!)', (6600, -9840), 1.4, sc, 'TC', 'E-STEROWANIE', gr=True, tlo=True)
+    r.tekst('KL25 (ZS-0)', (6600, -9840), 1.4, sc, 'TC', 'E-STEROWANIE', gr=True, tlo=True)
 
     if mode == 'elektryka':
         _sym_wypust24(r, 6040, -7920, sc)
@@ -328,7 +327,7 @@ def build_rzut_113():
         ('Martwe / zablokowane narożniki pod blatem (NW i NE)', '0 szt. (otwarta PB-U)', '0 szt.', 'OK'),
         ('Szuflady w spiżarni (wymaganie: tylko proste półki)', '0 szt.', '0 szt.', 'OK'),
         ('Światło przejścia drzwi pivotowych KB-2 (po Z-1)', '860 mm', '≥ 750 mm', 'OK'),
-        ('Odległość ogona drzwi pivotowych od KL25/HA1 / półwyspu', '720 mm / 954 mm', '≥ 100 / 750 mm', 'OK'),
+        ('Odległość ogona drzwi pivotowych od KL25 / półwyspu', '720 mm / 954 mm', '≥ 100 / 750 mm', 'OK'),
     ]
     y_t = r.tabela(
         356, y_t - 4,
@@ -609,7 +608,7 @@ def build_elektryka_113():
         ('O-OPRAWA', 'Oprawa sufitowa liniowa LED Sp1 (4000 K, oś x=4945)', 22, 54),
         ('O-LED', 'Profile LED 24 V: Sp2a (pod półką PE1 180 cm), Sp2b (ciągły pod półką PN0 od PW przez O11 do PE1)', 22, 47),
         ('E-GNIAZDO', 'Gniazda 230 V: GN29 (mikrofala PW-2 h+1340, Q27), GN28 (AirFryer, Q26), GN83 (blat E), GN27 (chłodziarka, Q08)', 22, 40),
-        ('E-STEROWANIE', 'Przyciski SELV 24 V: KL-Sp (strefa przy drzwiach, h+1100) + kontrola KL25/HA1 na ZS-0 (bez kolizji)', 22, 33),
+        ('E-STEROWANIE', 'Przyciski SELV 24 V: KL-Sp (strefa przy drzwiach, h+1100) + KL25 na ZS-0', 22, 33),
         ('T-AUTOMATYKA', 'Czujnik obecności CZ4 (24 V → Sp1+Sp2) + czujka ciepła SATEL DET03 (Z30)', 22, 26),
     ]:
         r.p.add_line((lx, ly + 1.0), (lx + 10, ly + 1.0), dxfattribs={'layer': lay, 'lineweight': 35})
@@ -644,7 +643,7 @@ def build_elektryka_113():
     uw_e = (
         'KOORDYNACJA Z DRZWIAMI PIVOTOWYMI I OBWODAMI (V4):\n'
         '1. Mikrofalówka na półce PW-2 (RA-Q27, GN29 h+1340) i AirFryer w rogu NE (RA-Q26, GN28) pracują na dwóch niezależnych obwodach B16.\n'
-        '2. Drzwi pivotowe KB-2 (oś x=5639, ogon 240 mm) kończą się 720 mm przed panelem ZS-0 — włącznik KL25 i tablet HA1 zostają bez zmian.\n'
+        '2. Drzwi pivotowe KB-2 (oś x=5639, ogon 240 mm) kończą się 720 mm przed panelem ZS-0 — włącznik KL25 zostaje bez zmian.\n'
         '3. Przycisk KL-Sp (h+1100, x=4620) na ścianie w strefie wejściowej działa równolegle z czujnikiem obecności CZ4 (IO1.DI09).'
     )
     r.pakapit(uw_e, 356, y_t - 5, 228, 1.85)

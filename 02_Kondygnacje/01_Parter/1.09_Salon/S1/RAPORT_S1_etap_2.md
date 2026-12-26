@@ -47,7 +47,7 @@ Nastawy są propozycją do uruchomienia. Dla filmu zalecam zacząć od minimum S
 
 | Wpis | Zmiana | Odpowiedzialność i stan |
 |---|---|---|
-| S1-01 | PIR03 ze ściany za sofą do naroża TV, KL24 od PN3 do SZ4. Bez zmiany wejść ani Z24. | Decyzja inwestora 22.12. Punkty w bazie. Próby instalatora SSWiN i automatyki pozostają otwarte. |
+| S1-01 | PIR03 ze ściany za sofą do naroża TV, KL24 ze ściany TV do SZ4. Bez zmiany wejść ani Z24. | Decyzja inwestora 22.12. Punkty w bazie. Próby instalatora SSWiN i automatyki pozostają otwarte. |
 | S1-02 | Zamiast cokołu szafka wisząca. Obniżony panel, mat mineralny, dwie ramki tekstylne. | Inwestor zaakceptował koncepcję. Konstruktor i stolarz sprawdzają kotwy oraz obciążenie. |
 | S1-03 | S1a na oś owalu, S2 po 850 od nawiewu, S2 na DIM2.O2 zgodnie z wykazem rozdzielnicy, S4 za panelem. | Punkty i charakterystyki w bazie. DIM2 wykorzystuje 2 z 2 wyjść. Dla rezerwy ≥30% konieczna koordynacja dodatkowego modułu z projektantem rozdzielnicy. Scen nie wgrano do urządzeń. |
 | S1-04 | HD02 i GN15 rozsunięte z 20 do 900 mm. LAN03 odsunięty od przegrody. GN59 ponad oparciem. DET06 odsunięty od rzutu wkładu do ok. 1567 mm. | Zmiany koordynacyjne do potwierdzenia przez WE i SSWiN. Rezerwa subwoofera w RTV, dodatkowe gniazdo GN-SUB poza bazą do wyboru sprzętu i lokalizacji. |

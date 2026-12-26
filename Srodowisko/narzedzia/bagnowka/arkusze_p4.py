@@ -78,13 +78,13 @@ def p01(m):
     wstaw(r, "12c_spizarnia_i_piekarnik_otwarte", 306, 386, 92, "Spiżarnia i piekarnik otwarte jednocześnie")
     x, w = 404, 180
     wi = [["Półwysep", "240 × 100, 3 hokery, bok z konglomeratu do posadzki na ucios 45°, od hokerów dąb"], ["Materiały", "kaszmir do końca słupka piekarnika, dąb od pierwszego modułu pod schodami, jeden ciemny cokół"], ["Drzwi spiżarni", "skrzydło 90 cm w licu frontów, do tunelu; w przejściu dębowe półki na przyprawy i oleje"], ["Piekarnik", "NEFF Slide&Hide: drzwi chowane pod komorę, droga obok 75 cm"],
-          ["Lodówka", "bez ingerencji w ścianę; cofnięcie o 10,5 cm czeka na zgodę"], ["Stół", "oś 8,25 m; pas 120 cm między hokerami a stołem"], ["Robot", "garaż z otworem 60 × 15, wyjazd wolny na 3,48 m"], ["Moduł uniwersalny", "120 cm: dziś szafka, w przyszłości wnęka na legowisko 100 × 70"], ["Sterowanie", "4 + 2 klawisze i jeden tablet; światło działa bez sieci"]]
+          ["Lodówka", "bez ingerencji w ścianę; cofnięcie o 10,5 cm czeka na zgodę"], ["Stół", "oś 8,25 m; pas 120 cm między hokerami a stołem"], ["Robot", "garaż z otworem 60 × 15, wyjazd wolny na 3,48 m"], ["Moduł uniwersalny", "120 cm: dziś szafka, w przyszłości wnęka na legowisko 100 × 70"], ["Sterowanie", "4 + 2 klawisze, główny panel na ścianie WC; światło działa bez sieci"]]
     y = r.tabela(x, 386, [("", 34), ("Rozwiązanie", w - 34)], wi, 2.3, 1.3, "CO PRZYJĘTO")
     q = scen()
     zle = [z for z in q if not z["P4 bez zgody ocena"].startswith("OK")]
     y = uwagi(r, x, y - 4, w, [f"Sprawdzono {len(q)} codziennych i świątecznych sytuacji. Bez zgód projektantów {len(q) - len(zle)} z {len(q)} mieści się w wymaganiach.",
                                "Wyjątek: wejście z zakupami do spiżarni ma 70 cm zamiast 75 cm. Przyczyną jest otwór 80 cm z projektu budowlanego. Po zgodzie na otwór 95 cm przejście ma 85 cm i wszystkie sytuacje są spełnione."], 2.4, tytul="ERGONOMIA", odst=1.2)
-    y = uwagi(r, x, y - 3, w, ["Zmiany wymagające podpisu projektanta branżowego są w osobnym rejestrze P4-15: rekomendacja, bezpieczna alternatywa i termin. Dwie warto uzgodnić najpierw: otwór drzwi spiżarni (Z-1) i pion S1 (Z-3)."], 2.4, tytul="ZGODY", odst=1.2)
+    y = uwagi(r, x, y - 3, w, ["Zmiany wymagające podpisu projektanta branżowego są w osobnym rejestrze P4-15: rekomendacja, bezpieczna alternatywa i termin. Najpierw warto uzgodnić otwór drzwi spiżarni (Z-1)."], 2.4, tytul="ZGODY", odst=1.2)
     h = (len(ARKUSZE) + 1) // 2
     r.tabela(x, y - 4, [("Arkusz", 16), ("Treść", 72)], [list(a) for a in ARKUSZE[:h]], 2.1, .9, "ARKUSZE")
     r.tabela(x + 92, y - 4, [("Arkusz", 16), ("Treść", 72)], [list(a) for a in ARKUSZE[h:]], 2.1, .9, " ")
@@ -122,13 +122,15 @@ def p02(m):
     for e in ("J-STOL", "J-KRZ1", "J-KRZ2", "J-KRZ3", "J-KRZ4", "J-KRZ5", "J-KRZ6"):
         r.linie(m.el(e).ob.obrys("z").boundary, "W-MEBLE", lineweight=18)
     for i in ("KB-3", "ZS-0", "ZS-4", "ZS-6"):                                # moduły niższe niż cięcie albo zasłonięte — sam obrys
-        g = m.el(i).ob.obrys("z")
+        e = next((e for e in m.elementy if e.id == i), None)
+        if e is None: continue                                                # KB-3 usunięta w spiżarni v4
+        g = e.ob.obrys("z")
         r.linie((g.convex_hull if i != "ZS-6" else box(9120, -9615, 9403, -9596)).boundary, "W-ZABUDOWA", lineweight=25)
     r.linia((8520, -9596), (8520, -9036), "A-NAD", lineweight=18)
     r.linie(box(7020 - 210, -12900, 7020 + 210, -9616).boundary, "K-STREFA", linetype="KRESKOWA")
     r.tekst("wolny pas robota 42 cm", (7020, -12450), 1.9, s, "MC", "K-STREFA", rot=90, tlo=True)
-    for t, p, kk in ((["O1 FIX 170 × 137"], (2300, -11500), [180]), (["O7 100 × 230"], (3900, -13560), [270, 250]), (["O6 HS 300 × 230"], (6900, -13560), [270]), (["T-0.2 żelbet (Z-8)"], (2600, -8900), [110, 120, 105, 130]), (["O11 — EI 30 (Z-5)"], (5140, -6900), [80, 90, 70]), (["pion S1 (Z-3)"], (4540, -8760), [60, 75, 45]),
-                     (["KL26 h 110"], (3200, -13180), [60, 80, 100]), (["KL25 i tablet"], (6600, -9620), [250, 270, 290]), (["bok z konglomeratu"], (5000, -10790), [70, 90, 110]), (["bieg schodów nad zabudową"], (8900, -9000), [60, 45, 30])):
+    for t, p, kk in ((["O1 FIX 170 × 137"], (2300, -11500), [180]), (["O7 100 × 230"], (3900, -13560), [270, 250]), (["O6 HS 300 × 230"], (6900, -13560), [270]), (["T-0.2 żelbet (Z-8)"], (2600, -8900), [110, 120, 105, 130]), (["O11 — EI 30 (Z-5)"], (5140, -6900), [80, 90, 70]),
+                     (["KL26 h 110"], (3200, -13180), [60, 80, 100]), (["KL25"], (6600, -9620), [250, 270, 290]), (["bok z konglomeratu"], (5000, -10790), [70, 90, 110]), (["bieg schodów nad zabudową"], (8900, -9000), [60, 45, 30])):
         r.opis(t, p, s, 1.8, "X-OPISY", 7, None, kier=kk, tlo=True, maxr=60)
     r.polnoc(364, 78, 5)
     r.podzialka(250, 58, 25, 3)
@@ -159,7 +161,7 @@ def p03(m):
     wi = [["Granica materiałów", "x 6,48 — koniec kuchni i początek skosu. W P3 dąb zaczynał się przed piekarnikiem: słupek urządzenia wyglądał jak część schodów, a kaszmir kończył się przypadkowo na drzwiach"], ["Piekarnik w kaszmirze", "czarne szkło lodówki i piekarnika leży na jednym jasnym tle; dąb zostaje spokojną płaszczyzną schodów"],
           ["Dąb w kuchni", "wraca w trzech miejscach: wnęka na filiżanki, półki w przejściu, półwysep od hokerów"], ["Usłojenie", "pionowe, liście okleiny kolejno z jednego pakietu od ZS-0 do ZS-6; front nad i pod frezem z jednego arkusza"], ["Cokół", "ciemny greige na całej długości; bez kratki w innym kolorze"], ["Skos", "jedna prosta równoległa do biegu, listwa dębowa 8 cm zamyka krawędź"]]
     y = r.tabela(x, 386, [("Decyzja", 34), ("Uzasadnienie", w - 34)], wi, 2.1, 1.1, "KOMPOZYCJA")
-    wi = [["Piekarnik do sufitu, kaszmir", "jak na szkicu"], ["Wąski panel z tabletem i włącznikiem", "jak na szkicu, 24 cm"], ["Stacja robota, otwór przy posadzce", "jak na szkicu, 60 cm"], ["Szafa gospodarcza", "jak na szkicu, 60 cm"], ["Legowisko w przyszłości", "jak na szkicu, 120 cm"], ["Mała końcówka", "stały klin 28 cm"], ["Ciągły skos i cokół", "jak na szkicu"]]
+    wi = [["Piekarnik do sufitu, kaszmir", "jak na szkicu"], ["Wąski panel z włącznikiem", "24 cm, tablet na ścianie WC"], ["Stacja robota, otwór przy posadzce", "jak na szkicu, 60 cm"], ["Szafa gospodarcza", "jak na szkicu, 60 cm"], ["Legowisko w przyszłości", "jak na szkicu, 120 cm"], ["Mała końcówka", "stały klin 28 cm"], ["Ciągły skos i cokół", "jak na szkicu"]]
     y = r.tabela(x, y - 5, [("Szkic inwestora (od lewej)", 84), ("Projekt", w - 84)], wi, 2.1, 1.0, "ZGODNOŚĆ ZE SZKICEM")
     y = uwagi(r, x, y - 3, w, ["Kolor kaszmiru wybrać z próbki na miejscu, przy świetle 3000 K i dziennym: NCS S 2505-Y30R jest punktem wyjścia, nie zamówieniem."], 2.1) - 3
     DET = [("Frez chwytowy w froncie 19", [(affinity.scale(Polygon([(0, 0), (19, 0), (19, 20), (8, 20), (8, 40), (19, 40), (19, 60), (0, 60)]), -1, 1, origin=(9.5, 0)), DAB)], [("y", (0, 20, 40, 60), -8, 0, 1), ("x", (0, 11, 19), -8, 0, -1)], "linia +0,90: szuflady, garaż, szafy"),
@@ -303,28 +305,28 @@ PIEK = [("NEFF B54CR31N0 (N 70)", "Slide&Hide", "58,5–59,5 × 56–56,8 × 55"
 
 
 def p06(m):
-    r = ark("P4-06", "Słupek piekarnika i panel sterowania", "Piekarnik z drzwiami chowanymi pod komorę; obok stały panel z tabletem i włącznikiem, który nigdy się nie otwiera", "1:20, 1:10", m)
+    r = ark("P4-06", "Słupek piekarnika i panel sterowania", "Piekarnik z drzwiami chowanymi pod komorę; obok stały panel z włącznikiem, który nigdy się nie otwiera", "1:20, 1:10", m)
     s = 20
     T = (0, 0)
     przek(r, m, T, s, "Przekrój przez słupek piekarnika, x 6,18", (6180, -10400), 90, 1650, 420, [0, 100, 495, 890, 910, 1505, 2200, 2780, 2800], [785, 1344, 1385, 1425], [((1395, 2500), 2560, "blenda: za nią bieg schodów"), ((1100, 2050), 2080, "klapa: mikser, waga, formy"), ((1100, 1200), 1250, "piekarnik +0,91…+1,51"), ((1405, 1000), 1010, "szczelina 40 za korpusem"),
           ((900, 700), 720, "naczynia żaroodporne"), ((900, 300), 420, "blachy do ciast"), ((835, 50), 150, "kratka cokołowa 30 × 5,6")], xo=1780)
     r.rzutnia(24, 204, 186, 182, (T[0] + 1500, 1335), s)
     T, s = (10000, 0), 10
-    _rozw(r, m, "Pn", T, s, pomy=(), opis_pkt=False, lancuch_pkt=False, otwieranie=False, tytul=False, dol=(), piony=[[0, 890, 910, 1100, 1440, 1505]], rzedne=[])
-    for p, t, yy in (((900, 1440), "tablet 8″ PoE, środek h 144", 1560), ((900, 1100), "włącznik 4 klawisze, h 110", 1180), ((900, 900), "frez biegnie przez panel", 770), ((480, 1480), "góra szkła piekarnika = góra tabletu", 1680)):
+    _rozw(r, m, "Pn", T, s, pomy=(), opis_pkt=False, lancuch_pkt=False, otwieranie=False, tytul=False, dol=(), piony=[[0, 890, 910, 1100, 1505]], rzedne=[])
+    for p, t, yy in (((900, 1100), "włącznik 4 klawisze, h 110", 1180), ((900, 900), "frez biegnie przez panel", 770)):
         r.odnosnik((T[0] + p[0], p[1]), (T[0] + 1200, yy), t, s, 2.1)
     r.rzutnia(214, 238, 186, 148, (T[0] + 760, 1090), s)
     r.pt("Panel sterowania   1:10", 214, 387.5, 2.6, gr=True)
-    wstaw(r, "14_panel_tablet_wlacznik", 214, 232, 186, "Osprzęt w jednej osi x 6,60, w licu zabudowy")
-    okno_poz(r, m, 1440, (5860, -9760, 7340, -8560), (60000, 0), 10, 24, 70, "Rzut na wysokości tabletu: kanał instalacyjny 12 cm", zapas=(0, 0, 200, 0))
-    for t, p, kk in ((["piekarnik"], (6180, -9300), [90]), (["kanał: puszki, LZ-J"], (6560, -9470), [80, 60]), (["schowek"], (6600, -9000), [90]), (["szafka nad garażem"], (7000, -9100), [90]), (["tablet 8″"], (6600, -9620), [270])):
+    wstaw(r, "14_panel_wlacznik", 214, 232, 186, "Włącznik w osi x 6,60, w licu zabudowy")
+    okno_poz(r, m, 1440, (5860, -9760, 7340, -8560), (60000, 0), 10, 24, 70, "Rzut na wysokości 1,44: kanał instalacyjny 12 cm", zapas=(0, 0, 200, 0))
+    for t, p, kk in ((["piekarnik"], (6180, -9300), [90]), (["kanał: puszki, LZ-J"], (6560, -9470), [80, 60]), (["schowek"], (6600, -9000), [90]), (["szafka nad garażem"], (7000, -9100), [90])):
         r.opis(t, (p[0] + 60000, p[1]), 10, 2.0, "X-OPISY", 2, None, kier=kk, tlo=True, maxr=60, gr1=False)
     r.wymiary([q + 60000 for q in (5880, 6480, 6720, 7320)], -9700, 10, "x", -9625, strona=-1)
     x, w = 404, 180
     y = r.tabela(x, 386, [("Model", 48), ("Drzwi", 22), ("Nisza S × W × G [cm]", 52), ("kg", 14), ("Cena PL [zł]", w - 136)], [list(p) for p in PIEK], 2.1, 1.1, "PIEKARNIK — MODELE SPRAWDZONE")
     wi = [["Wymiar urządzenia", "59,5 × 59,6 × 54,8 cm (karta BSH B54CR31N0B)"], ["Wysokość", "spód +0,91, środek komory ok. +1,15: blachę wyjmuje się na wysokości łokcia"], ["Przejście", "75 cm obok osoby przy otwartym piekarniku; ze zwykłą klapą 37 cm (P3)"], ["Blat obok", "odkładanie na półwysep: 117 cm, jeden krok w bok"], ["Wentylacja", "kratka w cokole 30 × 5,6, szczelina 4 cm za korpusem, wylot 2 cm pod sufitem nad blendą"], ["Zasilanie", "GN21 za dolną szufladą, obwód Q22 B16; przewód bez wtyczki — wtyczkę zakłada instalator"], ["Boki", "płyta 18 mm z folią odbijającą ciepło od strony schowka z przyprawami"]]
     y = r.tabela(x, y - 5, [("", 32), ("Wymagania i ergonomia", w - 32)], wi, 2.1, 1.1)
-    wi = [["Tablet", "8″, zasilany PoE, ok. 200 × 125 × 38 mm (ref. ALLNET UD8RK3566A11, EVI-YZ08P); po bokach zostaje po 2 cm. Wpuszczony w licu panelu, w ramce montażowej"], ["Dlaczego 8″", "10″ ma ok. 25 cm szerokości — nie mieści się w panelu 24 cm, a szerszy panel zabrałby miejsce robotowi"], ["Włącznik", "24 V, piaskowy mat, piktogramy grawerowane; 34 cm pod tabletem, w tej samej osi"], ["Kanał za panelem", "12 cm: puszki, zasilacz LZ-J, przewody; oddzielony od garażu robota płytą HPL"], ["Dostęp", "panel na 6 zaczepach, zdejmowany do przodu; tablet i włącznik na wtykach"]]
+    wi = [["Włącznik", "24 V, piaskowy mat, piktogramy grawerowane: garnek, lampa, żaluzja, wiatrak"], ["Kanał za panelem", "12 cm: puszki, zasilacz LZ-J, przewody; oddzielony od garażu robota płytą HPL"], ["Dostęp", "panel na 6 zaczepach, zdejmowany do przodu; włącznik na wtyku"]]
     y = r.tabela(x, y - 5, [("", 32), ("Panel ZS-0", w - 32)], wi, 2.1, 1.1)
     uwagi(r, x, y - 3, w, ["Ceny: Morele 5 699 zł, PickAShop 3 603–4 658 zł (odczyt 2026-12-14; najniższa z zagranicznego sklepu). Przed zamówieniem słupka potwierdzić model i instrukcję montażu."], 2.1)
     wstaw(r, "12c_spizarnia_i_piekarnik_otwarte", x, 226, w, "Otwarty piekarnik nie blokuje wejścia do kuchni ani do spiżarni")

@@ -28,3 +28,4 @@ G3 wymaga uzgodnienia branżowego.
 
 - Gniazdo agregatu AGR na elewacji zachodniej (P-217).
 - Mycie łap psa przy zlewie ZG2 z ciepłą wodą (P-221). Rzeczy sezonowe na regale G03 (P-223).
+- Czujnik temperatury ukryty w puszce za zaślepką ze szczelinami, bez pokrętła (P-231): TS17 na ścianie wewnętrznej, z dala od bramy.

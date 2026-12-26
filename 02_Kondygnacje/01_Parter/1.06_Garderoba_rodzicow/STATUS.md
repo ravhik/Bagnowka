@@ -20,7 +20,7 @@
 Zostają murowane: SW14 (do łazienki 1.05) i SW15 przy łazience (y −11,12…−9,90).
 
 ## Zabudowa
-- **ZG-W** (gr. 100: 18 + 64 + 18) od przejścia, dąb F2, kieszeń drzwi kasetowych 800 × 2100 (światło 760), lustro, puszka TS06 w przestrzeni 64 mm.
+- **ZG-W** (gr. 100: 18 + 64 + 18) od przejścia, dąb F2, kieszeń drzwi kasetowych 800 × 2100 (światło 760), lustro.
 - **ZG-S** (gr. 60: 18 + wełna 24 + 18) od sypialni, plecy G01.
 - **G01** (płd.) 2060 × 600, otwarta: drążki podwójne | drążek długi | 4 szuflady F4 + półki, LED Ga2.
 - **G02** (płn.) 2060 × 600, otwarta: półki na buty | 4 szuflady + półki | drążek długi, LED Ga1.
@@ -31,3 +31,7 @@ Zostają murowane: SW14 (do łazienki 1.05) i SW15 przy łazience (y −11,12…
 - Woda, kanalizacja i rekuperacja: [IS-1.06 K1](03_instalacje/IS-1.06_K1_Woda_Kanalizacja_Rekuperacja.pdf). Trasy z tego arkusza są nadrzędne.
 - Elektryka i Smart Home: [IE-1.06 K1](03_instalacje/IE-1.06_K1_Elektryka_SmartHome.pdf), komplet punktów.
 - Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).
+
+## Decyzje inwestora · 26.12.2026
+
+- Czujnik TS06 przeniesiony ze ściany meblowej do murowanej ściany SW15 od strony sypialni (P-231).

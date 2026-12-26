@@ -47,3 +47,8 @@
 - Klimatyzacja: jednostka W2 nad drzwiami D-1.07. Arkusze [IS-K1](../../Klimatyzacja/IS-K1_Klimatyzacja_parter.pdf), [IS-K2](../../Klimatyzacja/IS-K2_Klimatyzacja_poddasze.pdf), [IS-K3](../../Klimatyzacja/IS-K3_Klimatyzacja_detale.pdf).
 - Elektryka i Smart Home: [IE-1.07 K1](03_instalacje/IE-1.07_K1_Elektryka_SmartHome.pdf), komplet punktów.
 - Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).
+
+## Decyzje inwestora · 26.12.2026
+
+- Tablet PN2 usunięty razem z przewodem, bez zaślepki (P-231).
+- Czujnik temperatury ukryty w puszce za zaślepką ze szczelinami, bez pokrętła (P-231): TS06 w murowanej ścianie SW15.

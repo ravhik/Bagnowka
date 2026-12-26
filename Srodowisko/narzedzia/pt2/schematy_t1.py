@@ -186,13 +186,13 @@ def electric():
         'RG-Q36 • B1 / SAT-AC, C341, trafo 75 VA',
         'Zasilanie SAT / 17 Ah po bilansie, test 12 h',
         'SY01 i SY02 / OUT1–3, bez napędu W7',
-        'PIR02, PIR06, PIR07 / ORS 1, 3 i 4 do RPral i RP1',
+        'PIR02, PIR06, PIR07 / ORS 1, 3 i 4 do RPral i RP1; KT09 / ORS 6 do IO2',
         'DET01–08 • 24 h / ORS 2 do HV02 przez C433',
         'T1-KD / osobny bufor, C292 i C293'],violet,'T-SSWIN','20 V AC|x|x|x|x')
     row(7,'Autonomia   /   test z odłączonym serwerem, Internetem i siecią LAN',[
         'L0 • PG2 / Ł-T1 bez sterownika, RA-Q02',
         'L1 • PG1 / CZ5 → RA IO1.DI10 → DO05',
-        'LS01 w 1.15 / TS01, 08, 09, 10, 17 → 8 × NO',
+        'LS01 w 1.15 / TS01, 08, 09, 17 → 8 × NO',
         'Blokada chłodu / punkt rosy i zawór NC',
         'Rejestracja / kamery i NVR w VLAN 40',
         'HA i MQTT / osobny host SSD, kopia na NAS'],aqua,'T-AUTOMATYKA','x|x|x|x|x')

@@ -56,7 +56,7 @@ ZESTAWIENIE = [  # nr, element, wymiary [mm], materiał i uwagi
     (11, 'Maskownica karnisza', '3970 × 160 × 150', 'od ściany do ściany, karnisz 2-szynowy (zasłona zaciemniająca + firana w przyszłości), napęd N4, LED SM4 ściemniany'),
     (12, 'Zasłony zaciemniające', 'pakiety 555 i 640', 'len + podszewka blackout, pakiety poza światłem okna O4'),
     (13, 'Dywan', '2400 × 2950', 'wełna, ton jasny greige'),
-    (14, 'Ściana meblowa ZG-W', 'gr. 100 (18 + 64 + 18)', 'zamiast SW15 przy garderobie: fornir dąb F2 od przejścia, kieszeń drzwi 800, lustro; puszka TS06 w przestrzeni 64'),
+    (14, 'Ściana meblowa ZG-W', 'gr. 100 (18 + 64 + 18)', 'zamiast SW15 przy garderobie: fornir dąb F2 od przejścia, kieszeń drzwi 800, lustro; czujnik TS06 w murowanej SW15'),
     (15, 'Ściana meblowa ZG-S', 'gr. 60 (18 + 24 wełna + 18)', 'zamiast SW16: od sypialni boazeria BZ, od garderoby plecy G01; uszczelka akustyczna przy stropie i ścianach'),
     (16, 'Drzwi do garderoby', '800 × 2100, światło 760', 'kasetowe (wytyczna) bezprzylgowe dąb F2, kaseta meblowa z domykiem w ZG-W — system do doboru'),
     (17, 'Zabudowa G01 (płd.)', '2060 × 600 × 2780', 'otwarta, dąb jasny: drążki podwójne | drążek długi | 4 szuflady F4 + półki; LED Ga2 pod półkami'),

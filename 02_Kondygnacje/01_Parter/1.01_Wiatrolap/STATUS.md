@@ -7,7 +7,7 @@
   - `06_Wiatrolap_101.png`
   - `06b_Wiatrolap_Zabudowa_W3.png`
 - **Bramka 3 — Instalacje (`03_instalacje/`):** **SKOORDYNOWANA POKOJOWO — ROZDZIELONA BRANŻOWO (DO SCALENIA DOMU)**:
-  - Elektryka i Smart Home: `IE-1.01_1.12_Elektryka_SmartHome.{pdf,dwg}` (1:20) — oś sufitu `x=10700`, `GN1` pod konsolą, `KN-P1` w strefie bezpiecznej, `W-K2` (d. `GN86`) wyłącznie jako wypust kablowy 24 V DC bez gniazda 230 V, `KL1`/`TS01` przy `Dz1`, `PIR01` w narożniku N-E, `MAN01` w szafie `E12a`.
+  - Elektryka i Smart Home: `IE-1.01_1.12_Elektryka_SmartHome.{pdf,dwg}` (1:20) — oś sufitu `x=10700`, `GN1` pod konsolą, `KN-P1` w strefie bezpiecznej, `W-K2` (d. `GN86`) wyłącznie jako wypust kablowy 24 V DC bez gniazda 230 V, `KL1` przy `Dz1`, `TS01` w dębowym polu ściany z lustrami, `PIR01` w narożniku N-E, `MAN01` w szafie `E12a`.
   - Ogrzewanie, woda, kanalizacja i rekuperacja: arkusze `CO-1.01` i `IS-1.01_K1`, opis niżej.
 
 ## Komplet instalacji · 25.12.2026
@@ -15,3 +15,7 @@
 - Podłogówka: [CO-1.01](03_instalacje/CO-1.01_Podlogowka.pdf), pętle CO01.06, rewizja 3. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
 - Woda, kanalizacja i rekuperacja: [IS-1.01 K1](03_instalacje/IS-1.01_K1_Woda_Kanalizacja_Rekuperacja.pdf). Trasy z tego arkusza są nadrzędne.
 - Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).
+
+## Decyzje inwestora · 26.12.2026
+
+- Czujnik temperatury ukryty w puszce za zaślepką ze szczelinami, bez pokrętła (P-231): TS01 w dębowym polu ściany z lustrami, poza zasięgiem otwartych drzwi loftowych.

@@ -42,7 +42,7 @@ ogrzewanie:
     dl_m: 77.4
     q_w: 388
     chlodz: true
-    ts: TS10
+    ts: TS09
     listwa: LS01.Z3
     strefa_rect:
     - 2660

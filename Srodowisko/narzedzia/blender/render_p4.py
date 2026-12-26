@@ -12,7 +12,7 @@ WIDOKI.update({
     "K1": ("Kącik kawowy", (4050, -11050, 1500), (3270, -9250, 1330), 26, "dzien", "kawa", 1.15, .8),
     "R1": ("Garaż robota w kontekście jadalni", (9650, -12950, 1750), (6750, -10050, 700), 21, "dzien", None, 1.6, .75),
     "R2": ("Wyjazd robota — wolny pas od zabudowy do tarasu", (6700, -13000, 1750), (7000, -9800, 500), 19, "dzien", None, 1.25, .95),
-    "T1": ("Stały panel: tablet i włącznik", (7050, -11050, 1480), (6560, -9615, 1270), 40, "dzien", None, 1.2, .9),
+    "T1": ("Stały panel: włącznik", (7050, -11050, 1480), (6560, -9615, 1270), 40, "dzien", None, 1.2, .9),
     "W1": ("Półwysep z bokiem z konglomeratu", (7050, -9900, 1380), (4950, -11350, 620), 23, "dzien", None, 1.5, .6),
     "S1": ("Przejście do spiżarni i półki boczne", (4550, -11500, 1500), (5420, -9250, 1180), 25, "dzien", None, 1.0, 1.0),
     "U1": ("Moduł uniwersalny pod schodami", (9950, -11900, 1650), (8330, -9650, 520), 27, "dzien", None, 1.5, 1.15),

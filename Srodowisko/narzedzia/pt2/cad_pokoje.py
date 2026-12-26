@@ -522,8 +522,9 @@ def _draw_el_overlay_101_112(r, sc, mode='funkcja', include_vent=True):
     p = pk['KL1']
     _sym_lacznik(r, p['x'], p['y'], sc, klaw=2, angle_deg=270)
     p_ts = pk['TS01']
-    _sym_czujnik(r, p_ts['x'] - 95, p_ts['y'] - 55, sc, code='TS', layer='T-AUTOMATYKA')
-    r.odnosnik((p['x'], p['y']), (11140, -4540), 'KL1 h+1100 + TS01 h+1500', sc, h=1.55, w='E-STEROWANIE')
+    _sym_czujnik(r, p_ts['x'] - 60, p_ts['y'], sc, code='TS', layer='T-AUTOMATYKA')
+    r.odnosnik((p['x'], p['y']), (11140, -4540), 'KL1 h+1100', sc, h=1.55, w='E-STEROWANIE')
+    r.tekst('TS01 h+1500', (p_ts['x'] - 130, p_ts['y']), 1.55, sc, 'MR', 'T-AUTOMATYKA', gr=True, tlo=True)
 
     p = pk['KL12']
     _sym_lacznik(r, p['x'], p['y'], sc, klaw=1, angle_deg=0)
@@ -547,7 +548,7 @@ def _draw_el_overlay_101_112(r, sc, mode='funkcja', include_vent=True):
         p = pk['TP01']
         _sym_czujnik(r, p['x'], p['y'], sc, code='TP', layer='T-AUTOMATYKA')
         r.tekst('TP01 (NTC Ø16)', (p['x'] + 85, p['y']), 1.5, sc, 'ML', 'T-AUTOMATYKA', gr=True, tlo=True)
-        r.lam([(p['x'], p['y']), (11140, -6300), (11140, -4970), (11285, -4970)], 'T-AUTOMATYKA', linetype='KROPKOWA', lineweight=18)
+        r.lam([(p['x'], p['y']), (11140, -6300), (11140, -7234), (11385, -7234)], 'T-AUTOMATYKA', linetype='KROPKOWA', lineweight=18)
 
         for pid, code, dx, dy, al in [
             ('KD01', 'KD', 85, 55, 'BL'),
@@ -725,8 +726,8 @@ def build_rozwiniecia_101_112():
     r.tekst('PIR01 h+2600', (145, 2600), 1.5, sc, 'ML', 'T-SSWIN', gr=True, tlo=True)
     r.linia((0, 1100), (75, 1100), 'E-STEROWANIE', linetype='KRESKOWA', lineweight=18)
     r.tekst('KL1 h+1100 (ścianka płn.)', (100, 1100), 1.45, sc, 'ML', 'E-STEROWANIE', gr=True, tlo=True)
-    r.linia((0, 1500), (75, 1500), 'T-AUTOMATYKA', linetype='KRESKOWA', lineweight=18)
-    r.tekst('TS01 h+1500 (ścianka płn.)', (100, 1500), 1.45, sc, 'ML', 'T-AUTOMATYKA', gr=True, tlo=True)
+    r.wielokat(box(2320 - 40, 1500 - 40, 2320 + 40, 1500 + 40), 'T-AUTOMATYKA', lineweight=30)
+    r.tekst('TS01 h+1500', (2320, 1590), 1.45, sc, 'BC', 'T-AUTOMATYKA', gr=True, tlo=True)
 
     r.wielokat(box(2439, 8, 3389, 2760), 'K-STREFA', linetype='KRESKOWA', lineweight=13)
     r.tekst('STREFA BEZPIECZNA', (2795, 1340), 1.75, sc, 'MC', 'K-STREFA', gr=True, tlo=True)
@@ -800,7 +801,7 @@ def build_rozwiniecia_101_112():
 
     tab_wyk = [
         ('Widok A — ściana SW09', 'Fornir dąb nat. mat (fuga 3 mm na +2100); 2 lustra 4 mm bezpieczne + LED 24 V K2 (wyłącznie wypust kablowy 24 V W-K2 za lustrem 2 — BEZ gniazda 230 V, zasilacz w RPral). Gniazdo GN1 h+300 pod konsolą; nocna KN-P1 h+300; PIR01 h+2600.'),
-        ('Widok A — konsola E01', '1100×235×150 mm, fornir dąb nat., ukryty wspornik stalowy, 2 szuflady Tip-On, zlicowana z Dz1. Nad konsolą na ścianie płn. w jednej osi (x=11380): KL1 h+1100 oraz TS01 h+1500.'),
+        ('Widok A — konsola E01', '1100×235×150 mm, fornir dąb nat., ukryty wspornik stalowy, 2 szuflady Tip-On, zlicowana z Dz1. Nad konsolą na ścianie płn. w jednej osi (x=11380): KL1 h+1100. Czujnik temperatury TS01 h+1500 w dębowym polu za lustrem 1100, przed zasięgiem drzwi loftowych.'),
         ('Widok B — ścianka E06', 'Alu-stal slim 32×48 mm RAL 9005 mat, szkło bezpieczne ESG 8 / VSG 44.2 Optiwhite, szprosy 18 mm (+700/+1400/+2100). Drzwi 950×2760 otwierane do holu 1.02.'),
         ('Widok C — szafa E12a/b', 'Fornir dąb nat. 19 mm, łuk gięty R=240 mm, uchwyty czarne mat +960..+1260. Wewnątrz skrzydła 3: manipulator alarmowy SATEL MAN01 h+1450 (magistrala KPD przez tył szafy).'),
     ]
@@ -845,7 +846,7 @@ def build_elektryka_101_112():
         ('O-LED', 'Profil LED 24 V (K2, Śl2) oraz wypust kablowy 24 V DC za lustrem (W-K2 — BEZ gniazda 230 V!)', 22, 47),
         ('E-GNIAZDO', 'Gniazdo wtyczkowe 230 V 2P+Z 16 A (wyłącznie GN1 pod konsolą oraz GN26 w zabudowie E12c)', 22, 40),
         ('E-STEROWANIE', 'Przycisk monostabilny SELV 24 V (KL1 2-klaw. przy Dz1, KL12 1-klaw. brama przy D-1.15a)', 192, 54),
-        ('T-AUTOMATYKA', 'Czujniki obecności 24 V (MW1, CZ3), termostat TS01 + czujnik podłogowy NTC TP01 (rurka Ø16)', 192, 47),
+        ('T-AUTOMATYKA', 'Czujniki obecności 24 V (MW1, CZ3), czujnik temperatury TS01 bez pokrętła + czujnik podłogowy NTC TP01 (rurka Ø16)', 192, 47),
         ('T-SSWIN', 'Alarm i KD SATEL: PIR01 (Z22), MAN01 (w szafie E12a), kontaktrony KT01/KT14, KD01/KD02', 192, 40),
     ]
     for lay, txt, lx, ly in leg_items:
@@ -881,7 +882,7 @@ def build_elektryka_101_112():
         'CZ3': 'Czujnik obecności PIR/HF 24 V → Śl1',
         'GN1': 'Gniazdo 2P+Z 16 A na panelu SW09 pod konsolą E01',
         'GN26': 'Gniazdo 2P+Z 16 A w dolnej szafce pod siedziskiem E12c',
-        'TS01': 'Czujnik temp. / termostat strefy LS01.Z5 (1.01+1.12)',
+        'TS01': 'Ukryty czujnik temperatury strefy LS01.Z5 (1.01+1.12)',
         'TP01': 'Czujnik podłogowy NTC w rurce Ø16 do TS01',
         'PIR01': 'Czujka alarmowa PIR/dualna SATEL (narożnik N-E)',
         'MAN01': 'Manipulator alarmowy SATEL (wewnątrz szafy E12a)',
@@ -1010,7 +1011,7 @@ def build_sanitarne_101_112():
     r.odnosnik((8530, -6425), (7550, -6340), 'dylatacja + peszel 0,3 m', sc, h=1.45, w='S-CO-DYL')
 
     # Czujnik podłogowy TP01 w rurce osłonowej Ø16 między rurami pętli (w połowie odstępu!)
-    r.lam([(10700, -6300), (11140, -6300), (11140, -4960), (11380, -4960)], 'T-AUTOMATYKA', linetype='KROPKOWA', lineweight=18)
+    r.lam([(10700, -6300), (11140, -6300), (11140, -7234), (11385, -7234)], 'T-AUTOMATYKA', linetype='KROPKOWA', lineweight=18)
     _sym_czujnik(r, 10700, -6300, sc, code='TP', layer='T-AUTOMATYKA')
     r.tekst('TP01 (rurka Ø16)', (10620, -6360), 1.45, sc, 'TR', 'T-AUTOMATYKA', gr=True, tlo=True)
 

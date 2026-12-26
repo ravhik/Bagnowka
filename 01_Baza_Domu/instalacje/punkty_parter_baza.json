@@ -805,13 +805,13 @@
       6600,
       -9615,
       1100,
-      "k1→IO1.DI05; k2→PWM1.IN3; k3→PWM1.IN5; k4→IO1.DI06; k4→PWM1.IN6",
+      "k1→IO1.DI05; k1→PWM1.IN3; k2→PWM1.IN5; k2→IO1.DI15; k3→IO2.DI11; k4→IO1.DI14",
       "— (SELV 24 V z PS24)",
       "C417",
-      "Włącznik 4-klaw. w stałym panelu przy schodach: k1 robocze Ku1 (przytrzymanie: główne Ku4), k2 półwysep Ku2 (przytrzymanie: ściemnianie), k3 dekoracyjne Ku6 (przytrzymanie: cokół Ku3), k4 wyłącz kuchnię",
+      "Włącznik 4-klaw. przy wejściu do kuchni, w stałym panelu przy schodach: k1 Gotowanie (Ku1 + Ku4 + Ku2; przytrzymanie: cała kuchnia wył.), k2 Nastrój (Ku6 + Ku3 i lampa J1; przytrzymanie: ściemnianie J1), k3 Osłony jadalni N7 + N8 (w ruchu: stop), k4 Wietrzenie 30 min (przytrzymanie: koniec)",
       "R-AUT",
-      "P4 F",
-      "styki NO do wejść 24 V; k4 na dwa moduły (IO1.DI06 i PWM1.IN6), wspólny zasilacz PS24"
+      "P-231",
+      "styki NO do wejść 24 V; k1 i k2 na dwa moduły, wspólny zasilacz PS24"
     ],
     "KL12": [
       "1.12",
@@ -1021,20 +1021,6 @@
       "Gniazdo 2P+Z we wnęce przy drzwiach gabinetu",
       "RPral",
       "P-227",
-      "—"
-    ],
-    "PN2": [
-      "1.07",
-      "G",
-      15450,
-      -11090,
-      1450,
-      "—",
-      "RPral-Q03",
-      "C053 C054",
-      "Tablet PoE 8–10″ w puszce głębokiej (rezerwa 230 V)",
-      "RPral",
-      "rev2",
       "—"
     ],
     "GN3": [
@@ -1303,20 +1289,6 @@
       "P4 F",
       ""
     ],
-    "PN3": [
-      "1.09",
-      "G",
-      13445,
-      -13380,
-      1450,
-      "—",
-      "RA-Q01",
-      "C072 + C073",
-      "Tablet PoE 10″ z rezerwą 230 V po stronie TV. KL24 na przeciwległej ścianie.",
-      "R-AUT",
-      "S1 / 22.12.2026",
-      ""
-    ],
     "GN16": [
       "1.09",
       "G",
@@ -1362,15 +1334,15 @@
     "HA1": [
       "1.10",
       "T",
-      6600,
-      -9615,
-      1440,
+      11525,
+      -10500,
+      1450,
       "—",
-      "RA-Q02",
-      "C099 + C100",
-      "Główny panel Home Assistant 8″ PoE (200 × 125) wpuszczony w stały panel przy schodach; 230 V w puszce jako rezerwa",
+      "RA-Q01",
+      "C084 + C448",
+      "Główny panel Home Assistant 8″ PoE (200 × 125) na ścianie WC od strony jadalni; 230 V w puszce jako rezerwa",
       "R-AUT",
-      "P4 F",
+      "P-231",
       "RJ45 PoE; 230 V zakończone w puszce jako rezerwa"
     ],
     "GN18": [
@@ -2015,7 +1987,7 @@
       "Żaluzja fasadowa przeszklenie jadalni, 230 V",
       "R-AUT",
       "P4 F",
-      "WIATR → podnieś i blokuj; przycisk KL11.k3/k4; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s"
+      "WIATR → podnieś i blokuj; przyciski KL11.k3/k4 i KL25.k3; przy otwartych drzwiach tarasowych (KT09) nie opuszcza się; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s"
     ],
     "N8": [
       "1.10",
@@ -2029,7 +2001,7 @@
       "Karnisz elektryczny jadalni, napęd nad filarem między półwyspem a oknem, 230 V",
       "R-AUT",
       "P4 F",
-      "karnisz; przycisk KL11.k3/k4; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s"
+      "karnisz; przyciski KL11.k3/k4 i KL25.k3; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s"
     ],
     "KD02": [
       "1.01",
@@ -2062,16 +2034,16 @@
     "TS01": [
       "1.01",
       "H",
-      11380,
-      -4915,
+      11525,
+      -7234,
       1500,
       "→ LS01 strefa Z5 (sterujący)",
       "— (24 V z LS)",
       "C423",
-      "Czujnik temp. / termostat pod zaślepką na pionowej osi nad KL1 (x 11,38, h +1500) — STERUJĄCY strefą LS01.Z5 (1.01 + 1.12)",
+      "Czujnik temperatury w puszce pod zaślepką ze szczelinami, bez pokrętła i nastawy na miejscu, w polu dębowej okładziny SW09, między lustrem a otwartymi drzwiami E06; strefa LS01.Z5 (1.01 + 1.12)",
       "LS01",
-      "Wersja 3 v5",
-      "Czujnik podłogowy TP01 → wejście NTC termostatu"
+      "P-231",
+      "Puszka w murze, wkład czujnika w licu okładziny, szczelina wokół puszki uszczelniona. TP01 → wejście NTC"
     ],
     "TS02": [
       "1.02",
@@ -2133,15 +2105,15 @@
       "1.07",
       "H",
       15465,
-      -11510,
+      -11050,
       1500,
       "→ LS02 strefa Z3 (sterujący)",
       "— (24 V z LS)",
       "C055",
-      "czujnik temperatury Z3 w ścianie meblowej przejścia (puszka w przestrzeni 64 mm)",
+      "Czujnik temperatury w puszce pod zaślepką ze szczelinami, bez pokrętła i nastawy na miejscu, w murowanej SW15, poza skrzydłem D-1.07; strefa LS02.Z3",
       "LS02",
       "1.06 / 1.07 rev. 4, propozycja D3–D5",
-      "—"
+      "Nie w ścianie meblowej ZG-W: kieszeń drzwi i pustka powietrzna"
     ],
     "TS07": [
       "1.08",
@@ -2160,44 +2132,30 @@
     "TS08": [
       "1.09",
       "H",
-      13445,
-      -13590,
+      9275,
+      -13560,
       1500,
       "→ LS01 strefa Z1 (sterujący)",
       "— (24 V z LS)",
       "C074",
-      "Temperatura salonu przy PN3, pętle CO01.07 i CO01.08.",
+      "Czujnik temperatury w puszce pod zaślepką ze szczelinami, bez pokrętła i nastawy na miejscu, na ścianie zachodniej salonu; pętle CO01.07 i CO01.08",
       "LS01",
-      "S1 / 22.12.2026",
-      "C074 zostaje na LS01 jak w rev2 (P-194, zastępuje P-152)"
+      "P-231",
+      "Ściana zewnętrzna: wyjątek, bo SW18 sąsiaduje z kominkiem i TV. Puszka izolowana od muru, korekta po pomiarze. Średnia z TS09"
     ],
     "TS09": [
       "1.10",
       "H",
       11525,
-      -10300,
+      -10100,
       1500,
       "→ LS01 strefa Z2 (sterujący)",
       "— (24 V z LS)",
       "C428",
-      "Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS01.Z2 (1.10)",
+      "Czujnik temperatury w puszce pod zaślepką ze szczelinami, bez pokrętła i nastawy na miejscu, nad KL10; strefy LS01.Z2 i Z3 (1.10 + 1.11)",
       "LS01",
-      "P4 F",
-      ""
-    ],
-    "TS10": [
-      "1.11",
-      "H",
-      4414,
-      -13185,
-      1500,
-      "→ LS01 strefa Z3 (sterujący)",
-      "— (24 V z LS)",
-      "C101",
-      "Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS01.Z3 (1.11)",
-      "LS01",
-      "P4 F",
-      "listwa LS01, 24 V"
+      "P-231",
+      "400 mm od panelu HA1, obok strumienia W3. Średnia z TS08"
     ],
     "TP01": [
       "1.01",
@@ -2210,8 +2168,8 @@
       "—",
       "Czujnik podłogowy NTC w rurce osłonowej Ø16 zaślepionej od puszki TS01 do wolnej posadzki 1.01",
       "TS01",
-      "Wersja 3 v5",
-      "Rurka Ø16 od puszki TS01 do pętli; C277–C282 usunięte"
+      "P-231",
+      "Rurka Ø16 od puszki TS01 do pętli"
     ],
     "TP02": [
       "1.05",
@@ -2261,13 +2219,13 @@
       4010,
       -11170,
       0,
-      "→ TS10 wejście FS",
+      "→ LS01 wejście FS strefy Z3",
       "—",
       "—",
-      "Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny",
-      "TS10",
-      "rev2",
-      "Rurka Ø16 od puszki TS10 do pętli; C277–C282 usunięte"
+      "Czujnik podłogowy NTC w rurce osłonowej Ø16 zaślepionej, wymienny od strony szafki CO01",
+      "LS01",
+      "P-231",
+      "Rurka Ø16 z szafki CO01 przez spiżarnię równolegle do rur, bez puszki w kuchni"
     ],
     "TP07": [
       "1.03",
@@ -2561,7 +2519,7 @@
       "Kontaktron, przeszklenie tarasowe",
       "SATEL",
       "P4 F",
-      ""
+      "Stan także na przekaźnik INT-ORS → IO2.DI12: blokada opuszczania N7 (P-231)"
     ],
     "KT10": [
       "1.11",
@@ -3367,27 +3325,13 @@
       3200,
       -13185,
       1100,
-      "k1→IO1.DI05; k2→IO1.DI06; k2→PWM1.IN6 (styki równolegle z KL25.k1 i k4)",
+      "k1→IO1.DI05; k1→PWM1.IN3; k2→IO1.DI06; k2→PWM1.IN6 (k1 równolegle z KL25.k1)",
       "— (SELV 24 V z PS24)",
       "C465",
-      "Włącznik 2-klaw. przy drzwiach tarasowych O7 (strona klamki): k1 robocze Ku1, k2 wyłącz kuchnię",
+      "Włącznik 2-klaw. przy drzwiach tarasowych O7 (strona klamki): k1 Gotowanie jak KL25.k1, k2 wyłącz kuchnię",
       "R-AUT",
-      "P4 F",
-      "styki równolegle z KL25.k1 i k4, Cat.6"
-    ],
-    "HA1-R": [
-      "1.10",
-      "T",
-      11525,
-      -10500,
-      1450,
-      "—",
-      "RA-Q01",
-      "C084 + C448",
-      "Dawne miejsce HA1: puszka z zaślepką — rezerwa okablowania",
-      "R-AUT",
-      "P4 F",
-      ""
+      "P-231",
+      "styki równolegle z KL25.k1; Cat.6"
     ],
     "GN81": [
       "1.11",
@@ -3868,16 +3812,16 @@
     "TS17": [
       "1.15",
       "H",
-      7600,
-      -4950,
+      6700,
+      -6060,
       1500,
       "→ LS01 strefa Z4 (sterujący)",
       "24 V LS",
       "D-TS17",
-      "Termostat garażu CO01.04–06 (8–12 °C)",
+      "Czujnik temperatury w puszce pod zaślepką ze szczelinami, bez pokrętła i nastawy na miejscu, na ścianie południowej garażu, między PIR05 a regałem; strefa LS01.Z4, 8–12 °C",
       "LS01",
-      "D01 / PT01",
-      "PT-07: sprawdzić wpływ bramy"
+      "P-231",
+      "Z dala od bramy, D-1.15a, W9 i szafki CO01"
     ],
     "GN90": [
       "1.05",
@@ -3986,9 +3930,9 @@
       "PoE (rezerwa)",
       "LAN",
       "D-WD1",
-      "Rezerwa: puszka i przewód na monitor SIP obok HA1-R, obraz z furtki na panelu HA1",
+      "Rezerwa: puszka i przewód na monitor SIP obok HA1, obraz z furtki na panelu HA1",
       "RACK",
-      "P-221",
+      "P-231",
       "P-161"
     ],
     "KL-Sp": [

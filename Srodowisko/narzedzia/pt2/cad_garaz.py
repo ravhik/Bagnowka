@@ -142,7 +142,7 @@ def plan():
         point(k,'E-GNIAZDO' if k.startswith('GN') else 'E-SILA',-241 if k=='W9' else (0 if k=='GN34' else 245),-158 if k=='GN34' else 0)
     for k in ['PIR05','DET01','KT13','BR01','BR02']:
         point(k,'T-SSWIN',-225 if k=='PIR05' else 50,148)
-    point('TS17','T-AUTOMATYKA',-204,83)
+    point('TS17','T-AUTOMATYKA',-20,140)
     point('KL13','E-STEROWANIE',-198,0)
     point('CAM07','T-LAN',-548,72)
     dim([135,480,5980,7605],365,120)

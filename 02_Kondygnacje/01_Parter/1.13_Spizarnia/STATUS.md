@@ -8,7 +8,7 @@
 - **Bramka 2 — Wnętrze 3D (`02_wnetrze/`):** **DO AKCEPTACJI (v4)** — 6 fotorealistycznych wizualizacji `Cycles` (`2100 px`, `170` próbek, PBR Poly Haven):
   - `12a_drzwi_zamkniete.png` (kuchnia: spójny rytm frontów `45+45 | 57+57 | 60`),
   - `12b_drzwi_w_polowie.png` (drzwi pivotowe otwarte na `45°`),
-  - `13_przejscie_i_polki.png` (drzwi pivotowe otwarte na `90°`, brak kolizji z piekarnikiem i `KL25`/`HA1`),
+  - `13_przejscie_i_polki.png` (drzwi pivotowe otwarte na `90°`, brak kolizji z piekarnikiem i `KL25`),
   - `18_spizarnia_blat.png` (ciągły blat `L` do regału po lewej bez dziury, pusto przed oknem `O11`, otwarta półka `PB-U` bez słupków i szuflad, 4 skrzynki na warzywa, AGD po prawej),
   - `19_spizarnia_regal.png` (regał zachodni `PW-1..3`: blat płynnie przechodzący w półkę `+91`, otwarty narożnik `NW`, mikrofalówka `+123`),
   - `20_spizarnia_strefa_drzwi.png` (strefa przy drzwiach wewnątrz: włącznik `KL-Sp`, listwa z 3 czarnymi haczykami, składany stołek-drabinka i półeczki).
@@ -22,3 +22,7 @@
 - Podłogówka: brak, decyzja inwestora z 25.12.2026. [CO-1.13](03_instalacje/CO-1.13_Dojscia_petli.pdf) pokazuje pięć par rur z CO01 w garażu do kuchni, jadalni, salonu i komunikacji. Przechodzą przez mur pod oknem O11 i światło D4.
 - Woda, kanalizacja i rekuperacja: [IS-1.13 K1](03_instalacje/IS-1.13_K1_Woda_Kanalizacja_Rekuperacja.pdf). Trasy z tego arkusza są nadrzędne.
 - Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).
+
+## Decyzje inwestora · 26.12.2026
+
+- Panel HA1 nie wisi już obok spiżarni, w stałym panelu jest tylko włącznik KL25 (P-231).

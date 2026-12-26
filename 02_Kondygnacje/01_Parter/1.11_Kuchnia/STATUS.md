@@ -16,3 +16,6 @@
 ## Decyzje inwestora · 26.12.2026
 
 - Podłoga: płytki (P-220). Oś przepustu okapu 2910 / −12270, [IS-1.11 K1](03_instalacje/IS-1.11_K1_Woda_Kanalizacja_Rekuperacja.pdf) rewizja 3 (P-225).
+- Włącznik KL25 przy schodach steruje kuchnią i jadalnią, KL26 przy drzwiach tarasowych ma dwa klawisze: Gotowanie i wyłączenie kuchni (P-231).
+- Klawisz Wietrzenie włącza 3. bieg rekuperatora na 30 minut (P-231).
+- W kuchni nie ma czujnika temperatury w ścianie, tylko czujnik podłogowy TP05 (P-231).
