@@ -141,7 +141,7 @@ sanitarne:
     zrodlo: 00_Bagnówka (1).pdf + Decyzja W2 2026-12-19
   WC2:
     pom: '1.08'
-    opis: Miska WC V&B na stelażu Geberit Duofix z AAV
+    opis: Miska WC Geberit Acanto rimless (gładka ceramika jak w 1.05) na stelażu Geberit Duofix z AAV
     xy:
     - 11780
     - -10550
@@ -152,10 +152,10 @@ sanitarne:
     cyrk: false
     dl_kan_m: 1.6
     pion: Kolektor K2
-    zrodlo: PW IS + E5-06
+    zrodlo: PW IS + E5-06 + W2 2026-12-25
   U2:
     pom: '1.08'
-    opis: Umywalka podblatowa V&B 51×35 w osi blatu 86
+    opis: Umywalka Corian Glacier White (konsola 96 cm, bateria podtynkowa, oś 13010)
     xy:
     - 13010
     - -11620
@@ -166,7 +166,7 @@ sanitarne:
     cyrk: true
     dl_kan_m: 1.9
     pion: Kolektor K2
-    zrodlo: E5-06 WS-E5-38
+    zrodlo: E5-06 WS-E5-38 + W3 2026-12-25
   WP2:
     pom: '1.14'
     opis: Wpust podłogowy HL510NPr Ø50 (PC, zmiękczacz, zawór bezp.)

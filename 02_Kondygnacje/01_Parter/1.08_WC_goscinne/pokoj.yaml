@@ -1,8 +1,8 @@
 pomieszczenie: '1.08'
 nazwa: WC gościnne
 kondygnacja: Parter
-powierzchnia_m2: null
-status: SZKIC_PT02 (ryflowane 3D + V&B + WC3)
+powierzchnia_m2: 2.85
+status: "PROJEKT_W4 (FINAL, 100% spójny z 1.05: lewitująca konsola Corian 96 cm / 30 cm wys. + bateria podtynkowa + czysty półokrąg R69 HALO + reling AK3 w strefie 57 cm + ramka Γ LED ryfli + monolit Geberit ze szczeliną LED)"
 posadzka:
   kod: P5
   mat: plytka_laz
@@ -10,45 +10,45 @@ posadzka:
   - 1200
   - 600
   fuga: 2
-  kierunek: N-S, płytki cięte symetrycznie w osi wejścia
+  kierunek: N-S, płytki 120×60 ciepły piaskowy R10/B (identyczne z 1.05)
   start:
-  - 11675
-  - -10034
-  opis: Gres antypoślizgowy R10/B ciepły piaskowy 120×60
+  - 11685
+  - -10044
+  opis: Gres antypoślizgowy R10/B ciepły piaskowy 120×60 (fuga 2 mm), identyczny z łazienką rodziców 1.05
 meble:
   W01:
   - '1.08'
   - stelaz_wc
-  - 11675
-  - -10900
+  - 11685
+  - -11194
   - 220
-  - 720
-  - 2400
+  - 1150
+  - 2800
   - E
-  - Stelaż Geberit Duofix Sigma (h 1200) + półka kamienna B1 + zlicowana szafka dębowa (h 1200–2400)
+  - "Monolityczna zabudowa Geberit (gł. 22 cm, 1:1 jak nad WC w 1.05): gres 120×60 (0–120) + architektoniczna szczelina LED 2700K (+120..122,6) + 3-frontowa szafka dąb F2 tip-on do sufitu (+122,6..278,5, 5 półek na środki czystości, zapas 30+ rolek papieru i ręczniki)"
   - I
   - SAN-STELAZ-WC
   W02:
   - '1.08'
   - wc
-  - 11895
-  - -10725
-  - 560
-  - 370
-  - 410
+  - 11905
+  - -10730
+  - 530
+  - 360
+  - 415
   - E
-  - Miska WC Villeroy & Boch Subway 2.0 (bez bidetty wg 09.11.2026)
+  - "Miska WC Geberit Acanto rimless (gładka ceramika jak w 1.05, bez bidetty wg 09.11.2026) + przycisk Sigma 30, ścienny uchwyt papieru z półeczką na tel. i podwieszana szczotka WC ze stali szczotkowanej (57 cm czystego oddechu od umywalki)"
   - I
-  - SAN-MISKA-WC
+  - SAN-MISKA-WC-GEBERIT
   W03:
   - '1.08'
   - umyw_wc
-  - 12580
-  - -11644
-  - 860
+  - 12475
+  - -11634
+  - 960
   - 440
   - 850
   - N
-  - Szafka podwieszana 86 dąb (LED WC2) + blat B1 + umywalka V&B 51×35 + lustro LED WC3 na ryflowanych płytkach Ś4
+  - "Ultrasmukła lewitująca konsola 96 cm (wys. 30 cm, +54,5 cm nad podłogą!): monoblok Corian Glacier White + bateria podtynkowa ścienna Hansgrohe stal szczotk. (mieszacz po prawej!) + 24 cm szuflada dąb F2 (organizer gościnny) + LED WC2a + portal ryfli 3D w ramce Γ LED WC2b + bezramowe lustro półokrągłe 180° R=69 cm HALO LED WC3 + poziomy reling 30 cm AK3 w 57 cm strefie gładkiego gresu"
   - I
-  - SAN-UMYW-WC
+  - SAN-UMYW-CORIAN96

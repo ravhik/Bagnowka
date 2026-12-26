@@ -248,24 +248,24 @@
       "IO2.DO08",
       "RPral-Q03",
       "C060",
-      "downlight 36° • Oś umywalki (12,58…13,44); 0,13 m przed krawędzią blatu — umywalka i twarz przy lustrze; nie nad głową na WC",
+      "downlight 36° • Oś umywalki (blat 153 cm, oś 13,01); 0,14 m przed krawędzią blatu — umywalka i twarz przy lustrze; nie nad głową na WC",
       "RPral",
-      "E4B / PT01",
+      "E4B / W2",
       "—"
     ],
     "WC2": [
       "1.08",
       "L",
-      13270,
-      -11460,
-      1100,
+      12950,
+      -11280,
+      545,
       "PWM1.CH3-4",
       "RPral-Q02",
       "C061",
-      "Taśma LED CCT nocna w zabudowie, ≈1,5 m, ≤25 W",
+      "LED 2700K 2-strefowy (CH3: WC2a pod lewitującą konsolą 96 cm h+545 IP65 nocny; CH4: WC2b ramka Γ przy ryflach +850..+2780 + szczelina pod szafką Geberitu h+1210), ≤30 W",
       "RPral",
-      "rev2",
-      "—"
+      "W4 2026-12-26",
+      "Spójny z 1.05, bez sufitu podwieszanego"
     ],
     "S1a": [
       "1.09",
@@ -732,15 +732,15 @@
     "KL9": [
       "1.08",
       "K",
-      12360,
-      -10040,
+      12320,
+      -10044,
       1050,
       "k1→IO2.DI08; k2→PWM1.IN2",
       "— (SELV 24 V z PS24)",
       "C063",
-      "Stacja 2-klaw.: k1 WC1, k2 WC2",
+      "Stacja 2-klaw. Simon 55 Line kaszmir: k1 Dzień (WC1+WC3+WC2b), k2 Wieczór/Noc LED (WC2a+WC2b)",
       "RPral",
-      "rev2",
+      "W2 2026-12-25",
       "—"
     ],
     "KL10": [
@@ -1250,15 +1250,15 @@
     "GN13": [
       "1.08",
       "G",
-      13250,
-      -11600,
-      1100,
+      12205,
+      -11634,
+      350,
       "—",
       "RPral-Q13",
       "C064",
-      "Gniazdo IP44 przy szafce WC (szczoteczka, golarka)",
+      "Dyskretne gniazdo serwisowe IP44 (Simon 55 Line kaszmir) nisko na gładkim gresie ściany S (h=+35 cm pod relingiem ręcznika AK3 — ZERO gniazd na ryflach!)",
       "RPral",
-      "rev2",
+      "W4 2026-12-26",
       "—"
     ],
     "GN14": [
@@ -2132,15 +2132,15 @@
     "TS07": [
       "1.08",
       "H",
-      12360,
-      -9740,
-      1500,
+      12320,
+      -10044,
+      1450,
       "→ LS02 strefa Z4 (sterujący)",
       "— (24 V z LS)",
       "C427",
-      "Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS02.Z4 (1.08) [rev2]",
+      "Czujnik temperatury / termostat ukryty w puszce pod zaślepką (w osi z KL9) — STERUJĄCY strefę LS02.Z4 (1.08, wyłącznie podłogówka CO02.10)",
       "LS02",
-      "rev2",
+      "W2 2026-12-25",
       "Czujnik podłogowy TP03 → wejście NTC termostatu"
     ],
     "TS08": [
@@ -3798,16 +3798,16 @@
     "WC3": [
       "1.08",
       "L",
-      12710,
-      -11610,
-      1500,
+      13010,
+      -11600,
+      1860,
       "IO2.DO08",
       "RPral-Q03",
       "D-WC3",
-      "LED lustra (pionowe pasy) • Lustro 0,60 m w osi umywalki (13,01): pionowe pasy LED po bokach (h 1,15–1,85) — światło twarzy z obu stron",
+      "Bezramowe lustro półokrągłe 180° (R=69 cm, +117..+255) wychodzące wprost ze ściany E (46,7 cm nad blatem i 31,7 cm nad baterią w osi U2!) z miękkim HALO LED 3000K CRI≥95",
       "RPral",
-      "E4B / PT01",
-      "P-160: LED z WC1; mata lustra wstrzymana do decyzji WE"
+      "W4 2026-12-26",
+      "P-160: LED z WC1; mata lustra niepotrzebna w WC bez prysznica"
     ],
     "Gr4": [
       "1.15",
@@ -3882,16 +3882,16 @@
     "GN91": [
       "1.08",
       "G",
-      11700,
-      -10150,
-      500,
+      12050,
+      -10044,
+      450,
       "stałe",
       "RPral-Q13",
       "D-GN91",
-      "Rezerwa przy WC IP44 (dawniej GN83)",
+      "Rezerwa przy WC IP44 (ściana N obok zabudowy W01, h+450 mm)",
       "RPral",
-      "E4B / PT01",
-      "PT-06: sprawdzić pętlę ścienną CO02.11"
+      "W2 2026-12-25",
+      "CO02.11 usunięte 2026-12-22 — brak pętli ściennych"
     ],
     "GN86": [
       "1.01",
@@ -5125,15 +5125,15 @@
     ],
     "WC3": [
       "1.08",
-      "LED lustra (pionowe pasy)",
-      "1400",
-      "14,0",
+      "Lustro półokrągłe 180° R69 ze ściany E HALO LED",
+      "1600",
+      "16,0",
       "3000 K",
-      "≥ 90",
+      "≥ 95",
       "IP44",
       "IO2.DO08",
       "RPral-Q03",
-      "Lustro 0,60 m w osi umywalki (13,01): pionowe pasy LED po bokach (h 1,15–1,85) — światło twarzy z obu stron"
+      "Bezramowe lustro — czysty półokrąg 180° R=69 cm ze ściany E (h 1,17–2,55, 46,7 cm nad blatem w osi U2) z obwodowym HALO LED"
     ],
     "WC1": [
       "1.08",
@@ -5145,7 +5145,7 @@
       "IP44",
       "IO2.DO08",
       "RPral-Q03",
-      "Oś umywalki (12,58…13,44); 0,13 m przed krawędzią blatu — umywalka i twarz przy lustrze; nie nad głową na WC"
+      "Oś umywalki (blat 153 cm, oś 13,01); 0,14 m przed krawędzią blatu — umywalka i twarz przy lustrze; nie nad głową na WC"
     ],
     "Śl1": [
       "1.12",
@@ -5332,12 +5332,12 @@
       "LED/kinkiet/nocna",
       "wg DTR",
       "wg DTR",
-      "2700–3000 K",
+      "2700 K",
       "≥ 90",
-      "IP20/44",
+      "IP65/IP44",
       "PWM1.CH3-4",
       "RPral-Q02",
-      "Taśma LED CCT nocna w zabudowie, ≈1,5 m, ≤25 W"
+      "LED 2700K 2-strefowy: CH3 pod konsolą 96 cm (nocny IP65) + CH4 pionowa linia LED przy ryflach, górny pas ryfli i szczelina pod szafką Geberitu, ≤30 W"
     ],
     "Śl2": [
       "1.12",

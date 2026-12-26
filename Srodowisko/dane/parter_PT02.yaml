@@ -16,9 +16,9 @@ kierunki_stylistyczne:
     materialy: P1 gres 120×60 ciepły beż (fuga 2 mm); P2 deska dąb 14 mm (1.09); P3 panele dąb AC5 (1.04/1.06/1.07); P5 gres
       R10/B (1.05/1.08); F4 kaszmir supermat; F2 dąb pionowe usłojenie; B1 Technistone Noble Ivory White; Ś9 spiek trawertyn;
       armatura stal szczotkowana / czarny chrom; osprzęt Simon 55 Line kaszmir/piaskowy.
-    oswietlenie: 'Warstwowe: wpuszczane dark-light AQForm 2700–3000K CRI≥95, dim-to-warm w salonie i sypialni, mleczne kinkiety
-      szklane, płaska lniana oprawa Ø60 nad stołem, smukła tuba 24V nad półwyspem, dyskretny LED wyłącznie w karniszach, cokołach,
-      lustrach, panelach TV i stopniach.'
+    oswietlenie: 'Warstwowe: natynkowe tuby dark-light AQForm 2700–3000K CRI≥95, dim-to-warm w salonie i sypialni, mleczne
+      kinkiety szklane, płaska lniana oprawa Ø60 nad stołem, smukła tuba 24V nad półwyspem, dyskretny LED wyłącznie w karniszach,
+      cokołach, lustrach, panelach TV i stopniach.'
     koszt_zlozonosc: Średni–wyższy (optymalny stosunek trwałości do budżetu Etap I ≤ 500 tys. zł); wysoka ponadczasowość i
       spójność z zaakceptowanym P4 F oraz Poddaszem PD09.
     uzasadnienie: W 100% kontynuuje przyjętą przez inwestora estetykę P4 F (kaszmir + dąb + waterfall B1 + trawertyn Ś9) i
@@ -190,11 +190,11 @@ posadzki_pom:
     - 1200
     - 600
     fuga: 2
-    kierunek: N-S, płytki cięte symetrycznie w osi wejścia
+    kierunek: N-S, płytki 120×60 ciepły piaskowy R10/B (identyczne z 1.05)
     start:
-    - 11675
-    - -10034
-    opis: Gres antypoślizgowy R10/B ciepły piaskowy 120×60
+    - 11685
+    - -10044
+    opis: Gres antypoślizgowy R10/B ciepły piaskowy 120×60 (fuga 2 mm), identyczny z łazienką rodziców 1.05
   '1.09':
     kod: P2
     mat: parkiet
@@ -434,6 +434,7 @@ produkty:
     nosnosc_kg: 227
     mat: stal ocynkowana
     status: W6 referencja do wysuwu serwisowego pralki i suszarki, dobór ślusarza, brak wyceny
+    zrodlo: https://uk.rs-online.com/web/p/rack-rails/8765875, wymiary i obciążenia serii https://www.albeco.com.pl/pl/katalog/preview/accuride_DP9301-epc.pdf
   AGD-LACZNIK:
     kat: AGD
     prod: Bosch
@@ -460,7 +461,7 @@ produkty:
     masa_kg: 8.4
     cena: 557–699 zł
     status: W7 zatwierdzona 2026-12-21, złożona stoi przy ścianie obok okna
-    zrodlo: https://uk.rs-online.com/web/p/rack-rails/8765875, wymiary i obciążenia serii https://www.albeco.com.pl/pl/katalog/preview/accuride_DP9301-epc.pdf
+    zrodlo: https://www.ceneo.pl/98887988
   AGD-LODOWKA:
     kat: AGD
     prod: Haier
@@ -782,7 +783,7 @@ produkty:
   OSW-AQ-DL-DW:
     kat: Oswietlenie
     prod: AQForm
-    model: PET micro / SQUARES next LED wpuszczany dark-light 7,5W 600 lm 2700→1800K dim-to-warm CRI>95
+    model: tuba natynkowa dark-light, model do wyboru, 7,5W 600 lm 2700→1800K dim-to-warm CRI>95
     wym: Ø82×95
     mat: aluminium biały mat
     cena_pln: 480
@@ -791,12 +792,21 @@ produkty:
   OSW-AQ-DL-3000:
     kat: Oswietlenie
     prod: AQForm
+    model: PET next LED surface (PE0814), tuba natynkowa 36°/60°, 9 W, 850 lm, 3000 K, CRI ≥ 90 — odmianę potwierdzić w karcie
+    wym: wys. 120 lub 200, średnica do potwierdzenia
+    mat: aluminium biały mat
+    cena_pln: 360
+    status: proponowany
+    zrodlo: P-229, K1/K4/J4/Ku1/Ku4/Ga3/Śl1/WC1; wysokość wg salonled.pl; cena z wersji wpuszczanej, do aktualizacji
+  OSW-AQ-DL-GK:
+    kat: Oswietlenie
+    prod: AQForm
     model: PET next LED wpuszczany dark-light 36°/60° 9W 850 lm 3000K CRI>90 IP20/IP44
     wym: Ø82×95
     mat: aluminium biały mat
     cena_pln: 360
     status: proponowany
-    zrodlo: E4B K1/K4/J4/Ku1/Ku4/G1/Ga3/Ł1/WC1
+    zrodlo: E4B Ł1, tylko sufit GK w 1.05
   OSW-AQ-IP65:
     kat: Oswietlenie
     prod: AQForm
@@ -980,51 +990,6 @@ produkty:
     cena_pln: 920
     status: wybrany
     zrodlo: rev2 / katalog.yaml
-  HVAC-PC-12:
-    kat: Ogrzewanie
-    prod: Vaillant / NIBE
-    model: Vaillant flexoTHERM exclusive VWF 117/4 12 kW (solanka–woda, chłodzenie pasywne) — ref.
-    wym: 595×600×1250
-    mat: stal biała RAL 9003
-    cena_pln: 38000
-    status: proponowany
-    zrodlo: PW IS D1 (12 kW, 3×100 m sond)
-  HVAC-CWU-400:
-    kat: Ogrzewanie
-    prod: Vaillant / Galmet
-    model: Zasobnik CWU 400 l z dużą wężownicą pod PC (Ø700×1850)
-    wym: 700×700×1850
-    mat: stal/izolacja EPS biała
-    cena_pln: 6200
-    status: proponowany
-    zrodlo: PW IS / budynek.yaml l. 254
-  HVAC-BUF-100:
-    kat: Ogrzewanie
-    prod: Galmet / Vaillant
-    model: Bufor CO wiszący 100 l (Ø450×1000)
-    wym: 450×450×1000
-    mat: stal biała
-    cena_pln: 2400
-    status: proponowany
-    zrodlo: PW IS / budynek.yaml l. 255
-  HVAC-ZMIEKCZ:
-    kat: Sanitarne
-    prod: Viessmann / BWT
-    model: BWT Perla Silk M / Aquahome 20-N (330×500×1100)
-    wym: 330×500×1100
-    mat: ABS biały/grafit
-    cena_pln: 4200
-    status: proponowany
-    zrodlo: PW IS / budynek.yaml l. 256
-  HVAC-CO01:
-    kat: Ogrzewanie
-    prod: KAN-therm
-    model: Rozdzielacz InoxFlow 6-obw. z przepływomierzami + siłowniki 24V NC + szafka natynkowa 550×700×120
-    wym: 550×120×700
-    mat: stal nierdzewna + szafka RAL 9003
-    cena_pln: 1850
-    status: proponowany
-    zrodlo: PW IS CO01 (1.14 ściana SW01a REI 60 → natynkowa)
   KOSZ-PRALNIA:
     kat: Wyposażenie
     prod: APPAT (oferta handlowa)
@@ -1055,7 +1020,7 @@ produkty:
   HVAC-AC-Z:
     kat: Klimatyzacja
     prod: Mitsubishi Electric
-    model: MXZ-3F68VF3 multi-split + 2× MSZ-AP25VGK (W2 1.07) / MSZ-AP35VGK (W3 1.10) — ref.
+    model: MXZ-3F68VF3 + MSZ-AP25VGK (W2 1.07), MSZ-AP50VGK (W3 1.10), MSZ-AP35VGK (W17 2.06); dane w klimatyzacja.yaml
     wym: 798×219×299 (jedn. wew.)
     mat: ABS biały mat
     cena_pln: 14500
@@ -1151,6 +1116,158 @@ produkty:
     wym: 790×26×20
     status: referencyjny G3
     zrodlo: Założenie G3
+  HVAC-PC-12:
+    kat: Technika T1
+    prod: NIBE
+    model: S1156-13 3×400 V, klasa 12 kW D1, limit do potwierdzenia
+    wym: 600×622×1500
+    mat: stal
+    status: T1 do uzgodnienia, bez wyceny
+    zrodlo: PW IS D1 (3×100 m sond) i https://www.nibe.eu/pl/pl/produkty/pompy-ciepla/gruntowe-pompy-ciepla/s1156
+  HVAC-CWU-400:
+    kat: Technika T1
+    prod: Chełchowski
+    model: INOX 400 l z wężownicą 4,5 m², wymiar przybliżony
+    wym: Ø700×1610
+    mat: INOX
+    status: T1 do uzgodnienia, bez wyceny
+    zrodlo: https://hurtownia-pomp.pl/pl/p/Zasobnik-400L-z-powiekszona-wezownica-do-pomp-ciepla-ze-stali-nierdzewnej-Chelchowski-/2459
+  HVAC-BUF-100:
+    kat: Technika T1
+    prod: Atlantic
+    model: BT 100 ref. 074896 grzanie i chłodzenie
+    wym: Ø523×994
+    mat: stal
+    status: T1 do uzgodnienia, bez wyceny
+    zrodlo: https://ik.pl/pliki/ATLANTIC/GA-Polska-2025-Karta-katalogowa-BT.pdf
+  HVAC-ZMIEKCZ:
+    kat: Technika T1
+    prod: Ecoperla
+    model: Softcab 35 po analizie twardości i przepływu
+    wym: 320×510×1145
+    mat: ABS
+    status: T1 do uzgodnienia, bez wyceny
+    zrodlo: https://www.ecoperla.com/wp-content/uploads/files/pl/ecoperla-softcab-instrukcja.pdf#page=7
+  HVAC-CO01:
+    kat: Technika T1
+    prod: KAN-therm
+    model: SWNE-10, InoxFlow z SET na 6 pętli, NO 24 V
+    wym: 650×110×585
+    mat: stal
+    status: T1 do uzgodnienia, bez wyceny
+    zrodlo: https://kan-therm.com/media/2025/05/www-Poradnik-PiW-PL-2026-V3.pdf#page=140
+  EL-RG-T1:
+    kat: Technika T1
+    prod: prefabrykacja
+    model: 2 sekcje 600, 2×14×24 M, przegrody i zdejmowane osłony
+    wym: 1200×500×2350
+    mat: stal
+    status: T1 do uzgodnienia, bez wyceny
+    zrodlo: T1 wg E14, E15.2 i G3
+  EL-SAT-T1:
+    kat: Technika T1
+    prod: SATEL
+    model: rama z obudowami OMI-4 lub równoważnymi i panelem obsługi
+    wym: 330×150×2360
+    mat: stal
+    status: T1 do uzgodnienia, bez wyceny
+    zrodlo: https://www.satel.pl/produkty/sswin/obudowy/metalowe-z-transformatorem/omi-4/
+  EL-128-T1:
+    kat: Technika T1
+    prod: SATEL
+    model: INTEGRA 128 Plus + ETHM-1 Plus + 7×INT-E + INT-ORS, centrala i kaseta osobno
+    wym: w ramie EL-SAT-T1
+    mat: płytki i moduły
+    status: Zmiana EL-SATEL-64 jedynie w wariancie T1, wymaga zgody
+    zrodlo: https://www.satel.pl/produkty/sswin/integra/plyty-glowne-integra/integra-128-plus/
+  EL-RACK-T1:
+    kat: Technika T1
+    prod: dobór integratora
+    model: 42U, gł. 700, szyny do krótkich urządzeń, cokół 200
+    wym: 600×700×2250
+    mat: stal
+    status: T1 do uzgodnienia, bez wyceny
+    zrodlo: T1 wg E13.1, sprawdzić DTR szyn, nośność, obieg powietrza
+  IT-UPS-T1:
+    kat: Technika T1
+    prod: PowerWalker
+    model: VFI 2000 CRM LCD 10122001, 1600 W online, karta AS400 10120515
+    wym: 19″ 2U gł. 410, 19 kg
+    mat: stal
+    status: T1 do uzgodnienia, bez wyceny
+    zrodlo: https://powerwalker.com/product/10122001/
+  IT-EBM-T1:
+    kat: Technika T1
+    prod: PowerWalker
+    model: BP A48R-8x9Ah 10134014, 48 V
+    wym: 19″ 2U gł. 510, 29 kg
+    mat: stal
+    status: T1 z UPS 10122001, próba czasu podtrzymania i doładowania
+    zrodlo: https://powerwalker.com/product/10134014/
+  IT-SW-DIN-T1:
+    kat: Technika T1
+    prod: Moxa
+    model: 2 × EDS-516A, 16 portów 10/100, RSTP
+    wym: 94×142,7×135
+    mat: metal
+    status: T1 do uzgodnienia z integratorem, tylko dla automatyki
+    zrodlo: https://www.moxa.com/en/products/industrial-network-infrastructure/ethernet-switches/layer-2-managed-switches/eds-516a-series/eds-516a
+  EL-LZ2-T1:
+    kat: Technika T1
+    prod: MEAN WELL
+    model: HDR-150-24, 24 V 6,25 A, 6 M
+    wym: 105×54,5×90
+    mat: tworzywo
+    status: T1 z redukcją mocy wg temperatury i kontrolą spadku napięcia
+    zrodlo: https://www.meanwell.com/Upload/PDF/HDR-150/HDR-150-SPEC.PDF
+  IT-NAS-T1:
+    kat: Technika T1
+    prod: Synology
+    model: RS422+ cztery kieszenie
+    wym: 478×327,5×44
+    mat: stal
+    status: T1 do uzgodnienia, bez wyceny
+    zrodlo: https://www.synology.com/en-eu/products/RS422%2B
+  IT-NVR-T1:
+    kat: Technika T1
+    prod: dobór integratora
+    model: NVR lokalny ONVIF S/T, preferencja T, 2 × 16 TB RAID 1, min. 7 kanałów
+    wym: maks. 19″ 2U gł. 450
+    mat: stal
+    status: T1 do uzgodnienia, bez wyceny
+    zrodlo: E13.1 rev2, test zgodności modelu i firmware w https://www.onvif.org/conformant-products/
+  IT-POE-T1:
+    kat: Technika T1
+    prod: Ubiquiti
+    model: USW-Pro-48-POE 600 W
+    wym: 442×400×44
+    mat: stal
+    status: T1 do uzgodnienia, bez wyceny
+    zrodlo: https://techspecs.ui.com/unifi/switching/usw-pro-48-poe
+  IT-AMP-T1:
+    kat: Technika T1
+    prod: WiiM
+    model: Amp • komplet 3 szt. z Ethernetem
+    wym: 3 × 217×190×64
+    mat: metal
+    status: T1 do uzgodnienia, bez wyceny
+    zrodlo: https://www.wiimhome.com/wiimamp
+  HVAC-DZ-NW-T1:
+    kat: Technika T1
+    prod: Reflex
+    model: S 50 8209500 na platformie w pozycji stojącej
+    wym: Ø415×468
+    mat: stal
+    status: T1 po obliczeniu roztworu, sprawdzeniu podpór i ciśnienia wstępnego
+    zrodlo: https://reflex-winkelmann.com/pl/produkty/8209500
+  HVAC-P1-T1:
+    kat: Technika T1
+    prod: Wilo
+    model: Stratos PICO 25/0,5-6 BT 4244404, Δp-c po weryfikacji charakterystyki
+    wym: DN25, długość 180 mm
+    mat: żeliwo
+    status: T1 sprawdzić punkt pracy przy 1,6 m³/h, izolację i pracę w chłodzeniu
+    zrodlo: https://wilo.com/pl/pl/Produkty-i-zastosowania/pl/produkty/stratos-pico_id331/4244404
 meble:
   E05:
   - '1.01'
@@ -1603,39 +1720,45 @@ meble:
   W01:
   - '1.08'
   - stelaz_wc
-  - 11675
-  - -10900
+  - 11685
+  - -11194
   - 220
-  - 720
-  - 2400
+  - 1150
+  - 2800
   - E
-  - Stelaż Geberit Duofix Sigma (h 1200) + półka kamienna B1 + zlicowana szafka dębowa (h 1200–2400)
+  - 'Monolityczna zabudowa Geberit (gł. 22 cm, 1:1 jak nad WC w 1.05): gres 120×60 (0–120) + architektoniczna szczelina LED
+    2700K (+120..122,6) + 3-frontowa szafka dąb F2 tip-on do sufitu (+122,6..278,5, 5 półek na środki czystości, zapas 30+
+    rolek papieru i ręczniki)'
   - I
   - SAN-STELAZ-WC
   W02:
   - '1.08'
   - wc
-  - 11895
-  - -10725
-  - 560
-  - 370
-  - 410
+  - 11905
+  - -10730
+  - 530
+  - 360
+  - 415
   - E
-  - Miska WC Villeroy & Boch Subway 2.0 (bez bidetty wg 09.11.2026)
+  - Miska WC Geberit Acanto rimless (gładka ceramika jak w 1.05, bez bidetty wg 09.11.2026) + przycisk Sigma 30, ścienny uchwyt
+    papieru z półeczką na tel. i podwieszana szczotka WC ze stali szczotkowanej (57 cm czystego oddechu od umywalki)
   - I
-  - SAN-MISKA-WC
+  - SAN-MISKA-WC-GEBERIT
   W03:
   - '1.08'
   - umyw_wc
-  - 12580
-  - -11644
-  - 860
+  - 12475
+  - -11634
+  - 960
   - 440
   - 850
   - N
-  - Szafka podwieszana 86 dąb (LED WC2) + blat B1 + umywalka V&B 51×35 + lustro LED WC3 na ryflowanych płytkach Ś4
+  - 'Ultrasmukła lewitująca konsola 96 cm (wys. 30 cm, +54,5 cm nad podłogą!): monoblok Corian Glacier White + bateria podtynkowa
+    ścienna Hansgrohe stal szczotk. (mieszacz po prawej!) + 24 cm szuflada dąb F2 (organizer gościnny) + LED WC2a + portal
+    ryfli 3D w ramce Γ LED WC2b + bezramowe lustro półokrągłe 180° R=69 cm HALO LED WC3 + poziomy reling 30 cm AK3 w 57 cm
+    strefie gładkiego gresu'
   - I
-  - SAN-UMYW-WC
+  - SAN-UMYW-CORIAN96
   E10a:
   - '1.12'
   - szafa_u
@@ -1730,38 +1853,38 @@ meble:
   - '1.14'
   - szafa_rge
   - 135
-  - -8130
+  - -8230
   - 500
-  - 1100
-  - 2200
+  - 1200
+  - 2350
   - E
-  - Wspólna szafa wolnostojąca, oddzielne sekcje RG-E, RG-A i R-AUT. 2 pola po 13 rzędów 24M, dostęp frontowy
+  - T1 sekcje RG-E, RG-A i R-AUT, dwa pola 600 po 14×24 M. Fronty zdejmowane
   - I
-  - EL-RG-G3
+  - EL-RG-T1
   SATEL:
   - '1.14'
   - szafka_sat
-  - 515
-  - -8550
-  - 120
-  - 400
-  - 1900
+  - 485
+  - -8570
+  - 150
+  - 330
+  - 2360
   - E
-  - INTEGRA 64 Plus, natynkowo na ramie instalacyjnej z licem przy RG, +1500…1900
+  - T1 rama wolnostojąca, trzy poziomy obudów, miejsce P04 od dołu
   - I
-  - EL-SATEL-64
+  - EL-SAT-T1
   RACK:
   - '1.14'
   - szafa_rack
   - 135
-  - -9180
+  - -9190
+  - 700
   - 600
-  - 600
-  - 2000
+  - 2250
   - E
-  - RACK 19″ 32U na cokole +400, front na wschód, urządzenia płytkie
+  - T1 42U + cokół 200, front demontowalny, górny wywiew
   - I
-  - EL-RACK-G3
+  - EL-RACK-T1
   W10-INV:
   - '1.15'
   - falownik
@@ -1946,7 +2069,7 @@ funkcje_pom:
   '1.03':
     wersja: W7
     zrodlo: 'W7, wymiary w mm. Zatwierdzona przez inwestora 2026-12-21 (etap 2 z 20.12.2026, RAPORT_W7.md). Elementy bez zmian
-      względem W6: zsyp WK-01, osłona KS1, blat (konstrukcja), szafa RPral, szafka otwarta. Archiwum W6: W6/pokoj_W6.yaml.'
+      względem W6: zsyp WK-01, osłona KS1, blat (konstrukcja), szafa RPral, szafka otwarta. Dane W6: Srodowisko/dane/pralnia_W6.yaml.'
     zsyp:
       os:
       - 11920
@@ -2022,7 +2145,7 @@ funkcje_pom:
         IO2: 12
         IO3: 12
         SELV: 17
-        PWM: 18
+        PWM: 21
         DIM2: 2
       rzedy:
       - - wejscie
@@ -2730,7 +2853,7 @@ sanitarne:
     zrodlo: 00_Bagnówka (1).pdf + Decyzja W2 2026-12-19
   WC2:
     pom: '1.08'
-    opis: Miska WC V&B na stelażu Geberit Duofix z AAV
+    opis: Miska WC Geberit Acanto rimless (gładka ceramika jak w 1.05) na stelażu Geberit Duofix z AAV
     xy:
     - 11780
     - -10550
@@ -2741,10 +2864,10 @@ sanitarne:
     cyrk: false
     dl_kan_m: 1.6
     pion: Kolektor K2
-    zrodlo: PW IS + E5-06
+    zrodlo: PW IS + E5-06 + W2 2026-12-25
   U2:
     pom: '1.08'
-    opis: Umywalka podblatowa V&B 51×35 w osi blatu 86
+    opis: Umywalka Corian Glacier White (konsola 96 cm, bateria podtynkowa, oś 13010)
     xy:
     - 13010
     - -11620
@@ -2755,7 +2878,7 @@ sanitarne:
     cyrk: true
     dl_kan_m: 1.9
     pion: Kolektor K2
-    zrodlo: E5-06 WS-E5-38
+    zrodlo: E5-06 WS-E5-38 + W3 2026-12-25
   WP2:
     pom: '1.14'
     opis: Wpust podłogowy HL510NPr Ø50 (PC, zmiękczacz, zawór bezp.)
@@ -2774,8 +2897,8 @@ sanitarne:
     pom: '1.14'
     opis: Zawór czerpalny serwisowy + napełnianie CO + wyjście ogród
     xy:
-    - 2400
-    - -8700
+    - 2300
+    - -8930
     h: 500
     dn: 0
     zw: true
@@ -2783,7 +2906,7 @@ sanitarne:
     cyrk: false
     dl_kan_m: 0.0
     pion: —
-    zrodlo: PW IS
+    zrodlo: PW IS, korekta osi T1 na panel WODA. Napełnianie z zabezpieczeniem wg ryzyka.
   ZG2:
     pom: '1.15'
     opis: Zlew gospodarczy w garażu z CWU
@@ -2801,141 +2924,157 @@ sanitarne:
 ogrzewanie:
   CO01.01:
     rozdz: CO01
-    pom: '1.10'
+    pom: 1.10/1.11
     typ: podlogowe
-    rozstaw: 150
-    pow_m2: 10.62
-    dl_m: 90.5
-    q_w: 295
+    rozstaw: 200
+    pow_m2: 11.59
+    dl_m: 93.2
+    q_w: 413
     chlodz: true
     ts: TS09
     listwa: LS01.Z2
     strefa_rect:
-    - 6500
-    - -13100
-    - 9000
-    - -11000
-    uwagi: 'Z-10: bez pętli pod ZS'
+    - 5830
+    - -13160
+    - 8980
+    - -9480
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.10, dane podlogowka_parter.yaml'
   CO01.02:
     rozdz: CO01
     pom: '1.10'
     typ: podlogowe
-    rozstaw: 150
-    pow_m2: 10.62
-    dl_m: 85.4
-    q_w: 295
+    rozstaw: 200
+    pow_m2: 6.98
+    dl_m: 52.8
+    q_w: 253
     chlodz: true
     ts: TS09
     listwa: LS01.Z2
     strefa_rect:
-    - 9000
-    - -12500
-    - 11450
-    - -8700
-    uwagi: Strefa komunikacji i jadalni
+    - 9405
+    - -12430
+    - 11370
+    - -8599
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.10, dane podlogowka_parter.yaml'
   CO01.03:
     rozdz: CO01
     pom: '1.11'
     typ: podlogowe
-    rozstaw: 150
-    pow_m2: 10.12
-    dl_m: 74.6
-    q_w: 464
+    rozstaw: 200
+    pow_m2: 11.75
+    dl_m: 77.4
+    q_w: 388
     chlodz: true
     ts: TS10
     listwa: LS01.Z3
     strefa_rect:
-    - 3300
-    - -13100
-    - 6400
-    - -9650
-    uwagi: 'Z-10: bez pętli pod KA/KB/KC'
+    - 2660
+    - -13160
+    - 5780
+    - -9040
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.11, dane podlogowka_parter.yaml'
   CO01.04:
     rozdz: CO01
     pom: '1.15'
     typ: podlogowe
-    rozstaw: 200
-    pow_m2: 15.19
-    dl_m: 84.8
-    q_w: 653
+    rozstaw: 300
+    pow_m2: 23.42
+    dl_m: 83.6
+    q_w: 1013
     chlodz: false
     ts: TS17
     listwa: LS01.Z4
     strefa_rect:
-    - 300
-    - -6400
-    - 2600
-    - -250
-    uwagi: 'Garaż 8–12 °C (PT-07: TS17)'
+    - 159
+    - -6590
+    - 3800
+    - -159
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.15, dane podlogowka_parter.yaml'
   CO01.05:
     rozdz: CO01
     pom: '1.15'
     typ: podlogowe
-    rozstaw: 200
-    pow_m2: 15.19
-    dl_m: 79.6
-    q_w: 653
+    rozstaw: 300
+    pow_m2: 21.85
+    dl_m: 73.9
+    q_w: 946
     chlodz: false
     ts: TS17
     listwa: LS01.Z4
     strefa_rect:
-    - 2650
-    - -6400
-    - 5050
-    - -250
-    uwagi: Garaż 8–12 °C
+    - 3800
+    - -6430
+    - 7470
+    - -159
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.15, dane podlogowka_parter.yaml'
   CO01.06:
     rozdz: CO01
-    pom: '1.15'
-    typ: podlogowe
-    rozstaw: 200
-    pow_m2: 15.19
-    dl_m: 79.2
-    q_w: 653
-    chlodz: false
-    ts: TS17
-    listwa: LS01.Z4
-    strefa_rect:
-    - 5100
-    - -5950
-    - 7450
-    - -250
-    uwagi: Garaż 8–12 °C
-  CO02.01:
-    rozdz: CO02
     pom: 1.01/1.12
     typ: podlogowe
     rozstaw: 200
-    pow_m2: 11.94
-    dl_m: 66.5
+    pow_m2: 13.87
+    dl_m: 99.8
     q_w: 341
     chlodz: true
     ts: TS01
-    listwa: LS02.Z5
+    listwa: LS01.Z5
     strefa_rect:
-    - 7250
-    - -8250
-    - 11400
-    - -5000
-    uwagi: Bez pętli pod E10–E12
+    - 6599
+    - -8549
+    - 11500
+    - -4939
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.01, dane podlogowka_parter.yaml'
+  CO01.07:
+    rozdz: CO01
+    pom: '1.09'
+    typ: podlogowe
+    rozstaw: 135
+    pow_m2: 8.44
+    dl_m: 96.6
+    q_w: 330
+    chlodz: true
+    ts: TS08
+    listwa: LS01.Z1
+    strefa_rect:
+    - 9030
+    - -17280
+    - 11290
+    - -12605
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.09, dane podlogowka_parter.yaml'
+  CO01.08:
+    rozdz: CO01
+    pom: '1.09'
+    typ: podlogowe
+    rozstaw: 215
+    pow_m2: 9.88
+    dl_m: 95.0
+    q_w: 386
+    chlodz: true
+    ts: TS08
+    listwa: LS01.Z1
+    strefa_rect:
+    - 11290
+    - -17280
+    - 13420
+    - -12640
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.09, dane podlogowka_parter.yaml'
   CO02.02:
     rozdz: CO02
     pom: '1.03'
     typ: podlogowe
     rozstaw: 150
-    pow_m2: 3.65
-    dl_m: 29.8
-    q_w: 162
+    pow_m2: 3.48
+    dl_m: 31.4
+    q_w: 137
     chlodz: false
     ts: TS03
     listwa: LS02.Z6
     strefa_rect:
-    - 12420
-    - -7920
-    - 13520
-    - -5020
-    uwagi: Pralnia W7 (2026-12-21) — CO02 na SW09 przy szafie RPral, oś Y −7220 (było −6870). Przeliczyć dojścia i nastawy
-      wszystkich 12 pętli; rury także pod słupkiem AGD, ominąć odejście DN50 i wpust.
+    - 11699
+    - -6860
+    - 13621
+    - -4939
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.03, dane podlogowka_parter.yaml'
   CO02.03:
     rozdz: CO02
     pom: '1.04'
@@ -2977,138 +3116,103 @@ ogrzewanie:
     pom: '1.05'
     typ: podlogowe
     rozstaw: 100
-    pow_m2: 5.75
-    dl_m: 64.0
-    q_w: 430
+    pow_m2: 5.87
+    dl_m: 80.1
+    q_w: 484
     chlodz: false
     ts: TS05
     listwa: LS02.Z2
     strefa_rect:
-    - 15725
-    - -10870
-    - 17180
-    - -7740
-    uwagi: Łazienka — WYŁĄCZNIE podłogowe ślimak T=100 (cała posadzka w tym pod podwieszaną szafką i w kabinie; zrezygnowano
-      z pętli ściennej CO02.06 wg decyzji inwestora 2026-12-19 — zwalnia 1 obwód na CO02!)
+    - 15639
+    - -10959
+    - 17601
+    - -7649
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.05, dane podlogowka_parter.yaml'
+  CO02.06:
+    rozdz: CO02
+    pom: '1.02'
+    typ: podlogowe
+    rozstaw: 150
+    pow_m2: 2.34
+    dl_m: 24.5
+    q_w: 17
+    chlodz: false
+    ts: nastawa ręczna
+    listwa: bez siłownika
+    strefa_rect:
+    - 11575
+    - -9834
+    - 14390
+    - -8620
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.02, dane podlogowka_parter.yaml'
   CO02.07:
     rozdz: CO02
     pom: '1.06'
     typ: podlogowe
-    rozstaw: 200
-    pow_m2: 3.8
-    dl_m: 35.7
+    rozstaw: 150
+    pow_m2: 4.49
+    dl_m: 52.4
     q_w: 140
     chlodz: false
     ts: TS06
     listwa: LS02.Z3
     strefa_rect:
-    - 15680
-    - -12700
-    - 17550
-    - -11780
-    uwagi: Pas wolny między G01 a G02
+    - 15605
+    - -13409
+    - 17601
+    - -11159
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.06, dane podlogowka_parter.yaml'
   CO02.08:
     rozdz: CO02
     pom: '1.07'
     typ: podlogowe
     rozstaw: 150
-    pow_m2: 9.71
-    dl_m: 84.7
-    q_w: 289
+    pow_m2: 9.44
+    dl_m: 76.0
+    q_w: 290
     chlodz: true
     ts: TS06
     listwa: LS02.Z3
     strefa_rect:
-    - 14300
-    - -15300
-    - 17550
-    - -13550
-    uwagi: Sypialnia pętla N (bez B01)
+    - 13850
+    - -14900
+    - 17601
+    - -10059
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.07, dane podlogowka_parter.yaml'
   CO02.09:
     rozdz: CO02
     pom: '1.07'
     typ: podlogowe
     rozstaw: 150
-    pow_m2: 9.71
-    dl_m: 74.7
-    q_w: 289
+    pow_m2: 9.34
+    dl_m: 91.7
+    q_w: 287
     chlodz: true
     ts: TS06
     listwa: LS02.Z3
     strefa_rect:
-    - 14100
-    - -17220
-    - 17550
-    - -15350
-    uwagi: Sypialnia pętla S
+    - 13679
+    - -17281
+    - 17601
+    - -14900
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.07, dane podlogowka_parter.yaml'
   CO02.10:
     rozdz: CO02
     pom: '1.08'
     typ: podlogowe
     rozstaw: 100
-    pow_m2: 1.68
-    dl_m: 26.6
-    q_w: 87
+    pow_m2: 2.59
+    dl_m: 29.1
+    q_w: 245
     chlodz: false
     ts: TS07
     listwa: LS02.Z4
     strefa_rect:
-    - 12000
-    - -11200
-    - 13400
-    - -10100
-    uwagi: WC gościnne — podłoga
-  CO02.11:
-    rozdz: CO02
-    pom: '1.08'
-    typ: scienne
-    rozstaw: 100
-    pow_m2: 2.63
-    dl_m: 36.1
-    q_w: 159
-    chlodz: false
-    ts: TS07
-    listwa: LS02.Z4
-    strefa_rect:
-    - 13380
-    - -11550
-    - 13445
-    - -10100
-    uwagi: Ściana wsch. SW18 (h +300..+1800) — ZAKAZ WIERCENIA (poza strefą GN91)!
-  CO02.12:
-    rozdz: CO02
-    pom: '1.09'
-    typ: podlogowe
-    rozstaw: 150
-    pow_m2: 9.24
-    dl_m: 82.1
-    q_w: 358
-    chlodz: true
-    ts: TS08
-    listwa: LS02.Z7
-    strefa_rect:
-    - 9350
-    - -15250
-    - 13350
-    - -13250
-    uwagi: 'Salon N — P-152: C074 na LS02.Z7'
-  CO02.13:
-    rozdz: CO02
-    pom: '1.09'
-    typ: podlogowe
-    rozstaw: 150
-    pow_m2: 9.24
-    dl_m: 77.1
-    q_w: 358
-    chlodz: true
-    ts: TS08
-    listwa: LS02.Z7
-    strefa_rect:
-    - 9350
-    - -17220
-    - 13350
-    - -15300
-    uwagi: Salon S — pod deską P2 (R=0,11 ≤ 0,15)
+    - 11699
+    - -11619
+    - 13421
+    - -10059
+    uwagi: 'Cała posadzka, także pod meblami (P-01). Przebieg i dojście: CO-1.08, dane podlogowka_parter.yaml'
 smarthome_pt02:
 - szafa: RG-A
   modul: RG/IO1
@@ -3173,10 +3277,10 @@ smarthome_pt02:
 - szafa: R-AUT
   modul: R-AUT/IO2
   typ: boneIO ESP 32x10A
-  zajetosc: DI 8/32 • DO 9/32
-  rez_pct: 71.9
+  zajetosc: DI 8/32 • DO 11/32
+  rez_pct: 65.6
   cel: OK (≥30%)
-  zakres: Napędy N5–N8, cyrkulacja CWU GN30, WS02, W7
+  zakres: Napędy N5–N8, cyrkulacja CWU GN30, WS02, W7, gniazda na lampki GN84 i GN85 (P-216)
 - szafa: R-AUT
   modul: R-AUT/PWM1
   typ: boneIO Dimmer LED 8CH
@@ -3215,23 +3319,24 @@ smarthome_pt02:
 - szafa: RPral
   modul: RPral/IO1
   typ: boneIO ESP 32x10A (P-19)
-  zajetosc: DI 13/32 • DO 10/32
-  rez_pct: 59.4
+  zajetosc: DI 19/32 • DO 10/32
+  rez_pct: 40.6
   cel: OK (≥30%)
   zakres: K1 wiatrołap, K4 korytarz, KN-P1/P2, Pr1 pralnia; 1.04 — DO06 G1 (SW1 DIM2), DO07 LN01/LN01b, DO09 GN8a, DO10 K-3D,
-    DO11 G6; DI09 SATEL PIR02, DI10–DI13 gabinet
+    DO11 G6; DI09 SATEL PIR02, DI10–DI13 gabinet, DI14 BOOST pralni, DI15–DI19 łączniki KL27 i KL28 oraz czujnik holu 1.02
 - szafa: RPral
   modul: RPral/IO2
   typ: boneIO ESP 32x10A (P-19)
-  zajetosc: DI 13/32 • DO 10/32
-  rez_pct: 59.4
+  zajetosc: DI 17/32 • DO 10/32
+  rez_pct: 46.9
   cel: OK (≥30%)
-  zakres: Ł1/Ł2/W1 łazienka 1.05, Ga3 garderoba, SM2/3/5/LN02 sypialnia, WC1/3
+  zakres: 'DI01–06 łazienka 1.05, DI07 i DI12–17 sypialnia, DI08 i DI11 WC, DI09 garderoba, DI10 MW3; DO: Ł1/W1 łazienka,
+    Ga3 garderoba, SM1/2/3/5/9 sypialnia, WC1/3'
 - szafa: RPral
   modul: RPral/IO3
   typ: boneIO ESP 32x10A (P-19)
-  zajetosc: DI 11/32 • DO 8/32
-  rez_pct: 65.6
+  zajetosc: DI 10/32 • DO 8/32
+  rez_pct: 68.8
   cel: OK (≥30%)
   zakres: Napędy N1/N2 (gabinet, DI01–DI04 osobno dla O3 i O4, DI10 Dobranoc), N3/N4 (sypialnia), DI09 WIATR, DI11 zrzut B2
 - szafa: RPral
@@ -3239,16 +3344,22 @@ smarthome_pt02:
   typ: boneIO Dimmer LED 8CH
   zajetosc: CH 5/8 • IN 5/8
   rez_pct: 37.5
-  cel: OK (PT02!)
-  zakres: Ł3 (CH1-2), WC2 (CH3-4), K2 lustra 1.01 (CH5 przeniesione z PWM2!)
+  cel: OK (≥30%)
+  zakres: Ł3 (CH1-2), WC2 (CH3-4), Ł6-LED (CH5); IN1 i IN5 KL5, IN2 KL9, IN3 MW3, IN4 MW4
 - szafa: RPral
   modul: RPral/PWM2
   typ: boneIO Dimmer LED 8CH
-  zajetosc: CH 4/8 • IN 5/8
+  zajetosc: CH 4/8 • IN 4/8
   rez_pct: 50.0
-  cel: OK (PT02!)
-  zakres: SM4 karnisz 1.07 (CH1), SM7 TV 1.07 (CH4-5), G5 witryna 1.04 (CH8); CH2-3 wolne po G3a/b. Baza punktów ma inny przydział
-    K2, SM4 i SM7 — P-181
+  cel: OK (≥30%)
+  zakres: K2 lustra 1.01 (CH1-2), Ł2 lustro 1.05 (CH3), G5 witryna 1.04 (CH8); IN1 KL1, IN5 MW1, IN6–7 gabinet
+- szafa: RPral
+  modul: RPral/PWM3
+  typ: boneIO Dimmer LED 8CH
+  zajetosc: CH 4/8 • IN 2/8
+  rez_pct: 50.0
+  cel: OK (≥30%)
+  zakres: 'Sypialnia 1.07: SM4 karnisz (CH1-2), SM7 TV (CH3), SM8 boazeria (CH4); IN1 KL8, IN2 KL6 i KL7. Nowy moduł, P-211'
 - szafa: RPral
   modul: RPral/DIM1
   typ: Shelly Pro Dimmer 2PM
@@ -3275,8 +3386,10 @@ pytania_inwestora:
     wplyw: Przy grubości 24 cm powtórzyć próby przejść i dobór zamocowań do SW09.
   - id: Q-K3
     temat: Lokalizacja rozdzielnic E15.1 vs E15.2
-    pytanie: Czy przyjąć G3 na bazie E15.2 (RG-E, RG-A i R-AUT jako sekcje wspólnej RG w 1.14, obok SATEL i RACK 32U)?
-    wplyw: Układ ścian technicznych 1.14 i 1.15 oraz trasy WLZ i obwodów.
+    pytanie: Czy przyjąć T1 wg E15.2 w 1.14 (RG 672 M, RACK 42U, osobna rama SATEL z zamianą 64 Plus na 128 Plus, chłodzenie
+      techniczne)?
+    wplyw: Układ 1.14 i 1.15, trasy WLZ i obwodów. T1 proponuje R-AUT/PWM3 dla kuchni, DIM4 dla S2 i IO2.DI09/10 dla tac wg
+      arkusza 24. Po akceptacji zaktualizować 1.09–11 i firmware.
   - id: Q-K4
     temat: Zgody konstrukcyjne i sanitarne Z-1..Z-10 + WK-01
     pytanie: 'Zlecenie projektantom IS/WK pisemnego zatwierdzenia: przesunięcia pionu S1 (Z-3 — blokada drzwi D4!), poszerzenia
