@@ -9,7 +9,7 @@ KL20 przy drzwiach i KL19 przy łóżku: szyna i witryna. Lampka nocna stoi na s
 | ID | X | Y | H | Obwód | Sterowanie | Kabel | Typ | Baza m | Funkcja |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | P4 | 14300 | -8600 | 2220 | RP1-Q03 | stałe (czujnik meblowy) | C165 | YDYp 3×1,5 | 13 | Szafa • kontaktron lokalny i zasilacz 30 W |
-| P2.04.2 | 15025 | -5060 | 1100 | RP1-Q02 | PWM2.CH1 | C356 | YDYp 3×2,5 (24 V DC) | 16 | LED w witrynie C06 pod wieńcem, 24 V |
+| P2.04.2 | 15025 | -5060 | 1100 | RP1-Q02 | PWM2.CH1 | C356 | YDYp 3×2,5 (24 V DC) | 16 | Listwa LED pod wieńcem witryny C06, 24 V, przewód za witryną |
 | KL19 | 12315 | -6380 | 1100 | — (SELV 24 V z PS24) | k1→IO2.DI02; k2→PWM2.IN1 | C168 | U/UTP Cat.6 | 13 | Stacja 2-klaw. przy łóżku: k1 szyna P3, k2 witryna |
 | KL20 | 13550 | -8068 | 1100 | — (SELV 24 V z PS24) | k1→IO2.DI03; k2→PWM2.IN2 | C169 | U/UTP Cat.6 | 12 | Stacja 2-klaw. • szyna i witryna |
 | GN39 | 17475 | -6500 | 300 | RP1-Q07 | — | C166 | YDYp 3×2,5 | 19 | Biurko: 4 × 2P+Z pod blatem, listwa z USB-C na blacie przez przepust Ø80 |
@@ -63,7 +63,7 @@ Moc całej posadzki z dojściami 718 W, straty pokoju 526 W.
 
 [Arkusze](../../Instalacje_PD11.pdf) · [Osie i podejścia](../../Obliczenia_PD11.xlsx). Warianty urządzeń wymagają uzgodnienia.
 
-Nawiew przed C02 skierować wzdłuż sufitu. C06 i C02 kotwić do ściany, nie do podłogi. Szafę zamówić po pomiarze wnęki. Wersja P-110 bez O10c i OKD03 wymaga uzgodnienia z PB. Pozostawienie okna wymaga przywrócenia kontaktronu.
+O8 nad kącikiem tylko uchylne, pełne otwarcie kluczem do mycia. C02, C06 i C12 kotwić do ściany, nie do podłogi, cokół C12 ze szczelinami dla ciepła z podłogi. Nawiew przed C02 wzdłuż sufitu. Wersja P-110 bez O10c i OKD03 wymaga uzgodnienia z PB.
 
 | Terminal | PW XY | PD10 XY | m³/h | Przewody |
 | --- | --- | --- | --- | --- |

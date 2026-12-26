@@ -146,6 +146,8 @@ cams['04_Szyna']=((17.05,-5.59,1.27),(14.43,-7.17,2.07))
 cams['04_Szafa']=((14.75,-5.35,1.45),(14.5,-8.0,1.2))
 cams['04_Szafa_Otwarte']=cams['04_Szafa']
 cams['04_Witryna']=((14.35,-7.75,1.5),(15.25,-4.9,.95))
+cams['04_Kacik']=((14.6,-6.35,1.5),(17.2,-7.6,.75))
+cams['04_Calosc']=((12.75,-5.35,1.6),(16.2,-7.9,1.0))
 cams['04_Oparcie']=((14.75,-7.35,1.45),(12.6,-5.2,.95))
 cams['04_Wieczor']=((15.9,-7.1,1.5),(12.9,-6.2,1.1))
 cams['04_Tapeta']=((15.75,-6.55,1.45),(12.3,-6.5,1.3))
@@ -180,7 +182,7 @@ if any('04_' in a_ for a_ in args) or args[0]=='all':
  sys.path.insert(0,str(R/'Srodowisko/narzedzia/pt2'))
  import render_sypialnia as RS, render_modele as RM
  Mm=RM.materialy_modeli();LK={n_:RS.lakier('Lakier '+n_,c_,.28,powl=.4) for n_,c_ in [('porsche','E0683C'),('bugatti','1E4E9C'),('bugatti2','0F2347'),('koenigsegg','F1F1EC'),('mclaren','F2B705')]}
- for nm,kol,pos,kat,L_ in [('A1','porsche',(14.92,-4.87,.349),90,.46),('A3','koenigsegg',(15.16,-4.87,.733),90,.46),('A4','mclaren',(16.45,-4.87,.74),70,.36),('A5','porsche',(17.375,-6.4,1.374),180,.27),('A6','koenigsegg',(17.375,-5.98,1.374),180,.27),('A7','bugatti',(17.375,-5.56,1.374),180,.27)]:
+ for nm,kol,pos,kat,L_ in [('A1','porsche',(14.90,-4.84,.132),90,.46),('A3','koenigsegg',(15.10,-4.84,.484),90,.46),('A2','bugatti',(14.90,-4.84,.832),90,.46),('A4','mclaren',(16.45,-4.87,.74),70,.36),('A5','porsche',(17.375,-6.4,1.374),180,.27),('A6','koenigsegg',(17.375,-5.98,1.374),180,.27),('A7','bugatti',(17.375,-5.56,1.374),180,.27)]:
   przed=set(b.data.objects);w_=L_*430;RM.auto_lego(LK,Mm,nm,(-w_/2,-L_*500,0,w_/2,L_*500,L_*262),kol)
   em=add(b.data.objects.new('LEGO '+nm,None));em.location=pos;em.rotation_euler.z=math.radians(kat)
   for ob in set(b.data.objects)-przed-{em}:
@@ -252,3 +254,9 @@ folder=V if final else O/'_robocze/proby';folder.mkdir(exist_ok=True)
 for k in sorted(cams,key=lambda n: (not n.startswith(('06','03_Wanna','03_WC','03_Mycie','01_Okno','05_Lozko')),n)):
  if len(args[0]) and args[0]!='all' and k not in args[0].split(','):continue
  state(k);s.render.filepath=str(folder/(k+'.png'));b.ops.render.render(write_still=True)
+if 'kolory' in args:                                      # P-257: próba kolorów zabudów 2.04 na jednym kadrze
+ ob_f=[ob for ob in b.data.objects if ob.type=='MESH' and ob.data.materials and ob.data.materials[0] and ob.data.materials[0].name=='fronty']
+ for nz,hx in [('1_jasnoszary','c3c7c7'),('2_antracyt','44484c'),('3_dab',''),('4_biel','ebe9e3')]:
+  if hx:pal['proba_'+nz]=hx
+  for ob in ob_f:ob.data.materials[0]=mat('proba_'+nz if hx else 'dab_j')
+  state('04_Calosc');s.render.filepath=str(folder/('04_Kolor_'+nz+'.png'));b.ops.render.render(write_still=True)

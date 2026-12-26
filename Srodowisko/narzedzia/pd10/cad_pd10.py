@@ -91,7 +91,7 @@ def elewacja(r,i,pr,drugi=False):
                 r.linia((q0,dol),(q0,dol+w0+(w1-w0)*o['podzial'][0]),'A-STOLARKA')
             r.linia((q0,sl),(q1,sl),'A-STOLARKA',lineweight=50)
             r.tekst('pole stałe do H '+str(sl),((q0+q1)/2,(dol+sl)/2),1.9,SK,tlo=True)
-            r.tekst('uchylne, klucz' if i==1 else 'otwierane',((q0+q1)/2,sl+150),1.9,SK,tlo=True)
+            r.tekst('uchylne, klucz' if i in (1,4) else 'otwierane',((q0+q1)/2,sl+150),1.9,SK,tlo=True)
     wys=[0]
     if drugi and i==7:
         import technika_t2
@@ -241,7 +241,7 @@ def arkusz(i,typ):
         if i==3:
             r.lam([(9770+700*math.cos(t),-6950+700*math.sin(t)) for t in np.linspace(math.pi/2,math.pi,28)],'A-OTWIERANIE')
         elewacja(r,i,pr)
-        dodatkowe={1:('Zachód • O8',['H03']),2:('Południe • D02',['D02']),3:('Wschód • A06 i N2',['A06','A11','A14','N2']),4:('Południe • szafa C02',['C02']),5:('Północ • M02',['M02']),7:('Północ • VAC',['VAC'])}
+        dodatkowe={1:('Zachód • O8',['H03']),2:('Południe • D02',['D02']),3:('Wschód • A06 i N2',['A06','A11','A14','N2']),4:('Południe • szafa C02, kącik C12',['C02','C12']),5:('Północ • M02',['M02']),7:('Północ • VAC',['VAC'])}
         if i in dodatkowe:
             nazwa,lista=dodatkowe[i]
             elewacja(r,i,dict(widok=nazwa,elementy=lista),True)

@@ -14,7 +14,7 @@ Potwierdzić z architektem wariant P-110 bez okna O10c i sprawdzić światło dz
 
 ## Ustalenia
 
-O8 ma stałe dolne pole do H 900 i skrzydło nad nim (P-196). Pokój dla chłopca 9 lat, który buduje z LEGO. Ściana za łóżkiem: tapeta z Lamborghini na wymiar, [plik do druku 1:10](02_wnetrze/Tapeta_2.04_druk_1-10.pdf). Szafa C02 na całą wnękę: dwa moduły, wieszak i półki, na dole cztery szuflady, drzwi złamana biel, szuflady granat. Witryna C06 H 1130 między łóżkiem a biurkiem, okno odsłonięte. Oparcia tapicerowane na obu ścianach przy łóżku, lampka stojąca, białe lampy na szynie. Gniazda H 300, włączniki H 1100 (P-256). Nawiew przed C02 skierować wzdłuż sufitu ku wolnej podłodze, poza twarzą przy C03. Wersja P-110 bez O10c i OKD03 wymaga uzgodnienia z PB. Pozostawienie okna wymaga przywrócenia kontaktronu.
+O8 ma stałe dolne pole do H 900 i skrzydło nad nim (P-196). Pokój dla chłopca 9 lat, który buduje z LEGO. Ściana za łóżkiem: tapeta z Lamborghini na wymiar, [plik do druku 1:10](02_wnetrze/Tapeta_2.04_druk_1-10.pdf). Szafa C02 na całą wnękę: dwa moduły, wieszak i półki, na dole cztery szuflady, jeden kolor jasnoszary, próby kolorów na [zestawieniu](02_wnetrze/04_Kolory_szafy.png). Witryna C06 IKEA RUDSTA antracyt 80 × 37 × 120 między łóżkiem a biurkiem. Kącik C12 z materacem i dwiema szufladami przy oknie, nad nim O8 tylko uchylne, pełne otwarcie kluczem. Oparcia tapicerowane na obu ścianach przy łóżku, lampka stojąca, białe lampy na szynie. Gniazda H 300, włączniki H 1100 (P-256, P-257). Nawiew przed C02 skierować wzdłuż sufitu ku wolnej podłodze, poza twarzą przy C03. Wersja P-110 bez O10c i OKD03 wymaga uzgodnienia z PB. Pozostawienie okna wymaga przywrócenia kontaktronu.
 
 Instalacje sanitarne: Nawiew 40 m³/h. Potwierdzić opór cieplny posadzki wraz z podkładem.
 
@@ -28,6 +28,6 @@ Instalacje sanitarne: Nawiew 40 m³/h. Potwierdzić opór cieplny posadzki wraz 
 
 ## Decyzje inwestora · 26.12.2026
 
-- Tapeta z Lamborghini, białe lampy sufitowe, tapicerowane oparcia przy łóżku, lampka nocna nie na ścianie, witryna między biurkiem a łóżkiem, szafa dwumodułowa w całej wnęce, gniazda 30 cm i włączniki 110 cm od podłogi (P-256).
+- Tapeta z Lamborghini, białe lampy sufitowe, tapicerowane oparcia przy łóżku, lampka nocna nie na ścianie, czarna witryna IKEA z trzema półkami między biurkiem a łóżkiem, kącik z poduchą przy oknie, szafa dwumodułowa w całej wnęce, gniazda 30 cm i włączniki 110 cm od podłogi (P-256).
 - Bez okna dachowego O10c, jeżeli projektant potwierdzi doświetlenie (P-219).
 - W styropianie podłogi, w pasie od łazienki do drzwi, biegną kable parteru z rozdzielnicy w pralni (P-227). Nie kotwić w podłodze.

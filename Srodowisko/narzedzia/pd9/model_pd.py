@@ -78,7 +78,7 @@ def make(k):
   g=box(a+rad,c+rad,b-rad,e-rad).buffer(rad,quad_segs=6)
   o.append(wyciag(g.difference(g.buffer(-l)),z,v,mat))
  # Lokalnie front w stronę -Y. Dla łóżka wezgłowie od zachodu.
- rot={'S':0,'N':180,'E':90,'W':270}[f] if typ(k) or t in ('fotel','biurko','lustro') else 0
+ rot={'S':0,'N':180,'E':90,'W':270}[f] if typ(k) or t in ('fotel','biurko','lustro','kacik') else 0
  if t=='sen':rot={'W':0,'E':180,'S':90}[f]
  if t=='bieg':rot=180 if f=='N' else 0
  if t=='orbitrek':rot=90 if f=='N' else 270
@@ -223,21 +223,21 @@ def make(k):
  elif syn and t=='szafa':
   # P-256: szafa od ściany do ściany wnęki. Dwa moduły: wieszak i półki, pod każdym dwie szuflady. Czoło 10 mm za licem ściany.
   m=(w-40)/2
-  p(0,w,55,73,0,80,'front_j',0,'cokół')
-  for a in (0,w-20):p(a,a+19,1,40,0,h,'front_j',0,'listwa przyścienna')
-  p(20,w-20,1,20,2432,h,'front_j',0,'listwa sufitowa')
+  p(0,w,55,73,0,80,'fronty',0,'cokół')
+  for a in (0,w-20):p(a,a+19,1,40,0,h,'fronty',0,'listwa przyścienna')
+  p(20,w-20,1,20,2432,h,'fronty',0,'listwa sufitowa')
   for j in (0,1):
    a=20+j*m;c=a+m
    for q in (a,c-18):des(q,q+18,21,d-10,80,2430,'front_j','bok')
    for z in (80,664,2412):des(a+18,c-18,21,d-18,z,z+18,'front_j','wieniec')
    des(a+18,c-18,d-18,d-10,80,2430,'front_j','plecy')
    for z in (84,376):
-    des(a+1.5,c-1.5,1,20,z,z+289,'granat_m','czoło szuflady');p(a+m/2-90,a+m/2+90,-13,1,z+240,z+250,'metal',3,'chwyt szuflady')
+    des(a+1.5,c-1.5,1,20,z,z+289,'fronty','czoło szuflady');p(a+m/2-90,a+m/2+90,-13,1,z+240,z+250,'metal',3,'chwyt szuflady')
     for q in (a+31,c-47):des(q,q+16,24,545,z+25,z+225,'len','bok wysuwu')
     for q in (24,529):des(a+47,c-47,q,q+16,z+25,z+225,'len','czoło skrzynki')
     des(a+47,c-47,40,529,z+25,z+37,'len','dno')
    for q in (0,1):
-    des(a+q*m/2+1.5,a+(q+1)*m/2-1.5,1,20,668,2428,'front_j','front drzwi')
+    des(a+q*m/2+1.5,a+(q+1)*m/2-1.5,1,20,668,2428,'fronty','front drzwi')
     x0=a+m/2+(26 if q else -36);p(x0,x0+10,-15,1,1000,1240,'metal',3,'uchwyt')
    if j==0:                                          # wieszak: drążek przestawny 1500 / 1750 / 2000
     des(a+18,c-18,40,d-20,2060,2078,'front_j','półka')
@@ -264,7 +264,7 @@ def make(k):
   for j in range(n):
    a=j*L;b=a+L;top=h-30 if t=='powrot' else h-(20 if t in ('umywalka','zrzut') else 0)
    if z0==100:board(a,b,50,d-25,0,z0,'grafit','cokół')
-   for q in (a,b-18):board(q,q+18,20,d-25,z0,top,'front_j' if syn else 'len','bok')
+   for q in (a,b-18):board(q,q+18,20,d-25,z0,top,'fronty' if syn else 'len','bok')
    for q in (z0,top-18):
     if t not in ('zrzut','umywalka'):board(a+18,b-18,20,d-33,q,q+18,'len','wieniec')
    board(a+18,b-18,d-33,d-25,z0,top,'len','plecy')
@@ -280,7 +280,7 @@ def make(k):
     heights=[z0+1.5,top-4]
     if t in ('niska','noc','umywalka','powrot'):heights.insert(1,(z0+top)/2)
     for q,(z,v) in enumerate(zip(heights,heights[1:])):
-     board(a+1.5,b-1.5,0,19,z+(1.5 if q else 0),v-(1.5 if q<len(heights)-2 else 0),'granat_m' if syn else 'dab' if t=='zrzut' or (t=='szafa' and j==0) else 'kaszmir','front')
+     board(a+1.5,b-1.5,0,19,z+(1.5 if q else 0),v-(1.5 if q<len(heights)-2 else 0),'fronty' if syn else 'dab' if t=='zrzut' or (t=='szafa' and j==0) else 'kaszmir','front')
      if t=='powrot' or k=='A10':
       lo=z+30;hi=v-27;r=Y['wysuw'][k]+24
       for l in [a+31,b-47]:board(l,l+16,24,r,lo,hi,'dab','bok wysuwu')
@@ -447,18 +447,38 @@ def make(k):
      p(a+l,a+l+300,14,414,81,302,'kaszmir',9)
      p(a+l+99,a+l+201,9,15,212,237,'grafit',4)
  elif t=='witryna':
-  # P-256: niska gablota pod skosem, między łóżkiem a biurkiem. Dół dwie szuflady, wyżej szkło, LED pod wieńcem.
-  for a in (0,w-18):des(a,a+18,20,d,0,h,'front_j','bok')
-  des(18,w-18,d-10,d,80,h,'tapicer','plecy');p(18,w-18,50,68,0,80,'grafit')
-  for z in (80,330,h-18):des(18,w-18,22,d-10,z,z+18,'front_j','wieniec')
-  p(19,w-19,40,d-12,724,732,'szklo',0,'półka szklana')
+  # P-257: IKEA RUDSTA 80 × 37 × 120, antracyt. Metalowa rama i plecy, dwoje szklanych drzwi, trzy poziomy na modele. Podział wnętrza przybliżony.
+  g=20
+  for a in (0,w-g):
+   for q in (0,d-g):p(a,a+g,q,q+g,0,h,'witr',1,'rama')
+  for z in (118,h-g):
+   for q in (0,d-g):p(g,w-g,q,q+g,z,z+g,'witr',1,'rama')
+   for a in (0,w-g):p(a,a+g,g,d-g,z,z+g,'witr',1,'rama')
+  p(g,w-g,g,d-g,h-14,h-8,'witr',0,'wieniec');p(g,w-g,g,d-g,124,132,'witr',0,'półka stała');p(g,w-g,d-8,d-3,138,h-g,'witr',0,'plecy')
+  for z in (478,826):p(g+2,w-g-2,26,d-14,z,z+6,'szyba',0,'półka szklana')
+  for a in (4,w-9):p(a,a+5,g,d-g,138,h-g,'szyba',0,'bok szklany')
   for j in (0,1):
-   a=j*w/2
-   des(a+2,a+w/2-2,0,19,82,336,'granat_m','front');p(a+w/4-72,a+w/4+72,-13,0,295,305,'metal',3,'uchwyt')
-   for q in (a+31,a+w/2-47):des(q,q+16,24,d-40,105,270,'len','bok wysuwu')
-   des(a+47,a+w/2-47,24,d-40,105,117,'len','dno')
-   p(a+2,a+w/2-2,4,8,340,h-2,'szklo',0,'drzwi szklane');p(w/2-26+j*40,w/2-14+j*40,-10,4,680,800,'metal',3,'uchwyt')
-  p(30,w-30,26,36,h-26,h-19,'swiatlo')
+   a,q=(g+2+j*(w/2-g),w/2-1+j*(w/2-g))
+   for x0 in (a,q-12):p(x0,x0+12,2,14,140,h-g-2,'witr',0,'rama drzwi')
+   for z in (140,h-g-14):p(a+12,q-12,2,14,z,z+12,'witr',0,'rama drzwi')
+   p(a+12,q-12,6,10,152,h-g-14,'szyba',0,'drzwi szklane')
+  p(w/2-22,w/2-12,-14,2,600,680,'witr',2,'gałka')
+  p(g+10,w-g-10,24,34,h-g-7,h-g,'swiatlo')
+ elif t=='kacik':
+  # P-257: kącik przy oknie. Skrzynia z dwiema szufladami, materac i poduszki. Cokół ze szczelinami, ciepło podłogówki wychodzi przodem.
+  for j in range(5):p(j*w/5+20,(j+1)*w/5-20,60,78,0,80,'fronty',0,'cokół')
+  for a in (0,w/2-9,w-18):des(a,a+18,21,d,80,318,'fronty','bok')
+  des(18,w-18,21,d,80,98,'front_j','wieniec');des(0,w,0,d,318,340,'dab_j','blat')
+  for j in (0,1):
+   a,q=j*w/2+1.5,(j+1)*w/2-1.5
+   des(a,q,1,20,84,314,'fronty','czoło szuflady');p((a+q)/2-90,(a+q)/2+90,-13,1,280,290,'metal',3,'chwyt szuflady')
+   for x0 in (a+31,q-47):des(x0,x0+16,24,d-60,108,270,'len','bok wysuwu')
+   des(a+47,q-47,24,d-60,108,120,'len','dno')
+  u(4,w-4,4,d-6,342,432,'tapicer',26)
+  u(w-130,w-6,30,d-20,434,860,'tapicer',50)
+  for x0,yy,bok,kat,m0 in ((w-215,300,400,78,'len'),(w-330,210,320,66,'lego_k'),(190,d-95,360,10,'granat_m'),(520,d-90,330,-6,'len')):
+   c0=poducha(-bok/2,bok/2,-58,58,0,bok,m0,r=54,puch=16)
+   o.append(c0.T(np.array(rotm('z',kat))@np.array(rotm('x',-12)),[x0,yy,436]))
  elif t=='roslina':
   o.append(toczony(150,150,[(0,0),(90,0),(110,222),(0,222)],'glina',n=40))
   for j in range(12):

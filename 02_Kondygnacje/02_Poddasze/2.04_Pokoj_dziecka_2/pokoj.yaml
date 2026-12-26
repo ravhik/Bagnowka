@@ -7,14 +7,15 @@ meble:
   C01: [sen, 12382, -6180, 2090, 1480, 600, W, Rama bez zagłówka • jasny dąb • materac 140 × 200, 1700]
   C02: [szafa, 13656, -8746, 1797, 668, 2488, N, Szafa na całą wnękę • 2 moduły • wieszak i półki • 4 szuflady, 7900]
   C03: [biurko, 16720, -6800, 740, 1700, 740, W, 'Biurko, blat jasny dąb, stelaż z regulacją 620–760, pokazany 740', 2400]
-  C04: [powrot, 15460, -5100, 1250, 450, 740, S, Szuflady na klocki • fronty granat • blat jasny dąb, 3600]
+  C04: [powrot, 15420, -5100, 1300, 450, 740, S, Szuflady na klocki • kolor szafy • blat jasny dąb, 3700]
   C05: [naroznik, 16720, -5100, 740, 450, 740, S, Łącznik L pod skosem, 480]
-  C06: [witryna, 14580, -5100, 870, 440, 1130, S, Witryna LEGO pod skosem • 2 szuflady • drzwi szklane, 2400]
-  C07: [noc, 12350, -6560, 350, 360, 450, E, Szafka nocna • biel i granat • lampka stojąca, 640]
+  C06: [witryna, 14600, -5040, 800, 370, 1200, S, IKEA RUDSTA 504.501.37 • antracyt • 80 × 37 × 120 • kotwić do ściany, 700]
+  C07: [noc, 12350, -6560, 350, 360, 450, E, Szafka nocna • kolor szafy • lampka stojąca, 640]
   C08: [fotel, 16050, -6400, 570, 570, 920, E, Fotel obrotowy, 850]
   C09: [dywan, 13300, -7650, 2400, 1600, 12, S, Niskie runo • gładki szaroniebieski, 750]
   C10: [oparcie, 12316, -6195, 62, 1514, 1100, W, Oparcie tapicerowane za poduszkami • pokrowce zdejmowane, 1300]
   C11: [oparcie, 12316, -4681, 2156, 62, 1100, S, Oparcie tapicerowane wzdłuż łóżka • pokrowce zdejmowane, 1700]
+  C12: [kacik, 16925, -8060, 550, 1230, 430, W, Kącik przy oknie • materac 90 • dwie szuflady, 2300]
 wentylacja:
   N-2.04: [15100, -7580]
 punkty:
@@ -31,7 +32,7 @@ punkty:
     obwod: RP1-Q02
     ster: PWM2.CH1
     kabel: [C356, 'YDYp 3×2,5 (24 V DC)', '16']
-    funkcja: 'LED w witrynie C06 pod wieńcem, 24 V'
+    funkcja: 'Listwa LED pod wieńcem witryny C06, 24 V, przewód za witryną'
     bylo_PD09: [15700, -5065, 93]
     cel: LED w witrynie C06 między łóżkiem a biurkiem (P-256).
   KL19:
@@ -152,13 +153,13 @@ punkty:
     oprawa: [620, 7.0, 3000 K, ≥ 90, IP20]
 projekt:
   temat: Pokój konstruktora i małego kierowcy
-  wykonczenie: 'Tapeta z Lamborghini 3686 × 2500, do H 1220 gładka jasnoszara. Zabudowy: złamana biel i szuflady granat. Blaty i łóżko w jasnym dębie jak podłoga. Oparcia
-    szaroniebieskie, pokrowce zdejmowane. Lampy sufitowe białe.'
-  scenariusz: 'Klocki w szufladach C04 i C06, modele w witrynie za szkłem. Szafa C02: moduł z wieszakiem 1500–2000 i moduł z półkami, na dole cztery szuflady. Biurko około
-    640 dla dziecka 9 lat, potem wyżej.'
+  wykonczenie: 'Tapeta z Lamborghini 3686 × 2500, do H 1220 gładka jasnoszara. Szafa i szuflady w jednym kolorze, jasnoszary mat, uchwyty czarne. Witryna IKEA RUDSTA antracyt.
+    Blaty i łóżko w jasnym dębie jak podłoga. Oparcia i materac szaroniebieskie. Lampy sufitowe białe.'
+  scenariusz: 'Klocki w szufladach C04 i C12, modele w witrynie C06. Czytanie na kąciku C12 przy oknie. Szafa C02: moduł z wieszakiem i moduł z półkami, na dole cztery szuflady.
+    Biurko około 640 dla dziecka 9 lat, potem wyżej.'
   sterowanie: 'KL20 przy drzwiach i KL19 przy łóżku: szyna i witryna. Lampka nocna stoi na szafce, włącznik na przewodzie, zasilanie z GN40. P4 z kontaktronem w szafie.
     Wszystkie gniazda H 300, włączniki H 1100.'
-  koordynacja: Nawiew przed C02 skierować wzdłuż sufitu. C06 i C02 kotwić do ściany, nie do podłogi. Szafę zamówić po pomiarze wnęki. Wersja P-110 bez O10c i OKD03 wymaga
-    uzgodnienia z PB. Pozostawienie okna wymaga przywrócenia kontaktronu.
+  koordynacja: 'O8 nad kącikiem tylko uchylne, pełne otwarcie kluczem do mycia. C02, C06 i C12 kotwić do ściany, nie do podłogi, cokół C12 ze szczelinami dla ciepła z podłogi. Nawiew
+    przed C02 wzdłuż sufitu. Wersja P-110 bez O10c i OKD03 wymaga uzgodnienia z PB.'
   widok: Północ • łóżko, witryna C06, szuflady C04
   elementy: [C01, C11, C06, C04, C05]
