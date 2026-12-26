@@ -122,15 +122,15 @@ wentylacja:
     uwaga: Wywiew śluzy garderobianej — na osi pola manewrowego x=8010 (odstęp 410 mm od Śl1)
   W-1.13:
     xy:
-    - 5950
-    - -7320
+    - 5880
+    - -7380
     xy_is:
     - 4500
     - -7600
     q: 50
     rury: 2
     trasa_m: 8.6
-    uwaga: 'Bezpośrednio nad AirFryerem w rogu wsch. NE (stałe 50 m³/h, 2 kanały 51×132 nad stropem, P-237; okno O11 wolne)'
+    uwaga: 'Bezpośrednio nad AirFryerem w rogu wsch. NE, przed licem górnych półek (stałe 50 m³/h, 2 kanały 51×132 nad stropem, P-237; okno O11 wolne)'
   W-1.14:
     xy:
     - 3000

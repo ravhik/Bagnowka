@@ -60,45 +60,57 @@
 - {id: S-KOL-P, typ: RTV-KOLUMNA, pom: "1.09", xy: [13175, -16485], rot: 270, nr: "07", zrodlo: "E2 Z12 (rezerwa 35 × 35)"}
 - {id: S-FIKUS, typ: DEK-FIKUS, pom: "1.09", xy: [13080, -16870], rot: 0, par: {r: 270}, zrodlo: "[S] 03: większy kwiat od strony okien"}
 - {id: S-LAMPA, typ: OSW-LAMPA-PODL, pom: "1.09", xy: [9560, -16850], rot: 0, zrodlo: "E4B: lampa do czytania przy szezlongu (GN59)"}
-# ---------------------------------------------------------------- 1.13 SPIŻARNIA (v4 — proste półki zlicowane z blatem +91, otwarte OBA narożniki NW/NE, zagospodarowana strefa drzwi!)
-- {id: P-CHLOD, typ: AGD-CHLOD-PB, pom: "1.13", xy: [6285, -8520], rot: 270, nr: "34", w: [B-P, PB-BP], zrodlo: "P2 §7 / Spiżarnia v4: mała lodówka pod blatem przy wejściu"}
-- {id: P-MIKRO, typ: AGD-MIKRO, pom: "1.13", xy: [3755, -7840], rot: 90, z: 1228, nr: "35", w: [PW], zrodlo: "Spiżarnia v4: mikrofalówka na prostej półce regału zachodniego PW-2 (+123 cm, GN29 z tyłu)"}
-- {id: P-AIRF, typ: AGD-AIRFRYER, pom: "1.13", xy: [6190, -7290], rot: 270, z: 910, nr: "36", w: [B-P], zrodlo: "Spiżarnia v4: narożnik wschodni NE pod wywiewem W-1.13 (50 m³/h), poza światłem okna O11"}
-- {id: P-ROBOT, typ: AGD-ROBOT, pom: "1.13", xy: [6275, -8560], rot: 270, z: 910, nr: "37", w: [B-P], zrodlo: "Spiżarnia v4: blat wschodni przy wejściu nad chłodziarką"}
-- {id: P-Z11, typ: DEK-ZAPASY, par: {szer: 580, gl: 330, rodzaj: butelki, wys: 320, ziarno: 1}, pom: "1.13", xy: [3760, -8490], rot: 90, z: 2, w: [PW], zrodlo: "PW-1 dół"}
-- {id: P-Z12, typ: DEK-ZAPASY, par: {szer: 580, gl: 330, rodzaj: sloiki, wys: 270, ziarno: 2}, pom: "1.13", xy: [3760, -8490], rot: 90, z: 468, w: [PW], zrodlo: "PW-1 +45"}
-- {id: P-Z13, typ: DEK-ZAPASY, par: {szer: 580, gl: 330, rodzaj: puszki, wys: 250, ziarno: 3}, pom: "1.13", xy: [3760, -8490], rot: 90, z: 910, w: [PW], zrodlo: "PW-1 +91"}
-- {id: P-Z14, typ: DEK-ZAPASY, par: {szer: 580, gl: 330, rodzaj: kartony, wys: 250, ziarno: 4}, pom: "1.13", xy: [3760, -8490], rot: 90, z: 1246, w: [PW], zrodlo: "PW-1 +123"}
-- {id: P-Z15, typ: DEK-ZAPASY, par: {szer: 580, gl: 330, rodzaj: kartony, wys: 260, ziarno: 5}, pom: "1.13", xy: [3760, -8490], rot: 90, z: 1578, w: [PW], zrodlo: "PW-1 +156"}
-- {id: P-Z16, typ: DEK-ZAPASY, par: {szer: 580, gl: 330, rodzaj: kartony, wys: 260, ziarno: 6}, pom: "1.13", xy: [3760, -8490], rot: 90, z: 1918, w: [PW], zrodlo: "PW-1 +190"}
-- {id: P-Z17, typ: DEK-ZAPASY, par: {szer: 580, gl: 330, rodzaj: kosze, wys: 200, ziarno: 7}, pom: "1.13", xy: [3760, -8490], rot: 90, z: 2258, w: [PW], zrodlo: "PW-1 +224"}
-- {id: P-Z21, typ: DEK-ZAPASY, par: {szer: 580, gl: 330, rodzaj: kartony, wys: 320, ziarno: 11}, pom: "1.13", xy: [3760, -7840], rot: 90, z: 2, w: [PW], zrodlo: "PW-2 dół"}
-- {id: P-Z22, typ: DEK-ZAPASY, par: {szer: 580, gl: 330, rodzaj: sloiki, wys: 270, ziarno: 12}, pom: "1.13", xy: [3760, -7840], rot: 90, z: 468, w: [PW], zrodlo: "PW-2 +45"}
-- {id: P-Z23, typ: DEK-ZAPASY, par: {szer: 580, gl: 330, rodzaj: puszki, wys: 240, ziarno: 13}, pom: "1.13", xy: [3760, -7840], rot: 90, z: 910, w: [PW], zrodlo: "PW-2 +91"}
-- {id: P-Z25, typ: DEK-ZAPASY, par: {szer: 580, gl: 330, rodzaj: sloiki, wys: 240, ziarno: 15}, pom: "1.13", xy: [3760, -7840], rot: 90, z: 1618, w: [PW], zrodlo: "PW-2 +160"}
-- {id: P-Z26, typ: DEK-ZAPASY, par: {szer: 580, gl: 330, rodzaj: kartony, wys: 260, ziarno: 16}, pom: "1.13", xy: [3760, -7840], rot: 90, z: 1918, w: [PW], zrodlo: "PW-2 +190"}
-- {id: P-Z27, typ: DEK-ZAPASY, par: {szer: 580, gl: 330, rodzaj: kosze, wys: 200, ziarno: 17}, pom: "1.13", xy: [3760, -7840], rot: 90, z: 2258, w: [PW], zrodlo: "PW-2 +224"}
-- {id: P-Z33, typ: DEK-ZAPASY, par: {szer: 430, gl: 330, rodzaj: sloiki, wys: 250, ziarno: 23}, pom: "1.13", xy: [3760, -7265], rot: 90, z: 910, w: [PW], zrodlo: "PW-3 +91 (ciągły z blatem!)"}
-- {id: P-Z34, typ: DEK-ZAPASY, par: {szer: 430, gl: 330, rodzaj: kosze, wys: 240, ziarno: 24}, pom: "1.13", xy: [3760, -7265], rot: 90, z: 1246, w: [PW], zrodlo: "PW-3 +123"}
-- {id: P-Z35, typ: DEK-ZAPASY, par: {szer: 430, gl: 330, rodzaj: kartony, wys: 260, ziarno: 25}, pom: "1.13", xy: [3760, -7265], rot: 90, z: 1578, w: [PW], zrodlo: "PW-3 +156"}
-- {id: P-Z36, typ: DEK-ZAPASY, par: {szer: 430, gl: 330, rodzaj: kartony, wys: 260, ziarno: 26}, pom: "1.13", xy: [3760, -7265], rot: 90, z: 1918, w: [PW], zrodlo: "PW-3 +190"}
-- {id: P-Z37, typ: DEK-ZAPASY, par: {szer: 430, gl: 330, rodzaj: kosze, wys: 200, ziarno: 27}, pom: "1.13", xy: [3760, -7265], rot: 90, z: 2258, w: [PW], zrodlo: "PW-3 +224"}
-- {id: P-NW1, typ: DEK-ZAPASY, par: {szer: 360, gl: 360, rodzaj: kosze, wys: 240, ziarno: 28}, pom: "1.13", xy: [3760, -7265], rot: 90, z: 468, w: [PB-U], zrodlo: "otwarty narożnik NW pod blatem"}
-- {id: P-WARZ1, typ: DEK-WARZYWA, pom: "1.13", xy: [4370, -7270], rot: 0, z: 34, w: [SKRZ1], zrodlo: "aranżacja"}
-- {id: P-WARZ2, typ: DEK-WARZYWA, pom: "1.13", xy: [4750, -7270], rot: 0, z: 34, w: [SKRZ2], zrodlo: "aranżacja"}
-- {id: P-WARZ3, typ: DEK-WARZYWA, pom: "1.13", xy: [5130, -7270], rot: 0, z: 34, w: [SKRZ3], zrodlo: "aranżacja"}
-- {id: P-WARZ4, typ: DEK-WARZYWA, pom: "1.13", xy: [5510, -7270], rot: 0, z: 34, w: [SKRZ4], zrodlo: "aranżacja"}
-- {id: P-KOSZE1, typ: DEK-ZAPASY, par: {szer: 1420, gl: 400, rodzaj: kosze, wys: 240}, pom: "1.13", xy: [4940, -7060], rot: 0, z: 468, w: [PB-U], zrodlo: "otwarta półka pod blatem pod oknem"}
+# ---------------------------------------------------------------- 1.13 SPIŻARNIA (v7 — pivot 24 cm po str. lodówki 50+50, panel 18 cm z JEDYNYM KL25 przy kuchni, KL-Sp wewnątrz spiżarni, blat U W:50/N:50/E:60!)
+- {id: P-CHLOD, typ: AGD-CHLOD-PB, pom: "1.13", xy: [6285, -8520], rot: 270, nr: "34", w: [B-P, PB-BP], zrodlo: "Spiżarnia v7: mała chłodziarka pod blatem wschodnim 60 cm (róg SE)"}
+- {id: P-MIKRO, typ: AGD-MIKRO, pom: "1.13", xy: [3755, -7920], rot: 90, z: 910, nr: "35", w: [B-P], zrodlo: "Spiżarnia v7: mikrofalówka na blacie zachodnim (+91 cm, GN29 na +110 z tyłu)"}
+- {id: P-AIRF, typ: AGD-AIRFRYER, pom: "1.13", xy: [6190, -7290], rot: 270, z: 910, nr: "36", w: [B-P], zrodlo: "Spiżarnia v7: narożnik wschodni NE pod wywiewem W-1.13 (50 m³/h), poza światłem okna O11"}
+- {id: P-ROBOT, typ: AGD-ROBOT, pom: "1.13", xy: [6275, -8560], rot: 270, z: 910, nr: "37", w: [B-P], zrodlo: "Spiżarnia v7: blat wschodni przy wejściu nad chłodziarką"}
+# Pod blatem zachodnim (cały otwarty — woda/butelki na dole, zapasy na +45!)
+- {id: P-ZW0A, typ: DEK-ZAPASY, par: {szer: 780, gl: 380, rodzaj: butelki, wys: 320, ziarno: 1}, pom: "1.13", xy: [3755, -8380], rot: 90, z: 2, w: [PB-U], zrodlo: "pod blatem zach. płd. (zgrzewki wody)"}
+- {id: P-ZW0B, typ: DEK-ZAPASY, par: {szer: 680, gl: 380, rodzaj: kartony, wys: 320, ziarno: 11}, pom: "1.13", xy: [3755, -7640], rot: 90, z: 2, w: [PB-U], zrodlo: "pod blatem zach. płn. (karma, zapasy)"}
+- {id: P-ZW1A, typ: DEK-ZAPASY, par: {szer: 780, gl: 380, rodzaj: sloiki, wys: 240, ziarno: 2}, pom: "1.13", xy: [3755, -8380], rot: 90, z: 472, w: [PB-U], zrodlo: "PB-U zach. płd."}
+- {id: P-ZW1B, typ: DEK-ZAPASY, par: {szer: 780, gl: 380, rodzaj: puszki, wys: 240, ziarno: 12}, pom: "1.13", xy: [3755, -7560], rot: 90, z: 472, w: [PB-U], zrodlo: "PB-U zach. płn. + narożnik NW"}
+# Długie ciągłe półki zachodnie na całą długość 181 cm (+152 / +181 / +210 / +239 cm)
+- {id: P-PW1A, typ: DEK-ZAPASY, par: {szer: 840, gl: 290, rodzaj: sloiki, wys: 220, ziarno: 21}, pom: "1.13", xy: [3745, -8360], rot: 90, z: 1548, w: [PW1], zrodlo: "półka zach. +152"}
+- {id: P-PW1B, typ: DEK-ZAPASY, par: {szer: 840, gl: 290, rodzaj: puszki, wys: 220, ziarno: 22}, pom: "1.13", xy: [3745, -7480], rot: 90, z: 1548, w: [PW1], zrodlo: "półka zach. +152"}
+- {id: P-PW2A, typ: DEK-ZAPASY, par: {szer: 840, gl: 290, rodzaj: kartony, wys: 230, ziarno: 23}, pom: "1.13", xy: [3745, -8360], rot: 90, z: 1838, w: [PW1], zrodlo: "półka zach. +181"}
+- {id: P-PW2B, typ: DEK-ZAPASY, par: {szer: 840, gl: 290, rodzaj: sloiki, wys: 220, ziarno: 24}, pom: "1.13", xy: [3745, -7480], rot: 90, z: 1838, w: [PW1], zrodlo: "półka zach. +181"}
+- {id: P-PW3A, typ: DEK-ZAPASY, par: {szer: 840, gl: 290, rodzaj: kartony, wys: 230, ziarno: 25}, pom: "1.13", xy: [3745, -8360], rot: 90, z: 2128, w: [PU_G], zrodlo: "półka U zach. +210"}
+- {id: P-PW3B, typ: DEK-ZAPASY, par: {szer: 840, gl: 290, rodzaj: kartony, wys: 230, ziarno: 26}, pom: "1.13", xy: [3745, -7480], rot: 90, z: 2128, w: [PU_G], zrodlo: "półka U zach. +210"}
+- {id: P-PW4A, typ: DEK-ZAPASY, par: {szer: 840, gl: 290, rodzaj: kosze, wys: 180, ziarno: 27}, pom: "1.13", xy: [3745, -8360], rot: 90, z: 2418, w: [PU_G], zrodlo: "półka U zach. +239"}
+- {id: P-PW4B, typ: DEK-ZAPASY, par: {szer: 840, gl: 290, rodzaj: kosze, wys: 180, ziarno: 28}, pom: "1.13", xy: [3745, -7480], rot: 90, z: 2418, w: [PU_G], zrodlo: "półka U zach. +239"}
+# Pod blatem północnym (4 skrzynki na warzywa + otwarta półka PB-U +45)
+- {id: P-WARZ1, typ: DEK-WARZYWA, pom: "1.13", xy: [4430, -7265], rot: 0, z: 34, w: [SKRZ1], zrodlo: "aranżacja"}
+- {id: P-WARZ2, typ: DEK-WARZYWA, pom: "1.13", xy: [4790, -7265], rot: 0, z: 34, w: [SKRZ2], zrodlo: "aranżacja"}
+- {id: P-WARZ3, typ: DEK-WARZYWA, pom: "1.13", xy: [5150, -7265], rot: 0, z: 34, w: [SKRZ3], zrodlo: "aranżacja"}
+- {id: P-WARZ4, typ: DEK-WARZYWA, pom: "1.13", xy: [5510, -7265], rot: 0, z: 34, w: [SKRZ4], zrodlo: "aranżacja"}
+- {id: P-KOSZE1, typ: DEK-ZAPASY, par: {szer: 1420, gl: 400, rodzaj: kosze, wys: 240}, pom: "1.13", xy: [4970, -7060], rot: 0, z: 472, w: [PB-U], zrodlo: "otwarta półka pod blatem pod oknem"}
+# Górna półka północna nad oknem O11 (+210 cm)
+- {id: P-PN3, typ: DEK-ZAPASY, par: {szer: 1500, gl: 210, rodzaj: kosze, wys: 200, ziarno: 41}, pom: "1.13", xy: [5020, -7040], rot: 0, z: 2128, w: [PU_G], zrodlo: "półka U nad oknem O11 +210"}
+# Pod blatem wschodnim (na północ od chłodziarki — otwarty narożnik NE!)
 - {id: P-PE1A, typ: DEK-ZAPASY, par: {szer: 580, gl: 420, rodzaj: kosze, wys: 240}, pom: "1.13", xy: [6260, -7840], rot: 270, z: 12, w: [PB-U], zrodlo: "pod blatem wschodnim"}
-- {id: P-PE1B, typ: DEK-ZAPASY, par: {szer: 580, gl: 420, rodzaj: kartony, wys: 240, ziarno: 33}, pom: "1.13", xy: [6260, -7840], rot: 270, z: 468, w: [PB-U], zrodlo: "pod blatem wschodnim"}
-- {id: P-NE1, typ: DEK-ZAPASY, par: {szer: 460, gl: 400, rodzaj: kosze, wys: 240, ziarno: 35}, pom: "1.13", xy: [6260, -7260], rot: 270, z: 468, w: [PB-U], zrodlo: "otwarty narożnik NE pod blatem"}
-- {id: P-PWA1, typ: DEK-ZAPASY, par: {szer: 820, gl: 250, rodzaj: sloiki, wys: 270, ziarno: 50}, pom: "1.13", xy: [6300, -8380], rot: 270, z: 1578, w: [PE1], zrodlo: "aranżacja zapasów"}
-- {id: P-PWA2, typ: DEK-ZAPASY, par: {szer: 820, gl: 250, rodzaj: puszki, wys: 270, ziarno: 51}, pom: "1.13", xy: [6300, -8380], rot: 270, z: 1918, w: [PE1], zrodlo: "aranżacja zapasów"}
-- {id: P-PWA3, typ: DEK-ZAPASY, par: {szer: 820, gl: 250, rodzaj: kartony, wys: 110, ziarno: 52}, pom: "1.13", xy: [6300, -8380], rot: 270, z: 2258, w: [PE1], zrodlo: "aranżacja zapasów"}
-- {id: P-PWB1, typ: DEK-ZAPASY, par: {szer: 760, gl: 250, rodzaj: sloiki, wys: 270, ziarno: 60}, pom: "1.13", xy: [6300, -7560], rot: 270, z: 1578, w: [PE1], zrodlo: "aranżacja zapasów"}
-- {id: P-PWB2, typ: DEK-ZAPASY, par: {szer: 760, gl: 250, rodzaj: butelki, wys: 270, ziarno: 61}, pom: "1.13", xy: [6300, -7560], rot: 270, z: 1918, w: [PE1], zrodlo: "aranżacja zapasów"}
-- {id: P-PWB3, typ: DEK-ZAPASY, par: {szer: 760, gl: 250, rodzaj: kartony, wys: 270, ziarno: 62}, pom: "1.13", xy: [6300, -7560], rot: 270, z: 2258, w: [PE1], zrodlo: "aranżacja zapasów"}
-- {id: P-DRZ1, typ: DEK-ZAPASY, par: {szer: 180, gl: 105, rodzaj: sloiki, wys: 200, ziarno: 81}, pom: "1.13", xy: [4270, -8820], rot: 180, z: 910, w: [PS-P], zrodlo: "strefa przy drzwiach: półeczka niszy"}
-- {id: P-DRZ2, typ: DEK-ZAPASY, par: {szer: 180, gl: 105, rodzaj: kartony, wys: 200, ziarno: 82}, pom: "1.13", xy: [4270, -8820], rot: 180, z: 1246, w: [PS-P], zrodlo: "strefa przy drzwiach: folie/worki"}
-- {id: P-DRZ3, typ: DEK-ZAPASY, par: {szer: 180, gl: 105, rodzaj: puszki, wys: 200, ziarno: 83}, pom: "1.13", xy: [4270, -8820], rot: 180, z: 1578, w: [PS-P], zrodlo: "strefa przy drzwiach: drobiazgi"}
-- {id: P-DRZ4, typ: DEK-ZAPASY, par: {szer: 180, gl: 105, rodzaj: kartony, wys: 200, ziarno: 84}, pom: "1.13", xy: [4270, -8820], rot: 180, z: 1918, w: [PS-P], zrodlo: "strefa przy drzwiach: worki"}
+- {id: P-PE1B, typ: DEK-ZAPASY, par: {szer: 580, gl: 420, rodzaj: kartony, wys: 240, ziarno: 33}, pom: "1.13", xy: [6260, -7840], rot: 270, z: 472, w: [PB-U], zrodlo: "pod blatem wschodnim"}
+- {id: P-NE1, typ: DEK-ZAPASY, par: {szer: 460, gl: 400, rodzaj: kosze, wys: 240, ziarno: 35}, pom: "1.13", xy: [6260, -7260], rot: 270, z: 472, w: [PB-U], zrodlo: "otwarty narożnik NE pod blatem"}
+# Długie ciągłe półki wschodnie na całą długość 181 cm (+152 / +181 / +210 / +239 cm)
+- {id: P-PWA1, typ: DEK-ZAPASY, par: {szer: 840, gl: 280, rodzaj: sloiki, wys: 220, ziarno: 50}, pom: "1.13", xy: [6295, -8360], rot: 270, z: 1548, w: [PE1], zrodlo: "półka wsch. +152"}
+- {id: P-PWA2, typ: DEK-ZAPASY, par: {szer: 840, gl: 280, rodzaj: puszki, wys: 220, ziarno: 51}, pom: "1.13", xy: [6295, -8360], rot: 270, z: 1838, w: [PE1], zrodlo: "półka wsch. +181"}
+- {id: P-PWA3, typ: DEK-ZAPASY, par: {szer: 840, gl: 280, rodzaj: kartony, wys: 230, ziarno: 52}, pom: "1.13", xy: [6295, -8360], rot: 270, z: 2128, w: [PU_G], zrodlo: "półka U wsch. +210"}
+- {id: P-PWA4, typ: DEK-ZAPASY, par: {szer: 840, gl: 280, rodzaj: kosze, wys: 180, ziarno: 53}, pom: "1.13", xy: [6295, -8360], rot: 270, z: 2418, w: [PU_G], zrodlo: "półka U wsch. +239"}
+- {id: P-PWB1, typ: DEK-ZAPASY, par: {szer: 820, gl: 280, rodzaj: sloiki, wys: 220, ziarno: 60}, pom: "1.13", xy: [6295, -7480], rot: 270, z: 1548, w: [PE1], zrodlo: "półka wsch. +152"}
+- {id: P-PWB2, typ: DEK-ZAPASY, par: {szer: 820, gl: 280, rodzaj: butelki, wys: 230, ziarno: 61}, pom: "1.13", xy: [6295, -7480], rot: 270, z: 1838, w: [PE1], zrodlo: "półka wsch. +181"}
+- {id: P-PWB3, typ: DEK-ZAPASY, par: {szer: 820, gl: 280, rodzaj: kartony, wys: 230, ziarno: 62}, pom: "1.13", xy: [6295, -7480], rot: 270, z: 2128, w: [PU_G], zrodlo: "półka U wsch. +210"}
+- {id: P-PWB4, typ: DEK-ZAPASY, par: {szer: 820, gl: 280, rodzaj: kosze, wys: 180, ziarno: 63}, pom: "1.13", xy: [6295, -7480], rot: 270, z: 2418, w: [PU_G], zrodlo: "półka U wsch. +239"}
+# 6 płytkich półeczek za ogonem pivotu (po lewej stronie przy lodówce, odsłaniane po uchyleniu drzwi!)
+- {id: P-TUN1, typ: DEK-ZAPASY, par: {szer: 130, gl: 360, rodzaj: butelki, wys: 230, ziarno: 71}, pom: "1.13", xy: [4797, -9045], rot: 0, z: 318, w: [KB-2], zrodlo: "półki w tunelu pivot L +30"}
+- {id: P-TUN2, typ: DEK-ZAPASY, par: {szer: 130, gl: 360, rodzaj: sloiki, wys: 210, ziarno: 72}, pom: "1.13", xy: [4797, -9045], rot: 0, z: 618, w: [KB-2], zrodlo: "półki w tunelu pivot L +60"}
+- {id: P-TUN3, typ: DEK-ZAPASY, par: {szer: 130, gl: 360, rodzaj: sloiki, wys: 210, ziarno: 73}, pom: "1.13", xy: [4797, -9045], rot: 0, z: 918, w: [KB-2], zrodlo: "półki w tunelu pivot L +90"}
+- {id: P-TUN4, typ: DEK-ZAPASY, par: {szer: 130, gl: 360, rodzaj: puszki, wys: 210, ziarno: 74}, pom: "1.13", xy: [4797, -9045], rot: 0, z: 1218, w: [KB-2], zrodlo: "półki w tunelu pivot L +120"}
+- {id: P-TUN5, typ: DEK-ZAPASY, par: {szer: 130, gl: 360, rodzaj: kartony, wys: 220, ziarno: 75}, pom: "1.13", xy: [4797, -9045], rot: 0, z: 1518, w: [KB-2], zrodlo: "półki w tunelu pivot L +150"}
+- {id: P-TUN6, typ: DEK-ZAPASY, par: {szer: 130, gl: 360, rodzaj: sloiki, wys: 210, ziarno: 76}, pom: "1.13", xy: [4797, -9045], rot: 0, z: 1868, w: [KB-2], zrodlo: "półki w tunelu pivot L +185"}
+# 6 płytkich półeczek w przejściu po stronie piekarnika (wnęka KB-3 za panelem KL25!)
+- {id: P-TUNP1, typ: DEK-ZAPASY, par: {szer: 430, gl: 120, rodzaj: butelki, wys: 230, ziarno: 81}, pom: "1.13", xy: [5852, -9260], rot: 270, z: 398, w: [KB-3], zrodlo: "półki w przejściu po str. piekarnika KB-3 +38"}
+- {id: P-TUNP2, typ: DEK-ZAPASY, par: {szer: 430, gl: 120, rodzaj: sloiki, wys: 210, ziarno: 82}, pom: "1.13", xy: [5852, -9260], rot: 270, z: 698, w: [KB-3], zrodlo: "półki w przejściu po str. piekarnika KB-3 +68"}
+- {id: P-TUNP3, typ: DEK-ZAPASY, par: {szer: 430, gl: 120, rodzaj: sloiki, wys: 210, ziarno: 83}, pom: "1.13", xy: [5852, -9260], rot: 270, z: 998, w: [KB-3], zrodlo: "półki w przejściu po str. piekarnika KB-3 +98"}
+- {id: P-TUNP4, typ: DEK-ZAPASY, par: {szer: 430, gl: 120, rodzaj: puszki, wys: 210, ziarno: 84}, pom: "1.13", xy: [5852, -9260], rot: 270, z: 1298, w: [KB-3], zrodlo: "półki w przejściu po str. piekarnika KB-3 +128"}
+- {id: P-TUNP5, typ: DEK-ZAPASY, par: {szer: 430, gl: 120, rodzaj: kartony, wys: 220, ziarno: 85}, pom: "1.13", xy: [5852, -9260], rot: 270, z: 1598, w: [KB-3], zrodlo: "półki w przejściu po str. piekarnika KB-3 +158"}
+- {id: P-TUNP6, typ: DEK-ZAPASY, par: {szer: 430, gl: 120, rodzaj: sloiki, wys: 210, ziarno: 86}, pom: "1.13", xy: [5852, -9260], rot: 270, z: 1898, w: [KB-3], zrodlo: "półki w przejściu po str. piekarnika KB-3 +188"}

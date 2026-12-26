@@ -24,8 +24,8 @@ Wymiary w mm. Osie x i y liczone od osi 1/A, y ujemne na południe. Wysokość z
 | Nr | Czego dotyczy | Położenie | Arkusz | Pytanie | Zgoda | Odpowiedź |
 |---|---|---|---|---|---|---|
 | K-06 | Otwór 700 × 250 w murze pod oknem O11 (garaż i spiżarnia) | pod oknem x 4680–5600, dokładne wymiary na arkuszu | CO-1.13, CO-1.15, F-1.15 | Czy otwór można zostawić przy murowaniu bez nadproża? Po ułożeniu rur zostanie uszczelniony w klasie ogniowej ściany. | Z-13 |  |
-| K-07 | Otwór drzwi spiżarni D4: 95 × 222 zamiast 80 cm | x 4720–5670, ścianka 12 cm | F-1.13 | Jakie nadproże? Ścianka ma szczelinę 3 cm pod stropem. | Z-1 |  |
-| K-08 | Wnęka na lodówkę 90 × 222 w ściance SW05a, obok drzwi D4 | x 3780–4680, słupek 4 cm między otworami | F-1.13, F-1.11 | Czy możliwe jest jedno nadproże nad oboma otworami? | Z-2 |  |
+| K-07 | Otwór drzwi spiżarni D4: **80 × 222 cm (powrót do szerokości z PB w v7b)** | x 4900–5700, ścianka 12 cm | F-1.13 | Zamknięte: wariant v7b wraca do bazowej szerokości 80 cm z PB (bez poszerzania do 95 cm). Standardowe nadproże L19 w ściance 12 cm. | Z-1 |  |
+| K-08 | Wnęka na lodówkę 90 × 222 w ściance SW05a, obok drzwi D4 | x 3780–4680, słupek 22 cm między otworami (po powrocie D4 na x 4900–5700) | F-1.13, F-1.11 | Czy przy słupku 22 cm wystarczą osobne nadproża L19, czy lepsze jest jedno wspólne? (Domyślnie lodówka stoi bez ingerencji w ścianę). | Z-2 |  |
 | K-09 | Trzpień T-0.2 (24 × 60 cm) w narożu kuchni | wystaje 14,8 cm w głąb kuchni | PW K: K-2, K-11 | Czy można cofnąć go w ścianę? | Z-8 |  |
 | K-10 | Okno O1 przesunięte o 10 cm na północ | krótsze ramię trzpienia T-0.8 | F-1.11 | Czy można przesunąć okno i nadproże? | Z-9 |  |
 | K-11 | Ściana SW09 między wiatrołapem a pralnią | projekt budowlany: 24 cm; PW K, K-2: linia przerywana, bez W-1; nasz model: 12 cm | F-1.03_01 | Jaka jest grubość i czy ściana jest nośna? Mają na niej wisieć szafki i suszarka ścienna. | — |  |

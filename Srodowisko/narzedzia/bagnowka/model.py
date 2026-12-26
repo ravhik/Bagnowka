@@ -408,8 +408,6 @@ class Model:
             for p in self.inst[g]:
                 k = self.kat[p["typ"]]
                 z = p["z"]
-                if p["id"] == "CZ4":
-                    z = self.ar["belki"]["Poz-0.5"]["z"][0]
                 xyz = (*p["xy"], z)
                 cz = obiekty.zbuduj(p["typ"], **p.get("par", {})).czesci
                 out.append(Element(p["id"], "instalacja", p.get("opis", k["nazwa"]), swiat(cz, xyz, p.get("rot", 0)), tuple(k["ifc"]), p["pom"], p["typ"], meta=dict(**p, kat=k, branza=g), rot=p.get("rot", 0), xyz=xyz))

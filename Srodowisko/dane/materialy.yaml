@@ -58,6 +58,7 @@ LED_N: {nazwa: "Dioda stanu urządzenia", ncs: "—", rgb: [150, 200, 235], szor
 F4: {nazwa: "MDF lakierowany PU supermat, kaszmir", ncs: "≈ NCS S 2505-Y30R (do potwierdzenia na próbce)", rgb: [190, 177, 160], szorst: 0.62, grub: 19}
 KLOSZ: {nazwa: "Klosz z tkaniny lnianej na opalu", ncs: "ecru", rgb: [236, 228, 212], szorst: 0.9}
 OSP_PIASEK: {nazwa: "Osprzęt i ramki w kolorze piaskowym, mat (do oklein dębowych)", ncs: "≈ RAL 1019/1001 — dobór z próbnika", rgb: [186, 156, 120], szorst: 0.5}
+OSP_KASZMIR: {nazwa: "Osprzęt i ramki w kolorze kaszmirowym, mat (dobrany do frontów F4)", ncs: "≈ NCS S 2505-Y30R (kaszmir)", rgb: [190, 177, 160], szorst: 0.45}
 CERAM_B: {nazwa: "Ceramika — szkliwo piaskowe (aranżacja)", ncs: "—", rgb: [176, 148, 118], szorst: 0.45}
 "Ś9": {nazwa: "Spiek kwarcowy 6 mm jak trawertyn, satyna — ściana kącika kawowego", ncs: "ciepły beż (do wyboru z próbki)", rgb: [214, 198, 176], szorst: 0.4, wzor: trawertyn, grub: 6}
 HPL: {nazwa: "Kompakt HPL 8–12 mm, ciepły greige, mat strukturalny, krawędzie fazowane", ncs: "≈ NCS S 2005-Y30R", rgb: [206, 196, 182], szorst: 0.55, grub: 12}

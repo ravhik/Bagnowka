@@ -2,21 +2,21 @@
 # Z tego pliku powstają: arkusz P4-15, Zestawienia/rejestr_zgod.csv i osobny PDF raportu.
 zgody:
   - id: Z-1
-    sprawa: "Szerszy otwór drzwi spiżarni D4 w ściance 12 cm: 95 zamiast 80 cm (x 4,72–5,67)"
-    kto: "projektant PB (architektura); do wiadomości konstruktora"
-    dlaczego: "Światło przejścia z otwartym skrzydłem: 85 cm zamiast 70 cm. Z torbami wygodnie idzie się od 75 cm."
-    podstawa: "PW K pkt 4.3.3: ściany 12 cm są nienośne, 3 cm szczeliny pod stropem. Nadproże w ściance do sprawdzenia."
-    rekomendacja: "Wykonać otwór 95 × 222 od razu przy murowaniu"
-    alternatywa: "Otwór 80 cm wg PB, te same meble i drzwi: przejście 70 cm, jedna osoba z wolnymi rękami"
-    baza: "otwór 95 cm, decyzja inwestora 25.12.2026 (P-203); zmiana wobec PB czeka na podpis projektanta"
+    sprawa: "Otwór drzwi spiżarni D4 w ściance 12 cm: powrót do bazowych 80 × 222 cm z PB (x 4,90–5,70)"
+    kto: "nie wymaga odstępstwa od PB (zamknięte w v7b, 26.12.2026)"
+    dlaczego: "Drzwi pivotowe KB-2 (100 cm, oś 24 cm L) dają 73,7 cm czystego światła przejścia w bazowym otworze 80 cm z PB i 0 kolizji."
+    podstawa: "PW K pkt 4.3.3: ściany 12 cm są nienośne, 3 cm szczeliny pod stropem. Standardowe nadproże jak w PB."
+    rekomendacja: "Wykonać bazowy otwór 80 × 222 cm (x 4,90–5,70) zgodnie z F-1.13 v7b"
+    alternatywa: "Nie dotyczy — wariant v7b nie wymaga poszerzania otworu względem PB"
+    baza: "otwór 80 × 222 cm wg PB, zatwierdzony przez inwestora 26.12.2026 (v7b)"
     termin: "przed murowaniem ścianek działowych"
   - id: Z-2
-    sprawa: "Wnęka na lodówkę w ściance SW05a: otwór 90 × 222 (x 3,78–4,68), zamknięcie od spiżarni 2 cm"
+    sprawa: "Opcjonalna wnęka na lodówkę w ściance SW05a: otwór 90 × 222 (x 3,78–4,68), zamknięcie od spiżarni 2 cm"
     kto: "projektant PB (architektura); do wiadomości konstruktora"
     dlaczego: "Lodówka 10,5 cm głębiej: drzwi 3 cm przed frontami zamiast 13,5 cm, droga obok osoby przy lodówce 70 zamiast 60 cm."
-    podstawa: "Jak Z-1; wspólne nadproże nad wnęką i przejściem, między nimi 4 cm słupka — wymaga rozwiązania projektanta"
-    rekomendacja: "Uzgodnić razem z Z-1; przegroda 2 × GK na blasze z matą wygłuszającą, zdejmowana od spiżarni"
-    alternatywa: "Ściana bez zmian: lodówka 10 cm od ściany, drzwi 13,5 cm przed frontami, boki wnęki w graficie"
+    podstawa: "Jak Z-1; po powrocie D4 na x 4,90–5,70 między wnęką a D4 zostaje pełny słupek 22 cm"
+    rekomendacja: "W wariancie zatwierdzonym v7b lodówka stoi w zabudowie bez ingerencji w ścianę (ściana za lodówką gładka)"
+    alternatywa: "Ściana bez zmian (wariant bazowy v7b): lodówka w zabudowie bez kucia ścianki SW05a"
     baza: "narysowana lodówka bez ingerencji w ścianę"
     termin: "przed murowaniem ścianek działowych"
   - id: Z-3

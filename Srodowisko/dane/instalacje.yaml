@@ -58,14 +58,14 @@ punkty:
   zrodlo: rev2
 - id: KL25
   typ: EL-KL
-  pom: '1.10'
+  pom: '1.11'
   br: sterowanie
-  xy: [6600, -9615]
+  xy: [5790, -9615]
   z: 1100
   rot: 0
   mont: sciana
-  par: {klaw: 4, mat: OSP_PIASEK, kolumny: 1}
-  opis: "Włącznik 4-klaw. przy wejściu do kuchni, w stałym panelu przy schodach: k1 Gotowanie (Ku1 + Ku4 + Ku2; przytrzymanie: cała kuchnia wył.), k2 Nastrój (Ku6 + Ku3 i lampa J1; przytrzymanie: ściemnianie J1), k3 Osłony jadalni N7 + N8 (w ruchu: stop), k4 Wietrzenie 30 min (przytrzymanie: koniec)"
+  par: {klaw: 4, mat: OSP_KASZMIR, kolumny: 1}
+  opis: "Jedyny włącznik 4-klaw. na ścianie kuchni (stały panel KB-3 18 cm między spiżarnią a piekarnikiem, kolor kaszmirowy F4, bezpośrednio przy wejściu do kuchni): k1 Gotowanie (Ku1 + Ku4 + Ku2; przytrzymanie: cała kuchnia wył.), k2 Nastrój (Ku6 + Ku3 i lampa J1; przytrzymanie: ściemnianie J1), k3 Osłony jadalni N7 + N8 (w ruchu: stop), k4 Wietrzenie 30 min (przytrzymanie: koniec)"
   rozdz: R-AUT
   obwod: — (SELV 24 V z PS24)
   kabel: C417
@@ -95,11 +95,11 @@ punkty:
   typ: TT-OBECNOSC
   pom: '1.13'
   br: sterowanie
-  xy: [4945, -8300]
+  xy: [4945, -8120]
   z: 2800
   rot: 0
   mont: sufit
-  opis: Czujnik obecności PIR/HF 24 V DC, wyjście NO → Sp1, Sp2 (poza belką Poz-0.5)
+  opis: Czujnik obecności PIR/HF 24 V DC natynkowy (P-229), wyjście NO → Sp1, Sp2 (oś y=-8120, poza podciągiem Poz-0.5 y=-8560..-8320)
   rozdz: R-AUT
   obwod: — (SELV 24 V z PS24)
   kabel: C109
@@ -107,25 +107,25 @@ punkty:
   od: R-AUT
   dl_m: '9'
   ster: IO1.DI09
-  zrodlo: E4B / Spiżarnia v3
+  zrodlo: E4B / Spiżarnia v5
 - id: KL-Sp
   typ: EL-KL
   pom: '1.13'
   br: sterowanie
-  xy: [4620, -8695]
+  xy: [4750, -8825]
   z: 1100
   rot: 180
   mont: sciana
   par: {klaw: 1}
-  opis: 'Przycisk 1-klaw. 24 V na licu obudowy pionu S1 po lewej stronie wejścia (poza strefą skrzydła pivotowego): ręczne zał./wył. Sp1+Sp2'
+  opis: 'Przycisk 1-klaw. 24 V wewnątrz spiżarni (ściana SW05a, 13,5 cm od krawędzi wejścia D4, niewidoczny z kuchni): ręczne zał./wył. Sp1+Sp2 równolegle z CZ4 (U/UTP Cat.6 C484, P-234)'
   rozdz: R-AUT
   obwod: — (SELV 24 V z PS24)
-  kabel: C109b
+  kabel: C484
   przewod: U/UTP Cat.6
   od: R-AUT
   dl_m: '9'
   ster: k1→IO1.DI09 (równolegle z CZ4)
-  zrodlo: Spiżarnia v3
+  zrodlo: Spiżarnia v6 / P-234
 - id: GN14
   typ: EL-GN4
   pom: '1.09'
@@ -372,7 +372,7 @@ punkty:
   z: 460
   rot: 270
   mont: sciana
-  opis: 'Mała lodówka: gniazdo za półkami PE-1, dostęp bez odsuwania'
+  opis: 'Mała lodówka (róg SE): gniazdo na ścianie wsch. za otwartą półką podblatową PB-U, dostęp bez odsuwania'
   rozdz: R-AUT
   obwod: RA-Q08
   kabel: C110
@@ -402,11 +402,11 @@ punkty:
   typ: EL-GN2
   pom: '1.13'
   br: gniazda
-  xy: [3735, -7840]
-  z: 1340
+  xy: [3735, -7920]
+  z: 1100
   rot: 90
   mont: sciana
-  opis: 'Spiżarnia, ściana zach. PW-2 za mikrofalówką (2 × 2P+Z, obwód RA-Q27)'
+  opis: 'Spiżarnia, ściana zach. nad blatem za mikrofalówką (2 × 2P+Z, obwód RA-Q27)'
   rozdz: R-AUT
   obwod: RA-Q27
   kabel: C112
@@ -414,7 +414,7 @@ punkty:
   od: R-AUT
   dl_m: '10'
   ster: —
-  zrodlo: P2 / Spiżarnia v3
+  zrodlo: P2 / Spiżarnia v5
 - id: W4
   typ: EL-PUSZKA-3F
   pom: '1.11'
@@ -947,28 +947,41 @@ led:
   pom: '1.13'
   rodzaj: profil
   linie:
-  - - [6040, -8800]
-    - [6040, -7040]
+  - - [6005, -8805]
+    - [6005, -7035]
   lm_m: 600
   cct: 4000 K
   cri: ≥ 80
   ster: IO1.DO06
-  opis: LED pod najniższą półką wsch. PE1
+  opis: LED po całej długości pod dolną półką wschodnią PE1 (177 cm)
   obwod: RA-Q02
-  z: 1545
+  z: 1512
 - id: Sp2b
   pom: '1.13'
   rodzaj: profil
   linie:
-  - - [4175, -7240]
-    - [5980, -7240]
+  - - [4095, -7235]
+    - [5945, -7235]
   lm_m: 600
   cct: 4000 K
   cri: ≥ 80
   ster: IO1.DO06
-  opis: LED pod półką PN0 od regału PW nad oknem O11 do PE1 (doświetla cały blat północny)
+  opis: LED po całej szerokości pod półką U nad oknem O11 (185 cm, doświetla cały blat północny)
   obwod: RA-Q02
-  z: 2045
+  z: 2092
+- id: Sp2c
+  pom: '1.13'
+  rodzaj: profil
+  linie:
+  - - [4035, -8805]
+    - [4035, -7035]
+  lm_m: 600
+  cct: 4000 K
+  cri: ≥ 80
+  ster: IO1.DO06
+  opis: LED po całej długości pod dolną półką zachodnią PW1 (177 cm, doświetla cały blat zachodni)
+  obwod: RA-Q02
+  z: 1512
 - id: Ku6
   pom: '1.11'
   rodzaj: profil
@@ -1012,7 +1025,7 @@ wentylacja:
 - id: W-1.13
   typ: TE-NAWIEW
   pom: '1.13'
-  xy: [5950, -7320]
+  xy: [5880, -7380]
   z: 2800
   rodzaj: wywiew
   q: 50

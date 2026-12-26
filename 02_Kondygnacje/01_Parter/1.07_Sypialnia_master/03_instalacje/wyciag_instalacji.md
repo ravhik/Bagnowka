@@ -6,8 +6,8 @@
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
 | `CAM04` | T | 17910, -17660, 2800 | SUFIT | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, ogród południowy. |
-| `GN10` | G | 17585, -13737, 650 | W | RPral | RPral-Q11 / — | 2 × 2P+Z + USB-C nad szafką płn., w boazerii |
-| `GN11` | G | 17585, -17063, 650 | W | RPral | RPral-Q11 / — | 2 × 2P+Z + USB-C nad szafką płd., w boazerii |
+| `GN10` | G | 17585, -13737, 650 | W | RPral | RPral-Q11 / — | 2 × 2P+Z + USB-C nad szafką płn., w gładkim polu lameli |
+| `GN11` | G | 17585, -17063, 650 | W | RPral | RPral-Q11 / — | 2 × 2P+Z + USB-C nad szafką płd., w gładkim polu lameli |
 | `GN12` | G | 13655, -15700, 1250 | E | RPral | RPral-Q12 / — | RTV 3 × 2P+Z na ścianie w wycięciu zabudowy, obok uchwytu (TV, Ambilight DIY) |
 | `GN57` | G | 13752, -13895, 300 | E | RPral | RPral-Q11 / — | Podwójne gniazdo, ściana zachodnia sypialni |
 | `GN58` | G | 13655, -16500, 300 | E | RPral | RPral-Q11 / — | 2 × 2P+Z w przestrzeni kablowej konsoli (soundbar, ładowarki) |
@@ -22,7 +22,7 @@
 | `PIR08` | K | 14797, -12891, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / IO2.DI12 | PIR kierunkowy (nie-alarmowy) przejścia sypialni 24 V, NO → SM5, natynkowy |
 | `PNO-N` | K | 17195, -13907, 240 | W | RPral | — (SELV 24 V z PS24) / IO2.DI13 | czujnik ruchu 24 V pod szafką płn. (wąskie pole, w dół na podłogę) |
 | `PNO-S` | K | 17195, -16893, 240 | N | RPral | — (SELV 24 V z PS24) / IO2.DI17 | czujnik ruchu 24 V pod szafką płd. |
-| `SM10` | L | 13955, -12900, 2760 | SUFIT | RPral | RPral-Q03 / stałe (kontaktrony 24 V) | LED wnętrza szafy 3000 K; zasilacz w górnej blendzie, kontaktrony — jak Ga1 |
+| `SM10` | L | 13955, -12900, 2760 | SUFIT | RPral | RPral-Q03 / stałe (kontaktrony 24 V) | LED wnętrza szafy 3000 K; zasilacz w górnej blendzie, kontaktrony skrzydeł |
 | `SM1a` | L | 14920, -10850, 2800 | SUFIT | RPral | RPral-Q03 / DIM1.O1 (SW1 ← IO2.DO09) | tuba natynkowa 60°, wys. ok. 120 mm • Oś przejścia x 14,92 między szafą (14,37) a ścianą (15,46); poza zasięgiem skrzydeł szafy (14,82); 0,85 m za drzwiami |
 | `SM1b` | L | 14920, -12240, 2800 | SUFIT | RPral | RPral-Q03 / DIM1.O1 (SW1 ← IO2.DO09) | tuba natynkowa 60°, wys. ok. 120 mm • Oś przejścia; y = oś drzwi do garderoby (−11,83…−12,64) |
 | `SM1c` | L | 14920, -14400, 2800 | SUFIT | RPral | RPral-Q03 / DIM1.O1 (SW1 ← IO2.DO09) | tuba natynkowa 60°, wys. ok. 120 mm |
@@ -32,11 +32,11 @@
 | `SM4` | L | 17605, -17150, 2645 | W | RPral | RPral-Q02 / RPral/PWM3.CH1-2 | LED w maskownicy karnisza od ściany do ściany (ściemniany) |
 | `SM5` | L | 14238, -10127, 1100 | S | RPral | RPral-Q03 / IO2.DO06 | LED nocny: cokół szafy SM5a + cokół konsoli SM5c (jedna linia), jeden zasilacz, PIR08 |
 | `SM7` | L | 13655, -14300, 700 | E | RPral | RPral-Q02 / RPral/PWM3.CH3 (KL8.k2 dwuklik) | LED halo na obwodzie zabudowy TV, 2700 K, ściemniany; wypust 24 V za zabudową |
-| `SM8` | L | 17585, -13554, 1250 | W | RPral | RPral-Q02 / RPral/PWM3.CH4 | LED w górnej krawędzi boazerii za łóżkiem (ściana wschodnia BZ-E), ściemniany |
+| `SM8` | L | 17585, -13554, 1250 | W | RPral | RPral-Q02 / RPral/PWM3.CH4 | LED w wieńcu lameli za łóżkiem (ściana wschodnia), ściemniany |
 | `SM9N` | L | 17585, -13907, 400 | W | RPral | RPral-Q03 / IO2.DO07 | wypust 230 V za szafką płn. → zasilacz 24 V 15 W w szafce → LED pod szafką |
 | `SM9S` | L | 17585, -16893, 400 | W | RPral | RPral-Q03 / IO2.DO07 | wypust 230 V za szafką płd. → zasilacz w szafce → LED pod szafką |
-| `TH02` | H | 13715, -13620, 600 | E | RPral | — / GW-RPral (RS-485) | Czujnik CO₂/RH/T ukryty dyskretnie od spodu dębowej płyty TV PTV (skraj płn. przy szafie SZ-P, 94 cm od ekranu TV, niewidoczny z pokoju) |
-| `TS06` | H | 15465, -11050, 1480 | W | LS02 | — (24 V z LS) / → LS02 strefa Z3 (sterujący) | Czujnik temperatury w zlicowanej bezramkowej osłonie szczelinowej malowanej w kolorze tynku NCS S 1502-Y50R (dyskretny, w przejściu na murowanej SW15, poza skrzydłem D-1.07); strefa LS02.Z3 |
+| `TH02` | H | 13715, -13620, 600 | E | RPral | — / GW-RPral (RS-485) | czujnik CO₂/RH/T ukryty od spodu płyty TV PTV (skraj płn. przy szafie, 94 cm od TV, niewidoczny z pokoju) |
+| `TS06` | H | 15465, -11050, 1480 | W | LS02 | — (24 V z LS) / → LS02 strefa Z3 (sterujący) | Czujnik temperatury w zlicowanej bezramkowej osłonie szczelinowej w kolorze tynku NCS S 1502-Y50R (dyskretny, w przejściu na murowanej SW15, poza skrzydłem D-1.07); strefa LS02.Z3 |
 | `W2` | G | 14860, -10034, 2350 | S | RPral | z AC-Z / — | Jedn. wewn. klimatyzacji nad D-1.07; rury, kabel 4G1,5 i skropliny według IS-K1 |
 
 ## 2. Instalacje sanitarne WOD-KAN (0 przyborów)

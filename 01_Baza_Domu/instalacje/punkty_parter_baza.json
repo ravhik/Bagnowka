@@ -480,29 +480,43 @@
     "Sp2a": [
       "1.13",
       "L",
-      6020,
+      6005,
       -7920,
-      1545,
+      1512,
       "IO1.DO06",
       "RA-Q02",
       "C108",
-      "Profil LED 24 V pod dolną półką wschodnią PE (cała długość blatu 180 cm, 3000–4000 K)",
+      "Profil LED 24 V po całej długości pod dolną półką wschodnią PE1 (177 cm, 4000 K)",
       "R-AUT",
-      "Spiżarnia v2",
+      "Spiżarnia v6",
       ""
     ],
     "Sp2b": [
       "1.13",
       "L",
-      5080,
-      -7240,
-      2045,
+      5020,
+      -7235,
+      2092,
       "IO1.DO06",
       "RA-Q02",
       "C348",
-      "Profil LED 24 V pod półką dębową PN0 od regału PW nad oknem O11 do PE1 (doświetla cały blat północny)",
+      "Profil LED 24 V po całej szerokości pod półką U nad oknem O11 (185 cm, 4000 K)",
       "R-AUT",
-      "Spiżarnia v4",
+      "Spiżarnia v6",
+      ""
+    ],
+    "Sp2c": [
+      "1.13",
+      "L",
+      4035,
+      -7920,
+      1512,
+      "IO1.DO06",
+      "RA-Q02",
+      "C485",
+      "Profil LED 24 V po całej długości pod dolną półką zachodnią PW1 (177 cm, 4000 K)",
+      "R-AUT",
+      "Spiżarnia v6",
       ""
     ],
     "PG1": [
@@ -800,17 +814,17 @@
       ""
     ],
     "KL25": [
-      "1.10",
+      "1.11",
       "K",
-      6600,
+      5790,
       -9615,
       1100,
       "k1→IO1.DI05; k1→PWM1.IN3; k2→PWM1.IN5; k2→IO1.DI15; k3→IO2.DI11; k4→IO1.DI14",
       "— (SELV 24 V z PS24)",
       "C417",
-      "Włącznik 4-klaw. przy wejściu do kuchni, w stałym panelu przy schodach: k1 Gotowanie (Ku1 + Ku4 + Ku2; przytrzymanie: cała kuchnia wył.), k2 Nastrój (Ku6 + Ku3 i lampa J1; przytrzymanie: ściemnianie J1), k3 Osłony jadalni N7 + N8 (w ruchu: stop), k4 Wietrzenie 30 min (przytrzymanie: koniec)",
+      "Jedyny włącznik 4-klaw. na ścianie kuchni (stały panel KB-3 18 cm między spiżarnią a piekarnikiem, kolor kaszmirowy F4, bezpośrednio przy wejściu do kuchni; ZS-0 pod schodami gładki dąb bez przycisku): k1 Gotowanie, k2 Nastrój, k3 Osłony N7+N8, k4 Wietrzenie 30 min",
       "R-AUT",
-      "P-231",
+      "P-231 / v7",
       "styki NO do wejść 24 V; k1 i k2 na dwa moduły, wspólny zasilacz PS24"
     ],
     "KL12": [
@@ -957,14 +971,14 @@
       "1.13",
       "K",
       4945,
-      -8300,
+      -8120,
       2800,
       "IO1.DI09",
       "— (SELV 24 V z PS24)",
       "C109",
-      "Czujnik obecności PIR/HF 24 V DC w osi przejścia x=4945 (tuż za drzwiami pivotowymi KB-2) → Sp1, Sp2",
+      "Czujnik obecności PIR/HF 24 V DC natynkowy (P-229) w osi przejścia x=4945, y=-8120 (poza podciągiem Poz-0.5 y=-8560..-8320) → Sp1, Sp2",
       "R-AUT",
-      "Spiżarnia v2",
+      "Spiżarnia v5",
       ""
     ],
     "CZ5": [
@@ -1480,7 +1494,7 @@
       "—",
       "RA-Q08",
       "C110",
-      "Chłodziarka podblatowa: gniazdo 2P+Z 16 A na ścianie wsch. za otwartą półką podblatową PB-L (dostęp bez odsuwania)",
+      "Chłodziarka podblatowa (róg SE): gniazdo 2P+Z 16 A na ścianie wsch. za otwartą półką podblatową PB-U (dostęp bez odsuwania)",
       "R-AUT",
       "Spiżarnia v3",
       "wtyczka za otwartą półką"
@@ -1503,14 +1517,14 @@
       "1.13",
       "G",
       3735,
-      -7840,
-      1340,
+      -7920,
+      1100,
       "—",
       "RA-Q27",
       "C112",
-      "Ściana zach. PW-2 za półką mikrofalówki (2×2P+Z 16 A, h +1340): mikrofalówka + rezerwa (obwód RA-Q27)",
+      "Ściana zach. nad blatem za mikrofalówką (2×2P+Z 16 A, h +1100): mikrofalówka + rezerwa (obwód RA-Q27)",
       "R-AUT",
-      "Spiżarnia v4",
+      "Spiżarnia v5",
       "wtyczka"
     ],
     "GN30": [
@@ -3910,16 +3924,16 @@
     "KL-Sp": [
       "1.13",
       "K",
-      4620,
+      4750,
       -8825,
       1100,
       "k1→IO1.DI09 (równolegle z CZ4)",
       "— (SELV 24 V z PS24)",
       "C484",
-      "Przycisk 1-klawiszowy 24 V na ścianie SW05a przy wejściu (poza strefą skrzydła pivotowego): ręczne zał./wył. Sp1+Sp2",
+      "Przycisk 1-klawiszowy 24 V wewnątrz spiżarni (ściana SW05a, 13,5 cm od otworu D4, biały w kolorze ściany, niewidoczny z kuchni): ręczne zał./wył. Sp1+Sp2 (U/UTP Cat.6 C484, P-234)",
       "R-AUT",
-      "Spiżarnia v4",
-      "Dodany dla wygody obok czujnika CZ4 na ścianie SW05a (P-192, bez pionu S1); nie koliduje ze skrzydłem pivotowym (oś x=5639)"
+      "Spiżarnia v7 / P-234",
+      "Przeniesiony bezpośrednio do spiżarni (x=4750, y=-8825, 13,5 cm od krawędzi wejścia); od strony kuchni na całej ścianie wyłącznie 1 przycisk KL25 na panelu KB-3 między spiżarnią a piekarnikiem"
     ],
     "Ł6-LED": [
       "1.05",
@@ -4727,7 +4741,19 @@
       "IP20",
       "IO1.DO06",
       "RA-Q02",
-      "LED pod najniższą półką płn."
+      "LED pod półką U nad oknem O11"
+    ],
+    "Sp2c": [
+      "1.13",
+      "profil",
+      "600 lm/m",
+      "wg DTR",
+      "4000 K",
+      "≥ 80",
+      "IP20",
+      "IO1.DO06",
+      "RA-Q02",
+      "LED po całej długości pod dolną półką zach. PW1"
     ],
     "Ku6": [
       "1.11",

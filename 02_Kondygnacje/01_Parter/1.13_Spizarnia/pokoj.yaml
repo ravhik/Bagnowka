@@ -2,7 +2,7 @@ pomieszczenie: '1.13'
 nazwa: Spiżarnia
 kondygnacja: Parter
 powierzchnia_m2: 5.02
-status: 'PROJEKT_V4_DO_AKCEPTACJI (proste otwarte półki bez szuflad, blat pod oknem przechodzący bezpośrednio w półkę PW +91 cm, otwarte oba narożniki NW/NE bez przegród, zagospodarowana strefa przy drzwiach, drzwi pivotowe KB-2 57+57 z półkami w tunelu)'
+status: 'ZATWIERDZONY (v7b: drzwi pivot 100 cm 50+50 oś 24 cm L, 6 półek L za ogonem + 6 półek P w przejściu przy piekarniku, jedyny włącznik kuchni KL25 kaszmirowy na panelu 18 cm, KL-Sp wewnątrz spiżarni, blat U na 3 ścianach, 4 długie półki 181 cm z LED)'
 posadzka:
   kod: P1
   mat: gres
@@ -13,45 +13,39 @@ posadzka:
   opis: Gres rektyfikowany 120×60 mat R10 (bez pętli CO — pomieszczenie chłodne)
 drzwi_pivot:
   id: KB-2
-  szer_skrzydla_mm: 1140
-  x_zakres_mm: [4740, 5880]
-  os_pivot_mm: [5639, -9592]
-  ramie_wew_mm: 900
+  szer_skrzydla_mm: 1001
+  x_zakres_mm: [4699, 5700]
+  os_pivot_mm: [4940, -9592]
+  ramie_wew_mm: 758
   ramie_zew_mm: 240
-  swiatlo_przejscia_mm: 860
-  polki_w_tunelu: '6 wąskich półek dębowych (szer. 18 × gł. 52 cm, z = 30/60/90/120/150/185 cm) po prawej od osi pivotu (za ogonem 24 cm, dostępne od kuchni po otwarciu drzwi — 0 kolizji)'
-  podzial_frontu_od_kuchni: '2 równe kwatery optyczne 570 + 570 mm (fuga 3 mm), spójne ze słupkiem piekarnika 600 mm i nadstawką lodówki 450 + 450 mm'
+  strona_zawiasu: 'L (24 cm od lewej krawędzi przy lodówce KB-1 — otwierane na stronę lodówki, skrzydło chowa się w 100% w grubości tunelu)'
+  swiatlo_przejscia_mm: 737
+  otwor_D4_mm: '800 × 2220 (x=4900..5700 — zgodny szerokością z bazowym PB 80 cm!)'
+  polki_w_tunelu_L: '6 płytkich półeczek dębowych (szer. 16 × gł. 50 cm, z = 30/60/90/120/150/185 cm) po lewej stronie za ogonem 24 cm, odsłanianych po uchyleniu drzwi (0 kolizji)'
+  polki_w_tunelu_P: '6 płytkich półeczek dębowych (szer. 50 × gł. 15 cm, z = 38/68/98/128/158/188 cm) w przejściu po stronie piekarnika (za stałym panelem KB-3 18 cm)'
+  podzial_frontu_od_kuchni: 'Wnęka lodówki 45+45 z symetrycznymi cienkimi boczkami 19+19 mm (bez grubej blendy) | drzwi pivot 50+50 | stały panel 18 cm KB-3 z JEDYNYM włącznikiem kuchni KL25 (kaszmirowy F4) | piekarnik 60 | gładki dębowy ZS-0 bez przycisku'
+  wlacznik_kl_sp: 'Przycisk 1-klaw. 24 V wewnątrz spiżarni na ścianie SW05a (x=4750, y=-8825, 13,5 cm od progu D4, biały w kolorze ściany, Cat.6 C484, P-234)'
   okucie: 'Zawias pivotowy podłogowo-sufitowy z samozamykaczem i blokadą 90° (ref. FritsJurgens System M+)'
 meble: {}
-zabudowa_v4:
+zabudowa_v7:
   zasady:
-    - 'ZERO szuflad — 100% proste, otwarte półki na jednolitych poziomach (+45 / +91 / +123 / +156 / +190 / +224 cm)'
-    - 'ZERO wolnej dziury po lewej od okna — blat pod oknem O11 (155 × 50 cm) styka się bezpośrednio z regałem PW (x=4155) i przechodzi płynnie w półkę +91 cm'
-    - 'NAPRZECIWKO OKNA O11 NIC NIE STOI — 100% wolny blat przeładunkowy przed oknem'
-    - 'ZERO martwych narożników: ciągła otwarta półka podblatowa PB-U (+45 cm) bez słupków i przegród w OBU narożnikach NW i NE'
-    - 'Mikrofalówka na prostej półce regału zachodniego PW-2 (+123 cm, gniazdo GN29 z tyłu)'
-    - 'W pełni zagospodarowana strefa przy drzwiach (wnęka na składany stołek-drabinkę + listwa z haczykami na torby + 3 płytkie półeczki dębowe 54 × 13 cm + 6 wąskich półek dębowych w tunelu drzwi pivotowych)'
-  sciana_zachodnia_PW:
-    wymiary_mm: '1795 × 415 × 2480 (3 moduły 65 + 65 + 49,5 cm, ZERO szuflad)'
-    moduly:
-      - id: PW-1
-        strefa: 'Wejściowy (płd., 65 cm)'
-        polki: '+45 / +91 / +123 / +156 / +190 / +224 cm'
-        przechowywanie: 'Dół: zgrzewki wody, mleko, napoje; środek: słoiki, puszki, makarony, kasze, mąka; góra: kosze z zapasem papieru'
-      - id: PW-2
-        strefa: 'Centralny — mikrofalówka (65 cm; pod blatem otwarty w narożnik NW!)'
-        polki: '+45 / +91 / +123 (MIKROFALÓWKA, GN29 z tyłu) / +160 / +190 / +224 cm'
-        przechowywanie: 'Dół: karma psa 25 l, słoiki; +91: puszki/misy; +123: MIKROFALÓWKA (37 cm wnęki); góra: kawa, herbata, wypieki, kosze'
-      - id: PW-3
-        strefa: 'Narożny NW nad blatem (49,5 cm — blat B-P przechodzi bezpośrednio w półkę +91 cm!)'
-        polki: '+91 (zlicowana z blatem!) / +123 / +156 / +190 / +224 cm; pod blatem otwarty narożnik PB-U bez przegród'
-        przechowywanie: 'Pod blatem: otwarty narożnik NW na kosze i skrzynki; nad blatem: chlebak/pieczywo, słoiki codzienne, ręczniki papierowe, folie, kosze sezonowe'
-  blat_L_PN_i_PE:
-    blat: 'Konglomerat B1 20 mm, h +910 mm: od regału PW (x=4155) pod całym oknem O11 (155 × 50 cm) + ściana wschodnia (181 × 60 cm)'
-    na_blacie_pod_oknem: '100% PUSTY BLAT PRZEŁADUNKOWY przed oknem O11 — nic nie stoi naprzeciwko okna!'
-    na_blacie_wschodnim: 'Robot planetarny → opiekacz → blender → AirFryer w rogu NE bezpośrednio pod wywiewem W-1.13 (50 m³/h)'
-    pod_blatem: 'Chłodziarka podblatowa 55×58×85 przy wejściu wsch. + ciągła otwarta półka podblatowa PB-U (+45 cm) w kształcie U/L bez słupków w obu narożnikach NW i NE! Pod oknem na podłodze: 4 wyjmowane skrzynki drewniane na warzywa/owoce; na półce: kosze wiklinowe, garnki, formy, akcesoria AGD'
-    polki_gorne: '3 półki dębowe PE1 (+156/+190/+224 cm, LED Sp2a) + 1 ciągła półka dębowa PN0 od PW nad oknem O11 do PE1 (+206 cm, LED Sp2b)'
-  strefa_przy_drzwiach:
-    sciana_poludniowa_wew: 'Pas 56,5 cm między PW-1 a otworem D4 (x=4155..4720), bez pionu S1 (P-192): na ścianie włącznik KL-Sp (+110 cm) i dębowa listwa z 3 czarnymi haczykami na torby/fartuchy (+136 cm); przy PW-1 składany 2-stopniowy stołek-drabinka, nad nim 2 krótkie półeczki (+91/+123), wyżej 3 półeczki 54 × 13 cm (+156/+190/+224), zlicowane z PW-1'
-    tunel_drzwi_pivot: 'Po prawej od osi pivotu (x=5685..5862): 6 wąskich półek dębowych dostępnych od kuchni po otwarciu drzwi (książki kucharskie, przyprawy, oliwy)'
+    - 'Symetryczne cienkie boczki lodówki 19 + 19 mm (bez grubej blendy przy lodówce)'
+    - 'Drzwi pivotowe KB-2 (100 cm, 50+50) z osią 24 cm po stronie lodówki: 6 półeczek L za ogonem + 6 półeczek P w przejściu po stronie piekarnika (0 kolizji w 45 ruchach, otwór D4 80 cm zgodny z PB)'
+    - 'JEDYNY włącznik od strony kuchni (KL25 kaszmirowy F4) na stałym panelu 18 cm między spiżarnią a piekarnikiem; ZS-0 za piekarnikiem całkowicie gładki dąb; KL-Sp bezpośrednio wewnątrz spiżarni'
+    - 'Blat roboczy B-P w kształcie U na WSZYSTKICH TRZECH ŚCIANACH (+91 cm): zachód 181 × 50 (mikrofala) + północ pod oknem O11 257 × 50 + wschód AGD 181 × 60 (chłodziarka SE; wolne przejście 147 cm)'
+    - 'NAPRZECIWKO OKNA O11 NIC NIE STOI — 100% wolny blat przeładunkowy z garażu'
+    - 'ZERO szuflad i ZERO martwych narożników: ciągła otwarta półka podblatowa PB-U (+45 cm) bez przegród w obu rogach NW i NE'
+    - 'Długie ciągłe półki dębowe na CAŁĄ DŁUGOŚĆ SPIŻARNI (181 cm na bokach, gr. 28 mm na ukrytych wspornikach w silikacie): +152/+181 (W+E) oraz +210/+239 (ciągłe półki U przez wszystkie 3 ściany nad oknem O11)'
+    - 'LED 24 V 4000 K po CAŁOŚCI w półce nad blatem U: Sp2c (zachód 177 cm), Sp2b (północ nad oknem 185 cm), Sp2a (wschód 177 cm)'
+    - 'Ściana za lodówką (południowa wewnątrz spiżarni): bez żadnych półeczek i haczyków (bez pionu S1 P-192)'
+  blat_U:
+    blat: 'Konglomerat B1 20 mm, h +910 mm: zachód 181 × 50 cm + północ pod O11 257 × 50 cm + wschód 181 × 60 cm'
+    na_blacie_zachodnim: 'Mikrofalówka (GN29 +110 cm, RA-Q27) + wolny blat roboczy/odkładczy'
+    na_blacie_pod_oknem: '100% PUSTY BLAT PRZEŁADUNKOWY przed oknem O11 (EI 30)'
+    na_blacie_wschodnim: 'Robot planetarny → opiekacz → blender → AirFryer w rogu NE bezpośrednio pod wywiewem W-1.13 (50 m³/h, P-237)'
+    pod_blatem: 'Chłodziarka podblatowa 55×58×85 w rogu SE (GN27 za otwartą półką obok) + ciągła otwarta półka podblatowa PB-U (+45 cm) w kształcie U bez przegród w obu rogach NW i NE + 4 wyjmowane skrzynki drewniane na warzywa pod oknem O11'
+  polki_gorne:
+    dolne_WE: '2 długie ciągłe półki dębowe po stronie zachodniej (PW1) i wschodniej (PE1), 181 × 35 cm, h +152/+181 cm; pod dolnymi ciągły LED Sp2c i Sp2a'
+    gorne_U: '2 ciągłe półki dębowe w kształcie U na wszystkich 3 ścianach ponad oknem O11 (PU_G), h +210/+239 cm; pod dolną nad oknem ciągły LED Sp2b'
+  sciana_za_lodowka:
+    opis: 'Gładka ściana południowa wewnątrz bez żadnych półeczek i bez pionu S1; dyskretny przycisk KL-Sp 13,5 cm od otworu D4'

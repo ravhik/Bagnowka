@@ -14,7 +14,7 @@ WIDOKI.update({
     "R2": ("Wyjazd robota — wolny pas od zabudowy do tarasu", (6700, -13000, 1750), (7000, -9800, 500), 19, "dzien", None, 1.25, .95),
     "T1": ("Stały panel: włącznik", (7050, -11050, 1480), (6560, -9615, 1270), 40, "dzien", None, 1.2, .9),
     "W1": ("Półwysep z bokiem z konglomeratu", (7050, -9900, 1380), (4950, -11350, 620), 23, "dzien", None, 1.5, .6),
-    "S1": ("Przejście do spiżarni i półki boczne", (4550, -11500, 1500), (5420, -9250, 1180), 25, "dzien", None, 1.0, 1.0),
+    "S1": ("Przejście do spiżarni i półki boczne", (5820, -11550, 1500), (5080, -9220, 1180), 23, "dzien", None, 1.0, 1.0),
     "U1": ("Moduł uniwersalny pod schodami", (9950, -11900, 1650), (8330, -9650, 520), 27, "dzien", None, 1.5, 1.15),
     "F1": ("Lodówka względem frontów", (5450, -11650, 1500), (4330, -9650, 1180), 27, "dzien", None, 1.2, .85),
     "L1": ("Stół i półwysep — lampy", (10300, -12800, 1450), (5600, -11300, 1150), 24, "dzien", None, 1.7, .7),

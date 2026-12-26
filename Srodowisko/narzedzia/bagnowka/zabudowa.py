@@ -129,7 +129,7 @@ class Ciag:
         mid, x0, x1 = m["id"], m["x"], m["x"] + m["szer"]
         {"S3": self.dolna, "S2": self.dolna, "DD": self.dolna, "D": self.dolna, "ZM": self.zmyw, "SL": self.slupek, "OTW": self.wneka, "PANEL": self.panel,
          "DRZWI": self.drzwi, "WITR": self.witryna, "SEG": self.dolna, "SLEPA": self.slepa, "WISZ": self.wiszaca,
-         "WITR2": self.witryna2, "REG": self.regal, "PAN": self.skosny, "SD": self.skosny, "SR": self.skosny, "SW": self.skosny, "SK": self.skosny, "PANT": self.panel_tunel, "SP": self.slupek_skosny, "SCH": self.schowek_boczny, "PANI": self.panel_instalacyjny, "UNI": self.uniwersalny}[u](m, mid, x0, x1)
+         "WITR2": self.witryna2, "REG": self.regal, "PAN": self.skosny, "SD": self.skosny, "SR": self.skosny, "SW": self.skosny, "SK": self.skosny, "PANT": self.panel_tunel, "PANT_KB": self.panel_tunel_kb, "SP": self.slupek_skosny, "SCH": self.schowek_boczny, "PANI": self.panel_instalacyjny, "UNI": self.uniwersalny}[u](m, mid, x0, x1)
 
     def dolna(self, m, mid, x0, x1):
         t, g, (z0, z1) = self.t, self.gl, (self.z0, self.z1)
@@ -265,6 +265,26 @@ class Ciag:
         else:
             self.plyta(mid, "panel boczny", (x0, x1), (-g - f, 40), (0, self.z1), "F2", "4 × ABS")
 
+    def panel_tunel_kb(self, m, mid, x0, x1):
+        """P4v7: stały panel instalacyjny przy piekarniku (od kuchni jedyny włącznik kuchni KL25 w licu F4); w tunelu gładkie dębowe ościeże (lub półki jeśli podano)."""
+        t, g, f, zc, fm = self.t, self.gl, self.fr, self.s["cokol"]["wys"], self.c["front"]
+        a, b = m["panel"]
+        k = m.get("kanal", 68)
+        self.plyta(mid, "panel stały (osprzęt)", (x0 + 1.5, x1 - 1.5), (-g - f, -g), (zc + 1.5, a - 1.5), fm, "4 × ABS", r=1.2)
+        self.plyta(mid, "panel nadstawki", (x0 + 1.5, x1 - 1.5), (-g - f, -g), (a + 1.5, b - 1.5), fm, "4 × ABS", r=1.2)
+        self.plyta(mid, "podsufitka wnęki przejścia", (x0, x1), (-g, 60), (a, a + 22), "F2", "przód ABS 1", plan=False)
+        if m.get("polki"):
+            self.plyta(mid, "ościeże przylgowe tunelu", (x0, x0 + 26), (-g, -g + k), (zc - t, a), "F2", "3 × fornir")
+            self.plyta(mid, "przegroda kanału KL", (x0, x1 - t), (-g + k, -g + k + t), (zc - t, a), "F2", "lewa ABS 1")
+            self.plyta(mid, "plecy wnęki przejścia", (x1 - t, x1), (-g + k, 0), (zc - t, a), "F2", "—")
+            self.plyta(mid, "dno wnęki przejścia", (x0, x1 - t), (-g + k + t, -2), (zc - t, zc), "F2", "lewa ABS 1", plan=False)
+            self.plyta(mid, "cokolik wnęki przejścia", (x0 + 24, x1 - t), (-g, -2), (0, zc - t), self.c["cokol"], "—", plan=False)
+            for zp in m["polki"]:
+                self.plyta(mid, "półka w przejściu", (x0 + 4, x1 - t), (-g + k + t, -4), (zp, zp + t), "F2", "lewa ABS 1", plan=False)
+        else:
+            self.plyta(mid, "ościeże dębowe P (rewizja LED/KL25)", (x0, x0 + t), (-g, 0), (0, a), "F2", "przód ABS 1")
+            self.plyta(mid, "plecy kanału KL25", (x0 + t, x1), (-t, 0), (0, a), "F3", "—", plan=False)
+
     def drzwi(self, m, mid, x0, x1):
         g, f, d = self.gl, self.fr, m["drzwi"]
         n0 = len(self.czesci.get(mid, []))
@@ -296,14 +316,22 @@ class Ciag:
             a, b = m["panel"]
             for pa, pb in (((x0 + 1.5, x0 + fp - 1.5), (x0 + fp + 1.5, x1 - 1.5)) if fp else ((x0 + 1.5, x1 - 1.5),)):
                 self.plyta(mid, "panel nad drzwiami", (pa, pb), (-g - f, -g), (a + 1.5, b - 1.5), fm, "4 × ABS")
-            self.plyta(mid, "podsufitka ościeża", (x0, x1), (-g, 40), (a, a + self.t), "F2", "przód ABS 1", plan=False)
+            self.plyta(mid, "podsufitka ościeża", (x0, x1), (-g, 60), (a, a + 22), "F2", "przód ABS 1", plan=False)
             if piv:
-                # Okładzina dębowa ościeża tunelu + 6 wąskich półeczek dębowych (szer. 18 cm) po prawej od osi pivotu (jak na zdjęciu ref., 0 kolizji z torem skrzydła!)
-                self.plyta(mid, "okładzina ościeża P", (x1 - self.t, x1), (-g + 60, 0), (0, a), "F2", "przód ABS 1", plan=False)
-                xp0 = x_osi + 46
-                self.plyta(mid, "przegroda półek tunelu", (xp0, xp0 + self.t), (-g + 60, 0), (0, a), "F2", "przód ABS 1", plan=False)
-                for zp in (300, 600, 900, 1200, 1500, 1850):
-                    self.plyta(mid, "półka tunelu pivot", (xp0 + self.t, x1 - self.t), (-g + 65, -8), (zp, zp + self.t), "F2", "przód ABS 1", plan=False)
+                # Okładzina dębowa ościeża tunelu + 6 wąskich półeczek dębowych za ogonem pivotu (po lewej gdy zawias L, po prawej gdy P — 0 kolizji z torem skrzydła!)
+                if ob:
+                    self.plyta(mid, "okładzina ościeża L", (x0, x0 + self.t), (-g + 60, 0), (0, a), "F2", "przód ABS 1", plan=False)
+                    xp1 = x_osi - 46
+                    self.plyta(mid, "przegroda półek tunelu", (xp1 - self.t, xp1), (-g + 60, 0), (0, a), "F2", "przód ABS 1", plan=False)
+                    self.plyta(mid, "plecy półek tunelu", (x0 + self.t, xp1 - self.t), (-self.t, 0), (0, a), "F2", "—", plan=False)
+                    for zp in (300, 600, 900, 1200, 1500, 1850):
+                        self.plyta(mid, "półka tunelu pivot", (x0 + self.t, xp1 - self.t), (-g + 65, -self.t), (zp, zp + self.t), "F2", "przód ABS 1", plan=False)
+                else:
+                    self.plyta(mid, "okładzina ościeża P", (x1 - self.t, x1), (-g + 60, 0), (0, a), "F2", "przód ABS 1", plan=False)
+                    xp0 = x_osi + 46
+                    self.plyta(mid, "przegroda półek tunelu", (xp0, xp0 + self.t), (-g + 60, 0), (0, a), "F2", "przód ABS 1", plan=False)
+                    for zp in (300, 600, 900, 1200, 1500, 1850):
+                        self.plyta(mid, "półka tunelu pivot", (xp0 + self.t, x1 - self.t), (-g + 65, -8), (zp, zp + self.t), "F2", "przód ABS 1", plan=False)
                 self.okucia += [dict(ciag=self.id, modul=mid, okucie="zawias pivotowy podłogowo-sufitowy z samozamykaczem i blokadą 90° (ref. FritsJurgens System M+)", szt=1),
                                 dict(ciag=self.id, modul=mid, okucie="zatrzask magnetyczny, uszczelka w ościeżu", szt=1)]
             else:

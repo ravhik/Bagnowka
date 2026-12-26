@@ -3,7 +3,7 @@
 opis: "Z — po zgodzie: otwór przejścia 95 cm, lodówka cofnięta 10,5 cm"
 architektura:
   otwory:
-    D4: {rect: [4720, -8960, 5670, -8840]}
+    D4: {rect: [4900, -8960, 5700, -8840]}
     D4L: {typ: otwor, podtyp: "wnęka lodówki", rect: [3780, -8960, 4680, -8840], z: [0, 2220], pom: "1.11", strona: S, zamkniety: true, uwagi: "propozycja — do uzgodnienia z projektantem"}
 zabudowy:
   okladziny:

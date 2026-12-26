@@ -96,7 +96,7 @@ def rzut_gora():
     for o in list(bpy.data.objects):
         if o.name.startswith("poche_"):
             o.location.z = -.0128
-        elif o.name.startswith(("P-Z17", "P-Z27", "P-Z37")):
+        elif o.name.startswith(("P-Z17", "P-Z27", "P-Z37", "P-PW3", "P-PW4", "P-PN3", "P-PWA3", "P-PWA4", "P-PWB3", "P-PWB4")):
             bpy.data.objects.remove(o)
 
 

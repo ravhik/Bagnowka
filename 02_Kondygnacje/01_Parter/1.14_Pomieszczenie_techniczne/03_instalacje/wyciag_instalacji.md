@@ -17,7 +17,7 @@
 | `HV01` | H | 3140, -7400, 1450 | S | R-AUT | — / T1 C300 TCP przez SW-DIN-RA, RG/IO2.DO03–05 SG A/B, EVU przez styki separowane | Strefa zacisków PC, dostęp z przodu. S1156-13 Modbus TCP, SG Ready, blokada i C432. Potwierdzić wejścia i dodatkowe pary T1. |
 | `ISP01` | T | 520, -8950, 150 | E | RACK | — / ONT → router/firewall | C307 w posadzce z osi 830/−9130 do rewizji cokołu. Przełącznica u góry RACK. |
 | `K-OK` | H | 430, -7780, 1100 | E | R-AUT | RA-Q25 / styk pomocniczy → IO1.DI12 | Stycznik okapu 20 A, cewka 24 V DC (w R-AUT) |
-| `KD-T` | T | 580, -8410, 2130 | E | SATEL | T1-KD / KD01 / KD02 | Kontroler dostępu, bufor 12 V i separacja rygla |
+| `KD-T` | T | 580, -8410, 2130 | E | SATEL | T1-KD / KD01 / KD02 | Kontroler dostępu i jednostka czytnika linii papilarnych, bufor 12 V i separacja rygla |
 | `MAN02` | T | 635, -8400, 1350 | E | SATEL | — (SATEL) / magistrala KPD | Manipulator serwisowy. |
 | `PC-AUT` | G | 2845, -7070, 1210 | S | R-AUT | RA-Q10 / — | Automatyka PC + pompy obiegowe + LS01 (B1) |
 | `PG1` | L | 2300, -8000, 2800 | SUFIT | R-AUT | RA-Q02 / IO1.DO05 | Linia N–S nad polem pracy, PG2 osobno z łącznikiem ręcznym. |
@@ -53,7 +53,7 @@ _PW IS nie przewiduje własnej pętli grzewczej w 1.14._
 |---|---|---|---|---|---|
 | `CO01.01` | 1.10/1.11 | 413 W | 93.2 m | TS09 • LS01.Z2 | TAK |
 | `CO01.02` | 1.10 | 253 W | 52.8 m | TS09 • LS01.Z2 | TAK |
-| `CO01.03` | 1.11 | 388 W | 77.4 m | TS10 • LS01.Z3 | TAK |
+| `CO01.03` | 1.11 | 388 W | 77.4 m | TS09 • LS01.Z3 | TAK |
 | `CO01.04` | 1.15 | 1013 W | 83.6 m | TS17 • LS01.Z4 | NIE |
 | `CO01.05` | 1.15 | 946 W | 73.9 m | TS17 • LS01.Z4 | NIE |
 | `CO01.06` | 1.01/1.12 | 341 W | 99.8 m | TS01 • LS01.Z5 | TAK |

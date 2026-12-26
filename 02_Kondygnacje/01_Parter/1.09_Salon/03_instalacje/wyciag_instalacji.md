@@ -2,7 +2,7 @@
 
 > Wygenerowano automatycznie przez `scal_dom.py` z centralnej bazy domu (`01_Baza_Domu/instalacje/`). **Nie edytuj tego pliku ręcznie.**
 
-## 1. Elektryka, oświetlenie i Smart Home (26 punktów)
+## 1. Elektryka, oświetlenie i Smart Home (25 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
 | `CAM05` | T | 9030, -17660, 2800 | SUFIT | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, taras i ogród. |
@@ -11,7 +11,7 @@
 | `GN15` | G | 13445, -15350, 1200 | W | R-AUT | RA-Q04 / — | RTV: 2 × 2P+Z za ekranem |
 | `GN16` | G | 9275, -13467, 300 | E | R-AUT | RA-Q05 / — | Gniazda przy sofie: 2 × 2P+Z |
 | `GN59` | G | 9275, -16700, 900 | E | R-AUT | RA-Q05 / — | Podwójne gniazdo ponad oparciem Sofii, dostęp od szezlonga. |
-| `GN85` | G | 12860, -17150, 2700 | SUFIT | R-AUT | RA-Q05 / stałe | Rezerwa dekoracji w maskownicy S3 |
+| `GN85` | G | 12860, -17150, 2700 | SUFIT | R-AUT | RA-Q05 / IO2.DO11 | Gniazdo na lampki świąteczne w maskownicy S3, włączane sceną przez przekaźnik 16 A |
 | `HD02` | T | 13440, -14450, 1200 | W | lokalnie | — / przepust ekran ↔ szafka RTV | HDMI w demontowalnym panelu do szafki, oddzielnie od GN15. Uzgodnić z uchwytem TV. |
 | `KG1` | T | 13175, -13625, 0 | W | RTV | audio / stereo L | Wylot głośnikowy L (OFC 2×2,5 w peszlu Ø25) |
 | `KG2` | T | 13175, -16485, 0 | W | RTV | audio / stereo P | Wylot głośnikowy P (OFC 2×2,5 w peszlu Ø25) |
@@ -21,7 +21,6 @@
 | `N5` | K | 12880, -17260, 2300 | N | R-AUT | RA-Q06 / IO2.DO01 ZAŁ / DO02 KIER | Żaluzja fasadowa przeszklenie salonu, 230 V |
 | `N6` | K | 10030, -17060, 2300 | N | R-AUT | RA-Q06 / IO2.DO03 ZAŁ / DO04 KIER | Karnisz elektryczny salonu, 230 V |
 | `PIR03` | T | 13445, -12713, 2400 | W | SATEL | — (SATEL) / Z24 | SW18 przy kominku, 100 mm od lica. Oś ukośnie na zachód ku przejściu, sprawdzić maskowanie O5, wpływ ciepła i nawiewu. |
-| `PN3` | G | 13445, -13380, 1450 | W | R-AUT | RA-Q01 / — | Tablet PoE 10″ z rezerwą 230 V po stronie TV. KL24 na przeciwległej ścianie. |
 | `S1a` | L | 11120, -15000, 2800 | SUFIT | R-AUT | RA-Q01 / DIM1.O1 (S1) | Oś owalu, tuba natynkowa z przesłoną, 24°. |
 | `S1b` | L | 12490, -12900, 2800 | SUFIT | R-AUT | RA-Q01 / DIM1.O1 (S1) | Akcent na spiek kominka, wiązka 20° w stronę ściany, poza szybą. |
 | `S2a` | L | 12300, -14210, 2800 | SUFIT | R-AUT | RA-Q01 / DIM2.O2 (S2) | Przejście przy RTV, optyka 36° cofnięta w matowej tulei. Wyłączona podczas filmu. |
@@ -30,7 +29,7 @@
 | `S4` | L | 13420, -16240, 2030 | W | R-AUT | RA-Q01 / PWM2.CH3-4 (C) | Zasilanie za panelem. Dwa ukryte profile 2360 mm po 300 lm/m na ścianę, góra i dół. Film 10%. |
 | `TH03` | H | 9275, -13400, 1500 | E | R-AUT | — / GW-R-AUT (RS-485) | Czujnik CO₂/RH/T (Modbus RTU) na ścianie zach., nad końcem sofy |
 | `TK01` | H | 13260, -12299, 2300 | S | R-AUT | — (24 V PS24-RA) / w szereg z cewką K-OK; stan → IO1.DI11 | Termostat bimetaliczny NC 24 V przy czopuchu kominka (próg 60 °C): rozwiera cewkę K-OK okapu |
-| `TS08` | H | 13445, -13590, 1500 | W | LS01 | — (24 V z LS) / → LS01 strefa Z1 (sterujący) | Temperatura salonu przy PN3, pętle CO01.07 i CO01.08. |
+| `TS08` | H | 9275, -13560, 1500 | E | LS01 | — (24 V z LS) / → LS01 strefa Z1 (sterujący) | Czujnik temperatury w puszce pod zaślepką ze szczelinami, bez pokrętła i nastawy na miejscu, na ścianie zachodniej salonu; pętle CO01.07 i CO01.08 |
 
 ## 2. Instalacje sanitarne WOD-KAN (0 przyborów)
 _Brak przyborów WOD-KAN w tym pomieszczeniu._

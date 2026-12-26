@@ -2,9 +2,10 @@
 
 > Wygenerowano automatycznie przez `scal_dom.py` z centralnej bazy domu (`01_Baza_Domu/instalacje/`). **Nie edytuj tego pliku ręcznie.**
 
-## 1. Elektryka, oświetlenie i Smart Home (26 punktów)
+## 1. Elektryka, oświetlenie i Smart Home (27 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
+| `AGR` | G | -340, -7400, 1200 | N | RG | RG-Q21 / styk obecności napięcia → RG/IO1.DI09 | Gniazdo wejściowe agregatu CEE 32 A 5P IP67 (męskie) na elewacji zachodniej, przepust wprost za RG |
 | `BR01` | T | 540, -570, 1100 | E | SATEL | — (SATEL) / Z21 | Niezależna krańcówka bramy garażowej, pełne zamknięcie. |
 | `BR02` | T | 5900, -570, 1100 | S | SATEL | — (SATEL) / Z51 | Niezależna krańcówka bramy garażowej, pełne otwarcie. |
 | `CAM01` | T | 50, 220, 2800 | SUFIT | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, podjazd i brama. |
@@ -25,7 +26,7 @@
 | `LS01` | H | 5140, -6700, 860 | N | R-AUT | RA-Q10 / Modbus/API → GW-RA; ECO ← RA lokalnie; zapotrzebowanie → C432 do PC | Listwa strefowa 24 V, 8 stref (siłowniki NO 24 V), w szafce CO01 pod oknem O11 |
 | `PIR05` | T | 7150, -6030, 2400 | N | SATEL | — (SATEL) / Z26 | Czujka alarmowa PIR/dualna. Zweryfikować pole detekcji. |
 | `SY01` | T | 7890, -700, 1100 | W | SATEL | — (SATEL) / OUT1/OUT2 | Sygnalizator zewnętrzny. Lokalizacja do uzgodnienia. |
-| `TS17` | H | 7600, -4950, 1500 | S | LS01 | 24 V LS / → LS01 strefa Z4 (sterujący) | Termostat garażu CO01.04–06 (8–12 °C) |
+| `TS17` | H | 6700, -6060, 1500 | N | LS01 | 24 V LS / → LS01 strefa Z4 (sterujący) | Czujnik temperatury w puszce pod zaślepką ze szczelinami, bez pokrętła i nastawy na miejscu, na ścianie południowej garażu, między PIR05 a regałem; strefa LS01.Z4, 8–12 °C |
 | `W10` | G | 3140, -6555, 1500 | N | RG | RG-Q19 / RG-Q22 / Modbus → GW-RG; EPS-STATUS/SOC-LOW/ALARM → RG IO2.DI01–03 | Falownik hybrydowy 3F + BESS LFP 15–20 kWh |
 | `W11` | G | 3300, -2550, 2800 | SUFIT | RG | RG-Q39 / impuls RG/IO1.DO09; stan W11-S → IO1.DI05; KL12 | Napęd bramy garażowej 230 V (sufit, oś prowadnicy) |
 | `W12` | G | 141, -3960, 1100 | E | RG | RG-Q15 / — | Gniazdo 3F CEE 16 A 5P IP44 |
