@@ -28,9 +28,9 @@ from bagnowka.model import Model
 ROOT = PD.ROOT
 OUT = ROOT / "Srodowisko/_build/instalacje"
 BAZA = ROOT / "01_Baza_Domu/instalacje"
-DATA = "2026-12-25"
+DATA = "2026-12-26"
 REW = {"CO": "2", "IS": "1"}                  # CO rew. 2 i IS rew. 1: rozdzielacz CO01 w garażu pod O11, pion S1 z 1.14 do wnęki SP12a, 1.13 bez pętli
-REW_ARK = {**{f"CO-{p}": "3" for p in ("1.01", "1.10", "1.11", "1.12", "1.13", "1.14", "2.01", "2.07")}, **{f"IS-{p}": "2" for p in ("1.01", "1.10", "1.11", "1.12", "1.13", "1.14", "1.15")}, "IE-1.10": "1", "IE-1.11": "1"}                                 # późniejsze rewizje pojedynczych arkuszy: P-202 okap, P-203 otwór D4
+REW_ARK = {**{f"CO-{p}": "3" for p in ("1.01", "1.10", "1.11", "1.12", "1.13", "1.14", "2.01", "2.07")}, **{f"IS-{p}": "2" for p in ("1.01", "1.10", "1.12", "1.13", "1.14", "1.15")}, "IS-1.11": "3", "IE-1.02": "1", "IE-1.09": "1", "IE-1.10": "2", "IE-1.11": "1", "IE-1.15": "1"}                                 # późniejsze rewizje pojedynczych arkuszy: P-202 okap, P-203 otwór D4
 STADIUM = "BRAMKA 3 — PROJEKT INSTALACJI — DO UZGODNIEŃ BRANŻOWYCH"
 RZ = (24, 72, 536, 474)                      # rzutnia: x, y, szer., wys. [mm]
 XT, WT = 572, 259                            # kolumna tabel
@@ -337,7 +337,7 @@ def kanaly():
     return out
 
 
-OKAP = (2870, -12270)                        # oś przepustu okapu w stropie (P-34, P-202)
+OKAP = tuple(PD.BUD["instalacje"]["kanaly"]["OKAP"]["pkt"][0][:2])   # oś przepustu okapu w stropie (P-34, P-202)
 SKRZYNKI = [Point(3725, -11325).buffer(700), Point(3725, -12525).buffer(1000)]
 
 
@@ -633,9 +633,9 @@ def ie(pom):
         y = r.tabela(XT, y, [("Obwód", 26), ("Odbiór", 96), ("Zabezpieczenie", 30), ("Ochrona RCD", 48), ("Przewód", 34), ("P kW", 25)], [(q, OBW[q]["Odbiór"].replace(" [rev2]", ""), OBW[q]["Zabezp."], OBW[q]["RCD / grupa"], OBW[q]["Kabel"], OBW[q]["P [kW]"]) for q in ob], h, .55, "Obwody rev2") - 5
     uw = {"1.03": "GN3 i GN4 wymagają IP44 i dostępu po wyjęciu kosza 4. Pr-LED i Pr-LED2 mają wspólny zasilacz lokalny. PS24 z wentylacją szafy.",
           "1.06": "Punkty z gwiazdką to propozycje do koncepcji D3–D5. Są w bazie domu, mogą się zmienić po akceptacji pokoju.", "1.07": "Punkty z gwiazdką to propozycje do koncepcji D3–D5. Są w bazie domu, mogą się zmienić po akceptacji pokoju. Adresy według P-211, PWM3 to nowy moduł w RPral.",
-          "1.09": "Arkusz uzupełnia IE-1.09 S1 o gniazda, sieć, napędy i trasy. Oprawy i sceny według S1.", "1.05": "Arkusz pokazuje komplet punktów z bazy razem z sondą podłogową TP02 i kamerą CAM03. Strefy ochronne i szczegóły opraw według IE-1.05. Adresy RPral według P-211.",
-          "1.10": "Komplet 32 punktów z bazy. Obwody i sceny oświetlenia oraz obliczenia światła według P4-13.", "1.11": "Komplet 31 punktów z bazy. Obwody i sceny oświetlenia oraz obliczenia światła według P4-13.",
-          "1.15": "W8 zasilić po wyborze ładowarki. W9 to rezerwa bez aparatu. Osprzęt garażu IP44.", "1.02": "KL2 steruje K4 i KN-P2. DET07 i PIR02 na SATEL, działają bez sieci domowej."}[pom]
+          "1.09": "GN85 na lampki świąteczne włącza scena przez przekaźnik 16 A (P-216). Arkusz uzupełnia IE-1.09 S1 o gniazda, sieć, napędy i trasy. Oprawy i sceny według S1.", "1.05": "Arkusz pokazuje komplet punktów z bazy razem z sondą podłogową TP02 i kamerą CAM03. Strefy ochronne i szczegóły opraw według IE-1.05. Adresy RPral według P-211.",
+          "1.10": "GN84 na lampki świąteczne włącza scena przez przekaźnik 16 A (P-216). WD1 to sama puszka z przewodem. Komplet 32 punktów z bazy. Obwody i sceny oświetlenia oraz obliczenia światła według P4-13.", "1.11": "Komplet 31 punktów z bazy. Obwody i sceny oświetlenia oraz obliczenia światła według P4-13.",
+          "1.15": "AGR: gniazdo agregatu na elewacji zachodniej za RG, z przełącznikiem QS-B2 i blokadą mechaniczną (P-217), miejsce potwierdza WE. W8 zasilić po wyborze ładowarki. W9 to rezerwa bez aparatu. Osprzęt garażu IP44.", "1.02": "KL2 i TS02 przeniesione na ścianę po stronie klamki drzwi sypialni (P-215). KL2 steruje K4 i KN-P2. DET07 i PIR02 na SATEL, działają bez sieci domowej."}[pom]
     for t, s in (("Trasy", "Przewody na płycie stropu w ociepleniu, wiązki 230 V i słaboprądowe rozdzielone o 120 mm, zejścia pionowo do puszek. Bez poziomych bruzd w ścianach nośnych."), ("Działanie", "Klawisze 24 V i logika lokalna boneIO działają bez Home Assistant."), ("Uwagi", uw)):
         r.pt(t, XT, y - 2.2, 2.2, gr=True)
         y = r.pakapit(s, XT + 26, y, WT - 28, 1.9) - 1.6

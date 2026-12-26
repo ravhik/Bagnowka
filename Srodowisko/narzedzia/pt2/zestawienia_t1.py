@@ -11,7 +11,7 @@ from openpyxl.styles import Alignment, Font, PatternFill, Border, Side
 from openpyxl.utils import get_column_letter as col
 from openpyxl.worksheet.properties import PageSetupProperties
 from technika_t1 import (B, TMP, TECH, C, R, CONFIG, P, SONDY, CABLES, SOURCE, WM, CO, WK, solids,
-                         spatial, zones, sat_inputs, tails, LineString, rack_gaps)
+                         spatial, zones, sat_inputs, magistrale, LineString, rack_gaps)
 from elektryka_t1 import channels, contacts, panels, led_budget
 from bilans_t1 import (H, PD, LOOPS_PD, WATER, OZC, DIN, PORTS, LOADS, source, hours, secondary,
                        reserve_tanks, elec, transfer, verify, sat_budget, SAT_URLS)
@@ -37,7 +37,7 @@ PROD=yaml.safe_load((B/'katalog_produktow.yaml').read_text('utf8'))['produkty']
 ROLE={k:P[k] for k in P if P[k][0]=='1.14'}
 MACHINE={'RG':'szafa RG-E / RG-A / R-AUT, pola A i B','SATEL':'rama SATEL z panelem i KD','RACK':'IT z cokołem 200',
          'PC':'S1156-13, front zachodni','ZAS':'CWU, oś 3180 / −8350','BUF':'bufor nad zmiękczaczem',
-         'ZM':'zmiękczacz','SOL':'kolektor trzech sond','WODA':'wodomierz i odcięcia','CO01':'rozdzielacz sześciu pętli'}
+         'ZM':'zmiękczacz','SOL':'kolektor trzech sond','WODA':'wodomierz i odcięcia'}
 MACHINE.update({k:v[-1] for k,v in C['pomocnicze'].items()})
 
 
@@ -72,7 +72,7 @@ def sheet(name,title,info,headers,widths,rows,*,color=TEAL):
     n=len(h)
     for i,w in enumerate(widths,1):s.column_dimensions[col(i)].width=w
     for j,t,fg,bg,b in [(1,'BAGNÓWKA     /     1.14     •     T1     /     '+title,white,DARK,True),
-                         (2,info,DARK,MINT,False),(3,'↖    SPIS ARKUSZY         /         DO UZGODNIENIA    •    21.12.2026    /    WYMIARY W MM, JEŚLI NIE PODANO INACZEJ',color,white,True)]:
+                         (2,info,DARK,MINT,False),(3,'↖    SPIS ARKUSZY         /         DO UZGODNIENIA    •    26.12.2026    /    WYMIARY W MM, JEŚLI NIE PODANO INACZEJ',color,white,True)]:
         s.merge_cells(start_row=j,start_column=1,end_row=j,end_column=n)
         b0=cell(s,j,1,t,bg,fg,14 if j==1 else 10,b)
         if j==3:b0.hyperlink=Hyperlink(ref=b0.coordinate,location="'00 Spis'!A1")
@@ -120,7 +120,7 @@ def common():
         ('Czas pracy',H['hours'],'h/d','24 × CO / 12 + 15 / 10. Uproszczona moc ładowania 10 kW.','Bez rezerwy na straty dodatkowe i blokadę EVU zostaje %.2f h.'%(24-H['hours'])),
         ('Pobór z gruntu',H['source'],'kW','12 × (1 − 1/4,5). COP roboczy założony.','Dla 13,4 kW sprawdzić także pełną moc.'),
         ('Obciążenie sond',dz['load'],'W/m','300 m odwiertów. Przy pełnej mocy %.2f W/m.'%dz['full'],'TRT, EED wieloletnie, grunt, regeneracja, sąsiednie odwierty, wpływ chłodzenia.'),
-        ('P1 suma przepływów',sum(q),'l/h','CO01 + CO02 przy 5 K, CO03 przy 8 K. Wymaga wspólnej krzywej grzewczej i regulacji.','Powtórzyć dla wspólnej temperatury zasilania i rzeczywistych przepływów. CO03 z PD11.'),
+        ('P1 suma przepływów',sum(q),'l/h','CO01, CO02 i CO03 z obliczeń podłogówki. Spadek 4–8 K zależnie od pętli. Wymaga wspólnej krzywej grzewczej i regulacji.','Powtórzyć dla wspólnej temperatury zasilania i rzeczywistych przepływów.'),
         ('P1 kryterium',sec['criterion'],'m H₂O','Największa strata gałęzi / 9,75 × 1,15, w górę do 0,1 m.','Dla 1,6 m³/h, potwierdzić punkt na wykresie, stabilność Δp-c i pracę przy zamknięciu stref.'),
         ('Zasobnik CWU',400,'l','D2. INOX 4,5 m², Ø700 × 1610 wg informacji handlowej.','Rzeczywista średnica z króćcami, okładzina, serwis grzałki, ochrona antykorozyjna względem anody tytanowej PW.'),
         ('Użytkowa ilość wody',400*(55-10)/(40-10),'l przy 40°C','Idealne mieszanie 55/10°C, bez odzysku i strat. Tylko porównanie pojemności.','Przy dwóch deszczownicach 12 l/min każda to ok. 25 min teoretycznie. Odbiór po próbie.'),
@@ -155,12 +155,12 @@ def sanitary():
           'Darcy–Weisbach. ρ 1030 kg/m³, cp 3,8 kJ/(kg·K). Opór dodatkowy założony 18 kPa i 12 m wspólnego przewodu ID 32,6. Przy 0,67 l/s producent podaje 69 kPa, dla drugiego punktu wymagana osobna krzywa. Re < 2300 sprawdzić w EED.',
           'Sonda|Suma l/s|Na U l/min|μ mPa·s|v m/s|Re|λ|U kPa|Wspólne kPa|Inne kPa|Razem kPa|Zapas kPa',[12,13,16,13,12,16,12,13,16,13,16,14],s['losses'])
     sheet('07 Pętle','Ogrzewanie parteru   /   CO01 i CO02',
-          'PT02, rury 16×2. ΔT 5 K, straty liniowe ×1,25. Długości z bazy do przeliczenia po trasowaniu. Wspólne Z3 LS02 wymaga blokady chłodzenia CO02.07, nawet przy awarii siłownika NO.',
+          'Rury 16×2. Długości z dojściami, przepływy i opory z podlogowka_dom, te same co na arkuszach CO. Wspólne Z3 LS02 wymaga blokady chłodzenia CO02.07, nawet przy awarii siłownika NO.',
           'Pętla|Pom.|L m|Q W|Listwa|Termostat|l/min|l/h|Δp kPa|Chłodzenie|Wyrównanie kPa',[16,18,14,12,18,16,14,15,14,20,19],
           [(k,a,L,W,ls,CO[k]['ts'],f,f*60,dp,'dopuszczone' if CO[k]['chlodz'] else 'wyłączone',
-            max(x[-1] for x in H['loops'] if x[0][:4]==k[:4])-dp) for k,a,L,W,ls,f,dp in H['loops']])
+            max(x[6] for x in H['loops'] if x[0][:4]==k[:4])-dp) for k,a,L,W,ls,f,dp,*_ in H['loops']])
     sheet('08 P1','P1   /   odcinki zasilania i powrotu',
-          'Długości T1 w obie strony. F wg PD11. ρ 994 kg/m³, μ 0,716 mPa·s. Razem = 1,25 × liniowe + miejscowe. Gałęzie łącznie z 9 kPa na armaturę i rozdzielacz w arkuszu 10. C* jest alternatywą kontrolną.',
+          'Długości T1 w obie strony. F z trasy magistrali na strych 2.07. ρ 994 kg/m³, μ 0,716 mPa·s. Razem = 1,25 × liniowe + miejscowe. Gałęzie łącznie z 9 kPa na armaturę i rozdzielacz w arkuszu 10. C* jest alternatywą kontrolną.',
           'Odc.|Przebieg|l/h|L m|ID mm|v m/s|Re|Lin. kPa|Miejsc. kPa|Razem kPa|Podstawa',[10,33,16,12,12,12,16,13,15,16,29],p['data'])
     sheet('09 Naczynia','Próba pojemności naczyń',
           'Założenia T1, ciśnienia w bar względnych. Użyteczna objętość = Vn × (p0+1) × [1/(pi+1) − 1/(pe+1)]. pi po napełnieniu na zimno. pe przed otwarciem zaworu. Zweryfikować złady, rezerwę, temperatury, nastawy i roztwór.',
@@ -169,10 +169,10 @@ def sanitary():
           'Opory gałęzi równoległych porównujemy osobno. W pionie zamkniętym nie dodajemy do podnoszenia różnicy poziomów. Nastawy po pomiarze i odpowietrzeniu.',
           'Obieg|Odcinki|l/h|Rury kPa|Pętla kPa|Armatura kPa|Suma kPa|H m|Różnica kPa',[20,28,18,16,16,20,16,15,19],
           [(k,rt,H['flows'][i],d,l,e,r,h,max(a[-2] for a in p['branches'])-r) for i,(k,rt,d,l,e,r,h) in enumerate(p['branches'])])
-    sheet('11 PD11','Poddasze   /   podstawa bilansu CO03',
-          'Odczyt Obliczenia_PD11.xlsx, zakładka Obiegi. Pozycja 06 wstrzymana. Do P1 przyjęto przepływ z arkusza Zasilanie CO. Weryfikacja temperatur wspólnych po zamknięciu wszystkich pokoi.',
-          'CO03|Pokój|Rozstaw / uwaga|Pole m²|L m|Moc W|Chłód W|Podłoga °C|L PW m|Zmiana m',[13,14,35,16,16,16,16,18,14,16],
-          [(v[0],v[1],v[2],v[3],v[10],v[11],v[12],v[13],v[14],v[15]) for v in LOOPS_PD[1:]])
+    sheet('11 CO03','Poddasze   /   podstawa bilansu CO03',
+          'Te same obliczenia co na arkuszach CO-2.xx (podlogowka_dom). Bez ogrzewania ściennego. Długości z dojściami.',
+          'Pętla|Pokój|Rozstaw mm|Pole m²|L m|Q W|l/h|Δp kPa|Podłoga °C',[16,18,18,16,16,16,16,16,18],
+          [(v[0],v[1],v[8],v[9],v[2],v[3],v[5]*60,v[6],v[11]) for v in LOOPS_PD])
     sheet('12 Trasy','Przewody poziome   /   osie',
           'Odcinki w rzucie, bez zapasów. Pas obejmuje rezerwę na izolację. Z nominalne, dla KB rzędne do sprawdzenia. SKR ze spadkiem 2% od +2150 do +2134. T01 na korytach pod stropem, wentylacja w EPS piętra.',
           'ID|Z mm|Pas mm|L osi m|Kolejność X, Y|System lub przejście',[17,13,14,14,77,39],
@@ -184,17 +184,19 @@ def sanitary():
               'OGR':'sezonowa z ZS1','DOL':'dolewka do ZD','TR-114':'transfer z 2.01, wariant',
               'W-114':'wywiew 30 m³/h, odcinek do 2.07','ZAS-Z':'XL9 do wężownicy','ZAS-P':'z wężownicy do trójnika XL2',
               'ZW':'do zmiękczacza','ZM-W':'za zmiękczaczem','CYR':'powrót z instalacji','CWU':'woda ciepła'
-          }.get(k,'CO01 z grupy P1')) for k,(z,w,path) in C['trasy'].items()])
+          }.get(k,'magistrala CO01 z grupy P1 do przejścia M1')) for k,(z,w,path) in C['trasy'].items()])
 
     sheet('13 Podejścia','Piony i podłączenia głównych urządzeń',
           'Współrzędne montażowe do weryfikacji z szablonami. Widok PC od zachodu. Osie króćców wg rysunku S1156 s. 15, położenie X jest założeniem. Nie docinać przewodów z tych długości.',
           'ID|Gałąź|Odbiornik|L osi m|Węzły po kolei, X Y Z',[18,18,18,16,102],
           [(k,n,d,sum(dist(a,b) for a,b in zip(p,p[1:]))/1000,'  →  '.join('%d, %d, %d'%tuple(q) for q in p)) for k,(n,d,p) in C['podejscia'].items()])
-    sheet('14 CO01','Dwanaście rur do rozdzielacza',
-          'R82 dotyczy łuków w rzucie. W pionie osobno prowadnice i osłony. Współrzędne pierwszej osi łuku i osi na granicy węzła. Za granicą uzgodnić kontynuację, spadki warstw i oznaczenia w sąsiednich pokojach.',
-          'Tor|Pokój|X szafy|Y szafy|Y za łukiem|X końca|Y końca|L rzutu m|Kontynuacja',[14,16,16,16,18,16,16,17,42],
-          [(k,CO['CO01.'+k[:2]]['pom'],*p[0],min(q[1] for q in p),*p[-1],LineString(p).length/1000,
-            'D3 do garażu' if int(k[:2])>3 else 'pod SW03 do strefy dziennej') for k,p in sorted(tails().items())])
+    para=magistrale()['CO01']
+    doj=yaml.safe_load((B/'instalacje/podlogowka_parter.yaml').read_text('utf8'))['trasy']
+    sheet('14 CO01','Rozdzielacz w garażu pod oknem O11   /   osiem pętli',
+          'CO01 i LS01 stoją w garażu, nie w 1.14 (P-193). Z 1.14 wychodzi tylko para 26×3 w izolacji podłogi, przez tuleję w SW03. Osie pierwszych i ostatnich punktów, dokładny przebieg na arkuszach CO-1.13, CO-1.14 i CO-1.15.',
+          'Tor|Dokąd|X początku|Y początku|X końca|Y końca|L rzutu m|Uwagi',[16,18,16,16,16,16,17,52],
+          [('magistrala '+n,'CO01',*map(round,g.coords[0]),*map(round,g.coords[-1]),g.length/1000,'26×3, oś −0,15 w izolacji podłogi') for n,g in zip(('Z','P'),para)]+
+          [(k,CO[k]['pom'] if isinstance(CO[k]['pom'],str) else '/'.join(CO[k]['pom']),*p[0],*p[-1],LineString(p).length/1000,'oś pary 16×2 od szafki do wejścia pętli') for k,p in sorted(doj.items()) if k.startswith('CO01')])
 
 def smart():
     sheet('15 Rezerwy','Pojemność i zapas po montażu',
@@ -314,7 +316,7 @@ def cabling():
        'C432':'Wyłącznie przez wejście AUX ze zgodną funkcją. Zabezpieczyć przepływ w ECO.',
        'C449':'Połączenie wewnętrzne sekcji N. Zweryfikować przypisanie obu WLZ.',
        'C450':'Połączenie wewnętrzne sekcji B1. Nie mostkować szyn neutralnych.',
-       'C074':'Zmiana źródła z LS01 na LS02.Z7 wg P-152, TS08 salon.',
+       'C074':'LS01 w garażu, strefa Z1, TS08 salon (P-214).',
        'C433':'STOP rekuperacji z dedykowanego styku SATEL po uzgodnieniu scenariusza.'}
     wires=[]
     for k,r in KABLE.items():

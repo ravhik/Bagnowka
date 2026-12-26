@@ -12,3 +12,7 @@
 - Woda, kanalizacja i rekuperacja: [IS-1.11 K1](03_instalacje/IS-1.11_K1_Woda_Kanalizacja_Rekuperacja.pdf). Trasy z tego arkusza są nadrzędne.
 - Elektryka i Smart Home: [IE-1.11 K1](03_instalacje/IE-1.11_K1_Elektryka_SmartHome.pdf), komplet punktów.
 - Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).
+
+## Decyzje inwestora · 26.12.2026
+
+- Podłoga: płytki (P-220). Oś przepustu okapu 2910 / −12270, [IS-1.11 K1](03_instalacje/IS-1.11_K1_Woda_Kanalizacja_Rekuperacja.pdf) rewizja 3 (P-225).

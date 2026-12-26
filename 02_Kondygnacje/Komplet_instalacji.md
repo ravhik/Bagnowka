@@ -1,6 +1,6 @@
 # Komplet projektów pokoi przed scaleniem
 
-25.12.2026. Scalenia nie wykonano. Rejestr zmian: P-183…P-194 w `Srodowisko/dane/projekt.yaml`.
+25.12.2026. Scalenia nie wykonano. Rejestr zmian: P-183…P-226 w `Srodowisko/dane/projekt.yaml`.
 
 Ocena gotowości pokoi, braki i pytania do inwestora: [Audyt przed scaleniem](Audyt_przed_scaleniem.md).
 
@@ -46,3 +46,5 @@ Punkty bez miejsca na arkuszu IE: CAM02 (1.04) i CAM06 (1.14), obie na elewacji.
 6. `obliczenia_pt2.py`, reguła SC-22: pion S1 nie leży już w 1.13, przejście D4 ma 86 cm.
 7. Klimatyzacja W2, W3, W17: [IS-K1](Klimatyzacja/IS-K1_Klimatyzacja_parter.pdf), [IS-K2](Klimatyzacja/IS-K2_Klimatyzacja_poddasze.pdf), [IS-K3](Klimatyzacja/IS-K3_Klimatyzacja_detale.pdf). Przed scaleniem: zgoda konstruktora na pięć otworów, obwód RPral-Q14 (producent podaje 25 A), odpływ Ø50 W2 pod płytą. Przy następnej publikacji ogrodu wpisać obrys AC-Z 840 × 330 mm, 100 mm od elewacji.
 8. `scal_dom.py --model` odświeży model i wyciągi, następnie kroki branżowe i publikacja.
+9. Rzut otworów dla konstruktora: [OT-1](Otwory/OT-1_Otwory_strop_i_sciany.pdf), [OT-2](Otwory/OT-2_Tuleje_kabli.pdf), [OT-3](Otwory/OT-3_Rury_i_fundamenty.pdf). Wzmocnienia i bramki: [WZ-1](Wzmocnienia/WZ-1_Wzmocnienia_i_bramki.pdf).
+10. Szafa RPral: 29 % wolnej szyny zamiast 30 % (P-226), rozwiązać z prefabrykatorem. Odpływ przy saunie w 2.03 do zaprojektowania (P-219).

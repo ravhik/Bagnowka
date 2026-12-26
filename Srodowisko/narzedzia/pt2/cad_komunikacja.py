@@ -62,7 +62,7 @@ def point_overlay(r, k):
     layers = {'L': 'O-OPRAWA', 'G': 'E-GNIAZDO', 'K': 'E-STEROWANIE', 'H': 'T-AUTOMATYKA'}
     offsets = {'DET07': (0, -180), 'AP02': (-160, 200), 'PIR02': (170, 210),
                'K4b': (-120, 200), 'KL24': (220, -60), 'GN60': (220, 25),
-               'TS02': (-160, -140), 'KL2': (75, 120), 'KN-P2': (270, 150)}
+               'TS02': (-160, -140), 'KL2': (75, 120), 'KN-P2': (290, -90)}
     for key, entry in k.points.items():
         room, group, x, y, z = entry[:5]
         if room != '1.02' and key not in ('KL24', 'KL9'):
@@ -135,7 +135,7 @@ def door_detail(r, k):
 
 def main():
     k = Komunikacja()
-    k.model.pr['projekt'].update(rewizja=k.cfg['rewizja'], data='2026-12-25')
+    k.model.pr['projekt'].update(rewizja=k.cfg['rewizja'], data='2026-12-26')
     r = Rys('A1', NR, 'Parter · komunikacja 1.02 i przejścia przy stole',
             'K1  /  Rzut porównawczy, rozwinięcie ściany WC i sprawdzenie przejść',
             'Wnętrza / funkcja', '1:25', SimpleNamespace(pr=k.model.pr),

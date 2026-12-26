@@ -80,38 +80,39 @@ Lista kroków samego scalenia: [Komplet_instalacji](Komplet_instalacji.md).
 | 10 | Radon: według inwestora badania były, a konstrukcja je uwzględnia. W plikach projektu nie ma o tym wzmianki, trzeba dołączyć wynik. | P-205 |
 | 23 | Budżet na razie nieistotny, standard umiarkowany. | P-200 |
 
-### Przed wylewkami, tynkami i zakupem okien
+### Rozstrzygnięte 26.12.2026
+
+| # | Decyzja | Wpis |
+|---|---|---|
+| 11 | Sauna sucha 210 × 130, 6 kW, instalacje teraz, kabina może być później. Odpływu przy saunie nie ma jeszcze na IS-2.03. | P-219 |
+| 12 | Wanna 170 × 87. | P-219 |
+| 14 | Pokój 2.04 bez okna O10c, jeżeli projektant potwierdzi doświetlenie. | P-219 |
+| 15 | Płytki w kuchni i jadalni, deska w salonie. | P-220 |
+| 16 | Stacja robota ze stałą wodą i odpływem. | P-220 |
+| 17 | Miski przy ścianie WC, mycie łap w garażu. Legowisko nadal otwarte. | P-221 |
+| 18, 19 | Mocowania bramek i wzmocnienia pod uchwyty: [WZ-1](Wzmocnienia/WZ-1_Wzmocnienia_i_bramki.pdf). | P-218 |
+| 20 | Lampki świąteczne włączane sceną, bez kolejnych okien. | P-216 |
+| 21 | Obraz z furtki na panelu przy schodach. | P-221 |
+| 22 | Gniazdo i przewód do agregatu na elewacji zachodniej. | P-217 |
+| 24 | WC 1.08 bez maty lustra, szafka do 2400 mm. Trwający projekt WC ma szafkę do sufitu, trzeba go dopasować. | P-222 |
+| 29 | Walizki na strychu 2.07 i na regale G03. | P-223 |
+| 30 | Ogród bez winorośli, teren po zgodzie projektanta. Drzewo wraca do wyboru. | P-224 |
+
+### Nadal otwarte
 
 | # | Pytanie | Rekomendacja |
 |---|---|---|
-| 11 | Sauna: sucha, kabina 210 × 130 cm, piec 6 kW, własny nawiew i wywiew? Kiedy będzie montowana? | Wykonać teraz kable, wentylację i odpływ, także gdy kabina powstanie później. |
-| 12 | Wanna w 2.03: w ankiecie 180 cm, w projekcie 170 × 87. Zgoda? | 170 cm, bo mieści się obok WC i zsypu. |
-| 13 | WC w 2.03 stoi pod skosem. Przy przedniej krawędzi miski jest ok. 1,62 m wysokości poza wnęką okna. Akceptujecie? | Próba 1:1 przed akceptacją. |
-| 14 | Pokój 2.04 bez okna dachowego O10c? | Tak, jeśli projektant potwierdzi doświetlenie. |
-| 15 | Podłoga w strefie dziennej. Chcieliście zobaczyć dwie wersje: drewno w całej jadalni albo płytki w jadalni i przy kominku. Projekt ma płytki w kuchni i jadalni, deskę w salonie. | Wersja z projektu, bo taras i pies niszczą drewno. Proszę o wyraźne potwierdzenie. |
-| 16 | Stacja robota: stały dopływ wody i odpływ (Z-4)? | Tak. Po wylewce się tego nie dołoży. |
-| 17 | Pies: gdzie miski, legowisko i mycie łap? Miejsca na miski i legowisko z P-56 (jadalnia przy WC i kąt salonu) nigdy nie zostały zaakceptowane, a układ salonu się zmienił. | Miski przy ścianie WC, legowisko ustalić na nowo, mycie łap przy zlewie z ciepłą wodą w garażu. |
-| 18 | Zabezpieczenie małego dziecka: bramki na dole i na górze schodów? | Tak. Przewidzieć mocowanie w ścianie i w słupku balustrady. |
-| 19 | Dom na starość: wzmocnić ściany pod uchwyty w prysznicu i przy WC na parterze? | Tak. Płyta lub deska w ścianie teraz, uchwyty kiedyś. |
-| 20 | Lampki świąteczne: gniazda w maskownicach są w jadalni (GN84) i salonie (GN85), ale stale pod napięciem. Czy mają się włączać sceną i czy potrzebne są przy innych oknach? | Sterowane sceną, bez kolejnych okien. |
-| 21 | Wideodomofon: obraz na panelu przy schodach czy osobny monitor? | Panel przy schodach, przewód w miejscu WD1 zostaje jako rezerwa. |
-| 22 | Agregat prądotwórczy: robić gniazdo wejściowe? W projekcie elektrycznym czeka na potwierdzenie. | Tak, sam przewód i gniazdo. |
-
-### Przed zamówieniem mebli i sprzętu
-
-| # | Pytanie | Rekomendacja |
-|---|---|---|
-| 24 | WC 1.08: mata lustra, szafka do sufitu? Drzwi rozstrzygnięte: zwykłe rozwierne (P-206). | Bez maty, szafka do 2400 mm. |
+| 13 | WC w 2.03 pod skosem, ok. 1,62 m wysokości przy przedniej krawędzi miski. | Próba 1:1 przed akceptacją. |
+| 17 | Gdzie legowisko psa? | Ustalić na rzucie salonu S1. |
 | 25 | Sypialnia: ściana TV, boazeria za łóżkiem, kinkiety (D3–D5)? | Akceptacja po zmierzeniu łóżka Tapirobek. |
 | 26 | Siłownia: czy lista sprzętu (bieżnia, wyciąg, lustro, stół do tenisa, piłkarzyki) jest prawdziwa? | Potwierdzić przed oceną stropu przez konstruktora. |
 | 27 | Pokoje dzieci: wiek przy przeprowadzce, zainteresowania, strona pisząca, biurka na start? | Pokój najmłodszego na początku prostszy, instalacje docelowe. |
-| 28 | Wymiary z natury: łóżko, biurko, lodówka (tabliczka), rowery, oba auta. W garażu przy wyprowadzaniu roweru zostaje 12 mm luzu. | Zmierzyć w jeden dzień i wpisać do bazy. |
-| 29 | Walizki i rzeczy sezonowe: gdzie? | Strych 2.07, regał G03, bez blokowania dojścia do centrali. |
-| 30 | Ogród: winorośl trująca dla psa, świdośliwa przed oknem gabinetu, podniesienie terenu o 0,4–0,6 m? | Bez winorośli, wariant W2 drzewa, teren po zgodzie projektanta. |
+| 28 | Wymiary z natury: łóżko, biurko, lodówka (tabliczka), rowery, oba auta. | Zmierzyć w jeden dzień i wpisać do bazy. |
+| 30 | Drzewo przed oknem gabinetu. Zalecany wcześniej wariant W2 odpada: korona wrasta w grab i wychodzi nad ulicę. | W4, bez drzewa w tym miejscu: pełne światło w gabinecie. |
 
 ## 5. Czego potrzeba od projektantów
 
-- **Konstruktor** ([gotowa lista 19 pytań](Pytania_do_konstruktora.md)): otwór 700 × 250 pod O11, otwór 320 × 250 nad 1.14, tuleje i otwór Ø150 nad 1.04, przepust okapu Ø220, zsyp Ø300, nadproża Z-1 i Z-2, okno O1, obciążenie siłowni, grubość ściany SW09.
+- **Konstruktor** ([gotowa lista 22 pytań](Pytania_do_konstruktora.md), [rzut otworów](Otwory/OT-1_Otwory_strop_i_sciany.pdf)): otwór 700 × 250 pod O11, otwór 320 × 250 nad 1.14, tuleje i otwór Ø150 nad 1.04, przepust okapu Ø220, zsyp Ø300, nadproża Z-1 i Z-2, okno O1, obciążenie siłowni, grubość ściany SW09.
 - **Sanitarny:** pompa P1, straty ciepła po zmianach, bilans powietrza, odpływy łazienki 2.03 do pionu KS1, dobór i skropliny klimatyzacji, sauna.
 - **Elektryk:** szafa RP1 w 2.06, strefy ochronne łazienek, schematy po przeniesieniu listew i adresów, bilans mocy przy przyłączu 22 kW, czujki.
 - **Projektant PB i rzeczoznawca ppoż.:** okna O8, O9 i O10c, okno O11 EI 30, magazyn energii w garażu, przeciwpożarowy wyłącznik prądu.

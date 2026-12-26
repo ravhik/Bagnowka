@@ -58,10 +58,10 @@ smarthome_pt02:
 - szafa: R-AUT
   modul: R-AUT/IO2
   typ: boneIO ESP 32x10A
-  zajetosc: DI 8/32 • DO 9/32
-  rez_pct: 71.9
+  zajetosc: DI 8/32 • DO 11/32
+  rez_pct: 65.6
   cel: OK (≥30%)
-  zakres: Napędy N5–N8, cyrkulacja CWU GN30, WS02, W7
+  zakres: Napędy N5–N8, cyrkulacja CWU GN30, WS02, W7, gniazda na lampki GN84 i GN85 (P-216)
 - szafa: R-AUT
   modul: R-AUT/PWM1
   typ: boneIO Dimmer LED 8CH

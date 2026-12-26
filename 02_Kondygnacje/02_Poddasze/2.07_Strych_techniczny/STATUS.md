@@ -25,3 +25,7 @@ Instalacje sanitarne: CO03 na SP10, obsługa od strony strychu. Potwierdzić gab
 - Podłogówka: [CO-2.07](03_instalacje/CO-2.07_Podlogowka.pdf), pętle CO03.14, rewizja 3. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
 - Woda, kanalizacja i wentylacja: [IS-2.07](03_instalacje/IS-2.07.pdf), rewizja 2, bez rur ogrzewania.
 - Zestawienie pokoi: [Komplet_instalacji](../../Komplet_instalacji.md).
+
+## Decyzje inwestora · 26.12.2026
+
+- Miejsce na walizki i rzeczy sezonowe, bez zastawiania dojścia do centrali (P-223).

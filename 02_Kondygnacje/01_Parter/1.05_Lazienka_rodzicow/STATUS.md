@@ -43,3 +43,7 @@
 - Elektryka i Smart Home: [IE-1.05 K1](03_instalacje/IE-1.05_K1_Elektryka_SmartHome.pdf), komplet punktów.
 - Moc: podłoga daje 272 W z potrzebnych 484 W przy −22 °C. Inwestor przyjął to 25.12.2026, bez dogrzewania (P-184).
 - Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).
+
+## Decyzje inwestora · 26.12.2026
+
+- W przedściance płyty pod przyszłe uchwyty w prysznicu i przy WC (P-218): [WZ-1](../../Wzmocnienia/WZ-1_Wzmocnienia_i_bramki.pdf).

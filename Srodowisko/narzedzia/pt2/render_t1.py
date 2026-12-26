@@ -429,44 +429,16 @@ def hydro():
     block(a,b,Z-68,c,d,Z,'graphite',8)
     box((x,b-2,Z-140),(226,39,86),'glass',7)
     tag(x,b-24,Z-140,'SOFT   /   35',23,'on')
-    a,b,c,d,z,Z=B['CO01']
-    block(a,d-22,z,c,d,Z,'duct')
-    for xx in [a+8,c-8]:box((xx,b+50,(z+Z)/2),(16,100,Z-z),'white')
-    for zz in [z+7,Z-7]:box(((a+c)/2,b+50,zz),(648,100,14),'white')
-    for zz,m in [(532,'blue'),(764,'red')]:
-        rod((a+51,b+53,zz),(c-36,b+53,zz),19,'steel')
-        disc((a+52,b+53,zz),27,58,'brass')
-        box((a+50,b+20,zz+18),(67,18,17),m)
-        disc((c-49,b+53,zz+20),12,84,'brass',2)
-    for i in range(6):
-        x=2300+55*i
-        for j in [0,1]:
-            q=532+232*j
-            xx=x+j*23
-            yy=b+20+j*38
-            rod((xx,yy,0),(xx,yy,q),9,'white')
-            disc((xx,yy,188),14,346,'blue' if not j else 'red',2)
-            disc((xx,yy,q-34),14,31,'brass',2)
-            disc((xx,b+56,q+49),16 if j else 19,60,'red' if j else 'white',2)
-            if j:disc((xx,b+56,q+77),10,42,'silver',2)
-            else:disc((xx,b+56,q+72),20,7,'blue',2)
-    for k in ['LS01','P1','HX','CYR']:
+    for k in ['P1','HX','CYR']:                    # CO01 i LS01 są w garażu (P-193)
         a,b,c,d,z,Z=B[k]
-        if k in ('LS01','P1'):
-            block(a,b+35,z,c,d,Z,'white' if k=='LS01' else 'duct',9)
-            if k=='LS01':
-                tag((a+c)/2,b+32,Z-62,'LS01    /    24 V',26,'black')
-                for i in range(8):
-                    disc((a+48+i*46,b+30,z+57),5,12,'on',1)
-                for i in range(6):
-                    elbow([(a+25+27*i,b+60,z),(a+28+27*i,b+60,956),(2320+i*55,b+56,910)],4,'grey')
-            else:
-                for i in range(2):
-                    xx=a+88+i*161
-                    disc((xx,b+80,(z+Z)/2),29,Z-z,'foam',2)
-                    disc((xx,b+45,(z+Z)/2),64,122,'red' if i else 'graphite',1)
-                    disc((xx,b-22,(z+Z)/2),48,18,'black',1)
-                    tag(xx,b-33,1978,'AUTO',16,'on')
+        if k=='P1':
+            block(a,b+35,z,c,d,Z,'duct',9)
+            for i in range(2):
+                xx=a+88+i*161
+                disc((xx,b+80,(z+Z)/2),29,Z-z,'foam',2)
+                disc((xx,b+45,(z+Z)/2),64,122,'red' if i else 'graphite',1)
+                disc((xx,b-22,(z+Z)/2),48,18,'black',1)
+                tag(xx,b-33,1978,'AUTO',16,'on')
         else:
             block(a+38,b,z,c,d,Z,'foam',22)
             box((a+26,(b+d)/2,(Z+z)/2),(36,195,132),'line',7)

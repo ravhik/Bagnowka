@@ -1,0 +1,14 @@
+# Wzmocnienia ścian pod przyszłe uchwyty i mocowania bramek dla dziecka (P-218, decyzja inwestora 26.12.2026). Arkusz WZ-1: pt2/cad_wzmocnienia.py.
+# mm, osie 1/A, y ujemne na południe; z od posadzki danej kondygnacji. Same przygotowania, bez uchwytów i bramek.
+plyty:            # płyta w przedściance GK: x — lico przedścianki, y: [od, do], z: [od, do]
+  WZ1: {pom: "1.05", x: 17415, y: [-10954, -9904], z: [600, 1900], do: "uchwyt w prysznicu, poziomy i pionowy"}
+  WZ2: {pom: "1.05", x: 17415, y: [-9890, -9780], z: [600, 1000], do: "uchwyt składany przy WC, strona prysznica"}
+  WZ3: {pom: "1.05", x: 17415, y: [-9270, -9180], z: [600, 1000], do: "uchwyt składany przy WC, strona okna"}
+  WZ4: {pom: "1.08", x: 11905, y: [-11180, -10810], z: [600, 1000], do: "uchwyt składany przy WC, strona południowa"}
+mur:              # ściana z bloczka silikatowego: bez płyty, tylko pas bez kabli i rur
+  WM1: {pom: "1.05", linia: [15625, -10954, 15625, -9904], z: [600, 1900], do: "drugi uchwyt w prysznicu"}
+  WM2: {pom: "1.08", linia: [11920, -10044, 12620, -10044], z: [700, 900], do: "uchwyt poziomy przy WC, strona północna"}
+bramki:           # os_x — płaszczyzna bramki; y: lico ściany i lico słupka balustrady
+  BR-D: {pom: "1.10", os_x: 9800, y: [-9578, -8578], z: [190, 1090], opis: "dół schodów, nad pierwszym stopniem, otwierana w stronę jadalni"}
+  BR-G: {pom: "2.01", os_x: 5690, y: [-9580, -8574], z: [0, 900], opis: "góra schodów, na posadzce holu, zwijana lub otwierana tylko w stronę holu"}
+stelaz: {1.05: [-9775, -9275], 1.08: [-10800, -10300]}      # szerokość stelaża WC 500, bez płyty

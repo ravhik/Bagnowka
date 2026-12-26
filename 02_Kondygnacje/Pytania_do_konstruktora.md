@@ -1,20 +1,22 @@
 # Pytania do konstruktora
 
-25.12.2026 · Dom Bagnówka · Lista robocza, niewysłana. Podstawa: `00_Wejscie/PW konstrukcji.pdf` i arkusze projektu.
+26.12.2026 · Dom Bagnówka · Lista robocza, niewysłana. Podstawa: `00_Wejscie/PW konstrukcji.pdf` i arkusze projektu.
 
 Wymiary w mm. Osie x i y liczone od osi 1/A, y ujemne na południe. Wysokość z od posadzki parteru ±0,00. Kolumna „Zgoda” podaje numer z `Srodowisko/dane/rejestr_zgod.yaml`.
 
-**Najpilniejsze są części A i B**, bo po betonowaniu i murowaniu zmiana oznacza kucie.
+**Najpilniejsze jest K-20, potem części A i B**, bo po betonowaniu i murowaniu zmiana oznacza kucie.
 
 ## A. Przed betonowaniem stropu nad parterem
 
 | Nr | Czego dotyczy | Położenie | Arkusz | Pytanie | Zgoda | Odpowiedź |
 |---|---|---|---|---|---|---|
 | K-01 | Otwór 320 × 250 w stropie nad 1.14: pion ogrzewania i wody oraz kable | x 2785–3105, y −8825…−8575 | IS-S1 | Czy otwór jest dopuszczalny i jak dozbroić krawędzie? Czy otwór 300 × 250 z projektu sanitarnego można pominąć? | Z-3 |  |
-| K-02 | Przepust Ø220 na okap | oś 2870 / −12270 | IS-1.11, IS-2.07 | Czy położenie jest dopuszczalne względem belek i zbrojenia? | Z-7 |  |
+| K-02 | Przepust Ø220 na okap | oś 2910 / −12270 | IS-1.11, IS-2.07 | Czy położenie jest dopuszczalne względem belek i zbrojenia? | Z-7 |  |
 | K-03 | Zsyp prania Ø300 z łazienki 2.03 do pralni 1.03 | oś 11920 / −6760 | F-1.03_01, F-2.03 | Czy otwór jest dopuszczalny? Jakie dozbrojenie? | Z-14 |  |
 | K-04 | Dwie tuleje Ø100 na klimatyzację | osie 11600 / −11450 i 15330 / −9960 | IS-K1, IS-K2 | Czy położenie jest dopuszczalne? Druga tuleja jest blisko ściany SW17. | Z-12 |  |
-| K-05 | Otwór Ø150 na nawiew i 15 tulei Ø32–Ø50 nad gabinetem 1.04 | nawiew 15150 / −4800, tuleje w tabeli na IE-1.04 | IE-1.04, IS-1.04_02 | Czy taka liczba tulei jest dopuszczalna, jaki minimalny odstęp między nimi? | — |  |
+| K-05 | Otwory pod 13 zaworów wentylacji Ø150 i około 80 tulei Ø32–Ø50 na kable | tabele na OT-1 (S8–S20) i OT-2 | OT-1, OT-2, IE-1.04 | Czy taka liczba otworów jest dopuszczalna i jaki minimalny odstęp między nimi? Średnica Ø150 poza gabinetem to założenie. | — |  |
+| K-20 | Pion kanalizacji KS1 w stropie oraz rury pod posadzką przecinające ławy | strop: 11900 / −5000; ławy: 18 miejsc w tabeli na OT-3 | OT-1, OT-3 | Na jakim poziomie jest wierzch ław i ścian fundamentowych? Gdzie zostawić tuleje? **Potrzebne najwcześniej, przed betonowaniem fundamentów.** | — |  |
+| K-21 | Komin kominka w stropie | oś 13260 / −12079 | OT-1 | Jakie wymiary otworu i jaki odstęp zbrojenia od komina po wyborze systemu? | — |  |
 
 ## B. Przed murowaniem i zbrojeniem ścian
 
@@ -29,6 +31,7 @@ Wymiary w mm. Osie x i y liczone od osi 1/A, y ujemne na południe. Wysokość z
 | K-12 | Otwór Ø180 w ścianie zachodniej na nawiew przy okapie | kuchnia 1.11, położenie na arkuszu | IS-1.11 | Czy otwór nie koliduje z trzpieniami i wieńcem? | Z-7 |  |
 | K-13 | Klimatyzacja: Ø110 i Ø90 w ścianie zewnętrznej poddasza PZ6, Ø100 w ścianie SP06 | PZ6: 17610 / −9795 i 17610 / −9950, z około +3,06; SP06: 13550 / −11200, z +3,06 | IS-K2, IS-K3 | Czy otwory tuż nad stropem nie kolidują z wieńcem i trzpieniami? | Z-12 |  |
 | K-14 | Bruzdy pionowe w ścianach zewnętrznych gabinetu 1.04 | według IE-1.04 | IE-1.04 | Jaka jest dopuszczalna głębokość bruzdy? | — |  |
+| K-22 | Czerpnia rekuperacji w ścianie zachodniej poddasza | Ø300, y −12000, oś +4,15 | OT-1 | Czy otwór nie koliduje z trzpieniami i wieńcem? | — |  |
 
 ## C. Przed wylewką poddasza i zamówieniem sprzętu
 
@@ -42,6 +45,6 @@ Wymiary w mm. Osie x i y liczone od osi 1/A, y ujemne na południe. Wysokość z
 
 ## Co dołączyć do wysyłki
 
-Arkusze z kolumny „Arkusz” w PDF oraz rzut K-2 z naniesionymi otworami. Takiego jednego rzutu jeszcze nie ma.
+Zbiorcze rzuty otworów w PDF i DWG: [OT-1, strop i ściany](Otwory/OT-1_Otwory_strop_i_sciany.pdf), [OT-2, tuleje kabli](Otwory/OT-2_Tuleje_kabli.pdf), [OT-3, fundamenty](Otwory/OT-3_Rury_i_fundamenty.pdf). Do tego arkusze z kolumny „Arkusz”.
 
 Odpowiedzi wpisujemy do tej tabeli i do rejestru zgód. Projektant konstrukcji potwierdza je podpisem we własnej dokumentacji.

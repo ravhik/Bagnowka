@@ -578,7 +578,7 @@
     "KL2": [
       "1.02",
       "K",
-      15080,
+      14240,
       -9870,
       1050,
       "k1→IO1.DI02; k2→IO1.DI03",
@@ -586,8 +586,8 @@
       "C011",
       "Stacja 2-klaw.: k1 K4, k2 KN-P2 ręcznie",
       "RPral",
-      "rev2",
-      "—"
+      "P-215",
+      "Między drzwiami WC odłożonymi na ścianę a drzwiami sypialni, po stronie klamki"
     ],
     "KL3": [
       "1.04",
@@ -1695,6 +1695,20 @@
       "rev2 / G2 do uzgodnienia",
       "Pod O2 przy W8, do próby z tylnymi drzwiami i przewodem."
     ],
+    "AGR": [
+      "1.15",
+      "G",
+      -340,
+      -7400,
+      1200,
+      "styk obecności napięcia → RG/IO1.DI09",
+      "RG-Q21",
+      "C420",
+      "Gniazdo wejściowe agregatu CEE 32 A 5P IP67 (męskie) na elewacji zachodniej, przepust wprost za RG",
+      "RG",
+      "P-217",
+      "Przełącznik sieć – agregat QS-B2 z blokadą mechaniczną w RG. Sam przewód i gniazdo, bez agregatu. Miejsce i dobór potwierdza WE."
+    ],
     "W19": [
       "1.10",
       "G",
@@ -1992,15 +2006,15 @@
     "TS02": [
       "1.02",
       "H",
-      15080,
-      -9570,
+      14240,
+      -9870,
       1500,
       "→ LS02 wejście czujnika niesterującego; jeśli listwa nie obsługuje — GW-RPral (Modbus / 1-Wire)",
       "— (24 V z LS)",
       "C424",
       "Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — POMIAROWY (1.02) [rev2]",
       "LS02",
-      "rev2",
+      "P-215",
       "—"
     ],
     "TS03": [
@@ -3843,12 +3857,12 @@
       8820,
       -13190,
       2700,
-      "stałe",
+      "IO2.DO10",
       "RA-Q05",
       "D-GN84",
-      "Rezerwa dekoracji w maskownicy J3",
+      "Gniazdo na lampki świąteczne w maskownicy J3, włączane sceną przez przekaźnik 16 A",
       "R-AUT",
-      "D01 / PT01",
+      "P-216",
       "P-161"
     ],
     "GN85": [
@@ -3857,12 +3871,12 @@
       12860,
       -17150,
       2700,
-      "stałe",
+      "IO2.DO11",
       "RA-Q05",
       "D-GN85",
-      "Rezerwa dekoracji w maskownicy S3",
+      "Gniazdo na lampki świąteczne w maskownicy S3, włączane sceną przez przekaźnik 16 A",
       "R-AUT",
-      "D01 / PT01",
+      "P-216",
       "P-161"
     ],
     "KG1": [
@@ -3902,9 +3916,9 @@
       "PoE (rezerwa)",
       "LAN",
       "D-WD1",
-      "Rezerwa monitora SIP obok HA1-R",
+      "Rezerwa: puszka i przewód na monitor SIP obok HA1-R, obraz z furtki na panelu HA1",
       "RACK",
-      "D01 / PT01",
+      "P-221",
       "P-161"
     ],
     "KL-Sp": [

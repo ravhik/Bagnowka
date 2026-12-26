@@ -26,3 +26,7 @@ Instalacje sanitarne: Woda z pionu S1 idzie pod podłogą do łazienki 2.03. Hol
 - Pion S1 wchodzi do wnęki SP12a z kotłowni 1.14 (P-192): [IS-S1](03_instalacje/IS-S1_Pion_S1.pdf).
 - Woda, kanalizacja i wentylacja: [IS-2.01](03_instalacje/IS-2.01.pdf), rewizja 2, bez rur ogrzewania.
 - Zestawienie pokoi: [Komplet_instalacji](../../Komplet_instalacji.md).
+
+## Decyzje inwestora · 26.12.2026
+
+- Mocowanie bramki na górze schodów (P-218): [WZ-1](../../Wzmocnienia/WZ-1_Wzmocnienia_i_bramki.pdf).

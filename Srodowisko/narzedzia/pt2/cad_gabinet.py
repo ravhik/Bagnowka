@@ -1256,7 +1256,7 @@ def arkusz_sh():
     bil = [
         ['RPral/IO1 DO', '8 (G1a/b DO06, LN01 DO07, G4 DO08…)', 'DO08 zwolnione (G4); DO09 GN8a, DO10 GN3D, DO11 G6 (halo TV)', '10 / 32', '69 %'],
         ['RPral/IO1 DI', '9 (DI08 pralnia KL-1.03, DI09 SATEL PIR02)', 'DI10 KL3.k2, DI11 KL4.k2, DI12 CZ11; DI04 KL3.k1 i DI05 KL4.k1 bez zmian', '12 / 32', '62 %'],
-        ['RPral/IO3 DI', '8 (DI09 WIATR, DI11 ZRZUT)', 'DI01/02 okno O3 ↑/↓, DI03/04 okno O4 ↑/↓ (wolne po karniszu N10), DI10 Dobranoc (KL4.k2)', '11 / 32', '66 %'],
+        ['RPral/IO3 DI', '8 (DI09 WIATR, DI11 ZRZUT)', 'DI01/02 okno O3 ↑/↓, DI03/04 okno O4 ↑/↓ (wolne po karniszu N10), DI10 Dobranoc (KL4.k2)', '8 / 32', '75 %'],
         ['RPral/PWM2 CH', '5 / 8 (SM4, G3a/b, SM7 — elektryka_sh.yaml)', 'G3a, G3b usunięte (okna bez karniszy); G5 witryna (CH8)', '4 / 8 *', '50 %'],
         ['RPral/PWM2 IN', 'IN6 KL3.k4, IN7 KL4.k2', 'IN6 → KL3.k2 (Wieczór), IN7 KL4.k2 (Dobranoc)', 'bez zmian', '—'],
         ['RPral/DIM2 (nowy)', '—', 'Shelly Pro Dimmer 2PM: O1 G1, O2 rezerwa (D2)', '1 / 2', '50 %'],
@@ -1267,8 +1267,7 @@ def arkusz_sh():
                  tytul='BILANS MODUŁÓW (zasada: rezerwa ≥ 30 %)')
     y = r.tabela(358, y - 5, [('Scena', 28), ('Wyzwalacz', 52), ('G1', 16), ('G5', 16), ('G6 TV', 16), ('Lampka GN8a', 18), ('LN01 + cokoły', 22), ('Żaluzje fasadowe N1/N2', 46), ('GN3D drukarka', 26), ('Wentylacja', 31)],
                  [list(x) for x in D.SCENY], h=2.0, pad=0.5, tytul='SCENY 1.04 (L2 Home Assistant; KL3, KL3-ROL i KL4 działają też bez HA i LAN — L1)')
-    r.pakapit('Uwaga: przydział kanałów RPral/PWM2 w punkty_parter_baza.json (G3a/G3b na CH5, SM7 na CH6-7) jest niezgodny z elektryka_sh.yaml '
-              '(G3a/b CH2-3, SM7 CH4-5) — dotyczy 1.01, 1.05, 1.07 i 1.08, rejestr P-181. G5 ma CH8, wolny w obu dokumentach.', 552, yu, 276, 2.0)
+    r.pakapit('* Stan po uporządkowaniu adresów RPral (P-211): PWM2 zajmuje 4 z 8 kanałów, sypialnia ma własny moduł PWM3. G5 zostaje na CH8.', 552, yu, 276, 2.0)
     detale_osprzetu(r)
     kl = [[f'{pid}.{q[0]}', q[3], q[4], q[5]] for pid, (_, kk) in D.KLAWISZE.items() for q in kk]
     r.tabela(656, 232, [('Klawisz', 18), ('Krótko', 52), ('Przytrzymanie (≥ 0,8 s)', 50), ('Wejście (RPral)', 50)], kl, h=2.0, pad=0.5, tytul='KLAWISZE — DZIAŁANIE LOKALNE (L1, bez HA i sieci)')
@@ -1289,4 +1288,5 @@ def zapisz(r, nazwa):
 if __name__ == '__main__':
     zapisz(arkusz_rzut(), 'F-1.04_01_Rzut')
     zapisz(arkusz_rozwiniecia(), 'F-1.04_02_Rozwiniecia')
+    DATA = '2026-12-26'
     zapisz(arkusz_sh(), 'F-1.04_03_SmartHome')

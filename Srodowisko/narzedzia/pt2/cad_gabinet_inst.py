@@ -363,11 +363,11 @@ def arkusz_schemat():
         ['ruch pod CZ11 w nocy / w dzień', 'LN01 i cokoły na 2 min / brak reakcji'],
         ['zanik i powrót zasilania', 'światła wyłączone, żaluzje nie ruszają same'],
     ], h=2.0, pad=.5, tytul='5. PRÓBY ODBIOROWE SMART HOME')
-    bil = [['IO1 wejścia', 'DI10, DI11, DI12, DI13', '13 / 32', '59 %'], ['IO1 wyjścia', 'DO08 zwolnione; DO09, DO10, DO11', '10 / 32', '69 %'], ['IO3 wejścia', 'DI03, DI04, DI10', '11 / 32', '66 %'],
-           ['PWM2 kanały', 'CH8 za G3 (CH5)', '7 / 8', '12 % *'], ['DIM2', 'O1', '1 / 2', '50 %'], ['szyna DIN', 'Q17 2 M + K-3D 1 M w rzędzie 2; DIM2 ujęty w projekcie 1.03', '122 / 182 M', '33 %']]
+    bil = [['IO1 wejścia', 'DI10, DI11, DI12, DI13', '12 / 32', '62 %'], ['IO1 wyjścia', 'DO08 zwolnione; DO09, DO10, DO11', '10 / 32', '69 %'], ['IO3 wejścia', 'DI03, DI04, DI10', '8 / 32', '75 %'],
+           ['PWM2 kanały', 'CH8 dla G5', '4 / 8', '50 %'], ['DIM2', 'O1', '1 / 2', '50 %'], ['szyna DIN', 'Q17 2 M + K-3D 1 M w rzędzie 2; PWM3 7 M dla sypialni (P-211)', '129 / 182 M', '29 % *']]
     yb = r.tabela(xw, 150, [('Moduł RPral', 34), ('Zmiana 1.04', 84), ('Po zmianie', 28), ('Rezerwa', 26)], bil, h=2.0, pad=.5, tytul='6. BILANS MODUŁÓW')
-    r.pakapit('* PWM2 wg bazy punktów (K2 CH1–2, SM4 CH3–4, SM7 CH6–7) ma rezerwę poniżej wymaganych 30 %. Wg elektryka_sh.yaml K2 jest na PWM1.CH5, ale tam 1.05 i 1.08 używają tych samych CH3–CH4. '
-              'To rozbieżność całego domu, do rozstrzygnięcia przed prefabrykacją RPral (P-181).', xw, yb - 3, 172, 2.0)
+    r.pakapit('Zajętość modułów z bazy punktów po uporządkowaniu adresów (P-211). * Szyna DIN: do wymaganych 30 % brakuje 2 M. '
+              'Prefabrykator RPral dobiera obudowę o rząd większą albo węższe aparaty (P-226).', xw, yb - 3, 172, 2.0)
     return r
 
 
@@ -490,6 +490,7 @@ def arkusz_detale():
 if __name__ == '__main__':
     CG.DATA = '2026-12-20'
     zapisz(arkusz_ie(), 'IE-1.04_Elektryka_SmartHome')
+    CG.DATA = '2026-12-26'
     zapisz(arkusz_schemat(), 'IE-1.04_02_Schemat_polaczen')
     CG.DATA = '2026-12-25'
     r_, y_ = arkusz_detale()

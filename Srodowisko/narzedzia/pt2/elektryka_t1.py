@@ -33,7 +33,8 @@ def channels():
                  ['R-AUT/IO2','DI09','Alarm tacy OC, nad W5','T1-14a • odseparowany styk'],
                  ['R-AUT/IO2','DI10','Alarm tacy TD, przy SOL','T1-14b • odseparowany styk'],
                  ['R-AUT/IO1','DO12','DIM3.SW1 (J4)','T1, dwuklik KL10.1 wg P-158'],
-                 ['R-AUT/IO1','DO13','Ku4','PT02'],['R-AUT/IO1','DI13','Stan KN-1.11','PT02']])
+                 ['R-AUT/IO1','DO13','Ku4','PT02'],['R-AUT/IO1','DI13','Stan KN-1.11','PT02'],
+                 ['R-AUT/IO2','DO10','GN84 przez przekaźnik 16 A','P-216'],['R-AUT/IO2','DO11','GN85 przez przekaźnik 16 A','P-216']])
     for name,d in C['pwm_t1'].items():
         for i,k in enumerate(d['kanaly'],1):rows.append([name,'CH%d'%i,k,'T1 do uzgodnienia z 1.09–11'])
         for i,k in d['wejscia'].items():rows.append([name,'IN%d'%i,k,'T1, funkcje lokalne'])
@@ -61,7 +62,8 @@ def contacts(rows=None):
                       11:('RA-Q01','L1 • B10 / RA1','LZ-J i DIM3.SW1. Potwierdzić prąd załączenia LZ-J.'),
                       13:('RA-Q01','L1 • B10 / RA1','Ku4 wg PT02. Sprawdzić rzeczywistą fazę RA1.')},
         'R-AUT/IO2':{**{i:('PS24-RA','24 V DC','Sterowanie K-N%d. RA-Q06 poprzez blokadę sprzętową i ograniczenie czasu. Odwrócenie po zatrzymaniu.'%(5+i//2)) for i in [1,3,5,7]},
-                     9:('PS24-RA','24 V DC','Przekaźnik do obciążenia GN30 z RA-Q11. GN31 stale, bez przekaźnika.')},
+                     9:('PS24-RA','24 V DC','Przekaźniki do GN30 z RA-Q11 i GN84 z RA-Q05. GN31 stale, bez przekaźnika.'),
+                     11:('PS24-RA','24 V DC','Przekaźnik do GN85 z RA-Q05, lampki świąteczne.')},
         'RG/IO1':{1:('PS24-RG','24 V DC','K-Gr1 i K-Gr2 przełączają RG-Q38. Sprawdzić prądy udarowe.'),
                   5:('PS24-RG','24 V DC','K-OG załącza LZ poza domem z RG-Q12. PWM według E6.'),
                   7:('PS24-RG','24 V DC','Oddzielne styczniki. ŚW z RG-Q13, RS-D2 z RG-Q17. Różne RCD.'),

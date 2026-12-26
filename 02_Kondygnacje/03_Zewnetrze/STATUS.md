@@ -36,3 +36,9 @@
 
 ## Uwagi inwestora (do wpisania / doprecyzowania)
 - _(Wpisz tutaj decyzje i poprawki dla terenu i ogrodu)_
+
+## Decyzje inwestora · 26.12.2026 (P-224)
+
+- Bez winorośli. Rysunki E6 rev. J jeszcze ją pokazują, zniknie w następnej rewizji.
+- Podniesienie terenu o 0,4–0,6 m po zgodzie projektanta.
+- Drzewo przed oknem gabinetu: **wybór otwarty**. Wariant W2 nie spełnia warunków z opracowania, bo korona wrasta w grab F2 i wychodzi nad ulicę.

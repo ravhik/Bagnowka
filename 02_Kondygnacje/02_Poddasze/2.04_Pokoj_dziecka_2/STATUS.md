@@ -25,3 +25,7 @@ Instalacje sanitarne: Nawiew 40 m³/h. Potwierdzić opór cieplny posadzki wraz 
 - Podłogówka: [CO-2.04](03_instalacje/CO-2.04_Podlogowka.pdf), pętle CO03.07, CO03.08, rewizja 2. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
 - Woda, kanalizacja i wentylacja: [IS-2.04](03_instalacje/IS-2.04.pdf), rewizja 2, bez rur ogrzewania.
 - Zestawienie pokoi: [Komplet_instalacji](../../Komplet_instalacji.md).
+
+## Decyzje inwestora · 26.12.2026
+
+- Bez okna dachowego O10c, jeżeli projektant potwierdzi doświetlenie (P-219).

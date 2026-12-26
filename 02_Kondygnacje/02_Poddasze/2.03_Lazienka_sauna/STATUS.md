@@ -25,3 +25,9 @@ Instalacje sanitarne: Podłoga daje 528 W z 616 W strat poza stałą zabudową. 
 - Podłogówka: [CO-2.03](03_instalacje/CO-2.03_Podlogowka.pdf), pętle CO03.04, CO03.05, rewizja 2. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
 - Woda, kanalizacja i wentylacja: [IS-2.03](03_instalacje/IS-2.03.pdf), rewizja 2, bez rur ogrzewania.
 - Zestawienie pokoi: [Komplet_instalacji](../../Komplet_instalacji.md).
+
+## Decyzje inwestora · 26.12.2026
+
+- Sauna sucha 210 × 130, piec 6 kW. Instalacje przygotować teraz, kabina może powstać później (P-219).
+- **Brak:** na IS-2.03 nie ma jeszcze odpływu przy saunie. Miejsce i podłączenie ustalić z projektantem sanitarnym przy przeglądzie pokoju.
+- Wanna 170 × 87. WC pod skosem dopiero po próbie 1:1.

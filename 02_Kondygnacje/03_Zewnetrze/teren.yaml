@@ -65,9 +65,9 @@ decyzje_inwestora:                  # zapis z uwag do rev. A–H (2026-12-11 …
   - "Bez gniazd na elewacji poza wnęką wejściową i tarasem — gniazda w 4 słupkach ogrodowych; 3 krany w słupkach; bez kinkietów na froncie, bez słupków świetlnych na trawniku."
   - "2026-12-18: poprawić błędy koordynacji ogród ↔ dom; ostateczne wymiary budynku wg projektu konstrukcyjnego (podstawa dla wykonawcy); dla ogrodu te same standardy co dla budynku."
   - "2026-12-18: zasilanie LED w ogrodzie wg tej samej reguły co w domu (D2) — zasilacze przy oprawach, bez grubych przewodów do punktów świetlnych."
+  - "2026-12-26: bez winorośli, trująca dla psa (P-224); usunąć z rysunków w następnej rewizji E6. Podniesienie terenu po zgodzie projektanta PB."
 do_potwierdzenia:                   # sprawy otwarte rev. H — kto potwierdza
-  - {temat: "Winogrona są trujące dla psów (w domu pies JRT) — czy zostaje winorośl przy wsch. ogrodzeniu", kto: inwestor}
-  - {temat: "Świdośliwa W1 zasłania niebo w oknie pokoju 1.04: 27 % po 10, 38 % po 20 latach (W2: 9 / 15 %)", kto: inwestor}
+  - {temat: "Drzewo przed oknem 1.04: W1 zabiera 27 / 38 % nieba po 10 / 20 latach; W2 odpada (korona w grabie F2 i nad ulicą); W3 dwie ‘Robin Hill’ na styk; W4 bez drzewa", kto: inwestor}
   - {temat: "Ostnica 'Pony Tails' — mrozoodporność; zamiennik Sporobolus heterolepis", kto: inwestor / szkółka}
   - {temat: "Szósty grab przy jacuzzi", kto: inwestor}
   - {temat: "Nawiezienie ogrodu (+0,4–0,6 m przy granicach) — zgoda projektanta PB, odpływ wody na działki sąsiednie (art. 234 Prawa wodnego)", kto: projektant PB}

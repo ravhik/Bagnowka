@@ -2,14 +2,14 @@
 from pathlib import Path
 import os
 import pymupdf as pdf
-from technika_t1 import TMP,C,ROOT
+from technika_t1 import TMP,C,CO,ROOT
 from bilans_t1 import H,LOADS,secondary,hours,elec,source,verify,transfer
 
 OUT=TMP/'Maszynownia_1.14_T1.pdf'
-SHEETS={'F':'Rzut i cztery ściany','IS':'Trasy instalacji i pętle CO01','IS2':'Przepływy w maszynowni',
+SHEETS={'F':'Rzut i cztery ściany','IS':'Trasy instalacji i magistrala CO01','IS2':'Przepływy w maszynowni',
         'IE':'Rozdzielnica, alarm i RACK','IE2':'Zasilanie i sterowanie'}
 NAMES={'F':'01_Uklad_z_gory','A':'02_Od_wejscia','C':'03_Pompa_i_CWU',
-       'E':'04_Rozdzielacz_CO01','D':'05_Sondy_i_przylacze','B':'06_Rozdzielnica_i_RACK'}
+       'E':'04_Grupa_P1_i_bufor','D':'05_Sondy_i_przylacze','B':'06_Rozdzielnica_i_RACK'}
 DOC=pdf.open()
 TOC=[]
 JUMPS=[]
@@ -92,7 +92,7 @@ def start(tag,title,caption):
     TOC.append([1,title,len(DOC)])
     rect(M,30,18,8,TEAL)
     text(M+28,28,'BAGNÓWKA     /     1.14     /     '+tag.upper(),10.2,TEAL,True)
-    text(N,28,'T1     •     21.12.2026     /     DO UZGODNIENIA',10.2,BROWN,True,'right')
+    text(N,28,'T1     •     26.12.2026     /     DO UZGODNIENIA',10.2,BROWN,True,'right')
     text(M,56,title,32,INK,True,limit=width)
     text(M,105,caption,14,SMOKE,limit=width)
     rect(M,137,width,1,LINE)
@@ -157,7 +157,7 @@ def opening():
         ('Pompa gruntowa','Rekomenduję NIBE S1156-13 w wersji 3×400 V. Dla budynku z garażem wychodzi 9,97 kW. Zostają trzy sondy po 100 m, zbiornik CWU 400 l i bufor 100 l.'),
         ('Elektryka i automatyka','Jedna obudowa 1200 × 500 × 2350 mm z dwiema sekcjami. Zajęte 460 z 672 miejsc. Pomiędzy rozdzielnicą i szafą IT staje oddzielna rama alarmowa.'),
         ('Serwer i nagłośnienie','NAS obok rejestratora. Home Assistant na własnym komputerze z SSD. W szafie mieszczą się trzy wzmacniacze parteru, a dwie strefy poddasza zostają w 2.07.')],limit=680)
-    note(M,720,width,49,'Decyzja Q-K3   /   Rekomenduję dalsze opracowanie wariantu T1. Najpierw potwierdzić transport CWU, dopuszczalny pobór z sond, zasilanie pompy z EPS i odprowadzenie ciepła z szafy.',True)
+    note(M,720,width,49,'Układ T1 przyjęty przez inwestora 25.12.2026   /   Przed zamówieniem potwierdzić transport CWU, dopuszczalny pobór z sond, zasilanie pompy z EPS i odprowadzenie ciepła z szafy.',True)
 
     start('Funkcja','Dojście i kolejność montażu','Po tynku pozostaje około 7,65 m². Powierzchnia 7,83 m² w PB odnosi się do innego sposobu wymiarowania.')
     x,w=visual('A','Widok z D3 w kierunku południowym. Po lewej wodomierz i odcięcia, na wprost sondy i rezerwa AC-T, po prawej RACK. Fronty serwisowe zdjęto na czas prezentacji.')
@@ -202,17 +202,23 @@ def heating():
         ('Wymagany punkt pracy','Przy 2 h przerwy i 1,5 h na CWU potrzeba co najmniej 11,67 kW rzeczywistej mocy CO. Sprawdzić również wariant ładowania po większym rozbiorze i tryb bez grzałki.'),
         ('Moc a odwierty','Przy COP 4,5 pobór z gruntu wynosi 9,33 kW, czyli 31,1 W/m. Dla 13,4 kW byłoby 34,7 W/m. Wiertnik powinien potwierdzić obie wartości i obciążenie roczne w symulacji wieloletniej.')],limit=708)
     note(M,720,width,49,'Wniosek   /   Pozostaję przy klasie 12 kW. Zdolność do pokrycia doby zależy od warunków B/W, przerw i CWU. Przed zakupem potrzebne są charakterystyka pracy PC, dane o gruncie i potwierdzony limit poboru z sond.',True)
-    start('Rozdział CO','Sześć pętli ze strefy dziennej i garażu','CO01 i LS01 są na ścianie północnej. Salon pozostaje przy CO02 w pralni, poddasze przy CO03 w 2.07.')
-    x,w=visual('E','Widok z otwartą szafką CO01. Z lewej miejsce dosypywania soli do ZM. Powyżej LS01 rozłącznik W5. Strefa przed pompą pozostaje wolna.')
+    start('Rozdział CO','Grupa P1 w kotłowni, rozdzielacz CO01 w garażu','CO01 i LS01 stoją w garażu pod oknem spiżarni. Zasilają salon, jadalnię, kuchnię, wiatrołap, garderobę i garaż.')
+    x,w=visual('E','Ściana północna. Z lewej miejsce dosypywania soli do ZM. Na ścianie grupa P1, para rur CO01 schodzi w posadzkę. Strefa przed pompą pozostaje wolna.')
     q=H['loops']
+    st={}
+    for l in q:
+        if l[0].startswith('CO01'):
+            r=st.setdefault(l[4].split('.')[-1],[[],0,0,CO[l[0]]['ts']])
+            r[0].append(l[0][-2:]);r[1]+=l[3];r[2]+=l[5]*60
+    razem=[sum(v[i] for v in st.values()) for i in (1,2)]
     table(x,159,[77,105,66,63,w-311],['Strefa','Pętle','W','l/h','TS'],[
-        ['Z2','01–02','590','102','09'],['Z3','03','464','80','10'],['Z4','04–06','1959','339','17'],
-        ['Suma','6 pętli','3013','521','—']],11.9)
-    details(x,339,w,[
-        ('Obieg wtórny P1','CO01 wymaga 521 l/h, CO02 565 l/h, CO03 487 l/h wg PD11. Suma 1,57 m³/h. Wstępny dobór 1,6 m³/h przy 3,8 m. Wilo Stratos PICO 25/0,5-6 BT po sprawdzeniu wykresu.'),
-        ('Bufor 100 l i rozdzielacz','Atlantic BT 100 nad zmiękczaczem, mocowanie z obliczeniem podpory. Pozostaje 505 mm do pokrywy ZM. Szafka SWNE-10 z SET i 6 siłownikami NO 24 V. Sprawdzić miejsce na wtyki i łuki rur.'),
-        ('Strefy bez chłodu','W 1.14 same podejścia, bez pętli własnej wg PW IS. Fizycznie blokować chłód w garażu. Wspólna strefa sypialni i garderoby wymaga niezależnego zamknięcia CO02.07.')],limit=709,fs=12.65)
-    note(M,720,width,49,'Rozruch   /   Porównać wspólną temperaturę zasilania z obliczeniami PT02 przy różnicy 5 K i PD11 przy 8 K. Sprawdzić minimalny przepływ PC oraz zatrzymanie P1 przy braku odbioru. Obwód ścienny 2.03 pozostaje wstrzymany.')
+        *([k,', '.join(v[0]),'%.0f'%v[1],'%.0f'%v[2],str(v[3]).replace('TS','')] for k,v in sorted(st.items())),
+        ['Suma','%d pętli'%sum(len(v[0]) for v in st.values()),'%.0f'%razem[0],'%.0f'%razem[1],'—']],11.9)
+    details(x,394,w,[
+        ('Obieg wtórny P1','CO01 wymaga 516 l/h, CO02 396 l/h, CO03 585 l/h. Suma 1,50 m³/h. Wstępny dobór 1,6 m³/h przy 3,8 m. Wilo Stratos PICO 25/0,5-6 BT po sprawdzeniu wykresu.'),
+        ('Bufor 100 l i rozdzielacz','Atlantic BT 100 nad zmiękczaczem, mocowanie z obliczeniem podpory. Pozostaje 505 mm do pokrywy ZM. Szafka CO01 w garażu, 8 obwodów z siłownikami NO 24 V, typ do potwierdzenia.'),
+        ('Strefy bez chłodu','1.14 i 1.13 nie mają pętli. Fizycznie blokować chłód w garażu. Wspólna strefa sypialni i garderoby wymaga niezależnego zamknięcia CO02.07.')],limit=709,fs=12.65)
+    note(M,720,width,49,'Rozruch   /   Porównać wspólną temperaturę zasilania z obliczeniami pętli, które mają spadek 4–8 K. Sprawdzić minimalny przepływ PC oraz zatrzymanie P1 przy braku odbioru.')
 
 
 def services():
@@ -303,9 +309,9 @@ def electrical():
 def acceptance():
     start('Koordynacja','Kolejność uzgodnień przed wykonaniem','T1 porządkuje rozmieszczenie i połączenia. Każdy punkt poniżej wymaga zamknięcia przez właściwą branżę i odnotowania w protokole.')
     table(M,161,[196,319,width-515],['Etap i uczestnicy','Przyjęte w T1','Warunek przejścia dalej'],[
-        ['01   Inwestor','Układ ścian bez zmian. Zgoda na dwie sekcje RG, 42U, SAT i niezależne chłodzenie.','Przyjąć T1 jako kierunek Q-K3. Potwierdzić pojemność CWU, lokalizację NAS, liczbę stref i okres zapisu. Nie zmieniano zatwierdzonych kart innych pokoi.'],
+        ['01   Inwestor','Układ ścian bez zmian. Zgoda na dwie sekcje RG, 42U, SAT i niezależne chłodzenie.','T1 przyjęty 25.12.2026. Potwierdzić pojemność CWU, lokalizację NAS, liczbę stref i okres zapisu. Nie zmieniano zatwierdzonych kart innych pokoi.'],
         ['02   Konstrukcja','Otwór D3, podparcie bufora nad ZM, platforma naczynia NW-DZ, obciążenia posadzki.','Sprawdzić przejście rzeczywistej obwiedni CWU i pompy, mocowania i wszystkie przepusty przed betonowaniem. Bez kucia ścian nośnych i REI 60. Uzgodnić uszczelnienia i klasę ogniową.'],
-        ['03   Sanitarne','Trzy sondy, CO01 na północy, osobny wymiennik HX, dwie gałęzie cyrkulacji.','Zweryfikować dobór w temperaturach obliczeniowych, obciążenie odwiertów, opory P1 i HX, ciśnienia, armaturę bezpieczeństwa i odpływy. Potwierdzić ochronę wody użytkowej i zgodność ZM z jakością wody.'],
+        ['03   Sanitarne','Trzy sondy, CO01 w garażu pod O11, osobny wymiennik HX, dwie gałęzie cyrkulacji.','Zweryfikować dobór w temperaturach obliczeniowych, obciążenie odwiertów, opory P1 i HX, ciśnienia, armaturę bezpieczeństwa i odpływy. Potwierdzić ochronę wody użytkowej i zgodność ZM z jakością wody.'],
         ['04   Wentylacja','Wywiew i transfer po 30 m³/h, skropliny po stronie mokrej. Brak podwieszanego sufitu.','TR-114 przez H03 z 2.01 w ramach istniejącego strumienia. Sprawdzić profil w izolacji podłogi piętra, ochronę ppoż., akustykę oraz bezpieczeństwo czynników PC i AC-T. Nie podcinać D3.'],
         ['05   Elektryka','RG-E, RG-A i R-AUT w jednej obudowie. N, B1 i B2 zachowują własne funkcje.','Obliczyć selektywność, zabezpieczenia i bilans każdej fazy dla układu 3×32 A oraz każdego trybu rezerwowego. Wykonać schemat jednokreskowy, potwierdzić podział obwodów i blokadę grzałki.'],
         ['06   Integrator','Sterowanie lokalne L0/L1. Oddzielny NAS, NVR, HA oraz nagłośnienie.','Uzgodnić mapę PWM3 i DIM4 z pokojami, zweryfikować działanie po zaniku LAN, alarm, krańcówki, awarie baterii, a także przepusty i ograniczniki przepięć na połączeniach z ogrodem.'],

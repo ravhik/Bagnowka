@@ -14,3 +14,10 @@
 - Klimatyzacja: jednostka W3 na ścianie WC. Arkusze [IS-K1](../../Klimatyzacja/IS-K1_Klimatyzacja_parter.pdf), [IS-K2](../../Klimatyzacja/IS-K2_Klimatyzacja_poddasze.pdf), [IS-K3](../../Klimatyzacja/IS-K3_Klimatyzacja_detale.pdf).
 - Elektryka i Smart Home: [IE-1.10 K1](03_instalacje/IE-1.10_K1_Elektryka_SmartHome.pdf), komplet punktów.
 - Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).
+
+## Decyzje inwestora · 26.12.2026
+
+- Podłoga: płytki. Stacja robota ze stałą wodą i odpływem (P-220), Z-4 czeka na projektanta sanitarnego.
+- Gniazdo GN84 na lampki świąteczne włącza scena (P-216).
+- Obraz z furtki na panelu HA1, w miejscu WD1 sam przewód. Miski psa przy ścianie WC (P-221).
+- Mocowania bramek na dole i na górze schodów (P-218): [WZ-1](../../Wzmocnienia/WZ-1_Wzmocnienia_i_bramki.pdf).
