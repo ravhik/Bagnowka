@@ -56,10 +56,12 @@ class PD11(unittest.TestCase):
         u=BUD['instalacje'];K=u['kanaly']['OKAP']
         P=yaml.safe_load((ROOT/'01_Baza_Domu/instalacje/podlogowka_poddasze.yaml').read_text('utf8'))['przejscia']
         self.assertTrue(any(box(*v[:4]).covers(LineString([K['pkt'][0][:2],[2910,-12270]])) for v in P))
-        trasa=LineString([q[:2] for q in K['pkt']]).buffer(K['d']/2)
+        # P-250: pod centralą kanał przechodzi z luzem, w skrzynki i rozdzielacz nie wchodzi w ogóle
         for n in ('AHU','WP','NP','WG','NG','CO03'):
-            x,y,_,x2,y2,_=u['urzadzenia'][n]['box']
-            self.assertFalse(trasa.intersects(box(x,y,x2,y2)),n)
+            x,y,z,x2,y2,z2=u['urzadzenia'][n]['box']
+            for a,b in zip(K['pkt'],K['pkt'][1:]):
+                if LineString([a[:2],b[:2]]).buffer(K['d']/2).intersects(box(x,y,x2,y2)):
+                    self.assertTrue(max(a[2],b[2])+K['d']/2<z or min(a[2],b[2])-K['d']/2>z2,n)
 
     def test_szafa_RP1(self):
         x,y,z,u,v,h=BUD['instalacje']['urzadzenia']['RP1']['box']

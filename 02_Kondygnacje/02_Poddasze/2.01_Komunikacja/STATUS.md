@@ -10,13 +10,13 @@
 
 ## Przed akceptacją
 
-Ocenić siedzisko H03, obudowę nad nim, klapę w suficie i położenie szafy RP1. Uzgodnić detal balustrady i podział O8 z projektantem PB. Wykonać pomiar Wi-Fi po zamontowaniu drzwi.
+Ocenić siedzisko H03 z parapetem, obudowę pionu i klapę w suficie. Uzgodnić detal balustrady i podział O8 z projektantem PB. Wykonać pomiar Wi-Fi po zamontowaniu drzwi.
 
 ## Ustalenia
 
-O8 ma stałe dolne pole do H 900. Nad siedziskiem H03 skrzydło tylko uchylne, pełne otwarcie kluczem do mycia (P-196). Siedzisko na całą szerokość 2223, trzy szuflady, materac 90, dwa kinkiety i LED w cokole (P-242). Szafa RP1 w ścianie strychu, drzwi na klucz od holu, przed nią 1167 mm wolnego (P-243): [IS-08](../Detale_PD11/IS-08.pdf). AP03 dostępny z pełnej posadzki. Sprawdzić pokrycie przy biurkach i TV przy zamkniętych drzwiach. Bez drugiego AP przed pomiarem. Transfer do 2.03 i 2.07, bez nawiewnika w holu.
+O8 ma stałe dolne pole do H 900. Nad siedziskiem H03 skrzydło tylko uchylne, pełne otwarcie kluczem do mycia (P-196). Siedzisko 1897 × 908 od ściany strychu do obudowy pionu, blat w linii parapetu O8, materac 90, dwa kinkiety i LED w cokole. Pod blatem idą kanały, dlatego nie ma szuflad, a front jest zdejmowany (P-250). Ściana strychu gładka, rozdzielnicy w holu nie ma. AP03 dostępny z pełnej posadzki. Sprawdzić pokrycie przy biurkach i TV przy zamkniętych drzwiach. Bez drugiego AP przed pomiarem. Transfer do 2.03 i 2.07, bez nawiewnika w holu.
 
-Instalacje sanitarne: Woda z pionu S1 idzie pod podłogą do łazienki 2.03. Hol bez nawiewnika. Kanały rekuperacji i okapu idą w obudowie nad siedziskiem (spód H 2205, przy ścianie strychu 1645–2075) i nad sufitem. Klapa 600 × 600 w suficie daje dostęp do skrzynki NG (P-247): [IS-13](../Detale_PD11/IS-13.pdf). Dylatację i osłony rur w progach ustalić przed wylewką.
+Instalacje sanitarne: Woda z pionu S1 idzie pod podłogą do łazienki 2.03. Hol bez nawiewnika. Kanały rekuperacji i okapu idą tunelem w siedzisku, pionem SP12a w rogu przy oknie i nad sufitem. Klapa 600 × 600 w suficie daje dostęp do skrzynki NG (P-247, P-250): [IS-13](../Detale_PD11/IS-13.pdf). Dylatację i osłony rur w progach ustalić przed wylewką.
 
 [Uzgodnienia sanitarne](../Uzgodnienia_PD11.md) · [Koordynacja wnętrz i elektryki](../Koordynacja_PD10.md) · [Punkty i kontrole](../Zestawienia_PD10.xlsx) · [Obliczenia](../Obliczenia_PD11.xlsx)
 
@@ -29,5 +29,5 @@ Instalacje sanitarne: Woda z pionu S1 idzie pod podłogą do łazienki 2.03. Hol
 
 ## Decyzje inwestora · 26.12.2026
 
-- Przytulne, nowoczesne siedzisko przy oknie (P-242). Rozdzielnica zabrana z siłowni (P-243).
+- Przytulne, nowoczesne siedzisko przy oknie (P-242). Rozdzielnica w strychu, nie na korytarzu. Kanały przy podłodze pod oknem, jako przedłużenie parapetu, i w zabudowie pionu (P-250).
 - Mocowanie bramki na górze schodów (P-218): [WZ-1](../../Wzmocnienia/WZ-1_Wzmocnienia_i_bramki.pdf).

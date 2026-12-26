@@ -71,13 +71,13 @@ def mini(r,off,x0,tyt):
     r.rzutnia(x0,23,458,158,(off+10100,-10800),100)
     r.pt(tyt,x0,190,3.1,gr=True)
 lok={
-1:'Hol nie ma nawiewnika. Powietrze z pokoi płynie przez hol do łazienki i schodami na parter. Wnęka SP12a mieści pion S1 z kotłowni, szczegóły na IS-S1. Kanały ze strychu idą obudową SP12b w górę, nad siedziskiem H03 i dalej nad sufitem pod kalenicą. W suficie holu jest klapa 600 × 600 do skrzynki NG. Szczegóły na IS-13.',
+1:'Hol nie ma nawiewnika. Powietrze z pokoi płynie przez hol do łazienki i schodami na parter. Wnęka SP12a mieści pion S1 z kotłowni, szczegóły na IS-S1. Kanały ze strychu idą tunelem w siedzisku H03, pod oknem O8, i pionem SP12a w rogu holu nad sufit, pod kalenicę. W suficie holu jest klapa 600 × 600 do skrzynki NG. Szczegóły na IS-13.',
 2:'Wiązka wody od pionu S1 idzie przez zachodnią część progu D-2.02, w izolacji, poniżej rur ogrzewania. Sprawdzić przekrój nad skrzyżowaniem i miejsce przy stopie słupa Sd-1.',
 3:'Sonda TP06* do korekty na X 10480, Y −6660 w rurce wymiennej. W14 uzupełnia moc podłogówki, jego położenie wymaga sprawdzenia stref ochronnych. Bez chłodzenia podłogi. Sauna na IS-09, przybory i odpływy na IS-10. WP3 to wpust podłogowy DN50 przy kabinie, z zamknięciem mechanicznym przeciw wysychaniu. Włączony do rury natrysku. Posadzka kabiny ze spadkiem do drzwi, posadzka przed kabiną ze spadkiem do wpustu. Woda do natrysku leży na płycie, pod odpływem.',
 4:'W pokoju jest tylko nawiew. Strugę skierować wzdłuż sufitu ku wolnej podłodze, poza twarzą przy biurku C03.',
 5:'W pokoju jest tylko nawiew, na poziomym pasie sufitu obok M02. Strugę skierować do otwartej strefy, nie w stronę poduszki. Nad sufitem biegną dwie rury nawiewu siłowni. Pod posadzką biegną rury klimatyzacji i skropliny W17, trasa na IS-K2. W ich pasie nie kotwić w stropie.',
 6:'Rury nawiewu idą nad sufitem 2.05 i nad pasem sufitu na H 2650. Nawiew poza osią głowy biegacza. Skropliny W17 w podłodze 2.05 do elewacji wschodniej, trasa na IS-K2. T04* to propozycja przesunięcia o 120 mm na wschód.',
-7:'Centrala Q600 ERV stoi na ramie przy ścianie zachodniej, przed nią 1 m wolnego. Trzy skrzynki ComfoWell 520 z tłumikami i kanały pokazuje IS-12, a drogę kanałów na poddasze IS-13. Rozdzielacz CO03 na SP10 i tył szafy RP1 pokazuje IS-08. Kanał okapu Ø200 wchodzi z kuchni przez przepust Ø220 i idzie przy ścianie zachodniej do obudowy SP12b. Magistrala CO biegnie po ścianach SP08 i SP10, H 100 i 180. Kanały płaskie parteru schodzą przez posadzkę pod skrzynkami.'}
+7:'Centrala Q600 ERV stoi na ramie przy ścianie zachodniej, przed nią 1 m wolnego. Trzy skrzynki ComfoWell 520 z tłumikami i kanały pokazuje IS-12, a drogę kanałów na poddasze IS-13. Rozdzielacz CO03 na SP10 i szafę RP1 pokazuje IS-08. Kanał okapu Ø200 wchodzi z kuchni przez przepust Ø220 i przechodzi pod centralą do tunelu w siedzisku holu. Magistrala CO biegnie po ścianach SP08 i SP10, H 100 i 180. Kanały płaskie parteru schodzą przez posadzkę pod skrzynkami.'}
 def pokoj(i):
     sk=25 if i in (1,6) else 20
     r=rys('IS-'+room(i),pokoje[i]['nazwa']+'   /   Woda, kanalizacja, wentylacja',f'1:{sk} + 1:100')

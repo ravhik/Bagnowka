@@ -131,6 +131,8 @@ def arkusz():
     for k, (x, y, *_), o in zip(W, S1["rury"], ((-22, -14), (0, 0), (0, 0), (0, 0), (0, 0))):
         r.tekst(k, (dx + x, y), 1.8, 5, w="X-OPISY", gr=True, tlo=True)
     r.tekst("osłony kablowe T02 (projekt T1)", (dx + 2945, -8840), 1.9, 5, w="E-TRASA", tlo=True)
+    r.m.add_circle((dx + 3060, -8690), 12.5, dxfattribs={"layer": "S-KAN", "lineweight": 25})
+    r.tekst("SKR", (dx + 3060, -8713), 1.8, 5, w="X-OPISY", tlo=True)
     xs, ys = [q[0] for q in S1["rury"]], sorted({q[1] for q in S1["rury"]})
     r.wymiary([dx + v for v in [2770, 2785, *xs, 3105, 3113]][1:-1], -8480, 5, "x", odn=-8575, j="mm")
     r.wymiary([-8825, *ys, -8575], dx + 2640, 5, "y", odn=dx + 2785, j="mm")
@@ -144,17 +146,20 @@ def arkusz():
                 r.wypelnij(translate(h, dx), (232, 230, 226))
                 r.wielokat(translate(h, dx), "A-SCIANA-PRZEKROJ", lineweight=35)
     for z, w in ((3140, "A-SCIANA-WYKONCZ"), (3215, "A-SCIANA-WYKONCZ"), (3230, "A-KONTUR")):
-        r.linia((dx + 3128, z), (dx + 4300, z), w, lineweight=18)
+        r.linia((dx + 3693, z), (dx + 4300, z), w, lineweight=18)
     r.linia((dx + 2300, 0), (dx + 3600, 0), "A-KONTUR", lineweight=35)
-    r.wielokat(box(dx + 3113, 3000, dx + 3128, 3880), "A-SCIANA-PRZEKROJ", lineweight=25)
+    r.wielokat(box(dx + 3678, 3000, dx + 3693, 3880), "A-SCIANA-PRZEKROJ", lineweight=25)
     r.wielokat(box(dx + 2830, 0, dx + 3530, 1610), "W-MEBLE", lineweight=18)
     r.tekst("CWU 400 l", (dx + 3180, 800), 2.0, 20, w="A-POMIESZCZENIE")
     for k, (x, y, z0, z1, d) in zip(W, S1["rury"]):
         p = D["podejscia"][k][2]
         r.lam([(dx + p[0][0], z0), (dx + x, z0), (dx + x, z1), (dx + 4300, z1)], W[k], lineweight=35)
         r.tekst(f"{k} +{z0}", (dx + 3860, z0), 1.8, 20, w=W[k], tlo=True)
-    r.tekst("hol 2.01", (dx + 3700, 3550), 2.0, 20, w="A-POMIESZCZENIE")
-    r.tekst("wnęka", (dx + 2945, 3550), 2.0, 20, w="A-POMIESZCZENIE")
+    r.tekst("hol 2.01", (dx + 4000, 3550), 2.0, 20, w="A-POMIESZCZENIE")
+    for x_, r_, t_ in ((2920, 125, "EHA"), (3358, 80, "SUP-P"), (3558, 105, "OKAP")):        # kanały pionu P-250
+        r.wielokat(box(dx + x_ - r_, 3245, dx + x_ + r_, 3880), "S-WENT-KANAL", lineweight=18)
+        r.tekst(t_, (dx + x_, 3650), 1.8, 20, w="A-POMIESZCZENIE", rot=90)
+    r.tekst("pion SP12a", (dx + 3900, 3700), 2.0, 20, w="A-POMIESZCZENIE")
     r.tekst("1.14", (dx + 2560, 1300), 2.0, 20, w="A-POMIESZCZENIE")
     r.tekst("1.13 bez pionu", (dx + 4010, 800), 2.0, 20, w="A-POMIESZCZENIE")
     r.wymiary([0, 2800, 3000, 3230], dx + 2130, 20, "y", odn=dx + 2300, j="mm")
@@ -170,7 +175,7 @@ def arkusz():
                  ("Podejścia w 1.14", "Odgałęzienia od przewodów projektu T1. Para CO dochodzi od północy nad rurami wody, na +2450 i +2380. Trasy trzeba wpisać do projektu T1."),
                  ("Kanały", "Kanały W-1.01 i W-1.14 przesunięte o 75 mm na wschód, poza otwór. Rury poddasza leżą nad kanałami: kanał 51 mm, nad nim rura w otulinie, razem do 115 mm w izolacji 140 mm."),
                  ("Kanał TR-114", "Wariant transferu z projektu T1 krzyżuje rury w holu. Załamanie kanału przesunąć z Y −9070 na −9310, wtedy odstęp w rzucie wynosi co najmniej 70 mm."),
-                 ("Rewizja", "Wnęka za osłoną H07. Zostawić drzwiczki co najmniej 300 × 400 nad posadzką oraz zawory odcinające każdej rury w 1.14."),
+                 ("Rewizja", "W pionie SP12a biegną też cztery kanały wentylacji (P-250, IS-13). Zostawić dwie rewizje 300 × 300 na H 400. Skropliny wyrzutu SKR Ø25 schodzą przez otwór do syfonu w 1.14. Dać zawory odcinające każdej rury w 1.14."),
                  ("Uszczelnienie", "Po montażu przejście przez strop uszczelnić akustycznie. Otulina bez przerw. Rur nie zalewać na sztywno."),
                  ("Długość", f"Para CO na poddaszu: zasilanie {C.L2(L['Z'])} m, powrót {C.L2(L['P'])} m w rzucie.")):
         r.pt(t, X, y - 2.8, 2.7, gr=True)

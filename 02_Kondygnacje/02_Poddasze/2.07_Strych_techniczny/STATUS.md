@@ -14,7 +14,7 @@ Sprawdzić szablonem wniesienie Q600. Potwierdzić z konstruktorem kanały na j�
 
 ## Ustalenia
 
-Kanał okapu Ø200 z kuchni idzie przy ścianie zachodniej do obudowy SP12b w holu, nad sufit i na dach (P-202, P-247). Pętla CO03.14 omija przepusty kanałów. Centrala Q600 ERV na ramie, trzy skrzynki ComfoWell 520 z tłumikami (P-244): [IS-12](../Detale_PD11/IS-12.pdf). Czwarta skrzynka NG jest nad sufitem holu (P-247): [IS-13](../Detale_PD11/IS-13.pdf). Magistrala CO na ścianach SP08 i SP10, H 100 i 180 (P-248). Rozdzielnica RP1 w ścianie SP08, obsługa z holu (P-243). Dostęp serwisowy pod niską połacią. Wywiew przy wejściu na polu technicznym. Filtry od wschodu. Centrala nie ma odpływu skroplin. Bez chłodzenia posadzki.
+Kanał okapu Ø200 z kuchni przechodzi pod centralą do tunelu w siedzisku holu, dalej pionem nad sufit i na dach (P-202, P-250). Pętla CO03.14 omija przepusty kanałów. Centrala Q600 ERV na ramie H 330, trzy skrzynki ComfoWell 520 z tłumikami (P-244): [IS-12](../Detale_PD11/IS-12.pdf). Czwarta skrzynka NG jest nad sufitem holu (P-247): [IS-13](../Detale_PD11/IS-13.pdf). Magistrala CO na ścianach SP08 i SP10, H 100 i 180 (P-248). Rozdzielnica RP1 we wnęce ściany SP08, drzwi do strychu, przed nią stale 1 m wolnego (P-250). Dostęp serwisowy pod niską połacią. Wywiew przy wejściu na polu technicznym. Filtry od wschodu. Centrala nie ma odpływu skroplin. Bez chłodzenia posadzki.
 
 Instalacje sanitarne: CO03 na 13 obwodów w szafce 1000 × 500 × 150 na SP10 (P-245): [IS-08](../Detale_PD11/IS-08.pdf). Strefa LS03.Z7 z czujnikiem TS18, tylko grzanie (P-246). Bez chłodzenia posadzki.
 

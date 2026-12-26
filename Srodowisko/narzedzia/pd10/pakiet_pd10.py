@@ -34,7 +34,7 @@ def arkusz(t,kol,data,szer):
     ws.print_title_rows='1:1'
 
 def m_rp1(a):
-    """Szacunek długości kabla do szafy RP1 (P-243): trasa prostopadła, zejścia pionowe, 10% i 1 m w szafie. Kable niewchodzące do RP1: „—”."""
+    """Szacunek długości kabla do szafy RP1 (P-250): trasa prostopadła, zejścia pionowe, 10% i 1 m w szafie. Kable niewchodzące do RP1: „—”."""
     if 'RP1' not in a['obwod']+a['ster'] and not a['ster'].startswith(('IO','PWM')):
         return '—'
     x,y,z=a['xyz']

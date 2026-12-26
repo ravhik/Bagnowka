@@ -4,7 +4,7 @@ kondygnacja: Poddasze
 rewizja: PD10
 status: Do akceptacji • koordynacja, bez zgody na realizację
 meble:
-  H03: [siedzisko, 2785, -10797, 895, 2223, 430, E, 'Siedzisko od ściany do ściany, materac 90, trzy szuflady, LED w cokole', 3100]
+  H03: [siedzisko, 2785, -10797, 908, 1897, 430, E, 'Siedzisko nad tunelem kanałów, blat przedłuża parapet O8, materac 90, front zdejmowany, LED w cokole', 3100]
   H04: [balustrada, 5722, -9630, 4187, 50, 1100, S, Pionowa stal i pochwyt dębowy, 5400]
   H05: [zamkniecie, 9910, -9578, 50, 1000, 1100, W, Powrót balustrady od holu, 1500]
 wentylacja: {}
@@ -115,7 +115,7 @@ punkty:
     kabel: [C429, 'YTKSY 2×2×0,8', '7']
     funkcja: Czujnik temperatury ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z6 (2.01, pętla CO03.01)
     bylo_PD09: [6350, -10797, 1500]
-    cel: Przy drzwiach strychu, 540 od szafy RP1.
+    cel: Przy drzwiach strychu, na pełnej ścianie, z dala od wnęki RP1.
   PIR06:
     xyz: [5400, -9310, 2500]
     grupa: T
@@ -199,61 +199,34 @@ punkty:
     bylo_PD09: [3830, -10797, 770]
     cel: Ładowanie przy siedzisku H03, w zasięgu ręki.
   KC1a:
-    xyz: [3300, -8574, 1250]
+    xyz: [3160, -8900, 1250]
     grupa: L
     obwod: RP1-Q01
     ster: IO1.DO12
     kabel: [PD2-KC1a, 'YDYp 3×1,5', pomiar]
-    funkcja: Kinkiet do czytania z ruchomą głowicą 5 W, 2700 K, 350 lm, własny wyłącznik na oprawie, północny koniec siedziska
+    funkcja: Kinkiet do czytania z ruchomą głowicą 5 W, 2700 K, 350 lm, własny wyłącznik na oprawie, na obudowie pionu, między kanałami
   KC1b:
-    xyz: [3300, -10797, 1250]
+    xyz: [3160, -10797, 1250]
     grupa: L
     obwod: RP1-Q01
     ster: IO1.DO12
     kabel: [PD2-KC1b, 'YDYp 3×1,5', pomiar]
     funkcja: Kinkiet do czytania z ruchomą głowicą 5 W, 2700 K, 350 lm, własny wyłącznik na oprawie, południowy koniec siedziska
   H03.1:
-    xyz: [3640, -9685, 60]
+    xyz: [3653, -9848, 60]
     grupa: L
     obwod: RP1-Q01
     ster: IO1.DO12
     kabel: [PD2-H031, 'YDYp 3×1,5', pomiar]
-    funkcja: LED w cokole siedziska 2,2 m, 24 V 4,8 W/m, 2700 K, zasilacz 15 W za środkową szufladą, świeci razem z KC1
-  PS24-RP1:
-    xyz: [6900, -10850, 1500]
-    grupa: T
-    obwod: RP1-Q11
-    ster: —
-    kabel: [PD6-PS, —, —]
-    funkcja: Zasilacz 24 V DC 10 A + DC-UPS + akumulator 7 Ah
-    bylo_PD09: [7750, -10997, 1300]
-    cel: W szafie RP1 w ścianie SP08 (P-243). Długość kabla do ponownego pomiaru.
-  ZRZUT-RP1:
-    xyz: [6400, -10850, 1700]
-    grupa: T
-    obwod: —
-    ster: RG/IO2.DO01 → K-B2 RP1 • także PMS 22 kW st. 7 (praca sieciowa) [rev2]
-    kabel: [C190, 'YTKSY 2×2×0,8', '20']
-    funkcja: 'Linia ZRZUT 24 V (fail-safe) RG → RP1: cewka K-B2 + wejście IO2.DI13'
-    bylo_PD09: [8060, -10997, 1400]
-    cel: W szafie RP1 w ścianie SP08 (P-243). Długość kabla do ponownego pomiaru.
-  UP-RP1:
-    xyz: [7000, -10850, 1500]
-    grupa: T
-    obwod: —
-    ster: SW-DIN-RP1 → SW-A / SW-B (RSTP); VLAN 10/30
-    kabel: [C189 C437, U/UTP Cat.6, '18']
-    funkcja: Uplinki switcha DIN RP1
-    bylo_PD09: [7900, -10997, 1350]
-    cel: W szafie RP1 w ścianie SP08 (P-243). Długość kabla do ponownego pomiaru.
+    funkcja: LED w cokole siedziska 1,9 m, 24 V 4,8 W/m, 2700 K, zasilacz 15 W za zdejmowanym frontem, świeci razem z KC1
 projekt:
-  temat: Kąt do czytania przy O8, szafa RP1 w ścianie, wolna droga nocna
-  wykonczenie: 'H03 na całą szerokość 2223 pod oknem. Fronty i korpus w kolorze F2, dąb tylko jako wąska listwa pod materacem. Materac w tkaninie boucle, dwa oparcia przy ścianach bocznych, poduszki szałwia i piaskowe, pled. Bez karnisza i bez okładzin na ścianach.'
+  temat: Kąt do czytania przy O8, kanały w siedzisku, wolna droga nocna
+  wykonczenie: 'Blat siedziska H03 na H 340 przedłuża parapet O8, za materacem zostaje półka 200. Fronty i korpus w kolorze F2, dąb tylko jako wąska listwa. Materac boucle, dwa oparcia, poduszki szałwia i piaskowe, pled. Bez karnisza i okładzin na ścianach.'
   scenariusz: Opiekun idzie za dzieckiem od schodów do łazienki. Nie wstawiać konsoli przy H04. Przy D-2.03 stosować odbojnik poza pasem ruchu.
     O8 ma stałe dolne pole do H 900. Nad siedziskiem skrzydło tylko uchylne, pełne otwarcie kluczem do mycia.
   sterowanie: KL15.1 K6 • KL15.2 krótko KN1+KN2, długo kinkiety KC1 i cokół H03.1. PIR06 i PIR07 wieczorem włączają K6 na 40 % na 3 min, w nocy tylko KN1 i KN2, dlatego wschodni koniec holu nie potrzebuje drugiego klawisza. Ręcznie włączone K6 zostaje. Przy awarii
     PIR pozostaje klawisz.
-  koordynacja: RP1 we wnęce ściany działowej SP08, drzwi na klucz w kolorze ściany, przed nią stale wolny pas do balustrady. AP03 dostępny z pełnej posadzki. Sprawdzić pokrycie przy biurkach i TV przy zamkniętych drzwiach. Bez drugiego AP przed pomiarem.
+  koordynacja: Szafa RP1 otwiera się w strychu 2.07. W siedzisku H03 i pionie SP12a biegną kanały (IS-13), front zdejmowany. AP03 dostępny z pełnej posadzki. Sprawdzić pokrycie przy biurkach i TV przy zamkniętych drzwiach. Bez drugiego AP przed pomiarem.
     Transfer do 2.03 i 2.07, bez nawiewnika w holu.
   widok: Południe • pas ruchu / H04
   elementy: [H03, H04]

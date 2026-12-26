@@ -8,6 +8,9 @@ KL14 i CZ6 do PG2. Ręczne włączenie ma priorytet na czas serwisu. GN46 dedyko
 
 | ID | X | Y | H | Obwód | Sterowanie | Kabel | Typ | Baza m | Funkcja |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| PS24-RP1 | 6900 | -10900 | 1400 | RP1-Q11 | — | PD6-PS | — | — | Zasilacz 24 V DC 10 A + DC-UPS + akumulator 7 Ah |
+| ZRZUT-RP1 | 6850 | -10900 | 1600 | — | RG/IO2.DO01 → K-B2 RP1 • także PMS 22 kW st. 7 (praca sieciowa) [rev2] | C190 | YTKSY 2×2×0,8 | 20 | Linia ZRZUT 24 V (fail-safe) RG → RP1: cewka K-B2 + wejście IO2.DI13 |
+| UP-RP1 | 6300 | -10900 | 1400 | — | SW-DIN-RP1 → SW-A / SW-B (RSTP); VLAN 10/30 | C189 C437 | U/UTP Cat.6 | 18 | Uplinki switcha DIN RP1 |
 | PG2b | 6670 | -11420 | 1735 | RP1-Q03 | IO2.DO06 | C185 | YDYp 3×1,5 | 6 | Oprawa magazynku pod skosem (1/3), home-run |
 | PG2a | 5250 | -11420 | 1735 | RP1-Q03 | IO2.DO06 | C359 | YDYp 3×1,5 | 3 | Oprawa magazynku (2/3) |
 | PG2c | 8020 | -11420 | 1735 | RP1-Q03 | IO2.DO06 | C360 | YDYp 3×1,5 | 3 | Oprawa magazynku (3/3) |
@@ -30,6 +33,9 @@ KL14 i CZ6 do PG2. Ręczne włączenie ma priorytet na czas serwisu. GN46 dedyko
 
 | ID | PD09 XYZ | PD10 XYZ | Powód |
 | --- | --- | --- | --- |
+| PS24-RP1 | [7750, -10997, 1300] | [6900, -10900, 1400] | W szafie RP1, drzwi od strychu (P-250). Długość kabla do ponownego pomiaru. |
+| ZRZUT-RP1 | [8060, -10997, 1400] | [6850, -10900, 1600] | W szafie RP1, drzwi od strychu (P-250). Długość kabla do ponownego pomiaru. |
+| UP-RP1 | [7900, -10997, 1350] | [6300, -10900, 1400] | W szafie RP1, drzwi od strychu (P-250). Długość kabla do ponownego pomiaru. |
 | PG2a | [5210, -11420, 1735] | [5250, -11420, 1735] | Korytarz obsługi VAC, odsunięcie od CZ6 i wywiewu. Niski profil na skosie. |
 | PG2c | [8080, -11650, 1603] | [8020, -11420, 1735] | Światło przed CO03 i wschodnią częścią regału. |
 | KL14 | [5240, -10947, 1050] | [5240, -10797, 1050] | Po stronie klamki od holu. Strefa niska, światło przed wejściem na strych. |
@@ -60,9 +66,11 @@ Moc całej posadzki z dojściami 450 W, straty pokoju 205 W.
 
 [Arkusze](../../Instalacje_PD11.pdf) · [Osie i podejścia](../../Obliczenia_PD11.xlsx). Warianty urządzeń wymagają uzgodnienia.
 
+Szafa RP1 we wnęce ściany SP08, drzwi do strychu (P-250), IS-08.
+
 CO03 obsługiwany od strony strychu, IS-08. Centrala, skrzynki i kanały IS-12.
 
-Centrala Q600 ERV bez odpływu skroplin, oba króćce zaślepione. Przed centralą 1 m wolnego. Cztery skrzynki ComfoWell 520 z tłumikami przy ścianie południowo-zachodniej. CO03 w szafce na SP10. Tył szafy RP1 zamknięty panelem rewizyjnym. Bez chłodzenia posadzki.
+Centrala Q600 ERV bez odpływu skroplin, przed nią 1 m wolnego, pod nią kanały do tunelu w siedzisku holu. Trzy skrzynki ComfoWell 520 z tłumikami. CO03 w szafce na SP10. Szafa RP1 we wnęce SP08, przed nią 1 m wolnego. Bez chłodzenia posadzki.
 
 | Terminal | PW XY | PD10 XY | m³/h | Przewody |
 | --- | --- | --- | --- | --- |

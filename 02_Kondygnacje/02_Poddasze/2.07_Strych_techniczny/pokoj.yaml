@@ -9,6 +9,33 @@ meble:
 wentylacja:
   W-2.07: [7000, -12560]
 punkty:
+  PS24-RP1:
+    xyz: [6900, -10900, 1400]
+    grupa: T
+    obwod: RP1-Q11
+    ster: —
+    kabel: [PD6-PS, —, —]
+    funkcja: Zasilacz 24 V DC 10 A + DC-UPS + akumulator 7 Ah
+    bylo_PD09: [7750, -10997, 1300]
+    cel: W szafie RP1, drzwi od strychu (P-250). Długość kabla do ponownego pomiaru.
+  ZRZUT-RP1:
+    xyz: [6850, -10900, 1600]
+    grupa: T
+    obwod: —
+    ster: RG/IO2.DO01 → K-B2 RP1 • także PMS 22 kW st. 7 (praca sieciowa) [rev2]
+    kabel: [C190, 'YTKSY 2×2×0,8', '20']
+    funkcja: 'Linia ZRZUT 24 V (fail-safe) RG → RP1: cewka K-B2 + wejście IO2.DI13'
+    bylo_PD09: [8060, -10997, 1400]
+    cel: W szafie RP1, drzwi od strychu (P-250). Długość kabla do ponownego pomiaru.
+  UP-RP1:
+    xyz: [6300, -10900, 1400]
+    grupa: T
+    obwod: —
+    ster: SW-DIN-RP1 → SW-A / SW-B (RSTP); VLAN 10/30
+    kabel: [C189 C437, U/UTP Cat.6, '18']
+    funkcja: Uplinki switcha DIN RP1
+    bylo_PD09: [7900, -10997, 1350]
+    cel: W szafie RP1, drzwi od strychu (P-250). Długość kabla do ponownego pomiaru.
   PG2b:
     xyz: [6670, -11420, 1735]
     grupa: L
@@ -151,9 +178,9 @@ projekt:
   wykonczenie: G03 otwarty regał z trzema polami, pudełka do przodu. Posadzka P4 do potwierdzenia. Q600 filtrami na wschód. Ściana północna
     na wschód od VAC wolna.
   scenariusz: Z holu włączyć lampy przed wejściem. Do wniesienia Q600 wymagana próba szablonem. Nie składować pudeł przy CO03. Rozdzielnicę RP1
-    obsługuje się z holu.
+    obsługuje się tutaj, przed nią stale 1 m wolnego.
   sterowanie: KL14 i CZ6 do PG2. Ręczne włączenie ma priorytet na czas serwisu. GN46 dedykowane, nie wyłączać sceną piętra. DET08 do SATEL, HV02
     ze sprzętowym STOP wg uzgodnień.
-  koordynacja: 'Centrala Q600 ERV bez odpływu skroplin, oba króćce zaślepione. Przed centralą 1 m wolnego. Cztery skrzynki ComfoWell 520 z tłumikami przy ścianie południowo-zachodniej. CO03 w szafce na SP10. Tył szafy RP1 zamknięty panelem rewizyjnym. Bez chłodzenia posadzki.'
+  koordynacja: 'Centrala Q600 ERV bez odpływu skroplin, przed nią 1 m wolnego, pod nią kanały do tunelu w siedzisku holu. Trzy skrzynki ComfoWell 520 z tłumikami. CO03 w szafce na SP10. Szafa RP1 we wnęce SP08, przed nią 1 m wolnego. Bez chłodzenia posadzki.'
   widok: Południe • niski regał G03
   elementy: [G03]

@@ -25,7 +25,7 @@ Oznaczenia: **TAK** zaakceptowane przez inwestora, **CZĘŚĆ** zaakceptowane ty
 | 1.13 Spiżarnia | NIE (układ v4) | po zgodach | akceptacja układu v4, wywiew Z-6, okno O11 |
 | 1.14 Pomieszczenie techniczne | CZĘŚĆ (T1) | wstępne | pompa P1 przeliczona (P-214), potwierdza projektant sanitarny |
 | 1.15 Garaż | NIE (G3) | wstępne | czujki przy magazynie energii |
-| 2.01 Hol | NIE | po akceptacji | siedzisko H03, szafa RP1 w ścianie, balustrada |
+| 2.01 Hol | NIE | po akceptacji | siedzisko H03 z tunelem i pionem kanałów, balustrada |
 | 2.02 Pokój córki | NIE | po akceptacji | hobby i strona pisząca |
 | 2.03 Łazienka z sauną | NIE | niewystarczające | sauna i jej wentylacja, strefy ochronne, odpływy |
 | 2.04 Pokój syna | NIE | po akceptacji | rezygnacja z okna O10c |
@@ -55,7 +55,7 @@ Oznaczenia: **TAK** zaakceptowane przez inwestora, **CZĘŚĆ** zaakceptowane ty
 | B4 | **Klimatyzacja**: projekt wykonany, arkusze IS-K1…K3 (P-207…P-210). | Zgoda konstruktora na otwory, przeliczenie obwodu Q14 (producent podaje 25 A), odcinek Ø50 dla W2 przed płytą na gruncie. |
 | B5 | **Garaż**: jest tylko czujka ciepła DET01. Według WT 2002, które obowiązują tę budowę, czujki dymu i tlenku węgla przy magazynie energii nie są wymagane. | Zalecane mimo to: magazyn energii i auto w jednym pomieszczeniu. Sprawdzić też, czy ocieplenie ściany przy falowniku jest niepalne. |
 | B6 | **F-1.15 i elewacja pod O11**: rozdzielacz CO01 z listwą LS01 jest na rzucie i na ścianie południowej. | Zamknięte na rysunku; otwór pod O11 potwierdza konstruktor (K-06). |
-| B7 | **RP1**: w ścianie strychu, drzwi od holu, 336 modułów (P-243). | Ocena elektryka: temperatura w szafie i układ aparatów. |
+| B7 | **RP1**: we wnęce ściany strychu, drzwi w strychu 2.07, 336 modułów (P-250). | Ocena elektryka: temperatura w szafie i układ aparatów. |
 | B8 | **Adresy w RPral**: jeden przydział bez powtórzeń, trzeci moduł ściemniaczy PWM3 (P-211). Poddasze ma cztery ściemniacze, wolne 37,5 % (P-212). | Sprawdza elektryk przed prefabrykacją szaf. |
 | B9 | **Bilans rekuperacji** — zrobiony: 505/505 m³/h (P-237). | Opory i nastawy liczy projektant sanitarny. |
 | B10 | **Kosztorys PT02 jest nieaktualny**: szafa 22U, SATEL 64 i stara sofa. | Nowe zestawienie po decyzjach. |
@@ -72,7 +72,7 @@ Lista kroków samego scalenia: [Komplet_instalacji](Komplet_instalacji.md).
 | 2 | Okna O8: stałe dolne pole. Tak samo okno O9 w siłowni, potwierdzone. | P-196 |
 | 3 | Klimatyzacja w salonie (ze strefą dzienną), sypialni i siłowni. Bez rezerw w innych pokojach. | P-198 |
 | 4 | Kominek bez rozprowadzania gorącego powietrza. Zostaje wybór wkładu i komina. | P-199 |
-| 5 | Rozdzielnica RP1 poza siłownią, w ścianie strychu, obsługa z holu. | P-243 |
+| 5 | Rozdzielnica RP1 w strychu 2.07, od holu gładka ściana. | P-250 |
 | 6 | Pomieszczenie techniczne T1: rozdzielnica główna w 1.14, RACK 42U, SATEL 128 Plus. | P-201 |
 | 7 | Okap z wyrzutem na dach. | P-202 |
 | 8 | Drzwi do spiżarni: otwór 95 cm. | P-203 |

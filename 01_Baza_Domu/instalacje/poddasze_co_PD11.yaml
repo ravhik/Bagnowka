@@ -5,7 +5,7 @@ rewizja: PD11
 nadciag: [9140,13200,13780,13440]
 obwiednia_K18: [8880,13200,13960,13440]
 drugi: [2380,3650,2620,8440]
-RP1: [6100,10797,7150,10962]      # P-243, jak w budynek.yaml
+RP1: [6100, 10822, 7150, 10983] # P-243, jak w budynek.yaml
 serwis: [6100,9630,7150,10797]    # pas obsługi w holu
 CO03: [9125,11420,9275,12420]     # P-245
 TP06_propozycja: [10480,6660]

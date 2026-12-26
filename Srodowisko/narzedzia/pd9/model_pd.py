@@ -53,10 +53,9 @@ def room(i):return '2.0'+str(i)
 def H(x,y,i):
  lim=2500 if i<=5 else Y['sufity_lokalne'][i][4] if flat[i].covers(Point(x,y)) else 9999
  return min(lim,B.z_dach(x,y)-B.da['grubosc_pion']-3230)
-OBRYS_SIEDZISKA=unary_union([box(3128,-10797,3680,-8574),box(2785,-10070,3680,-8900)])
 def pole(a):
  x,y,w,d=a[2:6];g=box(x,y,x+w,y+d)
- return g.intersection(OBRYS_SIEDZISKA) if a[1]=='siedzisko' and pd10 else g
+ return g
 def minH(g,i):
  return min(H(x,y,i) for p in wiel(g) for x,y in p.segmentize(30).exterior.coords)
 def fmt(a):return ' × '.join(str(round(t)) for t in a)
@@ -160,36 +159,29 @@ def make(k):
     a=119+124*l;z=[770,1100,1440][j]
     cyl(a,95,z,z+159+l*40,34,['mech','len','glina'][(l+j)%3]);cyl(a,95,z+159+l*40,z+185+l*40,17,'mosiadz')
  elif t=='siedzisko':
-  # H03 (P-242): siedzisko od ściany do ściany pod O8. Lokalnie x wzdłuż ściany, y od lica w głąb.
-  # Rogi za obudowami pionów SP12a / SP12b są wolne: tam korpus ma tylko 552 mm głębokości.
-  gl=552;a0=727;a1=w-326
-  obrys=unary_union([box(0,0,w,gl),box(a0,0,a1,d)])
+  # H03 (P-250): siedzisko nad tunelem kanałów, od ściany strychu do pionu SP12a. Lokalnie x wzdłuż ściany (0 = południe), y od lica w głąb.
+  # Blat na H 340 to przedłużenie parapetu O8; za materacem zostaje półka 200.
+  mt=d-206
   p(4,w-4,48,66,0,80,'grafit')
   p(20,w-20,40,48,58,70,'swiatlo')
-  o.append(wyciag(obrys.difference(box(-5,-5,w+5,22)).buffer(-1),318,336,'kaszmir'))
-  p(0,w,0,30,336,344,'dab')
-  for l in (0,round(w/3)-9,round(2*w/3)-9,w-18):des(l,l+18,24,gl-6,80,318,'len','bok')
+  p(0,w,22,d,318,336,'kaszmir');p(0,w,0,30,336,344,'dab');p(0,w,30,d,336,340,'kaszmir')
   for j in range(3):
-   l=round(w/3*j);e=round(w/3*(j+1))
+   l=w/3*j;e=w/3*(j+1)
    des(l+2,e-2,3,22,84,316,'kaszmir','front')
-   p((l+e)/2-90,(l+e)/2+90,1,4,302,316,'grafit',1,'uchwyt')
-   des(l+32,e-32,40,500,96,108,'len','dno')
-   for q in (l+32,e-44):des(q,q+12,40,500,108,262,'len','bok wysuwu')
-  # Materac w trzech częściach, podział zgodny z szufladami i wnęką okna.
-  for q,e,g in ((3,a0-2,gl-6),(a0+2,a1-2,d-8),(a1+2,w-3,gl-6)):u(q,e,6,g,344,432,'len',26)
-  # Oparcia przy ścianach bocznych, pochylone, i luźne poduszki.
-  for q,e in ((8,150),(w-150,w-8)):u(q,e,30,gl-14,434,905,'akcent4',52)
-  for q,yy,s,kat,m0 in ((236,300,430,14,'len'),(330,250,340,20,'glina'),(w-236,300,430,-14,'len'),(w-420,430,330,-24,'akcent3')):
+  # Materac w dwóch częściach.
+  for q,e in ((3,w/2-2),(w/2+2,w-3)):u(q,e,6,mt,344,432,'len',26)
+  # Oparcia przy obu bokach i luźne poduszki.
+  for q,e in ((8,150),(w-150,w-8)):u(q,e,30,mt-14,434,905,'akcent4',52)
+  for q,yy,s,kat,m0 in ((236,330,430,14,'len'),(330,270,340,20,'glina'),(w-236,330,430,-14,'len'),(w-420,450,330,-24,'akcent3')):
    c0=poducha(-s/2,s/2,-62,62,0,s,m0,r=58,puch=16)
    o.append(c0.T(np.array(rotm('z',90-kat))@np.array(rotm('x',-14 if q<w/2 else -14)),[q,yy,436]))
-  # Pled przełożony przez krawędź i taca z książkami.
-  q=a1-330
+  # Pled przełożony przez krawędź, książki i kubek na parapecie.
+  q=w/2+130
   p(q,q+300,-7,330,433,441,'akcent1',3);p(q,q+300,-9,-1,205,440,'akcent1',3)
   for j in range(9):p(q+8+j*33,q+16+j*33,-8,-3,170,207,'akcent1',1)
-  q=a0+260
-  p(q,q+330,250,470,434,446,'dab',4)
-  for j,(m0,s) in enumerate((('akcent5',0),('len',9),('terakota',-6))):p(q+30+s,q+190+s,275+s,400+s,446+j*17,461+j*17,m0,1)
-  o.append(toczony(q+262,360,[(0,446),(34,446),(39,470),(39,524),(35,524),(35,452),(0,452)],'kaszmir',n=36))
+  q=w/2-250
+  for j,(m0,s) in enumerate((('akcent5',0),('len',9),('terakota',-6))):p(q+s,q+210+s,d-180+s/2,d-40+s/2,341+j*17,356+j*17,m0,1)
+  o.append(toczony(q+330,d-105,[(0,341),(34,341),(39,365),(39,419),(35,419),(35,347),(0,347)],'kaszmir',n=36))
  elif t=='oslona':
   des(0,w,0,d,420,450,'dab','blat')
   for a in [0,w-18]:des(a,a+18,30,d-24,0,420,'dab','bok')
@@ -603,7 +595,7 @@ def make(k):
  elif t=='odkurzacz':p(0,w,0,d,0,80,'grafit');pipe([(130,100,68),(130,230,1100)],24);cyl(130,170,910,1210,82)
  return [a.T(rotm('z',rot),[x+M[k][4]/2,y+M[k][5]/2,0]) for a in przesun(o,(-w/2,-d/2,0))]
 for k,bb in Y['technika'].items():
- eq[k]['box']=bb;eq[k]['opis']={'AHU':'Q600 • rezerwa 725 × 570 × 850','RP1':'RP1 • w ścianie SP08, drzwi od holu, univers 336 M' if pd10 else 'RP1 • wyłącznie od 2.07 przy pełnej SP08'}.get(k,eq[k]['opis'])+' • PD09 do uzgodnienia'
+ eq[k]['box']=bb;eq[k]['opis']={'AHU':'Q600 • rezerwa 725 × 570 × 850','RP1':'RP1 • we wnęce ściany SP08, drzwi od strychu, univers 336 M' if pd10 else 'RP1 • wyłącznie od 2.07 przy pełnej SP08'}.get(k,eq[k]['opis'])+' • PD09 do uzgodnienia'
 for k,pts_ in Y['kanaly'].items():
  B.d['instalacje']['kanaly'][k].update(pkt=pts_,opis=k+' • korekta PD09 warunkowa')
 for k,t_ in [(3,'P5'),(7,'P4')]: B.d['pomieszczenia'][room(k)]['posadzka']=t_

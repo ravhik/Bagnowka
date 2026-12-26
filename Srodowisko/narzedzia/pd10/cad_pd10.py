@@ -114,17 +114,16 @@ def elewacja(r,i,pr,drugi=False):
             drawn.add(pol.bounds)
             r.wielokat(pol,'W-MEBLE')
         wys.append(max(t.bbox()[1][2] for t in parts[k]))
-    if i==1 and side=='Południe':
+    if i==7 and side=='Północ':                                # P-250: szafa RP1, drzwi w strychu
         a,b,z,c,d,h=Y['technika']['RP1']
-        for q in (0,1):r.wielokat(box(proj(c,b)+(c-a)/2*q,z-3230,proj(c,b)+(c-a)/2*(q+1),h-3230),W)
+        for q in (0,1):r.wielokat(box(proj(a,b)+(c-a)/2*q,z-3230,proj(a,b)+(c-a)/2*(q+1),h-3230),W)
         r.tekst('RP1',(proj((a+c)/2,b),(z+h)/2-3130),2.2,SK,gr=True,tlo=True)
         wys.extend([z-3230,h-3230])
-    if i==1 and side=='Zachód':                                # P-247: obudowa kanałów nad siedziskiem
+    if i==1 and side=='Zachód':                                # P-250: pion SP12a na północ od okna
         import technika_t2
-        sp=technika_t2.spod_obudowy;q_=technika_t2.T['nad_sufitem']['obudowa']['skos_do']
-        r.lam([(proj(3680,b),sp(b)) for b in (y,q_-.1,q_,v)],W)
-        r.tekst('obudowa kanałów',(dl/2+120,2350),2,SK,gr=True,tlo=True)
-        wys.append(technika_t2.T['nad_sufitem']['obudowa']['spod'])
+        q_=proj(3693,technika_t2.T['nad_sufitem']['pion']['y'][0]-15);k_=proj(3693,technika_t2.T['nad_sufitem']['pion']['y'][1])
+        r.wielokat(box(min(q_,k_),0,max(q_,k_),2500),W)
+        r.tekst('pion kanałów',((q_+k_)/2,1250),2,SK,gr=True,tlo=True,rot=90)
     r.wymiary([0,dl],-230,SK,odn=0,j='mm')
     r.wymiary([*wys,round(wysok(0))],-370,SK,'y',0,j='mm',minseg=105)
     r.tekst('±0,00',(-430,-95),2.1,SK)
@@ -134,7 +133,7 @@ def elewacja(r,i,pr,drugi=False):
     split=i not in (1,6)
     if i in (1,7) and drugi:
         r.rzutnia(510,95,315,151,(off+dl/2,1350),SK)
-        r.pt('04    /    '+('Północ    •    centrala, VAC i rozdzielacz' if i==7 else 'Zachód    •    okno O8 nad siedziskiem H03'),521,249,3,gr=True)
+        r.pt('04    /    '+('Północ    •    centrala, VAC, szafa RP1 i rozdzielacz' if i==7 else 'Zachód    •    okno O8 nad siedziskiem H03'),521,249,3,gr=True)
         return
     r.rzutnia(275 if drugi else 28,16,(260 if drugi else 235) if split and i!=7 else 480,151,(off+dl/2-(180 if i==1 else 0),1350),SK)
     r.pt(('04    /    ' if drugi else '02    /    ')+pr['widok']+'    •    wybrane elementy    /    ±0,00 = +3,23 budynku',276 if drugi else 30,172,3,gr=True)
@@ -167,7 +166,7 @@ def san(r,i):
         r.opis('DYL / 300',(xx,-10450),SK,2.1,'S-CO-DYL')
     if i==1:
         import technika_t2
-        N_=technika_t2.T['nad_sufitem'];q=N_['klapa'];o=N_['obudowa']
+        N_=technika_t2.T['nad_sufitem'];q=N_['klapa'];o=N_['tunel']
         r.wielokat(box(*q),'S-WENTYLACJA');r.opis(['Klapa 600 × 600','skrzynka NG'],((q[0]+q[2])/2,(q[1]+q[3])/2),SK,2.1,'S-WENTYLACJA')
         r.wielokat(box(o['x'][0],o['y'][0],o['x'][1],o['y'][1]),'S-WENTYLACJA')
     for k,a in V.items():

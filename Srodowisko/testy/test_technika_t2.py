@@ -1,4 +1,4 @@
-"""Strych techniczny 2.07 i szafa RP1 (P-242…P-249): dobór, dostęp, kolizje i zgodność z budynek.yaml."""
+"""Strych techniczny 2.07 i szafa RP1 (P-242…P-250): dobór, dostęp, kolizje i zgodność z budynek.yaml."""
 import sys,unittest
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'narzedzia/pt2'))
@@ -38,13 +38,22 @@ class Strych(unittest.TestCase):
             self.assertTrue({'odstęp od skosu','wyrzutnia od krawędzi dachu'}<=zle,zle)
         finally:p[3][2]=a;q[-1][0]=b
 
-    def test_wykrywa_kanal_poza_obudowa(self):
-        # błąd z pierwszego renderu: spód 350 pod skosem, kolano wyrzutu wystawało pod obudowę
-        o=T2.T['nad_sufitem']['obudowa'];n=o['nizej']
+    def test_wykrywa_kanal_poza_tunelem_i_pionem(self):
+        # P-250: za niski blat siedziska, za wąski pion
+        n=T2.T['nad_sufitem'];w,x=n['tunel']['wierzch'],n['pion']['x'][1]
         try:
-            o['nizej']=350
-            self.assertIn('obudowa: spód nad siedziskiem',{k[0] for k in T2.kontrole() if not k[4]})
-        finally:o['nizej']=n
+            n['tunel']['wierzch']=300
+            self.assertIn('pion SP12a',{k[0] for k in T2.kontrole() if not k[4]})
+            n['tunel']['wierzch']=w;n['pion']['x'][1]=3600
+            self.assertIn('tunel i pion: boki',{k[0] for k in T2.kontrole() if not k[4]})
+        finally:n['tunel']['wierzch']=w;n['pion']['x'][1]=x
+
+    def test_rp1_w_strychu(self):
+        # decyzja inwestora 26.12.2026: drzwi szafy nie mogą być od holu
+        b=T2.T['RP1']['box'];self.assertEqual(T2.BUD['instalacje']['urzadzenia']['RP1']['pom'],'2.07')
+        drzwi=[q.bbox() for q in T2.bryly()['RP1'] if q.nazwa in ('front','skrzydlo')]
+        self.assertTrue(drzwi and all(m[1][1]<=b[1]+5 for m in drzwi))
+        self.assertNotIn('SP12b',T2.BUD['sciany'])
 
     def test_warstwa_podlogi(self):
         # P-248: skrzyżowania w izolacji podłogi mieszczą się w 140 mm; dawna trasa magistrali jest wykrywana
@@ -62,6 +71,6 @@ class Strych(unittest.TestCase):
         try:
             b[5]=2050
             self.assertTrue([q for q in T2.kontrole() if not q[4] and q[0].startswith('RP1')])
-        finally:b[5]=1800
+        finally:b[5]=1680
 
 if __name__=='__main__':unittest.main()

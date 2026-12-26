@@ -33,9 +33,9 @@ proba(6,'Pole za bieżnią',box(*Y['gra']['tyl_biezni']).bounds[3]-V0('T01'),'Ca
 proba(6,'Nad wyciągiem',min(H(x,y,6)-z for c in parts['T04'] for x,y,z in c.V),'Sprawdzić montaż głowicy i pełen skok. Blokada zamówienia do pomiaru.')
 proba(6,'Odstęp T04 / T01',X('T01')-U('T04'),'Nie odkładać obciążeń między urządzeniami.')
 RP=box(*[Y['technika']['RP1'][j] for j in (0,1,3,4)])
-proba(1,'Wolne przed RP1',Y0('H04')-RP.bounds[3],'Obsługa z holu na stojąco, drzwi na klucz.')
-proba(1,'Wysokość przed RP1',H(6625,RP.bounds[3]+400,1),'W osi 400 przed szafą. Dalej na północ 2500.')
-proba(1,'Przy otwartych drzwiach RP1',Y0('H04')-RP.bounds[3]-525,'Dwa skrzydła po 525 otwarte pod kątem 90°.')
+proba(7,'Wolne przed RP1',RP.bounds[1]-V0('G03'),'Obsługa ze strychu, do regału G03.')
+proba(7,'Wysokość przed RP1',H(6625,RP.bounds[1]-400,7),'W osi 400 przed szafą. Dalej na południe niżej, dłuższa praca na siedząco.')
+proba(7,'Przy otwartych drzwiach RP1',RP.bounds[1]-V0('G03')-525,'Dwa skrzydła po 525 otwarte pod kątem 90°.')
 proba(7,'Wolne przed CO03',Y['technika']['CO03'][0]-U('G03'),'Praca w klęku, G03 nie zasłania szafki.')
 proba(7,'Wysokość przy centrali',H(4200,-11100,7),'W osi serwisu 1000 przed frontem.')
 proba(7,'Q600 • od frontu do VAC',X('VAC')-Y['technika']['AHU'][3],'Sprawdzić wysuw filtrów i transport urządzenia z kartą producenta.')
@@ -91,8 +91,8 @@ def kontrola():
         for n,a in M.items():
             if a[0]==7 and k!='RP1':dodaj('strych • urządzenie / wyposażenie',k+' '+n,box(x,y,u,v).distance(pole(a)),100)
     for k,(i,g,x,y,z,*_) in pts.items():
-        if i==1 and k not in ('PS24-RP1','ZRZUT-RP1','UP-RP1') and y<-10700:
-            dodaj('RP1 / osprzęt na ścianie',k,box(6080,680,7170,1820).distance(Point(x,z)),100)
+        if i==7 and k not in ('PS24-RP1','ZRZUT-RP1','UP-RP1') and y>-11000:
+            dodaj('RP1 / osprzęt na ścianie',k,box(6080,560,7170,1700).distance(Point(x,z)),100)
     dodaj('H03 / przejście do drzwi 2.02',"D-2.02",4160-U('H03'),400)
     dodaj('H03 / okno O8','stałe pole ponad siedziskiem',900-M['H03'][6],400)
     for k,a in M.items():

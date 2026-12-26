@@ -6,7 +6,7 @@ from openpyxl import load_workbook
 from dane_pd10 import POD, DIR, OUT
 
 DECYZJE = {
-    1:'Ocenić siedzisko przy oknie i szafę RP1 w ścianie. Uzgodnić detal balustrady. O8 ma stałe dolne pole do H 900, nad siedziskiem tylko uchylne. Wykonać pomiar Wi-Fi po zamontowaniu drzwi.',
+    1:'Ocenić siedzisko z parapetem i obudowę pionu przy oknie. Uzgodnić detal balustrady. O8 ma stałe dolne pole do H 900, nad siedziskiem tylko uchylne. Wykonać pomiar Wi-Fi po zamontowaniu drzwi.',
     2:'Potwierdzić stronę piszącą, zasięg skrzydła O8 i wysokość fotela. Wybrać oprawę do rysowania po próbie na A3.',
     3:'Wstrzymać zamówienie sauny. Uzgodnić dopływ powietrza, strefy mokre, rzędne KS1 i przepust zsypu.',
     4:'Potwierdzić z architektem wariant P-110 bez okna O10c i sprawdzić światło dzienne przed zmianą zamówienia okien.',
@@ -14,8 +14,8 @@ DECYZJE = {
     6:'Wstrzymać zakup T04 do próby montażu i oceny stropu. Sprawdzić dostęp serwisowy do W17 nad lustrem.',
     7:'Sprawdzić szablonem wniesienie Q600. Potwierdzić warstwę pod krokwiami na rury Ø90.',
 }
-PARY={1:('Okno','RP1'),2:('Nauka','Lozko'),3:('Blat','Sauna'),4:('Nauka','Lozko'),
-      5:('Nauka','Wejscie'),6:('Wejscie','W17'),7:('Filtry','CO03')}
+PARY={1:('Okno','Hol'),2:('Nauka','Lozko'),3:('Blat','Sauna'),4:('Nauka','Lozko'),
+      5:('Nauka','Wejscie'),6:('Wejscie','W17'),7:('Filtry','RP1')}
 POKOJE={i:yaml.safe_load((r/'pokoj.yaml').read_text('utf8')) for i,r in sorted(DIR.items())}
 W=load_workbook(POD/'Zestawienia_PD10.xlsx',data_only=True)
 D=pdf.open()

@@ -29,12 +29,9 @@ KL15.1 K6 • KL15.2 krótko KN1+KN2, długo kinkiety KC1 i cokół H03.1. PIR06
 | K6e | 11200 | -9980 | 2500 | RP1-Q01 | IO1.DO01 → DM1.1 | PD2-K6e | YDYp 3×1,5 | pomiar | Hol • oś K6, punkt 5 z 6 |
 | K6f | 13000 | -9980 | 2500 | RP1-Q01 | IO1.DO01 → DM1.1 | PD2-K6f | YDYp 3×1,5 | pomiar | Hol • oś K6, punkt 6 z 6 |
 | GN88 | 3800 | -10797 | 600 | RP1-Q04 | stałe | PD2-GN88 | YDYp 3×2,5 | pomiar | 2P+Z z USB-C PD 30 W przy siedzisku |
-| KC1a | 3300 | -8574 | 1250 | RP1-Q01 | IO1.DO12 | PD2-KC1a | YDYp 3×1,5 | pomiar | Kinkiet do czytania z ruchomą głowicą 5 W, 2700 K, 350 lm, własny wyłącznik na oprawie, północny koniec siedziska |
-| KC1b | 3300 | -10797 | 1250 | RP1-Q01 | IO1.DO12 | PD2-KC1b | YDYp 3×1,5 | pomiar | Kinkiet do czytania z ruchomą głowicą 5 W, 2700 K, 350 lm, własny wyłącznik na oprawie, południowy koniec siedziska |
-| H03.1 | 3640 | -9685 | 60 | RP1-Q01 | IO1.DO12 | PD2-H031 | YDYp 3×1,5 | pomiar | LED w cokole siedziska 2,2 m, 24 V 4,8 W/m, 2700 K, zasilacz 15 W za środkową szufladą, świeci razem z KC1 |
-| PS24-RP1 | 6900 | -10850 | 1500 | RP1-Q11 | — | PD6-PS | — | — | Zasilacz 24 V DC 10 A + DC-UPS + akumulator 7 Ah |
-| ZRZUT-RP1 | 6400 | -10850 | 1700 | — | RG/IO2.DO01 → K-B2 RP1 • także PMS 22 kW st. 7 (praca sieciowa) [rev2] | C190 | YTKSY 2×2×0,8 | 20 | Linia ZRZUT 24 V (fail-safe) RG → RP1: cewka K-B2 + wejście IO2.DI13 |
-| UP-RP1 | 7000 | -10850 | 1500 | — | SW-DIN-RP1 → SW-A / SW-B (RSTP); VLAN 10/30 | C189 C437 | U/UTP Cat.6 | 18 | Uplinki switcha DIN RP1 |
+| KC1a | 3160 | -8900 | 1250 | RP1-Q01 | IO1.DO12 | PD2-KC1a | YDYp 3×1,5 | pomiar | Kinkiet do czytania z ruchomą głowicą 5 W, 2700 K, 350 lm, własny wyłącznik na oprawie, na obudowie pionu, między kanałami |
+| KC1b | 3160 | -10797 | 1250 | RP1-Q01 | IO1.DO12 | PD2-KC1b | YDYp 3×1,5 | pomiar | Kinkiet do czytania z ruchomą głowicą 5 W, 2700 K, 350 lm, własny wyłącznik na oprawie, południowy koniec siedziska |
+| H03.1 | 3653 | -9848 | 60 | RP1-Q01 | IO1.DO12 | PD2-H031 | YDYp 3×1,5 | pomiar | LED w cokole siedziska 1,9 m, 24 V 4,8 W/m, 2700 K, zasilacz 15 W za zdejmowanym frontem, świeci razem z KC1 |
 
 ## Zmiany położenia wobec PD09
 
@@ -49,7 +46,7 @@ KL15.1 K6 • KL15.2 krótko KN1+KN2, długo kinkiety KC1 i cokół H03.1. PIR06
 | GN35 | [10000, -10797, 150] | [10250, -10797, 300] | Sprzątanie przy wschodnim końcu schodów, bez kolizji z cokołem. |
 | GN63 | [4080, -10797, 300] | [3850, -10797, 300] | Przed zawiasem D-2.07, poniżej GN88. |
 | GN64 | [3600, -8574, 300] | [3800, -8574, 300] | Obok siedziska H03, wtyczka dostępna. |
-| TS11 | [6350, -10797, 1500] | [5560, -10797, 1500] | Przy drzwiach strychu, 540 od szafy RP1. |
+| TS11 | [6350, -10797, 1500] | [5560, -10797, 1500] | Przy drzwiach strychu, na pełnej ścianie, z dala od wnęki RP1. |
 | PIR06 | [5370, -9310, 2500] | [5400, -9310, 2500] | Podejście do schodów od 2.02. Maskować O8 i ruch na niższej kondygnacji. |
 | PIR07 | [11600, -9130, 2500] | [12000, -9260, 2500] | Przecina ruch 2.04/05 do schodów. Maskować drzwi łazienki i nie kierować na okna. |
 | DET05 | [8140, -9850, 2500] | [8500, -9950, 2500] | Od strony pełnej posadzki, przy górnym holu, między oprawami. Sprawdzić kartę i dym testowy. |
@@ -58,9 +55,6 @@ KL15.1 K6 • KL15.2 krótko KN1+KN2, długo kinkiety KC1 i cokół H03.1. PIR06
 | K6e | [11200, -9800, 2500] | [11200, -9980, 2500] | Rytm 1800, nad przejściem, 116 mm przed skosem od SP08. Dostęp z posadzki. |
 | K6f | [13000, -9800, 2500] | [13000, -9980, 2500] | Rytm 1800, nad przejściem, 116 mm przed skosem od SP08. Dostęp z posadzki. |
 | GN88 | [3830, -10797, 770] | [3800, -10797, 600] | Ładowanie przy siedzisku H03, w zasięgu ręki. |
-| PS24-RP1 | [7750, -10997, 1300] | [6900, -10850, 1500] | W szafie RP1 w ścianie SP08 (P-243). Długość kabla do ponownego pomiaru. |
-| ZRZUT-RP1 | [8060, -10997, 1400] | [6400, -10850, 1700] | W szafie RP1 w ścianie SP08 (P-243). Długość kabla do ponownego pomiaru. |
-| UP-RP1 | [7900, -10997, 1350] | [7000, -10850, 1500] | W szafie RP1 w ścianie SP08 (P-243). Długość kabla do ponownego pomiaru. |
 
 ## Oświetlenie podstawowe i lustro
 
@@ -79,18 +73,16 @@ Obowiązuje arkusz CO-2.01. Wartości z tego samego modelu.
 
 | Pętla | T mm | Długość m | Przepływ l/min | ΔT K | Δp kPa | Moc pola W |
 | --- | --- | --- | --- | --- | --- | --- |
-| CO03.01 | 150 | 28.4 | 0.6 | 8 | 0.5 | 91 |
+| CO03.01 | 150 | 30.2 | 0.6 | 8 | 0.6 | 106 |
 | CO03.06 | 150 | 62.9 | 0.6 | 8 | 1.2 | 333 |
 
-Moc całej posadzki z dojściami 491 W, straty pokoju 320 W.
+Moc całej posadzki z dojściami 505 W, straty pokoju 320 W.
 
 ## Woda, kanalizacja i wentylacja PD11
 
 [Arkusze](../../Instalacje_PD11.pdf) · [Osie i podejścia](../../Obliczenia_PD11.xlsx). Warianty urządzeń wymagają uzgodnienia.
 
-Szafa RP1 w ścianie SP08, drzwi od holu (P-243), IS-08.
-
-RP1 we wnęce ściany działowej SP08, drzwi na klucz w kolorze ściany, przed nią stale wolny pas do balustrady. AP03 dostępny z pełnej posadzki. Sprawdzić pokrycie przy biurkach i TV przy zamkniętych drzwiach. Bez drugiego AP przed pomiarem. Transfer do 2.03 i 2.07, bez nawiewnika w holu.
+Szafa RP1 otwiera się w strychu 2.07. W siedzisku H03 i pionie SP12a biegną kanały (IS-13), front zdejmowany. AP03 dostępny z pełnej posadzki. Sprawdzić pokrycie przy biurkach i TV przy zamkniętych drzwiach. Bez drugiego AP przed pomiarem. Transfer do 2.03 i 2.07, bez nawiewnika w holu.
 
 
 TS11 steruje strefą Z6 holu (CO03.01), TS18 strefą Z7 strychu (CO03.14) bez chłodzenia (P-246). Osiem wyjść LS03: zajęte Z1–Z7, wolne Z8.

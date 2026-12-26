@@ -1,12 +1,12 @@
 # Bagnówka · Sanitarne poddasza PD11
 
-26.12.2026 · Wydanie koordynacyjne do sprawdzenia branżowego. **Wstrzymać montaż do zamknięcia warunków z rozdziału 6.** Obejmuje wodę, kanalizację, wentylację i saunę. Podłogówkę pokazują arkusze `CO-2.xx`. Szafa RP1 jest w ścianie strychu (P-243). Położenia T04 i TP06, rozwiązanie kabiny i zmiana W-02 są propozycjami. Prace dotyczą siedmiu pomieszczeń poddasza. Audyt Smart Home odłożony do zakończenia projektu wnętrz.
+26.12.2026 · Wydanie koordynacyjne do sprawdzenia branżowego. **Wstrzymać montaż do zamknięcia warunków z rozdziału 6.** Obejmuje wodę, kanalizację, wentylację i saunę. Podłogówkę pokazują arkusze `CO-2.xx`. Szafa RP1 jest w strychu 2.07 (P-250). Położenia T04 i TP06, rozwiązanie kabiny i zmiana W-02 są propozycjami. Prace dotyczą siedmiu pomieszczeń poddasza. Audyt Smart Home odłożony do zakończenia projektu wnętrz.
 
 [13 arkuszy A1](Instalacje_PD11.pdf) · [Tabele](Obliczenia_PD11.xlsx) · [Arkusze wspólne PDF i DWG](Detale_PD11/) · [Dane PD11](../../01_Baza_Domu/instalacje/poddasze_co_PD11.yaml)
 
 ## 1. Strych techniczny: RP1, centrala i CO03 · 26.12.2026
 
-**RP1 stoi we wnęce ściany działowej SP08 między strychem a holem, drzwi otwierają się od holu** (P-243, zastępuje P-197). Szczegóły na [IS-08](Detale_PD11/IS-08.pdf), centrala i skrzynki na [IS-12](Detale_PD11/IS-12.pdf), dane i kontrole w [strych_techniczny.yaml](../../01_Baza_Domu/instalacje/strych_techniczny.yaml).
+**RP1 stoi we wnęce ściany działowej SP08, drzwi otwierają się do strychu 2.07, od holu jest gładka ściana** (P-250, polecenie inwestora). Szczegóły na [IS-08](Detale_PD11/IS-08.pdf), centrala i skrzynki na [IS-12](Detale_PD11/IS-12.pdf), dane i kontrole w [strych_techniczny.yaml](../../01_Baza_Domu/instalacje/strych_techniczny.yaml).
 
 | Miejsce szafy | Wysokość w miejscu obsługi | Ocena |
 |---|---:|---|
@@ -14,11 +14,11 @@
 | Wewnątrz strychu 2.07 | 1570 do 1980 mm | Brak miejsca na stojącą osobę. Odrzucone. |
 | Siłownia 2.06 | 2235 mm | Szafa wolnostojąca obok sprzętu. Zastąpione. |
 
-- **RP1:** gabaryt według Hager univers FWB74S 1050 × 1100 × 161, 336 modułów, zajęte 202, wolne 40 %. X 6100–7150, H 700–1800. Przed szafą 1167 mm do balustrady, przy otwartych drzwiach 640 mm. Otwór X 6080–7170 od stropu do skosu zostawić przy murowaniu, bez kucia. WE sprawdza temperaturę w szafie, selektywność i układ aparatów.
-- **Centrala:** ComfoAir Q600 ERV, orientacja L, na ramie podłogowej bez kotew, 1 m wolnego przed frontem. Wymiennik entalpiczny nie potrzebuje odpływu skroplin. Obwód RP1-Q10 zmieniony z B10 na B16, bo z nagrzewnicą wstępną centrala bierze 12,7 A (P-244).
+- **RP1:** gabaryt według Hager univers FWB74S 1050 × 1100 × 161, 336 modułów, zajęte 202, wolne 40 %. X 6100–7150, H 580–1680. Przed szafą 1567 mm do regału, przy otwartych drzwiach 1042 mm. Wysokość 400 mm przed szafą 1757, dłuższa praca na stołku. Od holu wnękę zamykają 2 płyty GK 12,5. Otwór X 6080–7170 od stropu do skosu zostawić przy murowaniu, bez kucia. WE sprawdza temperaturę w szafie, selektywność i układ aparatów.
+- **Centrala:** ComfoAir Q600 ERV, orientacja L, na ramie podłogowej H 330 bez kotew (pod nią przechodzą trzy kanały), 1 m wolnego przed frontem. Wymiennik entalpiczny nie potrzebuje odpływu skroplin. Obwód RP1-Q10 zmieniony z B10 na B16, bo z nagrzewnicą wstępną centrala bierze 12,7 A (P-244).
 - **Skrzynki:** cztery zestawy ComfoWell 520 z tłumikami. WP 210, NP 300, WG 190 i NG 205 m³/h, najwyżej 10 przyłączy na płytę. WS sprawdza spręż i hałas przy 505 m³/h.
 - **CO03:** 13 obwodów, szafka 1000 × 500 × 150 na SP10, przepływomierze 0–2,5 l/min (P-245). Przed szafką 1 m wolnego, praca w klęku.
-- **Kanały poddasza** nie leżą w skosie ani w wełnie (P-247, polecenie inwestora). Nawiew SUP-P Ø160 i wywiew ETA-P Ø125 idą z 2.07 obudową SP12b, nad siedziskiem H03 (spód H 2205, przy ścianie strychu 1645–2075) i nad jętkami pod kalenicą. Skrzynka NG stoi na podeście nad holem, dostęp klapą 600 × 600. Droga i przekroje: [IS-13](Detale_PD11/IS-13.pdf).
+- **Kanały poddasza** nie leżą w skosie ani w wełnie (P-247, P-250, polecenia inwestora). Nawiew SUP-P Ø160, wywiew ETA-P Ø125, wyrzut Ø200 i okap Ø200 idą z 2.07 przy podłodze przez SP08, tunelem w siedzisku H03 (blat H 340, w linii parapetu O8), w górę pionem SP12a 908 × 326 i nad jętkami pod kalenicą. Wyrzut ma w tunelu spadek 1 % do odskraplacza pod pionem, skropliny Ø25 schodzą otworem S1 do 1.14 (oś 3060 / −8690). Wariant TR-114 z projektu T1 ma wlot pod wyrzutem; przed jego przyjęciem przesunąć wlot do wolnego pola X 3045–3275. Skrzynka NG stoi na podeście nad holem, dostęp klapą 600 × 600. Droga i przekroje: [IS-13](Detale_PD11/IS-13.pdf).
 - **Wyrzutnie:** wyrzut centrali X 5430 / Y −9165 i okap X 6330 / Y −8890, co najmniej 3 m od krawędzi dachu, pod którą są okna (WT 2002 § 152 ust. 12). Miejsce z projektu budowlanego było ok. 0,7 m od krawędzi nad oknami O8, więc zmianę zatwierdza projektant PB. Projektant ocenia też, czy okap podlega ust. 14 (uciążliwe zapachy, większa odległość).
 - **Warstwa podłogi 140 mm** mieści wszystkie 161 skrzyżowań kanałów, wody, odpływów i CO, najwięcej 128 mm (P-248). Magistrala CO w strychu idzie po ścianie, bo w podłodze zabrakłoby 8 mm.
 

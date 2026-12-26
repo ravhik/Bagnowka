@@ -57,8 +57,8 @@ for k,t,n,v,f in json.loads((O/'_robocze/siatki.json').read_text('utf8')):
   be=ob.modifiers.new('Krawędź','BEVEL');be.width=.0018;be.segments=2
 def add(obj):s.collection.objects.link(obj);return obj
 if 'EQ.RP1' in coll:
- # Wnęka szafy RP1 w ścianie SP08 (P-243)
- b.ops.mesh.primitive_cube_add(size=1,location=(6.625,-10.8795,1.25));q=b.context.object;q.scale=(1.05,.166,1.1);q.hide_render=True;q.display_type='WIRE'
+ # Wnęka szafy RP1 w ścianie SP08 od strony strychu (P-250)
+ b.ops.mesh.primitive_cube_add(size=1,location=(6.625,-10.903,1.13));q=b.context.object;q.scale=(1.05,.162,1.1);q.hide_render=True;q.display_type='WIRE'
  for name,c in coll.items():
   if name=='Mur.SP08':
    for ob in c.objects:
@@ -93,8 +93,8 @@ cams={
 '01_Rzut':((8.1,-9.6,15),(8.1,-9.6,0),11.5),
 '01_Okno':((5.62,-9.98,1.45),(3.05,-9.62,.82)),
 '01_Czytanie':((4.55,-10.45,1.38),(3.15,-9.1,.72)),
-'01_RP1':((5.05,-9.8,1.5),(6.8,-10.85,1.2)),
-'01_RP1_Otwarte':((6.35,-9.72,1.5),(6.66,-10.9,1.24)),
+'07_RP1':((5.55,-12.2,1.12),(6.75,-10.95,1.05)),
+'07_RP1_Otwarte':((6.45,-12.45,1.05),(6.64,-10.9,1.08)),
 '01_Detal':((4.49,-8.71,1.21),(3.13,-9.87,.76)),
 '01_Hol':((12.9,-9.5,1.56),(6.1,-9.48,1.36)),
 '01_Wejscie':((5.3,-9.1,1.52),(10,-9.9,1.32)),

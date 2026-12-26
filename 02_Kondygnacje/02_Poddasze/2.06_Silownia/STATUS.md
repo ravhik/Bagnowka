@@ -14,7 +14,7 @@ Wstrzymać zakup T04 do próby montażu i oceny stropu. Sprawdzić dostęp serwi
 
 ## Ustalenia
 
-Bez rozdzielnicy, RP1 jest w ścianie strychu i otwiera się od holu (P-243). Klimatyzator W17 zostaje (P-198). O9 ma w części otwieranej stałe dolne pole do H 900 (P-196). Trening bez przestawiania urządzeń. Nawiew na otwarte pole przed bieżnią, poza osią głowy biegacza. W17 nad lustrem, serwis od dołu, rury i skropliny według [IS-K2](../../Klimatyzacja/IS-K2_Klimatyzacja_poddasze.pdf). Blokada chłodzenia podłogi od punktu rosy. Bez dodatkowego obwodu wyciągu.
+Bez rozdzielnicy, RP1 jest w strychu 2.07 (P-250). Klimatyzator W17 zostaje (P-198). O9 ma w części otwieranej stałe dolne pole do H 900 (P-196). Trening bez przestawiania urządzeń. Nawiew na otwarte pole przed bieżnią, poza osią głowy biegacza. W17 nad lustrem, serwis od dołu, rury i skropliny według [IS-K2](../../Klimatyzacja/IS-K2_Klimatyzacja_poddasze.pdf). Blokada chłodzenia podłogi od punktu rosy. Bez dodatkowego obwodu wyciągu.
 
 Instalacje sanitarne: Nawiew 60 m³/h. Rury nawiewu nad sufitem. Nad nadciągiem Poz-0.1 w podłodze bez rur i kotew. Opór posadzki sportowej do 0,08 m²K/W. T04 to propozycja przesunięcia o 120 mm na wschód.
 
