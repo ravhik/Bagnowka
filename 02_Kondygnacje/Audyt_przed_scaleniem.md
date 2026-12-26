@@ -15,7 +15,7 @@ Oznaczenia: **TAK** zaakceptowane przez inwestora, **CZĘŚĆ** zaakceptowane ty
 | 1.03 Pralnia | TAK, 21.12 | wystarczą | zgoda Bosch na ramę RS-1 albo wariant bez ramy |
 | 1.04 Gabinet | TAK, 20.12 | wystarczą | gniazda na blacie (D15) |
 | 1.05 Łazienka rodziców | TAK, 19.12 | wystarczą | adresy sprawdza elektryk (P-211) |
-| 1.06 Garderoba rodziców | do akceptacji (rev. 7) | wystarczą | szuflady i półki z LED po uwagach inwestora (P-240) |
+| 1.06 Garderoba rodziców | TAK, 26.12 | wystarczą | bez uwag (P-240) |
 | 1.07 Sypialnia | TAK, 26.12 | wystarczą | pomiar łóżka przed zamówieniem lameli |
 | 1.08 WC gościnne | TAK, 26.12 | wystarczą | sufit GK +2,66 m i lampa wpuszczana (P-241) |
 | 1.09 Salon | TAK, 22.12 | po uzgodnieniach | model wkładu kominkowego, zawias O5 |
