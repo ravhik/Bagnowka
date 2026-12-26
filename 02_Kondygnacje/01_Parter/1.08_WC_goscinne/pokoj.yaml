@@ -2,7 +2,7 @@ pomieszczenie: '1.08'
 nazwa: WC gościnne
 kondygnacja: Parter
 powierzchnia_m2: 2.85
-status: "PROJEKT_W9 (FINAL, przytulny minimalizm spójny z 1.05: płytki piaskowy gres 120×60 na ścianach tylko do +120 cm równo z Geberitem + wyżej farba kaszmir, lewitująca konsola Corian 96 cm + stojąca bateria nablatowa PVD + okrągłe ścięte lustro Ø112 przy narożniku E z HALO LED + reling AK3 + czysty monolit Geberit bez LED-a)"
+status: "ZATWIERDZONY (W9 FINAL 2026-12-26, spójny z 1.05: płytki piaskowy gres 120×60 na ścianach tylko do +120 cm równo z Geberitem + wyżej farba kaszmir, lewitująca konsola Corian 96 cm + stojąca bateria nablatowa PVD + okrągłe ścięte lustro Ø112 przy narożniku E z HALO LED + reling AK3 + czysty monolit Geberit bez LED-a)"
 posadzka:
   kod: P5
   mat: plytka_laz

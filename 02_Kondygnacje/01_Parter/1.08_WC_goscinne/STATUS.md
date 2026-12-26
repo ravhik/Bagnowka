@@ -1,10 +1,10 @@
 # 1.08 — WC gościnne
 
-- **Status ogólny:** `PROJEKT_W9` (**FINAL — płytki do `+120 cm` równo z Geberitem + ciepła matowa farba wyżej, okrągłe ścięte lustro Ø 112 cm przy narożniku E + stojąca bateria nablatowa PVD**, spójne z `1.05`, gotowy do akceptacji)
+- **Status ogólny:** `ZATWIERDZONY` (**W9 FINAL — zaakceptowany przez inwestora 2026-12-26**; komplet 3 bramek: Funkcja 2D + Wnętrze 3D Cycles + Instalacje IE/IS; płytki do `+120 cm` równo z Geberitem + ciepła matowa farba wyżej, okrągłe ścięte lustro Ø 112 cm przy narożniku E + stojąca bateria nablatowa PVD, spójne z `1.05`)
 - **Powierzchnia w świetle tynków:** `2,85 m²` (`1770 × 1610 mm`; w płytkach `1750 × 1590 mm`; PB: `2,95 m²` w stanie surowym), wysokość `2800 mm` (**bez sufitu podwieszanego**, strop monolityczny)
-- **Bramka 1 — Funkcja 2D (`01_funkcja/`):** GOTOWE do odbioru (`F-1.08_01_Rzut.{pdf,dwg}`, `F-1.08_02_Rozwiniecia.{pdf,dwg}` — skala `1:20`, A2, ergonomia **10/10 OK**, 0 kolizji)
-- **Bramka 2 — Wnętrze 3D (`02_wnetrze/`):** GOTOWE do odbioru (**5 fotorealistycznych wizualizacji Blender 5.2 Cycles GPU 1920 px**, w tym widok dzienny, scena wieczorna, scena nocna SPA LED i otwarta 5-półkowa szafka nad Geberitem)
-- **Bramka 3 — Instalacje (`03_instalacje/`):** GOTOWE do odbioru (`IE-1.08_Elektryka_SmartHome.{pdf,dwg}`, `CO-1.08_Podlogowka.{pdf,dwg}`, `IS-1.08_K1_Woda_Kanalizacja_Rekuperacja.{pdf,dwg}`, `wyciag_instalacji.md`)
+- **Bramka 1 — Funkcja 2D (`01_funkcja/`):** **ZATWIERDZONE (W9)** (`F-1.08_01_Rzut.{pdf,dwg}`, `F-1.08_02_Rozwiniecia.{pdf,dwg}` — skala `1:20`, A2, ergonomia **10/10 OK**, 0 kolizji)
+- **Bramka 2 — Wnętrze 3D (`02_wnetrze/`):** **ZATWIERDZONE (W9)** (**5 fotorealistycznych wizualizacji Blender 5.2 Cycles GPU 1920 px**, w tym widok dzienny, scena wieczorna, scena nocna SPA LED i otwarta 5-półkowa szafka nad Geberitem)
+- **Bramka 3 — Instalacje (`03_instalacje/`):** **ZATWIERDZONE (W9)** (`IE-1.08_Elektryka_SmartHome.{pdf,dwg}`, `CO-1.08_Podlogowka.{pdf,dwg}`, `IS-1.08_K1_Woda_Kanalizacja_Rekuperacja.{pdf,dwg}`, `wyciag_instalacji.md`)
 
 ## Architektura wnętrz W9 FINAL (płytki do `+120 cm` + ścięty okrąg Ø 112 przy narożniku E + bateria nablatowa)
 1. **Płytki na wszystkich ścianach DO WYSOKOŚCI ZABUDOWY GEBERITU (`0..+120 cm`) + ciepła farba wyżej:**
