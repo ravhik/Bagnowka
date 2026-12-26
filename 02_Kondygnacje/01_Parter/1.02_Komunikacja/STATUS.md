@@ -17,4 +17,6 @@
 
 - Klawisze KL2 i czujnik TS02 są na ścianie między drzwiami WC a drzwiami sypialni, po stronie klamki (P-215).
 - Oświetlenie i gniazda rozdzielone (P-227): oświetlenie stropem, gniazda GN2 i GN60 kablem w podłodze pralni. Oświetlenie ma własną ochronę różnicowoprądową.
-- Drugi łącznik KL27 przy wejściu od wiatrołapu i czujnik obecności MW2 (P-227).
+- Łączniki w trzech miejscach: przy wiatrołapie, sypialni i gabinecie (KL27, KL2, KL28). Czujnik obecności MW2 (P-227, P-228).
+- Lampy sufitowe na środkach pól po obu stronach podciągu, dodatkowa we wnęce przy gabinecie (P-228).
+- Bez sufitu podwieszanego. Podciąg Poz-0.2 wystaje 5 cm i zostaje widoczny. Lampy wpuszczane potrzebują puszek w stropie przed betonowaniem.

@@ -100,10 +100,10 @@ smarthome_pt02:
 - szafa: RPral
   modul: RPral/IO1
   typ: boneIO ESP 32x10A (P-19)
-  zajetosc: DI 17/32 • DO 10/32
-  rez_pct: 46.9
+  zajetosc: DI 19/32 • DO 10/32
+  rez_pct: 40.6
   cel: OK (≥30%)
-  zakres: K1 wiatrołap, K4 korytarz, KN-P1/P2, Pr1 pralnia; 1.04 — DO06 G1 (SW1 DIM2), DO07 LN01/LN01b, DO09 GN8a, DO10 K-3D, DO11 G6; DI09 SATEL PIR02, DI10–DI13 gabinet, DI14 BOOST pralni, DI15–DI17 drugi łącznik i czujnik holu 1.02
+  zakres: K1 wiatrołap, K4 korytarz, KN-P1/P2, Pr1 pralnia; 1.04 — DO06 G1 (SW1 DIM2), DO07 LN01/LN01b, DO09 GN8a, DO10 K-3D, DO11 G6; DI09 SATEL PIR02, DI10–DI13 gabinet, DI14 BOOST pralni, DI15–DI19 łączniki KL27 i KL28 oraz czujnik holu 1.02
 - szafa: RPral
   modul: RPral/IO2
   typ: boneIO ESP 32x10A (P-19)
@@ -161,6 +161,8 @@ obwody_zmiany:
 kable_nowe:
   C478: U/UTP Cat.6
   C479: U/UTP Cat.6
+  C480: U/UTP Cat.6
+  C481: YDYp 3×1,5
 pytania_inwestora:
   krytyczne:
   - id: Q-K1

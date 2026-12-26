@@ -1,6 +1,7 @@
 """Arkusz A1 komunikacji K1. DXF do konwersji PDF i DWG przez CADCraft."""
 from types import SimpleNamespace
 
+import yaml
 from shapely.geometry import Point, box
 
 from bagnowka.cad import Rys
@@ -60,8 +61,8 @@ def doors(r, k):
 
 def point_overlay(r, k):
     layers = {'L': 'O-OPRAWA', 'G': 'E-GNIAZDO', 'K': 'E-STEROWANIE', 'H': 'T-AUTOMATYKA'}
-    offsets = {'DET07': (0, -180), 'AP02': (-160, 200), 'PIR02': (170, 210),
-               'K4b': (-120, 200), 'KL24': (220, -60), 'GN60': (220, 25),
+    offsets = {'DET07': (0, -180), 'AP02': (0, 130), 'PIR02': (230, 0), 'K4c': (170, 130), 'K4d': (170, 130), 'KL28': (-40, 160),
+               'K4b': (0, 130), 'KL24': (220, -60), 'GN60': (220, 25),
                'TS02': (-160, -140), 'KL2': (75, 120), 'KN-P2': (290, -90)}
     for key, entry in k.points.items():
         room, group, x, y, z = entry[:5]
@@ -104,6 +105,9 @@ def plan(r, k):
                        ('O6 HS', (6500,-13282)), ('1.09 Salon S1', (11250,-13340)),
                        ('1.11 Kuchnia', (6450,-10350)), ('Schody / ZS', (8440,-9010))]:
         r.tekst(label, pos, 2.05, SC, gr=True, tlo=True, rejestruj=False)
+    b = yaml.safe_load((ROOT / '01_Baza_Domu/budynek.yaml').read_text('utf8'))['belki']['Poz-0.2']['rect']
+    r.wielokat(box(*b), 'A-NAD')
+    r.tekst('Poz-0.2, spód +2,75', ((b[0] + b[2]) / 2, -9560), 1.8, SC, w='A-NAD', rot=90, tlo=True, rejestruj=False)
     point_overlay(r, k)
     r.wymiary([-9884.5, -8573.5], 11670, SC, 'y', 11710, 'mm')
     r.wymiary([table.bounds[0], table.bounds[2]], -12085, SC, 'x', table.bounds[1], 'mm')

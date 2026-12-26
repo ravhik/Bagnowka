@@ -46,30 +46,44 @@
     "K4b": [
       "1.02",
       "L",
-      13000,
+      12490,
       -9210,
       2800,
       "IO1.DO02",
       "RPral-Q01",
       "C346",
-      "downlight 60° • Oś korytarza; x = środek między osiami drzwi WC (12,90) i pralni (13,08) — próg i klamka w świetle",
+      "downlight 60° • Oś korytarza, środek pola sufitu między wejściem a podciągiem Poz-0.2",
       "RPral",
-      "E4B / PT01",
+      "P-228",
       "Mostek od K4a"
     ],
     "K4c": [
       "1.02",
       "L",
-      15170,
+      14550,
       -9210,
       2800,
       "IO1.DO02",
       "RPral-Q01",
       "C008",
-      "downlight 60° • Oś korytarza; x = środek między drzwiami gabinetu (14,48) i sypialni (14,82); 0,9 m od drzwi łazienki 1.05",
+      "downlight 60° • Oś korytarza, środek pola sufitu między podciągiem Poz-0.2 a ścianą łazienki 1.05",
       "RPral",
-      "PT01 (korekta)",
+      "P-228",
       "Mostek od K4b"
+    ],
+    "K4d": [
+      "1.02",
+      "L",
+      14550,
+      -8100,
+      2800,
+      "IO1.DO02",
+      "RPral-Q01",
+      "C481",
+      "downlight 60° • Wnęka przy drzwiach gabinetu, w linii z K4c",
+      "RPral",
+      "P-228",
+      "Mostek od K4c"
     ],
     "KN-P2": [
       "1.02",
@@ -603,10 +617,24 @@
       "P-227",
       "—"
     ],
+    "KL28": [
+      "1.02",
+      "K",
+      15270,
+      -7640,
+      1050,
+      "k1→IO1.DI18; k2→IO1.DI19",
+      "— (SELV 24 V z PS24)",
+      "C480",
+      "Stacja 2-klaw. przy drzwiach gabinetu, strona klamki: k1 K4, k2 KN-P2, jak KL2",
+      "RPral",
+      "P-228",
+      "—"
+    ],
     "MW2": [
       "1.02",
       "K",
-      12400,
+      12980,
       -9210,
       2800,
       "IO1.DI17",
@@ -614,7 +642,7 @@
       "C479",
       "Czujnik obecności mmWave/HF 24 V DC, wyjście NO, regulacja zasięgu i progu jasności, puszka sufitowa Ø60 → K4 dzień, KN-P2 noc",
       "RPral",
-      "P-227",
+      "P-228",
       "Zasięg ustawić tak, aby nie reagował na ruch za drzwiami"
     ],
     "KL3": [
@@ -2622,15 +2650,15 @@
     "PIR02": [
       "1.02",
       "T",
-      14614,
-      -8922,
+      14550,
+      -8655,
       2800,
       "Z23",
       "— (SATEL)",
       "C259",
       "Mini PIR alarmowy wpuszczany w sufit. Pole ruchu w poprzek wyjścia z 1.04.",
       "SATEL",
-      "rev2",
+      "P-228",
       "—"
     ],
     "PIR03": [
@@ -2930,15 +2958,15 @@
     "AP02": [
       "1.02",
       "T",
-      14230,
-      -8960,
+      13990,
+      -9210,
       2800,
       "SW-A PoE+; VLAN 10/20/30/50 (trunk)",
       "—",
       "C199",
       "Punkt dostępowy Wi-Fi PoE, korytarz.",
       "RACK",
-      "rev2",
+      "P-228",
       "—"
     ],
     "AP04": [

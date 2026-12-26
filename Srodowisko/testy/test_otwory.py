@@ -49,7 +49,17 @@ class Otwory(unittest.TestCase):
             self.assertLess(mur.distance(Point(P[k][2:4])), 40, k)
             self.assertLess(min(LineString(q).distance(Point(P[k][2:4])) for q in C.DOL["1.02"]), 5, k)
         self.assertGreater(Point(P["GN60"][2:4]).distance(Point(P["KN-P2"][2:4])), 200)
-        self.assertEqual({v[5].count("IO1.DI") for k, v in P.items() if k in ("KL2", "KL27")}, {2})
+        self.assertEqual({v[5].count("IO1.DI") for k, v in P.items() if k in ("KL2", "KL27", "KL28")}, {2})
+
+    def test_lampy_holu(self):
+        """P-228: lampy co najmniej 0,45 m od ścian i 0,5 m od podciągu, żaden punkt sufitu w podciągu."""
+        hol, belka = C.dom("1.02").pomieszczenia()["1.02"], O.belki()["Poz-0.2"]
+        for k in ("K4b", "K4c", "K4d"):
+            self.assertGreaterEqual(hol.exterior.distance(Point(P[k][2:4])), 450, k)
+            self.assertGreaterEqual(belka.distance(Point(P[k][2:4])), 500, k)
+        for k, v in P.items():
+            if v[0] == "1.02" and v[4] >= 2790:
+                self.assertGreater(belka.distance(Point(v[2:4])), 100, k)
 
     def test_wyjscie_kabli_rpral(self):
         """Otwory nad RPral poza natryskiem 2.03; wiązki z RPral przecinają ściany nośne poddasza tylko w progach."""

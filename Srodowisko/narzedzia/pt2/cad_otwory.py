@@ -132,7 +132,7 @@ def kontrola():
 
 # ============================================================ arkusze
 def ark(nr, tytul):
-    r = C.Rys("A1", nr, tytul, "1:50   •   osie w mm od osi 1/A, y ujemne na południe   •   rzędne od ±0,00", "Koordynacja — materiał dla konstruktora", "1:50", C.model("1"), stadium="KOORDYNACJA — DO UZGODNIENIA")
+    r = C.Rys("A1", nr, tytul, "1:50   •   osie w mm od osi 1/A, y ujemne na południe   •   rzędne od ±0,00", "Koordynacja — materiał dla konstruktora", "1:50", C.model("2"), stadium="KOORDYNACJA — DO UZGODNIENIA")
     r.rzutnia(24, 82, 404, 470, (9050, -8800), SC)
     r.polnoc(412, 538, 6)
     r.podzialka(30, 66, SC, 5)
@@ -229,6 +229,7 @@ def ot2():
         cz = T[i * n:(i + 1) * n]
         dol.append(r.tabela(X + i * 133, 556, kol, [(nr, op if nr.startswith("1.04") else f"pokój {op}", d, round(x), round(y)) for nr, x, y, d, op in cz], 2.0, .6, ("Tuleje, osie w mm", "ciąg dalszy", "ciąg dalszy")[i]))
     noty(r, min(dol) - 7, [("Zasada", "Kable leżą na stropie w ociepleniu podłogi poddasza. Do lampy, czujki lub głośnika schodzą przez tuleję Ø32 wprost nad punktem."),
+                           ("Lampy wpuszczane", "Oprawa Ø82 × 95 potrzebuje puszki zatopionej w stropie. Wymiar i miejsca puszek ustalić po wyborze oprawy, przed betonowaniem, za zgodą konstruktora (K-05)."),
                            ("Gabinet 1.04", "Tuleje T1–T15 według IE-1.04, razem z zejściami do gniazd i łączników."),
                            ("Czego brakuje", "Zejść kabli do gniazd i łączników w pozostałych pokojach jeszcze nie rozmieszczono. Będą przy ścianach. Garaż ma osobny stropodach, bez tych tulei. Kamery na elewacji i lampa schodów J2 dostają kable przez ścianę."),
                            ("WC 1.08", "Dwa punkty według bieżącej bazy, projekt pokoju jest w toku.")])
