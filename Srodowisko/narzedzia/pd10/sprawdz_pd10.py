@@ -88,7 +88,7 @@ def kontrola():
             dodaj('wysokość osprzętu',k,-abs(z-(1100 if k.startswith('KL') else 300)),0)
         if i!=7 and k.startswith(('GN','LAN')) and z==300:
             for n,a in M.items():                           # gniazdo nie może wypaść za korpusem mebla
-                if a[0]==i and a[1] in ('szafa','powrot','witryna','noc','regal','sen','hantle','talerze','siedzisko','oparcie','kacik'):dodaj('gniazdo / mebel',k+' '+n,Point(x,y).distance(pole(a)),35)
+                if a[0]==i and a[1] in ('szafa','powrot','witryna','noc','regal','sen','hantle','talerze','siedzisko','oparcie'):dodaj('gniazdo / mebel',k+' '+n,Point(x,y).distance(pole(a)),35)
     dodaj('witryna między łóżkiem a biurkiem','C06',min(X('C06')-U('C01'),X('C03')-U('C06')),60)
     for k,n in combinations(M,2):
         if M[k][0]!=M[n][0] or 'dywan' in (M[k][1],M[n][1]) or {k,n}=={'U3','A09'}:continue

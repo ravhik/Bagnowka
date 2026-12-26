@@ -63,7 +63,7 @@ Moc całej posadzki z dojściami 718 W, straty pokoju 526 W.
 
 [Arkusze](../../Instalacje_PD11.pdf) · [Osie i podejścia](../../Obliczenia_PD11.xlsx). Warianty urządzeń wymagają uzgodnienia.
 
-O8 nad kącikiem tylko uchylne, pełne otwarcie kluczem do mycia. C02, C06 i C12 kotwić do ściany, nie do podłogi, cokół C12 ze szczelinami dla ciepła z podłogi. Nawiew przed C02 wzdłuż sufitu. Wersja P-110 bez O10c i OKD03 wymaga uzgodnienia z PB.
+Nawiew przed C02 skierować wzdłuż sufitu. C06 i C02 kotwić do ściany, nie do podłogi. Szafę zamówić po pomiarze wnęki. Wersja P-110 bez O10c i OKD03 wymaga uzgodnienia z PB. Pozostawienie okna wymaga przywrócenia kontaktronu.
 
 | Terminal | PW XY | PD10 XY | m³/h | Przewody |
 | --- | --- | --- | --- | --- |

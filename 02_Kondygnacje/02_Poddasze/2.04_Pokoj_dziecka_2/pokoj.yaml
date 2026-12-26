@@ -15,7 +15,7 @@ meble:
   C09: [dywan, 13300, -7650, 2400, 1600, 12, S, Niskie runo • gładki szaroniebieski, 750]
   C10: [oparcie, 12316, -6195, 62, 1514, 1100, W, Oparcie tapicerowane za poduszkami • pokrowce zdejmowane, 1300]
   C11: [oparcie, 12316, -4681, 2156, 62, 1100, S, Oparcie tapicerowane wzdłuż łóżka • pokrowce zdejmowane, 1700]
-  C12: [kacik, 16925, -8060, 550, 1230, 430, W, Kącik przy oknie • materac 90 • dwie szuflady, 2300]
+  C12: [poducha, 16880, -7735, 500, 500, 170, W, Poducha do siedzenia przy oknie • Ø50 × 17 • bawełna granat • wzór Paktoo SIIS158, 63]
 wentylacja:
   N-2.04: [15100, -7580]
 punkty:
@@ -153,13 +153,13 @@ punkty:
     oprawa: [620, 7.0, 3000 K, ≥ 90, IP20]
 projekt:
   temat: Pokój konstruktora i małego kierowcy
-  wykonczenie: 'Tapeta z Lamborghini 3686 × 2500, do H 1220 gładka jasnoszara. Szafa i szuflady w jednym kolorze, jasnoszary mat, uchwyty czarne. Witryna IKEA RUDSTA antracyt.
-    Blaty i łóżko w jasnym dębie jak podłoga. Oparcia i materac szaroniebieskie. Lampy sufitowe białe.'
-  scenariusz: 'Klocki w szufladach C04 i C12, modele w witrynie C06. Czytanie na kąciku C12 przy oknie. Szafa C02: moduł z wieszakiem i moduł z półkami, na dole cztery szuflady.
-    Biurko około 640 dla dziecka 9 lat, potem wyżej.'
+  wykonczenie: 'Tapeta z Lamborghini 3686 × 2500, do H 1220 gładka jasnoszara. Szafa i szuflady białe mat, uchwyty czarne. Witryna IKEA RUDSTA antracyt. Blaty i łóżko w jasnym
+    dębie jak podłoga. Oparcia szaroniebieskie, poducha granat. Lampy sufitowe białe.'
+  scenariusz: 'Klocki w szufladach C04, modele w witrynie C06. Czytanie na poduszce C12 przy oknie. Szafa C02: moduł z wieszakiem i moduł z półkami, na dole cztery szuflady. Biurko
+    około 640 dla dziecka 9 lat, potem wyżej.'
   sterowanie: 'KL20 przy drzwiach i KL19 przy łóżku: szyna i witryna. Lampka nocna stoi na szafce, włącznik na przewodzie, zasilanie z GN40. P4 z kontaktronem w szafie.
     Wszystkie gniazda H 300, włączniki H 1100.'
-  koordynacja: 'O8 nad kącikiem tylko uchylne, pełne otwarcie kluczem do mycia. C02, C06 i C12 kotwić do ściany, nie do podłogi, cokół C12 ze szczelinami dla ciepła z podłogi. Nawiew
-    przed C02 wzdłuż sufitu. Wersja P-110 bez O10c i OKD03 wymaga uzgodnienia z PB.'
+  koordynacja: Nawiew przed C02 skierować wzdłuż sufitu. C06 i C02 kotwić do ściany, nie do podłogi. Szafę zamówić po pomiarze wnęki. Wersja P-110 bez O10c i OKD03 wymaga
+    uzgodnienia z PB. Pozostawienie okna wymaga przywrócenia kontaktronu.
   widok: Północ • łóżko, witryna C06, szuflady C04
   elementy: [C01, C11, C06, C04, C05]

@@ -146,7 +146,7 @@ cams['04_Szyna']=((17.05,-5.59,1.27),(14.43,-7.17,2.07))
 cams['04_Szafa']=((14.75,-5.35,1.45),(14.5,-8.0,1.2))
 cams['04_Szafa_Otwarte']=cams['04_Szafa']
 cams['04_Witryna']=((14.35,-7.75,1.5),(15.25,-4.9,.95))
-cams['04_Kacik']=((14.6,-6.35,1.5),(17.2,-7.6,.75))
+cams['04_Okno']=((14.6,-6.35,1.5),(17.2,-7.6,.75))
 cams['04_Calosc']=((12.75,-5.35,1.6),(16.2,-7.9,1.0))
 cams['04_Oparcie']=((14.75,-7.35,1.45),(12.6,-5.2,.95))
 cams['04_Wieczor']=((15.9,-7.1,1.5),(12.9,-6.2,1.1))
@@ -254,9 +254,3 @@ folder=V if final else O/'_robocze/proby';folder.mkdir(exist_ok=True)
 for k in sorted(cams,key=lambda n: (not n.startswith(('06','03_Wanna','03_WC','03_Mycie','01_Okno','05_Lozko')),n)):
  if len(args[0]) and args[0]!='all' and k not in args[0].split(','):continue
  state(k);s.render.filepath=str(folder/(k+'.png'));b.ops.render.render(write_still=True)
-if 'kolory' in args:                                      # P-257: próba kolorów zabudów 2.04 na jednym kadrze
- ob_f=[ob for ob in b.data.objects if ob.type=='MESH' and ob.data.materials and ob.data.materials[0] and ob.data.materials[0].name=='fronty']
- for nz,hx in [('1_jasnoszary','c3c7c7'),('2_antracyt','44484c'),('3_dab',''),('4_biel','ebe9e3')]:
-  if hx:pal['proba_'+nz]=hx
-  for ob in ob_f:ob.data.materials[0]=mat('proba_'+nz if hx else 'dab_j')
-  state('04_Calosc');s.render.filepath=str(folder/('04_Kolor_'+nz+'.png'));b.ops.render.render(write_still=True)

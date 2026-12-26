@@ -33,7 +33,7 @@ Wprowadzono numerację z PB A02 i bazy domu. Poprzednie nazwy katalogów przypis
 | PD10-01 | [2.01 Hol i schody](2.01_Komunikacja/STATUS.md) | 1–3 | 27 | 3 | Kąt do czytania przy O8 z kanałami w siedzisku, oś oświetlenia po stronie przejścia, AP03 nad posadzką i nocna droga do łazienki |
 | PD10-02 | [2.02 Rysunek](2.02_Pokoj_dziecka_1/STATUS.md) | 4–6 | 19 | 8 | Blaty w L, praca na A3 i dostęp do zasilania z boku monitora |
 | PD10-03 | [2.03 Łazienka z sauną](2.03_Lazienka_sauna/STATUS.md) | 7–9 | 24 | 12 | Oddzielne wywiewy, zsyp do pralni i sterowanie po stronie holu |
-| PD10-04 | [2.04 LEGO i samochody](2.04_Pokoj_dziecka_2/STATUS.md) | 10–12 | 19 | 8 | Tapeta z Lamborghini, szafa w całej wnęce, czarna witryna IKEA, kącik przy oknie, tapicerowane oparcia (P-256, P-257), bez O10c według P-110 |
+| PD10-04 | [2.04 LEGO i samochody](2.04_Pokoj_dziecka_2/STATUS.md) | 10–12 | 19 | 8 | Tapeta z Lamborghini, szafa w całej wnęce, czarna witryna IKEA, biała szafa, poducha przy oknie, tapicerowane oparcia (P-256…P-258), bez O10c według P-110 |
 | PD10-05 | [2.05 Zabawa](2.05_Pokoj_dziecka_3/STATUS.md) | 13–15 | 18 | 7 | Słup pozostaje według K-4, skorygowana zabudowa i nawiew poza skosem |
 | PD10-06 | [2.06 Siłownia i gry](2.06_Silownia/STATUS.md) | 16–18 | 23 | 13 | Wariant P-144, wyciąg mechaniczny, wolna strefa za pasem i klimatyzator nad lustrem |
 | PD10-07 | [2.07 Strych](2.07_Strych_techniczny/STATUS.md) | 19–21 | 17 | 2 | Centrala Q600 z trzema skrzynkami, czwarta nad holem, CO03 w szafce, regał G03 na trzy pola |

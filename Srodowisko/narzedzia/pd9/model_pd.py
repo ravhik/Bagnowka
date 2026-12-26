@@ -78,7 +78,7 @@ def make(k):
   g=box(a+rad,c+rad,b-rad,e-rad).buffer(rad,quad_segs=6)
   o.append(wyciag(g.difference(g.buffer(-l)),z,v,mat))
  # Lokalnie front w stronę -Y. Dla łóżka wezgłowie od zachodu.
- rot={'S':0,'N':180,'E':90,'W':270}[f] if typ(k) or t in ('fotel','biurko','lustro','kacik') else 0
+ rot={'S':0,'N':180,'E':90,'W':270}[f] if typ(k) or t in ('fotel','biurko','lustro') else 0
  if t=='sen':rot={'W':0,'E':180,'S':90}[f]
  if t=='bieg':rot=180 if f=='N' else 0
  if t=='orbitrek':rot=90 if f=='N' else 270
@@ -464,21 +464,11 @@ def make(k):
    p(a+12,q-12,6,10,152,h-g-14,'szyba',0,'drzwi szklane')
   p(w/2-22,w/2-12,-14,2,600,680,'witr',2,'gałka')
   p(g+10,w-g-10,24,34,h-g-7,h-g,'swiatlo')
- elif t=='kacik':
-  # P-257: kącik przy oknie. Skrzynia z dwiema szufladami, materac i poduszki. Cokół ze szczelinami, ciepło podłogówki wychodzi przodem.
-  for j in range(5):p(j*w/5+20,(j+1)*w/5-20,60,78,0,80,'fronty',0,'cokół')
-  for a in (0,w/2-9,w-18):des(a,a+18,21,d,80,318,'fronty','bok')
-  des(18,w-18,21,d,80,98,'front_j','wieniec');des(0,w,0,d,318,340,'dab_j','blat')
-  for j in (0,1):
-   a,q=j*w/2+1.5,(j+1)*w/2-1.5
-   des(a,q,1,20,84,314,'fronty','czoło szuflady');p((a+q)/2-90,(a+q)/2+90,-13,1,280,290,'metal',3,'chwyt szuflady')
-   for x0 in (a+31,q-47):des(x0,x0+16,24,d-60,108,270,'len','bok wysuwu')
-   des(a+47,q-47,24,d-60,108,120,'len','dno')
-  u(4,w-4,4,d-6,342,432,'tapicer',26)
-  u(w-130,w-6,30,d-20,434,860,'tapicer',50)
-  for x0,yy,bok,kat,m0 in ((w-215,300,400,78,'len'),(w-330,210,320,66,'lego_k'),(190,d-95,360,10,'granat_m'),(520,d-90,330,-6,'len')):
-   c0=poducha(-bok/2,bok/2,-58,58,0,bok,m0,r=54,puch=16)
-   o.append(c0.T(np.array(rotm('z',kat))@np.array(rotm('x',-12)),[x0,yy,436]))
+ elif t=='poducha':
+  # P-258: okrągła poducha podłogowa Ø500 × 170, lekko wypukła, z lamówką w połowie wysokości
+  R=w/2
+  o.append(toczony(R,R,[(0,0),(R-55,0),(R-22,14),(R-5,45),(R,84),(R-5,122),(R-26,150),(R-75,163),(R-150,168),(0,170)],'granat_m',n=64))
+  o.append(toczony(R,R,[(R-4,80),(R+3,82),(R+3,88),(R-4,90)],'akcent4',n=64))
  elif t=='roslina':
   o.append(toczony(150,150,[(0,0),(90,0),(110,222),(0,222)],'glina',n=40))
   for j in range(12):

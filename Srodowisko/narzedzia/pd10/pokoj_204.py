@@ -2,7 +2,7 @@
 import numpy as np
 from bagnowka.ksztalt import Czesc, pudlo, walec, wyciag
 
-PALETA = dict(akcent4='6f8798', front_j='ebe9e3', granat_m='48647c', uchwyt_s='26292c', witr='2e3134', fronty='c3c7c7', dab_j='cdae86', tapicer='8495a0', lego_cz='c4281c', lego_n='1e5aa8', lego_z='f2c01e', lego_b='f1f1ec', lego_ziel='4b9f4a', lego_szary='9ba19d', lego_k='e0683c')
+PALETA = dict(akcent4='6f8798', front_j='ebe9e3', granat_m='48647c', uchwyt_s='26292c', witr='2e3134', fronty='f1f0ec', dab_j='cdae86', tapicer='8495a0', lego_cz='c4281c', lego_n='1e5aa8', lego_z='f2c01e', lego_b='f1f1ec', lego_ziel='4b9f4a', lego_szary='9ba19d', lego_k='e0683c')
 
 
 def razem(cc):
