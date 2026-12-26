@@ -82,6 +82,10 @@ def kontrola():
             if pts[k][0]!=i or not (k.startswith('LAN') or k in (gn,'GN69')):continue
             u,v=cc[0].bbox()
             dodaj('ramka poza ekranem',k,max(u[1]-b[1],a[1]-v[1]),50)
+    # P-255: w 2.04 gniazda i łączniki tylko na H 300 i 1050, witryna poza skrzydłem O8 otwartym na 90°
+    for k,(i,g,x,y,z,*_) in pts.items():
+        if i==4 and k.startswith(('GN','KL','LAN','LN','PNO','KC')):dodaj('2.04 wysokość osprzętu',k,-min(abs(z-300),abs(z-1050)),0)
+    dodaj('skrzydło O8 / witryna','C06',17475-1100-U('C06'),60)
     for k,n in combinations(M,2):
         if M[k][0]!=M[n][0] or 'dywan' in (M[k][1],M[n][1]) or {k,n}=={'U3','A09'}:continue
         dodaj('obrysy',k+' '+n,-pole(M[k]).intersection(pole(M[n])).area,0)

@@ -32,6 +32,12 @@ def mat(k):
   trans=nodes.new('ShaderNodeBsdfTransparent');mix=nodes.new('ShaderNodeMixShader')
   bs.inputs['Metallic'].default_value=.9;bs.inputs['Roughness'].default_value=.045;mix.inputs[0].default_value=.93 if k=='szyba' else .8
   link(bs.outputs[0],mix.inputs[1]);link(trans.outputs[0],mix.inputs[2]);link(mix.outputs[0],nodes.get('Material Output').inputs[0])
+ if k=='TAPETA204':
+  co=nodes.new('ShaderNodeTexCoord');sx=nodes.new('ShaderNodeSeparateXYZ');cx=nodes.new('ShaderNodeCombineXYZ');im=nodes.new('ShaderNodeTexImage')
+  im.image=b.data.images.load(str(O/'Tapeta/Tapeta_2.04.png'));link(co.outputs['Object'],sx.inputs[0])
+  for j,(p0,dl) in enumerate([(-8.304,3.686),(0,2.5)]):
+   q=nodes.new('ShaderNodeMapRange');q.inputs['From Min'].default_value=p0;q.inputs['From Max'].default_value=p0+dl;link(sx.outputs[j+1],q.inputs['Value']);link(q.outputs[0],cx.inputs[j])
+  link(cx.outputs[0],im.inputs[0]);link(im.outputs[0],bs.inputs['Base Color']);bs.inputs['Roughness'].default_value=.8
  if k=='swiatlo':bs.inputs['Emission Color'].default_value=(1,.72,.44,1);bs.inputs['Emission Strength'].default_value=4
  if k in ('metal','ocynk','lustro','ekran','mosiadz'):
   bs.inputs['Metallic'].default_value=1 if k=='lustro' else .56;bs.inputs['Roughness'].default_value=.04 if k=='lustro' else .29
@@ -75,6 +81,7 @@ for k,(i,g,x,y,z,*_) in Y['punkty'].items():
  if not k.startswith(('KN','LN','KC')):continue
  a=b.data.lights.new(k,'AREA');a.shape='DISK';a.size=.07;a.color=(1,.55,.19);lights.append((a,.68))
  o=add(b.data.objects.new(k,a));dx=(-.07 if i==2 else .07) if i!=1 else 0
+ if k=='KC04':a.energy=4;o.location=(x/1000+.296,y/1000+.134,z/1000+.06);lights[-1]=(a,2.2);continue
  o.location=(x/1000+dx,y/1000+(.08 if y<-9500 else -.08) if i==1 else y/1000,z/1000-.04)
 
 sa=b.data.lights.new('Sa1','AREA');sa.shape='RECTANGLE';sa.size=1.5;sa.size_y=.03;sa.energy=10;sa.color=(1,.6,.32);so=add(b.data.objects.new('Sa1',sa));so.location=(8.9,-7.59,.8);so.rotation_euler.x=1.15
@@ -136,6 +143,10 @@ cams['06_Widok']=((14.295,-15.92,1.85),(13.53,-17.16,1.62))
 cams['05_Szuflady']=((15.33,-10.65,1.24),(16.98,-11.28,.8))
 cams['02_Szyna']=((3.11,-5.52,1.31),(5.63,-7.12,2.1))
 cams['04_Szyna']=((17.05,-5.59,1.27),(14.43,-7.17,2.07))
+cams['04_Szafa']=((13.0,-5.75,1.5),(15.35,-8.0,1.12))
+cams['04_Kinkiet']=((13.75,-6.95,1.3),(12.4,-6.1,.98))
+cams['04_Wieczor']=((15.9,-7.1,1.5),(12.9,-6.2,1.1))
+cams['04_Tapeta']=((15.75,-6.55,1.45),(12.3,-6.5,1.3))
 cams['05_Szyna']=((17.0,-11.08,1.32),(14.66,-9.62,2.04))
 cams['01_OknoB']=cams['01_Okno']
 cams['03_WannaA']=cams['03_Wanna']
@@ -162,6 +173,16 @@ def camera(k,data):
   d.shift_y=max(-.24,(aim[2]-pos[2])/(Vector(aim)-Vector(pos)).length*.58);aim=(*aim[:2],pos[2])
  ob.rotation_euler=(Vector(aim)-Vector(pos)).to_track_quat('-Z','Y').to_euler()
  return ob
+if any('04_' in a_ for a_ in args) or args[0]=='all':
+ # P-255: modele aut LEGO z gabinetu, w witrynie C06 i na C04
+ sys.path.insert(0,str(R/'Srodowisko/narzedzia/pt2'))
+ import render_sypialnia as RS, render_modele as RM
+ Mm=RM.materialy_modeli();LK={n_:RS.lakier('Lakier '+n_,c_,.28,powl=.4) for n_,c_ in [('porsche','E0683C'),('bugatti','1E4E9C'),('bugatti2','0F2347'),('koenigsegg','F1F1EC'),('mclaren','F2B705')]}
+ for nm,kol,pos,kat,L_ in [('A1','porsche',(15.865,-7.91,.898),90,.50),('A2','bugatti',(15.865,-7.91,1.678),90,.50),('A3','koenigsegg',(15.865,-7.91,.52),90,.48),('A4','mclaren',(16.12,-4.87,.74),70,.36),('A5','porsche',(17.375,-6.4,1.374),180,.27),('A6','koenigsegg',(17.375,-5.98,1.374),180,.27),('A7','bugatti',(17.375,-5.56,1.374),180,.27)]:
+  przed=set(b.data.objects);w_=L_*430;RM.auto_lego(LK,Mm,nm,(-w_/2,-L_*500,0,w_/2,L_*500,L_*262),kol)
+  em=add(b.data.objects.new('LEGO '+nm,None));em.location=pos;em.rotation_euler.z=math.radians(kat)
+  for ob in set(b.data.objects)-przed-{em}:
+   if ob.parent is None:ob.parent=em
 cameras={k:camera(k,v) for k,v in cams.items()}
 def state(k):
  s.view_settings.exposure=.35; s.camera=cameras[k];night='Wieczor' in k;over=k.endswith('_Rzut');sky.inputs[1].default_value=.035 if night else 1.35 if over else 3.8
@@ -170,6 +191,7 @@ def state(k):
  for a,e in lights:
   n=a.name;low=n.startswith(('KN','LN','KC'))
   mult=(1 if low else 0) if k.endswith('_Noc') else 0 if low else (.8 if n=='K7' else .2 if n.startswith(('K6','ŁP','P5','P02.1','P3')) else .54 if 'Nauka' in k else 0) if night else .70
+  if n=='KC04':mult=1.6 if night else .5
   a.energy=e*mult
  sa.energy=0 if k.endswith('_Noc') else 9
  mats['swiatlo'].node_tree.nodes.get('Principled BSDF').inputs['Emission Strength'].default_value=.06 if k.endswith('_Noc') else 3.5

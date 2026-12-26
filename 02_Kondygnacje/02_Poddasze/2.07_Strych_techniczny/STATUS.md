@@ -1,14 +1,14 @@
 # 2.07 · Strych techniczny
 
-**Do oceny inwestora. Brak zgody na realizację.** Funkcja, wnętrze i elektryka z PD10, instalacje sanitarne z PD11, podłogówka z 25.12.2026.
+**Zaakceptowany przez inwestora 26.12.2026 (P-254). Brak zgody na realizację przed uzgodnieniami branżowymi.** Funkcja, wnętrze i elektryka z PD10, instalacje sanitarne z PD11, podłogówka z 25.12.2026.
 
 | Bramka | Zakres | Status |
 |---|---|---|
-| 1 · Funkcja | [Rzut i rozwinięcia](01_funkcja/F-2.07.pdf) oraz [DWG](01_funkcja/F-2.07.dwg) | Do akceptacji |
-| 2 · Wnętrze | [Wizualizacje](02_wnetrze/) i [karta pokoju](../Poddasze_PD10.pdf#page=8) | Propozycja zależna od bramki 1 |
+| 1 · Funkcja | [Rzut i rozwinięcia](01_funkcja/F-2.07.pdf) oraz [DWG](01_funkcja/F-2.07.dwg) | Zaakceptowana 26.12.2026 |
+| 2 · Wnętrze | [Wizualizacje](02_wnetrze/) i [karta pokoju](../Poddasze_PD10.pdf#page=8) | Zaakceptowana 26.12.2026 |
 | 3 · Instalacje | [IE](03_instalacje/IE-2.07.pdf), [IS](03_instalacje/IS-2.07.pdf), pary DWG i [wyciąg](03_instalacje/wyciag_instalacji.md) | Koordynacja przed zamrożeniem wnętrza |
 
-## Przed akceptacją
+## Przed realizacją
 
 Sprawdzić szablonem wniesienie Q600. Potwierdzić z konstruktorem kanały na jętkach i dwa przejścia przez dach (K-24, K-25).
 
@@ -31,4 +31,4 @@ Instalacje sanitarne: CO03 na 13 obwodów w szafce 1000 × 500 × 150 na SP10 (P
 - Miejsce na walizki i rzeczy sezonowe, bez zastawiania dojścia do centrali (P-223).
 - Klawisz Wietrzenie z kuchni steruje centralą przewodem C483. Do Zehnder ComfoAir Q600 trzeba dokupić puszkę Option Box, wejście „bathroom switch”, przewód do 30 m (P-231).
 - Bilans domu 505/505 m³/h, centrala Q600 wykorzystana w 84 % (P-237).
-- Układ strychu przyjęty, poprawić tylko lampy i osprzęt. Lampy PG2a–c i czujki CZ6, DET08 są w jednej linii na skosie, co 1 m, środek na osi RP1. Gniazda na H 1050: ramka potrójna między VAC a RP1 i GN49 po drugiej stronie szafy. Czujnik TS18 przy drzwiach, na osi KL14. Zasilacz W18 w RP1 (P-254).
+- Strych zaakceptowany. Lampy PG2a–c i czujki CZ6, DET08 są w jednej linii na skosie, co 1 m, środek na osi RP1. Gniazda na H 1050: ramka potrójna między VAC a RP1 i GN49 po drugiej stronie szafy. Czujnik TS18 przy drzwiach, na osi KL14. Zasilacz W18 w RP1 (P-254).

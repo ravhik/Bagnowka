@@ -50,6 +50,13 @@ class Poddasze(unittest.TestCase):
             self.assertTrue(any(r[0]=='ramka poza ekranem' and r[-1]=='BŁĄD' for r in kontrola()))
         finally:sym['GN36']=cc
 
+    def test_wykrywa_niestandardowa_wysokosc_204(self):
+        # P-255: gniazda i łączniki w 2.04 tylko na H 300 i 1050
+        stary=pts['KL19'];pts['KL19']=(*stary[:4],700,*stary[5:])
+        try:self.assertTrue(any(r[:2]==['2.04 wysokość osprzętu','KL19'] and r[-1]=='BŁĄD' for r in kontrola()))
+        finally:pts['KL19']=stary
+        self.assertFalse(any(r[0]=='2.04 wysokość osprzętu' and r[-1]!='OK' for r in kontrola()))
+
     def test_wnekowa_polka(self):
         self.assertTrue(zapasy(180,105,200,'sloiki',81))
 

@@ -52,6 +52,11 @@ for i,p in pokoje.items():
             else:suf[k]=(i,x,y,z)
         elif k=='W17':
             sym[k]=[pudlo(x-399,x+399,y-219,y,z-149,z+150,'len',r=20),pudlo(x-330,x+330,y-220,y-215,z-122,z-87,'metal')]
+        elif k=='KC04':
+            # P-255: kinkiet przy łóżku. Rozeta na osi włączników, giętkie ramię, mała głowica nad poduszką.
+            sym[k]=[walec_x(y,z,x,x+24,42,'len'),walec_x(y,z,x+24,x+30,14,'metal'),
+                    rura([(x+20,y,z),(x+90,y+6,z+30),(x+170,y+40,z+130),(x+240,y+90,z+180),(x+290,y+130,z+165)],6,'metal',gladz=6),
+                    walec(x+296,y+134,z+70,z+165,36,'granat',r2=20),walec(x+296,y+134,z+66,z+72,31,'swiatlo')]
         elif k.startswith('KC'):
             # Kinkiet do czytania: rozeta na ścianie, ramię i kierowana głowica
             s=-1 if y>-9500 else 1
@@ -72,6 +77,11 @@ for i,p in pokoje.items():
             if i==7 and k.startswith('GN'):     # P-254: moduły 71 w jednej ramce, płasko przy ścianie
                 sym[k]=[pudlo(x-35.5,x+35.5,y-9,y,z-40,z+40,'len',r=1),walec_y(x,z,y-10,y-8,22,'len'),walec_y(x,z,y-10.5,y-9,19,'metal')]+[walec_y(x+j,z,y-11,y-10,3,'grafit') for j in (-9,9)]
             elif i==7 and k.startswith('TS'):sym[k]=[pudlo(x-40,x+40,y-6,y,z-40,z+40,'len',r=2)]
+            if i==4 and k.startswith('GN') and k!='GN39':     # P-255: ramki podwójne z modułami 71
+                pion=dx<dy;sym[k]=[pudlo(x-9,x+9,y-75,y+75,z-40,z+40,'len',r=2) if pion else pudlo(x-75,x+75,y-9,y+9,z-40,z+40,'len',r=2)]
+                for j in (-35.5,35.5):
+                    if pion:sym[k]+=[walec_x(y+j,z,x-10,x+10,21,'len'),*[walec_x(y+j+q_,z,x-10.5,x+10.5,3,'grafit') for q_ in (-9,9)]]
+                    else:sym[k]+=[walec_y(x+j,z,y-10,y+10,21,'len'),*[walec_y(x+j+q_,z,y-10.5,y+10.5,3,'grafit') for q_ in (-9,9)]]
             if k.startswith(('LN','KN')):sym[k].append(pudlo(x-dx-1,x+dx+1,y-dy-1,y+dy+1,z-19,z-10,'swiatlo'))
         elif k.startswith(('KT','OKD','ZA','SY','N9')):
             sym[k]=[pudlo(x-14,x+14,y-14,y+14,z-14,z+14,'len',r=2)]

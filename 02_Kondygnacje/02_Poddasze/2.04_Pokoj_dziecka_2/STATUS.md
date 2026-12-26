@@ -1,4 +1,4 @@
-# 2.04 · Pokój syna • konstrukcje
+# 2.04 · Pokój syna • LEGO i samochody
 
 **Do oceny inwestora. Brak zgody na realizację.** Funkcja, wnętrze i elektryka z PD10, instalacje sanitarne z PD11, podłogówka z 25.12.2026.
 
@@ -14,7 +14,7 @@ Potwierdzić z architektem wariant P-110 bez okna O10c i sprawdzić światło dz
 
 ## Ustalenia
 
-O8 ma stałe dolne pole do H 900 i skrzydło nad nim (P-196). Pracownia modeli i miejsce na podłodze. Nawiew przed C02 skierować wzdłuż sufitu ku wolnej podłodze, poza twarzą przy C03. Wersja P-110 bez O10c i OKD03 wymaga uzgodnienia z PB. Pozostawienie okna wymaga przywrócenia kontaktronu.
+O8 ma stałe dolne pole do H 900 i skrzydło nad nim (P-196). Pokój dla chłopca 9 lat, który buduje z LEGO. Ściana za łóżkiem: grafika z autem na wymiar, [plik do druku 1:10](02_wnetrze/Tapeta_2.04_druk_1-10.pdf). Fronty błękit i dekor dębu, witryna C06 na modele, klocki w szufladach C04, biurko z regulacją 620–760. Kinkiet KC04 przy łóżku. Osprzęt na dwóch wysokościach: H 300 i H 1050, czujnik temperatury H 1500 (P-255). Nawiew przed C02 skierować wzdłuż sufitu ku wolnej podłodze, poza twarzą przy C03. Wersja P-110 bez O10c i OKD03 wymaga uzgodnienia z PB. Pozostawienie okna wymaga przywrócenia kontaktronu.
 
 Instalacje sanitarne: Nawiew 40 m³/h. Potwierdzić opór cieplny posadzki wraz z podkładem.
 
@@ -28,5 +28,6 @@ Instalacje sanitarne: Nawiew 40 m³/h. Potwierdzić opór cieplny posadzki wraz 
 
 ## Decyzje inwestora · 26.12.2026
 
+- Tapeta z szybkim samochodem, szafki drewnopodobne i błękitne, lampka przy łóżku, gniazda i łączniki na standardowych wysokościach (P-255).
 - Bez okna dachowego O10c, jeżeli projektant potwierdzi doświetlenie (P-219).
 - W styropianie podłogi, w pasie od łazienki do drzwi, biegną kable parteru z rozdzielnicy w pralni (P-227). Nie kotwić w podłodze.

@@ -62,7 +62,7 @@ def pomiar(r,i,typ):
     if i==1:r.wymiary([x,*[a['rect'][j] for a in ot for j in (0,2)],u],y-555,SK,'x',y,j='mm')
 
 def elewacja(r,i,pr,drugi=False):
-    off=30000 if drugi else 0
+    off=60000 if drugi==3 else 30000 if drugi else 0
     przed=set(e.dxf.handle for e in r.m)
     x,y,u,v=rooms[i].bounds
     side=pr['widok'].split()[0]
@@ -125,6 +125,18 @@ def elewacja(r,i,pr,drugi=False):
         q_=proj(3693,technika_t2.T['nad_sufitem']['pion']['y'][0]-15);k_=proj(3693,technika_t2.T['nad_sufitem']['pion']['y'][1])
         r.wielokat(box(min(q_,k_),0,max(q_,k_),2500),W)
         r.tekst('pion kanałów',((q_+k_)/2,1250),2,SK,gr=True,tlo=True,rot=90)
+    if i==4:                                                   # P-255: osprzęt na widoku, tapeta na zachodzie
+        os_h=set()
+        for k_,(ii,gr,xx,yy,z_,*_) in sorted(pts.items(),key=lambda q_:(q_[1][4],proj(*q_[1][2:4]))):
+            na={'Zachód':xx<12330,'Wschód':xx>17460,'Południe':yy<-8000 and xx<17400,'Północ':yy>-4640}[side]
+            if ii!=4 or not na or gr not in 'GKT' and k_[:2] not in ('LN','KC') or k_ in ('KT16','P4'):continue
+            t_=proj(xx,yy);r.wielokat(box(t_-(75 if k_[:2]=='GN' else 40),z_-40,t_+(75 if k_[:2]=='GN' else 40),z_+40),'E-GNIAZDO' if gr=='G' else 'O-OPRAWA' if gr=='L' else 'E-STEROWANIE')
+            r.tekst(k_,(t_,z_+(95 if len(os_h)%2 else -95)),1.8,SK,tlo=True);os_h.add(k_);wys.append(z_)
+        if side=='Zachód':
+            import tapeta_204 as T4
+            for kol_,p_ in T4.ksztalty():
+                if kol_ in (T4.KOL['lakier'],T4.KOL['felga'],T4.KOL['szyba']):r.lam(p_,'A-SCIANA-KRESK',zam=True)
+            r.linia((0,1222),(dl,1222),'A-SCIANA-KRESK')
     r.wymiary([0,dl],-230,SK,odn=0,j='mm')
     r.wymiary([*wys,round(wysok(0))],-370,SK,'y',0,j='mm',minseg=105)
     r.tekst('±0,00',(-430,-95),2.1,SK)
@@ -132,6 +144,10 @@ def elewacja(r,i,pr,drugi=False):
         for e in r.m:
             if e.dxf.handle not in przed:e.translate(off,0,0)
     split=i not in (1,6)
+    if drugi==3:
+        r.rzutnia(510,95,315,151,(off+dl/2,1350),SK)
+        r.pt('05    /    '+pr['widok']+'    •    osprzęt i obrys grafiki',521,249,3,gr=True)
+        return
     if i in (1,7) and drugi:
         r.rzutnia(510,95,315,151,(off+dl/2,1350),SK)
         r.pt('04    /    '+('Północ    •    ściana-szafa, VAC, RP1, CO03' if i==7 else 'Zachód    •    okno O8 nad siedziskiem H03'),521,249,3,gr=True)
@@ -225,10 +241,11 @@ def arkusz(i,typ):
         if i==3:
             r.lam([(9770+700*math.cos(t),-6950+700*math.sin(t)) for t in np.linspace(math.pi/2,math.pi,28)],'A-OTWIERANIE')
         elewacja(r,i,pr)
-        dodatkowe={1:('Zachód • O8',['H03']),2:('Południe • D02',['D02']),3:('Wschód • A06 i N2',['A06','A11','A14','N2']),4:('Południe • C02',['C02']),5:('Północ • M02',['M02']),7:('Północ • VAC',['VAC'])}
+        dodatkowe={1:('Zachód • O8',['H03']),2:('Południe • D02',['D02']),3:('Wschód • A06 i N2',['A06','A11','A14','N2']),4:('Południe • C02 i C06',['C02','C06']),5:('Północ • M02',['M02']),7:('Północ • VAC',['VAC'])}
         if i in dodatkowe:
             nazwa,lista=dodatkowe[i]
             elewacja(r,i,dict(widok=nazwa,elementy=lista),True)
+        if i==4:elewacja(r,i,dict(widok='Zachód • tapeta, łóżko, kinkiet',elementy=['C01','C07']),3)
     if typ=='IS':san(r,i)
     if typ=='IS' and i==3:
         for xx,yy,a,b in [(7860,-6900,7860,-6450),(11400,-8140,12100,-8140)]:
