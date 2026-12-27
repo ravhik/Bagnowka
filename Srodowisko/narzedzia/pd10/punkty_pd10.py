@@ -37,10 +37,10 @@ for i,p in pokoje.items():
                 g=[(X,round(j)) for j in np.linspace(lo+135,hi-135,n)]
             else:
                 _,lo,hi,_,*_=Y['szyny'][k[:-1]]
-                cc=[pudlo(lo,hi,y-17,y+17,z-29,z,'biel' if i==4 else 'len')] if k.endswith('a') else []
+                cc=[pudlo(lo,hi,y-17,y+17,z-29,z,'biel' if i in (2,4,5) else 'len')] if k.endswith('a') else []
                 g=[(x,y)]
             for u,v in g:
-                cc.extend([walec(u,v,z-85,z-28,10,'biel' if i==4 else 'metal'),walec(u,v,z-178,z-80,46,'biel' if i==4 else 'grafit'),walec(u,v,z-181,z-178,34,'swiatlo')])
+                cc.extend([walec(u,v,z-85,z-28,10,'biel' if i in (2,4,5) else 'metal'),walec(u,v,z-178,z-80,46,'biel' if i in (2,4,5) else 'grafit'),walec(u,v,z-181,z-178,34,'swiatlo')])
             sym[k]=cc
             glowice[k]=g
         elif k.startswith(('K6','PG2','AP','PIR','DET','AU','MW','CZ')) or k in L and z>=1700:
@@ -72,7 +72,7 @@ for i,p in pokoje.items():
             if i==7 and k.startswith('GN'):     # P-254: moduły 71 w jednej ramce, płasko przy ścianie
                 sym[k]=[pudlo(x-35.5,x+35.5,y-9,y,z-40,z+40,'len',r=1),walec_y(x,z,y-10,y-8,22,'len'),walec_y(x,z,y-10.5,y-9,19,'metal')]+[walec_y(x+j,z,y-11,y-10,3,'grafit') for j in (-9,9)]
             elif i==7 and k.startswith('TS'):sym[k]=[pudlo(x-40,x+40,y-6,y,z-40,z+40,'len',r=2)]
-            if i==4 and k.startswith('GN') and k!='GN39':     # P-255: ramki podwójne z modułami 71
+            if i in (2,4,5) and k.startswith('GN') and k not in ('GN36','GN39','GN41','GN69'):     # P-255: ramki podwójne z modułami 71
                 pion=dx<dy;sym[k]=[pudlo(x-9,x+9,y-75,y+75,z-40,z+40,'len',r=2) if pion else pudlo(x-75,x+75,y-9,y+9,z-40,z+40,'len',r=2)]
                 for j in (-35.5,35.5):
                     if pion:sym[k]+=[walec_x(y+j,z,x-10,x+10,21,'len'),*[walec_x(y+j+q_,z,x-10.5,x+10.5,3,'grafit') for q_ in (-9,9)]]

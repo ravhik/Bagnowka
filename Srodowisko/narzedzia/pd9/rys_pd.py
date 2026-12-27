@@ -81,7 +81,7 @@ def furnish(r,sc,i,style):
     vis.add(q.bounds);r.wielokat(q,'A-SCIANA-KRESK')
   if typ(k) and a[1] not in ('siedzisko','oslona','umywalka') and style in ('D','U'):
    f=a[7];n=nmod(k);dep=round((u-x)/n-3) if a[1]=='szafa' else Y['wysuw'][k]+13 if k in Y['wysuw'] else (a[5] if f in 'NS' else a[4])-85
-   for q0,q1 in SKRZ.get(k,[]):r.wielokat(box(x+q0,v,x+q1,v+q1-q0-3),F)
+   for q0,q1 in SKRZ.get(k,[]):r.wielokat(box(x+q0,y-(q1-q0-3),x+q1,y) if f=='S' else box(x+q0,v,x+q1,v+q1-q0-3),F)
    for j in range(0 if k in SKRZ else n):
     l=(u-x)/n;z=(v-y)/n
     q={'N':(x+l*j,v,x+l*(j+1),v+dep),'S':(x+l*j,y-dep,x+l*(j+1),y),'W':(x-dep,y+z*j,x,y+z*(j+1)),'E':(u,y+z*j,u+dep,y+z*(j+1))}[f]

@@ -59,9 +59,9 @@ def pole(a):
 def minH(g,i):
  return min(H(x,y,i) for p in wiel(g) for x,y in p.segmentize(30).exterior.coords)
 def fmt(a):return ' × '.join(str(round(t)) for t in a)
-SKRZ={'C02':[(20,497),(497,1137),(1137,1777)]} if pd10 else {}      # P-259: skrzydła od zachodu, odcinki od lewej krawędzi szafy
+SKRZ={'C02':[(20,497),(497,1137),(1137,1777)],'M02':[(20,530),(530,1190),(1190,1850)]} if pd10 else {}      # P-259 / 2.05: skrzydła od zachodu, odcinki od lewej krawędzi szafy
 def nmod(k):
- a=M[k];return {'D02':4,'C02':3,'M02':3,'C04':3,'G02':3,'H03':3,'H06':1,'H07':1,'A06':1,'U3':3,'M05':1,**({'C07':1,'C04':2} if pd10 else {})}.get(k,2)
+ a=M[k];return {'D02':4,'C02':3,'M02':3,'C04':3,'G02':3,'H03':3,'H06':1,'H07':1,'A06':1,'U3':3,'M05':1,**({'C07':1,'C04':2,'D02':5,'D07':1,'M07':1} if pd10 else {})}.get(k,2)
 def typ(k):
  a=M[k];return a[1] in ('siedzisko','oslona','komoda','szafa','powrot','niska','umywalka','zrzut','noc') 
 cuts=[]
@@ -69,8 +69,12 @@ def make(k):
  i,t,x,y,w,d,h,f,name,cost=M[k]
  col='akcent'+str(i);o=[]
  syn4=pd10 and i==4                                 # P-256: jasny dąb i stalowe uchwyty w 2.04
+ corka=pd10 and i==2                                # pokój córki 2.02: jasny dąb, biały mat, fiolet/lawenda, szampański mosiądz
+ syn5=pd10 and i==5                                 # pokój dziecka 3 (2.05): ciepły beż, biały mat, jasny dąb, czarne uchwyty jak w 2.04
  def p(a,b,c,e,z,v,mat='dab',r=1,n=''):
   if syn4:mat='dab_j' if mat=='dab' else 'uchwyt_s' if mat=='metal' and ('uchwyt' in n or 'chwyt' in n) else mat
+  elif corka:mat='dab_j2' if mat=='dab' else 'uchwyt_2' if mat=='metal' and ('uchwyt' in n or 'chwyt' in n) else mat
+  elif syn5:mat='dab_j5' if mat=='dab' else 'uchwyt_5' if mat=='metal' and ('uchwyt' in n or 'chwyt' in n) else mat
   o.append(pudlo(a,b,c,e,z,v,mat,r=r,nazwa=n))
  def u(a,b,c,e,z,v,mat,r):o.append(poducha(a,b,c,e,z,v,mat,r=r,puch=4))
  def cyl(a,b,c,e,r,mat='metal'):o.append(walec(a,b,c,e,r,mat,n=20))
@@ -254,24 +258,138 @@ def make(k):
      for r0 in range(n):
       if not sz and q in (0,3):p(a+48,c-48,95,500,z,z+215,'len' if q else 'akcent4',14);continue      # pudełka w wąskim segmencie
       for s0 in range(3-(q+r0)%2):p(a+48+r0*L,a+36+(r0+1)*L,110,500,z+s0*52,z+s0*52+46,['akcent4','len','granat_m','biel','lego_k'][(q+r0+s0)%5],14)
+ elif corka and t=='szafa':
+  # 2.02: szafa 3-modułowa do sufitu: 2×840 (półki + 2 szuflady, wieszak + 2 szuflady) + 580 na długie sukienki (bez szuflad).
+  # Uwaga: rot=180 -> lokalne x=0 to Wschód (przy łóżku), x=w to Zachód (przy drzwiach).
+  p(0,w,55,73,0,80,'fronty2',0,'cokół')
+  for a in (0,w-20):p(a,a+20,1,40,0,h,'fronty2',0,'listwa przyścienna')
+  p(20,w-20,1,20,2432,h,'fronty2',0,'listwa sufitowa')
+  moduly=[(20,600,'sukienki'),(600,1440,'wieszak'),(1440,2280,'polki')]
+  for a,c,rodz in moduly:
+   mw=c-a
+   for q in (a,c-18):des(q,q+18,21,d-10,80,2430,'front_j2','bok')
+   for z in ((80,2412) if rodz=='sukienki' else (80,664,2412)):des(a+18,c-18,21,d-18,z,z+18,'front_j2','wieniec')
+   des(a+18,c-18,d-18,d-10,80,2430,'front_j2','plecy')
+   if rodz=='sukienki':
+    # Węższy moduł 580 pełnej wysokości na długie sukienki (prześwit ~1900 mm) + górna półka na torebki/pudełka
+    des(a+18,c-18,40,d-20,2110,2128,'front_j2','półka')
+    pipe([(a+18,d/2,2005),(c-18,d/2,2005)],13,'uchwyt_2')
+    des(a+1.5,c-1.5,1,20,84,2428,'fronty2','front drzwi')
+    p(c-42,c-32,-15,1,1000,1240,'metal',3,'uchwyt')
+    for q in range(6):
+     x0=a+62+q*78;dol_s=330+(q%3)*75
+     p(x0,x0+42,115,525,dol_s,1945,['fiolet_c','wrzos','lawenda','krem_2','akcent2','fiolet_c'][q],16)
+     pipe([(x0+21,d/2,1945),(x0+21,d/2,2018)],3,'uchwyt_2')
+    # Pudełka/torebki na górnej półce
+    p(a+45,a+255,95,430,2128,2290,'lawenda',8);p(a+295,c-50,115,410,2128,2315,'fiolet_c',8)
+   else:
+    # Dwa szersze moduły po 840 mm: każdy z dwiema szufladami na dole + podwójne drzwi nad szufladami
+    for z in (84,376):
+     des(a+1.5,c-1.5,1,20,z,z+289,'fronty2','czoło szuflady');p(a+mw/2-90,a+mw/2+90,-13,1,z+240,z+250,'metal',3,'chwyt szuflady')
+     for q in (a+31,c-47):des(q,q+16,24,525,z+25,z+225,'len','bok wysuwu')
+     for q in (24,509):des(a+47,c-47,q,q+16,z+25,z+225,'len','czoło skrzynki')
+     des(a+47,c-47,40,509,z+25,z+37,'len','dno')
+    for q in (0,1):
+     des(a+q*mw/2+1.5,a+(q+1)*mw/2-1.5,1,20,668,2428,'fronty2','front drzwi')
+     x0=a+mw/2+(26 if q else -36);p(x0,x0+10,-15,1,1000,1240,'metal',3,'uchwyt')
+    if rodz=='wieszak':
+     des(a+18,c-18,40,d-20,2070,2088,'front_j2','półka')
+     pipe([(a+18,d/2,1840),(c-18,d/2,1840)],13,'uchwyt_2')
+     for q in range(10):
+      x0=a+65+q*72;p(x0,x0+36,120,520,1080+(q%3)*75,1780,['krem_2','lawenda','akcent2','wrzos','fiolet_c','lila_j'][q%6],12)
+      pipe([(x0+18,d/2,1780),(x0+18,d/2,1853)],3,'uchwyt_2')
+     p(a+60,a+380,100,450,2088,2275,'lila_j',10);p(a+430,c-60,100,450,2088,2260,'lawenda',10)
+    else:
+     for z in (1010,1330,1650,1970):des(a+18,c-18,40,d-20,z,z+18,'front_j2','półka')
+     for q,z in enumerate((684,1030,1350,1670)):
+      for r0 in range(3):
+       for s0 in range(3-(q+r0)%2):p(a+42+r0*255,a+255+r0*255,110,485,z+s0*52,z+s0*52+46,['lawenda','krem_2','akcent2','wrzos','fiolet_c'][(q+r0+s0)%5],14)
+     # Kosze na przybory plastyczne na najwyższej półce
+     p(a+55,a+395,90,460,1988,2220,'akcent2',10);p(a+435,c-55,90,460,1988,2220,'lila_j',10)
+ elif syn5 and t=='szafa':
+  # 2.05: biała szafa na całą wnękę do sufitu, 3 segmenty jak C02 w 2.04.
+  # f='S' (rot=0): lokalne x=0 to zachód (przy wejściu: wąski 510 same półki), x=w to wschód (przy oknie: 660 wieszak + 2 szuflady).
+  p(0,w,55,73,0,80,'fronty5',0,'cokół')
+  for a in (0,w-20):p(a,a+20,1,40,0,h,'fronty5',0,'listwa przyścienna')
+  p(20,w-20,1,20,2432,h,'fronty5',0,'listwa sufitowa')
+  for (a,c),rodz in zip(SKRZ[k],('wąski','półki','wieszak')):
+   mw=c-a;sz=rodz!='wąski'
+   for q in (a,c-18):des(q,q+18,21,d-10,80,2430,'front_j5','bok')
+   for z in ((80,664,2412) if sz else (80,2412)):des(a+18,c-18,21,d-18,z,z+18,'front_j5','wieniec')
+   des(a+18,c-18,d-18,d-10,80,2430,'front_j5','plecy')
+   if sz:
+    for z in (84,376):
+     des(a+1.5,c-1.5,1,20,z,z+289,'fronty5','czoło szuflady');p(a+mw/2-90,a+mw/2+90,-13,1,z+240,z+250,'metal',3,'chwyt szuflady')
+     for q in (a+31,c-47):des(q,q+16,24,535,z+25,z+225,'len','bok wysuwu')
+     for q in (24,519):des(a+47,c-47,q,q+16,z+25,z+225,'len','czoło skrzynki')
+     des(a+47,c-47,40,519,z+25,z+37,'len','dno')
+   des(a+1.5,c-1.5,1,20,668 if sz else 84,2428,'fronty5','front drzwi')
+   x0=a+32 if rodz=='wieszak' else c-42;p(x0,x0+10,-15,1,1000,1240,'metal',3,'uchwyt')
+   if rodz=='wieszak':
+    des(a+18,c-18,40,d-20,2060,2078,'front_j5','półka')
+    pipe([(a+18,d/2,1750),(c-18,d/2,1750)],13,'uchwyt_5')
+    for q in range(8):
+     x0=a+68+q*66;p(x0,x0+34,120,545,1080+q%3*70,1690,['krem_5','akcent5','bez_c','bez_j','terak_5'][q%5],12)
+     pipe([(x0+17,d/2,1690),(x0+17,d/2,1765)],3,'uchwyt_5')
+    p(a+65,c-65,100,450,2078,2260,'bez_j',10)
+   else:
+    P=(1010,1330,1650,1970) if sz else (400,720,1040,1360,1680,2000);n=2 if sz else 1
+    for z in P:des(a+18,c-18,40,d-20,z,z+18,'front_j5','półka')
+    L=(mw-36-60)/n
+    for q,z in enumerate(((684,)+tuple(v+20 for v in P[:3])) if sz else (100,)+tuple(v+20 for v in P[:4])):
+     for r0 in range(n):
+      if not sz and q in (0,3):p(a+48,c-48,95,490,z,z+215,'bez_j' if q else 'bez_c',14);continue
+      for s0 in range(3-(q+r0)%2):p(a+48+r0*L,a+36+(r0+1)*L,110,490,z+s0*52,z+s0*52+46,['akcent5','krem_5','bez_c','bez_j','terak_5'][(q+r0+s0)%5],14)
  elif t=='oparcie':
-  # P-256: tapicerowane panele przy łóżku, pionowe pola na płycie z listwą do zdejmowania.
-  wzd=w>d;L=max(w,d);n=round(L/255)
+  # Tapicerowane panele przy łóżku, pionowe pola na płycie z listwą do zdejmowania.
+  wzd=w>d;L=max(w,d);n=round(L/255);tmat='tapicer2' if corka else 'tapicer5' if syn5 else 'tapicer';pmat='front_j2' if corka else 'front_j5' if syn5 else 'front_j'
   for j in range(n):
    a,c=j*L/n+1,(j+1)*L/n-1
-   if wzd:p(a,c,d-18,d,290,h-6,'front_j',0,'płyta');u(a,c,0,d-18,284,h,'tapicer',20)
-   else:p(0,18,a,c,290,h-6,'front_j',0,'płyta');u(18,w,a,c,284,h,'tapicer',20)
+   if wzd and f=='N':p(a,c,0,18,290,h-6,pmat,0,'płyta');u(a,c,18,d,284,h,tmat,20)
+   elif wzd:p(a,c,d-18,d,290,h-6,pmat,0,'płyta');u(a,c,0,d-18,284,h,tmat,20)
+   elif f=='E':p(w-18,w,a,c,290,h-6,pmat,0,'płyta');u(0,w-18,a,c,284,h,tmat,20)
+   else:p(0,18,a,c,290,h-6,pmat,0,'płyta');u(18,w,a,c,284,h,tmat,20)
+ elif t=='kacik':
+  # 2.02: kącik chillout pod oknem O8 (x=0..680 w głąb pokoju, y=0..1400 od ściany południowej ku biurku).
+  # Ażurowa ława na nogach H=175 (swobodny przepływ ciepła z CO03.02), materac na H=315 (równo z dolnym ramiakiem O8), oparcie na południu.
+  for lx in (24,w-70):
+   for ly in (24,d-70):p(lx,lx+46,ly,ly+46,0,182,'dab_j2',6,'noga')
+  for a0,b0,c0,e0 in [(18,w-18,18,52),(18,w-18,d-52,d-18),(18,52,52,d-52),(w-52,w-18,52,d-52)]:p(a0,b0,c0,e0,152,200,'dab_j2',4,'rama')
+  for sy in range(80,int(d-60),95):p(48,w-48,sy,sy+58,182,198,'dab_j2',2,'szczebel')
+  # Gruby miękki materac wrzosowy z lamówką
+  u(6,w-6,6,d-6,198,314,'tapicer2',30)
+  # Wysokie miękkie oparcie przy ścianie południowej (y=0..170)
+  u(14,w-14,10,168,312,828,'tapicer2',52)
+  # Wałek podłokietnikowy przy północnym końcu (od strony biurka)
+  o.append(walec_x(d-92,386,48,w-48,72,'lawenda',n=32))
+  # Cztery warstwowe poduszki dekoracyjne (śliwka, lawenda, krem i poduszka z kocimi uszkami!)
+  for px,py,sz,ang,pm in [(w*0.30,225,380,14,'fiolet_c'),(w*0.70,225,365,-14,'lawenda'),(w*0.48,300,320,6,'krem_2'),(175,355,290,46,'lila_j')]:
+   c0=poducha(-sz/2,sz/2,-58,58,0,sz,pm,r=54,puch=16)
+   o.append(c0.T(np.array(rotm('z',ang))@np.array(rotm('x',-16)),[px,py,316]))
+  # Mała ozdobna poduszka z kocimi uszkami na froncie oparcia
+  c_kot=poducha(-115,115,-42,42,0,210,'wrzos',r=42,puch=14)
+  o.append(c_kot.T(np.array(rotm('z',-8))@np.array(rotm('x',-18)),[w*0.56,385,316]))
+  for ux in (-76,76):
+   ear=pudlo(ux-26,ux+26,-16,16,188,244,'wrzos',r=8)
+   o.append(ear.T(np.array(rotm('z',-8))@np.array(rotm('x',-18)),[w*0.56,385,316]))
+  # Miękki śliwkowy pled przewieszony przez przednią krawędź ławy
+  p(w-210,w+6,620,960,312,324,'fiolet_c',5);p(w-4,w+10,620,960,105,322,'fiolet_c',5)
+  for j in range(10):p(w-1,w+7,632+j*34,642+j*34,76,108,'lawenda',1)
+  # Drewniana tacka chillout z kubkiem herbaty i książką na północnej części ławy
+  p(150,470,1010,1245,314,328,'dab_j2',8)
+  p(178,350,1045,1210,328,348,'lawenda',3);p(184,344,1052,1204,348,364,'krem_2',2)
+  o.append(toczony(408,1130,[(0,328),(34,328),(39,356),(39,408),(35,408),(35,335),(0,335)],'fiolet_c',n=30))
  elif typ(k):
   n=nmod(k);L=w/n;z0=300 if t=='umywalka' else 100
   def board(a,b,c,e,z,v,mat,label):
    p(a,b,c,e,z,v,mat,1,label);cuts.append([k,j+1,label,round(b-a,2),round(e-c,2),round(v-z,2),mat])
   for j in range(n):
    a=j*L;b=a+L;top=h-30 if t=='powrot' else h-(20 if t in ('umywalka','zrzut') else 0)
-   if z0==100:board(a,b,50,d-25,0,z0,'grafit','cokół')
-   for q in (a,b-18):board(q,q+18,20,d-25,z0,top,'fronty' if syn else 'len','bok')
+   if z0==100:board(a,b,50,d-25,0,z0,'fronty5' if syn5 else 'grafit','cokół')
+   for q in (a,b-18):board(q,q+18,20,d-25,z0,top,'fronty2' if corka else 'fronty5' if syn5 else 'fronty' if syn else 'len','bok')
    for q in (z0,top-18):
-    if t not in ('zrzut','umywalka'):board(a+18,b-18,20,d-33,q,q+18,'len','wieniec')
-   board(a+18,b-18,d-33,d-25,z0,top,'len','plecy')
+    if t not in ('zrzut','umywalka'):board(a+18,b-18,20,d-33,q,q+18,'front_j2' if corka else 'front_j5' if syn5 else 'len','wieniec')
+   board(a+18,b-18,d-33,d-25,z0,top,'front_j2' if corka else 'front_j5' if syn5 else 'len','plecy')
    if t=='szafa':
     for v in ([520,min(1900,h-285)] if j%2==0 else [380,710,1040,1370,1700,2010]):
      if v+36<h:board(a+18,b-18,44,d-33,v,v+18,'dab','półka')
@@ -284,19 +402,19 @@ def make(k):
     heights=[z0+1.5,top-4]
     if t in ('niska','noc','umywalka','powrot'):heights.insert(1,(z0+top)/2)
     for q,(z,v) in enumerate(zip(heights,heights[1:])):
-     board(a+1.5,b-1.5,0,19,z+(1.5 if q else 0),v-(1.5 if q<len(heights)-2 else 0),'fronty' if syn else 'dab' if t=='zrzut' or (t=='szafa' and j==0) else 'kaszmir','front')
+     board(a+1.5,b-1.5,0,19,z+(1.5 if q else 0),v-(1.5 if q<len(heights)-2 else 0),'fronty2' if corka else 'fronty5' if syn5 else 'fronty' if syn else 'dab' if t=='zrzut' or (t=='szafa' and j==0) else 'kaszmir','front')
      if t=='powrot' or k=='A10':
       lo=z+30;hi=v-27;r=Y['wysuw'][k]+24
       for l in [a+31,b-47]:board(l,l+16,24,r,lo,hi,'dab','bok wysuwu')
       for l in [24,r-16]:board(a+47,b-47,l,l+16,lo,hi,'dab','czoło skrzynki')
       board(a+47,b-47,40,r-16,lo,lo+12,'len','dno')
-      p(a+L/2-72,a+L/2+72,-13,0,v-41,v-31,'metal' if syn else 'dab',3,'uchwyt')
+      p(a+L/2-72,a+L/2+72,-13,0,v-41,v-31,'metal' if (syn or corka) else 'dab',3,'uchwyt')
      if t=='szafa':p(b-42,b-28,-17,0,840,1200,'metal',3,'uchwyt')
    if t=='powrot' and j==0:
-    board(0,w,0,d,710,740,'dab_j' if syn else 'dab','blat')
+    board(0,w,0,d,710,740,'dab_j2' if corka else 'dab_j' if syn else 'dab','blat')
     if i!=5 and not syn:p(65,w-65,31,42,87,98,'swiatlo')
-    for l in range(0 if syn else 3):p(w/2-145,w/2+125,198,d-89,h+26*l,h+25+26*l,[col,'len','glina'][l],4)
-    for l in range(0 if k=='M03' or syn else 6):
+    for l in range(0 if (syn or corka) else 3):p(w/2-145,w/2+125,198,d-89,h+26*l,h+25+26*l,[col,'len','glina'][l],4)
+    for l in range(0 if k=='M03' or syn or corka else 6):
      a=w/2+187+30*l
      p(a,a+27,d-253,d-55,h,h+190+l%3*32,[col,'len','dab','glina'][l%4],2)
      p(a+3,a+24,d-255,d-253,h+32,h+45,'len')
@@ -304,20 +422,34 @@ def make(k):
     if syn:p(70,230,60,280,h,h+22,'lego_k',0);p(82,222,72,262,h+22,h+36,'len',0);p(w/2-60,w/2+60,-13,0,h-60,h-50,'metal',3,'uchwyt')
     if syn:         # P-256: lampka stojąca, nic na ścianie
      cyl(268,250,h,h+16,62,'biel');cyl(268,250,h+16,h+250,6,'metal');o.append(toczony(268,250,[(0,h+338),(34,h+334),(70,h+300),(88,h+240),(85,h+240),(66,h+296),(0,h+326)],'biel',n=40));cyl(268,250,h+256,h+300,26,'swiatlo')
-    for v in range(0 if syn else 3):p(56,269,51,294,h+v*26,h+v*26+25,[col,'len','glina'][v])
-    if not syn:cyl(160,170,h+78,h+88,45,'metal');cyl(160,170,h+88,h+246,9);cyl(160,170,h+221,h+339,77,'len')
+    if corka:       # 2.02: lampka ceramiczna lawendowa ze szampańskim mosiądzem i ciepłym abażurem, bez wiercenia tapety
+     p(w/2-60,w/2+60,-13,0,h-60,h-50,'metal',3,'uchwyt');p(w/2-60,w/2+60,-13,0,h-232,h-222,'metal',3,'uchwyt')
+     p(46,190,62,250,h,h+18,'fiolet_c',2);p(54,182,70,240,h+18,h+32,'lawenda',2)
+     o.append(toczony(245,225,[(0,h),(52,h),(66,h+55),(58,h+118),(28,h+152),(0,h+156)],'lawenda',n=36))
+     cyl(245,225,h+154,h+215,7,'uchwyt_2')
+     o.append(toczony(245,225,[(0,h+335),(76,h+332),(96,h+192),(92,h+192),(73,h+326),(0,h+328)],'krem_2',n=40))
+     cyl(245,225,h+218,h+272,26,'swiatlo')
+    if syn5:        # 2.05: biała szafka nocna z czarnymi uchwytami i beżowo-kremową lampką stojącą (bez kinkietu)
+     p(w/2-60,w/2+60,-13,0,h-60,h-50,'metal',3,'uchwyt');p(w/2-60,w/2+60,-13,0,h-232,h-222,'metal',3,'uchwyt')
+     p(46,195,62,255,h,h+18,'bez_c',2);p(54,187,70,245,h+18,h+32,'bez_j',2)
+     o.append(toczony(245,230,[(0,h),(52,h),(64,h+52),(56,h+116),(28,h+150),(0,h+154)],'akcent5',n=36))
+     cyl(245,230,h+152,h+212,7,'uchwyt_5')
+     o.append(toczony(245,230,[(0,h+332),(76,h+329),(96,h+190),(92,h+190),(73,h+323),(0,h+325)],'krem_5',n=40))
+     cyl(245,230,h+216,h+270,26,'swiatlo')
+    for v in range(0 if (syn or corka or syn5) else 3):p(56,269,51,294,h+v*26,h+v*26+25,[col,'len','glina'][v])
+    if not syn and not corka and not syn5:cyl(160,170,h+78,h+88,45,'metal');cyl(160,170,h+88,h+246,9);cyl(160,170,h+221,h+339,77,'len')
  elif t=='sen':
   # wymienne poduszki, oprawa z klipsem i tekstylia
   for l in [60,d/2+10]:
    u(98,470,l,l+660,460,641,'biel',72)
-   u(327,590,l+88,l+560,505,748,col if l==60 else 'len',76)
+   u(327,590,l+88,l+560,505,748,(('fiolet_c' if l==60 else 'lawenda') if corka else ('bez_c' if l==60 else 'bez_j') if syn5 else (col if l==60 else 'len')),76)
   for l in range(110,2000,85):p(l,l+68,33,d-33,241,266,'dab')
   p(55,w-32,d/2-26,d/2+26,185,241,'metal')
-  if not syn:
+  if not syn and not corka and not syn5:
    pipe([(60,91,883),(186,92,898),(305,169,803)],9)
    cyl(306,171,712,809,58,'metal');cyl(306,171,709,714,49,'swiatlo')
   # Grafiki na ścianie przy wezgłowiu. Lokalna oś X biegnie w stronę nóg.
-  if i!=5 and not syn:
+  if i!=5 and not syn and not corka:
    for j in range(2):
     b=320+420*j
     p(-75 if i==2 else -45,20,b,b+369,995,1370,'dab',3)
@@ -325,15 +457,16 @@ def make(k):
     g=Point(1180,b+188).buffer(120,quad_segs=18)
     o.append(wyciag(g,-24,-22,col if not j else 'korek').T(rotm('y',-90),[0,0,0]))
     for l in range(4):p(24,26,b+74+l*59,b+94+l*59,1085,1162+l*25,'glina' if j else 'dab')
+  bez_zagl=syn or corka or syn5
   for a in [0,w-55]:
-   for b in [0,d-55]:p(a,a+55,b,b+55,0,920 if a==0 and not syn else 320)
-  for b in (0,d-32):p(0,w,b,b+32,200,320)
-  for v in () if syn else (475,655,840):p(0,34,40,d-40,v,v+78)
-  if syn:p(0,30,40,d-40,200,320)
-  p(w-30,w,40,d-40,200,320)
-  u(53,w-37,40,d-40,267,466,'biel',55);u(550,w-25,10,d-10,440,555,'len',50)
-  u(1480,1930,1,d-1,541,585,col,18)
-  for v in range(1510,1900,36):p(v,v+4,18,d-18,584,586,'len')
+   for b in [0,d-55]:p(a,a+55,b,b+55,0,920 if a==0 and not bez_zagl else 320)
+  for b in (0,d-32):p(55,w-55,b,b+32,200,320)
+  for v in () if bez_zagl else (475,655,840):p(0,34,55,d-55,v,v+78)
+  if bez_zagl:p(0,30,55,d-55,200,320)
+  p(w-30,w,55,d-55,200,320)
+  u(53,w-37,40,d-40,267,466,'biel',55);u(550,w-25,10,d-10,440,555,'lila_j' if corka else 'krem_5' if syn5 else 'len',50)
+  u(1480,1930,1,d-1,541,585,'fiolet_c' if corka else 'bez_c' if syn5 else col,18)
+  for v in range(1510,1900,36):p(v,v+4,18,d-18,584,586,'lawenda' if corka else 'bez_j' if syn5 else 'len')
  elif t=='gk':
   # Dwa lica obudowy do przecięcia obu połaci, słup w pustce.
   panels=[box(x,y,x+25,y+d-25),box(x,y+d-25,x+w,y+d),box(x+25,y,x+w-25,y+25),box(x+w-25,y,x+w,y+d-25)]
@@ -361,37 +494,62 @@ def make(k):
    pass
  if t=='biurko':
   if k=='M04':
-   for a in (w-426,w-44):des(a,a+18,59,623,82,710,'kaszmir','bok')
-   for b in (82,692):des(w-408,w-44,59,623,b,b+18,'kaszmir','wieniec')
-   for j in range(3):
-    b=102+196*j
-    des(w-424,w-28,37,56,b,b+190,'kaszmir','front')
-    for a in (w-395,w-70):des(a,a+12,63,505,b+30,b+146,'len','bok wysuwu')
-    des(w-383,w-70,63,505,b+30,b+42,'len','dno')
-    p(w-273,w-178,25,37,b+142,b+152,'metal',1,'uchwyt')
-   p(w-403,w-50,90,600,0,82,'grafit')
+   if syn5:
+    # 2.05: zgrabny biały matowy kontener 3 szuflad (szer. 480 mm) na południowym końcu blatu + biały cokół + czarne matowe uchwyty
+    for a in (w-480,w-18):des(a,a+18,22,d-25,80,710,'fronty5','bok')
+    for b in (80,692):des(w-462,w-18,22,d-25,b,b+18,'front_j5','wieniec')
+    des(w-462,w-18,d-33,d-25,80,710,'front_j5','plecy')
+    for j in range(3):
+     b=84+208*j
+     des(w-478,w-2,3,22,b,b+204,'fronty5','front')
+     for a in (w-448,w-44):des(a,a+14,26,520,b+28,b+162,'len','bok wysuwu')
+     for q in (26,506):des(w-434,w-44,q,q+14,b+28,b+162,'len','czoło skrzynki')
+     des(w-434,w-44,40,506,b+28,b+40,'len','dno')
+     p(w-310,w-170,-12,3,b+156,b+166,'metal',3,'uchwyt')
+    p(w-476,w-4,55,d-40,0,80,'fronty5',0,'cokół')
+   else:
+    for a in (w-426,w-44):des(a,a+18,59,623,82,710,'kaszmir','bok')
+    for b in (82,692):des(w-408,w-44,59,623,b,b+18,'kaszmir','wieniec')
+    for j in range(3):
+     b=102+196*j
+     des(w-424,w-28,37,56,b,b+190,'kaszmir','front')
+     for a in (w-395,w-70):des(a,a+12,63,505,b+30,b+146,'len','bok wysuwu')
+     des(w-383,w-70,63,505,b+30,b+42,'len','dno')
+     p(w-273,w-178,25,37,b+142,b+152,'metal',1,'uchwyt')
+    p(w-403,w-50,90,600,0,82,'grafit')
   for a in ((36,) if k=='M04' else (36,w-86)):
-   for b in (42,d-112):p(a,a+50,b,b+50,0,710,'len')
-  p(100,w-(440 if k=="M04" else 100),d-130,d-45,616,696,'grafit');p(55,156,20,490,604,705,'kaszmir')
+   for b in (42,d-112):p(a,a+50,b,b+50,0,710,'fronty5' if syn5 else 'len')
+  if syn5:
+   p(100,w-500,d-110,d-45,626,696,'fronty5')
+  else:
+   p(100,w-(440 if k=="M04" else 100),d-130,d-45,616,696,'grafit');p(55,156,20,490,604,705,'kaszmir')
   cyl(720,520,740,1060,17);p(430,1010,480,512,868,1210,'grafit',9);p(442,998,476,480,882,1194,'ekran')
-  p(525,910,187,317,740,756,'len');p(920,1240,210,420,741,763,col)
+  p(525,910,187,317,740,756,'krem_5' if syn5 else 'len');p(920,1240,210,420,741,763,col)
   cyl(198,466,740,755,87);pipe([(198,466,750),(171,507,1195),(359,378,1230)],9)
   cyl(359,378,1130,1230,70,col)
   if syn:des(140,w-140,d-190,d,1350,1374,'dab_j','półka na modele')
+  elif corka:
+   des(140,w-140,d-190,d,1350,1374,'dab_j2','półka galeryjna')
+   p(180,w-180,d-10,d,1220,1232,'uchwyt_2',2)
+   for px_,pm_ in [(230,'lawenda'),(400,'wrzos'),(1160,'lila_j')]:p(px_,px_+125,d-14,d-10,1065,1215,'krem_2',1);p(px_+16,px_+109,d-16,d-14,1088,1192,pm_,0)
+  elif syn5:
+   # 2.05: dębowa półka nad biurkiem dopasowana pod skos (lokalne x=140..1440 -> y=-10280..-11580, H_skosu>=1640)
+   des(140,1440,d-190,d,1350,1374,'dab_j5','półka nad biurkiem')
   else:p(140,w-140,d-18,d,1025,1350,'korek',9)
-  for j in range(0 if syn else 3):p(183,w-183,d-21,d-18,1270+18*j,1274+18*j,'dab')
+  for j in range(0 if (syn or corka or syn5) else 3):p(183,w-183,d-21,d-18,1270+18*j,1274+18*j,'dab')
   for j in range(4):cyl(1080+j*28,d-76,740,870+23*j,11,'metal' if j==0 else col)
   # Uchwyty na notatki
-  for a in [] if syn else [210,360,1070]:p(a,a+117,d-22,d-18,1050,1210,'len')
+  for a in [] if (syn or corka or syn5) else [210,360,1070]:p(a,a+117,d-22,d-18,1050,1210,'len')
   for j in range(4):
-   for l in range(13):p(535+28*l,559+28*l,196+29*j,220+29*j,756,762,'kaszmir',2)
-  u(1008,1079,256,364,762,803,'len',16)
-  for l in [] if syn else [210,360,1070]:o.append(walec_y(l+62,1197,d-35,d-22,7,col))
-  for j in range(5):cyl(1150+j*14,461+j%2*20,800,920+j*9,5,['glina',col,'dab'][j%3])
-  cyl(1180,471,740,846,57,'dab')
-  for l in [] if syn else [155,1160]:p(l,l+180,d-39,d-28,1072,1080,'metal')
+   for l in range(13):p(535+28*l,559+28*l,196+29*j,220+29*j,756,762,'bez_j' if syn5 else 'kaszmir',2)
+  u(1008,1079,256,364,762,803,'krem_5' if syn5 else 'len',16)
+  for l in [] if (syn or corka or syn5) else [210,360,1070]:o.append(walec_y(l+62,1197,d-35,d-22,7,col))
+  for j in range(5):cyl(1150+j*14,461+j%2*20,800,920+j*9,5,['fiolet_c','lawenda','wrzos'][j%3] if corka else ['bez_c','terak_5','oliwka_5'][j%3] if syn5 else ['glina',col,'dab'][j%3])
+  cyl(1180,471,740,846,57,'lawenda' if corka else 'dab_j5' if syn5 else 'dab')
+  for l in [] if (syn or corka or syn5) else [155,1160]:p(l,l+180,d-39,d-28,1072,1080,'metal')
  elif t=='fotel':
-  cyl(w/2,d/2,60,440,35);u(25,w-25,15,d-40,391,503,col,50);u(30,w-30,d-100,d,470,920,col,45)
+  fmat='fotel2' if corka else 'fotel5' if syn5 else col
+  cyl(w/2,d/2,60,440,35);u(25,w-25,15,d-40,391,503,fmat,50);u(30,w-30,d-100,d,470,920,fmat,45)
   for l in [24,w-24]:
    pipe([(w/2,d/2,360),(l,d/2,354),(l,d/2,622)],13,'grafit')
    p(l-23,l+23,160,397,618,656,'metal',11)
@@ -469,10 +627,18 @@ def make(k):
   p(w/2-22,w/2-12,-14,2,600,680,'witr',2,'gałka')
   p(g+10,w-g-10,24,34,h-g-7,h-g,'swiatlo')
  elif t=='poducha':
-  # P-258: okrągła poducha podłogowa Ø500 × 170, lekko wypukła, z lamówką w połowie wysokości
-  R=w/2
-  o.append(toczony(R,R,[(0,0),(R-55,0),(R-22,14),(R-5,45),(R,84),(R-5,122),(R-26,150),(R-75,163),(R-150,168),(0,170)],'granat_m',n=64))
-  o.append(toczony(R,R,[(R-4,80),(R+3,82),(R+3,88),(R-4,90)],'akcent4',n=64))
+  # Okrągła poducha podłogowa (P-258 w 2.04: Ø500 × 170; w 2.02: Ø920 × 260; w 2.05: Ø500 × 170 karmelowy beż z kremową lamówką)
+  R=w/2;H_=h
+  if corka:
+   o.append(toczony(R,R,[(0,0),(R*.76,0),(R*.90,H_*.08),(R*.98,H_*.28),(R,H_*.50),(R*.97,H_*.72),(R*.88,H_*.89),(R*.68,H_*.98),(R*.38,H_*1.00),(R*.12,H_*.95),(0,H_*.90)],'fiolet_c',n=72))
+   o.append(toczony(R,R,[(R-6,H_*.47),(R+5,H_*.49),(R+5,H_*.53),(R-6,H_*.55)],'lawenda',n=72))
+   o.append(toczony(R,R,[(0,H_*.88),(24,H_*.88),(28,H_*.93),(18,H_*.96),(0,H_*.96)],'lawenda',n=28))
+  elif syn5:
+   o.append(toczony(R,R,[(0,0),(R-55,0),(R-22,14),(R-5,45),(R,84),(R-5,122),(R-26,150),(R-75,163),(R-150,168),(0,170)],'bez_c',n=64))
+   o.append(toczony(R,R,[(R-4,80),(R+3,82),(R+3,88),(R-4,90)],'krem_5',n=64))
+  else:
+   o.append(toczony(R,R,[(0,0),(R-55,0),(R-22,14),(R-5,45),(R,84),(R-5,122),(R-26,150),(R-75,163),(R-150,168),(0,170)],'granat_m',n=64))
+   o.append(toczony(R,R,[(R-4,80),(R+3,82),(R+3,88),(R-4,90)],'akcent4',n=64))
  elif t=='roslina':
   o.append(toczony(150,150,[(0,0),(90,0),(110,222),(0,222)],'glina',n=40))
   for j in range(12):

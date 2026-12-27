@@ -1,31 +1,29 @@
-# 2.02 · Pokój córki • rysunek
+# 2.02 · Pokój córki • pracownia artystyczna
 
-**Do oceny inwestora. Brak zgody na realizację.** Funkcja, wnętrze i elektryka z PD10, instalacje sanitarne z PD11, podłogówka z 25.12.2026.
+**Zaakceptowany przez inwestora 27.12.2026 (P-261). Brak zgody na realizację przed uzgodnieniami branżowymi.** Funkcja, wnętrze (propozycja fioletowo-artystyczna z kotkową tapetą, oparciami, szafą 3-modułową i wielką poduchą przy oknie) i elektryka z PD10, instalacje sanitarne z PD11, podłogówka z 25.12.2026.
 
 | Bramka | Zakres | Status |
 |---|---|---|
-| 1 · Funkcja | [Rzut i rozwinięcia](01_funkcja/F-2.02.pdf) oraz [DWG](01_funkcja/F-2.02.dwg) | Do akceptacji |
-| 2 · Wnętrze | [Wizualizacje](02_wnetrze/) i [karta pokoju](../Poddasze_PD10.pdf#page=3) | Propozycja zależna od bramki 1 |
-| 3 · Instalacje | [IE](03_instalacje/IE-2.02.pdf), [IS](03_instalacje/IS-2.02.pdf), pary DWG i [wyciąg](03_instalacje/wyciag_instalacji.md) | Koordynacja przed zamrożeniem wnętrza |
+| 1 · Funkcja | [Rzut i rozwinięcia](01_funkcja/F-2.02.pdf) oraz [DWG](01_funkcja/F-2.02.dwg) | Zaakceptowana 27.12.2026 |
+| 2 · Wnętrze | [Wizualizacje](02_wnetrze/) i [Tapeta 1:10](02_wnetrze/Tapeta_2.02_druk_1-10.pdf) | Zaakceptowana 27.12.2026 |
+| 3 · Instalacje | [IE](03_instalacje/IE-2.02.pdf), [IS](03_instalacje/IS-2.02.pdf), [CO](03_instalacje/CO-2.02_Podlogowka.pdf), pary DWG i [wyciąg](03_instalacje/wyciag_instalacji.md) | Koordynacja przed zamrożeniem wnętrza |
 
-## Przed akceptacją
+## Zaakceptowana aranżacja z 27.12.2026 (P-261)
 
-Potwierdzić stronę piszącą, zasięg skrzydła O8 i wysokość fotela. Wybrać oprawę do rysowania po próbie na A3.
+- **Paleta i styl:** nastolatka — pracownia artystyczna w stonowanych odcieniach wrzosu, lawendy i głębokiej śliwki zestawionych z ciepłym białym matem frontów, jasnym dębem (zgodnym z podłogą) i uchwytami ze szczotkowanego szampańskiego mosiądzu; biała szyna sufitowa.
+- **Łóżko `D01` i oparcia `D10` / `D11`:** rama bez zagłówka z jasnego dębu (`140 × 200`, H 600) + dwa pionowo pikowane tapicerowane panele w narożniku (pokrowce zdejmowane, wrzosowy fiolet, H 1100) + szafka nocna `D07` z lampką ceramiczną stojącą (bez wiercenia tapety).
+- **Kotkowa tapeta (ściana wschodnia `3686 × 2500`):** autorski wzór z 4 kotami, półksiężycem, gwiazdkami i gałązkami lawendy dopasowany do skosu dachu, ze spokojnym gładkim dołem do H 1215 na oparcie, szafkę i osprzęt ([Tapeta_2.02_druk_1-10.pdf](02_wnetrze/Tapeta_2.02_druk_1-10.pdf)).
+- **Szafa 3-modułowa `D02` (`2300 × 620 × 2488`, do sufitu):**
+  - moduł prawy/zachodni `840 mm`: 2 szuflady na dole + 4 półki + kosze na przybory u góry,
+  - moduł środkowy `840 mm`: 2 szuflady na dole + drążek na wieszaki (bluzki/bluzy) + górna półka,
+  - moduł lewy/wschodni `580 mm`: bez szuflad, pełna wysokość z drążkiem na długie sukienki (prześwit ~190 cm) + górna półka.
+- **Pracownia artystyczna (`D03` / `D04` / `D05` / `D08`):** układ L pod skosem z 4 szufladami na formaty A3, szary fotel obrotowy `D08`, stołowa sztaluga, miejsce na szkicowniki i farby, tablet graficzny + półka galeryjna i listwa na prace nad biurkiem.
+- **Strefa przy oknie `O8` (`D12`):** wielka okrągła poducha podłogowa do siedzenia (`Ø92 × 26`, głęboki fiolet z lawendową lamówką i centralnym guzikiem), swobodnie mieszcząca się pod dolnym stałym polem okna `O8` (`H 900`) i nieblokująca pętli `CO03.02`.
 
-## Ustalenia
+## Ustalenia i koordynacja
 
-O8 ma stałe dolne pole do H 900 i skrzydło nad nim (P-196). Rysunek przy oknie, sen po przeciwnej stronie. Nawiew obok wejścia odsunięty od szafy. Rozdzielić strugę ku O8 i w środek pokoju, poza poduszką i fotelem. GN36 oraz dwa porty LAN04 pod blatem na H 300. Zasilacz szafy za rewizją górnego pola.
-
-Instalacje sanitarne: Nawiew 40 m³/h. Sprawdzić skrzyżowanie wody i rur ogrzewania w przekroju D-2.02 oraz przepust SP02.
-
-[Uzgodnienia sanitarne](../Uzgodnienia_PD11.md) · [Koordynacja wnętrz i elektryki](../Koordynacja_PD10.md) · [Punkty i kontrole](../Zestawienia_PD10.xlsx) · [Obliczenia](../Obliczenia_PD11.xlsx)
-
-## Komplet instalacji · 25.12.2026
-
-- Podłogówka: [CO-2.02](03_instalacje/CO-2.02_Podlogowka.pdf), pętle CO03.02, CO03.03, rewizja 3. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
-- Woda, kanalizacja i wentylacja: [IS-2.02](03_instalacje/IS-2.02.pdf), rewizja 2, bez rur ogrzewania.
-- Zestawienie pokoi: [Komplet_instalacji](../../Komplet_instalacji.md).
-
-## Decyzje inwestora · 26.12.2026
-
-- Nawiew N-2.02 przesunięty o 60 cm na zachód, żeby nie dmuchał na czujnik temperatury TS12 (P-238).
+- O8 ma stałe dolne pole do H 900 i skrzydło uchylno-rozwierne nad nim (P-196).
+- Nawiew `N-2.02` przesunięty 60 cm na zachód (P-238), poza `TS12` i łóżkiem; `40 m³/h`.
+- Wszystkie gniazda `H 300`, włączniki `H 1100` (P-256), brak kolizji z nową zabudową.
+- Podłogówka: [CO-2.02](03_instalacje/CO-2.02_Podlogowka.pdf) (pętle `CO03.02`, `CO03.03`, rewizja 3) — nadrzędny arkusz rur CO.
+- Woda, kanalizacja i wentylacja: [IS-2.02](03_instalacje/IS-2.02.pdf), rewizja 2.

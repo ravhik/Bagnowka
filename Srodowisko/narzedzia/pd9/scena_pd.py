@@ -55,9 +55,12 @@ if os.environ.get('BAG_PD10')=='1':
 if os.environ.get('BAG_PD10')=='1':put('Posadzka.prog207',[pudlo(4160,5080,-10947,-10797,-35,0,'kamien')])
 put('Mur.2.07',[pudlo(2785,9275,-13034,-13011,0,823,'tynk')])
 if os.environ.get('BAG_PD10')=='1':
- import pokoj_204,tapeta_204
+ import pokoj_204,tapeta_204,pokoj_202,tapeta_202,pokoj_205
  tapeta_204.zapisz(O/'Tapeta')
+ tapeta_202.zapisz(O/'Tapeta')
  put('TAP.204',pokoj_204.tapeta(H));put('LEGO.204',pokoj_204.lego())
+ put('TAP.202',pokoj_202.tapeta(H));put('ART.202',pokoj_202.pracownia())
+ put('DEK.205',pokoj_205.dodatki())
 oryginal=M.copy()
 try:
  M.update(Y['wariantA'])

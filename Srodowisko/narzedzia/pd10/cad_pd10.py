@@ -125,17 +125,27 @@ def elewacja(r,i,pr,drugi=False):
         q_=proj(3693,technika_t2.T['nad_sufitem']['pion']['y'][0]-15);k_=proj(3693,technika_t2.T['nad_sufitem']['pion']['y'][1])
         r.wielokat(box(min(q_,k_),0,max(q_,k_),2500),W)
         r.tekst('pion kanałów',((q_+k_)/2,1250),2,SK,gr=True,tlo=True,rot=90)
-    if i==4:                                                   # P-255: osprzęt na widoku, tapeta na zachodzie
+    if i in (2,4,5):                                           # P-255 / 2.02 / 2.05: osprzęt na widoku, tapeta w 2.02 i 2.04
         os_h=set()
         for k_,(ii,gr,xx,yy,z_,*_) in sorted(pts.items(),key=lambda q_:(q_[1][4],proj(*q_[1][2:4]))):
-            na={'Zachód':xx<12330,'Wschód':xx>17460,'Południe':yy<-8000 and xx<17400,'Północ':yy>-4640}[side]
-            if ii!=4 or not na or gr not in 'GKT' and k_[:2] not in ('LN','KC') or k_ in ('KT16','P4'):continue
+            if i==4:
+                na={'Zachód':xx<12330,'Wschód':xx>17460,'Południe':yy<-8000 and xx<17400,'Północ':yy>-4640}[side]
+            elif i==5:
+                na={'Zachód':xx<13670,'Wschód':xx>17460,'Południe':yy<-12665,'Północ':yy>-8920}[side]
+            else:
+                na={'Zachód':xx<2800,'Wschód':xx>7650,'Południe':yy<-8290 and xx>2800,'Północ':yy>-4640}[side]
+            if ii!=i or not na or gr not in 'GKT' and k_[:2] not in ('LN','KC') or k_ in ('KT15','KT16','KT17','P2','P4','P6'):continue
             t_=proj(xx,yy);r.wielokat(box(t_-(75 if k_[:2]=='GN' else 40),z_-40,t_+(75 if k_[:2]=='GN' else 40),z_+40),'E-GNIAZDO' if gr=='G' else 'O-OPRAWA' if gr=='L' else 'E-STEROWANIE')
             r.tekst(k_,(t_,z_+(95 if len(os_h)%2 else -95)),1.8,SK,tlo=True);os_h.add(k_);wys.append(z_)
-        if side=='Zachód':
+        if i==4 and side=='Zachód':
             import tapeta_204 as T4
             for kol_,p_ in T4.ksztalty():
                 if kol_ in (T4.KOL['lakier'],T4.KOL['felga'],T4.KOL['szyba']):r.lam(p_,'A-SCIANA-KRESK',zam=True)
+            r.linia((0,1222),(dl,1222),'A-SCIANA-KRESK')
+        if i==2 and side=='Wschód':
+            import tapeta_202 as T2
+            for kol_,p_ in T2.ksztalty():
+                if kol_ in (T2.KOL['sl_ciemny'],T2.KOL['sl_sredni'],T2.KOL['sl_jasny'],T2.KOL['krem'],T2.KOL['ksiezyc']):r.lam(p_,'A-SCIANA-KRESK',zam=True)
             r.linia((0,1222),(dl,1222),'A-SCIANA-KRESK')
     r.wymiary([0,dl],-230,SK,odn=0,j='mm')
     r.wymiary([*wys,round(wysok(0))],-370,SK,'y',0,j='mm',minseg=105)
@@ -146,7 +156,7 @@ def elewacja(r,i,pr,drugi=False):
     split=i not in (1,6)
     if drugi==3:
         r.rzutnia(510,95,315,151,(off+dl/2,1350),SK)
-        r.pt('05    /    '+pr['widok']+'    •    osprzęt i obrys grafiki',521,249,3,gr=True)
+        r.pt('05    /    '+pr['widok']+('    •    osprzęt i obrys grafiki' if i in (2,4) else '    •    osprzęt i wysokości'),521,249,3,gr=True)
         return
     if i in (1,7) and drugi:
         r.rzutnia(510,95,315,151,(off+dl/2,1350),SK)
@@ -246,6 +256,8 @@ def arkusz(i,typ):
             nazwa,lista=dodatkowe[i]
             elewacja(r,i,dict(widok=nazwa,elementy=lista),True)
         if i==4:elewacja(r,i,dict(widok='Zachód • tapeta, oparcie, łóżko',elementy=['C01','C07','C10']),3)
+        if i==2:elewacja(r,i,dict(widok='Wschód • tapeta, oparcie, łóżko',elementy=['D01','D07','D10']),3)
+        if i==5:elewacja(r,i,dict(widok='Zachód • łóżko, oparcie M10, szafka M07',elementy=['M01','M07','M10']),3)
     if typ=='IS':san(r,i)
     if typ=='IS' and i==3:
         for xx,yy,a,b in [(7860,-6900,7860,-6450),(11400,-8140,12100,-8140)]:

@@ -1,23 +1,23 @@
-# 2.02  /  Pokój córki • rysunek  /  PD10
+# 2.02  /  Pokój córki • pracownia artystyczna  /  PD10
 
 Wygenerowano z danych pokoju i PW IS. Propozycja do uzgodnień. X/Y w mm od osi 1/A, H od posadzki +3,23. Wysokości ujemne dotyczą warstw podłogi. Długości i kable z rev2/PD09 wymagają aktualnego pomiaru. Wspólne oznaczenia trasy przy reflektorach oznaczają jedno zasilanie szyny.
 
 ## Elektryka, automatyka i teletechnika
 
-KL17 i KL16 • pierwszy szyna, drugi cokół D04. PNO03 do LN03, bez załączania głównego światła. Lampka przy łóżku niezależna w GN37, lampka kreślarska po stronie przeciwnej do ręki piszącej.
+KL17 przy drzwiach i KL16 przy łóżku: szyna biała P02.1 i LED cokołu D04. PNO03 → LN03 nocne. Lampka stojąca na D07 zasilana z GN37 (bez wiercenia tapety). GN62 przy oknie i poduszce D12. Wszystkie gniazda H 300, włączniki H 1100.
 
 | ID | X | Y | H | Obwód | Sterowanie | Kabel | Typ | Baza m | Funkcja |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | P2 | 5600 | -8220 | 2120 | RP1-Q01 | stałe (czujnik meblowy) | C145 | YDYp 3×1,5 | 10 | Szafa • kontaktron lokalny i zasilacz 30 W |
-| P2.02.2 | 4330 | -5135 | 93 | RP1-Q02 | PWM1.CH3 | C355 | YDYp 3×2,5 (24 V DC) | 16 | Akcent w meblu • długość wg PD09 |
+| P2.02.2 | 4330 | -5135 | 93 | RP1-Q02 | PWM1.CH3 | C355 | YDYp 3×2,5 (24 V DC) | 16 | Akcent LED pod cokołem D04 • długość wg PD09 |
 | LN03 | 7665 | -6830 | 300 | RP1-Q01 | IO1.DO05 | C391 | YDYp 3×1,5 | 11 | Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K, przy łóżku; zasilanie z wyjścia DO [rev2] |
 | KL16 | 7665 | -6400 | 1100 | — (SELV 24 V z PS24) | k1→IO1.DI03; k2→PWM1.IN1 | C148 | U/UTP Cat.6 | 9 | Stacja 2-klaw. przy łóżku: k1 P02.1, k2 P2.02.2 |
 | KL17 | 5220 | -8304 | 1100 | — (SELV 24 V z PS24) | k1→IO1.DI04; k2→PWM1.IN2 | C149 | U/UTP Cat.6 | 9 | Stacja 2-klaw. • szyna i akcent |
 | PNO03 | 7665 | -7000 | 300 | — (SELV 24 V z PS24) | IO1.DI09 | C390 | U/UTP Cat.6 | 11 | Czujnik ruchu przypodłogowy 12–24 V, wąskie pole, wyjście NO → LN03 |
 | GN36 | 2785 | -6280 | 300 | RP1-Q05 | — | C146 | YDYp 3×2,5 | 14 | Biurko: 4 × 2P+Z |
 | GN37 | 7665 | -6660 | 300 | RP1-Q05 | — | C147 | YDYp 3×2,5 | 9 | Nocne: 2 × 2P+Z + USB-C PD |
-| GN62 | 3790 | -8304 | 300 | RP1-Q05 | — | C399 | YDYp 3×2,5 | 5 | Podwójne przy wejściu |
-| GN73 | 5335 | -4619 | 300 | RP1-Q05 | — | C410 | YDYp 3×2,5 | 7 | Podwójne, ściana północna |
+| GN62 | 3790 | -8304 | 300 | RP1-Q05 | — | C399 | YDYp 3×2,5 | 5 | Podwójne przy kąciku chillout i wejściu |
+| GN73 | 5335 | -4619 | 300 | RP1-Q05 | — | C410 | YDYp 3×2,5 | 7 | Podwójne, ściana północna między D04 i D11 |
 | TS12 | 5200 | -8304 | 1500 | — (24 V z LS) | → LS03 strefa Z1 (sterujący) | C287 | YTKSY 2×2×0,8 | 12 | Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z1 (2.02) [rev2] |
 | KT15 | 2670 | -7410 | 2130 | — (SATEL) | Z15 | C250 | YTKSY 2×2×0,5 | 11 | Kontaktron O8 • górny profil |
 | LAN04 | 2785 | -6540 | 300 | — | SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby) | C211 C212 | U/UTP Cat.6 | 12 | Biurko, dwa niezależne porty. |
@@ -68,7 +68,7 @@ Moc całej posadzki z dojściami 670 W, straty pokoju 526 W.
 
 [Arkusze](../../Instalacje_PD11.pdf) · [Osie i podejścia](../../Obliczenia_PD11.xlsx). Warianty urządzeń wymagają uzgodnienia.
 
-Nawiew obok wejścia odsunięty od szafy. Rozdzielić strugę ku O8 i w środek pokoju, poza poduszką i fotelem. GN36 oraz dwa porty LAN04 pod blatem na H 300. Zasilacz szafy za rewizją górnego pola.
+Nawiew N-2.02 przesunięty 60 cm na zachód (P-238), poza TS12 i łóżkiem. Luźna wielka poducha D12 przy oknie O8 nie blokuje pętli CO03.02 ani dolnego pola O8 (H 900). D02 kotwić do ściany po pomiarze wnęki. GN36 i LAN04 pod blatem na H 300.
 
 | Terminal | PW XY | PD10 XY | m³/h | Przewody |
 | --- | --- | --- | --- | --- |

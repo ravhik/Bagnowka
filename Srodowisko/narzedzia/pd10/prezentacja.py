@@ -14,8 +14,8 @@ DECYZJE = {
     6:'Wstrzymać zakup T04 do próby montażu i oceny stropu. Sprawdzić dostęp serwisowy do W17 nad lustrem.',
     7:'Sprawdzić szablonem wniesienie Q600. Potwierdzić warstwę pod krokwiami na rury Ø90.',
 }
-PARY={1:('Okno','Hol'),2:('Nauka','Lozko'),3:('Blat','Sauna'),4:('Tapeta','Szafa'),
-      5:('Nauka','Wejscie'),6:('Wejscie','W17'),7:('Zabudowa','Calosc')}
+PARY={1:('Okno','Hol'),2:('Nauka','Oparcie'),3:('Blat','Sauna'),4:('Tapeta','Szafa'),
+      5:('Calosc','Oparcie'),6:('Wejscie','W17'),7:('Zabudowa','Calosc')}
 POKOJE={i:yaml.safe_load((r/'pokoj.yaml').read_text('utf8')) for i,r in sorted(DIR.items())}
 W=load_workbook(POD/'Zestawienia_PD10.xlsx',data_only=True)
 D=pdf.open()
@@ -51,6 +51,7 @@ wiz=OUT/'Wizualizacje'
 for f in [OUT/'IFC/Bagnowka_PD10.ifc',wiz/'Poddasze_PD10.blend',OUT/'Kontrola/IFC.json']:
     shutil.copy2(f,modele/f.name)
 shutil.copy2(OUT/'Tapeta/Tapeta_2.04_druk_1-10.pdf',DIR[4]/'02_wnetrze/Tapeta_2.04_druk_1-10.pdf')     # P-255
+shutil.copy2(OUT/'Tapeta/Tapeta_2.02_druk_1-10.pdf',DIR[2]/'02_wnetrze/Tapeta_2.02_druk_1-10.pdf')     # P-261
 for f in sorted(wiz.glob('*.png')):
     i=int(f.name[:2])
     if i==0:

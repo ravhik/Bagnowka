@@ -32,21 +32,23 @@ def mat(k):
   trans=nodes.new('ShaderNodeBsdfTransparent');mix=nodes.new('ShaderNodeMixShader')
   bs.inputs['Metallic'].default_value=.9;bs.inputs['Roughness'].default_value=.045;mix.inputs[0].default_value=.93 if k=='szyba' else .8
   link(bs.outputs[0],mix.inputs[1]);link(trans.outputs[0],mix.inputs[2]);link(mix.outputs[0],nodes.get('Material Output').inputs[0])
- if k=='TAPETA204':
+ if k in ('TAPETA204','TAPETA202'):
   co=nodes.new('ShaderNodeTexCoord');sx=nodes.new('ShaderNodeSeparateXYZ');cx=nodes.new('ShaderNodeCombineXYZ');im=nodes.new('ShaderNodeTexImage')
-  im.image=b.data.images.load(str(O/'Tapeta/Tapeta_2.04.png'));link(co.outputs['Object'],sx.inputs[0])
+  im.image=b.data.images.load(str(O/('Tapeta/Tapeta_2.04.png' if k=='TAPETA204' else 'Tapeta/Tapeta_2.02.png')));link(co.outputs['Object'],sx.inputs[0])
   for j,(p0,dl) in enumerate([(-8.304,3.686),(0,2.5)]):
-   q=nodes.new('ShaderNodeMapRange');q.inputs['From Min'].default_value=p0;q.inputs['From Max'].default_value=p0+dl;link(sx.outputs[j+1],q.inputs['Value']);link(q.outputs[0],cx.inputs[j])
+   q=nodes.new('ShaderNodeMapRange');q.inputs['From Min'].default_value=p0;q.inputs['From Max'].default_value=p0+dl
+   if k=='TAPETA202' and j==0:q.inputs['To Min'].default_value=1.0;q.inputs['To Max'].default_value=0.0
+   link(sx.outputs[j+1],q.inputs['Value']);link(q.outputs[0],cx.inputs[j])
   link(cx.outputs[0],im.inputs[0]);link(im.outputs[0],bs.inputs['Base Color']);bs.inputs['Roughness'].default_value=.8
  if k=='swiatlo':bs.inputs['Emission Color'].default_value=(1,.72,.44,1);bs.inputs['Emission Strength'].default_value=4
- if k in ('metal','ocynk','lustro','ekran','mosiadz'):
-  bs.inputs['Metallic'].default_value=1 if k=='lustro' else .56;bs.inputs['Roughness'].default_value=.04 if k=='lustro' else .29
- if k in ('dab','olcha','parkiet','kamien','tynk','korek','len','guma','dab_j','tapicer') or k.startswith('akcent'):
+ if k in ('metal','ocynk','lustro','ekran','mosiadz','uchwyt_2'):
+  bs.inputs['Metallic'].default_value=1 if k=='lustro' else .72 if k=='uchwyt_2' else .56;bs.inputs['Roughness'].default_value=.04 if k=='lustro' else .28 if k=='uchwyt_2' else .29
+ if k in ('dab','olcha','parkiet','kamien','tynk','korek','len','guma','dab_j','dab_j2','dab_j5','tapicer','tapicer2','tapicer5','fiolet_c','lawenda','wrzos','lila_j','krem_2','krem_5','fotel2','fotel5','bez_c','bez_j') or k.startswith('akcent'):
   co=nodes.new('ShaderNodeTexCoord');vec=co.outputs['Object'];tex=nodes.new('ShaderNodeTexNoise');tex.inputs['Scale'].default_value=9 if k=='kamien' else 170;link(vec,tex.inputs[0]);f=tex.outputs[0]
-  if k in ('dab','olcha','parkiet','dab_j'):
+  if k in ('dab','olcha','parkiet','dab_j','dab_j2','dab_j5'):
    im=nodes.new('ShaderNodeTexImage');im.image=b.data.images.load(str(R/'Srodowisko/biblioteka/zewnetrzne/polyhaven/oak_veneer_01/oak_veneer_01_diff_2k.jpg'),check_existing=True);im.projection='BOX'
    sc=nodes.new('ShaderNodeVectorMath');sc.operation='SCALE';sc.inputs['Scale'].default_value=.58;link(vec,sc.inputs[0]);link(sc.outputs[0],im.inputs[0]);f=im.outputs[0]
-  mix=nodes.new('ShaderNodeMixRGB');mix.inputs[0].default_value=.2 if k=='dab_j' else .43 if k in ('dab','olcha','parkiet') else .09;mix.inputs[1].default_value=c;link(f,mix.inputs[2]);color=mix.outputs[0]
+  mix=nodes.new('ShaderNodeMixRGB');mix.inputs[0].default_value=.2 if k in ('dab_j','dab_j2','dab_j5') else .43 if k in ('dab','olcha','parkiet') else .09;mix.inputs[1].default_value=c;link(f,mix.inputs[2]);color=mix.outputs[0]
   if k in ('parkiet','kamien'):
    br=nodes.new('ShaderNodeTexBrick');link(vec,br.inputs[0]);br.inputs['Scale'].default_value=1; br.inputs['Brick Width'].default_value=1.292 if k=='parkiet' else 1.2;br.inputs['Row Height'].default_value=.193 if k=='parkiet' else .6;br.inputs['Mortar Size'].default_value=.001
    if k=='kamien':br.offset=0
@@ -84,6 +86,8 @@ for k,(i,g,x,y,z,*_) in Y['punkty'].items():
  o.location=(x/1000+dx,y/1000+(.08 if y<-9500 else -.08) if i==1 else y/1000,z/1000-.04)
 
 a=b.data.lights.new('KC204','AREA');a.shape='DISK';a.size=.1;a.color=(1,.62,.3);lights.append((a,2.2));add(b.data.objects.new('KC204',a)).location=(12.6,-6.292,.69)     # P-256: lampka stojąca na C07
+a=b.data.lights.new('KC202','AREA');a.shape='DISK';a.size=.12;a.color=(1,.66,.38);lights.append((a,2.4));add(b.data.objects.new('KC202',a)).location=(7.53,-6.315,.70)    # 2.02: lampka ceramiczna na D07
+a=b.data.lights.new('KC205','AREA');a.shape='DISK';a.size=.12;a.color=(1,.66,.38);lights.append((a,2.4));add(b.data.objects.new('KC205',a)).location=(13.809,-10.855,.69)  # 2.05: lampka stojąca na M07
 sa=b.data.lights.new('Sa1','AREA');sa.shape='RECTANGLE';sa.size=1.5;sa.size_y=.03;sa.energy=10;sa.color=(1,.6,.32);so=add(b.data.objects.new('Sa1',sa));so.location=(8.9,-7.59,.8);so.rotation_euler.x=1.15
 for name,loc,aim,w,z in [('Lustro',(7.902,-6.31,1.49),(8.64,-6.31,1.39),.72,7),('Półka',(11.735,-6.76,1.29),(11.65,-6.76,.94),.48,2),('Cokół',(8.23,-6.31,.27),(8.37,-6.31,.05),.86,2)]:
  a=b.data.lights.new(name,'AREA');a.shape='RECTANGLE';a.size=w;a.size_y=.04;a.energy=z;a.color=(1,.76,.53);lights.append((a,z))
@@ -142,6 +146,13 @@ cams['06_Gra']=((12.64,-13.44,1.63),(11.48,-12.1,.88))
 cams['06_Widok']=((14.295,-15.92,1.85),(13.53,-17.16,1.62))
 cams['05_Szuflady']=((15.33,-10.65,1.24),(16.98,-11.28,.8))
 cams['02_Szyna']=((3.11,-5.52,1.31),(5.63,-7.12,2.1))
+cams['02_Szafa']=((6.10,-5.35,1.45),(6.45,-8.10,1.22))
+cams['02_Szafa_Otwarte']=cams['02_Szafa']
+cams['02_Calosc']=((7.30,-5.75,1.46),(3.85,-7.65,.95))
+cams['02_Oparcie']=((5.05,-7.45,1.44),(7.35,-5.25,.95))
+cams['02_Tapeta']=((4.25,-6.65,1.46),(7.66,-6.50,1.32))
+cams['02_Kacik']=((5.40,-6.20,1.38),(3.05,-7.75,.62))
+cams['02_Wieczor']=((4.15,-7.15,1.48),(7.25,-6.15,1.10))
 cams['04_Szyna']=((17.05,-5.59,1.27),(14.43,-7.17,2.07))
 cams['04_Szafa']=((14.75,-5.35,1.45),(14.5,-8.0,1.2))
 cams['04_Szafa_Otwarte']=cams['04_Szafa']
@@ -152,6 +163,11 @@ cams['04_Oparcie']=((14.75,-7.35,1.45),(12.6,-5.2,.95))
 cams['04_Wieczor']=((15.9,-7.1,1.5),(12.9,-6.2,1.1))
 cams['04_Tapeta']=((15.75,-6.55,1.45),(12.3,-6.5,1.3))
 cams['05_Szyna']=((17.0,-11.08,1.32),(14.66,-9.62,2.04))
+cams['05_Calosc']=((14.10,-12.15,1.52),(16.55,-9.25,1.05))
+cams['05_Szafa']=((16.35,-11.45,1.44),(16.45,-8.55,1.24))
+cams['05_Szafa_Otwarte']=cams['05_Szafa']
+cams['05_Oparcie']=((15.95,-9.75,1.44),(14.15,-12.15,.95))
+cams['05_Wieczor']=((16.05,-9.85,1.46),(14.15,-11.65,1.02))
 cams['01_OknoB']=cams['01_Okno']
 cams['03_WannaA']=cams['03_Wanna']
 cams['01_Hol_Noc']=cams['01_Hol']
@@ -195,7 +211,7 @@ def state(k):
  for a,e in lights:
   n=a.name;low=n.startswith(('KN','LN','KC'))
   mult=(1 if low else 0) if k.endswith('_Noc') else 0 if low else (.8 if n=='K7' else .2 if n.startswith(('K6','ŁP','P5','P02.1','P3')) else .54 if 'Nauka' in k else 0) if night else .70
-  if n=='KC204':mult=1.6 if night else .5
+  if n in ('KC204','KC202','KC205'):mult=1.6 if night else .5
   a.energy=e*mult
  sa.energy=0 if k.endswith('_Noc') else 9
  mats['swiatlo'].node_tree.nodes.get('Principled BSDF').inputs['Emission Strength'].default_value=.06 if k.endswith('_Noc') else 3.5

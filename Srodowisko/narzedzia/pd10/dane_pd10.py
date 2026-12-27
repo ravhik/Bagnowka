@@ -19,7 +19,11 @@ def scal(y):
     y['sufity_lokalne'][7] = [0, 0, 0, 0, 9999]     # P-251: pole pod dawny wywiew W-2.07 (H 1640 przy drzwiach) zbędne, zawór jest w ścianie-szafie (P-252)
     y['slup'] = baza['dach']['slupki']['Sd-2'][2]
     from pokoj_204 import PALETA
+    from pokoj_202 import PALETA as PALETA2
+    from pokoj_205 import PALETA as PALETA5
     y['paleta'].update(PALETA)
+    y['paleta'].update(PALETA2)
+    y['paleta'].update(PALETA5)
     for i, p in pokoje.items():
         assert p['pomieszczenie']==f'2.0{i}' and p['rewizja']=='PD10'
         assert not y['osie'].keys() & p['punkty'].keys()

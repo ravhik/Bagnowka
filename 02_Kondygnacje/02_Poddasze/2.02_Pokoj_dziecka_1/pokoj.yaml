@@ -1,17 +1,20 @@
 pomieszczenie: '2.02'
-nazwa: Pokój córki • rysunek
+nazwa: Pokój córki • pracownia artystyczna
 kondygnacja: Poddasze
 rewizja: PD10
 status: Do akceptacji • koordynacja, bez zgody na realizację
 meble:
-  D01: [sen, 5500, -6180, 2090, 1480, 920, E, TARVA 202.499.43 • materac 140 × 200 i stelaż, 1850]
-  D02: [szafa, 5360, -8295, 2200, 620, 2370, N, Garderoba i szuflady, 7400]
-  D03: [biurko, 2800, -6800, 740, 1630, 740, E, Pracownia rysunku, 1850]
-  D04: [powrot, 3540, -5170, 1630, 520, 740, S, Papier i pastele • 4 szuflady, 4200]
-  D05: [naroznik, 2800, -5170, 740, 520, 740, S, Łącznik L pod skosem, 480]
-  D07: [noc, 7240, -6560, 350, 360, 450, W, Szafka nocna, 490]
-  D08: [fotel, 3690, -6370, 570, 570, 920, W, Fotel obrotowy, 850]
-  D09: [dywan, 4420, -7300, 2300, 1280, 12, S, Tkanie • glina, 750]
+  D01: [sen, 5500, -6180, 2090, 1480, 600, E, Rama bez zagłówka • jasny dąb • materac 140 × 200, 1700]
+  D02: [szafa, 5360, -8295, 2300, 620, 2488, N, Szafa 3-mod. do sufitu • 2×840 (półki / wieszak + 4 szuflady) + 580 długie sukienki, 8900]
+  D03: [biurko, 2800, -6800, 740, 1630, 740, E, Biurko artystyczne • blat jasny dąb • tablet i półka galeryjna, 2400]
+  D04: [powrot, 3540, -5170, 1630, 520, 740, S, Komoda plastyczna A3 • 4 szuflady • biały mat + jasny dąb, 4200]
+  D05: [naroznik, 2800, -5170, 740, 520, 740, S, Łącznik L pod skosem • jasny dąb, 480]
+  D07: [noc, 7305, -6560, 350, 360, 450, W, Szafka nocna • biały mat • lampka stojąca, 640]
+  D08: [fotel, 3690, -6370, 570, 570, 920, W, Fotel obrotowy • szary, 850]
+  D09: [dywan, 4250, -7550, 2400, 1550, 12, S, Niskie runo • miękki wrzosowy fiolet, 790]
+  D10: [oparcie, 7602, -6195, 62, 1514, 1100, E, Oparcie tapicerowane za poduszkami • pokrowce zdejmowane • wrzosowy fiolet, 1300]
+  D11: [oparcie, 5480, -4681, 2184, 62, 1100, S, Oparcie tapicerowane wzdłuż łóżka • pokrowce zdejmowane • wrzosowy fiolet, 1700]
+  D12: [poducha, 2860, -8020, 920, 920, 260, E, Wielka poducha podłogowa do siedzenia przy oknie O8 • Ø92 × 26 • głęboki fiolet, 340]
 wentylacja:
   N-2.02: [4300, -7590]
 punkty:
@@ -28,7 +31,7 @@ punkty:
     obwod: RP1-Q02
     ster: PWM1.CH3
     kabel: [C355, 'YDYp 3×2,5 (24 V DC)', '16']
-    funkcja: Akcent w meblu • długość wg PD09
+    funkcja: Akcent LED pod cokołem D04 • długość wg PD09
   LN03:
     xyz: [7665, -6830, 300]
     grupa: L
@@ -89,14 +92,14 @@ punkty:
     obwod: RP1-Q05
     ster: —
     kabel: [C399, 'YDYp 3×2,5', '5']
-    funkcja: Podwójne przy wejściu
+    funkcja: Podwójne przy kąciku chillout i wejściu
   GN73:
     xyz: [5335, -4619, 300]
     grupa: G
     obwod: RP1-Q05
     ster: —
     kabel: [C410, 'YDYp 3×2,5', '7']
-    funkcja: Podwójne, ściana północna
+    funkcja: Podwójne, ściana północna między D04 i D11
     bylo_PD09: [5210, -4619, 970]
     cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   TS12:
@@ -173,14 +176,10 @@ punkty:
     funkcja: SLV PURI • GU10 TE 3000 K • f
     oprawa: [620, 7.0, 3000 K, ≥ 90, IP20]
 projekt:
-  temat: Rysunek przy oknie, sen po przeciwnej stronie
-  wykonczenie: 'D03 i D04 tworzą L z miejscem na formaty A3. Wyższe pudła przy skosie poza linią wzroku. F4, pionowy dąb F2 i glina #B97662 w
-    tekstyliach. D02 dzielić na cztery pola po 550.'
-  scenariusz: Przy wysunięciu D04 o 420 pozostawić krzesło na osi ekranu. Do O8 dojście od strony drzwi. Zawias od południa, ogranicznik przed
-    D03. Dla nastolatki drugi ekran na ramieniu, bez przesuwania łóżka.
-  sterowanie: KL17 i KL16 • pierwszy szyna, drugi cokół D04. PNO03 do LN03, bez załączania głównego światła. Lampka przy łóżku niezależna w GN37,
-    lampka kreślarska po stronie przeciwnej do ręki piszącej.
-  koordynacja: Nawiew obok wejścia odsunięty od szafy. Rozdzielić strugę ku O8 i w środek pokoju, poza poduszką i fotelem. GN36 oraz dwa porty
-    LAN04 pod blatem na H 300. Zasilacz szafy za rewizją górnego pola.
-  widok: Zachód • blat i skos
-  elementy: [D03, D05, D08]
+  temat: Pracownia artystyczna i kącik chillout w odcieniach fioletu
+  wykonczenie: 'Kotkowa tapeta 3686 × 2500 w lawendzie i śliwce, do H 1215 spokojny dół. Szafa 3-mod. D02 i komoda D04 biały mat, uchwyty szampański mosiądz. Blaty, półka i rama łóżka w jasnym dębie jak podłoga. Oparcia D10/D11 wrzosowy fiolet, wielka poducha D12 głęboki fiolet, fotel D08 szary. Szyna sufitowa biała.'
+  scenariusz: 'Prace plastyczne i malowanie na L-blacie D03/D04 z szufladami na formaty A3, wystawka na półce galeryjnej. Relaks i czytanie przy oknie O8 na wielkiej poduszce podłogowej D12 (Ø92 × 26). Szafa D02: 2×840 z 4 szufladami (półki i wieszak) + 580 pełnej wysokości na długie sukienki.'
+  sterowanie: 'KL17 przy drzwiach i KL16 przy łóżku: szyna biała P02.1 i LED cokołu D04. PNO03 → LN03 nocne. Lampka stojąca na D07 zasilana z GN37 (bez wiercenia tapety). GN62 przy oknie i poduszce D12. Wszystkie gniazda H 300, włączniki H 1100.'
+  koordynacja: 'Nawiew N-2.02 przesunięty 60 cm na zachód (P-238), poza TS12 i łóżkiem. Luźna wielka poducha D12 przy oknie O8 nie blokuje pętli CO03.02 ani dolnego pola O8 (H 900). D02 kotwić do ściany po pomiarze wnęki. GN36 i LAN04 pod blatem na H 300.'
+  widok: Zachód • pracownia i poducha D12
+  elementy: [D03, D05, D08, D12]

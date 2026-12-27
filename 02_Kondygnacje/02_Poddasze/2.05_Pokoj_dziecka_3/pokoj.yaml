@@ -1,16 +1,19 @@
 pomieszczenie: '2.05'
-nazwa: Pokój syna • zabawa
+nazwa: Pokój syna • zabawa i nauka
 kondygnacja: Poddasze
 rewizja: PD10
 status: Do akceptacji • koordynacja, bez zgody na realizację
 meble:
-  M01: [sen, 13705, -12630, 2090, 1480, 920, W, TARVA • dłuższy bok przy SP07 i zagłówek przy SP06, 1850]
-  M02: [szafa, 15640, -8850, 1770, 620, 2320, S, Garderoba we wnęce, 6100]
-  M04: [biurko, 16740, -11890, 720, 1670, 740, W, Prosty dębowy blat • szuflady przy południowym końcu, null]
+  M01: [sen, 13721, -12601, 2090, 1480, 600, W, Rama bez zagłówka • jasny dąb • materac 140 × 200, 1700]
+  M02: [szafa, 15605, -8870, 1870, 650, 2488, S, Szafa na całą wnękę do sufitu • 660 wieszak • 660 półki • 510 same półki • 4 szuflady, 8200]
+  M04: [biurko, 16735, -11940, 740, 1800, 740, W, Biurko 180 × 74 • blat jasny dąb • 3 szuflady biały mat • półka dębowa nad blatem, 3200]
   M06: [gk, 16290, -12682, 1185, 692, 0, N, Obudowa Sd-2 w osi PW K. Rewizja od strony wolnego boku., null]
-  M08: [fotel, 16060, -11070, 570, 570, 920, E, Fotel obrotowy, 850]
-  M09: [dywan, 13990, -11065, 1970, 1290, 12, S, Tkanie • błękit, 490]
-  M07: [noc, 13700, -11130, 350, 380, 450, E, Przy zachodnim wezgłowiu, null]
+  M07: [noc, 13689, -11100, 350, 360, 450, E, Szafka nocna • biały mat • lampka stojąca, 640]
+  M08: [fotel, 16050, -11070, 570, 570, 920, E, Fotel obrotowy • ciepły beż, 850]
+  M09: [dywan, 13980, -11040, 2150, 1500, 12, S, Niskie runo • ciepły piaskowy beż, 750]
+  M10: [oparcie, 13655, -12620, 62, 1514, 1100, W, Oparcie tapicerowane za poduszkami • pokrowce zdejmowane • ciepły beż, 1300]
+  M11: [oparcie, 13655, -12682, 2156, 62, 1100, N, Oparcie tapicerowane wzdłuż łóżka • pokrowce zdejmowane • ciepły beż, 1700]
+  M12: [poducha, 16880, -10050, 500, 500, 170, W, Poducha podłogowa przy oknie O8 • Ø50 × 17 • karmelowy beż z kremową lamówką, 120]
 wentylacja:
   N-2.05: [15100, -9140]
 punkty:
@@ -20,7 +23,7 @@ punkty:
     obwod: RP1-Q03
     ster: stałe (czujnik meblowy)
     kabel: [C171, 'YDYp 3×1,5', '15']
-    funkcja: Szafa • kontaktron lokalny i zasilacz 30 W
+    funkcja: Szafa • kontaktrony trzech drzwi i zasilacz 30 W
   LN05:
     xyz: [13655, -10480, 300]
     grupa: L
@@ -163,13 +166,10 @@ punkty:
     funkcja: SLV PURI • GU10 TE 3000 K • f
     oprawa: [620, 7.0, 3000 K, ≥ 90, IP20]
 projekt:
-  temat: Zabawa w środku, biurko przy O8
-  wykonczenie: 'Błękit #758FA3 na wymiennych tekstyliach. M02 w całości we wnęce. Zabawki nisko, ciężkie elementy na dole, ograniczniki szuflad
-    i kotwienie do uzgodnienia. M06 osłania słup w położeniu K-4.'
-  scenariusz: Do M02 dojście przy otwartym skrzydle. Fotel nie stoi na torze szuflad przy końcu M04. Na start regulowane siedzisko i podnóżek.
-    Z czasem monitor na ramieniu bez przebudowy osprzętu. O8 zawias północny z ogranicznikiem.
-  sterowanie: KL22 i KL21 • szyna. PNO05 do LN05, P6 lokalnie z drzwi szafy. Gniazda z przesłonami. GN41, LAN06 i GN69 pod blatem na H 300, poza szufladami. Bez przewodów na dywanie.
-  koordynacja: Nawiew obok M02, na poziomym pasie po stronie O8. Kierunek do otwartej strefy, nie w stronę poduszki. Czujnik TS15 oddzielony wysokością
-    od przycisku. SP06 jest nośna, bez bruzd pod zestawy.
-  widok: Wschód • biurko i osłona Sd-2
-  elementy: [M04, M06, M08]
+  temat: Pokój w ciepłym beżu • zabawa i nauka (spójny z 2.04)
+  wykonczenie: 'Ciepły piaskowy i karmelowy beż na tekstyliach, panelach M10/M11, dywanie M09, fotelu M08 i poduszce M12. Szafa M02, szuflady M04 i szafka M07 biały mat, uchwyty czarne. Łóżko M01, blat i półka jasny dąb jak podłoga. Szyna P5 biała.'
+  scenariusz: 'Zabawa na dużym beżowym dywanie w środku pokoju i czytanie na poduszce M12 przy oknie O8. Szafa M02 jak w 2.04: dwa szersze segmenty 660 (wieszak i półki + po 2 szuflady) oraz węższy 510 z samymi półkami. Biurko 180 × 74 z 3 białymi szufladami na południu i dębową półką nad blatem; fotel nie koliduje z szufladami.'
+  sterowanie: 'KL22 przy drzwiach i KL21 nad szafką nocną: biała szyna P5. PNO05 do LN05 nocne. Lampka nocna stojąca na M07 zasilana z GN42 (bez kinkietu w ścianie). P6 z kontaktronami 3 drzwi szafy. GN41, LAN06 i GN69 pod blatem M04 na H 300, wszystkie poza szufladami. Wszystkie gniazda H 300, włączniki H 1100.'
+  koordynacja: 'Nawiew N-2.05 przed M02 skierować ku otwartej strefie, nie na poduszkę. Szafę M02 zamówić po pomiarze wnęki (czoło 15 mm za ościeżem O8); nie kotwić w podłodze. Rewizja słupa Sd-2 dostępna z wolnego boku M06 (luz 50 mm do blatu M04). SP06 jest nośna, bez bruzd pod zestawy.'
+  widok: Wschód • biurko M04, półka, osłona Sd-2 i poducha M12
+  elementy: [M04, M06, M08, M12]

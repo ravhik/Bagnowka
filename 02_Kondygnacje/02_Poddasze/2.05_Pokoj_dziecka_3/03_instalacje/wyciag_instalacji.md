@@ -1,14 +1,14 @@
-# 2.05  /  Pokój syna • zabawa  /  PD10
+# 2.05  /  Pokój syna • zabawa i nauka  /  PD10
 
 Wygenerowano z danych pokoju i PW IS. Propozycja do uzgodnień. X/Y w mm od osi 1/A, H od posadzki +3,23. Wysokości ujemne dotyczą warstw podłogi. Długości i kable z rev2/PD09 wymagają aktualnego pomiaru. Wspólne oznaczenia trasy przy reflektorach oznaczają jedno zasilanie szyny.
 
 ## Elektryka, automatyka i teletechnika
 
-KL22 i KL21 • szyna. PNO05 do LN05, P6 lokalnie z drzwi szafy. Gniazda z przesłonami. GN41, LAN06 i GN69 pod blatem na H 300, poza szufladami. Bez przewodów na dywanie.
+KL22 przy drzwiach i KL21 nad szafką nocną: biała szyna P5. PNO05 do LN05 nocne. Lampka nocna stojąca na M07 zasilana z GN42 (bez kinkietu w ścianie). P6 z kontaktronami 3 drzwi szafy. GN41, LAN06 i GN69 pod blatem M04 na H 300, wszystkie poza szufladami. Wszystkie gniazda H 300, włączniki H 1100.
 
 | ID | X | Y | H | Obwód | Sterowanie | Kabel | Typ | Baza m | Funkcja |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| P6 | 15900 | -8420 | 2110 | RP1-Q03 | stałe (czujnik meblowy) | C171 | YDYp 3×1,5 | 15 | Szafa • kontaktron lokalny i zasilacz 30 W |
+| P6 | 15900 | -8420 | 2110 | RP1-Q03 | stałe (czujnik meblowy) | C171 | YDYp 3×1,5 | 15 | Szafa • kontaktrony trzech drzwi i zasilacz 30 W |
 | LN05 | 13655 | -10480 | 300 | RP1-Q03 | IO2.DO04 | C395 | YDYp 3×1,5 | 11 | Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K, przy łóżku; zasilanie z wyjścia DO [rev2] |
 | KL21 | 13655 | -10940 | 1100 | — (SELV 24 V z PS24) | k1→IO2.DI04 | C174 | U/UTP Cat.6 | 9 | Przycisk 1-klaw. przy łóżku: P5 |
 | KL22 | 13655 | -10100 | 1100 | — (SELV 24 V z PS24) | k1→IO2.DI05 | C175 | U/UTP Cat.6 | 10 | Stacja 1-klaw. • szyna |
@@ -66,7 +66,7 @@ Moc całej posadzki z dojściami 579 W, straty pokoju 410 W.
 
 [Arkusze](../../Instalacje_PD11.pdf) · [Osie i podejścia](../../Obliczenia_PD11.xlsx). Warianty urządzeń wymagają uzgodnienia.
 
-Nawiew obok M02, na poziomym pasie po stronie O8. Kierunek do otwartej strefy, nie w stronę poduszki. Czujnik TS15 oddzielony wysokością od przycisku. SP06 jest nośna, bez bruzd pod zestawy.
+Nawiew N-2.05 przed M02 skierować ku otwartej strefie, nie na poduszkę. Szafę M02 zamówić po pomiarze wnęki (czoło 15 mm za ościeżem O8); nie kotwić w podłodze. Rewizja słupa Sd-2 dostępna z wolnego boku M06 (luz 50 mm do blatu M04). SP06 jest nośna, bez bruzd pod zestawy.
 
 | Terminal | PW XY | PD10 XY | m³/h | Przewody |
 | --- | --- | --- | --- | --- |
