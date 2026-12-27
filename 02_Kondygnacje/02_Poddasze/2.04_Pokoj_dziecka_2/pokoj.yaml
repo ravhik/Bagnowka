@@ -5,7 +5,7 @@ rewizja: PD10
 status: Do akceptacji • koordynacja, bez zgody na realizację
 meble:
   C01: [sen, 12382, -6180, 2090, 1480, 600, W, Rama bez zagłówka • jasny dąb • materac 140 × 200, 1700]
-  C02: [szafa, 13656, -8746, 1797, 668, 2488, N, Szafa na całą wnękę • 2 moduły • wieszak i półki • 4 szuflady, 7900]
+  C02: [szafa, 13656, -8746, 1797, 668, 2488, N, Szafa na całą wnękę • 640 wieszak • 640 półki • 477 same półki • 4 szuflady, 7900]
   C03: [biurko, 16720, -6800, 740, 1700, 740, W, 'Biurko, blat jasny dąb, stelaż z regulacją 620–760, pokazany 740', 2400]
   C04: [powrot, 15420, -5100, 1300, 450, 740, S, Szuflady na klocki • kolor szafy • blat jasny dąb, 3700]
   C05: [naroznik, 16720, -5100, 740, 450, 740, S, Łącznik L pod skosem, 480]
@@ -25,7 +25,7 @@ punkty:
     obwod: RP1-Q03
     ster: stałe (czujnik meblowy)
     kabel: [C165, 'YDYp 3×1,5', '13']
-    funkcja: Szafa • kontaktron lokalny i zasilacz 30 W
+    funkcja: Szafa • kontaktrony trzech drzwi i zasilacz 30 W
   P2.04.2:
     xyz: [15025, -5060, 1100]
     grupa: L
@@ -155,9 +155,9 @@ projekt:
   temat: Pokój konstruktora i małego kierowcy
   wykonczenie: 'Tapeta z Lamborghini 3686 × 2500, do H 1220 gładka jasnoszara. Szafa i szuflady białe mat, uchwyty czarne. Witryna IKEA RUDSTA antracyt. Blaty i łóżko w jasnym
     dębie jak podłoga. Oparcia szaroniebieskie, poducha granat. Lampy sufitowe białe.'
-  scenariusz: 'Klocki w szufladach C04, modele w witrynie C06. Czytanie na poduszce C12 przy oknie. Szafa C02: moduł z wieszakiem i moduł z półkami, na dole cztery szuflady. Biurko
+  scenariusz: 'Klocki w szufladach C04, modele w witrynie C06. Czytanie na poduszce C12 przy oknie. Szafa C02: wieszak, półki i wąski segment z samymi półkami. Biurko
     około 640 dla dziecka 9 lat, potem wyżej.'
-  sterowanie: 'KL20 przy drzwiach i KL19 przy łóżku: szyna i witryna. Lampka nocna stoi na szafce, włącznik na przewodzie, zasilanie z GN40. P4 z kontaktronem w szafie.
+  sterowanie: 'KL20 przy drzwiach i KL19 przy łóżku: szyna i witryna. Lampka nocna stoi na szafce, włącznik na przewodzie, zasilanie z GN40. P4 z kontaktronami w drzwiach szafy.
     Wszystkie gniazda H 300, włączniki H 1100.'
   koordynacja: Nawiew przed C02 skierować wzdłuż sufitu. C06 i C02 kotwić do ściany, nie do podłogi. Szafę zamówić po pomiarze wnęki. Wersja P-110 bez O10c i OKD03 wymaga
     uzgodnienia z PB. Pozostawienie okna wymaga przywrócenia kontaktronu.

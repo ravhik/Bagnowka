@@ -59,8 +59,9 @@ def pole(a):
 def minH(g,i):
  return min(H(x,y,i) for p in wiel(g) for x,y in p.segmentize(30).exterior.coords)
 def fmt(a):return ' × '.join(str(round(t)) for t in a)
+SKRZ={'C02':[(20,497),(497,1137),(1137,1777)]} if pd10 else {}      # P-259: skrzydła od zachodu, odcinki od lewej krawędzi szafy
 def nmod(k):
- a=M[k];return {'D02':4,'C02':3,'M02':3,'C04':3,'G02':3,'H03':3,'H06':1,'H07':1,'A06':1,'U3':3,'M05':1,**({'C07':1,'C02':4,'C04':2} if pd10 else {})}.get(k,2)
+ a=M[k];return {'D02':4,'C02':3,'M02':3,'C04':3,'G02':3,'H03':3,'H06':1,'H07':1,'A06':1,'U3':3,'M05':1,**({'C07':1,'C04':2} if pd10 else {})}.get(k,2)
 def typ(k):
  a=M[k];return a[1] in ('siedzisko','oslona','komoda','szafa','powrot','niska','umywalka','zrzut','noc') 
 cuts=[]
@@ -221,35 +222,38 @@ def make(k):
   for j in range(5):cyl(158,123+j*121,403,619,39,'mech');cyl(158,123+j*121,619,655,22,'metal')
   for j in range(3):u(33,264,911,1330,405+85*j,486+85*j,'len',23)
  elif syn and t=='szafa':
-  # P-256: szafa od ściany do ściany wnęki. Dwa moduły: wieszak i półki, pod każdym dwie szuflady. Czoło 10 mm za licem ściany.
-  m=(w-40)/2
+  # P-259: szafa od ściany do ściany wnęki, trzy segmenty. Dwa szersze: pojedyncze drzwi nad dwiema szufladami (wieszak, półki).
+  # Trzeci, węższy, przy wejściu: półki od góry do dołu za jednymi drzwiami. Lokalne x=0 to wschód. Czoło 10 mm za licem ściany.
   p(0,w,55,73,0,80,'fronty',0,'cokół')
   for a in (0,w-20):p(a,a+19,1,40,0,h,'fronty',0,'listwa przyścienna')
   p(20,w-20,1,20,2432,h,'fronty',0,'listwa sufitowa')
-  for j in (0,1):
-   a=20+j*m;c=a+m
+  for (g0,g1),rodz in zip(SKRZ[k][::-1],('wieszak','półki','wąski')):
+   a,c=w-g1,w-g0;m=c-a;sz=rodz!='wąski'
    for q in (a,c-18):des(q,q+18,21,d-10,80,2430,'front_j','bok')
-   for z in (80,664,2412):des(a+18,c-18,21,d-18,z,z+18,'front_j','wieniec')
+   for z in ((80,664,2412) if sz else (80,2412)):des(a+18,c-18,21,d-18,z,z+18,'front_j','wieniec')
    des(a+18,c-18,d-18,d-10,80,2430,'front_j','plecy')
-   for z in (84,376):
-    des(a+1.5,c-1.5,1,20,z,z+289,'fronty','czoło szuflady');p(a+m/2-90,a+m/2+90,-13,1,z+240,z+250,'metal',3,'chwyt szuflady')
-    for q in (a+31,c-47):des(q,q+16,24,545,z+25,z+225,'len','bok wysuwu')
-    for q in (24,529):des(a+47,c-47,q,q+16,z+25,z+225,'len','czoło skrzynki')
-    des(a+47,c-47,40,529,z+25,z+37,'len','dno')
-   for q in (0,1):
-    des(a+q*m/2+1.5,a+(q+1)*m/2-1.5,1,20,668,2428,'fronty','front drzwi')
-    x0=a+m/2+(26 if q else -36);p(x0,x0+10,-15,1,1000,1240,'metal',3,'uchwyt')
-   if j==0:                                          # wieszak: drążek przestawny 1500 / 1750 / 2000
+   if sz:
+    for z in (84,376):
+     des(a+1.5,c-1.5,1,20,z,z+289,'fronty','czoło szuflady');p(a+m/2-90,a+m/2+90,-13,1,z+240,z+250,'metal',3,'chwyt szuflady')
+     for q in (a+31,c-47):des(q,q+16,24,545,z+25,z+225,'len','bok wysuwu')
+     for q in (24,529):des(a+47,c-47,q,q+16,z+25,z+225,'len','czoło skrzynki')
+     des(a+47,c-47,40,529,z+25,z+37,'len','dno')
+   des(a+1.5,c-1.5,1,20,668 if sz else 84,2428,'fronty','front drzwi')
+   x0=c-42 if rodz=='wieszak' else a+32;p(x0,x0+10,-15,1,1000,1240,'metal',3,'uchwyt')
+   if rodz=='wieszak':                               # drążek przestawny 1500 / 1750 / 2000
     des(a+18,c-18,40,d-20,2060,2078,'front_j','półka')
     pipe([(a+18,d/2,1750),(c-18,d/2,1750)],13)
-    for q in range(11):
-     x0=a+75+q*66;p(x0,x0+34,120,560,1080+q%3*70,1690,['len','akcent4','granat_m','lego_k','biel'][q%5],12)
+    for q in range(8):
+     x0=a+68+q*64;p(x0,x0+34,120,560,1080+q%3*70,1690,['len','akcent4','granat_m','lego_k','biel'][q%5],12)
      pipe([(x0+17,d/2,1690),(x0+17,d/2,1765)],3)
    else:
-    for z in (1010,1330,1650,1970):des(a+18,c-18,40,d-20,z,z+18,'front_j','półka')
-    for q,z in enumerate((684,1030,1350,1670)):
-     for r0 in range(3):
-      for s0 in range(3-(q+r0)%2):p(a+45+r0*270,a+275+r0*270,110,500,z+s0*52,z+s0*52+46,['akcent4','len','granat_m','biel','lego_k'][(q+r0+s0)%5],14)
+    P=(1010,1330,1650,1970) if sz else (400,720,1040,1360,1680,2000);n=2 if sz else 1
+    for z in P:des(a+18,c-18,40,d-20,z,z+18,'front_j','półka')
+    L=(m-36-60)/n
+    for q,z in enumerate(((684,)+tuple(v+20 for v in P[:3])) if sz else (100,)+tuple(v+20 for v in P[:4])):
+     for r0 in range(n):
+      if not sz and q in (0,3):p(a+48,c-48,95,500,z,z+215,'len' if q else 'akcent4',14);continue      # pudełka w wąskim segmencie
+      for s0 in range(3-(q+r0)%2):p(a+48+r0*L,a+36+(r0+1)*L,110,500,z+s0*52,z+s0*52+46,['akcent4','len','granat_m','biel','lego_k'][(q+r0+s0)%5],14)
  elif t=='oparcie':
   # P-256: tapicerowane panele przy łóżku, pionowe pola na płycie z listwą do zdejmowania.
   wzd=w>d;L=max(w,d);n=round(L/255)

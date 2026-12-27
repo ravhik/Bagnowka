@@ -18,7 +18,7 @@ for i,prefix in [(2,'D'),(4,'C'),(5,'M')]:
     krzeslo=prefix+'08'
     luz=pole(M[lozko]).distance(pole(M[szafa]))
     proba(i,'Łóżko / szafa',luz,'Najkrótszy odstęp między obrysami przy zamkniętym froncie.')
-    proba(i,'Przy otwartym skrzydle',luz-M[szafa][4]/nmod(szafa),'Pełen wysięg jednego frontu 90°. Ciąg główny omija skraj łóżka.')
+    proba(i,'Przy otwartym skrzydle',luz-max([b-a for a,b in SKRZ.get(szafa,[])] or [M[szafa][4]/nmod(szafa)]),'Pełen wysięg jednego frontu 90°. Ciąg główny omija skraj łóżka.')
     if i!=5:
         g=box(X(lozko)+450,Y0(lozko)-600,U(lozko)-500,Y0(lozko))
         proba(i,'Wysokość przy wstawaniu',minH(g,i),'Pas 600 przy dłuższym boku. Wstawać w stronę środka pokoju.')

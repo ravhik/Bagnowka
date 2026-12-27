@@ -4,11 +4,11 @@ Wygenerowano z danych pokoju i PW IS. Propozycja do uzgodnień. X/Y w mm od osi 
 
 ## Elektryka, automatyka i teletechnika
 
-KL20 przy drzwiach i KL19 przy łóżku: szyna i witryna. Lampka nocna stoi na szafce, włącznik na przewodzie, zasilanie z GN40. P4 z kontaktronem w szafie. Wszystkie gniazda H 300, włączniki H 1100.
+KL20 przy drzwiach i KL19 przy łóżku: szyna i witryna. Lampka nocna stoi na szafce, włącznik na przewodzie, zasilanie z GN40. P4 z kontaktronami w drzwiach szafy. Wszystkie gniazda H 300, włączniki H 1100.
 
 | ID | X | Y | H | Obwód | Sterowanie | Kabel | Typ | Baza m | Funkcja |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| P4 | 14300 | -8600 | 2220 | RP1-Q03 | stałe (czujnik meblowy) | C165 | YDYp 3×1,5 | 13 | Szafa • kontaktron lokalny i zasilacz 30 W |
+| P4 | 14300 | -8600 | 2220 | RP1-Q03 | stałe (czujnik meblowy) | C165 | YDYp 3×1,5 | 13 | Szafa • kontaktrony trzech drzwi i zasilacz 30 W |
 | P2.04.2 | 15025 | -5060 | 1100 | RP1-Q02 | PWM2.CH1 | C356 | YDYp 3×2,5 (24 V DC) | 16 | Listwa LED pod wieńcem witryny C06, 24 V, przewód za witryną |
 | KL19 | 12315 | -6380 | 1100 | — (SELV 24 V z PS24) | k1→IO2.DI02; k2→PWM2.IN1 | C168 | U/UTP Cat.6 | 13 | Stacja 2-klaw. przy łóżku: k1 szyna P3, k2 witryna |
 | KL20 | 13550 | -8068 | 1100 | — (SELV 24 V z PS24) | k1→IO2.DI03; k2→PWM2.IN2 | C169 | U/UTP Cat.6 | 12 | Stacja 2-klaw. • szyna i witryna |
