@@ -36,7 +36,7 @@ Rozwiązanie rev. 3:
 Uwagi do rev. 3 (2026-12-19): przycisk żaluzji zewnętrznych i oświetlenia przy wejściu; gniazda przy biurku w poziomie; przeanalizować
 i poprawnie rozmieścić wszystkie gniazda i łączniki z uwzględnieniem Smart Home.
 Rozwiązanie rev. 4 (osprzęt — tabela RAMKI jest źródłem położenia punktów, rysunków i modeli):
-  • wejście: jedna oś pionowa x 15,13 po stronie klamki, trzy jednakowe ramki poziome 2× — czujniki +1,50, klawisze +1,05 (moduł światła
+  • wejście: jedna oś pionowa x 15,13 po stronie klamki, trzy jednakowe ramki poziome 2× — czujniki +1,50, klawisze +1,10 (moduł światła
     KL3 bliżej drzwi, moduł żaluzji KL3-ROL obok: osobno okno O3 i O4), gniazdo ogólne GN53 z oprawą nocną LN01 +0,30;
   • stacja przy biurku usunięta (ściana przy O3 czysta; jej ID KL5 należało do łazienki 1.05); czujniki znad kanapy przeniesione na oś wejścia;
   • biurko: GN7 w ramce poziomej 4× i LAN01 w jednej linii +0,30, na prawo od strefy stóp;
@@ -244,12 +244,12 @@ def elementy(tryb="dzien"):
 
 # ============================================================ osprzęt — ramki Simon 55 Line (katalog_produktow.yaml EL-SIMON55), rev. 4
 MODUL, RAMKA_SZER, RAMKA_H, RAMKA_GL = 71, {1: 90, 2: 161, 3: 232, 4: 303}, 90, 7.5
-RZEDY = {"gniazda": 300, "przy łóżku": 700, "klawisze": 1050, "czujniki": 1500}      # cztery wysokości osi w całym pokoju (ramki widoczne)
+RZEDY = {"gniazda": 300, "przy łóżku": 700, "klawisze": 1100, "czujniki": 1500}      # cztery wysokości osi w całym pokoju (ramki widoczne)
 OSW = DRZWI[1] + 190                                 # oś ramek przy wejściu (strona klamki): x 15130, puszki 155 i 226 od ościeża
 KLY = -5805                                          # oś ramek przy stoliczku / szafce nocnej (pas między kanapą / łóżkiem a oknem O3)
 RAMKI = [  # id, ściana, oś wzdłuż ściany, h, moduły od lewej (patrząc na ścianę), widoczna, opis
     ("RM1", "S", OSW, 1500, ("TS04", "TH08"), True, "czujniki przy wejściu: temperatura strefy podłogówki, CO2 / wilgotność"),
-    ("RM2", "S", OSW, 1050, ("KL3-ROL", "KL3"), True, "sterowanie przy wejściu: żaluzje fasadowe (okno O3, okno O4) i światło"),
+    ("RM2", "S", OSW, 1100, ("KL3-ROL", "KL3"), True, "sterowanie przy wejściu: żaluzje fasadowe (okno O3, okno O4) i światło"),
     ("RM3", "S", OSW, 300, ("GN53", "LN01"), True, "gniazdo ogólne (odkurzacz) i oprawa nocna przy wejściu"),
     ("RM4", "E", KLY, 700, ("KL4", "GN8"), True, "przy kanapie / łóżku: klawisze (od okna, poza zagłówkiem) i gniazdo z USB-C"),
     ("RM5", "E", KLY, 300, ("GN8a", "GN8b"), True, "za stoliczkiem / szafką nocną: gniazdo sterowane (lampka) i stałe"),
@@ -257,7 +257,7 @@ RAMKI = [  # id, ściana, oś wzdłuż ściany, h, moduły od lewej (patrząc na
     ("RM7", "N", 17425, 300, ("GN7",) * 4, True, "biurko: 4 × 2P+Z w ramce poziomej, w jednej linii z LAN01"),
     ("RM8", "W", TVY - 300, 1350, ("GN51",) * 3, False, "za TV: 3 × 2P+Z w ramce poziomej (wycięcie zabudowy)"),
     ("RM9", "W", TVY + 300, 1350, ("LAN08",), False, "za TV: 2 × RJ45 (wycięcie zabudowy)"),
-    ("RM10", "W", M1[1] - 57, 350, ("GN3D",), False, "wnęka drukarki M1: gniazdo obok drukarki, między nią a przegrodą"),
+    ("RM10", "W", M1[1] - 57, 300, ("GN3D",), False, "wnęka drukarki M1: gniazdo obok drukarki, między nią a przegrodą"),
 ]
 SCIANA = {"S": ("x", YS, 1), "N": ("x", YN, -1), "E": ("y", XE, 1), "W": ("y", XW, -1)}   # oś, lico, kierunek „w lewo” dla patrzącego
 
@@ -393,7 +393,7 @@ def kontrola_ramek(ramki=None):
     """Reguła G-11 (rev. 4, uwaga inwestora: gniazda w poziomie, łączniki przy wejściu, osprzęt uporządkowany). Zwraca listę ustaleń:
     a) ramka poza światłem otworów (≥ 40 od ościeża) i narożników (≥ 40); b) ramki nie zachodzą na siebie (odstęp ≥ 40 w linii);
     c) ramki widoczne tylko na wysokościach z RZEDY; d) przy drzwiach, po stronie klamki, w 100…300 mm od ościeża (osie puszek) jest
-    ramka +1,05 z klawiszem światła (KL3) i żaluzji (KL3-ROL); e) ramki na jednej osi: odchyłka 0 na ścianie wejścia i przy łóżku."""
+    ramka +1,10 z klawiszem światła (KL3) i żaluzji (KL3-ROL); e) ramki na jednej osi: odchyłka 0 na ścianie wejścia i przy łóżku."""
     ramki = RAMKI if ramki is None else ramki
     otw = {"N": [OKNO_O4[:2]], "E": [OKNO_O3[:2]], "S": [DRZWI[:2]], "W": []}
     kon = {"N": (XW, XE), "S": (XW, XE), "E": (YS, YN), "W": (YS, YN)}
@@ -482,7 +482,7 @@ ERGONOMIA = [
     ("Ramki przy łóżku → zagłówek wariantu S", (KLY - RAMKA_SZER[2] / 2) - LOZ[3], "≥ 5", "ramka dostępna obok zagłówka h 1,00"),
     ("Ramki przy łóżku → ościeże O3 (osie puszek ≥ 100)", OKNO_O3[0] - (KLY + RAMKA_SZER[2] / 2), "≥ 50", "ramka na pełnym tynku; przewody pionowe 10–30 cm od otworu"),
     ("Wejście: oś klawiszy światła KL3 → ościeże drzwi (strona klamki)", poz("KL3")[0] - DRZWI[1], "100–300", "w zasięgu ręki bez wchodzenia w głąb pokoju; strefa przewodów przy drzwiach"),
-    ("Wejście: klawisze względem klamki (h 1,05 − 1,03)", RZEDY["klawisze"] - 1030, "0–100", "wymiary.md: przyciski 90–120, w Bagnówce 105"),
+    ("Wejście: klawisze względem klamki (h 1,10 − 1,03)", RZEDY["klawisze"] - 1030, "0–100", "wymiary.md: przyciski 90–120, w Bagnówce 110 (P-260)"),
     ("Wejście: ramki → bok kanapy", SX0 - (OSW + RAMKA_SZER[2] / 2), "≥ 200", "gniazdo i klawisze nie zasłonięte kanapą"),
     ("Biurko: najniższe położenie kosza (blat +0,62) → ramka GN7", (620 - 145) - (RZEDY["gniazda"] + RAMKA_H / 2), "≥ 100", "wtyczki poza ruchem biurka"),
     ("Abażur lampki → ramka KL4 (szafka nocna, widok z łóżka)", (LMN_N[1] - 100) - (poz("KL4")[1] + MODUL / 2), "≥ 0", "lampka nie zasłania łącznika"),

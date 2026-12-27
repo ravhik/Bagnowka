@@ -293,7 +293,7 @@ def build_rzut_108():
         'ARCHITEKTURA WNĘTRZ W9 FINAL (PŁYTKI DO +120 cm + FARBA • OKRĄGŁE ŚCIĘTE LUSTRO Ø112 PRZY NAROŻNIKU E • BATERIA NABLATOWA):\n'
         '• Jednolita linia horyzontu płytek 120×60 na wysokości +120 cm dookoła całego WC (równo z Geberitem, 2 pełne płyty bez docinek!); wyżej ciepła, matowa farba ceramiczna w odcieniu piaskowego kaszmiru.\n'
         '• Bezramowe okrągłe lustro Ø112 cm ścięte NIE przez środek (ucięte 16 cm — prosta krawędź przylega do narożnika ściany E, szer. 96 cm = szer. konsoli!) w całości na malowanej ścianie (+122..+234 cm, 37 cm nad blatem — ZERO chlapania!).\n'
-        '• Stojąca bateria nablatowa stal szczotkowana PVD (jak w 1.05!), bez ryfli i bez LED-a nad Geberitem (czysty styk 4 mm). W 57 cm strefie: reling ręcznika AK3 (+92) i dyskretne GN13 IP44 h+35 cm.\n'
+        '• Stojąca bateria nablatowa stal szczotkowana PVD (jak w 1.05!), bez ryfli i bez LED-a nad Geberitem (czysty styk 4 mm). W 57 cm strefie: reling ręcznika AK3 (+92) i dyskretne GN13 IP44 h+30 cm.\n'
         '• Osie sanitarne bez zmian (U2 x=13010, WC2 y=-10550): nadrzędne arkusze CO-1.08 rew. 2 i IS-1.08 K1 (wyłącznie podłogówka CO02.10, brak pętli ściennych).'
     )
     r.pakapit(uw, 316, y_t2 - 5, 268, 1.54)
@@ -401,15 +401,15 @@ def build_rozwiniecia_108():
     r.wielokat(poly_s, 'A-WYPOSAZ', lineweight=25)
     _mtekst(r, 'Lustro okrągłe ścięte WC3\nØ 112 cm (R=56) • szer. 96 cm\nŚcięcie przy E • HALO LED 3000K', (xc_2d + 50, by + ls['zc']), 1.10, sc, 'MC', 'X-OPISY', tlo=True)
 
-    # Poziomy reling 30 cm z ręcznikiem AK3 (+92 cm) w 57 cm strefie gładkiego gresu + dyskretne GN13 (+35 cm)!
+    # Poziomy reling 30 cm z ręcznikiem AK3 (+92 cm) w 57 cm strefie gładkiego gresu + dyskretne GN13 (+30 cm)!
     ak3 = D.AKCESORIA[2]
     ak3_x0, ak3_x1 = _bx(ak3['x1']), _bx(ak3['x0'])
     r.linia((ak3_x0, by + ak3['z']), (ak3_x1, by + ak3['z']), 'A-WYPOSAZ', lineweight=28)
     r.wielokat(box(ak3_x0 + 35, by + 585, ak3_x1 - 35, by + ak3['z']), 'A-SIATKA', linetype='KRESKOWA', lineweight=12)
     _mtekst(r, 'AK3 reling (+92)\n30 cm stal szczotk.', ((ak3_x0 + ak3_x1) / 2, by + 1045), 0.98, sc, 'MC', 'X-OPISY', tlo=True)
     gx = _bx(12205)
-    _sym_gniazdo(r, gx, by + 350, sc, angle_deg=90)
-    _mtekst(r, 'GN13 (+35)', (gx, by + 235), 0.98, sc, 'MC', 'E-GNIAZDO', tlo=True)
+    _sym_gniazdo(r, gx, by + 300, sc, angle_deg=90)
+    _mtekst(r, 'GN13 (+30)', (gx, by + 185), 0.98, sc, 'MC', 'E-GNIAZDO', tlo=True)
     r.wielokat(box(uosx - 25, by, uosx + 25, by + 35), 'T-SSWIN', lineweight=20)
     _mtekst(r, 'ZA03', (uosx, by + 95), 1.0, sc, 'MC', 'T-SSWIN', tlo=True)
     r.wymiary([bx, uosx, ux1, gx, px0, bx + W_EW], by - 160, sc, 'x', by, 'mm', strona=-1)
@@ -444,14 +444,14 @@ def build_rozwiniecia_108():
     r.wypelnij(box(dx, dy + 1204, dx + 220, dy + D.ZAB_WC['z_szafka1']), (206, 174, 134), w='W-WYPELNIENIE')
     r.wielokat(box(dx, dy + 1204, dx + 220, dy + D.ZAB_WC['z_szafka1']), 'A-WYPOSAZ', lineweight=18)
     gn91x, kl9x = dx + (12050 - D.XW_G), dx + (12320 - D.XW_G)
-    _sym_gniazdo(r, gn91x, dy + 450, sc, angle_deg=90)
-    _mtekst(r, 'GN91\n(+45)', (gn91x, dy + 570), 1.05, sc, 'MC', 'E-GNIAZDO', tlo=True)
-    _sym_lacznik(r, kl9x, dy + 1050, sc, klaw=2, angle_deg=0)
-    _mtekst(r, 'KL9\n(+105)', (kl9x - 135, dy + 1050), 1.05, sc, 'MC', 'E-STEROWANIE', tlo=True)
+    _sym_gniazdo(r, gn91x, dy + 300, sc, angle_deg=90)
+    _mtekst(r, 'GN91\n(+30)', (gn91x, dy + 185), 1.05, sc, 'MC', 'E-GNIAZDO', tlo=True)
+    _sym_lacznik(r, kl9x, dy + 1100, sc, klaw=2, angle_deg=0)
+    _mtekst(r, 'KL9\n(+110)', (kl9x - 135, dy + 1100), 1.05, sc, 'MC', 'E-STEROWANIE', tlo=True)
     _sym_czujnik(r, kl9x, dy + 1450, sc, code='TS', layer='T-AUTOMATYKA')
     _mtekst(r, 'TS07\n(+145)', (kl9x - 135, dy + 1450), 1.05, sc, 'MC', 'T-AUTOMATYKA', tlo=True)
     r.wymiary([dx, dx + 220, gn91x, kl9x, drx0, drx1, dx + W_EW], dy - 160, sc, 'x', dy, 'mm', strona=-1)
-    r.wymiary([dy, dy + 450, dy + 1050, dy + 1450, dy + 2080, dy + H], dx + W_EW + 140, sc, 'y', dx + W_EW, 'mm', strona=-1)
+    r.wymiary([dy, dy + 300, dy + 1100, dy + 1450, dy + 2080, dy + H], dx + W_EW + 140, sc, 'y', dx + W_EW, 'mm', strona=-1)
 
     r.rzutnia(22, 22, 310, 365, (2180, 3300), 20)
     y_t = r.tabela(
@@ -459,9 +459,9 @@ def build_rozwiniecia_108():
         [('Widok', 28), ('Ściana i główne elementy wykończenia (W9 FINAL — płytki +120 cm + ścięty okrąg Ø112)', 212)],
         [
             ('A — SW19a (W)', 'Monolit W01 (BEZ LED-a nad Geberitem): gres 0..+120 + czysty styk 4 mm + 3-frontowa szafka F2 (5 półek), po lewej farba wyżej +120, Acanto W02'),
-            ('B — SW19b (S)', 'Gres 0..+120 + farba kaszmir wyżej, konsola 96 + bat. nablatowa PVD, ścięty okrąg Ø112 przy E (+122..+234) HALO, reling AK3 (+92), GN13 (+35)'),
+            ('B — SW19b (S)', 'Gres 0..+120 + farba kaszmir wyżej, konsola 96 + bat. nablatowa PVD, ścięty okrąg Ø112 przy E (+122..+234) HALO, reling AK3 (+92), GN13 (+30)'),
             ('C — SW18 (E)', 'Gres 120×60 do +120 cm (równo z Geberitem) + farba ceramiczna kaszmir wyżej, przekrój konsoli 30 cm, brak pętli ściennych'),
-            ('D — SW19c (N)', 'Gres 0..+120 + farba kaszmir wyżej, drzwi D-WC 80×205 (kaszmir + stal szczotk.), KL9 (+105), TS07 (+145), GN91 IP44 (+45)'),
+            ('D — SW19c (N)', 'Gres 0..+120 + farba kaszmir wyżej, drzwi D-WC 80×205 (kaszmir + stal szczotk.), KL9 (+110), TS07 (+145), GN91 IP44 (+30)'),
         ],
         h=1.66, pad=0.62, tytul='ZESTAWIENIE ROZWINIĘĆ ŚCIAN — 1.08 WC GOŚCINNE (W9 FINAL)',
     )
@@ -477,7 +477,7 @@ def build_rozwiniecia_108():
             ('Bateria nablatowa', 'stojąca na tylnej półce Corianu (oś U2=13010, +850..+1025, stal szczotk. PVD — czysta ściana!)'),
             ('Lustro ścięty okrąg WC3', '+1220..+2340 (Ø 112 cm, ścięte 16 cm przy narożniku E, szer. 96 cm; 2 cm nad płytkami, 37 cm nad blatem!)'),
             ('HALO LED WC3 / WC2a', 'ściemniane obwodowe HALO 3000K (PWM1.CH4) + LED nocny pod konsolą +545 (PWM1.CH3)'),
-            ('GN13 / KL9 / TS07 / AK3', '+350 / +1050 / +1450 (GN91: +450) | reling 30 cm S +920 (na płytkach, dół ręcznika +58 cm)'),
+            ('GN13 / KL9 / TS07 / AK3', '+300 / +1100 / +1450 (GN91: +300) | reling 30 cm S +920 (na płytkach, dół ręcznika +58 cm)'),
         ],
         h=1.60, pad=0.56, tytul='RZĘDNE MONTAŻOWE WYPOSAŻENIA I OSPRZĘTU',
     )
@@ -543,7 +543,7 @@ def build_elektryka_108():
     for lay, txt, lx, ly in [
         ('O-OPRAWA', 'WC1 — lampa wpuszczana w sufit GK +2,66 m, dark-light 36° 3000K IP44 (oś umywalki 13010)', 22, 47),
         ('O-LED', 'WC2a (pod konsolą +54,5, PWM1.CH3) | WC3 (ściemniane obwodowe HALO ściętego okręgu Ø112 przy E, PWM1.CH4 — BEZ LED nad Geberitem!)', 22, 40),
-        ('E-GNIAZDO', 'GN13 (dyskretne gniazdo S h+35 pod relingiem!) / GN91 (rezerwa ściana N) — oba IP44', 22, 33),
+        ('E-GNIAZDO', 'GN13 (dyskretne gniazdo S h+30 pod relingiem!) / GN91 (rezerwa ściana N) — oba IP44', 22, 33),
         ('T-AUTOMATYKA', 'KL9, MW4, TS07, TP03 (SELV 24 V) | T-SSWIN: ZA03 (SATEL Z36)', 22, 26),
     ]:
         r.p.add_line((lx, ly + 1.0), (lx + 10, ly + 1.0), dxfattribs={'layer': lay, 'lineweight': 35})

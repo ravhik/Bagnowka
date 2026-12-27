@@ -21,8 +21,8 @@
 | `J4b` | L | 8700, -10070, 2800 | SUFIT | R-AUT | RA-Q01 / DIM3.O1 (J4) | Tuba natynkowa, wys. ok. 120 mm. Oś komunikacji, rytm 1,50 m; między J4a i J4b nawiew 1.10 |
 | `J4c` | L | 10200, -10070, 2800 | SUFIT | R-AUT | RA-Q01 / DIM3.O1 (J4) | Tuba natynkowa, wys. ok. 120 mm. Oś komunikacji, rytm 1,50 m — 0,32 m za pierwszym stopniem: oświetla wejście na schody |
 | `J4d` | L | 10945, -12305, 2800 | SUFIT | R-AUT | RA-Q01 / DIM3.O1 (J4) | Tuba natynkowa, wys. ok. 120 mm. Przejście jadalnia–salon: 0,60 m od ściany WC (11,54); wolna także przy stole rozłożonym do 340 cm (koniec 10,25) |
-| `KL10` | K | 11525, -10100, 1050 | W | R-AUT | — (SELV 24 V z PS24) / k1→IO1.DI01; k2→PWM1.IN1 | Stacja 2-klaw. przy schodach: k1 J1, k2 J2 schody |
-| `KL11` | K | 9150, -13185, 1050 | W | R-AUT | — (SELV 24 V z PS24) / k1→IO1.DI02; k2→PWM1.IN2; k3→IO2.DI01; k4→IO2.DI02 | Stacja 4-klaw. na filarku przy tarasie: k1 J1, k2 J3, k3 N7+N8 otwórz, k4 N7+N8 zamknij |
+| `KL10` | K | 11525, -10100, 1100 | W | R-AUT | — (SELV 24 V z PS24) / k1→IO1.DI01; k2→PWM1.IN1 | Stacja 2-klaw. przy schodach: k1 J1, k2 J2 schody |
+| `KL11` | K | 9150, -13185, 1100 | W | R-AUT | — (SELV 24 V z PS24) / k1→IO1.DI02; k2→PWM1.IN2; k3→IO2.DI01; k4→IO2.DI02 | Stacja 4-klaw. na filarku przy tarasie: k1 J1, k2 J3, k3 N7+N8 otwórz, k4 N7+N8 zamknij |
 | `KT09` | T | 7240, -13340, 2280 | N | SATEL | — (SATEL) / Z09 | Kontaktron, przeszklenie tarasowe |
 | `MW5` | K | 11180, -9490, 2800 | SUFIT | R-AUT | — (SELV 24 V z PS24) / IO1.DI07 + PWM1.IN4 | Czujnik obecności mmWave/HF 24 V DC, wyjście NO, regulacja zasięgu i progu jasności, natynkowy na suficie → J2 schody dzień-noc |
 | `N7` | K | 8750, -13140, 2300 | N | R-AUT | RA-Q06 / IO2.DO05 ZAŁ / DO06 KIER | Żaluzja fasadowa przeszklenie jadalni, 230 V |

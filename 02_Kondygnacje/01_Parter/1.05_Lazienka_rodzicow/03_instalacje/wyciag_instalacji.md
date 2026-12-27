@@ -13,8 +13,8 @@
 | `GN89a` | G | 15880, -7634, 1350 | S | RPral | RPral-Q10 / stałe | 1×2P+Z IP44 WEWNĄTRZ szafki lustrzanej — strona LEWA (szczoteczka/golarka) |
 | `GN89b` | G | 17360, -7634, 1350 | S | RPral | RPral-Q10 / stałe | 1×2P+Z IP44 WEWNĄTRZ szafki lustrzanej — strona PRAWA (szczoteczka/golarka) |
 | `GN90` | G | 17430, -9320, 400 | W | RPral | RPral-Q10 / stałe | Rezerwa IP44 pod deskę myjącą w przedściance WC |
-| `KL5` | K | 15625, -9370, 1050 | E | RPral | — (SELV 24 V z PS24) / k1→IO2.DI01; k2→IO2.DI02 + PWM1.IN1; k3→IO2.DI03 + PWM1.IN5; k4→IO2.DI04 | Przycisk 4-klaw. monostabilny (zamiast tabletu PN1): k1 Dzień/Główne, k2 Relaks (+dł. mata W1), k3 Noc LED, k4 Audio/BOOST |
-| `KL5-ROL` | K | 15625, -9370, 1121 | E | RPral | — (SELV 24 V z PS24) / IO2.DI05-06 | Przycisk 2-klaw. góra/dół (w 1 ramce z KL5): roleta/żaluzja okna O3-1.05 — lokalnie na BoneIO |
+| `KL5` | K | 15625, -9370, 1100 | E | RPral | — (SELV 24 V z PS24) / k1→IO2.DI01; k2→IO2.DI02 + PWM1.IN1; k3→IO2.DI03 + PWM1.IN5; k4→IO2.DI04 | Przycisk 4-klaw. monostabilny (zamiast tabletu PN1): k1 Dzień/Główne, k2 Relaks (+dł. mata W1), k3 Noc LED, k4 Audio/BOOST |
+| `KL5-ROL` | K | 15625, -9370, 1171 | E | RPral | — (SELV 24 V z PS24) / IO2.DI05-06 | Przycisk 2-klaw. góra/dół (w 1 ramce z KL5): roleta/żaluzja okna O3-1.05 — lokalnie na BoneIO |
 | `KT05` | T | 17760, -8670, 1100 | W | SATEL | — (SATEL) / Z05 | Kontaktron, okno łazienki. |
 | `MW3` | K | 16150, -8760, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / IO2.DI10 + PWM1.IN3 | Czujnik obecności mmWave/HF 24 V DC sufitowy (≥55 cm od Ł1a/Ł1c i W-1.05) |
 | `RH05` | H | 16150, -9480, 2660 | SUFIT | R-AUT | — (24 V DC) / MODBUS/RS485 → Zehnder Q600 | Szybki czujnik wilgoci względnej RH+T przy wywiewie W-1.05 → automatyczny BOOST rekuperacji przy prysznicu |

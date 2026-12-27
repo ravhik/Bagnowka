@@ -22,7 +22,7 @@
 | `Gr3` | L | 6970, -5460, 2800 | SUFIT | RG | RG-Q38 / IO1.DO01 | downlight 60° • Próg domu, oprawa natynkowa 60° |
 | `Gr4` | L | 3300, -3200, 2800 | SUFIT | RG | RG-Q38 / IO1.DO01 | oprawa liniowa • Środek za napędem, przed podciągiem, 110°. Zweryfikować koniec otwartej bramy |
 | `GrW` | L | 3980, -6450, 1790 | N | RG | RG-Q16 / łącznik miejscowy | listwa pod półką • Warsztat, rozsył 85°, łącznik na profilu zasilanym z GN34 |
-| `KL13` | K | 7480, -5860, 1050 | N | RG | — (SELV 24 V z PS24) / k1→IO1.DI02; k2→IO1.DI03 | Stacja 2-klaw.: k1 Gr1, k2 Gr2 |
+| `KL13` | K | 7480, -5860, 1100 | N | RG | — (SELV 24 V z PS24) / k1→IO1.DI02; k2→IO1.DI03 | Stacja 2-klaw.: k1 Gr1, k2 Gr2 |
 | `KT13` | T | -80, -3060, 1540 | E | SATEL | — (SATEL) / Z13 | Kontaktron, okno garażu. |
 | `LS01` | H | 5140, -6700, 860 | N | R-AUT | RA-Q10 / Modbus/API → GW-RA; ECO ← RA lokalnie; zapotrzebowanie → C432 do PC | Listwa strefowa 24 V, 8 stref (siłowniki NO 24 V), w szafce CO01 pod oknem O11 |
 | `PIR05` | T | 7150, -6030, 2400 | N | SATEL | — (SATEL) / Z26 | Czujka alarmowa PIR/dualna. Zweryfikować pole detekcji. |

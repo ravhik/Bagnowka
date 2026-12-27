@@ -11,7 +11,7 @@
 | `G1` | L | 15770, -5569, 2800 | SUFIT | RPral | RPral-Q01 / DIM2.O1 (SW1 ← IO1.DO06) | Oprawa centralna Ø 600, ściemniana, 3000 K, ≥ 5000 lm (puszka w stropie przed betonowaniem) |
 | `G5` | L | 13915, -4224, 2180 | E | RPral | RPral-Q02 / PWM2.CH8 | Wypust 24 V za wieńcem witryny → 6 profili LED pod półkami (≈ 35 W) |
 | `G6` | L | 13915, -4774, 400 | E | RPral | RPral-Q01 / IO1.DO11 | Wypust 230 V w komodzie M3 → zasilacz 24 V 30 W za rewizją → LED halo zabudowy TV |
-| `GN3D` | G | 13915, -5881, 350 | E | RPral | RPral-Q17 / K-3D ← IO1.DO10 i SATEL OUT7 (NC) | 2P+Z sterowane — drukarka 3D, we wnęce M1 obok drukarki (nie za nią), oznaczone |
+| `GN3D` | G | 13915, -5881, 300 | E | RPral | RPral-Q17 / K-3D ← IO1.DO10 i SATEL OUT7 (NC) | 2P+Z sterowane — drukarka 3D, we wnęce M1 obok drukarki (nie za nią), oznaczone |
 | `GN51` | G | 13915, -5824, 1350 | E | RPral | RPral-Q08 / — | RTV 3 × 2P+Z (ramka pozioma) w wycięciu zabudowy, obok uchwytu TV |
 | `GN53` | G | 15166, -7354, 300 | N | RPral | RPral-Q08 / — | 2P+Z ogólne przy wejściu (odkurzacz, sprzątanie, dodatkowy odbiornik) — jedyne gniazdo bez mebla przed sobą |
 | `GN7` | G | 17425, -3784, 300 | S | RPral | RPral-Q08 / — | 4 × 2P+Z w ramce POZIOMEJ 303 × 90 na ścianie za biurkiem → listwa w koszu kablowym, napęd biurka, 2 wolne |
@@ -19,8 +19,8 @@
 | `GN8a` | G | 17625, -5770, 300 | W | RPral | RPral-Q01 / IO1.DO09 | 2P+Z sterowane — lampka (oznaczone), za stoliczkiem / szafką, ramka pozioma z GN8b |
 | `GN8b` | G | 17625, -5840, 300 | W | RPral | RPral-Q08 / — | 2P+Z stałe za stoliczkiem / szafką: ładowarka gościa, napęd łóżka regulowanego w wariancie S |
 | `HD04` | T | 13915, -5524, 1150 | E | lokalnie | — / przepust ekran ↔ komoda M3 | Przepust w wycięciu zabudowy → przestrzeń 50 za zabudową → przepust 80 × 40 w blacie → komoda M3 (HDMI, zasilanie) |
-| `KL3` | K | 15094, -7354, 1050 | N | RPral | — (SELV 24 V z PS24) / k1→IO1.DI04; k2→IO1.DI10 + PWM2.IN6 | Moduł ŚWIATŁA przy wejściu, 2 duże klawisze, bliżej drzwi: k1 G1 (przytrzymanie — ściemnianie), k2 Wieczór (przytrzymanie — wyłącz wszystko) |
-| `KL3-ROL` | K | 15166, -7354, 1050 | N | RPral | — (SELV 24 V z PS24) / k1→IO3.DI01; k2→IO3.DI03; k3→IO3.DI02; k4→IO3.DI04 | Moduł ŻALUZJI FASADOWYCH przy wejściu, 4 klawisze: lewa kolumna okno O3 (N1) ↑/↓, prawa okno O4 (N2) ↑/↓ — jedna ramka z KL3 |
+| `KL3` | K | 15094, -7354, 1100 | N | RPral | — (SELV 24 V z PS24) / k1→IO1.DI04; k2→IO1.DI10 + PWM2.IN6 | Moduł ŚWIATŁA przy wejściu, 2 duże klawisze, bliżej drzwi: k1 G1 (przytrzymanie — ściemnianie), k2 Wieczór (przytrzymanie — wyłącz wszystko) |
+| `KL3-ROL` | K | 15166, -7354, 1100 | N | RPral | — (SELV 24 V z PS24) / k1→IO3.DI01; k2→IO3.DI03; k3→IO3.DI02; k4→IO3.DI04 | Moduł ŻALUZJI FASADOWYCH przy wejściu, 4 klawisze: lewa kolumna okno O3 (N1) ↑/↓, prawa okno O4 (N2) ↑/↓ — jedna ramka z KL3 |
 | `KL4` | K | 17625, -5770, 700 | W | RPral | — (SELV 24 V z PS24) / k1→IO1.DI05; k2→IO1.DI11 + IO3.DI10 + PWM2.IN7 | 2 klawisze nad stoliczkiem / szafką nocną, od strony okna (97 mm wolnego od zagłówka wariantu S): k1 G1 (przytrzymanie — ściemnianie), k2 lampka GN8a (przytrzymanie — Dobranoc) |
 | `KT03` | T | 15150, -3540, 1100 | S | SATEL | — (SATEL) / Z03 | Kontaktron okna O4 |
 | `KT04` | T | 17760, -5200, 1100 | W | SATEL | — (SATEL) / Z04 | Kontaktron okna O3 |

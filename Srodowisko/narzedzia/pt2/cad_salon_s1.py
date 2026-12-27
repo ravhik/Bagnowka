@@ -441,7 +441,7 @@ def rzut():
     fv = sorted(round(q['fov']) for q in f)
     r.pakapit(f'Kąty między krawędziami ekranu z pięciu miejsc wynoszą {fv[0]}–{fv[-1]}°. Oczy na sofie +1030, na fotelu +1100. W dzień zasłona lub żaluzja ogranicza odbicie O5. Przy filmie wyłączyć S1, S2 i S3.', 418, y+40, 160, 2.0, inter=1.55)
     r.tabela(300, y-8, [('Punkt', 32), ('Położenie', 43), ('Koordynacja  /  mm od gotowych powierzchni', 204)], [
-        ('KL24', 'SZ4 od salonu', '150 od narożnika z jadalnią, h 1050. KL11 na sąsiednim licu. Przy stole 3400 za wsuniętymi krzesłami zostaje 605.'),
+        ('KL24', 'SZ4 od salonu', '150 od narożnika z jadalnią, h 1100. KL11 na sąsiednim licu. Przy stole 3400 za wsuniętymi krzesłami zostaje 605.'),
         ('PIR03', 'SW18 przy kominku', '100 od lica obudowy, h 2400. Sprawdzić wpływ ciepła wkładu, nawiewu i słońca na miejscu.'),
         ('S1a / S1b', 'stolik / kominek', 'Oś owalu i akcent na spieku powyżej szkła. Tuby z cofniętym źródłem.'),
         ('S2a / S2b', 'przejście', 'Po obu stronach nawiewu, 850 od osi TV. DIM2.O2.'),
@@ -466,7 +466,7 @@ def rzut():
                 d2.line((x+dx,z-h/2),(x+dx,z+h/2),lay)
             d2.line((x-w/2,z),(x+w/2,z),lay)
         d2.t(x-110,z,k,1.9,al='MR',b=True,lay=lay,tlo=True)
-    d2.dim([0,300,1050,1500,2800],850,'y',500)
+    d2.dim([0,300,1100,1500,2800],850,'y',500)
     d2.dim([350,500],1850,'x',1095)
     d2.t(-340,2330,'Do jadalni  →',2.2,b=True)
     d2.t(-340,2190,'KL11 na drugim licu',1.9)

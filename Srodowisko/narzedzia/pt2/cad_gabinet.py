@@ -68,7 +68,7 @@ ZESTAWIENIE = [  # nr, element, wymiary [mm], materiał i uwagi
     (12, 'Oprawa centralna G1', 'Ø 600 × 140', 'natynkowa, klosz lniany + dyfuzor opal, 3000 K, CRI ≥ 90, ≥ 5000 lm, UGR ≤ 19, ściemniana (DIM2)'),
     (13, 'Dywan', '2000 × 1200', 'wełna, płasko tkany, greige — przed kanapą, poza strefą kółek fotela'),
     (14, 'Okna O3, O4 — żaluzje fasadowe N1, N2', 'zewnętrzne, lamele C80', 'bez karniszy, maskownic i zasłon (uwaga inwestora): zacienienie, prywatność i zaciemnienie nocą (lamele zamknięte); każde okno osobno z klawiszy KL3-ROL przy wejściu, sceny, wiatr (L0)'),
-    (15, 'Osprzęt Simon 55 Line, kaszmir mat', 'ramki 90 / 161 / 232 / 303 × 90 × 7,5', 'wszystkie ramki poziome; osie +0,30 gniazda, +0,70 przy łóżku, +1,05 klawisze, +1,50 czujniki; przy wejściu trzy ramki 2× w jednej osi x 15,13; piktogramy na klawiszach; puszki podwójne i poczwórne z przegrodą tam, gdzie SELV sąsiaduje z 230 V (arkusz F-1.04_03)'),
+    (15, 'Osprzęt Simon 55 Line, kaszmir mat', 'ramki 90 / 161 / 232 / 303 × 90 × 7,5', 'wszystkie ramki poziome; osie +0,30 gniazda, +0,70 przy łóżku, +1,10 klawisze, +1,50 czujniki; przy wejściu trzy ramki 2× w jednej osi x 15,13; piktogramy na klawiszach; puszki podwójne i poczwórne z przegrodą tam, gdzie SELV sąsiaduje z 230 V (arkusz F-1.04_03)'),
 ]
 
 # ====================================================================== ŚCIANY (model domu, PW K)
@@ -311,7 +311,7 @@ def odsun(p, sc):
     rm = D.ramka_punktu(p['id'])
     if not rm or rm[1] not in ('S', 'E'):
         return 0, 0
-    rz = sorted((q for q in D.RAMKI if q[1] == rm[1]), key=lambda q: (q[3] != (1050 if rm[1] == 'S' else 700), q[3]))
+    rz = sorted((q for q in D.RAMKI if q[1] == rm[1]), key=lambda q: (q[3] != (1100 if rm[1] == 'S' else 700), q[3]))
     d = rz.index(rm) * 5.0 * sc
     w = (p['x'] - rm[2] if rm[1] == 'S' else p['y'] - rm[2]) * .045 * sc / 2
     return (w, d) if rm[1] == 'S' else (-d, w)
@@ -465,7 +465,7 @@ SCENARIUSZE = [
     ('Otwieranie okien', 'O4 — skrzydło przy witrynie (250 wolnego), bez zasłony i karnisza; O3 — uchył bez kolizji, na oścież po przesunięciu lekkiego stoliczka / szafki nocnej (zawiasy płd.)', 'UWAGA'),
     ('Noc — zaciemnienie bez zasłon', 'żaluzje fasadowe N1, N2 w dół, lamele zamknięte (Goście / Dobranoc, KL3-ROL przy wejściu) — zaciemnienie i prywatność bez karniszy; okno w uchyle przy opuszczonej żaluzji', 'OK'),
     ('Starość — wariant S (sypialnia)', 'łóżko 140 × 200 zagłówkiem do ściany wsch. w obrysie rozłożonej kanapy; szafka nocna przy oknie w miejscu stoliczka, KL4 nad szafką, od strony okna (uwaga inwestora), 97 mm wolnego od zagłówka; gniazdo stałe GN8b na napęd łóżka regulowanego; punkty już w ścianie, bez kucia', 'OK'),
-    ('Wejście z zajętymi rękami', 'klawisze na ścianie po stronie klamki, 155 mm od ościeża, h 1,05 (klamka 1,03): światło pierwsze pod ręką, obok żaluzje — strzałki, lewa kolumna okno wsch. O3, prawa płn. O4; wyjście: przytrzymanie „Wieczór” gasi pokój', 'OK'),
+    ('Wejście z zajętymi rękami', 'klawisze na ścianie po stronie klamki, 155 mm od ościeża, h 1,10 (klamka 1,03): światło pierwsze pod ręką, obok żaluzje — strzałki, lewa kolumna okno wsch. O3, prawa płn. O4; wyjście: przytrzymanie „Wieczór” gasi pokój', 'OK'),
     ('Odkurzanie, dodatkowy odbiornik', 'GN53 przy drzwiach +0,30 — wolne gniazdo bez schylania się za mebel; pozostałe gniazda mają stałe odbiorniki', 'OK'),
     ('Ładowanie telefonu, laptop gościa przy biurku', 'telefon i laptop — USB-C z monitora (PD, do potw. z kartą modelu); 230 V na blacie nie ma — opcja D15', 'UWAGA'),
 
@@ -984,7 +984,7 @@ def detal_S2(r, o):
                      ((250, 650), (560, 1010), 'luz 51 nad drukarką: wentylacja wnęki, otwarta od frontu'),
                      ((250, 420), (560, 940), 'Bambu Lab P1S 389 × 389 × 458, 12,95 kg'),
                      ((20, 420), (560, 870), 'wylot wentylatora — 60 mm do ściany'),
-                     ((-3, 350), (560, 800), 'GN3D h 0,35 we wnęce obok drukarki (za płaszczyzną przekroju)'),
+                     ((-3, 300), (560, 800), 'GN3D h 0,30 we wnęce obok drukarki (za płaszczyzną przekroju)'),
                      ((240, 157), (560, 590), 'płyta granitowa 30 na 4 podkładkach tłumiących'),
                      ((240, 118), (560, 520), 'dno 36 (2 × 18 klejone) — leży na cokole na całej powierzchni'),
                      ((200, 50), (560, 450), 'cokół pełny 100 cofnięty 80, żebra co 300, kratki went.'),
@@ -1126,11 +1126,11 @@ def detal_S4(r, o):
     for rm in D.RAMKI:
         if rm[1] == 'S':
             ramka_elew(r, o, 'D', rm, s, opis=False, ikony=True)
-    for zz, txt in ((1500, 'RM1 czujniki: TS04 | TH08'), (1050, 'RM2 klawisze: KL3-ROL | KL3'), (300, 'RM3: GN53 | LN01 (noc)')):
+    for zz, txt in ((1500, 'RM1 czujniki: TS04 | TH08'), (1100, 'RM2 klawisze: KL3-ROL | KL3'), (300, 'RM3: GN53 | LN01 (noc)')):
         r.tekst(txt, P(uo - 260, zz + 78), 1.8, s, 'L', 'X-OPISY', gr=True, tlo=True, rejestruj=False)
     r.tekst('klamka', P(ud + 180, 1085), 1.8, s, 'R', 'A-STOLARKA', tlo=True, rejestruj=False)
     r.tekst('kanapa', P(uk - 55, 400), 1.8, s, 'MC', 'W-MEBLE', rot=90, rejestruj=False)
-    r.wymiary([o[1] + q for q in (0, 300, 1050, 1500)], o[0] + uk - 190, s, 'y', odn=o[0] + uk - 120, j='mm')
+    r.wymiary([o[1] + q for q in (0, 300, 1100, 1500)], o[0] + uk - 190, s, 'y', odn=o[0] + uk - 120, j='mm')
     r.wymiary([o[0] + q for q in (uk, uo - 80.5, uo + 80.5, ud)], o[1] - 150, s, 'x', odn=o[1] - 80, j='mm', strona=-1)
     r.wymiary([o[0] + q for q in (uk, uo, ud)], o[1] - 230, s, 'x', odn=o[1] - 80, j='mm', strona=-1)
 

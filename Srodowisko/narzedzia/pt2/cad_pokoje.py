@@ -531,7 +531,7 @@ def _draw_el_overlay_101_112(r, sc, mode='funkcja', include_vent=True):
 
     p = pk['KL12']
     _sym_lacznik(r, p['x'], p['y'], sc, klaw=1, angle_deg=0)
-    r.tekst('KL12 h+1050' if mode == 'funkcja' else 'KL12 h+1050 (brama W11)', (p['x'] + 110, p['y']), 1.55, sc, 'ML', 'E-STEROWANIE', gr=True, tlo=True)
+    r.tekst('KL12 h+1100' if mode == 'funkcja' else 'KL12 h+1100 (brama W11)', (p['x'] + 110, p['y']), 1.55, sc, 'ML', 'E-STEROWANIE', gr=True, tlo=True)
 
     # 6. Czujniki obecności, alarm i kontrola dostępu
     for pid, code, dx, dy, al in [('MW1', 'MW', -95, 0, 'MR'), ('CZ3', 'CZ', 95, 0, 'ML')]:

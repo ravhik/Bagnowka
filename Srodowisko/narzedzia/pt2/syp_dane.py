@@ -57,7 +57,7 @@ def elementy():
     n = 6
     w = (y1 - y0) / n
     a(_box("SZP", "szafa", "biel", XW, YR, 80, XW + 582, YNP, 2780, "Szafa w przejściu: korpus 3460 × 600 × 2780, 6 skrzydeł 560 otwieranych (wytyczna inwestora) + blenda 100 z KL8", rzut=True))
-    a(_box("SZP-bl", "blenda", "kaszmir", XW + 582, y1 + 1.5, 82, XW + 600, YNP, 2778, "stała blenda 100 F4 z łącznikiem KL8 (h +1050)", rzut=False))
+    a(_box("SZP-bl", "blenda", "kaszmir", XW + 582, y1 + 1.5, 82, XW + 600, YNP, 2778, "stała blenda 100 F4 z łącznikiem KL8 (h +1100)", rzut=False))
     a(_box("SZP-cok", "cokol", "cokol", XW, y0, 0, XW + 540, y1, 80, "cokół cofnięty 60 mm", rzut=False, warstwa="W-ZABUDOWA"))
     a(_box("SM5a", "led", "led", XW + 545, y0 + 20, 72, XW + 565, y1 - 20, 80, "SM5a — LED nocny 2700 K pod korpusem szafy, przed cokołem (czujnik PIR08)", rzut=False, warstwa="O-LED"))
     for i in range(n):
@@ -257,7 +257,7 @@ PUNKTY = [  # id, pom, rodzaj, x, y, h, opis, zmiana względem punkty_parter_baz
     ("GN11", "1.07", "gniazdo", XE - 40, YC_S - 170, 650, "2 × 2P+Z + USB-C nad szafką płd., w gładkim polu lameli", "h 0,75 → 0,65; y −16,51 → nad szafką"),
     ("KL6", "1.07", "łącznik", XE - 40, YC_N - 170, 700, "2 klawisze nad szafką od strony łóżka: SM2, scena Dobranoc", "h 0,70; y −13,73 → −14,08"),
     ("KL7", "1.07", "łącznik", XE - 40, YC_S + 170, 700, "2 klawisze nad szafką od strony łóżka: SM3, scena Dobranoc", "y −16,87 → −16,72"),
-    ("KL8", "1.07", "łącznik", XW + 600, YNP - BLENDA_N / 2, 1050, "4 klawisze przy wejściu, w stałej blendzie szafy (strona klamki D-1.07)", "BŁĄD bazy: x 15,15 w świetle drzwi 14,36…15,28"),
+    ("KL8", "1.07", "łącznik", XW + 600, YNP - BLENDA_N / 2, 1100, "4 klawisze przy wejściu, w stałej blendzie szafy (strona klamki D-1.07)", "BŁĄD bazy: x 15,15 w świetle drzwi 14,36…15,28"),
     ("GN58", "1.07", "gniazdo", XW, OS - 1100, 300, "2 × 2P+Z w przestrzeni kablowej konsoli (soundbar, ładowarki)", "z narożnika za donicą (zasłonięte) do konsoli"),
     ("GN12", "1.07", "gniazdo", XW, OS - 300, 1250, "RTV 3 × 2P+Z na ścianie w wycięciu zabudowy, obok uchwytu (TV, Ambilight DIY)", "y −15,25 → −15,70; h 1,20 → 1,25"),
     ("HD01", "1.07", "przepust", XW, OS + 300, 1250, "przepust w wycięciu zabudowy → przestrzeń za zabudową → konsola (HDMI, zasilanie)", "y −15,37 → −15,10"),

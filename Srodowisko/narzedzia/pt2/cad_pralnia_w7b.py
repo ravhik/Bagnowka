@@ -1,4 +1,6 @@
 """W7 • arkusze 03 (przekroje), 04 (dostępy serwisowe i KS1) oraz 07 (punkty instalacyjne)."""
+import json
+from pathlib import Path
 from shapely import affinity
 from shapely.geometry import Point, Polygon, box
 
@@ -6,7 +8,7 @@ from cad_pralnia_funkcja import INK, JADE, LIGHT, LINEN, METAL, SEA, WOOD, circl
 from cad_pralnia_w7 import A, E, H, K, N, P, RA, RACK, S, SL, ST, TOP, W, liczba, przekroj, rect, sheet, slupek
 
 Q = K['przylacze']
-PT = K['punkty']
+PT = K['punkty'] | {'KL-1.03': json.loads((Path(__file__).resolve().parents[3]/'01_Baza_Domu/instalacje/punkty_parter_baza.json').read_text('utf8'))['punkty']['KL-1.03'][2:5]}      # P-260: H z bazy domu
 TECH = P.f['technika']
 SZ = TECH['szafka']
 Z = P.f['zsyp']

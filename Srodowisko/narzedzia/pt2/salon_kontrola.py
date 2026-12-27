@@ -73,7 +73,7 @@ def kontrola(s, d):
     p = {k:v[2:5] for k,v in d['punkty'].items()}
     e = s.errors()
     a = s.c['oswietlenie']
-    if p['KL24'] != [s.arch['sciany']['SZ4']['rdzen'][0][2]+15, -13185-150, 1050]:
+    if p['KL24'] != [s.arch['sciany']['SZ4']['rdzen'][0][2]+15, -13185-150, 1100]:
         e.append('KL24 poza narożem SZ4')
     if p['PIR03'] != [s.e, s.komin.bounds[1]-100, 2400]:
         e.append('PIR03 poza narożem SW18')

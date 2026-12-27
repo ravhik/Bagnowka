@@ -1,14 +1,14 @@
 # 2.04 · Pokój syna • LEGO i samochody
 
-**Do oceny inwestora. Brak zgody na realizację.** Funkcja, wnętrze i elektryka z PD10, instalacje sanitarne z PD11, podłogówka z 25.12.2026.
+**Zaakceptowany przez inwestora 27.12.2026 (P-259). Brak zgody na realizację przed uzgodnieniami branżowymi.** Funkcja, wnętrze i elektryka z PD10, instalacje sanitarne z PD11, podłogówka z 25.12.2026.
 
 | Bramka | Zakres | Status |
 |---|---|---|
-| 1 · Funkcja | [Rzut i rozwinięcia](01_funkcja/F-2.04.pdf) oraz [DWG](01_funkcja/F-2.04.dwg) | Do akceptacji |
-| 2 · Wnętrze | [Wizualizacje](02_wnetrze/) i [karta pokoju](../Poddasze_PD10.pdf#page=5) | Propozycja zależna od bramki 1 |
+| 1 · Funkcja | [Rzut i rozwinięcia](01_funkcja/F-2.04.pdf) oraz [DWG](01_funkcja/F-2.04.dwg) | Zaakceptowana 27.12.2026 |
+| 2 · Wnętrze | [Wizualizacje](02_wnetrze/) i [karta pokoju](../Poddasze_PD10.pdf#page=5) | Zaakceptowana 27.12.2026 |
 | 3 · Instalacje | [IE](03_instalacje/IE-2.04.pdf), [IS](03_instalacje/IS-2.04.pdf), pary DWG i [wyciąg](03_instalacje/wyciag_instalacji.md) | Koordynacja przed zamrożeniem wnętrza |
 
-## Przed akceptacją
+## Do uzgodnienia
 
 Potwierdzić z architektem wariant P-110 bez okna O10c i sprawdzić światło dzienne przed zmianą zamówienia okien.
 

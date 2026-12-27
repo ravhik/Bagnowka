@@ -13,7 +13,7 @@
 | `GN5` | G | 11675, -6690, 1100 | E | RPral | RPral-Q07 / — | Gniazdo nad blatem przy zsypie, odsunięte od boku słupka AGD. |
 | `GN54` | G | 13645, -7300, 300 | W | RPral | RPral-Q07 / — | Gniazdo gospodarcze poza otwartym skrzydłem D-1.03 |
 | `GN6` | G | 13645, -5520, 1100 | W | RPral | RPral-Q07 / — | Podwójne gniazdo stacji parowej obok okna, nad złożoną deską, poza jej ruchem. |
-| `KL-1.03` | K | 12460, -8304, 1050 | N | RPral | SELV 24V / k1→IO1.DI08; k2→IO1.DI14 | Przycisk 2-klaw. przy drzwiach po lewej (SW10): k1 ręczne Pr1/LED, k2 BOOST wentylacji |
+| `KL-1.03` | K | 12460, -8304, 1100 | N | RPral | SELV 24V / k1→IO1.DI08; k2→IO1.DI14 | Przycisk 2-klaw. przy drzwiach po lewej (SW10): k1 ręczne Pr1/LED, k2 BOOST wentylacji |
 | `KT02` | T | 13060, -4780, 1100 | S | SATEL | — (SATEL) / Z02 | Kontaktron okna północnego O3-1.03 |
 | `LS02` | H | 11745, -7220, 780 | E | RPral | RPral-Q15 / Modbus → GW-RPral (C430) | Listwa LS02 w komorze CO02 pod blatem przy szafie RPral, położenie do potwierdzenia IS/WE. |
 | `PS24-RPral` | G | 11940, -8010, 1260 | E | RPral | RPral-Q16 / — | PS24 i DC-UPS RPral. Pole akumulatorów oddzielnie do uzgodnienia WE. |

@@ -47,6 +47,10 @@ oczekuj(f'propozycje syp_dane.PUNKTY ({len(prop)}): bez ustaleń KP-01/KP-02', n
 wb = KP.sprawdz([('TEST', 17700, -12200, 1100)])
 oczekuj('celowy błąd: punkt w świetle okna O8 wykryty', any(r[1] == 'KP-01' and 'O8' in r[2] for r in wb), wb)
 
+wh = KP.wysokosci(pts)
+oczekuj('KP-03: gniazda H 300 i włączniki H 1100 na parterze (P-260)', not wh, wh)
+oczekuj('celowy błąd KP-03: włącznik H 1050 wykryty', [r[0] for r in KP.wysokosci({**pts, 'KL10': [*pts['KL10'][:4], 1050, *pts['KL10'][5:]]})] == ['KL10'])
+
 caly = KP.sprawdz([(k, a[2], a[3], a[4]) for k, a in pts.items()])
 print('\nINFORMACYJNIE — KP-01 w całym parterze (baza punktów):')
 for r in [r for r in caly if r[1] == 'KP-01']:

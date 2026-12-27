@@ -15,7 +15,7 @@
 | `HD02` | T | 13440, -14450, 1200 | W | lokalnie | — / przepust ekran ↔ szafka RTV | HDMI w demontowalnym panelu do szafki, oddzielnie od GN15. Uzgodnić z uchwytem TV. |
 | `KG1` | T | 13175, -13625, 0 | W | RTV | audio / stereo L | Wylot głośnikowy L (OFC 2×2,5 w peszlu Ø25) |
 | `KG2` | T | 13175, -16485, 0 | W | RTV | audio / stereo P | Wylot głośnikowy P (OFC 2×2,5 w peszlu Ø25) |
-| `KL24` | K | 9275, -13335, 1050 | E | R-AUT | — (SELV 24 V z PS24) / k1→IO1.DI03; k2→IO1.DI04; k3→PWM2.IN1; k4→PWM2.IN2; k5→IO2.DI03; k6→IO2.DI04 | 6 klawiszy na SZ4 od salonu, 150 mm od naroża przy jadalni. K1 S1, K2 S2, K3 S3, K4 S4, K5/K6 N5+N6 otwórz/zamknij. |
+| `KL24` | K | 9275, -13335, 1100 | E | R-AUT | — (SELV 24 V z PS24) / k1→IO1.DI03; k2→IO1.DI04; k3→PWM2.IN1; k4→PWM2.IN2; k5→IO2.DI03; k6→IO2.DI04 | 6 klawiszy na SZ4 od salonu, 150 mm od naroża przy jadalni. K1 S1, K2 S2, K3 S3, K4 S4, K5/K6 N5+N6 otwórz/zamknij. |
 | `KT08` | T | 11370, -17450, 2280 | N | SATEL | — (SATEL) / Z08 | Kontaktron, okno salonu |
 | `LAN03` | T | 13445, -15200, 300 | W | RACK | — / SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby) | Dwa porty RTV w strefie serwisowej, poza osią przegrody. |
 | `N5` | K | 12880, -17260, 2300 | N | R-AUT | RA-Q06 / IO2.DO01 ZAŁ / DO02 KIER | Żaluzja fasadowa przeszklenie salonu, 230 V |

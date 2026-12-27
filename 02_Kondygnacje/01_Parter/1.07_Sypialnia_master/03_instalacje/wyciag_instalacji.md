@@ -14,7 +14,7 @@
 | `HD01` | T | 13655, -15100, 1250 | E | lokalnie | — / przepust ekran ↔ szafka RTV | przepust w wycięciu zabudowy → przestrzeń za zabudową → konsola (HDMI, zasilanie) |
 | `KL6` | K | 17585, -14077, 700 | W | RPral | — (SELV 24 V z PS24) / k1→IO2.DI14; k2→IO2.DI15 + IO3.DI05 + PWM3.IN2 | 2 klawisze nad szafką od strony łóżka: SM2, scena Dobranoc |
 | `KL7` | K | 17585, -16723, 700 | W | RPral | — (SELV 24 V z PS24) / k1→IO2.DI16; k2→IO2.DI15 + IO3.DI05 + PWM3.IN2 (k2 równolegle z KL6.k2) | 2 klawisze nad szafką od strony łóżka: SM3, scena Dobranoc |
-| `KL8` | K | 14255, -10084, 1050 | S | RPral | — (SELV 24 V z PS24) / k1→IO2.DI07; k2→PWM3.IN1; k3→IO3.DI07; k4→IO3.DI08 | 4 klawisze przy wejściu, w stałej blendzie szafy (strona klamki D-1.07) |
+| `KL8` | K | 14255, -10084, 1100 | S | RPral | — (SELV 24 V z PS24) / k1→IO2.DI07; k2→PWM3.IN1; k3→IO3.DI07; k4→IO3.DI08 | 4 klawisze przy wejściu, w stałej blendzie szafy (strona klamki D-1.07) |
 | `KT07` | T | 15340, -17450, 1100 | N | SATEL | — (SATEL) / Z07 | Kontaktron, okno sypialni. |
 | `LAN02` | T | 13680, -15000, 300 | E | RACK | — / SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby) | RTV, dwa niezależne porty. |
 | `N3` | K | 16260, -17305, 2450 | N | RPral | RPral-Q09 / IO3.DO05 ZAŁ / DO06 KIER | zasilanie żaluzji fasadowej — puszka nad nadprożem przy ościeżu wsch. |

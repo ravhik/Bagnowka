@@ -7,7 +7,7 @@ punkty:
   pom: '1.10'
   br: sterowanie
   xy: [11525, -10100]
-  z: 1050
+  z: 1100
   rot: 270
   mont: sciana
   par: {klaw: 2}
@@ -25,7 +25,7 @@ punkty:
   pom: '1.10'
   br: sterowanie
   xy: [9150, -13185]
-  z: 1050
+  z: 1100
   rot: 180
   mont: sciana
   par: {klaw: 4}
@@ -43,7 +43,7 @@ punkty:
   pom: '1.09'
   br: sterowanie
   xy: [13445, -13100]
-  z: 1050
+  z: 1100
   rot: 270
   mont: sciana
   par: {klaw: 6}

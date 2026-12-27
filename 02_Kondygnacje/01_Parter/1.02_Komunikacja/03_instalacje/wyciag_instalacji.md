@@ -13,13 +13,13 @@
 | `K4b` | L | 12490, -9210, 2700 | SUFIT | RPral | RPral-Q01 / IO1.DO02 | oprawa podtynkowa dark-light 60° w suficie GK +2,70 m (gł. ≤75 mm) • Oś korytarza, środek pola między wejściem a strefą podciągu Poz-0.2 |
 | `K4c` | L | 14550, -9210, 2700 | SUFIT | RPral | RPral-Q01 / IO1.DO02 | oprawa podtynkowa dark-light 60° w suficie GK +2,70 m (gł. ≤75 mm) • Oś korytarza, środek pola między strefą podciągu Poz-0.2 a ścianą łazienki 1.05 |
 | `K4d` | L | 14550, -8100, 2700 | SUFIT | RPral | RPral-Q01 / IO1.DO02 | oprawa podtynkowa dark-light 60° w suficie GK +2,70 m (gł. ≤75 mm) • Wnęka przy drzwiach gabinetu, w linii z K4c |
-| `KL27` | K | 11675, -8590, 1050 | S | RPral | — (SELV 24 V z PS24) / IO1.DI15 | Klawisz 1-klaw. przy wejściu od wiatrołapu (15 cm od narożnika E06): krótko K4 zał./wył., przytrzymanie = stałe świecenie do 4 h |
+| `KL27` | K | 11675, -8590, 1100 | S | RPral | — (SELV 24 V z PS24) / IO1.DI15 | Klawisz 1-klaw. przy wejściu od wiatrołapu (15 cm od narożnika E06): krótko K4 zał./wył., przytrzymanie = stałe świecenie do 4 h |
 | `KN-P2` | L | 13900, -8219, 300 | E | RPral | RPral-Q01 / IO1.DO04 | Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K; zasilanie z wyjścia DO [rev2] |
 | `MW2` | K | 12980, -9210, 2700 | SUFIT | RPral | — (SELV 24 V z PS24) / IO1.DI17 | Czujnik obecności mmWave/HF 24 V DC podtynkowy w suficie GK +2,70 m, wyjście NO → K4 dzień, KN-P2 noc |
 | `MW6` | K | 14950, -8655, 2700 | SUFIT | RPral | — (SELV 24 V z PS24) / IO1.DI16 | Czujnik obecności mmWave/HF 24 V DC podtynkowy w suficie GK +2,70 m we wnęce przy gabinecie, jak MW2 |
 | `PIR02` | T | 14550, -8655, 2700 | SUFIT | SATEL | — (SATEL) / Z23 | Mini PIR alarmowy na suficie GK +2,70 m. Pole ruchu w poprzek wyjścia z 1.04. |
-| `PR2` | T | 14240, -9870, 1050 | N | RPral | — / — (rezerwa) | Rezerwa pod klawisz: puszka z zaślepką i przewód, końce otwarte i opisane w RPral |
-| `PR28` | T | 15095, -7640, 1050 | S | RPral | — / — (rezerwa) | Rezerwa pod klawisz przy D-1.04 (15,5 cm od ościeża / 10 cm od opaski): puszka z zaślepką i przewód, końce otwarte i opisane w RPral |
+| `PR2` | T | 14240, -9870, 1100 | N | RPral | — / — (rezerwa) | Rezerwa pod klawisz: puszka z zaślepką i przewód, końce otwarte i opisane w RPral |
+| `PR28` | T | 15095, -7640, 1100 | S | RPral | — / — (rezerwa) | Rezerwa pod klawisz przy D-1.04 (15,5 cm od ościeża / 10 cm od opaski): puszka z zaślepką i przewód, końce otwarte i opisane w RPral |
 | `TS02` | H | 14240, -9870, 1500 | N | LS02 | — (24 V z LS) / → LS02 wejście czujnika niesterującego; jeśli listwa nie obsługuje — GW-RPral (Modbus / 1-Wire) | Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — POMIAROWY (1.02) [rev2] |
 
 ## 2. Instalacje sanitarne WOD-KAN (0 przyborów)

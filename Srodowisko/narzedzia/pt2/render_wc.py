@@ -786,17 +786,17 @@ def akcesoria_i_osprzet(M_, pora):
     walec("Reling_drazek", (y_bar, ak3["z"]), 8.5, ak3["x0"] - 10, ak3["x1"] + 10, M_["armatura"], os_="x", seg=28)
     recznik_na_relingu("AK3_recznik", ak3["x0"] + 38, ak3["x1"] - 38, y_bar, ak3["z"], 335, 315, M_["recz_k"])
 
-    # GN13: dyskretne gniazdo serwisowe IP44 (Simon 55 Line kaszmir) NISKO na h=+35 cm (czysta ściana nad relingiem!)
-    box("GN13_ramka", (12205 - 42, D.YS_G - 1, 350 - 42, 12205 + 42, D.YS_G + 8, 350 + 42), M_["osprzet"], bevel=1.5)
-    box("GN13_klapka", (12205 - 26, D.YS_G + 7, 350 - 26, 12205 + 26, D.YS_G + 12, 350 + 26), M_["osprzet"], bevel=1.0)
+    # GN13: dyskretne gniazdo serwisowe IP44 (Simon 55 Line kaszmir) NISKO na h=+30 cm (czysta ściana nad relingiem!)
+    box("GN13_ramka", (12205 - 42, D.YS_G - 1, 300 - 42, 12205 + 42, D.YS_G + 8, 300 + 42), M_["osprzet"], bevel=1.5)
+    box("GN13_klapka", (12205 - 26, D.YS_G + 7, 300 - 26, 12205 + 26, D.YS_G + 12, 300 + 26), M_["osprzet"], bevel=1.0)
 
-    # Ściana N: GN91 (+45), KL9 (+105), TS07 (+145)
-    box("GN91_ramka", (12050 - 42, D.YN_G - 8, 450 - 42, 12050 + 42, D.YN_G + 1, 450 + 42), M_["osprzet"], bevel=1.5)
-    box("GN91_klapka", (12050 - 26, D.YN_G - 11, 450 - 26, 12050 + 26, D.YN_G - 7, 450 + 26), M_["osprzet"], bevel=1.0)
-    box("KL9_ramka", (12320 - 42, D.YN_G - 8, 1050 - 42, 12320 + 42, D.YN_G + 1, 1050 + 42), M_["osprzet"], bevel=1.5)
+    # Ściana N: GN91 (+30), KL9 (+110), TS07 (+145)
+    box("GN91_ramka", (12050 - 42, D.YN_G - 8, 300 - 42, 12050 + 42, D.YN_G + 1, 300 + 42), M_["osprzet"], bevel=1.5)
+    box("GN91_klapka", (12050 - 26, D.YN_G - 11, 300 - 26, 12050 + 26, D.YN_G - 7, 300 + 26), M_["osprzet"], bevel=1.0)
+    box("KL9_ramka", (12320 - 42, D.YN_G - 8, 1100 - 42, 12320 + 42, D.YN_G + 1, 1100 + 42), M_["osprzet"], bevel=1.5)
     for dx in (-18, 18):
-        box(f"KL9_kl_{dx}", (12320 + dx - 14, D.YN_G - 12, 1050 - 26, 12320 + dx + 14, D.YN_G - 7, 1050 + 26), M_["osprzet"], bevel=1.0)
-    box("TS07_ramka", (12320 - 42, D.YN_G - 2, 1450 - 42, 12320 + 42, D.YN_G + 7, 1450 + 42), M_["osprzet"], bevel=1.5)
+        box(f"KL9_kl_{dx}", (12320 + dx - 14, D.YN_G - 12, 1100 - 26, 12320 + dx + 14, D.YN_G - 7, 1100 + 26), M_["osprzet"], bevel=1.0)
+    box("TS07_ramka", (12320 - 42, D.YN_G - 2, 1450 - 42, 12320 + 42, D.YN_G + 7, 1300 + 42), M_["osprzet"], bevel=1.5)
 
     # Sufit GK (+2660 mm): lampa wpuszczana WC1, anemostat W-1.08, czujnik MW4
     oprawa_on = pora in ("dzien", "wieczor")

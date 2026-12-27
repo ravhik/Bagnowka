@@ -503,16 +503,16 @@ def build_rozwiniecia_105():
     r.tekst('D-1.05 80×205', ((ud0 + ud1) / 2, ozD + 1080), 1.45, sc, 'MC', 'A-STOLARKA', gr=True)
     # 2-krotna ramka KL5 + KL5-ROL (BEZ tabletu PN1!) + TS05 po prawej od drzwi
     ukl = y_to_uD(D.PUNKTY_EL['KL5']['y'])
-    _sym_lacznik(r, ukl, ozD + 1050, sc, klaw=4, angle_deg=90)
-    _sym_lacznik(r, ukl, ozD + 1140, sc, klaw=2, angle_deg=90)
-    _mtekst(r, 'KL5 + KL5-ROL\n(+105/+112)', (ukl, ozD + 890), 1.05, sc, 'TC', 'E-STEROWANIE', gr=True, tlo=True)
+    _sym_lacznik(r, ukl, ozD + 1100, sc, klaw=4, angle_deg=90)
+    _sym_lacznik(r, ukl, ozD + 1190, sc, klaw=2, angle_deg=90)
+    _mtekst(r, 'KL5 + KL5-ROL\n(+110/+117)', (ukl, ozD + 890), 1.05, sc, 'TC', 'E-STEROWANIE', gr=True, tlo=True)
     uts = y_to_uD(D.PUNKTY_EL['TS05']['y'])
     _sym_czujnik(r, uts, ozD + 1480, sc, code='TS')
     r.tekst('TS05 +148', (uts, ozD + 1600), 1.15, sc, 'BC', 'T-AUTOMATYKA', gr=True, tlo=True)
     r.wypelnij(box(y_to_uD(D.UMYWALKA['y0']), ozD + 250, oxD + wD, ozD + 850), (226, 206, 178), w='W-WYPELNIENIE')
     r.wielokat(box(y_to_uD(D.UMYWALKA['y0']), ozD + 250, oxD + wD, ozD + 850), 'W-ZABUDOWA', lineweight=25)
 
-    r.wymiary([ozD, ozD + 300, ozD + 1050, ozD + 1550, ozD + 1680, ozD + 2080, ozD + D.H], oxD + wD + 160, sc, 'y', oxD + wD, 'mm', strona=-1)
+    r.wymiary([ozD, ozD + 300, ozD + 1100, ozD + 1550, ozD + 1680, ozD + 2080, ozD + D.H], oxD + wD + 160, sc, 'y', oxD + wD, 'mm', strona=-1)
     r.wymiary([oxD, ukab, y_to_uD(-9480), ud0, ud1, oxD + wD], ozD - 180, sc, 'x', ozD, 'mm', strona=-1)
 
     out_path = OUT_DXF / 'F-1.05_02_Rozwiniecia.dxf'

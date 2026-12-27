@@ -8,6 +8,7 @@ Typ błędu znaleziony przy koncepcji sypialni 1.07 (punkty_parter_baza.json):
 
 KP-01  punkt ścienny (h < 2,70) nie może leżeć w świetle otworu (rzut otworu poszerzony o tolerancję, wysokość w zakresie z otworu);
 KP-02  punkt ścienny musi leżeć na licu ściany (rdzeń + tynk) albo na licu zabudowy podanej jako dodatkowa powierzchnia (tolerancja 80 mm).
+KP-03  (P-260, decyzja inwestora 2026-12-27) gniazda ogólne na H 300, włączniki na H 1100; inne wysokości tylko z listy WYJATKI_H;
 Punkty stropowe (h ≥ 2,70) są pomijane. Moduł czyta model domu (budynek.yaml + architektura.yaml), niczego nie zapisuje.
 Wywołanie z innego skryptu: sprawdz(punkty, dodatkowe=[shapely…]) → lista ustaleń; test: Srodowisko/testy/test_kontrola_punktow.py.
 """
@@ -26,6 +27,34 @@ TYNK = 15
 TOL_OTW = 30          # punkt bliżej niż 30 mm od krawędzi otworu też jest „w otworze” (ramka osprzętu 81 mm)
 TOL_LICO = 80         # punkt ścienny dalej niż 80 mm od lica — nie leży na ścianie
 H_STROP = 2700
+
+H_GNIAZDO, H_WLACZNIK = 300, 1100
+WYJATKI_H = {         # P-260: punkty, których wysokość wynika z urządzenia lub mebla
+    'pralnia, przyłącza AGD i blat': ('GN3', 'GN4', 'GN5', 'GN6'),
+    'za telewizorem': ('GN51', 'GN12', 'GN15'),
+    'przy łóżku, nad szafką nocną': ('GN8', 'KL4', 'GN10', 'GN11', 'KL6', 'KL7'),
+    'łazienka: lustro, umywalka, przedścianka WC': ('GN-WC', 'GN50a', 'GN50b', 'GN89a', 'GN89b', 'GN90'),
+    'drugi moduł ramki pionowej nad KL5': ('KL5-ROL',),
+    'w zabudowie garderoby': ('GN55', 'GN56'),
+    'nad oparciem sofy': ('GN59',),
+    'stacja robota, ładowarka odkurzacza, taras': ('GN17', 'GN82', 'GN48'),
+    'kuchnia: blaty i AGD': ('GN18', 'GN19', 'GN20', 'GN21', 'GN22', 'GN23', 'GN24', 'GN25', 'GN80', 'GN81'),
+    'spiżarnia: blat i chłodziarka': ('GN27', 'GN28', 'GN29', 'GN83'),
+    'garaż: nad strefą mokrą i przy stole warsztatowym': ('GN33', 'GN33b', 'GN34'),
+}
+
+
+def wysokosci(pts, pomin_pom=('1.14',)):
+    """KP-03: pts w układzie bazy {id: [pom, grupa, x, y, z, …]}. Pomieszczenie techniczne 1.14 pominięte (osprzęt przy urządzeniach)."""
+    wyj = {k for v in WYJATKI_H.values() for k in v}
+    out = []
+    for k, a in pts.items():
+        if not a or a[0] in pomin_pom or not str(a[0]).startswith('1.') or k in wyj or not isinstance(a[4], (int, float)) or a[4] >= H_STROP:
+            continue
+        cel = H_GNIAZDO if k.startswith('GN') and a[1] == 'G' else H_WLACZNIK if k.startswith('KL') and a[1] == 'K' else None
+        if cel and a[4] != cel:
+            out.append((k, 'KP-03', f'H {a[4]} zamiast {cel}'))
+    return out
 
 
 def otwory_parteru():

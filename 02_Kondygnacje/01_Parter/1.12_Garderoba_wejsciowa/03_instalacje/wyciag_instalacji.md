@@ -7,7 +7,7 @@
 |---|---|---|---|---|---|---|
 | `CZ3` | K | 8010, -6650, 2800 | SUFIT | R-AUT | — (SELV 24 V z PS24) / IO1.DI08 | Czujnik obecności PIR/HF 24 V DC natynkowy sufitowy na osi garderoby x 8,01 (tuż za linią drzwi przesuwnych E13) → Śl1 |
 | `GN26` | G | 9100, -7250, 300 | W | R-AUT | RA-Q28 / — | Gniazdo gospodarcze 230 V 16 A w dolnej szafce pod siedziskiem E12c (suszarka butów / ładowarka odkurzacza) |
-| `KL12` | K | 7875, -6120, 1050 | S | RG | — (SELV 24 V z PS24) / k1→IO1.DI01 | Przycisk 1-klawiszowy na ścianie SW02 obok drzwi garażowych D-1.15a (h +1050, poza światłem E13): impuls bramy W11 |
+| `KL12` | K | 7875, -6120, 1100 | S | RG | — (SELV 24 V z PS24) / k1→IO1.DI01 | Przycisk 1-klawiszowy na ścianie SW02 obok drzwi garażowych D-1.15a (h +1100, poza światłem E13): impuls bramy W11 |
 | `KT14` | T | 7750, -5510, 1100 | S | SATEL | — (SATEL) / Z14 | Kontaktron, przejście garaż/dom. |
 | `Śl1` | L | 8010, -7090, 2800 | SUFIT | R-AUT | RA-Q02 / IO1.DO03 | tuba natynkowa 60°, wys. ok. 120 mm • Geometryczny środek pola manewrowego garderoby 1.12 (oś x 8,01; 440 mm od CZ3, 410 mm od wywiewu W-1.12) |
 | `Śl2` | L | 7160, -7724, 2100 | N | R-AUT | RA-Q02 / stałe (kontaktron 24 V) | LED 24 V zabudowy garderoby 1.12 (E10a/b, E11, wnęka siedziska E12c); zasilacz 24 V 30 W w górnej blendzie + kontaktrony |

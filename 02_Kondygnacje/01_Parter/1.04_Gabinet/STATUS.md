@@ -59,13 +59,13 @@
 | Miejsce | Wysokość | Ramka (od lewej, patrząc na ścianę) | Działanie |
 |---|---|---|---|
 | Wejście, strona klamki (oś x 15,13) | +1,50 | `TS04` temperatura, `TH08` CO2 / wilgotność | podłogówka, wentylacja |
-| jw. | +1,05 | `KL3-ROL` żaluzje, `KL3` światło (bliżej drzwi) | żaluzje: lewa kolumna okno wsch. O3 ↑/↓, prawa okno płn. O4 ↑/↓; światło: G1 (przytrzymanie ściemnia), Wieczór (przytrzymanie wyłącza wszystko) |
+| jw. | +1,10 | `KL3-ROL` żaluzje, `KL3` światło (bliżej drzwi) | żaluzje: lewa kolumna okno wsch. O3 ↑/↓, prawa okno płn. O4 ↑/↓; światło: G1 (przytrzymanie ściemnia), Wieczór (przytrzymanie wyłącza wszystko) |
 | jw. | +0,30 | `GN53` gniazdo ogólne, `LN01` oprawa nocna | odkurzacz; noc: ruch → 2 min |
 | Przy kanapie / szafce nocnej (oś y −5,81) | +0,70 | `KL4` (od okna), `GN8` 2P+Z z USB-C | G1, lampka; przytrzymanie — Dobranoc |
 | jw., za stoliczkiem | +0,30 | `GN8a` sterowane (lampka), `GN8b` stałe | wariant S: napęd łóżka regulowanego |
 | Za biurkiem | +0,30 | `LAN01` 2 × RJ45 i w tej samej linii `GN7` 4 × 2P+Z | całość poza strefą stóp i poniżej ruchu blatu |
 | Za TV (ukryte) | +1,35 | `GN51` 3 × 2P+Z, `LAN08` 2 × RJ45 | TV, konsola |
-| Wnęka drukarki (ukryte) | +0,35 | `GN3D` sterowane | odcięcie z czujki dymu DET09 (L0) |
+| Wnęka drukarki (ukryte) | +0,30 | `GN3D` sterowane | odcięcie z czujki dymu DET09 (L0) |
 
 - Klawisze przy wejściu i przy łóżku działają bez Home Assistant i bez sieci (L1). Wyjątek: poziom G1 w scenach i gaszenie G1 w „wyłącz wszystko” / Dobranoc ustawia HA, bo ściemniacz jest w sieci; bez HA G1 gasi się klawiszem słońca.
 - Przy biurku nie ma klawiszy na ścianie: żaluzję O3 prowadzi słońce (HA), ręcznie — z komputera albo klawiszem przy wejściu (2,8 m od fotela).
