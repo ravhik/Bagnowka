@@ -9,7 +9,7 @@
 - Centrala Q600, trzy skrzynki i kanały na strychu (P-244): [IS-12](Detale_PD11/IS-12.pdf).
 - Kanały na poddasze i na dach idą tunelem w siedzisku pod oknem holu, pionem w rogu i nad sufitem pod kalenicą, nic nie leży w skosie (P-250): [IS-13](Detale_PD11/IS-13.pdf).
 - Podłogówka do pokoi idzie przez drzwi strychu i siłowni, na południe siłowni tunelem obok nadciągu (P-249).
-- Przy oknie w holu siedzisko od ściany do ściany z kinkietami i szufladami (P-242).
+- Przy oknie w holu siedzisko od ściany do pionu, bez kinkietów i szuflad (P-250, P-263).
 - Klimatyzacja na poddaszu tylko w siłowni, W17 (P-198).
 - Podłogówkę pokazują wyłącznie arkusze `CO-2.xx` w pokojach, pion [IS-S1](2.01_Komunikacja/03_instalacje/IS-S1_Pion_S1.pdf).
 - Arkusze wspólne w [Detale_PD11](Detale_PD11/): IS-08 szafa RP1 i CO03, [IS-09](Detale_PD11/IS-09.pdf) sauna, IS-10 woda i kanalizacja, IS-11 wentylacja i skropliny, IS-12 strych techniczny, IS-13 kanały nad sufitem, [IS-14](Detale_PD11/IS-14.pdf) ściana-szafa rekuperacji i serwis centrali, [IS-15](Detale_PD11/IS-15.pdf) trasy kabli.

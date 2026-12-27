@@ -175,19 +175,15 @@ def make(k):
   p(20,w-20,40,48,58,70,'swiatlo')
   p(0,w,22,d,318,336,'kaszmir');p(0,w,0,30,336,344,'dab');p(0,w,30,d,336,340,'kaszmir')
   des(2,w-2,3,22,84,316,'kaszmir','płyta czołowa')     # P-251: stała zabudowa, jedna płyta bez podziału
-  # Materac w dwóch częściach.
-  for q,e in ((3,w/2-2),(w/2+2,w-3)):u(q,e,6,mt,344,432,'len',26)
-  # Oparcia przy obu bokach i luźne poduszki.
-  for q,e in ((8,150),(w-150,w-8)):u(q,e,30,mt-14,434,905,'akcent4',52)
-  for q,yy,s,kat,m0 in ((236,330,430,14,'len'),(330,270,340,20,'glina'),(w-236,330,430,-14,'len'),(w-420,450,330,-24,'akcent3')):
-   c0=poducha(-s/2,s/2,-62,62,0,s,m0,r=58,puch=16)
-   o.append(c0.T(np.array(rotm('z',90-kat))@np.array(rotm('x',-14 if q<w/2 else -14)),[q,yy,436]))
-  # Pled przełożony przez krawędź, książki i kubek na parapecie.
-  q=w/2+130
-  p(q,q+300,-7,330,433,441,'akcent1',3);p(q,q+300,-9,-1,205,440,'akcent1',3)
-  for j in range(9):p(q+8+j*33,q+16+j*33,-8,-3,170,207,'akcent1',1)
+  # P-263: jeden materac, miękkie poduszki i pled w kolorach holu.
+  from hol_201 import poduszka,pled
+  u(3,w-3,6,mt,344,432,'akcent_h_owies',26)
+  for q,yy,s,hh,t,m0,st,poch,kat in ((142,372,600,500,190,'akcent_h_szalwia',1,10,0),(300,300,480,440,170,'akcent_h_krem',1,17,7),
+    (w-142,372,600,500,190,'akcent_h_szalwia',-1,10,0),(w-305,440,460,330,150,'akcent_h_piasek',-1,20,-8)):
+   o.append(poduszka(q,yy,s,hh,t,m0,st,poch,kat))
+  o.append(pled(w/2+90,w/2+430,'akcent_h_pled'))
   q=w/2-250
-  for j,(m0,s) in enumerate((('akcent5',0),('len',9),('terakota',-6))):p(q+s,q+210+s,d-180+s/2,d-40+s/2,341+j*17,356+j*17,m0,1)
+  for j,(m0,s) in enumerate((('akcent_h_szalwia',0),('len',9),('akcent_h_piasek',-6))):p(q+s,q+210+s,d-180+s/2,d-40+s/2,341+j*17,356+j*17,m0,1)
   o.append(toczony(q+330,d-105,[(0,341),(34,341),(39,365),(39,419),(35,419),(35,347),(0,347)],'kaszmir',n=36))
  elif t=='oslona':
   des(0,w,0,d,420,450,'dab','blat')

@@ -2,7 +2,7 @@ pomieszczenie: '2.01'
 nazwa: Hol i schody
 kondygnacja: Poddasze
 rewizja: PD10
-status: Do akceptacji • koordynacja, bez zgody na realizację
+status: Zaakceptowany 27.12.2026 (P-263) • koordynacja, bez zgody na realizację
 meble:
   H03: [siedzisko, 2785, -10797, 908, 1897, 430, E, 'Siedzisko nad tunelem kanałów, blat przedłuża parapet O8, materac 90, stała zabudowa z jednym frontem, LED w cokole', 3100]
   H04: [balustrada, 5722, -9630, 4187, 50, 1100, S, Pionowa stal i pochwyt dębowy, 5400]
@@ -77,9 +77,9 @@ punkty:
     xyz: [3930, -8574, 1100]
     grupa: K
     obwod: — (SELV 24 V z PS24)
-    ster: k1→IO1.DI01; k2→IO1.DI02 (krótko KN1+KN2, długo KC1)
+    ster: k1→IO1.DI01; k2→IO1.DI02 (krótko KN1+KN2, długo H03.1)
     kabel: [C142, U/UTP Cat.6, '10']
-    funkcja: 'Stacja 2-klaw.: k1 K6, k2 krótko KN1+KN2, długo kinkiety KC1'
+    funkcja: 'Stacja 2-klaw.: k1 K6, k2 krótko KN1+KN2, długo LED cokołu H03.1'
     bylo_PD09: [3930, -8574, 1050]
     cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   GN35:
@@ -191,33 +191,19 @@ punkty:
     bylo_PD09: [13000, -9800, 2500]
     cel: Rytm 1800, nad przejściem, 116 mm przed skosem od SP08. Dostęp z posadzki.
     oprawa: [1100, 13.8, 3000 K, ≥ 90, IP20]
-  KC1a:
-    xyz: [3160, -8900, 1250]
-    grupa: L
-    obwod: RP1-Q01
-    ster: IO1.DO12
-    kabel: [PD2-KC1a, 'YDYp 3×1,5', pomiar]
-    funkcja: Kinkiet do czytania z ruchomą głowicą 5 W, 2700 K, 350 lm, własny wyłącznik na oprawie, na obudowie pionu, między kanałami
-  KC1b:
-    xyz: [3160, -10797, 1250]
-    grupa: L
-    obwod: RP1-Q01
-    ster: IO1.DO12
-    kabel: [PD2-KC1b, 'YDYp 3×1,5', pomiar]
-    funkcja: Kinkiet do czytania z ruchomą głowicą 5 W, 2700 K, 350 lm, własny wyłącznik na oprawie, południowy koniec siedziska
   H03.1:
     xyz: [3653, -9848, 60]
     grupa: L
     obwod: RP1-Q01
     ster: IO1.DO12
     kabel: [PD2-H031, 'YDYp 3×1,5', pomiar]
-    funkcja: LED w cokole siedziska 1,9 m, 24 V 4,8 W/m, 2700 K, zasilacz 15 W za rewizją pionu na H 400, świeci razem z KC1
+    funkcja: LED w cokole siedziska 1,9 m, 24 V 4,8 W/m, 2700 K, zasilacz 15 W za rewizją pionu na H 400
 projekt:
   temat: Kąt do czytania przy O8, kanały w siedzisku, wolna droga nocna
-  wykonczenie: 'Blat siedziska H03 na H 340 przedłuża parapet O8, za materacem zostaje półka 200. Stała zabudowa, jeden gładki front w kolorze F2, dąb tylko jako wąska listwa. Materac boucle, dwa oparcia, poduszki szałwia i piaskowe, pled. Bez karnisza i okładzin na ścianach.'
+  wykonczenie: 'Blat siedziska H03 na H 340 przedłuża parapet O8, za materacem półka 200. Stała zabudowa, gładki front F2, wąska listwa dębowa. Jeden materac owies, poduszki szałwia, krem i piasek, pled. Bez kinkietów (P-263), karnisza i okładzin.'
   scenariusz: Opiekun idzie za dzieckiem od schodów do łazienki. Nie wstawiać konsoli przy H04. Przy D-2.03 stosować odbojnik poza pasem ruchu.
     O8 ma stałe dolne pole do H 900. Nad siedziskiem skrzydło tylko uchylne, pełne otwarcie kluczem do mycia.
-  sterowanie: KL15.1 K6 • KL15.2 krótko KN1+KN2, długo kinkiety KC1 i cokół H03.1. PIR06 i PIR07 wieczorem włączają K6 na 40 % na 3 min, w nocy tylko KN1 i KN2, dlatego wschodni koniec holu nie potrzebuje drugiego klawisza. Ręcznie włączone K6 zostaje. Przy awarii
+  sterowanie: KL15.1 K6 • KL15.2 krótko KN1+KN2, długo LED cokołu H03.1. PIR06 i PIR07 wieczorem włączają K6 na 40 % na 3 min, w nocy tylko KN1 i KN2, dlatego wschodni koniec holu nie potrzebuje drugiego klawisza. Ręcznie włączone K6 zostaje. Przy awarii
     PIR pozostaje klawisz.
   koordynacja: Szafa RP1 otwiera się w strychu 2.07. W siedzisku H03 i pionie SP12a biegną kanały (IS-13), zabudowa jest stała. AP03 dostępny z pełnej posadzki. Sprawdzić pokrycie przy biurkach i TV przy zamkniętych drzwiach. Bez drugiego AP przed pomiarem.
     Transfer do 2.03 i 2.07, bez nawiewnika w holu.

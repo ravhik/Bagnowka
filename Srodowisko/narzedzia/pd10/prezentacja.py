@@ -6,7 +6,7 @@ from openpyxl import load_workbook
 from dane_pd10 import POD, DIR, OUT
 
 DECYZJE = {
-    1:'Ocenić siedzisko z parapetem i obudowę pionu przy oknie. Uzgodnić detal balustrady. O8 ma stałe dolne pole do H 900, nad siedziskiem tylko uchylne. Wykonać pomiar Wi-Fi po zamontowaniu drzwi.',
+    1:'Zaakceptowany 27.12.2026, bez kinkietów (P-263). Uzgodnić detal balustrady. O8 ma stałe dolne pole do H 900, nad siedziskiem tylko uchylne. Wykonać pomiar Wi-Fi po zamontowaniu drzwi.',
     2:'Potwierdzić stronę piszącą, zasięg skrzydła O8 i wysokość fotela. Wybrać oprawę do rysowania po próbie na A3.',
     3:'Wstrzymać zamówienie sauny. Uzgodnić dopływ powietrza, strefy mokre, rzędne KS1 i przepust zsypu.',
     4:'Potwierdzić z architektem wariant P-110 bez okna O10c i sprawdzić światło dzienne przed zmianą zamówienia okien.',

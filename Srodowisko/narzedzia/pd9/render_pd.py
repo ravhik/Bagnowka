@@ -60,6 +60,7 @@ for k,t,n,v,f in json.loads((O/'_robocze/siatki.json').read_text('utf8')):
  if k not in coll:
   coll[k]=b.data.collections.new(k);s.collection.children.link(coll[k])
  me=b.data.meshes.new(k);me.from_pydata(v,[],f);me.update()
+ if n.startswith('miękki'):me.polygons.foreach_set('use_smooth',[True]*len(me.polygons))
  ob=b.data.objects.new(k+' '+n,me);coll[k].objects.link(ob);me.materials.append(mat(t))
  if len(f)<60:
   be=ob.modifiers.new('Krawędź','BEVEL');be.width=.0018;be.segments=2

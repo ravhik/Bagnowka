@@ -23,6 +23,8 @@ def scal(y):
     from pokoj_205 import PALETA as PALETA5
     y['paleta'].update(PALETA)
     y['paleta'].update(PALETA2)
+    from hol_201 import PALETA as PALETA1
+    y['paleta'].update(PALETA1)
     y['paleta'].update(PALETA5)
     for i, p in pokoje.items():
         assert p['pomieszczenie']==f'2.0{i}' and p['rewizja']=='PD10'

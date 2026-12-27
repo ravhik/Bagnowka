@@ -59,7 +59,7 @@ Poziom L0 obejmuje niezależne zabezpieczenia i sterowniki urządzeń. L1 realiz
 
 | Strefa i wyzwolenie | L1 i skutek | Wyjątek lub próba |
 |---|---|---|
-| 2.01 KL15.1 / KL15.2 | K6 przez IO1.DO01 i DM1.1. Drugi przycisk krótko steruje obiema grupami niskimi IO1.DO02–03, długo światłem do czytania IO1.DO12: kinkiety KC1 i LED w cokole H03. | Zasłonić PIR i sprawdzić sterowanie ręczne z holu. Potwierdzić dostęp do ręcznego sterowania z drugiego końca przy awarii detekcji. |
+| 2.01 KL15.1 / KL15.2 | K6 przez IO1.DO01 i DM1.1. Drugi przycisk krótko steruje obiema grupami niskimi IO1.DO02–03, długo LED w cokole H03 przez IO1.DO12. Bez kinkietów (P-263). | Zasłonić PIR i sprawdzić sterowanie ręczne z holu. Potwierdzić dostęp do ręcznego sterowania z drugiego końca przy awarii detekcji. |
 | 2.01 PIR06 / PIR07 | SATEL Z27 i Z45 przez styki do IO1.DI10–11. Od zmierzchu do pory nocnej K6 na 40 % na 3 min, w nocy tylko KN1 i KN2 na 60 s od ostatniego impulsu. Dlatego przy wschodnim końcu holu nie ma drugiego klawisza. | Ruch w drzwiach pokoi nie powinien budzić pozostałych. Sprawdzić strefę nad schodami i pierwszy krok dziecka. Timer nie kasuje ręcznego włączenia. |
 | 2.02 KL17 i KL16 | Oba miejsca wywołują szynę przez IO1.DO04 oraz akcent PWM1.CH3. Lampy do czytania i rysowania niezależne. | PNO03 pod łóżkiem uruchamia tylko LN03 na 60 s. Test po obu stronach łóżka i przy poruszeniu pościeli. |
 | 2.03 KL18 | 1 ogólne przez DM3.1, 2 lustro, długie 2 mata W13 do 30 min, 3 cokół PWM1.CH1–2, 4 wnęka natrysku. | MW7 w AUTO tylko cokół. Sygnał do IO1 i PWM1 rozdzielić zgodnie z DTR. Przetestować ruch za drzwiami i brak wygaszenia podczas kąpieli. |
