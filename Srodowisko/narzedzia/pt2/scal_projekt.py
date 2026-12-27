@@ -166,11 +166,13 @@ def album():
     return [("02_Album_Wizualizacji", a, b, s, 1, "02_wnetrze", None) for a, b, s in poz]
 
 
-def raport():
-    html = MarkdownIt("commonmark").enable("table").render((K / "Weryfikacja_i_podpisy.md").read_text("utf8")).replace("<h2>3.", '<h2 style="page-break-before:always">3.').replace("<h2>4.", '<h2 style="page-break-before:always">4.')
-    css = """body{font-family:sans-serif;font-size:9.5px;color:#222} h1{font-size:21px} h2{font-size:14px;margin-top:14px}
+def md_pdf(tekst, c, lamacz=()):
+    """Markdown → PDF A4 poziomo. lamacz: początki nagłówków od nowej strony."""
+    html = MarkdownIt("commonmark").enable("table").render(tekst)
+    for n in lamacz:
+        html = html.replace(f"<h2>{n}", f'<h2 style="page-break-before:always">{n}')
+    css = """body{font-family:sans-serif;font-size:9.5px;color:#222} h1{font-size:21px} h2{font-size:14px;margin-top:14px} h3{font-size:11px;margin-top:10px}
     table{border-collapse:collapse;width:100%} td,th{border:0.6px solid #999;padding:3px 5px;text-align:left} th{font-weight:bold} a{color:#222;text-decoration:none}"""
-    c = OUT / "06_Zestawienia_i_Kontrola" / f"09_Weryfikacja_i_Miejsca_do_Podpisu_{WYD}.pdf"
     c.parent.mkdir(parents=True, exist_ok=True)
     st, wr, r = pymupdf.Story(html, user_css=css), pymupdf.DocumentWriter(str(c)), pymupdf.Rect(0, 0, 842, 595)
     dalej = 1
@@ -180,6 +182,84 @@ def raport():
         st.draw(dev)
         wr.end_page()
     wr.close()
+
+
+def raport():
+    md_pdf((K / "Weryfikacja_i_podpisy.md").read_text("utf8"), OUT / "06_Zestawienia_i_Kontrola" / f"09_Weryfikacja_i_Miejsca_do_Podpisu_{WYD}.pdf", ("2.", "3.", "4."))
+
+
+def opis():
+    """Opis domu z tabelą pomieszczeń: powierzchnie z budynek.yaml, pętle i moce z Komplet_instalacji.md."""
+    pom = yaml.safe_load((BAZA / "budynek.yaml").read_text("utf8"))["pomieszczenia"]
+    kom = {m[0]: [q.strip() for q in m[1].split("|")] for m in re.findall(r"^\| ([12]\.\d\d) [^|]+\|(.+)\|$", (K / "Komplet_instalacji.md").read_text("utf8"), re.M)}
+    w = ["| Pomieszczenie | Powierzchnia m² | Pętle | Moc / straty W |", "|---|---|---|---|"]
+    lz = lambda x: f"{x:.2f}".replace(".", ",")
+    for kond, op in (("1", "Parter razem"), ("2", "Poddasze razem")):
+        w += [f"| {p} {NAZWY[p]} | {lz(pom[p]['pow_pb'])} | {kom[p][1]} | {re.sub(r' .przyjęte.*', '*', kom[p][3])} |" for p in sorted(pom) if p[0] == kond and p in kom]
+        w.append(f"| **{op}** | **{lz(sum(pom[p]['pow_pb'] for p in kom if p[0] == kond))}** | | |")
+    return (K / "Opis_domu.md").read_text("utf8").replace("{POKOJE}", "\n".join(w))
+
+
+ZBIORCZY = f"00_Projekt_Domu_{WYD}.pdf"
+
+
+def zbiorczy():
+    """Jeden plik całego domu: opis, ocena, wizualizacje, wszystkie arkusze, maszynownia, ogród, pytania do konstruktora. Zwraca (stron, błędy)."""
+    t = OUT / "_md"
+    md_pdf(opis(), t / "opis.pdf", ("2.",))
+    md_pdf((K / "Pytania_do_konstruktora.md").read_text("utf8"), t / "pyt.pdf")
+    w = pymupdf.open()
+    wt = []
+    for p in POKOJE:
+        q = sorted(p.glob("02_wnetrze/*.png")) + sorted(p.glob("S1/02_wnetrze/*.png"))
+        q = [f for f in q if f.name not in {a.name for a, _ in wt}][:2]
+        for f in q:
+            pg = w.new_page(width=1191, height=842)
+            pisz(pg, 40, 40, nazwa(p), 15, True)
+            pg.insert_image(pymupdf.Rect(40, 56, 1151, 812), stream=jpg(f))
+            wt.append((f, nazwa(p)))
+    w.save(t / "wiz.pdf")
+    ogr = sorted((CEL / "07_Zagospodarowanie_Terenu_i_Ogrod").glob("19_*.pdf"))
+    ark = sorted((CEL / "07_Zagospodarowanie_Terenu_i_Ogrod/Arkusze_CAD_PDF").glob("*.pdf"))
+    cz = [("Opis domu", [t / "opis.pdf"]), ("Weryfikacja i miejsca do podpisu", [OUT / "06_Zestawienia_i_Kontrola" / f"09_Weryfikacja_i_Miejsca_do_Podpisu_{WYD}.pdf"]), ("Wizualizacje pomieszczeń", [t / "wiz.pdf"])]
+    cz += [(a[2], [OUT / a[0] / f"{a[1]}_{WYD}.pdf"]) for a in tomy()]
+    cz += [("Maszynownia 1.14", [OUT / "02_Instalacje_Sanitarne/Maszynownia_1.14_T1.pdf"]), ("Ogród, opis E6 rev. K", ogr), ("Ogród, arkusze", ark), ("Ocena otworów, lista dla konstruktora", [t / "pyt.pdf"])]
+    d, poz, toc, ile = pymupdf.open(), [], [], 0
+    for n, (tyt, pliki) in enumerate(cz, 1):
+        if not pliki:
+            raise ValueError("brak pliku: " + tyt)
+        poz.append((f"Część {n}", tyt, len(d) + 2))
+        toc.append([1, f"{n}. {tyt}", len(d) + 2])
+        for f in pliki:
+            with pymupdf.open(f) as s:
+                st = len(d) + 2
+                do = 11 if f.name.startswith("Maszynownia") else len(s) - 1          # dalej są te same arkusze co w tomach branżowych
+                d.insert_pdf(s, to_page=do)
+                ile += do + 1
+                pod = [[min(a + 1, 3), b, st + z - 1] for a, b, z in s.get_toc() if 0 < z <= do + 1]
+                toc += pod if pod else [[2, f.stem.replace("_", " "), st]] if len(pliki) > 1 else []
+        if tyt.startswith("Wiz"):
+            akt = None
+            for k, (_, p) in enumerate(wt):
+                if p != akt:
+                    toc.append([2, p, poz[-1][2] + k])
+                    akt = p
+    assert okladka(d, "Projekt domu — dokument zbiorczy", poz) == 1
+    for i, pg in enumerate(d):
+        if i:
+            pg.wrap_contents()
+            pg.insert_text(pymupdf.Point(pg.rect.width - 118, 11) * pg.derotation_matrix, f"Projekt domu {WYD}  •  {i + 1} / {len(d)}", fontname="ar", fontfile=CZ["ar"], fontsize=6.5, rotate=pg.rotation, color=(.72, .2, .1))
+        else:
+            for k, (_, _, st) in enumerate(poz):
+                pg.insert_link({"kind": pymupdf.LINK_GOTO, "from": pymupdf.Rect(60, 152 + k * 18.5, 590, 169 + k * 18.5), "page": st - 1, "to": pymupdf.Point(0, 0)})
+    d.set_toc(toc)
+    d.rewrite_images(dpi_threshold=170, dpi_target=150, quality=82)
+    d.subset_fonts()
+    d.save(OUT / ZBIORCZY, garbage=3, deflate=True, use_objstms=1)
+    shutil.rmtree(t)
+    bl = [] if len(d) == ile + 1 else ["dokument zbiorczy: liczba stron"]
+    bl += [f"dokument zbiorczy: pusta strona {i + 1}" for i, pg in enumerate(d) if not pg.get_contents()]
+    return len(d), bl
 
 
 def arkusz(w, tytul, nag, wiersze, uwaga=""):
@@ -221,7 +301,7 @@ def zestawienia(spis):
     rp = {r[0]: r for r in wier("Obwody RP1") if r[0]}
     q = [[k, v["Szyna"], v["Faza"], v["Odbiór"].replace(" [rev2]", ""), v["Zabezp."], v["RCD / grupa"], v["Kabel"], v["P [kW]"]] for k, v in ob.items() if k not in rp]
     q += [[r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[8]] for r in rp.values()]
-    arkusz(w, "Obwody", ["Obwód", "Szyna", "Faza", "Odbiór", "Zabezpieczenie", "RCD / grupa", "Kabel", "P kW"], q, "Obwody rev2 ze zmianami P-227…P-270. Dobór potwierdza projektant elektryk")
+    arkusz(w, "Obwody", ["Obwód", "Szyna", "Faza", "Odbiór", "Zabezpieczenie", "RCD / grupa", "Kabel", "P kW"], q, "Obwody rev2 ze zmianami P-227…P-278. Dobór potwierdza projektant elektryk")
     T = {}
     for m in Y("01_Baza_Domu/instalacje/elektryka_sh.yaml")["smarthome_pt02"]:
         T[m["modul"]] = m
@@ -314,6 +394,8 @@ README = f"""# Projekt techniczny domu, wydanie {WYD}
 | [06_Zestawienia_i_Kontrola](06_Zestawienia_i_Kontrola/) | **miejsca do podpisu**, zestawienia, koszty, rejestr zmian |
 | [07_Zagospodarowanie_Terenu_i_Ogrod](07_Zagospodarowanie_Terenu_i_Ogrod/) | ogród E6 rev. K |
 
+**Cały dom w jednym pliku: [{ZBIORCZY}]({ZBIORCZY})**, z klikalnym spisem i zakładkami. Zestawienia kosztów, punktów i obwodów są w XLSX.
+
 Zacznij od [weryfikacji i miejsc do podpisu](06_Zestawienia_i_Kontrola/09_Weryfikacja_i_Miejsca_do_Podpisu_{WYD}.pdf). Tomy składa `Srodowisko/narzedzia/pt2/scal_projekt.py` z arkuszy w `02_Kondygnacje`. Nie edytować ręcznie.
 """
 
@@ -324,6 +406,7 @@ def publikuj():
         if c.exists():
             shutil.rmtree(c)
         shutil.copytree(kat, c)
+    shutil.copy2(OUT / ZBIORCZY, CEL / ZBIORCZY)
     (CEL / "README.md").write_text(README, encoding="utf-8", newline="\n")
 
 
@@ -338,6 +421,9 @@ if __name__ == "__main__":
     print(zestawienia(spis))
     dodatki(spis)
     bl = kontrola(spis)
+    n, b2 = zbiorczy()
+    bl += b2
+    print("dokument zbiorczy:", n, "stron", (OUT / ZBIORCZY).stat().st_size // 2**20, "MB")
     print("arkuszy", sum(q[6] is not None for q in spis), "stron", sum(q[4] for q in spis if q[6] is not None), "kontrola:", bl or "OK")
     if bl:
         sys.exit(1)

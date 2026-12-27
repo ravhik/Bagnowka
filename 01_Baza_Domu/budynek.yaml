@@ -290,7 +290,7 @@ instalacje:                         # elementy stałe instalacji sanitarnych i w
     R-N-2.06b: {d: 90, kond: 1, pom: "2.06", pkt: [[10585, -8369, 6300], [10585, -8250, 6300], [12300, -8250, 6300], [13000, -8020, 6065], [13860, -8020, 6065], [13860, -8700, 5970], [13860, -13000, 5970], [13500, -13600, 5970], [13500, -13900, 5970], [13500, -13900, 5895]], system: WM, opis: "Rura Ø90 N-2.06 (P-247)"}
     R-W-2.03S: {d: 90, kond: 1, pom: "2.03", pkt: [[9470, -7880, 6020], [9470, -7960, 5830], [9470, -8145, 5830], [9470, -8145, 3545], [9550, -8145, 3545]], system: WM, opis: "Rura Ø90 W-2.03S (P-247)"}
     R-W-2.07: {d: 90, kond: 1, pom: "2.07", pkt: [[3188, -12690, 3520], [3188, -12690, 3870], [3400, -12620, 3950], [4100, -12620, 3950]], system: WM, opis: "Rura Ø90 W-2.07 (P-247)"}
-    KOMINEK: {d: 120, kond: 0, pom: "1.09", pkt: [[13000, -17900, -150], [13000, -12900, -150], [12100, -12400, -150], [12100, -12400, 420]], system: KOMINEK, opis: "Powietrze do kominka Ø120 pod posadzką (PB A01)"}
+    KOMINEK: {d: 120, kond: 0, pom: "1.09", pkt: [[13280, -17900, -150], [13280, -12900, -150], [12100, -12400, -150], [12100, -12400, 420]], system: KOMINEK, opis: "Powietrze do kominka Ø120 pod posadzką (PB A01)"}
 
 roznice_znane:
   - {id: R-B09, gdzie: "kuchnia 1.11, naroże płn.-zach.", a: "PB A01 i W01: ścianka działowa SD 12 cm (x 2,50…2,62)", b: "PW K K-2, K-11: trzpień T-0.2 24 × 60 (x 2,53…2,77; y −9,44…−8,84)", model: "trzpień wg PW K", skutek: "słup wystaje po otynkowaniu 14,8 cm w kuchnię na długości 48 cm, od posadzki do stropu: blat narożny węższy (45,8 zamiast 62,6 cm), kącik kawowy i okładzina przeprojektowane (P-25)", kto: "konstruktor + autor PB: czy trzpień można cofnąć do 1.14"}

@@ -28,7 +28,7 @@ from bagnowka.model import Model
 ROOT = PD.ROOT
 OUT = ROOT / "Srodowisko/_build/instalacje"
 BAZA = ROOT / "01_Baza_Domu/instalacje"
-DATA = "2026-12-26"
+DATA = "2026-12-27"
 REW = {"CO": "2", "IS": "1"}                  # CO rew. 2 i IS rew. 1: rozdzielacz CO01 w garażu pod O11, pion S1 z 1.14 do wnęki SP12a, 1.13 bez pętli
 REW_ARK = {**{f"CO-{p}": "3" for p in ("1.01", "1.10", "1.11", "1.12", "1.13", "1.14", "2.01")}, "CO-2.07": "4", **{f"IS-{p}": "2" for p in ("1.01", "1.10", "1.12", "1.14", "1.15")}, "IS-1.13": "3", "IS-1.11": "4", "IS-1.07": "3", "CO-2.03": "3", "IE-1.02": "6", "IE-1.03": "2", "IE-1.05": "1", "IE-1.06": "6", "CO-1.06": "3", "IS-1.06": "2", "CO-1.07": "3", "IE-1.07": "6", "IE-1.09": "2", "IE-1.10": "5", "IE-1.11": "3", "IE-1.15": "2"}                                 # późniejsze rewizje pojedynczych arkuszy: P-202 okap, P-203 otwór D4, D1–D5 + rev. 5
 for _p in ("1.01", "1.03", "1.04", "1.05", "1.06", "1.07", "1.08", "1.09", "1.10", "1.11", "1.12", "1.14"):      # P-244: nowe skrzynki w 2.07, inne długości i początki kanałów
@@ -37,6 +37,8 @@ for _r in ("IS-1.02", "IS-1.03", "IS-1.08", "IS-1.10", "IS-1.11", *(f"CO-2.0{_i}
     REW_ARK[_r] = str(int(REW_ARK.get(_r, REW[_r[:2]])) + 1)
 for _r in ("CO-2.01", "CO-2.07", *(f"IS-{_i}" for _i in ("1.01", "1.03", "1.04", "1.05", "1.06", "1.07", "1.08", "1.09", "1.10", "1.11", "1.12", "1.14"))):      # P-252: magistrala CO holem, skrzynki przesunięte na zachód
     REW_ARK[_r] = str(int(REW_ARK.get(_r, REW[_r[:2]])) + 1)
+for _p in ("1.01", "1.02", "1.03", "1.04", "1.05", "1.06", "1.07", "1.08", "1.10", "1.11", "1.12", "1.13", "1.14", "1.15"):      # P-272: kanalizacja pod płytą omija trzpień i schody
+    REW_ARK[f"IS-{_p}"] = str(int(REW_ARK.get(f"IS-{_p}", REW["IS"])) + 1)
 STADIUM = "BRAMKA 3 — PROJEKT INSTALACJI — DO UZGODNIEŃ BRANŻOWYCH"
 RZ = (24, 72, 536, 474)                      # rzutnia: x, y, szer., wys. [mm]
 XT, WT = 572, 259                            # kolumna tabel
@@ -540,6 +542,8 @@ def rev2():
     c = lambda f: list(csv.DictReader((b / f).open(encoding="utf-8-sig"), delimiter=";"))
     k, o, zm = {q["Kabel"]: q for q in c("Kable.csv")}, {q["Obwód"]: q for q in c("Obwody.csv")}, Y("elektryka_sh.yaml")
     k.update({n: {"Typ": t} for n, t in zm["kable_nowe"].items()})
+    for n, v in zm.get("kable_zmiany", {}).items():
+        k[n].update(v)
     for n, v in zm["obwody_zmiany"].items():
         o[n].update(v)
     return k, o

@@ -12,4 +12,6 @@
 | [06_Zestawienia_i_Kontrola](06_Zestawienia_i_Kontrola/) | **miejsca do podpisu**, zestawienia, koszty, rejestr zmian |
 | [07_Zagospodarowanie_Terenu_i_Ogrod](07_Zagospodarowanie_Terenu_i_Ogrod/) | ogród E6 rev. K |
 
+**Cały dom w jednym pliku: [00_Projekt_Domu_PT03.pdf](00_Projekt_Domu_PT03.pdf)**, z klikalnym spisem i zakładkami. Zestawienia kosztów, punktów i obwodów są w XLSX.
+
 Zacznij od [weryfikacji i miejsc do podpisu](06_Zestawienia_i_Kontrola/09_Weryfikacja_i_Miejsca_do_Podpisu_PT03.pdf). Tomy składa `Srodowisko/narzedzia/pt2/scal_projekt.py` z arkuszy w `02_Kondygnacje`. Nie edytować ręcznie.

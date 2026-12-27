@@ -2,7 +2,7 @@
 
 27.12.2026 · Dom Bagnówka · Wydanie PT03 „do uzgodnień”
 
-**Wynik.** Inwestor zaakceptował wszystkie 22 pomieszczenia i ogród. Projekt można przekazać projektantom branżowym. Nie wolno z niego jeszcze budować: brakuje odpowiedzi konstruktora i podpisów osób z uprawnieniami. Ocena poniżej jest oceną projektową i podpisów nie zastępuje.
+**Wynik.** Inwestor zaakceptował wszystkie 22 pomieszczenia i ogród. Projekt można przekazać projektantom branżowym. Otwory i pozostałe branże oceniono według projektu konstrukcji i obliczeń. Trzy kolizje pod posadzką usunięto. Nie wolno z niego jeszcze budować: brakuje podpisów osób z uprawnieniami. Ocena poniżej jest oceną projektową i podpisów nie zastępuje.
 
 ## 1. Co poprawiono przy weryfikacji
 
@@ -13,6 +13,12 @@
 | P-269 | Brak modeli kominka, furtki, czytnika i zamka | BeF Feel 7 CL, 2N IP Verso 2.0, ekey xLine, Winkhaus blueMatic EAV3 |
 | P-270 | Klimatyzacja: bezpiecznik 16 A, producent wymaga 25 A | RCBO C25 30 mA typ A i kabel YKY 3×4 |
 | P-271 | Jedno wyjście alarmu zamykało wodę i odcinało drukarkę 3D | Drukarka ma osobne wyjście OUT12 |
+| P-272 | Kanalizacja pod posadzką przecinała trzpień T-0.2 i ścianę pod schodami | Nowa trasa omija oba elementy |
+| P-273 | Rura powietrza do kominka przecinała trzpień w ścianie południowej | Przesunięta o 28 cm na wschód |
+| P-274, P-275 | Otwory i rury w fundamentach bez oceny konstrukcyjnej | Policzone rzędne, tuleje i dozbrojenie, arkusze OT-1 i OT-3 |
+| P-276 | Zasilanie pralni C25 nie współpracowało z C25 klimatyzacji | C32 i kabel YDY 5×10 |
+| P-277 | RPral: 27 % wolnej szyny | Węższe aparaty, wolne 30 % |
+| P-278 | Dwa kable alarmu miały wpisane po 2 m | Po 22 m, do RPral i RP1 |
 
 ## 2. Zwykły dzień rodziny
 
@@ -30,22 +36,33 @@ Sprawdzono gniazda, włączniki i sceny dla pięciu osób na podstawie tabel pun
 
 ## 3. Ocena branż
 
-| Branża | Ocena | Co zostaje otwarte |
+| Branża | Wynik | Co zostaje otwarte |
 |---|---|---|
-| Konstrukcja | Otwory są zebrane na OT-1, OT-2 i OT-3, wzmocnienia na WZ-1. Budowa się nie zaczęła, więc wszystko da się jeszcze zostawić w betonie | Odpowiedzi na [pytania do konstruktora](Pytania_do_konstruktora.md). Najpilniejsze K-20: tuleje w ławach |
-| Elektryka | Obwody, adresy i rezerwy sprawdzone testami. Kabel sauny 5×4 wystarcza dla pieca 6 kW, bezpiecznik według karty pieca | Moc przyłącza 22 kW, pompa ciepła C16 według NIBE, bilans akumulatora alarmu, długości kabli C396 i C397. RPral ma 27 % wolnego miejsca zamiast 30 % |
-| Smart Home | Światła, żaluzje i zamknięcie wody działają bez internetu i bez Home Assistant | LED kuchni: ostateczny podział PWM1, PWM2 i PWM3. Osobne styki czujnika wiatru do dwóch szaf |
-| Ogrzewanie i chłodzenie | Moc pętli pokrywa straty poza 1.05 i 1.08, co inwestor przyjął | Obliczenia końcowe po wyborze posadzek, dobór pompy i nastaw |
-| Woda i kanalizacja | Spadki i podejścia sprawdzone, pion S1 omija wieniec | Rzędne odpływu przy saunie, wierzch ław |
-| Wentylacja | Bilans 505/505 m³/h | Opory, hałas i nastawy. Praca razem z kominkiem i okapem |
-| Ochrona przeciwpożarowa | Szafy nie wymagają kucia ścian nośnych ani przegrody REI 60 | Okno O11 EI 30, wyłącznik prądu, magazyn energii w garażu. Zalecane czujki dymu i tlenku węgla w garażu |
-| Kominek | Wkład mieści się w zabudowie, powietrze z zewnątrz Ø120 pasuje do rury pod posadzką | Sprzedawcy nie podają atestu szczelności do pracy z rekuperacją. Bez niego wybrać inny wkład |
+| Konstrukcja | Przeprojektowania nie wymaga. Otwory S1, S2 i S3 dostają dozbrojenie, pozostałe mieszczą się między prętami. Rury leżą nad ławami. Siłownia wykorzystuje ok. 42 % nośności stropu, jętki pod kanałami ok. 35 % | Okno kuchni O1 przesunięte o 10 cm skraca trzpień T-0.8. To zmiana projektu konstrukcji (K-10) |
+| Elektryka | Bilans 22 kW obejmuje klimatyzację. Po zrzutach zostaje 28,8 / 28,9 / 29,3 A na fazę przy limicie 32 A. Pompa ciepła: 8 A bez grzałki, C16 wystarcza | Grzałka pompy zostaje odłączona. Dobór aparatów i pętle zwarcia sprawdza elektryk |
+| Smart Home | Rezerwy wejść i wyjść co najmniej 30 %. Akumulator alarmu 17 Ah wystarcza na 12 h, na czujki zostaje 610 mA. Czujnik wiatru WS02: osobny styk NC dla każdej szafy | Przydział LED kuchni potwierdzić przed prefabrykacją: baza podaje PWM1 i PWM2, zestawienie T1 także PWM3 |
+| Ogrzewanie i chłodzenie | Moc podłogi pokrywa straty poza 1.05 i 1.08, co inwestor przyjął | Obliczenia końcowe po wyborze posadzek |
+| Woda i kanalizacja | Wszystkie rury mają spadek i mieszczą się między ławą a wieńcem. Dno wylotu −1,30 | Poziom wlotu zbiornika szczelnego i kołnierze przeciw wodzie gruntowej |
+| Wentylacja | Bilans 505/505 m³/h. Szacowany opór najdłuższej drogi: nawiew ok. 100 Pa, wywiew ok. 140 Pa | Dostawca potwierdza punkt pracy Q600, hałas i nastawy |
+| Ochrona przeciwpożarowa | Czujki dymu w technicznym, holu i gabinecie, ciepła w garażu, kuchni i spiżarni. W garażu czujka ciepła jest właściwa, bo spaliny dawałyby fałszywe alarmy | Okno O11 EI 30, przycisk wyłącznika prądu i miejsce magazynu energii |
+| Kominek | Wkład mieści się w zabudowie, okap jest blokowany przy paleniu. Dodać czujnik tlenku węgla w salonie i blokadę przy podciśnieniu | Bez pisemnego atestu szczelności wkładu nie zamawiać. Zamiennik: wkład narożny z dopuszczeniem do pracy niezależnej od powietrza w pomieszczeniu |
+
+### Rury w ścianach fundamentowych
+
+| Rura | Oś x / y | Dno | Przejście |
+|---|---|---|---|
+| Kolektor wschodni Ø110 | 11800 / −8439 | −1,23 | tuleja DN150 w ścianie z bloczków |
+| Kolektor zachodni Ø110 | 420 / −6880 | −0,93 | tuleja DN150 w ścianie z bloczków |
+| Wylot do zbiornika Ø160 | 11900 / −4780 | −1,30 | tuleja DN200 w ścianie z bloczków |
+| Powietrze do kominka Ø120 | 13280 / −17440 | −0,21 | otwór Ø160 nad wieńcem fundamentowym |
+
+Obliczenia są sprawdzające i uproszczone. Założono strop wolnopodparty i siłę 650 kg ze współczynnikiem dynamicznym 1,5.
 
 ## 4. Miejsca do podpisu
 
 | Kto | Co potwierdza | Arkusze | Kiedy |
 |---|---|---|---|
-| Konstruktor | Tuleje w ławach i pion KS1 (K-20) | OT-3 | przed fundamentami |
+| Konstruktor | Tuleje w ścianach fundamentowych i pion KS1 (K-20) | OT-3 | przed fundamentami |
 | Konstruktor | Otwory w stropie i ścianach, trzpień T-0.2, komin, otwór pod O11 | OT-1, OT-2, IS-S1 | przed stropem i murowaniem |
 | Konstruktor | Obciążenie stropu siłowni, nadciąg, jętki, przejścia przez dach | F-2.06, IS-13 | przed wylewką poddasza |
 | Architekt PB | Okna O1, O8, O9, O11, rezygnacja z O10c i doświetlenie pokoju 2.04, wyrzutnie na dachu | F-1.11, F-2.01, F-2.04, F-2.06 | przed zamówieniem okien |
@@ -60,4 +77,4 @@ Sprawdzono gniazda, włączniki i sceny dla pięciu osób na podstawie tabel pun
 - Nie ma wyniku badania radonu. Dołączyć go do dokumentacji.
 - Lodówka jest narysowana według wymiarów Haier HTW7720DNGB. Symbol z tabliczki trzeba porównać przed zamówieniem zabudowy.
 - Kosztorys obejmuje tylko pozycje, które mają cenę. Nie jest budżetem budowy.
-- Grubość ściany SW09 (12 czy 24 cm) rozstrzyga konstruktor (K-11).
+- Zagłębienia zbiornika szczelnego nie podaje żaden projekt. Trzeba je dopasować do wylotu −1,30.

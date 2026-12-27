@@ -62,8 +62,7 @@ def otwory():
     m = (r[0] + r[2]) / 2
     a("M1", "rury podłogówki pod oknem O11", "700 × 250", m, (r[1] + r[3]) / 2, box(m - 350, r[1], m + 350, r[3]), "SW01, od wieńca fundamentowego", "K-06")
     r = AR["otwory"]["D4"]["rect"]
-    a("M2", "drzwi spiżarni D4", "950 × 2220", (r[0] + r[2]) / 2, (r[1] + r[3]) / 2, box(*r), "ścianka 12 cm", "K-07")
-    a("M3", "wnęka na lodówkę", "900 × 2220", 4230, r[1] / 2 + r[3] / 2, box(3780, r[1], 4680, r[3]), "ścianka 12 cm", "K-08")
+    a("M2", "drzwi spiżarni D4, wymiar z PB", "800 × 2220", (r[0] + r[2]) / 2, (r[1] + r[3]) / 2, box(*r), "ścianka 12 cm", "K-07")
     x, y = we["KN-1.11"]["xy"]
     a("M4", "nawiew przy okapie, oś +2,45", "Ø180", 2500, y, box(2380, y - 90, 2620, y + 90), "ściana zachodnia", "K-12")
     for i, (k, v) in enumerate(kl["otwory"].items(), 1):
@@ -132,7 +131,7 @@ def kontrola():
 
 # ============================================================ arkusze
 def ark(nr, tytul):
-    r = C.Rys("A1", nr, tytul, "1:50   •   osie w mm od osi 1/A, y ujemne na południe   •   rzędne od ±0,00", "Koordynacja — materiał dla konstruktora", "1:50", C.model("5"), stadium="KOORDYNACJA — DO UZGODNIENIA")
+    r = C.Rys("A1", nr, tytul, "1:50   •   osie w mm od osi 1/A, y ujemne na południe   •   rzędne od ±0,00", "Koordynacja — materiał dla konstruktora", "1:50", C.model("6"), stadium="KOORDYNACJA — DO UZGODNIENIA")
     r.rzutnia(24, 82, 404, 470, (9050, -8800), SC)
     r.polnoc(412, 538, 6)
     r.podzialka(30, 66, SC, 5)
@@ -194,16 +193,21 @@ def ot1():
     for nr, co, wym, x, y, g, gdzie, pyt in O:
         r.opis([nr], (x, y), SC, h=2.6, promien=2.5 + max(g.bounds[2] - g.bounds[0], g.bounds[3] - g.bounds[1]) / 2 / SC, w="K-KOLIZJA" if gdzie == "strop" else "S-WOD-ZW", maxr=30, przeszkody=prz)
     pokoje(r, prz)
-    kol = [("Nr", 13), ("Do czego", 150), ("Wymiar", 30), ("Oś X", 24), ("Oś Y", 26), ("Najbliższa belka lub trzpień", 74), ("Gdzie", 58), ("Pytanie", 20)]
+    kol = [("Nr", 13), ("Do czego", 138), ("Wymiar", 30), ("Oś X", 24), ("Oś Y", 26), ("Najbliższa belka lub trzpień", 68), ("Gdzie", 56), ("Pytanie", 20), ("Ocena", 20)]
+    import kontrola_konstrukcji as KK
+    oc = {q[0]: "PW K" if q[0] == "S7" else "B" if q[5] or q[6] else "A" for q in KK.strop()}
 
     def bl(g):
         k, d = min(((k, g.distance(b)) for k, b in {**belki(), **trzpienie()}.items()), key=lambda q: q[1])
         return f"{k}, {d:.0f} mm"
-    yt = r.tabela(X, 556, kol, [(nr, co, wym, x, y, bl(g) if gdzie == "strop" else "—", gdzie, pyt) for nr, co, wym, x, y, g, gdzie, pyt in O], 2.2, .75, "Otwory, osie w mm") - 7
+    yt = r.tabela(X, 556, kol, [(nr, co, wym, x, y, bl(g) if gdzie == "strop" else "—", gdzie, pyt, oc.get(nr, "C")) for nr, co, wym, x, y, g, gdzie, pyt in O], 2.2, .75, "Otwory, osie w mm") - 7
     noty(r, yt, [("Oznaczenia", "Czerwone: otwory w stropie. Zielone: otwory w ścianach, M na parterze, P na poddaszu. Przerywane: belki z PW K. Szare pola: trzpienie."),
                  ("Gwiazdka", "Średnica założona, do potwierdzenia przez projektanta sanitarnego. Dla zaworów przyjęto jak w N-1.04: otwór Ø150 pod zawór Ø125."),
                  ("Kable", "S21 i S22 to wyjście kabli z rozdzielnicy w pralni, pod suchą wnęką A14 łazienki 2.03, poza natryskiem. Tuleje Ø32–Ø50 pokazuje OT-2, przejścia rur przez fundamenty OT-3."),
-                 ("Zbrojenie", "Dozbrojenie krawędzi, dopuszczalne położenie i kolejność prac określa konstruktor. Bez jego zgody nie wykonywać otworów.")])
+                 ("Ocena A", "Otwór mieści się między prętami #12 co 24 cm (K-20, K-21). Pręty rozsunąć, nie przecinać."),
+                 ("Ocena B", "Przy każdej krawędzi 2#12 dołem i górą, 60 cm poza otwór, i 1#12 ukośnie w narożach. Stal zastępuje przecięte pręty."),
+                 ("Ocena C", "Otwór w murze lub ściance. Omija trzpienie i wieńce. P4: pas 4–7 cm pod skośnym wieńcem zabetonować razem z wieńcem."),
+                 ("Zatwierdzenie", "Ocena według PW konstrukcji. Konstruktor zatwierdza ją przed zbrojeniem stropu.")])
     return r
 
 
@@ -252,11 +256,17 @@ def ot3():
     for q in F:
         r.opis([q[0]], (q[3], q[4]), SC, h=2.6, promien=4.5, w="K-KOLIZJA", maxr=30, przeszkody=prz)
     pokoje(r, prz)
-    y = r.tabela(X, 556, [("Nr", 16), ("Rura", 92), ("Średnica", 36), ("X", 34), ("Y", 36), ("Ława lub stopa", 110)], F, 2.4, 1.0, "Skrzyżowania rur z fundamentami, środek skrzyżowania w mm") - 8
-    noty(r, y, [("Pytanie K-20", "Na jakim poziomie leży wierzch ław i ścian fundamentowych w tych miejscach? Gdzie zostawić tuleje, a gdzie rura przejdzie nad ławą?"),
-                ("Poziom rur", "Kanalizacja ze spadkiem 2 % do zbiornika szczelnego. Rzędne dna podaje projekt sanitarny, tutaj pokazany jest tylko przebieg w rzucie."),
+    import kontrola_konstrukcji as KK
+    W = KK.rury()[0]
+    y = r.tabela(X, 556, [("Nr", 16), ("Rura", 92), ("Średnica", 36), ("X", 34), ("Y", 36), ("Ława lub stopa", 110)], F, 2.4, 1.0, "Rury nad ławami, środek skrzyżowania w mm") - 8
+    y = r.tabela(X, y, [("Rura", 66), ("Średnica", 26), ("X", 26), ("Y", 28), ("Dno", 26), ("Wierzch", 28), ("Przejście przez ścianę", 195)],
+                 [(q[0], q[1], q[3], q[4], *(f"{v / 1000:+.2f}".replace(".", ",").replace("-", "−") for v in q[5:7]), q[7]) for q in W], 2.4, 1.0, "Tuleje w ścianach fundamentowych, rzędne w m od ±0,00") - 8
+    noty(r, y, [("Ławy", "Wierzch ław i stóp −1,40, spód −1,80 (K-5…K-9). Wszystkie rury leżą wyżej, więc ław się nie przebija."),
+                ("Ściany", "Bloczki od −1,40 do −0,54, wieniec WF od −0,54 do −0,29. Tuleje mieszczą się w bloczkach. Wieńca nie przecinać."),
+                ("Spadki", "Ø160 1,5 %, Ø110 2 %, Ø40 i Ø50 2,5 %. Dno wylotu Ø160 w ścianie północnej −1,30."),
+                ("Woda gruntowa", "Tuleje wykonać jako szczelne, z łańcuchem uszczelniającym."),
                 ("Poza arkuszem", "Wejście wody, sondy pompy ciepła, dolewka i wyjście wody do ogrodu przechodzą przez ściany 1.14. Ich przepusty opisuje projekt ogrodu E6."),
-                ("Termin", "Tuleje w fundamentach są potrzebne najwcześniej, przed betonowaniem ław i ścian fundamentowych.")])
+                ("Zatwierdzenie", "Rzędne policzono z PW K. Konstruktor i projektant sanitarny zatwierdzają je przed fundamentami.")])
     C.legenda(r, [("S-KAN", None, "kanalizacja pod posadzką"), ("S-WENT-KANAL", "KRESKOWA", "powietrze do kominka Ø120"), ("K-KOLIZJA", None, "skrzyżowanie")])
     return r
 

@@ -133,7 +133,7 @@
 - N1, N2 (zasilanie żaluzji fasadowych) h 1,10 w świetle okien O3 i O4 — reguła KP-01; propozycja: puszki nad nadprożem h 2,45.
 - TS04 15,10 / −7,04 i GN53 15,23 / −7,23 nie leżą na ścianie — KP-02; propozycja: ściana płd., oś wejścia x 15,13, h 1,50 i 0,30.
 - `IO1.DI08` przypisano dwa razy: PNO01 (1.04) i KL-1.03 (pralnia); propozycja: CZ11 zamiast PNO01 na IO1.DI12.
-- Adresy RPral wspólne z 1.05, 1.07 i 1.08 są uporządkowane (P-211). Do dobrania zostaje obudowa: szyna DIN ma 29 % rezerwy zamiast 30 % (P-226).
+- Adresy RPral wspólne z 1.05, 1.07 i 1.08 są uporządkowane (P-211). Szyna DIN ma 30 % rezerwy (P-277).
 
 ## Do potwierdzenia przed produkcją
 - Osprzęt Simon 55: gniazdo 2P+Z z USB-C w jednym module, klawisze 2- i 4-krotne 24 V z piktogramami, zaślepki dla czujników — dostępność w kolorze kaszmir. Puszki z przegrodą, gdzie SELV sąsiaduje z 230 V (KL4 | GN8).

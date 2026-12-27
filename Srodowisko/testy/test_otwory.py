@@ -22,6 +22,12 @@ class Otwory(unittest.TestCase):
         self.assertEqual(bledy, [])
         self.assertEqual(uwagi, [])
 
+    def test_konstrukcja(self):
+        """P-272…P-276: rury nad ławami i poza wieńcem, trzpieniami i schodami; nośność siłowni; selektywność RPral."""
+        import kontrola_konstrukcji as KK
+        self.assertEqual(KK.bledy(), [])
+        self.assertEqual({q[0] for q in KK.strop() if q[5] or q[6]}, {"S1", "S2", "S3", "S7"})
+
     def test_komplet_zaworow(self):
         we = C.Y("wentylacja_ac.yaml")["wentylacja"]
         opisy = " ".join(q[1] for q in O.otwory())
