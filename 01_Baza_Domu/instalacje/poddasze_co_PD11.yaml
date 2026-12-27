@@ -21,11 +21,11 @@ woda:
   magistrala: [[2940,8690],[2940,8980],[4410,8980],[4410,6590],[7980,6590],[7980,4930],[10330,4930]]
   N2: [[10330,4930],[11060,4930],[11300,5170],[11300,7100],[11640,7100],[11800,7320]]
   U3: [[7980,6300],[8060,6300]]
-  W1: [[10330,4930],[10330,5120]]
-  WC3: [[9110,4930],[9110,4710]]
+  W1: [[10330,4930],[11245,4930],[11245,4560]]
+  WC3: [[9110,4930],[9110,4540]]
 # Osie odpływów przy przyborach, lokalne do gotowej posadzki. Założenie.
 os_odplywu: {U3: 410, WC3: 210, W1: -115, N2: -119, WP3: -117}  # N2 i WP3 w EPS pod rurami CO (spód jastrychu -90)
-dn_dodatkowe: {WP3: 50, U3: 75}                                   # U3: 6,2 m do pionu, DN75 i zawór napowietrzający w szafce
+dn_dodatkowe: {WP3: 50, U3: 75}                                   # U3: 5,8 m do pionu, DN75 i zawór napowietrzający w szafce
 nad_posadzka: [U3, WC3]                                          # za ścianką SP11a i w przedściance A12, poza warstwą podłogi
 
 # Osie rozdzielcze CO03 26×3 od pionu S1 we wnęce SP12a (P-192).

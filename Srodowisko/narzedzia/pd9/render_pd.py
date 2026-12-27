@@ -90,7 +90,7 @@ a=b.data.lights.new('KC204','AREA');a.shape='DISK';a.size=.1;a.color=(1,.62,.3);
 a=b.data.lights.new('KC202','AREA');a.shape='DISK';a.size=.12;a.color=(1,.66,.38);lights.append((a,2.4));add(b.data.objects.new('KC202',a)).location=(7.53,-6.315,.70)    # 2.02: lampka ceramiczna na D07
 a=b.data.lights.new('KC205','AREA');a.shape='DISK';a.size=.12;a.color=(1,.66,.38);lights.append((a,2.4));add(b.data.objects.new('KC205',a)).location=(13.809,-10.855,.69)  # 2.05: lampka stojąca na M07
 sa=b.data.lights.new('Sa1','AREA');sa.shape='RECTANGLE';sa.size=1.5;sa.size_y=.03;sa.energy=10;sa.color=(1,.6,.32);so=add(b.data.objects.new('Sa1',sa));so.location=(8.9,-7.59,.8);so.rotation_euler.x=1.15
-for name,loc,aim,w,z in [('Lustro',(7.902,-6.31,1.49),(8.64,-6.31,1.39),.72,7),('Półka',(11.735,-6.76,1.29),(11.65,-6.76,.94),.48,2),('Cokół',(8.23,-6.31,.27),(8.37,-6.31,.05),.86,2)]:
+for name,loc,aim,w,z in [('Lustro',(7.90,-6.44,1.55),(8.64,-6.44,1.45),.9,6),('Półka',(11.245,-4.56,1.05),(11.245,-4.66,.7),.8,1),('Cokół',(8.23,-6.31,.27),(8.37,-6.31,.05),.86,2)]:
  a=b.data.lights.new(name,'AREA');a.shape='RECTANGLE';a.size=w;a.size_y=.04;a.energy=z;a.color=(1,.76,.53);lights.append((a,z))
  ob=add(b.data.objects.new(name,a));ob.location=loc;ob.rotation_euler=(Vector(aim)-Vector(loc)).to_track_quat('-Z','Y').to_euler()
 cams={
@@ -174,7 +174,14 @@ cams['05_Szafa_Otwarte']=cams['05_Szafa']
 cams['05_Oparcie']=((15.95,-9.75,1.44),(14.15,-12.15,.95))
 cams['05_Wieczor']=((16.05,-9.85,1.46),(14.15,-11.65,1.02))
 cams['01_OknoB']=cams['01_Okno']
-cams['03_WannaA']=cams['03_Wanna']
+cams['03_Wnetrze']=((10.62,-8.0,1.55),(10.25,-4.9,1.0))
+cams['03_Szafka']=cams['03_Mycie']=((9.35,-6.55,1.55),(7.95,-6.25,1.25))
+cams['03_Zsyp_Otwarty']=cams['03_Fotel']=((9.55,-6.75,1.5),(12.0,-6.0,.95))
+cams['03_Zrzut']=((10.15,-7.0,1.6),(11.75,-6.62,.95))
+cams['03_Kapiel']=((9.75,-6.85,1.55),(11.25,-5.0,.85))
+cams['03_Lustro_Wieczor']=cams['03_Mycie']
+cams['03_Lustro']=((10.15,-6.75,1.55),(7.95,-6.05,1.12))
+cams['03_Wschod']=((9.0,-6.35,1.5),(12.0,-6.55,1.18))
 cams['01_Hol_Noc']=cams['01_Hol']
 cams['01_AP']=((6.82,-9.41,1.53),(8.64,-9.82,2.4))
 cams['03_Audio']=((11.21,-6.11,1.57),(10.25,-7.84,2.43))
@@ -235,12 +242,11 @@ def state(k):
     ob.hide_render=k=='01_OknoB' and name=='H09' and max(v.co.z for v in ob.data.vertices)>.525
     mat0=('kaszmir' if 'front' in ob.name else 'len' if name=='H03' and m0 in ('glina','akcent4') else m0)
     ob.data.materials[0]=mat(mat0 if k=='01_OknoB' else m0)
-  if name.startswith('ALT.'):c.hide_render=k!='03_WannaA'
-  if name in ('W1','A12'):c.hide_render=k=='03_WannaA'
-  if name in ('A06','U3'):
+  if name.startswith('ALT.'):c.hide_render=True
+  if name.startswith('OTW.'):c.hide_render=k!='03_Zrzut'
+  if name in ('A06','U3','A09'):
    for ob in c.objects:
-    if 'front' in ob.name or 'uchwyt' in ob.name:ob.hide_render=(name=='U3' and k=='03_Szuflady') or (name=='A06' and k=='03_Zsyp')
-    if name=='A06' and max(v.co.x for v in ob.data.vertices)<11.703 and max(v.co.z for v in ob.data.vertices)<1.02:ob.hide_render=k=='03_Zsyp'
+    if 'front' in ob.name or 'uchwyt' in ob.name:ob.hide_render=(name=='U3' and k=='03_Szuflady') or (name=='A06' and k=='03_Zsyp_Otwarty') or (name=='A09' and k=='03_Szafka') or (name=='A06' and k=='03_Zrzut' and 'klapa' in ob.name)
     if name=='U3' and min(v.co.x for v in ob.data.vertices)>8.322 and max(v.co.z for v in ob.data.vertices)<.84:ob.hide_render=k=='03_Szuflady'
     if name=='U3' and any(t in ob.name for t in ['wysuwu','skrzynki','dno']):ob.location.x=.26 if k=='03_Szuflady' else 0
   if name.startswith('SERW.'):c.hide_render=not (k.startswith('07_Filtry') and name[-1]=='F' or k=='07_Filtry' and name[-1]=='K' or k=='07_Wymiennik' and name[-1]=='W')

@@ -15,6 +15,7 @@ for e in f.by_type('IfcElement'):
  k=e.Tag or ''
  if not (k in B.sciany and B.sciany[k]['kond']==1 or k.startswith('T-1') or (k.startswith('Nw/') and ('-2.' in k or '(O9)' in k))):continue
  g=geom.create_shape(settings,e);a=g.geometry
+ if k=='SP11a' and os.environ.get('BAG_PD10')=='1':put('Mur.'+k,L3.sciana_sp11a());continue
  put('Mur.'+k,[Czesc(np.array(a.verts).reshape(-1,3)*1000,np.array(a.faces).reshape(-1,3),'tynk')],3230)
 print('Ściany',sum(1 for a in mesh if a[0].startswith('Mur.')))
 for k,a in B.otwory.items():
@@ -30,15 +31,19 @@ for k,p in rooms.items():
  for a,b in zip(p.exterior.coords,list(p.exterior.coords)[1:]):
   if math.dist(a,b)>250:
    lin=LineString([a,b]).buffer(11,cap_style=2).difference(unary_union([box(*v['rect']).buffer(45) for v in B.otwory.values() if v['kond']==1]+[hole.buffer(35)]))
-   for w in wiel(lin):put('Listwy.'+str(k),[wyciag(w,0,80,'len')])
+   if k==3 and os.environ.get('BAG_PD10')=='1':lin=lin.difference(unary_union([box(7800,-4660,12180,-4590),box(11600,-8320,12180,-6460),box(11140,-8320,12180,-8280)]))
+  for w in wiel(lin):put('Listwy.'+str(k),[wyciag(w,0,80,'len')])
 for j in range(16):
  x=5722+j*260;z=-190*(j+1)
  put('Schody',[pudlo(x,x+260,-9578,-8578,z-40,z,'dab'),pudlo(x,x+16,-9578,-8578,z,z+190,'len')])
 for k,a in parts.items():put(k,a)
+if os.environ.get('BAG_PD10')=='1':put('OTW.A06',L3.klapa_otwarta(M['A06']))
 for name,changes in Y['tryby'].items():
  for k,ad in changes.items():
   prev=M[k];M[k]=ad;put(name+'.'+k,make(k));M[k]=prev
-for k,a in sym.items():put('OS.'+k,a)
+for k,a in sym.items():
+ if k in ('ŁP2.03.04','ŁP2.03.06') and os.environ.get('BAG_PD10')=='1':continue   # lampa i LED są w bryle szafki A09
+ put('OS.'+k,a)
 for k,a in V.items():
  x,y=a['xy'];z=H(x,y,int(a['pom'][3]));put(k,term[k])
 for k,a in eq.items():

@@ -97,6 +97,6 @@ def furnish(r,sc,i,style):
     r.wielokat(box(*g),K)
     r.tekst({'tyl_biezni':'STOP • 1730 × 2000','gryf_z_obsluga':'GRYF','linki':'LINKI'}[name],((g[0]+g[2])/2,(g[1]+g[3])/2),1.85,sc,gr=True,tlo=True)
   if k=='U3' and style in ('D','U'):
-   for dy,dy2 in [(0,1200),(1200,1670)]:r.wielokat(box(u,y+dy,u+412,y+dy2),F)
+   for dy,dy2 in [(0,1125),(1125,2250)]:r.wielokat(box(u,y+dy,u+412,y+dy2),F)
   if k=='A06' and style in ('U','D'):r.wielokat(Point(*Y['zsyp']['os']).buffer(150),Z)
   if not rug:r.tekst(k,p.centroid.coords[0],1.9 if sc==50 else 2.2,sc,gr=True,tlo=True)

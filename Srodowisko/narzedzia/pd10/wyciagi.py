@@ -31,7 +31,7 @@ def odswiez():
         s+=tabela(['Pętla','T mm','Długość m','Przepływ l/min','ΔT K','Δp kPa','Moc pola W'],[[n,a['T'],round(a['L'],1),round(a['lpm'],2),a['sig'],round(a['dp'],1),round(a['moc'])] for n,a in r.items() if kod in gdzie[n]['pom']])
         s+=f'\nMoc całej posadzki z dojściami {moc[kod][1]:.0f} W, straty pokoju {moc[kod][0]:.0f} W.\n'
         s+='\n## Woda, kanalizacja i wentylacja PD11\n\n[Arkusze](../../Instalacje_PD11.pdf) · [Osie i podejścia](../../Obliczenia_PD11.xlsx). Warianty urządzeń wymagają uzgodnienia.\n'
-        if i==3:s+='\nPowietrze (P-237): N-SA 25 i W-SA 30 m³/h, łazienka 75 m³/h; tabela podaje wartości PW. Wpust WP3 przy kabinie X 9990, Y −6700, DN50 (P-236). W-SA X 9550, Y −8145, H315. TP06 na X 10480, Y −6660. W14 potrzebny do bilansu ciepła.\n'
+        if i==3:s+='\nPowietrze (P-237): N-SA 25 i W-SA 30 m³/h, łazienka 75 m³/h; tabela podaje wartości PW. Wpust WP3 przy kabinie X 9990, Y −6700, DN50 (P-236). W-SA X 9550, Y −8145, H315. TP06 na X 10480, Y −6660. Bez grzejnika, W14 to samo gniazdo (P-265).\n'
         if i==6:s+='\nBez rur, kotew i zwykłej wylewki nad Poz-0.1.\n'
         if i==7:s+='\nSzafa RP1 natynkowa na ścianie SP08 w strychu (P-251), kable wchodzą od góry, trasy IS-15 (P-253), IS-08.\n'
         if i==7:s+='\nCO03 obsługiwany od strony strychu, IS-08. Centrala, skrzynki i kanały IS-12, serwis i zabudowa IS-14.\n'
@@ -39,7 +39,7 @@ def odswiez():
         if p['wentylacja']:
             s+=tabela(['Terminal','PW XY','PD10 XY','m³/h','Przewody'],[[k,a['xy'],v,a['q'],str(a['rury'])+' × '+a['typ']] for k,v in p['wentylacja'].items() for a in inst['vent'] if a['pom']==k[2:]])
         if i in (1,7):s+='\nTS11 steruje strefą Z6 holu (CO03.01), TS18 strefą Z7 strychu (CO03.14) bez chłodzenia (P-246). Osiem wyjść LS03: zajęte Z1–Z7, wolne Z8.\n'
-        if i==3:s+='\nWanna W1, WC3, U3 i N2 do KS1. U3 i WC3 za ścianką kolankową (P-253). Zsyp WK-01 Ø300 w osi 11920 / −6760 zgodnej z 1.03. Rozdzielić od rur i przepustów. Nie uruchamiać sauny z HA.\n'
+        if i==3:s+='\nWanna W1, WC3, U3 i N2 do KS1. U3, WC3 i podejście wody W1 za ścianką kolankową (P-253, P-265). Zsyp WK-01 Ø300 w osi 11920 / −6760 zgodnej z 1.03. Rozdzielić od rur i przepustów. Nie uruchamiać sauny z HA.\n'
         (DIR[i]/'03_instalacje/wyciag_instalacji.md').write_text(s,'utf8')
     print(f"PD10 • {len(pokoje)} pokoi i {len(y['osie'])} punktów")
 if __name__=='__main__':odswiez()

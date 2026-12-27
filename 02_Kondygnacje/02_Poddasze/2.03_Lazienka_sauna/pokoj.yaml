@@ -2,26 +2,25 @@ pomieszczenie: '2.03'
 nazwa: Łazienka z sauną
 kondygnacja: Poddasze
 rewizja: PD10
-status: Do akceptacji • koordynacja, bez zgody na realizację
+status: Zaakceptowany 27.12.2026 (P-265) • koordynacja, bez zgody na realizację
 meble:
   A01: [sauna, 7860, -8250, 2100, 1300, 2140, N, Sauna olchowa z wentylowaną opaską, 26000]
-  A02: [stelaz, 8700, -4819, 820, 200, 880, S, Stelaż niski 820 • czoło serwisowe, null]
-  WC3: [wc, 8925, -5359, 370, 540, 420, S, WC pod O10a, 1500]
-  W1: [wanna, 9850, -5990, 1700, 870, 600, S, B • RAVAK Freedom Wall II Tec • CC71C00000, null]
-  U3: [umywalka, 7820, -6900, 535, 2250, 870, E, Wisząca zabudowa od sauny do kolanka, 9200]
-  A06: [zrzut, 11675, -7060, 470, 600, 2080, W, Słupek ręcznikowy z wrzutem od środka łazienki, 5400]
-  A14: [przegroda, 11650, -7260, 500, 190, 2100, W, Wykończona gresem wnęka przy natrysku, 1400]
+  A02: [stelaz, 8860, -4604, 500, 140, 980, S, Stelaż 980 × 500 × 140 za licem ścianki kolankowej • w pokoju tylko przycisk, null]
+  WC3: [wc, 8925, -5169, 370, 540, 420, S, WC pod O10a, 1500]
+  W1: [wanna, 10325, -5469, 1840, 840, 600, S, RIHO Desire Corner 184 × 84 × 60 • narożna • 230 l, null]
+  U3: [umywalka, 7820, -6900, 535, 2250, 870, E, Wisząca szafka z umywalką 80 cm • cztery równe szuflady, 9200]
+  A06: [zrzut, 11665, -7060, 500, 600, 2240, W, Zabudowa do skosu • uchylna klapa zrzutu i ręczniki za pełnym frontem, 5400]
+  A14: [przegroda, 11665, -7260, 500, 200, 2490, W, Ścianka z gresu z półką otwartą do natrysku, 1400]
   N2: [prysznic, 11140, -8280, 1000, 1000, 2140, W, Szkło składane do środka, 7500]
-  A09: [lustro, 7816, -6720, 35, 840, 830, E, Lustro zaokrąglone od 1050, 1700]
-  A11: [grzejnik, 12060, -6340, 80, 500, 1200, W, W14 • grzejnik między wanną i zsypem, 1200]
-  A12: [polka, 9850, -5120, 2315, 501, 600, S, Niska przedścianka techniczna równo z rantem • do SP03 kryje pion KS1, null]
-  A15: [roslina, 11770, -5660, 300, 300, 590, W, Kalatea kompaktowa • donica Ø220, null]
+  A09: [lustro, 7816, -6900, 30, 1020, 1120, E, Lustro okrągłe Ø112 ścięte przy saunie • podświetlone dookoła jak w 1.08 • od 990, 1700]
+  A18: [wieszak, 12125, -6400, 40, 640, 1600, W, Listwa z czterema haczykami na mokre ręczniki, null]
+  A16: [okladzina, 7815, -4629, 4350, 10, 1185, S, Gres na ściance kolankowej z wnęką 900 × 250 nad wanną, null]
 wentylacja:
   W-2.03: [11050, -7410]
   W-2.03S: [9550, -8145]
 punkty:
   ŁP2.03.02:
-    xyz: [11600, -7030, 2500]
+    xyz: [11400, -7060, 2500]
     grupa: L
     obwod: RP1-Q01
     ster: IO1.DO06 → DM3.1
@@ -45,12 +44,12 @@ punkty:
     funkcja: Oprawa ogólna łazienki IP44 (3/3)
     oprawa: [1200, 15.0, 3000 K, ≥ 90, IP44]
   ŁP2.03.04:
-    xyz: [7846, -6300, 1465]
+    xyz: [7830, -6440, 1550]
     grupa: L
     obwod: RP1-Q01
     ster: IO1.DO07
     kabel: [C361, 'YDYp 4×1,5', '10']
-    funkcja: LED nad lustrem 230 V; mata W13 na osobnym wyjściu IO1.DO10 [rev2]
+    funkcja: Światło dookoła lustra A09, zasilacz za lustrem; mata W13 na osobnym wyjściu IO1.DO10 (P-265)
     oprawa: [1320, 13.2, 3000 K, ≥ 90, IP44]
   ŁP2.03.05:
     xyz: [8090, -6300, 298]
@@ -60,12 +59,12 @@ punkty:
     kabel: [C152, 'YDYp 3×2,5 (24 V DC)', '11']
     funkcja: Taśma LED CCT nocna w zabudowie, ≈2 m, ≤30 W, IP65
   ŁP2.03.06:
-    xyz: [11730, -6760, 1304]
+    xyz: [11245, -4535, 1055]
     grupa: L
     obwod: RP1-Q01
     ster: IO1.DO08
     kabel: [C364, 'YDYp 3×1,5', '11']
-    funkcja: Odcinek LED przy zabudowie, stały poziom; zasilacz 24 V 30 W w szafce łazienki (rewizja)
+    funkcja: LED 24 V we wnęce nad wanną, IP65; zasilacz 30 W w szafce U3 poza strefami (P-265)
   Sa1:
     xyz: [8620, -7650, 817]
     grupa: L
@@ -79,7 +78,7 @@ punkty:
     obwod: — (SELV 24 V z PS24)
     ster: k1→IO1.DI05; k2→IO1.DI06; k3→PWM1.IN3; k4→IO1.DI07
     kabel: [C160, U/UTP Cat.6, '10']
-    funkcja: 'Stacja 4-klaw.: k1 ŁP-main, k2 lustro: krótko LED ŁP2.03.04, długo mata W13 (30 min), k3 ŁP2.03.05 / tryb, k4 ŁP2.03.06 [rev2]'
+    funkcja: 'Stacja 4-klaw.: k1 ŁP-main, k2 lustro: krótko LED ŁP2.03.04, długo mata W13 (30 min), k3 ŁP2.03.05 / tryb, k4 wnęka nad wanną ŁP2.03.06'
     bylo_PD09: [11200, -8574, 1050]
     cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   MW7:
@@ -92,14 +91,14 @@ punkty:
     bylo_PD09: [10075, -7240, 2500]
     cel: Nad dojściem, czujnik z maską korytarza. Nie kończyć kąpieli od braku ruchu.
   GN38:
-    xyz: [7815, -6800, 1070]
+    xyz: [7815, -5700, 1070]
     grupa: G
     obwod: RP1-Q06
     ster: —
     kabel: [C155, 'YDYp 3×2,5', '8']
-    funkcja: Podwójne w zabudowie umywalkowej IP44
+    funkcja: Podwójne IP44 nad blatem, suszarka i prostownica
     bylo_PD09: [7815, -6820, 975]
-    cel: Przy końcu blatu, 80 od lustra. Sprawdzić kołnierz opaski sauny i strefę.
+    cel: Nad blatem, 180 od krawędzi lustra i 240 od misy (P-265).
   GN61:
     xyz: [7815, -5370, 1070]
     grupa: G
@@ -108,14 +107,14 @@ punkty:
     kabel: [C398, 'YDYp 3×2,5', '3']
     funkcja: Podwójne IP44, ściana zachodnia łazienki
     bylo_PD09: [7815, -5470, 1040]
-    cel: Przy odkładaniu, poza lustrem. Ładowarka poza mokrą osią umywalki.
+    cel: Nad końcem blatu, ładowanie szczoteczek i golarki (P-265).
   W14:
-    xyz: [12165, -6090, 440]
+    xyz: [12165, -6185, 300]
     grupa: G
     obwod: RP1-Q13
     ster: zezwolenie RP1/IO2.DO08
     kabel: [C161, 'YDYp 3×2,5', '8']
-    funkcja: Grzejnik elektryczny łazienki 600 W (B2), termostat własny
+    funkcja: Samo gniazdo IP44 pod ewentualny grzejnik elektryczny do 600 W, bez grzejnika (P-265)
   W15:
     xyz: [8040, -6950, 400]
     grupa: G
@@ -134,21 +133,21 @@ punkty:
     cel: Na SP09 po suchej stronie, naprzeciw łazienki. Pełna posadzka przed panelem, poza balustradą. Sterowanie piecem wyłącznie lokalnie po
       oględzinach kabiny.
   W13:
-    xyz: [7815, -6300, 1450]
+    xyz: [7815, -6440, 1500]
     grupa: G
     obwod: RP1-Q01
     ster: IO1.DO10 (osobne wyjście) [rev2]
     kabel: [C361, —, —]
-    funkcja: Mata antyparowa za lustrem — z puszki lustra ŁP2.03.04
+    funkcja: Mata antyparowa za lustrem A09, z puszki lustra ŁP2.03.04
   TS13:
-    xyz: [7815, -5550, 1500]
+    xyz: [12165, -5540, 1450]
     grupa: K
     obwod: — (24 V z LS)
     ster: → LS03 strefa Z2 (sterujący)
     kabel: [C159, 'YTKSY 2×2×0,8', '9']
     funkcja: Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z2 (2.03) [rev2]
     bylo_PD09: [10010, -8304, 1500]
-    cel: Ściana działowa przy lustrze, 1,35 m od sauny. Poprzednie miejsce było w szczelinie między sauną a drzwiami (P-238).
+    cel: Ściana wschodnia nad wanną, z dala od sauny i lustra z matą (P-238, P-265).
   TP06:
     xyz: [10500, -6400, -12]
     grupa: K
@@ -214,14 +213,14 @@ punkty:
     cel: Na SP09 po suchej stronie, naprzeciw łazienki. Pełna posadzka przed panelem, poza balustradą. Sterowanie piecem wyłącznie lokalnie po
       oględzinach kabiny.
 projekt:
-  temat: Poranna toaleta i strefa kąpieli
-  wykonczenie: U3 z otwartym końcem przy kolanku. Lustro z ogrzewaniem, syfon dostępny po wypięciu szuflady. Gres P5, Ś9 na ścianie wanny, olcha
-    w saunie. Front A06 od zachodu. Klapa zsypu zamykana przed dziećmi.
-  scenariusz: Osoba przy U3 i druga przy N2 mijają się przez środek. Szkło N2 składać do środka. Drzwi A01 na zewnątrz w stronę wolnego pola,
-    bez blokady. Nie lokować stołka na drodze do WC. Wstawanie z W1 przy południowym rancie.
-  sterowanie: KL18 na zewnątrz • 1 ogólne, 2 lustro i długie W13 z limitem 30 min, 3 cokół, 4 wnęka. MW7 tylko nocne przy AUTO. Panel PN5 i W16
-    na ścianie holu naprzeciw drzwi. W16 wyłącznie sterownik pieca, sygnał pracy do IO2.
-  koordynacja: W-2.03 przy natrysku. Osobny niski wyciąg kabiny pod ławą. Dopływ nad piecem do projektu dostawcy. Nie chłodzić posadzki. TP06
-    w wymiennej rurce. ZA07 do SATEL, odcięcie wody niezależne od sieci.
-  widok: Zachód • U3 i A01
+  temat: Łazienka trójki nastolatków z wanną i sauną
+  wykonczenie: Gres piaskowy do H 1185, wyżej ciepła biel. Dąb jasny, mosiądz szczotkowany. Blat z misą 80 i cztery równe szuflady. Lustro
+    okrągłe Ø112 ścięte przy saunie, jak w 1.08. Stelaż WC w ściance, wanna narożna, sauna z olchy.
+  scenariusz: Jedna osoba przy umywalce, druga przy wannie lub natrysku, przejście 690. Trzy kubki i trzy przegródki w szufladzie. Pranie
+    przez uchylną klapę w szafie, zamykaną przed dziećmi. Szkło N2 do środka, drzwi A01 na zewnątrz.
+  sterowanie: KL18 na zewnątrz • 1 ogólne, 2 lustro i długie W13 z limitem 30 min, 3 cokół, 4 wnęka nad wanną. MW7 tylko nocne przy AUTO.
+    Panel PN5 i W16 na ścianie holu naprzeciw drzwi. W16 steruje piecem lokalnie.
+  koordynacja: Bez grzejnika, przy W14 zostaje gniazdo. Rewizja 300 × 300 pod gresem nad wanną, X 11900, do KS1. Osobny niski wyciąg
+    kabiny pod ławą. Nie chłodzić posadzki. ZA07 do SATEL, odcięcie wody niezależne od sieci.
+  widok: Zachód • U3, lustro i A01
   elementy: [A01, U3, A09]

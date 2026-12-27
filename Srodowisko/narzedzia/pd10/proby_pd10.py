@@ -11,6 +11,7 @@ def proby():
         (1,'Z siedziska do 2.05, osoba na podeście',(4000,-9620),(13000,-9470),[Point(5200,-9030).buffer(300)]),
         (2,'Od drzwi do łóżka z zajętym biurkiem',(4640,-7900),(6700,-6810),[Point(3980,-6085).buffer(300)]),
         (2,'Po papier przy otwartych szufladach',(4640,-7900),(4740,-5990),[box(3540,-5590,5170,-5170)]),
+        (3,'Do wrzutu, gdy ktoś wychodzi z wanny',(10560,-7890),(11200,-6660),[Point(11155,-5760).buffer(260)]),
         (3,'Poranek przy zajętej umywalce do WC',(10560,-7890),(9120,-5850),[Point(8760,-6390).buffer(300)]),
         (3,'Do wrzutu gdy ktoś wychodzi z sauny',(10560,-7890),(11200,-6660),[Point(9400,-6520).buffer(300)]),
         (4,'Do łóżka przy zajętym biurku',(12980,-7880),(13200,-6810),[Point(16335,-6115).buffer(300)]),

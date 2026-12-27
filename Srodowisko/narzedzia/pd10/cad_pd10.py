@@ -258,12 +258,13 @@ def arkusz(i,typ):
         if i==3:
             r.lam([(9770+700*math.cos(t),-6950+700*math.sin(t)) for t in np.linspace(math.pi/2,math.pi,28)],'A-OTWIERANIE')
         elewacja(r,i,pr)
-        dodatkowe={1:('Zachód • O8',['H03']),2:('Południe • D02',['D02']),3:('Wschód • A06 i N2',['A06','A11','A14','N2']),4:('Południe • szafa C02',['C02']),5:('Północ • M02',['M02']),7:('Północ • VAC',['VAC'])}
+        dodatkowe={1:('Zachód • O8',['H03']),2:('Południe • D02',['D02']),3:('Wschód • A06 i N2',['W1','A18','A06','A14','N2']),4:('Południe • szafa C02',['C02']),5:('Północ • M02',['M02']),7:('Północ • VAC',['VAC'])}
         if i in dodatkowe:
             nazwa,lista=dodatkowe[i]
             elewacja(r,i,dict(widok=nazwa,elementy=lista),True)
         if i==4:elewacja(r,i,dict(widok='Zachód • tapeta, oparcie, łóżko',elementy=['C01','C07','C10']),3)
         if i==2:elewacja(r,i,dict(widok='Wschód • tapeta, oparcie, łóżko',elementy=['D01','D07','D10']),3)
+        if i==3:elewacja(r,i,dict(widok='Północ • WC, wanna i wnęka',elementy=['A16','A02','WC3','W1']),3)
         if i==5:elewacja(r,i,dict(widok='Zachód • łóżko, oparcie M10, szafka M07',elementy=['M01','M07','M10']),3)
         if i==6:elewacja(r,i,dict(widok='Północ • lustro T16 od narożnika, W17 i wolna strefa ćwiczeń',elementy=['T16','T12','T03']),3)
     if typ=='IS':san(r,i)

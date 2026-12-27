@@ -74,7 +74,7 @@ Moc całej posadzki z dojściami 1158 W, straty pokoju 903 W.
 
 Bez rur, kotew i zwykłej wylewki nad Poz-0.1.
 
-KRYTYCZNE: masa ATX-SRX-650 wynosi 380 kg (z obciążeniem i użytkownikiem ~550–650 kg) — wymaga potwierdzenia nośności stropu i płyty rozdzielczej przez konstruktora przed zakupem! Sprzęt wolnostojący na macie T21 bez kotwienia w podłodze z rurami CO-2.06. W17 nad lustrem T16, serwis od dołu.
+KRYTYCZNE: masa ATX-SRX-650 wynosi 380 kg (z obciążeniem ~550–650 kg) — wymaga potwierdzenia nośności stropu przez konstruktora przed zakupem! Sprzęt wolnostojący na macie T21 bez kotwienia nad rurami CO-2.06. W17 nad lustrem T16, serwis od dołu.
 
 | Terminal | PW XY | PD10 XY | m³/h | Przewody |
 | --- | --- | --- | --- | --- |

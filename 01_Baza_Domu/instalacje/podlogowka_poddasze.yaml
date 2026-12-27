@@ -26,7 +26,7 @@ przejscia:
   - [2785, -12400, 3040, -12140, "kanał okapu Ø200, przepust Ø220"]
   - [2785, -13035, 4350, -11840, "przejścia 26 kanałów płaskich i skrzynki WP, NP, WG (P-244)"]
   - [11835, -5065, 11965, -4935, "pion KS1"]
-  - [10770, -5430, 10830, -5370, "odpływ wanny W1"]
+  - [11215, -5079, 11275, -5019, "odpływ wanny W1"]
   - [11580, -8120, 11720, -7980, "odpływ natrysku N2 DN50"]
   - [9920, -6770, 10060, -6630, "wpust przy saunie WP3 DN50"]
   - [11467, -10990, 11587, -10870, "słup Sd-2"]
@@ -34,10 +34,12 @@ przejscia:
   - [16365, -12170, 16485, -12050, "słup Sd-2"]
 # DN50 w izolacji podłogi pod rurami CO, trasy z poddasze.yaml.
 kanalizacja:
-  W1: [[10800, -5400], [11200, -5000], [11900, -5000]]
+  W1: [[11245, -5049], [11294, -5000], [11900, -5000]]
   N2: [[11650, -8050], [11500, -7900], [11500, -5750], [11900, -5350], [11900, -5000]]
   WP3: [[9990, -6700], [11500, -6700]]
-grzejniki: {"2.03": 600}                       # W14 elektryczny, propozycja PD11
+grzejniki: {}                                  # W14 tylko gniazdo, bez grzejnika (P-265)
+# Inwestor zrezygnował z grzejnika 27.12.2026 (P-265), moc samej podłogi poniżej strat z OZC.
+moc_przyjeta: ["2.03"]
 opor: {"2.01": 0.10, "2.06": 0.08, "2.07": 0.02}
 tuleje:
   - [9150, -12900, 9470, -11440, "SP10"]

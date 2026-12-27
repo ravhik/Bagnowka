@@ -23,7 +23,7 @@ Ocena gotowości pokoi, braki i pytania do inwestora: [Audyt przed scaleniem](Au
 | 1.15 Garaż | G3 do uzgodnienia | CO01.04, CO01.05 | 84; 74 | 2977 / 1959 | IE-1.15_K1_Elektryka_SmartHome | IS-1.15_K1_Woda_Kanalizacja_Rekuperacja |
 | 2.01 Hol | PD10 do akceptacji | CO03.01, CO03.06 | 28; 63 | 491 / 320 | IE-2.01 | IS-2.01, IS-13 | |
 | 2.02 Pokój dziecka 1 | PD10 do akceptacji | CO03.02, CO03.03 | 74; 75 | 636 / 526 | IE-2.02 | IS-2.02 |
-| 2.03 Łazienka z sauną | PD10 do akceptacji | CO03.04, CO03.05 | 80; 87 | 1130 / 616 | IE-2.03 | IS-2.03 |
+| 2.03 Łazienka z sauną | zatwierdzona 27.12 | CO03.04, CO03.05 | 80; 87 | 1130 / 616 | IE-2.03 | IS-2.03 |
 | 2.04 Pokój dziecka 2 | PD10 do akceptacji | CO03.07, CO03.08 | 73; 89 | 686 / 526 | IE-2.04 | IS-2.04 |
 | 2.05 Pokój dziecka 3 | PD10 do akceptacji | CO03.09, CO03.10 | 66; 61 | 555 / 410 | IE-2.05 | IS-2.05 |
 | 2.06 Siłownia | PD10 do akceptacji | CO03.11, CO03.12 + CO03.13 w szeregu | 75; 90 | 1158 / 903 | IE-2.06 | IS-2.06 |

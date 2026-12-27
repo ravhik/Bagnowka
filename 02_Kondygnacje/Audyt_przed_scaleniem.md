@@ -27,7 +27,7 @@ Oznaczenia: **TAK** zaakceptowane przez inwestora, **CZĘŚĆ** zaakceptowane ty
 | 1.15 Garaż | NIE (G3) | wstępne | czujki przy magazynie energii |
 | 2.01 Hol | NIE | po akceptacji | siedzisko H03 z tunelem i pionem kanałów, balustrada |
 | 2.02 Pokój córki | NIE | po akceptacji | hobby i strona pisząca |
-| 2.03 Łazienka z sauną | NIE | niewystarczające | sauna i jej wentylacja, strefy ochronne, odpływy |
+| 2.03 Łazienka z sauną | TAK, 27.12 (P-265) | wystarczą | sauna i jej wentylacja, strefy ochronne, odpływy |
 | 2.04 Pokój syna | NIE | po akceptacji | rezygnacja z okna O10c |
 | 2.05 Pokój syna | NIE | po akceptacji | obudowa słupa |
 | 2.06 Siłownia | NIE | po decyzjach | wyciąg T04 i strop, lista sprzętu |

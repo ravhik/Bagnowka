@@ -250,7 +250,7 @@ def co(pom):
         gz = M.D.get("grzejniki", {}).get(pom, 0)
         y = r.tabela(XT, y, [("Bilans pomieszczenia przy −22 °C", 150), ("W", 30), ("Wynik", 79)],
                      [("Straty ciepła (OZC z PW IS)", f"{phi:.0f}", ""), ("Moc całej posadzki przy zasilaniu 36 °C", f"{m:.0f}", "rury leżą na całej posadzce, zasada P-01"),
-                      (f"Moc bez {L2(zab)} m² pod stałą zabudową" + (f", z grzejnikiem {gz} W" if gz else ""), f"{ms:.0f}", "wystarcza" if ms >= phi else f"mniej o {phi - ms:.0f} W; inwestor przyjął bez dogrzewania (P-184)" if pom in M.D.get("moc_przyjeta", []) else f"BRAK {phi - ms:.0f} W")], 2.2, 1.1, "Moc") - 7
+                      (f"Moc bez {L2(zab)} m² pod stałą zabudową" + (f", z grzejnikiem {gz} W" if gz else ""), f"{ms:.0f}", "wystarcza" if ms >= phi else f"mniej o {phi - ms:.0f} W; inwestor przyjął bez dogrzewania ({'P-265' if pom == '2.03' else 'P-184'})" if pom in M.D.get("moc_przyjeta", []) else f"BRAK {phi - ms:.0f} W")], 2.2, 1.1, "Moc") - 7
     if tranzyt:
         obce = [k for k, d in tranzyt if d > 200 and k not in wlasne]
         if obce:
@@ -276,7 +276,7 @@ def co(pom):
     if pom in ("2.01", "2.07"):
         txt.insert(1, ("Przewody główne", "2 × 26 × 3 z pionu S1 idą w izolacji podłogi holem, potem tuleją pod ścianą działową SP08 przy X 7600 i pod szafkę CO03. Bez złączy, nic nie biegnie po ścianach strychu. Otwór 160 × 60 przy stropie zostawić przy murowaniu (P-252)."))
     if phi > ms:
-        txt.insert(0, ("Moc podłogi", f"Po rezygnacji z ogrzewania ściennego podłoga pokrywa {100 * ms / phi:.0f}% strat przy −22 °C i temperaturze 24 °C w pokoju. Inwestor przyjął to 25.12.2026, bez dogrzewania (P-184)."))
+        txt.insert(0, ("Moc podłogi", f"{'Bez grzejnika' if pom == '2.03' else 'Po rezygnacji z ogrzewania ściennego'} podłoga pokrywa {100 * ms / phi:.0f}% strat przy −22 °C i temperaturze 24 °C w pokoju. Inwestor przyjął to {'27.12.2026, zostaje gniazdo W14 (P-265)' if pom == '2.03' else '25.12.2026, bez dogrzewania (P-184)'}."))
     for t, s in txt:
         if y < 84:
             raise ValueError(f"CO-{pom}: brak miejsca na opis")

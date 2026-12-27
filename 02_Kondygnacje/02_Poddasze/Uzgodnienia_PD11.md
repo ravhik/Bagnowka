@@ -34,7 +34,7 @@ T04 to [Gorilla Sports 2974, wyciąg górny i dolny z siedziskiem](https://www.g
 
 ## 3. Podłogówka i przewody główne
 
-Obowiązują arkusze `CO-2.xx` w pokojach. Do holu i 2.02 rury idą drzwiami D-2.07, do 2.03, 2.04 i 2.05 przez siłownię i drzwi D-2.06, na południe siłowni w tunelu za ścianką SP11b (P-249). Rury leżą w jednej warstwie jastrychu, żadne się nie krzyżują. Moc dla zasilania 36 °C. Moc skuteczna pomija pole pod stałą zabudową, a w 2.03 zawiera grzejnik W14.
+Obowiązują arkusze `CO-2.xx` w pokojach. Do holu i 2.02 rury idą drzwiami D-2.07, do 2.03, 2.04 i 2.05 przez siłownię i drzwi D-2.06, na południe siłowni w tunelu za ścianką SP11b (P-249). Rury leżą w jednej warstwie jastrychu, żadne się nie krzyżują. Moc dla zasilania 36 °C. Moc skuteczna pomija pole pod stałą zabudową. W 2.03 nie ma grzejnika (P-265).
 
 | Pokój | Pętle CO03 | Straty W | Długość pętli m | Moc całej posadzki W | Moc skuteczna W |
 |---|---|---:|---:|---:|---:|
@@ -46,7 +46,7 @@ Obowiązują arkusze `CO-2.xx` w pokojach. Do holu i 2.02 rury idą drzwiami D-2
 | 2.06 | .11, .12 + .13 w szeregu | 903 | 75 / 90 | 1158 | 1158 |
 | 2.07 | .14 | 205 | 41 | 450 | 450 |
 
-W łazience 2.03 W14 jest potrzebny. Nie zwalniać jego położenia obok wanny do montażu bez sprawdzenia stref ochronnych i dopuszczenia konkretnego urządzenia. Moc sauny nie wchodzi do bilansu.
+W łazience 2.03 inwestor zrezygnował z grzejnika 27.12.2026 (P-265). Podłoga daje 530 W z 616 W strat, przy W14 zostaje samo gniazdo. Moc sauny nie wchodzi do bilansu.
 
 W siłowni wybrać cienką posadzkę sportową o oporze całego zestawu do 0,08 m²K/W i miejscowo zabezpieczyć strefy odkładania ciężarów. Ponowić obliczenia dla rzeczywistych mat, dywanów i łóżek z zamkniętym spodem.
 

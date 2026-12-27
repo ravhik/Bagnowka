@@ -924,6 +924,11 @@ for k,pts_ in Y['kanaly'].items():
 for k,t_ in [(3,'P5'),(7,'P4')]: B.d['pomieszczenia'][room(k)]['posadzka']=t_
 for t_ in sorted({str(p_['posadzka']) for p_ in B.d['pomieszczenia'].values()}):m.mat.setdefault(t_,{**m.mat['P1'],'nazwa':'Posadzka '+t_+' wg budynek.yaml'})
 parts={k:make(k) for k in M}
+if pd10:                                            # P-265: łazienka 2.03
+ import lazienka_203 as L3
+ for k in M:
+  if M[k][0]==3:parts[k]=L3.element(k,M[k],H,cuts) or L3.wykonczenie(parts[k])
+ parts['N2']+=L3.okladzina_natrysku()
 
 for code,col in Y['paleta'].items():m.mat[code]=dict(rgb=list(bytes.fromhex(str(col))),nazwa=code,szklo=code in ('szklo','szyba'))
 

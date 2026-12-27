@@ -12,8 +12,8 @@ import petla_obrys as PO  # noqa: E402
 import podlogowka_dom as M  # noqa: E402
 from shapely.geometry import LineString  # noqa: E402
 
-# P-184: w tych pokojach inwestor przyjął moc samej podłogi, bez dogrzewania — inne błędy są niedopuszczalne
-OCZEKUJE = set(M.model(0).D["moc_przyjeta"])
+# P-184, P-265: w tych pokojach inwestor przyjął moc samej podłogi, bez dogrzewania — inne błędy są niedopuszczalne
+OCZEKUJE = {p for k in (0, 1) for p in M.model(k).D["moc_przyjeta"]}
 
 
 class Podlogowka(unittest.TestCase):

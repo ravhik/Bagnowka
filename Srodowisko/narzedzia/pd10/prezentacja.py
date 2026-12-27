@@ -8,13 +8,13 @@ from dane_pd10 import POD, DIR, OUT
 DECYZJE = {
     1:'Zaakceptowany 27.12.2026, bez kinkietów (P-263). Uzgodnić detal balustrady. O8 ma stałe dolne pole do H 900, nad siedziskiem tylko uchylne. Wykonać pomiar Wi-Fi po zamontowaniu drzwi.',
     2:'Potwierdzić stronę piszącą, zasięg skrzydła O8 i wysokość fotela. Wybrać oprawę do rysowania po próbie na A3.',
-    3:'Wstrzymać zamówienie sauny. Uzgodnić dopływ powietrza, strefy mokre, rzędne KS1 i przepust zsypu.',
+    3:'Zaakceptowana 27.12.2026 (P-265). Wstrzymać zamówienie sauny. Uzgodnić dopływ powietrza, strefy mokre, rzędne KS1 i przepust zsypu.',
     4:'Potwierdzić z architektem wariant P-110 bez okna O10c i sprawdzić światło dzienne przed zmianą zamówienia okien.',
     5:'Pomierzyć Sd-2 z okładziną przed produkcją M06 i M04. Sprawdzić dostęp do klamki O8 z zamontowanym monitorem.',
     6:'Zaakceptowana 27.12.2026 (P-264). Wstrzymać zakup T04 ATX-SRX-650 (380 kg) do potwierdzenia nośności stropu przez konstruktora. Sprawdzić dostęp serwisowy do W17 nad lustrem.',
     7:'Sprawdzić szablonem wniesienie Q600. Potwierdzić warstwę pod krokwiami na rury Ø90.',
 }
-PARY={1:('Okno','Hol'),2:('Nauka','Oparcie'),3:('Blat','Sauna'),4:('Tapeta','Szafa'),
+PARY={1:('Okno','Hol'),2:('Nauka','Oparcie'),3:('Lustro','Kapiel'),4:('Tapeta','Szafa'),
       5:('Calosc','Oparcie'),6:('Wejscie','W17'),7:('Zabudowa','Calosc')}
 POKOJE={i:yaml.safe_load((r/'pokoj.yaml').read_text('utf8')) for i,r in sorted(DIR.items())}
 W=load_workbook(POD/'Zestawienia_PD10.xlsx',data_only=True)
