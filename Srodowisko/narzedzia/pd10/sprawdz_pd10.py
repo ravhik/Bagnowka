@@ -29,9 +29,12 @@ for i,prefix in [(2,'D'),(4,'C'),(5,'M')]:
 proba(3,'Wejście między A01 i N2',X('N2')-U('A01'),'Skrzydła prysznica składane do środka, brak kolizji z wejściem.')
 proba(3,'Dwie osoby • pas U3 / A06',X('A06')-U('U3')-400-600-600-600,'Po otwarciu obu mebli i odjęciu dwóch osób po 600. W osi wspólnego odcinka.')
 proba(3,'Dostęp do wrzutu',X('A06')-U('A01')-600,'Po otwarciu A06. Wrzut zabezpieczony, kosz w pralni 1.03.')
-proba(6,'Pole za bieżnią',box(*Y['gra']['tyl_biezni']).bounds[3]-V0('T01'),'Całą szerokość 1730 pozostawić pustą przed uruchomieniem.')
-proba(6,'Nad wyciągiem',min(H(x,y,6)-z for c in parts['T04'] for x,y,z in c.V),'Sprawdzić montaż głowicy i pełen skok. Blokada zamówienia do pomiaru.')
-proba(6,'Odstęp T04 / T01',X('T01')-U('T04'),'Nie odkładać obciążeń między urządzeniami.')
+proba(6,'Pole za bieżnią',box(*Y['gra']['tyl_biezni']).bounds[3]-V0('T01'),'Całą szerokość 1330 pozostawić pustą przed uruchomieniem (EN ISO 20957-6).')
+proba(6,'Odstęp ATX / ściana TV',Y0('T04')-rooms[6].bounds[1],'Odsunięcie ramy ATX od ściany TV (sztanga Smitha 2100 mm od TV, czysty widok z wejścia i bieżni).')
+proba(6,'Nad ATX (skos)',min(H(x,y,6)-z for c in parts['T04'] for x,y,z in c.V),'Sprawdzić montaż ATX-SRX-650 pod skosem i obciążenie stropu (380 kg).')
+proba(6,'Nad drążkiem ATX',H(14400,-14600,6)-2212,'Prześwit nad drążkiem do podciągania ATX pod sufitem.')
+proba(6,'Wolne przed lustrem T16',Y0('T16')-V0('T04'),'Otwarta głębokość strefy ćwiczeń między ATX a lustrem T16 (+ 2600 mm w strefie hantli).')
+proba(6,'Dostęp do piłkarzyków T05',min(Y0('T05')-rooms[6].bounds[1],-12842-V0('T05')),'Swobodny dostęp graczy w strefie NW (858 mm od północy, 2505 mm od okna O9).')
 RP=box(*[Y['technika']['RP1'][j] for j in (0,1,3,4)])
 proba(7,'Wolne przed RP1',RP.bounds[1]-V0('G03'),'Obsługa ze strychu, do regału G03.')
 proba(7,'Wysokość przed RP1',H(6625,RP.bounds[1]-400,7),'W osi 400 przed szafą. Dalej na południe niżej, dłuższa praca na siedząco.')
@@ -91,7 +94,7 @@ def kontrola():
                 if a[0]==i and a[1] in ('szafa','powrot','witryna','noc','regal','sen','hantle','talerze','siedzisko','oparcie'):dodaj('gniazdo / mebel',k+' '+n,Point(x,y).distance(pole(a)),35)
     dodaj('witryna między łóżkiem a biurkiem','C06',min(X('C06')-U('C01'),X('C03')-U('C06')),60)
     for k,n in combinations(M,2):
-        if M[k][0]!=M[n][0] or 'dywan' in (M[k][1],M[n][1]) or {k,n}=={'U3','A09'}:continue
+        if M[k][0]!=M[n][0] or {'dywan','mata'} & {M[k][1],M[n][1]} or {k,n} in ({'U3','A09'},{'T12','T22'}):continue
         dodaj('obrysy',k+' '+n,-pole(M[k]).intersection(pole(M[n])).area,0)
     import technika_t2
     for gr,co_,v,minim,ok in technika_t2.kontrole():
@@ -105,11 +108,11 @@ def kontrola():
     dodaj('H03 / przejście do drzwi 2.02',"D-2.02",4160-U('H03'),400)
     dodaj('H03 / okno O8','stałe pole ponad siedziskiem',900-M['H03'][6],400)
     for k,a in M.items():
-        if k!='T01':dodaj('pole za bieżnią',k,-pole(a).intersection(box(*Y['gra']['tyl_biezni'])).area,0)
+        if k!='T01' and a[1]!='mata':dodaj('pole za bieżnią',k,-pole(a).intersection(box(*Y['gra']['tyl_biezni'])).area,0)
     for n,(i,z,p,l,doj) in co.items():
         dodaj('ślimak w pokoju',n,int(rooms[i].covers(l)),1)
         for k,a in M.items():
-            if i==a[0] and a[1] in ('szafa','sauna','zrzut','gk','prysznic','wanna','otwarte','stelaz','powrot','naroznik','gorilla'):
+            if i==a[0] and a[1] in ('szafa','sauna','zrzut','gk','prysznic','wanna','otwarte','stelaz','powrot','naroznik'):
                 dodaj('rura / stała zabudowa',n+' '+k,l.distance(pole(a)),50)
         for nr,(ii,_,_,ll,_) in co.items():
             if nr>n and ii==i:dodaj('pola CO',n+' '+nr,l.distance(ll),100)

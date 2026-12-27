@@ -120,6 +120,10 @@ def elewacja(r,i,pr,drugi=False):
         for q in (0,1):r.wielokat(box(proj(a,b)+(c-a)/2*q,z-3230,proj(a,b)+(c-a)/2*(q+1),h-3230),W)
         r.tekst('RP1',(proj((a+c)/2,b),(z+h)/2-3130),2.2,SK,gr=True,tlo=True)
         wys.extend([z-3230,h-3230])
+    if i==6 and side=='Północ':                                # W17 nad lustrem T16
+        wx,wy,wz=pts['W17'][2:5];wt=proj(wx,wy)
+        r.wielokat(box(wt-399,wz-149,wt+399,wz+150),'S-WENTYLACJA')
+        r.tekst('W17',(wt,wz),2.0,SK,gr=True,tlo=True);wys.extend([wz-149,wz+150])
     if i==1 and side=='Zachód':                                # P-250: pion SP12a na północ od okna
         import technika_t2
         q_=proj(3693,technika_t2.T['nad_sufitem']['pion']['y'][0]-15);k_=proj(3693,technika_t2.T['nad_sufitem']['pion']['y'][1])
@@ -155,8 +159,11 @@ def elewacja(r,i,pr,drugi=False):
             if e.dxf.handle not in przed:e.translate(off,0,0)
     split=i not in (1,6)
     if drugi==3:
-        r.rzutnia(510,95,315,151,(off+dl/2,1350),SK)
-        r.pt('05    /    '+pr['widok']+('    •    osprzęt i obrys grafiki' if i in (2,4) else '    •    osprzęt i wysokości'),521,249,3,gr=True)
+        cx=off+dl/2
+        if i==6:
+            cx=off+(13020-x+dl)/2
+        r.rzutnia(510,95,315,151,(cx,1350),SK)
+        r.pt(('04    /    ' if i==6 else '05    /    ')+pr['widok']+('    •    osprzęt i obrys grafiki' if i in (2,4) else '' if i==6 else '    •    osprzęt i wysokości'),521,249,3,gr=True)
         return
     if i in (1,7) and drugi:
         r.rzutnia(510,95,315,151,(off+dl/2,1350),SK)
@@ -258,6 +265,7 @@ def arkusz(i,typ):
         if i==4:elewacja(r,i,dict(widok='Zachód • tapeta, oparcie, łóżko',elementy=['C01','C07','C10']),3)
         if i==2:elewacja(r,i,dict(widok='Wschód • tapeta, oparcie, łóżko',elementy=['D01','D07','D10']),3)
         if i==5:elewacja(r,i,dict(widok='Zachód • łóżko, oparcie M10, szafka M07',elementy=['M01','M07','M10']),3)
+        if i==6:elewacja(r,i,dict(widok='Północ • lustro T16 od narożnika, W17 i wolna strefa ćwiczeń',elementy=['T16','T12','T03']),3)
     if typ=='IS':san(r,i)
     if typ=='IS' and i==3:
         for xx,yy,a,b in [(7860,-6900,7860,-6450),(11400,-8140,12100,-8140)]:

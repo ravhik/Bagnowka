@@ -25,7 +25,7 @@ for k,a in {**B.sufity(),**localpanels}.items():put('Skos.'+k,[a],3230)
 for k,a in B.krokwie():put('Drewno.'+k,[a],3230,'dab')
 put('Mur.komin',B.komin(),3230,'tynk')
 for k,p in rooms.items():
- mat='kamien' if k in (3,7) else 'guma' if k==6 else 'parkiet'
+ mat='kamien' if k in (3,7) else ('parkiet' if os.environ.get('BAG_PD10')=='1' else 'guma') if k==6 else 'parkiet'
  for g in wiel(p):put('Posadzka.'+str(k),[wyciag(g,-35,0,mat)])
  for a,b in zip(p.exterior.coords,list(p.exterior.coords)[1:]):
   if math.dist(a,b)>250:
@@ -54,6 +54,10 @@ if os.environ.get('BAG_PD10')=='1':
  for k,cc in technika_t2.bryly_serwis().items():put('SERW.'+k,cc)
 if os.environ.get('BAG_PD10')=='1':put('Posadzka.prog207',[pudlo(4160,5080,-10947,-10797,-35,0,'kamien')])
 put('Mur.2.07',[pudlo(2785,9275,-13034,-13011,0,823,'tynk')])
+if os.environ.get('BAG_PD10')=='1':
+ # 2.06: ciągłe gładkie lico ściany północnej od narożnika T17 (x=13020) po skos wschodni (likwiduje Z-fighting SP06/SP07 i uskok T17)
+ _xs=np.linspace(13020,16791,60)
+ put('Mur.2.06N',[wyciag(Polygon([(13020,0),(16791,0),*[(xx,H(xx,-12844,6)-1) for xx in _xs[::-1]]]),-12844,-12832,'tynk','xz')])
 if os.environ.get('BAG_PD10')=='1':
  import pokoj_204,tapeta_204,pokoj_202,tapeta_202,pokoj_205
  tapeta_204.zapisz(O/'Tapeta')

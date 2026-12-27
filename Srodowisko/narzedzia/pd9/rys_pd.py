@@ -99,4 +99,4 @@ def furnish(r,sc,i,style):
   if k=='U3' and style in ('D','U'):
    for dy,dy2 in [(0,1200),(1200,1670)]:r.wielokat(box(u,y+dy,u+412,y+dy2),F)
   if k=='A06' and style in ('U','D'):r.wielokat(Point(*Y['zsyp']['os']).buffer(150),Z)
-  if not rug:r.tekst(k,((11180,-13895) if k=='T12' else (11940,-14650) if k=='T08' else p.centroid.coords[0]),1.9 if sc==50 else 2.2,sc,gr=True,tlo=True)
+  if not rug:r.tekst(k,p.centroid.coords[0],1.9 if sc==50 else 2.2,sc,gr=True,tlo=True)

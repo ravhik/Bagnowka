@@ -18,6 +18,10 @@ def scal(y):
     y['kanaly'] = {'OKAP': baza['instalacje']['kanaly']['OKAP']['pkt']}
     y['sufity_lokalne'][7] = [0, 0, 0, 0, 9999]     # P-251: pole pod dawny wywiew W-2.07 (H 1640 przy drzwiach) zbędne, zawór jest w ścianie-szafie (P-252)
     y['slup'] = baza['dach']['slupki']['Sd-2'][2]
+    y['szyny_sala'] = {'Si1a': [12830, -16650, -11250, 7], 'Si1b': [14050, -16650, -13200, 5]}   # 2.06: jeden długi ciąg od drzwi + równoległy nad ciężarami przy lustrze
+    y['gra']['tyl_biezni'] = [12200.0, -15120.0, 13530.0, -13120.0]                                # 2.06: pełne pole STOP 1330 × 2000 za bieżnią T01 (EN ISO 20957-6)
+    y['gra']['gryf_z_obsluga'] = [13750, -14400, 15500, -13800]                                    # 2.06: otwarta strefa ćwiczeń przed lustrem i ATX
+    y['tryby'] = {k: {mk: mv for mk, mv in v.items() if mk not in ('T05', 'T08', 'T12')} for k, v in y['tryby'].items()}  # T05 na stałe ze swobodnym dostępem, T12 na macie przy ATX
     from pokoj_204 import PALETA
     from pokoj_202 import PALETA as PALETA2
     from pokoj_205 import PALETA as PALETA5

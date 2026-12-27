@@ -88,6 +88,8 @@ def make(k):
  if t=='bieg':rot=180 if f=='N' else 0
  if t=='orbitrek':rot=90 if f=='N' else 270
  if t in ('ekran','otwarte','witryna') and f=='N':rot=180
+ if t in ('hantle','talerze','grpark'):rot=180 if f=='W' else 0
+ if t=='b500':rot={'N':0,'S':180,'E':90,'W':270}[f]
  syn=pd10 and i==4                                  # P-256: pokój 2.04, biel, granat i jasny dąb jak podłoga
  if rot%180:w,d=d,w
  def des(a,b,c,e,z,v,mat,label):
@@ -466,7 +468,7 @@ def make(k):
  elif t=='gk':
   # Dwa lica obudowy do przecięcia obu połaci, słup w pustce.
   panels=[box(x,y,x+25,y+d-25),box(x,y+d-25,x+w,y+d),box(x+25,y,x+w-25,y+25),box(x+w-25,y,x+w,y+d-25)]
-  if k=='T17':panels=[box(x,y,x+25,y+d),box(x+25,y,x+w,y+25)]
+  if k=='T17':panels=[box(x,y,x+25,y+d),box(x+25,y,x+w,y+25),box(x+w-25,y,x+w,y+40)]
   if k=='M06' and variantB:panels=panels[:2]
   for g in panels:
    for n,(po,func) in B.polacie.items():
@@ -552,10 +554,18 @@ def make(k):
   for v in np.arange(5)*math.pi*.4:
    a,b=w/2+237*math.cos(v),d/2+237*math.sin(v);pipe([(w/2,d/2,102),(a,b,65)],17);cyl(a,b,32,63,11);o.append(walec_y(a,31,b-22,b+22,31,'grafit'))
  elif t in ('dywan','mata'):
-  p(0,w,0,d,-h,1,'antracyt',1) if t=='mata' else p(0,w,0,d,0,h,col,5)
-  if t=='dywan':
-   for j in range(3):ring(90+j*23,w-90-j*23,90+j*23,d-90-j*23,h,h+1,7,'len',135-j*25)
-  for a in ([35,55] if t=='dywan' else []):ring(a,w-a,a,d-a,h,h+1,4,'len',40)
+  if t=='mata' and pd10:
+   # 2.06: sportowe płyty gumowe 12 mm (moduły ok. 87 × 100 cm) z fazowanym obrzeżem wyłącznie pod strefą wolnych ciężarów
+   p(0,w,0,d,0,h-2,'antracyt',2)
+   nx=max(1,round(w/870));ny=max(1,round(d/1000))
+   dx=w/nx;dy=d/ny
+   for ix in range(nx):
+    for iy in range(ny):p(ix*dx+3,ix*dx+dx-3,iy*dy+3,iy*dy+dy-3,h-4,h,'guma',1)
+  else:
+   p(0,w,0,d,-h,1,'antracyt',1) if t=='mata' else p(0,w,0,d,0,h,col,5)
+   if t=='dywan':
+    for j in range(3):ring(90+j*23,w-90-j*23,90+j*23,d-90-j*23,h,h+1,7,'len',135-j*25)
+   for a in ([35,55] if t=='dywan' else []):ring(a,w-a,a,d-a,h,h+1,4,'len',40)
  elif t=='zamkniecie':
   p(0,w,0,d,1045,h);p(10,40,0,d,43,68,'grafit')
   for b in np.linspace(10,d-10,10):p(15,35,b-8,b+8,0,1045,'grafit')
@@ -563,10 +573,19 @@ def make(k):
   p(0,w,0,d,1045,h);p(0,w,10,40,43,68,'grafit')
   for a in np.linspace(10,w-10,38):p(a-8,a+8,15,35,0,1045,'grafit')
  elif t=='lustro':
-  z=1050 if i==3 else 120;o.append(wyciag(soft(0,w,z,z+h,118),0,d,'mosiadz','xz')) if i==3 else o.append(wyciag(Polygon([(0,z),(w,z),(w,h),(0,h)]),0,d,'lustro','xz'))
+  z=1050 if i==3 else 120
   if i==3:
+   o.append(wyciag(soft(0,w,z,z+h,118),0,d,'mosiadz','xz'))
    o.append(wyciag(soft(5,w-5,z+5,z+h-5,113),-5,0,'lustro','xz'))
    for a in (32,w-46):p(a,a+14,-7,-5,z+100,z+h-100,'swiatlo',4)
+  elif pd10 and k=='T16':
+   # 2.06: lustro od narożnika T17, przycięte u góry równolegle do połaci dachu (45 mm pod skosem), czarna podkładka 30 mm + tafla 8 mm
+   top=[(lx,min(h,H(x+lx,y,6)-45)) for lx in np.linspace(w,0,48)]
+   poly=Polygon([(0,z),(w,z),*top])
+   o.append(wyciag(poly,8,d,'antracyt','xz'))
+   o.append(wyciag(poly.buffer(-6,join_style=2),0,8,'lustro','xz'))
+  else:
+   o.append(wyciag(Polygon([(0,z),(w,z),(w,h),(0,h)]),0,d,'lustro','xz'))
  elif t=='sauna':
   # Cień 12 mm i zdejmowane lamele nad wentylowaną kabiną.
   p(-44,0,d-75,d,0,2140,'dab')
@@ -826,8 +845,78 @@ def make(k):
   p(0,w,2,44,1268,h,'antracyt',8)
   p(9,w-9,0,2,1280,h-9,'ekran')
   p(w/2-13,w/2+13,-1,1,1271,1274,'mosiadz')
+ elif t=='atx':
+  # 2.06: ATX Cable Smith Rack 2×90 kg (ATX-SRX-650) wg megafitness.shop:
+  # rama 1200 (sztanga Smitha 1990) × 1575 × 2200 mm, masa 380 kg. Front na +Y (na północ, ku lustru T16).
+  # 1. Rama dolna i główna (profile 60×60 antracyt)
+  for sx in (0,w-60):
+   p(sx,sx+60,0,d,0,60,'antracyt',3)                                          # płozy boczne
+   p(sx,sx+60,d-120,d-60,60,h,'antracyt',3)                                   # przednie słupki wyciągowe + Half Rack
+   p(sx,sx+60,60,120,60,h-40,'antracyt',3)                                    # tylne słupki nośne ze stosami
+   p(sx,sx+60,60,d-60,h-100,h-40,'antracyt',3)                                # górne belki boczne
+   p(sx,sx+60,d-460,d-400,60,h-100,'antracyt',3)                              # słupki asekuracyjne suwnicy Smitha
+   # Chromowane prowadnice suwnicy Smitha (Ø25) + 2 prowadnice każdego stosu 90 kg
+   cyl(sx+90 if sx==0 else sx-30,d-430,60,h-100,13,'metal')
+   for py_ in (170,290):cyl(sx+120 if sx==0 else sx-60,py_,60,h-100,11,'metal')
+   # Stosy 2 × 90 kg (po 18 sztabek z selektorem)
+   st_x0=sx+60 if sx==0 else sx-260
+   for q in range(18):p(st_x0,st_x0+200,130,330,110+q*64,166+q*64,'grafit',2)
+   p(st_x0+80,st_x0+120,330,348,540,564,'terakota',2)                         # zawleczka/selektor
+   # Regulowany wózek wyciągu bramowego na przednim słupku + rolka + uchwyt jednoręczny
+   p(sx-10,sx+70,d-60,d+15,1360,1520,'grafit',3)
+   p(sx+10,sx+50,d+15,d+55,1415,1465,'terakota',2)
+   o.append(walec_x(d+35,1440,sx+16,sx+44,36,'antracyt',n=20))
+   pipe([(sx+30,d+45,1420),(sx+30,d+45,1270)],3,'metal')
+   p(sx+15,sx+45,d+30,d+60,1235,1270,'grafit',3)
+   # Przednie haki J-hooks i krótkie ramiona asekuracyjne Half Rack na frontowych słupkach
+   p(sx+6,sx+54,d-60,d+65,900,940,'terakota',2);p(sx+6,sx+54,d+45,d+65,940,980,'terakota',2)
+   p(sx+5,sx+55,d-60,d+380,695,740,'grafit',3);p(sx+7,sx+53,d-60,d+380,740,748,'terakota',1)
+   # Trzpienie boczne na talerze z tyłu ramy (po 3 z każdej strony)
+   for tz in (360,760,1160):o.append(walec_x(90,tz,sx-190 if sx==0 else sx+60,sx if sx==0 else sx+250,18,'metal',n=16))
+  # Tylna dolna i górna belka poprzeczna + przednia belka górna z drążkiem do podciągania multi-grip (H 2200)
+  p(60,w-60,60,120,0,60,'antracyt',3);p(60,w-60,60,120,h-100,h-40,'antracyt',3)
+  p(60,w-60,d-120,d-60,h-100,h-40,'antracyt',3)
+  o.append(walec_x(d+25,h-20,160,w-160,17,'grafit',n=20))                     # główny drążek do podciągania na H 2180
+  for gx in (160,w-160,w/2-220,w/2+220):p(gx-16,gx+16,d-60,d+35,h-40,h-8,'grafit',4)
+  # Sztanga suwnicy Smitha (długość całkowita 1990 mm -> x=-395..w+395, na H 1120) z parą talerzy olimpijskich
+  o.append(walec_x(d-430,1120,-395,w+395,16,'metal',n=20))
+  for sx0,sx1 in [(-380,-40),(w+40,w+380)]:o.append(walec_x(d-430,1120,sx0,sx1,25,'metal',n=20))
+  for tx in (-170,-115,w+115,w+170):
+   o.append(walec_x(d-430,1120,tx-18,tx+18,195,'guma',n=28))
+   o.append(walec_x(d-430,1120,tx-20,tx+20,42,'metal',n=18))
+  # Linki wyciągów biegnące górą do stosów 2 × 90 kg
+  for sx in (30,w-30):pipe([(sx,d-30,h-70),(sx,230,h-70),(sx,230,1300)],3,'metal')
+ elif t=='brama':
+  # 2.06: Half Rack (półklatka treningowa) z wysokim portalem pod płaskim sufitem (x_loc=0..70), drążkiem do podciągania H 2130,
+  # ramionami asekuracyjnymi (spotter arms), hakami J-hooks i odłożoną sztangą Corength 2 m Ø28 z talerzami.
+  # Lokalnie: x_loc=0..w (głębokość na wschód), y_loc=0..d (szerokość między słupkami 1220 mm w osi N-S).
+  for sy in (0,d-60):
+   p(0,w,sy,sy+60,0,60,'antracyt',3)                                          # dolne płozy nośne
+   p(0,65,sy,sy+60,60,h,'antracyt',3)                                         # główne pionowe słupki 65×60
+   p(w-65,w,sy,sy+60,60,1240,'antracyt',3)                                    # tylne niskie słupki stabilizujące pod skosem
+   pipe([(32,sy+30,1920),(w-32,sy+30,1180)],22,'antracyt')                    # skośny zastrzał pod kątem połaci
+   # Ramiona asekuracyjne (spotter arms) na H 730 (pod wyciskanie na ławeczce T12)
+   p(65,565,sy+5,sy+55,700,745,'grafit',3)
+   p(65,565,sy+7,sy+53,745,753,'terakota',1)
+   # Haki J-hooks na H 930 pod sztangę
+   p(65,155,sy+6,sy+54,900,940,'terakota',2);p(135,155,sy+6,sy+54,940,978,'terakota',2)
+   # Dwa trzpienie na talerze na tylnym słupku
+   for tz in (420,860):o.append(walec_y(w-32,tz,sy-180 if sy==0 else sy+60,sy if sy==0 else sy+240,14,'metal',n=16))
+  # Tylna dolna belka łącząca płozy (z wolnym środkiem na wjazd ławeczki T12!)
+  p(w-65,w,60,d-60,0,60,'antracyt',3)
+  # Górna belka łącząca słupki + drążek do podciągania multi-grip na H 2130 (pod płaskim sufitem H 2650!)
+  p(0,65,60,d-60,h-60,h,'antracyt',3)
+  o.append(walec_y(32,h-30,60,d-60,16,'grafit',n=20))
+  for gy in (d/2-260,d/2+260):
+   p(0,140,gy-16,gy+16,h-45,h-15,'grafit',4)                                  # uchwyty neutralne multi-grip
+  # Sztanga Corength 2 m Ø28 spoczywająca na hakach J-hooks (H 954) z parą talerzy po bokach
+  o.append(walec_y(108,954,-390,d+390,14,'metal',n=20))
+  for ty in (-195,-145,d+145,d+195):
+   o.append(walec_y(108,954,ty-18,ty+18,175,'guma',n=28))
+   o.append(walec_y(108,954,ty-20,ty+20,38,'metal',n=18))
  elif t=='odkurzacz':p(0,w,0,d,0,80,'grafit');pipe([(130,100,68),(130,230,1100)],24);cyl(130,170,910,1210,82)
- return [a.T(rotm('z',rot),[x+M[k][4]/2,y+M[k][5]/2,0]) for a in przesun(o,(-w/2,-d/2,0))]
+ dz=12 if (pd10 and k in ('T03','T04','T08','T12','T20','T22')) else 0
+ return [a.T(rotm('z',rot),[x+M[k][4]/2,y+M[k][5]/2,dz]) for a in przesun(o,(-w/2,-d/2,0))]
 for k,bb in Y['technika'].items():
  eq[k]['box']=bb;eq[k]['opis']={'AHU':'Q600 • rezerwa 725 × 570 × 850','RP1':'RP1 • natynkowa na ścianie SP08 w strychu, univers 336 M' if pd10 else 'RP1 • wyłącznie od 2.07 przy pełnej SP08'}.get(k,eq[k]['opis'])+' • PD09 do uzgodnienia'
 for k,pts_ in Y['kanaly'].items():

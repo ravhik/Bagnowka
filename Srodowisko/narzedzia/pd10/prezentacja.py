@@ -11,7 +11,7 @@ DECYZJE = {
     3:'Wstrzymać zamówienie sauny. Uzgodnić dopływ powietrza, strefy mokre, rzędne KS1 i przepust zsypu.',
     4:'Potwierdzić z architektem wariant P-110 bez okna O10c i sprawdzić światło dzienne przed zmianą zamówienia okien.',
     5:'Pomierzyć Sd-2 z okładziną przed produkcją M06 i M04. Sprawdzić dostęp do klamki O8 z zamontowanym monitorem.',
-    6:'Wstrzymać zakup T04 do próby montażu i oceny stropu. Sprawdzić dostęp serwisowy do W17 nad lustrem.',
+    6:'Zaakceptowana 27.12.2026 (P-264). Wstrzymać zakup T04 ATX-SRX-650 (380 kg) do potwierdzenia nośności stropu przez konstruktora. Sprawdzić dostęp serwisowy do W17 nad lustrem.',
     7:'Sprawdzić szablonem wniesienie Q600. Potwierdzić warstwę pod krokwiami na rury Ø90.',
 }
 PARY={1:('Okno','Hol'),2:('Nauka','Oparcie'),3:('Blat','Sauna'),4:('Tapeta','Szafa'),

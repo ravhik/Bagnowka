@@ -127,7 +127,11 @@ cams={
 '03_Natrysk':((10.08,-6.18,1.54),(11.64,-7.85,1.14)),
 '03_Wanna':((9.61,-6.89,1.54),(10.87,-5.35,1.09)),
 '06_Rzut':((13.1,-14.05,15),(13.1,-14.05,0),9.65),
-'06_Wejscie':((12.07,-11.23,1.55),(13.68,-15.55,1.25)),
+'06_Wejscie':((12.20,-12.20,1.56),(13.65,-15.80,1.12)),
+'06_Lustro':((12.65,-14.80,1.52),(15.25,-13.15,1.12)),
+'06_Ciezary':((13.65,-13.00,1.54),(14.65,-15.90,1.12)),
+'06_Pilkarzyki':((13.55,-13.15,1.54),(11.55,-14.35,.92)),
+'06_W17':((12.35,-15.05,1.54),(14.70,-12.90,1.38)),
 '06_Kardio':((14.37,-13.18,1.58),(13.98,-16.97,1.22)),
 '06_Brama':((14.78,-13.15,1.57),(12.47,-14.73,1.19)),
 '06_TV':((14.57,-15.04,1.78),(14.3,-17,1.33)),
@@ -142,7 +146,7 @@ cams={
 '07_Calosc':((8.75,-11.5,1.52),(4.3,-11.72,1.0)),
 '07_Wymiennik':((5.3,-11.75,1.25),(3.9,-11.3,.78)),
 '07_Skrzynki':((6.75,-11.5,1.38),(3.9,-12.35,.55))}
-cams['06_Szyny']=((14.82,-16.57,1.34),(13.1,-13.68,2.08))
+cams['06_Szyny']=((13.45,-16.95,1.82),(13.45,-11.80,2.05))
 cams['06_Gra']=((12.64,-13.44,1.63),(11.48,-12.1,.88))
 cams['06_Widok']=((14.295,-15.92,1.85),(13.53,-17.16,1.62))
 cams['05_Szuflady']=((15.33,-10.65,1.24),(16.98,-11.28,.8))
@@ -188,7 +192,7 @@ cams.update({
 '09_Sila_Rzut':cams['06_Rzut'],'09_Tenis_Rzut':cams['06_Rzut'],'09_Gra_Rzut':cams['06_Rzut'],'09_Bieg_Rzut':cams['06_Rzut'],'09_Gryf_Rzut':cams['06_Rzut']})
 def camera(k,data):
  pos,aim,*scale=data;d=b.data.cameras.new(k);ob=add(b.data.objects.new(k,d));ob.location=pos;d.lens=17 if k in ("07_CO03","07_Skrzynki","07_Filtry_Detal","07_Zabudowa","07_Calosc","07_Wymiennik","07_RP1","07_RP1_Otwarte","01_RP1","01_RP1_Otwarte") else 21;d.clip_start=.035
- if k in ('03_WC','03_Reczniki','06_Gra','06_Ciezary','06_Orbitrek','06_Calosc','09_Tenis','09_Wejscie','09_Gra','09_Sila','09_W17','09_TenisBok','05_Wejscie'):d.lens=18
+ if k in ('03_WC','03_Reczniki','06_Gra','06_Ciezary','06_Lustro','06_Pilkarzyki','06_Szyny','06_Wejscie','06_W17','06_Orbitrek','06_Calosc','09_Tenis','09_Wejscie','09_Gra','09_Sila','09_W17','09_TenisBok','05_Wejscie'):d.lens=18
  if scale:d.type='ORTHO';d.ortho_scale=scale[0]
  else:
   d.shift_y=max(-.24,(aim[2]-pos[2])/(Vector(aim)-Vector(pos)).length*.58);aim=(*aim[:2],pos[2])
