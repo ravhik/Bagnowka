@@ -20,7 +20,7 @@ Projekt ma strukturę hybrydową (modułowe pokoje + centralne systemy instalacy
   `Srodowisko\.venv\Scripts\python.exe -X utf8 Srodowisko\narzedzia\pt2\scal_dom.py --model`
   (scala wszystkie `pokoj.yaml` + `01_Baza_Domu/` → aktualizuje `Srodowisko/dane/parter_PT02.yaml`, przelicza `model_pt2.py` w `Srodowisko/_build/parter/` i odświeża wyciągi `03_instalacje/wyciag_instalacji.md`; sprawdza też połączenia ogród ↔ dom — kontrole KT-01…KT-16 z `narzedzia/ogrod/teren_dom.py`, w tym obrys wg PW K (KT-11) i standardy domu w ogrodzie (KT-16) — i dopisuje je do wyciągów pomieszczeń oraz `03_Zewnetrze/03_instalacje/`).
 - **Ogród:** geometria, rośliny i obliczenia w modelu `Srodowisko/narzedzia/ogrod/e6.py` (łańcuch: `narzedzia/ogrod/README.md`); to, co dom ma dostarczyć ogrodowi, w `01_Baza_Domu/instalacje/teren_ogrod.yaml`. Publikacja samego ogrodu: `scal_dom.py --publikuj --tylko-ogrod`.
-- **Pełna przebudowa i publikacja do `03_Projekt_Techniczny_Domu/`:** `obliczenia_pt2.py` → `bim_pt2.py` → `blender_pt2.py` → `cad_pt2.py` → CADCraft (`cadcraft_pt2.py`) → `wydanie_pt2.py` → `scal_dom.py --publikuj`.
+- **Pełna przebudowa i publikacja do `03_Projekt_Techniczny_Domu/`:** `obliczenia_pt2.py` → `bim_pt2.py` → `blender_pt2.py` → `cad_pt2.py` → CADCraft (`cadcraft_pt2.py`) → `scal_dom.py --publikuj`. Tomy całego domu (PT03) składa `scal_projekt.py` z aktualnych arkuszy w `02_Kondygnacje/`, więc najpierw odśwież arkusze pokoi. `wydanie_pt2.py` i tomy PT02 są nieaktualne.
 - **Archiwum historyczne:** wszystkie wcześniejsze wydania (`P0–P4`, `PD01–PD09`, `PT01`, stan sprzed restrukturyzacji) znajdują się poza repozytorium w `C:\Projects\Bagnowka_Archiwum\`. Nie zmieniaj ich.
 
 ## 2. Metodyka pracy pokojami — 3 bramki odbioru

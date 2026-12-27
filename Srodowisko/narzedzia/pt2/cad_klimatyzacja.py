@@ -144,7 +144,7 @@ def k1():
         ("Skropliny", "Odpływ grawitacyjny, bez pompek. W2: rura w bruździe, syfon suchy w SW15, DN50 pod płytą do KA-W. W3: przez ścianę do szafki W01 w WC, syfon i podejście WC. Syfony dostępne do czyszczenia."),
         ("Przed betonem", "Odcinek DN50 dla W2 ułożyć przed płytą na gruncie. Dwa otwory Ø100 w stropie zostawić przed betonowaniem, za zgodą konstruktora."),
         ("Bruzdy", "Tylko w ścianach działowych SW19a, SW17 i SW15, głębokość do 50 mm. Ścian nośnych nie kuć."),
-        ("Elektryka", "Kabel 4G1,5 biegnie razem z rurami. Zasilanie AC-Z z RPral-Q14. Zabezpieczenie i przekrój kabla zmienia projektant elektryczny."),
+        ("Elektryka", "Kabel 4G1,5 biegnie razem z rurami. Zasilanie AC-Z z RPral-Q14. Aparat RCBO C25 30 mA typ A, kabel YKY 3×4 (P-270), sprawdza elektryk."),
         ("Podstawa", "Wymiary i limity z instrukcji producenta. Model to propozycja. Następca MXZ-3F68VF5 wymaga jednostek MSZ-AY, wtedy powtórzyć sprawdzenie.")])
     detale(r, dol)
     C.legenda(r, [(W, None, "jednostki i wiązki rur"), (S, "KRESKOWA", "skropliny"), ("S-KAN", None, "kanalizacja pod płytą"), ("K-KOLIZJA", None, "otwór w stropie")])
@@ -336,7 +336,7 @@ def k3():
         r.linia((dx + 700, z - 150), (dx + 700, z - 330), S, lineweight=40)
         r.tekst({"W17": "skropliny na opaskę żwirową", "W2": "skropliny do KA-W", "W3": "skropliny do podejścia WC"}[k], (dx + 760, z - 270), 2.0, 20, w=S, al="ML")
     r.linia((dx + 4150, 700), (dx + 4150, 350), "E-SILA", lineweight=50)
-    r.tekst("RPral-Q14, producent wymaga 25 A", (dx + 3900, 230), 2.0, 20, w="E-SILA")
+    r.tekst("RPral-Q14: RCBO C25, YKY 3×4 (P-270)", (dx + 3900, 230), 2.0, 20, w="E-SILA")
     # tabele
     x, y = 446, 548
     z = {k: K.zyski(k) for k in J}

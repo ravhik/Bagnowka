@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""E6-07 — strefa wejścia od furtki do drzwi (rev. H: świdośliwa Lamarcka w osi trawnika; rev. G: grupy zamiast krzewów na przemian, graby 'Frans Fontaine'; rev. F: ławka zamiast rowerów, nowe rośliny, GN-W2 na ścianie bocznej; układ z rev. E, uwaga inwestora: „bardzo przeanalizować … elegancki i funkcjonalny”).
+"""E6-07 — strefa wejścia od furtki do drzwi (rev. K: bez drzewa na trawniku; rev. G: grupy zamiast krzewów na przemian, graby 'Frans Fontaine'; rev. F: ławka zamiast rowerów, nowe rośliny, GN-W2 na ścianie bocznej; układ z rev. E, uwaga inwestora: „bardzo przeanalizować … elegancki i funkcjonalny”).
 A2 pion: plan 1:50 (okno x 6,3…15,3, y −5,0…7,9), przekrój W–W wzdłuż osi furtka–drzwi 1:50, analiza, kontrola funkcji
 (e6.entry_check), materiały, rośliny, światło, rozważone warianty. Wszystko przycinane do okna planu."""
 import math
@@ -149,17 +149,6 @@ def plan(msp, sh, marks=True):
         spc = G.PLANTS[code]
         if code in ("Z1", "D1"):
             continue
-        if code == "D6":                                       # korona szeroka: tylko obrys i pnie, żeby było widać trawnik pod nią
-            r = PL.RO.size(code, 10)[1] * 500
-            co(msp, Point(p).buffer(r, 48), "W_OGR_ROSL", true_color=tc((70, 110, 60)), lineweight=25)
-            for k in range(20):
-                q = (p[0] + (r - 190) * math.cos(k * math.pi / 10), p[1] + (r - 190) * math.sin(k * math.pi / 10))
-                co(msp, Point(q).buffer(270, 16), "W_OGR_ROSL", true_color=tc((110, 145, 90)))
-            for k in range(4):
-                q = (p[0] + 130 * math.cos(math.radians(45 + 90 * k)), p[1] + 130 * math.sin(math.radians(45 + 90 * k)))
-                if WIN.contains(Point(q)):
-                    PL.disc_fill(msp, q, 55, (110, 90, 70), raw=True)
-            continue
         if code == "D4":
             r = PL.RO.size(code, 10)[1] * 500
             cf(msp, Point(p).buffer(r, 36), (176, 196, 150))
@@ -183,7 +172,7 @@ def plan(msp, sh, marks=True):
     cl(msp, G.SEWER, "W_OGR_FAKT", linetype="DASHED", ltscale=S * 0.3, true_color=tc((150, 90, 40)), lineweight=25)
     for path in (G.RAIN_A, G.RAIN_BR[6]):
         cl(msp, path, "W_OGR_FAKT", linetype="DASHED", ltscale=S * 0.3, true_color=tc((60, 160, 60)), lineweight=25)
-    for k in ("K-F", "K-F2", "K-F3"):
+    for k in ("K-F", "K-F2"):
         cl(msp, G.CABLES[k], "W_OGR_FAKT", linetype="DASHDOT", ltscale=S * 0.2, true_color=tc((200, 30, 30)), lineweight=18)
     # oś furtka–drzwi
     L.pline(msp, [(10675, 7750), (10675, G.Y_WN)], "W_OGR_FAKT", linetype="CENTER", ltscale=S * 0.3, true_color=tc((40, 40, 40)))
@@ -327,7 +316,7 @@ def section(msp, sh):
         L.pline(msp, pts, "W_OGR_ROSL", close=True, true_color=tc(tuple(int(c * 0.7) for c in rgb)))
     zg = lambda u: zW + (zF - zW) * min(1, max(0, (u - 0.15) / (uF - 0.15)))
     for code, p, bed in sorted(G.plantings(), key=lambda q: q[1][0]):              # od najdalszych (zach.) do najbliższych osi
-        if bed not in ("RISL", "RISL2", "drzewa") or code == "D6" or p[0] > 10675 or not WIN.contains(Point(p)):
+        if bed not in ("RISL", "RISL2", "drzewa") or p[0] > 10675 or not WIN.contains(Point(p)):
             continue
         u = U(p[1])
         z0 = zg(u) + 0.03
@@ -479,7 +468,7 @@ def right(msp, sh):
     ], h=1.5, title="ZASADY KOMPOZYCJI ALEI")
     y = PL.table(sh, x, y - 3, [("Sekwencja od furtki do drzwi", 182)], [
         ("1. Furtka w osi drzwi: od progu ogrodu widać cel, nocą świecące lamele wnęki. Numer domu podświetlany w słupku.",),
-        ("2. Aleja 6 m: po obu stronach to samo — para kosodrzewin 'Mops' przy furtce, dalej jednolita grupa białych hortensji z brzegiem ze śmiałka; nad nimi graby i świdośliwa Lamarcka.",),
+        ("2. Aleja 6 m: po obu stronach to samo — para kosodrzewin 'Mops' przy furtce, dalej jednolita grupa białych hortensji z brzegiem ze śmiałka; nad nimi graby.",),
         ("3. Otwarcie przy linii garażu: z lewej ławka przed lilakami, z prawej połączenie z podjazdem dla wysiadających z auta.",),
         ("4. Dziedziniec: świdośliwa na tle ślepej ściany garażu zatrzymuje wzrok; wiosną kwiat, jesienią kolor, nocą cień korony.",),
         ("5. Podest pod podsufitką: suche miejsce przed drzwiami, światło LED muska drewniane lamele.",),
@@ -499,7 +488,7 @@ def right(msp, sh):
     y = PL.table(sh, x, y - 3, [("Światło", 182)], [
         ("LW — LED w podsufitce wnęki: lamele i drzwi świecą, podest 84 lx przy Powrocie, 34 lx o zmierzchu.",),
         ("OG1 — 2 niskie słupki h 0,60 z daszkiem w paśmie śmiałka (wokół nich koło 0,5 m bez roślin), światło tylko w dół: ≥ 5 lx na płytach.",),
-        ("OG3 — świdośliwa 'Obelisk' (cień korony na ścianie garażu), świdośliwa Lamarcka i dwa graby po obu stronach furtki; numer domu w słupku furtki.",),
+        ("OG3 — świdośliwa 'Obelisk' (cień korony na ścianie garażu) i dwa graby po obu stronach furtki; numer domu w słupku furtki.",),
         ("Scena Powrót (ruch, otwarcie bramy): LW 100 %, dojście 100 %, LB 60 %, front 40 % — 3 min.",),
     ], h=1.5, title="ŚWIATŁO")
     y = PL.table(sh, x, y - 3, [("Rozważony wariant", 70), ("Dlaczego nie", 112)], [

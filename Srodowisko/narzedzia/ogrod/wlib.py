@@ -117,7 +117,28 @@ PSEUDO = {"OPIS": ("OPIS", 1.0), "OPIS-B": ("OPIS-B", 1.0), "OPIS-W": ("OPIS", 0
           "OPIS-WB": ("OPIS-B", 0.85), "OPIS-N": ("OPIS", 0.78), "OPIS-NB": ("OPIS-B", 0.78)}
 
 
+# rev. K: pismo na wydruku ≥ 1,8 mm (standard.yaml). Arkusze gęste drukowane 2 × większe (A0, skala 1:50 zamiast 1:100); na pozostałych najmniejsze napisy podniesione do 1,8 mm.
+DRUK_A0 = ("E6-01", "E6-02", "E6-03", "E6-04", "E6-05", "E6-06", "E6-07")
+_PISMO = {"S": 0.0}                       # skala arkusza, na którym obowiązuje podnoszenie pisma (0 — bez zmian)
+
+
+def hmin(h):
+    """Wysokość pisma nie mniejsza niż 1,8 mm na papierze; h w mm papieru (< 10) albo w jednostkach modelu."""
+    s = _PISMO["S"]
+    return h if not s else max(h, 1.8 if h < 10 else 1.8 * s)
+
+
+def druk(number, paper, scale_txt):
+    """(format, skala) wydruku: arkusze z DRUK_A0 mają geometrię A2 powiększoną 2 ×."""
+    if number not in DRUK_A0:
+        return paper, scale_txt
+    return "A0", scale_txt                # skalę w napisach przelicza text()
+
+
 def text(msp, s, pos, h, layer="S-OPISY", style="OPIS", align="LEFT", rot=0.0, color=None):
+    h = hmin(h)
+    if _PISMO.get("A0"):                   # wydruk 2 × większy: „1:50” w napisie to na papierze 1:25
+        s = re.sub(r"\b1:(\d{2,3})\b", lambda m: f"1:{int(m.group(1)) / 2:g}".replace(".", ","), str(s))
     real, wf = PSEUDO.get(style, (style, 1.0))
     t = msp.add_text(s, height=h, rotation=rot, dxfattribs={"layer": layer, "style": real, "width": wf})
     al = {"LEFT": TextEntityAlignment.LEFT, "CENTER": TextEntityAlignment.CENTER,
@@ -159,6 +180,7 @@ _ARB.update({'A': 722, 'B': 722, 'C': 722, 'D': 722, 'J': 556, 'K': 722, 'L': 61
 
 def text_width(s, h, style="OPIS"):
     """Szerokość tekstu Arial w CADCraft: suma metryk [em] × 1,40 × h × współczynnik szerokości."""
+    h = hmin(h)
     real, wf = PSEUDO.get(style, (style, 1.0))
     tab = _ARB if real.endswith("B") else _AR
     em = sum(tab.get(ch, 556) for ch in s) / 1000.0
@@ -190,6 +212,7 @@ def wrap(s, h, width, style="OPIS"):
 
 def para(msp, s, x, y, h, width, layer="S-OPISY", style="OPIS", lead=1.45):
     """Akapit z ręcznym łamaniem (TEXT) - zwraca y po akapicie."""
+    h = hmin(h)
     for ln in wrap(s, h, width, style):
         text(msp, ln, (x, y - h), h, layer, style, "LEFT")
         y -= h * lead
@@ -278,6 +301,8 @@ class Sheet:
 
     def draw_frame(self):
         W, H = self.W, self.H
+        _PISMO["A0"] = self.number in DRUK_A0
+        _PISMO["S"] = 0.0 if self.number in DRUK_A0 else self.S
         # obrys arkusza (cienka linia cięcia) i ramka (margines 20 mm z lewej)
         self.rc(0, 0, W, H, "S-RAMKA-CIENKA")
         self.rc(20, 10, W - 10, H - 10, "S-RAMKA")
@@ -301,7 +326,8 @@ class Sheet:
         xs = [x1, x1 + tw * 0.34, x1 + tw * 0.50, x1 + tw * 0.68, x1 + tw * 0.86, x2]
         for x in xs[1:-1]:
             self.ln((x, y1), (x, r[0]), "S-RAMKA-CIENKA")
-        labels = [("Nr rysunku", self.number), ("Rewizja", REV), ("Skala", self.scale_txt), ("Data", DATE), ("Format", self.paper)]
+        fmt, skala = druk(self.number, self.paper, self.scale_txt)
+        labels = [("Nr rysunku", self.number), ("Rewizja", REV), ("Skala", skala), ("Data", DATE), ("Format", fmt)]
         for (lab, val), xa in zip(labels, xs[:-1]):
             self.t(lab, xa + 1.5, r[0] - H(1.6) - 0.8, H(1.6), "S-RAMKA-CIENKA")
             self.t(val, xa + 1.5, y1 + 1.4, H(3.2 if lab == "Nr rysunku" else 2.6), "S-RAMKA", "OPIS-B")
@@ -517,6 +543,7 @@ def put_lines(msp, placer, lines, x, y, r, S, h=1.8, layer="S-OPISY", bold_first
         else:
             st = (styles[i] if styles else ("OPIS-WB" if (i == 0 and bold_first) else "OPIS-W"))
             items.append((it, h, st))
+    items = [(s, hmin(hh), st) for s, hh, st in items]
     w = max(text_width(s, hh, st) for s, hh, st in items) * S + 0.6 * S
     hh_tot = sum(hh * 1.32 for _, hh, _ in items) * S + 0.3 * S
     box, need, _ = placer.place(x, y, w, hh_tot, r, step or 0.8 * S, rings=rings, gap=0.5 * S, prefer=prefer, leader_from=2)

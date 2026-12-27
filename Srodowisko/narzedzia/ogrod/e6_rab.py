@@ -196,7 +196,7 @@ def grove_share():
 def sheet_10():
     S = 50.0
     win = box(-5900, -32800, 4500, -19900)
-    doc, msp, sh = Y.sheet("E6-10", "Brzozowy zakątek: plac zabaw, później palenisko", "Bez zmian od rev. G • 3 brzozy 'Doorenbos' w dywanie seslerii, ostnicy i szałwii, ściany z żywopłotu • ten sam plan teraz i po adaptacji 1:50",
+    doc, msp, sh = Y.sheet("E6-10", "Brzozowy zakątek: plac zabaw, później palenisko", "Rev. K • 3 brzozy 'Doorenbos' w dywanie seslerii, preriowca i szałwii, ściany z żywopłotu • ten sam plan teraz i po adaptacji 1:50",
                            S, win, 24, 384, "1:50")
     DX = 214 * S
     for k, (dx, mode, yr) in enumerate(((0, "plac", 10), (DX, "palenisko", 20))):
@@ -258,7 +258,7 @@ def sheet_10():
     lab(msp, P2, S, [("ławy z drewna 1,7 m", 1.5, "OPIS-W")], z2.T((1500, -28100)), prefer=[(1, -1), (-1, -1)])
     lab(msp, P2, S, [("grys 8/16 zamiast kory, 10 cm", 1.5, "OPIS-W")], z2.T((-2000, -28800)), prefer=[(0, 0), (1, 0)])
     lab(msp, P2, S, [("otwarte w stronę domu", 1.5, "OPIS-W")], z2.T((1500, -24300)), prefer=[(0, 1), (0, 0)])
-    lab(msp, P2, S, [("ostnica ustępuje seslerii pod zwartymi koronami", 1.5, "OPIS-W")], z2.T((-3300, -25200)), prefer=[(1, 1), (1, 0)])
+    lab(msp, P2, S, [("preriowiec ustępuje seslerii pod zwartymi koronami", 1.5, "OPIS-W")], z2.T((-3300, -25200)), prefer=[(1, 1), (1, 0)])
     # ---- prawa kolumna
     x = 454
     sh_, tot, g = grove_share()
@@ -269,7 +269,7 @@ def sheet_10():
     req = {"T6": "50 %", "T7": "30 %", "B2": "20 %"}
     rows = [(G.PLANTS[c][1], req[c], f"{fz(sh_[c] * 100, 0)} %", cnt("GAJ", "GAJ2")[c], " / ".join(f"{fz(a, 0)}+{fz(b, 0)}" for a, b in sun[c])) for c in ("T6", "T7", "B2")]
     y = PL.table(sh, x, 384, [("Roślina", 42), ("cel", 11), ("jest", 12), ("szt.", 10), ("słońce h po 3 / 10 / 20 latach", 55)], rows, h=1.95, title=f"DYWAN POD BRZOZAMI — {fz(tot, 1)} m² obsadzone")
-    y = sh.para("Słońce: pełne + w lekkim cieniu brzóz, średnio V–VIII. Sesleria dostała więcej, bo ściana zach. po 10 latach ma tylko 3–5 h pełnego słońca. Ostnica i szałwia rosną w pasie przed placem, gdzie zostaje ≥ 7 h.", x, y - 1, 1.8, 130, "S-OPISY") - 1.5
+    y = sh.para("Słońce: pełne + w lekkim cieniu brzóz, średnio V–VIII. Sesleria dostała więcej, bo ściana zach. po 10 latach ma tylko 3–5 h pełnego słońca. Preriowiec i szałwia rosną w pasie przed placem, gdzie zostaje ≥ 7 h.", x, y - 1, 1.8, 130, "S-OPISY") - 1.5
     h = lambda yr: RO.size("D1", yr)
     over = lambda t, yr: max(0, h(yr)[1] / 2 - min(B[t][0] - G.xW(B[t][1]), B[t][1] - G.yS(B[t][0])) / 1000)
     rows = [(f"po {yr} latach" if yr else "po posadzeniu", f"{fz(h(yr)[0], 1)} m", f"{fz(h(yr)[1], 1)} m", f"{fz(max(over(t, yr) for t in B), 1)} m") for yr in RO.YEARS]
@@ -290,12 +290,11 @@ def sheet_10():
     vw = SUN.play_view(10)
     y = PL.table(sh, x, y, [("Skąd", 70), ("widoczna część placu", 60)], [(a, f"{fz(v * 100, 0)} %") for a, v in vw], h=1.95, title="CZY WIDAĆ DZIECI (cel 0,7 m nad korą)")
     y = sh.para("Resztę zasłaniają pnie, wieża i słupy pergoli. Krzewy rabaty zach. nie wchodzą w linię wzroku.", x, y - 1, 1.8, 130, "S-OPISY") - 1
-    a, b = RO.OSTNICA_ALT
     ny = 121
-    for t in ["Podłoże dla ostnicy i szałwii: ziemia z grysem 2/8 w proporcji 1 : 1, warstwa 25 cm wyniesiona 10 cm nad teren, ściółka z grysu 3 cm. Bez kory: zatrzymuje wilgoć przy szyjce.",
-              f"Ryzyko ostnicy: katalogi podają strefę 6–7 (ok. −18 °C), Białystok to 6a. Okryć stroiszem od XI do III, wiosną wymienić wypady (przyjąć 20–30 % po ostrej zimie). Wariant zastępczy: {a} — {b}.",
-              "Ostnicę sadzić dopiero wiosną (V). Jeżeli po dwóch zimach wypadnie więcej niż połowa, cały gatunek zamienić na preriowca w tym samym rozstawie 0,45 m.",
-              "Następstwo: po 8–10 latach korony się zwierają; ostnica na ścianie zach. ustępuje seslerii, zostaje tylko w słonecznym pasie od południa.",
+    for t in ["Podłoże pod szałwią: ziemia z grysem 2/8 w proporcji 1 : 1, pod preriowcem 1 : 3; warstwa 25 cm wyniesiona 10 cm nad teren, ściółka z grysu 3 cm. Bez kory: zatrzymuje wilgoć przy szyjce.",
+              "Preriowiec różnołuskowy: strefa mrozoodporności 3, bez okrywania na zimę; kłosy bez ości groźnych dla psa. Rośnie wolno, pełną kępę ma po 3 latach — do tego czasu odchwaszczać.",
+              "Preriowca sadzić wiosną (IV–V), z doniczek C1,5–C2, w rozstawie 0,45 m. Nie znosi zastoisk wody.",
+              "Następstwo: po 8–10 latach korony się zwierają; preriowiec na ścianie zach. ustępuje seslerii, zostaje w słonecznym pasie od południa.",
               "Adaptacja na palenisko: demontaż wieży i huśtawki, wybranie kory, geowłóknina i 10 cm grysu 8/16. Nasadzenia, żywopłot, obrzeża, oprawy i słupek SL2 zostają bez zmian. Ogień tylko przy bezwietrznej pogodzie, z pokrywą na misę; gałęzie nad misą ≥ 3 m."]:
         ny = sh.para("• " + t, 24, ny, 2.1, 372, "S-OPISY") - 1.2
     PL.S = 100.0

@@ -274,6 +274,40 @@ posadzki_pom:
       do bramy DG1 (odwodnienie liniowe przed bramą), bez podziału na płytki
     kierunek: dylatacje wg projektu podłoża, ściany białe do posadzki
 produkty:
+  KOMINEK-WKLAD:
+    kat: Kominek
+    prod: BeF Home
+    model: Feel 7 CL, wkład narożny z szybą frontową i lewą, 4–7 kW (nominalnie 5,4 kW)
+    wym: 657×400×1161 (szer. × gł. × wys. z nogami, wg sprzedawcy)
+    masa_kg: 124
+    mat: stal, szamot; spaliny Ø150, powietrze z zewnątrz Ø120
+    status: wybrany P-269; karta producenta i zgoda kominiarza przed zamówieniem. Potwierdzić pracę z rekuperacją, bo sprzedawcy
+      nie podają atestu szczelności
+    zrodlo: https://www.krby-bef.cz/cz/katalog-produktu/krbove-vlozky-teplovzdusne-2017/bef-feel/bef-feel-7-cl
+  SH-FURTKA:
+    kat: Kontrola dostępu
+    prod: 2N
+    model: IP Verso 2.0 9155211CB z klawiaturą 9155031, ramka na 2 moduły
+    wym: 108×238×45
+    mat: czarny; PoE 802.3af, IP54, od -40 do +60 °C
+    status: wybrany P-269; SIP, ONVIF i RTSP bez chmury. Przekaźnik zamka zostaje w domu
+    zrodlo: https://products.b-cdn.net/Brochures/2N_Datasheet_IP-Verso-2.0.pdf
+  SH-CZYTNIK-DZ1:
+    kat: Kontrola dostępu
+    prod: ekey
+    model: xLine, czytnik linii papilarnych podtynkowy 203701 ze sterownikiem wewnątrz domu; klawiatura kodowa ekey obok
+    wym: do ramki elewacyjnej, wg karty
+    mat: biały; 10–30 V DC, IP54
+    status: wybrany P-269; potwierdzić działanie xLine bez internetu
+    zrodlo: https://siblik.com/fileadmin/mam/medias/docus/174/Artikel_67-203701_Datenblatt.pdf
+  SH-ZAMEK-DZ1:
+    kat: Kontrola dostępu
+    prod: Winkhaus
+    model: blueMatic EAV3, zamek wielopunktowy ryglujący się sam, otwierany silnikiem
+    wym: do skrzydła drzwi Dz1, wg producenta drzwi
+    mat: 12 V DC stabilizowane, zasilacz 2 A
+    status: wybrany P-269; zamawiać razem z drzwiami, przepust kablowy w skrzydle
+    zrodlo: https://www.winkhaus.com/en/bluematic-eav3
   SAN-UMYW-CORIAN180:
     kat: Sanitarne
     prod: DuPont Corian / wykonawca
@@ -3249,16 +3283,16 @@ smarthome_pt02:
   zajetosc: DI 10/32 • DO 10/32
   rez_pct: 68.8
   cel: OK (≥30%)
-  zakres: 'Garaż Gr1–Gr4, brama W11, zewn., czujniki, wodomierz WM (DI10), DOL/DZ-P (DO11–12 po scaleniu RG/IO3 w T1B); E6:
-    DO05 = 230 V RG-Q12 do LZ ogrodu'
+  zakres: 'Garaż Gr1–Gr4, brama W11, zewn., czujniki, wodomierz WM (DI10), DOL/DZ-P (DO03–04, P-267); E6: DO05 = 230 V RG-Q12
+    do LZ ogrodu'
 - szafa: RG-A
   modul: RG/IO2
   typ: boneIO ESP 32x10A (P-19)
   zajetosc: DI 7/32 • DO 15/32
   rez_pct: 53.1
   cel: OK (≥30%)
-  zakres: Zrzuty K-ZN1..3 (22 kW), SG-Ready PC, EPS/SOC + 6 sekcji nawadniania NAW1–6 przez TR-NAW 24 V AC (przeniesione ze
-    zlikwidowanego RG/IO3 w T1B; nadal >53% rezerwy!)
+  zakres: Zrzuty K-ZN1..3 (22 kW), SG-Ready PC, EPS/SOC + 6 sekcji nawadniania NAW1–6 (DO11–16, P-267) przez TR-NAW 24 V AC
+    (przeniesione ze zlikwidowanego RG/IO3 w T1B; nadal >53% rezerwy!)
 - szafa: RG-A
   modul: RG/GW
   typ: Bramka RS-485 Modbus RTU

@@ -6,19 +6,20 @@ strefa: '3'
 kod: ZEW
 nazwa: Teren i ogród — zagospodarowanie działki
 kondygnacja: Zewnętrze
-status: E6_REV_J_CZEKA_NA_AKCEPTACJE
+status: E6_REV_K_ZAAKCEPTOWANY
 opracowanie:
   etap: E6 — koncepcja ogrodu (architektura krajobrazu, mała architektura, nawadnianie, oświetlenie, sieci w gruncie)
-  rewizja: J
-  data: '2026-12-18'
+  rewizja: K
+  data: '2026-12-27'
+  zmiany_rev_K: "decyzje inwestora z 26 i 27.12.2026 (P-224, P-266): bez winorośli i szpaleru, bez drzewa przed oknem 1.04, preriowiec różnołuskowy zamiast ostnicy, rabata wsch. domknięta miskantem i hortensjami; plany na A0 1:50, pismo ≥ 1,8 mm; nowe wizualizacje z domem wg PW K"
   zmiany_rev_J: "zasilacze LED ogrodu wg reguły D2 domu (decyzja inwestora 2026-12-18: bez grubych przewodów do opraw) — zasilacze lokalne IP67 ze wzmacniaczem PWM w słupkach SL2–SL4 i przy pergoli, z RG tylko sygnał Cat.6 i 230 V; z RG zasilacz ZAS-G1 tylko dla opraw przy domu, frontu i rabaty zach. (kable ≤ 4×1,5)"
   zmiany_rev_I: "poprawki koordynacji ogród ↔ dom na polecenie inwestora z 2026-12-18: obrys budynku wg PW K (KT-11), ściemnianie PWM wg standardu domu (KT-13), przepusty (KT-10), obwody w obliczeniach PT02 (KT-04), standardy domu (KT-16)"
-  poprzednie_rewizje: "H (2026-12-12), I (2026-12-18) — w historii Git; A–G w C:\\Projects\\Bagnowka_Archiwum\\v1_przed_restrukturyzacja\\Projekt wnetrz\\_archiwum\\E6_rev_A…G (nie przenoszone)"
+  poprzednie_rewizje: "H (2026-12-12), I i J (2026-12-18) — w historii Git; A–G w C:\\Projects\\Bagnowka_Archiwum\\v1_przed_restrukturyzacja\\Projekt wnetrz\\_archiwum\\E6_rev_A…G (nie przenoszone)"
   przeniesione_do_repozytorium: '2026-12-18'
-  wariant_frontu: "W1 — jedna świdośliwa Lamarcka na trawniku frontowym (17,15; 0,34) — na linii elewacji garażu wg PW K, rabata 3,0 × 3,0 m (E6-13)"
+  wariant_frontu: "W4 — wolny trawnik przed oknem 1.04, bez drzewa (P-224)"
   model: "Srodowisko/narzedzia/ogrod — e6.py i moduły e6_*; kolejność łańcucha: README.md w tym katalogu"
   instalacje: 01_Baza_Domu/instalacje/teren_ogrod.yaml
-  tom: 03_Projekt_Techniczny_Domu/07_Zagospodarowanie_Terenu_i_Ogrod/19_Projekt_Zagospodarowania_Terenu_i_Ogrodu_E6_revJ.pdf
+  tom: 03_Projekt_Techniczny_Domu/07_Zagospodarowanie_Terenu_i_Ogrod/19_Projekt_Zagospodarowania_Terenu_i_Ogrodu_E6_revK.pdf
   budynek: "obrys i lica elewacji wg projektu konstrukcyjnego (PW K K-2) z modelu domu + 2 cm warstwy wykończeniowej wg PB — decyzja inwestora 2026-12-18"
   standardy: "te same co dom — kontrola KT-16 (standardy.yaml, katalog_produktow.yaml, szablony/standard.yaml, skille oświetlenie, instalacje elektryczne, boneIO)"
 dzialka:
@@ -37,23 +38,21 @@ zrodla_wejsciowe:                   # tylko do odczytu
   - 00_Wejscie/Projekt sanitarny/_generator (site.py, ozc.json, inst.json) — PW IS wyd. 0, sondy S-01, sieci
   - 00_Wejscie/Projekt wykonawczy rev2 — E-TEREN (Punkty, Obwody, Przydzial_IO), spec_rev2.json
 arkusze:                            # bramka: 1 — funkcja, 2 — zieleń, materiały i wizualizacje, 3 — instalacje
-  - {nr: E6-01, tytul: Plan zagospodarowania ogrodu, skala: '1:100', bramka: 1}
-  - {nr: E6-02, tytul: Plan nasadzeń, skala: '1:100', bramka: 2}
-  - {nr: E6-03, tytul: Sondy i sieci — koordynacja instalacji podziemnych, skala: '1:100', bramka: 3}
-  - {nr: E6-04, tytul: Detale ogrodu, skala: '1:50 / 1:25', bramka: 2}
-  - {nr: E6-05, tytul: "Nawadnianie — 6 sekcji, 32 zraszacze, linie kroplujące", skala: '1:100', bramka: 3}
-  - {nr: E6-06, tytul: "Oświetlenie, sceny, gniazda, słupki, krany, pergola", skala: '1:100', bramka: 3}
-  - {nr: E6-07, tytul: Strefa wejścia — plan i przekroje, skala: '1:50', bramka: 1}
+  - {nr: E6-01, tytul: Plan zagospodarowania ogrodu, skala: '1:50 (A0)', bramka: 1}
+  - {nr: E6-02, tytul: Plan nasadzeń, skala: '1:50 (A0)', bramka: 2}
+  - {nr: E6-03, tytul: Sondy i sieci — koordynacja instalacji podziemnych, skala: '1:50 (A0)', bramka: 3}
+  - {nr: E6-04, tytul: Detale ogrodu, skala: '1:25 / 1:12,5 (A0)', bramka: 2}
+  - {nr: E6-05, tytul: "Nawadnianie — 6 sekcji, 32 zraszacze, linie kroplujące", skala: '1:50 (A0)', bramka: 3}
+  - {nr: E6-06, tytul: "Oświetlenie, sceny, gniazda, słupki, krany, pergola", skala: '1:50 (A0)', bramka: 3}
+  - {nr: E6-07, tytul: Strefa wejścia — plan i przekroje, skala: '1:25 (A0)', bramka: 1}
   - {nr: E6-08, tytul: Rośliny na froncie, skala: '1:50 / 1:75', bramka: 2}
   - {nr: E6-09, tytul: Rabata południowa i żywopłot, skala: '1:25', bramka: 2}
   - {nr: E6-10, tytul: Brzozowy zakątek — plac zabaw i palenisko, skala: '1:50', bramka: 2}
   - {nr: E6-11, tytul: Warzywnik i jagodnik, skala: '1:50 / 1:20', bramka: 2}
   - {nr: E6-12, tytul: Przekroje i analiza sezonowa, skala: '1:50 / 1:75', bramka: 2}
-  - {nr: E6-13, tytul: Front — 4 warianty drzewa, skala: '1:100', bramka: 2}
-  - {nr: E6-14, tytul: "Winorośl — słońce, szpaler, plon", skala: '1:25', bramka: 2}
 zestawienia: [E6_rosliny, E6_nasadzenia, E6_elementy, E6_bilans, E6_materialy, E6_kosztorys, E6_harmonogram, E6_pielegnacja, E6_nawadnianie, E6_zraszacze,
-              E6_oswietlenie, E6_gniazda_krany, E6_front_ocena, E6_front_warianty, E6_winorosl_slonce, E6_zmiany_G_H, E6_rejestr_zmian]
-wizualizacje: "84 obrazy z rev. H — 14 widoków ogrodu (po 0 / 5 / 10 / 20 latach) i 4 stałe punkty frontu w wariantach W1–W4 (po 10 / 20 / 30 latach); 02_zielen/wizualizacje. Nie renderowane ponownie w rev. I (dom wg PB A01, różnice lica ≤ 13 cm)"
+              E6_oswietlenie, E6_gniazda_krany, E6_front_ocena, E6_zmiany_J_K, E6_rejestr_zmian]
+wizualizacje: "48 obrazów rev. K — 13 widoków ogrodu (po 0 / 5 / 10 / 20 latach) i 4 stałe punkty frontu po 10 latach; 02_zielen/wizualizacje; dom wg PW K"
 decyzje_inwestora:                  # zapis z uwag do rev. A–H (2026-12-11 … 2026-12-12)
   - "Układ wg szkicu inwestora: przy sypialni i salonie tylko tarasik ok. 1,5 m; taras główny od jadalni — kanapa przy HS O6, stół na zach., na końcu grill; pergola nad stołem i częścią grilla."
   - "Jacuzzi dmuchane Ø 2,0 m pod pergolą, bez fundamentu i bez zagłębienia."
@@ -61,20 +60,17 @@ decyzje_inwestora:                  # zapis z uwag do rev. A–H (2026-12-11 …
   - "Ogród nawieziony do poziomu tarasów — bez stopni i skarp."
   - "Od zachodu graby kolumnowe 'Frans Fontaine' + trawy (bez ekranów i pełnych przęseł); grill gazowy wolnostojący; plac zabaw z huśtawką."
   - "Żywopłot formowany ze świerka (cis odrzucony — trujący); sesleria jako trawa łącząca; śmiałek tylko na froncie."
-  - "Front: jedno wielopniowe drzewo — wariant W1; winorośl 6 × 'Solaris' na szpalerze przy wsch. ogrodzeniu; maliny usunięte, 5 borówek na ich miejscu."
+  - "Front: jedno wielopniowe drzewo — wariant W1 (zmienione 26.12); winorośl (usunięta 26.12); maliny usunięte, 5 borówek na ich miejscu."
   - "Bez gniazd na elewacji poza wnęką wejściową i tarasem — gniazda w 4 słupkach ogrodowych; 3 krany w słupkach; bez kinkietów na froncie, bez słupków świetlnych na trawniku."
   - "2026-12-18: poprawić błędy koordynacji ogród ↔ dom; ostateczne wymiary budynku wg projektu konstrukcyjnego (podstawa dla wykonawcy); dla ogrodu te same standardy co dla budynku."
   - "2026-12-18: zasilanie LED w ogrodzie wg tej samej reguły co w domu (D2) — zasilacze przy oprawach, bez grubych przewodów do punktów świetlnych."
-  - "2026-12-26: bez winorośli, trująca dla psa (P-224); usunąć z rysunków w następnej rewizji E6. Podniesienie terenu po zgodzie projektanta PB."
-  - "2026-12-26: bez drzewa przed oknem gabinetu 1.04, wariant W4 (P-224); usunąć świdośliwę z rysunków i zestawień w następnej rewizji E6."
-do_potwierdzenia:                   # sprawy otwarte rev. H — kto potwierdza
-  - {temat: "Ostnica 'Pony Tails' — mrozoodporność; zamiennik Sporobolus heterolepis", kto: inwestor / szkółka}
-  - {temat: "Szósty grab przy jacuzzi", kto: inwestor}
+  - "2026-12-26: bez winorośli, trująca dla psa (P-224). Podniesienie terenu po zgodzie projektanta PB."
+  - "2026-12-26: bez drzewa przed oknem gabinetu 1.04, wariant W4 (P-224)."
+  - "2026-12-27: ogród zaakceptowany; sześć grabów przy jacuzzi zostaje; dobór roślin po stronie projektu — preriowiec różnołuskowy zamiast ostnicy (P-266)."
+do_potwierdzenia:                   # sprawy otwarte rev. K — kto potwierdza
   - {temat: "Nawiezienie ogrodu (+0,4–0,6 m przy granicach) — zgoda projektanta PB, odpływ wody na działki sąsiednie (art. 234 Prawa wodnego)", kto: projektant PB}
   - {temat: "Nośność i fundamenty pergoli, płyty pod jacuzzi, podmurówki oporowej — nie liczone w E6", kto: konstruktor}
   - {temat: "Pompa DZ-P przy małym przepływie sekcji S4 (ok. 0,1 m³/h) — S4 razem z S5 albo zbiornik przeponowy", kto: projektant IS}
   - {temat: "Badanie gleby (pH, poziom wody gruntowej) przed zamówieniem roślin", kto: inwestor / wykonawca}
-  - {temat: "Arkusze E6: 2164 z 3675 napisów ma 1,2–1,7 mm, standard rysunków domu wymaga ≥ 1,8 mm (KT-16) — nowy układ arkuszy (np. A1 dla planów 1:100, tabele na osobnym arkuszu)", kto: inwestor (zgoda na zmianę formatu) → projektant ogrodu}
-  - {temat: "Wizualizacje rev. I — ponowny render 84 obrazów (generator wymaga Pythona z modułem bpy, brak w Srodowisko/.venv)", kto: projektant ogrodu}
   - {temat: "Klawisz KL-T: Simon 55 Line w wersji zewnętrznej IP44 — potwierdzić u producenta; zasilacz ZAS-G1 240 W DIN i lokalne IP67 60/40/40/240 W (obciążenie ≤ 60 % w zamkniętej obudowie), wzmacniacze PWM 2–4 kan. — wybór modelu; prąd rozruchu zasilaczy lokalnych na styku RG/IO1.DO05 (ogranicznik ICL albo stycznik); miejsce 3 × 7 DIN w RG-A", kto: projektant WE / SH}
-  - {temat: "Moduły RG/PWM1–3 w ESPHome (konfiguracja, sceny ogrodu w generatorze automatyka.py) — po akceptacji E6", kto: projektant SH}
+  - {temat: "Moduły RG/PWM1–3 w ESPHome (konfiguracja, sceny ogrodu w generatorze automatyka.py) — do wykonania przed montażem", kto: projektant SH}

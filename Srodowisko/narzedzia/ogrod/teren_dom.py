@@ -18,6 +18,7 @@ Kod wyjścia 1, gdy którakolwiek kontrola ma wynik NIE.
 """
 import argparse
 import csv
+import functools
 import filecmp
 import math
 import re
@@ -50,7 +51,7 @@ PIS_MIN = 1.8         # mm na papierze — szablony/standard.yaml (pismo.min_wys
 RAY = 800.0           # mm — długość sprawdzanego odcinka przepustu od lica elewacji w głąb domu (ocieplenie 200–250 + mur 240 + zapas)
 REZERWA_MIN = 30.0    # % — standardy.yaml, zasady_stale: „rezerwy modułów >= 30%”
 BRAMKI = {"01_funkcja": ("E6-01", "E6-07"),
-          "02_zielen": ("E6-02", "E6-04", "E6-08", "E6-09", "E6-10", "E6-11", "E6-12", "E6-13", "E6-14"),
+          "02_zielen": ("E6-02", "E6-04", "E6-08", "E6-09", "E6-10", "E6-11", "E6-12"),
           "03_instalacje": ("E6-03", "E6-05", "E6-06")}
 
 
@@ -483,8 +484,8 @@ def kontrole(T, M=None):
     c = Counter(r["Rejestr"] for r in reg)
     add("KT-15", "Odwołania bazy do rejestru zmian E6 istnieją; stan wdrożenia zmian w projektach domu", "NIE" if brak or not reg else "UWAGA",
         (f"brak w rejestrze: {', '.join(brak)}; " if brak else "") + (f"rejestr {len(reg)} poz. (WE {c['WE']}, WS {c['WS']}, WK {c['WK']}), baza odwołuje się do {len(refs)}; "
-         "wdrożone w bazie domu: moduły RG/PWM1–3, zwolnione wyjścia RG/IO1 i RG/IO3 (elektryka_sh.yaml), obwody obliczeń PT02 (KT-04); pozostałe zmiany WE/WS/WK nie są jeszcze w tomach PT02 — czekają na akceptację E6 rev. " + str(M["rev"]) if reg else "nie znaleziono E6_rejestr_zmian.csv"),
-        "inwestor (akceptacja E6) → projektanci WE / IS / konstruktor")
+         "wdrożone w bazie domu: moduły RG/PWM1–3, adresy RG/IO1 i RG/IO2 (P-267), obwody obliczeń PT02 (KT-04); pozostałe zmiany WE/WS/WK do uzgodnień z projektantami (E6 rev. " + str(M["rev"]) + ", zaakceptowany 27.12.2026)" if reg else "nie znaleziono E6_rejestr_zmian.csv"),
+        "projektanci WE / IS / konstruktor")
 
     # --- KT-16 standardy ogrodu = standardy domu (decyzja inwestora 2026-12-18)
     std = _yaml(D_BAZA / "standardy.yaml")
@@ -550,6 +551,7 @@ def kontrole(T, M=None):
     return R
 
 
+@functools.lru_cache(maxsize=None)      # PDF konstrukcji czyta raz na uruchomienie
 def _pwk_linie(strona):
     """Linie ocieplenia (grubość 0,36 pt) z rzutu PW K w układzie osi 1/A [mm] — przekształcenie jak w narzedzia/kontrola_bim.py (K-1…K-3, ± 5 mm)."""
     import pymupdf
@@ -597,9 +599,11 @@ def _lico_domu(oc=None):
     return out
 
 
+@functools.lru_cache(maxsize=None)      # arkusze czyta raz na uruchomienie
 def _cad_audyt():
     """Arkusze DXF ogrodu wobec szablony/standard.yaml: pismo, warstwy, wysokość napisów na papierze (skala z ramki A2), pola tabelki."""
     import ezdxf
+    import wlib as L_
     std = _yaml(F_STD_CAD)
     W = set(std.get("warstwy", {}))
     fonty, war, male, nap, pola = set(), set(), 0, 0, set()
@@ -611,7 +615,7 @@ def _cad_audyt():
         war |= {e.dxf.layer for e in m} - W
         dims = max((max(q[0] for q in e.get_points()) - min(q[0] for q in e.get_points()), max(q[1] for q in e.get_points()) - min(q[1] for q in e.get_points()))
                    for e in m.query("LWPOLYLINE") if e.dxf.layer in ("S-RAMKA-CIENKA", "X-TABELA") and len(e) == 4 or e.dxf.layer in ("S-RAMKA-CIENKA", "X-TABELA") and e.closed)
-        sk = max(dims) / 594
+        sk = max(dims) / (1188 if f.stem in L_.DRUK_A0 else 594)
         for e in m.query("TEXT MTEXT"):
             h = (e.dxf.height if e.dxftype() == "TEXT" else e.dxf.char_height) / sk
             nap += 1

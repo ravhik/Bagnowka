@@ -1,6 +1,8 @@
 # Audyt przed scaleniem projektu domu
 
-25.12.2026. Scalenia nie wykonano. Odpowiedzi inwestora na pytania 1–10 i 23 są już w projektach (rozdział 4).
+**Dokument historyczny.** Stan z 27.12.2026: inwestor zaakceptował wszystkie 22 pomieszczenia i ogród, projekt jest scalony jako PT03. Aktualna ocena i otwarte sprawy: [Weryfikacja i miejsca do podpisu](Weryfikacja_i_podpisy.md). Poniżej stan z 25–26.12.2026.
+
+Odpowiedzi inwestora na pytania 1–10 i 23 są już w projektach (rozdział 4).
 
 **Wynik.** Każde z 22 pomieszczeń ma rysunek funkcji, elektryki ze Smart Home, wody z rekuperacją i ogrzewania. Komplet rysunków nie oznacza jednak gotowości. Inwestor zaakceptował funkcję i wnętrze 8 pomieszczeń. 14 pozostałych czeka na decyzję. Żadna instalacja w pokojach nie przeszła uzgodnień branżowych. Do scalenia całego domu brakuje decyzji z rozdziału 4 i poprawek z rozdziału 3.
 

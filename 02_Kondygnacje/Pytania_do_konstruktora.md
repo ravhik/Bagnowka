@@ -16,7 +16,7 @@ Wymiary w mm. Osie x i y liczone od osi 1/A, y ujemne na południe. Wysokość z
 | K-04 | Dwie tuleje Ø100 na klimatyzację | osie 11600 / −11450 i 15330 / −9960 | IS-K1, IS-K2 | Czy położenie jest dopuszczalne? Druga tuleja jest blisko ściany SW17. | Z-12 |  |
 | K-05 | Otwory pod 13 zaworów wentylacji Ø150 i około 80 tulei Ø32–Ø50 na kable | tabele na OT-1 (S8–S20) i OT-2 | OT-1, OT-2, IE-1.04 | Czy taka liczba otworów jest dopuszczalna i jaki minimalny odstęp między nimi? Średnica Ø150 poza gabinetem to założenie. Lampy będą natynkowe, bez puszek w betonie. Czy otwory na pojedyncze kable, do Ø20, można wywiercić po betonowaniu, po zlokalizowaniu zbrojenia? | — |  |
 | K-20 | Pion kanalizacji KS1 w stropie oraz rury pod posadzką przecinające ławy | strop: 11900 / −5000; ławy: 18 miejsc w tabeli na OT-3 | OT-1, OT-3 | Na jakim poziomie jest wierzch ław i ścian fundamentowych? Gdzie zostawić tuleje? **Potrzebne najwcześniej, przed betonowaniem fundamentów.** | — |  |
-| K-21 | Komin kominka w stropie | oś 13260 / −12079 | OT-1 | Jakie wymiary otworu i jaki odstęp zbrojenia od komina po wyborze systemu? | — |  |
+| K-21 | Komin kominka w stropie | oś 13260 / −12079 | OT-1 | Wkład ma spaliny Ø150 (BeF Feel 7 CL, P-269). Założenie: komin systemowy z wkładem ceramicznym, obrys 36 × 50 cm. Jaki otwór i jaki odstęp zbrojenia? | — |  |
 | K-23 | Dwa otwory 100 × 150 na kable z rozdzielnicy w pralni 1.03 | osie 11740 / −7165 i 11890 / −7165, odstęp 50 mm (S21, S22) | OT-1 | Czy dwa otwory obok siebie, ok. 180 mm od otworu zsypu, są dopuszczalne? Jakie dozbrojenie? Czy lepszy jest jeden wspólny otwór? | — |  |
 
 ## B. Przed murowaniem i zbrojeniem ścian
@@ -38,8 +38,8 @@ Wymiary w mm. Osie x i y liczone od osi 1/A, y ujemne na południe. Wysokość z
 
 | Nr | Czego dotyczy | Położenie | Arkusz | Pytanie | Zgoda | Odpowiedź |
 |---|---|---|---|---|---|---|
-| K-15 | Siłownia 2.06: obciążenie stropu | bieżnia, wyciąg T04 (1200 × 560 × 1950), stół i ciężary | F-2.06 | Jakie obciążenie użytkowe i skupione przyjęto? Czy strop przenosi obciążenia dynamiczne? Masy sprzętu inwestor poda po potwierdzeniu listy. | Z-15 |  |
-| K-16 | Kotwy wyciągu T04 | stopy według karty przyrządu | F-2.06 | Jaka głębokość kotew jest bezpieczna? Najmniejszy odstęp od osi rur wynosi 45 mm. | Z-15 |  |
+| K-15 | Siłownia 2.06: obciążenie stropu | bieżnia oraz ATX-SRX-650: 380 kg, z ćwiczącym i sztangą ok. 550–650 kg, wolnostojący na macie 310 × 420 cm przy ścianie płd. | F-2.06 | Czy strop przenosi to obciążenie skupione i dynamiczne? Czy potrzebna jest płyta rozkładająca? | Z-15 |  |
+| K-16 | Kotwy wyciągu | — | F-2.06 | Zamknięte 27.12.2026: przyrząd stoi bez kotew (P-264). | Z-15 | Zamknięte |
 | K-17 | Nadciąg Poz-0.1: nad belką zostaje 30 mm na wszystkie warstwy podłogi | wierzch belki +3,20, posadzka +3,23 | CO-2.06; PW K: K-2, K-18 | Jaki detal podłogi nad belką jest dopuszczalny i czy długość 4820 to rzeczywiste końce belki? | — |  |
 | K-18 | Jednostka zewnętrzna klimatyzacji AC-Z, 58 kg | elewacja wschodnia, y −10835…−9965, z +0,45…+1,16 | IS-K3 | Czy konsolę można kotwić przez ocieplenie do ściany, czy lepiej ustawić ją na fundamencie? | — |  |
 | K-19 | Bufor powrotny UKV 60 l w 1.14 (zamiast 100 l nad zmiękczaczem) | ściana wschodnia x 3200–3580, y −8040…−7640, z +1,70…+2,65 | IS-1.14_T1 | Zamknięte w wariancie T5 (26.12.2026): ścienny bufor powrotny UKV 60 l (~85 kg z wodą) montowany na ścianie nośnej eliminuje stalową ramę podłogową; ściana płd. bez drzwi Dz2 (Opcja A). | — | Zamknięte (T5) |

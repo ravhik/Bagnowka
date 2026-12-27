@@ -248,7 +248,7 @@ KABLE = [
     ("C382", "U/UTP Cat.6", "RACK", "LAN08", "T03–S0–S1", _do("LAN08", *_N14, (14200, YSG), (14200, _P["LAN08"][1])), "—", "nowa trasa"),
     ("C383", "peszel Ø50 z pilotem", "HD04", "M3", "za zabudową TV", [_P["HD04"][:2], (D.XW, D.M3[0] + 100)], "—", "w przestrzeni 50 za zabudową, bez kucia"),
     ("C476", "YTDY 6×0,5", "SATEL Z42", "DET09", "T03–S0–S1", _do("DET09", *_N14, (14200, YSG), (14200, D.DET[1])), "12 V SATEL", "NOWY, linia pożarowa 24 h"),
-    ("C477", "YTKSY 2×2×0,8", "SATEL INT-ORS OUT7", "K-3D", "T03", [(11940, YSG), RPRAL[:2]], "24 V SELV", "NOWY — styk NC w obwodzie cewki K-3D (L0)"),
+    ("C477", "YTKSY 2×2×0,8", "SATEL OUT12", "K-3D", "T03", [(11940, YSG), RPRAL[:2]], "24 V SELV", "NOWY — styk NC w obwodzie cewki K-3D (L0)"),
     ("C238", "YTKSY 2×2×0,5", "SATEL Z03", "KT03", "T03–S0–S1", _do("KT03", *_N14, (14200, YSG), (14200, -4020), (_P["KT03"][0], -4020)), "12 V SATEL", "bez zmian"),
     ("C239", "YTKSY 2×2×0,5", "SATEL Z04", "KT04", "T03–S0–S2", _do("KT04", *_N14, (14200, YSG), (14200, -7000), (17400, -7000), (17400, -5750), (17760, -5750)), "12 V SATEL", "bez zmian"),
 ]
@@ -310,7 +310,7 @@ WYJSCIA = [  # moduł, zacisk, funkcja, punkt, kabel, obwód / zasilanie
     ("DIM2", "O2", "rezerwa", "—", "—", "—"),
     ("IO1", "DO07", "oprawa nocna LN01 i LED cokołów LN01b", "LN01, LN01b", "C387, C471", "Q01"),
     ("IO1", "DO09", "gniazdo lampki GN8a", "GN8a", "C472", "Q01"),
-    ("IO1", "DO10", "zezwolenie drukarki → cewka K-3D (przez styk NC SATEL OUT7)", "GN3D", "C477", "24 V SELV"),
+    ("IO1", "DO10", "zezwolenie drukarki → cewka K-3D (przez styk NC SATEL OUT12)", "GN3D", "C477", "24 V SELV"),
     ("IO1", "DO11", "LED halo zabudowy TV, zasilacz G6 w komodzie M3", "G6", "C470", "Q01"),
     ("PWM2", "CH8", "LED witryny G5, 24 V, 4000 K", "G5", "C452", "Q02 / LZ1"),
     ("IO3", "DO01", "żaluzja O3 — załączenie", "N1", "C029", "Q09"),
@@ -334,7 +334,7 @@ WEJSCIA = [  # moduł, zacisk, źródło, żyła kabla, funkcja lokalna
     ("IO1", "DI13", "K-3D styk pomocniczy", "wewn.", "—", "stan zasilania drukarki; zanik zasilania kasuje zezwolenie DO10"),
     ("GW-RPral", "RS-485", "TH08", "C475", "pary 2 i 3 (A/B tam, A/B powrót)", "CO2, wilgotność, temperatura; punkt rosy przy chłodzeniu"),
     ("LS02", "Z1", "TS04", "C426", "para 1", "temperatura strefy; siłowniki CO02.03 i CO02.04"),
-    ("SATEL", "Z42", "DET09", "C476", "4 żyły + 2 rezerwa", "dym → OUT7 → K-3D rozłączony (L0), alarm"),
+    ("SATEL", "Z42", "DET09", "C476", "4 żyły + 2 rezerwa", "dym → OUT12 → K-3D rozłączony (L0), alarm"),
     ("SATEL", "Z03 / Z04", "KT03, KT04", "C238, C239", "1 para", "okno O4 / O3 otwarte"),
 ]
 
@@ -409,7 +409,7 @@ def _wpis(p):
     szafa = "RACK" if pid.startswith("LAN") else "SATEL" if pid.startswith(("DET", "KT")) else "LS02" if pid == "TS04" else "lokalnie" if pid == "HD04" else "RPral"
     obw = obw or {"RACK": "—", "SATEL": "— (SATEL)", "LS02": "— (24 V z LS)", "lokalnie": "—", "RPral": "— (SELV 24 V z PS24)"}[szafa]
     st = {"KL3": "k1→IO1.DI04; k2→IO1.DI10 + PWM2.IN6", "KL3-ROL": "k1→IO3.DI01; k2→IO3.DI03; k3→IO3.DI02; k4→IO3.DI04", "KL4": "k1→IO1.DI05; k2→IO1.DI11 + IO3.DI10 + PWM2.IN7",
-          "G1": "DIM2.O1 (SW1 ← IO1.DO06)", "G5": "PWM2.CH8", "G6": "IO1.DO11", "LN01": "IO1.DO07", "LN01b": "IO1.DO07", "GN8a": "IO1.DO09", "GN3D": "K-3D ← IO1.DO10 i SATEL OUT7 (NC)", "CZ11": "IO1.DI12",
+          "G1": "DIM2.O1 (SW1 ← IO1.DO06)", "G5": "PWM2.CH8", "G6": "IO1.DO11", "LN01": "IO1.DO07", "LN01b": "IO1.DO07", "GN8a": "IO1.DO09", "GN3D": "K-3D ← IO1.DO10 i SATEL OUT12 (NC)", "CZ11": "IO1.DI12",
           "N1": "IO3.DO01 ZAŁ / DO02 KIER", "N2": "IO3.DO03 ZAŁ / DO04 KIER", "TH08": "GW-RPral (RS-485)", "TS04": "→ LS02 strefa Z1 (sterujący)", "DET09": "Z42", "KT03": "Z03", "KT04": "Z04",
           "HD04": "przepust ekran ↔ komoda M3"}.get(pid, "SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)" if pid.startswith("LAN") else "—")
     uw = "WIATR → podnieś i blokuj; klawisze KL3-ROL; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s" if pid in ("N1", "N2") else \

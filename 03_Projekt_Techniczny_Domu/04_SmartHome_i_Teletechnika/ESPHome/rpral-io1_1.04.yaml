@@ -1,0 +1,203 @@
+# rpral-io1_1.04.yaml — WYGENEROWANE (Srodowisko/narzedzia/pt2/gab_esphome.py), część pokoju 1.04. Nie edytować ręcznie.
+# RPral/IO1: gabinet 1.04 — światła, lampka, drukarka 3D
+# Sprzęt: boneIO ESP 32x10A, płytka v0.7; mapa zacisków i paczki z boneio-32x10_switches_v0_7.yaml (packages-v2.1.0). Wersję płytki sprawdzić na dostarczonym urządzeniu.
+substitutions:
+  name: rpral-io1
+  friendly_name: RPral IO1
+  serial_prefix: esp
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  on_boot:
+    - priority: 1001
+      then:
+        - lambda: |-
+            gpio_reset_pin((gpio_num_t)14);
+            gpio_reset_pin((gpio_num_t)15);
+
+esp32:
+  board: nodemcu-32s
+  framework:
+    type: esp-idf
+
+ethernet:
+  id: eth
+  type: LAN8720
+  mdc_pin: GPIO23
+  mdio_pin: GPIO18
+  clk:
+    pin: GPIO0
+    mode: CLK_EXT_IN
+  phy_addr: 1
+  power_pin: GPIO16
+
+packages:
+  boneio:
+    url: https://github.com/boneIO-eu/esphome
+    ref: packages-v2.1.0
+    files:
+      - packages/devices/buzzer.yaml
+      - packages/devices/serial_no.yaml
+      - packages/devices_v0_7/display.yaml
+      - packages/devices_v0_7/i2c.yaml
+      - packages/devices_v0_7-v0_9/ina219.yaml
+      - packages/devices_v0_7-v0_9/lm75b.yaml
+      - packages/devices_v0_7-v0_9/pcf.yaml
+      - packages/boards/output/out05_06.yaml
+      - packages/boards/output/out07_08.yaml
+      - packages/boards/output/out09_10.yaml
+      - packages/boards/output/out11_12.yaml
+
+logger:
+api:
+  reboot_timeout: 0s                        # sterowanie lokalne działa bez Home Assistant i bez sieci
+  encryption:
+    key: !secret api_key_rpral_io1
+ota:
+  - platform: esphome
+    password: !secret ota_rpral_io1
+time:
+  - platform: homeassistant
+    id: czas
+    timezone: Europe/Warsaw
+
+light:
+  - platform: binary                       # DO07
+    name: "1.04 LN01 — noc: wejście i cokoły"
+    id: ln01
+    output: out_07
+    restore_mode: ALWAYS_OFF
+  - platform: binary                       # DO09
+    name: "1.04 GN8a — lampka"
+    id: gn8a
+    output: out_09
+    restore_mode: ALWAYS_OFF
+  - platform: binary                       # DO11
+    name: "1.04 G6 — halo TV"
+    id: g6
+    output: out_11
+    restore_mode: ALWAYS_OFF
+
+switch:
+  - platform: output                       # DO06: lustro klawiszy na wejście ściemniacza (krótko = zał./wył., przytrzymanie = ściemnianie)
+    name: "DIM2.SW1 — G1"
+    id: sw_g1
+    output: out_06
+    restore_mode: ALWAYS_OFF
+    internal: true
+  - platform: output                       # DO10: cewka K-3D w szeregu ze stykiem NC SATEL OUT12 — alarm dymu rozłącza drukarkę bez udziału tego modułu
+    name: "1.04 GN3D — zezwolenie drukarki 3D"
+    id: gn3d
+    output: out_10
+    restore_mode: ALWAYS_OFF
+
+binary_sensor:
+  - platform: gpio
+    name: "KL3.k1 — G1"
+    id: kl3_k1
+    pin:
+      pcf8574: pcf_inputs_1to14
+      number: 3
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    on_press:
+      - switch.turn_on: sw_g1
+    on_release:
+      - switch.turn_off: sw_g1
+  - platform: gpio
+    name: "KL4.k1 — G1"
+    id: kl4_k1
+    pin:
+      pcf8574: pcf_inputs_1to14
+      number: 4
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    on_press:
+      - switch.turn_on: sw_g1
+    on_release:
+      - switch.turn_off: sw_g1
+  - platform: gpio
+    name: "KL3.k2 — Wieczór, przytrzymanie: wyłącz wszystko"
+    id: kl3_k2
+    pin:
+      pcf8574: pcf_inputs_1to14
+      number: 10
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    on_multi_click:
+      - timing: [ON for at most 0.5s, OFF for at least 0.1s]
+        then:
+          - light.turn_on: g6
+          - light.turn_on: gn8a
+      - timing: [ON for at least 0.8s]
+        then:
+          - light.turn_off: g6
+          - light.turn_off: gn8a
+  - platform: gpio
+    name: "KL4.k2 — lampka, przytrzymanie: Dobranoc"
+    id: kl4_k2
+    pin:
+      pcf8574: pcf_inputs_1to14
+      number: 11
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    on_multi_click:
+      - timing: [ON for at most 0.5s, OFF for at least 0.1s]
+        then:
+          - light.toggle: gn8a
+      - timing: [ON for at least 0.8s]
+        then:
+          - light.turn_off: g6
+          - light.turn_off: gn8a
+  - platform: gpio
+    name: "CZ11 — ruch przy łóżku"
+    id: cz11
+    pin:
+      pcf8574: pcf_inputs_1to14
+      number: 12
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_off: 120s]
+    device_class: occupancy
+    on_press:                                # noc 22–6; bez poprawnego zegara świeci zawsze (1 W, 2700 K)
+      - if:
+          condition:
+            lambda: |-
+              auto t = id(czas).now();
+              return !t.is_valid() || t.hour >= 22 || t.hour < 6;
+          then:
+            - light.turn_on: ln01
+    on_release:
+      - light.turn_off: ln01
+  - platform: gpio
+    name: "K-3D — drukarka pod napięciem"
+    id: k_3d
+    pin:
+      pcf8574: pcf_inputs_1to14
+      number: 13
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    device_class: power
+    on_release:                              # zanik przy załączonym zezwoleniu = odcięcie przez SATEL: nie wracać samoczynnie po skasowaniu alarmu
+      - if:
+          condition:
+            switch.is_on: gn3d
+          then:
+            - delay: 2s
+            - if:
+                condition:
+                  binary_sensor.is_off: k_3d
+                then:
+                  - switch.turn_off: gn3d

@@ -19,8 +19,8 @@ from e6_rab import lab
 fz, tc = Y.fz, Y.tc
 MON = "I II III IV V VI VII VIII IX X XI XII".split()
 HARVEST = [("truskawka 'Honeoye'", (6, 6), (214, 92, 84)), ("truskawka 'Senga Sengana'", (6, 7), (196, 64, 64)), ("truskawka 'Albion'", (6, 10), (226, 120, 108)),
-           ("borówka 'Duke'", (7, 7), (120, 136, 190)), ("borówka 'Bluecrop'", (7, 8), (96, 112, 176)), ("borówka 'Chandler'", (8, 9), (80, 92, 160)), ("winorośl 'Solaris'", (9, 9), (176, 182, 84)),
-           ("świdośliwy (front)", (6, 7), (150, 90, 130))]
+           ("borówka 'Duke'", (7, 7), (120, 136, 190)), ("borówka 'Bluecrop'", (7, 8), (96, 112, 176)), ("borówka 'Chandler'", (8, 9), (80, 92, 160)),
+           ("świdośliwa (dziedziniec)", (6, 7), (150, 90, 130))]
 
 
 def access():
@@ -32,7 +32,7 @@ def access():
     rows = [("między skrzyniami warzywnymi", .55, gap), ("truskawki ↔ kompostownik (taczka)", .75, G.STRAW.distance(G.COMPOST) / 1000), ("skrzynie ↔ szklarnia", .55, min(r.distance(G.GREENH) for r in R) / 1000),
             ("pas techniczny przy szklarni (wejście, taczka)", 1.2, (G.GREENH.bounds[0] - G.TECH.bounds[0]) / 1000), ("właz zbiornika ZD ↔ najbliższa przeszkoda", .8, man.distance(obst) / 1000),
             ("studzienka zaworów NAW ↔ pas borówek (od zach. i płn. wolna)", .4, Point(G.NAW).buffer(350).distance(obst) / 1000), ("szklarnia ↔ pas borówek", .45, G.GREENH.distance(G.FRUIT) / 1000), ("rozstaw borówek w rzędzie", 1.0, 1.1),
-            ("borówki: zasięg ręki od trawnika", .9, .71), ("szpaler winorośli ↔ pas borówek", .3, (min(G.VINE_POSTS) - G.BOR.bounds[3]) / 1000), ("skrzynia na truskawki: zasięg ręki od alejki", .8, .8)]
+            ("borówki: zasięg ręki od trawnika", .9, .71), ("skrzynia na truskawki: zasięg ręki od alejki", .8, .8)]
     return [(a, b, c, (c >= b - 1e-3) if "zasięg" not in a else c <= b + 1e-3) for a, b, c in rows]
 
 
@@ -56,7 +56,7 @@ def harvest(msp, sh, x, y, w0=44, cw=7.6, rh=5.4):
 def sheet_11():
     S = 50.0
     win = box(12700, -32800, 22900, -18700)
-    doc, msp, sh = Y.sheet("E6-11", "Warzywnik i jagodnik", "Rev. H • bez malin: na ich miejscu 5 borówek w kwaśnym podłożu; winorośl przy wsch. ogrodzeniu (E6-14); truskawki i 3 skrzynie bez zmian • plan 1:50, detale 1:20",
+    doc, msp, sh = Y.sheet("E6-11", "Warzywnik i jagodnik", "Rev. K • 5 borówek w kwaśnym podłożu, truskawki i 3 skrzynie bez zmian • plan 1:50, detale 1:20",
                            S, win, 24, 384, "1:50, 1:20")
     z = Y.Zone(msp, win)
     z.base()
@@ -104,8 +104,6 @@ def sheet_11():
     xs = [p[0] for c, p, b in G.plantings() if c == "O1"]
     for a, b in zip(xs[:-1], xs[1:]):
         PL.dim(msp, P, (a, -26500), (b, -26500), 0, h=1.5)
-    bx = G.xE(-22000) - 1900
-    PL.dim(msp, P, (bx, G.VINE_POSTS[0]), (bx, G.VINE_POSTS[1]), 0, h=1.6)
     from e6_wej import reg_segments
     reg_segments(P, msp)
     for (c, p, b), v in zip([q for q in G.plantings() if q[0] == "O1"], G.BLUE_VAR):
@@ -113,7 +111,7 @@ def sheet_11():
     for i, v in enumerate(G.STRAW_VAR):
         lab(msp, P, S, [(v, 1.4, "OPIS-WB")], (14000, s[3] - 500 - i * 1000), prefer=[(1, 0), (1, 1)], r=.2 * S)
     for t, xy, pr in ( ("szklarnia 3,8 × 2,5", (19900, -27950), [(0, 0)]), ("kompostownik", (15900, -31200), [(0, 0)]),
-                      ("kwaśna rabata 5,8 × 1,4", (20100, -26080), [(0, 0), (0, -1)]), ("winorośl 'Solaris' ×6 na szpalerze (E6-14)", (G.xE(-21800) - 450, -21800), [(-1, 0), (-1, 1)]), ("płyty 60 × 40", (G.xE(-20800) - 1000, -20800), [(-1, 0), (-1, -1)]), ("właz ZD", G.ZD_C, [(-1, -1), (-1, 0), (1, -1)]), ("zawory NAW", G.NAW, [(1, 1), (1, 0)]), ("SL4 + kran z deszczówką", G.SLUPKI["SL4"]["xy"], [(-1, 1), (-1, 0)]),
+                      ("kwaśna rabata 5,8 × 1,4", (20100, -26080), [(0, 0), (0, -1)]), ("miskant i 'Strong Annabelle' na końcu rabaty wsch.", (G.xE(-21650) - 820, -21650), [(-1, 0), (-1, 1)]), ("właz ZD", G.ZD_C, [(-1, -1), (-1, 0), (1, -1)]), ("zawory NAW", G.NAW, [(1, 1), (1, 0)]), ("SL4 + kran z deszczówką", G.SLUPKI["SL4"]["xy"], [(-1, 1), (-1, 0)]),
                       ("drenaż RZ", (13300, -27300), [(0, 1), (1, 1)]), ("koniec żywopłotu: nie zasłania słońca od południa", (12900, -31745), [(1, -1), (1, 1), (0, 1)]),
                       ("sonda SG3 — tylko krzewy, bez drzew", G.PROBES["SG3"], [(-1, 0), (0, 1)])):
         lab(msp, P, S, [(t, 1.6, "OPIS-W")], xy, prefer=pr)
@@ -173,19 +171,19 @@ def sheet_11():
     x = 434
     y = PL.table(sh, x, 388, [("Kod", 9), ("Roślina", 60), ("szt.", 10), ("rozstaw", 18), ("H × S m", 22), ("gleba pH", 31)], [
         ("O3", "truskawki: 'Honeoye' 6, 'Senga Sengana' 6, 'Albion' 6", 18, "0,33 × 0,36", "0,25 × 0,33", "5,5–6,5"),
-        ("O1", "borówki: 'Duke' 2, 'Bluecrop' 2, 'Chandler' 1", 5, "1,10", "1,6 × 1,2", "4,0–4,8 (osobno)"), ("V1", "winorośl 'Solaris' (wino białe)", 6, "1,20", "1,95 × 0,5", "6–7")], h=1.95, title="ROŚLINY OWOCOWE")
+        ("O1", "borówki: 'Duke' 2, 'Bluecrop' 2, 'Chandler' 1", 5, "1,10", "1,6 × 1,2", "4,0–4,8 (osobno)")], h=1.95, title="ROŚLINY OWOCOWE")
     y = harvest(msp, sh, x, y - 6) - 2
     vc = SUN.veg_check()
     y = PL.table(sh, x, y, [("Słońce V–VIII [h/dobę]", 62), ("bez nasadzeń", 22), ("po 5", 16), ("po 10", 16), ("po 20 latach", 22), ("", 12)], [(nm, *[fz(a + b, 0) for a, b in zip(v, bb)], "OK" if ok else "NIE") for nm, v, bb, rq, ok in vc[:5]], h=1.95,
                  title="CZY NASADZENIA ZACIENIAJĄ WARZYWNIK")
-    y = sh.para("Wymagane ≥ 6 h (winorośl ≥ 7 h). Szpaler winorośli nie zabiera skrzyniom, szklarni ani truskawkom nic, borówkom ok. 0,5 h na dobę (E6-14). Żywopłot kończy się 0,5 m przed skrzynią na truskawki i nie wchodzi od południa przed warzywnik, dlatego zabiera truskawkom tylko ok. 2–3 h popołudniowego słońca.", x, y - 1, 1.95, 150, "S-OPISY") - 2
+    y = sh.para("Wymagane ≥ 6 h. Żywopłot kończy się 0,5 m przed skrzynią na truskawki i nie wchodzi od południa przed warzywnik, dlatego zabiera truskawkom tylko ok. 2–3 h popołudniowego słońca.", x, y - 1, 1.95, 150, "S-OPISY") - 2
     y = PL.table(sh, x, y, [("Przejścia i dostęp", 90), ("wym. m", 20), ("jest m", 20), ("", 20)], [(a, ("≤ " if "zasięg" in a else "≥ ") + fz(b), fz(c), "OK" if ok else "NIE") for a, b, c, ok in access()], h=1.95, title="DOSTĘP SERWISOWY I PRACA")
     y = 97
     for t in ["Dlaczego borówki stoją na miejscu malin: pas 5,8 × 1,4 m mieści dokładnie 5 krzewów co 1,10 m, ma ok. 13 h słońca i zbiór wprost z trawnika. Maliny wypadły w całości razem z drutami i ekranem korzeniowym. Przed sadzeniem trzeba wybrać ziemię na 0,5 m i wyłożyć wykop geowłókniną.",
               "Kolejność odmian 'Duke' – 'Bluecrop' – 'Chandler' – 'Bluecrop' – 'Duke': sąsiednie krzewy różnych odmian dobrze się zapylają, a najbardziej wrażliwy na mróz 'Chandler' stoi w środku.",
               "Dlaczego skrzynia na truskawki nie stoi przy samym pasie technicznym: pod trawnikiem wzdłuż x 13,9–14,5 biegną kabel, dolewka i rura deszczowa, a dalej zbiornik. Nowe miejsce jest 1,3 m od rury i 0,9 m od zbiornika.",
               "Nie mieszać podłoży: borówki (kwaśne) mają osobny wykop w geowłókninie; warzyw i truskawek nie podlewać wodą z nawozem do borówek. Pomiar pH wiosną, w razie potrzeby siarczan amonu.",
-              "Ptaki: siatka na stelażu nad truskawkami (VI) i borówkami (VII–IX); winorośl ma siatkę do ziemi od VIII (E6-14)."]:
+              "Ptaki: siatka na stelażu nad truskawkami (VI) i borówkami (VII–IX)."]:
         y = sh.para("• " + t, 24, y, 2.1, 372, "S-OPISY") - 1.2
     PL.S = 100.0
     path = src.OUT / "E6-11.dxf"
@@ -208,7 +206,7 @@ SEASON = [  # roślina, {miesiąc: (kolor, podpis)}
     ("'Strong Annabelle'", {5: (GR, "liść"), 6: (LI, "kwiat"), 7: (WH, "kwiat"), 8: (WH, "kwiat"), 9: (LI, "kwiat"), 10: (BR, "suche kule"), 11: (BR, "suche kule"), 12: (BR, "suche kule"), 1: (BR, "suche kule"), 2: (BR, "suche kule")}),
     ("'Limelight'", {5: (GR, "liść"), 6: (GR, "liść"), 7: (LI, "kwiat"), 8: (WH, "kwiat"), 9: (WH, "kwiat"), 10: ((232, 204, 196), "różowe"), 11: (BR, "suche"), 12: (BR, "suche"), 1: (BR, "suche"), 2: (BR, "suche")}),
     ("sesleria jesienna", {1: ((200, 204, 150), "półzielona"), 2: ((200, 204, 150), "półzielona"), **{m: ((190, 212, 124), "limonkowa") for m in range(3, 8)}, 8: ((222, 220, 170), "kłosy"), 9: ((222, 220, 170), "kłosy"), 10: ((222, 220, 170), "kłosy"), 11: ((200, 204, 150), "półzielona"), 12: ((200, 204, 150), "półzielona")}),
-    ("ostnica 'Pony Tails'", {4: (GR, "odrasta"), 5: ((200, 206, 150), "zielona"), 6: (GO, "pióra"), 7: (GO, "pióra"), 8: (GO, "pióra"), 9: (GO, "jasna"), 10: (GO, "jasna"), 11: (BR, "okrycie"), 12: (BR, "okrycie"), 1: (BR, "okrycie"), 2: (BR, "okrycie"), 3: (BR, "okrycie")}),
+    ("preriowiec różnołuskowy", {5: (GR, "zielony"), 6: (GR, "zielony"), 7: (GR, "zielony"), 8: (GO, "kłosy"), 9: (GO, "kłosy"), 10: (GO, "złoty"), 11: (BR, "suchy"), 12: (BR, "suchy"), 1: (BR, "suchy")}),
     ("miskant, śmiałek", {4: (GR, "odrasta"), 5: (GR, "liść"), 6: (GO, "śmiałek"), 7: (GO, "śmiałek"), 8: (GO, "kłosy"), 9: (GO, "kłosy"), 10: (GO, "kłosy"), 11: (BR, "złote"), 12: (BR, "złote"), 1: (BR, "złote"), 2: (BR, "do cięcia")}),
 ]
 
@@ -393,13 +391,13 @@ def sheet_12():
     x = 404
     y = PL.table(sh, x, 388, [("Pora roku", 22), ("Główne wrażenie", 158)], [
         ("Wiosna", "Krokusy w trawach i pod świdośliwą (III), biały kwiat świdośliw (IV/V), pachnące lilaki przy ławce i oknie kuchni (V/VI). Trawy i hortensje są świeżo ścięte, więc kompozycję trzyma żywopłot, kosodrzewiny i białe pnie."),
-        ("Lato", "Fioletowa wstęga szałwii na tle ciemnego żywopłotu (V–VII), lawenda przy podjeździe, kocimiętka od sypialni; od VI białe kule 'Strong Annabelle', od VII stożki 'Limelight' w osi salonu. Ostnica faluje przed placem."),
-        ("Jesień", "Kłosy seslerii i miskanta, hortensje różowieją, świdośliwy i borówki czerwienieją, brzozy, graby i winorośl żółkną."),
+        ("Lato", "Fioletowa wstęga szałwii na tle ciemnego żywopłotu (V–VII), lawenda przy podjeździe, kocimiętka od sypialni; od VI białe kule 'Strong Annabelle', od VII stożki 'Limelight' w osi salonu. Od VIII złocą się kłosy preriowca przed placem."),
+        ("Jesień", "Kłosy seslerii i miskanta, hortensje różowieją, świdośliwa i borówki czerwienieją, brzozy i graby żółkną."),
         ("Zima", f"Zielony szkielet: żywopłot i kosodrzewiny, razem {fz(G.evergreen_share()[0] * 100, 0)} % rabat ozdobnych; białe pnie brzóz na ciemnym tle, suche kwiatostany hortensji i złoty miskant do drugiej połowy lutego, półzielona sesleria, suche liście grabów."),
     ], h=1.95, title="CZTERY PORY ROKU")
     y = PL.table(sh, x, y - 4, [("Piętro", 40), ("Wysokość", 24), ("Rośliny", 116)], [
         ("1. korony", "5–10 m", "brzozy, graby, świdośliwy — poza osią salonu, żeby nie zasłaniały nieba nad rabatą"), ("2. tło", "2,1 m", "żywopłot świerkowy"), ("3. krzewy i wysokie trawy", "1,3–1,8 m", "'Limelight', 'Strong Annabelle', miskant, lilaki"),
-        ("4. zielone akcenty", "0,5–0,9 m", "kosodrzewiny — zawsze na końcu lub narożniku grupy"), ("5. dywan", "0,4–0,6 m", "sesleria (ogród) albo śmiałek (front), w nim szałwia, ostnica, kocimiętka")], h=1.95, title="PIĘTRA KOMPOZYCJI")
+        ("4. zielone akcenty", "0,5–0,9 m", "kosodrzewiny — zawsze na końcu lub narożniku grupy"), ("5. dywan", "0,4–0,6 m", "sesleria (ogród) albo śmiałek (front), w nim szałwia, preriowiec, kocimiętka")], h=1.95, title="PIĘTRA KOMPOZYCJI")
     y = PL.table(sh, x, y - 4, [("Kiedy ciąć — jeden termin dla całej rabaty", 180)], [
         ("Druga połowa II: miskant, śmiałek, sesleria (grabiami), potem żywopłot — dostęp jest wtedy wolny, a ptaki jeszcze nie gniazdują.",), ("III: hortensje. V: ewentualnie świece 'Pumilio'. VI: lilaki. VII: szałwia i kocimiętka. VIII: lawenda, korekta żywopłotu, brzozy.",)], h=1.95, title="CIĘCIE A WYGLĄD ZIMĄ")
     keyplan(msp, sh, 430, 262)

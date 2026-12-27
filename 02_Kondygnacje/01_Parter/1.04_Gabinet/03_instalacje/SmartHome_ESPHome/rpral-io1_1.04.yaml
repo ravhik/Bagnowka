@@ -86,7 +86,7 @@ switch:
     output: out_06
     restore_mode: ALWAYS_OFF
     internal: true
-  - platform: output                       # DO10: cewka K-3D w szeregu ze stykiem NC SATEL OUT7 — alarm dymu rozłącza drukarkę bez udziału tego modułu
+  - platform: output                       # DO10: cewka K-3D w szeregu ze stykiem NC SATEL OUT12 — alarm dymu rozłącza drukarkę bez udziału tego modułu
     name: "1.04 GN3D — zezwolenie drukarki 3D"
     id: gn3d
     output: out_10

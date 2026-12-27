@@ -92,7 +92,7 @@ class Equipment(unittest.TestCase):
         from elektryka_t1 import channels,contacts,panels,led_budget
         din=distribution()[0]
         self.assertEqual(len(panels(din)),105)
-        self.assertEqual(len(contacts()),80)
+        self.assertEqual(len(contacts()),64)
         clone=channels()
         clone.append(['RG/IO1','DO16','dodatkowy odbiornik','test'])
         with self.assertRaisesRegex(ValueError,'COM'):contacts(clone)

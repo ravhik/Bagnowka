@@ -206,64 +206,10 @@ def odswiez_wyciagi(Y: dict, pokoje: list[tuple[Path, dict]], teren: tuple | Non
         out.write_text('\n'.join(md) + '\n', 'utf8')
 
 
-def publikuj_z_buildu() -> None:
-    mapping = [
-        ('00_Audyt_i_Rejestr_Wymagan_PT02.pdf', '06_Zestawienia_i_Kontrola'),
-        ('01_Koncepcja_Wnetrz_Parteru_PT02.pdf', '01_Projekt_Wnetrz'),
-        ('02_Album_Wizualizacji_Parteru_PT02.pdf', '01_Projekt_Wnetrz'),
-        ('03_Projekt_Funkcjonalny_Parteru_PT02.pdf', '01_Projekt_Wnetrz'),
-        ('04_Projekt_Wykonczenia_Wnetrz_PT02.pdf', '01_Projekt_Wnetrz'),
-        ('05_Projekt_Zabudow_Meblowych_PT02.pdf', '01_Projekt_Wnetrz'),
-        ('06_Projekt_Oswietlenia_PT02.pdf', '03_Instalacje_Elektryczne'),
-        ('07_Projekt_Instalacji_WOD_KAN_PT02.pdf', '02_Instalacje_Sanitarne'),
-        ('08_Projekt_Ogrzewania_i_Chlodzenia_PT02.pdf', '02_Instalacje_Sanitarne'),
-        ('09_Projekt_Rekuperacji_i_Wentylacji_PT02.pdf', '02_Instalacje_Sanitarne'),
-        ('10_Projekt_Klimatyzacji_PT02.pdf', '02_Instalacje_Sanitarne'),
-        ('11_Projekt_Instalacji_Elektrycznej_PT02.pdf', '03_Instalacje_Elektryczne'),
-        ('12_Projekt_SmartHome_PT02.pdf', '04_SmartHome_i_Teletechnika'),
-        ('13_Projekt_Rozdzielnic_i_Zabudow_Technicznych_PT02.pdf', '03_Instalacje_Elektryczne'),
-        ('14_Projekt_Koordynacji_Miedzybranzowej_PT02.pdf', '05_Koordynacja_BIM_CAD'),
-        ('15_Zestawienia_i_Kosztorys_PT02.xlsx', '06_Zestawienia_i_Kontrola'),
-        ('16_Raport_Kontroli_Jakosci_PT02.pdf', '06_Zestawienia_i_Kontrola'),
-        ('17_Raport_Zmian_PT01_PT02.pdf', '06_Zestawienia_i_Kontrola'),
-    ]
-    copied = 0
-    for fn, sub in mapping:
-        src = D_BUILD / fn
-        if src.exists():
-            dst = D_TECH / sub / fn
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(src, dst)
-            copied += 1
-    src18 = D_BUILD / '18_Modele_i_Pliki_Zrodlowe_PT02'
-    for src, dst in [
-        (src18 / 'Parter_PT02.blend', D_TECH / '05_Koordynacja_BIM_CAD/Parter_PT02.blend'),
-        (src18 / 'IFC/Bagnowka_PT02.ifc', D_TECH / '05_Koordynacja_BIM_CAD/Bagnowka_PT02.ifc'),
-        (src18 / 'IFC/Bagnowka_Bonsai_PT02.blend', D_TECH / '05_Koordynacja_BIM_CAD/Bagnowka_Bonsai_PT02.blend'),
-    ]:
-        if src.exists():
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(src, dst)
-            copied += 1
-    for sub, pat, dst_sub in [
-        ('PDF', 'PT02-*.pdf', '05_Koordynacja_BIM_CAD/Arkusze_CAD_PDF'),
-        ('DWG', 'PT02-*.dwg', '05_Koordynacja_BIM_CAD/Arkusze_CAD_DWG'),
-        ('Automatyka', 'pt02_*.yaml', '04_SmartHome_i_Teletechnika'),
-    ]:
-        sdir = src18 / sub
-        if sdir.exists():
-            ddir = D_TECH / dst_sub
-            ddir.mkdir(parents=True, exist_ok=True)
-            for f in sorted(sdir.glob(pat)):
-                shutil.copy2(f, ddir / f.name)
-                copied += 1
-    print(f"Opublikowano {copied} plików do 03_Projekt_Techniczny_Domu/")
-
-
 def main():
     ap = argparse.ArgumentParser(description='Scal modułowe dane domu Bagnówka i zaktualizuj wyciągi.')
     ap.add_argument('--model', action='store_true', help='Uruchom także model_pt2.py (przebuduj Model_PT02.json)')
-    ap.add_argument('--publikuj', action='store_true', help='Skopiuj wyniki buildu do 03_Projekt_Techniczny_Domu/')
+    ap.add_argument('--publikuj', action='store_true', help='Złóż tomy całego domu z arkuszy pokoi (scal_projekt.py) i opublikuj w 03_Projekt_Techniczny_Domu/')
     ap.add_argument('--tylko-ogrod', action='store_true', help='Z --publikuj: opublikuj tylko opracowanie ogrodu (bez tomów domu)')
     args = ap.parse_args()
 
@@ -287,7 +233,7 @@ def main():
     print("Odświeżono wyciąg strefy 02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md.")
     if args.publikuj:
         if not args.tylko_ogrod:
-            publikuj_z_buildu()
+            subprocess.run([sys.executable, '-X', 'utf8', str(ROOT / 'Srodowisko/narzedzia/pt2/scal_projekt.py'), '--publikuj'], check=True)
         TD.publikuj(S, K)
 
 

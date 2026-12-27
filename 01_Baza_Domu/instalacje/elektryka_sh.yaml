@@ -5,14 +5,14 @@ smarthome_pt02:
   zajetosc: DI 10/32 • DO 10/32
   rez_pct: 68.8
   cel: OK (≥30%)
-  zakres: 'Garaż Gr1–Gr4, brama W11, zewn., czujniki, wodomierz WM (DI10), DOL/DZ-P (DO11–12 po scaleniu RG/IO3 w T1B); E6: DO05 = 230 V RG-Q12 do LZ ogrodu'
+  zakres: 'Garaż Gr1–Gr4, brama W11, zewn., czujniki, wodomierz WM (DI10), DOL/DZ-P (DO03–04, P-267); E6: DO05 = 230 V RG-Q12 do LZ ogrodu'
 - szafa: RG-A
   modul: RG/IO2
   typ: boneIO ESP 32x10A (P-19)
   zajetosc: DI 7/32 • DO 15/32
   rez_pct: 53.1
   cel: OK (≥30%)
-  zakres: 'Zrzuty K-ZN1..3 (22 kW), SG-Ready PC, EPS/SOC + 6 sekcji nawadniania NAW1–6 przez TR-NAW 24 V AC (przeniesione ze zlikwidowanego RG/IO3 w T1B; nadal >53% rezerwy!)'
+  zakres: 'Zrzuty K-ZN1..3 (22 kW), SG-Ready PC, EPS/SOC + 6 sekcji nawadniania NAW1–6 (DO11–16, P-267) przez TR-NAW 24 V AC (przeniesione ze zlikwidowanego RG/IO3 w T1B; nadal >53% rezerwy!)'
 - szafa: RG-A
   modul: RG/GW
   typ: Bramka RS-485 Modbus RTU
@@ -146,7 +146,7 @@ smarthome_pt02:
   rez_pct: 50.0
   cel: OK (≥30%)
   zakres: G1 oprawa centralna 1.04 (SW1 ← IO1.DO06) + O2 wolne
-# Domofon i kontrola dostępu, decyzja inwestora 26.12.2026 (P-233). Modele do doboru.
+# Domofon i kontrola dostępu, decyzja inwestora 26.12.2026 (P-233). Modele: katalog SH-FURTKA, SH-CZYTNIK-DZ1, SH-ZAMEK-DZ1 (P-269).
 kontrola_dostepu:
   domofon: {stacja: FT/VD, panel: HA1, telefony: "dzwonią równolegle, także przy awarii Home Assistant (SIP lub aplikacja stacji)", rozmowa: "mikrofon i głośnik panelu HA1"}
   gong: {glosniki: [AU01, AU02, AU04, AU05], zrodlo: "ha_automatyzacje.yaml", noc: "22:00–7:00 tylko panel i telefony (założenie)", brak_pradu: "wzmacniacze poza UPS, zostają panel i telefony"}
@@ -171,6 +171,7 @@ obwody_zmiany:
   RPral-Q01: {Zabezp.: RCBO B10, RCD / grupa: "własna, 30 mA typ A (P-227)"}
   RPral-Q02: {Zabezp.: RCBO B6, RCD / grupa: "własna, 30 mA typ A (P-227)"}
   RPral-Q03: {Odbiór: Oświetlenie 1.05–1.08, Zabezp.: RCBO B10, RCD / grupa: "własna, 30 mA typ A (P-227)"}
+  RPral-Q14: {Zabezp.: RCBO C25, RCD / grupa: "RCBO 30 mA A (P-270)", Kabel: YKY 3×4}
 kable_nowe:
   C478: U/UTP Cat.6
   C479: U/UTP Cat.6

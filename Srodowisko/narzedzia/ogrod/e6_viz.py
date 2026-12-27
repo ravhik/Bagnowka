@@ -28,12 +28,11 @@ VIEWS = {
     "04": ("Z jacuzzi", (0.15, -16.35, 1.16), (-2.2, -27.5, 0.85), 23, "dzien", "plac"),
     "05": ("Brzozowy zakątek z placem zabaw", (6.9, -21.6, 1.62), (-0.9, -28.6, 1.75), 24, "dzien", "plac"),
     "06": ("Brzozowy zakątek z paleniskiem", (6.6, -21.9, 1.62), (-0.7, -28.4, 1.55), 25, "zlota", "palenisko"),
-    "07": ("Warzywnik ze szklarnią, borówkami i winoroślą", (12.4, -21.4, 2.75), (18.6, -28.6, 0.35), 21, "dzien", "plac"),
+    "07": ("Warzywnik ze szklarnią, borówkami i truskawkami", (12.4, -21.4, 2.75), (18.6, -28.6, 0.35), 21, "dzien", "plac"),
     "08": ("Front domu od strony furtki", (10.675, 6.25, 1.66), (10.80, -3.0, 1.30), 17, "ranek", "plac"),
     "09": ("Rabata południowa zimą", (6.1, -22.4, 1.62), (9.0, -31.2, 0.85), 26, "zima", "plac"),
     "11": ("Front z lotu ptaka", (24.5, 24.0, 15.5), (9.3, 0.3, 0.0), 30, "lotf", "plac"),
-    "14": ("Winorośl na szpalerze przy wschodnim ogrodzeniu", (15.9, -18.6, 1.66), (22.2, -22.4, .85), 27, "dzien", "plac"),
-    # rev. H: cztery stałe punkty do porównania wariantów drzewa na froncie (E6_FRONT = W1…W4)
+    # front z czterech stałych punktów
     "21": ("Front: od furtki", (10.675, 6.25, 1.66), (14.6, -3.3, 1.75), 17, "ranek", "plac"),
     "22": ("Front: z ulicy", (17.14, 14.20, 1.25), (16.4, 0.0, 2.85), 27, "ranek", "plac"),
     "23": ("Front: z okna pokoju 1.04", (15.15, -4.60, 1.50), (15.15, 5.0, 1.55), 33, "ranek", "plac"),
@@ -483,8 +482,8 @@ class Scene:
         self.poly(street, -.36, "road")
         self.poly(plot.difference(unary_union([lawn, beds, G.BLD] + list(hard.values()))), -.10, "gravel")
         self.poly(lawn, Z_LAWN, "lawn")
-        grys = unary_union([G.DRY, G.KBED, G.VINE_STRIP])
-        # rev. H: każda rabata osobno i bez paseczków < 1 cm przy pasie pod winoroślą — na jednym wspólnym wielokącie triangulacja gubiła rabatę borówek
+        grys = unary_union([G.DRY, G.KBED])
+        # rev. H: każda rabata osobno — na jednym wspólnym wielokącie triangulacja gubiła rabatę borówek
         cut = unary_union([grys] + G.RAISED + [G.STRAW]).buffer(5, join_style=2)
         for nm, bed in G.BEDS.items():
             self.poly(bed.intersection(beds).difference(cut).buffer(-5, join_style=2).buffer(5, join_style=2), Z_BED, "mulch")
@@ -492,7 +491,6 @@ class Scene:
         self.poly(unary_union([G.DRIVE, G.PASS, G.YARD]).intersection(plot), -.06, "drive", .1)
         self.poly(unary_union([G.FPATH, G.LAND, G.BENCH_PAD]).intersection(plot).difference(G.BLD), -.045, "path", .1)
         self.poly(G.WPATH, -.03, "walk", .1)
-        self.poly(unary_union(G.VINE_STEPS), -.05, "path", .05)
         self.poly(G.TERR, Z_TERR, "terr", .08)
         self.poly(G.opaska(), -.095, "gravel")
         self.poly(unary_union([G.VEG, G.TECH, G.VEG2]).difference(unary_union([G.FRUIT])), -.085, "gravel")
@@ -561,12 +559,12 @@ class Scene:
         gr = [M["grass"], M["stem"], M["flower"], M["stem"]]
         tr = lambda b: [M["leaf"], M[b], M["flower"], M["stem"]]
         n = f"{code}_{year}_{k}"
-        f = {"D1": lambda: F.birch(n, tr("bark_w"), sd, h, w, se), "D3": lambda: F.hornbeam(n, tr("bark_g"), sd, h, w, se), "D4": lambda: F.obelisk(n, tr("bark_a"), sd, h, w, se), "D6": lambda: F.lamarck(n, tr("bark_a"), sd, h, w, se), "D7": lambda: F.robin(n, tr("bark_a"), sd, h, w, se),
+        f = {"D1": lambda: F.birch(n, tr("bark_w"), sd, h, w, se), "D3": lambda: F.hornbeam(n, tr("bark_g"), sd, h, w, se), "D4": lambda: F.obelisk(n, tr("bark_a"), sd, h, w, se), 
              "K3": lambda: F.pine(n, nd, sd, h, w, se), "K4": lambda: F.pine(n, nd, sd, h, w, se), "KR1": lambda: F.hydrangea(n, lv, sd, h, w, se, "lime"), "KR2": lambda: F.hydrangea(n, lv, sd, h, w, se, "ball"),
              "KR3": lambda: F.shrub(n, lv, sd, h, w, se, (92, 124, 72), .038, int(5200 * w * h)), "KR4": lambda: F.shrub(n, lv, sd, h, w, se, (92, 124, 72), .038, int(4200 * w), z0=1.0 - .1),
              "T2": lambda: F.miscanthus(n, gr, sd, h, w, se), "T5": lambda: F.deschampsia(n, gr, sd, h, w, se), "T6": lambda: F.sesleria(n, gr, sd, h, w, se), "T7": lambda: F.feather(n, gr, sd, h, w, se),
              "B1": lambda: F.nepeta(n, lv, sd, h, w, se), "B2": lambda: F.salvia(n, lv, sd, h, w, se), "L1": lambda: F.lavender(n, lv, sd, h, w, se), "H1": lambda: F.mixed_herbs(n, lv, sd + k, h, w, se),
-             "O1": lambda: F.shrub(n, lv, sd, h, w, se, (96, 130, 78), .05, int(2600 * w * h), fruit=(70, 84, 140), nf=int(150 * w)), "V1": lambda: F.vine(n, lv, sd, h, 1.2, se),
+             "O1": lambda: F.shrub(n, lv, sd, h, w, se, (96, 130, 78), .05, int(2600 * w * h), fruit=(70, 84, 140), nf=int(150 * w)),
              "O3": lambda: F.strawberry(n, lv, sd, h, w, se)}[code]
         self.lib[key] = f()
         return self.lib[key]
@@ -574,7 +572,7 @@ class Scene:
     def plants(self):
         rnd = random.Random(11)
         yr = self.year
-        nv = {"D1": 3, "D3": 4, "D4": 1, "D6": 1, "D7": 2, "T6": 6, "T5": 5, "T7": 5, "B2": 5, "KR2": 5, "KR1": 4, "T2": 5}
+        nv = {"D1": 3, "D3": 4, "D4": 1, "T6": 6, "T5": 5, "T7": 5, "B2": 5, "KR2": 5, "KR1": 4, "T2": 5}
         cnt = 0
         for i, (code, p, bed) in enumerate(G.plantings()):
             x, y = p[0] / MM, p[1] / MM
@@ -588,10 +586,6 @@ class Scene:
             k = {"B1": 0, "B2": 1, "B3": 2}.get(next((t for c, q, t in G.TREES if q == p), ""), None) if code == "D1" else None
             k = rnd.randrange(nv.get(code, 3)) if k is None else k
             z = {"TRUS": .52, "RISL": Z_BED + .02}.get(bed, Z_BED)
-            if code == "V1":                                  # szpaler: rząd wzdłuż granicy, bez losowego obrotu
-                self.obj(code, self.plant_mesh(code, yr, k), (x, y, z), math.atan2(G.VINE_POSTS[2] - G.VINE_POSTS[0], G.xE(G.VINE_POSTS[2]) - G.xE(G.VINE_POSTS[0])) + math.pi / 2)
-                cnt += 1
-                continue
             yy = yr
             if yr == 0 and code in ("T6", "T5", "T7", "B2", "B1", "L1", "H1", "O3"):
                 yy = 0.6                                         # zdjęcie „po realizacji”: pierwsze lato, byliny po ok. 3 miesiącach
@@ -961,20 +955,6 @@ class Scene:
             L += [((x0, y0, z), (x1, y0 + .025, z + .12)), ((x0, y1 - .025, z), (x1, y1, z + .12)), ((x0, y0, z), (x0 + .025, y1, z + .12)), ((x1 - .025, y0, z), (x1, y1, z + .12)), ((x0, (y0 + y1) / 2, z), (x1, (y0 + y1) / 2 + .025, z + .12))]
         self.boxes(L, "wood2")
         self.bx(x0 + .05, y0 + .05, -.05, x1 - .05, y1 - .05, .6, "soil")
-        # szpaler winorośli: słupki 60 × 40, zastrzały na końcach, druty wg e6_wino.WIRES
-        import e6_wino as WN
-        vx = lambda y: (G.xE(y) - G.VINE_OFF) / MM
-        g = F.Geo()
-        ys = [y for y in G.VINE_POSTS]
-        for y in ys:
-            x = vx(y)
-            g.box((x - .02, y / MM - .03, -.1), (x + .02, y / MM + .03, WN.POST_H), (60, 64, 68), 0)
-        for y, s in ((ys[0], 1), (ys[-1], -1)):
-            g.tubes([(vx(y), y / MM, 1.55)], [(vx(y + s * 900), y / MM + s * .9, -.05)], .012, .012, (1, 1, 1), 6, 0)
-        for z, nm in WN.WIRES:
-            for d in ((0,) if z < .8 else (-.03, .03)):
-                g.tubes([(vx(ys[0]) + d, ys[0] / MM, z)], [(vx(ys[-1]) + d, ys[-1] / MM, z)], .0016, .0016, (1, 1, 1), 3, 0)
-        self.obj("szpaler", g.mesh("szpaler", [self.M["dark"]]))
         self.cyl(G.ZD_C[0] / MM, G.ZD_C[1] / MM, -.09, -.06, .30, "dark")
 
     # ---------------------------------------------------------------- otoczenie, światło, kamera
@@ -1172,6 +1152,8 @@ from e6_fire import SEATS as FIRE_SEATS                   # noqa: E402  miejsca 
 
 if __name__ == "__main__":
     import time
+    if "--" in sys.argv:                                   # blender.exe -b -P e6_viz_blender.py -- <widok:rok,…>
+        sys.argv = [sys.argv[0]] + sys.argv[sys.argv.index("--") + 1:]
     sys.stdout.reconfigure(encoding="utf-8")
     OUT.mkdir(parents=True, exist_ok=True)
     W = arg("--w", 1600)
@@ -1181,5 +1163,5 @@ if __name__ == "__main__":
         sc = Scene(v, int(yr))
         n = sc.build()
         t1 = time.time()
-        sc.render(OUT / (f"V{v}_{int(yr):02d}_{G.FV}.jpg" if v in FRONT_V else f"V{v}_{int(yr):02d}.jpg"), *((int(W * .71), W) if v == "12" else (W, int(W * 9 / 16))), arg("--s", 96))
+        sc.render(OUT / (f"V{v}_{int(yr):02d}.jpg"), *((int(W * .71), W) if v == "12" else (W, int(W * 9 / 16))), arg("--s", 96))
         print(f"widok {v} rok {yr}: roślin {n}, scena {t1 - t0:.0f} s, render {time.time() - t1:.0f} s", flush=True)

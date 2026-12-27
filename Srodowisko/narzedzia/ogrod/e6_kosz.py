@@ -16,7 +16,7 @@ from pathlib import Path
 _G = Path(__file__).parent / "dane" / "E6_rev_G_kosztorys.csv"   # kopia z archiwum rev. G (Bagnowka_Archiwum/v1_przed_restrukturyzacja/Projekt wnetrz/_archiwum/E6_rev_G/CSV)
 OLD = {r["Pozycja"]: float(r["tys. zł brutto (szacunek)"].replace(",", ".")) for r in csv.DictReader(open(_G, encoding="utf-8-sig"), delimiter=";")}
 COST_G = round(sum(OLD.values()), 1)      # tys. zł — suma rev. G
-RENAMED = {"szklarnia, 3 skrzynie, kompostownik": "szklarnia, 3 skrzynie, kompostownik, podpory malin", "rośliny: borówki, truskawki, winorośl": "rośliny: borówki, maliny, truskawki"}
+RENAMED = {"szklarnia, 3 skrzynie, kompostownik": "szklarnia, 3 skrzynie, kompostownik, podpory malin", "rośliny: drzewa (13 szt.)": "rośliny: drzewa (14 szt.)", "rośliny: borówki, truskawki": "rośliny: borówki, maliny, truskawki"}
 
 
 def qty():
@@ -38,8 +38,8 @@ def qty():
 
 
 def plants_cost(q):
-    g = {"drzewa (14 szt.)": ("D1", "D3", "D4", "D6"), "żywopłot świerkowy": ("Z1",), "kosodrzewiny i krzewy": ("K3", "K4", "KR1", "KR2", "KR3", "KR4"), "trawy": ("T2", "T5", "T6", "T7"),
-         "byliny, lawenda, zioła": ("B1", "B2", "L1", "H1"), "borówki, truskawki, winorośl": ("O1", "O3", "V1")}
+    g = {"drzewa (13 szt.)": ("D1", "D3", "D4"), "żywopłot świerkowy": ("Z1",), "kosodrzewiny i krzewy": ("K3", "K4", "KR1", "KR2", "KR3", "KR4"), "trawy": ("T2", "T5", "T6", "T7"),
+         "byliny, lawenda, zioła": ("B1", "B2", "L1", "H1"), "borówki, truskawki": ("O1", "O3")}
     return [(k, sum(q["plants"][c] for c in cs), sum(q["plants"][c] * RO.PRICE[c] for c in cs)) for k, cs in g.items()]
 
 
@@ -52,7 +52,7 @@ def cost():
             ("kostka, dojście, podest, chodnik", "ok. 130 m²", 34.0, "bez zmian"), ("tarasy z polem pod jacuzzi", "72 m²", 46.0, "bez zmian"),
             ("pergola z LED, 3 roletami ZIP, promiennikiem i głośnikami", "10,25 × 4,11 m", 115.0, "bez zmian"), ("jacuzzi dmuchane, grill", "kpl.", 12.0, "bez zmian"),
             ("ogrodzenie frontowe, brama, furtka; panele 3D", "28 m + 107 m", 59.0, "bez zmian"), ("śmietnik, drewutnia, domek gospodarczy", "6,25 m", 18.0, "bez zmian"), ("ławka, 3 donice", "kpl.", 4.0, "rośliny donic przeniesione niżej"),
-            ("szklarnia, 3 skrzynie, kompostownik", "kpl.", 11.5, ""), ("szpaler winorośli: 3 słupki, 2 zastrzały, druty, 3 płyty, siatka", "7,2 m", 3.4, ""), ("skrzynia corten na truskawki 300 × 80 × 60", "1 szt.", 2.4, "nowa"), ("kwaśne podłoże borówek z wykopem i geowłókniną", f"{q['bor'] * .5:.1f} m³".replace(".", ","), 2.6, "nowe"),
+            ("szklarnia, 3 skrzynie, kompostownik", "kpl.", 11.5, ""), ("skrzynia corten na truskawki 300 × 80 × 60", "1 szt.", 2.4, "nowa"), ("kwaśne podłoże borówek z wykopem i geowłókniną", f"{q['bor'] * .5:.1f} m³".replace(".", ","), 2.6, "nowe"),
             ("plac zabaw (wieża, huśtawka, zjeżdżalnia, kora)", "6,5 × 5,1 m", 14.0, "bez zmian")]
     rows += [(f"rośliny: {a}", f"{n} szt.", k(v), "nowa kompozycja") for a, n, v in pl]
     rows += [("obrzeża stalowe rabat i placu", f"{q['edge']:.0f} m", k(q["edge"] * 75), "dokładny pomiar; w rev. F tylko przy tarasie i placu"), ("ściółka z kory kompostowanej i grys", f"{q['kora']:.1f} m³ + {q['grys']:.0f} m²".replace(".", ","), k(q["kora"] * 260 + q["grys"] * 45), "nowa pozycja"),
@@ -69,8 +69,8 @@ def cost():
 MATERIALS = lambda q: [
     ("Płyty betonowe 120 × 60 × 8 i 60 × 40, jasnoszare", "dojście, podest, pod ławką, chodnik przy garażu", "46,6 m²"), ("Gres 2 cm 60 × 120, jasny beż-szary, R11", "tarasy", "72,3 m²"), ("Kostka betonowa 60 × 30 × 8, grafit", "podjazd, plac gospodarczy", "82,8 m²"),
     ("Aluminium RAL 7024 / czarne", "pergola, ogrodzenie frontowe, słupki, oprawy", "—"), ("Drewno olejowane (modrzew / sosna termo)", "ławka, wieża, skrzynia tarasowa, później ławy przy palenisku", "—"),
-    ("Stal corten 3 mm", "3 skrzynie warzywne, skrzynia na truskawki, później misa ogniowa", "4 szt."), ("Profil stalowy 60 × 40 × 3 ocynkowany, RAL 7024; drut Ø 3,0 i Ø 2,2", "szpaler winorośli", "3 × 2,85 m; 7 × 7,2 m"), ("Płaskownik stalowy 150 × 3 mm, antracyt", "ukryte obrzeża wszystkich rabat i placu", f"{q['edge']:.0f} m"),
-    ("Ciemna kora kompostowana 10/40", "rabaty (bez ostnicy i lawendy)", f"{q['kora']:.1f} m³".replace(".", ",")), ("Grys szary 8/16 i 2/8", "lawenda, zioła, ostnica, szałwia, pas pod winoroślą", f"{q['grys'] + G.VINE_STRIP.area / 1e6:.0f} m²"), ("Żwir szaro-beżowy 8/16", "warzywnik, pas techniczny, opaska", "43,7 m²"),
+    ("Stal corten 3 mm", "3 skrzynie warzywne, skrzynia na truskawki, później misa ogniowa", "4 szt."), ("Płaskownik stalowy 150 × 3 mm, antracyt", "ukryte obrzeża wszystkich rabat i placu", f"{q['edge']:.0f} m"),
+    ("Ciemna kora kompostowana 10/40", "rabaty (bez preriowca i lawendy)", f"{q['kora']:.1f} m³".replace(".", ",")), ("Grys szary 8/16 i 2/8", "lawenda, zioła, preriowiec, szałwia", f"{q['grys']:.0f} m²"), ("Żwir szaro-beżowy 8/16", "warzywnik, pas techniczny, opaska", "43,7 m²"),
     ("Kora sosnowa świeża", "tylko borówki", f"{q['bor'] * .08:.1f} m³".replace(".", ",")), ("Kora placowa 10/50, 30 cm", "plac zabaw", "33,0 m²")]
 
 SCHEDULE = [  # nr, kiedy, prace, warunek
@@ -78,28 +78,25 @@ SCHEDULE = [  # nr, kiedy, prace, warunek
     ("2", "następne 2–3 tygodnie", "podmurówka oporowa, ogrodzenie boczne, nasyp warstwami 30 cm, ziemia urodzajna", "zgoda projektanta PB na rzędne przy granicy"),
     ("3", "IV–VIII", "taras, dojście, podjazd, pergola, kable i słupki SL, rurociągi 6 sekcji", "przed ciężkim sprzętem wytyczyć strefy sond"),
     ("4", "2 tygodnie przed sadzeniem", "obrzeża stalowe, wykopy pod drzewa i żywopłot, podłoże 1 : 1 z grysem, kwaśne podłoże borówek, linie kroplujące", "próba szczelności sekcji"),
-    ("5", "druga połowa IX – X", "żywopłot świerkowy, graby, świdośliwy, kosodrzewiny, hortensje, lilaki, miskant, sesleria; cebulowe", "świerk najpóźniej 6 tygodni przed mrozem"),
-    ("6", "IV następnego roku", "brzozy (brzozy źle znoszą jesienne przesadzanie), śmiałek, szałwia, kocimiętka, lawenda; plac zabaw", "podlewanie S5 od pierwszego dnia"),
-    ("7", "V", "szpaler stalowy i winorośl, ostnica, truskawki, borówki; trawnik z rolki, robot", "po ostatnich przymrozkach (ok. 15–20 V)"),
+    ("5", "druga połowa IX – X", "żywopłot świerkowy, graby, świdośliwa, kosodrzewiny, hortensje, lilaki, miskant, sesleria; cebulowe", "świerk najpóźniej 6 tygodni przed mrozem"),
+    ("6", "IV następnego roku", "brzozy (brzozy źle znoszą jesienne przesadzanie), śmiałek, preriowiec, szałwia, kocimiętka, lawenda; plac zabaw", "podlewanie S5 od pierwszego dnia"),
+    ("7", "V", "truskawki, borówki; trawnik z rolki, robot", "po ostatnich przymrozkach (ok. 15–20 V)"),
     ("8", "V–VI", "reflektory na szpilkach ustawione wieczorem do gotowych grup; sceny", "kontrola olśnienia z okien i jacuzzi"),
-    ("9", "rok 2–3", "dosadzenie wypadów, pierwsze cięcie żywopłotu w trapez; jacuzzi, szklarnia, donice, jeśli budżet rozłożony", "decyzja: ostnica czy preriowiec po dwóch zimach"),
+    ("9", "rok 2–3", "dosadzenie wypadów, pierwsze cięcie żywopłotu w trapez; jacuzzi, szklarnia, donice, jeśli budżet rozłożony", "przegląd wypadów po dwóch zimach"),
     ("10", "kiedy dzieci wyrosną (ok. 10 lat)", "demontaż wieży i huśtawki, grys zamiast kory, misa ogniowa, ławy", "podkrzesanie brzóz do 3 m nad misą")]
 
-CARE = [("II (druga połowa)", "ścięcie miskanta i śmiałka, wyczesanie seslerii; główne cięcie żywopłotu — przed 1 III; prześwietlenie borówek i świdośliwy"), ("III", "cięcie winorośli; hortensje: 'Limelight' na 40–60 cm, 'Strong Annabelle' na 30–40 cm; nawóz; start nawadniania i kontrola filtra"),
-        ("IV", "wyczesanie ostnicy, lekkie cięcie lawendy; pH podłoża borówek; start robota"), ("V", "wymiana wypadów ostnicy i szałwii; odchwaszczanie dywanów (najważniejsze w pierwszych 2 latach)"), ("VI", "pędy winorośli między druty; cięcie lilaków po kwitnieniu; siatka na truskawki; nawóz do hortensji"),
-        ("VII", "ścięcie szałwii i kocimiętki po pierwszym kwitnieniu; prześwietlanie brzóz (co 3–5 lat); siatka na borówki"), ("VIII", "siatka na winorośl do ziemi; cięcie lawendy; pod koniec miesiąca korekta żywopłotu po sprawdzeniu gniazd"), ("IX–X", "zbiór winogron; dosadzenia, cebulowe, nawóz jesienny bez azotu"),
-        ("XI", "okrycie ostnicy stroiszem, kopczyki przy winorośli; przedmuchanie 6 sekcji sprężarką; robot i jacuzzi do garażu"), ("XII–I", "strząsanie mokrego śniegu z żywopłotu i kosodrzewin; trawy i hortensje zostają nieścięte")]
-HOURS = [("cięcie żywopłotu (2 × w roku)", 6), ("trawy, hortensje, byliny", 12), ("odchwaszczanie (od 3. roku)", 14), ("owoce, winorośl i warzywnik (bez zbiorów)", 24), ("nawadnianie, robot, oświetlenie", 6), ("jesień i zima", 6)]
+CARE = [("II (druga połowa)", "ścięcie miskanta, śmiałka i preriowca, wyczesanie seslerii; główne cięcie żywopłotu — przed 1 III; prześwietlenie borówek i świdośliwy 'Obelisk'"), ("III", "hortensje: 'Limelight' na 40–60 cm, 'Strong Annabelle' na 30–40 cm; nawóz; start nawadniania i kontrola filtra"),
+        ("IV", "lekkie cięcie lawendy; pH podłoża borówek; start robota"), ("V", "wymiana wypadów szałwii; odchwaszczanie dywanów (najważniejsze w pierwszych 2 latach)"), ("VI", "cięcie lilaków po kwitnieniu; siatka na truskawki; nawóz do hortensji"),
+        ("VII", "ścięcie szałwii i kocimiętki po pierwszym kwitnieniu; prześwietlanie brzóz (co 3–5 lat); siatka na borówki"), ("VIII", "cięcie lawendy; pod koniec miesiąca korekta żywopłotu po sprawdzeniu gniazd"), ("IX–X", "dosadzenia, cebulowe, nawóz jesienny bez azotu"),
+        ("XI", "przedmuchanie 6 sekcji sprężarką; robot i jacuzzi do garażu"), ("XII–I", "strząsanie mokrego śniegu z żywopłotu i kosodrzewin; trawy i hortensje zostają nieścięte")]
+HOURS = [("cięcie żywopłotu (2 × w roku)", 6), ("trawy, hortensje, byliny", 12), ("odchwaszczanie (od 3. roku)", 14), ("owoce i warzywnik (bez zbiorów)", 18), ("nawadnianie, robot, oświetlenie", 6), ("jesień i zima", 6)]
 
-CHANGES = [  # rejestr rev. G → H: (co, było, jest, dlaczego, arkusz)
-    ("Drzewo na froncie: miejsce", "świdośliwa Lamarcka (17,00; −0,30), bez związku z osiami", "(17,14; 0,38): oś trawnika × linia elewacji garażu", "wybrane z 4 wariantów; jedyne z drzewem, w którym z ulicy graby i korona czytają się osobno", "E6-13, E6-08"),
-    ("Rabata pod świdośliwą", "2,4 × 2,4 m, 22 szt. śmiałka", "3,0 × 3,0 m, 36 szt. śmiałka, po 2,2 m trawnika z obu stron", "skala do korony, wygodne koszenie", "E6-08"),
-    ("Winorośl", "brak", "6 × 'Solaris' przy wsch. ogrodzeniu, szpaler stalowy 7,2 m, h 1,95, Guyot pojedynczy", "najlepsza z 6 lokalizacji po policzeniu słońca i cienia na warzywach", "E6-14"),
-    ("Maliny", "11 × 'Polka' na drutach", "usunięte razem z podporami i ekranem korzeniowym", "zlecenie", "E6-11"),
-    ("Borówki", "5 krzewów w rabacie wsch.", "te same 5 krzewów na miejscu malin, kwaśna rabata 5,8 × 1,4 m", "zlecenie; zbiór od strony trawnika", "E6-11"),
-    ("Rabata wschodnia", "kończyła się na y −19,10", "ciągnie się do warzywnika: kocimiętka, sesleria, szałwia i 'Mops' przed winoroślą, pas grysu i 3 płyty do pracy", "ozdobna kontynuacja rabaty; rośliny ≤ 0,6 m nie zasłaniają gron", "E6-02, E6-14"),
-    ("Nawadnianie", "S3 w całej rabacie wsch.", "S3 kończy się na y −17,0; przy winorośli linia rozruchowa z zaworem ręcznym (S6); jeden zraszacz 3,5 → 3,2 m", "winorośl ma mieć suche liście i po 2 latach obywa się bez podlewania", "E6-05"),
-    ("Oświetlenie", "OG2.6 na borówki, OG2.5 przy ich rabacie", "OG2.6 wzdłuż szpaleru, OG2.5 0,6 m na północ, OG3.9 przy nowym miejscu świdośliwy", "za roślinami; sprawdzone też okna możliwego domu od wschodu", "E6-06"),
-    ("Kabel K-F3", "do (16,45; −0,15)", "do (16,45; 0,48)", "za drzewem", "E6-03"),
-    ("Model słońca", "bez szklarni i domów sąsiadów", "analiza winorośli uwzględnia szklarnię i dwa możliwe domy sąsiadów", "zlecenie", "E6-14"),
+CHANGES = [  # rejestr rev. J → K: (co, było, jest, dlaczego, arkusz)
+    ("Drzewo na froncie", "świdośliwa Lamarcka (17,14; 0,38) w rabacie 3,0 × 3,0 m", "usunięte razem z rabatą; wolny trawnik", "decyzja inwestora 26.12.2026 (P-224): pełne światło w oknie gabinetu 1.04", "E6-01, E6-02, E6-08"),
+    ("Winorośl", "6 × 'Solaris' na szpalerze stalowym 7,2 m", "usunięta razem ze szpalerem, pasem grysu i płytami", "decyzja inwestora 26.12.2026 (P-224): owoce trujące dla psa", "E6-01, E6-02, E6-11"),
+    ("Rabata wschodnia", "pas pod winorośl na odcinku y −17,2…−24,4", "trzeci moduł: 3 miskanty i 2 hortensje 'Strong Annabelle', przed nimi kocimiętka i szałwia jak dotąd", "ten sam rytm na całej długości ogrodzenia", "E6-02"),
+    ("Trawa w słońcu", "ostnica 'Pony Tails' (strefa 6–7, okrywana na zimę)", "preriowiec różnołuskowy (strefa 3), rozstaw 0,45 m", "Białystok to strefa 6a; bez okrywania i bez ości, które wbijają się w sierść psa (P-266)", "E6-02, E6-10"),
+    ("Nawadnianie", "S3 do y −17,0, linia rozruchowa winorośli w S6", "S3 w całej rabacie wsch., S6 tylko jadalne; S4 zawsze razem z S5", "koniec wyjątku dla winorośli; pompa nie taktuje przy małym przepływie S4", "E6-05"),
+    ("Oświetlenie", "OG3.9 przy świdośliwie, OG2.6 wzdłuż szpaleru, kabel K-F3", "OG3.9 i K-F3 usunięte; OG2.6 oświetla miskant i hortensje", "skutek usunięcia roślin", "E6-03, E6-06"),
+    ("Furtka", "słupek z zamkiem i LIST", "stacja wideodomofonu z klawiaturą kodową", "P-233: domownik otwiera kodem lub telefonem", "E6-06"),
 ]

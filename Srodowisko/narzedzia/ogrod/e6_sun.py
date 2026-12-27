@@ -41,7 +41,7 @@ def _trees(year):
         return out
     for c, p, t in G.TREES:
         H, S = RO.size(c, year)
-        zb = {"D1": min(2.2, .35 * H), "D6": min(1.4, .3 * H)}.get(c, .2)
+        zb = {"D1": min(2.2, .35 * H)}.get(c, .2)
         out.append((c, p[0] / 1000, p[1] / 1000, (zb + H) / 2, S / 2, (H - zb) / 2))
     return out
 
@@ -101,7 +101,7 @@ def veg_check():
     """Zacienienie warzywnika i placu: średnie godziny słońca V–VIII bez nasadzeń i w latach 5, 10, 20; (miejsce, bez, 5, 10, 20, wymagane, OK)."""
     from shapely.ops import unary_union
     place = [("skrzynie warzywne (3)", unary_union(G.RAISED), .7, 6.0), ("szklarnia", G.GREENH, 1.0, 6.0), ("truskawki", G.STRAW, .6, 6.0),
-             ("borówki", G.BOR, .8, 6.0), ("winorośl (strefa gron)", G.VINE_STRIP, .9, 7.0), ("plac zabaw (cień pożądany)", G.PLAY, .3, None)]
+             ("borówki", G.BOR, .8, 6.0), ("plac zabaw (cień pożądany)", G.PLAY, .3, None)]
     out = []
     for nm, g, z, req in place:
         ps = grid(g, 600)

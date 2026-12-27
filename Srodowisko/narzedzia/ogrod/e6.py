@@ -14,14 +14,11 @@ boczne), dwa „pokoje” w narożach płd. (plac zabaw, warzywnik) o jednej lin
 Rev. F (2026-12-12) wg drobnych zmian inwestora (PDF „E6_ogrod- drobne zmiany”) i jego listy roślin na front: huśtawka na placu zabaw, 3 drzewa
 w literę L, ławka zamiast stojaka rowerowego, krzew przed oknem kuchni, 3 donice na krawędzi tarasu, stacja robota w rabacie, śmietnik na
 3 pojemniki + większa drewutnia i domek gospodarczy, GN-W2 na ścianie bocznej wnęki; front: grab 'Fastigiata', kosodrzewina 'Pumilio',
-'Limelight', 'Strong Annabelle', lilak 'Palibin', lawenda, świdośliwa Lamarcka, śmiałek darniowy.
+'Limelight', 'Strong Annabelle', lilak 'Palibin', lawenda, świdośliwa 'Obelisk', śmiałek darniowy.
 Rev. G (2026-12-12) wg zlecenia „Aktualizacja projektu ogrodu — rev. G”: żywopłot formowany ze świerka (L: płd. + ściana zach. gaju), rabata płd. 2,2 / 3,0 m,
-rabata zach. poszerzona przy narożniku tarasu, brzozy w dywanie seslerii, ostnicy i szałwii, sesleria jako trawa łącząca, grupy zamiast rzędów, jedna odmiana
+rabata zach. poszerzona przy narożniku tarasu, brzozy w dywanie seslerii, preriowca i szałwii, sesleria jako trawa łącząca, grupy zamiast rzędów, jedna odmiana
 grabu ('Frans Fontaine'), skrzynia na truskawki, 5 borówek w kwaśnej rabacie wsch., drenaż RZ odsunięty od żywopłotu, 6 sekcji nawadniania.
-Rev. H (2026-12-12) wg korekty inwestora: front — jedno wielopniowe drzewo w świadomie wybranym miejscu (4 warianty: FRONT, zmienna środowiskowa E6_FRONT),
-winorośl na szpalerze przy wschodnim ogrodzeniu (wybór z obliczeń słońca, e6_wino.py), maliny usunięte, borówki na ich miejscu.
-Źródła: PB Z01/A01/A07 (tarasy P153,98, pas tynku +2,30…+3,53, wnęka wejściowa z podsufitką +2,30), szkic inwestora,
-PW IS S-01 (site.py), rev2 E-TEREN (Punkty/Obwody.csv), brief Q32–Q37."""
+Rev. H (2026-12-12): maliny usunięte, borówki na ich miejscu. Rev. K (2026-12-27): bez winorośli i bez drzewa przed oknem 1.04 (P-224), preriowiec zamiast ostnicy (P-266)."""
 import math
 import os
 import random
@@ -34,7 +31,7 @@ from shapely.prepared import prep
 import src
 
 ZERO = 154.00
-REV, DATA = "J", "2026-12-18"          # rev. I: obrys budynku wg PW K, ściemnianie PWM, przepusty (KT-04…KT-16); rev. J: zasilacze LED wg reguły D2 domu
+REV, DATA = "K", "2026-12-27"          # rev. I: obrys budynku wg PW K, ściemnianie PWM, przepusty (KT-04…KT-16); rev. J: zasilacze LED wg reguły D2 domu; rev. K: bez winorośli i bez drzewa przed oknem 1.04 (P-224), preriowiec zamiast ostnicy (P-266)
 PLOT_PTS = src.SITE["PLOT"]                    # NW, NE, SE, SW
 PLOT = Polygon(PLOT_PTS)
 NW, NE, SE, SW = PLOT_PTS
@@ -223,41 +220,16 @@ GROVE_S = Polygon([(xW(Y_PLAY) + 150, Y_PLAY), (3750, Y_PLAY), (3750, yS(3750) +
 RS = Polygon([(3750, yS(3750) + 150), (3750, Y_SN), (X_BAY, Y_SN), (X_BAY, Y_SB), (X_SE, Y_SB), (X_SE, yS(X_SE) + 150)])   # rabata reprezentacyjna 2,2 / 3,0 m
 RE = strip_e(Y_ROOM, 5400)                                   # wsch. 1,5 m: rev. H znów na całej długości, od rabaty frontowej do warzywnika
 BOR = FRUIT                                                  # rev. H: kwaśna rabata na 5 borówek w miejscu malin (wykop 0,5 m w geowłókninie)
-# --- winorośl: szpaler N–S przy wsch. ogrodzeniu (położenie i liczba krzewów z e6_wino.py)
-VINE_OFF = 450                                               # oś szpaleru od granicy
-VINE_POSTS = [-24400, -20800, -17200]                        # słupki co 3,60 m, każdy ≥ 4,0 m od sondy SG3
-VINE_Y = [-23300, -22100, -20900, -19700, -18500, -17300]    # krzewy co 1,20 m; łoza każdego biegnie 1,0 m na płd., ostatnia kończy się przed słupkiem
-VINE_STRIP = Polygon([(xE(-24700) - 150, -24700), (xE(-24700) - 760, -24700), (xE(-17050) - 760, -17050), (xE(-17050) - 150, -17050)])   # pas grysu pod krzewami, bez roślin
-VINE_STEPS = [box(xE(y) - 1300, y - 200, xE(y) - 700, y + 200) for y in (-18300, -20800, -23200)]      # płyty 60 × 40: dojście do krzewów przez rabatę, po jednej na 2 krzewy
-VINE_DRY = -17000                                            # od tej linii na płd. rabata wsch. nie ma linii S3 (rośliny sucholubne przed winoroślą)
 RF1 = box(X_WE, 5400, xE(6000) - 150, YN - FENCE_IN)        # wzdłuż ogrodzenia frontowego
 RF2 = box(11575, -450, X_WE, YN - FENCE_IN)                 # aleja wsch. przy dojściu, od ławki do ogrodzenia; krawędź = lico skrzydła wsch. (x 13,44)
 RISL = ISLAND
-# --- drzewo ozdobne na froncie: warianty porównawcze (rev. H); wybrany W1
-LAWN_AX = round((X_WE + 20850) / 2)                         # oś trawnika frontowego (między aleją x 13,44 a rabatą wsch. x 20,85)
-FRONT = {  # wariant: (nazwa, [(kod, punkt, nr)], rabaty pod drzewami, poszerzenie rabaty od ulicy)
-    "W1": ("jedno drzewo na trawniku, w osiach", [("D6", (LAWN_AX, Y_GN), "A2")], [box(LAWN_AX - 1500, -1120, LAWN_AX + 1500, 1880)], None),
-    "W2": ("jedno drzewo w poszerzonej rabacie od ulicy", [("D6", (15700, 5150), "A2")], [], box(X_WE, 3900, 17000, 5400)),
-    "W3": ("dwa mniejsze drzewa, symetrycznie do osi trawnika", [("D7", (LAWN_AX - 1600, 200), "A2"), ("D7", (LAWN_AX + 1600, 200), "A3")],
-           [box(LAWN_AX + d - 900, -700, LAWN_AX + d + 900, 1100) for d in (-1600, 1600)], None),
-    "W4": ("bez dodatkowego drzewa", [], [], None),
-}
-FRONT_OLD = (17000, -300)                                   # położenie w rev. F i G
-FV = os.environ.get("E6_FRONT", "W1")
-FRONT_TREES = FRONT[FV][1]
-LAMB = FRONT_TREES[0][1] if FRONT_TREES else FRONT_OLD
-SOL = unary_union(FRONT[FV][2]) if FRONT[FV][2] else Polygon()      # W1: kwadrat 3,0 × 3,0 m ze śmiałkiem
-if FRONT[FV][3] is not None:
-    RF1 = unary_union([RF1, FRONT[FV][3]])
 DRY = box(7200, 1880, 8200, 5550)                           # lawenda na żwirze wzdłuż podjazdu: bez linii kroplującej
 RISL2 = box(X_GE, -2140, 9775, Y_GN)                         # dziedziniec: świdośliwa kolumnowa na tle ślepej ściany garażu
 BEDS = {"RW": RW, "RW2": RW2, "GAJ": GROVE, "GAJ2": GROVE_S, "RS": RS, "RE": RE, "BOR": BOR, "RF1": RF1, "RF2": RF2, "RISL": RISL, "RISL2": RISL2, "KBED": KBED,
-        "SOL": SOL}
-if SOL.is_empty:
-    del BEDS["SOL"]
+        }
 BED_NAMES = {"RW": "zachodnia przy garażu i tarasie", "RW2": "zachodnia poszerzona", "GAJ": "gaj — ściana zach.", "GAJ2": "gaj — ściana płd.", "RS": "południowa",
              "RE": "wschodnia", "BOR": "borówki (dawny pas malin)", "RF1": "frontowa przy ogrodzeniu", "RF2": "aleja wsch.", "RISL": "wyspa przy furtce", "RISL2": "dziedziniec",
-             "KBED": "przed oknem kuchni", "SOL": "pod świdośliwą Lamarcka", "TRUS": "skrzynia na truskawki"}
+             "KBED": "przed oknem kuchni", "TRUS": "skrzynia na truskawki"}
 # --- żywopłot formowany (rev. G): pas 0,25–1,10 m od granicy, oś 0,675; pas serwisowy 0,35 m przed nim (bez roślin)
 HEDGE_A, HEDGE_W, HEDGE_H, HEDGE_SERV = 250, 850, 2100, 350
 _ho = HEDGE_A + HEDGE_W / 2
@@ -315,7 +287,6 @@ CABLES = {  # trasy (rury osłonowe DVK w jednym wykopie, gł. 0,7–0,8 m)
     "K-SL3": [(X_GW, -6500), (-550, -6500), (-550, -13610), (100, -13610)],    # rev. I: z RG przez przepust K-Z w garażu (było: przez naroże SZ9/SZ19 w 1.14), dalej pod chodnikiem jak w rev. F
     "K-F": [(8600, Y_WN), (8600, -1900), (11700, -1900), (11700, 5450), (21000, 5450)],
     "K-F2": [(11700, 5450), (8550, 5450)],                          # pod dojściem w rurze osłonowej: grab na wyspie
-    "K-F3": [(11700, -1900), (16450, -1900), (16450, 480)],        # świdośliwa na trawniku frontowym
     "K-OG6": [(-2700, -5600), (-3900, -5600)], "K-OG6b": [(-3900, -2050), (-3900, -9100)],   # grzybki w rabacie zach.
 }
 W19 = (5080, Y_JS)
@@ -343,8 +314,6 @@ PLANTS = {
            "dobrze", "5 (−29 °C)", "jedna odmiana w całym ogrodzie: 6 szt. jako osłona tarasu i jacuzzi od zach., 3 szt. na froncie; bez corocznego cięcia", (110, 150, 86)),
     "D4": ("Amelanchier alnifolia 'Obelisk'", "świdośliwa olcholistna 'Obelisk'", "drzewa kolumnowe", "wielopniowa 200–250 cm, balot", 5.0, 1.8, 1.8,
            "dobrze", "4 (−34 °C)", "dziedziniec wejściowy na tle ślepej ściany garażu: kwiaty IV, owoce VI (jadalne), jesień pomarańczowa", (176, 196, 150)),
-    "D6": ("Amelanchier lamarckii", "świdośliwa Lamarcka", "drzewa", "wielopniowa 250–300 cm, balot", 6.5, 5.2, 5.2,
-           "dobrze", "4 (−34 °C)", "jedno efektowne drzewo frontu: parasolowata korona kontrastuje z kolumnami grabów; kwiaty IV/V, owoce VI/VII (jadalne, dlatego nie nad płytami), jesień czerwona", (186, 204, 150)),
     "Z1": ("Picea abies", "świerk pospolity (żywopłot formowany)", "żywopłot", "C5–C10 lub balot, 100–125 cm, gęsty od ziemi", 2.1, 0.85, 0.33,
            "dobrze (płytki korzeń), nie w zastoisku", "3 (−40 °C)", "jeden rząd, 3 szt./m; cięty w trapez h 2,0–2,2, szer. 0,85; nietrujący; nie ciąć w stare, bezigielne drewno", (58, 92, 62)),
     "K3": ("Pinus mugo var. pumilio", "kosodrzewina 'Pumilio'", "iglaki niskie", "C10, Ø 40–50", 0.8, 1.6, 1.2,
@@ -365,8 +334,8 @@ PLANTS = {
            "bardzo dobrze", "4 (−34 °C)", "tylko front i dziedziniec (wilgotniej, więcej cienia); złote kłosy VI–XI", (206, 190, 120)),
     "T6": ("Sesleria autumnalis", "sesleria jesienna", "trawy", "P11 / C1,5", 0.45, 0.45, 0.42,
            "dobrze na przepuszczalnym nasypie", "5 (−29 °C)", "trawa łącząca cały ogród: limonkowa kępa, jasne kłosy VIII–X, częściowo zimozielona; bez torfu i kory kwaśnej", (178, 200, 104)),
-    "T7": ("Nassella tenuissima 'Pony Tails'", "ostnica mocna 'Pony Tails'", "trawy", "P11 / C1,5", 0.5, 0.4, 0.38,
-           "słabo — podnieść 10 cm, podłoże 1 : 1 z grysem", "6–7 (do ok. −18 °C)", "RYZYKO zimowania (strefa 6a): najsłoneczniejsze miejsca, drenaż, okrycie XI–III; wariant: Sporobolus heterolepis", (222, 206, 150)),
+    "T7": ("Sporobolus heterolepis", "preriowiec różnołuskowy", "trawy", "C1,5–C2", 0.7, 0.55, 0.45,
+           "średnio (przepuszczalnie)", "3 (−40 °C)", "akcent w słońcu na przodzie gaju; lekkie kłosy od VIII, jesienią złoty; pełna kępa po 3 latach (rev. K: zamiast ostnicy, której ości wbijają się w sierść psa)", (206, 192, 130)),
     "B1": ("Nepeta × faassenii 'Walker's Low'", "kocimiętka Faassena 'Walker's Low'", "byliny", "P11 / C2", 0.6, 0.6, 0.45,
            "średnio", "4 (−34 °C)", "jedna duża plama na słonecznym końcu rabaty wsch., widok z sypialni; kwitnie V–IX", (164, 160, 208)),
     "B2": ("Salvia nemorosa 'Caradonna'", "szałwia omszona 'Caradonna'", "byliny", "P11 / C1,5", 0.55, 0.4, 0.38,
@@ -377,21 +346,16 @@ PLANTS = {
            "zioła", "P9 / P11", 0.4, 0.4, 0.45, "średnio (przepuszczalne)", "5 (−29 °C)", "rabata przed oknem kuchni, od strony chodnika; szczypiorek (szkodliwy dla psa) i mięta w skrzyniach warzywnika", (150, 170, 120)),
     "O1": ("Vaccinium corymbosum 'Duke' ×2, 'Bluecrop' ×2, 'Chandler' ×1", "borówka wysoka (3 odmiany)", "owocowe", "C3–C5, 3-letnia", 1.6, 1.2, 1.1,
            "dobrze w podniesionym kwaśnym podłożu", "4–5 (−29 °C)", "osobna kwaśna rabata (pH 4,0–4,8) na płn. skraju warzywnika, kora sosnowa, deszczówka; zbiór VII–IX, jesień czerwona", (120, 140, 170)),
-    "V1": ("Vitis 'Solaris'", "winorośl 'Solaris'", "owocowe", "sadzonka szczepiona lub C2, jednopędowa", 1.95, 0.5, 1.2,
-           "dobrze na nasypie (korzeń ok. 1 m)", "6a (−24…−25 °C)", "odmiana na wino białe, suma temperatur 2200–2350 °C (Białystok ok. 2400); szpaler stalowy, Guyot pojedynczy; zbiór od połowy IX", (156, 182, 104)),
     "O3": ("Fragaria × ananassa 'Honeoye' ×6, 'Senga Sengana' ×6, 'Albion' ×6", "truskawka (3 odmiany)", "owocowe", "sadzonka frigo / doniczkowana", 0.25, 0.33, 0.33,
            "w skrzyni h 0,60", "4–5 (−29 °C)", "skrzynia corten 300 × 80; 'Honeoye' VI, 'Senga Sengana' VI/VII, 'Albion' powtarza VI–X", (206, 92, 84)),
 }
-if FV == "W3":                                      # tylko wariant porównawczy
-    PLANTS["D7"] = ("Amelanchier arborea 'Robin Hill'", "świdośliwa 'Robin Hill'", "drzewa", "wielopniowa 200–250 cm, balot", 6.0, 3.5, 3.2,
-                    "dobrze", "5 (−29 °C)", "wariant W3", (190, 206, 156))
 _W = lambda o, y: (xW(y) + o, y)                    # punkt w rabacie zach.: o — odległość od granicy
 _E = lambda o, y: (xE(y) - o, y)
 _S = lambda x, d: (x, yS(x) + d)
 G_OFF = 1200                                        # graby zach. 1,20 m od granicy (rev. F: 1,05) — korona Ø 2,5 m po 20 latach mieści się w działce
 TREES = [("D3", _W(G_OFF, y), f"G{i + 1}") for i, y in enumerate([-10400, -12100, -13800, -15500, -17200, -18900])] + \
         [("D1", p, f"B{i + 1}") for i, p in enumerate([(-3050, -26250), (-3050, -30130), (1700, -30200)])] + \
-        [("D4", (8950, -900), "A1")] + FRONT_TREES + \
+        [("D4", (8950, -900), "A1")] + \
         [("D3", p, f"F{i + 1}") for i, p in enumerate([(7950, 6250), (14350, 6250), (21300, 6250)])]
 CONIF = []
 EXCL_TREE = unary_union([Point(p).buffer(520) for _, p, _ in TREES])
@@ -412,23 +376,22 @@ SPOTS = [  # krzewy, kosodrzewiny i miskanty — grupy jednogatunkowe: (rabata, 
     # wsch.: dwa razy ten sam moduł (miskant na wprost okien, hortensje, kosodrzewina)
     ("RE", "KR1", [_E(1000, y) for y in (4150, 2900, 1650)]), ("RE", "K3", [_E(900, -750), _E(950, -2050)]),
     ("RE", "T2", [_E(700, y) for y in (-4250, -5200, -6150)]), ("RE", "KR2", [_E(950, y) for y in (-7350, -8400, -9450)]), ("RE", "K4", [_E(650, -10500), _E(1200, -10750)]),
-    ("RE", "T2", [_E(700, y) for y in (-11650, -12550, -13450)]), ("RE", "KR2", [_E(950, y) for y in (-14450, -15450, -16450)]), ("RE", "K4", [_E(1200, -17480)]), ("RE", "K4", [_E(1180, -23900), _E(1230, -24440)]),
+    ("RE", "T2", [_E(700, y) for y in (-11650, -12550, -13450)]), ("RE", "KR2", [_E(950, y) for y in (-14450, -15450, -16450)]), ("RE", "K4", [_E(1200, -17480)]), ("RE", "T2", [_E(560, y) for y in (-18750, -19650, -20550)]), ("RE", "KR2", [_E(820, y) for y in (-21650, -22700)]), ("RE", "K4", [_E(1180, -23900), _E(1230, -24440)]),
     # front
-    ("RF1", "KR1", [(15950, 6350), (17300, 6350)] if FV != "W2" else [(16600, 6450), (17600, 6450)]), ("RF2", "KR3", [(12030, 180), (12950, 180)]), ("RF2", "KR2", [(12750, y) for y in (1550, 2600, 3650, 4700)]),
+    ("RF1", "KR1", [(15950, 6350), (17300, 6350)]), ("RF2", "KR3", [(12030, 180), (12950, 180)]), ("RF2", "KR2", [(12750, y) for y in (1550, 2600, 3650, 4700)]),
     ("RF2", "K4", [(12330, 5850), (12330, 6700), (13000, 6300)]), ("RISL", "KR2", [(8880, y) for y in (2650, 3700, 4750)]), ("RISL", "K4", [(9020, 5850), (9020, 6700)]),
     # kuchnia
     ("KBED", "KR4", [KSHRUB]), ("KBED", "K4", [KPINE]),
     # borówki: 'Duke', 'Bluecrop', 'Chandler', 'Bluecrop', 'Duke' — od zachodu
     ("BOR", "O1", [(17300 + 1100 * k, -25490) for k in range(5)]),
-    ("RE", "V1", [_E(VINE_OFF, y) for y in VINE_Y]),
 ]
 BLUE_VAR = ["Duke", "Bluecrop", "Chandler", "Bluecrop", "Duke"]
 STRAW_VAR = ["Honeoye", "Senga Sengana", "Albion"]
-_SPOT_R = {"KR1": 640, "KR2": 600, "KR3": 560, "KR4": 260, "K3": 560, "K4": 450, "T2": 430, "O1": 600, "V1": 250}
+_SPOT_R = {"KR1": 640, "KR2": 600, "KR3": 560, "KR4": 260, "K3": 560, "K4": 450, "T2": 430, "O1": 600}
 EXCL_SPOT = unary_union([Point(q).buffer(_SPOT_R[c]) for b, c, pts in SPOTS for q in pts])
 
 AREAS = [  # plamy traw i bylin (rabata, kod, wielokąt) — kolejne plamy nie wchodzą na poprzednie
-    # gaj: ostnica i szałwia tylko tam, gdzie po 10 latach zostaje ≥ 7 h słońca (pas przed placem, x > −1,5) i na płn. końcu ściany zach.; pod koronami sesleria
+    # gaj: preriowiec i szałwia tylko tam, gdzie po 10 latach zostaje ≥ 7 h słońca (pas przed placem, x > −1,5) i na płn. końcu ściany zach.; pod koronami sesleria
     ("GAJ", "T7", Polygon([(-3950, -24850), (-2790, -24850), (-2790, -25620), (-3300, -25780), (-3950, -25500)])),
     ("GAJ2", "T7", Polygon([(-2560, -29890), (-60, -29890), (120, -30300), (-150, -30640), (-1300, -30690), (-2350, -30420)])),
     ("GAJ2", "B2", Polygon([(-60, -29890), (1300, -29890), (1250, -30300), (1050, -30700), (-150, -30690), (120, -30300)])),
@@ -444,19 +407,19 @@ AREAS = [  # plamy traw i bylin (rabata, kod, wielokąt) — kolejne plamy nie w
     ("RW2", "T6", Polygon([_W(230, Y_RW2 - 40), (X_GROVE - 50, Y_RW2 - 40), (X_GROVE - 50, Y_ROOM + 40), _W(230, Y_ROOM + 40)])),
     # wsch.: śmiałek tylko przy froncie, kocimiętka na końcu widocznym z sypialni, dalej sesleria
     ("RE", "T5", Polygon([_E(230, 5350), _E(1580, 5350), _E(1580, -2700), _E(230, -2700)])),
-    # przed winoroślą tylko niskie rośliny (≤ 0,6 m), żeby nie zasłaniały strefy gron: kocimiętka → sesleria → szałwia, kosodrzewiny na końcach
+    # rev. K: trzeci moduł miskant → hortensje na miejscu winorośli, przed nim kocimiętka i szałwia, kosodrzewiny na końcach
     ("RE", "B1", Polygon([_E(820, -18560), _E(1590, -18560), _E(1590, -19900), _E(820, -20250)])),
     ("RE", "B2", Polygon([_E(820, -21450), _E(1590, -21100), _E(1590, -22950), _E(820, -22950)])),
     ("RE", "T6", Polygon([_E(230, -2750), _E(1580, -2750), _E(1590, Y_ROOM + 60), _E(230, Y_ROOM + 60)])),
     # front: śmiałek
     ("RF1", "T5", box(13520, 5480, 22180, 7120)), ("RF2", "T5", box(11660, 800, 12130, 5450)), ("RF2", "T5", box(12250, 5350, 13350, 7120)),
     ("RISL", "T5", box(9330, 1960, 9700, 5450)), ("RISL", "T5", box(8260, 5400, 8620, 7120)),
-    ("RISL2", "T5", RISL2.buffer(-150, join_style=2).difference(Point(9550, -1550).buffer(300))), *([("SOL", "T5", SOL.buffer(-120, join_style=2))] if not SOL.is_empty else []),
+    ("RISL2", "T5", RISL2.buffer(-150, join_style=2).difference(Point(9550, -1550).buffer(300))),
     # sucho: lawenda na żwirowym wale, rabata kuchenna
     ("RISL", "L1", box(7250, 1950, 8180, 5500)), ("KBED", "L1", box(850, -12000, 1550, -10450)), ("KBED", "H1", KBED.buffer(-150, join_style=2).difference(box(700, -12100, 1700, -10300))),
 ]
 BULBS = [q for q in [  # cebulowe (opcja) sadzone między trawami: (rabata, gatunek, szt./m², obszar) — bez tulipanów, narcyzów, czosnków i hiacyntów (szkodliwe dla psa)
-    ("krokus wiosenny, biały i fioletowy", "Crocus vernus", 60, SOL.buffer(-250, join_style=2)), ("krokus wiosenny, biały i fioletowy", "Crocus vernus", 40, box(-3900, -30900, 3650, -29950)),
+    ("krokus wiosenny, biały i fioletowy", "Crocus vernus", 40, box(-3900, -30900, 3650, -29950)),
     ("kamasja Leichtlina, biała i niebieska", "Camassia leichtlinii", 12, Polygon([_S(7100, 1600), _S(7100, 2850), _S(13000, 2850), _S(13000, 1600)])),
     ("kamasja Leichtlina, biała i niebieska", "Camassia leichtlinii", 12, Polygon([_W(1200, -22000), _W(2500, -22000), _W(2500, -24500), _W(1200, -24500)]))] if not q[3].is_empty]
 
@@ -471,7 +434,7 @@ def bulb_count():
 def _drifts():
     """Grupy: (rabata, kod, geometria, rozstaw). Krzewy i miskanty punktowo, trawy i byliny jako plamy o wspólnej granicy."""
     d = [(b, c, Point(q), 0) for b, c, pts in SPOTS for q in pts]
-    used = unary_union([EXCL_TREE, EXCL_SL, EXCL_SPOT, HEDGE_FREE, VINE_STRIP] + [v.buffer(60) for v in VINE_STEPS])
+    used = unary_union([EXCL_TREE, EXCL_SL, EXCL_SPOT, HEDGE_FREE])
     for b, c, g in AREAS:
         g = g.intersection(BEDS[b]).difference(used)
         s = PLANTS[c][6] * 1000
@@ -759,13 +722,6 @@ def k12_check():
         rows.append((nm + (" — krzewy i miskanty" if bn == "RS" else ""), "pole rozsączające RZ", d, "OK (≥ 0,9 m)" if d >= 0.9 else "PRZENIEŚĆ"))
     d = BOR.distance(unary_union([nets["solanka (nowa trasa)"], nets["kanalizacja deszczowa"], nets["zbiornik ZD"]])) / 1000
     rows.append(("rabata borówek (wykop 0,5 m)", "solanka, rura deszczowa, zbiornik ZD", d, "OK (≥ 0,6 m)" if d >= 0.6 else "PRZENIEŚĆ"))
-    for nm, g in (("słupki szpaleru winorośli", unary_union([Point(xE(y) - VINE_OFF, y) for y in VINE_POSTS])),):
-        d = min(Point(q).distance(g) for q in PROBES.values()) / 1000
-        rows.append((nm, "sonda SG3 (fundamenty ≥ 4,0 m)", d, "OK; słupki wbijane 0,8 m, bez betonu" if d >= 4.0 else "PRZENIEŚĆ"))
-        d = g.distance(nets["solanka (nowa trasa)"]) / 1000
-        rows.append((nm, "solanka", d, "OK" if d >= 3.0 else "PRZENIEŚĆ"))
-    d = min(Point(p).distance(Point(q)) for c, p, b in plantings() if c == "V1" for q in PROBES.values()) / 1000
-    rows.append(("krzewy winorośli", "sonda SG3", d, "OK (krzew, ≥ 3,0 m); sadzić po wykonaniu sond" if d >= 3.0 else "PRZENIEŚĆ"))
     for code, p, bed in plantings():
         if code in ("KR1", "KR2", "KR3", "KR4"):
             d = Point(p).distance(nets["kanalizacja sanitarna"]) / 1000
@@ -868,7 +824,6 @@ def entry_check():
     path_len = (YN - FENCE_IN - LAND.bounds[3]) / 1000
     slope = (153.98 - 0.01 * (LAND.bounds[3] - DOOR_HINGE[1]) / 1000 - 153.68) / path_len * 100
     tA1 = next(p for _, p, t in TREES if t == "A1")
-    tA2 = next(p for _, p, t in TREES if t == "A2")
     cr = [p for c, p, b in plantings() if b in ("RF2", "RISL") and c in ("KR2", "K4", "KR3")]
     edge = min(abs(p[0] - (FPATH.bounds[2] if p[0] > 10675 else FPATH.bounds[0])) - PLANTS[c][5] / 2 * 1000 for c, p, b in plantings()
                if b in ("RF2", "RISL") and c in ("KR2", "K4")) / 1000
@@ -888,13 +843,8 @@ def entry_check():
         ("rabaty po obu stronach na śnieg z dojścia (średnia długość [m])", 5.0, beds_len / 1000, "min"),
         ("świdośliwa 'Obelisk' ↔ rury (deszczowa, kanalizacja) [m]", 1.5, min(Point(tA1).distance(LS(RAIN_A)), Point(tA1).distance(LS(SEWER)), Point(tA1).distance(LS(RAIN_BR[6]))) / 1000, "min"),
         ("świdośliwa 'Obelisk' ↔ ściana garażu (korona 1,8 m)", 0.85, Point(tA1).distance(BLD) / 1000, "min"),
-        ("świdośliwa Lamarcka ↔ ściana domu (korona 6,2 m po 30 latach)", 3.1, Point(tA2).distance(BLD) / 1000, "min"),
-        ("świdośliwa Lamarcka ↔ płyty dojścia i podjazd (owoce w VI) — brzeg korony po 30 latach", 0.5, Point(tA2).buffer(3100).distance(unary_union([FPATH, LAND, BENCH_PAD, DRIVE])) / 1000, "min"),
         ("wolna przerwa w osi włazu szamba między hortensją a grabem F3 (wąż wozu, po 20 latach)", 1.5, (21300 - 1250 - (17300 + 800)) / 1000, "min"),
         ("graby F2, F3 ↔ zbiornik szczelny (pień)", 1.5, min(Point(p).distance(SZ_TANK) for c, p, t in TREES if t in ("F2", "F3")) / 1000, "min"),
-        ("rabata pod świdośliwą Lamarcka: bok kwadratu na rysunku = w opisie (3,00 m)", 3.0, (SOL.bounds[2] - SOL.bounds[0]) / 1000, "min"),
-        ("trawnik po obu stronach rabaty świdośliwy — równe pasy do koszenia", 1.8, min(SOL.bounds[0] - X_WE, xE(0) - 1650 - SOL.bounds[2]) / 1000, "min"),
-        ("rabata pod świdośliwą ↔ właz zbiornika szczelnego Ø 600", 1.0, SOL.distance(Point(18800, 3600).buffer(300)) / 1000, "min"),
         ("kanalizacja ↔ naroże skrzydła wsch. (ława)", 1.0, LS(SEWER).distance(Point(X_WE, Y_104)) / 1000, "min"),
     ]
     out = []
@@ -974,8 +924,8 @@ ELEMENTS = [  # nr, opis, wymiary, materiał/uwagi, punkt odniesienia (xy)
     (23, "Kompostownik 2-komorowy", "1,4 × 2,1 m", "modrzew, dno z siatki", (15800, -31150)),
     (24, "Trawnik z prostokątów: pas zach. 2,4 m, pas wsch. 2,2 m, front 7,5 × 8,2 m, ogród 24,7 × 5,4 m + część między gajem a warzywnikiem", "—", "bez słupków i pokryw; bez wysp na trawniku głównym; robot koszący", (9300, -22300)),
     (25, "Rabata zach. 1,5 m: 6 grabów 'Frans Fontaine' w dywanie seslerii, przy garażu hortensje", "1,5 m", "graby 1,2 m od granicy", (xW(-19900) + 900, -19900)),
-    (26, "Gaj: 3 brzozy 'Doorenbos' w dywanie seslerii, ostnicy i szałwii (arkusz E6-10)", "2,5 m zach., 2,6 m płd.", "ściany z żywopłotu świerkowego; tło placu i paleniska", (-3500, -28200)),
-    (27, "Rabata wsch. 1,5 m: moduły miskant – hortensje – kosodrzewina na seslerii; przy winorośli tylko niskie rośliny", "1,5 m", "bez drzew przy ślepej ścianie sypialni", (xE(-9000) - 900, -8900)),
+    (26, "Gaj: 3 brzozy 'Doorenbos' w dywanie seslerii, preriowca i szałwii (arkusz E6-10)", "2,5 m zach., 2,6 m płd.", "ściany z żywopłotu świerkowego; tło placu i paleniska", (-3500, -28200)),
+    (27, "Rabata wsch. 1,5 m: trzy moduły miskant – hortensje – kosodrzewina na seslerii", "1,5 m", "bez drzew przy ślepej ścianie sypialni", (xE(-9000) - 900, -8900)),
     (28, "Rabata frontowa: 2 graby 'Frans Fontaine', grupa 'Limelight', śmiałek", "1,8 m", "przerwa w osi włazu szamba", (18800, 6350)),
     (29, "Zbiornik deszczówki 6 m³ pod pasem technicznym; właz, zawory i słupek w żwirze", "Ø 2,2 m", "przelew do płaskiego drenażu pod trawnikiem", ZD_C),
     (30, "Zbiornik szczelny 10 m³ (PW IS), właz Ø 600 w trawniku", "3,2 × 2,8 m", "wąż wozu nad ogrodzeniem w osi włazu (4 m)", (18800, 3600)),
@@ -987,13 +937,11 @@ ELEMENTS = [  # nr, opis, wymiary, materiał/uwagi, punkt odniesienia (xy)
     (36, "Słupki SL1–SL4: gniazda, krany przy SL1, SL3, SL4 (arkusz E6-06)", "h 0,60", "stal RAL 7024, w rabatach i żwirze", SLUPKI["SL2"]["xy"]),
     (37, "Dziedziniec wejściowy: świdośliwa 'Obelisk' na tle ślepej ściany garażu, śmiałek darniowy", "1,7 × 2,5 m", "reflektor rzuca cień korony na ścianę", (8950, -300)),
     (38, "Aleja przy dojściu: grupy 'Strong Annabelle', przy furtce pary kosodrzewiny 'Mops', brzeg ze śmiałka; 2 niskie słupki", "obie strony", "arkusz E6-07", (12750, 3120)),
-    (39, "Świdośliwa Lamarcka na przecięciu osi trawnika frontowego i linii elewacji garażu, w kwadratowej rabacie ze śmiałkiem i krokusami", "rabata 3,0 × 3,0 m; korona Ø 5 m", "na tle pełnej części ściany, obok okna 1.04 (arkusz E6-13)", (LAMB[0] + 900, LAMB[1] - 900)),
     (40, "Donice mrozoodporne na krawędzi tarasu: kosodrzewina 'Mops' + lawenda", "3 szt. 50 × 50 × 60", "z zasobnikiem wody; kompozyt betonowy grafit", POTS[0]),
     (41, "Żywopłot formowany ze świerka pospolitego: ściana płd. i zach. gaju", f"{HEDGE_POLY.area / HEDGE_W / 1000:.1f} m, h 2,0–2,2, szer. 0,85".replace(".", ",", 1), "3 szt./m; pas serwisowy 0,35 m od strony ogrodu", (2000, -31745)),
     (42, "Skrzynia na truskawki: 18 sadzonek w 2 rzędach, 3 odmiany", "3,0 × 0,8 m, h 0,6", "corten jak skrzynie warzywne; linia kroplująca", (14000, -30300)),
     (43, "Borówki: 5 krzewów w osobnym kwaśnym podłożu ('Duke', 'Bluecrop', 'Chandler') na miejscu malin", "5,7 × 1,4 m", "wykop 0,5 m w geowłókninie, kora sosnowa, zbiór z trawnika", (19500, -24950)),
     (44, "Rabata zach. poszerzona przy narożniku tarasu: 'Pumilio', hortensje, miskant, sesleria", "2,5 × 4,4 m", "łączy taras z gajem, osłania jacuzzi od płd.-zach.", (-3600, -23300)),
-    (45, "Winorośl 'Solaris': 6 krzewów na stalowym szpalerze z 4 poziomami drutów, Guyot", "7,2 m, h 1,95", "stal grafit RAL 7024, słupki wbijane co 3,60 m (arkusz E6-14)", (xE(-21000) - 1150, -21250)),
 ]
 SECTIONS = [("A", (11500, -17400), (11500, -21000)), ("B", (-4500, -16500), (9300, -16500)), ("E", (6500, -30600), (6500, -33200))]
 

@@ -55,10 +55,6 @@ class Zone:
         self.fill(G.PLOT, C["gravel"])
         self.fill(lawn, (200, 221, 168))
         self.fill(beds, (186, 168, 146))
-        self.fill(G.VINE_STRIP, (204, 198, 186))
-        for s in G.VINE_STEPS:
-            self.fill(s, C["path"])
-            self.out(s, "W-OGR-NAW")
         self.fill(unary_union([G.DRIVE, G.PASS, G.YARD]).intersection(G.PLOT), C["drive"])
         self.fill(G.TERR, C["terr"])
         band = G.PLOT.difference(G.PLOT.buffer(-120, join_style=2))
@@ -86,7 +82,7 @@ class Zone:
 
     def plants(self, year=10, bounds=True, skip=(), crown20=True):
         for code, p, bed in sorted(G.plantings(), key=lambda q: (G.PLANTS[q[0]][4], q[0])):
-            if code in ("Z1", "V1") or code in skip:
+            if code == "Z1" or code in skip:
                 continue
             h, w = RO.size(code, year)
             if code[0] == "D":
@@ -112,7 +108,6 @@ class Zone:
             self.line(g.exterior.coords, "W_OGR_ROSL", true_color=tc(PL.dark(rgb)))
             if self.win.contains(Point(p)):
                 PL.disc_fill(self.msp, self.T(p), 18, PL.dark(rgb, .45), raw=True)
-        PL.draw_trellis(self.msp, self.T, self.win)
         if bounds:
             for (code, bed), gs in PL.clusters().items():
                 if code in skip:
@@ -286,17 +281,12 @@ class Sec:
                 t = rnd.uniform(.08, .92)
                 uu = u + rnd.uniform(-.40, .40) * w * min(1, 1.6 * (1 - t) + .3)
                 self.line((uu, z + t * h), (uu + rnd.uniform(-.04, .04), z + t * h + .14), "W_OGR_FAKT", true_color=tc((104, 142, 78)))
-        elif code in ("D4", "D6"):
+        elif code == "D4":
             zb = .28 * h
             pts = [(u + w / 2 * math.sin(t) * (1 + .05 * math.sin(8 * t)), z + (zb + h) / 2 + (h - zb) / 2 * math.cos(t)) for t in [i * math.pi / 28 for i in range(56)]]
             self.poly(pts, dk(rgb, 1.0), "W_OGR_ROSL", true_color=tc((90, 124, 70)))
             for s in (-1, -.5, 0, .5, 1):
                 self.line((u + s * .06 * w, z), (u + s * .30 * w, z + h * .62), "W_OGR_ROSL", lineweight=35, true_color=tc((110, 92, 76)))
-        elif code == "V1":                                      # winorośl w szpalerze, widok wzdłuż rzędu
-            self.line((u, z), (u, z + .62), "W_OGR_ROSL", lineweight=40, true_color=tc((110, 84, 62)))
-            self.poly([(u - .06, z + .62), (u + .06, z + .62), (u + w / 2, z + .95), (u + w * .46, z + h), (u - w * .46, z + h), (u - w / 2, z + .95)], (150, 176, 100), "W_OGR_ROSL", true_color=tc((96, 124, 60)))
-            for k in (-1, 1):
-                self.poly([(u + k * .10 - .04, z + .86), (u + k * .10 + .04, z + .86), (u + k * .10, z + .70)], (204, 206, 124), "W_OGR_FAKT", true_color=tc((140, 140, 70)))
         elif code in ("KR1", "KR2", "KR3", "KR4", "O1"):
             z1 = z + (1.0 if code == "KR4" else 0)
             hh = h - (1.0 if code == "KR4" else 0)

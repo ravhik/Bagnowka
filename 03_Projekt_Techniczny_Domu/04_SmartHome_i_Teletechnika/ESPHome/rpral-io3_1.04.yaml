@@ -1,0 +1,349 @@
+# rpral-io3_1.04.yaml — WYGENEROWANE (Srodowisko/narzedzia/pt2/gab_esphome.py), część pokoju 1.04. Nie edytować ręcznie.
+# RPral/IO3: gabinet 1.04 — żaluzje fasadowe N1, N2
+# Sprzęt: boneIO ESP 32x10A, płytka v0.7; mapa zacisków i paczki z boneio-32x10_switches_v0_7.yaml (packages-v2.1.0). Wersję płytki sprawdzić na dostarczonym urządzeniu.
+substitutions:
+  name: rpral-io3
+  friendly_name: RPral IO3
+  serial_prefix: esp
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  on_boot:
+    - priority: 1001
+      then:
+        - lambda: |-
+            gpio_reset_pin((gpio_num_t)14);
+            gpio_reset_pin((gpio_num_t)15);
+
+esp32:
+  board: nodemcu-32s
+  framework:
+    type: esp-idf
+
+ethernet:
+  id: eth
+  type: LAN8720
+  mdc_pin: GPIO23
+  mdio_pin: GPIO18
+  clk:
+    pin: GPIO0
+    mode: CLK_EXT_IN
+  phy_addr: 1
+  power_pin: GPIO16
+
+packages:
+  boneio:
+    url: https://github.com/boneIO-eu/esphome
+    ref: packages-v2.1.0
+    files:
+      - packages/devices/buzzer.yaml
+      - packages/devices/serial_no.yaml
+      - packages/devices_v0_7/display.yaml
+      - packages/devices_v0_7/i2c.yaml
+      - packages/devices_v0_7-v0_9/ina219.yaml
+      - packages/devices_v0_7-v0_9/lm75b.yaml
+      - packages/devices_v0_7-v0_9/pcf.yaml
+      - packages/boards/output/out01_02.yaml
+      - packages/boards/output/out03_04.yaml
+
+logger:
+api:
+  reboot_timeout: 0s                        # sterowanie lokalne działa bez Home Assistant i bez sieci
+  encryption:
+    key: !secret api_key_rpral_io3
+ota:
+  - platform: esphome
+    password: !secret ota_rpral_io3
+time:
+  - platform: homeassistant
+    id: czas
+    timezone: Europe/Warsaw
+
+globals:
+  - id: wiatr_blokada
+    type: bool
+    restore_value: no
+    initial_value: "false"
+
+switch:
+  - platform: output                       # DO01: ZAŁ
+    id: n1_zal
+    output: out_01
+    restore_mode: ALWAYS_OFF
+    internal: true
+  - platform: output                       # DO02: styk przełączny GÓRA (0) / DÓŁ (1) — oba kierunki naraz są niemożliwe sprzętowo
+    id: n1_kier
+    output: out_02
+    restore_mode: ALWAYS_OFF
+    internal: true
+  - platform: output                       # DO03: ZAŁ
+    id: n2_zal
+    output: out_03
+    restore_mode: ALWAYS_OFF
+    internal: true
+  - platform: output                       # DO04: styk przełączny GÓRA (0) / DÓŁ (1) — oba kierunki naraz są niemożliwe sprzętowo
+    id: n2_kier
+    output: out_04
+    restore_mode: ALWAYS_OFF
+    internal: true
+
+cover:
+  - platform: time_based                   # obwód RPral-Q09
+    name: "1.04 N1 — żaluzja O3 (wsch.)"
+    id: n1
+    device_class: blind
+    open_duration: 60s                       # czas z rev2 — zmierzyć przy uruchomieniu
+    close_duration: 60s
+    has_built_in_endstop: true
+    open_action:
+      - switch.turn_off: n1_zal
+      - delay: 300ms
+      - switch.turn_off: n1_kier
+      - delay: 300ms
+      - switch.turn_on: n1_zal
+    close_action:
+      - if:
+          condition:
+            lambda: return !id(wiatr_blokada);
+          then:
+            - switch.turn_off: n1_zal
+            - delay: 300ms
+            - switch.turn_on: n1_kier
+            - delay: 300ms
+            - switch.turn_on: n1_zal
+          else:
+            - cover.stop: n1
+    stop_action:
+      - switch.turn_off: n1_zal
+  - platform: time_based                   # obwód RPral-Q09
+    name: "1.04 N2 — żaluzja O4 (płn.)"
+    id: n2
+    device_class: blind
+    open_duration: 60s                       # czas z rev2 — zmierzyć przy uruchomieniu
+    close_duration: 60s
+    has_built_in_endstop: true
+    open_action:
+      - switch.turn_off: n2_zal
+      - delay: 300ms
+      - switch.turn_off: n2_kier
+      - delay: 300ms
+      - switch.turn_on: n2_zal
+    close_action:
+      - if:
+          condition:
+            lambda: return !id(wiatr_blokada);
+          then:
+            - switch.turn_off: n2_zal
+            - delay: 300ms
+            - switch.turn_on: n2_kier
+            - delay: 300ms
+            - switch.turn_on: n2_zal
+          else:
+            - cover.stop: n2
+    stop_action:
+      - switch.turn_off: n2_zal
+
+script:
+  - id: n1_lamele_gora
+    mode: single
+    then:
+      - if:
+          condition:
+            lambda: return true;
+          then:
+            - switch.turn_off: n1_zal
+            - delay: 200ms
+            - switch.turn_off: n1_kier
+            - delay: 200ms
+            - switch.turn_on: n1_zal
+            - delay: 150ms
+            - switch.turn_off: n1_zal
+  - id: n1_lamele_dol
+    mode: single
+    then:
+      - if:
+          condition:
+            lambda: return !id(wiatr_blokada);
+          then:
+            - switch.turn_off: n1_zal
+            - delay: 200ms
+            - switch.turn_on: n1_kier
+            - delay: 200ms
+            - switch.turn_on: n1_zal
+            - delay: 150ms
+            - switch.turn_off: n1_zal
+  - id: n2_lamele_gora
+    mode: single
+    then:
+      - if:
+          condition:
+            lambda: return true;
+          then:
+            - switch.turn_off: n2_zal
+            - delay: 200ms
+            - switch.turn_off: n2_kier
+            - delay: 200ms
+            - switch.turn_on: n2_zal
+            - delay: 150ms
+            - switch.turn_off: n2_zal
+  - id: n2_lamele_dol
+    mode: single
+    then:
+      - if:
+          condition:
+            lambda: return !id(wiatr_blokada);
+          then:
+            - switch.turn_off: n2_zal
+            - delay: 200ms
+            - switch.turn_on: n2_kier
+            - delay: 200ms
+            - switch.turn_on: n2_zal
+            - delay: 150ms
+            - switch.turn_off: n2_zal
+
+binary_sensor:
+  - platform: gpio
+    name: "KL3-ROL.k1 — O3 w górę, w ruchu: stop, przytrzymanie: lamele"
+    id: kl3rol_k1
+    pin:
+      pcf8574: pcf_inputs_1to14
+      number: 0
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    on_multi_click:
+      - timing: [ON for at most 0.5s, OFF for at least 0.1s]
+        then:
+          - if:
+              condition:
+                lambda: return id(n1).current_operation != esphome::cover::COVER_OPERATION_IDLE;
+              then:
+                - cover.stop: n1
+              else:
+                - cover.open: n1
+    on_press:
+      - delay: 800ms
+      - while:
+          condition:
+            binary_sensor.is_on: kl3rol_k1
+          then:
+            - script.execute: n1_lamele_gora
+            - delay: 900ms
+  - platform: gpio
+    name: "KL3-ROL.k3 — O3 w dół, w ruchu: stop, przytrzymanie: lamele"
+    id: kl3rol_k3
+    pin:
+      pcf8574: pcf_inputs_1to14
+      number: 1
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    on_multi_click:
+      - timing: [ON for at most 0.5s, OFF for at least 0.1s]
+        then:
+          - if:
+              condition:
+                lambda: return id(n1).current_operation != esphome::cover::COVER_OPERATION_IDLE;
+              then:
+                - cover.stop: n1
+              else:
+                - cover.close: n1
+    on_press:
+      - delay: 800ms
+      - while:
+          condition:
+            binary_sensor.is_on: kl3rol_k3
+          then:
+            - script.execute: n1_lamele_dol
+            - delay: 900ms
+  - platform: gpio
+    name: "KL3-ROL.k2 — O4 w górę, w ruchu: stop, przytrzymanie: lamele"
+    id: kl3rol_k2
+    pin:
+      pcf8574: pcf_inputs_1to14
+      number: 2
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    on_multi_click:
+      - timing: [ON for at most 0.5s, OFF for at least 0.1s]
+        then:
+          - if:
+              condition:
+                lambda: return id(n2).current_operation != esphome::cover::COVER_OPERATION_IDLE;
+              then:
+                - cover.stop: n2
+              else:
+                - cover.open: n2
+    on_press:
+      - delay: 800ms
+      - while:
+          condition:
+            binary_sensor.is_on: kl3rol_k2
+          then:
+            - script.execute: n2_lamele_gora
+            - delay: 900ms
+  - platform: gpio
+    name: "KL3-ROL.k4 — O4 w dół, w ruchu: stop, przytrzymanie: lamele"
+    id: kl3rol_k4
+    pin:
+      pcf8574: pcf_inputs_1to14
+      number: 3
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    on_multi_click:
+      - timing: [ON for at most 0.5s, OFF for at least 0.1s]
+        then:
+          - if:
+              condition:
+                lambda: return id(n2).current_operation != esphome::cover::COVER_OPERATION_IDLE;
+              then:
+                - cover.stop: n2
+              else:
+                - cover.close: n2
+    on_press:
+      - delay: 800ms
+      - while:
+          condition:
+            binary_sensor.is_on: kl3rol_k4
+          then:
+            - script.execute: n2_lamele_dol
+            - delay: 900ms
+  - platform: gpio
+    name: "WIATR — WS02"
+    id: wiatr
+    pin:
+      pcf8574: pcf_inputs_1to14
+      number: 9
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 1s, delayed_off: 15min]
+    device_class: safety
+    on_press:
+      - lambda: id(wiatr_blokada) = true;
+      - cover.open: n1
+      - cover.open: n2
+    on_release:
+      - lambda: id(wiatr_blokada) = false;
+  - platform: gpio
+    name: "KL4.k2 — przytrzymanie: Dobranoc, żaluzje w dół"
+    id: kl4_k2
+    pin:
+      pcf8574: pcf_inputs_1to14
+      number: 10
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    on_multi_click:
+      - timing: [ON for at least 0.8s]
+        then:
+          - cover.close: n1
+          - cover.close: n2

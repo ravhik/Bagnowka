@@ -3,7 +3,7 @@
 # czyli wszystko, co dom musi dostarczyć ogrodowi, i każde miejsce, w którym instalacja ogrodu przechodzi przez przegrodę domu.
 #
 # Układ: mm, osie 1/A (jak budynek.yaml); ±0,00 = 154,00 m n.p.m.; h — wysokość montażu od terenu / posadzki [mm].
-# Projekt ogrodu (geometria, rośliny, obliczenia): model Srodowisko/narzedzia/ogrod/e6.py — E6 rev. J z 2026-12-18 (rev. H z 2026-12-12 + poprawki koordynacji rev. I + reguła D2 zasilania LED rev. J).
+# Projekt ogrodu (geometria, rośliny, obliczenia): model Srodowisko/narzedzia/ogrod/e6.py — E6 rev. K z 2026-12-27, zaakceptowany (P-266).
 # Budynek: obrys i lica elewacji wg projektu konstrukcyjnego (PW K) z modelu domu — decyzja inwestora 2026-12-18 (KT-11).
 # Plik założono 2026-12-18 z modelu E6 rev. H i rejestrów rev2 (Obwody, Punkty, Przydzial_IO). Edytuje się go ręcznie, jak pozostałe
 # pliki 01_Baza_Domu/instalacje; zmiana w ogrodzie albo w domu = poprawka tutaj i ponowne `scal_dom.py`.
@@ -16,7 +16,7 @@
 # który zastępuje (położenie rev2 było robocze, „wytyczyć na Z01”).
 
 zrodlo:
-  projekt: "E6 rev. J — koncepcja ogrodu, 2026-12-18 (rev. I: obrys wg PW K, ściemnianie PWM, przepusty, obwody PT02; rev. J: zasilacze LED wg reguły D2 domu — lokalne w słupkach i przy pergoli)"
+  projekt: "E6 rev. K — ogród zaakceptowany 2026-12-27 (rev. K: bez winorośli i drzewa przed 1.04, preriowiec zamiast ostnicy; rev. I: obrys wg PW K, ściemnianie PWM, przepusty, obwody PT02; rev. J: zasilacze LED wg reguły D2 domu — lokalne w słupkach i przy pergoli)"
   status: "poprawki koordynacji wprowadzone na polecenie inwestora 2026-12-18; całość E6 czeka na akceptację — moduły RG/PWM1–3 wpisane do elektryka_sh.yaml, pozostałe zmiany WE/WS/WK z rejestru E6 jeszcze nie w tomach PT02"
   budynek: "lico elewacji = rdzeń i ocieplenie parteru wg PW K K-2 (budynek.yaml + Srodowisko/dane/architektura.yaml) + 2 cm warstwy wykończeniowej wg PB (SZ1/SZ2)"
   standardy: "te same co dom: 01_Baza_Domu/standardy.yaml, katalog_produktow.yaml, Srodowisko/szablony/standard.yaml, skille oświetlenie / instalacje-elektryczne-pl / automatyka-boneio — kontrola KT-16"
@@ -65,10 +65,10 @@ elektryka:
     SZ:    {rodzaj: sonda poziomu szamba, xy: [18800, 3600], model: EPTS, obwod: —, sterowanie: "RG/IO1.DI06 (próg 80 %) + AI przez GW-RG", kabel: C314, rev2: [SZ], rejestr: WE-E6-42,
             opis: "przetwornik 4–20 mA / 0–10 V, 24 V"}
     SZ-R:  {rodzaj: rezerwa pompowni ścieków, xy: [21000, 2500], obwod: RG-Q11, kabel: C315, rev2: [SZ-R], opis: "kabel w skrzynce IP65 przy zbiorniku szczelnym — rev2, w E6 bez zmian (położenie robocze rev2)"}
-    DZ-P:  {rodzaj: pompa zatapialna w zbiorniku deszczówki, xy: [15900, -27900], model: EPTS, obwod: RG-Q10, sterowanie: "zezwolenie RG/IO3.DO10; suchobieg — pływak w pompie", kabel: "C316 ok. 46 m, 3 × 4 mm²", rev2: [DZ-P], rejestr: WE-E6-39,
+    DZ-P:  {rodzaj: pompa zatapialna w zbiorniku deszczówki, xy: [15900, -27900], model: EPTS, obwod: RG-Q10, sterowanie: "zezwolenie RG/IO1.DO04; suchobieg — pływak w pompie", kabel: "C316 ok. 46 m, 3 × 4 mm²", rev2: [DZ-P], rejestr: WE-E6-39,
             opis: "punkt pracy 2,5 m³/h przy 4,2 bar, filtr 120 mesh, regulator 1,5 bar dla sekcji kroplujących (WS-E6-15)"}
     DZ-S:  {rodzaj: pływak poziomu deszczówki, xy: [15900, -27900], model: EPTS:DZ-P, obwod: —, sterowanie: "RG/IO1.DI07 (minimum → dolewka DOL)", kabel: C317, rev2: [DZ-S], rejestr: WE-E6-39, opis: "NO, 24 V"}
-    NAW:   {rodzaj: studzienka elektrozaworów nawadniania, xy: [16200, -26850], model: EPTS, obwod: RG-Q18, sterowanie: "RG/IO3.DO01–DO06 przez TR-NAW 24 V AC", kabel: "C318 ok. 45 m, 8 żył (6 zaworów, wspólna, rezerwa)", rev2: [NAW], rejestr: WE-E6-40,
+    NAW:   {rodzaj: studzienka elektrozaworów nawadniania, xy: [16200, -26850], model: EPTS, obwod: RG-Q18, sterowanie: "RG/IO2.DO11–DO16 przez TR-NAW 24 V AC", kabel: "C318 ok. 45 m, 8 żył (6 zaworów, wspólna, rezerwa)", rev2: [NAW], rejestr: WE-E6-40,
             opis: "6 sekcji (rev2: 8); pokrywa 60 × 40 w pasie technicznym przy szklarni; przyłącze sprężarki na zimę"}
     GRUNT: {rodzaj: czujnik wilgotności gruntu, xy: [9900, -20400], model: EPTS, obwod: —, sterowanie: "RG/IO1.DI08 — blokada nawadniania sprzętowo w ESPHome RG", kabel: C319, rev2: [GRUNT], rejestr: WE-E6-41,
             opis: "środek trawnika głównego, wzdłuż trasy kabli, poza słońcem odbitym od szyb"}
@@ -79,7 +79,6 @@ elektryka:
     K-SL3:  {start: [-340, -6500], pom: '1.15', przepust: false, dl_m: 8.0, do: [SL3, JAC], rejestr: WE-E6-57, opis: "rev. I: z RG przez przepust K-Z w garażu (rev. H: przez naroże SZ9/SZ19 w 1.14, za szafą RACK), pod chodnikiem x −0,55 do słupka przy grillu; od y −10,12 w jednym wykopie z wodą"}
     K-F:    {start: [8600, -4440], pom: '1.01', przepust: true, dl_m: 22.3, do: [OG1, DRF front], opis: "oprawy frontu: wzdłuż wsch. krawędzi dojścia (x 11,70) i y 5,45 do grabu F3; rev. I: kabel 24 V K24-F z RG/PWM1"}
     K-F2:   {start: [11700, 5450], dl_m: 3.1, do: [OG3.6], opis: "pod dojściem w rurze osłonowej: grab na wyspie"}
-    K-F3:   {start: [11700, -1900], dl_m: 7.1, do: [OG3.9], opis: "do świdośliwy na trawniku frontowym"}
     K-OG6:  {start: [-2700, -5600], dl_m: 1.2, do: [OG6], opis: "odgałęzienie od K-Z do grzybków w rabacie zach."}
     K-OG6b: {start: [-3900, -2050], dl_m: 7.0, do: [OG6.1, OG6.2, OG6.3], opis: "kabel w rabacie zach. x −3,90"}
 
@@ -88,7 +87,7 @@ elektryka:
   # z RG tylko sygnał PWM po Cat.6 i 230 V z RG-Q12 przez przekaźnik RG/IO1.DO05. ΔU od zasilacza do najdalszej oprawy, ρ = 0,0185.
   kable_24V:      # A
     K24-ZACH: {przewod: "YKY 3×1,5", dl_m: 10.6, do: OG6, kanaly: [RG/PWM1.CH3], du_pct: 0.62, trasa: "przepust K-Z → K-OG6, K-OG6b"}
-    K24-F:    {przewod: "YKY 4×1,5", dl_m: 20.7, do: "OG1, OG3.6–3.9", kanaly: [RG/PWM1.CH3, RG/PWM1.CH4], du_pct: 2.49, trasa: "przez dom → przepust K-F → K-F, K-F2, K-F3"}
+    K24-F:    {przewod: "YKY 4×1,5", dl_m: 20.7, do: "OG1, OG3.6–3.8", kanaly: [RG/PWM1.CH3, RG/PWM1.CH4], du_pct: 1.95, trasa: "przez dom → przepust K-F → K-F, K-F2"}
     K24-EL1:  {przewod: "YDY 3×1,5", dl_m: 31.7, do: EL1, kanaly: [RG/PWM2.CH3], du_pct: 0.68, trasa: "przez dom → przepust EL1"}
     K24-ELW:  {przewod: "YDY 3×1,5", dl_m: 26.7, do: "EL4, EL5", kanaly: [RG/PWM1.CH5], du_pct: 1.19, trasa: "przez dom → przepusty EL4, EL5"}
     K24-LB:   {przewod: "YDY 3×1,5", dl_m: 12.3, do: LB, kanaly: [RG/PWM1.CH1], du_pct: 2.78, trasa: "garaż → nadproże bramy"}
@@ -104,7 +103,7 @@ elektryka:
              zasilanie_230V: "YDY 3×1,5 z RG-Q12 przez RG/IO1.DO05, przez przepust W19"}
   # Zasilacz 24 V DC na szynie DIN w RG-A (grupa A) — zasila wejścia modułów RG/PWM1–3; obciążenie ≤ 80 %; model do wyboru.
   zasilacze_24V:
-    ZAS-G1: {moc_W: 240, obwod: RG-Q42, modul: "RG/PWM1–3 (wejścia zasilania)", obciazenie_W: 142.5}
+    ZAS-G1: {moc_W: 240, obwod: RG-Q42, modul: "RG/PWM1–3 (wejścia zasilania)", obciazenie_W: 136.5}
 
   # Grupy sterowanego oświetlenia ogrodu (e6_osw.GROUPS). Moc [W] — suma opraw i linii LED z modelu; poziomy scen (5–100 %) wg e6_osw.SCENES.
   # wyjscie — kanał PWM modułu boneIO ESP Dimmer LED gen2 w RG (standard domu; rev. H: przekaźniki RG/IO1.DO03–DO06 albo brak przydziału).
@@ -113,7 +112,7 @@ elektryka:
     LB:  {nazwa: LED nad bramą garażową, moc_W: 52.8, obwod: RG-Q42, pom: '1.15', zasilanie: ZAS-G1 w RG (A), kabel_24V: K24-LB, elementy: "profil 5,5 m w nadprożu", wyjscie: RG/PWM1.CH1, rejestr: WE-E6-30}
     LW:  {nazwa: LED we wnęce wejściowej, moc_W: 36.7, obwod: RG-Q42, pom: '1.01', zasilanie: ZAS-G1 w RG (A), kabel_24V: K24-LW, elementy: "profil 5,2 m w podsufitce +2,30", wyjscie: RG/PWM1.CH2, rejestr: WE-E6-31}
     DOJ: {nazwa: dojście i chodnik, moc_W: 21.0, obwod: RG-Q42, zasilanie: ZAS-G1 w RG (A) + LZ-SL3 (OG4.4), kabel_24V: [K24-F, K24-ZACH, LZ-SL3], elementy: "OG1.1, OG1.2, OG4.4, OG6.1–6.3 (6 opraw)", wyjscie: RG/PWM1.CH3, rev2: OG1, rejestr: [WE-E6-32, WE-E6-33]}
-    DRF: {nazwa: graby i świdośliwy od frontu, moc_W: 18.0, obwod: RG-Q42, zasilanie: ZAS-G1 w RG (A), kabel_24V: K24-F, elementy: "OG3.6–3.9", wyjscie: RG/PWM1.CH4, rejestr: [WE-E6-35, WE-E6-36]}
+    DRF: {nazwa: graby i świdośliwa od frontu, moc_W: 12.0, obwod: RG-Q42, zasilanie: ZAS-G1 w RG (A), kabel_24V: K24-F, elementy: "OG3.6–3.8", wyjscie: RG/PWM1.CH4, rejestr: [WE-E6-35, WE-E6-36]}
     ELW: {nazwa: kinkiety na ścianie wsch., moc_W: 10.0, obwod: RG-Q42, pom: ['1.04', '1.05'], zasilanie: ZAS-G1 w RG (A), kabel_24V: K24-ELW, elementy: "EL4, EL5", wyjscie: RG/PWM1.CH5, rejestr: WE-E6-29}
     PG1: {nazwa: LED pergoli, moc_W: 100.1, obwod: RG-Q12, pom: '1.11', zasilanie: LZ-PG przy W19 (C), kabel_24V: LZ-PG, elementy: "LED w belkach płn. i płd., 20,0 m", wyjscie: RG/PWM2.CH1}
     PG2: {nazwa: reflektory stołu, moc_W: 12.0, obwod: RG-Q12, pom: '1.11', zasilanie: LZ-PG przy W19 (C), kabel_24V: LZ-PG, elementy: "PG2.1, PG2.2", wyjscie: RG/PWM2.CH2}
@@ -131,8 +130,8 @@ elektryka:
   # Kanały modułów boneIO w RG związane z terenem: stan rev2 (Przydzial_IO.csv) i zmiana wg E6. Moduły i ich zajętość — elektryka_sh.yaml.
   sterowanie:
     RG/IO1:
-      DO03: {rev2: OG1, e6: "wolne (rev. I: DOJ na RG/PWM1.CH3)"}
-      DO04: {rev2: EL, e6: "wolne (rev. I: EL na RG/PWM2.CH3)"}
+      DO03: {rev2: OG1, e6: "DOL dolewka (P-267, dawniej RG/IO3.DO09)"}
+      DO04: {rev2: EL, e6: "DZ-P zezwolenie (P-267, dawniej RG/IO3.DO10)"}
       DO05: {rev2: OG2, e6: "230 V RG-Q12 do zasilaczy lokalnych LZ-SL2…SL4, LZ-PG (rev. J, reguła D2)"}
       DO06: {rev2: OG3, e6: "wolne (rev. I: DRO na RG/PWM3.CH1)"}
       DO07: {rev2: ŚW1 + ŚW2, e6: gniazda sterowane w GN-W1 / GN-W2 (RG-Q13)}
@@ -142,18 +141,14 @@ elektryka:
       DI06: {rev2: SZ (próg), e6: bez zmian}
       DI07: {rev2: DZ-S, e6: bez zmian (pływak przeniesiony z ZD)}
       DI08: {rev2: GRUNT, e6: bez zmian (czujnik przeniesiony)}
-    RG/IO3:
-      DO01: {rev2: NAW1, e6: sekcja S1}
-      DO02: {rev2: NAW2, e6: sekcja S2}
-      DO03: {rev2: NAW3, e6: sekcja S3}
-      DO04: {rev2: NAW4, e6: sekcja S4}
-      DO05: {rev2: NAW5, e6: sekcja S5}
-      DO06: {rev2: NAW6, e6: sekcja S6}
-      DO07: {rev2: NAW7, e6: wolne}
-      DO08: {rev2: NAW8, e6: wolne}
-      DO09: {rev2: DOL, e6: bez zmian}
-      DO10: {rev2: DZ-P zezwolenie, e6: bez zmian}
-      DI01: {rev2: WM wodomierz, e6: bez zmian}
+      DI10: {rev2: —, e6: "WM wodomierz (P-267, dawniej RG/IO3.DI01)"}
+    RG/IO2:                              # P-267: moduł RG/IO3 zlikwidowany, sekcje na osobnych parach styków 24 V AC
+      DO11: {rev2: NAW1, e6: "sekcja S1 (dawniej RG/IO3.DO01)"}
+      DO12: {rev2: NAW2, e6: "sekcja S2 (dawniej RG/IO3.DO02)"}
+      DO13: {rev2: NAW3, e6: "sekcja S3 (dawniej RG/IO3.DO03)"}
+      DO14: {rev2: NAW4, e6: "sekcja S4 (dawniej RG/IO3.DO04)"}
+      DO15: {rev2: NAW5, e6: "sekcja S5 (dawniej RG/IO3.DO05)"}
+      DO16: {rev2: NAW6, e6: "sekcja S6 (dawniej RG/IO3.DO06)"}
     RG/PWM1: {CH1: LB, CH2: LW, CH3: DOJ, CH4: DRF, CH5: ELW}
     RG/PWM2: {CH1: PG1, CH2: PG2, CH3: EL, CH4: GIR, IN1: "KL-T Kolacja", IN2: "KL-T Jacuzzi", IN3: "KL-T Przyjęcie", IN4: "KL-T wyłącz"}
     RG/PWM3: {CH1: DRO, CH2: TRA, CH3: SZK}
@@ -170,7 +165,7 @@ wod_kan:
     NAW:    {rodzaj: studzienka zaworów nawadniania, xy: [16200, -26850], model: NAW, rejestr: WS-E6-11, opis: "6 elektrozaworów 24 V AC, zasilanie z DZ-P (deszczówka)"}
     ZD:     {rodzaj: zbiornik deszczówki 6 m³, xy: [15900, -27900], model: ZD_C, rejestr: WS-E6-03, opis: "Ø 2,2 m, właz w pasie żwirowym przy szklarni; pompa DZ-P i pływak DZ-S; przelew do RZ"}
     DOL:    {rodzaj: dolewka wody z sieci do ZD, xy: [700, -9900], pom: '1.14', przepust: true, model: DOL_LINE, rejestr: WS-E6-06,
-             opis: "PE 25 z elektrozaworu DOL w 1.14 (rev2: 2,25; −8,95, RG/IO3.DO09), korytarz zach. i płd. do ZD, ok. 38 m; rev. I: wyjście x 0,00 → 0,70 (x 0,00 biegło wzdłuż muru SZ9)"}
+             opis: "PE 25 z elektrozaworu DOL w 1.14 (rev2: 2,25; −8,95), sterowanie RG/IO1.DO03, korytarz zach. i płd. do ZD, ok. 38 m; rev. I: wyjście x 0,00 → 0,70 (x 0,00 biegło wzdłuż muru SZ9)"}
     RZ:     {rodzaj: płaski drenaż rozsączający 5,2 × 2,0 m, xy: [11000, -27500], model: CRATES, rejestr: WS-E6-05, opis: "w żwirze pod trawnikiem; dno P152,81 = 0,41 m nad wysoką wodą gruntową"}
     KS-ZB:  {rodzaj: kanalizacja sanitarna do zbiornika szczelnego, xy: [11900, -4280], pom: '1.03', przepust: true, model: SEWER, pion: KS1, rejestr: WS-E6-16,
              opis: "z pionu KS1 (1.03) prosto do y −2,70, skos 45° pod miejscem na ławkę, x 14,00 do szamba; 1,5 m od naroża ławy skrzydła wsch."}
@@ -181,10 +176,10 @@ wod_kan:
   nawadnianie:   # sekcje E6 (e6_naw.sections); przepływ [m³/h], ciśnienie wymagane [bar]
     S1: {zakres: trawnik zachodni, rodzaj: 15 zraszaczy, q: 1.41, p: 4.1}
     S2: {zakres: trawnik wschodni i frontowy, rodzaj: 17 zraszaczy, q: 2.41, p: 4.1}
-    S3: {zakres: rabaty, rodzaj: linia kroplująca, q: 1.00, p: 2.5}
-    S4: {zakres: rośliny sucholubne, rodzaj: linia kroplująca, q: 0.07, p: 2.5, uwaga: "otwierać razem z S5 albo zbiornik przeponowy (mały przepływ)"}
-    S5: {zakres: drzewa i żywopłot, rodzaj: pętle i linie kroplujące, q: 0.53, p: 2.5}
-    S6: {zakres: jadalne i winorośl, rodzaj: linia kroplująca, q: 0.42, p: 2.5}
+    S3: {zakres: rabaty, rodzaj: linia kroplująca, q: 1.02, p: 2.5}
+    S4: {zakres: rośliny sucholubne, rodzaj: linia kroplująca, q: 0.08, p: 2.5, uwaga: "otwierać razem z S5 albo zbiornik przeponowy (mały przepływ)"}
+    S5: {zakres: drzewa i żywopłot, rodzaj: pętle i linie kroplujące, q: 0.51, p: 2.5}
+    S6: {zakres: jadalne, rodzaj: linia kroplująca, q: 0.31, p: 2.5}
   pompa_DZ-P: {q_m3h: 2.5, p_bar: 4.2, zrodlo: WS-E6-15}
 
 # ------------------------------------------------------------------------------------------------ DOLNE ŹRÓDŁO POMPY CIEPŁA
@@ -211,7 +206,6 @@ konstrukcja:
   - {id: WK-E6-46, temat: "pergola 10,25 × 4,11: belka na ścianie kuchni i jadalni, 4 słupy, konsole termoizolacyjne", adresat: konstruktor}
   - {id: WK-E6-47, temat: "płyta C20/25 12 cm pod jacuzzi (≈ 4 kN/m²)", adresat: konstruktor}
   - {id: WK-E6-48, temat: "bruzda na profil LED nad bramą i w podsufitce wnęki + przepust kabla, przed tynkowaniem", adresat: konstruktor}
-  - {id: WK-E6-49, temat: "słupki szpaleru winorośli wbijane max 0,80 m (stopa podmurówki −0,95), po sondach PC", adresat: konstruktor}
   - {id: WK-E6-50, temat: "posadowienie ZG (wkręty) i szklarni (cokół)", adresat: konstruktor}
   - {id: WK-E6-51, temat: "kotwy huśtawki i wieży ≥ 4,0 m od sondy SG1", adresat: konstruktor}
   - {id: WK-E6-52, temat: "obrys budynku w ogrodzie wg PW K (lico = rdzeń + EPS 20/25 cm + 2 cm); rev. H brała lica z PB A01 (do 13 cm dalej)", adresat: "autor PB + konstruktor (informacyjnie)"}

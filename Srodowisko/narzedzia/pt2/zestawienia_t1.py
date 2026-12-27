@@ -259,6 +259,7 @@ def smart():
               ('OUT8','Płyta + interfejs','W7 otwórz','T1-06','Wzajemna blokada kierunków, czas i krańcówki wg napędu. Ręczne obejście mechaniczne.'),
               ('OUT9','INT-ORS 4','PIR07 → RP1.DI11','C397/2','Oddzielny styk i oddzielna para.'),
               ('OUT11','INT-ORS 6','KT09 → R-AUT IO2.DI12','w szafie','Drzwi tarasowe jadalni zamknięte = styk zwarty. Otwarte: żaluzja N7 nie zjeżdża (P-231).'),
+              ('OUT12','Płyta + przekaźnik DIN, styk NC','Dym DET09 → K-3D, drukarka 3D w 1.04','C477','Osobne wyjście, niezależne od W7 (P-271). Alarm dymu odcina gniazdo GN3D bez boneIO i HA.'),
               ('OUT10','Płyta + interfejs','Reset DET','lokalny','Wyłącznie po rozpoznaniu alarmu, zgodnie z DTR czujek 4-przewodowych.'),
               ('W7 stan','Odrębne tory','Z49 oraz RA DI07/08','C120','Krańcówki przez styki separowane. Rozbieżność stanów i brak domknięcia zgłaszane lokalnie.')])
     sheet('21 Osie IE','Osie punktów i interfejsów w 1.14',

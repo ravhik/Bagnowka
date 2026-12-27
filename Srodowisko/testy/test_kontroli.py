@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""Test samych kontroli: celowe błędy wstawiane w pamięci lub na kopii pliku muszą zostać wykryte. Danych projektu nie zmienia. Kod 1, gdy kontrola coś przeoczy."""
+"""Test samych kontroli: celowe błędy wstawiane w pamięci lub na kopii pliku muszą zostać wykryte. Danych projektu nie zmienia. Kod 1, gdy kontrola coś przeoczy.
+Historyczny: bada silnik układu P2 zastąpionego przez PT02/PT03 i wymaga dokumentów z archiwum. Nie należy do kontroli wydania PT03."""
 import copy
 import sys
 import tempfile
@@ -46,8 +47,12 @@ if "--pd02" in sys.argv:
     regresja()
     kontroluj(json.loads((S.parent / "Poddasze PD02/Model_PD02.json").read_text("utf8")))
     sys.exit(0)
-from pd.reguly_pd import regresja
-regresja()
+try:
+    from pd.reguly_pd import regresja
+except ModuleNotFoundError:
+    print("PD01: kod w archiwum, regresja pominięta")   # poddasze sprawdzają test_pd10 i test_pd11
+else:
+    regresja()
 if "--pd01" in sys.argv:
     sys.exit(0)
 import ezdxf

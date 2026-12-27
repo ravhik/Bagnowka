@@ -62,7 +62,7 @@ def io1():
 """
     t = "\nlight:\n" + li(7, "1.04 LN01 — noc: wejście i cokoły", "ln01") + li(9, "1.04 GN8a — lampka", "gn8a") + li(11, "1.04 G6 — halo TV", "g6")
     t += "\nswitch:\n" + sw(6, "DIM2.SW1 — G1", "sw_g1", "ALWAYS_OFF", "lustro klawiszy na wejście ściemniacza (krótko = zał./wył., przytrzymanie = ściemnianie)", True)
-    t += sw(10, "1.04 GN3D — zezwolenie drukarki 3D", "gn3d", "ALWAYS_OFF", "cewka K-3D w szeregu ze stykiem NC SATEL OUT7 — alarm dymu rozłącza drukarkę bez udziału tego modułu")
+    t += sw(10, "1.04 GN3D — zezwolenie drukarki 3D", "gn3d", "ALWAYS_OFF", "cewka K-3D w szeregu ze stykiem NC SATEL OUT12 — alarm dymu rozłącza drukarkę bez udziału tego modułu")
     lus = "    on_press:\n      - switch.turn_on: sw_g1\n    on_release:\n      - switch.turn_off: sw_g1\n"
     W = lambda n, nazwa, i, tresc="", **k: A.wej(SP, "M-IO", n, nazwa, i, tresc, **k)
     t += "\nbinary_sensor:\n" + W(4, "KL3.k1 — G1", "kl3_k1", lus) + W(5, "KL4.k1 — G1", "kl4_k1", lus)

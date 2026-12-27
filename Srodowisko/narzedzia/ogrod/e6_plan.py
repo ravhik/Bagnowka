@@ -221,7 +221,7 @@ def draw_base(msp, sh, textures=True, hedge_full=False):
             (G.TERR, C["terr"], (1200, 600, False)),
             (G.opaska(), C["gravel"], None),
             (unary_union([G.VEG, G.TECH, G.VEG2]).difference(unary_union(G.RAISED + [G.STRAW, G.GREENH, G.COMPOST, G.FRUIT])), C["gravel"], None),
-            (unary_union([G.DRY, G.KBED]).difference(G.BLD), (204, 198, 186), None), (G.VINE_STRIP, (204, 198, 186), None), (unary_union(G.VINE_STEPS), C["path"], None),
+            (unary_union([G.DRY, G.KBED]).difference(G.BLD), (204, 198, 186), None),
             (G.PLAY, C["bark"], None)]
     for g, rgb, jt in surf:
         fill(msp, g, rgb)
@@ -452,7 +452,7 @@ def clusters():
     from collections import defaultdict
     d = defaultdict(list)
     for code, p, bed in G.plantings():
-        if code[0] != "D" and code not in ("Z1", "V1"):
+        if code[0] != "D" and code != "Z1":
             d[(code, bed)].append(p)
     out = {}
     for (code, bed), ps in d.items():
@@ -463,42 +463,12 @@ def clusters():
     return out
 
 
-def draw_trellis(msp, T=lambda p: p, win=None):
-    """Szpaler winorośli na planie: druty, słupki 60 × 40, zastrzały końcowe."""
-    ax = lambda y: (G.xE(y) - G.VINE_OFF, y)
-    def seg(a, b, lw):
-        g = LineString([a, b]) if win is None else LineString([a, b]).intersection(win)
-        if not g.is_empty and g.length > 1:
-            L.line(msp, T(g.coords[0]), T(g.coords[-1]), "W-OGR-MALA", lineweight=lw)
-            SEGS.append((T(g.coords[0]), T(g.coords[-1])))
-    band = LineString([ax(G.VINE_POSTS[0]), ax(G.VINE_POSTS[-1])]).buffer(250, cap_style=2)
-    band = band if win is None else band.intersection(win)
-    if not band.is_empty:
-        pts = [T(p) for p in band.exterior.coords]
-        fill(msp, Polygon(pts), col((170, 196, 120)), layer="W_OGR_ROSL", raw=True)
-        L.pline(msp, pts[:-1], "W_OGR_ROSL", close=True, true_color=ezdxf.colors.rgb2int(col((90, 120, 50))))
-        for y in G.VINE_Y:
-            if win is None or win.contains(Point(ax(y))):
-                disc_fill(msp, T(ax(y)), 45, (90, 66, 46), raw=True)
-    seg(ax(G.VINE_POSTS[0]), ax(G.VINE_POSTS[-1]), 25)
-    for y, s in ((G.VINE_POSTS[0], 1), (G.VINE_POSTS[-1], -1)):
-        seg(ax(y), ax(y + s * 900), 50)
-    for y in G.VINE_POSTS:
-        x = ax(y)[0]
-        if win is not None and not win.contains(Point(x, y)):
-            continue
-        a, b = T((x - 45, y - 45)), T((x + 45, y + 45))
-        fill(msp, box(*a, *b), (40, 44, 48), raw=True)
-
-
 def draw_plants(msp, codes_lbl=False, bounds=False, years=(10, 20)):
     """Rośliny w rozmiarze po 10 latach; korony drzew także po 20 latach (linia przerywana). bounds — granice grup jednogatunkowych."""
     pts = sorted(G.plantings(), key=lambda q: (G.PLANTS[q[0]][4], q[0]))      # niskie najpierw, żeby krzewy nie znikały pod bylinami
     for code, p, bed in pts:
         sp = G.PLANTS[code]
         rgb = sp[10]
-        if code == "V1":                                        # winorośl rysuje draw_trellis jako pas
-            continue
         if code == "Z1":
             msp.add_circle(p, 45, dxfattribs={"layer": "W_OGR_ROSL", "true_color": ezdxf.colors.rgb2int((214, 226, 206))})
             continue
@@ -533,7 +503,6 @@ def draw_plants(msp, codes_lbl=False, bounds=False, years=(10, 20)):
                     a = math.radians(k * 45)
                     L.line(msp, (p[0] - r * 0.8 * math.cos(a), p[1] - r * 0.8 * math.sin(a)), (p[0] + r * 0.8 * math.cos(a), p[1] + r * 0.8 * math.sin(a)),
                            "W_OGR_ROSL", true_color=ezdxf.colors.rgb2int(col((150, 180, 150))))
-    draw_trellis(msp)
     if bounds:
         for (code, bed), gs in clusters().items():
             for q, ps in gs:
@@ -628,6 +597,7 @@ def north(msp, sh, px, py):
 
 def table(sh, x, y, cols, rows, h=1.55, title=None, lead=1.38, wrap_col=None):
     """Prosta tabela w mm papieru (x, y = lewy górny róg). cols: [(nagłówek, szer.)]. Zwraca y dolnej krawędzi."""
+    h = L.hmin(h)
     W = sum(w for _, w in cols)
     if title:
         sh.t(title, x, y - 3.2, 2.4, "S-OPISY", "OPIS-B")
@@ -729,7 +699,7 @@ def inset_fire(sh, msp, yt):
 def sheet_01():
     MODE[0] = "full"
     doc, msp, sh = new_sheet("E6-01", "Plan zagospodarowania ogrodu",
-                             "Rev. H: świdośliwa na froncie w osi trawnika, winorośl przy wsch. ogrodzeniu, borówki na miejscu malin • szczegóły: E6-07…E6-14 • ±0,00 = 154,00 m n.p.m.")
+                             "Rev. K: wolny trawnik przed oknem 1.04, rabata wsch. domknięta trawami i hortensjami • szczegóły: E6-07…E6-12 • ±0,00 = 154,00 m n.p.m.")
     draw_base(msp, sh)
     draw_structures(msp)
     draw_fences(msp)
@@ -831,10 +801,9 @@ def sheet_02():
         label(msp, P, [(f"{code} {tid}", 1.7, "OPIS-WB")], p, r=0.4 * S, prefer=[(1, 1), (-1, 1), (1, -1), (-1, -1)])
     nz = sum(c == "Z1" for c, p, b in pts)
     label(msp, P, [(f"Z1 ×{nz} żywopłot", 1.7, "OPIS-WB")], (1500, G.yS(1500) + 675), r=0.3 * S, prefer=[(0, 0)], leader=False)
-    label(msp, P, [(f"V1 ×{len(G.VINE_Y)}", 1.45, "OPIS-WB")], (G.xE(-18100) - G.VINE_OFF, -18100), r=0.3 * S, prefer=[(1, 0), (-1, 0)])
     for (code, bed), gs in sorted(clusters().items(), key=lambda q: -len(q[1])):
         for q, ps in gs:
-            if len(ps) < (5 if code == "T6" else 4 if code == "T5" else 1) and bed != "SOL":
+            if len(ps) < (5 if code == "T6" else 4 if code == "T5" else 1):
                 continue
             cx, cy = sum(p[0] for p in ps) / len(ps), sum(p[1] for p in ps) / len(ps)
             m = min(ps, key=lambda p: math.dist(p, (cx, cy)))
@@ -855,12 +824,12 @@ def sheet_02():
     bc = G.bulb_count()
     notes = [f"Zieleń zimozielona (świerk, kosodrzewiny): {fz(ev * 100)} % z {fz(tot)} m² rabat ozdobnych po 10–15 latach, z częściowo zimozieloną seslerią, lawendą i ziołami {fz(es * 100)} %.",
              f"Trawnik z rolki ok. {G.surfaces()[3].area / 1e6:.0f} m² (mieszanka sportowo-rekreacyjna) na 15 cm ziemi urodzajnej. „+ 3” i „+ 12” to rośliny do 3 donic.",
-             "Rabaty: 30 cm ziemi z kompostem na nasypie, ściółka z ciemnej kory kompostowanej 5 cm. Pod seslerią i ostnicą bez kory świeżej i torfu (nie znoszą zakwaszenia).",
-             "Ostnica i szałwia w gaju: podłoże 1 : 1 z grysem 2/8, wyniesione 10 cm, ściółka z grysu.",
+             "Rabaty: 30 cm ziemi z kompostem na nasypie, ściółka z ciemnej kory kompostowanej 5 cm. Pod seslerią i preriowcem bez kory świeżej i torfu (nie znoszą zakwaszenia).",
+             "Preriowiec i szałwia w gaju: podłoże z grysem 2/8 (1 : 1 pod szałwią, 1 : 3 pod preriowcem), wyniesione 10 cm, ściółka z grysu.",
              "Drzewa: dół 1,0 × 1,0 × 0,8 m, 3 paliki. Bez barier korzeniowych: rury deszczowe bliżej niż 2,5 m od pnia wykonać z PE zgrzewanego (bez kielichów) — E6-03.",
              "Żywopłot: jeden rząd w wykopie 0,6 × 0,5 m, 3 szt./m, dwie linie kroplujące; szczegóły E6-09.",
              "Cebulowe (opcja, sadzić w X): " + "; ".join(f"{a} {n} szt." for (a, l), n in bc.items()) + ". Bez tulipanów, narcyzów, hiacyntów i czosnków — szkodliwe dla psa.",
-             "Cis odrzucony jako silnie trujący (plac zabaw, pies). Lekko szkodliwe po zjedzeniu: hortensje, lawenda. Winogrona są trujące dla psów: siatka do ziemi od VIII (E6-14).",
+             "Cis odrzucony jako silnie trujący (plac zabaw, pies). Lekko szkodliwe po zjedzeniu: hortensje, lawenda.",
              "Strefy sond r = 4 m (E6-03): tylko trawnik i krzewy, bez drzew i żywopłotu."]
     yy = y - 3
     for t in notes:
@@ -906,11 +875,9 @@ def sec_geoms():
     bz = lambda *ks: unary_union([G.BEDS[k] for k in ks]).difference(unary_union([G.BLD] + list(hard.values())))
     S1 = box(-6000, -33000, 9200, 1000)
     dry = unary_union([Point(p).buffer(max(260, G.PLANTS[c][6] * 560)) for c, p, b in G.plantings() if c in NW_.DRYC and b in NW_.DRY_BEDS]).buffer(80).buffer(-80)
-    wet = bz(*[k for k in G.BEDS if k not in ("OWOC", "BOR", "SOL")]).difference(unary_union([G.DRY, dry, G.HEDGE_POLY.buffer(60)]))
-    vine = G.RE.intersection(box(-9e4, -9e4, 9e4, G.VINE_DRY)).difference(unary_union(G.VINE_STEPS))      # winorośl: linia rozruchowa S6 z zaworem ręcznym
-    wet = wet.difference(unary_union([vine] + G.VINE_STEPS).buffer(60))
-    return {"S1": lawn.intersection(S1), "S2": lawn.difference(S1), "S3": unary_union([wet, G.SOL]), "S4": dry.intersection(unary_union(list(G.BEDS.values()))), "S5": G.HEDGE_POLY,
-            "S6": unary_union(G.RAISED + [G.STRAW, G.GREENH, G.BOR, vine])}
+    wet = bz(*[k for k in G.BEDS if k not in ("OWOC", "BOR")]).difference(unary_union([G.DRY, dry, G.HEDGE_POLY.buffer(60)]))
+    return {"S1": lawn.intersection(S1), "S2": lawn.difference(S1), "S3": wet, "S4": dry.intersection(unary_union(list(G.BEDS.values()))), "S5": G.HEDGE_POLY,
+            "S6": unary_union(G.RAISED + [G.STRAW, G.GREENH, G.BOR])}
 
 
 # ---------------------------------------------------------------- E6-03 sondy i sieci
@@ -972,8 +939,6 @@ def sheet_03():
     label(msp, P, [("NAW", 1.6, "OPIS-WB")], G.NAW, r=0.5 * S)
     label(msp, P, [("ZD zbiornik deszczówki 6 m³", 1.6, "OPIS-WB")], (G.ZD_C[0] - 700, G.ZD_C[1] - 700), r=0.4 * S, prefer=[(-1, 0), (-1, -1)])
     label(msp, P, [("RZ drenaż rozsączający", 1.5, "OPIS-WB")], (9200, -26900), r=0.3 * S, prefer=[(-1, 1), (0, 1)])
-    draw_trellis(msp)
-    label(msp, P, [("słupki szpaleru winorośli: wbijane 0,80 m,", 1.4, "OPIS-W"), ("≥ 4,0 m od SG3, po wykonaniu sond", 1.4, "OPIS-W")], (G.xE(-20800) - G.VINE_OFF, -20800), r=0.3 * S, prefer=[(-1, 1), (-1, 0)])
     label(msp, P, [("RZ wg rev. F", 1.4, "OPIS-W")], (9800, -30300), r=0.3 * S, prefer=[(0, -1), (1, -1)], color=8)
     label(msp, P, [("żywopłot: ≥ 2,8 m od RZ, nic pod nim", 1.4, "OPIS-WB")], (6000, G.yS(6000) + 675), r=0.3 * S, prefer=[(0, 0), (0, 1)], leader=False)
     label(msp, P, [("ZD PW IS → przeniesiony do szklarni", 1.4, "OPIS-W")], G.ZD_C_OLD, r=0.5 * S, color=8, prefer=[(1, 0), (1, -1)])
@@ -1092,9 +1057,9 @@ def sheet_05():
               "Czujnik GRUNT i stacja pogodowa wstrzymują podlewanie; ilość wody zmienia się z pogodą (HA), nie na sztywno.",
               "Zima: przyłącze sprężarki w studzience NAW, przedmuchanie 2–3 bar sekcja po sekcji.",
               "Wszystkie zraszacze stoją na krawędziach i w narożnikach trawnika, 5–6 cm od krawędzi, równo z darnią — na środku trawnika nie ma żadnego.",
-              "Dlaczego 6 sekcji: jedna linia dla wszystkich rabat dawałaby szałwii i ostnicy 21 mm na tydzień zamiast 7–8, a drzewom i żywopłotowi za płytko i za krótko. Pompa zostaje ta sama; dochodzą 2 elektrozawory.",
+              "Dlaczego 6 sekcji: jedna linia dla wszystkich rabat dawałaby szałwii i preriowcowi 21 mm na tydzień zamiast 7–8, a drzewom i żywopłotowi za płytko i za krótko. Pompa zostaje ta sama; dochodzą 2 elektrozawory.",
               f"S4 bierze tylko {fz(next(r['q'] for r in secs if r['sec'] == 'S4'), 2)} m³/h — otwierać ją razem z S5 (inaczej pompa taktuje).",
-              "Rabata przed kuchnią: zaworek ręczny na linii S3. Borówki: osobny zawór ręczny i tylko deszczówka. Winorośl: zawór ręczny, tylko 2 pierwsze lata i w suszy. Donice: zasobnik wody, dolewanie z kranu ZO2."]:
+              "Rabata przed kuchnią: zaworek ręczny na linii S3. Borówki: osobny zawór ręczny i tylko deszczówka. Donice: zasobnik wody, dolewanie z kranu ZO2."]:
         y = sh.para("• " + t, 322, y - 1.2, 1.4, 84, "S-OPISY")
     table(sh, 22, 148, [("Rury i zasady montażu", 208)], [
         ("Wszystkie sekcje zaczynają się w studzience NAW w żwirze przy szklarni: PE 32 do sekcji (S2: pierwsze 25 m PE 40), PE 25 do zraszaczy, gł. 0,30 m, pod nawierzchniami w rurze osłonowej Ø 75.",),
@@ -1129,7 +1094,7 @@ def sheet_06():
             disc_fill(msp, l["xy"], 1100 if l["grp"] == "OG1" else 900, warm, raw=True)
         elif l["grp"] == "OG3":
             t = next(p for _, p, t in G.TREES if t == l["tree"])
-            disc_fill(msp, t, {"B": 1500, "G": 800, "F": 800, "A": 800}[l["tree"][0]] if l["tree"] != "A2" else 1500, warm, raw=True)
+            disc_fill(msp, t, {"B": 1500, "G": 800, "F": 800, "A": 800}[l["tree"][0]], warm, raw=True)
             msp.add_circle(t, 130, dxfattribs={"layer": "W-OGR-MALA"})
     for lid, segs, h, lmm, wm, d, c in O.LINES:
         for sg in segs:
@@ -1203,13 +1168,13 @@ def sheet_06():
             ("OG1", f"{cnt('OG1')} niskie słupki h 0,60 przy dojściu, w paśmie śmiałka", pw["OG1"]), ("OG4", "1 punkt w płycie na końcu chodnika, przy tarasie", pw["OG4"]),
             ("OG6", f"{cnt('OG6')} grzybki h 0,50 w rabacie zach., między hortensjami", pw["OG6"]),
             ("EL", "2 małe kinkiety w dół: tarasik (EL1) i taras główny (EL3)", pw["EL"]), ("ELW", "2 małe kinkiety w dół na ścianie wsch. (EL4, EL5)", pw["ELW"]), ("PG1", "LED w belkach pergoli, 2 × 10 m", pw["PG1"]), ("PG2", "2 reflektory na stół w belkach pergoli", pw["PG2"]),
-            ("GIR", "girlanda 2200 K pod pergolą", pw["GIR"]), ("OG3", f"{cnt('OG3')} reflektorów drzew: 3 brzozy, 2 graby zach., 2 graby przy furtce, 2 świdośliwy", pw["OG3"]),
-            ("OG2", f"{cnt('OG2')} małych reflektorów: 'Limelight' ×2, miskant, hortensje zach., koniec rabaty wsch., winorośl", pw["OG2"]),
+            ("GIR", "girlanda 2200 K pod pergolą", pw["GIR"]), ("OG3", f"{cnt('OG3')} reflektorów drzew: 3 brzozy, 2 graby zach., 2 graby przy furtce, świdośliwa na dziedzińcu", pw["OG3"]),
+            ("OG2", f"{cnt('OG2')} małych reflektorów: 'Limelight' ×2, miskant, hortensje zach., rabata wsch. ×2", pw["OG2"]),
             ("OG5", f"{cnt('OG5')} grzybki h 0,50: rabata przed kuchnią, plac zabaw", pw["OG5"]), ("SZK", "LED w kalenicy szklarni — lampion", pw["SZK"])]
     y = table(sh, 322, 583, [("", 9), ("Oświetlenie (2700 K, ściemniane)", 63), ("W", 12)], [(a, b, fz(c)) for a, b, c in ltab], h=1.35, title="OPRAWY")
     ks = ["LB", "LW", "DOJ", "EL", "ELW", "PG1", "PG2", "GIR", "DRO", "DRF", "TRA", "SZK"]
     y = table(sh, 322, y - 2, [("Scena", 15.6)] + [(k, 5.7) for k in ks], [[n.split(" /")[0]] + [str(d.get(k, "–")) for k in ks] for n, w, d in O.SCENES], h=1.2, title="SCENY [%]")
-    y = sh.para("DOJ = OG1 + OG4 + OG6; DRO = brzozy i graby zach.; DRF = graby i świdośliwy od frontu; TRA = OG2 + OG5. Noc: zgaszone; LB, LW i DOJ 40 % na ruch przez 2 min. "
+    y = sh.para("DOJ = OG1 + OG4 + OG6; DRO = brzozy i graby zach.; DRF = graby i świdośliwa od frontu; TRA = OG2 + OG5. Noc: zgaszone; LB, LW i DOJ 40 % na ruch przez 2 min. "
                 "Sterowanie (rev. I): PWM1 — LB, LW, DOJ, DRF, ELW; PWM2 — PG1, PG2, EL, GIR; PWM3 — DRO, TRA, SZK; klawisz KL-T (Kolacja, Jacuzzi, Przyjęcie, wyłącz) na wejściach PWM2.", 322, y - 1.2, 1.3, 84, "S-OPISY") - 1
     y = table(sh, 322, y - 1, [("", 12), ("Położenie i rodzaj", 72)], [(k, d) for k, xy, d in G.GN], h=1.35, title="GNIAZDA NA ELEWACJI (tylko wskazane miejsca)")
     y = table(sh, 322, y - 2, [("", 9), ("Słupek h 0,60, RAL 7024, gniazda IP54 z klapką", 75)],
@@ -1222,7 +1187,7 @@ def sheet_06():
         ("L3: promiennik 2 kW na belce między stołem a kanapą (x 5,70)",), ("2 głośniki w belce przy domu, skierowane na taras (kabel 2 × 2,5 do salonu)",),
         ("wiatr lub deszcz (WS01/WS02): rolety w górę, lamele w położenie bezpieczne",)], h=1.35, title="PERGOLA")
     table(sh, 22, 148, [("Zasady", 208)], [
-        ("Hierarchia: 1. pnie brzóz i świdośliwa Lamarcka (450 lm), 2. graby (300 lm) i 'Limelight' (200 lm), 3. miskant, winorośl i grzybki (150 lm). Trawnik, żywopłot, kosodrzewiny i grab F3 zostają ciemne — dają kontrast i głębię.",),
+        ("Hierarchia: 1. pnie brzóz (450 lm), 2. graby (300 lm) i 'Limelight' (200 lm), 3. miskant i grzybki (150 lm). Trawnik, żywopłot, kosodrzewiny i grab F3 zostają ciemne — dają kontrast i głębię.",),
         ("Olśnienie: reflektory stoją w rabatach i świecą stromo w górę przez osłonę i kratkę; wiązka mija okna domu i sąsiadów oraz oczy siedzących o co najmniej 15° (wynik w opisie).",),
         (f"Równowaga: z salonu widać {len(O.ring()[0][1])} punktów światła, odstępy {min(O.ring()[0][2]):.0f}–{max(O.ring()[0][2]):.0f}° (największa przerwa celowo przy kompostowniku). Chodnik przy garażu dostaje z grzybków OG6 tylko światło orientacyjne (ok. 0,3 lx); jeśli będzie za ciemno, wystarczy dołożyć jedną oprawę nad oknem garażu.",),
         ("Wszystkie oprawy na 24 V SELV, ściemniane PWM jak LED w domu (3 moduły boneIO Dimmer LED gen2 w RG). Zasilacze wg reguły D2 domu: w słupkach SL2–SL4 i przy pergoli (LZ) zasilacz IP67 ze wzmacniaczem PWM — z RG tylko sygnał Cat.6 i 230 V; przy domu, front i rabata zach. z zasilacza w RG, kable ≤ 4×1,5 mm², ΔU ≤ 3 %. Klawisz KL-T (wejścia PWM2) działa bez sieci.",),

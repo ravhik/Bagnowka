@@ -2,7 +2,7 @@
 
 > Wygenerowano automatycznie przez `scal_dom.py` z centralnej bazy domu (`01_Baza_Domu/instalacje/`). **Nie edytuj tego pliku ręcznie.**
 
-## 1. Elektryka, oświetlenie i Smart Home (29 punktów)
+## 1. Elektryka, oświetlenie i Smart Home (30 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
 | `AP01` | T | 10640, -11100, 2800 | SUFIT | RACK | — / SW-A PoE+; VLAN 10/20/30/50 (trunk) | Punkt dostępowy Wi-Fi PoE, jadalnia |
@@ -13,6 +13,7 @@
 | `GN48` | G | 8710, -13635, 600 | N | RG | RG-Q08 / — | Gniazdo tarasowe IP55 z klapką (P4) = TAR na E01 |
 | `GN82` | G | 7338, -9130, 1200 | S | R-AUT | RA-Q05 / — | Ładowarka odkurzacza pionowego w szafie gospodarczej |
 | `GN84` | G | 8820, -13190, 2700 | SUFIT | R-AUT | RA-Q05 / IO2.DO10 | Gniazdo na lampki świąteczne w maskownicy J3, włączane sceną przez przekaźnik 16 A |
+| `GN92` | G | 11525, -10500, 300 | W | R-AUT | RA-Q05 / — | Podwójne gniazdo jadalni pod panelem HA1: odkurzacz, laptop, choinka |
 | `HA1` | T | 11525, -10500, 1450 | W | R-AUT | RA-Q01 / — | Główny panel Home Assistant 8″ PoE (200 × 125) na ścianie WC od strony jadalni; 230 V w puszce jako rezerwa |
 | `J1` | L | 8250, -11610, 1650 | N | R-AUT | RA-Q01 / DIM2.O1 (J1) | Płaski klosz Ø 60 z tkaniny nad środkiem stołu; spód 90 cm nad blatem; światło w dół i rozproszone |
 | `J2` | L | 5900, -9078, 2660 | SUFIT | R-AUT | RA-Q01 / PWM1.CH1-2 (C) | LED pod noskami 15 stopni (rev2) |
@@ -51,5 +52,5 @@
 |---|---|---|---|---|---|
 | `N-1.10` | Nawiew | 90 | 3 szt. | 7950, -10070 | Między J4a i J4b w pasie komunikacji (nie nad stołem) |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. J, czeka na akceptację (0 punktów)
+## 5. Połączenia z terenem i ogrodem — E6 rev. K, czeka na akceptację (0 punktów)
 _Brak przyłączy terenu w tym pomieszczeniu._

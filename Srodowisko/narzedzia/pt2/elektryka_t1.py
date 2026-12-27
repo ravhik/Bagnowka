@@ -4,6 +4,10 @@ import re
 from technika_t1 import C, SOURCE, CONFIG
 import pymupdf
 
+# P-267: jedyny przydział po likwidacji RG/IO3. Pary COM nie łączą 24 V AC (TR-NAW) z 24 V DC.
+IO3={('RG/IO3',f'DO{i:02d}'):('RG/IO2',f'DO{i+10}') for i in range(1,7)}
+IO3.update({('RG/IO3','DO09'):('RG/IO1','DO03'),('RG/IO3','DO10'):('RG/IO1','DO04'),('RG/IO3','DI01'):('RG/IO1','DI10')})
+
 def channels():
     rows=[]
     io=list(csv.DictReader((SOURCE/'Zestawienia/Przydzial_IO.csv').read_text('utf-8-sig').splitlines(),delimiter=';'))
@@ -26,6 +30,9 @@ def channels():
         for line in r['Przydział'].split('; '):
             ch,txt=line.split(' ',1)
             key=mod,ch
+            if key in IO3:                      # P-267: moduł RG/IO3 zlikwidowany w T1B
+                rows.append([*IO3[key],changes.get(key) or txt,'P-267, dawniej RG/IO3.'+ch])
+                continue
             if key in changes:
                 if changes[key]:rows.append([mod,ch,changes[key],'T1 / PT02 / E6'])
             else:rows.append([mod,ch,txt,'rev2'])
@@ -68,6 +75,7 @@ def contacts(rows=None):
                      9:('PS24-RA','24 V DC','Przekaźniki do GN30 z RA-Q11 i GN84 z RA-Q05. GN31 stale, bez przekaźnika.'),
                      11:('PS24-RA','24 V DC','Przekaźnik do GN85 z RA-Q05, lampki świąteczne.')},
         'RG/IO1':{1:('PS24-RG','24 V DC','K-Gr1 i K-Gr2 przełączają RG-Q38. Sprawdzić prądy udarowe.'),
+                  3:('PS24-RG','24 V DC','Dwa oddzielne styki DOL oraz DZ-P. Bez obcego zasilania na IO.'),
                   5:('PS24-RG','24 V DC','K-OG załącza LZ poza domem z RG-Q12. PWM według E6.'),
                   7:('PS24-RG','24 V DC','Oddzielne styczniki. ŚW z RG-Q13, RS-D2 z RG-Q17. Różne RCD.'),
                   9:('PS24-RG','24 V DC','Dwa niezależne styki impulsowe, bez potencjału zewnętrznego na COM.'),
@@ -76,9 +84,8 @@ def contacts(rows=None):
                   3:('PS24-RG','24 V DC','Dwa izolowane styki B12. EVU i SG-A osobno.'),
                   5:('PS24-RG','24 V DC','SG-B na B12 i osobny izolowany W8-EN, DLB niezależne.'),
                   7:('PS24-RG','24 V DC','Sterowanie K-ZN1 oraz K-ZN2. W6 pozostaje odłączone.'),
-                  9:('PS24-RG','24 V DC','Rezerwa K-ZN3. Cewka lub przekaźnik wg aparatu.')},
-        'RG/IO3':{**{i:('TR-NAW','24 V AC','Zabezpieczenie wtórne. Oddzielić od 24 V DC. Potwierdzić prąd cewek i styków.') for i in [1,3,5]},
-                  9:('PS24-RG','24 V DC','Dwa oddzielne styki DOL oraz DZ-P. Bez obcego zasilania na IO.')}
+                  9:('PS24-RG','24 V DC','Rezerwa K-ZN3. Cewka lub przekaźnik wg aparatu.'),
+                  **{i:('TR-NAW','24 V AC','Zabezpieczenie wtórne. Oddzielić od 24 V DC. Potwierdzić prąd cewek i styków.') for i in [11,13,15]}}
     }
     for mod,groups in ref.items():
         for i in range(1,33,2):

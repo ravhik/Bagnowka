@@ -315,7 +315,7 @@ def arkusz_schemat():
     # ------------------------------------------------ L0 drukarka
     y3 = 196
     r.pt('3. ODCIĘCIE DRUKARKI 3D — POZIOM L0 (bez boneIO, HA i sieci)', x0, y3 + 14, 2.5, gr=True)
-    for x, w, a, b in ((24, 30, 'DET09', 'czujka dymu'), (64, 34, 'SATEL Z42', 'linia pożarowa 24 h'), (108, 36, 'INT-ORS OUT7', 'styk NC'), (154, 34, 'cewka K-3D', '24 V DC'), (198, 30, 'styk K-3D', 'w obwodzie Q17'), (238, 30, 'GN3D', 'drukarka')):
+    for x, w, a, b in ((24, 30, 'DET09', 'czujka dymu'), (64, 34, 'SATEL Z42', 'linia pożarowa 24 h'), (108, 36, 'OUT12', 'styk NC'), (154, 34, 'cewka K-3D', '24 V DC'), (198, 30, 'styk K-3D', 'w obwodzie Q17'), (238, 30, 'GN3D', 'drukarka')):
         blok(x, y3, w, a, b, h=9)
     for a, b, t in ((54, 64, 'C476'), (98, 108, ''), (144, 154, 'C477'), (188, 198, ''), (228, 238, 'C474')):
         L((a, y3), (b, y3), lw=35)
@@ -329,8 +329,8 @@ def arkusz_schemat():
     L((158, y3 - 13.5), (171, y3 - 13.5))
     L((171, y3 - 13.5), (171, y3 - 4.5))
     r.tabela(x0, y3 - 22, [('Stan', 52), ('Skutek', 192)], [
-        ['praca', 'DO10 zwarty i OUT7 zwarty → K-3D załączony, drukarka ma zasilanie'],
-        ['dym (DET09)', 'SATEL otwiera OUT7 → K-3D odpada → drukarka bez napięcia, syrena i powiadomienie; działa bez boneIO i HA'],
+        ['praca', 'DO10 zwarty i OUT12 zwarty → K-3D załączony, drukarka ma zasilanie'],
+        ['dym (DET09)', 'SATEL otwiera OUT12 → K-3D odpada → drukarka bez napięcia, syrena i powiadomienie; działa bez boneIO i HA'],
         ['po skasowaniu alarmu', 'styk pomocniczy K-3D (IO1.DI13) skasował zezwolenie DO10 — drukarka nie wystartuje sama, trzeba ją załączyć'],
         ['brak 24 V lub przerwany kabel C477', 'K-3D odpada — stan bezpieczny'],
     ], h=2.0, pad=.6)

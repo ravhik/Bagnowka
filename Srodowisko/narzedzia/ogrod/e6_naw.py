@@ -131,7 +131,7 @@ Q_DRY = 5.0             # l/h/m² — rabaty sucholubne (S4): 1,0 l/h co 40 cm, 
 Q_HEDGE = 8.0           # l/h na 1 m żywopłotu (S5): 2 linie 1,6 l/h co 40 cm po obu stronach pni
 Q_TREE = 24.0           # l/h na drzewo (S5): pętla 15 emiterów 1,6 l/h wokół bryły korzeniowej Ø 1,2–1,5 m
 Q_VEG = 17.0            # l/h/m² — skrzynie i szklarnia (S6): 2,3 l/h co 33 cm, rzędy co 40 cm
-Q_FRUIT = 8.0           # l/h na 1 m rzędu borówek i truskawek oraz linii rozruchowej winorośli (S6): 2,3 l/h co 30 cm
+Q_FRUIT = 8.0           # l/h na 1 m rzędu borówek i truskawek (S6): 2,3 l/h co 30 cm
 PUMP_Q, PUMP_H = 2.5, 4.2           # wymagany punkt pracy pompy DZ-P: m³/h przy bar (na tłoczeniu) — bez zmian od rev. D
 PUMP_MIN = 0.4                      # m³/h — poniżej tego przepływu pompa z presostatem zaczyna taktować: sekcje S4 i S6 potrzebują zbiornika przeponowego albo falownika
 ET_LAWN, ET_BED = 3.6, 3.0          # mm/d — szczyt lata, Białystok (ET0 ok. 4,2 × Kc)
@@ -144,10 +144,8 @@ def drip_zones(cv=None):
     """Powierzchnie stref kroplowania z rastra nasadzeń (e6.cover): m² roślin wilgociolubnych i sucholubnych, mb żywopłotu, liczba drzew, mb rzędów owocowych."""
     cv = cv or G.cover()
     sm = lambda cs, bs=None, out=False: sum(r.get(c, 0) for b, r in cv.items() for c in cs if bs is None or ((b in bs) != out))
-    # rev. H: w rabacie wsch. na płd. od y −17,0 nie ma linii S3 — winorośl i rośliny przed nią mają linię rozruchową z zaworem ręcznym (S6)
-    strip = G.RE.intersection(box(-9e4, -9e4, 9e4, G.VINE_DRY)).difference(unary_union([G.VINE_STRIP] + G.VINE_STEPS)).area / 1e6
-    return dict(wet=sm(WET) + sm(DRYC, DRY_BEDS, True) - strip * .9, dry=sm(DRYC, DRY_BEDS), hedge=G.HEDGES["Ż1"].length / 1000, trees=len(G.TREES),
-                veg=sum(r.area for r in G.RAISED) / 1e6 + G.GREENH.area / 1e6 * .5, fruit=5.5 + 2 * 2.7, vine=2 * 7.4)
+    return dict(wet=sm(WET) + sm(DRYC, DRY_BEDS, True), dry=sm(DRYC, DRY_BEDS), hedge=G.HEDGES["Ż1"].length / 1000, trees=len(G.TREES),
+                veg=sum(r.area for r in G.RAISED) / 1e6 + G.GREENH.area / 1e6 * .5, fruit=5.5 + 2 * 2.7)
 
 
 def mains():
@@ -169,7 +167,7 @@ def mains():
         "S4": [[G.NAW, (15040, -27050), (15040, -28940), (13260, -28940), (13260, -29700), (-2400, -29950)], [(-2400, -29950), (-3950, -29950), (-3950, -21000)]],
         "S5": [[G.NAW, (15000, -27100), (15000, -28980), (13220, -28980), (13220, -31450), (-4250, -31450), (-4250, -19000), (-4250, -10400)],
                [(13220, -31450), (13220, -29000)], [G.NAW, (nx, yR + 360), (xe(-19200) + 900, yR + 360), (xe(5200) + 900, 5600), (7950, 5600)]],
-        "S6": [[G.NAW, (17400, ny), (17400, -29500), (21200, -29500)], [(17400, -25490), (21900, -25490), (G._E(G.VINE_OFF + 200, -24600)), (G._E(G.VINE_OFF + 200, -17100))], [G.NAW, (14900, -27200), (14900, -29000), (14000, -29000)]],
+        "S6": [[G.NAW, (17400, ny), (17400, -29500), (21200, -29500)], [(17400, -25490), (21900, -25490)], [G.NAW, (14900, -27200), (14900, -29000), (14000, -29000)]],
     }
 
 
@@ -207,12 +205,12 @@ def sections(hs=None):
     drip = "linia kroplująca"
     out.append(dict(sec="S3", name="rabaty: hortensje, lilaki, śmiałek, miskant, sesleria (kuchnia z zaworkiem ręcznym)", kind=drip, area=f"{z['wet']:.0f} m²", q=z["wet"] * Q_DRIP / 1000, rate=Q_DRIP,
                     minutes=2 * ET_BED / Q_DRIP * 60, every="co 2. dzień", L=max(plen(M["S3"][:1]), plen(M["S3"][1:2]))))
-    out.append(dict(sec="S4", name="sucholubne w gaju, rabacie płd. i zach.: ostnica, szałwia, kosodrzewina", kind=drip, area=f"{z['dry']:.0f} m²", q=z["dry"] * Q_DRY / 1000, rate=Q_DRY,
+    out.append(dict(sec="S4", name="sucholubne w gaju, rabacie płd. i zach.: preriowiec, szałwia, kosodrzewina", kind=drip, area=f"{z['dry']:.0f} m²", q=z["dry"] * Q_DRY / 1000, rate=Q_DRY,
                     minutes=90, every="1 × w tygodniu", L=plen(M["S4"][:1])))
     out.append(dict(sec="S5", name=f"drzewa ({z['trees']} szt.) i żywopłot ({z['hedge']:.0f} m)", kind="pętle i 2 linie kroplujące", area=f"{z['hedge']:.0f} m + {z['trees']} szt.",
                     q=(z["hedge"] * Q_HEDGE + z["trees"] * Q_TREE) / 1000, rate=0.0, minutes=100, every="2 × w tygodniu", L=max(plen(M["S5"][:1]), plen(M["S5"][2:3]))))
-    out.append(dict(sec="S6", name="jadalne: 3 skrzynie, szklarnia, truskawki, borówki (osobny zawór ręczny); winorośl (zawór ręczny, tylko 2 pierwsze lata i susza)", kind=drip, area=f"{z['veg']:.0f} m² + {z['fruit'] + z['vine']:.0f} m rzędów",
-                    q=(z["veg"] * Q_VEG + (z["fruit"] + z["vine"]) * Q_FRUIT) / 1000, rate=Q_VEG, minutes=20, every="codziennie", L=plen(M["S6"][:1])))
+    out.append(dict(sec="S6", name="jadalne: 3 skrzynie, szklarnia, truskawki, borówki (osobny zawór ręczny)", kind=drip, area=f"{z['veg']:.0f} m² + {z['fruit']:.0f} m rzędów",
+                    q=(z["veg"] * Q_VEG + z["fruit"] * Q_FRUIT) / 1000, rate=Q_VEG, minutes=20, every="codziennie", L=plen(M["S6"][:1])))
     for r in out:
         r["loss"] = hw_loss(r["q"], r["L"] - L40) + hw_loss(r["q"], L40, 34.0) if r["sec"] == "S2" else hw_loss(r["q"], r["L"])
         head = 2.8 if r["sec"] in ("S1", "S2") else 1.5
@@ -226,7 +224,7 @@ def one_drip():
     """Wariant odrzucony: jedna sekcja kroplująca (jak w rev. F) — przepływ i skutek dla roślin sucholubnych."""
     z = drip_zones()
     q = ((z["wet"] + z["dry"]) * Q_DRIP + z["hedge"] * Q_HEDGE + z["trees"] * Q_TREE) / 1000
-    return q, 2 * ET_BED * 7 / 2, 90 / 60 * Q_DRY          # m³/h; mm/tydzień, które dostałaby szałwia i ostnica; ile dostają w S4
+    return q, 2 * ET_BED * 7 / 2, 90 / 60 * Q_DRY          # m³/h; mm/tydzień, które dostałaby szałwia i preriowiec; ile dostają w S4
 
 
 def water_day(secs):

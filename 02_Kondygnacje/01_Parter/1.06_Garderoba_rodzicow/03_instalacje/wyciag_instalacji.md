@@ -27,5 +27,5 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 |---|---|---|---|---|---|
 | `W-1.06` | Wywiew | 20 | 1 szt. | 16600, -12300 | Wywiew garderoby master |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. J, czeka na akceptację (0 punktów)
+## 5. Połączenia z terenem i ogrodem — E6 rev. K, czeka na akceptację (0 punktów)
 _Brak przyłączy terenu w tym pomieszczeniu._

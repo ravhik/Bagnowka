@@ -1,0 +1,92 @@
+# ha_automatyzacje.yaml — WYGENEROWANE z Srodowisko/dane (narzedzia/automatyka.py). Nie edytować ręcznie: zmienić dane i wygenerować ponownie.
+# Dołączyć w Home Assistant: automation: !include ha_automatyzacje.yaml. Nazwy encji sprawdzić po adopcji urządzeń.
+- id: gong_domofonu
+  alias: 'Domofon: gong w kuchni i na tarasie, telefony'
+  mode: restart
+  description: P-233. Nazwy encji i pliki dźwięku ustawić po doborze stacji i czytnika.
+    Muzyka powinna wrócić po gongu, sprawdzić na wzmacniaczach WiiM. W nocy (założenie
+    22–7) tylko panel i telefony.
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.furtka_dzwonek
+    to: 'on'
+    id: furtka
+  - trigger: state
+    entity_id: binary_sensor.drzwi_dzwonek
+    to: 'on'
+    id: drzwi
+  actions:
+  - event: dzwonek_domofonu
+    event_data:
+      miejsce: '{{ trigger.id }}'
+  - action: notify.domownicy
+    continue_on_error: true
+    data:
+      title: Domofon
+      message: '{{ ''Ktoś dzwoni do furtki'' if trigger.id == ''furtka'' else ''Ktoś
+        dzwoni do drzwi'' }}'
+  - if:
+    - condition: time
+      after: 07:00:00
+      before: '22:00:00'
+    then:
+    - action: media_player.play_media
+      continue_on_error: true
+      target:
+        entity_id:
+        - media_player.wiim_kuchnia
+        - media_player.wiim_taras
+      data:
+        announce: true
+        media_content_type: music
+        media_content_id: media-source://media_source/local/gong_{{ trigger.id }}.mp3
+- id: nastroj_j1
+  alias: 'Nastrój: lampa nad stołem razem z LED kuchni'
+  mode: restart
+  triggers:
+  - trigger: event
+    event_type: esphome.nastroj_jadalni
+  actions:
+  - if:
+    - condition: template
+      value_template: '{{ trigger.event.data.stan == ''on'' }}'
+    then:
+    - action: light.turn_on
+      target:
+        entity_id: light.dim2_o1_j1
+      data:
+        brightness_pct: 60
+    else:
+    - action: light.turn_off
+      target:
+        entity_id: light.dim2_o1_j1
+- id: wietrzenie_auto
+  alias: 'Wietrzenie: wilgotność lub CO₂ w strefie dziennej'
+  mode: single
+  description: TH03. Progi 65 % i 1000 ppm to założenie, ustawić po pierwszych tygodniach.
+    Moduł kończy wietrzenie sam po 30 min; sprawdzenie co 30 min przedłuża je, gdy
+    powietrze nadal jest złe.
+  triggers:
+  - trigger: numeric_state
+    entity_id: sensor.th03_wilgotnosc
+    above: 65
+    for: 00:03:00
+  - trigger: numeric_state
+    entity_id: sensor.th03_co2
+    above: 1000
+    for: 00:05:00
+  - trigger: time_pattern
+    minutes: /30
+  conditions:
+  - condition: or
+    conditions:
+    - condition: numeric_state
+      entity_id: sensor.th03_wilgotnosc
+      above: 65
+    - condition: numeric_state
+      entity_id: sensor.th03_co2
+      above: 1000
+  actions:
+  - action: switch.turn_on
+    target:
+      entity_id: switch.r_aut_io1_wietrzenie_rekuperator_na_3_biegu

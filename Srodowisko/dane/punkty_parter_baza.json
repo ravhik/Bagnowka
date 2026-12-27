@@ -3297,13 +3297,13 @@
       1130,
       -9340,
       920,
-      "IO3.DI01",
+      "RG/IO1.DI10",
       "— (SELV 24 V z PS24)",
       "C454",
       "Wodomierz główny z nadajnikiem impulsów — zestaw wodomierzowy przyłącza wody, wnęka w narożniku płd.-wsch. [rev2]",
       "RG",
       "T1 / rev2 do uzgodnienia",
-      "Nadajnik impulsów wg typu wodomierza dostawcy wody; kabel do RG-A, moduł IO3"
+      "Nadajnik impulsów wg typu wodomierza dostawcy wody; kabel do RG-A, moduł RG/IO1"
     ],
     "ZA08": [
       "1.14",
@@ -3879,6 +3879,20 @@
       "P-216",
       "P-161"
     ],
+    "GN92": [
+      "1.10",
+      "G",
+      11525,
+      -10500,
+      300,
+      "—",
+      "RA-Q05",
+      "D-GN92",
+      "Podwójne gniazdo jadalni pod panelem HA1: odkurzacz, laptop, choinka",
+      "R-AUT",
+      "P-268",
+      "P-268"
+    ],
     "GN85": [
       "1.09",
       "G",
@@ -4249,7 +4263,7 @@
       13915,
       -5881,
       300,
-      "K-3D ← IO1.DO10 i SATEL OUT7 (NC)",
+      "K-3D ← IO1.DO10 i SATEL OUT12 (NC)",
       "RPral-Q17",
       "C474",
       "2P+Z sterowane — drukarka 3D, we wnęce M1 obok drukarki (nie za nią), oznaczone",
@@ -4347,7 +4361,7 @@
       1620,
       -9340,
       1240,
-      "IO3.DO09 przez separację",
+      "RG/IO1.DO03 przez separację",
       "RG-Q18",
       "C334",
       "Dolewka z przerwą powietrzną przy ZD. Odpływ sezonowy ZS1 osobno",

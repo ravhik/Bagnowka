@@ -30,7 +30,7 @@ def oczekuj(opis, T, nr, wyn, w_opisie=None):
 # stan wyjściowy (E6 rev. I, 2026-12-18): ustalenia KT-04, KT-10, KT-11, KT-13 poprawione — kontrole mają wynik OK
 for nr in ("KT-01", "KT-04", "KT-10", "KT-11", "KT-12", "KT-13"):
     oczekuj("stan bazy rev. I", T0, nr, "OK")
-oczekuj("arkusze E6: pismo < 1,8 mm wykryte (otwarte odstępstwo od standardu rysunków)", T0, "KT-16", "UWAGA", "mniejsze")
+oczekuj("standardy ogrodu = domu, pismo na arkuszach ≥ 1,8 mm (rev. K)", T0, "KT-16", "OK")
 
 T = copy.deepcopy(T0)
 T["elektryka"]["punkty"]["SL4"]["xy"] = [15550, -26750]

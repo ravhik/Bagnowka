@@ -6,7 +6,7 @@ Rev. E (uwagi inwestora): światło roślin rozłożone równo po widocznym obwo
 bez reflektorów przy ślepej ścianie sypialni (graby G6–G9 usunięte); front: aleja przy dojściu, świdośliwa na tle ściany garażu.
 Rev. F (kreski inwestora): bez punktów w chodniku przy garażu (OG4.1–3) — zamiast nich 3 grzybki w rabacie zach. (OG6); kinkiety: 2 na ścianie
 wsch. (EL4, EL5), 1 na lamelach tarasu głównego (EL3), 1 między salonem a sypialnią (EL1); EL2 usunięty.
-Rev. G: oprawy przestawione do nowych grup roślin i hierarchia: 1. gaj brzozowy i świdośliwa Lamarcka (450 lm), 2. graby i 'Limelight' (300/200 lm),
+Rev. G: oprawy przestawione do nowych grup roślin i hierarchia: 1. gaj brzozowy (450 lm), 2. graby i 'Limelight' (300/200 lm),
 3. trawy i grzybki (150 lm); grab F3, kosodrzewiny i żywopłot celowo ciemne."""
 import math
 
@@ -61,16 +61,15 @@ for tid, dx, dy in (("B1", 60, 640), ("B2", 640, 60), ("B3", 640, 80)):
     _up(tid, _off(tid, dx, dy), 36.0, 450, 6, "SL2")
 for tid in ("G3", "G5"):
     _up(tid, _off(tid, 300, -620), 24.0, 300, 4, "SL3", el=80.0)
-# front: graby po obu stronach furtki (F1, F2), świdośliwa na dziedzińcu (cień korony na ścianie garażu), soliter na trawniku (najmocniejszy akcent)
+# front: graby po obu stronach furtki (F1, F2), świdośliwa na dziedzińcu (cień korony na ścianie garażu)
 _up("F1", _off("F1", 600, -450), 24.0, 300, 4, "RG-Q42", el=78.0)
 _up("F2", _off("F2", 0, -650), 24.0, 300, 4, "RG-Q42", el=78.0)
 _up("A1", _off("A1", 600, -650), 24.0, 300, 4, "RG-Q42", el=74.0)
-_up("A2", _off("A2", -550, 150), 36.0, 450, 6, "RG-Q42", el=78.0)
 # grupy hortensji i traw: lampa z boku grupy, wiązka wzdłuż rabaty — żywopłot zostaje ciemnym tłem
 GRASS = [(G._W(2480, -21750), 250.0, 62.0, 200, "SL3", "hortensje i miskant w poszerzonej rabacie zach. (widok z jacuzzi)"),
          (G._S(5700, 2050), 340.0, 50.0, 150, "SL2", "miskant w rabacie płd."),
          (G._S(8420, 1900), 0.0, 45.0, 200, "SL2", "'Limelight' — grupa w osi salonu, od zach."), (G._S(12420, 2150), 180.0, 45.0, 200, "SL4", "'Limelight' — grupa w osi salonu, od wsch."),
-         (G._E(1350, -17980), 95.0, 50.0, 150, "SL4", "hortensje i kosodrzewina w rabacie wsch., przed winoroślą"), (G._E(1000, -20420), 290.0, 40.0, 150, "SL4", "szpaler winorośli, światło wzdłuż rzędu; widok z salonu i sypialni")]
+         (G._E(1350, -17980), 95.0, 50.0, 150, "SL4", "hortensje i kosodrzewina w rabacie wsch."), (G._E(1000, -20420), 290.0, 40.0, 150, "SL4", "miskant i hortensje na końcu rabaty wsch.; widok z salonu i sypialni")]
 for i, (xy, az, el, lm, c, why) in enumerate(GRASS, 1):
     add(f"OG2.{i}", "OG2", "mały reflektor na szpilce 36°, wiązka wzdłuż rabaty", xy, 100, lm, 3, why, c, beam=36.0, az=az, el=el)
 for i, (xy, (why, c)) in enumerate(zip(G.OG5_XY, [("rabata przed oknem kuchni", "SL3"), ("plac zabaw / palenisko, od brzóz", "SL2"),
@@ -93,7 +92,7 @@ def ring(views=(("salon (HS O5)", (11480, G.Y_S2)), ("stół pod pergolą", (410
 GROUPS = {  # grupa sterowana: (nazwa, elementy)
     "LB": ("LED nad bramą garażową", ["LB"]), "LW": ("LED we wnęce wejściowej", ["LW"]), "DOJ": ("dojście i chodnik", ["OG1", "OG4", "OG6"]),
     "EL": ("kinkiety od ogrodu", ["EL"]), "ELW": ("kinkiety na ścianie wsch.", ["ELW"]), "PG1": ("LED pergoli", ["PG1"]), "PG2": ("reflektory stołu", ["PG2"]), "GIR": ("girlanda", ["GIR"]),
-    "DRO": ("drzewa w ogrodzie", ["OG3 brzozy, graby"]), "DRF": ("graby i świdośliwy od frontu", ["OG3 graby F, świdośliwy"]), "TRA": ("hortensje, trawy i grzybki", ["OG2", "OG5"]), "SZK": ("szklarnia", ["SZK"])}
+    "DRO": ("drzewa w ogrodzie", ["OG3 brzozy, graby"]), "DRF": ("graby i świdośliwa od frontu", ["OG3 graby F, świdośliwa"]), "TRA": ("hortensje, trawy i grzybki", ["OG2", "OG5"]), "SZK": ("szklarnia", ["SZK"])}
 SCENES = [  # nazwa, kiedy, {grupa: %}
     ("Zmierzch", "codziennie od zmierzchu do 22:30", dict(LB=20, LW=40, DOJ=40, ELW=20, DRO=30, DRF=40, TRA=30, SZK=25)),
     ("Powrót", "ruch na podjeździe / otwarcie bramy, 3 min", dict(LB=60, LW=100, DOJ=100, ELW=40, DRF=40)),
@@ -112,7 +111,7 @@ VIEWERS = [  # punkty widza: okna domu, siedzący na tarasie i w jacuzzi, paleni
     ("sąsiad płd.", (8000, G.yS(8000) - 4000), 1600), ("sąsiad płd. piętro", (8000, G.yS(8000) - 4000), 4500),
     ("sąsiad wsch.", (G.xE(-15000) + 5500, -15000), 1600), ("sąsiad wsch. piętro", (G.xE(-15000) + 5500, -15000), 4500),
     ("sąsiad zach. przy gaju", (G.xW(-30000) - 4000, -30000), 1600), ("sąsiad zach. przy gaju, piętro", (G.xW(-30000) - 4000, -30000), 4500),
-    ("sąsiad wsch. przy szklarni", (G.xE(-31000) + 5500, -31000), 1600), ("sąsiad wsch. przy winorośli", (G.xE(-21000) + 4000, -21000), 1600), ("sąsiad wsch. przy winorośli, piętro", (G.xE(-21000) + 4000, -21000), 4500), ("przechodzień na ulicy", (13000, G.YN + 2500), 1600),
+    ("sąsiad wsch. przy szklarni", (G.xE(-31000) + 5500, -31000), 1600), ("sąsiad wsch. przy końcu rabaty", (G.xE(-21000) + 4000, -21000), 1600), ("sąsiad wsch. przy końcu rabaty, piętro", (G.xE(-21000) + 4000, -21000), 4500), ("przechodzień na ulicy", (13000, G.YN + 2500), 1600),
     ("podest wejściowy", (10675, -3000), 1600), ("dojście przy furtce", (10675, 6500), 1600), ("dojście przy ławce", (10675, -800), 1600), ("siedzący na ławce", (12600, -825), 1150),
     ("okno pokoju 1.04", (15150, G.Y_104), 1600)]
 
@@ -259,7 +258,7 @@ _DO_SL3 = _w_domu(G.CABLES["K-SL3"][0], 3.0) + _po_trasie("K-SL3")
 _DO_SL4 = _w_domu(G.CABLES["K-Z"][0], 3.0) + _po_trasie("K-Z", (-2700, -6500)) + _po_trasie("K-P")
 FEED = {  # A — kabel 24 V z zasilacza ZAS-G1 w RG: (długość [m], koniec, rodzaj kabla, opis trasy)
     "K24-ZACH": (_w_domu(G.CABLES["K-Z"][0], 3.0) + _po_trasie("K-Z", (-2700, -5600)) + _po_trasie("K-OG6"), G.CABLES["K-OG6"][-1], "YKY", "RG → przepust K-Z → K-OG6 → rabata zach. (x −3,90)"),
-    "K24-F": (_w_domu(G.CABLES["K-F"][0]) + _po_trasie("K-F", (11700, -1900)), (11700, -1900), "YKY", "RG → przez dom do przepustu K-F we wnęce → K-F, K-F2, K-F3 (front)"),
+    "K24-F": (_w_domu(G.CABLES["K-F"][0]) + _po_trasie("K-F", (11700, -1900)), (11700, -1900), "YKY", "RG → przez dom do przepustu K-F we wnęce → K-F, K-F2 (front)"),
     "K24-EL1": (_w_domu((13250, G.Y_S2)), (13250, G.Y_S2), "YDY", "RG → przez dom do kinkietu EL1 (ściana płd. salonu)"),
     "K24-ELW": (_w_domu((G.X_E2, -8750)), (G.X_E2, -8750), "YDY", "RG → przez dom do ściany wsch. (EL4, EL5)"),
     "K24-LB": (_w_domu((3230, G.Y_GN - 50), 3.0), (3230, G.Y_GN - 50), "YDY", "RG → garaż → środek profilu LB w nadprożu bramy"),
@@ -274,7 +273,7 @@ LZ = {  # C — zasilacz lokalny IP67 + wzmacniacz PWM przy oprawach: (miejsce, 
 
 
 def ctrl(l):
-    """Grupa sterowana oprawy (e6_osw.GROUPS): DOJ = OG1 + OG4 + OG6, DRO = brzozy i graby zach., DRF = graby F i świdośliwy, TRA = OG2 + OG5."""
+    """Grupa sterowana oprawy (e6_osw.GROUPS): DOJ = OG1 + OG4 + OG6, DRO = brzozy i graby zach., DRF = graby F i świdośliwa, TRA = OG2 + OG5."""
     g = l["grp"]
     if g in ("OG1", "OG4", "OG6"):
         return "DOJ"

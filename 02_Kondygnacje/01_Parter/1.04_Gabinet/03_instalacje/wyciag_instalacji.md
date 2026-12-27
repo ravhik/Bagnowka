@@ -11,7 +11,7 @@
 | `G1` | L | 15770, -5569, 2800 | SUFIT | RPral | RPral-Q01 / DIM2.O1 (SW1 ← IO1.DO06) | Oprawa centralna Ø 600, ściemniana, 3000 K, ≥ 5000 lm (puszka w stropie przed betonowaniem) |
 | `G5` | L | 13915, -4224, 2180 | E | RPral | RPral-Q02 / PWM2.CH8 | Wypust 24 V za wieńcem witryny → 6 profili LED pod półkami (≈ 35 W) |
 | `G6` | L | 13915, -4774, 400 | E | RPral | RPral-Q01 / IO1.DO11 | Wypust 230 V w komodzie M3 → zasilacz 24 V 30 W za rewizją → LED halo zabudowy TV |
-| `GN3D` | G | 13915, -5881, 300 | E | RPral | RPral-Q17 / K-3D ← IO1.DO10 i SATEL OUT7 (NC) | 2P+Z sterowane — drukarka 3D, we wnęce M1 obok drukarki (nie za nią), oznaczone |
+| `GN3D` | G | 13915, -5881, 300 | E | RPral | RPral-Q17 / K-3D ← IO1.DO10 i SATEL OUT12 (NC) | 2P+Z sterowane — drukarka 3D, we wnęce M1 obok drukarki (nie za nią), oznaczone |
 | `GN51` | G | 13915, -5824, 1350 | E | RPral | RPral-Q08 / — | RTV 3 × 2P+Z (ramka pozioma) w wycięciu zabudowy, obok uchwytu TV |
 | `GN53` | G | 15166, -7354, 300 | N | RPral | RPral-Q08 / — | 2P+Z ogólne przy wejściu (odkurzacz, sprzątanie, dodatkowy odbiornik) — jedyne gniazdo bez mebla przed sobą |
 | `GN7` | G | 17425, -3784, 300 | S | RPral | RPral-Q08 / — | 4 × 2P+Z w ramce POZIOMEJ 303 × 90 na ścianie za biurkiem → listwa w koszu kablowym, napęd biurka, 2 wolne |
@@ -47,7 +47,7 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 |---|---|---|---|---|---|
 | `N-1.04` | Nawiew | 60 | 2 szt. | 15150, -4800 | Przed oknem O4, 0,99 m od oprawy G1, strumień na szybę; otwór Ø150 w płycie przed betonowaniem (P-164, IS-1.04) |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. J, czeka na akceptację (2 punkty)
+## 5. Połączenia z terenem i ogrodem — E6 rev. K, czeka na akceptację (2 punkty)
 > Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
 
 | ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |

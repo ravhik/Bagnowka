@@ -1,6 +1,6 @@
 # Generator ogrodu E6 i połączenie ogród ↔ dom
 
-Model i generator koncepcji ogrodu **E6 rev. J** (2026-12-18; rev. H z 2026-12-12 + poprawki koordynacji ogród ↔ dom rev. I + zasilanie LED wg reguły D2 domu rev. J), przeniesione 2026-12-18 z
+Model i generator ogrodu **E6 rev. K** (2026-12-27, zaakceptowany; zmiany J → K w `e6_kosz.CHANGES`), przeniesione 2026-12-18 z
 `C:\Projects\Bagnowka_Archiwum\v1_przed_restrukturyzacja\Projekt wnetrz\_generator` (pliki `e6*.py`, `src.py`, `wlib.py`, `qa_overlap.py`).
 Zmiany przy przenoszeniu — wyłącznie ścieżki i składanie PDF:
 
@@ -29,22 +29,19 @@ opublikowane PDF, DWG i obrazy to pliki wydania rev. H (sumy SHA-256 = archiwum)
 
 **Rev. J (2026-12-18):** zasilanie LED wg reguły D2 domu (Specyfikacja elektryki v1) — `e6_osw.FEED` (A: kable 24 V z ZAS-G1 w RG, ≤ 3×2,5 mm², ΔU ≤ 3 %), `e6_osw.LZ` (C: zasilacz lokalny IP67 + wzmacniacz PWM w słupkach SL2–SL4 i przy pergoli, sygnał Cat.6 z RG, 230 V z RG-Q12 przez RG/IO1.DO05, obciążenie ≤ 60 %); `zasilanie_24v()` podaje też spadek, gdyby oprawy zasilić z RG kablem 3×2,5 (uzasadnienie). Kontrola: KT-16, punkt „reguła D2”.
 
-Nie zrobione w rev. I i J: wizualizacje (84) z rev. H — `e6_viz.py` wymaga Pythona z modułem `bpy` (brak w `Srodowisko/.venv`); pismo na arkuszach < 1,8 mm (KT-16, UWAGA).
+**Rev. K (2026-12-27):** bez winorośli i drzewa przed 1.04 (usunięte `e6_wino.py`, `e6_fwar.py`), preriowiec zamiast ostnicy, arkusze z `wlib.DRUK_A0` drukowane na A0, pozostałe napisy podniesione do 1,8 mm (`wlib.hmin`), druk skryptem `e6_druk.py`, wizualizacje w Blenderze 5.2 na karcie graficznej.
 
 ## Łańcuch (pełna przebudowa ogrodu)
 
 Uruchamiać z tego katalogu: `..\..\.venv\Scripts\python.exe -X utf8 <moduł>.py`.
 
-1. `e6.py` — model: strefy, nawierzchnie, rośliny, sieci, słupki, sondy + kontrole (PBC, S-01, K12, taras, wejście, plac zabaw EN 1176). Wariant frontu: zmienna `E6_FRONT=W1…W4` (domyślnie W1).
+1. `e6.py` — model: strefy, nawierzchnie, rośliny, sieci, słupki, sondy + kontrole (PBC, S-01, K12, taras, wejście, plac zabaw EN 1176).
 2. `e6_ros.py`, `e6_naw.py` (nawadnianie), `e6_osw.py` (oświetlenie, sceny), `e6_sun.py` (słońce).
-3. Arkusze DXF do `_build/ogrod/out/`: `e6_plan.py` (E6-01, 02, 03, 05, 06), `e6_det.py` (04), `e6_wej.py` (07), `e6_front.py` (08), `e6_rab.py` (09, 10), `e6_warz.py` (11, 12),
-   `python -c "import e6_fwar; e6_fwar.sheet_13()"` (13), `python -c "import e6_wino; e6_wino.sheet_14()"` (14).
+3. Arkusze DXF do `_build/ogrod/out/`: `e6_plan.py` (E6-01, 02, 03, 05, 06), `e6_det.py` (04), `e6_wej.py` (07), `e6_front.py` (08), `e6_rab.py` (09, 10), `e6_warz.py` (11, 12). Moduły są niezależne, można je uruchomić równolegle.
 4. `qa_overlap.py --lines` — kolizje opisów; musi dać 0.
-5. CADCraft MCP: DXF → DWG i PDF do `_build/ogrod/DWG`, `_build/ogrod/PDF` (nazwy jak w `e6_doc.SHEETS`), druk zawsze `fit: false`, A2.
-   Okna wydruku: E6-01…03, 05, 06 `[[-9110,-47828],[32890,11572]]` 1:100 pion (`landscape: false`); E6-04 A2 poziomo 1:50;
-   E6-09 `[[2750,-38650],[17600,-28150]]` 1:25; E6-10 `[[-7100,-39100],[22600,-18100]]`; E6-11 `[[11500,-37900],[41200,-16900]]`;
-   E6-12 `[[0,1000],[29700,22000]]`; E6-13 i E6-14 `[[-1200,-18200],[28500,2800]]` 1:50 poziomo. Okna pozostałych arkuszy wypisują moduły (ostatnia linia wyjścia).
-6. `e6_viz.py <widok> <rok>` — wizualizacje (bpy, CPU, 1–2,5 min/obraz) do `_build/ogrod/out/viz`. Wymaga Pythona z pakietem `bpy` — w `Srodowisko/.venv` go nie ma.
+5. `e6_druk.py [E6-01 …]` — CADCraft MCP: DXF → DWG i PDF do `_build/ogrod/DWG`, `_build/ogrod/PDF`; okno z obrysu arkusza, `fit: false`, A0 dla `wlib.DRUK_A0`, reszta A2.
+6. `blender.exe -b -P e6_viz_blender.py -- 01:10,02:10` — wizualizacje do `_build/ogrod/out/viz` (GPU, ok. 35 s/obraz). Ustawić `BLENDER_USER_RESOURCES` na pusty katalog:
+   bez tego Blender przy starcie z ustawieniami fabrycznymi odinstalowuje i odtwarza biblioteki dodatku Bonsai.
 7. `e6_spojnosc.py` — model ↔ CSV ↔ DXF; musi dać „wszystko zgodne”.
 8. `e6_doc.py` — CSV, podglądy, opis HTML → PDF (Edge headless) i `_build/ogrod/E6_ogrod.pdf`.
 9. Publikacja: `Srodowisko\.venv\Scripts\python.exe -X utf8 Srodowisko\narzedzia\pt2\scal_dom.py --publikuj --tylko-ogrod`

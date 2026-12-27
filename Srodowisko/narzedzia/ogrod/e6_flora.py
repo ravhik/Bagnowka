@@ -247,74 +247,6 @@ def obelisk(name, mats, seed, h, w, season):
     return tree_mesh(name, mats, seed, h, w, 5, (2, 7), .6, lev, .06, int(9000 + 2500 * h), (112, 142, 82), (96, 86, 80), .020, env, season, .12, 0.0)
 
 
-def lamarck(name, mats, seed, h, w, season):
-    zb = min(1.4, .28 * h)
-    env = lambda z: w / 2 * math.sqrt(max(.04, 1 - ((z / h - .62) / .46) ** 2)) * .8 if z > zb else .0
-    lev = [dict(n=14, ang=48, L=6.0, up=.5, wob=.5, seg=4, start=.28, r=.02), dict(n=6, ang=45, L=.2 * w, up=.25, wob=.7, seg=3, start=.25, r=.007), dict(n=5, ang=45, L=.22, up=.1, wob=.7, seg=2, start=.2, r=.003)]
-    return tree_mesh(name, mats, seed, h, w, 6, (8, 19), zb, lev, .062, int(12000 + 4200 * w * h / 3), (122, 146, 78), (98, 88, 80), .012 * h + .006, env, season, .16, 0.0)
-
-
-def robin(name, mats, seed, h, w, season):
-    """Świdośliwa 'Robin Hill': wielopniowa, korona owalna, wzniesiona (węższa od Lamarcka)."""
-    zb = min(1.2, .26 * h)
-    env = lambda z: w / 2 * math.sqrt(max(.04, 1 - ((z / h - .58) / .46) ** 2)) * .85 if z > zb else .0
-    lev = [dict(n=14, ang=32, L=.34 * w, up=.7, wob=.4, seg=4, start=.26, r=.017), dict(n=6, ang=40, L=.2 * w, up=.35, wob=.6, seg=3, start=.25, r=.006), dict(n=5, ang=45, L=.2, up=.15, wob=.7, seg=2, start=.2, r=.003)]
-    return tree_mesh(name, mats, seed, h, w, 4, (4, 11), zb, lev, .05, int(9000 + 4000 * w * h / 3), (126, 150, 88), (98, 88, 80), .011 * h + .005, env, season, .16, 0.0)
-
-
-def vine(name, mats, seed, h, w, season):
-    """Winorośl, Guyot pojedynczy: pień do 0,6 m, łoza pozioma na drucie 0,70 (wzdłuż osi Y, długość w), 8 pionowych pędów do wysokości h, grona przy dolnym drucie."""
-    rng = np.random.default_rng(seed)
-    g = Geo()
-    bark = srgb((104, 82, 62))
-    P = np.array([[0, -.04, 0], [.012, -.02, .2], [-.008, 0, .42], [0, .02, .62]])
-    g.tubes(P[:-1], P[1:], .016, .014, bark, 7, 1)
-    young = h < 1.0
-    zc = .70
-    if not young:
-        c = np.array([[0, .02 + (w * .86) * t, .62 + (zc - .62) * min(1, t * 4)] for t in np.linspace(0, 1, 9)])
-        c[:, 1] -= .05
-        g.tubes(c[:-1], c[1:], .007, .005, bark, 6, 1)
-    ns = 3 if young else 9
-    y0 = np.linspace(-.05, w * .84, ns) if not young else np.zeros(ns)
-    tops = np.stack([rng.normal(size=ns) * .05, y0 + rng.normal(size=ns) * .04, np.full(ns, h) * rng.uniform(.93, 1.03, ns)], 1)
-    base = np.stack([np.zeros(ns), y0, np.full(ns, .45 if young else zc)], 1)
-    g.tubes(base, tops, .0042, .002, srgb((142, 116, 78) if season == "zima" else (122, 138, 74)), 5, 3)
-    if season == "zima":
-        return g.mesh(name, mats)
-    nl = 26 if young else 34
-    t = np.tile(np.linspace(.02, 1.0, nl), ns) + rng.normal(size=ns * nl) * .01
-    k = np.repeat(np.arange(ns), nl)
-    q = base[k] * (1 - t[:, None]) + tops[k] * t[:, None]
-    m = len(q)
-    s = np.where(rng.uniform(size=m) < .5, -1.0, 1.0)
-    out = np.stack([s * rng.uniform(.5, 1, m), rng.normal(size=m) * .7, rng.uniform(-.1, .4, m)], 1)
-    q = q + nrm(out) * rng.uniform(.03, .16, (m, 1))
-    q[:, 2] = np.minimum(q[:, 2], h + .02)
-    keep = (q[:, 2] > (.3 if young else .88)) | (rng.uniform(size=m) < .35)                # strefa gron odsłonięta
-    q, s, out = q[keep], s[keep], out[keep]
-    m = len(q)
-    N = np.stack([s * .9, rng.normal(size=m) * .35, rng.uniform(.2, .7, m)], 1)
-    col = vary(rng, m, (112, 146, 64), .2)
-    L = .105 * rng.uniform(.75, 1.2, m)
-    for a in (-.85, 0, .85):                                   # liść trójklapowy
-        D = np.stack([s * .25 * math.cos(a), np.full(m, math.sin(a)), np.full(m, -math.cos(a) * .8)], 1)
-        g.leaves(q, D + out * .15, N, L * (1.0 if a == 0 else .85), L * .78, col, 0, .1)
-    if not young:
-        ng = 14
-        yy = rng.uniform(0, w * .84, ng)
-        for i in range(ng):
-            c0 = np.array([rng.choice([-1, 1]) * rng.uniform(.02, .06), yy[i], zc + rng.uniform(.02, .14)])
-            nb = 70
-            z = rng.uniform(0, 1, nb)
-            r = .034 * (1 - z) ** .6 + .006
-            a = rng.uniform(0, 6.283, nb)
-            pb = c0 + np.stack([r * np.cos(a), r * np.sin(a), -z * .15], 1)
-            for _ in range(3):
-                g.florets(pb, rng.normal(size=(nb, 3)), .0085, vary(rng, nb, (206, 208, 124), .1), 2)
-    return g.mesh(name, mats)
-
-
 def shoots(g, rng, P, D, L, n_needles, nl, col0, col1, snow=0.0, mat=0, nw=.0022):
     """Pędy iglaste: oś + igły spiralnie."""
     m = len(P)
@@ -449,7 +381,7 @@ def sesleria(name, mats, seed, h, w, season):
 
 
 def feather(name, mats, seed, h, w, season):
-    """Ostnica 'Pony Tails': bardzo cienkie źdźbła, jasne, pochylone w jedną stronę."""
+    """Preriowiec: cienkie źdźbła, jasne, pochylone w jedną stronę."""
     rng = np.random.default_rng(seed)
     g = Geo()
     n = int(520 * max(.3, w / .4))

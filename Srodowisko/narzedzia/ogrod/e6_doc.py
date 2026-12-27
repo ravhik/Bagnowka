@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""E6 — opis projektu ogrodu rev. H (HTML → PDF) + scalenie z arkuszami E6-01…E6-14; CSV: rośliny, nasadzenia ze współrzędnymi, elementy, nawadnianie, zraszacze,
+"""E6 — opis projektu ogrodu rev. K (HTML → PDF) + scalenie z arkuszami E6-01…E6-12; CSV: rośliny, nasadzenia ze współrzędnymi, elementy, nawadnianie, zraszacze,
 oświetlenie, gniazda i krany, bilans, materiały, kosztorys, harmonogram, pielęgnacja, rejestry zmian. Liczby z modeli e6.py, e6_ros.py, e6_naw.py, e6_osw.py, e6_sun.py, e6_kosz.py;
 wizualizacje z e6_viz.py."""
 import csv
@@ -14,7 +14,6 @@ from shapely.geometry import Point, Polygon
 
 import e6 as G
 import e6_front as FR
-import e6_fwar as FW
 import e6_kosz as K
 import e6_naw as N
 import e6_osw as O
@@ -23,25 +22,22 @@ import e6_rab as RB
 import e6_ros as RO
 import e6_sun as SUN
 import e6_warz as W
-import e6_wino as WN
 import qa_overlap as QA
 import src
 
 OUT = src.OUTP
-SHEETS = [("E6-01", "E6-01_Plan_zagospodarowania_ogrodu", "Plan zagospodarowania 1:100, wstawka: palenisko później"),
-          ("E6-02", "E6-02_Plan_nasadzen", "Plan nasadzeń 1:100: granice grup, kody, liczby sztuk, zestawienie wg rabat"),
-          ("E6-03", "E6-03_Sondy_i_sieci", "Koordynacja instalacji podziemnych 1:100"),
+SHEETS = [("E6-01", "E6-01_Plan_zagospodarowania_ogrodu", "Plan zagospodarowania 1:50 (A0), wstawka: palenisko później"),
+          ("E6-02", "E6-02_Plan_nasadzen", "Plan nasadzeń 1:50 (A0): granice grup, kody, liczby sztuk, zestawienie wg rabat"),
+          ("E6-03", "E6-03_Sondy_i_sieci", "Koordynacja instalacji podziemnych 1:50 (A0)"),
           ("E6-04", "E6-04_Detale_ogrodu", "Detale wykonawcze: ogrodzenia, tarasik, taras pod pergolą, śmietnik, słupek, LED wnęki"),
-          ("E6-05", "E6-05_Nawadnianie", "Nawadnianie: 6 sekcji, 32 zraszacze, linie kroplujące 1:100"),
-          ("E6-06", "E6-06_Oswietlenie_gniazda_krany", "Oświetlenie, sceny, gniazda, słupki, krany, pergola 1:100"),
-          ("E6-07", "E6-07_Strefa_wejscia", "Strefa wejścia: plan i przekroje 1:50"),
+          ("E6-05", "E6-05_Nawadnianie", "Nawadnianie: 6 sekcji, 32 zraszacze, linie kroplujące 1:50 (A0)"),
+          ("E6-06", "E6-06_Oswietlenie_gniazda_krany", "Oświetlenie, sceny, gniazda, słupki, krany, pergola 1:50 (A0)"),
+          ("E6-07", "E6-07_Strefa_wejscia", "Strefa wejścia: plan i przekroje 1:25 (A0)"),
           ("E6-08", "E6-08_Rosliny_na_froncie", "Rośliny na froncie: plan 1:50, widok 1:75, kalendarz"),
           ("E6-09", "E6-09_Rabata_poludniowa_i_zywoplot", "Rabata południowa i żywopłot: plan, widok i przekrój 1:25, porównanie gatunków, obrzeże"),
           ("E6-10", "E6-10_Brzozowy_zakatek", "Brzozowy zakątek: plac zabaw i palenisko 1:50, światło, korony, bezpieczeństwo"),
           ("E6-11", "E6-11_Warzywnik_i_jagodnik", "Warzywnik i jagodnik 1:50, detale 1:20, zbiory"),
-          ("E6-12", "E6-12_Przekroje_i_analiza_sezonowa", "Przekroje kompozycji 1:50 i 1:75, analiza sezonowa"),
-          ("E6-13", "E6-13_Front_warianty_drzewa", "Front: 4 warianty drzewa, odległości, widoki, dobór gatunku 1:100"),
-          ("E6-14", "E6-14_Winorosl", "Winorośl: słońce w 6 miejscach, szpaler, plon, konstrukcja 1:25")]
+          ("E6-12", "E6-12_Przekroje_i_analiza_sezonowa", "Przekroje kompozycji 1:50 i 1:75, analiza sezonowa")]
 esc = html.escape
 f1 = lambda v, n=1: f"{v:.{n}f}".replace(".", ",")
 xy = lambda p: f"({f1(p[0] / 1000, 2)}; {f1(p[1] / 1000, 2)})"
@@ -76,9 +72,9 @@ def register():
         ("WS", "ZO2", "kran przy grillu (słupek SL3)", f"{xy(G.ZO_OLD['ZO2'])} → {xy(G.ZO['ZO2'])}", "miejsce wskazane przez inwestora; także napełnianie jacuzzi"),
         ("WS", "ZO3", "kran przy szklarni (słupek SL4), deszczówka z pompy DZ-P", f"{xy(G.ZO_OLD['ZO3'])} → {xy(G.ZO['ZO3'])}", "miejsce wskazane przez inwestora; tabliczka „woda nie do picia”"),
         ("WS", "NAW", "studzienka 6 zaworów (rev. F: 4)", f"{xy(G.NAW_OLD)} → {xy(G.NAW)}, pokrywa 60 × 40", "rev. G: dwie nowe sekcje kroplujące (S4 sucholubne, S5 drzewa i żywopłot); przyłącze sprężarki na zimę"),
-        ("WS", "kanalizacja deszczowa przy drzewach", "rura Ø160 na odcinkach bliżej niż 2,5 m od pni (graby G1–G6, świdośliwy A1 i A2)", "PVC kielichowa → PE zgrzewana doczołowo, ok. 15 m", "rev. G: zamiast ekranów korzeniowych"),
+        ("WS", "kanalizacja deszczowa przy drzewach", "rura Ø160 na odcinkach bliżej niż 2,5 m od pni (graby G1–G6, świdośliwa A1)", "PVC kielichowa → PE zgrzewana doczołowo, ok. 15 m", "rev. G: zamiast ekranów korzeniowych"),
         ("WS", "S6, borówki", "osobny zawór ręczny", "podlewanie deszczówką; wodą z sieci tylko awaryjnie (twarda woda podnosi pH); rev. H: linia 5,5 m na miejscu malin", "kwaśne podłoże"),
-        ("WS", "S6, winorośl", "linia rozruchowa 2 × 7,4 m z zaworem ręcznym (nowa)", "rura PE 25 od końca linii borówek; S3 w rabacie wsch. skrócona do y −17,0", "rev. H: winorośl podlewana tylko 2 pierwsze lata i w suszy"),
+        ("WS", "S6, winorośl", "linia rozruchowa (rev. H–J)", "usunięta; S3 podlewa całą rabatę wsch.", "rev. K: bez winorośli, decyzja inwestora 26.12.2026 (P-224)"),
         ("WS", "DZ-P", "pompa w zbiorniku", f"punkt pracy {f1(N.PUMP_Q)} m³/h przy {f1(N.PUMP_H)} bar, filtr 120 mesh, regulator 1,5 bar dla sekcji kroplujących", "dysze rotacyjne potrzebują 2,8 bar"),
         ("WS", "kanalizacja sanitarna", "odcinek do zbiornika szczelnego", "PW IS x = 12,30 → wyjście x 11,90 prosto do y −2,70, skos 45° pod miejscem na ławkę, x 14,00 do szamba",
          "1,5 m od naroża ławy skrzydła wsch.; rev. F: x 13,80 → 14,00, żeby lilaki miały 1,0 m od rury"),
@@ -104,9 +100,9 @@ def register():
         ("WE", "LW", "LED we wnęce wejściowej (nowy)", "profil 5,3 m w podsufitce +2,30, 12 cm od lameli, 24 V", "RG-Q42; rev. I: zasilacz ZAS-G1 i kanał RG/PWM1.CH2 w RG"),
         ("WE", "OG1", "słupki 6 szt.", "→ 2 niskie słupki h 0,60 przy dojściu + 1 punkt OG4.4 w płycie na końcu chodnika", "żadnych słupków na trawniku; RG-Q42"),
         ("WE", "OG6", "oświetlenie chodnika przy garażu", "3 punkty w płytach (OG4.1–3) → 3 grzybki h 0,50 w rabacie zach.: " + ", ".join(xy(p) for p in G.OG6_XY), "rev. F (uwaga inwestora); RG-Q42, kabel w rabacie x −3,90"),
-        ("WE", "OG2", "oprawy rabat 8 szt.", "→ 6 małych reflektorów grup: " + ", ".join(f"{l['id']} {xy(l['xy'])}" for l in O.PTS if l["grp"] == "OG2") + "; 3 grzybki OG5, 24 V", "rev. H: OG2.5 i OG2.6 przy winorośli; rev. I: RG/PWM3.CH2 kablami 24 V do SL2–SL4"),
-        ("WE", "OG3", "reflektory drzew 6 szt.", "→ 9 reflektorów na szpilkach 24 V: 3 brzozy, 2 graby przy tarasie, 2 graby przy furtce, 2 świdośliwy", "rev. G: −1 (grab F3 ciemny); rev. H: OG3.9 przy świdośliwie " + xy(next(l["xy"] for l in O.PTS if l["id"] == "OG3.9")) + "; rev. I: ogród RG/PWM3.CH1 przez SL2–SL3, front RG/PWM1.CH4 kablem K24-F"),
-        ("WE", "K-F", "kabel opraw frontu", "wzdłuż wsch. krawędzi dojścia (x 11,70) i y 5,45 do grabu F3; pod dojściem do wyspy (K-F2) i do świdośliwy (K-F3) w rurach osłonowych", "rev. H: koniec K-F3 (16,45; 0,48)"),
+        ("WE", "OG2", "oprawy rabat 8 szt.", "→ 6 małych reflektorów grup: " + ", ".join(f"{l['id']} {xy(l['xy'])}" for l in O.PTS if l["grp"] == "OG2") + "; 3 grzybki OG5, 24 V", "rev. K: OG2.5 i OG2.6 w rabacie wsch. (miskant, hortensje); rev. I: RG/PWM3.CH2 kablami 24 V do SL2–SL4"),
+        ("WE", "OG3", "reflektory drzew 6 szt.", "→ 8 reflektorów na szpilkach 24 V: 3 brzozy, 2 graby przy tarasie, 2 graby przy furtce, świdośliwa na dziedzińcu", "rev. G: −1 (grab F3 ciemny); rev. K: OG3.9 usunięty razem z drzewem przed oknem 1.04; rev. I: ogród RG/PWM3.CH1 przez SL2–SL3, front RG/PWM1.CH4 kablem K24-F"),
+        ("WE", "K-F", "kabel opraw frontu", "wzdłuż wsch. krawędzi dojścia (x 11,70) i y 5,45 do grabu F3; pod dojściem do wyspy (K-F2) w rurze osłonowej", "rev. K: odcinek K-F3 usunięty"),
         ("WE", "SZK", "LED w kalenicy szklarni (nowy)", "3,2 m, 24 V ze słupka SL4", "szklarnia jako lampion"),
         ("WE", "sterowanie", "12 grup, 7 scen", "rev. I: 3 moduły boneIO ESP Dimmer LED gen2 w RG — PWM1: LB, LW, DOJ, DRF, ELW; PWM2: PG1, PG2, EL, GIR; PWM3: DRO, TRA, SZK (12 z 24 kanałów, rezerwa 37,5–62,5 %); RG/IO1.DO03–DO06 zwolnione", "rev. H: przekaźniki DO03–DO06 nie ściemniały, a sceny mają 5–60 % (KT-13); standard domu: LED 24 V na PWM boneIO, 230 V na Shelly"),
         ("WE", "DZ-P, DZ-S", "pompa i pływak", f"(−4,00; −16,00) → {xy(G.ZD_C)}", f"kable C316, C317: 21 → ok. {f1(kp + 4, 0)} m, pompa 3×4 mm²"),
@@ -122,7 +118,7 @@ def register():
         ("WK", f"pergola {f1((G.PERGOLA.bounds[2] - G.PERGOLA.bounds[0]) / 1000, 2)} × {f1((G.PERGOLA.bounds[3] - G.PERGOLA.bounds[1]) / 1000, 2)}", "belka na ścianie kuchni i jadalni nad nadprożami +2,30, naroże salonu, 4 słupy", "konsole termoizolacyjne; stopy 40 × 40 × 90", "w rev. C było 8,05 m; nośność, mostki termiczne, obciążenie śniegiem"),
         ("WK", "pole pod jacuzzi", "płyta C20/25 12 cm pod wspornikami", "obciążenie ≈ 4 kN/m²", "sprawdzenie konstruktora"),
         ("WK", "nadproże bramy i podsufitka wnęki", "bruzda na profil LED 3 × 3 cm + przepust kabla", "przed tynkowaniem", "bez osłabienia nadproża: bruzda tylko w ociepleniu"),
-        ("WK", "szpaler winorośli", "3 słupki 60 × 40 × 3 (nowe)", "wbijane 0,80 m, 0,45 m od granicy, nad stopą podmurówki oporowej (wierzch stopy −0,95 m)", "nie wbijać głębiej; wykonać po sondach PC (4,06 m od SG3)"),
+        ("WK", "szpaler winorośli", "3 słupki 60 × 40 × 3 (rev. H–J)", "usunięty", "rev. K: bez winorośli, decyzja inwestora 26.12.2026 (P-224)"),
         ("WK", "ZG, szklarnia", "posadowienie", "ZG 6,25 m przy granicy na wkrętach gruntowych (0,65 m od przyłącza wody): domek gospodarczy 2,05, drewutnia 2,20, wiata śmietnika 2,00; szklarnia na cokole, 1,0 m od ZD", "rev. F: nowy podział długości"),
         ("WK", "huśtawka i wieża", "zestaw ogrodowy na kotwach", "podpory ≥ 4,0 m od sondy SG1; belka h 2,10", "kotwy wg producenta, po wykonaniu sond i nasypu")]
     # --- rev. I (2026-12-18): obrys budynku wg PW K, ściemnianie wg standardu domu, przepusty (KT-04…KT-13) — dopisane na końcu, numery rev. H bez zmian
@@ -146,6 +142,8 @@ def register():
          + f"; 230 V z RG-Q12 przez {O.PRZEKAZNIK_LZ}; sygnał PWM z RG po Cat.6 do ziemi (żelowany) w rurze DVK",
          "decyzja inwestora 2026-12-18: bez grubych przewodów do opraw; rev. I miała 24 V z RG do 47 m (YDY 3×6, YKY 4×4). Z RG kablem 3×2,5 spadek: " + ", ".join(f"{r['kabel']} {f1(r['du_rg'], 2)} %" for r in zr.values() if r["D2"] == "C")
          + "; przy zasilaczu lokalnym ≤ " + f1(max(r['du'] for r in zr.values() if r['D2'] == 'C'), 2) + " %. Prąd rozruchu zasilaczy ≤ zdolność styku przekaźnika (ogranicznik ICL albo stycznik — do sprawdzenia WE)"),
+        ("WE", "FT/VD", "stacja furtki", "słupek z zamkiem i LIST → wideodomofon IP SIP PoE z klawiaturą kodową (P-233), kabel C309 bez zmian", "rev. K: domownik otwiera kodem lub telefonem, gościom otwiera się z panelu HA1 albo telefonu"),
+        ("WS", "S4 + S5", "praca sekcji nawadniania", "S4 (ok. 0,1 m³/h) zawsze otwierana razem z S5 (reguła w ESPHome RG)", "rev. K: pompa DZ-P nie taktuje, bez zbiornika przeponowego"),
     ]
     return [(r[0], f"{r[0]}-E6-{i + 1:02d}", *r[1:]) for i, r in enumerate(reg)]
 
@@ -157,11 +155,10 @@ VIZ = [  # nr widoku, opis pod obrazem
     ("02", "Oczy 1,60 m, 1 m za szybą, skrzydło drzwi otwarte. W osi salonu grupa 'Limelight' ze wstęgą szałwii, po prawej brzozy."),
     ("03", "Spod pergoli, znad kanapy. Plac zabaw i rabata południowa są w jednym kadrze."),
     ("04", "Siedząc w jacuzzi, oczy 1,16 m. Po prawej poszerzona rabata z hortensjami i początek żywopłotu."),
-    ("05", "Białe pnie na tle żywopłotu, pod nimi sesleria, ostnica i szałwia."),
+    ("05", "Białe pnie na tle żywopłotu, pod nimi sesleria, preriowiec i szałwia."),
     ("06", "Ten sam kadr po latach: grys zamiast kory, misa ogniowa, dwie ławy i fotele. Nasadzenia bez zmian."),
-    ("07", "Od lewej: koniec szpaleru winorośli, borówki na miejscu malin, szklarnia, skrzynie warzywne, kompostownik, skrzynia na truskawki."),
-    ("14", "Z trawnika przy sypialni. Przed szpalerem kocimiętka, sesleria, szałwia i kosodrzewiny 'Mops' — przedłużenie rabaty wschodniej."),
-    ("08", "Tuż za furtką, oczy 1,66 m. Lustrzane grupy 'Strong Annabelle', świdośliwa 'Obelisk' na tle garażu, po lewej Lamarcka na trawniku."),
+    ("07", "Od lewej: koniec rabaty wschodniej, borówki, szklarnia, skrzynie warzywne, kompostownik, skrzynia na truskawki."),
+    ("08", "Tuż za furtką, oczy 1,66 m. Lustrzane grupy 'Strong Annabelle', świdośliwa 'Obelisk' na tle garażu, po lewej wolny trawnik przed gabinetem."),
     ("09", "Zima: żywopłot i kosodrzewiny trzymają formę, hortensje i miskant zostają nieścięte do lutego."),
     ("10", "Scena Kolacja. Moc, kierunek i ściemnienie opraw z arkusza E6-06; jasność całego zdjęcia dobrana na oko."),
 ]
@@ -184,13 +181,13 @@ def audit(s):
         ("Powtarzalność", "dobra", "'Strong Annabelle', kosodrzewina i sesleria wracają w każdej części ogrodu. Rabaty 1,5 m są jednak wąskie: z góry nadal czyta się w nich rytm wzdłuż ogrodzenia, choć złożony z grup."),
         ("Prywatność", "częściowa", f"Z parteru od południa pełna po 3–4 latach. Z piętra przyszłego domu widać taras i salon (linia wzroku 2,6–3,3 m nad ogrodem). Od zachodu graby zasłaniają jacuzzi w {f1(SUN.privacy_west(5) * 100, 0)} % po 5 i {f1(SUN.privacy_west(10) * 100, 0)} % po 10 latach. Strona wschodnia i warzywnik pozostają otwarte."),
         ("Funkcjonalność", "dobra", f"Wszystkie kontrole przejść spełnione. Trawnik {f1(G.surfaces()[3].area / 1e6, 0)} m². Z salonu widać kompostownik obok skrzyni na truskawki — jeśli przeszkadza, wystarczy pełna ścianka od północy."),
-        ("Bezpieczeństwo dzieci", "dobra", f"Bez roślin silnie trujących dla ludzi (cis odrzucony). Winogrona i rodzynki są trujące dla psów: od VIII siatka do ziemi i zbieranie opadłych owoców. Z każdego sprawdzonego miejsca widać co najmniej {f1(min(v for _, v in pv) * 100, 0)} % placu. Miskant ma ostre brzegi liści, ale rośnie poza placem; ości ostnicy mogą wbijać się w sierść psa."),
+        ("Bezpieczeństwo dzieci", "dobra", f"Bez roślin silnie trujących dla ludzi (cis odrzucony). Bez winorośli, bo owoce są trujące dla psów. Z każdego sprawdzonego miejsca widać co najmniej {f1(min(v for _, v in pv) * 100, 0)} % placu. Miskant ma ostre brzegi liści, ale rośnie poza placem."),
         ("Atrakcyjność zimą", "dobra", f"Zimozielone {f1(ev[0] * 100, 0)} % rabat ozdobnych (w rev. F ok. 2,5 %). Front zimą jest skromniejszy: kosodrzewiny, suche kwiatostany i światło wnęki."),
-        ("Łatwość pielęgnacji", "średnia", f"Szacunkowo {sum(h for _, h in K.HOURS)} godzin w roku od 3. roku, najwięcej przy warzywniku i odchwaszczaniu. Sama winorośl to ok. 6 godzin w roku plus zbiór."),
-        ("Klimat i grunt", "dobra z dwoma ryzykami", "Poza ostnicą i winoroślą wszystko ma strefę 5 lub niższą. 'Solaris' ma tylko niewielki zapas ciepła: w chłodny rok grona mogą nie dojrzeć. Ostnica (strefa 6–7) to świadome ryzyko z gotowym zamiennikiem. Nasyp daje roślinom ok. 1,4–1,8 m nad wysoką wodą gruntową."),
+        ("Łatwość pielęgnacji", "średnia", f"Szacunkowo {sum(h for _, h in K.HOURS)} godzin w roku od 3. roku, najwięcej przy warzywniku i odchwaszczaniu."),
+        ("Klimat i grunt", "dobra", "Wszystkie rośliny mają strefę 5 lub niższą, Białystok to 6a. Nasyp daje roślinom ok. 1,4–1,8 m nad wysoką wodą gruntową."),
         ("Zgodność z dokumentacją budynku", "dobra", "Bryła, rzędne i okna wg PB. Otwarta pozostaje zgoda projektanta PB na rzędne przy granicy."),
-        ("Kolizje instalacyjne", "dobra", f"{len(s['k12'])} sprawdzonych par, żadna nie wymaga przeniesienia. W rev. H zmienione: koniec kabla K-F3, linie S3 i S6."),
-        ("Dojrzały ogród (20 lat)", "dobra", "Korony brzóz wychodzą ok. 0,9 m poza granicę i skracają słońce na placu do ok. 6 h. Świdośliwa na froncie po 30 latach zasłoni ok. 47 % widoku z okna 1.04, jeśli nie będzie prześwietlana. Korona grabu przy furtce sięgnie ok. 0,5 m nad brzeg podjazdu, poza torem auta. Ostnica częściowo ustąpi seslerii."),
+        ("Kolizje instalacyjne", "dobra", f"{len(s['k12'])} sprawdzonych par, żadna nie wymaga przeniesienia. W rev. K zmienione: bez kabla K-F3, linie S3 i S6."),
+        ("Dojrzały ogród (20 lat)", "dobra", "Korony brzóz wychodzą ok. 0,9 m poza granicę i skracają słońce na placu do ok. 6 h. Korona grabu przy furtce sięgnie ok. 0,5 m nad brzeg podjazdu, poza torem auta. Preriowiec częściowo ustąpi seslerii."),
     ]
 
 
@@ -205,21 +202,23 @@ UNCERTAIN = [
     ("Nośność i fundamenty pergoli, pola jacuzzi, podmurówki", "nie liczone w tym projekcie", "konstruktor"),
     ("Koszty i czas pielęgnacji", "wartości szacunkowe, bez ofert", "oferty szkółki i wykonawców"),
     ("Zasady odbioru odpadów i wymagania dla paleniska", "nie potwierdzone lokalnie", "urząd miasta przed realizacją"),
-    ("Plon i dojrzewanie winorośli", "suma temperatur liczona ze średnich miesięcznych 1991–2020 (ok. 2390 °C przy potrzebnych 2200–2350); plon 1,5–2,5 kg z krzewu to szacunek z jednego doświadczenia i praktyki domowej", "pomiar cukru w IX, od 3. roku"),
-    ("Zabudowa sąsiadów przy winorośli", "policzono dom 4 m za granicą, kalenica +8 m; wyższy albo bliższy zabierze więcej słońca", "gdy pojawi się projekt sąsiada"),
     ("Wizualizacje", "geometria, położenia i rozmiary roślin z modelu; liście, kwiaty, materiały i tło za ogrodzeniem są umowne", "—"),
 ]
-SOURCES = [("Ebben: świdośliwa Lamarcka", "https://ebben.nl/pl/treeebb/amlamarc-amelanchier-lamarckii/pdf"), ("ZSzP: świdośliwa Lamarcka", "https://e-katalogroslin.pl/pdf/413,swidosliwa-lamarcka_amelanchier-lamarckii"), ("RHS: świdośliwa Lamarcka", "https://www.rhs.org.uk/plants/26602/amelanchier-lamarckii/details"),
-           ("Ebben: 'Robin Hill'", "https://ebben.nl/pl/treeebb/amarhill-amelanchier-arborea-robin-hill/pdf"), ("ZSzP: 'Robin Hill'", "https://e-katalogroslin.pl/pdf/409,swidosliwa-drzewiasta-robin-hill_amelanchier-arborea-robin-hill"), ("RHS: klon ginnala", "https://www.rhs.org.uk/plants/95568/wd/details"),
-           ("RHS: dereń kousa chiński", "https://www.rhs.org.uk/plants/96780/cornus-kousa-var-chinensis/details"), ("USU: Heptacodium", "https://extension.usu.edu/botanicalcenter/trees-of-varga-arboretum/seven-sons-flower.php"),
-           ("Katalog odmian winorośli, Instytut Ogrodnictwa", "https://www.inhort.pl/files/program_wieloletni/wykaz_publikacji/obszar7/7.6_katalog_odmian%20winorosli_2014.pdf"), ("Warunki klimatyczne dla winorośli, UJ", "https://ruj.uj.edu.pl/server/api/core/bitstreams/00533372-e1d9-4394-b1fc-c8a1a6c52c7b/content"), ("Plony odmian przerobowych (Czaplicka)", "https://wino-rosl.pl/wp-content/uploads/2025/06/1_Czaplicka_WINO-ROSL.pdf"),
-           ("Winnica Mateo: mrozoodporność odmian", "https://winnicamateo.pl/sadzonki-winorosli.html"), ("RHS: cięcie Guyota", "https://www.rhs.org.uk/fruit/grapes/guyot-pruning-system"), ("Klimat Białegostoku 1991–2020", "https://www.climatsetvoyages.com/climat/pologne/bialystok"), ("UC IPM: mączniak a zraszanie", "https://ipm.ucanr.edu/home-and-landscape/downy-mildew-of-grape/"),
-           ("Ebben: brzoza 'Doorenbos'", "https://www.ebben.nl/pl/treeebb/beudoore-betula-utilis-doorenbos/pdf"), ("ZSzP: brzoza 'Doorenbos'", "https://e-katalogroslin.pl/pdf/872,brzoza-pozyteczna-doorenbos_betula-utilis-doorenbos"),
-           ("Ebben: grab 'Frans Fontaine'", "https://www.ebben.nl/pl/treeebb/cabffont-carpinus-betulus-frans-fontaine/pdf"), ("Ebben: cis 'Hillii'", "https://www.ebben.nl/pl/treeebb/tamhilli-taxus-x-media-hillii/pdf"), ("ZSzP: cis 'Hicksii'", "https://e-katalogroslin.pl/pdf/7080,cis-posredni-hicksii_taxus-media-hicksii"),
-           ("GIS: cis jako roślina trująca", "https://www.gov.pl/web/psse-szczecin/te-rosliny-omijaj-z-daleka-sa-trujace-latozsanepidem"), ("Murator: świerk na żywopłot", "https://muratordom.pl/ogrod/rosliny/swierk-pospolity-jak-szybko-i-jak-wysoko-rosnie-czy-nadaje-sie-na-zywoplot-aa-PW6j-D7qQ-frqE.html"),
-           ("BfR: żywotnik", "https://www.bfr.bund.de/en/risk-communication/dialog-formats/bfr-poisonous-plants-garden/arbor-vitae/"), ("ZSzP: choina kanadyjska", "https://e-katalogroslin.pl/pdf/7316,choina-kanadyjska_tsuga-canadensis"),
-           ("ZSzP: sesleria jesienna", "https://e-katalogroslin.pl/pdf/6725,sesleria-jesienna_sesleria-autumnalis"), ("Benary: ostnica 'Pony Tails'", "https://benary.com/products/nassella-tenuissima-pony-tails"), ("ZSzP: 'Mops'", "https://e-katalogroslin.pl/pdf/4698,sosna-kosodrzewina-mops_pinus-mugo-mops"),
-           ("ZSzP: 'Pumilio'", "https://e-katalogroslin.pl/pdf/4716,sosna-kosodrzewina-odm-pumilio_pinus-mugo-var-pumilio"), ("RHS: Sporobolus heterolepis", "https://www.rhs.org.uk/plants/108702/sporobolus-heterolepis/details"), ("UGA: borówki w ogrodzie", "https://fieldreport.caes.uga.edu/publications/C946/home-garden-blueberries/")]
+SOURCES = [("Klimat Białegostoku 1991–2020", "https://www.climatsetvoyages.com/climat/pologne/bialystok"),
+           ("Ebben: brzoza 'Doorenbos'", "https://www.ebben.nl/pl/treeebb/beudoore-betula-utilis-doorenbos/pdf"),
+           ("ZSzP: brzoza 'Doorenbos'", "https://e-katalogroslin.pl/pdf/872,brzoza-pozyteczna-doorenbos_betula-utilis-doorenbos"),
+           ("Ebben: grab 'Frans Fontaine'", "https://www.ebben.nl/pl/treeebb/cabffont-carpinus-betulus-frans-fontaine/pdf"),
+           ("Ebben: cis 'Hillii'", "https://www.ebben.nl/pl/treeebb/tamhilli-taxus-x-media-hillii/pdf"),
+           ("ZSzP: cis 'Hicksii'", "https://e-katalogroslin.pl/pdf/7080,cis-posredni-hicksii_taxus-media-hicksii"),
+           ("GIS: cis jako roślina trująca", "https://www.gov.pl/web/psse-szczecin/te-rosliny-omijaj-z-daleka-sa-trujace-latozsanepidem"),
+           ("Murator: świerk na żywopłot", "https://muratordom.pl/ogrod/rosliny/swierk-pospolity-jak-szybko-i-jak-wysoko-rosnie-czy-nadaje-sie-na-zywoplot-aa-PW6j-D7qQ-frqE.html"),
+           ("BfR: żywotnik", "https://www.bfr.bund.de/en/risk-communication/dialog-formats/bfr-poisonous-plants-garden/arbor-vitae/"),
+           ("ZSzP: choina kanadyjska", "https://e-katalogroslin.pl/pdf/7316,choina-kanadyjska_tsuga-canadensis"),
+           ("ZSzP: sesleria jesienna", "https://e-katalogroslin.pl/pdf/6725,sesleria-jesienna_sesleria-autumnalis"),
+           ("ZSzP: 'Mops'", "https://e-katalogroslin.pl/pdf/4698,sosna-kosodrzewina-mops_pinus-mugo-mops"),
+           ("ZSzP: 'Pumilio'", "https://e-katalogroslin.pl/pdf/4716,sosna-kosodrzewina-odm-pumilio_pinus-mugo-var-pumilio"),
+           ("RHS: Sporobolus heterolepis", "https://www.rhs.org.uk/plants/108702/sporobolus-heterolepis/details"),
+           ("UGA: borówki w ogrodzie", "https://fieldreport.caes.uga.edu/publications/C946/home-garden-blueberries/")]
 MN = "I II III IV V VI VII VIII IX X XI XII".split()
 
 
@@ -242,7 +241,7 @@ def images():
             else:
                 print("ZABLOKOWANY, nie zaktualizowano:", dst.name)
         im = Image.open(f)
-        big = (f.stem.endswith("_10") and f.stem != "V06_10") or f.stem == "V06_20" or f.stem == "V21_10_W1"
+        big = (f.stem.endswith("_10") and f.stem != "V06_10") or f.stem == "V06_20" or f.stem[:3] in ("V21", "V22", "V23", "V24")
         im.thumbnail((1600, 1600) if big else (900, 900))
         im.save(small / f.name, quality=86)
         out[f.stem] = f"doc_img/{f.name}"
@@ -284,11 +283,7 @@ def write_csv(s, hs, secs, reg, pl, cnt, q, co):
          [[k, "gniazdo na elewacji", f1(p[0] / 1000, 2), f1(p[1] / 1000, 2), d] for k, p, d in G.GN] +
          [[k, "słupek", f1(v["xy"][0] / 1000, 2), f1(v["xy"][1] / 1000, 2), f"{v['name']}: {v['sock']}" + (f"; kran {v['tap']} ({v['water']})" if v["tap"] else "")] for k, v in G.SLUPKI.items()])
     wcsv("E6_rejestr_zmian.csv", ["Rejestr", "Nr", "ID", "Element", "Zmiana", "Uzasadnienie"], reg)
-    wcsv("E6_zmiany_G_H.csv", ["Co", "Rev. G", "Rev. H", "Dlaczego", "Arkusz"], K.CHANGES)
-    wcsv("E6_front_warianty.csv", ["Kryterium", "W1: jedno drzewo na trawniku", "W2: jedno w poszerzonej rabacie", "W3: para", "W4: bez drzewa"], FW.compare())
-    Rw, _ = WN.results()
-    wcsv("E6_winorosl_slonce.csv", ["Miejsce", "Opis", "Kierunek", "Krzewy"] + [f"{d} [h]" for d, _ in WN.DAYS] + [f"{d} z domami sąsiadów [h]" for d, _ in WN.DAYS] + ["Skrzynie tracą [h]", "Szklarnia traci [h]", "Truskawki tracą [h]", "Borówki tracą [h]", "Ocena"],
-         [[k, r["name"], r["dir"], r["n"]] + [f1(h[0]) for h in r["h"]] + [f1(h[0]) for h in r["nbES"]] + [f1(r["veg"][q]) for q in ("skrzynie warzywne", "szklarnia", "truskawki", "borówki")] + [WN.WHY[k]] for k, r in Rw.items()])
+    wcsv("E6_zmiany_J_K.csv", ["Co", "Rev. J", "Rev. K", "Dlaczego", "Arkusz"], K.CHANGES)
     rows, A, pbc, _ = s["pbc"]
     wcsv("E6_bilans.csv", ["Pozycja", "m²", "%", "Biologicznie czynna"], [(k, f1(a), f1(a / A * 100), t) for k, a, t in rows])
     wcsv("E6_materialy.csv", ["Materiał", "Gdzie", "Ilość"], K.MATERIALS(q))
@@ -309,14 +304,9 @@ def viz_pages(I):
             continue
         strip = "".join(cell(f"V{v}_{y}", t, 33.3) for y, t in YEARS.get(v, DEF_Y))
         H.append(f"<div class='viz' {brk}><h3>Widok {int(v)}. {EN.VIEWS[v]} — po 10 latach</h3><img src='{I[f'V{v}_10']}' style='width:{'168mm' if k else '156mm'}'><p class='cap'>{cap}</p><table class='plain strip'><tr>{strip}</tr></table></div>")
-    # rev. H: warianty frontu z czterech tych samych punktów
-    fn = {"21": "od furtki", "22": "z ulicy", "23": "z okna pokoju 1.04", "24": "z dojścia, przy wyjściu z domu"}
-    vn = {"W1": "W1: jedno na trawniku (wybrany)", "W2": "W2: jedno w rabacie", "W3": "W3: para 'Robin Hill'", "W4": "W4: bez drzewa"}
-    for y_, t_ in (("10", "po 10 latach"), ("20", "po 20 latach")):
-        H.append(f"<div style='page-break-before:always'><h3>Front: cztery warianty z tych samych punktów — {t_}</h3><table class='plain grid'><tr>" + "".join(f"<th>{vn[w]}</th>" for w in vn) + "</tr>" +
-                 "".join("<tr>" + "".join(f"<td><img src='{I[f'V{v}_{y_}_{w}']}'>" + (f"<span class='cap'>{fn[v]}</span>" if w == "W1" else "") + "</td>" for w in vn) + "</tr>" for v in fn) + "</table></div>")
-    H.append("<div style='page-break-before:always'><h3>Wybrany wariant W1 po 10, 20 i 30 latach</h3><table class='plain grid' style='width:77%'><tr><th>po 10 latach</th><th>po 20 latach</th><th>po 30 latach</th></tr>" +
-             "".join("<tr>" + "".join(f"<td><img src='{I[f'V{v}_{y_}_W1']}'>" + (f"<span class='cap'>{fn[v]}</span>" if y_ == "10" else "") + "</td>" for y_ in ("10", "20", "30")) + "</tr>" for v in fn) + "</table></div>")
+    fn = {"21": "od furtki", "22": "z ulicy", "23": "z okna gabinetu 1.04", "24": "z dojścia, przy wyjściu z domu"}
+    H.append("<div style='page-break-before:always'><h3>Front z czterech punktów, po 10 latach</h3><table class='plain grid'>" +
+             "".join("<tr>" + "".join(f"<td><img src='{I[f'V{v}_10']}'><span class='cap'>{fn[v]}</span></td>" for v in p) + "</tr>" for p in (("21", "22"), ("23", "24"))) + "</table></div>")
     H.append("<div class='viz' style='page-break-before:always'><h3>Widoki dodatkowe</h3><table class='plain strip'><tr>" + cell("V11_10", "Front z lotu ptaka, po 10 latach", 50) + cell("V13_10", "Wieczorem z gaju na dom, scena Kolacja, po 10 latach", 50) + "</tr></table>"
              "<table class='plain strip'><tr>" + "".join(cell(f"V11_{y}", "Front " + t, 33.3) for y, t in DEF_Y) + "</tr></table></div>")
     return H
@@ -353,35 +343,24 @@ def main():
     tc_ = sum(c for _, _, c, _ in co)
     h2 = lambda t, brk=False: f"<h2{' style=page-break-before:always' if brk else ''}>{t}</h2>"
     H = [STYLE]
-    H.append(f"<h1>Bagnówka — ogród, E6 rev. {G.REV}</h1><p class='meta'>{G.DATA} • 14 arkuszy A2, opis, wizualizacje, 17 zestawień CSV • podstawa: E6 rev. H (2026-12-12) i polecenie inwestora z 2026-12-18 (poprawki koordynacji ogród ↔ dom; wymiary budynku wg projektu konstrukcyjnego; te same standardy co dom), PB Z01/A01/A03/A07/A08, PW konstrukcji K-1…K-3, PW IS S-01, PW elektryki rev2</p>")
+    H.append(f"<h1>Bagnówka — ogród, E6 rev. {G.REV}</h1><p class='meta'>{G.DATA} • {len(SHEETS)} arkuszy, opis, wizualizacje, 15 zestawień CSV • ogród zaakceptowany przez inwestora 27.12.2026 • podstawa: PB Z01/A01/A03/A07/A08, PW konstrukcji K-1…K-3 (obrys domu), PW IS S-01, PW elektryki rev2, standardy domu</p>")
     zr = O.zasilanie_24v()
-    H.append("<h3>Zmiany rev. " + G.REV + " (poprawki koordynacji, 2026-12-18)</h3><ul>"
-             f"<li><b>Obrys domu wg projektu konstrukcyjnego.</b> Lica elewacji liczone z modelu domu (rdzeń i ocieplenie wg PW K K-2 + 2 cm warstwy wykończeniowej wg PB). Rev. H brała obrys z PB A01 — leżał do {f1(Polygon(G.BLD_PB_PTS).hausdorff_distance(G.BLD), 0)} mm dalej od domu. Tarasy, chodnik, podest, pergola, grill, skrzynia, rury spustowe i punkty na elewacji przeliczone od nowego lica; tarasik ma teraz {f1((G.Y_S + 19400) / 1000, 2)} m, chodnik przy garażu {f1((G.X_GW + 1420) / 1000, 2)} m.</li>"
-             "<li><b>Ściemnianie jak w domu.</b> 12 grup oświetlenia na 3 modułach boneIO ESP Dimmer LED gen2 w RG (PWM, jak LED 24 V w domu). W rev. H grupy miały wyjścia przekaźnikowe, które nie ściemniają. Klawisz scen KL-T na tarasie działa bez sieci.</li>"
-             "<li><b>Zasilacze LED wg reguły D2 domu (rev. J).</b> Bez grubych przewodów do opraw: w słupkach SL2–SL4 i przy pergoli zasilacz 24 V IP67 ze wzmacniaczem PWM, z RG tylko sygnał po Cat.6 i 230 V z przekaźnika; "
-             f"z RG (zasilacz ZAS-G1) tylko oprawy przy domu, na froncie i w rabacie zach., kable najwyżej 4×1,5 mm². Spadek do najdalszej oprawy najwyżej {f1(max(r['du'] for r in zr), 2)} %. Rev. I prowadziła 24 V z RG do 47 m (YDY 3×6, YKY 4×4).</li>"
-             "<li><b>Przepusty przez ściany.</b> Gniazda przy wejściu przesunięte z trzpieni T-0.3/T-0.4, kinkiet EL1 z osi ściany nośnej SW18, dolewka i kable z styków ścian; GN-K2 — przepust przez mur SZ5.</li>"
-             "<li><b>Standardy domu.</b> Te same: katalog produktów, barwa i CRI, rezerwy modułów ≥ 30 %, RCD 30 mA, ρ i kryteria spadku napięcia, warstwy i tabelka rysunków (kontrola KT-16).</li></ul>")
-    H.append(f"<table class='plain'><tr><td style='width:56%'><img src='{I['V01_10']}' style='width:100%'></td><td><h3 style='margin-top:0'>Zmiany rev. H (2026-12-12)</h3><ul>"
-             "<li><b>Front:</b> jedna wielopniowa świdośliwa Lamarcka na przecięciu osi trawnika z linią elewacji garażu, w kwadratowej rabacie 3,0 × 3,0 m. Wygrała z trzema innymi wariantami.</li>"
-             "<li><b>Winorośl:</b> 6 krzewów 'Solaris' na stalowym szpalerze przy wschodnim ogrodzeniu. W czasie dojrzewania mają 10,8 h słońca na dobę, a 7,8 h, gdyby obok stanęły domy sąsiadów.</li>"
-             f"<li><b>Plon:</b> ok. {WN.crop()[1]:.0f}–{WN.crop()[2]:.0f} kg owoców i {WN.crop()[3]:.0f}–{WN.crop()[4]:.0f} l wina rocznie od 4. roku. Więcej krzewów się nie zmieści bez szkody dla ogrodu.</li>"
-             "<li><b>Maliny usunięte,</b> borówki stoją na ich miejscu. Truskawki i trzy skrzynie bez zmian.</li>"
-             "<li><b>Rabata wschodnia</b> ciągnie się teraz do warzywnika: kocimiętka, sesleria, szałwia i 'Mops' przed winoroślą.</li></ul></td></tr></table>")
-    H.append(T(["Liczba", "Rev. H", f"Rev. {G.REV}"], [["zieleń zimozielona w rabatach ozdobnych", "20 % (37 %)", f"{f1(evg * 100, 0)} % (z częściowo zimozieloną {f1(evs * 100, 0)} %)"], ["powierzchnia biologicznie czynna (wymagane ≥ 40 %)", "49,1 %", f"{f1(pbc / A * 100)} %"],
-                                              ["trawnik", "318 m²", f"{f1(lawn, 0)} m²"], ["drzewa / wszystkie sadzonki", "14 / 631", f"14 / {sum(q['plants'].values())}"], ["koszt ogrodu w tle (szacunek)", "506 tys. zł", f"{f1(tc_, 0)} tys. zł"],
-                                              ["obrys budynku", "PB A01", "PW konstrukcji (model domu)"], ["oświetlenie: sterowanie", "przekaźniki RG/IO1, zasilacze w słupkach", "3 moduły PWM i 3 zasilacze w RG"]]))
-    H.append("<h3>Do Twojej decyzji</h3><ul><li><b>Pies i winogrona.</b> Winogrona są dla psów trujące, a grona wiszą nisko (0,75–0,95 m). Projekt przewiduje siatkę do ziemi od sierpnia i codzienne zbieranie opadłych owoców. Jeśli pies biega po ogrodzie bez nadzoru, lepiej zrezygnować z winorośli.</li><li><b>Światło w pokoju 1.04.</b> Świdośliwa zabierze oknu północnemu ok. 27 % światła nieba po 10 i 38 % po 20 latach. Pokój ma drugie okno od wschodu.</li><li><b>Ostnica 'Pony Tails'</b> może przemarzać (strefa 6–7, Białystok 6a). Zostawiłem ją zgodnie ze zleceniem, w najsłoneczniejszych miejscach. Jeśli nie chcesz ryzyka, od razu wpisz preriowca (Sporobolus heterolepis).</li>"
+    H.append(f"<table class='plain'><tr><td style='width:56%'><img src='{I['V01_10']}' style='width:100%'></td><td><h3 style='margin-top:0'>Zmiany rev. K wobec rev. J</h3><ul>" + "".join(f"<li><b>{esc(a)}:</b> {esc(c)}. <span class='cap'>{esc(d)}</span></li>" for a, b, c, d, _ in K.CHANGES) + "</ul></td></tr></table>")
+    H.append(T(["Liczba", "Wartość"], [["zieleń zimozielona w rabatach ozdobnych", f"{f1(evg * 100, 0)} % (z częściowo zimozieloną {f1(evs * 100, 0)} %)"], ["powierzchnia biologicznie czynna (wymagane ≥ 40 %)", f"{f1(pbc / A * 100)} %"],
+                                      ["trawnik", f"{f1(lawn, 0)} m²"], ["drzewa / wszystkie sadzonki", f"{len(G.TREES)} / {sum(q['plants'].values())}"], ["koszt ogrodu w tle (szacunek)", f"{f1(tc_, 0)} tys. zł"],
+                                      ["największy spadek napięcia do oprawy 24 V", f"{f1(max(r['du'] for r in zr), 2)} %"]]))
+    H.append("<h3>Co warto wiedzieć</h3><ul>"
              f"<li><b>Żywopłot nie zasłoni widoku z piętra</b> przyszłego domu od południa. Do tego musiałby mieć ok. {f1(zmb + .1)} m. Można go kiedyś podnieść, kosztem cienia na rabacie.</li>"
-             "<li><b>Szósty grab</b> przy tarasie (od rev. G) zamyka skośny widok sąsiada na jacuzzi.</li></ul>")
+             "<li><b>Szósty grab</b> przy tarasie zamyka skośny widok sąsiada na jacuzzi; zostaje decyzją inwestora z 27.12.2026.</li>"
+             "<li><b>Podniesienie terenu o 0,4–0,6 m</b> wymaga zgody projektanta PB, a woda nie może spływać na sąsiednie działki.</li></ul>")
     H += viz_pages(I)
     # ---- 2. kompozycja
     H.append(h2("2. Kompozycja i geometria rabat", True) + "<p><b>Zasada: wolny środek, zielone ściany.</b> Ogród składa się z prostokątów, a naturalny charakter dają rośliny, nie falujące brzegi. Krawędzie są proste i załamują się pod kątem 90°, obrzeża ze stali są ukryte w poziomie trawnika.</p>" +
              T(["Rabata", "Głębokość", "Dlaczego"], [
                  ["południowa, przy placu zabaw (1,85 m długości)", "2,2 m", "żywopłot 0,85 + pas serwisowy 0,35 + niskie rośliny"], ["południowa, w osi salonu i jadalni (7,6 m)", "3,0 m", "tylko tu potrzebne są trzy piętra: miskant lub hortensja, szałwia, sesleria; to maksimum ze zlecenia"],
                  ["zachodnia przy narożniku tarasu (4,4 m)", "2,5 m", "osłona jacuzzi od płd.-zach.; ta sama krawędź co w gaju, więc taras i gaj łączy jeden pas zieleni"], ["zachodnia przy garażu i grabach", "1,5 m", "pas trawnika ma tylko 2,4 m"],
-                 ["wschodnia, od frontu do warzywnika", "1,5 m", "pas trawnika przy sypialni ma 2,2 m; na końcu pod winoroślą pas grysu 0,61 m"], ["frontowa", "1,8 m", "ograniczają ją zbiornik szczelny i trawnik"], ["pod świdośliwą Lamarcka", "3,0 × 3,0 m", "kwadrat w osi trawnika; po obu stronach zostaje po 2,2 m na koszenie"]]) +
-             "<p><b>Sesleria</b> rośnie w rabacie południowej, w gaju, w rabacie wschodniej, w obu zachodnich i pod grabami. <b>Śmiałek</b> został tylko na froncie i dziedzińcu. Z traw zostały cztery gatunki, każdy w swojej roli: dywan (sesleria), front (śmiałek), drugie piętro (miskant), akcent w słońcu (ostnica).</p>")
+                 ["wschodnia, od frontu do warzywnika", "1,5 m", "pas trawnika przy sypialni ma 2,2 m"], ["frontowa", "1,8 m", "ograniczają ją zbiornik szczelny i trawnik"]]) +
+             "<p><b>Sesleria</b> rośnie w rabacie południowej, w gaju, w rabacie wschodniej, w obu zachodnich i pod grabami. <b>Śmiałek</b> został tylko na froncie i dziedzińcu. Z traw zostały cztery gatunki, każdy w swojej roli: dywan (sesleria), front (śmiałek), drugie piętro (miskant), akcent w słońcu (preriowiec).</p>")
     # ---- 3. żywopłot
     H.append("<h2>3. Żywopłot i prywatność (E6-09)</h2>" + T(["Gatunek", "Po uformowaniu", "Mróz", "Woda gruntowa", "Światło od północy", "Trujący?", "Tempo i cięcie", "Wynik"], RO.HEDGE_CMP, "s") +
              "<p><b>Wybór: świerk pospolity.</b> Jest rodzimy, nietrujący, mrozoodporny i dobrze znosi wilgotny grunt. Słabe strony: nie odbija ze starego drewna, więc trzeba go ciąć co roku, i w suszę atakują go przędziorki — dlatego ma własne podlewanie (S5).</p>"
@@ -393,7 +372,7 @@ def main():
     # ---- 4. gaj
     sh_, tg, _ = RB.grove_share()
     H.append("<h2>4. Brzozowy zakątek (E6-10)</h2>" + T(["Roślina", "Orientacyjnie w zleceniu", "W projekcie", "Dlaczego"], [
-        ["sesleria jesienna", "50 %", f"{f1(sh_['T6'] * 100, 0)} %", "ściana zachodnia po 10 latach ma tylko 3–5 h pełnego słońca; tam utrzyma się sesleria"], ["ostnica 'Pony Tails'", "30 %", f"{f1(sh_['T7'] * 100, 0)} %", "tylko miejsca najsłoneczniejsze po 10 latach"],
+        ["sesleria jesienna", "50 %", f"{f1(sh_['T6'] * 100, 0)} %", "ściana zachodnia po 10 latach ma tylko 3–5 h pełnego słońca; tam utrzyma się sesleria"], ["preriowiec różnołuskowy", "30 % (ostnica)", f"{f1(sh_['T7'] * 100, 0)} %", "tylko miejsca najsłoneczniejsze po 10 latach"],
         ["szałwia 'Caradonna'", "20 %", f"{f1(sh_['B2'] * 100, 0)} %", "dwie plamy w słonecznym pasie przed placem"]]) +
         "<p><b>Korony.</b> Katalogi podają dla dojrzałej 'Doorenbos' 10–15 m wysokości i 6–10 m szerokości, więc 5 m z rev. F było za mało. Przyjmuję 4,2 m po 10 i 6,2 m po 20 latach. Pnie odsunąłem do 2,2–2,4 m od granic; po 20 latach korony wyjdą za granicę o ok. 0,9 m i trzeba je od tej strony prześwietlać.</p>"
         f"<p><b>Dzieci widać</b> z tarasu, jacuzzi, salonu, kuchni i sypialni: z każdego z tych miejsc co najmniej {f1(min(v for _, v in SUN.play_view(10)) * 100, 0)} % placu. Strefy huśtawki i zjeżdżalni pozostają wolne. Pełne słońce na placu: ok. 10 h po 5 latach, 7 h po 10, 6 h po 20.</p>"
@@ -410,31 +389,16 @@ def main():
     H.append("<h3>Kalendarz pielęgnacji</h3>" + T(["Kiedy", "Prace"], K.CARE) + "<p>Szacowany czas od trzeciego roku: " + "; ".join(f"{a} {n} h" for a, n in K.HOURS) + f" — razem ok. {sum(n for _, n in K.HOURS)} h w roku. W pierwszych dwóch latach odchwaszczanie zajmie ok. dwa razy więcej.</p>")
     # ---- 6. front
     H.append("<h2>6. Front (E6-07, E6-08)</h2>" + T(["Roślina", "Gdzie", "Szt.", "Słońce V–VIII", "Słońce 21 IX", "Pasuje?", "Warunek"], FR.assess(), "s") +
-             "<h3>Drzewo ozdobne: cztery warianty (E6-13)</h3>" + T(["Kryterium", "W1: jedno, na trawniku", "W2: jedno, w poszerzonej rabacie", "W3: para 'Robin Hill'", "W4: bez drzewa"], FW.compare(), "s") +
-             "<p><b>Wybór: W1.</b> Pień stoi na przecięciu osi trawnika z linią elewacji garażu, 2,0 m w bok od osi okna 1.04 i 3,7 m od ściany. Szeroka, lekka korona kontrastuje z trzema wąskimi grabami, a z ulicy do ok. 30. roku się z nimi nie miesza. Układ jest celowo niesymetryczny: drzewo równoważy wysunięty garaż.</p>"
-             "<p><b>W2 odpada,</b> bo w rabacie od ulicy nie ma ani jednego miejsca, w którym Lamarcka spełnia wszystkie warunki: korona wrasta w grab F2 i wychodzi nad ulicę. <b>W3</b> mieści się na styk, ale po ok. 17 latach korony się łączą, a lewe drzewo stoi prawie na osi okna. <b>W4</b> zostawia pustą ścianę skrzydła.</p>" +
-             T(["Gatunek", "H [m]", "S [m]", "Strefa", "Pokrój", "Ozdoba", "Ocena"], FW.SPECIES, "s") +
-             "<h3>Pozostałe rośliny frontu</h3><p>Oś furtka–drzwi, ławka, lilaki, 'Obelisk' i pas lawendy zostały. Po obu stronach dojścia powtarza się ta sama sekwencja: kosodrzewiny przy furtce, potem jednolita grupa hortensji z brzegiem ze śmiałka. Właz zbiornika szczelnego ma wolny dostęp: 2,0 m przerwy w rabacie na wąż.</p>")
+             "<h3>Układ frontu</h3><p>Trawnik przed oknem gabinetu 1.04 zostaje wolny, bez drzewa. Oś furtka–drzwi, ławka, lilaki, 'Obelisk' i pas lawendy zostały. Po obu stronach dojścia powtarza się ta sama sekwencja: kosodrzewiny przy furtce, potem jednolita grupa hortensji z brzegiem ze śmiałka. Właz zbiornika szczelnego ma wolny dostęp: 2,0 m przerwy w rabacie na wąż.</p>")
     # ---- 7. warzywnik
     H.append("<h2>7. Warzywnik i jagodnik (E6-11)</h2><p><b>Truskawki:</b> skrzynia corten 300 × 80 × 60, 18 sadzonek, po 6 z każdej odmiany. Stoi na nowym pasie żwiru przy zachodniej krawędzi, bo wzdłuż samego pasa technicznego biegną rura deszczowa, dolewka i kabel.</p>"
-             "<p><b>Borówki:</b> pięć krzewów co 1,10 m na miejscu malin, w wykopie 0,5 m z kwaśnym podłożem oddzielonym geowłókniną. Owoce zbiera się z trawnika. Maliny, ich druty i ekran korzeniowy zniknęły.</p>" +
+             "<p><b>Borówki:</b> pięć krzewów co 1,10 m, w wykopie 0,5 m z kwaśnym podłożem oddzielonym geowłókniną. Owoce zbiera się z trawnika.</p>" +
              T(["Słońce V–VIII [h na dobę]", "bez nasadzeń", "po 5 latach", "po 10", "po 20", "wymagane", ""], [[nm, *[f1(a + b, 0) for a, b in zip(v, bb)], f"≥ {rq:.0f}" if rq else "—", "OK" if ok else "NIE"] for nm, v, bb, rq, ok in SUN.veg_check()[:5]]) +
              T(["Przejście / dostęp", "Wymagane [m]", "Jest [m]", ""], [[a, ("≤ " if "zasięg" in a else "≥ ") + f1(b, 2), f1(c, 2), "OK" if ok else "NIE"] for a, b, c, ok in W.access()]))
-    # ---- winorośl
-    Rw, bw = WN.results()
-    hh = lambda r, k: [f1(h[0]) for h in r[k]]
-    n_, ka, kb, la, lb = WN.crop()
-    H.append("<h2>7a. Winorośl (E6-14)</h2><p><b>Jak wybrałem miejsce.</b> Dla sześciu miejsc policzyłem godziny bezpośredniego słońca w strefie gron (0,9 m) w pięciu dniach od maja do września. Model zawiera dom, pergolę, szklarnię, żywopłot, drzewa po 20 latach i dwa możliwe domy sąsiadów.</p>" +
-             T(["Miejsce", "21 V", "21 VI", "21 VII", "21 VIII", "21 IX", "VIII–IX", "VIII–IX z domami sąsiadów", "Zabiera warzywom [h/dobę]", "Krzewy", "Ocena"],
-               [[f"{k}. {r['name']}", *hh(r, "h"), f1(WN.ripe(r["h"])), f1(WN.ripe(r["nbES"])), ", ".join(f"{q.split()[0]} {f1(v)}" for q, v in r["veg"].items() if v >= .25) or "nic", r["n"], WN.WHY[k]] for k, r in Rw.items()], "s") +
-             f"<p><b>Wybór: A, wschodnie ogrodzenie.</b> Najwięcej słońca ma wprawdzie miejsce D, ale szpaler zabrałby tam skrzyniom {f1(Rw['D']['veg']['skrzynie warzywne'])} h słońca na dobę i nie byłoby do niego dojścia. Miejsce A spełnia próg 7–8 h nawet z domami sąsiadów (średnio {f1(WN.ripe(Rw['A']['nbES']))} h; w samym końcu września {f1(Rw['A']['nbES'][4][0])} h).</p>"
-             f"<p><b>Odmiana.</b> Suma temperatur aktywnych w Białymstoku to ok. {round(WN.sat()[0], -1):.0f} °C (średnie 1991–2020). Wystarcza to 'Solarisowi' (2200–2350 °C, wino białe), a 'Rondo' potrzebuje już 2450–2550 °C. Zapas jest mały, więc w chłodne lata cukru będzie mniej.</p>"
-             f"<p><b>Pojemność i plon.</b> Maksymalnie {n_} krzewów co 1,20 m. Rząd ograniczają hortensje przy sypialni, borówki i sonda SG3. Od 4. roku ok. {ka:.0f}–{kb:.0f} kg owoców, czyli ok. {la:.0f}–{lb:.0f} l wina. To hobby, nie zapas na rok.</p>"
-             "<p><b>Konstrukcja.</b> Trzy słupki 60 × 40 w graficie, dwa zastrzały, drut nośny na 0,70 m i trzy pary drutów do 1,70 m. Słupki wbija się na 0,80 m, bo na 0,95 m leży stopa podmurówki. Do krzewów prowadzą trzy płyty w rabacie. Zraszacze nie moczą liści (średnio poniżej 1 % wody trawnika).</p>")
     # ---- 8. nawadnianie
     q1, w1, w4 = N.one_drip()
     H.append("<h2>8. Nawadnianie (E6-05)</h2>" + T(["Sekcja", "Co podlewa", "Rodzaj", "Zakres", "m³/h", "bar", "min", "Kiedy", "m³/dobę"], [[r["sec"], r["name"], r["kind"], r["area"], f1(r["q"], 2), f1(r["need"], 1), f1(r["minutes"], 0), r["every"], f1(r["day"], 2)] for r in secs]) +
-             f"<p><b>Dlaczego 6 sekcji.</b> Hydraulicznie wystarczyłaby jedna linia kroplująca ({f1(q1, 1)} m³/h przy pompie {f1(N.PUMP_Q)} m³/h). O podziale decydują rośliny: wspólna linia dawałaby szałwii i ostnicy {f1(w1, 0)} mm tygodniowo zamiast ok. {f1(w4, 0)}, a drzewa i żywopłot potrzebują podlewania rzadko, ale długo. Borówki i winorośl mają w sekcji S6 własne zawory ręczne; winorośl podlewa się tylko przez 2 pierwsze lata i w suszy.</p>" +
+             f"<p><b>Dlaczego 6 sekcji.</b> Hydraulicznie wystarczyłaby jedna linia kroplująca ({f1(q1, 1)} m³/h przy pompie {f1(N.PUMP_Q)} m³/h). O podziale decydują rośliny: wspólna linia dawałaby szałwii i preriowcowi {f1(w1, 0)} mm tygodniowo zamiast ok. {f1(w4, 0)}, a drzewa i żywopłot potrzebują podlewania rzadko, ale długo. Borówki mają w sekcji S6 własny zawór ręczny.</p>" +
              T(["Trawnik", "m²", "Średnio mm/h", "CU", "DU"], [[r[0], f1(r[1], 0), f1(r[2]), f"{f1(r[3] * 100, 0)} %", f"{f1(r[4] * 100, 0)} %"] for r in ev]) +
              f"<p>Dobry wynik to CU ≥ 80 % i DU ≥ 70 %. {len(hs)} zraszacze stoją na krawędziach trawnika, żaden w strefie huśtawki ani zjeżdżalni; woda nie trafia na taras, ściany ani do sąsiada. Sekcja S2 potrzebuje rury PE 40 na pierwszych 25 m — na PE 32 brakowało ciśnienia.</p>"
              f"<p><b>Woda:</b> w szczycie lata ok. {f1(d)} m³ na dobę; zbiornik 6 m³ wystarcza na ok. {f1(days)} dnia, potem dolewka z sieci. Pompa DZ-P {f1(N.PUMP_Q)} m³/h przy {f1(N.PUMP_H)} bar, bez zmian. Sekcja S4 bierze bardzo mało wody, dlatego sterownik otwiera ją razem z S5. Sterowanie i czujniki w Smart Home bez zmian, dochodzą dwa wyjścia.</p>")
@@ -442,7 +406,7 @@ def main():
     ring = O.ring()
     ks = list(O.GROUPS)
     H.append(h2("9. Oświetlenie (E6-06)", True) + f"<table class='plain'><tr><td style='width:37%'><img src='{I['V12_10']}' style='width:100%'><span class='cap'>Widok z góry, scena Przyjęcie, po 10 latach. Świecą oprawy z projektu.</span></td><td>"
-             "<p><b>Hierarchia.</b> Najjaśniejsze są pnie brzóz i świdośliwa Lamarcka (450 lm), potem graby (300 lm) i hortensje (200 lm), na końcu miskant, winorośl i grzybki (150 lm). Żywopłot, kosodrzewiny i grab F3 zostają ciemne i dają głębię. Wszystko 2700 K, sceny bez zmian.</p>" +
+             "<p><b>Hierarchia.</b> Najjaśniejsze są pnie brzóz (450 lm), potem graby (300 lm) i hortensje (200 lm), na końcu miskant i grzybki (150 lm). Żywopłot, kosodrzewiny i grab F3 zostają ciemne i dają głębię. Wszystko 2700 K, sceny bez zmian.</p>" +
              T(["Miejsce", "Cel", "Wynik obliczenia", ""], [[a, b, c, "OK" if ok else "NIE"] for a, b, c, ok in O.calc()]) +
              f"<p><b>Olśnienie:</b> dla {len(gl)} reflektorów najmniejszy zapas kąta między wiązką a okiem (okna domu, taras, jacuzzi, palenisko, okna sąsiadów na parterze i piętrze) to {f1(min(r[3] for r in gl), 0)}° przy wymaganych 15°. Na trawniku nie ma opraw.</p>"
              f"<p><b>Rozkład:</b> z salonu widać {len(ring[0][1])} punktów światła, największa przerwa {f1(max(ring[0][2]), 0)}° — przy kompostowniku, celowo.</p></td></tr></table>" +
@@ -475,14 +439,14 @@ def main():
         agg[key] = agg.get(key, 0) + a
     H.append("<h3>Bilans powierzchni działki</h3>" + T(["Pozycja", "m²", "%"], [[k, f1(a), f1(a / A * 100)] for k, a in agg.items()]))
     H.append("<h3>Kosztorys orientacyjny</h3>" + T(["Pozycja", "Ilość", "tys. zł brutto", "Wobec rev. G"], [[a, b, f1(c), dd] for a, b, c, dd in co] + [["RAZEM (bez kabli i instalacji PW IS)", "", f1(tc_, 0), f"rev. G: {f1(K.COST_G, 0)}"]], "s") +
-             f"<p>Różnica ok. {f1(tc_ - K.COST_G, 1)} tys. zł to szpaler i winorośl. Ceny są szacunkiem, bez ofert.</p>")
+             f"<p>Różnica ok. {f1(tc_ - K.COST_G, 1)} tys. zł wobec rev. G to borówki, truskawki i nowe rośliny. Ceny są szacunkiem, bez ofert.</p>")
     H.append("<h2>12. Harmonogram realizacji</h2>" + T(["Nr", "Kiedy", "Prace", "Warunek"], K.SCHEDULE))
-    H.append(h2("13. Zmiany względem rev. G", True) + T(["Co", "Rev. G", "Rev. H", "Dlaczego", "Arkusz"], K.CHANGES, "s"))
+    H.append(h2("13. Zmiany względem rev. J", True) + T(["Co", "Rev. J", "Rev. K", "Dlaczego", "Arkusz"], K.CHANGES, "s"))
     H.append(f"<h2>14. Rejestr zmian międzybranżowych ({len(reg)} pozycji)</h2>" + T(["Nr", "ID", "Element", "Zmiana", "Uzasadnienie"], [[r[1], r[2], r[3], r[4], r[5]] for r in reg], "s"))
     H.append(h2("15. Audyt własnej pracy", True) + T(["Kryterium", "Ocena", "Uzasadnienie i słabe strony"], audit(s)))
     H.append("<h2>16. Niepewności i założenia do potwierdzenia</h2>" + T(["Temat", "Co przyjęto i czego nie wiadomo", "Kto / kiedy potwierdzi"], UNCERTAIN))
     H.append(h2("17. Arkusze, pliki i źródła", True) + T(["Nr", "Zawartość", "Teksty / kolizje opisów"], [[n, dd, f"{qa[n][0]} / {qa[n][1]}"] for n, _, dd in SHEETS]) +
-             "<p><b>CSV:</b> E6_rosliny, E6_nasadzenia (współrzędne każdej sadzonki), E6_elementy, E6_front_ocena, E6_nawadnianie, E6_zraszacze, E6_oswietlenie, E6_gniazda_krany, E6_bilans, E6_materialy, E6_kosztorys, E6_harmonogram, E6_pielegnacja, E6_front_warianty, E6_winorosl_slonce, E6_zmiany_G_H, E6_rejestr_zmian. "
+             "<p><b>CSV:</b> E6_rosliny, E6_nasadzenia (współrzędne każdej sadzonki), E6_elementy, E6_front_ocena, E6_nawadnianie, E6_zraszacze, E6_oswietlenie, E6_gniazda_krany, E6_bilans, E6_materialy, E6_kosztorys, E6_harmonogram, E6_pielegnacja, E6_zmiany_J_K, E6_rejestr_zmian. "
              "Wizualizacje w pełnym rozmiarze: 02_Kondygnacje/03_Zewnetrze/02_zielen/wizualizacje. Rev. A–G: Bagnowka_Archiwum/v1_przed_restrukturyzacja/Projekt wnetrz/_archiwum.</p>"
              "<p><b>Źródła wymiarów i wymagań roślin:</b> " + "; ".join(f"<a href='{u}'>{esc(t)}</a>" for t, u in SOURCES) + ".</p></body></html>")
     hp = src.OUT / "E6_opis.html"

@@ -54,7 +54,7 @@
 | `KN-1.11` | Kompensacja okapu | 400 | 1 szt. | 2635, -12830 | Kompensacja okapu Ø160 w ścianie zach. h +2450 z przepustnicą PP-OK i blokadą kominka TK01 (Z-7) |
 | `W-1.11` | Wywiew | 80 | 3 szt. | 4200, -10800 | Wywiew kuchni, 3 kanały 51×132. Razem ze spiżarnią 130 m³/h jak w PW IS (P-237); opary znad płyty zabiera okap |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. J, czeka na akceptację (8 punktów)
+## 5. Połączenia z terenem i ogrodem — E6 rev. K, czeka na akceptację (8 punktów)
 > Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
 
 | ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |
