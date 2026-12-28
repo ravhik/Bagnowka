@@ -181,8 +181,6 @@ funkcja_pralni:
       LS02: [11745, -7220, 780]
       C430: [11745, -7220, 750]
       PR1: [11715, -6685, 600]
-      Pr-LED1: [11990, -7325, 1654]
-      Pr-LED2: [11940, -5512, 2254]
 
     osoba: {wzrost: 1750, bark: 0.82, chwyt: 0.39, zrodlo: 'Proporcje przyjęte do obliczeń, do próby 1:1.'}
 

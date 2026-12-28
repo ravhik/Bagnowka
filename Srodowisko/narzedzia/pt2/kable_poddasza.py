@@ -19,7 +19,7 @@ def kable():
         y = T2.czytaj(f)
         for k, v in y["punkty"].items():
             ids, typ = v["kabel"][0], v["kabel"][1]
-            if typ in ("—", "Peszel Ø50 z pilotem") or typ.startswith("H07RN"):   # przepust przy TV i klimatyzacja mają własne trasy
+            if typ in ("—", "Peszel Ø50 z pilotem") or typ.startswith(("H07RN", "pusta rura")):   # przepust przy TV, rura kominka (P-287) i klimatyzacja mają własne trasy
                 continue
             st = str(v.get("obwod")) + " " + str(v.get("ster"))
             parter = "SATEL" in st or k.startswith("LAN") or k in ("AP03", "PN5", "UP-RP1", "ZRZUT-RP1")

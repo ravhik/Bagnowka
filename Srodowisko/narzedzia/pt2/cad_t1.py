@@ -354,10 +354,10 @@ def electric():
     title(302,222,'04    Zasilanie i sterowanie')
     for j,t in enumerate([
       'W5 • B1 / RG-Q31, C116 5×4. W6 • N / RG-Q05, C117 5×2,5. PC-AUT i LS01 (w garażu) • B1 / RA-Q10. W6 zostawić bez napięcia w RG. Wymagana blokada grzałki PC na EPS.',
-      'GN30 • RA IO2.DO09 przez odpowiedni stopień. GN31 stałe. GN32 serwis. PG1 • CZ5 / RA IO1.DI10 → DO05. PG2 • Ł-T1 ręcznie. Bez zależności od HA i sieci LAN.',
+      'GN30 • RA IO1.DO25 przez odpowiedni stopień. GN31 stałe. GN32 serwis. PG1 • CZ5 / RA IO1.DI10 → DO05. PG2 • Ł-T1 ręcznie. Bez zależności od HA i sieci LAN.',
       'T1-QT i T1-QA • osobne odpływy N dla chłodu i audio. W20 • tylko IT na UPS. Oznakować wszystkie źródła i odłączenia, także zasilanie z baterii. Zasilanie i SELV oddzielnie.',
       'SAT • 128 Plus + 7 INT-E, osobno INT-ORS, KD, ETHM-1 Plus. Z29 dym, Z39 i Z41 woda. W7 sprzętowo przez interfejs. Alarm bez HA. Wymagany test W7 i syreny równocześnie.',
-      'T01 • energia i sygnały osobno na +2700 do T02 po WK. OC i TD • B13 do RA IO2.DI09/10, alarm niezależny. Osprzęt na północy pod osłoną, IP do potwierdzenia po montażu.']):
+      'T01 • energia i sygnały osobno na +2700 do T02 po WK. OC i TD • B12 do RG IO2.DI09/10, alarm niezależny. Osprzęt na północy pod osłoną, IP do potwierdzenia po montażu.']):
         paragraph(302,208-38*j,t)
     title(572,549,'05    RACK   /   22U (600×600×1120), szyny od dołu')
     table(572,535,[('Zakres U',42),('Przeznaczenie',154),('Gł. mm',46)],

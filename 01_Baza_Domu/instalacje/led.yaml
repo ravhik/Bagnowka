@@ -1,0 +1,68 @@
+# Wszystkie taśmy LED w domu i zasilacze (P-284, decyzja inwestora 28.12.2026). Kontrola: Srodowisko/testy/test_led.py.
+# Ogród ma własną listę: Srodowisko/narzedzia/ogrod/e6_osw.py (rev. L). Moce to założenia do projektu, do sprawdzenia z kartą taśmy.
+zasady:
+  - "Taśmy 24 V, bez adresowalnych. Ściemnianie: moduł PWM boneIO przy zasilaczu w szafie albo sterowany wyjściem zasilacz obok taśmy."
+  - "Zasilacz obciążony najwyżej w 80 %, w miejscu z powietrzem i z dostępem bez rozbierania mebla."
+  - "LED w cokole tylko w przejściu sypialni i pod kominkiem, bo uwydatnia brud na podłodze."
+obciazenie_max: 0.8
+zasilacze:                     # id: szafa / pokój, moc W, miejsce, dostęp
+  LZ1a: {pokoj: "1.03", W: 150, miejsce: "pole nad szafą RPral, za własnym frontem", dostep: "drzwiczki szafy", obwod: RPral-Q02}
+  LZ1b: {pokoj: "1.03", W: 150, miejsce: "pole nad szafą RPral, obok LZ1a", dostep: "drzwiczki szafy", obwod: RPral-Q02}
+  LZ2: {pokoj: "1.14", W: 150, miejsce: "szafa w 1.14, rząd B03", dostep: "drzwi szafy", obwod: RA-Q03}
+  LZ3: {pokoj: "2.07", W: 60, miejsce: "szafa RP1 na strychu, płyta pola P4", dostep: "drzwi szafy", obwod: RP1-Q02}
+  LZ-S: {pokoj: "1.09", W: 150, miejsce: "szafka RTV, za tylną krawędzią, otwarty tył", dostep: "po wysunięciu szuflady szafki RTV", obwod: RA-Q01}
+  LZ-J: {pokoj: "1.10", W: 100, miejsce: "kanał ZS-0 pod schodami, kratka w cokole", dostep: "zdejmowany panel dębowy", obwod: RA-Q01}
+  Z-G6: {pokoj: "1.04", W: 30, miejsce: "komoda M3 pod telewizorem", dostep: "rewizja w komodzie", obwod: RPral-Q01}
+  Z-Ga: {pokoj: "1.06", W: 100, miejsce: "górna półka zabudowy G02", dostep: "półka otwarta, z drabinki", obwod: RPral-Q03}
+  Z-SM5: {pokoj: "1.07", W: 30, miejsce: "górna blenda szafy w przejściu", dostep: "klapka w blendzie, z drabinki", obwod: RPral-Q03}
+  Z-SM10: {pokoj: "1.07", W: 60, miejsce: "górna blenda szafy w przejściu, obok Z-SM5", dostep: "klapka w blendzie, z drabinki", obwod: RPral-Q03}
+  Z-Śl2: {pokoj: "1.12", W: 30, miejsce: "górna blenda zabudowy garderoby", dostep: "zdejmowana blenda", obwod: RA-Q02}
+  Z-Sp2: {pokoj: "1.13", W: 60, miejsce: "górna półka nad oknem spiżarni, w osłonie z otworami", dostep: "półka otwarta, z drabinki", obwod: RA-Q02}
+  Z-P2: {pokoj: "2.02", W: 30, miejsce: "wieniec szafy", dostep: "zdejmowana blenda górna", obwod: RP1-Q01}
+  Z-P4: {pokoj: "2.04", W: 30, miejsce: "wieniec szafy", dostep: "zdejmowana blenda górna", obwod: RP1-Q03}
+  Z-P6: {pokoj: "2.05", W: 30, miejsce: "wieniec szafy", dostep: "zdejmowana blenda górna", obwod: RP1-Q03}
+  Z-lustro: {pokoj: "2.03", W: 30, miejsce: "szafka U3 pod umywalką, przegroda sucha z tyłu", dostep: "po wyjęciu szuflady U3", obwod: RP1-Q01}
+  Z-wanna: {pokoj: "2.03", W: 30, miejsce: "szafka U3, obok Z-lustro", dostep: "po wyjęciu szuflady U3", obwod: RP1-Q01}
+  Z-sauna: {pokoj: "2.03", W: 30, miejsce: "szafka U3, obok Z-wanna; albo wyjście światła sterownika sauny", dostep: "po wyjęciu szuflady U3", obwod: RP1-Q01}
+taśmy:                         # punkt: opis, m = długość, W = moc razem, sciemniany, zasilacz
+  K2: {gdzie: "wiatrołap, przy lustrach", m: 3.8, W: 19, sciemniany: true, zasilacz: LZ1a}
+  Ł2d: {gdzie: "łazienka 1.05, pod szafką z lustrem", m: 2.0, W: 12, sciemniany: true, zasilacz: LZ1a}
+  Ł2g: {gdzie: "łazienka 1.05, nad szafką z lustrem", m: 2.0, W: 12, sciemniany: true, zasilacz: LZ1a}
+  Ł3: {gdzie: "łazienka 1.05, pod szafką z umywalkami", m: 1.9, W: 19, sciemniany: true, zasilacz: LZ1a}
+  Ł6-LED: {gdzie: "łazienka 1.05, nad prysznicem i w półce", m: 3.6, W: 18, sciemniany: true, zasilacz: LZ1a}
+  WC2: {gdzie: "WC 1.08, pod konsolą", m: 1.0, W: 6, sciemniany: true, zasilacz: LZ1b}
+  WC3: {gdzie: "WC 1.08, wokół lustra", m: 3.0, W: 18, sciemniany: true, zasilacz: LZ1a}
+  G5: {gdzie: "gabinet, witryna", m: 6.0, W: 35, sciemniany: true, zasilacz: LZ1b}
+  G6: {gdzie: "gabinet, zabudowa TV", m: 4.0, W: 20, sciemniany: false, zasilacz: Z-G6}
+  SM4: {gdzie: "sypialnia, karnisz", m: 3.96, W: 20, sciemniany: true, zasilacz: LZ1b}
+  SM7: {gdzie: "sypialnia, zabudowa TV", m: 5.0, W: 10, sciemniany: true, zasilacz: LZ1b}
+  SM8: {gdzie: "sypialnia, zabudowa za łóżkiem", m: 4.0, W: 20, sciemniany: true, zasilacz: LZ1b}
+  SM5: {gdzie: "przejście sypialni, cokół szafy i konsoli", m: 5.9, W: 18, sciemniany: false, zasilacz: Z-SM5}
+  SM10: {gdzie: "przejście sypialni, drążki i góra szafy", m: 6.7, W: 40, sciemniany: false, zasilacz: Z-SM10}
+  Ga1: {gdzie: "garderoba 1.06, półki G02", m: 8.0, W: 38, sciemniany: false, zasilacz: Z-Ga}
+  Ga2: {gdzie: "garderoba 1.06, półki G01", m: 8.0, W: 37, sciemniany: false, zasilacz: Z-Ga}
+  S3: {gdzie: "salon, karnisz", m: 4.4, W: 42, sciemniany: true, zasilacz: LZ-S}
+  S4: {gdzie: "salon, zabudowa TV", m: 4.7, W: 38, sciemniany: true, zasilacz: LZ-S}
+  S5: {gdzie: "salon, wnęka pod kominkiem", m: 2.5, W: 15, sciemniany: true, zasilacz: LZ-S}
+  J2: {gdzie: "schody, 15 stopni, świecą równo", m: 15.0, W: 55, sciemniany: true, zasilacz: LZ-J}
+  J3: {gdzie: "jadalnia, karnisz", m: 4.0, W: 34, sciemniany: true, zasilacz: LZ2}
+  Ku2: {gdzie: "kuchnia, lampa nad ladą", m: 1.4, W: 28, sciemniany: true, zasilacz: LZ2}
+  Ku3: {gdzie: "kuchnia, pod blatem lady barowej", m: 1.8, W: 10, sciemniany: true, zasilacz: LZ2}
+  Ku6: {gdzie: "kuchnia, kącik kawowy", m: 0.9, W: 12, sciemniany: true, zasilacz: LZ2}
+  Śl2: {gdzie: "garderoba 1.12, szafki", m: 4.0, W: 20, sciemniany: false, zasilacz: Z-Śl2}
+  Sp2a: {gdzie: "spiżarnia, półka wschodnia", m: 1.77, W: 11, sciemniany: false, zasilacz: Z-Sp2}
+  Sp2b: {gdzie: "spiżarnia, półka nad oknem", m: 1.85, W: 11, sciemniany: false, zasilacz: Z-Sp2}
+  Sp2c: {gdzie: "spiżarnia, półka zachodnia", m: 1.77, W: 11, sciemniany: false, zasilacz: Z-Sp2}
+  P2: {gdzie: "pokój 2.02, szafa", m: 3.0, W: 15, sciemniany: false, zasilacz: Z-P2}
+  P4: {gdzie: "pokój 2.04, szafa", m: 3.0, W: 15, sciemniany: false, zasilacz: Z-P4}
+  P6: {gdzie: "pokój 2.05, szafa", m: 3.0, W: 15, sciemniany: false, zasilacz: Z-P6}
+  ŁP2.03.04: {gdzie: "łazienka 2.03, wokół lustra", m: 3.0, W: 14, sciemniany: false, zasilacz: Z-lustro}
+  ŁP2.03.05: {gdzie: "łazienka 2.03, pod szafką U3", m: 2.0, W: 30, sciemniany: true, zasilacz: LZ3}
+  ŁP2.03.06: {gdzie: "łazienka 2.03, wnęka nad wanną", m: 2.0, W: 15, sciemniany: false, zasilacz: Z-wanna}
+  ŁP2.03.09: {gdzie: "łazienka 2.03, nad prysznicem", m: 0.9, W: 8, sciemniany: true, zasilacz: LZ3}
+  Sa1: {gdzie: "sauna, pod ławą", m: 2.0, W: 12, sciemniany: false, zasilacz: Z-sauna}
+bez_taśmy:                     # gotowe oprawy LED 230 V, które łatwo pomylić z taśmą
+  SM9N: "oprawa pod szafką nocną z czujnikiem ruchu i światła, stałe 230 V"
+  SM9S: "oprawa pod szafką nocną z czujnikiem ruchu i światła, stałe 230 V"
+  GrW: "gotowa listwa pod półką w garażu, z wtyczki GN34, z łącznikiem na listwie"
+usuniete: [LN01b, Pr-LED, Pr-LED2, P2.02.2, P2.04.2, H03.1, Si2a, Si2b, Si2c, PNO-N, PNO-S]

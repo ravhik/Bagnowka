@@ -188,7 +188,7 @@ def sat_budget(cfg=C):
 def verify():
     from elektryka_t1 import contacts, panels, led_budget
     e=elec()
-    if len(contacts())!=64 or len(panels(DIN))!=105 or len(led_budget())!=5:raise ValueError('T1 / IE')
+    if len(contacts())!=48 or len(panels(DIN))!=105 or len(led_budget())!=4:raise ValueError('T1 / IE')
     p=secondary()
     s=source()
     tr=transfer()

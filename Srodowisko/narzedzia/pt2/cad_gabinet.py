@@ -521,7 +521,7 @@ def arkusz_rzut():
     ws = [['KL4 h 0,70', 'nad szafką nocną, od strony okna: k1 — światło górne G1 (przytrzymanie ściemnia), k2 — lampka; przytrzymanie k2 — Dobranoc'],
           ['GN8 h 0,70', '2P+Z z USB-C w tej samej ramce poziomej — telefon, ładowarki'],
           ['GN8a, GN8b h 0,30', 'za szafką: gniazdo sterowane — lampka nocna (KL4.k2, sceny); gniazdo stałe — napęd łóżka regulowanego'],
-          ['CZ11 (strop) + LN01', 'światło nocne: ruch przy łóżku w nocy → LN01 przy drzwiach i LED w cokołach komód na 2 min'],
+          ['CZ11 (strop) + LN01', 'światło nocne: ruch przy łóżku w nocy → LN01 przy drzwiach na 2 min'],
           ['TS04, TH08 h 1,10', 'temperatura strefy podłogówki, CO2 / wilgotność (wentylacja)'],
           ['G1, G6 + TV', 'oprawa centralna z KL3 i KL4; TV 65″ na ścianie zach. na wprost łóżka (3,30 m)']]
     r.tabela(566, 196, [('Punkt przy szafce nocnej', 42), ('Funkcja w wariancie S', 221)], ws, h=2.0, pad=0.6, tytul='PUNKTY PRZYGOTOWANE DZIŚ DLA WARIANTU S')
@@ -935,7 +935,6 @@ def detal_S1(r, o):
                      ((200, zp[0] + 70), (560, zt - 280), 'model LEGO 1:8 (dł. 560–600)'),
                      ((200, D.LH - 12), (560, zt - 340), 'dno ekspozycji dąb F2 25 — w linii blatu komody +0,70'),
                      ((440, D.ZS - 60), (560, zt - 460), 'szuflady F4 push-to-open — w linii szuflad komody'),
-                     ((cr + 12, 92), (560, 160), 'LED nocny w cokole (grupa LN01)'),
                      ((200, 50), (560, 80), 'cokół 100 cofnięty 80, nóżki, kratki went.')):
         r.odnosnik(P(*p_), P(*q), t, s)
     r.wymiary([o[1] + z for z in (0, 100, D.ZS, D.LH, zp[1], zp[2])], o[0] - 300, s, 'y', odn=o[0] - 255, j='mm')
@@ -988,7 +987,6 @@ def detal_S2(r, o):
                      ((240, 157), (560, 590), 'płyta granitowa 30 na 4 podkładkach tłumiących'),
                      ((240, 118), (560, 520), 'dno 36 (2 × 18 klejone) — leży na cokole na całej powierzchni'),
                      ((200, 50), (560, 450), 'cokół pełny 100 cofnięty 80, żebra co 300, kratki went.'),
-                     ((450 - D.CR + 12, 92), (560, 380), 'LED nocny w cokole (grupa LN01)'),
                      ((9, 640), (560, 300), 'plecy 18 kotwione do SW11 (2 kątowniki), wnęka wyłożona antracytem')):
         r.odnosnik(P(*p_), P(*q), t, s)
     r.tekst('DET09 — czujka dymu na stropie +2,80 nad wnęką', P(225, 1290), 1.8, s, 'MC', 'T-SSWIN', tlo=True)
@@ -1048,7 +1046,7 @@ def detal_S3(r, o):
 
 def detale(r):
     for f, t, (px, py, w, h), c, sk in (
-            (detal_S1, 'S1 — witryna: dno w linii blatu komody, półki z LED, drzwi VSG, cokół z LED nocnym', (446, 296, 175, 150), (420, 640), 10),
+            (detal_S1, 'S1 — witryna: dno w linii blatu komody, półki z LED, drzwi VSG, cokół cofnięty', (446, 296, 175, 150), (420, 640), 10),
             (detal_S2, 'S2 — wnęka drukarki 3D w komodach (M1) i TV nad nimi', (628, 296, 196, 196), (420, 640), 10),
             (detal_S3, 'S3 — stanowisko pracy w osi monitora (siedząco / stojąco)', (446, 90, 270, 156), (1700, 1000), 20)):
         o = (DET0[0] + {detal_S1: 0, detal_S2: 4000, detal_S3: 10000}[f], DET0[1])
@@ -1084,7 +1082,7 @@ def arkusz_rozwiniecia():
         ['LMP', 'lampka monitorowa (USB-C z monitora)', 'praca — sterowana z monitora'],
         ['G5', 'LED witryny 4000 K CRI ≥ 95 (PWM2.CH8)', 'wieczór 40 %, wideorozmowa 30 %'],
         ['G6', 'LED halo zabudowy TV (krawędź górna i płd.), 2700 K, wł./wył.', 'TV, wieczór'],
-        ['LN01', 'oprawa nocna przy drzwiach (w ramce z GN53) + LED w cokołach (CZ11)', 'noc — 2 min po ruchu'],
+        ['LN01', 'oprawa nocna przy drzwiach (w ramce z GN53), czujnik CZ11', 'noc — 2 min po ruchu'],
         ['GN8a', 'lampka nocna (gniazdo sterowane)', 'KL4.k2, Dobranoc — wył.'],
     ]
     r.tabela(634, 584 - 14, [('Grupa', 16), ('Oświetlenie (koncepcja; obwody i reguła D2)', 98), ('Sceny', 76)], sw, h=2.0, pad=0.6, tytul='OŚWIETLENIE I SCENY')
@@ -1265,7 +1263,7 @@ def arkusz_sh():
     ]
     y = r.tabela(358, y - 5, [('Moduł', 32), ('Baza', 70), ('Zmiana (gabinet)', 112), ('Po zmianie', 22), ('Rezerwa', 18)], bil, h=2.0, pad=0.5,
                  tytul='BILANS MODUŁÓW (zasada: rezerwa ≥ 30 %)')
-    y = r.tabela(358, y - 5, [('Scena', 28), ('Wyzwalacz', 52), ('G1', 16), ('G5', 16), ('G6 TV', 16), ('Lampka GN8a', 18), ('LN01 + cokoły', 22), ('Żaluzje fasadowe N1/N2', 46), ('GN3D drukarka', 26), ('Wentylacja', 31)],
+    y = r.tabela(358, y - 5, [('Scena', 28), ('Wyzwalacz', 52), ('G1', 16), ('G5', 16), ('G6 TV', 16), ('Lampka GN8a', 18), ('LN01', 22), ('Żaluzje fasadowe N1/N2', 46), ('GN3D drukarka', 26), ('Wentylacja', 31)],
                  [list(x) for x in D.SCENY], h=2.0, pad=0.5, tytul='SCENY 1.04 (L2 Home Assistant; KL3, KL3-ROL i KL4 działają też bez HA i LAN — L1)')
     r.pakapit('* Stan po uporządkowaniu adresów RPral (P-211): PWM2 zajmuje 4 z 8 kanałów, sypialnia ma własny moduł PWM3. G5 zostaje na CH8.', 552, yu, 276, 2.0)
     detale_osprzetu(r)

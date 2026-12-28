@@ -310,7 +310,7 @@ def swiat(pora):
     o.data.energy = 40.0
 
 
-LED_OB = {"KA-COK": "Ku3", "KC-COK": "Ku3", "KW-1": "Ku5", "KK-1": "Ku6", "KK-2": "Ku6", "S-ZABTV": "S4", "K-O6": "J3", "K-O5": "S3", "SCHODY": "J2"}
+LED_OB = {"KW-1": "Ku5", "KK-1": "Ku6", "KK-2": "Ku6", "S-ZABTV": "S4", "K-O6": "J3", "K-O5": "S3", "SCHODY": "J2"}
 BALANS.update(R04=4800, R05=3350, R06=3150)
 TINTA.update(R06=26, R05=16)
 _emisja0 = emisja

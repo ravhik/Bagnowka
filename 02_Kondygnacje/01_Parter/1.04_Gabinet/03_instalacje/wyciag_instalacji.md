@@ -2,7 +2,7 @@
 
 > Wygenerowano automatycznie przez `scal_dom.py` z centralnej bazy domu (`01_Baza_Domu/instalacje/`). **Nie edytuj tego pliku ręcznie.**
 
-## 1. Elektryka, oświetlenie i Smart Home (27 punktów)
+## 1. Elektryka, oświetlenie i Smart Home (26 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
 | `CAM02` | T | 17820, -3400, 2800 | SUFIT | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, strefa wejścia. |
@@ -27,7 +27,6 @@
 | `LAN01` | T | 17180, -3784, 300 | S | RACK | — / SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby) | 2 × RJ45 na ścianie za biurkiem, w jednej linii z GN7 (VLAN 20; port 2 — VLAN 60 serwer/laboratorium) |
 | `LAN08` | T | 13915, -5224, 1350 | E | RACK | — / SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby) | 2 × RJ45 za TV (TV, konsola / komputer), w linii z GN51 |
 | `LN01` | L | 15094, -7354, 300 | N | RPral | RPral-Q01 / IO1.DO07 | Oprawa nocna dopuszkowa w jednej ramce z GN53 — podłoga przy drzwiach (puszka z przegrodą, opis dwóch obwodów) |
-| `LN01b` | L | 13915, -5600, 150 | E | RPral | RPral-Q01 / IO1.DO07 | Wypust 230 V w cokole komód → zasilacz 24 V 30 W → LED nocny w cokołach komód i witryny |
 | `N1` | K | 17625, -4700, 2450 | W | RPral | RPral-Q09 / IO3.DO01 ZAŁ / DO02 KIER | Zasilanie żaluzji fasadowej O3 — puszka nad nadprożem przy ościeżu płn. |
 | `N2` | K | 14540, -3784, 2450 | S | RPral | RPral-Q09 / IO3.DO03 ZAŁ / DO04 KIER | Zasilanie żaluzji fasadowej O4 — puszka nad nadprożem przy ościeżu zach. (nad blendą witryny) |
 | `TH08` | H | 15308, -7354, 1100 | N | RPral | — (SELV 24 V z PS24) / RPral/IO2 RS-485 | Czujnik CO2/RH/T (NDIR) Modbus RTU 24 V w ramce RM2, skrajne pole od kanapy (P-281) — kilka godzin pracy, wideorozmowy |

@@ -167,9 +167,8 @@ def elementy(tryb="dzien"):
         xc = XW + 18 + (xf - 30 - XW - 18) / 2
         zb = POLKI[i] + (0 if i == 0 else 8)
         a(_box(nm, "auto", kol, xc - W / 2, yc - L / 2, zb, xc + W / 2, yc + L / 2, zb + Hc, f"LEGO Technic {model}: {L} × {W} × {Hc}", rzut=False, warstwa="W-MEBLE"))
-    a(_box("SMN-W", "led", "led", xf - CR + 5, WY0 + 40, 85, xf - CR + 20, WY1 - 40, 100, "LN — LED nocny we wnęce cokołu witryny (ciąg z komodą)", rzut=False, warstwa="O-LED"))
 
-    # --- komoda (rev. 3: 3 × 600, połączona bokiem z witryną): korpus i fronty F4, blat dąb, cokół pełny cofnięty 80 z LED nocnym; kotwiona do SW11
+    # --- komoda (rev. 3: 3 × 600, połączona bokiem z witryną): korpus i fronty F4, blat dąb, cokół pełny cofnięty 80, bez LED (P-284); kotwiona do SW11
     a(_box("KOM", "komoda", "kaszmir", XW, LY0, 100, xf, LY1, LH,
            f"Komoda pod TV {LY1 - LY0} × 450 × 700 = 3 moduły po 600, połączona bokiem z witryną: M1 wnęka drukarki P1S wyłożona antracytem (stabilne dno na cokole "
            "pełnym, kotwienie do SW11), M2 szuflada z AMS + szuflada filamentów, M3 dokumenty (szuflada + teczki A4); szuflady M2 i M3 w jednej linii, "
@@ -184,7 +183,6 @@ def elementy(tryb="dzien"):
     for k, bb in (("pl", (XW + 18, M1[0] + 18, 136, XW + 20, M1[1] - 9, LH - 25)), ("bk", (XW + 20, M1[0] + 18, 136, xf - 2, M1[0] + 20, LH - 25)),
                   ("g", (XW + 20, M1[0] + 20, LH - 27, xf - 2, M1[1] - 9, LH - 25))):
         a(_box(f"KOM-M1-w{k}", "plecy", "antracyt", *bb, "wyłożenie wnęki drukarki — antracyt supermat jak plecy witryny", rzut=False))
-    a(_box("SMN-K", "led", "led", xf - CR + 5, LY0 + 40, 85, xf - CR + 20, LY1 - 40, 100, "LN — LED nocny we wnęce cokołu komody (zasilacz 24 V za rewizją w cokole)", rzut=False, warstwa="O-LED"))
     yp = (M1[0] + M1[1]) / 2
     a(_box("DRK-pl", "plyta", "kamien", XW + 30, yp - 215, 136, XW + 450, yp + 215, 166, "płyta granitowa 420 × 430 × 30 na 4 podkładkach tłumiących", rzut=False, warstwa="W-AGD"))
     a(_box("DRK", "drukarka", "drukarka", XW + 61, yp - P1S[1] / 2, 166, XW + 61 + P1S[0], yp + P1S[1] / 2, 166 + P1S[2],
@@ -348,8 +346,6 @@ PUNKTY = [  # id, pom, rodzaj, x, y, h, opis, zmiana względem bazy, sterowanie 
      "BŁĄD bazy: 15,23 / −7,23 nie leży na ścianie → oś wejścia; w rev. 3 usunięte — przywrócone", "RPral-Q08"),
     ("LN01", "1.04", "nocna", *poz("LN01"), "oprawa nocna dopuszkowa w jednej ramce z GN53 — podłoga przy drzwiach (puszka z przegrodą, opis dwóch obwodów)",
      "ściana wsch. y −6,90 h 0,25 → oś wejścia h 0,30", "IO1.DO07 (bez zmian) + CZ11, tylko noc"),
-    ("LN01b", "1.04", "LED", XW, -5600, 150, "wypust 230 V w cokole komód → zasilacz 24 V 30 W → LED nocny w cokołach komód i witryny",
-     "NOWY — przedłużenie grupy LN01 (droga nocna do drzwi), reguła D2-B", "IO1.DO07 (to samo wyjście co LN01)"),
     ("CZ11", "1.04", "czujnik", CZ[0], CZ[1], H, "czujnik ruchu kierunkowy 24 V w stropie (nie-alarmowy), pole na podłogę przy boku łóżka / kanapy",
      "NOWY — zastępuje PNO01 (przypodłogowy byłby za szafką nocną)", "IO1.DI12 (nowe; DI08 zajęła pralnia — KL-1.03)"),
     ("GN8", "1.04", "gniazdo", *poz("GN8"), "2P+Z z USB-C (≥ 20 W) w jednym module, ramka pozioma z KL4 nad stoliczkiem / szafką nocną (puszka z przegrodą SELV / 230 V)",
@@ -446,7 +442,7 @@ LOGIKA = [
     ("L1", "KL3 przy wejściu: k1 G1 — krótko zał./wył., przytrzymanie ściemnia (lustro IO1.DO06 → wejście SW ściemniacza); k2 Wieczór: G5 40 % + G6 + lampka; przytrzymanie: G5, G6, lampka wył."),
     ("L1", "KL3-ROL przy wejściu: każde okno osobno — krótko pełny przejazd, ponownie stop, przytrzymanie obraca lamele; blokada kierunku 0,3 s; klawisz i napęd w tym samym module IO3"),
     ("L1", "KL4 przy kanapie / łóżku: k1 G1 (przytrzymanie ściemnia); k2 lampka GN8a; przytrzymanie k2 — Dobranoc: G5, G6, lampka wył., żaluzje w dół"),
-    ("L1", "CZ11 + zmierzch (czas z SNTP lub zegar boneIO): LN01 i LED nocny w cokołach (LN01b) na 2 min — droga z łóżka do drzwi"),
+    ("L1", "CZ11 + zmierzch (czas z SNTP lub zegar boneIO): LN01 na 2 min — droga z łóżka do drzwi"),
     ("L2", "Poziom G1 w scenach (30 %, 10 %) i gaszenie G1 w „wyłącz wszystko” / Dobranoc ustawia HA — ściemniacz jest w sieci; bez HA G1 obsługuje k1 przy drzwiach i przy łóżku"),
     ("L2", "Praca przy biurku bez klawisza na ścianie: obecność przy komputerze → żaluzja N1 śledzi słońce (lamele), G1 60 % gdy za ciemno; ręcznie — skrót klawiaturowy lub aplikacja HA na komputerze"),
     ("L2", "CO2 > 1000 ppm (TH08) → wentylacja +; Wideorozmowa: G1 70 %, G5 30 %"),
@@ -455,7 +451,7 @@ LOGIKA = [
     ("L2", "TV: włączenie TV (HDMI-CEC / integracja) → halo G6 wł., G1 ≤ 30 %, żaluzja N1 w dół przy słońcu (odbicie O3 w ekranie)"),
     ("L2", "Goście: GN3D zablokowane, G5 i G6 wył. o 23:00; Sypialnia (wariant S): te same punkty — zmiana tylko w konfiguracji"),
 ]
-SCENY = [  # scena, wyzwalacz, G1, G5, G6 TV, lampka GN8a, LN01 + cokoły, żaluzje fasadowe N1/N2, GN3D, wentylacja
+SCENY = [  # scena, wyzwalacz, G1, G5, G6 TV, lampka GN8a, LN01, żaluzje fasadowe N1/N2, GN3D, wentylacja
     ("Praca", "KL3.k1 / obecność przy komputerze", "60–100 %", "—", "—", "—", "—", "N1 śledzi słońce", "bez zmian", "CO2 > 1000 → bieg +"),
     ("Wideorozmowa", "z komputera (HA)", "70 %", "30 %", "—", "—", "—", "lamele 45°", "bez zmian", "bez zmian"),
     ("Wieczór", "KL3.k2 / zmierzch", "30 %", "40 %", "wł.", "wł.", "—", "w dół po zmierzchu", "bez zmian", "bez zmian"),

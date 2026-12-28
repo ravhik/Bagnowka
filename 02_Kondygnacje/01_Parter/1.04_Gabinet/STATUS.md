@@ -101,7 +101,7 @@
   - szafka nocna 380 × 380 w miejscu stoliczka, przy oknie;
   - **KL4 nad szafką** (uwaga inwestora), od strony okna, 97 mm wolnego od boku zagłówka: k1 — światło górne G1, k2 — lampka w gnieździe sterowanym GN8a; lampka (abażur Ø 200) stoi po stronie okna i nie zasłania łącznika (kontrola w tabeli ergonomii);
   - GN8 z USB-C w tej samej ramce, za szafką gniazdo stałe GN8b na napęd łóżka regulowanego;
-  - światło nocne: czujnik w stropie CZ11, LN01 przy drzwiach i LED w cokołach komody i witryny;
+  - światło nocne: czujnik w stropie CZ11, LN01 przy drzwiach (P-284: bez LED w cokołach);
   - zaciemnienie: żaluzje fasadowe z zamkniętymi lamelami (bez zasłon);
   - zamiana mebli bez kucia.
 - **Oświetlenie:**

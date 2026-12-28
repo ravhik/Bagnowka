@@ -33,7 +33,7 @@ NAZWY = {'F-1.09-01': 'F-1.09_01_S1_Rzut', 'F-1.09-02': 'F-1.09_02_S1_Sciana_TV_
 
 def sheet(i, title, caption, skala='1:20'):
     pr = read(DATA/'projekt.yaml')
-    pr['projekt'].update(rewizja='S1', data='2026-12-28' if i == 1 else C['data'])
+    pr['projekt'].update(rewizja='S1', data='2026-12-28' if i in (1, 2) else C['data'])
     return Rys('A2', f'F-1.09-0{i}', 'Salon S1   /   '+title, caption, 'Wnętrza   /   funkcja', skala,
                SimpleNamespace(pr=pr), stadium='Etap 2, koncepcja do akceptacji — nie do realizacji')
 
@@ -136,6 +136,8 @@ def kominek(d, opis=True, strefa=True):
     d.line((x0+20, y0), (x0+20, y1), 'A-STOLARKA', 50)
     d.fill(box(*k['drewno']['rect']), WOOD, 'W-ZABUDOWA', 18)
     d.poly(box(*k['schowek']['rect']), 'W-FRONTY', 18)
+    d.line((x0, y0+k['wneka']['gl']), (k['zabudowa'][2], y0+k['wneka']['gl']), 'O-LED', 25, linetype='KRESKOWA')
+    d.line((x0+k['wneka']['gl'], y0+k['wneka']['gl']), (x0+k['wneka']['gl'], k['zabudowa'][3]), 'O-LED', 25, linetype='KRESKOWA')
     cx, cy = k['czopuch']['os']
     d.circ(cx, cy, 75, 'A-NAD', 18)
     if strefa:
@@ -554,7 +556,7 @@ def rozwiniecie():
     ox2 = 30000-11525+26000
     Xb = lambda x: x+ox2
     panel(r, 336, 386, 'B    Narożnik kominka od strony salonu', 236)
-    r.rzutnia(336, 205, 236, 176, (Xb(12485)+200, oz+1350), 20)
+    r.rzutnia(336, 205, 236, 176, (Xb(12485)+200, oz+1290), 20)
     kz = SA.kominek
     d.fill(box(Xb(11525), oz, Xb(13445), oz+H), SPIEK, 'W-ZABUDOWA', 35)
     d.fill(box(Xb(13445), oz-150, Xb(13645), oz+H+200), MUR, 'A-SCIANA-PRZEKROJ', 35)
@@ -570,17 +572,21 @@ def rozwiniecie():
         for j in range(4):
             d.circ(Xb(q[0])+90+j*140, oz+kz['drewno']['z'][0]+80+i*130, 60, 'W-MEBLE', 13)
     q = kz['schowek']['rect']
-    d.poly(box(Xb(q[0]), oz+kz['lawa']['z'][0]+20, Xb(q[2]), oz+kz['lawa']['z'][1]-20), 'W-FRONTY', 25)
+    d.poly(box(Xb(q[0]), oz+kz['schowek']['z'][0]+20, Xb(q[2]), oz+kz['schowek']['z'][1]-20), 'W-FRONTY', 25)
+    wn = kz['wneka']                                          # P-287: wnęka przy posadzce z LED S5
+    d.fill(box(Xb(11525), oz, Xb(13445), oz+wn['z'][1]), (222, 217, 206), 'W-ZABUDOWA', 25)
+    d.line((Xb(11525)+30, oz+wn['z'][1]-12), (Xb(13445)-20, oz+wn['z'][1]-12), 'O-LED', 50)
+    d.t(Xb(12150), oz+60, 'wnęka 120 × 120, LED S5', 1.8, tlo=True)
     d.line((Xb(11525), oz+kz['lawa']['z'][1]), (Xb(13445), oz+kz['lawa']['z'][1]), 'W-ZABUDOWA', 25)
-    d.t(Xb((x0+x1)/2), oz+760, 'wkład 4–6 kW', 1.8, b=True, lay='X-OPISY')
+    d.t(Xb((x0+x1)/2), oz+760, 'wkład 4–7 kW', 1.8, b=True, lay='X-OPISY')
     d.t(Xb(12720), oz+1220, 'półka dąb +1050', 1.8)
     d.t(Xb(12720), oz+330, 'drewno', 1.8)
-    d.t(Xb(13240), oz+210, 'schowek', 1.8, 90)
+    d.t(Xb(13240), oz+270, 'schowek', 1.8, 90)
     d.t(Xb(12485), oz+2200, 'okładzina spiek jasny, płyty wielkoformatowe', 1.8)
     d.circ(Xb(13260), oz+2300, 55, 'T-AUTOMATYKA', 25)
     d.t(Xb(13260), oz+2450, 'TK01', 1.8, lay='T-AUTOMATYKA', b=True)
     d.r.wymiary([Xb(v) for v in (11525, x1, kz['drewno']['rect'][0], kz['drewno']['rect'][2], kz['schowek']['rect'][0], kz['schowek']['rect'][2], 13445)], oz-420, 20, 'x', oz, 'mm')
-    d.r.wymiary([oz+v for v in (0, kz['wklad']['z'][0], kz['wklad']['z'][1], kz['polka']['z'][1], H)], Xb(11525)-420, 20, 'y', Xb(11525), 'mm')
+    d.r.wymiary([oz+v for v in (0, wn['z'][1], kz['wklad']['z'][0], kz['wklad']['z'][1], kz['polka']['z'][1], H)], Xb(11525)-420, 20, 'y', Xb(11525), 'mm')
     # Przekrój C przez szafkę i panel, 1:20
     panel(r, 24, 186, 'C    Przekrój przez szafkę RTV i panel', 150)
     cx = 80000
@@ -613,6 +619,7 @@ def rozwiniecie():
             'S4 za krawędzią panelu. Profile 2 × 2360 skierować na ścianę. Osłonić diody także od strony fotela. Sprawdzić odbicie w blacie i obrazie po zmroku.',
             'Wisząca szafka 2480 × 450 × 330 na +120. Cztery pola po 620. Fornir F2 dąb mat, poziomy rysunek, szuflady push-to-open. Fugi 3, pod blatem 4. Podparcie i kotwy wg obciążeń, pomiar z natury przed produkcją.',
             'Dwie ramki z przepuszczalną tkaniną taupe, zdejmowane od przodu. Otwarty tył, szczelina 25. Przekrój przez amplituner 434 × 339 × 151. Prześwity i chłodzenie zatwierdzić wg DTR sprzętu. Nie zasłaniać wylotów.',
+            'Kominek (P-287): przy posadzce wnęka 120 × 120 od południa i zachodu. LED S5 pod krawędzią świeci na tył wnęki z jasnego spieku, zasilacz LZ-S w szafce RTV. Bryła na cofniętej stalowej ramie, nośność i materiały wg dostawcy wkładu. Regulator powietrza KOM-R za szafką RTV, przepustnica na przewodzie Ø120.',
             'Kolumny 220 × 330 × 1000. KG1 od kominka, KG2 od O5. Ewentualny subwoofer po próbie odsłuchowej. Przewód RCA i rezerwę zasilania wyprowadzić z szafki po wyborze miejsca.'):
         y = r.pakapit(txt, 190, y, 380, 2.2, inter=1.6)-2.4
     return r

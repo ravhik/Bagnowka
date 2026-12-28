@@ -4,19 +4,19 @@ Wygenerowano z danych pokoju i PW IS. Propozycja do uzgodnień. X/Y w mm od osi 
 
 ## Elektryka, automatyka i teletechnika
 
-KL18 na zewnątrz • 1 ogólne, 2 lustro i długie W13 z limitem 30 min, 3 cokół, 4 wnęka nad wanną. MW7 tylko nocne przy AUTO. Panel PN5 i W16 na ścianie holu naprzeciw drzwi. W16 steruje piecem lokalnie.
+KL18 na zewnątrz • 1 ogólne, 2 lustro i długie W13 z limitem 30 min, 3 pod szafką U3, dwuklik LED nad prysznicem, 4 wnęka nad wanną. MW7 tylko nocne przy AUTO. Panel PN5 i W16 na ścianie holu naprzeciw drzwi. W16 steruje piecem lokalnie.
 
 | ID | X | Y | H | Obwód | Sterowanie | Kabel | Typ | Baza m | Funkcja |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | ŁP2.03.02 | 11400 | -7060 | 2500 | RP1-Q01 | IO1.DO06 → DM3.1 | C150 | YDYp 3×1,5 | 12 | Oprawa główna łazienki IP44 (1/3), home-run |
 | ŁP2.03.03 | 10560 | -7060 | 2500 | RP1-Q01 | IO1.DO06 → DM3.1 | C362 | YDYp 3×1,5 | 3 | Oprawa ogólna łazienki IP44 (2/3) |
 | ŁP2.03.01 | 10560 | -7690 | 2500 | RP1-Q01 | IO1.DO06 → DM3.1 | C363 | YDYp 3×1,5 | 5 | Oprawa ogólna łazienki IP44 (3/3) |
-| ŁP2.03.04 | 7830 | -6440 | 1550 | RP1-Q01 | IO1.DO07 | C361 | YDYp 4×1,5 | 10 | Światło dookoła lustra A09, zasilacz za lustrem; mata W13 na osobnym wyjściu IO1.DO10 (P-265) |
+| ŁP2.03.04 | 7830 | -6440 | 1550 | RP1-Q01 | IO1.DO07 | C361 | YDYp 4×1,5 | 10 | Światło dookoła lustra A09; zasilacz 24 V 30 W w szafce U3 poniżej, 24 V do lustra w rurze; mata W13 na osobnym wyjściu IO1.DO10 (P-265) |
 | ŁP2.03.05 | 8090 | -6300 | 298 | RP1-Q02 | PWM1.CH1-2 | C152 | YDYp 3×2,5 (24 V DC) | 11 | Taśma LED CCT nocna w zabudowie, ≈2 m, ≤30 W, IP65 |
 | ŁP2.03.06 | 11245 | -4535 | 1055 | RP1-Q01 | IO1.DO08 | C364 | YDYp 3×1,5 | 11 | LED 24 V we wnęce nad wanną, IP65; zasilacz 30 W w szafce U3 poza strefami (P-265) |
-| Sa1 | 8620 | -7650 | 817 | RP1-Q01 | IO1.DO09 | C153 | YDYp 3×1,5 | 7 | LED pod ławką sauny IP67, ≤90 °C; zasilacz 24 V poza kabiną; w kabinie przewód silikonowy |
-| KL18 | 11200 | -8574 | 1100 | — (SELV 24 V z PS24) | k1→IO1.DI05; k2→IO1.DI06; k3→PWM1.IN3; k4→IO1.DI07 | C160 | U/UTP Cat.6 | 10 | Stacja 4-klaw.: k1 ŁP-main, k2 lustro: krótko LED ŁP2.03.04, długo mata W13 (30 min), k3 ŁP2.03.05 / tryb, k4 wnęka nad wanną ŁP2.03.06 |
-| MW7 | 10050 | -7480 | 2500 | — (SELV 24 V z PS24) | IO1.DI08 + PWM1.IN4 | C154 | U/UTP Cat.6 | 10 | Obecność • sygnał do IO1 i PWM1. W AUTO uruchamia tylko cokół. Nie wygaszać ręcznie wybranej sceny. |
+| Sa1 | 8620 | -7650 | 817 | RP1-Q01 | IO1.DO09 | C153 | YDYp 3×1,5 | 7 | LED pod ławką sauny IP67, ≤90 °C; zasilacz 24 V 30 W w szafce U3; w kabinie przewód silikonowy. Jeśli sterownik sauny ma wyjście światła 24 V, użyć jego |
+| KL18 | 11200 | -8574 | 1100 | — (SELV 24 V z PS24) | k1→IO1.DI05; k2→IO1.DI06; k3→PWM1.IN3; k4→IO1.DI07 | C160 | U/UTP Cat.6 | 10 | Stacja 4-klaw.: k1 ŁP-main, k2 lustro: krótko LED ŁP2.03.04, długo mata W13 (30 min), k3 krótko ŁP2.03.05, dwuklik LED nad prysznicem ŁP2.03.09, k4 wnęka nad wanną ŁP2.03.06 |
+| MW7 | 10050 | -7480 | 2500 | — (SELV 24 V z PS24) | IO1.DI08 + PWM1.IN4 | C154 | U/UTP Cat.6 | 10 | Obecność • sygnał do IO1 i PWM1. W AUTO uruchamia tylko światło pod szafką U3. Nie wygaszać ręcznie wybranej sceny. |
 | GN38 | 7815 | -5700 | 1070 | RP1-Q06 | — | C155 | YDYp 3×2,5 | 8 | Podwójne IP44 nad blatem, suszarka i prostownica |
 | GN61 | 7815 | -5370 | 1070 | RP1-Q06 | — | C398 | YDYp 3×2,5 | 3 | Podwójne IP44, ściana zachodnia łazienki |
 | W14 | 12165 | -6185 | 300 | RP1-Q13 | zezwolenie RP1/IO2.DO08 | C161 | YDYp 3×2,5 | 8 | Samo gniazdo IP44 pod ewentualny grzejnik elektryczny do 600 W, bez grzejnika (P-265) |
@@ -31,6 +31,7 @@ KL18 na zewnątrz • 1 ogólne, 2 lustro i długie W13 z limitem 30 min, 3 cok�
 | AU06 | 10110 | -8040 | 2500 | — | wzmacniacz strefowy AUDIO-2.07 | C232 | OFC 2×1,5 | 11 | Głośnik, strefa 4, łazienka. |
 | AU07 | 8460 | -7600 | 2020 | — | wzmacniacz strefowy AUDIO-2.07 | C233 | OFC 2×1,5 | 8 | Głośnik, strefa 4, sauna. |
 | ŁP2.03.08 | 11640 | -7690 | 2500 | RP1-Q01 | IO1.DO06 → DM3.1 | PD2-ŁP2.03.08 | YDYp 3×1,5 | pomiar | downlight 60° |
+| ŁP2.03.09 | 11640 | -8265 | 2450 | RP1-Q02 | PWM1.CH3 | C486 | YDYp 3×2,5 (24 V DC) | 11 | LED nad prysznicem, profil 0,9 m w tynku pod sufitem, 24 V SELV, IP65; zasilacz LZ3 w szafie RP1 (P-284) |
 | PN5 | 11000 | -10797 | 1450 | PoE | SW-A port otwarty | PD2-PN5 | U/UTP kat.6 | pomiar | Panel PoE po suchej stronie |
 
 ## Zmiany położenia wobec PD09

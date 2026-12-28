@@ -13,7 +13,7 @@
 ## Co wpisano do modelu domu (21.12.2026)
 
 - `pokoj.yaml`: meble W7 (blat do słupka, słupek AGD, strefa suszarek R09, półki KS1 R07, deska wolnostojąca R06; usunięta osłona R08) i `funkcja_pralni.w7` (dawny `W7/w7.yaml`).
-- `01_Baza_Domu/instalacje/punkty_parter_baza.json`: GN3, GN4 i GN5 pod i nad blatem przy koszu 4, GN6 przy stacji parowej, CO02, LS02 i C430 na osi Y −7220, Pr-LED nad blatem, nowy Pr-LED2 nad suszarkami.
+- `01_Baza_Domu/instalacje/punkty_parter_baza.json`: GN3, GN4 i GN5 pod i nad blatem przy koszu 4, GN6 przy stacji parowej, CO02, LS02 i C430 na osi Y −7220, bez taśm LED (P-284: Pr-LED i Pr-LED2 usunięte).
 - `wod_kan.yaml`: PR1 pod blatem za koszem 4 (11 715, −6 685, +600), odpływ DN50 do kolektora KA.
 - `ogrzewanie_co.yaml`: uwaga o przesunięciu CO02 i przeliczeniu 12 pętli.
 - `katalog_produktow.yaml`: łącznik Bosch WTZ27500, suszarka Foxydry Fold 80, deska Brabantia C.

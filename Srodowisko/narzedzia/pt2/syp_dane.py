@@ -140,8 +140,7 @@ def elementy():
         a(_box(f"SN-{k}", "szafka_noc", "dab", XE - 440, ya, 250, XE - 40, yb, 550, f"Szafka nocna wisząca {k}: 500 × 400 × 300 (h +250…+550), 2 szuflady F4 tip-on, dąb F2", warstwa="W-ZABUDOWA"))
         for zz in ((252, 398), (402, 548)):
             a(_box(f"SN-{k}-S{zz[0]}", "front", "kaszmir", XE - 445, ya + 2, zz[0], XE - 440, yb - 2, zz[1], "szuflada F4", rzut=False))
-        a(_box(f"SM9{k}", "led", "led", XE - 420, ya + 20, 244, XE - 70, yb - 20, 250, f"SM9{k} — LED nocny pod szafką, czujnik ruchu PNO-{k} (tylko noc, 2 min)", rzut=False, warstwa="O-LED"))
-        a(_box(f"PNO-{k}", "czujnik", "czarny", XE - 440, (ya + yb) / 2 - 15, 236, XE - 420, (ya + yb) / 2 + 15, 250, f"PNO-{k} — czujnik ruchu przypodłogowy pod szafką (wąskie pole)", rzut=False, warstwa="T-AUTOMATYKA"))
+        a(_box(f"SM9{k}", "led", "led", XE - 420, ya + 20, 244, XE - 70, yb - 20, 250, f"SM9{k} — gotowa oprawa pod szafką z własnym czujnikiem ruchu i światła", rzut=False, warstwa="O-LED"))
         yc = (ya + yb) / 2
         # kinkiet z ruchomą głowicą na klocku w lamelach: płytka + ramię + głowica
         a(_box(f"KK-{k}", "kinkiet", "czarny", XE - 50, yc - 40, 1120, XE - 40, yc + 40, 1200, f"{'SM2' if k == 'N' else 'SM3'} — kinkiet LED z ruchomą głowicą do czytania + rozproszone światło w górę, 2700 K, CRI ≥ 90, ściemniany — model do wyboru", rzut=False, warstwa="O-OPRAWA"))
@@ -248,11 +247,11 @@ PUNKTY = [  # id, pom, rodzaj, x, y, h, opis, zmiana względem punkty_parter_baz
     ("SM5", "1.07", "LED", 14238, -10127, 1100, "LED nocny: cokół szafy SM5a + cokół konsoli SM5c (jedna linia), jeden zasilacz, PIR08", "dodany odcinek SM5c we wnęce cokołu konsoli"),
     ("SM7", "1.07", "LED", XW, OS + 1100, 700, "LED halo na obwodzie zabudowy TV, 2700 K, ściemniany; wypust 24 V za zabudową", "1 kanał 2700 K zamiast 2 (CCT); efekt kinowy daje Ambilight DIY z GN12"),
     ("SM8", "1.07", "LED", XE - 40, Y_ZGS - 20, 1250, "LED w wieńcu lameli za łóżkiem (ściana wschodnia), ściemniany", "NOWY — kanał zwolniony przez SM7"),
-    ("SM9N", "1.07", "LED", XE - 40, YC_N, 400, "wypust 230 V za szafką płn. → zasilacz 24 V 15 W w szafce → LED pod szafką", "NOWY — zastępuje LN02 (wyjście LN02)"),
-    ("SM9S", "1.07", "LED", XE - 40, YC_S, 400, "wypust 230 V za szafką płd. → zasilacz w szafce → LED pod szafką", "NOWY — to samo wyjście co SM9N"),
-    ("PNO-N", "1.07", "czujnik", XE - 430, YC_N, 240, "czujnik ruchu 24 V pod szafką płn. (wąskie pole, w dół na podłogę)", "NOWY — zastępuje PNO02 (wejście PNO02)"),
-    ("PNO-S", "1.07", "czujnik", XE - 430, YC_S, 240, "czujnik ruchu 24 V pod szafką płd.", "NOWY — nowe wejście DI (rezerwa RPral/IO2)"),
-    ("SM10", "1.07", "LED", XW + 300, -12900, 2760, "LED wnętrza szafy 3000 K; zasilacz w górnej blendzie, kontaktrony skrzydeł", "NOWY"),
+    ("SM9N", "1.07", "LED", XE - 40, YC_N, 400, "Gotowa oprawa pod szafką płn. z własnym czujnikiem ruchu i światła; stałe 230 V z puszki za szafką", "P-284: bez taśmy, zasilacza i sterowania boneIO"),
+    ("SM9S", "1.07", "LED", XE - 40, YC_S, 400, "Gotowa oprawa pod szafką płd. z własnym czujnikiem ruchu i światła; stałe 230 V, przelotowo z SM9N", "P-284"),
+    ("PNO-N", "1.07", "usunięty", XE - 430, YC_N, 240, "czujnik ruchu pod szafką płn.", "USUNIĘTY — czujnik ma oprawa SM9N (P-284)"),
+    ("PNO-S", "1.07", "usunięty", XE - 430, YC_S, 240, "czujnik ruchu pod szafką płd.", "USUNIĘTY — czujnik ma oprawa SM9S (P-284)"),
+    ("SM10", "1.07", "LED", XW + 300, -12900, 2760, "LED w drążkach szafy (4 profile po ok. 1,1 m) i profil górny, 3000 K; zasilacz 24 V 60 W w górnej blendzie za klapką, kontaktrony skrzydeł", "P-284: profile w drążkach"),
     ("GN10", "1.07", "gniazdo", XE - 40, YC_N + 170, 650, "2 × 2P+Z + USB-C nad szafką płn., w gładkim polu lameli", "h 0,75 → 0,65; nad szafką"),
     ("GN11", "1.07", "gniazdo", XE - 40, YC_S - 170, 650, "2 × 2P+Z + USB-C nad szafką płd., w gładkim polu lameli", "h 0,75 → 0,65; y −16,51 → nad szafką"),
     ("KL6", "1.07", "łącznik", XE - 40, YC_N - 170, 700, "2 klawisze nad szafką od strony łóżka: SM2, scena Dobranoc", "h 0,70; y −13,73 → −14,08"),
@@ -273,7 +272,7 @@ PUNKTY = [  # id, pom, rodzaj, x, y, h, opis, zmiana względem punkty_parter_baz
     ("CZ2", "1.06", "czujnik", 16000, -12284, H, "czujnik obecności garderoby w osi przejścia, natynkowy", "y −11,63 (nad zabudową G02 — zasłonięty) → −12,28"),
     ("TS06", "1.07", "czujnik", XP, -11050, 1480, "Czujnik temperatury w zlicowanej bezramkowej osłonie szczelinowej w kolorze tynku NCS S 1502-Y50R (dyskretny, w przejściu na murowanej SW15, poza skrzydłem D-1.07); strefa LS02.Z3", "dyskretna osłona w kolorze ściany w przejściu SW15 (P-231 / rev. 5)"),
     ("LN02", "1.07", "usunięty", 16450, -13480, 250, "nocna dopuszkowa na SW16", "USUNIĘTA — zastępują ją SM9N/SM9S"),
-    ("PNO02", "1.07", "usunięty", 15600, -16175, 200, "czujnik przy nogach łóżka", "USUNIĘTY — zastępują go PNO-N/PNO-S"),
+    ("PNO02", "1.07", "usunięty", 15600, -16175, 200, "czujnik przy nogach łóżka", "USUNIĘTY — zastępują go czujniki w oprawach SM9N/SM9S"),
 ]
 
 ERGONOMIA = [  # kryterium, projekt [mm], wymagane, źródło wymagania
@@ -300,7 +299,7 @@ def szafa_wnetrze():
         ya, yb = y + (18 if k == 0 else 9), y + w - (9 if k < 2 else 0)
         E.append(_box(f"SZW-top{k}", "polka", "biel", x0, ya, 2380, x1, yb, 2398, "półka górna h 2380", rzut=False))
         if typ == "dlugi":
-            E.append(_box(f"SZW-dr{k}", "drazek", "czarny", x0 + 250, ya, 2270, x0 + 280, yb, 2300, "drążek h 2,28 — odzież długa 1,60", rzut=False))
+            E.append(_box(f"SZW-dr{k}", "drazek", "czarny", x0 + 250, ya, 2270, x0 + 280, yb, 2300, "drążek z LED h 2,28 — odzież długa 1,60", rzut=False))
             E.append(_box(f"SZW-po{k}", "polka", "biel", x0, ya, 600, x1, yb, 618, "półka na buty h 0,60", rzut=False))
         elif typ == "polki":
             for i, (za, zb) in enumerate(((100, 280), (290, 470), (480, 660), (670, 850))):
@@ -310,7 +309,7 @@ def szafa_wnetrze():
             E.append(_box("SZW-p900", "polka", "biel", x0, ya, 900, x1, yb, 918, "półka", rzut=False))
         else:
             for zr in (2270, 1170):
-                E.append(_box(f"SZW-dr{k}{zr}", "drazek", "czarny", x0 + 250, ya, zr, x0 + 280, yb, zr + 30, f"drążek h {zr / 1000:.2f}".replace(".", ","), rzut=False))
+                E.append(_box(f"SZW-dr{k}{zr}", "drazek", "czarny", x0 + 250, ya, zr, x0 + 280, yb, zr + 30, f"drążek z LED h {zr / 1000:.2f}".replace(".", ","), rzut=False))
             E.append(_box(f"SZW-po{k}", "polka", "biel", x0, ya, 1200, x1, yb, 1218, "półka pośrednia", rzut=False))
         if k:
             E.append(_box(f"SZW-prz{k}", "przegroda", "biel", x0, y - 9, 80, x1, y + 9, 2780, "przegroda 18", rzut=False))

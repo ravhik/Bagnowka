@@ -29,7 +29,7 @@ Instalacje sanitarne: Woda z pionu S1 idzie pod podłogą do łazienki 2.03. Hol
 
 ## Decyzje inwestora · 27.12.2026
 
-- Strefa czytania bez kinkietów, reszta holu bez zmian (P-263). Usunięte KC1a i KC1b z przewodami. Długie naciśnięcie KL15.2 włącza sam LED cokołu H03.1.
+- Strefa czytania bez kinkietów, reszta holu bez zmian (P-263). Usunięte KC1a i KC1b z przewodami. LED cokołu H03.1 usunięty 28.12.2026 (P-284), KL15.2 obsługuje tylko kinkiety.
 - Jeden materac w kolorze owsa, dwie poduszki szałwiowe jako oparcia, kremowa i piaskowa, pled. Kolory holu mają własne nazwy w `hol_201.py`, żeby palety innych pokoi ich nie zmieniały.
 - Wieczorem w holu jest średnio około 107 lx. Do dłuższego czytania można wstawić zwykłą lampkę do gniazda GN63.
 

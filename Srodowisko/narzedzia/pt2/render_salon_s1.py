@@ -97,7 +97,7 @@ def powloka(M, pora):
     T = M["tynk"]
     RS.box("Posadzka_P2", (XW, YS, -40, XE, D["granica_p2"], 0), M["podloga"], bevel=0)
     RS.box("Posadzka_P1", (5575, D["granica_p2"], -40, 11525, -8574, 0), M["gres"], bevel=0)
-    RS.box("Posadzka_P1_kominek", (11525, D["granica_p2"], -40, XE, YN, 0), M["gres"], bevel=0)
+    RS.box("Posadzka_P1_kominek", (11525, D["granica_p2"], -40, XE, D["kominek"]["zabudowa"][3], 0), M["gres"], bevel=0)    # także pod wnęką kominka
     RS.box("Strop", (5400, YS - 300, H, 14000, -8300, H + 200), M["sufit"], bevel=0)
     x0, _, x1, _ = D["O5"]["rect"]
     zt = 2300
@@ -294,7 +294,9 @@ def kominek(M, pora):
     wx0, wy0, wx1, wy1 = k["wklad"]["rect"]
     z0, z1 = k["wklad"]["z"]
     S = M["spiek"]
-    RS.box("KOM_lawa", (x0, y0, 0, x1, y1, z0), S, bevel=2)
+    wz, wg = k["wneka"]["z"][1], k["wneka"]["gl"]
+    RS.box("KOM_lawa", (x0, y0, wz, x1, y1, z0), S, bevel=2)
+    RS.box("KOM_cokol", (x0 + wg, y0 + wg, 0, x1, y1, wz), S, bevel=0)     # jasny tył wnęki, od niego odbija się LED
     RS.box("KOM_gora", (x0, y0, z1, x1, y1, H), S, bevel=2)
     RS.box("KOM_tyl", (wx1, wy1, z0, x1, y1, z1), S, bevel=0)
     RS.box("KOM_mid", (wx1, y0, z0, k["drewno"]["rect"][0], wy1, z1), S, bevel=1)
@@ -324,7 +326,7 @@ def kominek(M, pora):
         for j in range(4):
             RS.walec(f"KOM_drewno{i}{j}", (dr[0] + 80 + j * 145, z0 + 70 + i * 130), 60, dr[1] + 10, dr[3] - 10, M["polano"], os_="y", seg=20)
     sc = k["schowek"]["rect"]
-    RS.box("KOM_schowek", (sc[0], y0 - 2, 25, sc[2], y0, z0 - 25), M["spiek"], bevel=1)
+    RS.box("KOM_schowek", (sc[0], y0 - 2, wz + 20, sc[2], y0, z0 - 25), M["spiek"], bevel=1)
 
 
 def karnisz(M, pora):
@@ -481,6 +483,11 @@ def swiatla(pora):
     a, b, c, e = D["oswietlenie"]["sceny"]["Film" if pora=="film" else "Rozmowa"]
     if c:
         pas("S3_LED", (XW+60, YS+130, zk), (XE-60, YS+130, zk), ((XW+XE)/2, YS+40, 0), 16, 68*c)
+    kz = D["kominek"]                                             # S5: wnęka pod kominkiem, świeci na cofnięty cokół i posadzkę (P-287)
+    (kx0, ky0, kx1, ky1), wz, wg = kz["zabudowa"], kz["wneka"]["z"][1], kz["wneka"]["gl"]
+    if c:
+        pas("S5_S", (kx0+30, ky0+25, wz-6), (kx1-20, ky0+25, wz-6), ((kx0+kx1)/2, ky0+wg, 15), 10, 14*c)
+        pas("S5_W", (kx0+25, ky0+30, wz-6), (kx0+25, ky1-10, wz-6), (kx0+wg, (ky0+ky1)/2, 15), 10, 6*c)
     p = D["panel"]
     for i, z in enumerate(p["z"]):
         z += 20 if i==0 else -20
@@ -510,6 +517,7 @@ KADRY = {  # nazwa: (oko, cel, ogniskowa, pora, korekta EV)
     "S1_c_Wieczor_Zaslona_LED": ((13060,-12890,1480),(10400,-16300,1050),21,"wieczor",0),
     "S1_d_RTV_Serwis": ((11050,-16350,940),(13445,-15060,755),26,"dzien",0),
     "S1_e_Film": ((9875,-15065,1030),(13445,-15060,1190),24,"film",0),
+    "S1_g_Kominek_Wieczor": ((9900,-14650,1150),(12350,-12350,760),26,"wieczor",0),
     "S1_f_Rozmowa": ((9630,-16280,1280),(13445,-14560,1140),23,"wieczor",0),
 }
 
@@ -533,8 +541,8 @@ def render(nazwa, spp, szer):
     r = sc.render
     r.resolution_x, r.resolution_y, r.resolution_percentage = szer, int(szer * .75), 100
     cy = sc.cycles
-    cy.samples, cy.use_adaptive_sampling, cy.adaptive_threshold = spp, True, (.018 if nazwa.startswith("S1_f") else .045)
-    cy.adaptive_min_samples = 64 if nazwa.startswith("S1_f") else 12
+    cy.samples, cy.use_adaptive_sampling, cy.adaptive_threshold = spp, True, (.018 if nazwa[:4] in ("S1_b", "S1_f", "S1_g") else .045)
+    cy.adaptive_min_samples = 64 if nazwa[:4] in ("S1_b", "S1_f", "S1_g") else 12
     cy.use_denoising, cy.denoiser = True, "OPENIMAGEDENOISE"
     cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces, cy.transmission_bounces, cy.transparent_max_bounces = 10, 6, 4, 6, 16
     cy.sample_clamp_indirect = 6.0

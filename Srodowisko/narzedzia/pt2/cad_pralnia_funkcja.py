@@ -218,9 +218,6 @@ def overlay(r,dx):
             else:
                 sx = -1 if k in ['GN6','GN54'] else 1
                 label(r,x+sx*168,y,k,1.8,layer=layer)
-    x,y=P.points['Pr-LED'][2:4]
-    line(r,x+dx,-6340,x+dx,-5120,'O-LED',40)
-    label(r,x+dx+95,-5710,'Pr-LED',1.8,90,'O-LED')
     for k,p in [('W-1.03',P.vent),('PR1',P.water['PR1']),('WP1',P.water['WP1'])]:
         x,y=p['xy']
         layer='S-WENTYLACJA' if k=='W-1.03' else 'S-WODKAN'
@@ -250,7 +247,7 @@ def plans():
     r.pt('Tych dwóch trybów nie łączyć. Zieleń oznacza pole pracy osoby.',218,31,2.3)
     r.pt('Pomiary dotyczą wnętrza. Nominalne drzwi 80 cm są węższe od przejścia.',218,23,2.1)
     r.tabela(403,116,[('Warstwy CAD',68),('Punkty do uzgodnienia',102)],[
-        ('O-OPRAWA  /  O-LED','Pr1a, Pr1b, Pr-LED pod półką'),
+        ('O-OPRAWA  /  O-LED','Pr1a, Pr1b, bez taśm LED (P-284)'),
         ('E-GNIAZDO  /  E-STEROWANIE','GN3–6, GN54, KL-1.03 z TS03 i TH01'),
         ('T-AUTOMATYKA  /  T-SSWIN','CZ1, TP07, ZA01, KT02 w ramie FIX do weryfikacji'),
         ('S-WENTYLACJA  /  S-WODKAN','W-1.03, PR1, WP1, CO02 i LS02 przy SW09.')],2.05,1.9,'KOORDYNACJA    /    aktualne osie W6')

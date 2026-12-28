@@ -41,7 +41,7 @@ def test_dlugosc_wg_rzutu():
 
 
 def test_strefy_podlogowki():
-    """P-283: pełne pary COM wolne, 30 % rezerwy, 8 wejść NTC, każda strefa i siłownik ma sterowanie."""
+    """P-283: pełne pary COM wolne, 20 % rezerwy wyjść (P-285), 8 wejść NTC, każda strefa i siłownik ma sterowanie."""
     import sys
     sys.path.insert(0, str(R / 'Srodowisko/narzedzia/pt2'))
     import adresy
@@ -55,7 +55,7 @@ def test_strefy_podlogowki():
         assert len(do) % 2 == 0 and min(do) % 2 == 1 and do == set(range(min(do), max(do) + 1)), ls
         moje = {int(x[2:]) for x in s['wyjscia'].values()}
         assert {n for a, b, r, n in zaj if (a, b, r) == (szafa, m, 'DO')} & do == moje, ls
-        assert sum((a, b, r) == (szafa, m, 'DO') for a, b, r, _ in zaj) <= .7 * 32, ls
+        assert sum((a, b, r) == (szafa, m, 'DO') for a, b, r, _ in zaj) <= .8 * 32, ls
         assert len(s['wejscia']) <= Z['modul_ntc']['wejsc'], ls
         assert all(k in P or k in PODD for k in s['wejscia']), ls
         assert ls in T['rs485'][s['modul']], ls
@@ -69,7 +69,7 @@ def test_punkty_zgodne():
     for m, urz in T['rs485'].items():
         for k in urz:
             ster = P[k][5] if k in P else PODD[k]['ster'] if k in PODD else None
-            assert ster is None and k in ('LM01', 'WS01') or f'{m} RS-485' in ster, (k, m, ster)
+            assert ster is None and k == 'LM01' or f'{m} RS-485' in ster, (k, m, ster)
 
 
 def test_bez_bramek():

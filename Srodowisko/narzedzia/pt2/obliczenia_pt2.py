@@ -615,11 +615,11 @@ def export_product_and_cost_tables():
                         10 if pid == 'OSW-AQ-DL-DW' else (85 if pid == 'EL-SIMON55' else 1))))))))
         if pid in {"EL-RG-G3", "EL-RACK-G3", "EL-RACK-22U", "EL-SZAF-RGE", "EL-SZAF-RGA", "EL-SZAF-RAUT", "EL-SATEL-64"}:
             qty = 0  # wariant T1 do uzgodnień, stare obudowy i centrala poza tym zestawieniem
-        # Pozycje T1. Liczby dla całego parteru obejmują istniejące RPral i proponowane PWM3/DIM4.
+        # Pozycje T1. Liczby dla całego parteru obejmują RPral i szafę 1.14.
         if pid in ('SH-BONEIO-32', 'SH-BONEIO-PWM','SH-SHELLY-DIM'):
             prefix = {'SH-BONEIO-32':'IO','SH-BONEIO-PWM':'PWM','SH-SHELLY-DIM':'DIM'}[pid]
             pral = sum(x['modul'].startswith('RPral/'+prefix) for x in Y['smarthome_pt02'])
-            qty = pral + {'IO':5, 'PWM':6, 'DIM':4}[prefix]
+            qty = pral + {'IO':3, 'PWM':2, 'DIM':3}[prefix]            # szafa 1.14 (P-285, P-286)
         qty = {'IT-AMP-T1':3, 'IT-SW-DIN-T1':2}.get(pid,qty)
         c_unit = int(v.get('cena_pln', 0))
         c_tot = c_unit * qty

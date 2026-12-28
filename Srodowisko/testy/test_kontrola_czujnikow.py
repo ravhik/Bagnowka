@@ -54,7 +54,7 @@ class Czujniki(unittest.TestCase):
         self.assertEqual(json.loads((S / 'dane/punkty_parter_baza.json').read_text(encoding='utf8'))['punkty']['HA1'], P['HA1'])
 
     def test_kuchnia_cztery_klawisze(self):
-        for a in ('k1→IO1.DI05', 'k1→PWM1.IN3', 'k2→PWM1.IN5', 'k3→IO2.DI11', 'k4→IO1.DI14'):
+        for a in ('k1→IO1.DI05', 'k1→PWM1.IN3', 'k2→PWM1.IN5', 'k3→IO1.DI21', 'k4→IO1.DI14'):
             self.assertIn(a, P['KL25'][5])
         self.assertNotIn('k5', P['KL25'][5])
 

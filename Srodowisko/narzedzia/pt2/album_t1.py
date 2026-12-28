@@ -155,7 +155,7 @@ def opening():
         metric(x+j*(w+9)/3,167,(w-18)/3,v,lab)
     details(x,257,w,[
         ('Pompa gruntowa','Rekomenduję NIBE S1156-13 w wersji 3×400 V pod pionem S1 + NIBE PCM S40. Dla budynku z garażem wychodzi 9,97 kW. Zostają trzy sondy po 100 m, zasobnik CWU 400 l i ścienny bufor UKV 60 l (bez ramy K-19).'),
-        ('Elektryka i automatyka','Jedna smukła szafa 1100 × 280 × 1950 mm (2 pola × 12 rzędów — bez drabiny, 393/576 M = 31,8% zapasu, W5 w RG). Obok jedna wspólna obudowa stalowa SATEL + KD oraz koryta na 215 kabli.'),
+        ('Elektryka i automatyka','Jedna smukła szafa 1100 × 280 × 1950 mm (2 pola × 12 rzędów — bez drabiny, 346/576 M = 39,9% zapasu, W5 w RG). Obok jedna wspólna obudowa stalowa SATEL + KD oraz koryta na 215 kabli.'),
         ('Serwer i nagłośnienie','Szafa IT 22U (600 × 600 × 1120, 15/22U = 31,8% zapasu): krosowanie LAN u góry, zaślepki pośrodku, 3× WiiM Amp na 1 półce 2U, NAS, NVR i UPS (bez BP dzięki BESS EPS) na dole.')],limit=680)
     note(M,720,width,49,'Układ T5 (Opcja A) zatwierdzony przez inwestora 26.12.2026   /   Ściana zach. 100% sucha, stacja WODA 76 cm na płd. (WM + podlicznik WM-OG + filtry 2×10"), SOL w rogu SE, ZM na północy z 42/43 cm luzu.',True)
 
@@ -234,11 +234,11 @@ def services():
     start('Rozdzielnica','Jedna smukła rozdzielnica 576 M i wspólna obudowa SATEL+KD','Na suchej ścianie zachodniej stoją RACK 22U, jedna obudowa SATEL+KD i smukła szafa RG 576 M z pełnymi korytami kablowymi na 215 przewodów.')
     x,w=visual('B','Ściana zachodnia 100% sucha: RG 576 M (1100×280×1950, bez drabiny), wspólna obudowa SATEL+KD (400×850×160, lico na +1950) i RACK 22U (600×600×1120) pod korytami T01-E (180×60) i T01-T (140×60).')
     details(x,158,w,[
-        ('576 M   /   dwa pola po 12 rzędów','Zajęte 393 z 576 M = 31,8% zapasu (RG/IO3 scalony w IO1+IO2, jeden SW-DIN, bez bramek GW, rozłącznik W5 na szynie DIN). Wysokość 1950 mm — obsługa bez drabiny. Oś rozłącznika głównego +1440 mm.'),
+        ('576 M   /   dwa pola po 12 rzędów','Zajęte 346 z 576 M = 39,9% zapasu, dwa rzędy wolne (trzy moduły IO w całej szafie, jeden SW-DIN, bez bramek GW, rozłącznik W5 na szynie DIN). Wysokość 1950 mm — obsługa bez drabiny. Oś rozłącznika głównego +1440 mm.'),
         ('Podział i koryta na 215 kabli','Zachować rozdział sekcji RG-E, RG-A i R-AUT, torów N, B1 i B2 oraz SELV/230 V. Dwa pionowe kanały stalowe 260×95 nad RG (110 kabli), 125×65 nad SATEL (54 kable) i 165×80 nad RACK (51 kabli).'),
         ('Jedna obudowa SATEL + KD','Stalowa szafka 400 × 850 × 160 mm (+1100…+1950, wyrównana górą z RG) mieści INTEGRA 128 Plus, 7× INT-E, INT-ORS, ETHM-1 Plus i bufor KD. Bez wnęk w ścianach nośnych i REI 60.'),
-        ('Sterowanie lokalne','LED kuchni na R-AUT/PWM1, bez dodatkowego modułu. Propozycja: DIM4 dla S2. Przy awarii sterownika: łącznik RĘKA dla Ku4, przycisk dla J4 i zapasowy boneIO. Działa lokalnie L0/L1 bez Home Assistant.')],limit=708,fs=12.65)
-    note(M,720,width,49,'Warunek prefabrykacji   /   Przeliczyć szerokości aparatów z konkretnej serii, nagrzewanie, IP, zwarcia, zabezpieczenia i listwy rozdzielcze. Zostawić dostęp do górnych rzędów ze stabilnego podestu. Zapas 31,8% dotyczy całej rozdzielnicy.',True)
+        ('Sterowanie lokalne','LED kuchni na R-AUT/PWM1, bez dodatkowego modułu. S2 na drugim wyjściu DIM2. Przy awarii sterownika: łącznik RĘKA dla Ku4, przycisk dla J4 i zapasowy boneIO. Działa lokalnie L0/L1 bez Home Assistant.')],limit=708,fs=12.65)
+    note(M,720,width,49,'Warunek prefabrykacji   /   Przeliczyć szerokości aparatów z konkretnej serii, nagrzewanie, IP, zwarcia, zabezpieczenia i listwy rozdzielcze. Zostawić dostęp do górnych rzędów ze stabilnego podestu. Zapas 39,9% dotyczy całej rozdzielnicy.',True)
 
 
 def electrical():
@@ -261,7 +261,7 @@ def electrical():
         ('C120 i rezerwa energii',
          'C120 przewidzieć na sygnały. Osobno doprowadzić zasilanie napędu T1-06. Przy 17 Ah, 80% pojemności i 15 min alarmu 2 A zostaje ok. 612 mA na pozostałe odbiory w dozorze. Warunkiem odbioru jest próba 12 h z późniejszym alarmem i zamknięciem W7.'),
         ('Awaria w pomieszczeniu',
-         'Niezależne sondy w tacy OC pod naczyniem CO i TD przy przejściach solanki. Styki alarmowe do R-AUT IO2.DI09 i DI10. W7 odcina wodę pitną. Detekcja glikolu wymaga oddzielnej reakcji układu pompy i lokalnego alarmu.')],limit=707,fs=12.8)
+         'Niezależne sondy w tacy OC pod naczyniem CO i TD przy przejściach solanki. Styki alarmowe do RG IO2.DI09 i DI10. W7 odcina wodę pitną. Detekcja glikolu wymaga oddzielnej reakcji układu pompy i lokalnego alarmu.')],limit=707,fs=12.8)
     note(M,720,width,49,'Odbiór   /   Wykazać skuteczność ochrony dla każdego źródła, sprawdzić zrzut obciążeń, kolejność powrotu po awarii i stan po restarcie sterowników. Sam sygnał programowy nie wystarcza do blokowania grzałki.',True)
 
     e=elec()
@@ -284,7 +284,7 @@ def electrical():
         (f'PoE   /   {-(-LOADS["PoE W"][0]*5//4)} W na 600 W',
          '15 urządzeń z zasilaniem PoE. Wśród odbiorników cztery punkty Wi-Fi, siedem kamer, furtka, panel i bramki. Dla dziewięciu torów wychodzących poza budynek sprawdzić ochronę przepięciową, uziemienie, ekran i koordynację na obu końcach.'),
         ('Oświetlenie   /   cyfry z arkuszy 24, 25 i 31',
-         'Pięć modułów boneIO ESP 32×10 A ma 80 wspólnych zacisków. Każda para wyjść ma jedno źródło. Dla siłowników, bram, gniazd i wejść różnych urządzeń potrzebne są odpowiednie stopnie pośrednie. Przekaźnikami sterują lokalne wejścia i reguły.')],limit=750,fs=13.05)
+         'Trzy moduły boneIO ESP 32×10 A mają 48 wspólnych zacisków. Każda para wyjść ma jedno źródło. Dla siłowników, bram, gniazd i wejść różnych urządzeń potrzebne są odpowiednie stopnie pośrednie. Przekaźnikami sterują lokalne wejścia i reguły.')],limit=750,fs=13.05)
 
     start('Dane, dźwięk i UPS','NAS w szafie, cisza przy biurku','Kopie danych, monitoring i automatyka działają niezależnie. Utrata jednego urządzenia nie powinna zatrzymać pozostałych usług.')
     for j,(v,lab) in enumerate([(f"{e['out']:.0f} W",'wyjście UPS z PoE'),(f"{e['heat']:.0f} W",'ciepło z szafy IT'),(f"{e['total']:.0f} W",'ciepło w całym 1.14'),('1,75 kW','cel mocy jawnej AC-T')]):
@@ -314,7 +314,7 @@ def acceptance():
         ['03   Sanitarne','Trzy sondy, CO01 w garażu pod O11, osobny wymiennik HX, dwie gałęzie cyrkulacji.','Zweryfikować dobór w temperaturach obliczeniowych, obciążenie odwiertów, opory P1 i HX, ciśnienia, armaturę bezpieczeństwa i odpływy. Potwierdzić ochronę wody użytkowej i zgodność ZM z jakością wody.'],
         ['04   Wentylacja','Wywiew i transfer po 30 m³/h, skropliny po stronie mokrej. Brak podwieszanego sufitu.','TR-114 przez H03 z 2.01 w ramach istniejącego strumienia. Sprawdzić profil w izolacji podłogi piętra, ochronę ppoż., akustykę oraz bezpieczeństwo czynników PC i AC-T. Nie podcinać D3.'],
         ['05   Elektryka','RG-E, RG-A i R-AUT w jednej obudowie. N, B1 i B2 zachowują własne funkcje.','Obliczyć selektywność, zabezpieczenia i bilans każdej fazy dla układu 3×32 A oraz każdego trybu rezerwowego. Wykonać schemat jednokreskowy, potwierdzić podział obwodów i blokadę grzałki.'],
-        ['06   Integrator','Sterowanie lokalne L0/L1. Oddzielny NAS, NVR, HA oraz nagłośnienie.','Uzgodnić mapę PWM i DIM4 z pokojami, zweryfikować działanie po zaniku LAN, alarm, krańcówki, awarie baterii, a także przepusty i ograniczniki przepięć na połączeniach z ogrodem.'],
+        ['06   Integrator','Sterowanie lokalne L0/L1. Oddzielny NAS, NVR, HA oraz nagłośnienie.','Uzgodnić mapę kanałów z pokojami, zweryfikować działanie po zaniku LAN, alarm, krańcówki, awarie baterii, a także przepusty i ograniczniki przepięć na połączeniach z ogrodem.'],
         ['07   Przekazanie','Rejestr prób w arkuszu 28. Wykonywać przy normalnym i awaryjnym zasilaniu.','Wypełnić wyniki, nastawy i pomiary. Dołączyć dokumentację powykonawczą, kopie konfiguracji, terminy czynności serwisowych i protokoły. Podpisy składają osoby z uprawnieniami.']],12.15)
     note(M,711,width,57,'Posadzka   /   Gres R11 600 × 600, fuga 3 mm, cokół 100 mm. Spadek do WP2 około 1%, oddzielne płaskie pola pod urządzeniami. Hydroizolacja i mankiety przy każdym przejściu. Odpływ po próbie zalewowej, bez odprowadzania glikolu do kanalizacji.')
 

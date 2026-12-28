@@ -51,6 +51,8 @@ def ie():
     d.t(11800,-13030,'PIR03   /   oś do próby',1.8,rot=17,tlo=True)
     d.t(10280,-15800,'Sofia',2.1,rot=90)
     d.t(11450,-16520,'S3  /  maskownica',1.9)
+    q0,q1,q2,q3=s.kominek['zabudowa'];g=s.kominek['wneka']['gl']
+    d.line((q0+g,q1+g),(q2,q1+g),'O-LED',35);d.line((q0+g,q1+g),(q0+g,q3),'O-LED',35)
     d.t(13120,-15680,'S4  /  panel',1.9,rot=90)
     rows=[]
     for k in sorted(p):
@@ -71,7 +73,7 @@ def ie():
         ('K2','IO1.DI04','S2a + S2b  /  DIM2.O2','2 × 1500 lm 36°, po 850 od osi TV, ściemnianie TE'),
         ('K3','PWM2.IN1','S3  /  CH1–2','Karnisz 4050, 700 lm/m, 1800–4000 K'),
         ('K4','PWM2.IN2','S4  /  CH3–4','2 × 2360 za panelem, po 300 lm/m, 2700–6500 K'),
-        ('K5 / K6','IO2.DI03 / DI04','N5 + N6  /  otwórz i zamknij','Sprawdzić blokadę kierunków, wiatr i działanie bez HA/LAN')],
+        ('K5 / K6','IO1.DI18 / DI19','N5 + N6  /  otwórz i zamknij','Sprawdzić blokadę kierunków, wiatr i działanie bez HA/LAN')],
         2.0,1.3,'SZ4    /    KL24 na licu wschodnim, KL11 pozostaje od jadalni. S1 i S2 mają po jednym wspólnym poziomie.')
     sceny=[]
     for nazwa,wart in s.c['oswietlenie']['sceny'].items():
@@ -82,7 +84,8 @@ def ie():
     for line in [
         'S1 i S2 natynkowe, obudowa biała, matowy czarny raster wewnątrz. CRI ≥ 95, 2700 K, przy ściemnianiu do 1800 K poza S1b. Dobór do TE po próbie migotania. Profile LED 24 V, CRI ≥ 90, diody niewidoczne z fotela i sofy.',
         'Otwór Ø36, źródło Ø12 cofnięte 40. Granica widoczności 31° od osi. Wymaga potwierdzenia na próbce i z pliku IES. Film przy zasłoniętym O5. S4 ustawić od minimum, do 10%, bez jasnego odbicia na blacie.',
-        'PIR03 na SW18, bez mocowania do obudowy kominka. Sprawdzić detekcję z rozgrzanym wkładem, słońcem i nawiewem. DET06 i PIR03 do doboru wg DTR. Bez tabletu przy TV, główny panel HA1 jest na ścianie WC. TS08 na ścianie zachodniej, średnia z TS09. Bez kucia SW18.']:
+        'PIR03 na SW18, bez mocowania do obudowy kominka. Sprawdzić detekcję z rozgrzanym wkładem, słońcem i nawiewem. DET06 i PIR03 do doboru wg DTR. Bez tabletu przy TV, główny panel HA1 jest na ścianie WC. TS08 na ścianie zachodniej, średnia z TS09. Bez kucia SW18.',
+        'S5 we wnęce pod kominkiem, 2 boki, PWM2.CH5, w scenach z nastawą S3 (P-287). Zasilacz LZ-S 150 W w szafce RTV zasila S3, S4 i S5, obciążenie 95 W. KOM-R: regulator powietrza kominka z własnym 230 V, bez boneIO.']:
         y=r.pakapit(line,298,y-5,278,2.05,inter=1.5)
     print('IE koniec tekstu',y)
     r.tabela(298,126,[('Układ',43),('Czynność odbiorowa',238)],[

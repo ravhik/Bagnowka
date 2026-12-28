@@ -468,7 +468,7 @@ def swiatla(scena_n):
                 yy = zz.cross(xx)
                 o.rotation_euler = __import__("mathutils").Matrix((xx, yy, zz)).transposed().to_euler()
             if l["id"] == "Ku3":
-                pas("", (mx - .035, my, .085), (mx - .035, my, 0)) if a[0] > 4000 else pas("", (mx - .035, my, .085), (mx - .035, my, 0))
+                pas("", (mx + .01, my, .875), (mx + .05, my, 0))          # P-284: pod blatem lady
             elif l["id"] in ("J3", "S3"):
                 k = next(v for v in info["karnisze"].values() if v["led"] == l["id"])["rect"]
                 yl = (k[3] - 40) * MM

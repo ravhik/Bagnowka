@@ -467,4 +467,5 @@ if __name__=='__main__':
     m.pr['projekt']['data']='2026-12-26'
     if d in ('all','13'):nad_sufitem()
     if d in ('all','14'):serwis()
+    m.pr['projekt']['data']='2026-12-28'      # P-284, P-285
     if d in ('all','15'):kable()

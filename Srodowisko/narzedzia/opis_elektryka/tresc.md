@@ -85,15 +85,15 @@ Powrót w odwrotnej kolejności po 60 s. Styczniki są bezpieczne przy awarii: b
 | Miejsce | 1.14, ściana zachodnia | 1.03 pralnia | 2.07 strych |
 | Obsługuje | źródła, garaż, ogród, kuchnię, jadalnię, salon, spiżarnię, 1.12, 1.14 | 1.01–1.08, czyli wiatrołap, hol, pralnię i strefę prywatną | całe poddasze |
 | Obudowa | jedna szafa 1100 × 280 × 1950 mm, 2 pola po 12 rzędów, 576 M | według arkusza IE-1.03 | natynkowa Hager FWB74S, 1050 × 1100 × 165 mm, 336 M |
-| Wolne miejsce | 31,8 % | 30 % | ok. 39 % |
-| Moduły | RG: IO1, IO2, PWM1–3. R-AUT: IO1, IO2, PWM1–2, DIM1–3 (DIM4 do decyzji) | IO1–3, PWM1–3, DIM1–2 | IO1–2, PWM1–2, DM1–4 |
+| Wolne miejsce | 39,9 % | 30 % | ok. 41 % |
+| Moduły | RG: IO1, IO2. R-AUT: IO1, PWM1–2, DIM1–3 | IO1–3, PWM1–3, DIM1–2 | IO1–2, PWM1, DM1–4 |
 
 Zasady dla wszystkich szaf:
 
 - RG i RP1 natynkowo, RPral według arkusza IE-1.03. **Bez wnęk w ścianach nośnych i REI 60.** Dostęp od frontu wolny, przy RP1 1 m;
 - część 230 V oddzielona od części 24 V, bez mieszania 24 V i 230 V na jednej parze styków;
 - w każdej szafie zasilacz 24 V z podtrzymaniem (DC-UPS) i przełącznik sieciowy na szynę DIN;
-- co najmniej 30 % wolnego miejsca i 30 % wolnych kanałów;
+- co najmniej 30 % wolnego miejsca i 20 % wolnych wyjść;
 - wyjścia boneIO mają wspólny zacisk COM w parach, zabezpieczenie do 10 A (rozdział 6.4);
 - większe odbiorniki i gniazda sterowane przez stycznik albo przekaźnik 16 A. Sprawdzić prąd załączenia zasilaczy LED;
 - na drzwiach aktualny schemat i lista obwodów, każdy kabel z numerem.
@@ -170,10 +170,18 @@ Seria osprzętu: Simon 55 Line. Punkty w jednym pasie mają być na jednej osi, 
 | Sposób | Kiedy | Wykonanie |
 |---|---|---|
 | **A** | blisko rozdzielnicy | zasilacz i moduł PWM w szafie, przewód do 3×2,5 mm², spadek napięcia do 3 % |
-| **B** | tylko włącz/wyłącz | 230 V z przekaźnika, mały zasilacz w meblu, w miejscu dostępnym |
+| **B** | tylko włącz/wyłącz | 230 V z przekaźnika albo stałe z czujnikiem w meblu; mały zasilacz w meblu, w miejscu dostępnym |
 | **C** | daleko albo duża moc | sygnał PWM skrętką do wzmacniacza i zasilacz na miejscu |
 
-Sposób C jest za telewizorem w salonie (LZ-S), pod schodami (LZ-J) i w ogrodzie. Grubszych przewodów niż 2,5 mm² do taśm nie stosujemy.
+Sposób C jest w szafce RTV salonu (LZ-S) i pod schodami (LZ-J). Grubszych przewodów niż 2,5 mm² do taśm nie stosujemy. W domu nie ma taśm adresowalnych.
+
+Każdy zasilacz ma stałe miejsce. **Nie zabudowywać go bez klapki i dopływu powietrza.** Obciążenie najwyżej 80 %, moce sprawdzić z kartą kupionej taśmy.
+
+{{LED}}
+
+- Pod szafkami nocnymi w sypialni są gotowe oprawy 230 V z własnym czujnikiem ruchu i światła (SM9N, SM9S), bez boneIO.
+- W szafach pokoi dzieci jest gotowy system szafkowy z kontaktronami, na stałym 230 V.
+- LED kominka (S5) świeci we wnęce przy podłodze, ściemniany razem ze scenami salonu. Temperaturę we wnęce sprawdzić w karcie wkładu przed zakupem profilu.
 
 ### 5.4 Żaluzje i karnisze
 
@@ -195,10 +203,8 @@ Sposób C jest za telewizorem w salonie (LZ-S), pod schodami (LZ-J) i w ogrodzie
 
 | Moduł | Urządzenia RS-485, w kolejności | Kable | Razem |
 |---|---|---|---|
-| RG/IO2 | licznik LM01 | w szafie | — |
+| RG/IO2 | licznik LM01, zestaw LS01 | w szafie, C297-M | 11 m |
 | RG/IO1 | czujnik TH03 w salonie | C285 | 23 m |
-| R-AUT/IO1 | zestaw LS01 | C297-M | 11 m |
-| R-AUT/IO2 | stacja pogodowa WS01 | C329 | 23 m |
 | RPral/IO1 | TH02 w sypialni | C284 | 12 m |
 | RPral/IO2 | TH08 w gabinecie | C475 | 11 m |
 | RPral/IO3 | zestaw LS02, TH01 w pralni, RH05 w łazience 1.05 | C430, C283, C038 | 27 m |
@@ -211,6 +217,8 @@ Długości są z projektu, a C038 i C297-M to szacunek. Zmierzyć przed zakrycie
 - Pompa ciepła NIBE S1156-13 ma własną automatykę. Dom przekazuje jej SG-Ready i blokadę EVU stykami, odczyt idzie przez sieć.
 - Rekuperator Zehnder ComfoAir Q600 na strychu: wejście STOP z alarmu pożarowego, wejście „Wietrzenie” ze styku R-AUT/IO1.DO15 (kabel C483, potrzebna puszka Option Box).
 - Klimatyzacja: jedna jednostka zewnętrzna na ścianie wschodniej, wewnętrzne w sypialni, jadalni i siłowni.
+- Kominek: przepustnica powietrza na przewodzie Ø120 ma **własny regulator KOM-R** za szafką RTV (230 V z RA-Q04, kabel C488), bez boneIO. Do przepustnicy rura Ø32 (C489). Przy braku prądu przepustnica ma zostać otwarta albo dać się przestawić ręcznie; sprawdza to dostawca.
+- Druga, pusta rura Ø32 (C490) biegnie od KOM-R przez puszkę KOM-D przy kominie w siłowni na dach. To zapas pod wentylator spalin, który przy drewnie może stać tylko na wylocie komina.
 - Okap nie ruszy, gdy kominek jest gorący: termostat TK01 przerywa cewkę stycznika okapu.
 - Sauna ma własny sterownik. **Nie wolno jej włączać zdalnie** ani wznawiać po powrocie zasilania. Sterownik daje tylko sygnał pracy.
 
@@ -220,7 +228,7 @@ Przy każdym rozdzielaczu jest jednakowy zestaw na szynie DIN: zasilacz 24 V 60 
 
 | Zestaw | Miejsce | 230 V | RS-485 | Do boneIO | Wyjścia | Siłowniki |
 |---|---|---|---|---|---|---|
-| LS01 | szafka CO01, garaż | C297 | C297-M | C297-S, ok. 11 m | R-AUT/IO1.DO17–21 | 8 |
+| LS01 | szafka CO01, garaż | C297 | C297-M | C297-S, ok. 11 m | RG/IO2.DO17–21 | 8 |
 | LS02 | komora CO02, pralnia | C298 | C430 | C298-S, ok. 3 m | RPral/IO3.DO17–22 | 8 |
 | LS03 | nad szafką CO03, strych | C299 | C431 | C299-S, ok. 5 m | RP1/IO2.DO17–23 | 13 |
 
@@ -285,11 +293,11 @@ boneIO to sterownik na szynę DIN polskiej firmy z Łodzi. Z punktu widzenia ele
 
 | Szafa | IO | PWM | Co obsługują |
 |---|---|---|---|
-| RG | 2 | 3 | garaż, bramy, ograniczanie mocy, pompa ciepła, nawadnianie; światło ogrodu |
-| R-AUT | 2 | 2 | kuchnia, jadalnia, salon, spiżarnia; LED i schody |
+| RG | 2 | — | garaż, bramy, ograniczanie mocy, pompa ciepła, nawadnianie; światło ogrodu |
+| R-AUT | 1 | 2 | kuchnia, jadalnia, salon, spiżarnia; LED i schody |
 | RPral | 3 | 3 | strefa prywatna: światło, żaluzje; LED |
-| RP1 | 2 | 2 | poddasze |
-| **Razem** | **9** | **10** | do tego jeden IO zapasowy |
+| RP1 | 2 | 1 | poddasze |
+| **Razem** | **8** | **6** | do tego jeden IO zapasowy |
 
 Światło 230 V ściemniają osobne moduły **Shelly Pro Dimmer 2PM**. boneIO podaje im tylko sygnał na wejście SW.
 
@@ -396,12 +404,12 @@ Dokumentacja producenta po polsku: [ESP 32×10A, montaż](https://boneio.eu/pl/d
 
 | Pomieszczenie | Obsługa |
 |---|---|
-| 2.01 Hol | KL15: lampy; światło nocne, przytrzymanie: LED siedziska; w nocy światło na ruch z czujek PIR06 i PIR07 |
-| 2.02 Pokój 1 | KL17 przy drzwiach, KL16 przy łóżku; lampka nocna na ruch (PNO03) |
-| 2.03 Łazienka z sauną | KL18: światło, lustro, LED nocny, LED wnęki; czujnik MW7; panel PN5 i sterownik sauny w holu |
-| 2.04 Pokój 2 | KL20 przy drzwiach, KL19 przy łóżku: lampy i witryna |
+| 2.01 Hol | KL15: lampy, kinkiety; w nocy światło na ruch z czujek PIR06 i PIR07 |
+| 2.02 Pokój 1 | KL17 przy drzwiach, KL16 przy łóżku: lampy i lampka nocna; lampka także na ruch (PNO03) |
+| 2.03 Łazienka z sauną | KL18: światło, lustro, LED pod szafką (dwuklik: LED nad prysznicem), LED wnęki; czujnik MW7; panel PN5 i sterownik sauny w holu |
+| 2.04 Pokój 2 | KL20 przy drzwiach, KL19 przy łóżku: lampy |
 | 2.05 Pokój 3 | KL22 przy drzwiach, KL21 przy łóżku; lampka nocna na ruch (PNO05) |
-| 2.06 Siłownia | KL23: lampy, LED mebli, folia zaciemniająca okno |
+| 2.06 Siłownia | KL23: lampy, folia zaciemniająca okno |
 | 2.07 Strych | czujnik CZ6; KL14 |
 
 **Panel HA1** (ok. 8″, zasilany z sieci PoE) wisi na ścianie WC od strony jadalni. Służy do sterowania, podglądu i jako domofon. Dokładne funkcje klawiszy, lampy i adresy są na arkuszach `IE` pokoi.
@@ -474,7 +482,7 @@ Czujki podłącza się **tylko do SATEL**. boneIO dostaje kopię sygnału ze sty
 | PIR02, hol 1.02 | 1 (OUT4) | C396 | RPral/IO1, wejście 9 | zapas: światłem holu sterują dziś MW2 i MW6 |
 | PIR06, hol 2.01 | 3 (OUT6) | C397, para 1 | RP1/IO1, wejście 10 | wieczorem lampy na 40 %, w nocy tylko światło nocne |
 | PIR07, hol 2.01 wschód | 4 (OUT9) | C397, para 2 | RP1/IO1, wejście 11 | wieczorem lampy na 40 %, w nocy tylko światło nocne |
-| KT09, drzwi tarasowe jadalni | 6 (OUT11) | w szafie | R-AUT/IO2, wejście 12 | przy otwartych drzwiach żaluzja N7 nie zjeżdża |
+| KT09, drzwi tarasowe jadalni | 6 (OUT11) | w szafie | R-AUT/IO1, wejście 22 | przy otwartych drzwiach żaluzja N7 nie zjeżdża |
 
 Styk 2 (OUT5) zatrzymuje rekuperator przy pożarze. Idzie prosto do rekuperatora kablem C433, z pominięciem boneIO.
 
@@ -539,7 +547,7 @@ Kuchnia, łazienka 1.05 i taras grają ze wzmacniaczy w szafie 1.14, łazienka 2
 
 ## 12. Ogród i teren
 
-Projekt ogrodu E6 rev. K jest zaakceptowany przez inwestora (27.12.2026). **Położenia punktów i trasy potwierdzić przed wykopami.** Wszystko z ogrodu wraca do RG.
+Projekt ogrodu E6 rev. K jest zaakceptowany przez inwestora (27.12.2026), oświetlenie według rev. L (28.12.2026). **Położenia punktów i trasy potwierdzić przed wykopami.** Wszystko z ogrodu wraca do RG.
 
 ### 12.1 Zasilanie i gniazda
 
@@ -549,9 +557,9 @@ Projekt ogrodu E6 rev. K jest zaakceptowany przez inwestora (27.12.2026). **Poł
 | GN-K1, GN-K2, GN-T | gniazda przy tarasach, IP44 | RG-Q08 |
 | W19 pergola | trzy fazy: dach, rolety, promiennik 2 kW | RG-Q07 |
 | SL1 przy drewutni | 2 gniazda, robot koszący | RG-Q09 |
-| SL2 przy placu zabaw | 2 gniazda, zasilacz LED | RG-Q14, Q12 |
+| SL2 przy placu zabaw | 2 gniazda, zasilacz LED 20 W dla drzew | RG-Q14, Q12 |
 | SL3 przy grillu | 2 gniazda, zasilacz LED, **osobne gniazdo jacuzzi 16 A** z własnym wyłącznikiem 16 A i RCD, kabel YKY 5×4 | RG-Q14, Q12, Q06 |
-| SL4 przy szklarni | 2 gniazda, szklarnia, zasilacz LED, kabel 5×4, ok. 42 m | RG-Q14, Q12 |
+| SL4 przy szklarni | 2 gniazda, szklarnia z oprawą 230 V, kabel 5×4, ok. 42 m | RG-Q14, Q12 |
 | Brama, furtka | napęd, zamek, domofon | RG-Q40, Q41 |
 | Pompa deszczówki | w zbiorniku, 3×4 mm², ok. 46 m | RG-Q10 |
 | Nawadnianie | transformator 24 V AC | RG-Q18 |
@@ -559,16 +567,16 @@ Projekt ogrodu E6 rev. K jest zaakceptowany przez inwestora (27.12.2026). **Poł
 
 ### 12.2 Oświetlenie
 
-Całe oświetlenie ogrodu jest na **24 V LED i ściemniane**, sterują nim trzy moduły PWM w RG.
+Światło w ogrodzie tylko **włącza się i wyłącza**. boneIO podaje 230 V na obwód, a oprawy mają własne zasilacze albo zasilacz 24 V obok taśmy (P-286). Z rozdzielnicy nie wychodzi 24 V.
 
-| Moduł | Grupy |
-|---|---|
-| RG/PWM1 | LED nad bramą garażu, wnęka wejściowa, dojście, drzewa od frontu, kinkiety wschodnie |
-| RG/PWM2 | LED pergoli, reflektory stołu, kinkiety od ogrodu, girlanda |
-| RG/PWM3 | drzewa w ogrodzie, hortensje i trawy, szklarnia |
+| Obwód | Wyjścia RG/IO1 | Grupy |
+|---|---|---|
+| RG-Q42 | DO15, DO16, DO17, DO18 | LED nad bramą garażu, wnęka wejściowa, dojście, drzewa od frontu |
+| RG-Q12 | DO05, DO06, DO13, DO14, DO19, DO20 | drzewa w ogrodzie, reflektory stołu, belki pergoli PG1 i PG3, kinkiety od ogrodu i wschodnie |
 
-- Oprawy przy domu, na froncie i w rabacie zachodniej zasila zasilacz 240 W w RG, spadek napięcia do 2,8 %.
-- Dalsze oprawy mają **lokalne zasilacze IP67 ze wzmacniaczem PWM**: w słupkach SL2, SL3, SL4 (60, 40, 40 W) i przy pergoli (240 W). Z RG idą do nich 230 V z RG-Q12 i skrętka z sygnałem.
+- Sześć zasilaczy 24 V: LZ-LB i LZ-LW w garażu, LZ-SL2 i LZ-SL3 w słupkach, LZ-PG1 i LZ-PG3 w puszce IP65 przy pergoli.
+- Szklarnia ma zwykłą oprawę 230 V. Rury do rabat zostają puste, na później.
+- Przed zakupem sprawdzić prąd załączenia zasilaczy na jednym wyjściu. Gdy jest za duży, dodać przekaźnik 16 A.
 - Klawisz KL-T na tarasie (4 pola, IP44): Kolacja, Jacuzzi, Przyjęcie, wyłącz. Działa bez sieci.
 - Sceny „Zmierzch” (do 22:30), „Powrót” (3 min po otwarciu bramy) i „Noc” (dojścia tylko na ruch) wymagają harmonogramu i sygnałów z Home Assistant.
 
@@ -586,7 +594,7 @@ Całe oświetlenie ogrodu jest na **24 V LED i ściemniane**, sterują nim trzy 
 - Osobne przepusty: front przy wejściu, pergola, gniazda i kinkiety na elewacji. Wykonać przed ociepleniem.
 - Kable ułożyć po odwiertach pompy ciepła, a przed nawierzchniami i nasadzeniami.
 - W ziemi rury osobno dla energii i sygnału, po ułożeniu pomiar geodezyjny i zdjęcia.
-- Na dachu: stacja pogodowa WS01 (RS-485 do R-AUT/IO2), niezależny czujnik wiatru WS02, router LTE, grzanie rynien garażu (RG-Q17), przewody PV i odgromówka.
+- Na dachu: czujnik wiatru WS02, kabel C329 na przyszłą stację pogodową, pusta rura do wylotu komina (C490), router LTE, grzanie rynien garażu (RG-Q17), przewody PV i odgromówka.
 
 ## 13. Gdy coś przestanie działać
 
@@ -679,7 +687,7 @@ W szafie IT leży **zapasowy moduł boneIO 32×10 A**. Kopie programów wszystki
 | 3 | Rozstrzygnięte (P-270, P-276): klimatyzacja RPral-Q14 ma RCBO C25 i kabel YKY 3×4, zasilanie RPral RG-Q33 ma C32 i YDY 5×10 | projektant sprawdza |
 | 4 | Sauna: nowa moc 6 kW, starsze zestawienie ma 9 kW. Dobrać według wybranego pieca | projektant |
 | 5 | Rozstrzygnięte (P-267): furtka zostaje na RG/IO1.DO11, dolewka ma RG/IO1.DO03, pompa deszczówki RG/IO1.DO04, nawadnianie RG/IO2.DO11–16 | elektryk sprawdza |
-| 6 | Rozstrzygnięte (P-279): LED kuchni Ku2, Ku3 i Ku6 na R-AUT/PWM1, bez modułu PWM3. Otwarte: dodatkowy ściemniacz DIM4 dla lampy S2 | projektant |
+| 6 | Rozstrzygnięte (P-279): LED kuchni Ku2, Ku3 i Ku6 na R-AUT/PWM1. Lampa S2 na drugim wyjściu DIM2, bez DIM4 (P-285) | elektryk sprawdza |
 | 7 | UPS szafy IT: wymaganie 60 min, obliczenie ok. 37 min przy 300 W. Zdecydować, czy wystarcza magazyn energii | inwestor |
 | 8 | Rozstrzygnięte (P-277): pięć RCBO jednomodułowych w RPral, zajęte 127 ze 182 modułów, wolne 30 % | prefabrykator potwierdza model |
 | 9 | Bilans akumulatora SATEL po wyborze czujek; DET09 (Z42) dopisać do zestawienia; strefy i tryb nocny | instalator SATEL |
@@ -690,7 +698,7 @@ W szafie IT leży **zapasowy moduł boneIO 32×10 A**. Kopie programów wszystki
 | 14 | Gniazdo W14 w łazience 2.03 jest bez grzejnika; potwierdzić, czy zostaje na szynie B2 | inwestor |
 | 15 | boneIO Dimmer: producent każe zasilać wszystkie zaciski modułu z jednego zasilacza. Sprawdzić podział między zasilacz z podtrzymaniem i zasilacze LED | projektant, producent |
 | 16 | Czujnik wiatru WS02 podaje sygnał do dwóch szaf. Zapewnić osobne styki, żeby nie łączyć ich obwodów 24 V | projektant |
-| 17 | RP1: szafa przeliczona dla modułów 32×10 A, zajęte 206 z 336 miejsc na szynie. Zostaje sprawdzenie temperatury w szafie | projektant, prefabrykator |
+| 17 | RP1: szafa przeliczona dla modułów 32×10 A, zajęte 197 z 336 miejsc na szynie. Zostaje sprawdzenie temperatury w szafie | projektant, prefabrykator |
 | 18 | Odstęp kabli 230 V od sygnałowych: w projekcie co najmniej 5 cm, producent boneIO zaleca 50 cm na trasach równoległych. Zwiększyć, gdzie jest miejsce, a na długich ciasnych odcinkach ustalić ekranowanie | projektant |
 | 19 | Rozstrzygnięte (P-278): kable C396 i C397 z SATEL do RPral i RP1 mają po ok. 22 m, zamówić po 25 m. Zmierzyć na budowie | elektryk |
 | 20 | Rozstrzygnięte (P-271): OUT7 tylko zamyka zawór wody W7, drukarka 3D ma osobne wyjście OUT12 przez przekaźnik ze stykiem NC | instalator SATEL |

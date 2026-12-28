@@ -46,6 +46,12 @@ def kanaly():
         if k.startswith('KL') or k.startswith(('PNO','PIR','CZ','MW','W16','ZA')):
             yield [room(i),k,a['ster'],a['funkcja'],pokoje[i]['projekt']['sterowanie']]
 
+def zajete():
+    import sys
+    sys.path.insert(0,str(ROOT/'Srodowisko/narzedzia/pt2'))
+    import adresy
+    return {c for a in rekord.values() for c in adresy.kanaly(a['ster'],'RP1') if c[0]=='RP1'}
+
 def bilans():
     for a in csv_rev('Obwody')[1:]:
         if not a[0].startswith('RP1-Q'):continue
@@ -87,8 +93,8 @@ def publikuj():
     arkusz('Sterowanie','Pokój|Wejście|Kanały|Funkcja|Logika lokalna',kanaly(),[12,16,42,56,70])
     arkusz('Rezerwa','Moduł|Rodzaj|Zajęte|Razem|Wolne|Wolne %|Wniosek PD10',
             [[k,t,n,m,m-n,round(100*(m-n)/m,1),uw] for k,t,n,m,uw in [
-            ('IO1','DI',11,24,'rev2'),('IO1','DO',10,16,'rev2'),('IO2','DI',14,24,'DI16 obecność sali'),('IO2','DO',8,16,'rev2'),
-            ('PWM1','IN',4,8,'rev2'),('PWM1','CH',3,8,'dwa kanały cokołu'),('PWM2','IN',3,8,'rev2'),('PWM2','CH',2,8,'Si2 razem'),
+            *[(m,r,sum(c[1:3]==(m,r) for c in zajete()),32,'boneIO ESP 32×10 A') for m in ('IO1','IO2') for r in ('DI','DO')],
+            *[('PWM1',r,sum(c[1:3]==('PWM1',r) for c in zajete()),8,'bez PWM2 (P-284)') for r in ('IN','CH')],
             ('DM1–4','DIM',5,8,'Cztery moduły dwukanałowe, DM3.2 i DM4 wolne (P-212). Miejsce i ciepło w szafie sprawdza elektryk.')]],
             [19,16,16,16,16,17,68])
     arkusz('Oprawy','Pokój|ID|lm|W|K|Ra|IP|Sterowanie|Obwód',[[room(pts[k][0]),k,*a,*pts[k][5:7]] for k,a in L.items()],[12,21,12,12,15,12,12,36,19])

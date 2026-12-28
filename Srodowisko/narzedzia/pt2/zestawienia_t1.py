@@ -200,7 +200,7 @@ def sanitary():
 
 def smart():
     sheet('15 Rezerwy','Pojemność i zapas po montażu',
-          'W pojemności RG uwzględniono rezerwy celowe, łącznie z drugim wallboxem. 30% wolne w całej obudowie i na każdym sterowniku. Minimum 20% w pojedynczym rzędzie DIN wg G3.',
+          'W pojemności RG uwzględniono rezerwy celowe, łącznie z drugim wallboxem. 30% wolne w całej obudowie, 20% wyjść na każdym sterowniku (P-285). Minimum 20% w pojedynczym rzędzie DIN wg G3.',
           'Zasób|Zajęte|Pojemność|Wolne|Wolne %|Wymagane %|Uwagi',[19,16,16,16,18,18,66],
           [(k,n,m,m-n,100*(m-n)/m,30,v) for (k,(n,m)),v in zip(LOADS.items(),[
               'E14.1–3 + korekty G3 i T1. Osobno pole zacisków, listwy PE i N, kanały kablowe i przegrody.',
@@ -258,10 +258,10 @@ def smart():
               ('OUT7','Płyta + interfejs','W7 zamknij','T1-06','Z34–41 → odcięcie do 15 s, Z49, brak otwarcia po restarcie.'),
               ('OUT8','Płyta + interfejs','W7 otwórz','T1-06','Wzajemna blokada kierunków, czas i krańcówki wg napędu. Ręczne obejście mechaniczne.'),
               ('OUT9','INT-ORS 4','PIR07 → RP1.DI11','C397/2','Oddzielny styk i oddzielna para.'),
-              ('OUT11','INT-ORS 6','KT09 → R-AUT IO2.DI12','w szafie','Drzwi tarasowe jadalni zamknięte = styk zwarty. Otwarte: żaluzja N7 nie zjeżdża (P-231).'),
+              ('OUT11','INT-ORS 6','KT09 → R-AUT IO1.DI22','w szafie','Drzwi tarasowe jadalni zamknięte = styk zwarty. Otwarte: żaluzja N7 nie zjeżdża (P-231).'),
               ('OUT12','Płyta + przekaźnik DIN, styk NC','Dym DET09 → K-3D, drukarka 3D w 1.04','C477','Osobne wyjście, niezależne od W7 (P-271). Alarm dymu odcina gniazdo GN3D bez boneIO i HA.'),
               ('OUT10','Płyta + interfejs','Reset DET','lokalny','Wyłącznie po rozpoznaniu alarmu, zgodnie z DTR czujek 4-przewodowych.'),
-              ('W7 stan','Odrębne tory','Z49 oraz RA DI07/08','C120','Krańcówki przez styki separowane. Rozbieżność stanów i brak domknięcia zgłaszane lokalnie.')])
+              ('W7 stan','Odrębne tory','Z49 oraz RG IO2.DI12/13','C120','Krańcówki przez styki separowane. Rozbieżność stanów i brak domknięcia zgłaszane lokalnie.')])
     sheet('21 Osie IE','Osie punktów i interfejsów w 1.14',
           'Współrzędne w mm wg bazy. CAM06 jest na elewacji. Niektóre punkty współdzielą rzut przy różnych Z. W6 jest rezerwą. Wyprowadzenia z szafy i styki według tabeli połączeń.',
           'ID|Typ|X|Y|Z|Sekcja|Sygnał / lokalnie|Obwód|Kabel|Opis',[15,8,11,12,10,14,39,26,21,56],
@@ -298,7 +298,7 @@ def cabling():
     comments={
        'C088':'Ku2 po PT02 jako 24 V z PWM1, przewidzieć 2,5 mm² i 15 m, nie zasilać z 230 V.',
        'C350':'J3 po PT02 24 V, przewidzieć 4 mm² i 16 m z kontrolą zacisków.',
-       'C089':'Ku3a oraz Ku3b na osobnych wyjściach PWM1. Dwa tory 2,5 mm², obliczyć każdy.',
+       'C089':'Ku3 pod ladą barową, jeden kanał PWM1.CH4 (P-284).',
        'C188':'Potwierdzić WLZ RP1 B1 i oddzielny N dla sauny wg PD11. Nazwy źródeł z rev2 wymagają rozdzielenia.',
        'C451':'Propozycja wydzielonego N dla sauny za K-ZN1. Zweryfikować z PD11 i elektrykiem.',
        'C308':'Kierunek zasilania od ZK do RG. W tabeli kierunek ewidencji kabla wg PW.',
@@ -341,12 +341,12 @@ def cabling():
         ('T1-07','RG IO2','HV01','osobna para EVU',8,'DO03, izolowany styk ze stanem bezpiecznym.'),
         ('T1-08','PC-AUT','P1 / PCS / HX','wg automatyki producenta',None,'Zasilanie i sygnały osobnymi odcinkami. Sprawdzić AUX, czujniki, ewentualny moduł rozszerzeń.'),
         ('T1-09','ochrona chłodu','LS01–03','styki, czujniki i awaria',None,'Sprzętowy tor RH i detekcji kondensacji. Wymaga koordynacji z każdą strefą.'),
-        ('T1-10','R-AUT','LS01','RS-485 C297-M i YKSLY 14×0,75 C297-S',11,'Strefy podłogówki DO17–21 i styk SK1. 24 V z zasilacza LS01 (P-283).'),
+        ('T1-10','RG IO2','LS01','RS-485 C297-M i YKSLY 14×0,75 C297-S',11,'Strefy podłogówki DO17–21 i styk SK1. 24 V z zasilacza LS01 (P-283).'),
         ('T1-11','RG','KD-T','wg WE',4,'Dedykowany bufor kontroli dostępu.'),
         ('T1-12','GSU','metal i IT','wg ochrony WE',None,'Połączenia ochronne i wyrównawcze, ocena LPS i SPD.'),
         ('T1-13','R-AUT','RACK','2 × Cat.6',5,'UP-RA A i B, długość na każdy tor. Port B pozostawić bez połączenia do testu RSTP.'),
-        ('T1-14a','B13','OC • 2375 / −7365 / +1612','sonda 24 V wg DTR',8,'Niezależna sygnalizacja i kontrola przerwy, styk do R-AUT IO2.DI09.'),
-        ('T1-14b','B13','TD • 1032 / −9391 / +12','sonda glikolu wg DTR',7,'Niezależna sygnalizacja i kontrola przerwy, styk do R-AUT IO2.DI10. Przetestować na roztworze DZ.'),
+        ('T1-14a','B13','OC • 2375 / −7365 / +1612','sonda 24 V wg DTR',8,'Niezależna sygnalizacja i kontrola przerwy, styk do RG IO2.DI09.'),
+        ('T1-14b','B13','TD • 1032 / −9391 / +12','sonda glikolu wg DTR',7,'Niezależna sygnalizacja i kontrola przerwy, styk do RG IO2.DI10. Przetestować na roztworze DZ.'),
         ('T1-15','UPS AS400','RG IO2.DI06','para SELV, wg DTR',5,'UPS-OK wg E13.1. Interfejs separowany, sprawdzić logikę zaniku i przerwy. Karta AS400 w jedynym slocie.'),
         ('T1-16','UPS','host IT','USB lub RS232',2,'Nadzór lokalny i zamknięcie NAS. Test współpracy sterownika, karty AS400 i zainstalowanych wersji. Ethernet UPS rezerwowy.'),
         ('C461','R-AUT PWM1','Ku6','24 V wg D2',None,'Uzupełnienie PT02, sprawdzić spadek i długość.'),
@@ -365,17 +365,17 @@ def cabling():
 def controls():
     rows=channels()
     sheet('24 Sterowanie','Przydział roboczy RG-A i R-AUT',
-          'Wariant do akceptacji. Zestawienie uzupełnia rev2 i proponuje DIM4 dla S2. Adresy 1.09–11 nie są zmianą firmware. C300 Ethernet, LS01 na RS-485 modułu R-AUT/IO1, WS01 na R-AUT/IO2, TH03 na RG/IO1, bez bramki (P-280).',
+          'Wariant do akceptacji. Zestawienie uzupełnia rev2. Od P-285 jeden moduł IO w R-AUT, bez DIM4 i stacji WS01. C300 Ethernet, LS01 na RS-485 modułu RG/IO2, TH03 na RG/IO1, bez bramki (P-280).',
           'Sterownik|Kanał|Funkcja|Podstawa',[30,18,78,56],sorted(rows))
     occ=[]
     for name in sorted(set(r[0] for r in rows)):
         specs=[('O',2)] if 'DIM' in name else [('CH',8),('IN',8)] if 'PWM' in name else [('DI',32),('DO',32)]
         for typ,n in specs:
             count=sum(r[0]==name and r[1].startswith(typ) for r in rows)
-            assert count<=(1 if name.startswith('R-AUT/PWM') else .7)*n,(name,typ,count)
+            assert count<=(1 if name.startswith(('R-AUT/PWM','R-AUT/DIM')) else .8)*n,(name,typ,count)
             occ.append([name,typ,count,n,n-count,100*(n-count)/n,'Konserwatywnie 32 użyteczne DI' if typ=='DI' else 'kanały fizyczne'])
     sheet('25 Kanały','Sprawdzenie zapasu na modułach',
-          'Pojemności wg P-19 i G3, obliczone z przydziałów z arkusza 24. Minimum 30% dotyczy każdego rodzaju kanału, dla PWM w R-AUT liczone razem dla szafy (P-279). Zweryfikować łączny prąd, obciążenie styków i budżet zasilaczy po doborze elementów.',
+          'Pojemności wg P-19 i G3, obliczone z przydziałów z arkusza 24. Minimum 20% dotyczy każdego rodzaju kanału modułów IO (P-285), dla PWM w R-AUT liczone razem dla szafy (P-279). Ściemniacze DIM bez rezerwy. Zweryfikować łączny prąd, obciążenie styków i budżet zasilaczy po doborze elementów.',
           'Moduł|Typ|Zajęte|Pojemność|Wolne|Wolne %|Uwaga',[26,15,16,19,15,17,50],occ)
     return occ
 
@@ -498,16 +498,16 @@ def electric():
     notes={'RG-Q01':'Zasilanie wewnętrzne, wymagane sprawdzenie stopniowania z 3×32 A.',
            'RG-Q02':'Sauna przez K-ZN1. Oddzielny tor N do RP1.',
            'RG-Q05':'Wyłącznie rezerwa. W6 bez napięcia i bez połączenia z pompą.',
-           'RG-Q12':'Zasilacze ogrodu wg E6, K-OG.',
+           'RG-Q12':'Ogród wg E6 rev. L: oprawy i zasilacze 230 V z RG/IO1.',
            'RG-Q18':'Uzwojenie wtórne TR-NAW 24 V AC. DO07 i DO08 wolne.',
            'RG-Q31':'Zweryfikować wg DTR, EPS, prądu zwarcia i toru blokady grzałki.',
            'RG-Q35':'W20 tylko IT. Do 1,2 kW z ładowaniem.',
            'RG-Q36':'Przeliczyć SAT-AC z transformatorem 75 VA i ładowaniem.',
            'RG-Q38':'Gr1a,b oraz Gr3 i Gr4 razem, druga grupa Gr2a,b, przekaźniki pośrednie.',
-           'RG-Q42':'ZAS-G1 według E6, bez powrotu do starego przydziału RG IO1.',
-           'RA-Q01':'P4 • dodać J4 i Ku4. W T1 cztery ściemniacze.',
+           'RG-Q42':'Światło frontu i dojścia wg E6 rev. L, z RG/IO1.DO15–18.',
+           'RA-Q01':'P4 • dodać J4 i Ku4. Trzy ściemniacze dwukanałowe.',
            'RA-Q02':'Usunąć Ku2, dodać PG2 ręcznie. Sprawdzić PN4 po zmianach.',
-           'RA-Q03':'J3, Ku2, Ku3a/b, Ku6. Sala techniczna zasila 24 V, bez 230 V w Ku2.',
+           'RA-Q03':'J3, Ku2, Ku3, Ku6. Sala techniczna zasila 24 V, bez 230 V w Ku2.',
            'RA-Q10':'Sprawdzić P1 i moduły chłodu z LS01.',
            'RA-Q11':'GN30 przez przekaźnik, GN31 zasilane stale.',
            'RA-Q24':'Tylko GN24. Scenariusz PT02 3,2 kW. GN25 na RA-Q29.'}
@@ -531,7 +531,7 @@ def electric():
               ('boneIO ESP 32×10 A','Pary wspólnego COM, tab. 31.','Zabezpieczenia i ograniczenia dla rzeczywistego rodzaju obciążenia.','https://boneio.eu/pl/docs/esp/products/esp_32_10/hardware-installation'),
               ('boneIO ESP','L1 i L2 w IO1 R-AUT wyłącznie na oddzielnych parach.','Potwierdzić wariant sprzętowy i warunki izolacji, w razie braku potwierdzenia pośredniczyć wszystkie sygnały i ponownie przeliczyć M.','https://cdn.boneio.eu/manuals/esp32_cover_cover_mix_EN.pdf#page=6'),
               ('Dimmer LED gen2','Sterowanie 24 V, lokalne wpusty PWM.','Separować zasilacze lokalne LZ-J/S od LZ2 przez odpowiednie izolowane interfejsy przy odbiorach. Sprawdzić sumy grup i wyjść.','https://boneio.eu/pl/docs/esp/products/dimmer/gen2/hardware_installation'),
-              ('Pro Dimmer 2PM','Cztery moduły 230 V na O1. SW1 jako wejście łącznika.','Sprawdzić minimalną moc, zgodność źródeł, kalibrację, ograniczenie przy montażu obok siebie.','https://kb.shelly.cloud/knowledge-base/shelly-pro-dimmer-2pm'),
+              ('Pro Dimmer 2PM','Trzy moduły 230 V. SW1 i SW2 jako wejścia łącznika.','Sprawdzić minimalną moc, zgodność źródeł, kalibrację, ograniczenie przy montażu obok siebie.','https://kb.shelly.cloud/knowledge-base/shelly-pro-dimmer-2pm'),
               ('AS400','Styk UPS-OK na RG/IO2.DI06.','Dopasowanie sygnału, zanik i współpraca z obsługą NAS.','https://powerwalker.com/product/10120515/'),
               ('VFI 2000 CRM LCD','Zewnętrzna bateria 10134014, jedna sztuka.','Krzywa dla dwóch punktów, czas ładowania i próba pod obciążeniem.','https://powerwalker.com/product-backup-time/')])
 

@@ -120,7 +120,7 @@ punkty:
     xyz: [6500, -11030, 600]
     grupa: G
     obwod: RP1-Q03
-    ster: RP1/IO2.DO07; KL23.k3
+    ster: RP1/IO2.DO07; KL23.k2
     kabel: [PD6-W18, —, —]
     funkcja: Zasilacz folii PDLC okna O9, w szafie RP1
     bylo_PD09: [8850, -10947, 1160]

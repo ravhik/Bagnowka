@@ -4,15 +4,14 @@ Wygenerowano z danych pokoju i PW IS. Propozycja do uzgodnień. X/Y w mm od osi 
 
 ## Elektryka, automatyka i teletechnika
 
-KL17 przy drzwiach i KL16 przy łóżku: szyna biała P02.1 i LED cokołu D04. PNO03 → LN03 nocne. Lampka stojąca na D07 zasilana z GN37 (bez wiercenia tapety). GN62 przy oknie i poduszce D12. Wszystkie gniazda H 300, włączniki H 1100.
+KL17 przy drzwiach i KL16 przy łóżku: szyna biała P02.1 i oprawa nocna LN03. PNO03 → LN03 nocne. Lampka stojąca na D07 zasilana z GN37 (bez wiercenia tapety). GN62 przy oknie i poduszce D12. Wszystkie gniazda H 300, włączniki H 1100.
 
 | ID | X | Y | H | Obwód | Sterowanie | Kabel | Typ | Baza m | Funkcja |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| P2 | 5600 | -8220 | 2120 | RP1-Q01 | stałe (czujnik meblowy) | C145 | YDYp 3×1,5 | 10 | Szafa • kontaktron lokalny i zasilacz 30 W |
-| P2.02.2 | 4330 | -5135 | 93 | RP1-Q02 | PWM1.CH3 | C355 | YDYp 3×2,5 (24 V DC) | 16 | Akcent LED pod cokołem D04 • długość wg PD09 |
+| P2 | 5600 | -8220 | 2120 | RP1-Q01 | stałe (czujnik meblowy) | C145 | YDYp 3×1,5 | 10 | Szafa • system szafkowy LED z kontaktronem; zasilacz 30 W na wieńcu szafy za zdejmowaną blendą górną |
 | LN03 | 7665 | -6830 | 300 | RP1-Q01 | IO1.DO05 | C391 | YDYp 3×1,5 | 11 | Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K, przy łóżku; zasilanie z wyjścia DO [rev2] |
-| KL16 | 7665 | -6400 | 1100 | — (SELV 24 V z PS24) | k1→IO1.DI03; k2→PWM1.IN1 | C148 | U/UTP Cat.6 | 9 | Stacja 2-klaw. przy łóżku: k1 P02.1, k2 P2.02.2 |
-| KL17 | 5190 | -8304 | 1100 | — (SELV 24 V z PS24) | k1→IO1.DI04; k2→PWM1.IN2 | C149 | U/UTP Cat.6 | 9 | Stacja 2-klaw. • szyna i akcent |
+| KL16 | 7665 | -6400 | 1100 | — (SELV 24 V z PS24) | k1→IO1.DI03; k2→IO1.DI12 | C148 | U/UTP Cat.6 | 9 | Stacja 2-klaw. przy łóżku: k1 P02.1, k2 nocna LN03 |
+| KL17 | 5190 | -8304 | 1100 | — (SELV 24 V z PS24) | k1→IO1.DI04; k2→IO1.DI13 | C149 | U/UTP Cat.6 | 9 | Stacja 2-klaw. • szyna i nocna LN03 |
 | PNO03 | 7665 | -7000 | 300 | — (SELV 24 V z PS24) | IO1.DI09 | C390 | U/UTP Cat.6 | 11 | Czujnik ruchu przypodłogowy 12–24 V, wąskie pole, wyjście NO → LN03 |
 | GN36 | 2785 | -6280 | 300 | RP1-Q05 | — | C146 | YDYp 3×2,5 | 14 | Biurko: 4 × 2P+Z |
 | GN37 | 7665 | -6660 | 300 | RP1-Q05 | — | C147 | YDYp 3×2,5 | 9 | Nocne: 2 × 2P+Z + USB-C PD |

@@ -306,9 +306,9 @@ def distribution(cfg=C):
         if len(set(ends))!=len(ends) or len(ends)>.7*16:raise ValueError('SW DIN '+group)
     pwm=cfg['pwm_t1']                                     # P-279: rezerwa liczona dla szafy, moduł najwyżej 8
     for pole in ('kanaly','wejscia'):
-        n=[len(i[pole]) for i in pwm.values()]
+        n=[sum(k is not None for k in i[pole]) for i in pwm.values()]
         if max(n)>8 or 100*(8*len(n)-sum(n))<8*len(n)*R['wolne_proc']:raise ValueError('PWM '+pole)
-    domains=list(cfg['przydzial_t1'].values())
+    domains=[v for d in cfg['przydzial_t1'].values() for v in d]
     if len(set(v[2] for v in domains))!=4 or set(v[0] for v in domains)!={'S1','S2','J1','J4'}:
         raise ValueError('DIM')
     order=cfg['montaz_od_gory']['A']+cfg['montaz_od_gory']['B']

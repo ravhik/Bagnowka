@@ -49,7 +49,7 @@ punkty:
     obwod: RP1-Q01
     ster: IO1.DO07
     kabel: [C361, 'YDYp 4×1,5', '10']
-    funkcja: Światło dookoła lustra A09, zasilacz za lustrem; mata W13 na osobnym wyjściu IO1.DO10 (P-265)
+    funkcja: Światło dookoła lustra A09; zasilacz 24 V 30 W w szafce U3 poniżej, 24 V do lustra w rurze; mata W13 na osobnym wyjściu IO1.DO10 (P-265)
     oprawa: [1320, 13.2, 3000 K, ≥ 90, IP44]
   ŁP2.03.05:
     xyz: [8090, -6300, 298]
@@ -71,14 +71,14 @@ punkty:
     obwod: RP1-Q01
     ster: IO1.DO09
     kabel: [C153, 'YDYp 3×1,5', '7']
-    funkcja: LED pod ławką sauny IP67, ≤90 °C; zasilacz 24 V poza kabiną; w kabinie przewód silikonowy
+    funkcja: LED pod ławką sauny IP67, ≤90 °C; zasilacz 24 V 30 W w szafce U3; w kabinie przewód silikonowy. Jeśli sterownik sauny ma wyjście światła 24 V, użyć jego
   KL18:
     xyz: [11200, -8574, 1100]
     grupa: K
     obwod: — (SELV 24 V z PS24)
     ster: k1→IO1.DI05; k2→IO1.DI06; k3→PWM1.IN3; k4→IO1.DI07
     kabel: [C160, U/UTP Cat.6, '10']
-    funkcja: 'Stacja 4-klaw.: k1 ŁP-main, k2 lustro: krótko LED ŁP2.03.04, długo mata W13 (30 min), k3 ŁP2.03.05 / tryb, k4 wnęka nad wanną ŁP2.03.06'
+    funkcja: 'Stacja 4-klaw.: k1 ŁP-main, k2 lustro: krótko LED ŁP2.03.04, długo mata W13 (30 min), k3 krótko ŁP2.03.05, dwuklik LED nad prysznicem ŁP2.03.09, k4 wnęka nad wanną ŁP2.03.06'
     bylo_PD09: [11200, -8574, 1050]
     cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   MW7:
@@ -87,7 +87,7 @@ punkty:
     obwod: — (SELV 24 V z PS24)
     ster: IO1.DI08 + PWM1.IN4
     kabel: [C154, U/UTP Cat.6, '10']
-    funkcja: Obecność • sygnał do IO1 i PWM1. W AUTO uruchamia tylko cokół. Nie wygaszać ręcznie wybranej sceny.
+    funkcja: Obecność • sygnał do IO1 i PWM1. W AUTO uruchamia tylko światło pod szafką U3. Nie wygaszać ręcznie wybranej sceny.
     bylo_PD09: [10075, -7240, 2500]
     cel: Nad dojściem, czujnik z maską korytarza. Nie kończyć kąpieli od braku ruchu.
   GN38:
@@ -202,6 +202,13 @@ punkty:
     kabel: [PD2-ŁP2.03.08, 'YDYp 3×1,5', pomiar]
     funkcja: downlight 60°
     oprawa: [800, 10.0, 3000 K, ≥ 90, IP65]
+  ŁP2.03.09:
+    xyz: [11640, -8265, 2450]
+    grupa: L
+    obwod: RP1-Q02
+    ster: PWM1.CH3
+    kabel: [C486, 'YDYp 3×2,5 (24 V DC)', '11']
+    funkcja: LED nad prysznicem, profil 0,9 m w tynku pod sufitem, 24 V SELV, IP65; zasilacz LZ3 w szafie RP1 (P-284)
   PN5:
     xyz: [11000, -10797, 1450]
     grupa: K
@@ -218,7 +225,7 @@ projekt:
     okrągłe Ø112 ścięte przy saunie, jak w 1.08. Stelaż WC w ściance, wanna narożna, sauna z olchy.
   scenariusz: Jedna osoba przy umywalce, druga przy wannie lub natrysku, przejście 690. Trzy kubki i trzy przegródki w szufladzie. Pranie
     przez uchylną klapę w szafie, zamykaną przed dziećmi. Szkło N2 do środka, drzwi A01 na zewnątrz.
-  sterowanie: KL18 na zewnątrz • 1 ogólne, 2 lustro i długie W13 z limitem 30 min, 3 cokół, 4 wnęka nad wanną. MW7 tylko nocne przy AUTO.
+  sterowanie: KL18 na zewnątrz • 1 ogólne, 2 lustro i długie W13 z limitem 30 min, 3 pod szafką U3, dwuklik LED nad prysznicem, 4 wnęka nad wanną. MW7 tylko nocne przy AUTO.
     Panel PN5 i W16 na ścianie holu naprzeciw drzwi. W16 steruje piecem lokalnie.
   koordynacja: Bez grzejnika, przy W14 zostaje gniazdo. Rewizja 300 × 300 pod gresem nad wanną, X 11900, do KS1. Osobny niski wyciąg
     kabiny pod ławą. Nie chłodzić posadzki. ZA07 do SATEL, odcięcie wody niezależne od sieci.

@@ -619,7 +619,7 @@ def build_elektryka_113():
         '1. Mikrofalówka na blacie zach. (RA-Q27, GN29 h+1100) i AirFryer w rogu NE (RA-Q26, GN28) pracują na dwóch niezależnych obwodach B16.\n'
         '2. Od strony kuchni jedyny włącznik KL25 (kaszmirowy F4, x=5790, y=-9615) przeniesiony bliżej kuchni na panel KB-3 (ZS-0 pod schodami bez przycisku). Przycisk spiżarni KL-Sp (Cat.6 C484, P-234) wewnątrz spiżarni (x=4750, y=-8825), równolegle z CZ4 (IO1.DI09).\n'
         '3. Montaż natynkowy Sp1, CZ4 i DET03 na pełnym stropie żelbetowym +2,80 m (bez sufitu podwieszanego, P-229). Oś CZ4 na y=-8120 (15 cm czystego luzu od podciągu Poz-0.5).\n'
-        '4. Trzy ciągłe profile LED 24 V (Sp2a + Sp2b + Sp2c = ~5,4 mb, 4000 K) zasilane wspólnie z kanału IO1.DO06 (RA-Q02). Arkusze sanitarne: CO-1.13 i IS-1.13_K1.'
+        '4. Trzy ciągłe profile LED 24 V (Sp2a + Sp2b + Sp2c = ~5,4 mb, 4000 K) z jednego zasilacza 60 W na górnej półce nad O11, przy Sp2b, w osłonie z otworami. Zasilacz włącza IO1.DO06 (RA-Q02), 24 V do Sp2a i Sp2c pod półkami. Arkusze sanitarne: CO-1.13 i IS-1.13_K1.'
     )
     r.pakapit(uw_e, 356, y_t - 5, 228, 1.82)
 

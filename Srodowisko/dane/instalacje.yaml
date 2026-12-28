@@ -36,7 +36,7 @@ punkty:
   przewod: U/UTP Cat.6
   od: R-AUT
   dl_m: '18'
-  ster: k1→IO1.DI02; k2→PWM1.IN2; k3→IO2.DI01; k4→IO2.DI02
+  ster: k1→IO1.DI02; k2→PWM1.IN2; k3→IO1.DI16; k4→IO1.DI17
   zrodlo: pilotaż
 - id: KL24
   typ: EL-KL
@@ -54,7 +54,7 @@ punkty:
   przewod: U/UTP Cat.6
   od: R-AUT
   dl_m: '24'
-  ster: k1→IO1.DI03; k2→IO1.DI04; k3→PWM2.IN1; k4→PWM2.IN2; k5→IO2.DI03; k6→IO2.DI04
+  ster: k1→IO1.DI03; k2→IO1.DI04; k3→PWM2.IN1; k4→PWM2.IN2; k5→IO1.DI18; k6→IO1.DI19
   zrodlo: rev2
 - id: KL25
   typ: EL-KL
@@ -72,7 +72,7 @@ punkty:
   przewod: U/UTP Cat.6
   od: R-AUT
   dl_m: '12'
-  ster: "k1→IO1.DI05; k1→PWM1.IN3; k2→PWM1.IN5; k2→IO1.DI15; k3→IO2.DI11; k4→IO1.DI14"
+  ster: "k1→IO1.DI05; k1→PWM1.IN3; k2→PWM1.IN5; k2→IO1.DI15; k3→IO1.DI21; k4→IO1.DI14"
   zrodlo: P2
 - id: MW5
   typ: TT-OBECNOSC
@@ -881,17 +881,15 @@ led:
   pom: '1.11'
   rodzaj: profil
   linie:
-  - - [3261, -9640]
-    - [3261, -13170]
-  - - [4558, -10830]
-    - [4558, -13160]
+  - - [5200, -10840]
+    - [5200, -12650]
   lm_m: 300
   cct: 2700 K
   cri: ≥ 90
-  ster: PWM1.CH4-5 (A)
-  opis: LED w cokole ciągu zach. i półwyspu od strony przejścia — światło nocne, podświetlona posadzka przejścia
+  ster: PWM1.CH4 (A)
+  opis: LED pod blatem lady barowej od strony hokerów, światło miękkie i nocne
   obwod: RA-Q03
-  z: 60
+  z: 880
 - id: J2
   pom: '1.10'
   rodzaj: stopnie
@@ -1092,7 +1090,7 @@ napedy:
   pom: '1.09'
   opis: Żaluzja fasadowa przeszklenie salonu, 230 V
   xy: [12880, -17260]
-  ster: IO2.DO01 ZAŁ / DO02 KIER
+  ster: IO1.DO17 ZAŁ / DO18 KIER
   obwod: RA-Q06
   kabel: C076
   przewod: YDYp 4×1,5
@@ -1101,7 +1099,7 @@ napedy:
   pom: '1.09'
   opis: Karnisz elektryczny salonu, 230 V
   xy: [10030, -17060]
-  ster: IO2.DO03 ZAŁ / DO04 KIER
+  ster: IO1.DO19 ZAŁ / DO20 KIER
   obwod: RA-Q06
   kabel: C077
   przewod: YDYp 4×1,5
@@ -1110,7 +1108,7 @@ napedy:
   pom: '1.10'
   opis: Żaluzja fasadowa przeszklenie jadalni, 230 V
   xy: [8750, -13140]
-  ster: IO2.DO05 ZAŁ / DO06 KIER
+  ster: IO1.DO21 ZAŁ / DO22 KIER
   obwod: RA-Q06
   kabel: C085
   przewod: YDYp 4×1,5
@@ -1119,7 +1117,7 @@ napedy:
   pom: '1.10'
   opis: 'Karnisz elektryczny jadalni, napęd nad filarem między półwyspem a oknem, 230 V'
   xy: [5640, -13080]
-  ster: IO2.DO07 ZAŁ / DO08 KIER
+  ster: IO1.DO23 ZAŁ / DO24 KIER
   obwod: RA-Q06
   kabel: C086
   przewod: YDYp 4×1,5
@@ -1149,10 +1147,9 @@ sceny:
   Film: {Ku6: 0, Ku1a: 0, Ku1b: 0, Ku1c: 0, Ku1d: 0, Ku2: 0, Ku4a: 0, Ku4b: 0, J4a: 0, J4b: 0, J4c: 0, J4d: 0, J1: 0, J3: 0, S1a: 0, S1b: 0, S2a: 0, S2b: 0, S3: 0, S4: 0.1, Ku3: 0.1, J2: 0.1}
   Noc: {Ku6: 0, Ku1a: 0, Ku1b: 0, Ku1c: 0, Ku1d: 0, Ku2: 0, Ku4a: 0, Ku4b: 0, J4a: 0, J4b: 0, J4c: 0, J4d: 0, J1: 0, J3: 0, S1a: 0, S1b: 0, S2a: 0, S2b: 0, S3: 0, S4: 0, Ku3: 0.3, J2: 0.1}
 moduly_io:
-- {module: R-AUT/IO1, assign: "DO01 Ku1; DO03 Śl1; DO04 Sp1; DO05 PG1; DO06 Sp2; DO07 DIM1.SW1 (S1); DO08 DIM1.SW2 (S2); DO09 DIM2.SW1 (J1); DO10 LZ-S 230 V; DO11 LZ-J 230 V; DO12 DIM3.SW1 (J4); DO13 Ku4; DO15 Wietrzenie HV02; DI01 KL10.k1; DI02 KL11.k1; DI03 KL24.k1; DI04 KL24.k2; DI05 KL25.k1 + KL26.k1; DI06 KL26.k2; DI07 MW5; DI08 CZ3; DI09 CZ4 + KL-Sp.k1; DI10 CZ5; DI11 TK01; DI12 K-OK; DI13 PP-OK; DI14 KL25.k4; DI15 KL25.k2", used: DI 15 / DO 13, cap: DI 32 / DO 32, free: DI 17 / DO 19, rev2: false}
-- {module: R-AUT/IO2, assign: "DO01 N5 ZAŁ; DO02 N5 KIER; DO03 N6 ZAŁ; DO04 N6 KIER; DO05 N7 ZAŁ; DO06 N7 KIER; DO07 N8 ZAŁ; DO08 N8 KIER; DO09 GN30 pompka CWU; DI01 KL11.k3; DI02 KL11.k4; DI03 KL24.k5; DI04 KL24.k6; DI05 WIATR (WS02); DI06 UPS-OK; DI07 W7 zamknięty; DI08 W7 otwarty; DI11 KL25.k3; DI12 KT09", used: DI 10 / DO 9, cap: DI 32 / DO 32, free: DI 22 / DO 23, rev2: false}
-- {module: R-AUT/PWM1, assign: "CH1-2 J2 → LZ-J; CH3 J3; CH4-5 Ku3; CH6 Ku2; CH7 Ku6; IN1 KL10.k2; IN2 KL11.k2; IN3 KL25.k1 + KL26.k1; IN4 MW5; IN5 KL25.k2; IN6 KL26.k2", used: CH 7 / IN 6, cap: CH 8 / IN 8, free: CH 1 / IN 2, rev2: false}
-- {module: R-AUT/PWM2, assign: "CH1-2 S3 → LZ-S; CH3-4 S4 → LZ-S; IN1 KL24.k3; IN2 KL24.k4", used: CH 4 / IN 2, cap: CH 8 / IN 8, free: CH 4 / IN 6, rev2: false}
+- {module: R-AUT/IO1, assign: "DO01 Ku1; DO03 Śl1; DO04 Sp1; DO05 PG1; DO06 Sp2; DO07 DIM1.SW1 (S1); DO08 DIM1.SW2 (S2); DO09 DIM2.SW1 (J1); DO10 LZ-S 230 V; DO11 LZ-J 230 V; DO12 DIM3.SW1 (J4); DO13 Ku4; DO15 Wietrzenie HV02; DI01 KL10.k1; DI02 KL11.k1; DI03 KL24.k1; DI04 KL24.k2; DI05 KL25.k1 + KL26.k1; DI06 KL26.k2; DI07 MW5; DI08 CZ3; DI09 CZ4 + KL-Sp.k1; DI10 CZ5; DI11 TK01; DI12 K-OK; DI13 PP-OK; DI14 KL25.k4; DI15 KL25.k2; DI16 KL11.k3; DI17 KL11.k4; DI18 KL24.k5; DI19 KL24.k6; DI20 WIATR (WS02); DI21 KL25.k3; DI22 KT09; DO17 N5 ZAŁ; DO18 N5 KIER; DO19 N6 ZAŁ; DO20 N6 KIER; DO21 N7 ZAŁ; DO22 N7 KIER; DO23 N8 ZAŁ; DO24 N8 KIER; DO25 GN30; DO26 GN84; DO27 GN85", used: DI 22 / DO 24, cap: DI 32 / DO 32, free: DI 10 / DO 8, rev2: false}
+- {module: R-AUT/PWM1, assign: "CH1-2 J2 → LZ-J; CH3 J3; CH4 Ku3; CH6 Ku2; CH7 Ku6; IN1 KL10.k2; IN2 KL11.k2; IN3 KL25.k1 + KL26.k1; IN4 MW5; IN5 KL25.k2; IN6 KL26.k2", used: CH 6 / IN 6, cap: CH 8 / IN 8, free: CH 2 / IN 2, rev2: false}
+- {module: R-AUT/PWM2, assign: "CH1-2 S3 → LZ-S; CH3-4 S4 → LZ-S; CH5 S5 kominek → LZ-S; IN1 KL24.k3; IN2 KL24.k4", used: CH 5 / IN 2, cap: CH 8 / IN 8, free: CH 3 / IN 6, rev2: false}
 - {module: R-AUT/DIM1, assign: "O1 S1; O2 S2", used: O 2, cap: O 2, free: O 0, rev2: false}
 - {module: R-AUT/DIM2, assign: "O1 J1", used: O 1, cap: O 2, free: O 1, rev2: false}
 - {module: R-AUT/DIM3, assign: "O1 J4", used: O 1, cap: O 2, free: O 1, rev2: false}
@@ -1181,7 +1178,7 @@ podlaczenia:                # funkcja i sposób podłączenia punktów (uzupełn
   Ku2: {kabel: C088, przewod: "YDYp 3×2,5 (24 V DC)", dl_m: 13, od: R-AUT, podl: "24 V PWM z R-AUT (zasilacz LZ2); dwie żyły wykorzystane, w lampie tylko taśma bez sterownika"}
   Ku4a: {kabel: C459 (nowy), przewod: "YDYp 3×1,5", dl_m: 9, od: R-AUT, podl: "230 V, przekaźnik IO1.DO13 (bez ściemniania)"}
   Ku4b: {kabel: C460 (nowy), przewod: "YDYp 3×1,5", dl_m: 2, od: Ku4a, podl: "230 V, przelotowo z Ku4a"}
-  Ku3: {kabel: C089, przewod: "YDYp 3×2,5 (24 V DC)", dl_m: 15, od: R-AUT, podl: "24 V PWM z R-AUT (zasilacz LZ2); złącze w szafce KA-6"}
+  Ku3: {kabel: C089, przewod: "YDYp 3×2,5 (24 V DC)", dl_m: 16, od: R-AUT, podl: "24 V PWM z R-AUT (zasilacz LZ2); kabel w ścianie południowej, wyjście za blendą szafki KS, dalej pod blatem"}
   Ku6: {kabel: C461 (nowy), przewod: "YDYp 3×1,5 (24 V DC)", dl_m: 8, od: R-AUT, podl: "24 V PWM z R-AUT; wyjście w ścianie płn. za szafką KK-1, h 240"}
   TP05: {kabel: "—", przewod: "NTC w rurce Ø16", dl_m: "—", od: LS01, obwod: "— (24 V z LS)", rozdz: LS01, xy: [4010, -11170], ster: "→ LS01 wejście FS strefy Z3", funkcja: "czujnik podłogowy strefy LS01.Z3, wymienny", podl: "rurka osłonowa Ø16 z szafki CO01 równolegle do rur, koniec zaślepiony"}
   KN-1.11: {kabel: C462 (nowy), przewod: "YDYp 4×1,5", dl_m: 12, od: R-AUT, obwod: RA-Q25, rozdz: R-AUT, ster: "przekaźnik prądowy PP-OK (próg 0,15 A na C095) → siłownik; stan → IO1.DI13", funkcja: "przepustnica nawiewu kompensacyjnego, otwarta tylko przy pracującym wentylatorze okapu", podl: "siłownik 230 V ze sprężyną zamykającą; styk NO przekaźnika PP-OK w R-AUT"}

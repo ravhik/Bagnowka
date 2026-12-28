@@ -12,7 +12,7 @@
 | `GN17` | G | 6720, -9250, 750 | E | R-AUT | RA-Q05 / — | Stacja robota: gniazdo na przegrodzie, 35 cm od frontu, nad poziomem wody; osprzęt IP44 |
 | `GN48` | G | 8710, -13635, 600 | N | RG | RG-Q08 / — | Gniazdo tarasowe IP55 z klapką (P4) = TAR na E01 |
 | `GN82` | G | 7338, -9130, 1200 | S | R-AUT | RA-Q05 / — | Ładowarka odkurzacza pionowego w szafie gospodarczej |
-| `GN84` | G | 8820, -13190, 2700 | SUFIT | R-AUT | RA-Q05 / IO2.DO10 | Gniazdo na lampki świąteczne w maskownicy J3, włączane sceną przez przekaźnik 16 A |
+| `GN84` | G | 8820, -13190, 2700 | SUFIT | R-AUT | RA-Q05 / IO1.DO26 | Gniazdo na lampki świąteczne w maskownicy J3, włączane sceną przez przekaźnik 16 A |
 | `GN92` | G | 11525, -10500, 300 | W | R-AUT | RA-Q05 / — | Podwójne gniazdo jadalni pod panelem HA1: odkurzacz, laptop, choinka |
 | `HA1` | T | 11525, -10500, 1450 | W | R-AUT | RA-Q01 / — | Główny panel Home Assistant 8″ PoE (200 × 125) na ścianie WC od strony jadalni; 230 V w puszce jako rezerwa |
 | `J1` | L | 8250, -11610, 1650 | N | R-AUT | RA-Q01 / DIM2.O1 (J1) | Płaski klosz Ø 60 z tkaniny nad środkiem stołu; spód 90 cm nad blatem; światło w dół i rozproszone |
@@ -23,11 +23,11 @@
 | `J4c` | L | 10200, -10070, 2800 | SUFIT | R-AUT | RA-Q01 / DIM3.O1 (J4) | Tuba natynkowa, wys. ok. 120 mm. Oś komunikacji, rytm 1,50 m — 0,32 m za pierwszym stopniem: oświetla wejście na schody |
 | `J4d` | L | 10945, -12305, 2800 | SUFIT | R-AUT | RA-Q01 / DIM3.O1 (J4) | Tuba natynkowa, wys. ok. 120 mm. Przejście jadalnia–salon: 0,60 m od ściany WC (11,54); wolna także przy stole rozłożonym do 340 cm (koniec 10,25) |
 | `KL10` | K | 11525, -10100, 1100 | W | R-AUT | — (SELV 24 V z PS24) / k1→IO1.DI01; k2→PWM1.IN1 | Stacja 2-klaw. przy schodach: k1 J1, k2 J2 schody |
-| `KL11` | K | 9150, -13185, 1100 | W | R-AUT | — (SELV 24 V z PS24) / k1→IO1.DI02; k2→PWM1.IN2; k3→IO2.DI01; k4→IO2.DI02 | Stacja 4-klaw. na filarku przy tarasie: k1 J1, k2 J3, k3 N7+N8 otwórz, k4 N7+N8 zamknij |
+| `KL11` | K | 9150, -13185, 1100 | W | R-AUT | — (SELV 24 V z PS24) / k1→IO1.DI02; k2→PWM1.IN2; k3→IO1.DI16; k4→IO1.DI17 | Stacja 4-klaw. na filarku przy tarasie: k1 J1, k2 J3, k3 N7+N8 otwórz, k4 N7+N8 zamknij |
 | `KT09` | T | 7240, -13340, 2280 | N | SATEL | — (SATEL) / Z09 | Kontaktron, przeszklenie tarasowe |
 | `MW5` | K | 11180, -9490, 2800 | SUFIT | R-AUT | — (SELV 24 V z PS24) / IO1.DI07 + PWM1.IN4 | Czujnik obecności mmWave/HF 24 V DC, wyjście NO, regulacja zasięgu i progu jasności, natynkowy na suficie → J2 schody dzień-noc |
-| `N7` | K | 8750, -13140, 2300 | N | R-AUT | RA-Q06 / IO2.DO05 ZAŁ / DO06 KIER | Żaluzja fasadowa przeszklenie jadalni, 230 V |
-| `N8` | K | 5640, -13080, 2300 | E | R-AUT | RA-Q06 / IO2.DO07 ZAŁ / DO08 KIER | Karnisz elektryczny jadalni, napęd nad filarem między półwyspem a oknem, 230 V |
+| `N7` | K | 8750, -13140, 2300 | N | R-AUT | RA-Q06 / IO1.DO21 ZAŁ / DO22 KIER | Żaluzja fasadowa przeszklenie jadalni, 230 V |
+| `N8` | K | 5640, -13080, 2300 | E | R-AUT | RA-Q06 / IO1.DO23 ZAŁ / DO24 KIER | Karnisz elektryczny jadalni, napęd nad filarem między półwyspem a oknem, 230 V |
 | `PIR04` | T | 11525, -10120, 2400 | W | SATEL | — (SATEL) / Z25 | Czujka PIR/dualna na ścianie WC (pole do sprawdzenia) |
 | `TP04` | H | 10700, -11630, 0 | W | TS09 | — / → TS09 wejście FS | Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny |
 | `TS09` | H | 11525, -10029, 1100 | W | LS01 | — (24 V z LS) / → LS01 strefa Z2 (sterujący) | Czujnik temperatury w ramce KL10 za płaską zaślepką ze szczelinami, bez nastawy na miejscu (P-281); strefy LS01.Z2 i Z3 (1.10 + 1.11) |

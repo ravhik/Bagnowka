@@ -92,7 +92,7 @@ TULEJE = [  # nr, x, y, średnica, kable — zejścia przez płytę; lico ścian
     ('T12', D.XW + 30, (D.WY0 + D.WY1) / 2, 'Ø32', 'C452 → G5 (witryna)'),
     ('T13', D.XW + 30, D.M3[1] - 150, 'Ø32', 'C470 → G6 (M3)'),
     ('T14', D.XW + 30, D.TVY + 300, 'Ø40', 'C381, C382 → LAN08'),
-    ('T15', D.XW + 30, -5850, 'Ø50', 'C371, C474, C471 → GN51, GN3D, LN01b'),
+    ('T15', D.XW + 30, -5850, 'Ø50', 'C371, C474 → GN51, GN3D'),
 ]
 
 
@@ -180,7 +180,7 @@ def arkusz_ie():
         '3. RM4 łączy klawisze 24 V z gniazdem 230 V: puszka podwójna z przegrodą separacyjną. RM3 ma dwa obwody (Q08 i Q01) — przegroda i opis „2 obwody” w puszce.',
         '4. GN7 ma 4 gniazda, ale używaj 2: listwa w koszu biurka i napęd biurka; 2 wolne. Listwa z wyłącznikiem, bez kaskady przedłużaczy. Komputer — UPS wg wyboru inwestora.',
         '5. GN3D (drukarka) ma osobny obwód Q17 i przekaźnik K-3D. Gniazda nie wolno zasilić z Q08. Oznaczyć „Drukarka 3D — odcięcie pożarowe”.',
-        '6. LED: G5 (witryna) z zasilacza LZ1 w RPral i PWM2.CH8; G6 (halo TV) i LN01b (cokoły) z zasilaczy 24 V 30 W w komodzie M3 za rewizją — dostęp bez narzędzi stolarskich.',
+        '6. LED: G5 (witryna) z zasilacza LZ1 w RPral i PWM2.CH8; G6 (halo TV) z zasilacza 24 V 30 W w komodzie M3 za rewizją — dostęp bez narzędzi stolarskich.',
         '7. Czujka dymu DET09: ≥ 1,0 m od nawiewu, ≥ 0,5 m od ścian i oprawy; położenie sprawdzić z kartą wybranego modelu. Linia pożarowa 24 h, Z42 — potwierdzić z konfiguracją centrali.',
         '8. Pomiary odbiorcze wg PN-HD 60364-6: ciągłość PE, rezystancja izolacji ≥ 1 MΩ (500 V), pętla zwarcia każdego gniazda, czas i prąd zadziałania RCD, kolejność L/N, próba K-3D. Cat.6: certyfikacja linii.',
         '9. Projektant i sprawdzający z uprawnieniami weryfikują dobór i podpisują dokumentację.',
@@ -254,7 +254,6 @@ def arkusz_schemat():
     G = [
         ('Q01', 'RCBO B10', '30 mA typ A, P-227', [('IO1.DO06 → SW1', ('DIM2.O1', 'Shelly Pro Dimmer 2PM'), 'C023', 'G1 oprawa centralna, ściemniana'),
                                   ('IO1.DO07', None, 'C387', 'LN01 oprawa nocna przy drzwiach'),
-                                  ('', ('24 V 30 W', 'zasilacz w M3'), 'C471', 'LN01b LED nocny w cokołach'),
                                   ('IO1.DO09', None, 'C472', 'GN8a gniazdo lampki'),
                                   ('IO1.DO11', ('24 V 30 W', 'zasilacz w M3'), 'C470', 'G6 LED halo zabudowy TV')]),
         ('Q02', 'RCBO B6', '30 mA typ A, P-227', [('PWM2.CH8', ('LZ1 24 V 60 W', 'zasilacz w RPral'), 'C452', 'G5 LED witryny 4000 K, 35 W')]),
@@ -359,7 +358,7 @@ def arkusz_schemat():
         ['KL3-ROL: każda kolumna osobno', 'rusza tylko właściwe okno (lewa — wsch. O3, prawa — płn. O4)'],
         ['próbny dym na DET09 przy pracującej drukarce', 'GN3D bez napięcia ≤ 2 s, po skasowaniu alarmu nadal wyłączone'],
         ['zwarcie wejścia WIATR', 'obie żaluzje w górę, klawisz „w dół” nie działa'],
-        ['ruch pod CZ11 w nocy / w dzień', 'LN01 i cokoły na 2 min / brak reakcji'],
+        ['ruch pod CZ11 w nocy / w dzień', 'LN01 na 2 min / brak reakcji'],
         ['zanik i powrót zasilania', 'światła wyłączone, żaluzje nie ruszają same'],
     ], h=2.0, pad=.5, tytul='5. PRÓBY ODBIOROWE SMART HOME')
     bil = [['IO1 wejścia', 'DI10, DI11, DI12, DI13; hol DI15–DI17', '15 / 32', '53 %'], ['IO1 wyjścia', 'DO08 zwolnione; DO09, DO10, DO11', '10 / 32', '69 %'], ['IO3 wejścia', 'DI03, DI04, DI10', '8 / 32', '75 %'],

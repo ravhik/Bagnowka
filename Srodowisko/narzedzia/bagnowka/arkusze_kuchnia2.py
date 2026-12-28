@@ -45,7 +45,7 @@ def wiersze_podlaczen(m):
         if not w_zakresie(o):
             continue
         q = pod.get(o["id"], {})
-        h = "sufit" if o.get("z", 0) >= 2790 else "cokół" if o["id"] == "Ku3" else f"{o.get('z', 910) / 10:.0f}" if o["id"] != "Ku5" else "91–220"
+        h = "sufit" if o.get("z", 0) >= 2790 else f"{o.get('z', 910) / 10:.0f}" if o["id"] != "Ku5" else "91–220"
         dodaj(o["id"], "oświetlenie", (m.kat[o["typ"]]["nazwa"].split(",")[0] if "typ" in o else "profil LED 24 V") + f", {o.get('lm', str(o.get('lm_m')) + '/m')} lm, {o['cct'].split('(')[0].strip()}", h, "R-AUT", o["obwod"], q.get("przewod", "—"), q.get("kabel", "—"), q.get("dl_m", "—"), q.get("od", "—"), o["ster"], q.get("podl", "—"))
     for i in ("TP05", "KN-1.11", "W-OK"):
         q = pod[i]

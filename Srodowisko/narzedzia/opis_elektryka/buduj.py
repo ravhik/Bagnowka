@@ -22,11 +22,11 @@ ZM = {
     "RG-Q08": {3: "Gniazda tarasów GN-K1, GN-K2, GN-T"},
     "RG-Q09": {3: "Słupek SL1, robot koszący"},
     "RG-Q10": {6: "YKY 3×4"},
-    "RG-Q12": {3: "Zasilacze LED ogrodu w słupkach i przy pergoli"},
+    "RG-Q12": {3: "Światło ogrodu: drzewa, pergola, kinkiety"},
     "RG-Q13": {3: "Gniazda sterowane GN-W1, GN-W2 (lampki)"},
     "RG-Q14": {3: "Gniazda GN-W1, GN-W2, słupki SL2–SL4, szklarnia", 6: "YKY 3×2,5; do SL2, SL3 5×2,5; do SL4 5×4"},
     "RG-Q33": {4: "C32 3P", 6: "YDY 5×10"},
-    "RG-Q42": {3: "Zasilacz LED ZAS-G1 w RG (front, elewacja)", 6: "wewn.; 24 V wg E6"},
+    "RG-Q42": {3: "Światło frontu: brama, wnęka, dojście, drzewa", 6: "YKY 3×1,5 wg E6"},
     "RA-Q01": {3: "Oświetlenie 1.09, 1.10 i Ku4: S1, S2, J1, J4, LZ-S, LZ-J"},
     "RA-Q02": {3: "Oświetlenie 1.11–1.14: Ku1, Śl, Sp, PG1, PG2"},
     "RA-Q03": {3: "Zasilacze LED 24 V w R-AUT (J3, Ku2, Ku3, Ku6)"},
@@ -66,6 +66,17 @@ def obwody():
             if r[0] in NOWE:
                 out.append("| " + " | ".join(NOWE[r[0]]) + " |")
         out.append("")
+    return "\n".join(out)
+
+
+def led():
+    """Tabela zasilaczy z 01_Baza_Domu/instalacje/led.yaml."""
+    import yaml
+    d = yaml.safe_load((ROOT / "01_Baza_Domu/instalacje/led.yaml").read_text("utf8"))
+    out = ["| Zasilacz | Pomieszczenie i miejsce | Dostęp | Zasila | Obciążenie |", "|---|---|---|---|---|"]
+    for k, z in d["zasilacze"].items():
+        t = {n: v["W"] for n, v in d["taśmy"].items() if v["zasilacz"] == k}
+        out.append(f"| {k}, {z['W']} W, {z['obwod']} | {z['pokoj']}, {z['miejsce']} | {z['dostep']} | {', '.join(t)} | {sum(t.values())} W |")
     return "\n".join(out)
 
 
@@ -180,7 +191,7 @@ def main():
     (OUT / "schemat_zasilania.svg").write_text(zasilanie(), encoding="utf-8")
     (OUT / "schemat_sterowania.svg").write_text(sterowanie(), encoding="utf-8")
     (OUT / "schemat_boneio.svg").write_text(boneio(), encoding="utf-8")
-    md = (TU / "tresc.md").read_text(encoding="utf-8").replace("{{OBWODY}}", obwody())
+    md = (TU / "tresc.md").read_text(encoding="utf-8").replace("{{OBWODY}}", obwody()).replace("{{LED}}", led())
     (OUT / f"{NAZWA}.md").write_text(md.rstrip() + "\n", encoding="utf-8", newline="\n")
     r = MarkdownIt("commonmark").enable("table")
     a, z = md.split("## Załącznik A.")

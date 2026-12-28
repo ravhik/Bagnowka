@@ -42,3 +42,11 @@ Każdy arkusz ma obok plik DWG.
 ## Zmiana · 28.12.2026 (P-283)
 
 - Czujnik `TH03` wpięty do `RG/IO1` zamiast `R-AUT/IO1`, bo magistrala przekraczała 30 m. Zmienione arkusze: `IE-1.09_K1`, `IE-1.09_S1`.
+
+## Zmiana · 28.12.2026 (P-284, P-285, P-287)
+
+- Kominek: przy posadzce wnęka 12 × 12 cm od południa i zachodu, z LED `S5` ściemnianym razem ze scenami salonu (`R-AUT/PWM2.CH5`, zasilacz LZ-S w szafce RTV). Zabudowa stoi na cofniętej stalowej ramie.
+- Rozpalanie: automatyczna przepustnica powietrza na przewodzie Ø120 z własnym regulatorem `KOM-R` za szafką RTV, bez boneIO. Przy braku prądu przepustnica musi zostać otwarta albo dać się przestawić ręcznie.
+- Wentylator spalin, gdyby był potrzebny, może stać tylko na wylocie komina. Do niego idzie pusta rura Ø32 przez puszkę `KOM-D` przy kominie w siłowni.
+- Klawisze `KL24` k5 i k6 oraz napędy N5 i N6 przeszły na `R-AUT/IO1`.
+- Do potwierdzenia: wymiary i podstawa wkładu, temperatura we wnęce, rodzaj przepustnicy (dostawca), dobór komina i ciągu (kominiarz).

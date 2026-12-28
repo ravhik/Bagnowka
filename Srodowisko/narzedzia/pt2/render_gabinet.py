@@ -394,7 +394,7 @@ def fikus_duzy(M_, cx, cy, wys, seed=21):
     kor.location = Vector((cx * MM, cy * MM, 0))
 
 
-WLACZONE = {"dzien": (), "wieczor": ("G5", "G6", "LMP"), "noc": ("SMN",), "tv": ("G6", "SMN")}
+WLACZONE = {"dzien": (), "wieczor": ("G5", "G6", "LMP"), "noc": (), "tv": ("G6",)}
 
 
 def lowboard(M_, wysun=0):

@@ -35,3 +35,7 @@ Instalacje sanitarne: Nawiew 40 m³/h. Potwierdzić opór cieplny posadzki wraz 
 ## Zmiana · 28.12.2026 (P-281)
 
 - Czujnik `TS14` w ramce włącznika `KL20` na H 1100, wyśrodkowanej na czole ściany. Zmienione arkusze: `F-2.04`, `IE-2.04`.
+
+## Zmiana · 28.12.2026 (P-284)
+
+- LED witryny P2.04.2 usunięty, KL19 i KL20 mają po jednym klawiszu. Szafa ma gotowy system LED z kontaktronami. Zmieniony arkusz: `IE-2.04`.

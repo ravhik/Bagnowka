@@ -1707,8 +1707,8 @@ meble:
   - 500
   - 550
   - W
-  - Szafka nocna płn. WISZĄCA h +0,25…+0,55 (model domu — uproszczenie stojące), 2 szuflady F4, dąb F2, LED SM9N + czujnik
-    PNO-N pod spodem
+  - Szafka nocna płn. WISZĄCA h +0,25…+0,55 (model domu — uproszczenie stojące), 2 szuflady F4, dąb F2, pod spodem gotowa
+    oprawa nocna SM9N z czujnikiem ruchu i światła
   - II
   - na wymiar
   B04:
@@ -1720,7 +1720,7 @@ meble:
   - 500
   - 550
   - W
-  - Szafka nocna płd. WISZĄCA h +0,25…+0,55 (model domu — uproszczenie stojące), LED SM9S + PNO-S
+  - Szafka nocna płd. WISZĄCA h +0,25…+0,55 (model domu — uproszczenie stojące), pod spodem gotowa oprawa nocna SM9S z czujnikiem
   - II
   - na wymiar
   B05:
@@ -2418,14 +2418,6 @@ funkcje_pom:
         - 11715
         - -6685
         - 600
-        Pr-LED1:
-        - 11990
-        - -7325
-        - 1654
-        Pr-LED2:
-        - 11940
-        - -5512
-        - 2254
       osoba:
         wzrost: 1750
         bark: 0.82
@@ -3296,41 +3288,34 @@ smarthome_pt02:
 - szafa: RG-A
   modul: RG/IO2
   typ: boneIO ESP 32x10A (P-19)
-  zajetosc: DI 7/32 • DO 15/32
-  rez_pct: 53.1
-  cel: OK (≥30%)
-  zakres: Zrzuty K-ZN1..3 (22 kW), SG-Ready PC, EPS/SOC + 6 sekcji nawadniania NAW1–6 (DO11–16, P-267) przez TR-NAW 24 V AC
-    (przeniesione ze zlikwidowanego RG/IO3 w T1B; nadal >53% rezerwy!)
+  zajetosc: DI 13/32 • DO 20/32
+  rez_pct: 37.5
+  cel: OK (wyjścia ≥ 20 %, P-285)
+  zakres: 'Zrzuty K-ZN1..3 (22 kW), SG-Ready PC, EPS/SOC, 6 sekcji nawadniania NAW1–6 (DO11–16) przez TR-NAW 24 V AC; od P-285:
+    DO17–21 strefy podłogówki LS01, DI09 i DI10 tace, DI11 DC-UPS R-AUT, DI12 i DI13 krańcówki W7'
 - szafa: R-AUT
   modul: R-AUT/IO1
   typ: boneIO ESP 32x10A
-  zajetosc: DI 15/32 • DO 18/32
-  rez_pct: 43.8
-  cel: OK (≥30%)
-  zakres: Kuchnia Ku1/Ku4, śluza Śl1, spiżarnia Sp1/Sp2, PG1, LZ-S/J; DI14 i DI15 klawisze KL25, DO15 wietrzenie HV02 (P-231),
-    DO17–21 strefy podłogówki LS01 (P-283)
-- szafa: R-AUT
-  modul: R-AUT/IO2
-  typ: boneIO ESP 32x10A
-  zajetosc: DI 12/32 • DO 11/32
-  rez_pct: 62.5
-  cel: OK (≥30%)
-  zakres: Napędy N5–N8, cyrkulacja CWU GN30, WS02, W7, DI09 i DI10 tace, DI11 KL25.k3, DI12 KT09 (P-231), gniazda na lampki
-    GN84 i GN85 (P-216)
+  zajetosc: DI 22/32 • DO 24/32
+  rez_pct: 25.0
+  cel: OK (wyjścia ≥ 20 %, P-285)
+  zakres: Jedyny moduł IO w R-AUT (P-285). Kuchnia Ku1/Ku4, Śl1, Sp1/Sp2, PG1, LZ-S/LZ-J, DIM1–3, DO15 wietrzenie HV02; DI16–19
+    i DI21 klawisze osłon, DI20 wiatr WS02, DI22 KT09; DO17–24 napędy N5–N8, DO25 cyrkulacja GN30, DO26 i DO27 gniazda na
+    lampki GN84 i GN85
 - szafa: R-AUT
   modul: R-AUT/PWM1
   typ: boneIO Dimmer LED 8CH
-  zajetosc: CH 7/8 • IN 6/8
-  rez_pct: 12.5
-  cel: OK — rezerwa liczona dla szafy R-AUT, 5/16 kanałów wolnych = 31 % (P-279)
-  zakres: J2 schody (CH1-2), J3 karnisz (CH3), Ku3 cokół (CH4-5), Ku2 półwysep 24V (CH6), Ku6 kącik kawowy (CH7, P-279)
+  zajetosc: CH 6/8 • IN 6/8
+  rez_pct: 25.0
+  cel: OK (P-285)
+  zakres: J2 schody (CH1-2), J3 karnisz (CH3), Ku3 pod ladą barową (CH4), Ku2 półwysep (CH6), Ku6 kącik kawowy (CH7)
 - szafa: R-AUT
   modul: R-AUT/PWM2
   typ: boneIO Dimmer LED 8CH
-  zajetosc: CH 4/8 • IN 2/8
-  rez_pct: 50.0
+  zajetosc: CH 5/8 • IN 2/8
+  rez_pct: 37.5
   cel: OK (≥30%)
-  zakres: S3 karnisz CCT (CH1-2), S4 zabudowa TV CCT (CH3-4)
+  zakres: S3 karnisz CCT (CH1-2), S4 zabudowa TV CCT (CH3-4), S5 wnęka pod kominkiem (CH5, P-287)
 - szafa: R-AUT
   modul: R-AUT/DIM1
   typ: Shelly Pro Dimmer 2PM
@@ -3343,8 +3328,8 @@ smarthome_pt02:
   typ: Shelly Pro Dimmer 2PM
   zajetosc: O 2/2 (J1 + S2)
   rez_pct: 0.0
-  cel: Opcja +DIM4
-  zakres: J1 stół dim-to-warm (O1) + S2 (O2) — lub opcjonalny DIM4 1 DIN dla 50% na wszystkich!
+  cel: OK — wolne wyjścia są w DIM1 i DIM3 (P-285, bez DIM4)
+  zakres: J1 stół (O1) i S2 salon (O2, SW2 z IO1.DO08)
 - szafa: R-AUT
   modul: R-AUT/DIM3
   typ: Shelly Pro Dimmer 2PM
@@ -3358,17 +3343,16 @@ smarthome_pt02:
   zajetosc: DI 15/32 • DO 10/32
   rez_pct: 53.1
   cel: OK (≥30%)
-  zakres: K1 wiatrołap, K4 korytarz, KN-P1/P2, Pr1 pralnia; 1.04 — DO06 G1 (SW1 DIM2), DO07 LN01/LN01b, DO09 GN8a, DO10 K-3D,
-    DO11 G6; DI09 SATEL PIR02, DI10–DI13 gabinet, DI14 BOOST pralni, DI15 klawisz KL27, DI16 i DI17 czujniki MW6 i MW2 holu
-    1.02
+  zakres: K1 wiatrołap, K4 korytarz, KN-P1/P2, Pr1 pralnia; 1.04 — DO06 G1 (SW1 DIM2), DO07 LN01, DO09 GN8a, DO10 K-3D, DO11
+    G6; DI09 SATEL PIR02, DI10–DI13 gabinet, DI14 BOOST pralni, DI15 klawisz KL27, DI16 i DI17 czujniki MW6 i MW2 holu 1.02
 - szafa: RPral
   modul: RPral/IO2
   typ: boneIO ESP 32x10A (P-19)
-  zajetosc: DI 17/32 • DO 10/32
-  rez_pct: 46.9
+  zajetosc: DI 15/32 • DO 9/32
+  rez_pct: 53.1
   cel: OK (≥30%)
-  zakres: 'DI01–06 łazienka 1.05, DI07 i DI12–17 sypialnia, DI08 i DI11 WC, DI09 garderoba, DI10 MW3; DO: Ł1/W1 łazienka,
-    Ga3 garderoba, SM1/2/3/5/9 sypialnia, WC1/3'
+  zakres: 'DI01–06 łazienka 1.05, DI07, DI12 i DI14–16 sypialnia, DI08 i DI11 WC, DI09 garderoba, DI10 MW3; DO: Ł1/W1 łazienka,
+    Ga3 garderoba, SM1/2/3/5 sypialnia, WC1/3. SM9 bez boneIO (P-284)'
 - szafa: RPral
   modul: RPral/IO3
   typ: boneIO ESP 32x10A (P-19)
@@ -3426,8 +3410,7 @@ pytania_inwestora:
     temat: Lokalizacja rozdzielnic E15.1 vs E15.2
     pytanie: Czy przyjąć T1 wg E15.2 w 1.14 (RG 672 M, RACK 42U, osobna rama SATEL z zamianą 64 Plus na 128 Plus, chłodzenie
       techniczne)?
-    wplyw: Układ 1.14 i 1.15, trasy WLZ i obwodów. LED kuchni w T1 na R-AUT/PWM1 bez PWM3 (P-279), DIM4 dla S2 i IO2.DI09/10
-      dla tac wg arkusza 24. Po akceptacji zaktualizować 1.09–11 i firmware.
+    wplyw: Układ 1.14 i 1.15, trasy WLZ i obwodów. LED kuchni na R-AUT/PWM1, S2 na DIM2.O2, tace na RG/IO2.DI09/10 (P-285).
   - id: Q-K4
     temat: Zgody konstrukcyjne i sanitarne Z-1..Z-10 + WK-01
     pytanie: 'Zlecenie projektantom IS/WK pisemnego zatwierdzenia: przesunięcia pionu S1 (Z-3 — blokada drzwi D4!), poszerzenia

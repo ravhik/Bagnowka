@@ -2,7 +2,7 @@
 
 > Wygenerowano automatycznie przez `scal_dom.py` z centralnej bazy domu (`01_Baza_Domu/instalacje/`). **Nie edytuj tego pliku ręcznie.**
 
-## 1. Elektryka, oświetlenie i Smart Home (22 punktów)
+## 1. Elektryka, oświetlenie i Smart Home (20 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
 | `C430` | H | 11745, -7220, 750 | E | RPral | — / RPral/IO3 RS-485 | Odcinek RS-485 do LS02 z RPral na SW09. Przepust poza strefą armatury do uzgodnienia. |
@@ -17,8 +17,6 @@
 | `KT02` | T | 13060, -4780, 1100 | S | SATEL | — (SATEL) / Z02 | Kontaktron okna północnego O3-1.03 |
 | `LS02` | H | 11745, -7220, 780 | E | RPral | RPral-Q15 / RPral/IO3 RS-485 (C430) | Zestaw strefowy LS02: moduł NTC tM-TH8, zasilacz 24 V i zaciski, w komorze CO02 pod blatem przy szafie RPral; miejsce na listwę 230 mm. Położenie do potwierdzenia IS/WE. |
 | `PS24-RPral` | G | 11940, -8010, 1260 | E | RPral | RPral-Q16 / — | PS24 i DC-UPS RPral. Pole akumulatorów oddzielnie do uzgodnienia WE. |
-| `Pr-LED` | LED | 11990, -7325, 1654 | E | RPral | RPral-Q01 / IO1.DO05/lok. | LED 3000 K CRI≥95 pod szafką otwartą nad blatem, odcinek 600. Zasilacz lokalny wspólny z Pr-LED2. |
-| `Pr-LED2` | LED | 11940, -5512, 2254 | E | RPral | RPral-Q01 / IO1.DO05/lok. | LED 3000 K CRI≥95 pod półką +2260 nad suszarkami, odcinek 760. Wspólny obwód i zasilacz z Pr-LED. |
 | `Pr1a` | L | 12950, -5650, 2800 | SUFIT | RPral | RPral-Q01 / IO1.DO05 | Oprawa sufitowa natynkowa LED IP44 1200 lm 3000K (strefa pralki, suszarki i deski) |
 | `Pr1b` | L | 12950, -7150, 2800 | SUFIT | RPral | RPral-Q01 / IO1.DO05 | Oprawa sufitowa natynkowa LED IP44 1200 lm 3000K (strefa blatu, zsypu i szafki z RPral) |
 | `TH01` | H | 12348, -8304, 1100 | N | RPral | — / RPral/IO3 RS-485 | Czujnik RH/T Modbus RTU w ramce KL-1.03 (P-281), wentylacja przy suszeniu prania |

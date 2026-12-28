@@ -281,13 +281,15 @@ class Model:
         q = self.ar["sciany"]["SW20"]["rdzen"][0]
         kx, ky = q[0] - self.tynk, q[1] - self.tynk                          # komin 36 × 50 (z tynkiem) — obudowa dochodzi do niego od frontu i z boku
         kom = box(kx, ky, x1, y1)
-        cz = [pudlo(x0, kx, y0, y1, 0, z0, "B1", nazwa="ława z konglomeratu"), pudlo(hx1, x1, y0, ky, 0, z0, "B1", nazwa="ława z konglomeratu"),
+        wz, wg = k["wneka"]["z"][1], k["wneka"]["gl"]                        # P-287: wnęka przy posadzce od S i W
+        cz = [pudlo(x0, kx, y0, y1, wz, z0, "B1", nazwa="ława z konglomeratu"), pudlo(hx1, x1, y0, ky, wz, z0, "B1", nazwa="ława z konglomeratu"),
+              pudlo(x0 + wg, kx, y0 + wg, y1, 0, wz, "B1", nazwa="cokół cofnięty"), pudlo(kx, x1, y0 + wg, ky, 0, wz, "B1", nazwa="cokół cofnięty"),
               pudlo(x0, kx, wy1, y1, z0, z1, "Ś1", nazwa="obudowa — tył"), pudlo(wx1, dx0, y0, wy1, z0, z1, "Ś1", nazwa="obudowa"),
               pudlo(dx0, dx1, dy1, wy1, z0, z1, "Ś1", nazwa="obudowa za drewnem"), pudlo(dx1, x1, y0, ky, z0, z1, "Ś1", nazwa="obudowa"), pudlo(dx1, kx, ky, wy1, z0, z1, "Ś1", nazwa="obudowa"),
               wyciag(pel.difference(kom), p1, self.H, "Ś1", nazwa="obudowa górna", plan=False),
               wyciag(box(x0 - k["polka"]["wysuniecie"], y0 - k["polka"]["wysuniecie"], x1, y1).difference(kom), p0, p1, "B1", nazwa="półka")]
-        sx = k["schowek"]["rect"]
-        cz.append(pudlo(sx[0] + 2, sx[2] - 2, y0, y0 + 18, 4, z0 - 4, "B1", nazwa="schowek — front na klik", plan=False))
+        sx, sx_z = k["schowek"]["rect"], k["schowek"]["z"][0]
+        cz.append(pudlo(sx[0] + 2, sx[2] - 2, y0, y0 + 18, sx_z + 4, z0 - 4, "B1", nazwa="schowek — front na klik", plan=False))
         # wkład: szyby S i W, rama, palenisko, drewno
         cz += [pudlo(wx0 + 20, wx1, wy0 + 20, wy1, z0, z0 + 30, "GRAFIT", nazwa="dno wkładu"), pudlo(wx0 + 20, wx1, wy0 + 20, wy1, z1 - 60, z1, "GRAFIT", nazwa="góra wkładu", plan=False),
                pudlo(wx1 - 20, wx1, wy0 + 20, wy1, z0, z1, "GRAFIT", nazwa="ścianka wkładu"), pudlo(wx0 + 20, wx1, wy1 - 20, wy1, z0, z1, "GRAFIT", nazwa="ścianka wkładu")]
@@ -428,7 +430,7 @@ class Model:
                 cz += swiat([walec(0, 0, self.H - 22, self.H, 55, "CZARNY", nazwa="rozeta", plan=False) if "KLOSZ" in o["typ"] else pudlo(-110, 110, -25, 25, self.H - 25, self.H, "CZARNY", r=2, nazwa="rozeta", plan=False)], (*o["xy"], 0), o["rot"])
             out.append(Element(o["id"], "oswietlenie", k["nazwa"], cz, tuple(k["ifc"]), o["pom"], o["typ"], meta=dict(**o, kat=k), rot=o["rot"], xyz=xyz))
         for l in self.inst["led"]:
-            if not l.get("z") or l["id"] in ("J3", "S3", "Ku3", "Ku5", "Ku6"):
+            if not l.get("z") or l["id"] in ("J3", "S3", "Ku5", "Ku6"):
                 continue
             cz = [pudlo(min(a[0], b[0]) - 8, max(a[0], b[0]) + 8, min(a[1], b[1]) - 8, max(a[1], b[1]) + 8, l["z"], l["z"] + 8, "LED", nazwa=f"LED {l['id']}", plan=False, widok=False) for a, b in l["linie"]]
             out.append(Element(l["id"], "oswietlenie", f"Profil LED {l['id']}", cz, ("IfcLightFixture", "USERDEFINED"), l["pom"], meta=l))

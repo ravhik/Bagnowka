@@ -18,7 +18,7 @@ from .ksztalt import pudlo
 NS = uuid.UUID("6f1d3b52-5a0e-4d4b-9a55-ba6a0f0ca001")
 
 
-LED_W = {"SCHODY": "J2", "KW-1": "Ku5", "KK-1": "Ku6", "KK-2": "Ku6", "K-O6": "J3", "K-O5": "S3", "KA-COK": "Ku3", "KC-COK": "Ku3", "S-ZABTV": "S4"}     # profile LED narysowane w elemencie → osobne oprawy w IFC
+LED_W = {"SCHODY": "J2", "KW-1": "Ku5", "KK-1": "Ku6", "KK-2": "Ku6", "K-O6": "J3", "K-O5": "S3", "S-ZABTV": "S4"}     # profile LED narysowane w elemencie → osobne oprawy w IFC
 
 
 def bez_led(id, czesci):

@@ -49,7 +49,7 @@ meble:
   - 500
   - 550
   - W
-  - Szafka nocna płn. WISZĄCA h +0,25…+0,55 (model domu — uproszczenie stojące), 2 szuflady F4, dąb F2, LED SM9N + czujnik PNO-N pod spodem
+  - Szafka nocna płn. WISZĄCA h +0,25…+0,55 (model domu — uproszczenie stojące), 2 szuflady F4, dąb F2, pod spodem gotowa oprawa nocna SM9N z czujnikiem ruchu i światła
   - II
   - na wymiar
   B04:
@@ -61,7 +61,7 @@ meble:
   - 500
   - 550
   - W
-  - Szafka nocna płd. WISZĄCA h +0,25…+0,55 (model domu — uproszczenie stojące), LED SM9S + PNO-S
+  - Szafka nocna płd. WISZĄCA h +0,25…+0,55 (model domu — uproszczenie stojące), pod spodem gotowa oprawa nocna SM9S z czujnikiem
   - II
   - na wymiar
   B05:
@@ -136,5 +136,5 @@ koncepcja_2026_12_18:
     D2: PRZYJĘTA 2026-12-19 (P-146) — drzwi D-1.07 z zawiasami po stronie wsch., wprowadzone do budynek.yaml
     D3: 'PRZYJĘTA 2026-12-26 (P-239) — dębowe lamele h 1300 z LED SM8 za łóżkiem, ściana z boku gładka w kolorze ściany'
     D4: 'PRZYJĘTA 2026-12-26 (P-239) — płyta drewnopodobna za TV w dekorze lameli, halo LED SM7, połączona bokiem z szafą'
-    D5: 'PRZYJĘTA 2026-12-26 — kinkiety z ruchomą głowicą + LED nocny SM9N/S pod szafkami z czujnikami ruchu PNO-N/S (zastępują LN02, PNO02)'
+    D5: 'PRZYJĘTA 2026-12-26 — kinkiety z ruchomą głowicą + pod szafkami; od P-284 gotowe oprawy SM9N/S z własnym czujnikiem ruchu i światła, stałe 230 V'
   bramka_3_propozycje: 'ZATWIERDZONE i w pełni zsynchronizowane w punkty_parter_baza.json (D1–D5, P-211, P-213, P-229 tuby natynkowe, P-231 TS06 i usunięty PN2; 0 błędów KP-01/KP-02/CT)'

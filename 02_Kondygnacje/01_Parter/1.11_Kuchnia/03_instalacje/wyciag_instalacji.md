@@ -18,7 +18,7 @@
 | `GN25` | G | 5177, -11985, 750 | N | R-AUT | RA-Q29 / — | Półwysep od strony hokerów: 2 × 2P+Z + USB-C na panelu tylnym pod nawisem |
 | `GN80` | G | 2655, -9850, 1100 | E | R-AUT | RA-Q09 / — | Blat między oknem a kącikiem: 2 × 2P+Z (czajnik) |
 | `GN81` | G | 4790, -13185, 1100 | N | R-AUT | RA-Q29 / — | Koniec półwyspu na ścianie płd.: 2 × 2P+Z nad blatem (małe AGD) |
-| `KL25` | K | 5790, -9615, 1100 | S | R-AUT | — (SELV 24 V z PS24) / k1→IO1.DI05; k1→PWM1.IN3; k2→PWM1.IN5; k2→IO1.DI15; k3→IO2.DI11; k4→IO1.DI14 | Jedyny włącznik 4-klaw. na ścianie kuchni (stały panel KB-3 18 cm między spiżarnią a piekarnikiem, kolor kaszmirowy F4, bezpośrednio przy wejściu do kuchni; ZS-0 pod schodami gładki dąb bez przycisku): k1 Gotowanie, k2 Nastrój, k3 Osłony N7+N8, k4 Wietrzenie 30 min |
+| `KL25` | K | 5790, -9615, 1100 | S | R-AUT | — (SELV 24 V z PS24) / k1→IO1.DI05; k1→PWM1.IN3; k2→PWM1.IN5; k2→IO1.DI15; k3→IO1.DI21; k4→IO1.DI14 | Jedyny włącznik 4-klaw. na ścianie kuchni (stały panel KB-3 18 cm między spiżarnią a piekarnikiem, kolor kaszmirowy F4, bezpośrednio przy wejściu do kuchni; ZS-0 pod schodami gładki dąb bez przycisku): k1 Gotowanie, k2 Nastrój, k3 Osłony N7+N8, k4 Wietrzenie 30 min |
 | `KL26` | K | 3200, -13185, 1100 | N | R-AUT | — (SELV 24 V z PS24) / k1→IO1.DI05; k1→PWM1.IN3; k2→IO1.DI06; k2→PWM1.IN6 (k1 równolegle z KL25.k1) | Włącznik 2-klaw. przy drzwiach tarasowych O7 (strona klamki): k1 Gotowanie jak KL25.k1, k2 wyłącz kuchnię |
 | `KN-1.11` | H | 2635, -12830, 2450 | E | R-AUT | RA-Q25 / przekaźnik prądowy PP-OK (próg 0,15 A na C095) → siłownik; stan → IO1.DI13 | Nawiew kompensacyjny okapu Ø160 z przepustnicą, otwierany razem z okapem |
 | `KT10` | T | 2430, -10970, 2240 | E | SATEL | — (SATEL) / Z10 | O1 jest oknem stałym — kontaktron zbędny; w puszce akustyczna czujka zbicia szkła na tym samym przewodzie (P-32) |
@@ -28,7 +28,7 @@
 | `Ku1c` | L | 3000, -10970, 2800 | SUFIT | R-AUT | RA-Q02 / IO1.DO01 (Ku1) | Tuba natynkowa, wys. ok. 120 mm. Linia blatu; oś zlewu 80 = oś okna O1 |
 | `Ku1d` | L | 3000, -10030, 2800 | SUFIT | R-AUT | RA-Q02 / IO1.DO01 (Ku1) | Tuba natynkowa, wys. ok. 120 mm. Linia blatu przy zmywarce; 3 cm poza klapą szafek kącika kawowego |
 | `Ku2` | L | 5058, -11985, 1710 | N | R-AUT | RA-Q03 / PWM1.CH6 (Ku2) | Smukła lampa 140 cm w osi i w środku blatu; spód 80 cm nad blatem; 24 V — ściemnianie w R-AUT/PWM1 |
-| `Ku3` | L | 3261, -9640, 60 | S | R-AUT | RA-Q03 / PWM1.CH4-5 (A) | LED w cokole ciągu zach. i półwyspu od strony przejścia — światło nocne, podświetlona posadzka przejścia |
+| `Ku3` | L | 5200, -13185, 860 | N | R-AUT | RA-Q03 / PWM1.CH4 (A) | LED pod blatem lady barowej, przy panelu od strony hokerów, 1,8 m, profil z kloszem opalowym |
 | `Ku4a` | L | 4200, -10070, 2800 | SUFIT | R-AUT | RA-Q01 / IO1.DO13 (Ku4) | Tuba natynkowa, wys. ok. 120 mm. Oś komunikacji y −10,07, rytm 1,50 m; 0,46 m przed frontami piekarnika i lodówki; w jednej linii z wywiewem 1.11 (x 4,20) |
 | `Ku4b` | L | 5700, -10070, 2800 | SUFIT | R-AUT | RA-Q01 / IO1.DO13 (Ku4) | Tuba natynkowa, wys. ok. 120 mm. Oś komunikacji, rytm 1,50 m — przy wejściu z płn. i końcu półwyspu |
 | `Ku6` | L | 2830, -9346, 1552 | E | R-AUT | RA-Q03 / PWM1.CH7 (A) | LED w spodzie szafek nad kącikiem kawowym, profil wpuszczany przy froncie, 91 cm, klosz opalowy |

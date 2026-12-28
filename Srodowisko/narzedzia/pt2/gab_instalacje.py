@@ -194,7 +194,7 @@ RHO = 0.0225                                          # Ω·mm²/m (obwody.py)
 ZS0 = 0.5                                             # pętla zwarcia do RPral [Ω] — założenie jak w obwody.py; zmierzyć
 IZ = {1.5: 16.5, 2.5: 23.0}                           # sposób B2, PVC, 30 °C (references/normy.md)
 OBWODY = [  # id, szyna/faza, zabezpieczenie, RCD, przewód, odbiory 1.04, P [kW] w 1.04, granica ΔU [%], status
-    ("RPral-Q01", "B1 / L1", "RCBO B10", "RCBO 30 mA typ A (P-227)", "YDYp 3×1,5", "G1 przez DIM2, LN01, LN01b, GN8a (lampka)", .14, 2, "istniejący (oświetlenie 1.01–1.04)"),
+    ("RPral-Q01", "B1 / L1", "RCBO B10", "RCBO 30 mA typ A (P-227)", "YDYp 3×1,5", "G1 przez DIM2, LN01, GN8a (lampka)", .14, 2, "istniejący (oświetlenie 1.01–1.04)"),
     ("RPral-Q02", "B1 / L2", "RCBO B6", "RCBO 30 mA typ A (P-227)", "H07V-K 1,5 → zasilacz LZ1 24 V; dalej YDYp 3×2,5 (24 V DC)", "G5 LED witryny 35 W (zasilacz 60 W po karniszach G3)", .04, 3, "istniejący (zasilacze LZ1)"),
     ("RPral-Q08", "B1 / L1", "B16", "P2: RCD 40 A 30 mA typ A", "YDYp 3×2,5", "GN7 (4), GN8, GN8b, GN51 (3), GN53 — 10 gniazd, 5 punktów", 2.0, 4, "istniejący, tylko gabinet"),
     ("RPral-Q09", "B1 / L1", "B10", "P3: RCD 40 A 30 mA typ A", "YDYp 4×1,5", "napędy żaluzji N1, N2", .30, 4, "istniejący (napędy N1–N4)"),
@@ -227,7 +227,6 @@ KABLE = [
     ("C452", "YDYp 3×2,5 (24 V DC)", "RPral/LZ1, PWM2.CH8", "G5", "E0–E1", _do("G5", *_E, (14050, _P["G5"][1])), "RPral-Q02", "przejęty po G3a"),
     ("C470", "YDYp 3×1,5", "RPral/IO1.DO11", "G6", "E0–E1", _do("G6", *_E, (14050, _P["G6"][1])), "RPral-Q01", "NOWY"),
     ("C387", "YDYp 3×1,5", "RPral/IO1.DO07", "LN01", "E0–E3", _do("LN01", *_E, (15130, YE)), "RPral-Q01", "nowa trasa"),
-    ("C471", "YDYp 3×1,5", "RPral/IO1.DO07", "LN01b", "E0–E1", _do("LN01b", *_E, (14050, _P["LN01b"][1])), "RPral-Q01", "NOWY"),
     ("C472", "YDYp 3×1,5", "RPral/IO1.DO09", "GN8a", "E0–E2", _do("GN8a", *_E, (14050, -7150), (17540, -7150), (17540, _P["GN8a"][1])), "RPral-Q01", "NOWY"),
     ("C026", "YDYp 3×2,5", "RPral-Q08", "GN7", "E0–E1", _do("GN7", *_E, (14050, -3900), (_P["GN7"][0], -3900)), "RPral-Q08", "nowa trasa"),
     ("C027", "YDYp 3×2,5", "RPral-Q08", "GN8", "E0–E2", _do("GN8", *_E, (14050, -7150), (17540, -7150), (17540, _P["GN8"][1])), "RPral-Q08", "nowa trasa"),
@@ -308,7 +307,7 @@ WYJSCIA = [  # moduł, zacisk, funkcja, punkt, kabel, obwód / zasilanie
     ("IO1", "DO06", "lustro klawiszy KL3.k1 i KL4.k1 → wejście SW1 ściemniacza DIM2", "G1", "wewn.", "Q01"),
     ("DIM2", "O1", "oprawa centralna G1, ściemnianie 230 V (trailing edge — wg karty oprawy)", "G1", "C023", "Q01"),
     ("DIM2", "O2", "rezerwa", "—", "—", "—"),
-    ("IO1", "DO07", "oprawa nocna LN01 i LED cokołów LN01b", "LN01, LN01b", "C387, C471", "Q01"),
+    ("IO1", "DO07", "oprawa nocna LN01", "LN01", "C387", "Q01"),
     ("IO1", "DO09", "gniazdo lampki GN8a", "GN8a", "C472", "Q01"),
     ("IO1", "DO10", "zezwolenie drukarki → cewka K-3D (przez styk NC SATEL OUT12)", "GN3D", "C477", "24 V SELV"),
     ("IO1", "DO11", "LED halo zabudowy TV, zasilacz G6 w komodzie M3", "G6", "C470", "Q01"),
@@ -330,7 +329,7 @@ WEJSCIA = [  # moduł, zacisk, źródło, żyła kabla, funkcja lokalna
     ("IO3", "DI02", "KL3-ROL.k3", "C025", "para 3 kolor", "O3 (N1) w dół / stop; przytrzymanie: lamele"),
     ("IO3", "DI03", "KL3-ROL.k2", "C025", "para 4 biała", "O4 (N2) w górę / stop; przytrzymanie: lamele"),
     ("IO3", "DI04", "KL3-ROL.k4", "C025", "para 4 kolor", "O4 (N2) w dół / stop; przytrzymanie: lamele"),
-    ("IO1", "DI12", "CZ11", "C386", "para 2 biała", "ruch nocą: LN01 + LN01b na 2 min"),
+    ("IO1", "DI12", "CZ11", "C386", "para 2 biała", "ruch nocą: LN01 na 2 min"),
     ("IO1", "DI13", "K-3D styk pomocniczy", "wewn.", "—", "stan zasilania drukarki; zanik zasilania kasuje zezwolenie DO10"),
     ("RPral/IO2", "RS-485", "TH08", "C475", "pary 2 i 3 (A/B tam, A/B powrót)", "CO2, wilgotność, temperatura; punkt rosy przy chłodzeniu"),
     ("LS02", "Z1", "TS04", "C426", "para 1", "temperatura strefy; siłowniki CO02.03 i CO02.04"),
@@ -409,7 +408,7 @@ def _wpis(p):
     szafa = "RACK" if pid.startswith("LAN") else "SATEL" if pid.startswith(("DET", "KT")) else "LS02" if pid == "TS04" else "lokalnie" if pid == "HD04" else "RPral"
     obw = obw or {"RACK": "—", "SATEL": "— (SATEL)", "LS02": "— (24 V z LS)", "lokalnie": "—", "RPral": "— (SELV 24 V z PS24)"}[szafa]
     st = {"KL3": "k1→IO1.DI04; k2→IO1.DI10 + PWM2.IN6", "KL3-ROL": "k1→IO3.DI01; k2→IO3.DI03; k3→IO3.DI02; k4→IO3.DI04", "KL4": "k1→IO1.DI05; k2→IO1.DI11 + IO3.DI10 + PWM2.IN7",
-          "G1": "DIM2.O1 (SW1 ← IO1.DO06)", "G5": "PWM2.CH8", "G6": "IO1.DO11", "LN01": "IO1.DO07", "LN01b": "IO1.DO07", "GN8a": "IO1.DO09", "GN3D": "K-3D ← IO1.DO10 i SATEL OUT12 (NC)", "CZ11": "IO1.DI12",
+          "G1": "DIM2.O1 (SW1 ← IO1.DO06)", "G5": "PWM2.CH8", "G6": "IO1.DO11", "LN01": "IO1.DO07", "GN8a": "IO1.DO09", "GN3D": "K-3D ← IO1.DO10 i SATEL OUT12 (NC)", "CZ11": "IO1.DI12",
           "N1": "IO3.DO01 ZAŁ / DO02 KIER", "N2": "IO3.DO03 ZAŁ / DO04 KIER", "TH08": "RPral/IO2 RS-485", "TS04": "→ LS02 strefa Z1 (sterujący)", "DET09": "Z42", "KT03": "Z03", "KT04": "Z04",
           "HD04": "przepust ekran ↔ komoda M3"}.get(pid, "SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)" if pid.startswith("LAN") else "—")
     uw = "WIATR → podnieś i blokuj; klawisze KL3-ROL; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s" if pid in ("N1", "N2") else \
@@ -422,7 +421,6 @@ OPRAWY = {  # id: [pom, opis, lm, W, CCT, CRI, IP, ster, obwód, uzasadnienie]
     "G5": ["1.04", "profil LED witryny (6 półek)", "3000", "35,0", "4000 K", "≥ 95", "IP20", "PWM2.CH8", "RPral-Q02", "LED pod półkami witryny LEGO; 24 V z zasilacza LZ1"],
     "G6": ["1.04", "profil LED halo zabudowy TV", "1800", "20,0", "2700 K", "≥ 90", "IP20", "IO1.DO11", "RPral-Q01", "Krawędź górna i płd. zabudowy TV; zasilacz 24 V 30 W w komodzie M3 (reguła D2-B)"],
     "LN01": ["1.04", "nocna dopuszkowa", "40", "1,0", "2700 K", "—", "IP20", "IO1.DO07", "RPral-Q01", "W ramce z GN53 przy drzwiach, h 0,30 — droga nocna (CZ11)"],
-    "LN01b": ["1.04", "profil LED cokołów komody i witryny", "900", "10,0", "2700 K", "≥ 90", "IP20", "IO1.DO07", "RPral-Q01", "LED nocny w cofniętym cokole; zasilacz 24 V 30 W w komodzie M3 (reguła D2-B)"],
 }
 
 
@@ -433,7 +431,7 @@ def zapisz_baze():
     raw = f.read_bytes().decode("utf-8")
     nl = "\r\n" if "\r\n" in raw else "\n"
     d = json.loads(raw)
-    usun = {u[0] for u in D.USUNIETE} | {"G3a", "G3b"}
+    usun = {u[0] for u in D.USUNIETE} | {"G3a", "G3b", "LN01b"}
     nowe = {p[0]: _wpis(p) for p in D.PUNKTY if p[2] != "nawiew"}
     obce = [k for k in nowe if k in d["punkty"] and d["punkty"][k][0] != "1.04"]
     assert not obce, f"ID zajęte w innym pokoju: {obce}"
@@ -466,7 +464,7 @@ def zapisz_baze():
                                                      (r"uwagi: .*", f"uwagi: Gabinet pętla {p['nazwa'].split()[0]} — ślimak wg IS-1.04, wejście progiem D-1.04, {str(round(p['l_min'], 2)).replace('.', ',')} l/min; cała posadzka, także pod meblami; przy oknie do podłogi 8 rur co 50; dojście do CO02 w 1.02 i 1.03 do uzgodnienia z pralnią")])
     sh = "elektryka_sh.yaml"
     blok(sh, "- szafa: RPral\n  modul: RPral/IO1", [(r"zajetosc: .*?\n", "zajetosc: DI 14/32 • DO 10/32\n"), (r"rez_pct: [\d.]+", "rez_pct: 56.2"),
-                                                  (r"zakres: .*", "zakres: K1 wiatrołap, K4 korytarz, KN-P1/P2, Pr1 pralnia; 1.04 — DO06 G1 (SW1 DIM2), DO07 LN01/LN01b, DO09 GN8a, DO10 K-3D, DO11 G6; DI09 SATEL PIR02, DI10–DI13 gabinet, DI14 BOOST pralni")])
+                                                  (r"zakres: .*", "zakres: K1 wiatrołap, K4 korytarz, KN-P1/P2, Pr1 pralnia; 1.04 — DO06 G1 (SW1 DIM2), DO07 LN01, DO09 GN8a, DO10 K-3D, DO11 G6; DI09 SATEL PIR02, DI10–DI13 gabinet, DI14 BOOST pralni")])
     blok(sh, "- szafa: RPral\n  modul: RPral/IO3", [(r"zajetosc: .*?\n", "zajetosc: DI 10/32 • DO 14/32\n"), (r"rez_pct: [\d.]+", "rez_pct: 56.2"),
                                                   (r"zakres: .*", "zakres: Napędy N1/N2 (gabinet, DI01–DI04 osobno dla O3 i O4, DI10 Dobranoc), N3/N4 (sypialnia), DI09 WIATR, DI11 zrzut B2")])
     blok(sh, "- szafa: RPral\n  modul: RPral/PWM2", [(r"zajetosc: .*?\n", "zajetosc: CH 4/8 • IN 4/8\n"), (r"rez_pct: [\d.]+", "rez_pct: 50.0"), (r"zakres: .*", "zakres: K2 lustra 1.01 (CH1-2), Ł2 lustro 1.05 (CH3), G5 witryna 1.04 (CH8); IN1 KL1, IN5 MW1, IN6–7 gabinet")])

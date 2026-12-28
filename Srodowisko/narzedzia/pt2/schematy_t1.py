@@ -147,10 +147,10 @@ def hydraulic():
 def electric():
     begin('IE2-1.14','Sterowanie i zasilanie   /   zależności','Elektryka i Smart Home')
     row(0,'Rozdzielnica na zachodzie   /   A i B to pola obudowy, N i B1/B2 to nazwy szyn zasilania z rev2',[
-        'RG • 576 M / 2 × 12 × 24, zajęte 393 M (31,8%)',
+        'RG • 576 M / 2 × 12 × 24, zajęte 346 M (39,9% wolne)',
         'RG-E / źródła, pomiary, ochrona i zrzut',
-        'RG-A / 2 IO (scalone), 3 PWM, DC-UPS',
-        'R-AUT / 2 IO, 2 PWM, 4 DIM, DC-UPS',
+        'RG-A / 2 IO, DC-UPS',
+        'R-AUT / 1 IO, 2 PWM, 3 DIM, DC-UPS',
         'SATEL + KD / jedna obudowa stalowa przy RG'],grey,'E-SILA','x|x|x|x')
     row(1,'Tor pompy   /   B1 z EPS, bez dopuszczenia grzałki oporowej na zasilaniu awaryjnym',[
         'RG-E • B1 / RG-Q31, C16 wg rev2 do oceny',
@@ -185,18 +185,18 @@ def electric():
         'INTEGRA 128 Plus / OUT7 zamknij, OUT8 otwórz',
         'Sterownik W7 / zabezpieczony bufor i blokady',
         'W7 / do 15 s, ręczne odcięcie',
-        'Dwie krańcówki / Z49 i RA IO2.DI07/08'],aqua,'T-SSWIN','linie|SAT|styk|T1-06|C120')
+        'Dwie krańcówki / Z49 i RG IO2.DI12/13'],aqua,'T-SSWIN','linie|SAT|styk|T1-06|C120')
     row(6,'Alarm, pożar i kontrola dostępu   /   osobne funkcje, niezależne przekaźniki INT-ORS, wyjścia logiczne wg tabeli 20',[
         'RG-Q36 • B1 / SAT-AC, C341, trafo 75 VA',
         'Zasilanie SAT / 17 Ah po bilansie, test 12 h',
         'SY01 i SY02 / OUT1–3, bez napędu W7',
-        'PIR02, PIR06, PIR07 / ORS 1, 3 i 4 do RPral i RP1; KT09 / ORS 6 do IO2',
+        'PIR02, PIR06, PIR07 / ORS 1, 3 i 4 do RPral i RP1; KT09 / ORS 6 do RA IO1',
         'DET01–08 • 24 h / ORS 2 do HV02 przez C433',
         'T1-KD / osobny bufor, C292 i C293'],violet,'T-SSWIN','20 V AC|x|x|x|x')
     row(7,'Autonomia   /   test z odłączonym serwerem, Internetem i siecią LAN',[
         'L0 • PG2 / Ł-T1 bez sterownika, RA-Q02',
         'L1 • PG1 / CZ5 → RA IO1.DI10 → DO05',
-        'LS01 w 1.15 / czujniki → RA IO1 → 8 × NO',
+        'LS01 w 1.15 / czujniki → RG IO2 → 8 × NO',
         'Blokada chłodu / punkt rosy i zawór NC',
         'Rejestracja / kamery i NVR w VLAN 40',
         'HA i MQTT / osobny host SSD, kopia na NAS'],aqua,'T-AUTOMATYKA','x|x|x|x|x')

@@ -26,7 +26,6 @@ ciagi:
     korpus: {gl: 560, z: [100, 890]}
     front: F1
     cokol: COK
-    led_cokol: Ku3
     moduly:
       - {id: KA-1, nr: "01", x: 0, szer: 600, uklad: S3, opis: "Szafka 60 przy płycie (płd.) — 3 szuflady", zawartosc: [{co: "garnki wysokie, durszlak", wklad: garnki}, {co: "patelnie i pokrywki w przegrodach", wklad: patelnie}, {co: "przyprawy i oleje (leżące), chochle, szczypce", wklad: przyprawy}]}
       - {id: KA-2, nr: "02", x: 600, szer: 600, uklad: S2, opis: "Szafka 60 pod płytą — 2 szuflady", agd: K-PLYTA, plecy_do: 790, zawartosc: [{co: "brytfanny, garnki żeliwne", wklad: garnki}, {co: "garnki codzienne (do 31 cm, luz 6,5 cm pod blatem dla płyty)", wklad: garnki}]}
@@ -110,7 +109,6 @@ ciagi:
     korpus: {gl: 560, z: [100, 890]}
     front: F1
     cokol: COK
-    led_cokol: Ku3
     moduly:
       - {id: KC-1, nr: "20", x: 0, szer: 780, uklad: S3, opis: "Półwysep — szafka 78, 3 szuflady", zawartosc: [{co: "talerze płaskie i głębokie w kołkach", wklad: talerze}, {co: "miseczki, kubki dzieci, śniadaniówki", wklad: miski}, {co: "sztućce codzienne", wklad: sztucce}]}
       - {id: KC-2, nr: "20", x: 780, szer: 780, uklad: S3, opis: "Półwysep — szafka 78, 3 szuflady", zawartosc: [{co: "szkło: szklanki, dzbanki", wklad: szklanki}, {co: "naczynia do serwowania, salaterki", wklad: naczynia}, {co: "sztućce na gości, serwetki, świeczki", wklad: sztucce}]}

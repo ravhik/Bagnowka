@@ -24,14 +24,7 @@ punkty:
     obwod: RP1-Q01
     ster: stałe (czujnik meblowy)
     kabel: [C145, 'YDYp 3×1,5', '10']
-    funkcja: Szafa • kontaktron lokalny i zasilacz 30 W
-  P2.02.2:
-    xyz: [4330, -5135, 93]
-    grupa: L
-    obwod: RP1-Q02
-    ster: PWM1.CH3
-    kabel: [C355, 'YDYp 3×2,5 (24 V DC)', '16']
-    funkcja: Akcent LED pod cokołem D04 • długość wg PD09
+    funkcja: Szafa • system szafkowy LED z kontaktronem; zasilacz 30 W na wieńcu szafy za zdejmowaną blendą górną
   LN03:
     xyz: [7665, -6830, 300]
     grupa: L
@@ -45,18 +38,18 @@ punkty:
     xyz: [7665, -6400, 1100]
     grupa: K
     obwod: — (SELV 24 V z PS24)
-    ster: k1→IO1.DI03; k2→PWM1.IN1
+    ster: k1→IO1.DI03; k2→IO1.DI12
     kabel: [C148, U/UTP Cat.6, '9']
-    funkcja: 'Stacja 2-klaw. przy łóżku: k1 P02.1, k2 P2.02.2'
+    funkcja: 'Stacja 2-klaw. przy łóżku: k1 P02.1, k2 nocna LN03'
     bylo_PD09: [7665, -6310, 700]
     cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   KL17:
     xyz: [5190, -8304, 1100]
     grupa: K
     obwod: — (SELV 24 V z PS24)
-    ster: k1→IO1.DI04; k2→PWM1.IN2
+    ster: k1→IO1.DI04; k2→IO1.DI13
     kabel: [C149, U/UTP Cat.6, '9']
-    funkcja: Stacja 2-klaw. • szyna i akcent
+    funkcja: Stacja 2-klaw. • szyna i nocna LN03
     bylo_PD09: [5220, -8304, 1050]
     cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   PNO03:
@@ -178,7 +171,7 @@ projekt:
   temat: Pracownia artystyczna i kącik chillout w odcieniach fioletu
   wykonczenie: 'Kotkowa tapeta 3686 × 2500 w lawendzie i śliwce, do H 1215 spokojny dół. Szafa 3-mod. D02 i komoda D04 biały mat, uchwyty szampański mosiądz. Blaty, półka i rama łóżka w jasnym dębie jak podłoga. Oparcia D10/D11 wrzosowy fiolet, wielka poducha D12 głęboki fiolet, fotel D08 szary. Szyna sufitowa biała.'
   scenariusz: 'Prace plastyczne i malowanie na L-blacie D03/D04 z szufladami na formaty A3, wystawka na półce galeryjnej. Relaks i czytanie przy oknie O8 na wielkiej poduszce podłogowej D12 (Ø92 × 26). Szafa D02: 2×840 z 4 szufladami (półki i wieszak) + 580 pełnej wysokości na długie sukienki.'
-  sterowanie: 'KL17 przy drzwiach i KL16 przy łóżku: szyna biała P02.1 i LED cokołu D04. PNO03 → LN03 nocne. Lampka stojąca na D07 zasilana z GN37 (bez wiercenia tapety). GN62 przy oknie i poduszce D12. Wszystkie gniazda H 300, włączniki H 1100.'
+  sterowanie: 'KL17 przy drzwiach i KL16 przy łóżku: szyna biała P02.1 i oprawa nocna LN03. PNO03 → LN03 nocne. Lampka stojąca na D07 zasilana z GN37 (bez wiercenia tapety). GN62 przy oknie i poduszce D12. Wszystkie gniazda H 300, włączniki H 1100.'
   koordynacja: 'Nawiew N-2.02 przesunięty 60 cm na zachód (P-238), poza TS12 i łóżkiem. Luźna wielka poducha D12 przy oknie O8 nie blokuje pętli CO03.02 ani dolnego pola O8 (H 900). D02 kotwić do ściany po pomiarze wnęki. GN36 i LAN04 pod blatem na H 300.'
   widok: Zachód • pracownia i poducha D12
   elementy: [D03, D05, D08, D12]

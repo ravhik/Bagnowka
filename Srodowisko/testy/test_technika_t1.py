@@ -92,16 +92,16 @@ class Equipment(unittest.TestCase):
         from elektryka_t1 import channels,contacts,panels,led_budget
         din=distribution()[0]
         self.assertEqual(len(panels(din)),105)
-        self.assertEqual(len(contacts()),64)
+        self.assertEqual(len(contacts()),48)
         clone=channels()
-        clone.append(['RG/IO1','DO16','dodatkowy odbiornik','test'])
+        clone.append(['RG/IO1','DO23','dodatkowy odbiornik','test'])
         with self.assertRaisesRegex(ValueError,'COM'):contacts(clone)
-        self.assertEqual(sum(r[3] for r in led_budget()),104)
+        self.assertEqual(sum(r[3] for r in led_budget()),84)
         self.assertTrue(all(r[-2]<3 for r in led_budget()))
 
     def test_rezerwy(self):
         din,ports,loads=distribution()
-        self.assertEqual(loads['RG'],(393,576))
+        self.assertEqual(loads['RG'],(346,576))
         self.assertEqual(loads['RACK'],(15,22))
         self.assertEqual(loads['PoE W'],(249,600))
         self.assertEqual(loads['SAT Z'],(50,72))
@@ -143,10 +143,10 @@ class Equipment(unittest.TestCase):
 
     def test_wyrownanie_swiatla(self):
         c=deepcopy(C)
-        c['pwm_t1']['R-AUT/PWM2']['kanaly'].extend(['inne','nowe'])
+        c['pwm_t1']['R-AUT/PWM2']['kanaly'].extend(['a','b','c','d'])
         with self.assertRaisesRegex(ValueError,'PWM'):distribution(c)
         c=deepcopy(C)
-        c['przydzial_t1']['R-AUT/DIM4'][2]='IO1.DO09'
+        c['przydzial_t1']['R-AUT/DIM2'][1][2]='IO1.DO09'
         with self.assertRaisesRegex(ValueError,'DIM'):distribution(c)
 
     def test_rama_sat(self):

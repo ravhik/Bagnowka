@@ -37,7 +37,7 @@ import src as OG  # noqa: E402
 MURY = unary_union([b.buffer(15, join_style=2) for k, _, w, b in OG.sciany_parteru()])
 POMIN_MUR = ('dywan', 'led', 'frez', 'plecy')
 POMIN_3D = ('dywan', 'led', 'frez')
-CZESCI = {'WIT': ('WIT-', 'G5-', 'CAR', 'SMN-W'), 'KOM': ('KOM-', 'SMN-K', 'DRK', 'AMS'), 'BRK': ('BRK-',), 'SOF': ('SOF-',),
+CZESCI = {'WIT': ('WIT-', 'G5-', 'CAR'), 'KOM': ('KOM-', 'DRK', 'AMS'), 'BRK': ('BRK-',), 'SOF': ('SOF-',),
           'PTV': ('PTV-', 'G6-')}                           # części zabudowy (korpus z częściami nie jest porównywany)
 # świadome kolizje skrzydeł: stoliczek / szafka nocna przy oknie O3 (wytyczna inwestora rev. 1) — lekkie, przesuwane przy otwarciu
 # na oścież; uchył bez kolizji
@@ -124,7 +124,7 @@ kp = KP.sprawdz([(p[0], p[3], p[4], p[5]) for p in D.PUNKTY if p[2] != 'nawiew']
 oczekuj(f'G-05 KP-01/KP-02 dla {len(D.PUNKTY)} punktów', not kp, kp)
 
 # G-06: łączniki, czujniki ścienne i gniazda ogólne — nie za meblem (rzut punktu 60 mm przed ścianę nie trafia w mebel na jego wysokości)
-SWIADOME = {'GN7': 'za biurkiem — listwa w koszu kablowym', 'LAN01': 'za biurkiem', 'LN01b': 'w cokole komód (zasilacz LED)', 'G5': 'za wieńcem witryny',
+SWIADOME = {'GN7': 'za biurkiem — listwa w koszu kablowym', 'LAN01': 'za biurkiem', 'G5': 'za wieńcem witryny',
             'G6': 'w komodzie M3 (zasilacz LED za rewizją)', 'GN3D': 'we wnęce drukarki M1 (dostępne)', 'GN8a': 'za stoliczkiem — wtyczka lampki', 'GN8b': 'za stoliczkiem — gniazdo stałe',
             'GN51': 'w wycięciu zabudowy za TV', 'LAN08': 'w wycięciu zabudowy za TV', 'HD04': 'w wycięciu zabudowy za TV'}
 E = D.elementy('dzien')

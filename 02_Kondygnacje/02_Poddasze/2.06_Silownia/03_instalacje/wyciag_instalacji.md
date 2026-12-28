@@ -4,16 +4,13 @@ Wygenerowano z danych pokoju i PW IS. Propozycja do uzgodnień. X/Y w mm od osi 
 
 ## Elektryka, automatyka i teletechnika
 
-KL23 • Si1a+Si1b, Si2, PDLC. Ciąg Si1a biegnie bez przerw od drzwi przez całą salę; Si1b doświetla strefę ciężarów przy lustrze (razem 12 × GU10, bez Si1c). CZ-PD6 w osi kalenicy. GN43 za bieżnią, GN66 obok ATX.
+KL23 • k1 Si1a+Si1b, k2 PDLC. Ciąg Si1a biegnie bez przerw od drzwi przez całą salę; Si1b doświetla strefę ciężarów przy lustrze (razem 12 × GU10, bez Si1c). CZ-PD6 w osi kalenicy. GN43 za bieżnią, GN66 obok ATX.
 
 | ID | X | Y | H | Obwód | Sterowanie | Kabel | Typ | Baza m | Funkcja |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Si1a | 12830 | -13950 | 2650 | RP1-Q03 | IO2.DO05 | C176 | YDYp 3×1,5 | 12 | SLV 1F • 7 × GU10 7 W • jeden ciąg od drzwi przez całą długość sali (5,40 m) |
 | Si1b | 14050 | -14925 | 2650 | RP1-Q03 | IO2.DO05 | C177 | YDYp 3×1,5 | 5 | SLV 1F • 5 × GU10 7 W • równoległy ciąg nad strefą ciężarów przy lustrze (3,45 m) |
-| Si2a | 10410 | -13760 | 98 | RP1-Q02 | PWM2.CH2 | C178 | YDYp 3×2,5 (24 V DC) | 13 | Akcent w meblu • długość wg PD09 |
-| Si2b | 10570 | -15490 | 122 | RP1-Q02 | PWM2.CH2 | C357 | YDYp 2×2,5 (24 V, mostek) | 3 | Akcent w meblu • długość wg PD09 |
-| Si2c | 10410 | -12930 | 98 | RP1-Q02 | PWM2.CH2 | C358 | YDYp 2×2,5 (24 V, mostek) | 10 | Akcent w meblu • długość wg PD09 |
-| KL23 | 11700 | -10947 | 1100 | — (SELV 24 V z PS24) | k1→IO2.DI06; k2→PWM2.IN3; k3→IO2.DI07 | C182 | U/UTP Cat.6 | 7 | Stacja 3-klaw.: k1 Si1, k2 Si2, k3 PDLC W18 |
+| KL23 | 11700 | -10947 | 1100 | — (SELV 24 V z PS24) | k1→IO2.DI06; k2→IO2.DI07 | C182 | U/UTP Cat.6 | 7 | Stacja 2-klaw.: k1 Si1, k2 PDLC W18 |
 | GN44 | 13350 | -17155 | 1450 | RP1-Q09 | — | C180 | YDYp 3×2,5 | 15 | RTV: 2 × 2P+Z (pierwszy zestaw) |
 | GN66 | 15550 | -17155 | 300 | RP1-Q09 | — | C403 | YDYp 3×2,5 | 4 | Siłownia (wschód): 2 × 2P+Z obok ATX T04 |
 | GN67 | 10125 | -14085 | 300 | RP1-Q09 | — | C404 | YDYp 3×2,5 | 7 | Podwójne naprzeciw RTV |
@@ -23,7 +20,8 @@ KL23 • Si1a+Si1b, Si2, PDLC. Ciąg Si1a biegnie bez przerw od drzwi przez cał
 | W17 | 14085 | -12832 | 2240 | z AC-Z | — | C183 | H07RN-F 4G1,5 od AC-Z + rury Cu w otulinie | 8 | Split na SP07 nad lustrem. Kierownica wzdłuż przejścia. Rury i skropliny według IS-K2. |
 | N9 | 12840 | -17200 | 2070 | RP1-Q03 | RP1/IO2.DO07 → W18 | C184 | — | — | Folia PDLC w glifie O9 (mleczna po wyłączeniu, przezierna po załączeniu) |
 | TS16 | 11260 | -10947 | 1500 | — (24 V z LS) | → LS03 strefa Z5 (sterujący) | C411 | YTKSY 2×2×0,8 | 6 | Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z5 (2.06) [rev2] |
-| TH04 | 11390 | -10947 | 1500 | — | RP1/IO2 RS-485 | C286 | U/UTP Cat.6 | 9 | Czujnik CO₂/RH/T (NDIR) Modbus RTU 24 V • identyfikować przez PD/TH04 |
+| KOM-D | 13020 | -11700 | 1500 | — | — | C490 | pusta rura Ø32 z pilotem | pomiar | Puszka rewizyjna w osłonie komina T17: rura z salonu (KOM-R) i dalej na dach, pod wentylator spalin na wylocie komina, gdyby kiedyś był potrzebny (P-287). Sam wentylator nie może stać w siłowni. |
+| TH04 | 11390 | -10947 | 1500 | — | RP1/IO2 RS-485 | C286 | U/UTP Cat.6 | 9 | Czujnik RH/T Modbus RTU 24 V, bez CO₂ (P-285) • identyfikować przez PD/TH04 |
 | OKD04 | 16213 | -14579 | 1945 | — (SATEL) | Z20 | C256 | YTKSY 2×2×0,5 | 31 | Kontakt okna dachowego O10, zobacz widok dachu A03 na E07. |
 | LAN07 | 13530 | -17155 | 1450 | — | SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby) | C217 C218 | U/UTP Cat.6 | 31 | RTV, dwa niezależne porty. |
 | HD03 | 13650 | -17155 | 1450 | — | przepust ekran ↔ wylot pod TV | C219 | Peszel Ø50 z pilotem | 3 | Przepust TV za ekranem T15 |

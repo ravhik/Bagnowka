@@ -66,10 +66,11 @@ schody:
 kominek:
   zabudowa: [11525, -12613, 13445, -11794]     # x 11,525…13,445; tył = lico ściany WC
   lawa: {z: [0, 420], wysuniecie: 0}
+  wneka: {z: [0, 120], gl: 120, boki: [S, W]}   # P-287: podcięcie przy posadzce, wrażenie uniesionej bryły; pod krawędzią LED S5; stalowa rama cofnięta za wnękę
   wklad: {rect: [11525, -12613, 12275, -12043], z: [420, 1050], szyba: [S, W], opis: "wkład narożny 75 × 57 szczelny, 4–6 kW, powietrze Ø120 spod posadzki"}
   polka: {z: [1050, 1090], wysuniecie: 60, dl: [11525, 13445]}
   drewno: {rect: [12420, -12613, 13020, -12263], z: [420, 1050], opis: "wnęka na drewno 60 × 63 × 35"}
-  schowek: {rect: [13080, -12613, 13400, -12313], z: [0, 420], opis: "schowek na szczotkę i szufelkę (front na klik)"}
+  schowek: {rect: [13080, -12613, 13400, -12313], z: [120, 420], opis: "schowek na szczotkę i szufelkę (front na klik)"}
   czopuch: {os: [13260, -12049], uwagi: "komin 36 × 50; TK01 nad czopuchem"}
 
 posadzki:

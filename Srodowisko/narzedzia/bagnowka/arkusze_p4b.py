@@ -240,8 +240,8 @@ def _schemat(r, x, y):
         r.pt(t, xx + 1.4, yy + (3.5 if t2 else 2.3), 2.0, gr=True)
         if t2:
             r.pt(t2, xx + 1.4, yy + .9, 1.7)
-    K = [("KL25.1 + KL26.1", "krótko", "IO1.DI05", "IO1.DO01, DO13", "Ku1 blat, Ku4 główne", "230 V, przekaźnik"), ("Gotowanie", "ten sam styk", "PWM1.IN3", "PWM1.CH6", "Ku2 półwysep", "przytrzymanie: wszystko wył."), ("KL25.2 Nastrój", "krótko", "PWM1.IN5", "PWM1.CH4–5, 7", "Ku6, Ku3 30 %", "J1 dołącza przez HA"), ("", "przytrzymanie", "IO1.DI15", "IO1.DO09", "J1 nad stołem", "ściemnianie"),
-         ("KL25.3 Osłony", "krótko", "IO2.DI11", "IO2.DO05–08", "N7 + N8 góra / dół", "w ruchu: stop"), ("KL25.4 Wietrzenie", "krótko", "IO1.DI14", "IO1.DO15", "rekuperator 30 min", "przytrzymanie: koniec"), ("KL26.2", "krótko", "IO1.DI06", "IO1.DO01, DO13", "Ku1, Ku4 wyłącz", "lokalnie"), ("", "ten sam styk", "PWM1.IN6", "PWM1.CH4–7", "Ku2, Ku3, Ku6 wyłącz", "lokalnie")]
+    K = [("KL25.1 + KL26.1", "krótko", "IO1.DI05", "IO1.DO01, DO13", "Ku1 blat, Ku4 główne", "230 V, przekaźnik"), ("Gotowanie", "ten sam styk", "PWM1.IN3", "PWM1.CH6", "Ku2 półwysep", "przytrzymanie: wszystko wył."), ("KL25.2 Nastrój", "krótko", "PWM1.IN5", "PWM1.CH4, CH7", "Ku6, Ku3 30 %", "J1 dołącza przez HA"), ("", "przytrzymanie", "IO1.DI15", "IO1.DO09", "J1 nad stołem", "ściemnianie"),
+         ("KL25.3 Osłony", "krótko", "IO1.DI21", "IO1.DO21–24", "N7 + N8 góra / dół", "w ruchu: stop"), ("KL25.4 Wietrzenie", "krótko", "IO1.DI14", "IO1.DO15", "rekuperator 30 min", "przytrzymanie: koniec"), ("KL26.2", "krótko", "IO1.DI06", "IO1.DO01, DO13", "Ku1, Ku4 wyłącz", "lokalnie"), ("", "ten sam styk", "PWM1.IN6", "PWM1.CH4, 6, 7", "Ku2, Ku3, Ku6 wyłącz", "lokalnie")]
     xs = (x, x + 36, x + 70, x + 98, x + 134)
     for t, xx in zip(("Klawisz", "Naciśnięcie", "Wejście", "Wyjście", "Światło"), xs):
         r.pt(t, xx, y + 1.5, 2.2, gr=True)
@@ -278,15 +278,15 @@ def p13(m):
         g = q["id"].rstrip("abcde")
         r.opis([q["id"]], q["xy"], s, 1.8, "O-OPRAWA", 2.6, None, kier={"Ku2": [90, 270], "J1": [60, 45]}.get(g, [0, 45]))
         vid.add(g)
-    for i, p, k in (("Ku3", (3261, -12900), [0, 20]), ("Ku6", (3300, -9330), [90, 80]), ("J2", (9000, -9100), [60, 45]), ("J3", (8300, -13100), [90]), ("KL25", (6600, -9640), [250, 270]), ("HA1", (11500, -10500), [180, 200]), ("KL26", (3200, -13185), [90, 80])):
+    for i, p, k in (("Ku3", (5200, -11500), [0, 20]), ("Ku6", (3300, -9330), [90, 80]), ("J2", (9000, -9100), [60, 45]), ("J3", (8300, -13100), [90]), ("KL25", (6600, -9640), [250, 270]), ("HA1", (11500, -10500), [180, 200]), ("KL26", (3200, -13185), [90, 80])):
         r.opis([i], p, s, 1.8, "E-STEROWANIE" if i.startswith("K") and "L" in i else "O-OPRAWA", 3, None, kier=k, tlo=True)
     r.pt("Oprawy, LED i przyciski   1:50", 24, 381, 2.6, gr=True)
     yk = _schemat(r, 220, 372)
     r.pt("Działanie klawiszy — wszystko w modułach R-AUT", 220, 381, 2.6, gr=True)
     wstaw(r, "14_panel_wlacznik", 220, yk - 5, 88, "Panel przy schodach: KL25")
-    wi = [["J3 zasłona", "PWM1.CH3", "21"], ["Ku2 półwysep", "PWM1.CH6", "27"], ["Ku3 cokoły", "PWM1.CH4–5", "19"], ["Ku6 kącik", "PWM1.CH7", "11"], ["Razem", "LZ2, 150 W", "78"]]
+    wi = [["J3 zasłona", "PWM1.CH3", "34"], ["Ku2 półwysep", "PWM1.CH6", "28"], ["Ku3 pod ladą", "PWM1.CH4", "10"], ["Ku6 kącik", "PWM1.CH7", "12"], ["Razem", "LZ2, 150 W", "84"]]
     r.tabela(312, yk - 5, [("LZ2 — 24 V", 34), ("Kanał", 30), ("W", 12)], wi, 2.0, 1.0, "OBCIĄŻENIE ZASILACZA")
-    uwagi(r, 312, yk - 51, 84, ["LZ2 obciążony w 52 %. PWM1: strona CH5–8 ok. 2 A z 10 A.", "Spadek napięcia do Ku2: 13 m, 2 × 2,5 mm², ok. 0,2 V (1 %)."], 2.0, tytul=None, odst=.8)
+    uwagi(r, 312, yk - 51, 84, ["LZ2 obciążony w 56 %. PWM1: strona CH5–8 ok. 2 A z 10 A.", "Spadek napięcia do Ku2: 13 m, 2 × 2,5 mm², ok. 0,2 V (1 %)."], 2.0, tytul=None, odst=.8)
     wstaw(r, "21_wieczor_gotowanie", 24, 232, 94, "Scena Gotowanie")
     wstaw(r, "22_wieczor_kolacja", 122, 232, 94, "Scena Kolacja")
     W = [q for q in wiersze_podlaczen(m) if q["rodz"] == "oświetlenie"]
@@ -304,7 +304,7 @@ def p13(m):
     y = r.tabela(x, y - 4, [("Scena [%]", 30)] + [(n.split(" (")[0], 30) for n in sn], wi, 2.0, .8, "SCENY Z TABLETU (Home Assistant)")
     wi = [["Brak sieci lub HA", "działają wszystkie klawisze, ściemnianie J1, czujniki schodów i spiżarni; nie działają tablet, sceny i J1 po krótkim k2"], ["Brak zasilania", "po powrocie światła zostają wyłączone; LZ-S i LZ-J włączają się same"], ["Przyciski", "4 + 2 klawisze 24 V, zestyk zwierny; KL26 równolegle na tych samych wejściach"], ["Ku4 na przekaźniku", "bez ściemniania: światło ogólne i do sprzątania; nastrój dają Ku2, Ku6, Ku3"], ["Tablet HA1", "8″, RJ45 PoE, ściana WC od jadalni; kable C084 + C448; sceny, osłony, ogrzewanie"], ["Wspólne styki", "k1 i k2 w KL25, k1 i k2 w KL26: wejścia IO1 i PWM1 na jednym zasilaczu PS24; typ wejść obu płytek sprawdzić przy dostawie"]]
     y = r.tabela(x, y - 4, [("", 34), ("Działanie", w - 34)], wi, 2.0, 1.0, "NIEZAWODNOŚĆ")
-    uwagi(r, x, y - 3, w, ["Konfiguracja czterech modułów ESPHome powstaje z tych samych danych co rysunek i przeszła walidację składni (ESPHome 2026.11.3). Nie była uruchomiona na sprzęcie."], 2.0)
+    uwagi(r, x, y - 3, w, ["R-AUT ma jeden moduł IO i dwa moduły LED (P-285). Szkic programu ESPHome z grudnia ma stare adresy i będzie napisany od nowa przed montażem."], 2.0)
     return r
 
 

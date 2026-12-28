@@ -126,18 +126,18 @@ technika_t1:
       - [A02, 'E2', 'Sieć, W10, bypass', 16]
       - [A03, 'E3', 'EPS, agregat, pomiar B1', 17]
     B:
-      - [B12, 'OG3', 'RG PWM3, SG/EVU, punkt rosy, alarm tac OC/TD, SPD syg.', 19]
-      - [B11, 'OG1 OG2', 'RG PWM1, RG PWM2, ochrona 24 V', 18]
+      - [B12, 'OG3', 'SG/EVU, punkt rosy, alarm tac OC/TD, SPD syg.', 12]
+      - [B11, 'OG1 OG2', 'Rząd wolny (ogród bez PWM, P-286)', 0]
       - [B10, 'A2', 'RG PS24, DC-UPS', 12]
       - [B09, 'R12', 'RA PWM2, DC-UPS, SPD (bez 2. SW-DIN)', 15]
       - [B08, 'R11', 'RA PWM1, PS24-RA, ochrona 24 V', 17]
       - [B07, 'A3 A4', 'RG IO2 (scalone NAW1-6 z dawnego RG/IO3), wspólny SW-DIN', 18]
       - [B06, 'A1', 'RG IO1 (scalone WM/DOL/DZ-P), TR-NAW', 16]
-      - [B05, 'R10 DIM34', 'RA IO2, DIM3–4', 16]
-      - [B04, 'R9', 'RA IO1, DIM1–2', 16]
+      - [B05, 'R10 DIM34', 'Rząd wolny (RA IO2 i DIM4 usunięte, P-285)', 0]
+      - [B04, 'R9', 'RA IO1, DIM1–3', 18]
       - [B03, 'R5', 'RCBO, LZ2, ochrona 24 V, RĘKA J4/Ku4', 17]
       - [B02, 'R3 R4', 'RA2, RA3', 14]
-      - [B01, 'R1 R2 ZAS', 'ZAS-G1, RA1 (jedna szafa — bez QS-RA)', 16]
+      - [B01, 'R1 R2 ZAS', 'RA1 (jedna szafa — bez QS-RA, ogród bez ZAS-G1)', 8]
   # Kolejność od góry (12 rzędów × 24 M, osie od +360 do +1845 mm — wszystko w zasięgu ręki bez drabiny!)
   montaz_od_gory:
     A: [A12, A11, A10, A09, A08, A01, A02, A03, A04, A05, A06, A07]
@@ -247,17 +247,16 @@ technika_t1:
     BP: 0
     UPS_tabela: [[300, 37, 151.6], [700, 13, 59.6], [750, 11.5, 55.55], [800, 10.76, 51.5]]
   sw_din:
-    RG: [IO1, IO2, PWM1, PWM2, PWM3, RA-DIM3, RA-DIM4, C440, C441]
-    RA: [IO1, IO2, PWM1, PWM2, DIM1, DIM2, C300, UP-RA-A, UP-RA-B]
+    RG: [IO1, IO2, RA-DIM3, C440, C441]
+    RA: [IO1, PWM1, PWM2, DIM1, DIM2, C300, UP-RA-A, UP-RA-B]
   pwm_t1:
     R-AUT/PWM1:
-      kanaly: ['J2a', 'J2b', J3, Ku3a, Ku3b, Ku2, Ku6]      # P-279, jak moduly_io w dane/instalacje.yaml
+      kanaly: ['J2a', 'J2b', J3, Ku3, null, Ku2, Ku6]      # P-284, null = kanał wolny; jak moduly_io w dane/instalacje.yaml
       wejscia: {1: KL10.2, 2: KL11.2, 3: KL25.1 i KL26.1, 4: MW5, 5: KL25.2, 6: KL26.2}
     R-AUT/PWM2:
-      kanaly: [S3-C, S3-W, S4-C, S4-W]
+      kanaly: [S3-C, S3-W, S4-C, S4-W, S5]
       wejscia: {1: KL24.3, 2: KL24.4}
   przydzial_t1:
-    R-AUT/DIM1: [S1, O1, IO1.DO07]
-    R-AUT/DIM2: [J1, O1, IO1.DO09]
-    R-AUT/DIM3: [J4, O1, IO1.DO12]
-    R-AUT/DIM4: [S2, O1, IO1.DO08]
+    R-AUT/DIM1: [[S1, O1, IO1.DO07]]
+    R-AUT/DIM2: [[J1, O1, IO1.DO09], [S2, O2, IO1.DO08]]      # P-285: bez DIM4
+    R-AUT/DIM3: [[J4, O1, IO1.DO12]]

@@ -20,7 +20,7 @@ KL14 i CZ6 do PG2. Ręczne włączenie ma priorytet na czas serwisu. GN46 dedyko
 | GN49 | 7380 | -10947 | 1050 | RP1-Q04 | — | C197 | YDYp 3×2,5 | 5 | Gniazdo serwisowe przy AHU i CO03 |
 | GN65 | 5941 | -10947 | 1050 | RP1-Q04 | — | C402 | YDYp 3×2,5 | 5 | Gniazdo serwisowe magazynku (zachód) |
 | GN46 | 4050 | -10947 | 1120 | RP1-Q10 | — | C191 | YDYp 3×2,5 | 9 | Rekuperator AHU, gniazdo 2P+Z (B1). RCBO B16 A typ A, bo centrala z nagrzewnicą wstępną bierze 12,7 A (P-244) |
-| W18 | 6500 | -11030 | 600 | RP1-Q03 | RP1/IO2.DO07; KL23.k3 | PD6-W18 | — | — | Zasilacz folii PDLC okna O9, w szafie RP1 |
+| W18 | 6500 | -11030 | 600 | RP1-Q03 | RP1/IO2.DO07; KL23.k2 | PD6-W18 | — | — | Zasilacz folii PDLC okna O9, w szafie RP1 |
 | LS03 | 9180 | -11920 | 900 | RP1-Q12 | RP1/IO2 RS-485 (C431) | C299 | YDYp 3×1,5 | 5 | Zestaw strefowy LS03, moduł NTC tM-TH8, zasilacz 24 V i zaciski, miejsce na listwę 230 mm (P-283) |
 | CO03 | 9180 | -11920 | 610 | — | siłowniki ← RP1/IO2.DO17-23 (C299-S) | PD6-CO | — | — | Rozdzielacz 13 obwodów, przepływomierze 0–2,5 l/min, siłowniki NO 24 V na każdej pętli strefy |
 | C431 | 9180 | -12050 | 900 | — | RP1/IO2 RS-485 | C431 | U/UTP Cat.6 | 5 | Magistrala RS-485 LS03 ↔ RP1/IO2 |

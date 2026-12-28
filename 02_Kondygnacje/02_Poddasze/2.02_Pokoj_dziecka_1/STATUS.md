@@ -31,3 +31,7 @@
 ## Zmiana · 28.12.2026 (P-281)
 
 - Czujnik `TS12` w ramce włącznika `KL17` na H 1100. Włącznik 30 mm bliżej drzwi, ramka mieści się między drzwiami a szafą `D02`. Zmienione arkusze: `F-2.02`, `IE-2.02`.
+
+## Zmiana · 28.12.2026 (P-284)
+
+- LED cokołu P2.02.2 usunięty. Drugi klawisz KL16 i KL17 włącza lampkę nocną LN03. Szafa ma gotowy system LED z kontaktronem. Zmieniony arkusz: `IE-2.02`.

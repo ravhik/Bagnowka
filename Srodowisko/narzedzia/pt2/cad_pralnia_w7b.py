@@ -294,7 +294,6 @@ OPISY = [
     ('GN3', 'E-GNIAZDO', 'Pralka, IP44, RPral-Q05'), ('GN4', 'E-GNIAZDO', 'Suszarka, IP44, RPral-Q06'), ('GN5', 'E-GNIAZDO', 'Nad blatem, RPral-Q07'),
     ('GN6', 'E-GNIAZDO', 'Stacja parowa, podwójne, RPral-Q07'), ('GN54', 'E-GNIAZDO', 'Gospodarcze, RPral-Q07'),
     ('Pr1a', 'O-OPRAWA', 'Oprawa sufitowa, IO1.DO05'), ('Pr1b', 'O-OPRAWA', 'Oprawa sufitowa, IO1.DO05'),
-    ('Pr-LED1', 'O-LED', 'Pod szafką otwartą, na blat'), ('Pr-LED2', 'O-LED', 'Pod półką +2260, na suszarki'),
     ('KL-1.03', 'E-STEROWANIE', 'Przycisk przy drzwiach, ramka z TS03 i TH01'), ('TS03', 'T-AUTOMATYKA', 'Czujnik temperatury, strefa Z6'), ('TH01', 'T-AUTOMATYKA', 'Wilgotność i temperatura, BOOST'),
     ('CZ1', 'T-AUTOMATYKA', 'Czujnik obecności'), ('TP07', 'T-AUTOMATYKA', 'Czujnik podłogowy'), ('ZA01', 'T-SSWIN', 'Zalanie pod pralką'), ('KT02', 'T-SSWIN', 'Kontaktron okna'),
     ('LS02', 'T-AUTOMATYKA', 'Listwa siłowników'), ('C430', 'T-AUTOMATYKA', 'RS-485 do LS02'),
@@ -302,8 +301,6 @@ OPISY = [
 
 
 def stare(k):
-    if k == 'Pr-LED1':
-        return P.points['Pr-LED'][2:5]
     if k in P.points:
         return P.points[k][2:5]
     if k in ('PR1', 'WP1'):
@@ -329,15 +326,10 @@ def points():
         r.wielokat(rect(q['otwarta']), 'W-FRONTY')
     nowe = {k: (PT.get(k) or stare(k)) for k, *_ in OPISY}
     # Etykiety odsunięte ręcznie tam, gdzie punkty są blisko siebie.
-    odn = {'GN3': (760, -95), 'GN4': (760, 5), 'PR1': (720, -40), 'GN5': (-1, 0), 'LS02': None, 'C430': None, 'CO02': (690, 0), 'Pr-LED1': (0, 0), 'Pr-LED2': (0, 0),
+    odn = {'GN3': (760, -95), 'GN4': (760, 5), 'PR1': (720, -40), 'GN5': (-1, 0), 'LS02': None, 'C430': None, 'CO02': (690, 0),
            'TS03': None, 'TH01': None, 'GN6': (-190, 0), 'GN54': (-190, 0), 'KL-1.03': (30, 125), 'KT02': (260, 60), 'ZA01': (0, -110)}
     for k, lay, _ in OPISY:
         x, y = nowe[k][:2]
-        if k.startswith('Pr-LED'):
-            d = 300 if k.endswith('1') else 380
-            line(r, x, y-d, x, y+d, lay, 50)
-            label(r, x+105, y, k, 1.8, 90, lay, True)
-            continue
         if odn.get(k, 0) is None or k == 'GN5':
             continue
         circle(r, x, y+(60 if k == 'KT02' else 0), 65 if lay.startswith('S-') else 45, lay, 30)
@@ -382,11 +374,8 @@ def points():
     for (k, z, zz, lay) in (('GN3, GN4', PT['GN4'][2], 760, 'E-GNIAZDO'), ('PR1', PT['PR1'][2], 600, 'S-WODKAN')):
         line(r, X(PT['GN4'][1])+38, z, xx-165, zz, lay)
         label(r, xx, zz, f'{k}  +{z}', 1.9, layer=lay, bold=True)
-    for k, d in (('Pr-LED1', 300), ('Pr-LED2', 380)):
-        line(r, X(PT[k][1])-d, PT[k][2], X(PT[k][1])+d, PT[k][2], 'O-LED', 60)
-        label(r, X(PT[k][1]), PT[k][2]-95, f'{k}  +{PT[k][2]}', 1.8, layer='O-LED', bold=True)
     measure(r, [o, X(TOP[1]), X(PT['CO02'][1]), X(PT['GN3'][1]), X(PT['GN4'][1]), X(P.yp), o+L], -170, 0)
-    measure(r, [0, PT['PR1'][2], PT['GN3'][2], PT['GN5'][2], PT['Pr-LED1'][2], PT['Pr-LED2'][2], H], o-130, o, True)
+    measure(r, [0, PT['PR1'][2], PT['GN3'][2], PT['GN5'][2], H], o-130, o, True)
     # Tabela punktów
     fmt = lambda q: ', '.join(f'{v:.0f}'.replace('-', '−') for v in q)
     rows = []
@@ -400,7 +389,7 @@ def points():
     yy = 177
     for t in ('GN3 i GN4 przechodzą pod blat za kosz 4. Osobne obwody, RCBO, IP44. Puszki poza osią zaworu i nad półką okapową.',
               'GN6 przesunięte do stacji parowej obok okna, wyżej niż deska. GN5 odsunięte od boku słupka.',
-              'Pr-LED dzieli się na dwa odcinki: nad blatem 600 i nad suszarkami 760. Wspólny obwód Q01 i wyjście IO1.DO05, zasilacz lokalny do doboru.',
+              'Pralnia bez taśm LED (P-284). Zostają oprawy Pr1a i Pr1b, obwód Q01, wyjście IO1.DO05.',
               'Przewody do LS02 i C430 wydłużają się lub skracają razem z CO02. Przepust z RPral poza strefą armatury.'):
         yy = r.pakapit(t, 215, yy, 174, 2.3, inter=1.65)-2.6
     panel(r, 215, 112, 'Zmiany dla instalacji sanitarnych', 176)

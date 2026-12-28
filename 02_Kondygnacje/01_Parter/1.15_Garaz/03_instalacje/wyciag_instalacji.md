@@ -10,7 +10,7 @@
 | `BR02` | T | 5900, -570, 1100 | S | SATEL | — (SATEL) / Z51 | Niezależna krańcówka bramy garażowej, pełne otwarcie. |
 | `CAM01` | T | 50, 220, 2800 | SUFIT | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, podjazd i brama. |
 | `CAM07` | T | 7270, -750, 2800 | SUFIT | RACK | — / SW-A PoE; VLAN 40 | Kamera IP PoE, wnętrze garażu. |
-| `CO01` | H | 5140, -6700, 450 | N | LS01 | — / siłowniki ← R-AUT/IO1.DO17-21 (C297-S) | Rozdzielacz CO podłogówki, 8 obwodów, siłowniki NO 24 V, we wnęce pod oknem O11 |
+| `CO01` | H | 5140, -6700, 450 | N | LS01 | — / siłowniki ← RG/IO2.DO17-21 (C297-S) | Rozdzielacz CO podłogówki, 8 obwodów, siłowniki NO 24 V, we wnęce pod oknem O11 |
 | `DET01` | T | 3470, -4930, 2800 | SUFIT | SATEL | — (SATEL) / Z28 | Czujka ciepła (klasa A2) w garażu, sufit, ≥ 50 cm od ścian |
 | `GN33` | G | 140, -3690, 1200 | E | RG | RG-Q16 / — | Gniazda garażu IP54: 2 × 2P+Z (ściana zach., h +1200 — praktyka garażowa) |
 | `GN33b` | G | 140, -1720, 1250 | E | RG | RG-Q16 / — | Gniazda przy bramie IP54: 2 × 2P+Z (myjka/odkurzacz; 74 cm i +65 cm od kranika ZG-BR) |
@@ -24,7 +24,7 @@
 | `GrW` | L | 3980, -6450, 1790 | N | RG | RG-Q16 / łącznik miejscowy | listwa pod półką • Warsztat, rozsył 85°, łącznik na profilu zasilanym z GN34 |
 | `KL13` | K | 7480, -5860, 1100 | N | RG | — (SELV 24 V z PS24) / k1→IO1.DI02; k2→IO1.DI03 | Stacja 2-klaw.: k1 Gr1, k2 Gr2 |
 | `KT13` | T | -80, -3060, 1540 | E | SATEL | — (SATEL) / Z13 | Kontaktron, okno garażu. |
-| `LS01` | H | 5140, -6700, 860 | N | R-AUT | RA-Q10 / R-AUT/IO1 RS-485 (C297-M) | Zestaw strefowy: moduł NTC tM-TH8, zasilacz 24 V i zaciski, w szafce CO01 pod oknem O11; miejsce na listwę 230 mm |
+| `LS01` | H | 5140, -6700, 860 | N | R-AUT | RA-Q10 / RG/IO2 RS-485 (C297-M) | Zestaw strefowy: moduł NTC tM-TH8, zasilacz 24 V i zaciski, w szafce CO01 pod oknem O11; miejsce na listwę 230 mm |
 | `PIR05` | T | 7150, -6030, 2400 | N | SATEL | — (SATEL) / Z26 | Czujka alarmowa PIR/dualna. Zweryfikować pole detekcji. |
 | `SY01` | T | 7890, -700, 1100 | W | SATEL | — (SATEL) / OUT1/OUT2 | Sygnalizator zewnętrzny. Lokalizacja do uzgodnienia. |
 | `TS17` | H | 6700, -6060, 1500 | N | LS01 | 24 V LS / → LS01 strefa Z4 (sterujący) | Czujnik temperatury w puszce pod zaślepką ze szczelinami, bez pokrętła i nastawy na miejscu, na ścianie południowej garażu, między PIR05 a regałem; strefa LS01.Z4, 8–12 °C |

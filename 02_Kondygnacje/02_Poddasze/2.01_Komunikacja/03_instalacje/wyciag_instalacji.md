@@ -4,7 +4,7 @@ Wygenerowano z danych pokoju i PW IS. Propozycja do uzgodnień. X/Y w mm od osi 
 
 ## Elektryka, automatyka i teletechnika
 
-KL15.1 K6 • KL15.2 krótko KN1+KN2, długo LED cokołu H03.1. PIR06 i PIR07 wieczorem włączają K6 na 40 % na 3 min, w nocy tylko KN1 i KN2, dlatego wschodni koniec holu nie potrzebuje drugiego klawisza. Ręcznie włączone K6 zostaje. Przy awarii PIR pozostaje klawisz.
+KL15.1 K6 • KL15.2 KN1+KN2. PIR06 i PIR07 wieczorem włączają K6 na 40 % na 3 min, w nocy tylko KN1 i KN2, dlatego wschodni koniec holu nie potrzebuje drugiego klawisza. Ręcznie włączone K6 zostaje. Przy awarii PIR pozostaje klawisz.
 
 | ID | X | Y | H | Obwód | Sterowanie | Kabel | Typ | Baza m | Funkcja |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -15,7 +15,7 @@ KL15.1 K6 • KL15.2 krótko KN1+KN2, długo LED cokołu H03.1. PIR06 i PIR07 wi
 | KN1b | 7350 | -10797 | 300 | RP1-Q01 | IO1.DO02 | C368 | YDYp 3×1,5 | 5 | Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K; zasilanie z wyjścia DO [rev2] |
 | KN2a | 11689 | -8574 | 300 | RP1-Q01 | IO1.DO03 | C367 | YDYp 3×1,5 | 10 | Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K; zasilanie z wyjścia DO [rev2] |
 | KN2b | 10090 | -10797 | 300 | RP1-Q01 | IO1.DO03 | C369 | YDYp 3×1,5 | 6 | Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K; zasilanie z wyjścia DO [rev2] |
-| KL15 | 3930 | -8574 | 1100 | — (SELV 24 V z PS24) | k1→IO1.DI01; k2→IO1.DI02 (krótko KN1+KN2, długo H03.1) | C142 | U/UTP Cat.6 | 10 | Stacja 2-klaw.: k1 K6, k2 krótko KN1+KN2, długo LED cokołu H03.1 |
+| KL15 | 3930 | -8574 | 1100 | — (SELV 24 V z PS24) | k1→IO1.DI01; k2→IO1.DI02 (KN1+KN2) | C142 | U/UTP Cat.6 | 10 | Stacja 2-klaw.: k1 K6, k2 KN1+KN2 |
 | GN35 | 10250 | -10797 | 300 | RP1-Q04 | — | C143 | YDYp 3×2,5 | 7 | Rezerwa w holu poza siedziskiem • bez robota |
 | GN63 | 3850 | -10797 | 300 | RP1-Q04 | — | C400 | YDYp 3×2,5 | 10 | Przy siedzisku: 2P+Z i 2P+Z z USB-C PD 30 W |
 | GN64 | 3800 | -8574 | 300 | RP1-Q04 | — | C401 | YDYp 3×2,5 | 3 | Podwójne gniazdo holu (strona 2.02) |
@@ -28,7 +28,6 @@ KL15.1 K6 • KL15.2 krótko KN1+KN2, długo LED cokołu H03.1. PIR06 i PIR07 wi
 | K6d | 9400 | -9980 | 2500 | RP1-Q01 | IO1.DO01 → DM1.1 | PD2-K6d | YDYp 3×1,5 | pomiar | Hol • oś K6, punkt 4 z 6 |
 | K6e | 11200 | -9980 | 2500 | RP1-Q01 | IO1.DO01 → DM1.1 | PD2-K6e | YDYp 3×1,5 | pomiar | Hol • oś K6, punkt 5 z 6 |
 | K6f | 13000 | -9980 | 2500 | RP1-Q01 | IO1.DO01 → DM1.1 | PD2-K6f | YDYp 3×1,5 | pomiar | Hol • oś K6, punkt 6 z 6 |
-| H03.1 | 3653 | -9848 | 60 | RP1-Q01 | IO1.DO12 | PD2-H031 | YDYp 3×1,5 | pomiar | LED w cokole siedziska 1,9 m, 24 V 4,8 W/m, 2700 K, zasilacz 15 W za rewizją pionu na H 400 |
 
 ## Zmiany położenia wobec PD09
 

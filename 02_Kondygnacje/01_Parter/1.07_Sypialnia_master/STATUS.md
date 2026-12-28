@@ -23,7 +23,7 @@
 - **Szafa SZ-P** w przejściu: 6 skrzydeł `560` F4 otwieranych + stała blenda `100` z łącznikiem `KL8`. LED nocny biegnie jedną linią przez cokoły szafy i konsoli (`SM5a/c`, `PIR08`).
 - **TV Sony BRAVIA 75″**, oś ekranu `+1,25`. Odległość oczu z łóżka `3,48 m`, kąt `27°`; nogi łóżka → konsola `1460`.
 - **Za łóżkiem dębowe lamele `BZ-E` `h 1,30`:** listwy `30 × 18` co `45` na ciemnej płycie, razem `40 mm`, bez filcu, wieniec z LED `SM8`. Nad szafkami gładkie pola na gniazda i łączniki (`+0,54…+0,78`), pod kinkietami gładkie klocki. Dekor ten sam co płyta za TV.
-- **Szafki nocne wiszące** (`h +0,25…+0,55`) z LED nocnym `SM9` i czujnikiem ruchu `PNO` pod spodem, działają tylko nocą. Nad nimi **kinkiety** z ruchomą głowicą do czytania i światłem w górę, `h 1,15`.
+- **Szafki nocne wiszące** (`h +0,25…+0,55`) z gotową oprawą nocną `SM9` pod spodem; ma własny czujnik ruchu i światła (P-284). Nad nimi **kinkiety** z ruchomą głowicą do czytania i światłem w górę, `h 1,15`.
 - **Karnisz** w maskownicy od ściany do ściany, LED `SM4` ściemniany, zasłony zaciemniające, napęd `N4`.
 
 ## Decyzje inwestora (wszystkie przyjęte)
@@ -31,11 +31,11 @@
 - **D2 — PRZYJĘTA 2026-12-19 (P-146):** drzwi D-1.07 z zawiasami po stronie wsch.; `budynek.yaml` zmieniony (zawias x 15,225), `KL8` przeniesiony na stałą blendę szafy (`10,5 cm` od ościeża).
 - **D3 — PRZYJĘTA 2026-12-26 (P-239):** za łóżkiem dębowe lamele `h = 130 cm` z LED `SM8` zamiast litej płyty; ściana z boku gładka w kolorze ściany.
 - **D4 — PRZYJĘTA 2026-12-26 (P-239):** za TV płyta drewnopodobna w dekorze lameli zamiast zieleni `98A196`; halo LED `SM7`, konsola i roślina bez zmian.
-- **D5 — PRZYJĘTA 2026-12-26:** kinkiety z ruchomą głowicą + LED nocny `SM9N/S` pod szafkami z czujnikami ruchu `PNO-N/S` (zastępują `LN02` i `PNO02` bez nowych wyjść boneIO).
+- **D5 — PRZYJĘTA 2026-12-26:** kinkiety z ruchomą głowicą + oprawy nocne `SM9N/S` pod szafkami. P-284: gotowe oprawy z własnym czujnikiem ruchu i światła, stałe 230 V, bez boneIO.
 
 ## Koordynacja bazy punktów (zamknięta w Bramce 3)
 - Wszystkie dawne błędy bazy rev2 (`KL8` w świetle drzwi, `N3`/`N4` przy/w ościeżu `O4`, `TH02` poza ścianą) zostały naprawione i zatwierdzone w `punkty_parter_baza.json` (0 błędów reguły KP-01/KP-02 w `kontrola_punktow.py` oraz CT w `kontrola_czujnikow.py`).
-- Kanały (P-211): moduł `RPral/PWM3`, `SM4` CH1–2, `SM7` CH3 (`2700 K`), `SM8` CH4; `KL6` IO2.DI14–15, `KL7` IO2.DI16, `PNO-S` IO2.DI17. Oprawy `SM1a–SM1d` natynkowe dark-light `h = 120 mm` pod stropem `+2,80 m` (P-229).
+- Kanały (P-211): moduł `RPral/PWM3`, `SM4` CH1–2, `SM7` CH3 (`2700 K`), `SM8` CH4; `KL6` IO2.DI14–15, `KL7` IO2.DI16. Oprawy `SM1a–SM1d` natynkowe dark-light `h = 120 mm` pod stropem `+2,80 m` (P-229).
 
 ## Do potwierdzenia przed produkcją
 - Wymiary posiadanego łóżka Tapirobek (pomiar z natury przed zamówieniem lameli) i prześwit pod łóżkiem dla robota sprzątającego.

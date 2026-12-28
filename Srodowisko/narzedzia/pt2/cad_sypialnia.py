@@ -30,7 +30,7 @@ from cad_pokoje import _arc_pts, _draw_hanger_bar, _draw_view_marker, _sym_czujn
 from model_pt2 import O, m, pts  # noqa: E402
 import copy as _c
 m = _c.copy(m)
-m.pr = {**m.pr, 'projekt': {**m.pr['projekt'], 'data': '2026-12-26', 'rewizja': '9'}}
+m.pr = {**m.pr, 'projekt': {**m.pr['projekt'], 'data': '2026-12-28', 'rewizja': '10'}}
 
 OUT = O / '_robocze' / 'dxf_pokoje'
 OUT.mkdir(parents=True, exist_ok=True)
@@ -54,7 +54,7 @@ ZESTAWIENIE = [  # nr, element, wymiary [mm], materiał i uwagi
     (6, 'Roślina na konsoli', 'doniczka Ø ok. 260, wys. ok. 0,8 m', 'np. fikus sprężysty — na końcu konsoli przy oknie (najlepsze światło), poza pakietem zasłony (decyzja inwestora)'),
     (7, 'Lamele za łóżkiem BZ-E', f'h 1300, gr. 40; {D.Y_ZGS - D.YS}', 'listwy pionowe 30 × 18 co 45 (przerwa 15) w dekorze F2 jak płyta TV, ciemna płyta 10 na listwach 12, bez filcu; wieniec 40 × 20 z LED SM8; nad szafkami gładkie pola na gniazda i łączniki (+0,54…+0,78), klocki pod kinkiety'),
     (8, 'Łóżko Tapirobek 180 × 200', '2120 × 1960, zagłówek h 1150', 'posiadane — tkanina Fargotex Zoya 40266, nóżki czarne; wymiary do pomiaru z natury'),
-    (9, 'Szafki nocne wiszące × 2', '500 × 400 × 300, h +250…+550', '2 szuflady F4 tip-on, korpus dąb F2; pod spodem LED nocny SM9 i czujnik ruchu PNO; zasilacz 24 V 15 W w szafce'),
+    (9, 'Szafki nocne wiszące × 2', '500 × 400 × 300, h +250…+550', '2 szuflady F4 tip-on, korpus dąb F2; pod spodem gotowa oprawa nocna SM9 z czujnikiem ruchu i światła'),
     (10, 'Kinkiety × 2', 'oś szafki, h +1150', 'LED z ruchomą głowicą do czytania + światło w górę, 2700 K, CRI ≥ 90, ściemniane — model do wyboru (czarny / mosiądz)'),
     (11, 'Maskownica karnisza', '3970 × 160 × 150', 'od ściany do ściany, karnisz 2-szynowy (zasłona zaciemniająca + firana w przyszłości), napęd N4, LED SM4 ściemniany'),
     (12, 'Zasłony zaciemniające', 'pakiety 555 i 640', 'len + podszewka blackout, pakiety poza światłem okna O4'),
@@ -307,7 +307,7 @@ def ergonomia_rzut(r, sc):
     for p in ([(16700, -14000), (14900, -14000), (14900, -10500), (14900, -10150)], [(16700, -16750), (15200, -16750), (15200, -14200)]):
         r.lam(p, 'K-STREFA', linetype='KROPKOWA', lineweight=35, color=30)
     r.lam([(14840, -10260), (14900, -10150), (14960, -10260)], 'K-STREFA', lineweight=35, color=30)
-    r.tekst('droga nocna: SM9 → SM5 (PNO, PIR08)', (15250, -11850), 1.8, sc, 'MC', 'K-STREFA', rot=90, kolor=30, tlo=True)
+    r.tekst('droga nocna: SM9 → SM5 (PIR08)', (15250, -11850), 1.8, sc, 'MC', 'K-STREFA', rot=90, kolor=30, tlo=True)
 
 
 def wymiary_rzut(r, sc):
@@ -428,7 +428,7 @@ SCENARIUSZE = [
     ('Rano: jedna osoba przy otwartej szafie, druga idzie do garderoby', 'obok skrzydła 560 zostaje 650; drzwi kasetowe garderoby bez łuku otwierania', 'OK'),
     ('Dzień: drzwi D-1.07 otwarte, ktoś sięga do szafy przy wejściu', 'po D2 skrzydło drzwi 926 od frontu szafy; KL8 w blendzie po stronie klamki', 'OK po D2'),
     ('Wieczór: TV z łóżka, pół-siedząco (oczy ok. +0,95)', 'oś ekranu +1,25 — 0,30 nad oczami (ok. 5°), 3,48 m, kąt 27°; halo SM7 wokół zabudowy zmniejsza kontrast ekranu; okno O4 z boku — bez odbić', 'OK'),
-    ('Noc: jedna osoba wstaje, druga śpi', 'LED pod szafką (PNO) i w cokole (PIR08) 2700 K / 10 % w podłogę — bez olśnienia; droga 886 / 785 → 1210', 'OK'),
+    ('Noc: jedna osoba wstaje, druga śpi', 'oprawa pod szafką i LED w cokole (PIR08) 2700 K / 10 % w podłogę — bez olśnienia; droga 886 / 785 → 1210', 'OK'),
     ('Czytanie w łóżku', 'kinkiet h 1,15 z ruchomą głowicą — światło na książkę, nie na partnera; KL6 / KL7 h 0,70 w zasięgu ręki', 'OK'),
     ('Ścielenie łóżka, zmiana pościeli', 'dostęp z trzech stron: 886 / 785 / 1460', 'OK'),
     ('Sprzątanie', 'szafki nocne wiszą h +0,25 — robot przejeżdża; konsola na cokole cofniętym (robot omija, kurz nie wpada); pod łóżkiem prześwit ok. 0,10 — sprawdzić z robotem', 'UWAGA'),
@@ -442,7 +442,7 @@ DECYZJE = [
     ('D2', 'Drzwi D-1.07 z zawiasami po stronie wsch.', 'otwarte skrzydło nie blokuje szafy; KL8 w stałej blendzie szafy po stronie klamki; wprowadzone do budynek.yaml (P-146)', 'PRZYJĘTA 19.12'),
     ('D3', 'Za łóżkiem dębowe lamele h 1,30 z LED zamiast litej płyty; ściana z boku gładka w kolorze ściany', 'jeden akcent drewna przy łóżku, spokojny narożnik; gładkie pola nad szafkami łatwo przetrzeć; bez filcu; gniazda, łączniki i kable kinkietów w okładzinie (P-239)', 'PRZYJĘTA 26.12'),
     ('D4', 'Ściana TV: płyta drewnopodobna w dekorze lameli zamiast zielonej, halo LED SM7, konsola F4 od zasłon do szafy, soundbar', 'jeden dekor drewna na obu ścianach; uchwyt TV ukryty, halo jako światło tła; TH02 ukryty od spodu płyty TV (P-239)', 'PRZYJĘTA 26.12'),
-    ('D5', 'Kinkiety z ruchomą głowicą + LED nocny pod szafkami z czujnikami ruchu', 'LN02 i PNO02 z bazy zastąpione SM9N/S i PNO-N/S — bez nowych wyjść boneIO', 'PRZYJĘTA 26.12'),
+    ('D5', 'Kinkiety z ruchomą głowicą + gotowe oprawy pod szafkami z czujnikiem ruchu', 'LN02 i PNO02 zastąpione oprawami SM9N/S na stałym 230 V, bez boneIO (P-284)', 'PRZYJĘTA 26.12'),
 ]
 
 
@@ -908,8 +908,8 @@ def arkusz_rozwiniecia():
         ['SM7', 'LED halo na obwodzie zabudowy TV, 2700 K, ściemniany', 'TV 20 %, wieczór 40 %'],
         ['SM8', 'LED w wieńcu lameli za łóżkiem', 'wieczór 40 %, TV 15 %'],
         ['SM5', 'LED nocny: cokoły szafy i konsoli (PIR08)', 'noc 10 %, 22:00–6:00'],
-        ['SM9N/S', 'LED pod szafkami nocnymi (PNO-N/S)', 'noc — wstawanie z łóżka'],
-        ['SM10', 'szafa w przejściu: LED wnętrza, kontaktrony skrzydeł', 'automatycznie'],
+        ['SM9N/S', 'oprawy pod szafkami nocnymi, własny czujnik ruchu i światła', 'noc — wstawanie z łóżka'],
+        ['SM10', 'szafa w przejściu: LED w drążkach i u góry, kontaktrony', 'automatycznie'],
         ['Ga1–Ga3', 'garderoba: LED pod półkami i lampy sufitowe, czujnik CZ2', 'automatycznie'],
     ]
     r.tabela(262, 196, [('Grupa', 28), ('Oświetlenie (koncepcja; obwody i reguła D2 — Bramka 3)', 122), ('Scena', 46)], sw, h=2.0, pad=0.7, tytul='OŚWIETLENIE I SCENY')

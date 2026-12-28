@@ -11,7 +11,7 @@
 | `CZ5` | K | 1250, -7480, 2800 | SUFIT | R-AUT | — (SELV 24 V z PS24) / IO1.DI10 | Czujnik obecności PIR/HF 24 V DC, wyjście NO → PG1 |
 | `DET02` | T | 1500, -8140, 2800 | SUFIT | SATEL | — (SATEL) / Z29 | Czujka dymu optyczna, pom. techniczne, sufit |
 | `DOL` | G | 1620, -9340, 1240 | N | RG | RG-Q18 / RG/IO1.DO03 przez separację | Dolewka z przerwą powietrzną przy ZD. Odpływ sezonowy ZS1 osobno |
-| `GN30` | G | 2740, -7065, 1500 | S | R-AUT | RA-Q11 / IO2.DO09 | Pompka cyrkulacji CWU, gniazdo sterowane IO2.DO09 |
+| `GN30` | G | 2740, -7065, 1500 | S | R-AUT | RA-Q11 / IO1.DO25 | Pompka cyrkulacji CWU, gniazdo sterowane IO1.DO25 |
 | `GN31` | G | 2740, -7065, 1320 | S | R-AUT | RA-Q11 / — | Zmiękczacz wody: 2 × 2P+Z |
 | `GN32` | G | 145, -8260, 1050 | E | R-AUT | RA-Q12 / — | Gniazdo serwisowe 2P+Z |
 | `HV01` | H | 3300, -8425, 1200 | W | R-AUT | — / T1 C300 TCP przez SW-DIN-RA, RG/IO2.DO03–05 SG A/B, EVU przez styki separowane | Strefa zacisków PC, dostęp z przodu. S1156-13 Modbus TCP, SG Ready, blokada i C432. Potwierdzić wejścia i dodatkowe pary T1. |
@@ -32,7 +32,7 @@
 | `W20` | G | 480, -8920, 150 | E | RG | RG-Q35 / — | RACK: UPS online 2 kVA (wejście z RG-Q35) |
 | `W5` | G | 300, -7500, 1440 | E | RG | RG-Q31 / — | Pompa ciepła — sprężarka 3F (B1, EPS), ≤ 6 kW el. |
 | `W6` | G | 300, -7360, 900 | E | RG | RG-Q05 / EVU + zrzut K-ZN2 ← RG/IO2.DO08 [rev2] | W6 na N. C117 pozostawić odłączony w RG. Rezerwa 6 kW do uzgodnienia z NIBE, bez drugiego zasilania pompy. |
-| `W7` | G | 1265, -9340, 920 | N | SATEL | T1 bufor 12 V SATEL / interfejs W7 / T1 osobne OUT7/8 przez interfejs napędu, krańcówki R-AUT IO2.DI07/08 i Z49 | Zawór główny wody z napędem 12 V DC (2 krańcówki) — w zestawie wodomierzowym przyłącza wody, wnęka w narożniku płd.-wsch. [rev2] |
+| `W7` | G | 1265, -9340, 920 | N | SATEL | T1 bufor 12 V SATEL / interfejs W7 / T1 osobne OUT7/8 przez interfejs napędu, krańcówki RG/IO2.DI12-13 i Z49 | Zawór główny wody z napędem 12 V DC (2 krańcówki) — w zestawie wodomierzowym przyłącza wody, wnęka w narożniku płd.-wsch. [rev2] |
 | `WM` | H | 1130, -9340, 920 | N | RG | — (SELV 24 V z PS24) / RG/IO1.DI10 | Wodomierz główny z nadajnikiem impulsów — zestaw wodomierzowy przyłącza wody, wnęka w narożniku płd.-wsch. [rev2] |
 | `ZA06` | T | 2750, -8070, 0 | N | SATEL | — (SATEL) / Z39 | Czujnik zalania, technologia wody; sygnał do odcięcia wody. |
 | `ZA08` | T | 1340, -9300, 0 | N | SATEL | — (SATEL) / Z41 | Czujnik zalania, przyłącze wody i kolektor sond; sygnał do odcięcia wody. |

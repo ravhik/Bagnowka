@@ -45,3 +45,7 @@ Instalacje sanitarne: Podłoga daje 530 W z 616 W strat. Grzejnika nie ma, przy 
 - Bez grzejnika i bez fotela. Zostaje gniazdo W14. W największe mrozy ok. 23 °C zamiast 24 °C, wartość szacunkowa.
 
 Do potwierdzenia przed zamówieniem: karta wanny i jej wnętrza, wymiary stelaża 980 × 500 × 140 oraz przejście rury KS1 Ø110 w warstwach podłogi, gdzie kielichy mieszczą się na styk. Rewizja KS1 300 × 300 pod gresem nad wanną.
+
+## Zmiana · 28.12.2026 (P-284)
+
+- Nowy LED nad prysznicem `ŁP2.03.09`, dwuklik trzeciego klawisza KL18. Zasilacze lustra, wnęki i sauny w szafce U3, dostęp po wyjęciu szuflady. Zmieniony arkusz: `IE-2.03`.
