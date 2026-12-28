@@ -298,7 +298,7 @@ def instalacje():
     x0, y0, x1, y1 = b(G.SZ_TANK)
     Z.skrzynki("kan", 9, "ogród", "Zbiornik szczelny na ścieki", "szambo", [((x0, y0, -2.9), (x1, y1, -1.0))])
     Z.walec("ogrod", 9, "ogród", "Właz zbiornika szczelnego", "ciemny", (x0 + x1) / 2, (y0 + y1) / 2, -.1, -.066, .3)
-    Z.skrzynki("naw", 9, "ogród", "NAW komora zaworów i filtrów, 6 sekcji", "niebieski", [((G.NAW[0] / MM - .4, G.NAW[1] / MM - .6, -.9), (G.NAW[0] / MM + .4, G.NAW[1] / MM + .6, -.08))])
+    Z.skrzynki("naw", 9, "ogród", "NAW komora zaworów i filtrów, 7 sekcji", "niebieski", [((G.NAW[0] / MM - .4, G.NAW[1] / MM - .6, -.9), (G.NAW[0] / MM + .4, G.NAW[1] / MM + .6, -.08))])
     zr = [dict(x=h["xy"][0] / MM, y=h["xy"][1] / MM, a=h["face"], l=h["arc"], r=h["R"], s=h["sec"], n=f"{h['id']} zraszacz {h['model']}, łuk {h['arc']}°, R {h['R']} m, {h['q']:.2f} m³/h".replace(".", ",")) for h in N.build()]
     osw = [dict(id=l["id"], g=l["grp"], x=l["xy"][0] / MM, y=l["xy"][1] / MM, z=max(l["h"], 60) / MM - .07, lm=l["lm"], beam=l["beam"], az=l["az"], el=l["el"], n=f"{l['id']} {l['kind']}: {l['note']}") for l in O.PTS]
     lin = [dict(id=q[0], n=q[5], z=q[2] / MM, lm=q[3], p=[[[x / MM, y / MM] for x, y in s] for s in q[1]]) for q in O.LINES]

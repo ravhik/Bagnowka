@@ -25,7 +25,7 @@ ZM = {
     "RG-Q12": {3: "Światło ogrodu: drzewa, pergola, kinkiety"},
     "RG-Q13": {3: "Gniazda sterowane GN-W1, GN-W2 (lampki)"},
     "RG-Q14": {3: "Gniazda GN-W1, GN-W2, słupki SL2–SL4, szklarnia", 6: "YKY 3×2,5; do SL2, SL3 5×2,5; do SL4 5×4"},
-    "RG-Q18": {3: "Transformator TR-NAW 24 V AC: 6 zaworów i ZN"},
+    "RG-Q18": {3: "Transformator TR-NAW 24 V AC: 7 zaworów i ZN"},
     "RG-Q33": {4: "C32 3P", 6: "YDY 5×10"},
     "RG-Q42": {3: "Światło frontu: brama, wnęka, dojście, drzewa", 6: "YKY 3×1,5 wg E6"},
     "RA-Q01": {3: "Oświetlenie 1.09, 1.10 i Ku4: S1, S2, J1, J4, LZ-S, LZ-J"},

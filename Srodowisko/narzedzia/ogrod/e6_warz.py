@@ -56,7 +56,7 @@ def harvest(msp, sh, x, y, w0=44, cw=7.6, rh=5.4):
 def sheet_11():
     S = 50.0
     win = box(12700, -32800, 22900, -18700)
-    doc, msp, sh = Y.sheet("E6-11", "Warzywnik i jagodnik", "Rev. K • 5 borówek w kwaśnym podłożu, truskawki i 3 skrzynie bez zmian • plan 1:50, detale 1:20",
+    doc, msp, sh = Y.sheet("E6-11", "Warzywnik i jagodnik", "5 borówek w kwaśnym podłożu, truskawki i 3 skrzynie bez zmian • plan 1:50, detale 1:20",
                            S, win, 24, 384, "1:50, 1:20")
     z = Y.Zone(msp, win)
     z.base()
@@ -89,7 +89,7 @@ def sheet_11():
     z.line(Point(G.ZD_C).buffer(G.ZD_R, 32).exterior.coords, "W_OGR_FAKT", linetype="DASHED", ltscale=S * .25, lineweight=25)
     z.out(Point(G.ZD_C).buffer(300, 20), "W-OGR-MALA")
     z.fill(G.NAW_BOX, (40, 40, 40))
-    z.fill(Point(G.ST).buffer(300, 20), (40, 40, 40))
+    z.fill(Point(G.ST).buffer(300, 20), (150, 200, 240))
     z.frame()
     P = L.Placer(bounds=(*sh.m(24, 102), *sh.m(228, 384)), cell=600.0)
     s = G.STRAW.bounds
@@ -112,7 +112,7 @@ def sheet_11():
     for i, v in enumerate(G.STRAW_VAR):
         lab(msp, P, S, [(v, 1.4, "OPIS-WB")], (14000, s[3] - 500 - i * 1000), prefer=[(1, 0), (1, 1)], r=.2 * S)
     for t, xy, pr in ( ("szklarnia 3,8 × 2,5", (19900, -27950), [(0, 0)]), ("kompostownik", (15900, -31200), [(0, 0)]),
-                      ("kwaśna rabata 5,8 × 1,4", (20100, -26080), [(0, 0), (0, -1)]), ("miskant i 'Strong Annabelle' na końcu rabaty wsch.", (G.xE(-21650) - 820, -21650), [(-1, 0), (-1, 1)]), ("właz ZD", G.ZD_C, [(-1, -1), (-1, 0), (1, -1)]), ("zawory NAW", G.NAW, [(1, 1), (1, 0)]), ("SL4 + kran z deszczówką", G.SLUPKI["SL4"]["xy"], [(-1, 1), (-1, 0)]),
+                      ("kwaśna rabata 5,8 × 1,4", (20100, -26080), [(0, 0), (0, -1)]), ("miskant i 'Strong Annabelle' na końcu rabaty wsch.", (G.xE(-21650) - 820, -21650), [(-1, 0), (-1, 1)]), ("właz ZD", G.ZD_C, [(-1, -1), (-1, 0), (1, -1)]), ("zawory NAW", G.NAW, [(1, 1), (1, 0)]), ("studnia", G.ST, [(-1, 0), (-1, 1)]), ("SL4 + kran ze studni", G.SLUPKI["SL4"]["xy"], [(-1, 1), (-1, 0)]),
                       ("drenaż RZ", (13300, -27300), [(0, 1), (1, 1)]), ("koniec żywopłotu: nie zasłania słońca od południa", (12900, -31745), [(1, -1), (1, 1), (0, 1)]),
                       ("sonda SG3 — tylko krzewy, bez drzew", G.PROBES["SG3"], [(-1, 0), (0, 1)])):
         lab(msp, P, S, [(t, 1.6, "OPIS-W")], xy, prefer=pr)
@@ -166,7 +166,7 @@ def sheet_11():
     q.vdim(-.32, -.40, .20, "0,60")
     Pq = Y.placer(msp, sh, xd - 4, 96, xd + 178, 238)
     for t, u, zz, pr in (("kora sosnowa 8 cm, wał +15–20 cm nad trawnik", 1.45, .16, [(1, 1), (1, 0)]), ("kwaśny torf z przekompostowaną korą i trocinami, pH 4,0–4,8; 4,1 m³", 1.2, -.20, [(1, 0), (1, -1)]), ("geowłóknina oddziela od ziemi ogrodowej", 1.54, -.38, [(1, -1)]), ("szklarnia", -.38, 1.2, [(-1, 1), (1, 1)]), ("trawnik: zbiór owoców", 1.80, -.05, [(1, 0), (1, 1)]),
-                         ("obrzeże stalowe 0,25 m", 1.545, .05, [(1, 0), (1, -1)]), ("krzew po ok. 8 latach: 1,6 × 1,2 m", 1.2, 1.4, [(1, 1), (1, 0)]), ("2 linie kroplujące, własny zawór, tylko deszczówka", 1.10, .13, [(1, 1)])):
+                         ("obrzeże stalowe 0,25 m", 1.545, .05, [(1, 0), (1, -1)]), ("krzew po ok. 8 latach: 1,6 × 1,2 m", 1.2, 1.4, [(1, 1), (1, 0)]), ("2 linie kroplujące, własny zawór, woda ze zbiornika", 1.10, .13, [(1, 1)])):
         lab(msp, Pq, S, [(t, 1.6, "OPIS-W")], q.p(u, zz), prefer=pr)
     # ---- prawa kolumna
     x = 434
@@ -182,7 +182,7 @@ def sheet_11():
     y = 97
     for t in ["Dlaczego borówki stoją na miejscu malin: pas 5,8 × 1,4 m mieści dokładnie 5 krzewów co 1,10 m, ma ok. 13 h słońca i zbiór wprost z trawnika. Maliny wypadły w całości razem z drutami i ekranem korzeniowym. Przed sadzeniem trzeba wybrać ziemię na 0,5 m i wyłożyć wykop geowłókniną.",
               "Kolejność odmian 'Duke' – 'Bluecrop' – 'Chandler' – 'Bluecrop' – 'Duke': sąsiednie krzewy różnych odmian dobrze się zapylają, a najbardziej wrażliwy na mróz 'Chandler' stoi w środku.",
-              "Dlaczego skrzynia na truskawki nie stoi przy samym pasie technicznym: pod trawnikiem wzdłuż x 13,9–14,5 biegną kabel, dolewka i rura deszczowa, a dalej zbiornik. Nowe miejsce jest 1,3 m od rury i 0,9 m od zbiornika.",
+              "Dlaczego skrzynia na truskawki nie stoi przy samym pasie technicznym: pod trawnikiem wzdłuż x 13,9–14,5 biegną kabel i rura deszczowa, a dalej zbiornik. Nowe miejsce jest 1,3 m od rury i 0,9 m od zbiornika.",
               "Nie mieszać podłoży: borówki (kwaśne) mają osobny wykop w geowłókninie; warzyw i truskawek nie podlewać wodą z nawozem do borówek. Pomiar pH wiosną, w razie potrzeby siarczan amonu.",
               "Ptaki: siatka na stelażu nad truskawkami (VI) i borówkami (VII–IX)."]:
         y = sh.para("• " + t, 24, y, 2.1, 372, "S-OPISY") - 1.2

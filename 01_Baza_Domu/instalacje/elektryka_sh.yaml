@@ -9,10 +9,10 @@ smarthome_pt02:
 - szafa: RG-A
   modul: RG/IO2
   typ: boneIO ESP 32x10A (P-19)
-  zajetosc: DI 13/32 • DO 20/32
-  rez_pct: 37.5
+  zajetosc: DI 13/32 • DO 21/32
+  rez_pct: 34.4
   cel: OK (wyjścia ≥ 20 %, P-285)
-  zakres: 'Zrzuty K-ZN1..3 (22 kW), SG-Ready PC, EPS/SOC, 6 sekcji nawadniania NAW1–6 (DO11–16) przez TR-NAW 24 V AC; od P-285: DO17–21 strefy podłogówki LS01, DI09 i DI10 tace, DI11 DC-UPS R-AUT, DI12 i DI13 krańcówki W7'
+  zakres: 'Zrzuty K-ZN1..3 (22 kW), SG-Ready PC, EPS/SOC, 7 sekcji nawadniania (DO11–16, DO23) przez TR-NAW 24 V AC; od P-285: DO17–21 strefy podłogówki LS01, DI09 i DI10 tace, DI11 DC-UPS R-AUT, DI12 i DI13 krańcówki W7'
 - szafa: R-AUT
   modul: R-AUT/IO1
   typ: boneIO ESP 32x10A

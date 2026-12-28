@@ -6,11 +6,12 @@ strefa: '3'
 kod: ZEW
 nazwa: Teren i ogród — zagospodarowanie działki
 kondygnacja: Zewnętrze
-status: E6_REV_N_UKLAD_ZAAKCEPTOWANY_W_REV_K
+status: E6_REV_O_UKLAD_ZAAKCEPTOWANY_W_REV_K
 opracowanie:
   etap: E6 — koncepcja ogrodu (architektura krajobrazu, mała architektura, nawadnianie, oświetlenie, sieci w gruncie)
-  rewizja: N
+  rewizja: O
   data: '2026-12-28'
+  zmiany_rev_O: "P-312, P-313: pętle bez przejścia pod podjazdem, 7 sekcji do 1,4 m³/h, 35 zraszaczy, pompa 1,8 m³/h; bez stałej rury z domu do zbiornika"
   zmiany_rev_N: "decyzje inwestora 28.12.2026 (P-308…P-311): studnia uzupełnia zbiornik 5 m³ i zasila kran przy szklarni, bez wody z domu w nawadnianiu; sekcje w pętlach; komora NAW; bez kranu przy drewutni; jeden głośnik; kamery CAM08–CAM10"
   zmiany_rev_M: "audyt instalacji 28.12.2026 (P-301…P-307): czujka PIR09 i tabela sterowania światłem, skrzynki RZ 7,2 m³, pompa DZ-P 4,8 bar z naczyniem 24 l, program wody; układ ogrodu bez zmian"
   zmiany_rev_L: "decyzja inwestora z 28.12.2026 (P-286): oświetlenie włącz / wyłącz, oprawy z własnymi zasilaczami, bez modułów PWM, girlandy i opraw hortensji i traw (puste rury), szklarnia zwykłą oprawą 230 V"
@@ -45,7 +46,7 @@ arkusze:                            # bramka: 1 — funkcja, 2 — zieleń, mate
   - {nr: E6-02, tytul: Plan nasadzeń, skala: '1:50 (A0)', bramka: 2}
   - {nr: E6-03, tytul: Sondy i sieci — koordynacja instalacji podziemnych, skala: '1:50 (A0)', bramka: 3}
   - {nr: E6-04, tytul: Detale ogrodu, skala: '1:25 / 1:12,5 (A0)', bramka: 2}
-  - {nr: E6-05, tytul: "Nawadnianie — 6 sekcji, 32 zraszacze, linie kroplujące", skala: '1:50 (A0)', bramka: 3}
+  - {nr: E6-05, tytul: "Nawadnianie — 7 sekcji, 35 zraszaczy, linie kroplujące", skala: '1:50 (A0)', bramka: 3}
   - {nr: E6-06, tytul: "Oświetlenie, sceny, gniazda, słupki, krany, pergola", skala: '1:50 (A0)', bramka: 3}
   - {nr: E6-07, tytul: Strefa wejścia — plan i przekroje, skala: '1:25 (A0)', bramka: 1}
   - {nr: E6-08, tytul: Rośliny na froncie, skala: '1:50 / 1:75', bramka: 2}
@@ -75,7 +76,7 @@ do_potwierdzenia:                   # sprawy otwarte rev. K — kto potwierdza
   - {temat: "Nawiezienie ogrodu (+0,4–0,6 m przy granicach) — zgoda projektanta PB, odpływ wody na działki sąsiednie (art. 234 Prawa wodnego)", kto: projektant PB}
   - {temat: "Nośność i fundamenty pergoli, płyty pod jacuzzi, podmurówki oporowej — nie liczone w E6", kto: konstruktor}
   - {temat: "Studnia: miejsce, głębokość, wydajność, badanie wody; zgłoszenia i zgody", kto: "hydrogeolog / inwestor"}
-  - {temat: "Pompa DZ-P: model o co najmniej 4,5 bar przy 2,5 m³/h, naczynie 24 l; próba chłonności gruntu dla RZ (przyjęto 5·10⁻⁵ m/s)", kto: projektant IS}
+  - {temat: "Pompa DZ-P: model o co najmniej 4,5 bar przy 1,8 m³/h, naczynie 24 l; próba chłonności gruntu dla RZ (przyjęto 5·10⁻⁵ m/s)", kto: projektant IS}
   - {temat: "Badanie gleby (pH, poziom wody gruntowej) przed zamówieniem roślin", kto: inwestor / wykonawca}
   - {temat: "Klawisz KL-T: Simon 55 Line w wersji zewnętrznej IP44 — potwierdzić u producenta; oprawy 230 V i zasilacze 24 V (20–40 W) — wybór modeli; prąd rozruchu zasilaczy na stykach RG/IO1", kto: projektant WE / SH}
   - {temat: "Sceny ogrodu w ESPHome modułu RG/IO1 — do wykonania przed montażem", kto: projektant SH}

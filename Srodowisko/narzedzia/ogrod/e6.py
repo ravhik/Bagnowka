@@ -31,7 +31,7 @@ from shapely.prepared import prep
 import src
 
 ZERO = 154.00
-REV, DATA = "N", "2026-12-28"          # rev. I: obrys budynku wg PW K, ściemnianie PWM, przepusty (KT-04…KT-16); rev. J: zasilacze LED wg reguły D2 domu; rev. K: bez winorośli i bez drzewa przed oknem 1.04 (P-224), preriowiec zamiast ostnicy (P-266); rev. L: oświetlenie włącz / wyłącz na 230 V, bez girlandy i opraw rabat (P-286); rev. N: studnia, zbiornik 5 m³, sekcje w pętlach (P-308)
+REV, DATA = "O", "2026-12-28"          # rev. I: obrys budynku wg PW K, ściemnianie PWM, przepusty (KT-04…KT-16); rev. J: zasilacze LED wg reguły D2 domu; rev. K: bez winorośli i bez drzewa przed oknem 1.04 (P-224), preriowiec zamiast ostnicy (P-266); rev. L: oświetlenie włącz / wyłącz na 230 V, bez girlandy i opraw rabat (P-286); rev. N: studnia, zbiornik 5 m³, sekcje w pętlach (P-308)
 PLOT_PTS = src.SITE["PLOT"]                    # NW, NE, SE, SW
 PLOT = Polygon(PLOT_PTS)
 NW, NE, SE, SW = PLOT_PTS
@@ -308,7 +308,7 @@ EPTS = GN + [
     ("ROB", ((ROBOT.bounds[0] + ROBOT.bounds[2]) / 2, -650), "stacja robota koszącego, zasilana ze słupka SL1"),
     ("BW", (1600, 6890), "napęd bramy przesuwnej + fotokomórki"),
     ("FT/VD", (10055, 7270), "słupek furtki: zamek FT-Z, wideodomofon, wrzutnik LIST, podświetlany numer domu"), ("ZK/FO", (-4910, 6970), "złącze OSD i wejście światłowodu w słupku narożnym"),
-    ("SZ", (18800, 3600), "sonda poziomu szamba"), ("DZ-P", ZD_C, "pompa, sonda poziomu i pływak w zbiorniku deszczówki"), ("ST", ST, "pompa głębinowa w studni"), ("NAW", NAW, "6 elektrozaworów 24 V AC"),
+    ("SZ", (18800, 3600), "sonda poziomu szamba"), ("DZ-P", ZD_C, "pompa, sonda poziomu i pływak w zbiorniku deszczówki"), ("ST", ST, "pompa głębinowa w studni"), ("NAW", NAW, "7 elektrozaworów 24 V AC"),
     ("GRUNT", (9900, -20400), "czujnik wilgotności gruntu w środku trawnika, poza słońcem odbitym od szyb")]
 
 # ---------------------------------------------------------------- rośliny

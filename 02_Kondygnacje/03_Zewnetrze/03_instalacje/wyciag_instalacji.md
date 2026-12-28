@@ -2,13 +2,13 @@
 
 > Wygenerowano automatycznie przez `scal_dom.py` (`Srodowisko/narzedzia/ogrod/teren_dom.py`) z `01_Baza_Domu/instalacje/teren_ogrod.yaml`, modelu ogrodu i bazy domu. **Nie edytuj tego pliku ręcznie.**
 
-Opracowanie: E6 — koncepcja ogrodu (architektura krajobrazu, mała architektura, nawadnianie, oświetlenie, sieci w gruncie) rev. N z 2026-12-28 — status: `E6_REV_N_UKLAD_ZAAKCEPTOWANY_W_REV_K`.
+Opracowanie: E6 — koncepcja ogrodu (architektura krajobrazu, mała architektura, nawadnianie, oświetlenie, sieci w gruncie) rev. O z 2026-12-28 — status: `E6_REV_O_UKLAD_ZAAKCEPTOWANY_W_REV_K`.
 
 ## 0. Kontrola połączeń ogród ↔ dom — OK 15, UWAGA 1, NIE 0
 | Nr | Kontrola | Wynik | Ustalenie | Adresat |
 |---|---|---|---|---|
 | KT-01 | Baza instalacji terenu = model ogrodu E6 (położenia ±1 mm, trasy, moc i kanały grup, kable 24 V, zasilacze, kompletność) | **OK** | 44 punkty, 9 tras, 10 grup, 0 kabli 24 V z RG, 6 zasilacze lokalne, 0 zasilacz w RG — zgodne | — |
-| KT-02 | Nawadnianie: sekcje bazy = model; największa sekcja w zasięgu pompy DZ-P; odległości studni; pętle | **OK** | 6 sekcji; max 2,41 m³/h przy 3,9 bar ≤ pompa 2,5 m³/h / 4,5 bar | — |
+| KT-02 | Nawadnianie: sekcje bazy = model; największa sekcja w zasięgu pompy DZ-P; odległości studni; pętle poza podjazdem | **OK** | 7 sekcji; max 1,36 m³/h przy 3,9 bar ≤ pompa 1,8 m³/h / 4,5 bar | — |
 | KT-03 | Obwody terenu istnieją w rejestrze obwodów rev2 (Obwody.csv) albo w obwody_nowe | **OK** | 15 obwodów: RG-Q06, RG-Q07, RG-Q08, RG-Q09, RG-Q10, RG-Q11, RG-Q12, RG-Q13, RG-Q14, RG-Q18, RG-Q40, RG-Q41, RG-Q42, RG-Q43, RPral-Q14 | — |
 | KT-04 | Obwody w obliczeniach PT02 (obliczenia_pt2.py) = rejestr rev2: numer i odbiór, zabezpieczenie, przekrój | **OK** | sprawdzono 9 obwodów z obliczeń PT02 (w tym 9 z zabezpieczeniem i przekrojem) — zgodne z rev2 | — |
 | KT-05 | Moc opraw ogrodu na obwodach ≤ moc obwodu przyjęta w rev2 | **OK** | RG-Q12: 93,0 W (rev2 0,4 kW, RCBO B10); RG-Q42: 56,5 W (rev2 0,3 kW, RCBO B10); moc bez strat zasilaczy | — |
@@ -18,11 +18,11 @@ Opracowanie: E6 — koncepcja ogrodu (architektura krajobrazu, mała architektur
 | KT-09 | Kanalizacja do zbiornika szczelnego startuje w osi pionu (budynek.yaml) | **OK** | KS-ZB x 11900, pion KS1 x 11900 (pom. 1.03) | — |
 | KT-10 | Przepusty instalacji ogrodu przez ściany parteru: w polu jednej ściany, poza trzpieniami (16 miejsc) | **OK** | wszystkie przepusty w polu jednej ściany | — |
 | KT-11 | Obrys budynku wg projektu konstrukcyjnego: lico ocieplenia w modelu domu = PW K K-2 (±10 mm), obrys w modelu ogrodu = model domu + warstwa wykończeniowa (±1 mm) | **OK** | 22 odcinków elewacji parteru zgodnych z liniami ocieplenia PW K K-2; ogród: obrys z modelu domu (src.obrys_domu), średnia odchyłka 0,0 mm; rev. H brała lica z PB A01 (do 13 cm dalej od domu) — decyzja inwestora 2026-12-18: wymiary budynku wg PW K | — |
-| KT-12 | Moduły boneIO w RG: rezerwa ≥ 20 % na moduł (standardy.yaml), wyjścia ogrodu = baza terenu = model | **OK** | RG/IO1 DO 20/32 (rezerwa 37,5 %); RG/IO2 DO 20/32 (rezerwa 37,5 %) | — |
+| KT-12 | Moduły boneIO w RG: rezerwa ≥ 20 % na moduł (standardy.yaml), wyjścia ogrodu = baza terenu = model | **OK** | RG/IO1 DO 20/32 (rezerwa 37,5 %); RG/IO2 DO 21/32 (rezerwa 34,4 %) | — |
 | KT-13 | Oświetlenie ogrodu włącz / wyłącz: przekaźniki RG/IO, pary styków i kable w jednym obwodzie, zasilacze dostępne | **OK** | 10 grup na przekaźnikach, 10 kabli 230 V, 6 zasilaczy 24 V przy oprawach; klawisz KL-T na RG/IO1.DI11–DI14 (L1 bez LAN i HA) | — |
 | KT-14 | Jednostka AC-Z: położenie rev2 mieści się w obrysie z modelu ogrodu | **OK** | rev2 (18300, -10400), obrys ogrodu [18100, -10850, 18450, -9950]; nad jednostką kinkiet EL5 (WE-E6-29) | — |
-| KT-15 | Odwołania bazy do rejestru zmian E6 istnieją; stan wdrożenia zmian w projektach domu | **UWAGA** | rejestr 64 poz. (WE 33, WS 21, WK 10), baza odwołuje się do 46; wdrożone w bazie domu: wyjścia oświetlenia RG/IO1, adresy RG/IO1 i RG/IO2 (P-267), obwody obliczeń PT02 (KT-04); pozostałe zmiany WE/WS/WK do uzgodnień z projektantami (E6 rev. N, zaakceptowany 27.12.2026) | projektanci WE / IS / konstruktor |
-| KT-16 | Standardy ogrodu = standardy domu: 12 technicznych, 4 rysunkowych (standardy.yaml, katalog, standard.yaml CAD, skille) | **OK** | wymiary budynku wg projektu konstrukcyjnego — KT-11 OK OK; ±0,00 = 154,00 m n.p.m., osie 1/A — e6.ZERO = 154,00 OK; osie konstrukcyjne 1–6 — 6 osi, odchyłka max 3 mm OK; sterownik oświetlenia ogrodu z katalogu domu — boneIO ESP 32x10A (P-19) OK; barwa 2700–3000 K (dekoracyjne do 1800 K), CRI ≥ 90 — oprawy 2700 K, CRI ≥ 90 OK; spadek napięcia oświetlenia ≤ 3 %, ρ Cu jak w obliczeniach domu — kable 230 V oświetlenia: max 0,05 %, ρ = 0.0185 OK; bez grubych przewodów do opraw, zasilacz 24 V przy LED — 10 kabli, zasilacze: LZ-LB, LZ-LW, LZ-SL2, LZ-SL3, LZ-PG1, LZ-PG3 OK; RCD 30 mA na obwodach gniazd i oświetlenia — 15 obwodów terenu — wszystkie 30 mA OK; kable w gruncie YKY w rurach osłonowych — kable oświetlenia w wykopach: YKY OK; lokalna autonomia L1: klawisz i wyjście w tej samej rozdzielnicy, bez LAN i HA — KL-T na RG/IO1.DI11–DI14, oświetlenie tarasu na RG/IO1 OK; rezerwa wyjść modułów ≥ 20 % — KT-12 OK OK; rewizja karty strefy = model — teren.yaml rev. N, model rev. N OK; pismo Arial / Arial Bold — arial.ttf, arialbd.ttf OK; tabelka: pola INWESTOR … FORMAT, pola podpisów puste — komplet OK; najmniejszy napis ≥ 1,8 mm na papierze — 0 z 3067 napisów w 12 arkuszach mniejsze OK; warstwy wg standardu (branża–element, PN-EN ISO 13567) — wszystkie ze standardu OK | — |
+| KT-15 | Odwołania bazy do rejestru zmian E6 istnieją; stan wdrożenia zmian w projektach domu | **UWAGA** | rejestr 64 poz. (WE 33, WS 21, WK 10), baza odwołuje się do 46; wdrożone w bazie domu: wyjścia oświetlenia RG/IO1, adresy RG/IO1 i RG/IO2 (P-267), obwody obliczeń PT02 (KT-04); pozostałe zmiany WE/WS/WK do uzgodnień z projektantami (E6 rev. O, zaakceptowany 27.12.2026) | projektanci WE / IS / konstruktor |
+| KT-16 | Standardy ogrodu = standardy domu: 12 technicznych, 4 rysunkowych (standardy.yaml, katalog, standard.yaml CAD, skille) | **OK** | wymiary budynku wg projektu konstrukcyjnego — KT-11 OK OK; ±0,00 = 154,00 m n.p.m., osie 1/A — e6.ZERO = 154,00 OK; osie konstrukcyjne 1–6 — 6 osi, odchyłka max 3 mm OK; sterownik oświetlenia ogrodu z katalogu domu — boneIO ESP 32x10A (P-19) OK; barwa 2700–3000 K (dekoracyjne do 1800 K), CRI ≥ 90 — oprawy 2700 K, CRI ≥ 90 OK; spadek napięcia oświetlenia ≤ 3 %, ρ Cu jak w obliczeniach domu — kable 230 V oświetlenia: max 0,05 %, ρ = 0.0185 OK; bez grubych przewodów do opraw, zasilacz 24 V przy LED — 10 kabli, zasilacze: LZ-LB, LZ-LW, LZ-SL2, LZ-SL3, LZ-PG1, LZ-PG3 OK; RCD 30 mA na obwodach gniazd i oświetlenia — 15 obwodów terenu — wszystkie 30 mA OK; kable w gruncie YKY w rurach osłonowych — kable oświetlenia w wykopach: YKY OK; lokalna autonomia L1: klawisz i wyjście w tej samej rozdzielnicy, bez LAN i HA — KL-T na RG/IO1.DI11–DI14, oświetlenie tarasu na RG/IO1 OK; rezerwa wyjść modułów ≥ 20 % — KT-12 OK OK; rewizja karty strefy = model — teren.yaml rev. O, model rev. O OK; pismo Arial / Arial Bold — arial.ttf, arialbd.ttf OK; tabelka: pola INWESTOR … FORMAT, pola podpisów puste — komplet OK; najmniejszy napis ≥ 1,8 mm na papierze — 0 z 3091 napisów w 12 arkuszach mniejsze OK; warstwy wg standardu (branża–element, PN-EN ISO 13567) — wszystkie ze standardu OK | — |
 
 ## 1. Elektryka i Smart Home — punkty (25)
 Rozdzielnica: RG w 1.14 wg propozycji G3 (sekcje RG-E / RG-A, N / B1). Przepusty pozostają w 1.15. Długości E6 od starej RG do przeliczenia po Q-K3.
@@ -48,12 +48,12 @@ Rozdzielnica: RG w 1.14 wg propozycji G3 (sekcje RG-E / RG-A, N / B1). Przepusty
 | `ZK/FO` | złącze OSD i wejście światłowodu | -4910, 6970 | — | teren | WLZ | C308 YKY 5×16 w rurze Ø110; C307 HDPE Ø40 | ZK, FO | WE-E6-42 | złącze kablowo-pomiarowe ZK i wejście światłowodu w słupku narożnym ogrodzenia |
 | `SZ` | sonda poziomu szamba | 18800, 3600 | — | teren | — | RG/IO1.DI06 (próg 80 %) + ADC 0–10 V RG/IO1 • C314 | SZ | WE-E6-42 | przetwornik 4–20 mA / 0–10 V, 24 V |
 | `SZ-R` | rezerwa pompowni ścieków | 21000, 2500 | — | teren | RG-Q11 | C315 | SZ-R | — | kabel w skrzynce IP65 przy zbiorniku szczelnym — rev2, w E6 bez zmian (położenie robocze rev2) |
-| `DZ-P` | pompa zatapialna w zbiorniku deszczówki | 15900, -27900 | — | teren | RG-Q10 | RG/IO1.DO04 podaje zasilanie przez stycznik; start i stop robi elektronika pompy, suchobieg — pływak w pompie • C316 ok. 46 m, 3 × 4 mm² | DZ-P | WE-E6-39 | co najmniej 4,5 bar przy 2,5 m³/h (najtrudniejsza sekcja S2 potrzebuje 3,9 bar), elektroniczna kontrola przepływu; typowe pompy do deszczówki z ok. 45 m podnoszenia są za słabe; filtr 120 mesh, regulator 1,5 bar dla sekcji kroplujących (WS-E6-15) |
+| `DZ-P` | pompa zatapialna w zbiorniku deszczówki | 15900, -27900 | — | teren | RG-Q10 | RG/IO1.DO04 podaje zasilanie przez stycznik; start i stop robi elektronika pompy, suchobieg — pływak w pompie • C316 ok. 46 m, 3 × 4 mm² | DZ-P | WE-E6-39 | co najmniej 4,5 bar przy 1,8 m³/h (sekcje trawnika potrzebują 3,9 bar przy 1,4 m³/h), elektroniczna kontrola przepływu; typowe pompy do deszczówki z ok. 45 m podnoszenia są za słabe; filtr 120 mesh, regulator 1,5 bar dla sekcji kroplujących (WS-E6-15) |
 | `DZ-S` | pływak najwyższego poziomu dolewki | 15900, -27900 | — | teren | — | RG/IO1.DI07 — otwarty styk zatrzymuje uzupełnianie, także gdy sonda zawiedzie • C317 | DZ-S | WE-E6-39 | NC, 24 V, na poziomie ok. 3,2 m³ |
 | `DZ-L` | sonda poziomu wody w zbiorniku | 15900, -27900 | — | teren | — | RG/IO1, drugie wejście ADC 0–10 V • C317 (wolne pary) | — | WE-E6-39 | hydrostatyczna, 0–2,5 m słupa wody, przetwornik 0–10 V, 24 V; poziom w % na tablecie i w telefonie (P-308) |
 | `ST-P` | pompa głębinowa w studni | 17300, -29450 | — | teren | RG-Q43 | RG/IO1.DO12 podaje zasilanie przez stycznik (tylko w sezonie); start i stop robi sterownik ciśnieniowy w komorze NAW z ochroną przed suchobiegiem • C501 ok. 53 m, YKY 3×4 | — | WE-E6-63 | 230 V, do 1,1 kW; ok. 2 m³/h przy 3 bar na kranie; wysokość podnoszenia dobrać po wykonaniu studni (założenie: lustro przy pompowaniu do 20 m) |
-| `NAW` | komora NAW — elektrozawory nawadniania | 15750, -25750 | — | teren | RG-Q18 | RG/IO2.DO11–DO16 przez TR-NAW 24 V AC; zawór dolewki ZN: RG/IO1.DO03 przez przekaźnik • C318 YKY 12×1,5 ok. 45 m (7 zaworów, wspólna, 4 wolne) | NAW | WE-E6-40 | 6 sekcji (rev2: 8); komora 80 × 120 w żwirze przy szklarni, opis w wod_kan.punkty.NAW |
-| `GRUNT` | czujnik wilgotności gruntu | 9900, -20400 | — | teren | — | RG/IO1.DI08 — blokada S1–S5 w ESPHome RG; S6 (szklarnia, skrzynie) bez blokady (P-306) • C319 | GRUNT | WE-E6-41 | środek trawnika głównego, wzdłuż trasy kabli, poza słońcem odbitym od szyb |
+| `NAW` | komora NAW — elektrozawory nawadniania | 15750, -25750 | — | teren | RG-Q18 | RG/IO2.DO11–DO16 i DO23 przez TR-NAW 24 V AC; zawór dolewki ZN: RG/IO1.DO03 przez przekaźnik • C318 YKY 12×1,5 ok. 45 m (8 zaworów, wspólna, 3 wolne) | NAW | WE-E6-40 | 7 sekcji (rev2: 8); komora 80 × 120 w żwirze przy szklarni, opis w wod_kan.punkty.NAW |
+| `GRUNT` | czujnik wilgotności gruntu | 9900, -20400 | — | teren | — | RG/IO1.DI08 — blokada S1–S5 i S7 w ESPHome RG; S6 (szklarnia, skrzynie) bez blokady (P-306) • C319 | GRUNT | WE-E6-41 | środek trawnika głównego, wzdłuż trasy kabli, poza słońcem odbitym od szyb |
 
 ## 2. Oświetlenie ogrodu — grupy sterowane (10)
 | Grupa | Nazwa | Moc [W] | Obwód | Zasilanie | Elementy | Wyjście sterujące | Rejestr |
@@ -79,7 +79,7 @@ Kinkiety na elewacji (przepust przez ścianę domu):
 | `EL5` | 18100, -10500 | 2150 | 1.05 | ELW | ściana wsch. między oknami 1.05 i 1.06, nad jednostką AC-Z — stożek światła pada na jej wierzch |
 
 ## 3. Kanały modułów boneIO w RG związane z terenem (rev2 → E6)
-| Moduł | Kanał | rev2 | E6 rev. N |
+| Moduł | Kanał | rev2 | E6 rev. O |
 |---|---|---|---|
 | RG/IO1 | DO03 | OG1 | ZN zawór studnia → zbiornik (P-308, dawniej dolewka DOL z domu) |
 | RG/IO1 | DO04 | EL | DZ-P zezwolenie (P-267, dawniej RG/IO3.DO10) |
@@ -114,6 +114,7 @@ Kinkiety na elewacji (przepust przez ścianę domu):
 | RG/IO2 | DO14 | NAW4 | sekcja S4 (dawniej RG/IO3.DO04) |
 | RG/IO2 | DO15 | NAW5 | sekcja S5 (dawniej RG/IO3.DO05) |
 | RG/IO2 | DO16 | NAW6 | sekcja S6 (dawniej RG/IO3.DO06) |
+| RG/IO2 | DO23 | — | sekcja S7 (P-312) |
 
 Kable 230 V oświetlenia z RG:
 
@@ -161,19 +162,20 @@ Zasilacze 24 V przy LED:
 | `SO` | studzienka z zaworem odcinającym i spustem | 400, -10120 | teren | WS-E6-07 | odcięcie i spust linii do ZO2 (pod chodnikiem x −0,80) |
 | `ZO2` | kran ogrodowy — wodociąg | 100, -13610 | teren | WS-E6-09 | w słupku SL3 przy grillu; także napełnianie jacuzzi; za podlicznikiem ogrodowym WM-OG, tak jak kran ZG-BR w garażu |
 | `ZO3` | kran ogrodowy — studnia (pompa ST-P) | 15500, -26750 | teren | WS-E6-10 | w słupku SL4 przy szklarni; tabliczka „woda nie do picia” |
-| `NAW` | komora wody ogrodowej | 15750, -25750 | teren | WS-E6-11 | 80 × 120 cm, gł. 90, dno ze żwiru (woda ze spustów wsiąka), pokrywa dwuczęściowa. Nawadnianie: filtr dyskowy 120 mesh z manometrem przed i za, naczynie 24 l, belka 6 zaworów 24 V AC, regulator 1,5 bar dla S3–S6. Studnia: filtr osadnikowy z płukaniem, sterownik ciśnieniowy, naczynie 24 l, zawór dolewki ZN 24 V AC z zaworem dławiącym, wyjście na ZO3. Dwa przyłącza sprężarki i spusty na zimę |
+| `NAW` | komora wody ogrodowej | 15750, -25750 | teren | WS-E6-11 | 80 × 120 cm, gł. 90, dno ze żwiru (woda ze spustów wsiąka), pokrywa dwuczęściowa. Nawadnianie: filtr dyskowy 120 mesh z manometrem przed i za, naczynie 24 l, belka 7 zaworów 24 V AC, regulator 1,5 bar dla S3–S6. Studnia: filtr osadnikowy z płukaniem, sterownik ciśnieniowy, naczynie 24 l, zawór dolewki ZN 24 V AC z zaworem dławiącym, wyjście na ZO3. Dwa przyłącza sprężarki i spusty na zimę |
 | `ST` | studnia wiercona | 17300, -29450 | teren | WS-E6-62 | w żwirowej ścieżce warzywnika, właz Ø 60 w poziomie terenu; głębokość i wydajność ustala hydrogeolog (założenie: do 30 m, co najmniej 1,5 m³/h); 7 m od najbliższej sondy pompy ciepła, 31 m od szamba. Wiercić przed zbiornikiem i szklarnią |
 | `ZD` | zbiornik deszczówki 5 m³ | 15900, -27900 | teren | WS-E6-03 | Ø 2,2 m, właz w pasie żwirowym przy szklarni; pompa DZ-P, sonda DZ-L, pływak DZ-S; filtr koszowy na wlocie deszczówki; dolewka ze studni przez ZN z wylotem w szyjce nad P153,40; przelew do RZ |
 | `RZ` | skrzynki rozsączające 9 | 9100, -27500 | teren | WS-E6-05 | pod trawnikiem, pojemność 7,2 m³ (P-305, dawniej ok. 1,2 m³); dno P152,81 = 0,41 m nad wysoką wodą gruntową, wierzch P153,23; odpowietrzenie; nadmiar wypływa kratką w trawniku przy zbiorniku ZD, nie przy domu |
 | `KS-ZB` | kanalizacja sanitarna do zbiornika szczelnego | 11900, -4280 | 1.03 | WS-E6-16 | z pionu KS1 (1.03) prosto do y −2,70, skos 45° pod miejscem na ławkę, x 14,00 do szamba; 1,5 m od naroża ławy skrzydła wsch. |
 | `SZAMBO` | zbiornik szczelny | 18800, 3600 | teren | — | 3,2 × 2,8 m wg PW IS; sonda poziomu SZ |
 
-Kanalizacja deszczowa: 2 × Ø160, spadek 1 %, ok. 100.2 m, rury spustowe RS1, RS2, RS3, RS4, RS5, RS6, RS7, RS8, RS9, RS10 — wschodni (RS2, RS10, RS4, RS5, RS6) i zachodni (RS1, RS3, RS7–RS9, pergola); start P153,45, wlot do ZD P152,98; PE zgrzewana przy drzewach bliżej niż 2,5 m. Linia ogrodowa z 1.14: 5.8 m. Pompa DZ-P: 2.5 m³/h przy 4.5 bar.
+Kanalizacja deszczowa: 2 × Ø160, spadek 1 %, ok. 100.2 m, rury spustowe RS1, RS2, RS3, RS4, RS5, RS6, RS7, RS8, RS9, RS10 — wschodni (RS2, RS10, RS4, RS5, RS6) i zachodni (RS1, RS3, RS7–RS9, pergola); start P153,45, wlot do ZD P152,98; PE zgrzewana przy drzewach bliżej niż 2,5 m. Linia ogrodowa z 1.14: 5.8 m. Pompa DZ-P: 1.8 m³/h przy 4.5 bar.
 
 | Sekcja | Zakres | Rodzaj | q [m³/h] | p [bar] | Uwagi |
 |---|---|---|---|---|---|
-| S1 | trawnik zachodni | 15 zraszaczy | 1.41 | 3.9 | — |
-| S2 | trawnik wschodni i frontowy | 17 zraszaczy | 2.41 | 3.9 | — |
+| S1 | pas przy garażu i zachodnia połowa ogrodu | 13 zraszaczy | 1.35 | 3.9 | — |
+| S2 | wschodnia połowa ogrodu | 8 zraszaczy | 1.36 | 3.9 | — |
+| S7 | trawnik frontowy i pas przy sypialni | 14 zraszaczy | 0.99 | 3.9 | — |
 | S3 | rabaty | linia kroplująca | 1.02 | 2.5 | — |
 | S4 | rośliny sucholubne | linia kroplująca | 0.08 | 2.5 | zawsze razem z S5 |
 | S5 | drzewa i żywopłot | pętle i linie kroplujące | 0.51 | 2.5 | — |
@@ -204,7 +206,7 @@ Kolektor w gruncie (1400, -22600) — pień solanki x 1,40 — rowy 29,8 m (PW I
 | WK-E6-51 | kotwy huśtawki i wieży ≥ 4,0 m od sondy SG1 | konstruktor |
 | WK-E6-52 | obrys budynku w ogrodzie wg PW K (lico = rdzeń + EPS 20/25 cm + 2 cm); rev. H brała lica z PB A01 (do 13 cm dalej) | autor PB + konstruktor (informacyjnie) |
 
-## 9. Rejestr zmian międzybranżowych E6 rev. N (64 pozycji, z `E6_rejestr_zmian.csv`)
+## 9. Rejestr zmian międzybranżowych E6 rev. O (64 pozycji, z `E6_rejestr_zmian.csv`)
 | Rejestr | Nr | ID | Element | Zmiana | Uzasadnienie |
 |---|---|---|---|---|---|
 | WS | WS-E6-01 | SG1–SG3 | sondy PC (S-01, site.py) | (1,80; -27,20) / (10,00; -28,30) / (17,80; -27,20) → (2,50; -22,60) / (10,50; -22,60) / (18,50; -22,60) | bliżej budynku; wszystkie kryteria S-01 spełnione (bez zmian od rev. C) |
@@ -217,11 +219,11 @@ Kolektor w gruncie (1400, -22600) — pień solanki x 1,40 — rowy 29,8 m (PW I
 | WS | WS-E6-08 | ZO1 | kran przy drewutni (słupek SL1) | usunięty | rev. N: decyzja inwestora 28.12.2026 (P-308); słupek zostaje z gniazdami |
 | WS | WS-E6-09 | ZO2 | kran przy grillu (słupek SL3) | (8,20; -19,30) → (0,10; -13,61) | miejsce wskazane przez inwestora; także napełnianie jacuzzi |
 | WS | WS-E6-10 | ZO3 | kran przy szklarni (słupek SL4), woda ze studni (rev. N) | (-3,20; -11,50) → (15,50; -26,75) | miejsce wskazane przez inwestora; tabliczka „woda nie do picia” |
-| WS | WS-E6-11 | NAW | komora wody ogrodowej (do rev. M studzienka 60 × 40) | (0,86; -19,92) → (15,75; -25,75), 80 × 120, gł. 90 | rev. N: zawory 6 sekcji, filtry, naczynia, spusty i przyłącza sprężarki w jednym miejscu, obok zbiornika |
+| WS | WS-E6-11 | NAW | komora wody ogrodowej (do rev. M studzienka 60 × 40) | (0,86; -19,92) → (15,75; -25,75), 80 × 120, gł. 90 | rev. N: zawory 7 sekcji, filtry, naczynia, spusty i przyłącza sprężarki w jednym miejscu, obok zbiornika |
 | WS | WS-E6-12 | kanalizacja deszczowa przy drzewach | rura Ø160 na odcinkach bliżej niż 2,5 m od pni (graby G1–G6, świdośliwa A1) | PVC kielichowa → PE zgrzewana doczołowo, ok. 15 m | rev. G: zamiast ekranów korzeniowych |
 | WS | WS-E6-13 | S6, borówki | osobny zawór ręczny | deszczówka z domieszką wody ze studni; twarda woda podnosi pH, sprawdzać raz w roku; rev. H: linia 5,5 m na miejscu malin | kwaśne podłoże |
 | WS | WS-E6-14 | S6, winorośl | linia rozruchowa (rev. H–J) | usunięta; S3 podlewa całą rabatę wsch. | rev. K: bez winorośli, decyzja inwestora 26.12.2026 (P-224) |
-| WS | WS-E6-15 | DZ-P | pompa w zbiorniku | punkt pracy 2,5 m³/h przy 4,5 bar, filtr 120 mesh, regulator 1,5 bar dla sekcji kroplujących | dysze rotacyjne potrzebują 2,8 bar; rev. N: pętle zmniejszyły straty |
+| WS | WS-E6-15 | DZ-P | pompa w zbiorniku | punkt pracy 1,8 m³/h przy 4,5 bar, filtr 120 mesh, regulator 1,5 bar dla sekcji kroplujących | dysze rotacyjne potrzebują 2,8 bar; rev. N: pętle zmniejszyły straty |
 | WS | WS-E6-16 | kanalizacja sanitarna | odcinek do zbiornika szczelnego | PW IS x = 12,30 → wyjście x 11,90 prosto do y −2,70, skos 45° pod miejscem na ławkę, x 14,00 do szamba | 1,5 m od naroża ławy skrzydła wsch.; rev. F: x 13,80 → 14,00, żeby lilaki miały 1,0 m od rury |
 | WS | WS-E6-17 | JAC | jacuzzi | (9,00; -24,00) → (-0,10; -16,76): dmuchane Ø 2,0 pod pergolą | bez stałych rur; spust na trawnik po odstaniu (bez chloru) |
 | WS | WS-E6-18 | nasyp | wszystkie sieci w ogrodzie | ok. 0,45 m więcej przykrycia; włazy i rewizje do nowego terenu | ogród w poziomie tarasów |
@@ -246,7 +248,7 @@ Kolektor w gruncie (1400, -22600) — pień solanki x 1,40 — rowy 29,8 m (PW I
 | WE | WE-E6-37 | SZK | lampa szklarni (nowa) | oprawa liniowa IP65 230 V 1,2 m ze słupka SL4 | rev. L: włączana razem z drzewami |
 | WE | WE-E6-38 | sterowanie | 10 grup, 7 scen | rev. L: przekaźniki RG/IO1: LB DO15, LW DO16, DOJ DO17, DRF DO18, EL DO19, ELW DO20, DRO DO05, PG2 DO06, PG1 DO13, PG3 DO14 | decyzja inwestora 28.12.2026 (P-286): bez ściemniania i bez modułów PWM; pary styków w jednym obwodzie |
 | WE | WE-E6-39 | DZ-P, DZ-S | pompa, sonda poziomu, pływak | (−4,00; −16,00) → (15,90; -27,90) | kable C316, C317: 21 → ok. 46 m, pompa 3×4 mm² |
-| WE | WE-E6-40 | NAW | elektrozawory 24 V AC | (−3,00; −19,00) → (15,75; -25,75) | kabel C318: 23 → ok. 45 m, 12 żył (7 zaworów, wspólna, 4 wolne) |
+| WE | WE-E6-40 | NAW | elektrozawory 24 V AC | (−3,00; −19,00) → (15,75; -25,75) | kabel C318: 23 → ok. 45 m, 12 żył (8 zaworów, wspólna, 3 wolne) |
 | WE | WE-E6-41 | GRUNT | czujnik wilgotności | (−3,00; −21,00) → (9,90; -20,40) | środek trawnika głównego, wzdłuż trasy kabli |
 | WE | WE-E6-42 | BW, FT, ZK/FO, SZ | brama, furtka, złącza, sonda szamba | położenia wg E6-06 / CSV (bez zmian od rev. C) | w rev2 położenia robocze |
 | WK | WK-E6-43 | teren ogrodu | rzędne PZT | ogród nawieziony do P153,88–153,95 (ok. 316 m³ nasypu + 69 m³ ziemi urodzajnej) | PB: „bez zmian rzędnych terenu na granicy” — uzgodnić z projektantem PB; woda nie może spływać na działki sąsiednie (art. 234 Prawa wodnego) |
@@ -270,4 +272,4 @@ Kolektor w gruncie (1400, -22600) — pień solanki x 1,40 — rowy 29,8 m (PW I
 | WE | WE-E6-61 | PIR09 | czujka światła wejścia (nowa) | (14,15; -3,31) h 2,40, SATEL OPAL Plus, kabel C500 | rev. M (P-301): po 22:30 światło wejścia na ruch; sygnał przez SATEL do RG/IO1.DI15 |
 | WS | WS-E6-62 | ST | studnia wiercona (nowa) | (17,30; -29,45), do 30 m, co najmniej 1,5 m³/h (założenia) | rev. N (P-308): uzupełnia zbiornik i zasila kran ZO3; miejsce, głębokość i jakość wody ustala hydrogeolog |
 | WE | WE-E6-63 | ST-P | pompa w studni (nowa) | RG-Q43, kabel C501 YKY 3×4 ok. 52 m | rev. N (P-308): zezwolenie RG/IO1.DO12, start i stop ze sterownika ciśnieniowego w NAW |
-| WS | WS-E6-64 | S1–S6 | układ rur nawadniania | gałęzie → zamknięte pętle PE 32 | rev. N (P-309): decyzja inwestora; różnica ciśnienia między zraszaczami sekcji do 0,03 bar; rura pod podjazdem przed kostką |
+| WS | WS-E6-64 | S1–S7 | układ rur i zraszacze | gałęzie → zamknięte pętle; 6 → 7 sekcji, 32 → 35 zraszaczy; S3 i S5 po dwie pętle, nic pod podjazdem | rev. O (P-312): decyzja inwestora; każda sekcja do 1,4 m³/h, różnica ciśnienia między zraszaczami do 0,01 bar; przejścia pod dojściem i chodnikiem w rurach Ø 110; S7 na RG/IO2.DO23 |

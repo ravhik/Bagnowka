@@ -115,7 +115,7 @@ def model():
     pr, pp = G.probe_check()
     return dict(G=G, O=O, pts=pts, lamps={l["id"]: l for l in O.PTS}, cables=G.CABLES, trench=G.trench_len,
                 groups=O.GROUPS, gpower=O.group_power(), min_scene=min_sc, sections={r["sec"]: r for r in secs},
-                probes=pr, probe_pairs=pp, studnia=G.well_check(), bld=G.BLD, acz=G.ACZ.bounds, slupki=G.SLUPKI,
+                probes=pr, probe_pairs=pp, studnia=G.well_check(), trasy=N.kontrola_rur(), well=N.WELL_Q, bld=G.BLD, acz=G.ACZ.bounds, slupki=G.SLUPKI,
                 kable230={r["kabel"]: r for r in O.zasilanie_230v()}, zasilacze={z["zasilacz"]: z for z in O.zasilacze()}, wyj=O.WYJ,
                 klawisz=O.KLAWISZ, rho=O.RHO, du_max=O.DU_MAX, zero=G.ZERO, rev=G.REV)
 
@@ -262,12 +262,13 @@ def kontrole(T, M=None):
            for s, v in W["nawadnianie"].items() if s not in M["sections"] or abs(M["sections"][s]["q"] - v["q"]) > 0.005 or abs(M["sections"][s]["need"] - v["p"]) > 0.05]
     zle += [f"studnia: {n} {j:.1f} m < {d} m" for n, d, j, ok_ in M["studnia"] if not ok_]
     zle += [f"{s}: różnica ciśnienia {r['rozrzut']:.2f} bar > 0,10" for s, r in M["sections"].items() if (r["rozrzut"] or 0) > 0.1]
+    zle += M["trasy"] + [f"sekcja {s} bierze {v['q']} m³/h, studnia {M['well']}" for s, v in W["nawadnianie"].items() if v["q"] > M["well"]]
     zle += [f"sekcja {s} modelu nie ma w bazie" for s in M["sections"] if s not in W["nawadnianie"]]
     qmax = max(v["q"] for v in W["nawadnianie"].values())
     pmax = max(v["p"] for v in W["nawadnianie"].values())
     pomp = W["pompa_DZ-P"]
     pok = qmax <= pomp["q_m3h"] and pmax <= pomp["p_bar"]
-    add("KT-02", "Nawadnianie: sekcje bazy = model; największa sekcja w zasięgu pompy DZ-P; odległości studni; pętle", "OK" if not zle and pok else "NIE",
+    add("KT-02", "Nawadnianie: sekcje bazy = model; największa sekcja w zasięgu pompy DZ-P; odległości studni; pętle poza podjazdem", "OK" if not zle and pok else "NIE",
         ("; ".join(zle) + " " if zle else "") + f"{len(W['nawadnianie'])} sekcji; max {_n(qmax, 2)} m³/h przy {_n(pmax)} bar ≤ pompa {_n(pomp['q_m3h'])} m³/h / {_n(pomp['p_bar'])} bar"
         + ("" if pok else " — PRZEKROCZONE"), "projektant IS (dobór pompy)" if not pok or zle else "—")
 

@@ -30,7 +30,7 @@ SHEETS = [("E6-01", "E6-01_Plan_zagospodarowania_ogrodu", "Plan zagospodarowania
           ("E6-02", "E6-02_Plan_nasadzen", "Plan nasadzeń 1:50 (A0): granice grup, kody, liczby sztuk, zestawienie wg rabat"),
           ("E6-03", "E6-03_Sondy_i_sieci", "Koordynacja instalacji podziemnych 1:50 (A0)"),
           ("E6-04", "E6-04_Detale_ogrodu", "Detale wykonawcze: ogrodzenia, tarasik, taras pod pergolą, śmietnik, słupek, LED wnęki"),
-          ("E6-05", "E6-05_Nawadnianie", "Nawadnianie: 6 sekcji, 32 zraszacze, linie kroplujące 1:50 (A0)"),
+          ("E6-05", "E6-05_Nawadnianie", "Nawadnianie: 7 sekcji, 35 zraszaczy, linie kroplujące 1:50 (A0)"),
           ("E6-06", "E6-06_Oswietlenie_gniazda_krany", "Oświetlenie, sceny, gniazda, słupki, krany, pergola 1:50 (A0)"),
           ("E6-07", "E6-07_Strefa_wejscia", "Strefa wejścia: plan i przekroje 1:25 (A0)"),
           ("E6-08", "E6-08_Rosliny_na_froncie", "Rośliny na froncie: plan 1:50, widok 1:75, kalendarz"),
@@ -71,7 +71,7 @@ def register():
         ("WS", "ZO1", "kran przy drewutni (słupek SL1)", "usunięty", "rev. N: decyzja inwestora 28.12.2026 (P-308); słupek zostaje z gniazdami"),
         ("WS", "ZO2", "kran przy grillu (słupek SL3)", f"{xy(G.ZO_OLD['ZO2'])} → {xy(G.ZO['ZO2'])}", "miejsce wskazane przez inwestora; także napełnianie jacuzzi"),
         ("WS", "ZO3", "kran przy szklarni (słupek SL4), woda ze studni (rev. N)", f"{xy(G.ZO_OLD['ZO3'])} → {xy(G.ZO['ZO3'])}", "miejsce wskazane przez inwestora; tabliczka „woda nie do picia”"),
-        ("WS", "NAW", "komora wody ogrodowej (do rev. M studzienka 60 × 40)", f"{xy(G.NAW_OLD)} → {xy(G.NAW)}, 80 × 120, gł. 90", "rev. N: zawory 6 sekcji, filtry, naczynia, spusty i przyłącza sprężarki w jednym miejscu, obok zbiornika"),
+        ("WS", "NAW", "komora wody ogrodowej (do rev. M studzienka 60 × 40)", f"{xy(G.NAW_OLD)} → {xy(G.NAW)}, 80 × 120, gł. 90", "rev. N: zawory 7 sekcji, filtry, naczynia, spusty i przyłącza sprężarki w jednym miejscu, obok zbiornika"),
         ("WS", "kanalizacja deszczowa przy drzewach", "rura Ø160 na odcinkach bliżej niż 2,5 m od pni (graby G1–G6, świdośliwa A1)", "PVC kielichowa → PE zgrzewana doczołowo, ok. 15 m", "rev. G: zamiast ekranów korzeniowych"),
         ("WS", "S6, borówki", "osobny zawór ręczny", "deszczówka z domieszką wody ze studni; twarda woda podnosi pH, sprawdzać raz w roku; rev. H: linia 5,5 m na miejscu malin", "kwaśne podłoże"),
         ("WS", "S6, winorośl", "linia rozruchowa (rev. H–J)", "usunięta; S3 podlewa całą rabatę wsch.", "rev. K: bez winorośli, decyzja inwestora 26.12.2026 (P-224)"),
@@ -106,7 +106,7 @@ def register():
         ("WE", "SZK", "lampa szklarni (nowa)", "oprawa liniowa IP65 230 V 1,2 m ze słupka SL4", "rev. L: włączana razem z drzewami"),
         ("WE", "sterowanie", f"{len(O.GROUPS)} grup, 7 scen", "rev. L: przekaźniki RG/IO1: " + ", ".join(f"{k} {v[1]}" for k, v in O.WYJ.items()), "decyzja inwestora 28.12.2026 (P-286): bez ściemniania i bez modułów PWM; pary styków w jednym obwodzie"),
         ("WE", "DZ-P, DZ-S", "pompa, sonda poziomu, pływak", f"(−4,00; −16,00) → {xy(G.ZD_C)}", f"kable C316, C317: 21 → ok. {f1(kp + 4, 0)} m, pompa 3×4 mm²"),
-        ("WE", "NAW", "elektrozawory 24 V AC", f"(−3,00; −19,00) → {xy(G.NAW)}", f"kabel C318: 23 → ok. {f1(kp + 3, 0)} m, 12 żył (7 zaworów, wspólna, 4 wolne)"),
+        ("WE", "NAW", "elektrozawory 24 V AC", f"(−3,00; −19,00) → {xy(G.NAW)}", f"kabel C318: 23 → ok. {f1(kp + 3, 0)} m, 12 żył (8 zaworów, wspólna, 3 wolne)"),
         ("WE", "GRUNT", "czujnik wilgotności", f"(−3,00; −21,00) → {xy(next(p for k, p, d in G.EPTS if k == 'GRUNT'))}", "środek trawnika głównego, wzdłuż trasy kabli"),
         ("WE", "BW, FT, ZK/FO, SZ", "brama, furtka, złącza, sonda szamba", "położenia wg E6-06 / CSV (bez zmian od rev. C)", "w rev2 położenia robocze")]
     fa, fv, fh = G.fill_volume()
@@ -144,7 +144,7 @@ def register():
         ("WE", "PIR09", "czujka światła wejścia (nowa)", f"{xy(O.CZUJKA['xy'])} h 2,40, SATEL OPAL Plus, kabel C500", "rev. M (P-301): po 22:30 światło wejścia na ruch; sygnał przez SATEL do RG/IO1.DI15"),
         ("WS", "ST", "studnia wiercona (nowa)", f"{xy(G.ST)}, do 30 m, co najmniej 1,5 m³/h (założenia)", "rev. N (P-308): uzupełnia zbiornik i zasila kran ZO3; miejsce, głębokość i jakość wody ustala hydrogeolog"),
         ("WE", "ST-P", "pompa w studni (nowa)", f"RG-Q43, kabel C501 YKY 3×4 ok. {f1(kp + 4 + L_(G.CABLES['K-ST']), 0)} m", "rev. N (P-308): zezwolenie RG/IO1.DO12, start i stop ze sterownika ciśnieniowego w NAW"),
-        ("WS", "S1–S6", "układ rur nawadniania", "gałęzie → zamknięte pętle PE 32", "rev. N (P-309): decyzja inwestora; różnica ciśnienia między zraszaczami sekcji do 0,03 bar; rura pod podjazdem przed kostką"),
+        ("WS", "S1–S7", "układ rur i zraszacze", "gałęzie → zamknięte pętle; 6 → 7 sekcji, 32 → 35 zraszaczy; S3 i S5 po dwie pętle, nic pod podjazdem", "rev. O (P-312): decyzja inwestora; każda sekcja do 1,4 m³/h, różnica ciśnienia między zraszaczami do 0,01 bar; przejścia pod dojściem i chodnikiem w rurach Ø 110; S7 na RG/IO2.DO23"),
     ]
     return [(r[0], f"{r[0]}-E6-{i + 1:02d}", *r[1:]) for i, r in enumerate(reg)]
 
@@ -399,10 +399,10 @@ def main():
     # ---- 8. nawadnianie
     q1, w1, w4 = N.one_drip()
     H.append("<h2>8. Nawadnianie (E6-05)</h2>" + T(["Sekcja", "Co podlewa", "Rodzaj", "Zakres", "m³/h", "bar", "min", "Kiedy", "m³/dobę"], [[r["sec"], r["name"], r["kind"], r["area"], f1(r["q"], 2), f1(r["need"], 1), f1(r["minutes"], 0), r["every"], f1(r["day"], 2)] for r in secs]) +
-             f"<p><b>Dlaczego 6 sekcji.</b> Hydraulicznie wystarczyłaby jedna linia kroplująca ({f1(q1, 1)} m³/h przy pompie {f1(N.PUMP_Q)} m³/h). O podziale decydują rośliny: wspólna linia dawałaby szałwii i preriowcowi {f1(w1, 0)} mm tygodniowo zamiast ok. {f1(w4, 0)}, a drzewa i żywopłot potrzebują podlewania rzadko, ale długo. Borówki mają w sekcji S6 własny zawór ręczny.</p>" +
+             f"<p><b>Dlaczego 7 sekcji.</b> Trawnik jest podzielony na trzy, żeby żadna sekcja nie brała więcej wody, niż daje studnia. Hydraulicznie wystarczyłaby jedna linia kroplująca ({f1(q1, 1)} m³/h przy pompie {f1(N.PUMP_Q)} m³/h). O podziale decydują rośliny: wspólna linia dawałaby szałwii i preriowcowi {f1(w1, 0)} mm tygodniowo zamiast ok. {f1(w4, 0)}, a drzewa i żywopłot potrzebują podlewania rzadko, ale długo. Borówki mają w sekcji S6 własny zawór ręczny.</p>" +
              T(["Trawnik", "m²", "Średnio mm/h", "CU", "DU"], [[r[0], f1(r[1], 0), f1(r[2]), f"{f1(r[3] * 100, 0)} %", f"{f1(r[4] * 100, 0)} %"] for r in ev]) +
-             f"<p>Dobry wynik to CU ≥ 80 % i DU ≥ 70 %. {len(hs)} zraszacze stoją na krawędziach trawnika, żaden w strefie huśtawki ani zjeżdżalni; woda nie trafia na taras, ściany ani do sąsiada. Każda sekcja jest zamkniętą pętlą z PE 32: woda dochodzi z dwóch stron, więc ciśnienie na zraszaczach jednej sekcji różni się najwyżej o 0,03 bar.</p>"
-             f"<p><b>Woda:</b> w szczycie lata ok. {f1(d)} m³ na dobę; zbiornik 5 m³ wystarcza na ok. {f1(days)} dnia, potem uzupełnia go studnia. Pompa DZ-P {f1(N.PUMP_Q)} m³/h przy {f1(N.PUMP_H)} bar lub więcej. Sekcja S4 bierze bardzo mało wody, dlatego sterownik otwiera ją razem z S5. Uzupełnianiem steruje sonda poziomu, tylko w sezonie podlewania.</p>")
+             f"<p>Dobry wynik to CU ≥ 80 % i DU ≥ 70 %. {len(hs)} zraszaczy stoi na krawędziach trawnika, żaden w strefie huśtawki ani zjeżdżalni; woda nie trafia na taras, ściany ani do sąsiada. Pętle trawnika idą jego krawędzią przez wszystkie zraszacze: woda dochodzi z dwóch stron, więc ciśnienie w jednej sekcji różni się najwyżej o {f1(max(r['rozrzut'] for r in secs if r['rozrzut'] is not None), 2)} bar. Rabaty i drzewa mają po dwie pętle, zachodnią i wschodnią, dlatego pod podjazdem nie ma żadnej rury.</p>"
+             f"<p><b>Woda:</b> w szczycie lata ok. {f1(d)} m³ na dobę; zbiornik 5 m³ wystarcza na ok. {f1(days)} dnia, potem uzupełnia go studnia. W trzytygodniowej suszy wystarcza studnia 0,5 m³/h (zakładamy 1,5). Stałej rury z domu nie ma: gdy studnia zawiedzie, zbiornik napełnia się wężem z kranu ZO2, z wylotem nad wodą. Pompa DZ-P {f1(N.PUMP_Q)} m³/h przy {f1(N.PUMP_H)} bar lub więcej. Sekcja S4 bierze bardzo mało wody, dlatego sterownik otwiera ją razem z S5. Uzupełnianiem steruje sonda poziomu, tylko w sezonie podlewania.</p>")
     # ---- 9. światło
     ring = O.ring()
     ks = list(O.GROUPS)

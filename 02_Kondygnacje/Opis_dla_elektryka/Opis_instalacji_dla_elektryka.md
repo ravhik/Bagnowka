@@ -583,7 +583,7 @@ Kuchnia, łazienka 1.05 i taras grają ze wzmacniaczy w szafie 1.14 (na tarasie 
 
 ## 12. Ogród i teren
 
-Projekt ogrodu E6 rev. K jest zaakceptowany przez inwestora (27.12.2026), instalacje według rev. N (28.12.2026). **Położenia punktów i trasy potwierdzić przed wykopami.** Wszystko z ogrodu wraca do RG.
+Projekt ogrodu E6 rev. K jest zaakceptowany przez inwestora (27.12.2026), instalacje według rev. O (28.12.2026). **Położenia punktów i trasy potwierdzić przed wykopami.** Wszystko z ogrodu wraca do RG.
 
 ### 12.1 Zasilanie i gniazda
 
@@ -647,9 +647,9 @@ Ogród ma własną wodę: deszczówkę i studnię. Z domu, za podlicznikiem ogro
 | DZ-S, pływak | zatrzymuje uzupełnianie niezależnie od sondy | RG/IO1.DI07, C317 |
 
 - Uzupełnianie działa tylko w sezonie (15.04–15.10) i gdy podlewanie nie jest wstrzymane. Napełnia do 2,8 m³, żeby zostało miejsce na deszcz. Progi do nastawienia.
-- Komora NAW 80 × 120 cm przy szklarni: 6 zaworów, ZN, filtry, dwa naczynia 24 l, sterownik pompy, spusty i przyłącza sprężarki. Kabel C318 12 żył, ok. 45 m. Osprzęt co najmniej IP67, połączenia żelowane.
-- Sześć sekcji: dwie trawnika, cztery kroplujące, każda w zamkniętej pętli. Rurę osłonową pod podjazdem ułożyć przed kostką.
-- Pompa w zbiorniku: co najmniej **4,5 bar przy 2,5 m³/h**, z elektroniczną kontrolą przepływu i naczyniem 24 l. Zwykłe pompy do deszczówki (ok. 45 m podnoszenia) są za słabe. Pływak w pompie chroni przed pracą na sucho.
+- Komora NAW 80 × 120 cm przy szklarni: 7 zaworów, ZN, filtry, dwa naczynia 24 l, sterownik pompy, spusty i przyłącza sprężarki. Kabel C318 12 żył, ok. 45 m. Osprzęt co najmniej IP67, połączenia żelowane.
+- Siedem sekcji: trzy trawnika, cztery kroplujące, każda w zamkniętej pętli. Pod podjazdem nie ma rur nawadniania. Rury osłonowe pod dojściem do drzwi i chodnikiem przy garażu ułożyć przed nawierzchnią.
+- Pompa w zbiorniku: co najmniej **4,5 bar przy 1,8 m³/h**, z elektroniczną kontrolą przepływu i naczyniem 24 l. Zwykłe pompy do deszczówki (ok. 45 m podnoszenia) są za słabe. Pływak w pompie chroni przed pracą na sucho.
 - Przelew zbiornika idzie do skrzynek rozsączających 7,2 m³ pod trawnikiem.
 - Czujnik wilgotności gruntu blokuje podlewanie lokalnie, bez Home Assistant. Szklarnia i skrzynie (S6) pracują niezależnie od niego.
 - Zimą obie pompy są odłączone bezpiecznikami, a rury i komora opróżnione. W zbiorniku zostaje 1/3 wody, żeby nie wypłynął.
@@ -753,9 +753,9 @@ W szafie IT leży **zapasowy moduł boneIO 32×10 A**. Kopie programów wszystki
 | 2 | Pompa ciepła: aparat C16, typ RCD, prąd rozruchu i praca z falownika według DTR NIBE. Grzałki W6 nie podłączać | projektant, instalator pompy |
 | 3 | Rozstrzygnięte (P-270, P-276): klimatyzacja RPral-Q14 ma RCBO C25 i kabel YKY 3×4, zasilanie RPral RG-Q33 ma C32 i YDY 5×10 | projektant sprawdza |
 | 4 | Sauna: nowa moc 6 kW, starsze zestawienie ma 9 kW. Dobrać według wybranego pieca | projektant |
-| 5 | Rozstrzygnięte (P-267): furtka zostaje na RG/IO1.DO11, zawór studnia → zbiornik ma RG/IO1.DO03, pompa deszczówki RG/IO1.DO04, nawadnianie RG/IO2.DO11–16 | elektryk sprawdza |
+| 5 | Rozstrzygnięte (P-267): furtka zostaje na RG/IO1.DO11, zawór studnia → zbiornik ma RG/IO1.DO03, pompa deszczówki RG/IO1.DO04, nawadnianie RG/IO2.DO11–16 i DO23 | elektryk sprawdza |
 | 6 | Rozstrzygnięte (P-279): LED kuchni Ku2, Ku3 i Ku6 na R-AUT/PWM1. Lampa S2 na drugim wyjściu DIM2, bez DIM4 (P-285) | elektryk sprawdza |
-| 7 | UPS szafy IT: wymaganie 60 min, obliczenie ok. 37 min przy 300 W. Zdecydować, czy wystarcza magazyn energii | inwestor |
+| 7 | Rozstrzygnięte (P-313): UPS szafy IT na ok. 37 min przy 300 W wystarcza, dalej magazyn energii | elektryk sprawdza |
 | 8 | Rozstrzygnięte (P-277): pięć RCBO jednomodułowych w RPral, zajęte 127 ze 182 modułów, wolne 30 % | prefabrykator potwierdza model |
 | 9 | Bilans SATEL policzony z kart (Zestawienia_T1, arkusz 29); potwierdzić prąd ładowania SY01, strefy i tryb nocny | instalator SATEL |
 | 10 | PWP, oznakowanie PV i magazyn w garażu; projekt odgromowy | rzeczoznawca ppoż., projektant |
@@ -772,7 +772,7 @@ W szafie IT leży **zapasowy moduł boneIO 32×10 A**. Kopie programów wszystki
 | 21 | Rozstrzygnięte (P-283): podłogówką steruje boneIO, rozdz. 5.6. Zostaje typ siłownika NO 24 V do wybranego rozdzielacza | projektant IS |
 | 22 | Czujniki kondensacji SK1–SK3 (Danfoss CF-DS, 24 V): styki szeregowo do RG. Sprawdzić, czy C190 i C447 mają wolną parę, oraz stan styku po zaniku zasilania | projektant IS, elektryk |
 | 23 | Pergola: sterownik z czujnikiem wiatru i deszczu oraz sterowanie promiennika 2 kW | dostawca pergoli |
-| 24 | Pompa deszczówki 4,5 bar przy 2,5 m³/h i próba chłonności gruntu dla skrzynek | projektant IS |
+| 24 | Pompa deszczówki 4,5 bar przy 1,8 m³/h i próba chłonności gruntu dla skrzynek | projektant IS |
 | 26 | Studnia: miejsce, głębokość, wydajność, badanie wody (żelazo, mangan, twardość), dobór pompy i filtra; zakres wejścia analogowego boneIO dla sondy poziomu | hydrogeolog, projektant IS, elektryk |
 | 25 | Sondy pompy ciepła: projekt robót geologicznych, próba TRT, obliczenie EED, wielkość naczynia solanki | projektant IS, wiertnik |
 
@@ -814,7 +814,7 @@ Podstawa: `Obwody.csv` rev2 z naniesionymi późniejszymi zmianami. **Wartości 
 | RG-Q15 | N | L1–L3 | Gniazdo 3F CEE 16 A W12 | B16 3P | RCD 4P 25 A typ A 30 mA | YDYp 5×2,5 | 3,0 |
 | RG-Q16 | N | L2 | Gniazda garażu GN33, GN34 | RCBO B16 | RCBO 30 mA A | YDYp 3×2,5 | 2,0 |
 | RG-Q17 | N | L2 | Grzanie rynien RS-D2 | RCBO B10 | RCBO 30 mA A | YDYp 3×1,5 | 0,6 |
-| RG-Q18 | N | L2 | Transformator TR-NAW 24 V AC: 6 zaworów i ZN | RCBO B6 | RCBO 30 mA A | YDYp 3×1,5 | 0,1 |
+| RG-Q18 | N | L2 | Transformator TR-NAW 24 V AC: 7 zaworów i ZN | RCBO B6 | RCBO 30 mA A | YDYp 3×1,5 | 0,1 |
 | RG-Q19 | N | L1–L3 | Falownik W10 — wejście GRID | C32 3P | wg DTR falownika (RCD 4P A 300 mA, jeśli wymagany) | YDY 5×10 | 15,0 |
 | RG-Q20 | N | L1–L3 | Bypass serwisowy → QS-B2 poz. I | C40 3P | — | H07V-K 10 mm² (wewn.) | 0,0 |
 | RG-Q21 | AGR | L1–L3 | Wejście agregatu AGR → QS-B2 poz. II | C25 3P | — | YKY 5×6 | 0,0 |

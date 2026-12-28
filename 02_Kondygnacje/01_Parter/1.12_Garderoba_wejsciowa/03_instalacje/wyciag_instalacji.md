@@ -25,5 +25,5 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 |---|---|---|---|---|---|
 | `W-1.12` | Wywiew | 20 | 1 szt. | 8010, -7500 | Wywiew śluzy garderobianej — na osi pola manewrowego x=8010 (odstęp 410 mm od Śl1) |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. N (0 punktów)
+## 5. Połączenia z terenem i ogrodem — E6 rev. O (0 punktów)
 _Brak przyłączy terenu w tym pomieszczeniu._

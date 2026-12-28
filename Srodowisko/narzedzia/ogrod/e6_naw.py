@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""E6 — nawadnianie rev. N: 6 sekcji w zamkniętych pętlach (2 trawnikowe, rośliny wilgociolubne, sucholubne, drzewa z żywopłotem, uprawy jadalne), zraszacze z dyszami rotacyjnymi (wartości katalogowe Hunter MP Rotator przy 2,8 bar / 40 psi,
+"""E6 — nawadnianie rev. O: 7 sekcji w zamkniętych pętlach (3 trawnikowe, rośliny wilgociolubne, sucholubne, drzewa z żywopłotem, uprawy jadalne), zraszacze z dyszami rotacyjnymi (wartości katalogowe Hunter MP Rotator przy 2,8 bar / 40 psi,
 karta HUN-58-0014), symulacja opadu na siatce 0,2 m (równomierność CU, DU), hydraulika i czas pracy. Układ osi 1/A [mm]."""
 import math
 
@@ -33,21 +33,23 @@ def H(sec, x, y, face, arc, R, model=None):
 
 
 def build():
-    """Rev. G — trawnik po zmianie rabat: zraszacze tylko na krawędziach i w narożnikach (położenia, łuki i promienie po optymalizacji
-    z twardym zakazem wody na taras, ściany i za ogrodzenie). Wąskie pasy 2,2–2,4 m: dwa rzędy na mijankę.
-    S1 — pas zachodni + zachodnia część trawnika ogrodowego; S2 — wschodnia część, pas wschodni, trawnik frontowy."""
+    """Rev. O (P-312) — 36 zraszaczy na krawędzi, co najmniej 1 m od siebie trawnika, położenia, łuki i promienie z e6_zraszacze_opt.py (twardy zakaz wody na taras, ściany
+    i za ogrodzenie, najsłabsze miejsce co najmniej połowa średniej). Trzy sekcje, każda poniżej 1,5 m³/h, czyli założonej wydajności studni.
+    S1 — pas zachodni + zachodnia połowa ogrodu; S2 — wschodnia połowa ogrodu; S7 — pas przy sypialni + trawnik frontowy."""
     hs = [
-        H("S1", -1480, 320, -140, 100, 2.8), H("S1", -1480, -2810, -175, 170, 3.3), H("S1", -1480, -8380, -170, 190, 3.9),
-        H("S1", -1480, -14470, 160, 230, 3.4), H("S1", -1480, -18100, -175, 190, 2.5), H("S1", -3720, 320, -55, 120, 3.2),
-        H("S1", -3760, -5460, -5, 200, 3.0), H("S1", -3750, -11480, 0, 240, 3.1), H("S1", -3730, -16550, -15, 230, 2.6),
-        H("S1", -1480, -19460, -50, 100, 8.5), H("S1", 7310, -19460, -90, 180, 8.6), H("S1", -3450, -20340, -5, 250, 2.7),
-        H("S1", -2740, -24480, -5, 210, 5.2), H("S1", 3810, -24720, 45, 270, 3.5), H("S1", 4180, -30170, 70, 130, 4.3),
-        H("S2", 13130, -19460, -90, 180, 9.1), H("S2", 18310, -19460, -70, 230, 3.5), H("S2", 15200, -26330, 125, 230, 7.1),
-        H("S2", 20890, -24660, 170, 160, 6.1), H("S2", 14980, -28810, 150, 170, 3.6), H("S2", 9150, -29390, 90, 220, 7.8),
-        H("S2", 18760, -17700, -5, 180, 3.2), H("S2", 18760, -13060, -5, 190, 3.1), H("S2", 18760, -8270, 0, 190, 3.6),
-        H("S2", 18760, -2840, -40, 90, 3.4), H("S2", 20850, -15280, -170, 230, 2.5), H("S2", 20830, -10970, -180, 200, 2.5),
-        H("S2", 20820, -5520, -175, 210, 2.5), H("S2", 15120, 5340, -90, 170, 6.2), H("S2", 20760, 5190, -130, 100, 8.3),
-        H("S2", 13490, -2770, 50, 100, 8.4), H("S2", 20760, -3220, 130, 90, 7.0),
+        H("S1", -1630, 280, -135, 90, 3.3), H("S1", -3770, -2110, -10, 200, 3.2), H("S1", -1480, -4490, -180, 185, 3.3),
+        H("S1", -3760, -6940, 0, 205, 3.3), H("S1", -1480, -9410, -180, 175, 3.4), H("S1", -3740, -12010, 0, 240, 3.4),
+        H("S1", -1480, -14290, -180, 175, 3.1), H("S1", -3730, -16460, 0, 175, 2.6), H("S1", -1480, -18520, 175, 175, 3.7),
+        H("S1", -2660, -24720, 55, 110, 5.9), H("S1", 660, -19460, -95, 195, 6), H("S1", 3810, -25940, 35, 250, 6.4),
+        H("S1", 7300, -19460, -90, 180, 7),
+        H("S2", 13780, -19460, -90, 180, 8.6), H("S2", 17630, -19460, -85, 195, 2.9), H("S2", 20870, -20070, -100, 90, 2.7),
+        H("S2", 9220, -29390, 95, 195, 7.7), H("S2", 15140, -28790, 155, 195, 2.5), H("S2", 15140, -26470, 115, 235, 7.4),
+        H("S2", 16340, -24720, -70, 110, 4.8), H("S2", 20890, -23720, -180, 220, 4.8),
+        H("S7", 18710, -4320, -10, 170, 3.7), H("S7", 18660, -7490, -5, 170, 3.8), H("S7", 20830, -10320, 175, 205, 2.7),
+        H("S7", 18710, -12560, 0, 175, 2.9), H("S7", 20850, -14650, 165, 230, 2.6), H("S7", 18710, -16940, 5, 185, 3),
+        H("S7", 20870, -18890, 160, 220, 2.5), H("S7", 13500, 1750, 10, 200, 5), H("S7", 13500, 3340, 95, 95, 2.5),
+        H("S7", 16610, -2750, 80, 200, 5.3), H("S7", 17500, 5340, -90, 220, 4.9), H("S7", 18640, 5340, 10, 90, 2.5),
+        H("S7", 20760, 4800, 95, 90, 2.5), H("S7", 20780, 1060, -180, 185, 5),
     ]
     cnt = {}
     for h in hs:
@@ -132,7 +134,8 @@ Q_HEDGE = 8.0           # l/h na 1 m żywopłotu (S5): 2 linie 1,6 l/h co 40 cm 
 Q_TREE = 24.0           # l/h na drzewo (S5): pętla 15 emiterów 1,6 l/h wokół bryły korzeniowej Ø 1,2–1,5 m
 Q_VEG = 17.0            # l/h/m² — skrzynie i szklarnia (S6): 2,3 l/h co 33 cm, rzędy co 40 cm
 Q_FRUIT = 8.0           # l/h na 1 m rzędu borówek i truskawek (S6): 2,3 l/h co 30 cm
-PUMP_Q, PUMP_H = 2.5, 4.5           # wymagany punkt pracy pompy DZ-P: m³/h przy bar (na tłoczeniu); rev. M (P-306): 4,2 → 4,8; rev. N: 4,5, bo pierścienie zmniejszyły straty; zapas ≥ 0,5 bar nad S2
+PUMP_Q, PUMP_H = 1.8, 4.5           # wymagany punkt pracy pompy DZ-P: m³/h przy bar (na tłoczeniu); rev. O: 2,5 → 1,8 m³/h po podziale S2; zapas ≥ 20 % przepływu i ≥ 0,5 bar
+WELL_Q = 1.5                        # m³/h — założona wydajność studni; żadna sekcja nie bierze więcej (P-312)
 PUMP_MIN = 0.4                      # m³/h — poniżej tego przepływu pompa z presostatem zaczyna taktować: S4 idzie razem z S5, dla S6 naczynie przeponowe 24 l
 ET_LAWN, ET_BED = 3.6, 3.0          # mm/d — szczyt lata, Białystok (ET0 ok. 4,2 × Kc)
 WET = ("KR1", "KR2", "KR3", "T2", "T5", "T6")            # S3
@@ -148,42 +151,89 @@ def drip_zones(cv=None):
                 veg=sum(r.area for r in G.RAISED) / 1e6 + G.GREENH.area / 1e6 * .5, fruit=5.5 + 2 * 2.7)
 
 
+X_S12 = 9200                         # granica sekcji S1 / S2 na trawniku ogrodowym
+PASS_OK = {"dojście": (("S3", "S5"), G.FPATH), "chodnik przy garażu": (("S3",), G.WPATH)}      # jedyne nawierzchnie, pod którymi wolno przejść, w rurze osłonowej
+
+
 def _ring(*p):
     return [*p, p[0]]
 
 
+def _tam_i_z_powrotem(*linie, d=40):
+    """Zamknięta pętla z dwóch rur w jednym wykopie (odstęp 2 d) wzdłuż linii i jej odnóg."""
+    g = unary_union([LineString(p) for p in linie]).buffer(d, cap_style=2, join_style=2)
+    return [tuple(round(v, 1) for v in q) for q in g.exterior.coords]
+
+
+def _obwod(g):
+    g = g.simplify(1)
+    return [tuple(round(v, 1) for v in q) for q in g.exterior.coords]
+
+
 def mains():
-    """Rury sekcji od komory NAW (gł. 0,3 m). Rev. N: każda sekcja jest zamkniętą pętlą — woda dochodzi do każdego punktu z dwóch stron.
-    Pierwsza ścieżka to dojście z komory, następne to pierścienie i ich połączenia. S4 i truskawki: rura tam i z powrotem w jednym wykopie."""
-    nx, ny = G.NAW
-    yN, yR = -19460, G.Y_ROOM + 60
-    xw = lambda y: G.xW(y) + 1650 + 60
-    xe = lambda y: G.xE(y) - 1650 - 60
-    yH = yR + 300
-    ySB, ySN = G.Y_SB + 60, G.Y_SN + 60
-    yd = 900                                       # przejście pod podjazdem w rurze osłonowej Ø 75
-    wr, er = lambda y: xw(y) - 700, lambda y: xe(y) + 700
+    """Rury sekcji od komory NAW (gł. 0,3 m). Rev. O (P-312): pętle trawnika S1, S2, S7 idą krawędzią trawnika przez wszystkie zraszacze.
+    Rabaty S3 i drzewa S5 mają po dwie pętle, zachodnią i wschodnią, dlatego żadna rura nie idzie pod podjazdem, placem, tarasem ani placem zabaw.
+    Pod dojściem do drzwi i chodnikiem przy garażu: rury osłonowe (przejscia()). Kolejność: dojście, pętla, [dojście, pętla], połączenia."""
+    lawn = G.surfaces()[3].buffer(-60, join_style=2)
+    x, y = G.NAW
+    xe = lambda v: 20822 + (5400 - v) * 130 / 30180                       # krawędź trawnika przy rabacie wschodniej
+    L1 = lawn.intersection(box(-6000, -33000, X_S12 - 100, 2000))
+    L2 = lawn.intersection(box(X_S12, -33000, 23000, -19460))
+    L7 = lawn.intersection(box(13000, -19360, 23000, 7000))
+    L1, L2, L7 = (max(getattr(g, "geoms", [g]), key=lambda q: q.area) for g in (L1, L2, L7))
+    zach = lambda k: [(x, y), (15140 - 80 * k, y), (15140 - 80 * k, -28790 + 80 * k), (13140 - 80 * k, -28790 + 80 * k)]      # wspólny wykop na zachód
+    wsch = lambda k: [(x - 120 + 80 * k, y), (x - 120 + 80 * k, -24720 + 80 * k)]                                                # wspólny wykop na wschód
+    F, Rr = 200, 1250                                                     # nitki S3 w rabacie wschodniej, od krawędzi trawnika
+    s3w = _ring((12980, -29560), (5700, -29560), (5700, -30800), (-3700, -30800), (-3700, -24600), (-4780, -24600), (-4780, -1400), (-4860, -1400), (-4860, -24690),
+                (-3780, -24690), (-3780, -30880), (12980, -30880))
+    s3e = _ring((xe(-24500) + F, -24500), (xe(5650) + F, 5650), (13250, 5650), (13250, -400), (9650, -400), (9650, -2000), (8250, -2000), (8250, -250), (11750, -250),
+                (11750, 2050), (8100, 2050), (8100, 5400), (9650, 5400), (9650, 2250), (11750, 2250), (11750, 6950), (xe(6950) + Rr, 6950), (xe(-24500) + Rr, -24500))
+    s5w = _tam_i_z_powrotem([(12820, -31160), (-4060, -31160), (-4060, -24460), (-4980, -24460), (-4980, -10000)])
+    s5e = _tam_i_z_powrotem([(xe(-24300) + 1060, -24300), (xe(6780) + 1060, 6780), (11900, 6780), (11900, -130), (8950, -130)], [(11900, 2380), (9500, 2380), (9500, 5700)])
+    s4 = _tam_i_z_powrotem([(12900, -31000), (-3900, -31000), (-3900, -21000)])
+    s6a = _ring((16500, -25490), (21900, -25490), (21900, -29500), (17650, -29500), (17650, -26550), (16500, -26550))
     return {
-        "S1": [[G.NAW, (15140, ny)],
-               _ring((15140, ny), (15140, -28790), (13140, -28790), (13140, ySB), (G.X_BAY - 60, ySB), (G.X_BAY - 60, ySN), (3810, ySN), (3810, yR), (-2690, yR), (-2690, -20340),
-                     (-3740, -20340), (-3740, 320), (-1480, 320), (-1480, yN), (15140, yN))],
-        "S2": [[G.NAW, (15190, ny)],
-               _ring((15190, ny), (15190, -28850), (13200, -28850), (13200, -29390), (9150, -29390), (9150, -19520), (18760, -19520), (18760, -2770), (13490, -2770), (13490, 5340),
-                     (20760, 5190), (20760, -3220), (20830, -5520), (20850, -15280), (20890, -24660), (20890, yH), (15190, yH)),
-               [(18760, -19520), (20867, -19520)]],
-        "S3": [[G.NAW, (15080, ny)],
-               _ring((15080, ny), (15080, -28900), (13300, -28900), (13300, -30900), (-4050, -30900), (-4050, -24900), (wr(-20300), -20300), (wr(0), 0), (wr(0), yd), (9100, yd), (9100, 4400),
-                     (12900, 4400), (12900, 5600), (er(5200), 5200), (er(-19200), yH), (15080, yH)),
-               [(11700, 4400), (11700, -1800), (9000, -1800), (9000, yd)]],
-        "S4": [[G.NAW, (15040, ny)],
-               [(15040, ny), (15040, -28940), (13260, -28940), (13260, -29700), (-2400, -29950), (-3950, -29950), (-3950, -21000), (-3750, -21000), (-3750, -29750), (-2400, -29750),
-                (13060, -29500), (13060, -28740), (14840, -28740), (14840, ny), (15040, ny)]],
-        "S5": [[G.NAW, (15000, ny)],
-               _ring((15000, ny), (15000, -28980), (13220, -28980), (13220, -31450), (-4250, -31450), (-4250, yd + 100), (7950, yd + 100), (7950, 5600), (er(5200) + 200, 5600), (er(-19200) + 200, yH + 60), (15000, yH + 60))],
-        "S6": [[G.NAW, (16500, -25490)],
-               _ring((16500, -25490), (21900, -25490), (21900, -29500), (17650, -29500), (17650, -26550), (16500, -26550)),
-               [(16500, -26550), (14900, -26550), (14900, -29000), (14000, -29000), (14000, -29100), (14800, -29100), (14800, -26450), (16500, -26450)]],
+        "S1": [[*zach(1), (13060, -29310), (X_S12 - 100, -29310)], _obwod(L1)],
+        "S2": [[(x, y), (15140, y)], _obwod(L2)],
+        "S3": [[*zach(2), (12980, -29560)], s3w, [*wsch(1), (xe(-24500) + F, -24640), (xe(-24500) + F, -24500)], s3e,
+               [(-4780, -11210), (1500, -11210), (1500, -13200), (-200, -13200), (-200, -11290), (-4780, -11290)]],
+        "S4": [[*zach(3), (12900, -30960)], s4],
+        "S5": [[*zach(4), (12820, -31120)], s5w, [*wsch(2), (xe(-24300) + 1020, -24560), (xe(-24300) + 1020, -24300)], s5e],
+        "S6": [[(x, y), (16500, -25490)], s6a, _tam_i_z_powrotem([(16500, -26500), (14600, -26500), (14600, -29050), (14000, -29050), (14000, -29300)])],
+        "S7": [[*wsch(0), (xe(-24720) - 160, -24720), (xe(-19360) - 160, -19360)], _obwod(L7)],
     }
+
+
+def przejscia():
+    """[(sekcja, nawierzchnia, x, y, długość m)] — wszystkie miejsca, gdzie rura idzie pod dojściem albo chodnikiem."""
+    out = []
+    for s, ps in mains().items():
+        for p in ps:
+            for nm, (_, g) in PASS_OK.items():
+                c = LineString(p).intersection(g)
+                out += [(s, nm, round(q.centroid.x), round(q.centroid.y), q.length / 1000) for q in getattr(c, "geoms", [c]) if q.length > 50]
+    return out
+
+
+def kontrola_rur():
+    """Błędy tras: rura pod podjazdem, placem, tarasem, placem zabaw lub domem; za płytko odsunięta od pnia; poza działką; pętla niezamknięta; zraszacz obok pętli."""
+    err = []
+    zak = {"podjazd": G.DRIVE, "plac przy śmietniku": G.YARD, "przejście przy garażu": G.PASS, "taras": G.TERR, "podest": G.LAND, "plac zabaw": G.PLAY, "dom": G.BLD,
+           "śmietnik i drewutnia": G.ZG, "żywopłot": G.HEDGE_POLY}
+    wew = G.PLOT.buffer(-200)
+    for s, ps in mains().items():
+        for p in ps:
+            g = LineString(p)
+            err += [f"{s} pod: {n}" for n, z in zak.items() if g.intersection(z.buffer(-20)).length > 10]
+            err += [f"{s} pod: {n}" for n, (ok, z) in PASS_OK.items() if s not in ok and g.intersection(z).length > 50]
+            err += [f"{s} {g.distance(Point(q)):.0f} mm od pnia {t}" for _, q, t in G.TREES if g.distance(Point(q)) < 480]
+            if not wew.covers(g):
+                err.append(f"{s} za blisko ogrodzenia")
+        if not any(p[0] == p[-1] for p in ps) or ps[1][0] != ps[1][-1]:
+            err.append(f"{s} pętla niezamknięta")
+    M = {s: unary_union([LineString(p) for p in ps[1:]]) for s, ps in mains().items()}
+    err += [f"{h['id']} poza pętlą" for h in build() if M[h["sec"]].distance(Point(h["xy"])) > 30]
+    return sorted(set(err))
 
 
 def siec(sec, hs, otwarta=False):
@@ -270,11 +320,11 @@ def sections(hs=None):
     z = drip_zones()
     M = mains()
     zn = {"S1": ("pas zachodni przy garażu", "trawnik ogrodowy — część zach."),
-          "S2": ("trawnik ogrodowy — część wsch.", "pas wschodni", "trawnik frontowy")}
+          "S2": ("trawnik ogrodowy — część wsch.",), "S7": ("pas wschodni", "trawnik frontowy")}
     nm = {"S1": "trawnik zachodni: pas przy garażu i zachodnia połowa trawnika ogrodowego",
-          "S2": "trawnik wschodni: wschodnia połowa ogrodu, pas przy sypialni, trawnik frontowy"}
+          "S2": "trawnik ogrodowy, połowa wschodnia", "S7": "trawnik frontowy i pas przy sypialni"}
     out = []
-    for s in ("S1", "S2"):
+    for s in ("S1", "S2", "S7"):
         q = sum(h["q"] for h in hs if h["sec"] == s)
         a = sum(pr[k][1] for k in zn[s])
         rate = sum(pr[k][1] * pr[k][2] for k in zn[s]) / a
@@ -291,11 +341,11 @@ def sections(hs=None):
                     q=(z["veg"] * Q_VEG + z["fruit"] * Q_FRUIT) / 1000, rate=Q_VEG, minutes=20, every="codziennie", L=plen(M["S6"])))
     for r in out:
         # zraszacze: najgorszy punkt policzonego pierścienia; linie kroplujące: połowa przepływu na połowie pierścienia
-        r["loss"] = max(r["straty"].values()) if "straty" in r else hw_loss(r["q"] / 2, r["L"] / 2)
+        r["loss"] = max(r["straty"].values()) if "straty" in r else hw_loss(r["q"] / 2, r["L"] / 2, 26.0 if r["sec"] == "S3" else 20.4)      # S4–S6: PE 25
         r["rozrzut"] = max(r["straty"].values()) - min(r["straty"].values()) if "straty" in r else None
-        head = 2.8 if r["sec"] in ("S1", "S2") else 1.5
+        head = 2.8 if r["sec"] in ("S1", "S2", "S7") else 1.5
         r["need"] = head + (0.35 if head > 2 else 0.2) + r["loss"] + 0.2 + 0.3 + 0.25      # dysza + regulator + rura + zawór + filtr + podnoszenie
-        r["ok"] = r["q"] <= PUMP_Q and r["need"] <= PUMP_H - 0.5
+        r["ok"] = r["q"] <= min(PUMP_Q / 1.2, WELL_Q) and r["need"] <= PUMP_H - 0.5
         r["day"] = r["q"] * r["minutes"] / 60 * EVERY[r["every"]]
     return out, ev, w
 
@@ -305,6 +355,37 @@ def one_drip():
     z = drip_zones()
     q = ((z["wet"] + z["dry"]) * Q_DRIP + z["hedge"] * Q_HEDGE + z["trees"] * Q_TREE) / 1000
     return q, 2 * ET_BED * 7 / 2, 90 / 60 * Q_DRY          # m³/h; mm/tydzień, które dostałaby szałwia i preriowiec; ile dostają w S4
+
+
+# dni pracy w tygodniu szczytu (0 = poniedziałek): trawnik zachodni i rabaty na zmianę z resztą trawnika, drzewa dwa razy, sucholubne raz razem z drzewami
+def dzien(d):
+    s = ["S1", "S3"] if d % 2 == 0 else ["S2", "S7"]
+    return s + (["S5"] if d % 7 in (1, 4) else []) + (["S4"] if d % 7 == 1 else []) + ["S6"]
+
+
+DOLEWKA = dict(start=2.5, stop=2.8, pilny=1.0, godz=5.0, m3=4.0)       # m³, m³, m³, h na dobę, m³ na dobę
+
+
+def bilans_zrodla(secs, q_st, dni=21, v0=2.5):
+    """Zbiornik minuta po minucie w suszy bez kropli deszczu: podlewanie od 3:30, dolewka ze studni o wydajności q_st. Zwraca minimum [m³], największy dobowy pobór podlewania [m³]
+    i największy dobowy czas pracy pompy studni [h]."""
+    R = {r["sec"]: r for r in secs}
+    v, vmin, dmax, hmax, leje = v0, v0, 0, 0, False
+    for d in range(dni):
+        plan = []
+        for s in dzien(d):
+            if s != "S4":                                              # S4 idzie razem z S5
+                plan += [R[s]["q"] + (R["S4"]["q"] if s == "S5" and "S4" in dzien(d) else 0)] * round(R[s]["minutes"])
+        zuz, czas = 0, 0
+        for m in range(1440):
+            q = plan[m - 210] if 210 <= m < 210 + len(plan) else 0
+            leje = (leje or v < DOLEWKA["start"]) and v < DOLEWKA["stop"] and czas < DOLEWKA["godz"] * 60 and czas * q_st / 60 < DOLEWKA["m3"]
+            v += (q_st * leje - q) / 60
+            czas += leje
+            zuz += q / 60
+            vmin = min(vmin, v)
+        dmax, hmax = max(dmax, zuz), max(hmax, czas / 60)
+    return vmin, dmax, hmax
 
 
 def water_day(secs):
@@ -317,13 +398,22 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     hs = build()
     ev, w, (X, Y, P, M) = evaluate(hs)
-    for s in ("S1", "S2"):
+    print("trasy:", kontrola_rur() or "OK")
+    for q in przejscia():
+        print("  przejście", q)
+    for s in ("S1", "S2", "S7"):
         q = [h for h in hs if h["sec"] == s]
         print(s, len(q), "szt.", round(sum(h["q"] for h in q), 2), "m³/h")
     secs, _, _ = sections(hs)
     for r in secs:
         print(r["sec"], r["name"], r["kind"], r["area"], "q %.2f" % r["q"], "min %.0f" % r["minutes"], r["every"], "L %.0f" % r["L"], "strata %.2f" % r["loss"], "potrzeba %.2f bar" % r["need"], r["ok"], "%.2f m³/d" % r["day"])
     print("doba m³, dni z ZD, min/dobę", [round(v, 2) for v in water_day(secs)])
+    for q in (0.5, 0.6, 0.8, 1.0, 1.5):
+        print("studnia %.1f m³/h: najniżej w zbiorniku %.2f m³, najwięcej na dobę %.2f m³, pompa studni do %.1f h" % (q, *bilans_zrodla(secs, q)))
+    for s in ("S1", "S2", "S7"):
+        a, b = (siec(s, hs, o)[0] for o in (False, True))
+        print(s, "różnica ciśnienia: pętla %.3f, jedna strona %.3f bar" % (max(a.values()) - min(a.values()), max(b.values()) - min(b.values())))
+    print("niedozwolone:", [h["id"] for h in hs if not allowed(h)])
     for r in ev:
         print("%-32s %6.1f m²  śr %.1f mm/h  CU %.0f %%  DU %.0f %%  min %.1f" % (r[0], r[1], r[2], r[3] * 100, r[4] * 100, r[5]))
     print({k: round(v / w["total"] * 100, 1) for k, v in w.items()}, round(w["total"] / 1000, 2))

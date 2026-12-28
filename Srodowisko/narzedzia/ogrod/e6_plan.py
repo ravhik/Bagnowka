@@ -849,8 +849,8 @@ def sheet_02():
 
 
 # ---------------------------------------------------------------- E6-03 instalacje
-SEC_RGB = {"S1": (150, 205, 120), "S2": (110, 190, 170), "S3": (120, 170, 225), "S4": (235, 205, 110), "S5": (200, 140, 90), "S6": (200, 130, 190)}
-SEC_LINE = {"S1": (40, 130, 30), "S2": (0, 120, 110), "S3": (30, 80, 190), "S4": (190, 140, 0), "S5": (150, 70, 10), "S6": (150, 30, 130)}
+SEC_RGB = {"S1": (150, 205, 120), "S2": (110, 190, 170), "S3": (120, 170, 225), "S4": (235, 205, 110), "S5": (200, 140, 90), "S6": (200, 130, 190), "S7": (175, 215, 95)}
+SEC_LINE = {"S1": (40, 130, 30), "S2": (0, 120, 110), "S3": (30, 80, 190), "S4": (190, 140, 0), "S5": (150, 70, 10), "S6": (150, 30, 130), "S7": (95, 140, 0)}
 
 
 def tc(rgb):
@@ -876,7 +876,7 @@ def sec_geoms():
     S1 = box(-6000, -33000, 9200, 1000)
     dry = unary_union([Point(p).buffer(max(260, G.PLANTS[c][6] * 560)) for c, p, b in G.plantings() if c in NW_.DRYC and b in NW_.DRY_BEDS]).buffer(80).buffer(-80)
     wet = bz(*[k for k in G.BEDS if k not in ("OWOC", "BOR")]).difference(unary_union([G.DRY, dry, G.HEDGE_POLY.buffer(60)]))
-    return {"S1": lawn.intersection(S1), "S2": lawn.difference(S1), "S3": wet, "S4": dry.intersection(unary_union(list(G.BEDS.values()))), "S5": G.HEDGE_POLY,
+    return {"S1": lawn.intersection(S1), "S2": lawn.difference(S1).intersection(box(9000, -33000, 23000, -19400)), "S7": lawn.intersection(box(13000, -19400, 23000, 7000)), "S3": wet, "S4": dry.intersection(unary_union(list(G.BEDS.values()))), "S5": G.HEDGE_POLY,
             "S6": unary_union(G.RAISED + [G.STRAW, G.GREENH, G.BOR])}
 
 
@@ -997,8 +997,8 @@ def sheet_03():
 def sheet_05():
     MODE[0] = "pale"
     hs = NW_.build()
-    doc, msp, sh = new_sheet("E6-05", f"Nawadnianie: 6 sekcji, {len(hs)} zraszaczy",
-                             "2 sekcje trawnika, rabaty, rośliny sucholubne, drzewa z żywopłotem, uprawy jadalne • zraszacze tylko na krawędziach • woda nie trafia na taras, ściany ani do sąsiada")
+    doc, msp, sh = new_sheet("E6-05", f"Nawadnianie: 7 sekcji, {len(hs)} zraszaczy",
+                             "3 sekcje trawnika, rabaty, rośliny sucholubne, drzewa z żywopłotem, uprawy jadalne • zraszacze tylko na krawędziach • woda nie trafia na taras, ściany ani do sąsiada")
     draw_base(msp, sh, textures=False)
     MODE[0] = "full"
     geo = sec_geoms()
@@ -1026,6 +1026,12 @@ def sheet_05():
     for k, paths in NW_.mains().items():
         for path in paths:
             L.pline(msp, path, "W_OGR_FAKT", true_color=tc(SEC_LINE[k]), lineweight=30)
+    for nm, (_, g) in NW_.PASS_OK.items():                    # rury osłonowe pod dojściem i chodnikiem
+        os_ = sorted({round(y / 400) for s, n, x, y, _ in NW_.przejscia() if n == nm})
+        for o in os_:
+            q = [(x, y) for s, n, x, y, _ in NW_.przejscia() if n == nm and round(y / 400) == o]
+            b, y0, y1 = g.bounds, min(v[1] for v in q) - 90, max(v[1] for v in q) + 90
+            L.pline(msp, [(b[0] - 150, y0), (b[2] + 150, y0), (b[2] + 150, y1), (b[0] - 150, y1)], "W_OGR_FAKT", close=True, true_color=tc((60, 60, 60)), lineweight=35)
     for h in hs:
         disc_fill(msp, h["xy"], 150, SEC_LINE[h["sec"]], raw=True)
         msp.add_circle(h["xy"], 150, dxfattribs={"layer": "W-OGR-NAWADN", "true_color": tc((0, 0, 0))})
@@ -1034,10 +1040,10 @@ def sheet_05():
     P = make_placer(sh)
     for h in hs:
         P.add_obstacle(h["xy"][0] - 160, h["xy"][1] - 160, h["xy"][0] + 160, h["xy"][1] + 160)
-    label(msp, P, [("NAW: 6 zaworów, filtry", 1.7, "OPIS-WB")], G.NAW, r=0.6 * S, prefer=[(1, 1), (1, 0)])
+    label(msp, P, [("NAW: 7 zaworów, filtry", 1.7, "OPIS-WB")], G.NAW, r=0.6 * S, prefer=[(1, 1), (1, 0)])
     label(msp, P, [("ST studnia", 1.7, "OPIS-WB")], G.ST, r=0.5 * S, prefer=[(1, -1), (1, 0)])
     label(msp, P, [("ZD + pompa DZ-P", 1.7, "OPIS-WB")], G.ZD_C, r=0.6 * S, prefer=[(1, -1), (-1, 0)])
-    for k, xy in (("S1", (-2600, -6500)), ("S1", (4200, -22300)), ("S2", (13600, -22300)), ("S2", (16800, 1000)), ("S2", (19800, -9000)),
+    for k, xy in (("S1", (-2600, -6500)), ("S1", (4200, -22300)), ("S2", (13600, -22300)), ("S7", (16800, 1000)), ("S7", (19800, -9000)),
                   ("S3", (-3500, -27200)), ("S3", (G.xW(-6000) + 700, -6000)), ("S3", (10400, -30500)), ("S3", (G.xE(-14000) - 800, -14000)), ("S3", (16400, 6200)),
                   ("S3", (600, -12400)), ("S4", (-700, -30200)), ("S4", (8200, -30000)), ("S5", (4000, -31745)), ("S5", (-4700, -28500)), ("S6", (19300, -30900)), ("S6", (14000, -30700)), ("S6", (21700, -22000))):
         label(msp, P, [(k, 2.4, "OPIS-WB")], xy, r=0.1 * S, leader=False)
@@ -1051,7 +1057,7 @@ def sheet_05():
               [(r["sec"], f"{r['name']} — {r['kind']}, {r['area']}", fz(r["q"], 2), fz(r["need"], 1), fz(r["minutes"]), r["every"]) for r in secs], h=1.35, title="SEKCJE (szczyt lata)")
     y = table(sh, 322, y - 2, [("Trawnik", 36), ("mm/h", 12), ("CU", 12), ("DU", 12), ("min", 12)],
               [(r[0], fz(r[2], 1), f"{r[3] * 100:.0f} %", f"{r[4] * 100:.0f} %", fz(r[5], 1)) for r in ev], h=1.35, title="RÓWNOMIERNOŚĆ OPADU (symulacja co 0,2 m)")
-    y = sh.para("CU ≥ 80 % i DU ≥ 70 % uchodzą za dobry wynik. Model: opad maleje liniowo od zraszacza do końca zasięgu, bez wiatru; po montażu sprawdzić kubeczkami. Minimum 0,0 to jedno oczko 20 × 20 cm tuż za zraszaczem 1.12. Na nawierzchnie trafia ok. 1 % wody.",
+    y = sh.para(f"CU ≥ 80 % i DU ≥ 70 % uchodzą za dobry wynik. Model: opad maleje liniowo od zraszacza do końca zasięgu, bez wiatru; po montażu sprawdzić kubeczkami. Najsłabsze miejsce ma co najmniej połowę średniej. Na nawierzchnie trafia {fz(w['hard'] / w['total'] * 100, 1)} % wody.",
                 322, y - 1.2, 1.35, 84, "S-OPISY") - 1
     from collections import Counter
     cn = Counter((h["model"], h["arc"]) for h in hs)
@@ -1061,21 +1067,27 @@ def sheet_05():
     d, days, mins = NW_.water_day(secs)
     rz = {r["sec"]: r["rozrzut"] for r in secs if r["rozrzut"] is not None}
     ro = {s: max(v.values()) - min(v.values()) for s, v in ((s, NW_.siec(s, hs, True)[0]) for s in rz)}
-    for t in [f"Woda: w szczycie lata ok. {fz(d, 1)} m³ na dobę, zbiornik 5 m³ starcza na ok. {fz(days, 1)} dnia; potem uzupełnia go studnia. Woda z domu nie trafia do nawadniania.",
-              f"Zamknięte pętle: woda dochodzi do każdego zraszacza z dwóch stron. Różnica ciśnienia w sekcji S1 {fz(rz['S1'], 2)} bar, S2 {fz(rz['S2'], 2)} bar (rura zasilana z jednej strony: {fz(ro['S1'], 2)} i {fz(ro['S2'], 2)} bar). Do tego głowice z regulatorem 2,8 bar.",
-              f"Pompa DZ-P: {fz(NW_.PUMP_Q, 1)} m³/h przy {fz(NW_.PUMP_H, 1)} bar lub więcej, elektroniczna kontrola przepływu, filtr dyskowy 120 mesh za pompą, sekcje pracują po kolei.",
+    st = {q: NW_.bilans_zrodla(secs, q) for q in (0.5, 1.0, NW_.WELL_Q)}
+    qm = max(r["q"] for r in secs)
+    y = table(sh, 322, y - 2, [("Wydajność studni", 26), ("najniżej w zbiorniku", 32), ("pompa studni na dobę", 26)],
+              [(f"{fz(q, 1)} m³/h", f"{fz(v[0], 1)} m³", f"do {fz(v[2], 1)} h") for q, v in st.items()], h=1.35, title="ŹRÓDŁO WODY: 3 TYGODNIE SUSZY")
+    for t in [f"Woda: w szczycie lata średnio {fz(d, 1)} m³ na dobę, najwięcej {fz(st[1.0][1], 1)} m³. Żadna sekcja nie bierze więcej niż {fz(qm, 2)} m³/h, a studnię założono na {fz(NW_.WELL_Q, 1)} m³/h. Dzięki zbiornikowi wystarczy nawet studnia 0,5 m³/h.",
+              f"Zamknięte pętle trawnika idą krawędzią przez wszystkie zraszacze. Różnica ciśnienia w sekcji: " + ", ".join(f"{s} {fz(rz[s], 3)} bar" for s in rz) + " (rura zasilana z jednej strony: do " + fz(max(ro.values()), 2) + " bar). Do tego głowice z regulatorem 2,8 bar.",
+              f"Pompa DZ-P: {fz(NW_.PUMP_Q, 1)} m³/h przy {fz(NW_.PUMP_H, 1)} bar lub więcej, elektroniczna kontrola przepływu, filtr dyskowy 120 mesh za pompą, sekcje pracują po kolei: jednego dnia S1 i S3, drugiego S2 i S7.",
+              "Studnia zawiedzie: zbiornik ma wodę na ok. pół doby do doby. Potem wąż z kranu ZO2 do szyjki zbiornika, z wylotem nad wodą. Stałej rury z domu nie ma.",
               f"Godziny: start 3:30, ok. {fz(mins)} min na dobę — koniec przed świtem, trawa schnie rano.",
-              "Czujnik GRUNT i prognoza deszczu wstrzymują S1–S5, sekcja S6 (szklarnia, skrzynie) pracuje zawsze; ilość wody zmienia się z pogodą (HA), nie na sztywno.",
+              "Czujnik GRUNT i prognoza deszczu wstrzymują S1–S5 i S7, sekcja S6 (szklarnia, skrzynie) pracuje zawsze; ilość wody zmienia się z pogodą (HA), nie na sztywno.",
               "Jesień: wyłączyć sezon, spuścić wodę w komorze NAW, przedmuchać pętle 2–3 bar, wyjąć filtry i pompę ze zbiornika; w zbiorniku zostawić 1/3 wody (wypór). Wiosna: czyszczenie zbiornika i filtrów, płukanie pętli, próba sekcji.",
-              "Wszystkie zraszacze stoją na krawędziach i w narożnikach trawnika, 5–6 cm od krawędzi, równo z darnią — na środku trawnika nie ma żadnego.",
-              "Dlaczego 6 sekcji: jedna linia dla wszystkich rabat dawałaby szałwii i preriowcowi 21 mm na tydzień zamiast 7–8, a drzewom i żywopłotowi za płytko i za krótko.",
+              "Wszystkie zraszacze stoją na krawędzi trawnika, 6 cm od niej, co najmniej 1 m od siebie, równo z darnią — na środku trawnika nie ma żadnego.",
+              "Rabaty i drzewa mają osobne sekcje: jedna linia dla wszystkich rabat dawałaby szałwii i preriowcowi 21 mm na tydzień zamiast 7–8, a drzewom i żywopłotowi za płytko i za krótko.",
               f"S4 bierze tylko {fz(next(r['q'] for r in secs if r['sec'] == 'S4'), 2)} m³/h — otwierać ją razem z S5. Dla S6 naczynie przeponowe 24 l przy pompie.",
               "Rabata przed kuchnią: zaworek ręczny na linii S3. Borówki: osobny zawór ręczny; woda ze studni bywa twarda, więc raz w roku sprawdzić pH. Donice: zasobnik wody, dolewanie z kranu ZO2."]:
         y = sh.para("• " + t, 322, y - 1.2, 1.4, 84, "S-OPISY")
     table(sh, 22, 148, [("Rury i zasady montażu", 208)], [
-        ("Wszystkie sekcje zaczynają się w komorze NAW w żwirze przy szklarni. Każda jest pętlą z PE 32, gł. 0,30 m; zraszacze wprost na pętli, na przegubach. Pod podjazdem i nawierzchniami rura osłonowa Ø 75, ułożona przed kostką.",),
+        ("Wszystkie sekcje zaczynają się w komorze NAW w żwirze przy szklarni. Pętle S1, S2, S3 i S7 z PE 32, S4–S6 z PE 25, gł. 0,30 m; zraszacze wprost na pętli, na przegubach. S3 i S5 mają po dwie pętle: zachodnią i wschodnią.",),
+        ("Pod podjazdem, placem, tarasem i placem zabaw nie ma żadnej rury. Dwa przejścia pod dojściem do drzwi i jedno pod chodnikiem przy garażu: rury osłonowe Ø 110, po dwie rury sekcji w każdej, ułożone przed nawierzchnią. Rury co najmniej 0,5 m od pni.",),
         ("Dysze rotacyjne mają ten sam opad przy każdym łuku i zasięgu (ok. 10 mm/h przy rozstawie równym zasięgowi), więc w jednej sekcji mogą pracować różne łuki. Wolny opad wsiąka bez kałuż.",),
-        ("Pasy przy garażu (2,4 m) i przy sypialni (2,2 m): dwa rzędy zraszaczy na mijankę co ok. 4,2 m, łuki od ściany i od chodnika — woda nie trafia na elewację, taras ani do sąsiada.",),
+        ("Pasy przy garażu (2,4 m) i przy sypialni (2,2 m): dwa rzędy zraszaczy na mijankę co ok. 2,4 m, łuki od ściany i od chodnika — woda nie trafia na elewację, taras ani do sąsiada.",),
         ("S3 rabaty: 1,6 l/h co 40 cm, rzędy co 50 cm pod ściółką. S4 sucholubne: 1,0 l/h co 40 cm, po dwóch sezonach tylko w suszę. Lawenda przy podjeździe bez podlewania.",),
         ("S5: dwie linie 1,6 l/h wzdłuż żywopłotu i pętla 15 emiterów przy każdym drzewie; rzadko, a długo — korzenie idą w głąb. Po 3 latach pętle drzew można zamknąć, żywopłot zostaje. S6: skrzynie i truskawki 2,3 l/h co 33 cm, codziennie po 20 min.",),
     ], h=1.4, title="WYKONANIE")

@@ -95,7 +95,7 @@ def contacts(rows=None):
                   5:('PS24-RG','24 V DC','SG-B na B12 i osobny izolowany W8-EN, DLB niezależne.'),
                   7:('PS24-RG','24 V DC','Sterowanie K-ZN1 oraz K-ZN2. W6 pozostaje odłączone.'),
                   9:('PS24-RG','24 V DC','Rezerwa K-ZN3. Cewka lub przekaźnik wg aparatu.'),
-                  **{i:('TR-NAW','24 V AC','Zabezpieczenie wtórne. Oddzielić od 24 V DC. Potwierdzić prąd cewek i styków.') for i in [11,13,15]},
+                  **{i:('TR-NAW','24 V AC','Zabezpieczenie wtórne. Oddzielić od 24 V DC. Potwierdzić prąd cewek i styków.') for i in [11,13,15,23]},
                   **{i:('Zasilacz LS01','24 V DC','Siłowniki NO stref LS01, C297-S. Osobne źródło, nie łączyć z PS24-RG.') for i in (17,19,21)}}
     }
     for mod,groups in ref.items():

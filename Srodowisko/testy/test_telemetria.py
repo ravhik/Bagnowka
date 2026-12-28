@@ -168,12 +168,29 @@ def test_woda_ogrodowa():
     assert all(ok for *_, ok in e6.well_check())
     assert "DO12" in E["punkty"]["ST-P"]["sterowanie"] and "ADC" in E["punkty"]["DZ-L"]["sterowanie"] and "DI07" in E["punkty"]["DZ-S"]["sterowanie"]
     hs = e6_naw.build()
-    for s in ("S1", "S2"):
+    for s in ("S1", "S2", "S7"):
         a, b = (e6_naw.siec(s, hs, o)[0] for o in (False, True))
-        assert max(a.values()) - min(a.values()) <= 0.05 < max(b.values()) - min(b.values()) + 0.03
+        assert max(a.values()) - min(a.values()) <= 0.01 and max(a.values()) - min(a.values()) < max(b.values()) - min(b.values())
     for s, p in e6_naw.mains().items():                  # każda sekcja ma zamknięty pierścień
         assert p[1][0] == p[1][-1], s
     assert "AU05" not in yaml_punkty() and yaml_punkty()["AU04"][10] == "P-311"
+
+
+def test_petle_i_zraszacze(monkeypatch):
+    """P-312: rury poza podjazdem, sekcje w granicach studni, równy opad, zraszacze na krawędzi i w dozwolonych łukach."""
+    import math
+    import e6_naw as N
+    hs = N.build()
+    secs, ev, _ = N.sections(hs)
+    assert N.kontrola_rur() == [] and all(N.allowed(h) for h in hs)
+    assert max(r["q"] for r in secs) <= N.WELL_Q and N.PUMP_Q >= 1.2 * max(r["q"] for r in secs)
+    assert all(cu > 0.85 and du > 0.8 and mn >= 0.5 * sr for _, _, sr, cu, du, mn in ev), ev
+    assert min(math.dist(a["xy"], b["xy"]) for a in hs for b in hs if a is not b) >= 750
+    assert N.bilans_zrodla(secs, 0.5)[0] > 1.0 and N.bilans_zrodla(secs, 0.1)[0] < 1.0
+    zle = N.mains()
+    zle["S3"][3] = [*zle["S3"][3][:-1], (3000, 900), zle["S3"][3][-1]]          # rura przez podjazd
+    monkeypatch.setattr(N, "mains", lambda: zle)
+    assert any("podjazd" in e for e in N.kontrola_rur())
 
 
 def yaml_punkty():

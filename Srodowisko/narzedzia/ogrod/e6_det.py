@@ -370,7 +370,7 @@ BB_NOTES = [(1, "jacuzzi dmuchane Ø 2,0 × 0,7, ok. 900 l; z osobami ok. 1,3 t 
             (4, "pergola bioklimatyczna 10,25 × 4,11, spód belki 2,57 nad tarasem, RAL 7024, LED PG1 i PG3 w belkach"),
             (5, "gniazdo GN-T h 1,10, nad nim kinkiet EL3 h 2,00 — w osi pola lameli między oknami kuchni i jadalni"), (6, "stół 200 × 100 na 6–8 osób"),
             (7, "pień solanki 6 × PE100-RC 40 — ułożyć przed nasypem i tarasem"), (8, "kanapa przy ścianie salonu, gniazda GN-K1 i GN-K2 po obu stronach"),
-            (9, "grab kolumnowy w rabacie zach. (osłona jacuzzi)"), (10, "korytarz zachodni: deszczówka Ø160, dolewka PE 25, kable w rurach osłonowych"),
+            (9, "grab kolumnowy w rabacie zach. (osłona jacuzzi)"), (10, "korytarz zachodni: deszczówka Ø160, kable w rurach osłonowych"),
             (11, "gres lub deska kompozytowa na wspornikach, płyta 10 cm, kruszywo 20 cm"), (12, "roleta ZIP od zachodu (24 V); dwie od południa przy jacuzzi i stole"),
             (13, "reflektory stołu PG2 w belkach — światło z boku, nie w oczy"), (14, "promiennik 2 kW między stołem a kanapą")]
 
