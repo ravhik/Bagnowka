@@ -32,3 +32,7 @@
 - Woda, kanalizacja i rekuperacja: [IS-1.08 K1](03_instalacje/IS-1.08_K1_Woda_Kanalizacja_Rekuperacja.pdf). Osie przyborów w W9 (`U2 x=13010`, `WC2 y=-10550`) są w 100% zgodne z trasami z tego arkusza.
 - Elektryka i Smart Home: [IE-1.08](03_instalacje/IE-1.08_Elektryka_SmartHome.pdf) (W9 — 10 pkt, ściemniane HALO ściętego okręgu `Ø 112` `PWM1.CH4` + LED pod konsolą `PWM1.CH3`, rezerwa `PWM1 = 37,5%`).
 - Moc CO: podłoga daje `92 W` z potrzebnych `245 W` przy `−22 °C` — inwestor przyjął to 25.12.2026, bez dogrzewania (`P-184`). Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).
+
+## Zmiana · 28.12.2026 (P-281)
+
+- Czujnik `TS07` w ramce włącznika `KL9` na H 1100. Arkusze `F-1.08_01`, `F-1.08_02`, `IE-1.08` w rewizji W11. Wizualizacje pokazują jeszcze osobną zaślepkę.

@@ -30,7 +30,7 @@
 | `N8` | K | 5640, -13080, 2300 | E | R-AUT | RA-Q06 / IO2.DO07 ZAŁ / DO08 KIER | Karnisz elektryczny jadalni, napęd nad filarem między półwyspem a oknem, 230 V |
 | `PIR04` | T | 11525, -10120, 2400 | W | SATEL | — (SATEL) / Z25 | Czujka PIR/dualna na ścianie WC (pole do sprawdzenia) |
 | `TP04` | H | 10700, -11630, 0 | W | TS09 | — / → TS09 wejście FS | Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny |
-| `TS09` | H | 11525, -10100, 1500 | W | LS01 | — (24 V z LS) / → LS01 strefa Z2 (sterujący) | Czujnik temperatury w puszce pod zaślepką ze szczelinami, bez pokrętła i nastawy na miejscu, nad KL10; strefy LS01.Z2 i Z3 (1.10 + 1.11) |
+| `TS09` | H | 11525, -10029, 1100 | W | LS01 | — (24 V z LS) / → LS01 strefa Z2 (sterujący) | Czujnik temperatury w ramce KL10 za płaską zaślepką ze szczelinami, bez nastawy na miejscu (P-281); strefy LS01.Z2 i Z3 (1.10 + 1.11) |
 | `W19` | G | 6610, -13630, 2500 | N | RG | RG-Q07 / — | Pergola P4 (= PER na E01): puszka IP65 3F |
 | `W3` | G | 11540, -10984, 2350 | W | RPral | z AC-Z / — | Jedn. wewn. klimatyzacji 1.10 na ścianie WC; rury, kabel 4G1,5 i skropliny według IS-K1 |
 | `ZA04` | T | 7200, -8600, 0 | S | SATEL | — (SATEL) / Z37 | Czujnik zalania za stacją robota; sygnał do odcięcia wody |

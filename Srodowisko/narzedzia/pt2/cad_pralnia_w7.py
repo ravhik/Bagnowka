@@ -25,7 +25,7 @@ BIEL = (250, 250, 247)
 
 def sheet(i, title, caption):
     pr = read(DATA/'projekt.yaml')
-    pr['projekt'].update(rewizja='W7', data=K['data'])
+    pr['projekt'].update(rewizja='W7', data='2026-12-28' if i == 7 else K['data'])
     return Rys('A2', f'F-1.03-0{i}', 'Pralnia W7   /   '+title, caption, 'Wnętrza   /   funkcja', '1:20',
                SimpleNamespace(pr=pr), stadium='Etap 2, do uzgodnień branżowych — nie do realizacji')
 

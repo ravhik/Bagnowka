@@ -82,7 +82,7 @@ TULEJE = [  # nr, x, y, średnica, kable — zejścia przez płytę; lico ścian
     ('T2', D.CZ[0], D.CZ[1], 'Ø32', 'C386 → CZ11'),
     ('T3', D.DET[0], D.DET[1], 'Ø32', 'C476 → DET09'),
     ('T4', D.OSW - 60, D.YS + 30, 'Ø40', 'C373, C371, C387 → RM3'),
-    ('T5', D.OSW + 60, D.YS + 30, 'Ø40', 'C025, C475, C426 → RM1, RM2'),
+    ('T5', D.OSW + 60, D.YS + 30, 'Ø40', 'C025, C475, C426 → RM2'),
     ('T6', D.XE - 30, D.KLY + 60, 'Ø40', 'C028, C239 → KL4, KT04'),
     ('T7', D.XE - 30, D.KLY - 60, 'Ø40', 'C027, C472 → GN8, GN8a'),
     ('T8', D.XE - 30, -4700, 'Ø32', 'C029 → N1 (nad O3)'),
@@ -206,8 +206,7 @@ def _wys(rows):
 
 
 PUSZKI = {
-    'RM1': 'głębokość 60; TS04 i TH08 za zaślepkami z otworami; bez przewiewu z rury — wylot peszla uszczelnić',
-    'RM2': 'głębokość 60; jeden kabel C025 (8 żył) na oba moduły',
+    'RM2': 'głębokość 60; C025 (8 żył) na oba moduły klawiszy; TS04 i TH08 za zaślepkami z otworami, wyloty peszli uszczelnić',
     'RM3': 'głębokość 60 z przegrodą; obwody Q08 i Q01, opis „2 obwody”',
     'RM4': 'głębokość 60 z przegrodą SELV / 230 V; KL4 od okna',
     'RM5': 'głębokość 60; GN8a sterowane (Q01) i GN8b stałe (Q08) — przegroda, opis „2 obwody”',
@@ -293,7 +292,7 @@ def arkusz_schemat():
     # ------------------------------------------------ wejścia
     xw = 306
     ye = r.tabela(xw, 380, [('Źródło', 30), ('Kabel', 22), ('Żyła', 42), ('Zacisk', 26), ('Działanie lokalne (L1, bez HA i sieci)', 156)],
-                  [[w[2], w[3], w[4], f'{w[0]}.{w[1]}' if w[0] not in ('SATEL', 'LS02', 'GW-RPral') else f'{w[0]} {w[1]}', w[5]] for w in I.WEJSCIA], h=2.0, pad=.8, tytul='2. WEJŚCIA — KLAWISZE I CZUJNIKI (24 V SELV)')
+                  [[w[2], w[3], w[4], f'{w[0]}.{w[1]}' if w[0] not in ('SATEL', 'LS02', 'RPral/IO2') else f'{w[0]} {w[1]}', w[5]] for w in I.WEJSCIA], h=2.0, pad=.8, tytul='2. WEJŚCIA — KLAWISZE I CZUJNIKI (24 V SELV)')
     r.pakapit('Wspólne dla klawiszy: para 1 biała = +24 V PS24-RPral, para 1 kolor = GND (podświetlenie). Klawisze monostabilne NO, zwierają +24 V na wejście. Scena na dwóch modułach = ta sama żyła '
               'na dwóch wejściach (mostek w RPral, wspólny PS24), dlatego „Wieczór” i „Dobranoc” działają bez sieci. RS-485: A/B do czujnika parą 2, z powrotem parą 3 — magistrala bez odgałęzień, 120 Ω tylko na końcach.',
               xw, ye - 3, 276, 2.0)
@@ -488,9 +487,9 @@ def arkusz_detale():
 
 
 if __name__ == '__main__':
-    CG.DATA = '2026-12-26'
+    CG.DATA = '2026-12-28'
     zapisz(arkusz_ie(), 'IE-1.04_Elektryka_SmartHome')
-    CG.DATA = '2026-12-26'
+    CG.DATA = '2026-12-28'
     zapisz(arkusz_schemat(), 'IE-1.04_02_Schemat_polaczen')
     CG.DATA = '2026-12-25'
     r_, y_ = arkusz_detale()

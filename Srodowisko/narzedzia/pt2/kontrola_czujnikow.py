@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """Reguła CT (P-231, uwaga inwestora 26.12.2026): czujnik temperatury sterujący ogrzewaniem nie może mierzyć czegoś innego niż powietrze w pokoju.
 
-CT-01 ściana wewnętrzna; CT-02 oś 1,45–1,50 m; CT-03 odległość od źródeł fałszu; CT-04 nie za meblem ani otwartym skrzydłem.
+CT-01 ściana wewnętrzna; CT-02 oś 1,45–1,50 m; CT-03 odległość od źródeł fałszu; CT-04 nie za meblem ani otwartym skrzydłem;
+CT-05 (P-281) zamiast CT-02 wolno H 1100, gdy czujnik zajmuje pole ramki klawiszy 24 V: ta sama ściana i wysokość, raster 71.
 Odległości to założenie projektu (dobra praktyka), do porównania z DTR wybranego czujnika. Punkt PT-T: element w puszce pod zaślepką ze szczelinami.
 Użycie: kontrola_czujnikow.py → tabela; sprawdz(punkty) → lista naruszeń; test: Srodowisko/testy/test_kontrola_czujnikow.py.
 """
@@ -33,6 +34,19 @@ ZASLONIETE = [
 ]
 
 
+MODUL = 71
+POLA_KL = {'KL24': 2}                                  # moduły klawiszy w ramce; domyślnie 1
+
+
+def w_ramce(xyz, klawisze):
+    """CT-05: klawisze {id: (x, y, z)} z tego samego pokoju."""
+    for n, (x, y, z) in klawisze.items():
+        dx, dy = abs(x - xyz[0]), abs(y - xyz[1])
+        if z == xyz[2] == 1100 and min(dx, dy) < 2 and abs(max(dx, dy) - MODUL * (POLA_KL.get(n, 1) + 1) / 2) <= 2:
+            return n
+    return None
+
+
 def _otwory_zewn():
     import kontrola_punktow as KP
     return [(k, b) for k, b, z0, z1 in KP.otwory_parteru() if k[0] == 'O' or k in ('Dz1', 'DG1')]
@@ -51,7 +65,7 @@ def sprawdz(P):
             continue
         q, z = Point(a[2], a[3]), a[4]
         d = lambda opis, reg='CT-03': out.append((k, reg, opis))
-        if not 1450 <= z <= 1500:
+        if not 1450 <= z <= 1500 and not w_ramce(a[2:5], {n: p[2:5] for n, p in P.items() if n.startswith('KL') and p[0] == a[0]}):
             d(f'oś {z} mm', 'CT-02')
         if q.distance(zewn) < 60 and k not in WYJATEK_SCIANA:
             d('ściana zewnętrzna', 'CT-01')
@@ -101,7 +115,7 @@ def sprawdz_poddasze(pokoje=None, bud=None):
                 continue
             q, z = Point(a['xyz'][:2]), a['xyz'][2]
             d = lambda opis, reg='CT-03': out.append((k, reg, opis))
-            if not 1450 <= z <= 1500:
+            if not 1450 <= z <= 1500 and not w_ramce(a['xyz'], {n: p['xyz'] for n, p in y['punkty'].items() if n.startswith('KL')}):
                 d(f'oś {z} mm', 'CT-02')
             if q.distance(zewn) < 60:
                 d('ściana zewnętrzna', 'CT-01')

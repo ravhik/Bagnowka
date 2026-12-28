@@ -14,13 +14,6 @@ smarthome_pt02:
   cel: OK (≥30%)
   zakres: 'Zrzuty K-ZN1..3 (22 kW), SG-Ready PC, EPS/SOC + 6 sekcji nawadniania NAW1–6 (DO11–16, P-267) przez TR-NAW 24 V AC (przeniesione ze zlikwidowanego RG/IO3 w T1B; nadal >53% rezerwy!)'
 - szafa: RG-A
-  modul: RG/GW
-  typ: Bramka RS-485 Modbus RTU
-  zajetosc: 4 urządzenia
-  rez_pct: 50.0
-  cel: OK
-  zakres: LM01, W10 falownik, W8 wallbox DLB, LM-B
-- szafa: RG-A
   modul: RG/PWM1
   typ: boneIO Dimmer LED 8CH
   zajetosc: CH 5/8 • IN 0/8
@@ -58,17 +51,17 @@ smarthome_pt02:
 - szafa: R-AUT
   modul: R-AUT/PWM1
   typ: boneIO Dimmer LED 8CH
-  zajetosc: CH 5/8 • IN 5/8
-  rez_pct: 37.5
-  cel: OK (PT02!)
-  zakres: J2 schody, J3 karnisz, Ku3 cokół, Ku2 półwysep 24V (Ku6 przeniesione na PWM2.CH5!)
+  zajetosc: CH 7/8 • IN 6/8
+  rez_pct: 12.5
+  cel: OK — rezerwa liczona dla szafy R-AUT, 5/16 kanałów wolnych = 31 % (P-279)
+  zakres: J2 schody (CH1-2), J3 karnisz (CH3), Ku3 cokół (CH4-5), Ku2 półwysep 24V (CH6), Ku6 kącik kawowy (CH7, P-279)
 - szafa: R-AUT
   modul: R-AUT/PWM2
   typ: boneIO Dimmer LED 8CH
-  zajetosc: CH 5/8 • IN 3/8
-  rez_pct: 37.5
-  cel: OK (PT02!)
-  zakres: S3 karnisz CCT (CH1-2), S4 zabudowa TV CCT (CH3-4), Ku6 kącik kawowy (CH5)
+  zajetosc: CH 4/8 • IN 2/8
+  rez_pct: 50.0
+  cel: OK (≥30%)
+  zakres: S3 karnisz CCT (CH1-2), S4 zabudowa TV CCT (CH3-4)
 - szafa: R-AUT
   modul: R-AUT/DIM1
   typ: Shelly Pro Dimmer 2PM

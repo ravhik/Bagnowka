@@ -17,7 +17,7 @@
 | `KL5-ROL` | K | 15625, -9370, 1171 | E | RPral | — (SELV 24 V z PS24) / IO2.DI05-06 | Przycisk 2-klaw. góra/dół (w 1 ramce z KL5): roleta/żaluzja okna O3-1.05 — lokalnie na BoneIO |
 | `KT05` | T | 17760, -8670, 1100 | W | SATEL | — (SATEL) / Z05 | Kontaktron, okno łazienki. |
 | `MW3` | K | 16150, -8760, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / IO2.DI10 + PWM1.IN3 | Czujnik obecności mmWave/HF 24 V DC sufitowy (≥55 cm od Ł1a/Ł1c i W-1.05) |
-| `RH05` | H | 16150, -9480, 2660 | SUFIT | R-AUT | — (24 V DC) / MODBUS/RS485 → Zehnder Q600 | Szybki czujnik wilgoci względnej RH+T przy wywiewie W-1.05 → automatyczny BOOST rekuperacji przy prysznicu |
+| `RH05` | H | 16150, -9480, 2660 | SUFIT | RPral | — (24 V DC) / RPral/IO3 RS-485 | Szybki czujnik wilgoci względnej RH+T przy wywiewie W-1.05 → automatyczny BOOST rekuperacji przy prysznicu |
 | `TP02` | H | 16340, -9500, 0 | E | TS05 | — / → TS05 wejście FS | Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny |
 | `TS05` | H | 15625, -8235, 1480 | E | LS02 | — (24 V z LS) / → LS02 strefa Z2 (sterujący) | Czujnik temp. podtynkowy na pasie W między blatem a drzwiami D-1.05 (przeniesiony poza kabinę 181×110!) |
 | `W1` | G | 16594, -7636, 2000 | S | RPral | RPral-Q03 / IO2.DO10 (osobne wyjście) [rev2] | Mata antyparowa za lustrem — zasilana z puszki lustra Ł2 |

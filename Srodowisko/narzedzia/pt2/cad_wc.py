@@ -36,7 +36,7 @@ import wc_dane as D
 from model_pt2 import O, m as _m_base
 
 m = copy.copy(_m_base)
-m.pr = {**_m_base.pr, 'projekt': {**_m_base.pr.get('projekt', {}), 'data': '2026-12-26', 'rewizja': 'W10'}}
+m.pr = {**_m_base.pr, 'projekt': {**_m_base.pr.get('projekt', {}), 'data': '2026-12-28', 'rewizja': 'W11'}}
 
 OUT_DXF = O / '_robocze' / 'dxf_wc'
 OUT_DXF.mkdir(parents=True, exist_ok=True)
@@ -213,13 +213,13 @@ def _draw_point_overlay(r, sc):
             r.tekst(pid, (x, y + 95 if pid == 'GN13' else y - 85), 1.05, sc, 'MC', 'E-GNIAZDO', gr=True, tlo=True)
         elif pid == 'KL9':
             _sym_lacznik(r, x, y, sc, klaw=2, angle_deg=270)
-            r.tekst(pid, (x - 45, y - 95), 1.05, sc, 'MC', 'E-STEROWANIE', gr=True, tlo=True)
+            r.tekst(pid, (x + 35, y - 95), 1.05, sc, 'MC', 'E-STEROWANIE', gr=True, tlo=True)
         elif pid == 'MW4':
             _sym_czujnik(r, x, y, sc, code='MW', layer='T-AUTOMATYKA')
             r.tekst(pid, (x - 20, y + 80), 1.1, sc, 'MC', 'T-AUTOMATYKA', gr=True, tlo=True)
         elif pid == 'TS07':
-            _sym_czujnik(r, x + 78, y, sc, code='TS', layer='T-AUTOMATYKA')
-            r.tekst(pid, (x + 110, y - 95), 1.05, sc, 'MC', 'T-AUTOMATYKA', gr=True, tlo=True)
+            _sym_czujnik(r, x, y, sc, code='TS', layer='T-AUTOMATYKA')
+            r.tekst(pid, (x - 85, y - 95), 1.05, sc, 'MC', 'T-AUTOMATYKA', gr=True, tlo=True)
         elif pid == 'TP03':
             _sym_czujnik(r, x, y, sc, code='TP', layer='T-AUTOMATYKA')
             r.tekst(pid, (x - 75, y - 55), 1.05, sc, 'MR', 'T-AUTOMATYKA', gr=True, tlo=True)
@@ -447,11 +447,10 @@ def build_rozwiniecia_108():
     _sym_gniazdo(r, gn91x, dy + 300, sc, angle_deg=90)
     _mtekst(r, 'GN91\n(+30)', (gn91x, dy + 185), 1.05, sc, 'MC', 'E-GNIAZDO', tlo=True)
     _sym_lacznik(r, kl9x, dy + 1100, sc, klaw=2, angle_deg=0)
-    _mtekst(r, 'KL9\n(+110)', (kl9x - 135, dy + 1100), 1.05, sc, 'MC', 'E-STEROWANIE', tlo=True)
-    _sym_czujnik(r, kl9x, dy + 1450, sc, code='TS', layer='T-AUTOMATYKA')
-    _mtekst(r, 'TS07\n(+145)', (kl9x - 135, dy + 1450), 1.05, sc, 'MC', 'T-AUTOMATYKA', tlo=True)
+    _mtekst(r, 'TS07 | KL9 (+110)', (kl9x - 60, dy + 1265), 1.05, sc, 'MC', 'E-STEROWANIE', tlo=True)
+    _sym_czujnik(r, kl9x - 71, dy + 1100, sc, code='TS', layer='T-AUTOMATYKA')
     r.wymiary([dx, dx + 220, gn91x, kl9x, drx0, drx1, dx + W_EW], dy - 160, sc, 'x', dy, 'mm', strona=-1)
-    r.wymiary([dy, dy + 300, dy + 1100, dy + 1450, dy + 2080, dy + H], dx + W_EW + 140, sc, 'y', dx + W_EW, 'mm', strona=-1)
+    r.wymiary([dy, dy + 300, dy + 1100, dy + 2080, dy + H], dx + W_EW + 140, sc, 'y', dx + W_EW, 'mm', strona=-1)
 
     r.rzutnia(22, 22, 310, 365, (2180, 3300), 20)
     y_t = r.tabela(
@@ -461,7 +460,7 @@ def build_rozwiniecia_108():
             ('A — SW19a (W)', 'Monolit W01 (BEZ LED-a nad Geberitem): gres 0..+120 + czysty styk 4 mm + 3-frontowa szafka F2 (5 półek), po lewej farba wyżej +120, Acanto W02'),
             ('B — SW19b (S)', 'Gres 0..+120 + farba kaszmir wyżej, konsola 96 + bat. nablatowa PVD, ścięty okrąg Ø112 przy E (+122..+234) HALO, reling AK3 (+92), GN13 (+30)'),
             ('C — SW18 (E)', 'Gres 120×60 do +120 cm (równo z Geberitem) + farba ceramiczna kaszmir wyżej, przekrój konsoli 30 cm, brak pętli ściennych'),
-            ('D — SW19c (N)', 'Gres 0..+120 + farba kaszmir wyżej, drzwi D-WC 80×205 (kaszmir + stal szczotk.), KL9 (+110), TS07 (+145), GN91 IP44 (+30)'),
+            ('D — SW19c (N)', 'Gres 0..+120 + farba kaszmir wyżej, drzwi D-WC 80×205 (kaszmir + stal szczotk.), KL9 i TS07 w jednej ramce (+110), GN91 IP44 (+30)'),
         ],
         h=1.66, pad=0.62, tytul='ZESTAWIENIE ROZWINIĘĆ ŚCIAN — 1.08 WC GOŚCINNE (W9 FINAL)',
     )
@@ -477,7 +476,7 @@ def build_rozwiniecia_108():
             ('Bateria nablatowa', 'stojąca na tylnej półce Corianu (oś U2=13010, +850..+1025, stal szczotk. PVD — czysta ściana!)'),
             ('Lustro ścięty okrąg WC3', '+1220..+2340 (Ø 112 cm, ścięte 16 cm przy narożniku E, szer. 96 cm; 2 cm nad płytkami, 37 cm nad blatem!)'),
             ('HALO LED WC3 / WC2a', 'ściemniane obwodowe HALO 3000K (PWM1.CH4) + LED nocny pod konsolą +545 (PWM1.CH3)'),
-            ('GN13 / KL9 / TS07 / AK3', '+300 / +1100 / +1450 (GN91: +300) | reling 30 cm S +920 (na płytkach, dół ręcznika +58 cm)'),
+            ('GN13 / KL9 / TS07 / AK3', '+300 / +1100 / +1100 (GN91: +300) | reling 30 cm S +920 (na płytkach, dół ręcznika +58 cm)'),
         ],
         h=1.60, pad=0.56, tytul='RZĘDNE MONTAŻOWE WYPOSAŻENIA I OSPRZĘTU',
     )

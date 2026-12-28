@@ -31,6 +31,15 @@ class Czujniki(unittest.TestCase):
         z[3] = -10300
         self.assertIn('TS09', {w[0] for w in KC.sprawdz({**P, 'TS09': z})})
 
+    def test_ramka_wlacznika(self):
+        """P-281: H 1100 tylko w polu ramki klawiszy; odsunięty albo obniżony czujnik jest błędem."""
+        for k in ('TS03', 'TS04', 'TS07', 'TS08', 'TS09'):
+            self.assertEqual(P[k][4], 1100)
+            z = list(P[k])
+            os_ = 3 if k in ('TS08', 'TS09') else 2
+            z[os_] -= 40
+            self.assertIn((k, 'CT-02'), {w[:2] for w in KC.sprawdz({**P, k: z})}, k)
+
     def test_poddasze(self):
         """P-238: TS13 stał w szczelinie między sauną a drzwiami."""
         import yaml

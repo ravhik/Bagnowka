@@ -12,13 +12,13 @@ KL17 przy drzwiach i KL16 przy łóżku: szyna biała P02.1 i LED cokołu D04. P
 | P2.02.2 | 4330 | -5135 | 93 | RP1-Q02 | PWM1.CH3 | C355 | YDYp 3×2,5 (24 V DC) | 16 | Akcent LED pod cokołem D04 • długość wg PD09 |
 | LN03 | 7665 | -6830 | 300 | RP1-Q01 | IO1.DO05 | C391 | YDYp 3×1,5 | 11 | Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K, przy łóżku; zasilanie z wyjścia DO [rev2] |
 | KL16 | 7665 | -6400 | 1100 | — (SELV 24 V z PS24) | k1→IO1.DI03; k2→PWM1.IN1 | C148 | U/UTP Cat.6 | 9 | Stacja 2-klaw. przy łóżku: k1 P02.1, k2 P2.02.2 |
-| KL17 | 5220 | -8304 | 1100 | — (SELV 24 V z PS24) | k1→IO1.DI04; k2→PWM1.IN2 | C149 | U/UTP Cat.6 | 9 | Stacja 2-klaw. • szyna i akcent |
+| KL17 | 5190 | -8304 | 1100 | — (SELV 24 V z PS24) | k1→IO1.DI04; k2→PWM1.IN2 | C149 | U/UTP Cat.6 | 9 | Stacja 2-klaw. • szyna i akcent |
 | PNO03 | 7665 | -7000 | 300 | — (SELV 24 V z PS24) | IO1.DI09 | C390 | U/UTP Cat.6 | 11 | Czujnik ruchu przypodłogowy 12–24 V, wąskie pole, wyjście NO → LN03 |
 | GN36 | 2785 | -6280 | 300 | RP1-Q05 | — | C146 | YDYp 3×2,5 | 14 | Biurko: 4 × 2P+Z |
 | GN37 | 7665 | -6660 | 300 | RP1-Q05 | — | C147 | YDYp 3×2,5 | 9 | Nocne: 2 × 2P+Z + USB-C PD |
 | GN62 | 3790 | -8304 | 300 | RP1-Q05 | — | C399 | YDYp 3×2,5 | 5 | Podwójne przy kąciku chillout i wejściu |
 | GN73 | 5335 | -4619 | 300 | RP1-Q05 | — | C410 | YDYp 3×2,5 | 7 | Podwójne, ściana północna między D04 i D11 |
-| TS12 | 5200 | -8304 | 1500 | — (24 V z LS) | → LS03 strefa Z1 (sterujący) | C287 | YTKSY 2×2×0,8 | 12 | Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z1 (2.02) [rev2] |
+| TS12 | 5261 | -8304 | 1100 | — (24 V z LS) | → LS03 strefa Z1 (sterujący) | C287 | YTKSY 2×2×0,8 | 12 | Czujnik temperatury w ramce włącznika za płaską zaślepką, bez lokalnej nastawy (P-281) — STERUJĄCY strefę LS03.Z1 (2.02) |
 | KT15 | 2670 | -7410 | 2130 | — (SATEL) | Z15 | C250 | YTKSY 2×2×0,5 | 11 | Kontaktron O8 • górny profil |
 | LAN04 | 2785 | -6540 | 300 | — | SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby) | C211 C212 | U/UTP Cat.6 | 12 | Biurko, dwa niezależne porty. |
 | P02.1a | 4005 | -7050 | 2500 | RP1-Q01 | IO1.DO04 → DM1.2 | C144 | YDYp 3×1,5 | 11 | SLV PURI • GU10 TE 3000 K • a |
@@ -34,12 +34,11 @@ KL17 przy drzwiach i KL16 przy łóżku: szyna biała P02.1 i LED cokołu D04. P
 | --- | --- | --- | --- |
 | LN03 | [7665, -6810, 250] | [7665, -6830, 300] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
 | KL16 | [7665, -6310, 700] | [7665, -6400, 1100] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
-| KL17 | [5220, -8304, 1050] | [5220, -8304, 1100] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
+| KL17 | [5220, -8304, 1050] | [5190, -8304, 1100] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
 | PNO03 | [7665, -7030, 200] | [7665, -7000, 300] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
 | GN36 | [2785, -6040, 920] | [2785, -6280, 300] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
 | GN37 | [7665, -6150, 915] | [7665, -6660, 300] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
 | GN73 | [5210, -4619, 970] | [5335, -4619, 300] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
-| TS12 | [5300, -8304, 1500] | [5200, -8304, 1500] | Obok klamki, 160 przed bokiem szafy. Sprawdzić wpływ otwartych drzwi. |
 | LAN04 | [2785, -6360, 920] | [2785, -6540, 300] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
 
 ## Oświetlenie podstawowe i lustro

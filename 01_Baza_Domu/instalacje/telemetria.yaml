@@ -1,0 +1,58 @@
+# Telemetria domu (P-280, zlecenie inwestora 28.12.2026). Jedno źródło: co mierzymy, gdzie wchodzi kabel, do czego służy.
+# Kontrola: Srodowisko/testy/test_telemetria.py. Progi i czasy to założenia do nastawienia po uruchomieniu.
+zasady:
+  - "Działanie konieczne (światło, wiatr, limit mocy, woda, pożar) nie zależy od Home Assistant ani sieci."
+  - "Czujki alarmowe wchodzą tylko do SATEL; HA odczytuje je przez ETHM-1 Plus."
+  - "RS-485 wprost do modułu boneIO, bez bramek GW. Jeden master na magistralę, najwyżej 4 urządzenia na moduł."
+  - "Nie dokładamy czujnika bez automatyzacji, która go używa."
+max_urzadzen_na_modul: 4      # producent testował 5: https://boneio.eu/pl/docs/esp/products/esp_32_10/hardware-installation
+usuniete: [RG/GW, R-AUT/GW, RPral/GW, RP1/GW]
+rs485:                         # moduł: {urządzenie: [kabel, pomiar, użycie]}; odczyt co 30 s, LM01 co 1 s (założenie)
+  RG/IO2:
+    LM01: [w szafie, "prąd i moc L1–L3", "limit 22 kW, lokalnie"]
+  R-AUT/IO1:
+    TH03: [C285, "CO₂, RH, T salonu", "wentylacja, punkt rosy"]
+    LS01: [C297-M, "temperatury i nastawy stref", "podgląd, harmonogram"]
+    WS01: [C329, "wiatr, deszcz, słońce, T", "osłony, podlewanie; ochrona od wiatru osobno z WS02"]
+  RPral/IO2:
+    TH02: [C284, "CO₂, RH, T sypialni", "wentylacja, punkt rosy"]
+    TH08: [C475, "CO₂, RH, T gabinetu", "wentylacja, punkt rosy"]
+  RPral/IO3:
+    LS02: [C430, "temperatury i nastawy stref", "podgląd, harmonogram"]
+    TH01: [C283, "RH, T pralni", "wentylacja przy suszeniu"]
+    RH05: [C038, "RH, T łazienki", "wentylacja po prysznicu"]
+  RP1/IO2:
+    LS03: [C431, "temperatury i nastawy stref", "podgląd, harmonogram"]
+    TH04: [C286, "CO₂, RH, T siłowni", "wentylacja, punkt rosy"]
+lan:                           # odczyt przez HA; awaria HA nie zatrzymuje urządzenia
+  HV01: "pompa ciepła NIBE S1156-13, Modbus TCP"
+  W10: "falownik i magazyn"
+  W8: "ładowarka auta; blokada W8-EN pozostaje przewodowo z RG/IO2.DO06"
+  SAT01: "SATEL przez ETHM-1 Plus, tylko odczyt"
+analogowe:
+  SZ: {modul: RG/IO1, wejscie: "ADC 0–10 V", kabel: C314, uwaga: "zamówić przetwornik 0–10 V; próg 80 % nadal na DI06"}
+impulsowe:
+  WM: {modul: RG/IO1, wejscie: DI10, kabel: C454, uzycie: "zużycie wody, alert ciągłego poboru"}
+rekuperator:
+  sterowanie: "styk Wietrzenie R-AUT/IO1.DO15 (C483, Option Box); STOP z SATEL OUT5 (C433)"
+  rezerwa: "C301 zostaje na ComfoConnect PRO, bez zakupu teraz"
+  bez_modulu: "brak odczytu filtrów i płynnej regulacji; przypomnienie o filtrach z kalendarza HA"
+skraplanie:                    # chłodzenie podłogowe
+  czujniki: {SK1: CO01, SK2: CO02, SK3: CO03}
+  dzialanie: "czujnik kondensacji na belce zasilania blokuje chłodzenie sprzętowo; przerwany przewód = blokada"
+  granica: "zasilanie nie niższe niż najwyższy punkt rosy z TH01–TH04 i TH08 + 2 K; brak świeżego pomiaru = brak chłodzenia"
+  status: "typ i wpięcie dobiera projektant IS razem z listwami; brak kabli SK1–SK3 w zestawieniu"
+wymagania_listew:              # LS01–LS03, model niewybrany
+  [Modbus RTU z odczytem temperatur i zapisem nastaw, tryb chłodzenia, wejście blokady punktu rosy, siłowniki NO 24 V, czujnik zewnętrzny NTC, wejście czujnika podłogi, praca bez sieci]
+automatyzacje:
+  lokalnie:
+    - "ruch → światło; wiatr WS02 → żaluzje w górę; LM01 → odłączanie odbiorników; zalanie → W7; pożar → stop rekuperatora"
+  home_assistant:
+    - {gdy: "CO₂ > 1000 ppm albo RH łazienki > 65 % lub skok > 8 %", to: "Wietrzenie, stop z histerezą", bez_HA: "klawisz KL25.k4"}
+    - {gdy: "słońce i T wewn. > 24 °C", to: "żaluzje w dół od strony słońca", bez_HA: "klawisze"}
+    - {gdy: "nadwyżka PV", to: "auto, potem ciepła woda", bez_HA: "praca wg nastaw urządzeń"}
+    - {gdy: "deszcz lub mokry grunt", to: "bez podlewania", bez_HA: "GRUNT blokuje lokalnie"}
+    - {gdy: "scena Wyjście", to: "lista otwartych okien, światła wyłączone", bez_HA: "manipulator SATEL pokazuje okna"}
+    - {gdy: "pobór wody bez przerwy 2 h w nocy", to: "powiadomienie", bez_HA: "czujki zalania i W7"}
+nie_kupujemy: ["liczniki każdego obwodu", "CO₂ w 2.02, 2.04, 2.05 (możliwe później przez Zigbee ZB01)", "osobna baza danych i Grafana", "LM-B: wstrzymany do sprawdzenia, czy falownik podaje moc szyny B"]
+do_sprawdzenia: ["model listew LS01–LS03", "czy falownik wymaga własnego licznika na osobnej magistrali", "wersja płytki boneIO (Modbus GPIO14/15 w konfiguracji producenta v0.7)", "długość C038 po przełożeniu z RACK do RPral", "kabel C297-M (RS-485 LS01) dopisać do zestawienia"]

@@ -45,7 +45,7 @@ punkty:
     bylo_PD09: [12315, -6360, 700]
     cel: Nad szafką nocną obok oparcia, H 1100 (P-256).
   KL20:
-    xyz: [13550, -8068, 1100]
+    xyz: [13515, -8068, 1100]
     grupa: K
     obwod: — (SELV 24 V z PS24)
     ster: k1→IO2.DI03; k2→PWM2.IN2
@@ -81,12 +81,12 @@ punkty:
     bylo_PD09: [15810, -8070, 300]
     cel: Wolna ściana przy oknie, H 300 (P-256).
   TS14:
-    xyz: [13550, -8068, 1500]
+    xyz: [13586, -8068, 1100]
     grupa: K
     obwod: — (24 V z LS)
     ster: → LS03 strefa Z3 (sterujący)
     kabel: [C288, 'YTKSY 2×2×0,8', '12']
-    funkcja: Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z3 (2.04) [rev2]
+    funkcja: Czujnik temperatury w ramce włącznika za płaską zaślepką, bez lokalnej nastawy (P-281) — STERUJĄCY strefę LS03.Z3 (2.04)
   KT16:
     xyz: [17610, -7390, 2130]
     grupa: T

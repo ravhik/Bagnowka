@@ -36,7 +36,7 @@ Rozwiązanie rev. 3:
 Uwagi do rev. 3 (2026-12-19): przycisk żaluzji zewnętrznych i oświetlenia przy wejściu; gniazda przy biurku w poziomie; przeanalizować
 i poprawnie rozmieścić wszystkie gniazda i łączniki z uwzględnieniem Smart Home.
 Rozwiązanie rev. 4 (osprzęt — tabela RAMKI jest źródłem położenia punktów, rysunków i modeli):
-  • wejście: jedna oś pionowa x 15,13 po stronie klamki, trzy jednakowe ramki poziome 2× — czujniki +1,50, klawisze +1,10 (moduł światła
+  • wejście: po stronie klamki dwie ramki poziome ze wspólną krawędzią od drzwi (P-281) — 4× na +1,10: czujniki i klawisze (moduł światła
     KL3 bliżej drzwi, moduł żaluzji KL3-ROL obok: osobno okno O3 i O4), gniazdo ogólne GN53 z oprawą nocną LN01 +0,30;
   • stacja przy biurku usunięta (ściana przy O3 czysta; jej ID KL5 należało do łazienki 1.05); czujniki znad kanapy przeniesione na oś wejścia;
   • biurko: GN7 w ramce poziomej 4× i LAN01 w jednej linii +0,30, na prawo od strefy stóp;
@@ -244,12 +244,11 @@ def elementy(tryb="dzien"):
 
 # ============================================================ osprzęt — ramki Simon 55 Line (katalog_produktow.yaml EL-SIMON55), rev. 4
 MODUL, RAMKA_SZER, RAMKA_H, RAMKA_GL = 71, {1: 90, 2: 161, 3: 232, 4: 303}, 90, 7.5
-RZEDY = {"gniazda": 300, "przy łóżku": 700, "klawisze": 1100, "czujniki": 1500}      # cztery wysokości osi w całym pokoju (ramki widoczne)
+RZEDY = {"gniazda": 300, "przy łóżku": 700, "klawisze": 1100}      # trzy wysokości osi w całym pokoju (ramki widoczne)
 OSW = DRZWI[1] + 190                                 # oś ramek przy wejściu (strona klamki): x 15130, puszki 155 i 226 od ościeża
 KLY = -5805                                          # oś ramek przy stoliczku / szafce nocnej (pas między kanapą / łóżkiem a oknem O3)
 RAMKI = [  # id, ściana, oś wzdłuż ściany, h, moduły od lewej (patrząc na ścianę), widoczna, opis
-    ("RM1", "S", OSW, 1500, ("TS04", "TH08"), True, "czujniki przy wejściu: temperatura strefy podłogówki, CO2 / wilgotność"),
-    ("RM2", "S", OSW, 1100, ("KL3-ROL", "KL3"), True, "sterowanie przy wejściu: żaluzje fasadowe (okno O3, okno O4) i światło"),
+    ("RM2", "S", OSW + MODUL, 1100, ("TH08", "TS04", "KL3-ROL", "KL3"), True, "jedna ramka przy wejściu (P-281): CO2 / wilgotność, temperatura, żaluzje fasadowe (okno O3, okno O4), światło"),
     ("RM3", "S", OSW, 300, ("GN53", "LN01"), True, "gniazdo ogólne (odkurzacz) i oprawa nocna przy wejściu"),
     ("RM4", "E", KLY, 700, ("KL4", "GN8"), True, "przy kanapie / łóżku: klawisze (od okna, poza zagłówkiem) i gniazdo z USB-C"),
     ("RM5", "E", KLY, 300, ("GN8a", "GN8b"), True, "za stoliczkiem / szafką nocną: gniazdo sterowane (lampka) i stałe"),
@@ -268,6 +267,10 @@ def moduly(ramka):
     ax, lico, s = SCIANA[sc]
     u = [os_ + s * ((len(mod) - 1) / 2 - i) * MODUL for i in range(len(mod))]
     return [(m, v, lico, h) if ax == "x" else (m, lico, v, h) for m, v in zip(mod, u)]
+
+
+def ramka(rid):
+    return next(r for r in RAMKI if r[0] == rid)
 
 
 def ramka_punktu(pid):
@@ -333,10 +336,10 @@ PUNKTY = [  # id, pom, rodzaj, x, y, h, opis, zmiana względem bazy, sterowanie 
     ("LAN08", "1.04", "LAN", *poz("LAN08"), "2 × RJ45 za TV (TV, konsola / komputer), w linii z GN51", "14,04 / −5,64 h 0,30 → za TV h 1,35", "SW-B"),
     ("HD04", "1.04", "przepust", XW, TVY, 1150, "przepust w wycięciu zabudowy → przestrzeń 50 za zabudową → przepust 80 × 40 w blacie → komoda M3 (HDMI, zasilanie)",
      "y −5,88 h 1,20 → −5,52 h 1,15", "lokalnie"),
-    ("TS04", "1.04", "czujnik", *poz("TS04"), "czujnik temperatury strefy LS02.Z1 w ramce czujników na osi wejścia (ściana wewn. od komunikacji 1.02, z dala od drukarki, komputera i słońca)",
+    ("TS04", "1.04", "czujnik", *poz("TS04"), "czujnik temperatury strefy LS02.Z1 w ramce RM2 obok KL3-ROL (P-281; ściana wewn. od komunikacji 1.02, z dala od drukarki, komputera i słońca)",
      "BŁĄD bazy: 15,10 / −7,04 nie leży na ścianie (KP-02) → ściana płd., oś wejścia (rev. 3: nad kanapą przy zdjęciach)", "LS02.Z1"),
-    ("TH08", "1.04", "czujnik", *poz("TH08"), "czujnik CO2/RH/T (NDIR) Modbus RTU 24 V w jednej ramce z TS04 — kilka godzin pracy, wideorozmowy",
-     "NOWY (jak TH02 w sypialni); ID TH04 z rev. 3 należy do 2.06", "GW-RPral (RS-485) → HA: wzmożona wentylacja"),
+    ("TH08", "1.04", "czujnik", *poz("TH08"), "czujnik CO2/RH/T (NDIR) Modbus RTU 24 V w ramce RM2, skrajne pole od kanapy (P-281) — kilka godzin pracy, wideorozmowy",
+     "NOWY (jak TH02 w sypialni); ID TH04 z rev. 3 należy do 2.06", "RPral/IO2 RS-485 → HA: wzmożona wentylacja"),
     ("KL3", "1.04", "łącznik", *poz("KL3"), "moduł ŚWIATŁA przy wejściu, 2 duże klawisze, bliżej drzwi: k1 G1 (przytrzymanie — ściemnianie), k2 Wieczór (przytrzymanie — wyłącz wszystko)",
      "4 klawisze światło + żaluzje razem → dwa moduły w jednej ramce poziomej (uwaga inwestora)", "k1 IO1.DI04 • k2 IO1.DI10 + PWM2.IN6"),
     ("KL3-ROL", "1.04", "łącznik", *poz("KL3-ROL"), "moduł ŻALUZJI FASADOWYCH przy wejściu, 4 klawisze: lewa kolumna okno O3 (N1) ↑/↓, prawa okno O4 (N2) ↑/↓ — jedna ramka z KL3",
@@ -415,7 +418,8 @@ def kontrola_ramek(ramki=None):
                     out.append((r[0], f"nachodzi na {s[0]} lub odstęp < 40"))
         if r[1] in ("S", "E"):
             osie = {s[2] for s in ramki if s[1] == r[1]}
-            if len(osie) > 1:
+            kraw = {ramka_gran(s)[0] for s in ramki if s[1] == r[1]}      # P-281: ramka 4× i 2× przy drzwiach — wspólna krawędź i raster 71
+            if len(osie) > 1 and not (r[1] == "S" and len(kraw) == 1):
                 out.append((r[0], f"ramki ściany {r[1]} nie leżą na jednej osi: {sorted(osie)}"))
     wej = [m for r in ramki if r[1] == "S" and r[3] == RZEDY["klawisze"] for m in moduly(r)]
     for pid in ("KL3", "KL3-ROL"):
@@ -483,7 +487,7 @@ ERGONOMIA = [
     ("Ramki przy łóżku → ościeże O3 (osie puszek ≥ 100)", OKNO_O3[0] - (KLY + RAMKA_SZER[2] / 2), "≥ 50", "ramka na pełnym tynku; przewody pionowe 10–30 cm od otworu"),
     ("Wejście: oś klawiszy światła KL3 → ościeże drzwi (strona klamki)", poz("KL3")[0] - DRZWI[1], "100–300", "w zasięgu ręki bez wchodzenia w głąb pokoju; strefa przewodów przy drzwiach"),
     ("Wejście: klawisze względem klamki (h 1,10 − 1,03)", RZEDY["klawisze"] - 1030, "0–100", "wymiary.md: przyciski 90–120, w Bagnówce 110 (P-260)"),
-    ("Wejście: ramki → bok kanapy", SX0 - (OSW + RAMKA_SZER[2] / 2), "≥ 200", "gniazdo i klawisze nie zasłonięte kanapą"),
+    ("Wejście: ramki → bok kanapy", SX0 - (OSW + MODUL + RAMKA_SZER[4] / 2), "≥ 200", "gniazdo i klawisze nie zasłonięte kanapą"),
     ("Biurko: najniższe położenie kosza (blat +0,62) → ramka GN7", (620 - 145) - (RZEDY["gniazda"] + RAMKA_H / 2), "≥ 100", "wtyczki poza ruchem biurka"),
     ("Abażur lampki → ramka KL4 (szafka nocna, widok z łóżka)", (LMN_N[1] - 100) - (poz("KL4")[1] + MODUL / 2), "≥ 0", "lampka nie zasłania łącznika"),
     ("Abażur lampki → ramka KL4 (stoliczek)", (LMN_S[1] - 100) - (poz("KL4")[1] + MODUL / 2), "≥ 0", "lampka nie zasłania łącznika"),
@@ -499,7 +503,7 @@ ERGONOMIA = [
     ("Zabudowa TV — pole panelu z boku TV", (PY1 - PY0 - TVW) / 2, "≥ 150", "proporcja: TV ok. 80 % szerokości komody"),
     ("Gniazda za biurkiem → strefa stóp (krawędź ramki)", strefa_stop()[0], "≥ 0", "wtyczki poza zasięgiem stóp (reguła G-08)"),
     ("Dół zdjęć nad oparciem kanapy", GAL_Z0 - 850, "150–300", "kompozycja: 15–25 cm nad oparciem"),
-    ("Galeria → najbliższa ramka osprzętu", GAL_X0 - (OSW + RAMKA_SZER[2] / 2), "≥ 300", "ściana nad kanapą bez osprzętu — czysta kompozycja i tło wideorozmów"),
+    ("Galeria → najbliższa ramka osprzętu", GAL_X0 - (OSW + MODUL + RAMKA_SZER[4] / 2), "≥ 300", "ściana nad kanapą bez osprzętu — czysta kompozycja i tło wideorozmów"),
 ]
 
 

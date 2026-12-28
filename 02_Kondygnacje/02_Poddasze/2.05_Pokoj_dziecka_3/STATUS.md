@@ -28,7 +28,7 @@ Pomierzyć wnękę pod `M02` i słup `Sd-2` z okładziną przed produkcją `M06`
 
 - O8 ma stałe dolne pole do H 900 i skrzydło nad nim (P-196).
 - Wszystkie gniazda `H 300`, włączniki `H 1100` (P-256), brak kolizji z nową zabudową — żaden punkt elektryczny nie wymagał przesuwania.
-- Nawiew `N-2.05` (`40 m³/h`) przed `M02`, kierować ku otwartej strefie, nie na poduszkę. Czujnik `TS15` oddzielony wysokością od przycisku. `SP06` jest nośna, bez bruzd pod zestawy.
+- Nawiew `N-2.05` (`40 m³/h`) przed `M02`, kierować ku otwartej strefie, nie na poduszkę. Czujnik `TS15` w ramce `KL22` na H 1100 (P-281). `SP06` jest nośna, bez bruzd pod zestawy.
 - Pod posadzką biegną rury klimatyzacji i skropliny `W17`, trasa na [IS-K2](../../Klimatyzacja/IS-K2_Klimatyzacja_poddasze.pdf) — nie kotwić mebli w podłodze.
 - Podłogówka: [CO-2.05](03_instalacje/CO-2.05_Podlogowka.pdf) (pętle `CO03.09`, `CO03.10`, rewizja 3) — nadrzędny arkusz rur CO.
 - Woda, kanalizacja i wentylacja: [IS-2.05](03_instalacje/IS-2.05.pdf), rewizja 2.

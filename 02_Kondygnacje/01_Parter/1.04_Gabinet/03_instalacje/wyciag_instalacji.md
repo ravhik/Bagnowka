@@ -30,8 +30,8 @@
 | `LN01b` | L | 13915, -5600, 150 | E | RPral | RPral-Q01 / IO1.DO07 | Wypust 230 V w cokole komód → zasilacz 24 V 30 W → LED nocny w cokołach komód i witryny |
 | `N1` | K | 17625, -4700, 2450 | W | RPral | RPral-Q09 / IO3.DO01 ZAŁ / DO02 KIER | Zasilanie żaluzji fasadowej O3 — puszka nad nadprożem przy ościeżu płn. |
 | `N2` | K | 14540, -3784, 2450 | S | RPral | RPral-Q09 / IO3.DO03 ZAŁ / DO04 KIER | Zasilanie żaluzji fasadowej O4 — puszka nad nadprożem przy ościeżu zach. (nad blendą witryny) |
-| `TH08` | H | 15094, -7354, 1500 | N | RPral | — (SELV 24 V z PS24) / GW-RPral (RS-485) | Czujnik CO2/RH/T (NDIR) Modbus RTU 24 V w jednej ramce z TS04 — kilka godzin pracy, wideorozmowy |
-| `TS04` | H | 15166, -7354, 1500 | N | LS02 | — (24 V z LS) / → LS02 strefa Z1 (sterujący) | Czujnik temperatury strefy LS02.Z1 w ramce czujników na osi wejścia (ściana wewn. od komunikacji 1.02, z dala od drukarki, komputera i słońca) |
+| `TH08` | H | 15308, -7354, 1100 | N | RPral | — (SELV 24 V z PS24) / RPral/IO2 RS-485 | Czujnik CO2/RH/T (NDIR) Modbus RTU 24 V w ramce RM2, skrajne pole od kanapy (P-281) — kilka godzin pracy, wideorozmowy |
+| `TS04` | H | 15236, -7354, 1100 | N | LS02 | — (24 V z LS) / → LS02 strefa Z1 (sterujący) | Czujnik temperatury strefy LS02.Z1 w ramce RM2 obok KL3-ROL (P-281; ściana wewn. od komunikacji 1.02, z dala od drukarki, komputera i słońca) |
 
 ## 2. Instalacje sanitarne WOD-KAN (0 przyborów)
 _Brak przyborów WOD-KAN w tym pomieszczeniu._

@@ -138,7 +138,7 @@ koncepcja_2026_12_19:
     D11: galeria 3 zdjęć 50×70 nad kanapą zamiast panelu akustycznego; panel za monitorem usunięty (opcja — zdjęcia drukowane na panelach akustycznych)
     D12: witryna w narożniku (blenda 40) i komoda 3 × 600 jako jeden mebel — szuflady w jednej linii, dno ekspozycji dąb w linii blatu +0,70, cokół cofnięty 80, wnęka drukarki w antracycie (reguła G-09)
     D13: kwiatek na biurku zamiast fikusa przy kanapie
-    D14: klawisze światła (KL3) i żaluzji (KL3-ROL, każde okno osobno) w jednej ramce poziomej przy wejściu; bez stacji na ścianie przy biurku; GN7 w ramce poziomej 4× w linii z LAN01; czujniki TS04 / TH08 z GN53 i LN01 na osi wejścia x 15,13
+    D14: klawisze światła (KL3) i żaluzji (KL3-ROL, każde okno osobno) w jednej ramce poziomej przy wejściu; bez stacji na ścianie przy biurku; GN7 w ramce poziomej 4× w linii z LAN01; czujniki TS04 i TH08 w tej samej ramce na +1,10 (P-281), GN53 i LN01 pod nią na +0,30
     D15: opcja — blok 2 × 230 V + USB-C na blacie pod monitorem, zasilany z listwy w koszu (wyposażenie biurka, można dokupić później)
   bramka_3:
     status: opracowana 2026-12-20, do uzgodnień branżowych

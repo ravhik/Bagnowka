@@ -27,3 +27,7 @@
 - Wszystkie gniazda `H 300`, włączniki `H 1100` (P-256), brak kolizji z nową zabudową.
 - Podłogówka: [CO-2.02](03_instalacje/CO-2.02_Podlogowka.pdf) (pętle `CO03.02`, `CO03.03`, rewizja 3) — nadrzędny arkusz rur CO.
 - Woda, kanalizacja i wentylacja: [IS-2.02](03_instalacje/IS-2.02.pdf), rewizja 2.
+
+## Zmiana · 28.12.2026 (P-281)
+
+- Czujnik `TS12` w ramce włącznika `KL17` na H 1100. Włącznik 30 mm bliżej drzwi, ramka mieści się między drzwiami a szafą `D02`. Zmienione arkusze: `F-2.02`, `IE-2.02`.

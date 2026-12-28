@@ -527,7 +527,7 @@ output:
     pin: GPIO4
     frequency: 1000Hz
   - platform: ledc
-    id: pwm2_ch5_ku6_kawa
+    id: pwm1_ch7_ku6_kawa
     pin: GPIO5
     frequency: 1000Hz
 
@@ -550,8 +550,8 @@ light:
     output: pwm1_ch6_ku2_polwysep
   - platform: monochromatic
     id: light_ku6
-    name: "1.11 Kącik kawowy Ku6 (PT02 -> PWM2.CH5)"
-    output: pwm2_ch5_ku6_kawa
+    name: "1.11 Kącik kawowy Ku6 (PWM1.CH7)"
+    output: pwm1_ch7_ku6_kawa
 
 binary_sensor:
   - platform: gpio

@@ -12,7 +12,7 @@ dane = baza()
 
 def podklad(kod, tytul):
     pr = read(DATA/'projekt.yaml')
-    pr['projekt'].update(rewizja='S1', data=s.c['data'])
+    pr['projekt'].update(rewizja='S1', data='2026-12-28')
     r = F.Rys('A2', kod+'-1.09', 'Salon S1    /    '+tytul, '1.09    /    osie w mm od lic wykończonych    /    1:20',
               'Koordynacja instalacji', '1:20', SimpleNamespace(pr=pr), stadium='S1    /    do uzgodnienia')
     r.rzutnia(20,65,272,320,(11300,-14780),20)

@@ -436,8 +436,8 @@ punkty:
   typ: EL-CZUJNIK
   pom: '1.09'
   br: hvac
-  xy: [9275, -13560]
-  z: 1500
+  xy: [9275, -13442]
+  z: 1100
   rot: 90
   mont: sciana
   opis: "Czujnik temperatury w puszce pod zaślepką ze szczelinami, bez pokrętła i nastawy na miejscu, ściana zachodnia salonu, LS01.Z1"
@@ -453,8 +453,8 @@ punkty:
   typ: EL-CZUJNIK
   pom: '1.10'
   br: hvac
-  xy: [11525, -10100]
-  z: 1500
+  xy: [11525, -10029]
+  z: 1100
   rot: 270
   mont: sciana
   opis: "Czujnik temperatury w puszce pod zaślepką ze szczelinami, bez pokrętła i nastawy na miejscu, nad KL10, LS01.Z2 i Z3"
@@ -470,8 +470,8 @@ punkty:
   typ: EL-CZUJNIK
   pom: '1.09'
   br: hvac
-  xy: [9275, -13400]
-  z: 1500
+  xy: [9275, -13513]
+  z: 1100
   rot: 90
   mont: sciana
   opis: Czujnik CO₂/RH/T (Modbus RTU) na ścianie zach., nad końcem sofy

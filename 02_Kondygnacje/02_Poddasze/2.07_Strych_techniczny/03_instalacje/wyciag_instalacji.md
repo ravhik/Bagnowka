@@ -21,10 +21,10 @@ KL14 i CZ6 do PG2. Ręczne włączenie ma priorytet na czas serwisu. GN46 dedyko
 | GN65 | 5941 | -10947 | 1050 | RP1-Q04 | — | C402 | YDYp 3×2,5 | 5 | Gniazdo serwisowe magazynku (zachód) |
 | GN46 | 4050 | -10947 | 1120 | RP1-Q10 | — | C191 | YDYp 3×2,5 | 9 | Rekuperator AHU, gniazdo 2P+Z (B1). RCBO B16 A typ A, bo centrala z nagrzewnicą wstępną bierze 12,7 A (P-244) |
 | W18 | 6500 | -11030 | 600 | RP1-Q03 | RP1/IO2.DO07; KL23.k3 | PD6-W18 | — | — | Zasilacz folii PDLC okna O9, w szafie RP1 |
-| LS03 | 9180 | -11920 | 900 | RP1-Q12 | Modbus → GW-RP1 (C431) | C299 | YDYp 3×1,5 | 5 | Listwa strefowa 230/24 V (8 stref, siłowniki NO 24 V) przy rozdzielaczu CO03 |
+| LS03 | 9180 | -11920 | 900 | RP1-Q12 | RP1/IO2 RS-485 (C431) | C299 | YDYp 3×1,5 | 5 | Listwa strefowa 230/24 V (8 stref, siłowniki NO 24 V) przy rozdzielaczu CO03 |
 | CO03 | 9180 | -11920 | 610 | — | siłowniki ← LS03 | PD6-CO | — | — | Rozdzielacz 13 obwodów, przepływomierze 0–2,5 l/min, siłowniki NO 24 V na każdej pętli strefy |
-| C431 | 9180 | -12050 | 900 | — | GW-RP1 | C431 | U/UTP Cat.6 | 5 | Magistrala RS-485 LS03 ↔ GW-RP1 |
-| HV02 | 3900 | -10947 | 1120 | — | GW-RP1 (RS-485); STOP ← SATEL OUT5 (C433); WIETRZENIE ← R-AUT/IO1.DO15 (C483) | C301 C433 C483 | U/UTP Cat.6 | 8 | Rekuperator AHU: Modbus RTU + wejście STOP (pożar/kominek) + puszka Option Box z wejściem przełącznika (styk bez napięcia, przewód do 30 m) |
+| C431 | 9180 | -12050 | 900 | — | RP1/IO2 RS-485 | C431 | U/UTP Cat.6 | 5 | Magistrala RS-485 LS03 ↔ RP1/IO2 |
+| HV02 | 3900 | -10947 | 1120 | — | STOP ← SATEL OUT5 (C433); WIETRZENIE ← R-AUT/IO1.DO15 (C483) | C301 C433 C483 | U/UTP Cat.6 | 8 | Rekuperator AHU: wejście STOP (pożar/kominek) + puszka Option Box z wejściem przełącznika (styk bez napięcia, przewód do 30 m); C301 rezerwa pod ComfoConnect PRO (P-280) |
 | DET08 | 7625 | -11420 | 1735 | — (SATEL) | Z48 | C439 | YTDY 6×0,5 | 14 | Czujka ciepła klasy A2 4-przewodowa — magazynek / serwis 2.07; uzasadnienie: urządzenia AHU, transformator PDLC i wzmacniacz audio w pomieszczeniu bez stałego pobytu (czujka ciepła — mniej fałszywych alarmów od kurzu) [rev2] • identyfikować przez PD/DET08 |
 | GN87 | 5799 | -10947 | 1050 | RP1-Q04 | stałe | C192 | YDYp 3×2,5 | pomiar | Ładowanie VAC i rezerwa obok bazy. Wspólna trasa C192. |
 | TS18 | 5240 | -10947 | 1500 | — (24 V z LS) | → LS03 strefa Z7 (sterujący, tylko grzanie) | PD2-TS18 | YTKSY 2×2×0,8 | pomiar | Czujnik temperatury strychu, strefa LS03.Z7 (pętla CO03.14), nastawa 16 °C, chłodzenie zablokowane na stałe |

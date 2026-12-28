@@ -129,7 +129,7 @@ punkty:
     xyz: [9180, -11920, 900]
     grupa: T
     obwod: RP1-Q12
-    ster: Modbus → GW-RP1 (C431)
+    ster: RP1/IO2 RS-485 (C431)
     kabel: [C299, 'YDYp 3×1,5', '5']
     funkcja: Listwa strefowa 230/24 V (8 stref, siłowniki NO 24 V) przy rozdzielaczu CO03
     bylo_PD09: [9180, -11790, 830]
@@ -145,16 +145,16 @@ punkty:
     xyz: [9180, -12050, 900]
     grupa: T
     obwod: —
-    ster: GW-RP1
+    ster: RP1/IO2 RS-485
     kabel: [C431, U/UTP Cat.6, '5']
-    funkcja: Magistrala RS-485 LS03 ↔ GW-RP1
+    funkcja: Magistrala RS-485 LS03 ↔ RP1/IO2
   HV02:
     xyz: [3900, -10947, 1120]
     grupa: T
     obwod: —
-    ster: GW-RP1 (RS-485); STOP ← SATEL OUT5 (C433); WIETRZENIE ← R-AUT/IO1.DO15 (C483)
+    ster: STOP ← SATEL OUT5 (C433); WIETRZENIE ← R-AUT/IO1.DO15 (C483)
     kabel: [C301 C433 C483, U/UTP Cat.6, '8']
-    funkcja: 'Rekuperator AHU: Modbus RTU + wejście STOP (pożar/kominek) + puszka Option Box z wejściem przełącznika (styk bez napięcia, przewód do 30 m)'
+    funkcja: 'Rekuperator AHU: wejście STOP (pożar/kominek) + puszka Option Box z wejściem przełącznika (styk bez napięcia, przewód do 30 m); C301 rezerwa pod ComfoConnect PRO (P-280)'
   DET08:
     xyz: [7625, -11420, 1735]
     grupa: T

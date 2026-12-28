@@ -68,7 +68,7 @@ ZESTAWIENIE = [  # nr, element, wymiary [mm], materiał i uwagi
     (12, 'Oprawa centralna G1', 'Ø 600 × 140', 'natynkowa, klosz lniany + dyfuzor opal, 3000 K, CRI ≥ 90, ≥ 5000 lm, UGR ≤ 19, ściemniana (DIM2)'),
     (13, 'Dywan', '2000 × 1200', 'wełna, płasko tkany, greige — przed kanapą, poza strefą kółek fotela'),
     (14, 'Okna O3, O4 — żaluzje fasadowe N1, N2', 'zewnętrzne, lamele C80', 'bez karniszy, maskownic i zasłon (uwaga inwestora): zacienienie, prywatność i zaciemnienie nocą (lamele zamknięte); każde okno osobno z klawiszy KL3-ROL przy wejściu, sceny, wiatr (L0)'),
-    (15, 'Osprzęt Simon 55 Line, kaszmir mat', 'ramki 90 / 161 / 232 / 303 × 90 × 7,5', 'wszystkie ramki poziome; osie +0,30 gniazda, +0,70 przy łóżku, +1,10 klawisze, +1,50 czujniki; przy wejściu trzy ramki 2× w jednej osi x 15,13; piktogramy na klawiszach; puszki podwójne i poczwórne z przegrodą tam, gdzie SELV sąsiaduje z 230 V (arkusz F-1.04_03)'),
+    (15, 'Osprzęt Simon 55 Line, kaszmir mat', 'ramki 90 / 161 / 232 / 303 × 90 × 7,5', 'wszystkie ramki poziome; osie +0,30 gniazda, +0,70 przy łóżku, +1,10 klawisze i czujniki; przy wejściu ramka 4× (TH08, TS04, KL3-ROL, KL3) nad ramką 2×, wspólna krawędź od drzwi; piktogramy na klawiszach; puszki podwójne i poczwórne z przegrodą tam, gdzie SELV sąsiaduje z 230 V (arkusz F-1.04_03)'),
 ]
 
 # ====================================================================== ŚCIANY (model domu, PW K)
@@ -484,7 +484,7 @@ DECYZJE = [
     ('D11', 'Galeria 3 zdjęć 50 × 70 nad kanapą; bez panelu za monitorem', 'uwaga inwestora; bez filcu pogłos nieco większy — opcja: zdjęcia drukowane na panelach akustycznych 40 mm (ten sam układ, bez szkła)', 'TAK'),
     ('D12', 'Witryna w narożniku (blenda 40) i komoda 3 × 600 jako jeden mebel: szuflady w jednej linii, dno ekspozycji dąb w linii blatu, cokół cofnięty 80, wnęka drukarki w antracycie', 'uwaga inwestora: poprawić design komody; bez pasa 200 przy ścianie po usunięciu zasłony (reguła G-09)', 'TAK'),
     ('D13', 'Kwiatek na biurku zamiast fikusa przy kanapie', 'uwaga inwestora; światło z O3 i O4, wolne przejście przy drzwiach', 'TAK'),
-    ('D14', 'Osprzęt: klawisze światła i żaluzji w jednej ramce przy wejściu (KL3 + KL3-ROL), każde okno osobno; bez stacji na ścianie przy biurku; gniazda biurka GN7 w ramce poziomej w linii z LAN01', 'uwaga inwestora do rev. 3; przy biurku żaluzje prowadzi słońce (HA), ręcznie — z komputera; czujniki TS04 / TH08 przeniesione znad kanapy na oś wejścia', 'TAK'),
+    ('D14', 'Osprzęt: klawisze światła i żaluzji w jednej ramce przy wejściu (KL3 + KL3-ROL), każde okno osobno; bez stacji na ścianie przy biurku; gniazda biurka GN7 w ramce poziomej w linii z LAN01', 'uwaga inwestora do rev. 3; przy biurku żaluzje prowadzi słońce (HA), ręcznie — z komputera; czujniki TS04 / TH08 w tej samej ramce (P-281)', 'TAK'),
     ('D15', 'Opcja: blok 2 × 230 V + USB-C na blacie pod monitorem, zasilany z listwy w koszu', 'wyposażenie biurka, nie instalacja — można dokupić w każdej chwili; nad blatem nie ma gniazd w ścianie, bo blat jeździ 0,62…1,27 i zahaczałby o wtyczki', 'później'),
 ]
 
@@ -522,7 +522,7 @@ def arkusz_rzut():
           ['GN8 h 0,70', '2P+Z z USB-C w tej samej ramce poziomej — telefon, ładowarki'],
           ['GN8a, GN8b h 0,30', 'za szafką: gniazdo sterowane — lampka nocna (KL4.k2, sceny); gniazdo stałe — napęd łóżka regulowanego'],
           ['CZ11 (strop) + LN01', 'światło nocne: ruch przy łóżku w nocy → LN01 przy drzwiach i LED w cokołach komód na 2 min'],
-          ['TS04, TH08 h 1,50', 'temperatura strefy podłogówki, CO2 / wilgotność (wentylacja)'],
+          ['TS04, TH08 h 1,10', 'temperatura strefy podłogówki, CO2 / wilgotność (wentylacja)'],
           ['G1, G6 + TV', 'oprawa centralna z KL3 i KL4; TV 65″ na ścianie zach. na wprost łóżka (3,30 m)']]
     r.tabela(566, 196, [('Punkt przy szafce nocnej', 42), ('Funkcja w wariancie S', 221)], ws, h=2.0, pad=0.6, tytul='PUNKTY PRZYGOTOWANE DZIŚ DLA WARIANTU S')
     # ---------------- tabele (papier)
@@ -583,7 +583,7 @@ def wymiary_widoku(k):
         'D': [0, D.XE - D.OSW, D.XE - D.SX1, D.XE - (D.GAL_X0 + 3 * D.GAL_W + 2 * D.GAL_G), D.XE - D.GAL_X0, D.XE - D.SX0, D.XE - D.DRZWI[1], D.XE - D.DRZWI[0], L],
     }[k]
     ZD = {'A': [0, 100, 166, 624, 700, D.TVZ - D.TVH / 2, D.TVZ + D.TVH / 2, 2200, H], 'B': [0, 300, 750, 1215, 2300, H],
-          'C': [0, 300, 500, 700, 2300, 2450, H], 'D': [0, 300, 450, 850, D.GAL_Z0, 1500, D.GAL_Z0 + D.GAL_H, 2080, H]}[k]
+          'C': [0, 300, 500, 700, 2300, 2450, H], 'D': [0, 300, 450, 850, D.GAL_Z0, 1100, D.GAL_Z0 + D.GAL_H, 2080, H]}[k]
     return sorted(set(round(u) for u in UD if 0 <= u <= L)), ZD
 
 
@@ -1114,7 +1114,7 @@ def _pas(r, o, k, u0, u1, z1, sc):
 
 
 def detal_S4(r, o):
-    """Wejście (widok D od wewnątrz): drzwi po prawej, bok kanapy po lewej, trzy ramki 2× na jednej osi. 1:10."""
+    """Wejście (widok D od wewnątrz): drzwi po prawej, bok kanapy po lewej, ramka 4× nad ramką 2×, wspólna krawędź (P-281). 1:10."""
     s, ud, uo, uk = 10, D.XE - D.DRZWI[1], D.XE - D.OSW, D.XE - D.SX0
     _pas(r, o, 'D', uk - 110, ud + 190, 1700, s)
     P = lambda u, zz: (o[0] + u, o[1] + zz)
@@ -1126,13 +1126,13 @@ def detal_S4(r, o):
     for rm in D.RAMKI:
         if rm[1] == 'S':
             ramka_elew(r, o, 'D', rm, s, opis=False, ikony=True)
-    for zz, txt in ((1500, 'RM1 czujniki: TS04 | TH08'), (1100, 'RM2 klawisze: KL3-ROL | KL3'), (300, 'RM3: GN53 | LN01 (noc)')):
+    for zz, txt in ((1100, 'RM2: TH08 | TS04 | KL3-ROL | KL3'), (300, 'RM3: GN53 | LN01 (noc)')):
         r.tekst(txt, P(uo - 260, zz + 78), 1.8, s, 'L', 'X-OPISY', gr=True, tlo=True, rejestruj=False)
     r.tekst('klamka', P(ud + 180, 1085), 1.8, s, 'R', 'A-STOLARKA', tlo=True, rejestruj=False)
     r.tekst('kanapa', P(uk - 55, 400), 1.8, s, 'MC', 'W-MEBLE', rot=90, rejestruj=False)
-    r.wymiary([o[1] + q for q in (0, 300, 1100, 1500)], o[0] + uk - 190, s, 'y', odn=o[0] + uk - 120, j='mm')
+    r.wymiary([o[1] + q for q in (0, 300, 1100)], o[0] + uk - 190, s, 'y', odn=o[0] + uk - 120, j='mm')
     r.wymiary([o[0] + q for q in (uk, uo - 80.5, uo + 80.5, ud)], o[1] - 150, s, 'x', odn=o[1] - 80, j='mm', strona=-1)
-    r.wymiary([o[0] + q for q in (uk, uo, ud)], o[1] - 230, s, 'x', odn=o[1] - 80, j='mm', strona=-1)
+    r.wymiary([o[0] + q for q in (uk, uo - 222.5, uo + 80.5, ud)], o[1] - 230, s, 'x', odn=o[1] - 80, j='mm', strona=-1)
 
 
 def detal_S5(r, o):
@@ -1175,23 +1175,23 @@ def detal_S6(r, o):
     for rm in D.RAMKI:
         if rm[1] == 'N':
             ramka_elew(r, o, 'B', rm, s, opis=False, ikony=True)
-    r.tekst('RM6: LAN01', P(D.RAMKI[5][2] - D.XW - 30, 378), 1.8, s, 'MC', 'X-OPISY', gr=True, tlo=True, rejestruj=False)
-    r.tekst('RM7: GN7 — 4 × 2P+Z', P(D.RAMKI[6][2] - D.XW, 378), 1.8, s, 'MC', 'X-OPISY', gr=True, tlo=True, rejestruj=False)
+    r.tekst('RM6: LAN01', P(D.ramka('RM6')[2] - D.XW - 30, 378), 1.8, s, 'MC', 'X-OPISY', gr=True, tlo=True, rejestruj=False)
+    r.tekst('RM7: GN7 — 4 × 2P+Z', P(D.ramka('RM7')[2] - D.XW, 378), 1.8, s, 'MC', 'X-OPISY', gr=True, tlo=True, rejestruj=False)
     r.tekst('najniżej: blat +0,62, kosz kablowy +0,48', P(us - 190, 532), 1.8, s, 'ML', 'K-STREFA', tlo=True, rejestruj=False)
     r.wymiary([o[1] + q for q in (0, 300, 475, 750)], o[0] + us - 280, s, 'y', odn=o[0] + us - 210, j='mm')
-    w6, w7 = D.ramka_gran(D.RAMKI[5]), D.ramka_gran(D.RAMKI[6])
+    w6, w7 = D.ramka_gran(D.ramka('RM6')), D.ramka_gran(D.ramka('RM7'))
     r.wymiary([o[0] + q - D.XW for q in (D.STOPY[1], w6[0], w6[1], w7[0], w7[1], D.XE)], o[1] - 150, s, 'x', odn=o[1] - 80, j='mm', strona=-1)
-    r.wymiary([o[0] + q - D.XW for q in (D.RAMKI[5][2], D.RAMKI[6][2], D.XE)], o[1] - 260, s, 'x', odn=o[1] - 80, j='mm', strona=-1)
+    r.wymiary([o[0] + q - D.XW for q in (D.ramka('RM6')[2], D.ramka('RM7')[2], D.XE)], o[1] - 260, s, 'x', odn=o[1] - 80, j='mm', strona=-1)
 
 
 def detal_S7(r, o):
     """Klawisze przy wejściu (RM2) i przy łóżku (RM4) — układ i piktogramy, 1:2."""
     s = 2
-    for i, (k, nr) in enumerate((('D', 1), ('C', 3))):
-        rm = D.RAMKI[nr]
+    for i, (k, nr) in enumerate((('D', 'RM2'), ('C', 'RM4'))):
+        rm = D.ramka(nr)
         v = WIDOKI[k]
         uc = v['s'] * (rm[2] - v['u0'])
-        q = (o[0] + i * 235 - uc, o[1] - rm[3])
+        q = (o[0] + i * 245 - uc, o[1] - rm[3])
         ramka_elew(r, q, k, rm, s, opis=False, ikony=True)
         for pid, x, y, _ in D.moduly(rm):
             u = v['s'] * ((y if v['os'] == 'x' else x) - v['u0'])
@@ -1208,15 +1208,15 @@ def detal_S7(r, o):
             r.tekst('lewa kolumna — okno O3 (wsch.), prawa — O4 (płn.)', (o[0], o[1] - 54), 1.8, s, 'TC', 'X-OPISY', rejestruj=False)
             r.tekst('← od strony kanapy          od strony drzwi →', (o[0], o[1] - 61), 1.8, s, 'TC', 'X-OPISY', rejestruj=False)
         else:
-            r.tekst('← od strony okna          od strony łóżka →', (o[0] + i * 235, o[1] - 54), 1.8, s, 'TC', 'X-OPISY', rejestruj=False)
+            r.tekst('← od strony okna          od strony łóżka →', (o[0] + i * 245, o[1] - 54), 1.8, s, 'TC', 'X-OPISY', rejestruj=False)
 
 
 def detale_osprzetu(r):
     for f, t, (px, py, w, h), (u, zc), sk in (
-            (detal_S4, 'S4 — wejście: jedna oś, trzy ramki', (358, 78, 106, 204), ((D.XE - D.SX0 + D.XE - D.DRZWI[1]) / 2 - 20, 720), 10),
+            (detal_S4, 'S4 — wejście: dwie ramki, wspólna krawędź', (358, 78, 106, 204), ((D.XE - D.SX0 + D.XE - D.DRZWI[1]) / 2 - 20, 720), 10),
             (detal_S5, 'S5 — przy kanapie / szafce nocnej', (472, 78, 76, 146), ((2 * D.YN - D.OKNO_O3[0] - D.LOZ[3]) / 2 - 50, 440), 10),
             (detal_S6, 'S6 — za biurkiem: gniazda poziomo', (556, 78, 92, 118), ((D.STOPY[1] + D.XE) / 2 - D.XW - 110, 260), 10),
-            (detal_S7, 'S7 — klawisze przy wejściu (RM2) i przy łóżku (RM4)', (472, 234, 232, 70), (118, -6), 2)):
+            (detal_S7, 'S7 — klawisze przy wejściu (RM2) i przy łóżku (RM4)', (472, 234, 246, 70), (87, -6), 2)):
         o = (OSP0[0] + {detal_S4: 0, detal_S5: 8000, detal_S6: 16000, detal_S7: 24000}[f], OSP0[1])
         f(r, o)
         r.rzutnia(px, py, w, h, (o[0] + u, o[1] + zc), sk)
@@ -1250,7 +1250,7 @@ def arkusz_sh():
              tytul='LOGIKA SMART HOME 1.04')
     rows = [[p[0] + ('*' if not p[7].startswith('bez zmian') else ''), f"{p[3] / 1000:.2f} / {p[4] / 1000:.2f} / {p[5] / 1000:.2f}".replace('.', ','), p[6], p[8], p[7]] for p in D.PUNKTY]
     y = r.tabela(358, 566, [('ID', 15), ('x / y / h [m]', 32), ('Punkt', 150), ('Sterowanie, obwód (propozycja)', 128), ('Zmiana względem bazy', 146)], rows, h=2.0, pad=0.5,
-                 tytul='PUNKTY 1.04 — STAN BAZY 2026-12-20 (* nowy lub zmieniony względem PT02)')
+                 tytul='PUNKTY 1.04 — STAN BAZY 2026-12-28 (* nowy lub zmieniony względem PT02)')
     yu = y - 12
     y = r.tabela(358, y - 5, [('Usunięty', 18), ('Dlaczego', 160)], [list(u) for u in D.USUNIETE], h=2.0, pad=0.5, tytul='PUNKTY BAZY USUNIĘTE (szare × na rzucie)')
     bil = [
@@ -1261,7 +1261,7 @@ def arkusz_sh():
         ['RPral/PWM2 IN', 'IN6 KL3.k4, IN7 KL4.k2', 'IN6 → KL3.k2 (Wieczór), IN7 KL4.k2 (Dobranoc)', 'bez zmian', '—'],
         ['RPral/DIM2 (nowy)', '—', 'Shelly Pro Dimmer 2PM: O1 G1, O2 rezerwa (D2)', '1 / 2', '50 %'],
         ['SATEL', 'Z03, Z04 (kontaktrony)', '+ strefa DET09 (Z42 — do potw.) + wyjście odcięcia GN3D', '—', 'wg centrali'],
-        ['GW-RPral RS-485', 'TH01, TH02', '+ TH08 (CO2/RH/T Modbus)', '—', '—'],
+        ['RPral/IO2 RS-485', 'TH02', '+ TH08 (CO2/RH/T Modbus)', '—', '—'],
     ]
     y = r.tabela(358, y - 5, [('Moduł', 32), ('Baza', 70), ('Zmiana (gabinet)', 112), ('Po zmianie', 22), ('Rezerwa', 18)], bil, h=2.0, pad=0.5,
                  tytul='BILANS MODUŁÓW (zasada: rezerwa ≥ 30 %)')
@@ -1286,7 +1286,7 @@ def zapisz(r, nazwa):
 
 
 if __name__ == '__main__':
+    DATA = '2026-12-28'
     zapisz(arkusz_rzut(), 'F-1.04_01_Rzut')
     zapisz(arkusz_rozwiniecia(), 'F-1.04_02_Rozwiniecia')
-    DATA = '2026-12-26'
     zapisz(arkusz_sh(), 'F-1.04_03_SmartHome')

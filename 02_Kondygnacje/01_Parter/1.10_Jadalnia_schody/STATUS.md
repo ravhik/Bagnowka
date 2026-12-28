@@ -24,7 +24,7 @@
 - Główny panel HA1 na ścianie WC od jadalni, 1450 mm nad podłogą. Przy schodach zostaje tylko włącznik KL25 (P-231).
 - KL25 ma cztery klawisze: Gotowanie, Nastrój, Osłony, Wietrzenie. Działają bez sieci, wyjątkiem jest lampa nad stołem po krótkim naciśnięciu Nastroju: włącza ją Home Assistant (P-231).
 - Żaluzja N7 nie zjeżdża przy otwartych drzwiach tarasowych (P-231).
-- Czujnik temperatury ukryty w puszce za zaślepką ze szczelinami, bez pokrętła (P-231): TS09 na ścianie WC. Strefa dzienna grzeje według średniej z TS08 i TS09, co listwa LS01 musi obsłużyć.
+- Czujnik temperatury ukryty w puszce za zaślepką ze szczelinami, bez pokrętła (P-231): TS09 w ramce KL10 na wysokości 110 cm, ściana WC (P-281). Strefa dzienna grzeje według średniej z TS08 i TS09, co listwa LS01 musi obsłużyć.
 - Programy sterowania: [SmartHome_ESPHome](03_instalacje/SmartHome_ESPHome). Skompilowane, nie sprawdzone na urządzeniach.
 - Panel HA1 jest też domofonem furtki: obraz, rozmowa, przycisk otwarcia. Musi mieć mikrofon i głośnik. Puszka WD1 usunięta razem z przewodem (P-233).
 - Lampy i czujniki pod sufitem natynkowe, tuby ok. 12 cm. W stropie tylko otwory na kable (P-234).

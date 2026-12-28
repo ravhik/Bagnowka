@@ -33,7 +33,7 @@ NAZWY = {'F-1.09-01': 'F-1.09_01_S1_Rzut', 'F-1.09-02': 'F-1.09_02_S1_Sciana_TV_
 
 def sheet(i, title, caption, skala='1:20'):
     pr = read(DATA/'projekt.yaml')
-    pr['projekt'].update(rewizja='S1', data=C['data'])
+    pr['projekt'].update(rewizja='S1', data='2026-12-28' if i == 1 else C['data'])
     return Rys('A2', f'F-1.09-0{i}', 'Salon S1   /   '+title, caption, 'Wnętrza   /   funkcja', skala,
                SimpleNamespace(pr=pr), stadium='Etap 2, koncepcja do akceptacji — nie do realizacji')
 
@@ -338,7 +338,7 @@ def punkty(d, opis=True):
 def etykiety_punktow(d, pts):
     """Etykiety punktów: przesunięcia dobrane ręcznie do układu S1."""
     off = {'S1a': (0, 170), 'S1b': (0, -170), 'S2a': (0, -170), 'S2b': (0, 170), 'KL24': (220, 105), 
-           'GN14': (-280, 0), 'GN15': (-280, -120), 'GN16': (220, -60), 'GN59': (230, 0), 'TS08': (255, -20), 'TH03': (230, 0),
+           'GN14': (-280, 0), 'GN15': (-280, -120), 'GN16': (220, -60), 'GN59': (230, 0), 'TS08': (255, 5), 'TH03': (255, -95),
            'TK01': (0, 170), 'PIR03': (-220, -60), 'DET06': (0, -170), 'LAN03': (-280, 30), 'HD02': (-245, 60),
            'KG1': (-240, 0), 'KG2': (-240, 0)}
     for k, x, y, lay in pts:
@@ -457,7 +457,7 @@ def rzut():
     d2.poly(box(-1160,0,500,2800),'A-SCIANA-WYKONCZ',30)
     d2.fill(box(-1160,25,-15,720), TKANINA, 'W-MEBLE',20)
     d2.t(-595,340,'Sofia  /  oparcie',2)
-    for k,w,h,lay in [('KL24',170,90,'E-STEROWANIE'),('TH03',86,86,'T-AUTOMATYKA'),('GN16',160,84,'E-GNIAZDO')]:
+    for k,w,h,lay in [('KL24',142,90,'E-STEROWANIE'),('TS08',71,90,'T-AUTOMATYKA'),('TH03',71,90,'T-AUTOMATYKA'),('GN16',160,84,'E-GNIAZDO')]:
         _,y,z=SA.punkty()[k]
         x=y+13685
         d2.poly(box(x-w/2,z-h/2,x+w/2,z+h/2),lay,35)
@@ -465,14 +465,16 @@ def rzut():
             for dx in (-28,28):
                 d2.line((x+dx,z-h/2),(x+dx,z+h/2),lay)
             d2.line((x-w/2,z),(x+w/2,z),lay)
-        d2.t(x-110,z,k,1.9,al='MR',b=True,lay=lay,tlo=True)
-    d2.dim([0,300,1100,1500,2800],850,'y',500)
+        if k=='GN16':
+            d2.t(x-110,z,k,1.9,al='MR',b=True,lay=lay,tlo=True)
+    d2.t(230,1210,'TH03 | TS08 | KL24',1.9,b=True,lay='E-STEROWANIE',tlo=True)      # P-281: jedna ramka
+    d2.dim([0,300,1100,2800],850,'y',500)
     d2.dim([350,500],1850,'x',1095)
     d2.t(-340,2330,'Do jadalni  →',2.2,b=True)
     d2.t(-340,2190,'KL11 na drugim licu',1.9)
     d2.t(-715,90,'±0,00',1.9)
     panel(r,445,182,'C    Dostęp do KL24',133)
-    r.pakapit('Klawisze na ścianie zachodniej, od strony salonu. Oś 150 mm od wykończonego narożnika. Ramka 170 × 90 jest założeniem. Na licu północnym pozostaje KL11. Przed osadzeniem obu puszek sprawdzić wymiary wybranego osprzętu i głębokość zabudowy.',445,170,130,2.1,inter=1.6)
+    r.pakapit('Klawisze na ścianie zachodniej, od strony salonu. Oś 150 mm od wykończonego narożnika. Ramka 4-polowa 303 × 90: klawisze, TS08 i TH03 (P-281). Na licu północnym pozostaje KL11. Przed osadzeniem puszek sprawdzić wymiary wybranego osprzętu i głębokość zabudowy.',445,170,130,2.1,inter=1.6)
     r.pakapit('Dojście na co dzień od strony stołu, przy rozstawieniu świątecznym od strony okna jadalni. Zachować wolne miejsce przy podłokietniku. Wariant D z choinką na arkuszu 03 blokuje dostęp do klawiszy i odpada.',445,139,130,2.1,inter=1.6)
     r.polnoc(40, 40)
     r.podzialka(60, 30, 20, 4)

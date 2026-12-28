@@ -110,7 +110,7 @@ technika_t1:
     - [22, 1, 'Półka Router / firewall + HA-SRV mini-PC + FO/ONT', 350]
   rack: {U: 22, cokół: 60, front: 50, front_U1_4: 40, tyl: 100, tyl_UPS: 140, poe_W: 600, sw_a: 48, sw_b: 48, pp: 3, porty_pp: 24}
   # Bilans 576 M (2 pola × 12 rzędów × 24 M, wys. 1950 mm — bez drabiny, gł. 280 mm).
-  # Usunięto duplikaty po połączeniu RG + R-AUT: RG/IO3 scalony w RG/IO1+IO2 (>53% rezerwy!), 1 wspólny SW-DIN, 1 bramka GW.
+  # Usunięto duplikaty po połączeniu RG + R-AUT: RG/IO3 scalony w RG/IO1+IO2 (>53% rezerwy!), 1 wspólny SW-DIN; bramka GW usunięta w P-280, jej miejsce na szynie to rezerwa.
   rg_t1b:
     A:
       - [A12, 'R8 + K-N + PC', 'RA-N2, K-OK, blokady PC, przekaźniki K-N5..8', 19]
@@ -248,7 +248,7 @@ technika_t1:
     BP: 0
     UPS_tabela: [[300, 37, 151.6], [700, 13, 59.6], [750, 11.5, 55.55], [800, 10.76, 51.5]]
   sw_din:
-    RG: [IO1, IO2, PWM1, PWM2, PWM3, GW-RG, RA-DIM3, RA-DIM4, C440, C441]
+    RG: [IO1, IO2, PWM1, PWM2, PWM3, RA-DIM3, RA-DIM4, C440, C441]
     RA: [IO1, IO2, PWM1, PWM2, PWM3, DIM1, DIM2, C300, UP-RA-A, UP-RA-B]
   pwm_t1:
     R-AUT/PWM1:

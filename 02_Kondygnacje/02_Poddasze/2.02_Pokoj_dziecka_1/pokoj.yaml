@@ -51,7 +51,7 @@ punkty:
     bylo_PD09: [7665, -6310, 700]
     cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   KL17:
-    xyz: [5220, -8304, 1100]
+    xyz: [5190, -8304, 1100]
     grupa: K
     obwod: — (SELV 24 V z PS24)
     ster: k1→IO1.DI04; k2→PWM1.IN2
@@ -103,14 +103,13 @@ punkty:
     bylo_PD09: [5210, -4619, 970]
     cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   TS12:
-    xyz: [5200, -8304, 1500]
+    xyz: [5261, -8304, 1100]
     grupa: K
     obwod: — (24 V z LS)
     ster: → LS03 strefa Z1 (sterujący)
     kabel: [C287, 'YTKSY 2×2×0,8', '12']
-    funkcja: Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z1 (2.02) [rev2]
+    funkcja: Czujnik temperatury w ramce włącznika za płaską zaślepką, bez lokalnej nastawy (P-281) — STERUJĄCY strefę LS03.Z1 (2.02)
     bylo_PD09: [5300, -8304, 1500]
-    cel: Obok klamki, 160 przed bokiem szafy. Sprawdzić wpływ otwartych drzwi.
   KT15:
     xyz: [2670, -7410, 2130]
     grupa: T

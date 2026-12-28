@@ -8,7 +8,8 @@ from cad_pralnia_funkcja import INK, JADE, LIGHT, LINEN, METAL, SEA, WOOD, circl
 from cad_pralnia_w7 import A, E, H, K, N, P, RA, RACK, S, SL, ST, TOP, W, liczba, przekroj, rect, sheet, slupek
 
 Q = K['przylacze']
-PT = K['punkty'] | {'KL-1.03': json.loads((Path(__file__).resolve().parents[3]/'01_Baza_Domu/instalacje/punkty_parter_baza.json').read_text('utf8'))['punkty']['KL-1.03'][2:5]}      # P-260: H z bazy domu
+_BAZA = json.loads((Path(__file__).resolve().parents[3]/'01_Baza_Domu/instalacje/punkty_parter_baza.json').read_text('utf8'))['punkty']
+PT = K['punkty'] | {k: _BAZA[k][2:5] for k in ('KL-1.03', 'TS03', 'TH01')}      # P-260, P-281: jedna ramka, współrzędne z bazy domu
 TECH = P.f['technika']
 SZ = TECH['szafka']
 Z = P.f['zsyp']
@@ -294,7 +295,7 @@ OPISY = [
     ('GN6', 'E-GNIAZDO', 'Stacja parowa, podwójne, RPral-Q07'), ('GN54', 'E-GNIAZDO', 'Gospodarcze, RPral-Q07'),
     ('Pr1a', 'O-OPRAWA', 'Oprawa sufitowa, IO1.DO05'), ('Pr1b', 'O-OPRAWA', 'Oprawa sufitowa, IO1.DO05'),
     ('Pr-LED1', 'O-LED', 'Pod szafką otwartą, na blat'), ('Pr-LED2', 'O-LED', 'Pod półką +2260, na suszarki'),
-    ('KL-1.03', 'E-STEROWANIE', 'Przycisk przy drzwiach'), ('TS03', 'T-AUTOMATYKA', 'Czujnik temperatury, strefa Z6'), ('TH01', 'T-AUTOMATYKA', 'Wilgotność i temperatura, BOOST'),
+    ('KL-1.03', 'E-STEROWANIE', 'Przycisk przy drzwiach, ramka z TS03 i TH01'), ('TS03', 'T-AUTOMATYKA', 'Czujnik temperatury, strefa Z6'), ('TH01', 'T-AUTOMATYKA', 'Wilgotność i temperatura, BOOST'),
     ('CZ1', 'T-AUTOMATYKA', 'Czujnik obecności'), ('TP07', 'T-AUTOMATYKA', 'Czujnik podłogowy'), ('ZA01', 'T-SSWIN', 'Zalanie pod pralką'), ('KT02', 'T-SSWIN', 'Kontaktron okna'),
     ('LS02', 'T-AUTOMATYKA', 'Listwa siłowników'), ('C430', 'T-AUTOMATYKA', 'RS-485 do LS02'),
     ('CO02', 'S-WODKAN', 'Rozdzielacz, 12 obwodów'), ('PR1', 'S-WODKAN', 'Pralka i skropliny, ZW + DN50'), ('WP1', 'S-WODKAN', 'Wpust HL510NPr'), ('W-1.03', 'S-WENTYLACJA', 'Wywiew 50 m³/h')]

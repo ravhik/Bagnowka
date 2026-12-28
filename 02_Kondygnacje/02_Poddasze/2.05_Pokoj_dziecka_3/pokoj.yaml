@@ -95,12 +95,12 @@ punkty:
     kabel: [C408, 'YDYp 3×2,5', '7']
     funkcja: Podwójne, ściana północna
   TS15:
-    xyz: [13655, -10250, 1500]
+    xyz: [13655, -10171, 1100]
     grupa: K
     obwod: — (24 V z LS)
     ster: → LS03 strefa Z4 (sterujący)
     kabel: [C289, 'YTKSY 2×2×0,8', '10']
-    funkcja: Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z4 (2.05) [rev2]
+    funkcja: Czujnik temperatury w ramce włącznika za płaską zaślepką, bez lokalnej nastawy (P-281) — STERUJĄCY strefę LS03.Z4 (2.05)
   KT17:
     xyz: [17610, -9450, 2130]
     grupa: T

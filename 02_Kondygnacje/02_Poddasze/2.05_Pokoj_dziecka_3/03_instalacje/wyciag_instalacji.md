@@ -17,7 +17,7 @@ KL22 przy drzwiach i KL21 nad szafką nocną: biała szyna P5. PNO05 do LN05 noc
 | GN42 | 13655 | -10650 | 300 | RP1-Q08 | — | C173 | YDYp 3×2,5 | 9 | Nocne: 2 × 2P+Z + USB-C PD |
 | GN69 | 17475 | -10430 | 300 | RP1-Q08 | — | C406 | YDYp 3×2,5 | 6 | Rezerwa do ładowania przy północnym końcu blatu. |
 | GN71 | 15200 | -8898 | 300 | RP1-Q08 | — | C408 | YDYp 3×2,5 | 7 | Podwójne, ściana północna |
-| TS15 | 13655 | -10250 | 1500 | — (24 V z LS) | → LS03 strefa Z4 (sterujący) | C289 | YTKSY 2×2×0,8 | 10 | Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z4 (2.05) [rev2] |
+| TS15 | 13655 | -10171 | 1100 | — (24 V z LS) | → LS03 strefa Z4 (sterujący) | C289 | YTKSY 2×2×0,8 | 10 | Czujnik temperatury w ramce włącznika za płaską zaślepką, bez lokalnej nastawy (P-281) — STERUJĄCY strefę LS03.Z4 (2.05) |
 | KT17 | 17610 | -9450 | 2130 | — (SATEL) | Z17 | C252 | YTKSY 2×2×0,5 | 28 | Kontaktron O8 • górny profil |
 | LAN06 | 17475 | -10960 | 300 | — | SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby) | C215 C216 | U/UTP Cat.6 | 28 | Biurko, dwa niezależne porty. |
 | P5a | 14035 | -9700 | 2500 | RP1-Q03 | IO2.DO03 → DM2.2 | C170 | YDYp 3×1,5 | 14 | SLV PURI • GU10 TE 3000 K • a |

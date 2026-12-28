@@ -86,7 +86,7 @@ def load_parter_points():
     """Wczytuje 292 punkty parteru z PT01/Model_PT01.json (źródło: D01 + rev2 + P4) i stosuje korekty PT02:
     - CZ4 odsunięty spod belki Poz-0.5 (y=-8440 -> -7850)
     - normalna ściany (orientacja N/S/E/W/SUFIT) dla prawidłowego montażu podtynkowego Simon 55!
-    - zbalansowanie kanałów PWM/DIM (Ku6->PWM2.CH5, S2->DIM2.O2, K2->RPral/PWM1.CH5)
+    - zbalansowanie kanałów PWM/DIM (S2->DIM2.O2; Ku6 i K2 wg bazy punktów, P-279)
     """
     baza_p = S.PROJEKT / 'Srodowisko/dane/punkty_parter_baza.json'
     if not baza_p.exists():
@@ -98,12 +98,8 @@ def load_parter_points():
         if k == 'CZ4' and row[3] < -8350:
             row[3] = -7850  # PT02 ZP-06: poza podciągiem Poz-0.5 (+2600), czysty sufit +2800
         # Zbalansowanie adresów sterowania PT02 (ZP-08)
-        if k == 'Ku6' and len(row) > 8:
-            row[8] = str(row[8]).replace('PWM1.CH7', 'PWM2.CH5')
-        elif k in ('S2a', 'S2b') and len(row) > 8:
+        if k in ('S2a', 'S2b') and len(row) > 8:
             row[8] = str(row[8]).replace('DIM1.O2', 'DIM2.O2')
-        elif k == 'K2' and len(row) > 8:
-            row[8] = str(row[8]).replace('PWM2.CH1', 'PWM1.CH5')
         pts[k] = row
 
     # Oblicz kierunek normalnej ściany dla każdego punktu ściennego (koniec z wystającymi kostkami!)

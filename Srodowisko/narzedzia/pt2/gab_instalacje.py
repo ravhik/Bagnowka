@@ -240,7 +240,7 @@ KABLE = [
     ("C025", "U/UTP Cat.6", "RPral/IO1, IO3, PWM2", "KL3", "S0–S3", _do("KL3", *_S, (15030, YSG)), "SELV 24 V", "bez zmian; jeden kabel dla KL3 i KL3-ROL"),
     ("C028", "U/UTP Cat.6", "RPral/IO1, IO3, PWM2", "KL4", "S0–S2", _do("KL4", *_S, (14200, -7000), (17400, -7000), (17400, _P["KL4"][1])), "SELV 24 V", "nowa trasa"),
     ("C386", "U/UTP Cat.6", "RPral/IO1.DI12", "CZ11", "S0–S2", _do("CZ11", *_S, (14200, -7000), (D.CZ[0], -7000)), "SELV 24 V", "przejęty po PNO01"),
-    ("C475", "U/UTP Cat.6", "RPral/GW-RPral", "TH08", "S0–S3", _do("TH08", *_S, (15030, YSG)), "SELV 24 V", "NOWY — RS-485 tam i z powrotem (magistrala przelotowa)"),
+    ("C475", "U/UTP Cat.6", "RPral/IO2", "TH08", "S0–S3", _do("TH08", *_S, (15030, YSG)), "SELV 24 V", "NOWY — RS-485 tam i z powrotem (magistrala przelotowa)"),
     ("C426", "YTKSY 2×2×0,8", "LS02.Z1", "TS04", "S0–S3", _do("TS04", LS02[:2], (LS02[0], YSG), (14200, YSG), (15030, YSG)), "24 V z LS02", "nowa trasa"),
     ("C203", "U/UTP Cat.6", "RACK", "LAN01", "T03–S0–S1", _do("LAN01", *_N14, (14200, YSG), (14200, -4020), (_P["LAN01"][0], -4020)), "—", "nowa trasa"),
     ("C204", "U/UTP Cat.6", "RACK", "LAN01", "T03–S0–S1", _do("LAN01", *_N14, (14200, YSG), (14200, -4020), (_P["LAN01"][0], -4020)), "—", "nowa trasa"),
@@ -332,7 +332,7 @@ WEJSCIA = [  # moduł, zacisk, źródło, żyła kabla, funkcja lokalna
     ("IO3", "DI04", "KL3-ROL.k4", "C025", "para 4 kolor", "O4 (N2) w dół / stop; przytrzymanie: lamele"),
     ("IO1", "DI12", "CZ11", "C386", "para 2 biała", "ruch nocą: LN01 + LN01b na 2 min"),
     ("IO1", "DI13", "K-3D styk pomocniczy", "wewn.", "—", "stan zasilania drukarki; zanik zasilania kasuje zezwolenie DO10"),
-    ("GW-RPral", "RS-485", "TH08", "C475", "pary 2 i 3 (A/B tam, A/B powrót)", "CO2, wilgotność, temperatura; punkt rosy przy chłodzeniu"),
+    ("RPral/IO2", "RS-485", "TH08", "C475", "pary 2 i 3 (A/B tam, A/B powrót)", "CO2, wilgotność, temperatura; punkt rosy przy chłodzeniu"),
     ("LS02", "Z1", "TS04", "C426", "para 1", "temperatura strefy; siłowniki CO02.03 i CO02.04"),
     ("SATEL", "Z42", "DET09", "C476", "4 żyły + 2 rezerwa", "dym → OUT12 → K-3D rozłączony (L0), alarm"),
     ("SATEL", "Z03 / Z04", "KT03, KT04", "C238, C239", "1 para", "okno O4 / O3 otwarte"),
@@ -410,7 +410,7 @@ def _wpis(p):
     obw = obw or {"RACK": "—", "SATEL": "— (SATEL)", "LS02": "— (24 V z LS)", "lokalnie": "—", "RPral": "— (SELV 24 V z PS24)"}[szafa]
     st = {"KL3": "k1→IO1.DI04; k2→IO1.DI10 + PWM2.IN6", "KL3-ROL": "k1→IO3.DI01; k2→IO3.DI03; k3→IO3.DI02; k4→IO3.DI04", "KL4": "k1→IO1.DI05; k2→IO1.DI11 + IO3.DI10 + PWM2.IN7",
           "G1": "DIM2.O1 (SW1 ← IO1.DO06)", "G5": "PWM2.CH8", "G6": "IO1.DO11", "LN01": "IO1.DO07", "LN01b": "IO1.DO07", "GN8a": "IO1.DO09", "GN3D": "K-3D ← IO1.DO10 i SATEL OUT12 (NC)", "CZ11": "IO1.DI12",
-          "N1": "IO3.DO01 ZAŁ / DO02 KIER", "N2": "IO3.DO03 ZAŁ / DO04 KIER", "TH08": "GW-RPral (RS-485)", "TS04": "→ LS02 strefa Z1 (sterujący)", "DET09": "Z42", "KT03": "Z03", "KT04": "Z04",
+          "N1": "IO3.DO01 ZAŁ / DO02 KIER", "N2": "IO3.DO03 ZAŁ / DO04 KIER", "TH08": "RPral/IO2 RS-485", "TS04": "→ LS02 strefa Z1 (sterujący)", "DET09": "Z42", "KT03": "Z03", "KT04": "Z04",
           "HD04": "przepust ekran ↔ komoda M3"}.get(pid, "SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)" if pid.startswith("LAN") else "—")
     uw = "WIATR → podnieś i blokuj; klawisze KL3-ROL; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s" if pid in ("N1", "N2") else \
          "Czujka 4-przewodowa z pamięcią alarmu; linia pożarowa 24 h; Z42 do potwierdzenia" if pid == "DET09" else "Osobny obwód RCBO B10; odcięcie L0 z DET09" if pid == "GN3D" else "—"

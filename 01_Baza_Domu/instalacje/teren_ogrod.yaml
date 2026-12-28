@@ -62,7 +62,7 @@ elektryka:
             opis: "zamek FT-Z, wideodomofon IP SIP PoE z klawiaturą kodową i otwieraniem telefonem (P-233), obraz i rozmowa na panelu HA1, wrzutnik LIST (SATEL Z46), podświetlany numer domu"}
     ZK/FO: {rodzaj: złącze OSD i wejście światłowodu, xy: [-4910, 6970], model: EPTS, obwod: WLZ, kabel: "C308 YKY 5×16 w rurze Ø110; C307 HDPE Ø40", rev2: [ZK, FO], rejestr: WE-E6-42,
             opis: "złącze kablowo-pomiarowe ZK i wejście światłowodu w słupku narożnym ogrodzenia"}
-    SZ:    {rodzaj: sonda poziomu szamba, xy: [18800, 3600], model: EPTS, obwod: —, sterowanie: "RG/IO1.DI06 (próg 80 %) + AI przez GW-RG", kabel: C314, rev2: [SZ], rejestr: WE-E6-42,
+    SZ:    {rodzaj: sonda poziomu szamba, xy: [18800, 3600], model: EPTS, obwod: —, sterowanie: "RG/IO1.DI06 (próg 80 %) + ADC 0–10 V RG/IO1", kabel: C314, rev2: [SZ], rejestr: WE-E6-42,
             opis: "przetwornik 4–20 mA / 0–10 V, 24 V"}
     SZ-R:  {rodzaj: rezerwa pompowni ścieków, xy: [21000, 2500], obwod: RG-Q11, kabel: C315, rev2: [SZ-R], opis: "kabel w skrzynce IP65 przy zbiorniku szczelnym — rev2, w E6 bez zmian (położenie robocze rev2)"}
     DZ-P:  {rodzaj: pompa zatapialna w zbiorniku deszczówki, xy: [15900, -27900], model: EPTS, obwod: RG-Q10, sterowanie: "zezwolenie RG/IO1.DO04; suchobieg — pływak w pompie", kabel: "C316 ok. 46 m, 3 × 4 mm²", rev2: [DZ-P], rejestr: WE-E6-39,

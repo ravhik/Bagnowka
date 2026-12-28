@@ -31,3 +31,7 @@ Instalacje sanitarne: Nawiew 40 m³/h. Potwierdzić opór cieplny posadzki wraz 
 - Tapeta z Lamborghini, białe lampy sufitowe, tapicerowane oparcia przy łóżku, lampka nocna nie na ścianie, czarna witryna IKEA z trzema półkami między biurkiem a łóżkiem, zwykła poducha do siedzenia przy oknie bez zabudowy, biała szafa trzysegmentowa w całej wnęce (dwa szersze z szufladami i pojedynczymi drzwiami, trzeci węższy z półkami), gniazda 30 cm i włączniki 110 cm od podłogi (P-256).
 - Bez okna dachowego O10c, jeżeli projektant potwierdzi doświetlenie (P-219).
 - W styropianie podłogi, w pasie od łazienki do drzwi, biegną kable parteru z rozdzielnicy w pralni (P-227). Nie kotwić w podłodze.
+
+## Zmiana · 28.12.2026 (P-281)
+
+- Czujnik `TS14` w ramce włącznika `KL20` na H 1100, wyśrodkowanej na czole ściany. Zmienione arkusze: `F-2.04`, `IE-2.04`.

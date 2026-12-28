@@ -146,7 +146,7 @@ punkty:
     xyz: [11390, -10947, 1500]
     grupa: K
     obwod: —
-    ster: GW-RP1 (RS-485)
+    ster: RP1/IO2 RS-485
     kabel: [C286, U/UTP Cat.6, '9']
     funkcja: Czujnik CO₂/RH/T (NDIR) Modbus RTU 24 V • identyfikować przez PD/TH04
     bylo_PD09: [11440, -10947, 1500]
