@@ -32,6 +32,7 @@ white='FFFFFF'
 source_links=[]
 data=BOOK.create_sheet('00 Spis')
 KABLE={r['Kabel']:r for r in CABLES}
+KABLE.update({k:{'Kabel':k,'Typ':'U/UTP Cat.6 PE żel','Od':'RACK','Do':n,'Pom.':p,'L [m]':str(m)} for n,(k,p,m) in C['kamery']['kable'].items()})      # P-310
 OBWODY=list(csv.DictReader((SOURCE/'Zestawienia/Obwody.csv').read_text('utf-8-sig').splitlines(),delimiter=';'))
 PROD=yaml.safe_load((B/'katalog_produktow.yaml').read_text('utf8'))['produkty']
 ROLE={k:P[k] for k in P if P[k][0]=='1.14'}
@@ -181,7 +182,7 @@ def sanitary():
               'BUF-Z':'BUF → grupa P1','BUF-P':'grupa P1 → BUF','CO-Z':'XL1 → BUF','CO-P':'BUF → XL2','P1-Z':'wtórny do CO02/03','P1-P':'wtórny z CO02/03',
               'ZG2-Z':'ZW pod progiem D3','ZG2-C':'CWU pod progiem D3','SKR':'AC-T z boku, przerwa nad odwodnieniem',
               'KB':'DN110, 2% wg WK-01','WM':'wejście z zachodu pod posadzką',
-              'OGR':'sezonowa z ZS1','DOL':'dolewka do ZD','TR-114':'transfer z 2.01, wariant',
+              'OGR':'sezonowa z ZS1','TR-114':'transfer z 2.01, wariant',
               'W-114':'wywiew 30 m³/h, odcinek do 2.07','ZAS-Z':'XL9 do wężownicy','ZAS-P':'z wężownicy do trójnika XL2',
               'ZW':'do zmiękczacza','ZM-W':'za zmiękczaczem','CYR':'powrót z instalacji','CWU':'woda ciepła'
           }.get(k,'magistrala CO01 z grupy P1 do przejścia M1')) for k,(z,w,path) in C['trasy'].items()])
@@ -226,7 +227,7 @@ def smart():
             'T1-QA • N (PDU 0U)' if u==7 else 'W20 • B1' if u==1 else 'UPS • PDU1' if u in (3,4,6,18,20,22) else '—')
            for u,n,t,d in sorted(C['rack_u']+[[9,7,'Wolne (zaślepki wentylacyjne)',0]],reverse=True)])
     lines=[]
-    ext={'C201','C309','C330',*(f'C{i}' for i in range(220,226))}
+    ext={'C201','C309','C330',*(f'C{i}' for i in range(220,226)),'C502','C503','C504'}
     kspd=0
     for i,(k,t,v,sw,poe) in enumerate(PORTS,1):
         wire=KABLE.get(k,{})
@@ -407,7 +408,7 @@ def energy():
           [('Zysk • '+k,w,'W','Przyjęte ciepło w pomieszczeniu.') for k,w in p['cieplo_W'].items()]+[
            ('Suma ciepła',e['total'],'W','Próba pracy ciągłej. Osobno +150 W podczas ładowania. Nie jest pełną symulacją cieplną budynku.'),
            ('AC-T',p['chlodzenie_jawne_W'],'W','Cel jawnej mocy w projekcie. Uwzględnić zyski od przegród, minimalną modulację oraz wyłączenie AC-T przy zaniku sieci.'),
-           ('Kamery',7,'szt.','CAM01–06 na zewnątrz i CAM07 w garażu. NVR własny, 24/7, założono 4 Mbit/s na strumień.'),
+           ('Kamery',10,'szt.','CAM01–06 i CAM08–10 na zewnątrz, CAM07 w garażu. NVR własny, 24/7, założono 4 Mbit/s na strumień.'),
            ('Strumień łączny',28,'Mbit/s','Zmiana kodeka, rozdzielczości lub VBR wymaga powtórzenia bilansu.'),
            ('Zapis 30 dni',e['raw'],'TB','7 × 4 × 86400 × 30 / 8 / 10⁶, dziesiętnie. Okres do decyzji inwestora.'),
            ('Z narzutem 20%',e['usable'],'TB','Cel co najmniej 12 TB faktycznie dostępne po redundancji, przykładowo 2 × 16 TB w RAID 1 wg E13.1. Sprawdzić limit jednego dysku, ONVIF S/T i nagranie przy utracie WAN.'),
@@ -425,7 +426,7 @@ def energy():
 CHECKS=[
  ('K01','WK','Otwór D3 po tynku','Szablon rzeczywistej obwiedni CWU i PC przechodzi od bramy do stanowiska. Sprawdzić zawiasy, klamkę, samozamykacz, próg i możliwość ewakuacji.'),
  ('K02','WK','Podparcia i podłoże','Potwierdzić SW01a, stalową ramę BUF, platformę NW-DZ, mocowanie RG bez kucia, obciążenie i wypoziomowanie CWU oraz PC.'),
- ('K03','WK','Przepusty przed betonowaniem','Dz2 wg U1.3, T02, P04, SOL-IN, WM, DOL, OGR, piony odpływowe i wentylacja wpisane na przekroje z uszczelnieniem i ochroną pożarową.'),
+ ('K03','WK','Przepusty przed betonowaniem','Dz2 wg U1.3, T02, P04, SOL-IN, WM, OGR, piony odpływowe i wentylacja wpisane na przekroje z uszczelnieniem i ochroną pożarową.'),
  ('K04','WS','Odwierty','Obliczenie EED z testem TRT i pracą przy mocy maksymalnej. Potwierdzone przejście sześciu rur, warunki gruntowe, dane geologiczne i odtworzenie powierzchni.'),
  ('K05','WS','Solanka','Protokoły prób ciśnieniowych i przepływu dla każdego U. Temperatura krzepnięcia, lepkość, napełnienie, odgazowanie i bilans pompy.'),
  ('K06','WS','Obieg pierwotny','DTR danej PC i PCS, wężownica, przepływy min./maks., bezpieczeństwo bez możliwości odcięcia, kierunek pracy i dostęp serwisowy.'),
@@ -518,6 +519,7 @@ def electric():
           'Obwód|Szyna|Faza|Odbiór bazowy|Zabezp.|RCD / grupa|Kabel|kW|Uwaga T1',
           [17,11,12,44,19,28,21,10,49],from_rev2+[
               ('RA-Q29','N','WE','GN25 + GN81','B16 wg PT02','RCBO do WE','C098, C466',2.8,'Półwysep 1.11, 3×2,5 mm² wg próby PT02, przeliczyć pełną trasę.'),
+              *((k,v['Szyna'],v['Faza'],v['Odbiór'],v['Zabezp.'],v['RCD / grupa'],v['Kabel'],float(v['P [kW]'].replace(',','.')),'Nowy obwód, '+v['zmiana']+'.') for k,v in yaml.safe_load((B/'instalacje/elektryka_sh.yaml').read_text('utf8'))['obwody_nowe'].items()),
               ('T1-QT','N','WE','AC-T całoroczne','DTR','WE','T1-03',None,'Moc elektryczna po wyborze urządzenia.'),
               ('T1-QA','N','WE','PDU2 wzmacniacze','WE','WE','T1-02',None,'Trzy strefy, zmierzyć udar przy jednoczesnym włączeniu.'),
               ('T1-KD','N + bufor','WE','Kontrola dostępu','WE','WE','T1-11',None,'Osobny obwód i bufor KD do oceny względem RG-Q41. Bez dublowania zasilania FT.')])

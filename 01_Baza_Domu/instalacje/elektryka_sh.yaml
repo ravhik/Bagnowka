@@ -2,10 +2,10 @@ smarthome_pt02:
 - szafa: RG-A
   modul: RG/IO1
   typ: boneIO ESP 32x10A (P-19)
-  zajetosc: DI 15/32 • DO 19/32
-  rez_pct: 40.6
+  zajetosc: DI 15/32 • DO 20/32
+  rez_pct: 37.5
   cel: OK (≥30%)
-  zakres: 'Garaż Gr1–Gr4, brama W11, zewn., czujniki, wodomierz WM (DI10), DOL/DZ-P (DO03–04, P-267); ogród E6 rev. L: DO05, DO06, DO13–DO20 oświetlenie, DI11–DI14 klawisz KL-T (P-286), DI15 czujka PIR09 (P-301)'
+  zakres: 'Garaż Gr1–Gr4, brama W11, zewn., czujniki, wodomierz WM (DI10), woda w ogrodzie DO03 zawór ZN, DO04 DZ-P, DO12 studnia (P-308); ogród E6 rev. L: DO05, DO06, DO13–DO20 oświetlenie, DI11–DI14 klawisz KL-T (P-286), DI15 czujka PIR09 (P-301)'
 - szafa: RG-A
   modul: RG/IO2
   typ: boneIO ESP 32x10A (P-19)
@@ -114,7 +114,7 @@ smarthome_pt02:
 # Domofon i kontrola dostępu, decyzja inwestora 26.12.2026 (P-233). Modele: katalog SH-FURTKA, SH-CZYTNIK-DZ1, SH-ZAMEK-DZ1 (P-269).
 kontrola_dostepu:
   domofon: {stacja: FT/VD, panel: HA1, telefony: "dzwonią równolegle, także przy awarii Home Assistant (SIP lub aplikacja stacji)", rozmowa: "mikrofon i głośnik panelu HA1"}
-  gong: {glosniki: [AU01, AU02, AU04, AU05], zrodlo: "ha_automatyzacje.yaml", noc: "22:00–7:00 tylko panel i telefony (założenie)", brak_pradu: "wzmacniacze poza UPS, zostają panel i telefony"}
+  gong: {glosniki: [AU01, AU02, AU04], zrodlo: "ha_automatyzacje.yaml", noc: "22:00–7:00 tylko panel i telefony (założenie)", brak_pradu: "wzmacniacze poza UPS, zostają panel i telefony"}
   furtka: {domownicy: "kod na stacji lub telefon", goscie: "panel HA1, telefon, kod czasowy", zapas: klucz}
   drzwi_Dz1: {domownicy: "odcisk palca (KD01)", zapas: "kod, telefon, klucz", od_srodka: "klamka zawsze, także bez prądu", zdalnie: "z panelu i telefonu tylko po podaniu kodu", zamek: "KD02, rygluje się sam po zamknięciu"}
   zakazy: ["otwieranie samym zbliżeniem telefonu", "przekaźnik otwarcia na zewnątrz domu"]
@@ -174,6 +174,13 @@ kable_nowe:
   C498: YTKSY 2×2×0,5                          # P-289: KT19 2.01, ok. 13 m
   C499: U/UTP Cat.6                            # P-296: RH06 2.03, ok. 9 m
   C500: YTDY 8×0,5                             # P-301: PIR09 zewnętrzna przy 1.04, ok. 24 m, w ścianie i pod dachem, bez odcinka w ziemi
+  C501: YKY 3×4                                # P-308: pompa w studni, RG → ST-P, ok. 53 m, w rurze osłonowej z K-P
+  C502: U/UTP Cat.6 PE żel                     # P-310: CAM08 1.04, RACK, ok. 32 m
+  C503: U/UTP Cat.6 PE żel                     # P-310: CAM09 1.14, RACK, ok. 5 m
+  C504: U/UTP Cat.6 PE żel                     # P-310: CAM10 2.02, RACK, ok. 18 m
+obwody_nowe:                                   # spoza rejestru rev2
+  RG-Q43: {Szyna: N, Faza: L3, Odbiór: "Pompa studni ST-P", Zabezp.: RCBO C16, RCD / grupa: RCBO 30 mA A, Kabel: YKY 3×4, "P [kW]": "1,1", zmiana: P-308}
+kable_usuniete: {C231: "drugi głośnik tarasu AU05 (P-311)"}
 pytania_inwestora:
   krytyczne:
   - id: Q-K1

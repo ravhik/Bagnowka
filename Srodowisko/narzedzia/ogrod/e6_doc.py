@@ -60,22 +60,22 @@ def register():
         ("WS", "SG1–SG3", "sondy PC (S-01, site.py)", f"{xy(so['SG1'])} / {xy(so['SG2'])} / {xy(so['SG3'])} → {xy(G.PROBES['SG1'])} / {xy(G.PROBES['SG2'])} / {xy(G.PROBES['SG3'])}",
          "bliżej budynku; wszystkie kryteria S-01 spełnione (bez zmian od rev. C)"),
         ("WS", "COLL, SOL_IN", "rowy i przejście rur solanki", f"pień x = 1,40; przejście {xy(G.SOL_IN_OLD)} → {xy(G.SOL_IN)}; rowy {f1(G.trench_len(G.BRINE_OLD))} → {f1(G.trench_len(G.BRINE))} m", "krótsze trasy"),
-        ("WS", "ZD", "zbiornik deszczówki 6 m³", f"{xy(G.ZD_C_OLD)} → {xy(G.ZD_C)}, właz w pasie żwirowym przy szklarni", "uwaga inwestora: deszczówka bliżej szklarni"),
+        ("WS", "ZD", "zbiornik deszczówki 6 → 5 m³ (rev. N)", f"{xy(G.ZD_C_OLD)} → {xy(G.ZD_C)}, właz w pasie żwirowym przy szklarni", "uwaga inwestora: deszczówka bliżej szklarni; rev. N: uzupełniany ze studni, sonda poziomu"),
         ("WS", "kanalizacja deszczowa", "dwa kolektory Ø160, spadek 1 %",
          f"wschodni {f1(R['la'], 0)} m (RS2, RS10, RS4, RS5, RS6) i zachodni {f1(R['lb'], 0)} m (RS1, RS3, RS7–RS9, pergola); razem z odgałęzieniami {f1(R['total_old'], 0)} → {f1(R['total'], 0)} m",
          f"start P{f1(R['z0'], 2)}, wlot do ZD P{f1(R['inlet'], 2)}; rev. E: rura z naroża garażu (RS2) pod połączeniem z podjazdem i pod dojściem (x 10,50), ≥ 1,5 m od świdośliwy"),
         ("WS", "RZ", "skrzynki rozsączające 3,6 m³ → 9,0 × 2,0 × 0,42 m, 7,2 m³ (rev. M)", f"{xy(G.CRATES_OLD.centroid.coords[0])} → {xy(G.CRATES.centroid.coords[0])} (rev. F: {xy(G.CRATES_F.centroid.coords[0])})",
          f"dno P{f1(R['rz'], 2)}, czyli {f1(R['margin'], 2)} m nad wysoką wodą gruntową (wymagane 0,40); wierzch nad poziomem przelewu, przy ulewie woda cofa się do zbiornika; rev. G: 1,8 m na płn., ≥ 2,8 m od korzeni żywopłotu"),
-        ("WS", "DOL", "dolewka z sieci PE 25", f"trasa {f1(L_(G.DOL_LINE), 0)} m: korytarz zachodni i południowy do ZD; rev. I: wyjście z 1.14 x 0,00 → {f1(G.DOL_LINE[0][0] / 1000, 2)}", "skutek przeniesienia ZD; rev. I: x 0,00 biegło wzdłuż muru SZ9 (KT-10)"),
+        ("WS", "DOL", "dolewka z sieci PE 25", "usunięta razem z przepustem i zaworem w 1.14", "rev. N: decyzja inwestora 28.12.2026 (P-308), zbiornik uzupełnia studnia"),
         ("WS", "linia ogrodowa, SO", "wyjście z 1.14 i studzienka", f"x = 2,20 → x = 0,40; SO {xy(G.SO_OLD)} → {xy(G.SO)}; rev. F: odcinek do SL3 pod chodnikiem (x −0,80)", f"w PW IS linia x = 2,20 biegła pod ścianą kuchni (lico x = {f1(G.X_KW / 1000, 2)} wg PW K); rabata kuchenna zostaje wolna dla lilaka"),
-        ("WS", "ZO1", "kran przy drewutni (słupek SL1)", f"{xy(G.ZO_OLD['ZO1'])} → {xy(G.ZO['ZO1'])}", "miejsce wskazane przez inwestora"),
+        ("WS", "ZO1", "kran przy drewutni (słupek SL1)", "usunięty", "rev. N: decyzja inwestora 28.12.2026 (P-308); słupek zostaje z gniazdami"),
         ("WS", "ZO2", "kran przy grillu (słupek SL3)", f"{xy(G.ZO_OLD['ZO2'])} → {xy(G.ZO['ZO2'])}", "miejsce wskazane przez inwestora; także napełnianie jacuzzi"),
-        ("WS", "ZO3", "kran przy szklarni (słupek SL4), deszczówka z pompy DZ-P", f"{xy(G.ZO_OLD['ZO3'])} → {xy(G.ZO['ZO3'])}", "miejsce wskazane przez inwestora; tabliczka „woda nie do picia”"),
-        ("WS", "NAW", "studzienka 6 zaworów (rev. F: 4)", f"{xy(G.NAW_OLD)} → {xy(G.NAW)}, pokrywa 60 × 40", "rev. G: dwie nowe sekcje kroplujące (S4 sucholubne, S5 drzewa i żywopłot); przyłącze sprężarki na zimę"),
+        ("WS", "ZO3", "kran przy szklarni (słupek SL4), woda ze studni (rev. N)", f"{xy(G.ZO_OLD['ZO3'])} → {xy(G.ZO['ZO3'])}", "miejsce wskazane przez inwestora; tabliczka „woda nie do picia”"),
+        ("WS", "NAW", "komora wody ogrodowej (do rev. M studzienka 60 × 40)", f"{xy(G.NAW_OLD)} → {xy(G.NAW)}, 80 × 120, gł. 90", "rev. N: zawory 6 sekcji, filtry, naczynia, spusty i przyłącza sprężarki w jednym miejscu, obok zbiornika"),
         ("WS", "kanalizacja deszczowa przy drzewach", "rura Ø160 na odcinkach bliżej niż 2,5 m od pni (graby G1–G6, świdośliwa A1)", "PVC kielichowa → PE zgrzewana doczołowo, ok. 15 m", "rev. G: zamiast ekranów korzeniowych"),
-        ("WS", "S6, borówki", "osobny zawór ręczny", "podlewanie deszczówką; wodą z sieci tylko awaryjnie (twarda woda podnosi pH); rev. H: linia 5,5 m na miejscu malin", "kwaśne podłoże"),
+        ("WS", "S6, borówki", "osobny zawór ręczny", "deszczówka z domieszką wody ze studni; twarda woda podnosi pH, sprawdzać raz w roku; rev. H: linia 5,5 m na miejscu malin", "kwaśne podłoże"),
         ("WS", "S6, winorośl", "linia rozruchowa (rev. H–J)", "usunięta; S3 podlewa całą rabatę wsch.", "rev. K: bez winorośli, decyzja inwestora 26.12.2026 (P-224)"),
-        ("WS", "DZ-P", "pompa w zbiorniku", f"punkt pracy {f1(N.PUMP_Q)} m³/h przy {f1(N.PUMP_H)} bar, filtr 120 mesh, regulator 1,5 bar dla sekcji kroplujących", "dysze rotacyjne potrzebują 2,8 bar"),
+        ("WS", "DZ-P", "pompa w zbiorniku", f"punkt pracy {f1(N.PUMP_Q)} m³/h przy {f1(N.PUMP_H)} bar, filtr 120 mesh, regulator 1,5 bar dla sekcji kroplujących", "dysze rotacyjne potrzebują 2,8 bar; rev. N: pętle zmniejszyły straty"),
         ("WS", "kanalizacja sanitarna", "odcinek do zbiornika szczelnego", "PW IS x = 12,30 → wyjście x 11,90 prosto do y −2,70, skos 45° pod miejscem na ławkę, x 14,00 do szamba",
          "1,5 m od naroża ławy skrzydła wsch.; rev. F: x 13,80 → 14,00, żeby lilaki miały 1,0 m od rury"),
         ("WS", "JAC", "jacuzzi", f"{xy(G.SITE_JAC)} → {xy(G.TUB_C)}: dmuchane Ø 2,0 pod pergolą", "bez stałych rur; spust na trawnik po odstaniu (bez chloru)"),
@@ -93,7 +93,7 @@ def register():
          "kabel YKY 5×4 i zrzut K-ZN3 bez zmian (rezerwa na jacuzzi stałe); gniazdo przez osobny wyłącznik 16 A i RCD 30 mA"),
         ("WE", "SL4", "słupek przy szklarni", f"nowy {xy(G.SLUPKI['SL4']['xy'])}: 2 gniazda, zasilanie i lampa szklarni", f"RG-Q14; kabel ok. {f1(kp, 0)} m — przekrój 4 mm² (spadek napięcia); rev. L: lampa na żyle łączonej RG-Q12"),
         ("WE", "W19", "pergola", f"{xy((6610, -13630))} → {xy(G.W19)}, h 2,50: L1 silniki dachu, LED; L2 rolety ZIP; L3 promiennik 2 kW", "RG-Q07 B16 3P wystarcza; rev. M: czujnik wiatru i deszczu w komplecie z pergolą (P-304)"),
-        ("WE", "głośniki", "2 głośniki w belce pergoli (nowe)", "kabel 2 × 2,5 z salonu przez przepust przy W19", "decyzja inwestora"),
+        ("WE", "głośniki", "1 głośnik w belce pergoli", "kabel C230 ze wzmacniacza w 1.14 przez przepust przy W19", "rev. N: decyzja inwestora 28.12.2026 (P-311), bez głośników AU04 i AU05 na elewacji"),
         ("WE", "EL", "kinkiety elewacji 6 szt.", "→ 4 małe kinkiety w dół: " + ", ".join(f"{l['id']} {xy(l['xy'])}" for l in O.PTS if l["grp"] in ("EL", "ELW")) + "; EL3 h 2,00, pozostałe h 2,15; EL2 usunięty",
          "rev. F (uwaga inwestora); EL5 wypada nad jednostką AC-Z — stożek światła pada na jej wierzch; przepusty kabli przed ociepleniem; rev. I: EL1 o 0,31 m na zach. od osi ściany nośnej SW18 (KT-10); rev. L: 230 V z RG-Q12"),
         ("WE", "LB", "LED nad bramą garażową (nowy)", "profil 5,5 m w nadprożu, 24 V, zasilacz w garażu", "RG-Q42; rev. L: RG/IO1.DO15"),
@@ -105,8 +105,8 @@ def register():
         ("WE", "K-F", "kabel opraw frontu", "wzdłuż wsch. krawędzi dojścia (x 11,70) i y 5,45 do grabu F3; pod dojściem do wyspy (K-F2) w rurze osłonowej", "rev. K: odcinek K-F3 usunięty"),
         ("WE", "SZK", "lampa szklarni (nowa)", "oprawa liniowa IP65 230 V 1,2 m ze słupka SL4", "rev. L: włączana razem z drzewami"),
         ("WE", "sterowanie", f"{len(O.GROUPS)} grup, 7 scen", "rev. L: przekaźniki RG/IO1: " + ", ".join(f"{k} {v[1]}" for k, v in O.WYJ.items()), "decyzja inwestora 28.12.2026 (P-286): bez ściemniania i bez modułów PWM; pary styków w jednym obwodzie"),
-        ("WE", "DZ-P, DZ-S", "pompa i pływak", f"(−4,00; −16,00) → {xy(G.ZD_C)}", f"kable C316, C317: 21 → ok. {f1(kp + 4, 0)} m, pompa 3×4 mm²"),
-        ("WE", "NAW", "elektrozawory 24 V AC", f"(−3,00; −19,00) → {xy(G.NAW)}", f"kabel C318: 23 → ok. {f1(kp + 3, 0)} m, 8 żył (6 zaworów, wspólna, rezerwa)"),
+        ("WE", "DZ-P, DZ-S", "pompa, sonda poziomu, pływak", f"(−4,00; −16,00) → {xy(G.ZD_C)}", f"kable C316, C317: 21 → ok. {f1(kp + 4, 0)} m, pompa 3×4 mm²"),
+        ("WE", "NAW", "elektrozawory 24 V AC", f"(−3,00; −19,00) → {xy(G.NAW)}", f"kabel C318: 23 → ok. {f1(kp + 3, 0)} m, 12 żył (7 zaworów, wspólna, 4 wolne)"),
         ("WE", "GRUNT", "czujnik wilgotności", f"(−3,00; −21,00) → {xy(next(p for k, p, d in G.EPTS if k == 'GRUNT'))}", "środek trawnika głównego, wzdłuż trasy kabli"),
         ("WE", "BW, FT, ZK/FO, SZ", "brama, furtka, złącza, sonda szamba", "położenia wg E6-06 / CSV (bez zmian od rev. C)", "w rev2 położenia robocze")]
     fa, fv, fh = G.fill_volume()
@@ -142,6 +142,9 @@ def register():
         ("WE", "FT/VD", "stacja furtki", "słupek z zamkiem i LIST → wideodomofon IP SIP PoE z klawiaturą kodową (P-233), kabel C309 bez zmian", "rev. K: domownik otwiera kodem lub telefonem, gościom otwiera się z panelu HA1 albo telefonu"),
         ("WS", "S4 + S5", "praca sekcji nawadniania", "S4 (ok. 0,1 m³/h) zawsze otwierana razem z S5 (reguła w ESPHome RG)", "rev. K: pompa DZ-P nie taktuje; rev. M: naczynie 24 l dla S6"),
         ("WE", "PIR09", "czujka światła wejścia (nowa)", f"{xy(O.CZUJKA['xy'])} h 2,40, SATEL OPAL Plus, kabel C500", "rev. M (P-301): po 22:30 światło wejścia na ruch; sygnał przez SATEL do RG/IO1.DI15"),
+        ("WS", "ST", "studnia wiercona (nowa)", f"{xy(G.ST)}, do 30 m, co najmniej 1,5 m³/h (założenia)", "rev. N (P-308): uzupełnia zbiornik i zasila kran ZO3; miejsce, głębokość i jakość wody ustala hydrogeolog"),
+        ("WE", "ST-P", "pompa w studni (nowa)", f"RG-Q43, kabel C501 YKY 3×4 ok. {f1(kp + 4 + L_(G.CABLES['K-ST']), 0)} m", "rev. N (P-308): zezwolenie RG/IO1.DO12, start i stop ze sterownika ciśnieniowego w NAW"),
+        ("WS", "S1–S6", "układ rur nawadniania", "gałęzie → zamknięte pętle PE 32", "rev. N (P-309): decyzja inwestora; różnica ciśnienia między zraszaczami sekcji do 0,03 bar; rura pod podjazdem przed kostką"),
     ]
     return [(r[0], f"{r[0]}-E6-{i + 1:02d}", *r[1:]) for i, r in enumerate(reg)]
 
@@ -196,6 +199,7 @@ UNCERTAIN = [
     ("Słońce i cień", "liczone bez chmur i zabudowy sąsiadów; korony jako nieprzezroczyste bryły; oś domu może być odchylona od północy do ok. 8° (PB A03)", "obserwacja w pierwszym sezonie"),
     ("Przyszła zabudowa od południa i jej okna", "nieznana; policzono dom 4–12 m za granicą", "gdy pojawi się projekt sąsiada"),
     ("Równomierność podlewania", "symulacja bez wiatru; wartości katalogowe dysz", "próba kubeczkowa po montażu"),
+    ("Studnia: głębokość, wydajność, żelazo i twardość wody", "założono do 30 m i 1,5 m³/h; żelazo zatyka kroplowniki i brudzi elewację", "hydrogeolog, próba wydajności i badanie wody przed zakupem filtrów"),
     ("Pompa przy małym przepływie (S4 ok. 0,1 m³/h)", "zakłada otwieranie S4 razem z S5 albo zbiornik przeponowy", "dobór pompy w PW IS"),
     ("Nośność i fundamenty pergoli, pola jacuzzi, podmurówki", "nie liczone w tym projekcie", "konstruktor"),
     ("Koszty i czas pielęgnacji", "wartości szacunkowe, bez ofert", "oferty szkółki i wykonawców"),
@@ -397,8 +401,8 @@ def main():
     H.append("<h2>8. Nawadnianie (E6-05)</h2>" + T(["Sekcja", "Co podlewa", "Rodzaj", "Zakres", "m³/h", "bar", "min", "Kiedy", "m³/dobę"], [[r["sec"], r["name"], r["kind"], r["area"], f1(r["q"], 2), f1(r["need"], 1), f1(r["minutes"], 0), r["every"], f1(r["day"], 2)] for r in secs]) +
              f"<p><b>Dlaczego 6 sekcji.</b> Hydraulicznie wystarczyłaby jedna linia kroplująca ({f1(q1, 1)} m³/h przy pompie {f1(N.PUMP_Q)} m³/h). O podziale decydują rośliny: wspólna linia dawałaby szałwii i preriowcowi {f1(w1, 0)} mm tygodniowo zamiast ok. {f1(w4, 0)}, a drzewa i żywopłot potrzebują podlewania rzadko, ale długo. Borówki mają w sekcji S6 własny zawór ręczny.</p>" +
              T(["Trawnik", "m²", "Średnio mm/h", "CU", "DU"], [[r[0], f1(r[1], 0), f1(r[2]), f"{f1(r[3] * 100, 0)} %", f"{f1(r[4] * 100, 0)} %"] for r in ev]) +
-             f"<p>Dobry wynik to CU ≥ 80 % i DU ≥ 70 %. {len(hs)} zraszacze stoją na krawędziach trawnika, żaden w strefie huśtawki ani zjeżdżalni; woda nie trafia na taras, ściany ani do sąsiada. Sekcja S2 potrzebuje rury PE 40 na pierwszych 25 m — na PE 32 brakowało ciśnienia.</p>"
-             f"<p><b>Woda:</b> w szczycie lata ok. {f1(d)} m³ na dobę; zbiornik 6 m³ wystarcza na ok. {f1(days)} dnia, potem dolewka z sieci. Pompa DZ-P {f1(N.PUMP_Q)} m³/h przy {f1(N.PUMP_H)} bar, bez zmian. Sekcja S4 bierze bardzo mało wody, dlatego sterownik otwiera ją razem z S5. Sterowanie i czujniki w Smart Home bez zmian, dochodzą dwa wyjścia.</p>")
+             f"<p>Dobry wynik to CU ≥ 80 % i DU ≥ 70 %. {len(hs)} zraszacze stoją na krawędziach trawnika, żaden w strefie huśtawki ani zjeżdżalni; woda nie trafia na taras, ściany ani do sąsiada. Każda sekcja jest zamkniętą pętlą z PE 32: woda dochodzi z dwóch stron, więc ciśnienie na zraszaczach jednej sekcji różni się najwyżej o 0,03 bar.</p>"
+             f"<p><b>Woda:</b> w szczycie lata ok. {f1(d)} m³ na dobę; zbiornik 5 m³ wystarcza na ok. {f1(days)} dnia, potem uzupełnia go studnia. Pompa DZ-P {f1(N.PUMP_Q)} m³/h przy {f1(N.PUMP_H)} bar lub więcej. Sekcja S4 bierze bardzo mało wody, dlatego sterownik otwiera ją razem z S5. Uzupełnianiem steruje sonda poziomu, tylko w sezonie podlewania.</p>")
     # ---- 9. światło
     ring = O.ring()
     ks = list(O.GROUPS)

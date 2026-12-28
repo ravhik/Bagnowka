@@ -38,6 +38,7 @@ lan:                           # odczyt przez HA; awaria HA nie zatrzymuje urzą
   SAT01: "SATEL przez ETHM-1 Plus: odczyt oraz uzbrajanie i rozbrajanie z kodem z panelu HA1 (P-293)"
 analogowe:
   SZ: {modul: RG/IO1, wejscie: "ADC 0–10 V", kabel: C314, uwaga: "zamówić przetwornik 0–10 V; próg 80 % nadal na DI06"}
+  DZ-L: {modul: RG/IO1, wejscie: "ADC2 0–10 V", kabel: C317, uwaga: "sonda poziomu deszczówki; steruje uzupełnianiem ze studni w sezonie, pływak DZ-S na DI07 zatrzymuje niezależnie (P-308); zakres wejścia modułu potwierdzić przed zakupem"}
 impulsowe:
   WM: {modul: RG/IO1, wejscie: DI10, kabel: C454, uzycie: "zużycie wody, alert ciągłego poboru"}
 rekuperator:
@@ -93,7 +94,7 @@ nieuzywane: {WS01: "stacja pogodowa niekupowana (P-285); kabel C329 zostaje z za
 automatyzacje:
   lokalnie:
     - "ruch → światło; wiatr WS02 → żaluzje w górę; LM01 → odłączanie odbiorników; zalanie → W7; pożar → stop rekuperatora"
-    - "ogród: zmierzch → światło do 22:30; PIR09 lub brama → wejście po 22:30; podlewanie i dolewka wg teren_ogrod.yaml (P-302, P-306)"
+    - "ogród: zmierzch → światło do 22:30; PIR09 lub brama → wejście po 22:30; podlewanie i uzupełnianie ze studni wg teren_ogrod.yaml (P-302, P-308)"
   home_assistant:
     - {gdy: "CO₂ > 1000 ppm albo RH w 1.05 lub 2.03 > 65 % lub skok > 8 %", to: "Wietrzenie, stop z histerezą", bez_HA: "klawisz KL25.k4"}
     - {gdy: "słońce (pora dnia i moc PV) i T wewn. > 24 °C", to: "żaluzje w dół od strony słońca", bez_HA: "klawisze"}

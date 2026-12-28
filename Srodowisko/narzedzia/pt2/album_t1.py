@@ -228,7 +228,7 @@ def services():
         ('SG1–SG3   /   3 × U po 100 m','Sześć rur PE40: przepust zewnętrzny SOL-IN X=1400 (poza słupem T-0.8), dalej pod płytą na −1,5 m do narożnika SE (1095 mm od RACK — bez ekranu OD). Dobór 0,67 l/s, 33–49 kPa wobec 69 kPa.'),
         ('Naczynia i szczelność','Przy 650 l i rozszerzeniu 2% potrzeba 39 l nominalnie. Rezerwuję NW-DZ 50 l w narożniku SE nad SOL. Dla CO i CWU po 25 l nad CWU 400 l. Glikol zbierać oddzielnie.'),
         ('Chłodzenie pasywne','Fabryczny moduł NIBE PCM S40 na ścianie nad PC S1156-13. Izolacja paroszczelna. Woda co najmniej 18°C i 2 K powyżej punktu rosy. Zanik pomiaru lub zasilania odcina chłód sprzętowo.'),
-        ('Stacja wodna 76 cm (płd.)','Poziomy wodomierz główny WM na konsoli U (PN-EN ISO 4064), EA, siłownik W7, poziomy podlicznik ogrodowy WM-OG przed zmiękczaczem (WYJ-OG, DOL, ZG-BR) i podwójny filtr 2×10" (20 µm + CARBON).')],limit=708,fs=12.65)
+        ('Stacja wodna 76 cm (płd.)','Poziomy wodomierz główny WM na konsoli U (PN-EN ISO 4064), EA, siłownik W7, poziomy podlicznik ogrodowy WM-OG przed zmiękczaczem (kran ZO2 przy grillu i ZG-BR w garażu) i podwójny filtr 2×10" (20 µm + CARBON).')],limit=708,fs=12.65)
     note(M,720,width,49,'Softcab 35   /   Zasilanie ze stacji WODA idzie pod posadzką w otulinie (−195 mm) prosto za ZM, a woda miękka nisko za CWU do pionu w rogu NE. Syfon popłuczyn z przerwą powietrzną tuż obok ZM.',True)
 
     start('Rozdzielnica','Jedna smukła rozdzielnica 576 M i wspólna obudowa SATEL+KD','Na suchej ścianie zachodniej stoją RACK 22U, jedna obudowa SATEL+KD i smukła szafa RG 576 M z pełnymi korytami kablowymi na 215 przewodów.')
@@ -293,9 +293,9 @@ def electrical():
         ('Synology RS422+   /   U9',
          'Krótka obudowa 1U z czterema kieszeniami, zasilana z UPS. Przewody C203 i C204 do biurka w 1.04. Dwa kolejne są przy TV. Osobny komputer na SSD dla HA i MQTT. Kopię danych oraz konfiguracji trzymać także offline poza domem i próbnie ją odtworzyć.'),
         ('Monitoring   /   U7–8',
-         'CAM01–06 na zewnątrz i CAM07 w garażu. NVR z ONVIF S/T i dwoma dyskami, np. 2 × 8 TB w RAID 1. Siedem kamer i domofon, 4 Mbit/s przez 14 dni: 4,84 TB, z narzutem 5,81 TB. Zapewnić przynajmniej 7 TB użytecznie i zmierzyć zapis po zmroku.'),
+         'CAM01–06 i CAM08–10 na zewnątrz, CAM07 w garażu. NVR z ONVIF S/T i dwoma dyskami, np. 2 × 8 TB w RAID 1. Dziesięć kamer i domofon, 4 Mbit/s przez 14 dni: 6,65 TB, z narzutem 7,98 TB. Rejestrator 16-kanałowy, 8 TB użytecznie i zmierzyć zapis po zmroku.'),
         ('Multiroom   /   U12–17',
-         'AU01–02 kuchnia stereo, AU03 łazienka z sygnałem mono na jednym kanale, AU04–05 taras stereo. Nie łączyć końcówek mocy. Strefy 4 i 5 zostają w 2.07. Amplituner kina w salonie pracuje lokalnie, niezależnie od tych pięciu stref.')],limit=709,fs=12.85)
+         'AU01–02 kuchnia stereo, AU03 łazienka z sygnałem mono na jednym kanale, AU04 jeden głośnik na tarasie, też mono. Nie łączyć końcówek mocy. Strefy 4 i 5 zostają w 2.07. Amplituner kina w salonie pracuje lokalnie, niezależnie od tych pięciu stref.')],limit=709,fs=12.85)
     details(right,245,half,[
         ('W20   /   PowerWalker 2 kVA, 1600 W',
          'VFI 2000 CRM LCD z jednym BP A48R. Według tabeli przy 300 W czas rośnie z 37 do 151,6 min. Przy 750 W z baterią wynosi 55,55 min. Wymagam dwóch prób, 60 min przy 300 W oraz 15 min przy rzeczywistym obciążeniu. Zmierzyć też czas doładowania.'),

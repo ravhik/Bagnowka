@@ -2,11 +2,12 @@
 
 > Wygenerowano automatycznie przez `scal_dom.py` z centralnej bazy domu (`01_Baza_Domu/instalacje/`). **Nie edytuj tego pliku ręcznie.**
 
-## 1. Elektryka, oświetlenie i Smart Home (28 punktów)
+## 1. Elektryka, oświetlenie i Smart Home (29 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
 | `CAM02` | T | 13440, -4200, 2150 | E | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE we wnęce wejściowej, na ścianie bocznej pod podsufitką: drzwi, podest, dojście, furtka. |
 | `CAM03` | T | 18150, -4100, 2600 | W | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, wzdłuż ściany wschodniej: okna 1.04, 1.05 i 1.06. |
+| `CAM08` | T | 17450, -3309, 2600 | S | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, front: okno gabinetu, trawnik i dojście. |
 | `CZ11` | K | 16700, -5600, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / Z87 → INT-IORS → IO1.DI12 | Czujnik ruchu SATEL AQUA S 24 V na uchwycie, soczewka kurtynowa, pole zwrócone na podłogę: podłoga przy boku kanapy → LN01. Linia SATEL bez funkcji alarmu |
 | `DET09` | T | 14800, -6250, 2800 | SUFIT | SATEL | — (SATEL) / Z42 | Czujka dymu optyczna nad wnęką drukarki (≥ 1 m od nawiewu, ≥ 0,5 m od ścian i oprawy) • Czujka SATEL TSD-1, tryb dym |
 | `G1` | L | 15770, -5569, 2800 | SUFIT | RPral | RPral-Q01 / DIM2.O1 (SW1 ← IO1.DO06) | Oprawa centralna Ø 600, ściemniana, 3000 K, ≥ 5000 lm (puszka w stropie przed betonowaniem) |
@@ -48,7 +49,7 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 |---|---|---|---|---|---|
 | `N-1.04` | Nawiew | 60 | 2 szt. | 15150, -4800 | Przed oknem O4, 0,99 m od oprawy G1, strumień na szybę; otwór Ø150 w płycie przed betonowaniem (P-164, IS-1.04) |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. M (2 punkty)
+## 5. Połączenia z terenem i ogrodem — E6 rev. N (2 punkty)
 > Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
 
 | ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |

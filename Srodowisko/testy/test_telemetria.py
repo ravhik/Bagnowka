@@ -123,6 +123,10 @@ def test_kamery_i_swiatlo_ogrodu():
     zle["CAM02"][2:5] = [17820, -3400, 2800]                 # położenie sprzed P-300
     e = " ".join(kamery.kontrola(zle, k)[0])
     assert "drzwi wejściowe" in e and "wieniec" in e and "licu" in e
+    for bez, okno in (("CAM08", "okno gabinetu od ulicy"), ("CAM09", "okno kuchni"), ("CAM10", "okno 2.02")):     # P-310
+        mniej = copy.deepcopy(k)
+        mniej["pola"][bez]["kat"] = 1
+        assert okno in " ".join(kamery.kontrola(p, mniej)[0])
     import e6_osw as O
     import teren_dom as TD
     T, _ = TD.wczytaj()
@@ -142,3 +146,37 @@ def test_deszczowka_i_pompa():
     potrzeba, pojemnosc = e6.rain_store()
     assert pojemnosc >= potrzeba[5]
     assert all(r["ok"] for r in e6_naw.sections()[0])
+
+
+def test_przewiert_kamery_wychodzi_w_pokoju():
+    import copy
+    import kamery
+    p, k = kamery.dane()
+    zle = copy.deepcopy(p)
+    zle["CAM08"][2] = 17850                                # w grubości ściany wschodniej
+    assert "nie wychodzi do pomieszczenia" in " ".join(kamery.kontrola(zle, k)[0])
+
+
+def test_woda_ogrodowa():
+    """P-308, P-309, P-311: ogród bez wody z domu poza ZO2 i ZG-BR, uzupełnianie z dwoma niezależnymi zabezpieczeniami, sekcje w pętlach."""
+    import e6
+    import e6_naw
+    import teren_dom as TD
+    T, _ = TD.wczytaj()
+    W, E = T["wod_kan"], T["elektryka"]
+    assert "DOL" not in W["punkty"] and set(e6.ZO) == {"ZO2", "ZO3"} and "studnia" in W["punkty"]["ZO3"]["rodzaj"]
+    assert all(ok for *_, ok in e6.well_check())
+    assert "DO12" in E["punkty"]["ST-P"]["sterowanie"] and "ADC" in E["punkty"]["DZ-L"]["sterowanie"] and "DI07" in E["punkty"]["DZ-S"]["sterowanie"]
+    hs = e6_naw.build()
+    for s in ("S1", "S2"):
+        a, b = (e6_naw.siec(s, hs, o)[0] for o in (False, True))
+        assert max(a.values()) - min(a.values()) <= 0.05 < max(b.values()) - min(b.values()) + 0.03
+    for s, p in e6_naw.mains().items():                  # każda sekcja ma zamknięty pierścień
+        assert p[1][0] == p[1][-1], s
+    assert "AU05" not in yaml_punkty() and yaml_punkty()["AU04"][10] == "P-311"
+
+
+def yaml_punkty():
+    import json
+    from pathlib import Path
+    return json.loads((Path(__file__).resolve().parents[1] / "dane/punkty_parter_baza.json").read_text("utf8"))["punkty"]

@@ -28,5 +28,5 @@ _Brak pętli CO._
 |---|---|---|---|---|---|
 | `W-1.13` | Wywiew | 50 | 2 szt. | 5880, -7380 | Bezpośrednio nad AirFryerem w rogu wsch. NE, przed licem górnych półek (stałe 50 m³/h, 2 kanały 51×132 nad stropem, P-237; okno O11 wolne) |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. M (0 punktów)
+## 5. Połączenia z terenem i ogrodem — E6 rev. N (0 punktów)
 _Brak przyłączy terenu w tym pomieszczeniu._

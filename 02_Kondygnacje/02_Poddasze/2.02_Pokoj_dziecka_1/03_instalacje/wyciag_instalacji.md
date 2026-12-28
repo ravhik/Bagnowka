@@ -20,6 +20,7 @@ KL17 przy drzwiach i KL16 przy łóżku: szyna biała P02.1 i oprawa nocna LN03.
 | GN73 | 5335 | -4619 | 300 | RP1-Q05 | — | C410 | YDYp 3×2,5 | 7 | Podwójne, ściana północna między D04 i D11 |
 | TS12 | 5261 | -8304 | 1100 | — (24 V z LS) | → LS03 strefa Z1 (sterujący) | C287 | YTKSY 2×2×0,8 | 12 | Czujnik temperatury w ramce włącznika za płaską zaślepką, bez lokalnej nastawy (P-281) — STERUJĄCY strefę LS03.Z1 (2.02) |
 | KT15 | 2670 | -7410 | 2130 | — (SATEL) | Z15 | C250 | YTKSY 2×2×0,5 | 11 | Kontaktron O8 • górny profil |
+| CAM10 | 2330 | -5600 | 1470 | — | SW-A PoE; VLAN 40 (bez internetu) | C504 | U/UTP Cat.6 PE żel | 18 | Kamera IP PoE na zewnątrz, ściana szczytowa zach.: okna 2.02 i 2.01 nad dachem garażu |
 | LAN04 | 2785 | -6540 | 300 | — | SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby) | C211 C212 | U/UTP Cat.6 | 12 | Biurko, dwa niezależne porty. |
 | P02.1a | 4005 | -7050 | 2500 | RP1-Q01 | IO1.DO04 → DM1.2 | C144 | YDYp 3×1,5 | 11 | SLV PURI • GU10 TE 3000 K • a |
 | P02.1b | 4551 | -7050 | 2500 | RP1-Q01 | IO1.DO04 → DM1.2 | C144 | YDYp 3×1,5 | 11 | SLV PURI • GU10 TE 3000 K • b |
@@ -40,6 +41,7 @@ KL17 przy drzwiach i KL16 przy łóżku: szyna biała P02.1 i oprawa nocna LN03.
 | GN36 | [2785, -6040, 920] | [2785, -6280, 300] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
 | GN37 | [7665, -6150, 915] | [7665, -6660, 300] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
 | GN73 | [5210, -4619, 970] | [5335, -4619, 300] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
+| CAM10 | nowy | [2330, -5600, 1470] | Każde okno w ścianie w polu kamery, decyzja inwestora 28.12.2026 (P-310). Przewiert w polu między oknem a skosem. |
 | LAN04 | [2785, -6360, 920] | [2785, -6540, 300] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
 
 ## Oświetlenie podstawowe i lustro

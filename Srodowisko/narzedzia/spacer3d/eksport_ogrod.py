@@ -279,7 +279,9 @@ def instalacje():
         d("deszcz", "deszcz", f"{k} rura spustowa", .09, [[x, y, -.8], [x, y, 3.3]])
     for p in G.GARDEN_LINES:
         d("naw", "woda", "Linia ogrodowa z wodociągu PE 32, gł. ok. 0,8 m", .032, m(p, -.8))
-    d("naw", "woda", "Dolewka wodociągowa do zbiornika deszczówki", .032, m(G.DOL_LINE, -.85))
+    for p in G.WELL_LINES:
+        d("naw", "woda", "Woda ze studni: zbiornik deszczówki i kran przy szklarni", .032, m(p, -.8))
+    Z.walec("naw", 9, "ogród", "ST studnia, pompa głębinowa (pokazane 12 m)", "niebieski", G.ST[0] / MM, G.ST[1] / MM, -12, -.08, .08)
     d("kan", "kan", "Przykanalik Ø160 do zbiornika szczelnego", .16, [[x / MM, y / MM, -1.05 - .02 * i] for i, (x, y) in enumerate(G.SEWER)])
     for k, L in N.mains().items():
         for p in L:
@@ -288,7 +290,7 @@ def instalacje():
         d("elogr", "230", f"{k} trasa kablowa w rurze DVK, gł. 0,7–0,8 m", .05, m(p, -.72))
     # bryły pod ziemią
     x, y = (v / MM for v in G.ZD_C)
-    Z.walec("deszcz", 9, "ogród", "ZD zbiornik deszczówki 6 m³ (Ø 2,2 m)", "zbiornik", x, y, -2.6, -1.0, 1.1, n=36)
+    Z.walec("deszcz", 9, "ogród", "ZD zbiornik deszczówki 5 m³ (Ø 2,2 m)", "zbiornik", x, y, -2.6, -1.0, 1.1, n=36)
     Z.walec("deszcz", 9, "ogród", "ZD komin z włazem", "zbiornik", x, y, -1.0, -.1, .3)
     Z.walec("ogrod", 9, "ogród", "Właz zbiornika deszczówki", "ciemny", x, y, -.1, -.07, .3)
     x0, y0, x1, y1 = b(G.CRATES)
@@ -296,7 +298,7 @@ def instalacje():
     x0, y0, x1, y1 = b(G.SZ_TANK)
     Z.skrzynki("kan", 9, "ogród", "Zbiornik szczelny na ścieki", "szambo", [((x0, y0, -2.9), (x1, y1, -1.0))])
     Z.walec("ogrod", 9, "ogród", "Właz zbiornika szczelnego", "ciemny", (x0 + x1) / 2, (y0 + y1) / 2, -.1, -.066, .3)
-    Z.skrzynki("naw", 9, "ogród", "NAW studzienka elektrozaworów, 6 sekcji 24 V AC", "niebieski", [((G.NAW[0] / MM - .25, G.NAW[1] / MM - .2, -.45), (G.NAW[0] / MM + .25, G.NAW[1] / MM + .2, -.08))])
+    Z.skrzynki("naw", 9, "ogród", "NAW komora zaworów i filtrów, 6 sekcji", "niebieski", [((G.NAW[0] / MM - .4, G.NAW[1] / MM - .6, -.9), (G.NAW[0] / MM + .4, G.NAW[1] / MM + .6, -.08))])
     zr = [dict(x=h["xy"][0] / MM, y=h["xy"][1] / MM, a=h["face"], l=h["arc"], r=h["R"], s=h["sec"], n=f"{h['id']} zraszacz {h['model']}, łuk {h['arc']}°, R {h['R']} m, {h['q']:.2f} m³/h".replace(".", ",")) for h in N.build()]
     osw = [dict(id=l["id"], g=l["grp"], x=l["xy"][0] / MM, y=l["xy"][1] / MM, z=max(l["h"], 60) / MM - .07, lm=l["lm"], beam=l["beam"], az=l["az"], el=l["el"], n=f"{l['id']} {l['kind']}: {l['note']}") for l in O.PTS]
     lin = [dict(id=q[0], n=q[5], z=q[2] / MM, lm=q[3], p=[[[x / MM, y / MM] for x, y in s] for s in q[1]]) for q in O.LINES]

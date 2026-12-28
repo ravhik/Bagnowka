@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""E6 — nawadnianie rev. G: 6 sekcji (2 trawnikowe, rośliny wilgociolubne, sucholubne, drzewa z żywopłotem, uprawy jadalne), zraszacze z dyszami rotacyjnymi (wartości katalogowe Hunter MP Rotator przy 2,8 bar / 40 psi,
+"""E6 — nawadnianie rev. N: 6 sekcji w zamkniętych pętlach (2 trawnikowe, rośliny wilgociolubne, sucholubne, drzewa z żywopłotem, uprawy jadalne), zraszacze z dyszami rotacyjnymi (wartości katalogowe Hunter MP Rotator przy 2,8 bar / 40 psi,
 karta HUN-58-0014), symulacja opadu na siatce 0,2 m (równomierność CU, DU), hydraulika i czas pracy. Układ osi 1/A [mm]."""
 import math
 
@@ -132,7 +132,7 @@ Q_HEDGE = 8.0           # l/h na 1 m żywopłotu (S5): 2 linie 1,6 l/h co 40 cm 
 Q_TREE = 24.0           # l/h na drzewo (S5): pętla 15 emiterów 1,6 l/h wokół bryły korzeniowej Ø 1,2–1,5 m
 Q_VEG = 17.0            # l/h/m² — skrzynie i szklarnia (S6): 2,3 l/h co 33 cm, rzędy co 40 cm
 Q_FRUIT = 8.0           # l/h na 1 m rzędu borówek i truskawek (S6): 2,3 l/h co 30 cm
-PUMP_Q, PUMP_H = 2.5, 4.8           # wymagany punkt pracy pompy DZ-P: m³/h przy bar (na tłoczeniu); rev. M (P-306): 4,2 → 4,8, zapas ≥ 0,5 bar nad S2
+PUMP_Q, PUMP_H = 2.5, 4.5           # wymagany punkt pracy pompy DZ-P: m³/h przy bar (na tłoczeniu); rev. M (P-306): 4,2 → 4,8; rev. N: 4,5, bo pierścienie zmniejszyły straty; zapas ≥ 0,5 bar nad S2
 PUMP_MIN = 0.4                      # m³/h — poniżej tego przepływu pompa z presostatem zaczyna taktować: S4 idzie razem z S5, dla S6 naczynie przeponowe 24 l
 ET_LAWN, ET_BED = 3.6, 3.0          # mm/d — szczyt lata, Białystok (ET0 ok. 4,2 × Kc)
 WET = ("KR1", "KR2", "KR3", "T2", "T5", "T6")            # S3
@@ -148,27 +148,106 @@ def drip_zones(cv=None):
                 veg=sum(r.area for r in G.RAISED) / 1e6 + G.GREENH.area / 1e6 * .5, fruit=5.5 + 2 * 2.7)
 
 
+def _ring(*p):
+    return [*p, p[0]]
+
+
 def mains():
-    """Trasy rur PE 32/25 od studzienki NAW do sekcji (gł. 0,3 m) — do rysunku i długości. Rurociągi biegną krawędziami trawnika i w rabatach."""
+    """Rury sekcji od komory NAW (gł. 0,3 m). Rev. N: każda sekcja jest zamkniętą pętlą — woda dochodzi do każdego punktu z dwóch stron.
+    Pierwsza ścieżka to dojście z komory, następne to pierścienie i ich połączenia. S4 i truskawki: rura tam i z powrotem w jednym wykopie."""
     nx, ny = G.NAW
     yN, yR = -19460, G.Y_ROOM + 60
     xw = lambda y: G.xW(y) + 1650 + 60
     xe = lambda y: G.xE(y) - 1650 - 60
-    hub = (nx, yR + 300)
+    yH = yR + 300
     ySB, ySN = G.Y_SB + 60, G.Y_SN + 60
+    yd = 900                                       # przejście pod podjazdem w rurze osłonowej Ø 75
+    wr, er = lambda y: xw(y) - 700, lambda y: xe(y) + 700
     return {
-        "S1": [[G.NAW, hub, (15140, yR + 300), (15140, -28790), (13140, -28790), (13140, ySB), (G.X_BAY - 60, ySB), (G.X_BAY - 60, ySN), (3810, ySN), (3810, yR), (-2690, yR), (-2690, -20340), (-1480, -20340), (-1480, 320)],
-               [(-1480, yN), (5700, yN)], [(-1480, -900), (xw(-900), -900), (xw(-20300), -20300)]],
-        "S2": [[G.NAW, hub, (18760, yR + 300), (18760, -2770), (xe(-2770), -2770), (xe(5190), 5190), (13490, 5340), (13490, -2770)],
-               [(18760, yN), (11100, yN)], [(18760, yR + 300), (xe(G.Y_ROOM), yR)], [(18760, -4500), (xe(-4500), -4500), (xe(-15300), -15300)]],
-        "S3": [[G.NAW, (15080, -27000), (15080, -28900), (13300, -28900), (13300, -30900), (-4050, -30900), (-4050, -24900), (xw(-20300) - 700, -20300), (xw(0) - 700, 0)],
-               [G.NAW, hub, (xe(-19200) + 700, yR + 300), (xe(5200) + 700, 5200), (12900, 5600), (12900, 600)],
-               [(12900, 4400), (11700, 4400), (9100, 4400)], [(11700, 4400), (11700, -1800), (9000, -1800)]],
-        "S4": [[G.NAW, (15040, -27050), (15040, -28940), (13260, -28940), (13260, -29700), (-2400, -29950)], [(-2400, -29950), (-3950, -29950), (-3950, -21000)]],
-        "S5": [[G.NAW, (15000, -27100), (15000, -28980), (13220, -28980), (13220, -31450), (-4250, -31450), (-4250, -19000), (-4250, -10400)],
-               [(13220, -31450), (13220, -29000)], [G.NAW, (nx, yR + 360), (xe(-19200) + 900, yR + 360), (xe(5200) + 900, 5600), (7950, 5600)]],
-        "S6": [[G.NAW, (17400, ny), (17400, -29500), (21200, -29500)], [(17400, -25490), (21900, -25490)], [G.NAW, (14900, -27200), (14900, -29000), (14000, -29000)]],
+        "S1": [[G.NAW, (15140, ny)],
+               _ring((15140, ny), (15140, -28790), (13140, -28790), (13140, ySB), (G.X_BAY - 60, ySB), (G.X_BAY - 60, ySN), (3810, ySN), (3810, yR), (-2690, yR), (-2690, -20340),
+                     (-3740, -20340), (-3740, 320), (-1480, 320), (-1480, yN), (15140, yN))],
+        "S2": [[G.NAW, (15190, ny)],
+               _ring((15190, ny), (15190, -28850), (13200, -28850), (13200, -29390), (9150, -29390), (9150, -19520), (18760, -19520), (18760, -2770), (13490, -2770), (13490, 5340),
+                     (20760, 5190), (20760, -3220), (20830, -5520), (20850, -15280), (20890, -24660), (20890, yH), (15190, yH)),
+               [(18760, -19520), (20867, -19520)]],
+        "S3": [[G.NAW, (15080, ny)],
+               _ring((15080, ny), (15080, -28900), (13300, -28900), (13300, -30900), (-4050, -30900), (-4050, -24900), (wr(-20300), -20300), (wr(0), 0), (wr(0), yd), (9100, yd), (9100, 4400),
+                     (12900, 4400), (12900, 5600), (er(5200), 5200), (er(-19200), yH), (15080, yH)),
+               [(11700, 4400), (11700, -1800), (9000, -1800), (9000, yd)]],
+        "S4": [[G.NAW, (15040, ny)],
+               [(15040, ny), (15040, -28940), (13260, -28940), (13260, -29700), (-2400, -29950), (-3950, -29950), (-3950, -21000), (-3750, -21000), (-3750, -29750), (-2400, -29750),
+                (13060, -29500), (13060, -28740), (14840, -28740), (14840, ny), (15040, ny)]],
+        "S5": [[G.NAW, (15000, ny)],
+               _ring((15000, ny), (15000, -28980), (13220, -28980), (13220, -31450), (-4250, -31450), (-4250, yd + 100), (7950, yd + 100), (7950, 5600), (er(5200) + 200, 5600), (er(-19200) + 200, yH + 60), (15000, yH + 60))],
+        "S6": [[G.NAW, (16500, -25490)],
+               _ring((16500, -25490), (21900, -25490), (21900, -29500), (17650, -29500), (17650, -26550), (16500, -26550)),
+               [(16500, -26550), (14900, -26550), (14900, -29000), (14000, -29000), (14000, -29100), (14800, -29100), (14800, -26450), (16500, -26450)]],
     }
+
+
+def siec(sec, hs, otwarta=False):
+    """Ciśnienie w pierścieniu [bar straty od komory do każdego zraszacza]. Węzły: załamania rur i zraszacze; Hazen–Williams, metoda Newtona.
+    otwarta=True: ta sama rura zasilana tylko z jednej strony (porównanie z układem gałęziowym)."""
+    paths = mains()[sec]
+    pts = {h["id"]: Point(h["xy"]) for h in hs if h["sec"] == sec}
+    q = {h["id"]: h["q"] for h in hs if h["sec"] == sec}
+    joints = [Point(p) for path in paths for p in path]
+    nodes, edges, pob = {}, [], {}
+    def nid(x, y):
+        return nodes.setdefault((round(x), round(y)), len(nodes))
+    for path in paths:
+        L = LineString(path)
+        s = {0.0, L.length}
+        for a, b in zip(path[:-1], path[1:]):
+            seg, o = LineString([a, b]), sum(LineString([u, v]).length for u, v in zip(path[:-1], path[1:]) if LineString([path[0], u]).length >= 0 and path.index(u) < path.index(a))
+            for p in [Point(a), Point(b)] + joints + [p for p in pts.values()]:
+                if seg.distance(p) < 300 and (p in joints and seg.distance(p) < 1 or p not in joints):
+                    s.add(round(o + seg.project(p), 1))
+        s = sorted(s)
+        s = [v for i, v in enumerate(s) if i == 0 or v - s[i - 1] > 1]
+        c = [L.interpolate(v) for v in s]
+        edges += [(nid(a.x, a.y), nid(b.x, b.y), (w - v) / 1000) for a, b, v, w in zip(c[:-1], c[1:], s[:-1], s[1:])]
+    xy = np.array(list(nodes), float)
+    for k, p in pts.items():
+        i = int(np.argmin(np.hypot(xy[:, 0] - p.x, xy[:, 1] - p.y)))
+        d = math.dist(xy[i], (p.x, p.y))
+        if d > 400:
+            raise ValueError(f"{k} poza pierścieniem {d:.0f} mm")
+        pob[k] = i
+    n, src_ = len(nodes), nid(*paths[0][0])
+    def licz(ed, zyje=None):
+        A = np.zeros(n)
+        for k, i in pob.items():
+            A[i] += q[k]
+        h = np.zeros(n)
+        R = np.array([hw_loss(1.0, l) for *_, l in ed])
+        Q = np.full(len(ed), 0.3)
+        for _ in range(200):
+            M, b = np.zeros((n, n)), -A
+            g = 1 / (R * np.maximum(np.abs(Q), 1e-4) ** 0.852)
+            for (i, j, _l), c in zip(ed, g):
+                M[i, i] += c; M[j, j] += c; M[i, j] -= c; M[j, i] -= c
+            M[src_], b[src_] = 0, 0
+            M[src_, src_] = 1
+            for i in set(range(n)) - (zyje or set(range(n))):      # węzły usuniętych połączeń
+                M[i, i] = 1
+            h = np.linalg.solve(M, b)
+            Qn = np.array([(h[i] - h[j]) * c for (i, j, _l), c in zip(ed, g)])
+            if np.abs(Qn - Q).max() < 1e-6:
+                break
+            Q = (Q + Qn) / 2
+        return h, Q
+    h, Q = licz(edges)
+    if otwarta:                                     # to samo bez połączeń i z pierścieniem zasilanym tylko z jednej strony
+        lacza = [LineString(p) for p in paths[2:]]
+        ed = [e for e in edges if not any(LineString([xy[e[0]], xy[e[1]]]).interpolate(0.5, normalized=True).distance(g) < 2 for g in lacza)]
+        w = nid(*paths[1][0])
+        przy = sorted((abs(Q[edges.index(e)]), e) for e in ed if w in e[:2] and src_ not in e[:2])
+        ed.remove(przy[0][1])
+        zyje = {i for e in ed for i in e[:2]}
+        h, _ = licz(ed, zyje)
+    return {k: -h[i] for k, i in pob.items()}, sum(e[2] for e in edges)
 
 
 def plen(paths):
@@ -181,7 +260,6 @@ def hw_loss(q, L, d=26.0):
     return 10.67 * L * qs ** 1.852 / (145 ** 1.852 * (d / 1000) ** 4.87) * 0.0981
 
 
-L40 = 25.0              # S2: pierwsze 25 m rury PE 40 (na PE 32 brakowało 0,07 bar do punktu pracy pompy)
 EVERY = {"co 2. dzień": 0.5, "2 × w tygodniu": 2 / 7, "1 × w tygodniu": 1 / 7, "codziennie": 1.0}
 
 
@@ -201,18 +279,20 @@ def sections(hs=None):
         a = sum(pr[k][1] for k in zn[s])
         rate = sum(pr[k][1] * pr[k][2] for k in zn[s]) / a
         out.append(dict(sec=s, name=nm[s], kind=f"{sum(h['sec'] == s for h in hs)} zraszaczy", area=f"{a:.0f} m²", q=q, rate=rate,
-                        minutes=2 * ET_LAWN / rate * 60 / 0.9, every="co 2. dzień", L=plen(M[s][:1])))
+                        minutes=2 * ET_LAWN / rate * 60 / 0.9, every="co 2. dzień", L=plen(M[s]), straty=siec(s, hs)[0]))
     drip = "linia kroplująca"
     out.append(dict(sec="S3", name="rabaty: hortensje, lilaki, śmiałek, miskant, sesleria (kuchnia z zaworkiem ręcznym)", kind=drip, area=f"{z['wet']:.0f} m²", q=z["wet"] * Q_DRIP / 1000, rate=Q_DRIP,
-                    minutes=2 * ET_BED / Q_DRIP * 60, every="co 2. dzień", L=max(plen(M["S3"][:1]), plen(M["S3"][1:2]))))
+                    minutes=2 * ET_BED / Q_DRIP * 60, every="co 2. dzień", L=plen(M["S3"])))
     out.append(dict(sec="S4", name="sucholubne w gaju, rabacie płd. i zach.: preriowiec, szałwia, kosodrzewina", kind=drip, area=f"{z['dry']:.0f} m²", q=z["dry"] * Q_DRY / 1000, rate=Q_DRY,
-                    minutes=90, every="1 × w tygodniu", L=plen(M["S4"][:1])))
+                    minutes=90, every="1 × w tygodniu", L=plen(M["S4"])))
     out.append(dict(sec="S5", name=f"drzewa ({z['trees']} szt.) i żywopłot ({z['hedge']:.0f} m)", kind="pętle i 2 linie kroplujące", area=f"{z['hedge']:.0f} m + {z['trees']} szt.",
-                    q=(z["hedge"] * Q_HEDGE + z["trees"] * Q_TREE) / 1000, rate=0.0, minutes=100, every="2 × w tygodniu", L=max(plen(M["S5"][:1]), plen(M["S5"][2:3]))))
+                    q=(z["hedge"] * Q_HEDGE + z["trees"] * Q_TREE) / 1000, rate=0.0, minutes=100, every="2 × w tygodniu", L=plen(M["S5"])))
     out.append(dict(sec="S6", name="jadalne: 3 skrzynie, szklarnia, truskawki, borówki (osobny zawór ręczny)", kind=drip, area=f"{z['veg']:.0f} m² + {z['fruit']:.0f} m rzędów",
-                    q=(z["veg"] * Q_VEG + z["fruit"] * Q_FRUIT) / 1000, rate=Q_VEG, minutes=20, every="codziennie", L=plen(M["S6"][:1])))
+                    q=(z["veg"] * Q_VEG + z["fruit"] * Q_FRUIT) / 1000, rate=Q_VEG, minutes=20, every="codziennie", L=plen(M["S6"])))
     for r in out:
-        r["loss"] = hw_loss(r["q"], r["L"] - L40) + hw_loss(r["q"], L40, 34.0) if r["sec"] == "S2" else hw_loss(r["q"], r["L"])
+        # zraszacze: najgorszy punkt policzonego pierścienia; linie kroplujące: połowa przepływu na połowie pierścienia
+        r["loss"] = max(r["straty"].values()) if "straty" in r else hw_loss(r["q"] / 2, r["L"] / 2)
+        r["rozrzut"] = max(r["straty"].values()) - min(r["straty"].values()) if "straty" in r else None
         head = 2.8 if r["sec"] in ("S1", "S2") else 1.5
         r["need"] = head + (0.35 if head > 2 else 0.2) + r["loss"] + 0.2 + 0.3 + 0.25      # dysza + regulator + rura + zawór + filtr + podnoszenie
         r["ok"] = r["q"] <= PUMP_Q and r["need"] <= PUMP_H - 0.5
@@ -229,7 +309,7 @@ def one_drip():
 
 def water_day(secs):
     d = sum(r["day"] for r in secs)
-    return d, 6.0 / d, sum(r["minutes"] * EVERY[r["every"]] for r in secs)
+    return d, G.ZD_V / d, sum(r["minutes"] * EVERY[r["every"]] for r in secs)
 
 
 if __name__ == "__main__":

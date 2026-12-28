@@ -2,11 +2,12 @@
 
 > Wygenerowano automatycznie przez `scal_dom.py` z centralnej bazy domu (`01_Baza_Domu/instalacje/`). **Nie edytuj tego pliku ręcznie.**
 
-## 1. Elektryka, oświetlenie i Smart Home (30 punktów)
+## 1. Elektryka, oświetlenie i Smart Home (31 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
 | `AU01` | T | 3910, -10270, 2800 | SUFIT | AUDIO-1.14 | — / wzmacniacz strefowy AUDIO-1.14 | Głośnik natynkowy sufitowy, strefa 1, lewy |
 | `AU02` | T | 3910, -11670, 2800 | SUFIT | AUDIO-1.14 | — / wzmacniacz strefowy AUDIO-1.14 | Głośnik natynkowy sufitowy, strefa 1, prawy |
+| `AU04` | T | 5080, -13660, 2550 | SUFIT | AUDIO-1.14 | — / wzmacniacz strefowy AUDIO-1.14 | Jedyny głośnik zewnętrzny, w belce pergoli przy domu, mono, IP65 (GL-P). |
 | `DET04` | T | 4950, -10070, 2800 | SUFIT | SATEL | — (SATEL) / Z31 | Czujka ciepła (A2R) w kuchni, ≥ 1,5 m od płyty, sufit • Czujka SATEL TSD-1, tryb ciepło |
 | `GN18` | G | 4230, -8975, 2400 | S | R-AUT | RA-Q07 / — | Lodówka — gniazdo w nadstawce nad lodówką (dostęp bez odsuwania) |
 | `GN19` | G | 2635, -9800, 720 | E | R-AUT | RA-Q23 / — | Zmywarka — gniazdo w szafce narożnej obok, nad filtrem RO (dostęp po otwarciu frontu KA-6) |
@@ -54,14 +55,14 @@
 | `KN-1.11` | Kompensacja okapu | 400 | 1 szt. | 2635, -12830 | Kompensacja okapu Ø160 w ścianie zach. h +2450 z przepustnicą PP-OK i blokadą kominka TK01 (Z-7) |
 | `W-1.11` | Wywiew | 80 | 3 szt. | 4200, -10800 | Wywiew kuchni, 3 kanały 51×132. Razem ze spiżarnią 130 m³/h jak w PW IS (P-237); opary znad płyty zabiera okap |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. M (8 punktów)
+## 5. Połączenia z terenem i ogrodem — E6 rev. N (8 punktów)
 > Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
 
 | ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |
 |---|---|---|---|---|---|---|---|
 | `GN-T` | elektryka | gniazdo na elewacji | 5080, -13660 | 1100 | RG-Q08 | filar między drzwiami kuchni O7 i HS jadalni O6, w polu lameli, nad skrzynią-siedziskiem: podwójne IP44 | — |
 | `W19` | elektryka | zasilanie pergoli 3F | 5080, -13660 | 2500 | RG-Q07, RG-Q12 | puszka IP65 3F pod belką pergoli: L1 silniki dachu; L2 rolety ZIP; L3 promiennik 2 kW; czujnik wiatru i deszczu w komplecie z pergolą (P-304). Rev. L: obok W19 puszka LZ-PG — dwa zasilacze 24 V IP67 po 40 W (PG1, PG3) i zaciski 230 V dla PG2 i EL3; z RG przez ten sam przepust YDY 7×1,5 (K23-PG) | — |
-| `GL-P` | elektryka | głośniki pergoli 2 szt. | 5080, -13660 | 2550 | — | 2 głośniki w belce pergoli przy domu, skierowane na taras; kabel głośnikowy 2 × 2,5 mm² do salonu 1.09 przez przepust przy W19 (decyzja inwestora) | — |
+| `GL-P` | elektryka | głośnik pergoli 1 szt. | 5080, -13660 | 2550 | — | jedyny głośnik na zewnątrz (decyzja inwestora 28.12.2026, P-311): w belce pergoli przy domu, skierowany na taras; w bazie parteru AU04, wzmacniacz w 1.14, sygnał mono | — |
 | `KL-T` | elektryka | klawisz scen oświetlenia ogrodu (4 pola) | 4620, -13660 | 1100 | — | filar między drzwiami kuchni O7 i HS jadalni O6, na lewo od GN-T: Kolacja, Ogród, Przyjęcie, wyłącz; Simon 55 Line w wersji zewnętrznej IP44 (do potwierdzenia u producenta); L1 — bez LAN i HA, wejścia i wyjścia w RG/IO1 | — |
 | `EL3` | oświetlenie | kinkiet ogrodu, grupa EL | 5080, -13660 | 2000 | RG-Q12 | lamele tarasu głównego między drzwiami kuchni a HS jadalni, nad GN-T | — |
 | `PG2` | oświetlenie | grupa PG2: reflektory stołu (6,0 W) | — | — | RG-Q12 | oprawy 230 V, RG/IO1.DO06, kabel K23-PG; PG2.1, PG2.2 | — |

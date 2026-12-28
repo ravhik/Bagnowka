@@ -77,7 +77,7 @@ technika_g3:
     - [27, 1, Router / firewall]
     - [28, 1, Przełącznica FO i ONT]
   wentylacja: panel dachowy poza przestrzenią U, wymagany dostęp od góry
-  poe_zalozenia_W: {AP: [4, 25], CAM: [7, 15], FT: [1, 12], HA1: [1, 15], ZB: [1, 5], ANT2: [1, 12]}
+  poe_zalozenia_W: {AP: [4, 25], CAM: [10, 13], FT: [1, 12], HA1: [1, 15], ZB: [1, 5], ANT2: [1, 12]}
 
 technika_t1:
   # Obwiednie koordynacyjne T3 (układ liniowy, SOL w rogu SE, poziomy wodomierz, 1 szafa SATEL, RACK 22U, pełne koryta na 215 kabli).
@@ -127,12 +127,12 @@ technika_t1:
       - [A03, 'E3', 'EPS, agregat, pomiar B1', 17]
     B:
       - [B12, 'OG3', 'SG/EVU, punkt rosy, alarm tac OC/TD, SPD syg.', 12]
-      - [B11, 'OG1 OG2', 'Rząd wolny (ogród bez PWM, P-286)', 0]
+      - [B11, 'OG1 OG2', 'RG-Q43 studnia: RCBO i stycznik (P-308)', 4]
       - [B10, 'A2', 'RG PS24, DC-UPS', 12]
       - [B09, 'R12', 'RA PWM2, DC-UPS, SPD (bez 2. SW-DIN)', 15]
       - [B08, 'R11', 'RA PWM1, PS24-RA, ochrona 24 V', 17]
       - [B07, 'A3 A4', 'RG IO2 (scalone NAW1-6 z dawnego RG/IO3), wspólny SW-DIN', 18]
-      - [B06, 'A1', 'RG IO1 (scalone WM/DOL/DZ-P), TR-NAW', 16]
+      - [B06, 'A1', 'RG IO1 (WM, ZN, DZ-P, studnia), TR-NAW', 16]
       - [B05, 'R10 DIM34', 'Rząd wolny (RA IO2 i DIM4 usunięte, P-285)', 0]
       - [B04, 'R9', 'RA IO1, DIM1–3', 18]
       - [B03, 'R5', 'RCBO, LZ2, ochrona 24 V, RĘKA J4/Ku4', 17]
@@ -168,7 +168,6 @@ technika_t1:
     ZG2-Z: [-90, 40, [[2350,-7120],[945,-7120],[945,-6600]]]
     ZG2-C: [-140, 40, [[3230,-7420],[3230,-7200],[1020,-7200],[1020,-6600]]]
     OGR: [-380, 40, [[1560,-9340],[1560,-9500],[400,-9500],[400,-9900]]]
-    DOL: [-480, 40, [[1620,-9340],[1620,-9580],[700,-9580],[700,-9900]]]
     KB: [-280, 110, [[420,-6270],[420,-7000],[2000,-7000],[2000,-9150],[3800,-9150]]]
     TR-114: [3050, 204, [[2900,-9760],[2900,-9310],[2600,-9310],[2600,-7770],[2750,-7470]]]
     W-114: [3050, 132, [[3000,-8000],[3125,-8075],[3225,-8075],[3225,-9950]]]
@@ -210,7 +209,7 @@ technika_t1:
     CYR-Z: [CYR, ZAS, [[3340,-7600,2010],[3200,-7600,2010],[3200,-7600,1610]]]
   doba: {cwu_kWh: 15, cwu_kW: 10, limit_kW: 12, cop: 4.5, brine_l_s: 0.67}
   kamery:
-    liczba: 7
+    liczba: 10
     domofon: 1                      # P-300: strumień z furtki też jest nagrywany
     Mbps: 4
     dni: 14                         # P-300: dawniej 30; dla domu wystarcza, mniejsze dyski
@@ -222,6 +221,13 @@ technika_t1:
       CAM04: {os: 230, kat: 100}
       CAM05: {os: 140, kat: 100}
       CAM06: {os: 130, kat: 100}
+      CAM08: {os: 130, kat: 100}     # P-310: front i okno gabinetu
+      CAM09: {os: 300, kat: 100}     # P-310: okno kuchni O1 i kąt za kotłownią
+      CAM10: {os: 240, kat: 100}     # P-310: okna 2.01 i 2.02 nad dachem garażu; punkt w 2.02/pokoj.yaml
+    kable:                          # P-310: tory spoza Kable.csv rev2 [kabel, pom., m]
+      CAM08: [C502, '1.04', 32]
+      CAM09: [C503, '1.14', 5]
+      CAM10: [C504, '2.02', 18]
   satel:
     centrala: 128
     ekspandery: 8

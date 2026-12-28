@@ -113,7 +113,7 @@ def spatial(plan=None, pts=P, cfg=C):
     for k,v in {'K-OK':'RG','PS24-RA':'RG','PS24-RG':'RG','UP-RG':'RG','SAT01':'SATEL',
                 'SAT-AC':'SATEL','SAT-ORS':'SATEL','W5':'RG','W20':'RACK','ISP01':'RACK',
                 'GN30':'GN30','GN31':'GN31','PC-AUT':'PC','W6':'RG','HV01':'PC',
-                'WM':'WODA','W7':'WODA','DOL':'WODA'}.items():
+                'WM':'WODA','W7':'WODA'}.items():
         check(plan[v][0].covers(Point(*pts[k][2:4])) and pts[k][0]=='1.14',k+' poza '+v)
     # Rozdział wody i energii: w T3 SOL w narożniku SE (≥1000 mm od RACK — bez potrzeby ekranu OD!).
     rack,sol=plan['RACK'][0],plan['SOL'][0]
@@ -303,7 +303,7 @@ def distribution(cfg=C):
            'SW-A':(counts['A'],rack['sw_a']),'SW-B':(counts['B'],rack['sw_b']),
            'PoE W':(power,rack['poe_W']),'SAT Z':(len(used),min(sat['centrala'],16+8*(sat['ekspandery']+sat['iors'])))}
     for k,(n,m) in loads.items():
-        if 100*(m-n)<(20 if k in ('SW-A','SAT Z') else R['wolne_proc'])*m:raise ValueError('rezerwa '+k)      # P-290: SW-A 24 porty, 20 % jak sterowniki (P-285); SAT Z od P-301
+        if 100*(m-n)<({'SW-A':10,'SAT Z':20}.get(k,R['wolne_proc']))*m:raise ValueError('rezerwa '+k)      # SW-A 24 porty: 10 % od P-310 (3 wolne; kolejne urządzenie PoE może dostać zasilacz przy SW-B); SAT Z 20 % od P-301
     if power*(100+R['zapas_poe_proc'])>100*rack['poe_W']:raise ValueError('PoE')
     for group,ends in cfg['sw_din'].items():
         if len(set(ends))!=len(ends) or len(ends)>.7*16:raise ValueError('SW DIN '+group)

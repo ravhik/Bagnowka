@@ -1,6 +1,6 @@
 # 03 — Teren i ogród (strefa zewnętrzna)
 
-- **Status ogólny:** `E6_REV_L` — ogród zaakceptowany przez inwestora 2026-12-27 (P-266, rev. K); oświetlenie zmienione wg decyzji inwestora z 2026-12-28 (P-286).
+- **Status ogólny:** `E6_REV_N` — ogród zaakceptowany przez inwestora 2026-12-27 (P-266, rev. K); oświetlenie zmienione wg decyzji inwestora z 2026-12-28 (P-286).
 - **Karta strefy:** [`teren.yaml`](teren.yaml). Geometria i rośliny: model `Srodowisko/narzedzia/ogrod/e6.py`.
 - **Instalacje terenu i połączenia z domem:** [`01_Baza_Domu/instalacje/teren_ogrod.yaml`](../../01_Baza_Domu/instalacje/teren_ogrod.yaml) → kontrole KT-01…KT-16 w [`03_instalacje/wyciag_instalacji.md`](03_instalacje/wyciag_instalacji.md) (generuje `scal_dom.py`).
 - **Tom:** `03_Projekt_Techniczny_Domu/07_Zagospodarowanie_Terenu_i_Ogrod/19_Projekt_Zagospodarowania_Terenu_i_Ogrodu_E6_revL.pdf` (opis + 12 arkuszy), DWG, PDF arkuszy i zestawienia CSV.
@@ -9,6 +9,18 @@
 - **Bramka 1 — Funkcja 2D (`01_funkcja/`):** E6-01, E6-07 — zaakceptowana.
 - **Bramka 2 — Zieleń, materiały i wizualizacje (`02_zielen/`):** E6-02, E6-04, E6-08…E6-12, 48 wizualizacji — zaakceptowana.
 - **Bramka 3 — Instalacje (`03_instalacje/`):** E6-03, E6-05, E6-06 — do uzgodnień z projektantami.
+
+## Rev. N (2026-12-28, P-308…P-311, decyzje inwestora)
+| Było (rev. M) | Jest (rev. N) |
+|---|---|
+| zbiornik 6 m³, dolewka z wodociągu | zbiornik 5 m³, uzupełniany ze studni w sezonie, sonda poziomu i pływak |
+| kran przy szklarni z deszczówki, kran przy drewutni | kran przy szklarni ze studni; przy drewutni bez kranu |
+| sekcje w układzie gałęziowym | każda sekcja w zamkniętej pętli |
+| studzienka zaworów na krawędzi zbiornika | komora 80 × 120 obok: zawory, filtry, spusty, przyłącza sprężarki |
+| 2 + 2 głośniki | 1 głośnik w belce pergoli |
+| dwa okna parteru i dwa okna piętra poza kamerami | CAM08, CAM09, CAM10 |
+
+Do potwierdzenia: studnia (miejsce, głębokość, wydajność, żelazo i twardość wody). Wizualizacje bez zmian.
 
 ## Rev. M (2026-12-28, P-301…P-307)
 | Było (rev. L) | Jest (rev. M) |

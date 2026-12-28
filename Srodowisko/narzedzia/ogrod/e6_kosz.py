@@ -74,7 +74,7 @@ MATERIALS = lambda q: [
     ("Kora sosnowa świeża", "tylko borówki", f"{q['bor'] * .08:.1f} m³".replace(".", ",")), ("Kora placowa 10/50, 30 cm", "plac zabaw", "33,0 m²")]
 
 SCHEDULE = [  # nr, kiedy, prace, warunek
-    ("1", "po stanie surowym zamkniętym, przed nasypem", "sondy PC i rowy solanki; kanalizacja deszczowa (odcinki przy drzewach z PE zgrzewanego), zbiornik ZD, drenaż RZ w nowym miejscu; woda, dolewka, rury osłonowe kabli", "odbiór i inwentaryzacja geodezyjna sieci"),
+    ("1", "po stanie surowym zamkniętym, przed nasypem", "sondy PC i rowy solanki; studnia; kanalizacja deszczowa (odcinki przy drzewach z PE zgrzewanego), zbiornik ZD, drenaż RZ w nowym miejscu; linia do kranu ZO2, komora NAW, rury osłonowe kabli", "odbiór i inwentaryzacja geodezyjna sieci"),
     ("2", "następne 2–3 tygodnie", "podmurówka oporowa, ogrodzenie boczne, nasyp warstwami 30 cm, ziemia urodzajna", "zgoda projektanta PB na rzędne przy granicy"),
     ("3", "IV–VIII", "taras, dojście, podjazd, pergola, kable i słupki SL, rurociągi 6 sekcji", "przed ciężkim sprzętem wytyczyć strefy sond"),
     ("4", "2 tygodnie przed sadzeniem", "obrzeża stalowe, wykopy pod drzewa i żywopłot, podłoże 1 : 1 z grysem, kwaśne podłoże borówek, linie kroplujące", "próba szczelności sekcji"),
@@ -88,10 +88,10 @@ SCHEDULE = [  # nr, kiedy, prace, warunek
 CARE = [("II (druga połowa)", "ścięcie miskanta, śmiałka i preriowca, wyczesanie seslerii; główne cięcie żywopłotu — przed 1 III; prześwietlenie borówek i świdośliwy 'Obelisk'"), ("III", "hortensje: 'Limelight' na 40–60 cm, 'Strong Annabelle' na 30–40 cm; nawóz; start nawadniania i kontrola filtra"),
         ("IV", "lekkie cięcie lawendy; pH podłoża borówek; start robota"), ("V", "wymiana wypadów szałwii; odchwaszczanie dywanów (najważniejsze w pierwszych 2 latach)"), ("VI", "cięcie lilaków po kwitnieniu; siatka na truskawki; nawóz do hortensji"),
         ("VII", "ścięcie szałwii i kocimiętki po pierwszym kwitnieniu; prześwietlanie brzóz (co 3–5 lat); siatka na borówki"), ("VIII", "cięcie lawendy; pod koniec miesiąca korekta żywopłotu po sprawdzeniu gniazd"), ("IX–X", "dosadzenia, cebulowe, nawóz jesienny bez azotu"),
-        ("XI", "przedmuchanie 6 sekcji sprężarką; robot i jacuzzi do garażu"), ("XII–I", "strząsanie mokrego śniegu z żywopłotu i kosodrzewin; trawy i hortensje zostają nieścięte")]
+        ("XI", "wyłączenie sezonu, spust i przedmuchanie 6 pętli sprężarką, filtry i pompa zbiornika do garażu; robot i jacuzzi do garażu"), ("XII–I", "strząsanie mokrego śniegu z żywopłotu i kosodrzewin; trawy i hortensje zostają nieścięte")]
 HOURS = [("cięcie żywopłotu (2 × w roku)", 6), ("trawy, hortensje, byliny", 12), ("odchwaszczanie (od 3. roku)", 14), ("owoce i warzywnik (bez zbiorów)", 18), ("nawadnianie, robot, oświetlenie", 6), ("jesień i zima", 6)]
 
-CHANGES = [  # rejestr rev. K → M: (co, było, jest, dlaczego, arkusz)
+CHANGES = [  # rejestr rev. K → N: (co, było, jest, dlaczego, arkusz)
     ("Sterowanie światłem", "12 grup ściemnianych, 3 moduły PWM, wzmacniacze przy zasilaczach", "10 grup włącz / wyłącz na przekaźnikach RG/IO1", "decyzja inwestora 28.12.2026 (P-286): oprawy z własnymi zasilaczami, boneIO tylko włącza obwody", "E6-06"),
     ("Zasilanie opraw", "zasilacz 240 W w RG i lokalne ze wzmacniaczem PWM, sygnał Cat.6", "oprawy 230 V z zasilaczem w środku; przy taśmach i drzewach mały zasilacz 24 V obok", "mniej urządzeń, wymiana bez ingerencji w rozdzielnicę", "E6-06, E6-04"),
     ("Strumienie opraw", "450–300 lm i taśmy 400–700 lm/m, używane po 5–60 %", "300–100 lm i taśmy 200–350 lm/m", "bez ściemniania pełna moc ma dawać to samo wieczorne światło", "E6-06"),
@@ -101,4 +101,8 @@ CHANGES = [  # rejestr rev. K → M: (co, było, jest, dlaczego, arkusz)
     ("Włączanie światła (rev. M)", "sceny na ruch bez czujki", "czujka PIR09 przy wejściu, zmierzch liczony w module, klawisz „Ogród” zamiast „Jacuzzi”", "P-301, P-302: każde światło ma ustalony sposób włączania", "E6-06"),
     ("Drenaż deszczówki (rev. M)", "5,2 × 2,0 × 0,12 m, ok. 1,2 m³", "9,0 × 2,0 × 0,42 m, 7,2 m³", "P-305: poprzedni nie mieścił ulewy przy pełnym zbiorniku", "E6-03"),
     ("Pompa deszczówki (rev. M)", "2,5 m³/h przy 4,2 bar", "2,5 m³/h przy co najmniej 4,8 bar, naczynie 24 l", "P-306: zapas dla sekcji S2 i mały przepływ S6", "E6-05"),
+    ("Źródło wody (rev. N)", "zbiornik 6 m³ z dolewką z wodociągu, 3 krany, w tym przy drewutni", "zbiornik 5 m³ uzupełniany ze studni; kran przy szklarni ze studni, przy grillu i w garażu z wodociągu za podlicznikiem", "decyzja inwestora 28.12.2026 (P-308): ogród bez wody domowej", "E6-03, E6-05, E6-06"),
+    ("Sekcje (rev. N)", "rury gałęziowe, 1 rura do sekcji", "każda sekcja w zamkniętej pętli PE 32; pompa zbiornika co najmniej 4,5 bar", "decyzja inwestora 28.12.2026 (P-309): równe ciśnienie na zraszaczach", "E6-05"),
+    ("Komora NAW (rev. N)", "studzienka 60 × 40 na krawędzi zbiornika", "komora 80 × 120 obok zbiornika: zawory, filtry, naczynia, spusty, przyłącza sprężarki", "serwis przed sezonem i po nim w jednym miejscu", "E6-03, E6-11"),
+    ("Głośnik (rev. N)", "2 głośniki w pergoli i 2 na elewacji", "1 głośnik w belce pergoli", "decyzja inwestora 28.12.2026 (P-311)", "E6-06"),
 ]

@@ -7,7 +7,7 @@
 |---|---|---|---|---|---|---|
 | `AGR` | G | -340, -7400, 1200 | N | RG | RG-Q21 / styk obecności napięcia → RG/IO1.DI09 | Gniazdo wejściowe agregatu CEE 32 A 5P IP67 (męskie) na elewacji zachodniej, przepust wprost za RG |
 | `BR01` | T | 540, -570, 1100 | E | SATEL | — (SATEL) / Z21 | Niezależna krańcówka bramy garażowej, pełne zamknięcie. |
-| `CAM01` | T | 50, 340, 2600 | E | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, podjazd i brama. |
+| `CAM01` | T | 200, 340, 2600 | S | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, podjazd i brama. Przewiert Ø do 20 mm między ścianą a trzpieniem T-0.1/1. |
 | `CAM07` | T | 7270, -750, 2800 | SUFIT | RACK | — / SW-A PoE; VLAN 40 | Kamera IP PoE, wnętrze garażu. |
 | `CO01` | H | 5140, -6700, 450 | N | LS01 | — / siłowniki ← RG/IO2.DO17-21 (C297-S) | Rozdzielacz CO podłogówki, 8 obwodów, siłowniki NO 24 V, we wnęce pod oknem O11 |
 | `DET01` | T | 3470, -4930, 2800 | SUFIT | SATEL | — (SATEL) / Z28 | Czujka ciepła (klasa A2) w garażu, sufit, ≥ 50 cm od ścian • Czujka SATEL TSD-1, tryb ciepło |
@@ -48,7 +48,7 @@
 ## 4. Wentylacja / Rekuperacja (0 punktów)
 _Brak punktów wentylacyjnych._
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. M (5 punktów)
+## 5. Połączenia z terenem i ogrodem — E6 rev. N (5 punktów)
 > Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
 
 | ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |

@@ -5,7 +5,7 @@
 ## 1. Elektryka, oświetlenie i Smart Home (32 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
-| `CAM04` | T | 17600, -17830, 2600 | N | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, ogród południowy. |
+| `CAM04` | T | 17450, -17830, 2600 | N | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, ogród południowy. |
 | `DET10` | T | 14920, -13320, 2800 | SUFIT | SATEL | — (SATEL) / Z56 | Czujka dymu SATEL TSD-1, tryb dym, w osi lamp SM1, w połowie między SM1b i SM1c |
 | `GN10` | G | 17585, -13737, 650 | W | RPral | RPral-Q11 / — | 2 × 2P+Z + USB-C nad szafką płn., w gładkim polu lameli |
 | `GN11` | G | 17585, -17063, 650 | W | RPral | RPral-Q11 / — | 2 × 2P+Z + USB-C nad szafką płd., w gładkim polu lameli |
@@ -52,5 +52,5 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 |---|---|---|---|---|---|
 | `N-1.07` | Nawiew | 60 | 2 szt. | 14920, -15280 | Między SM1c i SM1d — strumień przed łóżkiem, nie na śpiących |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. M (0 punktów)
+## 5. Połączenia z terenem i ogrodem — E6 rev. N (0 punktów)
 _Brak przyłączy terenu w tym pomieszczeniu._

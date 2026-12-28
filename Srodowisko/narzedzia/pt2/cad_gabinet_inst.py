@@ -184,6 +184,7 @@ def arkusz_ie():
         '7. Czujka dymu DET09: ≥ 1,0 m od nawiewu, ≥ 0,5 m od ścian i oprawy; położenie sprawdzić z kartą wybranego modelu. Linia pożarowa 24 h, Z42 — potwierdzić z konfiguracją centrali.',
         '8. Pomiary odbiorcze wg PN-HD 60364-6: ciągłość PE, rezystancja izolacji ≥ 1 MΩ (500 V), pętla zwarcia każdego gniazda, czas i prąd zadziałania RCD, kolejność L/N, próba K-3D. Cat.6: certyfikacja linii.',
         '9. Projektant i sprawdzający z uprawnieniami weryfikują dobór i podpisują dokumentację.',
+        '10. Kamera CAM08 (P-310) na elewacji przed oknem O4: X 17,45, Y −3,31, h 2,60, pod wieńcem. Kabel C502 U/UTP Cat.6 PE żel do RACK, przewiert ze spadkiem na zewnątrz, przed ociepleniem.',
     ]
     yy = 566 - 6 - 62
     r.pt('UWAGI WYKONAWCZE', 642, yy, 2.5, gr=True)

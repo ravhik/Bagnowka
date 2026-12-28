@@ -157,7 +157,7 @@ def plan(x,y,off=0,mode='f'):
             if p[0]=='1.14' and k!='CAM06' and k not in GARAZ:point(k,off)
         for k,dx,dy in [('CZ5',170,90),('DET02',-30,-150),('PG1',170,-100),('PG2',-170,-130),
             ('HV01',176,89),('PC-AUT',146,-115),('GN30',-55,-226),('GN31',-155,-200),('W5',-46,-253),('W6',-83,-95),('ZA08',140,180),
-            ('ZA06',-65,145),('W7',130,85),('DOL',-160,-72),('WM',-140,-120),
+            ('ZA06',-65,145),('W7',130,85),('WM',-140,-120),
             ('AC-T',-152,180),('GN32',225,130),('W20',-80,113),('ISP01',165,-146)]:
             point(k,off,dx,dy)
         dim([135,P['CZ5'][2],P['DET02'][2],P['PG1'][2],3585],-6460,-6660)
@@ -394,7 +394,7 @@ def sanitary():
     y=table(301,303,[('Trasa',65),('Oś Z mm',56),('Pas mm',58),('Rzut m',69)],rows,2.55,2.05)
     print('IS trasy',y)
     paragraph(301,126,'Z / P • zasilanie i powrót, czerwony i niebieski. DZ • solanka. ZM-W • woda za zmiękczaczem. SKR • 2% od +2150 do +2134. KB • kolektor WK-01. Zieleń • W-114. TR • wariant 30 m³/h. Kółka oznaczają piony. Długości tabeli tylko w poziomie.')
-    paragraph(301,91,'WP2 DN50 • oś 2000 / −8600. KB DN110 ze spadkiem 2%, oś podana na wejściu orientacyjnie. Skropliny i popłuczyny przez widoczne przerwy. ZS1 na panelu przy +500. DOL z przerwą przy ZD.')
+    paragraph(301,91,'WP2 DN50 • oś 2000 / −8600. KB DN110 ze spadkiem 2%, oś podana na wejściu orientacyjnie. Skropliny i popłuczyny przez widoczne przerwy. ZS1 na panelu przy +500.')
     title(571,316,'06    Rozdzielacze i pion S1')
     table(571,303,[('Obieg',34),('Przewód',62),('Oś Z mm',36),('Dokąd',116)],
         [('CO01','2 × 26×3','−150','1.15, szafka pod oknem O11. Osiem pętli'),
@@ -407,7 +407,7 @@ def sanitary():
         'Magistrala CO01 schodzi w szachcie wschodnim pod BUF i biegnie w izolacji podłogi pod PC, dalej przez SW03 i mur podokienny O11. Ściana północna za ZM pusta. W 1.14 nie ma rur pętli.',
         'Pion S1: pięć rur w jednym otworze stropowym 475 × 150 z osłonami kablowymi T02 (K-01). Zgoda konstruktora przed betonowaniem. Przekrój i podejścia na arkuszu IS-S1.',
         'P1   /   1,6 m³/h przy 3,8 m. Obliczeniowo CO01 516, CO02 396, CO03 585 l/h, razem 1,50 m³/h. Potwierdzić punkt na wykresie producenta przed zamówieniem pompy.',
-        'U1   /   SOL w narożniku SE (przepust zewnętrzny X=1400 poza T-0.8, obejście pod płytą −1,5 m). Stacja WODA 76 cm na ścianie płd. (WM, podlicznik WM-OG, filtry 2×10"). Wyjścia OGR i DOL w gruncie.']):
+        'U1   /   SOL w narożniku SE (przepust zewnętrzny X=1400 poza T-0.8, obejście pod płytą −1,5 m). Stacja WODA 76 cm na ścianie płd. (WM, podlicznik WM-OG, filtry 2×10"). Wyjście OGR w gruncie.']):
         paragraph(571,226-j*38,t)
     end()
 

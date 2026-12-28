@@ -33,5 +33,5 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 ## 4. Wentylacja / Rekuperacja (0 punktów)
 _Brak punktów wentylacyjnych._
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. M (0 punktów)
+## 5. Połączenia z terenem i ogrodem — E6 rev. N (0 punktów)
 _Brak przyłączy terenu w tym pomieszczeniu._

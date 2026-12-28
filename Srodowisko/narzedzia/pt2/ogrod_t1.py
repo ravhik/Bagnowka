@@ -9,4 +9,4 @@ def wiersze():
     import e6_osw as E
     out = [[m, do, f"Ogród {g}, {q}", "P-286"] for g, (m, do, q) in E.WYJ.items()]
     return out + [["RG/IO1", f"DI{10 + i}", f"KL-T.{i}", "P-286"] for i in range(1, 5)] + \
-        [["RG/IO1", "DI15", "PIR09 z INT-IORS, światło wejścia", "P-301"]]
+        [["RG/IO1", "DI15", "PIR09 z INT-IORS, światło wejścia", "P-301"], ["RG/IO1", "DO12", "ST-P studnia, stycznik z RG-Q43", "P-308"]]

@@ -101,17 +101,17 @@ class Equipment(unittest.TestCase):
 
     def test_rezerwy(self):
         din,ports,loads=distribution()
-        self.assertEqual(loads['RG'],(346,576))
+        self.assertEqual(loads['RG'],(350,576))
         self.assertEqual(loads['RACK'],(15,22))
-        self.assertEqual(loads['PoE W'],(244,400))
+        self.assertEqual(loads['PoE W'],(269,400))
         self.assertEqual(loads['SAT Z'],(73,104))
-        for key,(n,m) in loads.items():self.assertGreaterEqual(100*(m-n)/m,20 if key in ('SW-A','SAT Z') else 30,key)      # P-290, P-301
+        for key,(n,m) in loads.items():self.assertGreaterEqual(100*(m-n)/m,{'SW-A':10,'SAT Z':20}.get(key,30),key)      # P-310, P-301
         self.assertEqual(len(din),24)
         self.assertEqual(len(set(q[0] for q in din)),24)
         self.assertTrue(all(q[-1]>=5 for q in din))
         self.assertEqual(C['osie_od_dolu']['A'][11-C['montaz_od_gory']['A'].index('A01')],1170)
-        self.assertEqual(sum(r[4]=='PoE' for r in ports),14)      # P-290: ZB01 bez portu
-        self.assertEqual(sum(r[1].startswith('CAM') for r in ports),7)
+        self.assertEqual(sum(r[4]=='PoE' for r in ports),17)      # P-290: ZB01 bez portu
+        self.assertEqual(sum(r[1].startswith('CAM') for r in ports),10)
         patched=[q[3] for q in ports if q[3]!='park']
         self.assertEqual(len(set(patched)),len(patched))
 
@@ -178,7 +178,7 @@ class Equipment(unittest.TestCase):
 
     def test_ups_i_cieplo(self):
         watts=elec()
-        self.assertAlmostEqual(watts['usable'],5.80608)
+        self.assertAlmostEqual(watts['usable'],7.98336)
         self.assertAlmostEqual(watts['heat'],watts['grid']-watts['poe'])
         self.assertLess(watts['vent'],watts['heat'])
         for key in ['W20_W','UPS_W','chlodzenie_jawne_W']:

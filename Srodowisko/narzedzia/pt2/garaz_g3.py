@@ -20,6 +20,7 @@ RULE = yaml.safe_load((ROOT/'Srodowisko/dane/wymagania.yaml').read_text('utf8'))
 TECH=ROOM.parent/'1.14_Pomieszczenie_techniczne'
 T=yaml.safe_load((TECH/'pokoj.yaml').read_text('utf8'))
 CONFIG=T['technika_g3']
+KAMERY=T['technika_t1']['kamery']
 SOURCE=ROOT/'00_Wejscie/Projekt wykonawczy rev2'
 BIKES = [f'ROWER-{i}' for i in range(1,5)]
 
@@ -259,6 +260,7 @@ def budget(cfg=CONFIG):
         raise ValueError('kolizja U')
     with (SOURCE/'Zestawienia/Kable.csv').open(encoding='utf-8-sig') as f:
         cables=[(r['Kabel'],r['Do']) for r in csv.DictReader(f,delimiter=';') if 'RACK' in r['Od'] and 'Cat' in r['Typ'] and not r['Do'].startswith('PN')]   # tablety PN1–PN4 usunięte (P-231)
+    cables+=[(v[0],k) for k,v in KAMERY['kable'].items()]      # P-310: kable spoza rejestru rev2
     n=sum(v[0] for v in cfg['poe_zalozenia_W'].values())
     power=sum(q*w for q,w in cfg['poe_zalozenia_W'].values())
     # Dwa lokalne uplinki RA nie zajmują patchpanelu. Uplinki A i B dla czterech szaf logicznych.

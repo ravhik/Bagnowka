@@ -134,10 +134,9 @@ def hydraulic():
         'Powrót CYR do ZAS / pompa GN30 i zwrotny'],red,'S-WOD-CWU','ZW|bez odcięcia|CWU|sieć|CYR')
     row(7,'Rozdział odbiorów i odpływów   /   te pola opisują odrębne instalacje',[
         'OGR • ZS1 / linia sezonowa z odwodnieniem',
-        'DOL • ZD / przerwa powietrzna przy zbiorniku',
         'Odprowadzenia / widoczne przerwy, syfon i rewizja',
         'WP2 • DN50 / posadzka 1%, KB w gruncie 2%',
-        'Solanka / osobna retencja, bez zrzutu do KB'],grey,'S-KAN','x|x|x|x')
+        'Solanka / osobna retencja, bez zrzutu do KB'],grey,'S-KAN','x|x|x')
     finish([('01    Zasady odczytu','Schemat funkcjonalny. Strzałki pokazują przepływ. W wierszu 05 przez przegrodę HX przepływa tylko energia.'),
             ('02    Bezpieczeństwo','Między zabezpieczanym zładem a jego zaworem bezpieczeństwa nie instalować odcięcia. Ustalić parametry zabezpieczeń z WS.'),
             ('03    Chłód','Zasilanie co najmniej 18°C i 2 K powyżej najwyższego punktu rosy. Zanik RH lub zasilania blokuje chłód sprzętowo.'),
@@ -178,7 +177,7 @@ def electric():
         'Router / zapora, VLAN, lokalne DNS i NTP',
         f'SW-B • 48 / {LB} portów, NAS, NVR, HA, audio',
         f'SW-A • PoE 24 / {LA} portów, budżet 400 W',
-        f'PP01–72 / {LP} torów, ochrona 9 zewnętrznych'],navy,'T-LAN','FO|WAN|trunk|SFP+|PoE')
+        f'PP01–72 / {LP} torów, ochrona 12 zewnętrznych'],navy,'T-LAN','FO|WAN|trunk|SFP+|PoE')
     row(5,'Odcięcie wody   /   próba każdego wejścia z baterii przy działającej syrenie, bez HA i LAN',[
         'ZA01–08 / 1.14 • ZA06 i ZA08 przy wodzie',
         'Z34–41 / przewodowe, alarm niezależny',

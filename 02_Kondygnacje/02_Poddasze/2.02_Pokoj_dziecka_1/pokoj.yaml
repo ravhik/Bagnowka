@@ -118,6 +118,14 @@ punkty:
     ster: Z15
     kabel: [C250, 'YTKSY 2×2×0,5', '11']
     funkcja: Kontaktron O8 • górny profil
+  CAM10:
+    xyz: [2330, -5600, 1470]
+    grupa: T
+    obwod: —
+    ster: SW-A PoE; VLAN 40 (bez internetu)
+    kabel: [C504, U/UTP Cat.6 PE żel, '18']
+    funkcja: 'Kamera IP PoE na zewnątrz, ściana szczytowa zach.: okna 2.02 i 2.01 nad dachem garażu'
+    cel: 'Każde okno w ścianie w polu kamery, decyzja inwestora 28.12.2026 (P-310). Przewiert w polu między oknem a skosem.'
   LAN04:
     xyz: [2785, -6540, 300]
     grupa: T

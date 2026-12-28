@@ -25,6 +25,7 @@ ZM = {
     "RG-Q12": {3: "Światło ogrodu: drzewa, pergola, kinkiety"},
     "RG-Q13": {3: "Gniazda sterowane GN-W1, GN-W2 (lampki)"},
     "RG-Q14": {3: "Gniazda GN-W1, GN-W2, słupki SL2–SL4, szklarnia", 6: "YKY 3×2,5; do SL2, SL3 5×2,5; do SL4 5×4"},
+    "RG-Q18": {3: "Transformator TR-NAW 24 V AC: 6 zaworów i ZN"},
     "RG-Q33": {4: "C32 3P", 6: "YDY 5×10"},
     "RG-Q42": {3: "Światło frontu: brama, wnęka, dojście, drzewa", 6: "YKY 3×1,5 wg E6"},
     "RA-Q01": {3: "Oświetlenie 1.09, 1.10 i Ku4: S1, S2, J1, J4, LZ-S, LZ-J"},
@@ -43,7 +44,7 @@ ZM = {
     "RP1-Q13": {3: "Gniazdo W14 w łazience 2.03, bez grzejnika"},
     "RP1-Q21": {3: "Sauna 6 kW + sterownik W16. **Aparat wg pieca**", 7: "6,0"},
 }
-NOWE = {"RA-Q28": ["RA-Q29", "N", "do ustalenia", "Półwysep GN25, GN81", "B16", "RCBO do doboru", "YDYp 3×2,5", "2,8"]}
+NOWE = {"RG-Q42": ["RG-Q43", "N", "L3", "Pompa studni ST-P, przez stycznik (P-308)", "RCBO C16", "RCBO 30 mA A", "YKY 3×4 (C501)", "1,1"], "RA-Q28": ["RA-Q29", "N", "do ustalenia", "Półwysep GN25, GN81", "B16", "RCBO do doboru", "YDYp 3×2,5", "2,8"]}
 SZAFY = [("RG-", "RG: źródła, garaż, teren"), ("RA-", "R-AUT: kuchnia, jadalnia, salon, 1.12–1.14"),
          ("RPral-", "RPral: strefa prywatna 1.01–1.08"), ("RP1-", "RP1: poddasze")]
 

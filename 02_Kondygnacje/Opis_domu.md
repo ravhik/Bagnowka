@@ -24,7 +24,7 @@ Powierzchnie według projektu budowlanego. Moc podłogówki i straty ciepła prz
 | Smart Home | Moduły boneIO i ESPHome, Home Assistant jako nadbudowa. Światło, żaluzje i odcięcie wody działają lokalnie |
 | Bezpieczeństwo | SATEL INTEGRA 128 Plus, czujki dymu, ciepła i zalania, kamery z zapisem w domu |
 | Kominek | Wkład narożny BeF Feel 7 CL, powietrze z zewnątrz Ø120, spaliny Ø150 |
-| Ogród | Projekt E6 rev. K: tarasy, pergola, nasadzenia, nawadnianie z deszczówki 6 m³ |
+| Ogród | Projekt E6 rev. N: tarasy, pergola, nasadzenia, nawadnianie ze zbiornika deszczówki 5 m³ uzupełnianego ze studni |
 
 ## 3. Zasady wnętrz
 

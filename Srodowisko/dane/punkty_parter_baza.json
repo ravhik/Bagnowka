@@ -3084,13 +3084,13 @@
     "CAM01": [
       "1.15",
       "T",
-      50,
+      200,
       340,
       2600,
       "SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu)",
       "—",
       "C220",
-      "Kamera IP PoE, podjazd i brama.",
+      "Kamera IP PoE, podjazd i brama. Przewiert Ø do 20 mm między ścianą a trzpieniem T-0.1/1.",
       "RACK",
       "P-300",
       "ONVIF Profile S/T → NVR w RACK; zapis lokalny"
@@ -3126,7 +3126,7 @@
     "CAM04": [
       "1.07",
       "T",
-      17600,
+      17450,
       -17830,
       2600,
       "SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu)",
@@ -3178,6 +3178,34 @@
       "RACK",
       "rev2",
       "—"
+    ],
+    "CAM08": [
+      "1.04",
+      "T",
+      17450,
+      -3309,
+      2600,
+      "SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu)",
+      "—",
+      "C502",
+      "Kamera IP PoE, front: okno gabinetu, trawnik i dojście.",
+      "RACK",
+      "P-310",
+      "ONVIF Profile S/T → NVR w RACK; zapis lokalny"
+    ],
+    "CAM09": [
+      "1.14",
+      "T",
+      600,
+      -9900,
+      2600,
+      "SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu)",
+      "—",
+      "C503",
+      "Kamera IP PoE: okno kuchni O1, grill i kąt za pomieszczeniem technicznym.",
+      "RACK",
+      "P-310",
+      "ONVIF Profile S/T → NVR w RACK; zapis lokalny"
     ],
     "ISP01": [
       "1.14",
@@ -3264,31 +3292,17 @@
       "Auto-wyciszenie po 10 min braku obecności MW3"
     ],
     "AU04": [
-      "1.10",
+      "1.11",
       "T",
-      6180,
-      -13630,
-      2500,
+      5080,
+      -13660,
+      2550,
       "wzmacniacz strefowy AUDIO-1.14",
       "—",
       "C230",
-      "Głośnik, strefa 3, taras L.",
+      "Jedyny głośnik zewnętrzny, w belce pergoli przy domu, mono, IP65 (GL-P).",
       "AUDIO-1.14",
-      "rev2",
-      "gong furtki i drzwi (P-233)"
-    ],
-    "AU05": [
-      "1.10",
-      "T",
-      8410,
-      -13630,
-      2500,
-      "wzmacniacz strefowy AUDIO-1.14",
-      "—",
-      "C231",
-      "Głośnik, strefa 3, taras P.",
-      "AUDIO-1.14",
-      "rev2",
+      "P-311",
       "gong furtki i drzwi (P-233)"
     ],
     "WM": [
@@ -4324,20 +4338,6 @@
       "T1-04",
       "Temperatura i RH przy wlocie, drugie T przy wyrzucie, alarm lokalny",
       "RACK",
-      "T1 do uzgodnienia",
-      "—"
-    ],
-    "DOL": [
-      "1.14",
-      "G",
-      1620,
-      -9340,
-      1240,
-      "RG/IO1.DO03 przez separację",
-      "RG-Q18",
-      "C334",
-      "Dolewka z przerwą powietrzną przy ZD. Odpływ sezonowy ZS1 osobno",
-      "RG",
       "T1 do uzgodnienia",
       "—"
     ],

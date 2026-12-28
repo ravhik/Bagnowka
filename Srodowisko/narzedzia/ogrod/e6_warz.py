@@ -31,7 +31,7 @@ def access():
     obst = unary_union(G.RAISED + [G.STRAW, G.GREENH, G.COMPOST, G.FRUIT])
     rows = [("między skrzyniami warzywnymi", .55, gap), ("truskawki ↔ kompostownik (taczka)", .75, G.STRAW.distance(G.COMPOST) / 1000), ("skrzynie ↔ szklarnia", .55, min(r.distance(G.GREENH) for r in R) / 1000),
             ("pas techniczny przy szklarni (wejście, taczka)", 1.2, (G.GREENH.bounds[0] - G.TECH.bounds[0]) / 1000), ("właz zbiornika ZD ↔ najbliższa przeszkoda", .8, man.distance(obst) / 1000),
-            ("studzienka zaworów NAW ↔ pas borówek (od zach. i płn. wolna)", .4, Point(G.NAW).buffer(350).distance(obst) / 1000), ("szklarnia ↔ pas borówek", .45, G.GREENH.distance(G.FRUIT) / 1000), ("rozstaw borówek w rzędzie", 1.0, 1.1),
+            ("komora zaworów NAW ↔ pas borówek (od zach. i płn. wolna)", .4, G.NAW_BOX.distance(obst) / 1000), ("szklarnia ↔ pas borówek", .45, G.GREENH.distance(G.FRUIT) / 1000), ("rozstaw borówek w rzędzie", 1.0, 1.1),
             ("borówki: zasięg ręki od trawnika", .9, .71), ("skrzynia na truskawki: zasięg ręki od alejki", .8, .8)]
     return [(a, b, c, (c >= b - 1e-3) if "zasięg" not in a else c <= b + 1e-3) for a, b, c in rows]
 
@@ -88,7 +88,8 @@ def sheet_11():
     z.nets()
     z.line(Point(G.ZD_C).buffer(G.ZD_R, 32).exterior.coords, "W_OGR_FAKT", linetype="DASHED", ltscale=S * .25, lineweight=25)
     z.out(Point(G.ZD_C).buffer(300, 20), "W-OGR-MALA")
-    z.fill(box(G.NAW[0] - 300, G.NAW[1] - 200, G.NAW[0] + 300, G.NAW[1] + 200), (40, 40, 40))
+    z.fill(G.NAW_BOX, (40, 40, 40))
+    z.fill(Point(G.ST).buffer(300, 20), (40, 40, 40))
     z.frame()
     P = L.Placer(bounds=(*sh.m(24, 102), *sh.m(228, 384)), cell=600.0)
     s = G.STRAW.bounds

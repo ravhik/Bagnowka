@@ -22,7 +22,7 @@ def kable():
             if typ in ("—", "Peszel Ø50 z pilotem") or typ.startswith("H07RN"):   # przepust przy TV i klimatyzacja mają własne trasy
                 continue
             st = str(v.get("obwod")) + " " + str(v.get("ster"))
-            parter = "SATEL" in st or k.startswith("LAN") or k in ("AP03", "PN5", "UP-RP1", "ZRZUT-RP1")
+            parter = "SATEL" in st or k.startswith("LAN") or k in ("AP03", "CAM10", "PN5", "UP-RP1", "ZRZUT-RP1")
             for i in ids.split():
                 if i == "C336":                        # peszel od pieca do sterownika sauny, nie wchodzi do RP1
                     continue

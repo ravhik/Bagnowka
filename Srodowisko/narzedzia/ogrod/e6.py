@@ -31,7 +31,7 @@ from shapely.prepared import prep
 import src
 
 ZERO = 154.00
-REV, DATA = "M", "2026-12-28"          # rev. I: obrys budynku wg PW K, ściemnianie PWM, przepusty (KT-04…KT-16); rev. J: zasilacze LED wg reguły D2 domu; rev. K: bez winorośli i bez drzewa przed oknem 1.04 (P-224), preriowiec zamiast ostnicy (P-266); rev. L: oświetlenie włącz / wyłącz na 230 V, bez girlandy i opraw rabat (P-286)
+REV, DATA = "N", "2026-12-28"          # rev. I: obrys budynku wg PW K, ściemnianie PWM, przepusty (KT-04…KT-16); rev. J: zasilacze LED wg reguły D2 domu; rev. K: bez winorośli i bez drzewa przed oknem 1.04 (P-224), preriowiec zamiast ostnicy (P-266); rev. L: oświetlenie włącz / wyłącz na 230 V, bez girlandy i opraw rabat (P-286); rev. N: studnia, zbiornik 5 m³, sekcje w pętlach (P-308)
 PLOT_PTS = src.SITE["PLOT"]                    # NW, NE, SE, SW
 PLOT = Polygon(PLOT_PTS)
 NW, NE, SE, SW = PLOT_PTS
@@ -264,18 +264,23 @@ GW_HIGH = 152.40                        # wysoki poziom wody gruntowej: teren pi
 # ---------------------------------------------------------------- woda: linia ogrodowa (sieć) i deszczówka (pompa DZ-P)
 SO_OLD, SO = src.SITE["SO"], (400, -10120)
 SLUPKI = {  # słupki ogrodowe: gniazda + kran (decyzja inwestora) — wszystkie w rabacie lub żwirze, żaden na trawniku
-    "SL1": dict(xy=(-4150, 150), name="przy drewutni", sock="2 × 230 V (w tym stacja robota)", tap="ZO1", water="wodociąg"),
+    "SL1": dict(xy=(-4150, 150), name="przy drewutni", sock="2 × 230 V (w tym stacja robota)", tap=None, water=None),
     "SL2": dict(xy=(4000, -30550), name="przy placu zabaw (później palenisko)", sock="2 × 230 V", tap=None, water=None),
     "SL3": dict(xy=(100, -13610), name="przy grillu", sock="2 × 230 V + osobne gniazdo jacuzzi 16 A", tap="ZO2", water="wodociąg"),
-    "SL4": dict(xy=(15500, -26750), name="przy szklarni", sock="2 × 230 V + zasilanie szklarni", tap="ZO3", water="deszczówka"),
+    "SL4": dict(xy=(15500, -26750), name="przy szklarni", sock="2 × 230 V + zasilanie szklarni", tap="ZO3", water="studnia"),
 }
-NAW_OLD, NAW = src.SITE["NAW"], (16200, -26850)
+NAW_OLD, NAW = src.SITE["NAW"], (15750, -25750)     # rev. N: komora 80 × 120 obok zbiornika (do rev. M studzienka stała nad jego krawędzią)
+NAW_BOX = box(NAW[0] - 400, NAW[1] - 600, NAW[0] + 400, NAW[1] + 600)
 ZO_OLD = {"ZO1": (5200, 2600), "ZO2": (8200, -19300), "ZO3": (-3200, -11500)}
 ZO = {v["tap"]: v["xy"] for v in SLUPKI.values() if v["tap"]}
 GARDEN_OUT = (400, Y_114)
-GARDEN_LINES = [[GARDEN_OUT, SO], [(-800, -10120), (-800, -13610), (100, -13610)], [SO, (-1750, -10120), (-1750, 150), (-4150, 150)]]   # rev. F: pod chodnikiem, nie pod krzewem
-DOL_LINE = [(700, Y_114), (700, -10400),        # rev. I: x 0,00 → 0,70 (KT-10: x 0,00 biegło w murze SZ9)
-            (-2400, -10400), (-2400, -20000), (14200, -20000), (14200, -27500), (14850, -27500)]
+GARDEN_LINES = [[GARDEN_OUT, SO, (-800, -10120), (-800, -13610), (100, -13610)]]   # rev. N: tylko ZO2 przy grillu; kran przy drewutni usunięty (decyzja inwestora 28.12.2026)
+# rev. N (P-308): woda ogrodowa ze studni — kran ZO3 i uzupełnianie zbiornika; dolewka z domu (DOL) usunięta
+ST = (17300, -29450)                               # studnia wiercona, właz w żwirowej ścieżce warzywnika; miejsce potwierdza hydrogeolog
+ZD_V = 5.0                                         # m³ — pojemność zbiornika deszczówki (decyzja inwestora 28.12.2026; do rev. M 6 m³)
+WELL_LINES = [[ST, (17500, -29200), (17500, -26450), (NAW[0], -26450), NAW],        # studnia → komora NAW
+              [(NAW[0] + 150, NAW[1] - 600), (NAW[0] + 150, ZD_C[1] + 700)],          # zawór ZN → zbiornik
+              [(NAW[0] - 250, NAW[1] - 600), (SLUPKI["SL4"]["xy"][0], SLUPKI["SL4"]["xy"][1])]]   # → kran ZO3
 SEWER_OLD = [(11900, -4280), (12300, -3300), (12300, 3600), (17200, 3600)]
 SEWER = [(11900, -4280), (11900, -2700), (14000, -600), (14000, 3600), (17200, 3600)]   # 1,5 m od naroża skrzydła wsch., ≥ 1,0 m od lilaków (rev. F)
 
@@ -283,6 +288,7 @@ SEWER = [(11900, -4280), (11900, -2700), (14000, -600), (14000, 3600), (17200, 3
 CABLES = {  # trasy (rury osłonowe DVK w jednym wykopie, gł. 0,7–0,8 m)
     "K-Z": [(X_GW, -6500), (-2700, -6500), (-2700, 150), (-4150, 150)],      # rev. I: przepust y −7,00 → −6,50 (KT-10: styk SZ9 i SW01c), bliżej RG
     "K-P": [(-2700, -6500), (-2700, -20300), (13900, -20300), (13900, -26750), (15500, -26750)],
+    "K-ST": [(15500, -26750), (15500, -26550), (17600, -26550), (17600, -29250), ST],      # rev. N: pompa w studni
     "K-SL2": [(4000, -20300), (4000, -30550)],
     "K-SL3": [(X_GW, -6500), (-550, -6500), (-550, -13610), (100, -13610)],    # rev. I: z RG przez przepust K-Z w garażu (było: przez naroże SZ9/SZ19 w 1.14), dalej pod chodnikiem jak w rev. F
     "K-F": [(8600, Y_WN), (8600, -1900), (11700, -1900), (11700, 5450), (21000, 5450)],
@@ -302,7 +308,7 @@ EPTS = GN + [
     ("ROB", ((ROBOT.bounds[0] + ROBOT.bounds[2]) / 2, -650), "stacja robota koszącego, zasilana ze słupka SL1"),
     ("BW", (1600, 6890), "napęd bramy przesuwnej + fotokomórki"),
     ("FT/VD", (10055, 7270), "słupek furtki: zamek FT-Z, wideodomofon, wrzutnik LIST, podświetlany numer domu"), ("ZK/FO", (-4910, 6970), "złącze OSD i wejście światłowodu w słupku narożnym"),
-    ("SZ", (18800, 3600), "sonda poziomu szamba"), ("DZ-P", ZD_C, "pompa i pływak w zbiorniku deszczówki"), ("NAW", NAW, "6 elektrozaworów 24 V AC"),
+    ("SZ", (18800, 3600), "sonda poziomu szamba"), ("DZ-P", ZD_C, "pompa, sonda poziomu i pływak w zbiorniku deszczówki"), ("ST", ST, "pompa głębinowa w studni"), ("NAW", NAW, "6 elektrozaworów 24 V AC"),
     ("GRUNT", (9900, -20400), "czujnik wilgotności gruntu w środku trawnika, poza słońcem odbitym od szyb")]
 
 # ---------------------------------------------------------------- rośliny
@@ -691,6 +697,15 @@ DACH, SPLYW = 300.0, 0.95              # m² dachów i pergoli w rzucie, współ
 K_GRUNT = 5e-5                         # m/s — założenie dla piasku drobnego, potwierdzić próbą chłonności
 
 
+def well_check():
+    """Studnia ST: (opis, wymagane [m], jest [m], OK). 15 m od zbiornika szczelnego jak dla studni w WT § 31; pozostałe to założenia projektowe."""
+    p = Point(ST)
+    rows = [("zbiornik szczelny na ścieki", 15.0, p.distance(SZ_TANK)), ("sonda pompy ciepła, najbliższa", 6.0, min(math.dist(ST, q) for q in PROBES.values())),
+            ("ściana zbiornika deszczówki", 0.9, math.dist(ST, ZD_C) - ZD_R), ("budynek", 5.0, p.distance(BLD)), ("granica działki", 2.0, p.distance(PLOT.exterior)),
+            ("szklarnia", 0.6, p.distance(GREENH)), ("skrzynia warzywna", 0.3, min(p.distance(r) for r in RAISED))]
+    return [(n, d, v / 1000, v / 1000 >= d - 1e-6) for n, d, v in rows]
+
+
 def rain_store():
     """Przelew przy pełnym zbiorniku ZD: objętość do zmagazynowania [m³] dla deszczu 2-, 5- i 10-letniego (wzór Bogdanowicz–Stachy, region centralny) i pojemność RZ."""
     a = CRATES.area / 1e6
@@ -707,17 +722,17 @@ def k12_check():
             "solanka (nowa trasa)": unary_union([LineString(p) for p in BRINE]),
             "kanalizacja deszczowa": unary_union([LineString(p) for p in [RAIN_A, RAIN_B] + RAIN_BR[:-1]]),
             "kanalizacja sanitarna": LineString(SEWER), "linia ogrodowa": unary_union([LineString(p) for p in GARDEN_LINES]),
-            "dolewka DOL": LineString(DOL_LINE), "kable": unary_union([LineString(p) for p in CABLES.values()]),
+            "woda ze studni": unary_union([LineString(p) for p in WELL_LINES]), "kable": unary_union([LineString(p) for p in CABLES.values()]),
             "zbiornik ZD": Point(*ZD_C).buffer(ZD_R), "pole rozsączające RZ": CRATES, "zbiornik szczelny": SZ_TANK}
     rows = []
     for code, p, tid in TREES:
         for nm, g in nets.items():
-            lim = 3.0 if nm not in ("kable", "dolewka DOL", "linia ogrodowa") else 1.5
+            lim = 3.0 if nm not in ("kable", "woda ze studni", "linia ogrodowa") else 1.5
             d = Point(p).distance(g) / 1000
             if d < lim:
                 if nm == "kable":
                     act = "rura osłonowa DVK wystarczy" if d >= 0.5 else "PRZENIEŚĆ"
-                elif nm in ("linia ogrodowa", "dolewka DOL"):
+                elif nm in ("linia ogrodowa", "woda ze studni"):
                     act = "OK — rura PE zgrzewana, bez złączy przy drzewie" if d >= 0.8 else "PRZENIEŚĆ"
                 elif nm in ("kanalizacja deszczowa", "kanalizacja sanitarna"):
                     act = "OK (≥ 2,5 m), bez bariery" if d >= 2.5 else ("rura PE zgrzewana (bez kielichów) na odcinku przy drzewie — zamiast bariery" if d >= 1.5 else "PRZENIEŚĆ")
@@ -726,7 +741,7 @@ def k12_check():
                 rows.append((f"{tid} {PLANTS[code][1]}", nm, d, act))
     # żywopłot: sieci, instalacje z dostępem serwisowym, drzewa, stopa prefabrykatu oporowego
     hz = HEDGE_POLY
-    for nm, dmin in (("pole rozsączające RZ", 2.5), ("zbiornik ZD", 2.5), ("kanalizacja deszczowa", 2.0), ("solanka (nowa trasa)", 3.0), ("kable", 0.5), ("dolewka DOL", 2.0)):
+    for nm, dmin in (("pole rozsączające RZ", 2.5), ("zbiornik ZD", 2.5), ("kanalizacja deszczowa", 2.0), ("solanka (nowa trasa)", 3.0), ("kable", 0.5), ("woda ze studni", 2.0)):
         d = hz.distance(nets[nm]) / 1000
         rows.append(("żywopłot świerkowy (lico)", nm, d, f"OK (≥ {dmin:.1f} m), nic pod żywopłotem".replace(".", ",", 1) if d >= dmin else "PRZENIEŚĆ"))
     d = min(hz.distance(Point(p)) for c, p, t in TREES if c == "D1") / 1000
@@ -758,7 +773,7 @@ def k12_check():
     add(Point(SLUPKI["SL1"]["xy"]).buffer(150), "słupek SL1", nets["przyłącze wody (x = −3,5)"], "przyłącze wody", 0.4, "OK", "PRZENIEŚĆ")
     add(Point(SLUPKI["SL3"]["xy"]).buffer(150), "słupek SL3", nets["solanka (nowa trasa)"], "solanka", 0.7, "OK", "PRZENIEŚĆ")
     add(GRILL_HOT, "korpus grilla (butla w szafce)", Point(SLUPKI["SL3"]["xy"]), "słupek z gniazdami SL3", 0.5, "OK", "PRZENIEŚĆ")
-    for nm in ("solanka (nowa trasa)", "kanalizacja deszczowa", "linia ogrodowa", "dolewka DOL"):
+    for nm in ("solanka (nowa trasa)", "kanalizacja deszczowa", "linia ogrodowa", "woda ze studni"):
         add(TUB_FIELD, "pole pod jacuzzi", nets[nm], nm, 0.3, "OK — nic pod jacuzzi", "PRZENIEŚĆ")
     add(ROBOT, "stacja robota w rabacie zach.", nets["przyłącze wody (x = −3,5)"], "przyłącze wody", 0.2, "OK (stacja na kotwach 10 cm)", "PRZENIEŚĆ")
     add(ROBOT, "stacja robota w rabacie zach.", Point(SLUPKI["SL1"]["xy"]).buffer(130), "słupek SL1 z kranem", 0.2, "OK", "PRZENIEŚĆ")
@@ -942,14 +957,14 @@ ELEMENTS = [  # nr, opis, wymiary, materiał/uwagi, punkt odniesienia (xy)
     (26, "Gaj: 3 brzozy 'Doorenbos' w dywanie seslerii, preriowca i szałwii (arkusz E6-10)", "2,5 m zach., 2,6 m płd.", "ściany z żywopłotu świerkowego; tło placu i paleniska", (-3500, -28200)),
     (27, "Rabata wsch. 1,5 m: trzy moduły miskant – hortensje – kosodrzewina na seslerii", "1,5 m", "bez drzew przy ślepej ścianie sypialni", (xE(-9000) - 900, -8900)),
     (28, "Rabata frontowa: 2 graby 'Frans Fontaine', grupa 'Limelight', śmiałek", "1,8 m", "przerwa w osi włazu szamba", (18800, 6350)),
-    (29, "Zbiornik deszczówki 6 m³ pod pasem technicznym; właz, zawory i słupek w żwirze", "Ø 2,2 m", "przelew do skrzynek rozsączających pod trawnikiem", ZD_C),
+    (29, "Zbiornik deszczówki 5 m³ pod pasem technicznym, uzupełniany ze studni; właz, komora zaworów i słupek w żwirze", "Ø 2,2 m", "przelew do skrzynek rozsączających pod trawnikiem", ZD_C),
     (30, "Zbiornik szczelny 10 m³ (PW IS), właz Ø 600 w trawniku", "3,2 × 2,8 m", "wąż wozu nad ogrodzeniem w osi włazu (4 m)", (18800, 3600)),
     (31, "Wyspa przy furtce: grab kolumnowy, grupa 'Strong Annabelle', lawenda wzdłuż podjazdu", "2,6 × 5,3 m", "lawenda na żwirowym wale, bez podlewania", (7700, 3600)),
     (32, "Rabata płd.: miskant, 'Limelight', szałwia i sesleria na tle żywopłotu (arkusz E6-09)", "gł. 2,2 i 3,0 m", "główny widok z salonu, jadalni i tarasu", (8050, -30300)),
     (33, "Drewutnia 4,0 mp (sezon kominka)", "2,2 × 1,2 m, h 2,2", "tył i boki ażurowe, dach zielony", ((ZG_WOOD.bounds[0] + ZG_WOOD.bounds[2]) / 2, 3650)),
     (34, "Domek gospodarczy: narzędzia, kosiarka, zimą robot i poduchy", "2,05 × 1,2 m, h 2,2", "drzwi dwuskrzydłowe 1,4 m, półki; jak drewutnia", ((ZG_TOOLS.bounds[0] + ZG_TOOLS.bounds[2]) / 2, 1525)),
     (35, "Stacja robota koszącego w rabacie, wyjazd wprost na trawnik", "0,75 × 0,8 m", "zasilanie ze słupka SL1", ((ROBOT.bounds[0] + ROBOT.bounds[2]) / 2, -650)),
-    (36, "Słupki SL1–SL4: gniazda, krany przy SL1, SL3, SL4 (arkusz E6-06)", "h 0,60", "stal RAL 7024, w rabatach i żwirze", SLUPKI["SL2"]["xy"]),
+    (36, "Słupki SL1–SL4: gniazda, krany przy SL3 i SL4 (arkusz E6-06)", "h 0,60", "stal RAL 7024, w rabatach i żwirze", SLUPKI["SL2"]["xy"]),
     (37, "Dziedziniec wejściowy: świdośliwa 'Obelisk' na tle ślepej ściany garażu, śmiałek darniowy", "1,7 × 2,5 m", "reflektor rzuca cień korony na ścianę", (8950, -300)),
     (38, "Aleja przy dojściu: grupy 'Strong Annabelle', przy furtce pary kosodrzewiny 'Mops', brzeg ze śmiałka; 2 niskie słupki", "obie strony", "arkusz E6-07", (12750, 3120)),
     (40, "Donice mrozoodporne na krawędzi tarasu: kosodrzewina 'Mops' + lawenda", "3 szt. 50 × 50 × 60", "z zasobnikiem wody; kompozyt betonowy grafit", POTS[0]),

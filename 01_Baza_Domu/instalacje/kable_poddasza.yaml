@@ -8,6 +8,7 @@ srednice:                                 # szerokość × wysokość, mm; warto
   "YDYp 4×1,5": [13, 5.5]
   "U/UTP Cat.6": [6.5, 6.5]
   "U/UTP kat.6": [6.5, 6.5]
+  "U/UTP Cat.6 PE żel": [7, 7]           # CAM10, P-310
   "YTKSY 2×2×0,8": [6.5, 6.5]
   "YTKSY 2×2×0,5": [5.5, 5.5]
   "YTDY 6×0,5": [5, 5]

@@ -162,7 +162,8 @@ class Zone:
             self.line(path, "W_OGR_FAKT", true_color=tc((200, 30, 30)), linetype="DASHDOT", ltscale=PL.S * .15)
         for path in [G.RAIN_A, G.RAIN_B, G.RAIN_OVER] + G.RAIN_BR:
             self.line(path, "W_OGR_FAKT", true_color=tc((60, 150, 60)), linetype="DASHED", ltscale=PL.S * .25, lineweight=25)
-        self.line(G.DOL_LINE, "W_OGR_FAKT", true_color=tc((90, 160, 230)), linetype="DASHED2", ltscale=PL.S * .2)
+        for q in G.WELL_LINES:
+            self.line(q, "W_OGR_FAKT", true_color=tc((90, 160, 230)), linetype="DASHED2", ltscale=PL.S * .2)
         for path in G.BRINE:
             self.line(path, "W_OGR_FAKT", true_color=tc((0, 150, 180)), linetype="DASHED", ltscale=PL.S * .25, lineweight=25)
         self.line(G.CRATES.exterior.coords, "W_OGR_FAKT", true_color=tc((60, 150, 60)), linetype="DASHED", ltscale=PL.S * .25, lineweight=25)

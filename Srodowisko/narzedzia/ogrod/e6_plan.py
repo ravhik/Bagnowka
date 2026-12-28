@@ -884,7 +884,7 @@ def sec_geoms():
 def sheet_03():
     MODE[0] = "pale"
     doc, msp, sh = new_sheet("E6-03", "Sondy pompy ciepła i sieci w ogrodzie",
-                             "Sondy wg kryteriów PW IS S-01 • deszczówka do zbiornika przy szklarni • woda do kranów • trasy kabli • szare: położenia z PW IS do zmiany")
+                             "Sondy wg kryteriów PW IS S-01 • deszczówka do zbiornika przy szklarni • studnia • woda do kranów • trasy kabli • szare: położenia z PW IS do zmiany")
     draw_base(msp, sh, textures=False)
     draw_structures(msp)
     draw_fences(msp)
@@ -920,7 +920,11 @@ def sheet_03():
     for path in G.GARDEN_LINES:
         ol(msp, path, "W-OGR-WODA", close=False, linetype="Continuous", true_color=tc((40, 70, 210)), lineweight=35)
     ol(msp, [(G.WATER_X, G.YN), (G.WATER_X, -8900), (-340, -8900)], "W-OGR-WODA", close=False, linetype="DASHED", ltscale=S * 0.3, true_color=tc((40, 70, 210)))
-    ol(msp, G.DOL_LINE, "W-OGR-WODA", close=False, linetype="DASHED2", ltscale=S * 0.3, true_color=tc((90, 160, 230)), lineweight=25)
+    for path in G.WELL_LINES:                                # rev. N: studnia → komora NAW → zbiornik i kran ZO3
+        ol(msp, path, "W-OGR-WODA", close=False, linetype="Continuous", true_color=tc((90, 160, 230)), lineweight=35)
+    fill(msp, G.NAW_BOX, (190, 215, 245), raw=True)
+    ol(msp, G.NAW_BOX, "W-OGR-WODA", true_color=tc((40, 70, 210)), lineweight=35)
+    disc_fill(msp, G.ST, 300, (40, 70, 210), raw=True)
     ol(msp, G.SEWER, "W-OGR-DESZCZ", close=False, linetype="Continuous", true_color=tc((150, 90, 40)), lineweight=35)
     for k, path in G.CABLES.items():
         ol(msp, path, "W-OGR-ELEKTR", close=False, linetype="DASHDOT", ltscale=S * 0.2, true_color=tc((200, 30, 30)), lineweight=25)
@@ -936,8 +940,9 @@ def sheet_03():
         label(msp, P, [(f"{k}", 1.8, "OPIS-WB"), (f"({fz(xy[0] / 1000, 2)}; {fz(xy[1] / 1000, 2)})", 1.5, "OPIS-W")], xy, r=0.5 * S, prefer=[(1, 1), (-1, 1)])
     for k, xy in G.PROBES_OLD.items():
         label(msp, P, [(f"{k} PW IS", 1.4, "OPIS-W")], xy, r=0.5 * S, prefer=[(1, -1), (-1, -1)], color=8)
-    label(msp, P, [("NAW", 1.6, "OPIS-WB")], G.NAW, r=0.5 * S)
-    label(msp, P, [("ZD zbiornik deszczówki 6 m³", 1.6, "OPIS-WB")], (G.ZD_C[0] - 700, G.ZD_C[1] - 700), r=0.4 * S, prefer=[(-1, 0), (-1, -1)])
+    label(msp, P, [("NAW komora: zawory, filtry", 1.6, "OPIS-WB")], G.NAW, r=0.5 * S)
+    label(msp, P, [("ST studnia", 1.8, "OPIS-WB"), (f"({fz(G.ST[0] / 1000, 2)}; {fz(G.ST[1] / 1000, 2)})", 1.5, "OPIS-W")], G.ST, r=0.5 * S, prefer=[(1, -1), (1, 0)], color=5)
+    label(msp, P, [("ZD zbiornik deszczówki 5 m³", 1.6, "OPIS-WB")], (G.ZD_C[0] - 700, G.ZD_C[1] - 700), r=0.4 * S, prefer=[(-1, 0), (-1, -1)])
     label(msp, P, [("RZ skrzynki rozsączające 9,0 × 2,0 × 0,42", 1.5, "OPIS-WB")], (9200, -26900), r=0.3 * S, prefer=[(-1, 1), (0, 1)])
     label(msp, P, [("RZ wg rev. F", 1.4, "OPIS-W")], (9800, -30300), r=0.3 * S, prefer=[(0, -1), (1, -1)], color=8)
     label(msp, P, [("żywopłot: ≥ 2,8 m od RZ, nic pod nim", 1.4, "OPIS-WB")], (6000, G.yS(6000) + 675), r=0.3 * S, prefer=[(0, 0), (0, 1)], leader=False)
@@ -946,7 +951,6 @@ def sheet_03():
     label(msp, P, [("solanka 6 × PE100-RC 40 do kolektora w 1.14", 1.5, "OPIS-W")], (6400, -22600), r=0.3 * S, prefer=[(0, -1), (0, 1)])
     label(msp, P, [("kolektor wschodni Ø160", 1.5, "OPIS-W")], (18900, -8000), r=0.3 * S, prefer=[(-1, 0), (1, 0)])
     label(msp, P, [("kolektor zachodni Ø160", 1.5, "OPIS-W")], (-2100, -13000), r=0.3 * S, prefer=[(-1, 0), (1, 0)])
-    label(msp, P, [("dolewka DOL z sieci", 1.5, "OPIS-W")], (8500, -20000), r=0.3 * S, prefer=[(0, 1), (0, -1)])
     label(msp, P, [("trasa kabli", 1.5, "OPIS-W")], (11800, -20300), r=0.3 * S, prefer=[(0, -1), (0, 1)])
     label(msp, P, [("SO", 1.5, "OPIS-WB")], G.SO, r=0.3 * S)
     label(msp, P, [("przyłącze wody", 1.4, "OPIS-W")], (G.WATER_X, -4500), r=0.3 * S, prefer=[(-1, 0), (1, 0)])
@@ -972,15 +976,16 @@ def sheet_03():
     y = sh.para(f"Rowy solanki: {fz(o, 1)} → {fz(n, 1)} m. Zbiornik stoi przy szklarni: właz, zawory NAW i słupek SL4 są w żwirowym pasie technicznym, "
                 "nie w trawniku. Rury spustowe z garażu idą pod chodnikiem, połączeniem z podjazdem i pod dojściem — z dala od świdośliwy na dziedzińcu. Rev. G: drenaż RZ przesunięty o 1,8 m na północ, żeby korzenie żywopłotu i hortensji go nie zarosły; słupek SL2 z kablem 0,8 m na północ, przed żywopłot.", 322, y - 1.5, 1.4, 84, "S-OPISY") - 1
     leg = [((0, 120, 160), "sonda + strefa r = 4 m (bez fundamentów i drzew)"), ((0, 150, 180), "solanka, gł. 1,2–1,4 m"), ((60, 160, 60), "kanalizacja deszczowa, zbiornik ZD, drenaż RZ"),
-           ((40, 70, 210), "woda: linia ogrodowa do kranów ZO1 i ZO2, przyłącze"), ((90, 160, 230), "dolewka DOL z sieci do zbiornika"), ((150, 90, 40), "kanalizacja do zbiornika szczelnego"),
+           ((40, 70, 210), "woda z domu: linia do kranu ZO2, przyłącze"), ((90, 160, 230), "woda ze studni: zbiornik ZD i kran ZO3"), ((150, 90, 40), "kanalizacja do zbiornika szczelnego"),
            ((200, 30, 30), "kable w rurach osłonowych, słupki SL"), ((150, 150, 150), "położenia wg PW IS — do zmiany (rejestr WS)")]
     legend(sh, msp, 322, y - 1, leg, "LEGENDA")
     table(sh, 22, 148, [("Zasady", 208)], [
         ("Strefy sond: w promieniu 4 m tylko trawnik i nawierzchnie na nasypie bez ław; rury i kable ogrodowe płytko (do 0,8 m), ≥ 0,7 m od rur solanki lub z izolacją na skrzyżowaniu.",),
-        ("Korytarz zachodni (x −2,10…−2,70) i południowy (y −20,0…−20,3): deszczówka, dolewka i kable w jednym szerokim wykopie, skrzyżowania z solanką pod kątem prostym.",),
-        ("Kolejność robót: sondy i rowy solanki → kanalizacja deszczowa i ZD → woda, dolewka, rury osłonowe kabli → podmurówka oporowa → nasyp → rury nawadniania → taras i nawierzchnie → nasadzenia.",),
+        ("Korytarz zachodni (x −2,10…−2,70) i południowy (y −20,0…−20,3): deszczówka i kable w jednym szerokim wykopie, skrzyżowania z solanką pod kątem prostym.",),
+        ("Kolejność robót: sondy i rowy solanki → studnia → kanalizacja deszczowa i ZD → woda, rury osłonowe kabli → podmurówka oporowa → nasyp → rury nawadniania → taras i nawierzchnie → nasadzenia.",),
         ("Drzewa a rury: bez ekranów korzeniowych. Przy odległości 1,5–2,5 m od pnia rura deszczowa z PE zgrzewanego doczołowo (bez kielichów, przez które wrastają korzenie), dalej zwykła PVC.",),
         ("Zbiornik ZD: sprawdzić na wypór (woda gruntowa powyżej dna) — płyta kotwiąca i pasy wg producenta. Przy przykryciu rur < 0,8 m izolacja XPS 5 cm nad rurą.",),
+        ("Studnia ST: " + ", ".join(f"{n} {fz(j, 1)} m (≥ {fz(d, 1)})" for n, d, j, _ in G.well_check()) + ". Miejsce i głębokość potwierdza hydrogeolog; wiercić przed zbiornikiem i szklarnią.",),
     ], h=1.4, title="ZASADY")
     path = src.OUT / "E6-03.dxf"
     import wlib as _wl
@@ -1024,11 +1029,13 @@ def sheet_05():
     for h in hs:
         disc_fill(msp, h["xy"], 150, SEC_LINE[h["sec"]], raw=True)
         msp.add_circle(h["xy"], 150, dxfattribs={"layer": "W-OGR-NAWADN", "true_color": tc((0, 0, 0))})
-    fill(msp, box(G.NAW[0] - 350, G.NAW[1] - 250, G.NAW[0] + 350, G.NAW[1] + 250), (0, 80, 160), raw=True)
+    fill(msp, G.NAW_BOX, (0, 80, 160), raw=True)
+    disc_fill(msp, G.ST, 250, (90, 160, 230), raw=True)
     P = make_placer(sh)
     for h in hs:
         P.add_obstacle(h["xy"][0] - 160, h["xy"][1] - 160, h["xy"][0] + 160, h["xy"][1] + 160)
-    label(msp, P, [("NAW: 6 zaworów", 1.7, "OPIS-WB")], G.NAW, r=0.6 * S, prefer=[(1, 1), (1, 0)])
+    label(msp, P, [("NAW: 6 zaworów, filtry", 1.7, "OPIS-WB")], G.NAW, r=0.6 * S, prefer=[(1, 1), (1, 0)])
+    label(msp, P, [("ST studnia", 1.7, "OPIS-WB")], G.ST, r=0.5 * S, prefer=[(1, -1), (1, 0)])
     label(msp, P, [("ZD + pompa DZ-P", 1.7, "OPIS-WB")], G.ZD_C, r=0.6 * S, prefer=[(1, -1), (-1, 0)])
     for k, xy in (("S1", (-2600, -6500)), ("S1", (4200, -22300)), ("S2", (13600, -22300)), ("S2", (16800, 1000)), ("S2", (19800, -9000)),
                   ("S3", (-3500, -27200)), ("S3", (G.xW(-6000) + 700, -6000)), ("S3", (10400, -30500)), ("S3", (G.xE(-14000) - 800, -14000)), ("S3", (16400, 6200)),
@@ -1052,18 +1059,21 @@ def sheet_05():
     rows = [(f"{m}, łuk {a}°", n, f"{fz(min(rr(m, a)), 1)}–{fz(max(rr(m, a)), 1)}" if min(rr(m, a)) != max(rr(m, a)) else fz(rr(m, a)[0], 1)) for (m, a), n in sorted(cn.items())]
     y = table(sh, 322, y - 1, [("Dysza (Hunter MP Rotator lub równoważna)", 52), ("szt.", 12), ("zasięg m", 20)], rows, h=1.35, title="ZRASZACZE WYNURZALNE 10 cm (2,8 bar)")
     d, days, mins = NW_.water_day(secs)
-    for t in [f"Woda: w szczycie lata ok. {fz(d, 1)} m³ na dobę, zbiornik 6 m³ starcza na ok. {fz(days, 1)} dnia; potem dolewka DOL z sieci.",
+    rz = {r["sec"]: r["rozrzut"] for r in secs if r["rozrzut"] is not None}
+    ro = {s: max(v.values()) - min(v.values()) for s, v in ((s, NW_.siec(s, hs, True)[0]) for s in rz)}
+    for t in [f"Woda: w szczycie lata ok. {fz(d, 1)} m³ na dobę, zbiornik 5 m³ starcza na ok. {fz(days, 1)} dnia; potem uzupełnia go studnia. Woda z domu nie trafia do nawadniania.",
+              f"Zamknięte pętle: woda dochodzi do każdego zraszacza z dwóch stron. Różnica ciśnienia w sekcji S1 {fz(rz['S1'], 2)} bar, S2 {fz(rz['S2'], 2)} bar (rura zasilana z jednej strony: {fz(ro['S1'], 2)} i {fz(ro['S2'], 2)} bar). Do tego głowice z regulatorem 2,8 bar.",
               f"Pompa DZ-P: {fz(NW_.PUMP_Q, 1)} m³/h przy {fz(NW_.PUMP_H, 1)} bar lub więcej, elektroniczna kontrola przepływu, filtr dyskowy 120 mesh za pompą, sekcje pracują po kolei.",
               f"Godziny: start 3:30, ok. {fz(mins)} min na dobę — koniec przed świtem, trawa schnie rano.",
               "Czujnik GRUNT i prognoza deszczu wstrzymują S1–S5, sekcja S6 (szklarnia, skrzynie) pracuje zawsze; ilość wody zmienia się z pogodą (HA), nie na sztywno.",
-              "Zima: przyłącze sprężarki w studzience NAW, przedmuchanie 2–3 bar sekcja po sekcji.",
+              "Jesień: wyłączyć sezon, spuścić wodę w komorze NAW, przedmuchać pętle 2–3 bar, wyjąć filtry i pompę ze zbiornika; w zbiorniku zostawić 1/3 wody (wypór). Wiosna: czyszczenie zbiornika i filtrów, płukanie pętli, próba sekcji.",
               "Wszystkie zraszacze stoją na krawędziach i w narożnikach trawnika, 5–6 cm od krawędzi, równo z darnią — na środku trawnika nie ma żadnego.",
-              "Dlaczego 6 sekcji: jedna linia dla wszystkich rabat dawałaby szałwii i preriowcowi 21 mm na tydzień zamiast 7–8, a drzewom i żywopłotowi za płytko i za krótko. Pompa zostaje ta sama; dochodzą 2 elektrozawory.",
+              "Dlaczego 6 sekcji: jedna linia dla wszystkich rabat dawałaby szałwii i preriowcowi 21 mm na tydzień zamiast 7–8, a drzewom i żywopłotowi za płytko i za krótko.",
               f"S4 bierze tylko {fz(next(r['q'] for r in secs if r['sec'] == 'S4'), 2)} m³/h — otwierać ją razem z S5. Dla S6 naczynie przeponowe 24 l przy pompie.",
-              "Rabata przed kuchnią: zaworek ręczny na linii S3. Borówki: osobny zawór ręczny i tylko deszczówka. Donice: zasobnik wody, dolewanie z kranu ZO2."]:
+              "Rabata przed kuchnią: zaworek ręczny na linii S3. Borówki: osobny zawór ręczny; woda ze studni bywa twarda, więc raz w roku sprawdzić pH. Donice: zasobnik wody, dolewanie z kranu ZO2."]:
         y = sh.para("• " + t, 322, y - 1.2, 1.4, 84, "S-OPISY")
     table(sh, 22, 148, [("Rury i zasady montażu", 208)], [
-        ("Wszystkie sekcje zaczynają się w studzience NAW w żwirze przy szklarni: PE 32 do sekcji (S2: pierwsze 25 m PE 40), PE 25 do zraszaczy, gł. 0,30 m, pod nawierzchniami w rurze osłonowej Ø 75.",),
+        ("Wszystkie sekcje zaczynają się w komorze NAW w żwirze przy szklarni. Każda jest pętlą z PE 32, gł. 0,30 m; zraszacze wprost na pętli, na przegubach. Pod podjazdem i nawierzchniami rura osłonowa Ø 75, ułożona przed kostką.",),
         ("Dysze rotacyjne mają ten sam opad przy każdym łuku i zasięgu (ok. 10 mm/h przy rozstawie równym zasięgowi), więc w jednej sekcji mogą pracować różne łuki. Wolny opad wsiąka bez kałuż.",),
         ("Pasy przy garażu (2,4 m) i przy sypialni (2,2 m): dwa rzędy zraszaczy na mijankę co ok. 4,2 m, łuki od ściany i od chodnika — woda nie trafia na elewację, taras ani do sąsiada.",),
         ("S3 rabaty: 1,6 l/h co 40 cm, rzędy co 50 cm pod ściółką. S4 sucholubne: 1,0 l/h co 40 cm, po dwóch sezonach tylko w suszę. Lawenda przy podjeździe bez podlewania.",),
@@ -1080,7 +1090,7 @@ def sheet_06():
     MODE[0] = "pale"
     n_ = len(O.PTS)
     doc, msp, sh = new_sheet("E6-06", "Oświetlenie, gniazda i krany",
-                             f"{n_} {'oprawy' if n_ % 10 in (2, 3, 4) and n_ % 100 not in (12, 13, 14) else 'opraw'} i {len(O.LINES)} linii LED, 2700 K • świecą drzewa, dojścia i taras; rabaty bez opraw • 4 słupki, 3 krany, 5 gniazd na elewacji")
+                             f"{n_} {'oprawy' if n_ % 10 in (2, 3, 4) and n_ % 100 not in (12, 13, 14) else 'opraw'} i {len(O.LINES)} linii LED, 2700 K • świecą drzewa, dojścia i taras; rabaty bez opraw • 4 słupki, 2 krany, 5 gniazd na elewacji")
     draw_base(msp, sh, textures=False)
     draw_structures(msp, under=False)
     draw_fences(msp)
@@ -1162,7 +1172,7 @@ def sheet_06():
     sys.path.append(str(Path(__file__).resolve().parents[1] / "pt2"))
     import kamery                                           # rev. M (P-300): kamery i Wi-Fi na elewacji, położenia z bazy punktów domu
     pk, kam = kamery.dane()
-    for k, pole in {**kam["pola"], "AP04": None}.items():
+    for k, pole in {**kam["pola"], "AP04": None}.items():      # CAM10 wisi na ścianie piętra, nad garażem
         xy = tuple(pk[k][2:4])
         fill(msp, box(xy[0] - 90, xy[1] - 90, xy[0] + 90, xy[1] + 90), (20, 90, 160), raw=True)
         for da in (-0.5, 0.5) if pole else ():
@@ -1200,7 +1210,7 @@ def sheet_06():
     y = table(sh, 322, y - 1, [("Zasilanie W19: 3 fazy, puszka IP65 w belce przy domu", 84)], [
         (f"L1: silniki dachu (3 moduły); obok puszka LZ-PG: dwa zasilacze 24 V IP67 po {next(z['Pn'] for z in O.zasilacze() if z['zasilacz'] == 'LZ-PG1')} W (PG1, PG3) i zaciski 230 V dla PG2 i EL3; kabel YDY 7×1,5 z RG — klawisz KL-T i HA",),
         ("L2: rolety ZIP: zachód (przy jacuzzi) i dwa moduły od południa; moduł przy kanapie zostaje otwarty na ogród, kabel w rezerwie",),
-        ("L3: promiennik 2 kW na belce między stołem a kanapą (x 5,70)",), ("2 głośniki w belce przy domu, skierowane na taras (kabel 2 × 2,5 do salonu)",),
+        ("L3: promiennik 2 kW na belce między stołem a kanapą (x 5,70)",), ("1 głośnik w belce przy domu, skierowany na taras (kabel C230 do wzmacniacza w 1.14)",),
         ("wiatr lub deszcz: czujnik i sterownik producenta pergoli zwija rolety i ustawia lamele; dach, rolety i promiennik z pilota",)], h=1.35, title="PERGOLA")
     table(sh, 22, 148, [("Zasady", 208)], [
         ("Najjaśniejsze są pnie brzóz (300 lm), potem graby i świdośliwa (200 lm). Rabaty, trawnik, żywopłot i grab F3 zostają ciemne. Do miejsc na oprawy rabat (OG2, OG5) prowadzą puste rury z pilotem.",),
@@ -1208,7 +1218,7 @@ def sheet_06():
         (f"Równowaga: z salonu widać {len(O.ring()[0][1])} punktów światła, odstępy {min(O.ring()[0][2]):.0f}–{max(O.ring()[0][2]):.0f}° (największa przerwa celowo przy kompostowniku). Chodnik przy garażu dostaje z grzybków OG6 tylko światło orientacyjne (ok. 0,1 lx); jeśli będzie za ciemno, wystarczy dołożyć jedną oprawę nad oknem garażu.",),
         ("Bez ściemniania: każdą grupę włącza przekaźnik boneIO w RG. Kinkiety, słupki, grzybki, reflektory frontu i stołu oraz lampa szklarni to oprawy 230 V z zasilaczem w środku. Taśmy LED i reflektory drzew przy słupkach mają zasilacz 24 V obok, w dostępnym miejscu: garaż, komory SL2 i SL3, puszka przy W19. Obwody RG-Q12 i RG-Q42 z RCD 30 mA, w gruncie YKY w rurach DVK.",),
         ("Jacuzzi: osobne gniazdo 16 A w słupku SL3, 2,16 m od brzegu (poza strefą 1), RCD 30 mA. Spód belek pergoli na 2,55 m — oprawy i silniki powyżej strefy 1 (2,50 m); w module z jacuzzi tylko taśma 24 V.",),
-        ("Krany ZO1 i ZO2 z wodociągu (ZO2 także do napełniania jacuzzi), spuszczane na zimę przez SO. Kran ZO3 przy szklarni: deszczówka, tabliczka „woda nie do picia”.",),
+        ("Kran ZO2 przy grillu z wodociągu, za podlicznikiem ogrodowym (także do jacuzzi), spuszczany na zimę przez SO. Kran ZO3 przy szklarni ze studni, tabliczka „woda nie do picia”. Trzeci kran, ZG-BR, jest w garażu.",),
     ], h=1.4, title="ZASADY")
     path = src.OUT / "E6-06.dxf"
     import wlib as _wl

@@ -103,9 +103,8 @@ def model():
     pts.update({("EPTS", k): p for k, p in epts.items()})
     pts.update({("ZO", k): p for k, p in G.ZO.items()})
     pts.update({("PROBES", k): p for k, p in G.PROBES.items()})
-    for nm in ("W19", "GARDEN_OUT", "SO", "NAW", "ZD_C", "SOL_IN", "COLL"):
+    for nm in ("W19", "GARDEN_OUT", "SO", "NAW", "ZD_C", "SOL_IN", "COLL", "ST"):
         pts[(nm, None)] = getattr(G, nm)
-    pts[("DOL_LINE", None)] = G.DOL_LINE[0]
     pts[("SEWER", None)] = G.SEWER[0]
     pts[("CRATES", None)] = tuple(round(v) for v in G.CRATES.centroid.coords[0])
     pts[("SZ_TANK", None)] = tuple(round(v) for v in G.SZ_TANK.centroid.coords[0])
@@ -116,7 +115,7 @@ def model():
     pr, pp = G.probe_check()
     return dict(G=G, O=O, pts=pts, lamps={l["id"]: l for l in O.PTS}, cables=G.CABLES, trench=G.trench_len,
                 groups=O.GROUPS, gpower=O.group_power(), min_scene=min_sc, sections={r["sec"]: r for r in secs},
-                probes=pr, probe_pairs=pp, bld=G.BLD, acz=G.ACZ.bounds, slupki=G.SLUPKI,
+                probes=pr, probe_pairs=pp, studnia=G.well_check(), bld=G.BLD, acz=G.ACZ.bounds, slupki=G.SLUPKI,
                 kable230={r["kabel"]: r for r in O.zasilanie_230v()}, zasilacze={z["zasilacz"]: z for z in O.zasilacze()}, wyj=O.WYJ,
                 klawisz=O.KLAWISZ, rho=O.RHO, du_max=O.DU_MAX, zero=G.ZERO, rev=G.REV)
 
@@ -261,17 +260,20 @@ def kontrole(T, M=None):
     # --- KT-02 nawadnianie
     zle = [f"{s}: baza q {v['q']} / p {v['p']} ≠ model {M['sections'][s]['q']:.2f} / {M['sections'][s]['need']:.1f}"
            for s, v in W["nawadnianie"].items() if s not in M["sections"] or abs(M["sections"][s]["q"] - v["q"]) > 0.005 or abs(M["sections"][s]["need"] - v["p"]) > 0.05]
+    zle += [f"studnia: {n} {j:.1f} m < {d} m" for n, d, j, ok_ in M["studnia"] if not ok_]
+    zle += [f"{s}: różnica ciśnienia {r['rozrzut']:.2f} bar > 0,10" for s, r in M["sections"].items() if (r["rozrzut"] or 0) > 0.1]
     zle += [f"sekcja {s} modelu nie ma w bazie" for s in M["sections"] if s not in W["nawadnianie"]]
     qmax = max(v["q"] for v in W["nawadnianie"].values())
     pmax = max(v["p"] for v in W["nawadnianie"].values())
     pomp = W["pompa_DZ-P"]
     pok = qmax <= pomp["q_m3h"] and pmax <= pomp["p_bar"]
-    add("KT-02", "Nawadnianie: sekcje bazy = model; największa sekcja w zasięgu pompy DZ-P", "OK" if not zle and pok else "NIE",
+    add("KT-02", "Nawadnianie: sekcje bazy = model; największa sekcja w zasięgu pompy DZ-P; odległości studni; pętle", "OK" if not zle and pok else "NIE",
         ("; ".join(zle) + " " if zle else "") + f"{len(W['nawadnianie'])} sekcji; max {_n(qmax, 2)} m³/h przy {_n(pmax)} bar ≤ pompa {_n(pomp['q_m3h'])} m³/h / {_n(pomp['p_bar'])} bar"
         + ("" if pok else " — PRZEKROCZONE"), "projektant IS (dobór pompy)" if not pok or zle else "—")
 
     # --- KT-03 obwody w rejestrze rev2
     rev2 = {r["Obwód"]: r for r in csv.DictReader(open(F_OBWODY, encoding="utf-8-sig"), delimiter=";")}
+    nowe = _yaml(D_BAZA / "instalacje" / "elektryka_sh.yaml")["obwody_nowe"]
     uzyte = {}
     for sec in ("punkty", "oswietlenie_grupy"):
         for k, v in E[sec].items():
@@ -279,8 +281,8 @@ def kontrole(T, M=None):
                 if o not in ("—", "WLZ"):
                     uzyte.setdefault(o, []).append(k)
     uzyte.setdefault(T["klimatyzacja"]["AC-Z"]["obwod"], []).append("AC-Z")
-    brak = sorted(o for o in uzyte if o not in rev2)
-    add("KT-03", "Obwody terenu istnieją w rejestrze obwodów rev2 (Obwody.csv)", "OK" if not brak else "NIE",
+    brak = sorted(o for o in uzyte if o not in rev2 and o not in nowe)
+    add("KT-03", "Obwody terenu istnieją w rejestrze obwodów rev2 (Obwody.csv) albo w obwody_nowe", "OK" if not brak else "NIE",
         f"{len(uzyte)} obwodów: " + ", ".join(sorted(uzyte)) if not brak else "brak w rev2: " + ", ".join(brak), "projektant WE" if brak else "—")
 
     # --- KT-04 numeracja obwodów PT02 ↔ rev2
@@ -345,10 +347,10 @@ def kontrole(T, M=None):
     wk = _yaml(D_BAZA / "instalacje" / "wod_kan.yaml").get("sanitarne", {})
     zr = {k: v for k, v in wk.items() if "ogr" in str(v.get("opis", "")).lower()}
     wyj = W["punkty"]["WYJ-OG"]
-    ok = wyj.get("zasilanie") in zr and zr[wyj["zasilanie"]]["pom"] == wyj["pom"] and W["punkty"]["DOL"]["pom"] == wyj["pom"]
-    add("KT-08", "Linia ogrodowa i dolewka ZD wychodzą z pomieszczenia, w którym wod_kan.yaml ma zawór „wyjście ogród”", "OK" if ok else "NIE",
-        f"WYJ-OG i DOL — pom. {wyj['pom']}; wod_kan.yaml: " + (", ".join(f"{k} ({v['pom']}, {v['opis']})" for k, v in zr.items()) or "brak zaworu dla ogrodu"),
-        "projektant IS" if not ok else "—", ids=["WYJ-OG", "DOL"])
+    ok = wyj.get("zasilanie") in zr and zr[wyj["zasilanie"]]["pom"] == wyj["pom"] and "DOL" not in W["punkty"]
+    add("KT-08", "Linia do kranu ZO2 wychodzi z pomieszczenia z zaworem „wyjście ogród”; zbiornik ZD bez wody z domu (P-308)", "OK" if ok else "NIE",
+        f"WYJ-OG — pom. {wyj['pom']}; wod_kan.yaml: " + (", ".join(f"{k} ({v['pom']}, {v['opis']})" for k, v in zr.items()) or "brak zaworu dla ogrodu"),
+        "projektant IS" if not ok else "—", ids=["WYJ-OG"])
 
     # --- KT-09 kanalizacja sanitarna z pionu KS1
     ks = W["punkty"]["KS-ZB"]
