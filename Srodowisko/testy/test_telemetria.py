@@ -111,3 +111,34 @@ def test_obecnosc():
 def test_bez_bramek():
     for k, s in [(k, v[5]) for k, v in P.items()] + [(k, v.get('ster')) for k, v in PODD.items()]:
         assert not re.search(r'\bGW-', str(s)), (k, s)
+
+
+def test_kamery_i_swiatlo_ogrodu():
+    """P-300…P-302: kamery widzą wejście i taras, przewierty pod wieńcem, każda grupa światła ma sposób włączania."""
+    import copy
+    import kamery
+    p, k = kamery.dane()
+    assert kamery.kontrola(p, k)[0] == []
+    zle = copy.deepcopy(p)
+    zle["CAM02"][2:5] = [17820, -3400, 2800]                 # położenie sprzed P-300
+    e = " ".join(kamery.kontrola(zle, k)[0])
+    assert "drzwi wejściowe" in e and "wieniec" in e and "licu" in e
+    import e6_osw as O
+    import teren_dom as TD
+    T, _ = TD.wczytaj()
+    s = T["elektryka"]["oswietlenie_sterowanie"]
+    uzyte = {g for v in (s["samo"], s["ruch"], s["brama"]) for g in v["grupy"]} | {g for v in s["KL-T"].values() for g in v}
+    assert uzyte == set(O.GROUPS)
+    sc = {n: set(d) for n, _, d in O.SCENES}
+    assert set(s["samo"]["grupy"]) == sc["Zmierzch"] and set(s["ruch"]["grupy"]) == sc["Noc"] and set(s["brama"]["grupy"]) == sc["Powrót"]
+    assert all(set(s["KL-T"][n]) == sc[n] for n in ("Kolacja", "Ogród", "Przyjęcie"))
+    assert tuple(p["PIR09"][2:4]) == tuple(O.CZUJKA["xy"]) and s["ruch"]["czujka"] == O.CZUJKA["id"]
+
+
+def test_deszczowka_i_pompa():
+    """P-305, P-306: skrzynki mieszczą deszcz 5-letni przy pełnym zbiorniku, pompa ma 0,5 bar zapasu."""
+    import e6
+    import e6_naw
+    potrzeba, pojemnosc = e6.rain_store()
+    assert pojemnosc >= potrzeba[5]
+    assert all(r["ok"] for r in e6_naw.sections()[0])

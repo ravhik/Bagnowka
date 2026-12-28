@@ -2,10 +2,11 @@
 
 > Wygenerowano automatycznie przez `scal_dom.py` z centralnej bazy domu (`01_Baza_Domu/instalacje/`). **Nie edytuj tego pliku ręcznie.**
 
-## 1. Elektryka, oświetlenie i Smart Home (26 punktów)
+## 1. Elektryka, oświetlenie i Smart Home (28 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
-| `CAM02` | T | 17820, -3400, 2800 | SUFIT | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, strefa wejścia. |
+| `CAM02` | T | 13440, -4200, 2150 | E | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE we wnęce wejściowej, na ścianie bocznej pod podsufitką: drzwi, podest, dojście, furtka. |
+| `CAM03` | T | 18150, -4100, 2600 | W | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, wzdłuż ściany wschodniej: okna 1.04, 1.05 i 1.06. |
 | `CZ11` | K | 16700, -5600, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / Z87 → INT-IORS → IO1.DI12 | Czujnik ruchu SATEL AQUA S 24 V na uchwycie, soczewka kurtynowa, pole zwrócone na podłogę: podłoga przy boku kanapy → LN01. Linia SATEL bez funkcji alarmu |
 | `DET09` | T | 14800, -6250, 2800 | SUFIT | SATEL | — (SATEL) / Z42 | Czujka dymu optyczna nad wnęką drukarki (≥ 1 m od nawiewu, ≥ 0,5 m od ścian i oprawy) • Czujka SATEL TSD-1, tryb dym |
 | `G1` | L | 15770, -5569, 2800 | SUFIT | RPral | RPral-Q01 / DIM2.O1 (SW1 ← IO1.DO06) | Oprawa centralna Ø 600, ściemniana, 3000 K, ≥ 5000 lm (puszka w stropie przed betonowaniem) |
@@ -29,6 +30,7 @@
 | `LN01` | L | 15094, -7354, 300 | N | RPral | RPral-Q01 / IO1.DO07 | Oprawa nocna dopuszkowa w jednej ramce z GN53 — podłoga przy drzwiach (puszka z przegrodą, opis dwóch obwodów) |
 | `N1` | K | 17625, -4700, 2450 | W | RPral | RPral-Q09 / IO3.DO01 ZAŁ / DO02 KIER | Zasilanie żaluzji fasadowej O3 — puszka nad nadprożem przy ościeżu płn. |
 | `N2` | K | 14540, -3784, 2450 | S | RPral | RPral-Q09 / IO3.DO03 ZAŁ / DO04 KIER | Zasilanie żaluzji fasadowej O4 — puszka nad nadprożem przy ościeżu zach. (nad blendą witryny) |
+| `PIR09` | T | 14150, -3309, 2400 | S | SATEL | — (SATEL) / Z93 → INT-IORS → RG/IO1.DI15 | Czujka ruchu zewnętrzna SATEL OPAL Plus: dojście i podest, tylko światło (P-301) |
 | `TH08` | H | 15308, -7354, 1100 | N | RPral | — (SELV 24 V z PS24) / RPral/IO2 RS-485 | Czujnik CO2/RH/T (NDIR) Modbus RTU 24 V w ramce RM2, skrajne pole od kanapy (P-281) — kilka godzin pracy, wideorozmowy |
 | `TS04` | H | 15236, -7354, 1100 | N | LS02 | — (24 V z LS) / → LS02 strefa Z1 (sterujący) | Czujnik temperatury strefy LS02.Z1 w ramce RM2 obok KL3-ROL (P-281; ściana wewn. od komunikacji 1.02, z dala od drukarki, komputera i słońca) |
 
@@ -46,7 +48,7 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 |---|---|---|---|---|---|
 | `N-1.04` | Nawiew | 60 | 2 szt. | 15150, -4800 | Przed oknem O4, 0,99 m od oprawy G1, strumień na szybę; otwór Ø150 w płycie przed betonowaniem (P-164, IS-1.04) |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. L (2 punkty)
+## 5. Połączenia z terenem i ogrodem — E6 rev. M (2 punkty)
 > Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
 
 | ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |

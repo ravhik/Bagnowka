@@ -2,11 +2,10 @@
 
 > Wygenerowano automatycznie przez `scal_dom.py` z centralnej bazy domu (`01_Baza_Domu/instalacje/`). **Nie edytuj tego pliku ręcznie.**
 
-## 1. Elektryka, oświetlenie i Smart Home (25 punktów)
+## 1. Elektryka, oświetlenie i Smart Home (24 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
 | `AU03` | T | 16980, -10250, 2660 | SUFIT | AUDIO-1.14 | — / wzmacniacz strefowy RACK 1.14 (AirPlay 2 / Spotify Connect) | Głośnik sufitowy stereo-single IP65 z backboxem akustycznym w suficie GK nad prysznicem (sterowanie z telefonu) |
-| `CAM03` | T | 17910, -9970, 2800 | SUFIT | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, bok wschodni. |
 | `GN-WC` | G | 17515, -9169, 760 | W | RPral | RPral-Q10 / — | Dyskretne gniazdo 2P+Z + USB-C IP44 z klapką NA PÓŁNOCNYM BOKU przedścianki WC (niewidoczne z frontu Geberitu!, h+76 tuż za rogiem przy półeczce tel. w ściennym uchwycie papieru na Gebericie, strefa 3) |
 | `GN50a` | G | 15820, -7740, 1150 | S | RPral | RPral-Q10 / — | 2×2P+Z IP44 UKRYTE od spodu szafki lustrzanej — strona LEWA (strefa 3) |
 | `GN50b` | G | 17420, -7740, 1150 | S | RPral | RPral-Q10 / — | 2×2P+Z IP44 UKRYTE od spodu szafki lustrzanej — strona PRAWA (strefa 3) |
@@ -50,7 +49,7 @@
 |---|---|---|---|---|---|
 | `W-1.05` | Wywiew | 60 | 2 szt. | 16150, -9480 | Wywiew łazienki bezpośrednio przed wejściem do kabiny 181×110 (≥500 mm od opraw i MW3) |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. L (2 punkty)
+## 5. Połączenia z terenem i ogrodem — E6 rev. M (2 punkty)
 > Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
 
 | ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |

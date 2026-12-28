@@ -91,11 +91,14 @@ CARE = [("II (druga połowa)", "ścięcie miskanta, śmiałka i preriowca, wycze
         ("XI", "przedmuchanie 6 sekcji sprężarką; robot i jacuzzi do garażu"), ("XII–I", "strząsanie mokrego śniegu z żywopłotu i kosodrzewin; trawy i hortensje zostają nieścięte")]
 HOURS = [("cięcie żywopłotu (2 × w roku)", 6), ("trawy, hortensje, byliny", 12), ("odchwaszczanie (od 3. roku)", 14), ("owoce i warzywnik (bez zbiorów)", 18), ("nawadnianie, robot, oświetlenie", 6), ("jesień i zima", 6)]
 
-CHANGES = [  # rejestr rev. K → L: (co, było, jest, dlaczego, arkusz)
+CHANGES = [  # rejestr rev. K → M: (co, było, jest, dlaczego, arkusz)
     ("Sterowanie światłem", "12 grup ściemnianych, 3 moduły PWM, wzmacniacze przy zasilaczach", "10 grup włącz / wyłącz na przekaźnikach RG/IO1", "decyzja inwestora 28.12.2026 (P-286): oprawy z własnymi zasilaczami, boneIO tylko włącza obwody", "E6-06"),
     ("Zasilanie opraw", "zasilacz 240 W w RG i lokalne ze wzmacniaczem PWM, sygnał Cat.6", "oprawy 230 V z zasilaczem w środku; przy taśmach i drzewach mały zasilacz 24 V obok", "mniej urządzeń, wymiana bez ingerencji w rozdzielnicę", "E6-06, E6-04"),
     ("Strumienie opraw", "450–300 lm i taśmy 400–700 lm/m, używane po 5–60 %", "300–100 lm i taśmy 200–350 lm/m", "bez ściemniania pełna moc ma dawać to samo wieczorne światło", "E6-06"),
     ("Pergola", "taśma w dwóch belkach na jednym kanale i girlanda", "każda belka osobno, bez girlandy", "jedna belka na co dzień, dwie na przyjęcie; girlanda powielała taśmę", "E6-04, E6-06"),
     ("Hortensje i trawy", "6 reflektorów i 3 grzybki", "bez opraw, puste rury z pilotem do tych miejsc", "decyzja inwestora: dołożyć później, jeśli będzie za ciemno", "E6-06"),
     ("Szklarnia", "taśma 24 V 3,2 m ze słupka SL4", "zwykła oprawa IP65 230 V, włączana razem z drzewami", "tańszy sposób, bez osobnego zasilacza", "E6-06"),
+    ("Włączanie światła (rev. M)", "sceny na ruch bez czujki", "czujka PIR09 przy wejściu, zmierzch liczony w module, klawisz „Ogród” zamiast „Jacuzzi”", "P-301, P-302: każde światło ma ustalony sposób włączania", "E6-06"),
+    ("Drenaż deszczówki (rev. M)", "5,2 × 2,0 × 0,12 m, ok. 1,2 m³", "9,0 × 2,0 × 0,42 m, 7,2 m³", "P-305: poprzedni nie mieścił ulewy przy pełnym zbiorniku", "E6-03"),
+    ("Pompa deszczówki (rev. M)", "2,5 m³/h przy 4,2 bar", "2,5 m³/h przy co najmniej 4,8 bar, naczynie 24 l", "P-306: zapas dla sekcji S2 i mały przepływ S6", "E6-05"),
 ]

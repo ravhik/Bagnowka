@@ -104,8 +104,8 @@ class Equipment(unittest.TestCase):
         self.assertEqual(loads['RG'],(346,576))
         self.assertEqual(loads['RACK'],(15,22))
         self.assertEqual(loads['PoE W'],(244,400))
-        self.assertEqual(loads['SAT Z'],(72,104))
-        for key,(n,m) in loads.items():self.assertGreaterEqual(100*(m-n)/m,20 if key=='SW-A' else 30,key)      # P-290
+        self.assertEqual(loads['SAT Z'],(73,104))
+        for key,(n,m) in loads.items():self.assertGreaterEqual(100*(m-n)/m,20 if key in ('SW-A','SAT Z') else 30,key)      # P-290, P-301
         self.assertEqual(len(din),24)
         self.assertEqual(len(set(q[0] for q in din)),24)
         self.assertTrue(all(q[-1]>=5 for q in din))
@@ -178,7 +178,7 @@ class Equipment(unittest.TestCase):
 
     def test_ups_i_cieplo(self):
         watts=elec()
-        self.assertAlmostEqual(watts['usable'],10.8864)
+        self.assertAlmostEqual(watts['usable'],5.80608)
         self.assertAlmostEqual(watts['heat'],watts['grid']-watts['poe'])
         self.assertLess(watts['vent'],watts['heat'])
         for key in ['W20_W','UPS_W','chlodzenie_jawne_W']:

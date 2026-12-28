@@ -2,11 +2,10 @@
 
 > Wygenerowano automatycznie przez `scal_dom.py` z centralnej bazy domu (`01_Baza_Domu/instalacje/`). **Nie edytuj tego pliku ręcznie.**
 
-## 1. Elektryka, oświetlenie i Smart Home (30 punktów)
+## 1. Elektryka, oświetlenie i Smart Home (29 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
 | `AP01` | T | 10640, -11100, 2800 | SUFIT | RACK | — / SW-A PoE+; VLAN 10/20/30/50 (trunk) | Punkt dostępowy Wi-Fi PoE, jadalnia |
-| `AP04` | T | 7720, -13610, 1100 | N | RACK | — / SW-A PoE+ + SPD-ETH; VLAN 10/20/30/50 (trunk) | Punkt dostępowy Wi-Fi PoE, elewacja południowa nad P4. |
 | `AU04` | T | 6180, -13630, 2500 | SUFIT | AUDIO-1.14 | — / wzmacniacz strefowy AUDIO-1.14 | Głośnik, strefa 3, taras L. |
 | `AU05` | T | 8410, -13630, 2500 | SUFIT | AUDIO-1.14 | — / wzmacniacz strefowy AUDIO-1.14 | Głośnik, strefa 3, taras P. |
 | `GN17` | G | 6720, -9250, 750 | E | R-AUT | RA-Q05 / — | Stacja robota: gniazdo na przegrodzie, 35 cm od frontu, nad poziomem wody; osprzęt IP44 |
@@ -52,5 +51,5 @@
 |---|---|---|---|---|---|
 | `N-1.10` | Nawiew | 90 | 3 szt. | 7950, -10070 | Między J4a i J4b w pasie komunikacji (nie nad stołem) |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. L (0 punktów)
+## 5. Połączenia z terenem i ogrodem — E6 rev. M (0 punktów)
 _Brak przyłączy terenu w tym pomieszczeniu._

@@ -2,10 +2,11 @@
 
 > Wygenerowano automatycznie przez `scal_dom.py` z centralnej bazy domu (`01_Baza_Domu/instalacje/`). **Nie edytuj tego pliku ręcznie.**
 
-## 1. Elektryka, oświetlenie i Smart Home (27 punktów)
+## 1. Elektryka, oświetlenie i Smart Home (28 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
-| `CAM05` | T | 9030, -17660, 2800 | SUFIT | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, taras i ogród. |
+| `AP04` | T | 8800, -14200, 2350 | E | RACK | — / SW-A PoE+ + SPD-ETH; VLAN 10/20/30/50 (trunk) | Punkt dostępowy Wi-Fi PoE, ściana salonu pod pergolą. |
+| `CAM05` | T | 8800, -16900, 2350 | E | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE na ścianie salonu pod pergolą: taras, drzwi O6 i O7. Nagrywa tylko przy uzbrojonym alarmie. |
 | `DET06` | T | 10300, -15000, 2800 | SUFIT | SATEL | — (SATEL) / Z33 | Czujka dymu SATEL TSD-1, tryb dym, w osi lamp S1a, 2,7 m od wkładu |
 | `DET14` | T | 9275, -13335, 1500 | E | SATEL | — (SATEL) / Z60 | Czujka czadu SATEL DG-1 CO w osi nad klawiszami KL24, wysokość 1,5 m wg karty |
 | `GN14` | G | 13445, -14670, 300 | W | R-AUT | RA-Q04 / — | RTV: 4 × 2P+Z (ramka 4×) w szafce RTV |
@@ -47,7 +48,7 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 |---|---|---|---|---|---|
 | `N-1.09` | Nawiew | 90 | 3 szt. | 12300, -15060 | Oś strefy TV między S2a i S2b (≥450 mm od opraw) |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. L (3 punkty)
+## 5. Połączenia z terenem i ogrodem — E6 rev. M (3 punkty)
 > Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
 
 | ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |

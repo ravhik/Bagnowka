@@ -32,5 +32,5 @@
 |---|---|---|---|---|---|
 | `W-1.08` | Wywiew | 40 | 2 szt. | 12600, -10700 | Wywiew WC gościnnego |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. L (0 punktów)
+## 5. Połączenia z terenem i ogrodem — E6 rev. M (0 punktów)
 _Brak przyłączy terenu w tym pomieszczeniu._

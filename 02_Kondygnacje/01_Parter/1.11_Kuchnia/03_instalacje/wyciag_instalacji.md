@@ -54,15 +54,15 @@
 | `KN-1.11` | Kompensacja okapu | 400 | 1 szt. | 2635, -12830 | Kompensacja okapu Ø160 w ścianie zach. h +2450 z przepustnicą PP-OK i blokadą kominka TK01 (Z-7) |
 | `W-1.11` | Wywiew | 80 | 3 szt. | 4200, -10800 | Wywiew kuchni, 3 kanały 51×132. Razem ze spiżarnią 130 m³/h jak w PW IS (P-237); opary znad płyty zabiera okap |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. L (8 punktów)
+## 5. Połączenia z terenem i ogrodem — E6 rev. M (8 punktów)
 > Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
 
 | ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |
 |---|---|---|---|---|---|---|---|
 | `GN-T` | elektryka | gniazdo na elewacji | 5080, -13660 | 1100 | RG-Q08 | filar między drzwiami kuchni O7 i HS jadalni O6, w polu lameli, nad skrzynią-siedziskiem: podwójne IP44 | — |
-| `W19` | elektryka | zasilanie pergoli 3F | 5080, -13660 | 2500 | RG-Q07, RG-Q12 | puszka IP65 3F pod belką pergoli: L1 silniki dachu; L2 rolety ZIP; L3 promiennik 2 kW; przewód wiatru/deszczu z WS02. Rev. L: obok W19 puszka LZ-PG — dwa zasilacze 24 V IP67 po 40 W (PG1, PG3) i zaciski 230 V dla PG2 i EL3; z RG przez ten sam przepust YDY 7×1,5 (K23-PG) | — |
+| `W19` | elektryka | zasilanie pergoli 3F | 5080, -13660 | 2500 | RG-Q07, RG-Q12 | puszka IP65 3F pod belką pergoli: L1 silniki dachu; L2 rolety ZIP; L3 promiennik 2 kW; czujnik wiatru i deszczu w komplecie z pergolą (P-304). Rev. L: obok W19 puszka LZ-PG — dwa zasilacze 24 V IP67 po 40 W (PG1, PG3) i zaciski 230 V dla PG2 i EL3; z RG przez ten sam przepust YDY 7×1,5 (K23-PG) | — |
 | `GL-P` | elektryka | głośniki pergoli 2 szt. | 5080, -13660 | 2550 | — | 2 głośniki w belce pergoli przy domu, skierowane na taras; kabel głośnikowy 2 × 2,5 mm² do salonu 1.09 przez przepust przy W19 (decyzja inwestora) | — |
-| `KL-T` | elektryka | klawisz scen oświetlenia ogrodu (4 pola) | 4620, -13660 | 1100 | — | filar między drzwiami kuchni O7 i HS jadalni O6, na lewo od GN-T: Kolacja, Jacuzzi, Przyjęcie, wyłącz; Simon 55 Line w wersji zewnętrznej IP44 (do potwierdzenia u producenta); L1 — bez LAN i HA, wejścia i wyjścia w RG/IO1 | — |
+| `KL-T` | elektryka | klawisz scen oświetlenia ogrodu (4 pola) | 4620, -13660 | 1100 | — | filar między drzwiami kuchni O7 i HS jadalni O6, na lewo od GN-T: Kolacja, Ogród, Przyjęcie, wyłącz; Simon 55 Line w wersji zewnętrznej IP44 (do potwierdzenia u producenta); L1 — bez LAN i HA, wejścia i wyjścia w RG/IO1 | — |
 | `EL3` | oświetlenie | kinkiet ogrodu, grupa EL | 5080, -13660 | 2000 | RG-Q12 | lamele tarasu głównego między drzwiami kuchni a HS jadalni, nad GN-T | — |
 | `PG2` | oświetlenie | grupa PG2: reflektory stołu (6,0 W) | — | — | RG-Q12 | oprawy 230 V, RG/IO1.DO06, kabel K23-PG; PG2.1, PG2.2 | — |
 | `PG1` | oświetlenie | grupa PG1: LED pergoli, belka od domu (24,0 W) | — | — | RG-Q12 | LZ-PG1, RG/IO1.DO13, kabel K23-PG; LED w belce płn., 10,0 m | — |

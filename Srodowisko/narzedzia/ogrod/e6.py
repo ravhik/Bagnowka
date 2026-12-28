@@ -31,7 +31,7 @@ from shapely.prepared import prep
 import src
 
 ZERO = 154.00
-REV, DATA = "L", "2026-12-28"          # rev. I: obrys budynku wg PW K, ściemnianie PWM, przepusty (KT-04…KT-16); rev. J: zasilacze LED wg reguły D2 domu; rev. K: bez winorośli i bez drzewa przed oknem 1.04 (P-224), preriowiec zamiast ostnicy (P-266); rev. L: oświetlenie włącz / wyłącz na 230 V, bez girlandy i opraw rabat (P-286)
+REV, DATA = "M", "2026-12-28"          # rev. I: obrys budynku wg PW K, ściemnianie PWM, przepusty (KT-04…KT-16); rev. J: zasilacze LED wg reguły D2 domu; rev. K: bez winorośli i bez drzewa przed oknem 1.04 (P-224), preriowiec zamiast ostnicy (P-266); rev. L: oświetlenie włącz / wyłącz na 230 V, bez girlandy i opraw rabat (P-286)
 PLOT_PTS = src.SITE["PLOT"]                    # NW, NE, SE, SW
 PLOT = Polygon(PLOT_PTS)
 NW, NE, SE, SW = PLOT_PTS
@@ -194,7 +194,7 @@ ACZ = box(X_E2, -10850, X_E2 + 350, -9950)             # jednostka zewn. klimaty
 SZ_TANK = box(18800 - 1600, 3600 - 1400, 18800 + 1600, 3600 + 1400)
 ZD_C, ZD_R = (15900, -27900), 1100                 # zbiornik deszczówki przy szklarni, właz w pasie technicznym (WS)
 ZD_C_OLD = tuple(src.SITE["RAIN_TANK"]["c"])
-CRATES = box(8400, -28500, 13600, -26500)          # RZ: płaski drenaż 5,2 × 2,0 m (przelew ZD) pod trawnikiem; rev. G: 1,8 m na płn., z dala od korzeni żywopłotu
+CRATES = box(4600, -28500, 13600, -26500)          # RZ: skrzynki 9,0 × 2,0 × 0,42 m (P-305; dawniej 5,2 × 2,0 × 0,12) — przelew ZD pod trawnikiem; rev. G: 1,8 m na płn., z dala od korzeni żywopłotu
 CRATES_F = box(8800, -30300, 14000, -28300)        # położenie w rev. F (do rejestru zmian)
 CRATES_OLD = box(*src.SITE["CRATES"])
 WATER_X = src.SITE["WATER_X"]
@@ -686,6 +686,21 @@ def rain_levels():
                 total=trench_len([RAIN_A, RAIN_B] + RAIN_BR), total_old=trench_len(RAIN_OLD), cover=153.90 - inlet - 0.16)
 
 
+RZ_H, RZ_PUST = 0.42, 0.95             # wysokość skrzynek [m] i udział pustki
+DACH, SPLYW = 300.0, 0.95              # m² dachów i pergoli w rzucie, współczynnik spływu
+K_GRUNT = 5e-5                         # m/s — założenie dla piasku drobnego, potwierdzić próbą chłonności
+
+
+def rain_store():
+    """Przelew przy pełnym zbiorniku ZD: objętość do zmagazynowania [m³] dla deszczu 2-, 5- i 10-letniego (wzór Bogdanowicz–Stachy, region centralny) i pojemność RZ."""
+    a = CRATES.area / 1e6
+    out = {}
+    for lat in (2, 5, 10):
+        h = lambda t: 1.42 * t ** 0.33 + (4.693 * math.log(t + 1) - 1.249) * (-math.log(1 / lat)) ** 0.584      # mm w t minut
+        out[lat] = max(DACH * SPLYW * h(t) / 1000 - a * 0.5 * K_GRUNT * t * 60 for t in (15, 30, 60, 90, 120))
+    return out, a * RZ_H * RZ_PUST
+
+
 def k12_check():
     """Kolizje K12: drzewa ↔ rury i zbiorniki, ZG ↔ przyłącze wody, plac zabaw ↔ sieci, jacuzzi ↔ gniazda, słupy pergoli ↔ sieci, słupki."""
     nets = {"przyłącze wody (x = −3,5)": LineString([(WATER_X, YN), (WATER_X, -8900), (-340, -8900)]),
@@ -927,7 +942,7 @@ ELEMENTS = [  # nr, opis, wymiary, materiał/uwagi, punkt odniesienia (xy)
     (26, "Gaj: 3 brzozy 'Doorenbos' w dywanie seslerii, preriowca i szałwii (arkusz E6-10)", "2,5 m zach., 2,6 m płd.", "ściany z żywopłotu świerkowego; tło placu i paleniska", (-3500, -28200)),
     (27, "Rabata wsch. 1,5 m: trzy moduły miskant – hortensje – kosodrzewina na seslerii", "1,5 m", "bez drzew przy ślepej ścianie sypialni", (xE(-9000) - 900, -8900)),
     (28, "Rabata frontowa: 2 graby 'Frans Fontaine', grupa 'Limelight', śmiałek", "1,8 m", "przerwa w osi włazu szamba", (18800, 6350)),
-    (29, "Zbiornik deszczówki 6 m³ pod pasem technicznym; właz, zawory i słupek w żwirze", "Ø 2,2 m", "przelew do płaskiego drenażu pod trawnikiem", ZD_C),
+    (29, "Zbiornik deszczówki 6 m³ pod pasem technicznym; właz, zawory i słupek w żwirze", "Ø 2,2 m", "przelew do skrzynek rozsączających pod trawnikiem", ZD_C),
     (30, "Zbiornik szczelny 10 m³ (PW IS), właz Ø 600 w trawniku", "3,2 × 2,8 m", "wąż wozu nad ogrodzeniem w osi włazu (4 m)", (18800, 3600)),
     (31, "Wyspa przy furtce: grab kolumnowy, grupa 'Strong Annabelle', lawenda wzdłuż podjazdu", "2,6 × 5,3 m", "lawenda na żwirowym wale, bez podlewania", (7700, 3600)),
     (32, "Rabata płd.: miskant, 'Limelight', szałwia i sesleria na tle żywopłotu (arkusz E6-09)", "gł. 2,2 i 3,0 m", "główny widok z salonu, jadalni i tarasu", (8050, -30300)),

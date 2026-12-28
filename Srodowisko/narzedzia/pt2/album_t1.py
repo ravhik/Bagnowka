@@ -293,7 +293,7 @@ def electrical():
         ('Synology RS422+   /   U9',
          'Krótka obudowa 1U z czterema kieszeniami, zasilana z UPS. Przewody C203 i C204 do biurka w 1.04. Dwa kolejne są przy TV. Osobny komputer na SSD dla HA i MQTT. Kopię danych oraz konfiguracji trzymać także offline poza domem i próbnie ją odtworzyć.'),
         ('Monitoring   /   U7–8',
-         'CAM01–06 na zewnątrz i CAM07 w garażu. NVR z ONVIF S/T i dwoma dyskami, np. 2 × 16 TB w RAID 1. Przy 4 Mbit/s na kamerę przez 30 dni potrzeba 9,07 TB. Z narzutem 10,89 TB. Zapewnić przynajmniej 12 TB użytecznie i zmierzyć zapis po zmroku.'),
+         'CAM01–06 na zewnątrz i CAM07 w garażu. NVR z ONVIF S/T i dwoma dyskami, np. 2 × 8 TB w RAID 1. Siedem kamer i domofon, 4 Mbit/s przez 14 dni: 4,84 TB, z narzutem 5,81 TB. Zapewnić przynajmniej 7 TB użytecznie i zmierzyć zapis po zmroku.'),
         ('Multiroom   /   U12–17',
          'AU01–02 kuchnia stereo, AU03 łazienka z sygnałem mono na jednym kanale, AU04–05 taras stereo. Nie łączyć końcówek mocy. Strefy 4 i 5 zostają w 2.07. Amplituner kina w salonie pracuje lokalnie, niezależnie od tych pięciu stref.')],limit=709,fs=12.85)
     details(right,245,half,[

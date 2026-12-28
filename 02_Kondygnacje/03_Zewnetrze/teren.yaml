@@ -6,11 +6,12 @@ strefa: '3'
 kod: ZEW
 nazwa: Teren i ogród — zagospodarowanie działki
 kondygnacja: Zewnętrze
-status: E6_REV_K_ZAAKCEPTOWANY
+status: E6_REV_M_UKLAD_ZAAKCEPTOWANY_W_REV_K
 opracowanie:
   etap: E6 — koncepcja ogrodu (architektura krajobrazu, mała architektura, nawadnianie, oświetlenie, sieci w gruncie)
-  rewizja: L
-  data: '2026-12-27'
+  rewizja: M
+  data: '2026-12-28'
+  zmiany_rev_M: "audyt instalacji 28.12.2026 (P-301…P-307): czujka PIR09 i tabela sterowania światłem, skrzynki RZ 7,2 m³, pompa DZ-P 4,8 bar z naczyniem 24 l, program wody; układ ogrodu bez zmian"
   zmiany_rev_L: "decyzja inwestora z 28.12.2026 (P-286): oświetlenie włącz / wyłącz, oprawy z własnymi zasilaczami, bez modułów PWM, girlandy i opraw hortensji i traw (puste rury), szklarnia zwykłą oprawą 230 V"
   zmiany_rev_K: "decyzje inwestora z 26 i 27.12.2026 (P-224, P-266): bez winorośli i szpaleru, bez drzewa przed oknem 1.04, preriowiec różnołuskowy zamiast ostnicy, rabata wsch. domknięta miskantem i hortensjami; plany na A0 1:50, pismo ≥ 1,8 mm; nowe wizualizacje z domem wg PW K"
   zmiany_rev_J: "zasilacze LED ogrodu wg reguły D2 domu (decyzja inwestora 2026-12-18: bez grubych przewodów do opraw) — zasilacze lokalne IP67 ze wzmacniaczem PWM w słupkach SL2–SL4 i przy pergoli, z RG tylko sygnał Cat.6 i 230 V; z RG zasilacz ZAS-G1 tylko dla opraw przy domu, frontu i rabaty zach. (kable ≤ 4×1,5)"
@@ -71,7 +72,10 @@ decyzje_inwestora:                  # zapis z uwag do rev. A–H (2026-12-11 …
 do_potwierdzenia:                   # sprawy otwarte rev. K — kto potwierdza
   - {temat: "Nawiezienie ogrodu (+0,4–0,6 m przy granicach) — zgoda projektanta PB, odpływ wody na działki sąsiednie (art. 234 Prawa wodnego)", kto: projektant PB}
   - {temat: "Nośność i fundamenty pergoli, płyty pod jacuzzi, podmurówki oporowej — nie liczone w E6", kto: konstruktor}
-  - {temat: "Pompa DZ-P przy małym przepływie sekcji S4 (ok. 0,1 m³/h) — S4 razem z S5 albo zbiornik przeponowy", kto: projektant IS}
+  - {temat: "Pompa DZ-P: model o co najmniej 4,8 bar przy 2,5 m³/h, naczynie 24 l; próba chłonności gruntu dla RZ (przyjęto 5·10⁻⁵ m/s)", kto: projektant IS}
   - {temat: "Badanie gleby (pH, poziom wody gruntowej) przed zamówieniem roślin", kto: inwestor / wykonawca}
   - {temat: "Klawisz KL-T: Simon 55 Line w wersji zewnętrznej IP44 — potwierdzić u producenta; oprawy 230 V i zasilacze 24 V (20–40 W) — wybór modeli; prąd rozruchu zasilaczy na stykach RG/IO1", kto: projektant WE / SH}
   - {temat: "Sceny ogrodu w ESPHome modułu RG/IO1 — do wykonania przed montażem", kto: projektant SH}
+  - {temat: "Pergola: sterownik i pilot producenta z czujnikiem wiatru i deszczu, sterowanie promiennika (P-304)", kto: dostawca pergoli}
+  - {temat: "Głośniki tarasu: dwie pary (AU04 i AU05 nad oknem jadalni, GL-P w belce pergoli); rekomendacja: jedna para GL-P na strefie 3 w 1.14", kto: inwestor}
+  - {temat: "Sondy: projekt robót geologicznych, próba TRT, obliczenie EED, naczynie solanki", kto: projektant IS / wiertnik}

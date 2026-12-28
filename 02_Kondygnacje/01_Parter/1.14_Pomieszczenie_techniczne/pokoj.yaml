@@ -209,7 +209,19 @@ technika_t1:
     W-P: [CYR, CYR, [[3545,-7600,2010],[3340,-7600,2010],[3340,-7600,1960]]]
     CYR-Z: [CYR, ZAS, [[3340,-7600,2010],[3200,-7600,2010],[3200,-7600,1610]]]
   doba: {cwu_kWh: 15, cwu_kW: 10, limit_kW: 12, cop: 4.5, brine_l_s: 0.67}
-  kamery: {liczba: 7, Mbps: 4, dni: 30, narzut: 1.2}
+  kamery:
+    liczba: 7
+    domofon: 1                      # P-300: strumień z furtki też jest nagrywany
+    Mbps: 4
+    dni: 14                         # P-300: dawniej 30; dla domu wystarcza, mniejsze dyski
+    narzut: 1.2
+    pola:                           # azymut osi (0 = wschód, 90 = północ) i kąt poziomy obiektywu 2,8 mm; kontrola narzedzia/pt2/kamery.py
+      CAM01: {os: 45, kat: 100}
+      CAM02: {os: 140, kat: 100}
+      CAM03: {os: 285, kat: 100}
+      CAM04: {os: 230, kat: 100}
+      CAM05: {os: 140, kat: 100}
+      CAM06: {os: 130, kat: 100}
   satel:
     centrala: 128
     ekspandery: 8
@@ -250,13 +262,14 @@ technika_t1:
       SLIM-PIR: [1, 8, 23, PIR01]
       GREY Plus: [3, 15, 18, 'PIR03, PIR04, PIR05']
       AQUA Ring: [3, 10, 12, 'PIR02, PIR06, PIR07']
+      OPAL Plus: [1, 15, 20, PIR09]
       INDIGO: [3, 12.5, 15, 'KT02, KT06, KT10']
       TSD-1: [13, 0.25, 24, 'DET01–DET13']
       DG-1 CO: [1, 7, 16, DET14]
       FD-1: [8, 2.5, 4, ZA01–ZA08]
       INT-KLCD: [1, 17, 101, MAN01]
       INT-GSM LTE: [1, 135, 430, obudowa centrali]
-      przekaźniki INT-IORS: [2, 16, 16, 'kaseta: średnio 2 z 4 świateł załączone jednocześnie (założenie)']
+      przekaźniki INT-IORS: [2, 16, 16, 'kaseta: średnio 2 z 5 świateł załączone jednocześnie (założenie)']
       SPW-100: [2, 0, 320, 'SY02, SY03']
       SP-4006 R: [1, 0, 0, 'SY01, dźwięk z własnego akumulatora; prąd ładowania wg karty']
     zasilanie: {bateria_Ah: 17, udzial: 0.8, h: 12, alarm_h: 0.25, alarm_A: 2, limit_A: 2}
@@ -288,6 +301,7 @@ technika_t1:
       Z98: [CZ6, 'C186 U/UTP Cat.6', 'Czujnik ruchu AQUA Ring S, 2.07, tylko światło (P-298)']
       Z99: [PNO03, 'C390 U/UTP Cat.6', 'Czujnik ruchu AQUA S, 2.02, tylko światło (P-298)']
       Z100: [PNO05, 'C394 U/UTP Cat.6', 'Czujnik ruchu AQUA S, 2.05, tylko światło (P-298)']
+      Z93: [PIR09, 'C500 YTDY 8×0,5', 'Czujka ruchu zewnętrzna OPAL Plus, wejście, tylko światło (P-301)']
       Z52: [TMP-M, T1-05a, Sabotaż obudowy centrali]
       Z53: [TMP-E, T1-05b, Sabotaż kasety INT-E / INT-ORS]
       Z54: [TMP-KD, T1-05c, Sabotaż obudowy kontroli dostępu]

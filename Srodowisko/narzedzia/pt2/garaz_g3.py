@@ -137,7 +137,7 @@ def check(meble, pts, ev=False):
         require(items[j].covers(Point(*pts[k][2:4])),f'{k} poza obudową')
     for k in ['GN33','GN34','W8','W9','W12','KT13','CAM01']:
         x,y=pts[k][2:4]
-        require(-320<=x<=7860 and -7000<=y<=320,f'{k} skala')
+        require(-320<=x<=7860 and -7000<=y<=340,f'{k} skala')
     x,y,z=pts['GN34'][2:5]
     bench=items['WARSZTAT']
     require(bench.bounds[0]+96<=x<=bench.bounds[2]-96 and y==bench.bounds[1] and

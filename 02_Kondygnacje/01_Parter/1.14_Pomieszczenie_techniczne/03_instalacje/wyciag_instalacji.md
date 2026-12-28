@@ -7,7 +7,7 @@
 |---|---|---|---|---|---|---|
 | `AC-T` | G | 1180, -9390, 2470 | N | RG | T1-QT / regulator lokalny | Puszka rezerwowa chłodzenia technicznego (etap II jeśli potrzebne; po odchudzeniu RACK do 27U wywiew W-1.14 wystarcza) |
 | `AU-AC` | G | 500, -8920, 420 | E | RG | T1-QA / ręczne odłączenie | Audio 1–3 poza UPS i EPS, osobna PDU N |
-| `CAM06` | T | -210, -9550, 2800 | SUFIT | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, dojście zachodnie. |
+| `CAM06` | T | -340, -9300, 2600 | E | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, dojście zachodnie. |
 | `CZ5` | K | 1250, -7480, 2800 | SUFIT | R-AUT | — (SELV 24 V z PS24) / Z92 → INT-IORS → IO1.DI10 | Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło PG1. Czas świecenia i próg jasności ustawia program |
 | `DET02` | T | 1500, -8140, 2800 | SUFIT | SATEL | — (SATEL) / Z29 | Czujka dymu optyczna, pom. techniczne, sufit • Czujka SATEL TSD-1, tryb dym |
 | `DOL` | G | 1620, -9340, 1240 | N | RG | RG-Q18 / RG/IO1.DO03 przez separację | Dolewka z przerwą powietrzną przy ZD. Odpływ sezonowy ZS1 osobno |
@@ -66,11 +66,11 @@ Razem **4071 W**. Odcinki od szafki i podział stref wg [IS-1.14](IS-1.14_T1.pdf
 |---|---|---|---|---|---|
 | `W-1.14` | Wywiew | 30 | 1 szt. | 3000, -8000 | Wywiew kotłowni / techniki |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. L (3 punkty)
+## 5. Połączenia z terenem i ogrodem — E6 rev. M (3 punkty)
 > Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
 
 | ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |
 |---|---|---|---|---|---|---|---|
 | `WYJ-OG` | WOD-KAN | wyjście linii ogrodowej z domu | 400, -9900 | w gruncie | ZS1 | przez ścianę płd. 1.14 (PW IS: x 2,20 — pod ścianą kuchni); z zaworu ZS1 / zestawu wodomierzowego WODA | — |
-| `DOL` | WOD-KAN | dolewka wody z sieci do ZD | 700, -9900 | w gruncie | — | PE 25 z elektrozaworu DOL w 1.14 (rev2: 2,25; −8,95), sterowanie RG/IO1.DO03, korytarz zach. i płd. do ZD, ok. 38 m; rev. I: wyjście x 0,00 → 0,70 (x 0,00 biegło wzdłuż muru SZ9) | — |
+| `DOL` | WOD-KAN | dolewka wody z sieci do ZD | 700, -9900 | w gruncie | — | PE 25 z elektrozaworu DOL w 1.14 (rev2: 2,25; −8,95), sterowanie RG/IO1.DO03; wylot w szyjce zbiornika nad P153,40 (przerwa powietrzna także przy cofce), zawór zwrotny EA, odcięcie i króciec do przedmuchania w 1.14; korytarz zach. i płd. do ZD, ok. 38 m; rev. I: wyjście x 0,00 → 0,70 (x 0,00 biegło wzdłuż muru SZ9) | — |
 | `SOL-IN` | dolne źródło PC | przejście rur solanki 3 sond | 1400, -9900 | w gruncie | SOL | przez ścianę płd. 1.14 pod kolektor sond SOL | — |

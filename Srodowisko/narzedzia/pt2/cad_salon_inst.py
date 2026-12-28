@@ -34,11 +34,11 @@ def ie():
     F.etykiety_punktow(d,F.punkty(d))
     F.karnisz(d,False)
     p=s.punkty()
-    for k in ['N5','N6','GN85','KT08','CAM05','S3','S4']:
+    for k in ['N5','N6','GN85','KT08','CAM05','AP04','S3','S4']:
         x,y,_=p[k]
         lay = {'N':'E-STEROWANIE','S':'O-LED','G':'E-GNIAZDO'}.get(k[0],'T-SSWIN')
         d.circ(x,y,38,lay,30)
-        dx,dy={'GN85':(160,105),'KT08':(0,-95),'CAM05':(160,0),'N5':(220,-40),'S4':(-160,0),'S3':(190,100)}.get(k,(0,100))
+        dx,dy={'GN85':(160,105),'KT08':(0,-95),'CAM05':(-10,110),'AP04':(-10,110),'N5':(220,-40),'S4':(-160,0),'S3':(190,100)}.get(k,(0,100))
         d.t(x+dx,y+dy,k,1.9,lay=lay,tlo=True)
     d.dim([F.WL,p['S1a'][0],p['S2a'][0],p['S1b'][0],s.e],-17870)
     d.dim([s.s,p['S2b'][1],s.c['tv']['os_y'],p['S2a'][1],p['S1b'][1],s.komin.bounds[1]],13800,'y')

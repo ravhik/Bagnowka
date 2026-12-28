@@ -1266,7 +1266,7 @@ produkty:
   IT-NVR-T1:
     kat: Technika T1
     prod: dobór integratora
-    model: NVR lokalny ONVIF S/T, preferencja T, 2 × 16 TB RAID 1, min. 7 kanałów
+    model: NVR lokalny ONVIF S/T, preferencja T, 2 × 8 TB RAID 1, min. 9 kanałów
     wym: maks. 19″ 2U gł. 450
     mat: stal
     status: T1 do uzgodnienia, bez wyceny
@@ -3396,11 +3396,11 @@ smarthome_pt02:
 - szafa: RG-A
   modul: RG/IO1
   typ: boneIO ESP 32x10A (P-19)
-  zajetosc: DI 14/32 • DO 19/32
+  zajetosc: DI 15/32 • DO 19/32
   rez_pct: 40.6
   cel: OK (≥30%)
   zakres: 'Garaż Gr1–Gr4, brama W11, zewn., czujniki, wodomierz WM (DI10), DOL/DZ-P (DO03–04, P-267); ogród E6 rev. L: DO05,
-    DO06, DO13–DO20 oświetlenie, DI11–DI14 klawisz KL-T (P-286)'
+    DO06, DO13–DO20 oświetlenie, DI11–DI14 klawisz KL-T (P-286), DI15 czujka PIR09 (P-301)'
 - szafa: RG-A
   modul: RG/IO2
   typ: boneIO ESP 32x10A (P-19)

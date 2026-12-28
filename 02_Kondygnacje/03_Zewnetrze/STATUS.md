@@ -10,6 +10,18 @@
 - **Bramka 2 — Zieleń, materiały i wizualizacje (`02_zielen/`):** E6-02, E6-04, E6-08…E6-12, 48 wizualizacji — zaakceptowana.
 - **Bramka 3 — Instalacje (`03_instalacje/`):** E6-03, E6-05, E6-06 — do uzgodnień z projektantami.
 
+## Rev. M (2026-12-28, P-301…P-307)
+| Było (rev. L) | Jest (rev. M) |
+|---|---|
+| sceny „na ruch” bez żadnej czujki | czujka PIR09 przy wejściu, brama wjazdowa jako drugi sygnał |
+| brak ustalonego sposobu włączania | tabela `oswietlenie_sterowanie` w `teren_ogrod.yaml` |
+| klawisz „Jacuzzi” | „Ogród” (świecą drzewa) |
+| drenaż ok. 1,2 m³ | skrzynki 9,0 × 2,0 × 0,42 m, 7,2 m³ |
+| pompa 4,2 bar, zapas 0,06 bar | co najmniej 4,8 bar, naczynie 24 l |
+| blokada gruntu na wszystkie sekcje, dolewka bez limitu | S6 bez blokady, dolewka po 45 min z przerwą |
+
+Zmienione arkusze: E6-03, E6-05, E6-06. Pozostałe różnią się tylko literą rewizji. Kamery, punkt Wi-Fi i czujka PIR09 są na E6-06. Tom ogrodu w `03_Projekt_Techniczny_Domu` jest nadal rev. L.
+
 ## Rev. L (2026-12-28, P-286)
 | Było (rev. K) | Jest (rev. L) |
 |---|---|

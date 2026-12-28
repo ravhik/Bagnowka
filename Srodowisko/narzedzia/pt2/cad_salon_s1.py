@@ -320,7 +320,7 @@ def punkty(d, opis=True):
         if k.startswith(('LAN', 'HD', 'KG', 'CAM')):
             lay = 'T-AUTOMATYKA' if not k.startswith('LAN') else 'T-LAN'
         x, y = v[2], v[3]
-        if k in ('S3', 'S4', 'CAM05', 'KT08', 'N5', 'N6', 'GN85'):
+        if k in ('S3', 'S4', 'CAM05', 'AP04', 'KT08', 'N5', 'N6', 'GN85'):
             continue                                       # w maskownicy, na oknie lub na zewnątrz
         out.append((k, x, y, lay))
         if lay == 'O-OPRAWA':

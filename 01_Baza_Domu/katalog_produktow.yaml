@@ -977,7 +977,7 @@ produkty:
   IT-NVR-T1:
     kat: Technika T1
     prod: dobór integratora
-    model: NVR lokalny ONVIF S/T, preferencja T, 2 × 16 TB RAID 1, min. 7 kanałów
+    model: NVR lokalny ONVIF S/T, preferencja T, 2 × 8 TB RAID 1, min. 9 kanałów
     wym: maks. 19″ 2U gł. 450
     mat: stal
     status: T1 do uzgodnienia, bez wyceny

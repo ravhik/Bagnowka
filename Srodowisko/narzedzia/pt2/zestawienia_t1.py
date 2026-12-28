@@ -211,7 +211,7 @@ def smart():
               f"Warunek dodatkowy +25% daje {ceil(LOADS['PoE W'][0]*1.25)} W.",
               'E13.2 bez Z46 i Z51, dodane Z42 i Z56–Z62 (P-288…P-291), cztery sygnały pomocnicze.'])]+[
               ('SPD LAN',9,16,7,43.75,30,'U21. Zewnętrzne C201, C220–225, C309, C330. Skuteczna ochrona przy wprowadzeniu, ocena odległości do GSU.'),
-              ('INT-IORS przekaźniki',21,24,3,12.5,None,'Trzy moduły: kaseta 7/8, RPral 8/8, RP1 6/8 (P-298). W7 na płycie przez odrębny interfejs.'),
+              ('INT-IORS przekaźniki',22,24,2,8.3,None,'Trzy moduły: kaseta 8/8, RPral 8/8, RP1 6/8 (P-298, P-301). W7 na płycie przez odrębny interfejs.'),
               ('SAT OUT płyta',6,16,10,62.5,30,'SY01 dwa, SY02 i SY03 wspólnie jeden, W7 dwa, reset DET jeden. Obciążalność wg toru.')],color=DARK)
     n_r=len(C['osie_od_dolu']['A'])
     sheet('16 RG','Rozdzielnica wspólna 576 M   /   1100 × 280 × 1950',
@@ -261,6 +261,7 @@ def smart():
               ('Światło 1–8','INT-IORS w RPral','MW1–MW4, CZ1, CZ2, CZ11, PIR08 → RPral','w szafie','Przekaźnik zwarty tak długo, jak czujnik widzi osobę. Działa także przy wyłączonym alarmie (P-298).'),
               ('Światło 9–12','INT-IORS kaseta 3, 4, 5, 7','MW5, CZ3, CZ4, CZ5 → R-AUT IO1','w 1.14','Jak wyżej.'),
               ('Światło 13–16','INT-IORS w RP1, 1–4','MW7, CZ6, PNO03, PNO05 → RP1','w szafie','Jak wyżej.'),
+              ('Światło 17','INT-IORS kaseta 8','PIR09 → RG/IO1.DI15','w 1.14','Światło wejścia i dojścia po 22:30 (P-301). Nie wywołuje alarmu.'),
               ('OUT11','INT-IORS kaseta 6','KT09 → R-AUT IO1.DI22','w szafie','Drzwi tarasowe jadalni zamknięte = styk zwarty. Otwarte: żaluzja N7 nie zjeżdża (P-231).'),
               ('OUT12','Płyta + przekaźnik DIN, styk NC','Dym DET09 → K-3D, drukarka 3D w 1.04','C477','Osobne wyjście, niezależne od W7 (P-271). Alarm dymu odcina gniazdo GN3D bez boneIO i HA.'),
               ('OUT10','Płyta + interfejs','Reset DET','lokalny','Wyłącznie po rozpoznaniu alarmu, zgodnie z DTR czujek 4-przewodowych.'),

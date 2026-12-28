@@ -100,12 +100,12 @@ def _wl(*g):
     return {k: 100 for k in g}
 SCENES = [  # nazwa, kiedy, {grupa: %} — rev. L: tylko 100 % (włączone)
     ("Zmierzch", "codziennie od zmierzchu do 22:30", _wl("LB", "LW", "DOJ", "DRF", "ELW", "DRO")),
-    ("Powrót", "ruch na podjeździe / otwarcie bramy, 3 min", _wl("LB", "LW", "DOJ", "DRF", "ELW")),
+    ("Powrót", "po 22:30: otwarta brama, do 3 min po zamknięciu", _wl("LB", "LW", "DOJ")),
     ("Kolacja", "przycisk na tarasie", _wl("LW", "EL", "DRO", "PG2", "PG1")),
-    ("Jacuzzi", "przycisk / pilot", _wl("DRO")),
+    ("Ogród", "przycisk na tarasie", _wl("DRO")),
     ("Przyjęcie", "przycisk na tarasie", _wl("LW", "DOJ", "DRF", "EL", "ELW", "DRO", "PG2", "PG1", "PG3")),
     ("Film / wieczór w salonie", "razem ze scenami salonu: bez „czarnego lustra” w szybach", _wl("DRO")),
-    ("Noc", "22:30–świt: ciemno, dojścia tylko na ruch (2 min)", dict()),
+    ("Noc", "22:30–świt: tylko na ruch (PIR09), do 3 min po ostatnim", _wl("LW", "DOJ")),
 ]
 VIEWERS = [  # punkty widza: okna domu, siedzący na tarasie i w jacuzzi, palenisko, okna sąsiadów (parter 1,6 m, piętro 4,5 m, 4 m za granicą)
     ("salon (HS O5)", (11480, -17600), 1600), ("jadalnia (HS O6)", (7320, -13500), 1600), ("kuchnia (O1)", (2430, -10970), 1600),
@@ -229,8 +229,9 @@ WYJ = {  # grupa: (moduł, wyjście, obwód 230 V). Pary styków (wspólny COM):
     "LB": ("RG/IO1", "DO15", "RG-Q42"), "LW": ("RG/IO1", "DO16", "RG-Q42"), "DOJ": ("RG/IO1", "DO17", "RG-Q42"), "DRF": ("RG/IO1", "DO18", "RG-Q42"),
     "EL": ("RG/IO1", "DO19", "RG-Q12"), "ELW": ("RG/IO1", "DO20", "RG-Q12"),
     "DRO": ("RG/IO1", "DO05", "RG-Q12"), "PG2": ("RG/IO1", "DO06", "RG-Q12"), "PG1": ("RG/IO1", "DO13", "RG-Q12"), "PG3": ("RG/IO1", "DO14", "RG-Q12")}
+CZUJKA = dict(id="PIR09", xy=(14150, G.Y_104), h=2400, wejscie="RG/IO1.DI15")      # P-301; położenie = punkty_parter_baza.json
 KLAWISZ = dict(id="KL-T", xy=(4620, G.Y_JS), h=1100, wejscia="RG/IO1.DI11–DI14",
-               opis="klawisz 4-polowy na filarze między O7 i O6, na lewo od GN-T: Kolacja, Jacuzzi, Przyjęcie, wyłącz; działa bez LAN i HA, wejścia i wyjścia w tym samym module RG/IO1 (L1)")
+               opis="klawisz 4-polowy na filarze między O7 i O6, na lewo od GN-T: Kolacja, Ogród, Przyjęcie, wyłącz; działa bez LAN i HA, wejścia i wyjścia w tym samym module RG/IO1 (L1)")
 RHO = 0.0185                                     # Ω·mm²/m — ta sama stała co w obliczeniach domu (obliczenia_pt2.py)
 DU_MAX = 3.0                                     # % — oświetlenie ≤ 3 % (normy.md, PN-HD 60364-5-52 zał. G)
 RG_XY = (2280, -6520)                            # środek rozdzielnicy RG (budynek.yaml: box 1,78…2,78 × −6,645…−6,395)

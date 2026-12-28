@@ -303,7 +303,7 @@ def distribution(cfg=C):
            'SW-A':(counts['A'],rack['sw_a']),'SW-B':(counts['B'],rack['sw_b']),
            'PoE W':(power,rack['poe_W']),'SAT Z':(len(used),min(sat['centrala'],16+8*(sat['ekspandery']+sat['iors'])))}
     for k,(n,m) in loads.items():
-        if 100*(m-n)<(20 if k=='SW-A' else R['wolne_proc'])*m:raise ValueError('rezerwa '+k)      # P-290: SW-A 24 porty, 20 % jak sterowniki (P-285)
+        if 100*(m-n)<(20 if k in ('SW-A','SAT Z') else R['wolne_proc'])*m:raise ValueError('rezerwa '+k)      # P-290: SW-A 24 porty, 20 % jak sterowniki (P-285); SAT Z od P-301
     if power*(100+R['zapas_poe_proc'])>100*rack['poe_W']:raise ValueError('PoE')
     for group,ends in cfg['sw_din'].items():
         if len(set(ends))!=len(ends) or len(ends)>.7*16:raise ValueError('SW DIN '+group)

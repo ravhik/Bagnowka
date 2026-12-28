@@ -938,7 +938,7 @@ def sheet_03():
         label(msp, P, [(f"{k} PW IS", 1.4, "OPIS-W")], xy, r=0.5 * S, prefer=[(1, -1), (-1, -1)], color=8)
     label(msp, P, [("NAW", 1.6, "OPIS-WB")], G.NAW, r=0.5 * S)
     label(msp, P, [("ZD zbiornik deszczówki 6 m³", 1.6, "OPIS-WB")], (G.ZD_C[0] - 700, G.ZD_C[1] - 700), r=0.4 * S, prefer=[(-1, 0), (-1, -1)])
-    label(msp, P, [("RZ drenaż rozsączający", 1.5, "OPIS-WB")], (9200, -26900), r=0.3 * S, prefer=[(-1, 1), (0, 1)])
+    label(msp, P, [("RZ skrzynki rozsączające 9,0 × 2,0 × 0,42", 1.5, "OPIS-WB")], (9200, -26900), r=0.3 * S, prefer=[(-1, 1), (0, 1)])
     label(msp, P, [("RZ wg rev. F", 1.4, "OPIS-W")], (9800, -30300), r=0.3 * S, prefer=[(0, -1), (1, -1)], color=8)
     label(msp, P, [("żywopłot: ≥ 2,8 m od RZ, nic pod nim", 1.4, "OPIS-WB")], (6000, G.yS(6000) + 675), r=0.3 * S, prefer=[(0, 0), (0, 1)], leader=False)
     label(msp, P, [("ZD PW IS → przeniesiony do szklarni", 1.4, "OPIS-W")], G.ZD_C_OLD, r=0.5 * S, color=8, prefer=[(1, 0), (1, -1)])
@@ -964,8 +964,9 @@ def sheet_03():
     y = table(sh, 322, y - 2, [("Deszczówka", 64), ("", 20)], [
         ("rury spustowe: start (przykrycie 0,40 m)", f"P{fz(R['z0'], 2)}"), (f"kolektor wschodni {R['la']:.0f} m, spadek 1 % → wlot do ZD", f"P{fz(R['za'], 2)}"),
         (f"kolektor zachodni {R['lb']:.0f} m, spadek 1 % → wlot do ZD", f"P{fz(R['zb'], 2)}"), ("przelew ze zbiornika", f"P{fz(R['over'], 2)}"),
-        ("dno drenażu rozsączającego RZ", f"P{fz(R['rz'], 2)}"), ("wysoka woda gruntowa (PW K)", f"P{fz(R['gw'], 2)}"),
+        ("dno skrzynek rozsączających RZ", f"P{fz(R['rz'], 2)}"), ("wysoka woda gruntowa (PW K)", f"P{fz(R['gw'], 2)}"),
         ("zapas dna RZ nad wodą gruntową (wymagane ≥ 0,40)", f"{fz(R['margin'], 2)} m"),
+        (f"RZ: pojemność; potrzeba przy pełnym ZD i deszczu 5-letnim", f"{fz(G.rain_store()[1], 1)}; {fz(G.rain_store()[0][5], 1)} m³"),
         ("długość rur deszczowych: PW IS → teraz", f"{R['total_old']:.0f} → {R['total']:.0f} m")], h=1.35, title="DESZCZÓWKA — RZĘDNE I DŁUGOŚCI")
     o, n = G.trench_len(G.BRINE_OLD), G.trench_len(G.BRINE)
     y = sh.para(f"Rowy solanki: {fz(o, 1)} → {fz(n, 1)} m. Zbiornik stoi przy szklarni: właz, zawory NAW i słupek SL4 są w żwirowym pasie technicznym, "
@@ -1052,13 +1053,13 @@ def sheet_05():
     y = table(sh, 322, y - 1, [("Dysza (Hunter MP Rotator lub równoważna)", 52), ("szt.", 12), ("zasięg m", 20)], rows, h=1.35, title="ZRASZACZE WYNURZALNE 10 cm (2,8 bar)")
     d, days, mins = NW_.water_day(secs)
     for t in [f"Woda: w szczycie lata ok. {fz(d, 1)} m³ na dobę, zbiornik 6 m³ starcza na ok. {fz(days, 1)} dnia; potem dolewka DOL z sieci.",
-              f"Pompa DZ-P: {fz(NW_.PUMP_Q, 1)} m³/h przy {fz(NW_.PUMP_H, 1)} bar, filtr dyskowy 120 mesh za pompą, sekcje pracują po kolei.",
+              f"Pompa DZ-P: {fz(NW_.PUMP_Q, 1)} m³/h przy {fz(NW_.PUMP_H, 1)} bar lub więcej, elektroniczna kontrola przepływu, filtr dyskowy 120 mesh za pompą, sekcje pracują po kolei.",
               f"Godziny: start 3:30, ok. {fz(mins)} min na dobę — koniec przed świtem, trawa schnie rano.",
-              "Czujnik GRUNT i stacja pogodowa wstrzymują podlewanie; ilość wody zmienia się z pogodą (HA), nie na sztywno.",
+              "Czujnik GRUNT i prognoza deszczu wstrzymują S1–S5, sekcja S6 (szklarnia, skrzynie) pracuje zawsze; ilość wody zmienia się z pogodą (HA), nie na sztywno.",
               "Zima: przyłącze sprężarki w studzience NAW, przedmuchanie 2–3 bar sekcja po sekcji.",
               "Wszystkie zraszacze stoją na krawędziach i w narożnikach trawnika, 5–6 cm od krawędzi, równo z darnią — na środku trawnika nie ma żadnego.",
               "Dlaczego 6 sekcji: jedna linia dla wszystkich rabat dawałaby szałwii i preriowcowi 21 mm na tydzień zamiast 7–8, a drzewom i żywopłotowi za płytko i za krótko. Pompa zostaje ta sama; dochodzą 2 elektrozawory.",
-              f"S4 bierze tylko {fz(next(r['q'] for r in secs if r['sec'] == 'S4'), 2)} m³/h — otwierać ją razem z S5 (inaczej pompa taktuje).",
+              f"S4 bierze tylko {fz(next(r['q'] for r in secs if r['sec'] == 'S4'), 2)} m³/h — otwierać ją razem z S5. Dla S6 naczynie przeponowe 24 l przy pompie.",
               "Rabata przed kuchnią: zaworek ręczny na linii S3. Borówki: osobny zawór ręczny i tylko deszczówka. Donice: zasobnik wody, dolewanie z kranu ZO2."]:
         y = sh.para("• " + t, 322, y - 1.2, 1.4, 84, "S-OPISY")
     table(sh, 22, 148, [("Rury i zasady montażu", 208)], [
@@ -1141,6 +1142,7 @@ def sheet_06():
         fill(msp, box(xy[0] - 120, xy[1] - 120, xy[0] + 120, xy[1] + 120), (130, 20, 100), raw=True)
     klt = O.KLAWISZ["xy"]                                   # rev. I: klawisz scen KL-T (wejścia RG/IO1)
     fill(msp, box(klt[0] - 110, klt[1] - 110, klt[0] + 110, klt[1] + 110), (40, 40, 40), raw=True)
+    fill(msp, Point(*O.CZUJKA["xy"]).buffer(110), (200, 30, 30), raw=True)      # rev. M: czujka światła wejścia
     for _i, _xy, _c, _w in O.REZERWA:                       # rev. L: tylko rura pod kabel
         msp.add_circle(_xy, 170, dxfattribs={"layer": "W-OGR-OSW", "linetype": "DASHED2", "ltscale": S * 0.1})
     P = make_placer(sh)
@@ -1155,6 +1157,19 @@ def sheet_06():
     for k, xy, d in G.GN:
         label(msp, P, [(k, 1.6, "OPIS-WB")], xy, r=0.45 * S, color=1)
     label(msp, P, [("W19 pergola", 1.5, "OPIS-WB")], w19, r=0.4 * S, color=6)
+    import sys
+    from pathlib import Path
+    sys.path.append(str(Path(__file__).resolve().parents[1] / "pt2"))
+    import kamery                                           # rev. M (P-300): kamery i Wi-Fi na elewacji, położenia z bazy punktów domu
+    pk, kam = kamery.dane()
+    for k, pole in {**kam["pola"], "AP04": None}.items():
+        xy = tuple(pk[k][2:4])
+        fill(msp, box(xy[0] - 90, xy[1] - 90, xy[0] + 90, xy[1] + 90), (20, 90, 160), raw=True)
+        for da in (-0.5, 0.5) if pole else ():
+            a = math.radians(pole["os"] + da * pole["kat"])
+            L.line(msp, xy, (xy[0] + 900 * math.cos(a), xy[1] + 900 * math.sin(a)), "W_OGR_FAKT", true_color=tc((20, 90, 160)), lineweight=18)
+        label(msp, P, [(k, 1.5, "OPIS-WB")], xy, r=0.4 * S, color=5)
+    label(msp, P, [("PIR09", 1.5, "OPIS-WB")], O.CZUJKA["xy"], r=0.4 * S, prefer=[(1, 1), (0, 1), (-1, 1)])
     label(msp, P, [("KL-T", 1.5, "OPIS-WB")], klt, r=0.4 * S, prefer=[(-1, 1), (-1, 0), (0, 1)])
     label(msp, P, [("stacja robota", 1.4, "OPIS-W")], rob, r=0.4 * S)
     for l in O.PTS:
@@ -1175,8 +1190,8 @@ def sheet_06():
     y = table(sh, 322, 583, [("", 9), ("Oświetlenie (2700 K, włącz / wyłącz)", 63), ("W", 12)], [(a, b, fz(c)) for a, b, c in ltab], h=1.35, title="OPRAWY")
     ks = list(O.GROUPS)
     y = table(sh, 322, y - 2, [("Scena", 15.6)] + [(k, 5.7) for k in ks], [[n.split(" /")[0]] + ["wł." if d.get(k) else "–" for k in ks] for n, w, d in O.SCENES], h=1.2, title="SCENY")
-    y = sh.para("DOJ = OG1 + OG6; DRO = brzozy, graby zach., OG4 i szklarnia; DRF = graby i świdośliwa od frontu. Noc: zgaszone; LB, LW i DOJ na ruch przez 2 min. "
-                "Wyjścia RG/IO1: " + ", ".join(f"{k} {v[1]}" for k, v in O.WYJ.items()) + "; klawisz KL-T (Kolacja, Jacuzzi, Przyjęcie, wyłącz) na wejściach DI11–DI14 tego samego modułu.", 322, y - 1.2, 1.3, 84, "S-OPISY") - 1
+    y = sh.para("DOJ = OG1 + OG6; DRO = brzozy, graby zach., OG4 i szklarnia; DRF = graby i świdośliwa od frontu. Noc: ciemno; LW i DOJ na ruch przy wejściu (PIR09), LB, LW i DOJ przy otwartej bramie. Gasną 3 min po ostatnim ruchu. "
+                "Wyjścia RG/IO1: " + ", ".join(f"{k} {v[1]}" for k, v in O.WYJ.items()) + "; klawisz KL-T (Kolacja, Ogród, Przyjęcie, wyłącz) na wejściach DI11–DI14 tego samego modułu.", 322, y - 1.2, 1.3, 84, "S-OPISY") - 1
     y = table(sh, 322, y - 1, [("", 12), ("Położenie i rodzaj", 72)], [(k, d) for k, xy, d in G.GN], h=1.35, title="GNIAZDA NA ELEWACJI (tylko wskazane miejsca)")
     y = table(sh, 322, y - 2, [("", 9), ("Słupek h 0,60, RAL 7024, gniazda IP54 z klapką", 75)],
               [(k, f"{v['name']}: {v['sock']}" + (f"; kran {v['tap']} ({v['water']})" if v["tap"] else "; bez kranu")) for k, v in G.SLUPKI.items()], h=1.35, title="SŁUPKI Z GNIAZDAMI I KRANY")
@@ -1186,7 +1201,7 @@ def sheet_06():
         (f"L1: silniki dachu (3 moduły); obok puszka LZ-PG: dwa zasilacze 24 V IP67 po {next(z['Pn'] for z in O.zasilacze() if z['zasilacz'] == 'LZ-PG1')} W (PG1, PG3) i zaciski 230 V dla PG2 i EL3; kabel YDY 7×1,5 z RG — klawisz KL-T i HA",),
         ("L2: rolety ZIP: zachód (przy jacuzzi) i dwa moduły od południa; moduł przy kanapie zostaje otwarty na ogród, kabel w rezerwie",),
         ("L3: promiennik 2 kW na belce między stołem a kanapą (x 5,70)",), ("2 głośniki w belce przy domu, skierowane na taras (kabel 2 × 2,5 do salonu)",),
-        ("wiatr lub deszcz (WS02): rolety w górę, lamele w położenie bezpieczne",)], h=1.35, title="PERGOLA")
+        ("wiatr lub deszcz: czujnik i sterownik producenta pergoli zwija rolety i ustawia lamele; dach, rolety i promiennik z pilota",)], h=1.35, title="PERGOLA")
     table(sh, 22, 148, [("Zasady", 208)], [
         ("Najjaśniejsze są pnie brzóz (300 lm), potem graby i świdośliwa (200 lm). Rabaty, trawnik, żywopłot i grab F3 zostają ciemne. Do miejsc na oprawy rabat (OG2, OG5) prowadzą puste rury z pilotem.",),
         ("Olśnienie: reflektory stoją w rabatach i świecą stromo w górę przez osłonę i kratkę; wiązka mija okna domu i sąsiadów oraz oczy siedzących o co najmniej 15° (wynik w opisie).",),

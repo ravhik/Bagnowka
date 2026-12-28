@@ -110,7 +110,7 @@ def elec(cfg=C,loads=LOADS):
     total=heat+sum(f['cieplo_W'].values())
     vent=.34*WM['q']*5
     cam=cfg['kamery']
-    raw=cam['liczba']*cam['Mbps']*cam['dni']*86400/8e6
+    raw=(cam['liczba']+cam['domofon'])*cam['Mbps']*cam['dni']*86400/8e6
     if sum(t.startswith('CAM') for _,t,*_ in PORTS)!=cam['liczba']:raise ValueError('NVR')
     if out>.7*f['UPS_W'] or grid+f['ladowanie_W']>f['W20_W']:raise ValueError('UPS / W20')
     def curve(w):

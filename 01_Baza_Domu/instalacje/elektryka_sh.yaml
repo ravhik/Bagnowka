@@ -2,10 +2,10 @@ smarthome_pt02:
 - szafa: RG-A
   modul: RG/IO1
   typ: boneIO ESP 32x10A (P-19)
-  zajetosc: DI 14/32 • DO 19/32
+  zajetosc: DI 15/32 • DO 19/32
   rez_pct: 40.6
   cel: OK (≥30%)
-  zakres: 'Garaż Gr1–Gr4, brama W11, zewn., czujniki, wodomierz WM (DI10), DOL/DZ-P (DO03–04, P-267); ogród E6 rev. L: DO05, DO06, DO13–DO20 oświetlenie, DI11–DI14 klawisz KL-T (P-286)'
+  zakres: 'Garaż Gr1–Gr4, brama W11, zewn., czujniki, wodomierz WM (DI10), DOL/DZ-P (DO03–04, P-267); ogród E6 rev. L: DO05, DO06, DO13–DO20 oświetlenie, DI11–DI14 klawisz KL-T (P-286), DI15 czujka PIR09 (P-301)'
 - szafa: RG-A
   modul: RG/IO2
   typ: boneIO ESP 32x10A (P-19)
@@ -173,6 +173,7 @@ kable_nowe:
   C497: YTKSY 2×2×0,5                          # P-289: KT18 2.06, ok. 28 m
   C498: YTKSY 2×2×0,5                          # P-289: KT19 2.01, ok. 13 m
   C499: U/UTP Cat.6                            # P-296: RH06 2.03, ok. 9 m
+  C500: YTDY 8×0,5                             # P-301: PIR09 zewnętrzna przy 1.04, ok. 24 m, w ścianie i pod dachem, bez odcinka w ziemi
 pytania_inwestora:
   krytyczne:
   - id: Q-K1

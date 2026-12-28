@@ -132,8 +132,8 @@ Q_HEDGE = 8.0           # l/h na 1 m żywopłotu (S5): 2 linie 1,6 l/h co 40 cm 
 Q_TREE = 24.0           # l/h na drzewo (S5): pętla 15 emiterów 1,6 l/h wokół bryły korzeniowej Ø 1,2–1,5 m
 Q_VEG = 17.0            # l/h/m² — skrzynie i szklarnia (S6): 2,3 l/h co 33 cm, rzędy co 40 cm
 Q_FRUIT = 8.0           # l/h na 1 m rzędu borówek i truskawek (S6): 2,3 l/h co 30 cm
-PUMP_Q, PUMP_H = 2.5, 4.2           # wymagany punkt pracy pompy DZ-P: m³/h przy bar (na tłoczeniu) — bez zmian od rev. D
-PUMP_MIN = 0.4                      # m³/h — poniżej tego przepływu pompa z presostatem zaczyna taktować: sekcje S4 i S6 potrzebują zbiornika przeponowego albo falownika
+PUMP_Q, PUMP_H = 2.5, 4.8           # wymagany punkt pracy pompy DZ-P: m³/h przy bar (na tłoczeniu); rev. M (P-306): 4,2 → 4,8, zapas ≥ 0,5 bar nad S2
+PUMP_MIN = 0.4                      # m³/h — poniżej tego przepływu pompa z presostatem zaczyna taktować: S4 idzie razem z S5, dla S6 naczynie przeponowe 24 l
 ET_LAWN, ET_BED = 3.6, 3.0          # mm/d — szczyt lata, Białystok (ET0 ok. 4,2 × Kc)
 WET = ("KR1", "KR2", "KR3", "T2", "T5", "T6")            # S3
 DRY_BEDS = ("GAJ", "GAJ2", "RS", "RW2", "RW")             # tu jest osobna linia S4; kosodrzewina i zioła w pozostałych rabatach są na S3 z co drugim emiterem zaślepionym
@@ -215,7 +215,7 @@ def sections(hs=None):
         r["loss"] = hw_loss(r["q"], r["L"] - L40) + hw_loss(r["q"], L40, 34.0) if r["sec"] == "S2" else hw_loss(r["q"], r["L"])
         head = 2.8 if r["sec"] in ("S1", "S2") else 1.5
         r["need"] = head + (0.35 if head > 2 else 0.2) + r["loss"] + 0.2 + 0.3 + 0.25      # dysza + regulator + rura + zawór + filtr + podnoszenie
-        r["ok"] = r["q"] <= PUMP_Q and r["need"] <= PUMP_H
+        r["ok"] = r["q"] <= PUMP_Q and r["need"] <= PUMP_H - 0.5
         r["day"] = r["q"] * r["minutes"] / 60 * EVERY[r["every"]]
     return out, ev, w
 

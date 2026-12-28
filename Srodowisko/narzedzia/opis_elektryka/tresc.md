@@ -507,20 +507,23 @@ Styk 2 (OUT5) zatrzymuje rekuperator przy pożarze. Idzie prosto do rekuperatora
 
 ## 10. Monitoring
 
-| Kamera | Widok |
-|---|---|
-| CAM01 | podjazd i brama |
-| CAM02 | wejście |
-| CAM03 | bok wschodni |
-| CAM04 | ogród od południa |
-| CAM05 | taras i ogród |
-| CAM06 | dojście zachodnie |
-| CAM07 | wnętrze garażu |
+| Kamera | Miejsce | Widok |
+|---|---|---|
+| CAM01 | naroże garażu, 2,60 m | podjazd, brama garażowa i wjazdowa |
+| CAM02 | wnęka wejściowa, ściana boczna, 2,15 m | drzwi, podest, dojście, furtka |
+| CAM03 | ściana wschodnia przy gabinecie, 2,60 m | wzdłuż ściany: okna gabinetu, łazienki i garderoby |
+| CAM04 | ściana południowa przy sypialni, 2,60 m | salon, sypialnia, trawnik |
+| CAM05 | ściana salonu pod pergolą, 2,35 m | taras, drzwi jadalni i kuchni |
+| CAM06 | ściana zachodnia, 2,60 m | chodnik i drewutnia |
+| CAM07 | garaż | wnętrze garażu |
 
-- Kamery IP zasilane przez skrętkę (PoE). Zewnętrzne pod okapem ok. 2,8 m, kabel żelowany i ochronnik przepięciowy przy szafie.
-- Rejestrator NVR w szafie IT, dyski w układzie RAID1. Dla 7 kamer po 4 Mb/s i 30 dni potrzeba ok. 11 TB. Czas przechowywania do decyzji.
+- Kamery stoją na licu ściany, przewiert **pod wieńcem** (wieniec zaczyna się na +2,75). Wykonać przed ociepleniem. Kable C220–C225 żelowane, ochronnik przepięciowy przy szafie.
+- Dobór: kopułka lub turret z PoE, 4 MP lub więcej, obiektyw 2,8 mm (ok. 100°), IP66, IK10 przy wejściu i na tarasie, ONVIF Profile T, wykrywanie osób w kamerze. Model do wyboru.
+- Rejestrator w szafie IT, co najmniej 9 kanałów, 2 × 8 TB w RAID 1. Siedem kamer i domofon przez **14 dni** potrzebują ok. 5,8 TB.
+- CAM05 nagrywa tylko przy uzbrojonym alarmie. Gdy domownicy są na tarasie, nic się nie zapisuje.
 - Kamery są w osobnej sieci bez internetu. Podgląd z zewnątrz tylko przez VPN.
-- Przy odbiorze: obraz w nocy, maski prywatności na działki sąsiadów i ulicę, eksport nagrania, zgodność czasu.
+- Okna gabinetu od ulicy nie widzi żadna kamera. Chroni je czujnik otwarcia.
+- Przy odbiorze: obraz w nocy, maski prywatności na ulicę i działki sąsiadów, eksport nagrania, zgodność czasu.
 
 ## 11. Sieć domowa i audio
 
@@ -544,8 +547,8 @@ Przed uruchomieniem drugiego kabla do każdej rozdzielnicy trzeba włączyć i s
 ### 11.3 Podział sieci
 
 | VLAN | Dla kogo | Internet |
-| 20 | domownicy | tak |
 |---|---|---|
+| 20 | domownicy | tak |
 | 10 | zarządzanie urządzeniami | według reguł |
 | 30 | automatyka, dostęp z serwera Home Assistant | nie |
 | 40 | kamery i domofon | nie |
@@ -558,7 +561,7 @@ Kuchnia, łazienka 1.05 i taras grają ze wzmacniaczy w szafie 1.14, łazienka 2
 
 ## 12. Ogród i teren
 
-Projekt ogrodu E6 rev. K jest zaakceptowany przez inwestora (27.12.2026), oświetlenie według rev. L (28.12.2026). **Położenia punktów i trasy potwierdzić przed wykopami.** Wszystko z ogrodu wraca do RG.
+Projekt ogrodu E6 rev. K jest zaakceptowany przez inwestora (27.12.2026), instalacje według rev. M (28.12.2026). **Położenia punktów i trasy potwierdzić przed wykopami.** Wszystko z ogrodu wraca do RG.
 
 ### 12.1 Zasilanie i gniazda
 
@@ -588,15 +591,34 @@ Projekt ogrodu E6 rev. K jest zaakceptowany przez inwestora (27.12.2026), oświe
 - Sześć zasilaczy 24 V: LZ-LB i LZ-LW w garażu, LZ-SL2 i LZ-SL3 w słupkach, LZ-PG1 i LZ-PG3 w puszce IP65 przy pergoli.
 - Szklarnia ma zwykłą oprawę 230 V. Rury do rabat zostają puste, na później.
 - Przed zakupem sprawdzić prąd załączenia zasilaczy na jednym wyjściu. Gdy jest za duży, dodać przekaźnik 16 A.
-- Klawisz KL-T na tarasie (4 pola, IP44): Kolacja, Jacuzzi, Przyjęcie, wyłącz. Działa bez sieci.
-- Sceny „Zmierzch” (do 22:30), „Powrót” (3 min po otwarciu bramy) i „Noc” (dojścia tylko na ruch) wymagają harmonogramu i sygnałów z Home Assistant.
+
+**Czym włącza się które światło (P-302):**
+
+| Światło | Samo od zmierzchu do 22:30 | Po 22:30 na ruch lub bramę | Klawisz na tarasie |
+|---|---|---|---|
+| wejście (LW), dojście i chodnik (DOJ) | tak | tak | Kolacja (LW), Przyjęcie |
+| nad bramą garażu (LB) | tak | tylko brama | – |
+| drzewa od ulicy (DRF), kinkiety wschodnie (ELW) | tak | – | Przyjęcie |
+| drzewa w ogrodzie i szklarnia (DRO) | tak | – | Ogród, Kolacja, Przyjęcie |
+| kinkiety od ogrodu (EL), stół (PG2), belka od domu (PG1) | – | – | Kolacja, Przyjęcie |
+| belka pergoli od ogrodu (PG3) | – | – | Przyjęcie |
+
+- Tablet HA1 i telefon włączają każdą grupę i każdą scenę.
+- Klawisz KL-T na tarasie (4 pola, IP44): Kolacja, Ogród, Przyjęcie, wyłącz. Działa bez sieci. „Wyłącz” gasi taras i ogród, wejście zostaje.
+- W domu: długie przytrzymanie KL26.2 przy drzwiach z kuchni na taras. Dodatkowego włącznika nie ma.
+- PIR09 to czujka zewnętrzna OPAL Plus na ścianie gabinetu, H 2,40, kabel C500 (YTDY 8×0,5) do SATEL, linia Z93. Boczny przekaźnik kasety podaje sygnał na RG/IO1.DI15. Nie wywołuje alarmu. Zasięg ustawić do ogrodzenia, żeby nie łapała ulicy.
+- Każdy ruch podtrzymuje światło. Gaśnie 3 min po ostatnim ruchu albo po zamknięciu bramy.
+- Taras i drzewa gasną najpóźniej o 1:00 i przy uzbrojeniu alarmu. Włamanie włącza wszystko.
+- Pergola: dach, rolety i promiennik mają sterownik oraz pilota producenta, z własnym czujnikiem wiatru i deszczu. boneIO ich nie obsługuje.
 
 ### 12.3 Woda i nawadnianie
 
 - Sześć sekcji: dwie trawnika, cztery kroplujące. Zawory 24 V AC w studzience przy szklarni, kabel ok. 45 m, 8 żył.
-- Pompa podaje wodę ze zbiornika deszczówki. Pływak w pompie chroni przed pracą na sucho.
-- Niski poziom w zbiorniku otwiera dolewkę z wodociągu (zawór DOL w 1.14, przerwa powietrzna przy zbiorniku).
-- Czujnik wilgotności gruntu blokuje podlewanie lokalnie, bez Home Assistant.
+- Pompa: co najmniej **4,8 bar przy 2,5 m³/h**, z elektroniczną kontrolą przepływu i naczyniem 24 l. Zwykłe pompy do deszczówki (ok. 45 m podnoszenia) są za słabe. Pływak w pompie chroni przed pracą na sucho.
+- Niski poziom w zbiorniku otwiera dolewkę z wodociągu (zawór DOL w 1.14) na 45 min, potem 6 h przerwy. Wylot w szyjce zbiornika, powyżej najwyższego poziomu wody.
+- Przelew zbiornika idzie do skrzynek rozsączających 7,2 m³ pod trawnikiem.
+- Czujnik wilgotności gruntu blokuje podlewanie lokalnie, bez Home Assistant. Szklarnia i skrzynie (S6) pracują niezależnie od niego.
+- Zimą pompa i dolewka są wyłączone, a rury przedmuchane.
 - Sonda szamba zgłasza napełnienie 80 %.
 
 ### 12.4 Kable w ziemi i na dachu
@@ -705,7 +727,7 @@ W szafie IT leży **zapasowy moduł boneIO 32×10 A**. Kopie programów wszystki
 | 10 | PWP, oznakowanie PV i magazyn w garażu; projekt odgromowy | rzeczoznawca ppoż., projektant |
 | 11 | Otwory i przepusty w konstrukcji, w tym otwór S1 w stropie nad 1.14 | konstruktor |
 | 12 | Modele: domofon, czytnik, zamek, kamery, router, przełączniki, czujki | inwestor, instalatorzy |
-| 13 | Ogród: głośniki pergoli a głośniki tarasu (dwa różne układy kabli), model klawisza IP44 i zasilaczy | inwestor, projektant |
+| 13 | Ogród: głośniki pergoli a głośniki tarasu (dwa różne układy kabli). Rekomendacja: jedna para w belce pergoli, kabel do wzmacniacza w 1.14. Do tego model klawisza IP44 i zasilaczy | inwestor, projektant |
 | 14 | Gniazdo W14 w łazience 2.03 jest bez grzejnika; potwierdzić, czy zostaje na szynie B2 | inwestor |
 | 15 | boneIO Dimmer: producent każe zasilać wszystkie zaciski modułu z jednego zasilacza. Sprawdzić podział między zasilacz z podtrzymaniem i zasilacze LED | projektant, producent |
 | 16 | Czujnik wiatru WS02 podaje sygnał do dwóch szaf. Zapewnić osobne styki, żeby nie łączyć ich obwodów 24 V | projektant |
@@ -715,6 +737,9 @@ W szafie IT leży **zapasowy moduł boneIO 32×10 A**. Kopie programów wszystki
 | 20 | Rozstrzygnięte (P-271): OUT7 tylko zamyka zawór wody W7, drukarka 3D ma osobne wyjście OUT12 przez przekaźnik ze stykiem NC | instalator SATEL |
 | 21 | Rozstrzygnięte (P-283): podłogówką steruje boneIO, rozdz. 5.6. Zostaje typ siłownika NO 24 V do wybranego rozdzielacza | projektant IS |
 | 22 | Czujniki kondensacji SK1–SK3 (Danfoss CF-DS, 24 V): styki szeregowo do RG. Sprawdzić, czy C190 i C447 mają wolną parę, oraz stan styku po zaniku zasilania | projektant IS, elektryk |
+| 23 | Pergola: sterownik z czujnikiem wiatru i deszczu oraz sterowanie promiennika 2 kW | dostawca pergoli |
+| 24 | Pompa deszczówki 4,8 bar przy 2,5 m³/h i próba chłonności gruntu dla skrzynek | projektant IS |
+| 25 | Sondy pompy ciepła: projekt robót geologicznych, próba TRT, obliczenie EED, wielkość naczynia solanki | projektant IS, wiertnik |
 
 ## 16. Gdzie szukać szczegółów
 
