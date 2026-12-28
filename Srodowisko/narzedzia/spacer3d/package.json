@@ -1,0 +1,7 @@
+{
+  "name": "bagnowka-spacer3d",
+  "private": true,
+  "type": "module",
+  "description": "Składanie spaceru 3D w jeden plik HTML",
+  "dependencies": { "esbuild": "0.28.2", "meshoptimizer": "1.3.0", "three": "0.188.0" }
+}

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Pełne odtworzenie spaceru 3D: siatki → pakowanie → jeden HTML. Pierwszy przebieg po zmianie IFC trwa ok. 3 min.
+set -e
+cd "$(dirname "$0")"
+PY=../../.venv/Scripts/python.exe
+[ -d node_modules ] || npm ci
+$PY -X utf8 eksport_ogrod.py
+$PY -X utf8 eksport_dom.py
+$PY -X utf8 kontrola.py
+node pakuj.mjs
+node zloz.mjs

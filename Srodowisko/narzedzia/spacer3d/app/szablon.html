@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dom Bagnówka: spacer 3D i instalacje</title>
+<style>
+:root { --tlo: rgba(24,28,30,.86); --lin: rgba(255,255,255,.12); --t: #f1eee7; --t2: #b3b1a9; --a: #ffb040; --f: "Bahnschrift","DIN Alternate","Segoe UI",system-ui,sans-serif; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #1a1e20; color: var(--t); font: 14px/1.4 var(--f); -webkit-user-select: none; user-select: none; }
+[hidden] { display: none !important; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+button, select, input { font: inherit; color: inherit; }
+button, select { background: rgba(255,255,255,.07); border: 1px solid transparent; border-radius: 5px; padding: 6px 10px; cursor: pointer; }
+button:hover, select:hover { background: rgba(255,255,255,.15); }
+button[aria-pressed=true] { background: var(--a); color: #1c1a16; }
+:focus-visible { outline: 2px solid var(--a); outline-offset: 2px; }
+option, optgroup { background: #24292b; color: var(--t); }
+input[type=range] { width: 100%; accent-color: var(--a); margin: 4px 0; height: 20px; }
+input[type=checkbox] { accent-color: var(--a); width: 16px; height: 16px; margin: 0; flex: none; }
+.pan { position: fixed; background: var(--tlo); border: 1px solid var(--lin); border-radius: 8px; z-index: 5; }
+#gora { top: 12px; left: 12px; right: 324px; display: flex; gap: 6px; align-items: center; padding: 7px; width: fit-content; max-width: calc(100% - 336px); flex-wrap: wrap; }
+#gora h1 { font-size: 15px; font-weight: 600; margin: 0 10px 0 6px; white-space: nowrap; }
+#skroty { display: contents; }
+.kr { width: 1px; align-self: stretch; background: var(--lin); margin: 0 4px; }
+#prawy { top: 12px; right: 12px; width: 300px; max-height: calc(100% - 24px); display: flex; flex-direction: column; }
+#prawy > header { display: flex; align-items: center; gap: 6px; padding: 9px 10px 9px 14px; font-weight: 600; font-size: 15px; }
+#prawy > header button { margin-left: auto; }
+#prawy .tr { overflow: auto; padding: 0 14px 14px; scrollbar-width: thin; }
+#prawy.zw .tr { display: none; }
+.wi { display: flex; gap: 6px; margin: 0 0 10px; } .wi button { flex: 1; }
+.su { display: flex; justify-content: space-between; margin-top: 8px; } .su output { color: var(--t2); font-variant-numeric: tabular-nums; }
+.war { display: flex; gap: 9px; align-items: flex-start; padding: 6px 0; border-top: 1px solid var(--lin); cursor: pointer; }
+.war input { margin-top: 2px; } .war i { width: 4px; align-self: stretch; border-radius: 2px; background: var(--c); }
+.war small { display: block; color: var(--t2); font-size: 12px; line-height: 1.35; } .war em { font-style: normal; margin-right: 9px; white-space: nowrap; } .war em::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin-right: 4px; }
+.op { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 12px; border-top: 1px solid var(--lin); padding-top: 10px; margin-top: 4px; } .op label { display: flex; gap: 8px; align-items: center; }
+.op .sz { grid-column: 1 / -1; justify-content: space-between; } .op select { width: 168px; padding: 5px 7px; }
+.uw { color: var(--t2); font-size: 12px; margin: 12px 0 0; }
+#dol { left: 12px; bottom: 12px; padding: 9px 12px; width: 372px; }
+#dol .wi { margin: 4px 0 0; } #czasT { font-size: 20px; font-variant-numeric: tabular-nums; color: var(--t); }
+#mapa { right: 12px; bottom: 12px; padding: 8px; width: 214px; display: none; z-index: 4; } #plan { width: 100%; display: block; border-radius: 4px; cursor: pointer; } #gdzie { padding: 0 2px 6px; font-weight: 600; font-size: 13px; }
+body[data-tryb=spacer] #mapa { display: block; } body[data-tryb=spacer] #prawy { max-height: calc(100% - 272px); }
+#info { left: 12px; bottom: 134px; width: 372px; padding: 11px 14px; max-height: 32vh; overflow: auto; user-select: text; -webkit-user-select: text; } #info p { margin: 2px 0 6px; } #info b { color: var(--a); font-weight: 600; } #info small { display: block; color: var(--t2); }
+#pom { left: 50%; bottom: 12px; transform: translateX(-50%); padding: 7px 12px; color: var(--t2); font-size: 13px; display: none; align-items: center; gap: 10px; white-space: nowrap; }
+body[data-tryb=spacer] #pom { display: flex; }
+#cel { position: fixed; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.6); display: none; } .lock #cel { display: block; }
+#etyk { position: fixed; inset: 0; pointer-events: none; z-index: 2; } #etyk button { position: absolute; left: 0; top: 0; pointer-events: auto; background: rgba(24,28,30,.8); border: 1px solid var(--lin); padding: 3px 9px; font-size: 12.5px; white-space: nowrap; border-radius: 12px; } #etyk button.og { background: rgba(38,58,36,.85); } #etyk button:hover { background: var(--a); color: #1c1a16; }
+#joy { position: fixed; left: 24px; bottom: 74px; width: 124px; height: 124px; border-radius: 50%; background: rgba(24,28,30,.45); border: 1px solid rgba(255,255,255,.35); touch-action: none; display: none; z-index: 6; } #joy i { position: absolute; inset: 36px; border-radius: 50%; background: rgba(255,255,255,.75); }
+#lad { position: fixed; inset: 0; background: #1a1e20; z-index: 20; display: grid; place-content: center; gap: 12px; padding: 24px; transition: opacity .6s; } #lad.koniec { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .6s, visibility 0s .6s; } #lad b { font-size: 26px; font-weight: 600; } #lad div { height: 3px; background: var(--lin); width: min(320px, 80vw); } #ladP { display: block; height: 100%; background: var(--a); transform-origin: 0 0; transform: scaleX(0); }
+@media (pointer: coarse) { body[data-tryb=spacer] #joy { display: block; } #pom { display: none !important; } }
+@media (max-width: 1640px) { #gora h1 { display: none; } #miejsca { width: 128px; } #gora button { padding: 6px 9px; } }
+@media (min-width: 900px) and (max-width: 1360px) { #skroty button:nth-child(n+6) { display: none; } }
+@media (max-width: 1240px) { #pom { display: none !important; } }
+@media (max-width: 899px) {
+  #gora { max-width: none; right: 12px; width: auto; flex-wrap: nowrap; overflow-x: auto; } #gora h1 { display: none; } #gora > * { flex: none; } #skroty button { flex: none; white-space: nowrap; }
+  #prawy { top: 66px; width: min(300px, calc(100% - 24px)); max-height: calc(100% - 190px) !important; } #prawy.zw { width: auto; }
+  #dol { right: 12px; width: auto; padding: 6px 12px; } #dol .wi { display: none; } #dol .su { margin: 0; } #czasT { font-size: 15px; }
+  #mapa { bottom: 78px; width: 128px; } #info { bottom: 210px; right: 12px; width: auto; max-height: 26vh; } #joy { bottom: 92px; }
+}
+@media (prefers-reduced-motion: reduce) { #lad { transition: none; } }
+</style>
+</head>
+<body data-tryb="orbit">
+<canvas id="c" tabindex="0" aria-label="Widok 3D domu i ogrodu"></canvas>
+<div id="etyk"></div><div id="cel"></div>
+<nav class="pan" id="gora"><h1>Dom Bagnówka</h1><button data-tryb="orbit">Z lotu ptaka</button><button data-tryb="spacer">Spacer</button><span class="kr"></span><span id="skroty"></span><select id="miejsca" aria-label="Przejdź do miejsca"></select></nav>
+<section class="pan" id="prawy"><header>Widok i instalacje <button data-zw="prawy" aria-expanded="true">Zwiń</button></header><div class="tr">
+<div class="wi"><button id="bim">Inspekcja X-Ray</button><button id="wsz">Wszystkie</button></div>
+<div class="su"><label for="xr">Ściany, stropy, dach</label><output id="xrT"></output></div><input type="range" id="xr" min="0" max="100" value="100">
+<div class="su"><label for="tr">Teren i nawierzchnie</label><output id="trT"></output></div><input type="range" id="tr" min="0" max="100" value="100">
+<div id="lista"></div>
+<div class="op">
+<label><input type="checkbox" id="meb" checked>Wyposażenie</label><label><input type="checkbox" id="ros" checked>Roślinność</label>
+<label><input type="checkbox" id="ety" checked>Etykiety</label><label><input type="checkbox" id="ao" checked>Cienie w narożach</label>
+<label class="sz">Kondygnacje<select id="kond"><option value="all">Cały dom</option><option value="dach">Bez dachu</option><option value="parter">Tylko parter</option></select></label>
+<label class="sz">Oświetlenie<select id="lam"><option value="auto">Automatycznie po zmroku</option><option value="wl">Włączone</option><option value="wyl">Wyłączone</option></select></label>
+<label class="sz">Wiek ogrodu<select id="wiek"><option value="0">Po posadzeniu</option><option value="5">5 lat</option><option value="10" selected>10 lat</option><option value="20">20 lat</option></select></label>
+</div>
+<p class="uw">Trasy kabli parteru są poglądowe: projekt określa punkt, obwód i rozdzielnicę, a drogę wyznaczono najkrócej wzdłuż ścian. Głębokości kanalizacji i nawadniania są orientacyjne, a sondy gruntowe (100 m) skrócone do 12 m. Do wykonania służą arkusze projektu.</p>
+</div></section>
+<section class="pan" id="dol"><div class="su"><label for="czas">Pora dnia, 21 czerwca</label><output id="czasT"></output></div><input type="range" id="czas" min="0" max="23.95" step="0.05" value="13"><div class="wi"><button data-pora="13">Dzień</button><button data-pora="20.1">Złota godzina</button><button data-pora="23.2">Noc</button></div></section>
+<section class="pan" id="info" hidden></section>
+<section class="pan" id="mapa"><div id="gdzie"></div><canvas id="plan" width="428" height="400"></canvas></section>
+<div class="pan" id="pom"><span>WSAD ruch, Shift szybciej, przeciągnij, aby się rozejrzeć</span><button id="mysz">Steruj myszą</button></div>
+<div id="joy"><i></i></div>
+<div id="lad"><b>Dom Bagnówka</b><span id="ladT">Wczytywanie</span><div><i id="ladP"></i></div></div>
+<script type="application/octet-stream" id="dj">%%DJ%%</script>
+<script type="application/octet-stream" id="dh">%%DH%%</script>
+<script type="application/octet-stream" id="db">%%DB%%</script>
+<script type="module">%%JS%%</script>
+</body>
+</html>
