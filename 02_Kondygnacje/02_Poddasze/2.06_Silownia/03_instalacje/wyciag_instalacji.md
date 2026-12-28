@@ -20,7 +20,6 @@ KL23 • k1 Si1a+Si1b, k2 PDLC. Ciąg Si1a biegnie bez przerw od drzwi przez ca�
 | W17 | 14085 | -12832 | 2240 | z AC-Z | — | C183 | H07RN-F 4G1,5 od AC-Z + rury Cu w otulinie | 8 | Split na SP07 nad lustrem. Kierownica wzdłuż przejścia. Rury i skropliny według IS-K2. |
 | N9 | 12840 | -17200 | 2070 | RP1-Q03 | RP1/IO2.DO07 → W18 | C184 | — | — | Folia PDLC w glifie O9 (mleczna po wyłączeniu, przezierna po załączeniu) |
 | TS16 | 11260 | -10947 | 1500 | — (24 V z LS) | → LS03 strefa Z5 (sterujący) | C411 | YTKSY 2×2×0,8 | 6 | Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z5 (2.06) [rev2] |
-| KOM-D | 13020 | -11700 | 1500 | — | — | C490 | pusta rura Ø32 z pilotem | pomiar | Puszka rewizyjna w osłonie komina T17: rura z salonu (KOM-R) i dalej na dach, pod wentylator spalin na wylocie komina, gdyby kiedyś był potrzebny (P-287). Sam wentylator nie może stać w siłowni. |
 | TH04 | 11390 | -10947 | 1500 | — | RP1/IO2 RS-485 | C286 | U/UTP Cat.6 | 9 | Czujnik RH/T Modbus RTU 24 V, bez CO₂ (P-285) • identyfikować przez PD/TH04 |
 | OKD04 | 16213 | -14579 | 1945 | — (SATEL) | Z20 | C256 | YTKSY 2×2×0,5 | 31 | Kontakt okna dachowego O10, zobacz widok dachu A03 na E07. |
 | LAN07 | 13530 | -17155 | 1450 | — | SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby) | C217 C218 | U/UTP Cat.6 | 31 | RTV, dwa niezależne porty. |

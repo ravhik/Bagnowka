@@ -121,13 +121,6 @@ punkty:
     ster: → LS03 strefa Z5 (sterujący)
     kabel: [C411, 'YTKSY 2×2×0,8', '6']
     funkcja: Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z5 (2.06) [rev2]
-  KOM-D:
-    xyz: [13020, -11700, 1500]
-    grupa: G
-    obwod: —
-    ster: —
-    kabel: [C490, 'pusta rura Ø32 z pilotem', pomiar]
-    funkcja: 'Puszka rewizyjna w osłonie komina T17: rura z salonu (KOM-R) i dalej na dach, pod wentylator spalin na wylocie komina, gdyby kiedyś był potrzebny (P-287). Sam wentylator nie może stać w siłowni.'
   TH04:
     xyz: [11390, -10947, 1500]
     grupa: K

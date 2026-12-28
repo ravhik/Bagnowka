@@ -26,7 +26,7 @@
 ## Krytyczne do uzgodnienia przed zakupem
 
 - **Nośność stropu i wylewki pod `ATX-SRX-650`:** masa własna urządzenia to **`380 kg`** (z użytkownikiem i dodatkowymi talerzami ok. `550–650 kg` na powierzchni `~1,9 m²`, tj. ~`3,0–3,4 kN/m²`, nad stropem z EPS 140 mm i w sąsiedztwie nadciągu `Poz-0.1`). **Wymaga bezwzględnego potwierdzenia przez konstruktora** (ew. płyta rozdzielcza pod matą lub wzmocnienie posadzki w miejscu `T04`) przed zakupem urządzenia!
-- **Dostęp serwisowy `W17`** nad lustrem. Punkty LED `Si2a/b/c` usunięte 28.12.2026 (P-284), czujnik `TH04` bez CO₂ (P-285). Puszka rewizyjna `KOM-D` przy kominie, pod przewód do ewentualnego wentylatora na dachu (P-287).
+- **Dostęp serwisowy `W17`** nad lustrem. Punkty LED `Si2a/b/c` usunięte 28.12.2026 (P-284), czujnik `TH04` bez CO₂ (P-285).
 
 ## Ustalenia i koordynacja
 

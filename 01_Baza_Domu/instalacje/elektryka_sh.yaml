@@ -165,7 +165,6 @@ kable_nowe:
   C487: YDYp 3×2,5 (24 V DC)                   # P-287: LED pod kominkiem, LZ-S → S5, ok. 5 m
   C488: YDYp 3×2,5                             # P-287: 230 V regulatora kominka, odgałęzienie od GN14, ok. 3 m
   C489: rura Ø32 z przewodami wg producenta    # P-287: regulator → przepustnica Ø120 i czujniki wkładu
-  C490: pusta rura Ø32 z pilotem               # P-287: regulator → puszka KOM-D w 2.06 → wylot komina
 pytania_inwestora:
   krytyczne:
   - id: Q-K1

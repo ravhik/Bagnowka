@@ -218,7 +218,6 @@ Długości są z projektu, a C038 i C297-M to szacunek. Zmierzyć przed zakrycie
 - Rekuperator Zehnder ComfoAir Q600 na strychu: wejście STOP z alarmu pożarowego, wejście „Wietrzenie” ze styku R-AUT/IO1.DO15 (kabel C483, potrzebna puszka Option Box).
 - Klimatyzacja: jedna jednostka zewnętrzna na ścianie wschodniej, wewnętrzne w sypialni, jadalni i siłowni.
 - Kominek: przepustnica powietrza na przewodzie Ø120 ma **własny regulator KOM-R** za szafką RTV (230 V z RA-Q04, kabel C488), bez boneIO. Do przepustnicy rura Ø32 (C489). Przy braku prądu przepustnica ma zostać otwarta albo dać się przestawić ręcznie; sprawdza to dostawca.
-- Druga, pusta rura Ø32 (C490) biegnie od KOM-R przez puszkę KOM-D przy kominie w siłowni na dach. To zapas pod wentylator spalin, który przy drewnie może stać tylko na wylocie komina.
 - Okap nie ruszy, gdy kominek jest gorący: termostat TK01 przerywa cewkę stycznika okapu.
 - Sauna ma własny sterownik. **Nie wolno jej włączać zdalnie** ani wznawiać po powrocie zasilania. Sterownik daje tylko sygnał pracy.
 
@@ -594,7 +593,7 @@ Projekt ogrodu E6 rev. K jest zaakceptowany przez inwestora (27.12.2026), oświe
 - Osobne przepusty: front przy wejściu, pergola, gniazda i kinkiety na elewacji. Wykonać przed ociepleniem.
 - Kable ułożyć po odwiertach pompy ciepła, a przed nawierzchniami i nasadzeniami.
 - W ziemi rury osobno dla energii i sygnału, po ułożeniu pomiar geodezyjny i zdjęcia.
-- Na dachu: czujnik wiatru WS02, kabel C329 na przyszłą stację pogodową, pusta rura do wylotu komina (C490), router LTE, grzanie rynien garażu (RG-Q17), przewody PV i odgromówka.
+- Na dachu: czujnik wiatru WS02, kabel C329 na przyszłą stację pogodową, router LTE, grzanie rynien garażu (RG-Q17), przewody PV i odgromówka.
 
 ## 13. Gdy coś przestanie działać
 
