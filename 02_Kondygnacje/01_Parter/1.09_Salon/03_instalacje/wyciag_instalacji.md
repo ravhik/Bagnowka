@@ -27,7 +27,7 @@
 | `S2b` | L | 12300, -15910, 2800 | SUFIT | R-AUT | RA-Q01 / DIM2.O2 (S2) | Przejście przy RTV, optyka 36° cofnięta w matowej tulei. Wyłączona podczas filmu. |
 | `S3` | L | 9280, -17150, 2660 | SUFIT | R-AUT | RA-Q01 / PWM2.CH1-2 (C) | LED w maskownicy karnisza nad przeszkleniem płd. (D1): świecąca zasłona wieczorem; nad sofą sufit gładki (nadciąg Poz-0.1 — brak podciągu do maskowania) |
 | `S4` | L | 13420, -16240, 2030 | W | R-AUT | RA-Q01 / PWM2.CH3-4 (C) | Zasilanie za panelem. Dwa ukryte profile 2360 mm po 300 lm/m na ścianę, góra i dół. Film 10%. |
-| `TH03` | H | 9275, -13513, 1100 | E | R-AUT | — / R-AUT/IO1 RS-485 | Czujnik CO₂/RH/T (Modbus RTU) w ramce KL24, skrajne pole od sofy (P-281) |
+| `TH03` | H | 9275, -13513, 1100 | E | RG | — / RG/IO1 RS-485 | Czujnik CO₂/RH/T (Modbus RTU) w ramce KL24, skrajne pole od sofy (P-281) |
 | `TK01` | H | 13260, -12299, 2300 | S | R-AUT | — (24 V PS24-RA) / w szereg z cewką K-OK; stan → IO1.DI11 | Termostat bimetaliczny NC 24 V przy czopuchu kominka (próg 60 °C): rozwiera cewkę K-OK okapu |
 | `TS08` | H | 9275, -13442, 1100 | E | LS01 | — (24 V z LS) / → LS01 strefa Z1 (sterujący) | Czujnik temperatury w ramce KL24 za płaską zaślepką ze szczelinami, bez nastawy na miejscu (P-281), ściana zachodnia salonu; pętle CO01.07 i CO01.08 |
 

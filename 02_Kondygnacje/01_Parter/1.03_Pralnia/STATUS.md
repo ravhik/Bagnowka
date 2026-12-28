@@ -45,3 +45,7 @@
 ## Zmiana · 28.12.2026 (P-281)
 
 - Czujniki `TS03` i `TH01` w ramce włącznika `KL-1.03` na H 1100. Włącznik 30 mm bliżej drzwi (x 12 490). Zmienione arkusze: `F-1.03_07`, `IE-1.03_K1`.
+
+## Zmiana · 28.12.2026 (P-283)
+
+- Zestaw strefowy `LS02` przy `CO02`: moduł NTC, zasilacz 24 V i zaciski. Strefami podłogówki steruje `RPral/IO3.DO17–22`, kabel `C298-S`. Zmieniony arkusz: `IE-1.03_K1`.

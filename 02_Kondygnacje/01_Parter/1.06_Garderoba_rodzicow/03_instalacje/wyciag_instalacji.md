@@ -20,7 +20,7 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 ## 3. Ogrzewanie podłogowe / ścienne i chłodzenie (1 pętli)
 | Pętla | Rozdzielacz | Typ | Rozstaw | Dł. [m] | Moc [W] | Chłodzenie pasywne | Termostat |
 |---|---|---|---|---|---|---|---|
-| `CO02.07` | CO02 | podlogowe | 150 mm | 52.4 m | 140 W | NIE | TS06 (LS02.Z3) |
+| `CO02.07` | CO02 | podlogowe | 150 mm | 52.4 m | 140 W | NIE | TS06 (LS02.Z5) |
 
 ## 4. Wentylacja / Rekuperacja (1 punktów)
 | ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |

@@ -155,7 +155,7 @@ def sanitary():
           'Darcy–Weisbach. ρ 1030 kg/m³, cp 3,8 kJ/(kg·K). Opór dodatkowy założony 18 kPa i 12 m wspólnego przewodu ID 32,6. Przy 0,67 l/s producent podaje 69 kPa, dla drugiego punktu wymagana osobna krzywa. Re < 2300 sprawdzić w EED.',
           'Sonda|Suma l/s|Na U l/min|μ mPa·s|v m/s|Re|λ|U kPa|Wspólne kPa|Inne kPa|Razem kPa|Zapas kPa',[12,13,16,13,12,16,12,13,16,13,16,14],s['losses'])
     sheet('07 Pętle','Ogrzewanie parteru   /   CO01 i CO02',
-          'Rury 16×2. Długości z dojściami, przepływy i opory z podlogowka_dom, te same co na arkuszach CO. Wspólne Z3 LS02 wymaga blokady chłodzenia CO02.07, nawet przy awarii siłownika NO.',
+          'Rury 16×2. Długości z dojściami, przepływy i opory z podlogowka_dom, te same co na arkuszach CO. Garderoba 1.06 ma własną strefę LS02.Z5, zamkniętą w chłodzeniu (P-283).',
           'Pętla|Pom.|L m|Q W|Listwa|Termostat|l/min|l/h|Δp kPa|Chłodzenie|Wyrównanie kPa',[16,18,14,12,18,16,14,15,14,20,19],
           [(k,a,L,W,ls,CO[k]['ts'],f,f*60,dp,'dopuszczone' if CO[k]['chlodz'] else 'wyłączone',
             max(x[6] for x in H['loops'] if x[0][:4]==k[:4])-dp) for k,a,L,W,ls,f,dp,*_ in H['loops']])
@@ -316,7 +316,7 @@ def cabling():
        'C396':'Rev2 podaje lokalnie 2 m. Wyjście musi dojść do RPral, nowy pomiar.',
        'C397':'Rev2 podaje lokalnie 2 m. Dwie pary do RP1, nowy pomiar.',
        'C418':'Dwie pary na SG A i B. EVU osobno T1-07. Nie zakładać wspólnego przewodu powrotnego.',
-       'C432':'Wyłącznie przez wejście AUX ze zgodną funkcją. Zabezpieczyć przepływ w ECO.',
+       'C432':'Rezerwa, nie podłączać. Pompa pracuje według własnej krzywej (P-283).',
        'C449':'Połączenie wewnętrzne sekcji N. Zweryfikować przypisanie obu WLZ.',
        'C450':'Połączenie wewnętrzne sekcji B1. Nie mostkować szyn neutralnych.',
        'C074':'LS01 w garażu, strefa Z1, TS08 salon, ściana zachodnia (P-214, P-231).',
@@ -341,7 +341,7 @@ def cabling():
         ('T1-07','RG IO2','HV01','osobna para EVU',8,'DO03, izolowany styk ze stanem bezpiecznym.'),
         ('T1-08','PC-AUT','P1 / PCS / HX','wg automatyki producenta',None,'Zasilanie i sygnały osobnymi odcinkami. Sprawdzić AUX, czujniki, ewentualny moduł rozszerzeń.'),
         ('T1-09','ochrona chłodu','LS01–03','styki, czujniki i awaria',None,'Sprzętowy tor RH i detekcji kondensacji. Wymaga koordynacji z każdą strefą.'),
-        ('T1-10','R-AUT','LS01','RS485 + ECO oddzielnie',6,'Nie łączyć 24 V ze stykiem obcym bez weryfikacji interfejsu.'),
+        ('T1-10','R-AUT','LS01','RS-485 C297-M i YKSLY 14×0,75 C297-S',11,'Strefy podłogówki DO17–21 i styk SK1. 24 V z zasilacza LS01 (P-283).'),
         ('T1-11','RG','KD-T','wg WE',4,'Dedykowany bufor kontroli dostępu.'),
         ('T1-12','GSU','metal i IT','wg ochrony WE',None,'Połączenia ochronne i wyrównawcze, ocena LPS i SPD.'),
         ('T1-13','R-AUT','RACK','2 × Cat.6',5,'UP-RA A i B, długość na każdy tor. Port B pozostawić bez połączenia do testu RSTP.'),
@@ -365,7 +365,7 @@ def cabling():
 def controls():
     rows=channels()
     sheet('24 Sterowanie','Przydział roboczy RG-A i R-AUT',
-          'Wariant do akceptacji. Zestawienie uzupełnia rev2 i proponuje DIM4 dla S2. Adresy 1.09–11 nie są zmianą firmware. C300 Ethernet, TH03 / LS01 na RS-485 modułu R-AUT/IO1, WS01 na R-AUT/IO2, bez bramki (P-280).',
+          'Wariant do akceptacji. Zestawienie uzupełnia rev2 i proponuje DIM4 dla S2. Adresy 1.09–11 nie są zmianą firmware. C300 Ethernet, LS01 na RS-485 modułu R-AUT/IO1, WS01 na R-AUT/IO2, TH03 na RG/IO1, bez bramki (P-280).',
           'Sterownik|Kanał|Funkcja|Podstawa',[30,18,78,56],sorted(rows))
     occ=[]
     for name in sorted(set(r[0] for r in rows)):

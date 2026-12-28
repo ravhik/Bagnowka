@@ -246,11 +246,11 @@ def electrical():
     start('Zasilanie i alarm','Co ma działać bez serwera','Próby zaczynamy bez Home Assistant, Internetu i połączenia między szafami. Następnie odłączamy zasilanie podstawowe.')
     details(M,159,half,[
         ('W5   /   sprężarka i automatyka pompy',
-         'Wariant zasilania B1 przez RG-Q31, C116 do rozłącznika QS-PC. W projekcie rev2 zapisano C16 3P i RCD typu B 30 mA. Trzeba zweryfikować je dla S1156-13, źródła rezerwowego i rzeczywistych przewodów. PC-AUT i listwa LS01 pozostają na RA-Q10.'),
+         'Wariant zasilania B1 przez RG-Q31, C116 do rozłącznika QS-PC. W projekcie rev2 zapisano C16 3P i RCD typu B 30 mA. Trzeba zweryfikować je dla S1156-13, źródła rezerwowego i rzeczywistych przewodów. PC-AUT i zestaw strefowy LS01 pozostają na RA-Q10.'),
         ('W6   /   blokada grzałki',
          'Zostawić C117 z RG-Q05 jako opisaną rezerwę bez napięcia. Nie wprowadzać dwóch zasilań do pompy. Na EPS wymagana sprzętowa blokada dogrzewania, skuteczna także w trybie awaryjnym. Gdy nie da się tego wykazać, wstrzymać pracę pompy z EPS.'),
         ('Sterowanie pompy ciepła',
-         'C300 to Ethernet i Modbus TCP. Z RG IO2 trzy izolowane styki dla EVU oraz obu wejść SG. Dwie pary C418 do SG i osobna para T1-07 do EVU. Funkcja C432 z LS01 wymaga potwierdzenia wolnego wejścia AUX i logiki minimalnego przepływu.'),
+         'C300 to Ethernet i Modbus TCP. Z RG IO2 trzy izolowane styki dla EVU oraz obu wejść SG. Dwie pary C418 do SG i osobna para T1-07 do EVU. C432 zostaje jako rezerwa. Strefami podłogówki steruje boneIO (P-283).'),
         ('Światło i cyrkulacja',
          'CZ5 uruchamia PG1 przez R-AUT IO1. Druga oprawa PG2 ma ręczny łącznik Ł-T1. Obydwie są na RA-Q02. Przyjęto około 221 lx na oprawę i 441 lx łącznie. GN30 przez przekaźnik, GN31 zasilane stale. Pompa cyrkulacji pracuje według lokalnego harmonogramu.')],limit=707,fs=12.8)
     details(right,159,half,[

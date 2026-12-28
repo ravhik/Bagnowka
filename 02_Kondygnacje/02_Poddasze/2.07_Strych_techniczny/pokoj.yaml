@@ -131,14 +131,14 @@ punkty:
     obwod: RP1-Q12
     ster: RP1/IO2 RS-485 (C431)
     kabel: [C299, 'YDYp 3×1,5', '5']
-    funkcja: Listwa strefowa 230/24 V (8 stref, siłowniki NO 24 V) przy rozdzielaczu CO03
+    funkcja: Zestaw strefowy LS03, moduł NTC tM-TH8, zasilacz 24 V i zaciski, miejsce na listwę 230 mm (P-283)
     bylo_PD09: [9180, -11790, 830]
     cel: Nad szafką CO03.
   CO03:
     xyz: [9180, -11920, 610]
     grupa: T
     obwod: —
-    ster: siłowniki ← LS03
+    ster: siłowniki ← RP1/IO2.DO17-23 (C299-S)
     kabel: [PD6-CO, —, —]
     funkcja: Rozdzielacz 13 obwodów, przepływomierze 0–2,5 l/min, siłowniki NO 24 V na każdej pętli strefy
   C431:

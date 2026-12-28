@@ -230,7 +230,7 @@ ogrzewanie:
     q_w: 140
     chlodz: false
     ts: TS06
-    listwa: LS02.Z3
+    listwa: LS02.Z5
     strefa_rect:
     - 15605
     - -13409

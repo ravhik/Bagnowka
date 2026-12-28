@@ -38,7 +38,7 @@ def odswiez():
         s+='\n'+p['projekt']['koordynacja']+'\n\n'
         if p['wentylacja']:
             s+=tabela(['Terminal','PW XY','PD10 XY','m³/h','Przewody'],[[k,a['xy'],v,a['q'],str(a['rury'])+' × '+a['typ']] for k,v in p['wentylacja'].items() for a in inst['vent'] if a['pom']==k[2:]])
-        if i in (1,7):s+='\nTS11 steruje strefą Z6 holu (CO03.01), TS18 strefą Z7 strychu (CO03.14) bez chłodzenia (P-246). Osiem wyjść LS03: zajęte Z1–Z7, wolne Z8.\n'
+        if i in (1,7):s+='\nTS11 steruje strefą Z6 holu (CO03.01), TS18 strefą Z7 strychu (CO03.14) bez chłodzenia (P-246). Strefami steruje RP1/IO2.DO17–23, wolne DO24 (P-283).\n'
         if i==3:s+='\nWanna W1, WC3, U3 i N2 do KS1. U3, WC3 i podejście wody W1 za ścianką kolankową (P-253, P-265). Zsyp WK-01 Ø300 w osi 11920 / −6760 zgodnej z 1.03. Rozdzielić od rur i przepustów. Nie uruchamiać sauny z HA.\n'
         (DIR[i]/'03_instalacje/wyciag_instalacji.md').write_text(s,'utf8')
     print(f"PD10 • {len(pokoje)} pokoi i {len(y['osie'])} punktów")

@@ -748,7 +748,7 @@ produkty:
   HVAC-CO02:
     kat: Ogrzewanie
     prod: KAN-therm
-    model: InoxFlow 12 obwodów, LS02, rezerwa montażowa pod blatem do doboru IS
+    model: InoxFlow 12 obwodów, zestaw strefowy LS02, rezerwa montażowa pod blatem do doboru IS
     wym: 860×135×700
     mat: stal nierdzewna, panel zdejmowany
     cena_pln: 3400
@@ -1014,3 +1014,11 @@ produkty:
     mat: żeliwo
     status: T1 sprawdzić punkt pracy przy 1,6 m³/h, izolację i pracę w chłodzeniu
     zrodlo: https://wilo.com/pl/pl/Produkty-i-zastosowania/pl/produkty/stratos-pico_id331/4244404
+  SH-NTC-LS:
+    kat: Smart Home
+    prod: ICP DAS
+    model: tM-TH8 CR • 3 szt., po jednym w LS01–LS03
+    wym: 52×98×27
+    mat: tworzywo, szyna DIN
+    status: P-283, ok. 120 € netto za szt. (sklep ICPDAS-Europe, 28.12.2026); zamiennik Seneca Z-8NTC
+    zrodlo: https://www.icpdas.com/en/product/tM-TH8

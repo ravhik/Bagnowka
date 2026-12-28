@@ -467,7 +467,7 @@ def zapisz_baze():
     sh = "elektryka_sh.yaml"
     blok(sh, "- szafa: RPral\n  modul: RPral/IO1", [(r"zajetosc: .*?\n", "zajetosc: DI 14/32 • DO 10/32\n"), (r"rez_pct: [\d.]+", "rez_pct: 56.2"),
                                                   (r"zakres: .*", "zakres: K1 wiatrołap, K4 korytarz, KN-P1/P2, Pr1 pralnia; 1.04 — DO06 G1 (SW1 DIM2), DO07 LN01/LN01b, DO09 GN8a, DO10 K-3D, DO11 G6; DI09 SATEL PIR02, DI10–DI13 gabinet, DI14 BOOST pralni")])
-    blok(sh, "- szafa: RPral\n  modul: RPral/IO3", [(r"zajetosc: .*?\n", "zajetosc: DI 10/32 • DO 8/32\n"), (r"rez_pct: [\d.]+", "rez_pct: 68.8"),
+    blok(sh, "- szafa: RPral\n  modul: RPral/IO3", [(r"zajetosc: .*?\n", "zajetosc: DI 10/32 • DO 14/32\n"), (r"rez_pct: [\d.]+", "rez_pct: 56.2"),
                                                   (r"zakres: .*", "zakres: Napędy N1/N2 (gabinet, DI01–DI04 osobno dla O3 i O4, DI10 Dobranoc), N3/N4 (sypialnia), DI09 WIATR, DI11 zrzut B2")])
     blok(sh, "- szafa: RPral\n  modul: RPral/PWM2", [(r"zajetosc: .*?\n", "zajetosc: CH 4/8 • IN 4/8\n"), (r"rez_pct: [\d.]+", "rez_pct: 50.0"), (r"zakres: .*", "zakres: K2 lustra 1.01 (CH1-2), Ł2 lustro 1.05 (CH3), G5 witryna 1.04 (CH8); IN1 KL1, IN5 MW1, IN6–7 gabinet")])
     g = inst / sh

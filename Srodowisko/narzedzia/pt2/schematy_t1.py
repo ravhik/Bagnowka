@@ -162,7 +162,7 @@ def electric():
         'RG IO2.DO03 / blokada EVU, osobna para',
         'DO04 i DO05 / SG-A i SG-B, dwie pary C418',
         'DO08 • K-ZN2 / zrzut odbioru W6 po stronie N',
-        'LS01 w 1.15 • C432 / lokalne żądanie przez interfejs',
+        'C432 / rezerwa, nie podłączać (P-283)',
         'C300 • LAN / Modbus TCP z sieci automatyki'],violet,'T-AUTOMATYKA','x|x|x|x')
     row(3,'Zasilanie urządzeń IT   /   UPS za B1, audio i klimatyzator techniczny oddzielnie poza EPS',[
         'RG-Q35 • L2 / B1, limit obliczeniowy 1200 W',
@@ -196,7 +196,7 @@ def electric():
     row(7,'Autonomia   /   test z odłączonym serwerem, Internetem i siecią LAN',[
         'L0 • PG2 / Ł-T1 bez sterownika, RA-Q02',
         'L1 • PG1 / CZ5 → RA IO1.DI10 → DO05',
-        'LS01 w 1.15 / TS01, 08, 09, 17 → 8 × NO',
+        'LS01 w 1.15 / czujniki → RA IO1 → 8 × NO',
         'Blokada chłodu / punkt rosy i zawór NC',
         'Rejestracja / kamery i NVR w VLAN 40',
         'HA i MQTT / osobny host SSD, kopia na NAS'],aqua,'T-AUTOMATYKA','x|x|x|x|x')

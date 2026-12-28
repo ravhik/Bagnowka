@@ -475,13 +475,13 @@ punkty:
   rot: 90
   mont: sciana
   opis: Czujnik CO₂/RH/T (Modbus RTU) na ścianie zach., nad końcem sofy
-  rozdz: R-AUT
+  rozdz: RG
   obwod: —
   kabel: C285
   przewod: U/UTP Cat.6
-  od: R-AUT
+  od: RG
   dl_m: '23'
-  ster: R-AUT/IO1 RS-485
+  ster: RG/IO1 RS-485
   zrodlo: pilotaż
 - id: TK01
   typ: EL-CZUJNIK

@@ -20,7 +20,7 @@
 | `PIR02` | T | 14550, -8655, 2700 | SUFIT | SATEL | — (SATEL) / Z23 | Mini PIR alarmowy na suficie GK +2,70 m. Pole ruchu w poprzek wyjścia z 1.04. |
 | `PR2` | T | 14240, -9870, 1100 | N | RPral | — / — (rezerwa) | Rezerwa pod klawisz: puszka z zaślepką i przewód, końce otwarte i opisane w RPral |
 | `PR28` | T | 15095, -7640, 1100 | S | RPral | — / — (rezerwa) | Rezerwa pod klawisz przy D-1.04 (15,5 cm od ościeża / 10 cm od opaski): puszka z zaślepką i przewód, końce otwarte i opisane w RPral |
-| `TS02` | H | 14240, -9870, 1500 | N | LS02 | — (24 V z LS) / → LS02 wejście czujnika niesterującego; odczyt przez RPral/IO3 RS-485 | Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — POMIAROWY (1.02) [rev2] |
+| `TS02` | H | 14240, -9870, 1500 | N | LS02 | — (24 V z LS) / kabel na zaciskach LS02, bez wejścia (P-283) | Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — POMIAROWY (1.02) [rev2] |
 
 ## 2. Instalacje sanitarne WOD-KAN (0 przyborów)
 _Brak przyborów WOD-KAN w tym pomieszczeniu._

@@ -29,6 +29,42 @@ def test_dlugosc_magistrali():
         assert not d or 2 * sum(d) - max(d) <= T['max_magistrala_m'], (m, d)
 
 
+def test_dlugosc_wg_rzutu():
+    """P-283: długość kabla nie mniejsza niż droga po osiach na rzucie; po przeniesieniu punktu trzeba ją przeliczyć."""
+    szafy = {'RG': (460, -7880), 'R-AUT': (460, -7410), 'RPral': tuple(P['PS24-RPral'][2:4])}
+    for m, u in T['rs485'].items():
+        s = szafy.get(m.split('/')[0])
+        for k in u:
+            if s and k in P and k in T['dlugosci_m']:
+                d = (abs(P[k][2] - s[0]) + abs(P[k][3] - s[1])) / 1000
+                assert T['dlugosci_m'][k] >= d, (k, T['dlugosci_m'][k], d)
+
+
+def test_strefy_podlogowki():
+    """P-283: pełne pary COM wolne, 30 % rezerwy, 8 wejść NTC, każda strefa i siłownik ma sterowanie."""
+    import sys
+    sys.path.insert(0, str(R / 'Srodowisko/narzedzia/pt2'))
+    import adresy
+    zaj = set(adresy.przydzial(P))
+    zaj |= {c for k, v in PODD.items() for c in adresy.kanaly(v.get('ster'), 'RP1')}
+    petle = [q['listwa'] for q in czyt('01_Baza_Domu/instalacje/ogrzewanie_co.yaml')['ogrzewanie'].values() if q['listwa'].startswith('LS')]
+    Z = T['zestaw_strefowy']
+    for ls, s in T['strefy_ogrzewania'].items():
+        szafa, m = s['modul'].split('/')
+        do = {int(x[2:]) for x in [*s['wyjscia'].values(), *s['wolne']]}
+        assert len(do) % 2 == 0 and min(do) % 2 == 1 and do == set(range(min(do), max(do) + 1)), ls
+        moje = {int(x[2:]) for x in s['wyjscia'].values()}
+        assert {n for a, b, r, n in zaj if (a, b, r) == (szafa, m, 'DO')} & do == moje, ls
+        assert sum((a, b, r) == (szafa, m, 'DO') for a, b, r, _ in zaj) <= .7 * 32, ls
+        assert len(s['wejscia']) <= Z['modul_ntc']['wejsc'], ls
+        assert all(k in P or k in PODD for k in s['wejscia']), ls
+        assert ls in T['rs485'][s['modul']], ls
+        assert s['silowniki'] * Z['silownik']['W'] + 1 <= .7 * Z['zasilacz']['W'], ls
+        if ls != 'LS03':
+            uz = [x.split('.')[1] for x in petle if x.startswith(ls)]
+            assert set(uz) == set(s['wyjscia']) and len(uz) == s['silowniki'], (ls, uz)
+
+
 def test_punkty_zgodne():
     for m, urz in T['rs485'].items():
         for k in urz:

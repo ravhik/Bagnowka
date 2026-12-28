@@ -82,4 +82,4 @@ Moc całej posadzki z dojściami 505 W, straty pokoju 320 W.
 Szafa RP1 otwiera się w strychu 2.07. W siedzisku H03 i pionie SP12a biegną kanały (IS-13), zabudowa jest stała. AP03 dostępny z pełnej posadzki. Sprawdzić pokrycie przy biurkach i TV przy zamkniętych drzwiach. Bez drugiego AP przed pomiarem. Transfer do 2.03 i 2.07, bez nawiewnika w holu.
 
 
-TS11 steruje strefą Z6 holu (CO03.01), TS18 strefą Z7 strychu (CO03.14) bez chłodzenia (P-246). Osiem wyjść LS03: zajęte Z1–Z7, wolne Z8.
+TS11 steruje strefą Z6 holu (CO03.01), TS18 strefą Z7 strychu (CO03.14) bez chłodzenia (P-246). Strefami steruje RP1/IO2.DO17–23, wolne DO24 (P-283).

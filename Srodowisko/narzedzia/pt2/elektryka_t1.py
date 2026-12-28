@@ -42,6 +42,7 @@ def channels():
                  ['R-AUT/IO1','DO12','DIM3.SW1 (J4)','T1, dwuklik KL10.1 wg P-158'],
                  ['R-AUT/IO1','DO13','Ku4','PT02'],['R-AUT/IO1','DI13','Stan KN-1.11','PT02'],
                  ['R-AUT/IO1','DI14','KL25.4 wietrzenie','P-231'],['R-AUT/IO1','DI15','KL25.2, ściemnianie J1','P-231'],['R-AUT/IO1','DO15','Wietrzenie HV02, przekaźnik 24 V, C483','P-231'],
+                 *[['R-AUT/IO1',f'DO{16+i}',f'Podłogówka LS01.Z{i}, siłowniki 24 V','P-283'] for i in range(1,6)],
                  ['R-AUT/IO2','DI11','KL25.3 osłony jadalni','P-231'],['R-AUT/IO2','DI12','KT09 z INT-ORS, blokada N7','P-231'],
                  ['R-AUT/IO2','DO10','GN84 przez przekaźnik 16 A','P-216'],['R-AUT/IO2','DO11','GN85 przez przekaźnik 16 A','P-216']])
     for name,d in C['pwm_t1'].items():
@@ -70,7 +71,8 @@ def contacts(rows=None):
                       9:('RA-Q01','L1 • B10 / RA1','DIM2.SW1 i LZ-S. Potwierdzić prąd załączenia LZ-S.'),
                       11:('RA-Q01','L1 • B10 / RA1','LZ-J i DIM3.SW1. Do DIM3.SW1 równolegle przycisk RĘKA. Potwierdzić prąd załączenia LZ-J.'),
                       13:('RA-Q01','L1 • B10 / RA1','Ku4, równolegle łącznik RĘKA. Sprawdzić rzeczywistą fazę RA1.'),
-                      15:('PS24-RA','24 V DC','Przekaźnik pośredni wietrzenia, styk bez napięcia do Option Box HV02 (C483, P-231).')},
+                      15:('PS24-RA','24 V DC','Przekaźnik pośredni wietrzenia, styk bez napięcia do Option Box HV02 (C483, P-231).'),
+                      **{i:('Zasilacz LS01','24 V DC','Siłowniki NO stref LS01, C297-S. Osobne źródło, nie łączyć z PS24-RA.') for i in (17,19,21)}},
         'R-AUT/IO2':{**{i:('PS24-RA','24 V DC','Sterowanie K-N%d. RA-Q06 poprzez blokadę sprzętową i ograniczenie czasu. Odwrócenie po zatrzymaniu.'%(5+i//2)) for i in [1,3,5,7]},
                      9:('PS24-RA','24 V DC','Przekaźniki do GN30 z RA-Q11 i GN84 z RA-Q05. GN31 stale, bez przekaźnika.'),
                      11:('PS24-RA','24 V DC','Przekaźnik do GN85 z RA-Q05, lampki świąteczne.')},

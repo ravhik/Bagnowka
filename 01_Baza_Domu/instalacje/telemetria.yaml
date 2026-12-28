@@ -8,26 +8,27 @@ zasady:
   - "Nie dokładamy czujnika bez automatyzacji, która go używa."
 max_urzadzen_na_modul: 4      # producent testował 5: https://boneio.eu/pl/docs/esp/products/esp_32_10/hardware-installation
 max_magistrala_m: 30         # limit producenta: https://cdn.boneio.eu/manuals/esp32_cover_cover_mix_EN.pdf, s. 8 (v2025/01)
-dlugosci_m: {LS01: 3, TH03: 23, WS01: 23, TH02: 12, TH08: 11, LS02: 3, TH01: 6, RH05: 9, LS03: 5, TH04: 9}      # Kable.csv rev2; C475 z IE-1.04; C038 i C297-M szacunek
+dlugosci_m: {LS01: 11, TH03: 23, WS01: 23, TH02: 12, TH08: 11, LS02: 3, TH01: 6, RH05: 9, LS03: 5, TH04: 9}      # Kable.csv rev2; C475 z IE-1.04; C038 szacunek; C297-M z rzutu, LS01 w garażu (P-283)
 usuniete: [RG/GW, R-AUT/GW, RPral/GW, RP1/GW]
 rs485:                         # moduł: {urządzenie: [kabel, pomiar, użycie]}; odczyt co 30 s, LM01 co 1 s (założenie)
   RG/IO2:
     LM01: [w szafie, "prąd i moc L1–L3", "limit 22 kW, lokalnie"]
-  R-AUT/IO1:
+  RG/IO1:                      # P-283: LS01 ma 11 m do R-AUT, razem z TH03 byłoby 45 m
     TH03: [C285, "CO₂, RH, T salonu", "wentylacja, punkt rosy"]
-    LS01: [C297-M, "temperatury i nastawy stref", "podgląd, harmonogram"]
-  R-AUT/IO2:                   # P-282: osobno, bo z TH03 przekroczyłoby 30 m
+  R-AUT/IO1:
+    LS01: [C297-M, "temperatury NTC (tM-TH8)", "regulacja stref lokalnie, podgląd w HA"]
+  R-AUT/IO2:                   # P-282: osobno, bo z LS01 przekroczyłoby 30 m
     WS01: [C329, "wiatr, deszcz, słońce, T", "osłony, podlewanie; ochrona od wiatru osobno z WS02"]
   RPral/IO1:                   # P-282: jak wyżej, z TH08 byłoby 34 m
     TH02: [C284, "CO₂, RH, T sypialni", "wentylacja, punkt rosy"]
   RPral/IO2:
     TH08: [C475, "CO₂, RH, T gabinetu", "wentylacja, punkt rosy"]
   RPral/IO3:
-    LS02: [C430, "temperatury i nastawy stref", "podgląd, harmonogram"]
+    LS02: [C430, "temperatury NTC (tM-TH8)", "regulacja stref lokalnie, podgląd w HA"]
     TH01: [C283, "RH, T pralni", "wentylacja przy suszeniu"]
     RH05: [C038, "RH, T łazienki", "wentylacja po prysznicu"]
   RP1/IO2:
-    LS03: [C431, "temperatury i nastawy stref", "podgląd, harmonogram"]
+    LS03: [C431, "temperatury NTC (tM-TH8)", "regulacja stref lokalnie, podgląd w HA"]
     TH04: [C286, "CO₂, RH, T siłowni", "wentylacja, punkt rosy"]
 lan:                           # odczyt przez HA; awaria HA nie zatrzymuje urządzenia
   HV01: "pompa ciepła NIBE S1156-13, Modbus TCP"
@@ -47,9 +48,28 @@ skraplanie:                    # chłodzenie podłogowe
   dzialanie: "czujnik kondensacji na belce zasilania blokuje chłodzenie sprzętowo; przerwany przewód = blokada"
   granica: "zasilanie nie niższe niż najwyższy punkt rosy z TH01–TH04 i TH08 + 2 K; brak świeżego pomiaru = brak chłodzenia"
   typ: "Danfoss CF-DS 088U0251: na rurę do Ø 50, 24 V AC/DC, styk przełączny bezpotencjałowy, próg 90 ± 3 % RH"      # https://assets.danfoss.com/documents/475710/AI176986477325pl-000302.pdf
-  status: "wpięcie potwierdza projektant IS; brak kabli SK1–SK3 w zestawieniu"
-wymagania_listew:              # LS01–LS03, model niewybrany
-  [Modbus RTU z odczytem temperatur i zapisem nastaw, tryb chłodzenia, wejście blokady punktu rosy, siłowniki NO 24 V, czujnik zewnętrzny NTC, wejście czujnika podłogi, praca bez sieci]
+  status: "styki szeregowo do RG (B12): SK1 kablem C297-S, SK2 C298-S i wolną parą C447, SK3 C299-S i wolną parą C190; odcięcie chłodu po stronie pompy potwierdza projektant IS"
+strefy_ogrzewania:             # P-283, decyzja inwestora 28.12.2026: strefami steruje boneIO, bez firmowych listew
+  LS01: {rozdzielacz: CO01, modul: R-AUT/IO1, wyjscia: {Z1: DO17, Z2: DO18, Z3: DO19, Z4: DO20, Z5: DO21}, wolne: [DO22], wejscia: [TS01, TS08, TS09, TS17, TP01, TP04, TP05], silowniki: 8, zasilanie: C297, sterowanie: C297-S, magistrala: C297-M}
+  LS02: {rozdzielacz: CO02, modul: RPral/IO3, wyjscia: {Z1: DO17, Z2: DO18, Z3: DO19, Z4: DO20, Z5: DO21, Z6: DO22}, wolne: [], wejscia: [TS03, TS04, TS05, TS06, TS07, TP02, TP03, TP07], silowniki: 8, zasilanie: C298, sterowanie: C298-S, magistrala: C430}
+  LS03: {rozdzielacz: CO03, modul: RP1/IO2, wyjscia: {Z1: DO17, Z2: DO18, Z3: DO19, Z4: DO20, Z5: DO21, Z6: DO22, Z7: DO23}, wolne: [DO24], wejscia: [TS11, TS12, TS13, TS14, TS15, TS16, TS18, TP06], silowniki: 13, zasilanie: C299, sterowanie: C299-S, magistrala: C431}
+zestaw_strefowy:               # LS01–LS03: jednakowy zestaw na szynie DIN nad rozdzielaczem
+  modul_ntc: {typ: "ICP DAS tM-TH8", wejsc: 8, wym: [52, 98, 27], zasilanie: "10–30 V DC, do 1 W", cena_eur_netto: 120, zrodlo: "https://www.icpdas.com/en/product/tM-TH8"}
+  zamiennik: "Seneca Z-8NTC, 149 € + podstawa 26 €; głębokość 111 mm, nie wchodzi do szafki 110 mm"
+  zasilacz: {typ: "24 V DC, 60 W, SELV, na szynę DIN, do 55 mm głębokości", W: 60}
+  silownik: {typ: "termoelektryczny NO 24 V AC/DC, M30×1,5 albo wg rozdzielacza", W: 2, rozruch_A: 0.3, zrodlo: "założenie z karty ENGO E30NC-24 (NC), dla NO wg karty wybranego modelu"}
+  czujniki: "NTC 10 kΩ przy 25 °C, jeden typ w całym domu; krzywa wpisana w moduł"
+  zasilanie_belki: "czujnik DS18B20 na rurze zasilającej, 1-Wire do tego samego modułu boneIO parą 1 kabla magistrali; limit producenta 20 m"
+  miejsce_mm: [800, 200, 100]  # szer., wys., gł.
+  pod_listwe: "na szynie zostaje 230 mm wolnego oraz zasilanie 230 V i RS-485; wszystkie czujniki i siłowniki na opisanych zaciskach, więc listwę można wstawić później bez nowych kabli"
+regulacja:                     # program w boneIO, działa bez HA i sieci; progi to założenia do nastawienia po uruchomieniu
+  - "Strefa: histereza ± 0,2 K, zmiana stanu najwyżej co 10 min. Nastawy zapisane w module."
+  - "Tryb z temperatury zasilania belki: od 26 °C grzanie, do 22 °C chłodzenie, pomiędzy bez zmiany."
+  - "W chłodzeniu zamknięte: garaż, łazienki, pralnia, garderoba 1.06 i strych. Brak pomiaru: w grzaniu strefa otwarta, w chłodzeniu zamknięta."
+  - "Z1–Z3 z LS01 wg średniej TS08 i TS09; gdy jeden zawiedzie, działa drugi."
+  - "Wyjścia włączane kolejno co 1 s, żeby prąd rozruchowy nie przeciążył zasilacza. Raz w tygodniu ruch każdego zaworu."
+  - "Zanik sterownika albo zasilania: siłowniki NO otwarte, dom grzeje bez regulacji pokojowej. Chłodzenie blokuje osobno tor SK."
+nieuzywane: {TS02: "kabel C424 zostaje na zaciskach LS02; brak wolnego wejścia i automatyzacji", C432: "zapotrzebowanie do pompy: rezerwa, pompa pracuje wg własnej krzywej"}
 automatyzacje:
   lokalnie:
     - "ruch → światło; wiatr WS02 → żaluzje w górę; LM01 → odłączanie odbiorników; zalanie → W7; pożar → stop rekuperatora"
@@ -61,4 +81,4 @@ automatyzacje:
     - {gdy: "scena Wyjście", to: "lista otwartych okien, światła wyłączone", bez_HA: "manipulator SATEL pokazuje okna"}
     - {gdy: "pobór wody bez przerwy 2 h w nocy", to: "powiadomienie", bez_HA: "czujki zalania i W7"}
 nie_kupujemy: ["liczniki każdego obwodu", "CO₂ w 2.02, 2.04, 2.05 (możliwe później przez Zigbee ZB01)", "osobna baza danych i Grafana", "LM-B: wstrzymany do sprawdzenia, czy falownik podaje moc szyny B"]
-do_sprawdzenia: ["model listew LS01–LS03", "czy falownik wymaga własnego licznika na osobnej magistrali", "wersja płytki boneIO (Modbus GPIO14/15 w konfiguracji producenta v0.7)", "czy ramka Simon 55 Line przyjmuje wkład 55 × 55 czujnika CO₂ (próba na sztuce)"]
+do_sprawdzenia: ["typ siłownika NO 24 V do wybranych rozdzielaczy", "stan styku CF-DS po zaniku zasilania; jeśli pozostaje zamknięty, dodać przekaźnik kontroli 24 V", "wolna para w C190 i C447", "czy falownik wymaga własnego licznika na osobnej magistrali", "wersja płytki boneIO (Modbus GPIO14/15 w konfiguracji producenta v0.7)", "czy ramka Simon 55 Line przyjmuje wkład 55 × 55 czujnika CO₂ (próba na sztuce)"]

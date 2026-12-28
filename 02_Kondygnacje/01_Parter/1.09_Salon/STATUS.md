@@ -38,3 +38,7 @@ Każdy arkusz ma obok plik DWG.
 - Legowisko psa odłożone, psa na razie nie ma (P-221).
 - Tablet PN3 przy telewizorze usunięty razem z przewodem, bez zaślepki. Główny panel domu wisi na ścianie WC od jadalni (P-231).
 - Czujnik temperatury ukryty w puszce za zaślepką ze szczelinami, bez pokrętła (P-231): TS08 i TH03 w ramce KL24 na wysokości 110 cm (P-281), ściana zachodnia, ponad 2 m od wkładu kominka. Ściana jest zewnętrzna, więc puszkę trzeba uszczelnić i ocieplić od tyłu.
+
+## Zmiana · 28.12.2026 (P-283)
+
+- Czujnik `TH03` wpięty do `RG/IO1` zamiast `R-AUT/IO1`, bo magistrala przekraczała 30 m. Zmienione arkusze: `IE-1.09_K1`, `IE-1.09_S1`.

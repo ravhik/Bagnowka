@@ -190,21 +190,21 @@ Sposób C jest za telewizorem w salonie (LZ-S), pod schodami (LZ-J) i w ogrodzie
 
 ### 5.5 Ogrzewanie, chłodzenie, wentylacja
 
-- Czujnik temperatury → listwa strefowa → siłownik na rozdzielaczu. Działa bez Home Assistant. Listwy: LS01 w garażu, LS02 w pralni, LS03 na poddaszu.
-- Czujniki CO₂, wilgotności i listwy strefowe łączy się przez RS-485 **wprost z modułami boneIO**, bez bramek. Kabel idzie od urządzenia do urządzenia, bez rozgałęzień: tam parą 2, z powrotem parą 3 tej samej skrętki. Razem **najwyżej 30 m na moduł**, tyle dopuszcza producent.
+- Podłogówką steruje boneIO, bez firmowych listew i bez Home Assistant: czujnik w pokoju → zestaw strefowy przy rozdzielaczu → boneIO → siłownik. Opis w 5.6.
+- Czujniki CO₂, wilgotności i zestawy strefowe łączy się przez RS-485 **wprost z modułami boneIO**, bez bramek. Kabel idzie od urządzenia do urządzenia, bez rozgałęzień: tam parą 2, z powrotem parą 3 tej samej skrętki. Razem **najwyżej 30 m na moduł**, tyle dopuszcza producent.
 
 | Moduł | Urządzenia RS-485, w kolejności | Kable | Razem |
 |---|---|---|---|
 | RG/IO2 | licznik LM01 | w szafie | — |
-| R-AUT/IO1 | listwa LS01, czujnik TH03 w salonie | C297-M, C285 | 29 m |
+| RG/IO1 | czujnik TH03 w salonie | C285 | 23 m |
+| R-AUT/IO1 | zestaw LS01 | C297-M | 11 m |
 | R-AUT/IO2 | stacja pogodowa WS01 | C329 | 23 m |
 | RPral/IO1 | TH02 w sypialni | C284 | 12 m |
 | RPral/IO2 | TH08 w gabinecie | C475 | 11 m |
-| RPral/IO3 | listwa LS02, TH01 w pralni, RH05 w łazience 1.05 | C430, C283, C038 | 27 m |
-| RP1/IO2 | listwa LS03, TH04 w siłowni | C431, C286 | 19 m |
+| RPral/IO3 | zestaw LS02, TH01 w pralni, RH05 w łazience 1.05 | C430, C283, C038 | 27 m |
+| RP1/IO2 | zestaw LS03, TH04 w siłowni | C431, C286 | 19 m |
 
 Długości są z projektu, a C038 i C297-M to szacunek. Zmierzyć przed zakryciem.
-
 
 - Czujniki są ukryte w puszkach za zaślepką ze szczelinami, w ośmiu pokojach w skrajnym polu ramki włącznika (klawisze mają tylko 24 V). **W tej puszce nie może być 230 V**, a peszel trzeba uszczelnić, żeby nie wiało na czujnik.
 - Salon, jadalnia i kuchnia mają jedną nastawę ze średniej czujników TS08 i TS09.
@@ -213,6 +213,24 @@ Długości są z projektu, a C038 i C297-M to szacunek. Zmierzyć przed zakrycie
 - Klimatyzacja: jedna jednostka zewnętrzna na ścianie wschodniej, wewnętrzne w sypialni, jadalni i siłowni.
 - Okap nie ruszy, gdy kominek jest gorący: termostat TK01 przerywa cewkę stycznika okapu.
 - Sauna ma własny sterownik. **Nie wolno jej włączać zdalnie** ani wznawiać po powrocie zasilania. Sterownik daje tylko sygnał pracy.
+
+### 5.6 Podłogówka: zestawy strefowe LS01–LS03
+
+Przy każdym rozdzielaczu jest jednakowy zestaw na szynie DIN: zasilacz 24 V 60 W, moduł czujników ICP DAS tM-TH8 i opisane zaciski.
+
+| Zestaw | Miejsce | 230 V | RS-485 | Do boneIO | Wyjścia | Siłowniki |
+|---|---|---|---|---|---|---|
+| LS01 | szafka CO01, garaż | C297 | C297-M | C297-S, ok. 11 m | R-AUT/IO1.DO17–21 | 8 |
+| LS02 | komora CO02, pralnia | C298 | C430 | C298-S, ok. 3 m | RPral/IO3.DO17–22 | 8 |
+| LS03 | nad szafką CO03, strych | C299 | C431 | C299-S, ok. 5 m | RP1/IO2.DO17–23 | 13 |
+
+- Kable C297-S, C298-S i C299-S: YKSLY 14×0,75. Niosą 24 V z zasilacza LS do wspólnych zacisków przekaźników, powrót każdej strefy oraz styk czujnika kondensacji.
+- Na wspólne zaciski DO17–DO24 podać **tylko 24 V z zasilacza LS**. Nie łączyć z PS24 szafy ani z 230 V.
+- Siłowniki są otwarte bez prądu (NO). Po awarii dom dalej grzeje, tylko bez regulacji w pokojach.
+- Wszystkie czujniki NTC 10 kΩ i siłowniki kończą się na opisanych zaciskach w zestawie. Zostawić 230 mm wolnej szyny. Dzięki temu można później wstawić gotową listwę bez nowych kabli.
+- Na zestaw potrzeba 800 × 200 × 100 mm nad belkami rozdzielacza. Potwierdzić z wybraną szafką.
+- Czujnik zasilania DS18B20 mocuje się na belce i łączy z wejściem 1-Wire tego samego modułu boneIO, parą 1 kabla RS-485.
+- Kabel C424 (czujnik TS02 w holu) zostaje na zaciskach LS02 jako zapas, a C432 do pompy jako rezerwa.
 
 ## 6. boneIO: co to jest i dlaczego je wybraliśmy
 
@@ -676,8 +694,8 @@ W szafie IT leży **zapasowy moduł boneIO 32×10 A**. Kopie programów wszystki
 | 18 | Odstęp kabli 230 V od sygnałowych: w projekcie co najmniej 5 cm, producent boneIO zaleca 50 cm na trasach równoległych. Zwiększyć, gdzie jest miejsce, a na długich ciasnych odcinkach ustalić ekranowanie | projektant |
 | 19 | Rozstrzygnięte (P-278): kable C396 i C397 z SATEL do RPral i RP1 mają po ok. 22 m, zamówić po 25 m. Zmierzyć na budowie | elektryk |
 | 20 | Rozstrzygnięte (P-271): OUT7 tylko zamyka zawór wody W7, drukarka 3D ma osobne wyjście OUT12 przez przekaźnik ze stykiem NC | instalator SATEL |
-| 21 | Listwy LS01–LS03: model niewybrany. Nie zamawiać i nie prefabrykować tej części przed decyzją | inwestor, projektant IS |
-| 22 | Czujniki kondensacji SK1–SK3 na rozdzielaczach: Danfoss CF-DS, 24 V, styk bezpotencjałowy. Brakuje kabli w zestawieniu | projektant IS, elektryk |
+| 21 | Rozstrzygnięte (P-283): podłogówką steruje boneIO, rozdz. 5.6. Zostaje typ siłownika NO 24 V do wybranego rozdzielacza | projektant IS |
+| 22 | Czujniki kondensacji SK1–SK3 (Danfoss CF-DS, 24 V): styki szeregowo do RG. Sprawdzić, czy C190 i C447 mają wolną parę, oraz stan styku po zaniku zasilania | projektant IS, elektryk |
 
 ## 16. Gdzie szukać szczegółów
 

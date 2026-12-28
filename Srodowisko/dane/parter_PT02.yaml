@@ -1037,7 +1037,7 @@ produkty:
   HVAC-CO02:
     kat: Ogrzewanie
     prod: KAN-therm
-    model: InoxFlow 12 obwodów, LS02, rezerwa montażowa pod blatem do doboru IS
+    model: InoxFlow 12 obwodów, zestaw strefowy LS02, rezerwa montażowa pod blatem do doboru IS
     wym: 860×135×700
     mat: stal nierdzewna, panel zdejmowany
     cena_pln: 3400
@@ -1303,6 +1303,14 @@ produkty:
     mat: żeliwo
     status: T1 sprawdzić punkt pracy przy 1,6 m³/h, izolację i pracę w chłodzeniu
     zrodlo: https://wilo.com/pl/pl/Produkty-i-zastosowania/pl/produkty/stratos-pico_id331/4244404
+  SH-NTC-LS:
+    kat: Smart Home
+    prod: ICP DAS
+    model: tM-TH8 CR • 3 szt., po jednym w LS01–LS03
+    wym: 52×98×27
+    mat: tworzywo, szyna DIN
+    status: P-283, ok. 120 € netto za szt. (sklep ICPDAS-Europe, 28.12.2026); zamiennik Seneca Z-8NTC
+    zrodlo: https://www.icpdas.com/en/product/tM-TH8
 meble:
   E05:
   - '1.01'
@@ -3218,7 +3226,7 @@ ogrzewanie:
     q_w: 140
     chlodz: false
     ts: TS06
-    listwa: LS02.Z3
+    listwa: LS02.Z5
     strefa_rect:
     - 15605
     - -13409
@@ -3320,10 +3328,11 @@ smarthome_pt02:
 - szafa: R-AUT
   modul: R-AUT/IO1
   typ: boneIO ESP 32x10A
-  zajetosc: DI 15/32 • DO 13/32
-  rez_pct: 53.1
+  zajetosc: DI 15/32 • DO 18/32
+  rez_pct: 43.8
   cel: OK (≥30%)
-  zakres: Kuchnia Ku1/Ku4, śluza Śl1, spiżarnia Sp1/Sp2, PG1, LZ-S/J; DI14 i DI15 klawisze KL25, DO15 wietrzenie HV02 (P-231)
+  zakres: Kuchnia Ku1/Ku4, śluza Śl1, spiżarnia Sp1/Sp2, PG1, LZ-S/J; DI14 i DI15 klawisze KL25, DO15 wietrzenie HV02 (P-231),
+    DO17–21 strefy podłogówki LS01 (P-283)
 - szafa: R-AUT
   modul: R-AUT/IO2
   typ: boneIO ESP 32x10A
@@ -3387,10 +3396,11 @@ smarthome_pt02:
 - szafa: RPral
   modul: RPral/IO3
   typ: boneIO ESP 32x10A (P-19)
-  zajetosc: DI 10/32 • DO 8/32
-  rez_pct: 68.8
+  zajetosc: DI 10/32 • DO 14/32
+  rez_pct: 56.2
   cel: OK (≥30%)
-  zakres: Napędy N1/N2 (gabinet, DI01–DI04 osobno dla O3 i O4, DI10 Dobranoc), N3/N4 (sypialnia), DI09 WIATR, DI11 zrzut B2
+  zakres: Napędy N1/N2 (gabinet, DI01–DI04 osobno dla O3 i O4, DI10 Dobranoc), N3/N4 (sypialnia), DI09 WIATR, DI11 zrzut B2,
+    DO17–22 strefy podłogówki LS02 (P-283)
 - szafa: RPral
   modul: RPral/PWM1
   typ: boneIO Dimmer LED 8CH

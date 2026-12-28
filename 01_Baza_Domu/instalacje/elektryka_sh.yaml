@@ -37,10 +37,10 @@ smarthome_pt02:
 - szafa: R-AUT
   modul: R-AUT/IO1
   typ: boneIO ESP 32x10A
-  zajetosc: DI 15/32 • DO 13/32
-  rez_pct: 53.1
+  zajetosc: DI 15/32 • DO 18/32
+  rez_pct: 43.8
   cel: OK (≥30%)
-  zakres: Kuchnia Ku1/Ku4, śluza Śl1, spiżarnia Sp1/Sp2, PG1, LZ-S/J; DI14 i DI15 klawisze KL25, DO15 wietrzenie HV02 (P-231)
+  zakres: Kuchnia Ku1/Ku4, śluza Śl1, spiżarnia Sp1/Sp2, PG1, LZ-S/J; DI14 i DI15 klawisze KL25, DO15 wietrzenie HV02 (P-231), DO17–21 strefy podłogówki LS01 (P-283)
 - szafa: R-AUT
   modul: R-AUT/IO2
   typ: boneIO ESP 32x10A
@@ -100,10 +100,10 @@ smarthome_pt02:
 - szafa: RPral
   modul: RPral/IO3
   typ: boneIO ESP 32x10A (P-19)
-  zajetosc: DI 10/32 • DO 8/32
-  rez_pct: 68.8
+  zajetosc: DI 10/32 • DO 14/32
+  rez_pct: 56.2
   cel: OK (≥30%)
-  zakres: Napędy N1/N2 (gabinet, DI01–DI04 osobno dla O3 i O4, DI10 Dobranoc), N3/N4 (sypialnia), DI09 WIATR, DI11 zrzut B2
+  zakres: Napędy N1/N2 (gabinet, DI01–DI04 osobno dla O3 i O4, DI10 Dobranoc), N3/N4 (sypialnia), DI09 WIATR, DI11 zrzut B2, DO17–22 strefy podłogówki LS02 (P-283)
 - szafa: RPral
   modul: RPral/PWM1
   typ: boneIO Dimmer LED 8CH
@@ -164,12 +164,16 @@ obwody_zmiany:
   RPral-Q01: {Zabezp.: RCBO B10, RCD / grupa: "własna, 30 mA typ A (P-227)"}
   RPral-Q02: {Zabezp.: RCBO B6, RCD / grupa: "własna, 30 mA typ A (P-227)"}
   RPral-Q03: {Odbiór: Oświetlenie 1.05–1.08, Zabezp.: RCBO B10, RCD / grupa: "własna, 30 mA typ A (P-227)"}
+  RA-Q10: {Odbiór: "Automatyka PC-AUT + zestaw strefowy LS01"}
+  RPral-Q15: {Odbiór: Zestaw strefowy LS02}
+  RP1-Q12: {Odbiór: Zestaw strefowy LS03}
   RPral-Q14: {Zabezp.: RCBO C25, RCD / grupa: "RCBO 30 mA A (P-270)", Kabel: YKY 3×4}
   RG-Q33: {Zabezp.: C32 3P, Kabel: YDY 5×10}   # P-276: selektywność z RPral-Q14 C25 i zapas na fazie L1
 kable_zmiany:
   C020: {Typ: YDY 5×10}                        # P-276; Iz 46 A (B2), k 0,8 = 36,8 A ≥ 32 A
   C396: {Do: RPral / IO1.DI09, "L [m]": "22", "Zamówić [m]": "25"}      # P-278: trasa jak ZRZUT-RPral
   C397: {Do: RP1 / IO1.DI10–11, "L [m]": "22", "Zamówić [m]": "25"}     # P-278: trasa jak C190
+  C297: {"L [m]": "11", "Zamówić [m]": "13"}      # P-283: LS01 w garażu od P-193
   C038: {Od: RPral / IO3 RS-485, Do: RH05, "L [m]": "9", "Zamówić [m]": "11", Obwód: "24 V"}      # P-282: szacunek, trasa jak C034 (MW3)
 kable_nowe:
   C478: U/UTP Cat.6
@@ -179,7 +183,10 @@ kable_nowe:
   C482: U/UTP Cat.6
   C483: YTKSY 2×2×0,8
   C484: U/UTP Cat.6
-  C297-M: U/UTP Cat.6                          # P-282: RS-485 LS01 → R-AUT/IO1, trasa jak C297
+  C297-M: U/UTP Cat.6                          # P-282: RS-485 LS01 → R-AUT/IO1, 11 m, zamówić 13 (P-283)
+  C297-S: YKSLY 14×0,75                        # P-283: siłowniki stref i styk SK1, LS01 → R-AUT/IO1, 11 m, zamówić 13
+  C298-S: YKSLY 14×0,75                        # P-283: siłowniki stref i styk SK2, LS02 → RPral/IO3, 3 m, trasa jak C298
+  C299-S: YKSLY 14×0,75                        # P-283: siłowniki stref i styk SK3, LS03 → RP1/IO2, 5 m, trasa jak C299
 pytania_inwestora:
   krytyczne:
   - id: Q-K1
