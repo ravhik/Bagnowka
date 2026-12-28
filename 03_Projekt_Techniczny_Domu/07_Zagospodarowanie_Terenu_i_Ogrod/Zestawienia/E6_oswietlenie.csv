@@ -1,35 +1,26 @@
 ﻿ID;Grupa;Rodzaj;x [m];y [m];h [m];lm;W;Wiązka [°];Azymut [°];Elewacja [°];IP;Zasilanie;Uwagi
-OG1.1;OG1;niski słupek h 0,60 z daszkiem, światło tylko w dół;11,85;1,35;0,60;200;4;;;;IP65;RG-Q42;przy dojściu, w paśmie śmiałka (wolne koło 0,5 m)
-OG1.2;OG1;niski słupek h 0,60 z daszkiem, światło tylko w dół;11,85;4,80;0,60;200;4;;;;IP65;RG-Q42;przy dojściu, w paśmie śmiałka (wolne koło 0,5 m)
-OG4.4;OG4;punkt w płycie chodnika Ø 60, emisja boczna;-0,56;-12,00;0,00;40;1;;;;IP67;RG-Q42;koniec chodnika, przy rabacie kuchennej i wejściu na taras
-OG6.1;OG6;grzybek h 0,50 na skraju rabaty, światło tylko w dół;-4,03;-2,05;0,50;250;4;;;;IP65;RG-Q42;rabata zach. między hortensjami: oświetla rośliny, daje orientację na chodniku
-OG6.2;OG6;grzybek h 0,50 na skraju rabaty, światło tylko w dół;-4,02;-5,60;0,50;250;4;;;;IP65;RG-Q42;rabata zach. między hortensjami: oświetla rośliny, daje orientację na chodniku
-OG6.3;OG6;grzybek h 0,50 na skraju rabaty, światło tylko w dół;-4,01;-9,10;0,50;250;4;;;;IP65;RG-Q42;rabata zach. między hortensjami: oświetla rośliny, daje orientację na chodniku
-EL1;EL;mały kinkiet-tuba, światło tylko w dół;13,25;-17,78;2,15;300;5;;;;IP54;RG-Q42;"lamele między wyjściem z salonu i z sypialni; rev. I: 0,31 m na zach. od osi ściany SW18 (KT-10)"
-EL3;EL;mały kinkiet-tuba, światło tylko w dół;5,08;-13,66;2,00;300;5;;;;IP54;RG-Q42;lamele tarasu głównego między drzwiami kuchni a HS jadalni, nad gniazdem GN-T
-EL4;ELW;mały kinkiet-tuba, światło tylko w dół;18,10;-7,00;2,15;300;5;;;;IP54;RG-Q42;ściana wsch. między oknami 1.04 i 1.05
-EL5;ELW;mały kinkiet-tuba, światło tylko w dół;18,10;-10,50;2,15;300;5;;;;IP54;RG-Q42;ściana wsch. między oknami 1.05 i 1.06, nad jednostką AC-Z
-PG2.1;PG2;reflektor nastawny w belce między modułami, 36°;2,56;-16,50;2,55;500;6;36;0;-48;IP65;RG-Q07;na blat stołu, z boku: nie świeci w oczy siedzącym
-PG2.2;PG2;reflektor nastawny w belce między modułami, 36°;5,64;-16,50;2,55;500;6;36;180;-48;IP65;RG-Q07;na blat stołu, z boku: nie świeci w oczy siedzącym
-OG3.1;OG3;reflektor na szpilce 36° z osłoną i kratką;-2,99;-25,61;0,10;450;6;36;265;76;IP67;SL2;brzoza B1
-OG3.2;OG3;reflektor na szpilce 36° z osłoną i kratką;-2,41;-30,07;0,10;450;6;36;185;76;IP67;SL2;brzoza B2
-OG3.3;OG3;reflektor na szpilce 36° z osłoną i kratką;2,34;-30,12;0,10;450;6;36;187;76;IP67;SL2;brzoza B3
-OG3.4;OG3;reflektor na szpilce 24° z osłoną i kratką;-3,95;-14,42;0,10;300;4;24;116;80;IP67;SL3;grab kolumnowy G3
-OG3.5;OG3;reflektor na szpilce 24° z osłoną i kratką;-3,94;-17,82;0,10;300;4;24;116;80;IP67;SL3;grab kolumnowy G5
-OG3.6;OG3;reflektor na szpilce 24° z osłoną i kratką;8,55;5,80;0,10;300;4;24;143;78;IP67;RG-Q42;grab kolumnowy F1
-OG3.7;OG3;reflektor na szpilce 24° z osłoną i kratką;14,35;5,60;0,10;300;4;24;90;78;IP67;RG-Q42;grab kolumnowy F2
-OG3.8;OG3;reflektor na szpilce 24° z osłoną i kratką;9,55;-1,55;0,10;300;4;24;133;74;IP67;RG-Q42;świdośliwa A1
-OG2.1;OG2;mały reflektor na szpilce 36°, wiązka wzdłuż rabaty;-2,94;-21,75;0,10;200;3;36;250;62;IP67;SL3;hortensje i miskant w poszerzonej rabacie zach. (widok z jacuzzi)
-OG2.2;OG2;mały reflektor na szpilce 36°, wiązka wzdłuż rabaty;5,70;-30,38;0,10;150;3;36;340;50;IP67;SL2;miskant w rabacie płd.
-OG2.3;OG2;mały reflektor na szpilce 36°, wiązka wzdłuż rabaty;8,42;-30,54;0,10;200;3;36;0;45;IP67;SL2;'Limelight' — grupa w osi salonu, od zach.
-OG2.4;OG2;mały reflektor na szpilce 36°, wiązka wzdłuż rabaty;12,42;-30,29;0,10;200;3;36;180;45;IP67;SL4;'Limelight' — grupa w osi salonu, od wsch.
-OG2.5;OG2;mały reflektor na szpilce 36°, wiązka wzdłuż rabaty;21,22;-17,98;0,10;150;3;36;95;50;IP67;SL4;hortensje i kosodrzewina w rabacie wsch.
-OG2.6;OG2;mały reflektor na szpilce 36°, wiązka wzdłuż rabaty;21,58;-20,42;0,10;150;3;36;290;40;IP67;SL4;"miskant i hortensje na końcu rabaty wsch.; widok z salonu i sypialni"
-OG5.1;OG5;grzybek h 0,50 na skraju rabaty, światło tylko w dół;-0,15;-11,50;0,50;150;3;;;;IP65;SL3;rabata przed oknem kuchni
-OG5.2;OG5;grzybek h 0,50 na skraju rabaty, światło tylko w dół;-2,95;-27,65;0,50;150;3;;;;IP65;SL2;plac zabaw / palenisko, od brzóz
-OG5.3;OG5;grzybek h 0,50 na skraju rabaty, światło tylko w dół;3,56;-29,99;0,50;150;3;;;;IP65;SL2;plac zabaw / palenisko, od rabaty płd.
-LB;LED;profil LED w nadprożu nad bramą garażową (w podcięciu, niewidoczny z ulicy), świeci w dół na drewno bramy i podjazd;;;2,28;700 lm/m;9,6 W/m;;;;IP65;RG-Q42;
-LW;LED;profil LED w podsufitce wnęki wejściowej, 12 cm od ściany: muska drewniane lamele i drzwi;;;2,30;500 lm/m;7,0 W/m;;;;IP65;RG-Q42;
-PG1;LED;LED w belkach pergoli (płn. i płd.), ściemnialny;;;2,55;400 lm/m;5,0 W/m;;;;IP65;RG-Q07;
-GIR;LED;girlanda 2200 K na haczykach w belkach: scena Przyjęcie;;;2,45;60 lm/m;1,2 W/m;;;;IP65;RG-Q07;
-SZK;LED;LED w kalenicy szklarni: szklarnia świeci jak lampion w tle ogrodu;;;2,10;300 lm/m;4,0 W/m;;;;IP65;SL4;
+OG1.1;OG1;niski słupek h 0,60 z daszkiem, światło tylko w dół;11,85;1,35;0,60;120;2;;;;IP65;RG-Q42;przy dojściu, w paśmie śmiałka (wolne koło 0,5 m)
+OG1.2;OG1;niski słupek h 0,60 z daszkiem, światło tylko w dół;11,85;4,80;0,60;120;2;;;;IP65;RG-Q42;przy dojściu, w paśmie śmiałka (wolne koło 0,5 m)
+OG4.4;OG4;punkt w płycie chodnika Ø 60, emisja boczna;-0,56;-12,00;0,00;40;1;;;;IP67;RG-Q12;koniec chodnika, przy rabacie kuchennej i wejściu na taras
+OG6.1;OG6;grzybek h 0,50 na skraju rabaty, światło tylko w dół;-4,03;-2,05;0,50;100;2;;;;IP65;RG-Q42;rabata zach. między hortensjami: oświetla rośliny, daje orientację na chodniku
+OG6.2;OG6;grzybek h 0,50 na skraju rabaty, światło tylko w dół;-4,02;-5,60;0,50;100;2;;;;IP65;RG-Q42;rabata zach. między hortensjami: oświetla rośliny, daje orientację na chodniku
+OG6.3;OG6;grzybek h 0,50 na skraju rabaty, światło tylko w dół;-4,01;-9,10;0,50;100;2;;;;IP65;RG-Q42;rabata zach. między hortensjami: oświetla rośliny, daje orientację na chodniku
+EL1;EL;mały kinkiet-tuba, światło tylko w dół;13,25;-17,78;2,15;150;3;;;;IP54;RG-Q12;"lamele między wyjściem z salonu i z sypialni; rev. I: 0,31 m na zach. od osi ściany SW18 (KT-10)"
+EL3;EL;mały kinkiet-tuba, światło tylko w dół;5,08;-13,66;2,00;150;3;;;;IP54;RG-Q12;lamele tarasu głównego między drzwiami kuchni a HS jadalni, nad gniazdem GN-T
+EL4;ELW;mały kinkiet-tuba, światło tylko w dół;18,10;-7,00;2,15;150;3;;;;IP54;RG-Q12;ściana wsch. między oknami 1.04 i 1.05
+EL5;ELW;mały kinkiet-tuba, światło tylko w dół;18,10;-10,50;2,15;150;3;;;;IP54;RG-Q12;ściana wsch. między oknami 1.05 i 1.06, nad jednostką AC-Z
+PG2.1;PG2;reflektor nastawny w belce między modułami, 36°;2,56;-16,50;2,55;250;3;36;0;-48;IP65;RG-Q12;na blat stołu, z boku: nie świeci w oczy siedzącym
+PG2.2;PG2;reflektor nastawny w belce między modułami, 36°;5,64;-16,50;2,55;250;3;36;180;-48;IP65;RG-Q12;na blat stołu, z boku: nie świeci w oczy siedzącym
+OG3.1;OG3;reflektor na szpilce 36° z osłoną i kratką;-2,99;-25,61;0,10;300;4;36;265;76;IP67;RG-Q12;brzoza B1
+OG3.2;OG3;reflektor na szpilce 36° z osłoną i kratką;-2,41;-30,07;0,10;300;4;36;185;76;IP67;RG-Q12;brzoza B2
+OG3.3;OG3;reflektor na szpilce 36° z osłoną i kratką;2,34;-30,12;0,10;300;4;36;187;76;IP67;RG-Q12;brzoza B3
+OG3.4;OG3;reflektor na szpilce 24° z osłoną i kratką;-3,95;-14,42;0,10;200;3;24;116;80;IP67;RG-Q12;grab kolumnowy G3
+OG3.5;OG3;reflektor na szpilce 24° z osłoną i kratką;-3,94;-17,82;0,10;200;3;24;116;80;IP67;RG-Q12;grab kolumnowy G5
+OG3.6;OG3;reflektor na szpilce 24° z osłoną i kratką;8,55;5,80;0,10;200;3;24;143;78;IP67;RG-Q42;grab kolumnowy F1
+OG3.7;OG3;reflektor na szpilce 24° z osłoną i kratką;14,35;5,60;0,10;200;3;24;90;78;IP67;RG-Q42;grab kolumnowy F2
+OG3.8;OG3;reflektor na szpilce 24° z osłoną i kratką;9,55;-1,55;0,10;200;3;24;133;74;IP67;RG-Q42;świdośliwa A1
+LB;LED;profil LED w nadprożu nad bramą garażową (w podcięciu, niewidoczny z ulicy), świeci w dół na drewno bramy i podjazd;;;2,28;300 lm/m;3,0 W/m;;;;IP65;RG-Q42;
+LW;LED;profil LED w podsufitce wnęki wejściowej, 12 cm od ściany: muska drewniane lamele i drzwi;;;2,30;350 lm/m;4,0 W/m;;;;IP65;RG-Q42;
+PG1;LED;LED w belce pergoli od domu (płn.): zwykły wieczór;;;2,55;200 lm/m;2,4 W/m;;;;IP65;RG-Q12;
+PG3;LED;LED w belce pergoli od ogrodu (płd.): więcej światła, przyjęcie i sprzątanie;;;2,55;200 lm/m;2,4 W/m;;;;IP65;RG-Q12;
+SZK;LED;zwykła oprawa liniowa IP65 230 V 1,2 m, 8 W, w kalenicy szklarni;;;2,10;670 lm/m;6,7 W/m;;;;IP65;RG-Q12;

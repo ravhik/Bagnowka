@@ -18,7 +18,7 @@ w literę L, ławka zamiast stojaka rowerowego, krzew przed oknem kuchni, 3 doni
 Rev. G (2026-12-12) wg zlecenia „Aktualizacja projektu ogrodu — rev. G”: żywopłot formowany ze świerka (L: płd. + ściana zach. gaju), rabata płd. 2,2 / 3,0 m,
 rabata zach. poszerzona przy narożniku tarasu, brzozy w dywanie seslerii, preriowca i szałwii, sesleria jako trawa łącząca, grupy zamiast rzędów, jedna odmiana
 grabu ('Frans Fontaine'), skrzynia na truskawki, 5 borówek w kwaśnej rabacie wsch., drenaż RZ odsunięty od żywopłotu, 6 sekcji nawadniania.
-Rev. H (2026-12-12): maliny usunięte, borówki na ich miejscu. Rev. K (2026-12-27): bez winorośli i bez drzewa przed oknem 1.04 (P-224), preriowiec zamiast ostnicy (P-266)."""
+Rev. H (2026-12-12): maliny usunięte, borówki na ich miejscu. Rev. K (2026-12-27): bez winorośli i bez drzewa przed oknem 1.04 (P-224), preriowiec zamiast ostnicy (P-266); rev. L: oświetlenie włącz / wyłącz na 230 V, bez girlandy i opraw rabat (P-286)."""
 import math
 import os
 import random
@@ -31,7 +31,7 @@ from shapely.prepared import prep
 import src
 
 ZERO = 154.00
-REV, DATA = "K", "2026-12-27"          # rev. I: obrys budynku wg PW K, ściemnianie PWM, przepusty (KT-04…KT-16); rev. J: zasilacze LED wg reguły D2 domu; rev. K: bez winorośli i bez drzewa przed oknem 1.04 (P-224), preriowiec zamiast ostnicy (P-266)
+REV, DATA = "L", "2026-12-28"          # rev. I: obrys budynku wg PW K, ściemnianie PWM, przepusty (KT-04…KT-16); rev. J: zasilacze LED wg reguły D2 domu; rev. K: bez winorośli i bez drzewa przed oknem 1.04 (P-224), preriowiec zamiast ostnicy (P-266); rev. L: oświetlenie włącz / wyłącz na 230 V, bez girlandy i opraw rabat (P-286)
 PLOT_PTS = src.SITE["PLOT"]                    # NW, NE, SE, SW
 PLOT = Polygon(PLOT_PTS)
 NW, NE, SE, SW = PLOT_PTS
@@ -298,7 +298,7 @@ GN = [  # gniazda na elewacji — tylko miejsca wskazane przez inwestora
     ("GN-T", (5080, Y_JS), "między oknami kuchni (O7) i jadalni (O6), w polu lameli: podwójne IP44 h 1,10 nad skrzynią"),
 ]
 EPTS = GN + [
-    ("W19", W19, "zasilanie pergoli: puszka IP65 3F pod belką h 2,50 (silniki dachu, LED, rolety ZIP, promiennik, girlanda, głośniki)"),
+    ("W19", W19, "zasilanie pergoli: puszka IP65 3F pod belką h 2,50 (silniki dachu, LED, rolety ZIP, promiennik, głośniki)"),
     ("ROB", ((ROBOT.bounds[0] + ROBOT.bounds[2]) / 2, -650), "stacja robota koszącego, zasilana ze słupka SL1"),
     ("BW", (1600, 6890), "napęd bramy przesuwnej + fotokomórki"),
     ("FT/VD", (10055, 7270), "słupek furtki: zamek FT-Z, wideodomofon, wrzutnik LIST, podświetlany numer domu"), ("ZK/FO", (-4910, 6970), "złącze OSD i wejście światłowodu w słupku narożnym"),
@@ -915,7 +915,7 @@ ELEMENTS = [  # nr, opis, wymiary, materiał/uwagi, punkt odniesienia (xy)
     (15, "Stół 200 × 100 na 6–8 osób", "3,5 × 2,5 m z krzesłami", "pod pergolą", (4100, -16500)),
     (16, "Kanapa przy ścianie salonu, 2 fotele, stolik; gniazda po obu stronach kanapy", "1,9 × 2,7 m", "meble alu + tkanina outdoor", (7350, -16700)),
     (17, "Pergola bioklimatyczna od linii chodnika do ściany salonu, nad grillem", "10,25 × 4,11 m, h 2,80",
-     "alu RAL 7024; 3 moduły, 4 słupy; LED, rolety ZIP, promiennik, girlanda, głośniki", (2000, -15400)),
+     "alu RAL 7024; 3 moduły, 4 słupy; LED, rolety ZIP, promiennik, głośniki", (2000, -15400)),
     (18, "Tarasik 1,5 m przy salonie i sypialni: krzesło + stolik przy każdym wyjściu", "9,9 × 1,5 m", "jak taras główny", (11000, -18500)),
     (19, "Skrzynia-siedzisko na poduchy i pokrywę jacuzzi, przy lamelach", "1,2 × 0,5 m", "HPL drewnopodobny; nad nią gniazdo GN-T", (5080, -14100)),
     (20, "Plac zabaw: huśtawka przy wieży z piaskownicą pod podestem, zjeżdżalnia, pnie do skakania", "6,5 × 5,1 m", "kora placowa 30 cm, obrzeże gumowe; później palenisko z wypoczynkiem", (2300, -25600)),

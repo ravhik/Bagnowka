@@ -1,6 +1,6 @@
 # Generator ogrodu E6 i połączenie ogród ↔ dom
 
-Model i generator ogrodu **E6 rev. K** (2026-12-27, zaakceptowany; zmiany J → K w `e6_kosz.CHANGES`), przeniesione 2026-12-18 z
+Model i generator ogrodu **E6 rev. L** (2026-12-28; rev. K zaakceptowana 2026-12-27, zmiany K → L w `e6_kosz.CHANGES`), przeniesione 2026-12-18 z
 `C:\Projects\Bagnowka_Archiwum\v1_przed_restrukturyzacja\Projekt wnetrz\_generator` (pliki `e6*.py`, `src.py`, `wlib.py`, `qa_overlap.py`).
 Zmiany przy przenoszeniu — wyłącznie ścieżki i składanie PDF:
 
@@ -28,6 +28,8 @@ opublikowane PDF, DWG i obrazy to pliki wydania rev. H (sumy SHA-256 = archiwum)
 | `e6_doc.py` czeka, aż Edge skończy zapis PDF opisu (wcześniej składał stary plik) | `e6_doc.py` |
 
 **Rev. J (2026-12-18):** zasilanie LED wg reguły D2 domu (Specyfikacja elektryki v1) — `e6_osw.FEED` (A: kable 24 V z ZAS-G1 w RG, ≤ 3×2,5 mm², ΔU ≤ 3 %), `e6_osw.LZ` (C: zasilacz lokalny IP67 + wzmacniacz PWM w słupkach SL2–SL4 i przy pergoli, sygnał Cat.6 z RG, 230 V z RG-Q12 przez RG/IO1.DO05, obciążenie ≤ 60 %); `zasilanie_24v()` podaje też spadek, gdyby oprawy zasilić z RG kablem 3×2,5 (uzasadnienie). Kontrola: KT-16, punkt „reguła D2”.
+
+**Rev. L (2026-12-28, P-286):** oświetlenie włącz / wyłącz na przekaźnikach RG/IO1, oprawy z własnymi zasilaczami — `e6_osw.WYJ`, `KABLE`, `LZ`, `REZERWA`, `zasilanie_230v()`, `zasilacze()`. Usunięte `PWM`, `FEED`, `moduly_pwm()`, `zasilanie_24v()` (opisane wyżej dla rev. I i J — stan historyczny). Wizualizacje wieczorne pokazują jeszcze światło rev. K.
 
 **Rev. K (2026-12-27):** bez winorośli i drzewa przed 1.04 (usunięte `e6_wino.py`, `e6_fwar.py`), preriowiec zamiast ostnicy, arkusze z `wlib.DRUK_A0` drukowane na A0, pozostałe napisy podniesione do 1,8 mm (`wlib.hmin`), druk skryptem `e6_druk.py`, wizualizacje w Blenderze 5.2 na karcie graficznej.
 

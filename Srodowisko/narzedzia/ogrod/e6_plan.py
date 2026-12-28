@@ -1079,7 +1079,7 @@ def sheet_06():
     MODE[0] = "pale"
     n_ = len(O.PTS)
     doc, msp, sh = new_sheet("E6-06", "Oświetlenie, gniazda i krany",
-                             f"{n_} {'oprawy' if n_ % 10 in (2, 3, 4) and n_ % 100 not in (12, 13, 14) else 'opraw'} i {len(O.LINES)} linii LED, 2700 K • hierarchia: brzozy i świdośliwa, potem graby i hortensje, na końcu trawy • 4 słupki, 3 krany, 5 gniazd na elewacji")
+                             f"{n_} {'oprawy' if n_ % 10 in (2, 3, 4) and n_ % 100 not in (12, 13, 14) else 'opraw'} i {len(O.LINES)} linii LED, 2700 K • świecą drzewa, dojścia i taras; rabaty bez opraw • 4 słupki, 3 krany, 5 gniazd na elewacji")
     draw_base(msp, sh, textures=False)
     draw_structures(msp, under=False)
     draw_fences(msp)
@@ -1103,7 +1103,7 @@ def sheet_06():
             elif lid == "LW":
                 fill(msp, box(sg[0][0], -4420, sg[-1][0], -2400), warm, raw=True)
             for a, b in zip(sg[:-1], sg[1:]):
-                L.line(msp, a, b, "W_OGR_FAKT", true_color=tc(org), lineweight=70 if lid != "GIR" else 30, linetype="Continuous" if lid != "GIR" else "DASHED2", ltscale=S * 0.1)
+                L.line(msp, a, b, "W_OGR_FAKT", true_color=tc(org), lineweight=70, linetype="Continuous")
                 SEGS.append((a, b))
     SHOW = {"EL3": (G.STORE.bounds[2] - 150, G.Y_JS)}         # symbol obok gniazda GN-T (w rzeczywistości jedno nad drugim)
     for l in O.PTS:
@@ -1139,8 +1139,10 @@ def sheet_06():
     rob = next(p for i, p, _ in G.EPTS if i == "ROB")
     for xy in (w19, rob):
         fill(msp, box(xy[0] - 120, xy[1] - 120, xy[0] + 120, xy[1] + 120), (130, 20, 100), raw=True)
-    klt = O.KLAWISZ["xy"]                                   # rev. I: klawisz scen KL-T (wejścia RG/PWM2)
+    klt = O.KLAWISZ["xy"]                                   # rev. I: klawisz scen KL-T (wejścia RG/IO1)
     fill(msp, box(klt[0] - 110, klt[1] - 110, klt[0] + 110, klt[1] + 110), (40, 40, 40), raw=True)
+    for _i, _xy, _c, _w in O.REZERWA:                       # rev. L: tylko rura pod kabel
+        msp.add_circle(_xy, 170, dxfattribs={"layer": "W-OGR-OSW", "linetype": "DASHED2", "ltscale": S * 0.1})
     P = make_placer(sh)
     for l in O.PTS:
         P.add_obstacle(l["xy"][0] - 150, l["xy"][1] - 150, l["xy"][0] + 150, l["xy"][1] + 150)
@@ -1167,31 +1169,30 @@ def sheet_06():
     ltab = [("LB", "LED nad bramą garażową: profil w nadprożu, 5,5 m", pw["LB"]), ("LW", "LED w podsufitce wnęki wejściowej, 5,3 m, muska lamele", pw["LW"]),
             ("OG1", f"{cnt('OG1')} niskie słupki h 0,60 przy dojściu, w paśmie śmiałka", pw["OG1"]), ("OG4", "1 punkt w płycie na końcu chodnika, przy tarasie", pw["OG4"]),
             ("OG6", f"{cnt('OG6')} grzybki h 0,50 w rabacie zach., między hortensjami", pw["OG6"]),
-            ("EL", "2 małe kinkiety w dół: tarasik (EL1) i taras główny (EL3)", pw["EL"]), ("ELW", "2 małe kinkiety w dół na ścianie wsch. (EL4, EL5)", pw["ELW"]), ("PG1", "LED w belkach pergoli, 2 × 10 m", pw["PG1"]), ("PG2", "2 reflektory na stół w belkach pergoli", pw["PG2"]),
-            ("GIR", "girlanda 2200 K pod pergolą", pw["GIR"]), ("OG3", f"{cnt('OG3')} reflektorów drzew: 3 brzozy, 2 graby zach., 2 graby przy furtce, świdośliwa na dziedzińcu", pw["OG3"]),
-            ("OG2", f"{cnt('OG2')} małych reflektorów: 'Limelight' ×2, miskant, hortensje zach., rabata wsch. ×2", pw["OG2"]),
-            ("OG5", f"{cnt('OG5')} grzybki h 0,50: rabata przed kuchnią, plac zabaw", pw["OG5"]), ("SZK", "LED w kalenicy szklarni — lampion", pw["SZK"])]
-    y = table(sh, 322, 583, [("", 9), ("Oświetlenie (2700 K, ściemniane)", 63), ("W", 12)], [(a, b, fz(c)) for a, b, c in ltab], h=1.35, title="OPRAWY")
-    ks = ["LB", "LW", "DOJ", "EL", "ELW", "PG1", "PG2", "GIR", "DRO", "DRF", "TRA", "SZK"]
-    y = table(sh, 322, y - 2, [("Scena", 15.6)] + [(k, 5.7) for k in ks], [[n.split(" /")[0]] + [str(d.get(k, "–")) for k in ks] for n, w, d in O.SCENES], h=1.2, title="SCENY [%]")
-    y = sh.para("DOJ = OG1 + OG4 + OG6; DRO = brzozy i graby zach.; DRF = graby i świdośliwa od frontu; TRA = OG2 + OG5. Noc: zgaszone; LB, LW i DOJ 40 % na ruch przez 2 min. "
-                "Sterowanie (rev. I): PWM1 — LB, LW, DOJ, DRF, ELW; PWM2 — PG1, PG2, EL, GIR; PWM3 — DRO, TRA, SZK; klawisz KL-T (Kolacja, Jacuzzi, Przyjęcie, wyłącz) na wejściach PWM2.", 322, y - 1.2, 1.3, 84, "S-OPISY") - 1
+            ("EL", "2 małe kinkiety w dół: tarasik (EL1) i taras główny (EL3)", pw["EL"]), ("ELW", "2 małe kinkiety w dół na ścianie wsch. (EL4, EL5)", pw["ELW"]), ("PG1", "LED w belce pergoli od domu, 10 m", pw["PG1"]), ("PG3", "LED w belce pergoli od ogrodu, 10 m", pw["PG3"]), ("PG2", "2 reflektory na stół w belkach pergoli", pw["PG2"]),
+            ("OG3", f"{cnt('OG3')} reflektorów drzew: 3 brzozy, 2 graby zach., 2 graby przy furtce, świdośliwa na dziedzińcu", pw["OG3"]),
+            ("SZK", "zwykła oprawa IP65 230 V w szklarni", pw["SZK"]), ("rura", f"{len(O.REZERWA)} miejsc na późniejsze oprawy rabat (puste kółko)", 0)]
+    y = table(sh, 322, 583, [("", 9), ("Oświetlenie (2700 K, włącz / wyłącz)", 63), ("W", 12)], [(a, b, fz(c)) for a, b, c in ltab], h=1.35, title="OPRAWY")
+    ks = list(O.GROUPS)
+    y = table(sh, 322, y - 2, [("Scena", 15.6)] + [(k, 5.7) for k in ks], [[n.split(" /")[0]] + ["wł." if d.get(k) else "–" for k in ks] for n, w, d in O.SCENES], h=1.2, title="SCENY")
+    y = sh.para("DOJ = OG1 + OG6; DRO = brzozy, graby zach., OG4 i szklarnia; DRF = graby i świdośliwa od frontu. Noc: zgaszone; LB, LW i DOJ na ruch przez 2 min. "
+                "Wyjścia RG/IO1: " + ", ".join(f"{k} {v[1]}" for k, v in O.WYJ.items()) + "; klawisz KL-T (Kolacja, Jacuzzi, Przyjęcie, wyłącz) na wejściach DI11–DI14 tego samego modułu.", 322, y - 1.2, 1.3, 84, "S-OPISY") - 1
     y = table(sh, 322, y - 1, [("", 12), ("Położenie i rodzaj", 72)], [(k, d) for k, xy, d in G.GN], h=1.35, title="GNIAZDA NA ELEWACJI (tylko wskazane miejsca)")
     y = table(sh, 322, y - 2, [("", 9), ("Słupek h 0,60, RAL 7024, gniazda IP54 z klapką", 75)],
               [(k, f"{v['name']}: {v['sock']}" + (f"; kran {v['tap']} ({v['water']})" if v["tap"] else "; bez kranu")) for k, v in G.SLUPKI.items()], h=1.35, title="SŁUPKI Z GNIAZDAMI I KRANY")
     r = G.socket_reach()
     y = sh.para(f"Kosiarka na kablu 25 m sięga każdego miejsca trawnika (najdalej {fz(r[0])} m od gniazda).", 322, y - 1.2, 1.4, 84, "S-OPISY") - 1
     y = table(sh, 322, y - 1, [("Zasilanie W19: 3 fazy, puszka IP65 w belce przy domu", 84)], [
-        (f"L1: silniki dachu (3 moduły); obok puszka LZ-PG: zasilacz 24 V IP67 {next(z['Pn'] for z in O.zasilacze() if z['zasilacz'] == 'LZ-PG')} W + wzmacniacz PWM dla PG1, PG2, girlandy i EL3 (230 V z RG-Q12, sygnał Cat.6) — klawisz KL-T, pilot i HA",),
+        (f"L1: silniki dachu (3 moduły); obok puszka LZ-PG: dwa zasilacze 24 V IP67 po {next(z['Pn'] for z in O.zasilacze() if z['zasilacz'] == 'LZ-PG1')} W (PG1, PG3) i zaciski 230 V dla PG2 i EL3; kabel YDY 7×1,5 z RG — klawisz KL-T i HA",),
         ("L2: rolety ZIP: zachód (przy jacuzzi) i dwa moduły od południa; moduł przy kanapie zostaje otwarty na ogród, kabel w rezerwie",),
         ("L3: promiennik 2 kW na belce między stołem a kanapą (x 5,70)",), ("2 głośniki w belce przy domu, skierowane na taras (kabel 2 × 2,5 do salonu)",),
-        ("wiatr lub deszcz (WS01/WS02): rolety w górę, lamele w położenie bezpieczne",)], h=1.35, title="PERGOLA")
+        ("wiatr lub deszcz (WS02): rolety w górę, lamele w położenie bezpieczne",)], h=1.35, title="PERGOLA")
     table(sh, 22, 148, [("Zasady", 208)], [
-        ("Hierarchia: 1. pnie brzóz (450 lm), 2. graby (300 lm) i 'Limelight' (200 lm), 3. miskant i grzybki (150 lm). Trawnik, żywopłot, kosodrzewiny i grab F3 zostają ciemne — dają kontrast i głębię.",),
+        ("Najjaśniejsze są pnie brzóz (300 lm), potem graby i świdośliwa (200 lm). Rabaty, trawnik, żywopłot i grab F3 zostają ciemne. Do miejsc na oprawy rabat (OG2, OG5) prowadzą puste rury z pilotem.",),
         ("Olśnienie: reflektory stoją w rabatach i świecą stromo w górę przez osłonę i kratkę; wiązka mija okna domu i sąsiadów oraz oczy siedzących o co najmniej 15° (wynik w opisie).",),
-        (f"Równowaga: z salonu widać {len(O.ring()[0][1])} punktów światła, odstępy {min(O.ring()[0][2]):.0f}–{max(O.ring()[0][2]):.0f}° (największa przerwa celowo przy kompostowniku). Chodnik przy garażu dostaje z grzybków OG6 tylko światło orientacyjne (ok. 0,3 lx); jeśli będzie za ciemno, wystarczy dołożyć jedną oprawę nad oknem garażu.",),
-        ("Wszystkie oprawy na 24 V SELV, ściemniane PWM jak LED w domu (3 moduły boneIO Dimmer LED gen2 w RG). Zasilacze wg reguły D2 domu: w słupkach SL2–SL4 i przy pergoli (LZ) zasilacz IP67 ze wzmacniaczem PWM — z RG tylko sygnał Cat.6 i 230 V; przy domu, front i rabata zach. z zasilacza w RG, kable ≤ 4×1,5 mm², ΔU ≤ 3 %. Klawisz KL-T (wejścia PWM2) działa bez sieci.",),
-        ("Jacuzzi: osobne gniazdo 16 A w słupku SL3, 2,16 m od brzegu (poza strefą 1), RCD 30 mA. Spód belek pergoli na 2,55 m — oprawy i silniki powyżej strefy 1 (2,50 m); w module z jacuzzi tylko 24 V.",),
+        (f"Równowaga: z salonu widać {len(O.ring()[0][1])} punktów światła, odstępy {min(O.ring()[0][2]):.0f}–{max(O.ring()[0][2]):.0f}° (największa przerwa celowo przy kompostowniku). Chodnik przy garażu dostaje z grzybków OG6 tylko światło orientacyjne (ok. 0,1 lx); jeśli będzie za ciemno, wystarczy dołożyć jedną oprawę nad oknem garażu.",),
+        ("Bez ściemniania: każdą grupę włącza przekaźnik boneIO w RG. Kinkiety, słupki, grzybki, reflektory frontu i stołu oraz lampa szklarni to oprawy 230 V z zasilaczem w środku. Taśmy LED i reflektory drzew przy słupkach mają zasilacz 24 V obok, w dostępnym miejscu: garaż, komory SL2 i SL3, puszka przy W19. Obwody RG-Q12 i RG-Q42 z RCD 30 mA, w gruncie YKY w rurach DVK.",),
+        ("Jacuzzi: osobne gniazdo 16 A w słupku SL3, 2,16 m od brzegu (poza strefą 1), RCD 30 mA. Spód belek pergoli na 2,55 m — oprawy i silniki powyżej strefy 1 (2,50 m); w module z jacuzzi tylko taśma 24 V.",),
         ("Krany ZO1 i ZO2 z wodociągu (ZO2 także do napełniania jacuzzi), spuszczane na zimę przez SO. Kran ZO3 przy szklarni: deszczówka, tabliczka „woda nie do picia”.",),
     ], h=1.4, title="ZASADY")
     path = src.OUT / "E6-06.dxf"

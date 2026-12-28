@@ -57,7 +57,7 @@ def cost():
     rows += [(f"rośliny: {a}", f"{n} szt.", k(v), "nowa kompozycja") for a, n, v in pl]
     rows += [("obrzeża stalowe rabat i placu", f"{q['edge']:.0f} m", k(q["edge"] * 75), "dokładny pomiar; w rev. F tylko przy tarasie i placu"), ("ściółka z kory kompostowanej i grys", f"{q['kora']:.1f} m³ + {q['grys']:.0f} m²".replace(".", ","), k(q["kora"] * 260 + q["grys"] * 45), "nowa pozycja"),
              ("trawnik z rolki i robot", f"{q['lawn']:.0f} m²", 16.0, "−24 m² trawnika"), ("nawadnianie: zraszacze, 6 sekcji, linie kroplujące, pompa, sterowanie", f"{q['heads']} zraszaczy, ok. {q['drip'] / 10:.0f}0 m linii", 20.5, "+2 elektrozawory, linie S4 i S5"),
-             ("oświetlenie ogrodu i frontu (bez kabli)", f"{len(O.PTS)} opraw, {len(O.LINES)} linii LED", 25.0, "−1 reflektor, nowe położenia"), ("słupki z gniazdami i kranami", "4 szt.", 6.0, "bez zmian")]
+             ("oświetlenie ogrodu i frontu (bez kabli)", f"{len(O.PTS)} opraw, {len(O.LINES)} linii LED", 16.0, "20 opraw zamiast 29, bez girlandy, modułów PWM i wzmacniaczy (szacunek)"), ("słupki z gniazdami i kranami", "4 szt.", 6.0, "bez zmian")]
     out = []
     for a, b, c, _ in rows:
         o = OLD.get(RENAMED.get(a, a))
@@ -91,12 +91,11 @@ CARE = [("II (druga połowa)", "ścięcie miskanta, śmiałka i preriowca, wycze
         ("XI", "przedmuchanie 6 sekcji sprężarką; robot i jacuzzi do garażu"), ("XII–I", "strząsanie mokrego śniegu z żywopłotu i kosodrzewin; trawy i hortensje zostają nieścięte")]
 HOURS = [("cięcie żywopłotu (2 × w roku)", 6), ("trawy, hortensje, byliny", 12), ("odchwaszczanie (od 3. roku)", 14), ("owoce i warzywnik (bez zbiorów)", 18), ("nawadnianie, robot, oświetlenie", 6), ("jesień i zima", 6)]
 
-CHANGES = [  # rejestr rev. J → K: (co, było, jest, dlaczego, arkusz)
-    ("Drzewo na froncie", "świdośliwa Lamarcka (17,14; 0,38) w rabacie 3,0 × 3,0 m", "usunięte razem z rabatą; wolny trawnik", "decyzja inwestora 26.12.2026 (P-224): pełne światło w oknie gabinetu 1.04", "E6-01, E6-02, E6-08"),
-    ("Winorośl", "6 × 'Solaris' na szpalerze stalowym 7,2 m", "usunięta razem ze szpalerem, pasem grysu i płytami", "decyzja inwestora 26.12.2026 (P-224): owoce trujące dla psa", "E6-01, E6-02, E6-11"),
-    ("Rabata wschodnia", "pas pod winorośl na odcinku y −17,2…−24,4", "trzeci moduł: 3 miskanty i 2 hortensje 'Strong Annabelle', przed nimi kocimiętka i szałwia jak dotąd", "ten sam rytm na całej długości ogrodzenia", "E6-02"),
-    ("Trawa w słońcu", "ostnica 'Pony Tails' (strefa 6–7, okrywana na zimę)", "preriowiec różnołuskowy (strefa 3), rozstaw 0,45 m", "Białystok to strefa 6a; bez okrywania i bez ości, które wbijają się w sierść psa (P-266)", "E6-02, E6-10"),
-    ("Nawadnianie", "S3 do y −17,0, linia rozruchowa winorośli w S6", "S3 w całej rabacie wsch., S6 tylko jadalne; S4 zawsze razem z S5", "koniec wyjątku dla winorośli; pompa nie taktuje przy małym przepływie S4", "E6-05"),
-    ("Oświetlenie", "OG3.9 przy świdośliwie, OG2.6 wzdłuż szpaleru, kabel K-F3", "OG3.9 i K-F3 usunięte; OG2.6 oświetla miskant i hortensje", "skutek usunięcia roślin", "E6-03, E6-06"),
-    ("Furtka", "słupek z zamkiem i LIST", "stacja wideodomofonu z klawiaturą kodową", "P-233: domownik otwiera kodem lub telefonem", "E6-06"),
+CHANGES = [  # rejestr rev. K → L: (co, było, jest, dlaczego, arkusz)
+    ("Sterowanie światłem", "12 grup ściemnianych, 3 moduły PWM, wzmacniacze przy zasilaczach", "10 grup włącz / wyłącz na przekaźnikach RG/IO1", "decyzja inwestora 28.12.2026 (P-286): oprawy z własnymi zasilaczami, boneIO tylko włącza obwody", "E6-06"),
+    ("Zasilanie opraw", "zasilacz 240 W w RG i lokalne ze wzmacniaczem PWM, sygnał Cat.6", "oprawy 230 V z zasilaczem w środku; przy taśmach i drzewach mały zasilacz 24 V obok", "mniej urządzeń, wymiana bez ingerencji w rozdzielnicę", "E6-06, E6-04"),
+    ("Strumienie opraw", "450–300 lm i taśmy 400–700 lm/m, używane po 5–60 %", "300–100 lm i taśmy 200–350 lm/m", "bez ściemniania pełna moc ma dawać to samo wieczorne światło", "E6-06"),
+    ("Pergola", "taśma w dwóch belkach na jednym kanale i girlanda", "każda belka osobno, bez girlandy", "jedna belka na co dzień, dwie na przyjęcie; girlanda powielała taśmę", "E6-04, E6-06"),
+    ("Hortensje i trawy", "6 reflektorów i 3 grzybki", "bez opraw, puste rury z pilotem do tych miejsc", "decyzja inwestora: dołożyć później, jeśli będzie za ciemno", "E6-06"),
+    ("Szklarnia", "taśma 24 V 3,2 m ze słupka SL4", "zwykła oprawa IP65 230 V, włączana razem z drzewami", "tańszy sposób, bez osobnego zasilacza", "E6-06"),
 ]

@@ -1020,10 +1020,10 @@ class Scene:
             pass
 
     def lamps(self, scene="Kolacja"):
-        """Oprawy z e6_osw.py ze ściemnieniem sceny; kierunki, wiązki i strumienie jak w projekcie (2700 K)."""
+        """Oprawy z e6_osw.py włączone w scenie; kierunki, wiązki i strumienie jak w projekcie (2700 K)."""
         import e6_osw as O
         d = next(s[2] for s in O.SCENES if s[0].startswith(scene))
-        grp = {"OG1": "DOJ", "OG4": "DOJ", "OG6": "DOJ", "EL": "EL", "ELW": "ELW", "PG2": "PG2", "OG2": "TRA", "OG5": "TRA"}
+        grp = {"OG1": "DOJ", "OG4": "DRO", "OG6": "DOJ", "EL": "EL", "ELW": "ELW", "PG2": "PG2"}
         warm = (1.0, .70, .40)
         K = 9.0                                                 # lm na 1 W źródła punktowego Blendera (dobrane do ekspozycji sceny)
         for l in O.PTS:
@@ -1054,7 +1054,7 @@ class Scene:
             o.rotation_euler = v.to_track_quat("-Z", "Y").to_euler()
             self.col.objects.link(o)
         for lid, segs, h, lmm, wm, desc, c in O.LINES:
-            k = d.get(lid, 0) / 100
+            k = d.get(O.LINE_CTRL.get(lid, lid), 0) / 100
             if not k:
                 continue
             for sg in segs:
@@ -1068,7 +1068,7 @@ class Scene:
                     o.location = ((a[0] + b[0]) / 2 / MM, (a[1] + b[1]) / 2 / MM, h / MM - .02)
                     o.rotation_euler = (0, 0, math.atan2(b[1] - a[1], b[0] - a[0]))
                     self.col.objects.link(o)
-                    if lid in ("PG1", "LB", "LW"):
+                    if lid in ("PG1", "PG3", "LB", "LW"):
                         z = h / MM
                         self.bx(min(a[0], b[0]) / MM, a[1] / MM - .012, z - .012, max(a[0], b[0]) / MM, a[1] / MM + .012, z - .002, "ledl")
             if lid == "SZK":

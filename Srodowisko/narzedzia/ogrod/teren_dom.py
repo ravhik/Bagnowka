@@ -49,7 +49,7 @@ F_PWK = ROOT / "00_Wejscie" / "PW konstrukcji.pdf"
 F_STD_CAD = ROOT / "Srodowisko" / "szablony" / "standard.yaml"
 PIS_MIN = 1.8         # mm na papierze — szablony/standard.yaml (pismo.min_wys)
 RAY = 800.0           # mm — długość sprawdzanego odcinka przepustu od lica elewacji w głąb domu (ocieplenie 200–250 + mur 240 + zapas)
-REZERWA_MIN = 30.0    # % — standardy.yaml, zasady_stale: „rezerwy modułów >= 30%”
+REZERWA_MIN = 20.0    # % — standardy.yaml, zasady_stale: „rezerwa wyjść modułów >= 20%” (P-285)
 BRAMKI = {"01_funkcja": ("E6-01", "E6-07"),
           "02_zielen": ("E6-02", "E6-04", "E6-08", "E6-09", "E6-10", "E6-11", "E6-12"),
           "03_instalacje": ("E6-03", "E6-05", "E6-06")}
@@ -117,7 +117,7 @@ def model():
     return dict(G=G, O=O, pts=pts, lamps={l["id"]: l for l in O.PTS}, cables=G.CABLES, trench=G.trench_len,
                 groups=O.GROUPS, gpower=O.group_power(), min_scene=min_sc, sections={r["sec"]: r for r in secs},
                 probes=pr, probe_pairs=pp, bld=G.BLD, acz=G.ACZ.bounds, slupki=G.SLUPKI,
-                kable24={r["kabel"]: r for r in O.zasilanie_24v()}, zasilacze={z["zasilacz"]: z for z in O.zasilacze()}, pwm=O.PWM, moduly_pwm=O.moduly_pwm(),
+                kable230={r["kabel"]: r for r in O.zasilanie_230v()}, zasilacze={z["zasilacz"]: z for z in O.zasilacze()}, wyj=O.WYJ,
                 klawisz=O.KLAWISZ, rho=O.RHO, du_max=O.DU_MAX, zero=G.ZERO, rev=G.REV)
 
 
@@ -225,41 +225,31 @@ def kontrole(T, M=None):
             continue
         if abs(M["gpower"][k] - v["moc_W"]) > 0.1:
             zle.append(f"grupa {k}: baza {v['moc_W']} W ≠ model {M['gpower'][k]:.1f} W")
-        pw = M["pwm"].get(k)
+        pw = M["wyj"].get(k)
         if pw and (v.get("wyjscie") != f"{pw[0]}.{pw[1]}" or v.get("obwod") != pw[2]):
             zle.append(f"grupa {k}: baza {v.get('wyjscie')} / {v.get('obwod')} ≠ model {pw[0]}.{pw[1]} / {pw[2]}")
-    for k, v in E.get("kable_24V", {}).items():                              # D2 A: kable 24 V z zasilacza w RG
-        r = M["kable24"].get(k)
-        if not r or r["D2"] != "A":
+    for k, v in E.get("kable_230V", {}).items():                             # rev. L: kable oświetlenia 230 V
+        r = M["kable230"].get(k)
+        if not r:
             brak.append(k)
-        elif v["przewod"] != r["przewod"] or abs(v["dl_m"] - r["L"]) > 0.05 + 1e-9 or abs(v["du_pct"] - r["du"]) > 0.005 + 1e-9 or v["kanaly"] != r["kanaly"]:
-            zle.append(f"{k}: baza {v['przewod']}, {v['dl_m']} m, ΔU {v['du_pct']} %, {v['kanaly']} ≠ model {r['przewod']}, {r['L']:.1f} m, ΔU {r['du']:.2f} %, {r['kanaly']}")
-    for k, v in E.get("zasilacze_lokalne", {}).items():                      # D2 C: zasilacze lokalne ze wzmacniaczem PWM
-        r, z = M["kable24"].get(k), M["zasilacze"].get(k)
-        if not r or not z or r["D2"] != "C":
-            brak.append(k)
-        elif (v["moc_W"] != z["Pn"] or abs(v["obciazenie_W"] - z["W"]) > 0.1 or v["kanaly"] != r["kanaly"] or abs(v["sygnal_m"] - r["L"]) > 0.05 + 1e-9
-              or abs(v["du_pct"] - r["du"]) > 0.005 + 1e-9 or abs(v["du_z_RG"] - r["du_rg"]) > 0.005 + 1e-9):
-            zle.append(f"{k}: baza {v['moc_W']} W / {v['obciazenie_W']} W, {v['kanaly']}, Cat.6 {v['sygnal_m']} m, ΔU {v['du_pct']} % ≠ model {z['Pn']} W / {z['W']} W, {r['kanaly']}, {r['L']:.1f} m, ΔU {r['du']:.2f} %")
-    for k, v in E.get("zasilacze_24V", {}).items():
+        elif v["przewod"] != r["przewod"] or abs(v["dl_m"] - r["L"]) > 0.05 + 1e-9 or v["wyjscia"] != r["wyjscia"] or abs(v["du_pct"] - r["du"]) > 0.005 + 1e-9:
+            zle.append(f"{k}: baza {v['przewod']}, {v['dl_m']} m, {v['wyjscia']} ≠ model {r['przewod']}, {r['L']:.1f} m, {r['wyjscia']}")
+    for k, v in E.get("zasilacze_lokalne", {}).items():
         z = M["zasilacze"].get(k)
         if not z:
             brak.append(k)
-        elif (v["moc_W"], v["obwod"], v["modul"]) != (z["Pn"], z["obwod"], z["modul"]) or abs(v["obciazenie_W"] - z["W"]) > 0.1:
-            zle.append(f"{k}: baza {v['moc_W']} W, {v['obwod']}, {v['modul']}, {v['obciazenie_W']} W ≠ model {z['Pn']} W, {z['obwod']}, {z['modul']}, {z['W']} W")
-    for mod in {p[0] for p in M["pwm"].values()}:
-        kan = {g: c for g, c in ((g, p[1]) for g, p in M["pwm"].items() if p[0] == mod)}
-        baza = {v: k for k, v in E["sterowanie"].get(mod, {}).items() if k.startswith("CH")}
-        if baza != kan:
-            zle.append(f"{mod}: kanały w bazie {baza} ≠ model {kan}")
+        elif (v["moc_W"], v["obwod"], v["kabel"]) != (z["Pn"], z["obwod"], z["kabel"]) or abs(v["obciazenie_W"] - z["W"]) > 0.1:
+            zle.append(f"{k}: baza {v['moc_W']} W, {v['obwod']}, {v['kabel']}, {v['obciazenie_W']} W ≠ model {z['Pn']} W, {z['obwod']}, {z['kabel']}, {z['W']} W")
+        if not v.get("dostep"):
+            zle.append(f"{k}: brak opisu dostępu do zasilacza")
     ax = T["klimatyzacja"]["AC-Z"]["box"]
     if max(abs(a - b) for a, b in zip(ax, M["acz"])) > TOL_XY:
         zle.append(f"AC-Z: baza {ax} ≠ model {[round(v) for v in M['acz']]}")
     # kompletność: każdy punkt modelu ogrodu, który wymaga instalacji domu, jest w bazie
     znane = set(E["punkty"]) | set(W["punkty"]) | set(P["sondy"]) | set(E["trasy_kablowe"]) | set(E["oswietlenie_grupy"]) | set(E.get("oprawy_na_elewacji", {})) \
-        | set(E.get("kable_24V", {})) | set(E.get("zasilacze_24V", {})) | set(E.get("zasilacze_lokalne", {}))
+        | set(E.get("kable_230V", {})) | set(E.get("zasilacze_lokalne", {}))
     wymagane = {k for (m, k) in M["pts"] if m in ("GN", "SLUPKI", "EPTS", "ZO", "PROBES") and k} | set(M["cables"]) | set(M["groups"]) \
-        | {k for k, l in M["lamps"].items() if l["grp"] in ("EL", "ELW")} | set(M["kable24"]) | set(M["zasilacze"]) | {M["klawisz"]["id"]}
+        | {k for k, l in M["lamps"].items() if l["grp"] in ("EL", "ELW")} | set(M["kable230"]) | set(M["zasilacze"]) | {M["klawisz"]["id"]}
     poza = sorted(wymagane - znane)
     ok = not zle and not brak and not poza
     add("KT-01", "Baza instalacji terenu = model ogrodu E6 (położenia ±1 mm, trasy, moc i kanały grup, kable 24 V, zasilacze, kompletność)", "OK" if ok else "NIE",
@@ -328,7 +318,7 @@ def kontrole(T, M=None):
     zle = [f"{o}: {w:.0f} W > {rev2[o]['P [kW]']} kW" for o, w in moc.items() if o in rev2 and w / 1000 > float(rev2[o]["P [kW]"].replace(",", "."))]
     add("KT-05", "Moc opraw ogrodu na obwodach ≤ moc obwodu przyjęta w rev2", "OK" if not zle else "NIE",
         "; ".join(f"{o}: {_n(w)} W (rev2 {rev2[o]['P [kW]']} kW, {rev2[o]['Zabezp.']})" for o, w in sorted(moc.items()) if o in rev2) + (" — " + "; ".join(zle) if zle else "")
-        + "; moc bez strat zasilaczy 24 V", "projektant WE" if zle else "—")
+        + "; moc bez strat zasilaczy", "projektant WE" if zle else "—")
 
     # --- KT-06 sondy dolnego źródła
     kat = _yaml(D_BAZA / "katalog_produktow.yaml").get("produkty", {}).get(P["urzadzenie"], {})
@@ -430,38 +420,36 @@ def kontrole(T, M=None):
             zle.append(f"{mod} rezerwa {_n(rez)} % < {REZERWA_MIN:.0f} %")
         if abs(rez - float(r.get("rez_pct", rez))) > 0.15:
             zle.append(f"{mod}: rez_pct {r.get('rez_pct')} ≠ {_n(rez)} % z zajętości")
-        if mm.group(1) == "CH":
-            kb = len([k for k in ster.get(mod, {}) if k.startswith("CH")])
-            km = sum(1 for p_ in M["pwm"].values() if p_[0] == mod)
-            if not (n_ == kb == km):
-                zle.append(f"{mod}: kanały elektryka_sh {n_}, teren_ogrod {kb}, model {km}")
-    for mod in {p_[0] for p_ in M["pwm"].values()} - set(zaj):
-        zle.append(f"{mod}: brak w elektryka_sh.yaml")
+    for g, (mod, do, ob) in M["wyj"].items():                                 # każde wyjście ogrodu opisane w bazie terenu i tylko raz
+        w_ = ster.get(mod, {}).get(do)
+        if not isinstance(w_, dict) or w_.get("e6") != g:
+            zle.append(f"{mod}.{do}: w bazie {w_}, w modelu {g}")
+        if mod not in zaj:
+            zle.append(f"{mod}: brak w elektryka_sh.yaml")
     zw = [f"{mod}.{k}" for mod, kan in ster.items() for k, v in kan.items() if isinstance(v, dict) and str(v.get("e6", "")).startswith("wolne")]
-    add("KT-12", f"Moduły boneIO w RG: rezerwa ≥ {REZERWA_MIN:.0f} % na moduł (standardy.yaml), kanały PWM ogrodu = elektryka_sh.yaml = model",
-        "OK" if not zle else "NIE", "; ".join(wyn + zle) + f"; zwolnione przez E6: {', '.join(zw)}", "projektant SH" if zle else "—")
+    add("KT-12", f"Moduły boneIO w RG: rezerwa ≥ {REZERWA_MIN:.0f} % na moduł (standardy.yaml), wyjścia ogrodu = baza terenu = model",
+        "OK" if not zle else "NIE", "; ".join(wyn + zle) + (f"; zwolnione przez E6: {', '.join(zw)}" if zw else ""), "projektant SH" if zle else "—")
 
-    # --- KT-13 ściemnianie grup oświetlenia ogrodu: sprzęt jak w domu (24 V → PWM boneIO, 230 V → Shelly Pro Dimmer)
-    potrz = {g: lv for g, lv in M["min_scene"].items() if lv is not None and lv < 100}
+    # --- KT-13 oświetlenie ogrodu włącz / wyłącz (rev. L, P-286): przekaźnik, pary styków, obwody w kablach, dostęp do zasilaczy
     bez = []
-    for g, lv in sorted(potrz.items()):
+    for g, lv in sorted(M["min_scene"].items()):
         v = E["oswietlenie_grupy"].get(g, {})
         w = str(v.get("wyjscie") or "")
-        mod = w.split(".")[0]
-        typ = str(zaj.get(mod, {}).get("typ", ""))
-        zas24 = str(v.get("zasilanie", "")).startswith(("ZAS-", "LZ-")) or "24 V" in str(v.get("zasilanie", ""))
-        if not w or re.search(r"\.DO\d", w):
-            bez.append(f"{g} ({lv} %, {w or 'nieprzydzielone'} — przekaźnik nie ściemnia)")
-        elif zas24 and not re.match(r"RG/PWM\d\.CH\d$", w) or zas24 and "Dimmer LED" not in typ:
-            bez.append(f"{g} ({lv} %, {w}: 24 V wymaga kanału PWM boneIO Dimmer LED, jest „{typ or 'brak modułu'}”)")
-        elif not zas24 and "Shelly" not in typ:
-            bez.append(f"{g} ({lv} %, {w}: 230 V wymaga ściemniacza TE Shelly Pro Dimmer 2PM)")
-    mp = [m_ for m_ in M["moduly_pwm"] if not m_["ok"]]
-    bez += [f"{m_['modul']}: {m_['zajete']} kanałów / prąd stron {_n(max(m_['I']), 1)} A" for m_ in mp]
-    add("KT-13", "Grupy oświetlenia ogrodu ściemniane w scenach E6 mają sprzęt do ściemniania zgodny ze standardem domu (24 V → PWM boneIO, 230 V → Shelly TE)", "NIE" if bez else "OK",
-        ("; ".join(bez)) if bez else (f"{len(potrz)} z {len(M['min_scene'])} grup ściemnianych w scenach (5–60 %) — wszystkie na kanałach PWM: "
-                                      + "; ".join(f"{m_['modul']} {m_['zajete']}/8 kan., strony {_n(m_['I'][0], 1)} / {_n(m_['I'][1], 1)} A ≤ 10 A" for m_ in M["moduly_pwm"])
-                                      + f"; klawisz {M['klawisz']['id']} na {M['klawisz']['wejscia']} (L1 bez LAN i HA)"),
+        if lv is not None and lv < 100:
+            bez.append(f"{g} ({lv} % w scenie — przekaźnik nie ściemnia)")
+        if not re.match(r"RG/IO\d\.DO\d\d$", w):
+            bez.append(f"{g} ({w or 'nieprzydzielone'} — wymagany przekaźnik RG/IO)")
+    pary = {}
+    for g, v in E["oswietlenie_grupy"].items():
+        m_ = re.match(r"(RG/IO\d)\.DO(\d\d)$", str(v.get("wyjscie") or ""))
+        if m_:
+            pary.setdefault((m_[1], (int(m_[2]) + 1) // 2), []).append((g, v["obwod"]))
+    bez += [f"{' i '.join(g for g, _ in p)} — para styków z różnych obwodów" for p in pary.values() if len({o for _, o in p}) > 1]
+    bez += [f"{r_['kabel']} — kilka obwodów ze wspólnym N albo ΔU > 3 %" for r_ in M["kable230"].values() if not r_["ok"]]
+    bez += [f"{z['zasilacz']} — obciążenie {_n(z['obc'])} % albo ΔU {_n(z['du'], 2)} %" for z in M["zasilacze"].values() if not z["ok"] or z["obc"] > 80]
+    add("KT-13", "Oświetlenie ogrodu włącz / wyłącz: przekaźniki RG/IO, pary styków i kable w jednym obwodzie, zasilacze dostępne", "NIE" if bez else "OK",
+        ("; ".join(bez)) if bez else (f"{len(M['wyj'])} grup na przekaźnikach, {len(M['kable230'])} kabli 230 V, {len(M['zasilacze'])} zasilaczy 24 V przy oprawach; "
+                                      f"klawisz {M['klawisz']['id']} na {M['klawisz']['wejscia']} (L1 bez LAN i HA)"),
         "projektant SH + projektant ogrodu" if bez else "—", ids=[b_.split()[0] for b_ in bez])
 
     # --- KT-14 AC-Z: położenie rev2 w obrysie modelu ogrodu
@@ -484,7 +472,7 @@ def kontrole(T, M=None):
     c = Counter(r["Rejestr"] for r in reg)
     add("KT-15", "Odwołania bazy do rejestru zmian E6 istnieją; stan wdrożenia zmian w projektach domu", "NIE" if brak or not reg else "UWAGA",
         (f"brak w rejestrze: {', '.join(brak)}; " if brak else "") + (f"rejestr {len(reg)} poz. (WE {c['WE']}, WS {c['WS']}, WK {c['WK']}), baza odwołuje się do {len(refs)}; "
-         "wdrożone w bazie domu: moduły RG/PWM1–3, adresy RG/IO1 i RG/IO2 (P-267), obwody obliczeń PT02 (KT-04); pozostałe zmiany WE/WS/WK do uzgodnień z projektantami (E6 rev. " + str(M["rev"]) + ", zaakceptowany 27.12.2026)" if reg else "nie znaleziono E6_rejestr_zmian.csv"),
+         "wdrożone w bazie domu: wyjścia oświetlenia RG/IO1, adresy RG/IO1 i RG/IO2 (P-267), obwody obliczeń PT02 (KT-04); pozostałe zmiany WE/WS/WK do uzgodnień z projektantami (E6 rev. " + str(M["rev"]) + ", zaakceptowany 27.12.2026)" if reg else "nie znaleziono E6_rejestr_zmian.csv"),
         "projektanci WE / IS / konstruktor")
 
     # --- KT-16 standardy ogrodu = standardy domu (decyzja inwestora 2026-12-18)
@@ -504,35 +492,29 @@ def kontrole(T, M=None):
             r_ = max(rr, key=lambda q: (q[3] - q[1]) / max(q[2] - q[0], 1))
             osie.append(abs((r_[0] + r_[2]) / 2 - x_))
     tech.append(("osie konstrukcyjne 1–6", "PW K K-1 (ławy w budynek.yaml)", f"{len(osie)} osi, odchyłka max {max(osie):.0f} mm" if osie else "brak", bool(osie) and max(osie) <= 10))
-    pwm_kat = [k_ for k_, v in kat.items() if "Dimmer LED" in str(v.get("model", "")) and v.get("status") == "wybrany"]
-    typy = {str(r.get("typ")) for mod_, r in zaj.items() if mod_.startswith("RG/PWM")}
-    tech.append(("sterowniki z katalogu domu: LED 24 V → boneIO ESP Dimmer LED gen2, 230 V → Shelly Pro Dimmer 2PM", "katalog_produktow.yaml (SH-BONEIO-PWM, SH-SHELLY-DIM)",
-                 f"RG/PWM1–3: {', '.join(sorted(typy))}; w katalogu: {', '.join(pwm_kat)}", bool(pwm_kat) and typy == {"boneIO Dimmer LED 8CH"}))
+    typy = {str(zaj.get(p_[0], {}).get("typ")) for p_ in M["wyj"].values()}
+    tech.append(("sterownik oświetlenia ogrodu z katalogu domu", "katalog_produktow.yaml (SH-BONEIO-32)", ", ".join(sorted(typy)), "SH-BONEIO-32" in kat and all("32x10A" in t_ for t_ in typy)))
     cct = sorted({l_["cct"] for l_ in O_.PTS}) + sorted(O_.LINE_CCT.values())
     cri = min(l_["cri"] for l_ in O_.PTS)
     tech.append(("barwa 2700–3000 K (dekoracyjne do 1800 K), CRI ≥ 90", "skill oświetlenie — standard E4B", f"oprawy {', '.join(map(str, sorted(set(cct))))} K, CRI ≥ {cri}",
                  all(2700 <= c_ <= 3000 for c_ in {l_["cct"] for l_ in O_.PTS}) and all(1800 <= c_ for c_ in O_.LINE_CCT.values()) and cri >= 90))
     rho_dom = re.search(r"rho_cu = ([\d.]+)", F_OBL_PT2.read_text(encoding="utf-8")) if F_OBL_PT2.exists() else None
-    du = max(r_["du"] for r_ in M["kable24"].values())
-    tech.append(("spadek napięcia oświetlenia ≤ 3 %, ρ Cu jak w obliczeniach domu", "normy.md; obliczenia_pt2.py", f"od zasilacza do najdalszej oprawy: max {_n(du, 2)} %, ρ = {M['rho']}",
+    du = max(r_["du"] for r_ in M["kable230"].values())
+    tech.append(("spadek napięcia oświetlenia ≤ 3 %, ρ Cu jak w obliczeniach domu", "normy.md; obliczenia_pt2.py", f"kable 230 V oświetlenia: max {_n(du, 2)} %, ρ = {M['rho']}",
                  du <= M["du_max"] <= 3.0 and rho_dom is not None and abs(float(rho_dom.group(1)) - M["rho"]) < 1e-9))
-    rA = [r_ for r_ in M["kable24"].values() if r_["D2"] == "A"]
-    rC = [r_ for r_ in M["kable24"].values() if r_["D2"] == "C"]
-    zle_d2 = [f"{r_['kabel']} {r_['przewod']}" for r_ in rA if r_["S"] > 2.5 or not r_["ok"]] + [f"{r_['kabel']}: z RG {_n(r_['du_rg'], 2)} % > 3 % — wymaga zasilacza lokalnego" for r_ in rA if r_["du_rg"] > 3.0]
-    tech.append(("reguła D2 zasilania LED: z rozdzielnicy kabel ≤ 3×2,5 mm² i ΔU ≤ 3 %, dalej zasilacz lokalny + wzmacniacz PWM (bez grubych przewodów do opraw)",
-                 "Specyfikacja elektryki v1 (D2); decyzja inwestora 2026-12-18",
-                 f"A: {len(rA)} kabli, max {max((r_['S'] for r_ in rA), default=0):.1f} mm²; C: {', '.join(r_['kabel'] for r_ in rC)}" + (f"; niezgodne: {', '.join(zle_d2)}" if zle_d2 else ""),
-                 not zle_d2 and all(r_["ok"] for r_ in rC)))
+    grube = [f"{r_['kabel']} {r_['przewod']}" for r_ in M["kable230"].values() if r_["kabel"].startswith("K23") and r_["S"] > 2.5]
+    tech.append(("bez grubych przewodów do opraw, zasilacz 24 V przy LED", "decyzje inwestora 2026-12-18 i 2026-12-28 (P-286)",
+                 f"{len(M['kable230'])} kabli, zasilacze: {', '.join(M['zasilacze'])}" + (f"; za grube: {', '.join(grube)}" if grube else ""), not grube and all(z_["ok"] for z_ in M["zasilacze"].values())))
     rcd = [o for o in uzyte if o in rev2 and "30 mA" not in rev2[o]["RCD / grupa"]]
     tech.append(("RCD 30 mA na obwodach gniazd i oświetlenia", "skill instalacje-elektryczne-pl, PN-HD 60364-4-41", f"{len(uzyte)} obwodów terenu" + (f"; bez 30 mA: {', '.join(rcd)}" if rcd else " — wszystkie 30 mA"),
                  not [o for o in rcd if o not in ("RPral-Q14",)]))
-    zly_kab = [k_ for k_, v in E.get("kable_24V", {}).items() if "K-" in v.get("trasa", "") and not v["przewod"].startswith("YKY")]
-    tech.append(("kable w gruncie YKY w rurach osłonowych", "rev2 (Obwody.csv), E6", "kable 24 V w wykopach: " + ("YKY" if not zly_kab else "nie-YKY: " + ", ".join(zly_kab)), not zly_kab))
-    mod_pg = M["pwm"]["PG1"][0]
+    zly_kab = [k_ for k_, v in E.get("kable_230V", {}).items() if "K-" in v.get("trasa", "") and not v["przewod"].startswith("YKY")]
+    tech.append(("kable w gruncie YKY w rurach osłonowych", "rev2 (Obwody.csv), E6", "kable oświetlenia w wykopach: " + ("YKY" if not zly_kab else "nie-YKY: " + ", ".join(zly_kab)), not zly_kab))
+    mod_pg = M["wyj"]["PG1"][0]
     tech.append(("lokalna autonomia L1: klawisz i wyjście w tej samej rozdzielnicy, bez LAN i HA", "standardy.yaml, skill automatyka-boneio",
                  f"{M['klawisz']['id']} na {M['klawisz']['wejscia']}, oświetlenie tarasu na {mod_pg}", M["klawisz"]["wejscia"].startswith(mod_pg)))
     k12 = next(r for r in R if r["nr"] == "KT-12")
-    tech.append(("rezerwy modułów ≥ 30 %", "standardy.yaml (zasady_stale)", f"KT-12 {k12['wynik']}", k12["wynik"] == "OK"))
+    tech.append(("rezerwa wyjść modułów ≥ 20 %", "standardy.yaml (zasady_stale)", f"KT-12 {k12['wynik']}", k12["wynik"] == "OK"))
     rv = str(_yaml(F_STREFA).get("opracowanie", {}).get("rewizja", "")) if F_STREFA.exists() else ""
     tech.append(("rewizja karty strefy = model", "teren.yaml", f"teren.yaml rev. {rv or '?'}, model rev. {M['rev']}", rv == M["rev"]))
     ca = _cad_audyt()
@@ -655,7 +637,7 @@ def sekcja_pokoju(T, kod, K=None):
     for k, v in E["oswietlenie_grupy"].items():
         if kod in _pomy(v) and k not in kinkiety:                          # grupy z kinkietami są w wierszach EL1…EL5
             rows.append((k, "oświetlenie", f"grupa {k}: {v['nazwa']} ({_n(v['moc_W'])} W)", "—", "—", v["obwod"],
-                         f"{v['zasilanie']}, {v.get('wyjscie') or '—'}, kabel {', '.join(_lista(v.get('kabel_24V'))) or '—'}; {v['elementy']}"))
+                         f"{v['zasilanie']}, {v.get('wyjscie') or '—'}, kabel {', '.join(_lista(v.get('kabel_230V'))) or '—'}; {v['elementy']}"))
     for k, v in E["trasy_kablowe"].items():
         if kod in _pomy(v):
             rows.append((k, "elektryka", "przepust trasy kablowej do ogrodu", _xy(v["start"]), "w gruncie", "—", f"{v['opis']} ({_n(v['dl_m'])} m)"))
@@ -674,7 +656,7 @@ def sekcja_pokoju(T, kod, K=None):
             for i in r["ids"]:
                 uw.setdefault(i, []).append(f"{r['nr']} {r['wynik']}")
     rv = _yaml(F_STREFA).get("opracowanie", {}).get("rewizja", "?") if F_STREFA.exists() else "?"
-    md = [f"\n## 5. Połączenia z terenem i ogrodem — E6 rev. {rv}, czeka na akceptację ({len(rows)} {_punkty(len(rows))})"]
+    md = [f"\n## 5. Połączenia z terenem i ogrodem — E6 rev. {rv} ({len(rows)} {_punkty(len(rows))})"]
     if rows:
         md += ["> Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.\n",
                "| ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |", "|---|---|---|---|---|---|---|---|"]
@@ -711,10 +693,10 @@ def wyciag_strefy(T, S, K):
     md += [f"| `{k}` | {_xy(v['xy'])} | {v['h']} | {', '.join(_pomy(v))} | {v['grupa']} | {_md(v['opis'])} |" for k, v in E.get("oprawy_na_elewacji", {}).items()]
     md += ["\n## 3. Kanały modułów boneIO w RG związane z terenem (rev2 → E6)", f"| Moduł | Kanał | rev2 | E6 rev. {op.get('rewizja', '?')} |", "|---|---|---|---|"]
     md += [f"| {m} | {k} | {_md(v['rev2']) if isinstance(v, dict) else '— (nowy moduł)'} | {_md(v['e6']) if isinstance(v, dict) else _md(v)} |" for m, kan in E["sterowanie"].items() for k, v in kan.items()]
-    md += ["\nKable 24 V z RG (ΔU od zasilacza do najdalszej oprawy):\n", "| Kabel | Przewód | Dł. [m] | Do | Kanały | ΔU [%] | Trasa |", "|---|---|---|---|---|---|---|"]
-    md += [f"| `{k}` | {v['przewod']} | {v['dl_m']} | {_md(v['do'])} | {', '.join(v['kanaly'])} | {v['du_pct']} | {_md(v['trasa'])} |" for k, v in E.get("kable_24V", {}).items()]
-    md += ["\nZasilacze 24 V DC w RG:\n", "| Zasilacz | Moc [W] | Obwód 230 V | Moduł | Obciążenie [W] |", "|---|---|---|---|---|"]
-    md += [f"| `{k}` | {v['moc_W']} | {v['obwod']} | {v['modul']} | {v['obciazenie_W']} |" for k, v in E.get("zasilacze_24V", {}).items()]
+    md += ["\nKable 230 V oświetlenia z RG:\n", "| Kabel | Przewód | Dł. [m] | Obwód | Wyjścia | ΔU [%] | Trasa |", "|---|---|---|---|---|---|---|"]
+    md += [f"| `{k}` | {v['przewod']} | {v['dl_m']} | {v['obwod']} | {', '.join(v['wyjscia'])} | {v['du_pct']} | {_md(v['trasa'])} |" for k, v in E.get("kable_230V", {}).items()]
+    md += ["\nZasilacze 24 V przy LED:\n", "| Zasilacz | Miejsce | Dostęp | Moc [W] | Obwód | Obciążenie [W] |", "|---|---|---|---|---|---|"]
+    md += [f"| `{k}` | {_md(v['miejsce'])} | {_md(v['dostep'])} | {v['moc_W']} | {v['obwod']} | {v['obciazenie_W']} |" for k, v in E.get("zasilacze_lokalne", {}).items()]
     md += [f"\n## 4. Trasy kablowe ({len(E['trasy_kablowe'])})", "| Trasa | Start X, Y [mm] | Pom. (przepust) | Dł. [m] | Do | Opis |", "|---|---|---|---|---|---|"]
     md += [f"| `{k}` | {_xy(v['start'])} | {', '.join(_pomy(v)) or '— (odgałęzienie)'} | {v['dl_m']} | {', '.join(_lista(v.get('do')))} | {_md(v['opis'])} |" for k, v in E["trasy_kablowe"].items()]
     md += [f"\n## 5. WOD-KAN, deszczówka i nawadnianie ({len(W['punkty'])} {_punkty(len(W['punkty']))})", "| ID | Rodzaj | X, Y [mm] | Pom. | Rejestr | Opis |", "|---|---|---|---|---|---|"]

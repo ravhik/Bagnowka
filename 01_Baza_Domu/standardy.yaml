@@ -107,7 +107,7 @@ zasady_stale:
   szafy garderób.'
 - Telewizory (1.09 i 1.07) bez wnęk, na płytkim panelu dębowym z LED.
 - Kominek narożny w wariancie v3; granica posadzki P1/P2 na y = -13200.
-- Osprzęt podtynkowy Simon 55 Line (7,5 mm); lokalna autonomia Smart Home L0/L1 bez Home Assistant; rezerwy modułów >= 30%.
+- Osprzęt podtynkowy Simon 55 Line (7,5 mm); lokalna autonomia Smart Home L0/L1 bez Home Assistant; rezerwa wyjść modułów >= 20%, wolnego miejsca w szafach >= 30% (P-285).
 - Zakaz kucia ścian nośnych i przegrody ppoż. REI 60 (SW01a) pod rozdzielnice.
 zmiany_pt01_pt02:
 - id: ZP-01

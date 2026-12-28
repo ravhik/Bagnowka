@@ -2,27 +2,27 @@
 
 > Wygenerowano automatycznie przez `scal_dom.py` (`Srodowisko/narzedzia/ogrod/teren_dom.py`) z `01_Baza_Domu/instalacje/teren_ogrod.yaml`, modelu ogrodu i bazy domu. **Nie edytuj tego pliku ręcznie.**
 
-Opracowanie: E6 — koncepcja ogrodu (architektura krajobrazu, mała architektura, nawadnianie, oświetlenie, sieci w gruncie) rev. K z 2026-12-27 — status: `E6_REV_K_ZAAKCEPTOWANY`.
+Opracowanie: E6 — koncepcja ogrodu (architektura krajobrazu, mała architektura, nawadnianie, oświetlenie, sieci w gruncie) rev. L z 2026-12-27 — status: `E6_REV_K_ZAAKCEPTOWANY`.
 
 ## 0. Kontrola połączeń ogród ↔ dom — OK 15, UWAGA 1, NIE 0
 | Nr | Kontrola | Wynik | Ustalenie | Adresat |
 |---|---|---|---|---|
-| KT-01 | Baza instalacji terenu = model ogrodu E6 (położenia ±1 mm, trasy, moc i kanały grup, kable 24 V, zasilacze, kompletność) | **OK** | 43 punkty, 8 tras, 12 grup, 6 kabli 24 V z RG, 4 zasilacze lokalne, 1 zasilacz w RG — zgodne | — |
+| KT-01 | Baza instalacji terenu = model ogrodu E6 (położenia ±1 mm, trasy, moc i kanały grup, kable 24 V, zasilacze, kompletność) | **OK** | 43 punkty, 8 tras, 10 grup, 0 kabli 24 V z RG, 6 zasilacze lokalne, 0 zasilacz w RG — zgodne | — |
 | KT-02 | Nawadnianie: sekcje bazy = model; największa sekcja w zasięgu pompy DZ-P | **OK** | 6 sekcji; max 2,41 m³/h przy 4,1 bar ≤ pompa 2,5 m³/h / 4,2 bar | — |
 | KT-03 | Obwody terenu istnieją w rejestrze obwodów rev2 (Obwody.csv) | **OK** | 14 obwodów: RG-Q06, RG-Q07, RG-Q08, RG-Q09, RG-Q10, RG-Q11, RG-Q12, RG-Q13, RG-Q14, RG-Q18, RG-Q40, RG-Q41, RG-Q42, RPral-Q14 | — |
 | KT-04 | Obwody w obliczeniach PT02 (obliczenia_pt2.py) = rejestr rev2: numer i odbiór, zabezpieczenie, przekrój | **OK** | sprawdzono 9 obwodów z obliczeń PT02 (w tym 9 z zabezpieczeniem i przekrojem) — zgodne z rev2 | — |
-| KT-05 | Moc opraw ogrodu na obwodach ≤ moc obwodu przyjęta w rev2 | **OK** | RG-Q12: 190,0 W (rev2 0,4 kW, RCBO B10); RG-Q42: 142,5 W (rev2 0,3 kW, RCBO B10); moc bez strat zasilaczy 24 V | — |
+| KT-05 | Moc opraw ogrodu na obwodach ≤ moc obwodu przyjęta w rev2 | **OK** | RG-Q12: 93,0 W (rev2 0,4 kW, RCBO B10); RG-Q42: 56,5 W (rev2 0,3 kW, RCBO B10); moc bez strat zasilaczy | — |
 | KT-06 | Sondy PC: liczba i głębokość = katalog; odległości S-01 (model ogrodu) | **OK** | 3 × 100 m (katalog HVAC-PC-12: 3 × 100 m); kryteria S-01: 39 odległości + 3 rozstawów — wszystkie spełnione | — |
 | KT-07 | Przejście rur solanki trafia w ścianę pomieszczenia kolektora SOL (poza trzpieniem T-0.8, podejście pod płytą do SOL) | **OK** | przejście x 1400 (pom. 1.14); kolektor SOL x 1850…2450 (pom. 1.14, podejście pod płytą 450 mm) | — |
 | KT-08 | Linia ogrodowa i dolewka ZD wychodzą z pomieszczenia, w którym wod_kan.yaml ma zawór „wyjście ogród” | **OK** | WYJ-OG i DOL — pom. 1.14; wod_kan.yaml: ZS1 (1.14, Zawór czerpalny serwisowy + napełnianie CO + wyjście ogród z podlicznikiem ogrodowym WM-OG (stacja WODA na ścianie płd., przed zmiękczaczem)) | — |
 | KT-09 | Kanalizacja do zbiornika szczelnego startuje w osi pionu (budynek.yaml) | **OK** | KS-ZB x 11900, pion KS1 x 11900 (pom. 1.03) | — |
 | KT-10 | Przepusty instalacji ogrodu przez ściany parteru: w polu jednej ściany, poza trzpieniami (17 miejsc) | **OK** | wszystkie przepusty w polu jednej ściany | — |
 | KT-11 | Obrys budynku wg projektu konstrukcyjnego: lico ocieplenia w modelu domu = PW K K-2 (±10 mm), obrys w modelu ogrodu = model domu + warstwa wykończeniowa (±1 mm) | **OK** | 22 odcinków elewacji parteru zgodnych z liniami ocieplenia PW K K-2; ogród: obrys z modelu domu (src.obrys_domu), średnia odchyłka 0,0 mm; rev. H brała lica z PB A01 (do 13 cm dalej od domu) — decyzja inwestora 2026-12-18: wymiary budynku wg PW K | — |
-| KT-12 | Moduły boneIO w RG: rezerwa ≥ 30 % na moduł (standardy.yaml), kanały PWM ogrodu = elektryka_sh.yaml = model | **OK** | RG/IO1 DO 10/32 (rezerwa 68,8 %); RG/IO2 DO 15/32 (rezerwa 53,1 %); RG/PWM1 CH 5/8 (rezerwa 37,5 %); RG/PWM2 CH 4/8 (rezerwa 50,0 %); RG/PWM3 CH 3/8 (rezerwa 62,5 %); zwolnione przez E6: RG/IO1.DO06 | — |
-| KT-13 | Grupy oświetlenia ogrodu ściemniane w scenach E6 mają sprzęt do ściemniania zgodny ze standardem domu (24 V → PWM boneIO, 230 V → Shelly TE) | **OK** | 11 z 12 grup ściemnianych w scenach (5–60 %) — wszystkie na kanałach PWM: RG/PWM1 5/8 kan., strony 5,1 / 0,4 A ≤ 10 A; RG/PWM2 4/8 kan., strony 0,2 / 0,0 A ≤ 10 A; RG/PWM3 3/8 kan., strony 0,0 / 0,0 A ≤ 10 A; klawisz KL-T na RG/PWM2.IN1–IN4 (L1 bez LAN i HA) | — |
+| KT-12 | Moduły boneIO w RG: rezerwa ≥ 20 % na moduł (standardy.yaml), wyjścia ogrodu = baza terenu = model | **OK** | RG/IO1 DO 19/32 (rezerwa 40,6 %); RG/IO2 DO 15/32 (rezerwa 53,1 %) | — |
+| KT-13 | Oświetlenie ogrodu włącz / wyłącz: przekaźniki RG/IO, pary styków i kable w jednym obwodzie, zasilacze dostępne | **OK** | 10 grup na przekaźnikach, 10 kabli 230 V, 6 zasilaczy 24 V przy oprawach; klawisz KL-T na RG/IO1.DI11–DI14 (L1 bez LAN i HA) | — |
 | KT-14 | Jednostka AC-Z: położenie rev2 mieści się w obrysie z modelu ogrodu | **OK** | rev2 (18300, -10400), obrys ogrodu [18100, -10850, 18450, -9950]; nad jednostką kinkiet EL5 (WE-E6-29) | — |
-| KT-15 | Odwołania bazy do rejestru zmian E6 istnieją; stan wdrożenia zmian w projektach domu | **UWAGA** | rejestr 60 poz. (WE 31, WS 19, WK 10), baza odwołuje się do 47; wdrożone w bazie domu: moduły RG/PWM1–3, adresy RG/IO1 i RG/IO2 (P-267), obwody obliczeń PT02 (KT-04); pozostałe zmiany WE/WS/WK do uzgodnień z projektantami (E6 rev. K, zaakceptowany 27.12.2026) | projektanci WE / IS / konstruktor |
-| KT-16 | Standardy ogrodu = standardy domu: 12 technicznych, 4 rysunkowych (standardy.yaml, katalog, standard.yaml CAD, skille) | **OK** | wymiary budynku wg projektu konstrukcyjnego — KT-11 OK OK; ±0,00 = 154,00 m n.p.m., osie 1/A — e6.ZERO = 154,00 OK; osie konstrukcyjne 1–6 — 6 osi, odchyłka max 3 mm OK; sterowniki z katalogu domu: LED 24 V → boneIO ESP Dimmer LED gen2, 230 V → Shelly Pro Dimmer 2PM — RG/PWM1–3: boneIO Dimmer LED 8CH; w katalogu: SH-BONEIO-PWM OK; barwa 2700–3000 K (dekoracyjne do 1800 K), CRI ≥ 90 — oprawy 2200, 2700 K, CRI ≥ 90 OK; spadek napięcia oświetlenia ≤ 3 %, ρ Cu jak w obliczeniach domu — od zasilacza do najdalszej oprawy: max 2,80 %, ρ = 0.0185 OK; reguła D2 zasilania LED: z rozdzielnicy kabel ≤ 3×2,5 mm² i ΔU ≤ 3 %, dalej zasilacz lokalny + wzmacniacz PWM (bez grubych przewodów do opraw) — A: 6 kabli, max 1.5 mm²; C: LZ-SL2, LZ-SL3, LZ-SL4, LZ-PG OK; RCD 30 mA na obwodach gniazd i oświetlenia — 14 obwodów terenu — wszystkie 30 mA OK; kable w gruncie YKY w rurach osłonowych — kable 24 V w wykopach: YKY OK; lokalna autonomia L1: klawisz i wyjście w tej samej rozdzielnicy, bez LAN i HA — KL-T na RG/PWM2.IN1–IN4, oświetlenie tarasu na RG/PWM2 OK; rezerwy modułów ≥ 30 % — KT-12 OK OK; rewizja karty strefy = model — teren.yaml rev. K, model rev. K OK; pismo Arial / Arial Bold — arial.ttf, arialbd.ttf OK; tabelka: pola INWESTOR … FORMAT, pola podpisów puste — komplet OK; najmniejszy napis ≥ 1,8 mm na papierze — 0 z 3080 napisów w 12 arkuszach mniejsze OK; warstwy wg standardu (branża–element, PN-EN ISO 13567) — wszystkie ze standardu OK | — |
+| KT-15 | Odwołania bazy do rejestru zmian E6 istnieją; stan wdrożenia zmian w projektach domu | **UWAGA** | rejestr 60 poz. (WE 31, WS 19, WK 10), baza odwołuje się do 46; wdrożone w bazie domu: wyjścia oświetlenia RG/IO1, adresy RG/IO1 i RG/IO2 (P-267), obwody obliczeń PT02 (KT-04); pozostałe zmiany WE/WS/WK do uzgodnień z projektantami (E6 rev. L, zaakceptowany 27.12.2026) | projektanci WE / IS / konstruktor |
+| KT-16 | Standardy ogrodu = standardy domu: 12 technicznych, 4 rysunkowych (standardy.yaml, katalog, standard.yaml CAD, skille) | **OK** | wymiary budynku wg projektu konstrukcyjnego — KT-11 OK OK; ±0,00 = 154,00 m n.p.m., osie 1/A — e6.ZERO = 154,00 OK; osie konstrukcyjne 1–6 — 6 osi, odchyłka max 3 mm OK; sterownik oświetlenia ogrodu z katalogu domu — boneIO ESP 32x10A (P-19) OK; barwa 2700–3000 K (dekoracyjne do 1800 K), CRI ≥ 90 — oprawy 2700 K, CRI ≥ 90 OK; spadek napięcia oświetlenia ≤ 3 %, ρ Cu jak w obliczeniach domu — kable 230 V oświetlenia: max 0,05 %, ρ = 0.0185 OK; bez grubych przewodów do opraw, zasilacz 24 V przy LED — 10 kabli, zasilacze: LZ-LB, LZ-LW, LZ-SL2, LZ-SL3, LZ-PG1, LZ-PG3 OK; RCD 30 mA na obwodach gniazd i oświetlenia — 14 obwodów terenu — wszystkie 30 mA OK; kable w gruncie YKY w rurach osłonowych — kable oświetlenia w wykopach: YKY OK; lokalna autonomia L1: klawisz i wyjście w tej samej rozdzielnicy, bez LAN i HA — KL-T na RG/IO1.DI11–DI14, oświetlenie tarasu na RG/IO1 OK; rezerwa wyjść modułów ≥ 20 % — KT-12 OK OK; rewizja karty strefy = model — teren.yaml rev. L, model rev. L OK; pismo Arial / Arial Bold — arial.ttf, arialbd.ttf OK; tabelka: pola INWESTOR … FORMAT, pola podpisów puste — komplet OK; najmniejszy napis ≥ 1,8 mm na papierze — 0 z 3041 napisów w 12 arkuszach mniejsze OK; warstwy wg standardu (branża–element, PN-EN ISO 13567) — wszystkie ze standardu OK | — |
 
 ## 1. Elektryka i Smart Home — punkty (23)
 Rozdzielnica: RG w 1.14 wg propozycji G3 (sekcje RG-E / RG-A, N / B1). Przepusty pozostają w 1.15. Długości E6 od starej RG do przeliczenia po Q-K3.
@@ -34,14 +34,14 @@ Rozdzielnica: RG w 1.14 wg propozycji G3 (sekcje RG-E / RG-A, N / B1). Przepusty
 | `GN-K1` | gniazdo na elewacji | 8800, -15400 | 450 | 1.09 | RG-Q08 | — | GN48 | WE-E6-20 | taras, ściana zach. salonu, po lewej stronie kanapy: podwójne IP44 z klapką |
 | `GN-K2` | gniazdo na elewacji | 8800, -17690 | 450 | 1.09 | RG-Q08 | — | GN48 | WE-E6-20, WE-E6-57 | taras, ściana zach. salonu, po prawej stronie kanapy: podwójne IP44 z klapką; za puszką narożnik ocieplenia — przepust przez mur SZ5 na y −17,25, kabel 0,44 m w warstwie EPS do puszki na bloczku montażowym (rev. I, KT-10) |
 | `GN-T` | gniazdo na elewacji | 5080, -13660 | 1100 | 1.11 | RG-Q08 | — | GN48 | WE-E6-20 | filar między drzwiami kuchni O7 i HS jadalni O6, w polu lameli, nad skrzynią-siedziskiem: podwójne IP44 |
-| `W19` | zasilanie pergoli 3F | 5080, -13660 | 2500 | 1.11 | RG-Q07, RG-Q12 | — | W19 | WE-E6-27, WE-E6-58 | puszka IP65 3F pod belką pergoli: L1 silniki dachu; L2 rolety ZIP; L3 promiennik 2 kW; przewód wiatru/deszczu z WS01/WS02. Rev. J: obok W19 puszka LZ-PG — zasilacz 24 V IP67 240 W + wzmacniacz PWM 4 kan. dla PG1, PG2, girlandy i EL3; z RG przez ten sam przepust YDY 3×1,5 (RG-Q12 przez przekaźnik) i Cat.6 (sygnał PWM2) |
+| `W19` | zasilanie pergoli 3F | 5080, -13660 | 2500 | 1.11 | RG-Q07, RG-Q12 | — | W19 | WE-E6-27, WE-E6-58 | puszka IP65 3F pod belką pergoli: L1 silniki dachu; L2 rolety ZIP; L3 promiennik 2 kW; przewód wiatru/deszczu z WS02. Rev. L: obok W19 puszka LZ-PG — dwa zasilacze 24 V IP67 po 40 W (PG1, PG3) i zaciski 230 V dla PG2 i EL3; z RG przez ten sam przepust YDY 7×1,5 (K23-PG) |
 | `GL-P` | głośniki pergoli 2 szt. | 5080, -13660 | 2550 | 1.11 | — | — | — | WE-E6-28 | 2 głośniki w belce pergoli przy domu, skierowane na taras; kabel głośnikowy 2 × 2,5 mm² do salonu 1.09 przez przepust przy W19 (decyzja inwestora) |
 | `SL1` | słupek ogrodowy | -4150, 150 | — | teren | RG-Q09 | — | ROB | WE-E6-22 | przy drewutni: 2 × 230 V, w tym stacja robota koszącego ROB; kran ZO1 (wodociąg) |
-| `SL2` | słupek ogrodowy | 4000, -30550 | — | teren | RG-Q14, RG-Q12 | — | GZ04 | WE-E6-23, WE-E6-58 | przy placu zabaw (później palenisko): 2 × 230 V (RG-Q14) + zasilacz 24 V IP67 60 W i wzmacniacz PWM (sygnał Cat.6 z RG/PWM3; 230 V z RG-Q12): OG3.1–3.3, OG2.2, OG2.3, OG5.2, OG5.3 (rev. J, reguła D2) |
-| `SL3` | słupek ogrodowy | 100, -13610 | — | teren | RG-Q14, RG-Q06, RG-Q12 | — | GZ03, JAC | WE-E6-24, WE-E6-25, WE-E6-58 | przy grillu: 2 × 230 V (RG-Q14) + osobne gniazdo jacuzzi 16 A (RG-Q06) + zasilacz 24 V IP67 40 W i wzmacniacz PWM 3 kan. (RG/PWM1, PWM3): OG3.4, OG3.5, OG2.1, OG5.1, OG4.4; kran ZO2 (wodociąg) (rev. J) |
-| `SL4` | słupek ogrodowy | 15500, -26750 | — | teren | RG-Q14, RG-Q12 | — | ŚW2 | WE-E6-26, WE-E6-58 | przy szklarni: 2 × 230 V + zasilanie szklarni (RG-Q14, kabel ok. 42 m, 4 mm² ze względu na spadek napięcia) + zasilacz 24 V IP67 40 W i wzmacniacz PWM (RG/PWM3): OG2.4–2.6, LED SZK; kran ZO3 (deszczówka) (rev. J) |
+| `SL2` | słupek ogrodowy | 4000, -30550 | — | teren | RG-Q14, RG-Q12 | — | GZ04 | WE-E6-23, WE-E6-58 | przy placu zabaw (później palenisko): 2 × 230 V (RG-Q14) + zasilacz 24 V IP67 20 W (żyła łączona RG-Q12): OG3.1–3.3; puste rury do OG2.2, OG2.3, OG5.2, OG5.3 (rev. L) |
+| `SL3` | słupek ogrodowy | 100, -13610 | — | teren | RG-Q14, RG-Q06, RG-Q12 | — | GZ03, JAC | WE-E6-24, WE-E6-25, WE-E6-58 | przy grillu: 2 × 230 V (RG-Q14) + osobne gniazdo jacuzzi 16 A (RG-Q06) + zasilacz 24 V IP67 20 W (żyła łączona RG-Q12): OG3.4, OG3.5, OG4.4; puste rury do OG2.1, OG5.1; kran ZO2 (wodociąg) (rev. L) |
+| `SL4` | słupek ogrodowy | 15500, -26750 | — | teren | RG-Q14, RG-Q12 | — | ŚW2 | WE-E6-26, WE-E6-58 | przy szklarni: 2 × 230 V + zasilanie szklarni (RG-Q14, kabel ok. 42 m, 4 mm² ze względu na spadek napięcia) + lampa szklarni SZK 230 V na żyle łączonej RG-Q12; puste rury do OG2.4–2.6; kran ZO3 (deszczówka) (rev. L) |
 | `JAC` | gniazdo jacuzzi 16 A w słupku SL3 | 100, -13610 | — | teren | RG-Q06 | — | JAC | WE-E6-25 | jacuzzi dmuchane Ø 2,0 m pod pergolą (środek -0,10; -16,76), gniazdo 2,16 m od brzegu; kabel YKY 5×4 i zrzut K-ZN3 bez zmian (rezerwa na jacuzzi stałe); osobny wyłącznik 16 A i RCD 30 mA |
-| `KL-T` | klawisz scen oświetlenia ogrodu (4 pola) | 4620, -13660 | 1100 | 1.11 | — | RG/PWM2.IN1–IN4 | — | WE-E6-56 | filar między drzwiami kuchni O7 i HS jadalni O6, na lewo od GN-T: Kolacja, Jacuzzi, Przyjęcie, wyłącz; Simon 55 Line w wersji zewnętrznej IP44 (do potwierdzenia u producenta); L1 — bez LAN i HA steruje kanałami RG/PWM2 |
+| `KL-T` | klawisz scen oświetlenia ogrodu (4 pola) | 4620, -13660 | 1100 | 1.11 | — | RG/IO1.DI11–DI14 | — | WE-E6-56 | filar między drzwiami kuchni O7 i HS jadalni O6, na lewo od GN-T: Kolacja, Jacuzzi, Przyjęcie, wyłącz; Simon 55 Line w wersji zewnętrznej IP44 (do potwierdzenia u producenta); L1 — bez LAN i HA, wejścia i wyjścia w RG/IO1 |
 | `ROB` | stacja robota koszącego | -4211, -650 | — | teren | RG-Q09 | — | ROB | WE-E6-22 | w rabacie zach., zasilana ze słupka SL1 |
 | `BW` | napęd bramy przesuwnej | 1600, 6890 | — | teren | RG-Q40 | RG/IO1.DO10 impuls; DI04 krańcówka BW-S • C312, C313 | BW, BW-S | WE-E6-42 | brama przesuwna samonośna 4,00 + fotokomórki |
 | `FT/VD` | słupek furtki | 10055, 7270 | — | teren | RG-Q41 | zwolnienie zamka: przekaźnik FT (PoE) lub RG/IO1.DO11 • C309 (PoE z RACK), C310, C434 | FT, FT-Z, LIST | WE-E6-42 | zamek FT-Z, wideodomofon IP SIP PoE z klawiaturą kodową i otwieraniem telefonem (P-233), obraz i rozmowa na panelu HA1, wrzutnik LIST (SATEL Z46), podświetlany numer domu |
@@ -53,21 +53,19 @@ Rozdzielnica: RG w 1.14 wg propozycji G3 (sekcje RG-E / RG-A, N / B1). Przepusty
 | `NAW` | studzienka elektrozaworów nawadniania | 16200, -26850 | — | teren | RG-Q18 | RG/IO2.DO11–DO16 przez TR-NAW 24 V AC • C318 ok. 45 m, 8 żył (6 zaworów, wspólna, rezerwa) | NAW | WE-E6-40 | 6 sekcji (rev2: 8); pokrywa 60 × 40 w pasie technicznym przy szklarni; przyłącze sprężarki na zimę |
 | `GRUNT` | czujnik wilgotności gruntu | 9900, -20400 | — | teren | — | RG/IO1.DI08 — blokada nawadniania sprzętowo w ESPHome RG • C319 | GRUNT | WE-E6-41 | środek trawnika głównego, wzdłuż trasy kabli, poza słońcem odbitym od szyb |
 
-## 2. Oświetlenie ogrodu — grupy sterowane (12)
+## 2. Oświetlenie ogrodu — grupy sterowane (10)
 | Grupa | Nazwa | Moc [W] | Obwód | Zasilanie | Elementy | Wyjście sterujące | Rejestr |
 |---|---|---|---|---|---|---|---|
-| `LB` | LED nad bramą garażową | 52.8 | RG-Q42 | ZAS-G1 w RG (A) | profil 5,5 m w nadprożu | RG/PWM1.CH1 | WE-E6-30 |
-| `LW` | LED we wnęce wejściowej | 36.7 | RG-Q42 | ZAS-G1 w RG (A) | profil 5,2 m w podsufitce +2,30 | RG/PWM1.CH2 | WE-E6-31 |
-| `DOJ` | dojście i chodnik | 21.0 | RG-Q42 | ZAS-G1 w RG (A) + LZ-SL3 (OG4.4) | OG1.1, OG1.2, OG4.4, OG6.1–6.3 (6 opraw) | RG/PWM1.CH3 | WE-E6-32, WE-E6-33 |
-| `DRF` | graby i świdośliwa od frontu | 12.0 | RG-Q42 | ZAS-G1 w RG (A) | OG3.6–3.8 | RG/PWM1.CH4 | WE-E6-35, WE-E6-36 |
-| `ELW` | kinkiety na ścianie wsch. | 10.0 | RG-Q42 | ZAS-G1 w RG (A) | EL4, EL5 | RG/PWM1.CH5 | WE-E6-29 |
-| `PG1` | LED pergoli | 100.1 | RG-Q12 | LZ-PG przy W19 (C) | LED w belkach płn. i płd., 20,0 m | RG/PWM2.CH1 | — |
-| `PG2` | reflektory stołu | 12.0 | RG-Q12 | LZ-PG przy W19 (C) | PG2.1, PG2.2 | RG/PWM2.CH2 | — |
-| `EL` | kinkiety od ogrodu | 10.0 | RG-Q42 | ZAS-G1 w RG (A | EL1, EL3 | RG/PWM2.CH3 | WE-E6-29 |
-| `GIR` | girlanda | 12.1 | RG-Q12 | LZ-PG przy W19 (C) | girlanda 24 V 2200 K, 10,1 m | RG/PWM2.CH4 | — |
-| `DRO` | drzewa w ogrodzie | 26.0 | RG-Q12 | LZ-SL2 | OG3.1–3.5 (3 brzozy, graby G3, G5) | RG/PWM3.CH1 | WE-E6-35 |
-| `TRA` | hortensje | 27.0 | RG-Q12 | LZ-SL2 | OG2.1–2.6, OG5.1–5.3 (9 opraw) | RG/PWM3.CH2 | WE-E6-34 |
-| `SZK` | szklarnia | 12.8 | RG-Q12 | LZ-SL4 (C) | LED w kalenicy szklarni 3,2 m | RG/PWM3.CH3 | WE-E6-37 |
+| `LB` | LED nad bramą garażową | 16.5 | RG-Q42 | LZ-LB w garażu | profil 5,5 m w nadprożu | RG/IO1.DO15 | WE-E6-30 |
+| `LW` | LED we wnęce wejściowej | 21.0 | RG-Q42 | LZ-LW w garażu | profil 5,2 m w podsufitce +2,30 | RG/IO1.DO16 | WE-E6-31 |
+| `DOJ` | dojście i chodnik | 10.0 | RG-Q42 | oprawy 230 V | OG1.1, OG1.2, OG6.1–6.3 (5 opraw) | RG/IO1.DO17 | WE-E6-32, WE-E6-33 |
+| `DRF` | graby i świdośliwa od frontu | 9.0 | RG-Q42 | oprawy 230 V | OG3.6–3.8 | RG/IO1.DO18 | WE-E6-35, WE-E6-36 |
+| `EL` | kinkiety od ogrodu | 6.0 | RG-Q12 | oprawy 230 V | EL1, EL3 | RG/IO1.DO19 | WE-E6-29 |
+| `ELW` | kinkiety na ścianie wsch. | 6.0 | RG-Q12 | oprawy 230 V | EL4, EL5 | RG/IO1.DO20 | WE-E6-29 |
+| `DRO` | drzewa w ogrodzie, szklarnia, punkt w chodniku | 27.0 | RG-Q12 | LZ-SL2, LZ-SL3, lampa szklarni 230 V | OG3.1–3.5 (3 brzozy, graby G3, G5), OG4.4, lampa szklarni SZK | RG/IO1.DO05 | WE-E6-35, WE-E6-37 |
+| `PG2` | reflektory stołu | 6.0 | RG-Q12 | oprawy 230 V | PG2.1, PG2.2 | RG/IO1.DO06 | — |
+| `PG1` | LED pergoli, belka od domu | 24.0 | RG-Q12 | LZ-PG1 | LED w belce płn., 10,0 m | RG/IO1.DO13 | — |
+| `PG3` | LED pergoli, belka od ogrodu | 24.0 | RG-Q12 | LZ-PG3 | LED w belce płd., 10,0 m | RG/IO1.DO14 | — |
 
 Kinkiety na elewacji (przepust przez ścianę domu):
 
@@ -79,68 +77,73 @@ Kinkiety na elewacji (przepust przez ścianę domu):
 | `EL5` | 18100, -10500 | 2150 | 1.05 | ELW | ściana wsch. między oknami 1.05 i 1.06, nad jednostką AC-Z — stożek światła pada na jej wierzch |
 
 ## 3. Kanały modułów boneIO w RG związane z terenem (rev2 → E6)
-| Moduł | Kanał | rev2 | E6 rev. K |
+| Moduł | Kanał | rev2 | E6 rev. L |
 |---|---|---|---|
 | RG/IO1 | DO03 | OG1 | DOL dolewka (P-267, dawniej RG/IO3.DO09) |
 | RG/IO1 | DO04 | EL | DZ-P zezwolenie (P-267, dawniej RG/IO3.DO10) |
-| RG/IO1 | DO05 | OG2 | 230 V RG-Q12 do zasilaczy lokalnych LZ-SL2…SL4, LZ-PG (rev. J, reguła D2) |
-| RG/IO1 | DO06 | OG3 | wolne (rev. I: DRO na RG/PWM3.CH1) |
+| RG/IO1 | DO05 | OG2 | DRO |
+| RG/IO1 | DO06 | OG3 | PG2 |
 | RG/IO1 | DO07 | ŚW1 + ŚW2 | gniazda sterowane w GN-W1 / GN-W2 (RG-Q13) |
 | RG/IO1 | DO10 | BW impuls | bez zmian |
 | RG/IO1 | DO11 | FT zwolnienie | bez zmian |
+| RG/IO1 | DO15 | — | LB |
+| RG/IO1 | DO16 | — | LW |
+| RG/IO1 | DO17 | — | DOJ |
+| RG/IO1 | DO18 | — | DRF |
+| RG/IO1 | DO19 | — | EL |
+| RG/IO1 | DO20 | — | ELW |
+| RG/IO1 | DO13 | — | PG1 |
+| RG/IO1 | DO14 | — | PG3 |
 | RG/IO1 | DI04 | BW-S | bez zmian |
 | RG/IO1 | DI06 | SZ (próg) | bez zmian |
 | RG/IO1 | DI07 | DZ-S | bez zmian (pływak przeniesiony z ZD) |
 | RG/IO1 | DI08 | GRUNT | bez zmian (czujnik przeniesiony) |
 | RG/IO1 | DI10 | — | WM wodomierz (P-267, dawniej RG/IO3.DI01) |
+| RG/IO1 | DI11 | — | KL-T Kolacja |
+| RG/IO1 | DI12 | — | KL-T Jacuzzi |
+| RG/IO1 | DI13 | — | KL-T Przyjęcie |
+| RG/IO1 | DI14 | — | KL-T wyłącz |
 | RG/IO2 | DO11 | NAW1 | sekcja S1 (dawniej RG/IO3.DO01) |
 | RG/IO2 | DO12 | NAW2 | sekcja S2 (dawniej RG/IO3.DO02) |
 | RG/IO2 | DO13 | NAW3 | sekcja S3 (dawniej RG/IO3.DO03) |
 | RG/IO2 | DO14 | NAW4 | sekcja S4 (dawniej RG/IO3.DO04) |
 | RG/IO2 | DO15 | NAW5 | sekcja S5 (dawniej RG/IO3.DO05) |
 | RG/IO2 | DO16 | NAW6 | sekcja S6 (dawniej RG/IO3.DO06) |
-| RG/PWM1 | CH1 | — (nowy moduł) | LB |
-| RG/PWM1 | CH2 | — (nowy moduł) | LW |
-| RG/PWM1 | CH3 | — (nowy moduł) | DOJ |
-| RG/PWM1 | CH4 | — (nowy moduł) | DRF |
-| RG/PWM1 | CH5 | — (nowy moduł) | ELW |
-| RG/PWM2 | CH1 | — (nowy moduł) | PG1 |
-| RG/PWM2 | CH2 | — (nowy moduł) | PG2 |
-| RG/PWM2 | CH3 | — (nowy moduł) | EL |
-| RG/PWM2 | CH4 | — (nowy moduł) | GIR |
-| RG/PWM2 | IN1 | — (nowy moduł) | KL-T Kolacja |
-| RG/PWM2 | IN2 | — (nowy moduł) | KL-T Jacuzzi |
-| RG/PWM2 | IN3 | — (nowy moduł) | KL-T Przyjęcie |
-| RG/PWM2 | IN4 | — (nowy moduł) | KL-T wyłącz |
-| RG/PWM3 | CH1 | — (nowy moduł) | DRO |
-| RG/PWM3 | CH2 | — (nowy moduł) | TRA |
-| RG/PWM3 | CH3 | — (nowy moduł) | SZK |
 
-Kable 24 V z RG (ΔU od zasilacza do najdalszej oprawy):
+Kable 230 V oświetlenia z RG:
 
-| Kabel | Przewód | Dł. [m] | Do | Kanały | ΔU [%] | Trasa |
+| Kabel | Przewód | Dł. [m] | Obwód | Wyjścia | ΔU [%] | Trasa |
 |---|---|---|---|---|---|---|
-| `K24-ZACH` | YKY 3×1,5 | 10.6 | OG6 | RG/PWM1.CH3 | 0.62 | przepust K-Z → K-OG6, K-OG6b |
-| `K24-F` | YKY 4×1,5 | 20.7 | OG1, OG3.6–3.8 | RG/PWM1.CH3, RG/PWM1.CH4 | 1.95 | przez dom → przepust K-F → K-F, K-F2 |
-| `K24-EL1` | YDY 3×1,5 | 31.7 | EL1 | RG/PWM2.CH3 | 0.68 | przez dom → przepust EL1 |
-| `K24-ELW` | YDY 3×1,5 | 26.7 | EL4, EL5 | RG/PWM1.CH5 | 1.19 | przez dom → przepusty EL4, EL5 |
-| `K24-LB` | YDY 3×1,5 | 12.3 | LB | RG/PWM1.CH1 | 2.78 | garaż → nadproże bramy |
-| `K24-LW` | YDY 3×1,5 | 17.8 | LW | RG/PWM1.CH2 | 2.8 | przez dom → podsufitka wnęki |
+| `K23-F` | YKY 4×1,5 | 40.5 | RG-Q42 | RG/IO1.DO17, RG/IO1.DO18 | 0.03 | RG → przez dom → przepust K-F we wnęce → K-F, K-F2; osobna żyła DOJ i DRF |
+| `K23-ZACH` | YKY 3×1,5 | 17.7 | RG-Q42 | RG/IO1.DO17 | 0.01 | RG → przepust K-Z → K-OG6 → grzybki w rabacie zach. |
+| `K23-EL1` | YDY 3×1,5 | 31.7 | RG-Q12 | RG/IO1.DO19 | 0.0 | RG → przez dom → kinkiet EL1 |
+| `K23-ELW` | YDY 3×1,5 | 30.2 | RG-Q12 | RG/IO1.DO20 | 0.01 | RG → przez dom → kinkiety EL4 i EL5 |
+| `K23-LB` | YDY 3×1,5 | 15.5 | RG-Q42 | RG/IO1.DO15 | 0.01 | RG → garaż → zasilacz LZ-LB pod stropem przy bramie |
+| `K23-LW` | YDY 3×1,5 | 12.0 | RG-Q42 | RG/IO1.DO16 | 0.01 | RG → garaż → zasilacz LZ-LW na ścianie od wnęki wejściowej |
+| `K23-PG` | YDY 7×1,5 | 16.9 | RG-Q12 | RG/IO1.DO19, RG/IO1.DO06, RG/IO1.DO13, RG/IO1.DO14 | 0.05 | RG → przepust W19 → puszka LZ-PG: osobne żyły PG1, PG3, PG2, EL3, wspólne N i PE, 1 rezerwa |
+| `K-SL2` | YKY 5×2,5 | 39.3 | RG-Q12 | RG/IO1.DO05 | 0.01 | w kablu słupka: żyła łączona RG-Q12 + gniazda RG-Q14 |
+| `K-SL3` | YKY 5×2,5 | 14.1 | RG-Q12 | RG/IO1.DO05 | 0.0 | w kablu słupka: żyła łączona RG-Q12 + gniazda RG-Q14; jacuzzi osobno RG-Q06 |
+| `K-SL4` | YKY 5×4 | 47.0 | RG-Q12 | RG/IO1.DO05 | 0.01 | w kablu słupka: żyła łączona RG-Q12 (szklarnia) + RG-Q14 gniazda i zasilanie szklarni |
 
-Zasilacze 24 V DC w RG:
+Zasilacze 24 V przy LED:
 
-| Zasilacz | Moc [W] | Obwód 230 V | Moduł | Obciążenie [W] |
-|---|---|---|---|---|
-| `ZAS-G1` | 240 | RG-Q42 | RG/PWM1–3 (wejścia zasilania) | 136.5 |
+| Zasilacz | Miejsce | Dostęp | Moc [W] | Obwód | Obciążenie [W] |
+|---|---|---|---|---|---|
+| `LZ-LB` | garaż 1.15, pod stropem przy bramie | obudowa natynkowa, dostęp z drabiny w garażu; 24 V przez nadproże | 40 | RG-Q42 | 16.5 |
+| `LZ-LW` | garaż 1.15, ściana od wnęki wejściowej | obudowa natynkowa h 2,30; 24 V przez ścianę wprost do podsufitki | 40 | RG-Q42 | 21.0 |
+| `LZ-SL2` | słupek SL2 | w komorze słupka nad gniazdami, za drzwiczkami | 20 | RG-Q12 | 12 |
+| `LZ-SL3` | słupek SL3 | w komorze słupka nad gniazdami, za drzwiczkami | 20 | RG-Q12 | 7 |
+| `LZ-PG1` | puszka przy W19 pod belką pergoli | IP65, h 2,45, dostęp z drabiny | 40 | RG-Q12 | 24.0 |
+| `LZ-PG3` | puszka przy W19 pod belką pergoli | w tej samej puszce co LZ-PG1 | 40 | RG-Q12 | 24.0 |
 
 ## 4. Trasy kablowe (8)
 | Trasa | Start X, Y [mm] | Pom. (przepust) | Dł. [m] | Do | Opis |
 |---|---|---|---|---|---|
-| `K-Z` | -340, -6500 | 1.15 | 10.5 | SL1, ROB | z RG przez ścianę zach. garażu — przepust zbiorczy na y −6,50 (rev. H: y −7,00 na styku SZ9 i SW01c), wzdłuż rabaty zach. do słupka SL1; w tym samym przepuście K-SL3 i kable 24 V K24-SL2, K24-SL4, K24-ZACH |
+| `K-Z` | -340, -6500 | 1.15 | 10.5 | SL1, ROB | z RG przez ścianę zach. garażu — przepust zbiorczy na y −6,50 (rev. H: y −7,00 na styku SZ9 i SW01c), wzdłuż rabaty zach. do słupka SL1; w tym samym przepuście K-SL3 i kabel K23-ZACH |
 | `K-P` | -2700, -6500 | — (odgałęzienie) | 38.5 | SL3-SL4 korytarz, SL4, NAW, DZ-P, GRUNT | odgałęzienie od K-Z: korytarz zach. (x −2,70) i wzdłuż tarasu (y −20,30) do pasa technicznego przy szklarni |
 | `K-SL2` | 4000, -20300 | — (odgałęzienie) | 10.2 | SL2 | odgałęzienie od K-P do słupka przy placu zabaw |
 | `K-SL3` | -340, -6500 | 1.15 | 8.0 | SL3, JAC | rev. I: z RG przez przepust K-Z w garażu (rev. H: przez naroże SZ9/SZ19 w 1.14, za szafą RACK), pod chodnikiem x −0,55 do słupka przy grillu; od y −10,12 w jednym wykopie z wodą |
-| `K-F` | 8600, -4440 | 1.01 | 22.3 | OG1, DRF front | oprawy frontu: wzdłuż wsch. krawędzi dojścia (x 11,70) i y 5,45 do grabu F3; rev. I: kabel 24 V K24-F z RG/PWM1 |
+| `K-F` | 8600, -4440 | 1.01 | 22.3 | OG1, DRF front | oprawy frontu: wzdłuż wsch. krawędzi dojścia (x 11,70) i y 5,45 do grabu F3; rev. L: kabel K23-F 230 V |
 | `K-F2` | 11700, 5450 | — (odgałęzienie) | 3.1 | OG3.6 | pod dojściem w rurze osłonowej: grab na wyspie |
 | `K-OG6` | -2700, -5600 | — (odgałęzienie) | 1.2 | OG6 | odgałęzienie od K-Z do grzybków w rabacie zach. |
 | `K-OG6b` | -3900, -2050 | — (odgałęzienie) | 7.0 | OG6.1, OG6.2, OG6.3 | kabel w rabacie zach. x −3,90 |
@@ -196,7 +199,7 @@ Kolektor w gruncie (1400, -22600) — pień solanki x 1,40 — rowy 29,8 m (PW I
 | WK-E6-51 | kotwy huśtawki i wieży ≥ 4,0 m od sondy SG1 | konstruktor |
 | WK-E6-52 | obrys budynku w ogrodzie wg PW K (lico = rdzeń + EPS 20/25 cm + 2 cm); rev. H brała lica z PB A01 (do 13 cm dalej) | autor PB + konstruktor (informacyjnie) |
 
-## 9. Rejestr zmian międzybranżowych E6 rev. K (60 pozycji, z `E6_rejestr_zmian.csv`)
+## 9. Rejestr zmian międzybranżowych E6 rev. L (60 pozycji, z `E6_rejestr_zmian.csv`)
 | Rejestr | Nr | ID | Element | Zmiana | Uzasadnienie |
 |---|---|---|---|---|---|
 | WS | WS-E6-01 | SG1–SG3 | sondy PC (S-01, site.py) | (1,80; -27,20) / (10,00; -28,30) / (17,80; -27,20) → (2,50; -22,60) / (10,50; -22,60) / (18,50; -22,60) | bliżej budynku; wszystkie kryteria S-01 spełnione (bez zmian od rev. C) |
@@ -221,22 +224,22 @@ Kolektor w gruncie (1400, -22600) — pień solanki x 1,40 — rowy 29,8 m (PW I
 | WE | WE-E6-20 | GN48 | gniazdo tarasowe → GN-K1, GN-K2, GN-T | (8,80; -15,40) i (8,80; -17,69) h 0,45; (5,08; -13,66) h 1,10 | po obu stronach kanapy i między oknami kuchni i jadalni; RG-Q08 |
 | WE | WE-E6-21 | GZ02–GZ04, ŚW2 | gniazda elewacyjne wsch., zach., płd. i świąteczne ogrodowe | usunięte | inwestor nie chce gniazd na elewacji; zastępują je słupki |
 | WE | WE-E6-22 | SL1 | słupek przy drewutni | nowy (-4,15; 0,15): 2 gniazda; zasila też stację robota ROB (-4,21; -0,65) (rev. F: w rabacie) | RG-Q09 (było: ROB) |
-| WE | WE-E6-23 | SL2 | słupek przy placu zabaw | nowy (4,00; -30,55) (rev. F: (3,90; −31,35)): 2 gniazda + zasilacz 24 V IP67 i wzmacniacz PWM | rev. G: przed żywopłotem; RG-Q14 (było: GZ04); rev. J: zasilacz lokalny LZ-SL2 (230 V RG-Q12, sygnał PWM3 po Cat.6) — reguła D2 domu |
-| WE | WE-E6-24 | SL3 | słupek przy grillu | nowy (0,10; -13,61): 2 gniazda + zasilacz 24 V IP67 i wzmacniacz PWM | RG-Q14 (było: GZ03); rev. J: zasilacz lokalny LZ-SL3 (sygnał PWM1, PWM3 po Cat.6) — reguła D2 domu |
+| WE | WE-E6-23 | SL2 | słupek przy placu zabaw | nowy (4,00; -30,55) (rev. F: (3,90; −31,35)): 2 gniazda + zasilacz 24 V IP67 | rev. G: przed żywopłotem; RG-Q14 (było: GZ04); rev. L: LZ-SL2 20 W na żyle łączonej RG-Q12 |
+| WE | WE-E6-24 | SL3 | słupek przy grillu | nowy (0,10; -13,61): 2 gniazda + zasilacz 24 V IP67 | RG-Q14 (było: GZ03); rev. L: LZ-SL3 20 W na żyle łączonej RG-Q12 |
 | WE | WE-E6-25 | JAC | zasilanie jacuzzi | (9,00; −24,00) → gniazdo 16 A w słupku SL3, 2,16 m od brzegu | kabel YKY 5×4 i zrzut K-ZN3 bez zmian (rezerwa na jacuzzi stałe); gniazdo przez osobny wyłącznik 16 A i RCD 30 mA |
-| WE | WE-E6-26 | SL4 | słupek przy szklarni | nowy (15,50; -26,75): 2 gniazda, zasilanie szklarni, zasilacz 24 V IP67 i wzmacniacz PWM | RG-Q14; kabel ok. 42 m — przekrój 4 mm² (spadek napięcia); rev. J: zasilacz lokalny LZ-SL4 (sygnał PWM3 po Cat.6) |
-| WE | WE-E6-27 | W19 | pergola | (6,61; -13,63) → (5,08; -13,66), h 2,50: L1 silniki dachu, LED, girlanda; L2 rolety ZIP; L3 promiennik 2 kW | RG-Q07 B16 3P wystarcza; przewód wiatru/deszczu z WS01/WS02 |
+| WE | WE-E6-26 | SL4 | słupek przy szklarni | nowy (15,50; -26,75): 2 gniazda, zasilanie i lampa szklarni | RG-Q14; kabel ok. 42 m — przekrój 4 mm² (spadek napięcia); rev. L: lampa na żyle łączonej RG-Q12 |
+| WE | WE-E6-27 | W19 | pergola | (6,61; -13,63) → (5,08; -13,66), h 2,50: L1 silniki dachu, LED; L2 rolety ZIP; L3 promiennik 2 kW | RG-Q07 B16 3P wystarcza; przewód wiatru/deszczu z WS02 |
 | WE | WE-E6-28 | głośniki | 2 głośniki w belce pergoli (nowe) | kabel 2 × 2,5 z salonu przez przepust przy W19 | decyzja inwestora |
-| WE | WE-E6-29 | EL | kinkiety elewacji 6 szt. | → 4 małe kinkiety w dół: EL1 (13,25; -17,78), EL3 (5,08; -13,66), EL4 (18,10; -7,00), EL5 (18,10; -10,50); EL3 h 2,00, pozostałe h 2,15; EL2 usunięty | rev. F (uwaga inwestora); EL5 wypada nad jednostką AC-Z — stożek światła pada na jej wierzch; przepusty kabli przed ociepleniem; rev. I: EL1 o 0,31 m na zach. od osi ściany nośnej SW18 (KT-10), EL z RG/PWM2, ELW z RG/PWM1 |
-| WE | WE-E6-30 | LB | LED nad bramą garażową (nowy) | profil 5,5 m w nadprożu, 24 V, ściemniany | RG-Q42; rev. I: zasilacz ZAS-G1 i kanał RG/PWM1.CH1 w RG |
-| WE | WE-E6-31 | LW | LED we wnęce wejściowej (nowy) | profil 5,3 m w podsufitce +2,30, 12 cm od lameli, 24 V | RG-Q42; rev. I: zasilacz ZAS-G1 i kanał RG/PWM1.CH2 w RG |
+| WE | WE-E6-29 | EL | kinkiety elewacji 6 szt. | → 4 małe kinkiety w dół: EL1 (13,25; -17,78), EL3 (5,08; -13,66), EL4 (18,10; -7,00), EL5 (18,10; -10,50); EL3 h 2,00, pozostałe h 2,15; EL2 usunięty | rev. F (uwaga inwestora); EL5 wypada nad jednostką AC-Z — stożek światła pada na jej wierzch; przepusty kabli przed ociepleniem; rev. I: EL1 o 0,31 m na zach. od osi ściany nośnej SW18 (KT-10); rev. L: 230 V z RG-Q12 |
+| WE | WE-E6-30 | LB | LED nad bramą garażową (nowy) | profil 5,5 m w nadprożu, 24 V, zasilacz w garażu | RG-Q42; rev. L: RG/IO1.DO15 |
+| WE | WE-E6-31 | LW | LED we wnęce wejściowej (nowy) | profil 5,3 m w podsufitce +2,30, 12 cm od lameli, 24 V, zasilacz w garażu | RG-Q42; rev. L: RG/IO1.DO16 |
 | WE | WE-E6-32 | OG1 | słupki 6 szt. | → 2 niskie słupki h 0,60 przy dojściu + 1 punkt OG4.4 w płycie na końcu chodnika | żadnych słupków na trawniku; RG-Q42 |
 | WE | WE-E6-33 | OG6 | oświetlenie chodnika przy garażu | 3 punkty w płytach (OG4.1–3) → 3 grzybki h 0,50 w rabacie zach.: (-4,03; -2,05), (-4,02; -5,60), (-4,01; -9,10) | rev. F (uwaga inwestora); RG-Q42, kabel w rabacie x −3,90 |
-| WE | WE-E6-34 | OG2 | oprawy rabat 8 szt. | → 6 małych reflektorów grup: OG2.1 (-2,94; -21,75), OG2.2 (5,70; -30,38), OG2.3 (8,42; -30,54), OG2.4 (12,42; -30,29), OG2.5 (21,22; -17,98), OG2.6 (21,58; -20,42); 3 grzybki OG5, 24 V | rev. K: OG2.5 i OG2.6 w rabacie wsch. (miskant, hortensje); rev. I: RG/PWM3.CH2 kablami 24 V do SL2–SL4 |
-| WE | WE-E6-35 | OG3 | reflektory drzew 6 szt. | → 8 reflektorów na szpilkach 24 V: 3 brzozy, 2 graby przy tarasie, 2 graby przy furtce, świdośliwa na dziedzińcu | rev. G: −1 (grab F3 ciemny); rev. K: OG3.9 usunięty razem z drzewem przed oknem 1.04; rev. I: ogród RG/PWM3.CH1 przez SL2–SL3, front RG/PWM1.CH4 kablem K24-F |
+| WE | WE-E6-34 | OG2, OG5 | oprawy rabat 8 szt. | bez opraw; puste rury z pilotem do 9 miejsc: OG2.1 (-2,94; -21,75), OG2.2 (5,70; -30,38), OG2.3 (8,42; -30,54), OG2.4 (12,42; -30,29), OG2.5 (21,22; -17,98), OG2.6 (21,58; -20,42), OG5.1 (-0,15; -11,50), OG5.2 (-2,95; -27,65), OG5.3 (3,56; -29,99) | rev. L: decyzja inwestora 28.12.2026 (P-286) |
+| WE | WE-E6-35 | OG3 | reflektory drzew 6 szt. | → 8 reflektorów na szpilkach 24 V: 3 brzozy, 2 graby przy tarasie, 2 graby przy furtce, świdośliwa na dziedzińcu | rev. G: −1 (grab F3 ciemny); rev. K: OG3.9 usunięty razem z drzewem przed oknem 1.04; rev. L: ogród 24 V z zasilaczy w SL2 i SL3 (DO05), front 230 V kablem K23-F (DO18) |
 | WE | WE-E6-36 | K-F | kabel opraw frontu | wzdłuż wsch. krawędzi dojścia (x 11,70) i y 5,45 do grabu F3; pod dojściem do wyspy (K-F2) w rurze osłonowej | rev. K: odcinek K-F3 usunięty |
-| WE | WE-E6-37 | SZK | LED w kalenicy szklarni (nowy) | 3,2 m, 24 V ze słupka SL4 | szklarnia jako lampion |
-| WE | WE-E6-38 | sterowanie | 12 grup, 7 scen | rev. I: 3 moduły boneIO ESP Dimmer LED gen2 w RG — PWM1: LB, LW, DOJ, DRF, ELW; PWM2: PG1, PG2, EL, GIR; PWM3: DRO, TRA, SZK (12 z 24 kanałów, rezerwa 37,5–62,5 %); RG/IO1.DO03–DO06 zwolnione | rev. H: przekaźniki DO03–DO06 nie ściemniały, a sceny mają 5–60 % (KT-13); standard domu: LED 24 V na PWM boneIO, 230 V na Shelly |
+| WE | WE-E6-37 | SZK | lampa szklarni (nowa) | oprawa liniowa IP65 230 V 1,2 m ze słupka SL4 | rev. L: włączana razem z drzewami |
+| WE | WE-E6-38 | sterowanie | 10 grup, 7 scen | rev. L: przekaźniki RG/IO1: LB DO15, LW DO16, DOJ DO17, DRF DO18, EL DO19, ELW DO20, DRO DO05, PG2 DO06, PG1 DO13, PG3 DO14 | decyzja inwestora 28.12.2026 (P-286): bez ściemniania i bez modułów PWM; pary styków w jednym obwodzie |
 | WE | WE-E6-39 | DZ-P, DZ-S | pompa i pływak | (−4,00; −16,00) → (15,90; -27,90) | kable C316, C317: 21 → ok. 46 m, pompa 3×4 mm² |
 | WE | WE-E6-40 | NAW | elektrozawory 24 V AC | (−3,00; −19,00) → (16,20; -26,85) | kabel C318: 23 → ok. 45 m, 8 żył (6 zaworów, wspólna, rezerwa) |
 | WE | WE-E6-41 | GRUNT | czujnik wilgotności | (−3,00; −21,00) → (9,90; -20,40) | środek trawnika głównego, wzdłuż trasy kabli |
@@ -251,11 +254,11 @@ Kolektor w gruncie (1400, -22600) — pień solanki x 1,40 — rowy 29,8 m (PW I
 | WK | WK-E6-50 | ZG, szklarnia | posadowienie | ZG 6,25 m przy granicy na wkrętach gruntowych (0,65 m od przyłącza wody): domek gospodarczy 2,05, drewutnia 2,20, wiata śmietnika 2,00; szklarnia na cokole, 1,0 m od ZD | rev. F: nowy podział długości |
 | WK | WK-E6-51 | huśtawka i wieża | zestaw ogrodowy na kotwach | podpory ≥ 4,0 m od sondy SG1; belka h 2,10 | kotwy wg producenta, po wykonaniu sond i nasypu |
 | WK | WK-E6-52 | obrys budynku | lico elewacji w modelu ogrodu | PB A01 → model domu wg PW K K-2: rdzeń 24 cm + EPS 20 / 25 cm + 2 cm warstwy wykończeniowej (PB SZ1/SZ2); różnica do 130 mm | decyzja inwestora 2026-12-18: wymiary budynku wg projektu konstrukcyjnego (podstawa dla wykonawcy); tarasy, chodnik, podest, pergola, grill, skrzynia, rury spustowe i punkty na elewacji przeliczone od nowego lica |
-| WE | WE-E6-53 | RG/PWM1–PWM3 | moduły ściemniania oświetlenia ogrodu (nowe) | 3 × boneIO ESP Dimmer LED gen2 (7 DIN) w RG-A: PWM1: LB, LW, DOJ, DRF, ELW (5/8); PWM2: PG1, PG2, EL, GIR (4/8); PWM3: DRO, TRA, SZK (3/8) | KT-13: przekaźnik nie ściemnia; standard domu — LED 24 V na PWM boneIO (katalog SH-BONEIO-PWM), rezerwa ≥ 30 % na moduł; miejsce 3 × 7 DIN + zasilacze sprawdzić na schemacie RG-A |
-| WE | WE-E6-54 | ZAS-G1 | zasilacz 24 V DC na szynie DIN w RG (nowy) | ZAS-G1 240 W z RG-Q42 (136 W, 57 %) | parametry wymagane (24 V DC, DIN, obciążenie ≤ 80 %), model do wyboru; rev. J: zasilacze ogrodu w słupkach i przy pergoli — WE-E6-58 |
-| WE | WE-E6-55 | kable 24 V | zasilanie opraw przy domu, frontu i rabaty zach. z RG (nowe) | K24-ZACH YKY 3×1,5 ok. 11 m; K24-F YKY 4×1,5 ok. 21 m; K24-EL1 YDY 3×1,5 ok. 32 m; K24-ELW YDY 3×1,5 ok. 27 m; K24-LB YDY 3×1,5 ok. 12 m; K24-LW YDY 3×1,5 ok. 18 m | spadek napięcia od zasilacza do najdalszej oprawy ≤ 3 % (jak oświetlenie domu, ρ = 0,0185); najwięcej 2,80 %; przekrój ≤ 2,5 mm² (reguła D2); kable 24 V w osobnych rurach od kabli 230 V |
-| WE | WE-E6-56 | KL-T | klawisz scen na tarasie (nowy) | (4,62; -13,66) h 1,10: Kolacja, Jacuzzi, Przyjęcie, wyłącz; Simon 55 Line w wersji zewnętrznej IP44 (do potwierdzenia u producenta) | RG/PWM2.IN1–IN4 — L1: bez LAN i bez HA steruje kanałami PWM2 (pergola, stół, kinkiety EL, girlanda), pełne sceny przez LAN (ESPHome) |
+| WE | WE-E6-53 | RG/IO1 | wyjścia oświetlenia ogrodu (rev. L zamiast RG/PWM1–PWM3) | DO05, DO06, DO13–DO20; moduły PWM i wzmacniacze usunięte | P-286; rezerwa wyjść ≥ 20 % (P-285) |
+| WE | WE-E6-54 | zasilacze LB i LW | zasilacze 24 V w garażu (rev. L zamiast ZAS-G1) | LZ-LB 40 W: garaż 1.15, pod stropem przy bramie; LZ-LW 40 W: garaż 1.15, ściana od wnęki wejściowej | obciążenie ≤ 80 %, obudowa natynkowa, dostęp z garażu |
+| WE | WE-E6-55 | kable 230 V | zasilanie opraw z RG (rev. L zamiast kabli 24 V) | K23-F YKY 4×1,5 ok. 41 m; K23-ZACH YKY 3×1,5 ok. 18 m; K23-EL1 YDY 3×1,5 ok. 32 m; K23-ELW YDY 3×1,5 ok. 30 m; K23-LB YDY 3×1,5 ok. 15 m; K23-LW YDY 3×1,5 ok. 12 m; K23-PG YDY 7×1,5 ok. 17 m | spadek napięcia ≤ 0,05 % (3 % dopuszczalne); w jednym kablu tylko jeden obwód oświetlenia; RCD 30 mA |
+| WE | WE-E6-56 | KL-T | klawisz scen na tarasie (nowy) | (4,62; -13,66) h 1,10: Kolacja, Jacuzzi, Przyjęcie, wyłącz; Simon 55 Line w wersji zewnętrznej IP44 (do potwierdzenia u producenta) | RG/IO1.DI11–DI14 — L1: bez LAN i bez HA, wejścia i wyjścia w tym samym module |
 | WE | WE-E6-57 | przepusty elewacji | GN-W1, GN-W2, GN-K2, EL1, K-Z, K-SL3 | GN-W1/W2 y −3,90 → -4,00 (poza trzpieniami T-0.3, T-0.4); GN-K2 bez zmian, przepust przez SZ5 na y −17,25, kabel w ociepleniu; EL1 0,31 m od osi SW18; K-Z y −7,00 → −6,50, K-SL3 przez ten sam przepust (było: naroże SZ9/SZ19 w 1.14) | KT-10: przepust w polu jednej ściany, poza trzpieniami i stykami ścian; wszystkie przepusty przed ociepleniem, uszczelnione (WK-E6-44) |
-| WE | WE-E6-58 | LZ-SL2…LZ-PG | zasilacze lokalne LED ogrodu — reguła D2 domu (rev. J) | LZ-SL2 (słupek SL2) IP67 60 W, 30 W, wzmacniacz PWM 2 kan.; LZ-SL3 (słupek SL3) IP67 40 W, 15 W, wzmacniacz PWM 3 kan.; LZ-SL4 (słupek SL4) IP67 40 W, 22 W, wzmacniacz PWM 2 kan.; LZ-PG (puszka przy W19 pod belką pergoli) IP67 240 W, 129 W, wzmacniacz PWM 4 kan.; 230 V z RG-Q12 przez RG/IO1.DO05; sygnał PWM z RG po Cat.6 do ziemi (żelowany) w rurze DVK | decyzja inwestora 2026-12-18: bez grubych przewodów do opraw; rev. I miała 24 V z RG do 47 m (YDY 3×6, YKY 4×4). Z RG kablem 3×2,5 spadek: LZ-SL2 3,19 %, LZ-SL3 0,63 %, LZ-SL4 2,76 %, LZ-PG 6,27 %; przy zasilaczu lokalnym ≤ 1,09 %. Prąd rozruchu zasilaczy ≤ zdolność styku przekaźnika (ogranicznik ICL albo stycznik — do sprawdzenia WE) |
+| WE | WE-E6-58 | LZ-SL2, LZ-SL3, LZ-PG | zasilacze lokalne LED ogrodu | LZ-SL2 (słupek SL2) IP67 20 W, 12 W; LZ-SL3 (słupek SL3) IP67 20 W, 7 W; LZ-PG1 (puszka przy W19 pod belką pergoli) IP67 40 W, 24 W; LZ-PG3 (puszka przy W19 pod belką pergoli) IP67 40 W, 24 W | rev. L: bez wzmacniaczy PWM i bez Cat.6; obciążenie ≤ 60 %. Prąd rozruchu zasilaczy ≤ zdolność styku przekaźnika — do sprawdzenia WE |
 | WE | WE-E6-59 | FT/VD | stacja furtki | słupek z zamkiem i LIST → wideodomofon IP SIP PoE z klawiaturą kodową (P-233), kabel C309 bez zmian | rev. K: domownik otwiera kodem lub telefonem, gościom otwiera się z panelu HA1 albo telefonu |
 | WS | WS-E6-60 | S4 + S5 | praca sekcji nawadniania | S4 (ok. 0,1 m³/h) zawsze otwierana razem z S5 (reguła w ESPHome RG) | rev. K: pompa DZ-P nie taktuje, bez zbiornika przeponowego |

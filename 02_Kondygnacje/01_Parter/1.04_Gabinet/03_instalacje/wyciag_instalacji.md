@@ -47,10 +47,10 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 |---|---|---|---|---|---|
 | `N-1.04` | Nawiew | 60 | 2 szt. | 15150, -4800 | Przed oknem O4, 0,99 m od oprawy G1, strumień na szybę; otwór Ø150 w płycie przed betonowaniem (P-164, IS-1.04) |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. K, czeka na akceptację (2 punkty)
+## 5. Połączenia z terenem i ogrodem — E6 rev. L (2 punkty)
 > Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
 
 | ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |
 |---|---|---|---|---|---|---|---|
 | `GN-W2` | elektryka | gniazdo na elewacji | 13440, -4000 | 400 | RG-Q14, RG-Q13 | wnęka wejściowa, ściana boczna skrzydła wsch., naprzeciw GN-W1: jak GN-W1; rev. I: y −3,90 → −4,00 (poza trzpieniem T-0.4) | — |
-| `EL4` | oświetlenie | kinkiet ogrodu, grupa ELW | 18100, -7000 | 2150 | RG-Q42 | ściana wsch. między oknami 1.04 i 1.05 | — |
+| `EL4` | oświetlenie | kinkiet ogrodu, grupa ELW | 18100, -7000 | 2150 | RG-Q12 | ściana wsch. między oknami 1.04 i 1.05 | — |

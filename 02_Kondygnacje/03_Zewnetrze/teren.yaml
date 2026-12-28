@@ -9,8 +9,9 @@ kondygnacja: Zewnętrze
 status: E6_REV_K_ZAAKCEPTOWANY
 opracowanie:
   etap: E6 — koncepcja ogrodu (architektura krajobrazu, mała architektura, nawadnianie, oświetlenie, sieci w gruncie)
-  rewizja: K
+  rewizja: L
   data: '2026-12-27'
+  zmiany_rev_L: "decyzja inwestora z 28.12.2026 (P-286): oświetlenie włącz / wyłącz, oprawy z własnymi zasilaczami, bez modułów PWM, girlandy i opraw hortensji i traw (puste rury), szklarnia zwykłą oprawą 230 V"
   zmiany_rev_K: "decyzje inwestora z 26 i 27.12.2026 (P-224, P-266): bez winorośli i szpaleru, bez drzewa przed oknem 1.04, preriowiec różnołuskowy zamiast ostnicy, rabata wsch. domknięta miskantem i hortensjami; plany na A0 1:50, pismo ≥ 1,8 mm; nowe wizualizacje z domem wg PW K"
   zmiany_rev_J: "zasilacze LED ogrodu wg reguły D2 domu (decyzja inwestora 2026-12-18: bez grubych przewodów do opraw) — zasilacze lokalne IP67 ze wzmacniaczem PWM w słupkach SL2–SL4 i przy pergoli, z RG tylko sygnał Cat.6 i 230 V; z RG zasilacz ZAS-G1 tylko dla opraw przy domu, frontu i rabaty zach. (kable ≤ 4×1,5)"
   zmiany_rev_I: "poprawki koordynacji ogród ↔ dom na polecenie inwestora z 2026-12-18: obrys budynku wg PW K (KT-11), ściemnianie PWM wg standardu domu (KT-13), przepusty (KT-10), obwody w obliczeniach PT02 (KT-04), standardy domu (KT-16)"
@@ -19,7 +20,7 @@ opracowanie:
   wariant_frontu: "W4 — wolny trawnik przed oknem 1.04, bez drzewa (P-224)"
   model: "Srodowisko/narzedzia/ogrod — e6.py i moduły e6_*; kolejność łańcucha: README.md w tym katalogu"
   instalacje: 01_Baza_Domu/instalacje/teren_ogrod.yaml
-  tom: 03_Projekt_Techniczny_Domu/07_Zagospodarowanie_Terenu_i_Ogrod/19_Projekt_Zagospodarowania_Terenu_i_Ogrodu_E6_revK.pdf
+  tom: 03_Projekt_Techniczny_Domu/07_Zagospodarowanie_Terenu_i_Ogrod/19_Projekt_Zagospodarowania_Terenu_i_Ogrodu_E6_revL.pdf
   budynek: "obrys i lica elewacji wg projektu konstrukcyjnego (PW K K-2) z modelu domu + 2 cm warstwy wykończeniowej wg PB — decyzja inwestora 2026-12-18"
   standardy: "te same co dom — kontrola KT-16 (standardy.yaml, katalog_produktow.yaml, szablony/standard.yaml, skille oświetlenie, instalacje elektryczne, boneIO)"
 dzialka:
@@ -51,7 +52,7 @@ arkusze:                            # bramka: 1 — funkcja, 2 — zieleń, mate
   - {nr: E6-11, tytul: Warzywnik i jagodnik, skala: '1:50 / 1:20', bramka: 2}
   - {nr: E6-12, tytul: Przekroje i analiza sezonowa, skala: '1:50 / 1:75', bramka: 2}
 zestawienia: [E6_rosliny, E6_nasadzenia, E6_elementy, E6_bilans, E6_materialy, E6_kosztorys, E6_harmonogram, E6_pielegnacja, E6_nawadnianie, E6_zraszacze,
-              E6_oswietlenie, E6_gniazda_krany, E6_front_ocena, E6_zmiany_J_K, E6_rejestr_zmian]
+              E6_oswietlenie, E6_gniazda_krany, E6_front_ocena, E6_zmiany_K_L, E6_rejestr_zmian]
 wizualizacje: "48 obrazów rev. K — 13 widoków ogrodu (po 0 / 5 / 10 / 20 latach) i 4 stałe punkty frontu po 10 latach; 02_zielen/wizualizacje; dom wg PW K"
 decyzje_inwestora:                  # zapis z uwag do rev. A–H (2026-12-11 … 2026-12-12)
   - "Układ wg szkicu inwestora: przy sypialni i salonie tylko tarasik ok. 1,5 m; taras główny od jadalni — kanapa przy HS O6, stół na zach., na końcu grill; pergola nad stołem i częścią grilla."
@@ -72,5 +73,5 @@ do_potwierdzenia:                   # sprawy otwarte rev. K — kto potwierdza
   - {temat: "Nośność i fundamenty pergoli, płyty pod jacuzzi, podmurówki oporowej — nie liczone w E6", kto: konstruktor}
   - {temat: "Pompa DZ-P przy małym przepływie sekcji S4 (ok. 0,1 m³/h) — S4 razem z S5 albo zbiornik przeponowy", kto: projektant IS}
   - {temat: "Badanie gleby (pH, poziom wody gruntowej) przed zamówieniem roślin", kto: inwestor / wykonawca}
-  - {temat: "Klawisz KL-T: Simon 55 Line w wersji zewnętrznej IP44 — potwierdzić u producenta; zasilacz ZAS-G1 240 W DIN i lokalne IP67 60/40/40/240 W (obciążenie ≤ 60 % w zamkniętej obudowie), wzmacniacze PWM 2–4 kan. — wybór modelu; prąd rozruchu zasilaczy lokalnych na styku RG/IO1.DO05 (ogranicznik ICL albo stycznik); miejsce 3 × 7 DIN w RG-A", kto: projektant WE / SH}
-  - {temat: "Moduły RG/PWM1–3 w ESPHome (konfiguracja, sceny ogrodu w generatorze automatyka.py) — do wykonania przed montażem", kto: projektant SH}
+  - {temat: "Klawisz KL-T: Simon 55 Line w wersji zewnętrznej IP44 — potwierdzić u producenta; oprawy 230 V i zasilacze 24 V (20–40 W) — wybór modeli; prąd rozruchu zasilaczy na stykach RG/IO1", kto: projektant WE / SH}
+  - {temat: "Sceny ogrodu w ESPHome modułu RG/IO1 — do wykonania przed montażem", kto: projektant SH}

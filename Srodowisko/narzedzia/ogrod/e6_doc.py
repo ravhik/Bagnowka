@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""E6 — opis projektu ogrodu rev. K (HTML → PDF) + scalenie z arkuszami E6-01…E6-12; CSV: rośliny, nasadzenia ze współrzędnymi, elementy, nawadnianie, zraszacze,
+"""E6 — opis projektu ogrodu rev. L (HTML → PDF) + scalenie z arkuszami E6-01…E6-12; CSV: rośliny, nasadzenia ze współrzędnymi, elementy, nawadnianie, zraszacze,
 oświetlenie, gniazda i krany, bilans, materiały, kosztorys, harmonogram, pielęgnacja, rejestry zmian. Liczby z modeli e6.py, e6_ros.py, e6_naw.py, e6_osw.py, e6_sun.py, e6_kosz.py;
 wizualizacje z e6_viz.py."""
 import csv
@@ -87,24 +87,24 @@ def register():
         ("WE", "GN48", "gniazdo tarasowe → GN-K1, GN-K2, GN-T", f"{xy(G.GN[2][1])} i {xy(G.GN[3][1])} h 0,45; {xy(G.GN[4][1])} h 1,10", "po obu stronach kanapy i między oknami kuchni i jadalni; RG-Q08"),
         ("WE", "GZ02–GZ04, ŚW2", "gniazda elewacyjne wsch., zach., płd. i świąteczne ogrodowe", "usunięte", "inwestor nie chce gniazd na elewacji; zastępują je słupki"),
         ("WE", "SL1", "słupek przy drewutni", f"nowy {xy(G.SLUPKI['SL1']['xy'])}: 2 gniazda; zasila też stację robota ROB {xy(next(p for k, p, d in G.EPTS if k == 'ROB'))} (rev. F: w rabacie)", "RG-Q09 (było: ROB)"),
-        ("WE", "SL2", "słupek przy placu zabaw", f"nowy {xy(G.SLUPKI['SL2']['xy'])} (rev. F: (3,90; −31,35)): 2 gniazda + zasilacz 24 V IP67 i wzmacniacz PWM", "rev. G: przed żywopłotem; RG-Q14 (było: GZ04); rev. J: zasilacz lokalny LZ-SL2 (230 V RG-Q12, sygnał PWM3 po Cat.6) — reguła D2 domu"),
-        ("WE", "SL3", "słupek przy grillu", f"nowy {xy(G.SLUPKI['SL3']['xy'])}: 2 gniazda + zasilacz 24 V IP67 i wzmacniacz PWM", "RG-Q14 (było: GZ03); rev. J: zasilacz lokalny LZ-SL3 (sygnał PWM1, PWM3 po Cat.6) — reguła D2 domu"),
+        ("WE", "SL2", "słupek przy placu zabaw", f"nowy {xy(G.SLUPKI['SL2']['xy'])} (rev. F: (3,90; −31,35)): 2 gniazda + zasilacz 24 V IP67", "rev. G: przed żywopłotem; RG-Q14 (było: GZ04); rev. L: LZ-SL2 20 W na żyle łączonej RG-Q12"),
+        ("WE", "SL3", "słupek przy grillu", f"nowy {xy(G.SLUPKI['SL3']['xy'])}: 2 gniazda + zasilacz 24 V IP67", "RG-Q14 (było: GZ03); rev. L: LZ-SL3 20 W na żyle łączonej RG-Q12"),
         ("WE", "JAC", "zasilanie jacuzzi", f"(9,00; −24,00) → gniazdo 16 A w słupku SL3, {f1(Point(G.SLUPKI['SL3']['xy']).distance(G.TUB) / 1000, 2)} m od brzegu",
          "kabel YKY 5×4 i zrzut K-ZN3 bez zmian (rezerwa na jacuzzi stałe); gniazdo przez osobny wyłącznik 16 A i RCD 30 mA"),
-        ("WE", "SL4", "słupek przy szklarni", f"nowy {xy(G.SLUPKI['SL4']['xy'])}: 2 gniazda, zasilanie szklarni, zasilacz 24 V IP67 i wzmacniacz PWM", f"RG-Q14; kabel ok. {f1(kp, 0)} m — przekrój 4 mm² (spadek napięcia); rev. J: zasilacz lokalny LZ-SL4 (sygnał PWM3 po Cat.6)"),
-        ("WE", "W19", "pergola", f"{xy((6610, -13630))} → {xy(G.W19)}, h 2,50: L1 silniki dachu, LED, girlanda; L2 rolety ZIP; L3 promiennik 2 kW", "RG-Q07 B16 3P wystarcza; przewód wiatru/deszczu z WS01/WS02"),
+        ("WE", "SL4", "słupek przy szklarni", f"nowy {xy(G.SLUPKI['SL4']['xy'])}: 2 gniazda, zasilanie i lampa szklarni", f"RG-Q14; kabel ok. {f1(kp, 0)} m — przekrój 4 mm² (spadek napięcia); rev. L: lampa na żyle łączonej RG-Q12"),
+        ("WE", "W19", "pergola", f"{xy((6610, -13630))} → {xy(G.W19)}, h 2,50: L1 silniki dachu, LED; L2 rolety ZIP; L3 promiennik 2 kW", "RG-Q07 B16 3P wystarcza; przewód wiatru/deszczu z WS02"),
         ("WE", "głośniki", "2 głośniki w belce pergoli (nowe)", "kabel 2 × 2,5 z salonu przez przepust przy W19", "decyzja inwestora"),
         ("WE", "EL", "kinkiety elewacji 6 szt.", "→ 4 małe kinkiety w dół: " + ", ".join(f"{l['id']} {xy(l['xy'])}" for l in O.PTS if l["grp"] in ("EL", "ELW")) + "; EL3 h 2,00, pozostałe h 2,15; EL2 usunięty",
-         "rev. F (uwaga inwestora); EL5 wypada nad jednostką AC-Z — stożek światła pada na jej wierzch; przepusty kabli przed ociepleniem; rev. I: EL1 o 0,31 m na zach. od osi ściany nośnej SW18 (KT-10), EL z RG/PWM2, ELW z RG/PWM1"),
-        ("WE", "LB", "LED nad bramą garażową (nowy)", "profil 5,5 m w nadprożu, 24 V, ściemniany", "RG-Q42; rev. I: zasilacz ZAS-G1 i kanał RG/PWM1.CH1 w RG"),
-        ("WE", "LW", "LED we wnęce wejściowej (nowy)", "profil 5,3 m w podsufitce +2,30, 12 cm od lameli, 24 V", "RG-Q42; rev. I: zasilacz ZAS-G1 i kanał RG/PWM1.CH2 w RG"),
+         "rev. F (uwaga inwestora); EL5 wypada nad jednostką AC-Z — stożek światła pada na jej wierzch; przepusty kabli przed ociepleniem; rev. I: EL1 o 0,31 m na zach. od osi ściany nośnej SW18 (KT-10); rev. L: 230 V z RG-Q12"),
+        ("WE", "LB", "LED nad bramą garażową (nowy)", "profil 5,5 m w nadprożu, 24 V, zasilacz w garażu", "RG-Q42; rev. L: RG/IO1.DO15"),
+        ("WE", "LW", "LED we wnęce wejściowej (nowy)", "profil 5,3 m w podsufitce +2,30, 12 cm od lameli, 24 V, zasilacz w garażu", "RG-Q42; rev. L: RG/IO1.DO16"),
         ("WE", "OG1", "słupki 6 szt.", "→ 2 niskie słupki h 0,60 przy dojściu + 1 punkt OG4.4 w płycie na końcu chodnika", "żadnych słupków na trawniku; RG-Q42"),
         ("WE", "OG6", "oświetlenie chodnika przy garażu", "3 punkty w płytach (OG4.1–3) → 3 grzybki h 0,50 w rabacie zach.: " + ", ".join(xy(p) for p in G.OG6_XY), "rev. F (uwaga inwestora); RG-Q42, kabel w rabacie x −3,90"),
-        ("WE", "OG2", "oprawy rabat 8 szt.", "→ 6 małych reflektorów grup: " + ", ".join(f"{l['id']} {xy(l['xy'])}" for l in O.PTS if l["grp"] == "OG2") + "; 3 grzybki OG5, 24 V", "rev. K: OG2.5 i OG2.6 w rabacie wsch. (miskant, hortensje); rev. I: RG/PWM3.CH2 kablami 24 V do SL2–SL4"),
-        ("WE", "OG3", "reflektory drzew 6 szt.", "→ 8 reflektorów na szpilkach 24 V: 3 brzozy, 2 graby przy tarasie, 2 graby przy furtce, świdośliwa na dziedzińcu", "rev. G: −1 (grab F3 ciemny); rev. K: OG3.9 usunięty razem z drzewem przed oknem 1.04; rev. I: ogród RG/PWM3.CH1 przez SL2–SL3, front RG/PWM1.CH4 kablem K24-F"),
+        ("WE", "OG2, OG5", "oprawy rabat 8 szt.", "bez opraw; puste rury z pilotem do 9 miejsc: " + ", ".join(f"{i} {xy(p)}" for i, p, _, _ in O.REZERWA), "rev. L: decyzja inwestora 28.12.2026 (P-286)"),
+        ("WE", "OG3", "reflektory drzew 6 szt.", "→ 8 reflektorów na szpilkach 24 V: 3 brzozy, 2 graby przy tarasie, 2 graby przy furtce, świdośliwa na dziedzińcu", "rev. G: −1 (grab F3 ciemny); rev. K: OG3.9 usunięty razem z drzewem przed oknem 1.04; rev. L: ogród 24 V z zasilaczy w SL2 i SL3 (DO05), front 230 V kablem K23-F (DO18)"),
         ("WE", "K-F", "kabel opraw frontu", "wzdłuż wsch. krawędzi dojścia (x 11,70) i y 5,45 do grabu F3; pod dojściem do wyspy (K-F2) w rurze osłonowej", "rev. K: odcinek K-F3 usunięty"),
-        ("WE", "SZK", "LED w kalenicy szklarni (nowy)", "3,2 m, 24 V ze słupka SL4", "szklarnia jako lampion"),
-        ("WE", "sterowanie", "12 grup, 7 scen", "rev. I: 3 moduły boneIO ESP Dimmer LED gen2 w RG — PWM1: LB, LW, DOJ, DRF, ELW; PWM2: PG1, PG2, EL, GIR; PWM3: DRO, TRA, SZK (12 z 24 kanałów, rezerwa 37,5–62,5 %); RG/IO1.DO03–DO06 zwolnione", "rev. H: przekaźniki DO03–DO06 nie ściemniały, a sceny mają 5–60 % (KT-13); standard domu: LED 24 V na PWM boneIO, 230 V na Shelly"),
+        ("WE", "SZK", "lampa szklarni (nowa)", "oprawa liniowa IP65 230 V 1,2 m ze słupka SL4", "rev. L: włączana razem z drzewami"),
+        ("WE", "sterowanie", f"{len(O.GROUPS)} grup, 7 scen", "rev. L: przekaźniki RG/IO1: " + ", ".join(f"{k} {v[1]}" for k, v in O.WYJ.items()), "decyzja inwestora 28.12.2026 (P-286): bez ściemniania i bez modułów PWM; pary styków w jednym obwodzie"),
         ("WE", "DZ-P, DZ-S", "pompa i pływak", f"(−4,00; −16,00) → {xy(G.ZD_C)}", f"kable C316, C317: 21 → ok. {f1(kp + 4, 0)} m, pompa 3×4 mm²"),
         ("WE", "NAW", "elektrozawory 24 V AC", f"(−3,00; −19,00) → {xy(G.NAW)}", f"kabel C318: 23 → ok. {f1(kp + 3, 0)} m, 8 żył (6 zaworów, wspólna, rezerwa)"),
         ("WE", "GRUNT", "czujnik wilgotności", f"(−3,00; −21,00) → {xy(next(p for k, p, d in G.EPTS if k == 'GRUNT'))}", "środek trawnika głównego, wzdłuż trasy kabli"),
@@ -121,27 +121,24 @@ def register():
         ("WK", "szpaler winorośli", "3 słupki 60 × 40 × 3 (rev. H–J)", "usunięty", "rev. K: bez winorośli, decyzja inwestora 26.12.2026 (P-224)"),
         ("WK", "ZG, szklarnia", "posadowienie", "ZG 6,25 m przy granicy na wkrętach gruntowych (0,65 m od przyłącza wody): domek gospodarczy 2,05, drewutnia 2,20, wiata śmietnika 2,00; szklarnia na cokole, 1,0 m od ZD", "rev. F: nowy podział długości"),
         ("WK", "huśtawka i wieża", "zestaw ogrodowy na kotwach", "podpory ≥ 4,0 m od sondy SG1; belka h 2,10", "kotwy wg producenta, po wykonaniu sond i nasypu")]
-    # --- rev. I (2026-12-18): obrys budynku wg PW K, ściemnianie wg standardu domu, przepusty (KT-04…KT-13) — dopisane na końcu, numery rev. H bez zmian
+    # --- rev. I (2026-12-18): obrys budynku wg PW K, oświetlenie, przepusty (KT-04…KT-13) — dopisane na końcu, numery rev. H bez zmian
     from shapely.geometry import Polygon as _P
     dpb = _P(G.BLD_PB_PTS).hausdorff_distance(G.BLD)
-    zr = {r["kabel"]: r for r in O.zasilanie_24v()}
+    zr = {r["kabel"]: r for r in O.zasilanie_230v()}
     reg += [
         ("WK", "obrys budynku", "lico elewacji w modelu ogrodu", f"PB A01 → model domu wg PW K K-2: rdzeń 24 cm + EPS 20 / 25 cm + {f1(G.TYNK_ZEWN / 10, 0)} cm warstwy wykończeniowej (PB SZ1/SZ2); różnica do {f1(dpb, 0)} mm",
          "decyzja inwestora 2026-12-18: wymiary budynku wg projektu konstrukcyjnego (podstawa dla wykonawcy); tarasy, chodnik, podest, pergola, grill, skrzynia, rury spustowe i punkty na elewacji przeliczone od nowego lica"),
-        ("WE", "RG/PWM1–PWM3", "moduły ściemniania oświetlenia ogrodu (nowe)", "3 × boneIO ESP Dimmer LED gen2 (7 DIN) w RG-A: " + "; ".join(f"{m['modul'][3:]}: {', '.join(m['kanaly'])} ({m['zajete']}/8)" for m in O.moduly_pwm()),
-         "KT-13: przekaźnik nie ściemnia; standard domu — LED 24 V na PWM boneIO (katalog SH-BONEIO-PWM), rezerwa ≥ 30 % na moduł; miejsce 3 × 7 DIN + zasilacze sprawdzić na schemacie RG-A"),
-        ("WE", "ZAS-G1", "zasilacz 24 V DC na szynie DIN w RG (nowy)", "; ".join(f"{z['zasilacz']} {z['Pn']} W z {z['obwod']} ({f1(z['W'], 0)} W, {f1(z['obc'], 0)} %)" for z in O.zasilacze() if z["D2"] == "A"),
-         "parametry wymagane (24 V DC, DIN, obciążenie ≤ 80 %), model do wyboru; rev. J: zasilacze ogrodu w słupkach i przy pergoli — WE-E6-58"),
-        ("WE", "kable 24 V", "zasilanie opraw przy domu, frontu i rabaty zach. z RG (nowe)", "; ".join(f"{r['kabel']} {r['przewod']} ok. {f1(r['L'], 0)} m" for r in zr.values() if r["D2"] == "A"),
-         f"spadek napięcia od zasilacza do najdalszej oprawy ≤ {f1(O.DU_MAX, 0)} % (jak oświetlenie domu, ρ = 0,0185); najwięcej {f1(max(r['du'] for r in zr.values() if r['D2'] == 'A'), 2)} %; przekrój ≤ 2,5 mm² (reguła D2); kable 24 V w osobnych rurach od kabli 230 V"),
+        ("WE", "RG/IO1", "wyjścia oświetlenia ogrodu (rev. L zamiast RG/PWM1–PWM3)", "DO05, DO06, DO13–DO20; moduły PWM i wzmacniacze usunięte", "P-286; rezerwa wyjść ≥ 20 % (P-285)"),
+        ("WE", "zasilacze LB i LW", "zasilacze 24 V w garażu (rev. L zamiast ZAS-G1)", "; ".join(f"{z['zasilacz']} {z['Pn']} W: {z['miejsce']}" for z in O.zasilacze() if z["zasilacz"] in ("LZ-LB", "LZ-LW")),
+         "obciążenie ≤ 80 %, obudowa natynkowa, dostęp z garażu"),
+        ("WE", "kable 230 V", "zasilanie opraw z RG (rev. L zamiast kabli 24 V)", "; ".join(f"{r['kabel']} {r['przewod']} ok. {f1(r['L'], 0)} m" for r in zr.values() if r["kabel"].startswith("K23")),
+         f"spadek napięcia ≤ {f1(max(r['du'] for r in zr.values()), 2)} % ({f1(O.DU_MAX, 0)} % dopuszczalne); w jednym kablu tylko jeden obwód oświetlenia; RCD 30 mA"),
         ("WE", "KL-T", "klawisz scen na tarasie (nowy)", f"{xy(O.KLAWISZ['xy'])} h {f1(O.KLAWISZ['h'] / 1000, 2)}: Kolacja, Jacuzzi, Przyjęcie, wyłącz; Simon 55 Line w wersji zewnętrznej IP44 (do potwierdzenia u producenta)",
-         f"{O.KLAWISZ['wejscia']} — L1: bez LAN i bez HA steruje kanałami PWM2 (pergola, stół, kinkiety EL, girlanda), pełne sceny przez LAN (ESPHome)"),
+         f"{O.KLAWISZ['wejscia']} — L1: bez LAN i bez HA, wejścia i wyjścia w tym samym module"),
         ("WE", "przepusty elewacji", "GN-W1, GN-W2, GN-K2, EL1, K-Z, K-SL3", f"GN-W1/W2 y −3,90 → {f1(G.GN[0][1][1] / 1000, 2)} (poza trzpieniami T-0.3, T-0.4); GN-K2 bez zmian, przepust przez SZ5 na y −17,25, kabel w ociepleniu; EL1 0,31 m od osi SW18; K-Z y −7,00 → −6,50, K-SL3 przez ten sam przepust (było: naroże SZ9/SZ19 w 1.14)",
          "KT-10: przepust w polu jednej ściany, poza trzpieniami i stykami ścian; wszystkie przepusty przed ociepleniem, uszczelnione (WK-E6-44)"),
-        ("WE", "LZ-SL2…LZ-PG", "zasilacze lokalne LED ogrodu — reguła D2 domu (rev. J)", "; ".join(f"{z['zasilacz']} ({z['miejsce']}) IP67 {z['Pn']} W, {f1(z['W'], 0)} W, wzmacniacz PWM {len(z['grupy'])} kan." for z in O.zasilacze() if z["D2"] == "C")
-         + f"; 230 V z RG-Q12 przez {O.PRZEKAZNIK_LZ}; sygnał PWM z RG po Cat.6 do ziemi (żelowany) w rurze DVK",
-         "decyzja inwestora 2026-12-18: bez grubych przewodów do opraw; rev. I miała 24 V z RG do 47 m (YDY 3×6, YKY 4×4). Z RG kablem 3×2,5 spadek: " + ", ".join(f"{r['kabel']} {f1(r['du_rg'], 2)} %" for r in zr.values() if r["D2"] == "C")
-         + "; przy zasilaczu lokalnym ≤ " + f1(max(r['du'] for r in zr.values() if r['D2'] == 'C'), 2) + " %. Prąd rozruchu zasilaczy ≤ zdolność styku przekaźnika (ogranicznik ICL albo stycznik — do sprawdzenia WE)"),
+        ("WE", "LZ-SL2, LZ-SL3, LZ-PG", "zasilacze lokalne LED ogrodu", "; ".join(f"{z['zasilacz']} ({z['miejsce']}) IP67 {z['Pn']} W, {f1(z['W'], 0)} W" for z in O.zasilacze() if z["zasilacz"] not in ("LZ-LB", "LZ-LW")),
+         "rev. L: bez wzmacniaczy PWM i bez Cat.6; obciążenie ≤ 60 %. Prąd rozruchu zasilaczy ≤ zdolność styku przekaźnika — do sprawdzenia WE"),
         ("WE", "FT/VD", "stacja furtki", "słupek z zamkiem i LIST → wideodomofon IP SIP PoE z klawiaturą kodową (P-233), kabel C309 bez zmian", "rev. K: domownik otwiera kodem lub telefonem, gościom otwiera się z panelu HA1 albo telefonu"),
         ("WS", "S4 + S5", "praca sekcji nawadniania", "S4 (ok. 0,1 m³/h) zawsze otwierana razem z S5 (reguła w ESPHome RG)", "rev. K: pompa DZ-P nie taktuje, bez zbiornika przeponowego"),
     ]
@@ -283,7 +280,7 @@ def write_csv(s, hs, secs, reg, pl, cnt, q, co):
          [[k, "gniazdo na elewacji", f1(p[0] / 1000, 2), f1(p[1] / 1000, 2), d] for k, p, d in G.GN] +
          [[k, "słupek", f1(v["xy"][0] / 1000, 2), f1(v["xy"][1] / 1000, 2), f"{v['name']}: {v['sock']}" + (f"; kran {v['tap']} ({v['water']})" if v["tap"] else "")] for k, v in G.SLUPKI.items()])
     wcsv("E6_rejestr_zmian.csv", ["Rejestr", "Nr", "ID", "Element", "Zmiana", "Uzasadnienie"], reg)
-    wcsv("E6_zmiany_J_K.csv", ["Co", "Rev. J", "Rev. K", "Dlaczego", "Arkusz"], K.CHANGES)
+    wcsv("E6_zmiany_K_L.csv", ["Co", "Rev. K", "Rev. L", "Dlaczego", "Arkusz"], K.CHANGES)
     rows, A, pbc, _ = s["pbc"]
     wcsv("E6_bilans.csv", ["Pozycja", "m²", "%", "Biologicznie czynna"], [(k, f1(a), f1(a / A * 100), t) for k, a, t in rows])
     wcsv("E6_materialy.csv", ["Materiał", "Gdzie", "Ilość"], K.MATERIALS(q))
@@ -344,11 +341,10 @@ def main():
     h2 = lambda t, brk=False: f"<h2{' style=page-break-before:always' if brk else ''}>{t}</h2>"
     H = [STYLE]
     H.append(f"<h1>Bagnówka — ogród, E6 rev. {G.REV}</h1><p class='meta'>{G.DATA} • {len(SHEETS)} arkuszy, opis, wizualizacje, 15 zestawień CSV • ogród zaakceptowany przez inwestora 27.12.2026 • podstawa: PB Z01/A01/A03/A07/A08, PW konstrukcji K-1…K-3 (obrys domu), PW IS S-01, PW elektryki rev2, standardy domu</p>")
-    zr = O.zasilanie_24v()
-    H.append(f"<table class='plain'><tr><td style='width:56%'><img src='{I['V01_10']}' style='width:100%'></td><td><h3 style='margin-top:0'>Zmiany rev. K wobec rev. J</h3><ul>" + "".join(f"<li><b>{esc(a)}:</b> {esc(c)}. <span class='cap'>{esc(d)}</span></li>" for a, b, c, d, _ in K.CHANGES) + "</ul></td></tr></table>")
+    H.append(f"<table class='plain'><tr><td style='width:56%'><img src='{I['V01_10']}' style='width:100%'></td><td><h3 style='margin-top:0'>Zmiany rev. L wobec rev. K</h3><ul>" + "".join(f"<li><b>{esc(a)}:</b> {esc(c)}. <span class='cap'>{esc(d)}</span></li>" for a, b, c, d, _ in K.CHANGES) + "</ul></td></tr></table>")
     H.append(T(["Liczba", "Wartość"], [["zieleń zimozielona w rabatach ozdobnych", f"{f1(evg * 100, 0)} % (z częściowo zimozieloną {f1(evs * 100, 0)} %)"], ["powierzchnia biologicznie czynna (wymagane ≥ 40 %)", f"{f1(pbc / A * 100)} %"],
                                       ["trawnik", f"{f1(lawn, 0)} m²"], ["drzewa / wszystkie sadzonki", f"{len(G.TREES)} / {sum(q['plants'].values())}"], ["koszt ogrodu w tle (szacunek)", f"{f1(tc_, 0)} tys. zł"],
-                                      ["największy spadek napięcia do oprawy 24 V", f"{f1(max(r['du'] for r in zr), 2)} %"]]))
+                                      ["największy spadek napięcia oświetlenia", f"{f1(max(r['du'] for r in O.zasilanie_230v() + O.zasilacze()), 2)} %"]]))
     H.append("<h3>Co warto wiedzieć</h3><ul>"
              f"<li><b>Żywopłot nie zasłoni widoku z piętra</b> przyszłego domu od południa. Do tego musiałby mieć ok. {f1(zmb + .1)} m. Można go kiedyś podnieść, kosztem cienia na rabacie.</li>"
              "<li><b>Szósty grab</b> przy tarasie zamyka skośny widok sąsiada na jacuzzi; zostaje decyzją inwestora z 27.12.2026.</li>"
@@ -406,22 +402,19 @@ def main():
     ring = O.ring()
     ks = list(O.GROUPS)
     H.append(h2("9. Oświetlenie (E6-06)", True) + f"<table class='plain'><tr><td style='width:37%'><img src='{I['V12_10']}' style='width:100%'><span class='cap'>Widok z góry, scena Przyjęcie, po 10 latach. Świecą oprawy z projektu.</span></td><td>"
-             "<p><b>Hierarchia.</b> Najjaśniejsze są pnie brzóz (450 lm), potem graby (300 lm) i hortensje (200 lm), na końcu miskant i grzybki (150 lm). Żywopłot, kosodrzewiny i grab F3 zostają ciemne i dają głębię. Wszystko 2700 K, sceny bez zmian.</p>" +
+             "<p><b>Hierarchia.</b> Najjaśniejsze są pnie brzóz (300 lm), potem graby i świdośliwa (200 lm). Rabaty, żywopłot i grab F3 zostają ciemne; do 9 miejsc w rabatach prowadzą puste rury, więc oprawy można dołożyć później. Wszystko 2700 K. Wizualizacje wieczorne pokazują jeszcze oświetlenie rev. K.</p>" +
              T(["Miejsce", "Cel", "Wynik obliczenia", ""], [[a, b, c, "OK" if ok else "NIE"] for a, b, c, ok in O.calc()]) +
              f"<p><b>Olśnienie:</b> dla {len(gl)} reflektorów najmniejszy zapas kąta między wiązką a okiem (okna domu, taras, jacuzzi, palenisko, okna sąsiadów na parterze i piętrze) to {f1(min(r[3] for r in gl), 0)}° przy wymaganych 15°. Na trawniku nie ma opraw.</p>"
              f"<p><b>Rozkład:</b> z salonu widać {len(ring[0][1])} punktów światła, największa przerwa {f1(max(ring[0][2]), 0)}° — przy kompostowniku, celowo.</p></td></tr></table>" +
-             T(["Scena", "Kiedy"] + ks + ["W"], [[n, w] + [str(dd.get(k, "–")) for k in ks] + [f1(sum(gp[k] * v / 100 for k, v in dd.items()), 0)] for n, w, dd in O.SCENES]) + "<p>Wartości w %. " + "; ".join(f"{k} — {v[0]}" for k, v in O.GROUPS.items()) + ".</p>")
-    # rev. I: sterowanie i zasilanie 24 V wg standardu domu
-    H.append("<h3>Sterowanie i zasilanie 24 V (standard domu, reguła D2)</h3><p>LED 24 V ściemnia się w domu modułami PWM boneIO ESP Dimmer LED gen2 w rozdzielnicy, a 230 V — ściemniaczami Shelly Pro Dimmer 2PM. "
-             "Ogród jest w całości na 24 V SELV, więc dostał moduły PWM w RG (najwyżej 5 z 8 kanałów — rezerwa ≥ 30 %, jak w domu). Zasilacze stoją wg reguły D2 domu: przy domu, na froncie i w rabacie zach. zasilacz ZAS-G1 w RG i kable 24 V nie grubsze niż 3×2,5 mm² (A); "
-             "w słupkach SL2–SL4 i przy pergoli zasilacz lokalny IP67 ze wzmacniaczem PWM (C) — z RG idzie tylko sygnał po Cat.6 i 230 V z RG-Q12 przez przekaźnik. "
-             f"Klawisz {O.KLAWISZ['id']} na filarze tarasu {xy(O.KLAWISZ['xy'])}, h {f1(O.KLAWISZ['h'] / 1000, 2)}, jest podłączony do wejść {O.KLAWISZ['wejscia']}: bez sieci i bez Home Assistanta włącza sceny tarasu na tym module (poziom L1). "
-             "Sceny czasowe (Zmierzch, Noc) i ruch na podjeździe działają przez LAN (ESPHome), też bez Home Assistanta.</p>" +
-             T(["Moduł", "Kanały", "Zajęte", "Prąd stron 1–4 / 5–8 [A]"], [[m["modul"], ", ".join(f"{c} {g}" for g, c in m["kanaly"].items()), f"{m['zajete']}/8 (rezerwa {f1(m['rez'], 1)} %)", f"{f1(m['I'][0], 1)} / {f1(m['I'][1], 1)} ≤ 10"] for m in O.moduly_pwm()], "s") +
-             T(["Zasilacz 24 V DC", "Gdzie", "Obwód 230 V", "Grupy", "Obciążenie"], [[f"{z['zasilacz']} {z['Pn']} W", z["miejsce"], z["obwod"], ", ".join(z["grupy"]), f"{f1(z['W'], 0)} W ({f1(z['obc'], 0)} %)"] for z in O.zasilacze()], "s") +
-             T(["D2", "Kabel / zasilacz lokalny", "Przewody", "Długość [m]", "Kanały", "ΔU do najdalszej oprawy", "ΔU, gdyby z RG kablem 3×2,5"], [[r["D2"], r["kabel"], r["przewod"], f1(r["L"], 1), ", ".join(r["kanaly"]), f"{f1(r['du'], 2)} %", f"{f1(r['du_rg'], 2)} %"] for r in O.zasilanie_24v()], "s") +
-             f"<p>Spadek napięcia liczony od zasilacza (ZAS-G1 w RG albo lokalnego LZ), ρ = {O.RHO} Ω·mm²/m (jak w obliczeniach domu), ostrożnie: przewód wspólny + i przewód kanału na pełny prąd kabla, odejścia do opraw 2 × 2,5 mm² o długości 1,25 × odległość. "
-             "Długość kabla w domu: odległość w osiach × 1,2 + 5 m pionów (założenie). Zasilacze: parametry wymagane (24 V DC, klasa II; w RG obciążenie ≤ 80 %, lokalne IP67 ≤ 60 % — zamknięta obudowa na zewnątrz, latem do ok. 60 °C), model do wyboru; prąd rozruchu zasilaczy lokalnych na styku RG/IO1.DO05 do sprawdzenia (ogranicznik albo stycznik); zasilacze lokalne dostępne bez kucia (komora słupka, puszka przy W19). Barwa opraw 2700 K, girlanda 2200 K, CRI ≥ 90 — jak w domu.</p>")
+             T(["Scena", "Kiedy"] + ks + ["W"], [[n, w] + ["wł." if dd.get(k) else "–" for k in ks] + [f1(sum(gp[k] * v / 100 for k, v in dd.items()), 0)] for n, w, dd in O.SCENES]) + "<p>" + "; ".join(f"{k} — {v[0]}" for k, v in O.GROUPS.items()) + ".</p>")
+    # rev. L: włącz / wyłącz
+    H.append("<h3>Sterowanie i zasilanie (rev. L)</h3><p>Oświetlenie ogrodu nie jest ściemniane. Każdą grupę włącza przekaźnik modułu boneIO RG/IO1. Kinkiety, słupki, grzybki, reflektory frontu i stołu oraz lampa szklarni to oprawy 230 V z zasilaczem w środku. "
+             "Taśmy LED i reflektory drzew mają zasilacz 24 V obok, w miejscu dostępnym bez kucia. "
+             f"Klawisz {O.KLAWISZ['id']} na filarze tarasu {xy(O.KLAWISZ['xy'])}, h {f1(O.KLAWISZ['h'] / 1000, 2)}, jest na wejściach {O.KLAWISZ['wejscia']}, więc działa bez sieci i bez Home Assistanta.</p>" +
+             T(["Grupa", "Co świeci", "Wyjście", "Obwód", "W"], [[k, O.GROUPS[k][0], f"{v[0]}.{v[1]}", v[2], f1(gp[k], 0)] for k, v in O.WYJ.items()], "s") +
+             T(["Zasilacz 24 V", "Gdzie", "Dostęp", "Obwód", "Grupy", "Obciążenie"], [[f"{z['zasilacz']} {z['Pn']} W", z["miejsce"], z["dostep"], z["obwod"], ", ".join(z["grupy"]), f"{f1(z['W'], 0)} W ({f1(z['obc'], 0)} %)"] for z in O.zasilacze()], "s") +
+             T(["Kabel 230 V", "Przewód", "Długość [m]", "Grupy", "ΔU", "Trasa"], [[r["kabel"], r["przewod"], f1(r["L"], 1), ", ".join(r["grupy"]), f"{f1(r['du'], 2)} %", r["trasa"]] for r in O.zasilanie_230v()], "s") +
+             "<p>Długość kabla w domu: odległość w osiach × 1,2 + 5 m pionów (założenie). Modele opraw i zasilaczy do wyboru; prąd rozruchu zasilaczy na styku przekaźnika sprawdza projektant. W gruncie YKY w rurach osłonowych, RCD 30 mA. Barwa 2700 K, CRI ≥ 90.</p>")
     # ---- 10. koordynacja
     H.append("<h2>10. Koordynacja techniczna (E6-03)</h2><p><b>Obrys domu (rev. I).</b> Wszystkie odległości od domu liczone są od lica elewacji wg projektu konstrukcyjnego: rdzeń 24 cm i ocieplenie EPS 20 cm (przy narożach skrzydła wsch. i salonu 25 cm, jak w PW K K-2) plus 2 cm warstwy wykończeniowej wg PB. "
              "Przepusty kabli i rur przez ściany parteru leżą w polu jednej ściany, poza trzpieniami i stykami ścian (kontrola KT-10 w teren_dom.py).</p>" + "<p><b>Bariery korzeniowe.</b> Nie są potrzebne: korzenie wchodzą do rur przez kielichy, a nie do rur PE zgrzewanych, kabli w osłonach ani monolitycznego zbiornika. Dlatego przy drzewach bliżej niż 2,5 m rura deszczowa jest zgrzewana, a ekranów nie ma. "
@@ -446,7 +439,7 @@ def main():
     H.append(h2("15. Audyt własnej pracy", True) + T(["Kryterium", "Ocena", "Uzasadnienie i słabe strony"], audit(s)))
     H.append("<h2>16. Niepewności i założenia do potwierdzenia</h2>" + T(["Temat", "Co przyjęto i czego nie wiadomo", "Kto / kiedy potwierdzi"], UNCERTAIN))
     H.append(h2("17. Arkusze, pliki i źródła", True) + T(["Nr", "Zawartość", "Teksty / kolizje opisów"], [[n, dd, f"{qa[n][0]} / {qa[n][1]}"] for n, _, dd in SHEETS]) +
-             "<p><b>CSV:</b> E6_rosliny, E6_nasadzenia (współrzędne każdej sadzonki), E6_elementy, E6_front_ocena, E6_nawadnianie, E6_zraszacze, E6_oswietlenie, E6_gniazda_krany, E6_bilans, E6_materialy, E6_kosztorys, E6_harmonogram, E6_pielegnacja, E6_zmiany_J_K, E6_rejestr_zmian. "
+             "<p><b>CSV:</b> E6_rosliny, E6_nasadzenia (współrzędne każdej sadzonki), E6_elementy, E6_front_ocena, E6_nawadnianie, E6_zraszacze, E6_oswietlenie, E6_gniazda_krany, E6_bilans, E6_materialy, E6_kosztorys, E6_harmonogram, E6_pielegnacja, E6_zmiany_K_L, E6_rejestr_zmian. "
              "Wizualizacje w pełnym rozmiarze: 02_Kondygnacje/03_Zewnetrze/02_zielen/wizualizacje. Rev. A–G: Bagnowka_Archiwum/v1_przed_restrukturyzacja/Projekt wnetrz/_archiwum.</p>"
              "<p><b>Źródła wymiarów i wymagań roślin:</b> " + "; ".join(f"<a href='{u}'>{esc(t)}</a>" for t, u in SOURCES) + ".</p></body></html>")
     hp = src.OUT / "E6_opis.html"

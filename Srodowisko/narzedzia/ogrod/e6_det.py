@@ -325,12 +325,6 @@ def det_bb(sh, msp):
         d.rect(X(x - 60), zb - 40, X(x + 60), zb, (70, 70, 74))
     d.rect(X(-1300), 1250, X(-1270), zb, (190, 186, 176))
     d.line((X(-1260), zb - 20), (X(8780), zb - 20), "W_DET_FAKT", true_color=RGB((230, 120, 0)), lineweight=50)
-    # girlanda
-    for a, b in ((-1200, 2500), (2500, 5700), (5700, 8750)):
-        pts = [(X(a + (b - a) * t / 12), zb - 60 - 4 * 260 * (t / 12) * (1 - t / 12)) for t in range(13)]
-        d.poly(pts, layer="W_DET_FAKT", close=False)
-        for q in pts[1:-1]:
-            d.circ(q, 28, layer="W_DET_FAKT", rgb=(250, 200, 90))
     # promiennik na belce x 5,70; reflektor stołu x 2,50
     d.rect(X(5740), zb - 170, X(6260), zb - 90, (40, 40, 42))
     d.rect(X(2440), zb - 170, X(2560), zb - 40, (40, 40, 42))
@@ -363,7 +357,7 @@ def det_bb(sh, msp):
     d.vdim(X(-1650), -20, zb, "2,57")
     for n, x, z, bx, bz in ((9, X(-4400), 2400, X(-4400), 4100), (4, X(-500), zt - 100, X(-500), 4100), (12, X(-1285), 1800, X(-2500), 4100), (3, X(1150), 1000, X(1150), 4100),
                             (13, X(2500), zb - 100, X(2500), 4100), (6, X(4100), 725, X(4300), 4100), (5, X(5080), 1980, X(5080), 4100), (14, X(6000), zb - 130, X(6200), 4100),
-                            (15, X(7200), zb - 315, X(7300), 4100), (8, X(8400), 400, X(8400), 4100),
+                            (8, X(8400), 400, X(8400), 4100),
                             (1, X(cx - 400), 300, X(-1900), -2900), (2, X(cx + 500), -360, X(500), -2900), (7, X(1400), -1800, X(1700), -2900),
                             (10, X(-2100), -800, X(-3000), -2900), (11, X(4500), -350, X(4500), -2900)):
         d.note(n, x, z, bx, bz)
@@ -373,12 +367,12 @@ def det_bb(sh, msp):
 BB_NOTES = [(1, "jacuzzi dmuchane Ø 2,0 × 0,7, ok. 900 l; z osobami ok. 1,3 t (≈ 4 kN/m²); pokrywa; zimą spuszczone i schowane"),
             (2, "pole wzmocnione 2,2 × 2,2: płyta C20/25 12 cm zbrojona, wsporniki co 30 cm"),
             (3, "grill gazowy pod pergolą (w tle), 1,47 m od jacuzzi; przy grillowaniu lamele otwarte; obok słupek SL3: gniazda, kran, osobne gniazdo jacuzzi"),
-            (4, "pergola bioklimatyczna 10,25 × 4,11, spód belki 2,57 nad tarasem, RAL 7024, LED PG1 w belkach"),
+            (4, "pergola bioklimatyczna 10,25 × 4,11, spód belki 2,57 nad tarasem, RAL 7024, LED PG1 i PG3 w belkach"),
             (5, "gniazdo GN-T h 1,10, nad nim kinkiet EL3 h 2,00 — w osi pola lameli między oknami kuchni i jadalni"), (6, "stół 200 × 100 na 6–8 osób"),
             (7, "pień solanki 6 × PE100-RC 40 — ułożyć przed nasypem i tarasem"), (8, "kanapa przy ścianie salonu, gniazda GN-K1 i GN-K2 po obu stronach"),
             (9, "grab kolumnowy w rabacie zach. (osłona jacuzzi)"), (10, "korytarz zachodni: deszczówka Ø160, dolewka PE 25, kable w rurach osłonowych"),
             (11, "gres lub deska kompozytowa na wspornikach, płyta 10 cm, kruszywo 20 cm"), (12, "roleta ZIP od zachodu (24 V); dwie od południa przy jacuzzi i stole"),
-            (13, "reflektory stołu PG2 w belkach — światło z boku, nie w oczy"), (14, "promiennik 2 kW między stołem a kanapą"), (15, "girlanda 2200 K — scena Przyjęcie")]
+            (13, "reflektory stołu PG2 w belkach — światło z boku, nie w oczy"), (14, "promiennik 2 kW między stołem a kanapą")]
 
 
 # ---------------------------------------------------------------- F: śmietnik i drewutnia — widok od placu gospodarczego (1:50)
@@ -491,7 +485,7 @@ def det_h(sh, msp):
 F_NOTES = [(1, "wiata na 3 pojemniki do 240 l (zmieszane, papier, plastik i metal): drzwiczki z lameli alu, klapy na siłownikach; od bramy ok. 8 m po równym"),
            (2, "drewutnia 4,0 mp: tył i boki ażurowe (drewno schnie), chodnikiem przy garażu prosto na taras i do salonu"),
            (3, "domek gospodarczy 2,05 × 1,2 m, drzwi 1,40: narzędzia, kosiarka, zimą robot i poduchy, półka na szkło; całość 6,25 m przy granicy (≤ 6,5 m), dach zielony, wkręty gruntowe"),
-           (4, "2 gniazda 230 V IP54 z klapką (SL3: dodatkowo gniazdo jacuzzi); w komorze pod gniazdami zasilacz 24 V IP67 40–60 W i wzmacniacz PWM (sygnał Cat.6 z RG, 230 V z RG-Q12) — reguła D2"), (5, "kran ogrodowy z szybkozłączką (SL1, SL3, SL4)"),
+           (4, "2 gniazda 230 V IP54 z klapką (SL3: dodatkowo gniazdo jacuzzi); w komorze SL2 i SL3 zasilacz 24 V IP67 20 W do reflektorów drzew (230 V z RG-Q12 przez przekaźnik boneIO)"), (5, "kran ogrodowy z szybkozłączką (SL1, SL3, SL4)"),
            (6, "żwir pod kranem — woda wsiąka"), (7, "kable w rurze osłonowej, gł. 0,7"), (8, "woda PE 32, gł. 0,6–0,8, spadek do studzienki SO"),
            (9, "profil LED 2700 K wpuszczony w podsufitkę, 12 cm od lameli; nad bramą garażową taki sam w nadprożu"), (10, "drewniane lamele przy drzwiach — światło po skosie")]
 
@@ -557,7 +551,7 @@ def main():
             doc.layers.add(nm, color=aci, lineweight=lw)
     msp = doc.modelspace()
     sh = L.Sheet(msp, "A2", S, (0, 0), "E6-04", "Detale ogrodu",
-                 "Rev. I: lico domu wg PW K (pergola 10,22 × 4,12); rev. J: zasilacz LED i wzmacniacz PWM w słupku • obrzeża i żywopłot: E6-09 • C ogrodzenie frontowe 1:100 • A-A tarasik 1:25 • E ogrodzenie boczne 1:25 • B-B taras pod pergolą 1:50 • F śmietnik i drewutnia 1:50 • G słupek 1:20 • H LED wnęki 1:20",
+                 "Rev. I: lico domu wg PW K (pergola 10,22 × 4,12); rev. L: zasilacz LED w słupkach SL2 i SL3 • obrzeża i żywopłot: E6-09 • C ogrodzenie frontowe 1:100 • A-A tarasik 1:25 • E ogrodzenie boczne 1:25 • B-B taras pod pergolą 1:50 • F śmietnik i drewutnia 1:50 • G słupek 1:20 • H LED wnęki 1:20",
                  scale_txt="1:20–1:100")
     det_fence(sh, msp)
     det_aa(sh, msp)

@@ -45,16 +45,16 @@ T["elektryka"]["oswietlenie_grupy"]["PG1"]["moc_W"] = 80.0
 oczekuj("zła moc grupy PG1 wykryta", T, "KT-01", "NIE", "PG1")
 
 T = copy.deepcopy(T0)
-T["elektryka"]["kable_24V"]["K24-F"]["przewod"] = "YKY 4×2,5"
-oczekuj("kabel 24 V o złym przekroju wykryty", T, "KT-01", "NIE", "K24-F")
+T["elektryka"]["kable_230V"]["K23-F"]["przewod"] = "YKY 3×1,5"
+oczekuj("kabel oświetlenia o złym przekroju wykryty", T, "KT-01", "NIE", "K23-F")
 
 T = copy.deepcopy(T0)
-T["elektryka"]["zasilacze_lokalne"]["LZ-PG"]["moc_W"] = 150
-oczekuj("za mały zasilacz lokalny LZ-PG wykryty", T, "KT-01", "NIE", "LZ-PG")
+T["elektryka"]["zasilacze_lokalne"]["LZ-PG1"]["moc_W"] = 20
+oczekuj("za mały zasilacz lokalny LZ-PG1 wykryty", T, "KT-01", "NIE", "LZ-PG1")
 
 T = copy.deepcopy(T0)
-T["elektryka"]["oswietlenie_grupy"]["DRO"]["wyjscie"] = "RG/PWM3.CH2"
-oczekuj("kanał PWM grupy niezgodny z modelem wykryty", T, "KT-01", "NIE", "grupa DRO")
+T["elektryka"]["oswietlenie_grupy"]["DRO"]["wyjscie"] = "RG/IO1.DO12"
+oczekuj("wyjście grupy niezgodny z modelem wykryty", T, "KT-01", "NIE", "grupa DRO")
 
 T = copy.deepcopy(T0)
 T["elektryka"]["punkty"]["SL2"]["obwod"] = ["RG-Q99"]
@@ -85,16 +85,16 @@ del T["elektryka"]["punkty"]["GN-K2"]["przepust_xy"]
 oczekuj("gniazdo GN-K2 bez muru za puszką wykryte", T, "KT-10", "UWAGA", "GN-K2: za punktem nie ma muru")
 
 T = copy.deepcopy(T0)
-T["elektryka"]["oswietlenie_grupy"]["LB"]["wyjscie"] = "RG/IO1.DO12"
-oczekuj("przekaźnik dla grupy ściemnianej wykryty", T, "KT-13", "NIE", "LB (20 %, RG/IO1.DO12")
+T["elektryka"]["oswietlenie_grupy"]["LB"]["wyjscie"] = "RG/PWM1.CH1"
+oczekuj("grupa poza przekaźnikiem wykryta", T, "KT-13", "NIE", "LB (RG/PWM1.CH1")
 
 T = copy.deepcopy(T0)
-T["elektryka"]["oswietlenie_grupy"]["TRA"]["wyjscie"] = "R-AUT/DIM1.O2"
-oczekuj("ściemniacz 230 V dla grupy 24 V wykryty", T, "KT-13", "NIE", "24 V wymaga kanału PWM")
+T["elektryka"]["oswietlenie_grupy"]["DRO"]["obwod"] = "RG-Q42"
+oczekuj("para styków z dwóch obwodów wykryta", T, "KT-13", "NIE", "para styków z różnych obwodów")
 
 T = copy.deepcopy(T0)
-T["elektryka"]["sterowanie"]["RG/PWM3"]["CH4"] = "X"
-oczekuj("kanały PWM bazy ≠ elektryka_sh.yaml wykryte", T, "KT-12", "NIE", "RG/PWM3")
+T["elektryka"]["sterowanie"]["RG/IO1"]["DO15"]["e6"] = "X"
+oczekuj("wyjście bazy ≠ model wykryte", T, "KT-12", "NIE", "RG/IO1.DO15")
 
 from shapely.geometry import Polygon  # noqa: E402
 M_pb = dict(M, bld=Polygon(M["G"].BLD_PB_PTS))
@@ -112,12 +112,11 @@ if not ok:
     bledy.append("KT-16 rho")
 
 import copy as _cp  # noqa: E402
-K24 = _cp.deepcopy(M["kable24"])
-K24["K24-LB"].update(S=4.0, przewod="YDY 3×4")                             # gruby przewód z RG — reguła D2 łamana
-K24["K24-LW"].update(du_rg=3.4)                                            # spadek z RG > 3 % przy zasilaniu centralnym
-r = next(x for x in TD.kontrole(T0, dict(M, kable24=K24)) if x["nr"] == "KT-16")
-ok = r["wynik"] == "NIE" and any("reguła D2" in i for i in r["ids"]) and "K24-LB" in r["opis"] and "K24-LW" in r["opis"]
-print("OK " if ok else "BŁĄD", f"KT-16 reguła D2: gruby kabel z RG i spadek > 3 % bez zasilacza lokalnego wykryte: {r['wynik']}")
+K23 = _cp.deepcopy(M["kable230"])
+K23["K23-LB"].update(S=4.0, przewod="YDY 3×4")                             # gruby przewód do opraw
+r = next(x for x in TD.kontrole(T0, dict(M, kable230=K23)) if x["nr"] == "KT-16")
+ok = r["wynik"] == "NIE" and any("bez grubych" in i for i in r["ids"]) and "K23-LB" in r["opis"]
+print("OK " if ok else "BŁĄD", f"KT-16 gruby przewód do opraw wykryty: {r['wynik']}")
 if not ok:
     bledy.append("KT-16 D2")
 

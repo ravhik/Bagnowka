@@ -3288,11 +3288,11 @@ smarthome_pt02:
 - szafa: RG-A
   modul: RG/IO1
   typ: boneIO ESP 32x10A (P-19)
-  zajetosc: DI 10/32 • DO 10/32
-  rez_pct: 68.8
+  zajetosc: DI 14/32 • DO 19/32
+  rez_pct: 40.6
   cel: OK (≥30%)
-  zakres: 'Garaż Gr1–Gr4, brama W11, zewn., czujniki, wodomierz WM (DI10), DOL/DZ-P (DO03–04, P-267); E6: DO05 = 230 V RG-Q12
-    do LZ ogrodu'
+  zakres: 'Garaż Gr1–Gr4, brama W11, zewn., czujniki, wodomierz WM (DI10), DOL/DZ-P (DO03–04, P-267); ogród E6 rev. L: DO05,
+    DO06, DO13–DO20 oświetlenie, DI11–DI14 klawisz KL-T (P-286)'
 - szafa: RG-A
   modul: RG/IO2
   typ: boneIO ESP 32x10A (P-19)
@@ -3301,30 +3301,6 @@ smarthome_pt02:
   cel: OK (≥30%)
   zakres: Zrzuty K-ZN1..3 (22 kW), SG-Ready PC, EPS/SOC + 6 sekcji nawadniania NAW1–6 (DO11–16, P-267) przez TR-NAW 24 V AC
     (przeniesione ze zlikwidowanego RG/IO3 w T1B; nadal >53% rezerwy!)
-- szafa: RG-A
-  modul: RG/PWM1
-  typ: boneIO Dimmer LED 8CH
-  zajetosc: CH 5/8 • IN 0/8
-  rez_pct: 37.5
-  cel: OK (≥30%)
-  zakres: 'Ogród E6 rev. I (2026-12-18): LB brama, LW wnęka wejściowa, DOJ dojście i chodnik, DRF drzewa frontu, ELW kinkiety
-    wsch.; zasilacz ZAS-G1 24 V 240 W z RG-Q42 (zasila też wejścia PWM2, PWM3)'
-- szafa: RG-A
-  modul: RG/PWM2
-  typ: boneIO Dimmer LED 8CH
-  zajetosc: CH 4/8 • IN 4/8
-  rez_pct: 50.0
-  cel: OK (≥30%)
-  zakres: 'Ogród E6 rev. I: PG1 LED pergoli, PG2 reflektory stołu, EL kinkiety EL1/EL3, GIR girlanda; IN1–IN4 klawisz tarasowy
-    KL-T (L1); CH1, CH2, CH4 i część CH3 — sygnał do wzmacniacza przy zasilaczu lokalnym LZ-PG (pergola, reguła D2 C)'
-- szafa: RG-A
-  modul: RG/PWM3
-  typ: boneIO Dimmer LED 8CH
-  zajetosc: CH 3/8 • IN 0/8
-  rez_pct: 62.5
-  cel: OK (≥30%)
-  zakres: 'Ogród E6 rev. J: DRO drzewa w ogrodzie, TRA hortensje i trawy, SZK szklarnia — sygnał do wzmacniaczy przy zasilaczach
-    lokalnych LZ-SL2…SL4 w słupkach (reguła D2 C)'
 - szafa: R-AUT
   modul: R-AUT/IO1
   typ: boneIO ESP 32x10A

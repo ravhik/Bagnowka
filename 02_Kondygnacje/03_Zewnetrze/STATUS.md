@@ -1,14 +1,25 @@
 # 03 — Teren i ogród (strefa zewnętrzna)
 
-- **Status ogólny:** `E6_REV_K_ZAAKCEPTOWANY` — ogród zaakceptowany przez inwestora 2026-12-27 (P-266).
+- **Status ogólny:** `E6_REV_L` — ogród zaakceptowany przez inwestora 2026-12-27 (P-266, rev. K); oświetlenie zmienione wg decyzji inwestora z 2026-12-28 (P-286).
 - **Karta strefy:** [`teren.yaml`](teren.yaml). Geometria i rośliny: model `Srodowisko/narzedzia/ogrod/e6.py`.
 - **Instalacje terenu i połączenia z domem:** [`01_Baza_Domu/instalacje/teren_ogrod.yaml`](../../01_Baza_Domu/instalacje/teren_ogrod.yaml) → kontrole KT-01…KT-16 w [`03_instalacje/wyciag_instalacji.md`](03_instalacje/wyciag_instalacji.md) (generuje `scal_dom.py`).
-- **Tom:** `03_Projekt_Techniczny_Domu/07_Zagospodarowanie_Terenu_i_Ogrod/19_Projekt_Zagospodarowania_Terenu_i_Ogrodu_E6_revK.pdf` (opis + 12 arkuszy), DWG, PDF arkuszy i zestawienia CSV.
+- **Tom:** `03_Projekt_Techniczny_Domu/07_Zagospodarowanie_Terenu_i_Ogrod/19_Projekt_Zagospodarowania_Terenu_i_Ogrodu_E6_revL.pdf` (opis + 12 arkuszy), DWG, PDF arkuszy i zestawienia CSV.
 
 ## Bramki
 - **Bramka 1 — Funkcja 2D (`01_funkcja/`):** E6-01, E6-07 — zaakceptowana.
 - **Bramka 2 — Zieleń, materiały i wizualizacje (`02_zielen/`):** E6-02, E6-04, E6-08…E6-12, 48 wizualizacji — zaakceptowana.
 - **Bramka 3 — Instalacje (`03_instalacje/`):** E6-03, E6-05, E6-06 — do uzgodnień z projektantami.
+
+## Rev. L (2026-12-28, P-286)
+| Było (rev. K) | Jest (rev. L) |
+|---|---|
+| 12 grup ściemnianych, 3 moduły PWM w RG, wzmacniacze przy zasilaczach, sygnał Cat.6 | 10 grup włącz / wyłącz na przekaźnikach RG/IO1; klawisz KL-T na wejściach tego samego modułu |
+| zasilacz 240 W w RG i lokalne 60/40/40/240 W | oprawy 230 V z zasilaczem w środku; 6 małych zasilaczy 24 V (20–40 W) przy taśmach i drzewach: garaż, SL2, SL3, puszka przy W19 |
+| girlanda, 6 reflektorów i 3 grzybki w rabatach | bez girlandy; w 9 miejscach rabat tylko puste rury z pilotem |
+| taśma 24 V w kalenicy szklarni | zwykła oprawa IP65 230 V, włączana z drzewami |
+| dwie belki pergoli razem | PG1 od domu i PG3 od ogrodu osobno |
+
+Nie zrobiono: wizualizacje wieczorne pokazują jeszcze światło rev. K. Modele opraw do wyboru.
 
 ## Rev. K (2026-12-27)
 | Było (rev. J) | Jest (rev. K) | Dlaczego |

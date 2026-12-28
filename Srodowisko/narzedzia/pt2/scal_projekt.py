@@ -223,7 +223,7 @@ def zbiorczy():
     ark = sorted((CEL / "07_Zagospodarowanie_Terenu_i_Ogrod/Arkusze_CAD_PDF").glob("*.pdf"))
     cz = [("Opis domu", [t / "opis.pdf"]), ("Weryfikacja i miejsca do podpisu", [OUT / "06_Zestawienia_i_Kontrola" / f"09_Weryfikacja_i_Miejsca_do_Podpisu_{WYD}.pdf"]), ("Wizualizacje pomieszczeń", [t / "wiz.pdf"])]
     cz += [(a[2], [OUT / a[0] / f"{a[1]}_{WYD}.pdf"]) for a in tomy()]
-    cz += [("Maszynownia 1.14", [OUT / "02_Instalacje_Sanitarne/Maszynownia_1.14_T1.pdf"]), ("Ogród, opis E6 rev. K", ogr), ("Ogród, arkusze", ark), ("Ocena otworów, lista dla konstruktora", [t / "pyt.pdf"])]
+    cz += [("Maszynownia 1.14", [OUT / "02_Instalacje_Sanitarne/Maszynownia_1.14_T1.pdf"]), ("Ogród, opis E6 rev. L", ogr), ("Ogród, arkusze", ark), ("Ocena otworów, lista dla konstruktora", [t / "pyt.pdf"])]
     d, poz, toc, ile = pymupdf.open(), [], [], 0
     for n, (tyt, pliki) in enumerate(cz, 1):
         if not pliki:
@@ -392,7 +392,7 @@ README = f"""# Projekt techniczny domu, wydanie {WYD}
 | [04_SmartHome_i_Teletechnika](04_SmartHome_i_Teletechnika/) | schematy sterowania, konfiguracje ESPHome |
 | [05_Koordynacja_BIM_CAD](05_Koordynacja_BIM_CAD/) | otwory i wzmocnienia, wszystkie arkusze DWG, modele IFC |
 | [06_Zestawienia_i_Kontrola](06_Zestawienia_i_Kontrola/) | **miejsca do podpisu**, zestawienia, koszty, rejestr zmian |
-| [07_Zagospodarowanie_Terenu_i_Ogrod](07_Zagospodarowanie_Terenu_i_Ogrod/) | ogród E6 rev. K |
+| [07_Zagospodarowanie_Terenu_i_Ogrod](07_Zagospodarowanie_Terenu_i_Ogrod/) | ogród E6 rev. L |
 
 **Cały dom w jednym pliku: [{ZBIORCZY}]({ZBIORCZY})**, z klikalnym spisem i zakładkami. Zestawienia kosztów, punktów i obwodów są w XLSX.
 
