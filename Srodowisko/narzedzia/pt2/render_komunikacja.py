@@ -7,13 +7,15 @@ oraz wszystkimi decyzjami inwestora z 26.12.2026 (P-206, P-215, P-227, P-228, P-
   - W suficie GK +2700 mm oprawy podtynkowe dark-light K4b–K4d i podtynkowe czujniki MW2/MW6 (K4a w węźle wejścia +2800 mm natynkowa).
   - Lampka nocna ścienna KN-P2 (+300 mm we wnęce przy gabinecie, 2700 K).
   - Osprzęt podtynkowy Simon 55 Line kaszmir w standardzie 12–15,5 cm od ościeża/narożnika: KL27 (11675), PR2/TS02 (14240), PR28 (15095), GN2, GN60.
-  - Posadzka P1 gres rektyfikowany 120×60 ciepły beż mat R10 (ciągły z 1.01 i 1.10).
+  - Posadzka: deska dębowa P2 w całym holu od portalu x = 11525 (P-315), przed nim gres P1 120×60. Układ desek z komunikacja.py (deski.json).
   - Ściany ciepły tynk/farba NCS S 1502-Y50R (#ECE5DC), drzwi supermat kaszmir z klamkami stal szczotkowana PVD.
   - Przeszklona ścianka loftowa E06 do wiatrołapu 1.01 (z widocznym zaoblonym dębem F2 za szkłem) oraz dębowe schody ZS w tle.
 
 Uruchomienie:
+  PYTHONPATH=Srodowisko/narzedzia python Srodowisko/narzedzia/pt2/komunikacja.py          (zapisuje Srodowisko/_build/komunikacja/deski.json)
   blender -b --factory-startup -P Srodowisko/narzedzia/pt2/render_komunikacja.py -- --s 128 --w 1920
 """
+import json
 import math
 import sys
 from pathlib import Path
@@ -35,6 +37,7 @@ Y_N = -8574       # ściana północna głównego korytarza (pralnia)
 Y_WN_N = -7624    # ściana północna wnęki przy gabinecie 1.04
 X_W = 11525       # granica holu z węzłem wejściowym (portal sufitu GK / E06 / schody)
 X_WN_W = 13915    # zachodnia ściana wnęki przy gabinecie (SW12)
+OBROT_DESKI = 90  # włókna mapy oak_veneer_01 biegną wzdłuż V, deski wzdłuż X
 X_E = 15465       # wschodnia ściana holu (drzwi do łazienki 1.05)
 
 
@@ -165,6 +168,47 @@ def drewno(nazwa, hex_kol, os_="z", szorst=0.40):
     return m.m
 
 
+def deska_p2(nazwa):
+    """Dąb z map Poly Haven CC0 (oak_veneer_01), włókna wzdłuż X; każda deska ma własne przesunięcie i odcień."""
+    m = Mat(nazwa)
+    kat = ROOT / "Srodowisko/biblioteka/zewnetrzne/polyhaven/oak_veneer_01"
+    los = m.n("ShaderNodeObjectInfo")
+    mn = m.n("ShaderNodeVectorMath", operation="SCALE")
+    prz = m.n("ShaderNodeCombineXYZ")
+    for i, w in enumerate((7.31, 13.7, 0.0)):
+        q = m.n("ShaderNodeMath", operation="MULTIPLY")
+        q.inputs[1].default_value = w
+        m.l(los.outputs["Random"], q.inputs[0])
+        m.l(q.outputs[0], prz.inputs[i])
+    geo = m.n("ShaderNodeNewGeometry")
+    dod = m.n("ShaderNodeVectorMath", operation="ADD")
+    m.l(geo.outputs["Position"], dod.inputs[0])
+    m.l(prz.outputs[0], dod.inputs[1])
+    mp = m.n("ShaderNodeMapping")
+    mp.inputs["Rotation"].default_value = (0, 0, math.radians(OBROT_DESKI))
+    mp.inputs["Scale"].default_value = (0.8, 0.8, 0.8)
+    m.l(dod.outputs[0], mp.inputs["Vector"])
+
+    def mapa(typ):
+        t = m.n("ShaderNodeTexImage")
+        t.image = bpy.data.images.load(str(kat / f"oak_veneer_01_{typ}_2k.jpg"), check_existing=True)
+        t.image.colorspace_settings.name = "sRGB" if typ == "diff" else "Non-Color"
+        m.l(mp.outputs[0], t.inputs["Vector"])
+        return t.outputs["Color"]
+
+    ton = m.n("ShaderNodeHueSaturation")
+    ton.inputs["Saturation"].default_value = 0.76
+    odc = m.n("ShaderNodeMapRange", **{"To Min": 0.95, "To Max": 1.22})
+    m.l(los.outputs["Random"], odc.inputs["Value"])
+    m.l(odc.outputs["Result"], ton.inputs["Value"])
+    m.l(mapa("diff"), ton.inputs["Color"])
+    m.l(m.ao(ton.outputs[0], 0.18, 0.24), m.bsdf.inputs["Base Color"])
+    rm = m.n("ShaderNodeMapRange", **{"To Min": 0.36, "To Max": 0.60})
+    m.l(mapa("rough"), rm.inputs["Value"])
+    m.l(rm.outputs["Result"], m.bsdf.inputs["Roughness"])
+    return m.m
+
+
 def tynk(nazwa, hex_kol, szorst=0.72, ao_s=0.16):
     m = Mat(nazwa)
     tc = m.n("ShaderNodeTexCoord")
@@ -248,6 +292,8 @@ def materialy(pora):
     noc = pora == "noc"
     return {
         "gres_p1":   gres_120x60("GresP1_Hol", "DFD6C8", "D6CDBE", "C2B8A9", szorst=0.40),
+        "deska_p2":  deska_p2("P2_DeskaDab"),
+        "fuga_p2":   lakier("FugaDeski", "4A3726", szorst=0.8),
         "sciana":    tynk("ScianaHol_Kaszmir", "ECE5DC", szorst=0.72, ao_s=0.18),
         "sufit":     tynk("SufitMonolit", "F4F1EC", szorst=0.76, ao_s=0.14),
         "cokol":     lakier("CokolKaszmir", "DDD4C8", szorst=0.46),
@@ -296,6 +342,29 @@ def box(name, b, m, bevel=1.2, seg=2):
         bv.segments = seg
         bv.limit_method = "NONE"
     o.data.materials.append(m)
+    return o
+
+
+def deska(name, pts, m, fuga=0.5):
+    """Deska z wielokąta [mm], wierzch na ±0, krawędzie fazowane 0,4 mm."""
+    x, y = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+    bm = bmesh.new()
+    f = bm.faces.new([bm.verts.new(((a - x) * MM, (b - y) * MM, 0)) for a, b in pts])
+    f.normal_update()
+    if f.normal.z < 0:
+        f.normal_flip()
+    bmesh.ops.inset_region(bm, faces=[f], thickness=fuga * MM, depth=0)
+    for e in [q for q in bm.faces if q is not f]:
+        for v in e.verts:
+            if v not in f.verts:
+                v.co.z = -0.8 * MM
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(name, me)
+    o.location = (x * MM, y * MM, 0)
+    o.data.materials.append(m)
+    bpy.context.scene.collection.objects.link(o)
     return o
 
 
@@ -379,8 +448,14 @@ def drzwi_komplet(nm, orient, c0, c1, lico, strona_hol, klamka_przy_c0, M_, wc_l
 
 # ====================================================================== 3. Architektura 1.02 + kontekst 1.01 i 1.10
 def architektura(M_):
-    # Ciągła posadzka P1 120×60 przez cały hol, wiatrołap 1.01, jadalnię 1.10 i wejście
-    box("Posadzka_P1", (5600, -13500, -30, 15800, -4800, 0), M_["gres_p1"], bevel=0)
+    # Gres P1 do portalu, dalej deska P2 (P-315); profil T 25 na dylatacji i pod skrzydłami drzwi
+    box("Posadzka_P1", (5600, -13500, -30, X_W, -4800, 0), M_["gres_p1"], bevel=0)
+    box("Podklad_P2", (X_W, -10100, -30, 15800, -7300, -2), M_["fuga_p2"], bevel=0)
+    P2 = json.loads((ROOT / "Srodowisko/_build/komunikacja/deski.json").read_text("utf8"))
+    for i, pts in enumerate(P2["deski"]):
+        deska(f"P2_{i:02d}", pts, M_["deska_p2"])
+    for i, (x0, y0, x1, y1) in enumerate(P2["profile"]):
+        box(f"Profil_{i}", (x0, y0, -2, x1, y1, 1.5), M_["stal_pvd"], bevel=0)
     # Strop monolityczny +2800 mm (otwór nad schodami pozostawiony otwarty na klatkę — ZERO nakładania!)
     box("Sufit_Hol_i_Jadalnia", (9880, -13500, H, 15800, -4800, H + 180), M_["sufit"], bevel=0)
     box("Sufit_Jadalnia_W", (5600, -13500, H, 9880, -9580, H + 180), M_["sufit"], bevel=0)
@@ -662,7 +737,7 @@ BALANS = {"dzien": (4050, -8), "wieczor": (3350, -16), "noc": (3200, -18)}
 
 KADRY = {
     "01_Hol_Widok_Od_Salonu_Dzien": (
-        (10380, -9220, 1420), (15460, -9080, 1360), 20, "dzien", 0.0,
+        (9650, -9720, 1420), (15460, -9120, 640), 20, "dzien", 0.0,
     ),
     "02_Hol_Widok_Na_Wiatrolap_i_Schody_Dzien": (
         (14250, -9360, 1420), (9800, -8880, 1360), 19, "dzien", 0.0,
@@ -743,7 +818,7 @@ def render(nazwa, spp, szer):
         vs.white_balance_temperature, vs.white_balance_tint = BALANS[pora]
 
     r.image_settings.file_format = "PNG"
-    r.filepath = str(OUT_DIR / f"{nazwa}.png")
+    r.filepath = str((OUT_DIR if szer >= 1920 else ROOT / "Srodowisko/_build/komunikacja") / f"{nazwa}.png")
     bpy.ops.render.render(write_still=True)
     print("RENDER OK:", r.filepath, flush=True)
 

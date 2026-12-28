@@ -2,19 +2,23 @@ pomieszczenie: '1.02'
 nazwa: Komunikacja
 kondygnacja: Parter
 powierzchnia_m2: 6.78  # powierzchnia PB w budynek.yaml
-status: 'ZATWIERDZONY (2026-12-26 — K1 + P-232: sufit GK +2,70 m, łączniki 12–15,5 cm, wszystkie 3 bramki)'
+status: 'ZATWIERDZONY (2026-12-26 — K1 + P-232: sufit GK +2,70 m, łączniki 12–15,5 cm, wszystkie 3 bramki; P-315 podłoga drewniana 2026-12-28 do akceptacji)'
 posadzka:
-  kod: P1
-  mat: gres
+  # P-315 (28.12.2026): drewno w całym holu, od portalu x = 11525 do drzwi pokoi. Rzędy i styki liczy komunikacja.py.
+  kod: P2
+  mat: parkiet
   modul:
-  - 1200
-  - 600
-  fuga: 2
-  kierunek: ciągły z 1.01 i 1.10
+  - 2000
+  - 180
+  fuga: 0
+  kierunek: E-W (wzdłuż korytarza, jak w gabinecie 1.04); granica z P1 na x=11525 (portal, uskok sufitu GK)
   start:
-  - 7950
-  - -13185
-  opis: Gres rektyfikowany 120×60 mat R10 — ciągłość fug z 1.01/1.10
+  - 11525
+  - -9875
+  granica_x: 11525
+  pierwszy_rzad: 124                        # rzędy w drzwiach 1.04 i WC kończą się pełną deską pod skrzydłem
+  szczelina: 10
+  opis: Deska warstwowa dąb 14 mm klejona, jak w salonie 1.09, R≈0,11 m²K/W
 meble: {}
 komunikacja:
   rewizja: K1

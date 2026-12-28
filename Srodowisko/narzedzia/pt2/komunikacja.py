@@ -24,7 +24,8 @@ class Komunikacja:
         zastosuj(self.model)
         self.building = Budynek(self.model)
         self.rooms = self.building.pomieszczenia
-        self.cfg = yaml.safe_load((ROOM / 'pokoj.yaml').read_text('utf8'))['komunikacja']
+        room = yaml.safe_load((ROOM / 'pokoj.yaml').read_text('utf8'))
+        self.cfg, self.floor_cfg = room['komunikacja'], room['posadzka']
         self.limits = yaml.safe_load(REQUIREMENTS.read_text('utf8'))['komunikacja_parteru']
         self.points = json.loads((ROOT / '01_Baza_Domu/instalacje/punkty_parter_baza.json').read_text('utf8'))['punkty']
 
@@ -103,6 +104,75 @@ class Komunikacja:
     def hall_floor(self):
         return self.rooms['1.02']
 
+    # Podłoga drewniana (P-315). Styki z sąsiednimi posadzkami leżą pod zamkniętymi skrzydłami drzwi.
+    FLOOR_DOORS = {'D-1.03': 'N', 'D-1.04': 'N', 'D-1.05': 'E', 'D-1.07': 'S', 'D-WC': 'S'}
+
+    @cached_property
+    def door_joints(self):
+        """{drzwi: (x0, y0, x1, y1)} — pas podłogi holu w ościeżu, do osi zamkniętego skrzydła."""
+        x0, y0, x1, y1 = self.hall_floor.bounds
+        north = {'D-1.03': min(p[1] for p in self.hall_floor.exterior.coords if y0 + 100 < p[1] < y1 - 100), 'D-1.04': y1}
+        out = {}
+        for name, side in self.FLOOR_DOORS.items():
+            o = self.building.otwory[name]
+            (hx, hy), w = o['skrzydlo']['zawias'], o['skrzydlo']['szer']
+            if side == 'E':
+                a = hy - w if hy > (o['rect'][1] + o['rect'][3]) / 2 else hy
+                out[name] = (x1, a, hx + 22, a + w)
+                continue
+            a = hx - w if hx > (o['rect'][0] + o['rect'][2]) / 2 else hx
+            # Skrzydło 44 mm leży po przeciwnej stronie zawiasu niż kierunek otwierania.
+            axis = hy + 22 if o['skrzydlo'].get('kier') == 'S' else hy - 22
+            out[name] = (a, north[name], a + w, axis) if side == 'N' else (a, axis, a + w, y0)
+        return out
+
+    @cached_property
+    def wood_floor(self):
+        """Pole deski: hol ze szczeliną przy ścianach, od połowy dylatacji portalu do osi skrzydeł."""
+        gap, edge = self.floor_cfg['szczelina'], self.floor_cfg['granica_x']
+        core = self.hall_floor.buffer(-gap, join_style='mitre')
+        lap, end = gap + 5, gap / 2                    # zakład na pole holu; deska kończy się przed osią styku
+        parts = [core, box(edge + gap / 2, core.bounds[1], edge + 2 * gap, self._north - gap)]
+        for name, (a, b, c, d) in self.door_joints.items():
+            parts.append({'E': box(a - lap, b + gap, c - end, d - gap), 'N': box(a + gap, b - lap, c - gap, d - end),
+                          'S': box(a + gap, b + end, c - gap, d + lap)}[self.FLOOR_DOORS[name]])
+        return unary_union(parts)
+
+    @property
+    def _north(self):
+        """Lico ściany pralni, północna krawędź wąskiej części holu."""
+        return self.door_joints['D-1.03'][1]
+
+    @cached_property
+    def boards(self):
+        """[(rząd, wielokąt deski)]. Rzędy wzdłuż korytarza, styki czołowe przesunięte o co najmniej 600 mm."""
+        (length, width), gap = self.floor_cfg['modul'], self.floor_cfg['szczelina']
+        edge, y = self.floor_cfg['start'][0] + gap / 2, self.floor_cfg['start'][1]
+        _, bottom, right, top = self.wood_floor.bounds
+        lines = [y + self.floor_cfg['pierwszy_rzad'] - width]
+        while lines[0] > bottom:
+            lines.insert(0, lines[0] - width)
+        while lines[-1] < top:
+            lines.append(lines[-1] + width)
+        out = []
+        for i, (a, b) in enumerate(zip(lines, lines[1:])):
+            xs = [edge - 1, edge + (600, 1300, 2000)[i % 3]]
+            while xs[-1] < right:
+                xs.append(xs[-1] + length)
+            if a >= self._north - gap or b <= y:
+                xs = [edge - 1, right + 1]            # wnęka i ościeża: rzędy krótsze od jednej deski
+            for c, d in zip(xs, xs[1:]):
+                g = self.wood_floor.intersection(box(c, a, d, b))
+                out += [(i, q) for q in getattr(g, 'geoms', [g]) if q.area > 1]
+        return out
+
+    def board_edges(self):
+        """Szerokości skrajnych rzędów: przy ścianie płd., przy ścianie pralni i przy drzwiach gabinetu."""
+        gap, width = self.floor_cfg['szczelina'], self.floor_cfg['modul'][1]
+        first, start = self.floor_cfg['pierwszy_rzad'], self.floor_cfg['start'][1]
+        rest = lambda y: (y - gap - start - first) % width
+        return tuple(round(v) for v in (first, rest(self._north), rest(self.hall_floor.bounds[3])))
+
     def leaf_wc(self, angle=90):
         door = self.building.otwory['D-WC']['skrzydlo']
         return skrzydlo(door['zawias'], door['szer'], 180 - angle, strona=-1)
@@ -162,3 +232,22 @@ def width(space, start, end):
         else:
             high = middle
     return low
+
+
+def export_floor():
+    """Układ desek i profile dla render_komunikacja.py, który działa w Pythonie Blendera."""
+    k = Komunikacja()
+    edge, half = k.floor_cfg['granica_x'], 12.5
+    strips = [(edge - half, k.hall_floor.bounds[1], edge + half, k._north)]
+    for name, (a, b, c, d) in k.door_joints.items():
+        side = k.FLOOR_DOORS[name]
+        y = d if side == 'N' else b
+        strips.append((c - half, b, c + half, d) if side == 'E' else (a, y - half, c, y + half))
+    path = ROOT / 'Srodowisko/_build/komunikacja/deski.json'
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({'deski': [[list(p) for p in g.simplify(.01).exterior.coords[:-1]] for _, g in k.boards], 'profile': strips}), 'utf8')
+    print(path)
+
+
+if __name__ == '__main__':
+    export_floor()
