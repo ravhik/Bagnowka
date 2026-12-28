@@ -8,7 +8,7 @@ const tab = (T, n = MAKS) => ({ value: Array.from({ length: n }, () => new T()) 
 export const U = {
   uLP: tab(THREE.Vector4), uLC: tab(THREE.Vector3), uB0: tab(THREE.Vector3), uB1: tab(THREE.Vector3), uN: { value: 0 },
   uG0: { value: null }, uG1: { value: null }, uGp: v3(), uGr: v3(1, 1, 1), uZen: v3(), uHor: v3(), uZie: v3(), uSr: v3(),
-  uPok: { value: null }, uPc: v3(), uPb0: v3(), uPb1: v3(), uPm: { value: 0 }, uPO: { value: 0 }, uPP: { value: 0 }, uEk: { value: 1 }, uIn: { value: 0 }, uK0: tab(THREE.Vector3, 2), uK1: tab(THREE.Vector3, 2),
+  uPok: { value: null }, uPc: v3(), uPb0: v3(), uPb1: v3(), uPm: { value: 0 }, uPO: { value: 0 }, uPP: { value: 0 }, uEk: { value: 1 }, uIn: { value: 0 }, uLa: { value: 0 }, uK0: tab(THREE.Vector3, 2), uK1: tab(THREE.Vector3, 2), uSl: v3(),
 };
 const PARS = `
 varying vec3 vWP; varying float vFaz;
@@ -35,6 +35,7 @@ const MAPY = `
 #if defined( RE_IndirectDiffuse )
   vec3 wn = transformNormalByInverseViewMatrix( normal, viewMatrix ), wg = normalize( transformNormalByInverseViewMatrix( nonPerturbedNormal, viewMatrix ) );
   vec3 Egi = giE( vWP, wg, wn, 1. ) + uIn * ( .62 + .30 * wn.y + .16 * wn.x ); bool dom3 = wDomu( vWP + wg * .1 );
+  /*LM*/
   irradiance += Egi;
 #endif
 #if defined( USE_ENVMAP ) && defined( RE_IndirectSpecular )
@@ -63,11 +64,21 @@ const MAPY = `
     float nh = max( dot( wn, H_ ), 0. ), nv = max( dot( wn, V_ ), .05 ), dn = nh * nh * ( a2 - 1. ) + 1., gv = .5 / mix( 2. * nl * nv, nl + nv, al );
     vec3 Fs = material.specularColorBlended + ( 1. - material.specularColorBlended ) * pow( 1. - max( dot( V_, H_ ), 0. ), 5. );
     vec3 Ei = uLC[ i ] * ( .12 + .88 * clamp( ( L.y + .1 ) / .75, 0., 1. ) ) * uLP[ i ].w / d2 * nl;
-    reflectedLight.directDiffuse += Ei * material.diffuseContribution * RECIPROCAL_PI;
+    reflectedLight.directDiffuse += Ei * material.diffuseContribution * RECIPROCAL_PI * LMX;
     reflectedLight.directSpecular += Ei * Fs * min( gv * a2 / ( 3.1416 * dn * dn ), 40. );
   }
 #endif`;
 // gres na ścianach łazienek: płytki 120×60 z fugą 2 mm od poziomu posadzki
+// mapa światła z Cycles: RGB niebo (radiancja kopuły 1), A lampy; słońce odbite z sond (kanał alfa uG0), szczegół z mapy normalnych wg kierunku światła sond
+const LMP = { v: '\nattribute vec2 uv1; varying vec2 vLM;', p: '\nvarying vec2 vLM; uniform sampler2D uLm; uniform vec3 uLmM; uniform float uLa; uniform vec3 uSl; float wLM = 0.;', s: `
+  wLM = uIn > .001 ? 0. : uLmM.z > .5 ? smoothstep( 12.7, 13.6, vWP.z ) : 1.;
+`, e: `
+  if ( wLM > 0. ) { vec4 lm_ = texture2D( uLm, vLM ); lm_ *= vec4( lm_.rgb, lm_.a * lm_.a ); vec3 nb = lm_.rgb * uLmM.x; nb = mix( nb, vec3( dot( nb, vec3( .3333 ) ) ), .35 );
+    vec3 ug_ = ( vWP + wg * .2 - uGp ) / uGr; bool ws_ = all( greaterThan( ug_, vec3( 0. ) ) ) && all( lessThan( ug_, vec3( 1. ) ) );
+    vec3 sr_ = uLmM.z > .5 ? mix( uSr, vec3( dot( uSr, vec3( .3333 ) ) ), .55 ) * vec3( 1.04, 1., .95 ) : uSr; vec3 El = PI * ( nb * sr_ + lm_.a * uLmM.y * uLa * vec3( 1., .76, .50 ) ) + ( ws_ ? textureLod( uG0, ug_, 0. ).a : 0. ) * uSl;
+    float r0 = dot( giE( vWP, wg, wg, 1. ), vec3( 1. ) ), r1 = dot( giE( vWP, wg, wn, 1. ), vec3( 1. ) );
+    Egi = mix( Egi, El * clamp( r1 / max( r0, 1e-5 ), .55, 1.6 ), wLM ); }
+` };
 const PLYTKI = `
   float plK = 0., plF = 0.;
   { vec3 p = vWP + normalize( cameraPosition - vWP ) * .06, n = abs( normalize( cross( dFdx( vWP ), dFdy( vWP ) ) ) );
@@ -99,34 +110,38 @@ const bezRect = THREE.ShaderChunk.lights_fragment_begin.replace('RE_Direct_RectA
   'if ( all( greaterThan( vWP, uPb0 ) ) && all( lessThan( vWP, uPb1 ) ) ) { vec3 dd = reflectedLight.directDiffuse; RE_Direct_RectArea( rectAreaLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight ); reflectedLight.directDiffuse = mix( dd, reflectedLight.directDiffuse, .3 ); }');
 if (bezRect === THREE.ShaderChunk.lights_fragment_begin) throw new Error('zmieniony shader świateł three.js');
 
-export function podepnij(m, { mak = 0, rura = null, lisc = false, plytki = false } = {}) {
+export function podepnij(m, { mak = 0, rura = null, lisc = false, plytki = false, gltf = false, lm = null, przeswit = false } = {}) {
   // stałe mieszanie (alfa = 1 dla nieprzezroczystych): przejście w X-Ray nie wymaga nowej kompilacji shaderów
   m.forceSinglePass = true; m.blending = THREE.CustomBlending; m.blendSrc = THREE.SrcAlphaFactor; m.blendDst = THREE.OneMinusSrcAlphaFactor;
   const wl = { uMak: { value: mak } };
+  if (lm) Object.assign(wl, { uLm: { value: lm.t }, uLmM: { value: lm.m }, uLa: U.uLa });
   if (rura) Object.assign(wl, { uTyp: { value: rura.typ }, uKB: { value: new THREE.Color(rura.kol) }, uObr: { value: new THREE.Vector2(rura.op ?? .04, rura.ob ?? .1) } });
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, U, wl);
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; attribute vec4 faz; varying float vFaz;' + (rura ? '\nvarying vec2 vRU;' : ''))
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; attribute vec4 faz; varying float vFaz;' + (rura ? '\nvarying vec2 vRU;' : '') + (lm ? LMP.v : ''))
       .replace('#include <project_vertex>', `#include <project_vertex>
-      ${rura ? 'vRU = uv;' : ''} vFaz = faz.x;
+      ${rura ? 'vRU = uv;' : ''} ${lm ? 'vLM = uv1;' : ''} vFaz = faz.x;
       { vec4 q = vec4(transformed, 1.);
       #ifdef USE_INSTANCING
         q = instanceMatrix * q;
       #endif
       vWP = (modelMatrix * q).xyz; }`);
     let f = s.fragmentShader; const z = (a, b) => { if (!f.includes(a)) throw new Error('brak fragmentu shadera ' + a); f = f.replace(a, () => b); };
-    z('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + PARS + (rura ? RURA.pars : ''));
+    z('#include <lights_physical_pars_fragment>', '#include <lights_physical_pars_fragment>\n' + PARS + (rura ? RURA.pars : '') + (lm ? LMP.p + '\n#define LMX ( 1. - wLM * step( .5, uLmM.z ) )' : '\n#define LMX 1.'));
     z('#include <color_fragment>', '#include <color_fragment>\n' + (plytki ? PLYTKI : '') + '\n if (uMak > 0.) { vec2 q = abs(vViewPosition.z) < 400. ? vWP.xz + vWP.y * .7 : vec2(0.); diffuseColor.rgb *= 1. + uMak * ((sz(q * .55) + sz(q * 1.9 + 7.) * .6 + sz(q * .13 + 3.) * .8) / 1.2 - 1.); }');
-    z('#include <roughnessmap_fragment>', 'float roughnessFactor = roughness;\n#ifdef USE_NORMALMAP\n roughnessFactor *= texture2D(normalMap, vNormalMapUv).b;\n#endif' + (plytki ? '\nroughnessFactor = mix(roughnessFactor, mix(.2 + .1 * sz(vWP.xz * 5. + vWP.y * 4.), .85, plF), plK);' : ''));
+    if (!gltf) z('#include <roughnessmap_fragment>', 'float roughnessFactor = roughness;\n#ifdef USE_NORMALMAP\n roughnessFactor *= texture2D(normalMap, vNormalMapUv).b;\n#endif' + (plytki ? '\nroughnessFactor = mix(roughnessFactor, mix(.2 + .1 * sz(vWP.xz * 5. + vWP.y * 4.), .85, plF), plK);' : ''));
     z('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>' + (rura ? RURA.mat : ''));
     if (lisc) z('#include <normal_fragment_begin>', THREE.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0'));     // liść świeci z obu stron tak samo
-    z('#include <normal_fragment_maps>', (plytki ? NORM.replace('*= normalScale', '*= normalScale * (1. - plK)') : NORM) + (rura ? RURA.norm : ''));
+    if (!gltf) z('#include <normal_fragment_maps>', (plytki ? NORM.replace('*= normalScale', '*= normalScale * (1. - plK)') : NORM) + (rura ? RURA.norm : ''));
     z('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance *= ' + (rura ? 'pasR / uEk;' : '1.;'));
-    z('#include <lights_fragment_begin>', bezRect);
-    z('#include <lights_fragment_maps>', MAPY);
+    let sw = bezRect; const kier = '#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )'; if (!sw.includes(kier)) throw new Error('zmieniony shader świateł three.js');
+    if (lm) sw = LMP.s + sw.replace(kier, 'reflectedLight.directDiffuse *= LMX;\n' + kier).replace('reflectedLight.directDiffuse, .3 )', 'reflectedLight.directDiffuse, .3 * ( 1. - wLM ) )');
+    if (przeswit) { const i = sw.indexOf(kier), re = 'RE_Direct( directLight,', j = sw.indexOf(re, i); sw = sw.slice(0, j) + 'reflectedLight.directDiffuse += directLight.color * vec3( .42, .5, .2 ) * saturate( - dot( geometryNormal, directLight.direction ) ) * material.diffuseContribution * RECIPROCAL_PI; ' + sw.slice(j); }
+    z('#include <lights_fragment_begin>', sw);
+    z('#include <lights_fragment_maps>', MAPY.replace('/*LM*/', () => lm ? LMP.e : ''));
     s.fragmentShader = f;
   };
-  m.customProgramCacheKey = () => 'dom3d' + (rura ? 'r' : '') + (lisc ? 'l' : '') + (plytki ? 'p' : '');
+  m.customProgramCacheKey = () => 'dom3d' + (rura ? 'r' : '') + (lisc ? 'l' : '') + (plytki ? 'p' : '') + (gltf ? 'g' : '') + (lm ? 'm' : '') + (przeswit ? 's' : '');
   return m;
 }
 
@@ -149,11 +164,12 @@ export function globalne(gi, bin) {
       a[0].fill(0); a[1].fill(0);
       const G = gi.godz, w = Array.from({ length: NS }, () => null); w[0] = niebo;
       if (sl && h > G[0] - 1 && h < G.at(-1) + 1) { let i = 0; while (i < G.length - 2 && h > G[i + 1]) i++; const t = Math.min(1, Math.max(0, (h - G[i]) / (G[i + 1] - G[i]))); w[i + 1] = sl.map(v => v * (1 - t)); w[i + 2] = sl.map(v => v * t); }
+      U.uLa.value = lampy[0]; if (sl) { const e = (sl[0] + sl[1] + sl[2]) / 3 || 1; U.uSl.value.fromArray(sl).multiplyScalar(.6 / e).addScalar(.4); }
       if (lampy[0] > .01) w[NS - 2] = Array(3).fill(lampy[0]); if (lampy[1] > .01) w[NS - 1] = Array(3).fill(lampy[1]);
       w.forEach((k, s) => {
         if (!k || k[0] + k[1] + k[2] < 1e-5) return;
         const o = s * 6 * N, [kr, kg, kb] = k.map(v => v * gi.maks[s]), A = a[0], B = a[1], f = 2 / 63;
-        for (let i = 0; i < N; i++) { let r = kw[bin[o + i]] * kr, g = kw[bin[o + N + i]] * kg, b = kw[bin[o + 2 * N + i]] * kb; const e = (r + g + b) / 3, l = e * f, q = i * 4; if (s < NS - 2) { r += (e - r) * .4; g += (e - g) * .4; b += (e - b) * .4; } A[q] += r; A[q + 1] += g; A[q + 2] += b; B[q] += (bin[o + 3 * N + i] - 64) * l; B[q + 1] += (bin[o + 4 * N + i] - 64) * l; B[q + 2] += (bin[o + 5 * N + i] - 64) * l; }
+        for (let i = 0; i < N; i++) { let r = kw[bin[o + i]] * kr, g = kw[bin[o + N + i]] * kg, b = kw[bin[o + 2 * N + i]] * kb; const e = (r + g + b) / 3, l = e * f, q = i * 4; if (s < NS - 2) { r += (e - r) * .4; g += (e - g) * .4; b += (e - b) * .4; } A[q] += r; A[q + 1] += g; A[q + 2] += b; if (s && s < NS - 2) A[q + 3] += e; B[q] += (bin[o + 3 * N + i] - 64) * l; B[q + 1] += (bin[o + 4 * N + i] - 64) * l; B[q + 2] += (bin[o + 5 * N + i] - 64) * l; }
       });
       for (let j = 0; j < 2; j++) { for (let i = 0; i < N * 4; i++) pol[j][i] = hf(a[j][i]); T[j].needsUpdate = true; }
     },

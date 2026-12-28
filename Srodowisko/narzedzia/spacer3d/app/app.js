@@ -10,6 +10,7 @@ import { podepnij, niebo, globalne, wDomu, U, MAKS, BARWA } from './swiatlo.js';
 import { postproces } from './silnik.js';
 import { lampy as zbiorLamp, BEZ_OKIEN } from './lampy.js';
 import { rosliny, runo } from './rosliny.js';
+import { laduj, materialGlb, flora } from './modele.js';
 
 const $ = s => document.querySelector(s), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -94,8 +95,8 @@ function geometria(P, I, kaf, prze, pion) {
   return g;
 }
 
+const zaw = new Map();
 function bryly(bin) {
-  const zaw = new Map();
   for (const p of D.opis) {
     const v = new Uint8Array(p.n * 8), f = new Uint8Array(p.i * 4);
     MeshoptDecoder.decodeVertexBuffer(v, p.n, 8, bin.subarray(p.v[0], p.v[0] + p.v[1]));
@@ -124,11 +125,29 @@ function bryly(bin) {
   }
 }
 
+// Modele z Blendera: zastępują bryły oznaczone w pakuj.mjs; skrzydła ruchome trafiają do istniejących zawiasów
+let FL = null;
+function modele({ W, L }) {
+  const mt = new Map();
+  for (const n of ['salon', 'zewn']) {
+    const S = []; W[n].traverse(o => { if (o.isMesh) S.push(o); });
+    for (const o of S) {
+      const e = o.userData, lm = e.lm ? L[n] : null, kl = [o.material.name, e.w, lm ? n : ''].join('|');
+      if (!mt.has(kl)) { const m = materialGlb(o.material, e.w, lm); mt.set(kl, m); mats.set('glb|' + kl, m); if (/^Dyfuzor LED/.test(m.name)) emis.push([m, 6]); }
+      const el = JSON.parse(e.el).map(([t, i]) => [D.elementy.push([t, n === 'salon' ? '1.09' : null, e.w]) - 1, i]), d = e.dyn && zaw.get(e.dyn + e.k);
+      if (e.dyn && !d) throw new Error('brak zawiasu: ' + e.dyn);
+      o.material = mt.get(kl); o.userData = { w: e.w, k: e.k, el, glb: 1 }; o.receiveShadow = true; o.castShadow = !['podlogi'].includes(e.w) && !o.material.userData.woda && !/^(Tynk|Sufit)/.test(o.material.name);
+      (d ? d.g : scene).attach(o); partie.push(o); klik.push(o);
+      if (!d && !o.material.userData.woda) { const g = new THREE.Mesh(o.geometry, mtG); o.matrixWorld.decompose(g.position, g.quaternion, g.scale); g.renderOrder = -50; g.userData = { wzor: o }; scene.add(g); glebia.push(g); }
+    }
+  }
+}
+
 // Wstępny przebieg głębi: scalone siatki bez koloru rysowane najpierw, żeby drogi shader liczył tylko widoczne piksele
-const glebia = [];
+const glebia = [], mtG = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 });
 function wstepna() {
-  const G = new Map(), mt = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 });
-  for (const m of partie) { const u = m.userData; if (m.parent !== scene || m.material.userData.szklo || u.w in GRUPY) continue; const k = u.w + '|' + u.k; if (!G.has(k)) G.set(k, []); G.get(k).push(m); }
+  const G = new Map(), mt = mtG;
+  for (const m of partie) { const u = m.userData; if (m.userData.glb || m.parent !== scene || m.material.userData.szklo || u.w in GRUPY) continue; const k = u.w + '|' + u.k; if (!G.has(k)) G.set(k, []); G.get(k).push(m); }
   for (const L of G.values()) {
     const P = new Float32Array(L.reduce((s, m) => s + m.geometry.attributes.position.array.length, 0)); let o = 0; for (const m of L) { P.set(m.geometry.attributes.position.array, o); o += m.geometry.attributes.position.array.length; }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); const d = new THREE.Mesh(g, mt); d.renderOrder = -50; d.userData = { wzor: L[0] }; scene.add(d); glebia.push(d);
@@ -297,12 +316,12 @@ function widocznosc() {
   }
   for (const m of mats.values()) {
     const u = m.userData, a = XR.has(u.w) ? stan.xray : u.w === 'ogrod' ? stan.teren : 1;
-    if (u.szklo) {                                                  // wysoka jakość: transmisja światła; niżej: samo odbicie i lekkie przyciemnienie
-      const tr = stan.jakosc === 2 && a > .995 && stopien < 2; if ((m.transmission > 0) !== tr) m.needsUpdate = true;
+    if (u.szklo) {                                                  // samo odbicie i lekkie przyciemnienie
+      const tr = false;      // transmisja three.js rysuje całą scenę drugi raz i rozmywa widok; czysta szyba zespolona: odbicie i lekkie przyciemnienie
       m.transmission = tr ? .9 : 0; m.transparent = !tr; m.opacity = tr ? 1 : .1; m.color.copy(u.kolor); if (!tr) m.color.multiplyScalar(.04);
       m.blendSrc = tr ? THREE.SrcAlphaFactor : THREE.OneFactor; m.blendDst = THREE.OneMinusSrcAlphaFactor; m.envMapIntensity = Math.max(.3, a); continue;
     }
-    const o = a < .6 ? a * a * 1.2 + a * .28 : a, t = a < .995;
+    const o = (a < .6 ? a * a * 1.2 + a * .28 : a) * (u.woda ? .55 : 1), t = a < .995 || u.woda;
     m.transparent = t; m.opacity = o; m.depthWrite = !t;
   }
   const nad = stan.xray < .6 || stan.teren < .6;                 // w X-Ray instalacje rysowane po duchach ścian, żeby nie bladły
@@ -390,7 +409,7 @@ function jasnoscKadru() { let s = 0; cam.getWorldDirection(dJ); for (const d of 
 function celEksp() {
   if (U.uIn.value) return stan.tryb === 'spacer' ? .5 : .6;
   const on = swieci(), w = stan.tryb === 'spacer' && wDomu(cam.position), lo = swieci(pokB && BEZ_OKIEN.has(pokB.id)), E = w ? jasnoscKadru() * (1 + lo) + lo * 1.5 : Ezew + on * .12;
-  return clamp(w ? 1.75 * Math.pow(Math.max(E, 1e-4), -.68) : 1.5 * Math.pow(Math.max(E, 1e-4), -.52), .3, w ? 8 : ciemno > .97 ? 2.4 : 3.6);
+  return clamp(w ? (pokB?.id === '1.09' ? 2.05 : 1.75) * Math.pow(Math.max(E, 1e-4), -.68) : 1.5 * Math.pow(Math.max(E, 1e-4), -.52), .3, w ? 8 : ciemno > .97 ? 2.4 : 3.6);
 }
 function jakosc(q) {
   stan.jakosc = q; stopien = 0; post.jakosc(q);
@@ -454,7 +473,7 @@ function ui() {
   $('#ety').onchange = e => { stan.etyk = e.target.checked; brudne = true; };
   $('#ao').onchange = e => { stan.ao = e.target.checked; brudne = true; };
   $('#kond').onchange = e => { stan.kond = e.target.value; if (stan.kond !== 'all' && stan.tryb !== 'orbit') tryb('orbit'); widocznosc(); };
-  $('#wiek').onchange = e => { stan.wiek = e.target.value; ROS.wiek(stan.wiek); nieb.sun.shadow.needsUpdate = brudne = true; };
+  $('#wiek').onchange = e => { stan.wiek = e.target.value; ROS.wiek(stan.wiek); FL.wiek(stan.wiek); nieb.sun.shadow.needsUpdate = brudne = true; };
   $('#lam').onchange = e => { stan.lampy = e.target.value; ustawCzas(); };
   $('#czas').oninput = e => { stan.czas = +e.target.value; czasB = true; };
   $('#jak').onchange = e => { stan.jakAuto = e.target.value === 'auto'; jakosc(stan.jakAuto ? dobierz() : +e.target.value); };
@@ -545,7 +564,7 @@ function klatka(t) {
   const ce = celEksp(); if (Math.abs(ce - eksp) > ce * .012) { eksp += (ce - eksp) * (1 - Math.exp(-dt * 3.5)); rusz = true; } else eksp = ce;
   if (!rusz) { licz = 0; suma = 0; return; }
   renderer.toneMappingExposure = eksp; U.uEk.value = eksp;
-  wybierzLampy(); RUN.ustaw(cam.position, stan.jakosc);
+  wybierzLampy(); RUN.ustaw(cam.position, stan.jakosc); FL.ustaw(cam.position, stan.jakosc);
   post.rysuj(stan.ao, eksp, stan.tryb === 'spacer' && wDomu(cam.position));
   plan.rys(); rysEtyk();
   suma += dtS;
@@ -553,7 +572,7 @@ function klatka(t) {
     const s = suma / 45; stan.fps = 1 / s; wolno = s > 1 / 54 ? wolno + 1 : 0;
     if (wolno >= 2) {
       wolno = 0;
-      if (stan.jakosc === 2 && stopien < 2) { stopien++; if (stopien === 1) post.msaa(0); else widocznosc(); }
+      if (stan.jakosc === 2 && stopien < 2) { stopien++; post.msaa(stopien === 1 ? 2 : 0); }
       else if (skala > (stan.jakosc ? .72 : .6)) { skala *= .87; rozmiar(); }
       else if (s > 1 / 32 && stan.jakAuto && stan.jakosc) jakosc(stan.jakosc - 1);
     }
@@ -584,8 +603,9 @@ async function start() {
   D.H = new Int16Array((await dane('dh')).buffer);
   await postep('Bryła domu i wyposażenie', .3);
   bryly(await dane('db')); wstepna();
+  await postep('Modele i tekstury', .4); const MO = await laduj(renderer, D.lm); modele(MO);
   await postep('Instalacje', .6); instalacje();
-  await postep('Ogród', .7); ROS = rosliny(D.ogrod); ROS.wiek(stan.wiek); RUN = runo(D.ogrod); scene.add(ROS.grupa, RUN.grupa); lampy();
+  await postep('Ogród', .7); { const g = new THREE.Group(); FL = flora(MO.W.rosliny, D.ogrod, g); ROS = rosliny(D.ogrod, FL.gat); ROS.grupa.add(...g.children); } ROS.wiek(stan.wiek); RUN = runo(D.ogrod); scene.add(ROS.grupa, RUN.grupa); lampy();
   // gres 120×60 na ścianach łazienek wg pokoj.yaml: 1.05 do sufitu GK +2,66, 1.08 do +1,20
   [['1.05', 2.66], ['1.08', 1.2]].forEach(([id, h], i) => { const b = D.pokoje.find(p => p.id === id).b; U.uK0.value[i].set(b[0], -.05, -b[3]); U.uK1.value[i].set(b[2], h, -b[1]); });
   await postep('Materiały', .78); await teksturyGotowe($('#jw').textContent);

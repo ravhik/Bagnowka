@@ -9,7 +9,7 @@ const dom = J('dom.json'), og = J('ogrod.json'), pa = J('paczka.json');
 const r3 = (k, v) => typeof v === 'number' ? Math.round(v * 1e3) / 1e3 : v;
 for (const k of ['el', 'kolizje', 'dzialka', 'sceny']) delete og[k];
 const rury = [...dom.rury, ...og.rury]; delete og.rury;
-const D = { opis: pa.opis, elementy: pa.elementy, okna: pa.okna, gi: J('gi.json'), rury, punkty: dom.punkty, pokoje: dom.pokoje, chod: dom.chod, ogrod: og };
+const D = { opis: pa.opis, elementy: pa.elementy, okna: pa.okna, gi: J('gi.json'), lm: J('paczki.json').lm, rury, punkty: dom.punkty, pokoje: dom.pokoje, chod: dom.chod, ogrod: og };
 const gz = b => gzipSync(b, { level: 9 }).toString('base64');
 // n8ao ma też wariant dla biblioteki „postprocessing”, tu nieużywany: podstawiony pusty moduł
 const bezPP = { name: 'bez-pp', setup(b) { b.onResolve({ filter: /^postprocessing$/ }, () => ({ path: 'pp', namespace: 'pusty' })); b.onLoad({ filter: /.*/, namespace: 'pusty' }, () => ({ contents: 'export class Pass {}' })); } };

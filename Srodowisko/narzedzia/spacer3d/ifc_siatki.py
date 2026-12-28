@@ -12,12 +12,20 @@ import numpy as np
 from wspolne import OUT, ROOT
 
 IFC = ROOT / "03_Projekt_Techniczny_Domu/05_Koordynacja_BIM_CAD/IFC"
+BLD = ROOT / "Srodowisko/_build"
+ROBOCZE = {"Parter": BLD / "parter/18_Modele_i_Pliki_Zrodlowe_PT02/IFC/Bagnowka_PT02.ifc", "Poddasze": BLD / "pd10/IFC/Bagnowka_PD10.ifc"}
+
+
+def zrodlo(nazwa):
+    """Nowszy z dwóch: IFC wydania PT03 albo IFC robocze z ostatniego przeliczenia modelu."""
+    return max((p for p in (IFC / f"{nazwa}.ifc", ROBOCZE[nazwa]) if p.exists()), key=lambda p: p.stat().st_mtime)
 
 
 def licz(nazwa):
-    src, cel = IFC / f"{nazwa}.ifc", OUT / f"{nazwa}.pkl"
+    src, cel = zrodlo(nazwa), OUT / f"{nazwa}.pkl"
     if cel.exists() and cel.stat().st_mtime > src.stat().st_mtime:
         return pickle.loads(cel.read_bytes())
+    print("IFC:", src.relative_to(ROOT))
     f = ifcopenshell.open(str(src))
     st = ifcopenshell.geom.settings()
     st.set("use-world-coords", True)

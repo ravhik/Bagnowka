@@ -9,12 +9,13 @@ await S.ready; await E.ready;
 const B = new URL('../../_build/spacer3d/', import.meta.url);
 const rd = f => fs.readFileSync(new URL(f, B));
 const TEREN = new Set(['laka', 'trawnik', 'kora', 'grys', 'zwir', 'kostka', 'plyty', 'taras', 'koraplac', 'asfalt', 'rozchodnik']);
-const L = [];
+const L = [], ZAST = JSON.parse(rd('pilot.json')).zast;      // bryły zastąpione modelami z Blendera: zostają w scenie do pieczenia sond, znikają z paczki
 let przed = 0;
 for (const src of ['dom', 'ogrod']) {
   const J = JSON.parse(rd(src + '.json')), vb = rd(src + '.v.bin'), fb = rd(src + '.f.bin');
   const V = new Float32Array(vb.buffer.slice(vb.byteOffset, vb.byteOffset + vb.length)), F = new Uint32Array(fb.buffer.slice(fb.byteOffset, fb.byteOffset + fb.length));
-  for (const e of J.el) {
+  const zl = new Set(ZAST[src]);
+  for (const [nr_, e] of J.el.entries()) {
     const m = new Map(), poz = [], ind = [], nr = new Uint32Array(e.v[1]);          // zgrzanie wierzchołków na siatce 1 mm
     for (let i = 0; i < e.v[1]; i++) {
       const o = (e.v[0] + i) * 3, q = [Math.round(V[o] * 1000), Math.round(V[o + 1] * 1000), Math.round(V[o + 2] * 1000)], k = q.join();
@@ -30,7 +31,7 @@ for (const src of ['dom', 'ogrod']) {
     let ob = 0;                                                                        // ściany mają patrzeć na zewnątrz bryły
     for (let t = 0; t < I.length; t += 3) { const [a, b, c] = [I[t] * 3, I[t + 1] * 3, I[t + 2] * 3]; ob += P[a] * (P[b + 1] * P[c + 2] - P[b + 2] * P[c + 1]) - P[a + 1] * (P[b] * P[c + 2] - P[b + 2] * P[c]) + P[a + 2] * (P[b] * P[c + 1] - P[b + 1] * P[c]); }
     if (ob < 0 && !TEREN.has(e.m)) for (let t = 0; t < I.length; t += 3) { const x = I[t + 1]; I[t + 1] = I[t + 2]; I[t + 2] = x; }
-    L.push({ e, P, I });
+    L.push({ e, P, I, zast: zl.has(nr_) });
   }
 }
 // scena do pieczenia: bez szyb i bez skrzydeł drzwi wewnętrznych (pieczone jako otwarte)
@@ -67,7 +68,7 @@ const okna = [], klasa = ({ m, n, w }) => {
 };
 let po = 0, sfaz = 0;
 for (const q of L) {
-  const { e } = q; let { P, I } = q;
+  const { e } = q; let { P, I } = q; if (q.zast) continue;
   const mi = [1e9, 1e9, 1e9], ma = [-1e9, -1e9, -1e9]; for (let i = 0; i < P.length; i++) { mi[i % 3] = Math.min(mi[i % 3], P[i]); ma[i % 3] = Math.max(ma[i % 3], P[i]); }
   const w = ma.map((v, i) => v - mi[i]).sort((a, b) => a - b), b = Math.min(FAZ[e.w] ?? 0, Math.floor(w[0] * .2));
   if (b >= 1 && I.length < 9000 && !TEREN.has(e.m) && e.m !== 'szklo') { const n = I.length; [P, I] = fazuj(P, I, b, zajete); if (I.length > n) sfaz++; }

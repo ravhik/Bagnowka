@@ -1,0 +1,52 @@
+// Surowe GLB z Blendera → GLB do przeglądarki: tekstury KTX2, siatki skwantowane i skompresowane (EXT_meshopt_compression).
+// Obok GLB powstaje ta sama treść jako .js (base64), bo z pliku file:// przeglądarka nie pozwala wczytać danych przez fetch.
+import fs from 'node:fs';
+import os from 'node:os';
+import { createHash } from 'node:crypto';
+import { Worker } from 'node:worker_threads';
+import { fileURLToPath } from 'node:url';
+import { NodeIO, Logger } from '@gltf-transform/core';
+import { ALL_EXTENSIONS, KHRTextureBasisu, EXTMeshoptCompression } from '@gltf-transform/extensions';
+import { dedup, prune, quantize } from '@gltf-transform/functions';
+import { MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer';
+
+const B = new URL('../../_build/spacer3d/', import.meta.url), CEL = new URL('../../../02_Kondygnacje/Spacer_3D/dane/', import.meta.url), KES = new URL('ktx/', B);
+fs.mkdirSync(CEL, { recursive: true }); fs.mkdirSync(KES, { recursive: true });
+await MeshoptEncoder.ready; await MeshoptDecoder.ready;
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
+export const wJs = (nazwa, bajty) => fs.writeFileSync(new URL(nazwa + '.js', CEL), `(window.PACZKI??={})[${JSON.stringify(nazwa)}]="${Buffer.from(bajty).toString('base64')}";`);
+const WYB = process.argv.slice(2), N = WYB.length ? WYB : ['salon', 'zewn', 'rosliny'];
+// barwy z drobnym rysunkiem w 2K, reszta 1K
+const bok = (n, r) => /podloga|kora|gres_taras|stolarka|lamela|druki/.test(n) && r !== 'orm' ? 2048 : 1024;
+const dok = {}, zad = new Map();
+for (const n of N) {
+  const d = dok[n] = (await io.read(fileURLToPath(new URL(`glb/${n}.glb`, B)))).setLogger(new Logger(Logger.Verbosity.ERROR));
+  await d.transform(dedup({ propertyTypes: ['Texture', 'Material', 'Accessor'] }), prune({ keepExtras: true, keepAttributes: true }));
+  for (const m of d.getRoot().listMaterials()) for (const [t, r] of [[m.getBaseColorTexture(), 'kolor'], [m.getNormalTexture(), 'norm'], [m.getMetallicRoughnessTexture(), 'orm']]) {
+    if (!t) continue; const b = bok(t.getName() || '', r), h = createHash('md5').update(t.getImage()).update(r + b + 'v2').digest('hex');
+    if (!zad.has(h)) { const p = fileURLToPath(new URL(h + '.src', KES)), c = fileURLToPath(new URL(h + '.ktx2', KES)); if (!fs.existsSync(c)) fs.writeFileSync(p, t.getImage()); zad.set(h, { plik: p, cel: c, rodzaj: r, bok: b, n: t.getName() }); }
+    t.setExtras({ h });
+  }
+}
+const kol = [...zad.values()].filter(q => !fs.existsSync(q.cel)), t0 = Date.now(); let nast = 0;
+await Promise.all(Array.from({ length: Math.min(kol.length, Math.max(2, os.cpus().length - 4)) }, () => new Promise((ok, zle) => {
+  const w = new Worker(new URL('./ktx.mjs', import.meta.url)), daj = () => nast < kol.length ? w.postMessage({ i: nast, ...kol[nast++] }) : (w.terminate(), ok());
+  w.on('message', daj); w.on('error', zle); daj();
+})));
+for (const q of kol) fs.rmSync(q.plik);
+console.log('KTX2:', zad.size, 'tekstur, nowych', kol.length, ((Date.now() - t0) / 1000).toFixed(1), 's');
+for (const n of N) {
+  const d = dok[n]; d.createExtension(KHRTextureBasisu).setRequired(true);
+  for (const t of d.getRoot().listTextures()) { const { h } = t.getExtras(); t.setImage(new Uint8Array(fs.readFileSync(zad.get(h).cel))).setMimeType('image/ktx2').setURI('').setExtras({}); }
+  await d.transform(quantize({ quantizePosition: 16, quantizeNormal: 10, quantizeTexcoord: 16, quantizeColor: 8 }));
+  d.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.QUANTIZE });
+  const b = await io.writeBinary(d); fs.writeFileSync(new URL(n + '.glb', CEL), b); wJs(n, b);
+  const tx = d.getRoot().listTextures().reduce((s, t) => s + t.getImage().length, 0);
+  console.log(n, (b.length / 1e6).toFixed(1), 'MB, w tym tekstury', (tx / 1e6).toFixed(1));
+}
+for (const [n, f] of [['basis_js', 'basis_transcoder.js'], ['basis_wasm', 'basis_transcoder.wasm']]) wJs(n, fs.readFileSync(new URL('node_modules/three/examples/jsm/libs/basis/' + f, import.meta.url)));
+// mapy światła: E/π, zapis pierwiastkowy, WebP
+const LM = new URL('lm/', B), maks = {};
+if (fs.existsSync(new URL('lm.json', LM))) { const J = JSON.parse(fs.readFileSync(new URL('lm.json', LM))); for (const [k, v] of Object.entries(J)) { maks[k] = v; wJs('lm_' + k, fs.readFileSync(new URL(k + '.webp', LM))); } }
+fs.writeFileSync(new URL('paczki.json', B), JSON.stringify({ lm: maks }));
+console.log('mapy światła:', Object.keys(maks).join(', ') || 'brak');

@@ -56,7 +56,7 @@ export function runo(og) {
   const mat = p => podepnij(new THREE.MeshPhysicalMaterial({ side: THREE.DoubleSide, ...p }), { lisc: true });
   const kam = new THREE.IcosahedronGeometry(1, 1), kp = kam.attributes.position, n0 = {}; for (let i = 0; i < kp.count; i++) { const k = [0, 1, 2].map(j => kp.array[i * 3 + j].toFixed(2)).join(), f = n0[k] ??= .8 + los() * .35; for (let j = 0; j < 3; j++) kp.array[i * 3 + j] *= f; } kam.computeVertexNormals();
   const rodz = [
-    [og.trawnik, zdzbla(15, .022, 1, 1), mat({ color: '#ffffff', roughness: .75 }), 58, 12, (x, y) => { const s = .15 + los() * .13, h = .035 + los() * .045; C.setHSL(.225 + (los() - .5) * .06, .36 + los() * .16, .30 + los() * .16); return M.compose(V(x, -.10, -y), Q.setFromEuler(E.set((los() - .5) * .3, los() * 6.283, (los() - .5) * .3)), V(s, h, s)); }],
+    [og.trawnik, zdzbla(16, .03, .62, 1), mat({ color: '#ffffff', roughness: .7 }), 100, 10, (x, y) => { const s = .11 + los() * .10, h = .045 + los() * .035; C.setHSL(.235 + (los() - .5) * .05, .40 + los() * .14, .20 + los() * .10); return M.compose(V(x, -.10, -y), Q.setFromEuler(E.set((los() - .5) * .3, los() * 6.283, (los() - .5) * .3)), V(s, h, s)); }],
     [og.zwir, kam, mat({ color: '#ffffff', roughness: .82 }), 150, 9, (x, y) => { const s = .009 + los() * los() * .02; C.setHSL(.09, .03 + los() * .1, .42 + los() * .38); return M.compose(V(x, -.095 + s * .25, -y), Q.setFromEuler(E.set(los() * .6, los() * 6.283, los() * .6)), V(s * 1.3, s * .75, s)); }],
   ];
   for (const [R, g, mt, gest, zas, f] of rodz) {
@@ -71,9 +71,10 @@ export function runo(og) {
   return { grupa, pola, ustaw(p, q) { for (const { m, n, c, zas } of pola) { const d = p.distanceTo(c), z = zas * (q === 2 ? 1 : .7), k = q ? Math.min(1, Math.max(0, 1.25 - d / z)) * (q === 2 ? 1 : .45) : 0; m.count = Math.floor(n * k); m.visible = m.count > 0; } } };
 }
 
-export function rosliny(og, lato = true) {
+export function rosliny(og, bez = []) {
   const grupa = new THREE.Group(), lista = [];
-  const m = (par) => podepnij(new THREE.MeshPhysicalMaterial({ roughness: .8, side: THREE.DoubleSide, ...par }), { lisc: !par.normalMap });
+  // wycięcie alfa bez mieszania: półprzezroczysty brzeg liścia pokazywał niebo zza korony
+  const m = (par) => { const q = podepnij(new THREE.MeshPhysicalMaterial({ roughness: .8, side: THREE.DoubleSide, ...par }), { lisc: !par.normalMap }); if (par.alphaTest) q.blending = THREE.NormalBlending; return q; };
   const kora = (t, c = '#ffffff') => m({ color: c, ...mapy(t), roughness: 1 });
   const mL = (kol, typ) => m({ map: lisc(kol, typ), alphaTest: .45 });
   const G = {
@@ -103,7 +104,7 @@ export function rosliny(og, lato = true) {
   };
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler();
   for (const [k, poz] of Object.entries(og.rosliny)) {
-    if (!poz.length || !spec[k]) continue;
+    if (!poz.length || !spec[k] || bez.includes(k)) continue;
     const zm = poz.map(() => [los() * 6.283, .88 + los() * .24]);
     for (const [g, mat] of spec[k]) {
       const i = new THREE.InstancedMesh(g, mat, poz.length);

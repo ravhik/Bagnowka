@@ -7,6 +7,8 @@ PY=../../.venv/Scripts/python.exe
 $PY -X utf8 eksport_ogrod.py
 $PY -X utf8 eksport_dom.py
 $PY -X utf8 kontrola.py
+$PY -X utf8 blender/dane_sceny.py
 node pakuj.mjs
 node pieczenie.mjs
+node paczki.mjs
 node zloz.mjs

@@ -23,3 +23,9 @@
 *.pptx filter=lfs diff=lfs merge=lfs -text
 *.tif filter=lfs diff=lfs merge=lfs -text
 *.tiff filter=lfs diff=lfs merge=lfs -text
+
+# Spacer 3D: modele i paczki danych
+*.glb filter=lfs diff=lfs merge=lfs -text
+*.ktx2 filter=lfs diff=lfs merge=lfs -text
+*.hdr filter=lfs diff=lfs merge=lfs -text
+02_Kondygnacje/Spacer_3D/dane/*.js filter=lfs diff=lfs merge=lfs -text
