@@ -42,7 +42,7 @@
 |---|---|---|---|---|---|
 | `W-1.03` | Wywiew | 50 | 2 szt. | 13000, -7600 | Wywiew pralni nad strefą wilgotną |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. O (1 punkt)
+## 5. Połączenia z terenem i ogrodem — E6 rev. P (1 punkt)
 > Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
 
 | ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |

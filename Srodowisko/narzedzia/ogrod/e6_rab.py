@@ -145,7 +145,7 @@ def sheet_09():
     s.vdim(-.18, 0, 2.1, "2,10")
     s.line((0, -1.15), (0, 2.15), "W_OGR_FAKT", linetype="PHANTOM", ltscale=S * .1)
     Ps = Y.placer(msp, sh, 446, 240, 584, 392)
-    for t, u, zz, pr in (("granica", 0, 2.10, [(-1, 0), (1, 0), (-1, 1)]), ("żywopłot w trapezie: dół szerszy o 12 cm", .9, 1.95, [(1, 1), (1, 0)]), ("wykop 0,6 × 0,5 m: ziemia z kompostem", .8, -.40, [(1, -1), (1, 0)]), ("2 linie kroplujące S5", .93, -.05, [(1, -1)]),
+    for t, u, zz, pr in (("granica", 0, 2.10, [(-1, 0), (1, 0), (-1, 1)]), ("żywopłot w trapezie: dół szerszy o 12 cm", .9, 1.95, [(1, 1), (1, 0)]), ("wykop 0,6 × 0,5 m: ziemia z kompostem", .8, -.40, [(1, -1), (1, 0)]), ("2 linie kroplujące S4", .93, -.05, [(1, -1)]),
                          ("'Limelight' ścinana w III — wtedy dojście do żywopłotu", 2.1, 1.6, [(1, 1), (0, 1)]), ("szałwia ≥ 10 h słońca", 2.8, .5, [(1, 1), (0, 1)]), ("stopa prefabrykatu L, 0,98 m pod ziemią", .6, -1.0, [(1, 0), (1, 1)])):
         lab(msp, Ps, S, [(t, 1.5, "OPIS-W")], s.p(u, zz), prefer=pr)
     sh.t("PRZEKRÓJ przez hortensje (x 10,45), skala ok. 1:26", 446, 387, 2.4, "S-OPISY", "OPIS-B")
@@ -282,7 +282,7 @@ def sheet_10():
     vg = dict((r[0], r) for r in SUN.veg_check())["plac zabaw (cień pożądany)"]
     rows = [("strefy wieży i huśtawki w obrysie kory", "tak", "OK" if pl[0][1] and pl[1][1] else "NIE"), ("pnie brzóz ↔ strefa huśtawki", f"{fz(dt)} m", "OK" if dt > .1 else "NIE"),
             ("żywopłot ↔ strefa huśtawki", f"{fz(G.HEDGE_POLY.distance(G.EQUIP[2][2]) / 1000)} m", "OK"), ("pnie brzóz ↔ sonda SG1", f"{fz(prb, 1)} m (≥ 4)", "OK" if prb >= 4 else "NIE"),
-            ("pnie brzóz ↔ lico żywopłotu", f"{fz(min(Point(p).distance(G.HEDGE_POLY) for p in B.values()) / 1000)} m", "OK, wspólne S5"),
+            ("pnie brzóz ↔ lico żywopłotu", f"{fz(min(Point(p).distance(G.HEDGE_POLY) for p in B.values()) / 1000)} m", "OK, wspólne S4"),
             ("pełne słońce na placu po 5 / 10 / 20 latach", f"{fz(vg[1][1], 0)} / {fz(vg[1][2], 0)} / {fz(vg[1][3], 0)} h", "cień rośnie"),
             ("misa ogniowa ↔ pień / brzeg korony po 20 latach", f"{fz(fire[0], 1)} / {fz(fire[0] - h(20)[1] / 2, 1)} m", "podkrzesać"),
             ("misa ogniowa ↔ dom / granica / żywopłot", f"{fz(fire[1], 1)} / {fz(fire[2], 1)} / {fz(Point(G.FIRE_C).distance(G.HEDGE_POLY) / 1000, 1)} m", "OK")]

@@ -52,7 +52,7 @@ RAY = 800.0           # mm — długość sprawdzanego odcinka przepustu od lica
 REZERWA_MIN = 20.0    # % — standardy.yaml, zasady_stale: „rezerwa wyjść modułów >= 20%” (P-285)
 BRAMKI = {"01_funkcja": ("E6-01", "E6-07"),
           "02_zielen": ("E6-02", "E6-04", "E6-08", "E6-09", "E6-10", "E6-11", "E6-12"),
-          "03_instalacje": ("E6-03", "E6-05", "E6-06")}
+          "03_instalacje": ("E6-03", "E6-05", "E6-06", "E6-13")}
 
 
 def _yaml(p):
@@ -115,7 +115,7 @@ def model():
     pr, pp = G.probe_check()
     return dict(G=G, O=O, pts=pts, lamps={l["id"]: l for l in O.PTS}, cables=G.CABLES, trench=G.trench_len,
                 groups=O.GROUPS, gpower=O.group_power(), min_scene=min_sc, sections={r["sec"]: r for r in secs},
-                probes=pr, probe_pairs=pp, studnia=G.well_check(), trasy=N.kontrola_rur(), well=N.WELL_Q, bld=G.BLD, acz=G.ACZ.bounds, slupki=G.SLUPKI,
+                probes=pr, probe_pairs=pp, studnia=G.well_check(), trasy=N.kontrola_rur() + [f"{h['id']} leje na nawierzchnię" for h in hs if not N.allowed(h)], well=N.WELL_Q, bld=G.BLD, acz=G.ACZ.bounds, slupki=G.SLUPKI,
                 kable230={r["kabel"]: r for r in O.zasilanie_230v()}, zasilacze={z["zasilacz"]: z for z in O.zasilacze()}, wyj=O.WYJ,
                 klawisz=O.KLAWISZ, rho=O.RHO, du_max=O.DU_MAX, zero=G.ZERO, rev=G.REV)
 
@@ -268,7 +268,7 @@ def kontrole(T, M=None):
     pmax = max(v["p"] for v in W["nawadnianie"].values())
     pomp = W["pompa_DZ-P"]
     pok = qmax <= pomp["q_m3h"] and pmax <= pomp["p_bar"]
-    add("KT-02", "Nawadnianie: sekcje bazy = model; największa sekcja w zasięgu pompy DZ-P; odległości studni; pętle poza podjazdem", "OK" if not zle and pok else "NIE",
+    add("KT-02", "Nawadnianie: sekcje bazy = model; największa sekcja w zasięgu pompy DZ-P; odległości studni; rury poza podjazdem, zasięgi poza nawierzchnią", "OK" if not zle and pok else "NIE",
         ("; ".join(zle) + " " if zle else "") + f"{len(W['nawadnianie'])} sekcji; max {_n(qmax, 2)} m³/h przy {_n(pmax)} bar ≤ pompa {_n(pomp['q_m3h'])} m³/h / {_n(pomp['p_bar'])} bar"
         + ("" if pok else " — PRZEKROCZONE"), "projektant IS (dobór pompy)" if not pok or zle else "—")
 

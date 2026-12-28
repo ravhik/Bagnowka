@@ -66,7 +66,7 @@ Razem **4071 W**. Odcinki od szafki i podział stref wg [IS-1.14](IS-1.14_T1.pdf
 |---|---|---|---|---|---|
 | `W-1.14` | Wywiew | 30 | 1 szt. | 3000, -8000 | Wywiew kotłowni / techniki |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. O (2 punkty)
+## 5. Połączenia z terenem i ogrodem — E6 rev. P (2 punkty)
 > Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
 
 | ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |

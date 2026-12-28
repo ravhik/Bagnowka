@@ -118,7 +118,7 @@ PSEUDO = {"OPIS": ("OPIS", 1.0), "OPIS-B": ("OPIS-B", 1.0), "OPIS-W": ("OPIS", 0
 
 
 # rev. K: pismo na wydruku ≥ 1,8 mm (standard.yaml). Arkusze gęste drukowane 2 × większe (A0, skala 1:50 zamiast 1:100); na pozostałych najmniejsze napisy podniesione do 1,8 mm.
-DRUK_A0 = ("E6-01", "E6-02", "E6-03", "E6-04", "E6-05", "E6-06", "E6-07")
+DRUK_A0 = ("E6-01", "E6-02", "E6-03", "E6-04", "E6-05", "E6-06", "E6-07", "E6-13")
 _PISMO = {"S": 0.0}                       # skala arkusza, na którym obowiązuje podnoszenie pisma (0 — bez zmian)
 
 

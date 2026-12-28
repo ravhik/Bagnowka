@@ -155,7 +155,10 @@ class Zone:
 
     def nets(self, drip=True, lamps=True):
         if drip:
-            for k in ("S3", "S4", "S5", "S6"):
+            for q in N.kroplowanie():
+                for l in q["linie"] + q["slepe"]:
+                    self.line(l.coords, "W_OGR_FAKT", true_color=tc(PL.SEC_LINE[q["sec"]]), lineweight=13)
+            for k in ("S3", "S4", "S6"):
                 for path in N.mains()[k]:
                     self.line(path, "W_OGR_FAKT", true_color=tc(PL.SEC_LINE[k]), lineweight=25, linetype="DASHDOT", ltscale=PL.S * .15)
         for k, path in G.CABLES.items():

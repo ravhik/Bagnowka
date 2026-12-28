@@ -131,7 +131,7 @@ technika_t1:
       - [B10, 'A2', 'RG PS24, DC-UPS', 12]
       - [B09, 'R12', 'RA PWM2, DC-UPS, SPD (bez 2. SW-DIN)', 15]
       - [B08, 'R11', 'RA PWM1, PS24-RA, ochrona 24 V', 17]
-      - [B07, 'A3 A4', 'RG IO2 (NAW1–7, strefy LS01), wspólny SW-DIN', 18]
+      - [B07, 'A3 A4', 'RG IO2 (NAW1–6, strefy LS01), wspólny SW-DIN', 18]
       - [B06, 'A1', 'RG IO1 (WM, ZN, DZ-P, studnia), TR-NAW', 16]
       - [B05, 'R10 DIM34', 'Rząd wolny (RA IO2 i DIM4 usunięte, P-285)', 0]
       - [B04, 'R9', 'RA IO1, DIM1–3', 18]

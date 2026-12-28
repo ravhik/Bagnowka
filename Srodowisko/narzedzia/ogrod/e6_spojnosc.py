@@ -65,9 +65,9 @@ def main():
     s = G.summary()
     ck("kontrole K12, taras, wejście, plac, sondy bez wyników negatywnych", not [x for x in s["k12"] if "PRZENIE" in x[3] or "KOLIZJA" in x[3] or "WĄSKO" in x[3]] and all(x[3] for x in s["layout"]) and all(x[3] for x in s["entry"])
        and all(x[1] for x in s["play"][0]) and all(x[4] for x in s["probes"][0]))
-    for nm in ("E6-01", "E6-02", "E6-03", "E6-04", "E6-05", "E6-06", "E6-07", "E6-08", "E6-09", "E6-10", "E6-11", "E6-12"):
+    for nm in ("E6-01", "E6-02", "E6-03", "E6-04", "E6-05", "E6-06", "E6-07", "E6-08", "E6-09", "E6-10", "E6-11", "E6-12", "E6-13"):
         t = dxf(nm)
-        old = [w for w in ("Fastigiata", "trzcinnik", "bodziszek", "trzęślic", "4 sekcje", "Ø 1,4", "inorośl", "Lamarcka", "ostnic", "Ostnic", "E6-13", "E6-14") if w in t and nm not in ("E6-08", "E6-07", "E6-09")] + [w for w in ("maliny", "Polka", "2,4 × 2,4", "borówki (jesienią") if w in t and not (nm == "E6-08" and w[0] == "2")]
+        old = [w for w in ("Fastigiata", "trzcinnik", "bodziszek", "trzęślic", "4 sekcje", "Ø 1,4", "inorośl", "Lamarcka", "ostnic", "Ostnic", "E6-14") if w in t and nm not in ("E6-08", "E6-07", "E6-09")] + [w for w in ("maliny", "Polka", "2,4 × 2,4", "borówki (jesienią") if w in t and not (nm == "E6-08" and w[0] == "2")]
         if old or f"E6 rev. {G.REV}" not in t:
             ck(f"{nm}: resztki po rev. G", False, str(old))
     print("wynik:", "wszystko zgodne" if all(res) else f"{res.count(False)} niezgodności")

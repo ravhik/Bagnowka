@@ -71,9 +71,9 @@ elektryka:
     DZ-L:  {rodzaj: sonda poziomu wody w zbiorniku, xy: [15900, -27900], model: EPTS:DZ-P, obwod: —, sterowanie: "RG/IO1, drugie wejście ADC 0–10 V", kabel: "C317 (wolne pary)", rejestr: WE-E6-39, opis: "hydrostatyczna, 0–2,5 m słupa wody, przetwornik 0–10 V, 24 V; poziom w % na tablecie i w telefonie (P-308)"}
     ST-P:  {rodzaj: pompa głębinowa w studni, xy: [17300, -29450], model: EPTS:ST, obwod: RG-Q43, sterowanie: "RG/IO1.DO12 podaje zasilanie przez stycznik (tylko w sezonie); start i stop robi sterownik ciśnieniowy w komorze NAW z ochroną przed suchobiegiem", kabel: "C501 ok. 53 m, YKY 3×4", rejestr: WE-E6-63,
             opis: "230 V, do 1,1 kW; ok. 2 m³/h przy 3 bar na kranie; wysokość podnoszenia dobrać po wykonaniu studni (założenie: lustro przy pompowaniu do 20 m)"}
-    NAW:   {rodzaj: komora NAW — elektrozawory nawadniania, xy: [15750, -25750], model: EPTS, obwod: RG-Q18, sterowanie: "RG/IO2.DO11–DO16 i DO23 przez TR-NAW 24 V AC; zawór dolewki ZN: RG/IO1.DO03 przez przekaźnik", kabel: "C318 YKY 12×1,5 ok. 45 m (8 zaworów, wspólna, 3 wolne)", rev2: [NAW], rejestr: WE-E6-40,
-            opis: "7 sekcji (rev2: 8); komora 80 × 120 w żwirze przy szklarni, opis w wod_kan.punkty.NAW"}
-    GRUNT: {rodzaj: czujnik wilgotności gruntu, xy: [9900, -20400], model: EPTS, obwod: —, sterowanie: "RG/IO1.DI08 — blokada S1–S5 i S7 w ESPHome RG; S6 (szklarnia, skrzynie) bez blokady (P-306)", kabel: C319, rev2: [GRUNT], rejestr: WE-E6-41,
+    NAW:   {rodzaj: komora NAW — elektrozawory nawadniania, xy: [15750, -25750], model: EPTS, obwod: RG-Q18, sterowanie: "RG/IO2.DO11–DO16 przez TR-NAW 24 V AC; zawór dolewki ZN: RG/IO1.DO03 przez przekaźnik", kabel: "C318 YKY 12×1,5 ok. 45 m (7 zaworów, wspólna, 4 wolne)", rev2: [NAW], rejestr: WE-E6-40,
+            opis: "6 sekcji (rev2: 8); komora 80 × 120 w żwirze przy szklarni, opis w wod_kan.punkty.NAW"}
+    GRUNT: {rodzaj: czujnik wilgotności gruntu, xy: [9900, -20400], model: EPTS, obwod: —, sterowanie: "RG/IO1.DI08 — blokada S1–S5 w ESPHome RG; S6 (szklarnia, skrzynie) bez blokady (P-306)", kabel: C319, rev2: [GRUNT], rejestr: WE-E6-41,
             opis: "środek trawnika głównego, wzdłuż trasy kabli, poza słońcem odbitym od szyb"}
   trasy_kablowe:   # rury osłonowe DVK w jednym wykopie, głęb. 0,7–0,8 m; start — przejście przez ścianę domu albo odgałęzienie
     K-Z:    {start: [-340, -6500], pom: '1.15', przepust: true, dl_m: 10.5, do: [SL1, ROB], rejestr: WE-E6-57, opis: "z RG przez ścianę zach. garażu — przepust zbiorczy na y −6,50 (rev. H: y −7,00 na styku SZ9 i SW01c), wzdłuż rabaty zach. do słupka SL1; w tym samym przepuście K-SL3 i kabel K23-ZACH"}
@@ -178,7 +178,6 @@ elektryka:
       DO14: {rev2: NAW4, e6: "sekcja S4 (dawniej RG/IO3.DO04)"}
       DO15: {rev2: NAW5, e6: "sekcja S5 (dawniej RG/IO3.DO05)"}
       DO16: {rev2: NAW6, e6: "sekcja S6 (dawniej RG/IO3.DO06)"}
-      DO23: {rev2: —, e6: "sekcja S7 (P-312)"}
 
 # ------------------------------------------------------------------------------------------------ WOD-KAN I NAWADNIANIE
 wod_kan:
@@ -188,7 +187,7 @@ wod_kan:
     SO:     {rodzaj: studzienka z zaworem odcinającym i spustem, xy: [400, -10120], model: SO, rejestr: WS-E6-07, opis: "odcięcie i spust linii do ZO2 (pod chodnikiem x −0,80)"}
     ZO2:    {rodzaj: kran ogrodowy — wodociąg, xy: [100, -13610], model: ZO, rejestr: WS-E6-09, opis: "w słupku SL3 przy grillu; także napełnianie jacuzzi; za podlicznikiem ogrodowym WM-OG, tak jak kran ZG-BR w garażu"}
     ZO3:    {rodzaj: kran ogrodowy — studnia (pompa ST-P), xy: [15500, -26750], model: ZO, rejestr: WS-E6-10, opis: "w słupku SL4 przy szklarni; tabliczka „woda nie do picia”"}
-    NAW:    {rodzaj: komora wody ogrodowej, xy: [15750, -25750], model: NAW, rejestr: WS-E6-11, opis: "80 × 120 cm, gł. 90, dno ze żwiru (woda ze spustów wsiąka), pokrywa dwuczęściowa. Nawadnianie: filtr dyskowy 120 mesh z manometrem przed i za, naczynie 24 l, belka 7 zaworów 24 V AC, regulator 1,5 bar dla S3–S6. Studnia: filtr osadnikowy z płukaniem, sterownik ciśnieniowy, naczynie 24 l, zawór dolewki ZN 24 V AC z zaworem dławiącym, wyjście na ZO3. Dwa przyłącza sprężarki i spusty na zimę"}
+    NAW:    {rodzaj: komora wody ogrodowej, xy: [15750, -25750], model: NAW, rejestr: WS-E6-11, opis: "80 × 120 cm, gł. 90, dno ze żwiru (woda ze spustów wsiąka), pokrywa dwuczęściowa. Nawadnianie: filtr dyskowy 120 mesh z manometrem przed i za, naczynie 24 l, belka 6 zaworów 24 V AC, regulator 1,5 bar dla S3, S4 i S6. Studnia: filtr osadnikowy z płukaniem, sterownik ciśnieniowy, naczynie 24 l, zawór dolewki ZN 24 V AC z zaworem dławiącym, wyjście na ZO3. Dwa przyłącza sprężarki i spusty na zimę"}
     ST:     {rodzaj: studnia wiercona, xy: [17300, -29450], model: ST, rejestr: WS-E6-62, opis: "w żwirowej ścieżce warzywnika, właz Ø 60 w poziomie terenu; głębokość i wydajność ustala hydrogeolog (założenie: do 30 m, co najmniej 1,5 m³/h); 7 m od najbliższej sondy pompy ciepła, 31 m od szamba. Wiercić przed zbiornikiem i szklarnią"}
     ZD:     {rodzaj: zbiornik deszczówki 5 m³, xy: [15900, -27900], model: ZD_C, rejestr: WS-E6-03, opis: "Ø 2,2 m, właz w pasie żwirowym przy szklarni; pompa DZ-P, sonda DZ-L, pływak DZ-S; filtr koszowy na wlocie deszczówki; dolewka ze studni przez ZN z wylotem w szyjce nad P153,40; przelew do RZ"}
     RZ:     {rodzaj: skrzynki rozsączające 9,0 × 2,0 × 0,42 m, xy: [9100, -27500], model: CRATES, rejestr: WS-E6-05, opis: "pod trawnikiem, pojemność 7,2 m³ (P-305, dawniej ok. 1,2 m³); dno P152,81 = 0,41 m nad wysoką wodą gruntową, wierzch P153,23; odpowietrzenie; nadmiar wypływa kratką w trawniku przy zbiorniku ZD, nie przy domu"}
@@ -198,14 +197,13 @@ wod_kan:
   kanalizacja_deszczowa: {kolektory: "2 × Ø160, spadek 1 %", dlugosc_m: 100.2, rury_spustowe: [RS1, RS2, RS3, RS4, RS5, RS6, RS7, RS8, RS9, RS10], rejestr: [WS-E6-04, WS-E6-12],
                           opis: "wschodni (RS2, RS10, RS4, RS5, RS6) i zachodni (RS1, RS3, RS7–RS9, pergola); start P153,45, wlot do ZD P152,98; PE zgrzewana przy drzewach bliżej niż 2,5 m"}
   linia_ogrodowa_m: 5.8
-  nawadnianie:   # sekcje E6 w zamkniętych pętlach (P-309); różnica ciśnienia między zraszaczami jednej sekcji do 0,01 bar, żadna rura pod podjazdem (P-312); (e6_naw.sections); przepływ [m³/h], ciśnienie wymagane [bar]
-    S1: {zakres: "pas przy garażu i zachodnia połowa ogrodu", rodzaj: 13 zraszaczy, q: 1.35, p: 3.9}
-    S2: {zakres: wschodnia połowa ogrodu, rodzaj: 8 zraszaczy, q: 1.36, p: 3.9}
-    S7: {zakres: trawnik frontowy i pas przy sypialni, rodzaj: 14 zraszaczy, q: 0.99, p: 3.9}
-    S3: {zakres: rabaty, rodzaj: linia kroplująca, q: 1.02, p: 2.5}
-    S4: {zakres: rośliny sucholubne, rodzaj: linia kroplująca, q: 0.08, p: 2.5, uwaga: "zawsze razem z S5"}
-    S5: {zakres: drzewa i żywopłot, rodzaj: pętle i linie kroplujące, q: 0.51, p: 2.5}
-    S6: {zakres: jadalne, rodzaj: linia kroplująca, q: 0.31, p: 2.5, uwaga: "poniżej 0,4 m³/h: naczynie przeponowe 24 l przy pompie; bez blokady GRUNT i deszczu"}
+  nawadnianie:   # trawnik w zamkniętych pętlach (P-309), rabaty w zamkniętych rusztach (P-314); różnica ciśnienia między zraszaczami jednej sekcji do 0,01 bar, żadna rura pod podjazdem (P-312); (e6_naw.sections); przepływ [m³/h], ciśnienie wymagane [bar]
+    S1: {zakres: "trawnik: pas przy garażu i zachodnia połowa ogrodu", rodzaj: 20 zraszaczy, q: 1.43, p: 3.9}
+    S2: {zakres: "trawnik: wschodnia połowa ogrodu", rodzaj: 9 zraszaczy, q: 1.06, p: 3.9}
+    S3: {zakres: rabaty wschodnie i frontowe, rodzaj: linia kroplująca, q: 0.81, p: 2.5}
+    S4: {zakres: "rabaty zachodnie, południowe i przy kuchni, żywopłot", rodzaj: linia kroplująca, q: 0.88, p: 2.5}
+    S5: {zakres: "trawnik: front i pas przy sypialni", rodzaj: 17 zraszaczy, q: 1.20, p: 3.9}
+    S6: {zakres: jadalne, rodzaj: linia kroplująca, q: 0.37, p: 2.5, uwaga: "poniżej 0,4 m³/h: naczynie przeponowe 24 l przy pompie; bez blokady GRUNT i deszczu"}
   pompa_DZ-P: {q_m3h: 1.8, p_bar: 4.5, naczynie_l: 24, zrodlo: WS-E6-15}
   studnia: {glebokosc_max_m: 30, pobor_max_m3_doba: 4, zrodlo: "zwykłe korzystanie z wód: średniorocznie do 5 m³ na dobę, studnia do 30 m (Prawo wodne art. 33 i 395); podlewanie ogrodu potwierdzić w Wodach Polskich"}
   program_wody:                # P-308: w module RG, bez HA i sieci; HA dodaje prognozę deszczu; progi to założenia do nastawienia
@@ -213,7 +211,7 @@ wod_kan:
     - "Harmonogram 3:30 zapisany w module. Bez godziny z sieci sekcje nie startują same, można je włączyć z tabletu."
     - "Uzupełnianie ze studni: o każdej porze, gdy podlewanie nie jest wstrzymane, a w zbiorniku jest mniej niż 2,5 m³. Stop przy 2,8 m³: reszta zbiornika czeka na deszcz."
     - "Stop uzupełniania także od pływaka DZ-S, po 5 h i po 4 m³ na dobę i gdy poziom nie rośnie przez 15 min (sucha studnia, zatkany filtr); potem powiadomienie. Bez odczytu sondy nie ma uzupełniania."
-    - "Dni: jednego dnia S1 i S3, drugiego S2 i S7; S5 dwa razy w tygodniu, S4 raz razem z S5, S6 codziennie. Najwięcej ok. 3 m³ na dobę; studnia 0,5 m³/h wystarcza (P-312)."
+    - "Dni: jednego dnia S1 i S3, drugiego S2, S4 i S5; S6 codziennie. Najwięcej ok. 2,4 m³ na dobę; studnia 0,5 m³/h wystarcza (P-314)."
     - "Studnia zawiodła: wąż z kranu ZO2 do szyjki zbiornika, wylot nad najwyższym poziomem wody. Stałej rury z domu nie ma (P-313)."
     - "Pompa w zbiorniku pracuje dłużej niż 3 h bez otwartej sekcji (wyciek): stop i powiadomienie."
   serwis:                      # P-308

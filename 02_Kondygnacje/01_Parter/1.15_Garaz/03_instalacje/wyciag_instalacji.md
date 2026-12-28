@@ -48,7 +48,7 @@
 ## 4. Wentylacja / Rekuperacja (0 punktów)
 _Brak punktów wentylacyjnych._
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. O (5 punktów)
+## 5. Połączenia z terenem i ogrodem — E6 rev. P (5 punktów)
 > Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
 
 | ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |

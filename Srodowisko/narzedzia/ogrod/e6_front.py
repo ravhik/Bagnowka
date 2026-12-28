@@ -190,7 +190,7 @@ def sheet_08():
                 "ma prawie pełne słońce. Wyjątek to dziedziniec przy ścianie garażu: średnio ok. 3–5 h w lecie, jesienią prawie nic — dlatego tam rośnie śmiałek, a nie lawenda.", x, y - 1.5, 1.9, 236, "S-OPISY") - 1.5
     y = PL.table(sh, x, y - 1, [("W rev. J", 70), ("Teraz", 78), ("Dlaczego", 90)], OUT_PLAN, h=1.95, title="CO SIĘ ZMIENIŁO OD REV. J")
     y = PL.table(sh, x, y - 3, [("Dwie strefy wody", 238)], [
-        ("Wilgotna (linia kroplująca S3): hortensje, śmiałek, lilaki; przy kosodrzewinach co drugi emiter zaślepiony. Drzewa: osobne pętle S5, rzadko i długo.",),
+        ("Wilgotna (linia kroplująca S3): hortensje, śmiałek, lilaki; przy kosodrzewinach co drugi emiter zaślepiony. Przy drzewie linia rozchodzi się w pętlę.",),
         ("Sucha (bez podlewania): lawenda wzdłuż podjazdu. Te dwie grupy są rozdzielone — to najczęstszy błąd przy łączeniu lawendy z hortensjami.",)], h=1.95, title="PODLEWANIE")
     y = PL.table(sh, x, y - 3, [("Dalej od rur i zbiornika", 238)], [
         ("Graby F2 i F3: 1,12 m od granicy, F3 1,54 m od zbiornika szczelnego (zbiornik monolityczny, bez bariery). Między hortensjami a grabem F3 zostaje 2,0 m na wąż wozu asenizacyjnego.",),
