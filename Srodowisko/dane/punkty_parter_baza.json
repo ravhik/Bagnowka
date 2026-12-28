@@ -4424,20 +4424,6 @@
       "R-AUT",
       "P-287",
       "Temperaturę wnęki sprawdzić w karcie wkładu przed zakupem profilu; ściemniany ze scenami salonu"
-    ],
-    "KOM-R": [
-      "1.09",
-      "G",
-      13445,
-      -13950,
-      300,
-      "własny regulator kominka, bez boneIO",
-      "RA-Q04",
-      "C488",
-      "Wypust 230 V i puszka regulatora powietrza kominka, dostęp przez szafkę RTV",
-      "R-AUT",
-      "P-287",
-      "C489: rura Ø32 do przepustnicy na przewodzie powietrza Ø120."
     ]
   },
   "oprawy": {

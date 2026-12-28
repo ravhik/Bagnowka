@@ -2,7 +2,7 @@
 
 > Wygenerowano automatycznie przez `scal_dom.py` z centralnej bazy domu (`01_Baza_Domu/instalacje/`). **Nie edytuj tego pliku ręcznie.**
 
-## 1. Elektryka, oświetlenie i Smart Home (27 punktów)
+## 1. Elektryka, oświetlenie i Smart Home (26 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
 | `CAM05` | T | 9030, -17660, 2800 | SUFIT | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, taras i ogród. |
@@ -16,7 +16,6 @@
 | `KG1` | T | 13175, -13625, 0 | W | RTV | audio / stereo L | Wylot głośnikowy L (OFC 2×2,5 w peszlu Ø25) |
 | `KG2` | T | 13175, -16485, 0 | W | RTV | audio / stereo P | Wylot głośnikowy P (OFC 2×2,5 w peszlu Ø25) |
 | `KL24` | K | 9275, -13335, 1100 | E | R-AUT | — (SELV 24 V z PS24) / k1→IO1.DI03; k2→IO1.DI04; k3→PWM2.IN1; k4→PWM2.IN2; k5→IO1.DI18; k6→IO1.DI19 | 6 klawiszy na SZ4 od salonu, 150 mm od naroża przy jadalni. K1 S1, K2 S2, K3 S3, K4 S4, K5/K6 N5+N6 otwórz/zamknij. |
-| `KOM-R` | G | 13445, -13950, 300 | W | R-AUT | RA-Q04 / własny regulator kominka, bez boneIO | Wypust 230 V i puszka regulatora powietrza kominka, dostęp przez szafkę RTV |
 | `KT08` | T | 11370, -17450, 2280 | N | SATEL | — (SATEL) / Z08 | Kontaktron, okno salonu |
 | `LAN03` | T | 13445, -15200, 300 | W | RACK | — / SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby) | Dwa porty RTV w strefie serwisowej, poza osią przegrody. |
 | `N5` | K | 12880, -17260, 2300 | N | R-AUT | RA-Q06 / IO1.DO17 ZAŁ / DO18 KIER | Żaluzja fasadowa przeszklenie salonu, 230 V |

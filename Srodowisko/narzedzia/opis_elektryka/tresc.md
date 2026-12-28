@@ -217,7 +217,7 @@ Długości są z projektu, a C038 i C297-M to szacunek. Zmierzyć przed zakrycie
 - Pompa ciepła NIBE S1156-13 ma własną automatykę. Dom przekazuje jej SG-Ready i blokadę EVU stykami, odczyt idzie przez sieć.
 - Rekuperator Zehnder ComfoAir Q600 na strychu: wejście STOP z alarmu pożarowego, wejście „Wietrzenie” ze styku R-AUT/IO1.DO15 (kabel C483, potrzebna puszka Option Box).
 - Klimatyzacja: jedna jednostka zewnętrzna na ścianie wschodniej, wewnętrzne w sypialni, jadalni i siłowni.
-- Kominek: przepustnica powietrza na przewodzie Ø120 ma **własny regulator KOM-R** za szafką RTV (230 V z RA-Q04, kabel C488), bez boneIO. Do przepustnicy rura Ø32 (C489). Przy braku prądu przepustnica ma zostać otwarta albo dać się przestawić ręcznie; sprawdza to dostawca.
+- Kominek ma ręczną regulację powietrza i nie potrzebuje zasilania. Przy nim są tylko LED we wnęce (S5) i termostat TK01.
 - Okap nie ruszy, gdy kominek jest gorący: termostat TK01 przerywa cewkę stycznika okapu.
 - Sauna ma własny sterownik. **Nie wolno jej włączać zdalnie** ani wznawiać po powrocie zasilania. Sterownik daje tylko sygnał pracy.
 

@@ -163,8 +163,6 @@ kable_nowe:
   C299-S: YKSLY 14×0,75                        # P-283: siłowniki stref i styk SK3, LS03 → RP1/IO2, 5 m, trasa jak C299
   C486: YDYp 3×2,5 (24 V DC)                   # P-284: LED nad prysznicem 2.03
   C487: YDYp 3×2,5 (24 V DC)                   # P-287: LED pod kominkiem, LZ-S → S5, ok. 5 m
-  C488: YDYp 3×2,5                             # P-287: 230 V regulatora kominka, odgałęzienie od GN14, ok. 3 m
-  C489: rura Ø32 z przewodami wg producenta    # P-287: regulator → przepustnica Ø120 i czujniki wkładu
 pytania_inwestora:
   krytyczne:
   - id: Q-K1

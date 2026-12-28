@@ -619,7 +619,7 @@ def rozwiniecie():
             'S4 za krawędzią panelu. Profile 2 × 2360 skierować na ścianę. Osłonić diody także od strony fotela. Sprawdzić odbicie w blacie i obrazie po zmroku.',
             'Wisząca szafka 2480 × 450 × 330 na +120. Cztery pola po 620. Fornir F2 dąb mat, poziomy rysunek, szuflady push-to-open. Fugi 3, pod blatem 4. Podparcie i kotwy wg obciążeń, pomiar z natury przed produkcją.',
             'Dwie ramki z przepuszczalną tkaniną taupe, zdejmowane od przodu. Otwarty tył, szczelina 25. Przekrój przez amplituner 434 × 339 × 151. Prześwity i chłodzenie zatwierdzić wg DTR sprzętu. Nie zasłaniać wylotów.',
-            'Kominek (P-287): przy posadzce wnęka 120 × 120 od południa i zachodu. LED S5 pod krawędzią świeci na tył wnęki z jasnego spieku, zasilacz LZ-S w szafce RTV. Bryła na cofniętej stalowej ramie, nośność i materiały wg dostawcy wkładu. Regulator powietrza KOM-R za szafką RTV, przepustnica na przewodzie Ø120.',
+            'Kominek (P-287): przy posadzce wnęka 120 × 120 od południa i zachodu. LED S5 pod krawędzią świeci na tył wnęki z jasnego spieku, zasilacz LZ-S w szafce RTV. Bryła na cofniętej stalowej ramie, nośność i materiały wg dostawcy wkładu. Powietrze Ø120 z zewnątrz, regulacja dźwignią wkładu.',
             'Kolumny 220 × 330 × 1000. KG1 od kominka, KG2 od O5. Ewentualny subwoofer po próbie odsłuchowej. Przewód RCA i rezerwę zasilania wyprowadzić z szafki po wyborze miejsca.'):
         y = r.pakapit(txt, 190, y, 380, 2.2, inter=1.6)-2.4
     return r
