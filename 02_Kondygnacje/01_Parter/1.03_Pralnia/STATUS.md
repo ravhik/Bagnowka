@@ -53,3 +53,4 @@
 ## Alarm i czujniki · 28.12.2026
 
 - Okno stałe: zamiast kontaktronu KT02 czujka zbicia szkła (P-289).
+- Czujnik obecności mikrofalowy CZ1 przez SATEL; moduł INT-IORS nad RPral obok LZ1 (P-298).

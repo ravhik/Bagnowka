@@ -16,7 +16,7 @@
 | `KL5` | K | 15625, -9370, 1100 | E | RPral | — (SELV 24 V z PS24) / k1→IO2.DI01; k2→IO2.DI02 + PWM1.IN1; k3→IO2.DI03 + PWM1.IN5; k4→IO2.DI04 | Przycisk 4-klaw. monostabilny (zamiast tabletu PN1): k1 Dzień/Główne, k2 Relaks (+dł. mata W1), k3 Noc LED, k4 Audio/BOOST |
 | `KL5-ROL` | K | 15625, -9370, 1171 | E | RPral | — (SELV 24 V z PS24) / IO2.DI05-06 | Przycisk 2-klaw. góra/dół (w 1 ramce z KL5): roleta/żaluzja okna O3-1.05 — lokalnie na BoneIO |
 | `KT05` | T | 17760, -8670, 1100 | W | SATEL | — (SATEL) / Z05 | Kontaktron, okno łazienki. |
-| `MW3` | K | 16150, -8760, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / IO2.DI10 + PWM1.IN3 | Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło łazienki. Czas świecenia i próg jasności ustawia program |
+| `MW3` | K | 16150, -8760, 2660 | SUFIT | RPral | — (SELV 24 V z PS24) / Z83 → INT-IORS → IO2.DI10 + PWM1.IN3 | Czujnik obecności mikrofalowy 24 GHz Merrytek MSA200D RC, Ø52,5 × 34, widzi także osobę bez ruchu: światło łazienki, świeci także podczas kąpieli bez ruchu; wpuszczany w sufit GK +2,66 m, otwór Ø45 |
 | `RH05` | H | 16150, -9480, 2660 | SUFIT | RPral | — (24 V DC) / RPral/IO3 RS-485 | Szybki czujnik wilgoci względnej RH+T przy wywiewie W-1.05 → automatyczny BOOST rekuperacji przy prysznicu |
 | `TP02` | H | 16340, -9500, 0 | E | TS05 | — / → TS05 wejście FS | Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny |
 | `TS05` | H | 15625, -8235, 1480 | E | LS02 | — (24 V z LS) / → LS02 strefa Z2 (sterujący) | Czujnik temp. podtynkowy na pasie W między blatem a drzwiami D-1.05 (przeniesiony poza kabinę 181×110!) |

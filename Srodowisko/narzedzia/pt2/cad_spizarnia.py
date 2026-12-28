@@ -594,7 +594,7 @@ def build_elektryka_113():
         'Sp2a': 'Profil LED 24 V po całej długości półki wsch. PE1 (177 cm)',
         'Sp2b': 'Profil LED 24 V po całej szerokości półki U nad O11 (185 cm)',
         'Sp2c': 'Profil LED 24 V po całej długości półki zach. PW1 (177 cm)',
-        'CZ4': 'Czujnik obecności PIR/HF 24 V natynkowy (y=-8120, poza Poz-0.5)',
+        'CZ4': 'Czujnik obecności mmWave 24 V natynkowy (y=-8120, poza Poz-0.5)',
         'KL-Sp': 'Przycisk 1-klaw. 24 V wewnątrz spiżarni 13,5 cm od D4 (Cat.6 C484)',
         'DET03': 'Czujka ciepła SATEL natynkowa (P-229, oś x=4945, strefa AGD)',
         'GN29': 'Gniazdo 2×2P+Z nad blatem zach. za mikrofalówką (+1100, Q27)',

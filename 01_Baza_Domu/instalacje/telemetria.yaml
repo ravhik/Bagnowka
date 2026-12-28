@@ -3,6 +3,8 @@
 zasady:
   - "Działanie konieczne (światło, wiatr, limit mocy, woda, pożar) nie zależy od Home Assistant ani sieci."
   - "Czujki alarmowe wchodzą tylko do SATEL; HA odczytuje je przez ETHM-1 Plus."
+  - "Także czujniki obecności i ruchu dla świateł wchodzą do SATEL (moduły INT-IORS w RPral, 1.14 i RP1); boneIO dostaje kopię ze styku przekaźnika (P-298)."
+  - "Światło świeci tak długo, jak czujnik widzi osobę; gaśnie ok. 30 s po wyjściu. Czas po ruchu zostaje tylko przy lampkach nocnych, w holu 2.01 i w pomieszczeniach technicznych."
   - "RS-485 wprost do modułu boneIO, bez bramek GW. Jeden master na magistralę, najwyżej 4 urządzenia na moduł."
   - "Magistrala przelotowa, bez gwiazdy: tam parą 2, z powrotem parą 3 tej samej skrętki. Razem do 30 m (P-282)."
   - "Nie dokładamy czujnika bez automatyzacji, która go używa."

@@ -130,7 +130,7 @@ punkty:
     xyz: [5400, -9310, 2500]
     grupa: T
     obwod: — (SATEL)
-    ster: Z27 → INT-ORS • IO1.DI10
+    ster: Z27 → INT-IORS • IO1.DI10
     kabel: [C263, 'YTDY 6×0,5', '13']
     funkcja: Czujka ruchu sufitowa SATEL AQUA Ring Ø97 × 29. Zachodni odcinek holu.
     bylo_PD09: [5370, -9310, 2500]
@@ -139,7 +139,7 @@ punkty:
     xyz: [12000, -9260, 2500]
     grupa: T
     obwod: — (SATEL)
-    ster: Z45 → INT-ORS • IO1.DI11
+    ster: Z45 → INT-IORS • IO1.DI11
     kabel: [C384, 'YTDY 6×0,5', '20']
     funkcja: Czujka ruchu sufitowa SATEL AQUA Ring Ø97 × 29, wschodni odcinek holu. Niezależne wejście SATEL.
     bylo_PD09: [11600, -9130, 2500]

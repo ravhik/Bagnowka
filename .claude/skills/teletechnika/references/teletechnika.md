@@ -6,7 +6,7 @@
 
 **SATEL — strefy w pilotażu:** KT08 Z08, KT09 Z09, KT10 Z10, KT11 Z11, PIR03 Z24, PIR04 Z25, DET03 Z30, DET04 Z31, DET06 Z33 (dym), DET14 Z60 (czad), ZA04 Z37, ZA05 Z38.
 
-**Odstępy:** oprawa–czujka ≥ 0,5 m; czujka–nawiew ≥ 1,0 m; czujka–wywiew ≥ 0,5 m; DET04–płyta ≥ 1,5 m; DET06–kominek ≥ 2,5 m; PIR03–kominek ≥ 3,0 m; DET14 (czad) 1–3 m od kominka, H 1500 (wartości projektu, potwierdzić kartą).
+**Odstępy:** oprawa–czujka ≥ 0,5 m; czujka–nawiew ≥ 1,0 m; czujka–wywiew ≥ 0,5 m; DET04–płyta ≥ 1,5 m; DET06–kominek ≥ 2,5 m; PIR03 na ścianie przy kominku, 300 mm od obudowy, wkład poza polem 81° (P-299); DET14 (czad) 1–3 m od kominka, H 1500 (wartości projektu, potwierdzić kartą).
 
 **Normy:** PN-EN 14604 (dym), PN-EN 50291-1 (CO), PN-EN 50174-2 (okablowanie), PN-EN 50131 (alarm). Brzmienia norm nie ma w repozytorium.
 

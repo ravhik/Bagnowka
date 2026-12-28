@@ -346,7 +346,7 @@ PUNKTY = [  # id, pom, rodzaj, x, y, h, opis, zmiana względem bazy, sterowanie 
      "BŁĄD bazy: 15,23 / −7,23 nie leży na ścianie → oś wejścia; w rev. 3 usunięte — przywrócone", "RPral-Q08"),
     ("LN01", "1.04", "nocna", *poz("LN01"), "oprawa nocna dopuszkowa w jednej ramce z GN53 — podłoga przy drzwiach (puszka z przegrodą, opis dwóch obwodów)",
      "ściana wsch. y −6,90 h 0,25 → oś wejścia h 0,30", "IO1.DO07 (bez zmian) + CZ11, tylko noc"),
-    ("CZ11", "1.04", "czujnik", CZ[0], CZ[1], H, "Czujnik ruchu SATEL AQUA S 24 V na uchwycie, soczewka kurtynowa, pole zwrócone na podłogę: podłoga przy boku kanapy → LN01. Nie należy do alarmu",
+    ("CZ11", "1.04", "czujnik", CZ[0], CZ[1], H, "Czujnik ruchu SATEL AQUA S 24 V na uchwycie, soczewka kurtynowa, pole zwrócone na podłogę: podłoga przy boku kanapy → LN01. Linia SATEL bez funkcji alarmu",
      "NOWY — zastępuje PNO01 (przypodłogowy byłby za szafką nocną)", "IO1.DI12 (nowe; DI08 zajęła pralnia — KL-1.03)"),
     ("GN8", "1.04", "gniazdo", *poz("GN8"), "2P+Z z USB-C (≥ 20 W) w jednym module, ramka pozioma z KL4 nad stoliczkiem / szafką nocną (puszka z przegrodą SELV / 230 V)",
      "ściana wsch. y −6,60 h 0,75 → y −5,84 h 0,70", "RPral-Q08"),

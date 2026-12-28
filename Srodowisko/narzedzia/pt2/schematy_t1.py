@@ -186,12 +186,12 @@ def electric():
         'Sterownik W7 / zabezpieczony bufor i blokady',
         'W7 / do 15 s, ręczne odcięcie',
         'Dwie krańcówki / Z49 i RG IO2.DI12/13'],aqua,'T-SSWIN','linie|SAT|styk|T1-06|C120')
-    row(6,'Alarm, pożar i kontrola dostępu   /   osobne funkcje, niezależne przekaźniki INT-ORS, wyjścia logiczne wg tabeli 20',[
+    row(6,'Alarm, pożar i kontrola dostępu   /   osobne funkcje, niezależne przekaźniki INT-IORS, wyjścia logiczne wg tabeli 20',[
         'RG-Q36 • B1 / SAT-AC, C341, trafo 75 VA',
         'Zasilanie SAT / 17 Ah po bilansie, test 12 h',
         'SY01, SY02 i SY03 / OUT1–3, bez napędu W7',
-        'PIR02, PIR06, PIR07 / ORS 1, 3 i 4 do RPral i RP1; KT09 / ORS 6 do RA IO1',
-        'DET01–13 • 24 h / ORS 2 do HV02 przez C433, czad DET14 bez STOP',
+        'PIR02, PIR06, PIR07 / także światła (Z81–Z100), 3 × INT-IORS → boneIO',
+        'DET01–13 • 24 h / przekaźnik 2 do HV02, C433, czad DET14 bez STOP',
         'T1-KD / osobny bufor, C292 i C293'],violet,'T-SSWIN','20 V AC|x|x|x|x')
     row(7,'Autonomia   /   test z odłączonym serwerem, Internetem i siecią LAN',[
         'L0 • PG2 / Ł-T1 bez sterownika, RA-Q02',

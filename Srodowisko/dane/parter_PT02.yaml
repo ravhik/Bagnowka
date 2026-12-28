@@ -1210,7 +1210,7 @@ produkty:
   EL-128-T1:
     kat: Technika T1
     prod: SATEL
-    model: INTEGRA 128 Plus + ETHM-1 Plus + INT-GSM LTE + 8×INT-E + INT-ORS, centrala i kaseta osobno
+    model: INTEGRA 128 Plus + ETHM-1 Plus + INT-GSM LTE + 8×INT-E + INT-IORS, centrala i kaseta osobno
     wym: w ramie EL-SAT-T1
     mat: płytki i moduły
     status: Zmiana EL-SATEL-64 jedynie w wariancie T1, wymaga zgody
@@ -1395,7 +1395,7 @@ produkty:
   SH-RUCH-SUFIT:
     kat: Alarm i czujniki
     prod: SATEL
-    model: AQUA Ring S 24 V • 10 szt. MW1, MW3, MW5, MW7, CZ1–CZ6
+    model: AQUA Ring S 24 V • 2 szt. CZ5, CZ6
     wym: Ø97×29
     mat: tworzywo białe
     cena_pln: 102
@@ -1410,15 +1410,23 @@ produkty:
     cena_pln: 76
     status: P-295, cena katalogowa netto za sztukę, cennik SATEL 17.03.2025
     zrodlo: https://www.satel.pl/api/product/leaflet/AQUA%20S/pl
-  SH-RUCH-GK:
+  SH-OBECNOSC:
     kat: Alarm i czujniki
-    prod: Finder
-    model: 18.31.0.024.0300 • 2 szt. MW2, MW4, wpuszczany
-    wym: wg karty
+    prod: Merrytek
+    model: MSA200D RC, radar 24 GHz, 12–24 V DC, styk NO/NC • 10 szt. MW1–MW5, MW7, CZ1–CZ4
+    wym: Ø52,5×34, otwór Ø45 lub uchwyt natynkowy
     mat: tworzywo białe
-    cena_pln: 270
-    status: P-295, cena sklepowa ok. 331 zł brutto (28.12.2026), w tabeli netto w przybliżeniu
-    zrodlo: https://cdn.findernet.com/app/uploads/S18PL.pdf
+    status: P-298, bez wyceny; dostępność w UE do potwierdzenia, najpierw próba jednej sztuki
+    zrodlo: https://www.merrytek.com/wp-content/uploads/2025/09/MSA200D-RC-FMCW-spec-2025.01.14.pdf
+  AL-IORS:
+    kat: Alarm i czujniki
+    prod: SATEL
+    model: INT-IORS • 3 szt. kaseta 1.14, RPral, RP1
+    wym: 122×93×58, 7 modułów na szynie
+    mat: tworzywo
+    cena_pln: 557
+    status: P-298, cena katalogowa netto za sztukę, cennik SATEL 17.03.2025
+    zrodlo: https://www.satel.pl/api/product/leaflet/INT-IORS/pl
 meble:
   E05:
   - '1.01'

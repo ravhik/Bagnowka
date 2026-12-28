@@ -145,11 +145,10 @@ obwody_zmiany:
   RG-Q33: {Zabezp.: C32 3P, Kabel: YDY 5×10}   # P-276: selektywność z RPral-Q14 C25 i zapas na fazie L1
 kable_zmiany:
   C020: {Typ: YDY 5×10}                        # P-276; Iz 46 A (B2), k 0,8 = 36,8 A ≥ 32 A
-  C396: {Do: RPral / IO1.DI09, "L [m]": "22", "Zamówić [m]": "25"}      # P-278: trasa jak ZRZUT-RPral
-  C397: {Do: RP1 / IO1.DI10–11, "L [m]": "22", "Zamówić [m]": "25"}     # P-278: trasa jak C190
+  C396: {Do: RPral / INT-IORS i IO1.DI09, "L [m]": "22", "Zamówić [m]": "25"}      # P-278: trasa jak ZRZUT-RPral
+  C397: {Do: RP1 / INT-IORS, "L [m]": "22", "Zamówić [m]": "25"}     # P-278: trasa jak C190
   C297: {"L [m]": "11", "Zamówić [m]": "13"}      # P-283: LS01 w garażu od P-193
   C038: {Od: RPral / IO3 RS-485, Do: RH05, "L [m]": "9", "Zamówić [m]": "11", Obwód: "24 V"}      # P-282: szacunek, trasa jak C034 (MW3)
-  C260: {"L [m]": "25", "Zamówić [m]": "28"}      # P-288: PIR03 przy oknie O5
   C295: {"L [m]": "22", "Zamówić [m]": "25"}      # P-292: SY02 przy pokojach dzieci
   C257: {Do: "BR01"}                              # P-290: bez BR02
 kable_nowe:

@@ -295,13 +295,13 @@ def distribution(cfg=C):
         add('lok.',target,vlan,'B')
     sat=cfg['satel']
     used=sat_inputs(cfg)
-    if max(int(v[0][1:]) for v in used)>16+8*sat['ekspandery']:raise ValueError('SAT numeracja')
+    if max(int(v[0][1:]) for v in used)>16+8*(sat['ekspandery']+sat['iors']):raise ValueError('SAT numeracja')
     if len(set(sat['wyjscia_w7']))!=2:raise ValueError('W7 / OUT')
     if set(sat['wyjscia_w7']) & set(sat['syrena']+sat['pir']+[3,5]):raise ValueError('W7 / OUT')
     loads={'RG':(sum(a[3] for a in din),len(din)*R['pojemnosc_rzedu']),
            'RACK':(len(slots),rack['U']),'PP':(len(wires),rack['pp']*rack['porty_pp']),
            'SW-A':(counts['A'],rack['sw_a']),'SW-B':(counts['B'],rack['sw_b']),
-           'PoE W':(power,rack['poe_W']),'SAT Z':(len(used),min(sat['centrala'],16+8*sat['ekspandery']))}
+           'PoE W':(power,rack['poe_W']),'SAT Z':(len(used),min(sat['centrala'],16+8*(sat['ekspandery']+sat['iors'])))}
     for k,(n,m) in loads.items():
         if 100*(m-n)<(20 if k=='SW-A' else R['wolne_proc'])*m:raise ValueError('rezerwa '+k)      # P-290: SW-A 24 porty, 20 % jak sterowniki (P-285)
     if power*(100+R['zapas_poe_proc'])>100*rack['poe_W']:raise ValueError('PoE')

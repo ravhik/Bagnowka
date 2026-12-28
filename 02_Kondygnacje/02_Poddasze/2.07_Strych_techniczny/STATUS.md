@@ -36,3 +36,4 @@ Instalacje sanitarne: CO03 na 13 obwodów w szafce 1000 × 500 × 150 na SP10 (P
 ## Zmiana · 28.12.2026 (P-283)
 
 - Zestaw strefowy `LS03` nad szafką `CO03`: moduł NTC, zasilacz 24 V i zaciski. Strefami steruje `RP1/IO2.DO17–23`, kabel `C299-S`. Zmieniony arkusz: `IE-2.07`.
+- W RP1 moduł SATEL INT-IORS dla czujników poddasza (P-298).

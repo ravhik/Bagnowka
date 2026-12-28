@@ -651,13 +651,13 @@
       12980,
       -9210,
       2700,
-      "IO1.DI17",
+      "Z82 → INT-IORS → IO1.DI17",
       "— (SELV 24 V z PS24)",
       "C479",
-      "Czujnik ruchu Finder 18.31.0.024.0300, 24 V, wpuszczany w sufit GK +2,70 m: światło korytarza K4 w dzień, KN-P2 w nocy",
+      "Czujnik obecności mikrofalowy 24 GHz Merrytek MSA200D RC, Ø52,5 × 34, widzi także osobę bez ruchu: światło korytarza K4 w dzień, KN-P2 w nocy; wpuszczany w sufit GK +2,70 m, otwór Ø45",
       "RPral",
-      "P-295",
-      "Styk NO bez napięcia, czas na czujniku 10 s, resztę ustawia program"
+      "P-298",
+      "Zasilanie 24 V. Styk NO do INT-IORS, zwarty przez cały czas obecności, w czujniku 30 s. Zasięg nastawić pilotem tak, aby nie widział pokoi za drzwiami"
     ],
     "KL3": [
       "1.04",
@@ -847,13 +847,13 @@
       10700,
       -6000,
       2800,
-      "IO1.DI06 + PWM2.IN5",
+      "Z81 → INT-IORS → IO1.DI06 + PWM2.IN5",
       "— (SELV 24 V z PS24)",
       "C004",
-      "Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło wiatrołapu dzień i noc. Czas świecenia i próg jasności ustawia program",
+      "Czujnik obecności mikrofalowy 24 GHz Merrytek MSA200D RC, Ø52,5 × 34, widzi także osobę bez ruchu: światło wiatrołapu dzień i noc",
       "RPral",
-      "P-295",
-      "Styk NC, impuls 2 s: ruch = styk rozwarty"
+      "P-298",
+      "Zasilanie 24 V. Styk NO do INT-IORS, zwarty przez cały czas obecności, w czujniku 30 s. Zasięg nastawić pilotem"
     ],
     "CZ1": [
       "1.03",
@@ -861,13 +861,13 @@
       12950,
       -6400,
       2800,
-      "IO1.DI07",
+      "Z85 → INT-IORS → IO1.DI07",
       "— (SELV 24 V z PS24)",
       "C014",
-      "Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło pralni. Czas świecenia i próg jasności ustawia program",
+      "Czujnik obecności mikrofalowy 24 GHz Merrytek MSA200D RC, Ø52,5 × 34, widzi także osobę bez ruchu: światło pralni",
       "RPral",
-      "P-295",
-      "Styk NC, impuls 2 s: ruch = styk rozwarty"
+      "P-298",
+      "Zasilanie 24 V. Styk NO do INT-IORS, zwarty przez cały czas obecności, w czujniku 30 s. Zasięg nastawić pilotem. Próba przy wirującej pralce"
     ],
     "CZ2": [
       "1.06",
@@ -875,27 +875,27 @@
       16000,
       -12284,
       2800,
-      "IO2.DI09",
+      "Z86 → INT-IORS → IO2.DI09",
       "— (SELV 24 V z PS24)",
       "C043",
-      "Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło garderoby. Czas świecenia i próg jasności ustawia program",
+      "Czujnik obecności mikrofalowy 24 GHz Merrytek MSA200D RC, Ø52,5 × 34, widzi także osobę bez ruchu: światło garderoby",
       "RPral",
       "1.06 / 1.07 rev. 8 (26.12.2026, P-240)",
-      "Styk NC, impuls 2 s: ruch = styk rozwarty"
+      "Zasilanie 24 V. Styk NO do INT-IORS, zwarty przez cały czas obecności, w czujniku 30 s. Zasięg nastawić pilotem"
     ],
     "MW3": [
       "1.05",
       "K",
       16150,
       -8760,
-      2800,
-      "IO2.DI10 + PWM1.IN3",
+      2660,
+      "Z83 → INT-IORS → IO2.DI10 + PWM1.IN3",
       "— (SELV 24 V z PS24)",
       "C034",
-      "Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło łazienki. Czas świecenia i próg jasności ustawia program",
+      "Czujnik obecności mikrofalowy 24 GHz Merrytek MSA200D RC, Ø52,5 × 34, widzi także osobę bez ruchu: światło łazienki, świeci także podczas kąpieli bez ruchu; wpuszczany w sufit GK +2,66 m, otwór Ø45",
       "RPral",
-      "P-295",
-      "Styk NC, impuls 2 s: ruch = styk rozwarty. Światło gaśnie najwcześniej po 15 min bez ruchu"
+      "P-298",
+      "Zasilanie 24 V. Styk NO do INT-IORS, zwarty przez cały czas obecności, w czujniku 30 s. Zasięg nastawić pilotem"
     ],
     "MW4": [
       "1.08",
@@ -903,13 +903,13 @@
       12200,
       -10420,
       2660,
-      "IO2.DI11 + PWM1.IN4",
+      "Z84 → INT-IORS → IO2.DI11 + PWM1.IN4",
       "— (SELV 24 V z PS24)",
       "C062",
-      "Czujnik ruchu Finder 18.31.0.024.0300, 24 V, wpuszczany w sufit GK +2,66 m: światło WC dzień i noc",
+      "Czujnik obecności mikrofalowy 24 GHz Merrytek MSA200D RC, Ø52,5 × 34, widzi także osobę bez ruchu: światło WC dzień i noc; wpuszczany w sufit GK +2,66 m, otwór Ø45",
       "RPral",
-      "P-295",
-      "Styk NO bez napięcia, czas na czujniku 10 s, resztę ustawia program. Drzwi zamknięte bez ruchu: światło gaśnie najwcześniej po 10 min"
+      "P-298",
+      "Zasilanie 24 V. Styk NO do INT-IORS, zwarty przez cały czas obecności, w czujniku 30 s. Zasięg nastawić pilotem do 2 m, aby nie widział holu"
     ],
     "PIR08": [
       "1.07",
@@ -917,13 +917,13 @@
       14797,
       -12891,
       2800,
-      "IO2.DI12",
+      "Z88 → INT-IORS → IO2.DI12",
       "— (SELV 24 V z PS24)",
       "C385",
-      "Czujnik ruchu SATEL AQUA S 24 V na uchwycie, soczewka kurtynowa, pole zwrócone na podłogę: przejście sypialni → SM5. Nie należy do alarmu",
+      "Czujnik ruchu SATEL AQUA S 24 V na uchwycie, soczewka kurtynowa, pole zwrócone na podłogę: przejście sypialni → SM5. Linia SATEL bez funkcji alarmu",
       "RPral",
-      "P-295",
-      "Styk NC, impuls 2 s: ruch = styk rozwarty"
+      "P-298",
+      "Styk NC do INT-IORS; przekaźnik powtarza ruch, zwarty = ruch"
     ],
     "MW5": [
       "1.10",
@@ -931,13 +931,13 @@
       11180,
       -9490,
       2800,
-      "IO1.DI07 + PWM1.IN4",
+      "Z89 → INT-IORS → IO1.DI07 + PWM1.IN4",
       "— (SELV 24 V z PS24)",
       "C080",
-      "Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło schodów J2. Czas świecenia i próg jasności ustawia program",
+      "Czujnik obecności mikrofalowy 24 GHz Merrytek MSA200D RC, Ø52,5 × 34, widzi także osobę bez ruchu: światło schodów J2",
       "R-AUT",
-      "P-295",
-      "Styk NC, impuls 2 s: ruch = styk rozwarty"
+      "P-298",
+      "Zasilanie 24 V. Styk NO do INT-IORS, zwarty przez cały czas obecności, w czujniku 30 s. Zasięg nastawić pilotem do 2 m, aby nie widział stołu"
     ],
     "CZ3": [
       "1.12",
@@ -945,13 +945,13 @@
       8010,
       -6650,
       2800,
-      "IO1.DI08",
+      "Z90 → INT-IORS → IO1.DI08",
       "— (SELV 24 V z PS24)",
       "C104",
-      "Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło garderoby wejściowej Śl1. Czas świecenia i próg jasności ustawia program",
+      "Czujnik obecności mikrofalowy 24 GHz Merrytek MSA200D RC, Ø52,5 × 34, widzi także osobę bez ruchu: światło garderoby wejściowej Śl1",
       "R-AUT",
-      "P-295",
-      "Styk NC, impuls 2 s: ruch = styk rozwarty"
+      "P-298",
+      "Zasilanie 24 V. Styk NO do INT-IORS, zwarty przez cały czas obecności, w czujniku 30 s. Zasięg nastawić pilotem"
     ],
     "CZ4": [
       "1.13",
@@ -959,13 +959,13 @@
       4945,
       -8120,
       2800,
-      "IO1.DI09",
+      "Z91 → INT-IORS → IO1.DI09",
       "— (SELV 24 V z PS24)",
       "C109",
-      "Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło spiżarni Sp1, Sp2. Czas świecenia i próg jasności ustawia program",
+      "Czujnik obecności mikrofalowy 24 GHz Merrytek MSA200D RC, Ø52,5 × 34, widzi także osobę bez ruchu: światło spiżarni Sp1, Sp2",
       "R-AUT",
-      "P-295",
-      "Styk NC, impuls 2 s: ruch = styk rozwarty"
+      "P-298",
+      "Zasilanie 24 V. Styk NO do INT-IORS, zwarty przez cały czas obecności, w czujniku 30 s. Zasięg nastawić pilotem"
     ],
     "CZ5": [
       "1.14",
@@ -973,13 +973,13 @@
       1250,
       -7480,
       2800,
-      "IO1.DI10",
+      "Z92 → INT-IORS → IO1.DI10",
       "— (SELV 24 V z PS24)",
       "C114",
       "Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło PG1. Czas świecenia i próg jasności ustawia program",
       "R-AUT",
-      "P-295",
-      "Styk NC, impuls 2 s: ruch = styk rozwarty"
+      "P-298",
+      "Styk NC do INT-IORS; przekaźnik powtarza ruch, zwarty = ruch"
     ],
     "GN1": [
       "1.01",
@@ -2519,7 +2519,7 @@
       "Kontaktron, przeszklenie tarasowe",
       "SATEL",
       "P4 F",
-      "Stan także na przekaźnik INT-ORS → R-AUT IO1.DI22: blokada opuszczania N7 (P-231)"
+      "Stan także na przekaźnik INT-IORS → R-AUT IO1.DI22: blokada opuszczania N7 (P-231)"
     ],
     "KT10": [
       "1.11",
@@ -2611,10 +2611,10 @@
       14550,
       -8655,
       2700,
-      "Z23 → INT-ORS → RPral/IO1.DI09",
+      "Z23 → INT-IORS → RPral/IO1.DI09",
       "— (SATEL)",
       "C259",
-      "Czujka ruchu sufitowa SATEL AQUA Ring Ø97 × 29 na suficie GK +2,70 m. Alarm, a przez styk INT-ORS także światło wnęki przy gabinecie",
+      "Czujka ruchu sufitowa SATEL AQUA Ring Ø97 × 29 na suficie GK +2,70 m. Alarm, a przez styk INT-IORS także światło wnęki przy gabinecie",
       "SATEL",
       "P-288",
       "Zastępuje MW6: OUT4 → C396 → RPral/IO1.DI09, także przy wyłączonym alarmie"
@@ -2623,15 +2623,15 @@
       "1.09",
       "T",
       13445,
-      -17000,
+      -12913,
       2400,
       "Z24",
       "— (SATEL)",
       "C260",
-      "Czujka ruchu SATEL GREY Plus (podczerwień i mikrofala) w narożniku SW18 przy oknie O5, 4,4 m od kominka. Oś 45° na stół w jadalni, okno poza polem",
+      "Czujka ruchu SATEL GREY Plus (podczerwień i mikrofala) na ścianie przy kominku, 300 mm od obudowy, oś 45° na okno tarasowe O5. Wkład zostaje za polem widzenia",
       "SATEL",
-      "P-288 / decyzja inwestora 28.12.2026",
-      "Zasłona nie może jej zakrywać (pakiet kończy się na y −17155). Próba przy rozpalonym kominku"
+      "P-299 / decyzja inwestora 28.12.2026",
+      "Próba przy rozpalonym kominku i w pełnym słońcu przy O5"
     ],
     "PIR04": [
       "1.10",
@@ -2894,7 +2894,7 @@
       "centrala",
       "— (SATEL)",
       "C305",
-      "INTEGRA 128 Plus + 8 INT-E + INT-ORS + ETHM-1 Plus (C305, VLAN 30) + INT-GSM LTE w obudowie centrali, antena na zewnątrz obudowy; bateria 17 Ah wg bilansu",
+      "INTEGRA 128 Plus + 8 INT-E + INT-IORS + ETHM-1 Plus (C305, VLAN 30) + INT-GSM LTE w obudowie centrali, antena na zewnątrz obudowy; bateria 17 Ah wg bilansu",
       "SATEL",
       "P-294",
       "Jeden wariant integracji: ETHM-1 Plus; C306 usunięty"
@@ -2908,7 +2908,7 @@
       "T1 OUT4 PIR02, OUT5 STOP AHU, OUT6 PIR06, OUT9 PIR07",
       "—",
       "C396 C397",
-      "INT-ORS do rozdzielnic. Niezależne przekaźniki i wejścia RP1 dla PIR06/07.",
+      "INT-IORS do rozdzielnic. Niezależne przekaźniki i wejścia RP1 dla PIR06/07.",
       "SATEL",
       "T1 / rev2 do uzgodnienia",
       "—"
@@ -4165,13 +4165,13 @@
       16700,
       -5600,
       2800,
-      "IO1.DI12",
+      "Z87 → INT-IORS → IO1.DI12",
       "— (SELV 24 V z PS24)",
       "C386",
-      "Czujnik ruchu SATEL AQUA S 24 V na uchwycie, soczewka kurtynowa, pole zwrócone na podłogę: podłoga przy boku kanapy → LN01. Nie należy do alarmu",
+      "Czujnik ruchu SATEL AQUA S 24 V na uchwycie, soczewka kurtynowa, pole zwrócone na podłogę: podłoga przy boku kanapy → LN01. Linia SATEL bez funkcji alarmu",
       "RPral",
       "Gabinet 1.04 rev. 4 / Bramka 3",
-      "Styk NC, impuls 2 s: ruch = styk rozwarty"
+      "Styk NC do INT-IORS; przekaźnik powtarza ruch, zwarty = ruch"
     ],
     "GN8a": [
       "1.04",

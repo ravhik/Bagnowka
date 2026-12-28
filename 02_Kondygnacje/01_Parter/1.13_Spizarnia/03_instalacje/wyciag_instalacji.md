@@ -5,7 +5,7 @@
 ## 1. Elektryka, oświetlenie i Smart Home (11 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
-| `CZ4` | K | 4945, -8120, 2800 | SUFIT | R-AUT | — (SELV 24 V z PS24) / IO1.DI09 | Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło spiżarni Sp1, Sp2. Czas świecenia i próg jasności ustawia program |
+| `CZ4` | K | 4945, -8120, 2800 | SUFIT | R-AUT | — (SELV 24 V z PS24) / Z91 → INT-IORS → IO1.DI09 | Czujnik obecności mikrofalowy 24 GHz Merrytek MSA200D RC, Ø52,5 × 34, widzi także osobę bez ruchu: światło spiżarni Sp1, Sp2 |
 | `DET03` | T | 4945, -7320, 2800 | SUFIT | SATEL | — (SATEL) / Z30 | Czujka ciepła SATEL Z30 w osi sufitu x=4945 w głębi przy strefie AGD • Czujka SATEL TSD-1, tryb ciepło |
 | `GN27` | G | 6305, -8100, 460 | W | R-AUT | RA-Q08 / — | Chłodziarka podblatowa (róg SE): gniazdo 2P+Z 16 A na ścianie wsch. za otwartą półką podblatową PB-U (dostęp bez odsuwania) |
 | `GN28` | G | 6305, -7320, 1100 | W | R-AUT | RA-Q26 / — | Ściana wsch. (róg NE) nad blatem (2×2P+Z 16 A): AirFryer + rezerwa (dedykowany obwód RA-Q26) |

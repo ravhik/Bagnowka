@@ -77,9 +77,9 @@ punkty:
     xyz: [5625, -11420, 1735]
     grupa: K
     obwod: — (SELV 24 V z PS24)
-    ster: IO2.DI08
+    ster: Z98 → INT-IORS → IO2.DI08
     kabel: [C186, U/UTP Cat.6, '7']
-    funkcja: SATEL AQUA Ring S 24 V • sufitowa Ø97 × 29 → PG2, styk NC, impuls 2 s
+    funkcja: SATEL AQUA Ring S 24 V • sufitowa Ø97 × 29 → PG2, styk NC do INT-IORS
     bylo_PD09: [5000, -11580, 1643]
     cel: W jednej linii na skosie, co 1000 z czujkami, środek na osi szafy RP1 (P-254).
   GN47:

@@ -63,9 +63,9 @@ punkty:
     xyz: [13655, -10310, 300]
     grupa: K
     obwod: — (SELV 24 V z PS24)
-    ster: IO2.DI10
+    ster: Z100 → INT-IORS → IO2.DI10
     kabel: [C394, U/UTP Cat.6, '11']
-    funkcja: 'Czujnik ruchu SATEL AQUA S 24 V nisko przy podłodze, soczewka kurtynowa → LN05. Styk NC, impuls 2 s'
+    funkcja: 'Czujnik ruchu SATEL AQUA S 24 V nisko przy podłodze, soczewka kurtynowa → LN05. Styk NC do INT-IORS'
     bylo_PD09: [13655, -10120, 200]
     cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   GN41:

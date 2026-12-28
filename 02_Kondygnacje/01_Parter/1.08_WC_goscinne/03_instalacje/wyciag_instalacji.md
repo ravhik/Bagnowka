@@ -8,7 +8,7 @@
 | `GN13` | G | 12205, -11634, 300 | N | RPral | RPral-Q13 / — | Dyskretne gniazdo serwisowe IP44 (Simon 55 Line kaszmir) nisko na gładkim gresie ściany S (h=+30 cm pod relingiem ręcznika AK3 — ZERO gniazd na ryflach!) |
 | `GN91` | G | 12050, -10044, 300 | S | RPral | RPral-Q13 / stałe | Rezerwa przy WC IP44 (ściana N obok zabudowy W01, h+300 mm) |
 | `KL9` | K | 12320, -10044, 1100 | S | RPral | — (SELV 24 V z PS24) / k1→IO2.DI08; k2→PWM1.IN2 | Stacja 2-klaw. Simon 55 Line kaszmir: k1 Dzień (WC1+WC3+WC2b), k2 Wieczór/Noc LED (WC2a+WC2b) |
-| `MW4` | K | 12200, -10420, 2660 | SUFIT | RPral | — (SELV 24 V z PS24) / IO2.DI11 + PWM1.IN4 | Czujnik ruchu Finder 18.31.0.024.0300, 24 V, wpuszczany w sufit GK +2,66 m: światło WC dzień i noc |
+| `MW4` | K | 12200, -10420, 2660 | SUFIT | RPral | — (SELV 24 V z PS24) / Z84 → INT-IORS → IO2.DI11 + PWM1.IN4 | Czujnik obecności mikrofalowy 24 GHz Merrytek MSA200D RC, Ø52,5 × 34, widzi także osobę bez ruchu: światło WC dzień i noc; wpuszczany w sufit GK +2,66 m, otwór Ø45 |
 | `TP03` | H | 12300, -11030, 0 | N | TS07 | — / → TS07 wejście FS | Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny |
 | `TS07` | H | 12249, -10044, 1100 | S | LS02 | — (24 V z LS) / → LS02 strefa Z4 (sterujący) | Czujnik temperatury w ramce KL9 za płaską zaślepką ze szczelinami, bez nastawy na miejscu (P-281) — STERUJĄCY strefę LS02.Z4 (1.08, wyłącznie podłogówka CO02.10) |
 | `WC1` | L | 13010, -11050, 2660 | SUFIT | RPral | RPral-Q03 / IO2.DO08 | lampa wpuszczana w sufit GK +2,66 m, gł. ≤75 mm • Oś umywalki 13,01; 0,14 m przed krawędzią konsoli 96 cm — umywalka i twarz przy lustrze; nie nad głową na WC |

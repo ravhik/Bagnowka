@@ -213,11 +213,13 @@ technika_t1:
   satel:
     centrala: 128
     ekspandery: 8
+    iors_lokalne: 2                 # RPral i RP1 zasilane z PS24 przez izolowaną przetwornicę 24/12 V, poza akumulatorem alarmu
+    iors: 3                         # P-298: INT-IORS w kasecie (Z81… wg listy niżej), w RPral i w RP1; każdy 8 wejść i 8 przekaźników
     kaseta:
       E01: [20, 17, 80, 57]
       E02: [125, 17, 80, 57]
       E03: [230, 17, 80, 57]
-      ORS: [20, 102, 122, 93]
+      ORS: [20, 102, 122, 93]       # P-298: INT-IORS w miejscu INT-ORS, ten sam wymiar
       E08: [162, 102, 80, 57]
       E04: [20, 223, 80, 57]
       E05: [125, 223, 80, 57]
@@ -231,7 +233,7 @@ technika_t1:
       Z10: 'Czujka zbicia szkła INDIGO, okno stałe kuchni'
       Z22: 'Czujka ruchu SLIM-PIR, wiatrołap'
       Z23: 'Czujka ruchu sufitowa AQUA Ring, hol 1.02'
-      Z24: 'Czujka ruchu GREY Plus, salon, narożnik przy oknie O5'
+      Z24: 'Czujka ruchu GREY Plus, salon, przy kominku, na okno O5'
       Z25: 'Czujka ruchu GREY Plus, jadalnia i kuchnia'
       Z26: 'Czujka ruchu GREY Plus, garaż'
       Z27: 'Czujka ruchu sufitowa AQUA Ring, hol 2.01 zachód'
@@ -254,6 +256,7 @@ technika_t1:
       FD-1: [8, 2.5, 4, ZA01–ZA08]
       INT-KLCD: [1, 17, 101, MAN01]
       INT-GSM LTE: [1, 135, 430, obudowa centrali]
+      przekaźniki INT-IORS: [2, 16, 16, 'kaseta: średnio 2 z 4 świateł załączone jednocześnie (założenie)']
       SPW-100: [2, 0, 320, 'SY02, SY03']
       SP-4006 R: [1, 0, 0, 'SY01, dźwięk z własnego akumulatora; prąd ładowania wg karty']
     zasilanie: {bateria_Ah: 17, udzial: 0.8, h: 12, alarm_h: 0.25, alarm_A: 2, limit_A: 2}
@@ -269,6 +272,22 @@ technika_t1:
       Z60: [DET14, 'C495 YTDY 6×0,5', 'Czujka czadu DG-1 CO, salon 1.09 (P-291)']
       Z61: [KT18, 'C497 YTKSY 2×2×0,5', 'Kontaktron S-3, okno O9 w 2.06 (P-289)']
       Z62: [KT19, 'C498 YTKSY 2×2×0,5', 'Kontaktron S-3, okno O8 w holu 2.01 (P-289)']
+      Z81: [MW1, 'C004 U/UTP Cat.6', 'Czujnik obecności mikrofalowy, 1.01, tylko światło (P-298)']
+      Z82: [MW2, 'C479 U/UTP Cat.6', 'Czujnik obecności mikrofalowy, 1.02, tylko światło (P-298)']
+      Z83: [MW3, 'C034 U/UTP Cat.6', 'Czujnik obecności mikrofalowy, 1.05, tylko światło (P-298)']
+      Z84: [MW4, 'C062 U/UTP Cat.6', 'Czujnik obecności mikrofalowy, 1.08, tylko światło (P-298)']
+      Z85: [CZ1, 'C014 U/UTP Cat.6', 'Czujnik obecności mikrofalowy, 1.03, tylko światło (P-298)']
+      Z86: [CZ2, 'C043 U/UTP Cat.6', 'Czujnik obecności mikrofalowy, 1.06, tylko światło (P-298)']
+      Z87: [CZ11, 'C386 U/UTP Cat.6', 'Czujnik ruchu AQUA S, 1.04, tylko światło (P-298)']
+      Z88: [PIR08, 'C385 U/UTP Cat.6', 'Czujnik ruchu AQUA S, 1.07, tylko światło (P-298)']
+      Z89: [MW5, 'C080 U/UTP Cat.6', 'Czujnik obecności mikrofalowy, 1.10, tylko światło (P-298)']
+      Z90: [CZ3, 'C104 U/UTP Cat.6', 'Czujnik obecności mikrofalowy, 1.12, tylko światło (P-298)']
+      Z91: [CZ4, 'C109 U/UTP Cat.6', 'Czujnik obecności mikrofalowy, 1.13, tylko światło (P-298)']
+      Z92: [CZ5, 'C114 U/UTP Cat.6', 'Czujnik ruchu AQUA Ring S, 1.14, tylko światło (P-298)']
+      Z97: [MW7, 'C154 U/UTP Cat.6', 'Czujnik obecności mikrofalowy, 2.03, tylko światło (P-298)']
+      Z98: [CZ6, 'C186 U/UTP Cat.6', 'Czujnik ruchu AQUA Ring S, 2.07, tylko światło (P-298)']
+      Z99: [PNO03, 'C390 U/UTP Cat.6', 'Czujnik ruchu AQUA S, 2.02, tylko światło (P-298)']
+      Z100: [PNO05, 'C394 U/UTP Cat.6', 'Czujnik ruchu AQUA S, 2.05, tylko światło (P-298)']
       Z52: [TMP-M, T1-05a, Sabotaż obudowy centrali]
       Z53: [TMP-E, T1-05b, Sabotaż kasety INT-E / INT-ORS]
       Z54: [TMP-KD, T1-05c, Sabotaż obudowy kontroli dostępu]

@@ -121,8 +121,8 @@ class Koordynacja(unittest.TestCase):
         p['PIR03'][2:4] = [9275,-13670]
         p['KL24'][2:4] = [13445,-13100]
         self.sprawdz('PIR03 poza')
-        p['PIR03'][2:4] = [13445,-12713]                  # błąd sprzed P-288: róg przy kominku
-        self.sprawdz('PIR03 zbyt blisko')
+        p['PIR03'][2:4] = [13445,-17000]                  # P-288, odrzucone: przy oknie zamiast przy kominku
+        self.sprawdz('PIR03 poza')
         self.sprawdz('KL24 poza')
 
     def test_dostep_klawiszy(self):

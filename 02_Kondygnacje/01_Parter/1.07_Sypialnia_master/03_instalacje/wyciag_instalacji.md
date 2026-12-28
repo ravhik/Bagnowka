@@ -20,7 +20,7 @@
 | `LAN02` | T | 13680, -15000, 300 | E | RACK | — / SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby) | RTV, dwa niezależne porty. |
 | `N3` | K | 16260, -17305, 2450 | N | RPral | RPral-Q09 / IO3.DO05 ZAŁ / DO06 KIER | zasilanie żaluzji fasadowej — puszka nad nadprożem przy ościeżu wsch. |
 | `N4` | K | 13735, -17225, 2700 | SUFIT | RPral | RPral-Q09 / IO3.DO07 ZAŁ / DO08 KIER | zasilanie napędu karnisza w maskownicy (narożnik zach.) |
-| `PIR08` | K | 14797, -12891, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / IO2.DI12 | Czujnik ruchu SATEL AQUA S 24 V na uchwycie, soczewka kurtynowa, pole zwrócone na podłogę: przejście sypialni → SM5. Nie należy do alarmu |
+| `PIR08` | K | 14797, -12891, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / Z88 → INT-IORS → IO2.DI12 | Czujnik ruchu SATEL AQUA S 24 V na uchwycie, soczewka kurtynowa, pole zwrócone na podłogę: przejście sypialni → SM5. Linia SATEL bez funkcji alarmu |
 | `SM10` | L | 13955, -12900, 2760 | SUFIT | RPral | RPral-Q03 / stałe (kontaktrony 24 V) | LED w drążkach szafy (4 profile po ok. 1,1 m) i profil górny, 3000 K; zasilacz 24 V 60 W w górnej blendzie za klapką, kontaktrony skrzydeł |
 | `SM1a` | L | 14920, -10850, 2800 | SUFIT | RPral | RPral-Q03 / DIM1.O1 (SW1 ← IO2.DO09) | tuba natynkowa 60°, wys. ok. 120 mm • Oś przejścia x 14,92 między szafą (14,37) a ścianą (15,46); poza zasięgiem skrzydeł szafy (14,82); 0,85 m za drzwiami |
 | `SM1b` | L | 14920, -12240, 2800 | SUFIT | RPral | RPral-Q03 / DIM1.O1 (SW1 ← IO2.DO09) | tuba natynkowa 60°, wys. ok. 120 mm • Oś przejścia; y = oś drzwi do garderoby (−11,83…−12,64) |

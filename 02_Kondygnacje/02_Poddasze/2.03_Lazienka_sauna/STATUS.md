@@ -53,3 +53,4 @@ Do potwierdzenia przed zamówieniem: karta wanny i jej wnętrza, wymiary stelaż
 ## Alarm i czujniki · 28.12.2026
 
 - Czujnik wilgotności RH06 przy wywiewie, wietrzenie po kąpieli (P-296). Panel PN5 niekupowany, zostaje kabel (P-290).
+- Czujnik obecności mikrofalowy MW7: światło świeci, dopóki ktoś jest w łazience (P-298).

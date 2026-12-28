@@ -93,9 +93,9 @@ punkty:
     xyz: [10050, -7480, 2500]
     grupa: K
     obwod: — (SELV 24 V z PS24)
-    ster: IO1.DI08 + PWM1.IN4
+    ster: Z97 → INT-IORS → IO1.DI08 + PWM1.IN4
     kabel: [C154, U/UTP Cat.6, '10']
-    funkcja: Czujnik ruchu SATEL AQUA Ring S 24 V • sufitowa Ø97 × 29 • styk NC, impuls 2 s • sygnał do IO1 i PWM1. W AUTO uruchamia tylko światło pod szafką U3. Nie wygaszać ręcznie wybranej sceny.
+    funkcja: 'Czujnik obecności mikrofalowy 24 GHz Merrytek MSA200D RC, Ø52,5 × 34 • widzi także osobę bez ruchu • styk NO do INT-IORS, zwarty przez cały czas obecności • w AUTO uruchamia tylko światło pod szafką U3, ręcznie wybranej sceny nie gasi'
     bylo_PD09: [10075, -7240, 2500]
     cel: Nad dojściem, czujnik z maską korytarza. Nie kończyć kąpieli od braku ruchu.
   GN38:

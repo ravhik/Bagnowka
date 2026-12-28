@@ -5,7 +5,7 @@
 ## 1. Elektryka, oświetlenie i Smart Home (6 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
-| `CZ3` | K | 8010, -6650, 2800 | SUFIT | R-AUT | — (SELV 24 V z PS24) / IO1.DI08 | Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło garderoby wejściowej Śl1. Czas świecenia i próg jasności ustawia program |
+| `CZ3` | K | 8010, -6650, 2800 | SUFIT | R-AUT | — (SELV 24 V z PS24) / Z90 → INT-IORS → IO1.DI08 | Czujnik obecności mikrofalowy 24 GHz Merrytek MSA200D RC, Ø52,5 × 34, widzi także osobę bez ruchu: światło garderoby wejściowej Śl1 |
 | `GN26` | G | 9100, -7250, 300 | W | R-AUT | RA-Q28 / — | Gniazdo gospodarcze 230 V 16 A w dolnej szafce pod siedziskiem E12c (suszarka butów / ładowarka odkurzacza) |
 | `KL12` | K | 7875, -6120, 1100 | S | RG | — (SELV 24 V z PS24) / k1→IO1.DI01 | Przycisk 1-klawiszowy na ścianie SW02 obok drzwi garażowych D-1.15a (h +1100, poza światłem E13): impuls bramy W11 |
 | `KT14` | T | 7750, -5510, 1100 | S | SATEL | — (SATEL) / Z14 | Kontaktron, przejście garaż/dom. |

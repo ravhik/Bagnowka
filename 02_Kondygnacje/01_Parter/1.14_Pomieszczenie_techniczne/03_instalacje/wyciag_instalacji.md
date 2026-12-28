@@ -8,7 +8,7 @@
 | `AC-T` | G | 1180, -9390, 2470 | N | RG | T1-QT / regulator lokalny | Puszka rezerwowa chłodzenia technicznego (etap II jeśli potrzebne; po odchudzeniu RACK do 27U wywiew W-1.14 wystarcza) |
 | `AU-AC` | G | 500, -8920, 420 | E | RG | T1-QA / ręczne odłączenie | Audio 1–3 poza UPS i EPS, osobna PDU N |
 | `CAM06` | T | -210, -9550, 2800 | SUFIT | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, dojście zachodnie. |
-| `CZ5` | K | 1250, -7480, 2800 | SUFIT | R-AUT | — (SELV 24 V z PS24) / IO1.DI10 | Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło PG1. Czas świecenia i próg jasności ustawia program |
+| `CZ5` | K | 1250, -7480, 2800 | SUFIT | R-AUT | — (SELV 24 V z PS24) / Z92 → INT-IORS → IO1.DI10 | Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło PG1. Czas świecenia i próg jasności ustawia program |
 | `DET02` | T | 1500, -8140, 2800 | SUFIT | SATEL | — (SATEL) / Z29 | Czujka dymu optyczna, pom. techniczne, sufit • Czujka SATEL TSD-1, tryb dym |
 | `DOL` | G | 1620, -9340, 1240 | N | RG | RG-Q18 / RG/IO1.DO03 przez separację | Dolewka z przerwą powietrzną przy ZD. Odpływ sezonowy ZS1 osobno |
 | `GN30` | G | 2740, -7065, 1500 | S | R-AUT | RA-Q11 / IO1.DO25 | Pompka cyrkulacji CWU, gniazdo sterowane IO1.DO25 |
@@ -24,8 +24,8 @@
 | `PS24-RA` | G | 260, -7580, 1200 | E | R-AUT | RA-Q13 / — | Zasilacz 24 V DC 10 A + DC-UPS + akumulator 7 Ah (R-AUT) |
 | `PS24-RG` | G | 300, -7900, 800 | E | RG | RG-Q37 / — | Zasilacz 24 V DC 10 A + DC-UPS + akumulator 7 Ah (RG-A) |
 | `SAT-AC` | G | 215, -8380, 1320 | E | RG | RG-Q36 / — | SATEL OMI-4 75 VA i 17 Ah do potwierdzenia po bilansie, zmiana z 40 VA rev2 |
-| `SAT-ORS` | T | 215, -8380, 1320 | E | SATEL | — / T1 OUT4 PIR02, OUT5 STOP AHU, OUT6 PIR06, OUT9 PIR07 | INT-ORS do rozdzielnic. Niezależne przekaźniki i wejścia RP1 dla PIR06/07. |
-| `SAT01` | T | 215, -8380, 1520 | E | SATEL | — (SATEL) / centrala | INTEGRA 128 Plus + 8 INT-E + INT-ORS + ETHM-1 Plus (C305, VLAN 30) + INT-GSM LTE w obudowie centrali, antena na zewnątrz obudowy; bateria 17 Ah wg bilansu |
+| `SAT-ORS` | T | 215, -8380, 1320 | E | SATEL | — / T1 OUT4 PIR02, OUT5 STOP AHU, OUT6 PIR06, OUT9 PIR07 | INT-IORS do rozdzielnic. Niezależne przekaźniki i wejścia RP1 dla PIR06/07. |
+| `SAT01` | T | 215, -8380, 1520 | E | SATEL | — (SATEL) / centrala | INTEGRA 128 Plus + 8 INT-E + INT-IORS + ETHM-1 Plus (C305, VLAN 30) + INT-GSM LTE w obudowie centrali, antena na zewnątrz obudowy; bateria 17 Ah wg bilansu |
 | `TH-R` | T | 680, -8780, 1040 | E | RACK | W20 / RACK I/O | Temperatura i RH przy wlocie, drugie T przy wyrzucie, alarm lokalny |
 | `UP-RG` | T | 320, -7960, 850 | E | RACK | — / SW-DIN-RG → SW-A / SW-B (RSTP); VLAN 10/30 | Uplinki switcha DIN RG (RG-A) |
 | `W20` | G | 480, -8920, 150 | E | RG | RG-Q35 / — | RACK: UPS online 2 kVA (wejście z RG-Q35) |

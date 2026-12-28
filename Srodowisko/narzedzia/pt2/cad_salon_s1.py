@@ -444,7 +444,7 @@ def rzut():
     r.pakapit(f'Kąty między krawędziami ekranu z pięciu miejsc wynoszą {fv[0]}–{fv[-1]}°. Oczy na sofie +1030, na fotelu +1100. W dzień zasłona lub żaluzja ogranicza odbicie O5. Przy filmie wyłączyć S1, S2 i S3.', 418, y+40, 160, 2.0, inter=1.55)
     r.tabela(300, y-8, [('Punkt', 32), ('Położenie', 43), ('Koordynacja  /  mm od gotowych powierzchni', 204)], [
         ('KL24', 'SZ4 od salonu', '150 od narożnika z jadalnią, h 1100. KL11 na sąsiednim licu. Przy stole 3400 za wsuniętymi krzesłami zostaje 605.'),
-        ('PIR03', 'SW18 przy oknie O5', '305 od ściany południowej, h 2400, 4,4 m od kominka. Oś 45° na jadalnię, zasłona nie zakrywa czujki.'),
+        ('PIR03', 'SW18 przy kominku', '300 od obudowy kominka, h 2400. Oś 45° na okno O5, wkład poza polem widzenia.'),
         ('S1a / S1b', 'stolik / kominek', 'Oś owalu i akcent na spieku powyżej szkła. Tuby z cofniętym źródłem.'),
         ('S2a / S2b', 'przejście', 'Po obu stronach nawiewu, 850 od osi TV. DIM2.O2.'),
         ('S3 / S4', 'karnisz / panel', 'Profile osłonięte. Film wyłącznie S4 na 10%.'),
@@ -543,7 +543,7 @@ def rozwiniecie():
         lay = 'T-SSWIN' if nm=='PIR03' else 'E-STEROWANIE' if nm == 'KL24' else 'T-AUTOMATYKA' if nm == 'HD02' else 'T-LAN' if nm == 'LAN03' else 'E-GNIAZDO'
         ukryty = nm in ('GN15', 'HD02', 'GN14', 'LAN03')
         d.poly(box(X(y)-w/2, oz+z-h/2, X(y)+w/2, oz+z+h/2), lay, 35, **({'linetype': 'KRESKOWA'} if ukryty else {}))
-    d.t(X(-16700), oz+2400, 'PIR03', 1.8, lay='T-SSWIN', b=True)
+    d.t(X(-13180), oz+2400, 'PIR03', 1.8, lay='T-SSWIN', b=True)
     d.t(X(-14970), oz+390, 'za frontem GN14, LAN03', 1.8, lay='E-GNIAZDO', tlo=True)
     d.t(X(-14940), oz+1000, 'za ekranem GN15, HD02', 1.8, lay='E-GNIAZDO', tlo=True)
     d.r.wymiary([X(v) for v in (SL, C['kolumny']['y'][0]-kw/2, p['y'][0], t['os_y']-tw[0]/2, t['os_y'], t['os_y']+tw[0]/2, p['y'][1], C['kolumny']['y'][1]+kw/2, -12613)],

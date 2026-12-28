@@ -7,7 +7,7 @@
 |---|---|---|---|---|---|---|
 | `C430` | H | 11745, -7220, 750 | E | RPral | — / RPral/IO3 RS-485 | Odcinek RS-485 do LS02 z RPral na SW09. Przepust poza strefą armatury do uzgodnienia. |
 | `CO02` | H | 11745, -7220, 490 | E | LS02 | — / siłowniki ← RPral/IO3.DO17-22 (C298-S) | Rozdzielacz 12 obwodów na SW09 przy szafie RPral, za koszami 1–2. Osłona zdejmowana. |
-| `CZ1` | K | 12950, -6400, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / IO1.DI07 | Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło pralni. Czas świecenia i próg jasności ustawia program |
+| `CZ1` | K | 12950, -6400, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / Z85 → INT-IORS → IO1.DI07 | Czujnik obecności mikrofalowy 24 GHz Merrytek MSA200D RC, Ø52,5 × 34, widzi także osobę bez ruchu: światło pralni |
 | `GN3` | G | 11675, -6725, 755 | E | RPral | RPral-Q05 / — | Pralka. Pod blatem za koszem 4, nad półką okapową, IP44, RCBO. Dostęp po wyjęciu kosza 4 i zdjęciu osłony. |
 | `GN4` | G | 11675, -6635, 755 | E | RPral | RPral-Q06 / — | Suszarka. Pod blatem za koszem 4 obok GN3, IP44, RCBO. Dostęp jak do GN3. |
 | `GN5` | G | 11675, -6690, 1100 | E | RPral | RPral-Q07 / — | Gniazdo nad blatem przy zsypie, odsunięte od boku słupka AGD. |

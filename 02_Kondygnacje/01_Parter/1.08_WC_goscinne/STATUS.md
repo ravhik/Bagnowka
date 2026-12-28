@@ -36,3 +36,4 @@
 ## Zmiana · 28.12.2026 (P-281)
 
 - Czujnik `TS07` w ramce włącznika `KL9` na H 1100. Arkusze `F-1.08_01`, `F-1.08_02`, `IE-1.08` w rewizji W11. Wizualizacje pokazują jeszcze osobną zaślepkę.
+- Czujnik obecności mikrofalowy MW4: światło świeci, dopóki ktoś jest w WC (P-298).

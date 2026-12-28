@@ -104,7 +104,7 @@ class Equipment(unittest.TestCase):
         self.assertEqual(loads['RG'],(346,576))
         self.assertEqual(loads['RACK'],(15,22))
         self.assertEqual(loads['PoE W'],(244,400))
-        self.assertEqual(loads['SAT Z'],(56,80))
+        self.assertEqual(loads['SAT Z'],(72,104))
         for key,(n,m) in loads.items():self.assertGreaterEqual(100*(m-n)/m,20 if key=='SW-A' else 30,key)      # P-290
         self.assertEqual(len(din),24)
         self.assertEqual(len(set(q[0] for q in din)),24)
@@ -151,7 +151,7 @@ class Equipment(unittest.TestCase):
 
     def test_rama_sat(self):
         a=sat_budget()
-        self.assertEqual((a['base'],a['max'],round(a['available']),a['alarm']),(515,1230,577,770))
+        self.assertEqual((a['base'],a['max'],round(a['available']),a['alarm']),(515,1270,577,730))
         self.assertLess(a['odb_alarm']+a['base'],2000)
         cfg=deepcopy(C)
         cfg['satel']['odbiory']['TSD-1'][1]=50

@@ -58,8 +58,8 @@ number:                                      # nastawy z tabletu, pamiętane w m
     id: czas_swiecenia
     optimistic: true
     restore_value: true
-    initial_value: 60
-    min_value: 15
+    initial_value: 0                         # czujnik MW2 sam trzyma sygnał, dopóki ktoś jest w holu
+    min_value: 0
     max_value: 600
     step: 15
 
@@ -175,7 +175,7 @@ binary_sensor:
     name: "1.02 Hol — obecność"
     id: obecnosc
     device_class: occupancy
-    lambda: return id(mw2).state || id(mw6).state;
+    lambda: return id(mw2).state || id(pir02).state;
     filters:
       - delayed_off: !lambda "return (uint32_t) (id(czas_swiecenia).state * 1000);"
     on_press:
@@ -202,8 +202,8 @@ KLAWISZ = """    on_multi_click:
 def konfiguracja():
     W = lambda k, nazwa, i, tresc="", **o: A.wej(SP, "M-IO", WE[k], nazwa, i, tresc, **o)
     t = LOGIKA + W("KL27", "KL27 — krótko: lampy, przytrzymanie: stałe świecenie", "kl27", KLAWISZ)
-    for k, gdzie in (("MW2", "korytarz"), ("PIR02", "wnęka przy gabinecie, styk INT-ORS")):
-        t += W(k, f"{k} — {gdzie}", k.lower(), extra="    device_class: occupancy\n")
+    for k, gdzie in (("MW2", "korytarz"), ("PIR02", "wnęka przy gabinecie, styk INT-IORS")):
+        t += W(k, f"{k} — {gdzie}", k.lower(), filtr="[delayed_off: 60s]" if k == "PIR02" else "[delayed_on: 20ms, delayed_off: 20ms]", extra="    device_class: occupancy\n")
     t = A.io(1, {f"DO{n:02d}": k for k, n in WY.items()}, SP, t, "hol 1.02 — lampy, lampka nocna, klawisz, czujniki")
     t = re.sub(r"^# .*WYGENEROWANE.*\n", NAG.format(plik=PLIK), t, count=1).replace("r-aut-", "rpral-").replace("R-AUT", "RPral")
     return re.sub(r"!secret (api_key|ota)_(\w+)", r"!secret \1_rpral_\2", t)

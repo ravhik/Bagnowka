@@ -354,8 +354,8 @@ boneIO to sterownik na szynę DIN polskiej firmy z Łodzi. Z punktu widzenia ele
 | Element | Kabel | Zacisk w RPral/IO1 |
 |---|---|---|
 | Klawisz KL27 przy wejściu | C478, skrętka | wejście 15 |
-| Czujka PIR02 we wnęce, styk z SATEL | C396 | wejście 9 |
-| Czujnik MW2 w korytarzu | C479, skrętka | wejście 17 |
+| Czujka PIR02 we wnęce, styk z SATEL | C396, osobna para | wejście 9 |
+| Czujnik MW2 w korytarzu | C479 do INT-IORS w RPral, stąd styk | wejście 17 |
 | Lampy sufitowe K4 | YDYp 3×1,5 | wyjście 2, obwód RPral-Q01 |
 | Lampka nocna KN-P2 | YDYp 3×1,5 | wyjście 4, obwód RPral-Q01 |
 
@@ -454,13 +454,13 @@ Centrala **SATEL INTEGRA 128 Plus** w pom. 1.14. Wykonuje i programuje ją insta
 
 | Element | Założenie |
 |---|---|
-| Rozszerzenia | 8 × INT-E (wejścia), INT-ORS (przekaźniki), ETHM-1 Plus (sieć), INT-GSM LTE (druga droga powiadomień) |
+| Rozszerzenia | 8 × INT-E (wejścia), 3 × INT-IORS (wejścia i przekaźniki: kaseta w 1.14, pole nad RPral, RP1), ETHM-1 Plus (sieć), INT-GSM LTE (druga droga powiadomień) |
 | Obsługa | na co dzień panel HA1 w jadalni, z kodem; jeden manipulator MAN01 w szafie wiatrołapu jako zapas |
 | Syrena zewnętrzna | SY01, SP-4006 R z własnym akumulatorem, H 2700 na ścianie garażu przy wejściu |
 | Syreny wewnętrzne | SY02 w holu poddasza, SY03 w holu parteru: SPW-100 schowane nad sufitem, widać tylko białą płytkę perforowaną 180 × 180 |
 | Zasilanie | obwód RG-Q36 z szyny B1, zasilacz 75 VA, akumulator 17 Ah do sprawdzenia bilansem |
 | Podtrzymanie | co najmniej 12 h czuwania i 15 min alarmu |
-| Wykorzystanie | 56 z 80 linii |
+| Wykorzystanie | 72 ze 104 linii |
 
 ### 9.1 Czujki
 
@@ -477,7 +477,7 @@ Centrala **SATEL INTEGRA 128 Plus** w pom. 1.14. Wykonuje i programuje ją insta
 | Zalanie | 1.03, 1.05, 1.08, pod schodami, zlew, 1.14 (dwa), 2.03 | Z34–Z41 |
 | Pozostałe | zawór wody, sabotaże, awaria zasilania | Z49, Z52–Z55 |
 
-PIR03 wisi w narożniku salonu przy oknie O5, 4,4 m od kominka. Zasłona nie może jej zakrywać. Linie Z12, Z46 i Z51 są wolne. Oprócz systemu w holu 1.02 wisi jedna autonomiczna czujka dymu na baterię (SDA-250), której wymagają przepisy.
+PIR03 wisi na ścianie przy kominku, 300 mm od obudowy, i patrzy ukośnie na okno tarasowe O5. Linie Z12, Z46 i Z51 są wolne. Oprócz systemu w holu 1.02 wisi jedna autonomiczna czujka dymu na baterię (SDA-250), której wymagają przepisy.
 
 ### 9.2 Co robi alarm
 
@@ -495,16 +495,17 @@ Home Assistant łączy się z alarmem przez moduł ETHM-1 Plus. Panel HA1 pokazu
 
 ### 9.3 Jak boneIO dostaje sygnał z czujek SATEL
 
-Czujki podłącza się **tylko do SATEL**. boneIO dostaje kopię sygnału ze styku przekaźnika:
+Wszystkie czujki, także czujniki obecności i ruchu dla świateł, podłącza się **tylko do SATEL**. boneIO dostaje kopię sygnału ze styku przekaźnika:
 
-**czujka → wejście SATEL (INT-E) → przekaźnik INT-ORS → wejście boneIO → światło**
+**czujnik → wejście SATEL → przekaźnik INT-IORS → wejście boneIO → światło**
 
-| Sygnał | Styk INT-ORS | Kabel | Wejście boneIO | Po co |
-|---|---|---|---|---|
-| PIR02, hol 1.02 | 1 (OUT4) | C396 | RPral/IO1, wejście 9 | światło wnęki przy gabinecie |
-| PIR06, hol 2.01 | 3 (OUT6) | C397, para 1 | RP1/IO1, wejście 10 | wieczorem lampy na 40 %, w nocy tylko światło nocne |
-| PIR07, hol 2.01 wschód | 4 (OUT9) | C397, para 2 | RP1/IO1, wejście 11 | wieczorem lampy na 40 %, w nocy tylko światło nocne |
-| KT09, drzwi tarasowe jadalni | 6 (OUT11) | w szafie | R-AUT/IO1, wejście 22 | przy otwartych drzwiach żaluzja N7 nie zjeżdża |
+Kable czujników biegną do najbliższej szafy, jak dotąd. Moduł INT-IORS stoi w tej samej szafie i ma 8 wejść oraz 8 przekaźników.
+
+| Moduł INT-IORS | Magistrala | Czujniki i linie | Dodatkowe styki |
+|---|---|---|---|
+| pole nad RPral, obok LZ1 | C396, dwie pary | MW1–MW4, CZ1, CZ2, CZ11, PIR08 (Z81–Z88) | PIR02 na osobnej parze C396 z kasety, RPral/IO1 wejście 9 |
+| kaseta w 1.14 | w kasecie | MW5, CZ3, CZ4, CZ5 (Z89–Z92) | PIR02, stop rekuperatora, KT09 (drzwi tarasowe) → R-AUT/IO1 wejście 22 |
+| RP1 | C397, dwie pary | MW7, CZ6, PNO03, PNO05 (Z97–Z100) | PIR06 → RP1/IO1 wejście 10, PIR07 → wejście 11 |
 
 Styk 2 (OUT5) zatrzymuje rekuperator przy pożarze. Idzie prosto do rekuperatora kablem C433, z pominięciem boneIO.
 
@@ -514,8 +515,14 @@ Styk 2 (OUT5) zatrzymuje rekuperator przy pożarze. Idzie prosto do rekuperatora
 - Drzwi tarasowe: styk zwarty oznacza zamknięte. Przerwany przewód działa jak otwarte drzwi, więc żaluzja nie zjedzie.
 - Droga jest w całości przewodowa. Działa bez sieci, internetu i Home Assistant.
 - Pozostałe czujki (okna, dym, zalanie) widzi Home Assistant przez moduł ETHM-1 Plus. Służy to do podglądu i powiadomień, nie do ochrony.
-- Czujniki MW, CZ, PNO i PIR08 nie należą do alarmu i wchodzą prosto do boneIO.
-- Modele 24 V: sufitowe SATEL AQUA Ring S, kierunkowe AQUA S z soczewką kurtynową, w sufitach GK (MW2, MW4) wpuszczane Finder 18.31.0.024.0300. AQUA ma styk NC, Finder NO.
+- Linie Z81–Z100 służą tylko światłu i nie wywołują alarmu.
+- W C396 i C397 żyły CLK i DTA magistrali prowadzić w osobnych parach, każdą z masą.
+- INT-IORS w RPral i RP1 zasila PS24 przez **izolowaną** przetwornicę 24/12 V, minimum 0,5 A. Masę wyjścia 12 V łączy się tylko z masą magistrali SATEL.
+- Gdy SATEL nie działa, światło włącza się klawiszem.
+- **MW1–MW5, MW7, CZ1–CZ4:** czujnik obecności mikrofalowy 24 GHz Merrytek MSA200D RC, zasilanie 24 V. Widzi także osobę siedzącą bez ruchu. Styk jest zwarty przez cały czas obecności, światło gaśnie ok. 30 s po wyjściu. Najpierw kupić i sprawdzić jedną sztukę.
+- **CZ5, CZ6:** SATEL AQUA Ring S 24 V. W tych pomieszczeniach pracują maszyny, które mogłyby mylić radar.
+- **CZ11, PIR08, PNO03, PNO05:** SATEL AQUA S 24 V z soczewką kurtynową. Reagują na wstanie z łóżka; radar widziałby też śpiącego.
+- **PS24 zasila czujniki 24 V, SATEL zasila tylko czujki alarmowe 12 V.** Do INT-IORS dochodzi sam styk.
 
 ## 10. Monitoring
 
@@ -721,7 +728,7 @@ W szafie IT leży **zapasowy moduł boneIO 32×10 A**. Kopie programów wszystki
 | 14 | Gniazdo W14 w łazience 2.03 jest bez grzejnika; potwierdzić, czy zostaje na szynie B2 | inwestor |
 | 15 | boneIO Dimmer: producent każe zasilać wszystkie zaciski modułu z jednego zasilacza. Sprawdzić podział między zasilacz z podtrzymaniem i zasilacze LED | projektant, producent |
 | 16 | Czujnik wiatru WS02 podaje sygnał do dwóch szaf. Zapewnić osobne styki, żeby nie łączyć ich obwodów 24 V | projektant |
-| 17 | RP1: szafa przeliczona dla modułów 32×10 A, zajęte 197 z 336 miejsc na szynie. Zostaje sprawdzenie temperatury w szafie | projektant, prefabrykator |
+| 17 | RP1: szafa przeliczona dla modułów 32×10 A, zajęte 206 z 336 miejsc na szynie. Zostaje sprawdzenie temperatury w szafie | projektant, prefabrykator |
 | 18 | Odstęp kabli 230 V od sygnałowych: w projekcie co najmniej 5 cm, producent boneIO zaleca 50 cm na trasach równoległych. Zwiększyć, gdzie jest miejsce, a na długich ciasnych odcinkach ustalić ekranowanie | projektant |
 | 19 | Rozstrzygnięte (P-278): kable C396 i C397 z SATEL do RPral i RP1 mają po ok. 22 m, zamówić po 25 m. Zmierzyć na budowie | elektryk |
 | 20 | Rozstrzygnięte (P-271): OUT7 tylko zamyka zawór wody W7, drukarka 3D ma osobne wyjście OUT12 przez przekaźnik ze stykiem NC | instalator SATEL |

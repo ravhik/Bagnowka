@@ -47,3 +47,4 @@
 ## Decyzje inwestora · 26.12.2026
 
 - W przedściance płyty pod przyszłe uchwyty w prysznicu i przy WC (P-218): [WZ-1](../../Wzmocnienia/WZ-1_Wzmocnienia_i_bramki.pdf).
+- Czujnik obecności mikrofalowy MW3: światło świeci, dopóki ktoś jest w łazience (P-298).

@@ -91,10 +91,21 @@ def test_alarm():
     assert {P[k][0] for k in dym} >= {'1.02', '1.04', '1.07', '1.09', '1.14'}
     assert {'DET05', 'DET11', 'DET12', 'DET13'} <= set(PODD)
     assert 'dym' not in P['DET14'][8].lower() and P['DET14'][4] == 1500
-    linie = [m for k, v in W.items() for m in re.findall(r'^Z\d\d', str(v[1]))]
+    linie = [m for k, v in W.items() for m in re.findall(r'^Z\d+', str(v[1]))]
     assert len(linie) == len(set(linie)), sorted(linie)
     sat = [v[2] for k, v in W.items() if re.match(r'(PIR0[1-7]|DET|KT|OKD|SY|ZA)', k)]
     assert len(sat) == len(set(sat)), sorted(sat)
+
+
+def test_obecnosc():
+    """P-298: czujniki świateł wchodzą do SATEL, boneIO dostaje kopię z INT-IORS; w łazienkach tylko mikrofalowe czujniki obecności."""
+    W = {**{k: (v[0], v[5], v[8]) for k, v in P.items()}, **{k: (None, v['ster'], v['funkcja']) for k, v in PODD.items()}}
+    cz = [k for k in W if re.fullmatch(r'(MW|CZ|PNO)\d+|PIR08', k)]
+    assert len(cz) == 16
+    for k in cz:
+        assert re.match(r'Z(8[1-9]|9\d|100) → INT-IORS → .*(DI|IN)\d', W[k][1]), (k, W[k][1])
+    for k in ('MW3', 'MW4', 'MW7'):
+        assert 'obecności mikrofalowy' in W[k][2], k
 
 
 def test_bez_bramek():

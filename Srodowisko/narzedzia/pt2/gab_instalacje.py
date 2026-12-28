@@ -408,11 +408,11 @@ def _wpis(p):
     szafa = "RACK" if pid.startswith("LAN") else "SATEL" if pid.startswith(("DET", "KT")) else "LS02" if pid == "TS04" else "lokalnie" if pid == "HD04" else "RPral"
     obw = obw or {"RACK": "—", "SATEL": "— (SATEL)", "LS02": "— (24 V z LS)", "lokalnie": "—", "RPral": "— (SELV 24 V z PS24)"}[szafa]
     st = {"KL3": "k1→IO1.DI04; k2→IO1.DI10 + PWM2.IN6", "KL3-ROL": "k1→IO3.DI01; k2→IO3.DI03; k3→IO3.DI02; k4→IO3.DI04", "KL4": "k1→IO1.DI05; k2→IO1.DI11 + IO3.DI10 + PWM2.IN7",
-          "G1": "DIM2.O1 (SW1 ← IO1.DO06)", "G5": "PWM2.CH8", "G6": "IO1.DO11", "LN01": "IO1.DO07", "GN8a": "IO1.DO09", "GN3D": "K-3D ← IO1.DO10 i SATEL OUT12 (NC)", "CZ11": "IO1.DI12",
+          "G1": "DIM2.O1 (SW1 ← IO1.DO06)", "G5": "PWM2.CH8", "G6": "IO1.DO11", "LN01": "IO1.DO07", "GN8a": "IO1.DO09", "GN3D": "K-3D ← IO1.DO10 i SATEL OUT12 (NC)", "CZ11": "Z87 → INT-IORS → IO1.DI12",
           "N1": "IO3.DO01 ZAŁ / DO02 KIER", "N2": "IO3.DO03 ZAŁ / DO04 KIER", "TH08": "RPral/IO2 RS-485", "TS04": "→ LS02 strefa Z1 (sterujący)", "DET09": "Z42", "KT03": "Z03", "KT04": "Z04",
           "HD04": "przepust ekran ↔ komoda M3"}.get(pid, "SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)" if pid.startswith("LAN") else "—")
     uw = "WIATR → podnieś i blokuj; klawisze KL3-ROL; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s" if pid in ("N1", "N2") else \
-         "Czujka 4-przewodowa z pamięcią alarmu; linia pożarowa 24 h; Z42 do potwierdzenia" if pid == "DET09" else "Osobny obwód RCBO B10; odcięcie L0 z DET09" if pid == "GN3D" else "Styk NC, impuls 2 s: ruch = styk rozwarty" if pid == "CZ11" else "—"
+         "Czujka 4-przewodowa z pamięcią alarmu; linia pożarowa 24 h; Z42 do potwierdzenia" if pid == "DET09" else "Osobny obwód RCBO B10; odcięcie L0 z DET09" if pid == "GN3D" else "Styk NC do INT-IORS; przekaźnik powtarza ruch, zwarty = ruch" if pid == "CZ11" else "—"
     return [pom, gr, round(x), round(y), round(h), st, obw, kab, opis[0].upper() + opis[1:], szafa, "Gabinet 1.04 rev. 4 / Bramka 3", uw]
 
 

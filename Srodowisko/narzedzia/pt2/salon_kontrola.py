@@ -75,12 +75,17 @@ def kontrola(s, d):
     a = s.c['oswietlenie']
     if p['KL24'] != [s.arch['sciany']['SZ4']['rdzen'][0][2]+15, -13185-150, 1100]:
         e.append('KL24 poza narożem SZ4')
-    # P-288, decyzja inwestora: narożnik SW18 przy oknie O5, daleko od kominka i poza pakietem zasłony (K-O5 do y −17155)
+    # P-299, decyzja inwestora: przy kominku, patrzy na okno tarasowe O5; wkład poza polem 81°, oś 45° na południowy zachód
     x, y, z = p['PIR03']
-    if x != s.e or z != 2400 or not s.s+250 <= y <= s.s+400:
-        e.append('PIR03 poza narożem SW18 przy O5')
-    if box(*s.kominek['wklad']['rect']).distance(Point(x, y)) < 3000:
-        e.append('PIR03 zbyt blisko kominka')
+    if x != s.e or z != 2400 or not 250 <= s.kominek['zabudowa'][1]-y <= 600:
+        e.append('PIR03 poza ścianą przy kominku')
+    kat = lambda u, v: math.degrees(math.atan2(v-y, u-x)) % 360
+    w0, _, w1, _ = s.arch['otwory']['O5']['rect']
+    if any(abs(kat(u, s.s)-225) > 40.5 for u in (w0, w1)):
+        e.append('PIR03 nie widzi okna O5')
+    k = s.kominek['wklad']['rect']
+    if any(abs(kat(u, k[1])-225) <= 40.5 for u in (k[0], k[2])):
+        e.append('PIR03 widzi wkład kominka')
     if not 1000 <= box(*s.kominek['wklad']['rect']).distance(Point(*p['DET14'][:2])) <= 3000 or p['DET14'][2] != 1500:
         e.append('DET14 poza zasięgiem kominka')
     # Podejście od jadalni przy stole 3400. Obrys ramion 600 i zasięg dłoni 500 (założenie).

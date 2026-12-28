@@ -5,7 +5,7 @@
 ## 1. Elektryka, oświetlenie i Smart Home (8 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
-| `CZ2` | K | 16000, -12284, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / IO2.DI09 | Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło garderoby. Czas świecenia i próg jasności ustawia program |
+| `CZ2` | K | 16000, -12284, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / Z86 → INT-IORS → IO2.DI09 | Czujnik obecności mikrofalowy 24 GHz Merrytek MSA200D RC, Ø52,5 × 34, widzi także osobę bez ruchu: światło garderoby |
 | `GN55` | G | 16450, -11134, 1200 | S | RPral | RPral-Q13 / — | gniazdo w zabudowie G02 (otwarta, nad szufladami) |
 | `GN56` | G | 16450, -13434, 1200 | N | RPral | RPral-Q13 / — | gniazdo (żelazko parowe) na ścianie meblowej w G01 |
 | `Ga1` | L | 15910, -11134, 1200 | S | RPral | RPral-Q03 / IO2.DO03 (razem z Ga3a/b, CZ2) | LED pod półkami G02, 3000 K; zasilacz 24 V 100 W na górnej półce G02 zasila G02 i G01; załączany razem z Ga3 czujnikiem CZ2 |

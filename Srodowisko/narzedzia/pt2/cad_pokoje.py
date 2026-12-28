@@ -537,7 +537,7 @@ def _draw_el_overlay_101_112(r, sc, mode='funkcja', include_vent=True):
     for pid, code, dx, dy, al in [('MW1', 'MW', -95, 0, 'MR'), ('CZ3', 'CZ', 95, 0, 'ML')]:
         p = pk[pid]
         _sym_czujnik(r, p['x'], p['y'], sc, code=code, layer='T-AUTOMATYKA')
-        r.tekst(pid if mode == 'funkcja' else f'{pid} (mmWave 24V)' if pid == 'MW1' else f'{pid} (PIR/HF 24V)', (p['x'] + dx, p['y'] + dy), 1.55, sc, al, 'T-AUTOMATYKA', gr=True, tlo=True)
+        r.tekst(pid if mode == 'funkcja' else f'{pid} (mmWave 24V)' if pid == 'MW1' else f'{pid} (mmWave 24V)', (p['x'] + dx, p['y'] + dy), 1.55, sc, al, 'T-AUTOMATYKA', gr=True, tlo=True)
 
     p = pk['PIR01']
     _sym_czujnik(r, p['x'], p['y'], sc, code='PIR', layer='T-SSWIN')
@@ -882,7 +882,7 @@ def build_elektryka_101_112():
         'KL1': 'Stacja 2-klaw. przy Dz1: k1 K1/Wyjście, k2 K2',
         'KL12': 'Przycisk 1-klaw. przy D-1.15a: impuls bramy W11',
         'MW1': 'Czujnik obecności mmWave/HF 24 V → K1/K2',
-        'CZ3': 'Czujnik obecności PIR/HF 24 V → Śl1',
+        'CZ3': 'Czujnik obecności mmWave 24 V → Śl1',
         'GN1': 'Gniazdo 2P+Z 16 A na panelu SW09 pod konsolą E01',
         'GN26': 'Gniazdo 2P+Z 16 A w dolnej szafce pod siedziskiem E12c',
         'TS01': 'Ukryty czujnik temperatury strefy LS01.Z5 (1.01+1.12)',

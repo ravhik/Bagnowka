@@ -25,4 +25,4 @@
 
 ## Alarm i czujniki · 28.12.2026
 
-- Jeden manipulator w domu: MAN02 usunięty (P-293). Centrala: 8 INT-E, moduł LTE, 56 z 80 linii (P-294). SW-A 24 porty (P-290).
+- Jeden manipulator w domu: MAN02 usunięty (P-293). Centrala: 8 INT-E, 3 INT-IORS, moduł LTE, 72 ze 104 linii (P-294, P-298). SW-A 24 porty (P-290).

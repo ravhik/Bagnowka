@@ -13,7 +13,7 @@ KL22 przy drzwiach i KL21 nad szafką nocną: biała szyna P5. PNO05 do LN05 noc
 | LN05 | 13655 | -10480 | 300 | RP1-Q03 | IO2.DO04 | C395 | YDYp 3×1,5 | 11 | Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K, przy łóżku; zasilanie z wyjścia DO [rev2] |
 | KL21 | 13655 | -10940 | 1100 | — (SELV 24 V z PS24) | k1→IO2.DI04 | C174 | U/UTP Cat.6 | 9 | Przycisk 1-klaw. przy łóżku: P5 |
 | KL22 | 13655 | -10100 | 1100 | — (SELV 24 V z PS24) | k1→IO2.DI05 | C175 | U/UTP Cat.6 | 10 | Stacja 1-klaw. • szyna |
-| PNO05 | 13655 | -10310 | 300 | — (SELV 24 V z PS24) | IO2.DI10 | C394 | U/UTP Cat.6 | 11 | Czujnik ruchu SATEL AQUA S 24 V nisko przy podłodze, soczewka kurtynowa → LN05. Styk NC, impuls 2 s |
+| PNO05 | 13655 | -10310 | 300 | — (SELV 24 V z PS24) | Z100 → INT-IORS → IO2.DI10 | C394 | U/UTP Cat.6 | 11 | Czujnik ruchu SATEL AQUA S 24 V nisko przy podłodze, soczewka kurtynowa → LN05. Styk NC do INT-IORS |
 | GN41 | 17475 | -11200 | 300 | RP1-Q08 | — | C172 | YDYp 3×2,5 | 14 | Biurko: 4 × 2P+Z |
 | GN42 | 13655 | -10650 | 300 | RP1-Q08 | — | C173 | YDYp 3×2,5 | 9 | Nocne: 2 × 2P+Z + USB-C PD |
 | GN69 | 17475 | -10430 | 300 | RP1-Q08 | — | C406 | YDYp 3×2,5 | 6 | Rezerwa do ładowania przy północnym końcu blatu. |

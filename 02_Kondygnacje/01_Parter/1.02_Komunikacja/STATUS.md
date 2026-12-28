@@ -34,3 +34,4 @@
 
 - Syrena SY03 schowana nad sufitem, widać tylko białą płytkę perforowaną 180 × 180 (P-292). Autonomiczna czujka dymu na baterię SDA-250 (P-291).
 - Wizualizacje pokazują jeszcze dwa czujniki MW2 i MW6.
+- Światło korytarza trzyma czujnik obecności mikrofalowy MW2; sygnał idzie przez SATEL (P-298).

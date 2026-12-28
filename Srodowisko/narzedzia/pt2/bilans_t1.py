@@ -177,7 +177,7 @@ def sat_budget(cfg=C):
         g.append(area)
     p=s['zasilanie']
     q=[('INTEGRA 128 Plus',1,130,200),('INT-E',s['ekspandery'],35,80),
-        ('INT-ORS',1,35,310),('ETHM-1 Plus',1,70,80)]
+        ('INT-IORS',s['iors']-s['iors_lokalne'],35,350),('ETHM-1 Plus',1,70,80)]
     fixed,peak=[sum(n*row[idx] for _,n,*row in q) for idx in (0,1)]
     allowance=(p['bateria_Ah']*p['udzial']-p['alarm_A']*p['alarm_h'])*1000/p['h']
     headroom=min(p['limit_A']*1000,p['alarm_A']*1000)-peak

@@ -211,7 +211,7 @@ def smart():
               f"Warunek dodatkowy +25% daje {ceil(LOADS['PoE W'][0]*1.25)} W.",
               'E13.2 bez Z46 i Z51, dodane Z42 i Z56–Z62 (P-288…P-291), cztery sygnały pomocnicze.'])]+[
               ('SPD LAN',9,16,7,43.75,30,'U21. Zewnętrzne C201, C220–225, C309, C330. Skuteczna ochrona przy wprowadzeniu, ocena odległości do GSU.'),
-              ('INT-ORS',5,8,3,37.5,30,'Proponowane przekaźniki nr 1–4 i 6. W7 na płycie przez odrębny interfejs.'),
+              ('INT-IORS przekaźniki',21,24,3,12.5,None,'Trzy moduły: kaseta 7/8, RPral 8/8, RP1 6/8 (P-298). W7 na płycie przez odrębny interfejs.'),
               ('SAT OUT płyta',6,16,10,62.5,30,'SY01 dwa, SY02 i SY03 wspólnie jeden, W7 dwa, reset DET jeden. Obciążalność wg toru.')],color=DARK)
     n_r=len(C['osie_od_dolu']['A'])
     sheet('16 RG','Rozdzielnica wspólna 576 M   /   1100 × 280 × 1950',
@@ -244,21 +244,24 @@ def smart():
     sheet('19 Wejścia SAT','SATEL   /   linie przewodowe',
           'Odczyt E13.2 rev2. Z12, Z46 i Z51 wolne. Z52–55 są propozycją T1. Numerację, rezystory, sabotaż i podział zasilania potwierdzić przy identyfikacji urządzeń.',
           'Linia|Symbol|Przewód|Funkcja|Płyta / ekspander|Źródło',[13,15,34,72,23,14],
-          [(z,k,w,t,'centrala' if int(z[1:])<=16 else 'INT-E %02d'%((int(z[1:])-17)//8+1),'E13.2' if z not in C['satel']['dodatkowe'] else 'P-289 / P-291' if z>'Z55' else 'T1')
+          [(z,k,w,t,'centrala' if int(z[1:])<=16 else 'INT-E %02d'%((int(z[1:])-17)//8+1) if int(z[1:])<=80 else 'INT-IORS '+('RPral','kaseta','RP1')[(int(z[1:])-81)//8],'E13.2' if z not in C['satel']['dodatkowe'] else 'P-298' if int(z[1:])>80 else 'P-289 / P-291' if z>'Z55' else 'T1')
            for i,(z,k,w,t) in enumerate(sat_inputs())])
 
     sheet('20 Wyjścia SAT','Sygnalizatory i wyjścia niezależne od HA',
-          'Oznaczenia OUT4/5/6/9 są funkcjonalne. Rzeczywiste adresy wyjść ekspandera po identyfikacji na magistrali. Styki obwodów różnych zasilaczy izolować. W7 otwierać wyłącznie po świadomym resecie.',
+          'Oznaczenia OUT są funkcjonalne. Rzeczywiste adresy wyjść ekspandera po identyfikacji na magistrali. Styki obwodów różnych zasilaczy izolować. W7 otwierać wyłącznie po świadomym resecie.',
           'Funkcja|Urządzenie|Cel|Tor|Warunek odbioru',[25,28,31,24,76],[
               ('OUT1, OUT2','Płyta','SY01 optyka / dźwięk','C294','Test syreny przy zamykaniu W7 z baterii. Zasilanie i sabotaż wg DTR.'),
               ('OUT3','Płyta','SY02 i SY03 wewnętrzne','C295, C496','Dwie syreny SPW-100, razem 640 mA. Próba bez LAN i pomiar głośności przy poduszkach.'),
-              ('OUT4','INT-ORS 1','PIR02 → RPral.DI09','C396','Światło wnęki przy gabinecie, zamiast czujnika MW6 (P-290). Powtarza stan czujki także przy wyłączonym alarmie.'),
-              ('OUT5','INT-ORS 2','STOP HV02','C433','Tylko czujki dymu i ciepła. Czad (DET14, Z60) nie zatrzymuje rekuperatora (P-291).'),
-              ('OUT6','INT-ORS 3','PIR06 → RP1.DI10','C397/1','Rozdzielić od PIR07. Światło nocne wg PD10.'),
+              ('OUT4','INT-IORS kaseta 1','PIR02 → RPral.DI09','C396','Światło wnęki przy gabinecie, zamiast czujnika MW6 (P-290). Powtarza stan czujki także przy wyłączonym alarmie.'),
+              ('OUT5','INT-IORS kaseta 2','STOP HV02','C433','Tylko czujki dymu i ciepła. Czad (DET14, Z60) nie zatrzymuje rekuperatora (P-291).'),
+              ('OUT6','INT-IORS w RP1, 5','PIR06 → RP1.DI10','w szafie','Rozdzielić od PIR07. Światło nocne wg PD10.'),
               ('OUT7','Płyta + interfejs','W7 zamknij','T1-06','Z34–41 → odcięcie do 15 s, Z49, brak otwarcia po restarcie.'),
               ('OUT8','Płyta + interfejs','W7 otwórz','T1-06','Wzajemna blokada kierunków, czas i krańcówki wg napędu. Ręczne obejście mechaniczne.'),
-              ('OUT9','INT-ORS 4','PIR07 → RP1.DI11','C397/2','Oddzielny styk i oddzielna para.'),
-              ('OUT11','INT-ORS 6','KT09 → R-AUT IO1.DI22','w szafie','Drzwi tarasowe jadalni zamknięte = styk zwarty. Otwarte: żaluzja N7 nie zjeżdża (P-231).'),
+              ('OUT9','INT-IORS w RP1, 6','PIR07 → RP1.DI11','w szafie','Oddzielny styk.'),
+              ('Światło 1–8','INT-IORS w RPral','MW1–MW4, CZ1, CZ2, CZ11, PIR08 → RPral','w szafie','Przekaźnik zwarty tak długo, jak czujnik widzi osobę. Działa także przy wyłączonym alarmie (P-298).'),
+              ('Światło 9–12','INT-IORS kaseta 3, 4, 5, 7','MW5, CZ3, CZ4, CZ5 → R-AUT IO1','w 1.14','Jak wyżej.'),
+              ('Światło 13–16','INT-IORS w RP1, 1–4','MW7, CZ6, PNO03, PNO05 → RP1','w szafie','Jak wyżej.'),
+              ('OUT11','INT-IORS kaseta 6','KT09 → R-AUT IO1.DI22','w szafie','Drzwi tarasowe jadalni zamknięte = styk zwarty. Otwarte: żaluzja N7 nie zjeżdża (P-231).'),
               ('OUT12','Płyta + przekaźnik DIN, styk NC','Dym DET09 → K-3D, drukarka 3D w 1.04','C477','Osobne wyjście, niezależne od W7 (P-271). Alarm dymu odcina gniazdo GN3D bez boneIO i HA.'),
               ('OUT10','Płyta + interfejs','Reset DET','lokalny','Wyłącznie po rozpoznaniu alarmu, zgodnie z DTR czujek 4-przewodowych.'),
               ('W7 stan','Odrębne tory','Z49 oraz RG IO2.DI12/13','C120','Krańcówki przez styki separowane. Rozbieżność stanów i brak domknięcia zgłaszane lokalnie.')])
@@ -313,8 +316,8 @@ def cabling():
        'C305':'Tylko ETHM-1 Plus. Nie przywracać C306.',
        'C307':'P04 do rewizji, odcinek operatora, łuk i zapas wg wymagań operatora.',
        'C334':'Do panelu wody, sprawdzić przejście 230 / 24 V, stosować przewód właściwy dla napięcia.',
-       'C396':'Rev2 podaje lokalnie 2 m. Wyjście musi dojść do RPral, nowy pomiar.',
-       'C397':'Rev2 podaje lokalnie 2 m. Dwie pary do RP1, nowy pomiar.',
+       'C396':'Magistrala SATEL do INT-IORS w RPral, dwie pary, i styk PIR02 na czwartej (P-298).',
+       'C397':'Magistrala SATEL do INT-IORS w RP1, dwie pary, dwie wolne (P-298).',
        'C418':'Dwie pary na SG A i B. EVU osobno T1-07. Nie zakładać wspólnego przewodu powrotnego.',
        'C432':'Rezerwa, nie podłączać. Pompa pracuje według własnej krzywej (P-283).',
        'C449':'Połączenie wewnętrzne sekcji N. Zweryfikować przypisanie obu WLZ.',
@@ -327,7 +330,7 @@ def cabling():
         if r['Pom.']!='1.14' and src not in ('SATEL','RACK','LS01','AUDIO-1.14','RG','R-AUT','GSU') and k not in ('C334','C433','C088','C089'):continue
         L=None
         if end in ROLE and src in origins and k not in ('C396','C397','C225'):L=route(src,end)
-        dest={'C396':'RPral / IO1.DI09','C397':'RP1 / IO1.DI10–11'}.get(k,end)
+        dest={'C396':'RPral / INT-IORS i IO1.DI09','C397':'RP1 / INT-IORS'}.get(k,end)
         wires.append([k,'LS02' if k=='C074' else src,dest,r['Typ'],r['L [m]'],L,ceil(L*1.12) if L else None,
                       comments.get(k,'Zaktualizować przebieg poza 1.14.' if not L else 'Sprawdzić po ostatecznym trasowaniu.')])
     for id,src,dest,t,l,detail in [
@@ -408,7 +411,7 @@ def energy():
            ('Zapis 30 dni',e['raw'],'TB','7 × 4 × 86400 × 30 / 8 / 10⁶, dziesiętnie. Okres do decyzji inwestora.'),
            ('Z narzutem 20%',e['usable'],'TB','Cel co najmniej 12 TB faktycznie dostępne po redundancji, przykładowo 2 × 16 TB w RAID 1 wg E13.1. Sprawdzić limit jednego dysku, ONVIF S/T i nagranie przy utracie WAN.'),
            ('SATEL z 17 Ah',17*.8/12,'A','Górna granica średnia przy redukcji do 80% pojemności, jeszcze bez rezerwy na alarm i ruch W7.'),
-           ('SAT bez czujek',sat_budget()['base']/1000,'A','Płyta na baterii, ETHM-1 Plus, 8 × INT-E oraz INT-ORS w gotowości. Doliczyć manipulatory i obciążenia.'),
+           ('SAT bez czujek',sat_budget()['base']/1000,'A','Płyta na baterii, ETHM-1 Plus, 8 × INT-E oraz INT-IORS w kasecie, w gotowości. INT-IORS w RPral i RP1 z PS24. Doliczyć manipulatory i obciążenia.'),
            ('SAT budżet przykładowy',sat_budget()['limit']/1000,'A','Na dozór przy 2 A przez dodatkowe 15 min w alarmie. Obliczyć każdy bufor oddzielnie.'),
            ('24 V DC w każdej sekcji',24*7,'Wh','Założenie 24 V, 7 Ah na RG-A i osobno na R-AUT. Sprawdzić dwa akumulatory 12 V na gałąź lub zgodny moduł i dostęp do bezpiecznika.'),
            ('PG1 + PG2',8000*.54*.8/7.83,'lx','Uśrednione E przy UF 0,54 i MF 0,8. Zmierzyć pion szaf i cień osoby. Bez obliczenia IES.')])

@@ -226,7 +226,7 @@ script:
 """)
     t += wej(sp, "M-IO", 7, "MW5 — obecność przy schodach", "mw5", extra="    device_class: occupancy\n")
     for n, c, l in ((8, "CZ3", ("sl1",)), (9, "CZ4", ("sp1", "sp2")), (10, "CZ5", ("pg1",))):
-        t += wej(sp, "M-IO", n, f"{c} — obecność", c.lower(), ob(*l), "[delayed_off: 120s]", "    device_class: occupancy\n")
+        t += wej(sp, "M-IO", n, f"{c} — obecność", c.lower(), ob(*l), "[delayed_off: 120s]" if c == "CZ5" else "[delayed_off: 1s]", "    device_class: occupancy\n")
     t += wej(sp, "M-IO", 11, "TK01 — czopuch kominka < 60 °C", "tk01") + wej(sp, "M-IO", 12, "K-OK — okap zezwolony", "k_ok")
     t += wej(sp, "M-IO", 13, "PP-OK — okap pracuje, nawiew KN otwarty", "pp_ok", extra="    device_class: running\n")
     t += wej(sp, "M-IO", 14, "KL25.k4 — Wietrzenie 30 min, przytrzymanie: koniec", "kl25_k4", krotko_dlugo("switch.turn_on: wietrzenie\n          - script.execute: koniec_wietrzenia", "switch.turn_off: wietrzenie"))
@@ -474,7 +474,7 @@ def pwm1(P, sp):
             return (t.is_valid() && (t.hour >= 22 || t.hour < 6)) ? 0.10f : 0.30f;
     on_release:
       - light.turn_off: j2
-""", "[delayed_off: 30s]", "    device_class: occupancy\n")
+""", "[delayed_off: 1s]", "    device_class: occupancy\n")
     return pwm(1, sp, t, "LED stopni J2, zasłona J3, cokoły Ku3, półwysep Ku2, kącik kawowy Ku6", (1, 2, 3, 4, 5, 6, 7))
 
 

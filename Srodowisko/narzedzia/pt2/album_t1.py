@@ -236,7 +236,7 @@ def services():
     details(x,158,w,[
         ('576 M   /   dwa pola po 12 rzędów','Zajęte 346 z 576 M = 39,9% zapasu, dwa rzędy wolne (trzy moduły IO w całej szafie, jeden SW-DIN, bez bramek GW, rozłącznik W5 na szynie DIN). Wysokość 1950 mm — obsługa bez drabiny. Oś rozłącznika głównego +1440 mm.'),
         ('Podział i koryta na 215 kabli','Zachować rozdział sekcji RG-E, RG-A i R-AUT, torów N, B1 i B2 oraz SELV/230 V. Dwa pionowe kanały stalowe 260×95 nad RG (110 kabli), 125×65 nad SATEL (54 kable) i 165×80 nad RACK (51 kabli).'),
-        ('Jedna obudowa SATEL + KD','Stalowa szafka 400 × 850 × 160 mm (+1100…+1950, wyrównana górą z RG) mieści INTEGRA 128 Plus, 8× INT-E, INT-ORS, ETHM-1 Plus i bufor KD. Bez wnęk w ścianach nośnych i REI 60.'),
+        ('Jedna obudowa SATEL + KD','Stalowa szafka 400 × 850 × 160 mm (+1100…+1950, wyrównana górą z RG) mieści INTEGRA 128 Plus, 8× INT-E, INT-IORS, ETHM-1 Plus i bufor KD. Bez wnęk w ścianach nośnych i REI 60.'),
         ('Sterowanie lokalne','LED kuchni na R-AUT/PWM1, bez dodatkowego modułu. S2 na drugim wyjściu DIM2. Przy awarii sterownika: łącznik RĘKA dla Ku4, przycisk dla J4 i zapasowy boneIO. Działa lokalnie L0/L1 bez Home Assistant.')],limit=708,fs=12.65)
     note(M,720,width,49,'Warunek prefabrykacji   /   Przeliczyć szerokości aparatów z konkretnej serii, nagrzewanie, IP, zwarcia, zabezpieczenia i listwy rozdzielcze. Zostawić dostęp do górnych rzędów ze stabilnego podestu. Zapas 39,9% dotyczy całej rozdzielnicy.',True)
 
@@ -254,8 +254,8 @@ def electrical():
         ('Światło i cyrkulacja',
          'CZ5 uruchamia PG1 przez R-AUT IO1. Druga oprawa PG2 ma ręczny łącznik Ł-T1. Obydwie są na RA-Q02. Przyjęto około 221 lx na oprawę i 441 lx łącznie. GN30 przez przekaźnik, GN31 zasilane stale. Pompa cyrkulacji pracuje według lokalnego harmonogramu.')],limit=707,fs=12.8)
     details(right,159,half,[
-        ('SATEL   /   50 z 72 wejść',
-         'INTEGRA 128 Plus z ośmioma INT-E. Zajęte 56 z 80 linii, wolne 24. Przy 64 wejściach nawet 46 zajętych pozostawiłoby tylko 28,1% zapasu. INT-ORS, ETHM-1 Plus i bufor kontroli dostępu osobno.'),
+        ('SATEL   /   72 z 104 wejść',
+         'INTEGRA 128 Plus z ośmioma INT-E. Trzy INT-IORS (kaseta, RPral, RP1) dają 24 wejścia i 24 przekaźniki dla świateł. Zajęte 72 ze 104 linii, wolne 32. ETHM-1 Plus i bufor kontroli dostępu osobno.'),
         ('Zalanie   /   zamknięcie do 15 sekund',
          'Z34–Z41 wyzwalają zamknięcie W7. OUT1 i OUT2 zachować dla sygnalizatora, OUT7 i OUT8 dla interfejsu napędu z podtrzymaniem. Sprawdzić ręczne sterowanie, równoczesny alarm i obie krańcówki. Ponowne otwarcie dopiero po usunięciu przyczyny.'),
         ('C120 i rezerwa energii',

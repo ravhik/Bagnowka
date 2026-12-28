@@ -269,7 +269,7 @@ PUNKTY = [  # id, pom, rodzaj, x, y, h, opis, zmiana względem punkty_parter_baz
     ("GN56", "1.06", "gniazdo", 16450, PART_S[1], 1200, "gniazdo (żelazko parowe) na ścianie meblowej w G01", "SW16 zastąpiona zabudową: y −13,25 → −13,43"),
     ("Ga1", "1.06", "LED", 15910, YG_N, 1200, "LED pod półkami G02, 3000 K; zasilacz 24 V 100 W na górnej półce G02 zasila G02 i G01; załączany razem z Ga3 czujnikiem CZ2", "kontaktrony → CZ2 (zabudowa otwarta), 60 → 100 W"),
     ("Ga2", "1.06", "LED", 15910, PART_S[1], 1200, "LED pod półkami G01, 24 V z zasilacza Ga1", "jw. — na ścianę meblową"),
-    ("CZ2", "1.06", "czujnik", 16000, -12284, H, "Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło garderoby. Czas świecenia i próg jasności ustawia program", "y −11,63 (nad zabudową G02 — zasłonięty) → −12,28"),
+    ("CZ2", "1.06", "czujnik", 16000, -12284, H, "Czujnik obecności mikrofalowy 24 GHz Merrytek MSA200D RC, Ø52,5 × 34, widzi także osobę bez ruchu: światło garderoby", "y −11,63 (nad zabudową G02 — zasłonięty) → −12,28"),
     ("TS06", "1.07", "czujnik", XP, -11050, 1480, "Czujnik temperatury w zlicowanej bezramkowej osłonie szczelinowej w kolorze tynku NCS S 1502-Y50R (dyskretny, w przejściu na murowanej SW15, poza skrzydłem D-1.07); strefa LS02.Z3", "dyskretna osłona w kolorze ściany w przejściu SW15 (P-231 / rev. 5)"),
     ("LN02", "1.07", "usunięty", 16450, -13480, 250, "nocna dopuszkowa na SW16", "USUNIĘTA — zastępują ją SM9N/SM9S"),
     ("PNO02", "1.07", "usunięty", 15600, -16175, 200, "czujnik przy nogach łóżka", "USUNIĘTY — zastępują go czujniki w oprawach SM9N/SM9S"),

@@ -25,7 +25,7 @@
 | `KL10` | K | 11525, -10100, 1100 | W | R-AUT | — (SELV 24 V z PS24) / k1→IO1.DI01; k2→PWM1.IN1 | Stacja 2-klaw. przy schodach: k1 J1, k2 J2 schody |
 | `KL11` | K | 9150, -13185, 1100 | W | R-AUT | — (SELV 24 V z PS24) / k1→IO1.DI02; k2→PWM1.IN2; k3→IO1.DI16; k4→IO1.DI17 | Stacja 4-klaw. na filarku przy tarasie: k1 J1, k2 J3, k3 N7+N8 otwórz, k4 N7+N8 zamknij |
 | `KT09` | T | 7240, -13340, 2280 | N | SATEL | — (SATEL) / Z09 | Kontaktron, przeszklenie tarasowe |
-| `MW5` | K | 11180, -9490, 2800 | SUFIT | R-AUT | — (SELV 24 V z PS24) / IO1.DI07 + PWM1.IN4 | Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło schodów J2. Czas świecenia i próg jasności ustawia program |
+| `MW5` | K | 11180, -9490, 2800 | SUFIT | R-AUT | — (SELV 24 V z PS24) / Z89 → INT-IORS → IO1.DI07 + PWM1.IN4 | Czujnik obecności mikrofalowy 24 GHz Merrytek MSA200D RC, Ø52,5 × 34, widzi także osobę bez ruchu: światło schodów J2 |
 | `N7` | K | 8750, -13140, 2300 | N | R-AUT | RA-Q06 / IO1.DO21 ZAŁ / DO22 KIER | Żaluzja fasadowa przeszklenie jadalni, 230 V |
 | `N8` | K | 5640, -13080, 2300 | E | R-AUT | RA-Q06 / IO1.DO23 ZAŁ / DO24 KIER | Karnisz elektryczny jadalni, napęd nad filarem między półwyspem a oknem, 230 V |
 | `PIR04` | T | 11525, -10120, 2400 | W | SATEL | — (SATEL) / Z25 | Czujka ruchu SATEL GREY Plus (podczerwień i mikrofala) na ścianie WC: drzwi tarasowe HS, kuchnia. Obok klimatyzator W3, dlatego dwa tory detekcji |

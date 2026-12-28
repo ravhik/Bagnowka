@@ -15,8 +15,8 @@
 | `K4d` | L | 14550, -8100, 2700 | SUFIT | RPral | RPral-Q01 / IO1.DO02 | oprawa podtynkowa dark-light 60° w suficie GK +2,70 m (gł. ≤75 mm) • Wnęka przy drzwiach gabinetu, w linii z K4c |
 | `KL27` | K | 11675, -8590, 1100 | S | RPral | — (SELV 24 V z PS24) / IO1.DI15 | Klawisz 1-klaw. przy wejściu od wiatrołapu (15 cm od narożnika E06): krótko K4 zał./wył., przytrzymanie = stałe świecenie do 4 h |
 | `KN-P2` | L | 13900, -8219, 300 | E | RPral | RPral-Q01 / IO1.DO04 | Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K; zasilanie z wyjścia DO [rev2] |
-| `MW2` | K | 12980, -9210, 2700 | SUFIT | RPral | — (SELV 24 V z PS24) / IO1.DI17 | Czujnik ruchu Finder 18.31.0.024.0300, 24 V, wpuszczany w sufit GK +2,70 m: światło korytarza K4 w dzień, KN-P2 w nocy |
-| `PIR02` | T | 14550, -8655, 2700 | SUFIT | SATEL | — (SATEL) / Z23 → INT-ORS → RPral/IO1.DI09 | Czujka ruchu sufitowa SATEL AQUA Ring Ø97 × 29 na suficie GK +2,70 m. Alarm, a przez styk INT-ORS także światło wnęki przy gabinecie |
+| `MW2` | K | 12980, -9210, 2700 | SUFIT | RPral | — (SELV 24 V z PS24) / Z82 → INT-IORS → IO1.DI17 | Czujnik obecności mikrofalowy 24 GHz Merrytek MSA200D RC, Ø52,5 × 34, widzi także osobę bez ruchu: światło korytarza K4 w dzień, KN-P2 w nocy; wpuszczany w sufit GK +2,70 m, otwór Ø45 |
+| `PIR02` | T | 14550, -8655, 2700 | SUFIT | SATEL | — (SATEL) / Z23 → INT-IORS → RPral/IO1.DI09 | Czujka ruchu sufitowa SATEL AQUA Ring Ø97 × 29 na suficie GK +2,70 m. Alarm, a przez styk INT-IORS także światło wnęki przy gabinecie |
 | `PR2` | T | 14240, -9870, 1100 | N | RPral | — / — (rezerwa) | Rezerwa pod klawisz: puszka z zaślepką i przewód, końce otwarte i opisane w RPral |
 | `PR28` | T | 15095, -7640, 1100 | S | RPral | — / — (rezerwa) | Rezerwa pod klawisz przy D-1.04 (15,5 cm od ościeża / 10 cm od opaski): puszka z zaślepką i przewód, końce otwarte i opisane w RPral |
 | `SY03` | T | 15150, -9210, 2700 | SUFIT | SATEL | — (SATEL) / OUT3 | Syrena wewnętrzna SATEL SPW-100 schowana nad sufitem GK, pod nią biała płytka perforowana 180 × 180 w licu sufitu na magnesach |

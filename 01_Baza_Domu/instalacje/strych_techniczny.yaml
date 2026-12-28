@@ -85,7 +85,7 @@ rp1_rzedy:
   L7: [["IO2  32×10 A", 12]]
   P1: [["zaciski SELV i magistral", 24]]
   P2: [["PS24 10 A", 4], ["DC-UPS", 3], ["F 24 V", 4], ["SW-DIN", 4]]
-  P3: [["PWM1", 9]]
+  P3: [["PWM1", 9], ["INT-IORS", 7], ["DC 24/12 V", 2]]     # P-298
   P4: [["LZ3 zasilacze LED (płyta)", 16]]
   P5: [["akumulator 7 Ah (półka)", 14]]
   P6: []

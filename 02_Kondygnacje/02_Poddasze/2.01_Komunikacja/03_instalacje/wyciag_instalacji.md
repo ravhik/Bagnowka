@@ -21,8 +21,8 @@ KL15.1 K6 • KL15.2 KN1+KN2. PIR06 i PIR07 wieczorem włączają K6 na 40 % na 
 | GN63 | 3850 | -10797 | 300 | RP1-Q04 | — | C400 | YDYp 3×2,5 | 10 | Przy siedzisku: 2P+Z i 2P+Z z USB-C PD 30 W |
 | GN64 | 3800 | -8574 | 300 | RP1-Q04 | — | C401 | YDYp 3×2,5 | 3 | Podwójne gniazdo holu (strona 2.02) |
 | TS11 | 5560 | -10797 | 1500 | — (24 V z LS) | → LS03 strefa Z6 (sterujący) | C429 | YTKSY 2×2×0,8 | 7 | Czujnik temperatury ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z6 (2.01, pętla CO03.01) |
-| PIR06 | 5400 | -9310 | 2500 | — (SATEL) | Z27 → INT-ORS • IO1.DI10 | C263 | YTDY 6×0,5 | 13 | Czujka ruchu sufitowa SATEL AQUA Ring Ø97 × 29. Zachodni odcinek holu. |
-| PIR07 | 12000 | -9260 | 2500 | — (SATEL) | Z45 → INT-ORS • IO1.DI11 | C384 | YTDY 6×0,5 | 20 | Czujka ruchu sufitowa SATEL AQUA Ring Ø97 × 29, wschodni odcinek holu. Niezależne wejście SATEL. |
+| PIR06 | 5400 | -9310 | 2500 | — (SATEL) | Z27 → INT-IORS • IO1.DI10 | C263 | YTDY 6×0,5 | 13 | Czujka ruchu sufitowa SATEL AQUA Ring Ø97 × 29. Zachodni odcinek holu. |
+| PIR07 | 12000 | -9260 | 2500 | — (SATEL) | Z45 → INT-IORS • IO1.DI11 | C384 | YTDY 6×0,5 | 20 | Czujka ruchu sufitowa SATEL AQUA Ring Ø97 × 29, wschodni odcinek holu. Niezależne wejście SATEL. |
 | DET05 | 8500 | -9950 | 2500 | — (SATEL) | Z32 | C268 | YTDY 6×0,5 | 17 | Czujka dymu SATEL TSD-1, tryb dym, hol piętra, sufit |
 | SY02 | 12100 | -9980 | 2500 | — (SATEL) | OUT3 | C295 | YTDY 6×0,5 | 22 | Syrena wewnętrzna SATEL SPW-100 schowana w suficie między jętkami, pod nią biała płytka perforowana 180 × 180 w licu na magnesach |
 | AP03 | 10300 | -10000 | 2500 | — | SW-A PoE+; VLAN 10/20/30/50 (trunk) | C200 | U/UTP Cat.6 | 18 | Punkt dostępowy Wi-Fi PoE, hol piętra. |

@@ -53,6 +53,6 @@ Każdy arkusz ma obok plik DWG.
 
 ## Alarm i czujniki · 28.12.2026
 
-- PIR03 przeniesiona do narożnika przy oknie O5, 4,4 m od kominka. Poprzednie miejsce przy kominku było błędem (P-288).
+- PIR03 na ścianie przy kominku, 300 mm od obudowy, patrzy na okno tarasowe O5; wkład poza polem widzenia (P-299).
 - DET06 tylko dym, 2,7 m od wkładu. Czad: DET14 nad klawiszami KL24, H 1500 (P-291).
 - Wizualizacje pokazują jeszcze czujkę przy kominku.

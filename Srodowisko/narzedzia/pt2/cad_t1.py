@@ -340,7 +340,7 @@ def electric():
         code=v[6].split(' ')[0]
         if code=='—' or k in ('SAT-ORS','W7'):code=v[5].split(' ')[0]
         if k=='W7':code='OUT7/8'
-        if k=='SAT-ORS':code='INT-ORS'
+        if k=='SAT-ORS':code='INT-IORS'
         if k=='HV01':code='SG / TCP'
         rows.append((k,*v[2:5],code,v[7]))
     y=table(31,304,[('ID',37),('X',29),('Y',32),('Z',27),('Obwód / I/O',57),('Kabel',66)],sorted(rows),2.4,1.86)
@@ -355,7 +355,7 @@ def electric():
       'W5 • B1 / RG-Q31, C116 5×4. W6 • N / RG-Q05, C117 5×2,5. PC-AUT i LS01 (w garażu) • B1 / RA-Q10. W6 zostawić bez napięcia w RG. Wymagana blokada grzałki PC na EPS.',
       'GN30 • RA IO1.DO25 przez odpowiedni stopień. GN31 stałe. GN32 serwis. PG1 • CZ5 / RA IO1.DI10 → DO05. PG2 • Ł-T1 ręcznie. Bez zależności od HA i sieci LAN.',
       'T1-QT i T1-QA • osobne odpływy N dla chłodu i audio. W20 • tylko IT na UPS. Oznakować wszystkie źródła i odłączenia, także zasilanie z baterii. Zasilanie i SELV oddzielnie.',
-      'SAT • 128 Plus + 8 INT-E, osobno INT-ORS, KD, ETHM-1 Plus. Z29 dym, Z39 i Z41 woda. W7 sprzętowo przez interfejs. Alarm bez HA. Wymagany test W7 i syreny równocześnie.',
+      'SAT • 128 Plus + 8 INT-E, 3 INT-IORS (kaseta, RPral, RP1), KD, ETHM-1 Plus. Z29 dym, Z39 i Z41 woda. W7 sprzętowo przez interfejs. Alarm bez HA. Wymagany test W7 i syreny równocześnie.',
       'T01 • energia i sygnały osobno na +2700 do T02 po WK. OC i TD • B12 do RG IO2.DI09/10, alarm niezależny. Osprzęt na północy pod osłoną, IP do potwierdzenia po montażu.']):
         paragraph(302,208-38*j,t)
     title(572,549,'05    RACK   /   22U (600×600×1120), szyny od dołu')

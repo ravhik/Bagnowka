@@ -21,7 +21,7 @@
 | `LAN03` | T | 13445, -15200, 300 | W | RACK | — / SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby) | Dwa porty RTV w strefie serwisowej, poza osią przegrody. |
 | `N5` | K | 12880, -17260, 2300 | N | R-AUT | RA-Q06 / IO1.DO17 ZAŁ / DO18 KIER | Żaluzja fasadowa przeszklenie salonu, 230 V |
 | `N6` | K | 10030, -17060, 2300 | N | R-AUT | RA-Q06 / IO1.DO19 ZAŁ / DO20 KIER | Karnisz elektryczny salonu, 230 V |
-| `PIR03` | T | 13445, -17000, 2400 | W | SATEL | — (SATEL) / Z24 | Czujka ruchu SATEL GREY Plus (podczerwień i mikrofala) w narożniku SW18 przy oknie O5, 4,4 m od kominka. Oś 45° na stół w jadalni, okno poza polem |
+| `PIR03` | T | 13445, -12913, 2400 | W | SATEL | — (SATEL) / Z24 | Czujka ruchu SATEL GREY Plus (podczerwień i mikrofala) na ścianie przy kominku, 300 mm od obudowy, oś 45° na okno tarasowe O5. Wkład zostaje za polem widzenia |
 | `S1a` | L | 11120, -15000, 2800 | SUFIT | R-AUT | RA-Q01 / DIM1.O1 (S1) | Oś owalu, tuba natynkowa z przesłoną, 24°. |
 | `S1b` | L | 12490, -12900, 2800 | SUFIT | R-AUT | RA-Q01 / DIM1.O1 (S1) | Akcent na spiek kominka, wiązka 20° w stronę ściany, poza szybą. |
 | `S2a` | L | 12300, -14210, 2800 | SUFIT | R-AUT | RA-Q01 / DIM2.O2 (S2) | Przejście przy RTV, optyka 36° cofnięta w matowej tulei. Wyłączona podczas filmu. |
