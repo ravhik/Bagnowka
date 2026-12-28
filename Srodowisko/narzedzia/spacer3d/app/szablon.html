@@ -71,7 +71,9 @@ body[data-tryb=spacer] #pom { display: flex; }
 <div id="lista"></div>
 <div class="op">
 <label><input type="checkbox" id="meb" checked>Wyposażenie</label><label><input type="checkbox" id="ros" checked>Roślinność</label>
-<label><input type="checkbox" id="ety" checked>Etykiety</label><label><input type="checkbox" id="ao" checked>Cienie w narożach</label>
+<label><input type="checkbox" id="ety" checked>Etykiety</label><label><input type="checkbox" id="ao" checked>Cienie kontaktowe</label>
+<label class="sz">Jakość obrazu<select id="jak"><option value="auto">Dobierz do komputera</option><option value="2">Wysoka</option><option value="1">Średnia</option><option value="0">Szybka</option></select></label>
+<label class="sz">Rury i kable<select id="rur"><option value="0">Materiał z opaską branży</option><option value="1">Pełne kolory branż</option></select></label>
 <label class="sz">Kondygnacje<select id="kond"><option value="all">Cały dom</option><option value="dach">Bez dachu</option><option value="parter">Tylko parter</option></select></label>
 <label class="sz">Oświetlenie<select id="lam"><option value="auto">Automatycznie po zmroku</option><option value="wl">Włączone</option><option value="wyl">Wyłączone</option></select></label>
 <label class="sz">Wiek ogrodu<select id="wiek"><option value="0">Po posadzeniu</option><option value="5">5 lat</option><option value="10" selected>10 lat</option><option value="20">20 lat</option></select></label>
@@ -87,6 +89,8 @@ body[data-tryb=spacer] #pom { display: flex; }
 <script type="application/octet-stream" id="dj">%%DJ%%</script>
 <script type="application/octet-stream" id="dh">%%DH%%</script>
 <script type="application/octet-stream" id="db">%%DB%%</script>
+<script type="application/octet-stream" id="dg">%%DG%%</script>
+<script type="text/plain" id="jw">%%JW%%</script>
 <script type="module">%%JS%%</script>
 </body>
 </html>

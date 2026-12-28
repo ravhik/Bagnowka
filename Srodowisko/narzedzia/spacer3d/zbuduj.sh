@@ -8,4 +8,5 @@ $PY -X utf8 eksport_ogrod.py
 $PY -X utf8 eksport_dom.py
 $PY -X utf8 kontrola.py
 node pakuj.mjs
+node pieczenie.mjs
 node zloz.mjs

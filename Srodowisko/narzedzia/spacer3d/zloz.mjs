@@ -9,10 +9,13 @@ const dom = J('dom.json'), og = J('ogrod.json'), pa = J('paczka.json');
 const r3 = (k, v) => typeof v === 'number' ? Math.round(v * 1e3) / 1e3 : v;
 for (const k of ['el', 'kolizje', 'dzialka', 'sceny']) delete og[k];
 const rury = [...dom.rury, ...og.rury]; delete og.rury;
-const D = { opis: pa.opis, elementy: pa.elementy, rury, punkty: dom.punkty, pokoje: dom.pokoje, chod: dom.chod, ogrod: og };
+const D = { opis: pa.opis, elementy: pa.elementy, okna: pa.okna, gi: J('gi.json'), rury, punkty: dom.punkty, pokoje: dom.pokoje, chod: dom.chod, ogrod: og };
 const gz = b => gzipSync(b, { level: 9 }).toString('base64');
-const js = (await build({ entryPoints: [new URL('app/app.js', import.meta.url).pathname.replace(/^\/(\w:)/, '$1')], bundle: true, minify: true, format: 'esm', target: 'es2022', write: false, legalComments: 'inline', loader: {} })).outputFiles[0].text.replace(/<\/script/g, '<\\/script');
-const cz = { DJ: gz(JSON.stringify(D, r3)), DH: gz(fs.readFileSync(new URL('chod.bin', B))), DB: gz(fs.readFileSync(new URL('paczka.bin', B))), JS: js };
+// n8ao ma też wariant dla biblioteki „postprocessing”, tu nieużywany: podstawiony pusty moduł
+const bezPP = { name: 'bez-pp', setup(b) { b.onResolve({ filter: /^postprocessing$/ }, () => ({ path: 'pp', namespace: 'pusty' })); b.onLoad({ filter: /.*/, namespace: 'pusty' }, () => ({ contents: 'export class Pass {}' })); } };
+const paczkaJs = async p => (await build({ entryPoints: [new URL(p, import.meta.url).pathname.replace(/^\/(\w:)/, '$1')], bundle: true, minify: true, format: 'esm', target: 'es2022', write: false, legalComments: 'inline', plugins: [bezPP] })).outputFiles[0].text.replace(/<\/script/g, '<\\/script');
+const js = await paczkaJs('app/app.js'), jw = await paczkaJs('app/tekstury_w.js');
+const cz = { DJ: gz(JSON.stringify(D, r3)), DH: gz(fs.readFileSync(new URL('chod.bin', B))), DB: gz(fs.readFileSync(new URL('paczka.bin', B))), DG: gz(fs.readFileSync(new URL('gi.bin', B))), JW: jw, JS: js };
 const html = fs.readFileSync(new URL('app/szablon.html', import.meta.url), 'utf8').replace(/%%(\w+)%%/g, (_, k) => cz[k]);
 fs.mkdirSync(CEL, { recursive: true });
 fs.writeFileSync(new URL('Bagnowka_Spacer_3D.html', CEL), html);

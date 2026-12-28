@@ -67,6 +67,28 @@ class Zapis:
             u, inv = np.unique(V.round(4), axis=0, return_inverse=True)
             self.dodaj(w, k, pok, nazwa, mat, u, inv.reshape(-1)[np.array(F)])
 
+    def teren(self, nazwa, mat, g, z, oczko, fala):
+        """Powierzchnia terenu pocięta siatką `oczko` [mm]; fala(x, y) w metrach dodaje pofalowanie (0 przy krawędziach)."""
+        import shapely
+        from shapely.geometry import box
+        x0, y0, x1, y1 = g.bounds
+        shapely.prepare(g)
+        V, F = {}, []
+        for i in range(int((x1 - x0) // oczko) + 1):
+            for j in range(int((y1 - y0) // oczko) + 1):
+                q = box(x0 + i * oczko, y0 + j * oczko, x0 + (i + 1) * oczko, y0 + (j + 1) * oczko)
+                if not g.intersects(q):
+                    continue
+                c = q if g.contains(q) else g.intersection(q)
+                for P in getattr(c, "geoms", [c]):
+                    if P.geom_type != "Polygon" or P.area < 100:
+                        continue
+                    for t in shapely.constrained_delaunay_triangles(P).geoms:
+                        k = [(round(x), round(y)) for x, y, *_ in list(shapely.geometry.polygon.orient(t).exterior.coords)[:3]]
+                        F.append([V.setdefault(p, len(V)) for p in k])
+        P = np.array(list(V), float)
+        self.dodaj("ogrod", 9, "ogród", nazwa, mat, np.column_stack([P / 1000, z + fala(P[:, 0], P[:, 1])]), F)
+
     def walec(self, w, k, pok, nazwa, mat, x, y, z0, z1, r, r2=None, n=28):
         r2 = r if r2 is None else r2
         a = np.linspace(0, 2 * np.pi, n, endpoint=False)

@@ -4,6 +4,7 @@ import math
 import sys
 
 import numpy as np
+import shapely
 from shapely.geometry import LineString, Point, box
 from shapely.ops import unary_union
 
@@ -30,11 +31,15 @@ def teren():
     ulica = box(W, G.YN + 1500, E, G.YN + 7000)
     zb = lambda *g: unary_union(g)
     dziury = zb(G.BLD.buffer(-200), Point(G.ZD_C).buffer(10))
-    pl("Teren sąsiedni", "laka", box(W, S, E, NN).difference(zb(G.PLOT.buffer(5), ulica, box(W, G.YN, E, G.YN + 1500))), -.58)
+    pole_ = box(W, S, E, NN).difference(zb(G.PLOT.buffer(5), ulica, box(W, G.YN, E, G.YN + 1500)))
+    szum = lambda x, y, d: np.sin(x / d + 1.3) * np.sin(y / d * 1.21 + .4) * .6 + np.sin(x / d * 2.3 + y / d * 1.1) * .25 + np.sin(y / d * 2.9 - x / d * 1.7 + 2) * .15
+    zanik = lambda gr, x, y, d: np.clip(shapely.distance(gr, shapely.points(x, y)) / d, 0, 1) ** 1.5
+    # pofalowanie jest tylko wizualne: do ±15 mm na trawniku i ±0,45 m na polach poza działką; rzędne projektowe na krawędziach bez zmian
+    Z.teren("Teren sąsiedni", "laka", pole_, -.58, 7000, lambda x, y: .45 * szum(x, y, 11000) * zanik(zb(G.PLOT, ulica), x, y, 22000))
     pl("Pobocze", "zwir", box(W, G.YN + 5, E, G.YN + 1500), -.33)
     pl("Ulica", "asfalt", ulica, -.36)
     pl("Pas przy ogrodzeniu", "zwir", G.PLOT.difference(zb(lawn, beds, G.BLD, *hard.values())), -.10)
-    pl("Trawnik", "trawnik", lawn, -.09)
+    Z.teren("Trawnik", "trawnik", lawn, -.09, 900, lambda x, y: .015 * szum(x, y, 1500) * zanik(lawn.boundary, x, y, 700))
     grys = zb(G.DRY, G.KBED)
     cut = zb(grys, *G.RAISED, G.STRAW)
     for nm, g in G.BEDS.items():
@@ -309,7 +314,9 @@ def instalacje():
 
 
 if __name__ == "__main__":
-    teren(), ogrodzenie(), architektura(), elewacja()
+    LAWN = teren()
+    ogrodzenie()
+    architektura(), elewacja()
     I, zr, osw, lin, pt = instalacje()
     kody = sorted({c for c, _, _ in G.plantings()})
     ros = {c: [] for c in kody}
@@ -324,6 +331,8 @@ if __name__ == "__main__":
     KOL.extend(Point(p).buffer(130) for c, p, _ in G.TREES)
     Z.zapisz(rury=I, zraszacze=zr, oprawy=osw, linie=lin, punkty=pt, rosliny=ros,
              gat={c: dict(lac=G.PLANTS[c][0], pl=G.PLANTS[c][1], w=G.PLANTS[c][2], rgb=G.PLANTS[c][-1], wzrost={y: RO.size(c, y) for y in RO.YEARS}) for c in kody},
+             trawnik=[[[round(x / MM, 2), round(y / MM, 2)] for x, y in r.coords] for P in getattr(LAWN, 'geoms', [LAWN]) for r in [P.exterior, *P.interiors]],
+             zwir=[[[round(x / MM, 2), round(y / MM, 2)] for x, y in r.coords] for P in getattr(G.opaska(), 'geoms', [G.opaska()]) for r in [P.exterior, *P.interiors]],
              zywoplot=[[x / MM, y / MM] for x, y in G.HEDGES["Ż1"].coords], sceny=[[s[0], s[2]] for s in O.SCENES],
              kolizje=[[[round(x / MM, 3), round(y / MM, 3)] for x, y in r.coords] for g in KOL for P in getattr(g, "geoms", [g]) for r in [P.exterior]][1:],
              dzialka=[[x / MM, y / MM] for x, y in G.PLOT.buffer(-170, join_style=2).exterior.coords],

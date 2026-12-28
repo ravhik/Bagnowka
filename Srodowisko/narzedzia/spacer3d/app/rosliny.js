@@ -1,7 +1,7 @@
 // Roślinność generowana proceduralnie z planu nasadzeń E6; wielkość wg wieku nasadzeń (0, 5, 10, 20 lat).
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { lisc, los } from './tekstury.js';
+import { lisc, los, mapy } from './tekstury.js';
 import { podepnij } from './swiatlo.js';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -49,24 +49,47 @@ function pret(a, b, r0, r1, n = 6) {
 function klosy(n, h0, h1, rr, sz) { const G = []; for (let i = 0; i < n; i++) { const a = los() * 6.283, r = Math.sqrt(los()) * .5; const k = V(Math.cos(a) * r, h0 + (h1 - h0) * (.6 + .4 * los()), Math.sin(a) * r), d = V(k.x * .9, h0 * .9, k.z * .9); G.push(pret(d, k, sz, sz * .3, 4)); } return mergeGeometries(G); }
 function kwiaty(n, sz, dno) { const G = []; for (let i = 0; i < n; i++) { const g = new THREE.IcosahedronGeometry(sz * (.75 + los() * .5), 1); const a = los() * 6.283, u = .05 + los() * .95, s = Math.sqrt(1 - u * u); g.scale(1, .8, 1); g.translate(Math.cos(a) * s * .46, dno + u * (1 - dno) * .93, Math.sin(a) * s * .46); G.push(g); } return mergeGeometries(G); }
 
+// Źdźbła trawy na trawniku i kamyki w opaskach żwirowych: InstancedMesh w polach 3×3 m, rysowane tylko blisko kamery
+export function runo(og) {
+  const grupa = new THREE.Group(), pola = [], M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), C = new THREE.Color();
+  const wPl = (R, x, y) => { let c = false; for (const P of R) for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > y) !== (P[j][1] > y) && x < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) c = !c; return c; };
+  const mat = p => podepnij(new THREE.MeshPhysicalMaterial({ side: THREE.DoubleSide, ...p }), { lisc: true });
+  const kam = new THREE.IcosahedronGeometry(1, 1), kp = kam.attributes.position, n0 = {}; for (let i = 0; i < kp.count; i++) { const k = [0, 1, 2].map(j => kp.array[i * 3 + j].toFixed(2)).join(), f = n0[k] ??= .8 + los() * .35; for (let j = 0; j < 3; j++) kp.array[i * 3 + j] *= f; } kam.computeVertexNormals();
+  const rodz = [
+    [og.trawnik, zdzbla(15, .022, 1, 1), mat({ color: '#ffffff', roughness: .75 }), 58, 12, (x, y) => { const s = .15 + los() * .13, h = .035 + los() * .045; C.setHSL(.225 + (los() - .5) * .06, .36 + los() * .16, .30 + los() * .16); return M.compose(V(x, -.10, -y), Q.setFromEuler(E.set((los() - .5) * .3, los() * 6.283, (los() - .5) * .3)), V(s, h, s)); }],
+    [og.zwir, kam, mat({ color: '#ffffff', roughness: .82 }), 150, 9, (x, y) => { const s = .009 + los() * los() * .02; C.setHSL(.09, .03 + los() * .1, .42 + los() * .38); return M.compose(V(x, -.095 + s * .25, -y), Q.setFromEuler(E.set(los() * .6, los() * 6.283, los() * .6)), V(s * 1.3, s * .75, s)); }],
+  ];
+  for (const [R, g, mt, gest, zas, f] of rodz) {
+    const X = R.flat().map(q => q[0]), Y = R.flat().map(q => q[1]), B = 3, x0 = Math.min(...X), y0 = Math.min(...Y);
+    for (let i = 0; x0 + i * B < Math.max(...X); i++) for (let j = 0; y0 + j * B < Math.max(...Y); j++) {
+      const L = []; for (let k = 0; k < gest * B * B; k++) { const x = x0 + (i + los()) * B, y = y0 + (j + los()) * B; if (wPl(R, x, y)) L.push([x, y]); }
+      if (!L.length) continue;
+      const m = new THREE.InstancedMesh(g, mt, L.length); L.forEach(([x, y], k) => { m.setMatrixAt(k, f(x, y)); m.setColorAt(k, C); });
+      m.receiveShadow = true; m.visible = false; m.computeBoundingSphere(); m.raycast = () => {}; grupa.add(m); pola.push({ m, n: L.length, c: V(x0 + (i + .5) * B, 0, -(y0 + (j + .5) * B)), zas });
+    }
+  }
+  return { grupa, pola, ustaw(p, q) { for (const { m, n, c, zas } of pola) { const d = p.distanceTo(c), z = zas * (q === 2 ? 1 : .7), k = q ? Math.min(1, Math.max(0, 1.25 - d / z)) * (q === 2 ? 1 : .45) : 0; m.count = Math.floor(n * k); m.visible = m.count > 0; } } };
+}
+
 export function rosliny(og, lato = true) {
   const grupa = new THREE.Group(), lista = [];
-  const m = (par) => podepnij(new THREE.MeshStandardMaterial({ roughness: .85, side: THREE.DoubleSide, ...par }));
+  const m = (par) => podepnij(new THREE.MeshPhysicalMaterial({ roughness: .8, side: THREE.DoubleSide, ...par }), { lisc: !par.normalMap });
+  const kora = (t, c = '#ffffff') => m({ color: c, ...mapy(t), roughness: 1 });
   const mL = (kol, typ) => m({ map: lisc(kol, typ), alphaTest: .45 });
   const G = {
     drzewo(dno, n, bok, f) { return karty(n, bok, f(dno)); },
   };
-  const pien = (gr, wys, gal) => { const L = [pret(V(0, -.02, 0), V(0, wys, 0), gr, gr * .35, 8)]; for (let i = 0; i < gal; i++) { const a = i * 2.4, y = .3 + .55 * i / gal; L.push(pret(V(0, y, 0), V(Math.cos(a) * .32 * (1.1 - y * .7), y + .16, Math.sin(a) * .32 * (1.1 - y * .7)), gr * .35, gr * .08, 5)); } return mergeGeometries(L); };
+  const pien = (gr, wys, gal) => { const L = [pret(V(0, -.02, 0), V(0, wys, 0), gr, gr * .35, 8)]; for (let i = 0; i < gal; i++) { const a = i * 2.4, y = .3 + .55 * i / gal; L.push(pret(V(0, y, 0), V(Math.cos(a) * .32 * (1.1 - y * .7), y + .16, Math.sin(a) * .32 * (1.1 - y * .7)), gr * .35, gr * .08, 5)); } const g = mergeGeometries(L), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 2, uv.getY(i) * 5); return g; };
   const spec = {
-    D1: [[G.drzewo(.28, 950, .13, jajo), mL([128, 160, 84], 'drobne')], [pien(.012, .95, 14), m({ color: '#e9e6df' })]],
-    D3: [[G.drzewo(.1, 620, .24, jajo), mL([88, 128, 62], 'lisc')], [pien(.018, .85, 6), m({ color: '#7c7468' })]],
-    D4: [[G.drzewo(.1, 420, .24, jajo), mL([112, 146, 84], 'lisc')], [pien(.018, .85, 6), m({ color: '#75695c' })]],
+    D1: [[G.drzewo(.28, 950, .13, jajo), mL([128, 160, 84], 'drobne')], [pien(.012, .95, 14), kora('korabrz')]],
+    D3: [[G.drzewo(.1, 620, .24, jajo), mL([88, 128, 62], 'lisc')], [pien(.018, .85, 6), kora('korapien')]],
+    D4: [[G.drzewo(.1, 420, .24, jajo), mL([112, 146, 84], 'lisc')], [pien(.018, .85, 6), kora('korapien', '#d8d0c4')]],
     K3: [[karty(170, .36, kula(0)), mL([62, 96, 60], 'igly')]],
     K4: [[karty(150, .38, kula(0)), mL([68, 104, 66], 'igly')]],
     KR1: [[karty(170, .3, kula(.06)), mL([96, 130, 66], 'lisc')], [kwiaty(26, .085, .3), m({ color: '#dfe6c2' })]],
     KR2: [[karty(170, .3, kula(.04)), mL([92, 128, 68], 'lisc')], [kwiaty(24, .1, .3), m({ color: '#f1f1e8' })]],
     KR3: [[karty(170, .26, kula(.04)), mL([98, 132, 74], 'drobne')], [kwiaty(18, .05, .4), m({ color: '#b99bc6' })]],
-    KR4: [[karty(150, .22, kula(.55)), mL([98, 132, 74], 'drobne')], [pien(.02, .6, 0), m({ color: '#75695c' })]],
+    KR4: [[karty(150, .22, kula(.55)), mL([98, 132, 74], 'drobne')], [pien(.02, .6, 0), kora('korapien', '#d8d0c4')]],
     O1: [[karty(120, .3, kula(.05)), mL([100, 134, 82], 'lisc')], [kwiaty(26, .022, .2), m({ color: '#46598c' })]],
     O3: [[karty(26, .55, kula(0)), mL([84, 132, 58], 'lisc')], [kwiaty(6, .07, .1), m({ color: '#c8362e' })]],
     H1: [[karty(40, .45, kula(0)), mL([128, 146, 100], 'drobne')]],
@@ -84,6 +107,7 @@ export function rosliny(og, lato = true) {
     const zm = poz.map(() => [los() * 6.283, .88 + los() * .24]);
     for (const [g, mat] of spec[k]) {
       const i = new THREE.InstancedMesh(g, mat, poz.length);
+      const c = new THREE.Color(); if (!mat.normalMap) poz.forEach((_, j) => i.setColorAt(j, c.setHSL(.5 + (los() - .5) * .9, los() * .10, .84 + los() * .14)));      // każda sztuka ma trochę inny odcień
       i.castShadow = true; i.receiveShadow = true; i.userData = { gat: k, poz, zm, info: `${og.gat[k].pl}` };
       grupa.add(i); lista.push(i);
     }
