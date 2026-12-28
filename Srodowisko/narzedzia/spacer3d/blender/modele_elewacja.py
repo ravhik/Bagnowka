@@ -48,11 +48,26 @@ def tynk(M):
             L[e["k"]].append(z_ifc(e, M["baranek"]))
     q = pudlo("pas nad wnęką", (8060, -4460, 2300, 13460, max(p[1] for p in P if p[0] > 13500), 3530), M["baranek"], r=0)      # wnęka wejściowa: pas tynku +2,30…+3,53 i podsufitka (PB A07, e6.NICHE)
     L[0].append(q)
+    for x0, y0, x1, y1 in PIL["pasy"]:                                  # P-319: nad i pod polami lameli tynk w licu grubszego ocieplenia
+        L[0] += [pudlo("tynk w licu", (x0, y0, z0, x1, y1, z1), M["baranek"], r=0) for z0, z1 in ((-470, 0), (2300, 3530))]
+    wn = {0: [], 1: []}
+    for w in PIL["wneki"]:                                              # wnęki w ociepleniu tylko na lamele
+        y0, y1 = sorted((w["y"], w.get("y1", w["y"] + w["s"] * 200)))
+        if w["skos"]:
+            zs = lambda x: 6880 - .57735 * abs(x - 13450) - 830
+            wn[1].append(wielobok("wnęka", [(w["a"], w["z0"]), (w["b"], w["z0"]), (w["b"], zs(w["b"])), *([(13450, zs(13450))] if w["b"] > 13450 else []), (w["a"], zs(w["a"]))], y0, y1, M["baranek"], r=0, os="y"))
+        else:
+            wn[0].append(pudlo("wnęka", (w["a"], y0, w["z0"], w["b"], y1, w["z1"]) if w["x"] else (y0, w["a"], w["z0"], y1, w["b"], w["z1"]), M["baranek"], r=0))
     for k, G in L.items():                                              # jedna powłoka na kondygnację, bez łączeń między ścianami
         o = scalone(G, "tynk parteru" if k == 0 else "tynk piętra")
         b = o.modifiers.new("Scalenie i bonia", "BOOLEAN")
         b.operation, b.object, b.solver, b.use_self = "DIFFERENCE", c, "EXACT", True
+        c1 = scalone(wn[k], "wnęki")
+        norm_na_zewn(c1)
+        b = o.modifiers.new("Wnęki na lamele", "BOOLEAN")
+        b.operation, b.object, b.solver, b.use_self = "DIFFERENCE", c1, "EXACT", True
         utrwal(o)
+        bpy.data.objects.remove(c1)
         bm = bmesh.new()
         bm.from_mesh(o.data)
         bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=3e-4)
@@ -78,34 +93,17 @@ def tynk(M):
 
 
 def lamele(M):
-    """E2 lamele 50 × 40 mm na rusztcie, za nimi ciemna membrana; układ z modelu ogrodu (jak w wizualizacjach E6)."""
-    L = PIL["lamele"]
-    o = pudla("lamele", L, M["lamela"], r=2.5, seg=1)
+    """E2 lamele 50 × 40 mm na ruszcie, za nimi ciemna membrana; pola i ościeża z budynek.yaml: elewacja_lamele (P-319, P-320)."""
     zg = lambda x: 6880 - .57735 * abs(x - 13450) - 830               # szczyt płd.: lamele docięte równolegle do połaci (PB A07)
-    for v in o.data.vertices:
-        if v.co.y < -17 and v.co.z > 3.7:
-            v.co.z = zg(v.co.x * 1000) * MM
-    G = {}
-    for q in L:                                                      # pola: wspólne lico i ciągłość
-        x = abs(q[3] - q[0] - 50) < 2
-        k = (x, round(q[1] if x else q[0]), round(q[2]))
-        G.setdefault(k, []).append(q)
-    T = []
-    for (x, _, _), Q in G.items():
-        Q.sort(key=lambda q: q[0 if x else 1])
-        gr = [[Q[0]]]
-        for q in Q[1:]:
-            (gr[-1].append(q) if q[0 if x else 1] - gr[-1][-1][0 if x else 1] < 200 else gr.append([q]))
-        for g in gr:
-            for q, r in zip(g[:-1], g[1:]):
-                g0 = min(q[5], r[5])
-                sz = -17.68e3 < q[1] < -17.6e3 or q[1] < -17000
-                if x:
-                    y = (q[4] if q[1] < -13000 else q[1])
-                    T.append((q[3], y - 4 if q[1] < -13000 else y, q[2], r[0], y if q[1] < -13000 else y + 4, g0))
-                else:
-                    T.append((q[0], q[4], q[2], q[0] + 4, r[1], g0))
-    pudla("membrana za lamelami", T, M["guma"], r=0)
+    for n, L, m, r in (("lamele", PIL["lamele"], M["lamela"], 2.5), ("membrana za lamelami", PIL["membrana"], M["guma"], 0)):
+        dol, gora = [q for q in L if q[2] < 3000], [q for q in L if q[2] > 3000]
+        if not r:                                                    # membrana szczytu łamie się w kalenicy
+            gora = [k for q in gora for k in ([q[:3] + [13450] + q[4:], [13450] + q[1:]] if q[0] < 13450 < q[3] else [q])]
+        pudla(n, dol, m, r=r, seg=1)
+        o = pudla(n + " szczytu", gora, m, r=r, seg=1)
+        for v in o.data.vertices:
+            if v.co.z > 4:
+                v.co.z = zg(v.co.x * 1000) * MM
 
 
 def rabki():

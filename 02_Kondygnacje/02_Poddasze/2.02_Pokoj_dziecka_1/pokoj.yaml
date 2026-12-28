@@ -16,7 +16,7 @@ meble:
   D11: [oparcie, 5480, -4681, 2184, 62, 1100, S, Oparcie tapicerowane wzdłuż łóżka • pokrowce zdejmowane • wrzosowy fiolet, 1700]
   D12: [poducha, 2860, -8020, 920, 920, 260, E, Wielka poducha podłogowa do siedzenia przy oknie O8 • Ø92 × 26 • głęboki fiolet, 340]
 wentylacja:
-  N-2.02: [4300, -7590]
+  N-2.02: [4360, -7590]
 punkty:
   DET11:
     xyz: [3290, -7590, 2500]

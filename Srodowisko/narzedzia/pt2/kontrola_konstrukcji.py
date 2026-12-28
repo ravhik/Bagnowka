@@ -20,6 +20,9 @@ KROKWIE_K4 = [2434, 3266, 4168, 5070, 5967, 6868, 7766, 8668, 9570, 10467, 11115
 AS, FYD, FCD, D = 471, 435, 17.9, 0.163           # #12 co 24 cm [mm²/m], B500SP, C25/30, wysokość użyteczna drugiego kierunku [m]
 
 
+KROKWIE2_K4 = [-9815, -10615, -11415, -11917, -12420, -12925, -13725, -14203, -14684, -15484, -16284, -17084, -17480]   # osie K-2, K-4
+
+
 def mury():
     return [(s["opis"], g) for s, g in C.sciany(0) if s.get("klasa") in ("nosna", "zewn")]
 
@@ -200,8 +203,15 @@ def powietrze():
     return round(naw), round(wyw)
 
 
+def krokwie_k4():
+    """P-318: osie krokwi w modelu domu = osie z wektorów K-4 (±5 mm)."""
+    import technika_t2 as T2
+    m = T2.BUD["dach"]["krokwie"]
+    return [f"krokwie {k}: osie różne od K-4" for k, a, w in (("K-1", "x", KROKWIE_K4), ("K-2", "y", KROKWIE2_K4)) if sorted(m[k][a]) != sorted(w)]
+
+
 def bledy():
-    b = rury()[1]
+    b = rury()[1] + krokwie_k4()
     i, j, iz = zasilanie_rpral()
     if not j < i <= iz:
         b.append(f"zasilanie RPral: {i} A, największe za nim {j} A, dopuszczalne {iz:.0f} A")

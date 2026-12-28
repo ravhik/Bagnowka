@@ -126,7 +126,7 @@ def elewacja(r,i,pr,drugi=False):
         r.tekst('W17',(wt,wz),2.0,SK,gr=True,tlo=True);wys.extend([wz-149,wz+150])
     if i==1 and side=='Zachód':                                # P-250: pion SP12a na północ od okna
         import technika_t2
-        q_=proj(3693,technika_t2.T['nad_sufitem']['pion']['y'][0]-15);k_=proj(3693,technika_t2.T['nad_sufitem']['pion']['y'][1])
+        q_=proj(3728,technika_t2.T['nad_sufitem']['pion']['y'][0]-15);k_=proj(3728,technika_t2.T['nad_sufitem']['pion']['y'][1])
         r.wielokat(box(min(q_,k_),0,max(q_,k_),2500),W)
         r.tekst('pion kanałów',((q_+k_)/2,1250),2,SK,gr=True,tlo=True,rot=90)
     if i in (2,4,5):                                           # P-255 / 2.02 / 2.05: osprzęt na widoku, tapeta w 2.02 i 2.04

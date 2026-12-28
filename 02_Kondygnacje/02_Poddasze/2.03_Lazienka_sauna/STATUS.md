@@ -56,3 +56,7 @@ Do potwierdzenia przed zamówieniem: karta wanny i jej wnętrza, wymiary stelaż
 
 - Czujnik wilgotności RH06 przy wywiewie, wietrzenie po kąpieli (P-296). Panel PN5 niekupowany, zostaje kabel (P-290).
 - Czujnik obecności mikrofalowy MW7: światło świeci, dopóki ktoś jest w łazience (P-298).
+
+## Osie krokwi wg K-4 · 28.12.2026 (P-318)
+
+- Wywiew W-2.03 przesunięty 100 mm na zachód (X 10950), między jętki. Zmieniony arkusz: IS-2.03.

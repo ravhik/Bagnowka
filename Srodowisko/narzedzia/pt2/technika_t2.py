@@ -50,6 +50,13 @@ def wszystkie():
     return o
 
 
+def jetka_y0(x):
+    """Południowy koniec jętki J-1: K-4, na skrzydle do krokwi koszowej."""
+    d = BUD["dach"]
+    yw = d["kalenica_gl"]["y"] - (d["kalenica_gl"]["z"] - d["kalenica_skrzydla"]["z"]) / d["spadek"]
+    return max(T["nad_sufitem"]["jetki"]["y"][0], yw - abs(x - d["kalenica_skrzydla"]["x"]) if x > d["obrys_skrzydla"][0] else -1e5)
+
+
 def os_galezi(k):
     """Oś gałęzi poddasza w rzucie, do arkuszy."""
     return [q[:2] for q in T["kanaly"]["ETA-P"]["pkt"]] if k == "W-2.03" else [q[:2] for q in T["rury90"][k][0]]
@@ -60,8 +67,7 @@ def kontrole_nad_sufitem(dodaj):
     N, o = T["nad_sufitem"], wszystkie()
     J, bel = N["jetki"], []
     for x in BUD["dach"]["krokwie"]["K-1"]["x"]:
-        if x < 13460:
-            bel.append((f"J-1 {x}", (x - J["b"] / 2, J["y"][0], J["h"][0], x + J["b"] / 2, J["y"][1], J["h"][1])))
+        bel.append((f"J-1 {x}", (x - J["b"] / 2, jetka_y0(x), J["h"][0], x + J["b"] / 2, J["y"][1], J["h"][1])))
     for k, v in BUD["dach"]["slupki"].items():
         bel += [(f"{k} {x}", (x - 60, y - 60, 0 if k == "Sd-2" else 2600, x + 60, y + 60, 3400)) for x, y in v]
     p = BUD["dach"]["platew"]
@@ -103,8 +109,9 @@ def kontrole_nad_sufitem(dodaj):
     ng = T["skrzynki"]["NG"]["box"]
     dodaj("NG: odstęp od skosu", "naroże", (min(lico(ng[0], y) for y in (ng[1], ng[4])) - ng[5]) * .866, 15)
     dodaj("NG: odstęp od Pł-1", "h", 3370 - ng[5], 100)
-    dodaj("NG: zasięg z klapy", "do płyty przyłączy ≤ 700", 700 - (kl[0] - (ng[3] - 259 / 2)), 0)
-    dodaj("klapa: bok", "≥ 600", min(kl[2] - kl[0], kl[3] - kl[1]), 600)
+    dodaj("NG: zasięg z klapy", "do płyty przyłączy ≤ 700", 700 - max(kl[0] - (ng[3] - 259 / 2), (ng[3] - 259 / 2) - kl[2]), 0)
+    dodaj("klapa: krótszy bok", "≥ 450", min(kl[2] - kl[0], kl[3] - kl[1]), 450)      # P-318: między jętkami K-4 jest 468
+    dodaj("klapa: dłuższy bok", "≥ 600", max(kl[2] - kl[0], kl[3] - kl[1]), 600)
     dodaj("klapa między jętkami", "luz", min(max(kl[0] - x, x - kl[2]) for x in BUD["dach"]["krokwie"]["K-1"]["x"]) - J["b"] / 2, 0)
     g = BUD["dach"]["obrys_gl"]
     for k in ("EHA", "OKAP"):                         # WT 2002 § 152 ust. 12: ≥ 3 m od krawędzi dachu, pod którą są okna

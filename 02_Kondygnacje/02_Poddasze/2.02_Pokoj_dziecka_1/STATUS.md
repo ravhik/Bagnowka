@@ -39,3 +39,7 @@
 ## Alarm i czujniki · 28.12.2026
 
 - Czujka dymu DET11 na płaskiej części sufitu (P-291).
+
+## Osie krokwi wg K-4 · 28.12.2026 (P-318)
+
+- Nawiewnik N-2.02 przesunięty 60 mm na wschód (X 4360), między jętki. Zmieniony arkusz: IS-2.02.

@@ -50,7 +50,7 @@ def sauna():
         ['T',7960,-7310,1920,'—','Czujnik pieca 100 poniżej sufitu.'],
         ['N-SA',7960,-7970,1750,25,'1 × Ø90, zakończenie kierunkowe.'],
         ['W-SA',9550,-8145,315,30,'Pod ławą. Odcinek gorący stal Ø100.'],
-        ['W-2.03',11050,-7410,2500,75,'3 × Ø90. Dobór skrzynki po sprawdzeniu hałasu.']])
+        ['W-2.03',10950,-7410,2500,75,'3 × Ø90. Dobór skrzynki po sprawdzeniu hałasu.']])
     for t,b in [('04    /    Dobór pieca','Kabina olchowa 2100 × 1300 × 2140, wewnątrz 1900 × 1100 × 2020. Kubatura netto 4,22 m³. Szyba 690 × 1880 daje po korekcie 5,78 m³. Harvia The Wall SW60E 6 kW dla 5–8 m³. Przy zwiększeniu przeszklenia ponowić dobór.'),
         ('05    /    Zabezpieczenia','Oś pieca na zachodniej ścianie. Stosować fabryczne mocowanie i odległości z instrukcji zestawu. Obrys 380 × 260 × 610. Rezerwa od kamieni do sufitu ok. 1310. Barierka i oparcie nie mogą naruszyć strefy pieca. Bez zamka na drzwiach. Potwierdzić wysunięcie króćców i montaż czujnika.'),
         ('06    /    Powietrze świeże','Czujnik i wlot na tej samej ścianie. Rozstaw poziomy 660. Nawiew kierunkowy od czujnika przy wymaganym odstępie 500. Zawór 360° niedopuszczalny w tej lokalizacji. Nie kierować na głowę ani na czujnik. Zastępuje niski otwór z W-02 po akceptacji WS.'),
@@ -119,6 +119,7 @@ if __name__=='__main__' and os.getenv('PD_DET','all') in ('all','ws'):
     woda()
 
 def wm():
+    m.pr['projekt']['data']='2026-12-28'      # P-318
     r=rys('IS-11','Wentylacja i odpływy skroplin','1:25')
     r.rzutnia(26,22,614,534,(10100,-10850),25)
     structure(r,25)

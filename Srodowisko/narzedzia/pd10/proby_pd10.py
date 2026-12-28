@@ -8,7 +8,7 @@ def proby():
     przypadki=[
         (1,'Noc z 2.02 do łazienki przy otwartych drzwiach',(4620,-8960),(10700,-8960),[box(10132,-9354,10178,-8574)]),
         (7,'Strych przy otwartych drzwiach szafy RP1',(4630,-11380),(8700,-11870),[box(6097,-11637,6103,-11112),box(7147,-11637,7153,-11112)]),
-        (1,'Z siedziska do 2.05, osoba na podeście',(4000,-9620),(13000,-9470),[Point(5200,-9030).buffer(300)]),
+        (1,'Z siedziska do 2.05, osoba na podeście',(4035,-9620),(13000,-9470),[Point(5200,-9030).buffer(300)]),
         (2,'Od drzwi do łóżka z zajętym biurkiem',(4640,-7900),(6700,-6810),[Point(3980,-6085).buffer(300)]),
         (2,'Po papier przy otwartych szufladach',(4640,-7900),(4740,-5990),[box(3540,-5590,5170,-5170)]),
         (3,'Do wrzutu, gdy ktoś wychodzi z wanny',(10560,-7890),(11200,-6660),[Point(11155,-5760).buffer(260)]),

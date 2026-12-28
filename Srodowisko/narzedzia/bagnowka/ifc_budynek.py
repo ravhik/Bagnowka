@@ -331,8 +331,8 @@ class IfcBudynek(Ifc):
                 self.pset(w, "BAG_Otwieranie", Otwieranie="okno dachowe, sposób otwierania wg wybranego systemu")
                 self.run("feature.add_filling", f, opening=op, element=w)
         n = {}
-        T = {"K-1": "RAFTER", "K-2": "RAFTER", "KK-1": "RAFTER", "Pł-1": "PURLIN", "MR-1": "PLATE", "Sd-1": "POST", "Sd-2": "POST", "J-1": "COLLAR"}
-        OP = {"K-1": "krokiew 8 × 20", "K-2": "krokiew 10 × 22", "KK-1": "krokiew koszowa 12 × 22", "Pł-1": "płatew 14 × 20", "MR-1": "murłata 14 × 14", "Sd-1": "słupek 14 × 14", "Sd-2": "słupek 12 × 12", "J-1": "jętka 2 × 5 × 18"}
+        T = {"K-1": "RAFTER", "K-2": "RAFTER", "KK-1": "RAFTER", "Pł-1": "PURLIN", "MR-1": "PLATE", "Sd-1": "POST", "Sd-2": "POST", "J-1": "COLLAR", "WM-1": "MEMBER"}
+        OP = {"K-1": "krokiew 8 × 20", "K-2": "krokiew 10 × 22", "KK-1": "krokiew koszowa 12 × 22", "Pł-1": "płatew 14 × 20", "MR-1": "murłata 14 × 14", "Sd-1": "słupek 14 × 14", "Sd-2": "słupek 12 × 12", "J-1": "jętka 2 × 5 × 18", "WM-1": "wymian przy oknie dachowym, przekrój jak krokwie"}
         for oz, c in b.krokwie():
             n[oz] = n.get(oz, 0) + 1
             e = self.element("IfcMember", T[oz], f"{oz}/{n[oz]}", OP[oz] + ", C24", self.rep([c]), dane=dict(Zrodlo="PW K K-4", Drewno="C24"), kontener=False)

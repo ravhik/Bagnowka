@@ -12,7 +12,7 @@ Wymiary w mm, osie x i y od osi 1/A, y ujemne na południe, z od posadzki parter
 
 | Nr | Gdzie | Co jest w projekcie | Na czym polega błąd | Czego żądać | Kiedy | Status |
 |---|---|---|---|---|---|---|
-| BK-01 | Ściany nośne wewnętrzne. Opis pkt 4.3.2, legenda K-2, K-3 i K-4 | Opis: pustak Porotherm 25 cm. Legenda: bloczek silikatowy. Na rzutach ściany mają 24 cm | Dwa różne materiały i dwie grubości tej samej ściany | Jednego materiału i jednej grubości, z poprawką opisu albo rysunków. Nasz model przyjmuje silikat 24 cm | przed murowaniem | otwarte |
+| BK-01 | Ściany nośne wewnętrzne. Opis pkt 4.3.2, legenda K-2, K-3 i K-4 | Opis: pustak Porotherm 25 cm. Legenda: bloczek silikatowy. Na rzutach ściany mają 24 cm | Dwa różne materiały i dwie grubości tej samej ściany | Jednego materiału i jednej grubości, Decyzja inwestora z 28.12.2026: w domu stosujemy silikaty. Konstruktor ma usunąć z opisu Porotherm 25 cm i potwierdzić bloczek silikatowy 24 cm | przed murowaniem | materiał ustalony, czeka na poprawkę opisu |
 | BK-02 | Zaprawa ścian nośnych. Opis pkt 4.3.1 i 4.3.2, legenda K-2, K-3 i K-4 | Opis: klasa 5 MPa. Legenda: klasa 10 MPa | Dwie różne klasy zaprawy, a od niej zależy nośność muru | Jednej klasy zaprawy | przed murowaniem | otwarte |
 | BK-03 | Obliczenia statyczne, str. 9–10 | Sześć tablic obciążeń: dach, stropodach, dwa stropy, użytkowe, śnieg | Brakuje obciążenia wiatrem oraz wyników: sił, ugięć i nośności stropu, belek, dachu i fundamentów. Z dokumentu nie da się sprawdzić żadnego elementu | Pełnych obliczeń albo wyciągu z wynikami | przed budową | otwarte |
 | BK-04 | Połączenia więźby, K-4 i spis rysunków | K-4 podaje przekroje i rozstaw. Przy osi G stoi uwaga „Podpora przesuwna” | Nie ma ani jednego detalu połączeń: murłaty z wieńcem, krokwi z płatwią, jętki z krokwią, krokwi koszowej, podpory przesuwnej. Wykonawca musiałby je wymyślić | Rysunku detali z łącznikami i kotwami | przed zamówieniem więźby | otwarte |
@@ -40,8 +40,8 @@ Wymiary w mm, osie x i y od osi 1/A, y ujemne na południe, z od posadzki parter
 
 | Co wyglądało źle | Wynik sprawdzenia | Co z tym robimy |
 |---|---|---|
-| Skrajne jętki wystają 5 cm przed elewację | **Błąd naszego modelu.** Na K-4 jętki mieszczą się w ociepleniu. W naszych danych skrajna krokiew zachodnia ma oś x 2350, a na K-4 x 2434 | Poprawić osie krokwi w modelu, patrz niżej |
-| Rozstaw krokwi w modelu domu | **Błąd naszego modelu.** Na K-4 krokwi K-1 jest 19, w modelu 18. Osie różnią się zwykle o 8–9 cm, w jednym miejscu o 21 cm, brakuje krokwi w środku okna O10b. Krokwie K-2 skrzydła też się różnią, brakuje dwóch | Po poprawce trzeba przesunąć część kanałów i kabli na strychu oraz klapę 600 × 600 w suficie holu, bo na prawdziwych osiach wchodzą w jętki |
+| Skrajne jętki wystają 5 cm przed elewację | **Błąd naszego modelu.** Na K-4 jętki mieszczą się w ociepleniu. W naszych danych skrajna krokiew zachodnia ma oś x 2350, a na K-4 x 2434 | Poprawione 28.12.2026 (P-318): osie krokwi i długości jętek według K-4 |
+| Rozstaw krokwi w modelu domu | **Błąd naszego modelu.** Na K-4 krokwi K-1 jest 19, w modelu 18. Osie różnią się zwykle o 8–9 cm, w jednym miejscu o 21 cm, brakuje krokwi w środku okna O10b. Krokwie K-2 skrzydła też się różnią, brakuje dwóch | Poprawione 28.12.2026 (P-318): 19 krokwi K-1 i 13 krokwi K-2 według K-4. Kanały, kable i klapa w suficie holu przesunięte tak, że żadna jętka nie jest cięta (IS-13, IS-15) |
 | Rura wystająca 2 m ponad dach | **Błąd naszego projektu instalacji (P-265).** Projekt konstrukcji nie pokazuje tej rury, a w PB była krótka i stała przy kalenicy | Poprawione 28.12.2026 (P-317): 0,5 m nad połacią, przy kalenicy |
 | Okno kuchni O1 a trzpień T-0.8 | Nasza zmiana, nie błąd projektu | Wymaga zgody konstruktora (K-10) |
 | Wysokość okna siłowni 260 cm | Rozbieżność w samym PB | Wyjaśnia autor PB (R-B04) |

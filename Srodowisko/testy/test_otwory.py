@@ -38,6 +38,18 @@ class Otwory(unittest.TestCase):
         finally:
             v["pkt"] = dobre
 
+    def test_krokwie_wg_k4(self):
+        """P-318: krokiew przesunięta o 8 cm względem K-4 musi zostać wykryta, a klapa i kanały omijają jętki."""
+        import kontrola_konstrukcji as KK
+        import technika_t2 as T2
+        self.assertEqual(KK.krokwie_k4(), [])
+        k = T2.BUD["dach"]["krokwie"]["K-1"]["x"]
+        k[1] -= 86
+        try:
+            self.assertTrue([q for q in T2.kontrole() if not q[4]])
+        finally:
+            k[1] += 86
+
     def test_komplet_zaworow(self):
         we = C.Y("wentylacja_ac.yaml")["wentylacja"]
         opisy = " ".join(q[1] for q in O.otwory())

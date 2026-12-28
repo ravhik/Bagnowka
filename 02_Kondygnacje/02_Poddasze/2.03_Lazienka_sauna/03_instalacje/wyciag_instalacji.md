@@ -81,7 +81,7 @@ Bez grzejnika, przy W14 zostaje gniazdo. Rewizja 300 × 300 pod gresem nad wann�
 
 | Terminal | PW XY | PD10 XY | m³/h | Przewody |
 | --- | --- | --- | --- | --- |
-| W-2.03 | [10300.0, -6400.0] | [11050, -7410] | 50 | 2 × Ø90 okrągła w poddaszu |
+| W-2.03 | [10300.0, -6400.0] | [10950, -7410] | 50 | 2 × Ø90 okrągła w poddaszu |
 | W-2.03S | [8700.0, -7300.0] | [9550, -8145] | 30 | 1 × Ø90 okrągła w poddaszu |
 
 Wanna W1, WC3, U3 i N2 do KS1. U3, WC3 i podejście wody W1 za ścianką kolankową (P-253, P-265). Zsyp WK-01 Ø300 w osi 11920 / −6760 zgodnej z 1.03. Rozdzielić od rur i przepustów. Nie uruchamiać sauny z HA.

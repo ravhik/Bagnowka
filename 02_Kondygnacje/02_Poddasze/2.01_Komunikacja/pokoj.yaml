@@ -4,7 +4,7 @@ kondygnacja: Poddasze
 rewizja: PD10
 status: Zaakceptowany 27.12.2026 (P-263) • koordynacja, bez zgody na realizację
 meble:
-  H03: [siedzisko, 2785, -10797, 908, 1897, 430, E, 'Siedzisko nad tunelem kanałów, blat przedłuża parapet O8, materac 90, stała zabudowa z jednym frontem', 3100]
+  H03: [siedzisko, 2785, -10797, 943, 1897, 430, E, 'Siedzisko nad tunelem kanałów, blat przedłuża parapet O8, materac 90, stała zabudowa z jednym frontem', 3100]
   H04: [balustrada, 5722, -9630, 4187, 50, 1100, S, Pionowa stal i pochwyt dębowy, 5400]
   H05: [zamkniecie, 9910, -9578, 50, 1000, 1100, W, Powrót balustrady od holu, 1500]
 wentylacja: {}
@@ -109,7 +109,7 @@ punkty:
     bylo_PD09: [4080, -10797, 300]
     cel: Przed zawiasem D-2.07 (P-256).
   GN64:
-    xyz: [3800, -8574, 300]
+    xyz: [3830, -8574, 300]
     grupa: G
     obwod: RP1-Q04
     ster: —

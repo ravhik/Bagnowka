@@ -71,7 +71,7 @@ def mini(r,off,x0,tyt):
     r.rzutnia(x0,23,458,158,(off+10100,-10800),100)
     r.pt(tyt,x0,190,3.1,gr=True)
 lok={
-1:'Hol nie ma nawiewnika. Powietrze z pokoi płynie przez hol do łazienki i schodami na parter. Wnęka SP12a mieści pion S1 z kotłowni, szczegóły na IS-S1. Kanały ze strychu idą tunelem w siedzisku H03, pod oknem O8, i pionem SP12a w rogu holu nad sufit, pod kalenicę. W suficie holu jest klapa 600 × 600 do skrzynki NG. Szczegóły na IS-13.',
+1:'Hol nie ma nawiewnika. Powietrze z pokoi płynie przez hol do łazienki i schodami na parter. Wnęka SP12a mieści pion S1 z kotłowni, szczegóły na IS-S1. Kanały ze strychu idą tunelem w siedzisku H03, pod oknem O8, i pionem SP12a w rogu holu nad sufit, pod kalenicę. W suficie holu jest klapa 450 × 680 do skrzynki NG. Szczegóły na IS-13.',
 2:'Wiązka wody od pionu S1 idzie przez zachodnią część progu D-2.02, w izolacji, poniżej rur ogrzewania. Sprawdzić przekrój nad skrzyżowaniem i miejsce przy stopie słupa Sd-1.',
 3:'Sonda TP06* do korekty na X 10480, Y −6660 w rurce wymiennej. Bez grzejnika, W14 to samo gniazdo (P-265). Stelaż WC, podejścia U3, WC3 i W1 idą za ścianką SP11a. Rewizja 300 × 300 pod gresem nad wanną, X 11900, do KS1. Bez chłodzenia podłogi. Sauna na IS-09, przybory i odpływy na IS-10. WP3 to wpust podłogowy DN50 przy kabinie, z zamknięciem mechanicznym przeciw wysychaniu. Włączony do rury natrysku. Posadzka kabiny ze spadkiem do drzwi, posadzka przed kabiną ze spadkiem do wpustu. Woda do natrysku leży na płycie, pod odpływem.',
 4:'W pokoju jest tylko nawiew. Strugę skierować wzdłuż sufitu ku wolnej podłodze, poza twarzą przy biurku C03.',
@@ -138,4 +138,5 @@ def pokoj(i):
     koniec(r)
 if __name__=='__main__':
     for i in range(1,8):
+        m.pr['projekt']['data']='2026-12-28' if i<4 else '2026-12-26'      # P-318
         if os.getenv('PD_DET','all') in ('all',str(i)):pokoj(i)

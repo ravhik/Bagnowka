@@ -49,7 +49,7 @@ def klamka_okna(x, z, M):
     rura("klamka", [(x, 50, z), (x, 88, z), (x, 92, z - 8), (x, 92, z - 118)], 8, M["pvd"], seg=12)
 
 
-def okno(poc, strona, M, piony=(), slemie=None, ruchome=(), kond=0, prog=0, wymiar=None):
+def okno(poc, strona, M, piony=(), slemie=None, ruchome=(), kond=0, prog=0, wymiar=None, mleko=0):
     """Okno w układzie lokalnym: x wzdłuż ściany, −y na zewnątrz, y = 0 w osi szyby; potem obrót na stronę świata.
     piony: podziały (ułamki szerokości), slemie: rzędna rygla [mm], ruchome: (pole, strona klamki −1/1); prog: 1 = okno do podłogi."""
     a, b = bb(poc, "#b78b5c") if wymiar is None else wymiar
@@ -68,6 +68,8 @@ def okno(poc, strona, M, piony=(), slemie=None, ruchome=(), kond=0, prog=0, wymi
             r1, s1 = r + (3 if j else 0), s - (3 if j < len(Z) - 2 else 0)
             _, I = rama(f"{poc} skrzydło", [(p1, r1), (q1, r1), (q1, s1), (p1, s1)], 60, -30, 46, M, 1, r=4)
             uszczelki(poc, I, 0, M)
+            if mleko:                                                       # pole matowe w szybie, od dołu do rzędnej mleko
+                pudlo(f"{poc} szkło mleczne", (min(v.x for v in I), -3, min(v.y for v in I), max(v.x for v in I), 3, mleko), M["mleczne"], r=0)
             for f, st in ruchome:
                 if f == pole:
                     klamka_okna(q1 - 32 if st > 0 else p1 + 32, r1 + min(1050, (s1 - r1) / 2) if prog else (r1 + s1) / 2, M)
@@ -89,10 +91,10 @@ def okna2(M):
     """Okna elewacji N, E, W i poddasza: ościeżnica 70, skrzydło 76, uszczelki, klamki od środka, parapety i progi z blachy. Podziały wg budynek.yaml; strona klamek: ZAŁOŻENIE."""
     okno("O1 ", "W", M)
     okno("O2 ", "W", M, piony=[.5], ruchome=[(0, 1), (1, -1)])
-    okno("O3-1.03", "N", M, prog=1)
+    okno("O3-1.03", "N", M, prog=1, mleko=1600)                              # decyzja inwestora 28.12.2026 (P-321), wysokość jak O3-1.05
     okno("O4-1.04", "N", M, prog=1, ruchome=[(0, 1)])
     okno("O3-1.04", "E", M, prog=1, ruchome=[(0, 1)])
-    okno("O3-1.05", "E", M, prog=1, ruchome=[(0, 1)])
+    okno("O3-1.05", "E", M, prog=1, ruchome=[(0, 1)], mleko=1600)            # budynek.yaml: mleczne do +1,60 (WK-E5-42)
     okno("O8-1.06", "E", M, prog=1)
     okno("O11 ", "N", M, ruchome=[(0, 1)])
     for n, s in (("O8-2.02", "W"), ("O8-2.01", "W"), ("O8-2.04", "E"), ("O8-2.05", "E")):

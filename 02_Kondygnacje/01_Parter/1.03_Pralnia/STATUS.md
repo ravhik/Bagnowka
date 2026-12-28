@@ -54,3 +54,7 @@
 
 - Okno stałe: zamiast kontaktronu KT02 czujka zbicia szkła (P-289).
 - Czujnik obecności mikrofalowy CZ1 przez SATEL; moduł INT-IORS nad RPral obok LZ1 (P-298).
+
+## Okno · 28.12.2026 (P-321)
+
+- Dolna część okna O3-1.03 jest mleczna, decyzja inwestora. Wysokość do +1,60 to założenie, tak samo jak w łazience 1.05. Opis na arkuszach F-1.03 do odświeżenia.

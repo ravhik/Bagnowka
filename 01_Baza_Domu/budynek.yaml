@@ -61,13 +61,13 @@ sciany:                             # kond: 0 parter | 1 piętro; klasa: zewn | 
   SP11a: {kond: 1, opis: "Ścianka kolankowa GK 2.02–2.04", klasa: gk, rdzen: [[2785, -4619, 7665, -4604], [7815, -4619, 12165, -4604], [12315, -4619, 17475, -4604]], ociep: [], mat: [GK], pb: "przestrzeń instalacyjna, h 1,20", k: "", gora: dach}
   SP11b: {kond: 1, opis: "Ścianka kolankowa GK 2.06 zach.", klasa: gk, rdzen: [[10110, -17155, 10125, -12335], [9425, -12350, 10110, -12335]], ociep: [], mat: [GK], pb: "przestrzeń instalacyjna", k: "", gora: dach}
   SP11c: {kond: 1, opis: "Ścianka kolankowa GK 2.06 wsch.", klasa: gk, rdzen: [[16791, -17155, 16806, -12832]], ociep: [], mat: [GK], pb: "przestrzeń instalacyjna", k: "", gora: dach}
-  SP12a: {kond: 1, opis: "Obudowa pionu kanałów i rur przy ścianie kalenicowej", klasa: gk, rdzen: [[3678, -8900, 3693, -8574], [2785, -8900, 3678, -8885]], ociep: [], mat: [GK], pb: W02, k: "", gora: sufit}
+  SP12a: {kond: 1, opis: "Obudowa pionu kanałów i rur przy ścianie kalenicowej", klasa: gk, rdzen: [[3713, -8900, 3728, -8574], [2785, -8900, 3713, -8885]], ociep: [], mat: [GK], pb: W02, k: "", gora: sufit}
 
 otwory:                             # strona — kierunek zewnętrzny (W, E, N, S) albo wewn. poziomej (H) / pionowej (V); nadproze: oznaczenie z K-2/K-3
   O2:     {kond: 0, typ: okno, podtyp: "U", rect: [-120, -4080, 120, -2060], z: [1500, 2300], pom: "1.15", strona: W, podzial: [0.5, 0.5], nadproze: Nw/202/24, zrodlo: "PB A01 hp 150, 80/200"}
   DG1:    {kond: 0, typ: brama, podtyp: "segmentowa", rect: [480, -120, 5980, 120], z: [0, 2300], pom: "1.15", strona: N, podzial: [1.0], nadproze: Nw/550/24, zrodlo: "PB A01, A07"}
   Dz1:    {kond: 0, typ: drzwi_wej, podtyp: "103 + doświetle 80", rect: [9280, -4900, 11260, -4660], z: [0, 2300], pom: "1.01", strona: N, podzial: [0.42, 0.58], skrzydlo: {zawias: [11192, -4660], szer: 1033, kier: N}, nadproze: Nw/198/24, zrodlo: "K01, PB A07"}
-  O3-1.03: {kond: 0, typ: okno, podtyp: "FIX", rect: [12660, -4900, 13460, -4660], z: [0, 2300], pom: "1.03", strona: N, podzial: [1.0], nadproze: Nw/80/24, zrodlo: "PB O3 230/80"}
+  O3-1.03: {kond: 0, typ: okno, podtyp: "FIX, szkło mleczne do +1,60", rect: [12660, -4900, 13460, -4660], z: [0, 2300], pom: "1.03", strona: N, podzial: [1.0], nadproze: Nw/80/24, zrodlo: "PB O3 230/80; P-321"}
   O4-1.04: {kond: 0, typ: okno, podtyp: "RU", rect: [14600, -3769, 15700, -3529], z: [0, 2300], pom: "1.04", strona: N, podzial: [1.0], nadproze: Nw/110/24, zrodlo: "PB O4 230/110"}
   O3-1.04: {kond: 0, typ: okno, podtyp: "RU", rect: [17640, -5669, 17880, -4769], z: [0, 2300], pom: "1.04", strona: E, podzial: [1.0], nadproze: Nw/90/24, zrodlo: "PB O3 230/90"}
   O3-1.05: {kond: 0, typ: okno, podtyp: "RU, szkło mleczne do +1,60", rect: [17640, -9169, 17880, -8329], z: [0, 2300], pom: "1.05", strona: E, podzial: [1.0], nadproze: Nw/80/24, zrodlo: "PB O3 230/80; WK-E5-42"}
@@ -205,9 +205,9 @@ dach:                               # PB A03, A04, A06; K-4
   obrys_skrzydla: [8950, -17680, 17950, -13510]
   grubosc_pion: 520                 # wierzch pokrycia → lico GK, mierzone pionowo (A04: 7,18 → 6,66; A06: 6,88 → 6,36)
   pokrycie_pion: 150                # blacha, łaty, papa, OSB, kontrłaty
-  krokwie:                          # osie krokwi (K-4)
-    K-1: {b: 80, h: 200, x: [2350, 3180, 4080, 4980, 5880, 6780, 7680, 8580, 9620, 10680, 11630, 12580, 13480, 14440, 15390, 16180, 17080, 17910]}
-    K-2: {b: 100, h: 220, y: [-9860, -10660, -11460, -12400, -12960, -13730, -14690, -15520, -16320, -17120, -17600]}
+  krokwie:                          # osie krokwi: odczyt z wektorów K-4 (P-318), ±5 mm
+    K-1: {b: 80, h: 200, x: [2434, 3266, 4168, 5070, 5967, 6868, 7766, 8668, 9570, 10467, 11115, 11760, 12664, 13566, 14463, 15365, 16262, 17164, 17820]}
+    K-2: {b: 100, h: 220, y: [-9815, -10615, -11415, -11917, -12420, -12925, -13725, -14203, -14684, -15484, -16284, -17084, -17480]}
     KK-1: {b: 120, h: 220}
   platew: {oznaczenie: Pł-1, b: 140, h: 200, x: [2530, 17730], y: -8486}
   murlaty: {oznaczenie: MR-1, b: 140, h: 140, linie: [[2530, -3799, 17730, -3799], [2530, -13170, 9170, -13170], [9290, -17410, 9290, -13170], [17610, -17410, 17610, -13290]]}
@@ -215,6 +215,21 @@ dach:                               # PB A03, A04, A06; K-4
   komin: {rdzen: [[13080, -12329, 13440, -11829], [13080, -11829, 13440, -11474]], wierzch: 7650}
   stropodach_garazu: {wewn: [[240, -3479, 7500, -240], [240, -9320, 2310, -3479]], x: [240, 7500], spad: 0.05, najnizej: 3250}
   attyka: {sc: [[-120, -9680, 120, 120], [120, -120, 7620, 120], [7620, -3679, 7860, 120], [120, -9680, 2330, -9440]], wierzch: 3530}
+
+elewacja_lamele:                    # E2 (PB A07, A08): cieńsze ocieplenie tylko w polach lameli, biały tynk wszędzie w licu grubszego (decyzja inwestora 28.12.2026, P-319)
+  # os: kierunek pola; baza: lico cieńszego ocieplenia z tynkiem; na_zewn: znak; zakres: od otworu do otworu; glify: ościeża z lameli przy końcu a lub b, od lica ramy okna do bazy
+  lamela: [50, 40]                    # szerokość × grubość; rozstaw ok. 85
+  lamela_glifu: [50, 20]              # założenie: cieńsza, żeby nie zasłonić ramy okna
+  tynk_grubszy: {E: 18150, S: -17830, K: -13710, szczyt: -17680}
+  pola:
+    wejscie_zach: {os: x, baza: -4440, na_zewn: 1, zakres: [8080, 9280], z: [0, 2300], glify: {b: -4660}}
+    wejscie_wsch: {os: x, baza: -4440, na_zewn: 1, zakres: [11260, 12660], z: [0, 2300], glify: {a: -4660, b: -4660}}
+    kuchnia: {os: x, baza: -13660, na_zewn: -1, zakres: [4340, 5820], z: [0, 2300], glify: {a: -13440, b: -13440}}
+    salon: {os: x, baza: -17780, na_zewn: -1, zakres: [12860, 14260], z: [0, 2300], glify: {a: -17560, b: -17560}}
+    sypialnia: {os: x, baza: -17780, na_zewn: -1, zakres: [16160, 16770], z: [0, 2300], glify: {a: -17560}}
+    wsch_pln: {os: y, baza: 18100, na_zewn: 1, zakres: [-8329, -5669], z: [0, 2300], glify: {a: 17880, b: 17880}}
+    wsch_pld: {os: y, baza: 18100, na_zewn: 1, zakres: [-11839, -9169], z: [0, 2300], glify: {a: 17880, b: 17880}}
+    szczyt: {os: x, baza: -17630, na_zewn: -1, zakres: [12860, 16770], z: [3560, 6050], glify: {a: -17410}, skos: true}
 
 pomieszczenia:                      # powierzchnie PB; wielokąty liczone z układu ścian (światło między tynkami); punkt — wnętrze pomieszczenia
   "1.01": {nazwa: Wiatrołap, pow_pb: 9.05, punkt: [10600, -6000], wys: 2800, posadzka: P1}
@@ -264,7 +279,7 @@ instalacje:                         # elementy stałe instalacji sanitarnych i w
     WP:    {klasa: [IfcDuctSilencer, RECTANGULAR], kond: 1, pom: "2.07", box: [3021, -12110, 3230, 3557, -11850, 4039], opis: "ComfoWell 520 z tłumikiem, wywiew parteru północ, 9 przyłączy (P-244)", system: WM}
     NP:    {klasa: [IfcDuctSilencer, RECTANGULAR], kond: 1, pom: "2.07", box: [3574, -12110, 3230, 4110, -11850, 4039], opis: "ComfoWell 520 z tłumikiem, nawiew parteru, 10 przyłączy (P-244)", system: WM}
     WG:    {klasa: [IfcDuctSilencer, RECTANGULAR], kond: 1, pom: "2.07", box: [2800, -12966, 3230, 3866, -12430, 3520], opis: "ComfoWell 520 z tłumikiem, wywiew parteru wschód i strychu, 8 przyłączy (P-247)", system: WM}
-    NG:    {klasa: [IfcDuctSilencer, RECTANGULAR], kond: 1, pom: "2.01", box: [9850, -8602, 5932, 10657, -8369, 6468], opis: "ComfoWell 520 z tłumikiem, nawiew poddasza i sauny, 9 przyłączy, pod kalenicą, dostęp klapą 600 × 600 z holu (P-247)", system: WM}
+    NG:    {klasa: [IfcDuctSilencer, RECTANGULAR], kond: 1, pom: "2.01", box: [9850, -8602, 5932, 10657, -8369, 6468], opis: "ComfoWell 520 z tłumikiem, nawiew poddasza i sauny, 9 przyłączy, pod kalenicą, dostęp klapą 450 × 680 z holu (P-247)", system: WM}
     RG:    {klasa: [IfcElectricDistributionBoard, DISTRIBUTIONBOARD], kond: 0, pom: "1.14", box: [135, -8140, 0, 415, -7040, 1950], opis: "T1B odchudzona i ergonomiczna 576 M (2×12×24 M, gł. 280, wys. 1950 — bez drabiny, rezerwa ≥30%)", system: EL}
     RACK:  {klasa: [IfcCommunicationsAppliance, NETWORKAPPLIANCE], kond: 0, pom: "1.14", box: [135, -9220, 60, 735, -8620, 1120], opis: "T3 kompaktowa szafa 22U (600×600×1060 + cokół 60, wys. 1120 — bez pustej dziury, 31,8% rezerwy z zaślepkami wentylacyjnymi, koryto 150×80)", system: EL}
     RPral: {klasa: [IfcElectricDistributionBoard, CONSUMERUNIT], kond: 0, pom: "1.03", box: [11860, -8244, 1000, 12025, -7694, 2100], opis: "RPral W5 na stelażu w szafce przy SW09, oddzielona od CO02. Hager FWB72M2 warunkowo, do oceny WE", system: EL}
@@ -274,13 +289,13 @@ instalacje:                         # elementy stałe instalacji sanitarnych i w
     S1:    {rury: [[2820, -8690, 2450, 3090, 64], [2885, -8620, 2380, 3090, 64], [2940, -8690, 2230, 3090, 52], [3010, -8615, 2140, 3090, 60], [3075, -8615, 2050, 3090, 48]], obudowa: [2785, -8725, 3260, -8575], obudowa_z: [2800, 3000], kond: 0, pom: "1.14", system: ZW, opis: "Pion S1: 2 × 26 × 3 do CO03, ZW 25, CWU 20, CYR 16. Otwór w stropie 320 × 250 wspólny z przepustem kablowym T02, do zatwierdzenia przez konstruktora"}
     KS1:   {rury: [[11900, -5000, -900, 3055, 110], [11900, -4450, 3066, 4446, 110]], wywiewka: {d: 110, pkt: [[11900, -4450, 4446], [11960, -4750, 4620], [11960, -7350, 6121], [11960, -7350, 7030]]}, kond: 0, pom: "1.03", system: KS, opis: "Pion kanalizacyjny KS1 DN100 (Ø110) z wywiewką, rewizja +300 wg WK-01; na poddaszu odsadzka 550 w izolacji podłogi 2.03, oś −175/−164 od posadzki, dalej za ścianką kolankową SP11a (P-265); wywiewka pod krokwiami między osiami krokwi 11760 i 12664, przez dach przy kalenicy, wylot 0,5 m nad połacią (P-317)"}
   kanaly:                           # łamane [x, y, z]; d — średnica
-    OKAP:  {d: 200, kond: 1, pom: "2.07", pkt: [[2910, -12270, 3010], [2910, -12270, 3345], [2895, -12160, 3345], [2895, -11595, 3345], [3558, -11595, 3345], [3558, -8729, 3367], [3558, -8729, 6055], [3558, -8890, 6055], [6330, -8890, 6055], [6330, -8890, 7550]], system: OKAP, opis: "Okap Ø200: SP12b, nad siedziskiem w holu, nad jętkami, dach w X 6330 (P-247)"}
+    OKAP:  {d: 200, kond: 1, pom: "2.07", pkt: [[2910, -12270, 3010], [2910, -12270, 3345], [2895, -12160, 3345], [2895, -11595, 3345], [3603, -11595, 3345], [3603, -8775, 3367], [3603, -8775, 6055], [3603, -8890, 6055], [6330, -8890, 6055], [6330, -8890, 7550]], system: OKAP, opis: "Okap Ø200: SP12b, nad siedziskiem w holu, nad jętkami, dach w X 6330 (P-247)"}
     CZERP: {d: 250, kond: 1, pom: "2.07", pkt: [[2300, -12000, 4150], [2935, -12000, 4150], [2935, -11620, 4637], [2935, -11125, 4850], [3623, -11125, 4850], [3623, -11125, 4410]], system: WM, opis: "Czerpnia ścienna Ø200 w izolacji 25 (ODA, P-244)"}
-    WYRZ:  {d: 250, kond: 1, pom: "2.07", pkt: [[3338, -11125, 4410], [3338, -11125, 4550], [2920, -11125, 4550], [2920, -11125, 3387], [2920, -8729, 3365], [2920, -8729, 6055], [2920, -9165, 6055], [5430, -9165, 6055], [5430, -9165, 7550]], system: WM, opis: "Wyrzut Ø200 w izolacji 25: SP12b, nad siedziskiem, nad jętkami, dach w X 5430 (P-247)"}
-    NAW-P: {d: 160, kond: 1, pom: "2.07", pkt: [[3623, -11580, 4505], [3623, -11365, 4505], [2953, -11365, 4505], [2953, -11365, 3320], [3358, -11365, 3320], [3358, -8659, 3320], [3358, -8659, 6020], [3358, -8080, 6020], [7300, -8080, 6020], [7700, -8720, 6020], [9300, -8720, 6020], [9650, -8485, 6200], [9850, -8485, 6200]], system: WM, opis: "Nawiew poddasza Ø160 do skrzynki NG pod kalenicą (P-247)"}
-    WYW-P: {d: 125, kond: 1, pom: "2.07", pkt: [[3338, -11580, 4490], [3117, -11580, 4490], [3117, -11580, 4130], [3117, -11365, 4130], [3117, -11365, 3477], [3358, -11365, 3477], [3358, -8816, 3477], [3358, -8816, 6190], [3358, -7880, 6190], [3700, -7880, 6020], [11050, -7880, 6020], [11050, -7410, 5830], [11050, -7410, 5740]], system: WM, opis: "Wywiew łazienki 2.03 i sauny Ø125 (P-247)"}
-    R-N-2.02a: {d: 90, kond: 1, pom: "2.02", pkt: [[10470, -8369, 6200], [10470, -7950, 6180], [10470, -7820, 6160], [10470, -7690, 5990], [10300, -7690, 5970], [4250, -7690, 5970], [4250, -7590, 5830], [4250, -7590, 5740]], system: WM, opis: "Rura Ø90 N-2.02 (P-247)"}
-    R-N-2.02b: {d: 90, kond: 1, pom: "2.02", pkt: [[10585, -8369, 6200], [10585, -7950, 6180], [10585, -7820, 6160], [10585, -7690, 5990], [10585, -7590, 5970], [4350, -7590, 5970], [4350, -7590, 5740]], system: WM, opis: "Rura Ø90 N-2.02 (P-247)"}
+    WYRZ:  {d: 250, kond: 1, pom: "2.07", pkt: [[3338, -11125, 4410], [3338, -11125, 4550], [2915, -11125, 4550], [2915, -11125, 3387], [2915, -8755, 3365], [2915, -8755, 6055], [2915, -9165, 6055], [5430, -9165, 6055], [5430, -9165, 7550]], system: WM, opis: "Wyrzut Ø200 w izolacji 25: SP12b, nad siedziskiem, nad jętkami, dach w X 5430 (P-247)"}
+    NAW-P: {d: 160, kond: 1, pom: "2.07", pkt: [[3623, -11580, 4505], [3623, -11365, 4505], [2953, -11365, 4505], [2953, -11365, 3320], [3404, -11365, 3320], [3404, -8659, 3320], [3441, -8659, 3340], [3441, -8659, 6020], [3441, -8080, 6020], [7300, -8080, 6020], [7700, -8720, 6020], [9300, -8720, 6020], [9650, -8485, 6200], [9850, -8485, 6200]], system: WM, opis: "Nawiew poddasza Ø160 do skrzynki NG pod kalenicą (P-247)"}
+    WYW-P: {d: 125, kond: 1, pom: "2.07", pkt: [[3338, -11580, 4490], [3117, -11580, 4490], [3117, -11580, 4130], [3117, -11365, 4130], [3117, -11365, 3477], [3117, -8642, 3477], [3117, -8642, 3550], [3108, -8642, 3650], [3108, -8642, 6190], [3108, -7880, 6190], [3450, -7880, 6020], [10950, -7880, 6020], [10950, -7410, 5830], [10950, -7410, 5740]], system: WM, opis: "Wywiew łazienki 2.03 i sauny Ø125 (P-247)"}
+    R-N-2.02a: {d: 90, kond: 1, pom: "2.02", pkt: [[10470, -8369, 6200], [10470, -7950, 6180], [10470, -7820, 6160], [10470, -7690, 5990], [10300, -7690, 5970], [4310, -7690, 5970], [4310, -7590, 5830], [4310, -7590, 5740]], system: WM, opis: "Rura Ø90 N-2.02 (P-247)"}
+    R-N-2.02b: {d: 90, kond: 1, pom: "2.02", pkt: [[10585, -8369, 6200], [10585, -7950, 6180], [10585, -7820, 6160], [10585, -7690, 5990], [10585, -7590, 5970], [4410, -7590, 5970], [4410, -7590, 5740]], system: WM, opis: "Rura Ø90 N-2.02 (P-247)"}
     R-N-2.03S: {d: 90, kond: 1, pom: "2.03", pkt: [[10470, -8369, 6100], [10470, -8270, 6100], [10350, -8270, 6100], [10150, -8270, 5970], [8000, -8270, 5970], [8000, -8200, 5830], [7960, -7970, 5830], [7960, -7970, 4980]], system: WM, opis: "Rura Ø90 N-2.03S (P-247)"}
     R-N-2.04a: {d: 90, kond: 1, pom: "2.04", pkt: [[10585, -8369, 6100], [10585, -8130, 5970], [12300, -8130, 5970], [13000, -8020, 5970], [15150, -8020, 5970], [15150, -7580, 5830], [15150, -7580, 5740]], system: WM, opis: "Rura Ø90 N-2.04 (P-247)"}
     R-N-2.04b: {d: 90, kond: 1, pom: "2.04", pkt: [[10470, -8369, 6000], [10470, -8030, 5970], [12300, -8030, 5970], [13000, -7920, 5970], [15050, -7920, 5970], [15050, -7580, 5830], [15050, -7580, 5740]], system: WM, opis: "Rura Ø90 N-2.04 (P-247)"}
@@ -288,7 +303,7 @@ instalacje:                         # elementy stałe instalacji sanitarnych i w
     R-N-2.05b: {d: 90, kond: 1, pom: "2.05", pkt: [[10470, -8369, 6300], [10470, -8140, 6285], [12300, -8140, 6285], [13000, -7920, 6065], [15150, -7920, 6065], [15150, -8300, 6065], [15150, -9140, 5970], [15150, -9140, 5740]], system: WM, opis: "Rura Ø90 N-2.05 (P-247)"}
     R-N-2.06a: {d: 90, kond: 1, pom: "2.06", pkt: [[10585, -8369, 6402], [10585, -8250, 6402], [12300, -8250, 6402], [13000, -8020, 6160], [13760, -8020, 6160], [13760, -8700, 5970], [13760, -12900, 5970], [13400, -13500, 5970], [13400, -13900, 5970], [13400, -13900, 5895]], system: WM, opis: "Rura Ø90 N-2.06 (P-247)"}
     R-N-2.06b: {d: 90, kond: 1, pom: "2.06", pkt: [[10585, -8369, 6300], [10585, -8250, 6300], [12300, -8250, 6300], [13000, -8020, 6065], [13860, -8020, 6065], [13860, -8700, 5970], [13860, -13000, 5970], [13500, -13600, 5970], [13500, -13900, 5970], [13500, -13900, 5895]], system: WM, opis: "Rura Ø90 N-2.06 (P-247)"}
-    R-W-2.03S: {d: 90, kond: 1, pom: "2.03", pkt: [[9470, -7880, 6020], [9470, -7960, 5830], [9470, -8145, 5830], [9470, -8145, 3545], [9550, -8145, 3545]], system: WM, opis: "Rura Ø90 W-2.03S (P-247)"}
+    R-W-2.03S: {d: 90, kond: 1, pom: "2.03", pkt: [[9430, -7880, 6020], [9430, -7960, 5830], [9430, -8145, 5830], [9430, -8145, 5670], [9470, -8145, 5530], [9470, -8145, 3545], [9550, -8145, 3545]], system: WM, opis: "Rura Ø90 W-2.03S (P-247)"}
     R-W-2.07: {d: 90, kond: 1, pom: "2.07", pkt: [[3188, -12690, 3520], [3188, -12690, 3870], [3400, -12620, 3950], [4100, -12620, 3950]], system: WM, opis: "Rura Ø90 W-2.07 (P-247)"}
     KOMINEK: {d: 120, kond: 0, pom: "1.09", pkt: [[13280, -17900, -150], [13280, -12900, -150], [12100, -12400, -150], [12100, -12400, 420]], system: KOMINEK, opis: "Powietrze do kominka Ø120 pod posadzką (PB A01)"}
 
@@ -299,7 +314,7 @@ roznice_znane:
   - {id: R-B03, gdzie: "kuchnia, okno O1", a: "PB i K-2: otwór y −11,92…−10,22, trzpień T-0.8 do −10,22", b: "E5 rev. B (WK-E5-39): otwór o 10 cm na płn. (−11,82…−10,12)", model: "wg E5", skutek: "ramię trzpienia T-0.8 krótsze o 10 cm (54 → 44 cm poniżej naroża), nadproże Nw/170 przesunięte", kto: "konstruktor — zgoda przed zamówieniem okien"}
   - {id: R-B04, gdzie: "2.06, okno O9", a: "PB A02: wysokość 260", b: "PB A07: trapez 68 → 227 cm, skos 30° równoległy do dachu; A04 w płaszczyźnie przekroju 219,5", model: "trapez wg A07 (parapet +3,53)", skutek: "wymiar 260 z A02 niezgodny z elewacją — potwierdzić przed zamówieniem okna i nadproża Nw/276/24a", kto: "autor PB"}
   - {id: R-B05, gdzie: "kalenica skrzydła płd.", a: "PB A03 (rzut dachu): +7,05", b: "PB A04 i A06 (przekroje): +6,88; 30° od okapu +4,28 daje +6,88", model: "+6,88", skutek: "opis na A03 do poprawy", kto: "autor PB"}
-  - {id: R-B06, gdzie: "ściany nośne wewnętrzne", a: "PB: bloczek silikatowy 24 cm", b: "PW K opis pkt 4.3.2: pustak Porotherm 25 cm", model: "silikat 24 cm (rysunki K-2, K-3 też 24)", skutek: "materiał i grubość ujednolicić przed murowaniem", kto: konstruktor}
+  - {id: R-B06, gdzie: "ściany nośne wewnętrzne", a: "PB: bloczek silikatowy 24 cm", b: "PW K opis pkt 4.3.2: pustak Porotherm 25 cm", model: "silikat 24 cm (rysunki K-2, K-3 też 24)", skutek: "decyzja inwestora 28.12.2026: silikaty; konstruktor poprawia opis 4.3.2 (BK-01)", kto: konstruktor}
   - {id: R-B07, gdzie: "otwór w stropie nad schodami", a: "pilotaż P0: x 5,60…9,10 (przyjęty)", b: "K-2 i PB A05: x 5,72…9,91", model: "wg K-2 i A05", skutek: "poprawione w danych (P-26); rendery P0 pokazują za krótki otwór", kto: "—"}
   - {id: R-B10, gdzie: "pion S1", a: "PW IS (plant.py): obudowa 35 × 26 w spiżarni 1.13, x 5,30…5,65", b: "PB i E5: otwór D4 x 4,72…5,52", model: "pion z 1.14 do wnęki SP12a w holu 2.01 (P-192)", skutek: "spiżarnia bez pionu; zamiast otworu w stropie 300 × 250 z PW IS otwór 320 × 250 przy x 2785…3105, y −8825…−8575", kto: "projektant IS + konstruktor"}
   - {id: R-B08, gdzie: "drzwi Dz2 w 1.14", a: "PB i K-2: otwór 102 z nadprożem Nw/102/24", b: "rev2 U1.3: drzwi zlikwidowane", model: "ściana pełna", skutek: "nadproże Nw/102 zbędne", kto: konstruktor}

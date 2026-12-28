@@ -16,7 +16,7 @@ meble:
   A18: [wieszak, 12125, -6400, 40, 640, 1600, W, Listwa z czterema haczykami na mokre ręczniki, null]
   A16: [okladzina, 7815, -4629, 4350, 10, 1185, S, Gres na ściance kolankowej z wnęką 900 × 250 nad wanną, null]
 wentylacja:
-  W-2.03: [11050, -7410]
+  W-2.03: [10950, -7410]
   W-2.03S: [9550, -8145]
 punkty:
   RH06:

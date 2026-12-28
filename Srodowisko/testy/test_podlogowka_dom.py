@@ -74,7 +74,7 @@ class Podlogowka(unittest.TestCase):
         s = b["instalacje"]["piony"]["S1"]
         otwor = C.box(*s["obudowa"])
         self.assertTrue(M.pomieszczenia()["1.14"].buffer(5).covers(otwor))
-        self.assertTrue(C.box(2785, -8885, 3678, -8574).buffer(1).covers(otwor))
+        self.assertTrue(C.box(2785, -8885, 3713, -8574).buffer(1).covers(otwor))
         self.assertTrue(all(otwor.buffer(-1).covers(C.Point(x, y).buffer(d / 2 - 2)) for x, y, _, _, d in s["rury"]))
         for i, (x, y, *_, d) in enumerate(s["rury"]):
             for u, v, *_, e in s["rury"][i + 1:]:

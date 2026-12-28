@@ -92,7 +92,7 @@ def paleta():
         "guma": mat("Uszczelka EPDM", kol="17181A", szorst=.75), "stal": mat("Stal szczotkowana", kol="B9BBBD", szorst=.32, met=1.0), "chrom": mat("Stal polerowana", kol="D2D3D4", szorst=.12, met=1.0),
         "ekran": mat("Ekran satynowy", kol="08090B", szorst=.16, polysk=1), "kolumna": mat("Kolumna grafit mat", kol="2B2C2F", szorst=.38), "membrana": mat("Membrana", kol="121315", szorst=.62),
         "stalcz": mat("Stal czarna", kol="1D1E20", szorst=.5, met=.6), "szamot": mat("Szamot", kol="3A302A", szorst=.92), "ceramika": mat("Ceramika matowa", kol="DAD4C9", szorst=.62),
-        "szyba": mat("Szyba zespolona", kol="E8F0EE", szorst=.03, szklo=True), "ramka": mat("Ramka dystansowa", kol="8D9092", szorst=.35, met=.8), "ziemia": mat("Podłoże", kol="33271E", szorst=.97),
+        "mleczne": mat("Szkło mleczne", kol="E9EEEF", szorst=.35), "szyba": mat("Szyba zespolona", kol="E8F0EE", szorst=.03, szklo=True), "ramka": mat("Ramka dystansowa", kol="8D9092", szorst=.35, met=.8), "ziemia": mat("Podłoże", kol="33271E", szorst=.97),
         "lisc_f": mat("Liść fikusa", "lisc_fikus", wl="uv", dwu=True), "lodyga": mat("Łodyga", kol="5E5038", szorst=.75), "druki": mat("Grafika", "druki", wl="uv"), "passe": mat("Passe-partout", kol="F1EEE7", szorst=.9),
         "papier": mat("Papier", kol="E6E0D2", szorst=.95), "okl1": mat("Okładka szałwia", kol="8C9A84", szorst=.7), "okl2": mat("Okładka piasek", kol="E8E2D6", szorst=.7),
         "pcv": mat("PCV jacuzzi", kol="B9B4AA", szorst=.5), "woda": mat("Woda", kol="7FC4CC", szorst=.04, szklo=True), "dno": mat("Dno niecki", kol="8FB9BD", szorst=.6),

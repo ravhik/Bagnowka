@@ -473,14 +473,24 @@ class Budynek:
             for s in (-1, 1):
                 for p, q in odcinki((xk + s * 5, y), (xk + s * min(r, xk - a0 - 20), y)):
                     belka("K-2", p, q, K["K-2"]["b"], K["K-2"]["h"], self.z_skr)
+        for o in self.d["okna_dachowe"].values():                            # wymiany tam, gdzie okno przecina krokiew (K-4)
+            ox0, oy0, ox1, oy1 = o["rect"]
+            gl = o["polac"] in ("DN", "DS")
+            u0, u1, v0, v1 = (ox0, ox1, oy0, oy1) if gl else (oy0, oy1, ox0, ox1)
+            k = K["K-1" if gl else "K-2"]
+            L = sorted(k["x" if gl else "y"])
+            if any(u0 - k["b"] / 2 < q < u1 + k["b"] / 2 for q in L):
+                a, b = max(q for q in L if q <= u0 - k["b"] / 2) + k["b"] / 2, min(q for q in L if q >= u1 + k["b"] / 2) - k["b"] / 2
+                for v in (v0 - 45 - k["b"] / 2, v1 + 45 + k["b"] / 2):
+                    belka("WM-1", *(((a, v), (b, v)) if gl else ((v, a), (v, b))), k["b"], k["h"], self.z_gl if gl else self.z_skr)
         for s in (-1, 1):
             belka("KK-1", (xk, yw), (xk + s * (yw - y0), y0), K["KK-1"]["b"], K["KK-1"]["h"], self.z_gl)
         for x in K["K-1"]["x"]:                                             # jętki 2 × 5 × 18 (K-4: długość 4,39 m → spód +5,76)
-            if a0 + 2700 < x < x1 - 2800:
-                continue
             zd, zg = 5762, 5942
+            ykk = yw - abs(x - xk) if x > a0 else -1e6                      # na skrzydle jętka kończy się przy krokwi koszowej (K-4)
             r = lambda z: (self.da["kalenica_gl"]["z"] - pk - z) / T30
             pr = Polygon([(yk - r(zd), zd), (yk + r(zd), zd), (yk + r(zg), zg), (yk - r(zg), zg)])
+            pr = pr.intersection(box(ykk, 0, 1e5, 1e5))
             h = K["K-1"]["b"] / 2
             out += [("J-1", wyciag(pr, x + a, x + b, "DREWNO", "yz", nazwa="J-1")) for a, b in ((-h - 50, -h), (h, h + 50))]
         p = self.da["platew"]

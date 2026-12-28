@@ -129,9 +129,9 @@ def arkusz():
     przekroje(r, 5, dx)
     for k, (x, y, *_), o in zip(W, S1["rury"], ((-22, -14), (0, 0), (0, 0), (0, 0), (0, 0))):
         r.tekst(k, (dx + x, y), 1.8, 5, w="X-OPISY", gr=True, tlo=True)
-    r.tekst("kable poddasza (P-253)", (dx + 3195, -8755), 1.9, 5, w="E-TRASA", tlo=True)
-    r.m.add_circle((dx + 3060, -8690), 12.5, dxfattribs={"layer": "S-KAN", "lineweight": 25})
-    r.tekst("SKR", (dx + 3060, -8713), 1.8, 5, w="X-OPISY", tlo=True)
+    r.tekst("kable poddasza (P-253)", (dx + 3219, -8755), 1.9, 5, w="E-TRASA", tlo=True)
+    r.m.add_circle((dx + 3060, -8705), 12.5, dxfattribs={"layer": "S-KAN", "lineweight": 25})
+    r.tekst("SKR", (dx + 3060, -8728), 1.8, 5, w="X-OPISY", tlo=True)
     xs, ys = [q[0] for q in S1["rury"]], sorted({q[1] for q in S1["rury"]})
     r.wymiary([dx + v for v in [2770, 2785, *xs, 3260, 3113]][1:-1], -8480, 5, "x", odn=-8575, j="mm")
     r.wymiary([-8725, *ys, -8575], dx + 2640, 5, "y", odn=dx + 2785, j="mm")
@@ -145,9 +145,9 @@ def arkusz():
                 r.wypelnij(translate(h, dx), (232, 230, 226))
                 r.wielokat(translate(h, dx), "A-SCIANA-PRZEKROJ", lineweight=35)
     for z, w in ((3140, "A-SCIANA-WYKONCZ"), (3215, "A-SCIANA-WYKONCZ"), (3230, "A-KONTUR")):
-        r.linia((dx + 3693, z), (dx + 4300, z), w, lineweight=18)
+        r.linia((dx + 3728, z), (dx + 4300, z), w, lineweight=18)
     r.linia((dx + 2300, 0), (dx + 3600, 0), "A-KONTUR", lineweight=35)
-    r.wielokat(box(dx + 3678, 3000, dx + 3693, 3880), "A-SCIANA-PRZEKROJ", lineweight=25)
+    r.wielokat(box(dx + 3713, 3000, dx + 3728, 3880), "A-SCIANA-PRZEKROJ", lineweight=25)
     r.wielokat(box(dx + 2830, 0, dx + 3530, 1610), "W-MEBLE", lineweight=18)
     r.tekst("CWU 400 l", (dx + 3180, 800), 2.0, 20, w="A-POMIESZCZENIE")
     for k, (x, y, z0, z1, d) in zip(W, S1["rury"]):
@@ -155,7 +155,7 @@ def arkusz():
         r.lam([(dx + p[0][0], z0), (dx + x, z0), (dx + x, z1), (dx + 4300, z1)], W[k], lineweight=35)
         r.tekst(f"{k} +{z0}", (dx + 3860, z0), 1.8, 20, w=W[k], tlo=True)
     r.tekst("hol 2.01", (dx + 4000, 3550), 2.0, 20, w="A-POMIESZCZENIE")
-    for x_, r_, t_ in ((2920, 125, "EHA"), (3358, 80, "SUP-P"), (3558, 105, "OKAP")):        # kanały pionu P-250
+    for x_, r_, t_ in ((2915, 125, "EHA"), (3108, 62.5, "ETA-P"), (3441, 80, "SUP-P"), (3603, 105, "OKAP")):        # kanały pionu P-250
         r.wielokat(box(dx + x_ - r_, 3245, dx + x_ + r_, 3880), "S-WENT-KANAL", lineweight=18)
         r.tekst(t_, (dx + x_, 3650), 1.8, 20, w="A-POMIESZCZENIE", rot=90)
     r.tekst("pion SP12a", (dx + 3900, 3700), 2.0, 20, w="A-POMIESZCZENIE")
@@ -170,7 +170,7 @@ def arkusz():
     for t, s in (("Przebieg", "Rury wychodzą z kotłowni 1.14 pionowo przez strop i wchodzą do obudowanej wnęki SP12a w holu 2.01. Od wnęki biegną w izolacji podłogi: para 26 × 3 dalej w podłodze holu i tuleją pod SP08 do rozdzielacza CO03 (P-252), woda przez drzwi D-2.02 i ściankę SP02 do łazienki 2.03."),
                  ("Spiżarnia", "Pion, obudowa i odsadzka nad drzwiami znikają z 1.13. Otwór 300 × 250 przy (5450; −8730) z PW IS nie jest potrzebny."),
                  ("Otwór w stropie", "Prostokąt X 2785…3260, Y −8725…−8575, wspólny z kablami. Leży poza belkami Poz-0.3 i Poz-0.5 oraz trzpieniem T-0.2. Zostawić przed betonowaniem. Zbrojenie krawędzi i zgodę określa konstruktor."),
-                 ("Kable i woda", "Kable idą na wschód od rur, X 3115 do 3255, i dalej w górę szczeliną 80 w jętce X 3180 (P-253, IS-15). Poprzednie miejsce zasłaniało pięć rur i kanał wyrzutu. Rozdzielić płytą. Pod stropem 1.14 kable skręcają na północ, nad podejściami rur (najwyższe ma wierzch na +2492). W projekcie T1 przesunąć osłony T02."),
+                 ("Kable i woda", "Kable idą na wschód od rur, X 3115 do 3255, i dalej w górę szczeliną 80 w jętce X 3266 (P-253, IS-15). Poprzednie miejsce zasłaniało pięć rur i kanał wyrzutu. Rozdzielić płytą. Pod stropem 1.14 kable skręcają na północ, nad podejściami rur (najwyższe ma wierzch na +2492). W projekcie T1 przesunąć osłony T02."),
                  ("Podejścia w 1.14", "Odgałęzienia od przewodów projektu T1. Para CO dochodzi od północy nad rurami wody, na +2450 i +2380. Trasy trzeba wpisać do projektu T1."),
                  ("Kanały", "Kanał W-1.14 skręca przed otworem, na Y −8792, W-1.01 za nim, na Y −8640. Krzyżują się dwa razy. Rury poddasza leżą nad kanałami: kanał 51 mm, nad nim rura w otulinie, razem do 115 mm w izolacji 140 mm."),
                  ("Kanał TR-114", "Wariant transferu z projektu T1 krzyżuje rury w holu. Załamanie kanału przesunąć z Y −9070 na −9310, wtedy odstęp w rzucie wynosi co najmniej 70 mm."),

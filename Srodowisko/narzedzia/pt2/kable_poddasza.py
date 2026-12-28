@@ -77,7 +77,7 @@ def belki():
     """Jętki, słupy, ściany nośne i komin jako bryły, h od posadzki."""
     N = T2.T["nad_sufitem"]
     J = N["jetki"]
-    b = [(f"jętka {x}", (x - J["b"] / 2, J["y"][0], J["h"][0], x + J["b"] / 2, J["y"][1], J["h"][1])) for x in T2.BUD["dach"]["krokwie"]["K-1"]["x"] if x < 13460]
+    b = [(f"jętka {x}", (x - J["b"] / 2, T2.jetka_y0(x), J["h"][0], x + J["b"] / 2, J["y"][1], J["h"][1])) for x in T2.BUD["dach"]["krokwie"]["K-1"]["x"]]
     for k, v in T2.BUD["dach"]["slupki"].items():
         b += [(f"słup {k} {x}", (x - 60, y - 60, 0 if k == "Sd-2" else 2600, x + 60, y + 60, 3400)) for x, y in v]
     for k, s in T2.BUD["sciany"].items():
@@ -106,12 +106,12 @@ def kontrole():
     # otwór w stropie i szczelina
     q = przez("wejscie")
     A = pole(q) + sum(v[1] ** 2 for v in K["wlz"].values())
-    o, s = E["otwor"], E["szczelina"]
+    o, s, j = E["otwor"], E["szczelina"], E["szczelina_jetki"]
     d("wypełnienie, zapas do 40 %", f"otwór S1, {len(q) + 1} kabli", WYP * 100 - A / ((o[2] - o[0]) * (o[3] - o[1])) * 100)
-    d("wypełnienie, zapas do 40 %", "szczelina w jętce i pionie", WYP * 100 - A / ((s[2] - s[0]) * (s[3] - s[1])) * 100)
-    kanaly("pion SP12a", (s[0], s[1], 20, s[2], s[3], 2500))
-    kanaly("szczelina jętki", (s[0], -9550, 2505, s[2], s[3], 2685))
-    d("szczelina między deskami jętki", "mm", min(s[0] - (E["jetka_x"] - 40), E["jetka_x"] + 40 - s[2]), 0)
+    d("wypełnienie, zapas do 40 %", "szczelina w jętce i pionie", WYP * 100 - A / min((q_[2] - q_[0]) * (q_[3] - q_[1]) for q_ in (s, j)) * 100)
+    kanaly("pion SP12a", (s[0], s[1], 20, j[2], s[3], 2500))
+    kanaly("szczelina jętki", (j[0], -9550, 2505, j[2], j[3], 2685))
+    d("szczelina między deskami jętki", "mm", min(j[0] - (E["jetka_x"] - 40), E["jetka_x"] + 40 - j[2]), 0)
     for n, r in T2.BUD["instalacje"]["piony"]["S1"].items():
         if n == "rury":
             d("otwór kabli / rury pionu S1", "mm", min(o[0] - x - dd / 2 for x, y, _, _, dd in r), 10)
@@ -141,9 +141,9 @@ def kontrole():
     for tor in ("230", "selv"):
         a, b = Z[tor]
         q = przez(tor)
-        d("zejście do RP1: zapas szerokości", f"{tor}: {len(q)} kabli, {Z['warstwy']} warstwy, pas {b - a}", b - a - sum(wym(c[1])[0] + 1.5 for c in q) / Z["warstwy"] - (22 if tor == "230" else 0), 0)
+        d("zejście do RP1: zapas szerokości", f"{tor}: {len(q)} kabli, {Z['warstwy'][tor]} warstwy, pas {b - a}", b - a - sum(wym(c[1])[0] + 1.5 for c in q) / Z["warstwy"][tor] - (22 if tor == "230" else 0), 0)
         d("zejście w obrysie szafy", tor, min(a - R[0], R[3] - b), 0)
-        d("kabel w pustce rusztu", tor, Z["pustka"] - max(20 if tor == "230" else 0, sum(sorted((wym(c[1])[1] for c in q))[-2:])), 0)
+        d("kabel w pustce rusztu", tor, Z["pustka"] - max(20 if tor == "230" else 0, sum(sorted((wym(c[1])[1] for c in q))[-Z["warstwy"][tor]:])), 0)
         for x in T2.BUD["dach"]["krokwie"]["K-1"]["x"]:
             d("zejście obok jętki", f"{tor} / {x}", max(a - x - 90, x - 90 - b), 0) if abs(x - (a + b) / 2) < 900 else None
     d("szczelina nad SP08 poza otworem drzwi", "mm", Z["szczelina_SP08"][0] - T2.BUD["otwory"]["D-2.07"]["rect"][2], 100)

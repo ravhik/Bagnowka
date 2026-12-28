@@ -74,4 +74,4 @@ Nawiew N-2.02 przesunięty 60 cm na zachód (P-238), poza TS12 i łóżkiem. Lu�
 
 | Terminal | PW XY | PD10 XY | m³/h | Przewody |
 | --- | --- | --- | --- | --- |
-| N-2.02 | [5000.0, -6200.0] | [4300, -7590] | 40 | 2 × Ø90 okrągła w poddaszu |
+| N-2.02 | [5000.0, -6200.0] | [4360, -7590] | 40 | 2 × Ø90 okrągła w poddaszu |

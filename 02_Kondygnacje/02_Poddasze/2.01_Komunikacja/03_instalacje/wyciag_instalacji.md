@@ -19,7 +19,7 @@ KL15.1 K6 • KL15.2 KN1+KN2. PIR06 i PIR07 wieczorem włączają K6 na 40 % na 
 | KL15 | 3930 | -8574 | 1100 | — (SELV 24 V z PS24) | k1→IO1.DI01; k2→IO1.DI02 (KN1+KN2) | C142 | U/UTP Cat.6 | 10 | Stacja 2-klaw.: k1 K6, k2 KN1+KN2 |
 | GN35 | 10250 | -10797 | 300 | RP1-Q04 | — | C143 | YDYp 3×2,5 | 7 | Rezerwa w holu poza siedziskiem • bez robota |
 | GN63 | 3850 | -10797 | 300 | RP1-Q04 | — | C400 | YDYp 3×2,5 | 10 | Przy siedzisku: 2P+Z i 2P+Z z USB-C PD 30 W |
-| GN64 | 3800 | -8574 | 300 | RP1-Q04 | — | C401 | YDYp 3×2,5 | 3 | Podwójne gniazdo holu (strona 2.02) |
+| GN64 | 3830 | -8574 | 300 | RP1-Q04 | — | C401 | YDYp 3×2,5 | 3 | Podwójne gniazdo holu (strona 2.02) |
 | TS11 | 5560 | -10797 | 1500 | — (24 V z LS) | → LS03 strefa Z6 (sterujący) | C429 | YTKSY 2×2×0,8 | 7 | Czujnik temperatury ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z6 (2.01, pętla CO03.01) |
 | PIR06 | 5400 | -9310 | 2500 | — (SATEL) | Z27 → INT-IORS • IO1.DI10 | C263 | YTDY 6×0,5 | 13 | Czujka ruchu sufitowa SATEL AQUA Ring Ø97 × 29. Zachodni odcinek holu. |
 | PIR07 | 12000 | -9260 | 2500 | — (SATEL) | Z45 → INT-IORS • IO1.DI11 | C384 | YTDY 6×0,5 | 20 | Czujka ruchu sufitowa SATEL AQUA Ring Ø97 × 29, wschodni odcinek holu. Niezależne wejście SATEL. |
@@ -44,7 +44,7 @@ KL15.1 K6 • KL15.2 KN1+KN2. PIR06 i PIR07 wieczorem włączają K6 na 40 % na 
 | KL15 | [3930, -8574, 1050] | [3930, -8574, 1100] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
 | GN35 | [10000, -10797, 150] | [10250, -10797, 300] | Sprzątanie przy wschodnim końcu schodów, bez kolizji z cokołem. |
 | GN63 | [4080, -10797, 300] | [3850, -10797, 300] | Przed zawiasem D-2.07 (P-256). |
-| GN64 | [3600, -8574, 300] | [3800, -8574, 300] | Obok siedziska H03, wtyczka dostępna. |
+| GN64 | [3600, -8574, 300] | [3830, -8574, 300] | Obok siedziska H03, wtyczka dostępna. |
 | TS11 | [6350, -10797, 1500] | [5560, -10797, 1500] | Przy drzwiach strychu, na pełnej ścianie, z dala od wnęki RP1. |
 | PIR06 | [5370, -9310, 2500] | [5400, -9310, 2500] | Podejście do schodów od 2.02. Maskować O8 i ruch na niższej kondygnacji. |
 | PIR07 | [11600, -9130, 2500] | [12000, -9260, 2500] | Przecina ruch 2.04/05 do schodów. Maskować drzwi łazienki i nie kierować na okna. |
@@ -72,10 +72,10 @@ Obowiązuje arkusz CO-2.01. Wartości z tego samego modelu.
 
 | Pętla | T mm | Długość m | Przepływ l/min | ΔT K | Δp kPa | Moc pola W |
 | --- | --- | --- | --- | --- | --- | --- |
-| CO03.01 | 150 | 30.2 | 0.6 | 8 | 0.6 | 106 |
+| CO03.01 | 150 | 29.0 | 0.6 | 8 | 0.5 | 99 |
 | CO03.06 | 150 | 62.9 | 0.6 | 8 | 1.2 | 333 |
 
-Moc całej posadzki z dojściami 505 W, straty pokoju 320 W.
+Moc całej posadzki z dojściami 498 W, straty pokoju 320 W.
 
 ## Woda, kanalizacja i wentylacja PD11
 
