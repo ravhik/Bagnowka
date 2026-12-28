@@ -95,8 +95,19 @@ function geometria(P, I, kaf, prze, pion) {
   return g;
 }
 
-const zaw = new Map();
+const zaw = new Map(), pocz = d => d.t === 'obrot' ? [-d.o[0], 0, d.o[1]] : d.t === 'brama' ? [0, -d.z, 0] : [0, 0, 0];
+function zawiasy() {
+  for (const [nazwa, k, dyn] of D.zawiasy) {
+    const o = pocz(dyn), g = new THREE.Group(); g.userData = { k };
+    if (o[0] || o[2]) g.position.set(-o[0], 0, -o[2]); else if (dyn.t === 'brama') g.position.y = dyn.z;
+    scene.add(g);
+    const d = { ...dyn, g, k, a: 0, cel: 0, nazwa, poz0: g.position.clone() };
+    if (d.t === 'obrot') d.r = [d.c[0] - d.o[0], d.c[1] - d.o[1]];
+    zaw.set(nazwa + k, d); drzwi.push(d);
+  }
+}
 function bryly(bin) {
+  zawiasy();
   for (const p of D.opis) {
     const v = new Uint8Array(p.n * 8), f = new Uint8Array(p.i * 4);
     MeshoptDecoder.decodeVertexBuffer(v, p.n, 8, bin.subarray(p.v[0], p.v[0] + p.v[1]));
@@ -105,20 +116,12 @@ function bryly(bin) {
     for (let i = 0; i < p.n; i++) { P[i * 3] = s[i * 4] * u; P[i * 3 + 1] = s[i * 4 + 2] * u; P[i * 3 + 2] = -s[i * 4 + 1] * u; }
     const mt = materialW(p.m, p.w);
     let o = null;
-    if (p.dyn) o = p.dyn.t === 'obrot' ? [-p.dyn.o[0], 0, p.dyn.o[1]] : p.dyn.t === 'brama' ? [0, -p.dyn.z, 0] : [0, 0, 0];
+    if (p.dyn) o = pocz(p.dyn);
     const me = new THREE.Mesh(geometria(P, new Uint32Array(f.buffer), mt.userData.kafel, o, mt.userData.pion), mt);
     me.castShadow = !mt.userData.szklo && p.w !== 'podlogi' && !['laka'].includes(p.m); me.receiveShadow = true;
     me.userData = { w: p.w, k: p.k, el: p.el };
     if (p.dyn) {
       const nazwa = D.elementy[p.el[0][0]][0], kl = nazwa + p.k;
-      if (!zaw.has(kl)) {
-        const g = new THREE.Group(); g.userData = { k: p.k };
-        if (o[0] || o[2]) g.position.set(-o[0], 0, -o[2]); else if (p.dyn.t === 'brama') g.position.y = p.dyn.z;
-        scene.add(g);
-        const d = { ...p.dyn, g, k: p.k, a: 0, cel: 0, nazwa, poz0: g.position.clone() };
-        if (d.t === 'obrot') d.r = [d.c[0] - d.o[0], d.c[1] - d.o[1]];
-        zaw.set(kl, d); drzwi.push(d);
-      }
       zaw.get(kl).g.add(me);
     } else scene.add(me);
     partie.push(me); klik.push(me);

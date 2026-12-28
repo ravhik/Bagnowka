@@ -8,6 +8,8 @@ Otwory oceniono według projektu konstrukcji (P-272…P-275). **Zgody wymaga tyl
 
 „Dozbrojenie B”: 2#12 dołem i górą przy każdej krawędzi, 60 cm poza otwór, i 1#12 ukośnie w narożach. Obliczenia: `Srodowisko/narzedzia/pt2/kontrola_konstrukcji.py`.
 
+Błędy samego projektu konstrukcji spisujemy osobno: [Błędy projektu konstrukcji](Bledy_projektu_konstrukcji.md).
+
 ## A. Przed betonowaniem stropu nad parterem
 
 | Nr | Czego dotyczy | Położenie | Arkusz | Pytanie | Zgoda | Ocena według PW K |

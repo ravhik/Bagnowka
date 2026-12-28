@@ -282,7 +282,8 @@ def woda(T):
         rura(w, t, f"Pion S1, {kx} {S['rury'][kx]} do: {S['cel'][kx]}", dd / 1000 * .7, [*mz(p, z / 1000), (x / 1000, y / 1000, z / 1000), (x / 1000, y / 1000, 3.09)], k=0)
         rura(w, t, f"Podejście z urządzeń kotłowni, {kx}", dd / 1000 * .7, [(p[0][0] / 1000, p[0][1] / 1000, 1.5), (p[0][0] / 1000, p[0][1] / 1000, z / 1000)], k=0)
     for x, y, z0, z1, d in INS["piony"]["KS1"]["rury"]:
-        rura("kan", "kan", "Pion KS1 Ø110 z wywiewką", d / 1000, [(x / 1000, y / 1000, z0 / 1000), (x / 1000, y / 1000, z1 / 1000)], k=0 if z0 < 0 else 1)
+        rura("kan", "kan", "Pion KS1 Ø110", d / 1000, [(x / 1000, y / 1000, z0 / 1000), (x / 1000, y / 1000, z1 / 1000)], k=0 if z0 < 0 else 1)
+    rura("kan", "kan", "Wywiewka KS1 Ø110: pod krokwiami do kalenicy, wylot 0,5 m nad połacią", .11, [[c / 1000 for c in q] for q in INS["piony"]["KS1"]["wywiewka"]["pkt"]], k=1)
     rura("kan", "kan", "Pion KS1, odsadzka w izolacji podłogi 2.03", .11, [(11.9, -5.0, 3.06), (11.9, -4.45, 3.07)], k=1)
     W, B = Y("instalacje/poddasze_co_PD11.yaml"), Y("instalacje/poddasze.yaml")
     for g, L in W["woda"].items():

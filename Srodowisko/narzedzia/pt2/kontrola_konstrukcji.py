@@ -16,6 +16,7 @@ SPAD = {40: .025, 50: .025, 110: .02, 160: .015}
 SCHODY = box(9752, -9578, 9902, -8559)            # ściana pod pierwszym stopniem do −1,10 (K-22)
 SCHODY_D = -1100
 KROKWIE = [round((x - 220.7) * 35.278) for x in (313.25, 338.85, 364.35, 389.85, 415.35)]   # osie K-1 z wektorów K-4, zachodnia część dachu
+KROKWIE_K4 = [2434, 3266, 4168, 5070, 5967, 6868, 7766, 8668, 9570, 10467, 11115, 11760, 12664, 13566, 14463, 15365, 16262, 17164, 17820]   # wszystkie osie K-1 z wektorów K-4; odstępy 83, 8 × 90, 65, 65, 6 × 90, 66
 AS, FYD, FCD, D = 471, 435, 17.9, 0.163           # #12 co 24 cm [mm²/m], B500SP, C25/30, wysokość użyteczna drugiego kierunku [m]
 
 
@@ -141,6 +142,33 @@ def dach():
     return out
 
 
+def wywiewka():
+    """P-317: [(co, wartość, od, do)] dla wywiewki KS1. WT 2002 § 125: wylot ponad oknami bliższymi niż 4 m; praktyka: 0,5–1,0 m nad dachem stromym."""
+    B, w = O.BUD, []
+    v, d = B["instalacje"]["piony"]["KS1"]["wywiewka"], B["dach"]
+    zd = lambda y: d["kalenica_gl"]["z"] - d["spadek"] * abs(y - d["kalenica_gl"]["y"])
+    x, y, z = v["pkt"][-1]
+    r = v["d"] / 2
+    w.append(("wylot nad połacią", round(z - zd(y)), 500, 1000))
+    for k, o in B["okna_dachowe"].items():
+        a, b, c, e = o["rect"]
+        if o["polac"] == "DN" and math.hypot(max(a - x, 0, x - c), max(b - y, 0, y - e)) < 4000:
+            w.append((f"wylot nad górą okna {k}", round(z - zd(b)), 0, 9999))
+    sk = v["pkt"][1:3]
+    w.append(("odstęp od krokwi K-1 i jętek 2 × 5", round(min(abs(x - k) for k in KROKWIE_K4 for x in (sk[0][0], sk[1][0])) - 90 - r), 20, 9999))
+    for p in sk:
+        gl = (zd(p[1]) - p[2]) * math.cos(math.radians(30))          # oś pod licem pokrycia, prostopadle
+        w.append((f"wełna nad rurą przy y {p[1]}", round(gl - r - d["pokrycie_pion"] * math.cos(math.radians(30))), 150, 9999))
+        w.append((f"rura nad płytą i rusztem CD przy y {p[1]}", round(d["grubosc_pion"] * math.cos(math.radians(30)) - 39.5 - gl - r), 0, 9999))
+    import technika_t2 as T2
+    q = [(a, b, c - T2.P0) for a, b, c in v["pkt"]]
+    m = min((min(math.dist(s, t) for s in T2.probki(q, 60) for t in T2.probki(pk, 60)) - r - rr, k) for k, (pk, rr) in T2.wszystkie().items())
+    w.append((f"odstęp od kanału {m[1]}", round(m[0]), 50, 99999))
+    sp = B["sciany"]["SP03"]["rdzen"][0]
+    w.append(("odstęp od ściany SP03", round(sp[0] - sk[1][0] - r), 20, 9999))
+    return w
+
+
 def jetki():
     """Podest skrzynki NG i kanały 60 kg oraz osoba 100 kg na jednej parze jętek 2 × 50 × 180, C24, rozpiętość 4,6 m. Zwraca wykorzystanie zginania."""
     m = 1.5 * (0.6 + 1.0) * 4.6 / 4
@@ -181,6 +209,7 @@ def bledy():
         b.append(f"jętki {jetki():.2f}")
     n = nosnosc()
     b += [f"{k} {n[k]:.2f}" for k in ("sil", "zsyp") if n[k] > .85]
+    b += [f"KS1, {n}: {q}" for n, q, a, c in wywiewka() if not a <= q <= c]
     b += [f"{q[0]} przy krokwi" for q in dach() if q[4] < 50]
     return b
 
@@ -191,6 +220,7 @@ if __name__ == "__main__":
     for q in strop():
         print(*q, sep=" | ")
     print({k: round(v, 2) for k, v in nosnosc().items()}, dach())
+    print("wywiewka KS1", wywiewka())
     print("jętki", round(jetki(), 2), "RPral", zasilanie_rpral(), "powietrze Pa", powietrze())
     print({k: (round(v[2]), round(v[3])) for k, v in siec().items()})
     b = bledy()

@@ -44,6 +44,8 @@ Instalacje sanitarne: Podłoga daje 530 W z 616 W strat. Grzejnika nie ma, przy 
 - Zsyp w pełnej szafie do skosu: uchylna klapa na pranie, wyżej drzwi na ręczniki. Bez otwartej półki.
 - Bez grzejnika i bez fotela. Zostaje gniazdo W14. W największe mrozy ok. 23 °C zamiast 24 °C, wartość szacunkowa.
 
+Wywiewka KS1 (P-317): za ścianką kolankową w górę, pod krokwiami, wylot przy kalenicy 0,5 m nad połacią. Arkusz IS-10.
+
 Do potwierdzenia przed zamówieniem: karta wanny i jej wnętrza, wymiary stelaża 980 × 500 × 140 oraz przejście rury KS1 Ø110 w warstwach podłogi, gdzie kielichy mieszczą się na styk. Rewizja KS1 300 × 300 pod gresem nad wanną.
 
 ## Zmiana · 28.12.2026 (P-284)

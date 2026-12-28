@@ -66,9 +66,9 @@ const okna = [], klasa = ({ m, n, w }) => {
   if (h.l > .82 && /miska wc|umywalk|wann|zlewozm|filiżan|kubki|wc3/.test(N)) return m + '~c';
   return m;
 };
-let po = 0, sfaz = 0;
+let po = 0, sfaz = 0; const zawiasy = [];
 for (const q of L) {
-  const { e } = q; let { P, I } = q; if (q.zast) continue;
+  const { e } = q; let { P, I } = q; if (e.dyn && !zawiasy.some(z => z[0] === e.n && z[1] === e.k)) zawiasy.push([e.n, e.k, e.dyn]); if (q.zast) continue;
   const mi = [1e9, 1e9, 1e9], ma = [-1e9, -1e9, -1e9]; for (let i = 0; i < P.length; i++) { mi[i % 3] = Math.min(mi[i % 3], P[i]); ma[i % 3] = Math.max(ma[i % 3], P[i]); }
   const w = ma.map((v, i) => v - mi[i]).sort((a, b) => a - b), b = Math.min(FAZ[e.w] ?? 0, Math.floor(w[0] * .2));
   if (b >= 1 && I.length < 9000 && !TEREN.has(e.m) && e.m !== 'szklo') { const n = I.length; [P, I] = fazuj(P, I, b, zajete); if (I.length > n) sfaz++; }
@@ -89,5 +89,5 @@ for (const p of partie.values()) {
   opis.push({ w: p.w, k: p.k, m: p.m, dyn: p.dyn, s, n, i: p.ind.length, v: dopisz(E.encodeVertexBuffer(new Uint8Array(a.buffer), n, 8)), f: dopisz(E.encodeIndexBuffer(new Uint8Array(new Uint32Array(p.ind).buffer), p.ind.length, 4)), el: p.el });
 }
 fs.writeFileSync(new URL('paczka.bin', B), Buffer.concat(kaw));
-fs.writeFileSync(new URL('paczka.json', B), JSON.stringify({ opis, elementy, okna }));
+fs.writeFileSync(new URL('paczka.json', B), JSON.stringify({ opis, elementy, okna, zawiasy }));
 console.log('trójkąty', przed, '→', po, '| sfazowane elementy', sfaz, '| partie', opis.length, '| MB', (off / 1e6).toFixed(1));

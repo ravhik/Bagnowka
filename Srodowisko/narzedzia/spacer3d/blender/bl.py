@@ -96,6 +96,7 @@ def paleta():
         "lisc_f": mat("Liść fikusa", "lisc_fikus", wl="uv", dwu=True), "lodyga": mat("Łodyga", kol="5E5038", szorst=.75), "druki": mat("Grafika", "druki", wl="uv"), "passe": mat("Passe-partout", kol="F1EEE7", szorst=.9),
         "papier": mat("Papier", kol="E6E0D2", szorst=.95), "okl1": mat("Okładka szałwia", kol="8C9A84", szorst=.7), "okl2": mat("Okładka piasek", kol="E8E2D6", szorst=.7),
         "pcv": mat("PCV jacuzzi", kol="B9B4AA", szorst=.5), "woda": mat("Woda", kol="7FC4CC", szorst=.04, szklo=True), "dno": mat("Dno niecki", kol="8FB9BD", szorst=.6),
+        "kaszmir": mat("Kaszmir mat, drzwi wewnętrzne", kol="D5CCC0", szorst=.46), "pvd": mat("Stal szczotkowana PVD", kol="C4C1B9", szorst=.24, met=1.0), "bialy": mat("Biały RAL 9016", kol="F1F1EC", szorst=.5),
         "led": mat("Dyfuzor LED", kol="EFE8DA", szorst=.5, emis="FFD9A6", moc=0.0), "lina": mat("Lina i pasy", kol="4B4C4E", szorst=.85),
     }
     return M
@@ -385,7 +386,7 @@ def uv(o, zak=False):
                 U[s, 0], U[s, 1] = P[s, v] / sx, P[s, u] / sy
             else:
                 U[s, 0], U[s, 1] = P[s, u] / sx, P[s, v] / sy
-    if any(m.get("zestaw") in ("lamela", "teak") for m in me.materials):      # każda listwa z innego miejsca deski
+    if any(m.get("zestaw") in ("lamela", "teak", "stolarka") for m in me.materials):      # każda listwa z innego miejsca deski
         r = np.arange(len(co))
         E = np.empty(len(me.edges) * 2, "i4")
         me.edges.foreach_get("vertices", E)

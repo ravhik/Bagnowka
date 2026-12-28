@@ -19,6 +19,9 @@ Po zmianie modeli najpierw `BLENDER=…/blender.exe bash zbuduj_modele.sh`, pote
 - **Dlaczego `.js` obok `.glb`:** przeglądarka nie pozwala stronie otwartej z dysku czytać plików przez fetch, a skrypt z base64 działa. GLB są do Blendera i innych programów.
 - **Światło powierzchni z mapą:** niebo i lampy z mapy, słońce na żywo z cieniem, jego odbicie z sond. Reszta domu nadal używa samych sond.
 - **Założenia (brak w projekcie):** rynny Ø 125, rury Ø 90, profile okien 82 mm, progi, modele mebli tarasowych, książki, wazon i grafiki.
+- **Etap 2, architektura (`modele_elewacja.py`, `modele_stolarka.py`):** okna, Dz1, brama DG1, okna dachowe i 12 kompletów drzwi wewnętrznych powstają z gabarytów IFC i `budynek.yaml`. Nad wnęką wejścia jest pas tynku i podsufitka +2,30 (PB A07, `e6.NICHE`). Drzwi wewnętrzne wg zatwierdzonego holu 1.02. Założenia: profile, okucia, strona klamek okien, pochwyt Dz1, prowadnice bramy, czapy wylotów dachowych, wielkość kratek.
+- **Zawiasy:** `pakuj.mjs` zapisuje listę `zawiasy` ze wszystkich brył ruchomych IFC, także zastąpionych; aplikacja tworzy z niej grupy drzwi, a skrzydła z GLB trafiają do nich po polu `dyn`.
+- **Do wyjaśnienia:** skrajne jętki J-1/1 i J-1/30 są ukryte. W IFC stoją przed tynkiem, bo osie krokwi w `budynek.yaml` różnią się od K-4 (P-318). Po poprawce osi usunąć je z `ZAST`.
 - **Decyzja inwestora 2026-12-28:** murek z jasnej cegły z PB (A07, A08) przy narożniku salonu to donica architekta; nie modelujemy, obowiązuje własny projekt ogrodu.
 
 | Plik | Rola |

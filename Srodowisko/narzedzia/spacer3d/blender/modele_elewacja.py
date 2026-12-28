@@ -46,6 +46,8 @@ def tynk(M):
     for e in J["el"]:
         if e["m"] == "elewacja":
             L[e["k"]].append(z_ifc(e, M["baranek"]))
+    q = pudlo("pas nad wnęką", (8060, -4460, 2300, 13460, max(p[1] for p in P if p[0] > 13500), 3530), M["baranek"], r=0)      # wnęka wejściowa: pas tynku +2,30…+3,53 i podsufitka (PB A07, e6.NICHE)
+    L[0].append(q)
     for k, G in L.items():                                              # jedna powłoka na kondygnację, bez łączeń między ścianami
         o = scalone(G, "tynk parteru" if k == 0 else "tynk piętra")
         b = o.modifiers.new("Scalenie i bonia", "BOOLEAN")
@@ -64,6 +66,15 @@ def tynk(M):
         x = lambda t: 13450 + s * t
         o = wielobok("tynk przy połaci", [(x(0), 6732), (x(4460), 4157), (x(4460), 3895), (x(0), 6470)][::s], -17680.5, -17648, M["baranek"], r=0, os="y")
         o["info"], o["w"], o["k"] = "E1 tynk baranek biały, szczyt pod połacią", "sciany", 1
+    ok = pudla("otwory", [(x, y, 3400, x + 200, y + 1200, 5430) for x in (2200, 17850) for y in (-8085, -10085)], M["ral"], r=0)
+    for x0, x1 in ((2303, 2330), (17930, 17957)):                         # szczyty zach. i wsch.: jedna płaszczyzna tynku do połaci (PB A08), zakrywa krokwie skrajne zlicowane w IFC z tynkiem
+        z = lambda y: 7034 - .57735 * abs(y + 8480)
+        o = wielobok("tynk szczytu", [(-3478, 3532), (-3478, z(-3478)), (-8480, 7034), (-13492, z(-13492)), (-13492, 3532)], x0, x1, M["baranek"], r=0, os="x")
+        b = o.modifiers.new("Okna", "BOOLEAN")
+        b.operation, b.object, b.solver = "DIFFERENCE", ok, "EXACT"
+        utrwal(o)
+        o["info"], o["w"], o["k"] = "E1 tynk baranek biały, szczyt", "sciany", 1
+    bpy.data.objects.remove(ok)
 
 
 def lamele(M):
@@ -137,6 +148,8 @@ def dach(M):
     for x, s in ((2310, -1), (17950, 1)):                             # wiatrownice szczytów wsch. i zach.
         for a, b in (((x, -8480, 7180), (x, -3440, 4275)), ((x, -8480, 7180), (x, -13530, 4265))):
             G.append(k([a, b], [(-14, -120), (14, -120), (14, 32), (-14, 32)], "wiatrownica"))
+    for x in (2296, 17950):
+        wielobok("zaślepka kalenicy", [(-8480, 7217), (-8630, 7130), (-8480, 7040), (-8330, 7130)], x, x + 14, M["blacha"], r=0, os="x")
     for s in (-1, 1):
         G.append(k([(13450, -17680, 6880), (13450 + s * 4520, -17680, 4268)], [(-14, -120), (14, -120), (14, 32), (-14, 32)], "wiatrownica szczytu"))
         wielobok("zaślepka kalenicy", [(13450, 6917), (13450 - 150, 6830), (13450, 6740), (13450 + 150, 6830)], -17694, -17680, M["blacha"], r=0, os="y") if s > 0 else None
@@ -147,6 +160,47 @@ def dach(M):
     pudlo("komin", (x0, y0, 5600, x1, y1, 7640), M["blacha"], r=2)
     pudla("rąbki komina", [(x0 - 22, y, 5650, x0, y + 8, 7640) for y in (-12055, -11755)] + [(x1, y, 5650, x1 + 22, y + 8, 7640) for y in (-12055, -11755)] + [(x, y0 - 22, 5650, x + 8, y0, 7640) for x in (13255,)] + [(x, y1, 5650, x + 8, y1 + 22, 7640) for x in (13255,)], M["blacha"], r=1)
     pudla("czapa komina", [(x0 - 45, y0 - 45, 7640, x1 + 45, y1 + 45, 7665), (x0 + 30, y0 + 30, 7665, x1 - 30, y1 - 30, 7700)], M["blacha"], r=2)
+
+
+def wyloty(M):
+    """Przebicia dachu i kratki wg danych instalacji: OKAP Ø200, WYRZ Ø200, KS1 Ø110 (budynek.yaml), czerpnia i kompensacja okapu na ścianie zach. Kształt czap i kratek: ZAŁOŻENIE, RAL 7024."""
+    zn = lambda y: 7180 - .57735 * abs(y + 8480)
+    def wylot(x, y, r, zt, opis, czapa=1):
+        z = zn(y)
+        s = 1 if y > -8480 else -1
+        przed = set(bpy.context.scene.objects)
+        P = [(x + a, y + b, zn(y + b) + 4) for a, b in ((-r - 130, -r - 130), (r + 130, -r - 130), (r + 130, r + 130), (-r - 130, r + 130))]
+        V = P + [(p[0], p[1], p[2] + 6) for p in P]
+        norm_na_zewn(obj("kołnierz przebicia", V, [[3, 2, 1, 0], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]], M["blacha"], gladko=False))
+        toczony("stożek przebicia", [(r + 75, z - 60), (r + 14, z + 130), (r + 14, z + 150), (r, z + 150)], M["ral"], (x, y), 40)
+        toczony("rura przebicia", [(r, z - 60), (r, zt - 60), (r - 4, zt - 60), (r - 4, z - 60)], M["ral"], (x, y), 40)
+        if czapa:
+            toczony("czapa", [(0, zt), (r + 55, zt - 38), (r + 55, zt - 46), (0, zt - 12)], M["ral"], (x, y), 40)
+            for t in range(4):
+                a = math.radians(45 + 90 * t)
+                rura("wspornik czapy", [(x + r * math.cos(a), y + r * math.sin(a), zt - 110), (x + (r + 20) * math.cos(a), y + (r + 20) * math.sin(a), zt - 36)], 4, M["ral"], seg=6)
+        for o in set(bpy.context.scene.objects) - przed:
+            o["info"], o["k"], o["w"] = opis, 2, "dach"
+    wylot(6330, -8890, 100, 7550, "Wylot okapu kuchennego Ø200 nad dachem")
+    wylot(5430, -9165, 100, 7550, "Wyrzutnia rekuperacji Ø200 nad dachem")
+    wylot(11960, -7350, 55, 7030, "Wywiewka kanalizacyjna KS1 Ø110, 0,5 m nad połacią")
+    def kratka(x, y, z, b, opis, k):
+        przed = set(bpy.context.scene.objects)
+        g = 24
+        L = [(x - 18, y - b, z - b, x + 4, y - b + g, z + b), (x - 18, y + b - g, z - b, x + 4, y + b, z + b), (x - 18, y - b, z - b, x + 4, y + b, z - b + g), (x - 18, y - b, z + b - g, x + 4, y + b, z + b)]
+        pudla("rama kratki", L, M["ral"], r=1.5)
+        pudlo("wnętrze kratki", (x - 1, y - b + 5, z - b + 5, x + 3, y + b - 5, z + b - 5), M["guma"], r=0)
+        for h in np.arange(z - b + g + 8, z + b - g, 26):
+            obj("lamela kratki", [(x - 16, y - b + g, h - 9), (x - 16, y + b - g, h - 9), (x - 2, y + b - g, h + 10), (x - 2, y - b + g, h + 10), (x - 14, y - b + g, h - 10), (x - 14, y + b - g, h - 10), (x, y + b - g, h + 9), (x, y - b + g, h + 9)], [[0, 1, 2, 3], [7, 6, 5, 4], [0, 4, 5, 1], [2, 6, 7, 3]], M["ral"], gladko=False)
+        for o in set(bpy.context.scene.objects) - przed:
+            o["info"], o["k"], o["w"] = opis, k, "sciany"
+    kratka(2303, -12000, 4150, 160, "Czerpnia ścienna rekuperacji Ø200", 1)
+    kratka(2160, -12830, 2450, 115, "Kratka nawiewu kompensacyjnego okapu Ø160", 0)
+    G = {}
+    for o in list(bpy.context.scene.objects):
+        G.setdefault((o["info"], o.data.materials[0].name), []).append(o)
+    for (n, _), L in G.items():
+        scalone(L, n)
 
 
 def scalone(L, nazwa):
@@ -305,8 +359,8 @@ def okna(M):
 
 
 OPIS = {"tynk": ("sciany", 0, "E1 tynk baranek biały z boniami"), "lamele": ("sciany", 0, "E2 lamele drewniane elewacji"), "dach": ("dach", 2, "E4 blacha na rąbek stojący RAL 7024"),
-        "scianka": ("sciany", 1, "E4 blacha na rąbek, ścianka kolankowa"), "rynny": ("dach", 2, "Rynna Ø 125 i rura spustowa Ø 90 (założenie)"), "okna": ("stolarka", 0, "")}
-MODELE = {f.__name__: f for f in (tynk, lamele, dach, scianka, rynny, okna)}
+        "scianka": ("sciany", 1, "E4 blacha na rąbek, ścianka kolankowa"), "rynny": ("dach", 2, "Rynna Ø 125 i rura spustowa Ø 90 (założenie)"), "okna": ("stolarka", 0, ""), "wyloty": ("dach", 2, "")}
+MODELE = {f.__name__: f for f in (tynk, lamele, dach, scianka, rynny, okna, wyloty)}
 if __name__ == "__main__":
     for n in [a for a in ARG if a in MODELE] or MODELE:
         M = nowa()
@@ -316,4 +370,4 @@ if __name__ == "__main__":
             for q, v in (("w", w), ("k", k), ("info", i)):
                 if q not in o:
                     o[q] = v
-        zapisz(n, "elewacja", (MODELE[n].__doc__ or "").strip(), lm=n not in ("dach", "rynny"))
+        zapisz(n, "elewacja", (MODELE[n].__doc__ or "").strip(), lm=n not in ("dach", "rynny", "wyloty"))

@@ -28,6 +28,16 @@ class Otwory(unittest.TestCase):
         self.assertEqual(KK.bledy(), [])
         self.assertEqual({q[0] for q in KK.strop() if q[5] or q[6]}, {"S1", "S2", "S3", "S7"})
 
+    def test_wywiewka(self):
+        """P-317: stary wylot KS1 (y −4450, +6,90) stał 2 m nad połacią i musi zostać wykryty."""
+        import kontrola_konstrukcji as KK
+        v = O.INS["piony"]["KS1"]["wywiewka"]
+        dobre, v["pkt"] = v["pkt"], [*v["pkt"][:3], [11900, -4450, 6900]]
+        try:
+            self.assertTrue([q for q in KK.bledy() if "wylot nad połacią" in q])
+        finally:
+            v["pkt"] = dobre
+
     def test_komplet_zaworow(self):
         we = C.Y("wentylacja_ac.yaml")["wentylacja"]
         opisy = " ".join(q[1] for q in O.otwory())

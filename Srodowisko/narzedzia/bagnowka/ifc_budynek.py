@@ -363,6 +363,8 @@ class IfcBudynek(Ifc):
             do(u["system"], e)
         for k, p in d["piony"].items():
             cz = [walec(x, y, z0, z1, sr / 2, "SZARY", nazwa=k) for x, y, z0, z1, sr in p["rury"]]
+            if p.get("wywiewka"):
+                cz.append(rura(p["wywiewka"]["pkt"], p["wywiewka"]["d"] / 2, "SZARY", n=20, nazwa=k))
             do(p["system"], self.element("IfcPipeSegment", "RIGIDSEGMENT", f"PION-{k}", p["opis"], self.rep(cz), pom=p["pom"], dane=dict(Zrodlo="PW IS wyd. 0")))
             if p.get("obudowa"):
                 g = box(*p["obudowa"])
