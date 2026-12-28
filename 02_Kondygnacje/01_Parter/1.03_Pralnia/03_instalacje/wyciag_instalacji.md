@@ -7,14 +7,14 @@
 |---|---|---|---|---|---|---|
 | `C430` | H | 11745, -7220, 750 | E | RPral | — / RPral/IO3 RS-485 | Odcinek RS-485 do LS02 z RPral na SW09. Przepust poza strefą armatury do uzgodnienia. |
 | `CO02` | H | 11745, -7220, 490 | E | LS02 | — / siłowniki ← RPral/IO3.DO17-22 (C298-S) | Rozdzielacz 12 obwodów na SW09 przy szafie RPral, za koszami 1–2. Osłona zdejmowana. |
-| `CZ1` | K | 12950, -6400, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / IO1.DI07 | Czujnik obecności PIR/HF 24V DC na suficie (automatyczne światło przy wejściu z koszem) |
+| `CZ1` | K | 12950, -6400, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / IO1.DI07 | Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło pralni. Czas świecenia i próg jasności ustawia program |
 | `GN3` | G | 11675, -6725, 755 | E | RPral | RPral-Q05 / — | Pralka. Pod blatem za koszem 4, nad półką okapową, IP44, RCBO. Dostęp po wyjęciu kosza 4 i zdjęciu osłony. |
 | `GN4` | G | 11675, -6635, 755 | E | RPral | RPral-Q06 / — | Suszarka. Pod blatem za koszem 4 obok GN3, IP44, RCBO. Dostęp jak do GN3. |
 | `GN5` | G | 11675, -6690, 1100 | E | RPral | RPral-Q07 / — | Gniazdo nad blatem przy zsypie, odsunięte od boku słupka AGD. |
 | `GN54` | G | 13645, -7300, 300 | W | RPral | RPral-Q07 / — | Gniazdo gospodarcze poza otwartym skrzydłem D-1.03 |
 | `GN6` | G | 13645, -5520, 1100 | W | RPral | RPral-Q07 / — | Podwójne gniazdo stacji parowej obok okna, nad złożoną deską, poza jej ruchem. |
 | `KL-1.03` | K | 12490, -8304, 1100 | N | RPral | SELV 24V / k1→IO1.DI08; k2→IO1.DI14 | Przycisk 2-klaw. przy drzwiach po lewej (SW10): k1 ręczne Pr1/LED, k2 BOOST wentylacji |
-| `KT02` | T | 13060, -4780, 1100 | S | SATEL | — (SATEL) / Z02 | Kontaktron okna północnego O3-1.03 |
+| `KT02` | T | 13060, -4780, 1100 | S | SATEL | — (SATEL) / Z02 | O3-1.03 jest oknem stałym: akustyczna czujka zbicia szkła SATEL INDIGO na przewodzie kontaktronu |
 | `LS02` | H | 11745, -7220, 780 | E | RPral | RPral-Q15 / RPral/IO3 RS-485 (C430) | Zestaw strefowy LS02: moduł NTC tM-TH8, zasilacz 24 V i zaciski, w komorze CO02 pod blatem przy szafie RPral; miejsce na listwę 230 mm. Położenie do potwierdzenia IS/WE. |
 | `PS24-RPral` | G | 11940, -8010, 1260 | E | RPral | RPral-Q16 / — | PS24 i DC-UPS RPral. Pole akumulatorów oddzielnie do uzgodnienia WE. |
 | `Pr1a` | L | 12950, -5650, 2800 | SUFIT | RPral | RPral-Q01 / IO1.DO05 | Oprawa sufitowa natynkowa LED IP44 1200 lm 3000K (strefa pralki, suszarki i deski) |

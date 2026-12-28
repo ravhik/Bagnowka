@@ -17,6 +17,14 @@ meble:
 wentylacja:
   N-2.05: [15100, -9140]
 punkty:
+  DET13:
+    xyz: [14900, -10250, 2500]
+    grupa: T
+    obwod: — (SATEL)
+    ster: Z59
+    kabel: [C494, 'YTDY 6×0,5', '24']
+    funkcja: 'Czujka dymu SATEL TSD-1, tryb dym'
+    cel: 'Płaska część sufitu, 1,1 m od nawiewu, 0,55 m od szyny (P-291).'
   P6:
     xyz: [15900, -8420, 2110]
     grupa: L
@@ -57,7 +65,7 @@ punkty:
     obwod: — (SELV 24 V z PS24)
     ster: IO2.DI10
     kabel: [C394, U/UTP Cat.6, '11']
-    funkcja: Czujnik ruchu przypodłogowy 12–24 V, wąskie pole, wyjście NO → LN05
+    funkcja: 'Czujnik ruchu SATEL AQUA S 24 V nisko przy podłodze, soczewka kurtynowa → LN05. Styk NC, impuls 2 s'
     bylo_PD09: [13655, -10120, 200]
     cel: Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256).
   GN41:

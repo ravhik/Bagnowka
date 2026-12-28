@@ -19,6 +19,14 @@ wentylacja:
   W-2.03: [11050, -7410]
   W-2.03S: [9550, -8145]
 punkty:
+  RH06:
+    xyz: [11100, -7690, 2500]
+    grupa: K
+    obwod: — (24 V DC)
+    ster: RP1/IO1 RS-485
+    kabel: [C499, U/UTP Cat.6, '9']
+    funkcja: 'Czujnik wilgotności i temperatury Modbus RTU przy wywiewie, jak RH05 w 1.05 → wietrzenie po kąpieli'
+    cel: 'W połowie między lampami, 0,3 m od wywiewu (P-296).'
   ŁP2.03.02:
     xyz: [11400, -7060, 2500]
     grupa: L
@@ -87,7 +95,7 @@ punkty:
     obwod: — (SELV 24 V z PS24)
     ster: IO1.DI08 + PWM1.IN4
     kabel: [C154, U/UTP Cat.6, '10']
-    funkcja: Obecność • sygnał do IO1 i PWM1. W AUTO uruchamia tylko światło pod szafką U3. Nie wygaszać ręcznie wybranej sceny.
+    funkcja: Czujnik ruchu SATEL AQUA Ring S 24 V • sufitowa Ø97 × 29 • styk NC, impuls 2 s • sygnał do IO1 i PWM1. W AUTO uruchamia tylko światło pod szafką U3. Nie wygaszać ręcznie wybranej sceny.
     bylo_PD09: [10075, -7240, 2500]
     cel: Nad dojściem, czujnik z maską korytarza. Nie kończyć kąpieli od braku ruchu.
   GN38:
@@ -213,9 +221,9 @@ punkty:
     xyz: [11000, -10797, 1450]
     grupa: K
     obwod: PoE
-    ster: SW-A port otwarty
+    ster: rezerwa, kabel zakończony w puszce pod zaślepką
     kabel: [PD2-PN5, U/UTP kat.6, pomiar]
-    funkcja: Panel PoE po suchej stronie
+    funkcja: 'Tylko kabel na przyszły panel, bez zakupu (P-290)'
     bylo_PD09: [9940, -8574, 1450]
     cel: Na SP09 po suchej stronie, naprzeciw łazienki. Pełna posadzka przed panelem, poza balustradą. Sterowanie piecem wyłącznie lokalnie po
       oględzinach kabiny.

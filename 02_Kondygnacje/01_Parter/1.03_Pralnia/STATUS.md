@@ -49,3 +49,7 @@
 ## Zmiana · 28.12.2026 (P-283)
 
 - Zestaw strefowy `LS02` przy `CO02`: moduł NTC, zasilacz 24 V i zaciski. Strefami podłogówki steruje `RPral/IO3.DO17–22`, kabel `C298-S`. Zmieniony arkusz: `IE-1.03_K1`.
+
+## Alarm i czujniki · 28.12.2026
+
+- Okno stałe: zamiast kontaktronu KT02 czujka zbicia szkła (P-289).

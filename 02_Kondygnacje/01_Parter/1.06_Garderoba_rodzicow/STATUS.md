@@ -36,3 +36,7 @@ Zostają murowane: SW14 (do łazienki 1.05) i SW15 przy łazience (y −11,12…
 
 - Czujnik TS06 przeniesiony ze ściany meblowej do murowanej ściany SW15 od strony sypialni (P-231).
 - Lampy i czujniki pod sufitem natynkowe, tuby ok. 12 cm. W stropie tylko otwory na kable (P-234).
+
+## Alarm i czujniki · 28.12.2026
+
+- Okno stałe: zamiast kontaktronu KT06 czujka zbicia szkła (P-289).

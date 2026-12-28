@@ -65,7 +65,7 @@ class Otwory(unittest.TestCase):
         self.assertFalse(H.zgodnosc(H.konfiguracja()))
         pole = C.dom("1.02").pomieszczenia()["1.02"].buffer(5)
         for nazwa, p in (("gabinet", (14480, -7700)), ("sypialnia", (14820, -9800)), ("łazienka", (15400, -8790)), ("pralnia", (13080, -8650)), ("WC", (12900, -9800))):
-            self.assertTrue(any(pole.covers(LineString([P[m][2:4], p])) for m in ("MW2", "MW6")), nazwa)
+            self.assertTrue(any(pole.covers(LineString([P[m][2:4], p])) for m in ("MW2", "PIR02")), nazwa)
 
     def test_lampy_holu(self):
         """P-228 / P-232: lampy >= 0,45 m od ścian i >= 0,5 m od podciągu, żaden punkt sufitu GK pod podciągiem; łączniki w standardzie 120–180 mm od drzwi/narożnika."""
@@ -96,7 +96,7 @@ class Otwory(unittest.TestCase):
                     self.assertFalse(g.intersects(nosne), k)
 
     def test_lampki_ze_sceny(self):
-        self.assertEqual([P["GN84"][5], P["GN85"][5]], ["IO2.DO10", "IO2.DO11"])
+        self.assertEqual([P["GN84"][5], P["GN85"][5]], ["IO1.DO26", "IO1.DO27"])
 
 
 if __name__ == "__main__":

@@ -249,11 +249,11 @@ binary_sensor:
     filters: [delayed_on: 20ms, delayed_off: 20ms]
     device_class: occupancy
   - platform: gpio
-    name: "MW6 — wnęka przy gabinecie"
-    id: mw6
+    name: "PIR02 — wnęka przy gabinecie, styk INT-ORS"
+    id: pir02
     pin:
-      pcf8574: pcf_inputs_15to28
-      number: 5
+      pcf8574: pcf_inputs_1to14
+      number: 9
       mode:
         input: true
       inverted: true

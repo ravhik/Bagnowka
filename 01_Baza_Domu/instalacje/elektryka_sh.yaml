@@ -61,7 +61,7 @@ smarthome_pt02:
   zajetosc: DI 15/32 • DO 10/32
   rez_pct: 53.1
   cel: OK (≥30%)
-  zakres: K1 wiatrołap, K4 korytarz, KN-P1/P2, Pr1 pralnia; 1.04 — DO06 G1 (SW1 DIM2), DO07 LN01, DO09 GN8a, DO10 K-3D, DO11 G6; DI09 SATEL PIR02, DI10–DI13 gabinet, DI14 BOOST pralni, DI15 klawisz KL27, DI16 i DI17 czujniki MW6 i MW2 holu 1.02
+  zakres: K1 wiatrołap, K4 korytarz, KN-P1/P2, Pr1 pralnia; 1.04 — DO06 G1 (SW1 DIM2), DO07 LN01, DO09 GN8a, DO10 K-3D, DO11 G6; DI09 SATEL PIR02, DI10–DI13 gabinet, DI14 BOOST pralni, DI15 klawisz KL27, DI17 czujnik MW2 holu 1.02, DI16 wolne (P-290)
 - szafa: RPral
   modul: RPral/IO2
   typ: boneIO ESP 32x10A (P-19)
@@ -149,12 +149,14 @@ kable_zmiany:
   C397: {Do: RP1 / IO1.DI10–11, "L [m]": "22", "Zamówić [m]": "25"}     # P-278: trasa jak C190
   C297: {"L [m]": "11", "Zamówić [m]": "13"}      # P-283: LS01 w garażu od P-193
   C038: {Od: RPral / IO3 RS-485, Do: RH05, "L [m]": "9", "Zamówić [m]": "11", Obwód: "24 V"}      # P-282: szacunek, trasa jak C034 (MW3)
+  C260: {"L [m]": "25", "Zamówić [m]": "28"}      # P-288: PIR03 przy oknie O5
+  C295: {"L [m]": "22", "Zamówić [m]": "25"}      # P-292: SY02 przy pokojach dzieci
+  C257: {Do: "BR01"}                              # P-290: bez BR02
 kable_nowe:
   C478: U/UTP Cat.6
   C479: U/UTP Cat.6
   C480: U/UTP Cat.6
   C481: YDYp 3×1,5
-  C482: U/UTP Cat.6
   C483: YTKSY 2×2×0,8
   C484: U/UTP Cat.6
   C297-M: U/UTP Cat.6                          # RS-485 LS01 → RG/IO2, 11 m, zamówić 13 (P-285)
@@ -163,6 +165,15 @@ kable_nowe:
   C299-S: YKSLY 14×0,75                        # P-283: siłowniki stref i styk SK3, LS03 → RP1/IO2, 5 m, trasa jak C299
   C486: YDYp 3×2,5 (24 V DC)                   # P-284: LED nad prysznicem 2.03
   C487: YDYp 3×2,5 (24 V DC)                   # P-287: LED pod kominkiem, LZ-S → S5, ok. 5 m
+  C491: YTDY 6×0,5                             # P-291: DET10 1.07, ok. 28 m
+  C492: YTDY 6×0,5                             # P-291: DET11 2.02, ok. 14 m
+  C493: YTDY 6×0,5                             # P-291: DET12 2.04, ok. 24 m
+  C494: YTDY 6×0,5                             # P-291: DET13 2.05, ok. 24 m
+  C495: YTDY 6×0,5                             # P-291: DET14 czad 1.09, ok. 18 m
+  C496: YTDY 6×0,5                             # P-292: SY03 1.02, ok. 20 m
+  C497: YTKSY 2×2×0,5                          # P-289: KT18 2.06, ok. 28 m
+  C498: YTKSY 2×2×0,5                          # P-289: KT19 2.01, ok. 13 m
+  C499: U/UTP Cat.6                            # P-296: RH06 2.03, ok. 9 m
 pytania_inwestora:
   krytyczne:
   - id: Q-K1

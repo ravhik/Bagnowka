@@ -7,7 +7,7 @@
 |---|---|---|---|---|---|---|
 | `AU01` | T | 3910, -10270, 2800 | SUFIT | AUDIO-1.14 | — / wzmacniacz strefowy AUDIO-1.14 | Głośnik natynkowy sufitowy, strefa 1, lewy |
 | `AU02` | T | 3910, -11670, 2800 | SUFIT | AUDIO-1.14 | — / wzmacniacz strefowy AUDIO-1.14 | Głośnik natynkowy sufitowy, strefa 1, prawy |
-| `DET04` | T | 4950, -10070, 2800 | SUFIT | SATEL | — (SATEL) / Z31 | Czujka ciepła (A2R) w kuchni, ≥ 1,5 m od płyty, sufit |
+| `DET04` | T | 4950, -10070, 2800 | SUFIT | SATEL | — (SATEL) / Z31 | Czujka ciepła (A2R) w kuchni, ≥ 1,5 m od płyty, sufit • Czujka SATEL TSD-1, tryb ciepło |
 | `GN18` | G | 4230, -8975, 2400 | S | R-AUT | RA-Q07 / — | Lodówka — gniazdo w nadstawce nad lodówką (dostęp bez odsuwania) |
 | `GN19` | G | 2635, -9800, 720 | E | R-AUT | RA-Q23 / — | Zmywarka — gniazdo w szafce narożnej obok, nad filtrem RO (dostęp po otwarciu frontu KA-6) |
 | `GN20` | G | 2635, -11280, 500 | E | R-AUT | RA-Q25 / — | Pod zlewem, bok szafki: rezerwa — napęd otwierania frontu z segregacją; osprzęt IP44 |

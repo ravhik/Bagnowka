@@ -226,7 +226,9 @@ def sat_inputs(cfg=C):
         raw='\n'.join(p.get_text() for p in pdf)
     base=re.findall(r'^(Z\d\d)\n([^\n]+)\n([^\n]+)\n([^\n]+)',raw,re.M)
     if len(base)!=46 or len({z for z,*_ in base})!=46:raise ValueError('sprawdź E13.2')
-    rows=base+[(z,*v) for z,v in cfg['satel']['dodatkowe'].items()]
+    s=cfg['satel']
+    if set(s['usuniete'])-{z for z,*_ in base} or set(s['zmienione'])-{z for z,*_ in base}:raise ValueError('SAT zmiany')
+    rows=[(z,k,w,s['zmienione'].get(z,t)) for z,k,w,t in base if z not in s['usuniete']]+[(z,*v) for z,v in s['dodatkowe'].items()]
     if len(set(r[0] for r in rows))!=len(rows): raise ValueError('SAT powtórzona linia')
     if not all(('Z%d'%n,'ZA%02d'%(n-33)) in [r[:2] for r in rows] for n in range(34,42)):
         raise ValueError('SAT woda')
@@ -241,6 +243,7 @@ def rack_gaps(u,cfg=C):
 
 def distribution(cfg=C):
     rows,_,wires,power=budget()
+    zb=CONFIG['poe_zalozenia_W']['ZB'];power-=zb[0]*zb[1]                             # P-290: ZB01 niekupowany, sam kabel
     din=[]
     if 'rg_t1b' in cfg:
         for field in ('A','B'):
@@ -278,7 +281,7 @@ def distribution(cfg=C):
         if side:counts[side]+=1
         ports.append((cable,target,vlan,(side+str(counts[side]).zfill(2)) if side else 'park',poe))
     for k,t in wires:
-        if t=='W9':add(k,t,'—','')
+        if t in ('W9','ZB01'):add(k,t,'—','')                # ZB01: sam kabel, bez portu (P-290)
         elif t.startswith('UP-'):add(k,t,'trunk','A' if k in ('C021','C189','C440') else 'B')
         elif t.startswith('LAN'):add(k,t,'60' if k=='C204' else '20','B')
         elif t in ('SAT01','W8','W10'):add(k,t,'30','B')
@@ -300,7 +303,7 @@ def distribution(cfg=C):
            'SW-A':(counts['A'],rack['sw_a']),'SW-B':(counts['B'],rack['sw_b']),
            'PoE W':(power,rack['poe_W']),'SAT Z':(len(used),min(sat['centrala'],16+8*sat['ekspandery']))}
     for k,(n,m) in loads.items():
-        if 100*(m-n)<R['wolne_proc']*m:raise ValueError('rezerwa '+k)
+        if 100*(m-n)<(20 if k=='SW-A' else R['wolne_proc'])*m:raise ValueError('rezerwa '+k)      # P-290: SW-A 24 porty, 20 % jak sterowniki (P-285)
     if power*(100+R['zapas_poe_proc'])>100*rack['poe_W']:raise ValueError('PoE')
     for group,ends in cfg['sw_din'].items():
         if len(set(ends))!=len(ends) or len(ends)>.7*16:raise ValueError('SW DIN '+group)

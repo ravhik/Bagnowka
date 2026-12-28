@@ -55,3 +55,7 @@
 - Tablet PN2 usunięty razem z przewodem, bez zaślepki (P-231).
 - Czujnik temperatury ukryty w puszce za zaślepką ze szczelinami, bez pokrętła (P-231): TS06 w murowanej ścianie SW15.
 - Lampy i czujniki pod sufitem natynkowe, tuby ok. 12 cm. W stropie tylko otwory na kable (P-234). Rząd lamp odsunięty od skrzydeł szafy na X 14920. Nawiew N-1.07 w tej samej linii.
+
+## Alarm i czujniki · 28.12.2026
+
+- Czujka dymu DET10 na suficie w osi lamp, w połowie między SM1b i SM1c (P-291).

@@ -103,14 +103,14 @@ class Equipment(unittest.TestCase):
         din,ports,loads=distribution()
         self.assertEqual(loads['RG'],(346,576))
         self.assertEqual(loads['RACK'],(15,22))
-        self.assertEqual(loads['PoE W'],(249,600))
-        self.assertEqual(loads['SAT Z'],(50,72))
-        for key,(n,m) in loads.items():self.assertGreaterEqual(100*(m-n)/m,30,key)
+        self.assertEqual(loads['PoE W'],(244,400))
+        self.assertEqual(loads['SAT Z'],(56,80))
+        for key,(n,m) in loads.items():self.assertGreaterEqual(100*(m-n)/m,20 if key=='SW-A' else 30,key)      # P-290
         self.assertEqual(len(din),24)
         self.assertEqual(len(set(q[0] for q in din)),24)
         self.assertTrue(all(q[-1]>=5 for q in din))
         self.assertEqual(C['osie_od_dolu']['A'][11-C['montaz_od_gory']['A'].index('A01')],1170)
-        self.assertEqual(sum(r[4]=='PoE' for r in ports),15)
+        self.assertEqual(sum(r[4]=='PoE' for r in ports),14)      # P-290: ZB01 bez portu
         self.assertEqual(sum(r[1].startswith('CAM') for r in ports),7)
         patched=[q[3] for q in ports if q[3]!='park']
         self.assertEqual(len(set(patched)),len(patched))
@@ -136,7 +136,7 @@ class Equipment(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'W7'):distribution(config)
         base=sat_inputs()
         self.assertEqual(sum(k in ('Z39','Z41','Z49') for k,*_ in base),3)
-        for k,val in [('centrala',64),('ekspandery',6)]:
+        for k,val in [('centrala',64),('ekspandery',7)]:
             config=deepcopy(C)
             config['satel'][k]=val
             with self.assertRaisesRegex(ValueError,'SAT'):distribution(config)
@@ -151,7 +151,11 @@ class Equipment(unittest.TestCase):
 
     def test_rama_sat(self):
         a=sat_budget()
-        self.assertEqual((a['base'],a['max'],round(a['available']),a['alarm']),(480,1150,612,850))
+        self.assertEqual((a['base'],a['max'],round(a['available']),a['alarm']),(515,1230,577,770))
+        self.assertLess(a['odb_alarm']+a['base'],2000)
+        cfg=deepcopy(C)
+        cfg['satel']['odbiory']['TSD-1'][1]=50
+        with self.assertRaisesRegex(ValueError,'odbiory SAT'):sat_budget(cfg)
         cfg=deepcopy(C)
         cfg['satel']['kaseta']['ETHM'][0]=99
         with self.assertRaisesRegex(ValueError,'luz SAT'):sat_budget(cfg)

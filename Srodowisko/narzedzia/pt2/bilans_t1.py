@@ -182,7 +182,12 @@ def sat_budget(cfg=C):
     allowance=(p['bateria_Ah']*p['udzial']-p['alarm_A']*p['alarm_h'])*1000/p['h']
     headroom=min(p['limit_A']*1000,p['alarm_A']*1000)-peak
     if allowance<=fixed or headroom<=0 or p['h']<12:raise ValueError('zasilanie SAT')
-    return dict(items=q,base=fixed,max=peak,limit=allowance,available=allowance-fixed,alarm=headroom)
+    # P-294: odbiory z wybranych modeli; w alarmie komplet syren i po jednej czujce dymu, czadu i zalania w stanie maksymalnym
+    o=s['odbiory']
+    dozor=sum(n*g for n,g,*_ in o.values())
+    alarm=dozor+sum((m-g)*(1 if k in ('TSD-1','FD-1') else n) for k,(n,g,m,_) in o.items())
+    if dozor>.8*(allowance-fixed) or alarm>p['limit_A']*1000-fixed:raise ValueError('odbiory SAT')
+    return dict(odbiory=o,dozor=dozor,odb_alarm=alarm,items=q,base=fixed,max=peak,limit=allowance,available=allowance-fixed,alarm=headroom)
 
 
 def verify():

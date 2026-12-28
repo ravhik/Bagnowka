@@ -654,24 +654,10 @@
       "IO1.DI17",
       "— (SELV 24 V z PS24)",
       "C479",
-      "Czujnik obecności mmWave/HF 24 V DC podtynkowy w suficie GK +2,70 m, wyjście NO → K4 dzień, KN-P2 noc",
+      "Czujnik ruchu Finder 18.31.0.024.0300, 24 V, wpuszczany w sufit GK +2,70 m: światło korytarza K4 w dzień, KN-P2 w nocy",
       "RPral",
-      "P-232",
-      "Zasięg ustawić tak, aby nie reagował na ruch za drzwiami"
-    ],
-    "MW6": [
-      "1.02",
-      "K",
-      14950,
-      -8655,
-      2700,
-      "IO1.DI16",
-      "— (SELV 24 V z PS24)",
-      "C482",
-      "Czujnik obecności mmWave/HF 24 V DC podtynkowy w suficie GK +2,70 m we wnęce przy gabinecie, jak MW2",
-      "RPral",
-      "P-232",
-      "Zasięg ustawić tak, aby nie reagował na ruch za drzwiami"
+      "P-295",
+      "Styk NO bez napięcia, czas na czujniku 10 s, resztę ustawia program"
     ],
     "KL3": [
       "1.04",
@@ -864,10 +850,10 @@
       "IO1.DI06 + PWM2.IN5",
       "— (SELV 24 V z PS24)",
       "C004",
-      "Czujnik obecności mmWave/HF 24 V DC, natynkowy sufitowy na osi x 10,70 w połowie między K1a i K1b (600 mm odstępu) → K1/K2 dzień-noc",
+      "Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło wiatrołapu dzień i noc. Czas świecenia i próg jasności ustawia program",
       "RPral",
-      "Wersja 3 v5",
-      "—"
+      "P-295",
+      "Styk NC, impuls 2 s: ruch = styk rozwarty"
     ],
     "CZ1": [
       "1.03",
@@ -878,10 +864,10 @@
       "IO1.DI07",
       "— (SELV 24 V z PS24)",
       "C014",
-      "Czujnik obecności PIR/HF 24V DC na suficie (automatyczne światło przy wejściu z koszem)",
+      "Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło pralni. Czas świecenia i próg jasności ustawia program",
       "RPral",
-      "Pralnia 1.03 W2",
-      "—"
+      "P-295",
+      "Styk NC, impuls 2 s: ruch = styk rozwarty"
     ],
     "CZ2": [
       "1.06",
@@ -892,10 +878,10 @@
       "IO2.DI09",
       "— (SELV 24 V z PS24)",
       "C043",
-      "czujnik obecności garderoby w osi przejścia, natynkowy",
+      "Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło garderoby. Czas świecenia i próg jasności ustawia program",
       "RPral",
       "1.06 / 1.07 rev. 8 (26.12.2026, P-240)",
-      "—"
+      "Styk NC, impuls 2 s: ruch = styk rozwarty"
     ],
     "MW3": [
       "1.05",
@@ -906,10 +892,10 @@
       "IO2.DI10 + PWM1.IN3",
       "— (SELV 24 V z PS24)",
       "C034",
-      "Czujnik obecności mmWave/HF 24 V DC sufitowy (≥55 cm od Ł1a/Ł1c i W-1.05)",
+      "Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło łazienki. Czas świecenia i próg jasności ustawia program",
       "RPral",
-      "PT02-W1",
-      "—"
+      "P-295",
+      "Styk NC, impuls 2 s: ruch = styk rozwarty. Światło gaśnie najwcześniej po 15 min bez ruchu"
     ],
     "MW4": [
       "1.08",
@@ -920,10 +906,10 @@
       "IO2.DI11 + PWM1.IN4",
       "— (SELV 24 V z PS24)",
       "C062",
-      "Czujnik obecności mmWave/HF 24 V DC, wyjście NO, regulacja zasięgu i progu jasności, wpuszczany w sufit GK +2,66 m → WC1/WC2 dzień-noc",
+      "Czujnik ruchu Finder 18.31.0.024.0300, 24 V, wpuszczany w sufit GK +2,66 m: światło WC dzień i noc",
       "RPral",
-      "P-241",
-      "—"
+      "P-295",
+      "Styk NO bez napięcia, czas na czujniku 10 s, resztę ustawia program. Drzwi zamknięte bez ruchu: światło gaśnie najwcześniej po 10 min"
     ],
     "PIR08": [
       "1.07",
@@ -934,10 +920,10 @@
       "IO2.DI12",
       "— (SELV 24 V z PS24)",
       "C385",
-      "PIR kierunkowy (nie-alarmowy) przejścia sypialni 24 V, NO → SM5, natynkowy",
+      "Czujnik ruchu SATEL AQUA S 24 V na uchwycie, soczewka kurtynowa, pole zwrócone na podłogę: przejście sypialni → SM5. Nie należy do alarmu",
       "RPral",
-      "rev2",
-      "—"
+      "P-295",
+      "Styk NC, impuls 2 s: ruch = styk rozwarty"
     ],
     "MW5": [
       "1.10",
@@ -948,10 +934,10 @@
       "IO1.DI07 + PWM1.IN4",
       "— (SELV 24 V z PS24)",
       "C080",
-      "Czujnik obecności mmWave/HF 24 V DC, wyjście NO, regulacja zasięgu i progu jasności, natynkowy na suficie → J2 schody dzień-noc",
+      "Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło schodów J2. Czas świecenia i próg jasności ustawia program",
       "R-AUT",
-      "PT01 (korekta)",
-      ""
+      "P-295",
+      "Styk NC, impuls 2 s: ruch = styk rozwarty"
     ],
     "CZ3": [
       "1.12",
@@ -962,10 +948,10 @@
       "IO1.DI08",
       "— (SELV 24 V z PS24)",
       "C104",
-      "Czujnik obecności PIR/HF 24 V DC natynkowy sufitowy na osi garderoby x 8,01 (tuż za linią drzwi przesuwnych E13) → Śl1",
+      "Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło garderoby wejściowej Śl1. Czas świecenia i próg jasności ustawia program",
       "R-AUT",
-      "Wersja 3 v5",
-      "—"
+      "P-295",
+      "Styk NC, impuls 2 s: ruch = styk rozwarty"
     ],
     "CZ4": [
       "1.13",
@@ -976,10 +962,10 @@
       "IO1.DI09",
       "— (SELV 24 V z PS24)",
       "C109",
-      "Czujnik obecności PIR/HF 24 V DC natynkowy (P-229) w osi przejścia x=4945, y=-8120 (poza podciągiem Poz-0.5 y=-8560..-8320) → Sp1, Sp2",
+      "Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło spiżarni Sp1, Sp2. Czas świecenia i próg jasności ustawia program",
       "R-AUT",
-      "Spiżarnia v5",
-      ""
+      "P-295",
+      "Styk NC, impuls 2 s: ruch = styk rozwarty"
     ],
     "CZ5": [
       "1.14",
@@ -990,10 +976,10 @@
       "IO1.DI10",
       "— (SELV 24 V z PS24)",
       "C114",
-      "Czujnik obecności PIR/HF 24 V DC, wyjście NO → PG1",
+      "Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło PG1. Czas świecenia i próg jasności ustawia program",
       "R-AUT",
-      "T1 / rev2 do uzgodnienia",
-      "—"
+      "P-295",
+      "Styk NC, impuls 2 s: ruch = styk rozwarty"
     ],
     "GN1": [
       "1.01",
@@ -1357,7 +1343,7 @@
       "Główny panel Home Assistant 8″ PoE (200 × 125) na ścianie WC od strony jadalni; 230 V w puszce jako rezerwa",
       "R-AUT",
       "P-231",
-      "RJ45 PoE; 230 V zakończone w puszce jako rezerwa. Panel z mikrofonem i głośnikiem: obraz i rozmowa z furtką, przycisk otwarcia furtki (P-233)"
+      "RJ45 PoE; 230 V zakończone w puszce jako rezerwa. Panel z mikrofonem i głośnikiem: obraz i rozmowa z furtką, przycisk otwarcia furtki (P-233). Uzbrajanie i rozbrajanie alarmu z kodem (P-293)"
     ],
     "GN18": [
       "1.11",
@@ -2432,10 +2418,10 @@
       "Z02",
       "— (SATEL)",
       "C237",
-      "Kontaktron okna północnego O3-1.03",
+      "O3-1.03 jest oknem stałym: akustyczna czujka zbicia szkła SATEL INDIGO na przewodzie kontaktronu",
       "SATEL",
-      "Pralnia 1.03 W2",
-      "—"
+      "P-289",
+      "Czujka zbicia szkła, zasięg do 6 m, na ścianie w polu widzenia szyby; miejsce wg DTR"
     ],
     "KT03": [
       "1.04",
@@ -2488,10 +2474,10 @@
       "Z06",
       "— (SATEL)",
       "C241",
-      "Kontaktron, okno garderoby.",
+      "O8-1.06 jest oknem stałym: akustyczna czujka zbicia szkła SATEL INDIGO na przewodzie kontaktronu",
       "SATEL",
-      "rev2",
-      "—"
+      "P-289",
+      "Czujka zbicia szkła, zasięg do 6 m, na ścianie w polu widzenia szyby; miejsce wg DTR"
     ],
     "KT07": [
       "1.07",
@@ -2603,21 +2589,7 @@
       "Niezależna krańcówka bramy garażowej, pełne zamknięcie.",
       "SATEL",
       "rev2",
-      "Para BR01+BR02 jednym kablem; Z21 = zamknięta, Z51 = otwarta (2 wejścia INT-E)"
-    ],
-    "BR02": [
-      "1.15",
-      "T",
-      5900,
-      -570,
-      1100,
-      "Z51",
-      "— (SATEL)",
-      "C257",
-      "Niezależna krańcówka bramy garażowej, pełne otwarcie.",
-      "SATEL",
-      "rev2",
-      "—"
+      "Jedna krańcówka: brama zamknięta albo nie. Druga (BR02) zbędna (P-290), wolne pary C257 zostają"
     ],
     "PIR01": [
       "1.01",
@@ -2628,9 +2600,9 @@
       "Z22",
       "— (SATEL)",
       "C258",
-      "Czujka alarmowa PIR/dualna SATEL Z22 w narożniku płn.-wsch. nad Dz1 i konsolą (h +2600, poza lustrami, pole na Dz1/D-1.15a/E06)",
+      "Czujka ruchu SATEL SLIM-PIR w narożniku płn.-wsch. nad Dz1 i konsolą (h +2600, poza lustrami, pole na Dz1, D-1.15a i E06)",
       "SATEL",
-      "Wersja 3 v5",
+      "P-288",
       "—"
     ],
     "PIR02": [
@@ -2639,27 +2611,27 @@
       14550,
       -8655,
       2700,
-      "Z23",
+      "Z23 → INT-ORS → RPral/IO1.DI09",
       "— (SATEL)",
       "C259",
-      "Mini PIR alarmowy na suficie GK +2,70 m. Pole ruchu w poprzek wyjścia z 1.04.",
+      "Czujka ruchu sufitowa SATEL AQUA Ring Ø97 × 29 na suficie GK +2,70 m. Alarm, a przez styk INT-ORS także światło wnęki przy gabinecie",
       "SATEL",
-      "P-228",
-      "—"
+      "P-288",
+      "Zastępuje MW6: OUT4 → C396 → RPral/IO1.DI09, także przy wyłączonym alarmie"
     ],
     "PIR03": [
       "1.09",
       "T",
       13445,
-      -12713,
+      -17000,
       2400,
       "Z24",
       "— (SATEL)",
       "C260",
-      "SW18 przy kominku, 100 mm od lica. Oś ukośnie na zachód ku przejściu, sprawdzić maskowanie O5, wpływ ciepła i nawiewu.",
+      "Czujka ruchu SATEL GREY Plus (podczerwień i mikrofala) w narożniku SW18 przy oknie O5, 4,4 m od kominka. Oś 45° na stół w jadalni, okno poza polem",
       "SATEL",
-      "S1 / 22.12.2026",
-      ""
+      "P-288 / decyzja inwestora 28.12.2026",
+      "Zasłona nie może jej zakrywać (pakiet kończy się na y −17155). Próba przy rozpalonym kominku"
     ],
     "PIR04": [
       "1.10",
@@ -2670,23 +2642,23 @@
       "Z25",
       "— (SATEL)",
       "C261",
-      "Czujka PIR/dualna na ścianie WC (pole do sprawdzenia)",
+      "Czujka ruchu SATEL GREY Plus (podczerwień i mikrofala) na ścianie WC: drzwi tarasowe HS, kuchnia. Obok klimatyzator W3, dlatego dwa tory detekcji",
       "SATEL",
-      "P4 F",
+      "P-288",
       ""
     ],
     "PIR05": [
       "1.15",
       "T",
-      7150,
-      -6030,
+      7620,
+      -5900,
       2400,
       "Z26",
       "— (SATEL)",
       "C262",
-      "Czujka alarmowa PIR/dualna. Zweryfikować pole detekcji.",
+      "Czujka ruchu SATEL GREY Plus (podczerwień i mikrofala) w narożniku garażu nad drzwiami do domu: brama, okno O2, drzwi 1.14 i do domu",
       "SATEL",
-      "rev2",
+      "P-288",
       "—"
     ],
     "DET01": [
@@ -2698,7 +2670,7 @@
       "Z28",
       "— (SATEL)",
       "C264",
-      "Czujka ciepła (klasa A2) w garażu, sufit, ≥ 50 cm od ścian",
+      "Czujka ciepła (klasa A2) w garażu, sufit, ≥ 50 cm od ścian • Czujka SATEL TSD-1, tryb ciepło",
       "SATEL",
       "PT01 (korekta)",
       "Czujka 4-przewodowa z pamięcią alarmu; linia pożarowa 24 h"
@@ -2712,7 +2684,7 @@
       "Z29",
       "— (SATEL)",
       "C265",
-      "Czujka dymu optyczna, pom. techniczne, sufit",
+      "Czujka dymu optyczna, pom. techniczne, sufit • Czujka SATEL TSD-1, tryb dym",
       "SATEL",
       "T1 / rev2 do uzgodnienia",
       "Czujka 4-przewodowa z pamięcią alarmu; linia pożarowa 24 h"
@@ -2726,7 +2698,7 @@
       "Z30",
       "— (SATEL)",
       "C266",
-      "Czujka ciepła SATEL Z30 w osi sufitu x=4945 w głębi przy strefie AGD",
+      "Czujka ciepła SATEL Z30 w osi sufitu x=4945 w głębi przy strefie AGD • Czujka SATEL TSD-1, tryb ciepło",
       "SATEL",
       "Spiżarnia v2",
       ""
@@ -2740,7 +2712,7 @@
       "Z31",
       "— (SATEL)",
       "C267",
-      "Czujka ciepła (A2R) w kuchni, ≥ 1,5 m od płyty, sufit",
+      "Czujka ciepła (A2R) w kuchni, ≥ 1,5 m od płyty, sufit • Czujka SATEL TSD-1, tryb ciepło",
       "SATEL",
       "P4 F",
       "linia Z31, 12 V"
@@ -2748,16 +2720,30 @@
     "DET06": [
       "1.09",
       "T",
-      10900,
-      -14050,
+      10300,
+      -15000,
       2800,
       "Z33",
       "— (SATEL)",
       "C269",
-      "Z33 przy kominku. Odległość od obrysu wkładu w rzucie ≥ 1500 mm, typ i pozycja wg instrukcji czujki do weryfikacji.",
+      "Czujka dymu SATEL TSD-1, tryb dym, w osi lamp S1a, 2,7 m od wkładu",
       "SATEL",
-      "S1 / 22.12.2026",
-      ""
+      "P-291",
+      "Tylko dym. Czad ma osobną czujkę DET14. Linia pożarowa 24 h"
+    ],
+    "DET14": [
+      "1.09",
+      "T",
+      9275,
+      -13335,
+      1500,
+      "Z60",
+      "— (SATEL)",
+      "C495",
+      "Czujka czadu SATEL DG-1 CO w osi nad klawiszami KL24, wysokość 1,5 m wg karty",
+      "SATEL",
+      "P-291",
+      "Alarm: syreny i powiadomienie, rekuperator pracuje dalej. Zgodność z EN 50291-1 potwierdzić przed zakupem"
     ],
     "DET07": [
       "1.02",
@@ -2768,7 +2754,7 @@
       "Z47",
       "— (SATEL)",
       "C438",
-      "Czujka dymu optyczna 4-przewodowa z pamięcią alarmu — sufit GK +2,70 m korytarza 1.02; uzasadnienie: droga ewakuacyjna strefy sypialnej parteru (dojście do 1.04, 1.05, 1.07) [rev2]",
+      "Czujka dymu optyczna 4-przewodowa z pamięcią alarmu — sufit GK +2,70 m korytarza 1.02; uzasadnienie: droga ewakuacyjna strefy sypialnej parteru (dojście do 1.04, 1.05, 1.07) [rev2] • Czujka SATEL TSD-1, tryb dym",
       "SATEL",
       "PT01 (korekta)",
       "Do potwierdzenia przez inwestora (F); linia pożarowa 24 h Z47"
@@ -2866,38 +2852,38 @@
       "magistrala KPD",
       "— (SATEL)",
       "C290",
-      "Manipulator alarmowy SATEL w płn. skrzydle zamkniętej szafy E12a (h +1450, dostęp przy wejściu Dz1 i przejściu z garażu)",
+      "Jedyny manipulator SATEL INT-KLCD w płn. skrzydle zamkniętej szafy E12a (h +1450): zapas dla panelu HA1, dostęp przy Dz1 i przejściu z garażu",
       "SATEL",
-      "Wersja 3 v5",
+      "P-293",
       "PT-04: ściana przy drzwiach garażowych lub szafa E12"
-    ],
-    "MAN02": [
-      "1.14",
-      "T",
-      145,
-      -8510,
-      1350,
-      "magistrala KPD",
-      "— (SATEL)",
-      "C291",
-      "Manipulator serwisowy.",
-      "SATEL",
-      "T1 / rev2 do uzgodnienia",
-      "T1 na panelu ramy SATEL, h 135 cm. Zmiana z 150 cm rev2."
     ],
     "SY01": [
       "1.15",
       "T",
       7890,
       -700,
-      1100,
+      2700,
       "OUT1/OUT2",
       "— (SATEL)",
       "C294",
-      "Sygnalizator zewnętrzny. Lokalizacja do uzgodnienia.",
+      "Sygnalizator zewnętrzny SATEL SP-4006 R z własnym akumulatorem, wysoko na ścianie garażu przy wejściu",
       "SATEL",
-      "rev2",
-      "SP-4003 na elewacji N nad bramą garażową"
+      "P-292",
+      "Poza zasięgiem ręki; zmiana z H 1100 i SP-4003"
+    ],
+    "SY03": [
+      "1.02",
+      "T",
+      15150,
+      -9210,
+      2700,
+      "OUT3",
+      "— (SATEL)",
+      "C496",
+      "Syrena wewnętrzna SATEL SPW-100 schowana nad sufitem GK, pod nią biała płytka perforowana 180 × 180 w licu sufitu na magnesach",
+      "SATEL",
+      "P-292",
+      "Po montażu zmierzyć głośność przy poduszkach, drzwi zamknięte: co najmniej 75 dB(A)"
     ],
     "SAT01": [
       "1.14",
@@ -2908,9 +2894,9 @@
       "centrala",
       "— (SATEL)",
       "C305",
-      "T1 rekomendacja INTEGRA 128 Plus + 7 INT-E, bateria po bilansie, ETHM-1 Plus C305 VLAN 30. Zmiana 64 Plus do akceptacji.",
+      "INTEGRA 128 Plus + 8 INT-E + INT-ORS + ETHM-1 Plus (C305, VLAN 30) + INT-GSM LTE w obudowie centrali, antena na zewnątrz obudowy; bateria 17 Ah wg bilansu",
       "SATEL",
-      "T1 / rev2 do uzgodnienia",
+      "P-294",
       "Jeden wariant integracji: ETHM-1 Plus; C306 usunięty"
     ],
     "SAT-ORS": [
@@ -2978,9 +2964,9 @@
       "SW-A PoE; VLAN 30",
       "—",
       "C202",
-      "Koordynator Zigbee/Thread PoE obok AP01",
+      "Tylko kabel z zapasem obok AP01. Koordynatora Zigbee nie kupujemy, dopóki nie pojawi się urządzenie, które go wymaga",
       "RACK",
-      "P4 F",
+      "P-290",
       ""
     ],
     "LAN01": [
@@ -4182,10 +4168,10 @@
       "IO1.DI12",
       "— (SELV 24 V z PS24)",
       "C386",
-      "Czujnik ruchu kierunkowy 24 V w stropie (nie-alarmowy), pole na podłogę przy boku łóżka / kanapy",
+      "Czujnik ruchu SATEL AQUA S 24 V na uchwycie, soczewka kurtynowa, pole zwrócone na podłogę: podłoga przy boku kanapy → LN01. Nie należy do alarmu",
       "RPral",
       "Gabinet 1.04 rev. 4 / Bramka 3",
-      "—"
+      "Styk NC, impuls 2 s: ruch = styk rozwarty"
     ],
     "GN8a": [
       "1.04",
@@ -4238,10 +4224,24 @@
       "Z42",
       "— (SATEL)",
       "C476",
-      "Czujka dymu optyczna nad wnęką drukarki (≥ 1 m od nawiewu, ≥ 0,5 m od ścian i oprawy)",
+      "Czujka dymu optyczna nad wnęką drukarki (≥ 1 m od nawiewu, ≥ 0,5 m od ścian i oprawy) • Czujka SATEL TSD-1, tryb dym",
       "SATEL",
       "Gabinet 1.04 rev. 4 / Bramka 3",
       "Czujka 4-przewodowa z pamięcią alarmu; linia pożarowa 24 h; Z42 do potwierdzenia"
+    ],
+    "DET10": [
+      "1.07",
+      "T",
+      14920,
+      -13320,
+      2800,
+      "Z56",
+      "— (SATEL)",
+      "C491",
+      "Czujka dymu SATEL TSD-1, tryb dym, w osi lamp SM1, w połowie między SM1b i SM1c",
+      "SATEL",
+      "P-291",
+      "Czujka 4-przewodowa z pamięcią alarmu; linia pożarowa 24 h"
     ],
     "PG2": [
       "1.14",

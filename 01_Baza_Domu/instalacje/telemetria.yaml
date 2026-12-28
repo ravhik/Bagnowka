@@ -8,7 +8,7 @@ zasady:
   - "Nie dokładamy czujnika bez automatyzacji, która go używa."
 max_urzadzen_na_modul: 4      # producent testował 5: https://boneio.eu/pl/docs/esp/products/esp_32_10/hardware-installation
 max_magistrala_m: 30         # limit producenta: https://cdn.boneio.eu/manuals/esp32_cover_cover_mix_EN.pdf, s. 8 (v2025/01)
-dlugosci_m: {LS01: 11, TH03: 23, TH02: 12, TH08: 11, LS02: 3, TH01: 6, RH05: 9, LS03: 5, TH04: 9}      # Kable.csv rev2; C475 z IE-1.04; C038 szacunek; C297-M z rzutu, LS01 w garażu (P-283)
+dlugosci_m: {LS01: 11, TH03: 23, TH02: 12, TH08: 11, LS02: 3, TH01: 6, RH05: 9, LS03: 5, TH04: 9, RH06: 9}      # Kable.csv rev2; C475 z IE-1.04; C038 szacunek; C297-M z rzutu, LS01 w garażu (P-283)
 usuniete: [RG/GW, R-AUT/GW, RPral/GW, RP1/GW]
 rs485:                         # moduł: {urządzenie: [kabel, pomiar, użycie]}; odczyt co 30 s, LM01 co 1 s (założenie)
   RG/IO2:                      # brak odczytu LM01 przez 5 s = odłączenie odbiorników, więc usterka kabla LS01 nie usuwa ochrony 22 kW
@@ -24,6 +24,8 @@ rs485:                         # moduł: {urządzenie: [kabel, pomiar, użycie]}
     LS02: [C430, "temperatury NTC (tM-TH8)", "regulacja stref lokalnie, podgląd w HA"]
     TH01: [C283, "RH, T pralni", "wentylacja przy suszeniu"]
     RH05: [C038, "RH, T łazienki", "wentylacja po prysznicu"]
+  RP1/IO1:                     # P-296: na IO2 z LS03 i TH04 byłoby 37 m
+    RH06: [C499, "RH, T łazienki poddasza", "wentylacja po kąpieli"]
   RP1/IO2:
     LS03: [C431, "temperatury NTC (tM-TH8)", "regulacja stref lokalnie, podgląd w HA"]
     TH04: [C286, "RH, T siłowni", "punkt rosy; bez CO₂ (P-285)"]
@@ -31,7 +33,7 @@ lan:                           # odczyt przez HA; awaria HA nie zatrzymuje urzą
   HV01: "pompa ciepła NIBE S1156-13, Modbus TCP"
   W10: "falownik i magazyn"
   W8: "ładowarka auta; blokada W8-EN pozostaje przewodowo z RG/IO2.DO06"
-  SAT01: "SATEL przez ETHM-1 Plus, tylko odczyt"
+  SAT01: "SATEL przez ETHM-1 Plus: odczyt oraz uzbrajanie i rozbrajanie z kodem z panelu HA1 (P-293)"
 analogowe:
   SZ: {modul: RG/IO1, wejscie: "ADC 0–10 V", kabel: C314, uwaga: "zamówić przetwornik 0–10 V; próg 80 % nadal na DI06"}
 impulsowe:
@@ -66,16 +68,35 @@ regulacja:                     # program w boneIO, działa bez HA i sieci; progi
   - "Z1–Z3 z LS01 wg średniej TS08 i TS09; gdy jeden zawiedzie, działa drugi."
   - "Wyjścia włączane kolejno co 1 s, żeby prąd rozruchowy nie przeciążył zasilacza. Raz w tygodniu ruch każdego zaworu."
   - "Zanik sterownika albo zasilania: siłowniki NO otwarte, dom grzeje bez regulacji pokojowej. Chłodzenie blokuje osobno tor SK."
+komfort_podlogi:               # P-297, decyzja inwestora 28.12.2026: płytki zawsze przyjemnie ciepłe; działa w sezonie grzewczym
+  strefy:                      # czujnik: [strefa, najniższa temperatura podłogi °C, dopuszczalny nadmiar w pokoju K]; wartości to założenia do nastawienia
+    TP01: [LS01.Z5, 24, 1.0]   # wiatrołap 1.01 i garderoba wejściowa 1.12 mają wspólną pętlę CO01.06
+    TP04: [LS01.Z2, 24, 1.0]   # jadalnia
+    TP05: [LS01.Z3, 24, 1.0]   # kuchnia
+    TP07: [LS02.Z6, 24, 1.0]   # pralnia
+    TP02: [LS02.Z2, 27, 2.0]   # łazienka 1.05
+    TP03: [LS02.Z4, 26, 2.0]   # WC 1.08
+    TP06: [LS03.Z2, 27, 2.0]   # łazienka 2.03
+  dzialanie: "podłoga poniżej progu: strefa otwarta, także gdy pokój ma już swoją temperaturę; zamyka się przy progu + 1 K albo po przekroczeniu nadmiaru w pokoju"
+  granica: "podłoga najwyżej 29 °C, w łazienkach 33 °C (PN-EN 1264); brak pomiaru podłogi = zwykła regulacja z pokoju"
+  lato: "pompa chłodzi albo grzeje cały dom, więc latem podłogi nie da się dogrzewać; łazienki i pralnia nie są wtedy chłodzone, więc zostają w temperaturze pokoju"
+alarm:                         # P-293: jedyny manipulator MAN01 w szafie wiatrołapu
+  panel: "HA1: uzbrojenie pełne, nocne i rozbrojenie zawsze z kodem; kod sprawdza centrala, HA go nie zapisuje"
+  noc: "uzbrojone okna, drzwi, zbicie szkła, PIR01, PIR03, PIR04, PIR05; wolne hole PIR02, PIR06, PIR07"
+  poza_domem: "wszystkie czujki; robot sprzątający i napędy zasłon N6, N8 stoją"
+  pozar: "syreny, powiadomienie, stop rekuperatora, światło na drogach wyjścia"
+  czad: "syreny, powiadomienie, rekuperator pracuje dalej"
+  awaria_HA: "MAN01, aplikacja INTEGRA CONTROL, moduł LTE; czujki, syreny i zawór wody działają bez HA"
 nieuzywane: {WS01: "stacja pogodowa niekupowana (P-285); kabel C329 zostaje z zapasem na dachu", TS02: "kabel C424 zostaje na zaciskach LS02; brak wolnego wejścia i automatyzacji", C432: "zapotrzebowanie do pompy: rezerwa, pompa pracuje wg własnej krzywej"}
 automatyzacje:
   lokalnie:
     - "ruch → światło; wiatr WS02 → żaluzje w górę; LM01 → odłączanie odbiorników; zalanie → W7; pożar → stop rekuperatora"
   home_assistant:
-    - {gdy: "CO₂ > 1000 ppm albo RH łazienki > 65 % lub skok > 8 %", to: "Wietrzenie, stop z histerezą", bez_HA: "klawisz KL25.k4"}
+    - {gdy: "CO₂ > 1000 ppm albo RH w 1.05 lub 2.03 > 65 % lub skok > 8 %", to: "Wietrzenie, stop z histerezą", bez_HA: "klawisz KL25.k4"}
     - {gdy: "słońce (pora dnia i moc PV) i T wewn. > 24 °C", to: "żaluzje w dół od strony słońca", bez_HA: "klawisze"}
     - {gdy: "nadwyżka PV", to: "auto, potem ciepła woda", bez_HA: "praca wg nastaw urządzeń"}
     - {gdy: "prognoza deszczu lub mokry grunt", to: "bez podlewania", bez_HA: "GRUNT blokuje lokalnie"}
-    - {gdy: "scena Wyjście", to: "lista otwartych okien, światła wyłączone", bez_HA: "manipulator SATEL pokazuje okna"}
+    - {gdy: "scena Wyjście", to: "lista otwartych okien, światła wyłączone", bez_HA: "manipulator MAN01 pokazuje okna"}
     - {gdy: "pobór wody bez przerwy 2 h w nocy", to: "powiadomienie", bez_HA: "czujki zalania i W7"}
-nie_kupujemy: ["liczniki każdego obwodu", "CO₂ w 2.02, 2.04, 2.05 (możliwe później przez Zigbee ZB01)", "osobna baza danych i Grafana", "LM-B: wstrzymany do sprawdzenia, czy falownik podaje moc szyny B"]
+nie_kupujemy: ["liczniki każdego obwodu", "CO₂ w 2.02, 2.04, 2.05", "koordynator Zigbee ZB01 (zostaje kabel)", "panel PN5 (zostaje kabel)", "czujnik ruchu w siłowni", "osobna baza danych i Grafana", "LM-B: wstrzymany do sprawdzenia, czy falownik podaje moc szyny B"]
 do_sprawdzenia: ["typ siłownika NO 24 V do wybranych rozdzielaczy", "stan styku CF-DS po zaniku zasilania; jeśli pozostaje zamknięty, dodać przekaźnik kontroli 24 V", "wolna para w C190 i C447", "czy falownik wymaga własnego licznika na osobnej magistrali", "wersja płytki boneIO (Modbus GPIO14/15 w konfiguracji producenta v0.7)", "czy ramka Simon 55 Line przyjmuje wkład 55 × 55 czujnika CO₂ (próba na sztuce)"]

@@ -144,10 +144,10 @@ def plan(x,y,off=0,mode='f'):
         circ(off+u,v,63,'S-WENTYLACJA',ink)
         for k,dx,dy in [('CZ5',140,140),('DET02',150,-120),('PG1',170,-60),('PG2',-155,138),
                         ('GN32',330,40),('ZA06',115,130),('ZA08',120,-140),('W20',-110,210),
-                        ('UP-RG',-40,150),('MAN02',220,-130),('HV01',-100,-127)]:
+                        ('UP-RG',-40,150),('HV01',-100,-127)]:
             point(k,off,dx,dy)
         for k,p in P.items():
-            if p[0]=='1.14' and k!='CAM06' and k not in (*GARAZ,'CZ5','DET02','PG1','PG2','GN32','ZA06','ZA08','W20','UP-RG','MAN02','HV01'):point(k,off)
+            if p[0]=='1.14' and k!='CAM06' and k not in (*GARAZ,'CZ5','DET02','PG1','PG2','GN32','ZA06','ZA08','W20','UP-RG','HV01'):point(k,off)
     if mode in ('f','e','s'):
         u,v=WM['xy']
         circ(u+off,v,82,'S-WENTYLACJA')
@@ -158,7 +158,7 @@ def plan(x,y,off=0,mode='f'):
         for k,dx,dy in [('CZ5',170,90),('DET02',-30,-150),('PG1',170,-100),('PG2',-170,-130),
             ('HV01',176,89),('PC-AUT',146,-115),('GN30',-55,-226),('GN31',-155,-200),('W5',-46,-253),('W6',-83,-95),('ZA08',140,180),
             ('ZA06',-65,145),('W7',130,85),('DOL',-160,-72),('WM',-140,-120),
-            ('AC-T',-152,180),('GN32',225,130),('MAN02',225,-80),('W20',-80,113),('ISP01',165,-146)]:
+            ('AC-T',-152,180),('GN32',225,130),('W20',-80,113),('ISP01',165,-146)]:
             point(k,off,dx,dy)
         dim([135,P['CZ5'][2],P['DET02'][2],P['PG1'][2],3585],-6460,-6660)
         dim([135,P['PG2'][2],2485,3585],-9870,-9680)
@@ -258,7 +258,6 @@ def view(x,y,off,face):
             text(m,(z+Z)/2,'SAT+KD',2.0)
             text(u+55,980,'GN32',1.8)
             text(m,840,'Ł-T1',1.8)
-            text(v-45,980,'MAN02',1.8)
         elif k=='RG':
             n_rows=len(din)//2
             col_w=(v-u)/2
@@ -356,7 +355,7 @@ def electric():
       'W5 • B1 / RG-Q31, C116 5×4. W6 • N / RG-Q05, C117 5×2,5. PC-AUT i LS01 (w garażu) • B1 / RA-Q10. W6 zostawić bez napięcia w RG. Wymagana blokada grzałki PC na EPS.',
       'GN30 • RA IO1.DO25 przez odpowiedni stopień. GN31 stałe. GN32 serwis. PG1 • CZ5 / RA IO1.DI10 → DO05. PG2 • Ł-T1 ręcznie. Bez zależności od HA i sieci LAN.',
       'T1-QT i T1-QA • osobne odpływy N dla chłodu i audio. W20 • tylko IT na UPS. Oznakować wszystkie źródła i odłączenia, także zasilanie z baterii. Zasilanie i SELV oddzielnie.',
-      'SAT • 128 Plus + 7 INT-E, osobno INT-ORS, KD, ETHM-1 Plus. Z29 dym, Z39 i Z41 woda. W7 sprzętowo przez interfejs. Alarm bez HA. Wymagany test W7 i syreny równocześnie.',
+      'SAT • 128 Plus + 8 INT-E, osobno INT-ORS, KD, ETHM-1 Plus. Z29 dym, Z39 i Z41 woda. W7 sprzętowo przez interfejs. Alarm bez HA. Wymagany test W7 i syreny równocześnie.',
       'T01 • energia i sygnały osobno na +2700 do T02 po WK. OC i TD • B12 do RG IO2.DI09/10, alarm niezależny. Osprzęt na północy pod osłoną, IP do potwierdzenia po montażu.']):
         paragraph(302,208-38*j,t)
     title(572,549,'05    RACK   /   22U (600×600×1120), szyny od dołu')

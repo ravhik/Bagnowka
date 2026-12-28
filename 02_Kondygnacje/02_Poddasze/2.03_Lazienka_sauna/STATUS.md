@@ -49,3 +49,7 @@ Do potwierdzenia przed zamówieniem: karta wanny i jej wnętrza, wymiary stelaż
 ## Zmiana · 28.12.2026 (P-284)
 
 - Nowy LED nad prysznicem `ŁP2.03.09`, dwuklik trzeciego klawisza KL18. Zasilacze lustra, wnęki i sauny w szafce U3, dostęp po wyjęciu szuflady. Zmieniony arkusz: `IE-2.03`.
+
+## Alarm i czujniki · 28.12.2026
+
+- Czujnik wilgotności RH06 przy wywiewie, wietrzenie po kąpieli (P-296). Panel PN5 niekupowany, zostaje kabel (P-290).

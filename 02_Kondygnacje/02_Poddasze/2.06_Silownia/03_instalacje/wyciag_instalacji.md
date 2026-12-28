@@ -4,10 +4,11 @@ Wygenerowano z danych pokoju i PW IS. Propozycja do uzgodnień. X/Y w mm od osi 
 
 ## Elektryka, automatyka i teletechnika
 
-KL23 • k1 Si1a+Si1b, k2 PDLC. Ciąg Si1a biegnie bez przerw od drzwi przez całą salę; Si1b doświetla strefę ciężarów przy lustrze (razem 12 × GU10, bez Si1c). CZ-PD6 w osi kalenicy. GN43 za bieżnią, GN66 obok ATX.
+KL23 • k1 Si1a+Si1b, k2 PDLC. Ciąg Si1a biegnie bez przerw od drzwi przez całą salę; Si1b doświetla strefę ciężarów przy lustrze (razem 12 × GU10, bez Si1c). GN43 za bieżnią, GN66 obok ATX.
 
 | ID | X | Y | H | Obwód | Sterowanie | Kabel | Typ | Baza m | Funkcja |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| KT18 | 12350 | -17270 | 1700 | — (SATEL) | Z61 | C497 | YTKSY 2×2×0,5 | 28 | Kontaktron S-3 w skrzydle otwieranym O9 |
 | Si1a | 12830 | -13950 | 2650 | RP1-Q03 | IO2.DO05 | C176 | YDYp 3×1,5 | 12 | SLV 1F • 7 × GU10 7 W • jeden ciąg od drzwi przez całą długość sali (5,40 m) |
 | Si1b | 14050 | -14925 | 2650 | RP1-Q03 | IO2.DO05 | C177 | YDYp 3×1,5 | 5 | SLV 1F • 5 × GU10 7 W • równoległy ciąg nad strefą ciężarów przy lustrze (3,45 m) |
 | KL23 | 11700 | -10947 | 1100 | — (SELV 24 V z PS24) | k1→IO2.DI06; k2→IO2.DI07 | C182 | U/UTP Cat.6 | 7 | Stacja 2-klaw.: k1 Si1, k2 PDLC W18 |
@@ -26,12 +27,12 @@ KL23 • k1 Si1a+Si1b, k2 PDLC. Ciąg Si1a biegnie bez przerw od drzwi przez ca�
 | HD03 | 13650 | -17155 | 1450 | — | przepust ekran ↔ wylot pod TV | C219 | Peszel Ø50 z pilotem | 3 | Przepust TV za ekranem T15 |
 | AU08 | 13150 | -15850 | 2650 | — | wzmacniacz strefowy AUDIO-2.07 | C234 | OFC 2×1,5 | 11 | Głośnik, strefa 5, lewy. |
 | AU09 | 13750 | -15850 | 2650 | — | wzmacniacz strefowy AUDIO-2.07 | C235 | OFC 2×1,5 | 17 | Głośnik, strefa 5, prawy. |
-| CZ-PD6 | 13450 | -13150 | 2650 | PS24 • rezerwa | IO2.DI16 | PD2-CZ-PD6 | 24 V do doboru | pomiar | Obecność trening |
 
 ## Zmiany położenia wobec PD09
 
 | ID | PD09 XYZ | PD10 XYZ | Powód |
 | --- | --- | --- | --- |
+| KT18 | nowy | [12350, -17270, 1700] | Część stała bez czujnika; szyba w polu PIR07 po wyjściu na hol (P-289). |
 | Si1a | [12710, -11920, 2650] | [12830, -13950, 2650] | Jeden ciąg szynowy od drzwi do strefy TV/piłkarzyków (zastępuje Si1a i Si1c). |
 | Si1b | [14050, -15000, 2650] | [14050, -14925, 2650] | Doświetlenie wschodniej strefy ciężarów przy lustrze T16; wyrównany końcem z Si1a. |
 | KL23 | [11700, -10947, 1050] | [11700, -10947, 1100] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
@@ -44,7 +45,6 @@ KL23 • k1 Si1a+Si1b, k2 PDLC. Ciąg Si1a biegnie bez przerw od drzwi przez ca�
 | HD03 | [13950, -17155, 1450] | [13650, -17155, 1450] | Dopasowane do nowej pozycji TV T15 obok okna O9. |
 | AU08 | [13160, -15800, 2650] | [13150, -15850, 2650] | Para przy osi TV, po wewnętrznej stronie szyn. Sprawdzić średnicę i kierunkowość. |
 | AU09 | [13740, -15800, 2650] | [13750, -15850, 2650] | Kanał wschodni symetryczny względem kalenicy, wewnątrz Si1b/c. |
-| CZ-PD6 | [12835, -13150, 2650] | [13450, -13150, 2650] | Przesunięta na oś kalenicy (600 mm od obu szyn Si1a/Si1b, 750 mm od N-2.06), aby ciąg Si1a biegł nieprzerwanie od drzwi. |
 
 ## Oświetlenie podstawowe i lustro
 

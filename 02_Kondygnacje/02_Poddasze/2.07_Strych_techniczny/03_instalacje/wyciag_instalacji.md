@@ -15,7 +15,7 @@ KL14 i CZ6 do PG2. Ręczne włączenie ma priorytet na czas serwisu. GN46 dedyko
 | PG2a | 4625 | -11420 | 1735 | RP1-Q03 | IO2.DO06 | C359 | YDYp 3×1,5 | 3 | Oprawa natynkowa przy wejściu, przed centralą |
 | PG2c | 8625 | -11420 | 1735 | RP1-Q03 | IO2.DO06 | C360 | YDYp 3×1,5 | 3 | Oprawa natynkowa na skosie przed CO03 |
 | KL14 | 5240 | -10797 | 1100 | — (SELV 24 V z PS24) | k1→IO2.DI01 | C141 | U/UTP Cat.6 | 6 | Przycisk 1-klaw.: PG2 |
-| CZ6 | 5625 | -11420 | 1735 | — (SELV 24 V z PS24) | IO2.DI08 | C186 | U/UTP Cat.6 | 7 | Czujnik obecności PIR/HF 24 V DC, wyjście NO → PG2 |
+| CZ6 | 5625 | -11420 | 1735 | — (SELV 24 V z PS24) | IO2.DI08 | C186 | U/UTP Cat.6 | 7 | SATEL AQUA Ring S 24 V • sufitowa Ø97 × 29 → PG2, styk NC, impuls 2 s |
 | GN47 | 5870 | -10947 | 1050 | RP1-Q04 | — | C192 | YDYp 3×2,5 | 5 | Ładowanie VAC i rezerwa obok bazy. Wspólna trasa C192. |
 | GN49 | 7380 | -10947 | 1050 | RP1-Q04 | — | C197 | YDYp 3×2,5 | 5 | Gniazdo serwisowe przy AHU i CO03 |
 | GN65 | 5941 | -10947 | 1050 | RP1-Q04 | — | C402 | YDYp 3×2,5 | 5 | Gniazdo serwisowe magazynku (zachód) |
@@ -25,7 +25,7 @@ KL14 i CZ6 do PG2. Ręczne włączenie ma priorytet na czas serwisu. GN46 dedyko
 | CO03 | 9180 | -11920 | 610 | — | siłowniki ← RP1/IO2.DO17-23 (C299-S) | PD6-CO | — | — | Rozdzielacz 13 obwodów, przepływomierze 0–2,5 l/min, siłowniki NO 24 V na każdej pętli strefy |
 | C431 | 9180 | -12050 | 900 | — | RP1/IO2 RS-485 | C431 | U/UTP Cat.6 | 5 | Magistrala RS-485 LS03 ↔ RP1/IO2 |
 | HV02 | 3900 | -10947 | 1120 | — | STOP ← SATEL OUT5 (C433); WIETRZENIE ← R-AUT/IO1.DO15 (C483) | C301 C433 C483 | U/UTP Cat.6 | 8 | Rekuperator AHU: wejście STOP (pożar/kominek) + puszka Option Box z wejściem przełącznika (styk bez napięcia, przewód do 30 m); C301 rezerwa pod ComfoConnect PRO (P-280) |
-| DET08 | 7625 | -11420 | 1735 | — (SATEL) | Z48 | C439 | YTDY 6×0,5 | 14 | Czujka ciepła klasy A2 4-przewodowa — magazynek / serwis 2.07; uzasadnienie: urządzenia AHU, transformator PDLC i wzmacniacz audio w pomieszczeniu bez stałego pobytu (czujka ciepła — mniej fałszywych alarmów od kurzu) [rev2] • identyfikować przez PD/DET08 |
+| DET08 | 7625 | -11420 | 1735 | — (SATEL) | Z48 | C439 | YTDY 6×0,5 | 14 | Czujka SATEL TSD-1, tryb ciepło, 4-przewodowa — magazynek / serwis 2.07; uzasadnienie: urządzenia AHU, transformator PDLC i wzmacniacz audio w pomieszczeniu bez stałego pobytu (czujka ciepła — mniej fałszywych alarmów od kurzu) [rev2] • identyfikować przez PD/DET08 |
 | GN87 | 5799 | -10947 | 1050 | RP1-Q04 | stałe | C192 | YDYp 3×2,5 | pomiar | Ładowanie VAC i rezerwa obok bazy. Wspólna trasa C192. |
 | TS18 | 5240 | -10947 | 1500 | — (24 V z LS) | → LS03 strefa Z7 (sterujący, tylko grzanie) | PD2-TS18 | YTKSY 2×2×0,8 | pomiar | Czujnik temperatury strychu, strefa LS03.Z7 (pętla CO03.14), nastawa 16 °C, chłodzenie zablokowane na stałe |
 

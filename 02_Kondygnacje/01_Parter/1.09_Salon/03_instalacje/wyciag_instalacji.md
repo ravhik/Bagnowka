@@ -2,11 +2,12 @@
 
 > Wygenerowano automatycznie przez `scal_dom.py` z centralnej bazy domu (`01_Baza_Domu/instalacje/`). **Nie edytuj tego pliku ręcznie.**
 
-## 1. Elektryka, oświetlenie i Smart Home (26 punktów)
+## 1. Elektryka, oświetlenie i Smart Home (27 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
 | `CAM05` | T | 9030, -17660, 2800 | SUFIT | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, taras i ogród. |
-| `DET06` | T | 10900, -14050, 2800 | SUFIT | SATEL | — (SATEL) / Z33 | Z33 przy kominku. Odległość od obrysu wkładu w rzucie ≥ 1500 mm, typ i pozycja wg instrukcji czujki do weryfikacji. |
+| `DET06` | T | 10300, -15000, 2800 | SUFIT | SATEL | — (SATEL) / Z33 | Czujka dymu SATEL TSD-1, tryb dym, w osi lamp S1a, 2,7 m od wkładu |
+| `DET14` | T | 9275, -13335, 1500 | E | SATEL | — (SATEL) / Z60 | Czujka czadu SATEL DG-1 CO w osi nad klawiszami KL24, wysokość 1,5 m wg karty |
 | `GN14` | G | 13445, -14670, 300 | W | R-AUT | RA-Q04 / — | RTV: 4 × 2P+Z (ramka 4×) w szafce RTV |
 | `GN15` | G | 13445, -15350, 1200 | W | R-AUT | RA-Q04 / — | RTV: 2 × 2P+Z za ekranem |
 | `GN16` | G | 9275, -13467, 300 | E | R-AUT | RA-Q05 / — | Gniazda przy sofie: 2 × 2P+Z |
@@ -20,7 +21,7 @@
 | `LAN03` | T | 13445, -15200, 300 | W | RACK | — / SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby) | Dwa porty RTV w strefie serwisowej, poza osią przegrody. |
 | `N5` | K | 12880, -17260, 2300 | N | R-AUT | RA-Q06 / IO1.DO17 ZAŁ / DO18 KIER | Żaluzja fasadowa przeszklenie salonu, 230 V |
 | `N6` | K | 10030, -17060, 2300 | N | R-AUT | RA-Q06 / IO1.DO19 ZAŁ / DO20 KIER | Karnisz elektryczny salonu, 230 V |
-| `PIR03` | T | 13445, -12713, 2400 | W | SATEL | — (SATEL) / Z24 | SW18 przy kominku, 100 mm od lica. Oś ukośnie na zachód ku przejściu, sprawdzić maskowanie O5, wpływ ciepła i nawiewu. |
+| `PIR03` | T | 13445, -17000, 2400 | W | SATEL | — (SATEL) / Z24 | Czujka ruchu SATEL GREY Plus (podczerwień i mikrofala) w narożniku SW18 przy oknie O5, 4,4 m od kominka. Oś 45° na stół w jadalni, okno poza polem |
 | `S1a` | L | 11120, -15000, 2800 | SUFIT | R-AUT | RA-Q01 / DIM1.O1 (S1) | Oś owalu, tuba natynkowa z przesłoną, 24°. |
 | `S1b` | L | 12490, -12900, 2800 | SUFIT | R-AUT | RA-Q01 / DIM1.O1 (S1) | Akcent na spiek kominka, wiązka 20° w stronę ściany, poza szybą. |
 | `S2a` | L | 12300, -14210, 2800 | SUFIT | R-AUT | RA-Q01 / DIM2.O2 (S2) | Przejście przy RTV, optyka 36° cofnięta w matowej tulei. Wyłączona podczas filmu. |

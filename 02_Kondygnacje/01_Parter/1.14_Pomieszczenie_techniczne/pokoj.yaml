@@ -105,10 +105,10 @@ technika_t1:
     - [17, 1, 'PP49–72', 180]
     - [18, 1, 'SW-B • LAN 48', 440]
     - [19, 1, 'PP25–48', 180]
-    - [20, 1, 'SW-A • PoE+ 48', 400]
+    - [20, 1, 'SW-A • PoE+ 24', 400]
     - [21, 1, 'PP01–24', 180]
     - [22, 1, 'Półka Router / firewall + HA-SRV mini-PC + FO/ONT', 350]
-  rack: {U: 22, cokół: 60, front: 50, front_U1_4: 40, tyl: 100, tyl_UPS: 140, poe_W: 600, sw_a: 48, sw_b: 48, pp: 3, porty_pp: 24}
+  rack: {U: 22, cokół: 60, front: 50, front_U1_4: 40, tyl: 100, tyl_UPS: 140, poe_W: 400, sw_a: 24, sw_b: 48, pp: 3, porty_pp: 24}
   # Bilans 576 M (2 pola × 12 rzędów × 24 M, wys. 1950 mm — bez drabiny, gł. 280 mm).
   # Usunięto duplikaty po połączeniu RG + R-AUT: RG/IO3 scalony w RG/IO1+IO2 (>53% rezerwy!), 1 wspólny SW-DIN; bramka GW usunięta w P-280, jej miejsce na szynie to rezerwa.
   rg_t1b:
@@ -212,22 +212,63 @@ technika_t1:
   kamery: {liczba: 7, Mbps: 4, dni: 30, narzut: 1.2}
   satel:
     centrala: 128
-    ekspandery: 7
+    ekspandery: 8
     kaseta:
       E01: [20, 17, 80, 57]
       E02: [125, 17, 80, 57]
       E03: [230, 17, 80, 57]
-      ORS: [98, 102, 122, 93]
+      ORS: [20, 102, 122, 93]
+      E08: [162, 102, 80, 57]
       E04: [20, 223, 80, 57]
       E05: [125, 223, 80, 57]
       E06: [230, 223, 80, 57]
       E07: [20, 308, 80, 57]
       ETHM: [153, 308, 140, 68]
+    usuniete: [Z46, Z51]            # P-290: skrzynka na listy, druga krańcówka bramy
+    zmienione:                      # P-288, P-289, P-291: opis zamiast E13.2
+      Z02: 'Czujka zbicia szkła INDIGO, okno stałe pralni'
+      Z06: 'Czujka zbicia szkła INDIGO, okno stałe garderoby'
+      Z10: 'Czujka zbicia szkła INDIGO, okno stałe kuchni'
+      Z22: 'Czujka ruchu SLIM-PIR, wiatrołap'
+      Z23: 'Czujka ruchu sufitowa AQUA Ring, hol 1.02'
+      Z24: 'Czujka ruchu GREY Plus, salon, narożnik przy oknie O5'
+      Z25: 'Czujka ruchu GREY Plus, jadalnia i kuchnia'
+      Z26: 'Czujka ruchu GREY Plus, garaż'
+      Z27: 'Czujka ruchu sufitowa AQUA Ring, hol 2.01 zachód'
+      Z45: 'Czujka ruchu sufitowa AQUA Ring, hol 2.01 wschód'
+      Z28: 'Czujka ciepła TSD-1, garaż'
+      Z29: 'Czujka dymu TSD-1, pom. techniczne'
+      Z30: 'Czujka ciepła TSD-1, spiżarnia'
+      Z31: 'Czujka ciepła TSD-1, kuchnia'
+      Z32: 'Czujka dymu TSD-1, hol 2.01'
+      Z33: 'Czujka dymu TSD-1, salon, bez czadu'
+      Z47: 'Czujka dymu TSD-1, hol 1.02'
+      Z48: 'Czujka ciepła TSD-1, strych 2.07'
+    odbiory:                        # [szt., prąd gotowości mA, maks. mA, linia lub miejsce]; karty SATEL, 28.12.2026
+      SLIM-PIR: [1, 8, 23, PIR01]
+      GREY Plus: [3, 15, 18, 'PIR03, PIR04, PIR05']
+      AQUA Ring: [3, 10, 12, 'PIR02, PIR06, PIR07']
+      INDIGO: [3, 12.5, 15, 'KT02, KT06, KT10']
+      TSD-1: [13, 0.25, 24, 'DET01–DET13']
+      DG-1 CO: [1, 7, 16, DET14]
+      FD-1: [8, 2.5, 4, ZA01–ZA08]
+      INT-KLCD: [1, 17, 101, MAN01]
+      INT-GSM LTE: [1, 135, 430, obudowa centrali]
+      SPW-100: [2, 0, 320, 'SY02, SY03']
+      SP-4006 R: [1, 0, 0, 'SY01, dźwięk z własnego akumulatora; prąd ładowania wg karty']
     zasilanie: {bateria_Ah: 17, udzial: 0.8, h: 12, alarm_h: 0.25, alarm_A: 2, limit_A: 2}
     wyjscia_w7: [7, 8]
     syrena: [1, 2]
     pir: [4, 6, 9]
     dodatkowe:
+      Z42: [DET09, 'C476 YTDY 6×0,5', 'Czujka dymu TSD-1, gabinet 1.04 (P-271)']
+      Z56: [DET10, 'C491 YTDY 6×0,5', 'Czujka dymu TSD-1, sypialnia 1.07 (P-291)']
+      Z57: [DET11, 'C492 YTDY 6×0,5', 'Czujka dymu TSD-1, pokój córki 2.02 (P-291)']
+      Z58: [DET12, 'C493 YTDY 6×0,5', 'Czujka dymu TSD-1, pokój syna 2.04 (P-291)']
+      Z59: [DET13, 'C494 YTDY 6×0,5', 'Czujka dymu TSD-1, pokój syna 2.05 (P-291)']
+      Z60: [DET14, 'C495 YTDY 6×0,5', 'Czujka czadu DG-1 CO, salon 1.09 (P-291)']
+      Z61: [KT18, 'C497 YTKSY 2×2×0,5', 'Kontaktron S-3, okno O9 w 2.06 (P-289)']
+      Z62: [KT19, 'C498 YTKSY 2×2×0,5', 'Kontaktron S-3, okno O8 w holu 2.01 (P-289)']
       Z52: [TMP-M, T1-05a, Sabotaż obudowy centrali]
       Z53: [TMP-E, T1-05b, Sabotaż kasety INT-E / INT-ORS]
       Z54: [TMP-KD, T1-05c, Sabotaż obudowy kontroli dostępu]

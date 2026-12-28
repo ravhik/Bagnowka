@@ -8,6 +8,7 @@ KL15.1 K6 • KL15.2 KN1+KN2. PIR06 i PIR07 wieczorem włączają K6 na 40 % na 
 
 | ID | X | Y | H | Obwód | Sterowanie | Kabel | Typ | Baza m | Funkcja |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| KT19 | 2670 | -9485 | 2130 | — (SATEL) | Z62 | C498 | YTKSY 2×2×0,5 | 13 | Kontaktron S-3 w skrzydle uchylnym O8 |
 | K6a | 4000 | -9980 | 2500 | RP1-Q01 | IO1.DO01 → DM1.1 | C137 | YDYp 3×1,5 | 9 | Hol • oś K6, punkt 1 z 6 |
 | K6b | 5800 | -9980 | 2500 | RP1-Q01 | IO1.DO01 → DM1.1 | C365 | YDYp 3×1,5 | 8 | Hol • oś K6, punkt 2 z 6 |
 | K6c | 7600 | -9980 | 2500 | RP1-Q01 | IO1.DO01 → DM1.1 | C138 | YDYp 3×1,5 | 3 | Hol • oś K6, punkt 3 z 6 |
@@ -20,10 +21,10 @@ KL15.1 K6 • KL15.2 KN1+KN2. PIR06 i PIR07 wieczorem włączają K6 na 40 % na 
 | GN63 | 3850 | -10797 | 300 | RP1-Q04 | — | C400 | YDYp 3×2,5 | 10 | Przy siedzisku: 2P+Z i 2P+Z z USB-C PD 30 W |
 | GN64 | 3800 | -8574 | 300 | RP1-Q04 | — | C401 | YDYp 3×2,5 | 3 | Podwójne gniazdo holu (strona 2.02) |
 | TS11 | 5560 | -10797 | 1500 | — (24 V z LS) | → LS03 strefa Z6 (sterujący) | C429 | YTKSY 2×2×0,8 | 7 | Czujnik temperatury ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z6 (2.01, pętla CO03.01) |
-| PIR06 | 5400 | -9310 | 2500 | — (SATEL) | Z27 → INT-ORS • IO1.DI10 | C263 | YTDY 6×0,5 | 13 | Mini PIR alarmowy wpuszczany w sufit. Zachodni odcinek holu. |
-| PIR07 | 12000 | -9260 | 2500 | — (SATEL) | Z45 → INT-ORS • IO1.DI11 | C384 | YTDY 6×0,5 | 20 | Mini PIR alarmowy wpuszczany, wschodni odcinek holu. Niezależne wejście SATEL. |
-| DET05 | 8500 | -9950 | 2500 | — (SATEL) | Z32 | C268 | YTDY 6×0,5 | 17 | Czujka dymu optyczna, hol piętra, sufit |
-| SY02 | 5820 | -10780 | 2105 | — (SATEL) | OUT3 | C295 | YTDY 6×0,5 | 15 | Sygnalizator wewnętrzny. Lokalizacja do uzgodnienia. |
+| PIR06 | 5400 | -9310 | 2500 | — (SATEL) | Z27 → INT-ORS • IO1.DI10 | C263 | YTDY 6×0,5 | 13 | Czujka ruchu sufitowa SATEL AQUA Ring Ø97 × 29. Zachodni odcinek holu. |
+| PIR07 | 12000 | -9260 | 2500 | — (SATEL) | Z45 → INT-ORS • IO1.DI11 | C384 | YTDY 6×0,5 | 20 | Czujka ruchu sufitowa SATEL AQUA Ring Ø97 × 29, wschodni odcinek holu. Niezależne wejście SATEL. |
+| DET05 | 8500 | -9950 | 2500 | — (SATEL) | Z32 | C268 | YTDY 6×0,5 | 17 | Czujka dymu SATEL TSD-1, tryb dym, hol piętra, sufit |
+| SY02 | 12100 | -9980 | 2500 | — (SATEL) | OUT3 | C295 | YTDY 6×0,5 | 22 | Syrena wewnętrzna SATEL SPW-100 schowana w suficie między jętkami, pod nią biała płytka perforowana 180 × 180 w licu na magnesach |
 | AP03 | 10300 | -10000 | 2500 | — | SW-A PoE+; VLAN 10/20/30/50 (trunk) | C200 | U/UTP Cat.6 | 18 | Punkt dostępowy Wi-Fi PoE, hol piętra. |
 | K6d | 9400 | -9980 | 2500 | RP1-Q01 | IO1.DO01 → DM1.1 | PD2-K6d | YDYp 3×1,5 | pomiar | Hol • oś K6, punkt 4 z 6 |
 | K6e | 11200 | -9980 | 2500 | RP1-Q01 | IO1.DO01 → DM1.1 | PD2-K6e | YDYp 3×1,5 | pomiar | Hol • oś K6, punkt 5 z 6 |
@@ -33,6 +34,7 @@ KL15.1 K6 • KL15.2 KN1+KN2. PIR06 i PIR07 wieczorem włączają K6 na 40 % na 
 
 | ID | PD09 XYZ | PD10 XYZ | Powód |
 | --- | --- | --- | --- |
+| KT19 | nowy | [2670, -9485, 2130] | Jak w pokojach dzieci (P-289). |
 | K6a | [4000, -9800, 2500] | [4000, -9980, 2500] | Rytm 1800, nad przejściem, 116 mm przed skosem od SP08. Dostęp z posadzki. |
 | K6b | [5800, -9800, 2500] | [5800, -9980, 2500] | Rytm 1800, nad przejściem, 116 mm przed skosem od SP08. Dostęp z posadzki. |
 | K6c | [7600, -9800, 2500] | [7600, -9980, 2500] | Rytm 1800, nad przejściem, 116 mm przed skosem od SP08. Dostęp z posadzki. |
@@ -47,6 +49,7 @@ KL15.1 K6 • KL15.2 KN1+KN2. PIR06 i PIR07 wieczorem włączają K6 na 40 % na 
 | PIR06 | [5370, -9310, 2500] | [5400, -9310, 2500] | Podejście do schodów od 2.02. Maskować O8 i ruch na niższej kondygnacji. |
 | PIR07 | [11600, -9130, 2500] | [12000, -9260, 2500] | Przecina ruch 2.04/05 do schodów. Maskować drzwi łazienki i nie kierować na okna. |
 | DET05 | [8140, -9850, 2500] | [8500, -9950, 2500] | Od strony pełnej posadzki, przy górnym holu, między oprawami. Sprawdzić kartę i dym testowy. |
+| SY02 | nowy | [12100, -9980, 2500] | W linii lamp, w połowie między K6e i K6f, przy drzwiach pokoi dzieci. Od ciepłej strony folii (P-292). |
 | AP03 | [8680, -9910, 2500] | [10300, -10000, 2500] | Na wschód od pustki schodów, między K6d/e. Dostęp z holu, poza pionem i RP1. Pomiar po zamknięciu drzwi. |
 | K6d | [9400, -9800, 2500] | [9400, -9980, 2500] | Rytm 1800, nad przejściem, 116 mm przed skosem od SP08. Dostęp z posadzki. |
 | K6e | [11200, -9800, 2500] | [11200, -9980, 2500] | Rytm 1800, nad przejściem, 116 mm przed skosem od SP08. Dostęp z posadzki. |

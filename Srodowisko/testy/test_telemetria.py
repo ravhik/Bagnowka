@@ -72,6 +72,31 @@ def test_punkty_zgodne():
             assert ster is None and k == 'LM01' or f'{m} RS-485' in ster, (k, m, ster)
 
 
+def test_komfort_podlogi():
+    """P-297: każdy czujnik podłogowy ma strefę, w której naprawdę jest wpięty, i próg poniżej granicy normy."""
+    K, S = T['komfort_podlogi']['strefy'], T['strefy_ogrzewania']
+    assert set(K) == {w for s in S.values() for w in s['wejscia'] if w.startswith('TP')}
+    for k, (strefa, prog, nadmiar) in K.items():
+        ls, z = strefa.split('.')
+        assert k in S[ls]['wejscia'] and z in S[ls]['wyjscia'], k
+        assert 22 <= prog <= 28 and 0 < nadmiar <= 2, k
+
+
+def test_alarm():
+    """P-288…P-293: jeden manipulator, dym w każdej sypialni, linie i kable bez powtórzeń, usunięte punkty nie wracają."""
+    W = {**{k: (v[0], v[5], v[7], v[8]) for k, v in P.items()}, **{k: (None, v['ster'], v['kabel'][0], v['funkcja']) for k, v in PODD.items()}}
+    assert [k for k in W if k.startswith('MAN')] == ['MAN01']
+    assert not {'MW6', 'BR02', 'CZ-PD6', 'MAN02'} & set(W)
+    dym = {k: v[2:4] for k, v in P.items() if k.startswith('DET') and 'tryb dym' in v[8]}
+    assert {P[k][0] for k in dym} >= {'1.02', '1.04', '1.07', '1.09', '1.14'}
+    assert {'DET05', 'DET11', 'DET12', 'DET13'} <= set(PODD)
+    assert 'dym' not in P['DET14'][8].lower() and P['DET14'][4] == 1500
+    linie = [m for k, v in W.items() for m in re.findall(r'^Z\d\d', str(v[1]))]
+    assert len(linie) == len(set(linie)), sorted(linie)
+    sat = [v[2] for k, v in W.items() if re.match(r'(PIR0[1-7]|DET|KT|OKD|SY|ZA)', k)]
+    assert len(sat) == len(set(sat)), sorted(sat)
+
+
 def test_bez_bramek():
     for k, s in [(k, v[5]) for k, v in P.items()] + [(k, v.get('ster')) for k, v in PODD.items()]:
         assert not re.search(r'\bGW-', str(s)), (k, s)

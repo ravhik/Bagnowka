@@ -167,7 +167,7 @@ binary_sensor:
       mode:
         input: true
       inverted: true
-    filters: [delayed_off: 120s]
+    filters: [invert, delayed_off: 120s]
     device_class: occupancy
     on_press:                                # noc 22–6; bez poprawnego zegara świeci zawsze (1 W, 2700 K)
       - if:

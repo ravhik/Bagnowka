@@ -22,3 +22,7 @@
 - **Ściana północna:** wyłącznie zmiękczacz **`ZM` (`Softcab 35`)** z **`42/43 cm`** luzu po bokach, czystą ścianą do sufitu nad pokrywą do dosypywania soli, dyskretnym syfonem z przerwą powietrzną oraz gniazdami IP54 `GN30/GN31` obok `CWU`.
 - **Ściana wschodnia (bez pajęczyny rur):** `CWU 400 l` w narożniku NE z naczyniami `NW-CO`/`NW-W`, `PC NIBE S1156-13` bezpośrednio pod pionem `S1` + fabryczny `NIBE PCM S40` nad `PC`, **ścienny bufor powrotny `UKV 60 l`** (zamyka pytanie konstrukcyjne `K-19` — brak stalowej ramy podłogowej!), dwuwarstwowa szyna rurowa przy ścianie prosto do `S1` i symetryczne zejście `CO01` w szachcie wschodnim.
 - **Dodatkowe decyzje z 26.12.2026:** brak podłogówki w 1.14; gniazdo agregatu `AGR` na elewacji zachodniej za `RG` (P-217); `IO1.DO15` → wietrzenie `HV02` (`C483`, P-231); kontroler KD w maszynowni (P-233); łącznik `RĘKA` dla kuchni i przejścia przy schodach + zapasowy `boneIO` (P-235); przed betonowaniem konstruktor potwierdza otwór `S1` `475 × 150` (`K-01`).
+
+## Alarm i czujniki · 28.12.2026
+
+- Jeden manipulator w domu: MAN02 usunięty (P-293). Centrala: 8 INT-E, moduł LTE, 56 z 80 linii (P-294). SW-A 24 porty (P-290).

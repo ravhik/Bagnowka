@@ -336,12 +336,9 @@ def west():
     block(c-14,b+8,z+4,c,d-8,Z-4,'warm',3)
     tag(c+2,cy,Z-120,'SATEL   |   INTEGRA  +  KD',16,'grey',1)
     disc((c+3,b+35,(z+Z)/2),10,8,'steel')
-    for k in ['GN32','MAN02','Ł-T1']:
+    for k in ['GN32','Ł-T1']:
         x,y,z=P[k][2:5]
-        box((x+23,y,z),(46,162 if k=='MAN02' else 85,91),'white',6)
-        if k=='MAN02':
-            box((x+47,y,z),(5,151,78),'glass',4)
-            tag(x+51,y,z,'SATEL',19,'on',1)
+        box((x+23,y,z),(46,85,91),'white',6)
         if k=='GN32':disc((x+46,y,z),26,5,'grey')
     # T3: kompaktowa szafa RACK 22U (600×600×1120 mm, cokół 60 mm — bez czarnej dziury, z zaślepkami wentylacyjnymi w strefie rezerwy!)
     a,b,c,d,z,Z=B['RACK']

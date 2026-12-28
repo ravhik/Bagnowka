@@ -47,8 +47,9 @@ def ie():
     d.line((F.WL,-13185),(F.WL,-13335),'E-STEROWANIE',45)
     d.t(9820,-12700,'KL24   /   150 od rogu',2.2,b=True)
     d.t(9820,-12810,'od strony salonu',1.9)
-    d.line((s.e,-12713),(11000,-13450),'T-SSWIN',25,linetype='KRESKOWA')
-    d.t(11800,-13030,'PIR03   /   oś do próby',1.8,rot=17,tlo=True)
+    x0,y0,_=p['PIR03']
+    d.line((x0,y0),(x0-2300,y0+2300),'T-SSWIN',25,linetype='KRESKOWA')
+    d.t(12560,-16010,'PIR03   /   oś 45°',1.8,rot=-45,tlo=True)
     d.t(10280,-15800,'Sofia',2.1,rot=90)
     d.t(11450,-16520,'S3  /  maskownica',1.9)
     q0,q1,q2,q3=s.kominek['zabudowa'];g=s.kominek['wneka']['gl']
@@ -84,7 +85,7 @@ def ie():
     for line in [
         'S1 i S2 natynkowe, obudowa biała, matowy czarny raster wewnątrz. CRI ≥ 95, 2700 K, przy ściemnianiu do 1800 K poza S1b. Dobór do TE po próbie migotania. Profile LED 24 V, CRI ≥ 90, diody niewidoczne z fotela i sofy.',
         'Otwór Ø36, źródło Ø12 cofnięte 40. Granica widoczności 31° od osi. Wymaga potwierdzenia na próbce i z pliku IES. Film przy zasłoniętym O5. S4 ustawić od minimum, do 10%, bez jasnego odbicia na blacie.',
-        'PIR03 na SW18, bez mocowania do obudowy kominka. Sprawdzić detekcję z rozgrzanym wkładem, słońcem i nawiewem. DET06 i PIR03 do doboru wg DTR. Bez tabletu przy TV, główny panel HA1 jest na ścianie WC. TS08 na ścianie zachodniej, średnia z TS09. Bez kucia SW18.',
+        'PIR03 GREY Plus w narożniku przy O5, 4,4 m od kominka, zasłona nie może jej zakrywać. DET06 tylko dym (TSD-1), DET14 czad (DG-1 CO) nad KL24, H 1500 (P-288, P-291). Bez tabletu przy TV, główny panel HA1 jest na ścianie WC. TS08 na ścianie zachodniej, średnia z TS09. Bez kucia SW18.',
         'S5 we wnęce pod kominkiem, 2 boki, PWM2.CH5, w scenach z nastawą S3 (P-287). Zasilacz LZ-S 150 W w szafce RTV zasila S3, S4 i S5, obciążenie 95 W.']:
         y=r.pakapit(line,298,y-5,278,2.05,inter=1.5)
     print('IE koniec tekstu',y)

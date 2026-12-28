@@ -1210,7 +1210,7 @@ produkty:
   EL-128-T1:
     kat: Technika T1
     prod: SATEL
-    model: INTEGRA 128 Plus + ETHM-1 Plus + 7×INT-E + INT-ORS, centrala i kaseta osobno
+    model: INTEGRA 128 Plus + ETHM-1 Plus + INT-GSM LTE + 8×INT-E + INT-ORS, centrala i kaseta osobno
     wym: w ramie EL-SAT-T1
     mat: płytki i moduły
     status: Zmiana EL-SATEL-64 jedynie w wariancie T1, wymaga zgody
@@ -1274,11 +1274,11 @@ produkty:
   IT-POE-T1:
     kat: Technika T1
     prod: Ubiquiti
-    model: USW-Pro-48-POE 600 W
+    model: USW-Pro-24-POE 400 W
     wym: 442×400×44
     mat: stal
     status: T1 do uzgodnienia, bez wyceny
-    zrodlo: https://techspecs.ui.com/unifi/switching/usw-pro-48-poe
+    zrodlo: https://techspecs.ui.com/unifi/switching/usw-pro-24-poe
   IT-AMP-T1:
     kat: Technika T1
     prod: WiiM
@@ -1311,6 +1311,114 @@ produkty:
     mat: tworzywo, szyna DIN
     status: P-283, ok. 120 € netto za szt. (sklep ICPDAS-Europe, 28.12.2026); zamiennik Seneca Z-8NTC
     zrodlo: https://www.icpdas.com/en/product/tM-TH8
+  AL-PIR-SLIM:
+    kat: Alarm i czujniki
+    prod: SATEL
+    model: SLIM-PIR • 1 szt. PIR01
+    wym: 62×137×42
+    mat: tworzywo białe
+    cena_pln: 60
+    status: P-288, cena katalogowa netto za sztukę, cennik SATEL 17.03.2025
+    zrodlo: https://www.satel.pl/api/product/leaflet/SLIM-PIR/pl
+  AL-PIR-GREY:
+    kat: Alarm i czujniki
+    prod: SATEL
+    model: GREY Plus • 3 szt. PIR03, PIR04, PIR05
+    wym: 63×96×49
+    mat: tworzywo białe
+    cena_pln: 142
+    status: P-288, cena katalogowa netto za sztukę, cennik SATEL 17.03.2025
+    zrodlo: https://www.satel.pl/api/product/leaflet/GREY%20Plus/pl
+  AL-PIR-RING:
+    kat: Alarm i czujniki
+    prod: SATEL
+    model: AQUA Ring 12 V • 3 szt. PIR02, PIR06, PIR07
+    wym: Ø97×29
+    mat: tworzywo białe
+    cena_pln: 89
+    status: P-288, cena katalogowa netto za sztukę, cennik SATEL 17.03.2025
+    zrodlo: https://www.satel.pl/api/product/leaflet/AQUA%20Ring/pl
+  AL-SZKLO:
+    kat: Alarm i czujniki
+    prod: SATEL
+    model: INDIGO • 3 szt. KT02, KT06, KT10
+    wym: 48×78×24
+    mat: tworzywo białe
+    cena_pln: 96
+    status: P-289, cena katalogowa netto za sztukę, cennik SATEL 17.03.2025
+    zrodlo: https://www.satel.pl/api/product/leaflet/INDIGO/pl
+  AL-DYM:
+    kat: Alarm i czujniki
+    prod: SATEL
+    model: TSD-1 • 13 szt. DET01–DET13
+    wym: Ø108×61
+    mat: tworzywo białe
+    cena_pln: 115
+    status: P-291, cena katalogowa netto za sztukę, cennik SATEL 17.03.2025
+    zrodlo: https://www.satel.pl/api/product/leaflet/TSD-1/pl
+  AL-CZAD:
+    kat: Alarm i czujniki
+    prod: SATEL
+    model: DG-1 CO • 1 szt. DET14
+    wym: wg karty
+    mat: tworzywo białe
+    cena_pln: 204
+    status: P-291, zgodność z EN 50291-1 do potwierdzenia; cena katalogowa netto za sztukę, cennik SATEL 17.03.2025
+    zrodlo: https://www.satel.pl/api/product/leaflet/DG-1%20CO/pl
+  AL-DYM-BAT:
+    kat: Alarm i czujniki
+    prod: SATEL
+    model: SDA-250 • 1 szt. autonomiczna, hol 1.02
+    wym: wg karty
+    mat: tworzywo białe
+    cena_pln: 98
+    status: P-291, EN 14604; cena katalogowa netto za sztukę, cennik SATEL 17.03.2025
+    zrodlo: https://www.satel.pl/api/product/leaflet/SDA-250/pl
+  AL-SYRENA-W:
+    kat: Alarm i czujniki
+    prod: SATEL
+    model: SPW-100 • 2 szt. SY02, SY03, za płytką perforowaną
+    wym: 130×130×40
+    mat: tworzywo białe
+    cena_pln: 48
+    status: P-292, cena katalogowa netto za sztukę, cennik SATEL 17.03.2025
+    zrodlo: https://www.satel.pl/api/product/leaflet/SPW-100/pl
+  AL-SYRENA-Z:
+    kat: Alarm i czujniki
+    prod: SATEL
+    model: SP-4006 R • 1 szt. SY01
+    wym: 148×254×64 (jak SP-4003, do potwierdzenia)
+    mat: tworzywo białe
+    cena_pln: 220
+    status: P-292, cena katalogowa netto za sztukę, cennik SATEL 17.03.2025
+    zrodlo: https://www.satel.pl/api/product/leaflet/SP-4006%20R/pl
+  SH-RUCH-SUFIT:
+    kat: Alarm i czujniki
+    prod: SATEL
+    model: AQUA Ring S 24 V • 10 szt. MW1, MW3, MW5, MW7, CZ1–CZ6
+    wym: Ø97×29
+    mat: tworzywo białe
+    cena_pln: 102
+    status: P-295, cena katalogowa netto za sztukę, cennik SATEL 17.03.2025
+    zrodlo: https://www.satel.pl/api/product/leaflet/AQUA%20Ring%20S/pl
+  SH-RUCH-KIER:
+    kat: Alarm i czujniki
+    prod: SATEL
+    model: AQUA S 24 V z soczewką kurtynową • 4 szt. PIR08, CZ11, PNO03, PNO05
+    wym: 63×96×48
+    mat: tworzywo białe
+    cena_pln: 76
+    status: P-295, cena katalogowa netto za sztukę, cennik SATEL 17.03.2025
+    zrodlo: https://www.satel.pl/api/product/leaflet/AQUA%20S/pl
+  SH-RUCH-GK:
+    kat: Alarm i czujniki
+    prod: Finder
+    model: 18.31.0.024.0300 • 2 szt. MW2, MW4, wpuszczany
+    wym: wg karty
+    mat: tworzywo białe
+    cena_pln: 270
+    status: P-295, cena sklepowa ok. 331 zł brutto (28.12.2026), w tabeli netto w przybliżeniu
+    zrodlo: https://cdn.findernet.com/app/uploads/S18PL.pdf
 meble:
   E05:
   - '1.01'
@@ -3344,7 +3452,8 @@ smarthome_pt02:
   rez_pct: 53.1
   cel: OK (≥30%)
   zakres: K1 wiatrołap, K4 korytarz, KN-P1/P2, Pr1 pralnia; 1.04 — DO06 G1 (SW1 DIM2), DO07 LN01, DO09 GN8a, DO10 K-3D, DO11
-    G6; DI09 SATEL PIR02, DI10–DI13 gabinet, DI14 BOOST pralni, DI15 klawisz KL27, DI16 i DI17 czujniki MW6 i MW2 holu 1.02
+    G6; DI09 SATEL PIR02, DI10–DI13 gabinet, DI14 BOOST pralni, DI15 klawisz KL27, DI17 czujnik MW2 holu 1.02, DI16 wolne
+    (P-290)
 - szafa: RPral
   modul: RPral/IO2
   typ: boneIO ESP 32x10A (P-19)

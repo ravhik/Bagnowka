@@ -75,8 +75,14 @@ def kontrola(s, d):
     a = s.c['oswietlenie']
     if p['KL24'] != [s.arch['sciany']['SZ4']['rdzen'][0][2]+15, -13185-150, 1100]:
         e.append('KL24 poza narożem SZ4')
-    if p['PIR03'] != [s.e, s.komin.bounds[1]-100, 2400]:
-        e.append('PIR03 poza narożem SW18')
+    # P-288, decyzja inwestora: narożnik SW18 przy oknie O5, daleko od kominka i poza pakietem zasłony (K-O5 do y −17155)
+    x, y, z = p['PIR03']
+    if x != s.e or z != 2400 or not s.s+250 <= y <= s.s+400:
+        e.append('PIR03 poza narożem SW18 przy O5')
+    if box(*s.kominek['wklad']['rect']).distance(Point(x, y)) < 3000:
+        e.append('PIR03 zbyt blisko kominka')
+    if not 1000 <= box(*s.kominek['wklad']['rect']).distance(Point(*p['DET14'][:2])) <= 3000 or p['DET14'][2] != 1500:
+        e.append('DET14 poza zasięgiem kominka')
     # Podejście od jadalni przy stole 3400. Obrys ramion 600 i zasięg dłoni 500 (założenie).
     cel = (9545, -12980)
     for swieta, trasa in [(False, [(9570,-12450), cel]), (True, [(9080,-12882),(9500,-12882),cel])]:
@@ -91,7 +97,7 @@ def kontrola(s, d):
         e.append('S1a poza środkiem stolika')
     if abs(p['GN15'][1]-p['HD02'][1]) < 160:
         e.append('GN15 koliduje z HD02')
-    if box(*s.kominek['wklad']['rect']).distance(Point(*p['DET06'][:2])) < 1500:
+    if box(*s.kominek['wklad']['rect']).distance(Point(*p['DET06'][:2])) < 2500:
         e.append('DET06 zbyt blisko wkładu')
     n = nawiew()['xy']
     if math.dist(n,p['DET06'][:2]) < 1000:

@@ -236,7 +236,7 @@ def services():
     details(x,158,w,[
         ('576 M   /   dwa pola po 12 rzędów','Zajęte 346 z 576 M = 39,9% zapasu, dwa rzędy wolne (trzy moduły IO w całej szafie, jeden SW-DIN, bez bramek GW, rozłącznik W5 na szynie DIN). Wysokość 1950 mm — obsługa bez drabiny. Oś rozłącznika głównego +1440 mm.'),
         ('Podział i koryta na 215 kabli','Zachować rozdział sekcji RG-E, RG-A i R-AUT, torów N, B1 i B2 oraz SELV/230 V. Dwa pionowe kanały stalowe 260×95 nad RG (110 kabli), 125×65 nad SATEL (54 kable) i 165×80 nad RACK (51 kabli).'),
-        ('Jedna obudowa SATEL + KD','Stalowa szafka 400 × 850 × 160 mm (+1100…+1950, wyrównana górą z RG) mieści INTEGRA 128 Plus, 7× INT-E, INT-ORS, ETHM-1 Plus i bufor KD. Bez wnęk w ścianach nośnych i REI 60.'),
+        ('Jedna obudowa SATEL + KD','Stalowa szafka 400 × 850 × 160 mm (+1100…+1950, wyrównana górą z RG) mieści INTEGRA 128 Plus, 8× INT-E, INT-ORS, ETHM-1 Plus i bufor KD. Bez wnęk w ścianach nośnych i REI 60.'),
         ('Sterowanie lokalne','LED kuchni na R-AUT/PWM1, bez dodatkowego modułu. S2 na drugim wyjściu DIM2. Przy awarii sterownika: łącznik RĘKA dla Ku4, przycisk dla J4 i zapasowy boneIO. Działa lokalnie L0/L1 bez Home Assistant.')],limit=708,fs=12.65)
     note(M,720,width,49,'Warunek prefabrykacji   /   Przeliczyć szerokości aparatów z konkretnej serii, nagrzewanie, IP, zwarcia, zabezpieczenia i listwy rozdzielcze. Zostawić dostęp do górnych rzędów ze stabilnego podestu. Zapas 39,9% dotyczy całej rozdzielnicy.',True)
 
@@ -255,7 +255,7 @@ def electrical():
          'CZ5 uruchamia PG1 przez R-AUT IO1. Druga oprawa PG2 ma ręczny łącznik Ł-T1. Obydwie są na RA-Q02. Przyjęto około 221 lx na oprawę i 441 lx łącznie. GN30 przez przekaźnik, GN31 zasilane stale. Pompa cyrkulacji pracuje według lokalnego harmonogramu.')],limit=707,fs=12.8)
     details(right,159,half,[
         ('SATEL   /   50 z 72 wejść',
-         'INTEGRA 128 Plus z siedmioma INT-E. 46 linii z E13.2 i cztery dodatkowe sygnały sabotażu lub awarii. Wolne 22 wejścia. Przy 64 wejściach nawet 46 zajętych pozostawiłoby tylko 28,1% zapasu. INT-ORS, ETHM-1 Plus i bufor kontroli dostępu osobno.'),
+         'INTEGRA 128 Plus z ośmioma INT-E. Zajęte 56 z 80 linii, wolne 24. Przy 64 wejściach nawet 46 zajętych pozostawiłoby tylko 28,1% zapasu. INT-ORS, ETHM-1 Plus i bufor kontroli dostępu osobno.'),
         ('Zalanie   /   zamknięcie do 15 sekund',
          'Z34–Z41 wyzwalają zamknięcie W7. OUT1 i OUT2 zachować dla sygnalizatora, OUT7 i OUT8 dla interfejsu napędu z podtrzymaniem. Sprawdzić ręczne sterowanie, równoczesny alarm i obie krańcówki. Ponowne otwarcie dopiero po usunięciu przyczyny.'),
         ('C120 i rezerwa energii',
@@ -268,7 +268,7 @@ def electrical():
     start('Szafa sieciowa','Rozmieszczenie sprzętu IT (22U)','Szafa 19″, 600 × 600 × 1120 mm z cokołem 60 mm. Krosowanie LAN u góry pod korytem, w środku czyste zaślepki wentylacyjne, na dole ciężki sprzęt.')
     table(M,162,[92,half-92],['Zakres U','Wyposażenie i obsługa'],[
         ['22','Półka Router / firewall + mini-PC Home Assistant + FO/ONT.'],
-        ['16–21','SPD LAN 16 torów, trzy panele PP (72 porty), SW-A PoE+ 48 i SW-B LAN 48 — krótki dostęp z koryta T01-T.'],
+        ['16–21','SPD LAN 16 torów, trzy panele PP (72 porty), SW-A PoE+ 24 i SW-B LAN 48 — krótki dostęp z koryta T01-T.'],
         ['09–15','7U wolne (31,8% zapasu) — perforowane czarne zaślepki wentylacyjne i swobodny przepływ powietrza.'],
         ['07–08','Jedna wspólna półka 2U dla 3 × WiiM Amp obok siebie (strefy parteru 1–3, zasilanie z pionowego PDU 0U).'],
         ['06','NAS Synology RS422+ (1U, krótka obudowa).'],
@@ -278,7 +278,7 @@ def electrical():
     note(M,648,half,103,'Pojemność   /   15U zajętych z 22U (31,8% zapasu). Głębokość 600 mm z zapasem na wtyki; brak zewnętrznego BP skraca obciążenie i gabaryt, ponieważ cały dom ma BESS 13,8/16,6 kWh z EPS.',True)
     details(right,161,half,[
         (f'{LOADS["PP"][0]} linii na 72 miejsca',
-         f'SW-A ma {LOADS["SW-A"][0]} przydziałów na 48 portów. SW-B ma {LOADS["SW-B"][0]} na 48. Łącze między nimi przez SFP+. Dwa przełączniki DIN po 11 z 16 portów. Drugą drogę do każdego z nich uaktywnić dopiero po teście ochrony przed pętlą. Przy awarii LAN sterowanie lokalne ma działać nadal.'),
+         f'SW-A ma {LOADS["SW-A"][0]} przydziałów na 24 porty. SW-B ma {LOADS["SW-B"][0]} na 48. Łącze między nimi przez SFP+. Dwa przełączniki DIN po 11 z 16 portów. Drugą drogę do każdego z nich uaktywnić dopiero po teście ochrony przed pętlą. Przy awarii LAN sterowanie lokalne ma działać nadal.'),
         ('Sieci i dostęp',
          '10 zarządzanie, 20 dom, 30 automatyka, 40 kamery i wideodomofon, 60 serwery. Oddzielić gości. Zezwolić jedynie na wymagane połączenia. Bez bezpośredniego dostępu z Internetu do kamer, NAS i Home Assistant. Dostęp zdalny przez VPN.'),
         (f'PoE   /   {-(-LOADS["PoE W"][0]*5//4)} W na 600 W',

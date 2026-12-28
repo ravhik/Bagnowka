@@ -22,7 +22,7 @@ Każdy arkusz ma obok plik DWG.
 
 - Wybrać model wkładu i komin przed betonowaniem.
 - Przy stole rozłożonym do 3400 mm sprawdzić dostęp do KL24 z zajętym skrajnym krzesłem. Wąską choinkę zaleca się ustawić przy O5. Przy O6 blokowałaby obsługę KL24.
-- Potwierdzić mocowanie RTV i wentylację sprzętu, dobrać oprawy i sprawdzić olśnienie. Wykonać próbę PIR03 przy pracującym kominku i nawiewie. Uzgodnić rezerwę DIM2 oraz pełne trasy i obliczenia ogrzewania zgodnie z raportem S1.
+- Potwierdzić mocowanie RTV i wentylację sprzętu, dobrać oprawy i sprawdzić olśnienie. Wykonać próbę PIR03 przy rozpalonym kominku i odsuniętej zasłonie. Uzgodnić rezerwę DIM2 oraz pełne trasy i obliczenia ogrzewania zgodnie z raportem S1.
 
 ## Komplet instalacji · 25.12.2026
 
@@ -50,3 +50,9 @@ Każdy arkusz ma obok plik DWG.
 - Bez wentylatora spalin i bez rury na dach (decyzja inwestora 28.12.2026).
 - Klawisze `KL24` k5 i k6 oraz napędy N5 i N6 przeszły na `R-AUT/IO1`.
 - Do potwierdzenia: wymiary i podstawa wkładu, temperatura we wnęce, dźwignia powietrza (dostawca), dobór komina i ciągu (kominiarz).
+
+## Alarm i czujniki · 28.12.2026
+
+- PIR03 przeniesiona do narożnika przy oknie O5, 4,4 m od kominka. Poprzednie miejsce przy kominku było błędem (P-288).
+- DET06 tylko dym, 2,7 m od wkładu. Czad: DET14 nad klawiszami KL24, H 1500 (P-291).
+- Wizualizacje pokazują jeszcze czujkę przy kominku.

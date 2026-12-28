@@ -26,7 +26,7 @@ from bagnowka.cad import Rys
 from model_pt2 import B, M, O, Y, m, pts
 import copy as _c
 m = _c.copy(m)
-m.pr = {**m.pr, 'projekt': {**m.pr['projekt'], 'data': '2026-12-26', 'rewizja': '4'}}
+m.pr = {**m.pr, 'projekt': {**m.pr['projekt'], 'data': '2026-12-28', 'rewizja': '4'}}
 
 OUT_DXF = O / '_robocze' / 'dxf_pokoje'
 OUT_DXF.mkdir(parents=True, exist_ok=True)

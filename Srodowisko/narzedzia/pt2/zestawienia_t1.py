@@ -209,10 +209,10 @@ def smart():
               f"{sum(q[4]=='PoE' for q in PORTS)} aktywnych przewodów PoE i 4 łącza do szaf.",
               'Bez portów SFP+ na połączenia między switchami.',
               f"Warunek dodatkowy +25% daje {ceil(LOADS['PoE W'][0]*1.25)} W.",
-              '46 z E13.2 oraz cztery sygnały pomocnicze.'])]+[
+              'E13.2 bez Z46 i Z51, dodane Z42 i Z56–Z62 (P-288…P-291), cztery sygnały pomocnicze.'])]+[
               ('SPD LAN',9,16,7,43.75,30,'U21. Zewnętrzne C201, C220–225, C309, C330. Skuteczna ochrona przy wprowadzeniu, ocena odległości do GSU.'),
               ('INT-ORS',5,8,3,37.5,30,'Proponowane przekaźniki nr 1–4 i 6. W7 na płycie przez odrębny interfejs.'),
-              ('SAT OUT płyta',6,16,10,62.5,30,'SY01 dwa, SY02 jeden, W7 dwa, reset DET jeden. Obciążalność wg toru.')],color=DARK)
+              ('SAT OUT płyta',6,16,10,62.5,30,'SY01 dwa, SY02 i SY03 wspólnie jeden, W7 dwa, reset DET jeden. Obciążalność wg toru.')],color=DARK)
     n_r=len(C['osie_od_dolu']['A'])
     sheet('16 RG','Rozdzielnica wspólna 576 M   /   1100 × 280 × 1950',
           'Kolejność od góry (12 rzędów × 24 M, osie +360…+1845 — bez drabiny). A po południowej stronie, B bliżej D3. E / A / R oznaczają grupy E14.1 / E14.2 / E14.3. RG/IO3 (A4) scalone w RG/IO1+IO2.',
@@ -242,18 +242,18 @@ def smart():
           'Długości źródłowe rev2, bez patchcordów. Poza tabelą łącze SFP+ A ↔ B i ONT → WAN routera. RSTP dopiero po teście zgodności. Nie łączyć obu dróg do jednego switcha DIN bez ochrony przed pętlą.',
           'Panel / nr|Kabel|Cel|Pokój|Switch|VLAN|Ochrona|PoE W|rev2 m|Opis',[18,13,24,13,12,13,16,14,14,49],lines)
     sheet('19 Wejścia SAT','SATEL   /   linie przewodowe',
-          'Odczyt E13.2 rev2. Z12 po likwidacji Dz2 pozostaje niewykorzystane. Z52–55 są propozycją T1. Numerację, rezystory, sabotaż i podział zasilania potwierdzić przy identyfikacji urządzeń.',
+          'Odczyt E13.2 rev2. Z12, Z46 i Z51 wolne. Z52–55 są propozycją T1. Numerację, rezystory, sabotaż i podział zasilania potwierdzić przy identyfikacji urządzeń.',
           'Linia|Symbol|Przewód|Funkcja|Płyta / ekspander|Źródło',[13,15,34,72,23,14],
-          [(z,k,w,t,'centrala' if int(z[1:])<=16 else 'INT-E %02d'%((int(z[1:])-17)//8+1),'E13.2' if i<46 else 'T1')
+          [(z,k,w,t,'centrala' if int(z[1:])<=16 else 'INT-E %02d'%((int(z[1:])-17)//8+1),'E13.2' if z not in C['satel']['dodatkowe'] else 'P-289 / P-291' if z>'Z55' else 'T1')
            for i,(z,k,w,t) in enumerate(sat_inputs())])
 
     sheet('20 Wyjścia SAT','Sygnalizatory i wyjścia niezależne od HA',
           'Oznaczenia OUT4/5/6/9 są funkcjonalne. Rzeczywiste adresy wyjść ekspandera po identyfikacji na magistrali. Styki obwodów różnych zasilaczy izolować. W7 otwierać wyłącznie po świadomym resecie.',
           'Funkcja|Urządzenie|Cel|Tor|Warunek odbioru',[25,28,31,24,76],[
               ('OUT1, OUT2','Płyta','SY01 optyka / dźwięk','C294','Test syreny przy zamykaniu W7 z baterii. Zasilanie i sabotaż wg DTR.'),
-              ('OUT3','Płyta','SY02 wewnętrzny','C295','Sprawdzić stan alarmu bez LAN.'),
-              ('OUT4','INT-ORS 1','PIR02 → RPral.DI09','C396','Niezależna linia do RPral/IO1, bez zakłócania SSWiN.'),
-              ('OUT5','INT-ORS 2','STOP HV02','C433','Weryfikacja scenariusza pożarowego DET z projektantem. Wyjście i potwierdzenie przewodowe.'),
+              ('OUT3','Płyta','SY02 i SY03 wewnętrzne','C295, C496','Dwie syreny SPW-100, razem 640 mA. Próba bez LAN i pomiar głośności przy poduszkach.'),
+              ('OUT4','INT-ORS 1','PIR02 → RPral.DI09','C396','Światło wnęki przy gabinecie, zamiast czujnika MW6 (P-290). Powtarza stan czujki także przy wyłączonym alarmie.'),
+              ('OUT5','INT-ORS 2','STOP HV02','C433','Tylko czujki dymu i ciepła. Czad (DET14, Z60) nie zatrzymuje rekuperatora (P-291).'),
               ('OUT6','INT-ORS 3','PIR06 → RP1.DI10','C397/1','Rozdzielić od PIR07. Światło nocne wg PD10.'),
               ('OUT7','Płyta + interfejs','W7 zamknij','T1-06','Z34–41 → odcięcie do 15 s, Z49, brak otwarcia po restarcie.'),
               ('OUT8','Płyta + interfejs','W7 otwórz','T1-06','Wzajemna blokada kierunków, czas i krańcówki wg napędu. Ręczne obejście mechaniczne.'),
@@ -408,7 +408,7 @@ def energy():
            ('Zapis 30 dni',e['raw'],'TB','7 × 4 × 86400 × 30 / 8 / 10⁶, dziesiętnie. Okres do decyzji inwestora.'),
            ('Z narzutem 20%',e['usable'],'TB','Cel co najmniej 12 TB faktycznie dostępne po redundancji, przykładowo 2 × 16 TB w RAID 1 wg E13.1. Sprawdzić limit jednego dysku, ONVIF S/T i nagranie przy utracie WAN.'),
            ('SATEL z 17 Ah',17*.8/12,'A','Górna granica średnia przy redukcji do 80% pojemności, jeszcze bez rezerwy na alarm i ruch W7.'),
-           ('SAT bez czujek',sat_budget()['base']/1000,'A','Płyta na baterii, ETHM-1 Plus, 7 × INT-E oraz INT-ORS w gotowości. Doliczyć manipulatory i obciążenia.'),
+           ('SAT bez czujek',sat_budget()['base']/1000,'A','Płyta na baterii, ETHM-1 Plus, 8 × INT-E oraz INT-ORS w gotowości. Doliczyć manipulatory i obciążenia.'),
            ('SAT budżet przykładowy',sat_budget()['limit']/1000,'A','Na dozór przy 2 A przez dodatkowe 15 min w alarmie. Obliczyć każdy bufor oddzielnie.'),
            ('24 V DC w każdej sekcji',24*7,'Wh','Założenie 24 V, 7 Ah na RG-A i osobno na R-AUT. Sprawdzić dwa akumulatory 12 V na gałąź lub zgodny moduł i dostęp do bezpiecznika.'),
            ('PG1 + PG2',8000*.54*.8/7.83,'lx','Uśrednione E przy UF 0,54 i MF 0,8. Zmierzyć pion szaf i cień osoby. Bez obliczenia IES.')])
@@ -459,11 +459,8 @@ def alarm():
            ('Limit całkowity',None,None,None,a['limit'],2000,'Założenie T1','17 Ah × 0,8 minus 0,5 Ah, podzielone na 12 h. Maks. 2 A na urządzenia, prąd ładowania osobno.'),
            ('Pozostaje w puli',None,None,None,a['available'],a['alarm'],'T1','Kryterium konserwatywne uwzględniające również pobór płyty. Sprawdzić zapas wymagany przez instalatora.'),
            ('Obudowa OMI-4',1,None,None,None,None,SAT_URLS[4],'Tylko centrala, 75 VA i 17 Ah, bez transformatora w kasecie ekspanderów.'),
-           ('PIR01–07',7,None,None,None,None,'E13.2','Liczby do wypełnienia po wyborze wersji.'),
-           ('DET01–08',8,None,None,None,None,'E13.2','W spoczynku i po zatrzaśnięciu alarmu.'),
-           ('ZA01–08',8,None,None,None,None,'E13.2','Wraz z modelem elektrycznym sond i nadzoru miejsca.'),
-           ('SY01 i SY02',2,None,None,None,None,'E13.2','Oba sygnalizatory i sygnały optyczne podczas przełączenia W7.'),
-           ('Manipulatory',2,None,None,None,None,'MAN01 i MAN02','Uwzględnić podświetlenie i pobór podczas obsługi.'),
+           *[(k,n,g,m,n*g,n*m,'karta SATEL',w) for k,(n,g,m,w) in a['odbiory'].items()],
+           ('Odbiory razem',None,None,None,a['dozor'],a['odb_alarm'],'P-294','W alarmie liczone obie syreny i po jednej czujce dymu i zalania.'),
            ('Interfejsy i linie',None,None,None,None,None,'T1','Kontakty, EOL, separacja, reset i przekazywanie sygnałów.'),
            ('W7 i KD',None,None,None,None,None,'Bufory pomocnicze','Obydwa niezależne od płyty, oddzielne obliczenia także dla napędu oraz rygla. Nadzór Z55.'),
            ('Decyzja o 17 Ah',None,None,None,None,None,'WSTRZYMAĆ','Przy przekroczeniu budżetu przenieść wybrane obwody na własny zasilacz buforowy i ponowić próbę z baterii.')])

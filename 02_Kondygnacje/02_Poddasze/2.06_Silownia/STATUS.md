@@ -21,7 +21,7 @@
 - **Bieżnia `T01`, TV `T15` i piłkarzyki `T05`:**
   - Bieżnia `T01` na `x = 12500 .. 13230` (`y = -16750 .. -15120`, pod płaskim sufitem `H = 2650`, pełne puste pole `STOP` `1330 × 2000 mm` za pasem wg EN ISO 20957-6), `TV 40″` (`T15`) na ścianie południowej przy oknie `O9` z `955 mm` odstępu do ramy `ATX`.
   - Stół do piłkarzyków `T05` przeniesiony na stałe w otwartą strefę północno-zachodnią po usuniętej szafce `T14` (`x = 10960 .. 12170`, `y = -14650 .. -13700`): wyższy sufit nad graczami (`1,86–2,24 m`), **`2,50 m`** wolnej przestrzeni od okna `O9`, `858 mm` do linii wejścia (`1,36 m` do wnęki NW), `835 mm` od ściany zachodniej i z dala od bieżni `T01`.
-- **Szyny oświetleniowe (`Si1a` + `Si1b`, bez `Si1c`):** ciąg długi `Si1a` (`5,40 m`, `7 × GU10`) od drzwi przez całą salę + równoległy `Si1b` (`3,45 m`, `5 × GU10`) nad strefą ciężarów i wolnym placem przed lustrem; `CZ-PD6` i `N-2.06` symetrycznie pomiędzy szynami.
+- **Szyny oświetleniowe (`Si1a` + `Si1b`, bez `Si1c`):** ciąg długi `Si1a` (`5,40 m`, `7 × GU10`) od drzwi przez całą salę + równoległy `Si1b` (`3,45 m`, `5 × GU10`) nad strefą ciężarów i wolnym placem przed lustrem; `N-2.06` symetrycznie pomiędzy szynami.
 
 ## Krytyczne do uzgodnienia przed zakupem
 
@@ -36,3 +36,7 @@
 - Woda, kanalizacja i wentylacja: [IS-2.06](03_instalacje/IS-2.06.pdf), rewizja 2.
 
 [Uzgodnienia sanitarne](../Uzgodnienia_PD11.md) · [Koordynacja wnętrz i elektryki](../Koordynacja_PD10.md) · [Punkty i kontrole](../Zestawienia_PD10.xlsx) · [Obliczenia](../Obliczenia_PD11.xlsx)
+
+## Alarm i czujniki · 28.12.2026
+
+- Kontaktron KT18 na skrzydle O9 (P-289). Czujnik ruchu CZ-PD6 usunięty, światło z klawisza (P-290).

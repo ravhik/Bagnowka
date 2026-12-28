@@ -79,7 +79,7 @@ punkty:
     obwod: — (SELV 24 V z PS24)
     ster: IO2.DI08
     kabel: [C186, U/UTP Cat.6, '7']
-    funkcja: Czujnik obecności PIR/HF 24 V DC, wyjście NO → PG2
+    funkcja: SATEL AQUA Ring S 24 V • sufitowa Ø97 × 29 → PG2, styk NC, impuls 2 s
     bylo_PD09: [5000, -11580, 1643]
     cel: W jednej linii na skosie, co 1000 z czujkami, środek na osi szafy RP1 (P-254).
   GN47:
@@ -161,7 +161,7 @@ punkty:
     obwod: — (SATEL)
     ster: Z48
     kabel: [C439, 'YTDY 6×0,5', '14']
-    funkcja: 'Czujka ciepła klasy A2 4-przewodowa — magazynek / serwis 2.07; uzasadnienie: urządzenia AHU, transformator PDLC i wzmacniacz
+    funkcja: 'Czujka SATEL TSD-1, tryb ciepło, 4-przewodowa — magazynek / serwis 2.07; uzasadnienie: urządzenia AHU, transformator PDLC i wzmacniacz
       audio w pomieszczeniu bez stałego pobytu (czujka ciepła — mniej fałszywych alarmów od kurzu) [rev2] • identyfikować przez PD/DET08'
     bylo_PD09: [7000, -11800, 1516]
     cel: W jednej linii na skosie, co 1000 z czujkami, środek na osi szafy RP1 (P-254). Miejsce do potwierdzenia z kartą czujki.

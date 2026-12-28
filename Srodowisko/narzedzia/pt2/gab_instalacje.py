@@ -412,7 +412,7 @@ def _wpis(p):
           "N1": "IO3.DO01 ZAŁ / DO02 KIER", "N2": "IO3.DO03 ZAŁ / DO04 KIER", "TH08": "RPral/IO2 RS-485", "TS04": "→ LS02 strefa Z1 (sterujący)", "DET09": "Z42", "KT03": "Z03", "KT04": "Z04",
           "HD04": "przepust ekran ↔ komoda M3"}.get(pid, "SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)" if pid.startswith("LAN") else "—")
     uw = "WIATR → podnieś i blokuj; klawisze KL3-ROL; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s" if pid in ("N1", "N2") else \
-         "Czujka 4-przewodowa z pamięcią alarmu; linia pożarowa 24 h; Z42 do potwierdzenia" if pid == "DET09" else "Osobny obwód RCBO B10; odcięcie L0 z DET09" if pid == "GN3D" else "—"
+         "Czujka 4-przewodowa z pamięcią alarmu; linia pożarowa 24 h; Z42 do potwierdzenia" if pid == "DET09" else "Osobny obwód RCBO B10; odcięcie L0 z DET09" if pid == "GN3D" else "Styk NC, impuls 2 s: ruch = styk rozwarty" if pid == "CZ11" else "—"
     return [pom, gr, round(x), round(y), round(h), st, obw, kab, opis[0].upper() + opis[1:], szafa, "Gabinet 1.04 rev. 4 / Bramka 3", uw]
 
 

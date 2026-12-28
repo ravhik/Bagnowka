@@ -1,12 +1,14 @@
 """P-229 / P-234: lampy natynkowe parteru (tuba Ø ≤ 90, wys. 120) poza zasięgiem drzwi i frontów oraz zaworów wentylacji."""
 import json
 import math
+import sys
 import unittest
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'Srodowisko/narzedzia/pt2'))
 P = json.loads((ROOT / '01_Baza_Domu/instalacje/punkty_parter_baza.json').read_text('utf8'))['punkty']
 Z = yaml.safe_load((ROOT / 'Srodowisko/dane/zabudowy.yaml').read_text('utf8'))
 W = yaml.safe_load((ROOT / '01_Baza_Domu/instalacje/wentylacja_ac.yaml').read_text('utf8'))

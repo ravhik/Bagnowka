@@ -177,7 +177,7 @@ def electric():
         'FO + ONT / półka U22 + HA mini-PC',
         'Router / zapora, VLAN, lokalne DNS i NTP',
         f'SW-B • 48 / {LB} portów, NAS, NVR, HA, audio',
-        f'SW-A • PoE 48 / {LA} portów, budżet 600 W',
+        f'SW-A • PoE 24 / {LA} portów, budżet 400 W',
         f'PP01–72 / {LP} torów, ochrona 9 zewnętrznych'],navy,'T-LAN','FO|WAN|trunk|SFP+|PoE')
     row(5,'Odcięcie wody   /   próba każdego wejścia z baterii przy działającej syrenie, bez HA i LAN',[
         'ZA01–08 / 1.14 • ZA06 i ZA08 przy wodzie',
@@ -189,9 +189,9 @@ def electric():
     row(6,'Alarm, pożar i kontrola dostępu   /   osobne funkcje, niezależne przekaźniki INT-ORS, wyjścia logiczne wg tabeli 20',[
         'RG-Q36 • B1 / SAT-AC, C341, trafo 75 VA',
         'Zasilanie SAT / 17 Ah po bilansie, test 12 h',
-        'SY01 i SY02 / OUT1–3, bez napędu W7',
+        'SY01, SY02 i SY03 / OUT1–3, bez napędu W7',
         'PIR02, PIR06, PIR07 / ORS 1, 3 i 4 do RPral i RP1; KT09 / ORS 6 do RA IO1',
-        'DET01–08 • 24 h / ORS 2 do HV02 przez C433',
+        'DET01–13 • 24 h / ORS 2 do HV02 przez C433, czad DET14 bez STOP',
         'T1-KD / osobny bufor, C292 i C293'],violet,'T-SSWIN','20 V AC|x|x|x|x')
     row(7,'Autonomia   /   test z odłączonym serwerem, Internetem i siecią LAN',[
         'L0 • PG2 / Ł-T1 bez sterownika, RA-Q02',

@@ -22,10 +22,15 @@
 
 - Puszka rezerwowa PR2 i czujnik TS02 są na ścianie między drzwiami WC a drzwiami sypialni, po stronie klamki (P-215).
 - Oświetlenie i gniazda rozdzielone (P-227): oświetlenie stropem, gniazda GN2 i GN60 kablem w podłodze pralni. Oświetlenie ma własną ochronę różnicowoprądową.
-- Światło włącza się samo na ruch: czujnik MW2 w korytarzu i MW6 we wnęce przy gabinecie. W dzień lampy sufitowe, w nocy lampka KN-P2 (P-230).
+- Światło włącza się samo na ruch: czujnik MW2 w korytarzu i czujka alarmowa PIR02 we wnęce przy gabinecie (zamiast MW6, P-290). W dzień lampy sufitowe, w nocy lampka KN-P2 (P-230).
 - Jeden klawisz KL27 przy wejściu od wiatrołapu: krótko włącza lub wyłącza, przytrzymany daje stałe świecenie do 4 godzin (P-230).
 - Przy sypialni i gabinecie puszki z zaślepką i przewodem, PR2 i PR28, na przyszłe klawisze (P-230).
 - Program holu: [rpral-io1_1.02.yaml](03_instalacje/SmartHome_ESPHome/rpral-io1_1.02.yaml), działa bez sieci i bez Home Assistant.
 - Lampy sufitowe na środkach pól po obu stronach podciągu, dodatkowa we wnęce przy gabinecie (P-228).
-- ~~Bez sufitu podwieszanego. Podciąg Poz-0.2 wystaje 5 cm i zostaje widoczny (P-229)~~ → **Zmiana decyzji inwestora (`P-232`, 26.12.2026):** **sufit podwieszany GK na `+2,70 m`** w strefie korytarza i wnęki (`x = 11525…15465`, pustka `100 mm`) ukrywający całkowicie podciąg `Poz-0.2` (`+2,75 m`) bez wiercenia w belce; czysty uskok `10 cm` na portalu wejściowym `x = 11525` do stropu `+2,80 m` przy ściance loftowej `E06`. Oprawy `K4b–K4d` i czujniki `MW2/MW6` podtynkowe w GK; `K4a` (węzeł wejścia `+2,80 m`) natynkowa.
+- ~~Bez sufitu podwieszanego. Podciąg Poz-0.2 wystaje 5 cm i zostaje widoczny (P-229)~~ → **Zmiana decyzji inwestora (`P-232`, 26.12.2026):** **sufit podwieszany GK na `+2,70 m`** w strefie korytarza i wnęki (`x = 11525…15465`, pustka `100 mm`) ukrywający całkowicie podciąg `Poz-0.2` (`+2,75 m`) bez wiercenia w belce; czysty uskok `10 cm` na portalu wejściowym `x = 11525` do stropu `+2,80 m` przy ściance loftowej `E06`. Oprawy `K4b–K4d` i czujnik `MW2` podtynkowe w GK; `K4a` (węzeł wejścia `+2,80 m`) natynkowa.
 - **Odległość łączników od drzwi (`P-232`, standard polski 12–15,5 cm od ościeża / ~10 cm od opaski):** `PR28` przysunięta na `x = 15095` (`15,5 cm` od otworu `D-1.04`), `KL27` na `x = 11675` (`15,0 cm` od narożnika wejścia z wiatrołapu `E06`), `PR2/TS02` na `x = 14240` (`12,0 cm` od otworu `D-1.07` z zapasem od odłożonego skrzydła `D-WC` 180°).
+
+## Alarm i czujniki · 28.12.2026
+
+- Syrena SY03 schowana nad sufitem, widać tylko białą płytkę perforowaną 180 × 180 (P-292). Autonomiczna czujka dymu na baterię SDA-250 (P-291).
+- Wizualizacje pokazują jeszcze dwa czujniki MW2 i MW6.

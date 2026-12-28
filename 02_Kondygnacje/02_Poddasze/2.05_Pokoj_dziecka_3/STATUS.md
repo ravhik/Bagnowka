@@ -34,3 +34,7 @@ Pomierzyć wnękę pod `M02` i słup `Sd-2` z okładziną przed produkcją `M06`
 - Woda, kanalizacja i wentylacja: [IS-2.05](03_instalacje/IS-2.05.pdf), rewizja 2.
 
 [Uzgodnienia sanitarne](../Uzgodnienia_PD11.md) · [Koordynacja wnętrz i elektryki](../Koordynacja_PD10.md) · [Punkty i kontrole](../Zestawienia_PD10.xlsx) · [Obliczenia](../Obliczenia_PD11.xlsx)
+
+## Alarm i czujniki · 28.12.2026
+
+- Czujka dymu DET13 na płaskiej części sufitu (P-291).

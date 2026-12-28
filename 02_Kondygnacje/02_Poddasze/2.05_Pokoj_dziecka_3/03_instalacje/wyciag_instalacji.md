@@ -8,11 +8,12 @@ KL22 przy drzwiach i KL21 nad szafką nocną: biała szyna P5. PNO05 do LN05 noc
 
 | ID | X | Y | H | Obwód | Sterowanie | Kabel | Typ | Baza m | Funkcja |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| DET13 | 14900 | -10250 | 2500 | — (SATEL) | Z59 | C494 | YTDY 6×0,5 | 24 | Czujka dymu SATEL TSD-1, tryb dym |
 | P6 | 15900 | -8420 | 2110 | RP1-Q03 | stałe (czujnik meblowy) | C171 | YDYp 3×1,5 | 15 | Szafa • kontaktrony trzech drzwi i zasilacz 30 W |
 | LN05 | 13655 | -10480 | 300 | RP1-Q03 | IO2.DO04 | C395 | YDYp 3×1,5 | 11 | Oprawa nocna ścienna dopuszkowa 230 V (puszka Ø60), 1–3 W, 2700 K, przy łóżku; zasilanie z wyjścia DO [rev2] |
 | KL21 | 13655 | -10940 | 1100 | — (SELV 24 V z PS24) | k1→IO2.DI04 | C174 | U/UTP Cat.6 | 9 | Przycisk 1-klaw. przy łóżku: P5 |
 | KL22 | 13655 | -10100 | 1100 | — (SELV 24 V z PS24) | k1→IO2.DI05 | C175 | U/UTP Cat.6 | 10 | Stacja 1-klaw. • szyna |
-| PNO05 | 13655 | -10310 | 300 | — (SELV 24 V z PS24) | IO2.DI10 | C394 | U/UTP Cat.6 | 11 | Czujnik ruchu przypodłogowy 12–24 V, wąskie pole, wyjście NO → LN05 |
+| PNO05 | 13655 | -10310 | 300 | — (SELV 24 V z PS24) | IO2.DI10 | C394 | U/UTP Cat.6 | 11 | Czujnik ruchu SATEL AQUA S 24 V nisko przy podłodze, soczewka kurtynowa → LN05. Styk NC, impuls 2 s |
 | GN41 | 17475 | -11200 | 300 | RP1-Q08 | — | C172 | YDYp 3×2,5 | 14 | Biurko: 4 × 2P+Z |
 | GN42 | 13655 | -10650 | 300 | RP1-Q08 | — | C173 | YDYp 3×2,5 | 9 | Nocne: 2 × 2P+Z + USB-C PD |
 | GN69 | 17475 | -10430 | 300 | RP1-Q08 | — | C406 | YDYp 3×2,5 | 6 | Rezerwa do ładowania przy północnym końcu blatu. |
@@ -31,6 +32,7 @@ KL22 przy drzwiach i KL21 nad szafką nocną: biała szyna P5. PNO05 do LN05 noc
 
 | ID | PD09 XYZ | PD10 XYZ | Powód |
 | --- | --- | --- | --- |
+| DET13 | nowy | [14900, -10250, 2500] | Płaska część sufitu, 1,1 m od nawiewu, 0,55 m od szyny (P-291). |
 | LN05 | [13655, -10320, 250] | [13655, -10480, 300] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
 | KL21 | [13655, -11300, 745] | [13655, -10940, 1100] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
 | KL22 | [13655, -10100, 1050] | [13655, -10100, 1100] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |

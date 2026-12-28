@@ -113,7 +113,7 @@ W 1.14 obok RG są obudowa SATEL z kontrolą dostępu (400 × 850 × 160 mm) i s
 | LAN i sygnały na zewnątrz | U/UTP Cat.6 PE żelowany |
 | Kontaktrony | YTKSY 2×2×0,5 |
 | Czujki ruchu, pożarowe i zalania | YTDY 6×0,5 |
-| Manipulatory SATEL, czujniki temperatury | YTKSY 2×2×0,8 |
+| Manipulator SATEL, czujniki temperatury | YTKSY 2×2×0,8 |
 | Głośniki | OFC 2×1,5 |
 | W ziemi | YKY w rurze osłonowej, 0,7–0,8 m, pod podjazdem 1,0 m, taśma ostrzegawcza |
 
@@ -234,6 +234,7 @@ Przy każdym rozdzielaczu jest jednakowy zestaw na szynie DIN: zasilacz 24 V 60 
 - Kable C297-S, C298-S i C299-S: YKSLY 14×0,75. Niosą 24 V z zasilacza LS do wspólnych zacisków przekaźników, powrót każdej strefy oraz styk czujnika kondensacji.
 - Na wspólne zaciski DO17–DO24 podać **tylko 24 V z zasilacza LS**. Nie łączyć z PS24 szafy ani z 230 V.
 - Siłowniki są otwarte bez prądu (NO). Po awarii dom dalej grzeje, tylko bez regulacji w pokojach.
+- Płytki mają trzymać co najmniej 24 °C, w łazienkach 26–27 °C, gdy dom grzeje. Pilnują tego czujniki podłogowe TP01–TP07 (P-297).
 - Wszystkie czujniki NTC 10 kΩ i siłowniki kończą się na opisanych zaciskach w zestawie. Zostawić 230 mm wolnej szyny. Dzięki temu można później wstawić gotową listwę bez nowych kabli.
 - Na zestaw potrzeba 800 × 200 × 100 mm nad belkami rozdzielacza. Potwierdzić z wybraną szafką.
 - Czujnik zasilania DS18B20 mocuje się na belce i łączy z wejściem 1-Wire tego samego modułu boneIO, parą 1 kabla RS-485.
@@ -334,7 +335,7 @@ boneIO to sterownik na szynę DIN polskiej firmy z Łodzi. Z punktu widzenia ele
 | Element | Kabel | Zacisk w RPral/IO1 |
 |---|---|---|
 | Klawisz KL27 przy wejściu | C478, skrętka | wejście 15 |
-| Czujnik MW6 we wnęce | C482, skrętka | wejście 16 |
+| Czujka PIR02 we wnęce, styk z SATEL | C396 | wejście 9 |
 | Czujnik MW2 w korytarzu | C479, skrętka | wejście 17 |
 | Lampy sufitowe K4 | YDYp 3×1,5 | wyjście 2, obwód RPral-Q01 |
 | Lampka nocna KN-P2 | YDYp 3×1,5 | wyjście 4, obwód RPral-Q01 |
@@ -384,7 +385,7 @@ Dokumentacja producenta po polsku: [ESP 32×10A, montaż](https://boneio.eu/pl/d
 | Pomieszczenie | Obsługa | Szafa |
 |---|---|---|
 | 1.01 Wiatrołap | czujnik MW1; KL1: lampy, LED luster; przytrzymanie pierwszego klawisza: scena „Wyjście” | RPral |
-| 1.02 Hol | czujniki MW2 i MW6: w dzień lampy, w nocy lampka; KL27: przytrzymanie daje stałe światło do 4 h; dwie puszki zapasowe PR2 i PR28 | RPral |
+| 1.02 Hol | czujnik MW2 i czujka PIR02: w dzień lampy, w nocy lampka; KL27: przytrzymanie daje stałe światło do 4 h; dwie puszki zapasowe PR2 i PR28 | RPral |
 | 1.03 Pralnia | czujnik CZ1; KL-1.03: światło, mocniejsza wentylacja | RPral |
 | 1.04 Gabinet | KL3: lampa ściemniana, scena „Wieczór”; KL3-ROL: dwie żaluzje osobno; KL4 przy łóżku: lampa, lampka, „Dobranoc”; czujnik CZ11 | RPral |
 | 1.05 Łazienka | czujnik MW3; KL5: dzień, relaks, noc, audio i wentylacja; KL5-ROL: osłona okna | RPral |
@@ -405,7 +406,7 @@ Dokumentacja producenta po polsku: [ESP 32×10A, montaż](https://boneio.eu/pl/d
 |---|---|
 | 2.01 Hol | KL15: lampy, kinkiety; w nocy światło na ruch z czujek PIR06 i PIR07 |
 | 2.02 Pokój 1 | KL17 przy drzwiach, KL16 przy łóżku: lampy i lampka nocna; lampka także na ruch (PNO03) |
-| 2.03 Łazienka z sauną | KL18: światło, lustro, LED pod szafką (dwuklik: LED nad prysznicem), LED wnęki; czujnik MW7; panel PN5 i sterownik sauny w holu |
+| 2.03 Łazienka z sauną | KL18: światło, lustro, LED pod szafką (dwuklik: LED nad prysznicem), LED wnęki; czujnik MW7, czujnik wilgotności RH06; sterownik sauny w holu, obok kabel PN5 na przyszły panel |
 | 2.04 Pokój 2 | KL20 przy drzwiach, KL19 przy łóżku: lampy |
 | 2.05 Pokój 3 | KL22 przy drzwiach, KL21 przy łóżku; lampka nocna na ruch (PNO05) |
 | 2.06 Siłownia | KL23: lampy, folia zaciemniająca okno |
@@ -434,28 +435,30 @@ Centrala **SATEL INTEGRA 128 Plus** w pom. 1.14. Wykonuje i programuje ją insta
 
 | Element | Założenie |
 |---|---|
-| Rozszerzenia | 7 × INT-E (wejścia), INT-ORS (przekaźniki), ETHM-1 Plus (sieć) |
-| Obsługa | manipulator MAN01 w szafie wiatrołapu 1.01, MAN02 w 1.14 |
-| Sygnalizatory | SY01 na elewacji nad bramą garażu, SY02 w holu poddasza |
+| Rozszerzenia | 8 × INT-E (wejścia), INT-ORS (przekaźniki), ETHM-1 Plus (sieć), INT-GSM LTE (druga droga powiadomień) |
+| Obsługa | na co dzień panel HA1 w jadalni, z kodem; jeden manipulator MAN01 w szafie wiatrołapu jako zapas |
+| Syrena zewnętrzna | SY01, SP-4006 R z własnym akumulatorem, H 2700 na ścianie garażu przy wejściu |
+| Syreny wewnętrzne | SY02 w holu poddasza, SY03 w holu parteru: SPW-100 schowane nad sufitem, widać tylko białą płytkę perforowaną 180 × 180 |
 | Zasilanie | obwód RG-Q36 z szyny B1, zasilacz 75 VA, akumulator 17 Ah do sprawdzenia bilansem |
 | Podtrzymanie | co najmniej 12 h czuwania i 15 min alarmu |
-| Wykorzystanie | 50 z 72 linii według arkusza T1, do tego DET09 w gabinecie |
+| Wykorzystanie | 56 z 80 linii |
 
 ### 9.1 Czujki
 
 | Rodzaj | Gdzie | Linie |
 |---|---|---|
-| Kontaktrony drzwi i okien | Dz1, okna parteru, taras, przejście do garażu, okna 2.02, 2.04, 2.05 | Z01–Z11, Z13–Z17 |
+| Kontaktrony drzwi i okien | Dz1, okna parteru, taras, przejście do garażu, okna 2.01, 2.02, 2.04, 2.05, 2.06 | Z01, Z03–Z05, Z07–Z09, Z11, Z13–Z17, Z61, Z62 |
+| Zbicie szkła (INDIGO) | okna stałe: 1.03, 1.06, kuchnia od zachodu | Z02, Z06, Z10 |
 | Okna dachowe | dwa w 2.03, jedno w 2.06 | Z18–Z20 |
-| Brama garażowa | zamknięta, otwarta | Z21, Z51 |
-| Ruch PIR | 1.01, 1.02, 1.09, 1.10, 1.15, hol poddasza (dwie) | Z22–Z27, Z45 |
-| Dym | 1.14, hol 1.02, hol 2.01, gabinet (DET09) | Z29, Z47, Z32, Z42 |
-| Dym i tlenek węgla | salon przy kominku | Z33 |
-| Ciepło | garaż, spiżarnia, kuchnia, strych | Z28, Z30, Z31, Z48 |
+| Brama garażowa | zamknięta | Z21 |
+| Ruch | 1.01 SLIM-PIR; 1.09, 1.10, 1.15 GREY Plus; 1.02 i hol poddasza (dwie) AQUA Ring na suficie | Z22–Z27, Z45 |
+| Dym (TSD-1) | 1.14, hole 1.02 i 2.01, gabinet, sypialnia, trzy pokoje dzieci, salon | Z29, Z47, Z32, Z42, Z56–Z59, Z33 |
+| Czad (DG-1 CO) | salon, nad klawiszami KL24, H 1500 | Z60 |
+| Ciepło (TSD-1) | garaż, spiżarnia, kuchnia, strych | Z28, Z30, Z31, Z48 |
 | Zalanie | 1.03, 1.05, 1.08, pod schodami, zlew, 1.14 (dwa), 2.03 | Z34–Z41 |
-| Pozostałe | skrzynka na listy, zawór wody, sabotaże, awaria zasilania | Z46, Z49, Z52–Z55 |
+| Pozostałe | zawór wody, sabotaże, awaria zasilania | Z49, Z52–Z55 |
 
-Okno kuchni od zachodu jest stałe, dlatego na linii Z10 zamiast kontaktronu jest czujka zbicia szkła. Linia Z12 jest wolna.
+PIR03 wisi w narożniku salonu przy oknie O5, 4,4 m od kominka. Zasłona nie może jej zakrywać. Linie Z12, Z46 i Z51 są wolne. Oprócz systemu w holu 1.02 wisi jedna autonomiczna czujka dymu na baterię (SDA-250), której wymagają przepisy.
 
 ### 9.2 Co robi alarm
 
@@ -463,12 +466,13 @@ Okno kuchni od zachodu jest stałe, dlatego na linii Z10 zamiast kontaktronu jes
 |---|---|
 | Włamanie | sygnalizatory, powiadomienie |
 | Pożar | sygnalizatory, **stop rekuperatora**; w gabinecie także odcięcie gniazda drukarki 3D |
+| Czad | syreny i powiadomienie; **rekuperator pracuje dalej** |
 | Zalanie | **zamknięcie głównego zaworu wody W7 w czasie do 15 s**, także z akumulatora |
 | Ruch w nocy | wybrane czujki PIR włączają światło nocne przez osobne styki |
 
 Zawór W7 otwiera się tylko po świadomym skasowaniu alarmu, nigdy sam po powrocie prądu. Ma też obejście ręczne.
 
-Home Assistant odczytuje alarm tylko przez moduł ETHM-1 Plus. Strefy, opóźnienia, tryb nocny i wejście przy uzbrojonym alarmie ustala inwestor z instalatorem. Czujki w holach muszą pozwalać na chodzenie w nocy.
+Home Assistant łączy się z alarmem przez moduł ETHM-1 Plus. Panel HA1 pokazuje stan i pozwala uzbroić lub rozbroić dom, zawsze z kodem, który sprawdza centrala. Gdy panel nie działa, zostaje MAN01 i aplikacja INTEGRA CONTROL. Strefy, opóźnienia, tryb nocny i wejście przy uzbrojonym alarmie ustala inwestor z instalatorem. Czujki w holach muszą pozwalać na chodzenie w nocy.
 
 ### 9.3 Jak boneIO dostaje sygnał z czujek SATEL
 
@@ -478,7 +482,7 @@ Czujki podłącza się **tylko do SATEL**. boneIO dostaje kopię sygnału ze sty
 
 | Sygnał | Styk INT-ORS | Kabel | Wejście boneIO | Po co |
 |---|---|---|---|---|
-| PIR02, hol 1.02 | 1 (OUT4) | C396 | RPral/IO1, wejście 9 | zapas: światłem holu sterują dziś MW2 i MW6 |
+| PIR02, hol 1.02 | 1 (OUT4) | C396 | RPral/IO1, wejście 9 | światło wnęki przy gabinecie |
 | PIR06, hol 2.01 | 3 (OUT6) | C397, para 1 | RP1/IO1, wejście 10 | wieczorem lampy na 40 %, w nocy tylko światło nocne |
 | PIR07, hol 2.01 wschód | 4 (OUT9) | C397, para 2 | RP1/IO1, wejście 11 | wieczorem lampy na 40 %, w nocy tylko światło nocne |
 | KT09, drzwi tarasowe jadalni | 6 (OUT11) | w szafie | R-AUT/IO1, wejście 22 | przy otwartych drzwiach żaluzja N7 nie zjeżdża |
@@ -491,7 +495,8 @@ Styk 2 (OUT5) zatrzymuje rekuperator przy pożarze. Idzie prosto do rekuperatora
 - Drzwi tarasowe: styk zwarty oznacza zamknięte. Przerwany przewód działa jak otwarte drzwi, więc żaluzja nie zjedzie.
 - Droga jest w całości przewodowa. Działa bez sieci, internetu i Home Assistant.
 - Pozostałe czujki (okna, dym, zalanie) widzi Home Assistant przez moduł ETHM-1 Plus. Służy to do podglądu i powiadomień, nie do ochrony.
-- Czujniki MW, CZ i PNO nie należą do alarmu i wchodzą prosto do boneIO.
+- Czujniki MW, CZ, PNO i PIR08 nie należą do alarmu i wchodzą prosto do boneIO.
+- Modele 24 V: sufitowe SATEL AQUA Ring S, kierunkowe AQUA S z soczewką kurtynową, w sufitach GK (MW2, MW4) wpuszczane Finder 18.31.0.024.0300. AQUA ma styk NC, Finder NO.
 
 ## 10. Monitoring
 
@@ -514,7 +519,7 @@ Styk 2 (OUT5) zatrzymuje rekuperator przy pożarze. Idzie prosto do rekuperatora
 
 ### 11.1 Szafa sieciowa 22U w 1.14
 
-Od góry: router, serwer Home Assistant i światłowód, panele krosowe (72 porty), dwa przełączniki po 48 portów (SW-A z PoE, SW-B bez), ochronniki LAN, 7U wolne, wzmacniacze audio, dysk NAS, rejestrator, UPS 2 kVA.
+Od góry: router, serwer Home Assistant i światłowód, panele krosowe (72 porty), dwa przełączniki (SW-A 24 porty z PoE, SW-B 48 portów), ochronniki LAN, 7U wolne, wzmacniacze audio, dysk NAS, rejestrator, UPS 2 kVA.
 
 Internet: światłowód w rurze Ø40 od granicy działki, rezerwa LTE/5G na dachu. Wszystkie kable schodzą gwiazdą do szafy, 100 % torów z pomiarem i protokołem.
 
@@ -525,7 +530,7 @@ Internet: światłowód w rurze Ø40 od granicy działki, rezerwa LTE/5G na dach
 | Wi-Fi, 4 punkty dostępowe | jadalnia, hol 1.02, hol 2.01, taras |
 | Gniazda sieciowe, po 2 tory | gabinet (dwa miejsca), sypialnia, salon, 2.02, 2.04, 2.05, siłownia |
 | Rozdzielnice | po dwa kable do SW-A i SW-B |
-| Inne | falownik, ładowarka, SATEL, panel HA1, panel PN5, koordynator Zigbee, domofon |
+| Inne | falownik, ładowarka, SATEL, panel HA1, domofon; bez zakupu urządzeń, tylko kabel: PN5 i ZB01 |
 
 Przed uruchomieniem drugiego kabla do każdej rozdzielnicy trzeba włączyć i sprawdzić ochronę przed pętlą (RSTP). Do tego czasu drugi kabel zostaje rozłączony.
 
@@ -689,7 +694,7 @@ W szafie IT leży **zapasowy moduł boneIO 32×10 A**. Kopie programów wszystki
 | 6 | Rozstrzygnięte (P-279): LED kuchni Ku2, Ku3 i Ku6 na R-AUT/PWM1. Lampa S2 na drugim wyjściu DIM2, bez DIM4 (P-285) | elektryk sprawdza |
 | 7 | UPS szafy IT: wymaganie 60 min, obliczenie ok. 37 min przy 300 W. Zdecydować, czy wystarcza magazyn energii | inwestor |
 | 8 | Rozstrzygnięte (P-277): pięć RCBO jednomodułowych w RPral, zajęte 127 ze 182 modułów, wolne 30 % | prefabrykator potwierdza model |
-| 9 | Bilans akumulatora SATEL po wyborze czujek; DET09 (Z42) dopisać do zestawienia; strefy i tryb nocny | instalator SATEL |
+| 9 | Bilans SATEL policzony z kart (Zestawienia_T1, arkusz 29); potwierdzić prąd ładowania SY01, strefy i tryb nocny | instalator SATEL |
 | 10 | PWP, oznakowanie PV i magazyn w garażu; projekt odgromowy | rzeczoznawca ppoż., projektant |
 | 11 | Otwory i przepusty w konstrukcji, w tym otwór S1 w stropie nad 1.14 | konstruktor |
 | 12 | Modele: domofon, czytnik, zamek, kamery, router, przełączniki, czujki | inwestor, instalatorzy |

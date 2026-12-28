@@ -8,6 +8,7 @@ KL20 przy drzwiach i KL19 przy łóżku: szyna P3. Witryna bez LED (P-284). Lamp
 
 | ID | X | Y | H | Obwód | Sterowanie | Kabel | Typ | Baza m | Funkcja |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| DET12 | 13000 | -7580 | 2500 | — (SATEL) | Z58 | C493 | YTDY 6×0,5 | 24 | Czujka dymu SATEL TSD-1, tryb dym |
 | P4 | 14300 | -8600 | 2220 | RP1-Q03 | stałe (czujnik meblowy) | C165 | YDYp 3×1,5 | 13 | Szafa • system szafkowy LED z kontaktronami trzech drzwi; zasilacz 30 W na wieńcu szafy za zdejmowaną blendą górną |
 | KL19 | 12315 | -6380 | 1100 | — (SELV 24 V z PS24) | k1→IO2.DI02 | C168 | U/UTP Cat.6 | 13 | Stacja 1-klaw. przy łóżku: szyna P3 |
 | KL20 | 13515 | -8068 | 1100 | — (SELV 24 V z PS24) | k1→IO2.DI03 | C169 | U/UTP Cat.6 | 12 | Stacja 1-klaw. • szyna P3 |
@@ -28,6 +29,7 @@ KL20 przy drzwiach i KL19 przy łóżku: szyna P3. Witryna bez LED (P-284). Lamp
 
 | ID | PD09 XYZ | PD10 XYZ | Powód |
 | --- | --- | --- | --- |
+| DET12 | nowy | [13000, -7580, 2500] | W osi nawiewu, 0,6 m od szyny (P-291). |
 | KL19 | [12315, -6360, 700] | [12315, -6380, 1100] | Nad szafką nocną obok oparcia, H 1100 (P-256). |
 | KL20 | [13550, -8068, 1050] | [13515, -8068, 1100] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
 | GN39 | [17475, -6030, 920] | [17475, -6500, 300] | Pod blatem biurka, H 300 (P-256). |

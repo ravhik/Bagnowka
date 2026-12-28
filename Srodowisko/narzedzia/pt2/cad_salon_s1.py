@@ -341,7 +341,7 @@ def etykiety_punktow(d, pts):
     """Etykiety punktów: przesunięcia dobrane ręcznie do układu S1."""
     off = {'S1a': (0, 170), 'S1b': (0, -170), 'S2a': (0, -170), 'S2b': (0, 170), 'KL24': (220, 105), 
            'GN14': (-280, 0), 'GN15': (-280, -120), 'GN16': (220, -60), 'GN59': (230, 0), 'TS08': (255, 5), 'TH03': (255, -95),
-           'TK01': (0, 170), 'PIR03': (-220, -60), 'DET06': (0, -170), 'LAN03': (-280, 30), 'HD02': (-245, 60),
+           'TK01': (0, 170), 'PIR03': (-220, 60), 'DET06': (0, -170), 'DET14': (225, 235), 'LAN03': (-280, 30), 'HD02': (-245, 60),
            'KG1': (-240, 0), 'KG2': (-240, 0)}
     for k, x, y, lay in pts:
         if k in ('KG1', 'KG2'):
@@ -444,7 +444,7 @@ def rzut():
     r.pakapit(f'Kąty między krawędziami ekranu z pięciu miejsc wynoszą {fv[0]}–{fv[-1]}°. Oczy na sofie +1030, na fotelu +1100. W dzień zasłona lub żaluzja ogranicza odbicie O5. Przy filmie wyłączyć S1, S2 i S3.', 418, y+40, 160, 2.0, inter=1.55)
     r.tabela(300, y-8, [('Punkt', 32), ('Położenie', 43), ('Koordynacja  /  mm od gotowych powierzchni', 204)], [
         ('KL24', 'SZ4 od salonu', '150 od narożnika z jadalnią, h 1100. KL11 na sąsiednim licu. Przy stole 3400 za wsuniętymi krzesłami zostaje 605.'),
-        ('PIR03', 'SW18 przy kominku', '100 od lica obudowy, h 2400. Sprawdzić wpływ ciepła wkładu, nawiewu i słońca na miejscu.'),
+        ('PIR03', 'SW18 przy oknie O5', '305 od ściany południowej, h 2400, 4,4 m od kominka. Oś 45° na jadalnię, zasłona nie zakrywa czujki.'),
         ('S1a / S1b', 'stolik / kominek', 'Oś owalu i akcent na spieku powyżej szkła. Tuby z cofniętym źródłem.'),
         ('S2a / S2b', 'przejście', 'Po obu stronach nawiewu, 850 od osi TV. DIM2.O2.'),
         ('S3 / S4', 'karnisz / panel', 'Profile osłonięte. Film wyłącznie S4 na 10%.'),
@@ -534,7 +534,7 @@ def rozwiniecie():
     d.fill(box(X(SL), oz+k['z'][0], X(SL+150), oz+H), SCIANA, 'W-ZABUDOWA', 18)
     zs = [(X(SL+20+(i % 2)*45), oz+40+i*95) for i in range(int((k['z'][0]-80)/95))]
     d.pline(zs, 'W-MEBLE', 18)
-    d.t(X(SL+300), oz+2450, 'zasłona', 1.8, 90)
+    d.t(X(SL+230), oz+2000, 'zasłona', 1.8, 90)
     kx = X(-12613)
     d.fill(box(kx, oz, kx+30, oz+H), SPIEK, 'W-ZABUDOWA', 18)
     pn = {'PIR03': (*SA.punkty()['PIR03'][1:], 64, 116), 'GN14': (-14670, 300, 290, 80),
@@ -543,7 +543,7 @@ def rozwiniecie():
         lay = 'T-SSWIN' if nm=='PIR03' else 'E-STEROWANIE' if nm == 'KL24' else 'T-AUTOMATYKA' if nm == 'HD02' else 'T-LAN' if nm == 'LAN03' else 'E-GNIAZDO'
         ukryty = nm in ('GN15', 'HD02', 'GN14', 'LAN03')
         d.poly(box(X(y)-w/2, oz+z-h/2, X(y)+w/2, oz+z+h/2), lay, 35, **({'linetype': 'KRESKOWA'} if ukryty else {}))
-    d.t(X(-13010), oz+2400, 'PIR03', 1.8, lay='T-SSWIN', b=True)
+    d.t(X(-16700), oz+2400, 'PIR03', 1.8, lay='T-SSWIN', b=True)
     d.t(X(-14970), oz+390, 'za frontem GN14, LAN03', 1.8, lay='E-GNIAZDO', tlo=True)
     d.t(X(-14940), oz+1000, 'za ekranem GN15, HD02', 1.8, lay='E-GNIAZDO', tlo=True)
     d.r.wymiary([X(v) for v in (SL, C['kolumny']['y'][0]-kw/2, p['y'][0], t['os_y']-tw[0]/2, t['os_y'], t['os_y']+tw[0]/2, p['y'][1], C['kolumny']['y'][1]+kw/2, -12613)],

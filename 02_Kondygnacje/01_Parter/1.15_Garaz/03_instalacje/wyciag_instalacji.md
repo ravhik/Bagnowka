@@ -2,16 +2,15 @@
 
 > Wygenerowano automatycznie przez `scal_dom.py` z centralnej bazy domu (`01_Baza_Domu/instalacje/`). **Nie edytuj tego pliku ręcznie.**
 
-## 1. Elektryka, oświetlenie i Smart Home (28 punktów)
+## 1. Elektryka, oświetlenie i Smart Home (27 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
 | `AGR` | G | -340, -7400, 1200 | N | RG | RG-Q21 / styk obecności napięcia → RG/IO1.DI09 | Gniazdo wejściowe agregatu CEE 32 A 5P IP67 (męskie) na elewacji zachodniej, przepust wprost za RG |
 | `BR01` | T | 540, -570, 1100 | E | SATEL | — (SATEL) / Z21 | Niezależna krańcówka bramy garażowej, pełne zamknięcie. |
-| `BR02` | T | 5900, -570, 1100 | S | SATEL | — (SATEL) / Z51 | Niezależna krańcówka bramy garażowej, pełne otwarcie. |
 | `CAM01` | T | 50, 220, 2800 | SUFIT | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, podjazd i brama. |
 | `CAM07` | T | 7270, -750, 2800 | SUFIT | RACK | — / SW-A PoE; VLAN 40 | Kamera IP PoE, wnętrze garażu. |
 | `CO01` | H | 5140, -6700, 450 | N | LS01 | — / siłowniki ← RG/IO2.DO17-21 (C297-S) | Rozdzielacz CO podłogówki, 8 obwodów, siłowniki NO 24 V, we wnęce pod oknem O11 |
-| `DET01` | T | 3470, -4930, 2800 | SUFIT | SATEL | — (SATEL) / Z28 | Czujka ciepła (klasa A2) w garażu, sufit, ≥ 50 cm od ścian |
+| `DET01` | T | 3470, -4930, 2800 | SUFIT | SATEL | — (SATEL) / Z28 | Czujka ciepła (klasa A2) w garażu, sufit, ≥ 50 cm od ścian • Czujka SATEL TSD-1, tryb ciepło |
 | `GN33` | G | 140, -3690, 1200 | E | RG | RG-Q16 / — | Gniazda garażu IP54: 2 × 2P+Z (ściana zach., h +1200 — praktyka garażowa) |
 | `GN33b` | G | 140, -1720, 1250 | E | RG | RG-Q16 / — | Gniazda przy bramie IP54: 2 × 2P+Z (myjka/odkurzacz; 74 cm i +65 cm od kranika ZG-BR) |
 | `GN34` | G | 3980, -6645, 1100 | N | RG | RG-Q16 / — | Gniazda garażu IP44: 2 × 2P+Z (warsztat) |
@@ -25,8 +24,8 @@
 | `KL13` | K | 7480, -5860, 1100 | N | RG | — (SELV 24 V z PS24) / k1→IO1.DI02; k2→IO1.DI03 | Stacja 2-klaw.: k1 Gr1, k2 Gr2 |
 | `KT13` | T | -80, -3060, 1540 | E | SATEL | — (SATEL) / Z13 | Kontaktron, okno garażu. |
 | `LS01` | H | 5140, -6700, 860 | N | R-AUT | RA-Q10 / RG/IO2 RS-485 (C297-M) | Zestaw strefowy: moduł NTC tM-TH8, zasilacz 24 V i zaciski, w szafce CO01 pod oknem O11; miejsce na listwę 230 mm |
-| `PIR05` | T | 7150, -6030, 2400 | N | SATEL | — (SATEL) / Z26 | Czujka alarmowa PIR/dualna. Zweryfikować pole detekcji. |
-| `SY01` | T | 7890, -700, 1100 | W | SATEL | — (SATEL) / OUT1/OUT2 | Sygnalizator zewnętrzny. Lokalizacja do uzgodnienia. |
+| `PIR05` | T | 7620, -5900, 2400 | W | SATEL | — (SATEL) / Z26 | Czujka ruchu SATEL GREY Plus (podczerwień i mikrofala) w narożniku garażu nad drzwiami do domu: brama, okno O2, drzwi 1.14 i do domu |
+| `SY01` | T | 7890, -700, 2700 | SUFIT | SATEL | — (SATEL) / OUT1/OUT2 | Sygnalizator zewnętrzny SATEL SP-4006 R z własnym akumulatorem, wysoko na ścianie garażu przy wejściu |
 | `TS17` | H | 6700, -6060, 1500 | N | LS01 | 24 V LS / → LS01 strefa Z4 (sterujący) | Czujnik temperatury w puszce pod zaślepką ze szczelinami, bez pokrętła i nastawy na miejscu, na ścianie południowej garażu, między PIR05 a regałem; strefa LS01.Z4, 8–12 °C |
 | `W10` | G | 2124, -6555, 2050 | N | RG | RG-Q19 / RG-Q22 / LAN (C304) → HA; EPS-STATUS/SOC-LOW/ALARM → RG IO2.DI01–03 | Falownik hybrydowy 3F 12 kW (2 MPPT: 15-16 pan. S 7,2-8,0 kWp + rez. W) + BESS LFP 13,8 kWh (rez. 16,6) |
 | `W11` | G | 3300, -2550, 2800 | SUFIT | RG | RG-Q39 / impuls RG/IO1.DO09; stan W11-S → IO1.DI05; KL12 | Napęd bramy garażowej 230 V (sufit, oś prowadnicy) |

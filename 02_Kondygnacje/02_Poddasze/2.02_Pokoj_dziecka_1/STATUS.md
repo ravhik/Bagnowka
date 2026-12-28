@@ -35,3 +35,7 @@
 ## Zmiana · 28.12.2026 (P-284)
 
 - LED cokołu P2.02.2 usunięty. Drugi klawisz KL16 i KL17 włącza lampkę nocną LN03. Szafa ma gotowy system LED z kontaktronem. Zmieniony arkusz: `IE-2.02`.
+
+## Alarm i czujniki · 28.12.2026
+
+- Czujka dymu DET11 na płaskiej części sufitu (P-291).

@@ -39,3 +39,7 @@ Instalacje sanitarne: Nawiew 40 m³/h. Potwierdzić opór cieplny posadzki wraz 
 ## Zmiana · 28.12.2026 (P-284)
 
 - LED witryny P2.04.2 usunięty, KL19 i KL20 mają po jednym klawiszu. Szafa ma gotowy system LED z kontaktronami. Zmieniony arkusz: `IE-2.04`.
+
+## Alarm i czujniki · 28.12.2026
+
+- Czujka dymu DET12 na płaskiej części sufitu (P-291).

@@ -9,6 +9,14 @@ meble:
   H05: [zamkniecie, 9910, -9578, 50, 1000, 1100, W, Powrót balustrady od holu, 1500]
 wentylacja: {}
 punkty:
+  KT19:
+    xyz: [2670, -9485, 2130]
+    grupa: T
+    obwod: — (SATEL)
+    ster: Z62
+    kabel: [C498, 'YTKSY 2×2×0,5', '13']
+    funkcja: 'Kontaktron S-3 w skrzydle uchylnym O8'
+    cel: 'Jak w pokojach dzieci (P-289).'
   K6a:
     xyz: [4000, -9980, 2500]
     grupa: L
@@ -124,7 +132,7 @@ punkty:
     obwod: — (SATEL)
     ster: Z27 → INT-ORS • IO1.DI10
     kabel: [C263, 'YTDY 6×0,5', '13']
-    funkcja: Mini PIR alarmowy wpuszczany w sufit. Zachodni odcinek holu.
+    funkcja: Czujka ruchu sufitowa SATEL AQUA Ring Ø97 × 29. Zachodni odcinek holu.
     bylo_PD09: [5370, -9310, 2500]
     cel: Podejście do schodów od 2.02. Maskować O8 i ruch na niższej kondygnacji.
   PIR07:
@@ -133,7 +141,7 @@ punkty:
     obwod: — (SATEL)
     ster: Z45 → INT-ORS • IO1.DI11
     kabel: [C384, 'YTDY 6×0,5', '20']
-    funkcja: Mini PIR alarmowy wpuszczany, wschodni odcinek holu. Niezależne wejście SATEL.
+    funkcja: Czujka ruchu sufitowa SATEL AQUA Ring Ø97 × 29, wschodni odcinek holu. Niezależne wejście SATEL.
     bylo_PD09: [11600, -9130, 2500]
     cel: Przecina ruch 2.04/05 do schodów. Maskować drzwi łazienki i nie kierować na okna.
   DET05:
@@ -142,16 +150,17 @@ punkty:
     obwod: — (SATEL)
     ster: Z32
     kabel: [C268, 'YTDY 6×0,5', '17']
-    funkcja: Czujka dymu optyczna, hol piętra, sufit
+    funkcja: Czujka dymu SATEL TSD-1, tryb dym, hol piętra, sufit
     bylo_PD09: [8140, -9850, 2500]
     cel: Od strony pełnej posadzki, przy górnym holu, między oprawami. Sprawdzić kartę i dym testowy.
   SY02:
-    xyz: [5820, -10780, 2105]
+    xyz: [12100, -9980, 2500]
     grupa: T
     obwod: — (SATEL)
     ster: OUT3
-    kabel: [C295, 'YTDY 6×0,5', '15']
-    funkcja: Sygnalizator wewnętrzny. Lokalizacja do uzgodnienia.
+    kabel: [C295, 'YTDY 6×0,5', '22']
+    funkcja: 'Syrena wewnętrzna SATEL SPW-100 schowana w suficie między jętkami, pod nią biała płytka perforowana 180 × 180 w licu na magnesach'
+    cel: 'W linii lamp, w połowie między K6e i K6f, przy drzwiach pokoi dzieci. Od ciepłej strony folii (P-292).'
   AP03:
     xyz: [10300, -10000, 2500]
     grupa: T

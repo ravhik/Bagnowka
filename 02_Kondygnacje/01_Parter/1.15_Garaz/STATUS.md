@@ -32,3 +32,7 @@
 ## Zmiana · 28.12.2026 (P-283)
 
 - Zestaw strefowy `LS01` w szafce `CO01`: moduł NTC, zasilacz 24 V i zaciski. Strefami steruje `R-AUT/IO1.DO17–21`, kable `C297`, `C297-M` i `C297-S` po ok. 11 m. Potwierdzić miejsce 800 × 200 × 100 w szafce. Zmieniony arkusz: `IE-1.15_K1`.
+
+## Alarm i czujniki · 28.12.2026
+
+- PIR05 w narożniku nad drzwiami do domu, widzi bramę, okno i oboje drzwi (P-288). Jedna krańcówka bramy BR01 (P-290).

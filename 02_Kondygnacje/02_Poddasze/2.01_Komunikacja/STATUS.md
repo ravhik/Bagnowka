@@ -37,3 +37,7 @@ Instalacje sanitarne: Woda z pionu S1 idzie pod podłogą do łazienki 2.03. Hol
 
 - Przytulne, nowoczesne siedzisko przy oknie (P-242). Rozdzielnica w strychu, nie na korytarzu. Kanały przy podłodze pod oknem, jako przedłużenie parapetu, i w zabudowie pionu (P-250).
 - Mocowanie bramki na górze schodów (P-218): [WZ-1](../../Wzmocnienia/WZ-1_Wzmocnienia_i_bramki.pdf).
+
+## Alarm i czujniki · 28.12.2026
+
+- Syrena SY02 schowana w suficie między K6e i K6f, widać tylko białą płytkę perforowaną 180 × 180 (P-292). Kontaktron KT19 na skrzydle O8 (P-289).

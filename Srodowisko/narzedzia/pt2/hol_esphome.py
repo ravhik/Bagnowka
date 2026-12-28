@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""ESPHome RPral/IO1 — część holu 1.02 (P-230): jeden klawisz KL27, czujniki MW2 i MW6, lampy K4, lampka nocna KN-P2.
+"""ESPHome RPral/IO1 — część holu 1.02 (P-230): jeden klawisz KL27, czujniki MW2 i PIR02 (styk z SATEL, P-290), lampy K4, lampka nocna KN-P2.
 
 Całość działa w module, bez Home Assistant i bez sieci. Przy prefabrykacji RPral scalić z częścią gabinetu (gab_esphome.py) na tym samym module.
 Uruchomienie: hol_esphome.py [--bez-esphome]. Kod 1 przy błędzie."""
@@ -24,7 +24,7 @@ OUT = ROOT / "02_Kondygnacje" / "01_Parter" / "1.02_Komunikacja" / "03_instalacj
 ROB = ROOT / "Srodowisko" / "_build" / "parter" / "_robocze" / "esphome_102"
 SP = yaml.safe_load((ROOT / "Srodowisko" / "dane" / "sprzet_automatyki.yaml").read_text(encoding="utf-8"))
 NAG = "# {plik} — WYGENEROWANE (Srodowisko/narzedzia/pt2/hol_esphome.py), część holu 1.02. Nie edytować ręcznie.\n"
-WE = {"KL27": 15, "MW6": 16, "MW2": 17}
+WE = {"KL27": 15, "PIR02": 9, "MW2": 17}
 WY = {"K4": 2, "KN-P2": 4}
 
 LOGIKA = """
@@ -202,7 +202,7 @@ KLAWISZ = """    on_multi_click:
 def konfiguracja():
     W = lambda k, nazwa, i, tresc="", **o: A.wej(SP, "M-IO", WE[k], nazwa, i, tresc, **o)
     t = LOGIKA + W("KL27", "KL27 — krótko: lampy, przytrzymanie: stałe świecenie", "kl27", KLAWISZ)
-    for k, gdzie in (("MW2", "korytarz"), ("MW6", "wnęka przy gabinecie")):
+    for k, gdzie in (("MW2", "korytarz"), ("PIR02", "wnęka przy gabinecie, styk INT-ORS")):
         t += W(k, f"{k} — {gdzie}", k.lower(), extra="    device_class: occupancy\n")
     t = A.io(1, {f"DO{n:02d}": k for k, n in WY.items()}, SP, t, "hol 1.02 — lampy, lampka nocna, klawisz, czujniki")
     t = re.sub(r"^# .*WYGENEROWANE.*\n", NAG.format(plik=PLIK), t, count=1).replace("r-aut-", "rpral-").replace("R-AUT", "RPral")

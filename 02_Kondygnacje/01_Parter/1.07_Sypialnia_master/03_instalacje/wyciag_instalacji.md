@@ -2,10 +2,11 @@
 
 > Wygenerowano automatycznie przez `scal_dom.py` z centralnej bazy domu (`01_Baza_Domu/instalacje/`). **Nie edytuj tego pliku ręcznie.**
 
-## 1. Elektryka, oświetlenie i Smart Home (31 punktów)
+## 1. Elektryka, oświetlenie i Smart Home (32 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
 | `CAM04` | T | 17910, -17660, 2800 | SUFIT | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, ogród południowy. |
+| `DET10` | T | 14920, -13320, 2800 | SUFIT | SATEL | — (SATEL) / Z56 | Czujka dymu SATEL TSD-1, tryb dym, w osi lamp SM1, w połowie między SM1b i SM1c |
 | `GN10` | G | 17585, -13737, 650 | W | RPral | RPral-Q11 / — | 2 × 2P+Z + USB-C nad szafką płn., w gładkim polu lameli |
 | `GN11` | G | 17585, -17063, 650 | W | RPral | RPral-Q11 / — | 2 × 2P+Z + USB-C nad szafką płd., w gładkim polu lameli |
 | `GN12` | G | 13655, -15700, 1250 | E | RPral | RPral-Q12 / — | RTV 3 × 2P+Z na ścianie w wycięciu zabudowy, obok uchwytu (TV, Ambilight DIY) |
@@ -19,7 +20,7 @@
 | `LAN02` | T | 13680, -15000, 300 | E | RACK | — / SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby) | RTV, dwa niezależne porty. |
 | `N3` | K | 16260, -17305, 2450 | N | RPral | RPral-Q09 / IO3.DO05 ZAŁ / DO06 KIER | zasilanie żaluzji fasadowej — puszka nad nadprożem przy ościeżu wsch. |
 | `N4` | K | 13735, -17225, 2700 | SUFIT | RPral | RPral-Q09 / IO3.DO07 ZAŁ / DO08 KIER | zasilanie napędu karnisza w maskownicy (narożnik zach.) |
-| `PIR08` | K | 14797, -12891, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / IO2.DI12 | PIR kierunkowy (nie-alarmowy) przejścia sypialni 24 V, NO → SM5, natynkowy |
+| `PIR08` | K | 14797, -12891, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / IO2.DI12 | Czujnik ruchu SATEL AQUA S 24 V na uchwycie, soczewka kurtynowa, pole zwrócone na podłogę: przejście sypialni → SM5. Nie należy do alarmu |
 | `SM10` | L | 13955, -12900, 2760 | SUFIT | RPral | RPral-Q03 / stałe (kontaktrony 24 V) | LED w drążkach szafy (4 profile po ok. 1,1 m) i profil górny, 3000 K; zasilacz 24 V 60 W w górnej blendzie za klapką, kontaktrony skrzydeł |
 | `SM1a` | L | 14920, -10850, 2800 | SUFIT | RPral | RPral-Q03 / DIM1.O1 (SW1 ← IO2.DO09) | tuba natynkowa 60°, wys. ok. 120 mm • Oś przejścia x 14,92 między szafą (14,37) a ścianą (15,46); poza zasięgiem skrzydeł szafy (14,82); 0,85 m za drzwiami |
 | `SM1b` | L | 14920, -12240, 2800 | SUFIT | RPral | RPral-Q03 / DIM1.O1 (SW1 ← IO2.DO09) | tuba natynkowa 60°, wys. ok. 120 mm • Oś przejścia; y = oś drzwi do garderoby (−11,83…−12,64) |

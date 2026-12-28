@@ -78,7 +78,7 @@ def io1():
             - light.turn_on: ln01
     on_release:
       - light.turn_off: ln01
-""", filtr="[delayed_off: 120s]", extra="    device_class: occupancy\n")
+""", filtr="[invert, delayed_off: 120s]", extra="    device_class: occupancy\n")
     t += W(13, "K-3D — drukarka pod napięciem", "k_3d", """    on_release:                              # zanik przy załączonym zezwoleniu = odcięcie przez SATEL: nie wracać samoczynnie po skasowaniu alarmu
       - if:
           condition:

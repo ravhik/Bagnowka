@@ -5,8 +5,8 @@
 ## 1. Elektryka, oświetlenie i Smart Home (11 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
-| `CZ4` | K | 4945, -8120, 2800 | SUFIT | R-AUT | — (SELV 24 V z PS24) / IO1.DI09 | Czujnik obecności PIR/HF 24 V DC natynkowy (P-229) w osi przejścia x=4945, y=-8120 (poza podciągiem Poz-0.5 y=-8560..-8320) → Sp1, Sp2 |
-| `DET03` | T | 4945, -7320, 2800 | SUFIT | SATEL | — (SATEL) / Z30 | Czujka ciepła SATEL Z30 w osi sufitu x=4945 w głębi przy strefie AGD |
+| `CZ4` | K | 4945, -8120, 2800 | SUFIT | R-AUT | — (SELV 24 V z PS24) / IO1.DI09 | Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło spiżarni Sp1, Sp2. Czas świecenia i próg jasności ustawia program |
+| `DET03` | T | 4945, -7320, 2800 | SUFIT | SATEL | — (SATEL) / Z30 | Czujka ciepła SATEL Z30 w osi sufitu x=4945 w głębi przy strefie AGD • Czujka SATEL TSD-1, tryb ciepło |
 | `GN27` | G | 6305, -8100, 460 | W | R-AUT | RA-Q08 / — | Chłodziarka podblatowa (róg SE): gniazdo 2P+Z 16 A na ścianie wsch. za otwartą półką podblatową PB-U (dostęp bez odsuwania) |
 | `GN28` | G | 6305, -7320, 1100 | W | R-AUT | RA-Q26 / — | Ściana wsch. (róg NE) nad blatem (2×2P+Z 16 A): AirFryer + rezerwa (dedykowany obwód RA-Q26) |
 | `GN29` | G | 3735, -7920, 1100 | E | R-AUT | RA-Q27 / — | Ściana zach. nad blatem za mikrofalówką (2×2P+Z 16 A, h +1100): mikrofalówka + rezerwa (obwód RA-Q27) |

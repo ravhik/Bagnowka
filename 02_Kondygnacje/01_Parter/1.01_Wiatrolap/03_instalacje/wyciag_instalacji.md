@@ -17,9 +17,9 @@
 | `KL1` | K | 11380, -4915, 1100 | S | RPral | — (SELV 24 V z PS24) / k1→IO1.DI01; k2→PWM2.IN1 | Stacja 2-klawiszowa na ścianie płn. przy Dz1 (oś x 11,38, h +1100 = 190 mm nad konsolą E01): k1 K1 (długie: Wyjście), k2 K2 |
 | `KN-P1` | L | 11525, -7412, 300 | W | RPral | RPral-Q01 / IO1.DO03 | nocna dopuszkowa 230 V • Panel dębowy strefy bezpiecznej SW09 (h +300, środek panelu 595 mm), oświetla próg drzwi loftowych E06 |
 | `KT01` | T | 10760, -4760, 1100 | S | SATEL | — (SATEL) / Z01 | Kontaktron, drzwi Dz1. |
-| `MAN01` | T | 9860, -6880, 1450 | E | SATEL | — (SATEL) / magistrala KPD | Manipulator alarmowy SATEL w płn. skrzydle zamkniętej szafy E12a (h +1450, dostęp przy wejściu Dz1 i przejściu z garażu) |
-| `MW1` | K | 10700, -6000, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / IO1.DI06 + PWM2.IN5 | Czujnik obecności mmWave/HF 24 V DC, natynkowy sufitowy na osi x 10,70 w połowie między K1a i K1b (600 mm odstępu) → K1/K2 dzień-noc |
-| `PIR01` | T | 11460, -4960, 2600 | S | SATEL | — (SATEL) / Z22 | Czujka alarmowa PIR/dualna SATEL Z22 w narożniku płn.-wsch. nad Dz1 i konsolą (h +2600, poza lustrami, pole na Dz1/D-1.15a/E06) |
+| `MAN01` | T | 9860, -6880, 1450 | E | SATEL | — (SATEL) / magistrala KPD | Jedyny manipulator SATEL INT-KLCD w płn. skrzydle zamkniętej szafy E12a (h +1450): zapas dla panelu HA1, dostęp przy Dz1 i przejściu z garażu |
+| `MW1` | K | 10700, -6000, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / IO1.DI06 + PWM2.IN5 | Czujnik ruchu SATEL AQUA Ring S 24 V, sufitowa Ø97 × 29: światło wiatrołapu dzień i noc. Czas świecenia i próg jasności ustawia program |
+| `PIR01` | T | 11460, -4960, 2600 | S | SATEL | — (SATEL) / Z22 | Czujka ruchu SATEL SLIM-PIR w narożniku płn.-wsch. nad Dz1 i konsolą (h +2600, poza lustrami, pole na Dz1, D-1.15a i E06) |
 | `TP01` | H | 10700, -6300, 0 | W | TS01 | — / → TS01 wejście FS | Czujnik podłogowy NTC w rurce osłonowej Ø16 zaślepionej od puszki TS01 do wolnej posadzki 1.01 |
 | `TS01` | H | 11525, -7234, 1500 | W | LS01 | — (24 V z LS) / → LS01 strefa Z5 (sterujący) | Czujnik temperatury w puszce pod zaślepką ze szczelinami, bez pokrętła i nastawy na miejscu, w polu dębowej okładziny SW09, między lustrem a otwartymi drzwiami E06; strefa LS01.Z5 (1.01 + 1.12) |
 

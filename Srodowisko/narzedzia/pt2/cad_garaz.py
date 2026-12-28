@@ -19,7 +19,7 @@ EV,err2=check(M,P,True)
 if err or err2:
     raise ValueError(err+err2)
 pr=yaml.safe_load((ROOT/'Srodowisko/dane/projekt.yaml').read_text('utf8'))
-pr['projekt'].update(rewizja='G7',data='2026-12-26')
+pr['projekt'].update(rewizja='G7',data='2026-12-28')
 r=Rys('A1','F-1.15','Garaż  /  Wariant G7 — dwa auta, otwarta zabudowa płd., PV/BESS, zlew SW i kranik',
       'Funkcja, przejścia i wyposażenie   •   wymiary w mm od lic wykończonych   •   PW K, PB, PT02 i G7',
       'Wnętrza   /   garaż','1:25',SimpleNamespace(pr=pr),'G7 — projekt zatwierdzony przez inwestora 26.12.2026')
@@ -145,7 +145,7 @@ def plan():
         kx,ky=G['kranik_brama']['xy']
         r.m.add_circle((kx+45,ky),38,dxfattribs={'layer':'S-WOD-ZW'}).rgb=blue
         txt(kx+245,ky,'ZG-BR',1.9,layer='S-WOD-ZW')
-    for k in ['PIR05','DET01','KT13','BR01','BR02']:
+    for k in ['PIR05','DET01','KT13','BR01']:
         point(k,'T-SSWIN',-225 if k=='PIR05' else 50,148)
     point('TS17','T-AUTOMATYKA',-20,140)
     point('KL13','E-STEROWANIE',-198,0)

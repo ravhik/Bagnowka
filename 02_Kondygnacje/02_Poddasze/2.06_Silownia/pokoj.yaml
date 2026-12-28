@@ -19,6 +19,14 @@ meble:
 wentylacja:
   N-2.06: [13450, -13900]
 punkty:
+  KT18:
+    xyz: [12350, -17270, 1700]
+    grupa: T
+    obwod: — (SATEL)
+    ster: Z61
+    kabel: [C497, 'YTKSY 2×2×0,5', '28']
+    funkcja: 'Kontaktron S-3 w skrzydle otwieranym O9'
+    cel: 'Część stała bez czujnika; szyba w polu PIR07 po wyjściu na hol (P-289).'
   Si1a:
     xyz: [12830, -13950, 2650]
     grupa: L
@@ -171,20 +179,11 @@ punkty:
     funkcja: Głośnik, strefa 5, prawy.
     bylo_PD09: [13740, -15800, 2650]
     cel: Kanał wschodni symetryczny względem kalenicy, wewnątrz Si1b/c.
-  CZ-PD6:
-    xyz: [13450, -13150, 2650]
-    grupa: K
-    obwod: PS24 • rezerwa
-    ster: IO2.DI16
-    kabel: [PD2-CZ-PD6, 24 V do doboru, pomiar]
-    funkcja: Obecność trening
-    bylo_PD09: [12835, -13150, 2650]
-    cel: Przesunięta na oś kalenicy (600 mm od obu szyn Si1a/Si1b, 750 mm od N-2.06), aby ciąg Si1a biegł nieprzerwanie od drzwi.
 projekt:
   temat: ATX Cable Smith Rack 2×90 kg + wolny plac przed lustrem i piłkarzyki na stałe
   wykonczenie: 'Jasny parkiet dębowy na całej sali, czarna mata gumowa T21 (12 mm, 310 × 420 cm) wyłącznie pod strefą ATX, ciężarów i ćwiczeń przed lustrem. Lustro T16 od narożnika T17 po skos wschodni (375 × 183 cm). Bez szafki T14. Dwa równoległe ciągi Si1a (5,4 m) i Si1b (3,45 m).'
   scenariusz: 'Stacja ATX-SRX-650 (suwnica Smitha + Half Rack + 2×90 kg wyciągi + drążek) odsunięta 95 cm od ściany TV (2,10 m od sztangi) i zwrócona do lustra T16 — przed lustrem 1,74 m wolnej maty (2,60 m przy hantlach T03 i ławce T12). Piłkarzyki T05 na stałe w strefie NW (H 1,86–2,24 m, 2,5 m od O9).'
-  sterowanie: 'KL23 • k1 Si1a+Si1b, k2 PDLC. Ciąg Si1a biegnie bez przerw od drzwi przez całą salę; Si1b doświetla strefę ciężarów przy lustrze (razem 12 × GU10, bez Si1c). CZ-PD6 w osi kalenicy. GN43 za bieżnią, GN66 obok ATX.'
+  sterowanie: 'KL23 • k1 Si1a+Si1b, k2 PDLC. Ciąg Si1a biegnie bez przerw od drzwi przez całą salę; Si1b doświetla strefę ciężarów przy lustrze (razem 12 × GU10, bez Si1c). GN43 za bieżnią, GN66 obok ATX.'
   koordynacja: 'KRYTYCZNE: masa ATX-SRX-650 wynosi 380 kg (z obciążeniem ~550–650 kg) — wymaga potwierdzenia nośności stropu przez konstruktora przed zakupem! Sprzęt wolnostojący na macie T21 bez kotwienia nad rurami CO-2.06. W17 nad lustrem T16, serwis od dołu.'
   widok: Południe • ekran, okno, piłkarzyki T05 i ATX-SRX-650
   elementy: [T05, T01, T15, T04, T20]

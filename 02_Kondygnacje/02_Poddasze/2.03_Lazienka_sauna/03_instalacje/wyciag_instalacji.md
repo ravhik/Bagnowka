@@ -8,6 +8,7 @@ KL18 na zewnątrz • 1 ogólne, 2 lustro i długie W13 z limitem 30 min, 3 pod 
 
 | ID | X | Y | H | Obwód | Sterowanie | Kabel | Typ | Baza m | Funkcja |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| RH06 | 11100 | -7690 | 2500 | — (24 V DC) | RP1/IO1 RS-485 | C499 | U/UTP Cat.6 | 9 | Czujnik wilgotności i temperatury Modbus RTU przy wywiewie, jak RH05 w 1.05 → wietrzenie po kąpieli |
 | ŁP2.03.02 | 11400 | -7060 | 2500 | RP1-Q01 | IO1.DO06 → DM3.1 | C150 | YDYp 3×1,5 | 12 | Oprawa główna łazienki IP44 (1/3), home-run |
 | ŁP2.03.03 | 10560 | -7060 | 2500 | RP1-Q01 | IO1.DO06 → DM3.1 | C362 | YDYp 3×1,5 | 3 | Oprawa ogólna łazienki IP44 (2/3) |
 | ŁP2.03.01 | 10560 | -7690 | 2500 | RP1-Q01 | IO1.DO06 → DM3.1 | C363 | YDYp 3×1,5 | 5 | Oprawa ogólna łazienki IP44 (3/3) |
@@ -16,7 +17,7 @@ KL18 na zewnątrz • 1 ogólne, 2 lustro i długie W13 z limitem 30 min, 3 pod 
 | ŁP2.03.06 | 11245 | -4535 | 1055 | RP1-Q01 | IO1.DO08 | C364 | YDYp 3×1,5 | 11 | LED 24 V we wnęce nad wanną, IP65; zasilacz 30 W w szafce U3 poza strefami (P-265) |
 | Sa1 | 8620 | -7650 | 817 | RP1-Q01 | IO1.DO09 | C153 | YDYp 3×1,5 | 7 | LED pod ławką sauny IP67, ≤90 °C; zasilacz 24 V 30 W w szafce U3; w kabinie przewód silikonowy. Jeśli sterownik sauny ma wyjście światła 24 V, użyć jego |
 | KL18 | 11200 | -8574 | 1100 | — (SELV 24 V z PS24) | k1→IO1.DI05; k2→IO1.DI06; k3→PWM1.IN3; k4→IO1.DI07 | C160 | U/UTP Cat.6 | 10 | Stacja 4-klaw.: k1 ŁP-main, k2 lustro: krótko LED ŁP2.03.04, długo mata W13 (30 min), k3 krótko ŁP2.03.05, dwuklik LED nad prysznicem ŁP2.03.09, k4 wnęka nad wanną ŁP2.03.06 |
-| MW7 | 10050 | -7480 | 2500 | — (SELV 24 V z PS24) | IO1.DI08 + PWM1.IN4 | C154 | U/UTP Cat.6 | 10 | Obecność • sygnał do IO1 i PWM1. W AUTO uruchamia tylko światło pod szafką U3. Nie wygaszać ręcznie wybranej sceny. |
+| MW7 | 10050 | -7480 | 2500 | — (SELV 24 V z PS24) | IO1.DI08 + PWM1.IN4 | C154 | U/UTP Cat.6 | 10 | Czujnik ruchu SATEL AQUA Ring S 24 V • sufitowa Ø97 × 29 • styk NC, impuls 2 s • sygnał do IO1 i PWM1. W AUTO uruchamia tylko światło pod szafką U3. Nie wygaszać ręcznie wybranej sceny. |
 | GN38 | 7815 | -5700 | 1070 | RP1-Q06 | — | C155 | YDYp 3×2,5 | 8 | Podwójne IP44 nad blatem, suszarka i prostownica |
 | GN61 | 7815 | -5370 | 1070 | RP1-Q06 | — | C398 | YDYp 3×2,5 | 3 | Podwójne IP44, ściana zachodnia łazienki |
 | W14 | 12165 | -6185 | 300 | RP1-Q13 | zezwolenie RP1/IO2.DO08 | C161 | YDYp 3×2,5 | 8 | Samo gniazdo IP44 pod ewentualny grzejnik elektryczny do 600 W, bez grzejnika (P-265) |
@@ -32,12 +33,13 @@ KL18 na zewnątrz • 1 ogólne, 2 lustro i długie W13 z limitem 30 min, 3 pod 
 | AU07 | 8460 | -7600 | 2020 | — | wzmacniacz strefowy AUDIO-2.07 | C233 | OFC 2×1,5 | 8 | Głośnik, strefa 4, sauna. |
 | ŁP2.03.08 | 11640 | -7690 | 2500 | RP1-Q01 | IO1.DO06 → DM3.1 | PD2-ŁP2.03.08 | YDYp 3×1,5 | pomiar | downlight 60° |
 | ŁP2.03.09 | 11640 | -8265 | 2450 | RP1-Q02 | PWM1.CH3 | C486 | YDYp 3×2,5 (24 V DC) | 11 | LED nad prysznicem, profil 0,9 m w tynku pod sufitem, 24 V SELV, IP65; zasilacz LZ3 w szafie RP1 (P-284) |
-| PN5 | 11000 | -10797 | 1450 | PoE | SW-A port otwarty | PD2-PN5 | U/UTP kat.6 | pomiar | Panel PoE po suchej stronie |
+| PN5 | 11000 | -10797 | 1450 | PoE | rezerwa, kabel zakończony w puszce pod zaślepką | PD2-PN5 | U/UTP kat.6 | pomiar | Tylko kabel na przyszły panel, bez zakupu (P-290) |
 
 ## Zmiany położenia wobec PD09
 
 | ID | PD09 XYZ | PD10 XYZ | Powód |
 | --- | --- | --- | --- |
+| RH06 | nowy | [11100, -7690, 2500] | W połowie między lampami, 0,3 m od wywiewu (P-296). |
 | KL18 | [11200, -8574, 1050] | [11200, -8574, 1100] | Gniazda H 300, włączniki H 1100, decyzja inwestora (P-256). |
 | MW7 | [10075, -7240, 2500] | [10050, -7480, 2500] | Nad dojściem, czujnik z maską korytarza. Nie kończyć kąpieli od braku ruchu. |
 | GN38 | [7815, -6820, 975] | [7815, -5700, 1070] | Nad blatem, 180 od krawędzi lustra i 240 od misy (P-265). |
