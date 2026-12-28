@@ -4,8 +4,11 @@ zasady:
   - "Działanie konieczne (światło, wiatr, limit mocy, woda, pożar) nie zależy od Home Assistant ani sieci."
   - "Czujki alarmowe wchodzą tylko do SATEL; HA odczytuje je przez ETHM-1 Plus."
   - "RS-485 wprost do modułu boneIO, bez bramek GW. Jeden master na magistralę, najwyżej 4 urządzenia na moduł."
+  - "Magistrala przelotowa, bez gwiazdy: tam parą 2, z powrotem parą 3 tej samej skrętki. Razem do 30 m (P-282)."
   - "Nie dokładamy czujnika bez automatyzacji, która go używa."
 max_urzadzen_na_modul: 4      # producent testował 5: https://boneio.eu/pl/docs/esp/products/esp_32_10/hardware-installation
+max_magistrala_m: 30         # limit producenta: https://cdn.boneio.eu/manuals/esp32_cover_cover_mix_EN.pdf, s. 8 (v2025/01)
+dlugosci_m: {LS01: 3, TH03: 23, WS01: 23, TH02: 12, TH08: 11, LS02: 3, TH01: 6, RH05: 9, LS03: 5, TH04: 9}      # Kable.csv rev2; C475 z IE-1.04; C038 i C297-M szacunek
 usuniete: [RG/GW, R-AUT/GW, RPral/GW, RP1/GW]
 rs485:                         # moduł: {urządzenie: [kabel, pomiar, użycie]}; odczyt co 30 s, LM01 co 1 s (założenie)
   RG/IO2:
@@ -13,9 +16,11 @@ rs485:                         # moduł: {urządzenie: [kabel, pomiar, użycie]}
   R-AUT/IO1:
     TH03: [C285, "CO₂, RH, T salonu", "wentylacja, punkt rosy"]
     LS01: [C297-M, "temperatury i nastawy stref", "podgląd, harmonogram"]
+  R-AUT/IO2:                   # P-282: osobno, bo z TH03 przekroczyłoby 30 m
     WS01: [C329, "wiatr, deszcz, słońce, T", "osłony, podlewanie; ochrona od wiatru osobno z WS02"]
-  RPral/IO2:
+  RPral/IO1:                   # P-282: jak wyżej, z TH08 byłoby 34 m
     TH02: [C284, "CO₂, RH, T sypialni", "wentylacja, punkt rosy"]
+  RPral/IO2:
     TH08: [C475, "CO₂, RH, T gabinetu", "wentylacja, punkt rosy"]
   RPral/IO3:
     LS02: [C430, "temperatury i nastawy stref", "podgląd, harmonogram"]
@@ -41,7 +46,8 @@ skraplanie:                    # chłodzenie podłogowe
   czujniki: {SK1: CO01, SK2: CO02, SK3: CO03}
   dzialanie: "czujnik kondensacji na belce zasilania blokuje chłodzenie sprzętowo; przerwany przewód = blokada"
   granica: "zasilanie nie niższe niż najwyższy punkt rosy z TH01–TH04 i TH08 + 2 K; brak świeżego pomiaru = brak chłodzenia"
-  status: "typ i wpięcie dobiera projektant IS razem z listwami; brak kabli SK1–SK3 w zestawieniu"
+  typ: "Danfoss CF-DS 088U0251: na rurę do Ø 50, 24 V AC/DC, styk przełączny bezpotencjałowy, próg 90 ± 3 % RH"      # https://assets.danfoss.com/documents/475710/AI176986477325pl-000302.pdf
+  status: "wpięcie potwierdza projektant IS; brak kabli SK1–SK3 w zestawieniu"
 wymagania_listew:              # LS01–LS03, model niewybrany
   [Modbus RTU z odczytem temperatur i zapisem nastaw, tryb chłodzenia, wejście blokady punktu rosy, siłowniki NO 24 V, czujnik zewnętrzny NTC, wejście czujnika podłogi, praca bez sieci]
 automatyzacje:
@@ -55,4 +61,4 @@ automatyzacje:
     - {gdy: "scena Wyjście", to: "lista otwartych okien, światła wyłączone", bez_HA: "manipulator SATEL pokazuje okna"}
     - {gdy: "pobór wody bez przerwy 2 h w nocy", to: "powiadomienie", bez_HA: "czujki zalania i W7"}
 nie_kupujemy: ["liczniki każdego obwodu", "CO₂ w 2.02, 2.04, 2.05 (możliwe później przez Zigbee ZB01)", "osobna baza danych i Grafana", "LM-B: wstrzymany do sprawdzenia, czy falownik podaje moc szyny B"]
-do_sprawdzenia: ["model listew LS01–LS03", "czy falownik wymaga własnego licznika na osobnej magistrali", "wersja płytki boneIO (Modbus GPIO14/15 w konfiguracji producenta v0.7)", "długość C038 po przełożeniu z RACK do RPral", "kabel C297-M (RS-485 LS01) dopisać do zestawienia"]
+do_sprawdzenia: ["model listew LS01–LS03", "czy falownik wymaga własnego licznika na osobnej magistrali", "wersja płytki boneIO (Modbus GPIO14/15 w konfiguracji producenta v0.7)", "czy ramka Simon 55 Line przyjmuje wkład 55 × 55 czujnika CO₂ (próba na sztuce)"]

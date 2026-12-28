@@ -296,9 +296,9 @@ def cabling():
             return round((abs(x-a)+abs(y-b)+abs(z-h))/1000+1,2)
         return round((abs(a-x)+abs(b-y)+abs(2700-z)+abs(2700-h))/1000+1.5,2)
     comments={
-       'C088':'Ku2 po PT02 jako 24 V z PWM3, przewidzieć 2,5 mm² i 15 m, nie zasilać z 230 V.',
+       'C088':'Ku2 po PT02 jako 24 V z PWM1, przewidzieć 2,5 mm² i 15 m, nie zasilać z 230 V.',
        'C350':'J3 po PT02 24 V, przewidzieć 4 mm² i 16 m z kontrolą zacisków.',
-       'C089':'Ku3a oraz Ku3b na osobnych wyjściach PWM3. Dwa tory 2,5 mm², obliczyć każdy.',
+       'C089':'Ku3a oraz Ku3b na osobnych wyjściach PWM1. Dwa tory 2,5 mm², obliczyć każdy.',
        'C188':'Potwierdzić WLZ RP1 B1 i oddzielny N dla sauny wg PD11. Nazwy źródeł z rev2 wymagają rozdzielenia.',
        'C451':'Propozycja wydzielonego N dla sauny za K-ZN1. Zweryfikować z PD11 i elektrykiem.',
        'C308':'Kierunek zasilania od ZK do RG. W tabeli kierunek ewidencji kabla wg PW.',
@@ -349,7 +349,7 @@ def cabling():
         ('T1-14b','B13','TD • 1032 / −9391 / +12','sonda glikolu wg DTR',7,'Niezależna sygnalizacja i kontrola przerwy, styk do R-AUT IO2.DI10. Przetestować na roztworze DZ.'),
         ('T1-15','UPS AS400','RG IO2.DI06','para SELV, wg DTR',5,'UPS-OK wg E13.1. Interfejs separowany, sprawdzić logikę zaniku i przerwy. Karta AS400 w jedynym slocie.'),
         ('T1-16','UPS','host IT','USB lub RS232',2,'Nadzór lokalny i zamknięcie NAS. Test współpracy sterownika, karty AS400 i zainstalowanych wersji. Ethernet UPS rezerwowy.'),
-        ('C461','R-AUT PWM3','Ku6','24 V wg D2',None,'Uzupełnienie PT02, sprawdzić spadek i długość.'),
+        ('C461','R-AUT PWM1','Ku6','24 V wg D2',None,'Uzupełnienie PT02, sprawdzić spadek i długość.'),
         ('D-TS17','LS01','TS17','24 V LS, wg DTR',None,'Garaż G3, osobna strefa Z4. Trasa przez uzgodnione uszczelnienie.')]:
         wires.append([id,src,dest,t,None,l,ceil(l*1.12) if l else None,detail])
     listed={q[0] for q in wires}
@@ -365,17 +365,17 @@ def cabling():
 def controls():
     rows=channels()
     sheet('24 Sterowanie','Przydział roboczy RG-A i R-AUT',
-          'Wariant do akceptacji. Zestawienie uzupełnia rev2 i proponuje usunięcie przeciążenia DIM oraz PWM. Adresy 1.09–11 nie są zmianą firmware. C300 Ethernet, WS01 / TH03 / LS01 na GW-RA po potwierdzeniu protokołu.',
+          'Wariant do akceptacji. Zestawienie uzupełnia rev2 i proponuje DIM4 dla S2. Adresy 1.09–11 nie są zmianą firmware. C300 Ethernet, TH03 / LS01 na RS-485 modułu R-AUT/IO1, WS01 na R-AUT/IO2, bez bramki (P-280).',
           'Sterownik|Kanał|Funkcja|Podstawa',[30,18,78,56],sorted(rows))
     occ=[]
     for name in sorted(set(r[0] for r in rows)):
         specs=[('O',2)] if 'DIM' in name else [('CH',8),('IN',8)] if 'PWM' in name else [('DI',32),('DO',32)]
         for typ,n in specs:
             count=sum(r[0]==name and r[1].startswith(typ) for r in rows)
-            assert count<=.7*n,(name,typ,count)
+            assert count<=(1 if name.startswith('R-AUT/PWM') else .7)*n,(name,typ,count)
             occ.append([name,typ,count,n,n-count,100*(n-count)/n,'Konserwatywnie 32 użyteczne DI' if typ=='DI' else 'kanały fizyczne'])
     sheet('25 Kanały','Sprawdzenie zapasu na modułach',
-          'Pojemności wg P-19 i G3, obliczone z przydziałów z arkusza 24. Minimum 30% dotyczy każdego rodzaju kanału. Zweryfikować łączny prąd, obciążenie styków i budżet zasilaczy po doborze elementów.',
+          'Pojemności wg P-19 i G3, obliczone z przydziałów z arkusza 24. Minimum 30% dotyczy każdego rodzaju kanału, dla PWM w R-AUT liczone razem dla szafy (P-279). Zweryfikować łączny prąd, obciążenie styków i budżet zasilaczy po doborze elementów.',
           'Moduł|Typ|Zajęte|Pojemność|Wolne|Wolne %|Uwaga',[26,15,16,19,15,17,50],occ)
     return occ
 

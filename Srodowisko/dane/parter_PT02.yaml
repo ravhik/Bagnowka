@@ -3440,8 +3440,8 @@ pytania_inwestora:
     temat: Lokalizacja rozdzielnic E15.1 vs E15.2
     pytanie: Czy przyjąć T1 wg E15.2 w 1.14 (RG 672 M, RACK 42U, osobna rama SATEL z zamianą 64 Plus na 128 Plus, chłodzenie
       techniczne)?
-    wplyw: Układ 1.14 i 1.15, trasy WLZ i obwodów. T1 proponuje R-AUT/PWM3 dla kuchni, DIM4 dla S2 i IO2.DI09/10 dla tac wg
-      arkusza 24. Po akceptacji zaktualizować 1.09–11 i firmware.
+    wplyw: Układ 1.14 i 1.15, trasy WLZ i obwodów. LED kuchni w T1 na R-AUT/PWM1 bez PWM3 (P-279), DIM4 dla S2 i IO2.DI09/10
+      dla tac wg arkusza 24. Po akceptacji zaktualizować 1.09–11 i firmware.
   - id: Q-K4
     temat: Zgody konstrukcyjne i sanitarne Z-1..Z-10 + WK-01
     pytanie: 'Zlecenie projektantom IS/WK pisemnego zatwierdzenia: przesunięcia pionu S1 (Z-3 — blokada drzwi D4!), poszerzenia

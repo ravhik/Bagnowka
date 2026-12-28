@@ -19,6 +19,7 @@ LA,LB,LP=(LOADS[k][0] for k in ('SW-A','SW-B','PP'))
 
 
 def begin(name,title,branch):
+    d.pr['projekt'].update(data=d.DATA.get(name,'2026-12-26'))
     d.r=Rys('A1',name,title,'1.14   /   przepływy i połączenia funkcjonalne   •   identyfikatory wg rev2 i T5   •   wielkości urządzeń wg rzutów',
             branch,'schemat',d.SimpleNamespace(pr=d.pr),'T5 (Opcja A) • zatwierdzony')
     d.r.rzutnia(28,78,795,480,(425.5*S,318*S),S)
@@ -146,10 +147,10 @@ def hydraulic():
 def electric():
     begin('IE2-1.14','Sterowanie i zasilanie   /   zależności','Elektryka i Smart Home')
     row(0,'Rozdzielnica na zachodzie   /   A i B to pola obudowy, N i B1/B2 to nazwy szyn zasilania z rev2',[
-        'RG • 576 M / 2 × 12 × 24, zajęte 395 M (31,4%)',
+        'RG • 576 M / 2 × 12 × 24, zajęte 393 M (31,8%)',
         'RG-E / źródła, pomiary, ochrona i zrzut',
         'RG-A / 2 IO (scalone), 3 PWM, DC-UPS',
-        'R-AUT / 2 IO, 3 PWM, 4 DIM, DC-UPS',
+        'R-AUT / 2 IO, 2 PWM, 4 DIM, DC-UPS',
         'SATEL + KD / jedna obudowa stalowa przy RG'],grey,'E-SILA','x|x|x|x')
     row(1,'Tor pompy   /   B1 z EPS, bez dopuszczenia grzałki oporowej na zasilaniu awaryjnym',[
         'RG-E • B1 / RG-Q31, C16 wg rev2 do oceny',

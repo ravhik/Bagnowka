@@ -182,7 +182,7 @@ PUNKTY_EL = {
     "KL5":    {"typ": "K",   "x": XW_G,  "y": -9370,  "z": 1100, "obw": "SELV 24V",  "kan": "IO2.DI01-04", "opis": "Przycisk 4-klaw.: k1 Dzień, k2 Relaks (+dł. mata W1), k3 Noc LED, k4 Audio/BOOST"},
     "KL5-ROL":{"typ": "K",   "x": XW_G,  "y": -9370,  "z": 1171, "obw": "SELV 24V",  "kan": "IO2.DI05-06", "opis": "Przycisk 2-klaw. (góra/dół w 1 ramce z KL5): roleta okna O3-1.05"},
     "TS05":   {"typ": "H",   "x": XW_G,  "y": -8235,  "z": 1480, "obw": "24V LS02",  "kan": "LS02.Z2",     "opis": "Czujnik temp. podtynkowy na pasie W między umywalką a D-1.05"},
-    "RH05":   {"typ": "H",   "x": 16150, "y": -9480,  "z": H,    "obw": "24V/RS485", "kan": "MODBUS/Q600", "opis": "Szybki czujnik wilgoci RH+T przy wywiewie W-1.05 → auto-BOOST rekuperacji"},
+    "RH05":   {"typ": "H",   "x": 16150, "y": -9480,  "z": H,    "obw": "24V/RS485", "kan": "RPral/IO3 RS-485", "opis": "Szybki czujnik wilgoci RH+T przy wywiewie W-1.05 → HA: Wietrzenie rekuperatora (P-280)"},
     "MW3":    {"typ": "K",   "x": 16150, "y": -8760,  "z": H,    "obw": "SELV 24V",  "kan": "IO2.DI10+PWM1","opis": "Czujnik obecności mmWave sufit GK (automat dzień/noc + auto-off audio)"},
     "AU03":   {"typ": "T",   "x": 16980, "y": -10250, "z": H,    "obw": "AUDIO 1.14","kan": "Strefa 2",    "opis": "Głośnik sufitowy stereo-single IP65 z backboxem (AirPlay 2 / Spotify z telefonu)"},
     # Gniazda — ZERO pod umywalką, ZERO na płytce ryflowanej, ZERO na froncie Geberitu!

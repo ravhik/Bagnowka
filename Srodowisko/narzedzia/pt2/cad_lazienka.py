@@ -12,6 +12,7 @@ import os
 import sys
 from pathlib import Path
 
+import copy
 os.environ['BAG_PILOT'] = 'Srodowisko/_build/parter'
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -523,11 +524,13 @@ def build_rozwiniecia_105():
 # ====================================================================== ARKUSZ 3: IE-1.05 Elektryka i Smart Home (W2)
 def build_elektryka_105():
     sc = 20
+    mi = copy.copy(m)
+    mi.pr = {**m.pr, 'projekt': dict(m.pr['projekt'], data='2026-12-28')}      # P-280: RH05 na RPral/IO3
     r = Rys(
         'A2', 'IE-1.05',
         '1.05 Łazienka rodziców — Instalacja elektryczna, oświetlenie GK, strefy IP i Smart Home (W5)',
         'Skala 1:20 • gniazda 2×2 pod + 2×1 w lustrze • ukryte GN-WC na boku N przedścianki • LED sufitu GK tylko ściana S • KL5+KL5-ROL',
-        'Instalacje elektryczne i Smart Home', '1:20', m,
+        'Instalacje elektryczne i Smart Home', '1:20', mi,
         stadium='BRAMKA 3 — ELEKTRYKA / SMART HOME W5',
     )
     r.rzutnia(22, 68, 286, 330, (16600, -9300), sc)
@@ -571,7 +574,7 @@ def build_elektryka_105():
         '1. Gniazda umywalkowe (strefa 3, IP44, RCD 30 mA): ZERO w szafce pod umywalką i ZERO na płytce ryflowanej! Od spodu szafki lustrzanej po 2×2P+Z (GN50a/b) + wewnątrz po otwarciu drzwi po 1×2P+Z (GN89a/b).\n'
         '2. Dyskretne gniazdo przy WC GN-WC (2P+Z + USB-C IP44 z klapką): schowane NA PÓŁNOCNYM BOKU przedścianki (y=-9169, h=+76 cm — niewidoczne z frontu Geberitu!), 8 cm za rogiem od półeczki tel. w uchwycie papieru na Gebericie (h+72).\n'
         '3. Oświetlenie LED w suficie GK nad prysznicem TYLKO wzdłuż ściany S (SW14, 179 cm) zgrane w pionie z wnęką kosmetyczną SW14; sterowanie bez tabletu PN1 (KL5 + KL5-ROL, lokalnie na BoneIO).\n'
-        '4. Czujnik wilgoci RH05 przy W-1.05 → auto-BOOST Zehnder Q600; głośnik IP65 AU03 w suficie GK z backboxem (AirPlay 2 / Spotify Connect z telefonu).'
+        '4. Czujnik wilgoci RH05 przy W-1.05: RS-485 do RPral/IO3 (C038), Home Assistant włącza Wietrzenie rekuperatora (P-280); głośnik IP65 AU03 w suficie GK z backboxem (AirPlay 2 / Spotify Connect z telefonu).'
     )
     r.pakapit(uw, 316, y_t - 4, 268, 1.58)
 
@@ -580,7 +583,7 @@ def build_elektryka_105():
         ('K-KOLIZJA', 'Strefa 1 (kabina Radaway 179×109): wyłącznie 24 V SELV, IP65/IP67 (Ł6, Ł6-LED, AU03 IP65)', 22, 49),
         ('O-LED', 'LED: Ł2d (pod szafką) + Ł2g (sufit GK), Ł3 (noc), Ł6-LED (nisza sufitu GK + wnęka SW14 — tylko ściana S)', 22, 42),
         ('E-GNIAZDO', 'Gniazda IP44 (0 pod umyw.!): GN50a/b (2×2 pod lustrem), GN89a/b (2×1 w lustrze), GN-WC (bok N), GN90', 22, 35),
-        ('E-STEROWANIE', 'KL5 + KL5-ROL (ramka 2×, bez PN1), TS05, RH05 (wilgoć → BOOST Q600), MW3, KT05, ZA02', 22, 28),
+        ('E-STEROWANIE', 'KL5 + KL5-ROL (ramka 2×, bez PN1), TS05, RH05 (wilgoć → Wietrzenie), MW3, KT05, ZA02', 22, 28),
     ]:
         r.p.add_line((lx, ly + 1.0), (lx + 10, ly + 1.0), dxfattribs={'layer': lay, 'lineweight': 35})
         r.pt(f'[{lay}]  {txt}', lx + 12, ly, 1.62)

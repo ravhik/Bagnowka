@@ -12,7 +12,7 @@
 ## Zatwierdzone decyzje inwestora (T5 / Opcja A · 26.12.2026)
 
 - **Ściana zachodnia (100% sucha):**
-  - **RG 576 M** (`1100 × 280 × 1950 mm`, 2 pola × 12 rzędów × 24 M, obsługa bez drabiny, `395/576 M` = `31,4%` zapasu, `RG/IO3` scalony w `RG/IO1+IO2`, jeden wspólny `SW-DIN` i `GW`, rozłącznik `W5` na szynie DIN w `RG`).
+  - **RG 576 M** (`1100 × 280 × 1950 mm`, 2 pola × 12 rzędów × 24 M, obsługa bez drabiny, `393/576 M` = `31,8%` zapasu, `RG/IO3` scalony w `RG/IO1+IO2`, jeden wspólny `SW-DIN`, bez bramek `GW` i modułu `PWM3` w R-AUT (P-279, P-280), rozłącznik `W5` na szynie DIN w `RG`).
   - **SATEL + KD**: jedna wspólna stalowa obudowa (`400 × 850 × 160 mm`, `+1100…+1950`, wyrównana górą z `RG`).
   - **RACK 22U** (`600 × 600 × 1120 mm`, cokół `60 mm`, `15/22U` = `31,8%` zapasu; krosowanie LAN u góry `U16–22`, perforowane zaślepki `U9–15`, `3× WiiM Amp` na 1 półce `2U`, `NAS`, `NVR`, `PDU`, `UPS` bez BP dzięki domowemu `BESS EPS`).
   - **Trasy kablowe dla 215 przewodów** (`Kable.csv`): koryta sufitowe `T01-E (180×60)` i `T01-T (140×60)` + 4 stalowe kanały pionowe (`2 × 260×95` nad `RG`, `125×65` nad `SATEL`, `165×80` nad `RACK`).

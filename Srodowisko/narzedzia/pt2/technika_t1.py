@@ -269,7 +269,6 @@ def distribution(cfg=C):
         if len(z)!=n_rows or z[0]<300 or z[-1]>T['meble']['RG'][6] or min(b-a for a,b in zip(z,z[1:]))<125:raise ValueError('rozstaw '+prefix)
     if not any(('Amp ' in item[2] or 'WiiM' in item[2]) for item in cfg['rack_u']):raise ValueError('audio')
     if cfg['din'].get('B13',[0])[0]<10:raise ValueError('ochrona tac')
-    if cfg['din'].get('B11',[0])[0]<8:raise ValueError('PWM kuchni')
     if len({k for k,t in wires})!=len(wires):raise ValueError('powielony tor')
     if any(float(r['L [m]'].replace(',','.'))>90 for r in CABLES if r['Kabel'] in {q[0] for q in wires}):
         raise ValueError('długość LAN')
@@ -305,8 +304,10 @@ def distribution(cfg=C):
     if power*(100+R['zapas_poe_proc'])>100*rack['poe_W']:raise ValueError('PoE')
     for group,ends in cfg['sw_din'].items():
         if len(set(ends))!=len(ends) or len(ends)>.7*16:raise ValueError('SW DIN '+group)
-    for group,item in cfg['pwm_t1'].items():
-        if 100*(8-max(len(item['kanaly']),len(item['wejscia'])))<8*R['wolne_proc']:raise ValueError(group)
+    pwm=cfg['pwm_t1']                                     # P-279: rezerwa liczona dla szafy, moduł najwyżej 8
+    for pole in ('kanaly','wejscia'):
+        n=[len(i[pole]) for i in pwm.values()]
+        if max(n)>8 or 100*(8*len(n)-sum(n))<8*len(n)*R['wolne_proc']:raise ValueError('PWM '+pole)
     domains=list(cfg['przydzial_t1'].values())
     if len(set(v[2] for v in domains))!=4 or set(v[0] for v in domains)!={'S1','S2','J1','J4'}:
         raise ValueError('DIM')

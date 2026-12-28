@@ -170,6 +170,7 @@ kable_zmiany:
   C020: {Typ: YDY 5×10}                        # P-276; Iz 46 A (B2), k 0,8 = 36,8 A ≥ 32 A
   C396: {Do: RPral / IO1.DI09, "L [m]": "22", "Zamówić [m]": "25"}      # P-278: trasa jak ZRZUT-RPral
   C397: {Do: RP1 / IO1.DI10–11, "L [m]": "22", "Zamówić [m]": "25"}     # P-278: trasa jak C190
+  C038: {Od: RPral / IO3 RS-485, Do: RH05, "L [m]": "9", "Zamówić [m]": "11", Obwód: "24 V"}      # P-282: szacunek, trasa jak C034 (MW3)
 kable_nowe:
   C478: U/UTP Cat.6
   C479: U/UTP Cat.6
@@ -178,6 +179,7 @@ kable_nowe:
   C482: U/UTP Cat.6
   C483: YTKSY 2×2×0,8
   C484: U/UTP Cat.6
+  C297-M: U/UTP Cat.6                          # P-282: RS-485 LS01 → R-AUT/IO1, trasa jak C297
 pytania_inwestora:
   krytyczne:
   - id: Q-K1
@@ -191,7 +193,7 @@ pytania_inwestora:
   - id: Q-K3
     temat: Lokalizacja rozdzielnic E15.1 vs E15.2
     pytanie: Czy przyjąć T1 wg E15.2 w 1.14 (RG 672 M, RACK 42U, osobna rama SATEL z zamianą 64 Plus na 128 Plus, chłodzenie techniczne)?
-    wplyw: Układ 1.14 i 1.15, trasy WLZ i obwodów. T1 proponuje R-AUT/PWM3 dla kuchni, DIM4 dla S2 i IO2.DI09/10 dla tac wg arkusza 24. Po akceptacji zaktualizować 1.09–11 i firmware.
+    wplyw: Układ 1.14 i 1.15, trasy WLZ i obwodów. LED kuchni w T1 na R-AUT/PWM1 bez PWM3 (P-279), DIM4 dla S2 i IO2.DI09/10 dla tac wg arkusza 24. Po akceptacji zaktualizować 1.09–11 i firmware.
   - id: Q-K4
     temat: Zgody konstrukcyjne i sanitarne Z-1..Z-10 + WK-01
     pytanie: 'Zlecenie projektantom IS/WK pisemnego zatwierdzenia: przesunięcia pionu S1 (Z-3 — blokada drzwi D4!), poszerzenia

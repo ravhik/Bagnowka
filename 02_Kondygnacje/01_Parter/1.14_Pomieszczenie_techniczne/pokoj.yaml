@@ -128,9 +128,9 @@ technika_t1:
     B:
       - [B12, 'OG3', 'RG PWM3, SG/EVU, punkt rosy, alarm tac OC/TD, SPD syg.', 19]
       - [B11, 'OG1 OG2', 'RG PWM1, RG PWM2, ochrona 24 V', 18]
-      - [B10, 'A2', 'RG PS24, DC-UPS (bez zdublowanej GW)', 12]
+      - [B10, 'A2', 'RG PS24, DC-UPS', 12]
       - [B09, 'R12', 'RA PWM2, DC-UPS, SPD (bez 2. SW-DIN)', 15]
-      - [B08, 'R11', 'RA PWM1, RA PWM3, PS24-RA, wspólna GW', 19]
+      - [B08, 'R11', 'RA PWM1, PS24-RA, ochrona 24 V', 17]
       - [B07, 'A3 A4', 'RG IO2 (scalone NAW1-6 z dawnego RG/IO3), wspólny SW-DIN', 18]
       - [B06, 'A1', 'RG IO1 (scalone WM/DOL/DZ-P), TR-NAW', 16]
       - [B05, 'R10 DIM34', 'RA IO2, DIM3–4', 16]
@@ -151,7 +151,6 @@ technika_t1:
     A10: [4, zasilanie KD]
     A11: [3, RA-Q29 półwysep]
     A12: [9, 'blokady PC i przekaźniki K-N5..8']
-    B11: [8, RA PWM3 i przegroda]
     B12: [12, SG i EVU oraz SW-RA]
     B13: [10, punkt rosy i dwa alarmy tac]
   # T5 (Opcja A) — przestronna stacja WODA 76 cm (WM + podlicznik WM-OG + filtry 2×10") na ścianie płd., dojście do ZM w izolacji posadzki (-150 mm), 100% izolowane rury!
@@ -249,17 +248,14 @@ technika_t1:
     UPS_tabela: [[300, 37, 151.6], [700, 13, 59.6], [750, 11.5, 55.55], [800, 10.76, 51.5]]
   sw_din:
     RG: [IO1, IO2, PWM1, PWM2, PWM3, RA-DIM3, RA-DIM4, C440, C441]
-    RA: [IO1, IO2, PWM1, PWM2, PWM3, DIM1, DIM2, C300, UP-RA-A, UP-RA-B]
+    RA: [IO1, IO2, PWM1, PWM2, DIM1, DIM2, C300, UP-RA-A, UP-RA-B]
   pwm_t1:
     R-AUT/PWM1:
-      kanaly: ['J2a', 'J2b', J3]
-      wejscia: {1: KL10.2, 2: KL11.2, 4: MW5}
+      kanaly: ['J2a', 'J2b', J3, Ku3a, Ku3b, Ku2, Ku6]      # P-279, jak moduly_io w dane/instalacje.yaml
+      wejscia: {1: KL10.2, 2: KL11.2, 3: KL25.1 i KL26.1, 4: MW5, 5: KL25.2, 6: KL26.2}
     R-AUT/PWM2:
       kanaly: [S3-C, S3-W, S4-C, S4-W]
       wejscia: {1: KL24.3, 2: KL24.4}
-    R-AUT/PWM3:
-      kanaly: [Ku2, Ku3a, Ku3b, Ku6]
-      wejscia: {1: KL25.1 i KL26.1, 2: KL25.2, 3: KL26.2}
   przydzial_t1:
     R-AUT/DIM1: [S1, O1, IO1.DO07]
     R-AUT/DIM2: [J1, O1, IO1.DO09]

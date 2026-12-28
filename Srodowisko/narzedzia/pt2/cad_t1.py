@@ -12,6 +12,7 @@ from kontrola_rysunkow import sprawdz
 S=20
 pr=yaml.safe_load((ROOT/'Srodowisko/dane/projekt.yaml').read_text('utf8'))
 pr['projekt'].update(rewizja='T1B',data='2026-12-26')
+DATA={'IE-1.14':'2026-12-28','IE2-1.14':'2026-12-28'}      # P-279, P-280
 S1=yaml.safe_load((ROOT/'01_Baza_Domu/instalacje/pion_s1.yaml').read_text('utf8'))['podejscia']
 PION=BUILD['instalacje']['piony']['S1']['rury']
 GARAZ=('CO01','LS01')   # rozdzielacz i listwa CO01 są w 1.15 pod O11 (P-193)
@@ -38,6 +39,7 @@ issues=[]
 
 def start(nr,title,branch):
     global r
+    pr['projekt'].update(data=DATA.get(nr,'2026-12-26'))
     r=Rys('A1',nr,title,'Pomieszczenie 1.14   /   parter   •   osie 1/A, mm od ±0,00   •   lica po tynku 15 mm   •   druk 100%',
           branch,'1:20',SimpleNamespace(pr=pr),'T5 (Opcja A) • zatwierdzony')
 

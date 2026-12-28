@@ -481,7 +481,7 @@ punkty:
   przewod: U/UTP Cat.6
   od: R-AUT
   dl_m: '23'
-  ster: GW-R-AUT (RS-485)
+  ster: R-AUT/IO1 RS-485
   zrodlo: pilotaż
 - id: TK01
   typ: EL-CZUJNIK
@@ -1156,7 +1156,6 @@ moduly_io:
 - {module: R-AUT/DIM1, assign: "O1 S1; O2 S2", used: O 2, cap: O 2, free: O 0, rev2: false}
 - {module: R-AUT/DIM2, assign: "O1 J1", used: O 1, cap: O 2, free: O 1, rev2: false}
 - {module: R-AUT/DIM3, assign: "O1 J4", used: O 1, cap: O 2, free: O 1, rev2: false}
-- {module: R-AUT/GW, assign: "RS485 HV01; RS485 WS01; RS485 TH03; RS485 LS01", used: 4 urządzeń, cap: magistrala 32 adresy, free: "28", rev2: false}
 podlaczenia:                # funkcja i sposób podłączenia punktów (uzupełnienie rev2); kable C456… — propozycja numeracji dla rev3
   GN18: {funkcja: "lodówka Haier (obwód krytyczny, rezerwa z BESS)", podl: "wtyczka 2P+Z w nadstawce; przewód lodówki przez otwór Ø60 w dnie nadstawki"}
   GN19: {funkcja: zmywarka 60, podl: "wtyczka 2P+Z; przewód i wąż przez otwór Ø80 w boku KA-6"}

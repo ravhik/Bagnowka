@@ -189,7 +189,7 @@ def strych():
     y=tab(r,385,y,'05    /    Kanały','ID|Przebieg|Ø|m³/h|m/s|Izolacja|Długość m',[30,190,28,36,32,50,54],
         [[k,a['opis'],a['d'],a['q'],pl2(v(a['q'],a['d'])),str(a['iz'])+' mm' if a['iz'] else 'bez',pl2(sum(math.dist(p,q) for p,q in zip(a['pkt'],a['pkt'][1:]))/1000)] for k,a in T['kanaly'].items()])
     for t,txt in [('06    /    Centrala','Zehnder ComfoAir Q600 ERV, orientacja L, 725 × 570 × 850, 50 kg. Rama podłogowa H 330 na podkładkach, bez kotew w stropie, nogi 40 × 40 poza kanałami. Wymiennik entalpiczny nie potrzebuje odpływu skroplin, oba króćce zaślepić. Filtry i wymiennik wychodzą od wschodu przez drzwi 800 × 1470 w ścianie-szafie. Serwis pokazuje IS-14.'),
-        ('07    /    Zasilanie i sterowanie','GN46 na obwodzie RP1-Q10 z RCBO B16 typ A. Nagrzewnica wstępna z centralą bierze 12,7 A, dawne B10 było za małe. Modbus, STOP z SATEL i Wietrzenie doprowadzone do HV02 przy froncie.'),
+        ('07    /    Zasilanie i sterowanie','GN46 na obwodzie RP1-Q10 z RCBO B16 typ A. Nagrzewnica wstępna z centralą bierze 12,7 A, dawne B10 było za małe. STOP z SATEL i Wietrzenie (styk R-AUT) doprowadzone do HV02 przy froncie.'),
         ('08    /    Skrzynki','Każda płyta ma najwyżej 10 przyłączy. WP i NP stoją płytą na posadzce, kanały płaskie schodzą wprost w ocieplenie podłogi. WG ma kanały parteru i jedną rurę Ø90 do zaworu wywiewu strychu w ścianie-szafie. Kolano Ø200 przed WG krótkie, promień ok. 130. Skrzynka NG poddasza jest nad sufitem holu, IS-13.'),
         ('09    /    Poddasze','Nawiew SUP-P Ø160 i wywiew ETA-P Ø125 schodzą przy ścianie zachodniej, przechodzą pod centralą i razem z wyrzutem i okapem wchodzą na H 10 do 310 przez SP08 do tunelu w siedzisku holu. Żaden kanał nie leży w skosie ani w wełnie. Dalszy bieg na IS-13.'),
         ('10    /    Czerpnia i wyrzut','Czerpnia w ścianie zachodniej, oś H 920. Wyrzut i okap idą tunelem, pionem SP12a i nad sufitem na dach, 3 m od krawędzi (WT 2002 § 152 ust. 12). Rewizja okapu: korek trójnika na osi X 3558, za drzwiami centrali.'),
@@ -461,8 +461,10 @@ def kable():
     koniec(r)
 if __name__=='__main__':
     d=os.getenv('PD_DET','all')
+    m.pr['projekt']['data']='2026-12-28'      # P-280: bez GW, moduły 32×10 A
     if d in ('all','08'):szafa()
     if d in ('all','12'):strych()
+    m.pr['projekt']['data']='2026-12-26'
     if d in ('all','13'):nad_sufitem()
     if d in ('all','14'):serwis()
     if d in ('all','15'):kable()

@@ -22,6 +22,13 @@ def test_jeden_modul_i_limit():
     assert not moduly & set(T['usuniete'])
 
 
+def test_dlugosc_magistrali():
+    """P-282: przelotowo, każdy kabel poza ostatnim liczony tam i z powrotem."""
+    for m, u in T['rs485'].items():
+        d = [T['dlugosci_m'][k] for k, v in u.items() if v[0] != 'w szafie']
+        assert not d or 2 * sum(d) - max(d) <= T['max_magistrala_m'], (m, d)
+
+
 def test_punkty_zgodne():
     for m, urz in T['rs485'].items():
         for k in urz:

@@ -35,7 +35,7 @@
 | `SM8` | L | 17585, -13554, 1250 | W | RPral | RPral-Q02 / RPral/PWM3.CH4 | LED w wieńcu lameli za łóżkiem (ściana wschodnia), ściemniany |
 | `SM9N` | L | 17585, -13907, 400 | W | RPral | RPral-Q03 / IO2.DO07 | wypust 230 V za szafką płn. → zasilacz 24 V 15 W w szafce → LED pod szafką |
 | `SM9S` | L | 17585, -16893, 400 | W | RPral | RPral-Q03 / IO2.DO07 | wypust 230 V za szafką płd. → zasilacz w szafce → LED pod szafką |
-| `TH02` | H | 13715, -13620, 600 | E | RPral | — / RPral/IO2 RS-485 | czujnik CO₂/RH/T ukryty od spodu płyty TV PTV (skraj płn. przy szafie, 94 cm od TV, niewidoczny z pokoju) |
+| `TH02` | H | 13715, -13620, 600 | E | RPral | — / RPral/IO1 RS-485 | czujnik CO₂/RH/T ukryty od spodu płyty TV PTV (skraj płn. przy szafie, 94 cm od TV, niewidoczny z pokoju) |
 | `TS06` | H | 15465, -11050, 1480 | W | LS02 | — (24 V z LS) / → LS02 strefa Z3 (sterujący) | Czujnik temperatury w zlicowanej bezramkowej osłonie szczelinowej w kolorze tynku NCS S 1502-Y50R (dyskretny, w przejściu na murowanej SW15, poza skrzydłem D-1.07); strefa LS02.Z3 |
 | `W2` | G | 14860, -10034, 2350 | S | RPral | z AC-Z / — | Jedn. wewn. klimatyzacji nad D-1.07; rury, kabel 4G1,5 i skropliny według IS-K1 |
 

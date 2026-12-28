@@ -20,8 +20,8 @@ def channels():
         ('RG/IO2','DI06'):'UPS-OK W20, PowerWalker przez AS400, T1-15',
         ('RG/IO2','DO03'):'EVU z osobnego styku T1-07',('RG/IO2','DO04'):'SG-A, para C418',
         ('RG/IO2','DO05'):'SG-B, para C418',('RG/IO3','DO09'):'DOL przez separację',
-        ('R-AUT/IO1','DI09'):'CZ4 i KL-Sp równolegle',('R-AUT/IO1','DI05'):'KL25.1 i KL26.1, również RA PWM3',
-        ('R-AUT/IO1','DI06'):'KL26.2, również RA PWM3 przez odseparowany styk',
+        ('R-AUT/IO1','DI09'):'CZ4 i KL-Sp równolegle',('R-AUT/IO1','DI05'):'KL25.1 i KL26.1, również RA PWM1',
+        ('R-AUT/IO1','DI06'):'KL26.2, również RA PWM1 przez odseparowany styk',
         ('R-AUT/IO2','DO09'):'GN30 poprzez stopień dopasowany do zabezpieczenia',
     }
     for r in io:

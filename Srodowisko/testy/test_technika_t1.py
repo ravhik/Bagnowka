@@ -101,7 +101,7 @@ class Equipment(unittest.TestCase):
 
     def test_rezerwy(self):
         din,ports,loads=distribution()
-        self.assertEqual(loads['RG'],(395,576))
+        self.assertEqual(loads['RG'],(393,576))
         self.assertEqual(loads['RACK'],(15,22))
         self.assertEqual(loads['PoE W'],(249,600))
         self.assertEqual(loads['SAT Z'],(50,72))
@@ -143,8 +143,8 @@ class Equipment(unittest.TestCase):
 
     def test_wyrownanie_swiatla(self):
         c=deepcopy(C)
-        c['pwm_t1']['R-AUT/PWM3']['kanaly'].extend(['inne','nowe'])
-        with self.assertRaisesRegex(ValueError,'PWM3'):distribution(c)
+        c['pwm_t1']['R-AUT/PWM2']['kanaly'].extend(['inne','nowe'])
+        with self.assertRaisesRegex(ValueError,'PWM'):distribution(c)
         c=deepcopy(C)
         c['przydzial_t1']['R-AUT/DIM4'][2]='IO1.DO09'
         with self.assertRaisesRegex(ValueError,'DIM'):distribution(c)

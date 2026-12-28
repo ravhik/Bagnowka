@@ -1261,7 +1261,7 @@ def arkusz_sh():
         ['RPral/PWM2 IN', 'IN6 KL3.k4, IN7 KL4.k2', 'IN6 → KL3.k2 (Wieczór), IN7 KL4.k2 (Dobranoc)', 'bez zmian', '—'],
         ['RPral/DIM2 (nowy)', '—', 'Shelly Pro Dimmer 2PM: O1 G1, O2 rezerwa (D2)', '1 / 2', '50 %'],
         ['SATEL', 'Z03, Z04 (kontaktrony)', '+ strefa DET09 (Z42 — do potw.) + wyjście odcięcia GN3D', '—', 'wg centrali'],
-        ['RPral/IO2 RS-485', 'TH02', '+ TH08 (CO2/RH/T Modbus)', '—', '—'],
+        ['RPral/IO2 RS-485', '—', 'TH08 (CO2/RH/T Modbus)', '—', '—'],
     ]
     y = r.tabela(358, y - 5, [('Moduł', 32), ('Baza', 70), ('Zmiana (gabinet)', 112), ('Po zmianie', 22), ('Rezerwa', 18)], bil, h=2.0, pad=0.5,
                  tytul='BILANS MODUŁÓW (zasada: rezerwa ≥ 30 %)')

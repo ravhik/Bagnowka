@@ -1,0 +1,699 @@
+# Instalacja elektryczna, Smart Home, alarm, monitoring, sieć i ogród
+
+**Opis dla elektryka** · dom jednorodzinny „Bagnówka”, parter i poddasze, dz. 21/27, Białystok · stan na 28.12.2026
+
+> **Status: opis założeń, nie projekt wykonawczy.** Dokumentacja jest do uzgodnień i nie ma podpisu projektanta z uprawnieniami. Zabezpieczenia, przekroje i układ zasilania rezerwowego musi sprawdzić uprawniony projektant lub elektryk przed zamówieniem szaf. Sprawy nierozstrzygnięte są w rozdziale 15.
+
+## 1. Najważniejsze w skrócie
+
+1. **Dom działa bez internetu i bez centralnego komputera.** Światło, żaluzje, ogrzewanie, alarm i odcięcie wody działają lokalnie. Home Assistant dodaje sceny, harmonogramy i podgląd w telefonie.
+2. **Sterowanie jest na 24 V.** Przyciski są dzwonkowe (chwilowe), każdy punkt ma własną skrętkę do swojej rozdzielnicy. **Do włączników nie prowadzimy 230 V.**
+3. **Każda lampa i każdy napęd mają przewód do rozdzielnicy** (gwiazda). Przełączają je moduły boneIO na szynie DIN. Nie ma KNX ani włączników Wi-Fi. **Czym jest boneIO i dlaczego je wybraliśmy, wyjaśnia rozdział 6.**
+4. **Są trzy miejsca z rozdzielnicami:** RG z sekcją R-AUT w pom. technicznym 1.14, RPral w pralni 1.03, RP1 na strychu 2.07.
+5. **Zasilanie ma trzy szyny:** N (tylko sieć), B1 (podtrzymywana z magazynu energii), B2 (podtrzymywana, ale odłączana przy braku mocy).
+6. **Moc przyłącza to 22 kW (3 × 32 A).** Automatyka w RG pilnuje limitu i sama odłącza kolejne odbiorniki.
+7. **Alarm SATEL jest niezależny** od reszty. Sam wykrywa włamanie, pożar i zalanie, i sam zamyka wodę.
+8. **Kamery nagrywają lokalnie**, bez chmury i bez dostępu do internetu.
+
+### Słownik oznaczeń
+
+| Skrót | Znaczenie |
+|---|---|
+| RG, R-AUT, RPral, RP1 | rozdzielnice: główna, automatyki parteru (sekcja w RG), pralni, poddasza |
+| IO, PWM, DIM/DM | moduły: boneIO 32×10 A (wejścia i przekaźniki), boneIO Dimmer LED 24 V, Shelly Pro Dimmer 2PM (230 V) |
+| DI, DO, CH, IN | wejście, wyjście przekaźnikowe, kanał LED, wejście modułu LED |
+| KL, MW/CZ/PNO, TS | klawisze, czujniki obecności i ruchu, czujniki temperatury |
+| N1…N8 | napędy żaluzji i karniszy; w opisach zasilania sama litera N to szyna sieciowa |
+| Cxxx | numer kabla w projekcie, ma być na obu końcach przewodu |
+| P-xxx | numer decyzji inwestora w rejestrze projektu |
+
+## 2. Zasilanie
+
+![Schemat zasilania](schemat_zasilania.svg)
+
+### 2.1 Przyłącze i ochrona
+
+| Element | Założenie |
+|---|---|
+| Przyłącze | 22 kW, 3 × 32 A gG, WLZ YKY 5×16 w rurze Ø110 |
+| Układ sieci | TN-C-S. PEN dzielony w RG, dalej TN-S. **Jeden punkt N-PE na głównej szynie uziemiającej**, trwały w każdym trybie: sieć, wyspa, agregat |
+| Wyłącznik główny | QS-G 4P 63 A z cewką wybijakową do przycisku PWP. PWP zatrzymuje też falownik i odłącza tor podtrzymania |
+| Ochrona przepięciowa | SPD T1+T2 za QS-G, osobne ochronniki na kablach LAN wychodzących na zewnątrz |
+| Uziom | fundamentowy, do 10 Ω, wspólny z instalacją odgromową |
+| Ochrona różnicowoprądowa | 30 mA na wszystkich obwodach odbiorczych. Typ A, dla ładowarki auta typ B, dla sprężarki pompy ciepła według DTR, dla pralki i klimatyzacji zalecany typ F |
+| Pomiar | licznik LM01 z przekładnikami na WLZ, RS-485 wprost do RG/IO2 |
+
+### 2.2 Szyny i priorytety
+
+| Szyna | Skąd | Co zasila |
+|---|---|---|
+| **N** | tylko sieć | płyta, piekarnik, zmywarka, okap, blaty spiżarni i część blatów kuchni, sauna, ładowarka auta, jacuzzi, gniazda garażu, większość ogrodu |
+| **B1** | wyjście EPS falownika, stale | światło, gniazda ogólne, lodówka, zamrażarka, pompa ciepła, rekuperator, szafa IT, SATEL, bramy, automatyka |
+| **B2** | jak B1, przez styczniki K-B2 w RPral i RP1 | pralka, suszarka, klimatyzacja, bieżnia, gniazdo W14 w łazience 2.03 |
+
+Przy zaniku sieci falownik przechodzi na baterię w czasie do 20 ms, a B2 się odłącza. Przy małym zapasie energii dostaje blokadę także sprężarka pompy ciepła.
+
+### 2.3 Fotowoltaika, magazyn i agregat
+
+- PV: 15–16 paneli, 7,2–8,0 kWp, z możliwością dołożenia 3,6–4,0 kWp.
+- Falownik Fronius Symo GEN24 12.0 Plus SC i magazyn BYD HVM 13,8 kWh w garażu, miejsce na 16,6 kWh.
+- **QS-B1** wybiera źródło szyny B: I falownik (praca normalna), II tor rezerwowy.
+- **QS-B2** wybiera tor rezerwowy: I sieć z pominięciem falownika (serwis), II agregat. Blokada mechaniczna.
+- Gniazdo agregatu AGR: CEE 32 A 5P, IP67, na elewacji zachodniej za RG. Agregat trójfazowy z izolowanym N. Projekt obejmuje gniazdo i przewód, bez agregatu.
+- **Prąd zwarcia w pracy wyspowej jest ograniczony.** Pętlę zwarcia i RCD trzeba zmierzyć na zasilaniu z sieci i z falownika.
+
+### 2.4 Ograniczanie mocy do 22 kW
+
+Działa lokalnie w RG, bez Home Assistant. Startuje, gdy prąd którejś fazy przekroczy **30 A przez 5 s** albo **32 A przez 2 s**. Odłączanie po kolei:
+
+1. ładowanie magazynu z sieci,
+2. ładowarka auta, płynnie do zera,
+3. odbiorniki w ogrodzie,
+4. jacuzzi (stycznik K-ZN3),
+5. grzałka pompy ciepła (K-ZN2), obecnie tylko rezerwa,
+6. sauna (K-ZN1),
+7. szyna B2 (K-B2),
+8. sprężarka pompy ciepła (sygnał EVU),
+9. wsparcie z magazynu energii.
+
+Powrót w odwrotnej kolejności po 60 s. Styczniki są bezpieczne przy awarii: brak 24 V oznacza odłączenie. W obliczeniach szczyt bez ograniczania wynosi 77 A na fazę, po stopniach 1–8 najwyżej 29,3 A. **Bez tej funkcji nie wolno uruchamiać domu z pełnym obciążeniem.**
+
+## 3. Rozdzielnice
+
+| | RG + R-AUT | RPral | RP1 |
+|---|---|---|---|
+| Miejsce | 1.14, ściana zachodnia | 1.03 pralnia | 2.07 strych |
+| Obsługuje | źródła, garaż, ogród, kuchnię, jadalnię, salon, spiżarnię, 1.12, 1.14 | 1.01–1.08, czyli wiatrołap, hol, pralnię i strefę prywatną | całe poddasze |
+| Obudowa | jedna szafa 1100 × 280 × 1950 mm, 2 pola po 12 rzędów, 576 M | według arkusza IE-1.03 | natynkowa Hager FWB74S, 1050 × 1100 × 165 mm, 336 M |
+| Wolne miejsce | 31,8 % | 30 % | ok. 39 % |
+| Moduły | RG: IO1, IO2, PWM1–3. R-AUT: IO1, IO2, PWM1–2, DIM1–3 (DIM4 do decyzji) | IO1–3, PWM1–3, DIM1–2 | IO1–2, PWM1–2, DM1–4 |
+
+Zasady dla wszystkich szaf:
+
+- RG i RP1 natynkowo, RPral według arkusza IE-1.03. **Bez wnęk w ścianach nośnych i REI 60.** Dostęp od frontu wolny, przy RP1 1 m;
+- część 230 V oddzielona od części 24 V, bez mieszania 24 V i 230 V na jednej parze styków;
+- w każdej szafie zasilacz 24 V z podtrzymaniem (DC-UPS) i przełącznik sieciowy na szynę DIN;
+- co najmniej 30 % wolnego miejsca i 30 % wolnych kanałów;
+- wyjścia boneIO mają wspólny zacisk COM w parach, zabezpieczenie do 10 A (rozdział 6.4);
+- większe odbiorniki i gniazda sterowane przez stycznik albo przekaźnik 16 A. Sprawdzić prąd załączenia zasilaczy LED;
+- na drzwiach aktualny schemat i lista obwodów, każdy kabel z numerem.
+
+W 1.14 obok RG są obudowa SATEL z kontrolą dostępu (400 × 850 × 160 mm) i szafa sieciowa 22U. Do tej ściany schodzi ok. 215 kabli w dwóch korytach: energia 180 × 60, sygnał 140 × 60 mm.
+
+## 4. Okablowanie
+
+| Zastosowanie | Przewód |
+|---|---|
+| Światło 230 V | YDYp 3×1,5 |
+| Gniazda | YDYp 3×2,5 |
+| Napęd żaluzji lub karnisza | YDYp 4×1,5 |
+| Płyta indukcyjna, sauna | 5×4, w kabinie sauny przewód silikonowy według DTR |
+| LED 24 V z rozdzielnicy | YDYp 3×2,5, opisany „24 V DC” na obu końcach |
+| Klawisze, czujniki obecności, LAN | U/UTP Cat.6 |
+| LAN i sygnały na zewnątrz | U/UTP Cat.6 PE żelowany |
+| Kontaktrony | YTKSY 2×2×0,5 |
+| Czujki ruchu, pożarowe i zalania | YTDY 6×0,5 |
+| Manipulatory SATEL, czujniki temperatury | YTKSY 2×2×0,8 |
+| Głośniki | OFC 2×1,5 |
+| W ziemi | YKY w rurze osłonowej, 0,7–0,8 m, pod podjazdem 1,0 m, taśma ostrzegawcza |
+
+**Prowadzenie**
+
+- Energię i sygnały prowadzić osobno: co najmniej 5 cm odstępu albo przegroda, a gdzie się da więcej (producent boneIO zaleca 50 cm), krzyżowanie pod kątem 90°.
+- **Nie kuć ścian nośnych.** W wylewce nad pętlami ogrzewania nie układać kabli.
+- Na poddaszu kable idą górą, nic w podłodze.
+- Lampy są natynkowe. W stropie tylko otwory na kable, **żadnych puszek w betonie**. Wyjątek to sufity z płyt GK: hol 1.02, łazienka 1.05 i WC 1.08.
+- Przejścia między garażem a domem i przez stropy uszczelnić w klasie EI 60.
+- Przed zakryciem zrobić zdjęcia tras z przyłożoną miarką i numerami kabli.
+
+**Wysokości od gotowej podłogi**
+
+| Osprzęt | Wysokość |
+|---|---|
+| Gniazda ogólne | **30 cm** |
+| Włączniki | **110 cm** |
+| Czujniki temperatury | 110 cm w ramce włącznika w 1.03, 1.04, 1.08, 1.09, 1.10, 2.02, 2.04 i 2.05 (P-281); w pozostałych pokojach osobno, 145–150 cm |
+| Panel HA1 | 145 cm |
+| Garaż | 120 cm, IP44 lub IP54 |
+| Nad blatami, przy łóżkach, TV i w zabudowie | według arkusza pokoju |
+
+Seria osprzętu: Simon 55 Line. Punkty w jednym pasie mają być na jednej osi, a ramki wielokrotne poziomo.
+
+## 5. Jak działa sterowanie
+
+![Warstwy sterowania](schemat_sterowania.svg)
+
+### 5.1 Cztery poziomy
+
+| Poziom | Co robi | Działa bez |
+|---|---|---|
+| **L0** sprzęt | zabezpieczenia, styczniki, SATEL, zawór wody, termostaty ogrzewania, blokada okapu | wszystkiego poza własnym zasilaniem |
+| **L1** moduł w rozdzielnicy | klawisz włącza lampę, czujnik ruchu włącza światło, żaluzje, ściemnianie, wiatr, ograniczanie mocy | Home Assistant, sieci, internetu |
+| **L2** Home Assistant | sceny łączące pokoje, harmonogramy, nastawy, powiadomienia, podgląd | internetu |
+| **L3** internet | zdalny dostęp przez VPN, prognoza pogody | nie jest wymagany |
+
+### 5.2 Klawisze
+
+- Klawisz zwiera wejście modułu do masy obwodu 24 V swojej szafy (szczegóły w rozdziale 6.4).
+- W skrętce para 1 to +24 V i GND, pary 2–4 to klawisze. Sam klawisz potrzebuje GND, czujnik także +24 V. Niewykorzystane żyły zostają jako zapas.
+- Klawisz i lampa, którą włącza, są w **tej samej rozdzielnicy**. Dzięki temu działają bez sieci.
+- Krótkie naciśnięcie włącza lub wyłącza, przytrzymanie ściemnia albo uruchamia drugą funkcję.
+
+| Rodzaj światła | Droga sygnału |
+|---|---|
+| Zwykłe 230 V | klawisz → wejście IO → przekaźnik IO → lampa |
+| Ściemniane 230 V | klawisz → wejście IO → przekaźnik IO → wejście SW ściemniacza Shelly → lampa |
+| Taśma LED 24 V | klawisz → wejście modułu PWM → kanał tego samego modułu → taśma |
+
+### 5.3 Zasilanie LED
+
+| Sposób | Kiedy | Wykonanie |
+|---|---|---|
+| **A** | blisko rozdzielnicy | zasilacz i moduł PWM w szafie, przewód do 3×2,5 mm², spadek napięcia do 3 % |
+| **B** | tylko włącz/wyłącz | 230 V z przekaźnika, mały zasilacz w meblu, w miejscu dostępnym |
+| **C** | daleko albo duża moc | sygnał PWM skrętką do wzmacniacza i zasilacz na miejscu |
+
+Sposób C jest za telewizorem w salonie (LZ-S), pod schodami (LZ-J) i w ogrodzie. Grubszych przewodów niż 2,5 mm² do taśm nie stosujemy.
+
+### 5.4 Żaluzje i karnisze
+
+| Napęd | Miejsce | Szafa |
+|---|---|---|
+| N1, N2 | żaluzje gabinetu 1.04 | RPral |
+| N3, N4 | żaluzja i karnisz sypialni 1.07 | RPral |
+| N5, N6 | żaluzja i karnisz salonu 1.09 | R-AUT |
+| N7, N8 | żaluzja i karnisz jadalni 1.10 | R-AUT |
+
+- Dwa przekaźniki na napęd: załączenie i kierunek. Jednoczesny ruch w obie strony jest niemożliwy sprzętowo.
+- Silny wiatr (czujnik WS02, przewodowo do RPral i R-AUT) podnosi żaluzje i blokuje klawisze do 10 minut po ustaniu.
+- Przy otwartych drzwiach tarasowych żaluzja N7 nie zjeżdża.
+
+### 5.5 Ogrzewanie, chłodzenie, wentylacja
+
+- Czujnik temperatury → listwa strefowa → siłownik na rozdzielaczu. Działa bez Home Assistant. Listwy: LS01 w garażu, LS02 w pralni, LS03 na poddaszu.
+- Czujniki CO₂, wilgotności i listwy strefowe łączy się przez RS-485 **wprost z modułami boneIO**, bez bramek. Kabel idzie od urządzenia do urządzenia, bez rozgałęzień: tam parą 2, z powrotem parą 3 tej samej skrętki. Razem **najwyżej 30 m na moduł**, tyle dopuszcza producent.
+
+| Moduł | Urządzenia RS-485, w kolejności | Kable | Razem |
+|---|---|---|---|
+| RG/IO2 | licznik LM01 | w szafie | — |
+| R-AUT/IO1 | listwa LS01, czujnik TH03 w salonie | C297-M, C285 | 29 m |
+| R-AUT/IO2 | stacja pogodowa WS01 | C329 | 23 m |
+| RPral/IO1 | TH02 w sypialni | C284 | 12 m |
+| RPral/IO2 | TH08 w gabinecie | C475 | 11 m |
+| RPral/IO3 | listwa LS02, TH01 w pralni, RH05 w łazience 1.05 | C430, C283, C038 | 27 m |
+| RP1/IO2 | listwa LS03, TH04 w siłowni | C431, C286 | 19 m |
+
+Długości są z projektu, a C038 i C297-M to szacunek. Zmierzyć przed zakryciem.
+
+
+- Czujniki są ukryte w puszkach za zaślepką ze szczelinami, w ośmiu pokojach w skrajnym polu ramki włącznika (klawisze mają tylko 24 V). **W tej puszce nie może być 230 V**, a peszel trzeba uszczelnić, żeby nie wiało na czujnik.
+- Salon, jadalnia i kuchnia mają jedną nastawę ze średniej czujników TS08 i TS09.
+- Pompa ciepła NIBE S1156-13 ma własną automatykę. Dom przekazuje jej SG-Ready i blokadę EVU stykami, odczyt idzie przez sieć.
+- Rekuperator Zehnder ComfoAir Q600 na strychu: wejście STOP z alarmu pożarowego, wejście „Wietrzenie” ze styku R-AUT/IO1.DO15 (kabel C483, potrzebna puszka Option Box).
+- Klimatyzacja: jedna jednostka zewnętrzna na ścianie wschodniej, wewnętrzne w sypialni, jadalni i siłowni.
+- Okap nie ruszy, gdy kominek jest gorący: termostat TK01 przerywa cewkę stycznika okapu.
+- Sauna ma własny sterownik. **Nie wolno jej włączać zdalnie** ani wznawiać po powrocie zasilania. Sterownik daje tylko sygnał pracy.
+
+## 6. boneIO: co to jest i dlaczego je wybraliśmy
+
+### 6.1 Czym jest boneIO
+
+boneIO to sterownik na szynę DIN polskiej firmy z Łodzi. Z punktu widzenia elektryka to **listwa przekaźników z wejściami na przyciski 24 V**. Pełni rolę wielu przekaźników bistabilnych, automatów schodowych i czasowych, tylko zamiast okablowania w szafie o tym, który przycisk włącza którą lampę, decyduje program.
+
+- Do **wejść** wchodzą przewody z przycisków, czujników ruchu i styków. Jest na nich tylko 24 V.
+- Z **wyjść** wychodzi faza do lampy, stycznika albo napędu.
+- **Program jest w samym sterowniku.** Naciśnięcie przycisku nie idzie przez internet, serwer ani sieć.
+- **Zabezpieczenia zostają klasyczne.** boneIO nie zastępuje wyłączników nadprądowych, RCD ani ochronników.
+
+### 6.2 Dlaczego boneIO
+
+| Czego potrzebujemy | Co daje boneIO |
+|---|---|
+| Dom działa bez internetu i serwera | logika jest w sterowniku, bez chmury i abonamentu |
+| Zmiana funkcji przycisku bez kucia | zmienia się program, przewody zostają |
+| Ruch, pora dnia, przytrzymanie, sceny | jeden przycisk może mieć kilka funkcji, a czujnik działać inaczej w dzień i w nocy |
+| Bezpieczne włączniki, także w łazience | w puszce włącznika jest tylko 24 V |
+| Porządek i łatwy serwis | cała automatyka w rozdzielnicach, nic nie jest ukryte w puszkach pod tynkiem |
+| Brak uzależnienia od jednej firmy | otwarte oprogramowanie ESPHome; pliki programów należą do inwestora |
+| Współpraca z resztą domu | gotowe połączenie z Home Assistant przez kabel sieciowy |
+
+**Porównanie z innymi rozwiązaniami**
+
+| Rozwiązanie | Zalety | Dlaczego nie tutaj |
+|---|---|---|
+| Zwykła instalacja, przekaźniki bistabilne | prosta, znana każdemu | sceny, czujniki dzień/noc, żaluzje i ograniczanie mocy wymagałyby bardzo rozbudowanej szafy |
+| Moduły Wi-Fi w puszkach | tanie na start, bez zmiany kabli | elektronika pod tynkiem w dziesiątkach miejsc, zależność od Wi-Fi |
+| KNX | dojrzały standard, wielu producentów i instalatorów | inwestor zdecydował: bez KNX. Wymaga osobnego oprogramowania i osprzętu magistralnego |
+| **boneIO** | jak wyżej | wybrane, z ograniczeniami poniżej |
+
+**Ograniczenia, o których trzeba wiedzieć**
+
+- To rozwiązanie mniejszego producenta, mniej znane w branży niż KNX. Dlatego w szafie leży moduł zapasowy, a kopie programów ma inwestor.
+- Potrzebny jest ktoś, kto przygotuje program. To osobne zadanie, nie należy do elektryka.
+- Awaria jednego modułu wyłącza jego grupę obwodów. Stąd podział na kilka modułów i łączniki RĘKA (rozdział 13).
+- Więcej kabli i większe szafy niż w zwykłej instalacji.
+- Gdyby boneIO zniknęło z rynku, **okablowanie w gwiazdę zostaje** i można podłączyć je do sterownika innej firmy.
+
+### 6.3 Jakich modułów używamy
+
+| | boneIO ESP 32×10A („IO”) | boneIO ESP Dimmer LED gen2 („PWM”) |
+|---|---|---|
+| Do czego | światło 230 V, żaluzje, styczniki, sygnały | ściemnianie taśm LED 24 V |
+| Wejścia | 35, w naszych programach używamy 32 | 8 |
+| Wyjścia | 32 przekaźniki do 10 A | 8 kanałów w dwóch sekcjach, do 10 A **na całą sekcję** |
+| Zasilanie | 24 V DC, 3–15 W, nie przez PoE | 12–24 V DC, u nas 24 V, do 7 W bez taśm |
+| Szerokość | 12 modułów | 7 modułów |
+| Sieć | gniazdo RJ45 | gniazdo RJ45 |
+
+| Szafa | IO | PWM | Co obsługują |
+|---|---|---|---|
+| RG | 2 | 3 | garaż, bramy, ograniczanie mocy, pompa ciepła, nawadnianie; światło ogrodu |
+| R-AUT | 2 | 2 | kuchnia, jadalnia, salon, spiżarnia; LED i schody |
+| RPral | 3 | 3 | strefa prywatna: światło, żaluzje; LED |
+| RP1 | 2 | 2 | poddasze |
+| **Razem** | **9** | **10** | do tego jeden IO zapasowy |
+
+Światło 230 V ściemniają osobne moduły **Shelly Pro Dimmer 2PM**. boneIO podaje im tylko sygnał na wejście SW.
+
+### 6.4 Jak to podłączyć
+
+![Podłączenie boneIO](schemat_boneio.svg)
+
+**Wyjścia 230 V (moduł IO)**
+
+1. Kolejność: RCD → wyłącznik nadprądowy → zacisk **COM** → zacisk **OUT** → lampa.
+2. Przewody N i PE idą do lampy z listew, z pominięciem boneIO.
+3. **Dwa sąsiednie wyjścia mają wspólny COM**: 1 i 2, 3 i 4 i tak dalej. Oba są więc na tym samym obwodzie.
+4. Zabezpieczenie przed COM najwyżej **10 A**. Suma prądów pary też do 10 A.
+5. Jeśli jedno wyjście pary przełącza 230 V, drugiego nie wolno użyć jako styku bezpotencjałowego: pojawi się na nim faza.
+6. Obwody 24 V i 230 V zawsze na osobnych parach. Różne fazy w jednym module dopiero po potwierdzeniu izolacji u producenta.
+7. Gniazda 16 A, sauna, grzanie rynien i podobne odbiorniki zawsze **przez stycznik**. boneIO zasila tylko cewkę 24 V.
+
+**Wejścia (przyciski i czujniki)**
+
+1. Przycisk zwiera wejście do wspólnego potencjału. Fabrycznie jest to **masa (GND)**, można przełączyć na plus.
+2. Przełącznik INPUTS działa na wszystkie wejścia modułu naraz. Przestawiać go tylko przy wyłączonym zasilaniu.
+3. **Przyjąć jeden sposób w całym domu.** Proponujemy ustawienie fabryczne, czyli masę. Pasuje do przygotowanych programów.
+4. Jeśli klawisz lub czujnik wchodzi do dwóch modułów, oba muszą mieć ten sam zasilacz i to samo ustawienie.
+5. Na wejścia **nigdy nie podawać 230 V**. Styki z SATEL i innych urządzeń podłączać jako bezpotencjałowe.
+
+**Taśmy LED (moduł PWM)**
+
+1. Plus taśmy do wspólnego plusa sekcji, minus do kanału CH. Moduł steruje minusem.
+2. Nie mieszać zasilania ani kanałów lewej i prawej sekcji.
+3. Taśma o zmiennej barwie zajmuje dwa kanały.
+4. **Kabla USB-C nie podłączać przy włączonym zasilaniu**, grozi to uszkodzeniem modułu.
+
+### 6.5 Przykład: hol 1.02
+
+| Element | Kabel | Zacisk w RPral/IO1 |
+|---|---|---|
+| Klawisz KL27 przy wejściu | C478, skrętka | wejście 15 |
+| Czujnik MW6 we wnęce | C482, skrętka | wejście 16 |
+| Czujnik MW2 w korytarzu | C479, skrętka | wejście 17 |
+| Lampy sufitowe K4 | YDYp 3×1,5 | wyjście 2, obwód RPral-Q01 |
+| Lampka nocna KN-P2 | YDYp 3×1,5 | wyjście 4, obwód RPral-Q01 |
+
+Program robi z tego:
+
+- ktoś wchodzi w dzień: zapalają się lampy sufitowe,
+- ktoś wchodzi między 22 a 6: zapala się tylko lampka nocna,
+- nikogo nie ma: światło gaśnie po minucie,
+- krótkie naciśnięcie: włącz albo wyłącz,
+- przytrzymanie: lampy świecą na stałe, najwyżej 4 godziny.
+
+Godziny i czas świecenia inwestor zmienia na panelu, bez programisty. Po restarcie moduł pobiera godzinę z Home Assistant. Jeśli jej nie ma, zapala pełne światło, więc nikt nie zostaje po ciemku.
+
+Równolegle do styku wyjścia 2 jest łącznik RĘKA. Gdy moduł padnie, hol nadal da się oświetlić.
+
+### 6.6 Co robi elektryk, a co programista
+
+| Elektryk | Programista |
+|---|---|
+| prowadzi kable i opisuje oba końce | przygotowuje i wgrywa programy |
+| montuje moduły, zasilanie 24 V i zabezpieczenia | przypisuje funkcje klawiszom i czujnikom |
+| podłącza według tabeli „kabel → zacisk” | łączy moduły z Home Assistant |
+| sprawdza, że właściwy przycisk zwiera właściwe wejście | ustawia czasy, sceny i hasła |
+
+**Elektryk nie musi umieć programować.** Potrzebuje tabeli przyłączeń i zgodnych numerów kabli.
+
+Sprawdzenie bez komputera: producent podaje, że w nowym module przycisk na wejściu IN01 przełącza wyjście OUT01. Można tak sprawdzić zasilanie i moduł na stole, jeszcze bez sieci.
+
+### 6.7 Pytania, które zwykle padają
+
+| Pytanie | Odpowiedź |
+|---|---|
+| Czy bez internetu zapalę światło? | Tak. Bez serwera i bez sieci domowej też. |
+| Co po zaniku prądu? | Moduły mają zasilanie 24 V z podtrzymaniem i są na szynie B1. Jeśli się zrestartują, wracają do stanu ustawionego w programie; lampy zwykle są zgaszone. |
+| Co, gdy moduł się zepsuje? | Reszta działa. Wkłada się zapasowy, wgrywa program i przekłada opisane przewody. |
+| Czy można użyć zwykłych włączników? | Tak, ale chwilowych (dzwonkowych). Zwykły łącznik klawiszowy się nie nadaje. |
+| Czy boneIO pilnuje bezpieczeństwa? | Nie. Od tego są zabezpieczenia, SATEL i układy sprzętowe z rozdziału 5.1. |
+| Kto może później zmienić ustawienia? | Każdy, kto zna ESPHome. Pliki i hasła ma inwestor. |
+
+Dokumentacja producenta po polsku: [ESP 32×10A, montaż](https://boneio.eu/pl/docs/esp/products/esp_32_10/hardware-installation), [Dimmer LED gen2, montaż](https://boneio.eu/pl/docs/esp/products/dimmer/gen2/hardware_installation), [planowanie okablowania](https://boneio.eu/pl/docs/smart-home-guide/wiring). Dane sprawdzone 27.12.2026.
+
+## 7. Co czym się włącza
+
+### 7.1 Parter
+
+| Pomieszczenie | Obsługa | Szafa |
+|---|---|---|
+| 1.01 Wiatrołap | czujnik MW1; KL1: lampy, LED luster; przytrzymanie pierwszego klawisza: scena „Wyjście” | RPral |
+| 1.02 Hol | czujniki MW2 i MW6: w dzień lampy, w nocy lampka; KL27: przytrzymanie daje stałe światło do 4 h; dwie puszki zapasowe PR2 i PR28 | RPral |
+| 1.03 Pralnia | czujnik CZ1; KL-1.03: światło, mocniejsza wentylacja | RPral |
+| 1.04 Gabinet | KL3: lampa ściemniana, scena „Wieczór”; KL3-ROL: dwie żaluzje osobno; KL4 przy łóżku: lampa, lampka, „Dobranoc”; czujnik CZ11 | RPral |
+| 1.05 Łazienka | czujnik MW3; KL5: dzień, relaks, noc, audio i wentylacja; KL5-ROL: osłona okna | RPral |
+| 1.06 Garderoba | czujnik CZ2: lampy i LED półek razem | RPral |
+| 1.07 Sypialnia | KL8 przy wejściu: światło, LED, osłony; KL6 i KL7 przy łóżku: kinkiet i „Dobranoc” | RPral |
+| 1.08 WC | czujnik MW4; KL9: dzień, wieczór/noc | RPral |
+| 1.09 Salon | KL24, 6 klawiszy: S1, S2, S3, S4, osłony góra/dół | R-AUT |
+| 1.10 Jadalnia i schody | KL10: stół, schody; KL11 przy tarasie: stół, LED karnisza, osłony; czujnik MW5 dla schodów | R-AUT |
+| 1.11 Kuchnia | KL25: Gotowanie, Nastrój, Osłony, Wietrzenie 30 min; KL26 przy tarasie: Gotowanie, wyłącz kuchnię | R-AUT |
+| 1.12 Garderoba wejściowa | czujnik CZ3; KL12: brama garażowa | R-AUT, brama RG |
+| 1.13 Spiżarnia | czujnik CZ4; KL-Sp | R-AUT |
+| 1.14 Pom. techniczne | czujnik CZ5 dla PG1; **PG2 ma zwykły łącznik ręczny**, działa bez automatyki | R-AUT |
+| 1.15 Garaż | KL13: dwie grupy lamp; lampa warsztatu z łącznikiem miejscowym | RG |
+
+### 7.2 Poddasze (wszystko z RP1)
+
+| Pomieszczenie | Obsługa |
+|---|---|
+| 2.01 Hol | KL15: lampy; światło nocne, przytrzymanie: LED siedziska; w nocy światło na ruch z czujek PIR06 i PIR07 |
+| 2.02 Pokój 1 | KL17 przy drzwiach, KL16 przy łóżku; lampka nocna na ruch (PNO03) |
+| 2.03 Łazienka z sauną | KL18: światło, lustro, LED nocny, LED wnęki; czujnik MW7; panel PN5 i sterownik sauny w holu |
+| 2.04 Pokój 2 | KL20 przy drzwiach, KL19 przy łóżku: lampy i witryna |
+| 2.05 Pokój 3 | KL22 przy drzwiach, KL21 przy łóżku; lampka nocna na ruch (PNO05) |
+| 2.06 Siłownia | KL23: lampy, LED mebli, folia zaciemniająca okno |
+| 2.07 Strych | czujnik CZ6; KL14 |
+
+**Panel HA1** (ok. 8″, zasilany z sieci PoE) wisi na ścianie WC od strony jadalni. Służy do sterowania, podglądu i jako domofon. Dokładne funkcje klawiszy, lampy i adresy są na arkuszach `IE` pokoi.
+
+## 8. Wejście, furtka i bramy
+
+| Miejsce | Działanie |
+|---|---|
+| Furtka | domofon IP z klawiaturą kodową, zasilany PoE. Otwarcie kodem, telefonem, z panelu HA1; zapas: klucz |
+| Drzwi Dz1 | czytnik linii papilarnych KD01 po stronie klamki; zapas: kod, telefon, klucz. Zamek motoryczny KD02 rygluje się sam |
+| Brama wjazdowa | impuls z RG, krańcówka stanu, fotokomórki |
+| Brama garażowa | klawisz KL12, piloty; dwie krańcówki do alarmu |
+
+- **Od środka drzwi zawsze otwiera klamka, także bez prądu.**
+- Przekaźnik otwierający drzwi jest w 1.14, nigdy w czytniku na zewnątrz.
+- Zdalne otwarcie drzwi domu wymaga podania kodu.
+- Domofon dzwoni na panel i telefony także bez Home Assistant. Gong w głośnikach kuchni i tarasu uruchamia Home Assistant, w nocy (22–7, założenie) jest wyciszony.
+- Zamek, przepust kablowy i miejsce na czytnik trzeba zamówić razem z drzwiami.
+
+## 9. System alarmowy
+
+Centrala **SATEL INTEGRA 128 Plus** w pom. 1.14. Wykonuje i programuje ją instalator SATEL, elektryk przygotowuje kable i zasilanie.
+
+| Element | Założenie |
+|---|---|
+| Rozszerzenia | 7 × INT-E (wejścia), INT-ORS (przekaźniki), ETHM-1 Plus (sieć) |
+| Obsługa | manipulator MAN01 w szafie wiatrołapu 1.01, MAN02 w 1.14 |
+| Sygnalizatory | SY01 na elewacji nad bramą garażu, SY02 w holu poddasza |
+| Zasilanie | obwód RG-Q36 z szyny B1, zasilacz 75 VA, akumulator 17 Ah do sprawdzenia bilansem |
+| Podtrzymanie | co najmniej 12 h czuwania i 15 min alarmu |
+| Wykorzystanie | 50 z 72 linii według arkusza T1, do tego DET09 w gabinecie |
+
+### 9.1 Czujki
+
+| Rodzaj | Gdzie | Linie |
+|---|---|---|
+| Kontaktrony drzwi i okien | Dz1, okna parteru, taras, przejście do garażu, okna 2.02, 2.04, 2.05 | Z01–Z11, Z13–Z17 |
+| Okna dachowe | dwa w 2.03, jedno w 2.06 | Z18–Z20 |
+| Brama garażowa | zamknięta, otwarta | Z21, Z51 |
+| Ruch PIR | 1.01, 1.02, 1.09, 1.10, 1.15, hol poddasza (dwie) | Z22–Z27, Z45 |
+| Dym | 1.14, hol 1.02, hol 2.01, gabinet (DET09) | Z29, Z47, Z32, Z42 |
+| Dym i tlenek węgla | salon przy kominku | Z33 |
+| Ciepło | garaż, spiżarnia, kuchnia, strych | Z28, Z30, Z31, Z48 |
+| Zalanie | 1.03, 1.05, 1.08, pod schodami, zlew, 1.14 (dwa), 2.03 | Z34–Z41 |
+| Pozostałe | skrzynka na listy, zawór wody, sabotaże, awaria zasilania | Z46, Z49, Z52–Z55 |
+
+Okno kuchni od zachodu jest stałe, dlatego na linii Z10 zamiast kontaktronu jest czujka zbicia szkła. Linia Z12 jest wolna.
+
+### 9.2 Co robi alarm
+
+| Zdarzenie | Reakcja bez sieci i Home Assistant |
+|---|---|
+| Włamanie | sygnalizatory, powiadomienie |
+| Pożar | sygnalizatory, **stop rekuperatora**; w gabinecie także odcięcie gniazda drukarki 3D |
+| Zalanie | **zamknięcie głównego zaworu wody W7 w czasie do 15 s**, także z akumulatora |
+| Ruch w nocy | wybrane czujki PIR włączają światło nocne przez osobne styki |
+
+Zawór W7 otwiera się tylko po świadomym skasowaniu alarmu, nigdy sam po powrocie prądu. Ma też obejście ręczne.
+
+Home Assistant odczytuje alarm tylko przez moduł ETHM-1 Plus. Strefy, opóźnienia, tryb nocny i wejście przy uzbrojonym alarmie ustala inwestor z instalatorem. Czujki w holach muszą pozwalać na chodzenie w nocy.
+
+### 9.3 Jak boneIO dostaje sygnał z czujek SATEL
+
+Czujki podłącza się **tylko do SATEL**. boneIO dostaje kopię sygnału ze styku przekaźnika:
+
+**czujka → wejście SATEL (INT-E) → przekaźnik INT-ORS → wejście boneIO → światło**
+
+| Sygnał | Styk INT-ORS | Kabel | Wejście boneIO | Po co |
+|---|---|---|---|---|
+| PIR02, hol 1.02 | 1 (OUT4) | C396 | RPral/IO1, wejście 9 | zapas: światłem holu sterują dziś MW2 i MW6 |
+| PIR06, hol 2.01 | 3 (OUT6) | C397, para 1 | RP1/IO1, wejście 10 | wieczorem lampy na 40 %, w nocy tylko światło nocne |
+| PIR07, hol 2.01 wschód | 4 (OUT9) | C397, para 2 | RP1/IO1, wejście 11 | wieczorem lampy na 40 %, w nocy tylko światło nocne |
+| KT09, drzwi tarasowe jadalni | 6 (OUT11) | w szafie | R-AUT/IO2, wejście 12 | przy otwartych drzwiach żaluzja N7 nie zjeżdża |
+
+Styk 2 (OUT5) zatrzymuje rekuperator przy pożarze. Idzie prosto do rekuperatora kablem C433, z pominięciem boneIO.
+
+- **Styk jest bezpotencjałowy.** Jedna żyła idzie do wejścia boneIO, druga do masy (GND) tego samego modułu.
+- **Nie łączyć 12 V z SATEL z obwodem 24 V boneIO** ani nie podłączać czujki równolegle do obu systemów. Zakłóciłoby to linię alarmową.
+- Instalator SATEL ustawia te wyjścia tak, żeby powtarzały stan czujki **także przy wyłączonym alarmie**.
+- Drzwi tarasowe: styk zwarty oznacza zamknięte. Przerwany przewód działa jak otwarte drzwi, więc żaluzja nie zjedzie.
+- Droga jest w całości przewodowa. Działa bez sieci, internetu i Home Assistant.
+- Pozostałe czujki (okna, dym, zalanie) widzi Home Assistant przez moduł ETHM-1 Plus. Służy to do podglądu i powiadomień, nie do ochrony.
+- Czujniki MW, CZ i PNO nie należą do alarmu i wchodzą prosto do boneIO.
+
+## 10. Monitoring
+
+| Kamera | Widok |
+|---|---|
+| CAM01 | podjazd i brama |
+| CAM02 | wejście |
+| CAM03 | bok wschodni |
+| CAM04 | ogród od południa |
+| CAM05 | taras i ogród |
+| CAM06 | dojście zachodnie |
+| CAM07 | wnętrze garażu |
+
+- Kamery IP zasilane przez skrętkę (PoE). Zewnętrzne pod okapem ok. 2,8 m, kabel żelowany i ochronnik przepięciowy przy szafie.
+- Rejestrator NVR w szafie IT, dyski w układzie RAID1. Dla 7 kamer po 4 Mb/s i 30 dni potrzeba ok. 11 TB. Czas przechowywania do decyzji.
+- Kamery są w osobnej sieci bez internetu. Podgląd z zewnątrz tylko przez VPN.
+- Przy odbiorze: obraz w nocy, maski prywatności na działki sąsiadów i ulicę, eksport nagrania, zgodność czasu.
+
+## 11. Sieć domowa i audio
+
+### 11.1 Szafa sieciowa 22U w 1.14
+
+Od góry: router, serwer Home Assistant i światłowód, panele krosowe (72 porty), dwa przełączniki po 48 portów (SW-A z PoE, SW-B bez), ochronniki LAN, 7U wolne, wzmacniacze audio, dysk NAS, rejestrator, UPS 2 kVA.
+
+Internet: światłowód w rurze Ø40 od granicy działki, rezerwa LTE/5G na dachu. Wszystkie kable schodzą gwiazdą do szafy, 100 % torów z pomiarem i protokołem.
+
+### 11.2 Punkty
+
+| Co | Gdzie |
+|---|---|
+| Wi-Fi, 4 punkty dostępowe | jadalnia, hol 1.02, hol 2.01, taras |
+| Gniazda sieciowe, po 2 tory | gabinet (dwa miejsca), sypialnia, salon, 2.02, 2.04, 2.05, siłownia |
+| Rozdzielnice | po dwa kable do SW-A i SW-B |
+| Inne | falownik, ładowarka, SATEL, panel HA1, panel PN5, koordynator Zigbee, domofon |
+
+Przed uruchomieniem drugiego kabla do każdej rozdzielnicy trzeba włączyć i sprawdzić ochronę przed pętlą (RSTP). Do tego czasu drugi kabel zostaje rozłączony.
+
+### 11.3 Podział sieci
+
+| VLAN | Dla kogo | Internet |
+| 20 | domownicy | tak |
+|---|---|---|
+| 10 | zarządzanie urządzeniami | według reguł |
+| 30 | automatyka, dostęp z serwera Home Assistant | nie |
+| 40 | kamery i domofon | nie |
+| 50 | goście | tylko internet |
+| 60 | serwery i serwis | według reguł |
+
+### 11.4 Audio
+
+Kuchnia, łazienka 1.05 i taras grają ze wzmacniaczy w szafie 1.14, łazienka 2.03 z sauną i siłownia ze wzmacniaczy na strychu. Głośnik w saunie musi wytrzymać co najmniej 120 °C. Wzmacniacze na parterze są na szynie N, więc przy braku sieci milkną.
+
+## 12. Ogród i teren
+
+Projekt ogrodu E6 rev. K jest zaakceptowany przez inwestora (27.12.2026). **Położenia punktów i trasy potwierdzić przed wykopami.** Wszystko z ogrodu wraca do RG.
+
+### 12.1 Zasilanie i gniazda
+
+| Punkt | Co | Obwód |
+|---|---|---|
+| GN-W1, GN-W2 | wnęka wejściowa, po dwa gniazda: jedno stałe, drugie sterowane na lampki | RG-Q14, RG-Q13 |
+| GN-K1, GN-K2, GN-T | gniazda przy tarasach, IP44 | RG-Q08 |
+| W19 pergola | trzy fazy: dach, rolety, promiennik 2 kW | RG-Q07 |
+| SL1 przy drewutni | 2 gniazda, robot koszący | RG-Q09 |
+| SL2 przy placu zabaw | 2 gniazda, zasilacz LED | RG-Q14, Q12 |
+| SL3 przy grillu | 2 gniazda, zasilacz LED, **osobne gniazdo jacuzzi 16 A** z własnym wyłącznikiem 16 A i RCD, kabel YKY 5×4 | RG-Q14, Q12, Q06 |
+| SL4 przy szklarni | 2 gniazda, szklarnia, zasilacz LED, kabel 5×4, ok. 42 m | RG-Q14, Q12 |
+| Brama, furtka | napęd, zamek, domofon | RG-Q40, Q41 |
+| Pompa deszczówki | w zbiorniku, 3×4 mm², ok. 46 m | RG-Q10 |
+| Nawadnianie | transformator 24 V AC | RG-Q18 |
+| Rezerwa pompowni ścieków | kabel w skrzynce IP65 | RG-Q11 |
+
+### 12.2 Oświetlenie
+
+Całe oświetlenie ogrodu jest na **24 V LED i ściemniane**, sterują nim trzy moduły PWM w RG.
+
+| Moduł | Grupy |
+|---|---|
+| RG/PWM1 | LED nad bramą garażu, wnęka wejściowa, dojście, drzewa od frontu, kinkiety wschodnie |
+| RG/PWM2 | LED pergoli, reflektory stołu, kinkiety od ogrodu, girlanda |
+| RG/PWM3 | drzewa w ogrodzie, hortensje i trawy, szklarnia |
+
+- Oprawy przy domu, na froncie i w rabacie zachodniej zasila zasilacz 240 W w RG, spadek napięcia do 2,8 %.
+- Dalsze oprawy mają **lokalne zasilacze IP67 ze wzmacniaczem PWM**: w słupkach SL2, SL3, SL4 (60, 40, 40 W) i przy pergoli (240 W). Z RG idą do nich 230 V z RG-Q12 i skrętka z sygnałem.
+- Klawisz KL-T na tarasie (4 pola, IP44): Kolacja, Jacuzzi, Przyjęcie, wyłącz. Działa bez sieci.
+- Sceny „Zmierzch” (do 22:30), „Powrót” (3 min po otwarciu bramy) i „Noc” (dojścia tylko na ruch) wymagają harmonogramu i sygnałów z Home Assistant.
+
+### 12.3 Woda i nawadnianie
+
+- Sześć sekcji: dwie trawnika, cztery kroplujące. Zawory 24 V AC w studzience przy szklarni, kabel ok. 45 m, 8 żył.
+- Pompa podaje wodę ze zbiornika deszczówki. Pływak w pompie chroni przed pracą na sucho.
+- Niski poziom w zbiorniku otwiera dolewkę z wodociągu (zawór DOL w 1.14, przerwa powietrzna przy zbiorniku).
+- Czujnik wilgotności gruntu blokuje podlewanie lokalnie, bez Home Assistant.
+- Sonda szamba zgłasza napełnienie 80 %.
+
+### 12.4 Kable w ziemi i na dachu
+
+- Główny przepust z RG jest w ścianie zachodniej garażu. Stamtąd trasa wzdłuż rabaty do słupków, tarasu i szklarni.
+- Osobne przepusty: front przy wejściu, pergola, gniazda i kinkiety na elewacji. Wykonać przed ociepleniem.
+- Kable ułożyć po odwiertach pompy ciepła, a przed nawierzchniami i nasadzeniami.
+- W ziemi rury osobno dla energii i sygnału, po ułożeniu pomiar geodezyjny i zdjęcia.
+- Na dachu: stacja pogodowa WS01 (RS-485 do R-AUT/IO2), niezależny czujnik wiatru WS02, router LTE, grzanie rynien garażu (RG-Q17), przewody PV i odgromówka.
+
+## 13. Gdy coś przestanie działać
+
+| Awaria | Co działa dalej | Co robić |
+|---|---|---|
+| Brak internetu | wszystko w domu | nic |
+| Home Assistant wyłączony | klawisze, czujniki ruchu, żaluzje, ogrzewanie, alarm, domofon | nie ma scen między pokojami, harmonogramów i gongu w głośnikach. Uruchomić serwer lub wgrać kopię |
+| Przełącznik sieciowy | klawisze i czujniki w każdej szafie, ogrzewanie, alarm | wymienić, wgrać kopię ustawień |
+| Moduł boneIO | pozostałe moduły | użyć łączników RĘKA, włożyć moduł zapasowy |
+| Brak prądu z sieci | szyna B1 z magazynu | ograniczyć zużycie; przy długiej przerwie agregat |
+| Falownik | tylko odbiorniki N, do czasu przełączenia | **QS-B2 na I, potem QS-B1 na II**: szyna B z sieci |
+| Całkowity brak zasilania | SATEL i zawór wody z akumulatora, szafa IT krótko z UPS | agregat: QS-B2 na II, QS-B1 na II |
+
+**Łączniki RĘKA** w rozdzielnicach zapalają światło z pominięciem sterownika. Normalnie są wyłączone.
+
+| Światło | Szafa |
+|---|---|
+| Hol 1.02 (K4), łazienka 1.05 (Ł1) | RPral |
+| Kuchnia (Ku4) | R-AUT |
+| Przejście i schody (J4), przycisk; wymaga sprawnego ściemniacza DIM3 | R-AUT |
+
+W szafie IT leży **zapasowy moduł boneIO 32×10 A**. Kopie programów wszystkich modułów są na dysku NAS i na nośniku w szafie. Wymiana: wgrać program uszkodzonego modułu i przełożyć opisane złącza.
+
+## 14. Utrzymanie, podział prac i odbiór
+
+### 14.1 Zarządzanie na co dzień
+
+- Domownicy używają klawiszy, panelu HA1 i telefonu. Zwykła obsługa nie wymaga wchodzenia do rozdzielnicy.
+- Programy modułów są w plikach ESPHome z historią zmian. Aktualizacje wgrywa się tylko z serwera domowego, po kopii.
+- Home Assistant robi co noc kopię na NAS.
+- Hasła nie są w dokumentacji. Wykonawca przekazuje je inwestorowi osobno, w zamkniętej kopercie. Konta serwisowe po odbiorze usunąć.
+- Każda zmiana w instalacji wymaga aktualizacji schematu, listy obwodów i pliku konfiguracji.
+
+### 14.2 Przeglądy (propozycja, terminy nadrzędne podają DTR)
+
+| Kiedy | Co |
+|---|---|
+| Co miesiąc | stan zasilaczy, UPS, magazynu i kopii w Home Assistant |
+| Co pół roku | przycisk TEST wszystkich RCD, czujniki zalania z zamknięciem W7, próba łączników RĘKA |
+| Co rok | przegląd SATEL i czujek, próba pracy z magazynu, SPD, filtry w szafach, dokręcenie według DTR |
+| Co 5 lat | okresowe pomiary instalacji z protokołem |
+| Według stanu | akumulatory SATEL, UPS i DC-UPS |
+
+### 14.3 Kto za co odpowiada (propozycja do umowy)
+
+| Wykonawca | Zakres |
+|---|---|
+| Elektryk | trasy, kable, osprzęt, rozdzielnice, uziemienie, ochrona, pomiary, opis i zdjęcia |
+| Instalator SATEL | centrala, czujki, kontrola dostępu, programowanie i próby alarmu |
+| Instalator sieci i CCTV | krosowanie, pomiary torów, przełączniki, Wi-Fi, kamery |
+| Instalator PV | panele, falownik, magazyn, zgłoszenie do OSD, tryb wyspowy |
+| Instalator sanitarny | pompa ciepła, rekuperacja, listwy i siłowniki; granicą są opisane zaciski |
+| Programista automatyki | programy boneIO i Home Assistant; osobę wskazać przed prefabrykacją szaf |
+
+### 14.4 Kolejność prac
+
+1. **Przed betonem i murami:** uziom, przepusty w ścianach i stropach, rury do ogrodu.
+2. **Przed tynkami:** wszystkie kable, puszki, peszle. Odbiór tras, zdjęcia, pomiar izolacji i ciągłości.
+3. **Przed szafami:** zatwierdzony schemat, bilans i przydział adresów.
+4. **Przed wylewką:** kontrola, że w polu pętli grzewczych nie ma kabli.
+5. **Przed ociepleniem:** punkty na elewacji, kamery, pergola.
+6. **Uruchomienie:** szafa po szafie, najpierw klawisze bez sieci, potem sieć i sceny.
+
+### 14.5 Próby odbiorowe
+
+| Próba | Wynik poprawny |
+|---|---|
+| Ciągłość PE | do 0,2 Ω |
+| Izolacja | co najmniej 1 MΩ, obwody 24 V co najmniej 0,5 MΩ, przed podłączeniem elektroniki |
+| Pętla zwarcia i RCD | na sieci **i w pracy wyspowej**, 100 % aparatów |
+| Okablowanie Cat.6 | protokół dla 100 % torów |
+| Wyłączony Home Assistant | wszystkie klawisze, czujniki, żaluzje i ogrzewanie działają |
+| Wyłączone przełączniki sieciowe | jak wyżej; nie działa tylko to, co wymaga sieci |
+| Zanik sieci | przejście do 20 ms, sterowniki i szafa IT bez restartu, B2 i sauna bez napięcia |
+| Obejście falownika i agregat | szyna B zasilona, RCD działają, jeden punkt N-PE |
+| PWP | brak napięcia AC na wszystkich szynach |
+| Pożar, zalanie | stop rekuperatora; woda zamknięta do 15 s |
+| Wiatr | żaluzje w górze do 90 s, klawisze zablokowane |
+| Odcięcie sygnału ZRZUT | szyna B2 odłącza się |
+| Przekroczenie mocy | odłączanie w kolejności z rozdziału 2.4 |
+
+**Do przekazania inwestorowi:** schematy powykonawcze, zdjęcia tras, lista obwodów i kabli, tabela portów, pliki konfiguracji, protokoły pomiarów, DTR i gwarancje.
+
+## 15. Do rozstrzygnięcia przed realizacją
+
+| Nr | Sprawa | Kto |
+|---|---|---|
+| 1 | Moc przyłącza: obowiązuje 22 kW, starsza specyfikacja zakłada 40 kW. Potwierdzić warunki OSD i stopniowanie zabezpieczeń | projektant, OSD |
+| 2 | Pompa ciepła: aparat C16, typ RCD, prąd rozruchu i praca z falownika według DTR NIBE. Grzałki W6 nie podłączać | projektant, instalator pompy |
+| 3 | Rozstrzygnięte (P-270, P-276): klimatyzacja RPral-Q14 ma RCBO C25 i kabel YKY 3×4, zasilanie RPral RG-Q33 ma C32 i YDY 5×10 | projektant sprawdza |
+| 4 | Sauna: nowa moc 6 kW, starsze zestawienie ma 9 kW. Dobrać według wybranego pieca | projektant |
+| 5 | Rozstrzygnięte (P-267): furtka zostaje na RG/IO1.DO11, dolewka ma RG/IO1.DO03, pompa deszczówki RG/IO1.DO04, nawadnianie RG/IO2.DO11–16 | elektryk sprawdza |
+| 6 | Rozstrzygnięte (P-279): LED kuchni Ku2, Ku3 i Ku6 na R-AUT/PWM1, bez modułu PWM3. Otwarte: dodatkowy ściemniacz DIM4 dla lampy S2 | projektant |
+| 7 | UPS szafy IT: wymaganie 60 min, obliczenie ok. 37 min przy 300 W. Zdecydować, czy wystarcza magazyn energii | inwestor |
+| 8 | Rozstrzygnięte (P-277): pięć RCBO jednomodułowych w RPral, zajęte 127 ze 182 modułów, wolne 30 % | prefabrykator potwierdza model |
+| 9 | Bilans akumulatora SATEL po wyborze czujek; DET09 (Z42) dopisać do zestawienia; strefy i tryb nocny | instalator SATEL |
+| 10 | PWP, oznakowanie PV i magazyn w garażu; projekt odgromowy | rzeczoznawca ppoż., projektant |
+| 11 | Otwory i przepusty w konstrukcji, w tym otwór S1 w stropie nad 1.14 | konstruktor |
+| 12 | Modele: domofon, czytnik, zamek, kamery, router, przełączniki, czujki | inwestor, instalatorzy |
+| 13 | Ogród: głośniki pergoli a głośniki tarasu (dwa różne układy kabli), model klawisza IP44 i zasilaczy | inwestor, projektant |
+| 14 | Gniazdo W14 w łazience 2.03 jest bez grzejnika; potwierdzić, czy zostaje na szynie B2 | inwestor |
+| 15 | boneIO Dimmer: producent każe zasilać wszystkie zaciski modułu z jednego zasilacza. Sprawdzić podział między zasilacz z podtrzymaniem i zasilacze LED | projektant, producent |
+| 16 | Czujnik wiatru WS02 podaje sygnał do dwóch szaf. Zapewnić osobne styki, żeby nie łączyć ich obwodów 24 V | projektant |
+| 17 | RP1: szafa przeliczona dla modułów 32×10 A, zajęte 206 z 336 miejsc na szynie. Zostaje sprawdzenie temperatury w szafie | projektant, prefabrykator |
+| 18 | Odstęp kabli 230 V od sygnałowych: w projekcie co najmniej 5 cm, producent boneIO zaleca 50 cm na trasach równoległych. Zwiększyć, gdzie jest miejsce, a na długich ciasnych odcinkach ustalić ekranowanie | projektant |
+| 19 | Rozstrzygnięte (P-278): kable C396 i C397 z SATEL do RPral i RP1 mają po ok. 22 m, zamówić po 25 m. Zmierzyć na budowie | elektryk |
+| 20 | Rozstrzygnięte (P-271): OUT7 tylko zamyka zawór wody W7, drukarka 3D ma osobne wyjście OUT12 przez przekaźnik ze stykiem NC | instalator SATEL |
+| 21 | Listwy LS01–LS03: model niewybrany. Nie zamawiać i nie prefabrykować tej części przed decyzją | inwestor, projektant IS |
+| 22 | Czujniki kondensacji SK1–SK3 na rozdzielaczach: Danfoss CF-DS, 24 V, styk bezpotencjałowy. Brakuje kabli w zestawieniu | projektant IS, elektryk |
+
+## 16. Gdzie szukać szczegółów
+
+| Temat | Dokument w projekcie |
+|---|---|
+| Punkty, lampy, klawisze w pokoju | arkusze `IE-1.xx` i `IE-2.xx` w `02_Kondygnacje/…/03_instalacje/` |
+| Rozdzielnica RG, SATEL, szafa IT, porty | `1.14_Pomieszczenie_techniczne`: arkusze `IE-1.14_T1`, `IE2-1.14_T1`, `Zestawienia_T1.xlsx` |
+| Trasy kabli na poddaszu | `02_Poddasze/Detale_PD11/IS-15.pdf` |
+| Rozdzielnica RP1 | `02_Poddasze/Detale_PD11/IS-08.pdf`, `Zestawienia_PD10.xlsx` |
+| Ogród | `03_Zewnetrze/03_instalacje/`: `E6-03`, `E6-05`, `E6-06` |
+| Schematy bazowe E10–E14, lista kabli | `00_Wejscie/Projekt wykonawczy rev2/` |
+
+Przy rozbieżności obowiązuje nowszy arkusz pokoju, potem baza `01_Baza_Domu`, na końcu rev2.
+
+## Załącznik A. Lista obwodów
+
+Podstawa: `Obwody.csv` rev2 z naniesionymi późniejszymi zmianami. **Wartości są do sprawdzenia przez projektanta.** Mocy zasilających inne rozdzielnice nie sumować z ich obwodami. Oznaczenia RA1–RA3, RA-N1, RA-N2, P1–P3 i R1–R3 to wspólne RCD 30 mA chroniące kilka obwodów.
+
+{{OBWODY}}
