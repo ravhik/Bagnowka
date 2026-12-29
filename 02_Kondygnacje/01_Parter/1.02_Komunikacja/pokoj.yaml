@@ -2,23 +2,26 @@ pomieszczenie: '1.02'
 nazwa: Komunikacja
 kondygnacja: Parter
 powierzchnia_m2: 6.78  # powierzchnia PB w budynek.yaml
-status: 'ZATWIERDZONY (2026-12-26 — K1 + P-232: sufit GK +2,70 m, łączniki 12–15,5 cm, wszystkie 3 bramki; P-315 podłoga drewniana 2026-12-28 do akceptacji)'
+status: 'ZATWIERDZONY (2026-12-26 — K1 + P-232: sufit GK +2,70 m, łączniki 12–15,5 cm, wszystkie 3 bramki; P-316 panele wg decyzji inwestora 2026-12-28)'
 posadzka:
-  # P-315 (28.12.2026): drewno w całym holu, od portalu x = 11525 do drzwi pokoi. Rzędy i styki liczy komunikacja.py.
-  kod: P2
-  mat: parkiet
+  # P-316 (28.12.2026): panele jak w 1.04, 1.06 i 1.07, od portalu x = 11525 do drzwi pokoi. Podział liczy komunikacja.py.
+  kod: P3
+  mat: panel
   modul:
-  - 2000
-  - 180
+  - 1380
+  - 190
   fuga: 0
-  kierunek: E-W (wzdłuż korytarza, jak w gabinecie 1.04); granica z P1 na x=11525 (portal, uskok sufitu GK)
+  kierunek: N-S (w poprzek korytarza, dłuższa krawędź do płytek); granica z P1 na x=11525 (portal, uskok sufitu GK)
   start:
   - 11525
   - -9875
   granica_x: 11525
-  pierwszy_rzad: 124                        # rzędy w drzwiach 1.04 i WC kończą się pełną deską pod skrzydłem
   szczelina: 10
-  opis: Deska warstwowa dąb 14 mm klejona, jak w salonie 1.09, R≈0,11 m²K/W
+  # Styki czołowe w rzędach dłuższych od panela, na zmianę; przesunięcie co najmniej 600 mm.
+  styki_y:
+  - [-9475, -8095]
+  - [-8700]
+  opis: Panele laminowane dąb AC5 10 mm, ten sam wyrób co w 1.04, 1.06 i 1.07, odporne na wodę, R≈0,10 m²K/W
 meble: {}
 komunikacja:
   rewizja: K1

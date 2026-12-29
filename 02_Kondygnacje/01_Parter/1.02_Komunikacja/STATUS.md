@@ -30,15 +30,14 @@
 - ~~Bez sufitu podwieszanego. Podciąg Poz-0.2 wystaje 5 cm i zostaje widoczny (P-229)~~ → **Zmiana decyzji inwestora (`P-232`, 26.12.2026):** **sufit podwieszany GK na `+2,70 m`** w strefie korytarza i wnęki (`x = 11525…15465`, pustka `100 mm`) ukrywający całkowicie podciąg `Poz-0.2` (`+2,75 m`) bez wiercenia w belce; czysty uskok `10 cm` na portalu wejściowym `x = 11525` do stropu `+2,80 m` przy ściance loftowej `E06`. Oprawy `K4b–K4d` i czujnik `MW2` podtynkowe w GK; `K4a` (węzeł wejścia `+2,80 m`) natynkowa.
 - **Odległość łączników od drzwi (`P-232`, standard polski 12–15,5 cm od ościeża / ~10 cm od opaski):** `PR28` przysunięta na `x = 15095` (`15,5 cm` od otworu `D-1.04`), `KL27` na `x = 11675` (`15,0 cm` od narożnika wejścia z wiatrołapu `E06`), `PR2/TS02` na `x = 14240` (`12,0 cm` od otworu `D-1.07` z zapasem od odłożonego skrzydła `D-WC` 180°).
 
-## Podłoga drewniana · 28.12.2026 (P-315), do akceptacji
+## Podłoga z paneli · 28.12.2026 (P-316)
 
-- Decyzja inwestora: drewno w holu prowadzącym do sypialni i gabinetu. Układ dobrany przez projektanta: deska dębowa 14 mm, ta sama co w salonie, w całym holu 1.02 (7,04 m² z ościeżami).
-- Granica z gresem leży w portalu, x = 11525: w linii uskoku sufitu, na dylatacji jastrychu, której nie przecina żadna rura. Granica w połowie holu przecinałaby siedem obwodów podłogówki.
-- Deski 2000 × 180 wzdłuż korytarza. Styki z innymi posadzkami pod zamkniętymi skrzydłami drzwi, bez progów.
-- Podłogówka: opór posadzki 0,11 zamiast 0,02 m²K/W, moc 138 W przy stratach 17 W. Rury bez zmian.
-- Pliki: [F-1.02](01_funkcja/F-1.02_01_K1_Rzut.pdf) z podziałem desek i detalem portalu, [CO-1.02](03_instalacje/CO-1.02_Podlogowka.pdf), cztery wizualizacje.
-- Do decyzji: gabinet 1.04, sypialnia 1.07 i garderoba 1.06 mają nadal panele laminowane.
-- Do potwierdzenia: wyrób deski i kleju na ogrzewanie podłogowe, model profilu T, dylatacja jastrychu z wykonawcą.
+- Decyzja inwestora: w holu te same panele P3 co w 1.04, 1.06 i 1.07, dłuższą krawędzią do płytek. Zastępuje deskę dębową z P-315.
+- Zakres: cały hol 1.02, 7,04 m² z ościeżami. Granica z gresem w portalu, x = 11525, w linii uskoku sufitu i na dylatacji jastrychu, której nie przecina żadna rura.
+- Panele 1380 × 190 w poprzek korytarza. Przy płytkach pełny panel, przy ścianie łazienki 126 mm. Styki z innymi posadzkami pod zamkniętymi skrzydłami drzwi, bez progów.
+- Podłogówka: opór posadzki 0,10 m²K/W, moc 144 W przy stratach 17 W. Rury bez zmian.
+- Pliki: [F-1.02](01_funkcja/F-1.02_01_K1_Rzut.pdf) z podziałem paneli i detalem portalu, [CO-1.02](03_instalacje/CO-1.02_Podlogowka.pdf), cztery wizualizacje.
+- Do potwierdzenia: wyrób odporny na wodę i dopuszczony na ogrzewanie podłogowe, model profilu T, dylatacja jastrychu z wykonawcą.
 
 ## Alarm i czujniki · 28.12.2026
 

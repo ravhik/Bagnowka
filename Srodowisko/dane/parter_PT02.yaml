@@ -13,7 +13,7 @@ kierunki_stylistyczne:
     charakter: Spokojna architektura wnętrz oparta na rytmie naturalnego dębu Turner Oak, supermatowego kaszmiru (F4), ciepłych
       tynków NCS S 1502-Y50R, kamienia Noble Ivory White i spieku trawertynowego. Brak przypadkowych lameli — zamiast nich
       precyzyjne podziały pionowe, subtelne frezy poziome +900 mm, tkaniny bouclé i naturalny len Wave.
-    materialy: P1 gres 120×60 ciepły beż (fuga 2 mm); P2 deska dąb 14 mm (1.02/1.09); P3 panele dąb AC5 (1.04/1.06/1.07);
+    materialy: P1 gres 120×60 ciepły beż (fuga 2 mm); P2 deska dąb 14 mm (1.09); P3 panele dąb AC5 (1.02/1.04/1.06/1.07);
       P5 gres R10/B (1.05/1.08); F4 kaszmir supermat; F2 dąb pionowe usłojenie; B1 Technistone Noble Ivory White; Ś9 spiek
       trawertyn; armatura stal szczotkowana / czarny chrom; osprzęt Simon 55 Line kaszmir/piaskowy.
     oswietlenie: 'Warstwowe: natynkowe tuby dark-light AQForm 2700–3000K CRI≥95, dim-to-warm w salonie i sypialni, mleczne
@@ -111,20 +111,23 @@ posadzki_pom:
     - -4915
     opis: Gres rektyfikowany 120×60 mat R10 (Paradyż / Tubądzin ciepły beż)
   '1.02':
-    kod: P2
-    mat: parkiet
+    kod: P3
+    mat: panel
     modul:
-    - 2000
-    - 180
+    - 1380
+    - 190
     fuga: 0
-    kierunek: E-W (wzdłuż korytarza, jak w gabinecie 1.04); granica z P1 na x=11525 (portal, uskok sufitu GK)
+    kierunek: N-S (w poprzek korytarza, dłuższa krawędź do płytek); granica z P1 na x=11525 (portal, uskok sufitu GK)
     start:
     - 11525
     - -9875
     granica_x: 11525
-    pierwszy_rzad: 124
     szczelina: 10
-    opis: Deska warstwowa dąb 14 mm klejona, jak w salonie 1.09, R≈0,11 m²K/W
+    styki_y:
+    - - -9475
+      - -8095
+    - - -8700
+    opis: Panele laminowane dąb AC5 10 mm, ten sam wyrób co w 1.04, 1.06 i 1.07, odporne na wodę, R≈0,10 m²K/W
   '1.03':
     kod: P1
     mat: gres

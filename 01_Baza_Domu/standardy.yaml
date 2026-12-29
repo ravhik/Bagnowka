@@ -12,7 +12,7 @@ kierunki_stylistyczne:
     charakter: Spokojna architektura wnętrz oparta na rytmie naturalnego dębu Turner Oak, supermatowego kaszmiru (F4), ciepłych
       tynków NCS S 1502-Y50R, kamienia Noble Ivory White i spieku trawertynowego. Brak przypadkowych lameli — zamiast nich
       precyzyjne podziały pionowe, subtelne frezy poziome +900 mm, tkaniny bouclé i naturalny len Wave.
-    materialy: P1 gres 120×60 ciepły beż (fuga 2 mm); P2 deska dąb 14 mm (1.02/1.09); P3 panele dąb AC5 (1.04/1.06/1.07); P5 gres
+    materialy: P1 gres 120×60 ciepły beż (fuga 2 mm); P2 deska dąb 14 mm (1.09); P3 panele dąb AC5 (1.02/1.04/1.06/1.07); P5 gres
       R10/B (1.05/1.08); F4 kaszmir supermat; F2 dąb pionowe usłojenie; B1 Technistone Noble Ivory White; Ś9 spiek trawertyn;
       armatura stal szczotkowana / czarny chrom; osprzęt Simon 55 Line kaszmir/piaskowy.
     oswietlenie: 'Warstwowe: natynkowe tuby dark-light AQForm 2700–3000K CRI≥95, dim-to-warm w salonie i sypialni, mleczne kinkiety
@@ -107,7 +107,7 @@ zasady_stale:
   szafy garderób.'
 - Telewizory (1.09 i 1.07) bez wnęk, na płytkim panelu dębowym z LED.
 - Kominek narożny w wariancie v3; granica posadzki P1/P2 na y = -13200.
-- Hol 1.02 ma deskę dębową P2 od portalu x = 11525, w linii uskoku sufitu GK i dylatacji jastrychu (P-315).
+- Hol 1.02 ma te same panele P3 co 1.04, 1.06 i 1.07, od portalu x = 11525, w linii uskoku sufitu GK i dylatacji jastrychu. W holu leżą dłuższą krawędzią do płytek (P-316).
 - Osprzęt podtynkowy Simon 55 Line (7,5 mm); lokalna autonomia Smart Home L0/L1 bez Home Assistant; rezerwa wyjść modułów >= 20%, wolnego miejsca w szafach >= 30% (P-285).
 - Zakaz kucia ścian nośnych i przegrody ppoż. REI 60 (SW01a) pod rozdzielnice.
 zmiany_pt01_pt02:

@@ -7,7 +7,7 @@ oraz wszystkimi decyzjami inwestora z 26.12.2026 (P-206, P-215, P-227, P-228, P-
   - W suficie GK +2700 mm oprawy podtynkowe dark-light K4b–K4d i podtynkowe czujniki MW2/MW6 (K4a w węźle wejścia +2800 mm natynkowa).
   - Lampka nocna ścienna KN-P2 (+300 mm we wnęce przy gabinecie, 2700 K).
   - Osprzęt podtynkowy Simon 55 Line kaszmir w standardzie 12–15,5 cm od ościeża/narożnika: KL27 (11675), PR2/TS02 (14240), PR28 (15095), GN2, GN60.
-  - Posadzka: deska dębowa P2 w całym holu od portalu x = 11525 (P-315), przed nim gres P1 120×60. Układ desek z komunikacja.py (deski.json).
+  - Posadzka: panele dąb P3 w całym holu od portalu x = 11525, dłuższą krawędzią do gresu P1 120×60 (P-316). Układ paneli z komunikacja.py (deski.json).
   - Ściany ciepły tynk/farba NCS S 1502-Y50R (#ECE5DC), drzwi supermat kaszmir z klamkami stal szczotkowana PVD.
   - Przeszklona ścianka loftowa E06 do wiatrołapu 1.01 (z widocznym zaoblonym dębem F2 za szkłem) oraz dębowe schody ZS w tle.
 
@@ -37,7 +37,7 @@ Y_N = -8574       # ściana północna głównego korytarza (pralnia)
 Y_WN_N = -7624    # ściana północna wnęki przy gabinecie 1.04
 X_W = 11525       # granica holu z węzłem wejściowym (portal sufitu GK / E06 / schody)
 X_WN_W = 13915    # zachodnia ściana wnęki przy gabinecie (SW12)
-OBROT_DESKI = 90  # włókna mapy oak_veneer_01 biegną wzdłuż V, deski wzdłuż X
+OBROT_DESKI = 0   # włókna mapy oak_veneer_01 biegną wzdłuż V, panele wzdłuż Y
 X_E = 15465       # wschodnia ściana holu (drzwi do łazienki 1.05)
 
 
@@ -168,8 +168,8 @@ def drewno(nazwa, hex_kol, os_="z", szorst=0.40):
     return m.m
 
 
-def deska_p2(nazwa):
-    """Dąb z map Poly Haven CC0 (oak_veneer_01), włókna wzdłuż X; każda deska ma własne przesunięcie i odcień."""
+def panel_p3(nazwa):
+    """Dąb z map Poly Haven CC0 (oak_veneer_01), włókna wzdłuż Y; każdy panel ma własne przesunięcie i odcień."""
     m = Mat(nazwa)
     kat = ROOT / "Srodowisko/biblioteka/zewnetrzne/polyhaven/oak_veneer_01"
     los = m.n("ShaderNodeObjectInfo")
@@ -292,8 +292,8 @@ def materialy(pora):
     noc = pora == "noc"
     return {
         "gres_p1":   gres_120x60("GresP1_Hol", "DFD6C8", "D6CDBE", "C2B8A9", szorst=0.40),
-        "deska_p2":  deska_p2("P2_DeskaDab"),
-        "fuga_p2":   lakier("FugaDeski", "4A3726", szorst=0.8),
+        "panel_p3":  panel_p3("P3_PanelDab"),
+        "fuga_p3":   lakier("FugaDeski", "4A3726", szorst=0.8),
         "sciana":    tynk("ScianaHol_Kaszmir", "ECE5DC", szorst=0.72, ao_s=0.18),
         "sufit":     tynk("SufitMonolit", "F4F1EC", szorst=0.76, ao_s=0.14),
         "cokol":     lakier("CokolKaszmir", "DDD4C8", szorst=0.46),
@@ -448,13 +448,13 @@ def drzwi_komplet(nm, orient, c0, c1, lico, strona_hol, klamka_przy_c0, M_, wc_l
 
 # ====================================================================== 3. Architektura 1.02 + kontekst 1.01 i 1.10
 def architektura(M_):
-    # Gres P1 do portalu, dalej deska P2 (P-315); profil T 25 na dylatacji i pod skrzydłami drzwi
+    # Gres P1 do portalu, dalej panele P3 (P-316); profil T 25 na dylatacji i pod skrzydłami drzwi
     box("Posadzka_P1", (5600, -13500, -30, X_W, -4800, 0), M_["gres_p1"], bevel=0)
-    box("Podklad_P2", (X_W, -10100, -30, 15800, -7300, -2), M_["fuga_p2"], bevel=0)
-    P2 = json.loads((ROOT / "Srodowisko/_build/komunikacja/deski.json").read_text("utf8"))
-    for i, pts in enumerate(P2["deski"]):
-        deska(f"P2_{i:02d}", pts, M_["deska_p2"])
-    for i, (x0, y0, x1, y1) in enumerate(P2["profile"]):
+    box("Podklad_P3", (X_W, -10100, -30, 15800, -7300, -2), M_["fuga_p3"], bevel=0)
+    P3 = json.loads((ROOT / "Srodowisko/_build/komunikacja/deski.json").read_text("utf8"))
+    for i, pts in enumerate(P3["deski"]):
+        deska(f"P3_{i:02d}", pts, M_["panel_p3"])
+    for i, (x0, y0, x1, y1) in enumerate(P3["profile"]):
         box(f"Profil_{i}", (x0, y0, -2, x1, y1, 1.5), M_["stal_pvd"], bevel=0)
     # Strop monolityczny +2800 mm (otwór nad schodami pozostawiony otwarty na klatkę — ZERO nakładania!)
     box("Sufit_Hol_i_Jadalnia", (9880, -13500, H, 15800, -4800, H + 180), M_["sufit"], bevel=0)

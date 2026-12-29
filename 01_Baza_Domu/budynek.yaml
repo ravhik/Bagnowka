@@ -233,7 +233,7 @@ elewacja_lamele:                    # E2 (PB A07, A08): cieńsze ocieplenie tylk
 
 pomieszczenia:                      # powierzchnie PB; wielokąty liczone z układu ścian (światło między tynkami); punkt — wnętrze pomieszczenia
   "1.01": {nazwa: Wiatrołap, pow_pb: 9.05, punkt: [10600, -6000], wys: 2800, posadzka: P1}
-  "1.02": {nazwa: Komunikacja, pow_pb: 6.78, punkt: [14600, -9000], wys: 2800, posadzka: P2}
+  "1.02": {nazwa: Komunikacja, pow_pb: 6.78, punkt: [14600, -9000], wys: 2800, posadzka: P3}
   "1.03": {nazwa: Pralnia, pow_pb: 6.84, punkt: [12600, -6500], wys: 2800, posadzka: P1}
   "1.04": {nazwa: "Pokój (gabinet)", pow_pb: 13.47, punkt: [15800, -5500], wys: 2800, posadzka: P3}
   "1.05": {nazwa: Łazienka, pow_pb: 6.92, punkt: [16600, -9500], wys: 2800, posadzka: P1}

@@ -7,7 +7,7 @@ Ocena gotowości pokoi, braki i pytania do inwestora: [Audyt przed scaleniem](Au
 | Pokój | Funkcja | Pętle | Długość z dojściem m | Moc / straty W | Elektryka i Smart Home | Woda, kanalizacja, rekuperacja |
 |---|---|---|---|---|---|---|
 | 1.01 Wiatrołap | zatwierdzona | CO01.06 | 100 | 369 / 319 | IE-1.01_1.12_Elektryka_SmartHome | IS-1.01_K1_Woda_Kanalizacja_Rekuperacja |
-| 1.02 Komunikacja | zatwierdzona | CO02.06 | 25 | 138 / 17 | IE-1.02_K1_Elektryka_SmartHome | IS-1.02_K1_Woda_Kanalizacja_Rekuperacja |
+| 1.02 Komunikacja | zatwierdzona | CO02.06 | 25 | 144 / 17 | IE-1.02_K1_Elektryka_SmartHome | IS-1.02_K1_Woda_Kanalizacja_Rekuperacja |
 | 1.03 Pralnia | zatwierdzona | CO02.02 | 31 | 257 / 137 | IE-1.03_K1_Elektryka_SmartHome | IS-1.03_K1_Woda_Kanalizacja_Rekuperacja |
 | 1.04 Gabinet | zatwierdzona | CO02.03, CO02.04 | 85; 71 | 569 / 558 | IE-1.04_02_Schemat_polaczen, IE-1.04_Elektryka_SmartHome | IS-1.04_K1_Woda_Kanalizacja_Rekuperacja, IS-1.04_02_Detale_Chlodzenie_Wentylacja |
 | 1.05 Łazienka rodziców | zatwierdzona | CO02.05 | 80 | 272 / 484 (przyjęte, P-184) | IE-1.05_Elektryka_SmartHome, IE-1.05_K1_Elektryka_SmartHome | IS-1.05_K1_Woda_Kanalizacja_Rekuperacja |

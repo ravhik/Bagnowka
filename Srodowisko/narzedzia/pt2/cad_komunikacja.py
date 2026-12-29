@@ -37,7 +37,7 @@ def walls(r, k, clip):
 
 
 def floors(r, k):
-    """Podział posadzek: gres P1 do portalu, deska P2 w holu, profile w portalu i pod skrzydłami (P-315)."""
+    """Podział posadzek: gres P1 do portalu, panele P3 w holu, profile w portalu i pod skrzydłami (P-316)."""
     edge = k.floor_cfg['granica_x']
     grid = yaml.safe_load((ROOT / 'Srodowisko/dane/architektura.yaml').read_text('utf8'))['posadzki']['P1']
     (w, h), (sx, sy), joint = grid['modul'], grid['start'], 2
@@ -75,8 +75,9 @@ def joint_detail(r, k):
     fill(r, rect(-5, -90, 5, -14), SLIDE, 'A-KONTUR')
     fill(r, rect(x0, -20, -5, -10), (205, 205, 200), 'A-KONTUR')
     fill(r, rect(x0, -10, -5, 0), (218, 208, 194), 'A-KONTUR')
-    fill(r, rect(5, -20, x1, -14), (205, 205, 200), 'A-KONTUR')
-    fill(r, rect(5, -14, x1, 0), DESKA, 'A-KONTUR')
+    fill(r, rect(5, -20, x1, -12), (205, 205, 200), 'A-KONTUR')
+    fill(r, rect(5, -12, x1, -10), SWING, 'A-KONTUR')
+    fill(r, rect(5, -10, x1, 0), DESKA, 'A-KONTUR')
     fill(r, rect(-12.5, 0, 12.5, 2), (120, 120, 120), 'A-KONTUR')
     fill(r, rect(-1, -12, 1, 0), (120, 120, 120), 'A-KONTUR')
     line = LineString([(k.floor_cfg['granica_x'] + x0, y), (k.floor_cfg['granica_x'] + x1, y)])
@@ -87,8 +88,8 @@ def joint_detail(r, k):
                 for rad in (8, 6):
                     r.m.add_circle((p.x + dx, dy - 80), rad, dxfattribs={'layer': 'S-CO-ZAS'})
     for p, q, t in (((-215, -5), (-205, 75), 'P1 gres 10'), ((-195, -15), (-185, 52), 'klej i wyrównanie 10'),
-                    ((0, 1), (5, 100), 'profil T 25, stal szczotkowana'), ((50, -7), (60, 75), 'P2 deska dębowa 14'),
-                    ((35, -17), (45, 52), 'klej elastyczny i wyrównanie 6')):
+                    ((0, 1), (5, 100), 'profil T 25, stal szczotkowana'), ((50, -7), (60, 75), 'P3 panel 10'),
+                    ((35, -16), (45, 52), 'mata 2, wyrównanie 8')):
         r.odnosnik((p[0], p[1] + dy), (q[0], q[1] + dy), t, sc, h=2)
     r.tekst('JASTRYCH', (-150, dy - 45), 2, sc)
     r.tekst('JASTRYCH', (120, dy - 45), 2, sc)
@@ -176,7 +177,7 @@ def plan(r, k):
     r.linia((11525, -9885), (11525, -8574), 'A-NAD', linetype='KRESKOWA', lineweight=25)
     r.tekst('SUFIT GK +2,70 →', (11610, -9770), 1.8, SC, w='A-NAD', al='L', tlo=True, rejestruj=False)
     r.tekst('P1 GRES 120 × 60', (10700, -9640), 1.8, SC, w='A-POSADZKA-GR', tlo=True, rejestruj=False)
-    r.tekst('P2 DESKA DĘBOWA', (13120, -9500), 1.8, SC, w='A-POSADZKA-GR', tlo=True, rejestruj=False)
+    r.tekst('P3 PANELE DĄB', (13120, -9500), 1.8, SC, w='A-POSADZKA-GR', tlo=True, rejestruj=False)
     point_overlay(r, k)
     r.wymiary([-9884.5, -8573.5], 11670, SC, 'y', 11710, 'mm')
     r.wymiary([table.bounds[0], table.bounds[2]], -12085, SC, 'x', table.bounds[1], 'mm')
@@ -202,7 +203,7 @@ def door_detail(r, k):
     r.tekst('D-WC', (12890 + dx, dy + 850), 2.3, SC)
     r.tekst('SKRZYDŁO 180°', (13710 + dx, dy + 850), 2, SC)
     r.tekst('D-1.07', (14810 + dx, dy + 850), 2.3, SC)
-    r.tekst('±0,00 P2', (11720 + dx, dy - 145), 2, SC, al='L')
+    r.tekst('±0,00 P3', (11720 + dx, dy - 145), 2, SC, al='L')
     r.wymiary([opening[0] + dx, opening[2] + dx], dy + 2270, SC, 'x', dy + 2080, 'mm')
     r.wymiary([opening[2] + dx, x1 + dx, bedroom[0] + dx], dy + 2280, SC, 'x', dy + 2080, 'mm')
     r.wymiary([dy, dy + 2080, dy + 2700, dy + 2800], 15350 + dx, SC, 'y', 15280 + dx, 'mm')
@@ -222,7 +223,7 @@ def main():
     r.rzutnia(446, 348, 182, 135, (1700, 6320), SC)
     r.rzutnia(640, 400, 185, 92, (0, 8965), 5)
     r.pt('RZUT / STÓŁ 3400 W USTAWIENIU K1', 27, 505, 3.2, gr=True)
-    r.pt('PORTAL HOLU, STYK GRES / DESKA 1:5', 641, 505, 3.2, gr=True)
+    r.pt('PORTAL HOLU, STYK GRES / PANELE 1:5', 641, 505, 3.2, gr=True)
     r.pt('SW19c / SW17 OD STRONY HOLU', 447, 505, 3.2, gr=True)
     r.polnoc(414, 510, r=5)
     r.podzialka(30, 106, SC)
@@ -238,14 +239,14 @@ def main():
     y = r.pakapit('K1 · przy 3400 mm stół przestawić o 400 mm w lewo i 210 mm w stronę schodów względem ustawienia codziennego. Pięć miejsc po każdej długiej stronie, bez miejsc u szczytu.', 447, 204, 338, 2.6)
     y = r.pakapit('D-WC · zwykłe drzwi rozwierne do holu, decyzja inwestora z 25.12.2026. Zawiasy o kącie 180° po stronie sypialni, odbój na ścianie. Zamek z awaryjnym otwieraniem od holu, podcięcie 15–20 mm na przepływ powietrza. Przy skrzydle 90° hol jest chwilowo zwężony.', 447, y - 10, 338, 2.6)
     y = r.pakapit('Rozmieszczenie punktów instalacyjnych według aktualnej bazy. Zestawienie przejść dotyczy aranżacji z wysunięciem krzesła 120 mm.', 447, y - 10, 338, 2.6)
-    first, laundry, niche = k.board_edges()
+    first, last = k.board_edges()
     area = k.wood_floor.area / 1e6
-    r.tabela(447, y - 8, [('Podłoga drewniana', 52), ('Ustalenie', 326)], [
+    r.tabela(447, y - 8, [('Podłoga z paneli', 52), ('Ustalenie', 326)], [
         ('Zakres', f'Cały hol 1.02 od portalu x = {k.floor_cfg["granica_x"]} do osi skrzydeł pięciu drzwi, ' + f'{area:.2f}'.replace('.', ',') + ' m²; zamówić z zapasem 10 %.'),
-        ('Deska', 'P2, dąb warstwowy 14 mm klejony całą powierzchnią, ten sam wyrób co w salonie. Klej i deska dopuszczone przez producenta na ogrzewanie podłogowe.'),
-        ('Układ', f'Deski 2000 × 180 wzdłuż korytarza. Pierwszy rząd od ściany południowej {first} mm, przy pralni {laundry} mm, przy gabinecie {niche} mm. Styki w sąsiednich rzędach co najmniej 600 mm od siebie.'),
+        ('Panel', 'P3, laminowany dąb AC5 10 mm, ten sam wyrób i kolor co w 1.04, 1.06 i 1.07. Pływająco na macie dopuszczonej na ogrzewanie podłogowe. Wersja odporna na wodę, bo hol obsługuje pralnię i WC.'),
+        ('Układ', f'Panele 1380 × 190 w poprzek korytarza, dłuższą krawędzią do płytek. Przy płytkach pełny panel {first} mm, przy ścianie łazienki {last} mm. W wąskiej części holu, poza drzwiami, bez styków czołowych.'),
         ('Styki', 'Profil w portalu na dylatacji jastrychu i pod zamkniętymi skrzydłami drzwi, wszystkie posadzki na ±0,00, bez progów. Profil kleić tylko po stronie gresu. Przy pralni, WC i łazience styk uszczelnić elastycznie.'),
-        ('Ściany', 'Szczelina 10 mm pod cokołem. Wilgotność jastrychu przed klejeniem według karty kleju, po wygrzaniu.')], h=2.3, pad=1.2, tytul='Posadzka · P-315')
+        ('Ściany', 'Szczelina 10 mm pod cokołem. Paneli nie kleić do podłoża ani do profili. Wilgotność jastrychu według karty wyrobu, po wygrzaniu.')], h=2.3, pad=1.2, tytul='Posadzka · P-316')
     r.pakapit('Skrzydło drzwi WC otwarte do 90° zaznaczono na różowo, odłożone na ścianę holu na zielono. Stół 2000 pokazano cienkim obrysem. Wymiary w mm. Źródła i ograniczenia podano w raporcie K1.', 28, 91, 359, 2.5)
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f'{NR}.dxf'

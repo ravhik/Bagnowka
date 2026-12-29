@@ -104,7 +104,7 @@ class Komunikacja:
     def hall_floor(self):
         return self.rooms['1.02']
 
-    # Podłoga drewniana (P-315). Styki z sąsiednimi posadzkami leżą pod zamkniętymi skrzydłami drzwi.
+    # Podłoga z paneli (P-316). Styki z sąsiednimi posadzkami leżą pod zamkniętymi skrzydłami drzwi.
     FLOOR_DOORS = {'D-1.03': 'N', 'D-1.04': 'N', 'D-1.05': 'E', 'D-1.07': 'S', 'D-WC': 'S'}
 
     @cached_property
@@ -128,10 +128,10 @@ class Komunikacja:
 
     @cached_property
     def wood_floor(self):
-        """Pole deski: hol ze szczeliną przy ścianach, od połowy dylatacji portalu do osi skrzydeł."""
+        """Pole paneli: hol ze szczeliną przy ścianach, od połowy dylatacji portalu do osi skrzydeł."""
         gap, edge = self.floor_cfg['szczelina'], self.floor_cfg['granica_x']
         core = self.hall_floor.buffer(-gap, join_style='mitre')
-        lap, end = gap + 5, gap / 2                    # zakład na pole holu; deska kończy się przed osią styku
+        lap, end = gap + 5, gap / 2                    # zakład na pole holu; panel kończy się przed osią styku
         parts = [core, box(edge + gap / 2, core.bounds[1], edge + 2 * gap, self._north - gap)]
         for name, (a, b, c, d) in self.door_joints.items():
             parts.append({'E': box(a - lap, b + gap, c - end, d - gap), 'N': box(a + gap, b - lap, c - gap, d - end),
@@ -145,33 +145,25 @@ class Komunikacja:
 
     @cached_property
     def boards(self):
-        """[(rząd, wielokąt deski)]. Rzędy wzdłuż korytarza, styki czołowe przesunięte o co najmniej 600 mm."""
+        """[(rząd, wielokąt panela)]. Rzędy w poprzek korytarza, dłuższą krawędzią do gresu (P-316)."""
         (length, width), gap = self.floor_cfg['modul'], self.floor_cfg['szczelina']
-        edge, y = self.floor_cfg['start'][0] + gap / 2, self.floor_cfg['start'][1]
-        _, bottom, right, top = self.wood_floor.bounds
-        lines = [y + self.floor_cfg['pierwszy_rzad'] - width]
-        while lines[0] > bottom:
-            lines.insert(0, lines[0] - width)
-        while lines[-1] < top:
-            lines.append(lines[-1] + width)
-        out = []
-        for i, (a, b) in enumerate(zip(lines, lines[1:])):
-            xs = [edge - 1, edge + (600, 1300, 2000)[i % 3]]
-            while xs[-1] < right:
-                xs.append(xs[-1] + length)
-            if a >= self._north - gap or b <= y:
-                xs = [edge - 1, right + 1]            # wnęka i ościeża: rzędy krótsze od jednej deski
-            for c, d in zip(xs, xs[1:]):
-                g = self.wood_floor.intersection(box(c, a, d, b))
+        x, right = self.floor_cfg['granica_x'] + gap / 2, self.wood_floor.bounds[2]
+        out, i = [], 0
+        while x < right - 1:
+            row = self.wood_floor.intersection(box(x, -1e5, x + width, 1e5))
+            bottom, top = row.bounds[1], row.bounds[3]
+            joints = self.floor_cfg['styki_y'][i % 2] if top - bottom > length else []
+            ys = [bottom - 1, *(q for q in joints if bottom < q < top), top + 1]
+            for a, b in zip(ys, ys[1:]):
+                g = row.intersection(box(x, a, x + width, b))
                 out += [(i, q) for q in getattr(g, 'geoms', [g]) if q.area > 1]
+            x, i = x + width, i + 1
         return out
 
     def board_edges(self):
-        """Szerokości skrajnych rzędów: przy ścianie płd., przy ścianie pralni i przy drzwiach gabinetu."""
-        gap, width = self.floor_cfg['szczelina'], self.floor_cfg['modul'][1]
-        first, start = self.floor_cfg['pierwszy_rzad'], self.floor_cfg['start'][1]
-        rest = lambda y: (y - gap - start - first) % width
-        return tuple(round(v) for v in (first, rest(self._north), rest(self.hall_floor.bounds[3])))
+        """Szerokości skrajnych rzędów: przy gresie i przy ścianie łazienki."""
+        edge, gap, width = self.floor_cfg['granica_x'], self.floor_cfg['szczelina'], self.floor_cfg['modul'][1]
+        return width, round((self.hall_floor.bounds[2] - gap - edge - gap / 2) % width)
 
     def leaf_wc(self, angle=90):
         door = self.building.otwory['D-WC']['skrzydlo']
@@ -235,7 +227,7 @@ def width(space, start, end):
 
 
 def export_floor():
-    """Układ desek i profile dla render_komunikacja.py, który działa w Pythonie Blendera."""
+    """Układ paneli i profile dla render_komunikacja.py, który działa w Pythonie Blendera."""
     k = Komunikacja()
     edge, half = k.floor_cfg['granica_x'], 12.5
     strips = [(edge - half, k.hall_floor.bounds[1], edge + half, k._north)]
