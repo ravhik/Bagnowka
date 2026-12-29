@@ -30,6 +30,13 @@ POKOJE = sorted([p for d in ("01_Parter", "02_Poddasze") for p in (K / d).iterdi
 NAZWY = dict(re.findall(r"^\| ([12]\.\d\d) ([^|]+?) \|", (K / "Komplet_instalacji.md").read_text("utf8"), re.M))
 
 
+def sekrety_przyklad(kat):
+    """Wzór secrets.yaml z kompletem haseł, których używają programy w folderze (P-332); same nazwy, bez wartości."""
+    N = sorted({n for f in kat.glob("*.yaml") for n in re.findall(r"!secret (\w+)", f.read_text("utf-8"))})
+    (kat / "secrets.przyklad.yaml").write_text("# Skopiować do secrets.yaml i wpisać własne wartości. Pliku secrets.yaml nie przekazywać i nie zapisywać w Git.\n"
+                                               + "".join(f'{n}: "WPISAC{" — openssl rand -base64 32" if n.startswith("api_key") else ""}"\n' for n in N), encoding="utf-8")
+
+
 def nazwa(p):
     return f"{p.name[:4]} {NAZWY[p.name[:4]]}"
 
@@ -356,6 +363,7 @@ def dodatki(spis):
     for f in (q for r in ("yaml", "js") for q in K.glob(f"0[13]_*/**/SmartHome_ESPHome/*.{r}")):
         if f.name != "secrets.yaml":
             kop(f, "04_SmartHome_i_Teletechnika/ESPHome", f.name)
+    sekrety_przyklad(OUT / "04_SmartHome_i_Teletechnika/ESPHome")
     kop(K / "01_Parter/1.10_Jadalnia_schody/03_instalacje/Sterowanie_strefy_dziennej.md", "04_SmartHome_i_Teletechnika", "Sterowanie_strefy_dziennej.md")      # P-332: klawisze i lista prefabrykacji R-AUT
 
 

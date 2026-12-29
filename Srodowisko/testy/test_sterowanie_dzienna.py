@@ -77,5 +77,15 @@ class Sterowanie(unittest.TestCase):
         self.blad('SD-06', lambda s, p, i, a: i['moduly_io'][0].update(assign=i['moduly_io'][0]['assign'].replace('DI21 KT08', 'DI21 —')))
 
 
+def test_pt03_wzor_hasel_kompletny():
+    """P-332: każde !secret z programów w PT03 ma wpis we wzorze, wzór nie zawiera wartości."""
+    import re
+    from pathlib import Path
+    k = Path(__file__).resolve().parents[2] / "03_Projekt_Techniczny_Domu/04_SmartHome_i_Teletechnika/ESPHome"
+    uz = {n for f in k.glob("*.yaml") for n in re.findall(r"!secret (\w+)", f.read_text("utf-8"))}
+    wz = dict(re.findall(r'^(\w+): "(.*)"$', (k / "secrets.przyklad.yaml").read_text("utf-8"), re.M))
+    assert uz and uz == set(wz) and all(v.startswith("WPISAC") for v in wz.values())
+
+
 if __name__ == '__main__':
     unittest.main()
