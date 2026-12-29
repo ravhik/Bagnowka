@@ -8,12 +8,12 @@ const tab = (T, n = MAKS) => ({ value: Array.from({ length: n }, () => new T()) 
 export const U = {
   uLP: tab(THREE.Vector4), uLC: tab(THREE.Vector3), uB0: tab(THREE.Vector3), uB1: tab(THREE.Vector3), uN: { value: 0 },
   uG0: { value: null }, uG1: { value: null }, uGp: v3(), uGr: v3(1, 1, 1), uZen: v3(), uHor: v3(), uZie: v3(), uSr: v3(),
-  uPok: { value: null }, uPc: v3(), uPb0: v3(), uPb1: v3(), uPm: { value: 0 }, uPO: { value: 0 }, uPP: { value: 0 }, uEk: { value: 1 }, uIn: { value: 0 }, uK0: tab(THREE.Vector3, 2), uK1: tab(THREE.Vector3, 2), uSl: v3(),
+  uPok: { value: null }, uPc: v3(), uPb0: v3(), uPb1: v3(), uPm: { value: 0 }, uPO: { value: 0 }, uPP: { value: 0 }, uEk: { value: 1 }, uOkno: { value: 1 }, uSzN: { value: 1 }, uIn: { value: 0 }, uK0: tab(THREE.Vector3, 2), uK1: tab(THREE.Vector3, 2), uSl: v3(),
 };
 const PARS = `
 varying vec3 vWP; varying float vFaz;
 uniform vec4 uLP[${MAKS}]; uniform vec3 uLC[${MAKS}], uB0[${MAKS}], uB1[${MAKS}]; uniform int uN;
-uniform mediump sampler3D uG0, uG1; uniform vec3 uGp, uGr, uZen, uHor, uZie, uSr, uPc, uPb0, uPb1, uK0[2], uK1[2]; uniform samplerCube uPok; uniform float uPm, uMak, uEk, uIn;
+uniform mediump sampler3D uG0, uG1; uniform vec3 uGp, uGr, uZen, uHor, uZie, uSr, uPc, uPb0, uPb1, uK0[2], uK1[2]; uniform samplerCube uPok; uniform float uPm, uMak, uEk, uIn, uOkno, uSzN;
 float hs(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 float sz(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(hs(i), hs(i+vec2(1,0)), f.x), mix(hs(i+vec2(0,1)), hs(i+vec2(1,1)), f.x), f.y); }
 bool wPud(vec3 p, vec4 a, vec2 z){ return p.x>a.x && p.x<a.z && -p.z>a.y && -p.z<a.w && p.y>z.x && p.y<z.y; }
@@ -21,7 +21,7 @@ bool wDomu(vec3 p){
   vec2 d = vec2(-.12, 3.02), g = vec2(3.02, 7.3);
   if (wPud(p, vec4(.12,-9.95,7.9,-.13), d) || wPud(p, vec4(2.5,-13.32,17.8,-4.68), d) || wPud(p, vec4(13.7,-4.7,17.8,-3.5), d) || wPud(p, vec4(8.98,-17.45,17.8,-13.3), d)) return true;
   if (wPud(p, vec4(2.7,-13.2,17.5,-3.9), g) && p.y < 7.0 - .577*abs(-p.z+8.48)) return true;
-  return wPud(p, vec4(9.0,-17.25,17.5,-13.0), g) && p.y < 6.7 - .577*abs(p.x-13.45);
+  return wPud(p, vec4(9.0,-17.25,17.5,-8.48), g) && p.y < 6.7 - .577*abs(p.x-13.45);
 }
 vec3 rozp(float y){ return y > 0. ? mix(uSr, uZen, y * .35) : mix(mix(uSr, uZie, .5), uZie, -y); }
 // natężenie z sond: barwa + kierunek dominujący (SH rzędu 1); poza siatką płynne przejście w niebo analityczne
@@ -111,7 +111,7 @@ const bezRect = THREE.ShaderChunk.lights_fragment_begin.replace('RE_Direct_RectA
   'if ( all( greaterThan( vWP, uPb0 ) ) && all( lessThan( vWP, uPb1 ) ) ) { vec3 dd = reflectedLight.directDiffuse; RE_Direct_RectArea( rectAreaLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight ); reflectedLight.directDiffuse = mix( dd, reflectedLight.directDiffuse, .3 ); }');
 if (bezRect === THREE.ShaderChunk.lights_fragment_begin) throw new Error('zmieniony shader świateł three.js');
 
-export function podepnij(m, { mak = 0, rura = null, lisc = false, plytki = false, gltf = false, lm = null, przeswit = false } = {}) {
+export function podepnij(m, { mak = 0, rura = null, lisc = false, plytki = false, gltf = false, lm = null, przeswit = false, szyba = false, rama = false } = {}) {
   // stałe mieszanie (alfa = 1 dla nieprzezroczystych): przejście w X-Ray nie wymaga nowej kompilacji shaderów
   m.forceSinglePass = true; m.blending = THREE.CustomBlending; m.blendSrc = THREE.SrcAlphaFactor; m.blendDst = THREE.OneMinusSrcAlphaFactor;
   const wl = { uMak: { value: mak } };
@@ -140,9 +140,12 @@ export function podepnij(m, { mak = 0, rura = null, lisc = false, plytki = false
     if (przeswit) { const i = sw.indexOf(kier), re = 'RE_Direct( directLight,', j = sw.indexOf(re, i); sw = sw.slice(0, j) + 'reflectedLight.directDiffuse += directLight.color * vec3( .42, .5, .2 ) * saturate( - dot( geometryNormal, directLight.direction ) ) * material.diffuseContribution * RECIPROCAL_PI; ' + sw.slice(j); }
     z('#include <lights_fragment_begin>', sw);
     z('#include <lights_fragment_maps>', MAPY.replace('/*LM*/', () => lm ? LMP.e : ''));
+    z('#include <fog_fragment>', '#include <fog_fragment>\n if ( uOkno < .999 && uIn < .001 && ! wDomu( vWP' + (rama ? ' + normalize( cameraPosition - vWP ) * .45' : '') + ' ) ) gl_FragColor.rgb *= uOkno;');       // widok za oknem ma własną ekspozycję, jak zdjęcie wnętrza złożone z dwóch naświetleń
+    if (szyba) z('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n diffuseColor.rgb *= .12;');       // czysta szyba odbija, nie świeci światłem rozproszonym
+    if (szyba) z('  // z daleka wąskie fazy', '  radiance *= uSzN;\n  // z daleka wąskie fazy');
     s.fragmentShader = f;
   };
-  m.customProgramCacheKey = () => 'dom3d' + (rura ? 'r' : '') + (lisc ? 'l' : '') + (plytki ? 'p' : '') + (gltf ? 'g' : '') + (lm ? 'm' : '') + (przeswit ? 's' : '');
+  m.customProgramCacheKey = () => 'dom3d' + (rura ? 'r' : '') + (lisc ? 'l' : '') + (plytki ? 'p' : '') + (gltf ? 'g' : '') + (lm ? 'm' : '') + (przeswit ? 's' : '') + (szyba ? 'o' : '') + (rama ? 'f' : '');
   return m;
 }
 
@@ -182,17 +185,22 @@ export function globalne(gi, bin, pokoje, bezOkien) {
 }
 export const wDomu = p => { const y = -p.z, w = (a, b, c, d, z0, z1) => p.x > a && y > b && p.x < c && y < d && p.y > z0 && p.y < z1; return w(.12, -9.95, 7.9, -.13, -.2, 3.02) || w(2.5, -13.32, 17.8, -4.68, -.2, 3.02) || w(13.7, -4.7, 17.8, -3.5, -.2, 3.02) || w(8.98, -17.45, 17.8, -13.3, -.2, 3.02) || w(2.7, -17.25, 17.5, -3.9, 3.02, 7.2); };
 
+const ZM = [new THREE.Vector3(.014, .040, .092), new THREE.Vector3(.062, .070, .088)];
 export function niebo(scene, renderer) {
-  const sky = new Sky(), m = sky.material, dod = { uK: { value: .17 }, uNoc: { value: 0 }, uNz: { value: new THREE.Vector3() }, uNh: { value: new THREE.Vector3() }, uDol: { value: new THREE.Vector3() } };
+  const sky = new Sky(), m = sky.material, dod = { uK: { value: .17 }, uNoc: { value: 0 }, uNz: { value: new THREE.Vector3() }, uNh: { value: new THREE.Vector3() }, uDol: { value: new THREE.Vector3() }, uWid: { value: 1 }, uZm: { value: 0 }, uSd: { value: new THREE.Vector3() }, uOkno: U.uOkno };
   Object.assign(m.uniforms, dod); m.fog = false; m.toneMapped = false;
   const kon = 'gl_FragColor = vec4( texColor, 1.0 );'; if (!m.fragmentShader.includes(kon)) throw new Error('zmieniony shader nieba three.js');
-  m.fragmentShader = m.fragmentShader.replace('void main() {', `uniform float uK, uNoc; uniform vec3 uNz, uNh, uDol;
+  m.fragmentShader = m.fragmentShader.replace('void main() {', `uniform float uK, uNoc, uWid, uZm, uOkno; uniform vec3 uNz, uNh, uDol, uSd;
     float hsN(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7))) * 43758.5453); }
-    void main() {`).replace(kon, `vec3 nd = normalize( vWorldPosition - cameraPosition ); vec3 wy = min( texColor * uK, vec3( 60. ) ); float yy = nd.y;
+    void main() {`).replace(kon, `vec3 nd = normalize( vWorldPosition - cameraPosition ); vec3 wy = min( texColor * uK, vec3( 14. ) ); float yy = nd.y;
       wy += mix( uNh, uNz, pow( max( yy, 0. ), .5 ) );
-      if ( uNoc > .01 && yy > 0. ) { vec3 g = floor( nd * 230. ); wy += step( .9978, hsN( g ) ) * hsN( g + 3. ) * uNoc * .35 * smoothstep( 0., .25, yy ); }
+      if ( uWid > .5 ) {
+        wy = mix( wy, vec3( dot( wy, vec3( .3, .55, .15 ) ) ) * vec3( .95, 1., 1.07 ), .26 * ( 1. - uNoc ) ) * mix( 1.25, 1., uNoc );                       // tylko widok: światło sceny liczone jest z nieba bez tej korekty
+        float ku = max( dot( normalize( nd.xz + 1e-5 ), uSd.xz ), 0. ); wy += ( vec3( .085, .040, .018 ) * exp( - max( yy, 0. ) * 9. ) + vec3( .010, .012, .020 ) * exp( - max( yy, 0. ) * 3.5 ) ) * uZm * ( .12 + .88 * ku * ku * ku );   // zorza po zachodzie
+        if ( uNoc > .01 && yy > 0. ) { vec3 p = nd * 260., g = floor( p ); float h = hsN( g ), j = hsN( g + 3. ); vec3 o = vec3( hsN( g + 5. ), hsN( g + 7. ), hsN( g + 9. ) ) * .5 + .25;
+          wy += step( .991, h ) * smoothstep( .16 + .10 * j, .02, length( p - g - o ) ) * ( .05 + j * j * j * j * .8 ) * mix( vec3( 1., .86, .7 ), vec3( .8, .9, 1. ), hsN( g + 11. ) ) * uNoc * uNoc * smoothstep( .02, .35, yy ); } }
       wy = mix( wy, uDol, smoothstep( .004, -.03, yy ) );
-      gl_FragColor = vec4( wy, 1.0 );`);
+      gl_FragColor = vec4( wy * ( uWid > .5 ? uOkno : 1. ), 1.0 );`);
   sky.scale.setScalar(280); sky.frustumCulled = false; sky.renderOrder = -10; scene.add(sky);
   Object.assign(m.uniforms.cloudScale, { value: .00024 }); m.uniforms.cloudCoverage.value = .36; m.uniforms.cloudDensity.value = .35; m.uniforms.mieCoefficient.value = .004; m.uniforms.mieDirectionalG.value = .8; m.uniforms.rayleigh.value = 1.3;
   const sun = new THREE.DirectionalLight('#fff', 3);
@@ -202,16 +210,17 @@ export function niebo(scene, renderer) {
   scene.add(sun, sun.target);
   const sN = new THREE.Scene(), mala = new THREE.WebGLCubeRenderTarget(16, { type: THREE.HalfFloatType, generateMipmaps: false }), kam = new THREE.CubeCamera(.1, 600, mala), buf = new Uint16Array(16 * 16 * 4), pm = new THREE.PMREMGenerator(renderer), fh = THREE.DataUtils.fromHalfFloat;
   let env = null, bok = 256;
-  const wNiebie = f => { sN.add(sky); m.uniforms.showSunDisc.value = 0; try { return f(); } finally { m.uniforms.showSunDisc.value = 1; scene.add(sky); } };
+  const wNiebie = f => { sN.add(sky); m.uniforms.showSunDisc.value = 0; dod.uWid.value = 0; try { return f(); } finally { m.uniforms.showSunDisc.value = 1; dod.uWid.value = 1; scene.add(sky); } };
   return {
     sun, sky, pm,
     // barwa nieba odczytana z samego nieba: średnia półkuli, zenit i horyzont
     ustaw(h) {
       const s = slonce(h), a = s.al * 57.3, dz = gl(-7, 12, a), noc = 1 - gl(-9, 0, a), zl = gl(-5, 3, a) * (1 - gl(9, 26, a)), u = m.uniforms;
       u.sunPosition.value.copy(s.dir); u.uNoc.value = noc; u.uNz.value.set(.004, .0075, .02).multiplyScalar(noc * 1.6); u.uNh.value.set(.012, .017, .034).multiplyScalar(noc * 1.6);
-      const kol = mix([1, .955, .87], [1, .50, .20], Math.min(1, zl * 1.15)), ks = a < -1.5, moc = ks ? .10 * gl(-1.5, -7, a) : 6.2 * gl(-1.5, 11, a), kier = ks ? new THREE.Vector3(-.45, .78, .43).normalize() : s.dir;
+      { const zm = gl(-10, -2.5, a) * (1 - gl(-1, 6, a)); u.uNz.value.addScaledVector(ZM[0], zm); u.uNh.value.addScaledVector(ZM[1], zm); }       // zmierzch cywilny: model nieba gaśnie razem ze słońcem, prawdziwe niebo świeci jeszcze ok. pół godziny
+      const kol = mix([1, .955, .87], [1, .56, .27], Math.min(1, zl * 1.15)), ks = a < -1.5, moc = ks ? .15 * gl(-1.5, -7, a) : 6.2 * gl(-1.5, 11, a), kier = ks ? new THREE.Vector3(-.45, .78, .43).normalize() : s.dir;
       sun.color.setRGB(...(ks ? [.6, .72, 1] : kol)); sun.intensity = moc; sun.position.copy(sun.target.position).addScaledVector(kier, 65); sun.shadow.needsUpdate = true;
-      u.uDol.value.set(0, 0, 0);
+      u.uDol.value.set(0, 0, 0); u.uZm.value = gl(-15, -5, a) * (1 - gl(-1, 4, a)); u.uSd.value.set(s.dir.x, 0, s.dir.z).normalize();
       const S = [0, 0, 0], Zn = [0, 0, 0], Ho = [0, 0, 0]; let n = 0, nz = 0, nh = 0;
       wNiebie(() => kam.update(renderer, sN));
       for (const f of [0, 1, 2, 4, 5]) { renderer.readRenderTargetPixels(mala, 0, 0, 16, 16, buf, f); for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { const p = (y * 16 + x) * 4, c = [fh(buf[p]), fh(buf[p + 1]), fh(buf[p + 2])]; if (f === 2) { for (let k = 0; k < 3; k++) { S[k] += c[k]; if (x > 5 && x < 10 && y > 5 && y < 10) Zn[k] += c[k]; } n++; if (x > 5 && x < 10 && y > 5 && y < 10) nz++; } else { const g = y === 7 || y === 8; if (g) { for (let k = 0; k < 3; k++) Ho[k] += c[k] * 2; nh++; } else if (c[0] + c[1] + c[2] > 1e-6) { for (let k = 0; k < 3; k++) S[k] += c[k] * .8; n += .8; } } } }
@@ -221,7 +230,7 @@ export function niebo(scene, renderer) {
       U.uSr.value.fromArray(sr).multiplyScalar(wzm); U.uZen.value.fromArray(zen).multiplyScalar(wzm); U.uHor.value.fromArray(hor); U.uZie.value.fromArray(zie); u.uDol.value.fromArray(zie);
       if (scene.fog) scene.fog.color.setRGB(...hor.map((v, k) => Math.min(1.2, v * .5 + sr[k] * .5)));
       this.moc = moc; this.dane = { sr, zen, hor, E };
-      return { noc, dz, a, zl, niebo: sr.map(v => v * wzm), slonce: ks ? null : kol.map(v => v * moc), Ezew: (E[0] + E[1] + E[2]) / 3 };
+      return { noc, dz, a, zl, niebo: sr.map(v => v * wzm), slonce: ks ? null : kol.map(v => (v + ((kol[0] + kol[1] + kol[2]) / 3 - v) * .5 * zl) * moc), Ezew: (E[0] + E[1] + E[2]) / 3 };
     },
     otoczenie(px = bok) { bok = px; const n = wNiebie(() => pm.fromScene(sN, 0, .1, 600, { size: px })); scene.environment = n.texture; env?.dispose(); env = n; },
   };

@@ -17,6 +17,6 @@ export function postproces(renderer, scene, cam) {
     msaa(n) { if (ao.beautyRenderTarget.samples === n) return; ao.beautyRenderTarget.samples = n; ao.beautyRenderTarget.dispose(); },
     jakosc(q) { poziom = q; ao.beautyRenderTarget.samples = q === 2 ? 4 : 0; ao.beautyRenderTarget.dispose(); Object.assign(ao.configuration, q === 2 ? { aoSamples: 16, denoiseSamples: 8, denoiseRadius: 10 } : { aoSamples: 8, denoiseSamples: 4, denoiseRadius: 10 }); for (const t of [c.renderTarget1, c.renderTarget2]) t.samples = 0; bl.enabled = q > 0; },
     rozmiar(w, h, pr) { c.setPixelRatio(pr); c.setSize(w, h); },
-    rysuj(aoWl, eksp, wDomu) { ao.enabled = poziom > 0 && aoWl; rp.enabled = !ao.enabled; bl.threshold = (wDomu ? 6 : 1.3) / eksp; bl.strength = wDomu ? .035 : .12; bl.smoothWidth = .6; c.render(); },
+    rysuj(aoWl, eksp, wDomu) { ao.enabled = poziom > 0 && aoWl; rp.enabled = !ao.enabled; bl.threshold = (wDomu ? 6 : 1.3) / eksp; bl.strength = wDomu ? .035 : .075; bl.smoothWidth = .6; c.render(); },
   };
 }

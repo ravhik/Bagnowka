@@ -31,13 +31,13 @@ export function materialGlb(m, w, lm) {
   if (u.meszek) { k.sheen = u.meszek * .5; k.sheenRoughness = .7; k.sheenColor = m.color.clone().lerp(new THREE.Color('#fff'), .3); }
   if (/^Dyfuzor LED/.test(m.name)) { k.emissive = new THREE.Color('#ffd9a6'); k.emissiveIntensity = 0; }
   if (u.szklo) { k.transparent = true; k.forceSinglePass = true; k.roughness = .04; k.opacity = u.krycie ?? (k.color.getHSL({}).l > .3 ? .2 : .6); }
-  podepnij(k, { gltf: true, lm });
-  k.userData = { baza: 1, kolor: k.color.clone(), w, woda: !!u.szklo }; return k;
+  podepnij(k, { gltf: true, lm, szyba: !!u.szklo && u.krycie == null && !/mleczne/.test(m.name), rama: /^(Stolarka|Uszczelka|Ramka)/.test(m.name) });
+  k.userData = { baza: 1, kolor: k.color.clone(), w, woda: !!u.szklo, krycie: u.szklo ? k.opacity : null }; return k;
 }
 
 // Rośliny: warianty, modele z kilku lat i trzy poziomy szczegółu; sztuki trafiają do poziomu wg odległości od kamery. og.dodatki: żywopłot, warzywa, pas drzew.
 export function flora(sc, og) {
-  const grupa = new THREE.Group(), G = {}, mt = podepnij(new THREE.MeshPhysicalMaterial({ color: '#ffffff', vertexColors: true, roughness: .58, side: THREE.DoubleSide }), { lisc: true, przeswit: true }), M = new THREE.Matrix4(), K = new THREE.Matrix4(), Q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), P = new THREE.Vector3(), S = new THREE.Vector3(), C = new THREE.Color();
+  const grupa = new THREE.Group(), G = {}, mt = podepnij(new THREE.MeshPhysicalMaterial({ color: '#ffffff', vertexColors: true, roughness: .62, specularIntensity: .4, side: THREE.DoubleSide }), { lisc: true, przeswit: true }), M = new THREE.Matrix4(), K = new THREE.Matrix4(), Q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), P = new THREE.Vector3(), S = new THREE.Vector3(), C = new THREE.Color();
   mt.userData = { roslina: 1 };
   const POZ = { ...og.rosliny, ...og.dodatki }, Z = og.gat.Z1, ety = g => og.gat[g]?.pl ?? (g[0] === 'Z' ? Z.pl : g[0] === 'W' ? 'Warzywnik: rośliny poglądowe' : 'Drzewa w tle, poglądowe');
   sc.traverse(o => { if (o.isMesh) { const { gat, war, lod, et } = o.userData, n = POZ[gat]?.length; if (!n) return; o.updateMatrixWorld(true);

@@ -293,7 +293,7 @@ function zdejmijOdbicie() {                          // sześcian odbić ze śro
   const p = pokB; if (!p) return;
   if (!odbicia.has(p.id)) {
     const n = najblizsze((p.b[0] + p.b[2]) / 2, (p.b[1] + p.b[3]) / 2, +(p.id[0] === '2')), c = V3(n.x, p.z[0] + 1.45, -n.y);
-    U.uPm.value = 0; const rv = RUN.grupa.visible, t = nieb.pm.fromScene(scene, 0, .05, 600, { size: stan.jakosc === 2 ? 512 : 256, position: c }); RUN.grupa.visible = rv; odbicia.set(p.id, { t, c });
+    const ok = U.uOkno.value; U.uOkno.value = 1; U.uPm.value = 0; const rv = RUN.grupa.visible, t = nieb.pm.fromScene(scene, 0, .05, 600, { size: stan.jakosc === 2 ? 512 : 256, position: c }); RUN.grupa.visible = rv; U.uOkno.value = ok; odbicia.set(p.id, { t, c });
     if (odbicia.size > 5) { const [k, o] = odbicia.entries().next().value; o.t.dispose(); odbicia.delete(k); }
   }
   const o = odbicia.get(p.id); U.uPok.value = o.t.texture; U.uPc.value.copy(o.c); U.uPm.value = 1;
@@ -339,7 +339,7 @@ function widocznosc(W) {
       m.transmission = tr ? .9 : 0; m.transparent = !tr; m.opacity = tr ? 1 : .1; m.color.copy(u.kolor); if (!tr) m.color.multiplyScalar(.04);
       m.blendSrc = tr ? THREE.SrcAlphaFactor : THREE.OneFactor; m.blendDst = THREE.OneMinusSrcAlphaFactor; m.envMapIntensity = Math.max(.3, a); continue;
     }
-    const o = (a < .6 ? a * a * 1.2 + a * .28 : a) * (u.woda ? .55 : 1), t = a < .995 || u.woda;
+    const o = (a < .6 ? a * a * 1.2 + a * .28 : a) * (u.woda ? u.krycie ?? .55 : 1), t = a < .995 || u.woda;
     m.transparent = t; m.opacity = o; m.depthWrite = !t;
   }
   const nad = stan.xray < .6 || stan.teren < .6;                 // w X-Ray instalacje rysowane po duchach ścian, żeby nie bladły
@@ -432,12 +432,15 @@ function tryb(t, ustaw = true) {
 const KADRY = { caly: [[-9, 13, 29], [8.6, 1, 12]], front: [[1.5, 8, -15], [9, 1, 7]], gora: [[8.5, 34, 12.6], [8.5, 0, 12.4]], ogrod: [[24, 9, 34], [7, 0, 18]] };
 // ekspozycja dopasowana do miejsca, jak przysłona aparatu: na zewnątrz wg słońca i nieba, w domu wg sond
 const vJ = V3(0, 0, 0), dJ = V3(0, 0, 0);
-function jasnoscKadru() { let s = 0; cam.getWorldDirection(dJ); for (const d of [0, .8, 1.8, 3, 4.5]) { vJ.copy(cam.position).addScaledVector(dJ, d); vJ.y = Math.max(cam.position.y - 1.1, Math.min(cam.position.y + .5, vJ.y)); s += Math.log(Math.max(1e-4, wDomu(vJ) ? glob.jasnosc(vJ) : Math.max(glob.jasnosc(cam.position), Ezew * .3))); } return Math.exp(s / 5); }
+function jasnoscKadru() { let s = 0; cam.getWorldDirection(dJ); for (const d of [0, .8, 1.8, 3, 4.5]) { vJ.copy(cam.position).addScaledVector(dJ, d); vJ.y = Math.max(cam.position.y - 1.1, Math.min(cam.position.y + .5, vJ.y)); s += Math.log(Math.max(1e-4, wDomu(vJ) ? glob.jasnosc(vJ) : glob.jasnosc(cam.position))); } return Math.exp(s / 5); }
+// patrząc w cień (taras, wnęka wejścia) przysłona otwiera się najwyżej o ok. 2/3 działki
+function cienKadru() { if (stan.tryb !== 'spacer' || ciemno > .5) return 1; let s = 0; cam.getWorldDirection(dJ); for (const d of [1.5, 3, 5, 8]) { vJ.copy(cam.position).addScaledVector(dJ, d); vJ.y = 1.2; s += Math.min(1, (wDomu(vJ) ? 0 : glob.jasnosc(vJ)) / Math.max(1e-4, dostNieba())) / 4; } return 1 + .55 * (1 - s) * (1 - ciemno * 2); }
+const dostNieba = () => { const q = ostN?.niebo; return q ? (q[0] + q[1] + q[2]) / 3 * Math.PI : 1; };
 function celEksp() {
   if (U.uIn.value) return stan.tryb === 'spacer' ? .5 : .6;
   const on = swieci(), w = stan.tryb === 'spacer' && wDomu(cam.position), lo = pokB ? SH.F[pokB.id] : on, E = w ? jasnoscKadru() * (1 + lo) + lo * 1.5 : Ezew + on * .12;
   const pr = w ? 1 - (stan.lampy === 'auto' && pokB && BEZ_OKIEN.has(pokB.id) ? 1 : ciemno) * (1 - Math.pow(Math.max(lo, .004), .24)) : 1;      // przygaszone światło ma zostać przygaszone: oko nie wyrównuje całej różnicy
-  return pr * clamp(w ? (L_POK ? 2.05 : 1.75) * Math.pow(Math.max(E, 1e-4), -.68) : 1.5 * Math.pow(Math.max(E, 1e-4), -.52), .3, w ? 8 : ciemno > .97 ? 2.4 : 3.6);
+  return pr * clamp(w ? (L_POK ? 2.05 : 1.75) * (1 + .5 * (ostN?.zl ?? 0) * (1 - Math.min(1, lo))) * Math.pow(Math.max(E, 1e-4), -.68) : cienKadru() * 1.5 * Math.pow(Math.max(E, 1e-4), -.52), .3, w ? 8 + 32 * (1 - ciemno) * (1 - Math.min(1, lo)) : ciemno > .97 ? 2.8 : 3.6);
 }
 function jakosc(q) {
   stan.jakosc = q; stopien = 0; post.jakosc(q);
@@ -622,6 +625,7 @@ function klatka(t) {
   const ce = celEksp(); if (Math.abs(ce - eksp) > ce * .012) { eksp += (ce - eksp) * (1 - Math.exp(-dt * 3.5)); rusz = true; } else eksp = ce;
   if (!rusz) { licz = 0; suma = 0; return; }
   renderer.toneMappingExposure = eksp; U.uEk.value = eksp;
+  { const wn = wDomu(cam.position), z = (wn ? clamp(1.5 * Math.pow(Math.max(Ezew, 1e-4), -.52), .3, 3.6) : ce) / eksp; U.uOkno.value = stan.tryb === 'spacer' ? clamp(Math.pow(z, .6), .1, 1) : 1; U.uSzN.value = wn ? 1 + .8 * ciemno : 1; }
   wybierzLampy(); { const pol = Math.atan(Math.tan(cam.fov * Math.PI / 360) * cam.aspect); cam.getWorldDirection(KIER); RUN.ustaw(cam.position, stan.jakosc, KIER, pol); FL.ustaw(cam.position, stan.jakosc, KIER, pol); }
   post.rysuj(stan.ao, eksp, stan.tryb === 'spacer' && wDomu(cam.position));
   plan.rys(); rysEtyk();
@@ -674,7 +678,7 @@ async function start() {
   await postep('Przygotowanie materiałów w karcie graficznej', .95);
   renderer.setRenderTarget(post.ao.beautyRenderTarget); const kompil = renderer.compileAsync(scene, cam); renderer.setRenderTarget(null); await kompil;
   renderer.setAnimationLoop(klatka);
-  window.SPACER = { czasy, glebia, mats, async fps(n = 40) { renderer.setAnimationLoop(null); const px = new Uint8Array(4), g = renderer.getContext(); let t = 0; for (let i = 0; i < n + 5; i++) { if (i === 5) t = performance.now(); brudne = true; const q0 = performance.now(); klatka(performance.now()); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); (stan.lista ??= []).push(Math.round(performance.now() - q0)); if (i % 8 === 7) await 0; } t = (performance.now() - t) / n; renderer.setAnimationLoop(klatka); return Math.round(1e4 / t) / 10; }, jakosc, U, nieb, post, get eksp() { return eksp; }, get plynnosc() { return { stopien, skala, jakosc: stan.jakosc, fps: stan.fps }; }, get pokoj() { return pokB?.id; }, stan, skocz, tryb, kadr, idz, SH, SKL, podKlawisz, get mysz() { return mysz; }, widocznosc, ustawCzas, przezroczyste, wskaz, klaw, cam, orbit, renderer, scene, drzwi, D, wys, get H() { return H; }, odswiez() { brudne = true; } };
+  window.SPACER = { czasy, glebia, mats, async fps(n = 40) { renderer.setAnimationLoop(null); const px = new Uint8Array(4), g = renderer.getContext(); let t = 0; for (let i = 0; i < n + 5; i++) { if (i === 5) t = performance.now(); brudne = true; const q0 = performance.now(); klatka(performance.now()); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); (stan.lista ??= []).push(Math.round(performance.now() - q0)); if (i % 8 === 7) await 0; } t = (performance.now() - t) / n; renderer.setAnimationLoop(klatka); return Math.round(1e4 / t) / 10; }, jakosc, U, nieb, post, get eksp() { return eksp; }, get miara() { const w = wDomu(cam.position); return { w, E: w ? jasnoscKadru() : Ezew, Ezew, lo: pokB ? SH.F[pokB.id] : swieci(), ciemno, zl: ostN.zl, a: ostN.a, cel: celEksp(), niebo: ostN.niebo, wn: pokB && SH.niebo(pokB.id), okno: U.uOkno.value }; }, get plynnosc() { return { stopien, skala, jakosc: stan.jakosc, fps: stan.fps }; }, get pokoj() { return pokB?.id; }, stan, skocz, tryb, kadr, idz, SH, SKL, podKlawisz, get mysz() { return mysz; }, widocznosc, ustawCzas, przezroczyste, wskaz, klaw, cam, orbit, renderer, scene, drzwi, D, wys, get H() { return H; }, odswiez() { brudne = true; } };
   await postep('Gotowe', 1); $('#lad').classList.add('koniec'); document.body.classList.add('gotowe');
 }
 start().catch(e => { console.error(e); $('#ladT').textContent = 'Nie udało się uruchomić widoku 3D: ' + e.message + '. Potrzebna jest aktualna przeglądarka z WebGL 2.'; });

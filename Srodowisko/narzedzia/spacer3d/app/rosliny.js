@@ -26,7 +26,7 @@ export function runo(og) {
   const grupa = new THREE.Group(), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), C = new THREE.Color(), O = V(0, 1, 0);
   const mat = p => podepnij(new THREE.MeshPhysicalMaterial({ side: THREE.DoubleSide, ...p }), { lisc: true, przeswit: !!p.vertexColors });
   // trawnik
-  const mt = mat({ color: '#ffffff', vertexColors: true, roughness: .62 }), R = og.trawnik, X = R.flat().map(q => q[0]), Y = R.flat().map(q => q[1]), x0 = Math.min(...X), y0 = Math.min(...Y), kaf = [];
+  const mt = mat({ color: '#ffffff', vertexColors: true, roughness: .7, specularIntensity: .3 }), R = og.trawnik, X = R.flat().map(q => q[0]), Y = R.flat().map(q => q[1]), x0 = Math.min(...X), y0 = Math.min(...Y), kaf = [];
   const wsz = (x, y, s) => { for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) if (!wPl(R, x + (i / 4 - .5) * s, y + (j / 4 - .5) * s)) return false; return true; };
   const dziel = (x, y, s) => { if (wsz(x, y, s)) kaf.push([x, y, s, Math.floor(los() * 4) * Math.PI / 2, los()]); else if (s > .13) for (const a of [-1, 1]) for (const b of [-1, 1]) dziel(x + a * s / 4, y + b * s / 4, s / 2); };
   for (let i = 0; x0 + i * .5 < Math.max(...X); i++) for (let j = 0; y0 + j * .5 < Math.max(...Y); j++) dziel(x0 + (i + .5) * .5, y0 + (j + .5) * .5, .5);
