@@ -228,6 +228,46 @@ def blacha(_):
     return "blacha", [2.0, 2.0]
 
 
+def corten(_):
+    """Corten po kilku sezonach: rdza w plamach z drobnym nalotem i pionowymi zaciekami."""
+    rng = np.random.default_rng(21)
+    n = 1024
+    a, b, c = szum(n, 3, rng, 3), szum(n, 24, rng, 4), szum(n, 150, rng, 2)
+    z = np.repeat(szum(n, 12, rng, 4).mean(0)[None], n, 0) * 6 + szum(n, 2, rng, 2) * .4
+    t = np.clip(.5 + a * .16 + b * .13 + z * .06, 0, 1)[..., None]
+    k = hx("5E3220") * (1 - t) + hx("A2592E") * t
+    k *= 1 + c[..., None] * .06
+    v = z_wys(b * .00005 + c * .00003, 1.5 / n)
+    ro = np.clip(.86 + b * .03 - t[..., 0] * .06, 0, 1) * 255
+    zapis("corten", k, (v + 1) * 127.5, np.stack([ro * 0 + 255, ro, ro * 0], -1))
+    return "corten", [1.5, 1.5]
+
+
+def bloczek(_):
+    """Bloczek betonowy łupany: chropowate lico, ziarno kruszywa."""
+    rng = np.random.default_rng(22)
+    n = 1024
+    a, b, c = szum(n, 5, rng, 3), szum(n, 16, rng, 4), szum(n, 110, rng, 3)
+    k = hx("84868A")[None, None] * (1 + (a * .05 + b * .06 + c * .07)[..., None])
+    v = z_wys(b * .0016 + c * .00022, .8 / n)
+    zapis("bloczek", k, (v + 1) * 127.5, np.stack([np.clip(1 + b * .06, .7, 1) * 255, a * 0 + 232, a * 0], -1))
+    return "bloczek", [.8, .8]
+
+
+def rozchodnik(_):
+    """Mata rozchodnikowa: kępki w kilku zieleniach i czerwieni."""
+    rng = np.random.default_rng(23)
+    n = 1024
+    a, b, c = szum(n, 4, rng, 3), szum(n, 30, rng, 2), szum(n, 90, rng, 2)
+    t = np.clip(.5 + a * .3 + b * .12, 0, 1)[..., None]
+    k = hx("5F7239") * (1 - t) + hx("93A25A") * t
+    r = np.clip((szum(n, 7, rng, 3) - .7) * 1.4, 0, .75)[..., None]
+    k = (k * (1 - r) + hx("99643E") * r) * (1 + np.clip(b * .16 + c * .16, -.5, .6)[..., None])
+    v = z_wys(b * .0018 + c * .0007, 1.0 / n)
+    zapis("rozchodnik", k, (v + 1) * 127.5, np.stack([np.clip(.85 + b * .12, .4, 1) * 255, a * 0 + 235, a * 0], -1))
+    return "rozchodnik", [1.0, 1.0]
+
+
 def lisc(_):
     """Liść fikusa sprężystego: nerw główny i boczne, U w poprzek, V wzdłuż liścia."""
     n = 512
@@ -265,12 +305,12 @@ def druki(_):
 
 
 def zrob(q):
-    return {"podloga": podloga, "gres_taras": plytki, "gres": plytki, "trawertyn": trawertyn, "dab_prosty": dab_prosty, "dab_jasny": dab_prosty, "panel": podloga, "blacha": blacha, "lisc_fikus": lisc, "druki": druki}.get(q, zwykly)(q)
+    return {"podloga": podloga, "gres_taras": plytki, "gres": plytki, "trawertyn": trawertyn, "dab_prosty": dab_prosty, "dab_jasny": dab_prosty, "panel": podloga, "blacha": blacha, "corten": corten, "bloczek": bloczek, "rozchodnik": rozchodnik, "lisc_fikus": lisc, "druki": druki}.get(q, zwykly)(q)
 
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    L = sys.argv[1:] or [*Z, "podloga", "gres_taras", "gres", "trawertyn", "dab_prosty", "dab_jasny", "panel", "blacha", "lisc_fikus", "druki"]
+    L = sys.argv[1:] or [*Z, "podloga", "gres_taras", "gres", "trawertyn", "dab_prosty", "dab_jasny", "panel", "blacha", "corten", "bloczek", "rozchodnik", "lisc_fikus", "druki"]
     P = OUT / "zestawy.json"
     S = json.loads(P.read_text("utf8")) if P.exists() else {}
     with ProcessPoolExecutor(5) as ex:

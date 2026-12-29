@@ -46,7 +46,8 @@ const PUSTY = new Uint8Array(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAA
 for (const n of N) {
   const d = dok[n]; d.createExtension(KHRTextureBasisu).setRequired(true);
   for (const t of d.getRoot().listTextures()) { const { h } = t.getExtras(); if (zad.get(h).w.size > 1) { t.setImage(PUSTY).setMimeType('image/png').setURI('').setExtras({ wsp: h }); continue; } t.setImage(new Uint8Array(fs.readFileSync(zad.get(h).cel))).setMimeType('image/ktx2').setURI('').setExtras({}); }
-  await d.transform(quantize({ quantizePosition: 16, quantizeNormal: 10, quantizeTexcoord: 16, quantizeColor: 8 }));
+  const ro = n === 'rosliny'; if (ro) for (const m of d.getRoot().listMeshes()) for (const p of m.listPrimitives()) p.setAttribute('TEXCOORD_0', null);
+  await d.transform(...(ro ? [prune({ keepExtras: true, keepAttributes: true })] : []), quantize({ quantizePosition: ro ? 13 : 16, quantizeNormal: ro ? 8 : 10, quantizeTexcoord: 16, quantizeColor: 8 }));
   d.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.QUANTIZE });
   const b = await io.writeBinary(d); fs.writeFileSync(new URL(n + '.glb', CEL), b); wJs(n, b);
   const tx = d.getRoot().listTextures().reduce((s, t) => s + t.getImage().length, 0);

@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Ogród E6 → siatki, rośliny i instalacje terenu dla spaceru 3D. Geometria wyłącznie z modelu narzedzia/ogrod/e6*.py (kształt mebli i ogrodzeń jak w e6_viz.py)."""
 import math
+import random
 import sys
 
 import numpy as np
@@ -64,8 +65,8 @@ def ogrodzenie():
         for i in range(n + 1):
             x, y = q(i / n)
             sl.append(((x - .03, y - .03, -.1), (x + .03, y + .03, 1.5)))
-        for i in range(n * 12):
-            AB.append(((*q(i / n / 12), -.04), (*q(i / n / 12), 1.47)))
+        for i in range(n * 50):
+            AB.append(((*q(i / n / 50), -.04), (*q(i / n / 50), 1.47)))
         AB += [((*a, z), (*c, z)) for z in (.02, .42, .82, 1.22, 1.45)]
     Z.rury("ogrod", 9, "ogród", "Ogrodzenie panelowe 3D, h 1,53", "ciemny", AB, .004, 3)
     el("Ogrodzenie panelowe, słupki", "ciemny", sl)
@@ -338,7 +339,44 @@ if __name__ == "__main__":
         ros["K4"].append([x / MM, y / MM, .52])
         ros["L1"] += [[x / MM + dx, y / MM + dy, .52] for dx in (-.16, .16) for dy in (-.16, .16)]
     KOL.extend(Point(p).buffer(130) for c, p, _ in G.TREES)
-    Z.zapisz(rury=I, zraszacze=zr, oprawy=osw, linie=lin, punkty=pt, rosliny=ros,
+    # poza planem nasadzeń: [x, y, z, obrót, skala wzdłuż]; żywopłot jak w e6_viz.hedge, warzywa poglądowe, pas drzew na horyzoncie bez udawania zabudowy sąsiadów
+    los, dod = random.Random(8), dict(ZM=[[p[0] / MM, p[1] / MM, -.07] for c, p, _ in G.plantings() if c == "Z1"], ZS=[], ZK=[], W0=[], W1=[], W2=[], W3=[], FL=[], FI=[], FK=[])
+    A, B_, C = [np.array(q) / MM for q in G.HEDGES["Ż1"].coords]
+    w = RO.size("Z1", 10)[1]
+    for p, q, ext in ((A, B_, w / 2), (B_, C, 0)):
+        d = (q - p) / np.linalg.norm(q - p)
+        q = q + d * ext
+        n = round(np.linalg.norm(q - p) / .5)
+        for i in range(n):
+            m = p + (q - p) * (i + .5) / n
+            dod["ZS"].append([*m, -.07, math.atan2(d[1], d[0]) + (math.pi if los.random() < .5 else 0), np.linalg.norm(q - p) / n / .5])
+    dod["ZK"] = [[*p, -.07, math.atan2(*(p - B_)[::-1])] for p in (A, C)]
+    for k, r in enumerate(G.RAISED):                                            # rzędy co 30 cm: sałata i marchew, kapusta, sałata i kapusta
+        x0, y0, x1, y1 = b(r)
+        for i, y in enumerate(np.arange(y0 + .2, y1 - .12, .3)):
+            g = (("W0", "W1"), ("W3", "W3"), ("W1", "W0"))[k][i % 2]
+            for x in np.arange(x0 + (.24 if g == "W3" else .17), x1 - .12, .42 if g == "W3" else .28 if g == "W0" else .12):
+                dod[g].append([x + los.uniform(-.02, .02), y + los.uniform(-.02, .02), .62, los.uniform(0, 6.28)])
+    mm = lambda g: [round(v, 1) for v in g.bounds]
+    fr = LineString([G.NW, G.NE]).difference(unary_union([box(k[0], G.YN - 500, k[1], G.YN + 500) for k in (G.GATE, G.WICKET)]))
+    x0, y0, x1, y1 = G.SZ_TANK.bounds
+    bryly = dict(front_y=G.YN, front=[sorted((s.coords[0][0], s.coords[-1][0])) for s in fr.geoms], brama=G.GATE, furtka=G.WICKET, pojemniki=mm(G.ZG_BINS), drewutnia=mm(G.ZG_WOOD), domek=mm(G.ZG_TOOLS), wieza=mm(G.EQUIP[0][1]), zjezdzalnia=mm(G.EQUIP[1][1]),
+                 hustawka=[G.SWING_X, *G.SWING_Y, G.SWING_H], pnie=G.LOGS, skrzynie=[mm(r) for r in G.RAISED], truskawki=mm(G.STRAW), kompostownik=mm(G.COMPOST), szklarnia=mm(G.GREENH), lawka=mm(G.BENCH), robot=mm(G.ROBOT), ac_plyta=mm(G.ACZ_PAD),
+                 ac={k: dict(b=mm(g), z=G.ACZ_Z[k], n=f"{k} jednostka zewnętrzna klimatyzacji {G._KL['jednostki_zewn'][k]['model']}") for k, g in G.ACZ.items()},
+                 slupki={k: dict(xy=v["xy"], kran=bool(v["tap"]), n=f"{k} słupek ogrodowy {v['name']}: {v['sock']}" + (f", kran {v['tap']} ({v['water']})" if v["tap"] else "")) for k, v in G.SLUPKI.items()},
+                 wlazy=[[*G.ZD_C, "Właz zbiornika deszczówki"], [(x0 + x1) / 2, (y0 + y1) / 2, "Właz zbiornika szczelnego"], [*G.ST, "Właz studni"]])
+    x0, y0, x1, y1 = b(G.GREENH)
+    dod["W2"] = [[x, y, .22, los.uniform(0, 6.28)] for y in (y0 + .4, y1 - .4) for x in np.arange(x0 + .55, x1 - .3, .5)]
+    for _ in range(330):
+        a = los.uniform(0, 2 * math.pi)
+        r = los.uniform(104, 122) + 14 * math.sin(3 * a)
+        dod["FK"].append([8.5 + r * math.cos(a), -12 + r * math.sin(a), -1.0, los.uniform(0, 6.28), los.uniform(.7, 1.3)])
+    for k in range(480):
+        a = los.uniform(0, 2 * math.pi)
+        r = los.uniform(112, 150) + 14 * math.sin(3 * a)
+        dod["FI" if k % 3 == 0 else "FL"].append([8.5 + r * math.cos(a), -12 + r * math.sin(a), -.9, los.uniform(0, 6.28), los.uniform(.75, 1.5)])
+    Z.zapisz(rury=I, zraszacze=zr, oprawy=osw, linie=lin, punkty=pt, rosliny=ros, bryly=bryly,
+             dodatki={k: [[round(float(t), 3) for t in p] for p in L] for k, L in dod.items()}, wym={"ZS": RO.size("Z1", 10), "ZK": RO.size("Z1", 10), "ZM": RO.size("Z1", 0)},
              gat={c: dict(lac=G.PLANTS[c][0], pl=G.PLANTS[c][1], w=G.PLANTS[c][2], rgb=G.PLANTS[c][-1], wzrost={y: RO.size(c, y) for y in RO.YEARS}) for c in kody},
              trawnik=[[[round(x / MM, 2), round(y / MM, 2)] for x, y in r.coords] for P in getattr(LAWN, 'geoms', [LAWN]) for r in [P.exterior, *P.interiors]],
              zwir=[[[round(x / MM, 2), round(y / MM, 2)] for x, y in r.coords] for P in getattr(G.opaska(), 'geoms', [G.opaska()]) for r in [P.exterior, *P.interiors]],

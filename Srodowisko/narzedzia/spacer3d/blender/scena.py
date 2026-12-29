@@ -29,8 +29,8 @@ UKLAD = [
     ("taras/kanapa", 8370, -16550, ZT, 0, "zewn"), ("taras/fotel_taras", 7350, -15750, ZT, 90, "zewn"), ("taras/fotel_taras", 7350, -17650, ZT, -90, "zewn"), ("taras/stolik_taras", 7350, -16700, ZT, 0, "zewn"),
     ("taras/krzeslo_tarasik", 13300, -18900, ZT, 0, "zewn"), ("taras/krzeslo_tarasik", 16850, -18900, ZT, 0, "zewn"), ("taras/stolik_tarasik", 13950, -18300, ZT, 0, "zewn"), ("taras/stolik_tarasik", 17600, -18300, ZT, 0, "zewn"),
     ("taras/skrzynia", 5080, -13970, ZT, 0, "zewn"), ("taras/grill", 1150, -14070, ZT, 0, "zewn"), ("taras/jacuzzi", -100, -16760, ZT, 0, "zewn"),
-    *[("taras/donica", x, -19080, ZT, 0, "zewn") for x in (-1080, 9450, 18400)], ("rabata/sciolka", 0, 0, 0, 0, "zewn")]
-KOLEKCJE = {"dzienna": "Kitchen", "sypialnia": "Furniture", "osprzet": "Electrical", "pokoje": "Interior", "salon": "Interior", "elewacja": "Architecture", "stolarka": "Architecture", "taras": "Garden", "rabata": "Vegetation"}
+    *[("taras/donica", x, -19080, ZT, 0, "zewn") for x in (-1080, 9450, 18400)], ("rabata/sciolka", 0, 0, 0, 0, "zewn"), *[(f"ogrod/{n}", 0, 0, 0, 0, "zewn") for n in ("front", "brama", "wiaty", "placzabaw", "warzywnik", "szklarnia", "drobne", "oprawy")]]
+KOLEKCJE = {"dzienna": "Kitchen", "sypialnia": "Furniture", "osprzet": "Electrical", "pokoje": "Interior", "salon": "Interior", "elewacja": "Architecture", "stolarka": "Architecture", "taras": "Garden", "rabata": "Vegetation", "ogrod": "Garden"}
 
 
 def powloka(M):

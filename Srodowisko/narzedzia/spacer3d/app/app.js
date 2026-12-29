@@ -9,7 +9,7 @@ import { opisMaterialu, teksturyGotowe } from './tekstury.js';
 import { podepnij, niebo, globalne, wDomu, U, MAKS, BARWA } from './swiatlo.js';
 import { postproces } from './silnik.js';
 import { lampy as zbiorLamp, BEZ_OKIEN } from './lampy.js';
-import { rosliny, runo } from './rosliny.js';
+import { runo } from './rosliny.js';
 import { laduj, materialGlb, flora } from './modele.js';
 import { smart } from './smart.js';
 
@@ -48,6 +48,7 @@ async function dane(id, tekst) {
   return tekst ? r.json() : new Uint8Array(await r.arrayBuffer());
 }
 
+const KIER = new THREE.Vector3();
 let SH = null, SKL = null, renderer, scene, cam, orbit, lock, nieb, glob, post, ROS, RUN, D, H = null, brudne = true;
 const mats = new Map(), partie = [], drzwi = [], inst = {}, swiatla = [], klik = [], emis = [];
 
@@ -501,7 +502,7 @@ function ui() {
   $('#ety').onchange = e => { stan.etyk = e.target.checked; brudne = true; };
   $('#ao').onchange = e => { stan.ao = e.target.checked; brudne = true; };
   $('#kond').onchange = e => { stan.kond = e.target.value; if (stan.kond !== 'all' && stan.tryb !== 'orbit') tryb('orbit'); widocznosc(); };
-  $('#wiek').onchange = e => { stan.wiek = e.target.value; ROS.wiek(stan.wiek); FL.wiek(stan.wiek); nieb.sun.shadow.needsUpdate = brudne = true; };
+  $('#wiek').onchange = e => { stan.wiek = e.target.value; FL.wiek(stan.wiek); nieb.sun.shadow.needsUpdate = brudne = true; };
   $('#lam').onchange = e => { stan.lampy = e.target.value; SH.reset(false); ustawCzas(); };
   $('#czas').oninput = e => { stan.czas = +e.target.value; czasB = true; };
   $('#jak').onchange = e => { stan.jakAuto = e.target.value === 'auto'; jakosc(stan.jakAuto ? dobierz() : +e.target.value); };
@@ -621,7 +622,7 @@ function klatka(t) {
   const ce = celEksp(); if (Math.abs(ce - eksp) > ce * .012) { eksp += (ce - eksp) * (1 - Math.exp(-dt * 3.5)); rusz = true; } else eksp = ce;
   if (!rusz) { licz = 0; suma = 0; return; }
   renderer.toneMappingExposure = eksp; U.uEk.value = eksp;
-  wybierzLampy(); RUN.ustaw(cam.position, stan.jakosc); FL.ustaw(cam.position, stan.jakosc);
+  wybierzLampy(); { const pol = Math.atan(Math.tan(cam.fov * Math.PI / 360) * cam.aspect); cam.getWorldDirection(KIER); RUN.ustaw(cam.position, stan.jakosc, KIER, pol); FL.ustaw(cam.position, stan.jakosc, KIER, pol); }
   post.rysuj(stan.ao, eksp, stan.tryb === 'spacer' && wDomu(cam.position));
   plan.rys(); rysEtyk();
   suma += dtS;
@@ -663,7 +664,7 @@ async function start() {
   await postep('Modele i tekstury', .4); const MO = await laduj(renderer, D.lm, new Set(Object.keys(OKNO_PAKU))); SKL = MO.skl; modele(MO);
   SH = smart(D.smart, { D, stan, scene, cam, drzwi, partie, glebia, wPoly, komunikat, panel, odswiez: () => { brudne = true; } });
   await postep('Instalacje', .6); instalacje();
-  await postep('Ogród', .7); { const g = new THREE.Group(); FL = flora(MO.W.rosliny, D.ogrod, g); ROS = rosliny(D.ogrod, FL.gat); ROS.grupa.add(...g.children); } ROS.wiek(stan.wiek); RUN = runo(D.ogrod); scene.add(ROS.grupa, RUN.grupa); lampy();
+  await postep('Ogród', .7); ROS = FL = flora(MO.W.rosliny, D.ogrod); FL.wiek(stan.wiek); RUN = runo(D.ogrod); scene.add(ROS.grupa, RUN.grupa); { const d = new THREE.Mesh(new THREE.RingGeometry(90, 700, 64, 1), podepnij(new THREE.MeshPhysicalMaterial({ color: '#76854a', roughness: 1 }))); d.rotation.x = -Math.PI / 2; d.position.set(8.5, -1.12, 12); d.raycast = () => {}; ROS.grupa.add(d); } lampy();
   // gres 120×60 na ścianach łazienek wg pokoj.yaml: 1.05 do sufitu GK +2,66, 1.08 do +1,20
   [['1.05', 2.66], ['1.08', 1.2]].forEach(([id, h], i) => { const b = D.pokoje.find(p => p.id === id).b; U.uK0.value[i].set(b[0], -.05, -b[3]); U.uK1.value[i].set(b[2], h, -b[1]); });
   await postep('Materiały', .78); await teksturyGotowe($('#jw').textContent);

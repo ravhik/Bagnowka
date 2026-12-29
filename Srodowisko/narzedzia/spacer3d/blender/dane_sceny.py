@@ -28,7 +28,8 @@ ZAST = [("dom", "S-SOFA", None), ("dom", "S-PUF", None), ("dom", "S-FOTEL", None
         *[("dom", n, m) for n in ("O1 ", "O2 ", "O3-", "O4-1.04", "O8-", "O11 ", "Dz1") for m in ("#b78b5c", "#c39c6e")], ("dom", "DG1", None), ("dom", "O10", "#383e42"), *[("dom", "D-", m) for m in ("#f3efe9", "#5c5a57")],
         ("ogrod", "Lamele drewniane elewacji", None), ("ogrod", "Rąbki blachy", None), ("ogrod", "Tarasy, gres", None), ("ogrod", "Pergola bioklimatyczna", None), ("ogrod", "Lamele dachu pergoli", None),
         ("ogrod", "Stół tarasowy", None), ("ogrod", "Krzesła tarasowe", None), ("ogrod", "Kanapa tarasowa", None), ("ogrod", "Fotel tarasowy", None), ("ogrod", "Stolik tarasowy", None),
-        ("ogrod", "Krzesło na tarasiku", None), ("ogrod", "Stolik na tarasiku", None), ("ogrod", "Skrzynia-siedzisko", None), ("ogrod", "Grill gazowy", None), ("ogrod", "Jacuzzi", None), ("ogrod", "Donica 50", None), ("ogrod", "Rabata", "kora")]
+        ("ogrod", "Krzesło na tarasiku", None), ("ogrod", "Stolik na tarasiku", None), ("ogrod", "Skrzynia-siedzisko", None), ("ogrod", "Grill gazowy", None), ("ogrod", "Jacuzzi", None), ("ogrod", "Donica 50", None), ("ogrod", "Rabata", "kora"),
+        *[("ogrod", n, None) for n in ("Ogrodzenie frontowe", "Brama wjazdowa", "Furtka", "Wiata na pojemniki", "Drewutnia", "Domek gospodarczy", "Drewno kominkowe", "Wieża placu", "Piaskownica", "Daszek wieży", "Zjeżdżalnia", "Huśtawka", "Pień", "Ławka", "Stacja robota", "Płyta pod jedn", "AC-W", "SL1", "SL2", "SL3", "SL4", "Skrzynia", "Szklarnia", "Kompost", "Właz", "OG", "EL")]]
 
 
 def pola(EL):

@@ -15,7 +15,7 @@ Po zmianie modeli najpierw `BLENDER=…/blender.exe bash zbuduj_modele.sh`, pote
 - **Jasność pomieszczeń** wyrównuje tabela `JASNOSC` w `lm_koduj.py`; to dopasowanie do obrazu, nie obliczenie oświetlenia.
 - **Próba bez ruszania pliku inwestora:** `SPACER_LM=lm_proba` i `SPACER_CEL=proba` przed `lm_koduj.py`, `paczki.mjs`, `zloz.mjs`.
 
-## Modele z Blendera (cały dom, elewacja z dachem, taras, rabata południowa)
+## Modele z Blendera (cały dom, elewacja z dachem, taras, ogród)
 
 | Krok | Plik | Wynik |
 |---|---|---|
@@ -35,6 +35,7 @@ Po zmianie modeli najpierw `BLENDER=…/blender.exe bash zbuduj_modele.sh`, pote
 - **Założenia (brak w projekcie):** rynny Ø 125, rury Ø 90, profile okien 82 mm, progi, modele mebli tarasowych, książki, wazon i grafiki.
 - **Etap 2, architektura (`modele_elewacja.py`, `modele_stolarka.py`):** okna, Dz1, brama DG1, okna dachowe i 12 kompletów drzwi wewnętrznych powstają z gabarytów IFC i `budynek.yaml`. Nad wnęką wejścia jest pas tynku i podsufitka +2,30 (PB A07, `e6.NICHE`). Drzwi wewnętrzne wg zatwierdzonego holu 1.02. Założenia: profile, okucia, strona klamek okien, pochwyt Dz1, prowadnice bramy, czapy wylotów dachowych, wielkość kratek.
 - **Etap 3, wnętrza:** strefa dzienna (`modele_dzienna.py`) i sypialnia z garderobą (`modele_sypialnia.py`) mają modele własne. Gabinet, łazienka 1.05, WC, hol, pralnia, garaż i kotłownia biorą meble wprost ze scen zatwierdzonych wizualizacji (`pt2/render_*.py`), więc po zmianie tych skryptów trzeba powtórzyć `sceny_pokoi.py` i `modele_pokoje.py`. Wiatrołap, spiżarnia i poddasze powstają z brył IFC z nowymi materiałami. Limit 170 tys. trójkątów na pokój.
+- **Etap 4, ogród (`modele_rabata.py`, `modele_ogrod.py`):** rośliny wszystkich 20 pozycji planu z generatorów zatwierdzonych wizualizacji (`ogrod/e6_flora.py`), drzewa i duże krzewy z osobnym modelem dla kilku lat, trzy poziomy szczegółu, rozmiary wg `e6_ros.GROWTH`. Poza planem: żywopłot, warzywa i pas drzew na horyzoncie (`ogrod.json: dodatki`, poglądowe, bez zabudowy sąsiadów). Mała architektura, ogrodzenie frontowe, szklarnia, plac zabaw, jednostki AC, słupki, włazy i oprawy: obrysy z `ogrod.json: bryly`, budowa wg detali F i G z `e6_det.py`. Założenia: strona drzwi i okno dachowe szklarni, robot i stacja, osprzęt bramy i furtki, chwyty ścianki, kształt opraw. Obiekty ogrodu mają `lm=0`: nie wchodzą do atlasu mapy światła, więc po ich zmianie wystarczy `scena.py`, `eksport_glb.py pilot zewn` i paczki, bez wypalania.
 - **Osprzęt parteru (`modele_osprzet.py`):** ramki, gniazda, klawisze, czujki i oprawy w miejscu punktów z projektu. Punkty bez własnej widocznej części pokazuje tylko X-Ray.
 - **Lampy w mapach światła:** położenia z projektu. Moc opraw w pokojach poza strefą dzienną i sypialnią jest przyjęta wg typu oprawy (założenie), to nie obliczenie oświetlenia. W pomieszczeniach bez okien lampy świecą także w dzień.
 - **Kierunek paneli na poddaszu** (wschód–zachód) to założenie, projekt go nie podaje.
@@ -61,7 +62,7 @@ Po zmianie modeli najpierw `BLENDER=…/blender.exe bash zbuduj_modele.sh`, pote
 | `app/smart.js`, `app/obwody.js`, `smart_home.yaml` | Smart Home: klawisze, sceny, osłony, czujniki; mapy światła osobno dla obwodów |
 | `app/swiatlo.js`, `app/silnik.js`, `app/lampy.js` | niebo Rayleigha i Mie, sondy, odbicia pokojowe PMREM, lampy; N8AO → Bloom → ACES/sRGB → SMAA |
 | `app/piksele.js`, `app/tekstury.js`, `app/tekstury_w.js` | proceduralne tekstury PBR liczone w wątkach roboczych i przypisanie materiałów |
-| `app/rosliny.js` | rośliny, źdźbła trawy i kamyki (InstancedMesh) |
+| `app/rosliny.js` | trawnik z kafli źdźbeł (3 poziomy gęstości, tylko w polu widzenia) i kamyki |
 
 Jakość: Wysoka (szkło z transmisją, RectAreaLight w oknach, reflektory z cieniem, MSAA 2×), Średnia, Szybka. Wybór automatyczny wg karty, potem wg płynności.
 Shadery three.js są zmieniane przez podstawienie fragmentów: po aktualizacji biblioteki aplikacja zgłosi błąd „brak fragmentu shadera”.

@@ -70,7 +70,7 @@ const ziarna = (kol, { fr = 26, wys = 7, sz = 1, ch = .85, tlo = .35 } = {}) => 
     o.r = k[0] * t; o.g = k[1] * t; o.b = k[2] * t; o.h = kop * wys * (.6 + H(id * 1000, 2) * .7) + s * .6 + gl(0, .3, d2) * .4; o.c = ch - kop * .12 + s * .1;
   };
 };
-const trawa = (b, z, { gest = 46 } = {}) => { const a = perlin(4, 4), c = perlin(16, 4), d = perlin(64, 2), e = perlin(8, 3); return (u, v, o) => { const p = pr(a, u, v), q = pr(c, u + .3, v), k1 = pr(d, u * 3 + p * .3, v), k2 = pr(d, u, v * 3 + q * .3), l = Math.max(k1, k2), t = .52 + l * .75 + (q - .5) * .35, s = gl(.42, .72, pr(e, u, v)); o.r = mix(b[0], z[0], s) * t; o.g = mix(b[1], z[1], s) * t; o.b = mix(b[2], z[2], s) * t; o.h = l * 16 + q * 7; o.c = .95; }; };
+const trawa = (b, z, { pl = 1 } = {}) => { const a = perlin(4, 4), c = perlin(16, 4), d = perlin(64, 2), e = perlin(8, 3); return (u, v, o) => { const p = pr(a, u, v), q = pr(c, u + .3, v), k1 = pr(d, u * 3 + p * .3, v), k2 = pr(d, u, v * 3 + q * .3), l = Math.max(k1, k2), t = .52 + l * .75 + (q - .5) * .35 * pl, s = .5 + (gl(.42, .72, pr(e, u, v)) - .5) * pl; o.r = mix(b[0], z[0], s) * t; o.g = mix(b[1], z[1], s) * t; o.b = mix(b[2], z[2], s) * t; o.h = l * 16 + q * 7 * pl; o.c = .95; }; };
 const zatarty = (b, { ziar = .4, fr = 64, sil = .02, ch = .85, chm = .04, wor = 0 } = {}) => { const a = perlin(fr, 3), c = perlin(4, 4), w = wor ? worley(wor) : null; return (u, v, o) => { const s = pr(a, u, v) - .5, m = pr(c, u, v) - .5, g = w ? 1 - gl(.05, .75, pr(w.a, u, v)) : 0, t = 1 + s * sil * 2 + m * chm * 2 + (g - .5) * sil * (w ? 2.2 : 0); o.r = b[0] * t; o.g = b[1] * t; o.b = b[2] * t; o.h = s * ziar + g * ziar * 1.7; o.c = ch + s * .1 - m * .06; }; };
 const kostka = () => { const c = perlin(64, 2), g = perlin(4, 3), w = worley(64); return (u, v, o) => { const j = Math.floor(v * 8), y = v * 8 - j, x0 = u * 4 + (j % 2) * .5, i = Math.floor(x0) % 4, x = x0 - Math.floor(x0), id = i * 13 + j * 3, e = Math.min(Math.min(x, 1 - x) * .2, Math.min(y, 1 - y) * .1), f = gl(.0012, .007, e), k = gl(.001, .0024, e), s = pr(c, u, v) - .5, z = nn(w.c, u, v), t = (.84 + H(id, 1) * .32) * (1 + s * .3 + (z - .5) * .14) * (.92 + pr(g, u, v) * .16); o.r = mix(52, 99 * t, k); o.g = mix(50, 100 * t, k); o.b = mix(46, 104 * t, k); o.h = f * 5 + s * .5 + (H(id, 2) - .5) * x; o.c = mix(1, .8 + s * .12, k); }; };
 const beton = () => { const a = zatarty([168, 166, 160], { ziar: .3, sil: .05, chm: .13, ch: .82 }), w = worley(16), c = perlin(8, 3); return (u, v, o) => { a(u, v, o); const p = pr(w.a, u, v) < .05 * pr(c, u, v) * 1.7 ? 1 : 0; o.r *= 1 - p * .35; o.g *= 1 - p * .35; o.b *= 1 - p * .35; o.h -= p * 1.6; }; };
@@ -95,8 +95,8 @@ export const D = {
   lamele: [() => drewno([168, 114, 66], 2, { zm: .08, ch: .6, sz: .4, sl: .2, fuga: 0 }), 512, [1.2, .3], {}, .08],
   drewno: [() => drewno([172, 122, 76], 4, { zm: .12, ch: .6, sl: .2, sz: .6 }), 512, [1.2, .5], {}, .08],
   drewno2: [() => drewno([140, 104, 72], 4, { zm: .16, ch: .74, sl: .24, sz: .6, por: 1 }), 512, [1.2, .5], {}, .1],
-  trawnik: [() => trawa([84, 116, 44], [112, 136, 58]), 1024, [2.6, 2.6], {}, .16],
-  laka: [() => trawa([112, 126, 62], [148, 142, 78]), 512, [5, 5], {}, .28],
+  trawnik: [() => trawa([80, 98, 44], [95, 111, 52], { pl: .3 }), 1024, [2.6, 2.6], {}, .16],
+  laka: [() => trawa([110, 122, 68], [136, 136, 82]), 512, [5, 5], {}, .28],
   rozchodnik: [() => ziarna([[118, 136, 70], [150, 120, 70], [90, 110, 58], [104, 128, 60]], { fr: 42, wys: 9 }), 512, [1, 1], {}, .15],
   kora: [() => ziarna([[104, 72, 50], [84, 58, 42], [120, 86, 60], [66, 47, 36]], { fr: 22, wys: 12, sz: 2 }), 1024, [.9, .9], {}, .12],
   koraplac: [() => ziarna([[168, 128, 86], [146, 108, 70], [188, 148, 102]], { fr: 22, wys: 10, sz: 2 }), 512, [.9, .9], {}, .1],
