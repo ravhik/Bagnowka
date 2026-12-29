@@ -90,8 +90,8 @@ number:                                      # nastawy z tabletu, pamiętane w m
     id: czas_swiecenia
     optimistic: true
     restore_value: true
-    initial_value: 60
-    min_value: 15
+    initial_value: 0                         # czujnik MW2 sam trzyma sygnał, dopóki ktoś jest w holu
+    min_value: 0
     max_value: 600
     step: 15
 
@@ -207,7 +207,7 @@ binary_sensor:
     name: "1.02 Hol — obecność"
     id: obecnosc
     device_class: occupancy
-    lambda: return id(mw2).state || id(mw6).state;
+    lambda: return id(mw2).state || id(pir02).state;
     filters:
       - delayed_off: !lambda "return (uint32_t) (id(czas_swiecenia).state * 1000);"
     on_press:
@@ -249,13 +249,13 @@ binary_sensor:
     filters: [delayed_on: 20ms, delayed_off: 20ms]
     device_class: occupancy
   - platform: gpio
-    name: "MW6 — wnęka przy gabinecie"
-    id: mw6
+    name: "PIR02 — wnęka przy gabinecie, styk INT-IORS"
+    id: pir02
     pin:
-      pcf8574: pcf_inputs_15to28
-      number: 5
+      pcf8574: pcf_inputs_1to14
+      number: 9
       mode:
         input: true
       inverted: true
-    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    filters: [delayed_off: 60s]
     device_class: occupancy

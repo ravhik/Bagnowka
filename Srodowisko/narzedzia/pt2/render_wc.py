@@ -790,20 +790,22 @@ def akcesoria_i_osprzet(M_, pora):
     box("GN13_ramka", (12205 - 42, D.YS_G - 1, 300 - 42, 12205 + 42, D.YS_G + 8, 300 + 42), M_["osprzet"], bevel=1.5)
     box("GN13_klapka", (12205 - 26, D.YS_G + 7, 300 - 26, 12205 + 26, D.YS_G + 12, 300 + 26), M_["osprzet"], bevel=1.0)
 
-    # Ściana N: GN91 (+30), KL9 (+110), TS07 (+145)
+    # Ściana N: GN91 (+30), KL9 i TS07 w jednej ramce (+110)
     box("GN91_ramka", (12050 - 42, D.YN_G - 8, 300 - 42, 12050 + 42, D.YN_G + 1, 300 + 42), M_["osprzet"], bevel=1.5)
     box("GN91_klapka", (12050 - 26, D.YN_G - 11, 300 - 26, 12050 + 26, D.YN_G - 7, 300 + 26), M_["osprzet"], bevel=1.0)
     box("KL9_ramka", (12320 - 42, D.YN_G - 8, 1100 - 42, 12320 + 42, D.YN_G + 1, 1100 + 42), M_["osprzet"], bevel=1.5)
     for dx in (-18, 18):
         box(f"KL9_kl_{dx}", (12320 + dx - 14, D.YN_G - 12, 1100 - 26, 12320 + dx + 14, D.YN_G - 7, 1100 + 26), M_["osprzet"], bevel=1.0)
-    box("TS07_ramka", (12320 - 42, D.YN_G - 2, 1450 - 42, 12320 + 42, D.YN_G + 7, 1300 + 42), M_["osprzet"], bevel=1.5)
+    box("TS07_ramka", (12249 - 35, D.YN_G - 8, 1100 - 42, 12249 + 42, D.YN_G + 1, 1100 + 42), M_["osprzet"], bevel=1.5)      # P-281: w ramce z KL9
+    for dz in (-10, 0, 10):
+        box(f"TS07_szczelina_{dz}", (12249 - 14, D.YN_G - 8.6, 1100 + dz - 1.2, 12249 + 14, D.YN_G - 7.6, 1100 + dz + 1.2), M_["oczko_off"])
 
     # Sufit GK (+2660 mm): lampa wpuszczana WC1, anemostat W-1.08, czujnik MW4
     oprawa_on = pora in ("dzien", "wieczor")
     walec("WC1_ramka", (13010, -11050), 41, D.H - 3, D.H + 2, M_["oprawa_ob"], os_="z", seg=32)
     walec("WC1_socz", (13010, -11050), 25, D.H - 5, D.H - 1, M_["oczko_on"] if oprawa_on else M_["oczko_off"], os_="z", seg=28)
     walec("W108_anemostat", (12600, -10700), 72, D.H - 10, D.H, M_["oprawa_ob"], os_="z", seg=36)
-    walec("MW4_czujnik", (12220, -10420), 24, D.H - 6, D.H, M_["oprawa_ob"], os_="z", seg=28)
+    walec("MW4_czujnik", (12200, -10420), 26, D.H - 6, D.H, M_["oprawa_ob"], os_="z", seg=28)
 
 
 # ====================================================================== 8. Światło architektoniczne (rzeźbiący światłocień!)

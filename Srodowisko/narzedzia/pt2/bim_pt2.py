@@ -9,6 +9,7 @@ import ifcopenshell as I
 import ifcopenshell.validate as va
 from ifctester import ids
 
+import elewacja_ifc
 from bagnowka import sciezki as S
 from bagnowka.ifc_budynek import IfcBudynek
 from bagnowka.ifc import guid
@@ -124,6 +125,9 @@ def build():
         e = f.element(cl, 'USERDEFINED', k, opis or k, f.rep(cc), pom=pom, dane=meta)
         existing_tags.add(k)
         systems[gr].append(e)
+
+    # 6. Lamele elewacji, ocieplenie 25 cm i trzy jednostki zewnętrzne (P-319, P-320, P-322)
+    systems['KLIMATYZACJA'] += elewacja_ifc.dodaj(f)
 
     for g_name, els in systems.items():
         if not els:

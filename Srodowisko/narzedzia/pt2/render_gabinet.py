@@ -611,8 +611,6 @@ def swiatla(pora, tryb, opcje=()):
             area("TV_s", (D.XW + 160, D.TVY, D.TVZ), (D.XW + 3000, D.TVY, D.TVZ - 200), D.TVW - 20, D.TVH - 20, 22, (0.85, 0.62, 0.45))
     if pora == "noc":
         area("LN01_s", (D.poz("LN01")[0], D.YS + 20, D.poz("LN01")[2]), (D.poz("LN01")[0], D.YS + 900, 0), 44, 44, 1.4)
-        for nm, (ya, yb) in (("K", (D.LY0, D.LY1)), ("W", (D.WY0, D.WY1))):
-            area(f"SMN_{nm}", (XF - D.CR + 13, (ya + yb) / 2, 88), (XF - D.CR + 13, (ya + yb) / 2, 0), 15, yb - ya - 80, 2.2)
         punkt("LMN_s", (lmn[0], lmn[1], zl), 1.2, r=.04)
 
 

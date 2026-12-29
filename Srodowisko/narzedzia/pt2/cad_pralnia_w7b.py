@@ -89,7 +89,6 @@ def sections():
         fill(r, box(o, z, o+cb['glebokosc'], z+18), LINEN)
     for z in cb['polki']:
         fill(r, box(o, z, o+cb['glebokosc']-5, z+25), WOOD)
-    line(r, o+290, cb['z'][0]-8, o+320, cb['z'][0]-8, 'O-LED', 50)
     label(r, o+180, 2490, 'Szafka', 2, bold=True)
     label(r, o+180, 2395, 'otwarta', 1.9)
     label(r, o+1210, 1450, 'Blat wolny', 2.2, bold=True)

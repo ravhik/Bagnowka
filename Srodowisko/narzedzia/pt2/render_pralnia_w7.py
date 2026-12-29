@@ -209,8 +209,6 @@ def blat(mode):
         panel('Klapa', (x+d-18, l+2, z+3, x+d, r-2, q-3))
         curve('Uchwyt', [(x+d, c-80, z+52), (x+d+25, c-80, z+52), (x+d+25, c+80, z+52), (x+d, c+80, z+52)], 5, 'braz')
     w6.szafka_otwarta(mode)
-    cb = D.f['wiszaca']
-    panel('LED nad blatem', (W+cb['glebokosc']-60, cb['y'][0]+25, cb['z'][0]-6, W+cb['glebokosc']-35, cb['y'][1]-25, cb['z'][0]), 'led_pr', 1)
     if T['klapa']:
         for j, (col, n) in enumerate((('tk_biala', 3), ('szalwia', 2), ('tk_bez', 2))):
             for k in range(n):
@@ -301,7 +299,6 @@ def ubranie(x, z, y0, y1, przod, tyl, kolor, seed):
 def strefa_suszenia():
     q = ST['półka nad suszarkami']
     panel('Półka nad suszarkami', (q[0], q[1]+1, q[2], q[3], q[4]-1, q[5]), 'dab_blat', 2)
-    panel('LED pod półką', (q[3]-50, q[1]+20, q[2]-6, q[3]-25, q[4]-20, q[2]), 'led_pr', 1)
     for y in (q[1]+152, (q[1]+q[4])/2, q[4]-152):
         splot(W+150, y, q[5]+1, 112, 114, 165)
     dol, gora = D.suszarki
@@ -467,9 +464,6 @@ def swiatlo(day, mode):
         bpy.context.collection.objects.link(ob)
         ob.location = Vector((x, y, z))*MM
         ob.rotation_euler = (0, 0, pi/2)
-    cb, q = D.f['wiszaca'], ST['półka nad suszarkami']
-    tasma('LED blat', W+cb['glebokosc']-48, sum(cb['y'])/2, cb['z'][0]-12, 600, 24, 1.9)
-    tasma('LED suszenie', q[3]-38, (q[1]+q[4])/2, q[2]-12, 760, 24, 1.9)
     if T['wysuw']:
         # Lampa serwisanta we wnęce, poza projektem oświetlenia.
         tasma('Lampa serwisowa', W+330, (ST['lewy bok'][4]+ST['prawy bok'][1])/2, 1700, 300, 300, 4, 3800)

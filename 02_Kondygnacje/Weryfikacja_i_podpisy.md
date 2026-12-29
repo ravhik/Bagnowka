@@ -1,6 +1,6 @@
 # Weryfikacja projektu i miejsca do podpisu
 
-27.12.2026 · Dom Bagnówka · Wydanie PT03 „do uzgodnień”
+28.12.2026 · Dom Bagnówka · Wydanie PT03 „do uzgodnień”
 
 **Wynik.** Inwestor zaakceptował wszystkie 22 pomieszczenia i ogród. Projekt można przekazać projektantom branżowym. Otwory i pozostałe branże oceniono według projektu konstrukcji i obliczeń. Trzy kolizje pod posadzką usunięto. Nie wolno z niego jeszcze budować: brakuje podpisów osób z uprawnieniami. Ocena poniżej jest oceną projektową i podpisów nie zastępuje.
 
@@ -19,6 +19,10 @@
 | P-276 | Zasilanie pralni C25 nie współpracowało z C25 klimatyzacji | C32 i kabel YDY 5×10 |
 | P-277 | RPral: 27 % wolnej szyny | Węższe aparaty, wolne 30 % |
 | P-278 | Dwa kable alarmu miały wpisane po 2 m | Po 22 m, do RPral i RP1 |
+| P-280…P-283 | Osobne bramki i listwy do czujników i podłogówki | Czujniki wprost do modułów boneIO, podłogówką steruje boneIO, miejsce na firmową listwę zostaje |
+| P-284…P-287 | LED w cokołach i miejscach bez potrzeby | Usunięte. Spis LED z miejscami zasilaczy, podświetlona wnęka pod kominkiem |
+| P-288…P-299 | Czujka salonu przy kominku nie widziała okna, światło gasło po czasie | Czujka na ścianie kominka patrzy na okno tarasowe. Czujniki obecności trzymają światło, dopóki ktoś jest. Dym w sypialniach i gabinecie, ukryte syreny, jeden manipulator |
+| P-300…P-314 | Kamery, światło i woda w ogrodzie niedopięte | Kamery na wszystkie okna w ścianach. Zbiornik 5 m³ dopełniany ze studni, 6 sekcji, zraszacze poza nawierzchniami |
 
 ## 2. Zwykły dzień rodziny
 
@@ -40,12 +44,12 @@ Sprawdzono gniazda, włączniki i sceny dla pięciu osób na podstawie tabel pun
 |---|---|---|
 | Konstrukcja | Przeprojektowania nie wymaga. Otwory S1, S2 i S3 dostają dozbrojenie, pozostałe mieszczą się między prętami. Rury leżą nad ławami. Siłownia wykorzystuje ok. 42 % nośności stropu, jętki pod kanałami ok. 35 % | Okno kuchni O1 przesunięte o 10 cm skraca trzpień T-0.8. To zmiana projektu konstrukcji (K-10) |
 | Elektryka | Bilans 22 kW obejmuje klimatyzację. Po zrzutach zostaje 28,8 / 28,9 / 29,3 A na fazę przy limicie 32 A. Pompa ciepła: 8 A bez grzałki, C16 wystarcza | Grzałka pompy zostaje odłączona. Dobór aparatów i pętle zwarcia sprawdza elektryk |
-| Smart Home | Rezerwy wejść i wyjść co najmniej 30 %. Akumulator alarmu 17 Ah wystarcza na 12 h, na czujki zostaje 610 mA. Czujnik wiatru WS02: osobny styk NC dla każdej szafy | Przydział LED kuchni potwierdzić przed prefabrykacją: baza podaje PWM1 i PWM2, zestawienie T1 także PWM3 |
+| Smart Home | Rezerwa wyjść modułów co najmniej 20 %, miejsca w szafach 30 % (P-285). Alarm mieści się w akumulatorze 17 Ah i zasilaczu 2 A. Czujnik wiatru WS02: osobny styk NC dla każdej szafy | Programy boneIO i Home Assistant nie są jeszcze napisane. Próba czujnika obecności przed zakupem kompletu |
 | Ogrzewanie i chłodzenie | Moc podłogi pokrywa straty poza 1.05 i 1.08, co inwestor przyjął | Obliczenia końcowe po wyborze posadzek |
 | Woda i kanalizacja | Wszystkie rury mają spadek i mieszczą się między ławą a wieńcem. Dno wylotu −1,30 | Poziom wlotu zbiornika szczelnego i kołnierze przeciw wodzie gruntowej |
 | Wentylacja | Bilans 505/505 m³/h. Szacowany opór najdłuższej drogi: nawiew ok. 100 Pa, wywiew ok. 140 Pa | Dostawca potwierdza punkt pracy Q600, hałas i nastawy |
-| Ochrona przeciwpożarowa | Czujki dymu w technicznym, holu i gabinecie, ciepła w garażu, kuchni i spiżarni. W garażu czujka ciepła jest właściwa, bo spaliny dawałyby fałszywe alarmy | Okno O11 EI 30, przycisk wyłącznika prądu i miejsce magazynu energii |
-| Kominek | Wkład mieści się w zabudowie, okap jest blokowany przy paleniu. Dodać czujnik tlenku węgla w salonie i blokadę przy podciśnieniu | Bez pisemnego atestu szczelności wkładu nie zamawiać. Zamiennik: wkład narożny z dopuszczeniem do pracy niezależnej od powietrza w pomieszczeniu |
+| Ochrona przeciwpożarowa | Czujki dymu w technicznym, holach, salonie, gabinecie i wszystkich sypialniach, ciepła w garażu, kuchni i spiżarni. W garażu czujka ciepła jest właściwa, bo spaliny dawałyby fałszywe alarmy | Okno O11 EI 30, przycisk wyłącznika prądu i miejsce magazynu energii |
+| Kominek | Wkład mieści się w zabudowie, okap jest blokowany przy paleniu. Czujka czadu DET14 w salonie. Dopływ powietrza reguluje dźwignia wkładu | Bez pisemnego atestu szczelności wkładu nie zamawiać. Zamiennik: wkład narożny z dopuszczeniem do pracy niezależnej od powietrza w pomieszczeniu |
 
 ### Rury w ścianach fundamentowych
 
@@ -74,6 +78,7 @@ Obliczenia są sprawdzające i uproszczone. Założono strop wolnopodparty i si�
 ## 5. Czego nie sprawdzono
 
 - Nie ma pomiarów z natury. Wymiary zabudów są założeniem „do pomiaru”.
+- Wydajność i jakość wody ze studni oraz chłonność gruntu poznamy dopiero po wierceniu i próbie.
 - Nie ma wyniku badania radonu. Dołączyć go do dokumentacji.
 - Lodówka jest narysowana według wymiarów Haier HTW7720DNGB. Symbol z tabliczki trzeba porównać przed zamówieniem zabudowy.
 - Kosztorys obejmuje tylko pozycje, które mają cenę. Nie jest budżetem budowy.

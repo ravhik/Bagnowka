@@ -475,7 +475,9 @@ def powloka(M_):
     box("Okno_epdm_P", (ok["x1"] - r_gr - 6, oy0 + 26, r_gr, ok["x1"] - r_gr + 2, oy0 + 54, ok["z1"] - r_gr), M_["epdm"], bevel=0.5)
     box("Okno_epdm_D", (ok["x0"] + r_gr, oy0 + 26, r_gr - 2, ok["x1"] - r_gr, oy0 + 54, r_gr + 6), M_["epdm"], bevel=0.5)
     box("Okno_epdm_G", (ok["x0"] + r_gr, oy0 + 26, ok["z1"] - r_gr - 6, ok["x1"] - r_gr, oy0 + 54, ok["z1"] - r_gr + 2), M_["epdm"], bevel=0.5)
-    box("Okno_szyba", (ok["x0"] + r_gr + 4, oy0 + 36, r_gr + 4, ok["x1"] - r_gr - 4, oy0 + 44, ok["z1"] - r_gr - 4), M_["szklo_o"], bevel=0).visible_shadow = False
+    from render_lazienka import szklo_mleczne                # ten sam materiał co O3-1.05; dół mleczny do +1600 (P-321)
+    box("Okno_szyba_mleczna", (ok["x0"] + r_gr + 4, oy0 + 34, r_gr + 4, ok["x1"] - r_gr - 4, oy0 + 46, 1600), szklo_mleczne("SzkloMleczneO3"), bevel=0).visible_shadow = False
+    box("Okno_szyba", (ok["x0"] + r_gr + 4, oy0 + 36, 1600, ok["x1"] - r_gr - 4, oy0 + 44, ok["z1"] - r_gr - 4), M_["szklo_o"], bevel=0).visible_shadow = False
 
     dr = D.DRZWI
     box("Sciana_S_E",(dr["x1"],D.YS_G-260,0,D.XE,D.YS_G,D.H),M_["tynk"],0)

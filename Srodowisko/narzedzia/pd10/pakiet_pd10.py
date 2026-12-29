@@ -88,7 +88,7 @@ def publikuj():
          [room(pts[k][0]),k,*a['xyz'],a['obwod'],a['ster'],*a['kabel'],m_rp1(a),a['funkcja'],a.get('cel','Zachowana oś PD09')] for k,a in rekord.items()],
          [13,20,12,12,12,23,42,19,25,12,12,55,43])
     arkusz('Rejestr do rev3','Pokój|ID|PD09 X|Y|Z|PD10 X|Y|Z|Powód • wniosek do WE i automatyki',[
-         [room(pts[k][0]),k,*a['bylo_PD09'],*a['xyz'],a['cel']] for k,a in rekord.items() if 'cel' in a],[13,19,12,12,12,12,12,12,75])
+         [room(pts[k][0]),k,*a['bylo_PD09'],*a['xyz'],a['cel']] for k,a in rekord.items() if 'cel' in a and 'bylo_PD09' in a],[13,19,12,12,12,12,12,12,75])
     arkusz('Obwody RP1','Obwód|Szyna|Faza|Odbiór|Aparat rev2|RCD rev2|Kabel rev2|kW rev2|kW PD10|A orient.',list(bilans()),[18,12,13,48,20,27,24,14,14,15])
     arkusz('Sterowanie','Pokój|Wejście|Kanały|Funkcja|Logika lokalna',kanaly(),[12,16,42,56,70])
     arkusz('Rezerwa','Moduł|Rodzaj|Zajęte|Razem|Wolne|Wolne %|Wniosek PD10',

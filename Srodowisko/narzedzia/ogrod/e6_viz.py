@@ -15,9 +15,13 @@ from shapely.ops import unary_union
 import e6 as G
 import e6_flora as F
 import e6_ros as RO
+from pathlib import Path
+
 import src
+import yaml
 
 MM = 1000.0
+ELEW = yaml.safe_load((Path(__file__).resolve().parents[3] / "01_Baza_Domu/budynek.yaml").read_text("utf8"))["elewacja_lamele"]   # pola lameli, glify i lico tynku (P-319, P-320)
 Z_LAWN, Z_BED, Z_TERR = -0.09, -0.07, -0.02
 OUT = src.OUT / "viz"
 # widok: (opis, oko, cel, ogniskowa [mm], pora, rodzaj)
@@ -295,7 +299,7 @@ class Scene:
             "bark": mat("bark", noise=(24, (112, 84, 60), (172, 138, 104)), rough=.95, bump=1.0), "lawn": mat("lawn", noise=(3, (58, 78, 34), (80, 104, 44)), rough=.95, bump=.3),
             "field": mat("field", noise=(.9, (84, 104, 50), (122, 130, 74)), rough=.95, bump=.8), "road": mat("road", noise=(30, (112, 112, 112), (134, 134, 132)), rough=.9, bump=.4), "conc": mat("conc", noise=(18, (150, 150, 148), (176, 176, 172)), rough=.85, bump=.2),
             "terr": tiles("terr", 1.2, .6, (206, 200, 188), (150, 146, 138), off=0, rough=.45), "path": tiles("path", 1.2, .6, (188, 188, 184), (128, 128, 124), off=.5, ox=.375), "walk": tiles("walk", .6, .4, (186, 186, 182), (130, 130, 126), off=.5),
-            "drive": tiles("drive", .6, .3, (92, 94, 98), (62, 62, 64), off=.5, rough=.7), "glass": glass("glass"), "gglass": glass("gglass", (236, 246, 244)), "gdark": mat("gdark", (26, 32, 38), rough=.04, spec=.9),
+            "drive": tiles("drive", .6, .3, (92, 94, 98), (62, 62, 64), off=.5, rough=.7), "milk": mat("milk", (214, 222, 222), rough=.45), "glass": glass("glass"), "gglass": glass("gglass", (236, 246, 244)), "gdark": mat("gdark", (26, 32, 38), rough=.04, spec=.9),
             "fabric": mat("fabric", noise=(90, (164, 160, 150), (186, 182, 172)), rough=.95), "tub": mat("tub", (206, 202, 194), rough=.6), "water": mat("water", (66, 158, 176), rough=.04, spec=.8), "steel": mat("steel", (176, 178, 182), rough=.3, metal=.8),
             "sand": mat("sand", noise=(60, (206, 184, 138), (230, 212, 168)), rough=.95, bump=.5), "slide": mat("slide", (104, 118, 112), rough=.35), "pot": mat("pot", noise=(30, (86, 88, 92), (104, 106, 110)), rough=.8), "sedum": mat("sedum", noise=(30, (110, 132, 72), (150, 140, 92)), rough=.95, bump=1.0),
             "rope": mat("rope", (196, 184, 160), rough=.9), "snow": mat("snow", noise=(5, (226, 232, 242), (244, 247, 252)), rough=.75, bump=.3), "lamp": mat("lamp", emit=(255, 206, 140), es=16.0), "ledl": mat("ledl", emit=(255, 204, 136), es=9.0),
@@ -316,10 +320,11 @@ class Scene:
             elif "FIX" in kind:
                 z0, z1 = .90, 2.28
             ops.append((a[0] / MM, a[1] / MM, b[0] / MM, b[1] / MM, z0, z1, "brama" if "brama" in kind else ("drzwi" if "wejściowe" in kind else "okno")))
+        ops = [(*o[:2], ELEW["pola"]["wejscie_wsch"]["zakres"][0] / MM, *o[3:]) if o[6] == "drzwi" else o for o in ops]      # rama drzwi do pola lameli
         sl = G.SIDELIGHT
         ops.append((sl[0][0] / MM, sl[0][1] / MM, sl[1][0] / MM, sl[1][1] / MM, 0, 2.28, "okno"))
         t = .30
-        W, WD, GL = [], [], []
+        W, WD, GL, MG = [], [], [], []
         n = len(pts)
         for i in range(n):
             a, b = pts[i], pts[(i + 1) % n]
@@ -334,8 +339,8 @@ class Scene:
                 oh = abs(o[1] - o[3]) < 1e-6
                 if oh == hor and abs((o[1] if hor else o[0]) - c) < .02:
                     u0, u1 = sorted((o[0], o[2]) if hor else (o[1], o[3]))
-                    if u0 >= s0 - .02 and u1 <= s1 + .02:
-                        on.append((u0, u1, o[4], o[5], o[6]))
+                    if u0 >= s0 - .03 and u1 <= s1 + .03:
+                        on.append((max(u0, s0), min(u1, s1), o[4], o[5], o[6]))
             on.sort()
 
             def put(u0, u1, z0, z1, d0, d1, L):
@@ -345,7 +350,9 @@ class Scene:
                 L.append(((u0, y0, z0), (u1, y1, z1)) if hor else ((y0, u0, z0), (y1, u1, z1)))
             cur = s0
             for u0, u1, z0, z1, kind in on:
-                if u0 > cur:
+                if .02 < u0 - cur < .1:                     # słupek ramy drzwi wejściowych
+                    put(cur, u0, -.5, 0, 0, t, W), put(cur, u0, 0, 2.30, .22, .29, WD), put(cur, u0, 2.30, 3.53, 0, t, W)
+                elif u0 > cur:
                     put(cur, u0, -.5, 3.53, 0, t, W)
                 if z0 > 0:
                     put(u0, u1, -.5, z0, 0, t, W)
@@ -354,22 +361,25 @@ class Scene:
                     put(u0, u1, -.5, 0, 0, t, W)
                 if kind == "brama":
                     for k in range(4):
-                        put(u0, u1, .575 * k + .006, .575 * (k + 1) - .006, .10, .14, WD)
+                        put(u0, u1, .575 * k + .006, .575 * (k + 1) - .006, .22, .26, WD)
                 elif kind == "drzwi":
-                    put(u0, u1, 0, z1, .08, .14, WD)
+                    put(u0, u1, 0, z1, .22, .28, WD)
                 else:
                     f = .06
-                    put(u0, u0 + f, z0, z1, .08, .15, WD), put(u1 - f, u1, z0, z1, .08, .15, WD)
-                    put(u0, u1, z0, z0 + f, .08, .15, WD), put(u0, u1, z1 - f, z1, .08, .15, WD)
+                    put(u0, u0 + f, z0, z1, .22, .29, WD), put(u1 - f, u1, z0, z1, .22, .29, WD)
+                    put(u0, u1, z0, z0 + f, .22, .29, WD), put(u0, u1, z1 - f, z1, .22, .29, WD)
                     if u1 - u0 > 2.2:
                         m_ = u0 + (u1 - u0) * .5
-                        put(m_ - f, m_ + f, z0, z1, .08, .15, WD)
-                    put(u0 + f, u1 - f, z0 + f, z1 - f, .11, .12, GL)
+                        put(m_ - f, m_ + f, z0, z1, .22, .29, WD)
+                    put(u0 + f, u1 - f, z0 + f, z1 - f, .25, .26, GL)
+                    if not hor and abs(u0 + 9.169) < .02 or hor and abs(u0 - 12.66) < .02:
+                        put(u0 + f, u1 - f, z0 + f, 1.60, .245, .249, MG)     # szkło mleczne do +1,60: łazienka 1.05 i pralnia 1.03 (P-321)
                 cur = u1
             if cur < s1:
                 put(cur, s1, -.5, 3.53, 0, t, W)
         self.boxes(W, "white", "ściany")
         self.boxes(WD, "wood", "stolarka")
+        self.boxes(MG, "milk", "szkło mleczne")
         if self.view not in ("02", "23"):                     # z salonu i z pokoju 1.04 patrzymy przez otwarte drzwi
             self.boxes(GL, "glass", "szyby")
         # wnętrze: podłoga, sufit, ciepłe światło w głębi
@@ -379,20 +389,44 @@ class Scene:
         self.boxes(inner, "curtain")
         # wnęka wejściowa: podsufitka i pas nad nią
         self.bx(8.04, -4.44, 2.30, 13.43, -3.33, 3.53, "white")
-        # lamele
-        la = []
-        for (x0, x1, y, d) in ((8.06, 10.15, -4.44, 1), (11.2, 12.62, -4.44, 1), (4.36, 5.80, -13.79, -1), (12.88, 14.24, -17.90, -1), (16.2, 16.9, -17.90, -1)):
-            x = x0
-            while x < x1:
-                if not (sl[0][0] / MM - .05 < x < sl[1][0] / MM and y == -4.44):
-                    la.append(((x, min(y, y + d * .04), 0), (x + .05, max(y, y + d * .04), 2.30)))
-                x += .085
-        for y0, y1 in ((-8.31, -5.69), (-11.82, -9.19)):
-            y = y0
-            while y < y1:
-                la.append(((18.2, y, 0), (18.24, y + .05, 2.30)))
-                y += .085
+        # lamele E2 w polach z bazy, membrana, glify; biały tynk w licu grubszego ocieplenia poza polami i otworami
+        la, me, ty = [], [], []
+        sz, gr = (v / MM for v in ELEW["lamela"])
+        sg, gg = (v / MM for v in ELEW["lamela_glifu"])
+
+        def kl(L, os_x, u0, u1, v0, v1, z0, z1):
+            (u0, u1), (v0, v1) = sorted((u0, u1)), sorted((v0, v1))
+            L.append(((u0, v0, z0), (u1, v1, z1)) if os_x else ((v0, u0, z0), (v1, u1, z1)))
+        pola = {k: (q["os"] == "x", *(v / MM for v in q["zakres"]), q["baza"] / MM, q["na_zewn"], q.get("glify", {})) for k, q in ELEW["pola"].items() if k != "szczyt"}
+        for ox, a, b, y, s, gl in pola.values():
+            k = round((b - a - sz) / .085)
+            for i in range(k + 1):
+                u = a + (b - a - sz) * i / k
+                kl(la, ox, u, u + sz, y + s * .004, y + s * gr, 0, 2.30)
+            kl(me, ox, a, b, y, y + s * .004, 0, 2.30)
+            for kon in gl:                                       # ościeże: cieńsze lamele od ramy okna do lica pola
+                u, w = (a, -1) if kon == "a" else (b, 1)
+                d = .22 - .004
+                m_ = round((d - sg) / .082) + 1
+                for i in range(m_):
+                    v = y - s * (.22 - .002 - (d - sg) * i / (m_ - 1))
+                    kl(la, ox, u + w * .003, u + w * (.003 + gg), v, v + s * sg, .004, 2.296)
+                kl(me, ox, u, u + w * .003, y - s * .218, y, .004, 2.296)
+        g_ = {k: v / MM for k, v in ELEW["tynk_grubszy"].items()}
+        for ox, a, b, y, s, y1 in ((False, -12.619, -4.789, 18.10, 1, g_["E"]), (True, 10.125, 16.14, -17.78, -1, g_["S"]), (True, 3.36, 8.80, -13.66, -1, g_["K"])):
+            dz = [(q[1], q[2]) for q in pola.values() if q[0] == ox and abs(q[3] - y) < .02]
+            dz += [tuple(sorted((o[0], o[2]) if ox else (o[1], o[3]))) for o in ops if abs((o[1] if ox else o[0]) - y) < .02 and abs((o[3] if ox else o[2]) - y) < .02]
+            cur = a
+            for u0, u1 in sorted(dz):
+                if u0 - cur > .02:
+                    kl(ty, ox, cur, u0, y - s * .01, y1, -.5, 2.30)
+                cur = max(cur, u1)
+            if b - cur > .02:
+                kl(ty, ox, cur, b, y - s * .01, y1, -.5, 2.30)
+            kl(ty, ox, a, b, y - s * .01, y1, 2.30, 3.53)
         self.boxes(la, "wood", "lamele")
+        self.boxes(me, "dark", "membrana")
+        self.boxes(ty, "white", "tynk")
         # attyki: czapa z blachy
         cap = unary_union([G.BLD, G.NICHE])
         self.poly(cap.buffer(25, join_style=2).difference(cap.buffer(-330, join_style=2)), 3.565, "roof", .035)
@@ -431,23 +465,27 @@ class Scene:
         for x, s in ((wx0, -1), (wx1, 1)):
             yt = rr - .55
             yc = ry0
-            self.quad([(x + s * .04, wy - .02, ze - .03), (xr, wy - .02, zw + .02), (xr, yt, zw + .02), (x + s * .04, yc, ze - .03)], "roof")
+            self.quad([(x + s * .04, wy - .07, ze - .03), (xr, wy - .07, zw + .02), (xr, yt, zw + .02), (x + s * .04, yc, ze - .03)], "roof")
             g = F.Geo()
             y = wy + .3
             while y < ry0:
                 g.tubes([(x, y, ze)], [(xr, y, zw + .05)], .016, .016, (1, 1, 1), 4, 0)
                 y += .55
             self.obj("rąbki", g.mesh("rąbki", [self.M["roof"]]))
-        f = 1.0
-        zin = lambda x: zw - .577 * abs(x - xr) - .72
-        outer = [(wx0, 3.5), (wx1, 3.5), (wx1, ze), (xr, zw), (wx0, ze)]
-        inner_ = [(wx0 + f + .17, 3.5), (wx1 - f - .17, 3.5), (wx1 - f - .17, zin(wx1 - f - .17)), (xr, zin(xr)), (wx0 + f + .17, zin(wx0 + f + .17))]
+        yl, (xa, xb) = ELEW["tynk_grubszy"]["szczyt"] / MM, (10.105, 12.86)      # lico tynku; okno O9
+        q = ELEW["pola"]["szczyt"]
+        fa, fb, yb, zd = q["zakres"][0] / MM, q["zakres"][1] / MM, q["baza"] / MM, q["z"][0] / MM
+        zin = lambda x: min(6.123 - .577 * abs(x - xr), q["z"][1] / MM)       # góra okna O9 (trapez) i pola lameli, równolegle do połaci
+        outer = [(wx0 + .02, 3.5), (wx1 - .02, 3.5), (wx1 - .02, ze - .06), (xr, zw - .04), (wx0 + .02, ze - .06)]
+        inner_ = [(xa, zd), (fb, zd), (fb, zin(fb)), (xr + .127, zin(xr + .127)), (xr - .127, zin(xr - .127)), (xa, zin(xa))]
         fr = Polygon(outer).difference(Polygon(inner_))
         import bmesh
         for P in (fr.geoms if hasattr(fr, "geoms") else [fr]):
             bm = bmesh.new()
-            vs = [bm.verts.new((x, wy, z)) for x, z in list(P.exterior.coords)[:-1]]
-            ed = [bm.edges.new((vs[i], vs[(i + 1) % len(vs)])) for i in range(len(vs))]
+            ed = []
+            for ring in [P.exterior, *P.interiors]:
+                vs = [bm.verts.new((x, yl, z)) for x, z in list(ring.coords)[:-1]]
+                ed += [bm.edges.new((vs[i], vs[(i + 1) % len(vs)])) for i in range(len(vs))]
             bmesh.ops.triangle_fill(bm, use_beauty=True, use_dissolve=False, edges=ed)
             ex = bmesh.ops.extrude_face_region(bm, geom=bm.faces[:])
             bmesh.ops.translate(bm, verts=[v for v in ex["geom"] if isinstance(v, bmesh.types.BMVert)], vec=(0, .5, 0))
@@ -457,16 +495,21 @@ class Scene:
             bm.free()
             me.materials.append(self.M["white"])
             self.obj("rama", me)
-        self.quad([(x, wy + .42, z) for x, z in inner_], "wood")
-        x = 12.9
+        pole = [(fa, zd), *inner_[1:5], (fa, zin(fa))]
+        self.quad([(x, yb, z) for x, z in pole], "dark")
         g = F.Geo()
-        while x < wx1 - f - .2:
-            g.box((x, wy + .36, 3.5), (x + .05, wy + .41, zin(x) + .02), (180, 140, 100), 0)
-            x += .085
+        k = round((fb - fa - sz) / .085)
+        for i in range(k + 1):
+            x = fa + (fb - fa - sz) * i / k
+            g.box((x, yb - gr, zd), (x + sz, yb, min(zin(x), zin(x + sz))), (180, 140, 100), 0)
+        for i in range(3):                                     # glif przy oknie O9
+            g.box((fa - .023, yb + .002 + i * .08, zd), (fa - .003, yb + .052 + i * .08, zin(fa)), (180, 140, 100), 0)
         self.obj("lamele", g.mesh("lamele", [self.M["wood"]]))
-        xa, xb = wx0 + f + .22, 12.75
-        self.quad([(xa, wy + .34, 3.55), (xb, wy + .34, 3.55), (xb, wy + .34, zin(xb) - .05), (xa, wy + .34, zin(xa) - .05)], "gdark")
-        self.boxes([((xb - .75, wy + .30, 3.5), (xb - .68, wy + .36, zin(xb - .7))), ((xb - .02, wy + .30, 3.5), (xb + .05, wy + .36, zin(xb)))], "wood")
+        yo = yl + .27
+        self.quad([(xa, yo, zd), (xb, yo, zd), (xb, yo, zin(xb)), (xa, yo, zin(xa))], "gdark")
+        xm = xa + .637 * (xb - xa)
+        self.boxes([((x, yo - .05, zd), (x + .07, yo, zin(x))) for x in (xa, xm - .035, xb - .07)] + [((xa, yo - .049, zd), (xb, yo, zd + .07))], "wood")
+        self.quad([(xa, yo - .05, zin(xa) - .08), (xb, yo - .05, zin(xb) - .08), (xb, yo - .05, zin(xb)), (xa, yo - .05, zin(xa))], "wood")
         self.bx(13.0, -12.4, 5.5, 13.8, -11.6, 7.65, "roof")          # komin
 
     # ---------------------------------------------------------------- teren i nawierzchnie

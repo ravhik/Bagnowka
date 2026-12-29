@@ -8,7 +8,7 @@ OG6.3;OG6;grzybek h 0,50 na skraju rabaty, światło tylko w dół;-4,01;-9,10;0
 EL1;EL;mały kinkiet-tuba, światło tylko w dół;13,25;-17,78;2,15;150;3;;;;IP54;RG-Q12;"lamele między wyjściem z salonu i z sypialni; rev. I: 0,31 m na zach. od osi ściany SW18 (KT-10)"
 EL3;EL;mały kinkiet-tuba, światło tylko w dół;5,08;-13,66;2,00;150;3;;;;IP54;RG-Q12;lamele tarasu głównego między drzwiami kuchni a HS jadalni, nad gniazdem GN-T
 EL4;ELW;mały kinkiet-tuba, światło tylko w dół;18,10;-7,00;2,15;150;3;;;;IP54;RG-Q12;ściana wsch. między oknami 1.04 i 1.05
-EL5;ELW;mały kinkiet-tuba, światło tylko w dół;18,10;-10,50;2,15;150;3;;;;IP54;RG-Q12;ściana wsch. między oknami 1.05 i 1.06, nad jednostką AC-Z
+EL5;ELW;mały kinkiet-tuba, światło tylko w dół;18,10;-10,50;2,15;150;3;;;;IP54;RG-Q12;ściana wsch. między oknami 1.05 i 1.06
 PG2.1;PG2;reflektor nastawny w belce między modułami, 36°;2,56;-16,50;2,55;250;3;36;0;-48;IP65;RG-Q12;na blat stołu, z boku: nie świeci w oczy siedzącym
 PG2.2;PG2;reflektor nastawny w belce między modułami, 36°;5,64;-16,50;2,55;250;3;36;180;-48;IP65;RG-Q12;na blat stołu, z boku: nie świeci w oczy siedzącym
 OG3.1;OG3;reflektor na szpilce 36° z osłoną i kratką;-2,99;-25,61;0,10;300;4;36;265;76;IP67;RG-Q12;brzoza B1

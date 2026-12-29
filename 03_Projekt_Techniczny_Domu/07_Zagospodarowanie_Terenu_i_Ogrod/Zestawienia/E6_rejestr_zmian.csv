@@ -1,19 +1,19 @@
 ﻿Rejestr;Nr;ID;Element;Zmiana;Uzasadnienie
 WS;WS-E6-01;SG1–SG3;sondy PC (S-01, site.py);"(1,80; -27,20) / (10,00; -28,30) / (17,80; -27,20) → (2,50; -22,60) / (10,50; -22,60) / (18,50; -22,60)";"bliżej budynku; wszystkie kryteria S-01 spełnione (bez zmian od rev. C)"
 WS;WS-E6-02;COLL, SOL_IN;rowy i przejście rur solanki;"pień x = 1,40; przejście (1,70; -9,88) → (1,40; -9,90); rowy 45,9 → 29,8 m";krótsze trasy
-WS;WS-E6-03;ZD;zbiornik deszczówki 6 m³;"(-2,90; -19,30) → (15,90; -27,90), właz w pasie żwirowym przy szklarni";uwaga inwestora: deszczówka bliżej szklarni
+WS;WS-E6-03;ZD;zbiornik deszczówki 6 → 5 m³ (rev. N);"(-2,90; -19,30) → (15,90; -27,90), właz w pasie żwirowym przy szklarni";"uwaga inwestora: deszczówka bliżej szklarni; rev. N: uzupełniany ze studni, sonda poziomu"
 WS;WS-E6-04;kanalizacja deszczowa;dwa kolektory Ø160, spadek 1 %;"wschodni 45 m (RS2, RS10, RS4, RS5, RS6) i zachodni 47 m (RS1, RS3, RS7–RS9, pergola); razem z odgałęzieniami 80 → 101 m";"start P153,45, wlot do ZD P152,98; rev. E: rura z naroża garażu (RS2) pod połączeniem z podjazdem i pod dojściem (x 10,50), ≥ 1,5 m od świdośliwy"
-WS;WS-E6-05;RZ;skrzynki rozsączające → płaski drenaż 3 × 5,2 m w żwirze;"(-2,90; -23,00) → (11,00; -27,50) (rev. F: (11,40; -29,30))";"dno P152,81, czyli 0,41 m nad wysoką wodą gruntową (wymagane 0,40); skrzynki h 0,42 nie zachowałyby zapasu; rev. G: 1,8 m na płn., ≥ 2,8 m od korzeni żywopłotu"
-WS;WS-E6-06;DOL;dolewka z sieci PE 25;"trasa 38 m: korytarz zachodni i południowy do ZD; rev. I: wyjście z 1.14 x 0,00 → 0,70";"skutek przeniesienia ZD; rev. I: x 0,00 biegło wzdłuż muru SZ9 (KT-10)"
+WS;WS-E6-05;RZ;skrzynki rozsączające 3,6 m³ → 9,0 × 2,0 × 0,42 m, 7,2 m³ (rev. M);"(-2,90; -23,00) → (9,10; -27,50) (rev. F: (11,40; -29,30))";"dno P152,81, czyli 0,41 m nad wysoką wodą gruntową (wymagane 0,40); wierzch nad poziomem przelewu, przy ulewie woda cofa się do zbiornika; rev. G: 1,8 m na płn., ≥ 2,8 m od korzeni żywopłotu"
+WS;WS-E6-06;DOL;dolewka z sieci PE 25;usunięta razem z przepustem i zaworem w 1.14;rev. N: decyzja inwestora 28.12.2026 (P-308), zbiornik uzupełnia studnia
 WS;WS-E6-07;linia ogrodowa, SO;wyjście z 1.14 i studzienka;"x = 2,20 → x = 0,40; SO (2,20; -10,80) → (0,40; -10,12); rev. F: odcinek do SL3 pod chodnikiem (x −0,80)";"w PW IS linia x = 2,20 biegła pod ścianą kuchni (lico x = 2,16 wg PW K); rabata kuchenna zostaje wolna dla lilaka"
-WS;WS-E6-08;ZO1;kran przy drewutni (słupek SL1);"(5,20; 2,60) → (-4,15; 0,15)";miejsce wskazane przez inwestora
+WS;WS-E6-08;ZO1;kran przy drewutni (słupek SL1);usunięty;"rev. N: decyzja inwestora 28.12.2026 (P-308); słupek zostaje z gniazdami"
 WS;WS-E6-09;ZO2;kran przy grillu (słupek SL3);"(8,20; -19,30) → (0,10; -13,61)";"miejsce wskazane przez inwestora; także napełnianie jacuzzi"
-WS;WS-E6-10;ZO3;kran przy szklarni (słupek SL4), deszczówka z pompy DZ-P;"(-3,20; -11,50) → (15,50; -26,75)";"miejsce wskazane przez inwestora; tabliczka „woda nie do picia”"
-WS;WS-E6-11;NAW;studzienka 6 zaworów (rev. F: 4);"(0,86; -19,92) → (16,20; -26,85), pokrywa 60 × 40";"rev. G: dwie nowe sekcje kroplujące (S4 sucholubne, S5 drzewa i żywopłot); przyłącze sprężarki na zimę"
+WS;WS-E6-10;ZO3;kran przy szklarni (słupek SL4), woda ze studni (rev. N);"(-3,20; -11,50) → (15,50; -26,75)";"miejsce wskazane przez inwestora; tabliczka „woda nie do picia”"
+WS;WS-E6-11;NAW;komora wody ogrodowej (do rev. M studzienka 60 × 40);"(0,86; -19,92) → (15,75; -25,75), 80 × 120, gł. 90";rev. N: zawory 6 sekcji, filtry, naczynia, spusty i przyłącza sprężarki w jednym miejscu, obok zbiornika
 WS;WS-E6-12;kanalizacja deszczowa przy drzewach;rura Ø160 na odcinkach bliżej niż 2,5 m od pni (graby G1–G6, świdośliwa A1);PVC kielichowa → PE zgrzewana doczołowo, ok. 15 m;rev. G: zamiast ekranów korzeniowych
-WS;WS-E6-13;S6, borówki;osobny zawór ręczny;"podlewanie deszczówką; wodą z sieci tylko awaryjnie (twarda woda podnosi pH); rev. H: linia 5,5 m na miejscu malin";kwaśne podłoże
+WS;WS-E6-13;S6, borówki;osobny zawór ręczny;"deszczówka z domieszką wody ze studni; twarda woda podnosi pH, sprawdzać raz w roku; rev. H: linia 5,5 m na miejscu malin";kwaśne podłoże
 WS;WS-E6-14;S6, winorośl;linia rozruchowa (rev. H–J);"usunięta; S3 podlewa całą rabatę wsch.";rev. K: bez winorośli, decyzja inwestora 26.12.2026 (P-224)
-WS;WS-E6-15;DZ-P;pompa w zbiorniku;punkt pracy 2,5 m³/h przy 4,2 bar, filtr 120 mesh, regulator 1,5 bar dla sekcji kroplujących;dysze rotacyjne potrzebują 2,8 bar
+WS;WS-E6-15;DZ-P;pompa w zbiorniku;punkt pracy 1,8 m³/h przy 4,5 bar, filtr 120 mesh, regulator 1,5 bar dla sekcji kroplujących;"dysze rotacyjne potrzebują 2,8 bar; rev. N: pętle zmniejszyły straty"
 WS;WS-E6-16;kanalizacja sanitarna;odcinek do zbiornika szczelnego;PW IS x = 12,30 → wyjście x 11,90 prosto do y −2,70, skos 45° pod miejscem na ławkę, x 14,00 do szamba;"1,5 m od naroża ławy skrzydła wsch.; rev. F: x 13,80 → 14,00, żeby lilaki miały 1,0 m od rury"
 WS;WS-E6-17;JAC;jacuzzi;"(9,00; -24,00) → (-0,10; -16,76): dmuchane Ø 2,0 pod pergolą";"bez stałych rur; spust na trawnik po odstaniu (bez chloru)"
 WS;WS-E6-18;nasyp;wszystkie sieci w ogrodzie;"ok. 0,45 m więcej przykrycia; włazy i rewizje do nowego terenu";ogród w poziomie tarasów
@@ -25,9 +25,9 @@ WE;WE-E6-23;SL2;słupek przy placu zabaw;"nowy (4,00; -30,55) (rev. F: (3,90; �
 WE;WE-E6-24;SL3;słupek przy grillu;"nowy (0,10; -13,61): 2 gniazda + zasilacz 24 V IP67";"RG-Q14 (było: GZ03); rev. L: LZ-SL3 20 W na żyle łączonej RG-Q12"
 WE;WE-E6-25;JAC;zasilanie jacuzzi;"(9,00; −24,00) → gniazdo 16 A w słupku SL3, 2,16 m od brzegu";"kabel YKY 5×4 i zrzut K-ZN3 bez zmian (rezerwa na jacuzzi stałe); gniazdo przez osobny wyłącznik 16 A i RCD 30 mA"
 WE;WE-E6-26;SL4;słupek przy szklarni;"nowy (15,50; -26,75): 2 gniazda, zasilanie i lampa szklarni";"RG-Q14; kabel ok. 42 m — przekrój 4 mm² (spadek napięcia); rev. L: lampa na żyle łączonej RG-Q12"
-WE;WE-E6-27;W19;pergola;"(6,61; -13,63) → (5,08; -13,66), h 2,50: L1 silniki dachu, LED; L2 rolety ZIP; L3 promiennik 2 kW";"RG-Q07 B16 3P wystarcza; przewód wiatru/deszczu z WS02"
-WE;WE-E6-28;głośniki;2 głośniki w belce pergoli (nowe);kabel 2 × 2,5 z salonu przez przepust przy W19;decyzja inwestora
-WE;WE-E6-29;EL;kinkiety elewacji 6 szt.;"→ 4 małe kinkiety w dół: EL1 (13,25; -17,78), EL3 (5,08; -13,66), EL4 (18,10; -7,00), EL5 (18,10; -10,50); EL3 h 2,00, pozostałe h 2,15; EL2 usunięty";"rev. F (uwaga inwestora); EL5 wypada nad jednostką AC-Z — stożek światła pada na jej wierzch; przepusty kabli przed ociepleniem; rev. I: EL1 o 0,31 m na zach. od osi ściany nośnej SW18 (KT-10); rev. L: 230 V z RG-Q12"
+WE;WE-E6-27;W19;pergola;"(6,61; -13,63) → (5,08; -13,66), h 2,50: L1 silniki dachu, LED; L2 rolety ZIP; L3 promiennik 2 kW";"RG-Q07 B16 3P wystarcza; rev. M: czujnik wiatru i deszczu w komplecie z pergolą (P-304)"
+WE;WE-E6-28;głośniki;1 głośnik w belce pergoli;kabel C230 ze wzmacniacza w 1.14 przez przepust przy W19;rev. N: decyzja inwestora 28.12.2026 (P-311), bez głośników AU04 i AU05 na elewacji
+WE;WE-E6-29;EL;kinkiety elewacji 6 szt.;"→ 4 małe kinkiety w dół: EL1 (13,25; -17,78), EL3 (5,08; -13,66), EL4 (18,10; -7,00), EL5 (18,10; -10,50); EL3 h 2,00, pozostałe h 2,15; EL2 usunięty";"rev. F (uwaga inwestora); klimatyzacja AC-W2, AC-W3 i AC-W17 stoi dalej na południe (P-322), EL5 oświetla lamele; przepusty kabli przed ociepleniem; rev. I: EL1 o 0,31 m na zach. od osi ściany nośnej SW18 (KT-10); rev. L: 230 V z RG-Q12"
 WE;WE-E6-30;LB;LED nad bramą garażową (nowy);profil 5,5 m w nadprożu, 24 V, zasilacz w garażu;"RG-Q42; rev. L: RG/IO1.DO15"
 WE;WE-E6-31;LW;LED we wnęce wejściowej (nowy);profil 5,3 m w podsufitce +2,30, 12 cm od lameli, 24 V, zasilacz w garażu;"RG-Q42; rev. L: RG/IO1.DO16"
 WE;WE-E6-32;OG1;słupki 6 szt.;→ 2 niskie słupki h 0,60 przy dojściu + 1 punkt OG4.4 w płycie na końcu chodnika;"żadnych słupków na trawniku; RG-Q42"
@@ -37,8 +37,8 @@ WE;WE-E6-35;OG3;reflektory drzew 6 szt.;→ 8 reflektorów na szpilkach 24 V: 3 
 WE;WE-E6-36;K-F;kabel opraw frontu;"wzdłuż wsch. krawędzi dojścia (x 11,70) i y 5,45 do grabu F3; pod dojściem do wyspy (K-F2) w rurze osłonowej";rev. K: odcinek K-F3 usunięty
 WE;WE-E6-37;SZK;lampa szklarni (nowa);oprawa liniowa IP65 230 V 1,2 m ze słupka SL4;rev. L: włączana razem z drzewami
 WE;WE-E6-38;sterowanie;10 grup, 7 scen;rev. L: przekaźniki RG/IO1: LB DO15, LW DO16, DOJ DO17, DRF DO18, EL DO19, ELW DO20, DRO DO05, PG2 DO06, PG1 DO13, PG3 DO14;"decyzja inwestora 28.12.2026 (P-286): bez ściemniania i bez modułów PWM; pary styków w jednym obwodzie"
-WE;WE-E6-39;DZ-P, DZ-S;pompa i pływak;"(−4,00; −16,00) → (15,90; -27,90)";kable C316, C317: 21 → ok. 46 m, pompa 3×4 mm²
-WE;WE-E6-40;NAW;elektrozawory 24 V AC;"(−3,00; −19,00) → (16,20; -26,85)";kabel C318: 23 → ok. 45 m, 8 żył (6 zaworów, wspólna, rezerwa)
+WE;WE-E6-39;DZ-P, DZ-S;pompa, sonda poziomu, pływak;"(−4,00; −16,00) → (15,90; -27,90)";kable C316, C317: 21 → ok. 46 m, pompa 3×4 mm²
+WE;WE-E6-40;NAW;elektrozawory 24 V AC;"(−3,00; −19,00) → (15,75; -25,75)";kabel C318: 23 → ok. 45 m, 12 żył (7 zaworów, wspólna, 4 wolne)
 WE;WE-E6-41;GRUNT;czujnik wilgotności;"(−3,00; −21,00) → (9,90; -20,40)";środek trawnika głównego, wzdłuż trasy kabli
 WE;WE-E6-42;BW, FT, ZK/FO, SZ;brama, furtka, złącza, sonda szamba;położenia wg E6-06 / CSV (bez zmian od rev. C);w rev2 położenia robocze
 WK;WK-E6-43;teren ogrodu;rzędne PZT;ogród nawieziony do P153,88–153,95 (ok. 316 m³ nasypu + 69 m³ ziemi urodzajnej);"PB: „bez zmian rzędnych terenu na granicy” — uzgodnić z projektantem PB; woda nie może spływać na działki sąsiednie (art. 234 Prawa wodnego)"
@@ -54,8 +54,12 @@ WK;WK-E6-52;obrys budynku;lico elewacji w modelu ogrodu;"PB A01 → model domu w
 WE;WE-E6-53;RG/IO1;wyjścia oświetlenia ogrodu (rev. L zamiast RG/PWM1–PWM3);"DO05, DO06, DO13–DO20; moduły PWM i wzmacniacze usunięte";"P-286; rezerwa wyjść ≥ 20 % (P-285)"
 WE;WE-E6-54;zasilacze LB i LW;zasilacze 24 V w garażu (rev. L zamiast ZAS-G1);"LZ-LB 40 W: garaż 1.15, pod stropem przy bramie; LZ-LW 40 W: garaż 1.15, ściana od wnęki wejściowej";obciążenie ≤ 80 %, obudowa natynkowa, dostęp z garażu
 WE;WE-E6-55;kable 230 V;zasilanie opraw z RG (rev. L zamiast kabli 24 V);"K23-F YKY 4×1,5 ok. 41 m; K23-ZACH YKY 3×1,5 ok. 18 m; K23-EL1 YDY 3×1,5 ok. 32 m; K23-ELW YDY 3×1,5 ok. 30 m; K23-LB YDY 3×1,5 ok. 15 m; K23-LW YDY 3×1,5 ok. 12 m; K23-PG YDY 7×1,5 ok. 17 m";"spadek napięcia ≤ 0,05 % (3 % dopuszczalne); w jednym kablu tylko jeden obwód oświetlenia; RCD 30 mA"
-WE;WE-E6-56;KL-T;klawisz scen na tarasie (nowy);"(4,62; -13,66) h 1,10: Kolacja, Jacuzzi, Przyjęcie, wyłącz; Simon 55 Line w wersji zewnętrznej IP44 (do potwierdzenia u producenta)";RG/IO1.DI11–DI14 — L1: bez LAN i bez HA, wejścia i wyjścia w tym samym module
+WE;WE-E6-56;KL-T;klawisz scen na tarasie (nowy);"(4,62; -13,66) h 1,10: Kolacja, Ogród, Przyjęcie, wyłącz; Simon 55 Line w wersji zewnętrznej IP44 (do potwierdzenia u producenta)";RG/IO1.DI11–DI14 — L1: bez LAN i bez HA, wejścia i wyjścia w tym samym module
 WE;WE-E6-57;przepusty elewacji;GN-W1, GN-W2, GN-K2, EL1, K-Z, K-SL3;"GN-W1/W2 y −3,90 → -4,00 (poza trzpieniami T-0.3, T-0.4); GN-K2 bez zmian, przepust przez SZ5 na y −17,25, kabel w ociepleniu; EL1 0,31 m od osi SW18; K-Z y −7,00 → −6,50, K-SL3 przez ten sam przepust (było: naroże SZ9/SZ19 w 1.14)";"KT-10: przepust w polu jednej ściany, poza trzpieniami i stykami ścian; wszystkie przepusty przed ociepleniem, uszczelnione (WK-E6-44)"
 WE;WE-E6-58;LZ-SL2, LZ-SL3, LZ-PG;zasilacze lokalne LED ogrodu;"LZ-SL2 (słupek SL2) IP67 20 W, 12 W; LZ-SL3 (słupek SL3) IP67 20 W, 7 W; LZ-PG1 (puszka przy W19 pod belką pergoli) IP67 40 W, 24 W; LZ-PG3 (puszka przy W19 pod belką pergoli) IP67 40 W, 24 W";"rev. L: bez wzmacniaczy PWM i bez Cat.6; obciążenie ≤ 60 %. Prąd rozruchu zasilaczy ≤ zdolność styku przekaźnika — do sprawdzenia WE"
 WE;WE-E6-59;FT/VD;stacja furtki;słupek z zamkiem i LIST → wideodomofon IP SIP PoE z klawiaturą kodową (P-233), kabel C309 bez zmian;rev. K: domownik otwiera kodem lub telefonem, gościom otwiera się z panelu HA1 albo telefonu
-WS;WS-E6-60;S4 + S5;praca sekcji nawadniania;S4 (ok. 0,1 m³/h) zawsze otwierana razem z S5 (reguła w ESPHome RG);rev. K: pompa DZ-P nie taktuje, bez zbiornika przeponowego
+WS;WS-E6-60;S3 + S4;linie kroplujące;trzy sieci (wilgociolubne, sucholubne, drzewa) → jeden zamknięty ruszt w każdej rabacie, S3 od wschodu, S4 od zachodu;"rev. P (P-314): dawne S4 i S5 zniesione; rośliny sucholubne na kroplownikach wpinanych przez 2 sezony"
+WE;WE-E6-61;PIR09;czujka światła wejścia (nowa);"(14,15; -3,31) h 2,40, SATEL OPAL Plus, kabel C500";"rev. M (P-301): po 22:30 światło wejścia na ruch; sygnał przez SATEL do RG/IO1.DI15"
+WS;WS-E6-62;ST;studnia wiercona (nowa);"(17,30; -29,45), do 30 m, co najmniej 1,5 m³/h (założenia)";"rev. N (P-308): uzupełnia zbiornik i zasila kran ZO3; miejsce, głębokość i jakość wody ustala hydrogeolog"
+WE;WE-E6-63;ST-P;pompa w studni (nowa);RG-Q43, kabel C501 YKY 3×4 ok. 52 m;rev. N (P-308): zezwolenie RG/IO1.DO12, start i stop ze sterownika ciśnieniowego w NAW
+WS;WS-E6-64;S1–S6;układ rur i zraszacze;"32 → 46 zraszaczy, łuki tylko 90, 180 i 270°, zasięgi poza nawierzchnią, domem i placem zabaw; pętle trawnika S1, S2, S5";"rev. P (P-314): uwagi inwestora 28.12.2026; każda sekcja do 1,5 m³/h; trzy przejścia pod dojściem i chodnikiem w rurach Ø 50, nic pod podjazdem; arkusze E6-05 i E6-13"

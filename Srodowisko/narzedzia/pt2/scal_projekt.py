@@ -22,7 +22,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[3]
 K, BAZA, CEL, OUT = ROOT / "02_Kondygnacje", ROOT / "01_Baza_Domu", ROOT / "03_Projekt_Techniczny_Domu", ROOT / "Srodowisko/_build/PT03"
-WYD, DATA, STAN = "PT03", "27.12.2026", "do uzgodnień branżowych, nie do realizacji"
+WYD, DATA, STAN = "PT03", "29.12.2026", "do uzgodnień branżowych, nie do realizacji"
 CZ = {"ar": "C:/Windows/Fonts/arial.ttf", "arb": "C:/Windows/Fonts/arialbd.ttf"}
 POKOJE = sorted([p for d in ("01_Parter", "02_Poddasze") for p in (K / d).iterdir() if p.is_dir() and p.name[:2] in ("1.", "2.")], key=lambda p: p.name)
 
@@ -221,9 +221,12 @@ def zbiorczy():
     w.save(t / "wiz.pdf")
     ogr = sorted((CEL / "07_Zagospodarowanie_Terenu_i_Ogrod").glob("19_*.pdf"))
     ark = sorted((CEL / "07_Zagospodarowanie_Terenu_i_Ogrod/Arkusze_CAD_PDF").glob("*.pdf"))
+    if len(ogr) != 1:
+        raise ValueError(f"w 07 ma być jeden tom ogrodu, jest {len(ogr)}: {[f.name for f in ogr]}")
+    rew = ogr[0].stem.rsplit("rev", 1)[1]
     cz = [("Opis domu", [t / "opis.pdf"]), ("Weryfikacja i miejsca do podpisu", [OUT / "06_Zestawienia_i_Kontrola" / f"09_Weryfikacja_i_Miejsca_do_Podpisu_{WYD}.pdf"]), ("Wizualizacje pomieszczeń", [t / "wiz.pdf"])]
     cz += [(a[2], [OUT / a[0] / f"{a[1]}_{WYD}.pdf"]) for a in tomy()]
-    cz += [("Maszynownia 1.14", [OUT / "02_Instalacje_Sanitarne/Maszynownia_1.14_T1.pdf"]), ("Ogród, opis E6 rev. L", ogr), ("Ogród, arkusze", ark), ("Ocena otworów, lista dla konstruktora", [t / "pyt.pdf"])]
+    cz += [("Maszynownia 1.14", [OUT / "02_Instalacje_Sanitarne/Maszynownia_1.14_T1.pdf"]), (f"Ogród, opis E6 rev. {rew}", ogr), ("Ogród, arkusze", ark), ("Ocena otworów, lista dla konstruktora", [t / "pyt.pdf"])]
     d, poz, toc, ile = pymupdf.open(), [], [], 0
     for n, (tyt, pliki) in enumerate(cz, 1):
         if not pliki:
@@ -259,6 +262,8 @@ def zbiorczy():
     shutil.rmtree(t)
     bl = [] if len(d) == ile + 1 else ["dokument zbiorczy: liczba stron"]
     bl += [f"dokument zbiorczy: pusta strona {i + 1}" for i, pg in enumerate(d) if not pg.get_contents()]
+    tekst = lambda f: " ".join(pymupdf.open(f)[0].get_text().split())
+    bl += [f"{f.name}: inna rewizja niż {rew}" for f in ark if f"rev. {rew}" not in tekst(f)]
     return len(d), bl
 
 
@@ -301,7 +306,7 @@ def zestawienia(spis):
     rp = {r[0]: r for r in wier("Obwody RP1") if r[0]}
     q = [[k, v["Szyna"], v["Faza"], v["Odbiór"].replace(" [rev2]", ""), v["Zabezp."], v["RCD / grupa"], v["Kabel"], v["P [kW]"]] for k, v in ob.items() if k not in rp]
     q += [[r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[8]] for r in rp.values()]
-    arkusz(w, "Obwody", ["Obwód", "Szyna", "Faza", "Odbiór", "Zabezpieczenie", "RCD / grupa", "Kabel", "P kW"], q, "Obwody rev2 ze zmianami P-227…P-278. Dobór potwierdza projektant elektryk")
+    arkusz(w, "Obwody", ["Obwód", "Szyna", "Faza", "Odbiór", "Zabezpieczenie", "RCD / grupa", "Kabel", "P kW"], q, "Obwody rev2 ze zmianami P-227…P-323. Dobór potwierdza projektant elektryk")
     T = {}
     for m in Y("01_Baza_Domu/instalacje/elektryka_sh.yaml")["smarthome_pt02"]:
         T[m["modul"]] = m
@@ -392,7 +397,7 @@ README = f"""# Projekt techniczny domu, wydanie {WYD}
 | [04_SmartHome_i_Teletechnika](04_SmartHome_i_Teletechnika/) | schematy sterowania, konfiguracje ESPHome |
 | [05_Koordynacja_BIM_CAD](05_Koordynacja_BIM_CAD/) | otwory i wzmocnienia, wszystkie arkusze DWG, modele IFC |
 | [06_Zestawienia_i_Kontrola](06_Zestawienia_i_Kontrola/) | **miejsca do podpisu**, zestawienia, koszty, rejestr zmian |
-| [07_Zagospodarowanie_Terenu_i_Ogrod](07_Zagospodarowanie_Terenu_i_Ogrod/) | ogród E6 rev. L |
+| [07_Zagospodarowanie_Terenu_i_Ogrod](07_Zagospodarowanie_Terenu_i_Ogrod/) | ogród E6 rev. P |
 
 **Cały dom w jednym pliku: [{ZBIORCZY}]({ZBIORCZY})**, z klikalnym spisem i zakładkami. Zestawienia kosztów, punktów i obwodów są w XLSX.
 

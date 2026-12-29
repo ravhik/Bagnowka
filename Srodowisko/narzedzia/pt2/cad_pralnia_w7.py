@@ -25,7 +25,7 @@ BIEL = (250, 250, 247)
 
 def sheet(i, title, caption):
     pr = read(DATA/'projekt.yaml')
-    pr['projekt'].update(rewizja='W7', data='2026-12-28' if i == 7 else K['data'])
+    pr['projekt'].update(rewizja='W7', data='2026-12-28' if i in (2, 3, 7) else K['data'])
     return Rys('A2', f'F-1.03-0{i}', 'Pralnia W7   /   '+title, caption, 'Wnętrza   /   funkcja', '1:20',
                SimpleNamespace(pr=pr), stadium='Etap 2, do uzgodnień branżowych — nie do realizacji')
 
@@ -266,8 +266,6 @@ def elevations():
     y0, y1 = P.yp-S, P.yk-S
     q = K['polka_nad']
     fill(r, box(y0, q['z'], y1, q['z']+q['grubosc']), WOOD)
-    line(r, y0+25, q['z']-8, y1-25, q['z']-8, 'O-LED', 45)
-    label(r, (y0+y1)/2, 2150, 'LED', 1.8, layer='O-LED')
     for i, d in enumerate(RACK):
         a, b = (t-S for t in d['y'])
         lo, hi = d['zlozona'][2], d['zlozona'][5]
@@ -321,8 +319,10 @@ def elevations():
     gx0, gx1 = ox+wi[0], ox+wi[2]
     fill(r, box(gx0, 0, gx1, P.window['z'][1]), LIGHT, 'A-STOLARKA')
     r.wielokat(box(gx0+55, 55, gx1-55, P.window['z'][1]-55), 'A-STOLARKA')
+    line(r, gx0+55, 1600, gx1-55, 1600, 'A-STOLARKA')                        # granica szkła mlecznego (P-321)
     label(r, (gx0+gx1)/2, 1500, 'O3   /   FIX', 2.3, bold=True)
     label(r, (gx0+gx1)/2, 1400, '800 × 2300', 1.9)
+    label(r, (gx0+gx1)/2, 1290, 'mleczne do +1600', 1.9)
     fill(r, box(12000, 0, 12340, H), METAL)
     label(r, 12170, 2560, 'KS1', 2)
     pk = K['polki_ks1']
@@ -349,7 +349,7 @@ def elevations():
         ('Blenda', f"{SL['nisza']} × 112", 'Szczeliny co najmniej 200 cm² nad suszarką. Z tyłu szafki 60 wolnego na odpływ ciepłego powietrza.'),
         ('Szafka górna', f"{SL['nisza']} × 630 × 920", 'Zamknięta, dwoje drzwi, jedna półka. Dół w linii klapy zsypu na +1880. Zawieszona na SW09, nie na boku zdejmowanym.'),
         ('Zsyp WK-01', '410 × 490', 'Oś i rura Ø300 bez zmian. Komora węższa o 40 z prawej, bo słupek daje jej bok. W świetle 392.'),
-        ('Suszarki ścienne', f"{SU['szerokosc']} × {SU['wysieg']}", f"Foxydry Fold 80, składane w dół. Każda {SU['prety']} prętów, {liczba(SU['metry'], 1)} m i {SU['nosnosc_kg']} kg. Nad nimi dębowa półka +2260 z LED."),
+        ('Suszarki ścienne', f"{SU['szerokosc']} × {SU['wysieg']}", f"Foxydry Fold 80, składane w dół. Każda {SU['prety']} prętów, {liczba(SU['metry'], 1)} m i {SU['nosnosc_kg']} kg. Nad nimi dębowa półka +2260."),
         ('Półki KS1', '625 × 180, gr. 30', 'Dąb, ukryte wsporniki w SZ14, zdejmowane. Dolna przy oknie 435 × 260. Do 30 kg na półkę, do potwierdzenia przez stolarza.')], 2.1, 1.7)
     panel(r, 266, 144, 'Wysokości dla osoby 175 cm', 130)
     y = 133

@@ -232,9 +232,9 @@ def main():
     TD.zapisz_wyciag(T, S, K)
     print("Odświeżono wyciąg strefy 02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md.")
     if args.publikuj:
+        TD.publikuj(S, K)                                           # najpierw ogród: dokument zbiorczy domu bierze jego opublikowane arkusze
         if not args.tylko_ogrod:
             subprocess.run([sys.executable, '-X', 'utf8', str(ROOT / 'Srodowisko/narzedzia/pt2/scal_projekt.py'), '--publikuj'], check=True)
-        TD.publikuj(S, K)
 
 
 if __name__ == '__main__':

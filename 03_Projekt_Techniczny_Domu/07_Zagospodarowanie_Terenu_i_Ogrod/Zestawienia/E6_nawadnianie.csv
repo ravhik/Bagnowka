@@ -1,7 +1,7 @@
 ﻿Sekcja;Zakres;Rodzaj;Powierzchnia;Przepływ [m³/h];Ciśnienie [bar];Czas [min];Kiedy;m³ na dobę (szczyt)
-S1;trawnik zachodni: pas przy garażu i zachodnia połowa trawnika ogrodowego;15 zraszaczy;128 m²;1,41;4,1;51;co 2. dzień;0,60
-S2;trawnik wschodni: wschodnia połowa ogrodu, pas przy sypialni, trawnik frontowy;17 zraszaczy;177 m²;2,41;4,1;45;co 2. dzień;0,91
-S3;rabaty: hortensje, lilaki, śmiałek, miskant, sesleria (kuchnia z zaworkiem ręcznym);linia kroplująca;127 m²;1,02;2,5;45;co 2. dzień;0,38
-S4;sucholubne w gaju, rabacie płd. i zach.: preriowiec, szałwia, kosodrzewina;linia kroplująca;15 m²;0,08;2,5;90;1 × w tygodniu;0,02
-S5;drzewa (13 szt.) i żywopłot (25 m);pętle i 2 linie kroplujące;25 m + 13 szt.;0,51;2,5;100;2 × w tygodniu;0,24
-S6;jadalne: 3 skrzynie, szklarnia, truskawki, borówki (osobny zawór ręczny);linia kroplująca;13 m² + 11 m rzędów;0,31;2,5;20;codziennie;0,10
+S1;trawnik: pas przy garażu i zachodnia połowa ogrodu;20 zraszaczy;128 m²;1,43;3,9;46;co 2. dzień;0,55
+S2;trawnik: wschodnia połowa ogrodu;9 zraszaczy;86 m²;1,06;3,9;41;co 2. dzień;0,36
+S3;rabaty wschodnie i frontowe, 4 drzewa;linia kroplująca;202 m linii;0,81;2,5;35;co 2. dzień;0,24
+S4;rabaty zachodnie, południowe i przy kuchni, żywopłot, 9 drzew;linia kroplująca;220 m linii;0,88;2,5;40;co 2. dzień;0,29
+S5;trawnik: front i pas przy sypialni;17 zraszaczy;91 m²;1,20;3,9;44;co 2. dzień;0,44
+S6;skrzynie, szklarnia, truskawki, borówki (osobny zawór ręczny);linia kroplująca;53 m linii;0,37;2,5;20;codziennie;0,12

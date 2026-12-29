@@ -674,8 +674,8 @@ def lighting(day,mode):
         # Lampa serwisanta we wnęce za wysuniętym urządzeniem, poza projektem oświetlenia.
         y=next((i[2]+i[4])/2 for i in D.agd if i[0]==mode)
         area('Lampa serwisowa',(W+330,y,1290),(W+330,y,450),300,420,3,3600)
-    p=D.PUNKTY_EL['Pr-LED']
-    area('Pr-LED',(p['x'],p['y'],p['z']-11),(p['x']+150,p['y'],p['z']-440),1190,24,3.4 if day else 7,3200)
+    if p:=D.PUNKTY_EL.get('Pr-LED'):          # od P-284 pralnia bez LED
+        area('Pr-LED',(p['x'],p['y'],p['z']-11),(p['x']+150,p['y'],p['z']-440),1190,24,3.4 if day else 7,3200)
 
 
 def render(key,width,spp):

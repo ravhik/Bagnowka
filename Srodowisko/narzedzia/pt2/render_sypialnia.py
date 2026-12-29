@@ -483,6 +483,9 @@ def oprawy_i_osprzet(M_, pora, dodatkowe=()):
         walec(f"{k}_ring", (x, y), 36, D.H - 120, D.H - 0.5, M_["biel"])
         walec(f"{k}_wn",   (x, y), 29, D.H - 121, D.H - 96,  M_["czarny"])
         walec(f"{k}_lico", (x, y), 22, D.H - 98,  D.H - 92,  M_["oczko_on"] if on or ("SM1" in dodatkowe and k in ("SM1a", "SM1b")) else M_["oczko_off"])
+    # czujki na stropie: dym DET10 (TSD-1), ruch PIR08 (AQUA S), obecność CZ2 (MSA200D RC)
+    for k, (x, y), r_, g in (("DET10", (14920, -13320), 50, 45), ("PIR08", (14797, -12891), 32, 40), ("CZ2", (16000, -12284), 26, 34)):
+        walec(k, (x, y), r_, D.H - g, D.H - 0.5, M_["biel"])
     for p in D.PUNKTY:
         pid, x, y, h = p[0], p[3], p[4], p[5]
         if pid not in ("GN10", "GN11", "KL6", "KL7", "KL8"):

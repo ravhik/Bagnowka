@@ -20,6 +20,11 @@ def dane():
     a = p.agd
     for k in ('GN3', 'GN4', 'GN5', 'GN6'):
         d['PUNKTY_EL'][k] = dict(zip('xyz', p.c['punkty'][k]))
+    # osprzęt przy wejściu wg bazy punktów (P-281: TS03 i TH01 w ramce KL-1.03); LED w pralni usunięte (P-284)
+    baza = json.loads((ROOT/'01_Baza_Domu/instalacje/punkty_parter_baza.json').read_text('utf8'))['punkty']
+    for k in ('KL-1.03', 'TS03', 'TH01', 'CZ1'):
+        d['PUNKTY_EL'][k] = dict(zip('xyz', baza[k][2:5]))
+    d['PUNKTY_EL'].pop('Pr-LED', None)
     d['technika']['CO02'] = list(p.co02)
     d['meble'] = {'R-TECH': d['meble']['R-TECH']}
     d.update(stale={k: list(b) for k, b in p.stale.items()}, cfg=p.c, deska_otwarta=list(p.deska_otwarta),

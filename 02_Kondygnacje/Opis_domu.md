@@ -1,6 +1,6 @@
 # Dom Bagnówka — opis projektu
 
-27.12.2026 · dz. 21/27, obręb 0015, Białystok · Wydanie PT03 „do uzgodnień”, nie do realizacji
+29.12.2026 · dz. 21/27, obręb 0015, Białystok · Wydanie PT03 „do uzgodnień”, nie do realizacji
 
 Dom jednorodzinny dla pięcioosobowej rodziny: parter z garażem i poddasze. Inwestor zaakceptował wszystkie 22 pomieszczenia i ogród. Budowa nie jest rozpoczęta. Ten dokument zbiera cały projekt w jednym pliku. Pliki DWG, modele IFC i tabele XLSX leżą obok, w katalogu projektu technicznego.
 
@@ -21,8 +21,8 @@ Powierzchnie według projektu budowlanego. Moc podłogówki i straty ciepła prz
 | Rekuperacja | Zehnder ComfoAir Q600 ERV na strychu, 505 m³/h nawiewu i wywiewu |
 | Woda i ścieki | Przyłącze w 1.14, ciepła woda z cyrkulacją, ścieki do zbiornika szczelnego |
 | Elektryka | Przyłącze 22 kW, rozdzielnice RG z R-AUT, RPral i RP1, magazyn energii i zasilanie awaryjne |
-| Smart Home | Moduły boneIO i ESPHome, Home Assistant jako nadbudowa. Światło, żaluzje i odcięcie wody działają lokalnie |
-| Bezpieczeństwo | SATEL INTEGRA 128 Plus, czujki dymu, ciepła i zalania, kamery z zapisem w domu |
+| Smart Home | Moduły boneIO i ESPHome, Home Assistant jako nadbudowa. Światło, żaluzje, podłogówka i odcięcie wody działają lokalnie |
+| Bezpieczeństwo | SATEL INTEGRA 128 Plus, czujki dymu, ciepła, czadu i zalania, kamery z zapisem w domu |
 | Kominek | Wkład narożny BeF Feel 7 CL, powietrze z zewnątrz Ø120, spaliny Ø150 |
 | Ogród | Projekt E6 rev. P: tarasy, pergola, nasadzenia, nawadnianie ze zbiornika deszczówki 5 m³ uzupełnianego ze studni |
 
@@ -34,7 +34,7 @@ Bez sufitów podwieszanych poza 1.02, 1.05, 1.08 i poddaszem. Lampy na parterze 
 
 | Zakres | Kwota | Bez ceny |
 |---|---|---|
-| Parter i technika, wyposażenie z ceną w katalogu | 325 815 zł | 35 pozycji |
+| Parter i technika, wyposażenie z ceną w katalogu | 320 632 zł | 37 pozycji |
 | Poddasze, wyposażenie | 128 143 zł | 18 pozycji |
 
 To nie jest budżet budowy. Brakuje robót, rur, kabli, posadzek i ogrodu.

@@ -57,4 +57,5 @@
 
 ## Okno · 28.12.2026 (P-321)
 
-- Dolna część okna O3-1.03 jest mleczna, decyzja inwestora. Wysokość do +1,60 to założenie, tak samo jak w łazience 1.05. Opis na arkuszach F-1.03 do odświeżenia.
+- Dolna część okna O3-1.03 jest mleczna, decyzja inwestora. Wysokość do +1,60 to założenie, tak samo jak w łazience 1.05. Naniesione na rozwinięciu ścian F-1.03-02 i w wizualizacjach (29.12.2026).
+- Z rozwinięcia i przekrojów usunięte pozostałości LED (P-284); komplet F-1.03 wydrukowany ponownie.

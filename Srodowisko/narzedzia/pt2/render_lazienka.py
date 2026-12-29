@@ -900,7 +900,7 @@ def wieszaki_i_osprzet(M_, pora):
     w = D.WENT
     walec("W105_talerz", (w["x"], w["y"]), 72, D.H - 10, D.H, M_["oprawa_ob"], os_="z", seg=36)
     mw = D.PUNKTY_EL["MW3"]
-    walec("MW3_czujnik", (mw["x"], mw["y"]), 24, D.H - 6, D.H, M_["oprawa_ob"], os_="z", seg=28)
+    walec("MW3_czujnik", (mw["x"], mw["y"]), 26, D.H - 6, D.H, M_["oprawa_ob"], os_="z", seg=28)
     au = D.PUNKTY_EL["AU03"]
     walec("AU03_glosnik", (au["x"], au["y"]), 88, D.H - 4, D.H, M_["oprawa_ob"], os_="z", seg=36)
 
