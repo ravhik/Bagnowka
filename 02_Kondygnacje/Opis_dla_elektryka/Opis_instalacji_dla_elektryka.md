@@ -1,6 +1,6 @@
 # Instalacja elektryczna, Smart Home, alarm, monitoring, sieć i ogród
 
-**Opis dla elektryka** · dom jednorodzinny „Bagnówka”, parter i poddasze, dz. 21/27, Białystok · stan na 28.12.2026
+**Opis dla elektryka** · dom jednorodzinny „Bagnówka”, parter i poddasze, dz. 21/27, Białystok · stan na 29.12.2026
 
 > **Status: opis założeń, nie projekt wykonawczy.** Dokumentacja jest do uzgodnień i nie ma podpisu projektanta z uprawnieniami. Zabezpieczenia, przekroje i układ zasilania rezerwowego musi sprawdzić uprawniony projektant lub elektryk przed zamówieniem szaf. Sprawy nierozstrzygnięte są w rozdziale 15.
 
@@ -411,9 +411,9 @@ Dokumentacja producenta po polsku: [ESP 32×10A, montaż](https://boneio.eu/pl/d
 | 1.06 Garderoba | czujnik CZ2: lampy i LED półek razem | RPral |
 | 1.07 Sypialnia | KL8 przy wejściu: światło, LED, osłony; KL6 i KL7 przy łóżku: kinkiet i „Dobranoc” | RPral |
 | 1.08 WC | czujnik MW4; KL9: dzień, wieczór/noc | RPral |
-| 1.09 Salon | KL24, 6 klawiszy: S1, S2, S3, S4, osłony góra/dół; żaluzja N5 nie zjeżdża przy otwartych drzwiach (KT08) | R-AUT |
+| 1.09 Salon | KL24, 6 klawiszy, przewody C416 i C509: S1, S2, S3, S4, osłony góra/dół; żaluzja N5 nie zjeżdża przy otwartych drzwiach (KT08) | R-AUT |
 | 1.10 Jadalnia i schody | KL10 przy wejściu z holu, 8 klawiszy: światło jadalni i salonu, wszystko wyłącz (przytrzymanie), osłony całej strefy; KL11 przy tarasie: stół, LED karnisza, osłony; czujnik MW5 dla schodów | R-AUT |
-| 1.11 Kuchnia | KL25, 8 klawiszy, ramka pionowa w panelu KB-3: Gotowanie, Nastrój, J4, J1, Wietrzenie, osłony jadalni; KL26 przy tarasie: Gotowanie, wyłącz kuchnię | R-AUT |
+| 1.11 Kuchnia | KL25, 8 klawiszy, ramka pionowa w panelu KB-3: Gotowanie, Nastrój, J4, J1, Wietrzenie, osłony jadalni; KL26 przy tarasie: Gotowanie, wyłącz kuchnię, długo taras i ogród | R-AUT |
 | 1.12 Garderoba wejściowa | czujnik CZ3; KL12: brama garażowa | R-AUT, brama RG |
 | 1.13 Spiżarnia | czujnik CZ4; KL-Sp | R-AUT |
 | 1.14 Pom. techniczne | czujnik CZ5 dla PG1; **PG2 ma zwykły łącznik ręczny**, działa bez automatyki | R-AUT |
@@ -628,7 +628,7 @@ Projekt ogrodu E6 rev. K jest zaakceptowany przez inwestora (27.12.2026), instal
 
 - Tablet HA1 i telefon włączają każdą grupę i każdą scenę.
 - Klawisz KL-T na tarasie (4 pola, IP44): Kolacja, Ogród, Przyjęcie, wyłącz. Działa bez sieci. „Wyłącz” gasi taras i ogród, wejście zostaje.
-- W domu: długie przytrzymanie KL26.2 przy drzwiach z kuchni na taras. Dodatkowego włącznika nie ma.
+- W domu: długie przytrzymanie KL26.2 przy drzwiach z kuchni na taras. Gdy taras świeci, gaśnie taras i ogród, w przeciwnym razie włącza się Kolacja. Droga: R-AUT/IO1 → Home Assistant → RG/IO1. Bez sieci używać KL-T. Program: `rg-io1_ogrod.yaml` (P-332).
 - PIR09 to czujka zewnętrzna OPAL Plus na ścianie gabinetu, H 2,40, kabel C500 (YTDY 8×0,5) do SATEL, linia Z93. Boczny przekaźnik kasety podaje sygnał na RG/IO1.DI15. Nie wywołuje alarmu. Zasięg ustawić do ogrodzenia, żeby nie łapała ulicy.
 - Każdy ruch podtrzymuje światło. Gaśnie 3 min po ostatnim ruchu albo po zamknięciu bramy.
 - Taras i drzewa gasną najpóźniej o 1:00 i przy uzbrojeniu alarmu. Włamanie włącza wszystko.
@@ -744,6 +744,17 @@ W szafie IT leży **zapasowy moduł boneIO 32×10 A**. Kopie programów wszystki
 | Przekroczenie mocy | odłączanie w kolejności z rozdziału 2.4 |
 
 **Do przekazania inwestorowi:** schematy powykonawcze, zdjęcia tras, lista obwodów i kabli, tabela portów, pliki konfiguracji, protokoły pomiarów, DTR i gwarancje.
+
+### 14.6 Lista weryfikacyjna prefabrykacji R-AUT (P-332)
+
+Obowiązkowa, zanim szafa opuści warsztat. Sposób każdej próby i miejsce na wynik, datę i podpis są w dokumencie „Sterowanie strefy dziennej”, rozdział 5.
+
+| Nr | Co sprawdzić | Wynik prawidłowy | Gdy jest inaczej |
+|---|---|---|---|
+| 1 | „Wszystko WYŁ.”: wejścia SW w Shelly w trybie „dim”, skrypt `shelly_wylacz.js`, wbudowany dwuklik wyłączony | lampy S1, S2, J1, J4 zawsze gasną, żadna się nie zapala | nie montować, poprawić tryb wejścia albo skrypt |
+| 2 | Polaryzacja wspólnego przewodu wejść DI i IN według dostarczonych płytek | ta sama w IO1, PWM1 i PWM2, żyły wspólne na niej podłączone i opisane | przekaźnik sprzęgający |
+| 3 | Jeden styk na kilku modułach: linie J4, Gotowanie i KL26.2 | każdy moduł widzi naciśnięcie, brak fałszywych stanów | przekaźnik 24 V z osobnym stykiem na moduł |
+| 4 | Najmniejszy prąd styku TP4.01 i TP2.01 | prąd wejścia nie mniejszy niż podaje producent | rezystor dociążający albo inny mechanizm, przed zakupem reszty |
 
 ## 15. Do rozstrzygnięcia przed realizacją
 

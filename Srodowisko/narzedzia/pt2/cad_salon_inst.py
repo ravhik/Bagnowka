@@ -75,7 +75,7 @@ def ie():
         ('k3','PWM2.IN1','S3 z S5  /  CH1–2, CH5','Karnisz 4050, 700 lm/m, 1800–4000 K. Długo ściemnianie'),
         ('k4','PWM2.IN2','S4  /  CH3–4','2 × 2360 za panelem, po 300 lm/m, 2700–6500 K. Długo ściemnianie'),
         ('k5 / k6','IO1.DI18 / DI19','N5 + N6  /  otwórz i zamknij','Długo N5–N8. N5 nie zjeżdża przy otwartych drzwiach (KT08) i wietrze')],
-        2.0,1.3,'KL24    /    TP4.01 + TP2.01 kaszmir, ramka 4 z TS08 i TH03. Cat.6 C416, 7 żył z 8 (P-331).')
+        2.0,1.3,'KL24    /    TP4.01 + TP2.01 kaszmir, ramka 4 z TS08 i TH03. Cat.6 C416 i C509 (P-332), bez podświetlenia.')
     sceny=[]
     for nazwa,wart in s.c['oswietlenie']['sceny'].items():
         sceny.append([nazwa,*[str(round(v*100)) for v in wart],

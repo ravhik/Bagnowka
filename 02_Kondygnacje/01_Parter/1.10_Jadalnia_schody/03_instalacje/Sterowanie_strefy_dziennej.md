@@ -1,4 +1,4 @@
-# Sterowanie strefy dziennej 1.09–1.11 (P-331)
+# Sterowanie strefy dziennej 1.09–1.11 (P-331, P-332)
 
 > Wygenerowano z `01_Baza_Domu/instalacje/sterowanie_dzienna.yaml` skryptem `sterowanie_dzienna.py`. Nie edytować ręcznie. Do sprawdzenia przez projektanta elektryka z uprawnieniami.
 
@@ -28,6 +28,7 @@ Do zamówienia:
 - Pod panelem HA1 nie ma żadnych klawiszy.
 - Niedozwolone: TEW4.01 (230 V), łączniki bistabilne.
 - Puszka głęboka, min. 60 mm. Złącza: WAGO 221: 1 × 221-415 na przewód wspólny, 221-412 na każdy klawisz; do szybkozłącza odcinek drutu 1,5 mm², ok. 10 cm.
+- Podświetlenie klawiszy: brak we wszystkich punktach; przycisk TP4.01 nie ma lampki. KL24 ma w zapasie 5 wolnych żył w C509 (P-332).
 - Karta przycisku podaje 10 A i 250 V, a nie podaje najmniejszego prądu styku. Przy wejściach 24 V o prądzie kilku mA zapytać producenta albo zrobić próbę na jednej sztuce przed zakupem reszty.
 
 ## 2. Klawisze i adresy w R-AUT
@@ -63,12 +64,14 @@ Krótko: do 0,4 s. Długo: od 0,6 s. Dwuklik: dwa krótkie w 0,7 s; krótkie nac
 | KL25 | k7 | prawa góra | N7 + N8 otwórz, w ruchu stop | N5–N8 otwórz | — | IO1.DI16 | IO1.DO21–24 |
 | KL25 | k8 | prawa dół | N7 + N8 zamknij, w ruchu stop | N5–N8 zamknij | — | IO1.DI17 | IO1.DO21–24 |
 | KL26 | k1 | lewy | Gotowanie: Ku1, Ku4, Ku2 zał./wył. | kuchnia wył. (Ku1–Ku6) | — | IO1.DI05 + PWM1.IN3 | IO1.DO01, DO13; PWM1.CH6 |
-| KL26 | k2 | prawy | kuchnia wył. | ogród: Kolacja albo wył. (P-302) | — | IO1.DI06 + PWM1.IN6 | IO1.DO01, DO13; PWM1.CH4, 6, 7 |
+| KL26 | k2 | prawy | kuchnia wył. | taras i ogród: Kolacja albo wył., kuchnia bez zmian | — | IO1.DI06 + PWM1.IN6 | IO1.DO01, DO13; PWM1.CH4, 6, 7 |
 
 - Ten sam klawisz w różnych miejscach działa identycznie, bo jego styki są połączone równolegle na zaciskach w R-AUT.
-- Bez Home Assistant i sieci LAN nie działają tylko: sceny Kolacja i Relaks, dołączenie J1 do Nastroju, pełna scena Film oraz długie naciśnięcie KL26.2 (ogród). Program części ogrodowej nie jest jeszcze napisany (P-302).
-- „Wszystko wył.” gasi lampy ściemniane dwoma impulsami na wejściu ściemniacza Shelly. Wymaga to małego skryptu w Shelly (`shelly_wylacz.js`), który działa bez sieci. Sprawdzić na stole przed montażem.
-- Linia J4 wchodzi do trzech modułów. Przed montażem sprawdzić, czy wejścia IO1, PWM1 i PWM2 mogą mieć wspólny styk. Jeśli nie, dać w R-AUT przekaźnik sprzęgający 24 V z trzema stykami.
+- Bez Home Assistant i sieci LAN nie działają tylko: sceny Kolacja i Relaks, dołączenie J1 do Nastroju, pełna scena Film oraz długie naciśnięcie KL26.2 (ogród). Wtedy ogród włącza klawisz KL-T na tarasie.
+- KL26.2 długo: moduł IO1 wysyła zdarzenie do Home Assistant, a ten naciska przycisk w module RG/IO1. Gdy świeci taras (kinkiety, stół albo pergola), gaśnie taras i ogród. W przeciwnym razie włącza się Kolacja. Drzewa świecące same od zmierzchu nie blokują Kolacji. Program: `rg-io1_ogrod.yaml`.
+- KL25, górny moduł, lewa kołyska: Wietrzenie 30 min / koniec (decyzja inwestora 29.12.2026).
+- „Wszystko wył.” gasi lampy ściemniane dwoma impulsami na wejściu ściemniacza Shelly. Wymaga to małego skryptu w Shelly (`shelly_wylacz.js`), który działa bez sieci. Sprawdzenie: rozdział 5, punkt 1.
+- Linie J4, Gotowanie i KL26.2 wchodzą do kilku modułów. Sprawdzenie: rozdział 5, punkty 2 i 3.
 
 ### Blokady osłon
 
@@ -103,7 +106,7 @@ Styk kontaktronu nie jest wpięty szeregowo w przekaźnik kierunku: przy otwarci
 - **IE-1.10, KL11:** zostaje. Zasłona K-O6 kończy się na X 8960, ramka zaczyna się na X 9105, więc jest 145 mm odstępu. Zmienia się tylko mechanizm.
 - **IE-1.09, KL24:** zostaje. Światło bliżej sofy, osłony bliżej jadalni.
 - **IE-1.11, KL25:** zostaje na osi X 5790, dochodzi drugi moduł na +1171.
-- **IE-1.11, KL26:** bez zmian.
+- **IE-1.11, KL26:** miejsce bez zmian, długie naciśnięcie k2 steruje tarasem i ogrodem.
 
 ### Wytyczne dla stolarza, panel KB-3
 
@@ -124,14 +127,33 @@ Styk kontaktronu nie jest wpięty szeregowo w przekaźnik kierunku: przy otwarci
 | KL10 | C082 | k1–k4 | 4 | 5 | 3 |
 | KL10 | C507 | k5–k8 | 4 | 5 | 3 |
 | KL11 | C083 | k1–k4 | 4 | 5 | 3 |
-| KL24 | C416 | k1–k6 | 6 | 7 | 1 |
+| KL24 | C416 | k1–k4 | 4 | 5 | 3 |
+| KL24 | C509 | k5–k6 | 2 | 3 | 5 |
 | KL25 | C417 | k1–k4 | 4 | 5 | 3 |
 | KL25 | C508 | k5–k8 | 4 | 5 | 3 |
 | KL26 | C465 | k1–k2 | 2 | 3 | 5 |
 
 - Klawiszy razem 28, zajętych wejść 20: IO1 12, PWM1 5, PWM2 3.
 - Cały moduł IO1: 20 z 32 wejść i 24 z 32 wyjść, tyle samo co przed zmianą. PWM1: 6 z 8 wejść. PWM2: 3 z 8 wejść.
-- Nowe kable: C507 (KL10, ok. 18 m) i C508 (KL25, ok. 12 m). YTKSY nie jest potrzebny.
+- Nowe kable: C507 (KL10, ok. 18 m), C508 (KL25, ok. 12 m) i C509 (KL24, ok. 24 m). YTKSY nie jest potrzebny.
 - TS09, TS08 i TH03 mają własne kable (C428, C074, C285) i nie zajmują żył klawiszy.
-- Każdy kabel ma własną żyłę wspólną. Biegunowość wspólnego przewodu (+24 V albo GND modułu) ustalić według karty dostarczonej płytki boneIO. Liczba żył jest w obu przypadkach taka sama.
+- Każdy kabel ma własną żyłę wspólną. Biegunowość ustala się na dostarczonej płytce: rozdział 5, punkt 2. Liczba żył się nie zmienia.
 - KT08 zajmuje ósmy, ostatni przekaźnik modułu INT-IORS w kasecie 1.14.
+
+## 5. Lista weryfikacyjna prefabrykacji R-AUT
+
+Uwagi wykonawcze (P-332). Wszystkie cztery punkty muszą mieć wynik, zanim rozdzielnica opuści warsztat. Wpisuje i podpisuje wykonawca.
+
+| Nr | Co sprawdzić | Jak | Wynik prawidłowy | Gdy jest inaczej |
+|---|---|---|---|---|
+| 1 | Wszystko WYŁ.: wejścia SW w Shelly (DIM1, DIM2, DIM3) | Na stole: tryb wejść „dim”, wgrany shelly_wylacz.js z uruchomieniem przy starcie, wbudowany dwuklik wyłączony. Sprawdzić, które wejście SW steruje którą lampą. Przytrzymać KL10.1 przy S1, S2, J1, J4 zapalonych, zgaszonych i mieszanych, potem powtórzyć po restarcie Shelly i bez sieci LAN. | po każdej próbie cztery lampy zgaszone, żadna się nie zapala | nie montować; poprawić tryb wejścia albo skrypt i powtórzyć próbę |
+| 2 | Polaryzacja wspólnego przewodu wejść DI / IN | Z karty i nadruku dostarczonej płytki boneIO 32×10A oraz Dimmer LED odczytać, czy wejście zwiera się do GND, czy do +24 V. Zmierzyć napięcie na otwartym wejściu. Sprawdzić osobno IO1, PWM1 i PWM2. | ta sama biegunowość w trzech modułach; na niej podłączone wszystkie żyły wspólne C082, C083, C416, C417, C465, C507, C508, C509 i opisane na zaciskach | różna biegunowość: linie J4, GOT i KWY przez przekaźnik sprzęgający z punktu 3 |
+| 3 | Jeden styk na kilku modułach | Linia J4: IO1.DI02 + PWM1.IN1 + PWM2.IN3. GOT: IO1.DI05 + PWM1.IN3. KWY: IO1.DI06 + PWM1.IN6. Wspólny minus PS24. Naciskać klawisz przy jednym module bez zasilania i patrzeć na stan wejść pozostałych. | każdy moduł widzi naciśnięcie, brak napięcia wstecznego i fałszywych stanów | przekaźnik sprzęgający 24 V z osobnym stykiem na każdy moduł (J4: 3 styki, GOT i KWY po 2) |
+| 4 | Najmniejszy prąd styku TP4.01 i TP2.01 | Zapytać Kontakt-Simon o najmniejszy prąd i napięcie styku. Zmierzyć prąd wejścia boneIO przy 24 V. Próba jednej sztuki: 200 naciśnięć z odczytem stanu wejścia. | prąd wejścia nie mniejszy niż podany przez producenta, 200 z 200 naciśnięć odczytane | rezystor dociążający na zacisku wejścia albo inny mechanizm; decyzja przed zakupem reszty |
+
+| Nr | Wynik | Data | Podpis |
+|---|---|---|---|
+| 1 |  |  |  |
+| 2 |  |  |  |
+| 3 |  |  |  |
+| 4 |  |  |  |

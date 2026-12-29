@@ -67,7 +67,8 @@ export function smart(SM, X) {
       const w = (x, y) => X.wPoly(pk.obrys, x, y), f = z => w(xx ? c.x + z * .15 : c.x, xx ? -c.z : -c.z - z * .15), a = f(1), q = f(-1);
       const zn = a !== q ? (a ? 1 : -1) : Math.sign(xx ? (pk.b[0] + pk.b[2]) / 2 - c.x : -(pk.b[1] + pk.b[3]) / 2 - c.z), n = new THREE.Vector3(xx ? zn : 0, 0, xx ? 0 : zn), pr = new THREE.Vector3(0, 1, 0).cross(n);
       const kl = SM.klawisze[id], il = kl ? Object.keys(kl).length : 1, kol = il === 1 ? 1 : 2, rz = Math.ceil(il / kol), ha = id === 'HA1', sz = ha ? xx ? s.z : s.x : .055, wy = ha ? s.y : .055;
-      c.addScaledVector(n, (xx ? s.x : s.z) / 2); Ob.stacje.push({ id, pok: p.p, k: +(p.p[0] === '2'), c, n, pr, kl, kol, rz, sz, wy, ha, ram: ha ? 0 : .02 });
+      c.addScaledVector(n, (xx ? s.x : s.z) / 2); Ob.stacje.push({ id, pok: p.p, k: +(p.p[0] === '2'), c, n, pr, kl, kol, rz, sz, wy, ha, ram: ha ? 0 : .02, pola: SM.pola[id] });      // pola: ramka z kilkoma mechanizmami (P-331)
+      if (SM.pola[id]) { const s0 = Ob.stacje.at(-1); s0.sz = (xx ? s.z : s.x) - .04; s0.wy = s.y - .04; }
     }
     const br = Object.keys(SM.klawisze).filter(k => !B.has(k)); if (br.length) console.warn('stacje bez bryły:', br.join());
   }
@@ -81,6 +82,10 @@ export function smart(SM, X) {
       const t = pl.copy(s.c).sub(ray.origin).dot(s.n) / d; if (t < 0 || t > tm) continue;
       pl.copy(ray.direction).multiplyScalar(t).add(ray.origin).sub(s.c); const u = pl.dot(s.pr) / s.sz + .5, v = .5 - pl.y / s.wy, z = s.ram / s.sz;
       if (u < -z || u > 1 + z || v < -z || v > 1 + z) continue;
+      if (s.pola) {
+        const x = pl.dot(s.pr), e = Object.entries(s.pola).find(([, q]) => Math.abs(x - q[0]) <= q[2] / 2 && Math.abs(pl.y - q[1]) <= q[3] / 2);
+        tm = t; naj = e ? { s, nr: +e[0] } : null; continue;
+      }
       tm = t; naj = { s, nr: s.ha ? 1 : cl(Math.floor(v * s.rz), 0, s.rz - 1) * s.kol + cl(Math.floor(u * s.kol), 0, s.kol - 1) + 1 };
     }
     return naj;
@@ -88,6 +93,7 @@ export function smart(SM, X) {
   const ramka = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: '#ffb040', transparent: true, opacity: .42, depthWrite: false, toneMapped: false })); ramka.visible = false; ramka.renderOrder = 20; scene.add(ramka);
   Ob.zaznacz = q => {
     const kl = q ? q.s.id + q.nr : ''; if (kl === stare) return false; stare = kl; ramka.visible = !!q; if (!q) return true;
+    if (q.s.pola) { const { s, nr } = q, p = s.pola[nr]; ramka.position.copy(s.c).addScaledVector(s.pr, p[0]).addScaledVector(s.n, .0025); ramka.position.y += p[1]; ramka.scale.set(p[2] - .002, p[3] - .002, 1); ramka.lookAt(ramka.position.x + s.n.x, ramka.position.y, ramka.position.z + s.n.z); return true; }
     const { s, nr } = q, i = (nr - 1) % s.kol, j = Math.floor((nr - 1) / s.kol); ramka.position.copy(s.c).addScaledVector(s.pr, ((i + .5) / s.kol - .5) * s.sz).addScaledVector(s.n, .0025); ramka.position.y += (.5 - (j + .5) / s.rz) * s.wy;
     ramka.scale.set(s.sz / s.kol - .002, s.wy / s.rz - .002, 1); ramka.lookAt(ramka.position.x + s.n.x, ramka.position.y, ramka.position.z + s.n.z); return true;
   };

@@ -66,6 +66,24 @@ def wszystkie(pak):
     return kanaly(pak) + DODATKOWE.get(pak, [])
 
 
+def pola():
+    """Ramki wielokrotne strefy dziennej (sterowanie_dzienna.yaml): {punkt: {nr: [u, v, szer, wys]}} w metrach od środka ramki, u w prawo, v w górę."""
+    S = yaml.safe_load((Path(__file__).resolve().parents[4] / "01_Baza_Domu/instalacje/sterowanie_dzienna.yaml").read_text("utf8"))["punkty"]
+    out = {}
+    for n, p in S.items():
+        M, pion = p["moduly"], p["uklad"] == "pionowa"
+        for i, m in enumerate(M):
+            r = (i - (len(M) - 1) / 2) * .071
+            K = list(m.get("klawisze", ()))
+            rz = max(1, len(K) // 2)
+            for j, k in enumerate(K):
+                w, h = .055 / (1 if len(K) == 1 else 2), .055 / rz
+                out.setdefault(n, {})[k[1:]] = [round(q, 4) for q in ((0 if pion else r) - .0275 + (j // rz + .5) * w, (-r if pion else 0) + .0275 - (j % rz + .5) * h, w, h)]
+        if set(out[n]) != {str(q) for q in D["klawisze"][n]}:
+            raise SystemExit(f"{n}: klawisze w smart_home.yaml inne niż w sterowanie_dzienna.yaml")
+    return out
+
+
 def sprawdz(punkty):
     """Zgodność smart_home.yaml z projektem: odwołania klawiszy, scen i czujników, ściemnianie, komplet stacji i punktów świetlnych."""
     B, st = [], {p["id"] for p in punkty}

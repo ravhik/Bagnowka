@@ -187,6 +187,7 @@ kable_nowe:
   C506: YKY 3×2,5                              # P-322: AC-W17, RPral-Q19, ok. 22 m
   C507: U/UTP Cat.6                            # P-331: KL10, moduł osłon, R-AUT, ok. 18 m (jak C082)
   C508: U/UTP Cat.6                            # P-331: KL25, moduł osłon, R-AUT, ok. 12 m (jak C417)
+  C509: U/UTP Cat.6                            # P-332: KL24, klawisze osłon i zapas, R-AUT, ok. 24 m (jak C416)
 obwody_nowe:                                   # spoza rejestru rev2
   RG-Q43: {Szyna: N, Faza: L3, Odbiór: "Pompa studni ST-P", Zabezp.: RCBO C16, RCD / grupa: RCBO 30 mA A, Kabel: YKY 3×4, "P [kW]": "1,1", zmiana: P-308}
   RPral-Q18: {Szyna: B2, Faza: L2, Odbiór: "Klimatyzacja AC-W2, sypialnia", Zabezp.: RCBO C10, RCD / grupa: RCBO 30 mA A, Kabel: "YKY 3×2,5", "P [kW]": "0,6", zmiana: P-322}

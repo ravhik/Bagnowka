@@ -1,5 +1,5 @@
 # r-aut-pwm2.yaml — WYGENEROWANE z Srodowisko/dane (narzedzia/automatyka.py). Nie edytować ręcznie: zmienić dane i wygenerować ponownie.
-# R-AUT/PWM2: LED karnisza S3 i zabudowy TV S4 (regulacja barwy)
+# R-AUT/PWM2: LED karnisza S3, zabudowy TV S4 (regulacja barwy) i wnęki kominka S5
 # Sprzęt: boneIO ESP Dimmer LED gen2 8ch, płytka v0.1; zaciski z boneio-dimmer_gen2_8ch-v0_1.yaml. CH1–CH8 = CHL01–04, CHR01–04.
 # gamma_correct 1.0: poziom w scenie = ułamek strumienia przyjęty w obliczeniach oświetlenia (PN-EN 12464-1).
 substitutions:
@@ -67,6 +67,10 @@ output:
     id: ch4
     pin: GPIO15
     frequency: 1000Hz
+  - platform: ledc
+    id: ch5
+    pin: GPIO7
+    frequency: 1000Hz
 
 globals:
   - id: s3_gora
@@ -82,6 +86,10 @@ light:
   - platform: cwww
     name: "S3 — karnisz salonu"
     id: s3
+    on_turn_on:                              # S5 zapala się i gaśnie razem z S3 (P-287)
+      - light.turn_on: s5
+    on_turn_off:
+      - light.turn_off: s5
     warm_white: ch1
     cold_white: ch2
     warm_white_color_temperature: 1800 K
@@ -98,6 +106,13 @@ light:
     warm_white_color_temperature: 2700 K
     cold_white_color_temperature: 6500 K
     constant_brightness: true
+    default_transition_length: 1s
+    gamma_correct: 1.0
+    restore_mode: ALWAYS_OFF
+  - platform: monochromatic
+    name: "S5 — wnęka pod kominkiem"
+    id: s5
+    output: ch5
     default_transition_length: 1s
     gamma_correct: 1.0
     restore_mode: ALWAYS_OFF
@@ -157,3 +172,19 @@ binary_sensor:
             - delay: 100ms
     on_release:
       - lambda: id(s4_gora) = !id(s4_gora);
+  - platform: gpio
+    name: "J4 — KL10.k1, KL25.k3; przytrzymanie: wszystko wyłącz"
+    id: kl_j4
+    pin:
+      pcf8574: pcf_inputs
+      number: 2
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    on_multi_click:
+      - timing: [ON for at least 0.6s]
+        then:
+          - light.turn_off: s3
+          - light.turn_off: s4
+          - light.turn_off: s5

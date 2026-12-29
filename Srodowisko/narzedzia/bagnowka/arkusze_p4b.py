@@ -22,6 +22,7 @@ JAD = ("J-STOL", "J-KRZ1", "J-KRZ2", "J-KRZ3", "J-KRZ4", "J-KRZ5", "J-KRZ6")
 
 # ================================================================= P4-08
 def p08(m):
+    m.pr["projekt"].update(data="2026-12-29", rewizja="P4.1")               # P-332: obrazy z KL25 w panelu KB-3
     r = ark("P4-08", "Zabudowa pod schodami i stacja robota", "Kolejność wg szkicu inwestora: panel – robot – szafa gospodarcza – moduł uniwersalny – końcówka; przekroje z widokiem na wschód", "1:20, 1:25, 1:50", m)
     s = 20
     D = (0, -20000)
@@ -236,10 +237,13 @@ def _sterowanie():
     return SD
 
 
+YLISTA = 200
+
+
 def p13(m):
     s = 50
     stare = dict(m.pr["projekt"])
-    m.pr["projekt"].update(data="2026-12-29", rewizja="P4.1")                      # P-331
+    m.pr["projekt"].update(data="2026-12-29", rewizja="P4.2")                      # P-331, P-332
     r = ark("P4-13", "Oświetlenie i sterowanie", "Układ opraw, działanie klawiszy, zasilacze i przewody, obliczenia natężenia; podstawowe funkcje działają w modułach, bez sieci i bez Home Assistant", "1:50, 1:4", m, br="Elektryka")
     m.pr["projekt"].update(stare)
     ok = (2100, -13700, 11700, -6700)
@@ -287,7 +291,9 @@ def p13(m):
     y = r.tabela(x, y - 4, [("Scena [%]", 30)] + [(n.split(" (")[0], 30) for n in sn], wi, 2.0, .8, "SCENY Z TABLETU (Home Assistant)")
     wi = [["Brak sieci lub HA", "działają wszystkie klawisze, ściemnianie, osłony z blokadami, czujniki schodów i spiżarni; nie działają tablet, sceny z dwukliku i J1 po Nastroju"], ["Brak zasilania", "po powrocie światła zostają wyłączone; LZ-S i LZ-J włączają się same"], ["Przyciski", "Simon 55 TP4.01 i TP2.01, zestyk zwierny, 24 V SELV; te same klawisze równolegle na jednym wejściu"], ["Ku4 na przekaźniku", "bez ściemniania: światło ogólne i do sprzątania; nastrój dają Ku2, Ku6, Ku3"], ["Tablet HA1", "8″, RJ45 PoE, ściana WC od jadalni; kable C084 + C448; sceny, osłony, ogrzewanie"], ["Wspólne styki", "KL25.1, KL26.1, KL26.2 i linia J4 (KL10.1, KL25.3) wchodzą do kilku modułów na jednym zasilaczu PS24; typ wejść płytek sprawdzić przy dostawie, w razie potrzeby przekaźnik sprzęgający"], ["Drzwi i wiatr", "N5 nie zjeżdża przy otwartych drzwiach salonu (KT08), N7 przy otwartych drzwiach jadalni (KT09), obie przy wietrze; N7 podnosi się sama po otwarciu drzwi (HA)"]]
     y = r.tabela(x, y - 4, [("", 34), ("Działanie", w - 34)], wi, 2.0, 1.0, "NIEZAWODNOŚĆ")
-    uwagi(r, x, y - 3, w, ["R-AUT ma jeden moduł IO i dwa moduły LED (P-285). Program ESPHome ma adresy z tego arkusza (P-331). Dwa impulsy „wyłącz” do Shelly sprawdzić na stole przed montażem."], 2.0)
+    uwagi(r, x, y - 3, w, ["R-AUT ma jeden moduł IO i dwa moduły LED (P-285). Program ESPHome ma adresy z tego arkusza (P-331). KL26.2 długo: IO1 → Home Assistant → RG/IO1; bez sieci ogród włącza KL-T na tarasie (P-332). Klawisze bez podświetlenia."], 2.0)
+    yl = r.tabela(404, YLISTA, [("", 6), ("Sprawdzić przed zamknięciem R-AUT", 62), ("Prawidłowo", 66), ("Wynik", 18), ("Data, podpis", 28)], [(q["nr"], q["co"], q["dobrze"], "", "") for q in ST["lista_RAUT"]], 1.8, 1.0, "UWAGI WYKONAWCZE — prefabrykacja R-AUT (P-332); sposób prób: Sterowanie strefy dziennej, rozdz. 5")
+    print("P4-13: niezawodność do y", round(y), "lista do y", round(yl))
     return r
 
 

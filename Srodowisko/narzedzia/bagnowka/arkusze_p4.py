@@ -92,24 +92,30 @@ def p01(m):
 
 
 # ================================================================= P4-02
-NUM = {"KA-1": (2940, -12940), "KA-2": (2790, -12020), "KA-3": (3090, -11420), "KA-4": (3140, -10800), "KA-5": (3060, -10270), "KA-6": (3080, -9790), "KD-1": (3560, -9520), "KK-1": (2900, -9290), "KB-1": (3830, -9300), "K-LOD": (4240, -9250), "KB-2": (5300, -9420), "KB-3": (5770, -9250),
+NUM = {"KA-1": (2940, -12940), "KA-2": (2790, -12020), "KA-3": (3090, -11420), "KA-4": (3140, -10800), "KA-5": (3060, -10270), "KA-6": (3080, -9790), "KD-1": (3560, -9520), "KK-1": (2900, -9290), "KB-1": (3830, -9300), "K-LOD": (4240, -9250), "KB-2": (5200, -9420), "KB-3": (5790, -9330),
        "KB-4": (6180, -9330), "ZS-0": (6600, -9300), "ZS-3": (7020, -9470), "ZS-1": (7760, -9380), "ZS-4": (8520, -9300), "KC-1": (4960, -11000), "KC-3": (4960, -12700), "KS-1": (5380, -12870), "PW-2": (3935, -7900), "PN-1": (4400, -7380), "PE-1": (5950, -8010)}
 
 
+def aktualny(m):
+    """P-332: rysunki po zatwierdzeniu spiżarni v7b (KB-2 100 cm, KB-3 18 cm z KL25)."""
+    m.pr["projekt"].update(data="2026-12-29", rewizja="P4.1")
+
+
 def p02(m):
+    aktualny(m)
     s = 25
     r = ark("P4-02", "Rzut zwymiarowany", "Cięcie +1,10; wymiary w cm w świetle wykończenia; układ bez zgód projektantów (otwór D4 80 cm, lodówka przed ścianą)", "1:25", m)
     plan(r, m, s, posadzki=True, bez=DEK + ("MEB-KRZ", "MEB-STOL"), pom={"1.11": (3905, -12250), "1.13": (4800, -8250)})
     W = r.wymiary
     W([-13185, -11820, -10120, -9455, -8975], 2060, s, "y", 2160)
     W([2180, 2380, 2620, 3340, 4340, 5820, 8820], -13990, s, "x", -13700, strona=-1)
-    W([2803, 3291, 3761, 4740, 5640, 5880, 6480, 6720, 7320, 7920, 9120, 9403], -9930, s, "x", -9615, strona=-1)
+    W([2803, 3291, 3761, 4700, 5700, 5880, 6480, 6720, 7320, 7920, 9120, 9403], -9930, s, "x", -9615, strona=-1)
     pw = b(m, "B-KC")
     W([2635, 3261, pw[0], pw[2], b(m, "K-HOKER2")[2], b(m, "J-STOL")[0]], -11430, s, "x")
     W([pw[1], pw[3], -9615], 4400, s, "y", 4558)
     W(sorted([-13185] + [m.el(f"K-HOKER{i}").xyz[1] for i in (1, 2, 3)] + [pw[3]]), 6330, s, "y", 6045, strona=-1)
-    W([3735, 4135, 5685, 6305], -8560, s, "x")
-    W([-9615, -8975, -8825, -7615, -7015], 5290, s, "y", strona=-1)
+    W([3735, 4235, 5705, 6305], -8560, s, "x")
+    W([-9615, -8975, -8825, -7515, -7015], 5290, s, "y", strona=-1)
     W([-9615, -8574], 9980, s, "y", strona=-1)
     W([b(m, "J-KRZ2")[3], -9615], 8560, s, "y", strona=-1)
     W([b(m, "J-STOL")[0], b(m, "J-STOL")[2]], -12360, s, "x", b(m, "J-STOL")[1], strona=-1)
@@ -130,7 +136,7 @@ def p02(m):
     r.linie(box(7020 - 210, -12900, 7020 + 210, -9616).boundary, "K-STREFA", linetype="KRESKOWA")
     r.tekst("wolny pas robota 42 cm", (7020, -12450), 1.9, s, "MC", "K-STREFA", rot=90, tlo=True)
     for t, p, kk in ((["O1 FIX 170 × 137"], (2300, -11500), [180]), (["O7 100 × 230"], (3900, -13560), [270, 250]), (["O6 HS 300 × 230"], (6900, -13560), [270]), (["T-0.2 żelbet (Z-8)"], (2600, -8900), [110, 120, 105, 130]), (["O11 — EI 30 (Z-5)"], (5140, -6900), [80, 90, 70]),
-                     (["KL26 h 110"], (3200, -13180), [60, 80, 100]), (["KL25"], (6600, -9620), [250, 270, 290]), (["bok z konglomeratu"], (5000, -10790), [70, 90, 110]), (["bieg schodów nad zabudową"], (8900, -9000), [60, 45, 30])):
+                     (["KL26 h 110"], (3200, -13180), [60, 80, 100]), (["KL25 h 110 i 117"], (5790, -9620), [250, 270, 290]), (["bok z konglomeratu"], (5000, -10790), [70, 90, 110]), (["bieg schodów nad zabudową"], (8900, -9000), [60, 45, 30])):
         r.opis(t, p, s, 1.8, "X-OPISY", 7, None, kier=kk, tlo=True, maxr=60)
     r.polnoc(364, 78, 5)
     r.podzialka(250, 58, 25, 3)
@@ -143,11 +149,12 @@ def p02(m):
 
 # ================================================================= P4-03
 def p03(m):
+    aktualny(m)
     s = 25
     r = ark("P4-03", "Wspólne rozwinięcie: kącik – lodówka – spiżarnia – piekarnik – schody", "Jedno lico frontów y −9,615; czerwone linie porządkują podziały; linie przerywane — otwieranie (wierzchołek przy zawiasach)", "1:25, 1:1", m)
     T = (0, 0)
-    _rozw(r, m, "N", T, s, pomy=(), opis_pkt=False, lancuch_pkt=False, otwieranie=True, tytul=False, dol=[0] + X(2803, 3282, 3761, 4740, 5640, 5880, 6480, 6720, 7320, 7920, 9120, 9403, 9540), gora=[[0] + X(3761, 6480, 9540)], piony=[[0, 100, 495, 890, 910, 1505, 2200, 2780, 2800]], rzedne=[],
-          numery=[("08", (890, 250)), ("09", (410, 2480)), ("09", (890, 1880)), ("11", (1340, 2480)), ("12", (1595, 1300)), ("13", (2400, 1500)), ("15", (3125, 1500)), ("14", (3545, 1750)), ("16", (3965, 750)), ("17", (4385, 600)), ("17", (4385, 1300)), ("18", (4985, 600)), ("19", (5585, 420)), ("19", (6100, 250))])
+    _rozw(r, m, "N", T, s, pomy=(), opis_pkt=False, lancuch_pkt=False, otwieranie=True, tytul=False, dol=[0] + X(2803, 3282, 3761, 4700, 5700, 5880, 6480, 6720, 7320, 7920, 9120, 9403, 9540), gora=[[0] + X(3761, 6480, 9540)], piony=[[0, 100, 495, 890, 910, 1505, 2200, 2780, 2800]], rzedne=[],
+          numery=[("08", (890, 250)), ("09", (410, 2480)), ("09", (890, 1880)), ("11", (1340, 2480)), ("12", (1595, 1300)), ("13", (2400, 1500)), ("13b", (3125, 1500)), ("14", (3545, 1750)), ("16", (3965, 750)), ("17", (4385, 600)), ("17", (4385, 1300)), ("18", (4985, 600)), ("19", (5585, 420)), ("19", (6100, 250))])
     for z, x1 in ((100, 6800), (910, 5700), (2200, 3845)):
         r.linia((-60, z), (x1, z), "A-OSIE", lineweight=35)
     for z, tt in ((100, "+0,10 cokół, jeden kolor"), (910, "+0,91 blat – frez – piekarnik"), (2200, "+2,20 wnęka – drzwi – klapa"), (2780, "+2,78 góra")):
@@ -161,7 +168,7 @@ def p03(m):
     wi = [["Granica materiałów", "x 6,48 — koniec kuchni i początek skosu. W P3 dąb zaczynał się przed piekarnikiem: słupek urządzenia wyglądał jak część schodów, a kaszmir kończył się przypadkowo na drzwiach"], ["Piekarnik w kaszmirze", "czarne szkło lodówki i piekarnika leży na jednym jasnym tle; dąb zostaje spokojną płaszczyzną schodów"],
           ["Dąb w kuchni", "wraca w trzech miejscach: wnęka na filiżanki, półki w przejściu, półwysep od hokerów"], ["Usłojenie", "pionowe, liście okleiny kolejno z jednego pakietu od ZS-0 do ZS-6; front nad i pod frezem z jednego arkusza"], ["Cokół", "ciemny greige na całej długości; bez kratki w innym kolorze"], ["Skos", "jedna prosta równoległa do biegu, listwa dębowa 8 cm zamyka krawędź"]]
     y = r.tabela(x, 386, [("Decyzja", 34), ("Uzasadnienie", w - 34)], wi, 2.1, 1.1, "KOMPOZYCJA")
-    wi = [["Piekarnik do sufitu, kaszmir", "jak na szkicu"], ["Wąski panel z włącznikiem", "24 cm, tablet na ścianie WC"], ["Stacja robota, otwór przy posadzce", "jak na szkicu, 60 cm"], ["Szafa gospodarcza", "jak na szkicu, 60 cm"], ["Legowisko w przyszłości", "jak na szkicu, 120 cm"], ["Mała końcówka", "stały klin 28 cm"], ["Ciągły skos i cokół", "jak na szkicu"]]
+    wi = [["Piekarnik do sufitu, kaszmir", "jak na szkicu"], ["Wąski panel z włącznikiem", "18 cm, między spiżarnią a piekarnikiem (KB-3); pod schodami gładki panel 24 cm; tablet na ścianie WC"], ["Stacja robota, otwór przy posadzce", "jak na szkicu, 60 cm"], ["Szafa gospodarcza", "jak na szkicu, 60 cm"], ["Legowisko w przyszłości", "jak na szkicu, 120 cm"], ["Mała końcówka", "stały klin 28 cm"], ["Ciągły skos i cokół", "jak na szkicu"]]
     y = r.tabela(x, y - 5, [("Szkic inwestora (od lewej)", 84), ("Projekt", w - 84)], wi, 2.1, 1.0, "ZGODNOŚĆ ZE SZKICEM")
     y = uwagi(r, x, y - 3, w, ["Kolor kaszmiru wybrać z próbki na miejscu, przy świetle 3000 K i dziennym: NCS S 2505-Y30R jest punktem wyjścia, nie zamówieniem."], 2.1) - 3
     DET = [("Frez chwytowy w froncie 19", [(affinity.scale(Polygon([(0, 0), (19, 0), (19, 20), (8, 20), (8, 40), (19, 40), (19, 60), (0, 60)]), -1, 1, origin=(9.5, 0)), DAB)], [("y", (0, 20, 40, 60), -8, 0, 1), ("x", (0, 11, 19), -8, 0, -1)], "linia +0,90: szuflady, garaż, szafy"),
@@ -279,7 +286,7 @@ def p05(m):
         otw = q.ar["otwory"]["D4"]["rect"]
         lic = 4789
         r.wymiary([v + D[0] for v in (lic, otw[2] - 15)], -8760, s, "x", -8840)
-        r.wymiary([v + D[0] for v in (4680, 4740, 5640, 5880)], -9760, s, "x", -9615, strona=-1)
+        r.wymiary([v + D[0] for v in (4680, 4700, 5700, 5880)], -9760, s, "x", -9615, strona=-1)
         r.wymiary([-9615, -8975, -8825], 3770 + D[0], s, "y", strona=1)
         for tt, p, kk in ((["półki gł. 20"], (5760, -9200), [60, 80]), (["lodówka"], (4230, -9330), [90])):
             r.opis(tt, (p[0] + D[0], p[1]), s, 1.9, "X-OPISY", 3, None, kier=kk, maxr=60, gr1=False, tlo=True)

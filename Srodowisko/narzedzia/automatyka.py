@@ -224,10 +224,7 @@ script:
               else:
                 - light.turn_on: ku1
                 - light.turn_on: ku4""", "light.turn_off: ku1\n          - light.turn_off: ku4"))      # KL26: styki równolegle na tych samych wejściach
-    t += wej(sp, "M-IO", 6, "KL26.k2 — wyłącz kuchnię", "kl26_k2", """    on_press:                                # Ku2, Ku3, Ku6 gasi ten sam styk podłączony do PWM1.IN6 — bez sieci
-      - light.turn_off: ku1
-      - light.turn_off: ku4
-""")
+    t += wej(sp, "M-IO", 6, "KL26.k2 — wyłącz kuchnię; przytrzymanie: taras i ogród", "kl26_k2", krotko_dlugo("light.turn_off: ku1\n          - light.turn_off: ku4", ev("ogrod")))      # P-332: krótko Ku2, Ku3, Ku6 gasi PWM1.IN6 bez sieci; długo kuchnia bez zmian, ogród przez HA → RG/IO1
     t += wej(sp, "M-IO", 7, "MW5 — obecność przy schodach", "mw5", extra="    device_class: occupancy\n")
     for n, c, l in ((8, "CZ3", ("sl1",)), (9, "CZ4", ("sp1", "sp2")), (10, "CZ5", ("pg1",))):
         t += wej(sp, "M-IO", n, f"{c} — obecność", c.lower(), ob(*l), "[delayed_off: 120s]" if c == "CZ5" else "[delayed_off: 1s]", "    device_class: occupancy\n")
@@ -514,7 +511,13 @@ def pwm1(P, sp):
                 - light.turn_on: {id: ku3, brightness: 0.3}
                 - homeassistant.event: {event: esphome.nastroj_jadalni, data: {stan: "on"}}
 """ + sciemnianie("ku2").split("light.toggle: ku2\n")[1].replace("{id}", "kl25_k2"))
-    t += wej(sp, "M-PWM", 6, "KL26.k2 — wyłącz kuchnię (24 V)", "kl26_k2", "    on_press:\n      - light.turn_off: ku2\n      - light.turn_off: ku3\n      - light.turn_off: ku6\n")
+    t += wej(sp, "M-PWM", 6, "KL26.k2 — wyłącz kuchnię (24 V)", "kl26_k2", """    on_multi_click:                          # tylko krótko; przytrzymanie steruje tarasem i ogrodem (IO1.DI06, P-332)
+      - timing: [ON for at most 0.5s, OFF for at least 0.1s]
+        then:
+          - light.turn_off: ku2
+          - light.turn_off: ku3
+          - light.turn_off: ku6
+""")
     t += wej(sp, "M-PWM", 4, "MW5 — schody", "mw5", """    on_press:                                # próg jasności ustawiony w czujniku; noc 22–6: 10 %, poza tym i bez zegara: 30 % (sceny E4B)
       - light.turn_on:
           id: j2
@@ -569,6 +572,7 @@ def sceny(m):
 
 
 OSLONY = {"N5": "cover.r_aut_io1_n5_zaluzja_fasadowa_przeszklenie_salonu", "N6": "cover.r_aut_io1_n6_karnisz_elektryczny_salonu", "N7": "cover.r_aut_io1_n7_zaluzja_fasadowa_przeszklenie_jadalni"}
+OGROD = "button.rg_io1_taras_kolacja_albo_wylacz"      # rg-io1_ogrod.yaml (pt2/ogrod_esphome.py)
 SHELLY = """// shelly_wylacz.js — wgrać do DIM1, DIM2, DIM3 (Shelly Pro Dimmer 2PM), włączyć „uruchom przy starcie”. Działa w urządzeniu, bez sieci i bez HA.
 // Wejścia w trybie „dim”: 1 impuls = przełącz, przytrzymanie = ściemnianie. Dwa impulsy = zawsze wyłącz (P-331).
 // Numer wejścia → numer lampy sprawdzić na urządzeniu. Funkcję dwukliku wbudowaną w Shelly, jeśli jest czynna, trzeba nadpisać tym skryptem.
@@ -606,6 +610,10 @@ def automatyzacje():
                                                                                     dict(action="cover.close_cover", target=dict(entity_id=OSLONY["N5"])), dict(action="cover.close_cover", target=dict(entity_id=OSLONY["N6"]))]),
                   dict(conditions=[dict(condition="trigger", id="relaks")], sequence=[dict(action="light.turn_on", target=dict(entity_id=e), data=dict(brightness_pct=v)) for e, v in
                        (("light.dim1_o1_s1", 45), ("light.dim2_o2_s2", 25), ("light.r_aut_pwm2_s3_karnisz_salonu", 35), ("light.r_aut_pwm2_s4_zabudowa_tv", 22))])])]),
+         dict(id="ogrod_z_klawisza_kl26", alias="KL26.2 długo: taras i ogród", mode="restart",
+              description="P-332. Decyzję Kolacja albo wyłącz podejmuje moduł RG/IO1 (rg-io1_ogrod.yaml). Bez HA to samo robi klawisz KL-T na tarasie.",
+              triggers=[dict(trigger="event", event_type="esphome.scena_dzienna", event_data=dict(scena="ogrod"))],
+              actions=[dict(action="button.press", target=dict(entity_id=OGROD))]),
          dict(id="podnies_n7_przy_drzwiach", alias="Drzwi tarasowe jadalni otwarte: podnieś żaluzję N7", mode="single",
               description="P-331. Zjazd przy otwartych drzwiach blokuje moduł R-AUT, bez udziału HA. Czujnik „zamknięte”: off = drzwi otwarte.",
               triggers=[dict(trigger="state", entity_id="binary_sensor.r_aut_io1_kt09_drzwi_tarasowe_jadalni_zamkniete_satel_styk_przekaznika", **{"from": "on", "to": "off", "for": "00:00:01"})],

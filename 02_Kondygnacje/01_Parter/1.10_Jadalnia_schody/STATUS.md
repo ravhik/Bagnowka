@@ -40,4 +40,5 @@
 - KL11 zostaje: od maskownicy zasłony do ramki jest 145 mm.
 - N7 nie zjeżdża przy otwartych drzwiach (KT09), a po ich otwarciu podnosi się sama (Home Assistant).
 - Program ESPHome napisany od nowa dla jednego modułu IO1; skompilowane IO1, PWM1 i PWM2.
+- Inwestor zatwierdził układ klawiszy i logikę (P-332). Przed zamknięciem prefabrykacji R-AUT obowiązuje lista czterech prób: rozdział 5 dokumentu niżej i P4-13.
 - Pełna tabela klawiszy, zamówienie i bilans żył: [Sterowanie strefy dziennej](03_instalacje/Sterowanie_strefy_dziennej.md). Działanie na prawdziwych modułach niesprawdzone.

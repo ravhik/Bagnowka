@@ -66,4 +66,5 @@ Każdy arkusz ma obok plik DWG.
 - KL24: ramka 4-krotna kaszmir, od lewej TH03, TS08, TP4.01 (światło), TP2.01 (osłony). Oś i wysokość całego zestawu bez zmian.
 - Żaluzja N5 nie zjeżdża przy otwartych drzwiach salonu: KT08 → INT-IORS → IO1.DI21.
 - Dwuklik k1 daje scenę Relaks, k2 scenę Film (przez Home Assistant).
+- KL24 ma dwa przewody Cat.6: C416 (światło) i C509 (osłony, 5 wolnych żył). Podświetlenia klawiszy nie ma (P-332).
 - Pełna tabela klawiszy, zamówienie i bilans żył: [Sterowanie strefy dziennej](../1.10_Jadalnia_schody/03_instalacje/Sterowanie_strefy_dziennej.md). Działanie na prawdziwych modułach niesprawdzone.

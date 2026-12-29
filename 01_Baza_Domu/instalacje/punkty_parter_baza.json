@@ -793,7 +793,7 @@
       1100,
       "k1→IO1.DI03; k2→IO1.DI04; k3→PWM2.IN1; k4→PWM2.IN2; k5→IO1.DI18; k6→IO1.DI19",
       "— (SELV 24 V z PS24)",
-      "C416",
+      "C416 + C509",
       "6 klawiszy na SZ4 od salonu, 150 mm od naroża przy jadalni, TP4.01/142 + TP2.01/142. K1 S1, K2 S2, K3 S3, K4 S4, K5/K6 N5+N6 otwórz/zamknij (długo: wszystkie)",
       "R-AUT",
       "S1 / P-331",
@@ -3342,7 +3342,7 @@
       "k1→IO1.DI05; k1→PWM1.IN3; k2→IO1.DI06; k2→PWM1.IN6 (k1 równolegle z KL25.k1)",
       "— (SELV 24 V z PS24)",
       "C465",
-      "Włącznik 2-klaw. przy drzwiach tarasowych O7 (strona klamki): k1 Gotowanie jak KL25.k1, k2 wyłącz kuchnię",
+      "Włącznik 2-klaw. przy drzwiach tarasowych O7 (strona klamki): k1 Gotowanie jak KL25.k1, k2 wyłącz kuchnię, długo: taras i ogród Kolacja albo wyłącz",
       "R-AUT",
       "P-231",
       "styki równolegle z KL25.k1; Cat.6"

@@ -126,6 +126,20 @@
           entity_id: light.r_aut_pwm2_s4_zabudowa_tv
         data:
           brightness_pct: 22
+- id: ogrod_z_klawisza_kl26
+  alias: 'KL26.2 długo: taras i ogród'
+  mode: restart
+  description: P-332. Decyzję Kolacja albo wyłącz podejmuje moduł RG/IO1 (rg-io1_ogrod.yaml).
+    Bez HA to samo robi klawisz KL-T na tarasie.
+  triggers:
+  - trigger: event
+    event_type: esphome.scena_dzienna
+    event_data:
+      scena: ogrod
+  actions:
+  - action: button.press
+    target:
+      entity_id: button.rg_io1_taras_kolacja_albo_wylacz
 - id: podnies_n7_przy_drzwiach
   alias: 'Drzwi tarasowe jadalni otwarte: podnieś żaluzję N7'
   mode: single

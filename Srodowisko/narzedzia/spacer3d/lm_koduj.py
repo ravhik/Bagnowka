@@ -126,7 +126,7 @@ def pakiet(pak):
 
 if __name__ == "__main__":
     smart.sprawdz(D["punkty"])
-    (B / "smart.json").write_text(json.dumps(dict(smart.D, punkty=smart.PKT), ensure_ascii=False), "utf8")
+    (B / "smart.json").write_text(json.dumps(dict(smart.D, punkty=smart.PKT, pola=smart.pola()), ensure_ascii=False), "utf8")
     if "smart" in sys.argv:                                                     # sama logika, bez map
         raise SystemExit
     SK = skala()

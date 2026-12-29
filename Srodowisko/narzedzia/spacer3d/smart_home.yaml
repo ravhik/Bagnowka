@@ -148,7 +148,7 @@ klawisze:
     8: {k: {n: "Osłony jadalni zamknij", osl: [N7, N8], kier: -1}}
   KL26:
     1: {k: {n: "Gotowanie", tog: [Ku1, Ku4, Ku2]}}
-    2: {k: {n: "Kuchnia zgaszona", ust: {Ku1: 0, Ku2: 0, Ku3: 0, Ku4: 0, Ku6: 0}}}
+    2: {k: {n: "Kuchnia zgaszona", ust: {Ku1: 0, Ku2: 0, Ku3: 0, Ku4: 0, Ku6: 0}}, d: {n: "Taras i ogród", txt: "scena Kolacja albo wyłączone"}}   # P-332
   KL13:
     1: {k: {n: "Światło przy wejściu i bramie", tog: [Gr1]}}
     2: {k: {n: "Tył stanowisk", tog: [Gr2]}}

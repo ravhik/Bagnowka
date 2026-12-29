@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Sterowanie strefy dziennej (P-331): kontrola 01_Baza_Domu/instalacje/sterowanie_dzienna.yaml z bazą punktów i modułami, tabele do arkuszy, dokument dla elektryka i stolarza.
+"""Sterowanie strefy dziennej (P-331, P-332): kontrola 01_Baza_Domu/instalacje/sterowanie_dzienna.yaml z bazą punktów i modułami, tabele do arkuszy, dokument dla elektryka i stolarza.
 
 SD-01 osprzęt tylko z listy, najwyżej 4 klawisze w puszce, krotność ramki = liczba modułów; SD-02 adresy = baza punktów i moduly_io;
 SD-03 moduły w ramce co 71 mm, ta sama ściana; SD-04 ramka poza zasłoną i maskownicą, ≥ 100 mm w bok od panelu HA1;
-SD-05 żyły: klawisze + wspólny ≤ 8 na Cat.6, powyżej 6 klawiszy w ramce dwa kable; SD-06 blokady KT08 i KT09 w module.
+SD-05 żyły: klawisze + wspólny + co najmniej 2 wolne ≤ 8 na Cat.6, powyżej 6 klawiszy w ramce dwa kable; SD-06 blokady KT08 i KT09 w module; SD-07 lista weryfikacyjna prefabrykacji kompletna;
+SD-08 bryła klawiszy w modelu (instalacje.yaml: par.moduly) = moduły z tego pliku.
 Użycie: sterowanie_dzienna.py → kontrola i zapis dokumentu; test: Srodowisko/testy/test_sterowanie_dzienna.py.
 """
 import json
@@ -90,13 +91,23 @@ def kontrola(S, P, I, A):
         if abs(x0 - h[2]) < 100 and y0 < h[3] + 100 + 100 and y1 > h[3] - 100 - 100:
             e.append((n, 'SD-04', 'pod panelem HA1'))
         w = [k for l in pt['kable'].values() for k in l]
-        if sorted(w) != sorted(K) or any(len(l) + 1 > 8 for l in pt['kable'].values()) or (len(K) > 6 and len(pt['kable']) < 2):
+        if sorted(w) != sorted(K) or any(len(l) + 1 + 2 > 8 for l in pt['kable'].values()) or (len(K) > 6 and len(pt['kable']) < 2):
             e.append((n, 'SD-05', 'rozkład żył'))
         if set(re.findall(r'C\d+', P[n][7])) != set(pt['kable']):
             e.append((n, 'SD-05', f'kable w bazie {P[n][7]}'))
     for kt, a in (('KT08', 'IO1.DI21'), ('KT09', 'IO1.DI22')):
         if wpis.get(a) != kt:
             e.append((kt, 'SD-06', f'{a}: {wpis.get(a)}'))
+    ID = {p['id']: p for p in I['punkty']}
+    for n, pt in S['punkty'].items():
+        p = ID[n]
+        dx, dy = {0: (1, 0), 90: (0, 1), 180: (-1, 0), 270: (0, -1)}[p['rot']]                 # w prawo, patrząc na ścianę
+        w = [[(m['poz'][0] - p['xy'][0]) * dx + (m['poz'][1] - p['xy'][1]) * dy, m['poz'][2] - p['z'], len(m.get('klawisze', {}))] for m in pt['moduly']]
+        if p.get('par', {}).get('moduly') != w:
+            e.append((n, 'SD-08', f'model {p.get("par", {}).get("moduly")}, dane {w}'))
+    L = S.get('lista_RAUT', [])
+    if [q['nr'] for q in L] != [1, 2, 3, 4] or not all(q.get(k) for q in L for k in ('co', 'jak', 'dobrze', 'zle')):
+        e.append(('R-AUT', 'SD-07', 'lista weryfikacyjna'))
     return e
 
 
@@ -144,6 +155,10 @@ def bilans(S):
         for c, k in pt['kable'].items():
             out.append((n, c, f'{k[0]}–{k[-1]}', len(k), len(k) + 1, 8 - len(k) - 1))
     return out
+
+
+def lista(S):
+    return tab(('Nr', 'Co sprawdzić', 'Jak', 'Wynik prawidłowy', 'Gdy jest inaczej'), [(q['nr'], q['co'], q['jak'], q['dobrze'], q['zle']) for q in S['lista_RAUT']])
 
 
 def rysuj_ramki(r, x, y, skala=5, punkty=None):
@@ -195,7 +210,7 @@ def dokument(S, P, A):
     z = A['karnisze']['K-O6']['zaslona']['do']
     x0 = ramka_mm(S['punkty']['KL11'])[0]
     y = ramka_mm(S['punkty']['KL10'])
-    t = f"""# Sterowanie strefy dziennej 1.09–1.11 (P-331)
+    t = f"""# Sterowanie strefy dziennej 1.09–1.11 (P-331, P-332)
 
 > Wygenerowano z `01_Baza_Domu/instalacje/sterowanie_dzienna.yaml` skryptem `sterowanie_dzienna.py`. Nie edytować ręcznie. Do sprawdzenia przez projektanta elektryka z uprawnieniami.
 
@@ -210,6 +225,7 @@ Do zamówienia:
 - Pod panelem HA1 nie ma żadnych klawiszy.
 - Niedozwolone: {', '.join(O['zakaz'])}.
 - Puszka {O['puszka']}. Złącza: {O['zlacza']}.
+- Podświetlenie klawiszy: {O['podswietlenie']}.
 - Karta przycisku podaje 10 A i 250 V, a nie podaje najmniejszego prądu styku. Przy wejściach 24 V o prądzie kilku mA zapytać producenta albo zrobić próbę na jednej sztuce przed zakupem reszty.
 
 ## 2. Klawisze i adresy w R-AUT
@@ -218,9 +234,11 @@ Krótko: {S['gesty']['krotko']}. Długo: {S['gesty']['dlugo']}. Dwuklik: {S['ges
 
 {tab(('Punkt', 'Klawisz', 'Położenie', 'Krótko', 'Długo', 'Dwuklik', 'Wejście', 'Wyjście'), wiersze(S))}
 - Ten sam klawisz w różnych miejscach działa identycznie, bo jego styki są połączone równolegle na zaciskach w R-AUT.
-- Bez Home Assistant i sieci LAN nie działają tylko: sceny Kolacja i Relaks, dołączenie J1 do Nastroju, pełna scena Film oraz długie naciśnięcie KL26.2 (ogród). Program części ogrodowej nie jest jeszcze napisany (P-302).
-- „Wszystko wył.” gasi lampy ściemniane dwoma impulsami na wejściu ściemniacza Shelly. Wymaga to małego skryptu w Shelly (`shelly_wylacz.js`), który działa bez sieci. Sprawdzić na stole przed montażem.
-- Linia J4 wchodzi do trzech modułów. Przed montażem sprawdzić, czy wejścia IO1, PWM1 i PWM2 mogą mieć wspólny styk. Jeśli nie, dać w R-AUT przekaźnik sprzęgający 24 V z trzema stykami.
+- Bez Home Assistant i sieci LAN nie działają tylko: sceny Kolacja i Relaks, dołączenie J1 do Nastroju, pełna scena Film oraz długie naciśnięcie KL26.2 (ogród). Wtedy ogród włącza klawisz KL-T na tarasie.
+- KL26.2 długo: moduł IO1 wysyła zdarzenie do Home Assistant, a ten naciska przycisk w module RG/IO1. Gdy świeci taras (kinkiety, stół albo pergola), gaśnie taras i ogród. W przeciwnym razie włącza się Kolacja. Drzewa świecące same od zmierzchu nie blokują Kolacji. Program: `rg-io1_ogrod.yaml`.
+- KL25, górny moduł, lewa kołyska: Wietrzenie 30 min / koniec (decyzja inwestora 29.12.2026).
+- „Wszystko wył.” gasi lampy ściemniane dwoma impulsami na wejściu ściemniacza Shelly. Wymaga to małego skryptu w Shelly (`shelly_wylacz.js`), który działa bez sieci. Sprawdzenie: rozdział 5, punkt 1.
+- Linie J4, Gotowanie i KL26.2 wchodzą do kilku modułów. Sprawdzenie: rozdział 5, punkty 2 i 3.
 
 ### Blokady osłon
 
@@ -234,7 +252,7 @@ Styk kontaktronu nie jest wpięty szeregowo w przekaźnik kierunku: przy otwarci
 - **IE-1.10, KL11:** zostaje. Zasłona K-O6 kończy się na X {z}, ramka zaczyna się na X {x0}, więc jest {x0 - z} mm odstępu. Zmienia się tylko mechanizm.
 - **IE-1.09, KL24:** zostaje. Światło bliżej sofy, osłony bliżej jadalni.
 - **IE-1.11, KL25:** zostaje na osi X 5790, dochodzi drugi moduł na +1171.
-- **IE-1.11, KL26:** bez zmian.
+- **IE-1.11, KL26:** miejsce bez zmian, długie naciśnięcie k2 steruje tarasem i ogrodem.
 
 ### Wytyczne dla stolarza, panel KB-3
 
@@ -245,11 +263,17 @@ Styk kontaktronu nie jest wpięty szeregowo w przekaźnik kierunku: przy otwarci
 {tab(('Punkt', 'Kabel U/UTP Cat.6', 'Klawisze', 'Styki', 'Żyły ze wspólną', 'Wolne żyły'), bilans(S))}
 - Klawiszy razem {sum(len(klawisze(p)) for p in S['punkty'].values())}, zajętych wejść {len(uz)}: IO1 {sum(a.startswith('IO1') for a in uz)}, PWM1 {sum(a.startswith('PWM1') for a in uz)}, PWM2 {sum(a.startswith('PWM2') for a in uz)}.
 - Cały moduł IO1: 20 z 32 wejść i 24 z 32 wyjść, tyle samo co przed zmianą. PWM1: 6 z 8 wejść. PWM2: 3 z 8 wejść.
-- Nowe kable: C507 (KL10, ok. 18 m) i C508 (KL25, ok. 12 m). YTKSY nie jest potrzebny.
+- Nowe kable: C507 (KL10, ok. 18 m), C508 (KL25, ok. 12 m) i C509 (KL24, ok. 24 m). YTKSY nie jest potrzebny.
 - TS09, TS08 i TH03 mają własne kable (C428, C074, C285) i nie zajmują żył klawiszy.
-- Każdy kabel ma własną żyłę wspólną. Biegunowość wspólnego przewodu (+24 V albo GND modułu) ustalić według karty dostarczonej płytki boneIO. Liczba żył jest w obu przypadkach taka sama.
+- Każdy kabel ma własną żyłę wspólną. Biegunowość ustala się na dostarczonej płytce: rozdział 5, punkt 2. Liczba żył się nie zmienia.
 - KT08 zajmuje ósmy, ostatni przekaźnik modułu INT-IORS w kasecie 1.14.
-"""
+
+## 5. Lista weryfikacyjna prefabrykacji R-AUT
+
+Uwagi wykonawcze (P-332). Wszystkie cztery punkty muszą mieć wynik, zanim rozdzielnica opuści warsztat. Wpisuje i podpisuje wykonawca.
+
+{lista(S)}
+{tab(('Nr', 'Wynik', 'Data', 'Podpis'), [(q['nr'], '', '', '') for q in S['lista_RAUT']])}"""
     return t
 
 

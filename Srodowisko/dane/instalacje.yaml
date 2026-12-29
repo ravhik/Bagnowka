@@ -10,7 +10,7 @@ punkty:
   z: 1100
   rot: 270
   mont: sciana
-  par: {klaw: 8}
+  par: {klaw: 8, mat: OSP_KASZMIR, moduly: [[-107, 0, 0], [-36, 0, 4], [35, 0, 4]]}
   opis: "8 klawiszy przy wejściu z holu, 2 × TP4.01/142 w ramce 3-krotnej z TS09. Światło: k1 J4 (długo: wszystko wył., dwuklik: J2 stopnie), k2 J1, k3 S1, k4 S2. Osłony: k5/k6 salon N5+N6, k7/k8 jadalnia N7+N8 (długo: wszystkie)"
   rozdz: R-AUT
   obwod: — (SELV 24 V z PS24)
@@ -28,7 +28,7 @@ punkty:
   z: 1100
   rot: 180
   mont: sciana
-  par: {klaw: 4}
+  par: {klaw: 4, mat: OSP_KASZMIR, moduly: [[0, 0, 4]]}
   opis: "4 klawisze TP4.01/142 na filarku przy tarasie: k1 J1, k2 J3, k3/k4 N7+N8 otwórz / zamknij (długo: wszystkie). 145 mm od zasłony"
   rozdz: R-AUT
   obwod: — (SELV 24 V z PS24)
@@ -46,11 +46,11 @@ punkty:
   z: 1100
   rot: 90
   mont: sciana
-  par: {klaw: 6}
+  par: {klaw: 6, mat: OSP_KASZMIR, moduly: [[-178, 0, 0], [-107, 0, 0], [-36, 0, 4], [35, 0, 2]]}
   opis: "6 klawiszy na SZ4 od salonu, 150 mm od naroża przy jadalni, TP4.01/142 + TP2.01/142. K1 S1, K2 S2, K3 S3, K4 S4, K5/K6 N5+N6 otwórz/zamknij (długo: wszystkie)"
   rozdz: R-AUT
   obwod: — (SELV 24 V z PS24)
-  kabel: C416
+  kabel: C416 + C509
   przewod: U/UTP Cat.6
   od: R-AUT
   dl_m: '24'
@@ -64,7 +64,7 @@ punkty:
   z: 1100
   rot: 0
   mont: sciana
-  par: {klaw: 8, mat: OSP_KASZMIR, kolumny: 1}
+  par: {klaw: 8, mat: OSP_KASZMIR, moduly: [[0, 71, 4], [0, 0, 4]]}
   opis: "8 klawiszy w stałym panelu KB-3 (18 cm, między spiżarnią a piekarnikiem), 2 × TP4.01/142 w ramce pionowej, osie +1100 i +1171. Światło: k1 Gotowanie, k2 Nastrój, k3 J4 (długo: wszystko wył.), k4 J1. Wyżej: k5/k6 Wietrzenie start / koniec, k7/k8 N7+N8 otwórz / zamknij (długo: wszystkie)"
   rozdz: R-AUT
   obwod: — (SELV 24 V z PS24)
@@ -440,6 +440,7 @@ punkty:
   z: 1100
   rot: 90
   mont: sciana
+  par: {mat: OSP_KASZMIR}
   opis: "Czujnik temperatury w puszce pod zaślepką ze szczelinami, bez pokrętła i nastawy na miejscu, ściana zachodnia salonu, LS01.Z1"
   rozdz: LS01
   obwod: — (24 V z LS)
@@ -457,6 +458,7 @@ punkty:
   z: 1100
   rot: 270
   mont: sciana
+  par: {mat: OSP_KASZMIR}
   opis: "Czujnik temperatury w puszce pod zaślepką ze szczelinami, bez pokrętła i nastawy na miejscu, nad KL10, LS01.Z2 i Z3"
   rozdz: LS01
   obwod: — (24 V z LS)
@@ -474,6 +476,7 @@ punkty:
   z: 1100
   rot: 90
   mont: sciana
+  par: {mat: OSP_KASZMIR}
   opis: Czujnik CO₂/RH/T (Modbus RTU) na ścianie zach., nad końcem sofy
   rozdz: RG
   obwod: —
@@ -798,8 +801,8 @@ punkty:
   z: 1100
   rot: 180
   mont: sciana
-  par: {klaw: 2}
-  opis: "Włącznik 2-klaw. przy drzwiach tarasowych O7 (strona klamki): k1 Gotowanie jak KL25.k1, k2 wyłącz kuchnię"
+  par: {klaw: 2, mat: OSP_KASZMIR, moduly: [[0, 0, 2]]}
+  opis: "Włącznik 2-klaw. przy drzwiach tarasowych O7 (strona klamki): k1 Gotowanie jak KL25.k1, k2 wyłącz kuchnię, długo: taras i ogród Kolacja albo wyłącz"
   rozdz: R-AUT
   obwod: — (SELV 24 V z PS24)
   kabel: C465 (nowy)

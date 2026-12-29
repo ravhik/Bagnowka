@@ -266,10 +266,12 @@ binary_sensor:
         input: true
       inverted: true
     filters: [delayed_on: 20ms, delayed_off: 20ms]
-    on_press:
-      - light.turn_off: ku2
-      - light.turn_off: ku3
-      - light.turn_off: ku6
+    on_multi_click:                          # tylko krótko; przytrzymanie steruje tarasem i ogrodem (IO1.DI06, P-332)
+      - timing: [ON for at most 0.5s, OFF for at least 0.1s]
+        then:
+          - light.turn_off: ku2
+          - light.turn_off: ku3
+          - light.turn_off: ku6
   - platform: gpio
     name: "MW5 — schody"
     id: mw5

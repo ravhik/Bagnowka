@@ -1,0 +1,223 @@
+# rg-io1_ogrod.yaml — WYGENEROWANE (Srodowisko/narzedzia/pt2/ogrod_esphome.py) z teren_ogrod.yaml. Nie edytować ręcznie.
+# Część modułu RG/IO1. Zmierzch, ruch PIR09, brama, gaszenie przy uzbrojeniu alarmu, woda i garaż nie są jeszcze napisane.
+# RG/IO1: światło ogrodu, klawisz KL-T, przycisk dla KL26.2 (P-332)
+# Sprzęt: boneIO ESP 32x10A, płytka v0.7; mapa zacisków i paczki z boneio-32x10_switches_v0_7.yaml (packages-v2.1.0). Wersję płytki sprawdzić na dostarczonym urządzeniu.
+substitutions:
+  name: rg-io1
+  friendly_name: RG IO1
+  serial_prefix: esp
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  on_boot:
+    - priority: 1001
+      then:
+        - lambda: |-
+            gpio_reset_pin((gpio_num_t)14);
+            gpio_reset_pin((gpio_num_t)15);
+
+esp32:
+  board: nodemcu-32s
+  framework:
+    type: esp-idf
+
+ethernet:
+  id: eth
+  type: LAN8720
+  mdc_pin: GPIO23
+  mdio_pin: GPIO18
+  clk:
+    pin: GPIO0
+    mode: CLK_EXT_IN
+  phy_addr: 1
+  power_pin: GPIO16
+
+packages:
+  boneio:
+    url: https://github.com/boneIO-eu/esphome
+    ref: packages-v2.1.0
+    files:
+      - packages/devices/buzzer.yaml
+      - packages/devices/serial_no.yaml
+      - packages/devices_v0_7/display.yaml
+      - packages/devices_v0_7/i2c.yaml
+      - packages/devices_v0_7-v0_9/ina219.yaml
+      - packages/devices_v0_7-v0_9/lm75b.yaml
+      - packages/devices_v0_7-v0_9/pcf.yaml
+      - packages/boards/output/out05_06.yaml
+      - packages/boards/output/out13_14.yaml
+      - packages/boards/output/out15_16.yaml
+      - packages/boards/output/out17_18.yaml
+      - packages/boards/output/out19_20.yaml
+
+logger:
+api:
+  reboot_timeout: 0s                        # sterowanie lokalne działa bez Home Assistant i bez sieci
+  encryption:
+    key: !secret api_key_rg_io1
+ota:
+  - platform: esphome
+    password: !secret ota_rg_io1
+time:
+  - platform: homeassistant
+    id: czas
+    timezone: Europe/Warsaw
+    on_time:                                 # taras i drzewa gasną najpóźniej o 1:00 (P-302)
+      - seconds: 0
+        minutes: 0
+        hours: 1
+        then:
+          - script.execute: ogrod_wylacz
+
+light:
+  - platform: binary                       # DO05
+    name: "DRO — drzewa w ogrodzie, szklarnia, punkt w chodniku"
+    id: dro
+    output: out_05
+    restore_mode: ALWAYS_OFF
+  - platform: binary                       # DO06
+    name: "PG2 — reflektory stołu"
+    id: pg2
+    output: out_06
+    restore_mode: ALWAYS_OFF
+  - platform: binary                       # DO13
+    name: "PG1 — LED pergoli, belka od domu"
+    id: pg1
+    output: out_13
+    restore_mode: ALWAYS_OFF
+  - platform: binary                       # DO14
+    name: "PG3 — LED pergoli, belka od ogrodu"
+    id: pg3
+    output: out_14
+    restore_mode: ALWAYS_OFF
+  - platform: binary                       # DO15
+    name: "LB — LED nad bramą garażową"
+    id: lb
+    output: out_15
+    restore_mode: ALWAYS_OFF
+  - platform: binary                       # DO16
+    name: "LW — LED we wnęce wejściowej"
+    id: lw
+    output: out_16
+    restore_mode: ALWAYS_OFF
+  - platform: binary                       # DO17
+    name: "DOJ — dojście i chodnik"
+    id: doj
+    output: out_17
+    restore_mode: ALWAYS_OFF
+  - platform: binary                       # DO18
+    name: "DRF — graby i świdośliwa od frontu"
+    id: drf
+    output: out_18
+    restore_mode: ALWAYS_OFF
+  - platform: binary                       # DO19
+    name: "EL — kinkiety od ogrodu"
+    id: el
+    output: out_19
+    restore_mode: ALWAYS_OFF
+  - platform: binary                       # DO20
+    name: "ELW — kinkiety na ścianie wsch."
+    id: elw
+    output: out_20
+    restore_mode: ALWAYS_OFF
+
+script:
+  - id: ogrod_kolacja
+    then:
+      - light.turn_on: lw
+      - light.turn_on: el
+      - light.turn_on: dro
+      - light.turn_on: pg2
+      - light.turn_on: pg1
+  - id: ogrod_ogrod
+    then:
+      - light.turn_on: dro
+  - id: ogrod_przyjecie
+    then:
+      - light.turn_on: lw
+      - light.turn_on: doj
+      - light.turn_on: drf
+      - light.turn_on: el
+      - light.turn_on: elw
+      - light.turn_on: dro
+      - light.turn_on: pg2
+      - light.turn_on: pg1
+      - light.turn_on: pg3
+  - id: ogrod_wylacz
+    then:
+      - light.turn_off: el
+      - light.turn_off: dro
+      - light.turn_off: pg2
+      - light.turn_off: pg1
+      - light.turn_off: pg3
+  - id: ogrod_przelacz                       # KL26.2 długo; DRO świeci samo od zmierzchu, więc nie decyduje
+    then:
+      - if:
+          condition:
+            or:
+              - light.is_on: el
+              - light.is_on: pg2
+              - light.is_on: pg1
+              - light.is_on: pg3
+          then:
+            - script.execute: ogrod_wylacz
+          else:
+            - script.execute: ogrod_kolacja
+
+button:
+  - platform: template
+    name: "Taras: Kolacja albo wyłącz"       # naciska Home Assistant po KL26.2 długo; także z tabletu
+    id: taras_przelacz
+    on_press:
+      - script.execute: ogrod_przelacz
+
+binary_sensor:
+  - platform: gpio
+    name: "KL-T — Kolacja"
+    id: klt_kolacja
+    pin:
+      pcf8574: pcf_inputs_1to14
+      number: 11
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    on_press:
+      - script.execute: ogrod_kolacja
+  - platform: gpio
+    name: "KL-T — Ogród"
+    id: klt_ogrod
+    pin:
+      pcf8574: pcf_inputs_1to14
+      number: 12
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    on_press:
+      - script.execute: ogrod_ogrod
+  - platform: gpio
+    name: "KL-T — Przyjęcie"
+    id: klt_przyjecie
+    pin:
+      pcf8574: pcf_inputs_1to14
+      number: 13
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    on_press:
+      - script.execute: ogrod_przyjecie
+  - platform: gpio
+    name: "KL-T — wyłącz"
+    id: klt_wylacz
+    pin:
+      pcf8574: pcf_inputs_1to14
+      number: 14
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    on_press:
+      - script.execute: ogrod_wylacz

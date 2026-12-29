@@ -465,7 +465,16 @@ def lan(**_):
 
 
 @ob("EL-KL")
-def klawisze(klaw=2, mat="OSPRZET", kolumny=None, **_):
+def klawisze(klaw=2, mat="OSPRZET", kolumny=None, moduly=None, **_):
+    """moduly: [[dx, dz, liczba klawiszy], …] względem punktu; 0 = pole czujnika, który ma własny punkt (P-332)."""
+    if moduly:
+        xs, zs = [q[0] for q in moduly], [q[1] for q in moduly]
+        cz = [pudlo(min(xs) - 45, max(xs) + 45, -8.4, 0, min(zs) - 45, max(zs) + 45, mat, r=3, nazwa="ramka")]
+        for dx, dz, n in moduly:
+            wr = max(1, n // 2)
+            b = 55 / wr
+            cz += [pudlo(dx - 27.5 + (i // wr) * 27.5 + .5, dx + (i // wr) * 27.5 - .5, -12, -7, dz + 27.5 - (i % wr + 1) * b + .5, dz + 27.5 - (i % wr) * b - .5, mat, r=1.5, nazwa="klawisz", plan=False) for i in range(n)]
+        return cz
     r, _x = _ramka55(1, mat=mat)
     kol = kolumny or (2 if klaw > 1 else 1)
     wr = math.ceil(klaw / kol)
@@ -502,9 +511,9 @@ def puszka3f(**_):
 
 
 @ob("EL-CZUJNIK")
-def czujnik(**_):
-    r, _x = _ramka55(1)
-    return [r, pudlo(-27.5, 27.5, -14.8, -7, -27.5, 27.5, "OSPRZET", r=2, plan=False)] + [pudlo(-18, 18, -15, -14.6, z, z + 1.6, "SZARY", plan=False) for z in range(-14, 16, 5)]
+def czujnik(mat="OSPRZET", **_):
+    r, _x = _ramka55(1, mat=mat)
+    return [r, pudlo(-27.5, 27.5, -14.8, -7, -27.5, 27.5, mat, r=2, plan=False)] + [pudlo(-18, 18, -15, -14.6, z, z + 1.6, "SZARY", plan=False) for z in range(-14, 16, 5)]
 
 
 @ob("EL-PIR")

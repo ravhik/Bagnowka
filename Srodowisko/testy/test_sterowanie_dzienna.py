@@ -44,6 +44,35 @@ class Sterowanie(unittest.TestCase):
     def test_jeden_kabel(self):
         self.blad('SD-05', lambda s, *_: s['punkty']['KL25'].update(kable={'C417': [f'k{i}' for i in range(1, 9)]}))
 
+    def test_zapas_zyl(self):
+        """P-332: sześć klawiszy na jednym Cat.6 zostawiało jedną wolną żyłę."""
+        def f(s, p, *_):
+            s['punkty']['KL24'].update(kable={'C416': [f'k{i}' for i in range(1, 7)]})
+            p['KL24'][7] = 'C416'
+        self.blad('SD-05', f)
+
+    def test_bryla(self):
+        self.blad('SD-08', lambda s, p, i, a: next(q for q in i['punkty'] if q['id'] == 'KL25')['par']['moduly'].pop())
+
+    def test_lista(self):
+        self.blad('SD-07', lambda s, *_: s['lista_RAUT'].pop())
+
+    def test_ogrod_z_klawisza(self):
+        """P-332: KL26.2 długo nie gasi kuchni, zdarzenie trafia do RG/IO1, a drzewa świecące od zmierzchu nie blokują Kolacji."""
+        import ogrod_esphome as G
+        K = D.ROOT / '02_Kondygnacje/01_Parter/1.10_Jadalnia_schody/03_instalacje/SmartHome_ESPHome'
+        for f in ('r-aut-io1.yaml', 'r-aut-pwm1.yaml'):
+            t = (K / f).read_text('utf8').split('    id: kl26_k2\n')[1].split('  - platform:')[0]
+            self.assertNotIn('on_press', t)
+            self.assertIn('light.turn_off: ku', t.split('at least 0.6s')[0])
+            self.assertEqual('scena: ogrod' in t, 'io1' in f)
+        a = (K / 'ha_automatyzacje.yaml').read_text('utf8')
+        self.assertIn('scena: ogrod', a)
+        self.assertIn(G.PRZYCISK, a)
+        self.assertEqual(G.kontrola(), [])
+        s = G.dane()
+        self.assertFalse(set(s['w_domu']['gasi_gdy']) & set(s['samo']['grupy']))
+
     def test_blokada(self):
         self.blad('SD-06', lambda s, p, i, a: i['moduly_io'][0].update(assign=i['moduly_io'][0]['assign'].replace('DI21 KT08', 'DI21 —')))
 

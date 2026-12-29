@@ -133,7 +133,7 @@ elektryka:
     ruch:      {grupy: [LW, DOJ], czujka: PIR09, wejscie: RG/IO1.DI15, kiedy: "22:30–świt; każdy kolejny ruch podtrzymuje światło, gaśnie 3 min po ostatnim"}
     brama:     {grupy: [LB, LW, DOJ], wejscie: RG/IO1.DI04, kiedy: "22:30–świt; brama wjazdowa otwarta, gaśnie 3 min po zamknięciu"}
     KL-T:      {Kolacja: [LW, EL, DRO, PG2, PG1], Ogród: [DRO], Przyjęcie: [LW, DOJ, DRF, EL, ELW, DRO, PG2, PG1, PG3], wyłącz: [EL, DRO, PG2, PG1, PG3]}
-    w_domu:    {klawisz: KL26.k2, jak: "długie przytrzymanie przy drzwiach O7: Kolacja albo wyłącz ogród", droga: "przez HA; bez HA działa KL-T"}
+    w_domu:    {klawisz: KL26.k2, jak: "długie przytrzymanie przy drzwiach O7: Kolacja albo wyłącz ogród", gasi_gdy: [EL, PG2, PG1, PG3], droga: "IO1.DI06 → HA → przycisk w RG/IO1; bez HA działa KL-T", program: "P-332: 02_Kondygnacje/03_Zewnetrze/03_instalacje/SmartHome_ESPHome/rg-io1_ogrod.yaml"}   # DRO świeci samo od zmierzchu, dlatego nie decyduje o gaszeniu
     wylaczenie: "taras i drzewa gasną najpóźniej o 1:00 oraz przy uzbrojeniu alarmu; światło wejścia działa dalej"
     alarm:     "włamanie: HA włącza wszystkie grupy"
   pergola:     # P-304: dach, rolety i promiennik mają własne sterowanie, boneIO ich nie obsługuje

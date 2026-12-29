@@ -529,7 +529,7 @@ binary_sensor:
           - light.turn_off: ku1
           - light.turn_off: ku4
   - platform: gpio
-    name: "KL26.k2 — wyłącz kuchnię"
+    name: "KL26.k2 — wyłącz kuchnię; przytrzymanie: taras i ogród"
     id: kl26_k2
     pin:
       pcf8574: pcf_inputs_1to14
@@ -538,9 +538,14 @@ binary_sensor:
         input: true
       inverted: true
     filters: [delayed_on: 20ms, delayed_off: 20ms]
-    on_press:                                # Ku2, Ku3, Ku6 gasi ten sam styk podłączony do PWM1.IN6 — bez sieci
-      - light.turn_off: ku1
-      - light.turn_off: ku4
+    on_multi_click:
+      - timing: [ON for at most 0.5s, OFF for at least 0.1s]
+        then:
+          - light.turn_off: ku1
+          - light.turn_off: ku4
+      - timing: [ON for at least 0.6s]
+        then:
+          - homeassistant.event: {event: esphome.scena_dzienna, data: {scena: ogrod}}
   - platform: gpio
     name: "MW5 — obecność przy schodach"
     id: mw5

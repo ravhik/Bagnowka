@@ -1,6 +1,6 @@
 # Weryfikacja projektu i miejsca do podpisu
 
-28.12.2026 · Dom Bagnówka · Wydanie PT03 „do uzgodnień”
+29.12.2026 · Dom Bagnówka · Wydanie PT03 „do uzgodnień”
 
 **Wynik.** Inwestor zaakceptował wszystkie 22 pomieszczenia i ogród. Projekt można przekazać projektantom branżowym. Otwory i pozostałe branże oceniono według projektu konstrukcji i obliczeń. Trzy kolizje pod posadzką usunięto. Nie wolno z niego jeszcze budować: brakuje podpisów osób z uprawnieniami. Ocena poniżej jest oceną projektową i podpisów nie zastępuje.
 
@@ -23,6 +23,7 @@
 | P-284…P-287 | LED w cokołach i miejscach bez potrzeby | Usunięte. Spis LED z miejscami zasilaczy, podświetlona wnęka pod kominkiem |
 | P-288…P-299 | Czujka salonu przy kominku nie widziała okna, światło gasło po czasie | Czujka na ścianie kominka patrzy na okno tarasowe. Czujniki obecności trzymają światło, dopóki ktoś jest. Dym w sypialniach i gabinecie, ukryte syreny, jeden manipulator |
 | P-300…P-314 | Kamery, światło i woda w ogrodzie niedopięte | Kamery na wszystkie okna w ścianach. Zbiornik 5 m³ dopełniany ze studni, 6 sekcji, zraszacze poza nawierzchniami |
+| P-331, P-332 | Klawisze strefy dziennej bez pełnej logiki | Układ zatwierdzony przez inwestora. KL24 z drugim przewodem Cat.6, KL26.2 włącza ogród, lista czterech prób przed zamknięciem R-AUT |
 
 ## 2. Zwykły dzień rodziny
 
@@ -44,7 +45,7 @@ Sprawdzono gniazda, włączniki i sceny dla pięciu osób na podstawie tabel pun
 |---|---|---|
 | Konstrukcja | Przeprojektowania nie wymaga. Otwory S1, S2 i S3 dostają dozbrojenie, pozostałe mieszczą się między prętami. Rury leżą nad ławami. Siłownia wykorzystuje ok. 42 % nośności stropu, jętki pod kanałami ok. 35 % | Okno kuchni O1 przesunięte o 10 cm skraca trzpień T-0.8. To zmiana projektu konstrukcji (K-10) |
 | Elektryka | Bilans 22 kW obejmuje klimatyzację. Po zrzutach zostaje 28,8 / 28,9 / 29,3 A na fazę przy limicie 32 A. Pompa ciepła: 8 A bez grzałki, C16 wystarcza | Grzałka pompy zostaje odłączona. Dobór aparatów i pętle zwarcia sprawdza elektryk |
-| Smart Home | Rezerwa wyjść modułów co najmniej 20 %, miejsca w szafach 30 % (P-285). Alarm mieści się w akumulatorze 17 Ah i zasilaczu 2 A. Czujnik wiatru WS02: osobny styk NC dla każdej szafy | Programy boneIO i Home Assistant nie są jeszcze napisane. Próba czujnika obecności przed zakupem kompletu |
+| Smart Home | Rezerwa wyjść modułów co najmniej 20 %, miejsca w szafach 30 % (P-285). Alarm mieści się w akumulatorze 17 Ah i zasilaczu 2 A. Czujnik wiatru WS02: osobny styk NC dla każdej szafy | Programy strefy dziennej, holu 1.02, gabinetu i światła ogrodu są napisane i sprawdzone tylko kompilacją albo walidacją. Pozostałych programów jeszcze nie ma. Próba czujnika obecności przed zakupem kompletu |
 | Ogrzewanie i chłodzenie | Moc podłogi pokrywa straty poza 1.05 i 1.08, co inwestor przyjął | Obliczenia końcowe po wyborze posadzek |
 | Woda i kanalizacja | Wszystkie rury mają spadek i mieszczą się między ławą a wieńcem. Dno wylotu −1,30 | Poziom wlotu zbiornika szczelnego i kołnierze przeciw wodzie gruntowej |
 | Wentylacja | Bilans 505/505 m³/h. Szacowany opór najdłuższej drogi: nawiew ok. 90 Pa, wywiew ok. 130 Pa, bez tłumików | Dostawca potwierdza punkt pracy Q600, hałas i nastawy |
@@ -72,6 +73,7 @@ Obliczenia są sprawdzające i uproszczone. Założono strop wolnopodparty i si�
 | Architekt PB | Okna O1, O8, O9, O11, rezygnacja z O10c i doświetlenie pokoju 2.04, wyrzutnie na dachu | F-1.11, F-2.01, F-2.04, F-2.06 | przed zamówieniem okien |
 | Projektant sanitarny | Ogrzewanie, woda, kanalizacja, wentylacja, klimatyzacja | CO, IS, IS-K1…K6 | przed rurami i wylewką |
 | Projektant elektryk | Rozdzielnice, obwody, ochrona, strefy mokre, sauna | IE, IE-1.14, tabele T1 i PD10 | przed układaniem kabli |
+| Prefabrykator R-AUT | Cztery próby: Shelly, polaryzacja wejść, wspólne styki, prąd styku (P-332) | P4-13, Sterowanie strefy dziennej rozdz. 5 | przed wysyłką szafy |
 | Rzeczoznawca ppoż. | O11, wyłącznik prądu, PV i magazyn energii | F-1.15, F-1.13 | przed zamówieniem okien i PV |
 | Kominiarz | Wkład, komin Ø150, powietrze do spalania | F-1.09_02, OT-1 | przed zamówieniem wkładu |
 

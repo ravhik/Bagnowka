@@ -389,18 +389,20 @@ def sufit_i_osprzet(M, pora):
         RS.walec(k, (x, y), 50, H - 45, H, M["biel"], seg=32)
     RS.walec("N109", (12300, -15060), 110, H - 8, H, M["biel"], seg=48)
     x, y, z = P["KL24"]
-    RS.box("KL24", (x,y-85,z-45,x+7,y+85,z+45), M["cokol"], 1)
-    for dy in (-54, 0, 54):
-        for dz in (-20, 20):
-            RS.box("Klawisz", (x+7,y+dy-26,z+dz-19,x+11,y+dy+26,z+dz+19), M["osprzet"], .8)
+    RS.box("KL24", (x,y-223,z-45,x+7,y+80,z+45), M["kaszmir"], 1)              # P-331: TH03, TS08, TP4.01, TP2.01 (sterowanie_dzienna.yaml)
+    for dy, n in ((-178, 1), (-107, 1), (-36, 4), (35, 2)):
+        for i in range(n):
+            a, b, h = (y+dy-27, y+dy+27, 54) if n == 1 else (y+dy-27+(i//(n//2))*27.5, y+dy-.5+(i//(n//2))*27.5, 108/n)
+            v = z+27-(i%max(1,n//2)+1)*h
+            RS.box("Klawisz", (x+7,a,v+.5,x+11,b,v+h-.5), M["kaszmir"], .8)
     x,y,z = P["PIR03"]
     RS.miekki("PIR03", (x-52,y-32,z-58,x,y+32,z+58), M["biel"], 13)
     RS.miekki("Soczewka", (x-61,y-32,z-39,x-44,y+25,z+19), M["osprzet"], 8)
-    for k in ("TH03", "GN16", "GN59"):
+    for k in ("GN16", "GN59"):
         x,y,z = P[k]
-        w = 43 if k=="TH03" else 80
+        w = 80
         RS.box(k, (x,y-w,z-42,x+9,y+w,z+42), M["osprzet"], 2)
-        if k!="TH03":
+        if True:
             for j in (-36,36):
                 RS.walec("Gniazdo", (y+j,z), 21, x+9,x+11,M["kaszmir"],"x")
 
