@@ -519,7 +519,7 @@ def electric():
           'Obwód|Szyna|Faza|Odbiór bazowy|Zabezp.|RCD / grupa|Kabel|kW|Uwaga T1',
           [17,11,12,44,19,28,21,10,49],from_rev2+[
               ('RA-Q29','N','WE','GN25 + GN81','B16 wg PT02','RCBO do WE','C098, C466',2.8,'Półwysep 1.11, 3×2,5 mm² wg próby PT02, przeliczyć pełną trasę.'),
-              *((k,v['Szyna'],v['Faza'],v['Odbiór'],v['Zabezp.'],v['RCD / grupa'],v['Kabel'],float(v['P [kW]'].replace(',','.')),'Nowy obwód, '+v['zmiana']+'.') for k,v in yaml.safe_load((B/'instalacje/elektryka_sh.yaml').read_text('utf8'))['obwody_nowe'].items()),
+              *((k,v['Szyna'],v['Faza'],v['Odbiór'],v['Zabezp.'],v['RCD / grupa'],v['Kabel'],float(v['P [kW]'].replace(',','.')),'Nowy obwód, '+v['zmiana']+'.') for k,v in yaml.safe_load((B/'instalacje/elektryka_sh.yaml').read_text('utf8'))['obwody_nowe'].items() if k.startswith(('RG-','RA-'))),
               ('T1-QT','N','WE','AC-T całoroczne','DTR','WE','T1-03',None,'Moc elektryczna po wyborze urządzenia.'),
               ('T1-QA','N','WE','PDU2 wzmacniacze','WE','WE','T1-02',None,'Trzy strefy, zmierzyć udar przy jednoczesnym włączeniu.'),
               ('T1-KD','N + bufor','WE','Kontrola dostępu','WE','WE','T1-11',None,'Osobny obwód i bufor KD do oceny względem RG-Q41. Bez dublowania zasilania FT.')])

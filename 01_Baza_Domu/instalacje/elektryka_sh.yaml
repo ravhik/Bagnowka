@@ -141,8 +141,8 @@ obwody_zmiany:
   RPral-Q15: {Odbiór: Zestaw strefowy LS02}
   RP1-Q02: {Odbiór: "LZ3 — zasilacz LED 24 V 60 W (ŁP2.03.05, ŁP2.03.09)"}
   RP1-Q12: {Odbiór: Zestaw strefowy LS03}
-  RPral-Q14: {Zabezp.: RCBO C25, RCD / grupa: "RCBO 30 mA A (P-270)", Kabel: YKY 3×4}
-  RG-Q33: {Zabezp.: C32 3P, Kabel: YDY 5×10}   # P-276: selektywność z RPral-Q14 C25 i zapas na fazie L1
+  RPral-Q14: {Odbiór: "Klimatyzacja AC-W3, strefa dzienna", Zabezp.: RCBO C16, RCD / grupa: "RCBO 30 mA A (P-322)", Kabel: "YKY 3×2,5", "P [kW]": "1,6"}
+  RG-Q33: {Zabezp.: C32 3P, Kabel: YDY 5×10}   # P-276; po P-322 największy aparat w RPral to C16
 kable_zmiany:
   C020: {Typ: YDY 5×10}                        # P-276; Iz 46 A (B2), k 0,8 = 36,8 A ≥ 32 A
   C396: {Do: RPral / INT-IORS i IO1.DI09, "L [m]": "22", "Zamówić [m]": "25"}      # P-278: trasa jak ZRZUT-RPral
@@ -151,6 +151,10 @@ kable_zmiany:
   C038: {Od: RPral / IO3 RS-485, Do: RH05, "L [m]": "9", "Zamówić [m]": "11", Obwód: "24 V"}      # P-282: szacunek, trasa jak C034 (MW3)
   C295: {"L [m]": "22", "Zamówić [m]": "25"}      # P-292: SY02 przy pokojach dzieci
   C257: {Do: "BR01"}                              # P-290: bez BR02
+  C328: {Do: "AC-W3", Typ: "YKY 3×2,5", "L [m]": "18", "Zamówić [m]": "20"}      # P-322: długość szacowana
+  C057: {Od: "AC-W2", Typ: "H07RN-F 4G1,5 od AC-W2 + rury Cu w otulinie", "L [m]": "10", "Zamówić [m]": "11"}      # P-322
+  C075: {Od: "AC-W3", Typ: "H07RN-F 4G1,5 od AC-W3 + rury Cu w otulinie", "L [m]": "13", "Zamówić [m]": "14"}      # P-322
+  C183: {Od: "AC-W17", Typ: "H07RN-F 4G1,5 od AC-W17 + rury Cu w otulinie", "L [m]": "12", "Zamówić [m]": "13"}     # P-322
 kable_nowe:
   C478: U/UTP Cat.6
   C479: U/UTP Cat.6
@@ -178,8 +182,12 @@ kable_nowe:
   C502: U/UTP Cat.6 PE żel                     # P-310: CAM08 1.04, RACK, ok. 32 m
   C503: U/UTP Cat.6 PE żel                     # P-310: CAM09 1.14, RACK, ok. 5 m
   C504: U/UTP Cat.6 PE żel                     # P-310: CAM10 2.02, RACK, ok. 18 m
+  C505: YKY 3×2,5                              # P-322: AC-W2, RPral-Q18, ok. 17 m
+  C506: YKY 3×2,5                              # P-322: AC-W17, RPral-Q19, ok. 20 m
 obwody_nowe:                                   # spoza rejestru rev2
   RG-Q43: {Szyna: N, Faza: L3, Odbiór: "Pompa studni ST-P", Zabezp.: RCBO C16, RCD / grupa: RCBO 30 mA A, Kabel: YKY 3×4, "P [kW]": "1,1", zmiana: P-308}
+  RPral-Q18: {Szyna: B2, Faza: L2, Odbiór: "Klimatyzacja AC-W2, sypialnia", Zabezp.: RCBO C10, RCD / grupa: RCBO 30 mA A, Kabel: "YKY 3×2,5", "P [kW]": "0,6", zmiana: P-322}
+  RPral-Q19: {Szyna: B2, Faza: L3, Odbiór: "Klimatyzacja AC-W17, siłownia", Zabezp.: RCBO C10, RCD / grupa: RCBO 30 mA A, Kabel: "YKY 3×2,5", "P [kW]": "1,0", zmiana: P-322}
 kable_usuniete: {C231: "drugi głośnik tarasu AU05 (P-311)"}
 pytania_inwestora:
   krytyczne:

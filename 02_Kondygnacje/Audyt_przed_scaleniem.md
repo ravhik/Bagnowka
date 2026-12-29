@@ -54,7 +54,7 @@ Oznaczenia: **TAK** zaakceptowane przez inwestora, **CZĘŚĆ** zaakceptowane ty
 | B1 | **Okna O8 i O9 na poddaszu**: poprawione w bazie i na arkuszach, stałe dolne pole do H 900. Zmiana wobec projektu budowlanego. | Projektant PB potwierdza przed zamówieniem okien. |
 | B2 | **Drzwi WC 1.08**: rozwiązane, zwykłe rozwierne do holu na F-1.02 i F-1.08 (P-206). | Zawiasy o kącie 180°, żeby skrzydło kłaść na ścianie holu. |
 | B3 | **Arkusze IS-2.01…2.07**: poprawione, bez rur ogrzewania. | Zamknięte. |
-| B4 | **Klimatyzacja**: projekt wykonany, arkusze IS-K1…K3 (P-207…P-210). | Zgoda konstruktora na otwory, przeliczenie obwodu Q14 (producent podaje 25 A), odcinek Ø50 dla W2 przed płytą na gruncie. |
+| B4 | **Klimatyzacja**: projekt wykonany, arkusze IS-K1…K3 (P-207…P-210). | Zgoda konstruktora na otwory, sprawdzenie trzech obwodów RPral-Q14, Q18, Q19 (P-322), odcinek Ø50 dla W2 przed płytą na gruncie. |
 | B5 | **Garaż**: jest tylko czujka ciepła DET01. Według WT 2002, które obowiązują tę budowę, czujki dymu i tlenku węgla przy magazynie energii nie są wymagane. | Zalecane mimo to: magazyn energii i auto w jednym pomieszczeniu. Sprawdzić też, czy ocieplenie ściany przy falowniku jest niepalne. |
 | B6 | **F-1.15 i elewacja pod O11**: rozdzielacz CO01 z listwą LS01 jest na rzucie i na ścianie południowej. | Zamknięte na rysunku; otwór pod O11 potwierdza konstruktor (K-06). |
 | B7 | **RP1**: natynkowa w strychu 2.07, 336 modułów (P-251). | Ocena elektryka: temperatura w szafie i układ aparatów. |

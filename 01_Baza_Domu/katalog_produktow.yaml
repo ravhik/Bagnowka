@@ -766,12 +766,12 @@ produkty:
   HVAC-AC-Z:
     kat: Klimatyzacja
     prod: Mitsubishi Electric
-    model: MXZ-3F68VF3 + MSZ-AP25VGK (W2 1.07), MSZ-AP50VGK (W3 1.10), MSZ-AP35VGK (W17 2.06); dane w klimatyzacja.yaml
-    wym: 798×219×299 (jedn. wew.)
+    model: trzy zestawy (P-322) MUZ-AY25VG + MSZ-AY25VGK (W2 1.07), MUZ-AY50VG + MSZ-AY50VGK (W3 1.10), MUZ-AY35VG + MSZ-AY35VGK (W17 2.06); dane w klimatyzacja.yaml
+    wym: 798×245×299 (jedn. wew.), 800×285×550 / 714 (jedn. zewn.)
     mat: ABS biały mat
-    cena_pln: 14500
+    cena_pln: 14500      # cena sprzed P-322, do potwierdzenia ofertą na trzy zestawy
     status: proponowany
-    zrodlo: PW IS / rev2 W2, W3
+    zrodlo: P-322; Mitsubishi Electric OBH931B, OBH932
   EL-FALOWNIK:
     kat: OZE_EV
     prod: Fronius

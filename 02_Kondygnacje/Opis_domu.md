@@ -17,7 +17,7 @@ Powierzchnie według projektu budowlanego. Moc podłogówki i straty ciepła prz
 | Konstrukcja | Ściany silikatowe 24 cm, strop żelbetowy 20 cm, beton C25/30, stal B500SP, dach drewniany 30°. Podstawą dla wykonawcy jest PW konstrukcji |
 | Źródło ciepła | Pompa gruntowa NIBE S1156-13, trzy sondy po 100 m, zasobnik ciepłej wody w 1.14 |
 | Ogrzewanie i chłodzenie | Podłogówka z trzech rozdzielaczy: CO01 w garażu, CO02 w pralni, CO03 na strychu. Latem chłodzenie pasywne |
-| Klimatyzacja | Mitsubishi MXZ-3F68VF3, jednostki w sypialni, jadalni (dla salonu) i siłowni |
+| Klimatyzacja | Trzy osobne zestawy Mitsubishi AY z jednostkami zewnętrznymi na płycie w opasce wschodniej (P-322), jednostki w sypialni, jadalni (dla salonu) i siłowni |
 | Rekuperacja | Zehnder ComfoAir Q600 ERV na strychu, 505 m³/h nawiewu i wywiewu |
 | Woda i ścieki | Przyłącze w 1.14, ciepła woda z cyrkulacją, ścieki do zbiornika szczelnego |
 | Elektryka | Przyłącze 22 kW, rozdzielnice RG z R-AUT, RPral i RP1, magazyn energii i zasilanie awaryjne |

@@ -124,7 +124,7 @@ elektryka:
     EL1: {xy: [13250, -17780], h: 2150, pom: '1.09', przepust: true, grupa: EL, opis: "lamele między wyjściem z salonu i z sypialni; rev. I: 0,31 m na zach. od osi ściany nośnej SW18 (rev. H: w osi SW18, x 13,56)"}
     EL3: {xy: [5080, -13660], h: 2000, pom: '1.11', przepust: true, grupa: EL, opis: "lamele tarasu głównego między drzwiami kuchni a HS jadalni, nad GN-T"}
     EL4: {xy: [18100, -7000], h: 2150, pom: '1.04', przepust: true, grupa: ELW, opis: "ściana wsch. między oknami 1.04 i 1.05"}
-    EL5: {xy: [18100, -10500], h: 2150, pom: '1.05', przepust: true, grupa: ELW, opis: "ściana wsch. między oknami 1.05 i 1.06, nad jednostką AC-Z — stożek światła pada na jej wierzch"}
+    EL5: {xy: [18100, -10500], h: 2150, pom: '1.05', przepust: true, grupa: ELW, opis: "ściana wsch. między oknami 1.05 i 1.06; klimatyzacja przeniesiona na południe, światło pada na lamele i opaskę (P-322)"}
 
   # Czym włącza się światło (P-302). Tablet HA1 i telefon włączają też każdą grupę osobno. Program w RG/IO1, bez HA i sieci,
   # poza tym, co opisano jako HA. Zmierzch i świt moduł liczy z daty i godziny; czas bierze z routera.
@@ -190,7 +190,7 @@ wod_kan:
     NAW:    {rodzaj: komora wody ogrodowej, xy: [15750, -25750], model: NAW, rejestr: WS-E6-11, opis: "80 × 120 cm, gł. 90, dno ze żwiru (woda ze spustów wsiąka), pokrywa dwuczęściowa. Nawadnianie: filtr dyskowy 120 mesh z manometrem przed i za, naczynie 24 l, belka 6 zaworów 24 V AC, regulator 1,5 bar dla S3, S4 i S6. Studnia: filtr osadnikowy z płukaniem, sterownik ciśnieniowy, naczynie 24 l, zawór dolewki ZN 24 V AC z zaworem dławiącym, wyjście na ZO3. Dwa przyłącza sprężarki i spusty na zimę"}
     ST:     {rodzaj: studnia wiercona, xy: [17300, -29450], model: ST, rejestr: WS-E6-62, opis: "w żwirowej ścieżce warzywnika, właz Ø 60 w poziomie terenu; głębokość i wydajność ustala hydrogeolog (założenie: do 30 m, co najmniej 1,5 m³/h); 7 m od najbliższej sondy pompy ciepła, 31 m od szamba. Wiercić przed zbiornikiem i szklarnią"}
     ZD:     {rodzaj: zbiornik deszczówki 5 m³, xy: [15900, -27900], model: ZD_C, rejestr: WS-E6-03, opis: "Ø 2,2 m, właz w pasie żwirowym przy szklarni; pompa DZ-P, sonda DZ-L, pływak DZ-S; filtr koszowy na wlocie deszczówki; dolewka ze studni przez ZN z wylotem w szyjce nad P153,40; przelew do RZ"}
-    RZ:     {rodzaj: skrzynki rozsączające 9,0 × 2,0 × 0,42 m, xy: [9100, -27500], model: CRATES, rejestr: WS-E6-05, opis: "pod trawnikiem, pojemność 7,2 m³ (P-305, dawniej ok. 1,2 m³); dno P152,81 = 0,41 m nad wysoką wodą gruntową, wierzch P153,23; odpowietrzenie; nadmiar wypływa kratką w trawniku przy zbiorniku ZD, nie przy domu"}
+    RZ:     {rodzaj: "skrzynki rozsączające 9,0 × 2,0 × 0,42 m", xy: [9100, -27500], model: CRATES, rejestr: WS-E6-05, opis: "pod trawnikiem, pojemność 7,2 m³ (P-305, dawniej ok. 1,2 m³); dno P152,81 = 0,41 m nad wysoką wodą gruntową, wierzch P153,23; odpowietrzenie; nadmiar wypływa kratką w trawniku przy zbiorniku ZD, nie przy domu"}
     KS-ZB:  {rodzaj: kanalizacja sanitarna do zbiornika szczelnego, xy: [11900, -4280], pom: '1.03', przepust: true, model: SEWER, pion: KS1, rejestr: WS-E6-16,
              opis: "z pionu KS1 (1.03) prosto do y −2,70, skos 45° pod miejscem na ławkę, x 14,00 do szamba; 1,5 m od naroża ławy skrzydła wsch."}
     SZAMBO: {rodzaj: zbiornik szczelny, xy: [18800, 3600], model: SZ_TANK, opis: "3,2 × 2,8 m wg PW IS; sonda poziomu SZ"}
@@ -238,8 +238,10 @@ dolne_zrodlo_pc:
 
 # ------------------------------------------------------------------------------------------------ KLIMATYZACJA
 klimatyzacja:
-  AC-Z: {box: [18100, -10850, 18450, -9950], pom: '1.05', obwod: RPral-Q14, model: ACZ, rev2_xy: [18300, -10400],
-         opis: "jednostka zewn. multi-split na wsporniku, ściana wsch.; nad nią kinkiet EL5 (WE-E6-29); w E6 bez gniazda serwisowego GZ02 (WE-E6-21: inwestor nie chce gniazd na elewacji)"}
+  # trzy splity na płycie w opasce żwirowej (P-322); obrys i dane z klimatyzacja.yaml, zgodność sprawdza KT-14
+  AC-W2:  {box: [18300, -14569, 18585, -13700], pom: '1.07', obwod: RPral-Q18, opis: "sypialnia, MUZ-AY25VG; na płycie w opasce, bez styku z elewacją (P-322)"}
+  AC-W3:  {box: [18300, -15800, 18585, -14919], pom: '1.07', obwod: RPral-Q14, opis: "strefa dzienna, MUZ-AY50VG; na płycie w opasce (P-322)"}
+  AC-W17: {box: [18300, -17019, 18585, -16150], pom: '1.07', obwod: RPral-Q19, opis: "siłownia, MUZ-AY35VG; na płycie w opasce (P-322)"}
 
 # ------------------------------------------------------------------------------------------------ KONSTRUKCJA I ARCHITEKTURA (adresaci WK)
 konstrukcja:

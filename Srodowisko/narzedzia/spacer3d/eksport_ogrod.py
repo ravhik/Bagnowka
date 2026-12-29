@@ -185,13 +185,17 @@ def architektura():
         KOL.append(Point(x, y).buffer(260))
     x0, y0, x1, y1 = b(G.ROBOT)
     el("Stacja robota koszącego", "antracyt", [((x0 + .1, y0 + .12, -.07), (x1 - .05, y1 - .12, .18))])
-    x0, y0, x1, y1 = b(G.ACZ)
-    el("AC-Z jednostka zewnętrzna klimatyzacji MXZ-3F68VF3", "bialy", [((x0, y0, .45), (x1, y1, 1.16))])
+    x0, y0, x1, y1 = b(G.ACZ_PAD)
+    el("Płyta pod jednostki klimatyzacji", "beton", [((x0, y0, -.13), (x1, y1, .02))])
+    for k, g in G.ACZ.items():
+        x0, y0, x1, y1 = b(g)
+        z0, z1 = (v / MM for v in G.ACZ_Z[k])
+        el(f"{k} jednostka zewnętrzna klimatyzacji {G._KL['jednostki_zewn'][k]['model']}", "bialy", [((x0, y0, z0), (x1, y1, z1))])
     for k, v in G.SLUPKI.items():
         x, y = v["xy"][0] / MM, v["xy"][1] / MM
         el(f"{k} słupek ogrodowy {v['name']}: {v['sock']}" + (f", kran {v['tap']} ({v['water']})" if v["tap"] else ""), "antracyt", [((x - .06, y - .06, -.1), (x + .06, y + .06, .52))])
         KOL.append(Point(v["xy"]).buffer(80))
-    KOL.extend([G.BENCH, G.ACZ, G.HEDGE_POLY])
+    KOL.extend([G.BENCH, G.ACZ_PAD, G.HEDGE_POLY])
     # warzywnik
     for r in [*G.RAISED, G.STRAW]:
         x0, y0, x1, y1 = b(r)

@@ -52,7 +52,7 @@ Uruchamiać z tego katalogu: `..\..\.venv\Scripts\python.exe -X utf8 <moduł>.py
 ## Połączenie z instalacjami domu — `teren_dom.py`
 
 - Interfejs (SSOT): `01_Baza_Domu/instalacje/teren_ogrod.yaml` — punkty elektryczne i SH, grupy oświetlenia, kanały modułów RG, trasy kablowe,
-  przyłącza WOD-KAN, nawadnianie, sondy PC, AC-Z, sprawy konstrukcyjne. Edytowany ręcznie; po zmianie modelu ogrodu kontrola KT-01 wskaże różnice.
+  przyłącza WOD-KAN, nawadnianie, sondy PC, klimatyzacja, sprawy konstrukcyjne. Edytowany ręcznie; po zmianie modelu ogrodu kontrola KT-01 wskaże różnice.
 - `scal_dom.py` wywołuje `teren_dom.kontrole()` (KT-01…KT-15), dopisuje sekcję „5. Połączenia z terenem i ogrodem” do wyciągów pomieszczeń
   i zapisuje wyciąg strefy `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
 - Samodzielnie: `..\..\.venv\Scripts\python.exe -X utf8 teren_dom.py` (kod 1, gdy jest wynik NIE).
@@ -73,6 +73,6 @@ Uruchamiać z tego katalogu: `..\..\.venv\Scripts\python.exe -X utf8 <moduł>.py
 | KT-11 | lico ocieplenia w modelu domu = linie ocieplenia PW K K-2 (wektory PDF, ±10 mm); obrys w ogrodzie = model domu + 2 cm (±1 mm) |
 | KT-12 | rezerwa modułów boneIO RG ≥ 30 % (IO i PWM); kanały PWM ogrodu = elektryka_sh.yaml = model |
 | KT-13 | grupy ściemniane w scenach mają sprzęt jak w domu: 24 V → PWM boneIO, 230 V → Shelly TE; ≤ 5 kanałów i ≤ 10 A na stronę modułu |
-| KT-14 | AC-Z rev2 w obrysie z modelu ogrodu |
+| KT-14 | jednostki AC-W2, AC-W3, AC-W17: obrys i obwód jak w klimatyzacja.yaml, płyta w opasce żwirowej |
 | KT-15 | odwołania do rejestru zmian E6 istnieją; stan wdrożenia zmian w projektach domu |
 | KT-16 | standardy ogrodu = standardy domu: wymiary wg PW K, ±0,00 i osie, katalog, barwa i CRI, ΔU i ρ, RCD 30 mA, YKY, L1, rezerwy, rewizja; rysunki: pismo, tabelka, wysokość napisów ≥ 1,8 mm, warstwy |

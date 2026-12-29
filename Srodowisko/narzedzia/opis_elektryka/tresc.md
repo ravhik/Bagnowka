@@ -216,7 +216,7 @@ Długości są z projektu, a C038 i C297-M to szacunek. Zmierzyć przed zakrycie
 - Salon, jadalnia i kuchnia mają jedną nastawę ze średniej czujników TS08 i TS09.
 - Pompa ciepła NIBE S1156-13 ma własną automatykę. Dom przekazuje jej SG-Ready i blokadę EVU stykami, odczyt idzie przez sieć.
 - Rekuperator Zehnder ComfoAir Q600 na strychu: wejście STOP z alarmu pożarowego, wejście „Wietrzenie” ze styku R-AUT/IO1.DO15 (kabel C483, potrzebna puszka Option Box).
-- Klimatyzacja: jedna jednostka zewnętrzna na ścianie wschodniej, wewnętrzne w sypialni, jadalni i siłowni.
+- Klimatyzacja: trzy jednostki zewnętrzne na płycie w opasce przy sypialni, od wschodu (AC-W2, AC-W3, AC-W17), wewnętrzne w sypialni, jadalni i siłowni.
 - Kominek ma ręczną regulację powietrza i nie potrzebuje zasilania. Przy nim są tylko LED we wnęce (S5) i termostat TK01.
 - Okap nie ruszy, gdy kominek jest gorący: termostat TK01 przerywa cewkę stycznika okapu.
 - Sauna ma własny sterownik. **Nie wolno jej włączać zdalnie** ani wznawiać po powrocie zasilania. Sterownik daje tylko sygnał pracy.
@@ -732,7 +732,7 @@ W szafie IT leży **zapasowy moduł boneIO 32×10 A**. Kopie programów wszystki
 |---|---|---|
 | 1 | Moc przyłącza: obowiązuje 22 kW, starsza specyfikacja zakłada 40 kW. Potwierdzić warunki OSD i stopniowanie zabezpieczeń | projektant, OSD |
 | 2 | Pompa ciepła: aparat C16, typ RCD, prąd rozruchu i praca z falownika według DTR NIBE. Grzałki W6 nie podłączać | projektant, instalator pompy |
-| 3 | Rozstrzygnięte (P-270, P-276): klimatyzacja RPral-Q14 ma RCBO C25 i kabel YKY 3×4, zasilanie RPral RG-Q33 ma C32 i YDY 5×10 | projektant sprawdza |
+| 3 | Rozstrzygnięte (P-276, P-322): klimatyzacja ma trzy obwody RPral-Q14 C16, Q18 C10 i Q19 C10, kable YKY 3×2,5. Rezerwa szyny RPral spada do 29 %. Zasilanie RPral RG-Q33 ma C32 i YDY 5×10 | projektant sprawdza |
 | 4 | Sauna: nowa moc 6 kW, starsze zestawienie ma 9 kW. Dobrać według wybranego pieca | projektant |
 | 5 | Rozstrzygnięte (P-267): furtka zostaje na RG/IO1.DO11, zawór studnia → zbiornik ma RG/IO1.DO03, pompa deszczówki RG/IO1.DO04, nawadnianie RG/IO2.DO11–16 | elektryk sprawdza |
 | 6 | Rozstrzygnięte (P-279): LED kuchni Ku2, Ku3 i Ku6 na R-AUT/PWM1. Lampa S2 na drugim wyjściu DIM2, bez DIM4 (P-285) | elektryk sprawdza |

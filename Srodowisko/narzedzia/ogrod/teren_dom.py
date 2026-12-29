@@ -115,7 +115,7 @@ def model():
     pr, pp = G.probe_check()
     return dict(G=G, O=O, pts=pts, lamps={l["id"]: l for l in O.PTS}, cables=G.CABLES, trench=G.trench_len,
                 groups=O.GROUPS, gpower=O.group_power(), min_scene=min_sc, sections={r["sec"]: r for r in secs},
-                probes=pr, probe_pairs=pp, studnia=G.well_check(), trasy=N.kontrola_rur() + [f"{h['id']} leje na nawierzchnię" for h in hs if not N.allowed(h)], well=N.WELL_Q, bld=G.BLD, acz=G.ACZ.bounds, slupki=G.SLUPKI,
+                probes=pr, probe_pairs=pp, studnia=G.well_check(), trasy=N.kontrola_rur() + [f"{h['id']} leje na nawierzchnię" for h in hs if not N.allowed(h)], well=N.WELL_Q, bld=G.BLD, acz={k: g.bounds for k, g in G.ACZ.items()}, acz_pad=G.ACZ_PAD, acz_op=G.opaska(), slupki=G.SLUPKI,
                 kable230={r["kabel"]: r for r in O.zasilanie_230v()}, zasilacze={z["zasilacz"]: z for z in O.zasilacze()}, wyj=O.WYJ,
                 klawisz=O.KLAWISZ, rho=O.RHO, du_max=O.DU_MAX, zero=G.ZERO, rev=G.REV)
 
@@ -241,9 +241,11 @@ def kontrole(T, M=None):
             zle.append(f"{k}: baza {v['moc_W']} W, {v['obwod']}, {v['kabel']}, {v['obciazenie_W']} W ≠ model {z['Pn']} W, {z['obwod']}, {z['kabel']}, {z['W']} W")
         if not v.get("dostep"):
             zle.append(f"{k}: brak opisu dostępu do zasilacza")
-    ax = T["klimatyzacja"]["AC-Z"]["box"]
-    if max(abs(a - b) for a, b in zip(ax, M["acz"])) > TOL_XY:
-        zle.append(f"AC-Z: baza {ax} ≠ model {[round(v) for v in M['acz']]}")
+    if set(T["klimatyzacja"]) != set(M["acz"]):
+        zle.append(f"klimatyzacja: baza {sorted(T['klimatyzacja'])} ≠ model {sorted(M['acz'])}")
+    for k, ac in T["klimatyzacja"].items():
+        if k in M["acz"] and max(abs(a - b) for a, b in zip(ac["box"], M["acz"][k])) > TOL_XY:
+            zle.append(f"{k}: baza {ac['box']} ≠ model {[round(v) for v in M['acz'][k]]}")
     # kompletność: każdy punkt modelu ogrodu, który wymaga instalacji domu, jest w bazie
     znane = set(E["punkty"]) | set(W["punkty"]) | set(P["sondy"]) | set(E["trasy_kablowe"]) | set(E["oswietlenie_grupy"]) | set(E.get("oprawy_na_elewacji", {})) \
         | set(E.get("kable_230V", {})) | set(E.get("zasilacze_lokalne", {}))
@@ -281,7 +283,8 @@ def kontrole(T, M=None):
             for o in _lista(v.get("obwod")):
                 if o not in ("—", "WLZ"):
                     uzyte.setdefault(o, []).append(k)
-    uzyte.setdefault(T["klimatyzacja"]["AC-Z"]["obwod"], []).append("AC-Z")
+    for k, ac in T["klimatyzacja"].items():
+        uzyte.setdefault(ac["obwod"], []).append(k)
     brak = sorted(o for o in uzyte if o not in rev2 and o not in nowe)
     add("KT-03", "Obwody terenu istnieją w rejestrze obwodów rev2 (Obwody.csv) albo w obwody_nowe", "OK" if not brak else "NIE",
         f"{len(uzyte)} obwodów: " + ", ".join(sorted(uzyte)) if not brak else "brak w rev2: " + ", ".join(brak), "projektant WE" if brak else "—")
@@ -455,12 +458,14 @@ def kontrole(T, M=None):
                                       f"klawisz {M['klawisz']['id']} na {M['klawisz']['wejscia']} (L1 bez LAN i HA)"),
         "projektant SH + projektant ogrodu" if bez else "—", ids=[b_.split()[0] for b_ in bez])
 
-    # --- KT-14 AC-Z: położenie rev2 w obrysie modelu ogrodu
-    ac = T["klimatyzacja"]["AC-Z"]
-    rx, ry = ac["rev2_xy"]
-    ok = ac["box"][0] <= rx <= ac["box"][2] and ac["box"][1] <= ry <= ac["box"][3]
-    add("KT-14", "Jednostka AC-Z: położenie rev2 mieści się w obrysie z modelu ogrodu", "OK" if ok else "NIE",
-        f"rev2 ({_xy(ac['rev2_xy'])}), obrys ogrodu {ac['box']}; nad jednostką kinkiet EL5 (WE-E6-29)", "projektant AC" if not ok else "—", ids=["AC-Z"])
+    # --- KT-14 klimatyzacja: ten sam obrys i obwód co w klimatyzacja.yaml, płyta w opasce żwirowej
+    kl = _yaml(D_BAZA / "instalacje" / "klimatyzacja.yaml")["jednostki_zewn"]
+    ac = T["klimatyzacja"]
+    zle14 = [k for k in sorted(set(ac) | set(kl)) if k not in ac or k not in kl or ac[k]["box"] != kl[k]["box"] or ac[k]["obwod"] != kl[k]["obwod"]]
+    poza = M["acz_pad"].difference(M["acz_op"].buffer(1)).area
+    ok = not zle14 and poza < 1e3
+    add("KT-14", "Jednostki zewnętrzne klimatyzacji: obrys i obwód jak w klimatyzacja.yaml, płyta w opasce żwirowej", "OK" if ok else "NIE",
+        f"{', '.join(sorted(ac))}; płyta 390 × 3420 mm w opasce, bez styku z domem" if ok else f"różnice: {', '.join(zle14) or '—'}; poza opaską {poza / 1e6:.2f} m²", "projektant AC" if not ok else "—", ids=sorted(ac))
 
     # --- KT-15 rejestr E6: odwołania i stan wdrożenia
     reg = _rejestr()
@@ -510,7 +515,7 @@ def kontrole(T, M=None):
                  f"{len(M['kable230'])} kabli, zasilacze: {', '.join(M['zasilacze'])}" + (f"; za grube: {', '.join(grube)}" if grube else ""), not grube and all(z_["ok"] for z_ in M["zasilacze"].values())))
     rcd = [o for o in uzyte if o in rev2 and "30 mA" not in rev2[o]["RCD / grupa"]]
     tech.append(("RCD 30 mA na obwodach gniazd i oświetlenia", "skill instalacje-elektryczne-pl, PN-HD 60364-4-41", f"{len(uzyte)} obwodów terenu" + (f"; bez 30 mA: {', '.join(rcd)}" if rcd else " — wszystkie 30 mA"),
-                 not [o for o in rcd if o not in ("RPral-Q14",)]))
+                 not rcd))
     zly_kab = [k_ for k_, v in E.get("kable_230V", {}).items() if "K-" in v.get("trasa", "") and not v["przewod"].startswith("YKY")]
     tech.append(("kable w gruncie YKY w rurach osłonowych", "rev2 (Obwody.csv), E6", "kable oświetlenia w wykopach: " + ("YKY" if not zly_kab else "nie-YKY: " + ", ".join(zly_kab)), not zly_kab))
     mod_pg = M["wyj"]["PG1"][0]
@@ -650,9 +655,10 @@ def sekcja_pokoju(T, kod, K=None):
     pz = P["przejscie_do_domu"]
     if kod in _pomy(pz):
         rows.append(("SOL-IN", "dolne źródło PC", "przejście rur solanki 3 sond", _xy(pz["xy"]), "w gruncie", pz.get("do", "—"), pz.get("opis", "")))
-    ac = T["klimatyzacja"]["AC-Z"]
-    if kod in _pomy(ac):
-        rows.append(("AC-Z", "klimatyzacja", "jednostka zewn. na ścianie", _xy(((ac["box"][0] + ac["box"][2]) / 2, (ac["box"][1] + ac["box"][3]) / 2)), "—", ac["obwod"], ac["opis"]))
+    for k, ac in T["klimatyzacja"].items():
+        if kod not in _pomy(ac):
+            continue
+        rows.append((k, "klimatyzacja", "jednostka zewn. na płycie", _xy(((ac["box"][0] + ac["box"][2]) / 2, (ac["box"][1] + ac["box"][3]) / 2)), "—", ac["obwod"], ac["opis"]))
     uw = {}
     for r in K or []:
         if r["wynik"] != "OK":
@@ -713,8 +719,7 @@ def wyciag_strefy(T, S, K):
     md += [f"\n## 6. Dolne źródło pompy ciepła ({P['urzadzenie']})", "| ID | X, Y [mm] | Głębokość [m] | PW IS (było) | Rejestr |", "|---|---|---|---|---|"]
     md += [f"| `{k}` | {_xy(v['xy'])} | {v['glebokosc_m']} | {_xy(v['pw_is'])} | {v['rejestr']} |" for k, v in P["sondy"].items()]
     md += [f"\nKolektor w gruncie ({_xy(P['kolektor_w_gruncie']['xy'])}) — {_md(P['kolektor_w_gruncie']['opis'])}; przejście do domu ({_xy(pz['xy'])}, pom. {pz['pom']}) → {pz['do']}; rowy {P['rowy_m']} m."]
-    ac = T["klimatyzacja"]["AC-Z"]
-    md += [f"\n## 7. Klimatyzacja\n`AC-Z` obrys {ac['box']} (pom. {ac['pom']}), obwód {ac['obwod']} — {_md(ac['opis'])}."]
+    md += ["\n## 7. Klimatyzacja"] + [f"- `{k}` obrys {ac['box']} (pom. {ac['pom']}), obwód {ac['obwod']} — {_md(ac['opis'])}." for k, ac in T["klimatyzacja"].items()]
     md += ["\n## 8. Konstrukcja i architektura (WK)", "| Nr | Temat | Adresat |", "|---|---|---|"]
     md += [f"| {v['id']} | {_md(v['temat'])} | {v['adresat']} |" for v in T.get("konstrukcja", [])]
     reg = _rejestr()

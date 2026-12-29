@@ -39,12 +39,14 @@ ZM = {
     "RPral-Q02": {3: "Zasilacze LED 24 V w RPral", 4: "RCBO B6", 5: "własny, 30 mA A"},
     "RPral-Q03": {3: "Oświetlenie 1.05–1.08", 4: "RCBO B10", 5: "własny, 30 mA A"},
     "RPral-Q09": {3: "Napędy N1–N4"},
-    "RPral-Q14": {3: "Klimatyzacja AC-Z", 4: "RCBO C25", 5: "własny, 30 mA A", 6: "YKY 3×4"},
+    "RPral-Q14": {3: "Klimatyzacja AC-W3, strefa dzienna", 4: "RCBO C16", 5: "własny, 30 mA A", 6: "YKY 3×2,5", 7: "1,6"},
     "RP1-Q10": {4: "RCBO B16", 7: "do 2,6"},
     "RP1-Q13": {3: "Gniazdo W14 w łazience 2.03, bez grzejnika"},
     "RP1-Q21": {3: "Sauna 6 kW + sterownik W16. **Aparat wg pieca**", 7: "6,0"},
 }
 NOWE = {"RG-Q42": ["RG-Q43", "N", "L3", "Pompa studni ST-P, przez stycznik (P-308)", "RCBO C16", "RCBO 30 mA A", "YKY 3×4 (C501)", "1,1"], "RA-Q28": ["RA-Q29", "N", "do ustalenia", "Półwysep GN25, GN81", "B16", "RCBO do doboru", "YDYp 3×2,5", "2,8"]}
+import yaml as _y
+KLIMA = {k: v for k, v in _y.safe_load((Path(__file__).resolve().parents[3] / "01_Baza_Domu/instalacje/elektryka_sh.yaml").read_text("utf8"))["obwody_nowe"].items() if k.startswith("RPral-")}
 SZAFY = [("RG-", "RG: źródła, garaż, teren"), ("RA-", "R-AUT: kuchnia, jadalnia, salon, 1.12–1.14"),
          ("RPral-", "RPral: strefa prywatna 1.01–1.08"), ("RP1-", "RP1: poddasze")]
 
@@ -66,6 +68,8 @@ def obwody():
             out.append("| " + " | ".join(r) + " |")
             if r[0] in NOWE:
                 out.append("| " + " | ".join(NOWE[r[0]]) + " |")
+        if pre == "RPral-":                                # P-322
+            out += [f"| {k} | {o['Szyna']} | {o['Faza']} | {o['Odbiór']} | {o['Zabezp.']} | własny, 30 mA A | {o['Kabel']} | {o['P [kW]']} |" for k, o in KLIMA.items()]
         out.append("")
     return "\n".join(out)
 

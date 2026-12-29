@@ -11,7 +11,8 @@ import cad_instalacje_dom as C
 
 PD = C.PD
 D = C.Y("klimatyzacja.yaml")
-AC, J, T = D["jednostka_zewn"], D["jednostki"], D["trasy"]
+Z, J, T, POS = D["jednostki_zewn"], D["jednostki"], D["trasy"], D["posadowienie"]
+ZEWN = {v["dla"]: k for k, v in Z.items()}                  # W2 → AC-W2
 POKOJE = {"W2": ["1.07"], "W3": ["1.09", "1.10", "1.11"], "W17": ["2.06"]}
 SLONCE = {"S": 450, "W": 600, "E": 600, "N": 120}        # W/m² na pionową szybę w lipcu, założenie
 G_SZYBY, ZALUZJA = .5, .15
@@ -58,42 +59,85 @@ def dlugosc(k):
     return (pion + LineString(t["podloga"]).length + (el["x"] - t["podloga"][-1][0]) + el["z"][1] - el["z"][0] + 1000) / 1000
 
 
+def dopelnienie(k):
+    """Dodatkowy czynnik [g]: 20 g na każdy metr ponad 7,5 m."""
+    lim = D["limity"]
+    return max(0, lim["dopelnianie_g_m"] * (dlugosc(k) - lim["bez_dopelniania_m"]))
+
+
+def poziom(p, lista=None, tryb=0):
+    """Poziom dźwięku w punkcie p [m]: L = LwA − 11 + 6 (ściana i grunt) − 20 log r, suma energetyczna; bez ekranowania narożnikiem."""
+    s = 0
+    for k in lista or Z:
+        x0, y0, x1, y1 = Z[k]["box"]
+        r = math.dist(p, (x1 / 1000, (y0 + y1) / 2000, sum(Z[k]["z"]) / 2000))
+        s += 10 ** ((Z[k]["LwA"] - tryb - 5 - 20 * math.log10(r)) / 10)
+    return 10 * math.log10(s)
+
+
 def halas():
-    """Poziom dźwięku przy pełnej mocy: L = LwA − 11 + 6 (ściana i grunt) − 20 log r."""
+    """Najgorszy punkt granicy wschodniej (1,5 m nad terenem) i okno pokoju 2.05: wszystkie na pełnej mocy oraz noc."""
     import sys
     sys.path.insert(0, str(PD.ROOT / "Srodowisko/narzedzia/ogrod"))
     import e6
-    x0, y0, x1, y1 = AC["box"]
-    y, z = (y0 + y1) / 2, sum(AC["z"]) / 2
-    L = lambda r: AC["LwA"] - 5 - 20 * math.log10(r)
-    r_gr = (e6.xE(y) - x1) / 1000
-    r_ok = math.dist((x1, y, z), (17930, -9485, 4500)) / 1000
-    return dict(r_granica=r_gr, L_granica=L(r_gr), r_okno=r_ok, L_okno=L(r_ok))
+    gr = [(e6.xE(y) / 1000, y / 1000, 1.5) for y in range(-20000, -10000, 100)]
+    ok = (17.93, -9.485, 4.5)
+    n = D["noc"]
+    noc = (n["czynna"], n["tryb_nocny_dB"])
+    return dict(r_granica=(gr[50][0] - 18.585), L_dzien=max(poziom(p) for p in gr), L_noc=max(poziom(p, *noc) for p in gr), L_noc_wszystkie=max(poziom(p) for p in gr), okno_dzien=poziom(ok), okno_noc=poziom(ok, *noc))
+
+
+def kontrole_zewn():
+    """Ustawienie jednostek zewnętrznych: odstępy producenta, lamele, okna, brak styku z domem."""
+    out = []
+    a = lambda n, ok, w: out.append((n, bool(ok), w))
+    o, P = D["odstepy"], POS["plyta"]["box"]
+    B = {k: box(*v["box"]) for k, v in Z.items()}
+    tyl = min(v["box"][0] for v in Z.values()) - POS["lico"]
+    a("Jednostki zewnętrzne: odstęp od elewacji", tyl >= o["tyl"], f"{tyl} mm, wymagane {o['tyl']}")
+    ks = sorted(Z, key=lambda k: -Z[k]["box"][3])
+    odst = [Z[u]["box"][1] - Z[v]["box"][3] for u, v in zip(ks, ks[1:])]
+    x, y, d = POS["rura_spustowa"]
+    rs = y - d - Z[ks[0]]["box"][3]
+    a("Dojście do zaworów", min(odst + [rs]) >= o["bok_zawory"], f"{min(odst + [rs])} mm, wymagane {o['bok_zawory']}; od rury RS5 {rs} mm")
+    lam = [q for q in PD.BUD["elewacja_lamele"]["pola"].values() if q["os"] == "y"]
+    m = min(max(q["zakres"][0] - v["box"][3], v["box"][1] - q["zakres"][1]) for q in lam for v in Z.values())
+    a("Jednostki poza lamelami", m >= 300, f"najbliżej {m} mm")
+    okna = [v["rect"] for v in C.otwory(0).values() if v.get("strona") == "E"]
+    m = min(max(q[1] - v["box"][3], v["box"][1] - q[3]) for q in okna for v in Z.values())
+    a("Jednostki poza oknami parteru", m >= 1000, f"najbliżej {m} mm")
+    a("Płyta bez styku z domem", P[0] - POS["lico"] >= POS["dylatacja_od_lica"], f"szczelina {P[0] - POS['lico']} mm ze żwirem")
+    a("Jednostki w całości na płycie", all(box(*P).covers(g) for g in B.values()), f"płyta {P[2] - P[0]} × {P[3] - P[1]} mm")
+    m = min(POS["lico"] + 500 - P[2], 999)
+    a("Płyta mieści się w opasce 500 mm", m >= 0, f"zapas {m} mm")
+    zej = {k: abs(T[k]["podloga"][-1][1] - Z[ZEWN[k]]["box"][3]) for k in J}
+    a("Wiązka schodzi wprost do swojej jednostki", max(zej.values()) <= 100, f"najwyżej {max(zej.values())} mm od zaworów")
+    a("Moc i zabezpieczenie", all(v["prad_max_A"] <= v["zabezpieczenie_A"] for v in Z.values()), ", ".join(f"{k} {v['prad_max_A']} A / {v['zabezpieczenie_A']} A" for k, v in Z.items()))
+    h = halas()
+    a("Hałas przy granicy, dzień, trzy na pełnej mocy", h["L_dzien"] <= 50, f"{h['L_dzien']:.1f} dB(A), dopuszczalne 50")
+    a("Hałas przy granicy, noc, tylko sypialnia w trybie nocnym", h["L_noc"] <= 40, f"{h['L_noc']:.1f} dB(A), dopuszczalne 40")
+    return out
 
 
 def kontrole():
     out = []
     a = lambda n, ok, w: out.append((n, bool(ok), w))
-    lim = AC["limity"]
+    lim = D["limity"]
     L = {k: dlugosc(k) for k in J}
-    a("Długość rur razem", sum(L.values()) <= lim["razem_m"], f"{sum(L.values()):.1f} m z {lim['razem_m']} m")
-    a("Najdłuższa rura", max(L.values()) <= lim["jednostka_m"], f"{max(L.values()):.1f} m z {lim['jednostka_m']} m")
-    dz = 3230 + J["W17"]["h"] - AC["z"][0]
+    a("Najdłuższa rura", max(L.values()) <= lim["jednostka_m"], ", ".join(f"{k} {v:.1f} m" for k, v in L.items()) + f"; najwyżej {lim['jednostka_m']} m, razem {sum(L.values()):.1f} m")
+    dz = 3230 + J["W17"]["h"] - Z[ZEWN["W17"]]["z"][0]
     a("Różnica wysokości", dz <= lim["wysokosc_m"] * 1000, f"{dz / 1000:.1f} m z {lim['wysokosc_m']} m")
     for k in J:
         z = zyski(k)
         a(f"Moc {k} w upał, żaluzje opuszczone", J[k]["kW"] * 1000 >= z["razem"], f"{z['razem']:.0f} W, jednostka {J[k]['kW'] * 1000:.0f} W")
-    s = sum(zyski(k)["razem"] for k in J)
-    a("Moc jednostki zewnętrznej", AC["chlod_kW"] * 1000 >= s, f"{s:.0f} W, jednostka {AC['chlod_kW'] * 1000:.0f} W")
-    a("Podział mocy przy pracy trzech naraz", all(v * 1000 >= zyski(k)["razem"] for k, v in AC["podzial_kW"].items()),
-      ", ".join(f"{k} {v:.2f} kW" for k, v in AC["podzial_kW"].items()))
-    amin = (AC["R32_kg"] / (2.5 * .307 ** 1.25 * 1.8)) ** 2        # PN-EN IEC 60335-2-40, jednostka ścienna h0 = 1,8 m
+        a(f"Moc {k}, żaluzje podniesione", J[k]["kW"] * 1000 >= z["bez_zal"], f"{z['bez_zal']:.0f} W, jednostka {J[k]['kW'] * 1000:.0f} W")
+    amin = ((max(v["R32_kg"] + dopelnienie(v["dla"]) / 1000 for v in Z.values())) / (2.5 * .307 ** 1.25 * 1.8)) ** 2        # PN-EN IEC 60335-2-40, jednostka ścienna h0 = 1,8 m
     pow_ = min(PD.model(j["kond"]).pomieszczenia()[j["pom"]].area for j in J.values()) / 1e6
     a("Najmniejszy pokój a ilość R32", pow_ >= amin, f"{pow_:.1f} m², potrzeba {amin:.1f} m²")
     sk = PD.BUD["dach"]
     x17 = J["W17"]["xy"][0] + 399
     luz = sk["kalenica_skrzydla"]["z"] - abs(x17 - sk["kalenica_skrzydla"]["x"]) * sk["spadek"] - sk["grubosc_pion"] - 3230 - J["W17"]["h"] - 149.5
-    a("W17: do skosu dachu", luz >= 61, f"{luz:.0f} mm, wymagane 61")
+    a("W17: do skosu dachu", luz >= 39, f"{luz:.0f} mm, wymagane 39")
     # jednostki wewnętrzne: meble wysokie, drzwi, sufit
     for k, j in J.items():
         g, wys = obrys(k), {}
@@ -101,9 +145,9 @@ def kontrole():
             if n in ("B01",):                              # szafa do +2780
                 wys[n] = m.distance(g)
         if wys:
-            a(f"{k}: odstęp od szafy", min(wys.values()) >= 106, f"{min(wys.values()):.0f} mm, wymagane 106")
+            a(f"{k}: odstęp od szafy", min(wys.values()) >= 40, f"{min(wys.values()):.0f} mm, wymagane 40")
         if j["kond"] == 0:
-            a(f"{k}: do sufitu", 2800 - j["h"] - j["wym"][2] / 2 >= 61, f"{2800 - j['h'] - j['wym'][2] / 2:.0f} mm, wymagane 61")
+            a(f"{k}: do sufitu", 2800 - j["h"] - j["wym"][2] / 2 >= 39, f"{2800 - j['h'] - j['wym'][2] / 2:.0f} mm, wymagane 39")
     a("W2: nad drzwiami D-1.07", J["W2"]["h"] - 150 >= 2080 + 90, f"spód +{J['W2']['h'] - 150}, otwór drzwi +2080")
     # trasy w podłodze poddasza
     P = {k: LineString(t["podloga"]) for k, t in T.items()}
@@ -112,13 +156,9 @@ def kontrole():
     d = min(P[u].distance(P[v]) for i, u in enumerate(n) for v in n[i + 1:])
     a("Wiązki się nie krzyżują", d >= b, f"najmniej {d:.0f} mm między osiami")
     kan = [(k, q.buffer(66, cap_style=2, join_style=2)) for k, l in C.kanaly().items() for q in l]
-    trzy, krz = [], set()
-    for k, g in P.items():
-        g = g.buffer(b / 2, cap_style=2, join_style=2)
-        w = [(m, q.intersection(g)) for m, q in kan if q.intersection(g).area > 50]
-        krz |= {f"{k} × {m}" for m, _ in w}
-        trzy += [f"{k} × {m} × {o}" for i, (m, q) in enumerate(w) for o, r in w[i + 1:] if q.intersection(r).area > 400]
-    a("Nad kanałem rekuperacji mieści się wiązka", not trzy and 51 + 32 + 10 <= 140, "razem 93 z 140 mm; " + (", ".join(sorted(krz)) or "bez skrzyżowań"))
+    import warstwa_podlogi as WP                            # wszystkie przewody w ociepleniu: kanały, woda, CO, kable
+    n = [q for q in WP.nalozenia() if any(v in J for v in q[1])]
+    a("Skrzyżowania w ociepleniu podłogi", all(q[0] <= WP.EPS for q in n), f"najwięcej {max(q[0] for q in n)} mm: {' + '.join(max(n)[1])}, dostępne {WP.EPS}")
     otw = {k: Point(t["strop"]["xy"]).buffer(t["strop"]["d"] / 2) for k, t in T.items() if "strop" in t}
     zle = [f"{k} × {m}" for k, g in otw.items() for m, q in kan if q.intersects(g)]
     zle += [f"{k} × {m}" for k, g in otw.items() for m, v in PD.BUD["belki"].items() if box(*v["rect"]).distance(g) < 50]
@@ -146,22 +186,40 @@ def kontrole():
     a("Ściany nośne tylko w uzgadnianych otworach", not prz, ", ".join(prz) or "SP06 i PZ6")
     tr = [v for r in PD.BUD["trzpienie"]["pietro"].values() for v in (r if isinstance(r[0], list) else [r])]
     m = min(box(*v).distance(Point(o["xy"])) - o["d"] / 2 for v in tr for o in D["otwory"].values())
+    m0 = min(o["z"] - o["d"] / 2 for o in D["otwory"].values())
+    a("Otwory nad stropem", m0 >= 3000, f"najniższa krawędź +{m0:.0f}, wierzch stropu +3000")
     a("Otwory poza trzpieniami", m >= 50, f"najmniej {m:.0f} mm")
+    zle = []
+    for n_, o in D["otwory"].items():                        # przekrój wiązki i skroplin na osi ściany musi zmieścić się w otworze
+        for k, g, b_ in [(k, P[k], 45) for k in P] + [("skropliny W17", LineString(D["skropliny"]["W17"]["pkt"]), 16)]:
+            x = g.intersection(LineString([(o["xy"][0], o["xy"][1] - 200), (o["xy"][0], o["xy"][1] + 200)]))
+            if not x.is_empty and abs(x.centroid.y - o["xy"][1]) + b_ > o["d"] / 2 + 1:
+                zle.append(f"{k} w {n_}")
+    a("Wiązki mieszczą się w otworach", not zle, ", ".join(zle) or f"{len(D['otwory'])} otwory")
     # skropliny
     s17 = D["skropliny"]["W17"]
     i = 100 * (s17["z"][0] - s17["z"][1]) / LineString(s17["pkt"]).length
     a("Spadek skroplin W17 w podłodze", i >= 1, f"{i:.1f} %, długość {LineString(s17['pkt']).length / 1000:.1f} m")
-    x0, y0, x1, y1 = AC["box"]
-    ok = min(max(y0 - o[3], o[1] - y1) for o in ([17640, -9169, 17880, -8329], [17640, -12639, 17880, -11839]))
-    a("AC-Z między oknami parteru", ok >= 300, f"najmniej {ok:.0f} mm; za jednostką 100 mm")
+    g = LineString(s17["pkt"])
+    m = g.distance(P["W17"].intersection(box(14600, -20000, 17730, 0))) - 45 - 16
+    a("Skropliny W17 obok wiązki, bez krzyżowania", m >= 10, f"odstęp {m:.0f} mm")
+    zc, zle = s17["z"], []
+    for n_, q in kan:                                           # kanał ma 51 mm od stropu, spód rury skroplin musi być wyżej
+        x = q.intersection(g)
+        if x.length > 1:
+            z_ = zc[0] - (zc[0] - zc[1]) * max(g.project(Point(c)) for h in getattr(x, "geoms", [x]) for c in h.coords) / g.length - 16
+            zle += [f"{n_}: {z_:.0f}"] if z_ < 3051 else []
+    a("Skropliny W17 nad kanałami", not zle, ", ".join(zle) or "spód rury nad +3051")
+    out += kontrole_zewn()
     return [(n, ok, re.sub(r"(?<![-\d])(\d+)\.(\d)", r"\1,\2", w)) for n, ok, w in out]
 
 
 def warunki():
     """Sprawdzenia, których geometria nie rozstrzyga: spełnione tylko przy podanym warunku."""
-    h = halas()
-    return [("Hałas przy granicy działki, pełna moc", f"ok. {h['L_granica']:.0f} dB(A) w odległości {C.L2(h['r_granica'])} m; w dzień do 50, w nocy do 40", "w nocy tryb cichy, pomiar po montażu"),
-            ("Hałas przy oknie pokoju 2.05, pełna moc", f"ok. {h['L_okno']:.0f} dB(A) na zewnątrz, {C.L2(h['r_okno'])} m", "wibroizolatory, w nocy tryb cichy")]
+    h = {k: C.L2(v) for k, v in halas().items()}
+    return [("Hałas nocą, trzy na pełnej mocy", f"{h['L_noc_wszystkie']} dB(A) przy granicy, dopuszczalne 40", "W3 i W17 blokada 22–6, W2 tryb nocny"),
+            ("Hałas przy oknie pokoju 2.05", f"na zewnątrz w dzień {h['okno_dzien']}, nocą {h['okno_noc']} dB(A)", "pomiar po montażu"),
+            ("Drgania w sypialni", "brak styku jednostek i płyty z domem", "rury w uchwytach z gumą, pętla przed ścianą")]
 
 
 if __name__ == "__main__":

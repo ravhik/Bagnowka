@@ -363,9 +363,9 @@ def arkusz_schemat():
         ['zanik i powrót zasilania', 'światła wyłączone, żaluzje nie ruszają same'],
     ], h=2.0, pad=.5, tytul='5. PRÓBY ODBIOROWE SMART HOME')
     bil = [['IO1 wejścia', 'DI10, DI11, DI12, DI13; hol DI15–DI17', '15 / 32', '53 %'], ['IO1 wyjścia', 'DO08 zwolnione; DO09, DO10, DO11', '10 / 32', '69 %'], ['IO3 wejścia', 'DI03, DI04, DI10', '8 / 32', '75 %'],
-           ['PWM2 kanały', 'CH8 dla G5', '4 / 8', '50 %'], ['DIM2', 'O1', '1 / 2', '50 %'], ['szyna DIN', 'Q17 2 M + K-3D 1 M w rzędzie 2; PWM3 7 M (P-211), RCBO oświetlenia 3 M (P-227), pięć RCBO 1 M zamiast 2 M (P-277)', '127 / 182 M', '30 % *']]
+           ['PWM2 kanały', 'CH8 dla G5', '4 / 8', '50 %'], ['DIM2', 'O1', '1 / 2', '50 %'], ['szyna DIN', 'Q17 2 M + K-3D 1 M w rzędzie 2; PWM3 7 M (P-211), RCBO oświetlenia 3 M (P-227), pięć RCBO 1 M zamiast 2 M (P-277), klimatyzacja Q18 i Q19 2 × 1 M (P-322)', '129 / 182 M', '29 % *']]
     yb = r.tabela(xw, 150, [('Moduł RPral', 34), ('Zmiana 1.04', 84), ('Po zmianie', 28), ('Rezerwa', 26)], bil, h=2.0, pad=.5, tytul='6. BILANS MODUŁÓW')
-    r.pakapit('Zajętość modułów z bazy punktów po uporządkowaniu adresów (P-211). * Szyna DIN: RCBO Q05, Q06, Q14, Q15 i Q16 w wersji 1 M (P-277). '
+    r.pakapit('Zajętość modułów z bazy punktów po uporządkowaniu adresów (P-211). * Szyna DIN: RCBO Q05, Q06, Q14–Q16, Q18 i Q19 w wersji 1 M (P-277, P-322). '
               'Prefabrykator RPral potwierdza model. Obudowa bez zmian.', xw, yb - 3, 172, 2.0)
     return r
 

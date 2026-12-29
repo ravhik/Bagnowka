@@ -29,7 +29,7 @@
 | `TP04` | H | 10700, -11630, 0 | W | TS09 | — / → TS09 wejście FS | Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny |
 | `TS09` | H | 11525, -10029, 1100 | W | LS01 | — (24 V z LS) / → LS01 strefa Z2 (sterujący) | Czujnik temperatury w ramce KL10 za płaską zaślepką ze szczelinami, bez nastawy na miejscu (P-281); strefy LS01.Z2 i Z3 (1.10 + 1.11) |
 | `W19` | G | 6610, -13630, 2500 | N | RG | RG-Q07 / — | Pergola P4 (= PER na E01): puszka IP65 3F |
-| `W3` | G | 11540, -10984, 2350 | W | RPral | z AC-Z / — | Jedn. wewn. klimatyzacji 1.10 na ścianie WC; rury, kabel 4G1,5 i skropliny według IS-K1 |
+| `W3` | G | 11540, -10984, 2350 | W | RPral | z AC-W3 / — | Jedn. wewn. klimatyzacji 1.10 na ścianie WC; rury, kabel 4G1,5 i skropliny według IS-K1 |
 | `ZA04` | T | 7200, -8600, 0 | S | SATEL | — (SATEL) / Z37 | Czujnik zalania za stacją robota; sygnał do odcięcia wody |
 | `ZB01` | T | 11080, -11100, 2800 | SUFIT | RACK | — / SW-A PoE; VLAN 30 | Tylko kabel z zapasem obok AP01. Koordynatora Zigbee nie kupujemy, dopóki nie pojawi się urządzenie, które go wymaga |
 

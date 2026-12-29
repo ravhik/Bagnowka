@@ -18,7 +18,7 @@ KL23 • k1 Si1a+Si1b, k2 PDLC. Ciąg Si1a biegnie bez przerw od drzwi przez ca�
 | GN68 | 10125 | -15975 | 300 | RP1-Q09 | — | C405 | YDYp 3×2,5 | 5 | Podwójne naprzeciw RTV (południe) |
 | GN45 | 11220 | -10947 | 300 | RP1-Q09 | — | C181 | YDYp 3×2,5 | 6 | Baza robota (rezerwa), przy wejściu do siłowni |
 | GN43 | 13300 | -17155 | 300 | RP1-Q14 | — | C179 | YDYp 3×2,5 | 15 | Bieżnia: gniazdo 2P+Z 16 A, obwód wydzielony B2 |
-| W17 | 14085 | -12832 | 2240 | z AC-Z | — | C183 | H07RN-F 4G1,5 od AC-Z + rury Cu w otulinie | 8 | Split na SP07 nad lustrem. Kierownica wzdłuż przejścia. Rury i skropliny według IS-K2. |
+| W17 | 14085 | -12832 | 2240 | z AC-W17 | — | C183 | H07RN-F 4G1,5 od AC-W17 + rury Cu w otulinie | 12 | Split na SP07 nad lustrem. Kierownica wzdłuż przejścia. Rury i skropliny według IS-K2. |
 | N9 | 12840 | -17200 | 2070 | RP1-Q03 | RP1/IO2.DO07 → W18 | C184 | — | — | Folia PDLC w glifie O9 (mleczna po wyłączeniu, przezierna po załączeniu) |
 | TS16 | 11260 | -10947 | 1500 | — (24 V z LS) | → LS03 strefa Z5 (sterujący) | C411 | YTKSY 2×2×0,8 | 6 | Czujnik temperatury / termostat ukryty w puszce pod zaślepką, bez lokalnej nastawy — STERUJĄCY strefę LS03.Z5 (2.06) [rev2] |
 | TH04 | 11390 | -10947 | 1500 | — | RP1/IO2 RS-485 | C286 | U/UTP Cat.6 | 9 | Czujnik RH/T Modbus RTU 24 V, bez CO₂ (P-285) • identyfikować przez PD/TH04 |

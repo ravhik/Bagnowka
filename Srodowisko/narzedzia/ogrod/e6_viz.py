@@ -771,8 +771,9 @@ class Scene:
         # robot, klimatyzator, słupki
         x0, y0, x1, y1 = b(G.ROBOT)
         self.bx(x0 + .1, y0 + .12, -.07, x1 - .05, y1 - .12, .18, "anth", .05)
-        x0, y0, x1, y1 = b(G.ACZ)
-        self.bx(x0, y0, .35, x1, y1, 1.0, "white", .02)
+        for k, g in G.ACZ.items():
+            x0, y0, x1, y1 = b(g)
+            self.bx(x0, y0, G.ACZ_Z[k][0] / MM, x1, y1, G.ACZ_Z[k][1] / MM, "white", .02)
         for k, v in G.SLUPKI.items():
             x, y = v["xy"][0] / MM, v["xy"][1] / MM
             self.bx(x - .06, y - .06, -.1, x + .06, y + .06, .52, "anth", .006)

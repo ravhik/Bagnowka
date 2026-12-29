@@ -49,10 +49,9 @@
 |---|---|---|---|---|---|
 | `W-1.05` | Wywiew | 60 | 2 szt. | 16150, -9480 | Wywiew łazienki bezpośrednio przed wejściem do kabiny 181×110 (≥500 mm od opraw i MW3) |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. P (2 punkty)
+## 5. Połączenia z terenem i ogrodem — E6 rev. P (1 punkt)
 > Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
 
 | ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |
 |---|---|---|---|---|---|---|---|
-| `EL5` | oświetlenie | kinkiet ogrodu, grupa ELW | 18100, -10500 | 2150 | RG-Q12 | ściana wsch. między oknami 1.05 i 1.06, nad jednostką AC-Z — stożek światła pada na jej wierzch | — |
-| `AC-Z` | klimatyzacja | jednostka zewn. na ścianie | 18275, -10400 | — | RPral-Q14 | jednostka zewn. multi-split na wsporniku, ściana wsch.; nad nią kinkiet EL5 (WE-E6-29); w E6 bez gniazda serwisowego GZ02 (WE-E6-21: inwestor nie chce gniazd na elewacji) | — |
+| `EL5` | oświetlenie | kinkiet ogrodu, grupa ELW | 18100, -10500 | 2150 | RG-Q12 | ściana wsch. między oknami 1.05 i 1.06; klimatyzacja przeniesiona na południe, światło pada na lamele i opaskę (P-322) | — |

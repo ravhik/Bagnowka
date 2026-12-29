@@ -36,7 +36,7 @@
 | `SM9S` | L | 17585, -16893, 400 | W | RPral | RPral-Q03 / stałe 230 V, czujnik w oprawie | Gotowa oprawa pod szafką płd. z własnym czujnikiem ruchu i światła; stałe 230 V, przelotowo z SM9N |
 | `TH02` | H | 13715, -13620, 600 | E | RPral | — / RPral/IO1 RS-485 | czujnik CO₂/RH/T ukryty od spodu płyty TV PTV (skraj płn. przy szafie, 94 cm od TV, niewidoczny z pokoju) |
 | `TS06` | H | 15465, -11050, 1480 | W | LS02 | — (24 V z LS) / → LS02 strefa Z3 (sterujący) | Czujnik temperatury w zlicowanej bezramkowej osłonie szczelinowej w kolorze tynku NCS S 1502-Y50R (dyskretny, w przejściu na murowanej SW15, poza skrzydłem D-1.07); strefa LS02.Z3 |
-| `W2` | G | 14860, -10034, 2350 | S | RPral | z AC-Z / — | Jedn. wewn. klimatyzacji nad D-1.07; rury, kabel 4G1,5 i skropliny według IS-K1 |
+| `W2` | G | 14860, -10034, 2350 | S | RPral | z AC-W2 / — | Jedn. wewn. klimatyzacji nad D-1.07; rury, kabel 4G1,5 i skropliny według IS-K1 |
 
 ## 2. Instalacje sanitarne WOD-KAN (0 przyborów)
 _Brak przyborów WOD-KAN w tym pomieszczeniu._
@@ -52,5 +52,11 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 |---|---|---|---|---|---|
 | `N-1.07` | Nawiew | 60 | 2 szt. | 14920, -15280 | Między SM1c i SM1d — strumień przed łóżkiem, nie na śpiących |
 
-## 5. Połączenia z terenem i ogrodem — E6 rev. P (0 punktów)
-_Brak przyłączy terenu w tym pomieszczeniu._
+## 5. Połączenia z terenem i ogrodem — E6 rev. P (3 punkty)
+> Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.
+
+| ID | Branża | Rodzaj | X, Y [mm] | h [mm] | Obwód / źródło | Uwagi | Kontrola |
+|---|---|---|---|---|---|---|---|
+| `AC-W2` | klimatyzacja | jednostka zewn. na płycie | 18442, -14134 | — | RPral-Q18 | sypialnia, MUZ-AY25VG; na płycie w opasce, bez styku z elewacją (P-322) | — |
+| `AC-W3` | klimatyzacja | jednostka zewn. na płycie | 18442, -15360 | — | RPral-Q14 | strefa dzienna, MUZ-AY50VG; na płycie w opasce (P-322) | — |
+| `AC-W17` | klimatyzacja | jednostka zewn. na płycie | 18442, -16584 | — | RPral-Q19 | siłownia, MUZ-AY35VG; na płycie w opasce (P-322) | — |

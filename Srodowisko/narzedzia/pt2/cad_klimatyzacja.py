@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Arkusze klimatyzacji domu: IS-K1 parter, IS-K2 poddasze, IS-K3 przekroje, jednostka zewnętrzna i bilans.
+"""Arkusze klimatyzacji domu: IS-K1 parter, IS-K2 poddasze, IS-K3 przekroje, jednostki zewnętrzne i bilans.
 Dane i kontrole: klimatyzacja.py. Wynik: Srodowisko/_build/instalacje/IS-K*.dxf; druk cadcraft_arkusze.py."""
 import sys
 
@@ -10,7 +10,7 @@ import cad_instalacje_dom as C
 import cad_pion_s1 as S1
 import klimatyzacja as K
 
-D, AC, J, T, SK = K.D, K.AC, K.J, K.T, K.D["skropliny"]
+D, Z, J, T, SK, POS = K.D, K.Z, K.J, K.T, K.D["skropliny"], K.POS
 W, S = "S-KLIMA", "S-SKROPLINY"
 L2 = C.L2
 KOL = (214, 232, 240)
@@ -18,7 +18,7 @@ X, B = 572, 259
 
 
 def ark(nr, tytul, skala):
-    return C.Rys("A1", nr, tytul, f"{skala}   •   osie w mm od osi 1/A, y ujemne na południe   •   rzędne od ±0,00", "Instalacje sanitarne — klimatyzacja", skala, C.model("0"), stadium=C.STADIUM)
+    return C.Rys("A1", nr, tytul, f"{skala}   •   osie w mm od osi 1/A, y ujemne na południe   •   rzędne od ±0,00", "Instalacje sanitarne — klimatyzacja", skala, C.model("1", "2026-12-29"), stadium=C.STADIUM)
 
 
 def bryla(r, g, w=W, rgb=KOL):
@@ -94,7 +94,7 @@ def detale(r, y):
 
 
 def k1():
-    r, sc = ark("IS-K1", "Klimatyzacja — parter: salon z jadalnią (W3), sypialnia (W2), jednostka zewnętrzna", "1:25"), 25
+    r, sc = ark("IS-K1", "Klimatyzacja — parter: salon z jadalnią (W3), sypialnia (W2), jednostki zewnętrzne", "1:25"), 25
     okno = box(7800, -17900, 20400, -7300)
     r.rzutnia(26, 88, 514, 440, (14100, -12600), sc)
     r.polnoc(548, 530, 6)
@@ -122,32 +122,53 @@ def k1():
     for q in C.trasy()["rury"]:
         if q["id"] in ("KA-W", "WC2"):
             C.linia_tnij(r, LineString(q["pkt"]), okno, "S-KAN", lineweight=25)
-    e = D["elewacja"]
-    bryla(r, box(*AC["box"]))
-    r.tekst("AC-Z  " + AC["model"].split()[-1], (19000, -10350), 2.4, sc, al="ML", w=W, gr=True)
-    r.tekst("840 × 330 × 710, spód +450", (19000, -10460), 2.2, sc, al="ML", w=W)
-    r.wielokat(box(18020, e["y"][0], 18080, e["y"][1]), W, lineweight=40)
-    r.linia((18080, -9850), (18960, -9700), W, lineweight=13)
-    r.tekst("wiązki w ociepleniu elewacji", (19000, -9700), 2.2, sc, al="ML", w=W)
-    r.wymiary([-11839, AC["box"][1], AC["box"][3], -9169], 18700, sc, "y", odn=18520, j="mm")
+    r.lam([(18130, -12639), (18150, -12639), (18150, -17830), (16140, -17830)], "A-SCIANA-WYKONCZ", lineweight=25)
+    r.tekst("lico elewacji", (17900, -17760), 2.0, sc, w="A-POMIESZCZENIE")
+    p = POS["plyta"]["box"]
+    r.wielokat(box(*p), "A-SCIANA-WYKONCZ", lineweight=25)
+    x, y, d = POS["rura_spustowa"]
+    r.m.add_circle((x, y), d, dxfattribs={"layer": "S-KAN", "lineweight": 25})
+    r.linia((x + d, y), (18960, y), "S-KAN", lineweight=13)
+    r.tekst("rura spustowa RS5", (19000, y), 2.2, sc, al="ML", w="S-KAN")
+    for k, v in Z.items():
+        x0, y0, x1, y1 = v["box"]
+        bryla(r, box(*v["box"]))
+        r.linia((x0, y1 - v["zawory"]), (x1, y1 - v["zawory"]), W, lineweight=18)
+        c = (y0 + y1) / 2
+        r.linia((x1 + 30, c - 250), (x1 + 230, c - 250), W, lineweight=25)
+        for q in (-1, 1):
+            r.linia((x1 + 230, c - 250), (x1 + 170, c - 250 + 35 * q), W, lineweight=25)
+        r.tekst(f"{k}  {v['model']}", (19000, c + 110), 2.4, sc, al="ML", w=W, gr=True)
+        r.tekst(f"800 × 285 × {v['z'][1] - v['z'][0]}, spód +{v['z'][0]}", (19000, c), 2.2, sc, al="ML", w=W)
+        r.tekst(f"{v['masa_kg']} kg, {v['obwod']}".replace(".", ","), (19000, c - 110), 2.2, sc, al="ML", w=W)
+        ye = T[v["dla"]]["podloga"][-1][1]
+        r.wielokat(box(18000, ye - 45, 18060, ye + 45), W, lineweight=40)
+    r.wymiary([-12639, -13300, *(q for v in Z.values() for q in (v["box"][3], v["box"][1]))], 18900, sc, "y", odn=18680, j="mm")
     r.wymiary([13654, 14255, 14461, 15259, 15466], -11350, sc, "x", odn=-10300, j="mm")
     r.wymiary([-11383, -10585, -9884], 11080, sc, "y", odn=11300, j="mm")
     y = jednostki(r, 553, ("W2", "W3"))
-    y = r.tabela(X, y, [("Jednostka zewnętrzna AC-Z", 120), ("Wartość", 139)],
-                 [("Model, chłód nominalny", f"{AC['model']}, {L2(AC['chlod_kW'])} kW"), ("Pobór mocy, prąd", f"{L2(AC['pobor_kW'], 2)} kW, {L2(AC['prad_A'])} A przy 230 V, najwyżej {AC['prad_max_A']} A"),
-                  ("Zabezpieczenie według producenta", f"{AC['zabezpieczenie_A']} A, projekt ma C16"), ("Czynnik", AC["czynnik"]), ("Masa", f"{AC['masa_kg']} kg, wspornik z wibroizolatorami")], 2.2, 1.1, "Jednostka zewnętrzna") - 7
+    f = lambda q, m=1: L2(q, m)
+    y = r.tabela(X, y, [("Jednostki zewnętrzne", 91), *((k, 56) for k in Z)],
+                 [("Model", *(v["model"] for v in Z.values())), ("Chłodzi", *(C.NAZWY[J[v["dla"]]["pom"]] if v["dla"] != "W3" else "strefa dzienna" for v in Z.values())),
+                  ("Chłód nominalny / najwyższy", *(f"{f(J[v['dla']]['kW'])} / {f(v['chlod_max_kW'])} kW" for v in Z.values())),
+                  ("Pobór, prąd największy", *(f"{f(v['pobor_kW'], 2)} kW, {f(v['prad_max_A'])} A" for v in Z.values())),
+                  ("Obwód, faza", *(f"{v['obwod']}, {v['faza']}" for v in Z.values())), ("Aparat, kabel", *(f"RCBO {'C16' if v['zabezpieczenie_A'] == 16 else 'C10'} 30 mA, YKY 3×2,5" for v in Z.values())),
+                  ("R32: fabryczny + dopełnienie", *(f"{f(v['R32_kg'], 2)} kg + {K.dopelnienie(v['dla']):.0f} g" for v in Z.values())),
+                  ("Masa, moc akustyczna", *(f"{f(v['masa_kg'])} kg, {v['LwA']} dB(A)" for v in Z.values()))], 2.0, .9, "Trzy niezależne układy") - 6
     dol = opisy(r, y, [
         ("Zakres", "Trzy jednostki według decyzji inwestora: strefa dzienna, sypialnia, siłownia. Bez rezerw do innych pokoi."),
         ("W3", "Wisi na ścianie WC 1.08, nawiew nad stołem w stronę kuchni i salonu. Łopatki ustawić na południowy zachód, nie na krzesła."),
         ("W2", "Nad drzwiami D-1.07. Przesunięta o 264 mm na wschód, bo poprzednie położenie wchodziło 58 mm w szafę. Powietrze płynie przejściem, obok łóżka."),
-        ("Rury", "Z jednostki w bruździe pionowo do stropu, przez otwór Ø100 i dalej w ociepleniu podłogi poddasza, arkusz IS-K2. Jeden odcinek miedzi od jednostki do jednostki, bez łączeń w ścianie i podłodze."),
+        ("Jednostki zewnętrzne", "Stoją na wspólnej płycie w opasce, 1,06 m na południe od okna garderoby, poza lamelami. Między nimi 350 mm na dojście do zaworów."),
+        ("Cisza w sypialni", "Płyta i jednostki nie dotykają domu. Nie wieszać ich na elewacji: za ścianą stoi łóżko. Szczegół na IS-K3."),
+        ("Rury", "Bruzda do stropu, otwór Ø100, dalej ukosem w ociepleniu podłogi poddasza, arkusz IS-K2. Jeden odcinek miedzi, bez łączeń w ścianie i podłodze."),
         ("Skropliny", "Odpływ grawitacyjny, bez pompek. W2: rura w bruździe, syfon suchy w SW15, DN50 pod płytą do KA-W. W3: przez ścianę do szafki W01 w WC, syfon i podejście WC. Syfony dostępne do czyszczenia."),
         ("Przed betonem", "Odcinek DN50 dla W2 ułożyć przed płytą na gruncie. Dwa otwory Ø100 w stropie zostawić przed betonowaniem, za zgodą konstruktora."),
         ("Bruzdy", "Tylko w ścianach działowych SW19a, SW17 i SW15, głębokość do 50 mm. Ścian nośnych nie kuć."),
-        ("Elektryka", "Kabel 4G1,5 biegnie razem z rurami. Zasilanie AC-Z z RPral-Q14. Aparat RCBO C25 30 mA typ A, kabel YKY 3×4 (P-270), sprawdza elektryk."),
-        ("Podstawa", "Wymiary i limity z instrukcji producenta. Model to propozycja. Następca MXZ-3F68VF5 wymaga jednostek MSZ-AY, wtedy powtórzyć sprawdzenie.")])
+        ("Elektryka", "Kabel 4G1,5 biegnie razem z rurami. Trzy obwody z RPral, każdy na innej fazie (P-322), sprawdza elektryk."),
+        ("Podstawa", "Wymiary i limity z instrukcji producenta. Modele to propozycja, przy zamianie powtórzyć sprawdzenie.")])
     detale(r, dol)
-    C.legenda(r, [(W, None, "jednostki i wiązki rur"), (S, "KRESKOWA", "skropliny"), ("S-KAN", None, "kanalizacja pod płytą"), ("K-KOLIZJA", None, "otwór w stropie")])
+    C.legenda(r, [(W, None, "jednostki i wiązki rur"), ("A-SCIANA-WYKONCZ", None, "płyta pod jednostki"), (S, "KRESKOWA", "skropliny"), ("S-KAN", None, "kanalizacja pod płytą"), ("K-KOLIZJA", None, "otwór w stropie")])
     return r
 
 
@@ -165,14 +186,13 @@ def k2():
                 r.wielokat(q, "S-WENT-KANAL", lineweight=9)
     for k in T:
         wiazka(r, T[k]["podloga"])
-    g = LineString(SK["W17"]["pkt"]).offset_curve(-75, join_style=2)
-    r.linie(g, S, lineweight=40)
+    r.linie(LineString(SK["W17"]["pkt"]), S, lineweight=40)
     bryla(r, K.obrys("W17"))
     r.tekst("W17  " + J["W17"]["model"], (13720, -13130), 2.4, sc, al="ML", w=W, gr=True, tlo=True)
     r.tekst(f"spód H {round(J['W17']['h'] - 149.5)}", (13720, -13230), 2.2, sc, al="ML", w=W, tlo=True)
-    for k, p in (("W3", (14700, -11200)), ("W2", (16100, -9750)), ("W17", (15700, -12600))):
+    for k, p in (("W3", (14800, -12263)), ("W2", (16250, -11249)), ("W17", (15250, -13318))):
         r.opis([f"{k}  rury 6,35 + 9,52, kabel"], p, sc, h=2.2, promien=5, w=W, maxr=60)
-    r.tekst("skropliny W17, PVC 32, spadek 1 %", (17060, -11700), 2.0, sc, w=S, rot=90, tlo=True)
+    r.tekst("skropliny W17, PVC 32, spadek 1 %", (17080, -16560), 2.0, sc, w=S, tlo=True)
     for k in ("W2", "W3"):
         o = T[k]["strop"]
         r.m.add_circle(o["xy"], o["d"] / 2, dxfattribs={"layer": "K-KOLIZJA", "lineweight": 40})
@@ -182,19 +202,25 @@ def k2():
         h = 90 if k == "SP06" else 120
         r.wielokat(box(x - h, y - o["d"] / 2, x + h, y + o["d"] / 2), "K-KOLIZJA", lineweight=40)
         r.opis([f"{k}  Ø{o['d']}"], (x, y), sc, h=2.2, promien=7, w="K-KOLIZJA", maxr=80)
-    r.wymiary([13640, 14560, 16700, 16900, 17490], -13450, sc, "x", odn=-13350, j="mm")
-    r.wymiary([-12600, -11200, -9950, -9840, -9750, -8883], 15000, sc, "y", odn=15050, j="mm")
+    for k, v in Z.items():
+        r.wielokat(box(*v["box"]), W, lineweight=18)
+        r.tekst(k, (18442, (v["box"][1] + v["box"][3]) / 2), 2.2, sc, w=W, rot=90)
+    r.wymiary([13640, 14560, 14950, 17440, 17730], -16700, sc, "x", odn=-16600, j="mm")
+    r.wymiary([-10085, *(o["xy"][1] for k, o in D["otwory"].items() if k != "SP06"), -17410], 18900, sc, "y", odn=18650, j="mm")
     r.wymiary([11600, 13460], -11330, sc, "x", odn=-11250, j="mm")
     y = jednostki(r, 553, ("W17",))
     y = r.tabela(X, y, [("Otwór", 28), ("Oś X / Y", 48), ("Oś z", 26), ("Ø mm", 24), ("Ściana", 60), ("Dla", 73)],
-                 [(k, f"{o['xy'][0]} / {o['xy'][1]}", f"+{o['z']}", o["d"], "nośna wewnętrzna 18 cm" if k == "SP06" else "zewnętrzna wsch., pod oknem", o["dla"]) for k, o in D["otwory"].items()]
+                 [(k, f"{o['xy'][0]} / {o['xy'][1]}", f"+{o['z']}", o["d"], "nośna wewnętrzna 18 cm" if k == "SP06" else "zewnętrzna wschodnia", o["dla"]) for k, o in D["otwory"].items()]
                  + [(f"strop {k}", f"{T[k]['strop']['xy'][0]} / {T[k]['strop']['xy'][1]}", "+2800", T[k]["strop"]["d"], "strop żelbetowy 20 cm", k) for k in ("W2", "W3")], 2.2, 1.1, "Otwory do zgody konstruktora") - 7
+    y = r.tabela(X, y, [("Trasa w podłodze", 34), ("Punkty załamań X / Y od osi 1/A", 201), ("Rury m", 24)],
+                 [(k, "   •   ".join(f"{a} / {b}" for a, b in T[k]["podloga"]), L2(K.dlugosc(k))) for k in ("W2", "W3", "W17")], 2.0, 1.0, "Trasy wiązek") - 7
     opisy(r, y, [
-        ("Trasa", "Rury leżą w ociepleniu podłogi, na stropie, pod rurami ogrzewania. Trzy wiązki biegną obok siebie i się nie krzyżują. Wychodzą przez ścianę wschodnią pod oknem pokoju 2.05 i schodzą w ociepleniu elewacji do AC-Z."),
-        ("Kanały", "Wiązki krzyżują kanały rekuperacji W-1.08 i W-1.06, zawsze jeden naraz. Kanał 51 mm i rury 32 mm razem mają 83 mm i mieszczą się w 140 mm ocieplenia."),
+        ("Trasa", "Rury leżą w ociepleniu podłogi, na stropie, pod rurami ogrzewania. Idą ukosem, najkrótszą drogą, i się nie krzyżują. Każda wychodzi przez ścianę wschodnią nad swoją jednostką i schodzi pionowo w ociepleniu elewacji. Punkty załamań podaje tabela."),
+        ("Kanały", "Wiązki krzyżują kanały rekuperacji W-1.08, W-1.06 i N-1.07, zawsze jeden naraz. Kanał 51 mm i rury 32 mm razem mają 83 mm i mieszczą się w 140 mm ocieplenia."),
         ("Ściana SP06", "Jeden wiercony otwór Ø100 w najniższej warstwie bloczków. Ściana jest nośna, dlatego potrzebna jest zgoda konstruktora. Przejście drzwiami odpada: leżą tam już dwa kanały i wiązka by się nie zmieściła."),
+        ("Ściana SP07", "Ściana działowa między 2.05 a siłownią. Dla W2 i W3 dwa przejścia 200 × 60 w pierwszej warstwie bloczków."),
         ("W17", "Nad lustrem T16, zejście rur w bruździe ściany działowej SP07 na X 14560. Lustra nie kotwić w pasie 14 460–14 660."),
-        ("Skropliny W17", "Rura PVC 32 obok wiązki, spadek co najmniej 1 %, od +3120 do +3055. Dalej w ociepleniu elewacji, wylot z siatką nad opaską żwirową. Zastępuje odpływ do szachtu przy kominie, który nie miał odbiornika."),
+        ("Skropliny W17", "Rura PVC 32 obok wiązki, spadek co najmniej 1 %, od +3120 do +3055. Dalej w ociepleniu elewacji, wylot z siatką nad opaską żwirową za AC-W17."),
         ("Wykonanie", "Miedź chłodnicza w izolacji co najmniej 9 mm, łuki od R100, bez łączeń w podłodze. Połączenia lutowane, dostępne przy jednostkach. Próba azotem i próżnia przed zakryciem, zdjęcia z miarą."),
         ("Nawiew", "W17 kierować wzdłuż sufitu na wolną część sali, nie na osobę na bieżni.")])
     C.legenda(r, [(W, None, "jednostka i wiązki rur"), (S, "KRESKOWA", "skropliny W17"), ("S-WENT-KANAL", None, "kanał rekuperacji parteru"), ("K-KOLIZJA", None, "otwór do zgody konstruktora")])
@@ -208,7 +234,7 @@ def mur(r, g, m="SILIKAT", sc=20):
 
 
 def k3():
-    r = ark("IS-K3", "Klimatyzacja — widoki ścian, jednostka zewnętrzna, przekrój podłogi, bilans", "1:5, 1:20, 1:25")
+    r = ark("IS-K3", "Klimatyzacja — widoki ścian, jednostki zewnętrzne, przekrój podłogi, bilans", "1:5, 1:20, 1:25")
     sc = 20
     tyt = lambda t, x, y: r.pt(t, x, y, 3.2, gr=True)
     # 01 W3, widok na wschód: oś pozioma = −y (północ po lewej)
@@ -273,31 +299,42 @@ def k3():
     r.lam([(dx + 14484, z0 + 25), (dx + 14640, z0 + 20), (dx + 14640, -110)], S, lineweight=40)
     r.opis(["bruzda w SP07", "rury i skropliny"], (dx + 14600, 700), sc, h=1.9, promien=7, w=W, maxr=60)
     r.wymiary([0, z0, z0 + 299], dx + 13580, sc, "y", odn=dx + 13680, j="mm")
-    # 04 AC-Z: przekrój x–z
+    # 04 jednostka zewnętrzna: przekrój x–z w osi AC-W3, za ścianą sypialnia
     dx = 80000
-    tyt("04   Jednostka zewnętrzna, przekrój przez ścianę wschodnią   1:25", 30, 384)
-    r.rzutnia(26, 150, 150, 228, (dx + 17900, 2200), 25)
+    tyt("04   Jednostki zewnętrzne przy sypialni, przekrój   1:25", 30, 384)
+    r.rzutnia(26, 150, 150, 228, (dx + 17900, 1950), 25)
     mur(r, t(17640, 0, 17880, 2750), sc=25)
     mur(r, t(16500, 2800, 17880, 3000), "ZELBET", 25)
     mur(r, t(17640, 2750, 17880, 2800), "ZELBET", 25)
-    mur(r, t(17490, 3000, 17730, 3530), sc=25)
-    for g in (t(17880, -300, 18080, 3000), t(17730, 3000, 18080, 3530), t(17730, 3530, 17930, 4700)):
+    mur(r, t(17490, 3000, 17730, 3950), sc=25)
+    for g in (t(17880, -470, 18130, 3000), t(17730, 3000, 18130, 3530), t(17730, 3530, 17930, 3950)):
         r.wielokat(g, "A-SCIANA-WYKONCZ", lineweight=25)
-    r.wielokat(t(17600, 3530, 17680, 4700), "A-STOLARKA", lineweight=25)
-    r.tekst("okno 2.05", (dx + 17330, 4200), 2.0, 25, w="A-POMIESZCZENIE")
+    r.linia((dx + 18150, -470), (dx + 18150, 3530), "A-SCIANA-WYKONCZ", lineweight=13)
     for z in (3140, 3230):
         r.linia((dx + 16500, z), (dx + 17490, z), "A-SCIANA-WYKONCZ", lineweight=18)
-    r.linia((dx + 16500, 3060), (dx + 17990, 3055), W, lineweight=50)
-    r.lam([(dx + 17990, 3055), (dx + 17990, 1000), (dx + 18180, 850)], W, lineweight=50)
-    r.lam([(dx + 18030, 3045), (dx + 18030, 150), (dx + 18150, 100)], S, lineweight=40)
-    bryla(r, t(18180, 450, 18510, 1160))
-    r.tekst("AC-Z", (dx + 18345, 800), 2.6, 25, w=W, gr=True)
-    r.lam([(dx + 18080, 430), (dx + 18520, 430), (dx + 18080, 150)], "A-KONTUR", lineweight=35)
-    r.linia((dx + 18080, -50), (dx + 19200, -50), "A-KONTUR", lineweight=50)
-    r.tekst("opaska żwirowa", (dx + 18700, -150), 2.0, 25, w="A-POMIESZCZENIE")
-    r.tekst("1.05", (dx + 17000, 1400), 2.2, 25, w="A-POMIESZCZENIE")
-    r.wymiary([-50, 450, 1160, 3055, 3530], dx + 18900, 25, "y", odn=dx + 18560, j="mm")
-    r.wymiary([dx + v for v in (17880, 18080, 18180, 18510)], 1450, 25, "x", odn=1200, j="mm")
+    e, v = D["elewacja"], Z["AC-W3"]
+    z0, z1 = v["z"]
+    r.linia((dx + 16500, 3063), (dx + e["x"], 3055), W, lineweight=50)
+    r.lam([(dx + e["x"], 3055), (dx + e["x"], 400), (dx + 18230, 400), (dx + 18230, 250), (dx + 18320, 250)], W, lineweight=50)
+    P = POS["plyta"]
+    a0, _, a1, _ = P["box"]
+    mur(r, t(a0, P["z"][0], a1, P["z"][1]), "ZELBET", 25)
+    r.wielokat(t(a0 - 50, P["z"][0] - 400, a1 + 50, P["z"][0]), "A-SCIANA-WYKONCZ", lineweight=18)
+    r.tekst("kruszywo 400", (dx + (a0 + a1) / 2, P["z"][0] - 200), 1.9, 25, w="A-POMIESZCZENIE")
+    r.wypelnij(t(a0 + 20, P["z"][1], a1 - 20, z0), (70, 70, 74))
+    bryla(r, t(18300, z0, 18585, z1))
+    r.tekst("AC-W3", (dx + 18442, (z0 + z1) / 2), 2.4, 25, w=W, gr=True, rot=90)
+    r.linia((dx + 18660, -60), (dx + 19500, -60), "A-KONTUR", lineweight=50)
+    r.linia((dx + 18150, -60), (dx + a0, -60), "A-KONTUR", lineweight=50)
+    r.wielokat(t(17145, 250, 17600, 1150), "W-MEBLE", lineweight=18)
+    r.tekst("łóżko", (dx + 17370, 700), 2.0, 25, w="A-POMIESZCZENIE")
+    r.tekst("1.07", (dx + 17000, 1900), 2.2, 25, w="A-POMIESZCZENIE")
+    r.tekst("2.06", (dx + 17000, 3600), 2.2, 25, w="A-POMIESZCZENIE")
+    for q, (a, b), zt in (("rury w ociepleniu, uchwyty z gumą", (e["x"], 2200), 2200), ("pętla rur przed ścianą", (18230, 400), 1350), ("guma 100 mm", (18600, 70), 1150)):
+        r.lam([(dx + a, b), (dx + 18650, zt)], W, lineweight=13)
+        r.tekst(q, (dx + 18680, zt), 2.0, 25, al="ML", w=W, tlo=True)
+    r.wymiary([P["z"][0], P["z"][1], z0, z1], dx + 18900, 25, "y", odn=dx + 18660, j="mm")
+    r.wymiary([dx + q for q in (17880, 18150, a0, a1)], -800, 25, "x", odn=-560, j="mm")
     # 05 przekrój podłogi 1:5 w miejscu skrzyżowania z kanałem
     dx = 100000
     tyt("05   Podłoga poddasza, wiązka nad kanałem   1:5", 196, 384)
@@ -320,23 +357,21 @@ def k3():
     dx = 120000
     tyt("06   Schemat połączeń", 196, 286)
     r.rzutnia(192, 150, 240, 130, (dx + 2400, 1300), 20)
-    bryla(r, t(3700, 700, 4600, 1900))
-    r.tekst("AC-Z", (dx + 4150, 1500), 3.2, 20, w=W, gr=True)
-    r.tekst("R32, 6,8 kW", (dx + 4150, 1250), 2.2, 20, w=W)
-    for i, k in enumerate(("W17", "W2", "W3")):
-        z = 2150 - i * 850
+    for i, k in enumerate(("W2", "W3", "W17")):
+        z, v = 2150 - i * 850, Z[K.ZEWN[k]]
         bryla(r, t(100, z - 150, 1300, z + 250))
         r.tekst(f"{k}  {L2(J[k]['kW'])} kW", (dx + 700, z + 110), 2.8, 20, w=W, gr=True)
         r.tekst(J[k]["model"], (dx + 700, z - 60), 2.0, 20, w=W)
-        zz = 1750 - i * 350
-        xm = 2900 - (i if i else 0) * 0 + (300 if i == 1 else 0)
-        r.lam([(dx + 1300, z + 90), (dx + xm, z + 90), (dx + xm, zz + 30), (dx + 3700, zz + 30)], W, lineweight=50)
-        r.lam([(dx + 1300, z + 30), (dx + xm - 60 * (1 if z > zz else -1) * (1 if z != zz else 0), z + 30), (dx + xm - 60 * (1 if z > zz else -1), zz - 30), (dx + 3700, zz - 30)], W, lineweight=25)
-        r.tekst(f"6,35 + 9,52, {L2(K.dlugosc(k))} m, 4G1,5", (dx + 2080, z + 190), 2.0, 20, w=W)
+        bryla(r, t(2950, z - 150, 4150, z + 250))
+        r.tekst(K.ZEWN[k], (dx + 3550, z + 110), 2.8, 20, w=W, gr=True)
+        r.tekst(v["model"], (dx + 3550, z - 60), 2.0, 20, w=W)
+        r.linia((dx + 1300, z + 90), (dx + 2950, z + 90), W, lineweight=50)
+        r.linia((dx + 1300, z + 30), (dx + 2950, z + 30), W, lineweight=25)
+        r.tekst(f"6,35 + 9,52, {L2(K.dlugosc(k))} m, 4G1,5", (dx + 2125, z + 170), 2.0, 20, w=W)
         r.linia((dx + 700, z - 150), (dx + 700, z - 330), S, lineweight=40)
         r.tekst({"W17": "skropliny na opaskę żwirową", "W2": "skropliny do KA-W", "W3": "skropliny do podejścia WC"}[k], (dx + 760, z - 270), 2.0, 20, w=S, al="ML")
-    r.linia((dx + 4150, 700), (dx + 4150, 350), "E-SILA", lineweight=50)
-    r.tekst("RPral-Q14: RCBO C25, YKY 3×4 (P-270)", (dx + 3900, 230), 2.0, 20, w="E-SILA")
+        r.linia((dx + 3550, z - 150), (dx + 3550, z - 330), "E-SILA", lineweight=50)
+        r.tekst(f"{v['obwod']}, RCBO C{v['zabezpieczenie_A']}, {v['faza']}", (dx + 3500, z - 270), 2.0, 20, w="E-SILA", al="MR")
     # tabele
     x, y = 446, 548
     z = {k: K.zyski(k) for k in J}
@@ -346,11 +381,11 @@ def k3():
                   ("Słońce przez okna, żaluzje opuszczone", *(W0(z[k]["slonce_zal"]) for k in ("W2", "W3", "W17")), W0(sum(q["slonce_zal"] for q in z.values()))),
                   ("Razem z żaluzjami", *(W0(z[k]["razem"]) for k in ("W2", "W3", "W17")), W0(sum(q["razem"] for q in z.values()))),
                   ("Razem bez żaluzji", *(W0(z[k]["bez_zal"]) for k in ("W2", "W3", "W17")), W0(sum(q["bez_zal"] for q in z.values()))),
-                  ("Moc jednostki", *(W0(J[k]["kW"] * 1000) for k in ("W2", "W3", "W17")), W0(AC["chlod_kW"] * 1000))], 2.4, 1.3, "Dobór mocy") - 8
+                  ("Moc jednostki", *(W0(J[k]["kW"] * 1000) for k in ("W2", "W3", "W17")), W0(sum(q["kW"] for q in J.values()) * 1000))], 2.4, 1.3, "Dobór mocy") - 8
     ko = K.kontrole()
     y = r.tabela(x, y, [("Sprawdzenie", 170), ("Wynik", 185), ("Ocena", 30)], [(a, c, "OK" if b else "NIE") for a, b, c in ko], 2.2, .9, "Kontrole z modelu domu") - 8
     y = r.tabela(x, y, [("Warunek", 120), ("Szacunek", 145), ("Co zrobić", 120)], K.warunki(), 2.2, 1.0, "Do pilnowania") - 8
-    opisy(r, y, [("Założenia bilansu", "Szacunek do doboru, nie projektowe obliczenie zysków. Słońce 450 W/m² od południa i 600 W/m² od zachodu, g szyb 0,5, żaluzje przepuszczają 15 %. Chłodzenia podłogą nie odliczono. Gdy żaluzje są podniesione w całym domu, jednostka zewnętrzna nie wystarczy.")], x, 385, 45)
+    opisy(r, y, [("Założenia bilansu", "Szacunek do doboru, nie projektowe obliczenie zysków. Słońce 450 W/m² od południa i 600 W/m² od zachodu, g szyb 0,5, żaluzje przepuszczają 15 %. Chłodzenia podłogą nie odliczono. Każda jednostka wystarcza także przy podniesionych żaluzjach, W3 bez zapasu.")], x, 385, 45)
     return r
 
 

@@ -7,7 +7,7 @@
 - PT02-G01 (1:50): Elektryka, osprzęt Simon 55, SATEL, LAN/PoE, Audio i trasy kablowe
 - PT02-S01 (1:50): Instalacje WOD-KAN — rzeczywiste trasy ZW/CW/kanalizacji ze spadkami i Z-3/KS1
 - PT02-C01 (1:50): Ogrzewanie podłogowe, ścienne i chłodzenie pasywne — 19 rzeczywistych pętli CO01/CO02
-- PT02-H01 (1:50): Rekuperacja Zehnder Q600 (trasy 51×132), KN-1.11 i klimatyzacja AC-Z (W2, W3)
+- PT02-H01 (1:50): Rekuperacja Zehnder Q600 (trasy 51×132), KN-1.11 i klimatyzacja W2, W3 (W2, W3)
 - PT02-K01 (1:50): Koordynacja międzybranżowa, wnęki instalacyjne, przepusty i strefy zakazu wiercenia
 - PT02-W01..W06 (1:25): Szczegółowe, zwymiarowane karty stref bez śmieci sąsiednich pomieszczeń
 - PT02-R01 (1:20): Rozwinięcia ścian — 1.05 Łazienka, 1.08 WC, 1.01 Wiatrołap (od ±0,00!)
@@ -441,8 +441,8 @@ def build_all_18_sheets():
     r.pakapit('Kolor niebieski = pętle z chłodzeniem pasywnym (min. temp. zasil. 18°C > punkt rosy 15,8°C). Kolor czerwony = ogrzewanie ścienne 1.05/1.08 (strefa bez wiercenia!).', 408, 108, 174, 2.0)
     saved.append(_save_to_pt2(r))
 
-    # 8. PT02-H01: Rekuperacja (trasy 51×132) + okap KN-1.11 + AC-Z
-    r = _sheet('H01', 'PARTER 1.01–1.15   /   Rekuperacja Zehnder Q600 i klimatyzacja AC-Z', 'PT02 • kanały płaskie 51×132 w 140 mm EPS, N:300 / W:370 m³/h, KN-1.11, W2/W3', '1:50', 'Wentylacja i klimatyzacja')
+    # 8. PT02-H01: Rekuperacja (trasy 51×132) + okap KN-1.11 + W2, W3
+    r = _sheet('H01', 'PARTER 1.01–1.15   /   Rekuperacja Zehnder Q600 i klimatyzacja W2, W3', 'PT02 • kanały płaskie 51×132 w 140 mm EPS, N:300 / W:370 m³/h, KN-1.11, W2/W3', '1:50', 'Wentylacja i klimatyzacja')
     r.rzutnia(22, 16, 380, 384, cen_all, 50)
     r.polnoc(388, 384)
     r.podzialka(28, 14, 50, 5)
@@ -464,7 +464,7 @@ def build_all_18_sheets():
         r.wypelnij(Point(x, y).buffer(110), col)
         r.wielokat(Point(x, y).buffer(110), Z)
         r.opis(f"{k} ({a['q']})", (x, y), 50, h=1.85, promien=2.8, gr1=True, tlo=True, pole=vp_all)
-    # Jednostki AC-Z (W2 1.07 i W3 1.10)
+    # Jednostki W2, W3 (W2 1.07 i W3 1.10)
     for ack in ('W2', 'W3'):
         if ack in pts:
             ax, ay = pts[ack][2], pts[ack][3]

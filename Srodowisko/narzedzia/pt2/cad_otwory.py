@@ -69,7 +69,7 @@ def otwory():
         x, y = v["xy"]
         a(f"P{i}", f"klimatyzacja {v['dla']}, oś +{v['z'] / 1000:.2f}".replace(".", ","), f"Ø{v['d']}", x, y, box(x - 120, y - v["d"] / 2, x + 120, y + v["d"] / 2) if k != "SP06" else box(x - 90, y - v["d"] / 2, x + 90, y + v["d"] / 2), "ściana poddasza " + k.split("-")[0], "K-13")
     x, y, z = INS["kanaly"]["CZERP"]["pkt"][0]
-    a("P4", f"czerpnia rekuperacji Ø250, oś +{z / 1000:.2f}".replace(".", ","), "Ø300", 2650, y, box(2530, y - 150, 2770, y + 150), "ściana zach. poddasza", "K-22")
+    a("P5", f"czerpnia rekuperacji Ø250, oś +{z / 1000:.2f}".replace(".", ","), "Ø300", 2650, y, box(2530, y - 150, 2770, y + 150), "ściana zach. poddasza", "K-22")
     return o
 
 
@@ -131,7 +131,7 @@ def kontrola():
 
 # ============================================================ arkusze
 def ark(nr, tytul):
-    r = C.Rys("A1", nr, tytul, "1:50   •   osie w mm od osi 1/A, y ujemne na południe   •   rzędne od ±0,00", "Koordynacja — materiał dla konstruktora", "1:50", C.model("6"), stadium="KOORDYNACJA — DO UZGODNIENIA")
+    r = C.Rys("A1", nr, tytul, "1:50   •   osie w mm od osi 1/A, y ujemne na południe   •   rzędne od ±0,00", "Koordynacja — materiał dla konstruktora", "1:50", C.model(*(("7", "2026-12-29") if nr == "OT-1" else ("6",))), stadium="KOORDYNACJA — DO UZGODNIENIA")
     r.rzutnia(24, 82, 404, 470, (9050, -8800), SC)
     r.polnoc(412, 538, 6)
     r.podzialka(30, 66, SC, 5)
@@ -206,7 +206,7 @@ def ot1():
                  ("Kable", "S21 i S22 to wyjście kabli z rozdzielnicy w pralni, pod suchą wnęką A14 łazienki 2.03, poza natryskiem. Tuleje Ø32–Ø50 pokazuje OT-2, przejścia rur przez fundamenty OT-3."),
                  ("Ocena A", "Otwór mieści się między prętami #12 co 24 cm (K-20, K-21). Pręty rozsunąć, nie przecinać."),
                  ("Ocena B", "Przy każdej krawędzi 2#12 dołem i górą, 60 cm poza otwór, i 1#12 ukośnie w narożach. Stal zastępuje przecięte pręty."),
-                 ("Ocena C", "Otwór w murze lub ściance. Omija trzpienie i wieńce. P4: pas 4–7 cm pod skośnym wieńcem zabetonować razem z wieńcem."),
+                 ("Ocena C", "Otwór w murze lub ściance. Omija trzpienie i wieńce. P5: pas 4–7 cm pod skośnym wieńcem zabetonować razem z wieńcem."),
                  ("Zatwierdzenie", "Ocena według PW konstrukcji. Konstruktor zatwierdza ją przed zbrojeniem stropu.")])
     return r
 

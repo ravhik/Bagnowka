@@ -22,8 +22,10 @@ Rev. H (2026-12-12): maliny usunięte, borówki na ich miejscu. Rev. K (2026-12-
 import math
 import os
 import random
+from pathlib import Path
 
 import numpy as np
+import yaml
 from shapely.geometry import Polygon, Point, box, LineString, MultiPolygon
 from shapely.ops import unary_union
 from shapely.prepared import prep
@@ -190,7 +192,10 @@ _XB = xW(-650) + 1650                              # wsch. krawędź rabaty zach
 ROBOT = box(_XB - 750, -1050, _XB, -250)           # rev. F: stacja robota w rabacie zach., wyjazd na trawnik (kreska inwestora)
 POTS = [(-1080, -19080), (9450, -19080), (18400, -19080)]   # donice 50 × 50 × 60 na krawędzi tarasu: naroże zach., między tarasami, naroże wsch.
 POT = 500
-ACZ = box(X_E2, -10850, X_E2 + 350, -9950)             # jednostka zewn. klimatyzacji AC-Z na wsporniku (rev2)
+_KL = yaml.safe_load((Path(__file__).resolve().parents[3] / "01_Baza_Domu/instalacje/klimatyzacja.yaml").read_text("utf8"))
+ACZ = {k: box(*v["box"]) for k, v in _KL["jednostki_zewn"].items()}      # trzy jednostki zewn. klimatyzacji w opasce (P-322)
+ACZ_Z = {k: v["z"] for k, v in _KL["jednostki_zewn"].items()}
+ACZ_PAD = box(*_KL["posadowienie"]["plyta"]["box"])
 SZ_TANK = box(18800 - 1600, 3600 - 1400, 18800 + 1600, 3600 + 1400)
 ZD_C, ZD_R = (15900, -27900), 1100                 # zbiornik deszczówki przy szklarni, właz w pasie technicznym (WS)
 ZD_C_OLD = tuple(src.SITE["RAIN_TANK"]["c"])

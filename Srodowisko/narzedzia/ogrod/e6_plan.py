@@ -391,8 +391,10 @@ def draw_structures(msp, under=True):
     # stacja robota, jednostka klimatyzacji
     fill(msp, G.ROBOT, (90, 92, 96))
     ol(msp, G.ROBOT, "W-OGR-MEBLE")
-    fill(msp, G.ACZ, (200, 202, 206))
-    ol(msp, G.ACZ, "W-OGR-MEBLE")
+    ol(msp, G.ACZ_PAD, "W-OGR-MALA")
+    for g in G.ACZ.values():
+        fill(msp, g, (200, 202, 206))
+        ol(msp, g, "W-OGR-MEBLE")
     # elementy podziemne (przerywane) i włazy
     if under:
         for g in (G.CRATES, G.SZ_TANK):

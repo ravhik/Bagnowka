@@ -96,7 +96,7 @@ def register():
         ("WE", "W19", "pergola", f"{xy((6610, -13630))} → {xy(G.W19)}, h 2,50: L1 silniki dachu, LED; L2 rolety ZIP; L3 promiennik 2 kW", "RG-Q07 B16 3P wystarcza; rev. M: czujnik wiatru i deszczu w komplecie z pergolą (P-304)"),
         ("WE", "głośniki", "1 głośnik w belce pergoli", "kabel C230 ze wzmacniacza w 1.14 przez przepust przy W19", "rev. N: decyzja inwestora 28.12.2026 (P-311), bez głośników AU04 i AU05 na elewacji"),
         ("WE", "EL", "kinkiety elewacji 6 szt.", "→ 4 małe kinkiety w dół: " + ", ".join(f"{l['id']} {xy(l['xy'])}" for l in O.PTS if l["grp"] in ("EL", "ELW")) + "; EL3 h 2,00, pozostałe h 2,15; EL2 usunięty",
-         "rev. F (uwaga inwestora); EL5 wypada nad jednostką AC-Z — stożek światła pada na jej wierzch; przepusty kabli przed ociepleniem; rev. I: EL1 o 0,31 m na zach. od osi ściany nośnej SW18 (KT-10); rev. L: 230 V z RG-Q12"),
+         "rev. F (uwaga inwestora); klimatyzacja AC-W2, AC-W3 i AC-W17 stoi dalej na południe (P-322), EL5 oświetla lamele; przepusty kabli przed ociepleniem; rev. I: EL1 o 0,31 m na zach. od osi ściany nośnej SW18 (KT-10); rev. L: 230 V z RG-Q12"),
         ("WE", "LB", "LED nad bramą garażową (nowy)", "profil 5,5 m w nadprożu, 24 V, zasilacz w garażu", "RG-Q42; rev. L: RG/IO1.DO15"),
         ("WE", "LW", "LED we wnęce wejściowej (nowy)", "profil 5,3 m w podsufitce +2,30, 12 cm od lameli, 24 V, zasilacz w garażu", "RG-Q42; rev. L: RG/IO1.DO16"),
         ("WE", "OG1", "słupki 6 szt.", "→ 2 niskie słupki h 0,60 przy dojściu + 1 punkt OG4.4 w płycie na końcu chodnika", "żadnych słupków na trawniku; RG-Q42"),

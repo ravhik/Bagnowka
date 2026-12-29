@@ -37,7 +37,7 @@ add("OG4.4", "OG4", "punkt w płycie chodnika Ø 60, emisja boczna", (-560, -120
 for i, xy in enumerate(G.OG6_XY, 1):
     add(f"OG6.{i}", "OG6", "grzybek h 0,50 na skraju rabaty, światło tylko w dół", xy, 500, 100, 2, "rabata zach. między hortensjami: oświetla rośliny, daje orientację na chodniku", "RG-Q42", ip="IP65")
 for id_, xy, why in (("EL1", (13250, G.Y_S2), "lamele między wyjściem z salonu i z sypialni; rev. I: 0,31 m na zach. od osi ściany SW18 (KT-10)"), ("EL3", (5080, G.Y_JS), "lamele tarasu głównego między drzwiami kuchni a HS jadalni, nad gniazdem GN-T"),
-                     ("EL4", (G.X_E2, -7000), "ściana wsch. między oknami 1.04 i 1.05"), ("EL5", (G.X_E2, -10500), "ściana wsch. między oknami 1.05 i 1.06, nad jednostką AC-Z")):
+                     ("EL4", (G.X_E2, -7000), "ściana wsch. między oknami 1.04 i 1.05"), ("EL5", (G.X_E2, -10500), "ściana wsch. między oknami 1.05 i 1.06")):
     add(id_, "ELW" if id_ in ("EL4", "EL5") else "EL", "mały kinkiet-tuba, światło tylko w dół", xy, 2150 if id_ != "EL3" else 2000, 150, 3, why, "RG-Q42", ip="IP54")
 for i, (x, az) in enumerate([(2560, 0.0), (5640, 180.0)], 1):
     add(f"PG2.{i}", "PG2", "reflektor nastawny w belce między modułami, 36°", (x, -16500), 2550, 250, 3, "na blat stołu, z boku: nie świeci w oczy siedzącym", "RG-Q12", beam=36.0, az=az, el=-48.0, ip="IP65")

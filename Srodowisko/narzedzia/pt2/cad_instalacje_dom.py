@@ -32,6 +32,7 @@ DATA = "2026-12-27"
 DATA_ARK = {"IE-1.06": "2026-12-28", "IE-1.11": "2026-12-28", "IE-1.02": "2026-12-28", "IE-1.03": "2026-12-28", "IE-1.09": "2026-12-28", "IE-1.10": "2026-12-28", "IE-1.05": "2026-12-28", "IE-1.07": "2026-12-28", "IE-1.15": "2026-12-28"}      # P-281: czujniki w ramkach włączników; P-280: RS-485 bez bramek
 REW = {"CO": "2", "IS": "1"}                  # CO rew. 2 i IS rew. 1: rozdzielacz CO01 w garażu pod O11, pion S1 z 1.14 do wnęki SP12a, 1.13 bez pętli
 REW_ARK = {**{f"CO-{p}": "3" for p in ("1.01", "1.10", "1.11", "1.12", "1.13", "1.14", "2.01")}, "CO-2.07": "4", **{f"IS-{p}": "2" for p in ("1.01", "1.10", "1.12", "1.14", "1.15")}, "IS-1.13": "3", "IS-1.11": "4", "IS-1.07": "3", "CO-2.03": "3", "IE-1.02": "8", "IE-1.03": "4", "IE-1.05": "2", "IE-1.06": "6", "CO-1.06": "3", "IS-1.06": "2", "CO-1.07": "3", "IE-1.07": "7", "IE-1.09": "4", "IE-1.10": "6", "IE-1.11": "3", "IE-1.15": "4"}                                 # późniejsze rewizje pojedynczych arkuszy: P-202 okap, P-203 otwór D4, D1–D5 + rev. 5
+REW_ARK["IS-1.05"], DATA_ARK["IS-1.05"] = "2", "2026-12-29"      # P-322
 for _p in ("1.01", "1.03", "1.04", "1.05", "1.06", "1.07", "1.08", "1.09", "1.10", "1.11", "1.12", "1.14"):      # P-244: nowe skrzynki w 2.07, inne długości i początki kanałów
     REW_ARK[f"IS-{_p}"] = str(int(REW_ARK.get(f"IS-{_p}", REW["IS"])) + 1)
 for _r in ("IS-1.02", "IS-1.03", "IS-1.08", "IS-1.10", "IS-1.11", *(f"CO-2.0{_i}" for _i in range(1, 8))):      # P-247…P-249: kanał W-1.03, wyrzut okapu, podłogówka poddasza drzwiami
@@ -499,7 +500,7 @@ def is_(pom):
            ("Woda", "PE-RT/Al/PE w otulinie, w ociepleniu podłogi pod dojściami ogrzewania. Rury wody krzyżują dojścia pętli niżej o 95 mm. Gdzie krzyżują się dwie rury wody, jedna schodzi na −0,245. Woda nie przechodzi przez ściany nośne poza drzwiami. Próba 10 bar przed zakryciem."),
            ("Kanalizacja", "PVC-U pod płytą, spadek co najmniej 2%. Przejścia przez płytę szczelne. Próba przed zasypaniem."),
            ("Ogrzewanie", f"Pętle i dojścia pokazuje arkusz CO-{pom}.")]
-    klima = {"1.05": "Odpływ skroplin W2, Ø50 pod płytą do KA-W, ułożyć przed betonowaniem. Jednostka AC-Z wisi na zewnątrz ściany wschodniej.",
+    klima = {"1.05": "Odpływ skroplin W2, Ø50 pod płytą do KA-W, ułożyć przed betonowaniem.",
              "1.07": "Jednostka W2 nad drzwiami. Syfon suchy skroplin w ścianie SW15, H 500, z dostępem.",
              "1.08": "Skropliny W3 wchodzą przez ścianę do szafki W01, syfon suchy H 1300, dalej do podejścia WC.",
              "1.09": "Salon chłodzi jednostka W3 w jadalni.", "1.10": "Jednostka W3 na ścianie WC, chłodzi całą strefę dzienną."}

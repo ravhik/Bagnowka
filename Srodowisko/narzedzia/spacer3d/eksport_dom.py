@@ -309,8 +309,7 @@ def woda(T):
     for g, t in K["trasy"].items():
         b = t["bruzda"]
         x, y = (v / 1000 for v in b["xy"])
-        i = {"W3": 0, "W2": 1, "W17": 2}[g]
-        p = [(x, y, b["z"][0] / 1000 if g != "W17" else 5.47), (x, y, 3.07), *mz(t["podloga"][1:], 3.07), (18.02, -9.8 - .05 * i, 3.06), (18.02, -9.8 - .05 * i, 1.0), (18.2, -9.98, .9)]
+        p = [(x, y, b["z"][0] / 1000 if g != "W17" else 5.47), (x, y, 3.07), *mz(t["podloga"][1:], 3.07), (K["elewacja"]["x"] / 1000, t["podloga"][-1][1] / 1000, 3.06), (K["elewacja"]["x"] / 1000, t["podloga"][-1][1] / 1000, .4), (18.42, t["podloga"][-1][1] / 1000, .3)]
         rura("klim", "czynnik", f"Czynnik R32 do {g}: {K['jednostki'][g]['model']}, {K['jednostki'][g]['kW']} kW", .07, p, k=0 if g != "W17" else 1)
     rura("went", "kominek", INS["kanaly"]["KOMINEK"]["opis"], .12, [[c / 1000 for c in q] for q in INS["kanaly"]["KOMINEK"]["pkt"]], k=0)
 
