@@ -41,6 +41,14 @@ input[type=checkbox] { accent-color: var(--a); width: 16px; height: 16px; margin
 #mapa { right: 12px; bottom: 12px; padding: 8px; width: 214px; display: none; z-index: 4; } #plan { width: 100%; display: block; border-radius: 4px; cursor: pointer; } #gdzie { padding: 0 2px 6px; font-weight: 600; font-size: 13px; }
 body[data-tryb=spacer] #mapa { display: block; } body[data-tryb=spacer] #prawy { max-height: calc(100% - 272px); }
 #info { left: 12px; bottom: 134px; width: 372px; padding: 11px 14px; max-height: 32vh; overflow: auto; user-select: text; -webkit-user-select: text; } #info p { margin: 2px 0 6px; } #info b { color: var(--a); font-weight: 600; } #info small { display: block; color: var(--t2); }
+#smart { left: 12px; top: 66px; width: 372px; max-height: calc(100% - 212px); display: flex; flex-direction: column; z-index: 6; }
+#smart header { display: flex; align-items: center; padding: 9px 10px 9px 14px; font-weight: 600; font-size: 15px; } #smart header button { margin-left: auto; font-weight: 400; font-size: 14px; }
+#smart .tr { overflow: auto; padding: 0 14px 14px; scrollbar-width: thin; } #smart h2 { font-size: 13px; font-weight: 600; color: var(--t2); margin: 12px 0 6px; } #smart h2:first-child { margin-top: 2px; }
+#shs { display: flex; flex-wrap: wrap; gap: 6px; } #shs button { padding: 5px 9px; font-size: 13px; } #shp { width: 100%; } #shr { width: 100%; }
+.ob { display: grid; grid-template-columns: 52px 1fr auto; gap: 2px 10px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--lin); } .ob button { padding: 5px 0; font-size: 13px; } .ob small { color: var(--t2); margin-left: 7px; font-size: 12px; } .ob output { font-variant-numeric: tabular-nums; color: var(--t2); } .ob input { grid-column: 2 / -1; }
+#sho .ob { display: flex; } #sho .ob span { flex: 1; } #sho .ob button { padding: 5px 9px; } .wa { display: flex; gap: 8px; align-items: center; margin: 14px 0 10px; }
+#podp { position: fixed; left: 0; top: 0; z-index: 4; pointer-events: none; background: var(--tlo); border-radius: 6px; padding: 6px 10px; max-width: 280px; font-size: 13px; } #podp b, #podp span, #podp small { display: block; } #podp span { color: var(--t); } #podp small { color: var(--t2); font-size: 12px; }
+#kom { position: fixed; left: 50%; bottom: 64px; transform: translateX(-50%); z-index: 6; background: var(--tlo); border-radius: 6px; padding: 8px 14px; opacity: 0; transition: opacity .2s; pointer-events: none; max-width: calc(100% - 24px); } #kom.jest { opacity: 1; } #kom b { color: var(--a); font-weight: 600; }
 #pom { left: 50%; bottom: 12px; transform: translateX(-50%); padding: 7px 12px; color: var(--t2); font-size: 13px; display: none; align-items: center; gap: 10px; white-space: nowrap; }
 body[data-tryb=spacer] #pom { display: flex; }
 #cel { position: fixed; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.6); display: none; } .lock #cel { display: block; }
@@ -53,6 +61,7 @@ body[data-tryb=spacer] #pom { display: flex; }
 @media (max-width: 1240px) { #pom { display: none !important; } }
 @media (max-width: 899px) {
   #gora { max-width: none; right: 12px; width: auto; flex-wrap: nowrap; overflow-x: auto; } #gora h1 { display: none; } #gora > * { flex: none; } #skroty button { flex: none; white-space: nowrap; }
+  #smart { width: auto; right: 12px; max-height: calc(100% - 170px); }
   #prawy { top: 66px; width: min(300px, calc(100% - 24px)); max-height: calc(100% - 190px) !important; } #prawy.zw { width: auto; }
   #dol { right: 12px; width: auto; padding: 6px 12px; } #dol .wi { display: none; } #dol .su { margin: 0; } #czasT { font-size: 15px; }
   #mapa { bottom: 78px; width: 128px; } #info { bottom: 210px; right: 12px; width: auto; max-height: 26vh; } #joy { bottom: 92px; }
@@ -63,7 +72,7 @@ body[data-tryb=spacer] #pom { display: flex; }
 <body data-tryb="orbit">
 <canvas id="c" tabindex="0" aria-label="Widok 3D domu i ogrodu"></canvas>
 <div id="etyk"></div><div id="cel"></div>
-<nav class="pan" id="gora"><h1>Dom Bagnówka</h1><button data-tryb="orbit">Z lotu ptaka</button><button data-tryb="spacer">Spacer</button><span class="kr"></span><span id="skroty"></span><select id="miejsca" aria-label="Przejdź do miejsca"></select></nav>
+<nav class="pan" id="gora"><h1>Dom Bagnówka</h1><button data-tryb="orbit">Z lotu ptaka</button><button data-tryb="spacer">Spacer</button><span class="kr"></span><span id="skroty"></span><button id="shb" aria-pressed="false">Smart Home</button><select id="miejsca" aria-label="Przejdź do miejsca"></select></nav>
 <section class="pan" id="prawy"><header>Widok i instalacje <button data-zw="prawy" aria-expanded="true">Zwiń</button></header><div class="tr">
 <div class="wi"><button id="bim">Inspekcja X-Ray</button><button id="wsz">Wszystkie</button></div>
 <div class="su"><label for="xr">Ściany, stropy, dach</label><output id="xrT"></output></div><input type="range" id="xr" min="0" max="100" value="100">
@@ -82,6 +91,15 @@ body[data-tryb=spacer] #pom { display: flex; }
 </div></section>
 <section class="pan" id="dol"><div class="su"><label for="czas">Pora dnia, 21 czerwca</label><output id="czasT"></output></div><input type="range" id="czas" min="0" max="23.95" step="0.05" value="13"><div class="wi"><button data-pora="13">Dzień</button><button data-pora="20.1">Złota godzina</button><button data-pora="23.2">Noc</button></div></section>
 <section class="pan" id="info" hidden></section>
+<section class="pan" id="smart" hidden><header>Smart Home <button id="shx">Zamknij</button></header><div class="tr">
+<h2>Sceny</h2><div id="shs"></div>
+<h2><label for="shp">Światło w pokoju</label></h2><select id="shp"></select><div id="shl"></div>
+<div id="shoN"><h2>Osłony okien</h2><div id="sho"></div></div>
+<label class="wa"><input type="checkbox" id="shc">Czujniki obecności zapalają światło</label>
+<button id="shr">Przywróć tryb automatyczny</button>
+<p class="uw">Klawisze na ścianach działają jak w projekcie: krótkie kliknięcie, przytrzymanie, dwuklik. Osłony i gaszenie przez czujniki są przyspieszone.</p>
+</div></section>
+<div id="podp" hidden></div><div id="kom" role="status"></div>
 <section class="pan" id="mapa"><div id="gdzie"></div><canvas id="plan" width="428" height="400"></canvas></section>
 <div class="pan" id="pom"><span>WSAD ruch, Shift szybciej, przeciągnij, aby się rozejrzeć</span><button id="mysz">Steruj myszą</button></div>
 <div id="joy"><i></i></div>

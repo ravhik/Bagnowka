@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bl import *  # noqa: E402,F403
+from strefy import STREFY  # noqa: E402
 
 S1 = json.loads((R / "_build/S1/scena.json").read_text("utf8"))
 OG = json.loads((BUD / "ogrod.json").read_text("utf8"))
@@ -21,13 +22,15 @@ UKLAD = [
     ("salon/dywan", sum(S1["dywan"]["x"]) / 2, sum(S1["dywan"]["y"]) / 2, 0, 0, "salon"), ("salon/rtv", XE, sum(S1["rtv"]["y"]) / 2, 0, 0, "salon"), ("salon/panel_tv", XE, S1["tv"]["os_y"], 0, 0, "salon"),
     *[("salon/kolumna", XE - fk["od_sciany"] - fk["wym"][1] / 2, y, 0, 0, "salon") for y in fk["y"]], ("salon/fikus", *S1["fikus"]["xy"], 0, 0, "salon"),
     ("salon/kominek", 0, 0, 0, 0, "salon"), ("salon/karnisz", 0, 0, 0, 0, "salon"), ("salon/obrazy", 0, 0, 0, 0, "salon"),
+    *[(f"dzienna/{n}", 0, 0, 0, 0, "dzienna") for n in ("posadzka", "listwy", "ciag_zach", "polwysep", "wysoka", "agd", "drobiazgi", "hokery", "stol", "krzesla", "lampa", "schody", "zabudowa_schody", "karnisz_j")],
+    *[(f"sypialnia/{n}", 0, 0, 0, 0, "sypialnia") for n in ("szafa", "sciana_tv", "dekor", "lamele_lozka", "lozko", "szafki_nocne", "dywan_s", "karnisz_s", "sciana_garderoby", "garderoba")], ("osprzet/osprzet", 0, 0, 0, 0, "zewn"), *[(f"pokoje/{m}", 0, 0, 0, 0, p) for p, q in STREFY.items() if "auto" in q for m in q["modele"]],
     *[(f"elewacja/{n}", 0, 0, 0, 0, "zewn") for n in ("tynk", "lamele", "dach", "scianka", "rynny", "okna", "wyloty")], *[(f"stolarka/{n}", 0, 0, 0, 0, "zewn") for n in ("okna2", "dz1", "brama", "dachowe", "drzwi")], ("taras/nawierzchnia", 0, 0, 0, 0, "zewn"), ("taras/pergola", 0, 0, 0, 0, "zewn"),
     ("taras/stol", 4095, -16500, ZT, 0, "zewn"), *[("taras/krzeslo", 3095 + 350 + k * 650, -16500 + s * (500 + 225), ZT, 0 if s > 0 else 180, "zewn") for k in range(3) for s in (1, -1)],
     ("taras/kanapa", 8370, -16550, ZT, 0, "zewn"), ("taras/fotel_taras", 7350, -15750, ZT, 90, "zewn"), ("taras/fotel_taras", 7350, -17650, ZT, -90, "zewn"), ("taras/stolik_taras", 7350, -16700, ZT, 0, "zewn"),
     ("taras/krzeslo_tarasik", 13300, -18900, ZT, 0, "zewn"), ("taras/krzeslo_tarasik", 16850, -18900, ZT, 0, "zewn"), ("taras/stolik_tarasik", 13950, -18300, ZT, 0, "zewn"), ("taras/stolik_tarasik", 17600, -18300, ZT, 0, "zewn"),
     ("taras/skrzynia", 5080, -13970, ZT, 0, "zewn"), ("taras/grill", 1150, -14070, ZT, 0, "zewn"), ("taras/jacuzzi", -100, -16760, ZT, 0, "zewn"),
     *[("taras/donica", x, -19080, ZT, 0, "zewn") for x in (-1080, 9450, 18400)], ("rabata/sciolka", 0, 0, 0, 0, "zewn")]
-KOLEKCJE = {"salon": "Interior", "elewacja": "Architecture", "stolarka": "Architecture", "taras": "Garden", "rabata": "Vegetation"}
+KOLEKCJE = {"dzienna": "Kitchen", "sypialnia": "Furniture", "osprzet": "Electrical", "pokoje": "Interior", "salon": "Interior", "elewacja": "Architecture", "stolarka": "Architecture", "taras": "Garden", "rabata": "Vegetation"}
 
 
 def powloka(M):
@@ -113,6 +116,221 @@ def powloka(M):
     return L
 
 
+def lupina(M, pak):
+    """Tynk ścian, sufit i posadzka strefy (strefy.py): lica z IFC przesunięte 1 mm do środka; bez lic ukrytych i tych, które ma już salon."""
+    J = json.loads((BUD / "dom.json").read_text("utf8"))
+    V, F = np.fromfile(BUD / "dom.v.bin", "f4").reshape(-1, 3), np.fromfile(BUD / "dom.f.bin", "u4").reshape(-1, 3)
+    S = STREFY[pak]
+    STR = S["reg"]
+    X0, Y0, X1, Y1 = min(r[0] for r in STR), min(r[1] for r in STR), max(r[2] for r in STR), max(r[3] for r in STR)
+    w = lambda c: any(a < c.x < d and b < c.y < e for a, b, d, e in STR) and 0 < c.z < 2.801
+    L = []
+    for nz, war, mt in ((f"tynk {pak}", ("sciany",), "tynkw"), (f"sufit {pak}", ("stropy",), "sufit")):
+        VV, FF = [], []
+        for e in J["el"]:
+            if e["w"] in war and (e["m"] == "tynk" and e["k"] == 0 or e["n"].startswith("STROP-0")):
+                v = V[e["v"][0]:sum(e["v"])]
+                a, b = v.min(0), v.max(0)
+                if e["n"].startswith("ZG-") or a[0] > X1 + .05 or b[0] < X0 - .06 or a[1] > Y1 + .06 or b[1] < Y0 - .05 or b[2] < .1:
+                    continue
+                FF += (F[e["f"][0]:sum(e["f"])] + len(VV)).tolist()
+                VV += v.tolist()
+        o = obj(nz, np.array(VV) * 1000, FF, M[mt], gladko=False)
+        if war[0] == "sciany":
+            c = pudlo("nic", (90000, 0, 0, 90100, 100, 100), M["tynkw"], r=0)
+            b = o.modifiers.new("Suma", "BOOLEAN")
+            b.operation, b.object, b.solver, b.use_self = "DIFFERENCE", c, "EXACT", True
+            utrwal(o)
+            bpy.data.objects.remove(c)
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=3e-4)
+        bmesh.ops.dissolve_limit(bm, angle_limit=.01, verts=bm.verts, edges=bm.edges)
+        for co, no in [((x, 0, 0), (1, 0, 0)) for x in S["x"]] + [((0, y, 0), (0, 1, 0)) for y in S["y"]] + [((0, 0, z), (0, 0, 1)) for z in (.001, 2.7995)]:
+            bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co, plane_no=no)
+        zle, wid = [], set()
+        for q in bm.faces:
+            q.normal_update()
+            c = q.calc_center_median()
+            k = tuple(round(t, 3) for t in c) + (round(q.calc_area(), 4),)
+            ok = w(c + q.normal * .006) and not w(c - q.normal * .006) or w(c + q.normal * .006) and war[0] == "sciany" and .001 < c.z < 2.7995
+            if war[0] == "stropy":
+                ok = q.normal.z < -.9 and w(c - Vector((0, 0, .01))) and not (c.x > 9.2705 and c.y < -11.6 and c.x < 9.27)
+            elif abs(q.normal.z) > .5 and c.z > 2.7:
+                ok = False
+            if not ok or k in wid:
+                zle.append(q)
+            wid.add(k)
+        bmesh.ops.delete(bm, geom=zle, context="FACES")
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=3e-4)
+        pr = {}
+        for q in bm.faces:
+            q.normal_update()
+            for x in q.verts:
+                if not any(q.normal.dot(m) > .9 for m in pr.setdefault(x, [])):
+                    pr[x].append(q.normal.copy())
+        for x, N in pr.items():
+            x.co += sum(N, Vector()) * .001
+        bm.to_mesh(o.data)
+        bm.free()
+        o["info"], o["w"], o["k"] = ("Tynk wewnętrzny NCS S 1502-Y50R", "sciany", 0) if war[0] == "sciany" else ("Sufit: strop tynkowany, malowany", "stropy", 0)
+        uv(o)
+        o["lm"], o["pak"] = 1, pak
+        if S["pom"]:
+            o["pom"] = S["pom"]
+        L.append(o)
+        print("łupina", nz, len(o.data.polygons), "lic")
+    for pocz, mt in S["podl"].items():
+        for e in J["el"]:
+            if e["n"].startswith(pocz) and e["w"] == "podlogi":
+                o = obj(pocz, V[e["v"][0]:sum(e["v"])] * 1000, F[e["f"][0]:sum(e["f"])], M[mt], gladko=False)
+                o["info"], o["w"], o["k"], o["lm"], o["pak"], o["pom"] = e["n"], "podlogi", 0, 1, pak, e["p"]
+                uv(o)
+                L.append(o)
+    return L
+
+
+def lupina_auto(M, pak):
+    """Tynk, sufit ze skosami i posadzka pokoju: wszystkie lica przegród przecięte ze sobą i z obrysem pokoju, zostają te, które widać z wnętrza (promienie do punktów w pokoju). Lica przesunięte 1 mm do środka."""
+    from mathutils.bvhtree import BVHTree
+    sys.path.append(str(R / ".venv/Lib/site-packages"))                       # shapely ze środowiska projektu; numpy zostaje z Blendera
+    from shapely.geometry import Point, Polygon, box as pr
+    from shapely.ops import unary_union
+    S, J = STREFY[pak], json.loads((BUD / "dom.json").read_text("utf8"))
+    V, F = np.fromfile(BUD / "dom.v.bin", "f4").reshape(-1, 3), np.fromfile(BUD / "dom.f.bin", "u4").reshape(-1, 3)
+    PK = [p for p in J["pokoje"] if p["id"] in S["poms"]]
+    P0 = unary_union([Polygon(p["obrys"]).buffer(0) for p in PK])
+    z0, z1 = PK[0]["z"][0], max(p["z"][1] for p in PK)
+    kond = 1 if z0 > 2 else 0
+    P = P0.buffer(.004, join_style=2)
+    for e in J["el"]:                                                       # ościeża okien i przejść
+        if e["k"] == kond and e["w"] == "stolarka" and e["m"] not in ("szklo",) and e["n"][0] in "OD":
+            v = V[e["v"][0]:sum(e["v"])]
+            a, b = v.min(0), v.max(0)
+            os_ = 0 if b[0] - a[0] < b[1] - a[1] else 1
+            for s in (-.3, .3) if e["n"][0] == "O" else ():
+                q = [a[0], a[1], b[0], b[1]]
+                q[os_ if s < 0 else os_ + 2] += s
+                r = pr(*q)
+                if r.intersection(P0).area > .002:
+                    P = P.union(r.buffer(.006, join_style=2))
+    KAT = {}
+    for e in J["el"]:
+        v = V[e["v"][0]:sum(e["v"])]
+        a, b = v.min(0), v.max(0)
+        if b[0] < P.bounds[0] - .05 or a[0] > P.bounds[2] + .05 or b[1] < P.bounds[1] - .05 or a[1] > P.bounds[3] + .05 or e["m"] in ("elewacja", "blacha", "papa", "szklo") or e.get("dyn"):
+            continue
+        kat = "tynk" if e["w"] == "sciany" and e["k"] == kond and b[2] > z0 + .1 and "fundament" not in e["n"] and not e["n"].startswith("ZG-") else "sufit" if e["w"] == "stropy" and (kond == 0 and e["n"].startswith("STROP-0") or kond == 1 and e["n"].startswith(("OCI", "SUF"))) else None
+        if e["w"] == "podlogi" and any(e["n"].startswith(q) for q in S["podl"]):
+            m = next(m for q, m in S["podl"].items() if e["n"].startswith(q))
+            if kond == 0 or (e["m"] == "gres") == (m == "gres"):
+                kat = "podl " + m
+        if kat:
+            KAT.setdefault(kat, []).append((v, F[e["f"][0]:sum(e["f"])], e["n"]))
+    nazwy = list(KAT)
+    VV, FF, MI, n = [], [], [], 0
+    for j, k in enumerate(nazwy):
+        for v, f, _ in KAT[k]:
+            VV.append(v)
+            FF.append(f + n)
+            MI += [j] * len(f)
+            n += len(v)
+    o = obj("łupina " + pak, np.concatenate(VV) * 1000, np.concatenate(FF), M["tynkw"], gladko=False)
+    mt = {"tynk": M["tynkw"], "sufit": M["sufit"]}
+    for k in nazwy[1:] if nazwy else []:
+        o.data.materials.append(M["tynkw"])
+    o.data.polygons.foreach_set("material_index", MI)
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=3e-4)
+    X, Y = set(), set()
+    for g in (P.geoms if P.geom_type == "MultiPolygon" else [P]):
+        for r in (g.exterior, *g.interiors):
+            for x, y in r.coords:
+                X.add(round(x, 3))
+                Y.add(round(y, 3))
+    for co, no in [((x, 0, 0), (1, 0, 0)) for x in X] + [((0, y, 0), (0, 1, 0)) for y in Y]:
+        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co, plane_no=no, dist=1e-4)
+    PB = P.buffer(.02, join_style=2)
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if not PB.contains(Point(f.calc_center_median()[:2])) or not z0 - .05 < f.calc_center_median().z < z1 + 1.2], context="FACES")
+    bm.to_mesh(o.data)
+    bm.free()
+    bpy.ops.object.select_all(action="DESELECT")
+    o.select_set(True)
+    bpy.context.view_layer.objects.active = o
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.intersect(mode="SELECT", separate_mode="NONE", solver="EXACT")
+    bpy.ops.object.mode_set(mode="OBJECT")
+    bm = bmesh.new()
+    bm.from_mesh(o.data)
+    bm.faces.ensure_lookup_table()
+    T = BVHTree.FromBMesh(bm)
+    PT = []
+    for p in PK:
+        g, b = Polygon(p["obrys"]).buffer(-.12), p["b"]
+        for x in np.linspace(b[0], b[2], 9)[1:-1]:
+            for y in np.linspace(b[1], b[3], 9)[1:-1]:
+                if g.contains(Point(x, y)):
+                    PT += [Vector((x, y, z0 + h)) for h in (.35, 1.3, 2.2)]
+    PT = [q for q in PT if (h := T.ray_cast(q, Vector((.13, .21, .97))))[0] is not None and h[1].z < 0]      # punkty w świetle pokoju: nad nimi spód sufitu
+    zle, wid = [], set()
+    for f in bm.faces:
+        c, k = f.calc_center_median(), nazwy[f.material_index]
+        kl = tuple(round(t, 3) for t in c) + (round(f.calc_area(), 4),)
+        ok = False
+        if kl not in wid and PB.contains(Point(c[:2])) and not (k.startswith("podl") and f.normal.z < .9) and not (k == "tynk" and abs(f.normal.z) > .5 and c.z < z0 + .05):
+            s = c + f.normal * .004
+            for q in sorted(PT, key=lambda q: (q - c).length_squared)[::max(1, len(PT) // 40)]:
+                d = q - s
+                if d.dot(f.normal) > .001 and T.ray_cast(s, d.normalized(), d.length)[0] is None:
+                    ok = True
+                    break
+        if ok:
+            wid.add(kl)
+        else:
+            zle.append(f)
+    bmesh.ops.delete(bm, geom=zle, context="FACES")
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=3e-4)
+    bmesh.ops.dissolve_limit(bm, angle_limit=.01, verts=bm.verts, edges=bm.edges, delimit={"MATERIAL"})
+    pr_ = {}
+    for q in bm.faces:
+        q.normal_update()
+        for x in q.verts:
+            if not any(q.normal.dot(m) > .9 for m in pr_.setdefault(x, [])):
+                pr_[x].append(q.normal.copy())
+    for x, N in pr_.items():
+        x.co += sum(N, Vector()) * .001
+    bm.to_mesh(o.data)
+    bm.free()
+    W = []
+    for j, k in enumerate(nazwy):
+        q = o.copy()
+        q.data = o.data.copy()
+        bpy.context.collection.objects.link(q)
+        bm = bmesh.new()
+        bm.from_mesh(q.data)
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index != j], context="FACES")
+        for f in bm.faces:
+            f.material_index = 0
+        bm.to_mesh(q.data)
+        bm.free()
+        if not len(q.data.polygons):
+            bpy.data.objects.remove(q)
+            continue
+        q.data.materials.clear()
+        q.data.materials.append(mt.get(k) or (mat("Posadzka PU-G jasnoszara", kol="C2C3C1", szorst=.38) if k == "podl pu" else M[k[5:]]))
+        op = KAT[k][0][2] if k.startswith("podl") else ""
+        q.name = f"{k} {pak}"
+        q["info"] = "Tynk wewnętrzny NCS S 1502-Y50R" if k == "tynk" else ("Sufit: strop tynkowany, malowany" if kond == 0 else "Sufit i skosy: płyta GK, malowana") if k == "sufit" else "P3 panele laminowane, jak w pokojach (P-316)" if op.startswith("POS-1.02") else op
+        q["w"], q["k"], q["lm"], q["pak"], q["pom"] = {"tynk": "sciany", "sufit": "stropy"}.get(k, "podlogi"), kond, 1, pak, S["pom"]
+        uv(q)
+        W.append(q)
+        print("łupina", pak, k, len(q.data.polygons), "lic", round(sum(p.area for p in q.data.polygons), 1), "m²", flush=True)
+    bpy.data.objects.remove(o)
+    return W
+
+
 def zloz():
     M = nowa()
     sc = bpy.context.scene
@@ -120,7 +338,7 @@ def zloz():
     for n in ("Architecture", "Structural Elements", "Interior", "Furniture", "Kitchen", "Bathroom", "Lighting", "Electrical", "Plumbing", "HVAC", "Garden", "Vegetation", "Terrain", "Decorative Assets"):
         KOL[n] = bpy.data.collections.new(n)
         sc.collection.children.link(KOL[n])
-    for o in powloka(M):
+    for o in powloka(M) + [o for p in STREFY if "reg" in STREFY[p] or "auto" in STREFY[p] for o in (lupina if "reg" in STREFY[p] else lupina_auto)(M, p)]:
         KOL["Architecture"].objects.link(o)
         sc.collection.objects.unlink(o)
     src = {}
@@ -145,12 +363,15 @@ def zloz():
                 q.data = o.data.copy()                                       # osobna siatka: każda sztuka ma swoje miejsce w mapie światła
             uz.add(o.name)
             nt = sum(len(f.vertices) - 2 for f in q.data.polygons)
-            if q is o and pak != "rosl" and nt > 5000 and naz not in ("fikus", "sciolka"):      # do przeglądarki: gęste miękkie bryły ok. 4 razy lżejsze
+            if q is o and pak not in ("rosl", "dzienna", "sypialnia") and gr not in ("osprzet", "pokoje") and nt > 5000 and naz not in ("fikus", "sciolka"):      # do przeglądarki: gęste miękkie bryły ok. 4 razy lżejsze
                 d = q.modifiers.new("Lżejsza", "DECIMATE")
                 d.ratio = max(.22, 5000 / nt)
+            if q is o and naz == "lozko" and nt > 12000:
+                d = q.modifiers.new("Lżejsza", "DECIMATE")
+                d.ratio = max(.3, 12000 / nt)
             q.location, q.rotation_euler = Vector((x, y, z)) * MM, (0, 0, math.radians(k))
             q["pak"] = pak
-            if q.data.materials[0].get("zestaw") == "zaslona":
+            if q.data.materials[0].get("zestaw") in ("zaslona", "zaslona_j", "zaslona_s") or q.get("roslina"):
                 q["lm"] = 0                                                # cienka tkanina oglądana z obu stron: światło z sond
             if gr == "salon":
                 q["info"], q["w"], q["k"] = INFO[naz], "wyposazenie", 0
@@ -159,7 +380,7 @@ def zloz():
     for o in list(sc.collection.all_objects):
         if o.modifiers:
             utrwal(o)
-    print("trójkąty", {p: sum(len(f.vertices) - 2 for o in sc.collection.all_objects if o.get("pak") == p for f in o.data.polygons) for p in ("salon", "zewn")})
+    print("trójkąty", {p: sum(len(f.vertices) - 2 for o in sc.collection.all_objects if o.get("pak") == p for f in o.data.polygons) for p in (*STREFY, "zewn")})
 
 
 def siatka_uv(pak, px):
@@ -197,12 +418,14 @@ if __name__ == "__main__":
     t = time.time()
     zloz()
     print("złożone", round(time.time() - t, 1), "s")
-    for p, px in (("salon", 2048), ("zewn", 2048)):
+    for p, px in (*((p, q["px"]) for p, q in STREFY.items()), ("zewn", 2048)):
         siatka_uv(p, px)
         print("UV", p, round(time.time() - t, 1), "s")
     cel = BIB.parent / "sceny/pilotaz.blend"
     cel.parent.mkdir(exist_ok=True)
     bpy.context.preferences.filepaths.save_version = 0
+    wywroc(bpy.context.scene.collection.all_objects)
+    podziel(bpy.context.scene.collection.all_objects)
     bpy.ops.wm.save_as_mainfile(filepath=str(cel), compress=True)
     bpy.ops.file.make_paths_relative()
     bpy.ops.wm.save_mainfile(compress=True)

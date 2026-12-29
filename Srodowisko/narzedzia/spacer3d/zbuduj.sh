@@ -8,6 +8,7 @@ $PY -X utf8 eksport_ogrod.py
 $PY -X utf8 eksport_dom.py
 $PY -X utf8 kontrola.py
 $PY -X utf8 blender/dane_sceny.py
+$PY -X utf8 lm_koduj.py smart
 node pakuj.mjs
 node pieczenie.mjs
 node paczki.mjs

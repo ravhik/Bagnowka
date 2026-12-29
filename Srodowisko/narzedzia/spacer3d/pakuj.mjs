@@ -9,6 +9,7 @@ await S.ready; await E.ready;
 const B = new URL('../../_build/spacer3d/', import.meta.url);
 const rd = f => fs.readFileSync(new URL(f, B));
 const TEREN = new Set(['laka', 'trawnik', 'kora', 'grys', 'zwir', 'kostka', 'plyty', 'taras', 'koraplac', 'asfalt', 'rozchodnik']);
+const UKR = fs.existsSync(new URL('osprzet.json', B)) ? new Set(JSON.parse(rd('osprzet.json')).xray) : new Set();    // punkty ukryte (taśmy, puszki, czujniki podłogowe): tylko w X-Ray
 const L = [], ZAST = JSON.parse(rd('pilot.json')).zast;      // bryły zastąpione modelami z Blendera: zostają w scenie do pieczenia sond, znikają z paczki
 let przed = 0;
 for (const src of ['dom', 'ogrod']) {
@@ -31,7 +32,7 @@ for (const src of ['dom', 'ogrod']) {
     let ob = 0;                                                                        // ściany mają patrzeć na zewnątrz bryły
     for (let t = 0; t < I.length; t += 3) { const [a, b, c] = [I[t] * 3, I[t + 1] * 3, I[t + 2] * 3]; ob += P[a] * (P[b + 1] * P[c + 2] - P[b + 2] * P[c + 1]) - P[a + 1] * (P[b] * P[c + 2] - P[b + 2] * P[c]) + P[a + 2] * (P[b] * P[c + 1] - P[b + 1] * P[c]); }
     if (ob < 0 && !TEREN.has(e.m)) for (let t = 0; t < I.length; t += 3) { const x = I[t + 1]; I[t + 1] = I[t + 2]; I[t + 2] = x; }
-    L.push({ e, P, I, zast: zl.has(nr_) });
+    L.push({ e, P, I, zast: zl.has(nr_), x: +(src === 'dom' && UKR.has(nr_)) });
   }
 }
 // scena do pieczenia: bez szyb i bez skrzydeł drzwi wewnętrznych (pieczone jako otwarte)
@@ -52,6 +53,7 @@ const bvh = new MeshBVH(g), ray = new THREE.Ray(); ray.direction.set(.41, .37, .
 const wBryle = (x, y, z) => { ray.origin.set(x / 1000, z / 1000, -y / 1000); const h = bvh.raycastFirst(ray, THREE.DoubleSide); return !!h && h.face.normal.dot(ray.direction) > 0; };
 const zajete = (a, c, n, q) => [.12, .5, .88].some(t => { const m = a.map((v, i) => v + (c[i] - v) * t), d = 6; return wBryle(...m.map((v, i) => v + q[i] * d - n[i] * d)) || wBryle(...m.map((v, i) => v + n[i] * d - q[i] * d)); });
 
+const PKT = JSON.parse(fs.readFileSync(new URL('smart.json', B))).punkty;               // punkt świetlny → obwód
 const partie = new Map(), elementy = [], FAZ = { sciany: 5, wyposazenie: 3, urzadzenia: 4, stolarka: 2, ogrod: 4, konstrukcja: 5 };
 // klasa wykończenia koloru z IFC: t tkanina, c ceramika, s stal nierdzewna, l lustro, a lakier samochodowy
 const okna = [], klasa = ({ m, n, w }) => {
@@ -74,9 +76,9 @@ for (const q of L) {
   if (b >= 1 && I.length < 9000 && !TEREN.has(e.m) && e.m !== 'szklo') { const n = I.length; [P, I] = fazuj(P, I, b, zajete); if (I.length > n) sfaz++; }
   po += I.length / 3;
   const id = elementy.length; elementy.push([e.n, e.p, e.w]);
-  const m = klasa(e), klucz = e.dyn ? 'dyn' + id : [e.w, e.k, m].join('|');
+  const m = klasa(e), ob = e.w === 'osprzet' && /^#(fff2dc|ffe2b2)/.test(m) ? PKT[e.n.split(' ')[0]] : undefined, klucz = e.dyn ? 'dyn' + id : [e.w, e.k, m, q.x, ob].join('|');
   if (e.m === 'szklo' && e.w === 'stolarka') okna.push([...mi, ...ma].map(v => v / 1000));
-  if (!partie.has(klucz)) partie.set(klucz, { w: e.w, k: e.k, m, dyn: e.dyn, poz: [], ind: [], el: [] });
+  if (!partie.has(klucz)) partie.set(klucz, { w: e.w, k: e.k, m, ob, x: q.x, dyn: e.dyn, poz: [], ind: [], el: [] });
   const p = partie.get(klucz), re = new Map(), off = p.poz.length / 3;
   p.el.push([id, p.ind.length / 3]);
   for (const i of I) { let j = re.get(i); if (j === undefined) { j = re.size; re.set(i, j); p.poz.push(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]); } p.ind.push(off + j); }
@@ -86,7 +88,7 @@ const dopisz = u => { kaw.push(u); const o = off; off += u.length; return [o, u.
 for (const p of partie.values()) {
   const n = p.poz.length / 3, a = new Int16Array(n * 4), s = Math.max(1, Math.ceil(p.poz.reduce((m, v) => Math.max(m, Math.abs(v)), 0) / 32000));  // duże płaszczyzny terenu: krok s mm
   for (let i = 0; i < n; i++) for (let j = 0; j < 3; j++) a[i * 4 + j] = Math.round(p.poz[i * 3 + j] / s);
-  opis.push({ w: p.w, k: p.k, m: p.m, dyn: p.dyn, s, n, i: p.ind.length, v: dopisz(E.encodeVertexBuffer(new Uint8Array(a.buffer), n, 8)), f: dopisz(E.encodeIndexBuffer(new Uint8Array(new Uint32Array(p.ind).buffer), p.ind.length, 4)), el: p.el });
+  opis.push({ w: p.w, k: p.k, m: p.m, ob: p.ob, x: p.x || undefined, dyn: p.dyn, s, n, i: p.ind.length, v: dopisz(E.encodeVertexBuffer(new Uint8Array(a.buffer), n, 8)), f: dopisz(E.encodeIndexBuffer(new Uint8Array(new Uint32Array(p.ind).buffer), p.ind.length, 4)), el: p.el });
 }
 fs.writeFileSync(new URL('paczka.bin', B), Buffer.concat(kaw));
 fs.writeFileSync(new URL('paczka.json', B), JSON.stringify({ opis, elementy, okna, zawiasy }));

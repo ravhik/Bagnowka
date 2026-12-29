@@ -97,6 +97,14 @@ def paleta():
         "papier": mat("Papier", kol="E6E0D2", szorst=.95), "okl1": mat("Okładka szałwia", kol="8C9A84", szorst=.7), "okl2": mat("Okładka piasek", kol="E8E2D6", szorst=.7),
         "pcv": mat("PCV jacuzzi", kol="B9B4AA", szorst=.5), "woda": mat("Woda", kol="7FC4CC", szorst=.04, szklo=True), "dno": mat("Dno niecki", kol="8FB9BD", szorst=.6),
         "kaszmir": mat("Kaszmir mat, drzwi wewnętrzne", kol="D5CCC0", szorst=.46), "pvd": mat("Stal szczotkowana PVD", kol="C4C1B9", szorst=.24, met=1.0), "bialy": mat("Biały RAL 9016", kol="F1F1EC", szorst=.5),
+        "gres": mat("P1 gres 120 × 60", "gres", wl="x"), "kamien": mat("B1 konglomerat ciepła biel", "kamien", wl="x"), "dab_p": mat("F2 dąb proste usłojenie, Z", "dab_prosty", wl="z"), "trawertyn": mat("Ś9 spiek trawertyn", "trawertyn", wl="z"),
+        "tapic": mat("Tapicerka krzeseł i hokerów", "tapic", meszek=.3), "zaslona_j": mat("Zasłona jadalni", "zaslona_j", meszek=.3, dwu=True), "front_b": mat("Front biel supermat", kol="F3EFE9", szorst=.5), "front_k": mat("F4 kaszmir supermat", kol="BEB1A0", szorst=.52),
+        "cokol": mat("Cokół", kol="746A5E", szorst=.5), "czszklo": mat("Szkło czarne", kol="0C0D0F", szorst=.07, polysk=1), "szkliwo": mat("Ceramika szkliwiona", kol="F0EEE8", szorst=.14), "nadruk": mat("Nadruk pól grzejnych", kol="8F9294", szorst=.3),
+        "listwa_g": mat("Listwa L2", kol="DAD0C2", szorst=.5), "klosz": mat("Dyfuzor LED klosz", kol="ECE4D4", szorst=.95, dwu=True, emis="FFD9A6", moc=0.0),
+        "panel_y": mat("P3 panele dąb AC5", "panel", wl="y"), "panel_x": mat("P3 panele dąb AC5, X", "panel", wl="x"), "dab_jasny": mat("Dąb jasny laminat", "dab_jasny", wl="z"), "welur": mat("Zoya 40266 welur", "welur", meszek=.6), "posciel": mat("Pościel perkal", "posciel", meszek=.15, dwu=True), "len2": mat("Poszewka len", "zaslona_j", meszek=.2),
+        "zaslona_s": mat("Zasłona sypialni len", "zaslona_s", meszek=.3, dwu=True), "lam_tlo": mat("Tło lameli", kol="3A3028", szorst=.75), "mosiadz": mat("Mosiądz szczotkowany", kol="B99968", szorst=.32, met=1.0), "lustro": mat("Lustro", kol="E6E8E8", szorst=.02, met=1.0),
+        "siatka": mat("Siatka soundbara", kol="18191C", szorst=.9), "terakota": mat("Ceramika terakota", kol="B68A6A", szorst=.65), "tk1": mat("Tkanina szara", kol="8E8A84", szorst=.95, meszek=.2), "tk2": mat("Tkanina jasna", kol="D9D2C7", szorst=.95, meszek=.2), "tk3": mat("Tkanina granat", kol="5E6B74", szorst=.95, meszek=.2),
+        "osprzet": mat("Simon 55 kaszmir", kol="D5CEC4", szorst=.42), "gn_cien": mat("Gniazdo wkładka", kol="B9B2A8", szorst=.5),
         "led": mat("Dyfuzor LED", kol="EFE8DA", szorst=.5, emis="FFD9A6", moc=0.0), "lina": mat("Lina i pasy", kol="4B4C4E", szorst=.85),
     }
     return M
@@ -382,11 +390,11 @@ def uv(o, zak=False):
             rest = [q for q in range(3) if q != a]
             v = w if w != a else rest[1]                              # włókna; na czole deski druga oś
             u = next(q for q in rest if q != v)
-            if z in ("podloga", "gres_taras"):
+            if z in ("podloga", "gres_taras", "gres", "panel"):
                 U[s, 0], U[s, 1] = P[s, v] / sx, P[s, u] / sy
             else:
                 U[s, 0], U[s, 1] = P[s, u] / sx, P[s, v] / sy
-    if any(m.get("zestaw") in ("lamela", "teak", "stolarka") for m in me.materials):      # każda listwa z innego miejsca deski
+    if o.get("deski") or any(m.get("zestaw") in ("lamela", "teak", "stolarka") for m in me.materials):      # każda listwa z innego miejsca deski
         r = np.arange(len(co))
         E = np.empty(len(me.edges) * 2, "i4")
         me.edges.foreach_get("vertices", E)
@@ -448,3 +456,96 @@ def zapisz(nazwa, grupa, opis="", lm=True):
     bpy.ops.wm.save_mainfile(compress=True)
     rej.write_text(hashlib.md5(cel.read_bytes()).hexdigest())
     print(f"MODEL {nazwa}: {len(k.objects)} obiektów, {tr} trójkątów")
+
+
+def wywroc(L):
+    """Zamknięte części o ujemnej objętości mają ścianki do środka (w spacerze widać przez nie tło): odwraca je, UV zostają."""
+    import bmesh
+    ile = 0
+    for o in L:
+        if o.type != "MESH" or not o.data.polygons or not o.get("pak"):
+            continue
+        b = bmesh.new()
+        b.from_mesh(o.data)
+        b.faces.ensure_lookup_table()
+        kl = [b.verts[i].co.to_tuple(5) for i in range(len(b.verts))] if b.verts.ensure_lookup_table() is None else []
+        kr, znak = {}, 1 if o.matrix_world.determinant() > 0 else -1
+        for f in b.faces:                                                      # krawędzie wg położenia, bo UV i ostre krawędzie rozcinają siatkę
+            for e in f.edges:
+                kr.setdefault(frozenset(kl[v.index] for v in e.verts), []).append(f)
+        vis, zle = set(), []
+        for f0 in b.faces:
+            if f0.index in vis:
+                continue
+            vis.add(f0.index)
+            st, K, zam = [f0], [], True
+            while st:
+                f = st.pop()
+                K.append(f)
+                for e in f.edges:
+                    s = kr[frozenset(kl[v.index] for v in e.verts)]
+                    zam &= len(s) == 2
+                    for g in s:
+                        if g.index not in vis:
+                            vis.add(g.index)
+                            st.append(g)
+            c = K[0].verts[0].co.copy()
+            obj_ = sum(q[0].dot(q[i].cross(q[i + 1])) for f in K for q in [[v.co - c for v in f.verts]] for i in range(1, len(q) - 1)) * znak
+            if zam and obj_ < -1e-8:
+                zle += K
+        if zle:
+            bmesh.ops.reverse_faces(b, faces=zle)
+            b.to_mesh(o.data)
+            ile += len(zle)
+            print("odwrócone", o.name, len(zle))
+        b.free()
+    return ile
+
+
+def podziel(L):
+    """Wielokąty z wycięciami, których zwykły podział na trójkąty nakłada się sam na siebie (czarne pasy w wypale), dzieli Delaunayem z zachowaniem UV."""
+    import bmesh
+    from mathutils.geometry import delaunay_2d_cdt
+    wyn = {}
+    for o in L:
+        if o.type != "MESH" or not o.data.polygons or not o.get("pak"):
+            continue
+        d = o.data
+        d.calc_loop_triangles()
+        su = np.zeros(len(d.polygons))
+        a, i = np.empty(len(d.loop_triangles), "f4"), np.empty(len(d.loop_triangles), "i4")
+        d.loop_triangles.foreach_get("area", a)
+        d.loop_triangles.foreach_get("polygon_index", i)
+        np.add.at(su, i, a)
+        pl = np.empty(len(d.polygons), "f4")
+        d.polygons.foreach_get("area", pl)
+        zle = np.flatnonzero(su > pl + .05)
+        if not len(zle):
+            continue
+        b = bmesh.new()
+        b.from_mesh(d)
+        b.faces.ensure_lookup_table()
+        ile = 0
+        for f in [b.faces[k] for k in zle]:
+            n = f.normal.copy()
+            u = n.orthogonal().normalized()
+            v, lo = n.cross(u), list(f.loops)
+            P = [Vector((q.vert.co.dot(u), q.vert.co.dot(v))) for q in lo]
+            W, _, T, zr, *_ = delaunay_2d_cdt(P, [], [list(range(len(P)))], 3, 1e-5)
+            h, X = n * f.verts[0].co.dot(n), np.array([(*p, 1) for p in P])
+            uv = [(q, np.linalg.lstsq(X, np.array([l[q].uv for l in lo]), rcond=None)[0]) for q in b.loops.layers.uv.values()]
+            nowe = [b.verts.new(u * p.x + v * p.y + h) if not z else lo[z[0]].vert for p, z in zip(W, zr)]
+            for t in T:
+                if len({nowe[k] for k in t}) < 3 or b.faces.get([nowe[k] for k in t]):
+                    continue
+                w = b.faces.new([nowe[k] for k in t], f)
+                for x, k in zip(w.loops, t):
+                    for q, m in uv:
+                        x[q].uv = np.array((*W[k], 1)) @ m
+            b.faces.remove(f)
+            ile += 1
+        b.to_mesh(d)
+        b.free()
+        d.update()
+        wyn.setdefault(o["pak"], []).append((o.name, ile, round(float((su - pl)[zle].sum()), 3)))
+    return wyn

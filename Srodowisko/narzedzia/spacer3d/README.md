@@ -3,23 +3,43 @@
 `bash zbuduj.sh` tworzy `02_Kondygnacje/Spacer_3D/Bagnowka_Spacer_3D.html` i folder `dane/` obok niego. Bez serwera i bez sieci; HTML i `dane/` trzeba przenosić razem.
 Po zmianie modeli najpierw `BLENDER=…/blender.exe bash zbuduj_modele.sh`, potem `zbuduj.sh`.
 
-## Modele z Blendera (pilotaż: salon 1.09, elewacja z dachem, taras, rabata południowa)
+## Smart Home
+
+`smart_home.yaml` to jedyne miejsce, w którym opisane są obwody światła, klawisze ścienne, czujniki obecności, sceny i osłony dla spaceru (źródła w nagłówku pliku, wpisy bez źródła mają znak „zal”).
+
+- **Wypał:** `piecz.py <strefa> lampy` liczy osobną mapę dla każdego obwodu (`<strefa>_ob_<obwód>.npy`); `piecz.py <strefa> lampy K1 K4` tylko wybrane. `lm_koduj.py` zapisuje je jako szare WebP i tworzy `smart.json`.
+- **Składanie (`app/obwody.js`):** karta sumuje mapy włączonych obwodów do jednej tekstury pokoju tylko przy zmianie poziomu, więc liczba obwodów nie obciąża rysowania. Mapa obwodu jest dekodowana przy pierwszym włączeniu.
+- **Logika (`app/smart.js`):** krótko, przytrzymanie, dwuklik, ściemnianie, sceny, osłony, czujniki. Poziom obwodu: ręczny, potem z czujnika, potem automat (po zmroku, a w pokojach bez okien stale).
+- **Położenie klawiszy** jest odczytywane z brył osprzętu, więc zmiana punktu w projekcie wystarczy.
+- **Wyspy map:** `blender/wyspy.py` zapisuje obrysy UV; `lm_koduj.py` czyści nimi zaszumione krawędzie. Uruchomić po każdym `scena.py`. `blender/dziury.py` po wypale szuka odkrytych ścian, sufitów i posadzek bez światła; `bl.wywroc` i `bl.podziel` (w `scena.py`) prostują odwrócone bryły i wielokąty z nakładającym się podziałem.
+- **Jasność pomieszczeń** wyrównuje tabela `JASNOSC` w `lm_koduj.py`; to dopasowanie do obrazu, nie obliczenie oświetlenia.
+- **Próba bez ruszania pliku inwestora:** `SPACER_LM=lm_proba` i `SPACER_CEL=proba` przed `lm_koduj.py`, `paczki.mjs`, `zloz.mjs`.
+
+## Modele z Blendera (cały dom, elewacja z dachem, taras, rabata południowa)
 
 | Krok | Plik | Wynik |
 |---|---|---|
 | tekstury PBR (barwa, normalna, ORM) z Poly Haven CC0 i własne | `blender/pobierz.py`, `blender/tekstury.py` | `biblioteka/spacer3d/tekstury/` |
 | modele, jeden `.blend` na model | `blender/modele_*.py`, wspólne `blender/bl.py` | `biblioteka/spacer3d/modele/<grupa>/` |
 | lista zastąpionych brył, obrys tynku, lamele | `blender/dane_sceny.py` | `_build/spacer3d/pilot.json` |
+| strefy z własną mapą światła: jeden wpis na pokój | `blender/strefy.py` | czytają to wszystkie dalsze kroki |
+| sceny zatwierdzonych wizualizacji bez renderowania | `blender/sceny_pokoi.py` | `_build/spacer3d/sceny/` |
 | scena w kolekcjach, UV mapy światła | `blender/scena.py` | `biblioteka/spacer3d/sceny/pilotaz.blend` |
 | wypał nieba i lamp (Cycles CUDA, OIDN) | `blender/piecz.py`, `lm_koduj.py` | `_build/spacer3d/lm/` |
 | GLB: KTX2 (ETC1S, normalne UASTC), kwantyzacja, meshopt | `blender/eksport_glb.py`, `paczki.mjs`, `ktx.mjs` | `Spacer_3D/dane/*.glb` i te same dane jako `*.js` |
 | wczytanie, materiały, rośliny z 3 poziomami szczegółu | `app/modele.js` | — |
 
-- **Ręczne poprawki:** otwórz model `.blend` w Blenderze, popraw, zapisz. Skrypt rozpoznaje zmienioną sumę MD5 i nie nadpisuje pliku (wymusza to dopiero `--nadpisz`). Potem `zbuduj_modele.sh scena salon zewn glb` i `zbuduj.sh`.
+- **Ręczne poprawki:** otwórz model `.blend` w Blenderze, popraw, zapisz. Skrypt rozpoznaje zmienioną sumę MD5 i nie nadpisuje pliku (wymusza to dopiero `--nadpisz`). Potem `zbuduj_modele.sh scena <strefa> glb` (np. `scena gabinet glb`) i `zbuduj.sh`.
 - **Dlaczego `.js` obok `.glb`:** przeglądarka nie pozwala stronie otwartej z dysku czytać plików przez fetch, a skrypt z base64 działa. GLB są do Blendera i innych programów.
 - **Światło powierzchni z mapą:** niebo i lampy z mapy, słońce na żywo z cieniem, jego odbicie z sond. Reszta domu nadal używa samych sond.
 - **Założenia (brak w projekcie):** rynny Ø 125, rury Ø 90, profile okien 82 mm, progi, modele mebli tarasowych, książki, wazon i grafiki.
 - **Etap 2, architektura (`modele_elewacja.py`, `modele_stolarka.py`):** okna, Dz1, brama DG1, okna dachowe i 12 kompletów drzwi wewnętrznych powstają z gabarytów IFC i `budynek.yaml`. Nad wnęką wejścia jest pas tynku i podsufitka +2,30 (PB A07, `e6.NICHE`). Drzwi wewnętrzne wg zatwierdzonego holu 1.02. Założenia: profile, okucia, strona klamek okien, pochwyt Dz1, prowadnice bramy, czapy wylotów dachowych, wielkość kratek.
+- **Etap 3, wnętrza:** strefa dzienna (`modele_dzienna.py`) i sypialnia z garderobą (`modele_sypialnia.py`) mają modele własne. Gabinet, łazienka 1.05, WC, hol, pralnia, garaż i kotłownia biorą meble wprost ze scen zatwierdzonych wizualizacji (`pt2/render_*.py`), więc po zmianie tych skryptów trzeba powtórzyć `sceny_pokoi.py` i `modele_pokoje.py`. Wiatrołap, spiżarnia i poddasze powstają z brył IFC z nowymi materiałami. Limit 170 tys. trójkątów na pokój.
+- **Osprzęt parteru (`modele_osprzet.py`):** ramki, gniazda, klawisze, czujki i oprawy w miejscu punktów z projektu. Punkty bez własnej widocznej części pokazuje tylko X-Ray.
+- **Lampy w mapach światła:** położenia z projektu. Moc opraw w pokojach poza strefą dzienną i sypialnią jest przyjęta wg typu oprawy (założenie), to nie obliczenie oświetlenia. W pomieszczeniach bez okien lampy świecą także w dzień.
+- **Kierunek paneli na poddaszu** (wschód–zachód) to założenie, projekt go nie podaje.
+- **Widoczność:** w spacerze rysowane są tylko pokoje w pobliżu (`pakiety()` w `app/app.js`). Tekstury użyte w kilku pokojach leżą raz, w `dane/tekstury.js`.
+- **Próba bez karty graficznej:** `piecz.py <strefa> niebo|lampy 10 512 --cpu` daje w kilkanaście sekund mapę do sprawdzenia układu, nie do wydania.
 - **Zawiasy:** `pakuj.mjs` zapisuje listę `zawiasy` ze wszystkich brył ruchomych IFC, także zastąpionych; aplikacja tworzy z niej grupy drzwi, a skrzydła z GLB trafiają do nich po polu `dyn`.
 - **Elewacja z lamelami:** pola, ościeża i grubości ocieplenia są w `01_Baza_Domu/budynek.yaml`, sekcja `elewacja_lamele` (P-319, P-320). Tynk ma jedno lico, cieńsze ocieplenie jest tylko pod lamelami. Lamele glifów 50 × 20 to założenie.
 - **Więźba** stoi w osiach z K-4 (P-318). Skrajne jętki mieszczą się w ociepleniu.
@@ -38,6 +58,7 @@ Po zmianie modeli najpierw `BLENDER=…/blender.exe bash zbuduj_modele.sh`, pote
 | `paczki.mjs` | GLB do przeglądarki i mapy światła |
 | `zloz.mjs` | złożenie HTML |
 | `app/app.js` | scena, spacer, X-Ray, rury, panel, utrzymanie płynności |
+| `app/smart.js`, `app/obwody.js`, `smart_home.yaml` | Smart Home: klawisze, sceny, osłony, czujniki; mapy światła osobno dla obwodów |
 | `app/swiatlo.js`, `app/silnik.js`, `app/lampy.js` | niebo Rayleigha i Mie, sondy, odbicia pokojowe PMREM, lampy; N8AO → Bloom → ACES/sRGB → SMAA |
 | `app/piksele.js`, `app/tekstury.js`, `app/tekstury_w.js` | proceduralne tekstury PBR liczone w wątkach roboczych i przypisanie materiałów |
 | `app/rosliny.js` | rośliny, źdźbła trawy i kamyki (InstancedMesh) |

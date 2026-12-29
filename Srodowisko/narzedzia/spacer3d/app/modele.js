@@ -4,23 +4,24 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'meshoptimizer';
 import { podepnij } from './swiatlo.js';
+import { skladanie } from './obwody.js';
 
 const skrypt = n => new Promise((ok, zle) => { const s = document.createElement('script'); s.src = `dane/${n}.js`; s.onload = () => { s.remove(); ok(); }; s.onerror = () => zle(new Error(`brak pliku dane/${n}.js (folder „dane” musi leżeć obok pliku HTML)`)); document.head.append(s); });
 const bajty = async n => { await skrypt(n); const s = window.PACZKI[n]; delete window.PACZKI[n]; const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
 let lad = null;
-export async function laduj(renderer, lm) {
+export async function laduj(renderer, lm, zOslonami) {
   const [js, wasm] = await Promise.all([bajty('basis_js'), bajty('basis_wasm')]);
   THREE.Cache.enabled = true; THREE.Cache.add('file:basis/basis_transcoder.js', new TextDecoder().decode(js)); THREE.Cache.add('file:basis/basis_transcoder.wasm', wasm.buffer);
   const k = new KTX2Loader().setTranscoderPath('basis/').detectSupport(renderer); await k.init(); THREE.Cache.enabled = false;
   lad = new GLTFLoader().setKTX2Loader(k).setMeshoptDecoder(MeshoptDecoder);
+  const tb = await bajty('tekstury'), gl = new DataView(tb.buffer).getUint32(0, true), sp = JSON.parse(new TextDecoder().decode(tb.subarray(4, 4 + gl))), TX = {};
+  const wspolna = h => TX[h] ??= new Promise((ok, zle) => { const [p, d] = sp[h], b = tb.slice(4 + gl + p, 4 + gl + p + d).buffer; k.parse(b, t => { t.flipY = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.needsUpdate = true; ok(t); }, zle); });
+  lad.register(parser => ({ name: 'wspolne', loadTexture(i) { const h = parser.json.images[parser.json.textures[i].source ?? -1]?.extras?.wsp; return h ? wspolna(h) : null; } }));
   const an = Math.min(8, renderer.capabilities.getMaxAnisotropy()), W = {};
-  await Promise.all(['salon', 'zewn', 'rosliny'].map(async n => { W[n] = (await lad.parseAsync((await bajty(n)).buffer, '')).scene; W[n].updateMatrixWorld(true); W[n].traverse(o => { if (o.isMesh) for (const t of [o.material.map, o.material.normalMap, o.material.roughnessMap]) if (t) t.anisotropy = an; }); }));
-  const L = {};
-  for (const n of Object.keys(lm)) {
-    const i = await createImageBitmap(new Blob([await bajty('lm_' + n)], { type: 'image/webp' }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), t = new THREE.Texture(i);
-    Object.assign(t, { flipY: false, colorSpace: THREE.NoColorSpace, generateMipmaps: false, minFilter: THREE.LinearFilter, needsUpdate: true }); L[n] = { t, m: new THREE.Vector3(...lm[n]) };
-  }
-  k.dispose(); return { W, L };
+  await Promise.all([...Object.keys(lm), 'rosliny'].map(async n => { W[n] = (await lad.parseAsync((await bajty(n)).buffer, '')).scene; W[n].updateMatrixWorld(true); W[n].traverse(o => { if (o.isMesh) for (const t of [o.material.map, o.material.normalMap, o.material.roughnessMap]) if (t) t.anisotropy = an; }); }));
+  const L = {}, skl = skladanie(renderer);
+  for (const n of Object.keys(lm)) { const p = await skl.dodaj(n, await bajty('lm_' + n), lm[n], zOslonami.has(n)); L[n] = { t: p.rt.texture, m: p.m }; }
+  k.dispose(); return { W, L, skl };
 }
 
 // Materiał GLB → materiał aplikacji (światło pieczone, lampy, X-Ray); osobny egzemplarz na warstwę i mapę światła
@@ -29,7 +30,7 @@ export function materialGlb(m, w, lm) {
   k.name = m.name; if (m.normalMap) k.normalScale.copy(m.normalScale);
   if (u.meszek) { k.sheen = u.meszek * .5; k.sheenRoughness = .7; k.sheenColor = m.color.clone().lerp(new THREE.Color('#fff'), .3); }
   if (/^Dyfuzor LED/.test(m.name)) { k.emissive = new THREE.Color('#ffd9a6'); k.emissiveIntensity = 0; }
-  if (u.szklo) { k.transparent = true; k.roughness = .04; k.opacity = .55; }
+  if (u.szklo) { k.transparent = true; k.forceSinglePass = true; k.roughness = .04; k.opacity = k.color.getHSL({}).l > .3 ? .2 : .6; }
   podepnij(k, { gltf: true, lm });
   k.userData = { baza: 1, kolor: k.color.clone(), w, woda: !!u.szklo }; return k;
 }

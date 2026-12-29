@@ -32,6 +32,12 @@ Z = {
     "spiek": ("concrete_floor_01", "E2DBD0", .22, 1024, 2.0, .10, .36, .6),
     "tynkw": ("white_stucco", "ECE5DC", .10, 1024, 1.0, .22, .92, .2),
     "baranek": ("white_stucco", "EFEEE9", .55, 2048, 2.0, 1.5, .93, .3),
+    "kamien": ("concrete_floor_01", "EEE8DD", .16, 1024, 1.6, .05, .24, .35),
+    "tapic": ("rough_linen", "C2B7A9", .8, 1024, .22, 1.0, .92, .3),
+    "welur": ("rough_linen", "B8ADA0", .35, 1024, .16, .5, .84, .3),
+    "posciel": ("rough_linen", "F1ECE4", .35, 1024, .20, .55, .9, .2),
+    "zaslona_s": ("rough_linen", "D2C8B9", .8, 1024, .271, 1.0, .9, .4),
+    "zaslona_j": ("rough_linen", "E0D8CB", .8, 1024, .271, 1.0, .9, .4),
     "beton": ("concrete_floor_01", "8C8D8E", .5, 1024, 2.0, .7, .82, .6),
     "kora": ("wood_chip_path", "5A4433", 1.0, 2048, 2.1, 1.3, .95, .4),
     "pien": ("bark_willow_02", "7A6350", 1.0, 1024, 1.2, 1.3, .92, .4),
@@ -47,6 +53,11 @@ def wcz(a, m, n=None):
 
 
 def barwa(d, cel, k, gladko=False):
+    if gladko == 2:                                                 # gładka płyta: tylko łagodne chmury i drobne ziarno
+        s = Image.fromarray(d.astype("u1"))
+        g, m = (np.asarray(s.filter(ImageFilter.GaussianBlur(r)), float) for r in (46, 1))
+        q = np.asarray(Image.fromarray(d.astype("u1")).filter(ImageFilter.GaussianBlur(4)), float)
+        d = g + np.clip(m - q, -4, 3)
     if gladko:                                                      # bez jasnych ziaren kruszywa
         s = np.asarray(Image.fromarray(d.astype("u1")).filter(ImageFilter.MedianFilter(15)).filter(ImageFilter.GaussianBlur(5)), float)
         d = s + np.clip(d - s, -7, 4)
@@ -76,7 +87,7 @@ def orm_(ro, ao, sr, k):
 
 def zwykly(n):
     a, cel, k, px, m, s, r, kr = Z[n]
-    zapis(n, barwa(wcz(a, "diff", px), cel, k, n in ("mineral", "spiek", "beton")), norm(wcz(a, "nor_gl", px), s), orm_(wcz(a, "rough", px), wcz(a, "ao", px), r, kr))
+    zapis(n, barwa(wcz(a, "diff", px), cel, k, 2 if n == "kamien" else n in ("mineral", "spiek", "beton")), norm(wcz(a, "nor_gl", px), s), orm_(wcz(a, "rough", px), wcz(a, "ao", px), r, kr))
     return n, [m, m]
 
 
@@ -87,11 +98,13 @@ def z_wys(h, mpp):
     return v / np.linalg.norm(v, axis=-1, keepdims=True)
 
 
-def podloga(_):
-    """P2 deska dąb 2000 × 180: 12 rzędów po 2 deski, każda z innego wycinka forniru, mikrofaza na krawędziach. Włókna wzdłuż osi U."""
+def podloga(q):
+    """P3 panele 1380 × 190 (q = panel) i P2 deska dąb 2000 × 180: 12 rzędów po 2 deski, każda z innego wycinka forniru, mikrofaza na krawędziach. Włókna wzdłuż osi U."""
     rng = np.random.default_rng(5)
     W, H = 4096, 2048
-    lx, ly = 4.0, 12 * .18
+    pan = q == "panel"
+    lx, ly = (2 * 1.38, 12 * .19) if pan else (4.0, 12 * .18)
+    dr = .0006 if pan else .0011
     d, nn, ro = (wcz("oak_veneer_01", m, 2048) for m in ("diff", "nor_gl", "rough"))
     if np.abs(np.diff(d.mean(2), axis=0)).mean() < np.abs(np.diff(d.mean(2), axis=1)).mean():      # fornir z włóknem pionowo → obrót
         d, ro = np.rot90(d), np.rot90(ro)
@@ -118,20 +131,20 @@ def podloga(_):
             u = np.minimum(np.arange(W // 2), W // 2 - 1 - np.arange(W // 2)) * mpx
             v = np.minimum(np.arange(y1 - y0), y1 - y0 - 1 - np.arange(y1 - y0)) * mpy
             E[w] = np.minimum(v[:, None], u[None])
-    C = barwa(C, "BE9F7C", 1.05)
-    rowek = np.exp(-(E / .0011) ** 2)
+    C = barwa(C, "BC9A72" if pan else "BE9F7C", .8 if pan else 1.05)
+    rowek = np.exp(-(E / dr) ** 2)
     C *= 1 - .55 * rowek[..., None]
     n2 = z_wys(-rowek * .0006, mpx)
     v = N / 127.5 - 1
     v[..., :2] = v[..., :2] * .8 + n2[..., :2]
     v /= np.linalg.norm(v, axis=-1, keepdims=True)
     ro = np.clip(.40 + (O / 255 - O.mean() / 255) * .9 + rowek * .3, .1, 1) * 255
-    zapis("podloga", C, (v + 1) * 127.5, np.stack([255 * (1 - .5 * rowek), ro, 0 * ro], -1))
-    return "podloga", [lx, ly]
+    zapis(q, C, (v + 1) * 127.5, np.stack([255 * (1 - .5 * rowek), ro, 0 * ro], -1))
+    return q, [lx, ly]
 
 
-def plytki(_):
-    """Gres tarasowy 120 × 60 × 2 cm na wspornikach, szczelina 4 mm; wzór 2,4 × 2,4 m."""
+def plytki(q):
+    """Gres wewnętrzny 120 × 60 z fugą 2 mm (P1) i gres tarasowy 120 × 60 × 2 cm na wspornikach, szczelina 4 mm; wzór 2,4 × 2,4 m."""
     rng = np.random.default_rng(2)
     n, L = 2048, 2.4
     d, nn, ro = (wcz("concrete_floor_01", m, 2048) for m in ("diff", "nor_gl", "rough"))
@@ -145,15 +158,53 @@ def plytki(_):
             C[w], N[w], O[w] = d[g] * (1 + rng.normal() * .02), nn[g], ro[g][..., 0]
             f = lambda q: (np.minimum(q - q[0], q[-1] - q) + .5) * L / n
             E[w] = np.minimum(f(Y)[:, None], f(X)[None])
-    C = barwa(C, "C7C0B4", .30, True)
-    sz = 1 / (1 + np.exp((E - .0022) / .0004))
-    C = C * (1 - sz[..., None]) + 34 * sz[..., None]
-    n2 = z_wys(-sz * .0022, L / n)
+    w = q == "gres"
+    C = barwa(C, "DAD0C2" if w else "C7C0B4", .40 if w else .30, 2 if w else True)
+    sz = 1 / (1 + np.exp((E - (.0012 if w else .0022)) / .0004))
+    C = C * (1 - sz[..., None]) + (hx("A99E90") if w else 34) * sz[..., None]
+    n2 = z_wys(-sz * (.0007 if w else .0022), L / n)
     v = N / 127.5 - 1
-    v[..., :2] = v[..., :2] * .35 + n2[..., :2]
+    v[..., :2] = v[..., :2] * (.12 if w else .35) + n2[..., :2]
     v /= np.linalg.norm(v, axis=-1, keepdims=True)
-    zapis("gres_taras", C, (v + 1) * 127.5, np.stack([255 * (1 - .8 * sz), np.clip(.62 + (O / 255 - O.mean() / 255) * .6 + sz * .3, 0, 1) * 255, 0 * O], -1))
-    return "gres_taras", [L, L]
+    zapis(q, C, (v + 1) * 127.5, np.stack([255 * (1 - (.3 if w else .8) * sz), np.clip((.42 if w else .62) + (O / 255 - O.mean() / 255) * .6 + sz * .3, 0, 1) * 255, 0 * O], -1))
+    return q, [L, L]
+
+
+def trawertyn(_):
+    """Ś9 spiek trawertyn: poziome warstwy, delikatne żyły; satyna."""
+    rng = np.random.default_rng(21)
+    n = 1024
+    f = np.fft.fftfreq(n) * n
+    kx, ky = np.meshgrid(f, f)
+    def pas(ay, a, b):
+        k = np.hypot(kx * ay, ky)
+        w = np.where((k >= a) & (k < b), 1 / np.maximum(k, 1) ** 1.1, 0)
+        q = np.fft.ifft2(np.fft.fft2(rng.normal(size=(n, n))) * w).real
+        return q / q.std()
+    a, b = pas(9, 2, 40), pas(14, 20, 260)
+    c = hx("D6C6B0")[None, None] * (1 + (a * .035 + b * .018)[..., None] * np.array([.8, 1.0, 1.25]))
+    nr = z_wys(b * .00003, 1.6 / n)
+    zapis("trawertyn", c, (nr + 1) * 127.5, np.stack([a * 0 + 255, np.clip(.40 + b * .03, 0, 1) * 255, a * 0], -1))
+    return "trawertyn", [1.6, 1.6]
+
+
+def dab_prosty(q):
+    """F2 dąb, usłojenie proste pionowe (fronty): drobne słoje, pory i łagodna zmiana tonu w poprzek."""
+    rng = np.random.default_rng(31)
+    n = 1024
+    f = np.fft.fftfreq(n) * n
+    kx, ky = np.meshgrid(f, f)
+    def pas(wyd, a, b, p):
+        k = np.hypot(kx, ky * wyd)
+        w = np.where((k >= a) & (k < b), 1 / np.maximum(k, 1) ** p, 0)
+        q = np.fft.ifft2(np.fft.fft2(rng.normal(size=(n, n))) * w).real
+        return q / q.std()
+    a, b, c = pas(60, 1, 24, .7), pas(45, 24, 180, .5), pas(26, 120, 500, .1)
+    pory = np.clip(c - 1.1, 0, 2)
+    k = hx("CDAE88" if q == "dab_jasny" else "BF9A6F")[None, None] * (1 + (a * .030 + b * .038 - pory * .075)[..., None] * np.array([.8, 1.0, 1.3]))
+    nr = z_wys(b * .000012 - pory * .00004, 1.2 / n)
+    zapis(q, k, (nr + 1) * 127.5, np.stack([a * 0 + 255, np.clip(.50 + pory * .08 + b * .02, 0, 1) * 255, a * 0], -1))
+    return q, [1.2, 1.2]
 
 
 def szum(n, fr, rng, okt=5):
@@ -214,12 +265,12 @@ def druki(_):
 
 
 def zrob(q):
-    return {"podloga": podloga, "gres_taras": plytki, "blacha": blacha, "lisc_fikus": lisc, "druki": druki}.get(q, zwykly)(q)
+    return {"podloga": podloga, "gres_taras": plytki, "gres": plytki, "trawertyn": trawertyn, "dab_prosty": dab_prosty, "dab_jasny": dab_prosty, "panel": podloga, "blacha": blacha, "lisc_fikus": lisc, "druki": druki}.get(q, zwykly)(q)
 
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    L = sys.argv[1:] or [*Z, "podloga", "gres_taras", "blacha", "lisc_fikus", "druki"]
+    L = sys.argv[1:] or [*Z, "podloga", "gres_taras", "gres", "trawertyn", "dab_prosty", "dab_jasny", "panel", "blacha", "lisc_fikus", "druki"]
     P = OUT / "zestawy.json"
     S = json.loads(P.read_text("utf8")) if P.exists() else {}
     with ProcessPoolExecutor(5) as ex:

@@ -10,6 +10,8 @@ import yaml
 from shapely.geometry import MultiPoint, Polygon, box
 from shapely.ops import unary_union
 
+from strefy import STREFY
+
 B = Path(__file__).resolve().parents[3] / "_build/spacer3d"
 
 
@@ -59,6 +61,50 @@ def pola(EL):
     return L, T, W
 
 
+# strefa dzienna (1.10, 1.11): bryła IFC → (model biblioteki, materiał); wnętrza szafek i zapasy zostają w starej paczce
+BARWY = {"#f3efe9": "front_b", "#beb1a0": "front_k", "#c39c6e": "dab_p", "#746a5e": "cokol", "#eee8dd": "kamien", "#d6c6b0": "trawertyn", "#b88f61": "dab_x", "#262626": "czarny", "#bfb4a6": "tapic", "#1c1c1c": "guma", "#babab6": "stal",
+         "#cbd0cc": "stal", "#0e0e0f": "czszklo", "#0a0b0d": "ekran", "#f0eee8": "szkliwo", "#f4f4f0": "bialy", "#ece5dc": "tynkw", "#c4baaa": "pvd", "#dad0c2": "listwa_g", "#383e42": "antr"}
+GRUPY = [("KA-", "ciag_zach"), ("KD-", "ciag_zach"), ("B-KA", "ciag_zach"), ("O-S7", "ciag_zach"), ("KC-", "polwysep"), ("KS-", "polwysep"), ("B-KC", "polwysep"), ("KB-", "wysoka"), ("KK-", "wysoka"), ("K-HOKER", "hokery"), ("K-O6", None),
+         ("K-SYFON", None), ("K-SORT", None), ("K-ZMYW", None), *[(n, "agd") for n in ("K-PLYTA", "K-ZLEW", "K-OKAP", "K-BATERIA", "K-PIEK", "K-LOD", "K-EKSPRES", "K-MLYNEK", "K-CZAJNIK")], ("K-", "drobiazgi"), ("J-KRZ", "krzesla"), ("J-STOL", "stol"), ("J-", "drobiazgi"),
+         ("SCHODY", "schody"), ("ZS-", "zabudowa_schody"), ("L2-1.10", "listwy"), ("L2-1.11", "listwy"), ("J1 ", "lampa"), ("PODLOGA-P1", "posadzka")]
+
+
+def dzienna(e):
+    g = next((g for p, g in GRUPY if e["n"].startswith(p)), None)
+    if not g or e["k"] or e["n"].startswith("K-O4S") or e["w"] == "osprzet" and e["m"] == "#d5cec4" or e["m"] in ("szklo", "#ffe2b2", "#ebe7e0") or e["m"] == "#383e42" and g in ("ciag_zach", "polwysep", "wysoka", "zabudowa_schody"):
+        return None
+    m = BARWY.get(e["m"], e["m"])
+    if g == "posadzka":
+        m = "gres"
+    elif g == "schody":
+        m = {"#b88f61": "dab_y", "#f4f4f0": "bialy", "#f3efe9": "bialy"}.get(e["m"], m)
+    elif g == "lampa" and e["m"] == "#ece4d4":
+        m = "klosz"
+    elif e["n"].startswith("K-LOD") and e["m"] == "#383e42":
+        m = "czarny"
+    elif e["n"].startswith("K-PLYTA") and e["m"] == "#cbd0cc":
+        m = "nadruk"
+    return g, m
+
+
+try:
+    OSP = set(json.loads((B / "osprzet.json").read_text("utf8"))["zast"])
+except FileNotFoundError:
+    OSP = set()
+
+
+GOTOWE = {p for q in STREFY.values() for p in q.get("poms", ())}
+
+
+def nowe_pokoje(i, e):
+    """Bryły IFC zastąpione modelami sypialni z garderobą i osprzętem."""
+    if e["n"].startswith(("POS-1", "P3-WARSTWY")) and e["w"] == "podlogi" or e["n"].split(" ")[0] in ("RG", "RACK", "RPral", "SATEL", "W10-INV", "W8-EV"):
+        return True
+    if e["p"] in GOTOWE and e["w"] in ("wyposazenie", "urzadzenia") and not e.get("dyn") and not e["n"].startswith(("N-", "W-", "Z-", "ZS-", "L1-", "L2-")):
+        return True
+    return i in OSP or e["n"].startswith(("POS-1.07", "POS-1.06", "ZG-")) or e["p"] in ("1.06", "1.07") and e["w"] == "wyposazenie" and not e.get("dyn") and not e["n"].startswith(("N-1", "W-1"))
+
+
 def zastapione(plik, e):
     return any(p == plik and (n == "*" or e["n"].startswith(n)) and (m is None or e["m"] == m) for p, n, m in ZAST)
 
@@ -79,6 +125,7 @@ if __name__ == "__main__":
     pasy = [[18080, -11849, g["E"], -5659], [12840, g["S"], 16200, -17760], [4330, g["K"], 8840, -13640]]
     ob = Polygon(unary_union([ob, *[box(*[v / 1000 for v in q]) for q in pasy]]).exterior).simplify(.002)
     lamele, membrana, wneki = pola(EL)
-    Z = {q: [i for i, e in enumerate(J["el"]) if zastapione(q, e)] for q, J in (("dom", D), ("ogrod", O))}
-    (B / "pilot.json").write_text(json.dumps(dict(obrys=[[round(float(a) * 1000, 1) for a in p] for p in ob.exterior.coords[:-1]], lamele=lamele, membrana=membrana, wneki=wneki, pasy=pasy, taras=O["taras"], zast=Z)), "utf8")
+    DZ = {i: q for i, e in enumerate(D["el"]) if (q := dzienna(e))}
+    Z = {q: [i for i, e in enumerate(J["el"]) if zastapione(q, e) or q == "dom" and (i in DZ or nowe_pokoje(i, e) or e["n"].startswith("K-O6"))] for q, J in (("dom", D), ("ogrod", O))}
+    (B / "pilot.json").write_text(json.dumps(dict(obrys=[[round(float(a) * 1000, 1) for a in p] for p in ob.exterior.coords[:-1]], lamele=lamele, membrana=membrana, wneki=wneki, pasy=pasy, taras=O["taras"], zast=Z, dzienna=DZ)), "utf8")
     print("obrys", len(ob.exterior.coords) - 1, "lamele", len(lamele), "zastąpione", {k: len(v) for k, v in Z.items()})

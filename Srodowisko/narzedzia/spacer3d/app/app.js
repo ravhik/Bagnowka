@@ -11,6 +11,7 @@ import { postproces } from './silnik.js';
 import { lampy as zbiorLamp, BEZ_OKIEN } from './lampy.js';
 import { rosliny, runo } from './rosliny.js';
 import { laduj, materialGlb, flora } from './modele.js';
+import { smart } from './smart.js';
 
 const $ = s => document.querySelector(s), el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -47,15 +48,15 @@ async function dane(id, tekst) {
   return tekst ? r.json() : new Uint8Array(await r.arrayBuffer());
 }
 
-let renderer, scene, cam, orbit, lock, nieb, glob, post, ROS, RUN, D, H = null, brudne = true;
+let SH = null, SKL = null, renderer, scene, cam, orbit, lock, nieb, glob, post, ROS, RUN, D, H = null, brudne = true;
 const mats = new Map(), partie = [], drzwi = [], inst = {}, swiatla = [], klik = [], emis = [];
 
-function materialW(m, w) {
-  const k = m + '|' + w;
+function materialW(m, w, ob) {
+  const k = m + '|' + w + (ob ? '|' + ob : '');
   if (!mats.has(k)) {
     const o = opisMaterialu(m), mt = podepnij(new THREE.MeshPhysicalMaterial({ side: THREE.DoubleSide, ...o.par }), { mak: o.mak, plytki: m === 'tynk' && w === 'sciany' });
     mt.userData = { baza: 1, kolor: mt.color.clone(), szklo: o.szklo, kafel: o.kafel, pion: o.pion, w };
-    if (o.lampa) { mt.emissive = new THREE.Color('#ffdca8'); mt.emissiveIntensity = 0; emis.push([mt, 7]); }
+    if (o.lampa) { mt.emissive = new THREE.Color('#ffdca8'); mt.emissiveIntensity = 0; emis.push([mt, 7, ob ?? '']); }
     mats.set(k, mt);
   }
   return mats.get(k);
@@ -114,12 +115,12 @@ function bryly(bin) {
     MeshoptDecoder.decodeIndexBuffer(f, p.i, 4, bin.subarray(p.f[0], p.f[0] + p.f[1]));
     const s = new Int16Array(v.buffer), u = p.s / 1000, P = new Float32Array(p.n * 3);
     for (let i = 0; i < p.n; i++) { P[i * 3] = s[i * 4] * u; P[i * 3 + 1] = s[i * 4 + 2] * u; P[i * 3 + 2] = -s[i * 4 + 1] * u; }
-    const mt = materialW(p.m, p.w);
+    const mt = materialW(p.m, p.w, p.ob);
     let o = null;
     if (p.dyn) o = pocz(p.dyn);
     const me = new THREE.Mesh(geometria(P, new Uint32Array(f.buffer), mt.userData.kafel, o, mt.userData.pion), mt);
     me.castShadow = !mt.userData.szklo && p.w !== 'podlogi' && !['laka'].includes(p.m); me.receiveShadow = true;
-    me.userData = { w: p.w, k: p.k, el: p.el };
+    me.userData = { w: p.w, k: p.k, el: p.el, x: p.x };
     if (p.dyn) {
       const nazwa = D.elementy[p.el[0][0]][0], kl = nazwa + p.k;
       zaw.get(kl).g.add(me);
@@ -132,14 +133,14 @@ function bryly(bin) {
 let FL = null;
 function modele({ W, L }) {
   const mt = new Map();
-  for (const n of ['salon', 'zewn']) {
+  for (const n of Object.keys(L)) {
     const S = []; W[n].traverse(o => { if (o.isMesh) S.push(o); });
     for (const o of S) {
-      const e = o.userData, lm = e.lm ? L[n] : null, kl = [o.material.name, e.w, lm ? n : ''].join('|');
-      if (!mt.has(kl)) { const m = materialGlb(o.material, e.w, lm); mt.set(kl, m); mats.set('glb|' + kl, m); if (/^Dyfuzor LED/.test(m.name)) emis.push([m, 6]); }
-      const el = JSON.parse(e.el).map(([t, i]) => [D.elementy.push([t, n === 'salon' ? '1.09' : null, e.w]) - 1, i]), d = e.dyn && zaw.get(e.dyn + e.k);
+      const e = o.userData, lm = e.lm ? L[n] : null, kl = [o.material.name, e.w, lm ? n : '', e.ob ?? ''].join('|');
+      if (!mt.has(kl)) { const m = materialGlb(o.material, e.w, lm); mt.set(kl, m); mats.set('glb|' + kl, m); if (/^Dyfuzor LED/.test(m.name)) emis.push([m, /klosz/.test(m.name) ? 1.1 : 6, e.ob ?? '']); }
+      const el = JSON.parse(e.el).map(([t, i, p]) => [D.elementy.push([t, p ?? null, e.w]) - 1, i]), d = e.dyn && zaw.get(e.dyn + e.k);
       if (e.dyn && !d) throw new Error('brak zawiasu: ' + e.dyn);
-      o.material = mt.get(kl); o.userData = { w: e.w, k: e.k, el, glb: 1 }; o.receiveShadow = true; o.castShadow = !['podlogi'].includes(e.w) && !o.material.userData.woda && !/^(Tynk|Sufit)/.test(o.material.name);
+      o.material = mt.get(kl); o.userData = { w: e.w, k: e.k, el, glb: 1, ob: e.ob, pak: n === 'zewn' ? undefined : n }; if (n !== 'zewn') { o.geometry.computeBoundingBox(); if (!PAKI.has(n)) PAKI.set(n, new THREE.Box3()); PAKI.get(n).union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)); } o.receiveShadow = true; o.castShadow = !['podlogi'].includes(e.w) && !o.material.userData.woda && !/^(Tynk|Sufit)/.test(o.material.name);
       (d ? d.g : scene).attach(o); partie.push(o); klik.push(o);
       if (!d && !o.material.userData.woda) { const g = new THREE.Mesh(o.geometry, mtG); o.matrixWorld.decompose(g.position, g.quaternion, g.scale); g.renderOrder = -50; g.userData = { wzor: o }; scene.add(g); glebia.push(g); }
     }
@@ -150,7 +151,7 @@ function modele({ W, L }) {
 const glebia = [], mtG = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 });
 function wstepna() {
   const G = new Map(), mt = mtG;
-  for (const m of partie) { const u = m.userData; if (m.userData.glb || m.parent !== scene || m.material.userData.szklo || u.w in GRUPY) continue; const k = u.w + '|' + u.k; if (!G.has(k)) G.set(k, []); G.get(k).push(m); }
+  for (const m of partie) { const u = m.userData; if (m.userData.glb || u.x || m.parent !== scene || m.material.userData.szklo || u.w in GRUPY) continue; const k = u.w + '|' + u.k; if (!G.has(k)) G.set(k, []); G.get(k).push(m); }
   for (const L of G.values()) {
     const P = new Float32Array(L.reduce((s, m) => s + m.geometry.attributes.position.array.length, 0)); let o = 0; for (const m of L) { P.set(m.geometry.attributes.position.array, o); o += m.geometry.attributes.position.array.length; }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); const d = new THREE.Mesh(g, mt); d.renderOrder = -50; d.userData = { wzor: L[0] }; scene.add(d); glebia.push(d);
@@ -286,7 +287,7 @@ function ustawPokoj(p) {
   okna.forEach((q, i) => { const o = L[i]; q.intensity = 0; q.userData.wl = !!o; if (!o) return; q.width = Math.max(o.s.x, o.s.z); q.height = o.s.y; q.position.copy(o.c).addScaledVector(o.n, .1); q.lookAt(o.c.clone().add(o.n)); });
   swiatloOkien();
 }
-function swiatloOkien() { const s = nieb.dane; okna.forEach(q => { if (!q.userData.wl) { q.intensity = 0; return; } const c = s.sr.map((v, k) => v * .55 + s.hor[k] * .25), m = Math.max(...c, 1e-4); q.color.setRGB(...c.map(v => v / m)); q.intensity = m; }); }
+function swiatloOkien() { const s = nieb.dane; okna.forEach(q => { if (!q.userData.wl) { q.intensity = 0; return; } const c = s.sr.map((v, k) => v * .55 + s.hor[k] * .25), m = Math.max(...c, 1e-4); q.color.setRGB(...c.map(v => v / m)); q.intensity = m * (pokB ? SH.niebo(pokB.id) : 1); }); }
 function zdejmijOdbicie() {                          // sześcian odbić ze środka pokoju, filtrowany PMREM, z korekcją na obrys pokoju
   const p = pokB; if (!p) return;
   if (!odbicia.has(p.id)) {
@@ -298,24 +299,37 @@ function zdejmijOdbicie() {                          // sześcian odbić ze śro
 }
 const zapomnijOdbicia = () => { U.uPm.value = 0; pokCzas = 0; for (const o of odbicia.values()) o.t.dispose(); odbicia.clear(); };
 let ciemno = 0, ostR = '';
-const swieci = c => stan.lampy === 'wl' ? 1 : stan.lampy === 'wyl' ? 0 : c ? 1 : ciemno;      // c: pomieszczenie bez okna
+const swieci = () => stan.lampy === 'wl' ? 1 : stan.lampy === 'wyl' ? 0 : ciemno;      // ogród i otoczenie domu; pokoje: SH.F
+const moc = s => s.pok ? SH.F[s.pok] ?? 0 : swieci();
 function wybierzLampy() {
   const c = stan.tryb === 'spacer' ? cam.position : orbit.target.clone().lerp(cam.position, .25), k = H?.k ?? 0;
-  const L = swiatla.filter(s => swieci(s.c) > .02 && widK(s.dom ? (s.k ? 1 : 0) : 9)).map(s => [s.p.distanceTo(c) + (stan.tryb === 'spacer' && s.dom && s.k !== k ? 8 : 0), s]).sort((a, b) => a[0] - b[0]).slice(0, MAKS);
-  const R = stan.jakosc === 2 && pokB ? L.filter(q => q[1].pok === pokB.id).slice(0, 3).map(q => q[1]).sort((a, b) => a.p.x - b.p.x || a.p.z - b.p.z) : [];
-  refl.forEach((r, i) => { const s = R[i]; r.intensity = s ? s.m * swieci(s.c) * .8 : 0; if (s) { r.position.copy(s.p); r.target.position.set(s.p.x, s.p.y - 1, s.p.z); r.target.updateMatrixWorld(); } });
+  const L = swiatla.filter(s => moc(s) > .01 && widK(s.dom ? (s.k ? 1 : 0) : 9)).map(s => [s.p.distanceTo(c) + (stan.tryb === 'spacer' && s.dom && s.k !== k ? 8 : 0), s]).sort((a, b) => a[0] - b[0]).slice(0, MAKS);
+  const R = stan.jakosc === 2 && pokB && pokB.id !== '2.07' ? L.filter(q => q[1].pok === pokB.id).slice(0, 3).map(q => q[1]).sort((a, b) => a.p.x - b.p.x || a.p.z - b.p.z) : [];
+  refl.forEach((r, i) => { const s = R[i]; r.intensity = s ? s.m * moc(s) * .8 : 0; if (s) { r.position.copy(s.p); r.target.position.set(s.p.x, s.p.y - 1, s.p.z); r.target.updateMatrixWorld(); } });
   const kl = R.map(s => s.p.toArray().join()).join(';'); if (kl !== ostR) { ostR = kl; refl.forEach(r => { r.shadow.needsUpdate = true; }); }
   U.uN.value = L.length;
-  L.forEach(([, s], i) => { U.uLP.value[i].set(s.p.x, s.p.y, s.p.z, R.includes(s) ? .3 : 1); U.uLC.value[i].set(...BARWA).multiplyScalar(s.m * swieci(s.c)); U.uB0.value[i].copy(s.b[0]); U.uB1.value[i].copy(s.b[1]); });
+  L.forEach(([, s], i) => { U.uLP.value[i].set(s.p.x, s.p.y, s.p.z, R.includes(s) ? .3 : 1); U.uLC.value[i].set(...BARWA).multiplyScalar(s.m * moc(s)); U.uB0.value[i].copy(s.b[0]); U.uB1.value[i].copy(s.b[1]); });
 }
 
 // ---------------------------------------------------------------- widoczność
 const widK = k => k === 9 || stan.kond === 'all' || (stan.kond === 'dach' ? k < 2 : k < 1);
-function widocznosc() {
+// Wnętrza: w spacerze tylko pokoje w zasięgu wzroku, z zewnątrz tylko te, które widać przez okna z bliska; reszta nie obciąża karty
+const PAKI = new Map(); let widPak = '', L_POK = false;
+function pakiety() {
+  const c = cam.position, spac = stan.tryb === 'spacer', wn = spac && wDomu(c), W = [];
+  for (const [n, b] of PAKI) {
+    const dx = Math.max(b.min.x - c.x, 0, c.x - b.max.x), dz = Math.max(b.min.z - c.z, 0, c.z - b.max.z), pion = c.y > b.min.y - 1.2 && c.y < b.max.y + 1.2 || /^(dzienna|p201)$/.test(n);
+    if (stan.xray < .6 || stan.kond !== 'all' || (wn ? pion && Math.hypot(dx, dz) < (/^(dzienna|salon|wejscie|p201)$/.test(n) ? 9 : 4.5) : Math.hypot(dx, dz) < (spac ? 16 : 24))) W.push(n);
+  }
+  L_POK = wn && PAKI.size > 3; const k = W.join(); if (k === widPak) return false; widPak = k; widocznosc(W); return true;
+}
+let widW = null;
+function widocznosc(W) {
+  if (Array.isArray(W)) widW = new Set(W);
   const XR = new Set(['sciany', 'stropy', 'dach', 'podlogi', 'konstrukcja', 'stolarka']);
   for (const m of partie) {
     const u = m.userData, mb = u.w === 'wyposazenie' ? stan.meble : true;
-    m.visible = (u.w in inst ? true : widK(u.k)) && mb && (XR.has(u.w) ? stan.xray > .02 : u.w === 'ogrod' ? stan.teren > .02 : true);
+    m.visible = !(u.pak && widW && !widW.has(u.pak)) && !(u.x && stan.xray >= .6) && (u.w in inst ? true : widK(u.k)) && mb && (XR.has(u.w) ? stan.xray > .02 : u.w === 'ogrod' ? stan.teren > .02 : true);
   }
   for (const m of mats.values()) {
     const u = m.userData, a = XR.has(u.w) ? stan.xray : u.w === 'ogrod' ? stan.teren : 1;
@@ -334,12 +348,21 @@ function widocznosc() {
   ROS.grupa.visible = stan.ros; U.uIn.value = stan.xray < .6 ? 2.3 : 0; RUN.grupa.visible = stan.ros && stan.teren > .9; zapomnijOdbicia();
   nieb.sun.shadow.needsUpdate = true; brudne = true;
 }
+let ostN = null;
+// skutek zmiany w Smart Home: mapy światła pokoi, świecące oprawy, sondy, odbicia
+function poziomy(z) {
+  if (z.sondy && ostN) glob.ustaw(stan.czas, ostN.niebo, ostN.slonce, swieci(), D.pokoje.map(p => SH.F[p.id] ?? 0), D.pokoje.map(p => SH.niebo(p.id)));
+  if (z.rusz) { const on = swieci(); for (const [m, i, ob] of emis) m.emissiveIntensity = i * (ob === undefined ? on : ob ? SH.akt[ob] : 0); }
+  if (z.cien) { nieb.sun.shadow.needsUpdate = true; swiatloOkien(); }
+  if (z.koniec) { zapomnijOdbicia(); pokCzas = 1; refl.forEach(r => { r.shadow.needsUpdate = true; }); }
+  return z.rusz;
+}
+const OKNO_PAKU = { gabinet: '1.04', sypialnia: '1.07', salon: '1.09', dzienna: '1.10', lazienka: '1.05' };
+function mapy() { let r = false; for (const p of Object.values(SKL.P)) if (p.n === 'zewn' || !widW || widW.has(p.n)) r = SKL.zloz(p, SH.akt, OKNO_PAKU[p.n] ? SH.niebo(OKNO_PAKU[p.n]) : 1) || r; return r; }
 let czasB = false, envT = 0, Ezew = 1, eksp = 1;
 function ustawCzas(pelne) {
   const s = nieb.ustaw(stan.czas); ciemno = clamp(1 - s.dz * 1.25, 0, 1); Ezew = s.Ezew;
-  const on = swieci();
-  glob.ustaw(stan.czas, s.niebo, s.slonce, [on, swieci(1)]);
-  for (const [m, i] of emis) m.emissiveIntensity = i * on;
+  ostN = s; SH.ustawCiemno(Math.max(ciemno, clamp((11 - s.a) / 9, 0, 1))); poziomy(SH.krok(0, null));
   if (nieb.dane && pokB) swiatloOkien();
   zapomnijOdbicia(); refl.forEach(r => { r.shadow.needsUpdate = true; });
   if (pelne === true) nieb.otoczenie(stan.jakosc === 2 ? 512 : 256); else envT = .16;
@@ -372,10 +395,10 @@ function idz(x, y, k, cx, cy, cz) {
   brudne = true; wybierzLampy();
 }
 function ruchDrzwi(d, dt) {
-  if (stan.tryb !== 'spacer') d.cel = 0;
+  if (stan.tryb !== 'spacer' && d.wym == null) d.cel = 0;
   else {
     const o = Math.hypot(H.x - d.c[0], H.y - d.c[1]), z = Math.abs(H.h - (d.k ? ZP : 0)) < 1.2;
-    const c = z && o < (d.t === 'brama' ? 3.6 : 1.55) ? 1 : z && d.cel && o < (d.t === 'brama' ? 4 : 1.8) ? 1 : 0;
+    const c = d.wym != null ? d.wym : z && o < (d.t === 'brama' ? 3.6 : 1.55) ? 1 : z && d.cel && o < (d.t === 'brama' ? 4 : 1.8) ? 1 : 0;
     if (c && !d.cel && d.a < .02 && d.t === 'obrot') {
       const [rx, ry] = d.r; let zy;                          // kierunek, w który ma uciec skrzydło
       if (d.stale) zy = [0, /^O[57]/.test(d.nazwa) ? -1 : 1]; else zy = [d.c[0] - H.x, d.c[1] - H.y];
@@ -411,8 +434,9 @@ const vJ = V3(0, 0, 0), dJ = V3(0, 0, 0);
 function jasnoscKadru() { let s = 0; cam.getWorldDirection(dJ); for (const d of [0, .8, 1.8, 3, 4.5]) { vJ.copy(cam.position).addScaledVector(dJ, d); vJ.y = Math.max(cam.position.y - 1.1, Math.min(cam.position.y + .5, vJ.y)); s += Math.log(Math.max(1e-4, wDomu(vJ) ? glob.jasnosc(vJ) : Math.max(glob.jasnosc(cam.position), Ezew * .3))); } return Math.exp(s / 5); }
 function celEksp() {
   if (U.uIn.value) return stan.tryb === 'spacer' ? .5 : .6;
-  const on = swieci(), w = stan.tryb === 'spacer' && wDomu(cam.position), lo = swieci(pokB && BEZ_OKIEN.has(pokB.id)), E = w ? jasnoscKadru() * (1 + lo) + lo * 1.5 : Ezew + on * .12;
-  return clamp(w ? (pokB?.id === '1.09' ? 2.05 : 1.75) * Math.pow(Math.max(E, 1e-4), -.68) : 1.5 * Math.pow(Math.max(E, 1e-4), -.52), .3, w ? 8 : ciemno > .97 ? 2.4 : 3.6);
+  const on = swieci(), w = stan.tryb === 'spacer' && wDomu(cam.position), lo = pokB ? SH.F[pokB.id] : on, E = w ? jasnoscKadru() * (1 + lo) + lo * 1.5 : Ezew + on * .12;
+  const pr = w ? 1 - (stan.lampy === 'auto' && pokB && BEZ_OKIEN.has(pokB.id) ? 1 : ciemno) * (1 - Math.pow(Math.max(lo, .004), .24)) : 1;      // przygaszone światło ma zostać przygaszone: oko nie wyrównuje całej różnicy
+  return pr * clamp(w ? (L_POK ? 2.05 : 1.75) * Math.pow(Math.max(E, 1e-4), -.68) : 1.5 * Math.pow(Math.max(E, 1e-4), -.52), .3, w ? 8 : ciemno > .97 ? 2.4 : 3.6);
 }
 function jakosc(q) {
   stan.jakosc = q; stopien = 0; post.jakosc(q);
@@ -436,6 +460,7 @@ function wskaz(nx, ny) {
     const w = (L, i) => { let r = L[0]; for (const q of L) if (q[1] <= i) r = q; else break; return r[0]; };
     if (u.rury) { const r = D.rury[w(u.rury, t.faceIndex)], d = r.p.reduce((s, q, i) => i ? s + Math.hypot(...q.map((v, j) => v - r.p[i - 1][j])) : 0, 0); return info(GRUPY[r.w][0], r.n, [`Długość odcinka: ${d.toFixed(1).replace('.', ',')} m`]); }
     if (u.info) return info(u.w ? GRUPY[u.w]?.[0] ?? 'Ogród' : 'Roślina', u.info, []);
+    if (u.ob && RECZNE.has(u.ob)) return SH.wykonaj({ n: SH.OB[u.ob].n, tog: [u.ob] });
     if (u.el) { const e = D.elementy[w(u.el, t.faceIndex)], p = D.pokoje.find(q => q.id === e[1]); return info(WAR[e[2]] ?? GRUPY[e[2]]?.[0] ?? '', e[0], [p && `${p.id} ${p.n}`]); }
     return;
   }
@@ -477,7 +502,7 @@ function ui() {
   $('#ao').onchange = e => { stan.ao = e.target.checked; brudne = true; };
   $('#kond').onchange = e => { stan.kond = e.target.value; if (stan.kond !== 'all' && stan.tryb !== 'orbit') tryb('orbit'); widocznosc(); };
   $('#wiek').onchange = e => { stan.wiek = e.target.value; ROS.wiek(stan.wiek); FL.wiek(stan.wiek); nieb.sun.shadow.needsUpdate = brudne = true; };
-  $('#lam').onchange = e => { stan.lampy = e.target.value; ustawCzas(); };
+  $('#lam').onchange = e => { stan.lampy = e.target.value; SH.reset(false); ustawCzas(); };
   $('#czas').oninput = e => { stan.czas = +e.target.value; czasB = true; };
   $('#jak').onchange = e => { stan.jakAuto = e.target.value === 'auto'; jakosc(stan.jakAuto ? dobierz() : +e.target.value); };
   $('#rur').onchange = e => { stan.kolRur = e.target.value === '1'; ustawRury(); };
@@ -496,7 +521,7 @@ function ui() {
   const E = $('#etyk');
   for (const p of D.pokoje) etykiety.push({ e: E.appendChild(el('button', '', NAZ[p.id] ?? p.n)), p: V3(p.cel[0], p.z[0] + 1.1, -p.cel[1]), id: p.id, pok: +(p.id[0] === '2') });
   OGR.forEach((o, i) => etykiety.push({ e: E.appendChild(el('button', 'og', o[0])), p: V3(i === 2 || i === 4 || i > 5 ? o[3] : o[1], .8, -(i === 2 || i === 4 || i > 5 ? o[4] : o[2])), id: 'o' + i }));
-  etykiety.forEach(q => q.e.onclick = () => skocz(q.id));
+  etykiety.forEach(q => q.e.onclick = () => skocz(q.id)); panelUi();
   plan();
 }
 const etykiety = [];
@@ -514,6 +539,33 @@ function plan() {
   c.onclick = e => { const r = c.getBoundingClientRect(), [ox, oy] = sr(), x = (((e.clientX - r.left) / r.width - .5) * c.width / zo + ox) / sk + X0, y = Y1 - (((e.clientY - r.top) / r.height - .5) * c.height / zo + oy) / sk, k = stan.tryb === 'spacer' && H ? H.k : 0, p = D.pokoje.find(q => +(q.id[0] === '2') === k && x > q.b[0] && x < q.b[2] && y > q.b[1] && y < q.b[3]); const f = cam.getWorldDirection(V3(0, 0, 0)); p && k === +(p.id[0] === '2') ? idz(x, y, k, p.cel[0] + f.x * .01, p.cel[1]) : idz(x, y, 0, x + f.x, y - f.z); };
   plan.rys = () => { const k = H?.k ?? 0; if (stan.tryb !== 'spacer' || !H) return; const [sx, sy] = sr(), x = c.width / 2, y = c.height / 2; g.fillStyle = '#1d2326'; g.fillRect(0, 0, c.width, c.height); g.drawImage(planT[k], x - sx * zo, y - sy * zo, 30 * sk * zo, 43 * sk * zo); const d = cam.getWorldDirection(V3(0, 0, 0)), a = Math.atan2(d.z, d.x); g.fillStyle = 'rgba(255,176,64,.35)'; g.beginPath(); g.moveTo(x, y); g.arc(x, y, 46, a - .55, a + .55); g.fill(); g.fillStyle = '#ffb040'; g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill(); };
 }
+// klawisz ścienny pod kursorem albo pod celownikiem
+const mysz = { x: 9, y: 9, jest: false }, RECZNE = new Set(['L2.02', 'L2.04', 'L2.05', 'GrW', 'PG2', 'S5', 'Sa1']); let kominT = 0;
+function podKlawisz(x, y) { if (stan.tryb !== 'spacer' || !H || Math.abs(x) > 1) return null; ray.setFromCamera(new THREE.Vector2(x, y), cam); return SH.podPromieniem(ray.ray, pokB?.id ?? null); }
+function celownik() {
+  const n = SH.wcisniety(), q = n ? n.q : lock.isLocked ? podKlawisz(0, 0) : mysz.jest ? podKlawisz(mysz.x, mysz.y) : null, e = $('#podp');
+  if (SH.zaznacz(q)) { brudne = true; renderer.domElement.style.cursor = q ? 'pointer' : ''; if (q) { const [a, b, c] = SH.opis(q); e.innerHTML = `<b>${bez(a)}</b>${b ? `<span>${bez(b)}</span>` : ''}${c ? `<small>${bez(c)}</small>` : ''}`; } }
+  e.hidden = !q; if (q) { vE.copy(q.s.c); vE.y -= q.s.wy / 2 + .02; vE.project(cam); e.style.transform = `translate(-50%, 8px) translate(${((vE.x + 1) / 2 * innerWidth).toFixed(0)}px, ${((1 - vE.y) / 2 * innerHeight).toFixed(0)}px)`; }
+}
+function komunikat(a, b = '') { const e = $('#kom'); e.innerHTML = `<b>${bez(a)}</b> ${bez(b)}`; e.classList.add('jest'); clearTimeout(kominT); kominT = setTimeout(() => e.classList.remove('jest'), 2600); brudne = true; panelStan(); }
+// ---------------------------------------------------------------- panel Smart Home (jak HA1): sceny, obwody pokoju, osłony, czujniki
+let panP = '', panO = '';
+function panel(on = $('#smart').hidden) { $('#smart').hidden = !on; $('#shb').setAttribute('aria-pressed', on); if (on) { panP = ''; if (pokB && D.pokoje.some(p => p.id === pokB.id)) $('#shp').value = pokB.id; panelRys(); ukryjInfo(); } }
+function panelRys() {
+  const id = $('#shp').value, T = $('#shl'); panP = id; T.replaceChildren();
+  for (const [k, o] of Object.entries(SH.OB)) if (o.pok === id) { const w = el('div', 'ob', `<button data-ob="${k}"></button><span>${bez(o.n)}<small>${bez(k)}</small></span><output></output>${o.sc ? `<input type="range" min="0" max="100" step="5" data-sc="${k}" aria-label="${bez(o.n)}, poziom">` : ''}`); T.append(w); w.firstChild.onclick = () => SH.wykonaj({ n: o.n, tog: [k] }); if (o.sc) w.lastChild.oninput = e => { SH.ustaw(k, +e.target.value); panelStan(); }; }
+  const O = $('#sho'); O.replaceChildren(); for (const [k, o] of Object.entries(SH.osl)) if (o.pok === id || id === '1.11' && o.pok === '1.10') { const w = el('div', 'ob', `<span>${bez(o.n)}<small>${bez(k)}</small></span><button>Otwórz</button><button>Zamknij</button>${o.t === 'zaluzja' ? '<button>Lamele</button>' : ''}`), [, a, b, c] = w.children; a.onclick = () => SH.wykonaj({ n: o.n, osl: [k], kier: 1 }); b.onclick = () => SH.wykonaj({ n: o.n, osl: [k], kier: -1 }); if (c) c.onclick = () => SH.wykonaj({ n: 'Lamele', lamele: [k] }); O.append(w); }
+  $('#shoN').hidden = !O.children.length; panelStan();
+}
+function panelStan() { if ($('#smart').hidden) return; for (const b of document.querySelectorAll('[data-ob]')) { const k = b.dataset.ob, p = Math.round(SH.poziom(k)); b.setAttribute('aria-pressed', p > 0); b.textContent = p > 0 ? 'Wł.' : 'Wył.'; b.parentElement.querySelector('output').textContent = SH.OB[k].sc && p ? p + '%' : ''; const s = b.parentElement.querySelector('input'); if (s && document.activeElement !== s) s.value = p; } }
+function panelUi() {
+  $('#shb').onclick = () => panel(); $('#shx').onclick = () => panel(false);
+  for (const [t, f] of [['Parter', p => p.id[0] === '1'], ['Poddasze', p => p.id[0] === '2']]) { const g = el('optgroup'); g.label = t; D.pokoje.filter(f).forEach(p => g.append(new Option(`${p.id} ${NAZ[p.id] ?? p.n}`, p.id))); $('#shp').append(g); }
+  $('#shp').value = '1.09'; $('#shp').onchange = e => { panelRys(); e.target.blur(); };
+  for (const [n, s] of Object.entries(SH.SM.sceny)) if (!s.ukryta) { const b = el('button', '', bez(n)); b.onclick = () => { SH.scena(n); panelStan(); }; $('#shs').append(b); }
+  $('#shc').onchange = e => { SH.wlaczObecnosc(e.target.checked); panelStan(); brudne = true; };
+  $('#shr').onclick = () => { SH.reset(); komunikat('Światło i osłony', 'z powrotem w trybie automatycznym'); };
+}
 function gdzie() {
   const p = D.pokoje.find(q => +(q.id[0] === '2') === H.k && H.x > q.b[0] - .1 && H.x < q.b[2] + .1 && H.y > q.b[1] - .1 && H.y < q.b[3] + .1 && Math.abs(H.h - (H.k ? ZP : 0)) < .1 && wPoly(q.obrys, H.x, H.y));
   return p ? `${p.id} ${NAZ[p.id] ?? p.n}, ${String(p.a).replace('.', ',')} m²` : H.h > .1 && H.h < 3.2 ? 'Schody' : D.ogrod.taras.some(t => wPoly(t, H.x, H.y)) ? 'Taras' : H.x > 0 && H.x < 17.9 && H.y < 0 && H.y > -13.4 ? 'Dom' : 'Ogród';
@@ -523,14 +575,15 @@ function wPoly(P, x, y) { let c = false; for (let i = 0, j = P.length - 1; i < P
 function wejscie() {
   const c = renderer.domElement; let d = null; const eu = new THREE.Euler(0, 0, 0, 'YXZ');
   const obrot = (dx, dy, s = .0032) => { eu.setFromQuaternion(cam.quaternion); eu.y -= dx * s; eu.x = clamp(eu.x - dy * s, -1.5, 1.5); eu.z = 0; cam.quaternion.setFromEuler(eu); brudne = true; };
-  c.addEventListener('pointerdown', e => { d = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, id: e.pointerId, t: performance.now() }; if (stan.tryb === 'spacer' && !lock.isLocked) c.setPointerCapture(e.pointerId); });
-  c.addEventListener('pointermove', e => { if (stan.tryb === 'spacer' && !lock.isLocked && d?.id === e.pointerId) { obrot(d.x - e.clientX, d.y - e.clientY, e.pointerType === 'touch' ? .005 : .0032); d.x = e.clientX; d.y = e.clientY; } });
-  c.addEventListener('pointerup', e => { if (d && Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 6 && performance.now() - d.t < 500) { if (lock.isLocked) wskaz(0, 0); else wskaz(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); } d = null; });
-  c.addEventListener('dblclick', () => { if (stan.tryb === 'spacer' && !dotyk) try { lock.lock(); } catch { /* podgląd bez blokady kursora: obrót przeciąganiem */ } });
+  c.addEventListener('pointerdown', e => { d = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, id: e.pointerId, t: performance.now() }; { const q = lock.isLocked ? podKlawisz(0, 0) : podKlawisz(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); if (q && e.button === 0) { SH.wcisnij(q); SH.zaznacz(q); d.kl = true; brudne = true; } } if (stan.tryb === 'spacer' && !lock.isLocked) c.setPointerCapture(e.pointerId); });
+  c.addEventListener('pointermove', e => { mysz.x = e.clientX / innerWidth * 2 - 1; mysz.y = 1 - e.clientY / innerHeight * 2; mysz.jest = e.pointerType !== 'touch'; if (d?.kl) { if (Math.hypot(e.clientX - d.x0, e.clientY - d.y0) > 14 && !lock.isLocked) { SH.anuluj(); d.kl = false; } else return; } if (stan.tryb === 'spacer' && !lock.isLocked && d?.id === e.pointerId) { obrot(d.x - e.clientX, d.y - e.clientY, e.pointerType === 'touch' ? .005 : .0032); d.x = e.clientX; d.y = e.clientY; } });
+  c.addEventListener('pointercancel', () => { SH.anuluj(); d = null; });
+  c.addEventListener('pointerup', e => { if (d?.kl) { SH.pusc(); d = null; brudne = true; return; } if (d && Math.hypot(e.clientX - d.x0, e.clientY - d.y0) < 6 && performance.now() - d.t < 500) { if (lock.isLocked) wskaz(0, 0); else wskaz(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); } d = null; });
+  c.addEventListener('dblclick', () => { if (!SH.wcisniety() && !podKlawisz(mysz.x, mysz.y) && stan.tryb === 'spacer' && !dotyk) try { lock.lock(); } catch { /* podgląd bez blokady kursora: obrót przeciąganiem */ } });
   $('#mysz').onclick = () => { try { lock.lock(); } catch { /* j.w. */ } $('#mysz').blur(); };
   lock.addEventListener('lock', () => document.body.classList.add('lock')); lock.addEventListener('unlock', () => document.body.classList.remove('lock')); lock.addEventListener('change', () => { brudne = true; });
-  addEventListener('keydown', e => { if (e.target.matches('select, input[type=range]') && !/^Key/.test(e.code)) return; if (/^(Key[WSADE]|Arrow|Shift)/.test(e.code)) { klaw.add(e.code); if (e.code.startsWith('Arrow')) e.preventDefault(); if (e.code === 'KeyE') wskaz(0, 0); } if (e.code === 'Escape') ukryjInfo(); });
-  addEventListener('keyup', e => klaw.delete(e.code)); addEventListener('blur', () => klaw.clear());
+  addEventListener('keydown', e => { if (e.target.matches('select, input[type=range]') && !/^Key/.test(e.code)) return; if (/^(Key[WSADE]|Arrow|Shift)/.test(e.code)) { klaw.add(e.code); if (e.code.startsWith('Arrow')) e.preventDefault(); if (e.code === 'KeyE' && !e.repeat) { const q = podKlawisz(0, 0); if (q) SH.wcisnij(q); else wskaz(0, 0); } } if (e.code === 'Escape') ukryjInfo(); });
+  addEventListener('keyup', e => { klaw.delete(e.code); if (e.code === 'KeyE') SH.pusc(); }); addEventListener('blur', () => klaw.clear());
   const J = $('#joy'), g = J.firstElementChild; let id = null;
   const ruch = e => { const r = J.getBoundingClientRect(), R = r.width / 2; let x = (e.clientX - r.left - R) / R, y = (e.clientY - r.top - R) / R; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } joy.x = x; joy.y = y; g.style.transform = `translate(${x * R * .6}px,${y * R * .6}px)`; };
   J.onpointerdown = e => { id = e.pointerId; J.setPointerCapture(id); ruch(e); }; J.onpointermove = e => id === e.pointerId && ruch(e); J.onpointerup = J.onpointercancel = () => { id = null; joy.x = joy.y = 0; g.style.transform = ''; };
@@ -545,6 +598,7 @@ let t0 = 0, licz = 0, suma = 0, ostG = '';
 function klatka(t) {
   const dtS = Math.min(.5, (t - t0) / 1000 || .016), dt = Math.min(.05, dtS); t0 = t;
   if (czasB) { czasB = false; ustawCzas(); }
+  if (poziomy(SH.krok(dt, stan.tryb === 'spacer' ? pokB?.id ?? (ostG === 'Schody' ? 'schody' : null) : null))) brudne = true; celownik();
   if (envT > 0 && (envT -= dt) <= 0) { nieb.otoczenie(); brudne = true; }
   let rusz = brudne; brudne = false;
   if (stan.tryb === 'spacer' && H) {
@@ -557,12 +611,12 @@ function klatka(t) {
     if (Math.abs(s - cam.position.y) > 1e-4) rusz = true;
     cam.position.set(H.x, Math.abs(y - s) < 1e-3 ? y : s, -H.y);
     for (const q of drzwi) if (ruchDrzwi(q, dt)) rusz = true;
-    if (rusz) { const n = gdzie(); if (n !== ostG) $('#gdzie').textContent = ostG = n; }
+    if (rusz) { const n = gdzie(); if (n !== ostG) { $('#gdzie').textContent = ostG = n; } if (!$('#smart').hidden && pokB && pokB.id !== panP && pokB.id !== panO) { panO = pokB.id; $('#shp').value = pokB.id; panelRys(); } }
   } else {
     if (lot) { lot.s = Math.min(1, lot.s + dt * .9); const e = lot.s * lot.s * (3 - 2 * lot.s); cam.position.lerpVectors(lot.p0, lot.p1, e); orbit.target.lerpVectors(lot.t0, lot.t1, e); if (lot.s === 1) lot = null; rusz = true; }
     if (orbit.update()) rusz = true;
   }
-  const p = wPokoju(); if (p !== pokB) { ustawPokoj(p); rusz = true; }
+  pakiety(); if (mapy()) rusz = true; const p = wPokoju(); if (p !== pokB) { ustawPokoj(p); rusz = true; }
   if (pokB && !U.uPm.value && envT <= 0 && (pokCzas += dt) > .1) { zdejmijOdbicie(); rusz = true; }
   const ce = celEksp(); if (Math.abs(ce - eksp) > ce * .012) { eksp += (ce - eksp) * (1 - Math.exp(-dt * 3.5)); rusz = true; } else eksp = ce;
   if (!rusz) { licz = 0; suma = 0; return; }
@@ -606,19 +660,20 @@ async function start() {
   D.H = new Int16Array((await dane('dh')).buffer);
   await postep('Bryła domu i wyposażenie', .3);
   bryly(await dane('db')); wstepna();
-  await postep('Modele i tekstury', .4); const MO = await laduj(renderer, D.lm); modele(MO);
+  await postep('Modele i tekstury', .4); const MO = await laduj(renderer, D.lm, new Set(Object.keys(OKNO_PAKU))); SKL = MO.skl; modele(MO);
+  SH = smart(D.smart, { D, stan, scene, cam, drzwi, partie, glebia, wPoly, komunikat, panel, odswiez: () => { brudne = true; } });
   await postep('Instalacje', .6); instalacje();
   await postep('Ogród', .7); { const g = new THREE.Group(); FL = flora(MO.W.rosliny, D.ogrod, g); ROS = rosliny(D.ogrod, FL.gat); ROS.grupa.add(...g.children); } ROS.wiek(stan.wiek); RUN = runo(D.ogrod); scene.add(ROS.grupa, RUN.grupa); lampy();
   // gres 120×60 na ścianach łazienek wg pokoj.yaml: 1.05 do sufitu GK +2,66, 1.08 do +1,20
   [['1.05', 2.66], ['1.08', 1.2]].forEach(([id, h], i) => { const b = D.pokoje.find(p => p.id === id).b; U.uK0.value[i].set(b[0], -.05, -b[3]); U.uK1.value[i].set(b[2], h, -b[1]); });
   await postep('Materiały', .78); await teksturyGotowe($('#jw').textContent);
-  await postep('Światło', .9); nieb = niebo(scene, renderer); glob = globalne(D.gi, await dane('dg')); post = postproces(renderer, scene, cam); ustawPokoj(null);
+  await postep('Światło', .9); nieb = niebo(scene, renderer); glob = globalne(D.gi, await dane('dg'), (x, y, z) => D.pokoje.findIndex(p => y > p.z[0] - .3 && y < p.z[1] + .35 && x > p.b[0] - .12 && x < p.b[2] + .12 && -z > p.b[1] - .12 && -z < p.b[3] + .12 && (wPoly(p.obrys, x, -z) || !D.pokoje.some(q => q !== p && y > q.z[0] - .3 && y < q.z[1] + .35 && wPoly(q.obrys, x, -z)))), D.pokoje.map(p => BEZ_OKIEN.has(p.id))); post = postproces(renderer, scene, cam); ustawPokoj(null);
   ustawRury(); jakosc(dobierz());
   ui(); wejscie(); opisy(); tryb('orbit', false); kadr('caly', true); orbit.update(); eksp = celEksp();
   await postep('Przygotowanie materiałów w karcie graficznej', .95);
   renderer.setRenderTarget(post.ao.beautyRenderTarget); const kompil = renderer.compileAsync(scene, cam); renderer.setRenderTarget(null); await kompil;
   renderer.setAnimationLoop(klatka);
-  window.SPACER = { czasy, glebia, mats, async fps(n = 40) { renderer.setAnimationLoop(null); const px = new Uint8Array(4), g = renderer.getContext(); let t = 0; for (let i = 0; i < n + 5; i++) { if (i === 5) t = performance.now(); brudne = true; const q0 = performance.now(); klatka(performance.now()); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); (stan.lista ??= []).push(Math.round(performance.now() - q0)); if (i % 8 === 7) await 0; } t = (performance.now() - t) / n; renderer.setAnimationLoop(klatka); return Math.round(1e4 / t) / 10; }, jakosc, U, nieb, post, get eksp() { return eksp; }, get plynnosc() { return { stopien, skala, jakosc: stan.jakosc, fps: stan.fps }; }, get pokoj() { return pokB?.id; }, stan, skocz, tryb, kadr, idz, widocznosc, ustawCzas, przezroczyste, wskaz, klaw, cam, orbit, renderer, scene, drzwi, D, wys, get H() { return H; }, odswiez() { brudne = true; } };
+  window.SPACER = { czasy, glebia, mats, async fps(n = 40) { renderer.setAnimationLoop(null); const px = new Uint8Array(4), g = renderer.getContext(); let t = 0; for (let i = 0; i < n + 5; i++) { if (i === 5) t = performance.now(); brudne = true; const q0 = performance.now(); klatka(performance.now()); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); (stan.lista ??= []).push(Math.round(performance.now() - q0)); if (i % 8 === 7) await 0; } t = (performance.now() - t) / n; renderer.setAnimationLoop(klatka); return Math.round(1e4 / t) / 10; }, jakosc, U, nieb, post, get eksp() { return eksp; }, get plynnosc() { return { stopien, skala, jakosc: stan.jakosc, fps: stan.fps }; }, get pokoj() { return pokB?.id; }, stan, skocz, tryb, kadr, idz, SH, SKL, podKlawisz, get mysz() { return mysz; }, widocznosc, ustawCzas, przezroczyste, wskaz, klaw, cam, orbit, renderer, scene, drzwi, D, wys, get H() { return H; }, odswiez() { brudne = true; } };
   await postep('Gotowe', 1); $('#lad').classList.add('koniec'); document.body.classList.add('gotowe');
 }
 start().catch(e => { console.error(e); $('#ladT').textContent = 'Nie udało się uruchomić widoku 3D: ' + e.message + '. Potrzebna jest aktualna przeglądarka z WebGL 2.'; });

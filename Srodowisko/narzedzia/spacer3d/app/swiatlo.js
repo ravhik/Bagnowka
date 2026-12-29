@@ -8,7 +8,7 @@ const tab = (T, n = MAKS) => ({ value: Array.from({ length: n }, () => new T()) 
 export const U = {
   uLP: tab(THREE.Vector4), uLC: tab(THREE.Vector3), uB0: tab(THREE.Vector3), uB1: tab(THREE.Vector3), uN: { value: 0 },
   uG0: { value: null }, uG1: { value: null }, uGp: v3(), uGr: v3(1, 1, 1), uZen: v3(), uHor: v3(), uZie: v3(), uSr: v3(),
-  uPok: { value: null }, uPc: v3(), uPb0: v3(), uPb1: v3(), uPm: { value: 0 }, uPO: { value: 0 }, uPP: { value: 0 }, uEk: { value: 1 }, uIn: { value: 0 }, uLa: { value: 0 }, uK0: tab(THREE.Vector3, 2), uK1: tab(THREE.Vector3, 2), uSl: v3(),
+  uPok: { value: null }, uPc: v3(), uPb0: v3(), uPb1: v3(), uPm: { value: 0 }, uPO: { value: 0 }, uPP: { value: 0 }, uEk: { value: 1 }, uIn: { value: 0 }, uK0: tab(THREE.Vector3, 2), uK1: tab(THREE.Vector3, 2), uSl: v3(),
 };
 const PARS = `
 varying vec3 vWP; varying float vFaz;
@@ -55,10 +55,10 @@ const MAPY = `
 #endif
 #if defined( RE_Direct )
   for ( int i = 0; i < ${MAKS}; i ++ ) {
-    if ( i >= uN ) break;
+    if ( i >= uN || ! dom3 && vWP.y > 3.3 ) break;                                                    // prostopadłościan pokoju pod skosem wystaje ponad dach
     vec3 a = vWP + wg * .08 - uB0[ i ], b = uB1[ i ] - vWP - wg * .08;
     if ( min( min( a.x, a.y ), a.z ) < 0. || min( min( b.x, b.y ), b.z ) < 0. ) continue;
-    vec3 L = uLP[ i ].xyz - vWP; float d2 = max( dot( L, L ), .04 ); L *= inversesqrt( d2 );
+    vec3 L = uLP[ i ].xyz - vWP; float d2 = max( dot( L, L ), .5 ); L *= inversesqrt( d2 );
     if ( dot( wn, L ) <= 0. ) continue;
     float nl = dot( wn, L ), al = max( material.roughness * material.roughness, .02 ), a2 = al * al; vec3 V_ = normalize( cameraPosition - vWP ), H_ = normalize( L + V_ );
     float nh = max( dot( wn, H_ ), 0. ), nv = max( dot( wn, V_ ), .05 ), dn = nh * nh * ( a2 - 1. ) + 1., gv = .5 / mix( 2. * nl * nv, nl + nv, al );
@@ -70,12 +70,13 @@ const MAPY = `
 #endif`;
 // gres na ścianach łazienek: płytki 120×60 z fugą 2 mm od poziomu posadzki
 // mapa światła z Cycles: RGB niebo (radiancja kopuły 1), A lampy; słońce odbite z sond (kanał alfa uG0), szczegół z mapy normalnych wg kierunku światła sond
-const LMP = { v: '\nattribute vec2 uv1; varying vec2 vLM;', p: '\nvarying vec2 vLM; uniform sampler2D uLm; uniform vec3 uLmM; uniform float uLa; uniform vec3 uSl; float wLM = 0.;', s: `
-  wLM = uIn > .001 ? 0. : uLmM.z > .5 ? smoothstep( 12.7, 13.6, vWP.z ) : 1.;
+const LMP = { v: '\nattribute vec2 uv1; varying vec2 vLM;', p: '\nvarying vec2 vLM; uniform sampler2D uLm; uniform vec3 uLmM; uniform vec3 uSl; float wLM = 0.;', s: `
+  wLM = uIn > .001 ? 0. : uLmM.z > 1.5 ? ( 1. - smoothstep( 11.6, 12.4, vWP.x ) * ( 1. - smoothstep( 11.4, 12., vWP.z ) ) ) * smoothstep( 8.1, 8.8, vWP.z ) : 1.;
 `, e: `
-  if ( wLM > 0. ) { vec4 lm_ = texture2D( uLm, vLM ); lm_ *= vec4( lm_.rgb, lm_.a * lm_.a ); vec3 nb = lm_.rgb * uLmM.x; nb = mix( nb, vec3( dot( nb, vec3( .3333 ) ) ), .35 );
+  if ( wLM > 0. ) {
+    vec4 lm_ = texture2D( uLm, vLM ); lm_ *= vec4( lm_.rgb, lm_.a * lm_.a ); vec3 nb = lm_.rgb * uLmM.x; nb = mix( nb, vec3( dot( nb, vec3( .3333 ) ) ), .35 );
     vec3 ug_ = ( vWP + wg * .2 - uGp ) / uGr; bool ws_ = all( greaterThan( ug_, vec3( 0. ) ) ) && all( lessThan( ug_, vec3( 1. ) ) );
-    vec3 sr_ = uLmM.z > .5 ? mix( uSr, vec3( dot( uSr, vec3( .3333 ) ) ), .55 ) * vec3( 1.04, 1., .95 ) : uSr; vec3 El = PI * ( nb * sr_ + lm_.a * uLmM.y * uLa * vec3( 1., .76, .50 ) ) + ( ws_ ? textureLod( uG0, ug_, 0. ).a : 0. ) * uSl;
+    vec3 sr_ = uLmM.z > .5 ? mix( uSr, vec3( dot( uSr, vec3( .3333 ) ) ), .55 ) * vec3( 1.04, 1., .95 ) : uSr; vec3 El = PI * ( nb * sr_ + lm_.a * uLmM.y * vec3( 1., .76, .50 ) ) + ( ws_ ? textureLod( uG0, ug_, 0. ).a : 0. ) * uSl;
     float r0 = dot( giE( vWP, wg, wg, 1. ), vec3( 1. ) ), r1 = dot( giE( vWP, wg, wn, 1. ), vec3( 1. ) );
     Egi = mix( Egi, El * clamp( r1 / max( r0, 1e-5 ), .55, 1.6 ), wLM ); }
 ` };
@@ -114,7 +115,7 @@ export function podepnij(m, { mak = 0, rura = null, lisc = false, plytki = false
   // stałe mieszanie (alfa = 1 dla nieprzezroczystych): przejście w X-Ray nie wymaga nowej kompilacji shaderów
   m.forceSinglePass = true; m.blending = THREE.CustomBlending; m.blendSrc = THREE.SrcAlphaFactor; m.blendDst = THREE.OneMinusSrcAlphaFactor;
   const wl = { uMak: { value: mak } };
-  if (lm) Object.assign(wl, { uLm: { value: lm.t }, uLmM: { value: lm.m }, uLa: U.uLa });
+  if (lm) Object.assign(wl, { uLm: { value: lm.t }, uLmM: { value: lm.m } });
   if (rura) Object.assign(wl, { uTyp: { value: rura.typ }, uKB: { value: new THREE.Color(rura.kol) }, uObr: { value: new THREE.Vector2(rura.op ?? .04, rura.ob ?? .1) } });
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, U, wl);
@@ -154,22 +155,25 @@ export function slonce(h) {                            // 21 czerwca, Białystok
 }
 
 // Pieczone sondy: suma ważona zestawów (niebo × barwa nieba, słońce między dwiema godzinami, lampy) wpisana do dwóch tekstur 3D
-export function globalne(gi, bin) {
+// pokoje: funkcja (x, y, z) → numer pomieszczenia sondy albo −1 (na zewnątrz); poziomy lamp i nieba osobno dla każdego pokoju
+export function globalne(gi, bin, pokoje, bezOkien) {
   const [X, Y, Z] = gi.n, N = X * Y * Z, NS = gi.godz.length + 3, a = [0, 1].map(() => new Float32Array(N * 4)), pol = [0, 1].map(() => new Uint16Array(N * 4)), hf = THREE.DataUtils.toHalfFloat;
   const T = pol.map(d => { const t = new THREE.Data3DTexture(d, X, Y, Z); t.type = THREE.HalfFloatType; t.format = THREE.RGBAFormat; t.minFilter = t.magFilter = THREE.LinearFilter; return t; });
   U.uG0.value = T[0]; U.uG1.value = T[1]; U.uGr.value.set(X, Y, Z).multiplyScalar(gi.s); U.uGp.value.fromArray(gi.p).addScalar(-gi.s / 2);
+  const PK = new Int8Array(N); for (let i = 0, z = 0; z < Z; z++) for (let y = 0; y < Y; y++) for (let x = 0; x < X; x++, i++) PK[i] = pokoje(gi.p[0] + x * gi.s, gi.p[1] + y * gi.s, gi.p[2] + z * gi.s);
   const kw = Float32Array.from({ length: 256 }, (_, i) => (i / 255) ** 4);
   return {
-    ustaw(h, niebo, sl, lampy) {
+    ustaw(h, niebo, sl, lampy, F, Nb) {                    // lampy: poziom na zewnątrz, F i Nb: poziom lamp i część nieba w pokojach
+      const sr = c => { let s = 0, n = 0; bezOkien.forEach((b, i) => { if (b === c) { s += F[i]; n++; } }); return n ? s / n : 0; }, Sr = [sr(false), sr(true)];
       a[0].fill(0); a[1].fill(0);
       const G = gi.godz, w = Array.from({ length: NS }, () => null); w[0] = niebo;
       if (sl && h > G[0] - 1 && h < G.at(-1) + 1) { let i = 0; while (i < G.length - 2 && h > G[i + 1]) i++; const t = Math.min(1, Math.max(0, (h - G[i]) / (G[i + 1] - G[i]))); w[i + 1] = sl.map(v => v * (1 - t)); w[i + 2] = sl.map(v => v * t); }
-      U.uLa.value = lampy[0]; if (sl) { const e = (sl[0] + sl[1] + sl[2]) / 3 || 1; U.uSl.value.fromArray(sl).multiplyScalar(.6 / e).addScalar(.4); }
-      if (lampy[0] > .01) w[NS - 2] = Array(3).fill(lampy[0]); if (lampy[1] > .01) w[NS - 1] = Array(3).fill(lampy[1]);
+      if (sl) { const e = (sl[0] + sl[1] + sl[2]) / 3 || 1; U.uSl.value.fromArray(sl).multiplyScalar(.6 / e).addScalar(.4); }
+      if (lampy > .01 || Sr[0] > .001) w[NS - 2] = [1, 1, 1]; if (Sr[1] > .001) w[NS - 1] = [1, 1, 1];
       w.forEach((k, s) => {
         if (!k || k[0] + k[1] + k[2] < 1e-5) return;
         const o = s * 6 * N, [kr, kg, kb] = k.map(v => v * gi.maks[s]), A = a[0], B = a[1], f = 2 / 63;
-        for (let i = 0; i < N; i++) { let r = kw[bin[o + i]] * kr, g = kw[bin[o + N + i]] * kg, b = kw[bin[o + 2 * N + i]] * kb; const e = (r + g + b) / 3, l = e * f, q = i * 4; if (s < NS - 2) { r += (e - r) * .4; g += (e - g) * .4; b += (e - b) * .4; } A[q] += r; A[q + 1] += g; A[q + 2] += b; if (s && s < NS - 2) A[q + 3] += e; B[q] += (bin[o + 3 * N + i] - 64) * l; B[q + 1] += (bin[o + 4 * N + i] - 64) * l; B[q + 2] += (bin[o + 5 * N + i] - 64) * l; }
+        for (let i = 0; i < N; i++) { const pk = PK[i], m = s < NS - 2 ? pk < 0 ? 1 : Nb[pk] : pk < 0 ? s === NS - 2 ? lampy : Sr[1] : bezOkien[pk] === (s === NS - 1) ? F[pk] : Sr[s - NS + 2] * F[pk]; if (m < .002) continue; let r = kw[bin[o + i]] * kr, g = kw[bin[o + N + i]] * kg, b = kw[bin[o + 2 * N + i]] * kb; r *= m; g *= m; b *= m; const e = (r + g + b) / 3, l = e * f, q = i * 4; if (s < NS - 2) { r += (e - r) * .4; g += (e - g) * .4; b += (e - b) * .4; } A[q] += r; A[q + 1] += g; A[q + 2] += b; if (s && s < NS - 2) A[q + 3] += e; B[q] += (bin[o + 3 * N + i] - 64) * l; B[q + 1] += (bin[o + 4 * N + i] - 64) * l; B[q + 2] += (bin[o + 5 * N + i] - 64) * l; }
       });
       for (let j = 0; j < 2; j++) { for (let i = 0; i < N * 4; i++) pol[j][i] = hf(a[j][i]); T[j].needsUpdate = true; }
     },

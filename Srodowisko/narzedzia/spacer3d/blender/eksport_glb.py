@@ -6,6 +6,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bl import *  # noqa: E402,F403
+import smart  # noqa: E402
+from strefy import STREFY  # noqa: E402
 
 KAT = BUD / "glb"
 KAT.mkdir(exist_ok=True)
@@ -24,7 +26,24 @@ def glb(nazwa, L, **k):
 def pilot():
     bpy.ops.wm.open_mainfile(filepath=str(BIB.parent / "sceny/pilotaz.blend"))
     s = bpy.context.scene
-    for pak in ("salon", "zewn"):
+    for o in list(s.collection.all_objects):                                 # jedna siatka = jeden materiał, inaczej GLTFLoader gubi opis elementu
+        if o.type == "MESH" and o.get("pak") and len({p.material_index for p in o.data.polygons}) > 1:
+            bpy.ops.object.select_all(action="DESELECT")
+            o.data = o.data.copy() if o.data.users > 1 else o.data
+            o.select_set(True)
+            bpy.context.view_layer.objects.active = o
+            bpy.ops.object.mode_set(mode="EDIT")
+            bpy.ops.mesh.select_all(action="SELECT")
+            bpy.ops.mesh.separate(type="MATERIAL")
+            bpy.ops.object.mode_set(mode="OBJECT")
+            for c in list(bpy.context.selected_objects):
+                m = c.data.materials[c.data.polygons[0].material_index]
+                c.data.materials.clear()
+                c.data.materials.append(m)
+    smart.rozdziel(bpy, s.collection.all_objects)
+    for pak in (*STREFY, "zewn"):
+        if len(ARG) > 1 and pak not in ARG[1:]:
+            continue
         G = {}
         for o in s.collection.all_objects:
             if o.type != "MESH" or o.get("pak") != pak:
@@ -33,11 +52,11 @@ def pilot():
             lm = int(bool(o.get("lm")) and not szk and not o.name.startswith(("maskownica", "szyna")))      # maskownica karnisza: w mapie za ciemna i plamista, światło z sond
             if "UV1" not in o.data.uv_layers:
                 o.data.uv_layers.new(name="UV1")
-            G.setdefault((o.data.materials[0].name, o["w"], int(o["k"]), o.get("dyn", ""), lm), []).append(o)
+            G.setdefault((o.data.materials[0].name, o["w"], int(o["k"]), o.get("dyn", ""), lm, o.get("ob", "")), []).append(o)
         W = []
-        for (m, w, k, dyn, lm), L in G.items():
+        for (m, w, k, dyn, lm, ob), L in G.items():
             L.sort(key=lambda o: (o["info"], o.name))
-            el, n = [], 0
+            op = []                                                          # numer opisu w każdej ściance: join nie zachowuje kolejności obiektów
             for o in L:
                 o.data = o.data.copy() if o.data.users > 1 else o.data
                 for u in list(o.data.uv_layers):
@@ -45,9 +64,10 @@ def pilot():
                         o.data.uv_layers.remove(u)
                 if o.data.uv_layers[0].name != "UV0":
                     raise SystemExit("kolejność UV: " + o.name)
-                if not el or el[-1][0] != o["info"]:
-                    el.append([o["info"], n])
-                n += sum(len(p.vertices) - 2 for p in o.data.polygons)
+                q = (o["info"], o.get("pom", "1.09" if pak == "salon" else None))
+                if q not in op:
+                    op.append(q)
+                o.data.attributes.new("nr_opisu", "INT", "FACE").data.foreach_set("value", np.full(len(o.data.polygons), op.index(q), "i4"))
             bpy.ops.object.select_all(action="DESELECT")
             for o in L:
                 o.select_set(True)
@@ -55,17 +75,28 @@ def pilot():
             bpy.context.view_layer.objects.active = a
             if len(L) > 1:
                 bpy.ops.object.join()
+            nr, el, n = np.empty(len(a.data.polygons), "i4"), [], 0
+            a.data.attributes["nr_opisu"].data.foreach_get("value", nr)
+            a.data.attributes.remove(a.data.attributes["nr_opisu"])
+            for i, p in zip(nr.tolist(), a.data.polygons):
+                if not el or el[-1][3] != i:
+                    el.append([op[i][0], n, op[i][1], i])
+                n += len(p.vertices) - 2
+            el = [q[:3] for q in el]
             bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
             for q in list(a.keys()):
                 del a[q]
             a["w"], a["k"], a["lm"], a["el"], a["pak"] = w, k, lm, json.dumps(el, ensure_ascii=False), pak
             if dyn:
                 a["dyn"] = dyn
-            a.name = f"{pak}|{m}|{k}" + (f"|{dyn[:2]}" if dyn else "")
+            if ob:
+                a["ob"] = ob
+            a.name = f"{pak}|{m}|{k}" + (f"|{ob}" if ob else "") + (f"|{dyn[:2]}" if dyn else "")
             if m == a.data.materials[0].name and lm == 0:
                 a.data.uv_layers.remove(a.data.uv_layers["UV1"])
             W.append(a)
-        glb(pak, W)
+        if W:
+            glb(pak, W)
 
 
 def flora():

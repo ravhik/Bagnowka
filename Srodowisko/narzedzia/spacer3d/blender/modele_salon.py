@@ -388,6 +388,25 @@ def kominek(M):
     scal([o for o in bpy.context.scene.objects if o.name.startswith("sztapel") and "czoła" in o.name], "sztapel czoła")
 
 
+def zaslona(nazwa, a, b, yc, m_, zi, H=H, zd=12):
+    """Zasłona odsunięta na bok: podwójna fałda przypięta u góry, rozluźniona ku dołowi."""
+    nf = round((b - a) / 74)
+    n, m = nf * 14, 34
+    V, F, U = [], [], []
+    for j in range(m + 1):
+        v = j / m                                                      # 0 u góry
+        hz = H - 16 - (H - 16 - zd) * v
+        for i in range(n + 1):
+            u = i / n
+            f = u * nf * 2 * math.pi + .5 * math.sin(u * 9 + zi) * v
+            amp = (34 + 10 * v) * (1 + .22 * noise.noise(Vector((u * nf * .5, v * 1.4, zi * 5))))
+            x = a + (b - a) * u + 16 * math.sin(2 * f) * (.75 + .25 * v) + 9 * v * noise.noise(Vector((u * 4, v * 2, zi * 9)))
+            V.append((x, yc + amp * math.sin(f) + 8 * v * noise.noise(Vector((u * 3, v * 1.1, zi * 3))), hz))
+            U.append((u * nf * .19 / .271, (H - hz) * MM / .271))
+    F = [[j * (n + 1) + i, (j + 1) * (n + 1) + i, (j + 1) * (n + 1) + i + 1, j * (n + 1) + i + 1] for j in range(m) for i in range(n)]
+    return obj(nazwa, V, F, m_, uvs=U)
+
+
 def karnisz(M):
     """Maskownica karnisza z LED S3, szyna i dwie zasłony odsunięte na boki: podwójna fałda przypięta u góry, rozluźniona ku dołowi. Układ budynku."""
     k = D["karnisz"]
@@ -397,22 +416,7 @@ def karnisz(M):
     pudlo("szyna", (x0 + 30, y0 + 52, H - 14, x1 - 30, y0 + 68, H - 1), M["biel"], r=1)
     pudlo("profil LED S3", (x0 + 30, y1 - 34, zk + 24, x1 - 30, y1 - 16, zk + 32), M["led"], r=0)["swieci"] = 1
     for nazwa, a, b, zi in (("zasłona zachodnia", z["od"], z["od"] + z["pakiet_l"], 1), ("zasłona wschodnia", z["do"] - z["pakiet_p"], z["do"], 2)):
-        nf = round((b - a) / 74)
-        n, m = nf * 14, 34
-        V, F, U = [], [], []
-        yc = y0 + 60
-        for j in range(m + 1):
-            v = j / m                                                  # 0 u góry
-            hz = H - 16 - (H - 16 - 12) * v
-            for i in range(n + 1):
-                u = i / n
-                f = u * nf * 2 * math.pi + .5 * math.sin(u * 9 + zi) * v
-                amp = (34 + 10 * v) * (1 + .22 * noise.noise(Vector((u * nf * .5, v * 1.4, zi * 5))))
-                x = a + (b - a) * u + 16 * math.sin(2 * f) * (.75 + .25 * v) + 9 * v * noise.noise(Vector((u * 4, v * 2, zi * 9)))
-                V.append((x, yc + amp * math.sin(f) + 8 * v * noise.noise(Vector((u * 3, v * 1.1, zi * 3))), hz))
-                U.append((u * nf * .19 / .271, (H - hz) * MM / .271))
-        F = [[j * (n + 1) + i, (j + 1) * (n + 1) + i, (j + 1) * (n + 1) + i + 1, j * (n + 1) + i + 1] for j in range(m) for i in range(n)]
-        o = obj(nazwa, V, F, M["zaslona"], uvs=U)
+        zaslona(nazwa, a, b, y0 + 60, M["zaslona"], zi)
 
 
 def obrazy(M):

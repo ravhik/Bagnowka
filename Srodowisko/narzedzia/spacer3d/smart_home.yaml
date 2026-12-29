@@ -1,0 +1,216 @@
+# Symulacja Smart Home w spacerze: obwody światła, klawisze, czujniki, sceny i osłony.
+# Źródła: 01_Baza_Domu/instalacje/{punkty_parter_baza.json, elektryka_sh.yaml, led.yaml}, poddasze_PD10, konfiguracje ESPHome (r-aut-*, rpral-*_1.04, ha_sceny).
+# Miejsca oznaczone „zal” uzupełniają to, czego projekt jeszcze nie opisuje (moduły RPral poza 1.04 i RP1 nie mają gotowego programu).
+# obwody: pak = strefa z mapą światła; p = punkty z projektu; led = bryły świecące [początek nazwy obiektu, warunek na środek bryły x y z w m]; noc = oprawa nocna, w trybie automatycznym zgaszona; sc = ściemniany
+obwody:
+  K1: {pok: "1.01", pak: wejscie, n: "Lampy wiatrołapu", p: [K1a, K1b, K1c, K1d]}
+  K2: {pok: "1.01", pak: wejscie, n: "LED luster", sc: 1, p: [K2], lampy: [[11470, -7120, 1500, 1.9, .02, 5, x], [11470, -6010, 1500, 1.9, .02, 5, x]]}   # zal: dwa pionowe profile przy lustrze 1100 mm
+  KN-P1: {pok: "1.01", pak: wejscie, n: "Oprawa nocna przy progu", noc: 1, p: [KN-P1]}
+  K4: {pok: "1.02", pak: wejscie, n: "Lampy holu", p: [K4a, K4b, K4c, K4d]}
+  KN-P2: {pok: "1.02", pak: wejscie, n: "Oprawa nocna przy gabinecie", noc: 1, p: [KN-P2]}
+  Śl1: {pok: "1.12", pak: wejscie, n: "Lampa garderoby wejściowej", p: [Śl1]}
+  Pr1: {pok: "1.03", pak: pralnia, n: "Lampy pralni", p: [Pr1a, Pr1b]}
+  G1: {pok: "1.04", pak: gabinet, n: "Lampa sufitowa", sc: 1, p: [G1], led: [["Gabinet Dyfuzor", "x > 15 and z > 2"]]}
+  G5: {pok: "1.04", pak: gabinet, n: "Witryna LEGO", sc: 1, p: [G5], led: [["O05", ""]]}
+  G6: {pok: "1.04", pak: gabinet, n: "Halo telewizora", p: [G6], led: [["Gabinet Dyfuzor", "x < 14.5"], ["O06", ""]]}
+  GN8a: {pok: "1.04", pak: gabinet, n: "Lampka przy kanapie", p: [GN8a], led: [["Gabinet Dyfuzor", "x > 17"]]}
+  LN01: {pok: "1.04", pak: gabinet, n: "Oprawa nocna", noc: 1, p: [LN01]}
+  Ł1: {pok: "1.05", pak: lazienka, n: "Oprawy sufitowe", p: [Ł1a, Ł1b, Ł1c, Ł6]}
+  Ł2: {pok: "1.05", pak: lazienka, n: "LED przy lustrze", sc: 1, p: [Ł2d, Ł2g], led: [["Łazienka", "y > -9 and z > .6"], ["L01", ""]]}
+  Ł3: {pok: "1.05", pak: lazienka, n: "LED pod szafką", sc: 1, noc: 1, p: [Ł3], led: [["Łazienka", "z < .6"]]}
+  Ł6-LED: {pok: "1.05", pak: lazienka, n: "LED prysznica", sc: 1, p: [Ł6-LED], led: [["Łazienka", "y < -9 and z >= .6"]]}
+  SM1: {pok: "1.07", pak: sypialnia, n: "Lampy sypialni", sc: 1, p: [SM1a, SM1b, SM1c, SM1d]}
+  SM4: {pok: "1.07", pak: sypialnia, n: "LED karnisza", sc: 1, p: [SM4], led: [["LED SM4", ""]]}
+  SM7: {pok: "1.07", pak: sypialnia, n: "Halo telewizora", sc: 1, p: [SM7], led: [["zabudowa TV", ""]]}
+  SM8: {pok: "1.07", pak: sypialnia, n: "LED lameli", sc: 1, p: [SM8], led: [["lamele", ""]]}
+  SM2: {pok: "1.07", pak: sypialnia, n: "Kinkiet północny", p: [SM2], led: [["źródło", "y > -15"]]}
+  SM3: {pok: "1.07", pak: sypialnia, n: "Kinkiet południowy", p: [SM3], led: [["źródło", "y < -15"]]}
+  SM5: {pok: "1.07", pak: sypialnia, n: "LED nocny w cokołach", noc: 1, p: [SM5], led: [["szafa led", ""], ["konsola", ""], ["szafka", ""]]}
+  Ga: {pok: "1.06", pak: sypialnia, n: "Garderoba", p: [Ga1, Ga2, Ga3a, Ga3b], led: [["LED półek", ""]]}
+  WC1: {pok: "1.08", pak: wc, n: "Lampa sufitowa", p: [WC1]}
+  WC2: {pok: "1.08", pak: wc, n: "LED pod konsolą", sc: 1, noc: 1, p: [WC2], led: [["W03", ""]]}
+  WC3: {pok: "1.08", pak: wc, n: "Halo lustra", sc: 1, p: [WC3], led: [["WC", ""]]}
+  S1: {pok: "1.09", pak: salon, n: "Lampy nad stolikiem i kominkiem", sc: 1, p: [S1a, S1b]}
+  S2: {pok: "1.09", pak: salon, n: "Lampy przejścia", sc: 1, p: [S2a, S2b]}
+  S3: {pok: "1.09", pak: salon, n: "LED karnisza", sc: 1, p: [S3], led: [["profil LED S3", ""]]}
+  S4: {pok: "1.09", pak: salon, n: "LED zabudowy TV", sc: 1, p: [S4], led: [["profil LED S4", ""]]}
+  S5: {pok: "1.09", pak: salon, n: "LED pod kominkiem", sc: 1, p: [S5], led: [["LED S5", ""]], swieci: 1}
+  J1: {pok: "1.10", pak: dzienna, n: "Lampa nad stołem", sc: 1, p: [J1], led: [["J1", ""]]}
+  J2: {pok: "1.10", pak: dzienna, n: "LED stopni", sc: 1, noc: 1, p: [J2]}
+  J3: {pok: "1.10", pak: dzienna, n: "LED karnisza", sc: 1, p: [J3]}
+  J4: {pok: "1.10", pak: dzienna, n: "Lampy jadalni", sc: 1, p: [J4a, J4b, J4c, J4d]}
+  Ku1: {pok: "1.11", pak: dzienna, n: "Lampy nad blatem", p: [Ku1a, Ku1b, Ku1c, Ku1d]}
+  Ku2: {pok: "1.11", pak: dzienna, n: "Lampa nad półwyspem", sc: 1, p: [Ku2]}
+  Ku3: {pok: "1.11", pak: dzienna, n: "LED pod ladą", sc: 1, p: [Ku3]}
+  Ku4: {pok: "1.11", pak: dzienna, n: "Lampy przejścia", p: [Ku4a, Ku4b]}
+  Ku6: {pok: "1.11", pak: dzienna, n: "Kącik kawowy", sc: 1, p: [Ku6]}
+  Sp1: {pok: "1.13", pak: spizarnia, n: "Lampa spiżarni", p: [Sp1]}
+  Sp2: {pok: "1.13", pak: spizarnia, n: "LED pod półkami", p: [Sp2a, Sp2b, Sp2c]}
+  PG1: {pok: "1.14", pak: techniczne, n: "Lampa nad polem pracy", p: [PG1]}
+  PG2: {pok: "1.14", pak: techniczne, n: "Lampa robocza, łącznik ręczny", p: [PG2]}
+  Gr1: {pok: "1.15", pak: garaz, n: "Światło przy wejściu i bramie", p: [Gr1a, Gr1b, Gr3, Gr4]}
+  Gr2: {pok: "1.15", pak: garaz, n: "Tył stanowisk", p: [Gr2a, Gr2b]}
+  GrW: {pok: "1.15", pak: garaz, n: "Warsztat, łącznik na listwie", p: [GrW], led: [["Garaż", ""]]}
+  K6: {pok: "2.01", pak: p201, n: "Lampy holu", sc: 1, p: [K6a, K6b, K6c, K6d, K6e, K6f]}
+  KN1: {pok: "2.01", pak: p201, n: "Oprawy nocne, zachód", noc: 1, p: [KN1a, KN1b]}
+  KN2: {pok: "2.01", pak: p201, n: "Oprawy nocne, wschód", noc: 1, p: [KN2a, KN2b]}
+  P02.1: {pok: "2.02", pak: p202, n: "Szyna z lampami", sc: 1, p: [P02.1a, P02.1b, P02.1c, P02.1d, P02.1e, P02.1f]}
+  LN03: {pok: "2.02", pak: p202, n: "Oprawa nocna", noc: 1, p: [LN03]}
+  L2.02: {pok: "2.02", pak: p202, n: "Lampka nocna", p: [], led: [["D07", ""]]}
+  ŁP1: {pok: "2.03", pak: p203, n: "Oprawy sufitowe", sc: 1, p: [ŁP2.03.01, ŁP2.03.02, ŁP2.03.03, ŁP2.03.08]}
+  ŁP4: {pok: "2.03", pak: p203, n: "Światło lustra", p: [ŁP2.03.04], led: [["A09", ""]]}
+  ŁP5: {pok: "2.03", pak: p203, n: "LED pod szafką", sc: 1, noc: 1, p: [ŁP2.03.05], led: [["U3", ""]]}
+  ŁP6: {pok: "2.03", pak: p203, n: "Wnęka nad wanną", p: [ŁP2.03.06], led: [["A16", ""]]}
+  ŁP9: {pok: "2.03", pak: p203, n: "LED nad prysznicem", sc: 1, p: [ŁP2.03.09], lampy: [[11640, -8260, 5670, .9, .02, 8]]}
+  Sa1: {pok: "2.03", pak: p203, n: "LED sauny", p: [Sa1], led: [["A01", ""]]}
+  P3: {pok: "2.04", pak: p204, n: "Szyna z lampami", sc: 1, p: [P3a, P3b, P3c, P3d, P3e, P3f]}
+  L2.04: {pok: "2.04", pak: p204, n: "Lampka nocna", p: [], led: [["C07", ""]]}
+  P5: {pok: "2.05", pak: p205, n: "Szyna z lampami", sc: 1, p: [P5a, P5b, P5c, P5d, P5e, P5f]}
+  LN05: {pok: "2.05", pak: p205, n: "Oprawa nocna", noc: 1, p: [LN05]}
+  L2.05: {pok: "2.05", pak: p205, n: "Lampka nocna", p: [], led: [["M07", ""]]}
+  Si1: {pok: "2.06", pak: p206, n: "Szyny siłowni", p: [Si1a, Si1b]}
+  PGs: {pok: "2.07", pak: p207, n: "Lampy strychu", p: [PG2a, PG2b, PG2c]}
+# klawisze: numeracja od lewej do prawej, rzędami od góry. Klucz: numer klawisza; k = krótko, d = przytrzymanie, dd = dwuklik, dim = przytrzymanie ściemnia (na przemian w górę i w dół).
+# działanie: n = opis, tog = przełącz obwody (na = poziomy po włączeniu, %), ust = ustaw poziomy, scena, osl = osłony i kier (1 otwórz, -1 zamknij, 0 naprzemiennie), txt = skutek, którego spacer nie pokazuje w 3D
+klawisze:
+  KL1:
+    1: {k: {n: "Lampy wiatrołapu", tog: [K1]}, d: {n: "Wyjście: całe światło zgaszone", scena: Wyjście}}
+    2: {k: {n: "LED luster", tog: [K2]}, dim: [K2]}
+  KL27:
+    1: {k: {n: "Lampy holu", tog: [K4]}, d: {n: "Światło stałe do 4 h", ust: {K4: 100}, txt: "bez gaszenia przez czujnik"}}
+  KL12:
+    1: {k: {n: "Brama garażowa", brama: 1}}
+  KL-1.03:
+    1: {k: {n: "Lampy pralni", tog: [Pr1]}}
+    2: {k: {n: "Wentylacja BOOST", txt: "wyższy bieg rekuperacji"}}
+  KL3:
+    1: {k: {n: "Lampa sufitowa", tog: [G1]}, dim: [G1]}
+    2: {k: {n: "Wieczór", scena: "Gabinet: Wieczór"}, d: {n: "Wszystko zgaszone", scena: "Gabinet: Wyjście"}}
+  KL3-ROL:
+    1: {k: {n: "Żaluzja O3 w górę", osl: [N1], kier: 1}, d: {n: "Lamele O3", lamele: [N1]}}
+    2: {k: {n: "Żaluzja O4 w górę", osl: [N2], kier: 1}, d: {n: "Lamele O4", lamele: [N2]}}
+    3: {k: {n: "Żaluzja O3 w dół", osl: [N1], kier: -1}, d: {n: "Lamele O3", lamele: [N1]}}
+    4: {k: {n: "Żaluzja O4 w dół", osl: [N2], kier: -1}, d: {n: "Lamele O4", lamele: [N2]}}
+  KL4:
+    1: {k: {n: "Lampa sufitowa", tog: [G1]}, dim: [G1]}
+    2: {k: {n: "Lampka przy kanapie", tog: [GN8a]}, d: {n: "Dobranoc", scena: "Gabinet: Dobranoc"}}
+  KL5:
+    1: {k: {n: "Światło główne", tog: [Ł1, Ł2], na: {Ł2: 100}}}
+    2: {k: {n: "Relaks", ust: {Ł1: 0, Ł2: 30, Ł3: 40, Ł6-LED: 60}}, d: {n: "Mata grzejna W1", txt: "włączona na 30 min"}}     # poziomy: zal
+    3: {k: {n: "Światło nocne pod szafką", tog: [Ł3], na: {Ł3: 30}}, dim: [Ł3]}
+    4: {k: {n: "Muzyka", txt: "strefa łazienki"}, d: {n: "Wentylacja BOOST", txt: "wyższy bieg rekuperacji"}}
+  KL5-ROL:
+    1: {k: {n: "Roleta w górę", osl: [R105], kier: 1}}
+    2: {k: {n: "Roleta w dół", osl: [R105], kier: -1}}
+  KL6:
+    1: {k: {n: "Kinkiet", tog: [SM2]}}
+    2: {k: {n: "Dobranoc", scena: "Sypialnia: Dobranoc"}}
+  KL7:
+    1: {k: {n: "Kinkiet", tog: [SM3]}}
+    2: {k: {n: "Dobranoc", scena: "Sypialnia: Dobranoc"}}
+  KL8:
+    1: {k: {n: "Lampy sypialni", tog: [SM1]}, dim: [SM1]}
+    2: {k: {n: "LED karnisza i lameli", tog: [SM4, SM8]}, dd: {n: "Halo telewizora", tog: [SM7]}, dim: [SM4, SM8]}
+    3: {k: {n: "Osłony otwórz", osl: [N3, N4], kier: 1}}
+    4: {k: {n: "Osłony zamknij", osl: [N3, N4], kier: -1}}
+  KL9:
+    1: {k: {n: "Dzień", tog: [WC1, WC3]}}
+    2: {k: {n: "Wieczór", ust: {WC1: 0, WC2: 65, WC3: 75}}, dim: [WC2, WC3]}
+  KL10:
+    1: {k: {n: "Lampa nad stołem", tog: [J1]}, dd: {n: "Lampy jadalni", tog: [J4]}, dim: [J1]}
+    2: {k: {n: "LED stopni", tog: [J2]}, dim: [J2]}
+  KL11:
+    1: {k: {n: "Lampa nad stołem", tog: [J1]}, dim: [J1]}
+    2: {k: {n: "LED karnisza", tog: [J3]}, dim: [J3]}
+    3: {k: {n: "Osłony jadalni otwórz", osl: [N7, N8], kier: 1}}
+    4: {k: {n: "Osłony jadalni zamknij", osl: [N7, N8], kier: -1}}
+  KL24:
+    1: {k: {n: "Lampy nad stolikiem", tog: [S1]}, dim: [S1]}
+    2: {k: {n: "Lampy przejścia", tog: [S2]}, dim: [S2]}
+    3: {k: {n: "LED karnisza", tog: [S3]}, dim: [S3]}
+    4: {k: {n: "LED zabudowy TV", tog: [S4]}, dim: [S4]}
+    5: {k: {n: "Osłony salonu otwórz", osl: [N5, N6], kier: 1}}
+    6: {k: {n: "Osłony salonu zamknij", osl: [N5, N6], kier: -1}}
+  KL25:
+    1: {k: {n: "Gotowanie", tog: [Ku1, Ku4, Ku2]}, d: {n: "Kuchnia zgaszona", ust: {Ku1: 0, Ku2: 0, Ku3: 0, Ku4: 0, Ku6: 0}}}
+    2: {k: {n: "Nastrój", ust: {Ku6: 100, Ku3: 30, J1: 60}}, dim: [J1]}
+    3: {k: {n: "Osłony jadalni", osl: [N7, N8], kier: 0}}
+    4: {k: {n: "Wietrzenie", txt: "wyższy bieg rekuperacji przez 30 min"}, d: {n: "Wietrzenie", txt: "zatrzymane"}}
+  KL26:
+    1: {k: {n: "Gotowanie", tog: [Ku1, Ku4, Ku2]}}
+    2: {k: {n: "Kuchnia zgaszona", ust: {Ku1: 0, Ku2: 0, Ku3: 0, Ku4: 0, Ku6: 0}}}
+  KL13:
+    1: {k: {n: "Światło przy wejściu i bramie", tog: [Gr1]}}
+    2: {k: {n: "Tył stanowisk", tog: [Gr2]}}
+  KL-Sp:
+    1: {k: {n: "Światło spiżarni", tog: [Sp1, Sp2]}}
+  KL14:
+    1: {k: {n: "Lampy strychu", tog: [PGs]}}
+  KL15:
+    1: {k: {n: "Lampy holu", tog: [K6]}, dim: [K6]}
+    2: {k: {n: "Oprawy nocne", tog: [KN1, KN2]}}
+  KL16:
+    1: {k: {n: "Szyna z lampami", tog: [P02.1]}, dim: [P02.1]}
+    2: {k: {n: "Oprawa nocna", tog: [LN03]}}
+  KL17:
+    1: {k: {n: "Szyna z lampami", tog: [P02.1]}, dim: [P02.1]}
+    2: {k: {n: "Oprawa nocna", tog: [LN03]}}
+  KL18:
+    1: {k: {n: "Oprawy sufitowe", tog: [ŁP1]}, dim: [ŁP1]}
+    2: {k: {n: "Światło lustra", tog: [ŁP4]}, d: {n: "Mata grzejna W13", txt: "włączona na 30 min"}}
+    3: {k: {n: "LED pod szafką", tog: [ŁP5]}, dd: {n: "LED nad prysznicem", tog: [ŁP9]}, dim: [ŁP5]}
+    4: {k: {n: "Wnęka nad wanną", tog: [ŁP6]}}
+  KL19:
+    1: {k: {n: "Szyna z lampami", tog: [P3]}, dim: [P3]}
+  KL20:
+    1: {k: {n: "Szyna z lampami", tog: [P3]}, dim: [P3]}
+  KL21:
+    1: {k: {n: "Szyna z lampami", tog: [P5]}, dim: [P5]}
+  KL22:
+    1: {k: {n: "Szyna z lampami", tog: [P5]}, dim: [P5]}
+  KL23:
+    1: {k: {n: "Szyny siłowni", tog: [Si1]}}
+    2: {k: {n: "Folia mleczna okna", folia: N9}}
+# czujniki obecności: pok = pomieszczenie, dzien / noc (22–6) = obwody i poziomy, czas = zgaszenie po wyjściu [s]
+czujniki:
+  MW1: {pok: "1.01", dzien: {K1: 100, K2: 100}, noc: {KN-P1: 100}, czas: 120}
+  MW2: {pok: "1.02", dzien: {K4: 100}, noc: {KN-P2: 100}, czas: 120}
+  MW3: {pok: "1.05", dzien: {Ł1: 100, Ł2: 100}, noc: {Ł3: 30}, czas: 300}
+  MW4: {pok: "1.08", dzien: {WC1: 100, WC3: 100}, noc: {WC2: 30}, czas: 180}
+  CZ1: {pok: "1.03", dzien: {Pr1: 100}, noc: {Pr1: 100}, czas: 180}
+  CZ2: {pok: "1.06", dzien: {Ga: 100}, noc: {Ga: 100}, czas: 120}
+  PIR08: {pok: "1.07", noc: {SM5: 100}, czas: 120}
+  CZ11: {pok: "1.04", noc: {LN01: 100}, czas: 120}
+  MW5: {pok: schody, dzien: {J2: 30}, noc: {J2: 10}, czas: 30}
+  CZ3: {pok: "1.12", dzien: {Śl1: 100}, noc: {Śl1: 100}, czas: 120}
+  CZ4: {pok: "1.13", dzien: {Sp1: 100, Sp2: 100}, noc: {Sp1: 100, Sp2: 100}, czas: 120}
+  CZ5: {pok: "1.14", dzien: {PG1: 100}, noc: {PG1: 100}, czas: 120}
+  PIR06: {pok: "2.01", dzien: {K6: 100}, noc: {KN1: 100, KN2: 100}, czas: 120}
+  MW7: {pok: "2.03", dzien: {ŁP5: 100}, noc: {ŁP5: 30}, czas: 180}
+  CZ6: {pok: "2.07", dzien: {PGs: 100}, noc: {PGs: 100}, czas: 120}
+# sceny: poziomy z ha_sceny.yaml i ha_gabinet_1.04.yaml; Dzień i Wyjście obejmują cały dom
+sceny:
+  "Dzienna: Pełne": {ust: {Ku1: 100, Ku2: 100, Ku3: 100, Ku4: 100, Ku6: 100, J1: 100, J2: 100, J3: 100, J4: 100, S1: 100, S2: 100, S3: 100, S4: 100}}
+  "Dzienna: Gotowanie": {ust: {Ku1: 100, Ku2: 100, Ku3: 0, Ku4: 100, Ku6: 100, J4: 60, J1: 30, J2: 30, J3: 40, S1: 0, S2: 0, S3: 30, S4: 0}}
+  "Dzienna: Kolacja": {ust: {Ku1: 0, Ku2: 20, Ku3: 30, Ku4: 0, Ku6: 40, J4: 0, J1: 60, J2: 30, J3: 40, S1: 35, S2: 0, S3: 40, S4: 30}}
+  "Dzienna: Film": {ust: {Ku1: 0, Ku2: 0, Ku3: 10, Ku4: 0, Ku6: 0, J4: 0, J1: 0, J2: 10, J3: 0, S1: 0, S2: 0, S3: 0, S4: 10}}
+  "Dzienna: Noc": {ust: {Ku1: 0, Ku2: 0, Ku3: 30, Ku4: 0, Ku6: 0, J4: 0, J1: 0, J2: 10, J3: 0, S1: 0, S2: 0, S3: 0, S4: 0, S5: 0}}
+  "Gabinet: Praca": {ust: {G1: 80, G6: 0}}
+  "Gabinet: Wideorozmowa": {ust: {G1: 70, G5: 30, G6: 0}}
+  "Gabinet: Wieczór": {ust: {G1: 30, G5: 40, G6: 100, GN8a: 100}}
+  "Gabinet: TV": {ust: {G1: 0, G5: 20, G6: 100}, osl: [N1, N2], kier: -1}
+  "Gabinet: Dobranoc": {ust: {G1: 0, G5: 0, G6: 0, GN8a: 0}, osl: [N1, N2], kier: -1}
+  "Gabinet: Wyjście": {ust: {G1: 0, G5: 0, G6: 0, GN8a: 0}, ukryta: 1}
+  "Sypialnia: Dobranoc": {ust: {SM1: 0, SM2: 0, SM3: 0, SM4: 0, SM7: 0, SM8: 0, Ga: 0}, osl: [N3, N4], kier: -1}
+  "Wyjście": {wszystko: 0}
+# osłony: okno [x0, x1 lub y0, y1, z0, z1], os = kierunek okna, na zewnątrz zn; t = żaluzja fasadowa, zasłona, roleta; s = czas ruchu w projekcie, spacer pokazuje go przyspieszony
+oslony:
+  N1: {pok: "1.04", n: "Żaluzja O3", t: zaluzja, os: y, a: -5.63, b: -4.81, w: 17.93, zn: 1, z0: 0.05, z1: 2.24, udzial: .45}
+  N2: {pok: "1.04", n: "Żaluzja O4", t: zaluzja, os: x, a: 14.64, b: 15.66, w: -3.48, zn: 1, z0: 0.05, z1: 2.24, udzial: .55}
+  N3: {pok: "1.07", n: "Żaluzja sypialni", t: zaluzja, os: x, a: 14.30, b: 16.12, w: -17.61, zn: -1, z0: 0.05, z1: 2.24, udzial: 1}
+  N4: {pok: "1.07", n: "Zasłony sypialni", t: zaslona, m: "Zasłona sypialni len"}
+  N5: {pok: "1.09", n: "Żaluzja salonu", t: zaluzja, os: x, a: 10.14, b: 12.86, w: -17.61, zn: -1, z0: 0.04, z1: 2.24, udzial: 1}
+  N6: {pok: "1.09", n: "Zasłony salonu", t: zaslona, m: "Zasłona len blackout"}
+  N7: {pok: "1.10", n: "Żaluzja jadalni", t: zaluzja, os: x, a: 5.86, b: 8.79, w: -13.49, zn: -1, z0: 0.04, z1: 2.24, udzial: .75}
+  N8: {pok: "1.10", n: "Zasłony jadalni", t: zaslona, m: "Zasłona jadalni"}
+  R105: {pok: "1.05", n: "Roleta łazienki", t: roleta, os: y, a: -9.12, b: -8.38, w: 17.80, zn: 1, z0: 0.06, z1: 2.24, udzial: 1}

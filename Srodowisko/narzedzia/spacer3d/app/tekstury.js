@@ -35,7 +35,7 @@ export function opisMaterialu(nazwa) {
   if (m === 'woda') return { par: { color: '#3f8f9e', roughness: .04, metalness: 0, clearcoat: 1, clearcoatRoughness: .03 } };
   if (PROSTE[m]) { const [c, r, me, t] = PROSTE[m]; return { par: { color: c, roughness: t ? 1 : r, metalness: me, ...(t ? mapy(t) : {}) }, kafel: t && D[t][2] }; }
   const c = new THREE.Color(m), h = c.getHSL({}), z = (t, p = {}) => ({ par: { color: c, ...mapy(t), roughness: 1, metalness: 0, ...p }, kafel: D[t][2], mak: D[t][4] });
-  if (m === '#fff2dc') return { par: { color: c, roughness: .6, metalness: 0 }, lampa: true };
+  if (/^#(fff2dc|ffe2b2)/.test(m)) return { par: { color: c, roughness: .6, metalness: 0 }, lampa: true };
   if (kl === 'l') return { par: { color: '#eef1f1', roughness: .015, metalness: 1 } };
   if (kl === 'g') return z('_gres');
   if (kl === 's') return z('_szczotka', { metalness: 1 });
