@@ -15,12 +15,12 @@
 | Siłownia 2.06 | 2235 mm | Szafa wolnostojąca obok sprzętu. Zastąpione. |
 
 - **RP1:** gabaryt według Hager univers FWB74S, natynkowa, 1050 × 1100 × 165, 336 modułów, zajęte 202, wolne 40 %. X 6100–7150, H 430–1530. Otwarte skrzydło 525 ma 80 mm zapasu pod skosem. Przed szafą 1438 mm do regału, przy otwartych drzwiach 913 mm. Wysokość 400 mm przed szafą 1682, dłuższa praca na stołku. Bez wnęki i kucia. Kable wchodzą od góry za zdejmowaną płytą, nad szafą mur kończy się 60 mm niżej (P-253, [IS-15](Detale_PD11/IS-15.pdf)). WE sprawdza temperaturę w szafie, selektywność i układ aparatów.
-- **Centrala:** ComfoAir Q600 ERV, orientacja L, na ramie podłogowej H 330 bez kotew (pod nią przechodzą trzy kanały), 1 m wolnego przed frontem. Wymiennik entalpiczny nie potrzebuje odpływu skroplin. Obwód RP1-Q10 zmieniony z B10 na B16, bo z nagrzewnicą wstępną centrala bierze 12,7 A (P-244).
-- **Skrzynki:** cztery zestawy ComfoWell 520 z tłumikami. WP 210, NP 300, WG 190 i NG 205 m³/h, najwyżej 10 przyłączy na płytę. WS sprawdza spręż i hałas przy 505 m³/h.
+- **Centrala:** ComfoAir Q600 ERV, orientacja L, na ramie podłogowej H 200 bez kotew, 1 m wolnego przed frontem. Wymiennik entalpiczny nie potrzebuje odpływu skroplin. Obwód RP1-Q10 zmieniony z B10 na B16, bo z nagrzewnicą wstępną centrala bierze 12,7 A (P-244).
+- **Rozdzielacze i tłumiki (P-326):** parter obsługuje pięć rozdzielaczy Flat 51 w podłodze strychu: E1, E2, M04, M07 i S2, z tłumikami w ścianie-szafie i czterema klapami 300 × 300. Poddasze obsługuje skrzynka ComfoWell 520 NG nad holem, 205 m³/h.
 - **CO03:** 13 obwodów, szafka 1000 × 500 × 150 na SP10, przepływomierze 0–2,5 l/min (P-245). Przed szafką 1 m wolnego, praca w klęku.
-- **Kanały poddasza** nie leżą w skosie ani w wełnie (P-247, P-250, polecenia inwestora). Nawiew SUP-P Ø160, wywiew ETA-P Ø125, wyrzut Ø200 i okap Ø200 idą z 2.07 przy podłodze przez SP08, tunelem w siedzisku H03 (blat H 340, w linii parapetu O8), w górę pionem SP12a 943 × 326 i nad jętkami pod kalenicą. Wyrzut ma w tunelu spadek 1 % do odskraplacza pod pionem, skropliny Ø25 schodzą otworem S1 do 1.14 (oś 3060 / −8690). Wariant TR-114 z projektu T1 ma wlot pod wyrzutem; przed jego przyjęciem przesunąć wlot do wolnego pola X 3045–3275. Skrzynka NG stoi na podeście nad holem, dostęp klapą 600 × 600. Droga i przekroje: [IS-13](Detale_PD11/IS-13.pdf).
-- **Wyrzutnie:** wyrzut centrali X 5430 / Y −9165 i okap X 6330 / Y −8890, co najmniej 3 m od krawędzi dachu, pod którą są okna (WT 2002 § 152 ust. 12). Miejsce z projektu budowlanego było ok. 0,7 m od krawędzi nad oknami O8, więc zmianę zatwierdza projektant PB. Projektant ocenia też, czy okap podlega ust. 14 (uciążliwe zapachy, większa odległość).
-- **Warstwa podłogi 140 mm** mieści wszystkie 161 skrzyżowań kanałów, wody, odpływów i CO, najwięcej 128 mm (P-248). Magistrala CO w strychu idzie po ścianie, bo w podłodze zabrakłoby 8 mm.
+- **Kanały poddasza** nie leżą w skosie ani w wełnie (P-247, P-250, polecenia inwestora). Nawiew SUP-P Ø160, wywiew ETA-P Ø125 i wyrzut Ø200 idą z 2.07 przy podłodze przez SP08, tunelem w siedzisku H03 (blat H 340, w linii parapetu O8), w górę pionem SP12a 943 × 326 i nad jętkami pod kalenicą. Wyrzut ma w tunelu spadek 1 % do odskraplacza pod pionem, skropliny Ø25 schodzą otworem S1 do 1.14 (oś 3060 / −8690). Transfer do 1.14 zapewnia kratka EI 30 od spiżarni (P-328). Skrzynka NG stoi na podeście nad holem, dostęp klapą 450 × 680. Droga i przekroje: [IS-13](Detale_PD11/IS-13.pdf).
+- **Wyrzutnia (P-324):** jedna, wyrzut centrali X 6418 / Y −8230 na połaci północnej, co najmniej 3 m od krawędzi dachu, pod którą są okna (WT 2002 § 152 ust. 12). Zmianę względem projektu budowlanego zatwierdza projektant PB. Okap nie ma wyrzutu.
+- **Warstwa podłogi 140 mm:** kanały leżą w jednej warstwie i nie krzyżują się z rurami, najwyższe skrzyżowanie ma 76 mm (P-325). Magistrala CO idzie w podłodze (P-252).
 
 ## 2. Siłownia · urządzenie T04 i nadciąg Poz-0.1
 
@@ -38,13 +38,13 @@ Obowiązują arkusze `CO-2.xx` w pokojach. Do holu i 2.02 rury idą drzwiami D-2
 
 | Pokój | Pętle CO03 | Straty W | Długość pętli m | Moc całej posadzki W | Moc skuteczna W |
 |---|---|---:|---:|---:|---:|
-| 2.01 | .01, .06 | 320 | 28 / 63 | 491 | 491 |
+| 2.01 | .01, .06 | 320 | 29 / 63 | 498 | 498 |
 | 2.02 | .02, .03 | 526 | 74 / 75 | 670 | 636 |
 | 2.03 | .04, .05 | 616 | 80 / 87 | 778 | 1130 |
 | 2.04 | .07, .08 | 526 | 73 / 89 | 718 | 686 |
 | 2.05 | .09, .10 | 410 | 66 / 61 | 579 | 555 |
 | 2.06 | .11, .12 + .13 w szeregu | 903 | 75 / 90 | 1158 | 1158 |
-| 2.07 | .14 | 205 | 41 | 450 | 450 |
+| 2.07 | .14 | 205 | 32 | 368 | 368 |
 
 W łazience 2.03 inwestor zrezygnował z grzejnika 27.12.2026 (P-265). Podłoga daje 530 W z 616 W strat, przy W14 zostaje samo gniazdo. Moc sauny nie wchodzi do bilansu.
 

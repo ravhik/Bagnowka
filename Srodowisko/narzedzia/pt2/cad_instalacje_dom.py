@@ -41,6 +41,12 @@ for _r in ("CO-2.01", "CO-2.07", *(f"IS-{_i}" for _i in ("1.01", "1.03", "1.04",
     REW_ARK[_r] = str(int(REW_ARK.get(_r, REW[_r[:2]])) + 1)
 for _p in ("1.01", "1.02", "1.03", "1.04", "1.05", "1.06", "1.07", "1.08", "1.10", "1.11", "1.12", "1.13", "1.14", "1.15"):      # P-272: kanalizacja pod płytą omija trzpień i schody
     REW_ARK[f"IS-{_p}"] = str(int(REW_ARK.get(f"IS-{_p}", REW["IS"])) + 1)
+for _p in (f"1.{_i:02d}" for _i in range(1, 16)):      # P-324…P-327: Flat 51 w jednej warstwie, nowe zawory, okap bez kanału
+    REW_ARK[f"IS-{_p}"] = str(int(REW_ARK.get(f"IS-{_p}", REW["IS"])) + 1)
+    DATA_ARK[f"IS-{_p}"] = "2026-12-29"
+for _r in ("CO-2.07", "CO-2.01", "IE-1.05", "IE-1.09", "IE-1.11"):      # P-326, P-328: klapy w posadzce strychu; P-324, P-327: okap, TK01, RH05
+    REW_ARK[_r] = str(int(REW_ARK.get(_r, REW.get(_r[:2], 1))) + 1)
+    DATA_ARK[_r] = "2026-12-29"
 STADIUM = "BRAMKA 3 — PROJEKT INSTALACJI — DO UZGODNIEŃ BRANŻOWYCH"
 RZ = (24, 72, 536, 474)                      # rzutnia: x, y, szer., wys. [mm]
 XT, WT = 572, 259                            # kolumna tabel
@@ -347,27 +353,22 @@ def trasy():
 
 @lru_cache(None)
 def kanaly():
-    """{zawór: [oś każdego kanału]} — kanały 51 × 132 co 150 mm wokół osi wiązki."""
-    n = {k: v["rury"] for k, v in Y("wentylacja_ac.yaml")["wentylacja"].items()}
-    out = {}
-    for k, os_ in trasy()["kanaly"].items():
-        g = LineString(os_)
-        out[k] = [g if n[k] == 1 else g.offset_curve(150 * (i - (n[k] - 1) / 2), join_style=2) for i in range(n[k])]
-    return out
+    """{zawór: [oś każdego kanału]} — kanały ComfoTube Flat 51, 138 × 51 na płasko (P-325)."""
+    return {k: [LineString(q) for q in v] for k, v in trasy()["kanaly"].items()}
 
 
-OKAP = tuple(PD.BUD["instalacje"]["kanaly"]["OKAP"]["pkt"][0][:2])   # oś przepustu okapu w stropie (P-34, P-202)
-SKRZYNKI = [Point(q).buffer(r) for q, r in (((3842, -11980), 420), ((3273, -11980), 420), ((3100, -12698), 620))]   # NP, WP, WG (P-252)
+KAN = 138                                       # szerokość kanału Flat 51
+SKRZYNKI = [box(2785, -13035, 4120, -11200)]     # za ścianą-szafą rekuperacji dopływy przechodzą nad kanałami (P-326)
 
 
 def kontrola_kanalow():
-    """Kanały leżą na stropie poddasza: nie przez nadciąg, otwór schodów i ściany nośne poza drzwiami; nakładają się najwyżej dwa (102 mm w 140 mm EPS)."""
+    """Kanały leżą na stropie poddasza: nie przez nadciąg, otwór schodów i ściany nośne poza drzwiami; poza ścianą-szafą żadne dwa się nie krzyżują (P-325)."""
     M, bl = PD.model(1), []
-    pas = [(k, l.buffer(66, cap_style=2, join_style=2).difference(unary_union(SKRZYNKI))) for k, L in kanaly().items() for l in L]
+    pas = [(k, l.buffer(KAN / 2, cap_style=2, join_style=2)) for k, L in kanaly().items() for l in L]
     for v in M.D["przejscia"]:
         b = box(*v[:4]).buffer(-50 if "Poz-0.1" in v[4] else 0, join_style=2)          # w podłogówce obwiednia belki ma zapas 50
         for k, g in pas:
-            if "skrzynki" not in v[4] and g.intersection(b).area > 50 and not (k == "N-1.09" and "Poz-0.1" in v[4]):
+            if not any(t in v[4] for t in ("ściana-szafa", "klapa", "pod centralą")) and g.intersection(b).area > 50 and not (k[:6] == "N-1.09" and "Poz-0.1" in v[4]):
                 bl.append(f"{k} × {v[4]}")
     drzwi = unary_union([box(*v["rect"]).buffer(15) for n, v in otwory(1).items() if n.startswith("D")])
     for s, g in sciany(1):
@@ -379,12 +380,8 @@ def kontrola_kanalow():
     for i, (a, g) in enumerate(pas):
         for j in range(i + 1, len(pas)):
             q = g.intersection(pas[j][1])
-            if q.area < 400:
-                continue
-            for m in range(j + 1, len(pas)):
-                w = q.intersection(pas[m][1])
-                if w.area > 400:
-                    bl.append(f"trzy warstwy {a} / {pas[j][0]} / {pas[m][0]} przy {w.centroid.x:.0f}, {w.centroid.y:.0f}")
+            if q.area > 1 and {a, pas[j][0]} not in [{x, y} for x, y in trasy()["trojniki"].items()]:
+                bl.append(f"kanał na kanale {a} / {pas[j][0]} przy {q.centroid.x:.0f}, {q.centroid.y:.0f}")
     return sorted(set(bl))
 
 
@@ -409,12 +406,21 @@ def kontrola_tras():
         if k not in T["kanaly"]:
             bl.append(f"{k}: brak trasy")
             continue
-        if math.dist(T["kanaly"][k][-1], v["xy"]) > 80:
-            bl.append(f"{k}: koniec {math.dist(T['kanaly'][k][-1], v['xy']):.0f} mm od zaworu")
+        if len(T["kanaly"][k]) != v["rury"]:
+            bl.append(f"{k}: {len(T['kanaly'][k])} tras, {v['rury']} kanały")
+        for q in T["kanaly"][k]:
+            cel_ = v.get("strop", v["xy"])
+            if math.dist(q[-1], cel_) > 80:
+                bl.append(f"{k}: koniec {math.dist(q[-1], cel_):.0f} mm od zaworu")
+        if k in T["pod_stropem"] and (T["pod_stropem"][k][0] != v["strop"] or T["pod_stropem"][k][-1] != v["xy"]):
+            bl.append(f"{k}: odcinek pod stropem nie łączy otworu z zaworem")
         for i, p in pt.items():
             d = min(l.distance(Point(p[2], p[3])) for l in kanaly()[k])
-            if p[4] >= 2790 and d < 66 + 34 and i not in T["kabel_bokiem"]:
-                bl.append(f"{k}: kanał nad puszką {i} ({d:.0f} mm od osi)")
+            if p[4] >= 2790:
+                dx, dy = T["kabel_bokiem"].get(i, (0, 0))
+                d = min(l.distance(Point(p[2] + dx, p[3] + dy)) for l in kanaly()[k])
+                if d < KAN / 2 + 30:
+                    bl.append(f"{k}: kanał nad wyjściem kabla {i} ({d:.0f} mm od osi)")
     g = unary_union([LineString(T[k]).buffer(75, cap_style=2, join_style=2) for k in ("magistrala", "magistrala_co01")])
     otw11 = box(*otwory(0)["O11"]["rect"])
     dr = unary_union([box(*v["rect"]).buffer(15) for n, v in otwory(0).items() if n.startswith("D")])
@@ -450,28 +456,26 @@ def is_(pom):
             rury.append((q, g.intersection(P)))
     for k, L in kanaly().items():
         for i, g in enumerate(L):
-            pas = g.buffer(66, cap_style=2, join_style=2).intersection(okno)
+            pas = g.buffer(KAN / 2, cap_style=2, join_style=2).intersection(okno)
             if pas.area > 100:
                 r.wielokat(pas, "S-WENT-KANAL", lineweight=13)
             if i == 0 and g.intersection(P).length > 60:
                 kan.append((k, g.intersection(P)))
+        for q in T["pod_stropem"].get(k, []) and [LineString(T["pod_stropem"][k])]:           # odcinek Ø100 pod stropem (P-327)
+            pas = q.buffer(50, cap_style=2).intersection(okno)
+            if pas.area > 100:
+                r.wielokat(pas, "S-WENTYLACJA", lineweight=25)
+                r.opis([f"{k}  rura Ø100 pod stropem"], tuple(pas.centroid.coords[0]), sc, h=1.8, promien=2, w="S-WENTYLACJA", gr1=False)
     y = 556
-    zaw = [(k, v) for k, v in WEN.items() if not k.startswith("KN") and P.buffer(50).contains(Point(v["xy"]))]
+    zaw = [(k, v) for k, v in WEN.items() if P.buffer(50).contains(Point(v["xy"]))]
     for k, v in zaw:
         r.m.add_circle(v["xy"], 62.5, dxfattribs={"layer": "S-WENTYLACJA", "lineweight": 40})
         r.m.add_circle(v["xy"], 25, dxfattribs={"layer": "S-WENTYLACJA", "lineweight": 25})
         r.opis([k, f"{v['q']} m³/h  Ø125"], v["xy"], sc, h=2.2, promien=5, w="S-WENTYLACJA")
+    if zaw:      # jeden łańcuch na wszystkie zawory pokoju, bez powtórzonych wymiarów (P-327)
         x0, y0, x1, y1 = P.bounds
-        r.wymiary([x0, v["xy"][0], x1], y1 + 560, sc, "x", odn=y1 + 300, j="mm")
-        r.wymiary([y0, v["xy"][1], y1], x0 - 620, sc, "y", odn=x0 - 300, j="mm")
-    if pom == "1.11":                                            # okap: wyrzut na dach i nawiew kompensacyjny (P-202, Z-7)
-        kn = WEN["KN-1.11"]
-        for c, d in ((OKAP, 110), (OKAP, 75)):
-            r.m.add_circle(c, d, dxfattribs={"layer": "S-WENTYLACJA", "lineweight": 40})
-        r.opis(["Okap  wyrzut na dach", "rura Ø150, przepust Ø220"], OKAP, sc, h=2.2, promien=7, w="S-WENTYLACJA")
-        r.wielokat(box(2380, kn["xy"][1] - 80, kn["xy"][0], kn["xy"][1] + 80), "S-WENTYLACJA", lineweight=40)
-        r.opis(["KN-1.11  nawiew Ø160", "h 2450, otwór Ø180"], (kn["xy"][0], kn["xy"][1]), sc, h=2.2, promien=6, w="S-WENTYLACJA")
-        r.wymiary([P.bounds[1], kn["xy"][1], OKAP[1], P.bounds[3]], P.bounds[0] - 860, sc, "y", odn=P.bounds[0] - 300, j="mm")
+        r.wymiary(sorted({x0, x1, *(v["xy"][0] for _, v in zaw)}), y1 + 560, sc, "x", odn=y1 + 300, j="mm")
+        r.wymiary(sorted({y0, y1, *(v["xy"][1] for _, v in zaw)}), x0 - 620, sc, "y", odn=x0 - 300, j="mm")
     prz = [(k, s) for k, s in SAN.items() if s["pom"] == pom]
     for k, s in prz:
         r.m.add_circle(s["xy"], 45, dxfattribs={"layer": "S-WODKAN", "lineweight": 40})
@@ -483,11 +487,11 @@ def is_(pom):
     for k, g in kan:
         g = max(getattr(g, "geoms", [g]), key=lambda a: a.length)
         c = g.interpolate(.4, normalized=True)
-        r.opis([f"{k}  {WEN[k]['rury']} × 51 × 132"], (c.x, c.y), sc, h=1.8, promien=2, w="S-WENT-KANAL", gr1=False)
+        r.opis([f"{k}  {WEN[k]['rury']} × Flat 51"], (c.x, c.y), sc, h=1.8, promien=2, w="S-WENT-KANAL", gr1=False)
     nazwy(r, sc, pom, okno)
     if zaw or prz:
         y = r.tabela(XT, y, [("Punkt", 20), ("X / Y mm", 38), ("h mm", 16), ("Dane", 45), ("Opis", 140)],
-                     [(k, f"{v['xy'][0]} / {v['xy'][1]}", "2800", f"{v['q']} m³/h, {v['rury']} kan.", v["uwaga"]) for k, v in zaw] +
+                     [(k, f"{v['xy'][0]} / {v['xy'][1]}", str(v.get("h", 2800)), f"{v['q']} m³/h, {v['rury']} kan.", v["uwaga"]) for k, v in zaw] +
                      [(k, f"{s['xy'][0]} / {s['xy'][1]}", s["h"], " + ".join(t for t, b in ((f"DN{s['dn']}", s["dn"]), ("ZW", s["zw"]), ("CWU", s["cw"]), ("cyrk.", s["cyrk"])) if b), s["opis"]) for k, s in prz], 2.2, 1.1, "Punkty w pomieszczeniu") - 7
     if rury:
         y = r.tabela(XT, y, [("Przewód", 30), ("Rodzaj", 36), ("Średnica", 24), ("Prowadzi do", 40), ("Długość w pokoju m", 45), ("Poziom", 84)],
@@ -495,8 +499,8 @@ def is_(pom):
                        "pod płytą, spadek 2%" if q["w"] == "S-KAN" else "w EPS na −0,205, otulina") for q, g in rury], 2.2, .9, "Rury przechodzące przez pomieszczenie") - 7
     if kan:
         y = r.tabela(XT, y, [("Kanał", 30), ("Liczba", 24), ("Przepływ m³/h", 36), ("Na kanał m³/h", 36), ("Długość całej trasy m", 48), ("Obsługuje", 85)],
-                     [(k, WEN[k]["rury"], WEN[k]["q"], L2(WEN[k]["q"] / WEN[k]["rury"], 0), L2(kanaly()[k][0].length / 1000), f"{k[2:]} {NAZWY.get(k[2:], '')}") for k, _ in kan], 2.2, .9, "Kanały rekuperacji nad pomieszczeniem") - 7
-    txt = [("Kanały", "Płaskie 51 × 132 w ociepleniu nad stropem parteru, najwyżej 30 m³/h na kanał. Skrzyżowanie dwóch kanałów ma 102 mm i mieści się w 140 mm ocieplenia. Zawór Ø125 przez płytę, otwór wykonać przed betonowaniem. Bez sufitu podwieszanego."),
+                     [(k, WEN[k]["rury"], WEN[k]["q"], L2(WEN[k]["q"] / WEN[k]["rury"], 0), L2(kanaly()[k][0].length / 1000), f"{k[2:6]} {NAZWY.get(k[2:6], '')}") for k, _ in kan], 2.2, .9, "Kanały rekuperacji nad pomieszczeniem") - 7
+    txt = [("Kanały", "ComfoTube Flat 51 (138 × 51) w ociepleniu nad stropem parteru, w jednej warstwie, bez skrzyżowań. Do sypialni i gabinetu najwyżej 30 m³/h na kanał, w pozostałych pokojach 45. Każdy kanał ma własną trasę od rozdzielacza na strychu. Zawór Ø125 przez płytę, otwór wykonać przed betonowaniem. Bez sufitu podwieszanego."),
            ("Woda", "PE-RT/Al/PE w otulinie, w ociepleniu podłogi pod dojściami ogrzewania. Rury wody krzyżują dojścia pętli niżej o 95 mm. Gdzie krzyżują się dwie rury wody, jedna schodzi na −0,245. Woda nie przechodzi przez ściany nośne poza drzwiami. Próba 10 bar przed zakryciem."),
            ("Kanalizacja", "PVC-U pod płytą, spadek co najmniej 2%. Przejścia przez płytę szczelne. Próba przed zasypaniem."),
            ("Ogrzewanie", f"Pętle i dojścia pokazuje arkusz CO-{pom}.")]
@@ -507,16 +511,16 @@ def is_(pom):
     if pom in klima:
         txt.insert(0, ("Klimatyzacja", klima[pom] + " Rury, otwory i detale: arkusze IS-K1, IS-K2 i IS-K3."))
     if pom == "1.11":
-        txt.insert(0, ("Okap", "Wyrzut na dach, decyzja inwestora z 25.12.2026. Wentylator na dachu, 400 m³/h, w rurze Ø150 ok. 6,3 m/s. Przepust Ø220 w stropie w osi 2910 / −12270 wykonać przed betonowaniem, za zgodą konstruktora. Dalej Ø200 przez strych 2.07, obudowę SP12b i nad sufitem holu, wylot 3 m od krawędzi dachu (IS-13). Nawiew KN-1.11 otwiera się razem z okapem. Przy paleniu w kominku TK01 blokuje okap. Kanału okapu nie łączyć z rekuperacją."))
+        txt.insert(0, ("Okap", "Pochłaniacz z filtrem tłuszczowym i węglowym lub plazmowym, bez kanału na dach (P-324). Otworu Ø220 w stropie i nawiewu Ø180 w ścianie nie wykonywać. Wilgoć i resztę zapachów usuwają zawory W-1.11 i W-1.11b; na czas gotowania klawisz KL25.4 włącza trzeci bieg rekuperacji na 30 minut. Okap nie wytwarza podciśnienia, więc blokada przy kominku jest zbędna."))
     if not zaw:
-        txt.insert(0, ("Wymiana powietrza", {"1.02": "Pokój przepływowy bez zaworu. Powietrze z nawiewów 1.04, 1.07, 1.09 i 1.10 przechodzi do wywiewów pralni, łazienki i WC przez podcięcia drzwi 15–20 mm albo kratki co najmniej 100 cm².",
+        txt.insert(0, ("Wymiana powietrza", {"1.02": "Pokój przepływowy bez zaworu. Powietrze z nawiewów 1.04, 1.07, 1.09 i 1.10 przechodzi do wywiewów pralni, łazienki i WC przez podcięcia drzwi: 1.04 i 1.05 21 mm, 1.03 17 mm, 1.07 14 mm, 1.08 14 mm.",
                                          "1.12": "Bez zaworu w tym pomieszczeniu.", "1.15": "Garaż ma wentylację grawitacyjną według PW IS: nawiew szczelinami w bramie, wywiew Ø150 ponad dach. Nie jest połączony z rekuperacją domu. Drzwi do domu szczelne EI30."}.get(pom, "Bez zaworu w tym pomieszczeniu.")))
     for t, s in txt:
         r.pt(t, XT, y - 2.6, 2.6, gr=True)
         y = r.pakapit(s, XT + 40, y, WT - 42, 2.5) - 3
     if y < 70:
         raise ValueError(f"IS-{pom}: kolumna wchodzi na tabelkę, y={y:.0f}")
-    legenda(r, [("S-WOD-ZW", None, "woda zimna"), ("S-WOD-CWU", None, "ciepła woda"), ("S-WOD-CYR", None, "cyrkulacja"), ("S-KAN", None, "kanalizacja pod płytą"), ("S-WENT-KANAL", None, "kanał 51 × 132 nad stropem"), ("S-WENTYLACJA", None, "zawór Ø125")] + ([("S-CO-ZAS", "OSIOWA", "magistrala CO 2 × 26 × 3")] if mag else []))
+    legenda(r, [("S-WOD-ZW", None, "woda zimna"), ("S-WOD-CWU", None, "ciepła woda"), ("S-WOD-CYR", None, "cyrkulacja"), ("S-KAN", None, "kanalizacja pod płytą"), ("S-WENT-KANAL", None, "kanał Flat 51 nad stropem"), ("S-WENTYLACJA", None, "zawór Ø125")] + ([("S-CO-ZAS", "OSIOWA", "magistrala CO 2 × 26 × 3")] if mag else []))
     return r
 
 

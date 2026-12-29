@@ -20,7 +20,7 @@ X, B = 572, 259
 
 
 def ark(nr, tytul, skala):
-    return C.Rys("A1", nr, tytul, f"{skala}   •   osie w mm od osi 1/A, y ujemne na południe   •   rzędne od ±0,00", "Instalacje sanitarne — klimatyzacja", skala, C.model("2", "2026-12-29"), stadium=C.STADIUM)
+    return C.Rys("A1", nr, tytul, f"{skala}   •   osie w mm od osi 1/A, y ujemne na południe   •   rzędne od ±0,00", "Instalacje sanitarne — klimatyzacja", skala, C.model("3" if nr in ("IS-K2", "IS-K4", "IS-K5", "IS-K6") else "2", "2026-12-29"), stadium=C.STADIUM)
 
 
 def bryla(r, g, w=W, rgb=KOL):
@@ -606,7 +606,7 @@ def k5():
         if h:
             r.wypelnij(box(dx - 260, 3000, dx + 260, 3051), (250, 226, 190))
             r.wielokat(box(dx - 260, 3000, dx + 260, 3051), "S-WENT-KANAL", lineweight=35)
-            r.tekst("kanał 51 × 132, przebieg w poprzek", (dx, 3025), 2.0, 5, w="S-WENT-KANAL")
+            r.tekst("kanał 51 × 138, przebieg w poprzek", (dx, 3025), 2.0, 5, w="S-WENT-KANAL")
         r.wielokat(box(dx - 50, 3000 + h, dx + 50, 3000 + h + 32), "A-KONTUR", lineweight=18, linetype="KRESKOWA")
         for i in EL:
             c = (dx - K.ODS[i], 3000 + h + EL[i]["d"] / 2)

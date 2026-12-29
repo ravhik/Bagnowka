@@ -44,10 +44,11 @@
 | `CO01.01` | CO01 | podlogowe | 200 mm | 92.9 m | 413 W | TAK | TS09 (LS01.Z2) |
 | `CO01.02` | CO01 | podlogowe | 200 mm | 52.5 m | 253 W | TAK | TS09 (LS01.Z2) |
 
-## 4. Wentylacja / Rekuperacja (1 punktów)
-| ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |
+## 4. Wentylacja / Rekuperacja (2 punktów)
+| ID | Rodzaj | Wydatek [m³/h] | Kanały Flat 51 | X, Y [mm] | Uwaga |
 |---|---|---|---|---|---|
-| `N-1.10` | Nawiew | 90 | 3 szt. | 7950, -10070 | Między J4a i J4b w pasie komunikacji (nie nad stołem) |
+| `N-1.10` | Nawiew | 45 | 1 szt. | 9500, -12402 | Jadalnia, 25 cm za wschodnim końcem stołu, 63 cm od karnisza K-O6; sektor od strony okna zaślepiony, żeby nie ruszać zasłony (P-327) |
+| `N-1.10b` | Nawiew | 45 | 1 szt. | 7000, -12402 | Jadalnia, 25 cm przed zachodnim końcem stołu, symetrycznie do N-1.10; sektor od strony okna zaślepiony (P-327) |
 
 ## 5. Połączenia z terenem i ogrodem — E6 rev. P (0 punktów)
 _Brak przyłączy terenu w tym pomieszczeniu._

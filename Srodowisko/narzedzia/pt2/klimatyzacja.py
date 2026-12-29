@@ -209,7 +209,7 @@ def otwor_dzialowy(n):
     x = [b[0], b[2]]
     for a, c, w, nz in przeszkody(o["dla"]):
         if nz.startswith("W-1.06") and o["h"] > 80:
-            q = [l for l in C.kanaly()["W-1.06"]][0].buffer(76, cap_style=2, join_style=2).intersection(box(15800, -12817, 17490, -12697)).bounds
+            q = [l for l in C.kanaly()["W-1.06"]][0].buffer(79, cap_style=2, join_style=2).intersection(box(15800, -12817, 17490, -12697)).bounds
             x = [min(x[0], q[0]), max(x[1], q[2])]
     return math.floor(x[0] / 10) * 10, math.ceil(x[1] / 10) * 10
 
@@ -315,7 +315,7 @@ def kontrole():
     n = list(P)
     d = min(P[u].distance(P[v]) for i, u in enumerate(n) for v in n[i + 1:])
     a("Wiązki się nie krzyżują", d >= b, f"najmniej {d:.0f} mm między osiami")
-    kan = [(k, q.buffer(66, cap_style=2, join_style=2)) for k, l in C.kanaly().items() for q in l]
+    kan = [(k, q.buffer(C.KAN / 2, cap_style=2, join_style=2)) for k, l in C.kanaly().items() for q in l]
     import warstwa_podlogi as WP                            # wszystkie przewody w ociepleniu: kanały, woda, CO, kable
     n = [q for q in WP.nalozenia() if any(v in J for v in q[1])]
     a("Skrzyżowania w ociepleniu podłogi", all(q[0] <= WP.EPS for q in n), f"najwięcej {max(q[0] for q in n)} mm: {' + '.join(max(n)[1])}, dostępne {WP.EPS}")

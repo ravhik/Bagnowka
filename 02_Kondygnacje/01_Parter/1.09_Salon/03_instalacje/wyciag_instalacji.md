@@ -31,7 +31,7 @@
 | `S4` | L | 13420, -16240, 2030 | W | R-AUT | RA-Q01 / PWM2.CH3-4 (C) | Zasilanie za panelem. Dwa ukryte profile 2360 mm po 300 lm/m na ścianę, góra i dół. Film 10%. |
 | `S5` | L | 12480, -12500, 110 | S | R-AUT | RA-Q01 / PWM2.CH5 (przez LZ-S) | LED we wnęce pod kominkiem, dwa boki 1,8 + 0,7 m, pod krawędzią, świeci na tył wnęki; 24 V z zasilacza LZ-S w szafce RTV |
 | `TH03` | H | 9275, -13513, 1100 | E | RG | — / RG/IO1 RS-485 | Czujnik CO₂/RH/T (Modbus RTU) w ramce KL24, skrajne pole od sofy (P-281) |
-| `TK01` | H | 13260, -12299, 2300 | S | R-AUT | — (24 V PS24-RA) / w szereg z cewką K-OK; stan → IO1.DI11 | Termostat bimetaliczny NC 24 V przy czopuchu kominka (próg 60 °C): rozwiera cewkę K-OK okapu |
+| `TK01` | H | 13260, -12299, 2300 | S | R-AUT | — (24 V PS24-RA) / stan → IO1.DI11 | Termostat bimetaliczny NC 24 V przy czopuchu kominka (próg 60 °C): informacja, że w kominku się pali |
 | `TS08` | H | 9275, -13442, 1100 | E | LS01 | — (24 V z LS) / → LS01 strefa Z1 (sterujący) | Czujnik temperatury w ramce KL24 za płaską zaślepką ze szczelinami, bez nastawy na miejscu (P-281), ściana zachodnia salonu; pętle CO01.07 i CO01.08 |
 
 ## 2. Instalacje sanitarne WOD-KAN (0 przyborów)
@@ -43,10 +43,11 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 | `CO01.07` | CO01 | podlogowe | 135 mm | 96.2 m | 330 W | TAK | TS08 (LS01.Z1) |
 | `CO01.08` | CO01 | podlogowe | 215 mm | 94.7 m | 386 W | TAK | TS08 (LS01.Z1) |
 
-## 4. Wentylacja / Rekuperacja (1 punktów)
-| ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |
+## 4. Wentylacja / Rekuperacja (2 punktów)
+| ID | Rodzaj | Wydatek [m³/h] | Kanały Flat 51 | X, Y [mm] | Uwaga |
 |---|---|---|---|---|---|
-| `N-1.09` | Nawiew | 90 | 3 szt. | 12300, -15060 | Oś strefy TV między S2a i S2b (≥450 mm od opraw) |
+| `N-1.09` | Nawiew | 45 | 1 szt. | 12300, -15060 | Strefa TV, na osi opraw S2a i S2b; drugi nawiew N-1.09b (P-327) |
+| `N-1.09b` | Nawiew | 45 | 1 szt. | 12300, -16650 | Drugi nawiew salonu, strefa okna tarasowego (P-327) |
 
 ## 5. Połączenia z terenem i ogrodem — E6 rev. P (3 punkty)
 > Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.

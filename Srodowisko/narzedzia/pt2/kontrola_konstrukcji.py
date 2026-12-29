@@ -138,7 +138,7 @@ def nosnosc():
 
 def dach():
     out = []
-    for n, x, d in (("wyrzut Ø250", 5430, 250), ("okap Ø210", 6330, 210)):
+    for n, x, d in (("wyrzut Ø250", C.Y("strych_techniczny.yaml")["kanaly"]["EHA"]["pkt"][-1][0], 250),):       # okap bez kanału (P-324)
         l = max(k for k in KROKWIE if k < x)
         r = min(k for k in KROKWIE if k > x)
         out.append((n, x, l, r, round(min(x - d / 2 - l - 40, r - 40 - x - d / 2))))
@@ -186,13 +186,13 @@ def zasilanie_rpral():
 
 
 def powietrze():
-    """Szacunek oporu najdłuższej drogi rekuperacji [Pa] bez centrali. Tarcie λ 0,02 (rury) i 0,035 (kanał 51 × 132), kolana ζ 0,3, elementy końcowe z założenia."""
+    """Szacunek oporu najdłuższej drogi rekuperacji [Pa] bez centrali. Tarcie λ 0,02 (rury) i 0,035 (kanał Flat 51), kolana ζ 0,3, elementy końcowe z założenia."""
     def rura(q, d, L, kol, lam=.02, z=.3):
         v = q / 3600 / (math.pi * d * d / 4)
         return 0.6 * v * v * (lam * L / d + z * kol)
 
     def plaski(q, L, kol):
-        a, dh = .051 * .132, 2 * .051 * .132 / .183
+        a, dh = .051 * .138, 2 * .051 * .138 / .189
         v = q / 3600 / a
         return 0.6 * v * v * (.035 * L / dh + .9 * kol)
     dl = lambda k: sum(math.dist(a, b) for a, b in zip(T[k]["pkt"], T[k]["pkt"][1:])) / 1000

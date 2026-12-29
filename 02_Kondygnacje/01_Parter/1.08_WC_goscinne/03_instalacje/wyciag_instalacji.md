@@ -28,9 +28,9 @@
 | `CO02.10` | CO02 | podlogowe | 100 mm | 29.1 m | 245 W | NIE | TS07 (LS02.Z4) |
 
 ## 4. Wentylacja / Rekuperacja (1 punktów)
-| ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |
+| ID | Rodzaj | Wydatek [m³/h] | Kanały Flat 51 | X, Y [mm] | Uwaga |
 |---|---|---|---|---|---|
-| `W-1.08` | Wywiew | 40 | 2 szt. | 12600, -10700 | Wywiew WC gościnnego |
+| `W-1.08` | Wywiew | 40 | 1 szt. | 12600, -10700 | Wywiew WC gościnnego |
 
 ## 5. Połączenia z terenem i ogrodem — E6 rev. P (0 punktów)
 _Brak przyłączy terenu w tym pomieszczeniu._

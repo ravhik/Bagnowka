@@ -46,7 +46,7 @@ def channels():
                  ['RG/IO2','DI09','Alarm tacy OC, nad W5','T1-14a • odseparowany styk'],
                  ['RG/IO2','DI10','Alarm tacy TD, przy SOL','T1-14b • odseparowany styk'],
                  ['R-AUT/IO1','DO12','DIM3.SW1 (J4)','T1, dwuklik KL10.1 wg P-158'],
-                 ['R-AUT/IO1','DO13','Ku4','PT02'],['R-AUT/IO1','DI13','Stan KN-1.11','PT02'],
+                 ['R-AUT/IO1','DO13','Ku4','PT02'],
                  ['R-AUT/IO1','DI14','KL25.4 wietrzenie','P-231'],['R-AUT/IO1','DI15','KL25.2, ściemnianie J1','P-231'],['R-AUT/IO1','DO15','Wietrzenie HV02, przekaźnik 24 V, C483','P-231'],
                  *[['RG/IO2',f'DO{16+i}',f'Podłogówka LS01.Z{i}, siłowniki 24 V','P-283'] for i in range(1,6)],
                  ['R-AUT/IO1','DI21','KL25.3 osłony jadalni','P-231'],['R-AUT/IO1','DI22','KT09 z INT-ORS, blokada N7','P-231'],

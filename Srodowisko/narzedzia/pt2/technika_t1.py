@@ -110,7 +110,7 @@ def spatial(plan=None, pts=P, cfg=C):
     clear(LineString(STOPS[:2]+[(1276,-8800)]).buffer(R['osoba']/2),[],0,1800,'droga do W7')
     check(min(dist(x,(1010,-9340)) for x in SLEEVES)>=R['odstep_woda_sondy'],'woda / sondy')
     clear(Point(*WK['WP2']['xy']).buffer(150),[],0,1200,'WP2')
-    for k,v in {'K-OK':'RG','PS24-RA':'RG','PS24-RG':'RG','UP-RG':'RG','SAT01':'SATEL',
+    for k,v in {'PS24-RA':'RG','PS24-RG':'RG','UP-RG':'RG','SAT01':'SATEL',
                 'SAT-AC':'SATEL','SAT-ORS':'SATEL','W5':'RG','W20':'RACK','ISP01':'RACK',
                 'GN30':'GN30','GN31':'GN31','PC-AUT':'PC','W6':'RG','HV01':'PC',
                 'WM':'WODA','W7':'WODA'}.items():
@@ -138,7 +138,6 @@ def spatial(plan=None, pts=P, cfg=C):
         lamp=box(x-46,y-600,x+46,y+600) if k=='PG1' else box(x-600,y-46,x+600,y+46)
         check(lamp.disjoint(box(*BEAM['rect'])),k+' / belka')
         check(lamp.distance(Point(*WM['xy']))>=R['oprawa_went'],k+' / wentylacja')
-        check(lamp.distance(Point(*cfg['trasy']['TR-114'][2][-1]))>=R['oprawa_went'],k+' / transfer')
         for q in ['CZ5','DET02']:
             check(lamp.distance(Point(*pts[q][2:4]))>=R['czujka_lampa'],k+' / '+q)
         for name,(height,dia,route) in cfg['trasy'].items():
@@ -158,14 +157,12 @@ def spatial(plan=None, pts=P, cfg=C):
         if k in ('DZ1','DZ2'):
             check(g.distance(dry)>=R['solanka_od_szaf'],k+' / odległość od szaf')
         if z>0:
-            check(g.disjoint(box(*BEAM['rect'])) or z+w/2<=2600 or (k in ('W-114','TR-114') and z-51/2>=3000),k+' / belka')
+            check(g.disjoint(box(*BEAM['rect'])) or z+w/2<=2600,k+' / belka')
             if not k.startswith('T01'):
                 check(g.disjoint(dry),k+' / nad szafą')
             clear(g,['T02'] if k.startswith('T01') else [],z-w/2,z+w/2,'trasa '+k)
         pipes[k]=(g,z,w)
-    tr=Point(*cfg['trasy']['TR-114'][2][-1])
-    check(tr.distance(Point(*pts['DET02'][2:4]))>1000,'DET02 / transfer')
-    check(tr.distance(box(*BEAM['rect']))>100,'transfer / belka')
+    check(Point(*WM['xy']).distance(Point(*pts['DET02'][2:4]))>1000,'DET02 / zawór W-1.14')
     for k in ['ZG2-Z','ZG2-C']:
         check(900<=cfg['trasy'][k][2][-1][0]<=1600,k+' / poza progiem')
     for k,j in combinations(pipes,2):

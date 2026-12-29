@@ -311,7 +311,7 @@ punkty:
   przewod: YDYp 3×1,5
   od: R-AUT
   dl_m: '10'
-  ster: K-OK (cewka 24 V przez TK01 NC); stan → IO1.DI12
+  ster: —
   zrodlo: E5
 - id: GN23
   typ: EL-GN2
@@ -491,14 +491,14 @@ punkty:
   z: 2300
   rot: 0
   mont: czopuch
-  opis: 'Termostat bimetaliczny NC 24 V przy czopuchu kominka (próg 60 °C): rozwiera cewkę K-OK okapu'
+  opis: 'Termostat bimetaliczny NC 24 V przy czopuchu kominka (próg 60 °C): informacja, że w kominku się pali (P-324)'
   rozdz: R-AUT
   obwod: — (24 V PS24-RA)
   kabel: C296
   przewod: SiHF 2×1,0 w peszlu stalowym
   od: R-AUT
   dl_m: '22'
-  ster: w szereg z cewką K-OK; stan → IO1.DI11
+  ster: stan → IO1.DI11
   zrodlo: rev2
 - id: KT08
   typ: EL-KONTAKTRON
@@ -999,27 +999,51 @@ wentylacja:
 - id: W-1.11
   typ: TE-NAWIEW
   pom: '1.11'
-  xy: [4200, -10800]
+  xy: [4740, -11100]
   z: 2800
   rodzaj: wywiew
-  q: 80
-  zrodlo: P-237
+  q: 40
+  zrodlo: P-327
+- id: W-1.11b
+  typ: TE-NAWIEW
+  pom: '1.11'
+  xy: [4740, -12310]
+  z: 2800
+  rodzaj: wywiew
+  q: 40
+  zrodlo: P-327
 - id: N-1.10
   typ: TE-NAWIEW
   pom: '1.10'
-  xy: [7950, -10070]
+  xy: [9500, -12402]
   z: 2800
   rodzaj: nawiew
-  q: 90
-  zrodlo: E4B (WS)
+  q: 45
+  zrodlo: P-327
+- id: N-1.10b
+  typ: TE-NAWIEW
+  pom: '1.10'
+  xy: [7000, -12402]
+  z: 2800
+  rodzaj: nawiew
+  q: 45
+  zrodlo: P-327
 - id: N-1.09
   typ: TE-NAWIEW
   pom: '1.09'
   xy: [12300, -15060]
   z: 2800
   rodzaj: nawiew
-  q: 90
-  zrodlo: E4B (WS)
+  q: 45
+  zrodlo: P-327
+- id: N-1.09b
+  typ: TE-NAWIEW
+  pom: '1.09'
+  xy: [12300, -16650]
+  z: 2800
+  rodzaj: nawiew
+  q: 45
+  zrodlo: P-327
 - id: W-1.13
   typ: TE-NAWIEW
   pom: '1.13'
@@ -1027,18 +1051,7 @@ wentylacja:
   z: 2800
   rodzaj: wywiew
   q: 50
-  zrodlo: P-237
-- id: KN-1.11
-  typ: TE-KN-160
-  pom: '1.11'
-  xy: [2635, -12830]
-  z: 2450
-  rot: 90
-  mont: sciana
-  rodzaj: nawiew kompensacyjny
-  q: 500
-  opis: Nawiew kompensacyjny okapu Ø160 z przepustnicą, otwierany razem z okapem
-  zrodlo: P-33 (PW IS przewidywał wylot przy cokole)
+  zrodlo: P-327
 wodkan:
 - id: Z1-ZW
   typ: ARM-ZAWOR-KATOWY
@@ -1136,7 +1149,7 @@ obwody:
 - {id: RA-Q22, board: R-AUT, bus: N, phase: L1, load: Piekarnik GN21, prot: B16, rcd: RA-N1 (RCD 4P 40 A typ A 30 mA), cable: "YDYp 3×2,5", p_kw: 3.5}
 - {id: RA-Q23, board: R-AUT, bus: N, phase: L2, load: Zmywarka GN19, prot: B16, rcd: RA-N1, cable: "YDYp 3×2,5", p_kw: 2.2}
 - {id: RA-Q24, board: R-AUT, bus: N, phase: L3, load: Kącik kawowy GN24, prot: B16, rcd: RA-N1, cable: "YDYp 3×2,5", p_kw: 2.0}
-- {id: RA-Q25, board: R-AUT, bus: N, phase: L2, load: Okap GN22 i wentylator dachowy (przez K-OK) + GN20, prot: B10, rcd: RA-N2 (RCD 4P 40 A typ A 30 mA), cable: "YDYp 3×2,5", p_kw: 0.4}
+- {id: RA-Q25, board: R-AUT, bus: N, phase: L2, load: Okap GN22 (pochłaniacz) + GN20, prot: B10, rcd: RA-N2 (RCD 4P 40 A typ A 30 mA), cable: "YDYp 3×2,5", p_kw: 0.4}
 - {id: RA-Q26, board: R-AUT, bus: N, phase: L1, load: "Spiżarnia A: AirFryer GN28 + rezerwa GN83", prot: B16, rcd: RA-N2, cable: "YDYp 3×2,5", p_kw: 3.0}
 - {id: RA-Q27, board: R-AUT, bus: N, phase: L3, load: "Spiżarnia B: mikrofalówka i robot GN29", prot: B16, rcd: RA-N2, cable: "YDYp 3×2,5", p_kw: 2.4}
 - {id: RA-Q29, board: R-AUT, bus: N, phase: L2, load: "Półwysep GN25 + GN81", prot: B16, rcd: RA-N1, cable: "YDYp 3×2,5", p_kw: 2.0}
@@ -1147,7 +1160,7 @@ sceny:
   Film: {Ku6: 0, Ku1a: 0, Ku1b: 0, Ku1c: 0, Ku1d: 0, Ku2: 0, Ku4a: 0, Ku4b: 0, J4a: 0, J4b: 0, J4c: 0, J4d: 0, J1: 0, J3: 0, S1a: 0, S1b: 0, S2a: 0, S2b: 0, S3: 0, S4: 0.1, Ku3: 0.1, J2: 0.1}
   Noc: {Ku6: 0, Ku1a: 0, Ku1b: 0, Ku1c: 0, Ku1d: 0, Ku2: 0, Ku4a: 0, Ku4b: 0, J4a: 0, J4b: 0, J4c: 0, J4d: 0, J1: 0, J3: 0, S1a: 0, S1b: 0, S2a: 0, S2b: 0, S3: 0, S4: 0, Ku3: 0.3, J2: 0.1}
 moduly_io:
-- {module: R-AUT/IO1, assign: "DO01 Ku1; DO03 Śl1; DO04 Sp1; DO05 PG1; DO06 Sp2; DO07 DIM1.SW1 (S1); DO08 DIM1.SW2 (S2); DO09 DIM2.SW1 (J1); DO10 LZ-S 230 V; DO11 LZ-J 230 V; DO12 DIM3.SW1 (J4); DO13 Ku4; DO15 Wietrzenie HV02; DI01 KL10.k1; DI02 KL11.k1; DI03 KL24.k1; DI04 KL24.k2; DI05 KL25.k1 + KL26.k1; DI06 KL26.k2; DI07 MW5; DI08 CZ3; DI09 CZ4 + KL-Sp.k1; DI10 CZ5; DI11 TK01; DI12 K-OK; DI13 PP-OK; DI14 KL25.k4; DI15 KL25.k2; DI16 KL11.k3; DI17 KL11.k4; DI18 KL24.k5; DI19 KL24.k6; DI20 WIATR (WS02); DI21 KL25.k3; DI22 KT09; DO17 N5 ZAŁ; DO18 N5 KIER; DO19 N6 ZAŁ; DO20 N6 KIER; DO21 N7 ZAŁ; DO22 N7 KIER; DO23 N8 ZAŁ; DO24 N8 KIER; DO25 GN30; DO26 GN84; DO27 GN85", used: DI 22 / DO 24, cap: DI 32 / DO 32, free: DI 10 / DO 8, rev2: false}
+- {module: R-AUT/IO1, assign: "DO01 Ku1; DO03 Śl1; DO04 Sp1; DO05 PG1; DO06 Sp2; DO07 DIM1.SW1 (S1); DO08 DIM1.SW2 (S2); DO09 DIM2.SW1 (J1); DO10 LZ-S 230 V; DO11 LZ-J 230 V; DO12 DIM3.SW1 (J4); DO13 Ku4; DO15 Wietrzenie HV02; DI01 KL10.k1; DI02 KL11.k1; DI03 KL24.k1; DI04 KL24.k2; DI05 KL25.k1 + KL26.k1; DI06 KL26.k2; DI07 MW5; DI08 CZ3; DI09 CZ4 + KL-Sp.k1; DI10 CZ5; DI11 TK01; DI14 KL25.k4; DI15 KL25.k2; DI16 KL11.k3; DI17 KL11.k4; DI18 KL24.k5; DI19 KL24.k6; DI20 WIATR (WS02); DI21 KL25.k3; DI22 KT09; DO17 N5 ZAŁ; DO18 N5 KIER; DO19 N6 ZAŁ; DO20 N6 KIER; DO21 N7 ZAŁ; DO22 N7 KIER; DO23 N8 ZAŁ; DO24 N8 KIER; DO25 GN30; DO26 GN84; DO27 GN85", used: DI 20 / DO 24, cap: DI 32 / DO 32, free: DI 12 / DO 8, rev2: false}
 - {module: R-AUT/PWM1, assign: "CH1-2 J2 → LZ-J; CH3 J3; CH4 Ku3; CH6 Ku2; CH7 Ku6; IN1 KL10.k2; IN2 KL11.k2; IN3 KL25.k1 + KL26.k1; IN4 MW5; IN5 KL25.k2; IN6 KL26.k2", used: CH 6 / IN 6, cap: CH 8 / IN 8, free: CH 2 / IN 2, rev2: false}
 - {module: R-AUT/PWM2, assign: "CH1-2 S3 → LZ-S; CH3-4 S4 → LZ-S; CH5 S5 kominek → LZ-S; IN1 KL24.k3; IN2 KL24.k4", used: CH 5 / IN 2, cap: CH 8 / IN 8, free: CH 3 / IN 6, rev2: false}
 - {module: R-AUT/DIM1, assign: "O1 S1; O2 S2", used: O 2, cap: O 2, free: O 0, rev2: false}
@@ -1158,7 +1171,7 @@ podlaczenia:                # funkcja i sposób podłączenia punktów (uzupełn
   GN19: {funkcja: zmywarka 60, podl: "wtyczka 2P+Z; przewód i wąż przez otwór Ø80 w boku KA-6"}
   GN20: {funkcja: "rezerwa: napęd frontu z segregacją", podl: "wtyczka; gniazdo IP44 na boku szafki KA-4, 31 cm od podejść wody"}
   GN21: {funkcja: piekarnik do zabudowy, podl: wtyczka 2P+Z 16 A za dolną szufladą (12 cm wolne za szufladą NL 500)}
-  GN22: {funkcja: "okap (oświetlenie, sterownik) + zasilanie wentylatora dachowego", podl: "wtyczka w kominie okapu; wentylator: puszka przyłączeniowa, przewód C463"}
+  GN22: {funkcja: "okap, pochłaniacz z filtrem węglowym lub plazmowym", podl: "wtyczka w obudowie okapu"}
   GN23: {funkcja: gniazda blatowe przy płycie, podl: wtyczka}
   GN24: {funkcja: "ekspres Solis, młynek, spieniacz, rezerwa", podl: "wtyczka; osobny obwód"}
   GN25: {funkcja: "gniazda półwyspu od hokerów + USB-C", podl: "wtyczka; przewód w rurze pod posadzką do szafki KC-3"}
@@ -1181,8 +1194,6 @@ podlaczenia:                # funkcja i sposób podłączenia punktów (uzupełn
   Ku3: {kabel: C089, przewod: "YDYp 3×2,5 (24 V DC)", dl_m: 16, od: R-AUT, podl: "24 V PWM z R-AUT (zasilacz LZ2); kabel w ścianie południowej, wyjście za blendą szafki KS, dalej pod blatem"}
   Ku6: {kabel: C461 (nowy), przewod: "YDYp 3×1,5 (24 V DC)", dl_m: 8, od: R-AUT, podl: "24 V PWM z R-AUT; wyjście w ścianie płn. za szafką KK-1, h 240"}
   TP05: {kabel: "—", przewod: "NTC w rurce Ø16", dl_m: "—", od: LS01, obwod: "— (24 V z LS)", rozdz: LS01, xy: [4010, -11170], ster: "→ LS01 wejście FS strefy Z3", funkcja: "czujnik podłogowy strefy LS01.Z3, wymienny", podl: "rurka osłonowa Ø16 z szafki CO01 równolegle do rur, koniec zaślepiony"}
-  KN-1.11: {kabel: C462 (nowy), przewod: "YDYp 4×1,5", dl_m: 12, od: R-AUT, obwod: RA-Q25, rozdz: R-AUT, ster: "przekaźnik prądowy PP-OK (próg 0,15 A na C095) → siłownik; stan → IO1.DI13", funkcja: "przepustnica nawiewu kompensacyjnego, otwarta tylko przy pracującym wentylatorze okapu", podl: "siłownik 230 V ze sprężyną zamykającą; styk NO przekaźnika PP-OK w R-AUT"}
-  W-OK: {kabel: C463 (nowy), przewod: "YDYp 5×1,5", dl_m: 14, od: GN22, obwod: RA-Q25, rozdz: R-AUT, ster: "regulator w okapie; zasilanie przez K-OK", funkcja: "wentylator dachowy okapu 400–600 m³/h", podl: "puszka w poddaszu 2.07, wyłącznik serwisowy przy wentylatorze"}
   KL26: {funkcja: "k1 Gotowanie (przytrzymanie: cała kuchnia wył.), k2 wyłącz kuchnię — przy wyjściu na taras", podl: "styki równolegle z KL25.k1, Cat.6"}
   HA1: {funkcja: "główny tablet Home Assistant: sceny, osłony, jasność, ogrzewanie", podl: "RJ45 PoE; 230 V zakończone w puszce jako rezerwa"}
   GN81: {funkcja: "małe AGD półwyspu: opiekacz, blender", podl: "wtyczka; puszki na ścianie płd., przewód C466 w bruździe"}

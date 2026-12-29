@@ -14,8 +14,8 @@ def scal(y):
     assert set(pokoje)==set(range(1,8))
     y.update(rewizja='PD10', data='2026-12-19', meble={}, wentylacja={}, osie={})
     baza = yaml.safe_load((ROOT/'01_Baza_Domu/budynek.yaml').read_text('utf8'))
-    y['technika'] = {k: v['box'] for k, v in baza['instalacje']['urzadzenia'].items() if v['kond']==1 and 'box' in v}
-    y['kanaly'] = {'OKAP': baza['instalacje']['kanaly']['OKAP']['pkt']}
+    y['technika'] = {k: v['box'] for k, v in baza['instalacje']['urzadzenia'].items() if v['kond']==1 and 'box' in v and v['box'][5]>3230}   # P-326: rozdzielacze Flat 51 leżą pod posadzką, klapy sprawdza technika_t2
+    y['kanaly'] = {}                                # P-324: okap bez kanału
     y['sufity_lokalne'][7] = [0, 0, 0, 0, 9999]     # P-251: pole pod dawny wywiew W-2.07 (H 1640 przy drzwiach) zbędne, zawór jest w ścianie-szafie (P-252)
     y['slup'] = baza['dach']['slupki']['Sd-2'][2]
     y['szyny_sala'] = {'Si1a': [12830, -16650, -11250, 7], 'Si1b': [14050, -16650, -13200, 5]}   # 2.06: jeden długi ciąg od drzwi + równoległy nad ciężarami przy lustrze

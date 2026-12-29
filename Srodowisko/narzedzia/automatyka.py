@@ -40,7 +40,7 @@ def kontrole(m, P, sp):
     for p in inst["punkty"]:                                                   # adresy klawiszy i czujników
         for k, mod, adr in re.findall(r"(?:(k\d)→)?(IO\d|PWM\d)\.(D[IO]\d+|IN\d+)", str(p["ster"])):
             jest = P.get(mod, {}).get(adr, "—")
-            nazwa = {"GN22": "K-OK"}.get(p["id"], p["id"]) + (f".{k}" if k else "")
+            nazwa = p["id"] + (f".{k}" if k else "")
             d(f"{p['id']} {k}".strip(), f"adres {mod}.{adr}", nazwa in jest.split(" + "), f"w module: {jest}")
     for n in inst["napedy"]:
         a, b = re.findall(r"DO\d+", n["ster"])
@@ -227,8 +227,7 @@ script:
     t += wej(sp, "M-IO", 7, "MW5 — obecność przy schodach", "mw5", extra="    device_class: occupancy\n")
     for n, c, l in ((8, "CZ3", ("sl1",)), (9, "CZ4", ("sp1", "sp2")), (10, "CZ5", ("pg1",))):
         t += wej(sp, "M-IO", n, f"{c} — obecność", c.lower(), ob(*l), "[delayed_off: 120s]" if c == "CZ5" else "[delayed_off: 1s]", "    device_class: occupancy\n")
-    t += wej(sp, "M-IO", 11, "TK01 — czopuch kominka < 60 °C", "tk01") + wej(sp, "M-IO", 12, "K-OK — okap zezwolony", "k_ok")
-    t += wej(sp, "M-IO", 13, "PP-OK — okap pracuje, nawiew KN otwarty", "pp_ok", extra="    device_class: running\n")
+    t += wej(sp, "M-IO", 11, "TK01 — czopuch kominka < 60 °C", "tk01")
     t += wej(sp, "M-IO", 14, "KL25.k4 — Wietrzenie 30 min, przytrzymanie: koniec", "kl25_k4", krotko_dlugo("switch.turn_on: wietrzenie\n          - script.execute: koniec_wietrzenia", "switch.turn_off: wietrzenie"))
     t += wej(sp, "M-IO", 15, "KL25.k2 — Nastrój: przytrzymanie ściemnia J1", "kl25_k2", """    on_multi_click:                          # krótko: Ku6 i Ku3 w PWM1, J1 dołącza przez HA (ha_automatyzacje.yaml); lustro na DIM2.SW1 tylko przy przytrzymaniu
       - timing: [ON for at least 0.6s]
@@ -237,8 +236,8 @@ script:
     on_release:
       - switch.turn_off: sw_j1
 """)
-    t += "# Blokada okapu przy paleniu w kominku jest sprzętowa (TK01 NC w szeregu z cewką K-OK); Nawiew KN-1.11 otwiera przekaźnik prądowy PP-OK. DI11–DI13 służą wyłącznie do odczytu stanu.\n"
-    return io(1, p, sp, t, "oświetlenie 1.09–1.14, zasilacze LED, odczyt blokady okapu")
+    t += "# Okap jest pochłaniaczem (P-324), bez blokady i nawiewu kompensacyjnego. Boost rekuperacji przy gotowaniu: KL25.k4. DI11 tylko odczyt stanu kominka.\n"
+    return io(1, p, sp, t, "oświetlenie 1.09–1.14, zasilacze LED, wietrzenie")
 
 
 def io2(m, P, sp):

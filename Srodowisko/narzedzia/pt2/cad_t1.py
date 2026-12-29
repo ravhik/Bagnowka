@@ -12,7 +12,7 @@ from kontrola_rysunkow import sprawdz
 S=20
 pr=yaml.safe_load((ROOT/'Srodowisko/dane/projekt.yaml').read_text('utf8'))
 pr['projekt'].update(rewizja='T1B',data='2026-12-26')
-DATA={'IE-1.14':'2026-12-28','IE2-1.14':'2026-12-28'}      # P-279, P-280
+DATA={'F-1.14':'2026-12-29','IS-1.14':'2026-12-29','IE-1.14':'2026-12-29','IE2-1.14':'2026-12-28'}      # P-279, P-280
 S1=yaml.safe_load((ROOT/'01_Baza_Domu/instalacje/pion_s1.yaml').read_text('utf8'))['podejscia']
 PION=BUILD['instalacje']['piony']['S1']['rury']
 GARAZ=('CO01','LS01')   # rozdzielacz i listwa CO01 są w 1.15 pod O11 (P-193)
@@ -151,7 +151,7 @@ def plan(x,y,off=0,mode='f'):
     if mode in ('f','e','s'):
         u,v=WM['xy']
         circ(u+off,v,82,'S-WENTYLACJA')
-        tx(u+317 if mode=='s' else u-35,v-216 if mode=='s' else v-190,'W / 30',1.9)
+        tx(u-250 if mode=='s' else u-35,v+150 if mode=='s' else v-190,'W / 30',1.9)
     if mode=='e':
         for k,p in P.items():
             if p[0]=='1.14' and k!='CAM06' and k not in GARAZ:point(k,off)
@@ -384,7 +384,7 @@ def sanitary():
         ('M1','Zejście magistrali CO01')]],2.72,2.7)
     paragraph(31,154,'D1–D3   /   9,97 kW z garażem przy −22°C. PC klasy 12 kW. Do potwierdzenia obwiednia mocy i ograniczenie po TRT / EED. Sprawdzenie rocznego poboru i ciśnień przed odwiertami.')
     paragraph(31,117,'Chłodzenie przez wymiennik, izolacja paroszczelna. Minimum 18°C i 2 K powyżej najwyższego punktu rosy. Zanik RH lub zasilania odcina chłód sprzętowo. Z4 garażu bez chłodu.')
-    paragraph(31,80,'W-114   /   wywiew 30 m³/h, 51×132 w EPS piętra do 2.07. TR-114 • osobny transfer z H03 w 2.01, po akceptacji WK i IS. Bez zmian D3. Wywiew nie pokrywa zysków IT.')
+    paragraph(31,80,'W-114   /   wywiew 30 m³/h, zawór w ścianie od spiżarni H 2690, rura Ø100 pod jej sufitem. TR-114 • kratka pęczniejąca EI 30 w tej samej ścianie, H 300, 110 cm². Bez zmian D3. Wywiew nie pokrywa zysków IT.')
     title(301,316,'05    Rzędne osi   /   poziome odcinki')
     rows=[]
     for k,(z,d,path) in C['trasy'].items():
@@ -393,7 +393,7 @@ def sanitary():
         rows.append((k,z,d,f'{LineString(path).length/1000:.2f}'))
     y=table(301,303,[('Trasa',65),('Oś Z mm',56),('Pas mm',58),('Rzut m',69)],rows,2.55,2.05)
     print('IS trasy',y)
-    paragraph(301,126,'Z / P • zasilanie i powrót, czerwony i niebieski. DZ • solanka. ZM-W • woda za zmiękczaczem. SKR • 2% od +2150 do +2134. KB • kolektor WK-01. Zieleń • W-114. TR • wariant 30 m³/h. Kółka oznaczają piony. Długości tabeli tylko w poziomie.')
+    paragraph(301,126,'Z / P • zasilanie i powrót, czerwony i niebieski. DZ • solanka. ZM-W • woda za zmiękczaczem. SKR • 2% od +2150 do +2134. KB • kolektor WK-01. Zieleń • W-114. TR • kratka EI 30. Kółka oznaczają piony. Długości tabeli tylko w poziomie.')
     paragraph(301,91,'WP2 DN50 • oś 2000 / −8600. KB DN110 ze spadkiem 2%, oś podana na wejściu orientacyjnie. Skropliny i popłuczyny przez widoczne przerwy. ZS1 na panelu przy +500.')
     title(571,316,'06    Rozdzielacze i pion S1')
     table(571,303,[('Obieg',34),('Przewód',62),('Oś Z mm',36),('Dokąd',116)],

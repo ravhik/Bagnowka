@@ -77,7 +77,7 @@ AGD-OKAP-60:
   odst: {nad_plyta: 650}
   uzyt: [[-300, -800, -650, 300, 0, 0]]
   serw: [[-300, -900, 0, 300, 0, 1240]]
-  przyl: [{typ: "230V", opis: "przez stycznik K-OK"}, {typ: "kanał Ø150"}]
+  przyl: [{typ: "230V", opis: "gniazdo GN22; pochłaniacz bez kanału (P-324)"}]
   uwagi: "z = 0 na spodzie okapu (+1,56). Minimalna odległość od płyty wg DTR wybranego modelu."
 AGD-CHLOD-60:
   nazwa: "Chłodziarka bez zamrażalnika 60, wolnostojąca"
@@ -373,7 +373,7 @@ AGD-OKAP-BOX:
   odst: {nad_plyta: 650}
   uzyt: [[-300, -800, -650, 300, 0, 0]]
   serw: [[-400, -900, 0, 400, 0, 1240]]
-  przyl: [{typ: "230V", opis: "przez stycznik K-OK"}, {typ: "kanał Ø150"}]
+  przyl: [{typ: "230V", opis: "gniazdo GN22; pochłaniacz bez kanału (P-324)"}]
   uwagi: "z = 0 na spodzie okapu (+1,56). Dostęp do filtrów i kanału od dołu po wyjęciu wkładu."
 OSW-TUBA-140: {nazwa: "Smukła lampa wisząca liniowa 140 cm, Ø 32", kat: oswietlenie, producent: "—", model: "nie wybrany", wym: [1400, 32, 34], wer: projekt, zrodlo: ["P3 §8"], ifc: [IfcLightFixture, USERDEFINED], mont: wolny, uzyt: [[-700, -150, -600, 700, 150, 0]], serw: [[-700, -300, -300, 700, 300, 60]], foto: {lm: 2300, kat: 100, cct: 3000, cri: 90}, przyl: [{typ: "24V"}]}
 OSW-TUBA-130: {nazwa: "Smukła lampa wisząca liniowa 130 cm, Ø 32", kat: oswietlenie, producent: "—", model: "nie wybrany", wym: [1300, 32, 34], wer: projekt, zrodlo: ["P3 §8"], ifc: [IfcLightFixture, USERDEFINED], mont: wolny, uzyt: [[-650, -150, -600, 650, 150, 0]], serw: [[-650, -300, -300, 650, 300, 60]], foto: {lm: 2100, kat: 100, cct: 3000, cri: 90}, przyl: [{typ: "24V"}]}

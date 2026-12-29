@@ -26,3 +26,8 @@
 ## Alarm i czujniki · 28.12.2026
 
 - Jeden manipulator w domu: MAN02 usunięty (P-293). Centrala: 8 INT-E, 3 INT-IORS, moduł LTE, 72 ze 104 linii (P-294, P-298). SW-A 24 porty (P-290).
+
+## Zmiana · 29.12.2026 (P-324, P-327, P-328)
+
+- Wywiew W-1.14 w ścianie od spiżarni, H 2690. Dopływ kratką pęczniejącą EI 30 H 300 zamiast kanału z holu. Model kratki z klasyfikacją do potwierdzenia przed zamówieniem.
+- Drzwi EI 30 bez podcięcia. Stycznika okapu K-OK nie ma.

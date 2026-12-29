@@ -45,7 +45,7 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 | `CO02.04` | CO02 | podlogowe | 100 mm | 72.2 m | 278 W | TAK | TS04 (LS02.Z1) |
 
 ## 4. Wentylacja / Rekuperacja (1 punktów)
-| ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |
+| ID | Rodzaj | Wydatek [m³/h] | Kanały Flat 51 | X, Y [mm] | Uwaga |
 |---|---|---|---|---|---|
 | `N-1.04` | Nawiew | 60 | 2 szt. | 15150, -4800 | Przed oknem O4, 0,99 m od oprawy G1, strumień na szybę; otwór Ø150 w płycie przed betonowaniem (P-164, IS-1.04) |
 

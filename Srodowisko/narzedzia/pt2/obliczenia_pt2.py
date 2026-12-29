@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Silnik obliczeń inżynierskich, ergonomii, koordynacji i walidacji ESPHome dla Parter PT02:
 - Obliczenia hydrauliczne i cieplne 19 pętli CO01/CO02 + chłodzenie pasywne (punkt rosy)
-- Obliczenia aerodynamiczne rekuperacji Zehnder Q600 (51×132, v [m/s], Δp [Pa]) + kompensacja okapu KN-1.11
+- Obliczenia aerodynamiczne rekuperacji Zehnder Q600 (51×132, v [m/s], Δp [Pa])
 - Weryfikacja spadków i rzędnych kanalizacji WOD-KAN (16 przyborów)
 - Obliczenia elektryczne: bilans faz L1/L2/L3 (stan rev2 vs skorygowany PT02), ΔU% (230V/400V/24V LED), bilans zasilaczy 24V
 - Analityczne obliczenia natężenia oświetlenia (PN-EN 12464-1, metoda sprawności — jawnie NIE DIALux!)
@@ -100,12 +100,7 @@ def calc_ventilation():
         q = float(a['q'])
         n = int(a['rury'])
         L = float(a['trasa_m'])
-        if a['rodzaj'] == 'kompensacja':
-            # Rura Ø160 (A = 0,0201 m²)
-            vel = (q / 3600.0) / (math.pi * 0.08 ** 2)
-            dp = 1.8 * (rho * vel * vel / 2.0)  # czerpnia + przepustnica PP-OK
-            st = 'OK (Z-7: blokada TK01)'
-        else:
+        if True:
             q1 = q / max(1, n)
             vel = (q1 / 3600.0) / A_flat
             # Przybliżona strata liniowa + skrzynka + kolana (~1,5 Pa/m przy v=2 m/s, skalowane v^1.85) + 18 Pa kształtki

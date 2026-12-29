@@ -645,7 +645,7 @@ def build_sanitarne_105():
     r.lam([(wx, wy + 55), (15200, wy + 55)], 'S-WENT-KANAL', zam=False, lineweight=28)
     r.lam([(wx, wy - 55), (15200, wy - 55)], 'S-WENT-KANAL', zam=False, lineweight=28)
     _mtekst(r, 'W-1.05: 60 m³/h (BOOST 100)\n+ czujnik RH05 w pustce GK', (wx + 120, wy + 130), 1.15, sc, 'BL', 'S-WENTYLACJA', gr=True, tlo=True)
-    r.tekst('← dopływ: podcięcie drzwi 10 mm (80 cm²)', (15460, -8850), 1.15, sc, 'MC', 'S-WENTYLACJA', tlo=True, rot=90)
+    r.tekst('← dopływ: podcięcie drzwi 21 mm (170 cm²)', (15460, -8850), 1.15, sc, 'MC', 'S-WENTYLACJA', tlo=True, rot=90)
 
     W = r.wymiary
     W([D.XW_G, 16170, 17070, 17320, D.ZAB_E['x_lico'], D.XE_G], -7180, sc, 'x', -7369, 'mm', strona=1)
@@ -657,7 +657,7 @@ def build_sanitarne_105():
         ('U1A / U1B Corian ZATW.', 'Osie x=16170 i x=17070 (rozstaw 90 cm), podejścia h+55 cm: ZW 16×2, CWU 16×2 + cyrkulacja, odpływ DN40 z syfonem płaskim (wycięcie U w górnych szufladach). Baterie Hansgrohe Talis E 110 stal szczotk.'),
         ('WC1 Geberit + BD1', 'Stelaż Geberit Duofix Sigma 112 w przedściance E (gł. 20 cm — ZERO kucia SZ!), miska Geberit Acanto gładka, DN110 i=2% → K2. Bidetta Hansgrohe BD1 (stal szczotk., y=-9760, h+68).'),
         ('N1 Radaway + Viega', 'Hansgrohe iBox 2 + Raindance S 300 (stal szczotk.) w przedściance E. Odpływ liniowy Viega Advantix Vario 800 (x=17320, DN50, spadek 1,5% w kier. E). Hydroizolacja folia w płynie + taśmy narożne.'),
-        ('W-1.05 + RH05 (BOOST)', 'Anemostat Ø125 (x=16150, y=-9480) w suficie podwieszanym GK (+2,66 m), Q=60 m³/h (BOOST 100 m³/h automatycznie z czujnika wilgoci RH05!), 2×51×132 w pustce sufitu GK → Zehnder Q600.'),
+        ('W-1.05 + RH05 (BOOST)', 'Anemostat Ø125 (x=16150, y=-9602) w suficie podwieszanym GK (+2,66 m), Q=60 m³/h (BOOST 100 m³/h automatycznie z czujnika wilgoci RH05!), 2 × Flat 51 nad stropem → Zehnder Q600.'),
     ]
     r.tabela(
         316, 396,
@@ -670,7 +670,7 @@ def build_sanitarne_105():
         ('S-CO-ZAS', 'Ogrzewanie podłogowe CO02.05 — ślimak T=100 na całej posadzce 5,75 m² (zasilanie / powrót S-CO-POW)', 22, 49),
         ('S-WOD-ZW', 'Instalacja wodna ZW / CWU (S-WOD-CW) + cyrkulacja w przedściance E i ścianie N', 22, 42),
         ('S-KAN', 'Kanalizacja DN40/50/110 (i=2%) → Kolektor K2 + odpływ liniowy Viega 800 (DN50)', 22, 35),
-        ('S-WENTYLACJA', 'Wywiew W-1.05 60/100 m³/h + szybki czujnik wilgoci RH05 w pustce GK (2×51×132)', 22, 28),
+        ('S-WENTYLACJA', 'Wywiew W-1.05 60/100 m³/h + szybki czujnik wilgoci RH05 w pustce GK (2 × Flat 51)', 22, 28),
     ]:
         r.p.add_line((lx, ly + 1.0), (lx + 10, ly + 1.0), dxfattribs={'layer': lay, 'lineweight': 35})
         r.pt(f'[{lay}]  {txt}', lx + 12, ly, 1.65)

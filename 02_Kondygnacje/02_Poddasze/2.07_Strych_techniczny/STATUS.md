@@ -10,11 +10,11 @@
 
 ## Przed realizacją
 
-Sprawdzić szablonem wniesienie Q600. Potwierdzić z konstruktorem kanały na jętkach i dwa przejścia przez dach (K-24, K-25).
+Sprawdzić szablonem wniesienie Q600. Potwierdzić z konstruktorem kanały na jętkach i przejście wyrzutu przez dach (K-24, K-25).
 
 ## Ustalenia
 
-Kanał okapu Ø200 z kuchni przechodzi pod centralą do tunelu w siedzisku holu, dalej pionem nad sufit i na dach (P-202, P-250). Pętla CO03.14 omija przepusty kanałów. Centrala Q600 ERV na ramie H 330, trzy skrzynki ComfoWell 520 z tłumikami (P-244): [IS-12](../Detale_PD11/IS-12.pdf). Czwarta skrzynka NG jest nad sufitem holu (P-247): [IS-13](../Detale_PD11/IS-13.pdf). Rozdzielnica RP1 natynkowa na ścianie SP08, H 430–1530, kable od góry, trasy na [IS-15](../Detale_PD11/IS-15.pdf) (P-253), przed nią stale 1 m wolnego (P-251). Cała rekuperacja za jedną białą ścianą-szafą od podłogi do skosu, zawór wywiewu w panelu, magistrala CO w podłodze (P-252): [IS-14](../Detale_PD11/IS-14.pdf). Filtry wymienia się co 6 miesięcy po otwarciu jednych drzwi. Dostęp serwisowy pod niską połacią. Wywiew przy wejściu na polu technicznym. Filtry od wschodu. Centrala nie ma odpływu skroplin. Bez chłodzenia posadzki.
+Pętla CO03.14 omija cztery klapy 300 × 300 i pas pod centralą (P-326, P-328). Centrala Q600 ERV na ramie H 200, cztery tłumiki w szafie i pięć rozdzielaczy Flat 51 w podłodze (P-324…P-326): [IS-12](../Detale_PD11/IS-12.pdf). Skrzynka NG dla poddasza jest nad sufitem holu (P-247): [IS-13](../Detale_PD11/IS-13.pdf). Rozdzielnica RP1 natynkowa na ścianie SP08, H 430–1530, kable od góry, trasy na [IS-15](../Detale_PD11/IS-15.pdf) (P-253), przed nią stale 1 m wolnego (P-251). Cała rekuperacja za jedną białą ścianą-szafą od podłogi do skosu, zawór wywiewu w panelu, magistrala CO w podłodze (P-252): [IS-14](../Detale_PD11/IS-14.pdf). Filtry wymienia się co 6 miesięcy po otwarciu jednych drzwi. Dostęp serwisowy pod niską połacią. Wywiew przy wejściu na polu technicznym. Filtry od wschodu. Centrala nie ma odpływu skroplin. Bez chłodzenia posadzki.
 
 Instalacje sanitarne: CO03 na 13 obwodów w szafce 1000 × 500 × 150 na SP10 (P-245): [IS-08](../Detale_PD11/IS-08.pdf). Strefa LS03.Z7 z czujnikiem TS18, tylko grzanie (P-246). Bez chłodzenia posadzki.
 
@@ -37,3 +37,8 @@ Instalacje sanitarne: CO03 na 13 obwodów w szafce 1000 × 500 × 150 na SP10 (P
 
 - Zestaw strefowy `LS03` nad szafką `CO03`: moduł NTC, zasilacz 24 V i zaciski. Strefami steruje `RP1/IO2.DO17–23`, kabel `C299-S`. Zmieniony arkusz: `IE-2.07`.
 - W RP1 moduł SATEL INT-IORS dla czujników poddasza (P-298).
+
+## Zmiana · 29.12.2026 (P-324…P-330)
+
+- Klapy rewizyjne w posadzce i przesunięte trzecie pole regału G03 zaakceptował inwestor. Klap nie zastawiać.
+- Hałasu w pokojach w dB nie policzono, zmierzyć przy uruchomieniu.

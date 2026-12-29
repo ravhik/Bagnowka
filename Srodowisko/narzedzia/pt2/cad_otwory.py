@@ -44,8 +44,6 @@ def otwory():
     kolo = lambda x, y, d: Point(x, y).buffer(d / 2)
     x0, y0, x1, y1 = INS["piony"]["S1"]["obudowa"]
     a("S1", "pion ogrzewania i wody, kable", f"{x1 - x0} × {y1 - y0}", (x0 + x1) / 2, (y0 + y1) / 2, box(x0, y0, x1, y1), "strop", "K-01")
-    x, y, _ = INS["kanaly"]["OKAP"]["pkt"][0]
-    a("S2", "okap kuchenny", "Ø220", x, y, kolo(x, y, 220), "strop", "K-02")
     a("S3", "zsyp prania", "Ø300", 11920, -6760, kolo(11920, -6760, 300), "strop", "K-03")
     for i, k in enumerate(("W3", "W2"), 4):
         s = kl["trasy"][k]["strop"]
@@ -54,22 +52,23 @@ def otwory():
     a("S6", "pion kanalizacji KS1, rura Ø110", "Ø160*", x, y, kolo(x, y, 160), "strop", "K-20")
     x0, y0, x1, y1 = BUD["dach"]["komin"]["rdzen"][0]
     a("S7", "komin kominka, wymiar po wyborze systemu", "do ustalenia", (x0 + x1) / 2, (y0 + y1) / 2, box(x0, y0, x1, y1), "strop", "K-21")
-    for i, k in enumerate((k for k in we if k != "KN-1.11"), 8):
-        a(f"S{i}", f"zawór wentylacji {k}", "Ø150" if k == "N-1.04" else "Ø150*", *we[k]["xy"], kolo(*we[k]["xy"], 150), "strop", "K-05")
-    for k, q in C.OTWORY_RPRAL.items():
-        a(f"S{sum(p[6] == 'strop' for p in o) + 1}", f"kable z rozdzielnicy RPral, {k}", "100 × 150", (q[0] + q[2]) / 2, (q[1] + q[3]) / 2, box(*q), "strop", "K-23")
+    nowe = [k for k in we if k.endswith("b")]                                   # P-327: drugie zawory dostają numery od S23, żeby stare się nie przesunęły
+    nr = {k: f"S{i}" for i, k in [*enumerate((k for k in we if k not in nowe), 8), *enumerate(nowe, 23)]}
+    for k in sorted(we, key=lambda q: int(nr[q][1:])):
+        p = we[k].get("strop", we[k]["xy"])                                      # W-1.14: otwór nad garażem, zawór pod stropem dalej (P-327)
+        a(nr[k], f"zawór wentylacji {k}", "Ø150" if k == "N-1.04" else "Ø150*", *p, kolo(*p, 150), "strop", "K-05")
+    for i, (k, q) in enumerate(C.OTWORY_RPRAL.items(), 21):
+        a(f"S{i}", f"kable z rozdzielnicy RPral, {k}", "100 × 150", (q[0] + q[2]) / 2, (q[1] + q[3]) / 2, box(*q), "strop", "K-23")
     r = AR["otwory"]["O11"]["rect"]
     m = (r[0] + r[2]) / 2
     a("M1", "rury podłogówki pod oknem O11", "700 × 250", m, (r[1] + r[3]) / 2, box(m - 350, r[1], m + 350, r[3]), "SW01, od wieńca fundamentowego", "K-06")
     r = AR["otwory"]["D4"]["rect"]
     a("M2", "drzwi spiżarni D4, wymiar z PB", "800 × 2220", (r[0] + r[2]) / 2, (r[1] + r[3]) / 2, box(*r), "ścianka 12 cm", "K-07")
-    x, y = we["KN-1.11"]["xy"]
-    a("M4", "nawiew przy okapie, oś +2,45", "Ø180", 2500, y, box(2380, y - 90, 2620, y + 90), "ściana zachodnia", "K-12")
     for i, (k, v) in enumerate(kl["otwory"].items(), 1):
         x, y = v["xy"]
         a(f"P{i}", f"klimatyzacja {v['dla']}, oś +{v['z'] / 1000:.2f}".replace(".", ","), f"Ø{v['d']}", x, y, box(x - 120, y - v["d"] / 2, x + 120, y + v["d"] / 2) if k != "SP06" else box(x - 90, y - v["d"] / 2, x + 90, y + v["d"] / 2), "ściana poddasza " + k.split("-")[0], "K-13")
     x, y, z = INS["kanaly"]["CZERP"]["pkt"][0]
-    a("P5", f"czerpnia rekuperacji Ø250, oś +{z / 1000:.2f}".replace(".", ","), "Ø300", 2650, y, box(2530, y - 150, 2770, y + 150), "ściana zach. poddasza", "K-22")
+    a("P5", f"czerpnia rekuperacji, kanał Ø200 z izolacją 50, oś +{z / 1000:.2f}".replace(".", ","), "Ø300", 2650, y, box(2530, y - 150, 2770, y + 150), "ściana zach. poddasza", "K-22")
     return o
 
 
@@ -78,9 +77,9 @@ def tuleje():
     import cad_gabinet_inst as G
     P = json.loads((C.BAZA / "punkty_parter_baza.json").read_text("utf8"))["punkty"]
     t = [(f"1.04 {n}", round(x), round(y), int(re.sub(r"\D", "", d)), op.split("→")[-1].strip()) for n, x, y, d, op in G.TULEJE if n != "O1"]
-    dy = {"AU02": 60, "J3": 60, "GN84": 60}                                    # AU02: trasy_parter.kabel_bokiem; J3 i GN84: odsunięte od trzpieni T-0.1/8 i T-0.5
+    bok = {"J3": (0, 60), "GN84": (0, 60), **C.trasy()["kabel_bokiem"]}         # obok kanałów Flat 51 (P-325); J3 i GN84: odsunięte od trzpieni T-0.1/8 i T-0.5
     plyta = STROP.difference(box(*BUD["strop_otwor"]))
-    t += [(k, v[2], v[3] + dy.get(k, 0), 32, v[0]) for k, v in sorted(P.items(), key=lambda q: (q[1][0], q[0])) if v[4] >= KAB_MIN and v[0] not in ("1.04", "1.15") and k != "RH05" and plyta.contains(Point(v[2], v[3]))]
+    t += [(k, v[2] + bok.get(k, (0, 0))[0], v[3] + bok.get(k, (0, 0))[1], 32, v[0]) for k, v in sorted(P.items(), key=lambda q: (q[1][0], q[0])) if v[4] >= KAB_MIN and v[0] not in ("1.04", "1.15") and k != "RH05" and plyta.contains(Point(v[2], v[3]))]
     # RH05: kabel przez otwór zaworu W-1.05; J2 i kamery na elewacji leżą poza płytą
     return t
 
@@ -131,7 +130,7 @@ def kontrola():
 
 # ============================================================ arkusze
 def ark(nr, tytul):
-    r = C.Rys("A1", nr, tytul, "1:50   •   osie w mm od osi 1/A, y ujemne na południe   •   rzędne od ±0,00", "Koordynacja — materiał dla konstruktora", "1:50", C.model(*(("8", "2026-12-29") if nr == "OT-1" else ("6",))), stadium="KOORDYNACJA — DO UZGODNIENIA")
+    r = C.Rys("A1", nr, tytul, "1:50   •   osie w mm od osi 1/A, y ujemne na południe   •   rzędne od ±0,00", "Koordynacja — materiał dla konstruktora", "1:50", C.model(*(("9", "2026-12-29") if nr == "OT-1" else ("7", "2026-12-29") if nr == "OT-2" else ("6",))), stadium="KOORDYNACJA — DO UZGODNIENIA")
     r.rzutnia(24, 82, 404, 470, (9050, -8800), SC)
     r.polnoc(412, 538, 6)
     r.podzialka(30, 66, SC, 5)
@@ -204,6 +203,7 @@ def ot1():
     noty(r, yt, [("Oznaczenia", "Czerwone: otwory w stropie. Zielone: otwory w ścianach, M na parterze, P na poddaszu. Przerywane: belki z PW K. Szare pola: trzpienie."),
                  ("Gwiazdka", "Średnica założona, do potwierdzenia przez projektanta sanitarnego. Dla zaworów przyjęto jak w N-1.04: otwór Ø150 pod zawór Ø125."),
                  ("Kable", "S21 i S22 to wyjście kabli z rozdzielnicy w pralni, pod suchą wnęką A14 łazienki 2.03, poza natryskiem. Tuleje Ø32–Ø50 pokazuje OT-2, przejścia rur przez fundamenty OT-3."),
+                 ("Skreślone", "S2 (okap Ø220) i M4 (nawiew przy okapie Ø180): okap pracuje jako pochłaniacz (P-324). Tych otworów nie wykonywać."),
                  ("Ocena A", "Otwór mieści się między prętami #12 co 24 cm (K-20, K-21). Pręty rozsunąć, nie przecinać."),
                  ("Ocena B", "Przy każdej krawędzi 2#12 dołem i górą, 60 cm poza otwór, i 1#12 ukośnie w narożach. Stal zastępuje przecięte pręty."),
                  ("Ocena C", "Otwór w murze lub ściance. Omija trzpienie i wieńce. P5: pas 4–7 cm pod skośnym wieńcem zabetonować razem z wieńcem."),
@@ -232,7 +232,7 @@ def ot2():
     for i in range(3):
         cz = T[i * n:(i + 1) * n]
         dol.append(r.tabela(X + i * 133, 556, kol, [(nr, op if nr.startswith("1.04") else f"pokój {op}", d, round(x), round(y)) for nr, x, y, d, op in cz], 2.0, .6, ("Tuleje, osie w mm", "ciąg dalszy", "ciąg dalszy")[i]))
-    noty(r, min(dol) - 7, [("Zasada", "Kable leżą na stropie w ociepleniu podłogi poddasza. Do lampy, czujki lub głośnika schodzą przez tuleję Ø32 wprost nad punktem."),
+    noty(r, min(dol) - 7, [("Zasada", "Kable leżą na stropie w ociepleniu podłogi poddasza. Do lampy, czujki lub głośnika schodzą przez tuleję Ø32 nad punktem. Tam, gdzie wypada kanał wentylacji, tuleja jest obok, a kabel dochodzi po stropie."),
                            ("Lampy", "Lampy i czujniki są natynkowe, bez puszek w betonie (P-229). Potrzebny jest tylko otwór na kabel. Można go wywiercić po betonowaniu, jeśli konstruktor na to pozwoli (K-05)."),
                            ("Gabinet 1.04", "Tuleje T1–T15 według IE-1.04, razem z zejściami do gniazd i łączników."),
                            ("Czego brakuje", "Zejść kabli do gniazd i łączników w pozostałych pokojach jeszcze nie rozmieszczono. Będą przy ścianach. Garaż ma osobny stropodach, bez tych tulei. Kamery na elewacji i lampa schodów J2 dostają kable przez ścianę."),

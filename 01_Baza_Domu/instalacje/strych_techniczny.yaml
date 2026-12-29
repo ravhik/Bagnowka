@@ -1,34 +1,51 @@
-# Strych techniczny 2.07, kanały nad sufitem poddasza i szafa RP1 (P-242…P-252). Mm; x, y od 1/A (y ujemne na południe), h od gotowej posadzki +3,23.
+# Strych techniczny 2.07, kanały nad sufitem poddasza i szafa RP1 (P-242…P-252, rekuperacja P-324…P-330). Mm; x, y od 1/A (y ujemne na południe), h od gotowej posadzki +3,23.
 # Kontrole i bryły: Srodowisko/narzedzia/pt2/technika_t2.py, test: Srodowisko/testy/test_technika_t2.py.
 zrodla:
   centrala: "Zehnder ComfoAir Q, instrukcja instalatora: 725 × 570 × 850, 50 kg, króćce Ø180 wewn. / Ø200 zewn., 1 m wolnego przed frontem, moc 350 W, z nagrzewnicą wstępną 2620 W / 12,7 A"
   skrzynki: "Zehnder ComfoWell 520, karta 2024: tłumik CW-S 506 × 536 × 232,5; skrzynka CW-D 233 × 536 × 259; płyta CW-M 10 przyłączy; płyta końcowa CW-P 42; zalecane do 400 m³/h"
+  rozdz_flat: "Zehnder ComfoTube Flat 51, karta: rozdzielacz 6 kanałów 990 322 030 — 448 × 438 × 70; 4 kanały 990 322 031 — 299 × 448 × 70; kolano poziome 990 322 012 — 57 × 213 × 250; pokrywa do czyszczenia zdejmowana od góry"
+  tlumiki: "Zehnder ComfoSilence CSI, karta 2023: Ø125 990 318 243 i Ø160 990 318 245 — 197 × 281 × 758, Ø200 990 318 251 — 232 × 350 × 758; Ø200 na wyrzucie: rura tłumiąca Ø200/300 L 1000"
   rozdzielacz: "gabaryt wg Caleffi 668…S1, 13 wyjść: 900 mm, rozstaw 50, belki co 195; szafka 1000 × 500 × 110–150"
   RP1: "Hager univers FWB74S, obudowa natynkowa: 1050 × 1100 × 161, po zamontowaniu 165, 7 rzędów, 4 pola, 336 M, IP44, II klasa"
   serwis_centrali: "Zehnder ComfoAir Q, instrukcja użytkownika 5.5.3 i instalatora 8.3: filtry co 6 miesięcy, wymiennik co 4 lata, 1 m przed frontem"
 centrala:
-  box: [3200, -11715, 330, 3770, -10990, 1180]     # front na wschód, rama h 330 bez kotew: pod centralą przechodzą trzy kanały (P-250)
+  box: [3215, -11715, 200, 3785, -10990, 1050]     # front na wschód, rama h 200 bez kotew: pod centralą przechodzą dwa kanały (P-324)
   wersja: "ERV (wymiennik entalpiczny), nagrzewnica wstępna, orientacja L"
-  nogi: [[3200, -11755], [3730, -11755], [3200, -11030], [3730, -11030]]     # profil 40 × 40, x0, y0
-  krocce: {ETA: [3338, -11580], EHA: [3338, -11125], SUP: [3623, -11580], ODA: [3623, -11125]}   # z rysunku instrukcji, ±10 mm
-  serwis: [3770, -11715, 4770, -10947]             # 1 m przed frontem, filtry i wymiennik
+  nogi: [[3215, -11735], [3745, -11735], [3215, -11030], [3745, -11030]]     # profil 40 × 40, x0, y0
+  krocce: {ETA: [3353, -11580], EHA: [3353, -11125], SUP: [3638, -11580], ODA: [3638, -11125]}   # z rysunku instrukcji, ±10 mm
+  serwis: [3785, -11715, 4785, -10947]             # 1 m przed frontem, filtry i wymiennik
   moc_W: 2620
   prad_A: 12.7
-# Zestawy ComfoWell 520. pion — tłumik nad skrzynką; poziom — tłumik i skrzynki w osi x.
+# Rozdzielacze ComfoTube Flat 51 leżą na stropie, w grubości podłogi strychu (P-326). klapa — otwór 300 × 300 w posadzce nad pokrywą do czyszczenia; E1 jest pod pokładem ściany-szafy.
+# przejscie — kształtka stalowa Ø160 / 320 × 69 (gabinet i sypialnia Ø125 / 160 × 69) na wymiar; doplyw — płaski kanał od kształtki do rozdzielacza: oś, szerokość, [h dołu, h góry].
+# Ciche pokoje (1.04, 1.07) mają własne rozdzielacze i tłumiki, osobno od salonu i jadalni.
 skrzynki:
-  WP: {uklad: pion, box: [3021, -12110, 0, 3557, -11850, 809], q: 210, plaskie: 9, okragle: 0, obsluguje: [W-1.01, W-1.11, W-1.12, W-1.13, W-1.14], opis: "wywiew parteru, część północna"}
-  NP: {uklad: pion, box: [3574, -12110, 0, 4110, -11850, 809], q: 300, plaskie: 10, okragle: 0, obsluguje: [N-1.04, N-1.07, N-1.09, N-1.10], opis: "nawiew parteru"}
-  WG: {uklad: poziom, box: [2800, -12966, 0, 3866, -12430, 290], q: 190, plaskie: 7, okragle: 1, obsluguje: [W-1.03, W-1.05, W-1.06, W-1.08, W-2.07], opis: "wywiew parteru, część wschodnia, i strychu"}
+  E1: {uklad: flat51, box: [3271, -12100, -230, 3709, -11662, -160], q: 170, plaskie: 6, okragle: 0, wyjsc: 6, obsluguje: [W-1.14, W-1.13, W-1.12, W-1.01, W-1.03], przejscie: [3330, -12270, -230, 3650, -12100, 60], opis: "wywiew: kotłownia, spiżarnia, garderoba 1.12, wiatrołap, pralnia"}
+  E2: {uklad: flat51, box: [4591, -12190, -230, 5029, -11742, -160], q: 200, plaskie: 6, okragle: 0, wyjsc: 6, obsluguje: [W-1.11, W-1.11b, W-1.05, W-1.06, W-1.08], klapa: [4660, -12116, 4960, -11816], przejscie: [3655, -12200, -158, 3820, -11880, 60], doplyw: {os: [[3820, -12040], [4120, -12040], [4540, -11966], [4591, -11966]], szer: 320, h: [-158, -89]}, opis: "wywiew: kuchnia, łazienka 1.05, garderoba 1.06, WC"}
+  M04: {uklad: flat51, box: [4160, -11794, -158, 4459, -11346, -88], q: 60, plaskie: 2, okragle: 0, wyjsc: 4, obsluguje: [N-1.04], klapa: [4160, -11720, 4460, -11420], przejscie: [3933, -11878, -158, 4093, -11765, 20], doplyw: {os: [[4013, -11765], [4013, -11570], [4160, -11570]], szer: 160, h: [-158, -89]}, opis: "nawiew: tylko gabinet"}
+  M07: {uklad: flat51, box: [6220, -12634, -230, 6519, -12186, -160], q: 60, plaskie: 2, okragle: 0, wyjsc: 4, obsluguje: [N-1.07], klapa: [6220, -12560, 6520, -12260], przejscie: [3750, -12708, -230, 3905, -12532, 20], doplyw: {os: [[3905, -12612], [5690, -12612], [6170, -12410], [6220, -12410]], szer: 160, h: [-230, -161]}, opis: "nawiew: tylko sypialnia"}
+  S2: {uklad: flat51, box: [7300, -12994, -230, 7738, -12546, -160], q: 180, plaskie: 4, okragle: 0, wyjsc: 6, obsluguje: [N-1.09, N-1.09b, N-1.10, N-1.10b], klapa: [7369, -12920, 7669, -12620], przejscie: [3535, -13030, -230, 3700, -12710, 60], doplyw: {os: [[3700, -12870], [6700, -12870], [7200, -12770], [7300, -12770]], szer: 320, h: [-230, -161]}, opis: "nawiew: salon i jadalnia"}
   NG: {uklad: kalenica, box: [9850, -8602, 2702, 10657, -8369, 3238], q: 205, plaskie: 0, okragle: 9, obsluguje: [N-2.02, N-2.04, N-2.05, N-2.06, N-2.03S], opis: "nawiew poddasza i sauny, pod kalenicą na podeście OSB na jętkach"}
-# Kanały (r zewn. z izolacją). Punkty [x, y, h]. Z 2.07 nisko przez SP08, tunelem przy podłodze pod oknem O8 (wierzch 340, siedzisko H03) i pionem SP12a nad jętki (P-250). Nic nie leży w ociepleniu połaci.
+# Kanały (r zewn. z izolacją). Punkty [x, y, h]. laczy — z czym kanał ma się stykać (trójnik, tłumik, urządzenie). Z 2.07 nisko przez SP08, tunelem przy podłodze pod oknem O8 (wierzch 340, siedzisko H03) i pionem SP12a nad jętki (P-250). Nic nie leży w ociepleniu połaci.
 kanaly:
-  ODA: {d: 200, iz: 25, q: 505, pkt: [[3623, -11125, 1180], [3623, -11125, 1620], [2935, -11125, 1620], [2935, -11620, 1407], [2935, -12000, 920], [2300, -12000, 920]], opis: "czerpnia ścienna, izolacja paroszczelna"}
-  EHA: {d: 200, iz: 25, q: 505, pkt: [[3338, -11125, 1180], [3338, -11125, 1320], [2915, -11125, 1320], [2915, -11125, 157], [2915, -8755, 135], [2915, -8755, 2825], [2915, -9165, 2825], [5430, -9165, 2825], [5430, -9165, 4320]], opis: "wyrzut: tunel pod oknem, pion SP12a, nad jętki, dach; izolacja paroszczelna, spadek 1 % do odskraplacza pod pionem, skropliny Ø25 otworem S1 do 1.14"}
-  OKAP: {d: 200, iz: 5, q: 400, pkt: [[2910, -12270, -220], [2910, -12270, 115], [2895, -12160, 115], [2895, -11595, 115], [3603, -11595, 115], [3603, -8775, 137], [3603, -8775, 2825], [3603, -8890, 2825], [6330, -8890, 2825], [6330, -8890, 4320]], opis: "okap kuchni: tunel, pion SP12a, dach; wentylator na dachu, rewizja: korek trójnika X 3603 za drzwiami centrali"}
-  ETA: {d: 200, iz: 0, q: 505, pkt: [[3338, -11580, 1180], [3338, -11580, 1350], [3338, -11780, 1330], [3273, -11980, 1000], [3273, -12270, 1000], [3996, -12270, 1000], [3996, -12270, 200], [3996, -12698, 200], [3866, -12698, 200]], opis: "wywiew: trójnik ETA-P, trójnik nad WP, dalej do WG"}
-  SUP: {d: 200, iz: 0, q: 505, pkt: [[3623, -11580, 1180], [3623, -11580, 1350], [3623, -11780, 1330], [3700, -11980, 1225], [3842, -11980, 1100], [3842, -11980, 809]], opis: "nawiew: trójnik SUP-P, dalej do NP"}
-  SUP-P: {d: 160, iz: 0, q: 205, pkt: [[3623, -11580, 1275], [3623, -11365, 1275], [2953, -11365, 1275], [2953, -11365, 90], [3404, -11365, 90], [3404, -8659, 90], [3441, -8659, 110], [3441, -8659, 2790], [3441, -8080, 2790], [7300, -8080, 2790], [7700, -8720, 2790], [9300, -8720, 2790], [9650, -8485, 2970], [9850, -8485, 2970]], opis: "nawiew poddasza do skrzynki NG"}
-  ETA-P: {d: 125, iz: 0, q: 105, pkt: [[3338, -11580, 1260], [3117, -11580, 1260], [3117, -11580, 900], [3117, -11365, 900], [3117, -11365, 247], [3117, -8642, 247], [3117, -8642, 320], [3108, -8642, 420], [3108, -8642, 2960], [3108, -7880, 2960], [3450, -7880, 2790], [10950, -7880, 2790], [10950, -7410, 2600], [10950, -7410, 2510]], opis: "wywiew łazienki 2.03 i sauny, tłumik Ø125 L 1000 przy X 6000–7000"}
+  ODA: {d: 200, iz: 50, q: 505, pkt: [[3638, -11125, 1050], [3638, -11125, 1455], [3465, -11450, 1455], [3090, -11450, 1455], [2850, -11450, 1250], [2300, -11450, 1235]], laczy: [AHU], opis: "czerpnia ścienna, izolacja paroszczelna 50; przy króćcach wspólny blok 85 z wyrzutem"}
+  EHA: {d: 200, iz: 40, q: 505, pkt: [[3353, -11125, 1050], [3353, -11125, 1250], [2951, -11125, 1250], [2951, -11125, 165], [2951, -8729, 141], [2951, -8729, 2846], [3230, -8900, 2846], [6418, -8900, 2846], [6418, -8230, 2846], [6418, -8230, 4400]], laczy: [TL-EHA, AHU], opis: "wyrzut: tunel pod oknem, pion SP12a, nad jętki, połać północna; izolacja paroszczelna 40, spadek 1 % do odskraplacza pod pionem, skropliny Ø25 otworem S1 do 1.14"}
+  SUP: {d: 200, iz: 0, q: 505, pkt: [[3638, -11580, 1050], [3638, -11580, 1150], [3638, -11780, 1150]], laczy: [SUP-P, N-S2, N-M07, N-M04, TL-S2, AHU], opis: "nawiew: trójnik SUP-P, dalej rozgałęzienie na trzy tłumiki"}
+  N-S2: {d: 160, iz: 0, q: 180, pkt: [[3638, -11780, 1150], [3620, -11935, 1150], [3620, -12870, 610], [3620, -12870, 0]], laczy: [TL-S2, N-M07, N-M04, S2], opis: "salon i jadalnia, tłumik po skosie"}
+  N-M07: {d: 125, iz: 0, q: 60, pkt: [[3638, -11780, 1150], [3830, -11780, 1150], [3830, -11895, 1150], [3830, -12643, 718], [3830, -12643, 0]], laczy: [TL-M07, N-M04, TL-S2, M07], opis: "sypialnia, tłumik po skosie"}
+  N-M04: {d: 125, iz: 0, q: 60, pkt: [[3830, -11780, 1150], [4010, -11780, 1150], [4010, -11895, 1150], [4010, -12845, 602], [4010, -12845, 160], [4010, -11830, 160], [4010, -11830, 0]], laczy: [TL-M04, M04], opis: "gabinet, tłumik poziomo przy pokładzie za frontem"}
+  ETA: {d: 200, iz: 0, q: 505, pkt: [[3353, -11580, 1050], [3353, -11580, 1150], [3349, -11880, 1150], [3349, -12700, 677], [3349, -12700, 350], [3400, -12200, 350]], laczy: [ETA-P, TL-ETA, W-E1, W-E2, W-2.07, AHU], opis: "wywiew: trójnik ETA-P, tłumik po skosie, kolektor do E1 i E2"}
+  W-E1: {d: 160, iz: 0, q: 170, pkt: [[3400, -12200, 350], [3400, -12200, 0]], laczy: [W-E2, W-2.07, E1], opis: "pion do E1"}
+  W-E2: {d: 160, iz: 0, q: 200, pkt: [[3400, -12200, 350], [3737, -12050, 350], [3737, -12050, 0]], laczy: [W-2.07, E2], opis: "pion do E2"}
+  SUP-P: {d: 160, iz: 0, q: 205, pkt: [[3638, -11580, 1150], [3638, -11380, 1150], [3105, -11380, 1150], [3105, -11365, 95], [3446, -11365, 95], [3446, -8659, 95], [3446, -8659, 2790], [3446, -7975, 2790], [6900, -7975, 2790], [7250, -8080, 2790], [7400, -8080, 2790], [7700, -8720, 2790], [9300, -8720, 2790], [9650, -8485, 2970], [9850, -8485, 2970]], laczy: [NG], opis: "nawiew poddasza do skrzynki NG"}
+  ETA-P: {d: 125, iz: 0, q: 105, pkt: [[3353, -11580, 1150], [3117, -11580, 1150], [3117, -11580, 100], [3612, -11580, 100], [3612, -8642, 100], [3612, -8642, 2960], [3612, -7812, 2960], [3850, -7812, 2790], [6900, -7812, 2790], [7250, -7880, 2790], [10950, -7880, 2790], [10950, -7410, 2600], [10950, -7410, 2510]], laczy: [], opis: "wywiew łazienki 2.03 i sauny, tłumik Ø125 L 1000 przy X 8000–9000"}
+# Tłumiki: oś [początek, koniec], przekrój [szerokość w x, wysokość]; na spadku 30° równolegle do skosu. EHA jest nad sufitem holu.
+tlumiki:
+  TL-S2: {os: [[3620, -11980, 1124], [3620, -12636, 745]], przekroj: [197, 281], model: "CSI Ø160"}
+  TL-M07: {os: [[3830, -11925, 1133], [3830, -12581, 754]], przekroj: [197, 281], model: "CSI Ø125"}
+  TL-M04: {os: [[4010, -11960, 160], [4010, -12718, 160]], przekroj: [197, 281], model: "CSI Ø125"}
+  TL-ETA: {os: [[3349, -11935, 1118], [3349, -12591, 739]], przekroj: [232, 350], model: "CSI Ø200"}
+  TL-EHA: {os: [[4300, -8900, 2846], [5300, -8900, 2846]], przekroj: [300, 300], model: "rura tłumiąca Ø200/300 L 1000"}
 # Rury elastyczne Ø90 od skrzynki NG i trójnik sauny. Każda rura osobno; skrajne punkty nad zaworem.
 rury90:
   N-2.02: [[[10470, -8369, 2970], [10470, -7950, 2950], [10470, -7820, 2930], [10470, -7690, 2760], [10300, -7690, 2740], [4310, -7690, 2740], [4310, -7590, 2600], [4310, -7590, 2510]],
@@ -41,13 +58,13 @@ rury90:
   N-2.06: [[[10585, -8369, 3172], [10585, -8250, 3172], [12300, -8250, 3172], [13000, -8020, 2930], [13760, -8020, 2930], [13760, -8700, 2740], [13760, -12900, 2740], [13400, -13500, 2740], [13400, -13900, 2740], [13400, -13900, 2665]],
            [[10585, -8369, 3070], [10585, -8250, 3070], [12300, -8250, 3070], [13000, -8020, 2835], [13860, -8020, 2835], [13860, -8700, 2740], [13860, -13000, 2740], [13500, -13600, 2740], [13500, -13900, 2740], [13500, -13900, 2665]]]
   W-2.03S: [[[9430, -7880, 2790], [9430, -7960, 2600], [9430, -8145, 2600], [9430, -8145, 2440], [9470, -8145, 2300], [9470, -8145, 315], [9550, -8145, 315]]]
-  W-2.07: [[[3188, -12690, 290], [3188, -12690, 640], [3400, -12620, 720], [4100, -12620, 720]]]
+  W-2.07: [[[3400, -12300, 430], [3400, -12300, 540], [4100, -12300, 540]]]
 # Zawory na końcu rury, nie w suficie: [x, y, h].
-zawory_boczne: {W-2.07: [4136, -12620, 720]}
+zawory_boczne: {W-2.07: [4136, -12300, 540]}
 nad_sufitem:
   jetki: {b: 180, h: [2500, 2690], y: [-10689, -6282]}   # 2 × 50 × 180 przy krokwi 80, osie i długość wg K-4 (P-318)
   klapa: [10566, -9280, 11016, -8600]                    # 450 × 680 w suficie holu, między jętkami X 10467 i 11115, tuż przy skrzynce NG (P-318)
-  tunel: {x: [2785, 3715], y: [-10797, -8885], wierzch: 340, plyta: 22}     # siedzisko H03, wierzch równo z parapetem O8, stała zabudowa
+  tunel: {x: [2785, 3715], y: [-10797, -8885], wierzch: 340, plyta: 18, bez_paneli: 20}     # siedzisko H03, wierzch równo z parapetem O8, stała zabudowa; pod siedziskiem bez paneli podłogowych, kanały mają 20 więcej (P-324)
   pion: {x: [2785, 3713], y: [-8885, -8574]}             # wnętrze SP12a, od posadzki do sufitu
   sciany_h: {SP01: 2600}                                 # wierzch wieńca +5,83; pozostałe ściany nośne do połaci
   wyrzutnie: {min_od_krawedzi: 3000, krawedzie: "zachodnia X 2310 nad O8, południowa Y −13510 nad O6 i O7, północna Y −3460"}

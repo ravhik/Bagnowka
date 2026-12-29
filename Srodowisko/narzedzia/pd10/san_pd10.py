@@ -43,7 +43,7 @@ def trasy():
     import technika_t2 as T2                       # P-247: kanały 3D z jednego pliku
     for k in [*T2.T['rury90'],'W-2.03']:
         yield k,'S-WENT-KANAL',LineString(T2.os_galezi(k))
-    for k in ('OKAP','EHA','SUP-P','ETA-P'):
+    for k in ('EHA','SUP-P','ETA-P'):
         yield k,'S-WENT-KANAL',LineString([q[:2] for q in T2.T['kanaly'][k]['pkt']])
     for k,xy in SYSTEM['woda'].items():
         l=LineString(xy)

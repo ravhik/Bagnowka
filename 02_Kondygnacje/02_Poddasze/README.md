@@ -6,7 +6,7 @@
 
 - Okna O8 i O9 mają stałe dolne pole do H 900 (P-196).
 - Rozdzielnica RP1 wisi natynkowo w strychu 2.07, od holu gładka ściana (P-251): [IS-08](Detale_PD11/IS-08.pdf).
-- Centrala Q600, trzy skrzynki i kanały na strychu (P-244): [IS-12](Detale_PD11/IS-12.pdf).
+- Centrala Q600, tłumiki i rozdzielacze Flat 51 w podłodze strychu (P-324…P-327): [IS-12](Detale_PD11/IS-12.pdf).
 - Kanały na poddasze i na dach idą tunelem w siedzisku pod oknem holu, pionem w rogu i nad sufitem pod kalenicą, nic nie leży w skosie (P-250): [IS-13](Detale_PD11/IS-13.pdf).
 - Podłogówka do pokoi idzie przez drzwi strychu i siłowni, na południe siłowni tunelem obok nadciągu (P-249).
 - Przy oknie w holu siedzisko od ściany do pionu, bez kinkietów i szuflad (P-250, P-263).
@@ -36,7 +36,7 @@ Wprowadzono numerację z PB A02 i bazy domu. Poprzednie nazwy katalogów przypis
 | PD10-04 | [2.04 LEGO i samochody](2.04_Pokoj_dziecka_2/STATUS.md) | 10–12 | 19 | 8 | Tapeta z Lamborghini, szafa w całej wnęce, czarna witryna IKEA, biała szafa trzysegmentowa, poducha przy oknie, tapicerowane oparcia (P-256…P-259), bez O10c według P-110 |
 | PD10-05 | [2.05 Zabawa](2.05_Pokoj_dziecka_3/STATUS.md) | 13–15 | 18 | 7 | Słup pozostaje według K-4, skorygowana zabudowa i nawiew poza skosem |
 | PD10-06 | [2.06 Siłownia i gry](2.06_Silownia/STATUS.md) | 16–18 | 23 | 13 | Wariant P-144, wyciąg mechaniczny, wolna strefa za pasem i klimatyzator nad lustrem |
-| PD10-07 | [2.07 Strych](2.07_Strych_techniczny/STATUS.md) | 19–21 | 17 | 2 | Centrala Q600 z trzema skrzynkami, czwarta nad holem, CO03 w szafce, regał G03 na trzy pola |
+| PD10-07 | [2.07 Strych](2.07_Strych_techniczny/STATUS.md) | 19–21 | 17 | 2 | Centrala Q600 z rozdzielaczami w podłodze, skrzynka NG nad holem, CO03 w szafce, regał G03 na trzy pola |
 
 W każdym katalogu znajdują się źródłowy `pokoj.yaml`, arkusz funkcji z nakładką instalacji, widoki wnętrza, dwa arkusze branżowe i wyciąg instalacji. Otwierając PDF zbiorczy, korzystaj z zakładek. Do wydruku A1 wybierz rozmiar rzeczywisty 100%. Główne rzuty i rozwinięcia mają skalę 1:25. Pomocnicze schematy tras czytaj według oznaczenia przy widoku. Do koordynacji używaj wymiarów i współrzędnych z tabel.
 

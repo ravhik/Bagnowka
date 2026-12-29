@@ -33,10 +33,12 @@ class Strych(unittest.TestCase):
         for k,v in s.items():
             for g in v['obsluguje']:
                 if g in tr or g in po:
-                    self.assertTrue(T2.rzut(v['box']).buffer(1).covers(T2.Point((tr.get(g) or po[g][0])[0][:2])),(k,g))
+                    for l in tr.get(g) or [po[g][0]]:
+                        self.assertTrue(T2.rzut(v['box']).buffer(1).covers(T2.Point(l[0][:2])) or g in T2.czytaj(T2.INST/'trasy_parter.yaml')['trojniki'],(k,g))
 
     def test_kanaly_w_budynku_jak_w_danych(self):
-        k=T2.BUD['instalacje']['kanaly'];n={'OKAP':'OKAP','WYRZ':'EHA','NAW-P':'SUP-P','WYW-P':'ETA-P'}
+        k=T2.BUD['instalacje']['kanaly'];n={'WYRZ':'EHA','NAW-P':'SUP-P','WYW-P':'ETA-P',**{q:q for q in ('SUP','ETA','N-S2','N-M04','N-M07','W-E1','W-E2')}}
+        self.assertNotIn('OKAP',k)                         # P-324: okap pracuje jako pochłaniacz
         for a,b in n.items():
             self.assertEqual([[x,y,z-T2.P0] for x,y,z in k[a]['pkt']],T2.T['kanaly'][b]['pkt'],a)
         for g,r in T2.T['rury90'].items():
@@ -114,6 +116,28 @@ class Strych(unittest.TestCase):
             self.assertIn('drzwi centrali pod skosem po otwarciu',{k[0] for k in T2.kontrole() if not k[4]})
         finally:Z['front_x']=f;Z['drzwi']['h'][1]=h
 
+    def test_wykrywa_tlumik_i_klape(self):
+        # P-326, P-330: tłumik w kanale obok i klapa pod regałem muszą zostać wykryte
+        zle=lambda:[k for k in T2.kontrole() if not k[4]]
+        self.assertEqual(zle(),[])
+        t=T2.T['tlumiki']['TL-M07'];o=[list(q) for q in t['os']]
+        q=T2.T['skrzynki']['S2']['klapa'];kl=list(q)
+        try:
+            t['os']=[[a-120,*r] for a,*r in o]
+            self.assertTrue([k for k in zle() if 'TL-M07' in str(k)])
+            t['os']=o;q[:]=[kl[0]-400,kl[1],kl[2]-400,kl[3]]
+            self.assertTrue([k for k in zle() if k[0]=='klapa wolna od mebli'])
+        finally:t['os']=o;q[:]=kl
+
+    def test_ciche_pokoje_osobno(self):
+        # decyzja inwestora 29.12.2026: gabinet i sypialnia mają własne rozdzielacze i tłumiki
+        for k,p in (('M04','N-1.04'),('M07','N-1.07')):
+            self.assertIn('TL-'+k,T2.T['tlumiki'])
+            import cad_instalacje_dom as C
+            from shapely.geometry import box
+            b=box(*[T2.T['skrzynki'][k]['box'][j] for j in (0,1,3,4)]).buffer(80)
+            self.assertEqual({n for n,L in C.kanaly().items() if any(l.buffer(69).intersects(b) and b.contains(__import__('shapely').Point(l.coords[0])) for l in L)},{p})
+
     def test_serwis_centrali_bez_kolizji(self):
         # P-251: wysunięte filtry, wymiennik i osoba nie przenikają paneli ani skosu
         for k,cz in T2.bryly_serwis().items():
@@ -128,7 +152,7 @@ class Strych(unittest.TestCase):
         stare=W.C.Y;W.przewody.cache_clear()
         try:
             W.C.Y=lambda n:P if n=='poddasze_co_PD11.yaml' else stare(n)
-            self.assertGreater(W.nalozenia()[0][0],140)
+            self.assertTrue([k for k in W.kontrole() if not k[1]])
         finally:W.C.Y=stare;W.przewody.cache_clear()
 
     def test_wykrywa_bledy(self):

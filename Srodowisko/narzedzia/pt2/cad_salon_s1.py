@@ -33,7 +33,7 @@ NAZWY = {'F-1.09-01': 'F-1.09_01_S1_Rzut', 'F-1.09-02': 'F-1.09_02_S1_Sciana_TV_
 
 def sheet(i, title, caption, skala='1:20'):
     pr = read(DATA/'projekt.yaml')
-    pr['projekt'].update(rewizja='S1', data='2026-12-28' if i in (1, 2) else C['data'])
+    pr['projekt'].update(rewizja='S1', data='2026-12-29' if i == 1 else '2026-12-28' if i == 2 else C['data'])
     return Rys('A2', f'F-1.09-0{i}', 'Salon S1   /   '+title, caption, 'Wnętrza   /   funkcja', skala,
                SimpleNamespace(pr=pr), stadium='Etap 2, koncepcja do akceptacji — nie do realizacji')
 
@@ -329,10 +329,10 @@ def punkty(d, opis=True):
             d.line((x-90, y+90), (x+90, y-90), lay, 25)
         else:
             d.fill(box(x-55, y-55, x+55, y+55), (255, 255, 255), lay, 35)
-    from salon_kontrola import nawiew
-    nx,ny = nawiew()['xy']
-    d.circ(nx,ny,110,'S-WENTYLACJA',35)
-    d.t(nx,ny+180,'N-1.09',1.8,lay='S-WENTYLACJA')
+    from salon_kontrola import nawiewy
+    for nk,(nx,ny) in nawiewy().items():
+        d.circ(nx,ny,110,'S-WENTYLACJA',35)
+        d.t(nx,ny+180,nk,1.8,lay='S-WENTYLACJA')
     d.line((EL-25,C['panel_tv']['y'][0]+60),(EL-25,C['panel_tv']['y'][1]-60),'O-LED',35)
     return out
 

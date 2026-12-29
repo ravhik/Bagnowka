@@ -1045,18 +1045,18 @@ def build_sanitarne_101_112():
     r.m.add_circle((11800, -5000), 58, dxfattribs={'layer': 'S-KAN', 'lineweight': 30})
     r.tekst('KS1 Ø110', (11890, -5000), 1.45, sc, 'ML', 'S-KAN', gr=True, tlo=True)
 
-    # 4. WENTYLACJA MECHANICZNA (REKUPERACJA) — RZECZYWISTE TRASY KANAŁÓW PŁASKICH 51×132 W WARSTWIE STROPU (wg W-01.dxf!)
+    # 4. WENTYLACJA MECHANICZNA (REKUPERACJA) — RZECZYWISTE TRASY KANAŁÓW PŁASKICH 51×138 W WARSTWIE STROPU (wg W-01.dxf!)
     went = Y['wentylacja']
     w101 = went['W-1.01']['xy']  # (10700, -7225)
     w112 = went['W-1.12']['xy']  # (8010, -7500)
-    # Kanał płaski 51×132 w stropie od W-1.01 -> na zachód do centrali Q600 (1.14)
+    # Kanał płaski 51×138 w stropie od W-1.01 -> na zachód do centrali Q600 (1.14)
     r.lam([tuple(w101), (10700, -6875), (6220, -6875)], 'S-WENT-KANAL', zam=False, lineweight=30)
-    # Kanał płaski 51×132 w stropie od W-1.12 -> na zachód do centrali Q600 (1.14)
+    # Kanał płaski 51×138 w stropie od W-1.12 -> na zachód do centrali Q600 (1.14)
     r.lam([tuple(w112), (6220, w112[1])], 'S-WENT-KANAL', zam=False, lineweight=30)
     _sym_wywiew(r, w101[0], w101[1], sc)
     _sym_wywiew(r, w112[0], w112[1], sc)
-    r.tekst('W-1.01 (20 m³/h, 1×51×132 w stropie)', (w101[0] - 90, w101[1] - 115), 1.5, sc, 'TR', 'S-WENTYLACJA', gr=True, tlo=True)
-    r.tekst('W-1.12 (20 m³/h, 1×51×132 w stropie)', (w112[0] + 95, w112[1] - 10), 1.5, sc, 'ML', 'S-WENTYLACJA', gr=True, tlo=True)
+    r.tekst('W-1.01 (20 m³/h, 1×51×138 w stropie)', (w101[0] - 90, w101[1] - 115), 1.5, sc, 'TR', 'S-WENTYLACJA', gr=True, tlo=True)
+    r.tekst('W-1.12 (20 m³/h, 1×51×138 w stropie)', (w112[0] + 95, w112[1] - 10), 1.5, sc, 'ML', 'S-WENTYLACJA', gr=True, tlo=True)
 
     # 5. PEŁNE WYMIAROWANIE SANITARNE (osie rury ZW, osi kanałów wentylacyjnych, stref CO)
     W = r.wymiary
@@ -1073,7 +1073,7 @@ def build_sanitarne_101_112():
         ('S-WOD-ZW', 'Instalacja wody zimnej ZW (PE-RT/Al/PE w otulinie 6 mm, warstwa EPS pod CO)', 192, 54),
         ('S-WOD-CWU', 'Instalacja CWU / CYR (magistrala za ścianą SW06 w holu 1.02 — wg WK-01)', 192, 47),
         ('S-KAN', 'Kanalizacja podposadzkowa KA Ø110 PVC-U (i=2%, pod płytą) → pion KS1 w 1.03', 192, 40),
-        ('S-WENT-KANAL', 'Wentylacja mechaniczna: kanały płaskie 51×132 w stropie + zawory Ø125 (W-1.01/12)', 22, 33),
+        ('S-WENT-KANAL', 'Wentylacja mechaniczna: kanały płaskie 51×138 w stropie + zawory Ø125 (W-1.01/12)', 22, 33),
         ('K-STREFA', 'Strefy wyłączone z podłogówki (pod stałymi zabudowami E10a/b, E11, E12a/b/c)', 192, 33),
     ]
     for lay, txt, lx, ly in leg_s:
@@ -1118,8 +1118,8 @@ def build_sanitarne_101_112():
     )
 
     tab_we = [
-        ('W-1.01', '1.01', 'Wywiew', '20 m³/h', '1× 51×132', 'Zehnder ComfoValve Luna E125, oś sufitu x=10700, y=-7225, kanał w stropie'),
-        ('W-1.12', '1.12', 'Wywiew', '20 m³/h', '1× 51×132', 'Zehnder ComfoValve Luna E125, oś garderoby x=8010, y=-7500, kanał w stropie'),
+        ('W-1.01', '1.01', 'Wywiew', '20 m³/h', '1× 51×138', 'Zehnder ComfoValve Luna E125, oś sufitu x=10700, y=-7225, kanał w stropie'),
+        ('W-1.12', '1.12', 'Wywiew', '20 m³/h', '1× 51×138', 'Zehnder ComfoValve Luna E125, oś garderoby x=8010, y=-7500, kanał w stropie'),
     ]
     r.tabela(
         366, y_t - 5,

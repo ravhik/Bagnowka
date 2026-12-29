@@ -12,7 +12,7 @@ from shapely.ops import unary_union
 
 EPS = 140
 # szerokość i wysokość przewodu z otuliną, mm
-WYM = {"kanał 51 × 132": (132, 51), "CO 26 × 3": (58, 46), "ZW 25": (52, 38), "CWU 20": (60, 40), "CYR 16": (48, 36), "DN50": (60, 50), "klimatyzacja": (100, 30), "skropliny DN32": (40, 32), "kable": (120, 25)}
+WYM = {"kanał Flat 51": (138, 51), "CO 26 × 3": (58, 46), "ZW 25": (52, 38), "CWU 20": (60, 40), "CYR 16": (48, 36), "DN50": (60, 50), "klimatyzacja": (100, 30), "skropliny DN32": (40, 32), "kable": (120, 25)}
 
 
 def _l(p):
@@ -23,9 +23,11 @@ def _l(p):
 def przewody():
     """[(grupa, nazwa, rodzaj, linia)]"""
     P, Q, K = C.Y("poddasze_co_PD11.yaml"), C.Y("poddasze.yaml"), C.Y("klimatyzacja.yaml")
-    o = [("kanał " + k, f"{k}.{i + 1}", "kanał 51 × 132", g) for k, v in C.kanaly().items() for i, g in enumerate(v)]
+    o = [("kanał " + k, f"{k}.{i + 1}", "kanał Flat 51", g) for k, v in C.kanaly().items() for i, g in enumerate(v)]
     o += [("magistrala CO", "CO-" + k, "CO 26 × 3", _l(v)) for k, v in P["magistrale_co"].items()]
     for k, v in P["woda"].items():
+        if k in P["woda_nad_posadzka"]:
+            continue
         g = _l(v)
         o.append(("woda", "ZW " + k, "ZW 25", g))
         if k != "WC3":
@@ -101,6 +103,9 @@ def kontrole():
     dr = unary_union([box(*v["rect"]) for v in T2.BUD["otwory"].values() if v["kond"] == 1] + [box(tx[0], -10935, tx[1], -10809)])
     prz = sum(g.buffer(29).intersection(q).difference(dr).area for g in m for q in s)
     out.append(("Magistrala CO tylko drzwiami i tuleją w ścianie działowej SP08", prz < 1, f"{prz:.0f} mm²", []))
+    # P-325: poza ścianą-szafą kanał nie krzyżuje się z niczym oprócz cienkich kabli parteru, które leżą na stropie
+    zle = [q for q in n if any(a[:2] in ("N-", "W-") for a in q[1]) and not any(a.startswith("kable") for a in q[1])]
+    out.append(("Kanały nie krzyżują się z rurami, odpływami i klimatyzacją", not zle, f"{len(zle)} miejsc", zle))
     return out
 
 

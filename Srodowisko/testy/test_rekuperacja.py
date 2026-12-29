@@ -13,6 +13,26 @@ PW = {('N' if a['q'] > 0 and a['pom'] in ('2.02', '2.04', '2.05', '2.06') else '
       for a in json.loads((ROOT / '00_Wejscie/Projekt sanitarny/_generator/inst.json').read_text('utf8'))['vent'] if a['pom'].startswith('2')}
 
 
+class Sufit(unittest.TestCase):
+    def test_zawory_od_czujek_lamp_i_ludzi(self):
+        """P-327: nawiew >= 1 m od czujki dymu, wywiew >= 0,5 m, zawór >= 0,4 m od lampy (0,45 w salonie) i nawiew >= 1,5 m od miejsc na kanapie."""
+        import math, sys
+        sys.path[:0] = [str(ROOT / 'Srodowisko/narzedzia/pt2'), str(ROOT / 'Srodowisko/narzedzia')]
+        P = json.loads((ROOT / '01_Baza_Domu/instalacje/punkty_parter_baza.json').read_text('utf8'))['punkty']
+        for k, v in W['wentylacja'].items():
+            for n, p in P.items():
+                if p[0] == k[2:6] and p[4] > 2600:
+                    d = math.dist(v['xy'], p[2:4])
+                    if n.startswith('DET'):
+                        self.assertGreaterEqual(d, 1000 if k[0] == 'N' else 500, (k, n))
+                    elif p[1] == 'L':
+                        self.assertGreaterEqual(d, 400, (k, n))
+        from salon_s1 import Salon
+        for n, (x, y, _) in Salon().miejsca():
+            for k in ('N-1.09', 'N-1.09b'):
+                self.assertGreaterEqual(math.dist(W['wentylacja'][k]['xy'], (x, y)), 1500, (k, n))
+
+
 class Bilans(unittest.TestCase):
     def test_bilans_domu(self):
         b, z, s = W['bilans_domu'], W['wentylacja'], C['sauna']
@@ -29,7 +49,8 @@ class Bilans(unittest.TestCase):
         self.assertLessEqual(b['nawiew']['razem'], .85 * b['centrala']['wydajnosc'])
         for k, a in z.items():
             if k[:2] in ('N-', 'W-'):
-                self.assertLessEqual(a['q'] / a['rury'], 30, k)
+                # P-325: 30 m³/h na kanał w sypialniach i gabinecie, 45 w pozostałych; granica producenta 47
+                self.assertLessEqual(a['q'] / a['rury'], 30 if k[2:6] in ('1.04', '1.07') else 45, k)
 
     def test_wpust_przy_saunie(self):
         o, os_ = I['odpływy'], C['os_odplywu']

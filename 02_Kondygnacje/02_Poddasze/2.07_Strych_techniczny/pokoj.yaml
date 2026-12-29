@@ -5,9 +5,10 @@ rewizja: PD10
 status: Do akceptacji • koordynacja, bez zgody na realizację
 meble:
   VAC: [odkurzacz, 5380, -11340, 260, 270, 1210, S, Stacja piętra • GN47, 1500]
-  G03: [otwarte, 5800, -13000, 2250, 450, 735, N, 3 pola • 9 poziomów • regulacja 32, null]
+  G03: [otwarte, 5800, -13015, 1500, 450, 735, N, 2 pola • 6 poziomów • regulacja 32, null]
+  G03b: [otwarte, 7800, -13015, 750, 450, 735, N, trzecie pole regału G03 • 50 cm przerwy na klapę rozdzielacza S2 (P-330), null]
 wentylacja:
-  W-2.07: [4136, -12620]
+  W-2.07: [4136, -12300]
 punkty:
   PS24-RP1:
     xyz: [6900, -11030, 1300]
@@ -192,4 +193,4 @@ projekt:
     ze sprzętowym STOP wg uzgodnień.
   koordynacja: 'Centrala Q600 ERV za drzwiami 800, przed nimi 1 m wolnego. Serwis na IS-14. CO03 w szafce na SP10, magistrala CO tylko w podłodze. Szafa RP1 natynkowa na SP08, kable wchodzą od góry, IS-15. Bez chłodzenia posadzki.'
   widok: Południe • niski regał G03
-  elementy: [G03]
+  elementy: [G03, G03b]

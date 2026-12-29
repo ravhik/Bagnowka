@@ -16,7 +16,7 @@
 | `KL5-ROL` | K | 15625, -9370, 1171 | E | RPral | — (SELV 24 V z PS24) / IO2.DI05-06 | Przycisk 2-klaw. góra/dół (w 1 ramce z KL5): roleta/żaluzja okna O3-1.05 — lokalnie na BoneIO |
 | `KT05` | T | 17760, -8670, 1100 | W | SATEL | — (SATEL) / Z05 | Kontaktron, okno łazienki. |
 | `MW3` | K | 16150, -8760, 2660 | SUFIT | RPral | — (SELV 24 V z PS24) / Z83 → INT-IORS → IO2.DI10 + PWM1.IN3 | Czujnik obecności mikrofalowy 24 GHz Merrytek MSA200D RC, Ø52,5 × 34, widzi także osobę bez ruchu: światło łazienki, świeci także podczas kąpieli bez ruchu; wpuszczany w sufit GK +2,66 m, otwór Ø45 |
-| `RH05` | H | 16150, -9480, 2660 | SUFIT | RPral | — (24 V DC) / RPral/IO3 RS-485 | Szybki czujnik wilgoci względnej RH+T przy wywiewie W-1.05 → automatyczny BOOST rekuperacji przy prysznicu |
+| `RH05` | H | 16150, -9602, 2660 | SUFIT | RPral | — (24 V DC) / RPral/IO3 RS-485 | Szybki czujnik wilgoci względnej RH+T przy wywiewie W-1.05 → automatyczny BOOST rekuperacji przy prysznicu |
 | `TP02` | H | 16340, -9500, 0 | E | TS05 | — / → TS05 wejście FS | Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny |
 | `TS05` | H | 15625, -8235, 1480 | E | LS02 | — (24 V z LS) / → LS02 strefa Z2 (sterujący) | Czujnik temp. podtynkowy na pasie W między blatem a drzwiami D-1.05 (przeniesiony poza kabinę 181×110!) |
 | `W1` | G | 16594, -7636, 2000 | S | RPral | RPral-Q03 / IO2.DO10 (osobne wyjście) [rev2] | Mata antyparowa za lustrem — zasilana z puszki lustra Ł2 |
@@ -45,9 +45,9 @@
 | `CO02.05` | CO02 | podlogowe | 100 mm | 80.1 m | 484 W | NIE | TS05 (LS02.Z2) |
 
 ## 4. Wentylacja / Rekuperacja (1 punktów)
-| ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |
+| ID | Rodzaj | Wydatek [m³/h] | Kanały Flat 51 | X, Y [mm] | Uwaga |
 |---|---|---|---|---|---|
-| `W-1.05` | Wywiew | 60 | 2 szt. | 16150, -9480 | Wywiew łazienki bezpośrednio przed wejściem do kabiny 181×110 (≥500 mm od opraw i MW3) |
+| `W-1.05` | Wywiew | 60 | 2 szt. | 16150, -9602 | Wywiew łazienki bezpośrednio przed wejściem do kabiny 181×110 (≥500 mm od opraw i MW3) |
 
 ## 5. Połączenia z terenem i ogrodem — E6 rev. P (1 punkt)
 > Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.

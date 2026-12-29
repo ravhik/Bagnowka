@@ -137,6 +137,7 @@ obwody_zmiany:
   RPral-Q01: {Zabezp.: RCBO B10, RCD / grupa: "własna, 30 mA typ A (P-227)"}
   RPral-Q02: {Odbiór: "LZ1 — zasilacze LED 24 V, 2 × 150 W (K2, Ł2, Ł3, Ł6, WC2, WC3, G5, SM4, SM7, SM8)", Zabezp.: RCBO B6, RCD / grupa: "własna, 30 mA typ A (P-227)"}
   RPral-Q03: {Odbiór: Oświetlenie 1.05–1.08, Zabezp.: RCBO B10, RCD / grupa: "własna, 30 mA typ A (P-227)"}
+  RA-Q25: {Odbiór: "Okap GN22 (pochłaniacz) i filtr GN20"}      # P-324: bez stycznika K-OK
   RA-Q10: {Odbiór: "Automatyka PC-AUT + zestaw strefowy LS01"}
   RPral-Q15: {Odbiór: Zestaw strefowy LS02}
   RP1-Q02: {Odbiór: "LZ3 — zasilacz LED 24 V 60 W (ŁP2.03.05, ŁP2.03.09)"}
@@ -194,7 +195,7 @@ pytania_inwestora:
   - id: Q-K1
     temat: Data wniosku o pozwolenie na budowę
     pytanie: Czy wniosek PB złożono przed 01.12.2026 (WT 2002) czy po (WT 2026)?
-    wplyw: Wymóg EI30 dla okna O11 (Z-5), 50 vs 30 cm przed kominkiem, wysokość czerpni okapu.
+    wplyw: Wymóg EI30 dla okna O11 (Z-5), 50 vs 30 cm przed kominkiem.
   - id: Q-K2
     temat: Grubość ściany SW09 (1.01 | 1.03)
     pytanie: 'Potwierdzenie konstruktora: czy SW09 jest działówką 12 cm SD (wg PWK/W01), czy nośną 24 cm SN1 (wg PB)?'
@@ -206,7 +207,7 @@ pytania_inwestora:
   - id: Q-K4
     temat: Zgody konstrukcyjne i sanitarne Z-1..Z-10 + WK-01
     pytanie: 'Zlecenie projektantom IS/WK pisemnego zatwierdzenia: przesunięcia pionu S1 (Z-3 — blokada drzwi D4!), poszerzenia
-      D4 do 95 cm (Z-1), nowej osi zrzutu WK-01 y=-6760 (P-105/PT-02) i przepustu okapu (Z-7).'
+      D4 do 95 cm (Z-1), nowej osi zrzutu WK-01 y=-6760 (P-105/PT-02).'
     wplyw: Bez Z-3 drzwi spiżarni są fizycznie zablokowane.
   - id: Q-K5
     temat: Rezygnacja z drzwi 1.06 ↔ 1.05 (SW14)

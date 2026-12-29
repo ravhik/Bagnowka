@@ -39,7 +39,7 @@ Punkty bez miejsca na arkuszu IE: CAM02 (1.04) i CAM06 (1.14), obie na elewacji.
 ## Kolejność przy scaleniu (historia, stan z 25–26.12.2026)
 
 1. Decyzje inwestora: otwarte akceptacje z tabeli i pytania z [audytu](Audyt_przed_scaleniem.md). P-184 zamknięte: 1.05 i 1.08 bez dogrzewania.
-2. Konstruktor ([lista pytań](Pytania_do_konstruktora.md)): otwór w murze pod O11 (700 × 250) i otwór w stropie nad 1.14 (475 × 150), przepust okapu Ø220 (P-202), zsyp WK-01 (P-204) i nadproże drzwi spiżarni 95 cm (P-203), wszystko przed murowaniem i betonowaniem.
+2. Konstruktor ([lista pytań](Pytania_do_konstruktora.md)): otwór w murze pod O11 (700 × 250) i otwór w stropie nad 1.14 (475 × 150), zsyp WK-01 (P-204) i nadproże drzwi spiżarni 95 cm (P-203), wszystko przed murowaniem i betonowaniem.
 3. Wykonane 25.12.2026: pętle w `ogrzewanie_co.yaml`, listwa LS01 i rozdzielacz CO01 w garażu, przydział adresów RPral (P-211), pompa P1 (P-214), punkty 1.06 i 1.07 jako propozycja (P-213). Po zmianie w sypialni uruchomić `syp_baza.py`, kontrola adresów: `adresy.py`.
 4. Kable siłowników trzech pętli, C074 i C423 prowadzić do LS01 w garażu.
 5. Kable poddasza prowadzić do RP1 na ścianie SP08 w strychu (P-251): wyłącznie od góry, dwoma korytami nad sufitem holu i w ruszcie pod skosem, po ciepłej stronie paroizolacji (P-253, [IS-15](02_Poddasze/Detale_PD11/IS-15.pdf)). Szacunek długości jest w `Zestawienia_PD10.xlsx`, długości do zamówienia z pomiaru.

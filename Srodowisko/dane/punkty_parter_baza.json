@@ -1421,13 +1421,13 @@
       2635,
       -12270,
       2200,
-      "K-OK (cewka 24 V przez TK01 NC); stan → IO1.DI12",
+      "—",
       "RA-Q25",
       "C095",
-      "Okap — gniazdo w kominie okapu, w osi płyty",
+      "Okap (pochłaniacz) — gniazdo w obudowie okapu, w osi płyty",
       "R-AUT",
-      "P4 F",
-      "wtyczka w kominie okapu; wentylator: puszka przyłączeniowa, przewód C463"
+      "P-324",
+      "wtyczka w obudowie okapu"
     ],
     "GN23": [
       "1.11",
@@ -2387,27 +2387,13 @@
       13260,
       -12299,
       2300,
-      "w szereg z cewką K-OK; stan → IO1.DI11",
+      "stan → IO1.DI11",
       "— (24 V PS24-RA)",
       "C296",
-      "Termostat bimetaliczny NC 24 V przy czopuchu kominka (próg 60 °C): rozwiera cewkę K-OK okapu",
+      "Termostat bimetaliczny NC 24 V przy czopuchu kominka (próg 60 °C): informacja, że w kominku się pali",
       "R-AUT",
-      "P4 F",
+      "P-324",
       ""
-    ],
-    "K-OK": [
-      "1.14",
-      "H",
-      300,
-      -7780,
-      1100,
-      "styk pomocniczy → IO1.DI12",
-      "RA-Q25",
-      "—",
-      "Stycznik okapu 20 A, cewka 24 V DC (w R-AUT)",
-      "R-AUT",
-      "G3 / E15.2 do uzgodnienia",
-      "—"
     ],
     "KT01": [
       "1.01",
@@ -3543,20 +3529,6 @@
       "P4 F",
       "24 V PWM z R-AUT; wyjście w ścianie płn. za szafką KK-1, h 240"
     ],
-    "KN-1.11": [
-      "1.11",
-      "H",
-      2635,
-      -12830,
-      2450,
-      "przekaźnik prądowy PP-OK (próg 0,15 A na C095) → siłownik; stan → IO1.DI13",
-      "RA-Q25",
-      "C462",
-      "Nawiew kompensacyjny okapu Ø160 z przepustnicą, otwierany razem z okapem",
-      "R-AUT",
-      "P4 F",
-      "siłownik 230 V ze sprężyną zamykającą; styk NO przekaźnika PP-OK w R-AUT"
-    ],
     "K1a": [
       "1.01",
       "L",
@@ -4023,7 +3995,7 @@
       "1.05",
       "H",
       16150,
-      -9480,
+      -9602,
       2660,
       "RPral/IO3 RS-485",
       "— (24 V DC)",

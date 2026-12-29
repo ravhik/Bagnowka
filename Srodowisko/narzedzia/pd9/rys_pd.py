@@ -89,7 +89,7 @@ def furnish(r,sc,i,style):
   if k=='H03' and style in ('U','D') and os.environ.get('BAG_PD10')!='1':
    x1,y1,_,x2,y2,_=Y['hol']['rezerwa']
    r.wielokat(box(x1,y1,x2,y2),K)
-   for key in ('OKAP','WYRZ'):
+   for key in ('WYRZ',):
     duct=B.d['instalacje']['kanaly'][key]
     r.wielokat(Point(*duct['pkt'][-1][:2]).buffer(duct['d']/2),Z)
   if k=='T01' and style in ('D','U'):

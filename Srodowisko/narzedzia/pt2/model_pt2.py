@@ -50,13 +50,13 @@ ins = json.loads((IS_DIR / '_generator/inst.json').read_text('utf8'))
 # Wentylacja mechaniczna parteru (14 punktów ze wszystkimi trasami i korektami PT02)
 V = {}
 for k, v in Y['wentylacja'].items():
-    pom = k.split('-', 1)[1]
-    rodzaj = 'kompensacja' if k.startswith('KN') else ('nawiew' if k.startswith('N-') else 'wywiew')
+    pom = k[2:6]
+    rodzaj = 'nawiew' if k.startswith('N-') else 'wywiew'
     V[k] = {
         'id': k, 'pom': pom, 'rodzaj': rodzaj, 'q': v['q'], 'rury': v['rury'],
         'xy': list(v['xy']), 'xy_is': list(v['xy_is']), 'trasa_m': v['trasa_m'],
-        'typ': 'Ø160 czerpnia ścienna + PP-OK (Z-7)' if rodzaj == 'kompensacja' else f"Zehnder ComfoValve Luna {'S' if rodzaj == 'nawiew' else 'E'}125 + {v['rury']}×51×132",
-        'uwaga': v['uwaga'], 'z': 2450 if rodzaj == 'kompensacja' else 2800,
+        'typ': f"Zehnder ComfoValve Luna {'S' if rodzaj == 'nawiew' else 'E'}125 + {v['rury']} × Flat 51",
+        'uwaga': v['uwaga'], 'z': v.get('h', 2800),
     }
 
 # Punkty instalacyjne całego parteru (292 punkty z D01/rev2/P4 + korekta CZ4 i zbalansowanie PWM)

@@ -1,9 +1,9 @@
 # 1.11 — Kuchnia
 
 - **Status ogólny:** `ZATWIERDZONE_BRAMKA_1_I_2` (opracowanie `P4 F` zintegrowane do projektu domu 18.12.2026)
-- **Bramka 1 — Funkcja 2D (`01_funkcja/`):** **ZATWIERDZONA** (`P4-02`, `P4-03`, `P4-04`, `P4-08`, `P4-11` w parach `.pdf` + `.dwg` + `23_rzut_P4_F.png`; spiżarnię pokazuje `F-1.13`) — układ `P4 F`: ciąg okienny ze zlewem `BLANCO ETAGON 700-U` + filtr `Aquaphor Morion` + zmywarka + indukcja + okap dachowy, półwysep z blatem kamiennym `B1` (`Technistone Noble Ivory White`) i 3 hokerami, wysoka zabudowa kaszmirowa z piekarnikiem `NEFF Slide&Hide`, lodówką `Haier 70` bez blendy, kącikiem kawowym i ukrytymi drzwiami do spiżarni (otwierane do wewnątrz).
+- **Bramka 1 — Funkcja 2D (`01_funkcja/`):** **ZATWIERDZONA** (`P4-02`, `P4-03`, `P4-04`, `P4-08`, `P4-11` w parach `.pdf` + `.dwg` + `23_rzut_P4_F.png`; spiżarnię pokazuje `F-1.13`) — układ `P4 F`: ciąg okienny ze zlewem `BLANCO ETAGON 700-U` + filtr `Aquaphor Morion` + zmywarka + indukcja + okap pochłaniacz, półwysep z blatem kamiennym `B1` (`Technistone Noble Ivory White`) i 3 hokerami, wysoka zabudowa kaszmirowa z piekarnikiem `NEFF Slide&Hide`, lodówką `Haier 70` bez blendy, kącikiem kawowym i ukrytymi drzwiami do spiżarni (otwierane do wewnątrz).
 - **Bramka 2 — Wnętrze 3D (`02_wnetrze/`):** **ZATWIERDZONA** (komplet 12 ujęć z `P4 F`: `01_kuchnia_od_jadalni.png`, `03_wysoka_zabudowa.png`, `04_wejscie_do_kuchni.png`, `05_polwysep_bok_kamienny.png`, `06_polwysep_od_stolu.png`, `07_polwysep_od_zlewu.png`, `08_zaslona_zsunieta.png`, `09_zaslona_rozsunieta.png`, `10_kacik_kawowy.png`, `12c_spizarnia_i_piekarnik_otwarte.png`, `20_szuflady.png`, `21_wieczor_gotowanie.png`).
-- **Bramka 3 — Instalacje (`03_instalacje/`):** arkusze K1 niżej. Obwody i sceny oświetlenia: [P4-13](03_instalacje/P4-13_Oswietlenie_Sterowanie.pdf). Okap z wyrzutem na dach (P-202): przepust Ø220 w stropie przed betonowaniem, za zgodą konstruktora. Do potwierdzenia przy scalaniu: bateria `BLANCO CATRIS-S` i `Aquaphor`.
+- **Bramka 3 — Instalacje (`03_instalacje/`):** arkusze K1 niżej. Obwody i sceny oświetlenia: [P4-13](03_instalacje/P4-13_Oswietlenie_Sterowanie.pdf). Okap jest pochłaniaczem, bez otworów w stropie i ścianie (P-324). Do potwierdzenia przy scalaniu: bateria `BLANCO CATRIS-S` i `Aquaphor`.
 - **Źródło geometrii SSOT:** `Srodowisko/dane/zabudowy.yaml`, `wyposazenie.yaml` (wariant `F`).
 
 ## Komplet instalacji · 25.12.2026
@@ -15,11 +15,11 @@
 
 ## Decyzje inwestora · 26.12.2026
 
-- Podłoga: płytki (P-220). Oś przepustu okapu 2910 / −12270, [IS-1.11 K1](03_instalacje/IS-1.11_K1_Woda_Kanalizacja_Rekuperacja.pdf) rewizja 5 (P-225, P-244).
+- Podłoga: płytki (P-220). Zawory i trasy: [IS-1.11 K1](03_instalacje/IS-1.11_K1_Woda_Kanalizacja_Rekuperacja.pdf).
 - Włącznik KL25 przy schodach steruje kuchnią i jadalnią, KL26 przy drzwiach tarasowych ma dwa klawisze: Gotowanie i wyłączenie kuchni (P-231).
 - Klawisz Wietrzenie włącza 3. bieg rekuperatora na 30 minut (P-231).
 - W kuchni nie ma czujnika temperatury w ścianie, tylko czujnik podłogowy TP05 (P-231).
 - Dzwonek furtki i drzwi słychać w głośnikach kuchni i tarasu, w nocy tylko na panelu i telefonach. Godziny 22–7 to założenie (P-233).
 - Lampy i czujniki pod sufitem natynkowe, tuby ok. 12 cm. W stropie tylko otwory na kable (P-234). Lampa nad kącikiem kawowym usunięta, bo zahaczała o klapę szafki. Blat ma obliczeniowo ok. 780 lx, równomierność 0,61.
-- Rekuperacja: wywiew 80 m³/h, 3 kanały (P-237).
+- Rekuperacja: wywiew 80 m³/h, dwa zawory po 40 (P-327). Klawisz „Wietrzenie 30 min” przy kuchni bez zmian.
 - Lampy Ku4 można zapalić łącznikiem RĘKA w R-AUT, gdy zawiedzie sterownik (P-235).

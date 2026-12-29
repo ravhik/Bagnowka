@@ -155,7 +155,7 @@ def arkusz():
         r.lam([(dx + p[0][0], z0), (dx + x, z0), (dx + x, z1), (dx + 4300, z1)], W[k], lineweight=35)
         r.tekst(f"{k} +{z0}", (dx + 3860, z0), 1.8, 20, w=W[k], tlo=True)
     r.tekst("hol 2.01", (dx + 4000, 3550), 2.0, 20, w="A-POMIESZCZENIE")
-    for x_, r_, t_ in ((2915, 125, "EHA"), (3108, 62.5, "ETA-P"), (3441, 80, "SUP-P"), (3603, 105, "OKAP")):        # kanały pionu P-250
+    for x_, r_, t_ in ((2951, 140, "EHA"), (3446, 80, "SUP-P"), (3612, 62.5, "ETA-P")):        # kanały pionu P-250
         r.wielokat(box(dx + x_ - r_, 3245, dx + x_ + r_, 3880), "S-WENT-KANAL", lineweight=18)
         r.tekst(t_, (dx + x_, 3650), 1.8, 20, w="A-POMIESZCZENIE", rot=90)
     r.tekst("pion SP12a", (dx + 3900, 3700), 2.0, 20, w="A-POMIESZCZENIE")
@@ -172,9 +172,8 @@ def arkusz():
                  ("Otwór w stropie", "Prostokąt X 2785…3260, Y −8725…−8575, wspólny z kablami. Leży poza belkami Poz-0.3 i Poz-0.5 oraz trzpieniem T-0.2. Zostawić przed betonowaniem. Zbrojenie krawędzi i zgodę określa konstruktor."),
                  ("Kable i woda", "Kable idą na wschód od rur, X 3115 do 3255, i dalej w górę szczeliną 80 w jętce X 3266 (P-253, IS-15). Poprzednie miejsce zasłaniało pięć rur i kanał wyrzutu. Rozdzielić płytą. Pod stropem 1.14 kable skręcają na północ, nad podejściami rur (najwyższe ma wierzch na +2492). W projekcie T1 przesunąć osłony T02."),
                  ("Podejścia w 1.14", "Odgałęzienia od przewodów projektu T1. Para CO dochodzi od północy nad rurami wody, na +2450 i +2380. Trasy trzeba wpisać do projektu T1."),
-                 ("Kanały", "Kanał W-1.14 skręca przed otworem, na Y −8792, W-1.01 za nim, na Y −8640. Krzyżują się dwa razy. Rury poddasza leżą nad kanałami: kanał 51 mm, nad nim rura w otulinie, razem do 115 mm w izolacji 140 mm."),
-                 ("Kanał TR-114", "Wariant transferu z projektu T1 krzyżuje rury w holu. Załamanie kanału przesunąć z Y −9070 na −9310, wtedy odstęp w rzucie wynosi co najmniej 70 mm."),
-                 ("Rewizja", "W pionie SP12a biegną też cztery kanały wentylacji (P-250, IS-13). Zostawić dwie rewizje 300 × 300 na H 400. Skropliny wyrzutu SKR Ø25 schodzą przez otwór do syfonu w 1.14. Dać zawory odcinające każdej rury w 1.14."),
+                 ("Kanały", "Kanały płaskie parteru leżą obok rur, w jednej warstwie, bez skrzyżowań (P-325). Pod ścianą SP08 przechodzą razem z magistralą CO otworem 1285 × 140."),
+                 ("Rewizja", "W pionie SP12a biegną też trzy kanały wentylacji (P-250, IS-13). Zostawić dwie rewizje 300 × 300 na H 400. Skropliny wyrzutu SKR Ø25 schodzą przez otwór do syfonu w 1.14. Dać zawory odcinające każdej rury w 1.14."),
                  ("Uszczelnienie", "Po montażu przejście przez strop uszczelnić akustycznie. Otulina bez przerw. Rur nie zalewać na sztywno."),
                  ("Długość", f"Para CO na poddaszu: zasilanie {C.L2(L['Z'])} m, powrót {C.L2(L['P'])} m w rzucie.")):
         r.pt(t, X, y - 2.8, 2.7, gr=True)

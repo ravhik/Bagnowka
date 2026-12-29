@@ -2,7 +2,7 @@
 
 > Wygenerowano automatycznie przez `scal_dom.py` z centralnej bazy domu (`01_Baza_Domu/instalacje/`). **Nie edytuj tego pliku ręcznie.**
 
-## 1. Elektryka, oświetlenie i Smart Home (31 punktów)
+## 1. Elektryka, oświetlenie i Smart Home (30 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
 | `AU01` | T | 3910, -10270, 2800 | SUFIT | AUDIO-1.14 | — / wzmacniacz strefowy AUDIO-1.14 | Głośnik natynkowy sufitowy, strefa 1, lewy |
@@ -13,7 +13,7 @@
 | `GN19` | G | 2635, -9800, 720 | E | R-AUT | RA-Q23 / — | Zmywarka — gniazdo w szafce narożnej obok, nad filtrem RO (dostęp po otwarciu frontu KA-6) |
 | `GN20` | G | 2635, -11280, 500 | E | R-AUT | RA-Q25 / — | Pod zlewem, bok szafki: rezerwa — napęd otwierania frontu z segregacją; osprzęt IP44 |
 | `GN21` | G | 6180, -8975, 500 | S | R-AUT | RA-Q22 / — | Piekarnik — gniazdo za szufladą pod piekarnikiem, w osi słupka |
-| `GN22` | G | 2635, -12270, 2200 | E | R-AUT | RA-Q25 / K-OK (cewka 24 V przez TK01 NC); stan → IO1.DI12 | Okap — gniazdo w kominie okapu, w osi płyty |
+| `GN22` | G | 2635, -12270, 2200 | E | R-AUT | RA-Q25 / — | Okap (pochłaniacz) — gniazdo w obudowie okapu, w osi płyty |
 | `GN23` | G | 2655, -12890, 1100 | E | R-AUT | RA-Q09 / — | Blat przy płycie: 2 × 2P+Z, 30 cm od krawędzi płyty |
 | `GN24` | G | 3620, -8995, 1100 | S | R-AUT | RA-Q24 / — | Kącik kawowy: 4 × 2P+Z (ekspres, młynek, spieniacz, rezerwa) obok urządzeń |
 | `GN25` | G | 5177, -11985, 750 | N | R-AUT | RA-Q29 / — | Półwysep od strony hokerów: 2 × 2P+Z + USB-C na panelu tylnym pod nawisem |
@@ -21,7 +21,6 @@
 | `GN81` | G | 4790, -13185, 1100 | N | R-AUT | RA-Q29 / — | Koniec półwyspu na ścianie płd.: 2 × 2P+Z nad blatem (małe AGD) |
 | `KL25` | K | 5790, -9615, 1100 | S | R-AUT | — (SELV 24 V z PS24) / k1→IO1.DI05; k1→PWM1.IN3; k2→PWM1.IN5; k2→IO1.DI15; k3→IO1.DI21; k4→IO1.DI14 | Jedyny włącznik 4-klaw. na ścianie kuchni (stały panel KB-3 18 cm między spiżarnią a piekarnikiem, kolor kaszmirowy F4, bezpośrednio przy wejściu do kuchni; ZS-0 pod schodami gładki dąb bez przycisku): k1 Gotowanie, k2 Nastrój, k3 Osłony N7+N8, k4 Wietrzenie 30 min |
 | `KL26` | K | 3200, -13185, 1100 | N | R-AUT | — (SELV 24 V z PS24) / k1→IO1.DI05; k1→PWM1.IN3; k2→IO1.DI06; k2→PWM1.IN6 (k1 równolegle z KL25.k1) | Włącznik 2-klaw. przy drzwiach tarasowych O7 (strona klamki): k1 Gotowanie jak KL25.k1, k2 wyłącz kuchnię |
-| `KN-1.11` | H | 2635, -12830, 2450 | E | R-AUT | RA-Q25 / przekaźnik prądowy PP-OK (próg 0,15 A na C095) → siłownik; stan → IO1.DI13 | Nawiew kompensacyjny okapu Ø160 z przepustnicą, otwierany razem z okapem |
 | `KT10` | T | 2430, -10970, 2240 | E | SATEL | — (SATEL) / Z10 | O1 jest oknem stałym — kontaktron zbędny; w puszce akustyczna czujka zbicia szkła na tym samym przewodzie (P-32) |
 | `KT11` | T | 3800, -13400, 2280 | N | SATEL | — (SATEL) / Z11 | Kontaktron, okno kuchni południowe |
 | `Ku1a` | L | 3000, -12870, 2800 | SUFIT | R-AUT | RA-Q02 / IO1.DO01 (Ku1) | Tuba natynkowa, wys. ok. 120 mm. Linia blatu; oś szafki 60 przy płycie od płd.; nad płytą (−11,97…−12,57) tylko światło okapu |
@@ -50,10 +49,10 @@
 | `CO01.03` | CO01 | podlogowe | 200 mm | 79.2 m | 389 W | TAK | TS09 (LS01.Z3) |
 
 ## 4. Wentylacja / Rekuperacja (2 punktów)
-| ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |
+| ID | Rodzaj | Wydatek [m³/h] | Kanały Flat 51 | X, Y [mm] | Uwaga |
 |---|---|---|---|---|---|
-| `KN-1.11` | Kompensacja okapu | 400 | 1 szt. | 2635, -12830 | Kompensacja okapu Ø160 w ścianie zach. h +2450 z przepustnicą PP-OK i blokadą kominka TK01 (Z-7) |
-| `W-1.11` | Wywiew | 80 | 3 szt. | 4200, -10800 | Wywiew kuchni, 3 kanały 51×132. Razem ze spiżarnią 130 m³/h jak w PW IS (P-237); opary znad płyty zabiera okap |
+| `W-1.11` | Wywiew | 40 | 1 szt. | 4740, -11100 | Wywiew kuchni nad półwyspem; opary znad płyty zbiera pochłaniacz (P-324, P-327) |
+| `W-1.11b` | Wywiew | 40 | 1 szt. | 4740, -12310 | Drugi wywiew kuchni nad półwyspem (P-327) |
 
 ## 5. Połączenia z terenem i ogrodem — E6 rev. P (8 punktów)
 > Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.

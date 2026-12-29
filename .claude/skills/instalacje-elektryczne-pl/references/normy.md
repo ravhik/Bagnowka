@@ -20,4 +20,4 @@ Skrypt liczy ostrożnie (B2). W izolacji cieplnej lub wiązkach zastosuj współ
 **Pętla:** Zs ≤ U0 / Ia; Ia = 5·In (B), 10·In (C); skrypt przyjmuje 80 % granicy.
 **WT:** instalacja — § 187 (2026) / § 183 (2002).
 
-**Ustalenia projektu:** okap przez stycznik K-OK z termostatem TK01 przy czopuchu (blokada sprzętowa przy paleniu w kominku); zrzuty mocy PMS K-ZN1–3; czujnik wiatru WS02 ma styk NO — przerwa przewodu pozostaje niewykryta (P-23).
+**Ustalenia projektu:** okap jest pochłaniaczem z gniazda GN22, bez stycznika; TK01 przy czopuchu tylko informuje (P-324); zrzuty mocy PMS K-ZN1–3; czujnik wiatru WS02 ma styk NO — przerwa przewodu pozostaje niewykryta (P-23).

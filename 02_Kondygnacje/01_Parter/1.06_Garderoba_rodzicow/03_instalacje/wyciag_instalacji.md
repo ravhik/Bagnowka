@@ -23,7 +23,7 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 | `CO02.07` | CO02 | podlogowe | 150 mm | 52.4 m | 140 W | NIE | TS06 (LS02.Z5) |
 
 ## 4. Wentylacja / Rekuperacja (1 punktów)
-| ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |
+| ID | Rodzaj | Wydatek [m³/h] | Kanały Flat 51 | X, Y [mm] | Uwaga |
 |---|---|---|---|---|---|
 | `W-1.06` | Wywiew | 20 | 1 szt. | 16600, -12300 | Wywiew garderoby master |
 

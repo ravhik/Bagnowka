@@ -32,7 +32,7 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 | `CO01.06` | CO01 | podlogowe | 200 mm | 99.8 m | 341 W | TAK | TS01 (LS01.Z5) |
 
 ## 4. Wentylacja / Rekuperacja (1 punktów)
-| ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |
+| ID | Rodzaj | Wydatek [m³/h] | Kanały Flat 51 | X, Y [mm] | Uwaga |
 |---|---|---|---|---|---|
 | `W-1.01` | Wywiew | 20 | 1 szt. | 10700, -7225 | Wywiew ze strefy wejściowej — na osi sufitu x=10700, 0,40 m od K1c |
 

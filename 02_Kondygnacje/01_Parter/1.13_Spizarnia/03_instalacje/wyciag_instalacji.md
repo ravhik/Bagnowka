@@ -24,9 +24,9 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 _Brak pętli CO._
 
 ## 4. Wentylacja / Rekuperacja (1 punktów)
-| ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |
+| ID | Rodzaj | Wydatek [m³/h] | Kanały Flat 51 | X, Y [mm] | Uwaga |
 |---|---|---|---|---|---|
-| `W-1.13` | Wywiew | 50 | 2 szt. | 5880, -7380 | Bezpośrednio nad AirFryerem w rogu wsch. NE, przed licem górnych półek (stałe 50 m³/h, 2 kanały 51×132 nad stropem, P-237; okno O11 wolne) |
+| `W-1.13` | Wywiew | 50 | 2 szt. | 5880, -7380 | Bezpośrednio nad AirFryerem w rogu wsch. NE, przed licem górnych półek (stałe 50 m³/h, 2 kanały Flat 51 nad stropem, P-237; okno O11 wolne) |
 
 ## 5. Połączenia z terenem i ogrodem — E6 rev. P (0 punktów)
 _Brak przyłączy terenu w tym pomieszczeniu._

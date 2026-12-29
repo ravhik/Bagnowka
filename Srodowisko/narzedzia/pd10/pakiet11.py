@@ -10,7 +10,7 @@ x.wb.remove(x.wb.active)
 def ark(n,k,wiersze,w):
     x.arkusz(n,k,[[round(a,3)if isinstance(a,float) else a for a in row] for row in wiersze],w)
 def publ():
-    ark('PD11','Bagnówka  /  26.12.2026|Sanitarne poddasza bez ogrzewania podłogowego • projekt do uzgodnień',[
+    ark('PD11','Bagnówka  /  29.12.2026|Sanitarne poddasza bez ogrzewania podłogowego • projekt do uzgodnień',[
         ['Zakres','IS-2.xx woda, odpływy i powietrze w pokojach, IS-08 szafa RP1 i CO03, IS-09 sauna, IS-10 WOD-KAN, IS-11 wentylacja, IS-12 strych techniczny, IS-13 kanały nad sufitem, IS-14 serwis centrali, IS-15 trasy kabli.'],
         ['Ogrzewanie','Pętle, dojścia, moc i nastawy są wyłącznie na arkuszach CO-2.01…CO-2.07 rew. 2.'],
         ['Źródła','K-2 i K-18, budynek.yaml, dane pokoi PD10, WK-02, W-02.'],

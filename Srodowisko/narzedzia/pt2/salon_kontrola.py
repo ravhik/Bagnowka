@@ -16,6 +16,12 @@ def nawiew():
     return read(ROOT/'01_Baza_Domu/instalacje/wentylacja_ac.yaml')['wentylacja']['N-1.09']
 
 
+def nawiewy():
+    """P-327: dwa nawiewniki salonu po 45 m³/h."""
+    w = read(ROOT/'01_Baza_Domu/instalacje/wentylacja_ac.yaml')['wentylacja']
+    return {k: w[k]['xy'] for k in ('N-1.09', 'N-1.09b')}
+
+
 def optyka(s, punkty):
     """Test widoczności całej średnicy świecącej i odbicia w pionowej tafli TV."""
     a = s.c['oswietlenie']
@@ -104,11 +110,11 @@ def kontrola(s, d):
         e.append('GN15 koliduje z HD02')
     if box(*s.kominek['wklad']['rect']).distance(Point(*p['DET06'][:2])) < 2500:
         e.append('DET06 zbyt blisko wkładu')
-    n = nawiew()['xy']
-    if math.dist(n,p['DET06'][:2]) < 1000:
+    N = nawiewy().values()
+    if min(math.dist(n,p['DET06'][:2]) for n in N) < 1000:
         e.append('DET06 w strefie nawiewu')
     for k in ('S1a','S1b','S2a','S2b'):
-        if math.dist(n,p[k][:2]) < 450 or math.dist(p['DET06'][:2], p[k][:2]) < 500:
+        if min(math.dist(n,p[k][:2]) for n in N) < 450 or math.dist(p['DET06'][:2], p[k][:2]) < 500:
             e.append(k+' kolizja na suficie')
         if d['punkty'][k][5] != d['oprawy'][k][7] or (k.startswith('S2') and 'DIM2.O2' not in d['punkty'][k][5]):
             e.append(k+' błędny kanał')

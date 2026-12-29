@@ -18,11 +18,12 @@ sauna:
   lazienka: [11050,7410,2500,75]
 # Woda po północnej stronie sauny. Osie wiązek, odgałęzienia od magistrali.
 woda:
-  magistrala: [[2940,8690],[2940,8980],[4410,8980],[4410,6590],[7980,6590],[7980,4930],[10330,4930]]
-  N2: [[10330,4930],[11060,4930],[11300,5170],[11300,7100],[11640,7100],[11800,7320]]
+  magistrala: [[2940,8690],[2940,8900],[4332,8900],[4332,6590],[7980,6590],[7980,4930],[10330,4930]]
+  N2: [[8060,6300],[8060,6590],[9790,6590],[9790,7060],[11360,7060],[11360,8215],[11900,8215],[11900,7320]]    # od trójnika w szafce U3
   U3: [[7980,6300],[8060,6300]]
   W1: [[10330,4930],[11245,4930],[11245,4560]]
-  WC3: [[9110,4930],[9110,4540]]
+  WC3: [[11245,4560],[9110,4560],[9110,4540]]    # od podejścia wanny, za ścianką kolankową
+woda_nad_posadzka: [U3, WC3]                                     # trójniki w szafce U3 i za ścianką, żeby rury nie krzyżowały się w podłodze (P-325)
 # Osie odpływów przy przyborach, lokalne do gotowej posadzki. Założenie.
 os_odplywu: {U3: 410, WC3: 210, W1: -115, N2: -119, WP3: -117}  # N2 i WP3 w EPS pod rurami CO (spód jastrychu -90)
 dn_dodatkowe: {WP3: 50, U3: 75}                                   # U3: 5,8 m do pionu, DN75 i zawór napowietrzający w szafce
@@ -30,7 +31,7 @@ nad_posadzka: [U3, WC3]                                          # za ścianką 
 
 # Osie rozdzielcze CO03 26×3 od pionu S1 we wnęce SP12a (P-192).
 magistrale_co:
-  Z: [[2820,8690],[2820,9100],[5200,9100],[5200,10065],[7570,10065],[7570,11465],[9180,11465],[9180,11490]]
-  P: [[2885,8620],[2885,9040],[5260,9040],[5260,9995],[7630,9995],[7630,11405],[9240,11405],[9240,11490]]
-# Cała magistrala leży w izolacji podłogi: holem, potem tuleją pod ścianą SP08 i pod szafkę CO03. Nic nie biegnie po ścianach strychu (P-252).
-przejscie_SP08: {x: [7520, 7680], opis: "otwór 160 × 60 w ścianie działowej przy stropie, zostawić przy murowaniu"}
+  Z: [[2820,8690],[2820,12495],[5620,12495],[5620,11980],[8762,11980],[8762,11662],[9180,11662]]
+  P: [[2885,8620],[2885,12434],[5555,12434],[5555,11915],[8700,11915],[8700,11600],[9180,11600]]
+# Cała magistrala leży w izolacji podłogi: holem, otworem pod ścianą SP08, za ścianą-szafą i pod szafkę CO03. Nic nie biegnie po ścianach strychu (P-252).
+przejscie_SP08: {x: [2785, 4070], opis: "otwór 1285 × 140 w ścianie działowej przy stropie: magistrala CO i osiem kanałów płaskich, nadproże na całej szerokości, zostawić przy murowaniu; dwa kanały 1.04 idą otworem drzwi D-2.07"}

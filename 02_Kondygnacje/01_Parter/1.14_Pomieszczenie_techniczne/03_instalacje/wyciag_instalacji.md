@@ -2,7 +2,7 @@
 
 > Wygenerowano automatycznie przez `scal_dom.py` z centralnej bazy domu (`01_Baza_Domu/instalacje/`). **Nie edytuj tego pliku ręcznie.**
 
-## 1. Elektryka, oświetlenie i Smart Home (31 punktów)
+## 1. Elektryka, oświetlenie i Smart Home (30 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
 | `AC-T` | G | 1180, -9390, 2470 | N | RG | T1-QT / regulator lokalny | Puszka rezerwowa chłodzenia technicznego (etap II jeśli potrzebne; po odchudzeniu RACK do 27U wywiew W-1.14 wystarcza) |
@@ -16,7 +16,6 @@
 | `GN32` | G | 145, -8260, 1050 | E | R-AUT | RA-Q12 / — | Gniazdo serwisowe 2P+Z |
 | `HV01` | H | 3300, -8425, 1200 | W | R-AUT | — / T1 C300 TCP przez SW-DIN-RA, RG/IO2.DO03–05 SG A/B, EVU przez styki separowane | Strefa zacisków PC, dostęp z przodu. S1156-13 Modbus TCP, SG Ready, blokada i C432. Potwierdzić wejścia i dodatkowe pary T1. |
 | `ISP01` | T | 480, -8920, 150 | E | RACK | — / ONT → router/firewall | C307 w posadzce z osi 830/−9130 do rewizji cokołu. Przełącznica u góry RACK. |
-| `K-OK` | H | 300, -7780, 1100 | E | R-AUT | RA-Q25 / styk pomocniczy → IO1.DI12 | Stycznik okapu 20 A, cewka 24 V DC (w R-AUT) |
 | `KD-T` | T | 215, -8380, 1780 | E | SATEL | T1-KD / KD01 / KD02 | Kontroler dostępu i jednostka czytnika linii papilarnych, bufor 12 V i separacja rygla |
 | `PC-AUT` | G | 3300, -8425, 1350 | W | R-AUT | RA-Q10 / — | Automatyka PC + pompy obiegowe + LS01 (B1) |
 | `PG1` | L | 2300, -7900, 2800 | SUFIT | R-AUT | RA-Q02 / IO1.DO05 | Linia N–S nad polem pracy, PG2 osobno z łącznikiem ręcznym. |
@@ -62,9 +61,9 @@ _PW IS nie przewiduje własnej pętli grzewczej w 1.14._
 Razem **4071 W**. Odcinki od szafki i podział stref wg [IS-1.14](IS-1.14_T1.pdf). Długości końcowe po wyznaczeniu całych pętli w pokojach.
 
 ## 4. Wentylacja / Rekuperacja (1 punktów)
-| ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |
+| ID | Rodzaj | Wydatek [m³/h] | Kanały Flat 51 | X, Y [mm] | Uwaga |
 |---|---|---|---|---|---|
-| `W-1.14` | Wywiew | 30 | 1 szt. | 3000, -8000 | Wywiew kotłowni / techniki |
+| `W-1.14` | Wywiew | 30 | 1 szt. | 3600, -7700 | Wywiew kotłowni w ścianie od spiżarni; rura Ø100 pod sufitem spiżarni, otwór w stropie nad spiżarnią (P-325) |
 
 ## 5. Połączenia z terenem i ogrodem — E6 rev. P (2 punkty)
 > Źródło: `01_Baza_Domu/instalacje/teren_ogrod.yaml`; kontrole i pełny wykaz: `02_Kondygnacje/03_Zewnetrze/03_instalacje/wyciag_instalacji.md`.

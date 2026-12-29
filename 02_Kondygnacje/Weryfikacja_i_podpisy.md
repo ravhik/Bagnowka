@@ -47,9 +47,9 @@ Sprawdzono gniazda, włączniki i sceny dla pięciu osób na podstawie tabel pun
 | Smart Home | Rezerwa wyjść modułów co najmniej 20 %, miejsca w szafach 30 % (P-285). Alarm mieści się w akumulatorze 17 Ah i zasilaczu 2 A. Czujnik wiatru WS02: osobny styk NC dla każdej szafy | Programy boneIO i Home Assistant nie są jeszcze napisane. Próba czujnika obecności przed zakupem kompletu |
 | Ogrzewanie i chłodzenie | Moc podłogi pokrywa straty poza 1.05 i 1.08, co inwestor przyjął | Obliczenia końcowe po wyborze posadzek |
 | Woda i kanalizacja | Wszystkie rury mają spadek i mieszczą się między ławą a wieńcem. Dno wylotu −1,30 | Poziom wlotu zbiornika szczelnego i kołnierze przeciw wodzie gruntowej |
-| Wentylacja | Bilans 505/505 m³/h. Szacowany opór najdłuższej drogi: nawiew ok. 100 Pa, wywiew ok. 140 Pa | Dostawca potwierdza punkt pracy Q600, hałas i nastawy |
+| Wentylacja | Bilans 505/505 m³/h. Szacowany opór najdłuższej drogi: nawiew ok. 90 Pa, wywiew ok. 130 Pa, bez tłumików | Dostawca potwierdza punkt pracy Q600, hałas i nastawy |
 | Ochrona przeciwpożarowa | Czujki dymu w technicznym, holach, salonie, gabinecie i wszystkich sypialniach, ciepła w garażu, kuchni i spiżarni. W garażu czujka ciepła jest właściwa, bo spaliny dawałyby fałszywe alarmy | Okno O11 EI 30, przycisk wyłącznika prądu i miejsce magazynu energii |
-| Kominek | Wkład mieści się w zabudowie, okap jest blokowany przy paleniu. Czujka czadu DET14 w salonie. Dopływ powietrza reguluje dźwignia wkładu | Bez pisemnego atestu szczelności wkładu nie zamawiać. Zamiennik: wkład narożny z dopuszczeniem do pracy niezależnej od powietrza w pomieszczeniu |
+| Kominek | Wkład mieści się w zabudowie, okap jest pochłaniaczem i nie wyciąga powietrza z domu (P-324). Czujka czadu DET14 w salonie. Dopływ powietrza reguluje dźwignia wkładu | Bez pisemnego atestu szczelności wkładu nie zamawiać. Zamiennik: wkład narożny z dopuszczeniem do pracy niezależnej od powietrza w pomieszczeniu |
 
 ### Rury w ścianach fundamentowych
 

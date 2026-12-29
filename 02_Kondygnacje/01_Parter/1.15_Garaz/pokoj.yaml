@@ -85,7 +85,7 @@ garaz_g3:
   brama: {szerokosc: 5500, od_y: -135, do_y: -2900, spod: 2360, zrodlo: 'DG1 PW K / E4B, zasięg z prowadnicą do potwierdzenia'}
   warsztat: {oprawa: GrW, wylacznik: miejscowy, lm: 1400, K: 4000, CRI: 90, kat: 85, cel_lx: 500}
   pv_bess:
-    polac_S_panele: '15–16 szt. w poziomie (1762×1134 mm, 450–500 Wp) = 7,2–8,0 kWp (po odliczeniu kosza skrzydła oraz wyjść OKAP i WYRZ na połaci S)'
+    polac_S_panele: '16 szt. w poziomie (1762×1134 mm, 450–500 Wp) = 7,2–8,0 kWp (po odliczeniu kosza skrzydła; na połaci S nie ma wyjść wentylacji, P-324)'
     polac_W_rezerwa: '8 szt. na czystej połaci zach. skrzydła (bez okien/komina) = +3,6–4,0 kWp (razem do 11–12 kWp na 2 MPPT)'
     falownik: 'Fronius Symo GEN24 12.0 Plus SC (2 MPPT, 12 kW pełnego backupu EPS B1)'
     bess: 'BYD Battery-Box Premium HVM 13.8 kWh (5 modułów + BCU 2.0, 1461 mm; rezerwa +233 mm na 6. moduł do 16,6 kWh)'

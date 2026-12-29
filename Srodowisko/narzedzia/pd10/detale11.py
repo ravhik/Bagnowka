@@ -130,7 +130,7 @@ def wm():
             r.opis(k+' / skropliny',l.interpolate(.62,normalized=True).coords[0] if k=='W17' else l.coords[-1],25,2.2,w)
         if w!='S-WENT-KANAL':continue
         if not k.startswith(('W-','N-')):
-            r.linie(l,w,color=5 if k=='SUP-P' else 30 if k!='OKAP' else 8,lineweight=35)
+            r.linie(l,w,color=5 if k=='SUP-P' else 30,lineweight=35)
             r.opis(k,l.coords[0],25,2.1,w)
             continue
         col=5 if k.startswith('N-') else 30
@@ -154,7 +154,7 @@ def wm():
     for t,b in [('02    /    Zmiana W-02','Wariant A01 z osobnym nawiewem świeżym 25 i wyciągiem 30 m³/h w saunie. Wyciąg łazienki 75 m³/h. Pozostałe wartości z PW. Z 2.01 do parteru schodami nadal 70 m³/h.'),
         ('03    /    Przestrzeń techniczna','Kanały leżą w wolnej przestrzeni nad jętkami, pod kalenicą. Nie ma ich w skosie ani w wełnie. Droga ze strychu, przekroje i klapa na IS-13. Przejścia przez dach uzgodnić z WK. Nie ciąć elementów więźby.'),
         ('04    /    Centrala','Q600 ERV w 2.07, bez odpływu skroplin. Wywiew sauny w stali do miejsca o potwierdzonej temperaturze. Wymaga zgody producenta centrali. Zweryfikować 505 m³/h przy rzeczywistych oporach, tłumiki, czerpnię i wyrzutnię.'),
-        ('05    /    Skrzynki','Cztery zestawy ComfoWell 520 z tłumikami. W strychu WP, NP i WG dla parteru, IS-12. Nad sufitem holu NG dla poddasza, IS-13.'),
+        ('05    /    Skrzynki','Parter: pięć rozdzielaczy Flat 51 w podłodze strychu, IS-12. Poddasze: skrzynka ComfoWell 520 NG nad sufitem holu, IS-13.'),
         ('06    /    Split W17','W bruździe SP07 do podłogi siłowni, dalej w ociepleniu do ściany wschodniej przy Y −16110. PVC 32, spadek co najmniej 1 %, wylot nad opaską żwirową. Szczegóły na IS-K2…K5.'),
         ('07    /    Odbiór','Próba wodna odpływu W17, regulacja anemostatów przy zamkniętych drzwiach, odczyt na każdej gałęzi, pomiar hałasu i temperatury pod ławą. Odbiornik skroplin W17 potwierdzić przed montażem.')]:
         y=dodaj(r,649,y,t,b,172)

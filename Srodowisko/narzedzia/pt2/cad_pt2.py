@@ -7,7 +7,7 @@
 - PT02-G01 (1:50): Elektryka, osprzęt Simon 55, SATEL, LAN/PoE, Audio i trasy kablowe
 - PT02-S01 (1:50): Instalacje WOD-KAN — rzeczywiste trasy ZW/CW/kanalizacji ze spadkami i Z-3/KS1
 - PT02-C01 (1:50): Ogrzewanie podłogowe, ścienne i chłodzenie pasywne — 19 rzeczywistych pętli CO01/CO02
-- PT02-H01 (1:50): Rekuperacja Zehnder Q600 (trasy 51×132), KN-1.11 i klimatyzacja W2, W3 (W2, W3)
+- PT02-H01 (1:50): Rekuperacja Zehnder Q600 (trasy Flat 51), KN-1.11 i klimatyzacja W2, W3 (W2, W3)
 - PT02-K01 (1:50): Koordynacja międzybranżowa, wnęki instalacyjne, przepusty i strefy zakazu wiercenia
 - PT02-W01..W06 (1:25): Szczegółowe, zwymiarowane karty stref bez śmieci sąsiednich pomieszczeń
 - PT02-R01 (1:20): Rozwinięcia ścian — 1.05 Łazienka, 1.08 WC, 1.01 Wiatrołap (od ±0,00!)
@@ -441,23 +441,23 @@ def build_all_18_sheets():
     r.pakapit('Kolor niebieski = pętle z chłodzeniem pasywnym (min. temp. zasil. 18°C > punkt rosy 15,8°C). Kolor czerwony = ogrzewanie ścienne 1.05/1.08 (strefa bez wiercenia!).', 408, 108, 174, 2.0)
     saved.append(_save_to_pt2(r))
 
-    # 8. PT02-H01: Rekuperacja (trasy 51×132) + okap KN-1.11 + W2, W3
-    r = _sheet('H01', 'PARTER 1.01–1.15   /   Rekuperacja Zehnder Q600 i klimatyzacja W2, W3', 'PT02 • kanały płaskie 51×132 w 140 mm EPS, N:300 / W:370 m³/h, KN-1.11, W2/W3', '1:50', 'Wentylacja i klimatyzacja')
+    # 8. PT02-H01: Rekuperacja (trasy Flat 51) + W2, W3
+    r = _sheet('H01', 'PARTER 1.01–1.15   /   Rekuperacja Zehnder Q600 i klimatyzacja W2, W3', 'PT02 • kanały płaskie Flat 51 w 140 mm EPS, N:300 / W:370 m³/h, W2/W3', '1:50', 'Wentylacja i klimatyzacja')
     r.rzutnia(22, 16, 380, 384, cen_all, 50)
     r.polnoc(388, 384)
     r.podzialka(28, 14, 50, 5)
     _draw_structure(r, 50, reg_all)
     _draw_furniture(r, 50, 'BG', reg_all)
-    # Rzeczywiste trasy kanałów płaskich 51×132 z pionu pod skrzynkami SN/SW w 2.07 (3750, -11750 / -12500)!
-    hub_n = (3750, -11750)
-    hub_w = (3700, -12500)
+    # Rzeczywiste trasy kanałów płaskich Flat 51 z rozdzielaczy na strychu (P-325)
+    import cad_instalacje_dom as CI
+    for k, L in CI.kanaly().items():
+        for g in L:
+            _poly(r, list(g.coords), K, col=(30, 125, 195) if k[0] == 'N' else (205, 95, 45))
     for k, a in sorted(V.items()):
         x, y = a['xy']
         if a['rodzaj'] == 'nawiew':
-            _poly(r, [hub_n, (x, hub_n[1]), (x, y)], K, col=(30, 125, 195))
             col = (160, 215, 240)
         elif a['rodzaj'] == 'wywiew':
-            _poly(r, [hub_w, (hub_w[0], y), (x, y)], K, col=(205, 95, 45))
             col = (245, 195, 165)
         else:
             col = (190, 232, 178)
@@ -473,8 +473,8 @@ def build_all_18_sheets():
             r.opis(f'AC {ack}', (ax, ay), 50, h=1.9, promien=2.6, gr1=True, tlo=True, pole=vp_all)
     r.tabela(408, 392, [('ID', 26), ('Pom.', 18), ('m³/h', 18), ('Rury', 16), ('Dł.m', 18), ('Uwagi / v m/s', 76)],
              [(k, a['pom'], str(a['q']), str(a['rury']), f"{a['trasa_m']:.1f}",
-               f"v={(a['q']/max(1,a['rury'])/3600/0.0054):.2f} m/s" if a['rodzaj'] != 'kompensacja' else 'Ø160 PP-OK (Z-7)')
-              for k, a in sorted(V.items())], h=1.85, pad=0.7, tytul='Bilans i prędkości w kanałach 51×132 (max Δp=26,7 Pa)')
+               f"v={(a['q']/max(1,a['rury'])/3600/0.0054):.2f} m/s")
+              for k, a in sorted(V.items())], h=1.85, pad=0.7, tytul='Bilans i prędkości w kanałach Flat 51 (max Δp=26,7 Pa)')
     saved.append(_save_to_pt2(r))
 
     # 9. PT02-K01: Koordynacja międzybranżowa, wnęki i przepusty
@@ -486,7 +486,6 @@ def build_all_18_sheets():
     _draw_furniture(r, 50, 'BG', reg_all)
     pen = [
         ('P1: WK-01 Ø300 (P-105)', (11920, -6760), (242, 182, 165)),
-        ('P2: OKAP Ø220 (Z-7)', (2910, -12270), (242, 182, 165)),
         ('P3: S1 strop (Z-3)', (4500, -8770), (242, 182, 165)),
         ('P4: KS1 DN110', (11900, -5000), (210, 224, 238)),
         ('W1: Przedścianka CO02', (13585, -6750), (210, 236, 205)),
@@ -500,8 +499,6 @@ def build_all_18_sheets():
         r.opis(lbl, xy, 50, h=1.85, promien=3.0, gr1=True, tlo=True, pole=vp_all)
     r.tabela(408, 392, [('Kod', 20), ('Wymiar mm', 34), ('Branża', 24), ('Wymagana zgoda / warunek', 94)],
              [('WK-01', 'Ø300 strop', 'WK/IS', 'Nowa oś PD09 (11920,-6760) — zgoda WK'),
-              ('OKAP', 'Ø220 strop', 'WK/WM', 'Oś płyty (2910,-12270) — zgoda Z-7'),
-              ('KN-1.11', 'Ø180 ściana', 'WK/WM', 'Czerpnia h+2450 z PP-OK — zgoda Z-7'),
               ('S1', '315×130', 'IS', 'Przesunięcie na zach. od D4 — KRYTYCZNE Z-3'),
               ('R05', '120×3380', 'AW/IS', 'Przedścianka GK pod CO02 (nie kuć w nośnej SW11!)'),
               ('RPral', '900×260', 'WE/AW', 'Zabudowa na SW10 (wymaga SW09=12 cm -> PT-04!)'),

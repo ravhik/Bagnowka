@@ -77,7 +77,7 @@ lok={
 4:'W pokoju jest tylko nawiew. Strugę skierować wzdłuż sufitu ku wolnej podłodze, poza twarzą przy biurku C03.',
 5:'W pokoju jest tylko nawiew, na poziomym pasie sufitu obok M02. Strugę skierować do otwartej strefy, nie w stronę poduszki. Nad sufitem biegną dwie rury nawiewu siłowni. Pod posadzką biegną rury klimatyzacji W2 i W3, trasa na IS-K2. W ich pasie nie kotwić w stropie.',
 6:'Rury nawiewu idą nad sufitem 2.05 i nad pasem sufitu na H 2650. Nawiew poza osią głowy biegacza. Skropliny W17 w podłodze siłowni do elewacji wschodniej, trasa na IS-K2. T04* to propozycja przesunięcia o 120 mm na wschód.',
-7:'Centrala Q600 ERV stoi na ramie przy ścianie zachodniej, przed nią 1 m wolnego. Całą rekuperację zamyka jedna ściana-szafa z drzwiami, serwis na IS-14. Trzy skrzynki ComfoWell 520 z tłumikami i kanały pokazuje IS-12, a drogę kanałów na poddasze IS-13. Rozdzielacz CO03 na SP10 i szafę RP1 pokazuje IS-08. Kanał okapu Ø200 wchodzi z kuchni przez przepust Ø220 i przechodzi pod centralą do tunelu w siedzisku holu. Magistrala CO leży tylko w izolacji podłogi: holem i tuleją pod SP08 przy X 7600. Kanały płaskie parteru schodzą przez posadzkę pod skrzynkami.'}
+7:'Centrala Q600 ERV stoi na ramie przy ścianie zachodniej, przed nią 1 m wolnego. Całą rekuperację zamyka jedna ściana-szafa z drzwiami, serwis na IS-14. Tłumiki, rozdzielacze Flat 51 w podłodze i cztery klapy 300 × 300 pokazuje IS-12, a drogę kanałów na poddasze IS-13. Rozdzielacz CO03 na SP10 i szafę RP1 pokazuje IS-08. Magistrala CO leży tylko w izolacji podłogi: holem i tuleją pod SP08 przy X 7600. Kanały płaskie parteru leżą na stropie w jednej warstwie. Pętla CO03.14 omija klapy.'}
 def pokoj(i):
     sk=25 if i in (1,6) else 20
     r=rys('IS-'+room(i),pokoje[i]['nazwa']+'   /   Woda, kanalizacja, wentylacja',f'1:{sk} + 1:100')
@@ -104,7 +104,6 @@ def pokoj(i):
         elif w in ('S-KAN','S-WOD-ZW') and k in ('U3','WC3','W1','N2','WP3','W17','AHU') and rooms[i].covers(Point(l.coords[0] if w=='S-KAN' else (a,b))):
             r.opis(k+(' / odpływ' if w=='S-KAN' else ' / woda'),l.coords[0] if w=='S-KAN' else (a,b),sk,2.2,w)
     if i==7:
-        r.opis('OKAP Ø200',(2910,-12270),sk,2.3,'S-WENT-KANAL')
         import technika_t2 as T2
         for kk,vv in T2.T['kanaly'].items():
             l=LineString([q[:2] for q in vv['pkt']]).intersection(box(2785,-13035,9275,-10947))
@@ -138,5 +137,5 @@ def pokoj(i):
     koniec(r)
 if __name__=='__main__':
     for i in range(1,8):
-        m.pr['projekt']['data']='2026-12-28' if i<4 else '2026-12-29' if i in (5,6) else '2026-12-26'      # P-318, P-323
+        m.pr['projekt']['data']='2026-12-29'      # P-323, P-324
         if os.getenv('PD_DET','all') in ('all',str(i)):pokoj(i)

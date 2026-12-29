@@ -223,8 +223,8 @@ class Heat(unittest.TestCase):
     def test_tr_114(self):
         self.assertLess(transfer()['speed'],1)
         c=deepcopy(C)
-        c['trasy']['TR-114'][2][1]=[2900,-9040]
-        with self.assertRaisesRegex(ValueError,'ocieplenie'):transfer(c)
+        c['trasy']['TR-114'][0]=450                      # kratka za półką podblatową spiżarni
+        with self.assertRaisesRegex(ValueError,'półka'):transfer(c)
 
 
 if __name__=='__main__':unittest.main()

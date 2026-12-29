@@ -321,15 +321,13 @@ def wentylacja():
         t, z = ("naw", 3.027) if k[0] == "N" else ("wyw", 3.081)
         for g in L:
             c = mz(g.coords, z)
-            rura("went", t, f"{k} kanał płaski 51 × 132 w ociepleniu nad stropem parteru, {V[k]['q']} m³/h", [.132, .051], c, k=0)
+            rura("went", t, f"{k} kanał płaski Flat 51 w ociepleniu nad stropem parteru, {V[k]['q']} m³/h", [.138, .051], c, k=0)
         x, y = (v / 1000 for v in V[k]["xy"])
         rura("went", t, f"{k} skrzynka rozprężna i zawór, {V[k]['q']} m³/h: {V[k]['uwaga'][:90]}", .125, [(x, y, z), (x, y, 2.79)], k=0)
-    x, y = (v / 1000 for v in V["KN-1.11"]["xy"])
-    rura("went", "czerp", "KN-1.11 kompensacja okapu Ø160", .16, [(x, y, 2.45), (x - .5, y, 2.45)], k=0)
     for k, q in INS["kanaly"].items():
         if k == "KOMINEK":
             continue
-        t = "okap" if k == "OKAP" else "czerp" if k == "CZERP" else "wyrz" if k == "WYRZ" else "naw" if k.startswith(("NAW", "R-N")) else "wyw"
+        t = "czerp" if k == "CZERP" else "wyrz" if k == "WYRZ" else "naw" if k.startswith(("NAW", "R-N", "N-", "SUP", "TL-S", "TL-M")) else "wyw"
         rura("went", t, f"{k}: {q['opis']}", q["d"] / 1000, [[c / 1000 for c in p] for p in q["pkt"]], k=1)
 
 

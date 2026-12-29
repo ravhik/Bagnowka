@@ -197,7 +197,7 @@ WYWIEW = {
     "xy": (12600, -10700),
     "q_m3h": 40,
     "kanaly": 2,
-    "wym_kan": "51×132 mm (2 szt.)",
+    "wym_kan": "51×138 mm (2 szt.)",
     "uwaga": "Anemostat wywiewny Ø125 matowy biały w suficie GK +2660 mm",
 }
 

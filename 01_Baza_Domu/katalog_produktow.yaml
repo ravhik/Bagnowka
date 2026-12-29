@@ -260,12 +260,12 @@ produkty:
   AGD-OKAP:
     kat: AGD
     prod: Falmec / Globalo
-    model: Gruppo Incasso 50/70 wersja z silnikiem zewn. dachowym + K-OK
+    model: Gruppo Incasso 50/70 wersja pochłaniacz, filtr tłuszczowy + węglowy lub plazmowy; dostępność wersji i model filtra do potwierdzenia u producenta
     wym: 530×285×320
     mat: stal nierdzewna w obudowie 80×40
     cena_pln: 3900
     status: proponowany
-    zrodlo: P4 F / P-68 / Z-7
+    zrodlo: P-324 (bez kanału na dach)
   AGD-EKSPRES:
     kat: AGD
     prod: Solis
@@ -757,7 +757,7 @@ produkty:
   HVAC-REKUP:
     kat: Rekuperacja
     prod: Zehnder
-    model: ComfoAir Q600 ERV + system kanałów płaskich ComfoTube Flat 51×132 + anemostaty ComfoValve Luna S125/E125
+    model: ComfoAir Q600 ERV + system kanałów płaskich ComfoTube Flat 51 (138 × 51) + anemostaty ComfoValve Luna S125/E125
     wym: 725×570×850 (AHU w 2.07)
     mat: PE/PP + stal biała mat
     cena_pln: 28500

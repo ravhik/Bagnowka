@@ -146,7 +146,7 @@ def odswiez_wyciagi(Y: dict, pokoje: list[tuple[Path, dict]], teren: tuple | Non
         el_pts = [(k, a) for k, a in sorted(pts.items()) if a[0] == kod]
         san_pts = [(k, v) for k, v in sorted(Y['sanitarne'].items()) if v['pom'] == kod]
         co_pts = [(k, v) for k, v in sorted(Y['ogrzewanie'].items()) if kod in str(v['pom'])]
-        wm_pts = [(k, v) for k, v in sorted(Y['wentylacja'].items()) if k.endswith('-' + kod)]
+        wm_pts = [(k, v) for k, v in sorted(Y['wentylacja'].items()) if k[2:6] == kod]
 
         md = [
             f"# Wyciąg instalacji — {kod} {nazwa}\n",
@@ -190,10 +190,10 @@ def odswiez_wyciagi(Y: dict, pokoje: list[tuple[Path, dict]], teren: tuple | Non
 
         md.append(f"\n## 4. Wentylacja / Rekuperacja ({len(wm_pts)} punktów)")
         if wm_pts:
-            md += ["| ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |",
+            md += ["| ID | Rodzaj | Wydatek [m³/h] | Kanały Flat 51 | X, Y [mm] | Uwaga |",
                    "|---|---|---|---|---|---|"]
             for k, v in wm_pts:
-                rodz = 'Kompensacja okapu' if k.startswith('KN') else ('Nawiew' if k.startswith('N-') else 'Wywiew')
+                rodz = 'Nawiew' if k.startswith('N-') else 'Wywiew'
                 md.append(f"| `{k}` | {rodz} | {v['q']} | {v['rury']} szt. | {v['xy'][0]}, {v['xy'][1]} | {v['uwaga']} |")
         else:
             md.append("_Brak punktów wentylacyjnych._")

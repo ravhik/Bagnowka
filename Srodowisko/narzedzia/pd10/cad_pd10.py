@@ -346,5 +346,5 @@ for i in pokoje:
         if typ0=='IS':continue  # Nowy rysunek w is_pd11.py
         if os.getenv('PD_ARKUSZE') and (typ0+'-'+room(i)) not in os.environ['PD_ARKUSZE'].split(','):continue
         if i in (1,2,3,4,5,6) or typ0=='IE' and i==7:m.pr['projekt']['data']='2026-12-28'      # P-280, P-281, P-291
-        else:m.pr['projekt']['data']='2026-12-26'
+        else:m.pr['projekt']['data']='2026-12-29'      # P-330: F-2.07
         arkusz(i,typ0)

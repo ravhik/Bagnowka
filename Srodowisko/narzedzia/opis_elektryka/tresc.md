@@ -147,7 +147,7 @@ Seria osprzętu: Simon 55 Line. Punkty w jednym pasie mają być na jednej osi, 
 
 | Poziom | Co robi | Działa bez |
 |---|---|---|
-| **L0** sprzęt | zabezpieczenia, styczniki, SATEL, zawór wody, termostaty ogrzewania, blokada okapu | wszystkiego poza własnym zasilaniem |
+| **L0** sprzęt | zabezpieczenia, styczniki, SATEL, zawór wody, termostaty ogrzewania | wszystkiego poza własnym zasilaniem |
 | **L1** moduł w rozdzielnicy | klawisz włącza lampę, czujnik ruchu włącza światło, żaluzje, ściemnianie, wiatr, ograniczanie mocy | Home Assistant, sieci, internetu |
 | **L2** Home Assistant | sceny łączące pokoje, harmonogramy, nastawy, powiadomienia, podgląd | internetu |
 | **L3** internet | zdalny dostęp przez VPN, prognoza pogody | nie jest wymagany |
@@ -218,7 +218,7 @@ Długości są z projektu, a C038 i C297-M to szacunek. Zmierzyć przed zakrycie
 - Rekuperator Zehnder ComfoAir Q600 na strychu: wejście STOP z alarmu pożarowego, wejście „Wietrzenie” ze styku R-AUT/IO1.DO15 (kabel C483, potrzebna puszka Option Box).
 - Klimatyzacja: trzy jednostki zewnętrzne na płycie w opasce przy sypialni, od wschodu (AC-W2, AC-W3, AC-W17), wewnętrzne w sypialni, jadalni i siłowni.
 - Kominek ma ręczną regulację powietrza i nie potrzebuje zasilania. Przy nim są tylko LED we wnęce (S5) i termostat TK01.
-- Okap nie ruszy, gdy kominek jest gorący: termostat TK01 przerywa cewkę stycznika okapu.
+- Okap jest pochłaniaczem bez kanału na dach, zasilanie z gniazda GN22, bez stycznika. Termostat TK01 tylko informuje, że w kominku się pali (P-324).
 - Sauna ma własny sterownik. **Nie wolno jej włączać zdalnie** ani wznawiać po powrocie zasilania. Sterownik daje tylko sygnał pracy.
 
 ### 5.6 Podłogówka: zestawy strefowe LS01–LS03

@@ -19,7 +19,7 @@ C:\Projects\Bagnowka\
 │   └── instalacje\                 # Centralne systemy (przekrój pionowy całego domu!)
 │       ├── wod_kan.yaml            # Przybory, piony, kolektory, średnice
 │       ├── ogrzewanie_co.yaml      # Rozdzielacze CO01/CO02 i chłodzenie pasywne (pętle: podlogowka_parter.yaml, podlogowka_poddasze.yaml)
-│       ├── wentylacja_ac.yaml      # Rekuperacja Zehnder Q600, kanały 51×132, kompensacja okapu
+│       ├── wentylacja_ac.yaml      # Rekuperacja Zehnder Q600, kanały Flat 51, okap pochłaniacz
 │       ├── elektryka_sh.yaml       # Rozdzielnice, moduły BoneIO/Shelly, rezerwy, pytania inwestora
 │       ├── punkty_parter_baza.json # Współrzędne i parametry 292 punktów elektrycznych/SH + 76 opraw
 │       └── teren_ogrod.yaml        # Instalacje terenu i ich połączenia z domem (gniazda, słupki, oświetlenie, sondy PC, woda, kanalizacja)

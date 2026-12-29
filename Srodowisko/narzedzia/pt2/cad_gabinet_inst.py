@@ -411,7 +411,7 @@ def detal_posadzka(r, o):
 
 
 def detal_nawiew(r, o):
-    """Nawiewnik N-1.04: płyta 200, styropian 140, kanały 51 × 132, skrzynka rozprężna, zawór Ø125. 1:10."""
+    """Nawiewnik N-1.04: płyta 200, styropian 140, kanały 51 × 138, skrzynka rozprężna, zawór Ø125. 1:10."""
     s = 10
     P = lambda x, z: (o[0] + x, o[1] + z)
     B = lambda x0, z0, x1, z1: box(*P(x0, z0), *P(x1, z1))
@@ -436,7 +436,7 @@ def detal_nawiew(r, o):
     for a in (-1, 1):
         r.lam([P(60 * a, -22), P(230 * a, -42), P(205 * a, -30)], 'S-WENTYLACJA', lineweight=18)
         r.linia(P(230 * a, -42), P(212 * a, -56), 'S-WENTYLACJA', lineweight=18)
-    for p_, q, t in (((-300, 232), (470, 400), '2 × kanał płaski 51 × 132 w styropianie, 30 m³/h każdy'), ((100, 262), (470, 330), 'skrzynka rozprężna niska h ≤ 75, 2 króćce'),
+    for p_, q, t in (((-300, 232), (470, 400), '2 × kanał płaski 51 × 138 w styropianie, 30 m³/h każdy'), ((100, 262), (470, 330), 'obudowa zaworu Flat 51 z dwoma króćcami'),
                      ((62, 120), (470, 220), 'rura Ø125 w otworze Ø150 w płycie 200; uszczelnić'), ((82, -6), (470, 60), 'zawór nawiewny Ø125 w licu sufitu, nastawa 60 m³/h'), ((300, 300), (470, 280), 'styropian 14 cm podłogi poddasza')):
         r.odnosnik(P(*p_), P(*q), t, s)
     r.tekst('+2,80', P(-400, -28), 1.8, s, 'ML', 'X-WYMIARY', tlo=True, rejestruj=False)
@@ -467,9 +467,9 @@ def arkusz_detale():
     y = r.tabela(xt, 372, [('Chłodzenie', 98), ('Wartość', 28), ('Podstawa', 151)], cr, h=2.0, pad=.6, tytul='BILANS CHŁODU')
     w = I.wentylacja()
     wt = [
-        ['Nawiew N-1.04', '60 m³/h, 2 × 51×132', f"{L2(w['v_kan'])} m/s w kanale, {L2(w['krotnosc'])} wymiany/h; położenie {XY(D.NAWIEW)}"],
+        ['Nawiew N-1.04', '60 m³/h, 2 × 51×138', f"{L2(w['v_kan'])} m/s w kanale, {L2(w['krotnosc'])} wymiany/h; położenie {XY(D.NAWIEW)}"],
         ['CO2 w stanie ustalonym', f"{w['praca1']:.0f} / {w['praca2']:.0f} / {w['sen2']:.0f} ppm", '1 osoba przy pracy / 2 osoby / 2 osoby śpiące; > 1000 ppm → wyższy bieg (TH08)'],
-        ['Odpływ powietrza', f"podcięcie drzwi 15 mm = {w['szczelina']:.0f} cm²", f"{L2(w['v_drzwi'])} m/s pod drzwiami do 1.02 (≥ 80 cm², PN-B-03430)"],
+        ['Odpływ powietrza', f"podcięcie drzwi 21 mm = {w['szczelina']:.0f} cm²", f"{L2(w['v_drzwi'])} m/s pod drzwiami do 1.02 (≥ 80 cm², PN-B-03430)"],
     ]
     y = r.tabela(xt, y - 6, [('Wentylacja', 44), ('Wartość', 58), ('Uwagi', 175)], wt, h=2.0, pad=.6, tytul='WENTYLACJA') - 8
     r.pt('UWAGI WYKONAWCZE', xt, y, 2.5, gr=True)
@@ -491,7 +491,7 @@ if __name__ == '__main__':
     zapisz(arkusz_ie(), 'IE-1.04_Elektryka_SmartHome')
     CG.DATA = '2026-12-28'
     zapisz(arkusz_schemat(), 'IE-1.04_02_Schemat_polaczen')
-    CG.DATA = '2026-12-25'
+    CG.DATA = '2026-12-29'
     r_, y_ = arkusz_detale()
     print('IS: dół uwag', round(y_))
     zapisz(r_, 'IS-1.04_02_Detale_Chlodzenie_Wentylacja')

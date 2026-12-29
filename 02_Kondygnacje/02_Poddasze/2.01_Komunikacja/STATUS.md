@@ -16,7 +16,7 @@ Uzgodnić detal balustrady i podział O8 z projektantem PB. Wykonać pomiar Wi-F
 
 O8 ma stałe dolne pole do H 900. Nad siedziskiem H03 skrzydło tylko uchylne, pełne otwarcie kluczem do mycia (P-196). Siedzisko 1897 × 943 od ściany strychu do obudowy pionu, blat w linii parapetu O8, materac 90 i LED w cokole, bez kinkietów (P-263). Pod blatem idą kanały, dlatego jest to stała zabudowa z jednym gładkim frontem, bez szuflad i podziałów (P-250, P-251). Ściana strychu gładka, rozdzielnicy w holu nie ma. AP03 dostępny z pełnej posadzki. Sprawdzić pokrycie przy biurkach i TV przy zamkniętych drzwiach. Bez drugiego AP przed pomiarem. Transfer do 2.03 i 2.07, bez nawiewnika w holu.
 
-Instalacje sanitarne: Woda z pionu S1 idzie pod podłogą do łazienki 2.03. Hol bez nawiewnika. Kanały rekuperacji i okapu idą tunelem w siedzisku, pionem SP12a w rogu przy oknie i nad sufitem. Klapa 450 × 680 w suficie, między jętkami z rysunku K-4, daje dostęp do skrzynki NG (P-247, P-250, P-318): [IS-13](../Detale_PD11/IS-13.pdf). Dylatację i osłony rur w progach ustalić przed wylewką.
+Instalacje sanitarne: Woda z pionu S1 idzie pod podłogą do łazienki 2.03. Hol bez nawiewnika. Kanały rekuperacji (nawiew, wywiew i wyrzut, bez okapu, P-324) idą tunelem w siedzisku, pionem SP12a w rogu przy oknie i nad sufitem. Klapa 450 × 680 w suficie, między jętkami z rysunku K-4, daje dostęp do skrzynki NG (P-247, P-250, P-318): [IS-13](../Detale_PD11/IS-13.pdf). Dylatację i osłony rur w progach ustalić przed wylewką.
 
 [Uzgodnienia sanitarne](../Uzgodnienia_PD11.md) · [Koordynacja wnętrz i elektryki](../Koordynacja_PD10.md) · [Punkty i kontrole](../Zestawienia_PD10.xlsx) · [Obliczenia](../Obliczenia_PD11.xlsx)
 

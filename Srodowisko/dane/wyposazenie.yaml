@@ -3,7 +3,7 @@
 # nr — numer pozycji na rzutach (konwencja W01); z — wysokość podstawy; w: obiekt, w którym / na którym stoi (wyłącza kontrolę kolizji z nim)
 # ---------------------------------------------------------------- 1.11 KUCHNIA
 - {id: K-PLYTA, typ: AGD-PLYTA-60, pom: "1.11", xy: [2945, -12270], rot: 90, z: 910, nr: "02", w: [KA], zrodlo: "E5 (oś modułu M2)"}
-- {id: K-OKAP, typ: AGD-OKAP-BOX, pom: "1.11", xy: [2635, -12270], rot: 90, z: 1560, nr: "07", par: {h: 1240}, zrodlo: "P3 §8: okap podszafkowy w obudowie w kolorze ściany; spód +1,56 jak w E5"}
+- {id: K-OKAP, typ: AGD-OKAP-BOX, pom: "1.11", xy: [2635, -12270], rot: 90, z: 1560, nr: "07", par: {h: 1240}, zrodlo: "P3 §8: okap podszafkowy, pochłaniacz bez kanału (P-324), w obudowie w kolorze ściany; spód +1,56 jak w E5"}
 - {id: K-ZLEW, typ: ARM-ZLEW-ETAGON700, pom: "1.11", xy: [2975, -10970], rot: 90, z: 910, nr: "04", w: [KA], zrodlo: "E5 (oś zlewu = oś O1)"}
 - {id: K-BATERIA, typ: ARM-BAT-CATRIS-SF, pom: "1.11", xy: [2715, -10970], rot: 90, z: 910, w: [KA], zrodlo: "E3 A2"}
 - {id: K-FILTR, typ: ARM-FILTR-MORION, pom: "1.11", xy: [2890, -9802], rot: 90, z: 118, w: [KA], zrodlo: "ankieta 03: „może być w szafce bliżej narożnika”; P-28"}

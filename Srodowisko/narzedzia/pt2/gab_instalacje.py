@@ -11,7 +11,7 @@ Zmiany względem PW IS i PW rev2 (rejestr P-176…P-181):
     przez podłogę gabinetu nie idą już cudze pętle (1.05–1.08);
   • podłogówka obejmuje całą posadzkę, także pod witryną, komodą i kanapą, a przy oknach do podłogi O3 i O4 rury leżą co 50 mm
     (zasady inwestora z 2026-12-20; w obliczeniu mocy powierzchnie pod meblami liczone z redukcją);
-  • nawiew N-1.04 przed oknem O4; kanały 2 × 51 × 132 w warstwie styropianu nad stropem;
+  • nawiew N-1.04 przed oknem O4; kanały 2 × 51 × 138 w warstwie styropianu nad stropem;
   • nowy obwód RPral-Q17 drukarki 3D z przekaźnikiem K-3D odcinanym przez SATEL (L0);
   • LED witryny G5 na RPral/PWM2.CH8 (wolny w bazie punktów i w elektryka_sh.yaml).
 Uruchomienie: gab_instalacje.py [--zapisz-baze]."""
@@ -172,8 +172,8 @@ def zyski():
 
 
 # ============================================================ 2. WENTYLACJA
-WENT = dict(id="N-1.04", xy=D.NAWIEW, q=60, rury=2, kanal=(51, 132), zawor=125,
-            trasa=[(13030, -9100), (13030, -5570), (15150, -5570), D.NAWIEW], A_kan=0.0052)
+WENT = dict(id="N-1.04", xy=D.NAWIEW, q=60, rury=2, kanal=(138, 51), zawor=125,
+            trasa=[(13030, -9100), (13030, -5570), (15150, -5570), D.NAWIEW], A_kan=0.0055)
 DL_WENT_PWIS, WENT_PWIS = 16.5, (15600, -5600)        # baza domu: trasa 16,5 m do 15,60 / −5,60
 
 
@@ -182,8 +182,9 @@ def wentylacja():
     q = WENT["q"]
     v = q / WENT["rury"] / 3600 / WENT["A_kan"]
     co2 = lambda l_h: 420 + l_h / (q * 1000) * 1e6
-    tr = DL_WENT_PWIS - abs(WENT_PWIS[0] - WENT["xy"][0]) / 1000 + abs(WENT_PWIS[1] - WENT["xy"][1]) / 1000
-    szcz = 0.80 * 0.015
+    import cad_instalacje_dom as C                      # P-325: długość z rzeczywistych tras, dłuższy z dwóch kanałów
+    tr = max(g.length for g in C.kanaly()["N-1.04"]) / 1000
+    szcz = 0.80 * 0.021                                 # podcięcie D-1.04 21 mm (P-329)
     dz = (D.XE - D.XW) * (D.YN - D.YS) / 1e6
     return dict(v_kan=v, v_zaw=q / 3600 / (math.pi * .125 ** 2 / 4), praca1=co2(18), praca2=co2(36), sen2=co2(26), trasa=tr, v_drzwi=q / 3600 / szcz,
                 krotnosc=q / (dz * 2.8), szczelina=szcz * 1e4)

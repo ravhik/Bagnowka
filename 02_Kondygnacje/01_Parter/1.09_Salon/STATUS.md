@@ -56,3 +56,7 @@ Każdy arkusz ma obok plik DWG.
 - PIR03 na ścianie przy kominku, 300 mm od obudowy, patrzy na okno tarasowe O5; wkład poza polem widzenia (P-299).
 - DET06 tylko dym, 2,7 m od wkładu. Czad: DET14 nad klawiszami KL24, H 1500 (P-291).
 - Wizualizacje pokazują jeszcze czujkę przy kominku.
+
+## Zmiana · 29.12.2026 (P-327)
+
+- Dwa nawiewy po 45 m³/h: 12300 / −15060 i 12300 / −16650, ponad 1 m od czujki dymu i 1,5 m od miejsc na kanapie.

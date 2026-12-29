@@ -34,6 +34,7 @@ ZM = {
     "RA-Q05": {3: "Gniazda salonu GN16, GN59, robot GN17, GN82, lampki GN84, GN85"},
     "RA-Q09": {3: "Blat kuchni GN23, GN80"},
     "RA-Q24": {3: "Blat kuchni GN24"},
+    "RA-Q25": {3: "Okap GN22 (pochłaniacz) i filtr GN20"},
     "RA-Q26": {3: "Spiżarnia blat A GN28, GN83"},
     "RPral-Q01": {3: "Oświetlenie 1.01–1.04", 4: "RCBO B10", 5: "własny, 30 mA A"},
     "RPral-Q02": {3: "Zasilacze LED 24 V w RPral", 4: "RCBO B6", 5: "własny, 30 mA A"},

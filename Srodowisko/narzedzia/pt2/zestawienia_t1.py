@@ -132,7 +132,7 @@ def common():
         ('IT na wyjściu UPS',it['out'],'W','Bez audio i chłodzenia. Budżet konserwatywny.','Krzywa podtrzymania, czas załączenia i test zaniku.'),
         ('Ciepło w 1.14',it['total'],'W','Scenariusz jednoczesny. Nie liczymy odbiorników PoE poza szafą.','AC-T całoroczne. Moc jawna przy rzeczywistych temperaturach, praca zimą i zrzut awaryjny.'),
         ('Wywiew przy ΔT 5 K',it['vent'],'W','0,34 × 30 × 5 K, powietrze transferowe chłodniejsze od wnętrza.','Bez gwarancji takiej różnicy latem.'),
-        ('TR-114',tr['speed'],'m/s','Wariant H03 → 1.14, przekrój czynny 51×204, %.2f m, szacunek %.2f Pa bez osprzętu.'%(tr['L'],tr['loss']),'λ 0,04 i Σζ 4. Sprawdzić akustykę, odległość od zbrojenia i CO03, opór nawiewnika i tłumika oraz kierunek przepływu.'),
+        ('TR-114',tr['speed'],'m/s','Kratka pęczniejąca EI 30 w ścianie 1.13 | 1.14, 110 cm² czynnej powierzchni, szacunek %.1f Pa.'%tr['loss'],'ζ 2,5 to założenie. Dobrać kratkę z klasyfikacją EI 30, sprawdzić powierzchnię czynną w karcie.'),
     ],color=DARK)
     sheet('02 Urządzenia','Obwiednie urządzeń w 1.14',
           'Osie 1/A, Y ujemne na południe. X0/Y0 to minimum obwiedni. Z od posadzki. Walce opisane prostokątem. Pełne strefy obsługi na F-1.14.',
@@ -182,8 +182,8 @@ def sanitary():
               'BUF-Z':'BUF → grupa P1','BUF-P':'grupa P1 → BUF','CO-Z':'XL1 → BUF','CO-P':'BUF → XL2','P1-Z':'wtórny do CO02/03','P1-P':'wtórny z CO02/03',
               'ZG2-Z':'ZW pod progiem D3','ZG2-C':'CWU pod progiem D3','SKR':'AC-T z boku, przerwa nad odwodnieniem',
               'KB':'DN110, 2% wg WK-01','WM':'wejście z zachodu pod posadzką',
-              'OGR':'sezonowa z ZS1','TR-114':'transfer z 2.01, wariant',
-              'W-114':'wywiew 30 m³/h, odcinek do 2.07','ZAS-Z':'XL9 do wężownicy','ZAS-P':'z wężownicy do trójnika XL2',
+              'OGR':'sezonowa z ZS1','TR-114':'kratka EI 30 od spiżarni 1.13',
+              'W-114':'zawór w ścianie od 1.13, rura pod jej sufitem','ZAS-Z':'XL9 do wężownicy','ZAS-P':'z wężownicy do trójnika XL2',
               'ZW':'do zmiękczacza','ZM-W':'za zmiękczaczem','CYR':'powrót z instalacji','CWU':'woda ciepła'
           }.get(k,'magistrala CO01 z grupy P1 do przejścia M1')) for k,(z,w,path) in C['trasy'].items()])
 
@@ -512,6 +512,7 @@ def electric():
            'RA-Q03':'J3, Ku2, Ku3, Ku6. Sala techniczna zasila 24 V, bez 230 V w Ku2.',
            'RA-Q10':'Sprawdzić P1 i moduły chłodu z LS01.',
            'RA-Q11':'GN30 przez przekaźnik, GN31 zasilane stale.',
+           'RA-Q25':'Okap jest pochłaniaczem, bez stycznika K-OK (P-324).',
            'RA-Q24':'Tylko GN24. Scenariusz PT02 3,2 kW. GN25 na RA-Q29.'}
     from_rev2=[(*list(r.values())[:7],float(r['P [kW]'].replace(',','.')),notes.get(r['Obwód'],'Sprawdzić odbiorniki, przewody i pomiary.')) for r in OBWODY if r['Obwód'].startswith(('RA-','RG-'))]
     sheet('34 RG i RA','Pełny wykaz obwodów wyjściowych obu sekcji wg rev2 z uwagami',

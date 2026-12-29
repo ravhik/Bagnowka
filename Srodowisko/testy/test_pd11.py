@@ -51,17 +51,16 @@ class PD11(unittest.TestCase):
             if o['kond']==1 and o['typ']=='okno' and 'RU' in o['podtyp'] and o['z'][0]-3230<850:
                 self.assertGreaterEqual(o.get('slemie',0)-3230,850,k)
 
-    def test_kanal_okapu(self):
-        # P-202: przepust ma pole bez rur, a kanał nie wchodzi w centralę ani skrzynki
-        u=BUD['instalacje'];K=u['kanaly']['OKAP']
+    def test_klapy_i_rozdzielacze_bez_rur(self):
+        """P-326: pod klapami rewizyjnymi i w ścianie-szafie nie ma pętli podłogowych; okap nie ma kanału (P-324)."""
+        self.assertNotIn('OKAP',BUD['instalacje']['kanaly'])
+        T=yaml.safe_load((ROOT/'01_Baza_Domu/instalacje/strych_techniczny.yaml').read_text('utf8'))
         P=yaml.safe_load((ROOT/'01_Baza_Domu/instalacje/podlogowka_poddasze.yaml').read_text('utf8'))['przejscia']
-        self.assertTrue(any(box(*v[:4]).covers(LineString([K['pkt'][0][:2],[2910,-12270]])) for v in P))
-        # P-250: pod centralą kanał przechodzi z luzem, w skrzynki i rozdzielacz nie wchodzi w ogóle
-        for n in ('AHU','WP','NP','WG','NG','CO03'):
-            x,y,z,x2,y2,z2=u['urzadzenia'][n]['box']
-            for a,b in zip(K['pkt'],K['pkt'][1:]):
-                if LineString([a[:2],b[:2]]).buffer(K['d']/2).intersects(box(x,y,x2,y2)):
-                    self.assertTrue(max(a[2],b[2])+K['d']/2<z or min(a[2],b[2])-K['d']/2>z2,n)
+        kl={k:v['klapa'] for k,v in T['skrzynki'].items() if 'klapa' in v}
+        self.assertEqual(set(kl),{'E2','M04','M07','S2'})
+        for k,q in kl.items():
+            self.assertEqual((q[2]-q[0],q[3]-q[1]),(300,300),k)
+            self.assertTrue(any(box(*v[:4]).covers(box(*q)) for v in P),k)
 
     def test_szafa_RP1(self):
         x,y,z,u,v,h=BUD['instalacje']['urzadzenia']['RP1']['box']

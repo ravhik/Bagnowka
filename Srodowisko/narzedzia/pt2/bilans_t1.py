@@ -135,30 +135,13 @@ if __name__=='__main__':
     print(LOOPS_PD[:2],PD)
 
 def transfer(cfg=C):
-    """Próba TR-114 w styropianie. Poza zakresem są łączniki, zbrojenie i akustyka."""
-    from shapely.geometry import box
-    import re
+    """P-328: dopływ do kotłowni kratką pęczniejącą EI 30 w ścianie od spiżarni. Powierzchnia czynna 110 cm², ζ 2,5 (założenie)."""
     z,d,path=cfg['trasy']['TR-114']
-    trial=LineString(path).buffer(d/2)
-    if not box(2800,-10060,3370,-8910).contains(Point(path[0])): raise ValueError('H03')
-    measures=[]
-    wb=openpyxl.load_workbook(ROOT/'02_Kondygnacje/02_Poddasze/Obliczenia_PD11.xlsx',read_only=True,data_only=True)
-    # Pętle CO03 leżą wyżej, w jastrychu od +3140. W ociepleniu obok kanału są tylko magistrale CO03, woda i kanały.
-    if z+25.5>3140-30:raise ValueError('transfer / jastrych')
-    gora=yaml.safe_load((ROOT/'01_Baza_Domu/instalacje/poddasze_co_PD11.yaml').read_text('utf8'))['magistrale_co']
-    for k,line in gora.items():
-        measures.append((trial.distance(LineString([(x,-y) for x,y in line])),'magistrala CO03',k))
-    for k,w,_,s in list(wb['Osie instalacji'].values)[1:]:
-        if w=='S-WENT-KANAL':continue                    # P-247: kanały poddasza biegną w obudowie i nad sufitem, nie w podłodze
-        pts=[list(map(int,p)) for p in re.findall(r'(\d+),(-?\d+)',s)]
-        if len(pts)>1:measures.append((trial.distance(LineString(pts)),'osie',k))
-    wb.close()
-    if min(measures)[0]<70 or z-25.5<3000:raise ValueError('transfer / ocieplenie')
-    area=.051*d/1000
-    speed=WM['q']/3600/area
-    dh=2*.051*(d/1000)/(.051+d/1000)
-    L=LineString(path).length/1000
-    return dict(speed=speed,loss=(.04*L/dh+4)*1.2*speed**2/2,near=min(measures),L=L)
+    if not (path[0][0]==3720 and path[1][0]==3585 and path[0][1]==path[1][1]):raise ValueError('transfer / nie w ścianie 1.13')
+    if z+d/2>430 or z-d/2<150:raise ValueError('transfer / półka albo cokół')          # w spiżarni półka podblatowa na +450
+    pol=min((LineString([p[:2] for p in t]).distance(Point(path[1])),k) for k,(_,_,t) in cfg['trasy'].items() if k!='TR-114' and len(t)>1)
+    speed=WM['q']/3600/.0110
+    return dict(speed=speed,loss=2.5*.6*speed**2,near=pol,L=.135)
 
 
 SAT_URLS=["https://www.satel.pl/produkty/sswin/integra/plyty-glowne-integra/integra-128-plus/","https://www.satel.pl/produkty/sswin/integra/moduly-rozbudowy-wejsc-i-wyjsc-integra/int-e/","https://www.satel.pl/api/download/manuals/10624#page=3","https://www.satel.pl/produkty/komunikacja-i-powiadamianie/komunikacja-tcp-ip/ethm-1-plus/","https://www.satel.pl/produkty/sswin/obudowy/metalowe-z-transformatorem/omi-4/"]
@@ -201,5 +184,5 @@ def verify():
     if any(v[-1]<0 for v in s['losses'] if v[-1] is not None):raise ValueError('solanka')
     if min(k[-2] for k in hours() if k[0]==0 and k[1]==12)<0:raise ValueError('doba')
     return dict(SAT_dozor_reszta_mA=round(sat_budget()['available']),P1_m=p['criterion'],RACK_W=round(e['heat']),ICT_UPS_W=round(e['out']),
-                pomieszczenie_W=round(e['total']),TR_os_CO_mm=round(tr['near'][0]),
+                pomieszczenie_W=round(e['total']),TR_Pa=round(tr['loss'],1),
                 NW_DZ_min_l=round(reserve_tanks()[-1][-1],2),NVR_TB=round(e['usable'],3))

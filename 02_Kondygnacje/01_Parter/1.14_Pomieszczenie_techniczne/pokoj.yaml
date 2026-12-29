@@ -42,7 +42,7 @@ technika_g3:
       - [E9, 'N • CEE, ogród']
       - [E10, 'N • gniazda, rynny']
       - [R6 R7, 'W4 i RA-N1']
-      - [R8, 'RA-N2, K-OK']
+      - [R8, 'RA-N2']
       - [R1 ZAS, 'QS-RA i ZAS-G1 osobno']
     B:
       - [R2 R3, 'RA1 i RA2']
@@ -113,7 +113,7 @@ technika_t1:
   # Usunięto duplikaty po połączeniu RG + R-AUT: RG/IO3 scalony w RG/IO1+IO2 (>53% rezerwy!), 1 wspólny SW-DIN; bramka GW usunięta w P-280, jej miejsce na szynie to rezerwa.
   rg_t1b:
     A:
-      - [A12, 'R8 + K-N + PC', 'RA-N2, K-OK, blokady PC, przekaźniki K-N5..8', 19]
+      - [A12, 'R8 + K-N + PC', 'RA-N2, blokady PC, przekaźniki K-N5..8', 19]
       - [A11, 'R6 R7', 'W4, RA-N1, RA-Q29 półwysep', 17]
       - [A10, 'E10', 'N • gniazda, rynny, zasilanie KD', 14]
       - [A09, 'E9', 'N • CEE, ogród', 17]
@@ -169,8 +169,8 @@ technika_t1:
     ZG2-C: [-140, 40, [[3230,-7420],[3230,-7200],[1020,-7200],[1020,-6600]]]
     OGR: [-380, 40, [[1560,-9340],[1560,-9500],[400,-9500],[400,-9900]]]
     KB: [-280, 110, [[420,-6270],[420,-7000],[2000,-7000],[2000,-9150],[3800,-9150]]]
-    TR-114: [3050, 204, [[2900,-9760],[2900,-9310],[2600,-9310],[2600,-7770],[2750,-7470]]]
-    W-114: [3050, 132, [[3000,-8000],[3125,-8075],[3225,-8075],[3225,-9950]]]
+    TR-114: [300, 200, [[3720,-7880],[3585,-7880]]]     # P-328: kratka pęczniejąca EI 30 w ścianie od spiżarni 1.13, pod półką +45; zamiast kanału z holu
+    W-114: [2690, 100, [[3720,-7700],[3585,-7700]]]     # P-327: zawór w ścianie od spiżarni, rura Ø100 pod jej sufitem do otworu S20
     WM: [-650, 63, [[1010,-9340],[0,-9340]]]
     T01-E: [2690, 180, [[460,-7200],[460,-8660],[3010,-8660]]]
     T01-T: [2690, 140, [[250,-8300],[250,-8850],[2850,-8850]]]

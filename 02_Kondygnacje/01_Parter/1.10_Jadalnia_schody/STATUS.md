@@ -29,3 +29,7 @@
 - Panel HA1 jest też domofonem furtki: obraz, rozmowa, przycisk otwarcia. Musi mieć mikrofon i głośnik. Puszka WD1 usunięta razem z przewodem (P-233).
 - Lampy i czujniki pod sufitem natynkowe, tuby ok. 12 cm. W stropie tylko otwory na kable (P-234).
 - Przejście przy schodach można zapalić przyciskiem RĘKA w R-AUT, gdy zawiedzie sterownik (P-235).
+
+## Zmiana · 29.12.2026 (P-327)
+
+- Dwa nawiewy po 45 m³/h: 9500 i 7000 / −12402, poza końcami stołu, ok. 56 cm od karnisza K-O6. Sektor zaworu od strony okna zaślepiony.

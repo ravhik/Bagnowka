@@ -26,7 +26,7 @@ class Otwory(unittest.TestCase):
         """P-272…P-276: rury nad ławami i poza wieńcem, trzpieniami i schodami; nośność siłowni; selektywność RPral."""
         import kontrola_konstrukcji as KK
         self.assertEqual(KK.bledy(), [])
-        self.assertEqual({q[0] for q in KK.strop() if q[5] or q[6]}, {"S1", "S2", "S3", "S7"})
+        self.assertEqual({q[0] for q in KK.strop() if q[5] or q[6]}, {"S1", "S3", "S7"})
 
     def test_wywiewka(self):
         """P-317: stary wylot KS1 (y −4450, +6,90) stał 2 m nad połacią i musi zostać wykryty."""
@@ -53,11 +53,15 @@ class Otwory(unittest.TestCase):
     def test_komplet_zaworow(self):
         we = C.Y("wentylacja_ac.yaml")["wentylacja"]
         opisy = " ".join(q[1] for q in O.otwory())
-        self.assertEqual([k for k in we if k != "KN-1.11" and k not in opisy], [])
+        self.assertEqual([k for k in we if k not in opisy], [])
 
-    def test_okap_jedna_os(self):
-        s2 = next(q for q in O.otwory() if q[0] == "S2")
-        self.assertEqual(tuple(s2[3:5]), tuple(C.OKAP))
+    def test_okap_bez_otworow(self):
+        """P-324: okap jest pochłaniaczem; S2 i M4 skreślone, numery pozostałych otworów bez zmian."""
+        q = {q[0]: q[1] for q in O.otwory()}
+        self.assertFalse({"S2", "M4"} & set(q))
+        self.assertFalse([k for k, v in q.items() if "okap" in v])
+        self.assertIn("kable", q["S21"])
+        self.assertEqual(len(q), len(O.otwory()))
 
     def test_wzmocnienia(self):
         self.assertEqual(W.kontrola(), [])

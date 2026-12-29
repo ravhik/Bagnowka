@@ -48,7 +48,7 @@ _Brak przyborów WOD-KAN w tym pomieszczeniu._
 | `CO02.09` | CO02 | podlogowe | 150 mm | 91.7 m | 287 W | TAK | TS06 (LS02.Z3) |
 
 ## 4. Wentylacja / Rekuperacja (1 punktów)
-| ID | Rodzaj | Wydatek [m³/h] | Kanały 51×132 | X, Y [mm] | Uwaga |
+| ID | Rodzaj | Wydatek [m³/h] | Kanały Flat 51 | X, Y [mm] | Uwaga |
 |---|---|---|---|---|---|
 | `N-1.07` | Nawiew | 60 | 2 szt. | 14920, -15280 | Między SM1c i SM1d — strumień przed łóżkiem, nie na śpiących |
 
