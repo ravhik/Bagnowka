@@ -8,6 +8,11 @@ from bagnowka.ifc import guid
 import sys
 import ifcopenshell as I
 B.migracja_instalacji=[room(i) for i in rooms]
+if os.environ.get('BAG_PD10')=='1':
+ import rekuperacja_ifc
+ B.zawory_aktualne=True   # P-325: zawory z bazy, nie z PW IS
+ Q_IFC=rekuperacja_ifc.Q_POD
+else:Q_IFC={}
 def build():
  f=IfcBudynek(m,B)
  for e in f.f.by_type('IfcElement'):
@@ -28,7 +33,7 @@ def build():
   if cl=='IfcSanitaryTerminal':systems['KS'].append(a)
  for k,o in V.items():
   i=int(o['pom'][3]);x,y=o['xy'];z=3230+H(x,y,i)
-  a=f.element('IfcAirTerminal','DIFFUSER',k,o['rodzaj'],f.rep(przesun(term[k],(0,0,3230))),pom=room(i),dane=dict(Strumien_m3h=o['q'],Zrodlo='IS + '+Y['rewizja']))
+  a=f.element('IfcAirTerminal','DIFFUSER',k,o['rodzaj'],f.rep(przesun(term[k],(0,0,3230))),pom=room(i),dane=dict(Strumien_m3h=Q_IFC.get(k,o['q']),Zrodlo='IS + '+Y['rewizja']))
   systems['WM'].append(a)
  for k,a in pts.items():
   if k=='CO03':
@@ -47,6 +52,7 @@ def build():
   if cl=='IfcLightFixture':meta['Sterowanie']=addr
   e=f.element(cl,'USERDEFINED',k,opis,f.rep(przesun(cc,(0,0,3230))),pom=room(i),dane=meta)
   systems[g].append(e)
+ if os.environ.get('BAG_PD10')=='1':systems['WM']+=rekuperacja_ifc.dodaj(f)
  for g,v in systems.items():
   s=f.run('system.add_system',f.f,ifc_class='IfcDistributionSystem');s.Name=Y['rewizja']+' / '+g;s.GlobalId=guid('sys',s.Name)
   f.run('system.assign_system',f.f,products=v,system=s)

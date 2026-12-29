@@ -359,7 +359,8 @@ class IfcBudynek(Ifc):
             else:
                 x0, y0, z0, x1, y1, z1 = u["box"]
                 cz = [pudlo(x0, x1, y0, y1, z0, z1, "BIEL" if u["system"] != "WM" else "SZARY", r=4, nazwa=k)]
-            e = self.element(*u["klasa"], k, u["opis"], self.rep(cz), pom=u["pom"], dane=dict(Zrodlo="PW IS wyd. 0 / PW elektryki rev2", Gabaryt="uproszczony"))
+            # rozdzielacze M04 i M07 mają te same numery co meble poddasza, stąd przedrostek w IFC
+            e = self.element(*u["klasa"], "ROZ-" + k if u["klasa"][0] == "IfcDuctFitting" else k, u["opis"], self.rep(cz), pom=u["pom"], dane=dict(Zrodlo="PW IS wyd. 0 / PW elektryki rev2", Gabaryt="uproszczony"))
             do(u["system"], e)
         for k, p in d["piony"].items():
             cz = [walec(x, y, z0, z1, sr / 2, "SZARY", nazwa=k) for x, y, z0, z1, sr in p["rury"]]
@@ -376,7 +377,7 @@ class IfcBudynek(Ifc):
         strefa = set(self.m.pom) | set(getattr(self.b, "migracja_instalacji", ()))
         for v in ins["vent"]:
             pom = v["pom"].rstrip("S")
-            if pom in strefa:
+            if pom in strefa or getattr(self.b, "zawory_aktualne", False):
                 continue
             x, y = v["xy"]
             kon = int(pom[0]) - 1

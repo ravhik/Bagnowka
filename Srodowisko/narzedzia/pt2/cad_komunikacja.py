@@ -237,7 +237,7 @@ def main():
              [('W licach tynków, bez przeszkód', a), ('Skrzydło rozwierne 90°', b), ('Skrzydło odłożone na ścianę, 180°', c)],
              h=2.3, pad=2, tytul='Hol · warunki przy otwieraniu')
     y = r.pakapit('K1 · przy 3400 mm stół przestawić o 400 mm w lewo i 210 mm w stronę schodów względem ustawienia codziennego. Pięć miejsc po każdej długiej stronie, bez miejsc u szczytu.', 447, 204, 338, 2.6)
-    y = r.pakapit('D-WC · zwykłe drzwi rozwierne do holu, decyzja inwestora z 25.12.2026. Zawiasy o kącie 180° po stronie sypialni, odbój na ścianie. Zamek z awaryjnym otwieraniem od holu, podcięcie 15–20 mm na przepływ powietrza. Przy skrzydle 90° hol jest chwilowo zwężony.', 447, y - 10, 338, 2.6)
+    y = r.pakapit('D-WC · zwykłe drzwi rozwierne do holu, decyzja inwestora z 25.12.2026. Zawiasy o kącie 180° po stronie sypialni, odbój na ścianie. Zamek z awaryjnym otwieraniem od holu, podcięcie 14 mm na przepływ powietrza (P-329). Przy skrzydle 90° hol jest chwilowo zwężony.', 447, y - 10, 338, 2.6)
     y = r.pakapit('Rozmieszczenie punktów instalacyjnych według aktualnej bazy. Zestawienie przejść dotyczy aranżacji z wysunięciem krzesła 120 mm.', 447, y - 10, 338, 2.6)
     first, last = k.board_edges()
     area = k.wood_floor.area / 1e6

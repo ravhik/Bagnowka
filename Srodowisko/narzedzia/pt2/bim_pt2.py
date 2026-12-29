@@ -10,6 +10,7 @@ import ifcopenshell.validate as va
 from ifctester import ids
 
 import elewacja_ifc
+import rekuperacja_ifc
 from bagnowka import sciezki as S
 from bagnowka.ifc_budynek import IfcBudynek
 from bagnowka.ifc import guid
@@ -17,6 +18,7 @@ from bagnowka.ksztalt import pudlo, walec
 from model_pt2 import Y, B, m, O, SRC_DIR, KONT_DIR, rooms, M, V, pts, oprawy_pt2, build_joinery_panels, save_json
 
 B.migracja_instalacji = [k for k in rooms if k not in m.pom]
+B.zawory_aktualne = True          # P-325: zawory z bazy, nie z PW IS
 IFC_OUT = SRC_DIR / 'IFC/Bagnowka_PT02.ifc'
 
 
@@ -128,6 +130,7 @@ def build():
 
     # 6. Lamele elewacji, ocieplenie 25 cm i trzy jednostki zewnętrzne (P-319, P-320, P-322)
     systems['KLIMATYZACJA'] += elewacja_ifc.dodaj(f)
+    systems['WM'] += rekuperacja_ifc.dodaj(f)
 
     for g_name, els in systems.items():
         if not els:

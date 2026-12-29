@@ -113,7 +113,7 @@ def pokoj(i):
     vs=[[k,*a['xy'],a['q'],a['rury']]for k,a in V.items() if int(k[5])==i]
     if i==3:
         vs=[]
-        for k,key,cnt in [('N-2.03S*','doplyw',1),('W-2.03S*','wyciag',1),('W-2.03*','lazienka',3)]:
+        for k,key,cnt in [('N-2.03S*','doplyw','1 × Ø90'),('W-2.03S*','wyciag','1 × Ø90'),('W-2.03*','lazienka','1 × Ø125')]:
             a=C['sauna'][key]
             vs.append([k,a[0],-a[1],a[3],cnt])
     for j,t in enumerate('xy'):
@@ -123,7 +123,7 @@ def pokoj(i):
     mini(r,60000,31,'02    /    Woda, odpływy i powietrze na całym poddaszu    •    1:100')
     xx=527
     z=548
-    if vs:z=tab(r,xx,z,'03    /    Wentylacja • zawory i gałęzie','ID|X|Y|m³/h|Liczba Ø90',[68,57,57,45,65],vs)
+    if vs:z=tab(r,xx,z,'03    /    Wentylacja • zawory i gałęzie','ID|X|Y|m³/h|'+('Kanał' if i==3 else 'Liczba Ø90'),[68,57,57,45,65],vs)
     if i==3:
         rows=[[k,DN(k),*q[0],round(LineString(q).length)] for k,q in SYSTEM['odpływy'].items()]
         z=tab(r,xx,z,'04    /    Odpływy do pionu KS1','ID|DN PW|X|Y|L rzutu mm',[68,57,57,57,60],rows)

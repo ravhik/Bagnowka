@@ -15,7 +15,7 @@ sauna:
   doplyw: [7960,7970,1750,25]
   wyciag: [9550,8145,315,30]
   czujnik_rezerwa: [7960,7310,1920]
-  lazienka: [11050,7410,2500,75]
+  lazienka: [10950,7410,2500,75]
 # Woda po północnej stronie sauny. Osie wiązek, odgałęzienia od magistrali.
 woda:
   magistrala: [[2940,8690],[2940,8900],[4332,8900],[4332,6590],[7980,6590],[7980,4930],[10330,4930]]
