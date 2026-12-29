@@ -22,7 +22,7 @@
 - Miski psa przy ścianie WC (P-221).
 - Mocowania bramek na dole i na górze schodów (P-218): [WZ-1](../../Wzmocnienia/WZ-1_Wzmocnienia_i_bramki.pdf).
 - Główny panel HA1 na ścianie WC od jadalni, 1450 mm nad podłogą. Przy schodach zostaje tylko włącznik KL25 (P-231).
-- KL25 ma cztery klawisze: Gotowanie, Nastrój, Osłony, Wietrzenie. Działają bez sieci, wyjątkiem jest lampa nad stołem po krótkim naciśnięciu Nastroju: włącza ją Home Assistant (P-231).
+- KL25 ma osiem klawiszy (P-331 zastępuje układ czterech klawiszy z P-231).
 - Żaluzja N7 nie zjeżdża przy otwartych drzwiach tarasowych (P-231).
 - Czujnik temperatury ukryty w puszce za zaślepką ze szczelinami, bez pokrętła (P-231): TS09 w ramce KL10 na wysokości 110 cm, ściana WC (P-281). Strefa dzienna grzeje według średniej z TS08 i TS09, co listwa LS01 musi obsłużyć.
 - Programy sterowania: [SmartHome_ESPHome](03_instalacje/SmartHome_ESPHome). Skompilowane, nie sprawdzone na urządzeniach.
@@ -33,3 +33,11 @@
 ## Zmiana · 29.12.2026 (P-327)
 
 - Dwa nawiewy po 45 m³/h: 9500 i 7000 / −12402, poza końcami stołu, ok. 56 cm od karnisza K-O6. Sektor zaworu od strony okna zaślepiony.
+
+## Zmiana · 29.12.2026 (P-331)
+
+- KL10 to główny punkt przy wejściu z holu: ramka 3-krotna z TS09 i dwoma TP4.01, drugi kabel C507. Pod HA1 nie ma łączników.
+- KL11 zostaje: od maskownicy zasłony do ramki jest 145 mm.
+- N7 nie zjeżdża przy otwartych drzwiach (KT09), a po ich otwarciu podnosi się sama (Home Assistant).
+- Program ESPHome napisany od nowa dla jednego modułu IO1; skompilowane IO1, PWM1 i PWM2.
+- Pełna tabela klawiszy, zamówienie i bilans żył: [Sterowanie strefy dziennej](03_instalacje/Sterowanie_strefy_dziennej.md). Działanie na prawdziwych modułach niesprawdzone.

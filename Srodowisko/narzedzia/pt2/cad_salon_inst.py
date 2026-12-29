@@ -12,7 +12,7 @@ dane = baza()
 
 def podklad(kod, tytul):
     pr = read(DATA/'projekt.yaml')
-    pr['projekt'].update(rewizja='S1', data='2026-12-28')
+    pr['projekt'].update(rewizja='S1', data='2026-12-29')
     r = F.Rys('A2', kod+'-1.09', 'Salon S1    /    '+tytul, '1.09    /    osie w mm od lic wykończonych    /    1:20',
               'Koordynacja instalacji', '1:20', SimpleNamespace(pr=pr), stadium='S1    /    do uzgodnienia')
     r.rzutnia(20,65,272,320,(11300,-14780),20)
@@ -59,7 +59,7 @@ def ie():
     for k in sorted(p):
         _,_,x,y,z,ster,obw,kabel,*_=dane['punkty'][k]
         if k=='KL24':
-            ster='K1–K6 wg tabeli poniżej'
+            ster='k1–k6 wg tabeli poniżej'
         elif k=='TS08':
             ster='LS01.Z1, pętle CO01.07 i CO01.08'
         elif k=='CAM05':
@@ -70,12 +70,12 @@ def ie():
     y=r.tabela(298,385,[('ID',22),('Od W',20),('Od S',20),('Z',19),('Przewód',39),('Obwód',62),('Kanał / strefa / port',99)],
                rows,2.0,1.25,'OSIE    /    W = 9275, S = −17305, Z od ±0,00. Wartości ujemne poza licem. S4 oznacza zasilanie.')
     y=r.tabela(298,y-6,[('KL24',21),('Wejście lokalne',47),('Funkcja',85),('Dobór i sterowanie',128)],[
-        ('K1','IO1.DI03','S1a + S1b  /  DIM1.O1','600 lm 24° na stolik, 500 lm 20° na spiek powyżej szkła'),
-        ('K2','IO1.DI04','S2a + S2b  /  DIM2.O2','2 × 1500 lm 36°, po 850 od osi TV, ściemnianie TE'),
-        ('K3','PWM2.IN1','S3  /  CH1–2','Karnisz 4050, 700 lm/m, 1800–4000 K'),
-        ('K4','PWM2.IN2','S4  /  CH3–4','2 × 2360 za panelem, po 300 lm/m, 2700–6500 K'),
-        ('K5 / K6','IO1.DI18 / DI19','N5 + N6  /  otwórz i zamknij','Sprawdzić blokadę kierunków, wiatr i działanie bez HA/LAN')],
-        2.0,1.3,'SZ4    /    KL24 na licu wschodnim, KL11 pozostaje od jadalni. S1 i S2 mają po jednym wspólnym poziomie.')
+        ('k1','IO1.DI03, z KL10.3','S1a + S1b  /  DIM1.O1','600 lm 24° i 500 lm 20°. Długo ściemnianie, dwuklik Relaks'),
+        ('k2','IO1.DI04, z KL10.4','S2a + S2b  /  DIM2.O2','2 × 1500 lm 36°. Długo ściemnianie, dwuklik Film'),
+        ('k3','PWM2.IN1','S3 z S5  /  CH1–2, CH5','Karnisz 4050, 700 lm/m, 1800–4000 K. Długo ściemnianie'),
+        ('k4','PWM2.IN2','S4  /  CH3–4','2 × 2360 za panelem, po 300 lm/m, 2700–6500 K. Długo ściemnianie'),
+        ('k5 / k6','IO1.DI18 / DI19','N5 + N6  /  otwórz i zamknij','Długo N5–N8. N5 nie zjeżdża przy otwartych drzwiach (KT08) i wietrze')],
+        2.0,1.3,'KL24    /    TP4.01 + TP2.01 kaszmir, ramka 4 z TS08 i TH03. Cat.6 C416, 7 żył z 8 (P-331).')
     sceny=[]
     for nazwa,wart in s.c['oswietlenie']['sceny'].items():
         sceny.append([nazwa,*[str(round(v*100)) for v in wart],

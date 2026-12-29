@@ -411,9 +411,9 @@ Dokumentacja producenta po polsku: [ESP 32×10A, montaż](https://boneio.eu/pl/d
 | 1.06 Garderoba | czujnik CZ2: lampy i LED półek razem | RPral |
 | 1.07 Sypialnia | KL8 przy wejściu: światło, LED, osłony; KL6 i KL7 przy łóżku: kinkiet i „Dobranoc” | RPral |
 | 1.08 WC | czujnik MW4; KL9: dzień, wieczór/noc | RPral |
-| 1.09 Salon | KL24, 6 klawiszy: S1, S2, S3, S4, osłony góra/dół | R-AUT |
-| 1.10 Jadalnia i schody | KL10: stół, schody; KL11 przy tarasie: stół, LED karnisza, osłony; czujnik MW5 dla schodów | R-AUT |
-| 1.11 Kuchnia | KL25: Gotowanie, Nastrój, Osłony, Wietrzenie 30 min; KL26 przy tarasie: Gotowanie, wyłącz kuchnię | R-AUT |
+| 1.09 Salon | KL24, 6 klawiszy: S1, S2, S3, S4, osłony góra/dół; żaluzja N5 nie zjeżdża przy otwartych drzwiach (KT08) | R-AUT |
+| 1.10 Jadalnia i schody | KL10 przy wejściu z holu, 8 klawiszy: światło jadalni i salonu, wszystko wyłącz (przytrzymanie), osłony całej strefy; KL11 przy tarasie: stół, LED karnisza, osłony; czujnik MW5 dla schodów | R-AUT |
+| 1.11 Kuchnia | KL25, 8 klawiszy, ramka pionowa w panelu KB-3: Gotowanie, Nastrój, J4, J1, Wietrzenie, osłony jadalni; KL26 przy tarasie: Gotowanie, wyłącz kuchnię | R-AUT |
 | 1.12 Garderoba wejściowa | czujnik CZ3; KL12: brama garażowa | R-AUT, brama RG |
 | 1.13 Spiżarnia | czujnik CZ4; KL-Sp | R-AUT |
 | 1.14 Pom. techniczne | czujnik CZ5 dla PG1; **PG2 ma zwykły łącznik ręczny**, działa bez automatyki | R-AUT |
@@ -504,7 +504,7 @@ Kable czujników biegną do najbliższej szafy, jak dotąd. Moduł INT-IORS stoi
 | Moduł INT-IORS | Magistrala | Czujniki i linie | Dodatkowe styki |
 |---|---|---|---|
 | pole nad RPral, obok LZ1 | C396, dwie pary | MW1–MW4, CZ1, CZ2, CZ11, PIR08 (Z81–Z88) | PIR02 na osobnej parze C396 z kasety, RPral/IO1 wejście 9 |
-| kaseta w 1.14 | w kasecie | MW5, CZ3, CZ4, CZ5 (Z89–Z92) | PIR02, stop rekuperatora, KT09 (drzwi tarasowe) → R-AUT/IO1 wejście 22 |
+| kaseta w 1.14 | w kasecie | MW5, CZ3, CZ4, CZ5 (Z89–Z92) | PIR02, stop rekuperatora, KT08 (drzwi salonu) → R-AUT/IO1 wejście 21, KT09 (drzwi jadalni) → wejście 22; zajęte 8 z 8 przekaźników |
 | RP1 | C397, dwie pary | MW7, CZ6, PNO03, PNO05 (Z97–Z100) | PIR06 → RP1/IO1 wejście 10, PIR07 → wejście 11 |
 
 Styk 2 (OUT5) zatrzymuje rekuperator przy pożarze. Idzie prosto do rekuperatora kablem C433, z pominięciem boneIO.

@@ -116,9 +116,15 @@ klawisze:
   KL9:
     1: {k: {n: "Dzień", tog: [WC1, WC3]}}
     2: {k: {n: "Wieczór", ust: {WC1: 0, WC2: 65, WC3: 75}}, dim: [WC2, WC3]}
-  KL10:
-    1: {k: {n: "Lampa nad stołem", tog: [J1]}, dd: {n: "Lampy jadalni", tog: [J4]}, dim: [J1]}
-    2: {k: {n: "LED stopni", tog: [J2]}, dim: [J2]}
+  KL10:   # P-331
+    1: {k: {n: "Światło przejścia", tog: [J4]}, dd: {n: "LED stopni", tog: [J2]}, d: {n: "Strefa dzienna zgaszona", ust: {Ku1: 0, Ku2: 0, Ku3: 0, Ku4: 0, Ku6: 0, J1: 0, J2: 0, J3: 0, J4: 0, S1: 0, S2: 0, S3: 0, S4: 0, S5: 0}}}
+    2: {k: {n: "Lampa nad stołem", tog: [J1]}, dim: [J1]}
+    3: {k: {n: "Lampy nad stolikiem", tog: [S1]}, dim: [S1]}
+    4: {k: {n: "Lampy przejścia w salonie", tog: [S2]}, dim: [S2]}
+    5: {k: {n: "Osłony salonu otwórz", osl: [N5, N6], kier: 1}}
+    6: {k: {n: "Osłony salonu zamknij", osl: [N5, N6], kier: -1}}
+    7: {k: {n: "Osłony jadalni otwórz", osl: [N7, N8], kier: 1}}
+    8: {k: {n: "Osłony jadalni zamknij", osl: [N7, N8], kier: -1}}
   KL11:
     1: {k: {n: "Lampa nad stołem", tog: [J1]}, dim: [J1]}
     2: {k: {n: "LED karnisza", tog: [J3]}, dim: [J3]}
@@ -131,11 +137,15 @@ klawisze:
     4: {k: {n: "LED zabudowy TV", tog: [S4]}, dim: [S4]}
     5: {k: {n: "Osłony salonu otwórz", osl: [N5, N6], kier: 1}}
     6: {k: {n: "Osłony salonu zamknij", osl: [N5, N6], kier: -1}}
-  KL25:
+  KL25:   # P-331
     1: {k: {n: "Gotowanie", tog: [Ku1, Ku4, Ku2]}, d: {n: "Kuchnia zgaszona", ust: {Ku1: 0, Ku2: 0, Ku3: 0, Ku4: 0, Ku6: 0}}}
-    2: {k: {n: "Nastrój", ust: {Ku6: 100, Ku3: 30, J1: 60}}, dim: [J1]}
-    3: {k: {n: "Osłony jadalni", osl: [N7, N8], kier: 0}}
-    4: {k: {n: "Wietrzenie", txt: "wyższy bieg rekuperacji przez 30 min"}, d: {n: "Wietrzenie", txt: "zatrzymane"}}
+    2: {k: {n: "Nastrój", ust: {Ku6: 100, Ku3: 30, J1: 60}}, dim: [Ku2]}
+    3: {k: {n: "Światło przejścia", tog: [J4]}, dd: {n: "LED stopni", tog: [J2]}, d: {n: "Strefa dzienna zgaszona", ust: {Ku1: 0, Ku2: 0, Ku3: 0, Ku4: 0, Ku6: 0, J1: 0, J2: 0, J3: 0, J4: 0, S1: 0, S2: 0, S3: 0, S4: 0, S5: 0}}}
+    4: {k: {n: "Lampa nad stołem", tog: [J1]}, dim: [J1]}
+    5: {k: {n: "Wietrzenie", txt: "wyższy bieg rekuperacji przez 30 min"}}
+    6: {k: {n: "Wietrzenie", txt: "zatrzymane"}}
+    7: {k: {n: "Osłony jadalni otwórz", osl: [N7, N8], kier: 1}}
+    8: {k: {n: "Osłony jadalni zamknij", osl: [N7, N8], kier: -1}}
   KL26:
     1: {k: {n: "Gotowanie", tog: [Ku1, Ku4, Ku2]}}
     2: {k: {n: "Kuchnia zgaszona", ust: {Ku1: 0, Ku2: 0, Ku3: 0, Ku4: 0, Ku6: 0}}}

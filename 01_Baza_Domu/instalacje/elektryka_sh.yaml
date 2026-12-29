@@ -16,10 +16,10 @@ smarthome_pt02:
 - szafa: R-AUT
   modul: R-AUT/IO1
   typ: boneIO ESP 32x10A
-  zajetosc: DI 22/32 • DO 24/32
+  zajetosc: DI 20/32 • DO 24/32
   rez_pct: 25.0
   cel: OK (wyjścia ≥ 20 %, P-285)
-  zakres: 'Jedyny moduł IO w R-AUT (P-285). Kuchnia Ku1/Ku4, Śl1, Sp1/Sp2, PG1, LZ-S/LZ-J, DIM1–3, DO15 wietrzenie HV02; DI16–19 i DI21 klawisze osłon, DI20 wiatr WS02, DI22 KT09; DO17–24 napędy N5–N8, DO25 cyrkulacja GN30, DO26 i DO27 gniazda na lampki GN84 i GN85'
+  zakres: 'Jedyny moduł IO w R-AUT (P-285). Kuchnia Ku1/Ku4, Śl1, Sp1/Sp2, PG1, LZ-S/LZ-J, DIM1–3, DO15 wietrzenie HV02; DI16–19 klawisze osłon, DI20 wiatr WS02, DI21 KT08 (P-331), DI22 KT09; DO17–24 napędy N5–N8, DO25 cyrkulacja GN30, DO26 i DO27 gniazda na lampki GN84 i GN85'
 - szafa: R-AUT
   modul: R-AUT/PWM1
   typ: boneIO Dimmer LED 8CH
@@ -30,7 +30,7 @@ smarthome_pt02:
 - szafa: R-AUT
   modul: R-AUT/PWM2
   typ: boneIO Dimmer LED 8CH
-  zajetosc: CH 5/8 • IN 2/8
+  zajetosc: CH 5/8 • IN 3/8
   rez_pct: 37.5
   cel: OK (≥30%)
   zakres: 'S3 karnisz CCT (CH1-2), S4 zabudowa TV CCT (CH3-4), S5 wnęka pod kominkiem (CH5, P-287)'
@@ -54,7 +54,7 @@ smarthome_pt02:
   zajetosc: O 1/2 (J4 jadalnia)
   rez_pct: 50.0
   cel: OK (≥30%)
-  zakres: J4 (J4a–d) komunikacja jadalni (KL10.k1 dwuklik P-158) + O2 wolne
+  zakres: J4 (J4a–d) komunikacja jadalni (KL10.k1 i KL25.k3, P-331) + O2 wolne
 - szafa: RPral
   modul: RPral/IO1
   typ: boneIO ESP 32x10A (P-19)
@@ -185,6 +185,8 @@ kable_nowe:
   C504: U/UTP Cat.6 PE żel                     # P-310: CAM10 2.02, RACK, ok. 18 m
   C505: YKY 3×2,5                              # P-322: AC-W2, RPral-Q18, ok. 20 m
   C506: YKY 3×2,5                              # P-322: AC-W17, RPral-Q19, ok. 22 m
+  C507: U/UTP Cat.6                            # P-331: KL10, moduł osłon, R-AUT, ok. 18 m (jak C082)
+  C508: U/UTP Cat.6                            # P-331: KL25, moduł osłon, R-AUT, ok. 12 m (jak C417)
 obwody_nowe:                                   # spoza rejestru rev2
   RG-Q43: {Szyna: N, Faza: L3, Odbiór: "Pompa studni ST-P", Zabezp.: RCBO C16, RCD / grupa: RCBO 30 mA A, Kabel: YKY 3×4, "P [kW]": "1,1", zmiana: P-308}
   RPral-Q18: {Szyna: B2, Faza: L2, Odbiór: "Klimatyzacja AC-W2, sypialnia", Zabezp.: RCBO C10, RCD / grupa: RCBO 30 mA A, Kabel: "YKY 3×2,5", "P [kW]": "0,6", zmiana: P-322}

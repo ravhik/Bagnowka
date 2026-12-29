@@ -23,6 +23,10 @@ def channels():
         ('RG/IO2','DI06'):'UPS-OK W20, PowerWalker przez AS400, T1-15',
         ('RG/IO2','DO03'):'EVU z osobnego styku T1-07',('RG/IO2','DO04'):'SG-A, para C418',
         ('RG/IO2','DO05'):'SG-B, para C418',('RG/IO3','DO09'):'ZN zawór studnia → zbiornik, przez przekaźnik do TR-NAW',
+        ('R-AUT/IO1','DI12'):None,('R-AUT/IO1','DI01'):'J1: KL10.2, KL11.1, KL25.4 równolegle',('R-AUT/IO1','DI02'):'J4: KL10.1 i KL25.3, również RA PWM1 i PWM2',
+        ('R-AUT/IO1','DI03'):'S1: KL10.3 i KL24.1',('R-AUT/IO1','DI04'):'S2: KL10.4 i KL24.2',
+        ('R-AUT/IO2','DI01'):'N7+N8 otwórz: KL10.7, KL11.3, KL25.7',('R-AUT/IO2','DI02'):'N7+N8 zamknij: KL10.8, KL11.4, KL25.8',
+        ('R-AUT/IO2','DI03'):'N5+N6 otwórz: KL10.5 i KL24.5',('R-AUT/IO2','DI04'):'N5+N6 zamknij: KL10.6 i KL24.6',
         ('R-AUT/IO1','DI09'):'CZ4 i KL-Sp równolegle',('R-AUT/IO1','DI05'):'KL25.1 i KL26.1, również RA PWM1',
         ('R-AUT/IO1','DI06'):'KL26.2, również RA PWM1 przez odseparowany styk',
         ('R-AUT/IO2','DO09'):'GN30 poprzez stopień dopasowany do zabezpieczenia',
@@ -45,11 +49,11 @@ def channels():
     rows.extend([['RG/IO2','DI08','DC-UPS 24 V RG-A, styk zbiorczy','T1 wewnątrz sekcji'],
                  ['RG/IO2','DI09','Alarm tacy OC, nad W5','T1-14a • odseparowany styk'],
                  ['RG/IO2','DI10','Alarm tacy TD, przy SOL','T1-14b • odseparowany styk'],
-                 ['R-AUT/IO1','DO12','DIM3.SW1 (J4)','T1, dwuklik KL10.1 wg P-158'],
+                 ['R-AUT/IO1','DO12','DIM3.SW1 (J4)','T1, KL10.1 i KL25.3, P-331'],
                  ['R-AUT/IO1','DO13','Ku4','PT02'],
-                 ['R-AUT/IO1','DI14','KL25.4 wietrzenie','P-231'],['R-AUT/IO1','DI15','KL25.2, ściemnianie J1','P-231'],['R-AUT/IO1','DO15','Wietrzenie HV02, przekaźnik 24 V, C483','P-231'],
+                 ['R-AUT/IO1','DI14','KL25.5 wietrzenie start','P-331'],['R-AUT/IO1','DI15','KL25.6 wietrzenie koniec','P-331'],['R-AUT/IO1','DO15','Wietrzenie HV02, przekaźnik 24 V, C483','P-231'],
                  *[['RG/IO2',f'DO{16+i}',f'Podłogówka LS01.Z{i}, siłowniki 24 V','P-283'] for i in range(1,6)],
-                 ['R-AUT/IO1','DI21','KL25.3 osłony jadalni','P-231'],['R-AUT/IO1','DI22','KT09 z INT-ORS, blokada N7','P-231'],
+                 ['R-AUT/IO1','DI21','KT08 z INT-IORS, blokada N5','P-331'],['R-AUT/IO1','DI22','KT09 z INT-IORS, blokada N7','P-231'],
                  ['R-AUT/IO1','DO26','GN84 przez przekaźnik 16 A','P-216'],['R-AUT/IO1','DO27','GN85 przez przekaźnik 16 A','P-216']])
     from ogrod_t1 import wiersze
     rows.extend(wiersze())

@@ -1,5 +1,5 @@
 # r-aut-io1.yaml — WYGENEROWANE z Srodowisko/dane (narzedzia/automatyka.py). Nie edytować ręcznie: zmienić dane i wygenerować ponownie.
-# R-AUT/IO1: oświetlenie 1.09–1.14, zasilacze LED, odczyt blokady okapu
+# R-AUT/IO1: oświetlenie 1.09–1.14, zasilacze LED, wietrzenie, żaluzje i karnisze N5–N8
 # Sprzęt: boneIO ESP 32x10A, płytka v0.7; mapa zacisków i paczki z boneio-32x10_switches_v0_7.yaml (packages-v2.1.0). Wersję płytki sprawdzić na dostarczonym urządzeniu.
 substitutions:
   name: r-aut-io1
@@ -52,6 +52,12 @@ packages:
       - packages/boards/output/out11_12.yaml
       - packages/boards/output/out13_14.yaml
       - packages/boards/output/out15_16.yaml
+      - packages/boards/output/out17_18.yaml
+      - packages/boards/output/out19_20.yaml
+      - packages/boards/output/out21_22.yaml
+      - packages/boards/output/out23_24.yaml
+      - packages/boards/output/out25_26.yaml
+      - packages/boards/output/out27_28.yaml
 
 logger:
 api:
@@ -65,6 +71,12 @@ time:
   - platform: homeassistant
     id: czas
     timezone: Europe/Warsaw
+
+globals:
+  - id: oslony_stop
+    type: bool
+    restore_value: no
+    initial_value: "false"
 
 light:
   - platform: binary                       # DO01
@@ -99,6 +111,61 @@ light:
     restore_mode: ALWAYS_OFF
 
 switch:
+  - platform: output                       # DO17
+    id: n5_zal
+    output: out_17
+    restore_mode: ALWAYS_OFF
+    internal: true
+  - platform: output                       # DO18: styk przełączny GÓRA (0) / DÓŁ (1) — oba kierunki naraz są niemożliwe sprzętowo
+    id: n5_kier
+    output: out_18
+    restore_mode: ALWAYS_OFF
+    internal: true
+  - platform: output                       # DO19
+    id: n6_zal
+    output: out_19
+    restore_mode: ALWAYS_OFF
+    internal: true
+  - platform: output                       # DO20: styk przełączny GÓRA (0) / DÓŁ (1) — oba kierunki naraz są niemożliwe sprzętowo
+    id: n6_kier
+    output: out_20
+    restore_mode: ALWAYS_OFF
+    internal: true
+  - platform: output                       # DO21
+    id: n7_zal
+    output: out_21
+    restore_mode: ALWAYS_OFF
+    internal: true
+  - platform: output                       # DO22: styk przełączny GÓRA (0) / DÓŁ (1) — oba kierunki naraz są niemożliwe sprzętowo
+    id: n7_kier
+    output: out_22
+    restore_mode: ALWAYS_OFF
+    internal: true
+  - platform: output                       # DO23
+    id: n8_zal
+    output: out_23
+    restore_mode: ALWAYS_OFF
+    internal: true
+  - platform: output                       # DO24: styk przełączny GÓRA (0) / DÓŁ (1) — oba kierunki naraz są niemożliwe sprzętowo
+    id: n8_kier
+    output: out_24
+    restore_mode: ALWAYS_OFF
+    internal: true
+  - platform: output                       # DO25
+    name: "GN30 — pompka cyrkulacji CWU"
+    id: gn30
+    output: out_25
+    restore_mode: ALWAYS_OFF
+  - platform: output                       # DO26
+    name: "GN84 — lampki świąteczne, jadalnia"
+    id: gn84
+    output: out_26
+    restore_mode: ALWAYS_OFF
+  - platform: output                       # DO27
+    name: "GN85 — lampki świąteczne, salon"
+    id: gn85
+    output: out_27
+    restore_mode: ALWAYS_OFF
   - platform: output                       # DO07: lustro klawisza na wejście ściemniacza (krótko = zał./wył., przytrzymanie = ściemnianie)
     name: "DIM1.SW1 — S1"
     id: sw_s1
@@ -106,7 +173,7 @@ switch:
     restore_mode: ALWAYS_OFF
     internal: true
   - platform: output                       # DO08: lustro klawisza na wejście ściemniacza (krótko = zał./wył., przytrzymanie = ściemnianie)
-    name: "DIM1.SW2 — S2"
+    name: "DIM2.SW2 — S2"
     id: sw_s2
     output: out_08
     restore_mode: ALWAYS_OFF
@@ -144,16 +211,186 @@ switch:
       - script.stop: koniec_wietrzenia
 
 script:
+  - id: przel_j1
+    mode: queued
+    then:
+      - switch.turn_on: sw_j1
+      - delay: 120ms
+      - switch.turn_off: sw_j1
+      - delay: 120ms
+  - id: wyl_j1
+    mode: single
+    then:
+      - switch.turn_on: sw_j1
+      - delay: 120ms
+      - switch.turn_off: sw_j1
+      - delay: 150ms
+      - switch.turn_on: sw_j1
+      - delay: 120ms
+      - switch.turn_off: sw_j1
+      - delay: 120ms
+  - id: przel_j4
+    mode: queued
+    then:
+      - switch.turn_on: sw_j4
+      - delay: 120ms
+      - switch.turn_off: sw_j4
+      - delay: 120ms
+  - id: wyl_j4
+    mode: single
+    then:
+      - switch.turn_on: sw_j4
+      - delay: 120ms
+      - switch.turn_off: sw_j4
+      - delay: 150ms
+      - switch.turn_on: sw_j4
+      - delay: 120ms
+      - switch.turn_off: sw_j4
+      - delay: 120ms
+  - id: przel_s1
+    mode: queued
+    then:
+      - switch.turn_on: sw_s1
+      - delay: 120ms
+      - switch.turn_off: sw_s1
+      - delay: 120ms
+  - id: wyl_s1
+    mode: single
+    then:
+      - switch.turn_on: sw_s1
+      - delay: 120ms
+      - switch.turn_off: sw_s1
+      - delay: 150ms
+      - switch.turn_on: sw_s1
+      - delay: 120ms
+      - switch.turn_off: sw_s1
+      - delay: 120ms
+  - id: przel_s2
+    mode: queued
+    then:
+      - switch.turn_on: sw_s2
+      - delay: 120ms
+      - switch.turn_off: sw_s2
+      - delay: 120ms
+  - id: wyl_s2
+    mode: single
+    then:
+      - switch.turn_on: sw_s2
+      - delay: 120ms
+      - switch.turn_off: sw_s2
+      - delay: 150ms
+      - switch.turn_on: sw_s2
+      - delay: 120ms
+      - switch.turn_off: sw_s2
+      - delay: 120ms
   - id: koniec_wietrzenia
     mode: restart
     then:
       - delay: 30min
       - switch.turn_off: wietrzenie
 
+cover:
+  - platform: time_based                   # Żaluzja fasadowa przeszklenie salonu, 230 V; RA-Q06, C076
+    name: "N5 — Żaluzja fasadowa przeszklenie salonu"
+    id: n5
+    device_class: blind
+    open_duration: 60s                       # czas z rev2 — zmierzyć przy uruchomieniu
+    close_duration: 60s
+    has_built_in_endstop: true
+    open_action:
+      - switch.turn_off: n5_zal
+      - delay: 300ms
+      - switch.turn_off: n5_kier
+      - delay: 300ms
+      - switch.turn_on: n5_zal
+    close_action:
+      - if:
+          condition:
+            lambda: return !id(wiatr).state && id(kt08).has_state() && id(kt08).state;
+          then:
+            - switch.turn_off: n5_zal
+            - delay: 300ms
+            - switch.turn_on: n5_kier
+            - delay: 300ms
+            - switch.turn_on: n5_zal
+          else:
+            - cover.stop: n5
+    stop_action:
+      - switch.turn_off: n5_zal
+  - platform: time_based                   # Karnisz elektryczny salonu, 230 V; RA-Q06, C077
+    name: "N6 — Karnisz elektryczny salonu"
+    id: n6
+    device_class: curtain
+    open_duration: 60s                       # czas z rev2 — zmierzyć przy uruchomieniu
+    close_duration: 60s
+    has_built_in_endstop: true
+    open_action:
+      - switch.turn_off: n6_zal
+      - delay: 300ms
+      - switch.turn_off: n6_kier
+      - delay: 300ms
+      - switch.turn_on: n6_zal
+    close_action:
+      - switch.turn_off: n6_zal
+      - delay: 300ms
+      - switch.turn_on: n6_kier
+      - delay: 300ms
+      - switch.turn_on: n6_zal
+    stop_action:
+      - switch.turn_off: n6_zal
+  - platform: time_based                   # Żaluzja fasadowa przeszklenie jadalni, 230 V; RA-Q06, C085
+    name: "N7 — Żaluzja fasadowa przeszklenie jadalni"
+    id: n7
+    device_class: blind
+    open_duration: 60s                       # czas z rev2 — zmierzyć przy uruchomieniu
+    close_duration: 60s
+    has_built_in_endstop: true
+    open_action:
+      - switch.turn_off: n7_zal
+      - delay: 300ms
+      - switch.turn_off: n7_kier
+      - delay: 300ms
+      - switch.turn_on: n7_zal
+    close_action:
+      - if:
+          condition:
+            lambda: return !id(wiatr).state && id(kt09).has_state() && id(kt09).state;
+          then:
+            - switch.turn_off: n7_zal
+            - delay: 300ms
+            - switch.turn_on: n7_kier
+            - delay: 300ms
+            - switch.turn_on: n7_zal
+          else:
+            - cover.stop: n7
+    stop_action:
+      - switch.turn_off: n7_zal
+  - platform: time_based                   # Karnisz elektryczny jadalni, napęd nad filarem między półwyspem a oknem, 230 V; RA-Q06, C086
+    name: "N8 — Karnisz elektryczny jadalni"
+    id: n8
+    device_class: curtain
+    open_duration: 60s                       # czas z rev2 — zmierzyć przy uruchomieniu
+    close_duration: 60s
+    has_built_in_endstop: true
+    open_action:
+      - switch.turn_off: n8_zal
+      - delay: 300ms
+      - switch.turn_off: n8_kier
+      - delay: 300ms
+      - switch.turn_on: n8_zal
+    close_action:
+      - switch.turn_off: n8_zal
+      - delay: 300ms
+      - switch.turn_on: n8_kier
+      - delay: 300ms
+      - switch.turn_on: n8_zal
+    stop_action:
+      - switch.turn_off: n8_zal
+
 binary_sensor:
   - platform: gpio
-    name: "KL10.k1 — J1"
-    id: kl10_k1
+    name: "J1 — KL10.k2, KL11.k1, KL25.k4"
+    id: kl_j1
     pin:
       pcf8574: pcf_inputs_1to14
       number: 0
@@ -161,13 +398,27 @@ binary_sensor:
         input: true
       inverted: true
     filters: [delayed_on: 20ms, delayed_off: 20ms]
-    on_press:
-      - switch.turn_on: sw_j1
+    on_multi_click:
+      - timing: [ON for at most 0.4s, OFF for at least 0.3s]
+        then:
+          - script.execute: przel_j1
+      - timing: [ON for at most 0.4s, OFF for at most 0.29s, ON for at most 0.4s, OFF for at least 0.05s]
+        then:
+          - homeassistant.event: {event: esphome.scena_dzienna, data: {scena: kolacja}}
+      - timing: [ON for at least 0.6s]
+        then:
+          - switch.turn_on: sw_j1
     on_release:
-      - switch.turn_off: sw_j1
+      - if:
+          condition:
+            not:
+              - script.is_running: przel_j1
+              - script.is_running: wyl_j1
+          then:
+            - switch.turn_off: sw_j1
   - platform: gpio
-    name: "KL11.k1 — J1"
-    id: kl11_k1
+    name: "J4 — KL10.k1, KL25.k3; przytrzymanie: wszystko wyłącz"
+    id: kl_j4
     pin:
       pcf8574: pcf_inputs_1to14
       number: 1
@@ -175,13 +426,21 @@ binary_sensor:
         input: true
       inverted: true
     filters: [delayed_on: 20ms, delayed_off: 20ms]
-    on_press:
-      - switch.turn_on: sw_j1
-    on_release:
-      - switch.turn_off: sw_j1
+    on_multi_click:
+      - timing: [ON for at most 0.4s, OFF for at least 0.3s]
+        then:
+          - script.execute: przel_j4
+      - timing: [ON for at least 0.6s]
+        then:
+          - script.execute: wyl_j1
+          - script.execute: wyl_j4
+          - script.execute: wyl_s1
+          - script.execute: wyl_s2
+          - light.turn_off: ku1
+          - light.turn_off: ku4
   - platform: gpio
-    name: "KL24.k1 — S1"
-    id: kl24_k1
+    name: "S1 — KL10.k3, KL24.k1"
+    id: kl_s1
     pin:
       pcf8574: pcf_inputs_1to14
       number: 2
@@ -189,13 +448,27 @@ binary_sensor:
         input: true
       inverted: true
     filters: [delayed_on: 20ms, delayed_off: 20ms]
-    on_press:
-      - switch.turn_on: sw_s1
+    on_multi_click:
+      - timing: [ON for at most 0.4s, OFF for at least 0.3s]
+        then:
+          - script.execute: przel_s1
+      - timing: [ON for at most 0.4s, OFF for at most 0.29s, ON for at most 0.4s, OFF for at least 0.05s]
+        then:
+          - homeassistant.event: {event: esphome.scena_dzienna, data: {scena: relaks}}
+      - timing: [ON for at least 0.6s]
+        then:
+          - switch.turn_on: sw_s1
     on_release:
-      - switch.turn_off: sw_s1
+      - if:
+          condition:
+            not:
+              - script.is_running: przel_s1
+              - script.is_running: wyl_s1
+          then:
+            - switch.turn_off: sw_s1
   - platform: gpio
-    name: "KL24.k2 — S2"
-    id: kl24_k2
+    name: "S2 — KL10.k4, KL24.k2"
+    id: kl_s2
     pin:
       pcf8574: pcf_inputs_1to14
       number: 3
@@ -203,10 +476,30 @@ binary_sensor:
         input: true
       inverted: true
     filters: [delayed_on: 20ms, delayed_off: 20ms]
-    on_press:
-      - switch.turn_on: sw_s2
+    on_multi_click:
+      - timing: [ON for at most 0.4s, OFF for at least 0.3s]
+        then:
+          - script.execute: przel_s2
+      - timing: [ON for at most 0.4s, OFF for at most 0.29s, ON for at most 0.4s, OFF for at least 0.05s]
+        then:
+          - script.execute: wyl_j1
+          - script.execute: wyl_j4
+          - script.execute: wyl_s1
+          - script.execute: wyl_s2
+          - light.turn_off: ku1
+          - light.turn_off: ku4
+          - homeassistant.event: {event: esphome.scena_dzienna, data: {scena: film}}
+      - timing: [ON for at least 0.6s]
+        then:
+          - switch.turn_on: sw_s2
     on_release:
-      - switch.turn_off: sw_s2
+      - if:
+          condition:
+            not:
+              - script.is_running: przel_s2
+              - script.is_running: wyl_s2
+          then:
+            - switch.turn_off: sw_s2
   - platform: gpio
     name: "KL25.k1 + KL26.k1 — Gotowanie: Ku1 + Ku4, przytrzymanie: wyłącz kuchnię"
     id: kl25_k1
@@ -268,7 +561,7 @@ binary_sensor:
       mode:
         input: true
       inverted: true
-    filters: [delayed_off: 120s]
+    filters: [delayed_off: 1s]
     device_class: occupancy
     on_press:
       - light.turn_on: sl1
@@ -283,7 +576,7 @@ binary_sensor:
       mode:
         input: true
       inverted: true
-    filters: [delayed_off: 120s]
+    filters: [delayed_off: 1s]
     device_class: occupancy
     on_press:
       - light.turn_on: sp1
@@ -317,29 +610,8 @@ binary_sensor:
       inverted: true
     filters: [delayed_on: 20ms, delayed_off: 20ms]
   - platform: gpio
-    name: "K-OK — okap zezwolony"
-    id: k_ok
-    pin:
-      pcf8574: pcf_inputs_1to14
-      number: 12
-      mode:
-        input: true
-      inverted: true
-    filters: [delayed_on: 20ms, delayed_off: 20ms]
-  - platform: gpio
-    name: "PP-OK — okap pracuje, nawiew KN otwarty"
-    id: pp_ok
-    pin:
-      pcf8574: pcf_inputs_1to14
-      number: 13
-      mode:
-        input: true
-      inverted: true
-    filters: [delayed_on: 20ms, delayed_off: 20ms]
-    device_class: running
-  - platform: gpio
-    name: "KL25.k4 — Wietrzenie 30 min, przytrzymanie: koniec"
-    id: kl25_k4
+    name: "KL25.k5 — Wietrzenie 30 min"
+    id: kl25_k5
     pin:
       pcf8574: pcf_inputs_1to14
       number: 14
@@ -347,17 +619,12 @@ binary_sensor:
         input: true
       inverted: true
     filters: [delayed_on: 20ms, delayed_off: 20ms]
-    on_multi_click:
-      - timing: [ON for at most 0.5s, OFF for at least 0.1s]
-        then:
-          - switch.turn_on: wietrzenie
-          - script.execute: koniec_wietrzenia
-      - timing: [ON for at least 0.6s]
-        then:
-          - switch.turn_off: wietrzenie
+    on_press:
+      - switch.turn_on: wietrzenie
+      - script.execute: koniec_wietrzenia
   - platform: gpio
-    name: "KL25.k2 — Nastrój: przytrzymanie ściemnia J1"
-    id: kl25_k2
+    name: "KL25.k6 — koniec wietrzenia"
+    id: kl25_k6
     pin:
       pcf8574: pcf_inputs_15to28
       number: 6
@@ -365,10 +632,221 @@ binary_sensor:
         input: true
       inverted: true
     filters: [delayed_on: 20ms, delayed_off: 20ms]
-    on_multi_click:                          # krótko: Ku6 i Ku3 w PWM1, J1 dołącza przez HA (ha_automatyzacje.yaml); lustro na DIM2.SW1 tylko przy przytrzymaniu
+    on_press:
+      - switch.turn_off: wietrzenie
+# Okap jest pochłaniaczem (P-324), bez blokady i nawiewu kompensacyjnego. Boost rekuperacji przy gotowaniu: KL25.k5. DI11 tylko odczyt stanu kominka.
+  - platform: gpio
+    name: "N7 + N8 otwórz — KL10.k7, KL11.k3, KL25.k7"
+    id: kl_n7_open
+    pin:
+      pcf8574: pcf_inputs_15to28
+      number: 5
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    on_press:
+      - lambda: id(oslony_stop) = id(n7).current_operation != esphome::cover::COVER_OPERATION_IDLE || id(n8).current_operation != esphome::cover::COVER_OPERATION_IDLE;
+      - if:
+          condition:
+            lambda: return id(oslony_stop);
+          then:
+            - cover.stop: n7
+            - cover.stop: n8
+    on_multi_click:
+      - timing: [ON for at most 0.5s, OFF for at least 0.05s]
+        then:
+          - if:
+              condition:
+                lambda: return !id(oslony_stop);
+              then:
+                - cover.open: n7
+                - cover.open: n8
       - timing: [ON for at least 0.6s]
         then:
-          - switch.turn_on: sw_j1
-    on_release:
-      - switch.turn_off: sw_j1
-# Blokada okapu przy paleniu w kominku jest sprzętowa (TK01 NC w szeregu z cewką K-OK); Nawiew KN-1.11 otwiera przekaźnik prądowy PP-OK. DI11–DI13 służą wyłącznie do odczytu stanu.
+          - if:
+              condition:
+                lambda: return !id(oslony_stop);
+              then:
+                - cover.open: n5
+                - cover.open: n6
+                - cover.open: n7
+                - cover.open: n8
+              else:
+                - cover.stop: n5
+                - cover.stop: n6
+                - cover.stop: n7
+                - cover.stop: n8
+  - platform: gpio
+    name: "N7 + N8 zamknij — KL10.k8, KL11.k4, KL25.k8"
+    id: kl_n7_close
+    pin:
+      pcf8574: pcf_inputs_15to28
+      number: 4
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    on_press:
+      - lambda: id(oslony_stop) = id(n7).current_operation != esphome::cover::COVER_OPERATION_IDLE || id(n8).current_operation != esphome::cover::COVER_OPERATION_IDLE;
+      - if:
+          condition:
+            lambda: return id(oslony_stop);
+          then:
+            - cover.stop: n7
+            - cover.stop: n8
+    on_multi_click:
+      - timing: [ON for at most 0.5s, OFF for at least 0.05s]
+        then:
+          - if:
+              condition:
+                lambda: return !id(oslony_stop);
+              then:
+                - cover.close: n7
+                - cover.close: n8
+      - timing: [ON for at least 0.6s]
+        then:
+          - if:
+              condition:
+                lambda: return !id(oslony_stop);
+              then:
+                - cover.close: n5
+                - cover.close: n6
+                - cover.close: n7
+                - cover.close: n8
+              else:
+                - cover.stop: n5
+                - cover.stop: n6
+                - cover.stop: n7
+                - cover.stop: n8
+  - platform: gpio
+    name: "N5 + N6 otwórz — KL10.k5, KL24.k5"
+    id: kl_n5_open
+    pin:
+      pcf8574: pcf_inputs_15to28
+      number: 3
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    on_press:
+      - lambda: id(oslony_stop) = id(n5).current_operation != esphome::cover::COVER_OPERATION_IDLE || id(n6).current_operation != esphome::cover::COVER_OPERATION_IDLE;
+      - if:
+          condition:
+            lambda: return id(oslony_stop);
+          then:
+            - cover.stop: n5
+            - cover.stop: n6
+    on_multi_click:
+      - timing: [ON for at most 0.5s, OFF for at least 0.05s]
+        then:
+          - if:
+              condition:
+                lambda: return !id(oslony_stop);
+              then:
+                - cover.open: n5
+                - cover.open: n6
+      - timing: [ON for at least 0.6s]
+        then:
+          - if:
+              condition:
+                lambda: return !id(oslony_stop);
+              then:
+                - cover.open: n5
+                - cover.open: n6
+                - cover.open: n7
+                - cover.open: n8
+              else:
+                - cover.stop: n5
+                - cover.stop: n6
+                - cover.stop: n7
+                - cover.stop: n8
+  - platform: gpio
+    name: "N5 + N6 zamknij — KL10.k6, KL24.k6"
+    id: kl_n5_close
+    pin:
+      pcf8574: pcf_inputs_15to28
+      number: 2
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    on_press:
+      - lambda: id(oslony_stop) = id(n5).current_operation != esphome::cover::COVER_OPERATION_IDLE || id(n6).current_operation != esphome::cover::COVER_OPERATION_IDLE;
+      - if:
+          condition:
+            lambda: return id(oslony_stop);
+          then:
+            - cover.stop: n5
+            - cover.stop: n6
+    on_multi_click:
+      - timing: [ON for at most 0.5s, OFF for at least 0.05s]
+        then:
+          - if:
+              condition:
+                lambda: return !id(oslony_stop);
+              then:
+                - cover.close: n5
+                - cover.close: n6
+      - timing: [ON for at least 0.6s]
+        then:
+          - if:
+              condition:
+                lambda: return !id(oslony_stop);
+              then:
+                - cover.close: n5
+                - cover.close: n6
+                - cover.close: n7
+                - cover.close: n8
+              else:
+                - cover.stop: n5
+                - cover.stop: n6
+                - cover.stop: n7
+                - cover.stop: n8
+  - platform: gpio
+    name: "KT08 — drzwi salonu zamknięte (SATEL, styk przekaźnika)"
+    id: kt08
+    pin:
+      pcf8574: pcf_inputs_15to28
+      number: 0
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    on_release:                              # otwarcie w czasie opuszczania zatrzymuje żaluzję
+      - if:
+          condition:
+            lambda: return id(n5).current_operation == esphome::cover::COVER_OPERATION_CLOSING;
+          then:
+            - cover.stop: n5
+  - platform: gpio
+    name: "KT09 — drzwi tarasowe jadalni zamknięte (SATEL, styk przekaźnika)"
+    id: kt09
+    pin:
+      pcf8574: pcf_inputs_15to28
+      number: 8
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 20ms, delayed_off: 20ms]
+    on_release:                              # otwarcie w czasie opuszczania zatrzymuje żaluzję
+      - if:
+          condition:
+            lambda: return id(n7).current_operation == esphome::cover::COVER_OPERATION_CLOSING;
+          then:
+            - cover.stop: n7
+  - platform: gpio
+    name: "WIATR — WS02"
+    id: wiatr
+    pin:
+      pcf8574: pcf_inputs_15to28
+      number: 1
+      mode:
+        input: true
+      inverted: true
+    filters: [delayed_on: 1s, delayed_off: 15min]
+    device_class: safety
+    trigger_on_initial_state: true
+    on_press:
+      - cover.open: n5
+      - cover.open: n7

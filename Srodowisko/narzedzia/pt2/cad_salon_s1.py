@@ -464,9 +464,9 @@ def rzut():
         x=y+13685
         d2.poly(box(x-w/2,z-h/2,x+w/2,z+h/2),lay,35)
         if k=='KL24':
-            for dx in (-28,28):
+            for dx in (-35.5,0,35.5):                            # P-331: TP4.01 (2 × 2) i TP2.01
                 d2.line((x+dx,z-h/2),(x+dx,z+h/2),lay)
-            d2.line((x-w/2,z),(x+w/2,z),lay)
+            d2.line((x-w/2,z),(x,z),lay)
         if k=='GN16':
             d2.t(x-110,z,k,1.9,al='MR',b=True,lay=lay,tlo=True)
     d2.t(230,1210,'TH03 | TS08 | KL24',1.9,b=True,lay='E-STEROWANIE',tlo=True)      # P-281: jedna ramka
@@ -476,7 +476,7 @@ def rzut():
     d2.t(-340,2190,'KL11 na drugim licu',1.9)
     d2.t(-715,90,'±0,00',1.9)
     panel(r,445,182,'C    Dostęp do KL24',133)
-    r.pakapit('Klawisze na ścianie zachodniej, od strony salonu. Oś 150 mm od wykończonego narożnika. Ramka 4-polowa 303 × 90: klawisze, TS08 i TH03 (P-281). Na licu północnym pozostaje KL11. Przed osadzeniem puszek sprawdzić wymiary wybranego osprzętu i głębokość zabudowy.',445,170,130,2.1,inter=1.6)
+    r.pakapit('Klawisze na ścianie zachodniej, od strony salonu. Oś 150 mm od wykończonego narożnika. Ramka TR4/142, 303 × 90, od lewej: TH03, TS08, światło TP4.01, osłony TP2.01 (P-331). Na licu północnym pozostaje KL11. Przed osadzeniem puszek sprawdzić wymiary wybranego osprzętu i głębokość zabudowy.',445,170,130,2.1,inter=1.6)
     r.pakapit('Dojście na co dzień od strony stołu, przy rozstawieniu świątecznym od strony okna jadalni. Zachować wolne miejsce przy podłokietniku. Wariant D z choinką na arkuszu 03 blokuje dostęp do klawiszy i odpada.',445,139,130,2.1,inter=1.6)
     r.polnoc(40, 40)
     r.podzialka(60, 30, 20, 4)

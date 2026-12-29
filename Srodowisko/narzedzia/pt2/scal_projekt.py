@@ -353,7 +353,7 @@ def dodatki(spis):
     for f in (K / "01_Parter/1.14_Pomieszczenie_techniczne/Zestawienia_T1.xlsx", K / "02_Poddasze/Zestawienia_PD10.xlsx", K / "02_Poddasze/Obliczenia_PD11.xlsx"):
         kop(f, "06_Zestawienia_i_Kontrola", "Zrodlowe", f.name)
     kop(K / "01_Parter/1.14_Pomieszczenie_techniczne/Maszynownia_1.14_T1.pdf", "02_Instalacje_Sanitarne", "Maszynownia_1.14_T1.pdf")
-    for f in K.glob("01_Parter/*/03_instalacje/SmartHome_ESPHome/*.yaml"):
+    for f in (q for r in ("yaml", "js") for q in K.glob(f"01_Parter/*/03_instalacje/SmartHome_ESPHome/*.{r}")):
         if f.name != "secrets.yaml":
             kop(f, "04_SmartHome_i_Teletechnika/ESPHome", f.name)
 

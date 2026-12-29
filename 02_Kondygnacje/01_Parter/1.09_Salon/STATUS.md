@@ -60,3 +60,10 @@ Każdy arkusz ma obok plik DWG.
 ## Zmiana · 29.12.2026 (P-327)
 
 - Dwa nawiewy po 45 m³/h: 12300 / −15060 i 12300 / −16650, ponad 1 m od czujki dymu i 1,5 m od miejsc na kanapie.
+
+## Zmiana · 29.12.2026 (P-331)
+
+- KL24: ramka 4-krotna kaszmir, od lewej TH03, TS08, TP4.01 (światło), TP2.01 (osłony). Oś i wysokość całego zestawu bez zmian.
+- Żaluzja N5 nie zjeżdża przy otwartych drzwiach salonu: KT08 → INT-IORS → IO1.DI21.
+- Dwuklik k1 daje scenę Relaks, k2 scenę Film (przez Home Assistant).
+- Pełna tabela klawiszy, zamówienie i bilans żył: [Sterowanie strefy dziennej](../1.10_Jadalnia_schody/03_instalacje/Sterowanie_strefy_dziennej.md). Działanie na prawdziwych modułach niesprawdzone.

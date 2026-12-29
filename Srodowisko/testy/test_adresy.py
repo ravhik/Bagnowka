@@ -22,6 +22,10 @@ class Adresy(unittest.TestCase):
         self.p["KL6"][5] = "k1→IO2.DI03; k2→IO2.DI04"
         self.assertTrue(adresy.powtorzone(self.p))
 
+    def test_obcy_punkt_na_wspolnej_linii(self):
+        self.p["KL-Sp"][5] = "k1→IO1.DI01"                       # linia J1 należy do KL10, KL11 i KL25
+        self.assertTrue(adresy.powtorzone(self.p))
+
     def test_rezerwa_rpral(self):
         z = {k: v for k, v in adresy.zajetosc(self.p).items() if k[0] == "RPral" and k[2] in RAZEM}
         self.assertGreaterEqual(len(z), 12)

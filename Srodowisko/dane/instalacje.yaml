@@ -6,20 +6,20 @@ punkty:
   typ: EL-KL
   pom: '1.10'
   br: sterowanie
-  xy: [11525, -10100]
+  xy: [11525, -10136]
   z: 1100
   rot: 270
   mont: sciana
-  par: {klaw: 2}
-  opis: 'Stacja 2-klaw. przy schodach: k1 J1, k2 J2 schody'
+  par: {klaw: 8}
+  opis: "8 klawiszy przy wejściu z holu, 2 × TP4.01/142 w ramce 3-krotnej z TS09. Światło: k1 J4 (długo: wszystko wył., dwuklik: J2 stopnie), k2 J1, k3 S1, k4 S2. Osłony: k5/k6 salon N5+N6, k7/k8 jadalnia N7+N8 (długo: wszystkie)"
   rozdz: R-AUT
   obwod: — (SELV 24 V z PS24)
-  kabel: C082
+  kabel: C082 + C507
   przewod: U/UTP Cat.6
   od: R-AUT
   dl_m: '18'
-  ster: k1→IO1.DI01; k2→PWM1.IN1
-  zrodlo: rev2
+  ster: "k1→IO1.DI02 + PWM1.IN1 + PWM2.IN3; k2→IO1.DI01; k3→IO1.DI03; k4→IO1.DI04; k5→IO1.DI18; k6→IO1.DI19; k7→IO1.DI16; k8→IO1.DI17"
+  zrodlo: P-331
 - id: KL11
   typ: EL-KL
   pom: '1.10'
@@ -29,25 +29,25 @@ punkty:
   rot: 180
   mont: sciana
   par: {klaw: 4}
-  opis: 'Stacja 4-klaw. na filarku przy tarasie: k1 J1, k2 J3, k3 N7+N8 otwórz, k4 N7+N8 zamknij'
+  opis: "4 klawisze TP4.01/142 na filarku przy tarasie: k1 J1, k2 J3, k3/k4 N7+N8 otwórz / zamknij (długo: wszystkie). 145 mm od zasłony"
   rozdz: R-AUT
   obwod: — (SELV 24 V z PS24)
   kabel: C083
   przewod: U/UTP Cat.6
   od: R-AUT
   dl_m: '18'
-  ster: k1→IO1.DI02; k2→PWM1.IN2; k3→IO1.DI16; k4→IO1.DI17
-  zrodlo: pilotaż
+  ster: k1→IO1.DI01; k2→PWM1.IN2; k3→IO1.DI16; k4→IO1.DI17
+  zrodlo: P-331
 - id: KL24
   typ: EL-KL
   pom: '1.09'
   br: sterowanie
-  xy: [13445, -13100]
+  xy: [9275, -13335]
   z: 1100
-  rot: 270
+  rot: 90
   mont: sciana
   par: {klaw: 6}
-  opis: "Stacja 6-klaw. salonu (3×2): k1 S1, k2 S2, k3 S3, k4 S4, k5 N5+N6 otwórz, k6 N5+N6 zamknij"
+  opis: "6 klawiszy na SZ4 od salonu, 150 mm od naroża przy jadalni, TP4.01/142 + TP2.01/142. K1 S1, K2 S2, K3 S3, K4 S4, K5/K6 N5+N6 otwórz/zamknij (długo: wszystkie)"
   rozdz: R-AUT
   obwod: — (SELV 24 V z PS24)
   kabel: C416
@@ -64,15 +64,15 @@ punkty:
   z: 1100
   rot: 0
   mont: sciana
-  par: {klaw: 4, mat: OSP_KASZMIR, kolumny: 1}
-  opis: "Jedyny włącznik 4-klaw. na ścianie kuchni (stały panel KB-3 18 cm między spiżarnią a piekarnikiem, kolor kaszmirowy F4, bezpośrednio przy wejściu do kuchni): k1 Gotowanie (Ku1 + Ku4 + Ku2; przytrzymanie: cała kuchnia wył.), k2 Nastrój (Ku6 + Ku3 i lampa J1; przytrzymanie: ściemnianie J1), k3 Osłony jadalni N7 + N8 (w ruchu: stop), k4 Wietrzenie 30 min (przytrzymanie: koniec)"
+  par: {klaw: 8, mat: OSP_KASZMIR, kolumny: 1}
+  opis: "8 klawiszy w stałym panelu KB-3 (18 cm, między spiżarnią a piekarnikiem), 2 × TP4.01/142 w ramce pionowej, osie +1100 i +1171. Światło: k1 Gotowanie, k2 Nastrój, k3 J4 (długo: wszystko wył.), k4 J1. Wyżej: k5/k6 Wietrzenie start / koniec, k7/k8 N7+N8 otwórz / zamknij (długo: wszystkie)"
   rozdz: R-AUT
   obwod: — (SELV 24 V z PS24)
-  kabel: C417
+  kabel: C417 + C508
   przewod: U/UTP Cat.6
   od: R-AUT
   dl_m: '12'
-  ster: "k1→IO1.DI05; k1→PWM1.IN3; k2→PWM1.IN5; k2→IO1.DI15; k3→IO1.DI21; k4→IO1.DI14"
+  ster: "k1→IO1.DI05; k1→PWM1.IN3; k2→PWM1.IN5; k3→IO1.DI02 + PWM1.IN1 + PWM2.IN3; k4→IO1.DI01; k5→IO1.DI14; k6→IO1.DI15; k7→IO1.DI16; k8→IO1.DI17"
   zrodlo: P2
 - id: MW5
   typ: TT-OBECNOSC
@@ -516,6 +516,7 @@ punkty:
   od: SATEL
   dl_m: '26'
   ster: Z08
+  uwagi: 'stan → IO1.DI21 przez INT-IORS (P-331): N5 nie zjeżdża przy otwartych drzwiach'
   zrodlo: rev2
 - id: KT09
   typ: EL-KONTAKTRON
@@ -873,8 +874,8 @@ oprawy:
 - {id: J4d, typ: OSW-DL-60, pom: "1.10", xy: [10945, -12305], z: 2800, rot: 0, lm: 800, rozsyl: 60, cct: 3000 K, cri: "≥ 90", ster: DIM3.O1 (J4), obwod: RA-Q01, opis: "Przejście jadalnia–salon: 0,60 m od ściany WC (11,54); wolna także przy stole rozłożonym do 340 cm (koniec 10,25)", zrodlo: pilotaż}
 - {id: S1a, typ: OSW-DL-24, pom: "1.09", xy: [11250, -15060], z: 2800, rot: 0, lm: 600, rozsyl: 24, cct: 2700 → 1800 K (dim-to-warm), cri: "≥ 95", ster: DIM1.O1 (S1), obwod: RA-Q01, opis: "Nad środkiem stolika kawowego, na osi TV; 0,9 m od głów na szezlongu", zrodlo: E4B}
 - {id: S1b, typ: OSW-SPOT-20, pom: "1.09", xy: [12490, -12900], z: 2800, rot: 0, lm: 500, rozsyl: 20, cel: [12490, -12613, 1100], cct: 2700 K, cri: "≥ 95", ster: DIM1.O1 (S1), obwod: RA-Q01, opis: "Oś kominka (11,52…13,46); 0,29 m od lica — światło ślizgowe na okładzinie", zrodlo: E4B}
-- {id: S2a, typ: OSW-DL-36, pom: "1.09", xy: [12300, -13760], z: 2800, rot: 0, lm: 900, rozsyl: 36, cct: 2700 → 1800 K (dim-to-warm), cri: "≥ 95", ster: DIM1.O2 (S2), obwod: RA-Q01, opis: "x: połowa odstępu stolik–szafka RTV; y: oś TV + 1,30 = linia boku szafki RTV; 0,62 m od głowy w fotelu", zrodlo: E4B}
-- {id: S2b, typ: OSW-DL-36, pom: "1.09", xy: [12300, -16360], z: 2800, rot: 0, lm: 900, rozsyl: 36, cct: 2700 → 1800 K (dim-to-warm), cri: "≥ 95", ster: DIM1.O2 (S2), obwod: RA-Q01, opis: "Symetrycznie: oś TV − 1,30 = linia drugiego boku szafki", zrodlo: E4B}
+- {id: S2a, typ: OSW-DL-36, pom: "1.09", xy: [12300, -13760], z: 2800, rot: 0, lm: 900, rozsyl: 36, cct: 2700 → 1800 K (dim-to-warm), cri: "≥ 95", ster: DIM2.O2 (S2), obwod: RA-Q01, opis: "x: połowa odstępu stolik–szafka RTV; y: oś TV + 1,30 = linia boku szafki RTV; 0,62 m od głowy w fotelu", zrodlo: E4B}
+- {id: S2b, typ: OSW-DL-36, pom: "1.09", xy: [12300, -16360], z: 2800, rot: 0, lm: 900, rozsyl: 36, cct: 2700 → 1800 K (dim-to-warm), cri: "≥ 95", ster: DIM2.O2 (S2), obwod: RA-Q01, opis: "Symetrycznie: oś TV − 1,30 = linia drugiego boku szafki", zrodlo: E4B}
 - {id: Sp1, typ: OSW-NAT-56, pom: "1.13", xy: [4945, -7820], z: 2800, rot: 90, lm: 1600, rozsyl: 120, cct: 4000 K, cri: "≥ 80", ster: IO1.DO04 (Sp1), obwod: RA-Q02, opis: oś przejścia spiżarni, zrodlo: E4B}
 led:
 - id: Ku3
@@ -1107,7 +1108,7 @@ napedy:
   obwod: RA-Q06
   kabel: C076
   przewod: YDYp 4×1,5
-  uwagi: 'WIATR → podnieś i blokuj; przycisk KL24.k5/k6; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s'
+  uwagi: 'WIATR → podnieś i blokuj; przyciski KL24.k5/k6 i KL10.k5/k6; KT08 otwarte → nie opuszczaj; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s'
 - id: N6
   pom: '1.09'
   opis: Karnisz elektryczny salonu, 230 V
@@ -1116,7 +1117,7 @@ napedy:
   obwod: RA-Q06
   kabel: C077
   przewod: YDYp 4×1,5
-  uwagi: 'karnisz; przycisk KL24.k5/k6; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s'
+  uwagi: 'karnisz; przyciski KL24.k5/k6 i KL10.k5/k6; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s'
 - id: N7
   pom: '1.10'
   opis: Żaluzja fasadowa przeszklenie jadalni, 230 V
@@ -1125,7 +1126,7 @@ napedy:
   obwod: RA-Q06
   kabel: C085
   przewod: YDYp 4×1,5
-  uwagi: 'WIATR → podnieś i blokuj; przyciski KL11.k3/k4 i KL25.k3; KT09 otwarte → nie opuszczaj; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s'
+  uwagi: 'WIATR → podnieś i blokuj; przyciski KL10.k7/k8, KL11.k3/k4 i KL25.k7/k8; KT09 otwarte → nie opuszczaj; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s'
 - id: N8
   pom: '1.10'
   opis: 'Karnisz elektryczny jadalni, napęd nad filarem między półwyspem a oknem, 230 V'
@@ -1134,7 +1135,7 @@ napedy:
   obwod: RA-Q06
   kabel: C086
   przewod: YDYp 4×1,5
-  uwagi: 'karnisz; przyciski KL11.k3/k4 i KL25.k3; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s'
+  uwagi: 'karnisz; przyciski KL10.k7/k8, KL11.k3/k4 i KL25.k7/k8; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s'
 obwody:
 - {id: RA-Q01, board: R-AUT, bus: B1, phase: L1, load: "Oświetlenie 1.09–1.11: S1, S2, J1, Ku4, J4, LZ-S (S3, S4), LZ-J (J2), HA1 (rezerwa)", prot: B10, rcd: RA1 (RCD 4P 40 A typ A 30 mA), cable: "YDYp 3×1,5", p_kw: 0.6}
 - {id: RA-Q02, board: R-AUT, bus: B1, phase: L2, load: "Oświetlenie 1.11–1.14: Ku1, Śl1, Sp1, Sp2, PG1", prot: B10, rcd: RA2, cable: "YDYp 3×1,5", p_kw: 0.4}
@@ -1160,11 +1161,11 @@ sceny:
   Film: {Ku6: 0, Ku1a: 0, Ku1b: 0, Ku1c: 0, Ku1d: 0, Ku2: 0, Ku4a: 0, Ku4b: 0, J4a: 0, J4b: 0, J4c: 0, J4d: 0, J1: 0, J3: 0, S1a: 0, S1b: 0, S2a: 0, S2b: 0, S3: 0, S4: 0.1, Ku3: 0.1, J2: 0.1}
   Noc: {Ku6: 0, Ku1a: 0, Ku1b: 0, Ku1c: 0, Ku1d: 0, Ku2: 0, Ku4a: 0, Ku4b: 0, J4a: 0, J4b: 0, J4c: 0, J4d: 0, J1: 0, J3: 0, S1a: 0, S1b: 0, S2a: 0, S2b: 0, S3: 0, S4: 0, Ku3: 0.3, J2: 0.1}
 moduly_io:
-- {module: R-AUT/IO1, assign: "DO01 Ku1; DO03 Śl1; DO04 Sp1; DO05 PG1; DO06 Sp2; DO07 DIM1.SW1 (S1); DO08 DIM1.SW2 (S2); DO09 DIM2.SW1 (J1); DO10 LZ-S 230 V; DO11 LZ-J 230 V; DO12 DIM3.SW1 (J4); DO13 Ku4; DO15 Wietrzenie HV02; DI01 KL10.k1; DI02 KL11.k1; DI03 KL24.k1; DI04 KL24.k2; DI05 KL25.k1 + KL26.k1; DI06 KL26.k2; DI07 MW5; DI08 CZ3; DI09 CZ4 + KL-Sp.k1; DI10 CZ5; DI11 TK01; DI14 KL25.k4; DI15 KL25.k2; DI16 KL11.k3; DI17 KL11.k4; DI18 KL24.k5; DI19 KL24.k6; DI20 WIATR (WS02); DI21 KL25.k3; DI22 KT09; DO17 N5 ZAŁ; DO18 N5 KIER; DO19 N6 ZAŁ; DO20 N6 KIER; DO21 N7 ZAŁ; DO22 N7 KIER; DO23 N8 ZAŁ; DO24 N8 KIER; DO25 GN30; DO26 GN84; DO27 GN85", used: DI 20 / DO 24, cap: DI 32 / DO 32, free: DI 12 / DO 8, rev2: false}
-- {module: R-AUT/PWM1, assign: "CH1-2 J2 → LZ-J; CH3 J3; CH4 Ku3; CH6 Ku2; CH7 Ku6; IN1 KL10.k2; IN2 KL11.k2; IN3 KL25.k1 + KL26.k1; IN4 MW5; IN5 KL25.k2; IN6 KL26.k2", used: CH 6 / IN 6, cap: CH 8 / IN 8, free: CH 2 / IN 2, rev2: false}
-- {module: R-AUT/PWM2, assign: "CH1-2 S3 → LZ-S; CH3-4 S4 → LZ-S; CH5 S5 kominek → LZ-S; IN1 KL24.k3; IN2 KL24.k4", used: CH 5 / IN 2, cap: CH 8 / IN 8, free: CH 3 / IN 6, rev2: false}
-- {module: R-AUT/DIM1, assign: "O1 S1; O2 S2", used: O 2, cap: O 2, free: O 0, rev2: false}
-- {module: R-AUT/DIM2, assign: "O1 J1", used: O 1, cap: O 2, free: O 1, rev2: false}
+- {module: R-AUT/IO1, assign: "DO01 Ku1; DO03 Śl1; DO04 Sp1; DO05 PG1; DO06 Sp2; DO07 DIM1.SW1 (S1); DO08 DIM2.SW2 (S2); DO09 DIM2.SW1 (J1); DO10 LZ-S 230 V; DO11 LZ-J 230 V; DO12 DIM3.SW1 (J4); DO13 Ku4; DO15 Wietrzenie HV02; DI01 KL10.k2 + KL11.k1 + KL25.k4; DI02 KL10.k1 + KL25.k3; DI03 KL10.k3 + KL24.k1; DI04 KL10.k4 + KL24.k2; DI05 KL25.k1 + KL26.k1; DI06 KL26.k2; DI07 MW5; DI08 CZ3; DI09 CZ4 + KL-Sp.k1; DI10 CZ5; DI11 TK01; DI14 KL25.k5; DI15 KL25.k6; DI16 KL10.k7 + KL11.k3 + KL25.k7; DI17 KL10.k8 + KL11.k4 + KL25.k8; DI18 KL10.k5 + KL24.k5; DI19 KL10.k6 + KL24.k6; DI20 WIATR (WS02); DI21 KT08; DI22 KT09; DO17 N5 ZAŁ; DO18 N5 KIER; DO19 N6 ZAŁ; DO20 N6 KIER; DO21 N7 ZAŁ; DO22 N7 KIER; DO23 N8 ZAŁ; DO24 N8 KIER; DO25 GN30; DO26 GN84; DO27 GN85", used: DI 20 / DO 24, cap: DI 32 / DO 32, free: DI 12 / DO 8, rev2: false}
+- {module: R-AUT/PWM1, assign: "CH1-2 J2 → LZ-J; CH3 J3; CH4 Ku3; CH6 Ku2; CH7 Ku6; IN1 KL10.k1 + KL25.k3; IN2 KL11.k2; IN3 KL25.k1 + KL26.k1; IN4 MW5; IN5 KL25.k2; IN6 KL26.k2", used: CH 6 / IN 6, cap: CH 8 / IN 8, free: CH 2 / IN 2, rev2: false}
+- {module: R-AUT/PWM2, assign: "CH1-2 S3 → LZ-S; CH3-4 S4 → LZ-S; CH5 S5 kominek → LZ-S; IN1 KL24.k3; IN2 KL24.k4; IN3 KL10.k1 + KL25.k3", used: CH 5 / IN 3, cap: CH 8 / IN 8, free: CH 3 / IN 5, rev2: false}
+- {module: R-AUT/DIM1, assign: "O1 S1", used: O 1, cap: O 2, free: O 1, rev2: false}
+- {module: R-AUT/DIM2, assign: "O1 J1; O2 S2", used: O 2, cap: O 2, free: O 0, rev2: false}
 - {module: R-AUT/DIM3, assign: "O1 J4", used: O 1, cap: O 2, free: O 1, rev2: false}
 podlaczenia:                # funkcja i sposób podłączenia punktów (uzupełnienie rev2); kable C456… — propozycja numeracji dla rev3
   GN18: {funkcja: "lodówka Haier (obwód krytyczny, rezerwa z BESS)", podl: "wtyczka 2P+Z w nadstawce; przewód lodówki przez otwór Ø60 w dnie nadstawki"}
@@ -1177,7 +1178,7 @@ podlaczenia:                # funkcja i sposób podłączenia punktów (uzupełn
   GN25: {funkcja: "gniazda półwyspu od hokerów + USB-C", podl: "wtyczka; przewód w rurze pod posadzką do szafki KC-3"}
   GN80: {funkcja: czajnik, podl: wtyczka}
   W4: {funkcja: płyta indukcyjna 3F, podl: "puszka z listwą zaciskową 5 × 4 mm²; podłączenie stałe, odłącznik = wyłącznik RA-Q21"}
-  KL25: {funkcja: "k1 Gotowanie, k2 Nastrój, k3 Osłony jadalni, k4 Wietrzenie", podl: "styki NO do wejść 24 V; k1 i k2 na dwa moduły, wspólny zasilacz PS24"}
+  KL25: {funkcja: "światło: k1 Gotowanie, k2 Nastrój, k3 J4, k4 J1; wyżej: k5/k6 Wietrzenie, k7/k8 osłony jadalni", podl: "2 × TP4.01/142, ramka pionowa; styki NO, 2 × Cat.6; k1 i k3 na kilka modułów, wspólny zasilacz PS24"}
   KT10: {funkcja: ochrona szkła O1 (okno stałe), podl: "czujka zbicia szkła, linia Z10, 2 × 2 × 0,5"}
   KT11: {funkcja: kontaktron drzwi tarasowych O7, podl: linia Z11}
   DET04: {funkcja: czujka ciepła A2R, podl: "linia Z31, 12 V"}

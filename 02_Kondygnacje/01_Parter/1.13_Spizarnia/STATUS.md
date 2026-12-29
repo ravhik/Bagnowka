@@ -30,3 +30,7 @@
 
 - Pod sufitem biegnie rura Ø100 do zaworu W-1.14 w ścianie kotłowni. W tej samej ścianie kratka pęczniejąca EI 30, H 300.
 - Drzwi z podcięciem 15 mm i kratką 110 cm².
+
+## Zmiana · 29.12.2026 (P-331)
+
+- Panel KB-3: KL25 w ramce pionowej 90 × 161, dwie puszki głębokości 60 (+1100 i +1171), kable w kanale panelu od strony drzwi, min. 100 mm od korpusu piekarnika. Do sprawdzenia ze stolarzem przed wierceniem.

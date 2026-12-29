@@ -761,15 +761,15 @@
       "1.10",
       "K",
       11525,
-      -10100,
+      -10136,
       1100,
-      "k1→IO1.DI01; k2→PWM1.IN1",
+      "k1→IO1.DI02 + PWM1.IN1 + PWM2.IN3; k2→IO1.DI01; k3→IO1.DI03; k4→IO1.DI04; k5→IO1.DI18; k6→IO1.DI19; k7→IO1.DI16; k8→IO1.DI17",
       "— (SELV 24 V z PS24)",
-      "C082",
-      "Stacja 2-klaw. przy schodach: k1 J1, k2 J2 schody",
+      "C082 + C507",
+      "8 klawiszy przy wejściu z holu, 2 × TP4.01/142 w ramce 3-krotnej z TS09. Światło: k1 J4 (długo: wszystko wył., dwuklik: J2 stopnie), k2 J1, k3 S1, k4 S2. Osłony: k5/k6 salon N5+N6, k7/k8 jadalnia N7+N8 (długo: wszystkie)",
       "R-AUT",
-      "P4 F",
-      ""
+      "P-331",
+      "styki NO, linie równolegle z KL11, KL24 i KL25 na zaciskach R-AUT"
     ],
     "KL11": [
       "1.10",
@@ -777,12 +777,12 @@
       9150,
       -13185,
       1100,
-      "k1→IO1.DI02; k2→PWM1.IN2; k3→IO1.DI16; k4→IO1.DI17",
+      "k1→IO1.DI01; k2→PWM1.IN2; k3→IO1.DI16; k4→IO1.DI17",
       "— (SELV 24 V z PS24)",
       "C083",
-      "Stacja 4-klaw. na filarku przy tarasie: k1 J1, k2 J3, k3 N7+N8 otwórz, k4 N7+N8 zamknij",
+      "4 klawisze TP4.01/142 na filarku przy tarasie: k1 J1, k2 J3, k3/k4 N7+N8 otwórz / zamknij (długo: wszystkie). 145 mm od zasłony",
       "R-AUT",
-      "P4 F",
+      "P-331",
       ""
     ],
     "KL24": [
@@ -794,9 +794,9 @@
       "k1→IO1.DI03; k2→IO1.DI04; k3→PWM2.IN1; k4→PWM2.IN2; k5→IO1.DI18; k6→IO1.DI19",
       "— (SELV 24 V z PS24)",
       "C416",
-      "6 klawiszy na SZ4 od salonu, 150 mm od naroża przy jadalni. K1 S1, K2 S2, K3 S3, K4 S4, K5/K6 N5+N6 otwórz/zamknij.",
+      "6 klawiszy na SZ4 od salonu, 150 mm od naroża przy jadalni, TP4.01/142 + TP2.01/142. K1 S1, K2 S2, K3 S3, K4 S4, K5/K6 N5+N6 otwórz/zamknij (długo: wszystkie)",
       "R-AUT",
-      "S1 / 22.12.2026",
+      "S1 / P-331",
       ""
     ],
     "KL25": [
@@ -805,13 +805,13 @@
       5790,
       -9615,
       1100,
-      "k1→IO1.DI05; k1→PWM1.IN3; k2→PWM1.IN5; k2→IO1.DI15; k3→IO1.DI21; k4→IO1.DI14",
+      "k1→IO1.DI05; k1→PWM1.IN3; k2→PWM1.IN5; k3→IO1.DI02 + PWM1.IN1 + PWM2.IN3; k4→IO1.DI01; k5→IO1.DI14; k6→IO1.DI15; k7→IO1.DI16; k8→IO1.DI17",
       "— (SELV 24 V z PS24)",
-      "C417",
-      "Jedyny włącznik 4-klaw. na ścianie kuchni (stały panel KB-3 18 cm między spiżarnią a piekarnikiem, kolor kaszmirowy F4, bezpośrednio przy wejściu do kuchni; ZS-0 pod schodami gładki dąb bez przycisku): k1 Gotowanie, k2 Nastrój, k3 Osłony N7+N8, k4 Wietrzenie 30 min",
+      "C417 + C508",
+      "8 klawiszy w stałym panelu KB-3 (18 cm, między spiżarnią a piekarnikiem), 2 × TP4.01/142 w ramce pionowej, osie +1100 i +1171. Światło: k1 Gotowanie, k2 Nastrój, k3 J4 (długo: wszystko wył.), k4 J1. Wyżej: k5/k6 Wietrzenie start / koniec, k7/k8 N7+N8 otwórz / zamknij (długo: wszystkie)",
       "R-AUT",
-      "P-231 / v7",
-      "styki NO do wejść 24 V; k1 i k2 na dwa moduły, wspólny zasilacz PS24"
+      "P-331",
+      "styki NO, wspólny zasilacz PS24; k1, k3 na kilka modułów"
     ],
     "KL12": [
       "1.12",
@@ -1973,7 +1973,7 @@
       "Żaluzja fasadowa przeszklenie salonu, 230 V",
       "R-AUT",
       "P4 F",
-      "WIATR → podnieś i blokuj; przycisk KL24.k5/k6; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s"
+      "WIATR → podnieś i blokuj; przyciski KL24.k5/k6 i KL10.k5/k6; przy otwartych drzwiach salonu (KT08) nie opuszcza się; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s"
     ],
     "N6": [
       "1.09",
@@ -1987,7 +1987,7 @@
       "Karnisz elektryczny salonu, 230 V",
       "R-AUT",
       "P4 F",
-      "karnisz; przycisk KL24.k5/k6; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s"
+      "karnisz; przyciski KL24.k5/k6 i KL10.k5/k6; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s"
     ],
     "N7": [
       "1.10",
@@ -2001,7 +2001,7 @@
       "Żaluzja fasadowa przeszklenie jadalni, 230 V",
       "R-AUT",
       "P4 F",
-      "WIATR → podnieś i blokuj; przyciski KL11.k3/k4 i KL25.k3; przy otwartych drzwiach tarasowych (KT09) nie opuszcza się; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s"
+      "WIATR → podnieś i blokuj; przyciski KL10.k7/k8, KL11.k3/k4 i KL25.k7/k8; przy otwartych drzwiach tarasowych (KT09) nie opuszcza się; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s"
     ],
     "N8": [
       "1.10",
@@ -2015,7 +2015,7 @@
       "Karnisz elektryczny jadalni, napęd nad filarem między półwyspem a oknem, 230 V",
       "R-AUT",
       "P4 F",
-      "karnisz; przyciski KL11.k3/k4 i KL25.k3; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s"
+      "karnisz; przyciski KL10.k7/k8, KL11.k3/k4 i KL25.k7/k8; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s"
     ],
     "KD02": [
       "1.01",
@@ -2505,7 +2505,7 @@
       "Kontaktron, okno salonu",
       "SATEL",
       "P4 F",
-      ""
+      "Stan także na przekaźnik INT-IORS → R-AUT IO1.DI21: blokada opuszczania N5 (P-331)"
     ],
     "KT09": [
       "1.10",

@@ -96,7 +96,7 @@ automatyzacje:
     - "ruch → światło; wiatr WS02 → żaluzje w górę; LM01 → odłączanie odbiorników; zalanie → W7; pożar → stop rekuperatora"
     - "ogród: zmierzch → światło do 22:30; PIR09 lub brama → wejście po 22:30; podlewanie i uzupełnianie ze studni wg teren_ogrod.yaml (P-302, P-308)"
   home_assistant:
-    - {gdy: "CO₂ > 1000 ppm albo RH w 1.05 lub 2.03 > 65 % lub skok > 8 %", to: "Wietrzenie, stop z histerezą", bez_HA: "klawisz KL25.k4"}
+    - {gdy: "CO₂ > 1000 ppm albo RH w 1.05 lub 2.03 > 65 % lub skok > 8 %", to: "Wietrzenie, stop z histerezą", bez_HA: "klawisz KL25.k5"}
     - {gdy: "słońce (pora dnia i moc PV) i T wewn. > 24 °C", to: "żaluzje w dół od strony słońca", bez_HA: "klawisze"}
     - {gdy: "nadwyżka PV", to: "auto, potem ciepła woda", bez_HA: "praca wg nastaw urządzeń"}
     - {gdy: "prognoza deszczu lub mokry grunt", to: "bez podlewania", bez_HA: "GRUNT blokuje lokalnie"}

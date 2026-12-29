@@ -53,10 +53,11 @@ class Czujniki(unittest.TestCase):
         self.assertFalse({'PN2', 'PN3', 'HA1-R', 'TS10'} & set(P))
         self.assertEqual(json.loads((S / 'dane/punkty_parter_baza.json').read_text(encoding='utf8'))['punkty']['HA1'], P['HA1'])
 
-    def test_kuchnia_cztery_klawisze(self):
-        for a in ('k1→IO1.DI05', 'k1→PWM1.IN3', 'k2→PWM1.IN5', 'k3→IO1.DI21', 'k4→IO1.DI14'):
+    def test_kuchnia_klawisze(self):
+        """P-331 zastępuje P-231: moduł światła i moduł osłon, nie więcej niż 8 klawiszy."""
+        for a in ('k1→IO1.DI05', 'k1→PWM1.IN3', 'k2→PWM1.IN5', 'k5→IO1.DI14', 'k8→IO1.DI17'):
             self.assertIn(a, P['KL25'][5])
-        self.assertNotIn('k5', P['KL25'][5])
+        self.assertNotIn('k9', P['KL25'][5])
 
     def test_czytnik_i_zamek_drzwi_wejsciowych(self):
         """P-233: czytnik w murze po stronie klamki, poza łukiem skrzydła; zamek przy krawędzi skrzydła."""

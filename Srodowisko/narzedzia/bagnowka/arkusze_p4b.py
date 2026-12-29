@@ -226,43 +226,22 @@ def p12(m):
 
 
 # ================================================================= P4-13
-def _schemat(r, x, y):
-    """Schemat działania przycisków: co naciskam → wejście → moduł → wyjście → światło. Papier, mm."""
-    L = {"layer": "X-RAMKA", "lineweight": 18}
-    H = 8.2
-
-    def pole(xx, yy, w, t, t2=None, rgb=None):
-        if rgb:
-            h = r.p.add_hatch(dxfattribs={"layer": "W-WYPELNIENIE"})
-            h.rgb = rgb
-            h.paths.add_polyline_path([(xx, yy), (xx + w, yy), (xx + w, yy + H - 1.4), (xx, yy + H - 1.4)])
-        r.p.add_lwpolyline([(xx, yy), (xx + w, yy), (xx + w, yy + H - 1.4), (xx, yy + H - 1.4)], close=True, dxfattribs=L)
-        r.pt(t, xx + 1.4, yy + (3.5 if t2 else 2.3), 2.0, gr=True)
-        if t2:
-            r.pt(t2, xx + 1.4, yy + .9, 1.7)
-    K = [("KL25.1 + KL26.1", "krótko", "IO1.DI05", "IO1.DO01, DO13", "Ku1 blat, Ku4 główne", "230 V, przekaźnik"), ("Gotowanie", "ten sam styk", "PWM1.IN3", "PWM1.CH6", "Ku2 półwysep", "przytrzymanie: wszystko wył."), ("KL25.2 Nastrój", "krótko", "PWM1.IN5", "PWM1.CH4, CH7", "Ku6, Ku3 30 %", "J1 dołącza przez HA"), ("", "przytrzymanie", "IO1.DI15", "IO1.DO09", "J1 nad stołem", "ściemnianie"),
-         ("KL25.3 Osłony", "krótko", "IO1.DI21", "IO1.DO21–24", "N7 + N8 góra / dół", "w ruchu: stop"), ("KL25.4 Wietrzenie", "krótko", "IO1.DI14", "IO1.DO15", "rekuperator 30 min", "przytrzymanie: koniec"), ("KL26.2", "krótko", "IO1.DI06", "IO1.DO01, DO13", "Ku1, Ku4 wyłącz", "lokalnie"), ("", "ten sam styk", "PWM1.IN6", "PWM1.CH4, 6, 7", "Ku2, Ku3, Ku6 wyłącz", "lokalnie")]
-    xs = (x, x + 36, x + 70, x + 98, x + 134)
-    for t, xx in zip(("Klawisz", "Naciśnięcie", "Wejście", "Wyjście", "Światło"), xs):
-        r.pt(t, xx, y + 1.5, 2.2, gr=True)
-    for i, (a, b_, c, d, e, f) in enumerate(K):
-        yy = y - (i + 1) * H
-        if a:
-            pole(xs[0], yy, 32, a, None, (238, 232, 221))
-        kol = (226, 234, 240) if "IO1" in c else (232, 238, 224)
-        pole(xs[1], yy, 30, b_)
-        pole(xs[2], yy, 24, c, None, kol)
-        pole(xs[3], yy, 32, d, None, kol)
-        pole(xs[4], yy, 44, e, f, (255, 244, 214))
-        for q, p in ((xs[0] + 32, xs[1]), (xs[1] + 30, xs[2]), (xs[2] + 24, xs[3]), (xs[3] + 32, xs[4])):
-            if a or q != xs[0] + 32:
-                r.p.add_line((q, yy + 3.4), (p, yy + 3.4), dxfattribs={"layer": "E-STEROWANIE", "lineweight": 25})
-    return y - len(K) * H
+def _sterowanie():
+    import sys
+    from pathlib import Path
+    k = str(Path(__file__).resolve().parents[1] / "pt2")
+    if k not in sys.path:
+        sys.path.append(k)
+    import sterowanie_dzienna as SD
+    return SD
 
 
 def p13(m):
     s = 50
-    r = ark("P4-13", "Oświetlenie i sterowanie", "Układ opraw, działanie klawiszy, zasilacze i przewody, obliczenia natężenia; podstawowe funkcje działają w modułach, bez sieci i bez Home Assistant", "1:50, 1:10", m, br="Elektryka")
+    stare = dict(m.pr["projekt"])
+    m.pr["projekt"].update(data="2026-12-29", rewizja="P4.1")                      # P-331
+    r = ark("P4-13", "Oświetlenie i sterowanie", "Układ opraw, działanie klawiszy, zasilacze i przewody, obliczenia natężenia; podstawowe funkcje działają w modułach, bez sieci i bez Home Assistant", "1:50, 1:4", m, br="Elektryka")
+    m.pr["projekt"].update(stare)
     ok = (2100, -13700, 11700, -6700)
     plan(r, m, s, tlo=True, posadzki=False, kresk=False, bez=DEK + ("OSW-",), x=24, y=238, okno=ok, osie=False)
     o = Oswietlenie(m)
@@ -278,15 +257,19 @@ def p13(m):
         g = q["id"].rstrip("abcde")
         r.opis([q["id"]], q["xy"], s, 1.8, "O-OPRAWA", 2.6, None, kier={"Ku2": [90, 270], "J1": [60, 45]}.get(g, [0, 45]))
         vid.add(g)
-    for i, p, k in (("Ku3", (5200, -11500), [0, 20]), ("Ku6", (3300, -9330), [90, 80]), ("J2", (9000, -9100), [60, 45]), ("J3", (8300, -13100), [90]), ("KL25", (6600, -9640), [250, 270]), ("HA1", (11500, -10500), [180, 200]), ("KL26", (3200, -13185), [90, 80])):
+    for i, p, k in (("Ku3", (5200, -11500), [0, 20]), ("Ku6", (3300, -9330), [90, 80]), ("J2", (9000, -9100), [60, 45]), ("J3", (8300, -13100), [90]), ("KL25", (5790, -9640), [250, 270]), ("KL10", (11500, -10136), [180, 160]), ("KL11", (9150, -13185), [90, 80]), ("HA1", (11500, -10500), [180, 200]), ("KL26", (3200, -13185), [90, 80])):
         r.opis([i], p, s, 1.8, "E-STEROWANIE" if i.startswith("K") and "L" in i else "O-OPRAWA", 3, None, kier=k, tlo=True)
     r.pt("Oprawy, LED i przyciski   1:50", 24, 381, 2.6, gr=True)
-    yk = _schemat(r, 220, 372)
-    r.pt("Działanie klawiszy — wszystko w modułach R-AUT", 220, 381, 2.6, gr=True)
-    wstaw(r, "14_panel_wlacznik", 220, yk - 5, 88, "Panel przy schodach: KL25")
+    SD = _sterowanie()
+    ST = SD.wczytaj()[0]
+    yk = r.tabela(220, 385, [("Klawisz", 24), ("Krótko", 38), ("Długo, od 0,6 s", 29), ("Dwuklik", 30), ("Wejście", 27), ("Wyjście", 30)], SD.wiersze_linii(ST), 1.7, .75, "DZIAŁANIE KLAWISZY — w modułach R-AUT, bez sieci (wyjątki obok)")
+    r.pt("Ramki od frontu, Simon 55 kaszmir   1:4", 220, yk - 7, 2.5, gr=True)
+    yr = SD.rysuj_ramki(r, 220, yk - 12, 4, ("KL10", "KL25", "KL26"))
+    yr = SD.rysuj_ramki(r, 220, yr - 5, 4, ("KL24", "KL11"))
+    print("P4-13: tabela klawiszy do y", round(yk), "ramki do y", round(yr))
     wi = [["J3 zasłona", "PWM1.CH3", "34"], ["Ku2 półwysep", "PWM1.CH6", "28"], ["Ku3 pod ladą", "PWM1.CH4", "10"], ["Ku6 kącik", "PWM1.CH7", "12"], ["Razem", "LZ2, 150 W", "84"]]
-    r.tabela(312, yk - 5, [("LZ2 — 24 V", 34), ("Kanał", 30), ("W", 12)], wi, 2.0, 1.0, "OBCIĄŻENIE ZASILACZA")
-    uwagi(r, 312, yk - 51, 84, ["LZ2 obciążony w 56 %. PWM1: strona CH5–8 ok. 2 A z 10 A.", "Spadek napięcia do Ku2: 13 m, 2 × 2,5 mm², ok. 0,2 V (1 %)."], 2.0, tytul=None, odst=.8)
+    yr = r.tabela(220, yr - 6, [("LZ2 — 24 V", 34), ("Kanał", 30), ("W", 12)], wi, 2.0, 1.0, "OBCIĄŻENIE ZASILACZA")
+    uwagi(r, 304, yr + 32, 90, ["LZ2 obciążony w 56 %. PWM1: strona CH5–8 ok. 2 A z 10 A.", "Spadek napięcia do Ku2: 13 m, 2 × 2,5 mm², ok. 0,2 V (1 %)."], 2.0, tytul=None, odst=.8)
     wstaw(r, "21_wieczor_gotowanie", 24, 232, 94, "Scena Gotowanie")
     wstaw(r, "22_wieczor_kolacja", 122, 232, 94, "Scena Kolacja")
     W = [q for q in wiersze_podlaczen(m) if q["rodz"] == "oświetlenie"]
@@ -302,9 +285,9 @@ def p13(m):
     sn = list(m.inst["sceny"])
     wi = [[g.rstrip("ab")] + [f"{round(m.inst['sceny'][n].get(g, 1.0) * 100)}" for n in sn] for g in ("Ku1a", "Ku4a", "Ku2", "Ku3", "Ku6", "J1", "J2", "J3", "J4a")]
     y = r.tabela(x, y - 4, [("Scena [%]", 30)] + [(n.split(" (")[0], 30) for n in sn], wi, 2.0, .8, "SCENY Z TABLETU (Home Assistant)")
-    wi = [["Brak sieci lub HA", "działają wszystkie klawisze, ściemnianie J1, czujniki schodów i spiżarni; nie działają tablet, sceny i J1 po krótkim k2"], ["Brak zasilania", "po powrocie światła zostają wyłączone; LZ-S i LZ-J włączają się same"], ["Przyciski", "4 + 2 klawisze 24 V, zestyk zwierny; KL26 równolegle na tych samych wejściach"], ["Ku4 na przekaźniku", "bez ściemniania: światło ogólne i do sprzątania; nastrój dają Ku2, Ku6, Ku3"], ["Tablet HA1", "8″, RJ45 PoE, ściana WC od jadalni; kable C084 + C448; sceny, osłony, ogrzewanie"], ["Wspólne styki", "k1 i k2 w KL25, k1 i k2 w KL26: wejścia IO1 i PWM1 na jednym zasilaczu PS24; typ wejść obu płytek sprawdzić przy dostawie"]]
+    wi = [["Brak sieci lub HA", "działają wszystkie klawisze, ściemnianie, osłony z blokadami, czujniki schodów i spiżarni; nie działają tablet, sceny z dwukliku i J1 po Nastroju"], ["Brak zasilania", "po powrocie światła zostają wyłączone; LZ-S i LZ-J włączają się same"], ["Przyciski", "Simon 55 TP4.01 i TP2.01, zestyk zwierny, 24 V SELV; te same klawisze równolegle na jednym wejściu"], ["Ku4 na przekaźniku", "bez ściemniania: światło ogólne i do sprzątania; nastrój dają Ku2, Ku6, Ku3"], ["Tablet HA1", "8″, RJ45 PoE, ściana WC od jadalni; kable C084 + C448; sceny, osłony, ogrzewanie"], ["Wspólne styki", "KL25.1, KL26.1, KL26.2 i linia J4 (KL10.1, KL25.3) wchodzą do kilku modułów na jednym zasilaczu PS24; typ wejść płytek sprawdzić przy dostawie, w razie potrzeby przekaźnik sprzęgający"], ["Drzwi i wiatr", "N5 nie zjeżdża przy otwartych drzwiach salonu (KT08), N7 przy otwartych drzwiach jadalni (KT09), obie przy wietrze; N7 podnosi się sama po otwarciu drzwi (HA)"]]
     y = r.tabela(x, y - 4, [("", 34), ("Działanie", w - 34)], wi, 2.0, 1.0, "NIEZAWODNOŚĆ")
-    uwagi(r, x, y - 3, w, ["R-AUT ma jeden moduł IO i dwa moduły LED (P-285). Szkic programu ESPHome z grudnia ma stare adresy i będzie napisany od nowa przed montażem."], 2.0)
+    uwagi(r, x, y - 3, w, ["R-AUT ma jeden moduł IO i dwa moduły LED (P-285). Program ESPHome ma adresy z tego arkusza (P-331). Dwa impulsy „wyłącz” do Shelly sprawdzić na stole przed montażem."], 2.0)
     return r
 
 

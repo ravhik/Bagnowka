@@ -35,7 +35,7 @@ ZASLONIETE = [
 
 
 MODUL = 71
-POLA_KL = {'KL24': 2}                                  # moduły klawiszy w ramce; domyślnie 1
+POLA_KL = {'KL10': 2, 'KL24': 2}                                  # moduły klawiszy w ramce; domyślnie 1
 
 
 def w_ramce(xyz, klawisze):

@@ -19,8 +19,8 @@
 | `J4b` | L | 8700, -10070, 2800 | SUFIT | R-AUT | RA-Q01 / DIM3.O1 (J4) | Tuba natynkowa, wys. ok. 120 mm. Oś komunikacji, rytm 1,50 m; między J4a i J4b nawiew 1.10 |
 | `J4c` | L | 10200, -10070, 2800 | SUFIT | R-AUT | RA-Q01 / DIM3.O1 (J4) | Tuba natynkowa, wys. ok. 120 mm. Oś komunikacji, rytm 1,50 m — 0,32 m za pierwszym stopniem: oświetla wejście na schody |
 | `J4d` | L | 10945, -12305, 2800 | SUFIT | R-AUT | RA-Q01 / DIM3.O1 (J4) | Tuba natynkowa, wys. ok. 120 mm. Przejście jadalnia–salon: 0,60 m od ściany WC (11,54); wolna także przy stole rozłożonym do 340 cm (koniec 10,25) |
-| `KL10` | K | 11525, -10100, 1100 | W | R-AUT | — (SELV 24 V z PS24) / k1→IO1.DI01; k2→PWM1.IN1 | Stacja 2-klaw. przy schodach: k1 J1, k2 J2 schody |
-| `KL11` | K | 9150, -13185, 1100 | W | R-AUT | — (SELV 24 V z PS24) / k1→IO1.DI02; k2→PWM1.IN2; k3→IO1.DI16; k4→IO1.DI17 | Stacja 4-klaw. na filarku przy tarasie: k1 J1, k2 J3, k3 N7+N8 otwórz, k4 N7+N8 zamknij |
+| `KL10` | K | 11525, -10136, 1100 | W | R-AUT | — (SELV 24 V z PS24) / k1→IO1.DI02 + PWM1.IN1 + PWM2.IN3; k2→IO1.DI01; k3→IO1.DI03; k4→IO1.DI04; k5→IO1.DI18; k6→IO1.DI19; k7→IO1.DI16; k8→IO1.DI17 | 8 klawiszy przy wejściu z holu, 2 × TP4.01/142 w ramce 3-krotnej z TS09. Światło: k1 J4 (długo: wszystko wył., dwuklik: J2 stopnie), k2 J1, k3 S1, k4 S2. Osłony: k5/k6 salon N5+N6, k7/k8 jadalnia N7+N8 (długo: wszystkie) |
+| `KL11` | K | 9150, -13185, 1100 | W | R-AUT | — (SELV 24 V z PS24) / k1→IO1.DI01; k2→PWM1.IN2; k3→IO1.DI16; k4→IO1.DI17 | 4 klawisze TP4.01/142 na filarku przy tarasie: k1 J1, k2 J3, k3/k4 N7+N8 otwórz / zamknij (długo: wszystkie). 145 mm od zasłony |
 | `KT09` | T | 7240, -13340, 2280 | N | SATEL | — (SATEL) / Z09 | Kontaktron, przeszklenie tarasowe |
 | `MW5` | K | 11180, -9490, 2800 | SUFIT | R-AUT | — (SELV 24 V z PS24) / Z89 → INT-IORS → IO1.DI07 + PWM1.IN4 | Czujnik obecności mikrofalowy 24 GHz Merrytek MSA200D RC, Ø52,5 × 34, widzi także osobę bez ruchu: światło schodów J2 |
 | `N7` | K | 8750, -13140, 2300 | N | R-AUT | RA-Q06 / IO1.DO21 ZAŁ / DO22 KIER | Żaluzja fasadowa przeszklenie jadalni, 230 V |

@@ -60,6 +60,92 @@
     - action: light.turn_off
       target:
         entity_id: light.dim2_o1_j1
+- id: scena_z_klawisza
+  alias: 'Dwuklik: Kolacja, Relaks, Film'
+  mode: restart
+  description: P-331. Relaks = scena Rozmowa z albumu S1.
+  triggers:
+  - trigger: event
+    event_type: esphome.scena_dzienna
+    event_data:
+      scena: kolacja
+    id: kolacja
+  - trigger: event
+    event_type: esphome.scena_dzienna
+    event_data:
+      scena: relaks
+    id: relaks
+  - trigger: event
+    event_type: esphome.scena_dzienna
+    event_data:
+      scena: film
+    id: film
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: kolacja
+      sequence:
+      - action: scene.turn_on
+        target:
+          entity_id: scene.strefa_dzienna_kolacja
+    - conditions:
+      - condition: trigger
+        id: film
+      sequence:
+      - action: scene.turn_on
+        target:
+          entity_id: scene.strefa_dzienna_film
+      - action: cover.close_cover
+        target:
+          entity_id: cover.r_aut_io1_n5_zaluzja_fasadowa_przeszklenie_salonu
+      - action: cover.close_cover
+        target:
+          entity_id: cover.r_aut_io1_n6_karnisz_elektryczny_salonu
+    - conditions:
+      - condition: trigger
+        id: relaks
+      sequence:
+      - action: light.turn_on
+        target:
+          entity_id: light.dim1_o1_s1
+        data:
+          brightness_pct: 45
+      - action: light.turn_on
+        target:
+          entity_id: light.dim2_o2_s2
+        data:
+          brightness_pct: 25
+      - action: light.turn_on
+        target:
+          entity_id: light.r_aut_pwm2_s3_karnisz_salonu
+        data:
+          brightness_pct: 35
+      - action: light.turn_on
+        target:
+          entity_id: light.r_aut_pwm2_s4_zabudowa_tv
+        data:
+          brightness_pct: 22
+- id: podnies_n7_przy_drzwiach
+  alias: 'Drzwi tarasowe jadalni otwarte: podnieś żaluzję N7'
+  mode: single
+  description: 'P-331. Zjazd przy otwartych drzwiach blokuje moduł R-AUT, bez udziału
+    HA. Czujnik „zamknięte”: off = drzwi otwarte.'
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.r_aut_io1_kt09_drzwi_tarasowe_jadalni_zamkniete_satel_styk_przekaznika
+    from: 'on'
+    to: 'off'
+    for: 00:00:01
+  conditions:
+  - condition: numeric_state
+    entity_id: cover.r_aut_io1_n7_zaluzja_fasadowa_przeszklenie_jadalni
+    attribute: current_position
+    below: 100
+  actions:
+  - action: cover.open_cover
+    target:
+      entity_id: cover.r_aut_io1_n7_zaluzja_fasadowa_przeszklenie_jadalni
 - id: wietrzenie_auto
   alias: 'Wietrzenie: wilgotność lub CO₂ w strefie dziennej'
   mode: single

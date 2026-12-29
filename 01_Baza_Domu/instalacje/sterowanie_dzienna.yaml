@@ -1,0 +1,101 @@
+# Sterowanie strefy dziennej 1.09–1.11 (P-331, polecenie inwestora 29.12.2026) — źródło tabel, arkuszy i kontroli.
+# Kontrola i dokument: Srodowisko/narzedzia/pt2/sterowanie_dzienna.py
+osprzet:
+  seria: Kontakt-Simon Simon 55, przyciski zwierne NO, SELV 24 V DC z PS24
+  kolor: {kod: "/142", nazwa: kaszmir mat}
+  mechanizmy:                 # klawisze: k góra/dół w kołysce; źródło: katalog kontakt-simon.com.pl, odczyt 29.12.2026
+    TP1.01:  {klaw: 1, opis: "przycisk pojedynczy zwierny"}
+    TP2.01:  {klaw: 2, opis: "przycisk podwójny zwierny, 2 wejścia, 2 wyjścia"}
+    TP31.01: {klaw: 3, opis: "przycisk potrójny zwierny (w poleceniu: TP3.01)"}
+    TP4.01:  {klaw: 4, opis: "przycisk poczwórny zwierny, 4 styki NO, 2 kołyski, głębokość wbudowania 26 mm"}
+  ramki: {1: TR1, 2: TR2, 3: TR3, 4: TR4}
+  zakaz: ["TEW4.01 (230 V)", "łączniki bistabilne"]
+  puszka: "głęboka, min. 60 mm"
+  zlacza: "WAGO 221: 1 × 221-415 na przewód wspólny, 221-412 na każdy klawisz; do szybkozłącza odcinek drutu 1,5 mm², ok. 10 cm"
+
+gesty:
+  krotko: "do 0,4 s"
+  dlugo: "od 0,6 s"
+  dwuklik: "dwa krótkie w 0,7 s; krótkie naciśnięcie działa dlatego ok. 0,3 s po puszczeniu"
+
+# linia: styki tych samych klawiszy podłączone równolegle na zaciskach w R-AUT; ha: true = część gestu wymaga Home Assistant
+linie:
+  J4:   {we: [IO1.DI02, PWM1.IN1, PWM2.IN3], wy: "DIM3.O1 przez IO1.DO12", krotko: "J4 komunikacja zał./wył.", dlugo: "WSZYSTKO WYŁ. w 1.09–1.11", dwuklik: "J2 LED stopni zał./wył. (PWM1.CH1–2)"}
+  J1:   {we: [IO1.DI01], wy: "DIM2.O1 przez IO1.DO09", krotko: "J1 lampa nad stołem zał./wył.", dlugo: "ściemnianie J1", dwuklik: "scena Kolacja", ha: true}
+  S1:   {we: [IO1.DI03], wy: "DIM1.O1 przez IO1.DO07", krotko: "S1 stolik zał./wył.", dlugo: "ściemnianie S1", dwuklik: "scena Relaks", ha: true}
+  S2:   {we: [IO1.DI04], wy: "DIM2.O2 przez IO1.DO08", krotko: "S2 przejście zał./wył.", dlugo: "ściemnianie S2", dwuklik: "scena Film; bez HA gasi lampy S1, S2, J1, J4, Ku1, Ku4", ha: true}
+  S3:   {we: [PWM2.IN1], wy: "PWM2.CH1–2, CH5", krotko: "S3 karnisz i S5 kominek zał./wył.", dlugo: "ściemnianie S3", dwuklik: "—"}
+  S4:   {we: [PWM2.IN2], wy: "PWM2.CH3–4", krotko: "S4 panel TV zał./wył.", dlugo: "ściemnianie S4", dwuklik: "—"}
+  J3:   {we: [PWM1.IN2], wy: "PWM1.CH3", krotko: "J3 LED zasłony zał./wył.", dlugo: "ściemnianie J3", dwuklik: "—"}
+  GOT:  {we: [IO1.DI05, PWM1.IN3], wy: "IO1.DO01, DO13; PWM1.CH6", krotko: "Gotowanie: Ku1, Ku4, Ku2 zał./wył.", dlugo: "kuchnia wył. (Ku1–Ku6)", dwuklik: "—"}
+  NAS:  {we: [PWM1.IN5], wy: "PWM1.CH4, CH7, CH6", krotko: "Nastrój: Ku6 i Ku3 30 %; J1 60 % przez HA", dlugo: "ściemnianie Ku2", dwuklik: "—", ha: true}
+  KWY:  {we: [IO1.DI06, PWM1.IN6], wy: "IO1.DO01, DO13; PWM1.CH4, 6, 7", krotko: "kuchnia wył.", dlugo: "ogród: Kolacja albo wył. (P-302)", dwuklik: "—", ha: true}
+  OS+:  {we: [IO1.DI18], wy: "IO1.DO17–20", krotko: "N5 + N6 otwórz, w ruchu stop", dlugo: "N5–N8 otwórz", dwuklik: "—"}
+  OS-:  {we: [IO1.DI19], wy: "IO1.DO17–20", krotko: "N5 + N6 zamknij, w ruchu stop", dlugo: "N5–N8 zamknij", dwuklik: "—"}
+  OJ+:  {we: [IO1.DI16], wy: "IO1.DO21–24", krotko: "N7 + N8 otwórz, w ruchu stop", dlugo: "N5–N8 otwórz", dwuklik: "—"}
+  OJ-:  {we: [IO1.DI17], wy: "IO1.DO21–24", krotko: "N7 + N8 zamknij, w ruchu stop", dlugo: "N5–N8 zamknij", dwuklik: "—"}
+  WI+:  {we: [IO1.DI14], wy: "IO1.DO15", krotko: "Wietrzenie 30 min", dlugo: "jak krótko", dwuklik: "—"}
+  WI-:  {we: [IO1.DI15], wy: "IO1.DO15", krotko: "koniec wietrzenia", dlugo: "jak krótko", dwuklik: "—"}
+
+# moduły od lewej (ramka pozioma) albo od góry (pionowa), patrząc na ścianę; klawisze: lewa góra, lewa dół, prawa góra, prawa dół
+punkty:
+  KL10:
+    pom: "1.10"
+    ramka: 3
+    uklad: pozioma
+    moduly:
+      - {mech: "TS09 (zaślepka ze szczelinami)", poz: [11525, -10029, 1100]}
+      - {mech: TP4.01, rola: światło, poz: [11525, -10100, 1100], klawisze: {k1: J4, k2: J1, k3: S1, k4: S2}}
+      - {mech: TP4.01, rola: osłony, poz: [11525, -10171, 1100], klawisze: {k5: OS+, k6: OS-, k7: OJ+, k8: OJ-}}
+    kable: {C082: [k1, k2, k3, k4], C507: [k5, k6, k7, k8]}
+  KL11:
+    pom: "1.10"
+    ramka: 1
+    uklad: pojedyncza
+    moduly:
+      - {mech: TP4.01, rola: światło i osłony, poz: [9150, -13185, 1100], klawisze: {k1: J1, k2: J3, k3: OJ+, k4: OJ-}}
+    kable: {C083: [k1, k2, k3, k4]}
+  KL24:
+    pom: "1.09"
+    ramka: 4
+    uklad: pozioma
+    moduly:
+      - {mech: "TH03 (zaślepka ze szczelinami)", poz: [9275, -13513, 1100]}
+      - {mech: "TS08 (zaślepka ze szczelinami)", poz: [9275, -13442, 1100]}
+      - {mech: TP4.01, rola: światło, poz: [9275, -13371, 1100], klawisze: {k1: S1, k2: S2, k3: S3, k4: S4}}
+      - {mech: TP2.01, rola: osłony, poz: [9275, -13300, 1100], klawisze: {k5: OS+, k6: OS-}}
+    kable: {C416: [k1, k2, k3, k4, k5, k6]}
+  KL25:
+    pom: "1.11"
+    ramka: 2
+    uklad: pionowa
+    moduly:
+      - {mech: TP4.01, rola: osłony i wietrzenie, poz: [5790, -9615, 1171], klawisze: {k5: WI+, k6: WI-, k7: OJ+, k8: OJ-}}
+      - {mech: TP4.01, rola: światło, poz: [5790, -9615, 1100], klawisze: {k1: GOT, k2: NAS, k3: J4, k4: J1}}
+    kable: {C417: [k1, k2, k3, k4], C508: [k5, k6, k7, k8]}
+  KL26:
+    pom: "1.11"
+    ramka: 1
+    uklad: pojedyncza
+    moduly:
+      - {mech: TP2.01, rola: światło, poz: [3200, -13185, 1100], klawisze: {k1: GOT, k2: KWY}}
+    kable: {C465: [k1, k2]}
+
+blokady:
+  - {co: "N5 nie zjeżdża", gdy: "KT08 otwarty albo brak sygnału", droga: "Z08 → INT-IORS (kaseta 1.14) → IO1.DI21", poziom: L1}
+  - {co: "N7 nie zjeżdża", gdy: "KT09 otwarty albo brak sygnału", droga: "Z09 → INT-IORS (kaseta 1.14) → IO1.DI22", poziom: L1}
+  - {co: "N5 / N7 w trakcie zjazdu: stop", gdy: "otwarcie skrzydła", droga: "jak wyżej", poziom: L1}
+  - {co: "N5 i N7 w górę, zjazd zablokowany", gdy: "wiatr WS02, 15 min po ustaniu", droga: "IO1.DI20", poziom: L1}
+  - {co: "N7 podnosi się sama", gdy: "otwarcie HS jadalni przy opuszczonej żaluzji", droga: "KT09 → HA → N7", poziom: L2}
+  - {co: "KT11 (drzwi kuchni O7)", gdy: "—", droga: "Z11, sam alarm. Przy O7 nie ma napędu osłony, więc nie ma czego blokować", poziom: "—"}
+
+stolarz_KB3:
+  - "Panel stały KB-3 180 × 2100, X 5700–5880, zdejmowany od frontu. Oś ramki X 5790, po 45 mm od krawędzi ramki do krawędzi panelu."
+  - "Ramka pionowa TR2/142, 90 × 161: środki puszek +1100 (światło) i +1171 (osłony, wietrzenie). Góra ramki +1216, dół +1055."
+  - "Podwójna puszka meblowa do płyt, rozstaw 71, głębokość 60. Otwory Ø68, mostek 3 mm: wyfrezować jeden otwór podłużny 68 × 139, chyba że karta puszki mówi inaczej."
+  - "Za frontem kanał 87 mm do tylnej ścianki półek P (Y −9615 do −9528). Puszka zajmuje 60, na przewody zostaje 27 minus grubość ścianki."
+  - "Kable C417 i C508 w kanale KB-3 po stronie drzwi spiżarni, X 5710–5780, od stropu do puszki. Zapas 1 m zwinięty nad puszką. Co najmniej 100 mm od korpusu piekarnika KB-4 (X 5880)."
+  - "Nie prowadzić kabli przez korpus piekarnika ani za nim. W kanale KB-3 żadnych przewodów 230 V."
+  - "Temperatura w kanale przy pracy piekarnika do 60 °C (typowa granica kabla PVC). Sprawdzić z kartą montażu piekarnika, w razie potrzeby przegroda z wełny mineralnej po stronie KB-4."
+  - "Panel jest stały, bez zawiasów i szuflad. Skrzydło spiżarni kończy się na X 5700 i otwiera do środka. Do otworu puszki zostaje 56 mm."
+  - "Przed frezowaniem próbka panelu z ramką /142 obok frontu F4: odcień kaszmiru frontu i osprzętu może się różnić."

@@ -47,7 +47,9 @@ def wiersze_podlaczen(m):
         q = pod.get(o["id"], {})
         h = "sufit" if o.get("z", 0) >= 2790 else f"{o.get('z', 910) / 10:.0f}" if o["id"] != "Ku5" else "91–220"
         dodaj(o["id"], "oświetlenie", (m.kat[o["typ"]]["nazwa"].split(",")[0] if "typ" in o else "profil LED 24 V") + f", {o.get('lm', str(o.get('lm_m')) + '/m')} lm, {o['cct'].split('(')[0].strip()}", h, "R-AUT", o["obwod"], q.get("przewod", "—"), q.get("kabel", "—"), q.get("dl_m", "—"), q.get("od", "—"), o["ster"], q.get("podl", "—"))
-    for i in ("TP05", "KN-1.11", "W-OK"):
+    for i in ("TP05", "KN-1.11", "W-OK"):                                         # KN-1.11 i W-OK usunięte w P-324 (okap pochłaniacz)
+        if i not in pod:
+            continue
         q = pod[i]
         dodaj(i, "hvac" if i == "TP05" else "wentylacja", q["funkcja"], {"KN": "245", "TP": "podł.", "W-": "dach"}[i[:2]], q["rozdz"], q["obwod"], q["przewod"], q["kabel"], q["dl_m"], q["od"], q["ster"], q["podl"])
     return out

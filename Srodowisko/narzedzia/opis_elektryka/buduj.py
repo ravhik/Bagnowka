@@ -174,7 +174,7 @@ def boneio():
 
 CSS = """
 @page { size: A4; margin: 16mm 15mm 17mm 15mm;
-  @bottom-left { content: "Bagnówka: opis instalacji dla elektryka, 28.12.2026"; font: 8pt Arial; color:#555; }
+  @bottom-left { content: "Bagnówka: opis instalacji dla elektryka, 29.12.2026"; font: 8pt Arial; color:#555; }
   @bottom-right { content: counter(page) " / " counter(pages); font: 8pt Arial; color:#555; } }
 body { font: 9.6pt/1.42 Arial, sans-serif; color:#1a1a1a; margin:0; }
 h1 { font-size: 20pt; line-height:1.2; margin:0 0 3mm; }

@@ -45,6 +45,7 @@ from model_pt2 import O, Y, m, pts
 
 OUT_DXF = O / '_robocze' / 'dxf_pokoje'
 OUT_DXF.mkdir(parents=True, exist_ok=True)
+m.pr['projekt'].update(rewizja='PT02.1', data='2026-12-29')      # P-331: KL25 w ramce pionowej
 
 
 def _mtekst(r, txt, pos, h, sc, al='MC', w='X-OPISY', gr=False, tlo=False, rot=0):
@@ -315,7 +316,7 @@ def build_rzut_113():
         ('04', 'Blat E 60 + półki 181', 'Blat B1 181×60 cm na AGD (AirFryer pod wywiewem W-1.13 50 m³/h, blender, opiekacz, robot). Nad blatem 4 długie półki 181 cm, LED Sp2a po całości. Otwarty narożnik NE pod blatem.'),
         ('05', 'Chłodziarka SE', 'Chłodziarka podblatowa 55×58×85 przy wejściu wsch. (gniazdo GN27 za otwartą półką obok — dostęp bez odsuwania).'),
         ('06', 'Pivot KB-2 + 6 półek L', 'Skrzydło 1001×2200 (500+500, bez grubej blendy przy lodówce), oś 24 cm od lewej (x=4940, ramię 76 cm chowa się w 100% w tunelu!). Za ogonem 6 półeczek dębowych odsłanianych po uchyleniu.'),
-        ('07', 'Panel KB-3 + 6 półek P', 'Stały panel 180 mm przy piekarniku: JEDYNY włącznik kuchni KL25 (kaszmirowy F4, +110 cm — ZS-0 pod schodami gładki dąb!); w przejściu po str. piekarnika 6 płytkich półeczek dębowych (50×15 cm).'),
+        ('07', 'Panel KB-3 + 6 półek P', 'Stały panel 180 mm przy piekarniku: JEDYNY włącznik kuchni KL25 (kaszmirowy, ramka pionowa 90 × 161, osie +110 i +117 cm, P-331; ZS-0 gładki dąb); w przejściu po str. piekarnika 6 płytkich półeczek dębowych (50×15 cm).'),
     ]
     y_t = r.tabela(
         356, 396,
@@ -521,8 +522,12 @@ def build_rozwiniecia_113():
     r.wielokat(box(oxD + 1939, y2 + 2200, oxD + 2119, y2 + 2780), 'W-ZABUDOWA', lineweight=25)
     for zp in (380, 680, 980, 1280, 1580, 1880):
         r.linia((oxD + 1950, y2 + zp), (oxD + 2108, y2 + zp), 'A-NAD', linetype='KRESKOWA', lineweight=13)
-    r.wielokat(box(oxD + 1989, y2 + 1060, oxD + 2069, y2 + 1140), 'E-STEROWANIE', lineweight=25)
-    r.tekst('KL25', (oxD + 2029, y2 + 1190), 1.05, sc, 'BC', 'E-STEROWANIE', gr=True, tlo=True)
+    r.wielokat(box(oxD + 1984, y2 + 1055, oxD + 2074, y2 + 1216), 'E-STEROWANIE', lineweight=25)      # P-331: ramka pionowa TR2, osie +1100 i +1171
+    for zk in (1100, 1171):
+        r.wielokat(box(oxD + 2001.5, y2 + zk - 27.5, oxD + 2056.5, y2 + zk + 27.5), 'E-STEROWANIE', lineweight=13)
+        r.linia((oxD + 2029, y2 + zk - 27.5), (oxD + 2029, y2 + zk + 27.5), 'E-STEROWANIE', lineweight=13)
+        r.linia((oxD + 2001.5, y2 + zk), (oxD + 2056.5, y2 + zk), 'E-STEROWANIE', lineweight=9)
+    r.tekst('KL25', (oxD + 2029, y2 + 1240), 1.05, sc, 'BC', 'E-STEROWANIE', gr=True, tlo=True)
     r.tekst('6 półek P', (oxD + 2029, y2 + 1650), 0.95, sc, 'MC', 'X-OPISY', rot=90, tlo=True)
     # KB-4 Piekarnik 600
     r.wielokat(box(oxD + 2119, y2 + 100, oxD + 2719, y2 + 495), 'W-ZABUDOWA', lineweight=25)
@@ -617,7 +622,7 @@ def build_elektryka_113():
     uw_e = (
         'KOORDYNACJA Z ZABUDOWĄ V7, STROPEM I OBWODAMI:\n'
         '1. Mikrofalówka na blacie zach. (RA-Q27, GN29 h+1100) i AirFryer w rogu NE (RA-Q26, GN28) pracują na dwóch niezależnych obwodach B16.\n'
-        '2. Od strony kuchni jedyny włącznik KL25 (kaszmirowy F4, x=5790, y=-9615) przeniesiony bliżej kuchni na panel KB-3 (ZS-0 pod schodami bez przycisku). Przycisk spiżarni KL-Sp (Cat.6 C484, P-234) wewnątrz spiżarni (x=4750, y=-8825), równolegle z CZ4 (IO1.DI09).\n'
+        '2. Od strony kuchni jedyny włącznik KL25 (kaszmirowy F4, x=5790, y=-9615) na panelu KB-3, ramka pionowa 90 × 161, puszki +1100 i +1171, C417 i C508 w kanale panelu od strony drzwi, min. 100 mm od piekarnika (P-331). Przycisk spiżarni KL-Sp (Cat.6 C484, P-234) wewnątrz spiżarni (x=4750, y=-8825), równolegle z CZ4 (IO1.DI09).\n'
         '3. Montaż natynkowy Sp1, CZ4 i DET03 na pełnym stropie żelbetowym +2,80 m (bez sufitu podwieszanego, P-229). Oś CZ4 na y=-8120 (15 cm czystego luzu od podciągu Poz-0.5).\n'
         '4. Trzy ciągłe profile LED 24 V (Sp2a + Sp2b + Sp2c = ~5,4 mb, 4000 K) z jednego zasilacza 60 W na górnej półce nad O11, przy Sp2b, w osłonie z otworami. Zasilacz włącza IO1.DO06 (RA-Q02), 24 V do Sp2a i Sp2c pod półkami. Arkusze sanitarne: CO-1.13 i IS-1.13_K1.'
     )

@@ -23,3 +23,10 @@
 - Lampy i czujniki pod sufitem natynkowe, tuby ok. 12 cm. W stropie tylko otwory na kable (P-234). Lampa nad kącikiem kawowym usunięta, bo zahaczała o klapę szafki. Blat ma obliczeniowo ok. 780 lx, równomierność 0,61.
 - Rekuperacja: wywiew 80 m³/h, dwa zawory po 40 (P-327). Klawisz „Wietrzenie 30 min” przy kuchni bez zmian.
 - Lampy Ku4 można zapalić łącznikiem RĘKA w R-AUT, gdy zawiedzie sterownik (P-235).
+
+## Zmiana · 29.12.2026 (P-331)
+
+- KL25: ramka pionowa 90 × 161 w panelu KB-3, dwa TP4.01, puszki +1100 i +1171, kable C417 i C508. Układ czterech klawiszy z P-231 nieaktualny.
+- W kuchni nie ma napędu osłony, dlatego druga kołyska KL25 obsługuje Wietrzenie.
+- Wizualizacje pokazują jeszcze pojedynczą ramkę KL25.
+- Pełna tabela klawiszy, zamówienie i bilans żył: [Sterowanie strefy dziennej](../1.10_Jadalnia_schody/03_instalacje/Sterowanie_strefy_dziennej.md). Działanie na prawdziwych modułach niesprawdzone.

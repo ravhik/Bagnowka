@@ -35,12 +35,24 @@ def przydzial(punkty=None):
     return out
 
 
+def wspolne_linie():
+    """{wejście: punkty}: klawisze tej samej funkcji połączone równolegle na zaciskach, wprost z sterowanie_dzienna.yaml (P-331)."""
+    import yaml
+    S = yaml.safe_load((ROOT / "01_Baza_Domu/instalacje/sterowanie_dzienna.yaml").read_text("utf8"))
+    out = {}
+    for l, q in S["linie"].items():
+        pkt = {n for n, pt in S["punkty"].items() for m in pt["moduly"] if l in m.get("klawisze", {}).values()}
+        for c in kanaly(" ".join(q["we"]), "R-AUT"):
+            out[c] = pkt
+    return out
+
+
 def powtorzone(punkty=None):
     """Kanały użyte przez różne funkcje: [(kanał, punkty)]. Styki celowo połączone mają w opisie „równolegle”, styk stanu urządzenia „stan →” lub „styk pomocniczy”."""
     P = punkty or json.loads(PUNKTY.read_text("utf8"))["punkty"]
-    zle = []
+    zle, wsp = [], wspolne_linie()
     for c, u in sorted(przydzial(punkty).items(), key=str):
-        if len(u) < 2:
+        if len(u) < 2 or {k for k, _ in u} <= wsp.get(c, set()):
             continue
         if any(w in P[k][5] for k, _ in u for w in ("równoleg", "styk pomocniczy")):
             continue

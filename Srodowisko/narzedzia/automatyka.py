@@ -8,6 +8,7 @@ import os
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -17,7 +18,7 @@ from bagnowka import sciezki as S
 from bagnowka.model import Model
 
 NAG = "# {plik} — WYGENEROWANE z Srodowisko/dane (narzedzia/automatyka.py). Nie edytować ręcznie: zmienić dane i wygenerować ponownie.\n"
-GRUPY = {"Ku1": "IO1.DO01", "Ku2": "PWM1.CH6", "Ku3": "PWM1.CH4", "Ku4": "IO1.DO13", "Ku6": "PWM1.CH7", "J1": "DIM2.O1", "J2": "PWM1.CH1", "J3": "PWM1.CH3", "J4": "DIM3.O1", "S1": "DIM1.O1", "S2": "DIM1.O2", "S3": "PWM2.CH1", "S4": "PWM2.CH3"}
+GRUPY = {"Ku1": "IO1.DO01", "Ku2": "PWM1.CH6", "Ku3": "PWM1.CH4", "Ku4": "IO1.DO13", "Ku6": "PWM1.CH7", "J1": "DIM2.O1", "J2": "PWM1.CH1", "J3": "PWM1.CH3", "J4": "DIM3.O1", "S1": "DIM1.O1", "S2": "DIM2.O2", "S3": "PWM2.CH1", "S4": "PWM2.CH3"}
 
 
 def przydzial(inst):
@@ -38,13 +39,13 @@ def kontrole(m, P, sp):
     w, inst = [], m.inst
     d = lambda i, o, ok, inf="": w.append([i, o, inf, "OK" if ok else "BŁĄD"])
     for p in inst["punkty"]:                                                   # adresy klawiszy i czujników
-        for k, mod, adr in re.findall(r"(?:(k\d)→)?(IO\d|PWM\d)\.(D[IO]\d+|IN\d+)", str(p["ster"])):
+        for k, mod, adr in ((m[1] or "", *a) for c in str(p["ster"]).split(";") for m in [re.match(r"\s*(?:(k\d)→)?", c)] for a in re.findall(r"(IO\d|PWM\d)\.(D[IO]\d+|IN\d+)", c)):
             jest = P.get(mod, {}).get(adr, "—")
             nazwa = p["id"] + (f".{k}" if k else "")
             d(f"{p['id']} {k}".strip(), f"adres {mod}.{adr}", nazwa in jest.split(" + "), f"w module: {jest}")
     for n in inst["napedy"]:
         a, b = re.findall(r"DO\d+", n["ster"])
-        d(n["id"], f"wyjścia {a}/{b}", P["IO2"].get(a) == f"{n['id']} ZAŁ" and P["IO2"].get(b) == f"{n['id']} KIER")
+        d(n["id"], f"wyjścia {a}/{b}", P["IO1"].get(a) == f"{n['id']} ZAŁ" and P["IO1"].get(b) == f"{n['id']} KIER")
     for o in inst["oprawy"] + inst["led"]:                                     # adres oprawy istnieje w module
         a = re.match(r"(IO\d|DIM\d|PWM\d)\.([A-Z]+\d+)(?:-(\d+))?", o["ster"])
         d(o["id"], f"tor {o['ster']}", bool(a) and a[2] in P.get(a[1], {}), P.get(a[1], {}).get(a[2], "brak") if a else "brak adresu")
@@ -172,7 +173,7 @@ def io1(m, P, sp):
     restore_mode: ALWAYS_OFF
 """
     t += "\nswitch:\n"
-    for d, n, i in (("DO07", "DIM1.SW1 — S1", "sw_s1"), ("DO08", "DIM1.SW2 — S2", "sw_s2"), ("DO09", "DIM2.SW1 — J1", "sw_j1"), ("DO12", "DIM3.SW1 — J4", "sw_j4")):
+    for d, n, i in (("DO07", "DIM1.SW1 — S1", "sw_s1"), ("DO08", "DIM2.SW2 — S2", "sw_s2"), ("DO09", "DIM2.SW1 — J1", "sw_j1"), ("DO12", "DIM3.SW1 — J4", "sw_j4")):
         t += f"""  - platform: output                       # {d}: lustro klawisza na wejście ściemniacza (krótko = zał./wył., przytrzymanie = ściemnianie)
     name: "{n}"
     id: {i}
@@ -204,11 +205,14 @@ script:
       - delay: 30min
       - switch.turn_off: wietrzenie
 """
-    lus = lambda s: f"    on_press:\n      - switch.turn_on: {s}\n    on_release:\n      - switch.turn_off: {s}\n"
     ob = lambda *l: "    on_press:\n" + "".join(f"      - light.turn_on: {x}\n" for x in l) + "    on_release:\n" + "".join(f"      - light.turn_off: {x}\n" for x in l)
+    ev = lambda s: f"homeassistant.event: {{event: esphome.scena_dzienna, data: {{scena: {s}}}}}"
+    t = t.replace("\nscript:\n", "\nscript:\n" + "".join(impulsy(x) for x in ("j1", "j4", "s1", "s2")), 1)
     t += "\nbinary_sensor:\n"
-    t += wej(sp, "M-IO", 1, "KL10.k1 — J1", "kl10_k1", lus("sw_j1")) + wej(sp, "M-IO", 2, "KL11.k1 — J1", "kl11_k1", lus("sw_j1"))
-    t += wej(sp, "M-IO", 3, "KL24.k1 — S1", "kl24_k1", lus("sw_s1")) + wej(sp, "M-IO", 4, "KL24.k2 — S2", "kl24_k2", lus("sw_s2"))
+    t += wej(sp, "M-IO", 1, "J1 — KL10.k2, KL11.k1, KL25.k4", "kl_j1", gest_lampy("j1", [ev("kolacja")]))
+    t += wej(sp, "M-IO", 2, "J4 — KL10.k1, KL25.k3; przytrzymanie: wszystko wyłącz", "kl_j4", gest_lampy("j4", [], [f"script.execute: wyl_{x}" for x in ("j1", "j4", "s1", "s2")] + ["light.turn_off: ku1", "light.turn_off: ku4"]))
+    t += wej(sp, "M-IO", 3, "S1 — KL10.k3, KL24.k1", "kl_s1", gest_lampy("s1", [ev("relaks")]))
+    t += wej(sp, "M-IO", 4, "S2 — KL10.k4, KL24.k2", "kl_s2", gest_lampy("s2", [f"script.execute: wyl_{x}" for x in ("j1", "j4", "s1", "s2")] + ["light.turn_off: ku1", "light.turn_off: ku4", ev("film")]))
     t += wej(sp, "M-IO", 5, "KL25.k1 + KL26.k1 — Gotowanie: Ku1 + Ku4, przytrzymanie: wyłącz kuchnię", "kl25_k1", krotko_dlugo("""if:
               condition:
                 or:
@@ -228,33 +232,83 @@ script:
     for n, c, l in ((8, "CZ3", ("sl1",)), (9, "CZ4", ("sp1", "sp2")), (10, "CZ5", ("pg1",))):
         t += wej(sp, "M-IO", n, f"{c} — obecność", c.lower(), ob(*l), "[delayed_off: 120s]" if c == "CZ5" else "[delayed_off: 1s]", "    device_class: occupancy\n")
     t += wej(sp, "M-IO", 11, "TK01 — czopuch kominka < 60 °C", "tk01")
-    t += wej(sp, "M-IO", 14, "KL25.k4 — Wietrzenie 30 min, przytrzymanie: koniec", "kl25_k4", krotko_dlugo("switch.turn_on: wietrzenie\n          - script.execute: koniec_wietrzenia", "switch.turn_off: wietrzenie"))
-    t += wej(sp, "M-IO", 15, "KL25.k2 — Nastrój: przytrzymanie ściemnia J1", "kl25_k2", """    on_multi_click:                          # krótko: Ku6 i Ku3 w PWM1, J1 dołącza przez HA (ha_automatyzacje.yaml); lustro na DIM2.SW1 tylko przy przytrzymaniu
-      - timing: [ON for at least 0.6s]
+    t += wej(sp, "M-IO", 14, "KL25.k5 — Wietrzenie 30 min", "kl25_k5", "    on_press:\n      - switch.turn_on: wietrzenie\n      - script.execute: koniec_wietrzenia\n")
+    t += wej(sp, "M-IO", 15, "KL25.k6 — koniec wietrzenia", "kl25_k6", "    on_press:\n      - switch.turn_off: wietrzenie\n")
+    t += "# Okap jest pochłaniaczem (P-324), bez blokady i nawiewu kompensacyjnego. Boost rekuperacji przy gotowaniu: KL25.k5. DI11 tylko odczyt stanu kominka.\n"
+    g, sw, bs = oslony(m, sp)                                                   # P-285, P-331: jeden moduł IO, osłony w tym samym programie
+    t = t.replace("\nswitch:\n", "\nswitch:\n" + sw.split("\ncover:\n")[0], 1).replace("\nbinary_sensor:\n", "\ncover:\n" + sw.split("\ncover:\n")[1] + "\nbinary_sensor:\n", 1)
+    return io(1, p, sp, g + t + bs, "oświetlenie 1.09–1.14, zasilacze LED, wietrzenie, żaluzje i karnisze N5–N8")
+
+
+def impulsy(x):
+    """Wejście ściemniacza Shelly: 1 impuls = przełącz, 2 impulsy = wyłącz (skrypt shelly_wylacz.js w Shelly, bez sieci), poziom ciągły = ściemnianie."""
+    i = lambda ms: f"      - switch.turn_on: sw_{x}\n      - delay: 120ms\n      - switch.turn_off: sw_{x}\n      - delay: {ms}ms\n"
+    return f"  - id: przel_{x}\n    mode: queued\n    then:\n{i(120)}  - id: wyl_{x}\n    mode: single\n    then:\n{i(150)}{i(120)}"
+
+
+def gest_lampy(x, dwuklik, dlugo=None):
+    """Krótko = przełącz, przytrzymanie = ściemnianie albo podana czynność, dwuklik = podane czynności."""
+    li = lambda l: "".join(f"          - {a}\n" for a in l)
+    t = f"""    on_multi_click:
+      - timing: [ON for at most 0.4s, OFF for at least 0.3s]
         then:
-          - switch.turn_on: sw_j1
-    on_release:
-      - switch.turn_off: sw_j1
-""")
-    t += "# Okap jest pochłaniaczem (P-324), bez blokady i nawiewu kompensacyjnego. Boost rekuperacji przy gotowaniu: KL25.k4. DI11 tylko odczyt stanu kominka.\n"
-    return io(1, p, sp, t, "oświetlenie 1.09–1.14, zasilacze LED, wietrzenie")
-
-
-def io2(m, P, sp):
-    p = P["IO2"]
-    t = """
-globals:
-  - id: wiatr_blokada
-    type: bool
-    restore_value: no
-    initial_value: "false"
-  - id: taras_zamkniety                      # brak sygnału z SATEL = drzwi traktowane jako otwarte, N7 nie zjedzie za wychodzącym
-    type: bool
-    restore_value: no
-    initial_value: "false"
-
-switch:
+          - script.execute: przel_{x}
 """
+    if dwuklik:
+        t += "      - timing: [ON for at most 0.4s, OFF for at most 0.29s, ON for at most 0.4s, OFF for at least 0.05s]\n        then:\n" + li(dwuklik)
+    t += "      - timing: [ON for at least 0.6s]\n        then:\n" + li(dlugo or [f"switch.turn_on: sw_{x}"])
+    return t if dlugo else t + f"""    on_release:
+      - if:
+          condition:
+            not:
+              - script.is_running: przel_{x}
+              - script.is_running: wyl_{x}
+          then:
+            - switch.turn_off: sw_{x}
+"""
+
+
+def gest_oslony(grupa, ak):
+    """Naciśnięcie w ruchu = stop; krótko = grupa, przytrzymanie = wszystkie N5–N8."""
+    ruch = lambda g: " || ".join(f"id({x}).current_operation != esphome::cover::COVER_OPERATION_IDLE" for x in g)
+    w = ("n5", "n6", "n7", "n8")
+    c = lambda a, g, s: "".join(f"{s}- cover.{a}: {x}\n" for x in g)
+    return f"""    on_press:
+      - lambda: id(oslony_stop) = {ruch(grupa)};
+      - if:
+          condition:
+            lambda: return id(oslony_stop);
+          then:
+{c('stop', grupa, '            ')}    on_multi_click:
+      - timing: [ON for at most 0.5s, OFF for at least 0.05s]
+        then:
+          - if:
+              condition:
+                lambda: return !id(oslony_stop);
+              then:
+{c(ak, grupa, '                ')}      - timing: [ON for at least 0.6s]
+        then:
+          - if:
+              condition:
+                lambda: return !id(oslony_stop);
+              then:
+{c(ak, w, '                ')}              else:
+{c('stop', w, '                ')}"""
+
+
+BLOKADY = {"n5": ("KT08", 21), "n7": ("KT09", 22)}      # styk zwarty = zamknięte; brak sygnału z SATEL = drzwi traktowane jako otwarte
+ZAMKN = "id({0}).has_state() && id({0}).state"          # stan wprost z wejścia: po restarcie modułu blokada jest od razu poprawna
+
+
+def oslony(m, sp):
+    g = """
+globals:
+  - id: oslony_stop
+    type: bool
+    restore_value: no
+    initial_value: "false"
+"""
+    t = ""
     for n in m.inst["napedy"]:
         a, b = (int(x[2:]) for x in re.findall(r"DO\d+", n["ster"]))
         i = n["id"].lower()
@@ -269,10 +323,20 @@ switch:
     restore_mode: ALWAYS_OFF
     internal: true
 """
-    t += """  - platform: output                       # DO09
+    t += """  - platform: output                       # DO25
     name: "GN30 — pompka cyrkulacji CWU"
     id: gn30
-    output: out_09
+    output: out_25
+    restore_mode: ALWAYS_OFF
+  - platform: output                       # DO26
+    name: "GN84 — lampki świąteczne, jadalnia"
+    id: gn84
+    output: out_26
+    restore_mode: ALWAYS_OFF
+  - platform: output                       # DO27
+    name: "GN85 — lampki świąteczne, salon"
+    id: gn85
+    output: out_27
     restore_mode: ALWAYS_OFF
 
 cover:
@@ -280,7 +344,7 @@ cover:
     for n in m.inst["napedy"]:
         i, fas = n["id"].lower(), "WIATR" in n["uwagi"]
         ruch = lambda kier, wc: "".join(f"{wc}- {x}\n" for x in (f"switch.turn_off: {i}_zal", "delay: 300ms", f"switch.turn_{kier}: {i}_kier", "delay: 300ms", f"switch.turn_on: {i}_zal"))
-        zam = (f"      - if:\n          condition:\n            lambda: return !id(wiatr_blokada){' && id(taras_zamkniety)' if i == 'n7' else ''};\n          then:\n" + ruch("on", "            ") + f"          else:\n            - cover.stop: {i}\n") if fas else ruch("on", "      ")
+        zam = (f"      - if:\n          condition:\n            lambda: return !id(wiatr).state{' && ' + ZAMKN.format(BLOKADY[i][0].lower()) if i in BLOKADY else ''};\n          then:\n" + ruch("on", "            ") + f"          else:\n            - cover.stop: {i}\n") if fas else ruch("on", "      ")
         t += f"""  - platform: time_based                   # {n['opis']}; {n['obwod']}, {n['kabel']}
     name: "{n['id']} — {n['opis'].split(',')[0]}"
     id: {i}
@@ -293,42 +357,21 @@ cover:
 {zam}    stop_action:
       - switch.turn_off: {i}_zal
 """
-    t += "\nbinary_sensor:\n"
-    for nr, kl, g, ak in ((1, "KL11.k3", ("n7", "n8"), "open"), (2, "KL11.k4", ("n7", "n8"), "close"), (3, "KL24.k5", ("n5", "n6"), "open"), (4, "KL24.k6", ("n5", "n6"), "close")):
-        t += wej(sp, "M-IO", nr, f"{kl} — {' + '.join(x.upper() for x in g)} {'otwórz' if ak == 'open' else 'zamknij'}, w ruchu: stop", kl.lower().replace(".", "_"),
-                 "    on_press:\n" + "".join(f"      - if:\n          condition:\n            lambda: return id({x}).current_operation != esphome::cover::COVER_OPERATION_IDLE;\n          then:\n            - cover.stop: {x}\n          else:\n            - cover.{ak}: {x}\n" for x in g))
-    t += wej(sp, "M-IO", 11, "KL25.k3 — Osłony jadalni N7 + N8 w górę i w dół, w ruchu: stop", "kl25_k3", krotko_dlugo("""if:
-              condition:
-                lambda: return id(n7).current_operation != esphome::cover::COVER_OPERATION_IDLE || id(n8).current_operation != esphome::cover::COVER_OPERATION_IDLE;
-              then:
-                - cover.stop: n7
-                - cover.stop: n8
-              else:
-                - if:
-                    condition:
-                      lambda: return id(n8).position > 0.5f;   # kierunek według zasłony N8: żaluzję N7 może zatrzymać wiatr albo otwarte drzwi
-                    then:
-                      - cover.close: n7
-                      - cover.close: n8
-                    else:
-                      - cover.open: n7
-                      - cover.open: n8""", "cover.stop: n7\n          - cover.stop: n8"))
-    t += wej(sp, "M-IO", 12, "KT09 — drzwi tarasowe jadalni zamknięte (SATEL, styk przekaźnika)", "kt09", """    on_press:
-      - lambda: id(taras_zamkniety) = true;
-    on_release:                              # otwarcie w czasie opuszczania zatrzymuje żaluzję
-      - lambda: id(taras_zamkniety) = false;
+    b = ""
+    for nr, kl, gr, ak in ((16, "KL10.k7, KL11.k3, KL25.k7", ("n7", "n8"), "open"), (17, "KL10.k8, KL11.k4, KL25.k8", ("n7", "n8"), "close"), (18, "KL10.k5, KL24.k5", ("n5", "n6"), "open"), (19, "KL10.k6, KL24.k6", ("n5", "n6"), "close")):
+        b += wej(sp, "M-IO", nr, f"{' + '.join(x.upper() for x in gr)} {'otwórz' if ak == 'open' else 'zamknij'} — {kl}", f"kl_{gr[0]}_{ak}", gest_oslony(gr, ak))
+    for n, (kt, nr) in BLOKADY.items():
+        b += wej(sp, "M-IO", nr, f"{kt} — drzwi {'tarasowe jadalni' if n == 'n7' else 'salonu'} zamknięte (SATEL, styk przekaźnika)", kt.lower(), f"""    on_release:                              # otwarcie w czasie opuszczania zatrzymuje żaluzję
       - if:
           condition:
-            lambda: return id(n7).current_operation == esphome::cover::COVER_OPERATION_CLOSING;
+            lambda: return id({n}).current_operation == esphome::cover::COVER_OPERATION_CLOSING;
           then:
-            - cover.stop: n7
+            - cover.stop: {n}
 """)
     fas = [n["id"].lower() for n in m.inst["napedy"] if "WIATR" in n["uwagi"]]
-    t += wej(sp, "M-IO", 5, "WIATR — WS02", "wiatr", "    on_press:\n      - lambda: id(wiatr_blokada) = true;\n" + "".join(f"      - cover.open: {x}\n" for x in fas) + "    on_release:\n      - lambda: id(wiatr_blokada) = false;\n",
-             "[delayed_on: 1s, delayed_off: 15min]", "    device_class: safety\n")
-    t += wej(sp, "M-IO", 6, "UPS-OK", "ups_ok") + wej(sp, "M-IO", 7, "W7 — zawór wody zamknięty", "w7_zamkniety") + wej(sp, "M-IO", 8, "W7 — zawór wody otwarty", "w7_otwarty")
-    t += "# Odcięcie wody po zalaniu wykonuje SATEL sprzętowo; tu tylko odczyt położenia zaworu.\n"
-    return io(2, p, sp, t, "żaluzje i karnisze N5–N8, pompka CWU, odczyt W7 i UPS")
+    b += wej(sp, "M-IO", 20, "WIATR — WS02", "wiatr", "    on_press:\n" + "".join(f"      - cover.open: {x}\n" for x in fas),
+             "[delayed_on: 1s, delayed_off: 15min]", "    device_class: safety\n    trigger_on_initial_state: true\n")
+    return g, t, b
 
 
 def pwm(nr, sp, tresc, opis, kanaly):
@@ -410,6 +453,13 @@ def sciemnianie(l):
 """
 
 
+def dwuklik_dlugo(dw, dl):
+    """Linia J4 w modułach PWM: krótkie naciśnięcie obsługuje IO1."""
+    li = lambda l: "".join(f"          - {a}\n" for a in l)
+    d = "      - timing: [ON for at most 0.4s, OFF for at most 0.29s, ON for at most 0.4s, OFF for at least 0.05s]\n        then:\n" + li(dw) if dw else ""
+    return "    on_multi_click:\n" + d + "      - timing: [ON for at least 0.6s]\n        then:\n" + li(dl)
+
+
 def swiatlo(i, n, wy):
     return f"""  - platform: monochromatic
     name: "{n}"
@@ -439,7 +489,7 @@ def pwm1(P, sp):
     k = lambda n, nazwa, i, l: wej(sp, "M-PWM", n, nazwa, i, sciemnianie(l).replace("{id}", i))
     t = para("wy_j2", 1, 2) + para("wy_ku3", 4, 5) + glob("j2", "j3", "ku2")
     t += "\nlight:\n" + swiatlo("j2", "J2 — stopnie", "wy_j2") + swiatlo("j3", "J3 — zasłona HS", "ch3") + swiatlo("ku3", "Ku3 — cokoły", "wy_ku3") + swiatlo("ku2", "Ku2 — półwysep", "ch6") + swiatlo("ku6", "Ku6 — kącik kawowy", "ch7")
-    t += "\nbinary_sensor:\n" + k(1, "KL10.k2 — J2", "kl10_k2", "j2") + k(2, "KL11.k2 — J3", "kl11_k2", "j3") 
+    t += "\nbinary_sensor:\n" + wej(sp, "M-PWM", 1, "J4 — KL10.k1, KL25.k3; dwuklik: J2, przytrzymanie: wszystko wyłącz", "kl_j4", dwuklik_dlugo(["light.toggle: j2"], [f"light.turn_off: {x}" for x in ("ku2", "ku3", "ku6", "j2", "j3")])) + k(2, "KL11.k2 — J3", "kl11_k2", "j3") 
     t += wej(sp, "M-PWM", 3, "KL25.k1 + KL26.k1 — Gotowanie: Ku2 pełne, przytrzymanie: wyłącz LED kuchni", "kl25_k1", krotko_dlugo("""if:
               condition:                     # przygaszony Ku2 (Nastrój, Kolacja) najpierw rozjaśnia się do pełna, razem z Ku1 i Ku4
                 lambda: return id(ku2).remote_values.is_on() && id(ku2).remote_values.get_brightness() > 0.9f;
@@ -447,7 +497,7 @@ def pwm1(P, sp):
                 - light.turn_off: ku2
               else:
                 - light.turn_on: {id: ku2, brightness: 1.0}""", "light.turn_off: ku2\n          - light.turn_off: ku3\n          - light.turn_off: ku6"))
-    t += wej(sp, "M-PWM", 5, "KL25.k2 — Nastrój: Ku6 + Ku3 30 %, J1 przez HA", "kl25_k2", """    on_multi_click:                          # przytrzymanie obsługuje IO1.DI15 (ściemnianie J1)
+    t += wej(sp, "M-PWM", 5, "KL25.k2 — Nastrój: Ku6 + Ku3 30 %, J1 przez HA", "kl25_k2", """    on_multi_click:                          # przytrzymanie ściemnia Ku2 (P-331); J1 ma własny klawisz obok
       - timing: [ON for at most 0.5s, OFF for at least 0.1s]
         then:
           - if:
@@ -463,7 +513,7 @@ def pwm1(P, sp):
                 - light.turn_on: ku6
                 - light.turn_on: {id: ku3, brightness: 0.3}
                 - homeassistant.event: {event: esphome.nastroj_jadalni, data: {stan: "on"}}
-""")
+""" + sciemnianie("ku2").split("light.toggle: ku2\n")[1].replace("{id}", "kl25_k2"))
     t += wej(sp, "M-PWM", 6, "KL26.k2 — wyłącz kuchnię (24 V)", "kl26_k2", "    on_press:\n      - light.turn_off: ku2\n      - light.turn_off: ku3\n      - light.turn_off: ku6\n")
     t += wej(sp, "M-PWM", 4, "MW5 — schody", "mw5", """    on_press:                                # próg jasności ustawiony w czujniku; noc 22–6: 10 %, poza tym i bez zegara: 30 % (sceny E4B)
       - light.turn_on:
@@ -491,15 +541,17 @@ def pwm2(P, sp):
     restore_mode: ALWAYS_OFF
 """
     k = lambda n, nazwa, i, l: wej(sp, "M-PWM", n, nazwa, i, sciemnianie(l).replace("{id}", i))
-    t = glob("s3", "s4") + "\nlight:\n" + cw("s3", "S3 — karnisz salonu", 1, 2, 1800, 4000) + cw("s4", "S4 — zabudowa TV", 3, 4, 2700, 6500)
+    t = glob("s3", "s4") + "\nlight:\n" + cw("s3", "S3 — karnisz salonu", 1, 2, 1800, 4000) + cw("s4", "S4 — zabudowa TV", 3, 4, 2700, 6500) + swiatlo("s5", "S5 — wnęka pod kominkiem", "ch5")
+    t = t.replace("    id: s3\n", "    id: s3\n    on_turn_on:                              # S5 zapala się i gaśnie razem z S3 (P-287)\n      - light.turn_on: s5\n    on_turn_off:\n      - light.turn_off: s5\n", 1)
     t += "\nbinary_sensor:\n" + k(1, "KL24.k3 — S3", "kl24_k3", "s3") + k(2, "KL24.k4 — S4", "kl24_k4", "s4")
-    return pwm(2, sp, t, "LED karnisza S3 i zabudowy TV S4 (regulacja barwy)", (1, 2, 3, 4))
+    t += wej(sp, "M-PWM", 3, "J4 — KL10.k1, KL25.k3; przytrzymanie: wszystko wyłącz", "kl_j4", dwuklik_dlugo([], ["light.turn_off: s3", "light.turn_off: s4", "light.turn_off: s5"]))
+    return pwm(2, sp, t, "LED karnisza S3, zabudowy TV S4 (regulacja barwy) i wnęki kominka S5", (1, 2, 3, 4, 5))
 
 
 def sceny(m):
     """Sceny Home Assistant: poziomy z danych nadrzędnych, po jednej encji na kanał."""
     ENC = {"Ku1": "light.r_aut_io1_ku1_blat", "Ku2": "light.r_aut_pwm1_ku2_polwysep", "Ku3": "light.r_aut_pwm1_ku3_cokoly", "Ku4": "light.r_aut_io1_ku4_swiatlo_glowne_kuchni", "J4": "light.dim3_o1_j4", "Ku6": "light.r_aut_pwm1_ku6_kacik_kawowy", "J1": "light.dim2_o1_j1",
-           "J2": "light.r_aut_pwm1_j2_stopnie", "J3": "light.r_aut_pwm1_j3_zaslona_hs", "S1": "light.dim1_o1_s1", "S2": "light.dim1_o2_s2", "S3": "light.r_aut_pwm2_s3_karnisz_salonu", "S4": "light.r_aut_pwm2_s4_zabudowa_tv"}
+           "J2": "light.r_aut_pwm1_j2_stopnie", "J3": "light.r_aut_pwm1_j3_zaslona_hs", "S1": "light.dim1_o1_s1", "S2": "light.dim2_o2_s2", "S3": "light.r_aut_pwm2_s3_karnisz_salonu", "S4": "light.r_aut_pwm2_s4_zabudowa_tv"}
     BAR = {("Kolacja", "S3"): 2400, ("Film", "S4"): 6500}
     out = []
     for n, poz in m.inst["sceny"].items():
@@ -516,8 +568,22 @@ def sceny(m):
     return NAG.format(plik="ha_sceny.yaml") + "# Dołączyć w Home Assistant: scene: !include ha_sceny.yaml. Nazwy encji sprawdzić po adopcji urządzeń.\n" + yaml.dump(out, allow_unicode=True, sort_keys=False)
 
 
+OSLONY = {"N5": "cover.r_aut_io1_n5_zaluzja_fasadowa_przeszklenie_salonu", "N6": "cover.r_aut_io1_n6_karnisz_elektryczny_salonu", "N7": "cover.r_aut_io1_n7_zaluzja_fasadowa_przeszklenie_jadalni"}
+SHELLY = """// shelly_wylacz.js — wgrać do DIM1, DIM2, DIM3 (Shelly Pro Dimmer 2PM), włączyć „uruchom przy starcie”. Działa w urządzeniu, bez sieci i bez HA.
+// Wejścia w trybie „dim”: 1 impuls = przełącz, przytrzymanie = ściemnianie. Dwa impulsy = zawsze wyłącz (P-331).
+// Numer wejścia → numer lampy sprawdzić na urządzeniu. Funkcję dwukliku wbudowaną w Shelly, jeśli jest czynna, trzeba nadpisać tym skryptem.
+let LAMPA = {"input:0": 0, "input:1": 0, "input:2": 1, "input:3": 1};
+Shelly.addEventHandler(function (e) {
+  if (e.component in LAMPA && e.info && e.info.event === "double_push") {
+    let id = LAMPA[e.component];
+    Timer.set(150, false, function () { Shelly.call("Light.Set", {id: id, on: false}); });
+  }
+});
+"""
+
+
 def automatyzacje():
-    """Dodatki Home Assistant; bez nich działają wszystkie klawisze, brakuje tylko J1 po krótkim k2 i wietrzenia z czujników."""
+    """Dodatki Home Assistant; bez nich działają wszystkie klawisze, brakuje scen z dwukliku, J1 po Nastroju, podnoszenia N7 i wietrzenia z czujników."""
     glosniki = ["media_player.wiim_kuchnia", "media_player.wiim_taras"]
     A = [dict(id="gong_domofonu", alias="Domofon: gong w kuchni i na tarasie, telefony", mode="restart",
               description="P-233. Nazwy encji i pliki dźwięku ustawić po doborze stacji i czytnika. Muzyka powinna wrócić po gongu, sprawdzić na wzmacniaczach WiiM. W nocy (założenie 22–7) tylko panel i telefony.",
@@ -532,6 +598,19 @@ def automatyzacje():
               actions=[{"if": [dict(condition="template", value_template="{{ trigger.event.data.stan == 'on' }}")],
                         "then": [dict(action="light.turn_on", target=dict(entity_id="light.dim2_o1_j1"), data=dict(brightness_pct=60))],
                         "else": [dict(action="light.turn_off", target=dict(entity_id="light.dim2_o1_j1"))]}]),
+         dict(id="scena_z_klawisza", alias="Dwuklik: Kolacja, Relaks, Film", mode="restart", description="P-331. Relaks = scena Rozmowa z albumu S1.",
+              triggers=[dict(trigger="event", event_type="esphome.scena_dzienna", event_data=dict(scena=s), id=s) for s in ("kolacja", "relaks", "film")],
+              actions=[dict(choose=[
+                  dict(conditions=[dict(condition="trigger", id="kolacja")], sequence=[dict(action="scene.turn_on", target=dict(entity_id="scene.strefa_dzienna_kolacja"))]),
+                  dict(conditions=[dict(condition="trigger", id="film")], sequence=[dict(action="scene.turn_on", target=dict(entity_id="scene.strefa_dzienna_film")),
+                                                                                    dict(action="cover.close_cover", target=dict(entity_id=OSLONY["N5"])), dict(action="cover.close_cover", target=dict(entity_id=OSLONY["N6"]))]),
+                  dict(conditions=[dict(condition="trigger", id="relaks")], sequence=[dict(action="light.turn_on", target=dict(entity_id=e), data=dict(brightness_pct=v)) for e, v in
+                       (("light.dim1_o1_s1", 45), ("light.dim2_o2_s2", 25), ("light.r_aut_pwm2_s3_karnisz_salonu", 35), ("light.r_aut_pwm2_s4_zabudowa_tv", 22))])])]),
+         dict(id="podnies_n7_przy_drzwiach", alias="Drzwi tarasowe jadalni otwarte: podnieś żaluzję N7", mode="single",
+              description="P-331. Zjazd przy otwartych drzwiach blokuje moduł R-AUT, bez udziału HA. Czujnik „zamknięte”: off = drzwi otwarte.",
+              triggers=[dict(trigger="state", entity_id="binary_sensor.r_aut_io1_kt09_drzwi_tarasowe_jadalni_zamkniete_satel_styk_przekaznika", **{"from": "on", "to": "off", "for": "00:00:01"})],
+              conditions=[dict(condition="numeric_state", entity_id=OSLONY["N7"], attribute="current_position", below=100)],
+              actions=[dict(action="cover.open_cover", target=dict(entity_id=OSLONY["N7"]))]),
          dict(id="wietrzenie_auto", alias="Wietrzenie: wilgotność lub CO₂ w strefie dziennej", mode="single",
               description="TH03. Progi 65 % i 1000 ppm to założenie, ustawić po pierwszych tygodniach. Moduł kończy wietrzenie sam po 30 min; sprawdzenie co 30 min przedłuża je, gdy powietrze nadal jest złe.",
               triggers=[dict(trigger="numeric_state", entity_id="sensor.th03_wilgotnosc", above=65, **{"for": "00:03:00"}),
@@ -547,27 +626,31 @@ def main():
     sp = yaml.safe_load((S.DANE / "sprzet_automatyki.yaml").read_text(encoding="utf-8"))
     P, K = przydzial(m.inst), S.WYJ["auto"]
     w = kontrole(m, P, sp)
-    pl = {"r-aut-io1.yaml": io1(m, P, sp), "r-aut-io2.yaml": io2(m, P, sp), "r-aut-pwm1.yaml": pwm1(P, sp), "r-aut-pwm2.yaml": pwm2(P, sp)}
+    pl = {"r-aut-io1.yaml": io1(m, P, sp), "r-aut-pwm1.yaml": pwm1(P, sp), "r-aut-pwm2.yaml": pwm2(P, sp)}
     for n, t in pl.items():                                                      # `esphome config` nie sprawdza C++; resztka szablonu Pythona wychodziła dopiero w kompilacji
         reszt = re.findall(r"\{'[^\n]*|\{(?!name}|friendly_name})[A-Za-z_]\w*(?:\[[^\]\n]*\])?\}", t)
         w.append([n, "bez resztek szablonu", "; ".join(reszt[:3]) or "brak", "BŁĄD" if reszt else "OK"])
-    n7 = pl["r-aut-io2.yaml"].split("id: n7\n", 1)[-1].split("close_action:", 1)[-1].split("stop_action:", 1)[0]
-    w.append(["N7", "zjazd tylko przy zamkniętych drzwiach tarasowych", "warunek taras_zamkniety w close_action", "OK" if "&& id(taras_zamkniety)" in n7 else "BŁĄD"])
-    for n, t in {**pl, "ha_sceny.yaml": sceny(m), "ha_automatyzacje.yaml": automatyzacje()}.items():
+    for n, (kt, _) in BLOKADY.items():
+        c = pl["r-aut-io1.yaml"].split(f"    id: {n}\n", 1)[-1].split("close_action:", 1)[-1].split("stop_action:", 1)[0]
+        w.append([n.upper(), f"zjazd tylko przy zamkniętych drzwiach ({kt})", f"stan {kt} w close_action", "OK" if "&& " + ZAMKN.format(kt.lower()) in c else "BŁĄD"])
+    for n, t in {**pl, "ha_sceny.yaml": sceny(m), "ha_automatyzacje.yaml": automatyzacje(), "shelly_wylacz.js": SHELLY}.items():
         (K / n).write_text(t, encoding="utf-8", newline="\n")
     (K / "secrets.przyklad.yaml").write_text("# Skopiować do secrets.yaml i wpisać własne wartości (klucz API: 32 bajty base64). Pliku secrets.yaml nie przekazywać z dokumentacją.\n" + "".join(
-        f'api_key_{u}: "WPISAC — openssl rand -base64 32"\nota_{u}: "WPISAC"\n' for u in ("io1", "io2", "pwm1", "pwm2")), encoding="utf-8")
+        f'api_key_{u}: "WPISAC — openssl rand -base64 32"\nota_{u}: "WPISAC"\n' for u in ("io1", "pwm1", "pwm2")), encoding="utf-8")
     if "--bez-esphome" not in sys.argv:
         rob = S.WYJ["rob"] / "esphome"
         rob.mkdir(exist_ok=True)
         los = lambda: base64.b64encode(os.urandom(32)).decode()                  # klucze jednorazowe, tylko do walidacji składni
-        (rob / "secrets.yaml").write_text("".join(f'api_key_{u}: "{los()}"\nota_{u}: "test"\n' for u in ("io1", "io2", "pwm1", "pwm2")), encoding="utf-8")
+        (rob / "secrets.yaml").write_text("".join(f'api_key_{u}: "{los()}"\nota_{u}: "test"\n' for u in ("io1", "pwm1", "pwm2")), encoding="utf-8")
         env = {**os.environ, "PYTHONUTF8": "1", "GIT_CONFIG_COUNT": "1", "GIT_CONFIG_KEY_0": "http.sslBackend", "GIT_CONFIG_VALUE_0": "schannel"} if os.name == "nt" else None   # certyfikaty z magazynu Windows (antywirus)
-        for n, t in pl.items():
-            (rob / n).write_text(t, encoding="utf-8", newline="\n")
+        def sprawdz(n):
             r = subprocess.run(["uvx", "--native-tls", "--python", getattr(sys, "_base_executable", sys.executable), "--with", "pip-system-certs", f"esphome@{sp['esphome']}", "config", n], cwd=rob, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=600)
             ok = r.returncode == 0 and "Configuration is valid" in r.stdout + r.stderr
-            w.append([n, f"esphome {sp['esphome']} config", "konfiguracja poprawna" if ok else "\n".join(z for z in (r.stdout + r.stderr).splitlines() if not z.startswith(("INFO", "WARNING")))[-1800:], "OK" if ok else "BŁĄD"])
+            return [n, f"esphome {sp['esphome']} config", "konfiguracja poprawna" if ok else "\n".join(z for z in (r.stdout + r.stderr).splitlines() if not z.startswith(("INFO", "WARNING")))[-1800:], "OK" if ok else "BŁĄD"]
+        for n, t in pl.items():
+            (rob / n).write_text(t, encoding="utf-8", newline="\n")
+        with ThreadPoolExecutor(3) as ex:
+            w += ex.map(sprawdz, pl)
     with open(S.WYJ["qa"] / "automatyka.csv", "w", newline="", encoding="utf-8-sig") as f:
         csv.writer(f, delimiter=";").writerows([["Element", "Sprawdzenie", "Stan", "Wynik"]] + w)
     zle = [x for x in w if x[-1] != "OK"]

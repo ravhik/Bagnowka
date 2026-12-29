@@ -47,6 +47,9 @@ for _p in (f"1.{_i:02d}" for _i in range(1, 16)):      # P-324…P-327: Flat 51 
 for _r in ("CO-2.07", "CO-2.01", "IE-1.05", "IE-1.09", "IE-1.11"):      # P-326, P-328: klapy w posadzce strychu; P-324, P-327: okap, TK01, RH05
     REW_ARK[_r] = str(int(REW_ARK.get(_r, REW.get(_r[:2], 1))) + 1)
     DATA_ARK[_r] = "2026-12-29"
+for _r in ("IE-1.09", "IE-1.10", "IE-1.11"):      # P-331: klawisze strefy dziennej
+    REW_ARK[_r] = str(int(REW_ARK.get(_r, REW.get(_r[:2], 1))) + 1)
+    DATA_ARK[_r] = "2026-12-29"
 STADIUM = "BRAMKA 3 — PROJEKT INSTALACJI — DO UZGODNIEŃ BRANŻOWYCH"
 RZ = (24, 72, 536, 474)                      # rzutnia: x, y, szer., wys. [mm]
 XT, WT = 572, 259                            # kolumna tabel
@@ -511,7 +514,7 @@ def is_(pom):
     if pom in klima:
         txt.insert(0, ("Klimatyzacja", klima[pom] + " Rury, otwory i detale: arkusze IS-K1, IS-K2 i IS-K3."))
     if pom == "1.11":
-        txt.insert(0, ("Okap", "Pochłaniacz z filtrem tłuszczowym i węglowym lub plazmowym, bez kanału na dach (P-324). Otworu Ø220 w stropie i nawiewu Ø180 w ścianie nie wykonywać. Wilgoć i resztę zapachów usuwają zawory W-1.11 i W-1.11b; na czas gotowania klawisz KL25.4 włącza trzeci bieg rekuperacji na 30 minut. Okap nie wytwarza podciśnienia, więc blokada przy kominku jest zbędna."))
+        txt.insert(0, ("Okap", "Pochłaniacz z filtrem tłuszczowym i węglowym lub plazmowym, bez kanału na dach (P-324). Otworu Ø220 w stropie i nawiewu Ø180 w ścianie nie wykonywać. Wilgoć i resztę zapachów usuwają zawory W-1.11 i W-1.11b; na czas gotowania klawisz KL25.5 włącza trzeci bieg rekuperacji na 30 minut. Okap nie wytwarza podciśnienia, więc blokada przy kominku jest zbędna."))
     if not zaw:
         txt.insert(0, ("Wymiana powietrza", {"1.02": "Pokój przepływowy bez zaworu. Powietrze z nawiewów 1.04, 1.07, 1.09 i 1.10 przechodzi do wywiewów pralni, łazienki i WC przez podcięcia drzwi: 1.04 i 1.05 21 mm, 1.03 17 mm, 1.07 14 mm, 1.08 14 mm.",
                                          "1.12": "Bez zaworu w tym pomieszczeniu.", "1.15": "Garaż ma wentylację grawitacyjną według PW IS: nawiew szczelinami w bramie, wywiew Ø150 ponad dach. Nie jest połączony z rekuperacją domu. Drzwi do domu szczelne EI30."}.get(pom, "Bez zaworu w tym pomieszczeniu.")))
@@ -668,13 +671,18 @@ def ie(pom):
         wi.append((p["id"] + ("*" if p["nowy"] else ""), f"{p['x']:.0f} / {p['y']:.0f}", f"{p['h']:.0f}", p["obw"].replace("RPral-", "").replace("— (SELV 24 V z PS24)", "24 V").replace("— (SATEL)", "SATEL") if "—" in p["obw"] or "RPral" in p["obw"] else p["obw"],
                    (p["kab"].split(" / ")[0] + (" " + typ if typ else ""))[:46], p["ster"] if len(p["ster"]) < 58 else p["ster"][:55] + "…", op))
     y = r.tabela(XT, y, [("ID", 19), ("X / Y mm", 28), ("h", 10), ("Obwód", 19), ("Kabel", 39), ("Sterowanie", 48), ("Opis", 96)], wi, h, .55, f"Punkty, {len(wi)} szt.") - 6
+    if pom in ("1.09", "1.10", "1.11"):
+        import sterowanie_dzienna as SD
+        ST = SD.wczytaj()[0]
+        kl = [n for n, q in ST["punkty"].items() if q["pom"] == pom]
+        y = r.tabela(XT, y, [("Klawisz", 17), ("Krótko", 71), ("Długo", 47), ("Dwuklik", 50), ("Wejście", 74)], [(f"{w[0]}.{w[1][1:]}", *w[3:7]) for w in SD.wiersze(ST, kl)], h, .45, "Klawisze (P-331), Simon 55 kaszmir: " + "; ".join(f"{q[0]} {q[2].replace(' (zaślepka ze szczelinami)', '')}, {q[3]}" for q in SD.osprzet(ST) if q[0] in kl)) - 5
     ob = sorted({p["obw"].split()[0] for p in L.values() if p["obw"].split()[0] in OBW} | {q for p in L.values() for q in p["obw"].replace("/", " ").split() if q in OBW})
     if ob:
         y = r.tabela(XT, y, [("Obwód", 26), ("Odbiór", 96), ("Zabezpieczenie", 30), ("Ochrona RCD", 48), ("Przewód", 34), ("P kW", 25)], [(q, OBW[q]["Odbiór"].replace(" [rev2]", ""), OBW[q]["Zabezp."], OBW[q]["RCD / grupa"], OBW[q]["Kabel"], OBW[q]["P [kW]"]) for q in ob], h, .55, "Obwody, rev2 ze zmianami P-227") - 5
     uw = {"1.03": "Podłogówka (P-283): z zestawu LS02 do RPral/IO3 kabel C298-S, YKSLY 14×0,75, ok. 3 m; na DO17–22 tylko 24 V z zasilacza LS02. GN3 i GN4 wymagają IP44 i dostępu po wyjęciu kosza 4. Pralnia bez taśm LED (P-284). PS24 z wentylacją szafy. W RPral dwa łączniki RĘKA, po 1 M: hol K4 równolegle do IO1.DO02 i łazienka Ł1 równolegle do IO2.DO01, na wypadek awarii sterownika (P-235).",
           "1.06": "Komplet punktów wg rev. 8 (26.12.2026, P-240): LED pod wszystkimi półkami G01 i G02, 16 taśm, ok. 75 W, zasilacz 24 V 100 W na górnej półce G02. Zasilacz i lampy Ga3a/Ga3b załącza to samo wyjście IO2.DO03 od czujnika CZ2. Oprawy i CZ2 natynkowe pod stropem +2,80 m. Gniazda GN55 (G02) i GN56 (G01) h +1,20 nad blatem szuflad; GN56 i Ga2 na ścianie meblowej ZG-S.", "1.07": "Komplet punktów wg zatwierdzonej koncepcji rev. 6 (26.12.2026), P-211, P-229 i P-231: oprawy SM1a–SM1d natynkowe pod stropem +2,80 m, PWM3 w RPral (SM4, SM7 2700 K, SM8), TH02 ukryty od spodu płyty TV PTV (+0,60 m), TS06 dyskretny w kolorze tynku na SW15, PN2 usunięty.",
-          "1.09": "GN85 na lampki świąteczne włącza scena przez przekaźnik 16 A (P-216). Arkusz uzupełnia IE-1.09 S1 o gniazda, sieć, napędy i trasy. Oprawy i sceny według S1.", "1.05": "Arkusz pokazuje komplet punktów z bazy razem z sondą podłogową TP02 i kamerą CAM03. Strefy ochronne i szczegóły opraw według IE-1.05. Adresy RPral według P-211.",
-          "1.10": "GN84 na lampki świąteczne włącza scena przez przekaźnik 16 A (P-216). HA1 to główny panel domu, także domofon furtki (P-233). KL25: Gotowanie, Nastrój, Osłony, Wietrzenie (P-231). N7 nie zjeżdża przy otwartych drzwiach tarasowych. Komplet punktów z bazy. Obwody i sceny oświetlenia oraz obliczenia światła według P4-13.", "1.11": "Komplet punktów z bazy. KL26: k1 Gotowanie, k2 wyłącz kuchnię. Temperaturę strefy dziennej mierzą TS08 i TS09, tu tylko czujnik podłogowy TP05. Obwody i sceny oświetlenia oraz obliczenia światła według P4-13.",
+          "1.09": "GN85 na lampki świąteczne włącza scena przez przekaźnik 16 A (P-216). N5 nie zjeżdża przy otwartych drzwiach (KT08, P-331). Arkusz uzupełnia IE-1.09 S1 o gniazda, sieć, napędy i trasy. Oprawy i sceny według S1.", "1.05": "Arkusz pokazuje komplet punktów z bazy razem z sondą podłogową TP02 i kamerą CAM03. Strefy ochronne i szczegóły opraw według IE-1.05. Adresy RPral według P-211.",
+          "1.10": "GN84 na lampki świąteczne włącza scena przez przekaźnik 16 A (P-216). HA1 to główny panel domu, także domofon furtki (P-233). Pod HA1 bez klawiszy. KL10 w ramce z TS09, przewody C082 i C507 (P-331). N7 nie zjeżdża przy otwartych drzwiach tarasowych (KT09), po ich otwarciu Home Assistant podnosi ją sam. Komplet punktów z bazy. Obwody i sceny oświetlenia oraz obliczenia światła według P4-13.", "1.11": "Komplet punktów z bazy. KL25 w panelu KB-3: ramka pionowa, puszki +1100 i +1171, głębokość 60, kable C417 i C508 w kanale panelu od strony spiżarni, min. 100 mm od korpusu piekarnika (P-331). W kuchni nie ma napędu osłony. Temperaturę strefy dziennej mierzą TS08 i TS09, tu tylko czujnik podłogowy TP05. Obwody i sceny oświetlenia oraz obliczenia światła według P4-13.",
           "1.15": "Podłogówka (P-283): z zestawu LS01 do RG/IO2 kabel C297-S, YKSLY 14×0,75, i C297-M, po ok. 11 m; na DO17–21 tylko 24 V z zasilacza LS01. Wariant G7 zatwierdzony 26.12.2026: Fronius GEN24 12.0 Plus pionowo nad BYD HVM 13.8 (płyta 80 cm). Gniazda robocze podniesione (GN33/W12 +1200, GN33b +1250 IP54 ≥74 cm od ZG-BR). AGR na elewacji zach. za RG (QS-B2, P-217). W8 11 kW z DLB, W9 rezerwa.", "1.02": "Ruch (MW2 lub PIR02 z SATEL): w dzień K4, w nocy KN-P2. KL27 krótko: K4 zał./wył., automat wraca, gdy hol jest pusty. KL27 przytrzymany: stałe świecenie do kolejnego naciśnięcia, najwyżej 4 h. Tablet: to samo, wyłączenie czujników, godziny nocy, czas świecenia. PR2 i PR28: puszki z zaślepką i przewodem na przyszłe klawisze. Próg jasności czujników ustawić przy odbiorze. DET07 i PIR02 na SATEL, działają bez sieci domowej. Dobór ochrony potwierdza projektant elektryk."}[pom]
     if pom in DOL:
         for t, s in (("Górą", "Oświetlenie, łączniki, czujniki: z RPral przez dwa otwory w stropie pod wnęką A14 łazienki 2.03, dalej w styropianie podłogi 2.04 i holu 2.01. Ściana 2.03 / 2.04 w tulejach, ściany nośne tylko progami drzwi. Kanały wentylacji omijać z wierzchu."),
@@ -685,6 +693,9 @@ def ie(pom):
     for t, s in (("Trasy", "Przewody na płycie stropu w ociepleniu, wiązki 230 V i słaboprądowe rozdzielone o 120 mm, zejścia pionowo do puszek. Bez poziomych bruzd w ścianach nośnych."), ("Działanie", "Klawisze 24 V i logika lokalna boneIO działają bez Home Assistant."), ("Uwagi", uw)):
         r.pt(t, XT, y - 2.2, 2.2, gr=True)
         y = r.pakapit(s, XT + 26, y, WT - 28, 1.9) - 1.6
+    if pom in ("1.09", "1.10", "1.11"):
+        r.pt("Ramki od frontu 1:4, oś pozioma puszek H 1100" + ("; KL25 pionowo, H 1100 i H 1171" if pom == "1.11" else ""), XT, y - 6, 2.4, gr=True)
+        y = SD.rysuj_ramki(r, XT, y - 11, 4, kl) - 3
     if y < 69:
         raise ValueError(f"IE-{pom}: kolumna wchodzi na tabelkę, y={y:.0f}")
     legenda(r, [("E-TRASA", None, "wiązka 230 V na stropie" if pom not in DOL else "oświetlenie 230 V, na stropie"), ("T-LAN", "KRESKOWA", "wiązka 24 V, LAN, SATEL"), ("O-OPRAWA", None, "oprawa"), ("O-LED", None, "wypust LED"), ("E-GNIAZDO", None, "gniazdo"), ("T-SSWIN", None, "alarm")] + ([("K-KOLIZJA", None, "otwór w stropie nad RPral")] if "RPral" in dokad else []) + ([("E-GNIAZDO", "KRESKOWA", "kabel gniazd w podłodze pralni")] if pom in DOL else []))

@@ -630,6 +630,7 @@ produkty:
     kat: Elektryka
     prod: Kontakt-Simon
     model: Simon 55 Line (ramki 1–4× 90/161/232/303×90×7,5 mm, kaszmir mat / piaskowy mat)
+    przyciski_24v: TP1.01, TP2.01, TP31.01 (potrójny), TP4.01 — monostabilne NO; bez TEW4.01 (230 V) i wersji bistabilnych (P-331)
     wym: 90×90×7,5
     mat: tworzywo matowe
     cena_pln: 48
