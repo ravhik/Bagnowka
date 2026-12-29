@@ -26,11 +26,11 @@ Po zmianie modeli najpierw `BLENDER=…/blender.exe bash zbuduj_modele.sh`, pote
 | sceny zatwierdzonych wizualizacji bez renderowania | `blender/sceny_pokoi.py` | `_build/spacer3d/sceny/` |
 | scena w kolekcjach, UV mapy światła | `blender/scena.py` | `biblioteka/spacer3d/sceny/pilotaz.blend` |
 | wypał nieba i lamp (Cycles CUDA, OIDN) | `blender/piecz.py`, `lm_koduj.py` | `_build/spacer3d/lm/` |
-| GLB: KTX2 (ETC1S, normalne UASTC), kwantyzacja, meshopt | `blender/eksport_glb.py`, `paczki.mjs`, `ktx.mjs` | `Spacer_3D/dane/*.glb` i te same dane jako `*.js` |
+| GLB: KTX2 (ETC1S, normalne UASTC), kwantyzacja, meshopt | `blender/eksport_glb.py`, `paczki.mjs`, `ktx.mjs` | `biblioteka/spacer3d/glb/*.glb`; dla przeglądarki `Spacer_3D/dane/*.js` (gzip + base64) |
 | wczytanie, materiały, rośliny z 3 poziomami szczegółu | `app/modele.js` | — |
 
 - **Ręczne poprawki:** otwórz model `.blend` w Blenderze, popraw, zapisz. Skrypt rozpoznaje zmienioną sumę MD5 i nie nadpisuje pliku (wymusza to dopiero `--nadpisz`). Potem `zbuduj_modele.sh scena <strefa> glb` (np. `scena gabinet glb`) i `zbuduj.sh`.
-- **Dlaczego `.js` obok `.glb`:** przeglądarka nie pozwala stronie otwartej z dysku czytać plików przez fetch, a skrypt z base64 działa. GLB są do Blendera i innych programów.
+- **Dlaczego `.js`, a nie `.glb` obok HTML:** przeglądarka nie pozwala stronie otwartej z dysku czytać plików przez fetch, a skrypt z base64 działa. Pliki GLB do Blendera i innych programów leżą w `biblioteka/spacer3d/glb/`, aplikacja ich nie czyta.
 - **Światło powierzchni z mapą:** niebo i lampy z mapy, słońce na żywo z cieniem, jego odbicie z sond. Reszta domu nadal używa samych sond.
 - **Założenia (brak w projekcie):** rynny Ø 125, rury Ø 90, profile okien 82 mm, progi, modele mebli tarasowych, książki, wazon i grafiki.
 - **Etap 2, architektura (`modele_elewacja.py`, `modele_stolarka.py`):** okna, Dz1, brama DG1, okna dachowe i 12 kompletów drzwi wewnętrznych powstają z gabarytów IFC i `budynek.yaml`. Nad wnęką wejścia jest pas tynku i podsufitka +2,30 (PB A07, `e6.NICHE`). Drzwi wewnętrzne wg zatwierdzonego holu 1.02. Założenia: profile, okucia, strona klamek okien, pochwyt Dz1, prowadnice bramy, czapy wylotów dachowych, wielkość kratek.
@@ -40,7 +40,10 @@ Po zmianie modeli najpierw `BLENDER=…/blender.exe bash zbuduj_modele.sh`, pote
 - **Osprzęt parteru (`modele_osprzet.py`):** ramki, gniazda, klawisze, czujki i oprawy w miejscu punktów z projektu. Punkty bez własnej widocznej części pokazuje tylko X-Ray.
 - **Lampy w mapach światła:** położenia z projektu. Moc opraw w pokojach poza strefą dzienną i sypialnią jest przyjęta wg typu oprawy (założenie), to nie obliczenie oświetlenia. W pomieszczeniach bez okien lampy świecą także w dzień.
 - **Kierunek paneli na poddaszu** (wschód–zachód) to założenie, projekt go nie podaje.
-- **Widoczność:** w spacerze rysowane są tylko pokoje w pobliżu (`pakiety()` w `app/app.js`). Tekstury użyte w kilku pokojach leżą raz, w `dane/tekstury.js`.
+- **Etap 6, płynność (`app/app.js`):** przebieg głębi scalony do jednej siatki na paczkę (`scalGlebie`; siatka ruchoma, np. zasłona, musi się z niego wyłączyć przez `userData.glebia`). Parametry lamp w jednej tablicy `uL`. W Średniej i Szybkiej rzadszy pas drzew na horyzoncie. Gdy w Średniej brakuje klatek, najpierw wyłącza się cieniowanie kontaktowe i wygładzanie, potem spada rozdzielczość.
+- **Wysokość oczu na poddaszu:** pod skosem kamera się obniża (`oczy()`), żeby nie wchodziła w dach. Płaszczyzny skosów wpisane w `app/app.js`: po zmianie dachu poprawić razem z `wDomu`.
+- **Po zmianie instalacji lub IFC:** trasy i punkty odświeża sam `zbuduj.sh`. Bryły zastąpione modelami Blendera (osprzęt parteru, strych) wymagają też `modele_osprzet.py`, `modele_pokoje.py <paczka>`, `scena.py`, `wyspy.py`, `piecz.py <paczka>` i `eksport_glb.py`. Nowe bryły IFC, które mają już model w Blenderze, trzeba dopisać do `ZAST` w `dane_sceny.py`, inaczej pokażą się podwójnie.
+- **Widoczność:** z zewnątrz rysowane są pokoje, których okna są zwrócone do kamery, wewnątrz bieżący pokój i to, co widać przez otwarte drzwi (`pakiety()` w `app/app.js`; `POK_PAK`, `RAZEM`). Porównanie z pełnym rysowaniem: `SPACER.stan.wszystko = true`. Tekstury użyte w kilku pokojach leżą raz, w `dane/tekstury.js`.
 - **Próba bez karty graficznej:** `piecz.py <strefa> niebo|lampy 10 512 --cpu` daje w kilkanaście sekund mapę do sprawdzenia układu, nie do wydania.
 - **Zawiasy:** `pakuj.mjs` zapisuje listę `zawiasy` ze wszystkich brył ruchomych IFC, także zastąpionych; aplikacja tworzy z niej grupy drzwi, a skrzydła z GLB trafiają do nich po polu `dyn`.
 - **Elewacja z lamelami:** pola, ościeża i grubości ocieplenia są w `01_Baza_Domu/budynek.yaml`, sekcja `elewacja_lamele` (P-319, P-320). Tynk ma jedno lico, cieńsze ocieplenie jest tylko pod lamelami. Lamele glifów 50 × 20 to założenie.
@@ -65,8 +68,9 @@ Po zmianie modeli najpierw `BLENDER=…/blender.exe bash zbuduj_modele.sh`, pote
 | `app/piksele.js`, `app/tekstury.js`, `app/tekstury_w.js` | proceduralne tekstury PBR liczone w wątkach roboczych i przypisanie materiałów |
 | `app/rosliny.js` | trawnik z kafli źdźbeł (3 poziomy gęstości, tylko w polu widzenia) i kamyki |
 
-Jakość: Wysoka (szkło z transmisją, RectAreaLight w oknach, reflektory z cieniem, MSAA 2×), Średnia, Szybka. Wybór automatyczny wg karty, potem wg płynności.
+Jakość: Wysoka (szkło z transmisją, RectAreaLight w oknach, reflektory z cieniem, MSAA 4×), Średnia (MSAA 2×), Szybka. Wybór automatyczny wg karty, potem wg płynności.
 Shadery three.js są zmieniane przez podstawienie fragmentów: po aktualizacji biblioteki aplikacja zgłosi błąd „brak fragmentu shadera”.
+Pomiar 2026-12-29, 1600 × 900: GTX 1660 Ti, Wysoka, południe: 58–61 kl./s w 8 widokach domu i ogrodu; o złotej godzinie, rano i wieczorem 42–60. Intel UHD 630, dobór automatyczny: 31–34 kl./s przy 66–76 % rozdzielczości.
 Test w konsoli: `await SPACER.fps()`, `SPACER.plynnosc`.
 
 Uproszczenia: trasy kabli parteru wyznacza algorytm (projekt podaje tylko punkt, obwód i rozdzielnicę); poziomy kanalizacji i nawadniania są orientacyjne; sondy 100 m pokazano jako 12 m.

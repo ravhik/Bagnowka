@@ -22,7 +22,7 @@ def wczytaj(n):
 
 # bryły zastąpione modelami pilotażu: (plik, początek nazwy, materiał albo None)
 ZAST = [("dom", "S-SOFA", None), ("dom", "S-PUF", None), ("dom", "S-FOTEL", None), ("dom", "S-STOLIK", None), ("dom", "S-DYWAN", None), ("dom", "S-RTV", None), ("dom", "S-ZABTV", None), ("dom", "S-TV", None),
-        ("dom", "S-AMPL", None), ("dom", "S-KOL-", None), ("dom", "S-FIKUS", None), ("dom", "KOMINEK", None), ("dom", "PODLOGA-P2", None),
+        ("dom", "S-AMPL", None), ("dom", "S-KOL-", None), ("dom", "S-FIKUS", None), ("dom", "KOMINEK", None), ("dom", "PODLOGA-P2", None), *[("dom", n, None) for n in ("LAM-", "ELEW-25", "AC-PLYTA", "AC-W")],
         ("dom", "O5 ", "#b78b5c"), ("dom", "O6 ", "#b78b5c"), ("dom", "O7 ", "#b78b5c"), ("dom", "O4-1.07", "#b78b5c"), ("dom", "O9 ", "#b78b5c"),
         ("dom", "*", "elewacja"), ("dom", "D", "blacha"), ("dom", "KOMIN-1", "blacha"),
         *[("dom", n, m) for n in ("O1 ", "O2 ", "O3-", "O4-1.04", "O8-", "O11 ", "Dz1") for m in ("#b78b5c", "#c39c6e")], ("dom", "DG1", None), ("dom", "O10", "#383e42"), *[("dom", "D-", m) for m in ("#f3efe9", "#5c5a57")],

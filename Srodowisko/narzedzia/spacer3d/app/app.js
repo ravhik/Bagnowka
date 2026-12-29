@@ -19,6 +19,8 @@ const bez = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', 
 const czasy = []; const postep = (t, p) => { czasy.push([t, Math.round(performance.now())]); $('#ladT').textContent = t; $('#ladP').style.transform = `scaleX(${p})`; return new Promise(r => setTimeout(r, 0)); };
 const dotyk = matchMedia('(pointer: coarse)').matches;
 const EYE = 1.7, ZP = 3.23;
+// pod skosem poddasza człowiek się schyla: oczy najwyżej 15 cm pod sufitem (lico skosu z pomieszczeń 2.07 i 2.06)
+const oczy = (x, y, h) => h < 3 ? EYE : Math.max(.9, Math.min(EYE, Math.max(6.66 - .577 * Math.abs(y + 8.48), y < -8.48 ? 6.35 - .577 * Math.abs(x - 13.45) : 0) - .15 - h));
 
 const GRUPY = {
   el: ['Elektryka 230 V', '#ffc400', 'gniazda, światło, rozdzielnice, trasy'],
@@ -133,7 +135,7 @@ function bryly(bin) {
 // Modele z Blendera: zastępują bryły oznaczone w pakuj.mjs; skrzydła ruchome trafiają do istniejących zawiasów
 let FL = null;
 function modele({ W, L }) {
-  const mt = new Map();
+  const mt = new Map(), GG = new Map();
   for (const n of Object.keys(L)) {
     const S = []; W[n].traverse(o => { if (o.isMesh) S.push(o); });
     for (const o of S) {
@@ -143,12 +145,18 @@ function modele({ W, L }) {
       if (e.dyn && !d) throw new Error('brak zawiasu: ' + e.dyn);
       o.material = mt.get(kl); o.userData = { w: e.w, k: e.k, el, glb: 1, ob: e.ob, pak: n === 'zewn' ? undefined : n }; if (n !== 'zewn') { o.geometry.computeBoundingBox(); if (!PAKI.has(n)) PAKI.set(n, new THREE.Box3()); PAKI.get(n).union(o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld)); } o.receiveShadow = true; o.castShadow = !['podlogi'].includes(e.w) && !o.material.userData.woda && !/^(Tynk|Sufit)/.test(o.material.name);
       (d ? d.g : scene).attach(o); partie.push(o); klik.push(o);
-      if (!d && !o.material.userData.woda) { const g = new THREE.Mesh(o.geometry, mtG); o.matrixWorld.decompose(g.position, g.quaternion, g.scale); g.renderOrder = -50; g.userData = { wzor: o }; scene.add(g); glebia.push(g); }
+      if (!d && !o.material.userData.woda) { const k = [n, e.w, e.k].join('|'); if (!GG.has(k)) GG.set(k, []); GG.get(k).push(o); }
     }
   }
+  for (const l of GG.values()) scalGlebie(l);
 }
 
-// Wstępny przebieg głębi: scalone siatki bez koloru rysowane najpierw, żeby drogi shader liczył tylko widoczne piksele
+// Wstępny przebieg głębi: scalone siatki bez koloru rysowane najpierw, żeby drogi shader liczył tylko widoczne piksele. Jedna siatka na pokój i warstwę: osobne polecenie na każdy model kosztowało więcej, niż dawało.
+function scalGlebie(L) {
+  const nv = L.reduce((s, m) => s + m.geometry.attributes.position.count, 0), P = new Float32Array(nv * 3), I = [], v = V3(0, 0, 0), g = new THREE.BufferGeometry(); let o = 0;
+  for (const m of L) { const a = m.geometry.attributes.position, x = m.geometry.index, i0 = I.length; for (let i = 0; i < a.count; i++) v.fromBufferAttribute(a, i).applyMatrix4(m.matrixWorld).toArray(P, (o + i) * 3); if (x) for (let i = 0; i < x.count; i++) I.push(x.getX(i) + o); else for (let i = 0; i < a.count; i++) I.push(i + o); o += a.count; m.userData.glebia = { g, i0, n: I.length - i0 }; }
+  g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setIndex(I); const d = new THREE.Mesh(g, mtG); d.renderOrder = -50; d.userData = { wzor: L[0] }; scene.add(d); glebia.push(d);
+}
 const glebia = [], mtG = new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 });
 function wstepna() {
   const G = new Map(), mt = mtG;
@@ -304,25 +312,42 @@ const swieci = () => stan.lampy === 'wl' ? 1 : stan.lampy === 'wyl' ? 0 : ciemno
 const moc = s => s.pok ? SH.F[s.pok] ?? 0 : swieci();
 function wybierzLampy() {
   const c = stan.tryb === 'spacer' ? cam.position : orbit.target.clone().lerp(cam.position, .25), k = H?.k ?? 0;
-  const L = swiatla.filter(s => moc(s) > .01 && widK(s.dom ? (s.k ? 1 : 0) : 9)).map(s => [s.p.distanceTo(c) + (stan.tryb === 'spacer' && s.dom && s.k !== k ? 8 : 0), s]).sort((a, b) => a[0] - b[0]).slice(0, MAKS);
+  const L = swiatla.filter(s => moc(s) > .01 && widK(s.dom ? (s.k ? 1 : 0) : 9)).map(s => [s.p.distanceTo(c) + (stan.tryb === 'spacer' && s.dom && s.k !== k ? 8 : 0), s]).sort((a, b) => a[0] - b[0]).slice(0, stan.jakosc ? MAKS : 8);
   const R = stan.jakosc === 2 && pokB && pokB.id !== '2.07' ? L.filter(q => q[1].pok === pokB.id).slice(0, 3).map(q => q[1]).sort((a, b) => a.p.x - b.p.x || a.p.z - b.p.z) : [];
   refl.forEach((r, i) => { const s = R[i]; r.intensity = s ? s.m * moc(s) * .8 : 0; if (s) { r.position.copy(s.p); r.target.position.set(s.p.x, s.p.y - 1, s.p.z); r.target.updateMatrixWorld(); } });
   const kl = R.map(s => s.p.toArray().join()).join(';'); if (kl !== ostR) { ostR = kl; refl.forEach(r => { r.shadow.needsUpdate = true; }); }
   U.uN.value = L.length;
-  L.forEach(([, s], i) => { U.uLP.value[i].set(s.p.x, s.p.y, s.p.z, R.includes(s) ? .3 : 1); U.uLC.value[i].set(...BARWA).multiplyScalar(s.m * moc(s)); U.uB0.value[i].copy(s.b[0]); U.uB1.value[i].copy(s.b[1]); });
+  L.forEach(([, s], i) => { const a = U.uL.value, j = i * 16, m = s.m * moc(s); a[j] = s.p.x; a[j + 1] = s.p.y; a[j + 2] = s.p.z; a[j + 3] = R.includes(s) ? .3 : 1; for (let k = 0; k < 3; k++) a[j + 4 + k] = BARWA[k] * m; s.b[0].toArray(a, j + 8); s.b[1].toArray(a, j + 12); });
 }
 
 // ---------------------------------------------------------------- widoczność
 const widK = k => k === 9 || stan.kond === 'all' || (stan.kond === 'dach' ? k < 2 : k < 1);
 // Wnętrza: w spacerze tylko pokoje w zasięgu wzroku, z zewnątrz tylko te, które widać przez okna z bliska; reszta nie obciąża karty
 const PAKI = new Map(); let widPak = '', L_POK = false;
-function pakiety() {
-  const c = cam.position, spac = stan.tryb === 'spacer', wn = spac && wDomu(c), W = [];
-  for (const [n, b] of PAKI) {
-    const dx = Math.max(b.min.x - c.x, 0, c.x - b.max.x), dz = Math.max(b.min.z - c.z, 0, c.z - b.max.z), pion = c.y > b.min.y - 1.2 && c.y < b.max.y + 1.2 || /^(dzienna|p201)$/.test(n);
-    if (stan.xray < .6 || stan.kond !== 'all' || (wn ? pion && Math.hypot(dx, dz) < (/^(dzienna|salon|wejscie|p201)$/.test(n) ? 9 : 4.5) : Math.hypot(dx, dz) < (spac ? 16 : 24))) W.push(n);
+const POK_PAK = { '1.01': 'wejscie', '1.02': 'wejscie', '1.12': 'wejscie', '1.03': 'pralnia', '1.04': 'gabinet', '1.05': 'lazienka', '1.06': 'sypialnia', '1.07': 'sypialnia', '1.08': 'wc', '1.09': 'salon', '1.10': 'dzienna', '1.11': 'dzienna', '1.13': 'spizarnia', '1.14': 'techniczne', '1.15': 'garaz' }, pakPok = id => POK_PAK[id] ?? 'p' + id.replace('.', '');
+// przejścia bez drzwi i przeszklenia wewnętrzne: widać je zawsze razem
+const RAZEM = { dzienna: ['salon', 'p201', 'wejscie'], salon: ['dzienna', 'p201'], p201: ['dzienna', 'salon', 'wejscie'], wejscie: ['dzienna'], garaz: ['spizarnia'], spizarnia: ['garaz'] };
+let otwory = null;
+function przygotujOtwory() {                       // okna i drzwi zewnętrzne: środek, kierunek na zewnątrz, pokój; drzwi wewnętrzne: pokoje po obu stronach
+  const pokoj = (x, y, k) => D.pokoje.find(q => +(q.id[0] === '2') === k && wPoly(q.obrys, x, y)), O = [];
+  for (const o of D.okna) {
+    const c = V3((o[0] + o[3]) / 2, (o[2] + o[5]) / 2, -(o[1] + o[4]) / 2), k = +(c.y > 3.1), sx = o[3] - o[0], sy = o[4] - o[1];
+    if (Math.min(sx, sy) > .2) { const n = -c.z < -13 ? V3(Math.sign(c.x - 13.45) * .5, .866, 0) : V3(0, .866, -Math.sign(-c.z + 8.48) * .5), p = pokoj(c.x, -c.z, k); if (p) O.push({ c, n, pak: pakPok(p.id) }); continue; }
+    const n = sx < sy ? V3(1, 0, 0) : V3(0, 0, 1), a = pokoj(c.x + n.x * .7, -c.z - n.z * .7, k), b = pokoj(c.x - n.x * .7, -c.z + n.z * .7, k);
+    if (a && b || !a && !b) continue; if (a) n.negate(); O.push({ c, n, pak: pakPok((a || b).id) });
   }
-  L_POK = wn && PAKI.size > 3; const k = W.join(); if (k === widPak) return false; widPak = k; widocznosc(W); return true;
+  O.push({ c: V3(3.23, 1.2, .145), n: V3(0, 0, -1), pak: 'garaz' }, { c: V3(10.68, 1.1, 4.7), n: V3(0, 0, -1), pak: 'wejscie' });
+  const W = drzwi.map(d => ({ d, paki: [...new Set([.35, .7, 1.1].flatMap(r => [[r, 0], [-r, 0], [0, r], [0, -r]]).map(q => pokoj(d.c[0] + q[0], d.c[1] + q[1], d.k)).filter(Boolean).map(p => pakPok(p.id)))] })).filter(w => w.paki.length > 1);
+  return { O, W };
+}
+function pakiety() {
+  const c = cam.position, spac = stan.tryb === 'spacer', wn = spac && wDomu(c), W = new Set(); otwory ??= przygotujOtwory();
+  const dodaj = n => { if (W.has(n) || !PAKI.has(n)) return false; W.add(n); (RAZEM[n] ?? []).forEach(q => PAKI.has(q) && W.add(q)); return true; };
+  if (stan.xray < .6 || stan.kond !== 'all' || stan.wszystko) PAKI.forEach((_, n) => W.add(n));
+  else if (wn && pokB) { dodaj(pakPok(pokB.id)); for (let i = 0, z = true; z && i < 4; i++) { z = false; for (const w of otwory.W) if ((w.d.a > 0 || w.d.cel) && w.paki.some(n => W.has(n))) for (const n of w.paki) z = dodaj(n) || z; } }
+  else if (wn) for (const [n, b] of PAKI) { const dx = Math.max(b.min.x - c.x, 0, c.x - b.max.x), dz = Math.max(b.min.z - c.z, 0, c.z - b.max.z), pion = c.y > b.min.y - 1.2 && c.y < b.max.y + 1.2 || /^(dzienna|p201)$/.test(n); if (pion && Math.hypot(dx, dz) < (/^(dzienna|salon|wejscie|p201)$/.test(n) ? 9 : 4.5)) W.add(n); }      // próg drzwi, schody
+  else for (const o of otwory.O) if ((c.x - o.c.x) * o.n.x + (c.y - o.c.y) * o.n.y + (c.z - o.c.z) * o.n.z > -.1 && Math.hypot(c.x - o.c.x, c.z - o.c.z) < (spac ? 18 : 26)) dodaj(o.pak);
+  L_POK = wn && PAKI.size > 3; const k = [...W].sort().join(); if (k === widPak) return false; widPak = k; widocznosc([...W]); return true;
 }
 let widW = null;
 function widocznosc(W) {
@@ -346,7 +371,7 @@ function widocznosc(W) {
   for (const m of matInst) m.transparent = nad;
   for (const [k, g] of Object.entries(inst)) { g.visible = stan.inst[k]; for (const c of g.children) if (c.userData.k != null) c.visible = widK(c.userData.k); }
   for (const d of glebia) d.visible = d.userData.wzor.visible && !d.userData.wzor.material.transparent;
-  ROS.grupa.visible = stan.ros; U.uIn.value = stan.xray < .6 ? 2.3 : 0; RUN.grupa.visible = stan.ros && stan.teren > .9; zapomnijOdbicia();
+  ROS.grupa.visible = stan.ros; U.uIn.value = stan.xray < .6 ? 2.3 : 0; RUN.grupa.visible = stan.ros && stan.teren > .9; if (!Array.isArray(W)) zapomnijOdbicia();      // zmiana widocznych pokoi nie kasuje odbić: inaczej szkło i metal migały przy każdych drzwiach
   nieb.sun.shadow.needsUpdate = true; brudne = true;
 }
 let ostN = null;
@@ -391,7 +416,7 @@ function idz(x, y, k, cx, cy, cz) {
   const n = najblizsze(x, y, k); if (!n) return;
   if (stan.tryb !== 'spacer') tryb('spacer', false);
   H = n; pred.set(0, 0, 0);
-  cam.position.set(n.x, n.h + EYE, -n.y); cam.lookAt(cx, cz ?? n.h + EYE - .28, -cy);
+  cam.position.set(n.x, n.h + oczy(n.x, n.y, n.h), -n.y); cam.lookAt(cx, cz ?? n.h + EYE - .28, -cy);
   drzwi.forEach(d => { if (d.k === k) ruchDrzwi(d, 1); });
   brudne = true; wybierzLampy();
 }
@@ -425,14 +450,15 @@ function tryb(t, ustaw = true) {
   else {
     cam.near = .06; cam.fov = 68;
     if (stan.kond !== 'all') { stan.kond = 'all'; $('#kond').value = 'all'; widocznosc(); }
-    if (ustaw) { if (H) { cam.position.set(H.x, H.h + EYE, -H.y); } else idz(10.7, 2.2, 0, 10.6, -4, 1.5); }
+    if (ustaw) { if (H) { cam.position.set(H.x, H.h + oczy(H.x, H.y, H.h), -H.y); } else idz(10.7, 2.2, 0, 10.6, -4, 1.5); }
   }
   cam.updateProjectionMatrix(); ustawCzas(); brudne = true;
 }
 const KADRY = { caly: [[-9, 13, 29], [8.6, 1, 12]], front: [[1.5, 8, -15], [9, 1, 7]], gora: [[8.5, 34, 12.6], [8.5, 0, 12.4]], ogrod: [[24, 9, 34], [7, 0, 18]] };
 // ekspozycja dopasowana do miejsca, jak przysłona aparatu: na zewnątrz wg słońca i nieba, w domu wg sond
 const vJ = V3(0, 0, 0), dJ = V3(0, 0, 0);
-function jasnoscKadru() { let s = 0; cam.getWorldDirection(dJ); for (const d of [0, .8, 1.8, 3, 4.5]) { vJ.copy(cam.position).addScaledVector(dJ, d); vJ.y = Math.max(cam.position.y - 1.1, Math.min(cam.position.y + .5, vJ.y)); s += Math.log(Math.max(1e-4, wDomu(vJ) ? glob.jasnosc(vJ) : glob.jasnosc(cam.position))); } return Math.exp(s / 5); }
+let najJasn = 0;                                        // najjaśniejsze miejsce na osi patrzenia: zapalony pokój za drzwiami nie może się przepalić
+function jasnoscKadru() { let s = 0; najJasn = 0; cam.getWorldDirection(dJ); for (const d of [0, .8, 1.8, 3, 4.5]) { vJ.copy(cam.position).addScaledVector(dJ, d); vJ.y = Math.max(cam.position.y - 1.1, Math.min(cam.position.y + .5, vJ.y)); const j = Math.max(1e-4, wDomu(vJ) ? glob.jasnosc(vJ) : glob.jasnosc(cam.position)); najJasn = Math.max(najJasn, j); s += Math.log(j); } return Math.exp(s / 5); }
 // patrząc w cień (taras, wnęka wejścia) przysłona otwiera się najwyżej o ok. 2/3 działki
 function cienKadru() { if (stan.tryb !== 'spacer' || ciemno > .5) return 1; let s = 0; cam.getWorldDirection(dJ); for (const d of [1.5, 3, 5, 8]) { vJ.copy(cam.position).addScaledVector(dJ, d); vJ.y = 1.2; s += Math.min(1, (wDomu(vJ) ? 0 : glob.jasnosc(vJ)) / Math.max(1e-4, dostNieba())) / 4; } return 1 + .55 * (1 - s) * (1 - ciemno * 2); }
 const dostNieba = () => { const q = ostN?.niebo; return q ? (q[0] + q[1] + q[2]) / 3 * Math.PI : 1; };
@@ -440,10 +466,10 @@ function celEksp() {
   if (U.uIn.value) return stan.tryb === 'spacer' ? .5 : .6;
   const on = swieci(), w = stan.tryb === 'spacer' && wDomu(cam.position), lo = pokB ? SH.F[pokB.id] : on, E = w ? jasnoscKadru() * (1 + lo) + lo * 1.5 : Ezew + on * .12;
   const pr = w ? 1 - (stan.lampy === 'auto' && pokB && BEZ_OKIEN.has(pokB.id) ? 1 : ciemno) * (1 - Math.pow(Math.max(lo, .004), .24)) : 1;      // przygaszone światło ma zostać przygaszone: oko nie wyrównuje całej różnicy
-  return pr * clamp(w ? (L_POK ? 2.05 : 1.75) * (1 + .5 * (ostN?.zl ?? 0) * (1 - Math.min(1, lo))) * Math.pow(Math.max(E, 1e-4), -.68) : cienKadru() * 1.5 * Math.pow(Math.max(E, 1e-4), -.52), .3, w ? 8 + 32 * (1 - ciemno) * (1 - Math.min(1, lo)) : ciemno > .97 ? 2.8 : 3.6);
+  return pr * clamp(w ? (L_POK ? 2.05 : 1.75) * (1 + .5 * (ostN?.zl ?? 0) * (1 - Math.min(1, lo))) * Math.pow(Math.max(E, 1e-4), -.68) : cienKadru() * 1.5 * Math.pow(Math.max(E, 1e-4), -.52), .3, w ? Math.min(Math.max(1, 8 * Math.pow(najJasn, -.68)), 8 + (pokB && BEZ_OKIEN.has(pokB.id) ? 0 : 32) * (1 - ciemno) * (1 - Math.min(1, lo))) : ciemno > .97 ? 2.8 : 3.6);
 }
 function jakosc(q) {
-  stan.jakosc = q; stopien = 0; post.jakosc(q);
+  stan.jakosc = q; stopien = 0; post.jakosc(q); U.uTan.value = q ? 0 : 1;
   for (const l of refl) q === 2 ? scene.add(l, l.target) : scene.remove(l, l.target);
   for (const l of okna) q === 2 ? scene.add(l) : scene.remove(l);
   nieb.sun.shadow.mapSize.setScalar(q ? 4096 : 2048); nieb.sun.shadow.map?.dispose(); nieb.sun.shadow.map = null;
@@ -480,6 +506,7 @@ const SKROT = [['Salon', '1.09'], ['Kuchnia', '1.11'], ['Kotłownia i rozdzielni
 const NAZ = { '1.02': 'Hol', '1.04': 'Gabinet', '1.12': 'Garderoba przy garażu', '1.14': 'Kotłownia i rozdzielnia', '1.10': 'Jadalnia', '2.01': 'Hol poddasza', '2.03': 'Łazienka z sauną', '2.06': 'Siłownia', '2.07': 'Strych techniczny' };
 function skocz(id) {
   if (id[0] === 'o') { const [, x, y, cx, cy] = OGR[+id.slice(1)]; return idz(x, y, 0, cx, cy, 1.2); }
+  if (id === '2.07') return idz(8.6, -11.3, 1, 3, -12, 4.2);        // przy ściance, gdzie strych jest najwyższy
   const p = D.pokoje.find(q => q.id === id); idz(p.start[0], p.start[1], +(id[0] === '2'), p.cel[0], p.cel[1], p.cz);
 }
 function przezroczyste(a, b) { stan.xray = a; stan.teren = b; $('#xr').value = a * 100; $('#tr').value = b * 100; opisy(); }
@@ -519,6 +546,7 @@ function ui() {
   for (const [t, f] of [['Parter', p => p.id[0] === '1'], ['Poddasze', p => p.id[0] === '2']]) { const g = el('optgroup'); g.label = t; D.pokoje.filter(f).forEach(p => g.append(new Option(`${p.id} ${NAZ[p.id] ?? p.n}`, p.id))); M.append(g); }
   const g = el('optgroup'); g.label = 'Teren'; OGR.forEach((o, i) => g.append(new Option(o[0], 'o' + i))); M.append(g);
   M.onchange = () => { if (M.value) skocz(M.value); M.value = ''; M.blur(); };
+  if (innerHeight < 520 || innerWidth < 700) setTimeout(() => document.querySelector('[data-zw="prawy"]').click());       // telefon: panel zwinięty na start
   document.querySelectorAll('[data-zw]').forEach(b => b.onclick = () => { const p = document.getElementById(b.dataset.zw), z = p.classList.toggle('zw'); b.setAttribute('aria-expanded', !z); b.textContent = z ? 'Rozwiń' : 'Zwiń'; });
   if (innerWidth < 900) document.querySelectorAll('[data-zw]').forEach(b => b.click());
   // etykiety w widoku z lotu ptaka
@@ -611,7 +639,7 @@ function klatka(t) {
     const cel = V3((k.x * f - k.z * b) / l * v, 0, (k.z * f + k.x * b) / l * v);
     pred.lerp(cel, 1 - Math.exp(-dt * 11));
     if (pred.lengthSq() > 1e-4) { krok(pred.x * dt, -pred.z * dt); rusz = true; }
-    const y = H.h + EYE, s = cam.position.y + (y - cam.position.y) * (1 - Math.exp(-dt * 12));
+    const y = H.h + oczy(H.x, H.y, H.h), s = cam.position.y + (y - cam.position.y) * (1 - Math.exp(-dt * 12));
     if (Math.abs(s - cam.position.y) > 1e-4) rusz = true;
     cam.position.set(H.x, Math.abs(y - s) < 1e-3 ? y : s, -H.y);
     for (const q of drzwi) if (ruchDrzwi(q, dt)) rusz = true;
@@ -627,7 +655,7 @@ function klatka(t) {
   renderer.toneMappingExposure = eksp; U.uEk.value = eksp;
   { const wn = wDomu(cam.position), z = (wn ? clamp(1.5 * Math.pow(Math.max(Ezew, 1e-4), -.52), .3, 3.6) : ce) / eksp; U.uOkno.value = stan.tryb === 'spacer' ? clamp(Math.pow(z, .6), .1, 1) : 1; U.uSzN.value = wn ? 1 + .8 * ciemno : 1; }
   wybierzLampy(); { const pol = Math.atan(Math.tan(cam.fov * Math.PI / 360) * cam.aspect); cam.getWorldDirection(KIER); RUN.ustaw(cam.position, stan.jakosc, KIER, pol); FL.ustaw(cam.position, stan.jakosc, KIER, pol); }
-  post.rysuj(stan.ao, eksp, stan.tryb === 'spacer' && wDomu(cam.position));
+  post.rysuj(stan.ao && !(stan.jakosc === 1 && stopien), eksp, stan.tryb === 'spacer' && wDomu(cam.position));
   plan.rys(); rysEtyk();
   suma += dtS;
   if (++licz >= 45 && !stan.zamroz) {                                                // utrzymanie płynności: MSAA → transmisja szkła → rozdzielczość → niższy poziom
@@ -635,6 +663,7 @@ function klatka(t) {
     if (wolno >= 2) {
       wolno = 0;
       if (stan.jakosc === 2 && stopien < 2) { stopien++; post.msaa(stopien === 1 ? 2 : 0); }
+      else if (stan.jakosc === 1 && !stopien) { stopien = 1; post.msaa(0); }                          // najpierw bez cieniowania kontaktowego i wygładzania
       else if (skala > (stan.jakosc ? .72 : .6)) { skala *= .87; rozmiar(); }
       else if (s > 1 / 32 && stan.jakAuto && stan.jakosc) jakosc(stan.jakosc - 1);
     }

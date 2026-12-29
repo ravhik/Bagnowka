@@ -2,6 +2,7 @@
 // Obok GLB powstaje ta sama treść jako .js (base64), bo z pliku file:// przeglądarka nie pozwala wczytać danych przez fetch.
 import fs from 'node:fs';
 import os from 'node:os';
+import { gzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { Worker } from 'node:worker_threads';
 import { fileURLToPath } from 'node:url';
@@ -11,10 +12,11 @@ import { dedup, prune, quantize } from '@gltf-transform/functions';
 import { MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer';
 
 const B = new URL('../../_build/spacer3d/', import.meta.url), CEL = process.env.SPACER_CEL ? new URL(`${process.env.SPACER_CEL}/dane/`, B) : new URL('../../../02_Kondygnacje/Spacer_3D/dane/', import.meta.url), LMK = (process.env.SPACER_LM ?? 'lm') + '/', KES = new URL('ktx/', B);
-fs.mkdirSync(CEL, { recursive: true }); fs.mkdirSync(KES, { recursive: true });
+const GLB = process.env.SPACER_CEL ? CEL : new URL('../../biblioteka/spacer3d/glb/', import.meta.url);        // GLB do innych programów; spacer czyta tylko .js
+fs.mkdirSync(GLB, { recursive: true }); fs.mkdirSync(CEL, { recursive: true }); fs.mkdirSync(KES, { recursive: true });
 await MeshoptEncoder.ready; await MeshoptDecoder.ready;
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
-export const wJs = (nazwa, bajty) => fs.writeFileSync(new URL(nazwa + '.js', CEL), `(window.PACZKI??={})[${JSON.stringify(nazwa)}]="${Buffer.from(bajty).toString('base64')}";`);
+export const wJs = (nazwa, bajty) => fs.writeFileSync(new URL(nazwa + '.js', CEL), `(window.PACZKI??={})[${JSON.stringify(nazwa)}]="${gzipSync(bajty, { level: 9 }).toString('base64')}";`);
 const N = [...Object.keys(JSON.parse(fs.readFileSync(new URL(LMK + 'lm.json', B)))), 'rosliny'];                 // zawsze komplet: tekstury wspólne wynikają z porównania wszystkich paczek
 // barwy z drobnym rysunkiem w 2K, reszta 1K
 const bok = (n, r) => /podloga|kora|gres|stolarka|lamela|druki/.test(n) && r !== 'orm' ? 2048 : 1024;
@@ -49,7 +51,7 @@ for (const n of N) {
   const ro = n === 'rosliny'; if (ro) for (const m of d.getRoot().listMeshes()) for (const p of m.listPrimitives()) p.setAttribute('TEXCOORD_0', null);
   await d.transform(...(ro ? [prune({ keepExtras: true, keepAttributes: true })] : []), quantize({ quantizePosition: ro ? 13 : 16, quantizeNormal: ro ? 8 : 10, quantizeTexcoord: 16, quantizeColor: 8 }));
   d.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.QUANTIZE });
-  const b = await io.writeBinary(d); fs.writeFileSync(new URL(n + '.glb', CEL), b); wJs(n, b);
+  const b = await io.writeBinary(d); fs.writeFileSync(new URL(n + '.glb', GLB), b); wJs(n, b);
   const tx = d.getRoot().listTextures().reduce((s, t) => s + t.getImage().length, 0);
   console.log(n, (b.length / 1e6).toFixed(1), 'MB, w tym tekstury', (tx / 1e6).toFixed(1));
 }

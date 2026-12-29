@@ -6,14 +6,14 @@ import { BARWA } from './lampy.js';
 export const MAKS = 24;
 const tab = (T, n = MAKS) => ({ value: Array.from({ length: n }, () => new T()) }), v3 = (x = 0, y = 0, z = 0) => ({ value: new THREE.Vector3(x, y, z) });
 export const U = {
-  uLP: tab(THREE.Vector4), uLC: tab(THREE.Vector3), uB0: tab(THREE.Vector3), uB1: tab(THREE.Vector3), uN: { value: 0 },
+  uL: { value: new Float32Array(MAKS * 16) }, uN: { value: 0 },
   uG0: { value: null }, uG1: { value: null }, uGp: v3(), uGr: v3(1, 1, 1), uZen: v3(), uHor: v3(), uZie: v3(), uSr: v3(),
-  uPok: { value: null }, uPc: v3(), uPb0: v3(), uPb1: v3(), uPm: { value: 0 }, uPO: { value: 0 }, uPP: { value: 0 }, uEk: { value: 1 }, uOkno: { value: 1 }, uSzN: { value: 1 }, uIn: { value: 0 }, uK0: tab(THREE.Vector3, 2), uK1: tab(THREE.Vector3, 2), uSl: v3(),
+  uPok: { value: null }, uPc: v3(), uPb0: v3(), uPb1: v3(), uPm: { value: 0 }, uPO: { value: 0 }, uPP: { value: 0 }, uEk: { value: 1 }, uOkno: { value: 1 }, uSzN: { value: 1 }, uTan: { value: 0 }, uIn: { value: 0 }, uK0: tab(THREE.Vector3, 2), uK1: tab(THREE.Vector3, 2), uSl: v3(),
 };
 const PARS = `
 varying vec3 vWP; varying float vFaz;
-uniform vec4 uLP[${MAKS}]; uniform vec3 uLC[${MAKS}], uB0[${MAKS}], uB1[${MAKS}]; uniform int uN;
-uniform mediump sampler3D uG0, uG1; uniform vec3 uGp, uGr, uZen, uHor, uZie, uSr, uPc, uPb0, uPb1, uK0[2], uK1[2]; uniform samplerCube uPok; uniform float uPm, uMak, uEk, uIn, uOkno, uSzN;
+uniform vec4 uL[${MAKS * 4}]; uniform int uN;                       // lampa: położenie i moc, barwa, dwa narożniki pokoju
+uniform mediump sampler3D uG0, uG1; uniform vec3 uGp, uGr, uZen, uHor, uZie, uSr, uPc, uPb0, uPb1, uK0[2], uK1[2]; uniform samplerCube uPok; uniform float uPm, uMak, uEk, uIn, uOkno, uSzN, uTan;
 float hs(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 float sz(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(hs(i), hs(i+vec2(1,0)), f.x), mix(hs(i+vec2(0,1)), hs(i+vec2(1,1)), f.x), f.y); }
 bool wPud(vec3 p, vec4 a, vec2 z){ return p.x>a.x && p.x<a.z && -p.z>a.y && -p.z<a.w && p.y>z.x && p.y<z.y; }
@@ -56,14 +56,14 @@ const MAPY = `
 #if defined( RE_Direct )
   for ( int i = 0; i < ${MAKS}; i ++ ) {
     if ( i >= uN || ! dom3 && vWP.y > 3.3 ) break;                                                    // prostopadłościan pokoju pod skosem wystaje ponad dach
-    vec3 a = vWP + wg * .08 - uB0[ i ], b = uB1[ i ] - vWP - wg * .08;
+    int il = i * 4; vec3 a = vWP + wg * .08 - uL[ il + 2 ].xyz, b = uL[ il + 3 ].xyz - vWP - wg * .08;
     if ( min( min( a.x, a.y ), a.z ) < 0. || min( min( b.x, b.y ), b.z ) < 0. ) continue;
-    vec3 L = uLP[ i ].xyz - vWP; float d2 = max( dot( L, L ), .5 ); L *= inversesqrt( d2 );
+    vec3 L = uL[ il ].xyz - vWP; float d2 = max( dot( L, L ), .5 ); L *= inversesqrt( d2 );
     if ( dot( wn, L ) <= 0. ) continue;
     float nl = dot( wn, L ), al = max( material.roughness * material.roughness, .02 ), a2 = al * al; vec3 V_ = normalize( cameraPosition - vWP ), H_ = normalize( L + V_ );
     float nh = max( dot( wn, H_ ), 0. ), nv = max( dot( wn, V_ ), .05 ), dn = nh * nh * ( a2 - 1. ) + 1., gv = .5 / mix( 2. * nl * nv, nl + nv, al );
     vec3 Fs = material.specularColorBlended + ( 1. - material.specularColorBlended ) * pow( 1. - max( dot( V_, H_ ), 0. ), 5. );
-    vec3 Ei = uLC[ i ] * ( .12 + .88 * clamp( ( L.y + .1 ) / .75, 0., 1. ) ) * uLP[ i ].w / d2 * nl;
+    vec3 Ei = uL[ il + 1 ].xyz * ( .12 + .88 * clamp( ( L.y + .1 ) / .75, 0., 1. ) ) * uL[ il ].w / d2 * nl;
     reflectedLight.directDiffuse += Ei * material.diffuseContribution * RECIPROCAL_PI * LMX;
     reflectedLight.directSpecular += Ei * Fs * min( gv * a2 / ( 3.1416 * dn * dn ), 40. );
   }
@@ -77,8 +77,8 @@ const LMP = { v: '\nattribute vec2 uv1; varying vec2 vLM;', p: '\nvarying vec2 v
     vec4 lm_ = texture2D( uLm, vLM ); lm_ *= vec4( lm_.rgb, lm_.a * lm_.a ); vec3 nb = lm_.rgb * uLmM.x; nb = mix( nb, vec3( dot( nb, vec3( .3333 ) ) ), .35 );
     vec3 ug_ = ( vWP + wg * .2 - uGp ) / uGr; bool ws_ = all( greaterThan( ug_, vec3( 0. ) ) ) && all( lessThan( ug_, vec3( 1. ) ) );
     vec3 sr_ = uLmM.z > .5 ? mix( uSr, vec3( dot( uSr, vec3( .3333 ) ) ), .55 ) * vec3( 1.04, 1., .95 ) : uSr; vec3 El = PI * ( nb * sr_ + lm_.a * uLmM.y * vec3( 1., .76, .50 ) ) + ( ws_ ? textureLod( uG0, ug_, 0. ).a : 0. ) * uSl;
-    float r0 = dot( giE( vWP, wg, wg, 1. ), vec3( 1. ) ), r1 = dot( giE( vWP, wg, wn, 1. ), vec3( 1. ) );
-    Egi = mix( Egi, El * clamp( r1 / max( r0, 1e-5 ), .55, 1.6 ), wLM ); }
+    if ( uTan < .5 ) { float r0 = dot( giE( vWP, wg, wg, 1. ), vec3( 1. ) ), r1 = dot( giE( vWP, wg, wn, 1. ), vec3( 1. ) ); El *= clamp( r1 / max( r0, 1e-5 ), .55, 1.6 ); }
+    Egi = mix( Egi, El, wLM ); }
 ` };
 const PLYTKI = `
   float plK = 0., plF = 0.;

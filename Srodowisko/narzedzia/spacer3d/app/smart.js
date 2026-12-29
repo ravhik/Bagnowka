@@ -124,7 +124,7 @@ export function smart(SM, X) {
           for (let i = 0; i < n; i++) v.fromBufferAttribute(z.attributes.position, i).applyMatrix4(m.matrixWorld).toArray(A, i * 3);
           for (const [k, a] of Object.entries(z.attributes)) if (k !== 'position') g.setAttribute(k, a.clone());
           g.setAttribute('position', new THREE.BufferAttribute(A, 3)); g.setIndex(z.index.clone()); g.computeVertexNormals(); g.computeBoundingSphere();
-          for (const d of X.glebia) if (d.userData.wzor === m) { d.userData.wzor = { visible: false, material: m.material }; d.visible = false; }
+          { const q = m.userData.glebia; if (q) q.g.index.array.fill(0, q.i0, q.i0 + q.n); }      // zasłona jest ruchoma, więc nie bierze udziału we wstępnym przebiegu głębi
           m.geometry = g; m.position.set(0, 0, 0); m.quaternion.identity(); m.scale.set(1, 1, 1); m.frustumCulled = false; q.pary.push({ g, A: A.slice() });
         }
         if (!q.pary.length) throw new Error('brak zasłony ' + id);

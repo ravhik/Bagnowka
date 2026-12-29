@@ -7,7 +7,7 @@ import { podepnij } from './swiatlo.js';
 import { skladanie } from './obwody.js';
 
 const skrypt = n => new Promise((ok, zle) => { const s = document.createElement('script'); s.src = `dane/${n}.js`; s.onload = () => { s.remove(); ok(); }; s.onerror = () => zle(new Error(`brak pliku dane/${n}.js (folder „dane” musi leżeć obok pliku HTML)`)); document.head.append(s); });
-const bajty = async n => { await skrypt(n); const s = window.PACZKI[n]; delete window.PACZKI[n]; const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; };
+const bajty = async n => { await skrypt(n); const s = window.PACZKI[n]; delete window.PACZKI[n]; const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u[0] === 31 && u[1] === 139 ? new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()) : u; };
 let lad = null;
 export async function laduj(renderer, lm, zOslonami) {
   const [js, wasm] = await Promise.all([bajty('basis_js'), bajty('basis_wasm')]);
@@ -50,10 +50,11 @@ export function flora(sc, og) {
     wiek(r) { rok = r; ost = null; },
     ustaw(p, q, kier, pol) {
       // pas drzew na horyzoncie: tylko w polu widzenia (nie rzuca cienia, więc reszta nie jest potrzebna)
-      if (!ostK || ostK.dot(kier) < .985 || !ost || ost.p.distanceToSquared(p) > .2) {
+      if (!ostK || ost?.q !== q || ostK.dot(kier) < .985 || !ost || ost.p.distanceToSquared(p) > .2) {
         ostK = kier.clone(); const kd = Math.hypot(kier.x, kier.z), prog = kd < .6 ? -2 : Math.cos(Math.min(3.1, pol + .3));
         for (const g of ['FL', 'FI', 'FK']) if (G[g]) { const W = G[g][10]; for (const w of W) w[2].i.count = 0;
-          POZ[g].forEach((a, j) => { const dx = a[0] - p.x, dz = -a[1] - p.z; if ((dx * kier.x + dz * kier.z) / (Math.hypot(dx, dz) * kd) < prog) return; const l = W[j % W.length][2]; P.set(a[0], a[2] - .02, -a[1]); l.i.setMatrixAt(l.i.count, M.compose(P, Q.setFromAxisAngle(Y, a[3]), S.setScalar(a[4])).multiply(K.copy(l.m))); l.i.setColorAt(l.i.count++, C.setRGB(.93 + lo(j + 1) * .14, .93 + lo(j + 2) * .12, .9 + lo(j + 5) * .14)); });
+          POZ[g].forEach((a, j) => { const dx = a[0] - p.x, dz = -a[1] - p.z; if ((dx * kier.x + dz * kier.z) / (Math.hypot(dx, dz) * kd) < prog || q < 2 && j % 5 > q + 1) return;      // słabsza karta: rzadszy pas drzew
+             const l = W[j % W.length][2]; P.set(a[0], a[2] - .02, -a[1]); l.i.setMatrixAt(l.i.count, M.compose(P, Q.setFromAxisAngle(Y, a[3]), S.setScalar(a[4])).multiply(K.copy(l.m))); l.i.setColorAt(l.i.count++, C.setRGB(.93 + lo(j + 1) * .14, .93 + lo(j + 2) * .12, .9 + lo(j + 5) * .14)); });
           for (const w of W) { const i = w[2].i; i.visible = i.count > 0; i.instanceMatrix.needsUpdate = i.instanceColor.needsUpdate = true; } }
       }
       if (ost && ost.q === q && ost.rok === rok && ost.p.distanceToSquared(p) < .2) return false;
