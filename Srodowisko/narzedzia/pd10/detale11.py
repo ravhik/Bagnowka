@@ -119,7 +119,7 @@ if __name__=='__main__' and os.getenv('PD_DET','all') in ('all','ws'):
     woda()
 
 def wm():
-    m.pr['projekt']['data']='2026-12-28'      # P-318
+    m.pr['projekt']['data']='2026-12-29'      # P-323
     r=rys('IS-11','Wentylacja i odpływy skroplin','1:25')
     r.rzutnia(26,22,614,534,(10100,-10850),25)
     structure(r,25)
@@ -155,7 +155,7 @@ def wm():
         ('03    /    Przestrzeń techniczna','Kanały leżą w wolnej przestrzeni nad jętkami, pod kalenicą. Nie ma ich w skosie ani w wełnie. Droga ze strychu, przekroje i klapa na IS-13. Przejścia przez dach uzgodnić z WK. Nie ciąć elementów więźby.'),
         ('04    /    Centrala','Q600 ERV w 2.07, bez odpływu skroplin. Wywiew sauny w stali do miejsca o potwierdzonej temperaturze. Wymaga zgody producenta centrali. Zweryfikować 505 m³/h przy rzeczywistych oporach, tłumiki, czerpnię i wyrzutnię.'),
         ('05    /    Skrzynki','Cztery zestawy ComfoWell 520 z tłumikami. W strychu WP, NP i WG dla parteru, IS-12. Nad sufitem holu NG dla poddasza, IS-13.'),
-        ('06    /    Split W17','W bruździe SP07 do podłogi 2.05, dalej w ociepleniu do ściany wschodniej przy Y −10025. PVC 32, spadek co najmniej 1 %, wylot nad opaską żwirową. Szczegóły na IS-K2 i IS-K3.'),
+        ('06    /    Split W17','W bruździe SP07 do podłogi siłowni, dalej w ociepleniu do ściany wschodniej przy Y −16110. PVC 32, spadek co najmniej 1 %, wylot nad opaską żwirową. Szczegóły na IS-K2…K5.'),
         ('07    /    Odbiór','Próba wodna odpływu W17, regulacja anemostatów przy zamkniętych drzwiach, odczyt na każdej gałęzi, pomiar hałasu i temperatury pod ławą. Odbiornik skroplin W17 potwierdzić przed montażem.')]:
         y=dodaj(r,649,y,t,b,172)
     assert y>60,y

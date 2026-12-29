@@ -46,7 +46,7 @@
 
 - Podłogówka: [CO-1.07](03_instalacje/CO-1.07_Podlogowka.pdf), pętle CO02.08, CO02.09, rewizja 2. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
 - Woda, kanalizacja i rekuperacja: [IS-1.07 K1](03_instalacje/IS-1.07_K1_Woda_Kanalizacja_Rekuperacja.pdf). Trasy z tego arkusza są nadrzędne.
-- Klimatyzacja: jednostka W2 zostaje nad drzwiami D-1.07 (decyzja inwestora 29.12.2026). Za ścianą wezgłowia, na osobnej płycie w opasce, stoją trzy jednostki zewnętrzne (P-322); nic nie kotwić do elewacji. Arkusze [IS-K1](../../Klimatyzacja/IS-K1_Klimatyzacja_parter.pdf), [IS-K2](../../Klimatyzacja/IS-K2_Klimatyzacja_poddasze.pdf), [IS-K3](../../Klimatyzacja/IS-K3_Klimatyzacja_detale.pdf).
+- Klimatyzacja: jednostka W2 zostaje nad drzwiami D-1.07 (decyzja inwestora 29.12.2026). Za ścianą wezgłowia, na osobnej płycie w opasce, stoją trzy jednostki zewnętrzne (P-322); nic nie kotwić do elewacji. Arkusze [IS-K1](../../Klimatyzacja/IS-K1_Klimatyzacja_parter.pdf), [IS-K2](../../Klimatyzacja/IS-K2_Klimatyzacja_poddasze.pdf), [IS-K3](../../Klimatyzacja/IS-K3_Klimatyzacja_podejscia.pdf), [IS-K4](../../Klimatyzacja/IS-K4_Klimatyzacja_rozwiniecia.pdf), [IS-K5](../../Klimatyzacja/IS-K5_Klimatyzacja_detale.pdf), [IS-K6](../../Klimatyzacja/IS-K6_Klimatyzacja_materialy_i_proby.pdf).
 - Elektryka i Smart Home: [IE-1.07 K1](03_instalacje/IE-1.07_K1_Elektryka_SmartHome.pdf), komplet punktów.
 - Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).
 

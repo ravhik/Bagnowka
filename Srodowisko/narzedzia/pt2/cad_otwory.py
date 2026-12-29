@@ -131,7 +131,7 @@ def kontrola():
 
 # ============================================================ arkusze
 def ark(nr, tytul):
-    r = C.Rys("A1", nr, tytul, "1:50   •   osie w mm od osi 1/A, y ujemne na południe   •   rzędne od ±0,00", "Koordynacja — materiał dla konstruktora", "1:50", C.model(*(("7", "2026-12-29") if nr == "OT-1" else ("6",))), stadium="KOORDYNACJA — DO UZGODNIENIA")
+    r = C.Rys("A1", nr, tytul, "1:50   •   osie w mm od osi 1/A, y ujemne na południe   •   rzędne od ±0,00", "Koordynacja — materiał dla konstruktora", "1:50", C.model(*(("8", "2026-12-29") if nr == "OT-1" else ("6",))), stadium="KOORDYNACJA — DO UZGODNIENIA")
     r.rzutnia(24, 82, 404, 470, (9050, -8800), SC)
     r.polnoc(412, 538, 6)
     r.podzialka(30, 66, SC, 5)

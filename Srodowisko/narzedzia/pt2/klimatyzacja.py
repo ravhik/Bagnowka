@@ -51,12 +51,167 @@ def zyski(k):
     return dict(A=A, wiersze=w, slonce_zal=q * ZALUZJA, slonce=q, razem=s + q * ZALUZJA, bez_zal=s + q, podloga=podl)
 
 
+def luk(pkt, R):
+    """Łamana z łukami: R — promień osi albo lista promieni kolejnych naroży. Łuk skracany, gdy brakuje prostego odcinka."""
+    P = [tuple(map(float, q)) for q in pkt]
+    R = R if isinstance(R, (list, tuple)) else [R] * (len(P) - 2)
+    w = [P[0]]
+    for i in range(1, len(P) - 1):
+        a, b, c = P[i - 1:i + 2]
+        la, lc = math.dist(a, b), math.dist(b, c)
+        u, v = [(a[n] - b[n]) / la for n in (0, 1)], [(c[n] - b[n]) / lc for n in (0, 1)]
+        kat = math.pi - math.acos(max(-1, min(1, u[0] * v[0] + u[1] * v[1])))
+        if kat < .01:
+            w.append(b)
+            continue
+        t = min(R[i - 1] * math.tan(kat / 2), .48 * la if i > 1 else .95 * la, .48 * lc if i < len(P) - 2 else .95 * lc)
+        r = t / math.tan(kat / 2)
+        s = (u[0] + v[0], u[1] + v[1])
+        n = math.hypot(*s)
+        o = [b[m] + s[m] / n * r / math.cos(kat / 2) for m in (0, 1)]
+        a0 = math.atan2(b[1] + u[1] * t - o[1], b[0] + u[0] * t - o[0])
+        d = (math.atan2(b[1] + v[1] * t - o[1], b[0] + v[0] * t - o[0]) - a0 + math.pi) % (2 * math.pi) - math.pi
+        m = max(4, round(abs(d) / .08))
+        w += [(o[0] + r * math.cos(a0 + d * q / m), o[1] + r * math.sin(a0 + d * q / m)) for q in range(m + 1)]
+    return LineString(w + [P[-1]])
+
+
+EL = D["rury"]["elementy"]
+SZER = sum(e["d"] for e in EL) + D["rury"]["odstep"] * (len(EL) - 1)
+_x = -SZER / 2
+ODS = {}                                                    # odsunięcie osi każdego przewodu od osi wiązki, dodatnie na lewo
+for _e in EL:
+    ODS[_e["id"]] = -(_x + _e["d"] / 2)
+    _x += _e["d"] + D["rury"]["odstep"]
+RURY_ZA = {"dol": 15, "gora": 41}                           # osie rur za jednostką nad jej spodem; miejsce 56 × 47 mm
+ODS_BR = {"sygnal": 28, "ciecz": 8.2, "gaz": -19.7}         # lewo od osi bruzdy
+
+
+@lru_cache(None)
+def os_podlogi(k):
+    """Oś wiązki w podłodze z łukami, do pionu w ociepleniu elewacji."""
+    p, l = T[k]["podloga"], D["rury"]["luki"]
+    p = [*p[:-1], (D["elewacja"]["x"], p[-1][1])]
+    R = [l["z_reki"]] * (len(p) - 2)
+    R[-1] = l["przed_sciana"]
+    if k == "W17":
+        R[0] = l["giętarka"]
+    return luk(p, R)
+
+
+def zasilanie_od(k):
+    """Miejsce, w którym kabel zasilający dołącza do wiązki [mm od początku osi podłogi]."""
+    return os_podlogi(k).project(os_podlogi(k).intersection(LineString([(D["zasilanie"]["x"], -9330), (D["zasilanie"]["x"], -17050)])))
+
+
+def przewod(k, i):
+    """Oś pojedynczego przewodu w rzucie podłogi."""
+    g = os_podlogi(k)
+    if i == "zasilanie":
+        from shapely.ops import substring
+        g = substring(g, zasilanie_od(k), g.length)
+    return g.offset_curve(ODS[i])
+
+
+@lru_cache(None)
+def przeszkody(k):
+    """[(od, do, wysokość, nazwa)]: co leży na stropie pod wiązką, wzdłuż jej osi."""
+    import warstwa_podlogi as WP
+    g, w = os_podlogi(k), []
+    for gr, n, r, l in WP.przewody():
+        if gr == "klimatyzacja":
+            continue
+        q = l.buffer(WP.WYM[r][0] / 2, cap_style=2, join_style=2)
+        x = g.buffer(SZER / 2, cap_style=2).intersection(q)
+        for c in getattr(x, "geoms", [x]):
+            if c.area > 50:
+                s = [g.project(Point(v)) for v in c.exterior.coords]
+                w.append((min(s), max(s), WP.WYM[r][1], n))
+    return sorted(w)
+
+
+@lru_cache(None)
+def profil(k, krok=10):
+    """[(s, z)] — oś rury gazowej wzdłuż osi podłogi: leży na stropie, nad kanałami i kablami przechodzi łagodnie (1:4), do otworów podnosi się na ich oś."""
+    g, r = os_podlogi(k), EL[0]["d"] / 2
+    n = int(g.length // krok)
+    S = [i * krok for i in range(n + 1)] + [g.length]
+    h = [0.0] * len(S)
+    P = przeszkody(k)
+    for i, s in enumerate(S):
+        grupy = {}
+        for a, b, w, nz in P:
+            if a - 10 <= s <= b + 10:
+                gr = nz.rsplit(".", 1)[0] if nz[:2] in ("W-", "N-") else "kable"
+                grupy[gr] = max(grupy.get(gr, 0), w)
+        h[i] = sum(grupy.values()) if stos(k, s) else max(grupy.values(), default=0)
+    for o in D["otwory"].values():                              # w otworze oś rury na osi otworu
+        q = g.project(Point(o["xy"]))
+        if o["dla"].split()[0] == k:
+            hw = 90 if o["xy"][0] < 14000 else 120
+            for i, s in enumerate(S):
+                if q - hw <= s <= q + hw or (hw == 120 and s > q):
+                    h[i] = max(h[i], 3060 - 3000 - r)
+    n = len(h)
+    for i in range(1, n):
+        h[i] = max(h[i], h[i - 1] - (S[i] - S[i - 1]) / 4)
+    for i in range(n - 2, -1, -1):
+        h[i] = max(h[i], h[i + 1] - (S[i + 1] - S[i]) / 4)
+    o = 80                                                      # krótkich dołków do 0,8 m nie ma: rura idzie dalej na klinie z EPS
+    g_ = [max(h[max(0, i - o // 2):i + o // 2 + 1]) for i in range(n)]
+    h = [max(v, min(g_[max(0, i - o // 2):i + o // 2 + 1])) for i, v in enumerate(h)]
+    return [(s, 3000 + v + r) for s, v in zip(S, h)]
+
+
+def stos(k, s):
+    """Czy w tym miejscu przewody różnych instalacji leżą jeden na drugim pod wiązką."""
+    import warstwa_podlogi as WP
+    q = os_podlogi(k).interpolate(s).buffer(SZER / 2)
+    w = [(n.rsplit(".", 1)[0], l.buffer(WP.WYM[r][0] / 2, cap_style=2, join_style=2).intersection(q)) for gr, n, r, l in WP.przewody() if gr != "klimatyzacja" and l.distance(q) < 200]
+    return any(a[0] != b[0] and a[1].intersection(b[1]).area > 50 for i, a in enumerate(w) for b in w[i + 1:])
+
+
+def bruzda(k):
+    """Oś rur w ścianie [(wzdłuż ściany, z)] z łukami."""
+    p = T[k]["bruzda"]["pkt"]
+    return luk(p, D["rury"]["luki"]["giętarka"]) if len(p) > 2 else LineString(p)
+
+
+def odcinki(k):
+    """[(odcinek, długość m)] jednej rury: od złącza za jednostką wewnętrzną do zaworu."""
+    m, p, e = D["montaz"], D["petla"], D["elewacja"]
+    pr = profil(k)
+    pod = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pr, pr[1:]))
+    w = [("za jednostką, do złącza", m["lewy"] - 62 + 30), ("bruzda w ścianie", bruzda(k).length)]
+    if "strop" in T[k]:
+        w.append(("przejście przez strop", 200 + EL[0]["d"] / 2))
+    w += [("podłoga poddasza i ściana PZ6", pod), ("pion w ociepleniu elewacji", pr[-1][1] - p["wyjscie_z"]),
+          ("przez elewację do pętli", p["x"] - e["x"]), ("pętla antywibracyjna", math.pi * p["d"]), ("od pętli do zaworu", 420)]
+    return [(n, v / 1000) for n, v in w]
+
+
 def dlugosc(k):
-    """Rura w jedną stronę [m]: bruzda, podłoga, elewacja, podejścia po 0,5 m przy jednostkach."""
-    t = T[k]
-    pion = abs(t["bruzda"]["z"][1] - t["bruzda"]["z"][0]) + (3060 - 2800 if "strop" in t else 0)
-    el = D["elewacja"]
-    return (pion + LineString(t["podloga"]).length + (el["x"] - t["podloga"][-1][0]) + el["z"][1] - el["z"][0] + 1000) / 1000
+    """Rura w jedną stronę [m], razem ze wszystkimi łukami i obejściami."""
+    return sum(v for _, v in odcinki(k))
+
+
+def kabel_zasilajacy(k):
+    """YKY z RPral [m]: wiązka parteru do skrzyżowania, potem razem z rurami."""
+    q = LineString(C.WIAZKI["1.07"][0])
+    c = os_podlogi(k).interpolate(zasilanie_od(k))
+    return (q.length - q.project(c) + os_podlogi(k).length - zasilanie_od(k) + 3060 - 450 + 700) / 1000 + D["zasilanie"]["pion_i_podejscia_m"]
+
+
+def otwor_dzialowy(n):
+    """Zakres x otworu w ścianie działowej SP07 dla wiązki przechodzącej ukosem, z luzem 15 mm."""
+    o = D["przejscia_dzialowe"][n]
+    b = os_podlogi(o["dla"]).buffer(SZER / 2 + 15, cap_style=2).intersection(box(13000, -12817, 17490, -12697)).bounds
+    x = [b[0], b[2]]
+    for a, c, w, nz in przeszkody(o["dla"]):
+        if nz.startswith("W-1.06") and o["h"] > 80:
+            q = [l for l in C.kanaly()["W-1.06"]][0].buffer(76, cap_style=2, join_style=2).intersection(box(15800, -12817, 17490, -12697)).bounds
+            x = [min(x[0], q[0]), max(x[1], q[2])]
+    return math.floor(x[0] / 10) * 10, math.ceil(x[1] / 10) * 10
 
 
 def dopelnienie(k):
@@ -119,6 +274,13 @@ def kontrole_zewn():
     return out
 
 
+def luz_dach():
+    """Od wierzchu W17 do skosu dachu przy prawym końcu jednostki [mm]."""
+    sk = PD.BUD["dach"]
+    x17 = J["W17"]["xy"][0] + 399
+    return sk["kalenica_skrzydla"]["z"] - abs(x17 - sk["kalenica_skrzydla"]["x"]) * sk["spadek"] - sk["grubosc_pion"] - 3230 - J["W17"]["h"] - 149.5
+
+
 def kontrole():
     out = []
     a = lambda n, ok, w: out.append((n, bool(ok), w))
@@ -134,9 +296,7 @@ def kontrole():
     amin = ((max(v["R32_kg"] + dopelnienie(v["dla"]) / 1000 for v in Z.values())) / (2.5 * .307 ** 1.25 * 1.8)) ** 2        # PN-EN IEC 60335-2-40, jednostka ścienna h0 = 1,8 m
     pow_ = min(PD.model(j["kond"]).pomieszczenia()[j["pom"]].area for j in J.values()) / 1e6
     a("Najmniejszy pokój a ilość R32", pow_ >= amin, f"{pow_:.1f} m², potrzeba {amin:.1f} m²")
-    sk = PD.BUD["dach"]
-    x17 = J["W17"]["xy"][0] + 399
-    luz = sk["kalenica_skrzydla"]["z"] - abs(x17 - sk["kalenica_skrzydla"]["x"]) * sk["spadek"] - sk["grubosc_pion"] - 3230 - J["W17"]["h"] - 149.5
+    luz = luz_dach()
     a("W17: do skosu dachu", luz >= 39, f"{luz:.0f} mm, wymagane 39")
     # jednostki wewnętrzne: meble wysokie, drzwi, sufit
     for k, j in J.items():
@@ -150,7 +310,7 @@ def kontrole():
             a(f"{k}: do sufitu", 2800 - j["h"] - j["wym"][2] / 2 >= 39, f"{2800 - j['h'] - j['wym'][2] / 2:.0f} mm, wymagane 39")
     a("W2: nad drzwiami D-1.07", J["W2"]["h"] - 150 >= 2080 + 90, f"spód +{J['W2']['h'] - 150}, otwór drzwi +2080")
     # trasy w podłodze poddasza
-    P = {k: LineString(t["podloga"]) for k, t in T.items()}
+    P = {k: os_podlogi(k) for k in T}
     b = D["rury"]["wiazka"]
     n = list(P)
     d = min(P[u].distance(P[v]) for i, u in enumerate(n) for v in n[i + 1:])
@@ -196,12 +356,39 @@ def kontrole():
             if not x.is_empty and abs(x.centroid.y - o["xy"][1]) + b_ > o["d"] / 2 + 1:
                 zle.append(f"{k} w {n_}")
     a("Wiązki mieszczą się w otworach", not zle, ", ".join(zle) or f"{len(D['otwory'])} otwory")
+    # wykonanie: złącza, śruby, łuki, wysokość w ociepleniu
+    m_ = D["montaz"]
+    zle = [k for k, j in J.items() if abs(abs((T[k]["bruzda"]["xy"][1] - j["xy"][1]) if j["kier"] == "W" else (T[k]["bruzda"]["xy"][0] - j["xy"][0])) - m_["lewy"]) > 2
+           or (T[k]["bruzda"]["xy"][1] < j["xy"][1] if j["kier"] == "W" else T[k]["bruzda"]["xy"][0] > j["xy"][0])]
+    a("Rury dochodzą z lewej, złącza dostępne za jednostką", not zle, ", ".join(zle) or "oś 352 mm w lewo od osi jednostki, wg instrukcji")
+    luz = {}
+    for k, j in J.items():
+        c = j["xy"][1] if j["kier"] == "W" else j["xy"][0]
+        z0 = (3230 if j["kond"] else 0) + j["h"] - j["wym"][2] / 2 + m_["sruby_nad_spodem"]
+        luz[k] = min(bruzda(k).distance(Point(c + q, z0)) for q in (-m_["sruby"], m_["sruby"]))
+    a("Śruby płyty montażowej poza bruzdą", min(luz.values()) >= 70, f"najmniej {min(luz.values()):.0f} mm od osi rur")
+    a("Nadproże D-1.07 pod rurami W2", 2243 - EL[0]["d"] / 2 - D["nadproze_D107"] >= 20, f"góra nadproża najwyżej +{D['nadproze_D107']}, spód rury +{2243 - EL[0]['d'] / 2:.0f}")
+    zmax = {k: max(z for _, z in profil(k)) + EL[0]["d"] / 2 for k in T}
+    a("Rury w ociepleniu, pod jastrychem", max(zmax.values()) <= 3135, ", ".join(f"{k} +{v:.0f}" for k, v in zmax.items()) + ", jastrych od +3140")
+    a("Złącza: miejsce na odchylenie jednostki", min([2800 - J[k]["h"] - 149.5 for k in ("W2", "W3")] + [luz_dach()]) >= m_["od_sufitu_lewe"], f"najmniej {min(2800 - J['W2']['h'] - 149.5, luz_dach()):.0f} mm, wymagane {m_['od_sufitu_lewe']}")
+    q = D["skropliny"]["W3"]                                 # odpływ Ø32 obok rury cieczowej, która za jednostką skręca łukiem R50 w bruzdę
+    y0, z0 = T["W3"]["bruzda"]["xy"][1] + ODS_BR["ciecz"], J["W3"]["h"] - 149.5 + RURY_ZA["dol"]
+    m = math.dist((q["pkt"][0][1], q["z"][0]), (y0 - 50, z0 + 50)) - 50 - EL[1]["d"] / 2 - 16
+    a("Odpływ W3 obok rur za jednostką", m >= 5, f"{m:.0f} mm")
+    q = D["skropliny"]["W2"]
+    m = q["z"][0] - (q["z"][0] - q["z"][1]) * (15400 - q["pkt"][0][0]) / LineString(q["pkt"]).length - 16 - D["nadproze_D107"]
+    a("Odpływ W2 nad nadprożem D-1.07", m >= 3, f"{m:.0f} mm")
+    for n, o in D["przejscia_dzialowe"].items():
+        g = os_podlogi(o["dla"]).intersection(box(13000, -12817, 17490, -12697))
+        s = [os_podlogi(o["dla"]).project(Point(c)) for c in g.coords]
+        h = max(z for v, z in profil(o["dla"]) if min(s) - 40 <= v <= max(s) + 40) + EL[0]["d"] / 2 - 3000
+        a(f"Rury w otworze {n}", h <= o["h"], f"wierzch {h:.0f} mm nad stropem, otwór {o['h']}")
     # skropliny
     s17 = D["skropliny"]["W17"]
     i = 100 * (s17["z"][0] - s17["z"][1]) / LineString(s17["pkt"]).length
     a("Spadek skroplin W17 w podłodze", i >= 1, f"{i:.1f} %, długość {LineString(s17['pkt']).length / 1000:.1f} m")
     g = LineString(s17["pkt"])
-    m = g.distance(P["W17"].intersection(box(14600, -20000, 17730, 0))) - 45 - 16
+    m = g.distance(P["W17"]) - SZER / 2 - 16
     a("Skropliny W17 obok wiązki, bez krzyżowania", m >= 10, f"odstęp {m:.0f} mm")
     zc, zle = s17["z"], []
     for n_, q in kan:                                           # kanał ma 51 mm od stropu, spód rury skroplin musi być wyżej

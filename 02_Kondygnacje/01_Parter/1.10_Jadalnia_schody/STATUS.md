@@ -11,7 +11,7 @@
 
 - Podłogówka: [CO-1.10](03_instalacje/CO-1.10_Podlogowka.pdf), pętle CO01.01, CO01.02, rewizja 3. Rury w jednej warstwie, żadne się nie krzyżują. Ten arkusz jest nadrzędny dla przebiegu rur ogrzewania.
 - Woda, kanalizacja i rekuperacja: [IS-1.10 K1](03_instalacje/IS-1.10_K1_Woda_Kanalizacja_Rekuperacja.pdf). Trasy z tego arkusza są nadrzędne.
-- Klimatyzacja: jednostka W3 na ścianie WC. Arkusze [IS-K1](../../Klimatyzacja/IS-K1_Klimatyzacja_parter.pdf), [IS-K2](../../Klimatyzacja/IS-K2_Klimatyzacja_poddasze.pdf), [IS-K3](../../Klimatyzacja/IS-K3_Klimatyzacja_detale.pdf).
+- Klimatyzacja: jednostka W3 na ścianie WC. Arkusze [IS-K1](../../Klimatyzacja/IS-K1_Klimatyzacja_parter.pdf), [IS-K2](../../Klimatyzacja/IS-K2_Klimatyzacja_poddasze.pdf), [IS-K3](../../Klimatyzacja/IS-K3_Klimatyzacja_podejscia.pdf), [IS-K4](../../Klimatyzacja/IS-K4_Klimatyzacja_rozwiniecia.pdf), [IS-K5](../../Klimatyzacja/IS-K5_Klimatyzacja_detale.pdf), [IS-K6](../../Klimatyzacja/IS-K6_Klimatyzacja_materialy_i_proby.pdf).
 - Elektryka i Smart Home: [IE-1.10 K1](03_instalacje/IE-1.10_K1_Elektryka_SmartHome.pdf), komplet punktów.
 - Wyciąg `wyciag_instalacji.md` pokazuje jeszcze stare długości pętli. Odświeży się przy scaleniu. Zestawienie: [Komplet_instalacji](../../Komplet_instalacji.md).
 

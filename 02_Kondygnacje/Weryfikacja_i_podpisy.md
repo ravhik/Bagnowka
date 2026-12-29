@@ -66,7 +66,7 @@ Obliczenia są sprawdzające i uproszczone. Założono strop wolnopodparty i si�
 | Konstruktor | Otwory w stropie i ścianach, trzpień T-0.2, komin, otwór pod O11 | OT-1, OT-2, IS-S1 | przed stropem i murowaniem |
 | Konstruktor | Obciążenie stropu siłowni, nadciąg, jętki, przejścia przez dach | F-2.06, IS-13 | przed wylewką poddasza |
 | Architekt PB | Okna O1, O8, O9, O11, rezygnacja z O10c i doświetlenie pokoju 2.04, wyrzutnie na dachu | F-1.11, F-2.01, F-2.04, F-2.06 | przed zamówieniem okien |
-| Projektant sanitarny | Ogrzewanie, woda, kanalizacja, wentylacja, klimatyzacja | CO, IS, IS-K1…K3 | przed rurami i wylewką |
+| Projektant sanitarny | Ogrzewanie, woda, kanalizacja, wentylacja, klimatyzacja | CO, IS, IS-K1…K6 | przed rurami i wylewką |
 | Projektant elektryk | Rozdzielnice, obwody, ochrona, strefy mokre, sauna | IE, IE-1.14, tabele T1 i PD10 | przed układaniem kabli |
 | Rzeczoznawca ppoż. | O11, wyłącznik prądu, PV i magazyn energii | F-1.15, F-1.13 | przed zamówieniem okien i PV |
 | Kominiarz | Wkład, komin Ø150, powietrze do spalania | F-1.09_02, OT-1 | przed zamówieniem wkładu |

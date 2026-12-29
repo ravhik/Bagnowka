@@ -151,10 +151,10 @@ kable_zmiany:
   C038: {Od: RPral / IO3 RS-485, Do: RH05, "L [m]": "9", "Zamówić [m]": "11", Obwód: "24 V"}      # P-282: szacunek, trasa jak C034 (MW3)
   C295: {"L [m]": "22", "Zamówić [m]": "25"}      # P-292: SY02 przy pokojach dzieci
   C257: {Do: "BR01"}                              # P-290: bez BR02
-  C328: {Do: "AC-W3", Typ: "YKY 3×2,5", "L [m]": "18", "Zamówić [m]": "20"}      # P-322: długość szacowana
-  C057: {Od: "AC-W2", Typ: "H07RN-F 4G1,5 od AC-W2 + rury Cu w otulinie", "L [m]": "10", "Zamówić [m]": "11"}      # P-322
-  C075: {Od: "AC-W3", Typ: "H07RN-F 4G1,5 od AC-W3 + rury Cu w otulinie", "L [m]": "13", "Zamówić [m]": "14"}      # P-322
-  C183: {Od: "AC-W17", Typ: "H07RN-F 4G1,5 od AC-W17 + rury Cu w otulinie", "L [m]": "12", "Zamówić [m]": "13"}     # P-322
+  C328: {Do: "AC-W3", Typ: "YKY 3×2,5", "L [m]": "21", "Zamówić [m]": "23"}      # P-323: długość z modelu trasy
+  C057: {Od: "AC-W2", Typ: "H07RN-F 4G1,5 od AC-W2 + rury Cu w otulinie", "L [m]": "12", "Zamówić [m]": "13"}      # P-323
+  C075: {Od: "AC-W3", Typ: "H07RN-F 4G1,5 od AC-W3 + rury Cu w otulinie", "L [m]": "15", "Zamówić [m]": "16"}      # P-323
+  C183: {Od: "AC-W17", Typ: "H07RN-F 4G1,5 od AC-W17 + rury Cu w otulinie", "L [m]": "14", "Zamówić [m]": "15"}     # P-323
 kable_nowe:
   C478: U/UTP Cat.6
   C479: U/UTP Cat.6
@@ -182,8 +182,8 @@ kable_nowe:
   C502: U/UTP Cat.6 PE żel                     # P-310: CAM08 1.04, RACK, ok. 32 m
   C503: U/UTP Cat.6 PE żel                     # P-310: CAM09 1.14, RACK, ok. 5 m
   C504: U/UTP Cat.6 PE żel                     # P-310: CAM10 2.02, RACK, ok. 18 m
-  C505: YKY 3×2,5                              # P-322: AC-W2, RPral-Q18, ok. 17 m
-  C506: YKY 3×2,5                              # P-322: AC-W17, RPral-Q19, ok. 20 m
+  C505: YKY 3×2,5                              # P-322: AC-W2, RPral-Q18, ok. 20 m
+  C506: YKY 3×2,5                              # P-322: AC-W17, RPral-Q19, ok. 22 m
 obwody_nowe:                                   # spoza rejestru rev2
   RG-Q43: {Szyna: N, Faza: L3, Odbiór: "Pompa studni ST-P", Zabezp.: RCBO C16, RCD / grupa: RCBO 30 mA A, Kabel: YKY 3×4, "P [kW]": "1,1", zmiana: P-308}
   RPral-Q18: {Szyna: B2, Faza: L2, Odbiór: "Klimatyzacja AC-W2, sypialnia", Zabezp.: RCBO C10, RCD / grupa: RCBO 30 mA A, Kabel: "YKY 3×2,5", "P [kW]": "0,6", zmiana: P-322}

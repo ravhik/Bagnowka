@@ -104,7 +104,7 @@ zgody:
     sprawa: "Klimatyzacja: 2 × Ø100 w stropie, Ø100 w ścianie SP06, 2 × Ø90 i Ø140 w ścianie PZ6"
     kto: "konstruktor; projektant instalacji sanitarnych"
     dlaczego: "Rury czynnika i skropliny jednostek W2, W3 i W17."
-    podstawa: "P-207…P-210, P-322; IS-K2, IS-K3"
+    podstawa: "P-207…P-210, P-322, P-323; IS-K1…K5"
     rekomendacja: "Tuleje osadzić przed betonowaniem i murowaniem"
     alternatywa: "Wiercenie koronowe po zgodzie konstruktora, bez cięcia zbrojenia głównego"
     baza: "osie w klimatyzacja.yaml"

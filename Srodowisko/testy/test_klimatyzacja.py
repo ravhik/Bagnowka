@@ -56,6 +56,31 @@ class TestKlimatyzacja(unittest.TestCase):
         finally:
             o["d"] = stare
 
+    def test_wykrywa_zlacza_w_bruzdzie(self):
+        """P-323: zejście z prawej strony zostawia złącza kielichowe w tynku."""
+        b = K.T["W2"]["bruzda"]
+        stare = b["xy"]
+        try:
+            b["xy"] = [15191, stare[1]]
+            self.assertTrue([q for q in K.kontrole() if not q[1] and "z lewej" in q[0]])
+        finally:
+            b["xy"] = stare
+
+    def test_skropliny_jak_na_arkuszach_poddasza(self):
+        """IS-11, IS-2.05 i IS-2.06 biorą trasę z poddasze.yaml; do P-323 została tam stara."""
+        self.assertEqual(K.C.Y("poddasze.yaml")["skropliny"]["W17"], K.D["skropliny"]["W17"]["pkt"])
+
+    def test_profil(self):
+        """Rury nigdy pod wierzchem stropu ani w kanale, nachylenie najwyżej 1:4, promień łuku co najmniej 3 średnice."""
+        r = K.EL[0]["d"] / 2
+        for k in K.T:
+            p = K.profil(k)
+            self.assertGreaterEqual(min(z for _, z in p) - r, 3000)
+            self.assertLessEqual(max(abs(b[1] - a[1]) / (b[0] - a[0]) for a, b in zip(p, p[1:]) if b[0] - a[0] > 5), .251)
+            for a, b, h, n in K.przeszkody(k):
+                self.assertGreaterEqual(min(z for s, z in p if a <= s <= b) - r, 3000 + h - .1, (k, n))
+        self.assertGreaterEqual(min(K.D["rury"]["luki"].values()), 3 * K.D["rury"]["gaz"])
+
     def test_obwody_w_bazie_elektryki(self):
         """Aparat, faza i kabel jak w klimatyzacja.yaml; przecinek bez cudzysłowu ucina w YAML przekrój 2,5 do 2."""
         e = K.C.yaml.safe_load((K.C.BAZA / "elektryka_sh.yaml").read_text("utf8"))

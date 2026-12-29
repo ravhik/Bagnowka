@@ -12,7 +12,7 @@ from shapely.ops import unary_union
 
 EPS = 140
 # szerokość i wysokość przewodu z otuliną, mm
-WYM = {"kanał 51 × 132": (132, 51), "CO 26 × 3": (58, 46), "ZW 25": (52, 38), "CWU 20": (60, 40), "CYR 16": (48, 36), "DN50": (60, 50), "klimatyzacja": (100, 42), "skropliny DN32": (40, 32), "kable": (120, 25)}
+WYM = {"kanał 51 × 132": (132, 51), "CO 26 × 3": (58, 46), "ZW 25": (52, 38), "CWU 20": (60, 40), "CYR 16": (48, 36), "DN50": (60, 50), "klimatyzacja": (100, 30), "skropliny DN32": (40, 32), "kable": (120, 25)}
 
 
 def _l(p):

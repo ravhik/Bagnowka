@@ -113,7 +113,7 @@ punkty:
     grupa: G
     obwod: z AC-W17
     ster: —
-    kabel: [C183, 'H07RN-F 4G1,5 od AC-W17 + rury Cu w otulinie', '12']
+    kabel: [C183, 'H07RN-F 4G1,5 od AC-W17 + rury Cu w otulinie', '14']
     funkcja: Split na SP07 nad lustrem. Kierownica wzdłuż przejścia. Rury i skropliny według IS-K2.
   N9:
     xyz: [12840, -17200, 2070]

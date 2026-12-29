@@ -75,8 +75,8 @@ lok={
 2:'Wiązka wody od pionu S1 idzie przez zachodnią część progu D-2.02, w izolacji, poniżej rur ogrzewania. Sprawdzić przekrój nad skrzyżowaniem i miejsce przy stopie słupa Sd-1.',
 3:'Sonda TP06* do korekty na X 10480, Y −6660 w rurce wymiennej. Bez grzejnika, W14 to samo gniazdo (P-265). Stelaż WC, podejścia U3, WC3 i W1 idą za ścianką SP11a. Rewizja 300 × 300 pod gresem nad wanną, X 11900, do KS1. Bez chłodzenia podłogi. Sauna na IS-09, przybory i odpływy na IS-10. WP3 to wpust podłogowy DN50 przy kabinie, z zamknięciem mechanicznym przeciw wysychaniu. Włączony do rury natrysku. Posadzka kabiny ze spadkiem do drzwi, posadzka przed kabiną ze spadkiem do wpustu. Woda do natrysku leży na płycie, pod odpływem.',
 4:'W pokoju jest tylko nawiew. Strugę skierować wzdłuż sufitu ku wolnej podłodze, poza twarzą przy biurku C03.',
-5:'W pokoju jest tylko nawiew, na poziomym pasie sufitu obok M02. Strugę skierować do otwartej strefy, nie w stronę poduszki. Nad sufitem biegną dwie rury nawiewu siłowni. Pod posadzką biegną rury klimatyzacji i skropliny W17, trasa na IS-K2. W ich pasie nie kotwić w stropie.',
-6:'Rury nawiewu idą nad sufitem 2.05 i nad pasem sufitu na H 2650. Nawiew poza osią głowy biegacza. Skropliny W17 w podłodze 2.05 do elewacji wschodniej, trasa na IS-K2. T04* to propozycja przesunięcia o 120 mm na wschód.',
+5:'W pokoju jest tylko nawiew, na poziomym pasie sufitu obok M02. Strugę skierować do otwartej strefy, nie w stronę poduszki. Nad sufitem biegną dwie rury nawiewu siłowni. Pod posadzką biegną rury klimatyzacji W2 i W3, trasa na IS-K2. W ich pasie nie kotwić w stropie.',
+6:'Rury nawiewu idą nad sufitem 2.05 i nad pasem sufitu na H 2650. Nawiew poza osią głowy biegacza. Skropliny W17 w podłodze siłowni do elewacji wschodniej, trasa na IS-K2. T04* to propozycja przesunięcia o 120 mm na wschód.',
 7:'Centrala Q600 ERV stoi na ramie przy ścianie zachodniej, przed nią 1 m wolnego. Całą rekuperację zamyka jedna ściana-szafa z drzwiami, serwis na IS-14. Trzy skrzynki ComfoWell 520 z tłumikami i kanały pokazuje IS-12, a drogę kanałów na poddasze IS-13. Rozdzielacz CO03 na SP10 i szafę RP1 pokazuje IS-08. Kanał okapu Ø200 wchodzi z kuchni przez przepust Ø220 i przechodzi pod centralą do tunelu w siedzisku holu. Magistrala CO leży tylko w izolacji podłogi: holem i tuleją pod SP08 przy X 7600. Kanały płaskie parteru schodzą przez posadzkę pod skrzynkami.'}
 def pokoj(i):
     sk=25 if i in (1,6) else 20
@@ -138,5 +138,5 @@ def pokoj(i):
     koniec(r)
 if __name__=='__main__':
     for i in range(1,8):
-        m.pr['projekt']['data']='2026-12-28' if i<4 else '2026-12-26'      # P-318
+        m.pr['projekt']['data']='2026-12-28' if i<4 else '2026-12-29' if i in (5,6) else '2026-12-26'      # P-318, P-323
         if os.getenv('PD_DET','all') in ('all',str(i)):pokoj(i)

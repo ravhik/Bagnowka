@@ -21,27 +21,50 @@ jednostki:                                 # wym: szer., gł., wys.; kier: kieru
   W2:  {pom: "1.07", kond: 0, model: "MSZ-AY25VGK", kW: 2.5, xy: [14860, -10034], h: 2350, kier: S, wym: [798, 245, 299], kabel: C057}
   W3:  {pom: "1.10", kond: 0, model: "MSZ-AY50VGK", kW: 5.0, xy: [11525, -10984], h: 2350, kier: W, wym: [798, 245, 299], kabel: C075}
   W17: {pom: "2.06", kond: 1, model: "MSZ-AY35VGK", kW: 3.5, xy: [14085, -12832], h: 2240, kier: S, wym: [798, 245, 299], kabel: C183}
-rury: {ciecz: 6.35, gaz: 9.52, izolacja: 9, wiazka: 90, promien: 100}      # wiązka: dwie rury w izolacji i kabel 4G1,5 obok siebie
-trasy:                                     # bruzda → izolacja podłogi poddasza (z 3000–3140), ukosem → otwór w PZ6 → pionowo w ociepleniu wprost do swojej jednostki
+# Podejścia z LEWEJ strony jednostek (patrząc na jednostkę): fabryczne końcówki 34–39 cm wychodzą z prawej i biegną w lewo za obudową, więc złącza kielichowe
+# zostają za jednostką, dostępne po jej odchyleniu. Z prawej strony wypadłyby w zamurowanej bruździe (P-323).
+montaz:                                    # OBH932 str. 7: osie otworów Ø65 od osi jednostki i nad jej spodem; płyta montażowa ±284; śruby ±225
+  {lewy: 352, prawy: 331, nad_spodem: 44, skropliny_nad_spodem: 22, plyta: 284, sruby: 225, sruby_nad_spodem: 257, koncowki: {ciecz: 390, gaz: 340}, od_sufitu_lewe: 116}
+zawory:                                    # OBH931 str. 10–11: osie przyłączy od tyłu i od spodu jednostki, kąt wejścia rury od tyłu w górę
+  {od_tylu: 170.5, gaz: 99.5, ciecz: 164.5, kat_gaz: 43, kat_ciecz: 35, stopy: [150, 650], sruby_glebokosc: 314}
+rury:
+  ciecz: 6.35
+  gaz: 9.52
+  izolacja: 9
+  wiazka: 100                              # szerokość pasa w ociepleniu
+  elementy:                                # od lewej, patrząc z kierunkiem do jednostki zewnętrznej; d: średnica zewnętrzna z otuliną
+    - {id: gaz, d: 27.5, cu: 9.52, opis: "gaz, Cu 9,52 × 0,8, izolacja 9 mm"}
+    - {id: ciecz, d: 24.4, cu: 6.35, opis: "ciecz, Cu 6,35 × 0,8, izolacja 9 mm"}
+    - {id: sygnal, d: 11, opis: "kabel między jednostkami H07RN-F 4G1,5"}
+    - {id: zasilanie, d: 25, opis: "zasilanie YKY 3×2,5 w peszlu Ø25"}
+  odstep: 2
+  luki: {giętarka: 60, z_reki: 250, przed_sciana: 150}     # promień osi; najmniej 3 × średnica rury
+  naddatek_m: 0.6                          # po 0,3 m na oba kielichy
+petla: {d: 200, wyjscie_z: 450, x: 18200}  # zwój antywibracyjny przed zaworami, na północ od korpusu
+zasilanie: {wiazka: "kable 1.07", x: 15250, pion_i_podejscia_m: 3.5}      # YKY z RPral biegnie wiązką kabli parteru i dołącza do rur na skrzyżowaniu
+trasy:                                     # bruzda [wzdłuż ściany, z] → strop → ocieplenie podłogi poddasza (z 3000–3140) → otwór w PZ6 → pion w ociepleniu elewacji
   W3:
-    bruzda: {sciana: SW19a, xy: [11600, -11450], z: [2350, 2800]}
-    strop: {xy: [11600, -11450], d: 100}
-    podloga: [[11600, -11450], [11600, -11200], [13760, -11200], [17440, -14960], [17730, -14960]]
+    bruzda: {sciana: SW19a, xy: [11570, -10632], z: [2243, 2800], pkt: [[-10632, 2243], [-10632, 2500], [-11090, 2760], [-11090, 2800]]}
+    strop: {xy: [11585, -11090], d: 100}
+    podloga: [[11570, -11090], [13760, -11090], [17400, -14960], [17730, -14960]]
   W2:
-    bruzda: {sciana: SW17, xy: [15330, -9960], z: [2350, 2800]}
-    strop: {xy: [15330, -9960], d: 100}
-    podloga: [[15330, -9960], [15330, -10100], [15700, -10100], [17440, -13735], [17730, -13735]]
+    bruzda: {sciana: SW17, xy: [14508, -9989], z: [2243, 2800], pkt: [[14508, 2243], [14508, 2800]]}
+    strop: {xy: [14508, -9975], d: 100}
+    podloga: [[14508, -9989], [17400, -13735], [17730, -13735]]
   W17:
-    bruzda: {sciana: SP07, xy: [14560, -12757], z: [3060, 5470]}
-    podloga: [[14560, -12757], [14560, -12925], [14950, -12925], [17440, -16185], [17730, -16185]]
+    bruzda: {sciana: SP07, xy: [13733, -12787], z: [3115, 5364], pkt: [[13733, 5364], [13733, 3115]]}
+    podloga: [[13733, -12787], [13733, -12860], [14200, -12860], [17400, -16185], [17730, -16185]]
 otwory:                                    # do zgody konstruktora; PZ6 tuż nad stropem, spadek 1 % na zewnątrz
   PZ6-A: {xy: [17610, -13735], d: 90, z: 3060, dla: "W2"}
   PZ6-B: {xy: [17610, -14960], d: 90, z: 3060, dla: "W3"}
   PZ6-C: {xy: [17610, -16165], d: 140, z: 3075, dla: "W17 ze skroplinami"}
-  SP06:  {xy: [13550, -11200], d: 100, z: 3060, dla: "W3"}
-przejscia_dzialowe: {SP07: {wym: "200 × 60", z: [3000, 3060], dla: [W2, W3]}}   # ściana nienośna, w pierwszej warstwie bloczków
+  SP06:  {xy: [13550, -11090], d: 100, z: 3060, dla: "W3"}
+przejscia_dzialowe:                        # ściana nienośna SP07, w pierwszej warstwie bloczków; x: zakres otworu wzdłuż ściany, h nad stropem
+  SP07-1: {dla: W3, h: 60}
+  SP07-2: {dla: W2, h: 110}                # wspólny z kanałem W-1.06, rury nad kanałem
+nadproze_D107: 2195                        # najwyższa góra nadproża nad drzwiami D-1.07: belka 115 mm; rury W2 schodzą tuż nad nim
 elewacja: {x: 18030, z: [400, 3060], glebokosc: 60, sciana: 17880}            # pion w ociepleniu 25 cm: 120 mm styropianu od muru, uchwyty z gumą
 skropliny:                                 # grawitacyjnie, bez pompek
-  W2:  {rura: "PVC 32, spadek min. 2 %", pkt: [[15259, -9960], [15540, -9960], [15540, -10060]], z: [2190, 2170], syfon: [15540, -10060, 500], kanal: [[15540, -10060], [16150, -10060]], do: "KA-W pod płytą, DN50, syfon suchy w SW15"}
-  W3:  {rura: "PVC 32", pkt: [[11525, -10640], [11780, -10640]], z: [2190, 2180], syfon: [11780, -10640, 1300], do: "podejście WC2 DN110, syfon suchy w szafce W01 w 1.08"}
-  W17: {rura: "PVC 32, spadek min. 1 %", pkt: [[14640, -12757], [14640, -12850], [14987, -12850], [17477, -16110], [17730, -16110]], z: [3120, 3055], do: "wylot z siatką nad opaską żwirową za AC-W17"}
+  W2:  {rura: "PVC 32, spadek min. 2 %", pkt: [[15191, -9989], [15540, -9989], [15540, -10060]], z: [2222, 2212], syfon: [15540, -10060, 500], kanal: [[15540, -10060], [16150, -10060]], do: "KA-W pod płytą, DN50, syfon suchy w SW15"}
+  W3:  {rura: "PVC 32", pkt: [[11540, -10605], [11780, -10605]], z: [2216, 2209], syfon: [11780, -10605, 1300], do: "podejście WC2 DN110, syfon suchy w szafce W01 w 1.08"}
+  W17: {rura: "PVC 32, spadek min. 1 %", pkt: [[14416, -12787], [14416, -12850], [15006, -12850], [17456, -16110], [17730, -16110]], z: [3120, 3055], do: "wylot z siatką nad opaską żwirową za AC-W17"}
