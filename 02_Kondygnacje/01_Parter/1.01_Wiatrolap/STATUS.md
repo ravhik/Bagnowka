@@ -23,3 +23,7 @@
 - Razem z drzwiami zamówić zamek motoryczny 12 V, przepust kablowy i przewód do czytnika. Czytnik wisi na elewacji po stronie klamki, 15 cm od otworu, 1,2 m nad podłogą, więc otwarte drzwi go nie zasłaniają. Model czytnika do doboru (P-233).
 - Z panelu i telefonu drzwi domu otwierają się tylko po podaniu kodu (P-233).
 - Lampy i czujniki pod sufitem natynkowe, tuby ok. 12 cm. W stropie tylko otwory na kable (P-234). Lampa K1c przesunięta poza tor drzwi loftowych.
+
+## Zmiana · 30.12.2026 (P-334)
+
+- **Ścianka loftowa z drzwiami szklanymi `E06` zlicowana ze ścianą od holu `1.02`/`1.10` (`Y = -8574…-8524` zamiast `-8319…-8269`, przesunięcie o `25,5 cm` na południe):** znika głęboki występ muru `SW10` od strony holu, a bezpieczny zapas przed dużym lustrem `E05` rośnie ze `24 cm` do **`46 cm`**. Odświeżono rzut `F-1.01_1.12_01_Rzut` (PDF + DWG) i model 3D.

@@ -30,10 +30,10 @@ smarthome_pt02:
 - szafa: R-AUT
   modul: R-AUT/PWM2
   typ: boneIO Dimmer LED 8CH
-  zajetosc: CH 5/8 • IN 2/8
-  rez_pct: 37.5
-  cel: OK (≥30%)
-  zakres: 'S3 karnisz CCT (CH1-2), S4 zabudowa TV CCT (CH3-4), S5 wnęka pod kominkiem (CH5, P-287)'
+  zajetosc: CH 6/8 • IN 2/8
+  rez_pct: 25.0
+  cel: OK (wyjścia ≥ 20 %, P-285)
+  zakres: 'S3 karnisz CCT (CH1-2), S4 zabudowa TV CCT (CH3-4), S5 wnęka pod kominkiem (CH5, P-287), S6 pionowy LED kominka za skrzydełkiem GK (CH6, P-334)'
 - szafa: R-AUT
   modul: R-AUT/DIM1
   typ: Shelly Pro Dimmer 2PM
@@ -172,6 +172,7 @@ kable_nowe:
   C505: YKY 3×2,5                              # P-322: AC-W2, RPral-Q18, ok. 20 m
   C506: YKY 3×2,5                              # P-322: AC-W17, RPral-Q19, ok. 22 m
   C507: U/UTP Cat.6                            # P-331: KL10, moduł osłon, R-AUT, ok. 18 m (jak C082)
+  C510: YDYp 3×2,5 (24 V DC)                   # P-334: pionowy LED kominka S6 za skrzydełkiem GK, LZ-S → S6, ok. 5 m
   C508: U/UTP Cat.6                            # P-331: KL25, moduł osłon, R-AUT, ok. 12 m (jak C417)
 obwody_nowe:                                   # spoza rejestru rev2
   RG-Q43: {Szyna: N, Faza: L3, Odbiór: "Pompa studni ST-P", Zabezp.: RCBO C16, RCD / grupa: RCBO 30 mA A, Kabel: YKY 3×4, "P [kW]": "1,1", zmiana: P-308}

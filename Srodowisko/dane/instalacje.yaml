@@ -6,12 +6,12 @@ punkty:
   typ: EL-KL
   pom: '1.10'
   br: sterowanie
-  xy: [11525, -10034]
-  z: 1100
+  xy: [11525, -10070]
+  z: 1315
   rot: 270
   mont: sciana
   par: {klaw: 8, mat: OSP_KASZMIR, moduly: [[0, 71, 4], [0, 0, 4]]}
-  opis: "8 klawiszy przy wejściu z holu, oś 150 mm od naroża, 2 × TP4.01/142 w pionowej ramce TR2 jak KL25. Dół, H 1100, światło: k1 J4 (długo: wszystko wył., dwuklik: J2 stopnie), k2 J1, k3 S1 lampy salonu, k4 LED salonu. Góra, H 1171, osłony: k5/k6 salon N5+N6, k7/k8 jadalnia N7+N8 (długo: wszystkie). TS09 pod dolnym klawiszem"
+  opis: "8 klawiszy na ścianie WC (tapeta Vinylpex Henry) przy zaobleniu R 80 mm obok tabletu HA1, 2 × TP4.01/142 w pionowej ramce TR2 (Y -10070, H +1315/+1386 — wspólny środek +1350 z HA1). Światło: k1 J4 (długo: wszystko wył., dwuklik: J2), k2 J1, k3 S1, k4 LED salonu i kominka (S3–S6). Osłony: k5/k6 N5+N6, k7/k8 N7+N8. TS09 pod dolnym klawiszem"
   rozdz: R-AUT
   obwod: — (SELV 24 V z PS24)
   kabel: C082 + C507
@@ -19,7 +19,7 @@ punkty:
   od: R-AUT
   dl_m: '18'
   ster: "k1→IO1.DI02 + PWM1.IN1 + PWM2.IN3; k2→IO1.DI01; k3→IO1.DI03; k4→PWM2.IN1 + IO1.DI04; k5→IO1.DI18; k6→IO1.DI19; k7→IO1.DI16; k8→IO1.DI17"
-  zrodlo: P-333
+  zrodlo: P-334
 - id: KL24
   typ: EL-KL
   pom: '1.09'
@@ -29,7 +29,7 @@ punkty:
   rot: 90
   mont: sciana
   par: {klaw: 1, mat: OSP_KASZMIR, moduly: [[0, 0, 1]]}
-  opis: "Jeden klawisz TP1.01/142 na SZ4 od salonu, 150 mm od naroża: wszystkie LED salonu S3, S4, S5. Krótko zał./wył., długo ściemnianie, dwuklik Film. TS08 pod klawiszem"
+  opis: "Jeden klawisz TP1.01/142 na SZ4 od salonu, 150 mm od naroża: wszystkie LED salonu i kominka S3, S4, S5, S6. Krótko zał./wył., długo ściemnianie, dwuklik Film. TS08 pod klawiszem"
   rozdz: R-AUT
   obwod: — (SELV 24 V z PS24)
   kabel: C416
@@ -37,7 +37,7 @@ punkty:
   od: R-AUT
   dl_m: '24'
   ster: "k1→PWM2.IN1 + IO1.DI04"
-  zrodlo: P-333
+  zrodlo: P-334
 - id: KL25
   typ: EL-KL
   pom: '1.11'
@@ -180,11 +180,11 @@ punkty:
   typ: EL-GN2
   pom: '1.10'
   br: gniazda
-  xy: [11525, -10984]
+  xy: [11525, -10225]
   z: 300
   rot: 270
   mont: sciana
-  opis: 'Podwójne gniazdo jadalni pod panelem HA1: odkurzacz, laptop, choinka'
+  opis: 'Podwójne gniazdo jadalni wyśrodkowane pod zestawem KL10 + HA1: odkurzacz, laptop, choinka'
   rozdz: R-AUT
   obwod: RA-Q05
   kabel: D-GN92
@@ -192,7 +192,7 @@ punkty:
   od: GN16
   dl_m: '6'
   ster: —
-  zrodlo: P-268
+  zrodlo: P-334
 - id: GN17
   typ: EL-GN1
   pom: '1.10'
@@ -214,11 +214,11 @@ punkty:
   typ: EL-PANEL-8
   pom: '1.10'
   br: gniazda
-  xy: [11525, -10984]
-  z: 1450
+  xy: [11525, -10380]
+  z: 1350
   rot: 270
   mont: sciana
-  opis: "Główny panel Home Assistant 8″ PoE (200 × 125) na ścianie WC od strony jadalni; 230 V w puszce jako rezerwa"
+  opis: "Główny panel Home Assistant 8″ PoE (200 × 125) wpuszczany na płasko na ścianie WC (tapeta Vinylpex Henry) obok klawiszy KL10; 230 V w puszce jako rezerwa"
   rozdz: R-AUT
   obwod: "RA-Q01"
   kabel: "C084 + C448"
@@ -226,7 +226,7 @@ punkty:
   od: R-AUT + RACK
   dl_m: "18"
   ster: —
-  zrodlo: "P-231"
+  zrodlo: "P-334"
 - id: GN18
   typ: EL-GN1
   pom: '1.11'
@@ -453,12 +453,12 @@ punkty:
   typ: EL-CZUJNIK
   pom: '1.10'
   br: hvac
-  xy: [11525, -10034]
-  z: 1100
+  xy: [11525, -10070]
+  z: 1315
   rot: 270
   mont: sciana
   par: {pod_klawiszem: true}
-  opis: "Czujnik temperatury NTC w puszce KL10, za mechanizmem klawisza, niewidoczny (P-333). Dno i boki puszki izolowane, wylot rury uszczelniony, korekta wskazania po pomiarze; LS01.Z2 i Z3"
+  opis: "Czujnik temperatury NTC w dolnej puszce KL10 (H +1315), za mechanizmem klawisza, niewidoczny (P-333, P-334). Dno i boki puszki izolowane, wylot rury uszczelniony, korekta wskazania po pomiarze; LS01.Z2 i Z3"
   rozdz: LS01
   obwod: — (24 V z LS)
   kabel: C428
@@ -466,7 +466,7 @@ punkty:
   od: LS01
   dl_m: '18'
   ster: "→ LS01 strefy Z2 i Z3 (sterujący)"
-  zrodlo: P-333
+  zrodlo: P-334
 - id: TH03
   typ: EL-CZUJNIK
   pom: '1.11'
@@ -592,11 +592,11 @@ punkty:
   typ: EL-PIR
   pom: '1.10'
   br: sswin
-  xy: [11525, -10034]
-  z: 2400
+  xy: [11525, -10070]
+  z: 2350
   rot: 270
   mont: sciana
-  opis: Czujka PIR/dualna na ścianie WC (pole do sprawdzenia)
+  opis: Czujka PIR/dualna na ścianie WC w osi KL10 i na wysokości W3 (H +2350)
   rozdz: SATEL
   obwod: — (SATEL)
   kabel: C261
@@ -604,7 +604,7 @@ punkty:
   od: SATEL
   dl_m: '16'
   ster: Z25
-  zrodlo: pilotaż
+  zrodlo: P-334
 - id: DET03
   typ: TT-CZUJKA-SUF
   pom: '1.13'
@@ -944,6 +944,21 @@ led:
   opis: 'Dwie linie LED we wnękach płytkiej zabudowy TV Ś8 (D2): górna świeci na ścianę do sufitu, dolna na szafkę RTV; 2 × 300 lm/m; w scenie Film tło za ekranem (bias light)'
   obwod: RA-Q01
   zrodlo: pilotaż
+- id: S6
+  pom: '1.09'
+  rodzaj: profil
+  linie:
+  - - [11552, -11830]
+    - [11552, -11830]
+  z: 1420
+  lm_m: 600
+  cct: 3000 K
+  cri: ≥ 90
+  ster: PWM2.CH6 (przez LZ-S)
+  opis: 'Pionowy ukryty LED 2,70 m za skrzydełkiem GK ściany WC myjący kafelki cofniętego kominka (P-334)'
+  obwod: RA-Q01
+  kabel: C510
+  zrodlo: P-334
 - id: Sp2a
   pom: '1.13'
   rodzaj: profil
@@ -1139,7 +1154,7 @@ napedy:
   przewod: YDYp 4×1,5
   uwagi: 'karnisz; przyciski KL10.k7/k8 i KL25.k7/k8; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s'
 obwody:
-- {id: RA-Q01, board: R-AUT, bus: B1, phase: L1, load: "Oświetlenie 1.09–1.11: S1, J1, Ku4, J4, LZ-S (S3, S4), LZ-J (J2), HA1 (rezerwa)", prot: B10, rcd: RA1 (RCD 4P 40 A typ A 30 mA), cable: "YDYp 3×1,5", p_kw: 0.6}
+- {id: RA-Q01, board: R-AUT, bus: B1, phase: L1, load: "Oświetlenie 1.09–1.11: S1, J1, Ku4, J4, LZ-S (S3, S4, S5, S6), LZ-J (J2), HA1 (rezerwa)", prot: B10, rcd: RA1 (RCD 4P 40 A typ A 30 mA), cable: "YDYp 3×1,5", p_kw: 0.6}
 - {id: RA-Q02, board: R-AUT, bus: B1, phase: L2, load: "Oświetlenie 1.11–1.14: Ku1, Śl1, Sp1, Sp2, PG1", prot: B10, rcd: RA2, cable: "YDYp 3×1,5", p_kw: 0.4}
 - {id: RA-Q03, board: R-AUT, bus: B1, phase: L3, load: "LZ2 — zasilacz LED 24 V grupy A, 150 W (J3, Ku2, Ku3, Ku6) w przedziale R-AUT", prot: B6, rcd: RA3, cable: H07V-K (wewn.), p_kw: 0.15}
 - {id: RA-Q04, board: R-AUT, bus: B1, phase: L3, load: "Gniazda RTV salonu GN14, GN15", prot: B16, rcd: RA2, cable: "YDYp 3×2,5", p_kw: 1.0}
@@ -1165,7 +1180,7 @@ sceny:
 moduly_io:
 - {module: R-AUT/IO1, assign: "DO01 Ku1; DO03 Śl1; DO04 Sp1; DO05 PG1; DO06 Sp2; DO07 DIM1.SW1 (S1); DO09 DIM2.SW1 (J1); DO10 LZ-S 230 V; DO11 LZ-J 230 V; DO12 DIM3.SW1 (J4); DO13 Ku4; DO15 Wietrzenie HV02; DI01 KL10.k2 + KL25.k4; DI02 KL10.k1 + KL25.k3; DI03 KL10.k3; DI04 KL10.k4 + KL24.k1; DI05 KL25.k1 + KL26.k1; DI06 KL26.k2; DI07 MW5; DI08 CZ3; DI09 CZ4 + KL-Sp.k1; DI10 CZ5; DI11 TK01; DI14 KL25.k5; DI15 KL25.k6; DI16 KL10.k7 + KL25.k7; DI17 KL10.k8 + KL25.k8; DI18 KL10.k5; DI19 KL10.k6; DI20 WIATR (WS02); DI21 KT08; DI22 KT09; DO17 N5 ZAŁ; DO18 N5 KIER; DO19 N6 ZAŁ; DO20 N6 KIER; DO21 N7 ZAŁ; DO22 N7 KIER; DO23 N8 ZAŁ; DO24 N8 KIER; DO25 GN30; DO26 GN84; DO27 GN85", used: DI 20 / DO 23, cap: DI 32 / DO 32, free: DI 12 / DO 9, rev2: false}
 - {module: R-AUT/PWM1, assign: "CH1-2 J2 → LZ-J; CH3 J3; CH4 Ku3; CH6 Ku2; CH7 Ku6; IN1 KL10.k1 + KL25.k3; IN3 KL25.k1 + KL26.k1; IN4 MW5; IN5 KL25.k2; IN6 KL26.k2", used: CH 6 / IN 5, cap: CH 8 / IN 8, free: CH 2 / IN 3, rev2: false}
-- {module: R-AUT/PWM2, assign: "CH1-2 S3 → LZ-S; CH3-4 S4 → LZ-S; CH5 S5 kominek → LZ-S; IN1 KL10.k4 + KL24.k1; IN3 KL10.k1 + KL25.k3", used: CH 5 / IN 2, cap: CH 8 / IN 8, free: CH 3 / IN 6, rev2: false}
+- {module: R-AUT/PWM2, assign: "CH1-2 S3 → LZ-S; CH3-4 S4 → LZ-S; CH5 S5 kominek → LZ-S; CH6 S6 pionowy kominek → LZ-S; IN1 KL10.k4 + KL24.k1; IN3 KL10.k1 + KL25.k3", used: CH 6 / IN 2, cap: CH 8 / IN 8, free: CH 2 / IN 6, rev2: false}
 - {module: R-AUT/DIM1, assign: "O1 S1", used: O 1, cap: O 2, free: O 1, rev2: false}
 - {module: R-AUT/DIM2, assign: "O1 J1", used: O 1, cap: O 2, free: O 1, rev2: false}
 - {module: R-AUT/DIM3, assign: "O1 J4", used: O 1, cap: O 2, free: O 1, rev2: false}

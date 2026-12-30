@@ -252,8 +252,7 @@ Styk kontaktronu nie jest wpięty szeregowo w przekaźnik kierunku: przy otwarci
 ## 3. Położenie i korekty na rzutach
 
 {tab(('Punkt', 'Moduł', 'X', 'Y', 'H'), lok)}
-- **Ściana WC, oś 1 przy holu (Y −10034, 150 mm od naroża):** czujka PIR04 H 2400, pod nią KL10 w ramce pionowej, od +{y[4]} do +{y[5]}. Do naroża zostaje {abs(-9884 - y[3])} mm.
-- **Ściana WC, oś 2 klimatyzatora (Y −10984):** W3 H 2350, tablet HA1 H 1450, gniazdo GN92 H 300. Od ramki KL10 do tabletu {abs(-10884 - y[2])} mm.
+- **Ściana WC (tapeta Vinylpex Henry, zaoblenie R 80 mm przy holu, P-334):** przy zaobleniu w osi Y −10070 czujka PIR04 (H 2350) i pionowa ramka KL10 od +{y[4]} do +{y[5]} (do naroża zostaje {abs(-9884 - y[3])} mm, 61 mm prostej ściany od końca łuku). Obok tablet HA1 (Y −10380, H 1350; przerwa {abs(P['HA1'][3] + 100 - y[2])} mm ≥ 100 mm), pod parą gniazdo GN92 (Y −10225, H 300). Klimatyzator W3 bez zmian na osi Y −10984 (H 2350).
 - **KL11 usunięty** razem z kablem C083. Jego funkcje: J1 i osłony jadalni na KL10 i KL25, LED zasłony J3 w Nastroju (KL25.2) i na tablecie.
 - **IE-1.09, KL24:** ta sama oś, jeden klawisz tylko dla LED. Lampy i osłony salonu z KL10 i tabletu.
 - **IE-1.11, KL25:** zostaje na osi X 5790, dochodzi drugi moduł na +1171.

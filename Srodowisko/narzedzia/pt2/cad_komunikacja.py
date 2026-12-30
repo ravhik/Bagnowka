@@ -154,16 +154,16 @@ def plan(r, k):
     r.wielokat(k.layouts['codzien'][0], 'A-NAD')
     r.tekst('STÓŁ 3400 · 5 + 5', table.centroid.coords[0], 2.2, SC, gr=True)
     doors(r, k)
-    # E06 i E13 zgodnie z zatwierdzonym rzutem wiatrołapu w cad_pokoje.py.
+    # E06 i E13 zgodnie z zatwierdzonym rzutem wiatrołapu w cad_pokoje.py (P-334: E06 zlicowane ze ścianą od holu Y=-8574).
     for left, right in ((9900, 9932), (10511, 10543), (11493, 11525)):
-        fill(r, box(left, -8319, right, -8269), WALL, 'A-STOLARKA')
-    r.linia((9932, -8299), (10511, -8299), 'A-STOLARKA', lineweight=35)
-    r.linia((11493, -8319), (11493, -7369), 'A-STOLARKA')
-    r.m.add_arc((11493, -8319), 950, 90, 180, dxfattribs={'layer': 'A-OTWIERANIE'})
+        fill(r, box(left, -8574, right, -8524), WALL, 'A-STOLARKA')
+    r.linia((9932, -8554), (10511, -8554), 'A-STOLARKA', lineweight=35)
+    r.linia((11493, -8524), (11493, -7574), 'A-STOLARKA')
+    r.m.add_arc((11493, -8524), 950, 90, 180, dxfattribs={'layer': 'A-OTWIERANIE'})
     r.wielokat(box(7260, -6445, 8290, -6405), 'A-STOLARKA')
     fill(r, box(11260, -6015, 11495, -4915), MEBLE, 'W-MEBLE')
     r.wielokat(Point(11030, -5625).buffer(220), 'W-MEBLE')
-    r.tekst('E06 loft 1625', (10670, -8160), 2, SC, tlo=True)
+    r.tekst('E06 loft 1625', (10670, -8415), 2, SC, tlo=True)
     for label, pos in [('1.01 Wiatrołap', (10430,-6550)), ('Garaż', (8290,-6200)),
                        ('1.02 Hol', (12000,-8800)), ('1.08 WC', (12900,-10350)),
                        ('1.03 Pralnia', (12950,-7810)), ('1.04 Gabinet', (14770,-7250)),

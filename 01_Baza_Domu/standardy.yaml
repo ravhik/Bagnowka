@@ -104,7 +104,7 @@ zasady_stale:
 - 'Montaż czujnika: zaślepka ze szczelinami, element pomiarowy przy zaślepce, puszka izolowana od muru, peszel uszczelniony od strony kabla, bez 230 V w puszce. Po montażu porównać każdy czujnik z termometrem wzorcowym na środku pokoju i wpisać korektę.'
 - 'Salon, jadalnia i kuchnia to jedna przestrzeń: wspólna nastawa, strefy LS01.Z1–Z3 sterowane średnią z TS08 i TS09. Gdy jeden czujnik zawiedzie, działa drugi. Liczy to program boneIO (P-283).'
 - 'Taśmy LED wyłącznie w zatwierdzonych strefach: karnisze, zabudowy, cokoły, witryna, lustra, panele TV, wnęka kabiny, stopnie,
-  szafy garderób.'
+  szafy garderób, podcięcie pod kominkiem (S5) i ukryty pionowy LED za skrzydełkiem GK przy kominku (S6, P-334).'
 - Telewizory (1.09 i 1.07) bez wnęk, na płytkim panelu dębowym z LED.
 - Kominek narożny w wariancie v3; granica posadzki P1/P2 na y = -13200.
 - Hol 1.02 ma te same panele P3 co 1.04, 1.06 i 1.07, od portalu x = 11525, w linii uskoku sufitu GK i dylatacji jastrychu. W holu leżą dłuższą krawędzią do płytek (P-316).

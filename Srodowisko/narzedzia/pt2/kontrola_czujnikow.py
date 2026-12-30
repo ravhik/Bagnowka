@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[3]
 BAZA = ROOT / '01_Baza_Domu/instalacje/punkty_parter_baza.json'
 POMIAROWE = {'TS02'}                                   # nie sterują ogrzewaniem
 WYJATEK_SCIANA = {'TS08': 'jedyna ściana wewnętrzna salonu (SW18) sąsiaduje z kominkiem i TV; puszka izolowana, korekta po pomiarze'}
-KOMINEK = box(11540, -12613, 12290, -12100)            # wkład z szybą S i W, F-1.09-01
+KOMINEK = box(11670, -12533, 12327, -12073)            # wkład BeF Feel 7 CL zagłębiony 80 mm w zaoblonym kominku (P-334)
 TV = box(13280, -16250, 13445, -13870)
 # strefa, w której punktu nie wolno zasłonić: (prostokąt, z od, z do, co)
 ZASLONIETE = [
@@ -40,10 +40,10 @@ DO_PRZEROBIENIA = {'1.03', '1.04', '1.08'}                      # P-281: tu czuj
 
 
 def w_ramce(xyz, klawisze):
-    """CT-05: klawisze {id: (x, y, z)} z tego samego pokoju."""
+    """CT-05: klawisze {id: (x, y, z)} z tego samego pokoju (H 1100 lub H 1315 przy KL10 obok HA1, P-334)."""
     for n, (x, y, z) in klawisze.items():
         dx, dy = abs(x - xyz[0]), abs(y - xyz[1])
-        if z == xyz[2] == 1100 and (max(dx, dy) < 2 or min(dx, dy) < 2 and abs(max(dx, dy) - MODUL) <= 2):
+        if z == xyz[2] and z in (1100, 1315) and (max(dx, dy) < 2 or min(dx, dy) < 2 and abs(max(dx, dy) - MODUL) <= 2):
             return n
     return None
 
@@ -68,7 +68,7 @@ def sprawdz(P):
         d = lambda opis, reg='CT-03': out.append((k, reg, opis))
         if not 1450 <= z <= 1500 and not w_ramce(a[2:5], {n: p[2:5] for n, p in P.items() if n.startswith('KL') and p[0] == a[0]}):
             d(f'oś {z} mm', 'CT-02')
-        if a[0] not in DO_PRZEROBIENIA and z == 1100 and not any(n.startswith('KL') and p[2:5] == a[2:5] for n, p in P.items()):
+        if a[0] not in DO_PRZEROBIENIA and z in (1100, 1315) and not any(n.startswith('KL') and p[2:5] == a[2:5] for n, p in P.items()):
             d('osobne pole czujnika', 'CT-06')
         if q.distance(zewn) < 60 and k not in WYJATEK_SCIANA:
             d('ściana zewnętrzna', 'CT-01')

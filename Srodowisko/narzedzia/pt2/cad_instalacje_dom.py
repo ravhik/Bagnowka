@@ -52,6 +52,9 @@ for _r in ("IE-1.09", "IE-1.10", "IE-1.11"):      # P-331: klawisze strefy dzien
     DATA_ARK[_r] = "2026-12-29"
 for _r in ("IE-1.09", "IE-1.10", "IE-1.11"):      # P-333: KL11 usunięty, KL24 jeden klawisz, czujniki pod klawiszami, linia lamp, ściana z tabletem
     REW_ARK[_r] = str(int(REW_ARK[_r]) + 1)
+for _r in ("IE-1.09", "IE-1.10"):                 # P-334: ściana z tabletem W8, KL10+HA1 obok siebie, zaoblony kominek, pionowy LED S6 (PWM2.CH6)
+    REW_ARK[_r] = str(int(REW_ARK[_r]) + 1)
+    DATA_ARK[_r] = "2026-12-30"
 STADIUM = "BRAMKA 3 — PROJEKT INSTALACJI — DO UZGODNIEŃ BRANŻOWYCH"
 RZ = (24, 72, 536, 474)                      # rzutnia: x, y, szer., wys. [mm]
 XT, WT = 572, 259                            # kolumna tabel

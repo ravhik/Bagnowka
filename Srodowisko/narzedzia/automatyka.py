@@ -535,7 +535,7 @@ def pwm1(P, sp):
     return pwm(1, sp, t, "LED stopni J2, zasłona J3, cokoły Ku3, półwysep Ku2, kącik kawowy Ku6", (1, 2, 3, 4, 5, 6, 7))
 
 
-LED_SALONU = """    on_multi_click:                          # P-333: jeden klawisz na S3, S4 i S5
+LED_SALONU = """    on_multi_click:                          # P-333, P-334: jeden klawisz na S3, S4, S5 i S6
       - timing: [ON for at most 0.4s, OFF for at least 0.3s]
         then:
           - if:
@@ -544,10 +544,12 @@ LED_SALONU = """    on_multi_click:                          # P-333: jeden klaw
                   - light.is_on: s3
                   - light.is_on: s4
                   - light.is_on: s5
+                  - light.is_on: s6
               then:
                 - light.turn_off: s3
                 - light.turn_off: s4
                 - light.turn_off: s5
+                - light.turn_off: s6
               else:
                 - light.turn_on: s3
                 - light.turn_on: s4
@@ -555,6 +557,7 @@ LED_SALONU = """    on_multi_click:                          # P-333: jeden klaw
         then:                                # Film bez HA: tylko S4 na 10 %; lampy 230 V gasi IO1.DI04
           - light.turn_off: s3
           - light.turn_off: s5
+          - light.turn_off: s6
           - light.turn_on: {id: s4, brightness: 0.1}
       - timing: [ON for at least 0.6s]
         then:
@@ -566,7 +569,7 @@ LED_SALONU = """    on_multi_click:                          # P-333: jeden klaw
                     id: {l}
                     relative_brightness: !lambda "return id(led_gora) ? 0.04f : -0.04f;"
                     transition_length: 80ms
-""" for l in ("s3", "s4", "s5")) + """                - delay: 100ms
+""" for l in ("s3", "s4", "s5", "s6")) + """                - delay: 100ms
           - lambda: id(led_gora) = !id(led_gora);
 """
 
@@ -584,11 +587,11 @@ def pwm2(P, sp):
     gamma_correct: 1.0
     restore_mode: ALWAYS_OFF
 """
-    t = glob("led") + "\nlight:\n" + cw("s3", "S3 — karnisz salonu", 1, 2, 1800, 4000) + cw("s4", "S4 — zabudowa TV", 3, 4, 2700, 6500) + swiatlo("s5", "S5 — wnęka pod kominkiem", "ch5")
-    t = t.replace("    id: s3\n", "    id: s3\n    on_turn_on:                              # S5 zapala się i gaśnie razem z S3 (P-287)\n      - light.turn_on: s5\n    on_turn_off:\n      - light.turn_off: s5\n", 1)
+    t = glob("led") + "\nlight:\n" + cw("s3", "S3 — karnisz salonu", 1, 2, 1800, 4000) + cw("s4", "S4 — zabudowa TV", 3, 4, 2700, 6500) + swiatlo("s5", "S5 — wnęka pod kominkiem", "ch5") + swiatlo("s6", "S6 — pionowy LED kominka", "ch6")
+    t = t.replace("    id: s3\n", "    id: s3\n    on_turn_on:                              # S5 i S6 zapalają się i gasną razem z S3 (P-287, P-334)\n      - light.turn_on: s5\n      - light.turn_on: s6\n    on_turn_off:\n      - light.turn_off: s5\n      - light.turn_off: s6\n", 1)
     t += "\nbinary_sensor:\n" + wej(sp, "M-PWM", 1, "LED salonu — KL10.k4, KL24.k1", "kl_led", LED_SALONU)
-    t += wej(sp, "M-PWM", 3, "J4 — KL10.k1, KL25.k3; przytrzymanie: wszystko wyłącz", "kl_j4", dwuklik_dlugo([], ["light.turn_off: s3", "light.turn_off: s4", "light.turn_off: s5"]))
-    return pwm(2, sp, t, "LED karnisza S3, zabudowy TV S4 (regulacja barwy) i wnęki kominka S5", (1, 2, 3, 4, 5))
+    t += wej(sp, "M-PWM", 3, "J4 — KL10.k1, KL25.k3; przytrzymanie: wszystko wyłącz", "kl_j4", dwuklik_dlugo([], ["light.turn_off: s3", "light.turn_off: s4", "light.turn_off: s5", "light.turn_off: s6"]))
+    return pwm(2, sp, t, "LED karnisza S3, zabudowy TV S4 (regulacja barwy), wnęki kominka S5 i pionowego LED kominka S6", (1, 2, 3, 4, 5, 6))
 
 
 def sceny(m):

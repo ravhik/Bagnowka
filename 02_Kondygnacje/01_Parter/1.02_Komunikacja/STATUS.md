@@ -44,3 +44,12 @@
 - Syrena SY03 schowana nad sufitem, widać tylko białą płytkę perforowaną 180 × 180 (P-292). Autonomiczna czujka dymu na baterię SDA-250 (P-291).
 - Wizualizacje pokazują jeszcze dwa czujniki MW2 i MW6.
 - Światło korytarza trzyma czujnik obecności mikrofalowy MW2; sygnał idzie przez SATEL (P-298).
+
+## Zmiana · 30.12.2026 (P-334)
+
+- **Wejście i południowa ściana holu `1.02` (`SW19c` + `SW17`):**
+  - Zaoblony narożnik muru `SW19a/SW19c` **`R = 80 mm`** na wejściu ze strefy dziennej.
+  - **Tapeta winylowa obiektowa `Vinylpex Henry`** (`450 g/m²`, `B-s1, d0`, odcień ciepły beż/piasek — do potwierdzenia z próbki) w ciągłym pasie wysokości `0,08…2,70 m`: od ściany z tabletem przez zaoblenie `R = 80 mm` i całą południową ścianę holu (wokół drzwi `D-WC` i `D-1.07`) aż do wewnętrznego narożnika przy łazience `1.05` (`X = 15465`).
+  - **Listwa przypodłogowa `Mardom Decor MD018` + giętka `MD018F Flex` (`80 × 13 mm`, $R_{\min} = 80\text{ mm}$)** malowana w ciepłym kaszmirze opasek drzwi i tła tapety — przykrywa `10 mm` dylatacji paneli `P3`, płynnie zawija po łuku `R = 80 mm`; pozostałe listwy holu ujednolicone do wys. `80 mm`.
+  - **Sufit podwieszany GK `+2,70 m`** pozostaje zlicowany z płaszczyzną ściany `X = 11525`, spięty od strony jadalni ciągłą listwą sufitową `100 mm` od zlicowanej ścianki loftowej `E06` (`Y = -8574`) do skrzydełka GK kominka.
+- Odświeżono wizualizację [01_Hol_Widok_Od_Salonu_Dzien.png](02_wnetrze/01_Hol_Widok_Od_Salonu_Dzien.png) oraz rzut [F-1.02](01_funkcja/F-1.02_01_K1_Rzut.pdf) (PDF + DWG).

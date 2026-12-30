@@ -32,18 +32,18 @@ class Czujniki(unittest.TestCase):
         self.assertIn('TS09', {w[0] for w in KC.sprawdz({**P, 'TS09': z})})
 
     def test_ramka_wlacznika(self):
-        """P-281: H 1100 tylko w polu ramki klawiszy; odsunięty albo obniżony czujnik jest błędem."""
+        """P-281 + P-334: H 1100 (lub H 1315 przy KL10 obok HA1) tylko w polu ramki klawiszy; odsunięty czujnik jest błędem."""
         for k in ('TS03', 'TS04', 'TS07', 'TS08', 'TS09'):
-            self.assertEqual(P[k][4], 1100)
+            self.assertEqual(P[k][4], 1315 if k == 'TS09' else 1100)
             z = list(P[k])
             os_ = 3 if k in ('TS08', 'TS09') else 2
             z[os_] -= 40
             self.assertIn((k, 'CT-02'), {w[:2] for w in KC.sprawdz({**P, k: z})}, k)
 
     def test_bez_osobnego_pola(self):
-        """P-333: czujnik obok klawisza zamiast pod nim jest błędem."""
+        """P-333, P-334: czujnik obok klawisza zamiast pod nim jest błędem."""
         z = list(P['TS09'])
-        z[4] = 1100
+        z[4] = 1315
         z[3] -= 71
         self.assertIn(('TS09', 'CT-06'), {w[:2] for w in KC.sprawdz({**P, 'TS09': z})})
 
@@ -56,7 +56,7 @@ class Czujniki(unittest.TestCase):
         self.assertTrue(any('A01' in w[2] for w in KC.sprawdz_poddasze({'2.03': y})))
 
     def test_panele(self):
-        self.assertEqual(P['HA1'][2:5], [11525, -10984, 1450])
+        self.assertEqual(P['HA1'][2:5], [11525, -10380, 1350])
         self.assertFalse({'PN2', 'PN3', 'HA1-R', 'TS10'} & set(P))
         self.assertEqual(json.loads((S / 'dane/punkty_parter_baza.json').read_text(encoding='utf8'))['punkty']['HA1'], P['HA1'])
 

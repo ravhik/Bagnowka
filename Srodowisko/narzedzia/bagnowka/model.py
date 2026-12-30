@@ -286,8 +286,8 @@ class Model:
               pudlo(x0 + wg, kx, y0 + wg, y1, 0, wz, "B1", nazwa="cokół cofnięty"), pudlo(kx, x1, y0 + wg, ky, 0, wz, "B1", nazwa="cokół cofnięty"),
               pudlo(x0, kx, wy1, y1, z0, z1, "Ś1", nazwa="obudowa — tył"), pudlo(wx1, dx0, y0, wy1, z0, z1, "Ś1", nazwa="obudowa"),
               pudlo(dx0, dx1, dy1, wy1, z0, z1, "Ś1", nazwa="obudowa za drewnem"), pudlo(dx1, x1, y0, ky, z0, z1, "Ś1", nazwa="obudowa"), pudlo(dx1, kx, ky, wy1, z0, z1, "Ś1", nazwa="obudowa"),
-              wyciag(pel.difference(kom), p1, self.H, "Ś1", nazwa="obudowa górna", plan=False),
-              wyciag(box(x0 - k["polka"]["wysuniecie"], y0 - k["polka"]["wysuniecie"], x1, y1).difference(kom), p0, p1, "B1", nazwa="półka")]
+              wyciag(pel.difference(kom), z1, self.H, "Ś1", nazwa="obudowa górna", plan=False),
+              wyciag(box(x0 - k["polka"]["wysuniecie"], y0 - k["polka"]["wysuniecie"], x1, y1).difference(kom), p0, p1, "B1", nazwa="ława / parapet przypaleniskowy")]
         sx, sx_z = k["schowek"]["rect"], k["schowek"]["z"][0]
         cz.append(pudlo(sx[0] + 2, sx[2] - 2, y0, y0 + 18, sx_z + 4, z0 - 4, "B1", nazwa="schowek — front na klik", plan=False))
         # wkład: szyby S i W, rama, palenisko, drewno

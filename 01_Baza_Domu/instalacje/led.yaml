@@ -44,6 +44,7 @@ taśmy:                         # punkt: opis, m = długość, W = moc razem, sc
   S3: {gdzie: "salon, karnisz", m: 4.4, W: 42, sciemniany: true, zasilacz: LZ-S}
   S4: {gdzie: "salon, zabudowa TV", m: 4.7, W: 38, sciemniany: true, zasilacz: LZ-S}
   S5: {gdzie: "salon, wnęka pod kominkiem", m: 2.5, W: 15, sciemniany: true, zasilacz: LZ-S}
+  S6: {gdzie: "kominek 1.09/1.10, pionowy LED za skrzydełkiem GK myjący kafelki", m: 2.7, W: 18, sciemniany: true, zasilacz: LZ-S}
   J2: {gdzie: "schody, 15 stopni, świecą równo", m: 15.0, W: 55, sciemniany: true, zasilacz: LZ-J}
   J3: {gdzie: "jadalnia, karnisz", m: 4.0, W: 34, sciemniany: true, zasilacz: LZ2}
   Ku2: {gdzie: "kuchnia, lampa nad ladą", m: 1.4, W: 28, sciemniany: true, zasilacz: LZ2}

@@ -1,5 +1,5 @@
 # r-aut-pwm2.yaml — WYGENEROWANE z Srodowisko/dane (narzedzia/automatyka.py). Nie edytować ręcznie: zmienić dane i wygenerować ponownie.
-# R-AUT/PWM2: LED karnisza S3, zabudowy TV S4 (regulacja barwy) i wnęki kominka S5
+# R-AUT/PWM2: LED karnisza S3, zabudowy TV S4 (regulacja barwy), wnęki kominka S5 i pionowego LED kominka S6
 # Sprzęt: boneIO ESP Dimmer LED gen2 8ch, płytka v0.1; zaciski z boneio-dimmer_gen2_8ch-v0_1.yaml. CH1–CH8 = CHL01–04, CHR01–04.
 # gamma_correct 1.0: poziom w scenie = ułamek strumienia przyjęty w obliczeniach oświetlenia (PN-EN 12464-1).
 substitutions:
@@ -71,6 +71,10 @@ output:
     id: ch5
     pin: GPIO7
     frequency: 1000Hz
+  - platform: ledc
+    id: ch6
+    pin: GPIO6
+    frequency: 1000Hz
 
 globals:
   - id: led_gora
@@ -82,10 +86,12 @@ light:
   - platform: cwww
     name: "S3 — karnisz salonu"
     id: s3
-    on_turn_on:                              # S5 zapala się i gaśnie razem z S3 (P-287)
+    on_turn_on:                              # S5 i S6 zapalają się i gasną razem z S3 (P-287, P-334)
       - light.turn_on: s5
+      - light.turn_on: s6
     on_turn_off:
       - light.turn_off: s5
+      - light.turn_off: s6
     warm_white: ch1
     cold_white: ch2
     warm_white_color_temperature: 1800 K
@@ -112,6 +118,13 @@ light:
     default_transition_length: 1s
     gamma_correct: 1.0
     restore_mode: ALWAYS_OFF
+  - platform: monochromatic
+    name: "S6 — pionowy LED kominka"
+    id: s6
+    output: ch6
+    default_transition_length: 1s
+    gamma_correct: 1.0
+    restore_mode: ALWAYS_OFF
 
 binary_sensor:
   - platform: gpio
@@ -124,7 +137,7 @@ binary_sensor:
         input: true
       inverted: true
     filters: [delayed_on: 20ms, delayed_off: 20ms]
-    on_multi_click:                          # P-333: jeden klawisz na S3, S4 i S5
+    on_multi_click:                          # P-333, P-334: jeden klawisz na S3, S4, S5 i S6
       - timing: [ON for at most 0.4s, OFF for at least 0.3s]
         then:
           - if:
@@ -133,10 +146,12 @@ binary_sensor:
                   - light.is_on: s3
                   - light.is_on: s4
                   - light.is_on: s5
+                  - light.is_on: s6
               then:
                 - light.turn_off: s3
                 - light.turn_off: s4
                 - light.turn_off: s5
+                - light.turn_off: s6
               else:
                 - light.turn_on: s3
                 - light.turn_on: s4
@@ -144,6 +159,7 @@ binary_sensor:
         then:                                # Film bez HA: tylko S4 na 10 %; lampy 230 V gasi IO1.DI04
           - light.turn_off: s3
           - light.turn_off: s5
+          - light.turn_off: s6
           - light.turn_on: {id: s4, brightness: 0.1}
       - timing: [ON for at least 0.6s]
         then:
@@ -161,6 +177,10 @@ binary_sensor:
                     transition_length: 80ms
                 - light.dim_relative:
                     id: s5
+                    relative_brightness: !lambda "return id(led_gora) ? 0.04f : -0.04f;"
+                    transition_length: 80ms
+                - light.dim_relative:
+                    id: s6
                     relative_brightness: !lambda "return id(led_gora) ? 0.04f : -0.04f;"
                     transition_length: 80ms
                 - delay: 100ms
@@ -181,3 +201,4 @@ binary_sensor:
           - light.turn_off: s3
           - light.turn_off: s4
           - light.turn_off: s5
+          - light.turn_off: s6

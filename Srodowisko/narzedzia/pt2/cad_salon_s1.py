@@ -148,7 +148,7 @@ def kominek(d, opis=True, strefa=True):
         d.t((x0+x1)/2, -12330, 'szyba S + W', 1.8)
         q = k['drewno']['rect']
         d.t((q[0]+q[2])/2, (q[1]+q[3])/2, 'Drewno', 1.8, b=True)
-        d.t(12560, -11950, 'Kominek narożny v3, okładzina spiek jasny', 1.8, b=True)
+        d.t(12560, -11950, 'Kominek zaoblony R80, kafelki zellige/kit-kat (P-334)', 1.8, b=True)
 
 
 def karnisz(d, opis=True, zasuniete=False):
@@ -556,14 +556,15 @@ def rozwiniecie():
     panel(r, 336, 386, 'B    Narożnik kominka od strony salonu', 236)
     r.rzutnia(336, 205, 236, 176, (Xb(12485)+200, oz+1290), 20)
     kz = SA.kominek
-    d.fill(box(Xb(11525), oz, Xb(13445), oz+H), SPIEK, 'W-ZABUDOWA', 35)
+    kx0 = kz['zabudowa'][0]
+    d.fill(box(Xb(kx0), oz, Xb(13445), oz+H), SPIEK, 'W-ZABUDOWA', 35)
     d.fill(box(Xb(13445), oz-150, Xb(13645), oz+H+200), MUR, 'A-SCIANA-PRZEKROJ', 35)
     d.fill(box(Xb(11325), oz-150, Xb(13645), oz), MUR, 'A-SCIANA-PRZEKROJ', 35)
     d.fill(box(Xb(11325), oz+H, Xb(13645), oz+H+200), MUR, 'A-SCIANA-PRZEKROJ', 35)
     x0, _, x1, _ = kz['wklad']['rect']
     d.fill(box(Xb(x0), oz+kz['wklad']['z'][0], Xb(x1), oz+kz['wklad']['z'][1]), CIEMNY, 'W-AGD', 25)
     d.fill(box(Xb(x0)+90, oz+kz['wklad']['z'][0]+80, Xb(x1)-90, oz+kz['wklad']['z'][1]-160), OGIEN, 'W-AGD', 13)
-    d.fill(box(Xb(11525)-kz['polka']['wysuniecie'], oz+kz['polka']['z'][0], Xb(13445), oz+kz['polka']['z'][1]), WOOD, 'W-ZABUDOWA', 25)
+    d.fill(box(Xb(kx0)-kz['polka']['wysuniecie'], oz+kz['polka']['z'][0], Xb(13445), oz+kz['polka']['z'][1]), (218, 206, 189), 'W-ZABUDOWA', 25)
     q = kz['drewno']['rect']
     d.fill(box(Xb(q[0]), oz+kz['drewno']['z'][0], Xb(q[2]), oz+kz['drewno']['z'][1]), WOOD, 'W-ZABUDOWA', 18)
     for i in range(3):
@@ -571,20 +572,21 @@ def rozwiniecie():
             d.circ(Xb(q[0])+90+j*140, oz+kz['drewno']['z'][0]+80+i*130, 60, 'W-MEBLE', 13)
     q = kz['schowek']['rect']
     d.poly(box(Xb(q[0]), oz+kz['schowek']['z'][0]+20, Xb(q[2]), oz+kz['schowek']['z'][1]-20), 'W-FRONTY', 25)
-    wn = kz['wneka']                                          # P-287: wnęka przy posadzce z LED S5
-    d.fill(box(Xb(11525), oz, Xb(13445), oz+wn['z'][1]), (222, 217, 206), 'W-ZABUDOWA', 25)
-    d.line((Xb(11525)+30, oz+wn['z'][1]-12), (Xb(13445)-20, oz+wn['z'][1]-12), 'O-LED', 50)
-    d.t(Xb(12150), oz+60, 'wnęka 120 × 120, LED S5', 1.8, tlo=True)
-    d.line((Xb(11525), oz+kz['lawa']['z'][1]), (Xb(13445), oz+kz['lawa']['z'][1]), 'W-ZABUDOWA', 25)
-    d.t(Xb((x0+x1)/2), oz+760, 'wkład 4–7 kW', 1.8, b=True, lay='X-OPISY')
-    d.t(Xb(12720), oz+1220, 'półka dąb +1050', 1.8)
-    d.t(Xb(12720), oz+330, 'drewno', 1.8)
-    d.t(Xb(13240), oz+270, 'schowek', 1.8, 90)
-    d.t(Xb(12485), oz+2200, 'okładzina spiek jasny, płyty wielkoformatowe', 1.8)
+    wn = kz['wneka']                                          # P-287 + P-334: wnęka przy posadzce z LED S5
+    d.fill(box(Xb(kx0), oz, Xb(13445), oz+wn['z'][1]), (222, 217, 206), 'W-ZABUDOWA', 25)
+    d.line((Xb(kx0)+30, oz+wn['z'][1]-12), (Xb(13445)-20, oz+wn['z'][1]-12), 'O-LED', 50)
+    d.t(Xb(12180), oz+60, 'wnęka 120 × 120, LED S5', 1.8, tlo=True)
+    d.line((Xb(kx0)-15, oz+85), (Xb(kx0)-15, oz+2785), 'O-LED', 40)
+    d.t(Xb(kx0)-90, oz+1550, 'LED S6', 1.8, 90, lay='O-LED', b=True)
+    d.t(Xb((x0+x1)/2), oz+760, 'wkład 4–7 kW (zagł. 80)', 1.8, b=True, lay='X-OPISY')
+    d.t(Xb(12520), oz+480, 'ława spiek Ś9 +425 (R90)', 1.8, tlo=True)
+    d.t(Xb(12720), oz+310, 'drewno', 1.8)
+    d.t(Xb(13240), oz+260, 'schowek', 1.8, 90)
+    d.t(Xb(12520), oz+2200, 'płytki pionowe zellige/kit-kat ~24×250, narożnik R80', 1.8)
     d.circ(Xb(13260), oz+2300, 55, 'T-AUTOMATYKA', 25)
     d.t(Xb(13260), oz+2450, 'TK01', 1.8, lay='T-AUTOMATYKA', b=True)
-    d.r.wymiary([Xb(v) for v in (11525, x1, kz['drewno']['rect'][0], kz['drewno']['rect'][2], kz['schowek']['rect'][0], kz['schowek']['rect'][2], 13445)], oz-420, 20, 'x', oz, 'mm')
-    d.r.wymiary([oz+v for v in (0, wn['z'][1], kz['wklad']['z'][0], kz['wklad']['z'][1], kz['polka']['z'][1], H)], Xb(11525)-420, 20, 'y', Xb(11525), 'mm')
+    d.r.wymiary([Xb(v) for v in (kx0, x0, x1, kz['drewno']['rect'][0], kz['drewno']['rect'][2], kz['schowek']['rect'][0], kz['schowek']['rect'][2], 13445)], oz-420, 20, 'x', oz, 'mm')
+    d.r.wymiary([oz+v for v in (0, wn['z'][1], kz['polka']['z'][0], kz['wklad']['z'][0], kz['wklad']['z'][1], H)], Xb(kx0)-420, 20, 'y', Xb(kx0), 'mm')
     # Przekrój C przez szafkę i panel, 1:20
     panel(r, 24, 186, 'C    Przekrój przez szafkę RTV i panel', 150)
     cx = 80000
@@ -617,7 +619,7 @@ def rozwiniecie():
             'S4 za krawędzią panelu. Profile 2 × 2360 skierować na ścianę. Osłonić diody także od strony fotela. Sprawdzić odbicie w blacie i obrazie po zmroku.',
             'Wisząca szafka 2480 × 450 × 330 na +120. Cztery pola po 620. Fornir F2 dąb mat, poziomy rysunek, szuflady push-to-open. Fugi 3, pod blatem 4. Podparcie i kotwy wg obciążeń, pomiar z natury przed produkcją.',
             'Dwie ramki z przepuszczalną tkaniną taupe, zdejmowane od przodu. Otwarty tył, szczelina 25. Przekrój przez amplituner 434 × 339 × 151. Prześwity i chłodzenie zatwierdzić wg DTR sprzętu. Nie zasłaniać wylotów.',
-            'Kominek (P-287): przy posadzce wnęka 120 × 120 od południa i zachodu. LED S5 pod krawędzią świeci na tył wnęki z jasnego spieku, zasilacz LZ-S w szafce RTV. Bryła na cofniętej stalowej ramie, nośność i materiały wg dostawcy wkładu. Powietrze Ø120 z zewnątrz, regulacja dźwignią wkładu.',
+            'Kominek (P-287, P-334): obudowa cofnięta o 65 mm (X=11590) za skrzydełko GK z pionowym LED S6 (PWM2.CH6), narożnik SW zaoblony R=80 mm w pionowych płytkach zellige/kit-kat ~24×250 mm do sufitu. Wkład BeF Feel 7 CL zagłębiony 80 mm w czarnej stalowej wnęce, pod nim niepalna ława ze spieku trawertynowego Ś9 (+395…+425, R=90). Przy posadzce wnęka 120×120 z LED S5 (PWM2.CH5, LZ-S). Powietrze Ø120 z zewnątrz, regulacja dźwignią wkładu.',
             'Kolumny 220 × 330 × 1000. KG1 od kominka, KG2 od O5. Ewentualny subwoofer po próbie odsłuchowej. Przewód RCA i rezerwę zasilania wyprowadzić z szafki po wyborze miejsca.'):
         y = r.pakapit(txt, 190, y, 380, 2.2, inter=1.6)-2.4
     return r

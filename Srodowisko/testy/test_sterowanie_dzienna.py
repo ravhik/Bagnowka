@@ -38,7 +38,7 @@ class Sterowanie(unittest.TestCase):
     def test_pod_panelem(self):
         def f(s, *_):
             for m in s['punkty']['KL10']['moduly']:
-                m['poz'][1] = -10984
+                m['poz'][1] = -10380
         self.blad('SD-04', f)
 
     def test_jeden_kabel(self):
@@ -58,9 +58,10 @@ class Sterowanie(unittest.TestCase):
         self.assertEqual(D.klawisze(S['punkty']['KL24']), {'k1': 'LED'})
 
     def test_sciana_z_tabletem(self):
-        """P-333: dwie osie. Przy holu PIR04 nad KL10, dalej klimatyzator W3, tablet HA1 i gniazdo GN92."""
+        """P-334 (W8): przy zaobleniu R 80 mm PIR04 (H 2350) nad KL10 (H 1315/1386), obok HA1 (H 1350), GN92 pod parą, W3 na osi -10984."""
         self.assertEqual(P['PIR04'][3], P['KL10'][3])
-        self.assertEqual({P[k][3] for k in ('W3', 'HA1', 'GN92')}, {-10984})
+        self.assertEqual(P['W3'][3], -10984)
+        self.assertGreaterEqual(abs(P['KL10'][3] - P['HA1'][3]), 300)
 
     def test_bryla(self):
         self.blad('SD-08', lambda s, p, i, a: next(q for q in i['punkty'] if q['id'] == 'KL25')['par']['moduly'].pop())

@@ -1481,13 +1481,14 @@ meble:
   - '1.01'
   - scianka_loft
   - 9900
-  - -8319
+  - -8574
   - 1625
   - 50
   - 2800
   - N
-  - 'Przeszklona ścianka loftowa do sufitu 162,5×280 cm (czarny mat RAL 9005, profil 32 mm, szprosy 700/1400/2100 mm, szkło
-    ESG Optiwhite): drzwi do sufitu 95×276 cm (119 cm bezpiecznego dębu przed lustrem!) + stała witryna 58,5×276 cm'
+  - 'Przeszklona ścianka loftowa do sufitu 162,5×280 cm (P-334: zlicowana ze ścianą od holu Y=-8574; czarny mat RAL 9005,
+    profil 32 mm, szprosy 700/1400/2100 mm, szkło ESG Optiwhite): drzwi do sufitu 95×276 cm (+46 cm zapasu przed lustrem E05!)
+    + stała witryna 58,5×276 cm'
   - I
   - na wymiar
   R-TECH:
@@ -3464,10 +3465,11 @@ smarthome_pt02:
 - szafa: R-AUT
   modul: R-AUT/PWM2
   typ: boneIO Dimmer LED 8CH
-  zajetosc: CH 5/8 • IN 2/8
-  rez_pct: 37.5
-  cel: OK (≥30%)
-  zakres: S3 karnisz CCT (CH1-2), S4 zabudowa TV CCT (CH3-4), S5 wnęka pod kominkiem (CH5, P-287)
+  zajetosc: CH 6/8 • IN 2/8
+  rez_pct: 25.0
+  cel: OK (wyjścia ≥ 20 %, P-285)
+  zakres: S3 karnisz CCT (CH1-2), S4 zabudowa TV CCT (CH3-4), S5 wnęka pod kominkiem (CH5, P-287), S6 pionowy LED kominka
+    za skrzydełkiem GK (CH6, P-334)
 - szafa: R-AUT
   modul: R-AUT/DIM1
   typ: Shelly Pro Dimmer 2PM

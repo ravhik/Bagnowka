@@ -16,3 +16,10 @@ posadzka:
   - -13185
   opis: Gres rektyfikowany 120×60 mat R10 (P4 F)
 meble: {}
+aranzacja_sciany_wc:
+  # P-334 (30.12.2026, zaakceptowany wariant W8): ściana z tabletem SW19a + zaoblony zagłębiony kominek
+  tapeta: "Vinylpex Henry (450 g/m², B-s1, d0, ciepły beż/piasek), wys. 0,08…2,70 m, ciągła przez łuk R 80 mm aż do rogu przy sypialni w 1.02"
+  zaoblenie_naroznika_mm: 80
+  listwa_sufitowa: "Nowoczesny profil dwuschodkowy 100 mm w kolorze sufitu (+2,70…+2,80 m), odcinek 3,27 mb od ramy E06 (Y=-8574) nad przejściem 1.02 i ścianą SW19a do krawędzi skrzydełka GK (Y=-11844, zwrotka 45°); bez konieczności montażu w pozostałej części otwartej strefy dziennej"
+  listwa_przypodlogowa: "Mardom Decor MD018 + MD018F Flex (80 × 13 mm, R_min=80 mm) w kolorze kaszmiru opasek drzwi / tła tapety; zwrotka 45° na skrzydełku GK przy kominku, łuk R 80 mm w wejściu do 1.02"
+  skrzydelko_gk_kominek: "Przedłużenie ściany SW19a o 50 mm w -Y (Y=-11794…-11844, gr. 22 mm) kryjące pionowy profil LED S6 (3000 K, PWM2.CH6, LZ-S) myjący płytki cofniętego kominka"

@@ -761,14 +761,14 @@
       "1.10",
       "K",
       11525,
-      -10034,
-      1100,
+      -10070,
+      1315,
       "k1→IO1.DI02 + PWM1.IN1 + PWM2.IN3; k2→IO1.DI01; k3→IO1.DI03; k4→PWM2.IN1 + IO1.DI04; k5→IO1.DI18; k6→IO1.DI19; k7→IO1.DI16; k8→IO1.DI17",
       "— (SELV 24 V z PS24)",
       "C082 + C507",
-      "8 klawiszy przy wejściu z holu, oś 150 mm od naroża, 2 × TP4.01/142 w pionowej ramce TR2 jak KL25. Dół, H 1100, światło: k1 J4 (długo: wszystko wył., dwuklik: J2 stopnie), k2 J1, k3 S1 lampy salonu, k4 LED salonu. Góra, H 1171, osłony: k5/k6 salon N5+N6, k7/k8 jadalnia N7+N8 (długo: wszystkie). TS09 pod dolnym klawiszem",
+      "8 klawiszy na ścianie WC (tapeta Vinylpex Henry) przy zaobleniu R 80 mm obok tabletu HA1, 2 × TP4.01/142 w pionowej ramce TR2 (oś Y -10070, H +1315/+1386 — wspólny środek +1350 z HA1). Światło: k1 J4 (długo: wszystko wył., dwuklik: J2), k2 J1, k3 S1, k4 LED salonu i kominka (S3–S6). Osłony: k5/k6 N5+N6, k7/k8 N7+N8. TS09 pod dolnym klawiszem",
       "R-AUT",
-      "P-333",
+      "P-334",
       "styki NO, linie równolegle z KL24 i KL25 na zaciskach R-AUT"
     ],
     "KL24": [
@@ -780,9 +780,9 @@
       "k1→PWM2.IN1 + IO1.DI04",
       "— (SELV 24 V z PS24)",
       "C416",
-      "Jeden klawisz TP1.01/142 na SZ4 od salonu, 150 mm od naroża: wszystkie LED salonu S3, S4, S5. Krótko zał./wył., długo ściemnianie, dwuklik Film. TS08 pod klawiszem",
+      "Jeden klawisz TP1.01/142 na SZ4 od salonu, 150 mm od naroża: wszystkie LED salonu i kominka S3, S4, S5, S6. Krótko zał./wył., długo ściemnianie, dwuklik Film. TS08 pod klawiszem",
       "R-AUT",
-      "P-333",
+      "P-334",
       ""
     ],
     "KL25": [
@@ -1335,14 +1335,14 @@
       "1.10",
       "T",
       11525,
-      -10984,
-      1450,
+      -10380,
+      1350,
       "—",
       "RA-Q01",
       "C084 + C448",
-      "Główny panel Home Assistant 8″ PoE (200 × 125) na ścianie WC od strony jadalni; 230 V w puszce jako rezerwa, w osi klimatyzatora W3",
+      "Główny panel Home Assistant 8″ PoE (200 × 125) wpuszczany na płasko na ścianie WC (tapeta Vinylpex Henry) obok klawiszy KL10 (Y -10380, H +1350, przerwa 165 mm); 230 V w puszce jako rezerwa",
       "R-AUT",
-      "P-333",
+      "P-334",
       "RJ45 PoE; 230 V zakończone w puszce jako rezerwa. Panel z mikrofonem i głośnikiem: obraz i rozmowa z furtką, przycisk otwarcia furtki (P-233). Uzbrajanie i rozbrajanie alarmu z kodem (P-293)"
     ],
     "GN18": [
@@ -2147,15 +2147,15 @@
       "1.10",
       "H",
       11525,
-      -10034,
-      1100,
+      -10070,
+      1315,
       "→ LS01 strefa Z2 (sterujący)",
       "— (24 V z LS)",
       "C428",
-      "Czujnik temperatury NTC w puszce KL10, za mechanizmem klawisza, niewidoczny (P-333). Dno i boki puszki izolowane, wylot rury uszczelniony, korekta wskazania po pomiarze; strefy LS01.Z2 i Z3 (1.10 + 1.11)",
+      "Czujnik temperatury NTC w dolnej puszce KL10 (H +1315), za mechanizmem klawisza, niewidoczny (P-333, P-334). Dno i boki puszki izolowane, wylot rury uszczelniony, korekta wskazania po pomiarze; strefy LS01.Z2 i Z3 (1.10 + 1.11)",
       "LS01",
-      "P-333",
-      "950 mm od klimatyzatora W3 i od panelu HA1. Średnia z TS08"
+      "P-334",
+      "914 mm od klimatyzatora W3, 310 mm od panelu HA1, 2008 mm od cofniętej szyby kominka. Średnia z TS08"
     ],
     "TP01": [
       "1.01",
@@ -2623,14 +2623,14 @@
       "1.10",
       "T",
       11525,
-      -10034,
-      2400,
+      -10070,
+      2350,
       "Z25",
       "— (SATEL)",
       "C261",
-      "Czujka ruchu SATEL GREY Plus (podczerwień i mikrofala) na ścianie WC, w osi klawiszy KL10: drzwi tarasowe HS, kuchnia. Obok klimatyzator W3, dlatego dwa tory detekcji",
+      "Czujka ruchu SATEL GREY Plus (podczerwień i mikrofala) na ścianie WC, w osi klawiszy KL10 (Y -10070) i na wysokości klimatyzatora W3 (H +2350): drzwi tarasowe HS, kuchnia",
       "SATEL",
-      "P-333",
+      "P-334",
       ""
     ],
     "PIR05": [
@@ -3855,15 +3855,15 @@
       "1.10",
       "G",
       11525,
-      -10984,
+      -10225,
       300,
       "—",
       "RA-Q05",
       "D-GN92",
-      "Podwójne gniazdo jadalni pod panelem HA1: odkurzacz, laptop, choinka",
+      "Podwójne gniazdo jadalni wyśrodkowane pod zestawem KL10 + HA1 (Y -10225, H +300): odkurzacz, laptop, choinka",
       "R-AUT",
-      "P-333",
-      "P-268"
+      "P-334",
+      "P-268, P-334"
     ],
     "GN85": [
       "1.09",
@@ -4396,6 +4396,20 @@
       "R-AUT",
       "P-287",
       "Temperaturę wnęki sprawdzić w karcie wkładu przed zakupem profilu; ściemniany ze scenami salonu"
+    ],
+    "S6": [
+      "1.09",
+      "L",
+      11552,
+      -11830,
+      1420,
+      "PWM2.CH6 (przez LZ-S)",
+      "RA-Q01",
+      "C510",
+      "Pionowy ukryty LED 3000 K (2,70 m, 18 W) za skrzydełkiem GK ściany WC myjący kafelki cofniętego kominka; 24 V z zasilacza LZ-S w szafce RTV",
+      "R-AUT",
+      "P-334",
+      "Profil aluminiowy za krawędzią skrzydełka GK (Y -11830, Z 85..2785 mm); sterowany lokalnie z S3–S5 (KL10.k4, KL24.k1) oraz z HA1"
     ]
   },
   "oprawy": {
@@ -5310,6 +5324,18 @@
       "PWM2.CH5 (przez LZ-S)",
       "RA-Q01",
       "Wnęka 12 × 12 cm pod kominkiem, efekt uniesionej bryły (P-287)"
+    ],
+    "S6": [
+      "1.09",
+      "profil",
+      "600 lm/m",
+      "wg DTR",
+      "3000 K",
+      "≥ 90",
+      "IP20",
+      "PWM2.CH6 (przez LZ-S)",
+      "RA-Q01",
+      "Pionowy ukryty profil LED 2,70 m za skrzydełkiem GK ściany WC myjący kafelki kominka (P-334)"
     ]
   }
 }

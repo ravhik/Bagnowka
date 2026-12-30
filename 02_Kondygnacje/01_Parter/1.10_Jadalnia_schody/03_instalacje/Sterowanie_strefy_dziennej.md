@@ -40,12 +40,12 @@ Krótko: do 0,4 s. Długo: od 0,6 s. Dwuklik: dwa krótkie w 0,7 s; krótkie nac
 | KL10 | k1 | lewa góra | J4 komunikacja zał./wył. | WSZYSTKO WYŁ. w 1.09–1.11 | J2 LED stopni zał./wył. (PWM1.CH1–2) | IO1.DI02 + PWM1.IN1 + PWM2.IN3 | IO1.DO12 (R-AUT/IO1), ON/OFF |
 | KL10 | k2 | lewa dół | J1 lampa nad stołem zał./wył. | ściemnianie J1 | scena Kolacja | IO1.DI01 | DIM2.O1 przez IO1.DO09 |
 | KL10 | k3 | prawa góra | S1 lampy salonu zał./wył. | ściemnianie S1 | scena Relaks | IO1.DI03 | DIM1.O1 przez IO1.DO07 |
-| KL10 | k4 | prawa dół | LED salonu S3, S4, S5 zał./wył. | ściemnianie LED salonu | Film: lampy wył., S3 i S5 wył., S4 10 %; osłony salonu zamyka HA | PWM2.IN1 + IO1.DI04 | PWM2.CH1–5 |
+| KL10 | k4 | prawa dół | LED salonu S3, S4, S5, S6 zał./wył. | ściemnianie LED salonu i kominka | Film: lampy wył., S3, S5 i S6 wył., S4 10 %; osłony salonu zamyka HA | PWM2.IN1 + IO1.DI04 | PWM2.CH1–6 |
 | KL10 | k5 | lewa góra | N5 + N6 otwórz, w ruchu stop | N5–N8 otwórz | — | IO1.DI18 | IO1.DO17–20 |
 | KL10 | k6 | lewa dół | N5 + N6 zamknij, w ruchu stop | N5–N8 zamknij | — | IO1.DI19 | IO1.DO17–20 |
 | KL10 | k7 | prawa góra | N7 + N8 otwórz, w ruchu stop | N5–N8 otwórz | — | IO1.DI16 | IO1.DO21–24 |
 | KL10 | k8 | prawa dół | N7 + N8 zamknij, w ruchu stop | N5–N8 zamknij | — | IO1.DI17 | IO1.DO21–24 |
-| KL24 | k1 | cały | LED salonu S3, S4, S5 zał./wył. | ściemnianie LED salonu | Film: lampy wył., S3 i S5 wył., S4 10 %; osłony salonu zamyka HA | PWM2.IN1 + IO1.DI04 | PWM2.CH1–5 |
+| KL24 | k1 | cały | LED salonu S3, S4, S5, S6 zał./wył. | ściemnianie LED salonu i kominka | Film: lampy wył., S3, S5 i S6 wył., S4 10 %; osłony salonu zamyka HA | PWM2.IN1 + IO1.DI04 | PWM2.CH1–6 |
 | KL25 | k1 | lewa góra | Gotowanie: Ku1, Ku4, Ku2 zał./wył. | kuchnia wył. (Ku1–Ku6) | — | IO1.DI05 + PWM1.IN3 | IO1.DO01, DO13; PWM1.CH6 |
 | KL25 | k2 | lewa dół | Nastrój: Ku6, Ku3 30 %, J3 40 %; J1 60 % przez HA | ściemnianie Ku2 | — | PWM1.IN5 | PWM1.CH3, CH4, CH6, CH7 |
 | KL25 | k3 | prawa góra | J4 komunikacja zał./wył. | WSZYSTKO WYŁ. w 1.09–1.11 | J2 LED stopni zał./wył. (PWM1.CH1–2) | IO1.DI02 + PWM1.IN1 + PWM2.IN3 | IO1.DO12 (R-AUT/IO1), ON/OFF |
@@ -81,15 +81,14 @@ Styk kontaktronu nie jest wpięty szeregowo w przekaźnik kierunku: przy otwarci
 
 | Punkt | Moduł | X | Y | H |
 |---|---|---|---|---|
-| KL10 | TP4.01/142 | 11525 | -10034 | 1171 |
-| KL10 | TP4.01/142 | 11525 | -10034 | 1100 |
+| KL10 | TP4.01/142 | 11525 | -10070 | 1386 |
+| KL10 | TP4.01/142 | 11525 | -10070 | 1315 |
 | KL24 | TP1.01/142 | 9275 | -13335 | 1100 |
 | KL25 | TP4.01/142 | 5790 | -9615 | 1171 |
 | KL25 | TP4.01/142 | 5790 | -9615 | 1100 |
 | KL26 | TP2.01/142 | 3200 | -13185 | 1100 |
 
-- **Ściana WC, oś 1 przy holu (Y −10034, 150 mm od naroża):** czujka PIR04 H 2400, pod nią KL10 w ramce pionowej, od +1055 do +1216. Do naroża zostaje 105 mm.
-- **Ściana WC, oś 2 klimatyzatora (Y −10984):** W3 H 2350, tablet HA1 H 1450, gniazdo GN92 H 300. Od ramki KL10 do tabletu 805 mm.
+- **Ściana WC (tapeta Vinylpex Henry, zaoblenie R 80 mm przy holu, P-334):** przy zaobleniu w osi Y −10070 czujka PIR04 (H 2350) i pionowa ramka KL10 od +1270 do +1431 (do naroża zostaje 141 mm, 61 mm prostej ściany od końca łuku). Obok tablet HA1 (Y −10380, H 1350; przerwa 165 mm ≥ 100 mm), pod parą gniazdo GN92 (Y −10225, H 300). Klimatyzator W3 bez zmian na osi Y −10984 (H 2350).
 - **KL11 usunięty** razem z kablem C083. Jego funkcje: J1 i osłony jadalni na KL10 i KL25, LED zasłony J3 w Nastroju (KL25.2) i na tablecie.
 - **IE-1.09, KL24:** ta sama oś, jeden klawisz tylko dla LED. Lampy i osłony salonu z KL10 i tabletu.
 - **IE-1.11, KL25:** zostaje na osi X 5790, dochodzi drugi moduł na +1171.

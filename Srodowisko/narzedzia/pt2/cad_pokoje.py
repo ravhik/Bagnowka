@@ -371,14 +371,14 @@ def _draw_arch_bg_101_112(r, sc, detailed=True, show_led_sw09=True, extend_south
         r.tekst('D-1.15a 92/208 EI30', (7420, -5460), 1.75, sc, 'MR', 'A-STOLARKA', gr=True, tlo=True)
 
     for rx0, rx1 in ((9900, 9932), (10511, 10543), (11493, 11525)):
-        r.wypelnij(box(rx0, -8319, rx1, -8269), (40, 40, 40) if detailed else (120, 120, 120), w='A-STOLARKA')
-        r.wielokat(box(rx0, -8319, rx1, -8269), 'A-STOLARKA', lineweight=30 if detailed else 18)
-    r.linia((9932, -8299), (10511, -8299), 'A-STOLARKA', lineweight=13)
-    r.linia((9932, -8289), (10511, -8289), 'A-STOLARKA', lineweight=13)
-    _draw_door_swing(r, (11493, -8319), 950, 180, 90)
+        r.wypelnij(box(rx0, -8574, rx1, -8524), (40, 40, 40) if detailed else (120, 120, 120), w='A-STOLARKA')
+        r.wielokat(box(rx0, -8574, rx1, -8524), 'A-STOLARKA', lineweight=30 if detailed else 18)
+    r.linia((9932, -8554), (10511, -8554), 'A-STOLARKA', lineweight=13)
+    r.linia((9932, -8544), (10511, -8544), 'A-STOLARKA', lineweight=13)
+    _draw_door_swing(r, (11493, -8524), 950, 180, 90)
     if detailed:
-        r.lam(_arc_pts(11493, -8269, 950, 180, 90, 24), 'K-STREFA', zam=False, linetype='KRESKOWA', lineweight=13)
-        r.tekst('zasięg R=950 (+240 mm)', (11230, -7770), 1.55, sc, 'MC', 'K-STREFA', tlo=True)
+        r.lam(_arc_pts(11493, -8524, 950, 180, 90, 24), 'K-STREFA', zam=False, linetype='KRESKOWA', lineweight=13)
+        r.tekst('zasięg R=950 (+460 mm)', (11230, -8025), 1.55, sc, 'MC', 'K-STREFA', tlo=True)
 
     r.wielokat(box(6860, -6460, 8855, -6435), 'A-NAD', linetype='KRESKOWA', lineweight=13)
     r.wypelnij(box(7260, -6445, 8290, -6405), (225, 220, 212) if detailed else (240, 240, 240), w='W-WYPELNIENIE')

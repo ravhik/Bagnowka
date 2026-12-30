@@ -64,13 +64,14 @@ schody:
   wykonczenie: "stopnice dąb lity 40, podstopnice białe, LED J2 pod noskami, bok: płyta F2"
 
 kominek:
-  zabudowa: [11525, -12613, 13445, -11794]     # x 11,525…13,445; tył = lico ściany WC
-  lawa: {z: [0, 420], wysuniecie: 0}
-  wneka: {z: [0, 120], gl: 120, boki: [S, W]}   # P-287: podcięcie przy posadzce, wrażenie uniesionej bryły; pod krawędzią LED S5; stalowa rama cofnięta za wnękę
-  wklad: {rect: [11525, -12613, 12275, -12043], z: [420, 1050], szyba: [S, W], opis: "wkład narożny 75 × 57 szczelny, 4–6 kW, powietrze Ø120 spod posadzki"}
-  polka: {z: [1050, 1090], wysuniecie: 60, dl: [11525, 13445]}
-  drewno: {rect: [12420, -12613, 13020, -12263], z: [420, 1050], opis: "wnęka na drewno 60 × 63 × 35"}
-  schowek: {rect: [13080, -12613, 13400, -12313], z: [120, 420], opis: "schowek na szczotkę i szufelkę (front na klik)"}
+  zabudowa: [11590, -12613, 13445, -11794]     # P-334: cofnięty o 65 mm (+X) za skrzydełko GK ściany WC z pionowym LED S6; narożnik SW zaoblony R=80 mm, pionowe kafelki zellige/kit-kat ~24×250 mm do sufitu
+  zaoblenie_sw_mm: 80
+  lawa: {z: [0, 425], wysuniecie: 0}
+  wneka: {z: [0, 120], gl: 120, boki: [S, W]}   # P-287 + P-334: podcięcie przy posadzce (ciągłe płytki P1 pod spodem), cofnięty zaoblony cokół i LED S5
+  wklad: {rect: [11670, -12533, 12327, -12073], z: [425, 1050], szyba: [S, W], zaglebienie_mm: 80, opis: "BeF Home Feel 7 CL 657 × 460 szczelny, zagłębiony 80 mm w matowo-czarnej stalowej wnęce (P-334), 4–7 kW, powietrze Ø120 spod posadzki"}
+  polka: {z: [395, 425], wysuniecie: 10, promien_mm: 90, dl: [11590, 13445], mat: "spiek trawertynowy Ś9 (niepalny A1)", opis: "Ława / parapet przypaleniskowy pod zagłębioną szybą (usunięta zdublowana półka dębowa na +1,05 m, P-334)"}
+  drewno: {rect: [12420, -12613, 13020, -12263], z: [425, 1050], opis: "wnęka na drewno 60 × 62,5 × 35 (słupek izolacyjny 93 mm do wkładu)"}
+  schowek: {rect: [13080, -12613, 13400, -12313], z: [120, 395], opis: "schowek na szczotkę i szufelkę (front na klik)"}
   czopuch: {os: [13260, -12049], uwagi: "komin 36 × 50; TK01 nad czopuchem"}
 
 posadzki:

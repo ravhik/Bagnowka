@@ -25,7 +25,7 @@ linie:
   J4:   {we: [IO1.DI02, PWM1.IN1, PWM2.IN3], wy: "IO1.DO12 (R-AUT/IO1), ON/OFF", krotko: "J4 komunikacja zał./wył.", dlugo: "WSZYSTKO WYŁ. w 1.09–1.11", dwuklik: "J2 LED stopni zał./wył. (PWM1.CH1–2)"}
   J1:   {we: [IO1.DI01], wy: "DIM2.O1 przez IO1.DO09", krotko: "J1 lampa nad stołem zał./wył.", dlugo: "ściemnianie J1", dwuklik: "scena Kolacja", ha: true}
   S1:   {we: [IO1.DI03], wy: "DIM1.O1 przez IO1.DO07", krotko: "S1 lampy salonu zał./wył.", dlugo: "ściemnianie S1", dwuklik: "scena Relaks", ha: true}
-  LED:  {we: [PWM2.IN1, IO1.DI04], wy: "PWM2.CH1–5", krotko: "LED salonu S3, S4, S5 zał./wył.", dlugo: "ściemnianie LED salonu", dwuklik: "Film: lampy wył., S3 i S5 wył., S4 10 %; osłony salonu zamyka HA", ha: true}   # P-333
+  LED:  {we: [PWM2.IN1, IO1.DI04], wy: "PWM2.CH1–6", krotko: "LED salonu S3, S4, S5, S6 zał./wył.", dlugo: "ściemnianie LED salonu i kominka", dwuklik: "Film: lampy wył., S3, S5 i S6 wył., S4 10 %; osłony salonu zamyka HA", ha: true}   # P-333, P-334
   GOT:  {we: [IO1.DI05, PWM1.IN3], wy: "IO1.DO01, DO13; PWM1.CH6", krotko: "Gotowanie: Ku1, Ku4, Ku2 zał./wył.", dlugo: "kuchnia wył. (Ku1–Ku6)", dwuklik: "—"}
   NAS:  {we: [PWM1.IN5], wy: "PWM1.CH3, CH4, CH6, CH7", krotko: "Nastrój: Ku6, Ku3 30 %, J3 40 %; J1 60 % przez HA", dlugo: "ściemnianie Ku2", dwuklik: "—", ha: true}
   KWY:  {we: [IO1.DI06, PWM1.IN6], wy: "IO1.DO01, DO13; PWM1.CH4, 6, 7", krotko: "kuchnia wył.", dlugo: "taras i ogród: Kolacja albo wył., kuchnia bez zmian", dwuklik: "—", ha: true}   # P-332
@@ -38,14 +38,14 @@ linie:
 
 # moduły od lewej (ramka pozioma) albo od góry (pionowa), patrząc na ścianę; klawisze: lewa góra, lewa dół, prawa góra, prawa dół
 punkty:
-  KL10:                       # P-333: ramka pionowa jak KL25, oś 150 mm od naroża przy holu; HA1 w osobnej osi, pod klimatyzatorem
+  KL10:                       # P-334 (W8): ściana z tapetą Vinylpex Henry i zaobleniem R 80 mm; KL10 (H +1315/+1386) obok tabletu HA1 (H +1350)
     pom: "1.10"
     ramka: 2
     uklad: pionowa
     pod_klawiszem: TS09
     moduly:
-      - {mech: TP4.01, rola: osłony, poz: [11525, -10034, 1171], klawisze: {k5: OS+, k6: OS-, k7: OJ+, k8: OJ-}}
-      - {mech: TP4.01, rola: światło, poz: [11525, -10034, 1100], klawisze: {k1: J4, k2: J1, k3: S1, k4: LED}}
+      - {mech: TP4.01, rola: osłony, poz: [11525, -10070, 1386], klawisze: {k5: OS+, k6: OS-, k7: OJ+, k8: OJ-}}
+      - {mech: TP4.01, rola: światło, poz: [11525, -10070, 1315], klawisze: {k1: J4, k2: J1, k3: S1, k4: LED}}
     kable: {C082: [k1, k2, k3, k4], C507: [k5, k6, k7, k8]}
   KL24:                       # P-333, decyzja inwestora: w salonie zostaje jeden klawisz, tylko LED; KL11 usunięty
     pom: "1.09"

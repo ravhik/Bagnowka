@@ -2,7 +2,7 @@
 
 > Wygenerowano automatycznie przez `scal_dom.py` z centralnej bazy domu (`01_Baza_Domu/instalacje/`). **Nie edytuj tego pliku ręcznie.**
 
-## 1. Elektryka, oświetlenie i Smart Home (27 punktów)
+## 1. Elektryka, oświetlenie i Smart Home (28 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
 | `AP04` | T | 8800, -14200, 2350 | E | RACK | — / SW-A PoE+ + SPD-ETH; VLAN 10/20/30/50 (trunk) | Punkt dostępowy Wi-Fi PoE, ściana salonu pod pergolą. |
@@ -17,7 +17,7 @@
 | `HD02` | T | 13440, -14450, 1200 | W | lokalnie | — / przepust ekran ↔ szafka RTV | HDMI w demontowalnym panelu do szafki, oddzielnie od GN15. Uzgodnić z uchwytem TV. |
 | `KG1` | T | 13175, -13625, 0 | W | RTV | audio / stereo L | Wylot głośnikowy L (OFC 2×2,5 w peszlu Ø25) |
 | `KG2` | T | 13175, -16485, 0 | W | RTV | audio / stereo P | Wylot głośnikowy P (OFC 2×2,5 w peszlu Ø25) |
-| `KL24` | K | 9275, -13335, 1100 | E | R-AUT | — (SELV 24 V z PS24) / k1→PWM2.IN1 + IO1.DI04 | Jeden klawisz TP1.01/142 na SZ4 od salonu, 150 mm od naroża: wszystkie LED salonu S3, S4, S5. Krótko zał./wył., długo ściemnianie, dwuklik Film. TS08 pod klawiszem |
+| `KL24` | K | 9275, -13335, 1100 | E | R-AUT | — (SELV 24 V z PS24) / k1→PWM2.IN1 + IO1.DI04 | Jeden klawisz TP1.01/142 na SZ4 od salonu, 150 mm od naroża: wszystkie LED salonu i kominka S3, S4, S5, S6. Krótko zał./wył., długo ściemnianie, dwuklik Film. TS08 pod klawiszem |
 | `KT08` | T | 11370, -17450, 2280 | N | SATEL | — (SATEL) / Z08 | Kontaktron, okno salonu |
 | `LAN03` | T | 13445, -15200, 300 | W | RACK | — / SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby) | Dwa porty RTV w strefie serwisowej, poza osią przegrody. |
 | `N5` | K | 12880, -17260, 2300 | N | R-AUT | RA-Q06 / IO1.DO17 ZAŁ / DO18 KIER | Żaluzja fasadowa przeszklenie salonu, 230 V |
@@ -30,6 +30,7 @@
 | `S3` | L | 9280, -17150, 2660 | SUFIT | R-AUT | RA-Q01 / PWM2.CH1-2 (C) | LED w maskownicy karnisza nad przeszkleniem płd. (D1): świecąca zasłona wieczorem; nad sofą sufit gładki (nadciąg Poz-0.1 — brak podciągu do maskowania) |
 | `S4` | L | 13420, -16240, 2030 | W | R-AUT | RA-Q01 / PWM2.CH3-4 (C) | Zasilanie za panelem. Dwa ukryte profile 2360 mm po 300 lm/m na ścianę, góra i dół. Film 10%. |
 | `S5` | L | 12480, -12500, 110 | S | R-AUT | RA-Q01 / PWM2.CH5 (przez LZ-S) | LED we wnęce pod kominkiem, dwa boki 1,8 + 0,7 m, pod krawędzią, świeci na tył wnęki; 24 V z zasilacza LZ-S w szafce RTV |
+| `S6` | L | 11552, -11830, 1420 | S | R-AUT | RA-Q01 / PWM2.CH6 (przez LZ-S) | Pionowy ukryty LED 3000 K (2,70 m, 18 W) za skrzydełkiem GK ściany WC myjący kafelki cofniętego kominka; 24 V z zasilacza LZ-S w szafce RTV |
 | `TK01` | H | 13260, -12299, 2300 | S | R-AUT | — (24 V PS24-RA) / stan → IO1.DI11 | Termostat bimetaliczny NC 24 V przy czopuchu kominka (próg 60 °C): informacja, że w kominku się pali |
 | `TS08` | H | 9275, -13335, 1100 | E | LS01 | — (24 V z LS) / → LS01 strefa Z1 (sterujący) | Czujnik temperatury NTC w puszce KL24, za mechanizmem klawisza, niewidoczny (P-333). Dno i boki puszki izolowane, wylot rury uszczelniony, korekta wskazania po pomiarze; ściana zachodnia salonu; pętle CO01.07 i CO01.08 |
 
