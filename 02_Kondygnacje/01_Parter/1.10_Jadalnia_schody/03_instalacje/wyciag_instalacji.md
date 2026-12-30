@@ -2,7 +2,7 @@
 
 > Wygenerowano automatycznie przez `scal_dom.py` z centralnej bazy domu (`01_Baza_Domu/instalacje/`). **Nie edytuj tego pliku ręcznie.**
 
-## 1. Elektryka, oświetlenie i Smart Home (27 punktów)
+## 1. Elektryka, oświetlenie i Smart Home (26 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
 | `AP01` | T | 10640, -11100, 2800 | SUFIT | RACK | — / SW-A PoE+; VLAN 10/20/30/50 (trunk) | Punkt dostępowy Wi-Fi PoE, jadalnia |
@@ -10,24 +10,23 @@
 | `GN48` | G | 8710, -13635, 600 | N | RG | RG-Q08 / — | Gniazdo tarasowe IP55 z klapką (P4) = TAR na E01 |
 | `GN82` | G | 7338, -9130, 1200 | S | R-AUT | RA-Q05 / — | Ładowarka odkurzacza pionowego w szafie gospodarczej |
 | `GN84` | G | 8820, -13190, 2700 | SUFIT | R-AUT | RA-Q05 / IO1.DO26 | Gniazdo na lampki świąteczne w maskownicy J3, włączane sceną przez przekaźnik 16 A |
-| `GN92` | G | 11525, -10500, 300 | W | R-AUT | RA-Q05 / — | Podwójne gniazdo jadalni pod panelem HA1: odkurzacz, laptop, choinka |
-| `HA1` | T | 11525, -10500, 1450 | W | R-AUT | RA-Q01 / — | Główny panel Home Assistant 8″ PoE (200 × 125) na ścianie WC od strony jadalni; 230 V w puszce jako rezerwa |
+| `GN92` | G | 11525, -10984, 300 | W | R-AUT | RA-Q05 / — | Podwójne gniazdo jadalni pod panelem HA1: odkurzacz, laptop, choinka |
+| `HA1` | T | 11525, -10984, 1450 | W | R-AUT | RA-Q01 / — | Główny panel Home Assistant 8″ PoE (200 × 125) na ścianie WC od strony jadalni; 230 V w puszce jako rezerwa, w osi klimatyzatora W3 |
 | `J1` | L | 8250, -11610, 1650 | N | R-AUT | RA-Q01 / DIM2.O1 (J1) | Płaski klosz Ø 60 z tkaniny nad środkiem stołu; spód 90 cm nad blatem; światło w dół i rozproszone |
 | `J2` | L | 5900, -9078, 2660 | SUFIT | R-AUT | RA-Q01 / PWM1.CH1-2 (C) | LED pod noskami 15 stopni (rev2) |
 | `J3` | L | 5600, -13190, 2660 | SUFIT | R-AUT | RA-Q03 / PWM1.CH3 (A) | LED w maskownicy karnisza (D1, bez sufitu podwieszanego) nad przeszkleniem HS: świecąca zasłona — brak efektu czarnego lustra |
-| `J4a` | L | 7200, -10070, 2800 | SUFIT | R-AUT | RA-Q01 / DIM3.O1 (J4) | Tuba natynkowa, wys. ok. 120 mm. Oś komunikacji, rytm 1,50 m — jeden ciąg z Ku4a i Ku4b |
-| `J4b` | L | 8700, -10070, 2800 | SUFIT | R-AUT | RA-Q01 / DIM3.O1 (J4) | Tuba natynkowa, wys. ok. 120 mm. Oś komunikacji, rytm 1,50 m; między J4a i J4b nawiew 1.10 |
-| `J4c` | L | 10200, -10070, 2800 | SUFIT | R-AUT | RA-Q01 / DIM3.O1 (J4) | Tuba natynkowa, wys. ok. 120 mm. Oś komunikacji, rytm 1,50 m — 0,32 m za pierwszym stopniem: oświetla wejście na schody |
-| `J4d` | L | 10945, -12305, 2800 | SUFIT | R-AUT | RA-Q01 / DIM3.O1 (J4) | Tuba natynkowa, wys. ok. 120 mm. Przejście jadalnia–salon: 0,60 m od ściany WC (11,54); wolna także przy stole rozłożonym do 340 cm (koniec 10,25) |
-| `KL10` | K | 11525, -10136, 1100 | W | R-AUT | — (SELV 24 V z PS24) / k1→IO1.DI02 + PWM1.IN1 + PWM2.IN3; k2→IO1.DI01; k3→IO1.DI03; k4→IO1.DI04; k5→IO1.DI18; k6→IO1.DI19; k7→IO1.DI16; k8→IO1.DI17 | 8 klawiszy przy wejściu z holu, 2 × TP4.01/142 w ramce 3-krotnej z TS09. Światło: k1 J4 (długo: wszystko wył., dwuklik: J2 stopnie), k2 J1, k3 S1, k4 S2. Osłony: k5/k6 salon N5+N6, k7/k8 jadalnia N7+N8 (długo: wszystkie) |
-| `KL11` | K | 9150, -13185, 1100 | W | R-AUT | — (SELV 24 V z PS24) / k1→IO1.DI01; k2→PWM1.IN2; k3→IO1.DI16; k4→IO1.DI17 | 4 klawisze TP4.01/142 na filarku przy tarasie: k1 J1, k2 J3, k3/k4 N7+N8 otwórz / zamknij (długo: wszystkie). 145 mm od zasłony |
+| `J4a` | L | 7200, -10070, 2800 | SUFIT | R-AUT | RA-Q01 / IO1.DO12 (R-AUT/IO1, ON/OFF) | Tuba natynkowa, wys. ok. 120 mm. Oś komunikacji, rytm 1,50 m — jeden ciąg z Ku4a i Ku4b |
+| `J4b` | L | 8700, -10070, 2800 | SUFIT | R-AUT | RA-Q01 / IO1.DO12 (R-AUT/IO1, ON/OFF) | Tuba natynkowa, wys. ok. 120 mm. Oś komunikacji, rytm 1,50 m; między J4a i J4b nawiew 1.10 |
+| `J4c` | L | 10200, -10070, 2800 | SUFIT | R-AUT | RA-Q01 / IO1.DO12 (R-AUT/IO1, ON/OFF) | Tuba natynkowa, wys. ok. 120 mm. Oś komunikacji, rytm 1,50 m — 0,32 m za pierwszym stopniem: oświetla wejście na schody |
+| `J4d` | L | 11120, -12300, 2800 | SUFIT | R-AUT | RA-Q01 / IO1.DO12 (R-AUT/IO1, ON/OFF) | Tuba natynkowa, wys. ok. 120 mm. Przejście jadalnia–salon: pierwsza w linii lamp salonu, 0,40 m od ściany WC; wolna także przy stole rozłożonym do 340 cm (koniec 10,25) |
+| `KL10` | K | 11525, -10034, 1100 | W | R-AUT | — (SELV 24 V z PS24) / k1→IO1.DI02 + PWM1.IN1 + PWM2.IN3; k2→IO1.DI01; k3→IO1.DI03; k4→PWM2.IN1 + IO1.DI04; k5→IO1.DI18; k6→IO1.DI19; k7→IO1.DI16; k8→IO1.DI17 | 8 klawiszy przy wejściu z holu, oś 150 mm od naroża, 2 × TP4.01/142 w pionowej ramce TR2 jak KL25. Dół, H 1100, światło: k1 J4 (długo: wszystko wył., dwuklik: J2 stopnie), k2 J1, k3 S1 lampy salonu, k4 LED salonu. Góra, H 1171, osłony: k5/k6 salon N5+N6, k7/k8 jadalnia N7+N8 (długo: wszystkie). TS09 pod dolnym klawiszem |
 | `KT09` | T | 7240, -13340, 2280 | N | SATEL | — (SATEL) / Z09 | Kontaktron, przeszklenie tarasowe |
 | `MW5` | K | 11180, -9490, 2800 | SUFIT | R-AUT | — (SELV 24 V z PS24) / Z89 → INT-IORS → IO1.DI07 + PWM1.IN4 | Czujnik obecności mikrofalowy 24 GHz Merrytek MSA200D RC, Ø52,5 × 34, widzi także osobę bez ruchu: światło schodów J2 |
 | `N7` | K | 8750, -13140, 2300 | N | R-AUT | RA-Q06 / IO1.DO21 ZAŁ / DO22 KIER | Żaluzja fasadowa przeszklenie jadalni, 230 V |
 | `N8` | K | 5640, -13080, 2300 | E | R-AUT | RA-Q06 / IO1.DO23 ZAŁ / DO24 KIER | Karnisz elektryczny jadalni, napęd nad filarem między półwyspem a oknem, 230 V |
-| `PIR04` | T | 11525, -10120, 2400 | W | SATEL | — (SATEL) / Z25 | Czujka ruchu SATEL GREY Plus (podczerwień i mikrofala) na ścianie WC: drzwi tarasowe HS, kuchnia. Obok klimatyzator W3, dlatego dwa tory detekcji |
+| `PIR04` | T | 11525, -10034, 2400 | W | SATEL | — (SATEL) / Z25 | Czujka ruchu SATEL GREY Plus (podczerwień i mikrofala) na ścianie WC, w osi klawiszy KL10: drzwi tarasowe HS, kuchnia. Obok klimatyzator W3, dlatego dwa tory detekcji |
 | `TP04` | H | 10700, -11630, 0 | W | TS09 | — / → TS09 wejście FS | Czujnik podłogowy NTC (wg termostatu) w rurce osłonowej Ø16 zaślepionej, wymienny |
-| `TS09` | H | 11525, -10029, 1100 | W | LS01 | — (24 V z LS) / → LS01 strefa Z2 (sterujący) | Czujnik temperatury w ramce KL10 za płaską zaślepką ze szczelinami, bez nastawy na miejscu (P-281); strefy LS01.Z2 i Z3 (1.10 + 1.11) |
+| `TS09` | H | 11525, -10034, 1100 | W | LS01 | — (24 V z LS) / → LS01 strefa Z2 (sterujący) | Czujnik temperatury NTC w puszce KL10, za mechanizmem klawisza, niewidoczny (P-333). Dno i boki puszki izolowane, wylot rury uszczelniony, korekta wskazania po pomiarze; strefy LS01.Z2 i Z3 (1.10 + 1.11) |
 | `W19` | G | 6610, -13630, 2500 | N | RG | RG-Q07 / — | Pergola P4 (= PER na E01): puszka IP65 3F |
 | `W3` | G | 11540, -10984, 2350 | W | RPral | z AC-W3 / — | Jedn. wewn. klimatyzacji 1.10 na ścianie WC; rury, kabel 4G1,5 i skropliny według IS-K1 |
 | `ZA04` | T | 7200, -8600, 0 | S | SATEL | — (SATEL) / Z37 | Czujnik zalania za stacją robota; sygnał do odcięcia wody |

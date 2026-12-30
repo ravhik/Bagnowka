@@ -648,13 +648,10 @@ def instalacje_102(M_, pora):
                 walec(f"{nm}_p2", (y + 9.5, z), 2.3, x + 7.5, x + 9.2, M_["tuba_wn"], os_="x", seg=12)
                 walec(f"{nm}_pe", (y, z + 10), 2.2, x + 7.5, x + 13, M_["stal_pvd"], os_="x", seg=12)
 
-    # Standardowe odległości od drzwi / narożnika (12–15,5 cm od ościeża, P-232)
+    # Standardowe odległości od drzwi / narożnika (12–15,5 cm od ościeża, P-232); TS02/PR2/PR28 w ukrytych puszkach podtynkowych (P-333)
     osprzet_sc("KL27", "S", 11675, Y_N,    1100, "klaw")
     osprzet_sc("GN2",  "S", 12470, Y_N,     300, "gn")
     osprzet_sc("GN60", "E", X_WN_W, -7900,  300, "gn")
-    osprzet_sc("PR2",  "N", 14240, Y_S,    1100, "zaslepka")
-    osprzet_sc("TS02", "N", 14240, Y_S,    1500, "ts")
-    osprzet_sc("PR28", "S", 15095, Y_WN_N, 1100, "zaslepka")
 
 
 # ====================================================================== 5. Światło (dzień / wieczór / noc KN-P2)

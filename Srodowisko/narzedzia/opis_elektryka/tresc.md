@@ -204,7 +204,7 @@ Każdy zasilacz ma stałe miejsce. **Nie zabudowywać go bez klapki i dopływu p
 | Moduł | Urządzenia RS-485, w kolejności | Kable | Razem |
 |---|---|---|---|
 | RG/IO2 | licznik LM01, zestaw LS01 | w szafie, C297-M | 11 m |
-| RG/IO1 | czujnik TH03 w salonie | C285 | 23 m |
+| RG/IO1 | czujnik TH03 w skrzynce wywiewu W-1.11 | C285 | ok. 12 m |
 | RPral/IO1 | TH02 w sypialni | C284 | 12 m |
 | RPral/IO2 | TH08 w gabinecie | C475 | 11 m |
 | RPral/IO3 | zestaw LS02, TH01 w pralni, RH05 w łazience 1.05 | C430, C283, C038 | 27 m |
@@ -392,8 +392,8 @@ Dokumentacja producenta po polsku: [ESP 32×10A, montaż](https://boneio.eu/pl/d
 | 1.06 Garderoba | czujnik CZ2: lampy i LED półek razem | RPral |
 | 1.07 Sypialnia | KL8 przy wejściu: światło, LED, osłony; KL6 i KL7 przy łóżku: kinkiet i „Dobranoc” | RPral |
 | 1.08 WC | czujnik MW4; KL9: dzień, wieczór/noc | RPral |
-| 1.09 Salon | KL24, 6 klawiszy, przewody C416 i C509: S1, S2, S3, S4, osłony góra/dół; żaluzja N5 nie zjeżdża przy otwartych drzwiach (KT08) | R-AUT |
-| 1.10 Jadalnia i schody | KL10 przy wejściu z holu, 8 klawiszy: światło jadalni i salonu, wszystko wyłącz (przytrzymanie), osłony całej strefy; KL11 przy tarasie: stół, LED karnisza, osłony; czujnik MW5 dla schodów | R-AUT |
+| 1.09 Salon | KL24, 1 klawisz, przewód C416: całe LED salonu S3, S4, S5; TS08 w puszce pod klawiszem. Lampy salonu S1 i osłony z KL10; żaluzja N5 nie zjeżdża przy otwartych drzwiach (KT08) | R-AUT |
+| 1.10 Jadalnia i schody | KL10 przy wejściu z holu, 8 klawiszy: światło jadalni i salonu, wszystko wyłącz (przytrzymanie), LED salonu, osłony całej strefy; TS09 w dolnej puszce pod klawiszem; czujnik MW5 dla schodów | R-AUT |
 | 1.11 Kuchnia | KL25, 8 klawiszy, ramka pionowa w panelu KB-3: Gotowanie, Nastrój, J4, J1, Wietrzenie, osłony jadalni; KL26 przy tarasie: Gotowanie, wyłącz kuchnię, długo taras i ogród | R-AUT |
 | 1.12 Garderoba wejściowa | czujnik CZ3; KL12: brama garażowa | R-AUT, brama RG |
 | 1.13 Spiżarnia | czujnik CZ4; KL-Sp | R-AUT |
@@ -453,7 +453,7 @@ Centrala **SATEL INTEGRA 128 Plus** w pom. 1.14. Wykonuje i programuje ją insta
 | Brama garażowa | zamknięta | Z21 |
 | Ruch | 1.01 SLIM-PIR; 1.09, 1.10, 1.15 GREY Plus; 1.02 i hol poddasza (dwie) AQUA Ring na suficie | Z22–Z27, Z45 |
 | Dym (TSD-1) | 1.14, hole 1.02 i 2.01, gabinet, sypialnia, trzy pokoje dzieci, salon | Z29, Z47, Z32, Z42, Z56–Z59, Z33 |
-| Czad (DG-1 CO) | salon, nad klawiszami KL24, H 1500 | Z60 |
+| Czad (DG-1 CO) | salon, nad klawiszem KL24, H 1500 | Z60 |
 | Ciepło (TSD-1) | garaż, spiżarnia, kuchnia, strych | Z28, Z30, Z31, Z48 |
 | Zalanie | 1.03, 1.05, 1.08, pod schodami, zlew, 1.14 (dwa), 2.03 | Z34–Z41 |
 | Pozostałe | zawór wody, sabotaże, awaria zasilania | Z49, Z52–Z55 |
@@ -732,10 +732,10 @@ Obowiązkowa, zanim szafa opuści warsztat. Sposób każdej próby i miejsce na 
 
 | Nr | Co sprawdzić | Wynik prawidłowy | Gdy jest inaczej |
 |---|---|---|---|
-| 1 | „Wszystko WYŁ.”: wejścia SW w Shelly w trybie „dim”, skrypt `shelly_wylacz.js`, wbudowany dwuklik wyłączony | lampy S1, S2, J1, J4 zawsze gasną, żadna się nie zapala | nie montować, poprawić tryb wejścia albo skrypt |
+| 1 | „Wszystko WYŁ.”: wejścia SW w Shelly w trybie „dim”, skrypt `shelly_wylacz.js`, wbudowany dwuklik wyłączony | lampy S1, J1, J4 zawsze gasną, żadna się nie zapala | nie montować, poprawić tryb wejścia albo skrypt |
 | 2 | Polaryzacja wspólnego przewodu wejść DI i IN według dostarczonych płytek | ta sama w IO1, PWM1 i PWM2, żyły wspólne na niej podłączone i opisane | przekaźnik sprzęgający |
 | 3 | Jeden styk na kilku modułach: linie J4, Gotowanie i KL26.2 | każdy moduł widzi naciśnięcie, brak fałszywych stanów | przekaźnik 24 V z osobnym stykiem na moduł |
-| 4 | Najmniejszy prąd styku TP4.01 i TP2.01 | prąd wejścia nie mniejszy niż podaje producent | rezystor dociążający albo inny mechanizm, przed zakupem reszty |
+| 4 | Najmniejszy prąd styku TP4.01, TP2.01 i TP1.01 | prąd wejścia nie mniejszy niż podaje producent | rezystor dociążający albo inny mechanizm, przed zakupem reszty |
 
 ## 15. Do rozstrzygnięcia przed realizacją
 
@@ -746,7 +746,7 @@ Obowiązkowa, zanim szafa opuści warsztat. Sposób każdej próby i miejsce na 
 | 3 | Rozstrzygnięte (P-276, P-322): klimatyzacja ma trzy obwody RPral-Q14 C16, Q18 C10 i Q19 C10, kable YKY 3×2,5. Rezerwa szyny RPral spada do 29 %. Zasilanie RPral RG-Q33 ma C32 i YDY 5×10 | projektant sprawdza |
 | 4 | Sauna: nowa moc 6 kW, starsze zestawienie ma 9 kW. Dobrać według wybranego pieca | projektant |
 | 5 | Rozstrzygnięte (P-267): furtka zostaje na RG/IO1.DO11, zawór studnia → zbiornik ma RG/IO1.DO03, pompa deszczówki RG/IO1.DO04, nawadnianie RG/IO2.DO11–16 | elektryk sprawdza |
-| 6 | Rozstrzygnięte (P-279): LED kuchni Ku2, Ku3 i Ku6 na R-AUT/PWM1. Lampa S2 na drugim wyjściu DIM2, bez DIM4 (P-285) | elektryk sprawdza |
+| 6 | Rozstrzygnięte (P-279): LED kuchni Ku2, Ku3 i Ku6 na R-AUT/PWM1. Lampy salonu na jednym wyjściu DIM1 (P-333), bez DIM4 (P-285) | elektryk sprawdza |
 | 7 | Rozstrzygnięte (P-313): UPS szafy IT na ok. 37 min przy 300 W wystarcza, dalej magazyn energii | elektryk sprawdza |
 | 8 | Rozstrzygnięte (P-277): pięć RCBO jednomodułowych w RPral, zajęte 127 ze 182 modułów, wolne 30 % | prefabrykator potwierdza model |
 | 9 | Bilans SATEL policzony z kart (Zestawienia_T1, arkusz 29); potwierdzić prąd ładowania SY01, strefy i tryb nocny | instalator SATEL |

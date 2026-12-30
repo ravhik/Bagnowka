@@ -10,14 +10,14 @@ zasady:
   - "Nie dokładamy czujnika bez automatyzacji, która go używa."
 max_urzadzen_na_modul: 4      # producent testował 5: https://boneio.eu/pl/docs/esp/products/esp_32_10/hardware-installation
 max_magistrala_m: 30         # limit producenta: https://cdn.boneio.eu/manuals/esp32_cover_cover_mix_EN.pdf, s. 8 (v2025/01)
-dlugosci_m: {LS01: 11, TH03: 23, TH02: 12, TH08: 11, LS02: 3, TH01: 6, RH05: 9, LS03: 5, TH04: 9, RH06: 9}      # Kable.csv rev2; C475 z IE-1.04; C038 szacunek; C297-M z rzutu, LS01 w garażu (P-283)
+dlugosci_m: {LS01: 11, TH03: 12, TH02: 12, TH08: 11, LS02: 3, TH01: 6, RH05: 9, LS03: 5, TH04: 9, RH06: 9}      # Kable.csv rev2; C475 z IE-1.04; C038 szacunek; C297-M z rzutu, LS01 w garażu (P-283)
 usuniete: [RG/GW, R-AUT/GW, RPral/GW, RP1/GW]
 rs485:                         # moduł: {urządzenie: [kabel, pomiar, użycie]}; odczyt co 30 s, LM01 co 1 s (założenie)
   RG/IO2:                      # brak odczytu LM01 przez 5 s = odłączenie odbiorników, więc usterka kabla LS01 nie usuwa ochrony 22 kW
     LM01: [w szafie, "prąd i moc L1–L3", "limit 22 kW, lokalnie"]
     LS01: [C297-M, "temperatury NTC (tM-TH8)", "regulacja stref lokalnie, podgląd w HA"]
   RG/IO1:                      # P-283: LS01 ma 11 m, razem z TH03 byłoby 45 m
-    TH03: [C285, "CO₂, RH, T salonu", "wentylacja, punkt rosy"]
+    TH03: [C285, "CO₂, RH, T strefy dziennej, sonda w wywiewie W-1.11 (P-333)", "wentylacja, punkt rosy"]
   RPral/IO1:                   # P-282: jak wyżej, z TH08 byłoby 34 m
     TH02: [C284, "CO₂, RH, T sypialni", "wentylacja, punkt rosy"]
   RPral/IO2:

@@ -10,7 +10,7 @@
 | `CAM08` | T | 17450, -3309, 2600 | S | RACK | — / SW-A PoE + SPD-ETH przy RACK; VLAN 40 (bez internetu) | Kamera IP PoE, front: okno gabinetu, trawnik i dojście. |
 | `CZ11` | K | 16700, -5600, 2800 | SUFIT | RPral | — (SELV 24 V z PS24) / Z87 → INT-IORS → IO1.DI12 | Czujnik ruchu SATEL AQUA S 24 V na uchwycie, soczewka kurtynowa, pole zwrócone na podłogę: podłoga przy boku kanapy → LN01. Linia SATEL bez funkcji alarmu |
 | `DET09` | T | 14800, -6250, 2800 | SUFIT | SATEL | — (SATEL) / Z42 | Czujka dymu optyczna nad wnęką drukarki (≥ 1 m od nawiewu, ≥ 0,5 m od ścian i oprawy) • Czujka SATEL TSD-1, tryb dym |
-| `G1` | L | 15770, -5569, 2800 | SUFIT | RPral | RPral-Q01 / DIM2.O1 (SW1 ← IO1.DO06) | Oprawa centralna Ø 600, ściemniana, 3000 K, ≥ 5000 lm (puszka w stropie przed betonowaniem) |
+| `G1` | L | 15770, -5569, 2800 | SUFIT | RPral | RPral-Q01 / IO1.DO06 (RPral/IO1, ON/OFF) | Oprawa centralna Ø 600, załączana ON/OFF, 3000 K, ≥ 5000 lm (puszka w stropie przed betonowaniem) |
 | `G5` | L | 13915, -4224, 2180 | E | RPral | RPral-Q02 / PWM2.CH8 | Wypust 24 V za wieńcem witryny → 6 profili LED pod półkami (≈ 35 W) |
 | `G6` | L | 13915, -4774, 400 | E | RPral | RPral-Q01 / IO1.DO11 | Wypust 230 V w komodzie M3 → zasilacz 24 V 30 W za rewizją → LED halo zabudowy TV |
 | `GN3D` | G | 13915, -5881, 300 | E | RPral | RPral-Q17 / K-3D ← IO1.DO10 i SATEL OUT12 (NC) | 2P+Z sterowane — drukarka 3D, we wnęce M1 obok drukarki (nie za nią), oznaczone |
@@ -21,9 +21,9 @@
 | `GN8a` | G | 17625, -5770, 300 | W | RPral | RPral-Q01 / IO1.DO09 | 2P+Z sterowane — lampka (oznaczone), za stoliczkiem / szafką, ramka pozioma z GN8b |
 | `GN8b` | G | 17625, -5840, 300 | W | RPral | RPral-Q08 / — | 2P+Z stałe za stoliczkiem / szafką: ładowarka gościa, napęd łóżka regulowanego w wariancie S |
 | `HD04` | T | 13915, -5524, 1150 | E | lokalnie | — / przepust ekran ↔ komoda M3 | Przepust w wycięciu zabudowy → przestrzeń 50 za zabudową → przepust 80 × 40 w blacie → komoda M3 (HDMI, zasilanie) |
-| `KL3` | K | 15094, -7354, 1100 | N | RPral | — (SELV 24 V z PS24) / k1→IO1.DI04; k2→IO1.DI10 + PWM2.IN6 | Moduł ŚWIATŁA przy wejściu, 2 duże klawisze, bliżej drzwi: k1 G1 (przytrzymanie — ściemnianie), k2 Wieczór (przytrzymanie — wyłącz wszystko) |
+| `KL3` | K | 15094, -7354, 1100 | N | RPral | — (SELV 24 V z PS24) / k1→IO1.DI04; k2→IO1.DI10 + PWM2.IN6 | Moduł ŚWIATŁA przy wejściu, 2 duże klawisze, bliżej drzwi: k1 G1 ON/OFF, k2 Wieczór (przytrzymanie — wyłącz wszystko) |
 | `KL3-ROL` | K | 15166, -7354, 1100 | N | RPral | — (SELV 24 V z PS24) / k1→IO3.DI01; k2→IO3.DI03; k3→IO3.DI02; k4→IO3.DI04 | Moduł ŻALUZJI FASADOWYCH przy wejściu, 4 klawisze: lewa kolumna okno O3 (N1) ↑/↓, prawa okno O4 (N2) ↑/↓ — jedna ramka z KL3 |
-| `KL4` | K | 17625, -5770, 700 | W | RPral | — (SELV 24 V z PS24) / k1→IO1.DI05; k2→IO1.DI11 + IO3.DI10 + PWM2.IN7 | 2 klawisze nad stoliczkiem / szafką nocną, od strony okna (97 mm wolnego od zagłówka wariantu S): k1 G1 (przytrzymanie — ściemnianie), k2 lampka GN8a (przytrzymanie — Dobranoc) |
+| `KL4` | K | 17625, -5770, 700 | W | RPral | — (SELV 24 V z PS24) / k1→IO1.DI05; k2→IO1.DI11 + IO3.DI10 + PWM2.IN7 | 2 klawisze nad stoliczkiem / szafką nocną, od strony okna (97 mm wolnego od zagłówka wariantu S): k1 G1 ON/OFF, k2 lampka GN8a (przytrzymanie — Dobranoc) |
 | `KT03` | T | 15150, -3540, 1100 | S | SATEL | — (SATEL) / Z03 | Kontaktron okna O4 |
 | `KT04` | T | 17760, -5200, 1100 | W | SATEL | — (SATEL) / Z04 | Kontaktron okna O3 |
 | `LAN01` | T | 17180, -3784, 300 | S | RACK | — / SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby) | 2 × RJ45 na ścianie za biurkiem, w jednej linii z GN7 (VLAN 20; port 2 — VLAN 60 serwer/laboratorium) |

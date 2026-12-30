@@ -31,7 +31,7 @@ wentylacja:
     q: 45
     rury: 1
     trasa_m: 6.9
-    uwaga: 'Strefa TV, na osi opraw S2a i S2b; drugi nawiew N-1.09b (P-327)'
+    uwaga: 'Strefa TV, na osi telewizora; drugi nawiew N-1.09b (P-327)'
   N-1.09b:
     xy:
     - 12300
@@ -130,7 +130,7 @@ wentylacja:
     q: 40
     rury: 1
     trasa_m: 0.6
-    uwaga: 'Wywiew kuchni nad półwyspem; opary znad płyty zbiera pochłaniacz (P-324, P-327)'
+    uwaga: 'Wywiew kuchni nad półwyspem; opary znad płyty zbiera pochłaniacz (P-324, P-327). W skrzynce rozprężnej sonda TH03 (P-333)'
   W-1.11b:
     xy:
     - 4740

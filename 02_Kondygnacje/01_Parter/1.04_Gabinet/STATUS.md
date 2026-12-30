@@ -58,7 +58,7 @@
 
 | Miejsce | Wysokość | Ramka (od lewej, patrząc na ścianę) | Działanie |
 |---|---|---|---|
-| Wejście, strona klamki | +1,10 | jedna ramka 4× (P-281, 28.12.2026): `TH08` CO2 / wilgotność, `TS04` temperatura, `KL3-ROL` żaluzje, `KL3` światło (bliżej drzwi) | wentylacja, podłogówka; żaluzje: lewa kolumna okno wsch. O3 ↑/↓, prawa okno płn. O4 ↑/↓; światło: G1 (przytrzymanie ściemnia), Wieczór (przytrzymanie wyłącza wszystko) |
+| Wejście, strona klamki | +1,10 | jedna ramka 4× (P-281, 28.12.2026): `TH08` CO2 / wilgotność, `TS04` temperatura, `KL3-ROL` żaluzje, `KL3` światło (bliżej drzwi) | wentylacja, podłogówka; żaluzje: lewa kolumna okno wsch. O3 ↑/↓, prawa okno płn. O4 ↑/↓; światło: G1 ON/OFF, Wieczór (przytrzymanie wyłącza wszystko) |
 | jw. | +0,30 | `GN53` gniazdo ogólne, `LN01` oprawa nocna | odkurzacz; noc: ruch → 2 min |
 | Przy kanapie / szafce nocnej (oś y −5,81) | +0,70 | `KL4` (od okna), `GN8` 2P+Z z USB-C | G1, lampka; przytrzymanie — Dobranoc |
 | jw., za stoliczkiem | +0,30 | `GN8a` sterowane (lampka), `GN8b` stałe | wariant S: napęd łóżka regulowanego |
@@ -111,7 +111,7 @@
 
 ## Decyzje dla inwestora (rekomendacja w nawiasie)
 - **D1** — układ (uwagi inwestora): biurko płn.-wsch.; ściana od pralni — witryna w narożniku + komoda 3 × 600 z TV 65″; kanapa DL w narożniku płd.-wsch. ze stoliczkiem przy oknie (TAK).
-- **D2** — oprawa centralna G1 ściemniana (nowy moduł RPral/DIM2, ok. 450 zł) + lampka monitorowa zamiast G1a, G1b, G4 (TAK).
+- **D2** — oprawa centralna G1 ON/OFF (nowy moduł RPral/DIM2, ok. 450 zł) + lampka monitorowa zamiast G1a, G1b, G4 (TAK).
 - **D3** — biurko z elektryczną regulacją wysokości (TAK).
 - **D4** — witryna z LED 4000 K CRI ≥ 95, drzwi VSG z filtrem UV i zamkiem (TAK).
 - **D5** — okna O3, O4 bez karniszy, maskownic i zasłon — żaluzje fasadowe N1, N2; G3a i G3b usunięte, RPral/PWM2 4 / 8 (rezerwa 50 %) (TAK).

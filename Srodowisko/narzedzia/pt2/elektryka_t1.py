@@ -15,7 +15,7 @@ def channels():
     rows=[]
     io=list(csv.DictReader((SOURCE/'Zestawienia/Przydzial_IO.csv').read_text('utf-8-sig').splitlines(),delimiter=';'))
     changes={
-        ('R-AUT/IO1','DO02'):None,('R-AUT/IO1','DO08'):'DIM2.SW2 (S2)',
+        ('R-AUT/IO1','DO02'):None,('R-AUT/IO1','DO08'):None,
         ('RG/IO1','DO01'):'Gr1a + Gr1b + Gr3 + Gr4, sprawdzić prąd załączenia',
         ('RG/IO1','DO03'):None,('RG/IO1','DO04'):None,('RG/IO1','DO06'):None,
         ('RG/IO1','DO05'):None,('RG/IO3','DO07'):None,('RG/IO3','DO08'):None,
@@ -23,10 +23,10 @@ def channels():
         ('RG/IO2','DI06'):'UPS-OK W20, PowerWalker przez AS400, T1-15',
         ('RG/IO2','DO03'):'EVU z osobnego styku T1-07',('RG/IO2','DO04'):'SG-A, para C418',
         ('RG/IO2','DO05'):'SG-B, para C418',('RG/IO3','DO09'):'ZN zawór studnia → zbiornik, przez przekaźnik do TR-NAW',
-        ('R-AUT/IO1','DI12'):None,('R-AUT/IO1','DI01'):'J1: KL10.2, KL11.1, KL25.4 równolegle',('R-AUT/IO1','DI02'):'J4: KL10.1 i KL25.3, również RA PWM1 i PWM2',
-        ('R-AUT/IO1','DI03'):'S1: KL10.3 i KL24.1',('R-AUT/IO1','DI04'):'S2: KL10.4 i KL24.2',
-        ('R-AUT/IO2','DI01'):'N7+N8 otwórz: KL10.7, KL11.3, KL25.7',('R-AUT/IO2','DI02'):'N7+N8 zamknij: KL10.8, KL11.4, KL25.8',
-        ('R-AUT/IO2','DI03'):'N5+N6 otwórz: KL10.5 i KL24.5',('R-AUT/IO2','DI04'):'N5+N6 zamknij: KL10.6 i KL24.6',
+        ('R-AUT/IO1','DI12'):None,('R-AUT/IO1','DI01'):'J1: KL10.2 i KL25.4 równolegle',('R-AUT/IO1','DI02'):'J4: KL10.1 i KL25.3, również RA PWM1 i PWM2',
+        ('R-AUT/IO1','DI03'):'S1: KL10.3',('R-AUT/IO1','DI04'):'LED salonu: KL10.4 i KL24.1, również RA PWM2',
+        ('R-AUT/IO2','DI01'):'N7+N8 otwórz: KL10.7 i KL25.7',('R-AUT/IO2','DI02'):'N7+N8 zamknij: KL10.8 i KL25.8',
+        ('R-AUT/IO2','DI03'):'N5+N6 otwórz: KL10.5',('R-AUT/IO2','DI04'):'N5+N6 zamknij: KL10.6',
         ('R-AUT/IO1','DI09'):'CZ4 i KL-Sp równolegle',('R-AUT/IO1','DI05'):'KL25.1 i KL26.1, również RA PWM1',
         ('R-AUT/IO1','DI06'):'KL26.2, również RA PWM1 przez odseparowany styk',
         ('R-AUT/IO2','DO09'):'GN30 poprzez stopień dopasowany do zabezpieczenia',

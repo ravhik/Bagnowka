@@ -511,7 +511,9 @@ def puszka3f(**_):
 
 
 @ob("EL-CZUJNIK")
-def czujnik(mat="OSPRZET", **_):
+def czujnik(mat="OSPRZET", pod_klawiszem=False, **_):
+    if pod_klawiszem:                                                        # P-333: czujnik w puszce za klawiszem albo w skrzynce wywiewu, z zewnątrz niewidoczny
+        return [walec(0, 30, -4, 4, 4, "SZARY", n=8, nazwa="czujnik w puszce", plan=False)]
     r, _x = _ramka55(1, mat=mat)
     return [r, pudlo(-27.5, 27.5, -14.8, -7, -27.5, 27.5, mat, r=2, plan=False)] + [pudlo(-18, 18, -15, -14.6, z, z + 1.6, "SZARY", plan=False) for z in range(-14, 16, 5)]
 

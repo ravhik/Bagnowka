@@ -4,7 +4,7 @@ scene:
 - id: gabinet_praca
   name: Gabinet — Praca
   entities:
-    light.dim2_o1_g1:
+    switch.sw_g1:
       state: 'on'
       brightness: 204
     light.rpral_io1_1_04_g6_halo_tv:
@@ -12,7 +12,7 @@ scene:
 - id: gabinet_wideorozmowa
   name: Gabinet — Wideorozmowa
   entities:
-    light.dim2_o1_g1:
+    switch.sw_g1:
       state: 'on'
       brightness: 178
     light.rpral_pwm2_1_04_g5_witryna_lego:
@@ -23,7 +23,7 @@ scene:
 - id: gabinet_wieczor
   name: Gabinet — Wieczór
   entities:
-    light.dim2_o1_g1:
+    switch.sw_g1:
       state: 'on'
       brightness: 76
     light.rpral_pwm2_1_04_g5_witryna_lego:
@@ -36,7 +36,7 @@ scene:
 - id: gabinet_tv_film
   name: Gabinet — TV / film
   entities:
-    light.dim2_o1_g1:
+    switch.sw_g1:
       state: 'off'
     light.rpral_pwm2_1_04_g5_witryna_lego:
       state: 'on'
@@ -50,7 +50,7 @@ scene:
 - id: gabinet_dobranoc
   name: Gabinet — Dobranoc
   entities:
-    light.dim2_o1_g1:
+    switch.sw_g1:
       state: 'off'
     light.rpral_pwm2_1_04_g5_witryna_lego:
       state: 'off'
@@ -65,7 +65,7 @@ scene:
 - id: gabinet_wyjscie_z_pokoju
   name: Gabinet — Wyjście z pokoju
   entities:
-    light.dim2_o1_g1:
+    switch.sw_g1:
       state: 'off'
     light.rpral_pwm2_1_04_g5_witryna_lego:
       state: 'off'

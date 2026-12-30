@@ -332,11 +332,11 @@ technika_t1:
   pwm_t1:
     R-AUT/PWM1:
       kanaly: ['J2a', 'J2b', J3, Ku3, null, Ku2, Ku6]      # P-284, null = kanał wolny; jak moduly_io w dane/instalacje.yaml
-      wejscia: {1: KL10.1 i KL25.3, 2: KL11.2, 3: KL25.1 i KL26.1, 4: MW5, 5: KL25.2, 6: KL26.2}
+      wejscia: {1: KL10.1 i KL25.3, 3: KL25.1 i KL26.1, 4: MW5, 5: KL25.2, 6: KL26.2}
     R-AUT/PWM2:
       kanaly: [S3-C, S3-W, S4-C, S4-W, S5]
-      wejscia: {1: KL24.3, 2: KL24.4, 3: KL10.1 i KL25.3}
+      wejscia: {1: KL10.4 i KL24.1, 3: KL10.1 i KL25.3}
   przydzial_t1:
     R-AUT/DIM1: [[S1, O1, IO1.DO07]]
-    R-AUT/DIM2: [[J1, O1, IO1.DO09], [S2, O2, IO1.DO08]]      # P-285: bez DIM4
+    R-AUT/DIM2: [[J1, O1, IO1.DO09]]      # P-333: O2 wolne
     R-AUT/DIM3: [[J4, O1, IO1.DO12]]

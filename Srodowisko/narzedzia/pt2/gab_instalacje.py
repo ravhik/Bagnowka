@@ -195,7 +195,7 @@ RHO = 0.0225                                          # Ω·mm²/m (obwody.py)
 ZS0 = 0.5                                             # pętla zwarcia do RPral [Ω] — założenie jak w obwody.py; zmierzyć
 IZ = {1.5: 16.5, 2.5: 23.0}                           # sposób B2, PVC, 30 °C (references/normy.md)
 OBWODY = [  # id, szyna/faza, zabezpieczenie, RCD, przewód, odbiory 1.04, P [kW] w 1.04, granica ΔU [%], status
-    ("RPral-Q01", "B1 / L1", "RCBO B10", "RCBO 30 mA typ A (P-227)", "YDYp 3×1,5", "G1 przez DIM2, LN01, GN8a (lampka)", .14, 2, "istniejący (oświetlenie 1.01–1.04)"),
+    ("RPral-Q01", "B1 / L1", "RCBO B10", "RCBO 30 mA typ A (P-227)", "YDYp 3×1,5", "G1 przez IO1.DO06 ON/OFF, LN01, GN8a (lampka)", .14, 2, "istniejący (oświetlenie 1.01–1.04)"),
     ("RPral-Q02", "B1 / L2", "RCBO B6", "RCBO 30 mA typ A (P-227)", "H07V-K 1,5 → zasilacz LZ1 24 V; dalej YDYp 3×2,5 (24 V DC)", "G5 LED witryny 35 W (zasilacz 60 W po karniszach G3)", .04, 3, "istniejący (zasilacze LZ1)"),
     ("RPral-Q08", "B1 / L1", "B16", "P2: RCD 40 A 30 mA typ A", "YDYp 3×2,5", "GN7 (4), GN8, GN8b, GN51 (3), GN53 — 10 gniazd, 5 punktów", 2.0, 4, "istniejący, tylko gabinet"),
     ("RPral-Q09", "B1 / L1", "B10", "P3: RCD 40 A 30 mA typ A", "YDYp 4×1,5", "napędy żaluzji N1, N2", .30, 4, "istniejący (napędy N1–N4)"),
@@ -224,7 +224,7 @@ WIAZKI = {  # id: (rodzaj, łamana w rzucie, opis) — peszle na płycie stropu,
     "S3": ("S", [(14200, YSG), (15030, YSG), (15030, D.YS)], "wejście"),
 }
 KABLE = [
-    ("C023", "YDYp 3×1,5", "RPral/DIM2.O1", "G1", "E0–E2", _do("G1", *_E, (14050, -7150), (D.XC, -7150)), "RPral-Q01", "nowa trasa (było do G1a)"),
+    ("C023", "YDYp 3×1,5", "RPral/IO1.DO06", "G1", "E0–E2", _do("G1", *_E, (14050, -7150), (D.XC, -7150)), "RPral-Q01", "istniejący obwód, ON/OFF (zmiana P-334)"),
     ("C452", "YDYp 3×2,5 (24 V DC)", "RPral/LZ1, PWM2.CH8", "G5", "E0–E1", _do("G5", *_E, (14050, _P["G5"][1])), "RPral-Q02", "przejęty po G3a"),
     ("C470", "YDYp 3×1,5", "RPral/IO1.DO11", "G6", "E0–E1", _do("G6", *_E, (14050, _P["G6"][1])), "RPral-Q01", "NOWY"),
     ("C387", "YDYp 3×1,5", "RPral/IO1.DO07", "LN01", "E0–E3", _do("LN01", *_E, (15130, YE)), "RPral-Q01", "nowa trasa"),
@@ -305,9 +305,7 @@ def oblicz_obwody():
 
 # ============================================================ zaciski RPral — przydział 1.04 (źródło schematu IE-1.04_02 i bazy domu)
 WYJSCIA = [  # moduł, zacisk, funkcja, punkt, kabel, obwód / zasilanie
-    ("IO1", "DO06", "lustro klawiszy KL3.k1 i KL4.k1 → wejście SW1 ściemniacza DIM2", "G1", "wewn.", "Q01"),
-    ("DIM2", "O1", "oprawa centralna G1, ściemnianie 230 V (trailing edge — wg karty oprawy)", "G1", "C023", "Q01"),
-    ("DIM2", "O2", "rezerwa", "—", "—", "—"),
+    ("IO1", "DO06", "G1 ON/OFF z KL3.k1 i KL4.k1", "G1", "C023", "Q01"),
     ("IO1", "DO07", "oprawa nocna LN01", "LN01", "C387", "Q01"),
     ("IO1", "DO09", "gniazdo lampki GN8a", "GN8a", "C472", "Q01"),
     ("IO1", "DO10", "zezwolenie drukarki → cewka K-3D (przez styk NC SATEL OUT12)", "GN3D", "C477", "24 V SELV"),
@@ -319,8 +317,8 @@ WYJSCIA = [  # moduł, zacisk, funkcja, punkt, kabel, obwód / zasilanie
     ("IO3", "DO04", "żaluzja O4 — kierunek (styk przełączny)", "N2", "C030", "Q09"),
 ]
 WEJSCIA = [  # moduł, zacisk, źródło, żyła kabla, funkcja lokalna
-    ("IO1", "DI04", "KL3.k1", "C025", "para 2 biała", "G1: krótko zał./wył., przytrzymanie ściemnia"),
-    ("IO1", "DI05", "KL4.k1", "C028", "para 2 biała", "G1: jak wyżej"),
+    ("IO1", "DI04", "KL3.k1", "C025", "para 2 biała", "G1: krótko zał./wył."),
+    ("IO1", "DI05", "KL4.k1", "C028", "para 2 biała", "G1: krótko zał./wył."),
     ("IO1", "DI10", "KL3.k2", "C025", "para 2 kolor", "Wieczór: G6 i lampka zał.; przytrzymanie: wył."),
     ("PWM2", "IN6", "KL3.k2", "C025", "mostek w RPral", "Wieczór: G5 40 %; przytrzymanie: wył."),
     ("IO1", "DI11", "KL4.k2", "C028", "para 2 kolor", "lampka GN8a; przytrzymanie: Dobranoc (G6, lampka wył.)"),
@@ -382,8 +380,8 @@ def kontrole():
     es = min(LineString(WIAZKI[e][1]).distance(LineString(WIAZKI[s][1])) if not LineString(WIAZKI[e][1]).intersects(LineString(WIAZKI[s][1])) else 999
              for e in WIAZKI if e[0] == "E" for s in WIAZKI if s[0] == "S")
     a("I-13", "wiązki energii i sygnału równolegle ≥ 50 mm, przecięcia pod kątem 90° [mm]", round(es), es >= 50 and all(_prosto(WIAZKI[e][1], WIAZKI[s][1]) for e in WIAZKI if e[0] == "E" for s in WIAZKI if s[0] == "S"))
-    zw = {(x[0], x[1]) for x in WYJSCIA if x[0] in ("IO1", "IO3", "PWM2", "DIM2")}
-    a("I-14", "zaciski wyjść i wejść bez powtórzeń", "", len(zw) == len([x for x in WYJSCIA if x[0] in ("IO1", "IO3", "PWM2", "DIM2")]) and len({x[:2] for x in WEJSCIA}) == len(WEJSCIA))
+    zw = {(x[0], x[1]) for x in WYJSCIA if x[0] in ("IO1", "IO3", "PWM2")}
+    a("I-14", "zaciski wyjść i wejść bez powtórzeń", "", len(zw) == len([x for x in WYJSCIA if x[0] in ("IO1", "IO3", "PWM2")]) and len({x[:2] for x in WEJSCIA}) == len(WEJSCIA))
     a("I-15", "promień gięcia rur ≥ 80 mm (5 × d, PE-Xa 16×2)", round(min(p["R_min"] for p in P)), min(p["R_min"] for p in P) >= R_GIECIA - .5)
     return K
 
@@ -409,7 +407,7 @@ def _wpis(p):
     szafa = "RACK" if pid.startswith("LAN") else "SATEL" if pid.startswith(("DET", "KT")) else "LS02" if pid == "TS04" else "lokalnie" if pid == "HD04" else "RPral"
     obw = obw or {"RACK": "—", "SATEL": "— (SATEL)", "LS02": "— (24 V z LS)", "lokalnie": "—", "RPral": "— (SELV 24 V z PS24)"}[szafa]
     st = {"KL3": "k1→IO1.DI04; k2→IO1.DI10 + PWM2.IN6", "KL3-ROL": "k1→IO3.DI01; k2→IO3.DI03; k3→IO3.DI02; k4→IO3.DI04", "KL4": "k1→IO1.DI05; k2→IO1.DI11 + IO3.DI10 + PWM2.IN7",
-          "G1": "DIM2.O1 (SW1 ← IO1.DO06)", "G5": "PWM2.CH8", "G6": "IO1.DO11", "LN01": "IO1.DO07", "GN8a": "IO1.DO09", "GN3D": "K-3D ← IO1.DO10 i SATEL OUT12 (NC)", "CZ11": "Z87 → INT-IORS → IO1.DI12",
+          "G1": "IO1.DO06 ON/OFF", "G5": "PWM2.CH8", "G6": "IO1.DO11", "LN01": "IO1.DO07", "GN8a": "IO1.DO09", "GN3D": "K-3D ← IO1.DO10 i SATEL OUT12 (NC)", "CZ11": "Z87 → INT-IORS → IO1.DI12",
           "N1": "IO3.DO01 ZAŁ / DO02 KIER", "N2": "IO3.DO03 ZAŁ / DO04 KIER", "TH08": "RPral/IO2 RS-485", "TS04": "→ LS02 strefa Z1 (sterujący)", "DET09": "Z42", "KT03": "Z03", "KT04": "Z04",
           "HD04": "przepust ekran ↔ komoda M3"}.get(pid, "SW-B; VLAN 20 (port 2: 60 SERW/IoT wg potrzeby)" if pid.startswith("LAN") else "—")
     uw = "WIATR → podnieś i blokuj; klawisze KL3-ROL; blokada kierunków: przekaźnik przełączny (DO ZAŁ + DO KIER), czas 60 s" if pid in ("N1", "N2") else \
@@ -418,7 +416,7 @@ def _wpis(p):
 
 
 OPRAWY = {  # id: [pom, opis, lm, W, CCT, CRI, IP, ster, obwód, uzasadnienie]
-    "G1": ["1.04", "plafon natynkowy Ø 600, ściemniany", "5500", "46,0", "3000 K", "≥ 90", "IP20", "DIM2.O1 (SW1 ← IO1.DO06)", "RPral-Q01", "Oprawa centralna (wytyczna inwestora): środek pokoju 449 lx, klawiatura z lampką monitorową 650 lx"],
+    "G1": ["1.04", "plafon natynkowy Ø 600, ON/OFF", "5500", "46,0", "3000 K", "≥ 90", "IP20", "IO1.DO06", "RPral-Q01", "Oprawa centralna (wytyczna inwestora): środek pokoju 449 lx, klawiatura z lampką monitorową 650 lx"],
     "G5": ["1.04", "profil LED witryny (6 półek)", "3000", "35,0", "4000 K", "≥ 95", "IP20", "PWM2.CH8", "RPral-Q02", "LED pod półkami witryny LEGO; 24 V z zasilacza LZ1"],
     "G6": ["1.04", "profil LED halo zabudowy TV", "1800", "20,0", "2700 K", "≥ 90", "IP20", "IO1.DO11", "RPral-Q01", "Krawędź górna i płd. zabudowy TV; zasilacz 24 V 30 W w komodzie M3 (reguła D2-B)"],
     "LN01": ["1.04", "nocna dopuszkowa", "40", "1,0", "2700 K", "—", "IP20", "IO1.DO07", "RPral-Q01", "W ramce z GN53 przy drzwiach, h 0,30 — droga nocna (CZ11)"],
@@ -471,12 +469,6 @@ def zapisz_baze():
     blok(sh, "- szafa: RPral\n  modul: RPral/PWM2", [(r"zajetosc: .*?\n", "zajetosc: CH 4/8 • IN 4/8\n"), (r"rez_pct: [\d.]+", "rez_pct: 50.0"), (r"zakres: .*", "zakres: K2 lustra 1.01 (CH1-2), Ł2 lustro 1.05 (CH3), G5 witryna 1.04 (CH8); IN1 KL1, IN5 MW1, IN6–7 gabinet")])
     g = inst / sh
     t = g.read_bytes().decode("utf-8")
-    if "modul: RPral/DIM2" not in t:
-        n = "\r\n" if "\r\n" in t else "\n"
-        t = t.replace("\r\n", "\n")
-        kon = t.index("\npytania_inwestora:")
-        t = t[:kon] + "\n- szafa: RPral\n  modul: RPral/DIM2\n  typ: Shelly Pro Dimmer 2PM\n  zajetosc: O 1/2 (G1 gabinet)\n  rez_pct: 50.0\n  cel: OK (≥30%)\n  zakres: G1 oprawa centralna 1.04 (SW1 ← IO1.DO06) + O2 wolne" + t[kon:]
-        g.write_bytes(t.replace("\n", n).encode("utf-8"))
     print("baza: punkty, oprawy, wentylacja, pętle CO02.03–04, moduły RPral — zapisane")
 
 

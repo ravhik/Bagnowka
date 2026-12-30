@@ -42,3 +42,11 @@
 - Program ESPHome napisany od nowa dla jednego modułu IO1; skompilowane IO1, PWM1 i PWM2.
 - Inwestor zatwierdził układ klawiszy i logikę (P-332). Przed zamknięciem prefabrykacji R-AUT obowiązuje lista czterech prób: rozdział 5 dokumentu niżej i P4-13.
 - Pełna tabela klawiszy, zamówienie i bilans żył: [Sterowanie strefy dziennej](03_instalacje/Sterowanie_strefy_dziennej.md). Działanie na prawdziwych modułach niesprawdzone.
+
+## Zmiana · 30.12.2026 (P-333)
+
+- **Uporządkowana ściana WC w 2 pionowych osiach** (wizualizacja [23_sciana_z_tabletem.png](02_wnetrze/23_sciana_z_tabletem.png)):
+  - **Oś 1 (`Y = -10034`, 150 mm od naroża przy holu):** czujka `PIR04` (`H +2400`) + pionowa ramka `KL10` (`2 × TP4.01/142`, ramka `TR2/142`, `H +1100/+1171`, jak `KL25`; czujnik `TS09` ukryty w puszce pod dolnym klawiszem, bez osobnej zaślepki).
+  - **Oś 2 (`Y = -10984`, oś klimatyzatora `W3`):** klimatyzator `W3` (`H +2350`) + tablet `HA1` (`H +1450`) + podwójne gniazdo `GN92` (`H +300`).
+- **Usunięto `KL11`** (całe sterowanie salonu i osłon `N5+N6` na `KL10`); punkt `J4d` wyrównany do osi lamp salonu `X = 11120` (`Y = -12300`, rytm 1350 mm z `S1a–S1d`).
+- Odświeżono arkusze [P4-13](03_instalacje/P4-13_Oswietlenie_Sterowanie.pdf) (rew. `P4.3`), [IE-1.10_K1](03_instalacje/IE-1.10_K1_Elektryka_SmartHome.pdf) (PDF + DWG), [Sterowanie strefy dziennej](03_instalacje/Sterowanie_strefy_dziennej.md), konfiguracje [SmartHome_ESPHome](03_instalacje/SmartHome_ESPHome) oraz Spacer 3D. Działanie na fizycznych modułach nie sprawdzone.

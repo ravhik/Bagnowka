@@ -2,7 +2,7 @@
 
 > Wygenerowano automatycznie przez `scal_dom.py` z centralnej bazy domu (`01_Baza_Domu/instalacje/`). **Nie edytuj tego pliku ręcznie.**
 
-## 1. Elektryka, oświetlenie i Smart Home (30 punktów)
+## 1. Elektryka, oświetlenie i Smart Home (31 punktów)
 | ID | Grupa | X, Y, Z [mm] | Normalna | Szafa | Obwód / Moduł | Funkcja |
 |---|---|---|---|---|---|---|
 | `AU01` | T | 3910, -10270, 2800 | SUFIT | AUDIO-1.14 | — / wzmacniacz strefowy AUDIO-1.14 | Głośnik natynkowy sufitowy, strefa 1, lewy |
@@ -32,6 +32,7 @@
 | `Ku4a` | L | 4200, -10070, 2800 | SUFIT | R-AUT | RA-Q01 / IO1.DO13 (Ku4) | Tuba natynkowa, wys. ok. 120 mm. Oś komunikacji y −10,07, rytm 1,50 m; 0,46 m przed frontami piekarnika i lodówki; w jednej linii z wywiewem 1.11 (x 4,20) |
 | `Ku4b` | L | 5700, -10070, 2800 | SUFIT | R-AUT | RA-Q01 / IO1.DO13 (Ku4) | Tuba natynkowa, wys. ok. 120 mm. Oś komunikacji, rytm 1,50 m — przy wejściu z płn. i końcu półwyspu |
 | `Ku6` | L | 2830, -9346, 1552 | E | R-AUT | RA-Q03 / PWM1.CH7 (A) | LED w spodzie szafek nad kącikiem kawowym, profil wpuszczany przy froncie, 91 cm, klosz opalowy |
+| `TH03` | H | 4740, -11100, 2800 | SUFIT | RG | — / RG/IO1 RS-485 | Czujnik CO₂/RH/T (Modbus RTU), sonda w skrzynce rozprężnej wywiewu W-1.11, niewidoczna, dostęp po wyjęciu anemostatu (P-333). Mierzy powietrze zebrane z 1.09–1.11 |
 | `TP05` | H | 4010, -11170, 0 | E | LS01 | — / → LS01 wejście FS strefy Z3 | Czujnik podłogowy NTC w rurce osłonowej Ø16 zaślepionej, wymienny od strony szafki CO01 |
 | `W4` | G | 2635, -12270, 600 | E | R-AUT | RA-Q21 / — | Płyta indukcyjna 3F — puszka w osi płyty za szufladą |
 | `ZA05` | T | 2960, -11200, 0 | E | SATEL | — (SATEL) / Z38 | Czujnik zalania, pod zlewem; sygnał do odcięcia wody |
@@ -51,7 +52,7 @@
 ## 4. Wentylacja / Rekuperacja (2 punktów)
 | ID | Rodzaj | Wydatek [m³/h] | Kanały Flat 51 | X, Y [mm] | Uwaga |
 |---|---|---|---|---|---|
-| `W-1.11` | Wywiew | 40 | 1 szt. | 4740, -11100 | Wywiew kuchni nad półwyspem; opary znad płyty zbiera pochłaniacz (P-324, P-327) |
+| `W-1.11` | Wywiew | 40 | 1 szt. | 4740, -11100 | Wywiew kuchni nad półwyspem; opary znad płyty zbiera pochłaniacz (P-324, P-327). W skrzynce rozprężnej sonda TH03 (P-333) |
 | `W-1.11b` | Wywiew | 40 | 1 szt. | 4740, -12310 | Drugi wywiew kuchni nad półwyspem (P-327) |
 
 ## 5. Połączenia z terenem i ogrodem — E6 rev. P (8 punktów)

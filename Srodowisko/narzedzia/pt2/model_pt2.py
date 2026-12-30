@@ -98,8 +98,6 @@ def load_parter_points():
         if k == 'CZ4' and row[3] < -8350:
             row[3] = -7850  # PT02 ZP-06: poza podciągiem Poz-0.5 (+2600), czysty sufit +2800
         # Zbalansowanie adresów sterowania PT02 (ZP-08)
-        if k in ('S2a', 'S2b') and len(row) > 8:
-            row[8] = str(row[8]).replace('DIM1.O2', 'DIM2.O2')
         pts[k] = row
 
     # Oblicz kierunek normalnej ściany dla każdego punktu ściennego (koniec z wystającymi kostkami!)

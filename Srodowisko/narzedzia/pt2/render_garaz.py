@@ -833,8 +833,10 @@ def electric():
             label((7429,y,z),'W9',36,'line',-pi/2)
             for s in [-1,1]:
                 disc((7470,y+32*s,2040),21 if s==1 else 12,1520,'grey',2)
-        elif key in ('KL13','TS17'):
+        elif key == 'KL13':
             box((7480,y,z),(42,92,92),'white')
+        elif key == 'TS17':
+            continue  # P-333: czujnik temperatury w ukrytej puszce podtynkowej
         else:
             s=1 if x<1000 else -1
             if key=='W12':

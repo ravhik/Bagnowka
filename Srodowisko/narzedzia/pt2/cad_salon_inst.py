@@ -40,10 +40,9 @@ def ie():
         d.circ(x,y,38,lay,30)
         dx,dy={'GN85':(160,105),'KT08':(0,-95),'CAM05':(-10,110),'AP04':(-10,110),'N5':(220,-40),'S4':(-160,0),'S3':(190,100)}.get(k,(0,100))
         d.t(x+dx,y+dy,k,1.9,lay=lay,tlo=True)
-    d.dim([F.WL,p['S1a'][0],p['S2a'][0],p['S1b'][0],s.e],-17870)
-    d.dim([s.s,p['S2b'][1],s.c['tv']['os_y'],p['S2a'][1],p['S1b'][1],s.komin.bounds[1]],13800,'y')
-    d.dim([s.s,p['GN59'][1],p['GN16'][1],p['KL24'][1],-13185],8730,'y')
-    d.dim([F.WL,p['DET06'][0],s.e],-11680)
+    d.dim([F.WL,p['S1a'][0],p['S1b'][0],s.e],-17870)
+    d.dim([s.s,p['S1d'][1],p['DET06'][1],p['S1a'][1],p['S1c'][1],p['S1b'][1],s.komin.bounds[1]],13800,'y')
+    d.dim([s.s,p['GN59'][1],p['KL24'][1],-13185],8730,'y')
     d.line((F.WL,-13185),(F.WL,-13335),'E-STEROWANIE',45)
     d.t(9820,-12700,'KL24   /   150 od rogu',2.2,b=True)
     d.t(9820,-12810,'od strony salonu',1.9)
@@ -59,7 +58,7 @@ def ie():
     for k in sorted(p):
         _,_,x,y,z,ster,obw,kabel,*_=dane['punkty'][k]
         if k=='KL24':
-            ster='k1–k6 wg tabeli poniżej'
+            ster='LED salonu, tabela poniżej'
         elif k=='TS08':
             ster='LS01.Z1, pętle CO01.07 i CO01.08'
         elif k=='CAM05':
@@ -69,28 +68,28 @@ def ie():
         rows.append((k,round(x-F.WL),round(y-s.s),z,kabel,obw,ster))
     y=r.tabela(298,385,[('ID',22),('Od W',20),('Od S',20),('Z',19),('Przewód',39),('Obwód',62),('Kanał / strefa / port',99)],
                rows,2.0,1.25,'OSIE    /    W = 9275, S = −17305, Z od ±0,00. Wartości ujemne poza licem. S4 oznacza zasilanie.')
-    y=r.tabela(298,y-6,[('KL24',21),('Wejście lokalne',47),('Funkcja',85),('Dobór i sterowanie',128)],[
-        ('k1','IO1.DI03, z KL10.3','S1a + S1b  /  DIM1.O1','600 lm 24° i 500 lm 20°. Długo ściemnianie, dwuklik Relaks'),
-        ('k2','IO1.DI04, z KL10.4','S2a + S2b  /  DIM2.O2','2 × 1500 lm 36°. Długo ściemnianie, dwuklik Film'),
-        ('k3','PWM2.IN1','S3 z S5  /  CH1–2, CH5','Karnisz 4050, 700 lm/m, 1800–4000 K. Długo ściemnianie'),
-        ('k4','PWM2.IN2','S4  /  CH3–4','2 × 2360 za panelem, po 300 lm/m, 2700–6500 K. Długo ściemnianie'),
-        ('k5 / k6','IO1.DI18 / DI19','N5 + N6  /  otwórz i zamknij','Długo N5–N8. N5 nie zjeżdża przy otwartych drzwiach (KT08) i wietrze')],
-        2.0,1.3,'KL24    /    TP4.01 + TP2.01 kaszmir, ramka 4 z TS08 i TH03. Cat.6 C416 i C509 (P-332), bez podświetlenia.')
+    y=r.tabela(298,y-6,[('Klawisz',21),('Wejście lokalne',47),('Funkcja',85),('Dobór i sterowanie',128)],[
+        ('KL24.1','PWM2.IN1 + IO1.DI04','S3 + S4 + S5  /  PWM2.CH1–5','Krótko całe LED salonu, długo ściemnianie, dwuklik Film. Równolegle z KL10.4'),
+        ('KL10.3','IO1.DI03','S1a–S1d  /  DIM1.O1','3 × 1000 lm 36° i S1b 500 lm 20°. Długo ściemnianie, dwuklik Relaks'),
+        ('LED','z tabletu osobno','S3 z S5  /  CH1–2, CH5','Karnisz 4050, 700 lm/m, 1800–4000 K'),
+        ('LED','z tabletu osobno','S4  /  CH3–4','2 × 2360 za panelem, po 300 lm/m, 2700–6500 K'),
+        ('KL10.5 / 6','IO1.DI18 / DI19','N5 + N6  /  otwórz i zamknij','Długo N5–N8. N5 nie zjeżdża przy otwartych drzwiach (KT08) i wietrze')],
+        2.0,1.3,'KLAWISZE    /    KL24: TP1.01/142 w TR1/142, Cat.6 C416, TS08 w puszce pod klawiszem (P-333). KL10 przy wejściu z holu.')
     sceny=[]
     for nazwa,wart in s.c['oswietlenie']['sceny'].items():
         sceny.append([nazwa,*[str(round(v*100)) for v in wart],
                       *[f'{em:.0f} lx / {u:.2f}' if u is not None else 'wył.' for _,em,u,*_ in siatka(s,dane,nazwa)]])
-    y=r.tabela(298,y-6,[('Scena',42),('S1 %',24),('S2 %',24),('S3 %',24),('S4 %',24),('Owal  /  Em, U0',69),('Przejście  /  Em, U0',74)],
-               sceny,2.0,1.3,'NASTAWY STARTOWE    /    obliczenie światła bezpośredniego S1a i S2, MF 0,8. S3 i S4 pośrednie poza sumą.')
+    y=r.tabela(298,y-6,[('Scena',50),('S1 %',28),('S3 %',24),('S4 %',24),('Owal  /  Em, U0',76),('Przejście  /  Em, U0',79)],
+               sceny,2.0,1.3,'NASTAWY STARTOWE    /    S1a, S1c, S1d liczone wprost, MF 0,8. S3 i S4: 25 % strumienia po odbiciu (założenie, sprawdzić w DIALux).')
     for line in [
-        'S1 i S2 natynkowe, obudowa biała, matowy czarny raster wewnątrz. CRI ≥ 95, 2700 K, przy ściemnianiu do 1800 K poza S1b. Dobór do TE po próbie migotania. Profile LED 24 V, CRI ≥ 90, diody niewidoczne z fotela i sofy.',
+        'S1a, S1c, S1d w jednej linii X 11120, rytm 1350 razem z J4d; natynkowe, obudowa biała, matowy czarny raster wewnątrz. CRI ≥ 95, 2700 K, przy ściemnianiu do 1800 K poza S1b. Dobór do TE po próbie migotania. Profile LED 24 V, CRI ≥ 90, diody niewidoczne z fotela i sofy.',
         'Otwór Ø36, źródło Ø12 cofnięte 40. Granica widoczności 31° od osi. Wymaga potwierdzenia na próbce i z pliku IES. Film przy zasłoniętym O5. S4 ustawić od minimum, do 10%, bez jasnego odbicia na blacie.',
-        'PIR03 GREY Plus przy kominku, 300 od obudowy, patrzy na okno O5, wkład poza polem widzenia. DET06 tylko dym (TSD-1), DET14 czad (DG-1 CO) nad KL24, H 1500 (P-291, P-299). Bez tabletu przy TV, główny panel HA1 jest na ścianie WC. TS08 na ścianie zachodniej, średnia z TS09. Bez kucia SW18.',
+        'PIR03 GREY Plus przy kominku, 300 od obudowy, patrzy na okno O5, wkład poza polem widzenia. DET06 tylko dym (TSD-1), DET14 czad (DG-1 CO) w osi KL24, H 1500 (P-291, P-299). Bez tabletu przy TV, główny panel HA1 jest na ścianie WC. TS08 pod klawiszem KL24, średnia z TS09. TH03 (CO₂) w wywiewie W-1.11. Bez kucia SW18.',
         'S5 we wnęce pod kominkiem, 2 boki, PWM2.CH5, w scenach z nastawą S3 (P-287). Zasilacz LZ-S 150 W w szafce RTV zasila S3, S4 i S5, obciążenie 95 W.']:
         y=r.pakapit(line,298,y-5,278,2.05,inter=1.5)
     print('IE koniec tekstu',y)
     r.tabela(298,126,[('Układ',43),('Czynność odbiorowa',238)],[
-        ('S1 / S2','Z każdego miejsca sprawdzić brak widoku diod oraz ich odbić na wyłączonym TV. Powtórzyć na najniższej stabilnej nastawie.'),
+        ('S1','Z każdego miejsca sprawdzić brak widoku diod oraz ich odbić na wyłączonym TV. Powtórzyć na najniższej stabilnej nastawie.'),
         ('S3 / S4','Zasłona otwarta i zamknięta. Sprawdzić ciągłość światła i możliwość wymiany zasilacza.'),
         ('PIR03 / Z24','Przejść od O5 i jadalni przy odkrytym oknie, z ruchem zasłon i z rozgrzanym wkładem. Zweryfikować maskę wg DTR.'),
         ('KL24','Sprawdzić wszystkie pary wejście–wyjście przy odłączonym LAN i HA oraz po powrocie napięcia.'),
@@ -157,7 +156,7 @@ def is_salon():
         ('02    /    Połączenie z pralnią', 'Obie pary kończą się na rysunku przy y = −12580. Dalszy odcinek do CO02 należy uzgodnić z 1.10, 1.02 i 1.03. Do czasu ustalenia tras nie przenosić długości z PT02 na zamówienie.'),
         ('03    /    Moc i regulacja', 'OZC PW IS dla salonu 715,6 W przy −22 °C. Podział 2 × 358 W z bazy jest celem. Przy założeniu różnicy 5 K i 8% strat w dół przepływ wstępny po 1,11 l/min. Sprawdzić temperaturę drewna i opór dywanu przed zatwierdzeniem nastaw.'),
         ('04    /    Nawiew N-1.09', 'Nad stropem od strony 1.10. Trzy kanały po 30 m³/h do skrzynki z zaworem Ø125. Gabaryt skrzynki jest rezerwą. Sprawdzić przejście przy nadciągu, łuki i przebicie przed betonowaniem. Bez sufitu podwieszanego.'),
-        ('05    /    Koordynacja', 'Nawiew w osi TV pomiędzy S2a i S2b, po 850 mm. Brak przyborów WOD-KAN. Chłodzenie pasywne tylko z kontrolą punktu rosy. Doprowadzenie powietrza do kominka Ø120 pod posadzką wymaga odrębnego detalu.'),
+        ('05    /    Koordynacja', 'Nawiewy na X 12300, linia lamp na X 11120, odstęp ponad 1,1 m. Brak przyborów WOD-KAN. Chłodzenie pasywne tylko z kontrolą punktu rosy. Doprowadzenie powietrza do kominka Ø120 pod posadzką wymaga odrębnego detalu.'),
         ('06    /    Zakres', 'Geometria z architektura.yaml, cele i nawiew z bazy instalacji. Zmiana względem prostokątów PT02 uwzględnia pełne pole pod meblami i zagęszczenie pod przeszkleniem. Układ do sprawdzenia przez projektanta IS.')]:
         y-=13
         F.panel(r,298,y,t,278)

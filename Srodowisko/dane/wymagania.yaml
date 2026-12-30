@@ -49,7 +49,7 @@ ergonomia:                 # [opis, od, do, oś, minimum, zalecane, źródło]; 
   - ["Wolna podłoga spiżarni (wsch.–zach.)", 4135, 5685, x, 900, 1100, "obrót z zakupami"]
   - ["Wolna podłoga spiżarni (płn.–płd.)", -8825, -7615, y, 900, 1100, "obrót z zakupami"]
   - ["Przed kominkiem — posadzka niepalna", -13200, "el:KOMINEK-OBRYS:min", y, 500, 500, "WT 2026 § 277 ust. 1 (WT 2002 § 265: ≥ 300)"]
-moce_typowe: {GN18: 0.2, GN19: 2.2, GN21: 3.5, GN22: 0.3, GN20: 0.1, GN23: 1.2, GN80: 2.2, GN24: 1.9, GN25: 0.5, GN81: 1.8, GN27: 0.2, GN28: 2.0, GN83: 1.0, GN29: 2.3, GN16: 0.3, GN59: 0.1, GN17: 1.3, GN82: 0.1}     # [kW] moce typowe używane jednocześnie (założenie; P-41)
+moce_typowe: {GN18: 0.2, GN19: 2.2, GN21: 3.5, GN22: 0.3, GN20: 0.1, GN23: 1.2, GN80: 2.2, GN24: 1.9, GN25: 0.5, GN81: 1.8, GN27: 0.2, GN28: 2.0, GN83: 1.0, GN29: 2.3, GN16: 0.3, GN59: 0.1, GN92: 0.1, GN17: 1.3, GN82: 0.1}     # [kW] moce typowe używane jednocześnie (założenie; P-41)
 odstepy:                   # [grupa A (prefiksy id), grupa B, minimum w rzucie, źródło]
   - [["Ku1", "Ku4", "J4", "S1", "S2", "Sp1"], ["N-1", "W-1"], 400, "E4B: oprawa ≥ 0,40 m od nawiewu/wywiewu"]
   - [["Ku1", "Ku4", "J4", "S1", "S2", "Sp1"], ["DET"], 500, "E4B: oprawa ≥ 0,50 m od czujki"]

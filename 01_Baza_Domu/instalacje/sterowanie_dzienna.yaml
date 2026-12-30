@@ -1,4 +1,4 @@
-# Sterowanie strefy dziennej 1.09–1.11 (P-331, P-332; układ zatwierdzony przez inwestora 29.12.2026) — źródło tabel, arkuszy i kontroli.
+# Sterowanie strefy dziennej 1.09–1.11 (P-331, P-332; P-333: uwagi inwestora 29.12.2026) — źródło tabel, arkuszy i kontroli.
 # Kontrola i dokument: Srodowisko/narzedzia/pt2/sterowanie_dzienna.py
 osprzet:
   seria: Kontakt-Simon Simon 55, przyciski zwierne NO, SELV 24 V DC z PS24
@@ -10,8 +10,9 @@ osprzet:
     TP4.01:  {klaw: 4, opis: "przycisk poczwórny zwierny, 4 styki NO, 2 kołyski, głębokość wbudowania 26 mm"}
   ramki: {1: TR1, 2: TR2, 3: TR3, 4: TR4}
   zakaz: ["TEW4.01 (230 V)", "łączniki bistabilne"]
-  podswietlenie: "brak we wszystkich punktach; przycisk TP4.01 nie ma lampki. KL24 ma w zapasie 5 wolnych żył w C509 (P-332)"
+  podswietlenie: "brak we wszystkich punktach; przycisk TP4.01 nie ma lampki."
   puszka: "głęboka, min. 60 mm"
+  czujnik: "czujnik temperatury tylko w puszce za mechanizmem (pod_klawiszem), nigdy jako osobne pole ramki (P-333, decyzja inwestora)"
   zlacza: "WAGO 221: 1 × 221-415 na przewód wspólny, 221-412 na każdy klawisz; do szybkozłącza odcinek drutu 1,5 mm², ok. 10 cm"
 
 gesty:
@@ -21,15 +22,12 @@ gesty:
 
 # linia: styki tych samych klawiszy podłączone równolegle na zaciskach w R-AUT; ha: true = część gestu wymaga Home Assistant
 linie:
-  J4:   {we: [IO1.DI02, PWM1.IN1, PWM2.IN3], wy: "DIM3.O1 przez IO1.DO12", krotko: "J4 komunikacja zał./wył.", dlugo: "WSZYSTKO WYŁ. w 1.09–1.11", dwuklik: "J2 LED stopni zał./wył. (PWM1.CH1–2)"}
+  J4:   {we: [IO1.DI02, PWM1.IN1, PWM2.IN3], wy: "IO1.DO12 (R-AUT/IO1), ON/OFF", krotko: "J4 komunikacja zał./wył.", dlugo: "WSZYSTKO WYŁ. w 1.09–1.11", dwuklik: "J2 LED stopni zał./wył. (PWM1.CH1–2)"}
   J1:   {we: [IO1.DI01], wy: "DIM2.O1 przez IO1.DO09", krotko: "J1 lampa nad stołem zał./wył.", dlugo: "ściemnianie J1", dwuklik: "scena Kolacja", ha: true}
-  S1:   {we: [IO1.DI03], wy: "DIM1.O1 przez IO1.DO07", krotko: "S1 stolik zał./wył.", dlugo: "ściemnianie S1", dwuklik: "scena Relaks", ha: true}
-  S2:   {we: [IO1.DI04], wy: "DIM2.O2 przez IO1.DO08", krotko: "S2 przejście zał./wył.", dlugo: "ściemnianie S2", dwuklik: "scena Film; bez HA gasi lampy S1, S2, J1, J4, Ku1, Ku4", ha: true}
-  S3:   {we: [PWM2.IN1], wy: "PWM2.CH1–2, CH5", krotko: "S3 karnisz i S5 kominek zał./wył.", dlugo: "ściemnianie S3", dwuklik: "—"}
-  S4:   {we: [PWM2.IN2], wy: "PWM2.CH3–4", krotko: "S4 panel TV zał./wył.", dlugo: "ściemnianie S4", dwuklik: "—"}
-  J3:   {we: [PWM1.IN2], wy: "PWM1.CH3", krotko: "J3 LED zasłony zał./wył.", dlugo: "ściemnianie J3", dwuklik: "—"}
+  S1:   {we: [IO1.DI03], wy: "DIM1.O1 przez IO1.DO07", krotko: "S1 lampy salonu zał./wył.", dlugo: "ściemnianie S1", dwuklik: "scena Relaks", ha: true}
+  LED:  {we: [PWM2.IN1, IO1.DI04], wy: "PWM2.CH1–5", krotko: "LED salonu S3, S4, S5 zał./wył.", dlugo: "ściemnianie LED salonu", dwuklik: "Film: lampy wył., S3 i S5 wył., S4 10 %; osłony salonu zamyka HA", ha: true}   # P-333
   GOT:  {we: [IO1.DI05, PWM1.IN3], wy: "IO1.DO01, DO13; PWM1.CH6", krotko: "Gotowanie: Ku1, Ku4, Ku2 zał./wył.", dlugo: "kuchnia wył. (Ku1–Ku6)", dwuklik: "—"}
-  NAS:  {we: [PWM1.IN5], wy: "PWM1.CH4, CH7, CH6", krotko: "Nastrój: Ku6 i Ku3 30 %; J1 60 % przez HA", dlugo: "ściemnianie Ku2", dwuklik: "—", ha: true}
+  NAS:  {we: [PWM1.IN5], wy: "PWM1.CH3, CH4, CH6, CH7", krotko: "Nastrój: Ku6, Ku3 30 %, J3 40 %; J1 60 % przez HA", dlugo: "ściemnianie Ku2", dwuklik: "—", ha: true}
   KWY:  {we: [IO1.DI06, PWM1.IN6], wy: "IO1.DO01, DO13; PWM1.CH4, 6, 7", krotko: "kuchnia wył.", dlugo: "taras i ogród: Kolacja albo wył., kuchnia bez zmian", dwuklik: "—", ha: true}   # P-332
   OS+:  {we: [IO1.DI18], wy: "IO1.DO17–20", krotko: "N5 + N6 otwórz, w ruchu stop", dlugo: "N5–N8 otwórz", dwuklik: "—"}
   OS-:  {we: [IO1.DI19], wy: "IO1.DO17–20", krotko: "N5 + N6 zamknij, w ruchu stop", dlugo: "N5–N8 zamknij", dwuklik: "—"}
@@ -40,32 +38,23 @@ linie:
 
 # moduły od lewej (ramka pozioma) albo od góry (pionowa), patrząc na ścianę; klawisze: lewa góra, lewa dół, prawa góra, prawa dół
 punkty:
-  KL10:
+  KL10:                       # P-333: ramka pionowa jak KL25, oś 150 mm od naroża przy holu; HA1 w osobnej osi, pod klimatyzatorem
     pom: "1.10"
-    ramka: 3
-    uklad: pozioma
+    ramka: 2
+    uklad: pionowa
+    pod_klawiszem: TS09
     moduly:
-      - {mech: "TS09 (zaślepka ze szczelinami)", poz: [11525, -10029, 1100]}
-      - {mech: TP4.01, rola: światło, poz: [11525, -10100, 1100], klawisze: {k1: J4, k2: J1, k3: S1, k4: S2}}
-      - {mech: TP4.01, rola: osłony, poz: [11525, -10171, 1100], klawisze: {k5: OS+, k6: OS-, k7: OJ+, k8: OJ-}}
+      - {mech: TP4.01, rola: osłony, poz: [11525, -10034, 1171], klawisze: {k5: OS+, k6: OS-, k7: OJ+, k8: OJ-}}
+      - {mech: TP4.01, rola: światło, poz: [11525, -10034, 1100], klawisze: {k1: J4, k2: J1, k3: S1, k4: LED}}
     kable: {C082: [k1, k2, k3, k4], C507: [k5, k6, k7, k8]}
-  KL11:
-    pom: "1.10"
+  KL24:                       # P-333, decyzja inwestora: w salonie zostaje jeden klawisz, tylko LED; KL11 usunięty
+    pom: "1.09"
     ramka: 1
     uklad: pojedyncza
+    pod_klawiszem: TS08
     moduly:
-      - {mech: TP4.01, rola: światło i osłony, poz: [9150, -13185, 1100], klawisze: {k1: J1, k2: J3, k3: OJ+, k4: OJ-}}
-    kable: {C083: [k1, k2, k3, k4]}
-  KL24:
-    pom: "1.09"
-    ramka: 4
-    uklad: pozioma
-    moduly:
-      - {mech: "TH03 (zaślepka ze szczelinami)", poz: [9275, -13513, 1100]}
-      - {mech: "TS08 (zaślepka ze szczelinami)", poz: [9275, -13442, 1100]}
-      - {mech: TP4.01, rola: światło, poz: [9275, -13371, 1100], klawisze: {k1: S1, k2: S2, k3: S3, k4: S4}}
-      - {mech: TP2.01, rola: osłony, poz: [9275, -13300, 1100], klawisze: {k5: OS+, k6: OS-}}
-    kable: {C416: [k1, k2, k3, k4], C509: [k5, k6]}      # P-332: drugi Cat.6, zapas
+      - {mech: TP1.01, rola: LED salonu, poz: [9275, -13335, 1100], klawisze: {k1: LED}}
+    kable: {C416: [k1]}
   KL25:                       # górny moduł, lewa kołyska = Wietrzenie: decyzja inwestora 29.12.2026 (P-332)
     pom: "1.11"
     ramka: 2
@@ -103,11 +92,11 @@ stolarz_KB3:
 
 # Lista weryfikacyjna przed zamknięciem prefabrykacji R-AUT (P-332, polecenie inwestora). Wynik, datę i podpis wpisuje wykonawca.
 lista_RAUT:
-  - {nr: 1, co: "Wszystko WYŁ.: wejścia SW w Shelly (DIM1, DIM2, DIM3)", jak: "Na stole: tryb wejść „dim”, wgrany shelly_wylacz.js z uruchomieniem przy starcie, wbudowany dwuklik wyłączony. Sprawdzić, które wejście SW steruje którą lampą. Przytrzymać KL10.1 przy S1, S2, J1, J4 zapalonych, zgaszonych i mieszanych, potem powtórzyć po restarcie Shelly i bez sieci LAN.",
-     dobrze: "po każdej próbie cztery lampy zgaszone, żadna się nie zapala", zle: "nie montować; poprawić tryb wejścia albo skrypt i powtórzyć próbę"}
+  - {nr: 1, co: "Wszystko WYŁ.: Shelly DIM1/DIM2 i przekaźnik J4 IO1.DO12", jak: "Na stole: tryb wejść „dim”, wgrany shelly_wylacz.js dla DIM1 i DIM2; J4 przełącza IO1.DO12. Sprawdzić S1 i J1 na stanach zapalonych, zgaszonych i mieszanych, a J4 przez IO1; powtórzyć po restarcie modułów i bez sieci LAN.",
+     dobrze: "po każdej próbie trzy obwody lamp zgaszone, żadna się nie zapala", zle: "nie montować; poprawić tryb wejścia albo skrypt i powtórzyć próbę"}
   - {nr: 2, co: "Polaryzacja wspólnego przewodu wejść DI / IN", jak: "Z karty i nadruku dostarczonej płytki boneIO 32×10A oraz Dimmer LED odczytać, czy wejście zwiera się do GND, czy do +24 V. Zmierzyć napięcie na otwartym wejściu. Sprawdzić osobno IO1, PWM1 i PWM2.",
-     dobrze: "ta sama biegunowość w trzech modułach; na niej podłączone wszystkie żyły wspólne C082, C083, C416, C417, C465, C507, C508, C509 i opisane na zaciskach", zle: "różna biegunowość: linie J4, GOT i KWY przez przekaźnik sprzęgający z punktu 3"}
-  - {nr: 3, co: "Jeden styk na kilku modułach", jak: "Linia J4: IO1.DI02 + PWM1.IN1 + PWM2.IN3. GOT: IO1.DI05 + PWM1.IN3. KWY: IO1.DI06 + PWM1.IN6. Wspólny minus PS24. Naciskać klawisz przy jednym module bez zasilania i patrzeć na stan wejść pozostałych.",
-     dobrze: "każdy moduł widzi naciśnięcie, brak napięcia wstecznego i fałszywych stanów", zle: "przekaźnik sprzęgający 24 V z osobnym stykiem na każdy moduł (J4: 3 styki, GOT i KWY po 2)"}
-  - {nr: 4, co: "Najmniejszy prąd styku TP4.01 i TP2.01", jak: "Zapytać Kontakt-Simon o najmniejszy prąd i napięcie styku. Zmierzyć prąd wejścia boneIO przy 24 V. Próba jednej sztuki: 200 naciśnięć z odczytem stanu wejścia.",
+     dobrze: "ta sama biegunowość w trzech modułach; na niej podłączone wszystkie żyły wspólne C082, C416, C417, C465, C507, C508 i opisane na zaciskach", zle: "różna biegunowość: linie J4, LED, GOT i KWY przez przekaźnik sprzęgający z punktu 3"}
+  - {nr: 3, co: "Jeden styk na kilku modułach", jak: "Linia J4: IO1.DI02 + PWM1.IN1 + PWM2.IN3. GOT: IO1.DI05 + PWM1.IN3. KWY: IO1.DI06 + PWM1.IN6. LED: PWM2.IN1 + IO1.DI04. Wspólny minus PS24. Naciskać klawisz przy jednym module bez zasilania i patrzeć na stan wejść pozostałych.",
+     dobrze: "każdy moduł widzi naciśnięcie, brak napięcia wstecznego i fałszywych stanów", zle: "przekaźnik sprzęgający 24 V z osobnym stykiem na każdy moduł (J4: 3 styki, LED, GOT i KWY po 2)"}
+  - {nr: 4, co: "Najmniejszy prąd styku TP4.01, TP2.01 i TP1.01", jak: "Zapytać Kontakt-Simon o najmniejszy prąd i napięcie styku. Zmierzyć prąd wejścia boneIO przy 24 V. Próba jednej sztuki: 200 naciśnięć z odczytem stanu wejścia.",
      dobrze: "prąd wejścia nie mniejszy niż podany przez producenta, 200 z 200 naciśnięć odczytane", zle: "rezystor dociążający na zacisku wejścia albo inny mechanizm; decyzja przed zakupem reszty"}

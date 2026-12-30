@@ -885,9 +885,7 @@ def wieszaki_i_osprzet(M_, pora):
     for dy in (-18, 18):
         box(f"KL5R_kl_{dy}", (xw + 7, kr["y"] + dy - 14, kr["z"] - 26, xw + 12, kr["y"] + dy + 14, kr["z"] + 26), M_["osprzet"], bevel=1.0)
 
-    # TS05 (dyskretny czujnik temp. podtynkowy na pasie W między umywalką a drzwiami)
-    ts = D.PUNKTY_EL["TS05"]
-    box("TS05_ramka", (xw, ts["y"] - 42, ts["z"] - 42, xw + 7, ts["y"] + 42, ts["z"] + 42), M_["osprzet"], bevel=1.5)
+    # TS05 ukryty w puszce podtynkowej (P-333: bez widocznej puszki na wizualizacji)
 
     # Oprawy wpuszczane zlicowane z sufitem podwieszanym GK H2 (h=2660 mm — brak wystających tub!)
     oprawy_on = pora == "wieczor"

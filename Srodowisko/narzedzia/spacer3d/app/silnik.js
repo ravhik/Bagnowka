@@ -9,7 +9,7 @@ import { N8AOPass } from 'n8ao';
 
 export function postproces(renderer, scene, cam) {
   const c = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType })), ao = new N8AOPass(scene, cam, 4, 4), rp = new RenderPass(scene, cam), bl = new UnrealBloomPass(new THREE.Vector2(4, 4), .16, .55, 1), wy = new OutputPass(), sm = new SMAAPass();
-  Object.assign(ao.configuration, { aoRadius: .55, distanceFalloff: .6, intensity: 2.4, halfRes: true, depthAwareUpsampling: true, gammaCorrection: false, transparencyAware: false, screenSpaceRadius: false }); ao.autoDetectTransparency = false;
+  Object.assign(ao.configuration, { aoRadius: .42, distanceFalloff: .8, intensity: 1.45, halfRes: true, depthAwareUpsampling: true, gammaCorrection: false, transparencyAware: false, screenSpaceRadius: false }); ao.autoDetectTransparency = false;
   for (const p of [ao, rp, bl, wy, sm]) c.addPass(p);
   let poziom = 2;
   return {

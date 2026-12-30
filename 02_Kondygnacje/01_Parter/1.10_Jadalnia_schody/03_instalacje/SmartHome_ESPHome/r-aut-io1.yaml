@@ -172,12 +172,6 @@ switch:
     output: out_07
     restore_mode: ALWAYS_OFF
     internal: true
-  - platform: output                       # DO08: lustro klawisza na wejście ściemniacza (krótko = zał./wył., przytrzymanie = ściemnianie)
-    name: "DIM2.SW2 — S2"
-    id: sw_s2
-    output: out_08
-    restore_mode: ALWAYS_OFF
-    internal: true
   - platform: output                       # DO09: lustro klawisza na wejście ściemniacza (krótko = zał./wył., przytrzymanie = ściemnianie)
     name: "DIM2.SW1 — J1"
     id: sw_j1
@@ -264,24 +258,6 @@ script:
       - switch.turn_on: sw_s1
       - delay: 120ms
       - switch.turn_off: sw_s1
-      - delay: 120ms
-  - id: przel_s2
-    mode: queued
-    then:
-      - switch.turn_on: sw_s2
-      - delay: 120ms
-      - switch.turn_off: sw_s2
-      - delay: 120ms
-  - id: wyl_s2
-    mode: single
-    then:
-      - switch.turn_on: sw_s2
-      - delay: 120ms
-      - switch.turn_off: sw_s2
-      - delay: 150ms
-      - switch.turn_on: sw_s2
-      - delay: 120ms
-      - switch.turn_off: sw_s2
       - delay: 120ms
   - id: koniec_wietrzenia
     mode: restart
@@ -389,7 +365,7 @@ cover:
 
 binary_sensor:
   - platform: gpio
-    name: "J1 — KL10.k2, KL11.k1, KL25.k4"
+    name: "J1 — KL10.k2, KL25.k4"
     id: kl_j1
     pin:
       pcf8574: pcf_inputs_1to14
@@ -435,11 +411,10 @@ binary_sensor:
           - script.execute: wyl_j1
           - script.execute: wyl_j4
           - script.execute: wyl_s1
-          - script.execute: wyl_s2
           - light.turn_off: ku1
           - light.turn_off: ku4
   - platform: gpio
-    name: "S1 — KL10.k3, KL24.k1"
+    name: "S1 — KL10.k3"
     id: kl_s1
     pin:
       pcf8574: pcf_inputs_1to14
@@ -467,8 +442,8 @@ binary_sensor:
           then:
             - switch.turn_off: sw_s1
   - platform: gpio
-    name: "S2 — KL10.k4, KL24.k2"
-    id: kl_s2
+    name: "LED salonu — KL10.k4, KL24.k1; dwuklik: Film, lampy 230 V"
+    id: kl_led
     pin:
       pcf8574: pcf_inputs_1to14
       number: 3
@@ -476,30 +451,15 @@ binary_sensor:
         input: true
       inverted: true
     filters: [delayed_on: 20ms, delayed_off: 20ms]
-    on_multi_click:
-      - timing: [ON for at most 0.4s, OFF for at least 0.3s]
-        then:
-          - script.execute: przel_s2
+    on_multi_click:                          # krótko i długo obsługuje PWM2.IN1 (P-333)
       - timing: [ON for at most 0.4s, OFF for at most 0.29s, ON for at most 0.4s, OFF for at least 0.05s]
         then:
           - script.execute: wyl_j1
           - script.execute: wyl_j4
           - script.execute: wyl_s1
-          - script.execute: wyl_s2
           - light.turn_off: ku1
           - light.turn_off: ku4
           - homeassistant.event: {event: esphome.scena_dzienna, data: {scena: film}}
-      - timing: [ON for at least 0.6s]
-        then:
-          - switch.turn_on: sw_s2
-    on_release:
-      - if:
-          condition:
-            not:
-              - script.is_running: przel_s2
-              - script.is_running: wyl_s2
-          then:
-            - switch.turn_off: sw_s2
   - platform: gpio
     name: "KL25.k1 + KL26.k1 — Gotowanie: Ku1 + Ku4, przytrzymanie: wyłącz kuchnię"
     id: kl25_k1
@@ -641,7 +601,7 @@ binary_sensor:
       - switch.turn_off: wietrzenie
 # Okap jest pochłaniaczem (P-324), bez blokady i nawiewu kompensacyjnego. Boost rekuperacji przy gotowaniu: KL25.k5. DI11 tylko odczyt stanu kominka.
   - platform: gpio
-    name: "N7 + N8 otwórz — KL10.k7, KL11.k3, KL25.k7"
+    name: "N7 + N8 otwórz — KL10.k7, KL25.k7"
     id: kl_n7_open
     pin:
       pcf8574: pcf_inputs_15to28
@@ -683,7 +643,7 @@ binary_sensor:
                 - cover.stop: n7
                 - cover.stop: n8
   - platform: gpio
-    name: "N7 + N8 zamknij — KL10.k8, KL11.k4, KL25.k8"
+    name: "N7 + N8 zamknij — KL10.k8, KL25.k8"
     id: kl_n7_close
     pin:
       pcf8574: pcf_inputs_15to28
@@ -725,7 +685,7 @@ binary_sensor:
                 - cover.stop: n7
                 - cover.stop: n8
   - platform: gpio
-    name: "N5 + N6 otwórz — KL10.k5, KL24.k5"
+    name: "N5 + N6 otwórz — KL10.k5"
     id: kl_n5_open
     pin:
       pcf8574: pcf_inputs_15to28
@@ -767,7 +727,7 @@ binary_sensor:
                 - cover.stop: n7
                 - cover.stop: n8
   - platform: gpio
-    name: "N5 + N6 zamknij — KL10.k6, KL24.k6"
+    name: "N5 + N6 zamknij — KL10.k6"
     id: kl_n5_close
     pin:
       pcf8574: pcf_inputs_15to28

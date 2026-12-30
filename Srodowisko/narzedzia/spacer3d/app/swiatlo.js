@@ -204,10 +204,11 @@ export function niebo(scene, renderer) {
   sky.scale.setScalar(280); sky.frustumCulled = false; sky.renderOrder = -10; scene.add(sky);
   Object.assign(m.uniforms.cloudScale, { value: .00024 }); m.uniforms.cloudCoverage.value = .36; m.uniforms.cloudDensity.value = .35; m.uniforms.mieCoefficient.value = .004; m.uniforms.mieDirectionalG.value = .8; m.uniforms.rayleigh.value = 1.3;
   const sun = new THREE.DirectionalLight('#fff', 3);
-  sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.radius = 1.6;
+  sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.radius = 2.0;
   Object.assign(sun.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: 1, far: 140 });
-  sun.shadow.bias = -.00012; sun.shadow.normalBias = .018; sun.target.position.set(8.5, 0, 12.5); sun.shadow.autoUpdate = false;
+  sun.shadow.bias = -.00025; sun.shadow.normalBias = .028; sun.target.position.set(8.5, 0, 12.5); sun.shadow.autoUpdate = false;
   scene.add(sun, sun.target);
+  let kierSl = new THREE.Vector3(0, 1, 0), wWnetrzu = false;
   const sN = new THREE.Scene(), mala = new THREE.WebGLCubeRenderTarget(16, { type: THREE.HalfFloatType, generateMipmaps: false }), kam = new THREE.CubeCamera(.1, 600, mala), buf = new Uint16Array(16 * 16 * 4), pm = new THREE.PMREMGenerator(renderer), fh = THREE.DataUtils.fromHalfFloat;
   let env = null, bok = 256;
   const wNiebie = f => { sN.add(sky); m.uniforms.showSunDisc.value = 0; dod.uWid.value = 0; try { return f(); } finally { m.uniforms.showSunDisc.value = 1; dod.uWid.value = 1; scene.add(sky); } };
@@ -219,6 +220,7 @@ export function niebo(scene, renderer) {
       u.sunPosition.value.copy(s.dir); u.uNoc.value = noc; u.uNz.value.set(.004, .0075, .02).multiplyScalar(noc * 1.6); u.uNh.value.set(.012, .017, .034).multiplyScalar(noc * 1.6);
       { const zm = gl(-10, -2.5, a) * (1 - gl(-1, 6, a)); u.uNz.value.addScaledVector(ZM[0], zm); u.uNh.value.addScaledVector(ZM[1], zm); }       // zmierzch cywilny: model nieba gaśnie razem ze słońcem, prawdziwe niebo świeci jeszcze ok. pół godziny
       const kol = mix([1, .955, .87], [1, .56, .27], Math.min(1, zl * 1.15)), ks = a < -1.5, moc = ks ? .15 * gl(-1.5, -7, a) : 6.2 * gl(-1.5, 11, a), kier = ks ? new THREE.Vector3(-.45, .78, .43).normalize() : s.dir;
+      kierSl.copy(kier);
       sun.color.setRGB(...(ks ? [.6, .72, 1] : kol)); sun.intensity = moc; sun.position.copy(sun.target.position).addScaledVector(kier, 65); sun.shadow.needsUpdate = true;
       u.uDol.value.set(0, 0, 0); u.uZm.value = gl(-15, -5, a) * (1 - gl(-1, 4, a)); u.uSd.value.set(s.dir.x, 0, s.dir.z).normalize();
       const S = [0, 0, 0], Zn = [0, 0, 0], Ho = [0, 0, 0]; let n = 0, nz = 0, nh = 0;
@@ -233,6 +235,17 @@ export function niebo(scene, renderer) {
       return { noc, dz, a, zl, niebo: sr.map(v => v * wzm), slonce: ks ? null : kol.map(v => (v + ((kol[0] + kol[1] + kol[2]) / 3 - v) * .5 * zl) * moc), Ezew: (E[0] + E[1] + E[2]) / 3 };
     },
     otoczenie(px = bok) { bok = px; const n = wNiebie(() => pm.fromScene(sN, 0, .1, 600, { size: px })); scene.environment = n.texture; env?.dispose(); env = n; },
+    zakresCienia(wn) {
+      if (wn === wWnetrzu) return;
+      wWnetrzu = wn;
+      const r = wn ? 13 : 24;
+      Object.assign(sun.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 1, far: 140 });
+      sun.shadow.camera.updateProjectionMatrix();
+      if (wn) sun.target.position.set(9.0, 1.4, 9.2); else sun.target.position.set(8.5, 0, 12.5);
+      sun.target.updateMatrixWorld();
+      sun.position.copy(sun.target.position).addScaledVector(kierSl, 65);
+      sun.shadow.needsUpdate = true;
+    },
   };
 }
 export { BARWA };

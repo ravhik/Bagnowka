@@ -60,7 +60,7 @@ class Ramka:
 
 def typ(i, n):
     t = n.lower()
-    if re.match(r"(S3|S4|S5|SM\d|Ł3|Ł6-LED|K2|WC2|Śl2|Ga[12]|GrW|G5|G6|TP|KT|W\d|W1|N\d|PS|ZRZUT|LS|C\d|HV|K-OK|BR|SAT|UP-|ISP|WM|TS06|TH02|TH-R|KD-T|AC-T|PC-AUT|AU-AC|HD|KG|ZA|KD02|AGR|SY|RH05|AU04|G1\b)", i) and "tuba" not in t:
+    if re.match(r"(S3|S4|S5|SM\d|Ł3|Ł6-LED|K2|WC2|Śl2|Ga[12]|GrW|G5|G6|TP|KT|W\d|W1|N\d|PS|ZRZUT|LS|C\d|HV|K-OK|BR|SAT|UP-|ISP|WM|TS\d+|TH0[23]|TH-R|PR\d+|TK\d+|KD-T|AC-T|PC-AUT|AU-AC|HD|KG|ZA|KD02|AGR|SY|RH05|AU04|G1\b)", i) and "tuba" not in t:
         return "ukryty"
     if i.startswith("CAM") or i == "PIR09" or i.startswith(("KD01", "MAN")):
         return "zostaje"

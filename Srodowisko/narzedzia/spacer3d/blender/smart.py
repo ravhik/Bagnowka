@@ -13,7 +13,7 @@ D = yaml.safe_load((Path(__file__).resolve().parents[1] / "smart_home.yaml").rea
 OB = D["obwody"]
 PKT = {p: k for k, o in OB.items() for p in o["p"]}
 # lampy wpisane w strefy.py, w kolejności listy
-RECZNE = {"salon": "S1 S1 S2 S2 S3 S4".split(), "dzienna": "Ku1 Ku1 Ku1 Ku1 Ku4 Ku4 J4 J4 J4 J4 Ku2 Ku3 Ku6 Ku6 J3 J1 J1".split() + ["J2"] * 15,
+RECZNE = {"salon": "S1 S1 S1 S1 S3 S4".split(), "dzienna": "Ku1 Ku1 Ku1 Ku1 Ku4 Ku4 J4 J4 J4 J4 Ku2 Ku3 Ku6 Ku6 J3 J1 J1".split() + ["J2"] * 15,
           "sypialnia": "SM1 SM1 SM1 SM1 Ga Ga SM4 SM8 SM7 SM7 SM2 SM3 SM2 SM3 Ga Ga Ga Ga Ga Ga SM5 SM5".split(), "gabinet": ["G1"]}
 
 
@@ -59,7 +59,7 @@ def rozdziel(bpy, L):
                 q["lm"] = 0                                    # świeci sama, bez mapy światła
 
 
-DODATKOWE = {"salon": ["J1", "J3", "J4"], "dzienna": ["S1", "S2", "S3"], "wejscie": ["J4"]}      # światło z sąsiedniej strefy przez otwarte przejście
+DODATKOWE = {"salon": ["J1", "J3", "J4"], "dzienna": ["S1", "S3"], "wejscie": ["J4"]}      # światło z sąsiedniej strefy przez otwarte przejście
 
 
 def wszystkie(pak):

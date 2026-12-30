@@ -68,3 +68,12 @@ Każdy arkusz ma obok plik DWG.
 - Dwuklik k1 daje scenę Relaks, k2 scenę Film (przez Home Assistant).
 - KL24 ma dwa przewody Cat.6: C416 (światło) i C509 (osłony, 5 wolnych żył). Podświetlenia klawiszy nie ma (P-332).
 - Pełna tabela klawiszy, zamówienie i bilans żył: [Sterowanie strefy dziennej](../1.10_Jadalnia_schody/03_instalacje/Sterowanie_strefy_dziennej.md). Działanie na prawdziwych modułach niesprawdzone.
+
+## Zmiana · 30.12.2026 (P-333)
+
+- **Usunięto `KL11`** (przewód `C083` w `kable_usuniete`) — sterowanie salonu i osłon przeniesione na ścianę WC (`KL10`) i do kuchni (`KL25`).
+- **`KL24` zredukowany do pojedynczego klawisza** `TP1.01/142` w ramce `TR1/142` (ściana zachodnia, oś `Y = -13335`, `H +1100`): obsługuje wyłącznie LED salonu (`S3, S4, S5` — krótko zał./wył., długo ściemnianie, dwuklik scena Film). Czujnik temperatury `TS08` schowany **w puszce pod mechanizmem klawisza `KL24`** (niewidoczny).
+- **`TH03` (CO₂/RH/T)** przeniesiony z ramki `KL24` jako niewidoczna sonda w skrzynce rozprężnej wywiewu `W-1.11` (dostęp po wyjęciu anemostatu). Na wizualizacjach i w Spacerze 3D usunięto widoczne puszki/zaślepki dla wszystkich czujników ukrytych.
+- **Nowy układ lamp sufitowych salonu (`S1`)**: usunięto rozdzielenie `S2a`/`S2b` — wszystkie 4 oprawy ogólne `S1a–S1d` w jednej spójnej osi `X = 11120` (z rytmem 1350 mm wspólnym z `J4d` w jadalni) + kierunkowy akcent `S1b` na kominek pracują na jednym obwodzie ściemnianym `DIM1.O1 (S1)`.
+- **Gniazdo `GN59`** przeniesione na normalną wysokość: **30 cm od rogu SW salonu i 30 cm od podłogi** (`[9275, -17005, 300]`); gniazdo `GN16` wyrównane w osi `KL24`/`DET14` (`Y = -13335`).
+- Odświeżono wszystkie 7 wizualizacji `S1` (`S1/02_wnetrze/`), album [Salon_S1.pdf](S1/Salon_S1.pdf), arkusze [F-1.09_01](S1/01_funkcja/F-1.09_01_S1_Rzut.pdf), [IE-1.09_S1](S1/03_instalacje/IE-1.09_S1_Oswietlenie_i_sterowanie.pdf), [IE-1.09_K1](03_instalacje/IE-1.09_K1_Elektryka_SmartHome.pdf) (w parach PDF + DWG) oraz model IFC i Spacer 3D.

@@ -40,6 +40,13 @@ class Czujniki(unittest.TestCase):
             z[os_] -= 40
             self.assertIn((k, 'CT-02'), {w[:2] for w in KC.sprawdz({**P, k: z})}, k)
 
+    def test_bez_osobnego_pola(self):
+        """P-333: czujnik obok klawisza zamiast pod nim jest błędem."""
+        z = list(P['TS09'])
+        z[4] = 1100
+        z[3] -= 71
+        self.assertIn(('TS09', 'CT-06'), {w[:2] for w in KC.sprawdz({**P, 'TS09': z})})
+
     def test_poddasze(self):
         """P-238: TS13 stał w szczelinie między sauną a drzwiami."""
         import yaml
@@ -49,7 +56,7 @@ class Czujniki(unittest.TestCase):
         self.assertTrue(any('A01' in w[2] for w in KC.sprawdz_poddasze({'2.03': y})))
 
     def test_panele(self):
-        self.assertEqual(P['HA1'][2:5], [11525, -10500, 1450])
+        self.assertEqual(P['HA1'][2:5], [11525, -10984, 1450])
         self.assertFalse({'PN2', 'PN3', 'HA1-R', 'TS10'} & set(P))
         self.assertEqual(json.loads((S / 'dane/punkty_parter_baza.json').read_text(encoding='utf8'))['punkty']['HA1'], P['HA1'])
 

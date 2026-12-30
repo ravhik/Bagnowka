@@ -30,8 +30,7 @@ obwody:
   WC1: {pok: "1.08", pak: wc, n: "Lampa sufitowa", p: [WC1]}
   WC2: {pok: "1.08", pak: wc, n: "LED pod konsolą", sc: 1, noc: 1, p: [WC2], led: [["W03", ""]]}
   WC3: {pok: "1.08", pak: wc, n: "Halo lustra", sc: 1, p: [WC3], led: [["WC", ""]]}
-  S1: {pok: "1.09", pak: salon, n: "Lampy nad stolikiem i kominkiem", sc: 1, p: [S1a, S1b]}
-  S2: {pok: "1.09", pak: salon, n: "Lampy przejścia", sc: 1, p: [S2a, S2b]}
+  S1: {pok: "1.09", pak: salon, n: "Lampy salonu", sc: 1, p: [S1a, S1b, S1c, S1d]}
   S3: {pok: "1.09", pak: salon, n: "LED karnisza", sc: 1, p: [S3], led: [["profil LED S3", ""]]}
   S4: {pok: "1.09", pak: salon, n: "LED zabudowy TV", sc: 1, p: [S4], led: [["profil LED S4", ""]]}
   S5: {pok: "1.09", pak: salon, n: "LED pod kominkiem", sc: 1, p: [S5], led: [["LED S5", ""]], swieci: 1}
@@ -117,30 +116,20 @@ klawisze:
     1: {k: {n: "Dzień", tog: [WC1, WC3]}}
     2: {k: {n: "Wieczór", ust: {WC1: 0, WC2: 65, WC3: 75}}, dim: [WC2, WC3]}
   KL10:   # P-331
-    1: {k: {n: "Światło przejścia", tog: [J4]}, dd: {n: "LED stopni", tog: [J2]}, d: {n: "Strefa dzienna zgaszona", ust: {Ku1: 0, Ku2: 0, Ku3: 0, Ku4: 0, Ku6: 0, J1: 0, J2: 0, J3: 0, J4: 0, S1: 0, S2: 0, S3: 0, S4: 0, S5: 0}}}
+    1: {k: {n: "Światło przejścia", tog: [J4]}, dd: {n: "LED stopni", tog: [J2]}, d: {n: "Strefa dzienna zgaszona", ust: {Ku1: 0, Ku2: 0, Ku3: 0, Ku4: 0, Ku6: 0, J1: 0, J2: 0, J3: 0, J4: 0, S1: 0, S3: 0, S4: 0, S5: 0}}}
     2: {k: {n: "Lampa nad stołem", tog: [J1]}, dim: [J1]}
-    3: {k: {n: "Lampy nad stolikiem", tog: [S1]}, dim: [S1]}
-    4: {k: {n: "Lampy przejścia w salonie", tog: [S2]}, dim: [S2]}
+    3: {k: {n: "Lampy salonu", tog: [S1]}, dim: [S1]}
+    4: {k: {n: "LED salonu", tog: [S3, S4, S5]}, dim: [S3, S4], dd: {n: "Film", ust: {Ku1: 0, Ku4: 0, J1: 0, J4: 0, S1: 0, S3: 0, S4: 10, S5: 0}}}
     5: {k: {n: "Osłony salonu otwórz", osl: [N5, N6], kier: 1}}
     6: {k: {n: "Osłony salonu zamknij", osl: [N5, N6], kier: -1}}
     7: {k: {n: "Osłony jadalni otwórz", osl: [N7, N8], kier: 1}}
     8: {k: {n: "Osłony jadalni zamknij", osl: [N7, N8], kier: -1}}
-  KL11:
-    1: {k: {n: "Lampa nad stołem", tog: [J1]}, dim: [J1]}
-    2: {k: {n: "LED karnisza", tog: [J3]}, dim: [J3]}
-    3: {k: {n: "Osłony jadalni otwórz", osl: [N7, N8], kier: 1}}
-    4: {k: {n: "Osłony jadalni zamknij", osl: [N7, N8], kier: -1}}
-  KL24:
-    1: {k: {n: "Lampy nad stolikiem", tog: [S1]}, dim: [S1]}
-    2: {k: {n: "Lampy przejścia", tog: [S2]}, dim: [S2]}
-    3: {k: {n: "LED karnisza", tog: [S3]}, dim: [S3]}
-    4: {k: {n: "LED zabudowy TV", tog: [S4]}, dim: [S4]}
-    5: {k: {n: "Osłony salonu otwórz", osl: [N5, N6], kier: 1}}
-    6: {k: {n: "Osłony salonu zamknij", osl: [N5, N6], kier: -1}}
+  KL24:   # P-333
+    1: {k: {n: "LED salonu", tog: [S3, S4, S5]}, dim: [S3, S4], dd: {n: "Film", ust: {Ku1: 0, Ku4: 0, J1: 0, J4: 0, S1: 0, S3: 0, S4: 10, S5: 0}}}
   KL25:   # P-331
     1: {k: {n: "Gotowanie", tog: [Ku1, Ku4, Ku2]}, d: {n: "Kuchnia zgaszona", ust: {Ku1: 0, Ku2: 0, Ku3: 0, Ku4: 0, Ku6: 0}}}
-    2: {k: {n: "Nastrój", ust: {Ku6: 100, Ku3: 30, J1: 60}}, dim: [Ku2]}
-    3: {k: {n: "Światło przejścia", tog: [J4]}, dd: {n: "LED stopni", tog: [J2]}, d: {n: "Strefa dzienna zgaszona", ust: {Ku1: 0, Ku2: 0, Ku3: 0, Ku4: 0, Ku6: 0, J1: 0, J2: 0, J3: 0, J4: 0, S1: 0, S2: 0, S3: 0, S4: 0, S5: 0}}}
+    2: {k: {n: "Nastrój", ust: {Ku6: 100, Ku3: 30, J3: 40, J1: 60}}, dim: [Ku2]}
+    3: {k: {n: "Światło przejścia", tog: [J4]}, dd: {n: "LED stopni", tog: [J2]}, d: {n: "Strefa dzienna zgaszona", ust: {Ku1: 0, Ku2: 0, Ku3: 0, Ku4: 0, Ku6: 0, J1: 0, J2: 0, J3: 0, J4: 0, S1: 0, S3: 0, S4: 0, S5: 0}}}
     4: {k: {n: "Lampa nad stołem", tog: [J1]}, dim: [J1]}
     5: {k: {n: "Wietrzenie", txt: "wyższy bieg rekuperacji przez 30 min"}}
     6: {k: {n: "Wietrzenie", txt: "zatrzymane"}}
@@ -200,11 +189,11 @@ czujniki:
   CZ6: {pok: "2.07", dzien: {PGs: 100}, noc: {PGs: 100}, czas: 120}
 # sceny: poziomy z ha_sceny.yaml i ha_gabinet_1.04.yaml; Dzień i Wyjście obejmują cały dom
 sceny:
-  "Dzienna: Pełne": {ust: {Ku1: 100, Ku2: 100, Ku3: 100, Ku4: 100, Ku6: 100, J1: 100, J2: 100, J3: 100, J4: 100, S1: 100, S2: 100, S3: 100, S4: 100}}
-  "Dzienna: Gotowanie": {ust: {Ku1: 100, Ku2: 100, Ku3: 0, Ku4: 100, Ku6: 100, J4: 60, J1: 30, J2: 30, J3: 40, S1: 0, S2: 0, S3: 30, S4: 0}}
-  "Dzienna: Kolacja": {ust: {Ku1: 0, Ku2: 20, Ku3: 30, Ku4: 0, Ku6: 40, J4: 0, J1: 60, J2: 30, J3: 40, S1: 35, S2: 0, S3: 40, S4: 30}}
-  "Dzienna: Film": {ust: {Ku1: 0, Ku2: 0, Ku3: 10, Ku4: 0, Ku6: 0, J4: 0, J1: 0, J2: 10, J3: 0, S1: 0, S2: 0, S3: 0, S4: 10}}
-  "Dzienna: Noc": {ust: {Ku1: 0, Ku2: 0, Ku3: 30, Ku4: 0, Ku6: 0, J4: 0, J1: 0, J2: 10, J3: 0, S1: 0, S2: 0, S3: 0, S4: 0, S5: 0}}
+  "Dzienna: Pełne": {ust: {Ku1: 100, Ku2: 100, Ku3: 100, Ku4: 100, Ku6: 100, J1: 100, J2: 100, J3: 100, J4: 100, S1: 100, S3: 100, S4: 100}}
+  "Dzienna: Gotowanie": {ust: {Ku1: 100, Ku2: 100, Ku3: 0, Ku4: 100, Ku6: 100, J4: 60, J1: 30, J2: 30, J3: 40, S1: 0, S3: 30, S4: 0}}
+  "Dzienna: Kolacja": {ust: {Ku1: 0, Ku2: 20, Ku3: 30, Ku4: 0, Ku6: 40, J4: 0, J1: 60, J2: 30, J3: 40, S1: 35, S3: 40, S4: 30}}
+  "Dzienna: Film": {ust: {Ku1: 0, Ku2: 0, Ku3: 10, Ku4: 0, Ku6: 0, J4: 0, J1: 0, J2: 10, J3: 0, S1: 0, S3: 0, S4: 10}}
+  "Dzienna: Noc": {ust: {Ku1: 0, Ku2: 0, Ku3: 30, Ku4: 0, Ku6: 0, J4: 0, J1: 0, J2: 10, J3: 0, S1: 0, S3: 0, S4: 0, S5: 0}}
   "Gabinet: Praca": {ust: {G1: 80, G6: 0}}
   "Gabinet: Wideorozmowa": {ust: {G1: 70, G5: 30, G6: 0}}
   "Gabinet: Wieczór": {ust: {G1: 30, G5: 40, G6: 100, GN8a: 100}}

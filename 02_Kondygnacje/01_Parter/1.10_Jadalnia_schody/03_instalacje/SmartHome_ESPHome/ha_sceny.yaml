@@ -13,9 +13,8 @@
       brightness: 255
     light.r_aut_io1_ku4_swiatlo_glowne_kuchni:
       state: 'on'
-    light.dim3_o1_j4:
+    switch.sw_j4:
       state: 'on'
-      brightness: 255
     light.r_aut_pwm1_ku6_kacik_kawowy:
       state: 'on'
       brightness: 255
@@ -29,9 +28,6 @@
       state: 'on'
       brightness: 255
     light.dim1_o1_s1:
-      state: 'on'
-      brightness: 255
-    light.dim2_o2_s2:
       state: 'on'
       brightness: 255
     light.r_aut_pwm2_s3_karnisz_salonu:
@@ -52,9 +48,8 @@
       state: 'off'
     light.r_aut_io1_ku4_swiatlo_glowne_kuchni:
       state: 'on'
-    light.dim3_o1_j4:
+    switch.sw_j4:
       state: 'on'
-      brightness: 153
     light.r_aut_pwm1_ku6_kacik_kawowy:
       state: 'on'
       brightness: 255
@@ -68,8 +63,6 @@
       state: 'on'
       brightness: 102
     light.dim1_o1_s1:
-      state: 'off'
-    light.dim2_o2_s2:
       state: 'off'
     light.r_aut_pwm2_s3_karnisz_salonu:
       state: 'on'
@@ -89,7 +82,7 @@
       brightness: 76
     light.r_aut_io1_ku4_swiatlo_glowne_kuchni:
       state: 'off'
-    light.dim3_o1_j4:
+    switch.sw_j4:
       state: 'off'
     light.r_aut_pwm1_ku6_kacik_kawowy:
       state: 'on'
@@ -106,8 +99,6 @@
     light.dim1_o1_s1:
       state: 'on'
       brightness: 89
-    light.dim2_o2_s2:
-      state: 'off'
     light.r_aut_pwm2_s3_karnisz_salonu:
       state: 'on'
       brightness: 102
@@ -127,7 +118,7 @@
       brightness: 26
     light.r_aut_io1_ku4_swiatlo_glowne_kuchni:
       state: 'off'
-    light.dim3_o1_j4:
+    switch.sw_j4:
       state: 'off'
     light.r_aut_pwm1_ku6_kacik_kawowy:
       state: 'off'
@@ -139,8 +130,6 @@
     light.r_aut_pwm1_j3_zaslona_hs:
       state: 'off'
     light.dim1_o1_s1:
-      state: 'off'
-    light.dim2_o2_s2:
       state: 'off'
     light.r_aut_pwm2_s3_karnisz_salonu:
       state: 'off'
@@ -160,7 +149,7 @@
       brightness: 76
     light.r_aut_io1_ku4_swiatlo_glowne_kuchni:
       state: 'off'
-    light.dim3_o1_j4:
+    switch.sw_j4:
       state: 'off'
     light.r_aut_pwm1_ku6_kacik_kawowy:
       state: 'off'
@@ -172,8 +161,6 @@
     light.r_aut_pwm1_j3_zaslona_hs:
       state: 'off'
     light.dim1_o1_s1:
-      state: 'off'
-    light.dim2_o2_s2:
       state: 'off'
     light.r_aut_pwm2_s3_karnisz_salonu:
       state: 'off'

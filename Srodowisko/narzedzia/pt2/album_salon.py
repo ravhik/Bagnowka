@@ -8,8 +8,8 @@ kadry = [
     ('b','Salon S1','Ściana z telewizorem','Matowy panel i wisząca szafka mają wspólne krawędzie. Dąb powtarza się na półce kominka. Po obu stronach ekranu stoją dwie kolumny.','85″','Ekran na początek. Panel mieści też telewizor 100″.'),
     ('a','Od jadalni','Przejście na taras','Szezlong Sofii i podnóżek są przy oknie. Piąte miejsce to fotelik przy podłokietniku. W dzień zasłona lub żaluzja ogranicza odbicie okna w ekranie.','922 mm','Droga do drzwi. Zawias od strony stałego szklenia do potwierdzenia.'),
     ('d','Szafka RTV','Po zdjęciu dwóch ramek','Tkanina w kolorze taupe ukrywa konsolę i amplituner. Sprzęt wysuwa się do przodu. Przed produkcją trzeba sprawdzić wtyki, wentylację oraz mocowanie do ściany.','120 mm','Wolna przestrzeń pod szafką. Skrajne szuflady otwiera się naciskiem.'),
-    ('c','Wieczór','Światło na zasłonie','Ukryty profil podkreśla fałdy lnu. Małe białe tuby mają ciemne wnętrze i cofnięte źródło światła. Sufit pozostaje gładki.','6 klawiszy','Przy wejściu od jadalni. Rozwinięcie narożnika na arkuszu F-1.09-01.'),
-    ('f','Rozmowa','Ciepłe światło','Wąski snop podkreśla spiek nad kominkiem. Druga para opraw oświetla przejście. Przy panelu widać światło odbite od ściany.','45 / 25 / 35 / 22%','Nastawy początkowe dla grup S1, S2, S3 i S4. Do regulacji po zmroku.'),
+    ('c','Wieczór','Światło na zasłonie','Ukryty profil podkreśla fałdy lnu. Małe białe tuby mają ciemne wnętrze i cofnięte źródło światła. Sufit pozostaje gładki.','1 klawisz','Całe LED salonu. Trzy lampy stoją w jednej linii. Rozwinięcie narożnika na arkuszu F-1.09-01.'),
+    ('f','Rozmowa','Ciepłe światło','Wąski snop podkreśla spiek nad kominkiem. Trzy tuby w jednej linii oświetlają stolik i przejście. Przy panelu widać światło odbite od ściany.','45 / 35 / 22%','Nastawy początkowe dla grup S1, S3 i S4. Do regulacji po zmroku.'),
     ('e','Film','Widok z sofy','Oprawy na suficie i podświetlenie zasłony są wyłączone. Zostaje delikatne tło za panelem. Zacząć od minimum i sprawdzić odbicia także z fotelika.','100″','Docelowa rezerwa. Oś obu ekranów na wysokości 1173 mm.'),
 ]
 
@@ -37,7 +37,7 @@ def album():
         pg.draw_line((921,511),(1160,511),color=miedz,width=.6)
         txt(536,liczba,21,'G',miedz)
         txt(589,opis,13)
-        txt(741,'ZATWIERDZONE     /     22.12.2026',10,'B',miedz,h=40)
+        txt(741,'WNĘTRZE 22.12.2026     /     ŚWIATŁO 29.12.2026',10,'B',miedz,h=40)
         pg.insert_text((32,57),f'W N Ę T R Z A      /      S A L O N                                        0{i}     —     06',fontname='B',fontsize=11,color=ziel)
         pg.insert_text((32,777),'Koncepcja zatwierdzona     /     Wizualizacja poglądowa     /     Dokumentacja wymiarowa na arkuszach 7–10',fontname='A',fontsize=11,color=ziel)
         toc.append([1,title,i])

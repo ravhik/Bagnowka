@@ -32,3 +32,8 @@
 - Pełna tabela klawiszy, zamówienie i bilans żył: [Sterowanie strefy dziennej](../1.10_Jadalnia_schody/03_instalacje/Sterowanie_strefy_dziennej.md). Działanie na prawdziwych modułach niesprawdzone.
 - P4-02 i P4-03 rew. P4.1 oraz wizualizacje: spiżarnia 100 cm, panel KB-3 18 cm z KL25 (P-332).
 - Do zrobienia: P4-11 (26.12) ma jeszcze dawne drzwi spiżarni i tabelę dróg z tamtego układu. Aktualne drzwi: F-1.13.
+
+## Zmiana · 30.12.2026 (P-333)
+
+- Czujnik jakości powietrza i wilgotności **`TH03` (CO₂/RH/T)** przeniesiony jako niewidoczna sonda w skrzynce rozprężnej wywiewu `W-1.11` (`[4740, -11100, 2800]`, dostęp po wyjęciu anemostatu — mierzy powietrze zebrane z całej strefy dziennej 1.09–1.11).
+- Odświeżono arkusze [P4-13](03_instalacje/P4-13_Oswietlenie_Sterowanie.pdf) (rew. `P4.3`) oraz [IE-1.11_K1](03_instalacje/IE-1.11_K1_Elektryka_SmartHome.pdf) (PDF + DWG).

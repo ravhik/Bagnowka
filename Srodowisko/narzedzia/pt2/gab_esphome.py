@@ -61,9 +61,9 @@ def io1():
     restore_mode: ALWAYS_OFF
 """
     t = "\nlight:\n" + li(7, "1.04 LN01 — noc: wejście i cokoły", "ln01") + li(9, "1.04 GN8a — lampka", "gn8a") + li(11, "1.04 G6 — halo TV", "g6")
-    t += "\nswitch:\n" + sw(6, "DIM2.SW1 — G1", "sw_g1", "ALWAYS_OFF", "lustro klawiszy na wejście ściemniacza (krótko = zał./wył., przytrzymanie = ściemnianie)", True)
+    t += "\nswitch:\n" + sw(6, "1.04 G1 — ON/OFF", "sw_g1", "ALWAYS_OFF", "wyjście przekaźnikowe ON/OFF", True)
     t += sw(10, "1.04 GN3D — zezwolenie drukarki 3D", "gn3d", "ALWAYS_OFF", "cewka K-3D w szeregu ze stykiem NC SATEL OUT12 — alarm dymu rozłącza drukarkę bez udziału tego modułu")
-    lus = "    on_press:\n      - switch.turn_on: sw_g1\n    on_release:\n      - switch.turn_off: sw_g1\n"
+    lus = multi(["switch.toggle: sw_g1"], ["switch.toggle: sw_g1"])
     W = lambda n, nazwa, i, tresc="", **k: A.wej(SP, "M-IO", n, nazwa, i, tresc, **k)
     t += "\nbinary_sensor:\n" + W(4, "KL3.k1 — G1", "kl3_k1", lus) + W(5, "KL4.k1 — G1", "kl4_k1", lus)
     t += W(10, "KL3.k2 — Wieczór, przytrzymanie: wyłącz wszystko", "kl3_k2", multi(["light.turn_on: g6", "light.turn_on: gn8a"], ["light.turn_off: g6", "light.turn_off: gn8a"]))
@@ -194,9 +194,9 @@ def pwm2():
 
 def sceny_ha():
     """Sceny L2 (poziomy z gab_dane.SCENY) i trzy automatyzacje. Nazwy encji sprawdzić po adopcji urządzeń."""
-    G1, G5, G6, LAM, N1, N2 = "light.dim2_o1_g1", "light.rpral_pwm2_1_04_g5_witryna_lego", "light.rpral_io1_1_04_g6_halo_tv", "light.rpral_io1_1_04_gn8a_lampka", "cover.rpral_io3_1_04_n1", "cover.rpral_io3_1_04_n2"
+    G1, G5, G6, LAM, N1, N2 = "switch.sw_g1", "light.rpral_pwm2_1_04_g5_witryna_lego", "light.rpral_io1_1_04_g6_halo_tv", "light.rpral_io1_1_04_gn8a_lampka", "cover.rpral_io3_1_04_n1", "cover.rpral_io3_1_04_n2"
     on = lambda p: {"state": "on", "brightness": round(p * 2.55)} if p else {"state": "off"}
-    S = [("Praca", {G1: on(80), G6: on(0)}), ("Wideorozmowa", {G1: on(70), G5: on(30), G6: on(0)}), ("Wieczór", {G1: on(30), G5: on(40), G6: {"state": "on"}, LAM: {"state": "on"}}),
+    S = [("Praca", {G1: {"state": "on"}, G6: on(0)}), ("Wideorozmowa", {G1: {"state": "on"}, G5: on(30), G6: on(0)}), ("Wieczór", {G1: {"state": "on"}, G5: on(40), G6: {"state": "on"}, LAM: {"state": "on"}}),
          ("TV / film", {G1: on(0), G5: on(20), G6: {"state": "on"}, N1: {"state": "closed"}, N2: {"state": "closed"}}),
          ("Dobranoc", {G1: on(0), G5: on(0), G6: on(0), LAM: on(0), N1: {"state": "closed"}, N2: {"state": "closed"}}), ("Wyjście z pokoju", {G1: on(0), G5: on(0), G6: on(0), LAM: on(0)})]
     sc = [dict(id="gabinet_" + re.sub(r"\W+", "_", n.lower().translate(str.maketrans("ąćęłńóśźż", "acelnoszz"))).strip("_"), name=f"Gabinet — {n}", entities=e) for n, e in S]

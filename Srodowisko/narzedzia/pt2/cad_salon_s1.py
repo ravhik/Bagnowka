@@ -339,9 +339,9 @@ def punkty(d, opis=True):
 
 def etykiety_punktow(d, pts):
     """Etykiety punktów: przesunięcia dobrane ręcznie do układu S1."""
-    off = {'S1a': (0, 170), 'S1b': (0, -170), 'S2a': (0, -170), 'S2b': (0, 170), 'KL24': (220, 105), 
-           'GN14': (-280, 0), 'GN15': (-280, -120), 'GN16': (220, -60), 'GN59': (230, 0), 'TS08': (255, 5), 'TH03': (255, -95),
-           'TK01': (0, 170), 'PIR03': (-220, 60), 'DET06': (0, -170), 'DET14': (225, 235), 'LAN03': (-280, 30), 'HD02': (-245, 60),
+    off = {'S1a': (0, 170), 'S1b': (0, -170), 'S1c': (0, 170), 'S1d': (0, 170), 'KL24': (220, 105), 
+           'GN14': (-280, 0), 'GN15': (-280, -120), 'GN16': (220, -60), 'GN59': (230, 0), 'TS08': (255, 5),
+           'TK01': (0, 170), 'PIR03': (-220, 60), 'DET06': (-250, 0), 'DET14': (225, 235), 'LAN03': (-280, 30), 'HD02': (-245, 60),
            'KG1': (-240, 0), 'KG2': (-240, 0)}
     for k, x, y, lay in pts:
         if k in ('KG1', 'KG2'):
@@ -441,12 +441,12 @@ def rzut():
                  [(q['miejsce'], pl(q['odl']/1000)+' m', f"{q['kat']:.0f}°", f"{q['fov']:.0f}°") for q in f], 2.1, 1.4,
                  'FILM    /    TV 100″ 2235 × 1286, spód +530')
     fv = sorted(round(q['fov']) for q in f)
-    r.pakapit(f'Kąty między krawędziami ekranu z pięciu miejsc wynoszą {fv[0]}–{fv[-1]}°. Oczy na sofie +1030, na fotelu +1100. W dzień zasłona lub żaluzja ogranicza odbicie O5. Przy filmie wyłączyć S1, S2 i S3.', 418, y+40, 160, 2.0, inter=1.55)
+    r.pakapit(f'Kąty między krawędziami ekranu z pięciu miejsc wynoszą {fv[0]}–{fv[-1]}°. Oczy na sofie +1030, na fotelu +1100. W dzień zasłona lub żaluzja ogranicza odbicie O5. Przy filmie wyłączyć S1 i S3.', 418, y+40, 160, 2.0, inter=1.55)
     r.tabela(300, y-8, [('Punkt', 32), ('Położenie', 43), ('Koordynacja  /  mm od gotowych powierzchni', 204)], [
-        ('KL24', 'SZ4 od salonu', '150 od narożnika z jadalnią, h 1100. KL11 na sąsiednim licu. Przy stole 3400 za wsuniętymi krzesłami zostaje 605.'),
+        ('KL24', 'SZ4 od salonu', '150 od narożnika z jadalnią, h 1100, jeden klawisz tylko dla LED. Przy stole 3400 za wsuniętymi krzesłami zostaje 605.'),
         ('PIR03', 'SW18 przy kominku', '300 od obudowy kominka, h 2400. Oś 45° na okno O5, wkład poza polem widzenia.'),
-        ('S1a / S1b', 'stolik / kominek', 'Oś owalu i akcent na spieku powyżej szkła. Tuby z cofniętym źródłem.'),
-        ('S2a / S2b', 'przejście', 'Po obu stronach nawiewu, 850 od osi TV. DIM2.O2.'),
+        ('S1c / S1a / S1d', 'jedna linia, X 11120', 'Rytm 1350 razem z J4d w przejściu. S1a nad środkiem owalu, DET06 w tej samej linii. DIM1.O1.'),
+        ('S1b', 'kominek', 'Akcent na spieku powyżej szkła, na tym samym obwodzie. Tuba z cofniętym źródłem.'),
         ('S3 / S4', 'karnisz / panel', 'Profile osłonięte. Film wyłącznie S4 na 10%.'),
         ('GN14 / LAN03', 'za szafką', 'Osobne doprowadzenia w dwóch środkowych modułach. Dostęp po zdjęciu ramek.'),
         ('GN15 / HD02', 'za ekranem', 'Rozsunięte o 900. Zweryfikować punkty pod uchwyt wybranego TV.'),
@@ -459,24 +459,22 @@ def rzut():
     d2.poly(box(-1160,0,500,2800),'A-SCIANA-WYKONCZ',30)
     d2.fill(box(-1160,25,-15,720), TKANINA, 'W-MEBLE',20)
     d2.t(-595,340,'Sofia  /  oparcie',2)
-    for k,w,h,lay in [('KL24',142,90,'E-STEROWANIE'),('TS08',71,90,'T-AUTOMATYKA'),('TH03',71,90,'T-AUTOMATYKA'),('GN16',160,84,'E-GNIAZDO')]:
+    for k,w,h,lay in [('KL24',90,90,'E-STEROWANIE'),('DET14',80,80,'T-SSWIN'),('GN16',160,84,'E-GNIAZDO')]:
         _,y,z=SA.punkty()[k]
         x=y+13685
         d2.poly(box(x-w/2,z-h/2,x+w/2,z+h/2),lay,35)
         if k=='KL24':
-            for dx in (-35.5,0,35.5):                            # P-331: TP4.01 (2 × 2) i TP2.01
-                d2.line((x+dx,z-h/2),(x+dx,z+h/2),lay)
-            d2.line((x-w/2,z),(x,z),lay)
+            d2.poly(box(x-27.5,z-27.5,x+27.5,z+27.5),lay)            # P-333: TP1.01, TS08 w puszce pod klawiszem
         if k=='GN16':
             d2.t(x-110,z,k,1.9,al='MR',b=True,lay=lay,tlo=True)
-    d2.t(230,1210,'TH03 | TS08 | KL24',1.9,b=True,lay='E-STEROWANIE',tlo=True)      # P-281: jedna ramka
+    d2.t(230,1100,'KL24',1.9,b=True,lay='E-STEROWANIE',tlo=True)
+    d2.t(230,1500,'DET14',1.9,b=True,lay='T-SSWIN',tlo=True)
     d2.dim([0,300,1100,2800],850,'y',500)
     d2.dim([350,500],1850,'x',1095)
     d2.t(-340,2330,'Do jadalni  →',2.2,b=True)
-    d2.t(-340,2190,'KL11 na drugim licu',1.9)
     d2.t(-715,90,'±0,00',1.9)
     panel(r,445,182,'C    Dostęp do KL24',133)
-    r.pakapit('Klawisze na ścianie zachodniej, od strony salonu. Oś 150 mm od wykończonego narożnika. Ramka TR4/142, 303 × 90, od lewej: TH03, TS08, światło TP4.01, osłony TP2.01 (P-331). Na licu północnym pozostaje KL11. Przed osadzeniem puszek sprawdzić wymiary wybranego osprzętu i głębokość zabudowy.',445,170,130,2.1,inter=1.6)
+    r.pakapit('Jeden klawisz TP1.01/142 na ścianie zachodniej, od strony salonu, tylko dla LED salonu. Oś 150 mm od wykończonego narożnika, w tej samej osi czujka czadu DET14 (H 1500) i gniazdo GN16 (H 300). Czujnik temperatury TS08 jest w puszce pod klawiszem, bez osobnego pola. Lampy i osłony obsługuje KL10 przy wejściu z holu (P-333).',445,170,130,2.1,inter=1.6)
     r.pakapit('Dojście na co dzień od strony stołu, przy rozstawieniu świątecznym od strony okna jadalni. Zachować wolne miejsce przy podłokietniku. Wariant D z choinką na arkuszu 03 blokuje dostęp do klawiszy i odpada.',445,139,130,2.1,inter=1.6)
     r.polnoc(40, 40)
     r.podzialka(60, 30, 20, 4)

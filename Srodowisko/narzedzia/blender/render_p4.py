@@ -18,10 +18,35 @@ WIDOKI.update({
     "U1": ("Moduł uniwersalny pod schodami", (9950, -11900, 1650), (8330, -9650, 520), 27, "dzien", None, 1.5, 1.15),
     "F1": ("Lodówka względem frontów", (5450, -11650, 1500), (4330, -9650, 1180), 27, "dzien", None, 1.2, .85),
     "L1": ("Stół i półwysep — lampy", (10300, -12800, 1450), (5600, -11300, 1150), 24, "dzien", None, 1.7, .7),
+    "TAB": ("Ściana WC: klawisze przy wejściu z holu, tablet pod klimatyzatorem", (8350, -11250, 1480), (11525, -10560, 1400), 25, "dzien", None, 1.2, 1.1),
     "V07": ("Spiżarnia — strefa przy drzwiach (ściana płd.)", (5120, -7480, 1460), (4920, -8825, 1120), 17, "sztuczne", None, 1.35, 1.1),
 })
 BALANS.update(V07=4150)
 TINTA.update(V07=-14)
+
+
+_dekoracje2 = dekoracje
+
+
+def dekoracje():
+    """Jednostka W3 na ścianie WC (klimatyzacja.yaml: 798 × 245 × 299, oś y −10984, H 2350), bryła poglądowa."""
+    _dekoracje2()
+    mat = bpy.data.materials.new("W3")
+    mat.use_nodes = True
+    mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (.82, .82, .81, 1)
+    ciem = bpy.data.materials.new("W3 wylot")
+    ciem.use_nodes = True
+    ciem.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (.05, .05, .05, 1)
+    for n, sx, sy, sz, x, z_, m, r in (("W3", .245, .798, .299, 11.4025, 2.35, mat, .035), ("W3 wylot", .10, .70, .012, 11.35, 2.205, ciem, .003)):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(x, -10.984, z_))
+        o = bpy.context.object
+        o.name, o.scale = n, (sx, sy, sz)
+        bpy.ops.object.transform_apply(scale=True)
+        b = o.modifiers.new("faza", "BEVEL")
+        b.width, b.segments = r, 5
+        o.data.materials.append(m)
+        for f in o.data.polygons:
+            f.use_smooth = False
 
 
 def trawertyn():

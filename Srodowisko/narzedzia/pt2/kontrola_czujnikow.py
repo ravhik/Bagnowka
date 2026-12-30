@@ -2,7 +2,8 @@
 """Reguła CT (P-231, uwaga inwestora 26.12.2026): czujnik temperatury sterujący ogrzewaniem nie może mierzyć czegoś innego niż powietrze w pokoju.
 
 CT-01 ściana wewnętrzna; CT-02 oś 1,45–1,50 m; CT-03 odległość od źródeł fałszu; CT-04 nie za meblem ani otwartym skrzydłem;
-CT-05 (P-281) zamiast CT-02 wolno H 1100, gdy czujnik zajmuje pole ramki klawiszy 24 V: ta sama ściana i wysokość, raster 71.
+CT-05 (P-281, P-333) zamiast CT-02 wolno H 1100, gdy czujnik jest w puszce klawiszy 24 V, za mechanizmem (to samo miejsce co KL).
+CT-06 (P-333, decyzja inwestora) czujnik nie ma własnego widocznego pola w ramce; pokoje jeszcze nieprzerobione: DO_PRZEROBIENIA.
 Odległości to założenie projektu (dobra praktyka), do porównania z DTR wybranego czujnika. Punkt PT-T: element w puszce pod zaślepką ze szczelinami.
 Użycie: kontrola_czujnikow.py → tabela; sprawdz(punkty) → lista naruszeń; test: Srodowisko/testy/test_kontrola_czujnikow.py.
 """
@@ -35,14 +36,14 @@ ZASLONIETE = [
 
 
 MODUL = 71
-POLA_KL = {'KL10': 2, 'KL24': 2}                                  # moduły klawiszy w ramce; domyślnie 1
+DO_PRZEROBIENIA = {'1.03', '1.04', '1.08'}                      # P-281: tu czujnik ma jeszcze pole obok klawiszy; tak samo 2.02, 2.04, 2.05
 
 
 def w_ramce(xyz, klawisze):
     """CT-05: klawisze {id: (x, y, z)} z tego samego pokoju."""
     for n, (x, y, z) in klawisze.items():
         dx, dy = abs(x - xyz[0]), abs(y - xyz[1])
-        if z == xyz[2] == 1100 and min(dx, dy) < 2 and abs(max(dx, dy) - MODUL * (POLA_KL.get(n, 1) + 1) / 2) <= 2:
+        if z == xyz[2] == 1100 and (max(dx, dy) < 2 or min(dx, dy) < 2 and abs(max(dx, dy) - MODUL) <= 2):
             return n
     return None
 
@@ -67,6 +68,8 @@ def sprawdz(P):
         d = lambda opis, reg='CT-03': out.append((k, reg, opis))
         if not 1450 <= z <= 1500 and not w_ramce(a[2:5], {n: p[2:5] for n, p in P.items() if n.startswith('KL') and p[0] == a[0]}):
             d(f'oś {z} mm', 'CT-02')
+        if a[0] not in DO_PRZEROBIENIA and z == 1100 and not any(n.startswith('KL') and p[2:5] == a[2:5] for n, p in P.items()):
+            d('osobne pole czujnika', 'CT-06')
         if q.distance(zewn) < 60 and k not in WYJATEK_SCIANA:
             d('ściana zewnętrzna', 'CT-01')
         for n, b in otw:

@@ -23,22 +23,22 @@ class Sterowanie(unittest.TestCase):
         self.assertEqual(D.DOK.read_text(encoding='utf8'), D.dokument(S, P, A))
 
     def test_mechanizm(self):
-        self.blad('SD-01', lambda s, *_: s['punkty']['KL11']['moduly'][0].update(mech='TEW4.01'))
+        self.blad('SD-01', lambda s, *_: s['punkty']['KL25']['moduly'][0].update(mech='TEW4.01'))
 
     def test_adres(self):
         self.blad('SD-02', lambda s, p, *_: p['KL25'].__setitem__(5, p['KL25'][5].replace('DI17', 'DI23')))
 
     def test_raster(self):
-        self.blad('SD-03', lambda s, *_: s['punkty']['KL10']['moduly'][2]['poz'].__setitem__(1, -10190))
+        self.blad('SD-03', lambda s, *_: s['punkty']['KL10']['moduly'][1]['poz'].__setitem__(2, 1080))
 
     def test_zaslona(self):
         """Położenie z rev2 (X 8790) było za zasłoną."""
-        self.blad('SD-04', lambda s, *_: s['punkty']['KL11']['moduly'][0].update(poz=[8790, -13185, 1100]))
+        self.blad('SD-04', lambda s, *_: (s['punkty']['KL25'].update(pom='1.10'), [m['poz'].__setitem__(slice(0, 2), [8790, -13185]) for m in s['punkty']['KL25']['moduly']]))
 
     def test_pod_panelem(self):
         def f(s, *_):
-            for m, y in zip(s['punkty']['KL10']['moduly'], (-10429, -10500, -10571)):
-                m['poz'][1] = y
+            for m in s['punkty']['KL10']['moduly']:
+                m['poz'][1] = -10984
         self.blad('SD-04', f)
 
     def test_jeden_kabel(self):
@@ -47,9 +47,20 @@ class Sterowanie(unittest.TestCase):
     def test_zapas_zyl(self):
         """P-332: sześć klawiszy na jednym Cat.6 zostawiało jedną wolną żyłę."""
         def f(s, p, *_):
-            s['punkty']['KL24'].update(kable={'C416': [f'k{i}' for i in range(1, 7)]})
-            p['KL24'][7] = 'C416'
+            s['punkty']['KL10'].update(kable={'C082': [f'k{i}' for i in range(1, 7)], 'C507': ['k7', 'k8']})
         self.blad('SD-05', f)
+
+    def test_bez_pola_czujnika(self):
+        """P-333, decyzja inwestora: w ramce tylko klawisze, czujnik w puszce pod klawiszem; bez KL11, KL24 jeden klawisz LED."""
+        self.blad('SD-09', lambda s, *_: s['punkty']['KL10']['moduly'].append({'mech': 'TS09 (zaślepka)', 'poz': [11525, -10034, 1029]}))
+        self.blad('SD-09', lambda s, p, *_: p['TS08'].__setitem__(3, -13442))
+        self.assertNotIn('KL11', P)
+        self.assertEqual(D.klawisze(S['punkty']['KL24']), {'k1': 'LED'})
+
+    def test_sciana_z_tabletem(self):
+        """P-333: dwie osie. Przy holu PIR04 nad KL10, dalej klimatyzator W3, tablet HA1 i gniazdo GN92."""
+        self.assertEqual(P['PIR04'][3], P['KL10'][3])
+        self.assertEqual({P[k][3] for k in ('W3', 'HA1', 'GN92')}, {-10984})
 
     def test_bryla(self):
         self.blad('SD-08', lambda s, p, i, a: next(q for q in i['punkty'] if q['id'] == 'KL25')['par']['moduly'].pop())

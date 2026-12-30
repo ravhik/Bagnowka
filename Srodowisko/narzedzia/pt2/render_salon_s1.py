@@ -369,7 +369,7 @@ def jadalnia(M):
 
 def sufit_i_osprzet(M, pora):
     P = D["punkty"]
-    for k in ("S1a", "S1b", "S2a", "S2b"):
+    for k in ("J4d", "S1a", "S1b", "S1c", "S1d"):
         x, y, _ = P[k]
         # Osłona natynkowa z rzeczywistym otworem oraz cofniętym źródłem.
         ob = D["oswietlenie"]
@@ -387,10 +387,11 @@ def sufit_i_osprzet(M, pora):
     for k in ("DET06",):
         x, y, _ = P[k]
         RS.walec(k, (x, y), 50, H - 45, H, M["biel"], seg=32)
-    RS.walec("N109", (12300, -15060), 110, H - 8, H, M["biel"], seg=48)
+    for i, yn in enumerate((-15060, -16650)):                   # N-1.09, N-1.09b (P-327)
+        RS.walec(f"N109_{i}", (12300, yn), 110, H - 8, H, M["biel"], seg=48)
     x, y, z = P["KL24"]
-    RS.box("KL24", (x,y-223,z-45,x+7,y+80,z+45), M["kaszmir"], 1)              # P-331: TH03, TS08, TP4.01, TP2.01 (sterowanie_dzienna.yaml)
-    for dy, n in ((-178, 1), (-107, 1), (-36, 4), (35, 2)):
+    RS.box("KL24", (x,y-45,z-45,x+7,y+45,z+45), M["kaszmir"], 1)              # P-333: jeden klawisz LED, TS08 pod nim
+    for dy, n in ((0, 1),):
         for i in range(n):
             a, b, h = (y+dy-27, y+dy+27, 54) if n == 1 else (y+dy-27+(i//(n//2))*27.5, y+dy-.5+(i//(n//2))*27.5, 108/n)
             v = z+27-(i%max(1,n//2)+1)*h
@@ -482,7 +483,7 @@ def swiatla(pora):
 
     k = D["karnisz"]
     zk = k["z"][0] + 15
-    a, b, c, e = D["oswietlenie"]["sceny"]["Film" if pora=="film" else "Rozmowa"]
+    a, c, e = D["oswietlenie"]["sceny"]["Film" if pora=="film" else "Rozmowa"]
     if c:
         pas("S3_LED", (XW+60, YS+130, zk), (XE-60, YS+130, zk), ((XW+XE)/2, YS+40, 0), 16, 68*c)
     kz = D["kominek"]                                             # S5: wnęka pod kominkiem, świeci na cofnięty cokół i posadzkę (P-287)
@@ -494,14 +495,14 @@ def swiatla(pora):
     for i, z in enumerate(p["z"]):
         z += 20 if i==0 else -20
         pas("S4", (XE-25,p["y"][0]+60,z), (XE-25,p["y"][1]-60,z), (XE+25,D["tv"]["os_y"],z+(90 if i else -90)), 12, (10 if pora=="film" else 26)*e, RS.temp(6500 if pora=="film" else 2700))
-    for k, scale in (("S1a",a),("S1b",a),("S2a",b),("S2b",b)):
+    for k, scale in (("S1a",a),("S1b",a),("S1c",a),("S1d",a)):
         if not scale:
             continue
         x,y,_ = D["punkty"][k]
         ld=bpy.data.lights.new(k, "SPOT")
-        ld.energy=scale*(65 if k.startswith("S2") else 35)
+        ld.energy=scale*(35 if k=="S1b" else 50)
         ld.color=RS.temp(2400)
-        ld.spot_size=math.radians({"S1a":36,"S1b":30}.get(k,52))
+        ld.spot_size=math.radians({"S1b":30}.get(k,52))
         ld.spot_blend=.85
         ld.shadow_soft_size=.01
         o=bpy.data.objects.new(k,ld)

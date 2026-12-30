@@ -8,6 +8,10 @@ from shapely.geometry import LineString, Point, box
 from salon_s1 import Salon, ROOT, DATA, read
 
 
+LAMPY = ('S1a', 'S1b', 'S1c', 'S1d')
+LINIA = ('J4d', 'S1c', 'S1a', 'S1d')          # P-333: jedna linia i jeden rytm od przejścia do okna
+
+
 def baza():
     return json.loads((ROOT/'01_Baza_Domu/instalacje/punkty_parter_baza.json').read_text('utf8'))
 
@@ -30,7 +34,7 @@ def optyka(s, punkty):
     t = s.c['tv']
     wyniki = []
     for nazwa, (x, y, z) in s.miejsca():
-        for k in ('S1a', 'S1b', 'S2a', 'S2b'):
+        for k in LAMPY:
             u, v, h = punkty[k]
             h += a['cofniecie']-a['wysokosc']
             # S1b jest nakierowana na ścianę kominka, pozostałe pionowo.
@@ -46,11 +50,14 @@ def optyka(s, punkty):
 
 def siatka(s, d, scena):
     """Rozsył cos^n dla pełnego kąta połówkowego. Granica ścięcia wynika z przesłony.
-    Bez S1b (akcent), odbić i światła pośredniego. Ocena porównawcza przed doborem IES.
+    Bez S1b (akcent). Światło odbite z LED S3 i S4: równomierna ocena ze współczynnika odbicie.
+    Ocena porównawcza przed doborem IES.
     """
     a = s.c['oswietlenie']
     mnoz = a['sceny'][scena]
     stan = read(DATA/'wymagania.yaml')['oswietlenie']
+    led = lumeny_led(s, d)
+    tlo = a['odbicie']*(mnoz[1]*led[0]+mnoz[2]*led[1])/(s.poly.area/1e6)
     for nazwa, pom, pole, wys, cel, prog in stan['strefy']:
         if pom != '1.09':
             continue
@@ -61,8 +68,8 @@ def siatka(s, d, scena):
             xc, yc = t['xy']
             maska = ((x-xc)*2/t['wym'][0])**2 + ((y-yc)*2/t['wym'][1])**2 <= 1
             x, y = x[maska], y[maska]
-        E = np.zeros_like(x)
-        for k in ('S1a', 'S2a', 'S2b'):
+        E = np.full_like(x, tlo)
+        for k in ('S1a', 'S1c', 'S1d'):
             u, v, h = d['punkty'][k][2:5]
             H = (h-a['wysokosc']-wys)/1000
             lm, rozsyl = d['oprawy'][k][2:4]
@@ -70,7 +77,7 @@ def siatka(s, d, scena):
             r = np.hypot((x-u)*.001, (y-v)*.001)/H
             cos = (1+r*r)**-.5
             wid = np.clip(((a['otwor']+a['zrodlo'])/2-r*a['cofniecie'])/a['zrodlo'], 0, 1)
-            E += mnoz[int(k[1])-1]*lm*(n+1)/(2*math.pi*H**2)*cos**(n+3)*wid
+            E += mnoz[0]*lm*(n+1)/(2*math.pi*H**2)*cos**(n+3)*wid
         E *= stan['wsp_utrzymania']
         yield nazwa, float(E.mean()), float(E.min()/E.mean()) if E.max() else None, cel, prog
 
@@ -106,6 +113,12 @@ def kontrola(s, d):
             e.append('KL24 niedostępne')
     if p['S1a'][:2] != s.c['stolik']['xy']:
         e.append('S1a poza środkiem stolika')
+    if len({p[k][0] for k in (*LINIA,'DET06')}) > 1 or len({p[a][1]-p[b][1] for a,b in zip(LINIA,LINIA[1:])}) > 1:
+        e.append('lampy poza linią albo rytmem')
+    if len({d['oprawy'][k][2] for k in LINIA[1:]}) > 1 or len({d['punkty'][k][5] for k in LAMPY}) > 1:
+        e.append('lampy salonu różne albo na kilku obwodach')
+    if p['GN59'] != [9275, round(s.s)+300, 300]:
+        e.append('GN59 poza 30 cm od rogu i podłogi')
     if abs(p['GN15'][1]-p['HD02'][1]) < 160:
         e.append('GN15 koliduje z HD02')
     if box(*s.kominek['wklad']['rect']).distance(Point(*p['DET06'][:2])) < 2500:
@@ -113,15 +126,15 @@ def kontrola(s, d):
     N = nawiewy().values()
     if min(math.dist(n,p['DET06'][:2]) for n in N) < 1000:
         e.append('DET06 w strefie nawiewu')
-    for k in ('S1a','S1b','S2a','S2b'):
+    for k in LAMPY:
         if min(math.dist(n,p[k][:2]) for n in N) < 450 or math.dist(p['DET06'][:2], p[k][:2]) < 500:
             e.append(k+' kolizja na suficie')
-        if d['punkty'][k][5] != d['oprawy'][k][7] or (k.startswith('S2') and 'DIM2.O2' not in d['punkty'][k][5]):
+        if d['punkty'][k][5] != d['oprawy'][k][7]:
             e.append(k+' błędny kanał')
     for miejsce,k,kat,limit,odbicie,_ in optyka(s,p):
         if kat <= limit or odbicie:
             e.append(f'{miejsce} / {k} widoczne źródło lub odbicie')
-    if a['sceny']['Film'][:3] != [0,0,0] or not 0 < a['sceny']['Film'][3] <= .1:
+    if a['sceny']['Film'][:2] != [0,0] or not 0 < a['sceny']['Film'][2] <= .1:
         e.append('Film wymaga wyłącznie S4 do 10%')
     for nazwa,em,u,cel,prog in siatka(s,d,'Sprzątanie'):
         if em < cel or not u or u < prog:
@@ -129,12 +142,13 @@ def kontrola(s, d):
     return e
 
 
+def lumeny_led(s,d):
+    op, p = d['oprawy'], s.c['panel_tv']['y']
+    return (s.e-9275-120)*int(op['S3'][2].split()[0])/1000, (p[1]-p[0]-120)*2*int(op['S4'][2].split()[2])/1000
+
+
 def lumeny(s,d):
-    op = d['oprawy']
-    p = s.c['panel_tv']['y']
-    return (sum(op[k][2] for k in ('S1a','S1b','S2a','S2b'))
-            + (s.e-9275-120)*int(op['S3'][2].split()[0])/1000
-            + (p[1]-p[0]-120)*2*int(op['S4'][2].split()[2])/1000)
+    return sum(d['oprawy'][k][2] for k in LAMPY)+sum(lumeny_led(s,d))
 
 
 if __name__ == '__main__':

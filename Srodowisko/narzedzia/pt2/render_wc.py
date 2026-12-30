@@ -790,15 +790,12 @@ def akcesoria_i_osprzet(M_, pora):
     box("GN13_ramka", (12205 - 42, D.YS_G - 1, 300 - 42, 12205 + 42, D.YS_G + 8, 300 + 42), M_["osprzet"], bevel=1.5)
     box("GN13_klapka", (12205 - 26, D.YS_G + 7, 300 - 26, 12205 + 26, D.YS_G + 12, 300 + 26), M_["osprzet"], bevel=1.0)
 
-    # Ściana N: GN91 (+30), KL9 i TS07 w jednej ramce (+110)
+    # Ściana N: GN91 (+30), KL9 (+110); TS07 ukryty w puszce pod klawiszem (P-333, bez osobnego pola)
     box("GN91_ramka", (12050 - 42, D.YN_G - 8, 300 - 42, 12050 + 42, D.YN_G + 1, 300 + 42), M_["osprzet"], bevel=1.5)
     box("GN91_klapka", (12050 - 26, D.YN_G - 11, 300 - 26, 12050 + 26, D.YN_G - 7, 300 + 26), M_["osprzet"], bevel=1.0)
     box("KL9_ramka", (12320 - 42, D.YN_G - 8, 1100 - 42, 12320 + 42, D.YN_G + 1, 1100 + 42), M_["osprzet"], bevel=1.5)
     for dx in (-18, 18):
         box(f"KL9_kl_{dx}", (12320 + dx - 14, D.YN_G - 12, 1100 - 26, 12320 + dx + 14, D.YN_G - 7, 1100 + 26), M_["osprzet"], bevel=1.0)
-    box("TS07_ramka", (12249 - 35, D.YN_G - 8, 1100 - 42, 12249 + 42, D.YN_G + 1, 1100 + 42), M_["osprzet"], bevel=1.5)      # P-281: w ramce z KL9
-    for dz in (-10, 0, 10):
-        box(f"TS07_szczelina_{dz}", (12249 - 14, D.YN_G - 8.6, 1100 + dz - 1.2, 12249 + 14, D.YN_G - 7.6, 1100 + dz + 1.2), M_["oczko_off"])
 
     # Sufit GK (+2660 mm): lampa wpuszczana WC1, anemostat W-1.08, czujnik MW4
     oprawa_on = pora in ("dzien", "wieczor")

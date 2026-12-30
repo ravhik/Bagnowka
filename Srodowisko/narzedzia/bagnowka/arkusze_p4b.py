@@ -243,7 +243,7 @@ YLISTA = 200
 def p13(m):
     s = 50
     stare = dict(m.pr["projekt"])
-    m.pr["projekt"].update(data="2026-12-29", rewizja="P4.2")                      # P-331, P-332
+    m.pr["projekt"].update(data="2026-12-29", rewizja="P4.3")                      # P-331…P-333
     r = ark("P4-13", "Oświetlenie i sterowanie", "Układ opraw, działanie klawiszy, zasilacze i przewody, obliczenia natężenia; podstawowe funkcje działają w modułach, bez sieci i bez Home Assistant", "1:50, 1:4", m, br="Elektryka")
     m.pr["projekt"].update(stare)
     ok = (2100, -13700, 11700, -6700)
@@ -261,15 +261,14 @@ def p13(m):
         g = q["id"].rstrip("abcde")
         r.opis([q["id"]], q["xy"], s, 1.8, "O-OPRAWA", 2.6, None, kier={"Ku2": [90, 270], "J1": [60, 45]}.get(g, [0, 45]))
         vid.add(g)
-    for i, p, k in (("Ku3", (5200, -11500), [0, 20]), ("Ku6", (3300, -9330), [90, 80]), ("J2", (9000, -9100), [60, 45]), ("J3", (8300, -13100), [90]), ("KL25", (5790, -9640), [250, 270]), ("KL10", (11500, -10136), [180, 160]), ("KL11", (9150, -13185), [90, 80]), ("HA1", (11500, -10500), [180, 200]), ("KL26", (3200, -13185), [90, 80])):
+    for i, p, k in (("Ku3", (5200, -11500), [0, 20]), ("Ku6", (3300, -9330), [90, 80]), ("J2", (9000, -9100), [60, 45]), ("J3", (8300, -13100), [90]), ("KL25", (5790, -9640), [250, 270]), ("KL10", (11500, -10034), [180, 160]), ("HA1", (11500, -10984), [180, 200]), ("KL26", (3200, -13185), [90, 80])):
         r.opis([i], p, s, 1.8, "E-STEROWANIE" if i.startswith("K") and "L" in i else "O-OPRAWA", 3, None, kier=k, tlo=True)
     r.pt("Oprawy, LED i przyciski   1:50", 24, 381, 2.6, gr=True)
     SD = _sterowanie()
     ST = SD.wczytaj()[0]
     yk = r.tabela(220, 385, [("Klawisz", 24), ("Krótko", 38), ("Długo, od 0,6 s", 29), ("Dwuklik", 30), ("Wejście", 27), ("Wyjście", 30)], SD.wiersze_linii(ST), 1.7, .75, "DZIAŁANIE KLAWISZY — w modułach R-AUT, bez sieci (wyjątki obok)")
     r.pt("Ramki od frontu, Simon 55 kaszmir   1:4", 220, yk - 7, 2.5, gr=True)
-    yr = SD.rysuj_ramki(r, 220, yk - 12, 4, ("KL10", "KL25", "KL26"))
-    yr = SD.rysuj_ramki(r, 220, yr - 5, 4, ("KL24", "KL11"))
+    yr = SD.rysuj_ramki(r, 220, yk - 12, 4, ("KL10", "KL25", "KL26", "KL24"))
     print("P4-13: tabela klawiszy do y", round(yk), "ramki do y", round(yr))
     wi = [["J3 zasłona", "PWM1.CH3", "34"], ["Ku2 półwysep", "PWM1.CH6", "28"], ["Ku3 pod ladą", "PWM1.CH4", "10"], ["Ku6 kącik", "PWM1.CH7", "12"], ["Razem", "LZ2, 150 W", "84"]]
     yr = r.tabela(220, yr - 6, [("LZ2 — 24 V", 34), ("Kanał", 30), ("W", 12)], wi, 2.0, 1.0, "OBCIĄŻENIE ZASILACZA")
@@ -289,7 +288,7 @@ def p13(m):
     sn = list(m.inst["sceny"])
     wi = [[g.rstrip("ab")] + [f"{round(m.inst['sceny'][n].get(g, 1.0) * 100)}" for n in sn] for g in ("Ku1a", "Ku4a", "Ku2", "Ku3", "Ku6", "J1", "J2", "J3", "J4a")]
     y = r.tabela(x, y - 4, [("Scena [%]", 30)] + [(n.split(" (")[0], 30) for n in sn], wi, 2.0, .8, "SCENY Z TABLETU (Home Assistant)")
-    wi = [["Brak sieci lub HA", "działają wszystkie klawisze, ściemnianie, osłony z blokadami, czujniki schodów i spiżarni; nie działają tablet, sceny z dwukliku i J1 po Nastroju"], ["Brak zasilania", "po powrocie światła zostają wyłączone; LZ-S i LZ-J włączają się same"], ["Przyciski", "Simon 55 TP4.01 i TP2.01, zestyk zwierny, 24 V SELV; te same klawisze równolegle na jednym wejściu"], ["Ku4 na przekaźniku", "bez ściemniania: światło ogólne i do sprzątania; nastrój dają Ku2, Ku6, Ku3"], ["Tablet HA1", "8″, RJ45 PoE, ściana WC od jadalni; kable C084 + C448; sceny, osłony, ogrzewanie"], ["Wspólne styki", "KL25.1, KL26.1, KL26.2 i linia J4 (KL10.1, KL25.3) wchodzą do kilku modułów na jednym zasilaczu PS24; typ wejść płytek sprawdzić przy dostawie, w razie potrzeby przekaźnik sprzęgający"], ["Drzwi i wiatr", "N5 nie zjeżdża przy otwartych drzwiach salonu (KT08), N7 przy otwartych drzwiach jadalni (KT09), obie przy wietrze; N7 podnosi się sama po otwarciu drzwi (HA)"]]
+    wi = [["Brak sieci lub HA", "działają wszystkie klawisze, ściemnianie, osłony z blokadami, czujniki schodów i spiżarni; nie działają tablet, sceny z dwukliku i J1 po Nastroju"], ["Brak zasilania", "po powrocie światła zostają wyłączone; LZ-S i LZ-J włączają się same"], ["Przyciski", "Simon 55 TP4.01, TP2.01 i TP1.01, zestyk zwierny, 24 V SELV; te same klawisze równolegle na jednym wejściu"], ["Ku4 na przekaźniku", "bez ściemniania: światło ogólne i do sprzątania; nastrój dają Ku2, Ku6, Ku3"], ["Tablet HA1", "8″, RJ45 PoE, ściana WC od jadalni, pod klimatyzatorem; kable C084 + C448; sceny, osłony, ogrzewanie"], ["Wspólne styki", "KL25.1, KL26.1, KL26.2, linia J4 (KL10.1, KL25.3) i LED salonu (KL10.4, KL24.1) wchodzą do kilku modułów na jednym zasilaczu PS24; typ wejść płytek sprawdzić przy dostawie, w razie potrzeby przekaźnik sprzęgający"], ["Drzwi i wiatr", "N5 nie zjeżdża przy otwartych drzwiach salonu (KT08), N7 przy otwartych drzwiach jadalni (KT09), obie przy wietrze; N7 podnosi się sama po otwarciu drzwi (HA)"]]
     y = r.tabela(x, y - 4, [("", 34), ("Działanie", w - 34)], wi, 2.0, 1.0, "NIEZAWODNOŚĆ")
     uwagi(r, x, y - 3, w, ["R-AUT ma jeden moduł IO i dwa moduły LED (P-285). Program ESPHome ma adresy z tego arkusza (P-331). KL26.2 długo: IO1 → Home Assistant → RG/IO1; bez sieci ogród włącza KL-T na tarasie (P-332). Klawisze bez podświetlenia."], 2.0)
     yl = r.tabela(404, YLISTA, [("", 6), ("Sprawdzić przed zamknięciem R-AUT", 62), ("Prawidłowo", 66), ("Wynik", 18), ("Data, podpis", 28)], [(q["nr"], q["co"], q["dobrze"], "", "") for q in ST["lista_RAUT"]], 1.8, 1.0, "UWAGI WYKONAWCZE — prefabrykacja R-AUT (P-332); sposób prób: Sterowanie strefy dziennej, rozdz. 5")

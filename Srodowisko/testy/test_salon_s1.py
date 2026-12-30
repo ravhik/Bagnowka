@@ -143,9 +143,13 @@ class Koordynacja(unittest.TestCase):
 
     def test_swiatlo(self):
         p = self.d['punkty']
-        p['S2a'][3],p['S2b'][3] = -13760,-16360
+        self.s.c['oswietlenie']['odbicie'] = 0
         self.sprawdz('nierównomiernie')
-        p['S2a'][5] = 'DIM1.O2 (S2)'
+        p['S1c'][3] = -13760
+        self.sprawdz('poza linią')
+        p['GN59'][4] = 900
+        self.sprawdz('GN59')
+        p['S1c'][5] = 'DIM2.O2 (S2)'
         self.sprawdz('błędny kanał')
         self.s.c['oswietlenie']['sceny']['Film'][1] = .2
         self.sprawdz('Film')

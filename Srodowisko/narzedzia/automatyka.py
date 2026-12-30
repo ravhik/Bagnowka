@@ -18,7 +18,7 @@ from bagnowka import sciezki as S
 from bagnowka.model import Model
 
 NAG = "# {plik} — WYGENEROWANE z Srodowisko/dane (narzedzia/automatyka.py). Nie edytować ręcznie: zmienić dane i wygenerować ponownie.\n"
-GRUPY = {"Ku1": "IO1.DO01", "Ku2": "PWM1.CH6", "Ku3": "PWM1.CH4", "Ku4": "IO1.DO13", "Ku6": "PWM1.CH7", "J1": "DIM2.O1", "J2": "PWM1.CH1", "J3": "PWM1.CH3", "J4": "DIM3.O1", "S1": "DIM1.O1", "S2": "DIM2.O2", "S3": "PWM2.CH1", "S4": "PWM2.CH3"}
+GRUPY = {"Ku1": "IO1.DO01", "Ku2": "PWM1.CH6", "Ku3": "PWM1.CH4", "Ku4": "IO1.DO13", "Ku6": "PWM1.CH7", "J1": "DIM2.O1", "J2": "PWM1.CH1", "J3": "PWM1.CH3", "J4": "DIM3.O1", "S1": "DIM1.O1", "S3": "PWM2.CH1", "S4": "PWM2.CH3"}
 
 
 def przydzial(inst):
@@ -173,7 +173,7 @@ def io1(m, P, sp):
     restore_mode: ALWAYS_OFF
 """
     t += "\nswitch:\n"
-    for d, n, i in (("DO07", "DIM1.SW1 — S1", "sw_s1"), ("DO08", "DIM2.SW2 — S2", "sw_s2"), ("DO09", "DIM2.SW1 — J1", "sw_j1"), ("DO12", "DIM3.SW1 — J4", "sw_j4")):
+    for d, n, i in (("DO07", "DIM1.SW1 — S1", "sw_s1"), ("DO09", "DIM2.SW1 — J1", "sw_j1"), ("DO12", "DIM3.SW1 — J4", "sw_j4")):
         t += f"""  - platform: output                       # {d}: lustro klawisza na wejście ściemniacza (krótko = zał./wył., przytrzymanie = ściemnianie)
     name: "{n}"
     id: {i}
@@ -207,12 +207,15 @@ script:
 """
     ob = lambda *l: "    on_press:\n" + "".join(f"      - light.turn_on: {x}\n" for x in l) + "    on_release:\n" + "".join(f"      - light.turn_off: {x}\n" for x in l)
     ev = lambda s: f"homeassistant.event: {{event: esphome.scena_dzienna, data: {{scena: {s}}}}}"
-    t = t.replace("\nscript:\n", "\nscript:\n" + "".join(impulsy(x) for x in ("j1", "j4", "s1", "s2")), 1)
+    t = t.replace("\nscript:\n", "\nscript:\n" + "".join(impulsy(x) for x in ("j1", "j4", "s1")), 1)
     t += "\nbinary_sensor:\n"
-    t += wej(sp, "M-IO", 1, "J1 — KL10.k2, KL11.k1, KL25.k4", "kl_j1", gest_lampy("j1", [ev("kolacja")]))
-    t += wej(sp, "M-IO", 2, "J4 — KL10.k1, KL25.k3; przytrzymanie: wszystko wyłącz", "kl_j4", gest_lampy("j4", [], [f"script.execute: wyl_{x}" for x in ("j1", "j4", "s1", "s2")] + ["light.turn_off: ku1", "light.turn_off: ku4"]))
-    t += wej(sp, "M-IO", 3, "S1 — KL10.k3, KL24.k1", "kl_s1", gest_lampy("s1", [ev("relaks")]))
-    t += wej(sp, "M-IO", 4, "S2 — KL10.k4, KL24.k2", "kl_s2", gest_lampy("s2", [f"script.execute: wyl_{x}" for x in ("j1", "j4", "s1", "s2")] + ["light.turn_off: ku1", "light.turn_off: ku4", ev("film")]))
+    t += wej(sp, "M-IO", 1, "J1 — KL10.k2, KL25.k4", "kl_j1", gest_lampy("j1", [ev("kolacja")]))
+    t += wej(sp, "M-IO", 2, "J4 — KL10.k1, KL25.k3; przytrzymanie: wszystko wyłącz", "kl_j4", gest_lampy("j4", [], [f"script.execute: wyl_{x}" for x in ("j1", "j4", "s1")] + ["light.turn_off: ku1", "light.turn_off: ku4"]))
+    t += wej(sp, "M-IO", 3, "S1 — KL10.k3", "kl_s1", gest_lampy("s1", [ev("relaks")]))
+    t += wej(sp, "M-IO", 4, "LED salonu — KL10.k4, KL24.k1; dwuklik: Film, lampy 230 V", "kl_led", """    on_multi_click:                          # krótko i długo obsługuje PWM2.IN1 (P-333)
+      - timing: [ON for at most 0.4s, OFF for at most 0.29s, ON for at most 0.4s, OFF for at least 0.05s]
+        then:
+""" + "".join(f"          - {a}\n" for a in [f"script.execute: wyl_{x}" for x in ("j1", "j4", "s1")] + ["light.turn_off: ku1", "light.turn_off: ku4", ev("film")]))
     t += wej(sp, "M-IO", 5, "KL25.k1 + KL26.k1 — Gotowanie: Ku1 + Ku4, przytrzymanie: wyłącz kuchnię", "kl25_k1", krotko_dlugo("""if:
               condition:
                 or:
@@ -355,7 +358,7 @@ cover:
       - switch.turn_off: {i}_zal
 """
     b = ""
-    for nr, kl, gr, ak in ((16, "KL10.k7, KL11.k3, KL25.k7", ("n7", "n8"), "open"), (17, "KL10.k8, KL11.k4, KL25.k8", ("n7", "n8"), "close"), (18, "KL10.k5, KL24.k5", ("n5", "n6"), "open"), (19, "KL10.k6, KL24.k6", ("n5", "n6"), "close")):
+    for nr, kl, gr, ak in ((16, "KL10.k7, KL25.k7", ("n7", "n8"), "open"), (17, "KL10.k8, KL25.k8", ("n7", "n8"), "close"), (18, "KL10.k5", ("n5", "n6"), "open"), (19, "KL10.k6", ("n5", "n6"), "close")):
         b += wej(sp, "M-IO", nr, f"{' + '.join(x.upper() for x in gr)} {'otwórz' if ak == 'open' else 'zamknij'} — {kl}", f"kl_{gr[0]}_{ak}", gest_oslony(gr, ak))
     for n, (kt, nr) in BLOKADY.items():
         b += wej(sp, "M-IO", nr, f"{kt} — drzwi {'tarasowe jadalni' if n == 'n7' else 'salonu'} zamknięte (SATEL, styk przekaźnika)", kt.lower(), f"""    on_release:                              # otwarcie w czasie opuszczania zatrzymuje żaluzję
@@ -484,9 +487,9 @@ def para(i, a, b):
 
 def pwm1(P, sp):
     k = lambda n, nazwa, i, l: wej(sp, "M-PWM", n, nazwa, i, sciemnianie(l).replace("{id}", i))
-    t = para("wy_j2", 1, 2) + para("wy_ku3", 4, 5) + glob("j2", "j3", "ku2")
+    t = para("wy_j2", 1, 2) + para("wy_ku3", 4, 5) + glob("ku2")
     t += "\nlight:\n" + swiatlo("j2", "J2 — stopnie", "wy_j2") + swiatlo("j3", "J3 — zasłona HS", "ch3") + swiatlo("ku3", "Ku3 — cokoły", "wy_ku3") + swiatlo("ku2", "Ku2 — półwysep", "ch6") + swiatlo("ku6", "Ku6 — kącik kawowy", "ch7")
-    t += "\nbinary_sensor:\n" + wej(sp, "M-PWM", 1, "J4 — KL10.k1, KL25.k3; dwuklik: J2, przytrzymanie: wszystko wyłącz", "kl_j4", dwuklik_dlugo(["light.toggle: j2"], [f"light.turn_off: {x}" for x in ("ku2", "ku3", "ku6", "j2", "j3")])) + k(2, "KL11.k2 — J3", "kl11_k2", "j3") 
+    t += "\nbinary_sensor:\n" + wej(sp, "M-PWM", 1, "J4 — KL10.k1, KL25.k3; dwuklik: J2, przytrzymanie: wszystko wyłącz", "kl_j4", dwuklik_dlugo(["light.toggle: j2"], [f"light.turn_off: {x}" for x in ("ku2", "ku3", "ku6", "j2", "j3")]))
     t += wej(sp, "M-PWM", 3, "KL25.k1 + KL26.k1 — Gotowanie: Ku2 pełne, przytrzymanie: wyłącz LED kuchni", "kl25_k1", krotko_dlugo("""if:
               condition:                     # przygaszony Ku2 (Nastrój, Kolacja) najpierw rozjaśnia się do pełna, razem z Ku1 i Ku4
                 lambda: return id(ku2).remote_values.is_on() && id(ku2).remote_values.get_brightness() > 0.9f;
@@ -494,7 +497,7 @@ def pwm1(P, sp):
                 - light.turn_off: ku2
               else:
                 - light.turn_on: {id: ku2, brightness: 1.0}""", "light.turn_off: ku2\n          - light.turn_off: ku3\n          - light.turn_off: ku6"))
-    t += wej(sp, "M-PWM", 5, "KL25.k2 — Nastrój: Ku6 + Ku3 30 %, J1 przez HA", "kl25_k2", """    on_multi_click:                          # przytrzymanie ściemnia Ku2 (P-331); J1 ma własny klawisz obok
+    t += wej(sp, "M-PWM", 5, "KL25.k2 — Nastrój: Ku6 + Ku3 30 % + J3 40 %, J1 przez HA", "kl25_k2", """    on_multi_click:                          # przytrzymanie ściemnia Ku2 (P-331); J1 ma własny klawisz obok
       - timing: [ON for at most 0.5s, OFF for at least 0.1s]
         then:
           - if:
@@ -505,10 +508,12 @@ def pwm1(P, sp):
               then:
                 - light.turn_off: ku6
                 - light.turn_off: ku3
+                - light.turn_off: j3
                 - homeassistant.event: {event: esphome.nastroj_jadalni, data: {stan: "off"}}
               else:
                 - light.turn_on: ku6
                 - light.turn_on: {id: ku3, brightness: 0.3}
+                - light.turn_on: {id: j3, brightness: 0.4}
                 - homeassistant.event: {event: esphome.nastroj_jadalni, data: {stan: "on"}}
 """ + sciemnianie("ku2").split("light.toggle: ku2\n")[1].replace("{id}", "kl25_k2"))
     t += wej(sp, "M-PWM", 6, "KL26.k2 — wyłącz kuchnię (24 V)", "kl26_k2", """    on_multi_click:                          # tylko krótko; przytrzymanie steruje tarasem i ogrodem (IO1.DI06, P-332)
@@ -530,6 +535,42 @@ def pwm1(P, sp):
     return pwm(1, sp, t, "LED stopni J2, zasłona J3, cokoły Ku3, półwysep Ku2, kącik kawowy Ku6", (1, 2, 3, 4, 5, 6, 7))
 
 
+LED_SALONU = """    on_multi_click:                          # P-333: jeden klawisz na S3, S4 i S5
+      - timing: [ON for at most 0.4s, OFF for at least 0.3s]
+        then:
+          - if:
+              condition:
+                or:
+                  - light.is_on: s3
+                  - light.is_on: s4
+                  - light.is_on: s5
+              then:
+                - light.turn_off: s3
+                - light.turn_off: s4
+                - light.turn_off: s5
+              else:
+                - light.turn_on: s3
+                - light.turn_on: s4
+      - timing: [ON for at most 0.4s, OFF for at most 0.29s, ON for at most 0.4s, OFF for at least 0.05s]
+        then:                                # Film bez HA: tylko S4 na 10 %; lampy 230 V gasi IO1.DI04
+          - light.turn_off: s3
+          - light.turn_off: s5
+          - light.turn_on: {id: s4, brightness: 0.1}
+      - timing: [ON for at least 0.6s]
+        then:
+          - while:
+              condition:
+                binary_sensor.is_on: kl_led
+              then:
+""" + "".join(f"""                - light.dim_relative:
+                    id: {l}
+                    relative_brightness: !lambda "return id(led_gora) ? 0.04f : -0.04f;"
+                    transition_length: 80ms
+""" for l in ("s3", "s4", "s5")) + """                - delay: 100ms
+          - lambda: id(led_gora) = !id(led_gora);
+"""
+
+
 def pwm2(P, sp):
     cw = lambda i, n, a, b, c, z: f"""  - platform: cwww
     name: "{n}"
@@ -543,18 +584,17 @@ def pwm2(P, sp):
     gamma_correct: 1.0
     restore_mode: ALWAYS_OFF
 """
-    k = lambda n, nazwa, i, l: wej(sp, "M-PWM", n, nazwa, i, sciemnianie(l).replace("{id}", i))
-    t = glob("s3", "s4") + "\nlight:\n" + cw("s3", "S3 — karnisz salonu", 1, 2, 1800, 4000) + cw("s4", "S4 — zabudowa TV", 3, 4, 2700, 6500) + swiatlo("s5", "S5 — wnęka pod kominkiem", "ch5")
+    t = glob("led") + "\nlight:\n" + cw("s3", "S3 — karnisz salonu", 1, 2, 1800, 4000) + cw("s4", "S4 — zabudowa TV", 3, 4, 2700, 6500) + swiatlo("s5", "S5 — wnęka pod kominkiem", "ch5")
     t = t.replace("    id: s3\n", "    id: s3\n    on_turn_on:                              # S5 zapala się i gaśnie razem z S3 (P-287)\n      - light.turn_on: s5\n    on_turn_off:\n      - light.turn_off: s5\n", 1)
-    t += "\nbinary_sensor:\n" + k(1, "KL24.k3 — S3", "kl24_k3", "s3") + k(2, "KL24.k4 — S4", "kl24_k4", "s4")
+    t += "\nbinary_sensor:\n" + wej(sp, "M-PWM", 1, "LED salonu — KL10.k4, KL24.k1", "kl_led", LED_SALONU)
     t += wej(sp, "M-PWM", 3, "J4 — KL10.k1, KL25.k3; przytrzymanie: wszystko wyłącz", "kl_j4", dwuklik_dlugo([], ["light.turn_off: s3", "light.turn_off: s4", "light.turn_off: s5"]))
     return pwm(2, sp, t, "LED karnisza S3, zabudowy TV S4 (regulacja barwy) i wnęki kominka S5", (1, 2, 3, 4, 5))
 
 
 def sceny(m):
     """Sceny Home Assistant: poziomy z danych nadrzędnych, po jednej encji na kanał."""
-    ENC = {"Ku1": "light.r_aut_io1_ku1_blat", "Ku2": "light.r_aut_pwm1_ku2_polwysep", "Ku3": "light.r_aut_pwm1_ku3_cokoly", "Ku4": "light.r_aut_io1_ku4_swiatlo_glowne_kuchni", "J4": "light.dim3_o1_j4", "Ku6": "light.r_aut_pwm1_ku6_kacik_kawowy", "J1": "light.dim2_o1_j1",
-           "J2": "light.r_aut_pwm1_j2_stopnie", "J3": "light.r_aut_pwm1_j3_zaslona_hs", "S1": "light.dim1_o1_s1", "S2": "light.dim2_o2_s2", "S3": "light.r_aut_pwm2_s3_karnisz_salonu", "S4": "light.r_aut_pwm2_s4_zabudowa_tv"}
+    ENC = {"Ku1": "light.r_aut_io1_ku1_blat", "Ku2": "light.r_aut_pwm1_ku2_polwysep", "Ku3": "light.r_aut_pwm1_ku3_cokoly", "Ku4": "light.r_aut_io1_ku4_swiatlo_glowne_kuchni", "J4": "switch.sw_j4", "Ku6": "light.r_aut_pwm1_ku6_kacik_kawowy", "J1": "light.dim2_o1_j1",
+           "J2": "light.r_aut_pwm1_j2_stopnie", "J3": "light.r_aut_pwm1_j3_zaslona_hs", "S1": "light.dim1_o1_s1", "S3": "light.r_aut_pwm2_s3_karnisz_salonu", "S4": "light.r_aut_pwm2_s4_zabudowa_tv"}
     BAR = {("Kolacja", "S3"): 2400, ("Film", "S4"): 6500}
     out = []
     for n, poz in m.inst["sceny"].items():
@@ -563,7 +603,7 @@ def sceny(m):
             o = next(x["id"] for x in m.inst["oprawy"] + m.inst["led"] if x["id"].startswith(g))
             v = poz.get(o, 1.0)
             e[enc] = {"state": "on" if v else "off"}
-            if v and g not in ("Ku1", "Ku4"):
+            if v and g not in ("Ku1", "Ku4", "J4"):
                 e[enc]["brightness"] = round(v * 255)
             if v and (n, g) in BAR:
                 e[enc]["color_temp_kelvin"] = BAR[n, g]
@@ -573,7 +613,7 @@ def sceny(m):
 
 OSLONY = {"N5": "cover.r_aut_io1_n5_zaluzja_fasadowa_przeszklenie_salonu", "N6": "cover.r_aut_io1_n6_karnisz_elektryczny_salonu", "N7": "cover.r_aut_io1_n7_zaluzja_fasadowa_przeszklenie_jadalni"}
 OGROD = "button.rg_io1_taras_kolacja_albo_wylacz"      # rg-io1_ogrod.yaml (pt2/ogrod_esphome.py)
-SHELLY = """// shelly_wylacz.js — wgrać do DIM1, DIM2, DIM3 (Shelly Pro Dimmer 2PM), włączyć „uruchom przy starcie”. Działa w urządzeniu, bez sieci i bez HA.
+SHELLY = """// shelly_wylacz.js — wgrać do DIM1 i DIM2 (Shelly Pro Dimmer 2PM), włączyć „uruchom przy starcie”. Działa w urządzeniu, bez sieci i bez HA.
 // Wejścia w trybie „dim”: 1 impuls = przełącz, przytrzymanie = ściemnianie. Dwa impulsy = zawsze wyłącz (P-331).
 // Numer wejścia → numer lampy sprawdzić na urządzeniu. Funkcję dwukliku wbudowaną w Shelly, jeśli jest czynna, trzeba nadpisać tym skryptem.
 let LAMPA = {"input:0": 0, "input:1": 0, "input:2": 1, "input:3": 1};
@@ -609,7 +649,7 @@ def automatyzacje():
                   dict(conditions=[dict(condition="trigger", id="film")], sequence=[dict(action="scene.turn_on", target=dict(entity_id="scene.strefa_dzienna_film")),
                                                                                     dict(action="cover.close_cover", target=dict(entity_id=OSLONY["N5"])), dict(action="cover.close_cover", target=dict(entity_id=OSLONY["N6"]))]),
                   dict(conditions=[dict(condition="trigger", id="relaks")], sequence=[dict(action="light.turn_on", target=dict(entity_id=e), data=dict(brightness_pct=v)) for e, v in
-                       (("light.dim1_o1_s1", 45), ("light.dim2_o2_s2", 25), ("light.r_aut_pwm2_s3_karnisz_salonu", 35), ("light.r_aut_pwm2_s4_zabudowa_tv", 22))])])]),
+                       (("light.dim1_o1_s1", 45), ("light.r_aut_pwm2_s3_karnisz_salonu", 35), ("light.r_aut_pwm2_s4_zabudowa_tv", 22))])])]),
          dict(id="ogrod_z_klawisza_kl26", alias="KL26.2 długo: taras i ogród", mode="restart",
               description="P-332. Decyzję Kolacja albo wyłącz podejmuje moduł RG/IO1 (rg-io1_ogrod.yaml). Bez HA to samo robi klawisz KL-T na tarasie.",
               triggers=[dict(trigger="event", event_type="esphome.scena_dzienna", event_data=dict(scena="ogrod"))],

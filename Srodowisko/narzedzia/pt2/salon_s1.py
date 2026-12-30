@@ -394,12 +394,12 @@ class Salon:
             drzwi_ru=c['drzwi_ru'], granica_p2=self.arch['posadzki']['P2']['granica_y'],
             stol=dict(xy=e['xy'], wym=self.kat[e['typ']]['wym']), krzesla=[[x, y] for x in (7500, 8250, 9000) for y in (-10880, -12340)],
             krzeslo=self.kat['MEB-KRZ-JENNA']['wym'],
-            punkty={k: v for k, v in self.punkty().items()})
+            punkty={**self.punkty(), "J4d": self.punkty("1.10")["J4d"]})
 
-    def punkty(self):
+    def punkty(self, pom="1.09"):
         import json
         pk = json.loads((ROOT/'01_Baza_Domu/instalacje/punkty_parter_baza.json').read_text('utf8'))['punkty']
-        return {k: v[2:5] for k, v in pk.items() if v[0] == '1.09'}
+        return {k: v[2:5] for k, v in pk.items() if v[0] == pom}
 
 
 if __name__ == '__main__':

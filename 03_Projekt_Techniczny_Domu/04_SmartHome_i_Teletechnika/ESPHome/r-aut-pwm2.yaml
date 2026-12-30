@@ -73,11 +73,7 @@ output:
     frequency: 1000Hz
 
 globals:
-  - id: s3_gora
-    type: bool
-    restore_value: no
-    initial_value: "true"
-  - id: s4_gora
+  - id: led_gora
     type: bool
     restore_value: no
     initial_value: "true"
@@ -119,8 +115,8 @@ light:
 
 binary_sensor:
   - platform: gpio
-    name: "KL24.k3 — S3"
-    id: kl24_k3
+    name: "LED salonu — KL10.k4, KL24.k1"
+    id: kl_led
     pin:
       pcf8574: pcf_inputs
       number: 0
@@ -128,50 +124,47 @@ binary_sensor:
         input: true
       inverted: true
     filters: [delayed_on: 20ms, delayed_off: 20ms]
-    on_multi_click:
-      - timing: [ON for at most 0.4s, OFF for at least 0.1s]
+    on_multi_click:                          # P-333: jeden klawisz na S3, S4 i S5
+      - timing: [ON for at most 0.4s, OFF for at least 0.3s]
         then:
-          - light.toggle: s3
-    on_press:
-      - delay: 500ms
-      - while:
-          condition:
-            binary_sensor.is_on: kl24_k3
-          then:
-            - light.dim_relative:
-                id: s3
-                relative_brightness: !lambda "return id(s3_gora) ? 0.04f : -0.04f;"
-                transition_length: 80ms
-            - delay: 100ms
-    on_release:
-      - lambda: id(s3_gora) = !id(s3_gora);
-  - platform: gpio
-    name: "KL24.k4 — S4"
-    id: kl24_k4
-    pin:
-      pcf8574: pcf_inputs
-      number: 1
-      mode:
-        input: true
-      inverted: true
-    filters: [delayed_on: 20ms, delayed_off: 20ms]
-    on_multi_click:
-      - timing: [ON for at most 0.4s, OFF for at least 0.1s]
+          - if:
+              condition:
+                or:
+                  - light.is_on: s3
+                  - light.is_on: s4
+                  - light.is_on: s5
+              then:
+                - light.turn_off: s3
+                - light.turn_off: s4
+                - light.turn_off: s5
+              else:
+                - light.turn_on: s3
+                - light.turn_on: s4
+      - timing: [ON for at most 0.4s, OFF for at most 0.29s, ON for at most 0.4s, OFF for at least 0.05s]
+        then:                                # Film bez HA: tylko S4 na 10 %; lampy 230 V gasi IO1.DI04
+          - light.turn_off: s3
+          - light.turn_off: s5
+          - light.turn_on: {id: s4, brightness: 0.1}
+      - timing: [ON for at least 0.6s]
         then:
-          - light.toggle: s4
-    on_press:
-      - delay: 500ms
-      - while:
-          condition:
-            binary_sensor.is_on: kl24_k4
-          then:
-            - light.dim_relative:
-                id: s4
-                relative_brightness: !lambda "return id(s4_gora) ? 0.04f : -0.04f;"
-                transition_length: 80ms
-            - delay: 100ms
-    on_release:
-      - lambda: id(s4_gora) = !id(s4_gora);
+          - while:
+              condition:
+                binary_sensor.is_on: kl_led
+              then:
+                - light.dim_relative:
+                    id: s3
+                    relative_brightness: !lambda "return id(led_gora) ? 0.04f : -0.04f;"
+                    transition_length: 80ms
+                - light.dim_relative:
+                    id: s4
+                    relative_brightness: !lambda "return id(led_gora) ? 0.04f : -0.04f;"
+                    transition_length: 80ms
+                - light.dim_relative:
+                    id: s5
+                    relative_brightness: !lambda "return id(led_gora) ? 0.04f : -0.04f;"
+                    transition_length: 80ms
+                - delay: 100ms
+          - lambda: id(led_gora) = !id(led_gora);
   - platform: gpio
     name: "J4 — KL10.k1, KL25.k3; przytrzymanie: wszystko wyłącz"
     id: kl_j4

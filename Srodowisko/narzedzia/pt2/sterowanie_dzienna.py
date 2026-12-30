@@ -4,6 +4,7 @@
 SD-01 osprzęt tylko z listy, najwyżej 4 klawisze w puszce, krotność ramki = liczba modułów; SD-02 adresy = baza punktów i moduly_io;
 SD-03 moduły w ramce co 71 mm, ta sama ściana; SD-04 ramka poza zasłoną i maskownicą, ≥ 100 mm w bok od panelu HA1;
 SD-05 żyły: klawisze + wspólny + co najmniej 2 wolne ≤ 8 na Cat.6, powyżej 6 klawiszy w ramce dwa kable; SD-06 blokady KT08 i KT09 w module; SD-07 lista weryfikacyjna prefabrykacji kompletna;
+SD-09 (P-333) w ramce tylko klawisze, czujnik w puszce za mechanizmem;
 SD-08 bryła klawiszy w modelu (instalacje.yaml: par.moduly) = moduły z tego pliku.
 Użycie: sterowanie_dzienna.py → kontrola i zapis dokumentu; test: Srodowisko/testy/test_sterowanie_dzienna.py.
 """
@@ -18,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[3]
 INST = ROOT / '01_Baza_Domu/instalacje'
 DOK = ROOT / '02_Kondygnacje/01_Parter/1.10_Jadalnia_schody/03_instalacje/Sterowanie_strefy_dziennej.md'
 czyt = lambda p: yaml.safe_load(p.read_text(encoding='utf8'))
-MIEJSCE = {'KL10': '1.10, ściana WC przy wejściu z holu', 'KL11': '1.10, filarek przy oknie HS', 'KL24': '1.09, za sofą, 150 mm od narożnika',
+MIEJSCE = {'KL10': '1.10, ściana WC przy wejściu z holu', 'KL24': '1.09, za sofą, 150 mm od narożnika',
            'KL25': '1.11, panel KB-3 przy piekarniku', 'KL26': '1.11, przy drzwiach tarasowych O7'}
 POZ = {4: ('lewa góra', 'lewa dół', 'prawa góra', 'prawa dół'), 2: ('lewy', 'prawy'), 1: ('cały',), 3: ('lewy', 'środkowy', 'prawy')}
 
@@ -78,6 +79,11 @@ def kontrola(S, P, I, A):
                     e.append((n, 'SD-02', f'{k}: brak w moduly_io {a}'))
         if set(baza) - set(K):
             e.append((n, 'SD-02', f'nadmiar w bazie {sorted(set(baza) - set(K))}'))
+        if any(not m.get('klawisze') for m in pt['moduly']):
+            e.append((n, 'SD-09', 'pole bez klawiszy'))
+        c = pt.get('pod_klawiszem')
+        if c and P[c][2:5] != P[n][2:5]:
+            e.append((n, 'SD-09', f'{c} poza puszką klawisza'))
         for a, b in zip(pt['moduly'], pt['moduly'][1:]):
             r = [abs(x - y) for x, y in zip(a['poz'], b['poz'])]
             if sorted(r) != [0, 0, 71]:
@@ -182,14 +188,12 @@ def rysuj_ramki(r, x, y, skala=5, punkty=None):
             d = 55 * q
             pr(a, b - d, a + d, b, lw=18)
             kl = list(m.get('klawisze', {}).items())
-            if kl:
+            if len(kl) > 1:
                 L([(a + d / 2, b), (a + d / 2, b - d)], lw=18)
             if len(kl) == 4:
                 L([(a, b - d / 2), (a + d, b - d / 2)], lw=9)
-            for (nr, l), (u, v) in zip(kl, ((0, .5), (0, 0), (.5, .5), (.5, 0)) if len(kl) == 4 else ((0, .25), (.5, .25))):
+            for (nr, l), (u, v) in zip(kl, ((0, .5), (0, 0), (.5, .5), (.5, 0)) if len(kl) == 4 else ((0, .25), (.5, .25)) if len(kl) == 2 else ((.25, .25),)):
                 r.pt(nr[1:], a + (u + .25) * d - .45, b - d + (v + .25) * d - .6, 1.8)
-            if not kl:
-                r.pt(m['mech'][:4], a + 1.2, b - d / 2 - .8, 1.8)
         ymin = min(ymin, t - H)
         x += max(W, 24) + 5
     return ymin
@@ -207,10 +211,8 @@ def dokument(S, P, A):
     for n, pt in S['punkty'].items():
         for m in pt['moduly']:
             lok.append((n, symbol(m['mech']), *m['poz']))
-    z = A['karnisze']['K-O6']['zaslona']['do']
-    x0 = ramka_mm(S['punkty']['KL11'])[0]
     y = ramka_mm(S['punkty']['KL10'])
-    t = f"""# Sterowanie strefy dziennej 1.09–1.11 (P-331, P-332)
+    t = f"""# Sterowanie strefy dziennej 1.09–1.11 (P-331, P-332, P-333)
 
 > Wygenerowano z `01_Baza_Domu/instalacje/sterowanie_dzienna.yaml` skryptem `sterowanie_dzienna.py`. Nie edytować ręcznie. Do sprawdzenia przez projektanta elektryka z uprawnieniami.
 
@@ -224,6 +226,8 @@ Do zamówienia:
 {tab(('Symbol', 'Sztuk'), zamowienie(S))}
 - Pod panelem HA1 nie ma żadnych klawiszy.
 - Niedozwolone: {', '.join(O['zakaz'])}.
+- Czujniki temperatury TS08 (KL24) i TS09 (KL10, dolna puszka): {O['czujnik']}. Końcówkę NTC umieścić przy dolnej krawędzi puszki, z dala od ściany; izolacja 5–10 mm na dnie i bokach. Wskazanie reaguje wolniej niż przy czujniku odsłoniętym, dlatego po uruchomieniu porównać je z termometrem w pokoju i wpisać korektę.
+- TH03 (CO₂, wilgotność) nie jest w ramce, bo musi mieć ruch powietrza: sonda w skrzynce wywiewu W-1.11.
 - Puszka {O['puszka']}. Złącza: {O['zlacza']}.
 - Podświetlenie klawiszy: {O['podswietlenie']}.
 - Karta przycisku podaje 10 A i 250 V, a nie podaje najmniejszego prądu styku. Przy wejściach 24 V o prądzie kilku mA zapytać producenta albo zrobić próbę na jednej sztuce przed zakupem reszty.
@@ -234,11 +238,11 @@ Krótko: {S['gesty']['krotko']}. Długo: {S['gesty']['dlugo']}. Dwuklik: {S['ges
 
 {tab(('Punkt', 'Klawisz', 'Położenie', 'Krótko', 'Długo', 'Dwuklik', 'Wejście', 'Wyjście'), wiersze(S))}
 - Ten sam klawisz w różnych miejscach działa identycznie, bo jego styki są połączone równolegle na zaciskach w R-AUT.
-- Bez Home Assistant i sieci LAN nie działają tylko: sceny Kolacja i Relaks, dołączenie J1 do Nastroju, pełna scena Film oraz długie naciśnięcie KL26.2 (ogród). Wtedy ogród włącza klawisz KL-T na tarasie.
+- Bez Home Assistant i sieci LAN nie działają tylko: sceny Kolacja i Relaks, dołączenie J1 do Nastroju, zamknięcie osłon w scenie Film oraz długie naciśnięcie KL26.2 (ogród). Wtedy ogród włącza klawisz KL-T na tarasie.
 - KL26.2 długo: moduł IO1 wysyła zdarzenie do Home Assistant, a ten naciska przycisk w module RG/IO1. Gdy świeci taras (kinkiety, stół albo pergola), gaśnie taras i ogród. W przeciwnym razie włącza się Kolacja. Drzewa świecące same od zmierzchu nie blokują Kolacji. Program: `rg-io1_ogrod.yaml`.
 - KL25, górny moduł, lewa kołyska: Wietrzenie 30 min / koniec (decyzja inwestora 29.12.2026).
 - „Wszystko wył.” gasi lampy ściemniane dwoma impulsami na wejściu ściemniacza Shelly. Wymaga to małego skryptu w Shelly (`shelly_wylacz.js`), który działa bez sieci. Sprawdzenie: rozdział 5, punkt 1.
-- Linie J4, Gotowanie i KL26.2 wchodzą do kilku modułów. Sprawdzenie: rozdział 5, punkty 2 i 3.
+- Linie J4, LED salonu, Gotowanie i KL26.2 wchodzą do kilku modułów. Sprawdzenie: rozdział 5, punkty 2 i 3.
 
 ### Blokady osłon
 
@@ -248,9 +252,10 @@ Styk kontaktronu nie jest wpięty szeregowo w przekaźnik kierunku: przy otwarci
 ## 3. Położenie i korekty na rzutach
 
 {tab(('Punkt', 'Moduł', 'X', 'Y', 'H'), lok)}
-- **IE-1.10, KL10:** ramka 3-krotna, Y od {y[2]} do {y[3]}. TS09 zostaje na miejscu. Do naroża przy holu (Y −9884) {abs(-9884 - y[3])} mm, do krawędzi HA1 {abs(-10400 - y[2])} mm w bok.
-- **IE-1.10, KL11:** zostaje. Zasłona K-O6 kończy się na X {z}, ramka zaczyna się na X {x0}, więc jest {x0 - z} mm odstępu. Zmienia się tylko mechanizm.
-- **IE-1.09, KL24:** zostaje. Światło bliżej sofy, osłony bliżej jadalni.
+- **Ściana WC, oś 1 przy holu (Y −10034, 150 mm od naroża):** czujka PIR04 H 2400, pod nią KL10 w ramce pionowej, od +{y[4]} do +{y[5]}. Do naroża zostaje {abs(-9884 - y[3])} mm.
+- **Ściana WC, oś 2 klimatyzatora (Y −10984):** W3 H 2350, tablet HA1 H 1450, gniazdo GN92 H 300. Od ramki KL10 do tabletu {abs(-10884 - y[2])} mm.
+- **KL11 usunięty** razem z kablem C083. Jego funkcje: J1 i osłony jadalni na KL10 i KL25, LED zasłony J3 w Nastroju (KL25.2) i na tablecie.
+- **IE-1.09, KL24:** ta sama oś, jeden klawisz tylko dla LED. Lampy i osłony salonu z KL10 i tabletu.
 - **IE-1.11, KL25:** zostaje na osi X 5790, dochodzi drugi moduł na +1171.
 - **IE-1.11, KL26:** miejsce bez zmian, długie naciśnięcie k2 steruje tarasem i ogrodem.
 
@@ -262,9 +267,9 @@ Styk kontaktronu nie jest wpięty szeregowo w przekaźnik kierunku: przy otwarci
 
 {tab(('Punkt', 'Kabel U/UTP Cat.6', 'Klawisze', 'Styki', 'Żyły ze wspólną', 'Wolne żyły'), bilans(S))}
 - Klawiszy razem {sum(len(klawisze(p)) for p in S['punkty'].values())}, zajętych wejść {len(uz)}: IO1 {sum(a.startswith('IO1') for a in uz)}, PWM1 {sum(a.startswith('PWM1') for a in uz)}, PWM2 {sum(a.startswith('PWM2') for a in uz)}.
-- Cały moduł IO1: 20 z 32 wejść i 24 z 32 wyjść, tyle samo co przed zmianą. PWM1: 6 z 8 wejść. PWM2: 3 z 8 wejść.
-- Nowe kable: C507 (KL10, ok. 18 m), C508 (KL25, ok. 12 m) i C509 (KL24, ok. 24 m). YTKSY nie jest potrzebny.
-- TS09, TS08 i TH03 mają własne kable (C428, C074, C285) i nie zajmują żył klawiszy.
+- Cały moduł IO1: 20 z 32 wejść i 23 z 32 wyjść. PWM1: 5 z 8 wejść. PWM2: 2 z 8 wejść. Wolny kanał ściemniacza DIM2.O2.
+- Kable względem rev2: dochodzą C507 (KL10, ok. 18 m) i C508 (KL25, ok. 12 m), odpadają C083, C509, C066 i C067. YTKSY nie jest potrzebny.
+- TS09 i TS08 mają własne kable (C428, C074), wprowadzone do tej samej puszki, i nie zajmują żył klawiszy.
 - Każdy kabel ma własną żyłę wspólną. Biegunowość ustala się na dostarczonej płytce: rozdział 5, punkt 2. Liczba żył się nie zmienia.
 - KT08 zajmuje ósmy, ostatni przekaźnik modułu INT-IORS w kasecie 1.14.
 

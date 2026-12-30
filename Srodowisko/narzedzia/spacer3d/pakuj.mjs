@@ -10,6 +10,7 @@ const B = new URL('../../_build/spacer3d/', import.meta.url);
 const rd = f => fs.readFileSync(new URL(f, B));
 const TEREN = new Set(['laka', 'trawnik', 'kora', 'grys', 'zwir', 'kostka', 'plyty', 'taras', 'koraplac', 'asfalt', 'rozchodnik']);
 const UKR = fs.existsSync(new URL('osprzet.json', B)) ? new Set(JSON.parse(rd('osprzet.json')).xray) : new Set();    // punkty ukryte (taśmy, puszki, czujniki podłogowe): tylko w X-Ray
+const UKR_RE = /^(N[5-8]|TS\d+|TH0[23]|TK\d+|KT\d+|TP\d+|PR\d+|MAN\d+)\b/;    // P-333: czujniki ukryte w puszkach, napędy w maskownicach i manipulator w szafie tylko w X-Ray
 const L = [], ZAST = JSON.parse(rd('pilot.json')).zast;      // bryły zastąpione modelami z Blendera: zostają w scenie do pieczenia sond, znikają z paczki
 let przed = 0;
 for (const src of ['dom', 'ogrod']) {
@@ -32,7 +33,7 @@ for (const src of ['dom', 'ogrod']) {
     let ob = 0;                                                                        // ściany mają patrzeć na zewnątrz bryły
     for (let t = 0; t < I.length; t += 3) { const [a, b, c] = [I[t] * 3, I[t + 1] * 3, I[t + 2] * 3]; ob += P[a] * (P[b + 1] * P[c + 2] - P[b + 2] * P[c + 1]) - P[a + 1] * (P[b] * P[c + 2] - P[b + 2] * P[c]) + P[a + 2] * (P[b] * P[c + 1] - P[b + 1] * P[c]); }
     if (ob < 0 && !TEREN.has(e.m)) for (let t = 0; t < I.length; t += 3) { const x = I[t + 1]; I[t + 1] = I[t + 2]; I[t + 2] = x; }
-    L.push({ e, P, I, zast: zl.has(nr_), x: +(src === 'dom' && UKR.has(nr_)) });
+    L.push({ e, P, I, zast: zl.has(nr_), x: +(src === 'dom' && (UKR.has(nr_) || e.w === 'osprzet' && UKR_RE.test(e.n))) });
   }
 }
 // scena do pieczenia: bez szyb i bez skrzydeł drzwi wewnętrznych (pieczone jako otwarte)

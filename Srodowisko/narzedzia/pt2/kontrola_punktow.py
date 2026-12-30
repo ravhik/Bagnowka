@@ -36,7 +36,6 @@ WYJATKI_H = {         # P-260: punkty, których wysokość wynika z urządzenia 
     'łazienka: lustro, umywalka, przedścianka WC': ('GN-WC', 'GN50a', 'GN50b', 'GN89a', 'GN89b', 'GN90'),
     'drugi moduł ramki pionowej nad KL5': ('KL5-ROL',),
     'w zabudowie garderoby': ('GN55', 'GN56'),
-    'nad oparciem sofy': ('GN59',),
     'stacja robota, ładowarka odkurzacza, taras': ('GN17', 'GN82', 'GN48'),
     'kuchnia: blaty i AGD': ('GN18', 'GN19', 'GN20', 'GN21', 'GN22', 'GN23', 'GN24', 'GN25', 'GN80', 'GN81'),
     'spiżarnia: blat i chłodziarka': ('GN27', 'GN28', 'GN29', 'GN83'),

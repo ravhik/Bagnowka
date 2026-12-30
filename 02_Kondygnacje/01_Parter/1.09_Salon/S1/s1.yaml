@@ -87,8 +87,9 @@ oswietlenie:
   zrodlo: 12
   cofniecie: 40
   wysokosc: 100
-  sceny: # S1, S2, S3, S4
-    Rozmowa: [0.45, 0.25, 0.35, 0.22]
-    Film: [0, 0, 0, 0.10]
-    Przejście: [0, 0.15, 0.10, 0]
-    Sprzątanie: [1, 1, 1, 1]
+  odbicie: 0.25   # część strumienia LED S3 i S4, która po odbiciu trafia na podłogę salonu; założenie do sprawdzenia w DIALux
+  sceny: # S1 (S1a-d), S3, S4; P-333: lampy salonu na jednym obwodzie
+    Rozmowa: [0.45, 0.35, 0.22]
+    Film: [0, 0, 0.10]
+    Przejście: [0.15, 0.10, 0]
+    Sprzątanie: [1, 1, 1]

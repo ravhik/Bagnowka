@@ -282,38 +282,45 @@ function lampy() {
   }
 }
 // ---------------------------------------------------------------- pokój, w którym stoi kamera: odbicia, okna, reflektory
-const odbicia = new Map(); let pokB = null, pokCzas = 0;
+const odbicia = new Map(), DZIENNA_ID = new Set(['1.09', '1.10', '1.11']); let pokB = null, strefaB = null, pokCzas = 0, pokOdbOk = false;
+const strefaPokoju = p => !p ? null : DZIENNA_ID.has(p.id) ? { id: 'dzienna', b: [2.6, -17.32, 13.46, -8.56], z: [0, 2.8], poms: D.pokoje.filter(q => DZIENNA_ID.has(q.id)), c: [10.4, -12.6, 0] } : { id: p.id, b: p.b, z: p.z, poms: [p], c: [(p.b[0] + p.b[2]) / 2, (p.b[1] + p.b[3]) / 2, +(p.id[0] === '2')] };
 function wPokoju() { return stan.tryb !== 'spacer' || !H ? null : D.pokoje.find(q => +(q.id[0] === '2') === H.k && H.x > q.b[0] - .06 && H.x < q.b[2] + .06 && H.y > q.b[1] - .06 && H.y < q.b[3] + .06 && Math.abs(H.h - (H.k ? ZP : 0)) < .4 && wPoly(q.obrys, H.x, H.y)) ?? null; }
 function ustawPokoj(p) {
-  pokB = p; pokCzas = 0; U.uPm.value = 0;
-  if (!p) { U.uPb0.value.set(1e3, 1e3, 1e3); U.uPb1.value.set(1e3, 1e3, 1e3); okna.forEach(o => { o.intensity = 0; }); return; }
-  U.uPb0.value.set(p.b[0] - .06, p.z[0] - .08, -p.b[3] - .06); U.uPb1.value.set(p.b[2] + .06, p.z[1] + .12, -p.b[1] + .06);
+  pokB = p;
+  const st = strefaPokoju(p);
+  if (st?.id === strefaB?.id) { swiatloOkien(); return; }
+  strefaB = st; pokCzas = 0; pokOdbOk = false;
+  if (!st) { U.uPm.value = 0; U.uPb0.value.set(1e3, 1e3, 1e3); U.uPb1.value.set(1e3, 1e3, 1e3); okna.forEach(o => { o.intensity = 0; }); return; }
+  if (odbicia.has(st.id)) { const o = odbicia.get(st.id); U.uPok.value = o.t.texture; U.uPc.value.copy(o.c); U.uPm.value = 1; pokOdbOk = true; }
+  U.uPb0.value.set(st.b[0] - .06, st.z[0] - .08, -st.b[3] - .06); U.uPb1.value.set(st.b[2] + .06, st.z[1] + .12, -st.b[1] + .06);
   const L = D.okna.map(o => ({ a: V3(o[0], o[2], -o[4]), b: V3(o[3], o[5], -o[1]) })).map(o => ({ ...o, c: o.a.clone().add(o.b).multiplyScalar(.5), s: o.b.clone().sub(o.a) })).filter(o => {
     if (Math.min(o.s.x, o.s.z) > .2 || o.s.y < .5) return false;
-    const n = o.s.x < o.s.z ? V3(Math.sign((p.b[0] + p.b[2]) / 2 - o.c.x), 0, 0) : V3(0, 0, Math.sign(-(p.b[1] + p.b[3]) / 2 - o.c.z)); o.n = n;
-    return o.c.x > p.b[0] - .5 && o.c.x < p.b[2] + .5 && -o.c.z > p.b[1] - .5 && -o.c.z < p.b[3] + .5 && o.c.y > p.z[0] && o.c.y < p.z[1] + .3 && !wDomu(o.c.clone().addScaledVector(n, -.7));
+    const n = o.s.x < o.s.z ? V3(Math.sign((st.b[0] + st.b[2]) / 2 - o.c.x), 0, 0) : V3(0, 0, Math.sign(-(st.b[1] + st.b[3]) / 2 - o.c.z)); o.n = n;
+    return o.c.x > st.b[0] - .5 && o.c.x < st.b[2] + .5 && -o.c.z > st.b[1] - .5 && -o.c.z < st.b[3] + .5 && o.c.y > st.z[0] && o.c.y < st.z[1] + .3 && !wDomu(o.c.clone().addScaledVector(n, -.7));
   }).sort((a, b) => b.s.y * (b.s.x + b.s.z) - a.s.y * (a.s.x + a.s.z)).slice(0, 3);
   okna.forEach((q, i) => { const o = L[i]; q.intensity = 0; q.userData.wl = !!o; if (!o) return; q.width = Math.max(o.s.x, o.s.z); q.height = o.s.y; q.position.copy(o.c).addScaledVector(o.n, .1); q.lookAt(o.c.clone().add(o.n)); });
   swiatloOkien();
 }
-function swiatloOkien() { const s = nieb.dane; okna.forEach(q => { if (!q.userData.wl) { q.intensity = 0; return; } const c = s.sr.map((v, k) => v * .55 + s.hor[k] * .25), m = Math.max(...c, 1e-4); q.color.setRGB(...c.map(v => v / m)); q.intensity = m * (pokB ? SH.niebo(pokB.id) : 1); }); }
+function swiatloOkien() { const s = nieb.dane; okna.forEach(q => { if (!q.userData.wl) { q.intensity = 0; return; } const c = s.sr.map((v, k) => v * .55 + s.hor[k] * .25), m = Math.max(...c, 1e-4); q.color.setRGB(...c.map(v => v / m)); q.intensity = m * (strefaB?.id === 'dzienna' ? (SH.niebo('1.09') + SH.niebo('1.10')) / 2 : pokB ? SH.niebo(pokB.id) : 1); }); }
 function zdejmijOdbicie() {                          // sześcian odbić ze środka pokoju, filtrowany PMREM, z korekcją na obrys pokoju
-  const p = pokB; if (!p) return;
-  if (!odbicia.has(p.id)) {
-    const n = najblizsze((p.b[0] + p.b[2]) / 2, (p.b[1] + p.b[3]) / 2, +(p.id[0] === '2')), c = V3(n.x, p.z[0] + 1.45, -n.y);
-    const ok = U.uOkno.value; U.uOkno.value = 1; U.uPm.value = 0; const rv = RUN.grupa.visible, t = nieb.pm.fromScene(scene, 0, .05, 600, { size: stan.jakosc === 2 ? 512 : 256, position: c }); RUN.grupa.visible = rv; U.uOkno.value = ok; odbicia.set(p.id, { t, c });
+  const st = strefaB; if (!st) return;
+  if (!odbicia.has(st.id)) {
+    const n = najblizsze(st.c[0], st.c[1], st.c[2]), c = V3(n.x, st.z[0] + 1.45, -n.y);
+    const ok = U.uOkno.value; U.uOkno.value = 1; U.uPm.value = 0; const rv = RUN.grupa.visible, t = nieb.pm.fromScene(scene, 0, .05, 600, { size: stan.jakosc === 2 ? 512 : 256, position: c }); RUN.grupa.visible = rv; U.uOkno.value = ok; odbicia.set(st.id, { t, c });
     if (odbicia.size > 5) { const [k, o] = odbicia.entries().next().value; o.t.dispose(); odbicia.delete(k); }
   }
-  const o = odbicia.get(p.id); U.uPok.value = o.t.texture; U.uPc.value.copy(o.c); U.uPm.value = 1;
+  const o = odbicia.get(st.id); U.uPok.value = o.t.texture; U.uPc.value.copy(o.c); U.uPm.value = 1; pokOdbOk = true;
 }
-const zapomnijOdbicia = () => { U.uPm.value = 0; pokCzas = 0; for (const o of odbicia.values()) o.t.dispose(); odbicia.clear(); };
+const zapomnijOdbicia = () => { U.uPm.value = 0; pokCzas = 0; pokOdbOk = false; for (const o of odbicia.values()) o.t.dispose(); odbicia.clear(); };
 let ciemno = 0, ostR = '';
 const swieci = () => stan.lampy === 'wl' ? 1 : stan.lampy === 'wyl' ? 0 : ciemno;      // ogród i otoczenie domu; pokoje: SH.F
 const moc = s => s.pok ? SH.F[s.pok] ?? 0 : swieci();
 function wybierzLampy() {
   const c = stan.tryb === 'spacer' ? cam.position : orbit.target.clone().lerp(cam.position, .25), k = H?.k ?? 0;
   const L = swiatla.filter(s => moc(s) > .01 && widK(s.dom ? (s.k ? 1 : 0) : 9)).map(s => [s.p.distanceTo(c) + (stan.tryb === 'spacer' && s.dom && s.k !== k ? 8 : 0), s]).sort((a, b) => a[0] - b[0]).slice(0, stan.jakosc ? MAKS : 8);
-  const R = stan.jakosc === 2 && pokB && pokB.id !== '2.07' ? L.filter(q => q[1].pok === pokB.id).slice(0, 3).map(q => q[1]).sort((a, b) => a.p.x - b.p.x || a.p.z - b.p.z) : [];
+  // Pokoje z mapą światła Cycles (uLm) mają już wypalone miękkie cienie wszystkich obwodów: dynamiczne SpotLighty powodowały skoki cieni przy chodzeniu
+  const maLm = pokB && SKL?.P[pakPok(pokB.id)];
+  const R = stan.jakosc === 2 && pokB && pokB.id !== '2.07' && !maLm ? swiatla.filter(s => s.pok === pokB.id && moc(s) > .01).sort((a, b) => a.p.x - b.p.x || a.p.z - b.p.z).slice(0, 3) : [];
   refl.forEach((r, i) => { const s = R[i]; r.intensity = s ? s.m * moc(s) * .8 : 0; if (s) { r.position.copy(s.p); r.target.position.set(s.p.x, s.p.y - 1, s.p.z); r.target.updateMatrixWorld(); } });
   const kl = R.map(s => s.p.toArray().join()).join(';'); if (kl !== ostR) { ostR = kl; refl.forEach(r => { r.shadow.needsUpdate = true; }); }
   U.uN.value = L.length;
@@ -370,9 +377,9 @@ function widocznosc(W) {
   const nad = stan.xray < .6 || stan.teren < .6;                 // w X-Ray instalacje rysowane po duchach ścian, żeby nie bladły
   for (const m of matInst) m.transparent = nad;
   for (const [k, g] of Object.entries(inst)) { g.visible = stan.inst[k]; for (const c of g.children) if (c.userData.k != null) c.visible = widK(c.userData.k); }
-  for (const d of glebia) d.visible = d.userData.wzor.visible && !d.userData.wzor.material.transparent;
-  ROS.grupa.visible = stan.ros; U.uIn.value = stan.xray < .6 ? 2.3 : 0; RUN.grupa.visible = stan.ros && stan.teren > .9; if (!Array.isArray(W)) zapomnijOdbicia();      // zmiana widocznych pokoi nie kasuje odbić: inaczej szkło i metal migały przy każdych drzwiach
-  nieb.sun.shadow.needsUpdate = true; brudne = true;
+  for (const d of glebia) d.visible = !stan.ao && stan.jakosc === 0 && d.userData.wzor.visible && !d.userData.wzor.material.transparent;
+  ROS.grupa.visible = stan.ros; U.uIn.value = stan.xray < .6 ? 2.3 : 0; RUN.grupa.visible = stan.ros && stan.teren > .9; if (!Array.isArray(W)) { zapomnijOdbicia(); nieb.sun.shadow.needsUpdate = true; }      // zmiana widocznych pokoi nie kasuje odbić ani cieni słońca
+  brudne = true;
 }
 let ostN = null;
 // skutek zmiany w Smart Home: mapy światła pokoi, świecące oprawy, sondy, odbicia
@@ -390,6 +397,7 @@ function ustawCzas(pelne) {
   const s = nieb.ustaw(stan.czas); ciemno = clamp(1 - s.dz * 1.25, 0, 1); Ezew = s.Ezew;
   ostN = s; SH.ustawCiemno(Math.max(ciemno, clamp((11 - s.a) / 9, 0, 1))); poziomy(SH.krok(0, null));
   if (nieb.dane && pokB) swiatloOkien();
+  if (D && glob) { const ce = celEksp(); if (Math.abs(ce - eksp) > Math.max(ce, eksp) * .35) eksp = ce; }
   zapomnijOdbicia(); refl.forEach(r => { r.shadow.needsUpdate = true; });
   if (pelne === true) nieb.otoczenie(stan.jakosc === 2 ? 512 : 256); else envT = .16;
   const g = Math.floor(stan.czas), mi = Math.round((stan.czas - g) * 60);
@@ -446,27 +454,44 @@ function tryb(t, ustaw = true) {
   stan.tryb = t; document.body.dataset.tryb = t;
   document.querySelectorAll('[data-tryb]').forEach(b => b.tagName === 'BUTTON' && b.setAttribute('aria-pressed', b.dataset.tryb === t));
   orbit.enabled = t === 'orbit'; lot = null; ukryjInfo();
-  if (t === 'orbit') { if (lock.isLocked) lock.unlock(); cam.near = .3; cam.fov = 42; if (ustaw) kadr('caly'); if (H) drzwi.forEach(d => ruchDrzwi(d, 1)); }
+  if (t === 'orbit') { if (lock.isLocked) lock.unlock(); cam.near = .3; cam.far = 620; cam.fov = 42; if (ustaw) kadr('caly'); if (H) drzwi.forEach(d => ruchDrzwi(d, 1)); }
   else {
-    cam.near = .06; cam.fov = 68;
+    cam.near = .12; cam.far = 360; cam.fov = 68;
     if (stan.kond !== 'all') { stan.kond = 'all'; $('#kond').value = 'all'; widocznosc(); }
     if (ustaw) { if (H) { cam.position.set(H.x, H.h + oczy(H.x, H.y, H.h), -H.y); } else idz(10.7, 2.2, 0, 10.6, -4, 1.5); }
   }
   cam.updateProjectionMatrix(); ustawCzas(); brudne = true;
 }
 const KADRY = { caly: [[-9, 13, 29], [8.6, 1, 12]], front: [[1.5, 8, -15], [9, 1, 7]], gora: [[8.5, 34, 12.6], [8.5, 0, 12.4]], ogrod: [[24, 9, 34], [7, 0, 18]] };
-// ekspozycja dopasowana do miejsca, jak przysłona aparatu: na zewnątrz wg słońca i nieba, w domu wg sond
+// ekspozycja dopasowana do miejsca: w domu próbkujemy tylko bieżący pokój / otwartą strefę (promień zatrzymuje się na ścianie, żeby sąsiedni pokój nie powodował skoków jasności)
 const vJ = V3(0, 0, 0), dJ = V3(0, 0, 0);
-let najJasn = 0;                                        // najjaśniejsze miejsce na osi patrzenia: zapalony pokój za drzwiami nie może się przepalić
-function jasnoscKadru() { let s = 0; najJasn = 0; cam.getWorldDirection(dJ); for (const d of [0, .8, 1.8, 3, 4.5]) { vJ.copy(cam.position).addScaledVector(dJ, d); vJ.y = Math.max(cam.position.y - 1.1, Math.min(cam.position.y + .5, vJ.y)); const j = Math.max(1e-4, wDomu(vJ) ? glob.jasnosc(vJ) : glob.jasnosc(cam.position)); najJasn = Math.max(najJasn, j); s += Math.log(j); } return Math.exp(s / 5); }
+let najJasn = 0;
+function wStrefie(x, y) { return strefaB ? strefaB.poms.some(q => x > q.b[0] + .08 && x < q.b[2] - .08 && y > q.b[1] + .08 && y < q.b[3] - .08 && wPoly(q.obrys, x, y)) : false; }
+function jasnoscKadru() {
+  const j0 = Math.max(.02, glob.jasnosc(cam.position));
+  let s = Math.log(j0) * 2.5, w = 2.5; najJasn = j0;
+  cam.getWorldDirection(dJ);
+  for (const d of [.55, 1.15, 1.85]) {
+    vJ.copy(cam.position).addScaledVector(dJ, d);
+    vJ.y = Math.max(cam.position.y - .7, Math.min(cam.position.y + .3, vJ.y));
+    if (!wDomu(vJ) || (strefaB && !wStrefie(vJ.x, -vJ.z))) break;
+    const j = Math.max(.02, glob.jasnosc(vJ));
+    najJasn = Math.max(najJasn, j);
+    s += Math.log(j); w += 1;
+  }
+  return Math.exp(s / w);
+}
 // patrząc w cień (taras, wnęka wejścia) przysłona otwiera się najwyżej o ok. 2/3 działki
 function cienKadru() { if (stan.tryb !== 'spacer' || ciemno > .5) return 1; let s = 0; cam.getWorldDirection(dJ); for (const d of [1.5, 3, 5, 8]) { vJ.copy(cam.position).addScaledVector(dJ, d); vJ.y = 1.2; s += Math.min(1, (wDomu(vJ) ? 0 : glob.jasnosc(vJ)) / Math.max(1e-4, dostNieba())) / 4; } return 1 + .55 * (1 - s) * (1 - ciemno * 2); }
 const dostNieba = () => { const q = ostN?.niebo; return q ? (q[0] + q[1] + q[2]) / 3 * Math.PI : 1; };
 function celEksp() {
   if (U.uIn.value) return stan.tryb === 'spacer' ? .5 : .6;
-  const on = swieci(), w = stan.tryb === 'spacer' && wDomu(cam.position), lo = pokB ? SH.F[pokB.id] : on, E = w ? jasnoscKadru() * (1 + lo) + lo * 1.5 : Ezew + on * .12;
+  const on = swieci(), w = stan.tryb === 'spacer' && wDomu(cam.position);
+  const lo = !pokB ? on : strefaB?.id === 'dzienna' ? Math.max(SH.F['1.09'] ?? 0, SH.F['1.10'] ?? 0, SH.F['1.11'] ?? 0) : SH.F[pokB.id] ?? on;
+  const E = w ? jasnoscKadru() * (1 + lo * .8) + lo * 1.4 : Ezew + on * .12;
   const pr = w ? 1 - (stan.lampy === 'auto' && pokB && BEZ_OKIEN.has(pokB.id) ? 1 : ciemno) * (1 - Math.pow(Math.max(lo, .004), .24)) : 1;      // przygaszone światło ma zostać przygaszone: oko nie wyrównuje całej różnicy
-  return pr * clamp(w ? (L_POK ? 2.05 : 1.75) * (1 + .5 * (ostN?.zl ?? 0) * (1 - Math.min(1, lo))) * Math.pow(Math.max(E, 1e-4), -.68) : cienKadru() * 1.5 * Math.pow(Math.max(E, 1e-4), -.52), .3, w ? Math.min(Math.max(1, 8 * Math.pow(najJasn, -.68)), 8 + (pokB && BEZ_OKIEN.has(pokB.id) ? 0 : 32) * (1 - ciemno) * (1 - Math.min(1, lo))) : ciemno > .97 ? 2.8 : 3.6);
+  const maxW = Math.min(Math.max(1.2, 7.5 * Math.pow(najJasn, -.55)), 9 + (pokB && BEZ_OKIEN.has(pokB.id) ? 0 : 12) * (1 - ciemno) * (1 - Math.min(1, lo)));
+  return pr * clamp(w ? (L_POK ? 2.15 : 1.85) * (1 + .35 * (ostN?.zl ?? 0) * (1 - Math.min(1, lo))) * Math.pow(Math.max(E, .02), -.55) : cienKadru() * 1.5 * Math.pow(Math.max(E, 1e-4), -.52), .3, w ? maxW : ciemno > .97 ? 2.8 : 3.6);
 }
 function jakosc(q) {
   stan.jakosc = q; stopien = 0; post.jakosc(q); U.uTan.value = q ? 0 : 1;
@@ -530,7 +555,7 @@ function ui() {
   $('#meb').onchange = e => { stan.meble = e.target.checked; widocznosc(); };
   $('#ros').onchange = e => { stan.ros = e.target.checked; widocznosc(); };
   $('#ety').onchange = e => { stan.etyk = e.target.checked; brudne = true; };
-  $('#ao').onchange = e => { stan.ao = e.target.checked; brudne = true; };
+  $('#ao').onchange = e => { stan.ao = e.target.checked; widocznosc(); };
   $('#kond').onchange = e => { stan.kond = e.target.value; if (stan.kond !== 'all' && stan.tryb !== 'orbit') tryb('orbit'); widocznosc(); };
   $('#wiek').onchange = e => { stan.wiek = e.target.value; FL.wiek(stan.wiek); nieb.sun.shadow.needsUpdate = brudne = true; };
   $('#lam').onchange = e => { stan.lampy = e.target.value; SH.reset(false); ustawCzas(); };
@@ -649,8 +674,9 @@ function klatka(t) {
     if (orbit.update()) rusz = true;
   }
   pakiety(); if (mapy()) rusz = true; const p = wPokoju(); if (p !== pokB) { ustawPokoj(p); rusz = true; }
-  if (pokB && !U.uPm.value && envT <= 0 && (pokCzas += dt) > .1) { zdejmijOdbicie(); rusz = true; }
-  const ce = celEksp(); if (Math.abs(ce - eksp) > ce * .012) { eksp += (ce - eksp) * (1 - Math.exp(-dt * 3.5)); rusz = true; } else eksp = ce;
+  if (strefaB && !pokOdbOk && envT <= 0 && (pokCzas += dt) > .1) { zdejmijOdbicie(); rusz = true; }
+  const wnC = stan.tryb === 'spacer' && wDomu(cam.position); nieb.zakresCienia(wnC);
+  const ce = celEksp(); if (Math.abs(ce - eksp) > ce * .012) { eksp += (ce - eksp) * (1 - Math.exp(-dt * 2.5)); rusz = true; } else eksp = ce;
   if (!rusz) { licz = 0; suma = 0; return; }
   renderer.toneMappingExposure = eksp; U.uEk.value = eksp;
   { const wn = wDomu(cam.position), z = (wn ? clamp(1.5 * Math.pow(Math.max(Ezew, 1e-4), -.52), .3, 3.6) : ce) / eksp; U.uOkno.value = stan.tryb === 'spacer' ? clamp(Math.pow(z, .6), .1, 1) : 1; U.uSzN.value = wn ? 1 + .8 * ciemno : 1; }
